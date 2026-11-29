@@ -27,6 +27,7 @@ permalink: /architecture.html
     subgraph Translate [2. Translation: GitHub Actions on push]
         T1[" generate_master.rb<br>(guides and pages into 8 languages) "]
         T2[" translate_sections.rb<br>(only sections whose English changed) "]
+        T5[" guide_text_check.rb<br>(titles and captions left in English) "]
         T3[(" translation_state.json<br>+ translation_overrides.yml ")]
         T4[" Translation commit<br>(saved back to the branch) "]
     end
@@ -38,7 +39,9 @@ permalink: /architecture.html
         B1[" split_masters.rb<br>(one file per language) "]
         B2[" sync_ui_data.rb<br>(guide titles and anchors) "]
         B3[" build_translations.rb<br>(text for the API and bot) "]
+        B7[" Generated data<br>(alliance defaults, icons, event types,<br>map and card fonts for the API) "]
         B4[" Jekyll<br>(English site, then /de /es /fr /it /ru /tr /uk) "]
+        B8[" search_index.rb<br>(site search, per language) "]
         B5[" precache_list.rb<br>(offline cache list) "]
         B6[" check_build.rb + Prettier<br>(build and code checks) "]
     end
@@ -52,6 +55,7 @@ permalink: /architecture.html
         D3[" Vercel: test site<br>(dev.la-s78.app) "]
         D4[" GitHub Pages<br>(redirects to the live site) "]
         D5[" Sync Discord Commands<br>(command picker, after each deploy) "]
+        D6[" By hand: Fill missing translations,<br>reminder test run, install screenshots "]
     end
 
     G((" Gemini AI "))
@@ -61,9 +65,10 @@ permalink: /architecture.html
     S2 --> T2
     T1 <--> G
     T2 <--> G
+    T1 --> T5 <--> G
     T2 <--> T3
-    T1 & T2 --> T4
-    T4 --> B1 --> B2 --> B3 --> B4 --> B5 --> B6
+    T5 & T2 --> T4
+    T4 --> B1 --> B2 --> B3 --> B7 --> B4 --> B8 --> B5 --> B6
     S3 --> B4
     B6 --> D1
     D1 -- main --> D2 & D4
@@ -78,15 +83,15 @@ permalink: /architecture.html
     classDef outside fill:#2a1a1a,stroke:#c0504d,stroke-width:2px,color:#fff;
 
     class S1,S2,S3 source;
-    class T1,T2,T4,B1,B2,B3,B5,B6 script;
+    class T1,T2,T4,T5,B1,B2,B3,B5,B6,B7,B8 script;
     class T3 asset;
     class B4 jekyll;
-    class D1,D2,D3,D4,D5 deploy;
+    class D1,D2,D3,D4,D5,D6 deploy;
     class G,DC outside;
   </pre>
 
   <h3>The live site</h3>
-  <p>What happens when people use the site and the Discord bot. Every page and the bot use the same functions and the same stored data. Calendar reminders: every 10 minutes cron-job.org asks the site (with a shared secret) to post a Discord reminder for each event starting within the hour; the dev site posts them only to the test channel.</p>
+  <p>What happens when people use the site and the Discord bot. Every page and the bot use the same 10 functions (Vercel's free plan allows 12) and the same stored data; which function hosts which feature is listed in <code>docs/API-MAP.md</code>. Every 5 minutes cron-job.org asks the site (with a shared secret) to run its timed jobs: Discord reminders, the Top 4 race and Stats snapshots, Sanctuary skins and spotting renamed alliances. The dev site posts only to the test channel.</p>
   <pre class="mermaid">
     flowchart TD
     U((" Players and leaders "))
@@ -97,25 +102,25 @@ permalink: /architecture.html
     subgraph Browser [1. In the browser]
         direction LR
         P1[" Guides and rules<br>(static pages, 8 languages) "]
-        P2[" Live tools<br>(map, Alliance page,<br>calendar, rewards) "]
-        P3[" Leader tools<br>(dashboard, nominations,<br>King's console, registration) "]
+        P2[" Live tools<br>(map, Alliance page and Stats,<br>calendar, rewards) "]
+        P3[" Leader tools<br>(dashboard, Caravan Rotor, nominations,<br>King's console, registration,<br>Steward tools) "]
         P4[" Helpers<br>(i18n.js: text and page language;<br>service worker: offline copies) "]
     end
 
     DC((" Discord<br>(login, roles,<br>channels, bot) "))
-    CJ((" cron-job.org<br>(every 10 minutes) "))
+    CJ((" cron-job.org<br>(every 5 minutes) "))
 
     %% ===========================================================
     %% 2. Vercel serverless functions (/api)
     %% ===========================================================
     subgraph API [2. Vercel functions: /api]
         direction LR
-        A1[" Public data<br>(state, calendar,<br>colors, map-image) "]
+        A1[" Public data<br>(state: alliances, map, rewards,<br>colours, Stats; calendar;<br>map-image: map and Discord cards) "]
         A2[" Sign-in<br>(verify: Discord login,<br>signed pass) "]
-        A3[" Leader actions<br>(dashboard, nominate, proposal,<br>register-alliance, manage-event:<br>R4/R5 and Stewards signed in,<br>or a /calendar link) "]
-        A6[" Calendar reminders<br>(inside calendar: events<br>starting within the hour) "]
+        A3[" Leader actions<br>(dashboard, nominate, proposal,<br>register-alliance, manage-event:<br>R4/R5 and Stewards signed in,<br>or a signed link from Discord) "]
+        A6[" Timed jobs<br>(inside calendar: reminders as<br>drawn cards, race and Stats snapshots,<br>skins, renamed alliances) "]
         A4[" Discord bot<br>(interactions: slash<br>commands and buttons) "]
-        A5[" Shared helpers<br>(translated messages, safe saves,<br>reward periods, sheet reader) "]
+        A5[" Shared helpers<br>(translated messages, safe saves,<br>alliance register and IDs,<br>reward periods, sheet reader) "]
     end
 
     %% ===========================================================
@@ -123,18 +128,22 @@ permalink: /architecture.html
     %% ===========================================================
     subgraph Data [3. Stored data and other services]
         direction LR
-        X1[(" GitHub Gist<br>(map, ranks, rewards, nominations,<br>calendar, dashboards; a separate<br>one for the test site) ")]
-        X3((" Google Sheets / Docs<br>(dashboard charts) "))
+        X1[(" GitHub Gist<br>(alliance register, map, ranks,<br>rewards, nominations, calendar,<br>dashboards; a separate one<br>for the test site) ")]
+        X2[(" Vercel Blob, private<br>(alliance pictures, Stats history,<br>race snapshots, skins) ")]
+        X3((" Google Sheets / Docs<br>(dashboard charts, Fill from sheet,<br>caravan lists and export) "))
+        X4((" Last Asylum Tracker<br>(alliances' and players'<br>numbers, 1,000 a day) "))
     end
 
     U -- uses the site --> Browser
     U -- slash commands --> DC
     Browser -- "requests /api (with the page's language)" --> API
     DC -- commands and buttons --> API
-    CJ -- "reminder check (shared secret)" --> API
-    API -- "login check, proposals, alerts, reminders" --> DC
+    CJ -- "timed jobs (shared secret)" --> API
+    API -- "login check, proposals, alerts, reminder cards" --> DC
     API -- "reads and safe saves" --> X1
-    API -- reads shared sheets --> X3
+    API -- "pictures and history" --> X2
+    API <-- "sheets, both ways" --> X3
+    API -- live numbers --> X4
 
     classDef source fill:#2c221d,stroke:#e6a050,stroke-width:2px,color:#fff;
     classDef script fill:#1e2522,stroke:#23782d,stroke-width:2px,color:#fff;
@@ -145,8 +154,8 @@ permalink: /architecture.html
     class P1,P2,P3 asset;
     class P4,A5 script;
     class A1,A2,A3,A4,A6 jekyll;
-    class X1 source;
-    class U,DC,CJ,X3 outside;
+    class X1,X2 source;
+    class U,DC,CJ,X3,X4 outside;
   </pre>
 </div>
 
