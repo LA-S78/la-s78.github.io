@@ -285,153 +285,300 @@
   color: var(--text-main);
 }
 
-.nominate-assign-list {
-  margin: 0.45rem 0 0.9rem;
+/* The nomination list (owner, 2026-11-29): the add box with the member finder, then one slim
+   row per player; a tap opens a row (its fixes, moves, remove). Handed-out chests sit in their
+   place, locked and faded. */
+.nominate-editor {
+  margin-bottom: 0.6rem;
 }
-
-.nominate-assign-row {
-  display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr);
+.nominate-editor-label {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0.3rem 0.5rem;
-  margin-bottom: 0.25rem;
-  background: var(--surface-dark);
-  border: 1px solid var(--border-color);
-  border-radius: 4px;
-  font-size: 0.8rem;
-}
-
-/* With an "If won" column */
-.nominate-assign-row:has(> :nth-child(4)) {
-  grid-template-columns: 20px minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 6px;
-}
-
-.nominate-assign-head {
-  background: none;
-  border-color: transparent;
-  font-size: 0.68rem;
-  font-weight: bold;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-muted);
+  color: var(--accent-text);
 }
-
-.nominate-assign-row.is-empty .player-ign {
-  color: var(--text-muted);
+.nominate-add {
+  position: relative;
 }
-
-.nominate-assign-row .player-ign {
+.nominate-add input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: var(--control-large, 40px);
+  padding: 0 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text-main);
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.nominate-add input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+.nominate-add input:disabled {
+  opacity: 0.6;
+}
+.nominate-finder {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  background: var(--card-bg-solid, var(--bg-color));
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+.nominate-finder[hidden] {
+  display: none;
+}
+.nominate-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+.nominate-find.is-active,
+.nominate-find:hover {
+  background: color-mix(in srgb, var(--accent-color) 22%, transparent);
+}
+.nominate-find-name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.nominate-find mark {
+  background: none;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+.nominate-find small {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.nominate-add-status {
+  margin: 6px 2px 0;
+  font-size: 0.78rem;
+  color: var(--gold);
+}
+.nominate-add-status[hidden] {
+  display: none;
+}
+.nominate-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 18px;
+  margin: 8px 2px 0;
+  font-size: 0.8rem;
+}
+.nominate-paste {
+  flex-basis: auto;
+}
+.nominate-paste[open] {
+  flex-basis: 100%;
+}
+.nominate-paste summary,
+.nominate-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.nominate-paste summary::-webkit-details-marker {
+  display: none;
+}
+.nominate-paste textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0;
+  min-height: 0;
+}
+.nominate-summary {
+  margin: 10px 0 6px;
+}
 
+.nominate-list {
+  margin: 0.4rem 0 0.9rem;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.nominate-list:empty {
+  display: none;
+}
+.nominate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 7px 10px;
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.nominate-row:first-child {
+  border-top: 0;
+}
+.nominate-row:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+.nominate-num {
+  display: inline-flex;
+  justify-content: flex-end;
+  width: 20px;
+  flex: none;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.nominate-face {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.nominate-face:empty {
+  display: none;
+}
+/* Something to check (a spelling, a name not in the alliance, no chest): an amber dot */
+.nominate-dot {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--card-bg-solid, var(--bg-color));
+}
+.nominate-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-main);
+}
+.nominate-row.is-warn .nominate-name {
+  color: var(--gold);
+}
 .nominate-chest {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-width: 0;
-  font-size: 0.74rem;
+  flex: none;
+  max-width: 46%;
+  font-size: 0.76rem;
   line-height: 1.15;
+  color: var(--text-muted);
 }
-
 .nominate-chest .chest-glyph {
   width: 14px;
   height: 12px;
   flex-shrink: 0;
 }
-
-/* Chests the King has already handed out: locked */
-.nominate-locked {
-  margin-bottom: 0.9rem;
+.nominate-chest > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-
-.nominate-locked .sub-text {
-  margin: 0.2rem 0 0.45rem;
-}
-
-.nominate-assign-row.is-locked {
-  background: var(--shade-40);
-  border-color: var(--overlay-5);
-}
-
 .nominate-ifwon {
-  color: var(--text-muted);
   font-style: italic;
 }
-
-/* A name beyond every chest (the allocation is fixed for the period): flagged, not a reserve */
+/* A name beyond every chest (the allocation is fixed for the period): refused */
 .nominate-nochest {
   color: var(--gold);
   font-style: italic;
 }
-.nominate-assign-row.is-chestless .player-ign {
-  opacity: 0.6;
+.nominate-row.is-chestless .nominate-name {
+  opacity: 0.65;
 }
-
-/* Two chest columns ("Now" and "If won") on a phone: a little smaller so the names fit */
-.nominate-assign-row:has(> :nth-child(4)) .nominate-chest {
-  font-size: 0.68rem;
+.nominate-row.is-open {
+  background: color-mix(in srgb, var(--accent-color) 10%, transparent);
 }
-
-/* A chest name that is one long word ("Logistikunterstützung") breaks with a hyphen (or
-   anywhere, as a last resort) instead of running out of its column on a phone */
-.nominate-chest > span:last-child {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+.nominate-row-details {
+  display: grid;
+  gap: 7px;
+  flex-basis: 100%;
+  margin: 2px 0 2px 30px;
+  cursor: default;
 }
-
-/* The nomination list's name check (js/name-check.js, against the alliance's member list
-   from the Last Asylum Tracker): a mark beside each name, and this summary above the list
-   with a button to use the game's spellings. Advice only. */
-.nominate-name-check {
-  margin: 12px 0;
-  padding: 10px 12px;
-  border: 1px solid color-mix(in srgb, var(--status-warning) 45%, var(--border-color));
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--status-warning) 8%, transparent);
-  font-size: 0.85rem;
+.nominate-notes {
+  display: grid;
+  gap: 2px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
-
-.nominate-name-check p {
-  margin: 0 0 6px;
+.nominate-notes .warn {
+  color: var(--gold);
 }
-
-.nominate-name-check ul {
-  margin: 0 0 4px;
-  padding-left: 1.2em;
+.nominate-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-
-.nominate-name-check .name-pair {
-  display: inline-block;
-  margin-right: 10px;
-  white-space: nowrap;
-}
-
-.name-mark {
-  display: inline-flex;
-  vertical-align: middle;
-}
-
-.name-fix-btn {
-  min-height: 32px;
-  margin: 2px 0 8px;
+.nominate-acts button {
+  min-height: 30px;
   padding: 0 12px;
   font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.8rem;
   color: var(--text-main);
-  background: var(--overlay-5);
-  border: 1px solid var(--accent-color);
+  background: transparent;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   cursor: pointer;
 }
-
-.name-fix-btn:hover {
-  background: color-mix(in srgb, var(--accent-color) 20%, transparent);
+.nominate-acts button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.nominate-acts .is-main {
+  color: var(--accent-text);
+  border-color: var(--accent-color);
+}
+.nominate-acts .is-remove {
+  margin-left: auto;
+  color: #e07a7a;
+  border-color: color-mix(in srgb, #e07a7a 50%, transparent);
+}
+/* A chest the King has handed out: in its place, locked and faded (owner, 2026-11-29) */
+.nominate-row.is-locked {
+  cursor: default;
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+/* Chests no one is named for yet: one faint line where they are */
+.nominate-row.is-empty {
+  cursor: default;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
 }
 
 /* Nominations: "Fill from sheet" under the list (2026-11-27) */
@@ -614,4 +761,10 @@
 }
 .nominate-chest-view[hidden] {
   display: none;
+}
+/* "Where the list is in your sheet": quiet, under the add box's links */
+#sheet-link-box > summary {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
 }
