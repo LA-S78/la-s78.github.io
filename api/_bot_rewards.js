@@ -495,9 +495,6 @@ export async function handleRewardsCommand(ctx) {
       }
       submittedCount++;
       const named = item.total - Number(entry.unfilled || 0);
-      const reserves = entry.reserves?.length
-        ? sayCount('bot_rewards.reserves', entry.reserves.length)
-        : '';
       const submitUnix = Math.floor(new Date(entry.submittedAt).getTime() / 1000);
       return say('bot_rewards.sent', {
         tag: item.tag,
@@ -505,7 +502,6 @@ export async function handleRewardsCommand(ctx) {
         buyout: buyoutTag,
         named,
         total: item.total,
-        reserves,
         when: `<t:${submitUnix}:R>`,
       });
     });

@@ -357,9 +357,18 @@
   border-color: var(--overlay-5);
 }
 
-.nominate-reserve {
+.nominate-ifwon {
   color: var(--text-muted);
   font-style: italic;
+}
+
+/* A name beyond every chest (the allocation is fixed for the period): flagged, not a reserve */
+.nominate-nochest {
+  color: var(--gold);
+  font-style: italic;
+}
+.nominate-assign-row.is-chestless .player-ign {
+  opacity: 0.6;
 }
 
 /* Two chest columns ("Now" and "If won") on a phone: a little smaller so the names fit */

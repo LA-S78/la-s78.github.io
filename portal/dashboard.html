@@ -336,7 +336,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ['loyal_servant', 'purple'],
         ['followers_heart', 'blue'],
       ]
-        .map(([k, glyph]) => `<span class="dash-chest"><span class="chest-glyph ${glyph}"></span>${Number(c[k] || 0)}</span>`)
+        .map(([k, glyph]) => `<span class="dash-chest"><span class="chest-glyph ${glyph}${pool === 'kingdom_war' ? ' kw' : ''}"></span>${Number(c[k] || 0)}</span>`)
         .join('')}</span>`;
     }
 
@@ -387,7 +387,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
 
       // 3. The list
       const list = n.submitted
-        ? `<span title="${n.submittedAt ? escapeHtml(t('rewards_card.sent_at', { when: when(n.submittedAt) })) : ''}">${ic('check', 'ok')}${escapeHtml(t('rewards_card.list_sent', { count: n.ranked }))}${n.reserves ? ` <span class="dash-muted">${escapeHtml(tn('rewards_card.reserves', n.reserves))}</span>` : ''}${n.unfilled ? ` · <span class="dash-warn">${escapeHtml(t('rewards_card.empty_slots', { n: n.unfilled }))}</span>` : ''}</span>`
+        ? `<span title="${n.submittedAt ? escapeHtml(t('rewards_card.sent_at', { when: when(n.submittedAt) })) : ''}">${ic('check', 'ok')}${escapeHtml(t('rewards_card.list_sent', { count: n.ranked }))}${n.unfilled ? ` · <span class="dash-warn">${escapeHtml(t('rewards_card.empty_slots', { n: n.unfilled }))}</span>` : ''}</span>`
         : p.open
           ? `<span class="dash-warn">${ic('warning', 'warn')}${escapeHtml(t('rewards_card.list_not_sent'))}</span>`
           : `<span class="dash-muted">${escapeHtml(t('rewards_card.no_list_closed'))}</span>`;

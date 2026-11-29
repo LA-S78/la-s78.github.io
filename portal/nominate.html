@@ -225,17 +225,25 @@ strings: [nominate, roster, sheet_list]
               (l) => `<div class="nominate-assign-row is-locked">
                 <span class="slot-num">${ic('lock', 'solo')}</span>
                 <span class="player-ign">${face(l.name)}${escapeHtml(l.name)}</span>
-                <span class="nominate-chest"><span class="chest-glyph ${GLYPH[l.chest]}"></span><span>${escapeHtml(CHEST_NAMES[l.pool][l.chest])}</span></span>
+                <span class="nominate-chest"><span class="chest-glyph ${GLYPH[l.chest]}${l.pool === 'kingdom_war' ? ' kw' : ''}"></span><span>${escapeHtml(CHEST_NAMES[l.pool][l.chest])}</span></span>
               </div>`,
             )
             .join('')
         : '';
       const rows = Math.max(names.length, (ifWon || now).length);
 
-      const cell = (c) =>
+      // A chest (the King of Battle set outlined in red, owner 2026-11-29); else, in the "Now"
+      // column while the battle is pending, "If won" (a chest only if it's won); else "No
+      // chest": a name beyond every chest (the allocation is fixed for the period, so there
+      // are no reserves to move up; owner, 2026-11-29)
+      const chest = (c) =>
+        `<span class="chest-glyph ${GLYPH[c.chest]}${c.pool === 'kingdom_war' ? ' kw' : ''}"></span><span>${escapeHtml(CHEST_NAMES[c.pool][c.chest])}</span>`;
+      const cell = (c, laterChest) =>
         c
-          ? `<span class="chest-glyph ${GLYPH[c.chest]}"></span><span>${escapeHtml(CHEST_NAMES[c.pool][c.chest])}</span>`
-          : `<span class="nominate-reserve">${escapeHtml(t('nominate.reserve'))}</span>`;
+          ? chest(c)
+          : laterChest
+            ? `<span class="nominate-ifwon">${escapeHtml(t('nominate.if_won'))}</span>`
+            : `<span class="nominate-nochest">${escapeHtml(t('nominate.no_chest'))}</span>`;
 
       let html = `<div class="nominate-assign-row nominate-assign-head">
           <span>#</span><span>${escapeHtml(t('nominate.col_player'))}</span><span>${escapeHtml(t(pending ? 'nominate.col_now' : 'nominate.col_chest'))}</span>${pending ? `<span>${escapeHtml(t('nominate.col_if_won'))}</span>` : ''}
@@ -256,10 +264,11 @@ strings: [nominate, roster, sheet_list]
             : ` <span class="name-mark" title="${escapeHtml(c.status === 'spelling' ? t('nominate.name_spelling', { name: c.match }) : t('nominate.name_unknown', { tag: data.alliance.tag }))}">${ic('warning', 'warn')}</span>`;
       for (let i = 0; i < rows; i++) {
         const name = names[i];
-        html += `<div class="nominate-assign-row${name ? '' : ' is-empty'}">
+        const chestless = name && !now[i] && !(pending && ifWon[i]);
+        html += `<div class="nominate-assign-row${name ? '' : ' is-empty'}${chestless ? ' is-chestless' : ''}">
           <span class="slot-num">${i + 1}.</span>
           <span class="player-ign">${name ? face(checks[i] && checks[i].status === 'spelling' ? checks[i].match : name) + escapeHtml(name) + (typedIds.has(name) ? ` <span class="name-mark" title="${escapeHtml(t('nominate.id_found', { id: typedIds.get(name) }))}">${ic('check', 'ok')}</span>` : mark(checks[i])) : '—'}</span>
-          <span class="nominate-chest">${cell(now[i])}</span>
+          <span class="nominate-chest">${cell(now[i], pending && ifWon[i])}</span>
           ${pending ? `<span class="nominate-chest">${cell(ifWon[i])}</span>` : ''}
         </div>`;
       }
@@ -269,13 +278,13 @@ strings: [nominate, roster, sheet_list]
 
       const open = now.length;
       const missing = Math.max(0, open - names.length);
-      const reserves = Math.max(0, names.length - open);
+      const chestless = Math.max(0, names.length - (pending ? ifWon.length : open));
       document.getElementById('assign-summary').textContent = [
         t('nominate.chests_now', { n: open }),
         pending ? t('nominate.chests_if_won', { n: ifWon.length }) : '',
         t('nominate.named', { n: names.length }),
         missing ? t('nominate.still_need_name', { n: missing }) : '',
-        reserves ? tn('nominate.reserves', reserves) : '',
+        chestless ? tn('nominate.too_many', chestless) : '',
       ]
         .filter(Boolean)
         .join(' · ');

@@ -252,7 +252,7 @@ strings: [kings_console]
             html += `<div class="distribute-set-heading">${ic(SET_ICONS[tier.pool])}${escapeHtml(SET_NAMES[tier.pool])} (${setCount})</div>`;
           }
           // The chest's own colour mark (as in the rows), where the 🟡🟣🔵 emojis were
-          html += `<div class="slot-group-title distribute-group-heading"><span class="chest-glyph ${tier.glyph}"></span> ${escapeHtml(tier.title)} (${matched.length})</div>`;
+          html += `<div class="slot-group-title distribute-group-heading"><span class="chest-glyph ${tier.glyph}${tier.pool === 'KW' ? ' kw' : ''}"></span> ${escapeHtml(tier.title)} (${matched.length})</div>`;
           matched.forEach(item => {
             html += renderRow(item, tier.glyph);
           });
@@ -413,7 +413,7 @@ strings: [kings_console]
         <div class="distribute-item ${tick ? 'sent' : ''} ${item.isBuyout ? 'is-buyout' : ''}" data-key="${escapeHtml(key)}"
           data-alliance="${escapeHtml(item.alliance)}" data-pool="${POOL[item.pool]}" data-chest="${item.type}" data-name="${escapeHtml(item.ign)}"
           ${title ? `title="${escapeHtml(title)}"` : ''}>
-          <span class="chest-glyph ${glyph}"></span>
+          <span class="chest-glyph ${glyph}${isKW ? ' kw' : ''}"></span>
           <span class="badge badge-alliance-sm">${escapeHtml(item.alliance)}</span>
           <span class="badge ${isKW ? 'badge-pool-kw' : 'badge-pool-reg'}">
             ${escapeHtml(t(isKW ? 'kings_console.pool_kw' : 'kings_console.pool_reg'))}
