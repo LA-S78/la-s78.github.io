@@ -373,6 +373,24 @@ svg #layer1 path:hover {
   opacity: 0.45;
   cursor: not-allowed;
 }
+.share-plan-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.share-plan-btn svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+/* "Link copied" / "Shared plan opened", for a few seconds */
+.plan-share-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.plan-share-status:empty {
+  display: none;
+}
 .discard-plan-btn:not(:disabled):hover {
   border-color: var(--status-danger);
   color: var(--status-danger);
