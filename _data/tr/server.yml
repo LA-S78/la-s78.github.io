@@ -163,23 +163,24 @@ api_proposals:
 api_events:
   optin_global: 'Katılım bir ittifakın kendi kanalı içindir: önce ittifakınızın etkinliklerine geçiş yapın.'
   optin_no_alliance: İttifakınız henüz haritada değil, bu yüzden hatırlatıcı alacak bir yeri yok.
-  optin_no_channel: "[{tag}] kanalının henüz bir uyarı kanalı yok: önce Discord'da /registerbot komutunu çalıştırın."
+  optin_no_channel: "[{tag}] henüz bir uyarı kanalına sahip değil: önce Discord kanalınızda /registerbot komutunu çalıştırın."
   optin_closed: Bu etkinliğin hatırlatıcısı ittifaklara açık değil.
-  optin_on: "[{tag}], bu etkinliğin hatırlatıcısını alacak."
-  optin_off: "[{tag}], bu etkinliğin hatırlatıcısını almayacak."
-  kw_stewards_only: Yalnızca Yöneticiler Krallık Savaşı savaşını düzenleyebilir.
-  kw_no_delete: 'Krallık Savaşı savaşı rotasyonu takip eder: düzenlenebilir ancak silinemez.'
+  optin_on: "[{tag}] bu etkinliğin hatırlatıcısını alacak."
+  optin_off: "[{tag}] bu etkinliğin hatırlatıcısını almayacak."
+  kw_stewards_only: Krallık Savaşı savaşını yalnızca Sorumlular düzenleyebilir.
+  kw_no_delete: 'Krallık Savaşı savaşı rotasyonu takip eder: silinemez, ancak düzenlenebilir.'
   kw_saved: 'Krallık Savaşı savaşı kaydedildi: her Krallık Savaşı haftasının savaşı bunu kullanır.'
-  session_invalid: Oturum açma veya takvim bağlantınızın süresi doldu. Discord ile tekrar giriş yapın veya Discord'da /calendar komutunu tekrar çalıştırın.
-  not_leader: Yalnızca R4 ve R5 ittifak etkinliklerini (ve sunucu genelindeki Yöneticiler) yönetebilir.
-  required_fields: Başlık, Tarih ve Game Time zorunludur.
-  date_format: Tarih YYYY-AA-GG formatında olmalıdır.
-  time_format: Game Time SS:DD (00:00 - 23:59) formatında olmalıdır.
-  time_step: Game Time 5 dakikalık artışlarla olmalıdır (:00, :05, :10, :15, vb.).
-  role_id_needed: Belirli Rolü Hedefle özelliği için geçerli bir 17-20 haneli Discord Rol Kimliği gereklidir.
+  session_invalid: Oturum açma veya takvim bağlantınızın süresi doldu. Discord ile tekrar oturum açın veya Discord'da /calendar komutunu yeniden çalıştırın.
+  not_leader: İttifak etkinliklerini yalnızca R4 ve R5 (sunucu genelinde ise Sorumlular) yönetebilir.
+  required_fields: Başlık, Tarih ve Game Time gereklidir.
+  date_format: Tarih, YYYY-MM-DD formatında olmalıdır.
+  time_format: Game Time, HH:MM (00:00 - 23:59 arası) formatında olmalıdır.
+  time_step: Game Time 5 dakikalık artışlarla olmalıdır (:00, :05, :10, :15 vb.).
+  role_id_needed: Belirli Rolü Hedefle için geçerli bir 17-20 haneli Discord Rol Kimliği gerekir.
+  role_not_in_server: Bu rol, hatırlatıcının gönderileceği Discord sunucusunda bulunmuyor (veya bir bot rolü). Listeden birini seçin.
   published: '"{title}" operasyonu başarıyla yayınlandı.'
   not_found: Etkinlik bulunamadı veya zaten silinmiş.
-  out_of_scope: 'Erişim Reddedildi: Atanan kapsamınız dışındaki etkinlikleri değiştiremez veya silemezsiniz.'
+  out_of_scope: 'Erişim Reddedildi: Size atanan kapsam dışındaki etkinlikleri değiştiremez veya silemezsiniz.'
   deleted: 'Silinen operasyon: {title}'
   updated: '"{title}" operasyonu güncellendi.'
 reminders:

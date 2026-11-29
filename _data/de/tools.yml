@@ -610,12 +610,13 @@ calendar:
   ev_close_title: Belohnungen geschlossen — {week}
   ev_close_desc: 'Truhen laufen am Mittwoch um 00:00 GT ab: Alles davor verteilen.'
 calendar_events:
-  reminder_hint: In den Alert-Channel deiner Allianz gepostet.
-  reminder_hint_server: Im Alert-Channel von NAP Discord gepostet, sowie in Allianzen, die sich angemeldet haben.
-  reminder_no_channel: 'Deine Allianz hat noch keinen Alert-Channel: Nutze /registerbot in deinem Discord, damit Erinnerungen gepostet werden können.'
-  reminder_no_server_channel: Der NAP-Alert-Channel ist noch nicht eingerichtet (NAP_ALERT_CHANNEL_ID), daher können Server-Erinnerungen nicht gepostet werden.
+  public_note: 'Events sind nicht privat: Jeder, der den Kalender für deine Allianz öffnet, kann sie lesen. Füge keine Passwörter, Codes oder privaten Links hinzu.'
+  reminder_hint: Im Alert-Kanal deiner Allianz gepostet.
+  reminder_hint_server: Im Alert-Kanal des NAP Discord und in Allianzen, die sich angemeldet haben, gepostet.
+  reminder_no_channel: 'Deine Allianz hat noch keinen Alert-Kanal: Führe /registerbot in deinem Discord aus, damit Erinnerungen gepostet werden können.'
+  reminder_no_server_channel: Der NAP Alert-Kanal ist noch nicht eingerichtet (NAP_ALERT_CHANNEL_ID), daher können keine Server-Erinnerungen gepostet werden.
   edit_heading: Event bearbeiten
-  scope_label: Wessen Events sollen verwaltet werden
+  scope_label: Dessen Events verwaltet werden sollen
   scope_server: Serverweite Events
   scope_alliance: "[{tag}] Events"
   save_changes: Änderungen speichern
@@ -631,65 +632,65 @@ calendar_events:
   preset: Event-Typ
   type_custom: Benutzerdefiniert
   type_custom_hint: Leeres Formular
-  duration_h: "{n} Std."
+  duration_h: "{n}h"
   title: Event-Titel
-  title_example: z. B. Bienenstock-Verteidigung oder Außenposten-Angriff
+  title_example: z. B. Hive-Verteidigungsübung oder Außenposten-Angriff
   date: Startdatum (JJJJ-MM-TT)
   time: Game Time (HH:MM UTC-2)
-  time_hint: Server Game Time (rastet in 5-Minuten-Schritten ein)
+  time_hint: Server Game Time (wird auf 5-Minuten-Schritte gerundet)
   duration: Dauer (Stunden)
   frequency: Häufigkeit
-  once: Einmaliges Event (wiederholt sich nicht)
+  once: Einmaliges Event (Wiederholt sich nicht)
   every_2_days: Wiederholt sich alle 2 Tage
-  weekly: Wöchentlich wiederholen (am selben Tag und zur selben Zeit)
+  weekly: Wiederholt sich wöchentlich (Gleicher Tag & Zeit)
   alert_level: Discord-Erinnerung
-  remind_when: Wann gepostet werden soll
-  remind_at_start: Wenn es beginnt
+  remind_when: Wann es gepostet werden soll
+  remind_at_start: Bei Start
   remind_minutes: "{n} Minuten vorher"
   remind_hour: 1 Stunde vorher
-  remind_when_hint: Erinnerungen werden alle 5 Minuten geprüft, daher kann sie ein paar Minuten früher eintreffen.
+  remind_when_hint: Erinnerungen werden alle 5 Minuten überprüft, daher kann sie ein paar Minuten früher ankommen.
   notify_off: Keine Erinnerung
   notify_role: Alert-Rolle der Allianz pingen
-  notify_custom: Eine bestimmte Rolle pingen
+  notify_custom: Bestimmte Rolle pingen
   notify_everyone: "@everyone pingen"
-  notify_none: Ohne Ping posten
-  role_id: Spezifische Rollen-ID
+  notify_none: Posten ohne Ping
+  role_id: Bestimmte Rollen-ID
   allow_optin: Allianzen erlauben, diese Erinnerung in ihrem eigenen Discord zu erhalten
-  allow_optin_hint: Die R4/R5 jeder Allianz wählen bei dem Event aus, ob es in ihrem Alert-Channel gepostet wird und wen es pingt.
+  allow_optin_hint: R4/R5 jeder Allianz entscheiden bei dem Event, ob es in ihrem Alert-Kanal gepostet wird und wen es pingt.
   optin_button_off: Anmelden
   optin_button_on: Angemeldet
-  optin_heading: Erinnerung im [{tag}] Discord
-  optin_intro: 'Erinnerung für dieses Event im Alert-Channel von [{tag}] posten, mit Ping an:'
+  optin_heading: Erinnerung in [{tag}]'s Discord
+  optin_intro: 'Poste die Erinnerung für dieses Event in [{tag}]''s Alert-Kanal und pinge:'
   optin_ping_role: Unsere Alert-Rolle
-  optin_ping_custom: Eine spezifische Rolle
+  optin_ping_custom: Eine bestimmte Rolle
   optin_ping_everyone: "@everyone"
-  optin_ping_none: Niemand (nur posten)
-  optin_from_register: "[{tag}] erhält die Erinnerung für jedes Server-Event (festgelegt bei der Registrierung mit /registerbot). Hier für dieses Event ändern."
-  optin_no_channel: "[{tag}] hat noch keinen Alert-Channel: Nutze zuerst /registerbot in deinem Discord."
+  optin_ping_none: Niemanden (nur posten)
+  optin_from_register: "[{tag}] erhält die Erinnerung für jedes Server-Event (gewählt bei Registrierung mit /registerbot). Hier für dieses Event ändern."
+  optin_no_channel: "[{tag}] hat noch keinen Alert-Kanal: Führe zuerst /registerbot in deinem Discord aus."
   optin_save_on: Diese Erinnerung erhalten
   optin_save: Speichern
   optin_stop: Diese Erinnerung stoppen
-  optin_failed: Speichern fehlgeschlagen. Versuche es gleich nochmal.
-  kw_every_week: Jede Woche des Königreichskrieg
-  kw_locked_note: 'Der Kampf beim Königreichskrieg folgt der Rotation: Tag, Zeit und Länge sind festgelegt und können nicht gelöscht werden. Ändere Beschreibung und Discord-Erinnerung; jeder Kampf während der Königreichskrieg-Woche nutzt diese.'
+  optin_failed: Konnte nicht gespeichert werden. Versuche es gleich nochmal.
+  kw_every_week: Jede Königreichskrieg-Woche
+  kw_locked_note: 'Der Königreichskrieg-Kampf folgt der Rotation: Tag, Zeit und Dauer sind fest und können nicht gelöscht werden. Ändere seine Beschreibung und Discord-Erinnerung; jeder Kampf der Königreichskrieg-Woche übernimmt diese.'
   role_pick: Zu pingende Rolle
-  role_pick_choose: Rolle wählen...
-  role_pick_loading: Server-Rollen werden geladen...
-  role_pick_unavailable: Server-Rollen konnten nicht gelesen werden (ist der Bot auf dem Server?). Füge stattdessen die Rollen-ID ein.
-  role_pick_unknown: Eine Rolle, die nicht mehr auf dem Server existiert ({id})
-  role_pick_needed: Wähle die Rolle zum Pingen aus.
+  role_pick_choose: Wähle eine Rolle…
+  role_pick_loading: Lade die Server-Rollen…
+  role_pick_unavailable: Die Server-Rollen konnten nicht gelesen werden (ist der Bot auf dem Server?). Füge stattdessen die Rollen-ID ein.
+  role_pick_unknown: Eine Rolle, die nicht mehr auf dem Server ist ({id})
+  role_pick_needed: Wähle die zu pingende Rolle.
   role_id_hint: "(nur für „Eine bestimmte Rolle pingen“)"
-  role_id_title: Muss eine gültige 17-20 stellige Discord-Rollen-ID sein
+  role_id_title: Muss eine gültige 17-20-stellige Discord-Rollen-ID sein
   details: Anweisungen / Sammelpunkt
-  details_example: z. B. Versammlung bei Hive Alpha. R4 führen Rallyes an. Voice-Chat aktiv.
+  details_example: z. B. Versammlung bei Hive Alpha. R4s führen Rallies. Voice-Chat aktiv.
   publish: Im Kalender veröffentlichen
   publishing: Wird veröffentlicht...
-  bad_time: Game Time muss in 5-Minuten-Schritten eingestellt werden (:00, :05, :10, etc.)
-  bad_role: Bitte gib eine gültige 17-20 stellige Discord-Rollen-ID für das benutzerdefinierte Alarmziel ein.
+  bad_time: Game Time muss in 5-Minuten-Schritten festgelegt werden (:00, :05, :10, etc.)
+  bad_role: Bitte gib eine gültige 17-20-stellige Discord-Rollen-ID für das benutzerdefinierte Alert-Ziel ein.
   save_failed: Speichern des Events fehlgeschlagen
   published: Operation erfolgreich veröffentlicht!
-  delete_heading: Event löschen?
-  delete_repeats: 'Es wiederholt sich ({repeat}): Jede Wiederholung wird entfernt, nicht nur diese eine.'
+  delete_heading: Dieses Event löschen?
+  delete_repeats: 'Es wiederholt sich ({repeat}): Jede Wiederholung wird entfernt, nicht nur diese.'
   delete_final: Das kann nicht rückgängig gemacht werden.
   delete_confirm: Löschen
   delete_failed: Löschen des Events fehlgeschlagen

@@ -161,23 +161,24 @@ api_proposals:
   no_changes: Nessuna modifica fornita.
   week_and_threat: La settimana di riferimento e il server minaccia sono obbligatori.
 api_events:
-  optin_global: 'L''attivazione riguarda il canale dell''alleanza: passa prima al canale della tua alleanza.'
-  optin_no_alliance: La tua alleanza non è ancora sulla mappa, quindi non ha un posto dove ricevere i promemoria.
-  optin_no_channel: "[{tag}] non ha ancora un canale di avviso: esegui prima /registerbot sul tuo Discord."
-  optin_closed: Il promemoria di questo evento non è aperto alle alleanze.
+  optin_global: 'L''adesione è riservata al canale dell''alleanza: passa prima al canale della tua alleanza.'
+  optin_no_alliance: La tua alleanza non è ancora sulla mappa, quindi non ha un posto dove ricevere promemoria.
+  optin_no_channel: "[{tag}] non ha ancora un canale per gli avvisi: usa prima /registerbot nel tuo Discord."
+  optin_closed: Il promemoria per questo evento non è aperto alle alleanze.
   optin_on: "[{tag}] riceverà il promemoria per questo evento."
   optin_off: "[{tag}] non riceverà il promemoria per questo evento."
-  kw_stewards_only: Solo gli Steward possono modificare la battaglia della Guerra tra Regni.
-  kw_no_delete: 'La battaglia della Guerra tra Regni segue la rotazione: può essere modificata, non eliminata.'
-  kw_saved: 'Battaglia della Guerra tra Regni salvata: la battaglia di ogni settimana della Guerra tra Regni la utilizzerà.'
-  session_invalid: Il tuo accesso o il link del calendario è scaduto. Accedi di nuovo con Discord o riesegui /calendar in Discord.
+  kw_stewards_only: Solo gli Steward possono modificare la battaglia di Guerra tra Regni.
+  kw_no_delete: 'La battaglia di Guerra tra Regni segue la rotazione: può essere modificata, ma non eliminata.'
+  kw_saved: 'Battaglia di Guerra tra Regni salvata: verrà usata ogni settimana di Guerra tra Regni.'
+  session_invalid: Il tuo accesso o il link al calendario sono scaduti. Accedi di nuovo con Discord o riutilizza /calendar su Discord.
   not_leader: Solo R4 e R5 possono gestire gli eventi della loro alleanza (e gli Steward quelli dell'intero server).
   required_fields: Titolo, Data e Game Time sono obbligatori.
   date_format: La data deve essere nel formato AAAA-MM-GG.
   time_format: Il Game Time deve essere nel formato HH:MM (da 00:00 a 23:59).
   time_step: Il Game Time deve avere incrementi di 5 minuti (:00, :05, :10, :15, ecc.).
-  role_id_needed: Il Target Specific Role richiede un ID Ruolo Discord valido di 17-20 cifre.
-  published: Operazione "{title}" pubblicata correttamente.
+  role_id_needed: Il Ruolo Specifico richiede un ID Ruolo Discord valido di 17-20 cifre.
+  role_not_in_server: Quel ruolo non è presente nel server Discord a cui è destinato questo promemoria (o è il ruolo di un bot). Scegline uno dall'elenco.
+  published: Operazione "{title}" pubblicata con successo.
   not_found: Evento non trovato o già eliminato.
   out_of_scope: 'Accesso negato: non puoi modificare o eliminare eventi al di fuori del tuo ambito assegnato.'
   deleted: 'Operazione eliminata: {title}'
