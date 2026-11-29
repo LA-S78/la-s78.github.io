@@ -33,32 +33,29 @@ strings: [nominate, roster, sheet_list]
           <ul id="add-finder" class="nominate-finder" role="listbox" hidden></ul>
         </div>
         <p class="nominate-add-status" id="add-status" aria-live="polite" hidden></p>
-        <div class="nominate-tools">
-          <details id="paste-box" class="nominate-paste">
-            <summary>{% include ui-icon.html name="clipboard" %}{{ "nominate.paste_list" | t }}</summary>
-            <textarea id="paste-input" rows="6" placeholder="{{ "nominate.players_placeholder" | t }}"></textarea>
-            <button type="button" class="btn btn-secondary" id="btn-paste-add">{{ "nominate.paste_add" | t }}</button>
-          </details>
-          <!-- Fill the list from the alliance's Google Sheet ("Capitol Ranking" tab, Duel Tools) -->
-          <!-- (greyed out until a sheet is linked), and Link a sheet / Change sheet beside it
-               (owner, 2026-11-29: the old "Where the list is in your sheet" menu was hard to
-               notice) -->
-          <button type="button" class="nominate-link-btn" id="btn-sheet-fill" disabled>{% include ui-icon.html name="table" %}{{ "nominate.sheet_fill" | t }}</button>
-          <button type="button" class="nominate-link-btn" id="btn-sheet-link" aria-expanded="false" aria-controls="sheet-panel">{% include ui-icon.html name="link" %}<span id="sheet-link-label">{{ "nominate.sheet_link" | t }}</span></button>
+        <!-- Three buttons on one line (owner, 2026-11-29); the open panel's button is lit -->
+        <div class="nominate-tools" role="group">
+          <button type="button" class="nominate-tool" id="btn-paste-open" aria-expanded="false" aria-controls="paste-panel">{% include ui-icon.html name="clipboard" %}<span>{{ "nominate.paste_list" | t }}</span></button>
+          <!-- Fill the list from the alliance's Google Sheet: greyed out until a sheet is added -->
+          <button type="button" class="nominate-tool" id="btn-sheet-fill" disabled>{% include ui-icon.html name="table" %}<span>{{ "nominate.sheet_fill" | t }}</span></button>
+          <button type="button" class="nominate-tool" id="btn-sheet-link" aria-expanded="false" aria-controls="sheet-panel">{% include ui-icon.html name="link" %}<span id="sheet-link-label">{{ "nominate.sheet_link" | t }}</span></button>
         </div>
-        <div class="nominate-sheet">
-          <!-- Where the list is in the sheet (js/sheet-list.js): any tab and layout -->
-          <div class="nominate-sheet-panel" id="sheet-panel" hidden>
-            <p class="nominate-sheet-now" id="sheet-link-now"></p>
-            <div id="sheet-picker"></div>
-          </div>
-          <p class="smart-paste-desc" id="sheet-status" hidden></p>
-          <!-- After a fill: the sheet's names with their scores, and Undo (the list as it was) -->
-          <div class="nominate-sheet-result" id="sheet-result" hidden>
-            <ol class="nominate-sheet-scores" id="sheet-scores"></ol>
-            <button type="button" class="btn btn-secondary" id="btn-sheet-undo">{% include ui-icon.html name="refresh" %}{{ "nominate.sheet_undo" | t }}</button>
-          </div>
+        <div class="nominate-panel" id="paste-panel" hidden>
+          <textarea id="paste-input" class="slot-input" rows="6" placeholder="{{ "nominate.players_placeholder" | t }}"></textarea>
+          <button type="button" class="btn btn-secondary" id="btn-paste-add">{{ "nominate.paste_add" | t }}</button>
         </div>
+        <!-- Where the list is in the sheet (js/sheet-list.js): any tab and layout -->
+        <div class="nominate-panel" id="sheet-panel" hidden>
+          <p class="nominate-sheet-now" id="sheet-link-now"></p>
+          <div id="sheet-picker"></div>
+        </div>
+      </div>
+
+      <!-- What a fill or paste did, with Undo; closable (owner, 2026-11-29) -->
+      <div class="status-banner nominate-notice" id="list-notice" role="status" hidden>
+        <span class="nominate-notice-text" id="list-notice-text"></span>
+        <button type="button" class="btn btn-secondary nominate-notice-undo" id="btn-list-undo" hidden>{% include ui-icon.html name="refresh" %}{{ "nominate.sheet_undo" | t }}</button>
+        <button type="button" class="nominate-notice-close" id="btn-list-notice-close" aria-label="{{ "nominate.notice_close" | t }}">&times;</button>
       </div>
 
       <div class="sub-text nominate-summary" id="assign-summary"></div>
@@ -327,7 +324,10 @@ strings: [nominate, roster, sheet_list]
       const text = (e.clipboardData || window.clipboardData)?.getData('text') || '';
       if (!/[\n,]/.test(text)) return;
       e.preventDefault();
-      sayAdded(addNames(text.split(/[\n,]+/)));
+      const before = entries.map((x) => ({ ...x }));
+      const result = addNames(text.split(/[\n,]+/));
+      if (result.added) listBefore = before;
+      showNotice(addedLine('nominate.pasted', result), { undo: result.added > 0 });
       addInput.value = '';
       closeFinder();
       render();
@@ -339,12 +339,65 @@ strings: [nominate, roster, sheet_list]
     });
     addInput.addEventListener('blur', () => setTimeout(closeFinder, 150));
 
+    // ── The notice above the list (owner, 2026-11-29): what a fill or paste did, with Undo
+    // (the list as it was before), closable with ×. Sheet problems show here too.
+    const notice = document.getElementById('list-notice');
+    let listBefore = null; // the list before the last fill or paste, for Undo
+    function showNotice(text, { undo = false, warn = false } = {}) {
+      document.getElementById('list-notice-text').textContent = text;
+      document.getElementById('btn-list-undo').hidden = !undo;
+      notice.classList.toggle('warning', warn);
+      notice.classList.toggle('status-success', !warn);
+      notice.hidden = false;
+    }
+    function closeNotice() {
+      notice.hidden = true;
+      listBefore = null;
+    }
+    document.getElementById('btn-list-notice-close').addEventListener('click', closeNotice);
+    document.getElementById('btn-list-undo').addEventListener('click', () => {
+      if (!listBefore) return;
+      entries = listBefore;
+      listBefore = null;
+      openRow = -1;
+      showNotice(t('nominate.list_undone'));
+      render();
+    });
+    /** What adding many names did, in one line (names already listed, names left out). */
+    const addedLine = (key, result, vars = {}) =>
+      [
+        key === 'nominate.pasted' ? tn(key, result.added, vars) : t(key, { n: result.added, ...vars }),
+        result.listed.length ? tn('nominate.skipped_listed', result.listed.length) : '',
+        result.over ? tn('nominate.not_added', result.over) : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
+
+    // ── The three buttons: Paste a list and Add / Edit sheet open their panel under the row
+    // (one at a time, its button lit); Fill from sheet works once a sheet is added
+    const pastePanel = document.getElementById('paste-panel');
+    const pasteBtn = document.getElementById('btn-paste-open');
+    function setPanel(which) {
+      pastePanel.hidden = which !== 'paste';
+      pasteBtn.classList.toggle('active', which === 'paste');
+      pasteBtn.setAttribute('aria-expanded', String(which === 'paste'));
+      sheetPanel.hidden = which !== 'sheet';
+      linkBtn.classList.toggle('active', which === 'sheet');
+      linkBtn.setAttribute('aria-expanded', String(which === 'sheet'));
+      if (which === 'paste') document.getElementById('paste-input').focus();
+    }
+    pasteBtn.addEventListener('click', () => setPanel(pastePanel.hidden ? 'paste' : null));
+
     // "Paste a list": many names at once, one per line (or separated by commas)
     document.getElementById('btn-paste-add').addEventListener('click', () => {
       const box = document.getElementById('paste-input');
-      sayAdded(addNames(box.value.split(/[\n,]+/)));
+      const before = entries.map((e) => ({ ...e }));
+      const result = addNames(box.value.split(/[\n,]+/));
       box.value = '';
-      document.getElementById('paste-box').open = false;
+      setPanel(null);
+      addStatus.hidden = true;
+      if (result.added) listBefore = before;
+      showNotice(addedLine('nominate.pasted', result), { undo: result.added > 0 });
       render();
     });
 
@@ -563,12 +616,10 @@ strings: [nominate, roster, sheet_list]
       document.getElementById('sheet-link-now').textContent = l ? t('sheet_list.linked', { tab: l.tab, range: l.range }) : '';
     }
     function closePicker() {
-      sheetPanel.hidden = true;
-      linkBtn.setAttribute('aria-expanded', 'false');
+      setPanel(null);
     }
     function openPicker() {
-      sheetPanel.hidden = false;
-      linkBtn.setAttribute('aria-expanded', 'true');
+      setPanel('sheet');
       if (picker || !window.SheetList) return;
       picker = SheetList.mount(document.getElementById('sheet-picker'), {
         roles: ['name', 'id', 'score'],
@@ -588,69 +639,35 @@ strings: [nominate, roster, sheet_list]
     linkBtn.addEventListener('click', () => (sheetPanel.hidden ? openPicker() : closePicker()));
 
     function applyFill(body) {
-      const out = document.getElementById('sheet-status');
       // Chests already handed out stay as they are: their players aren't listed again
-      sheetBefore = entries.map((e) => ({ ...e }));
+      listBefore = entries.map((e) => ({ ...e }));
       entries = [];
       // The sheet's best names, as many as there are chests (the rest are left out)
       const result = addNames(body.names.filter((n) => !isLocked(n)));
-      showSheetScores(body.scores || []);
-      out.hidden = false;
-      out.textContent =
-        t(body.week ? 'nominate.sheet_filled_week' : 'nominate.sheet_filled', {
-          n: result.added,
-          week: body.week,
-        }) + (result.over ? ` ${tn('nominate.not_added', result.over)}` : '');
+      showNotice(
+        addedLine(body.week ? 'nominate.sheet_filled_week' : 'nominate.sheet_filled', result, { week: body.week }),
+        { undo: true },
+      );
       openRow = -1;
       render();
     }
 
     document.getElementById('btn-sheet-fill').addEventListener('click', async () => {
       const btn = document.getElementById('btn-sheet-fill');
-      const out = document.getElementById('sheet-status');
       btn.disabled = true;
-      out.hidden = false;
-      out.textContent = t('nominate.sheet_loading');
-      document.getElementById('sheet-result').hidden = true;
+      btn.classList.add('active');
+      setPanel(null);
+      showNotice(t('nominate.sheet_loading'));
       try {
         applyFill(await sheetAsk('sheet-fill', testLink ? { link: testLink } : {}));
       } catch (err) {
-        out.textContent = err.message;
+        showNotice(err.message, { warn: true });
         // Not linked yet (or the sheet changed): show where to pick the list
         if (err.code === 'no_link' || err.code === 'changed') openPicker();
       } finally {
         btn.disabled = false;
+        btn.classList.remove('active');
       }
-    });
-
-    // What the list was before "Fill from sheet", for Undo
-    let sheetBefore = null;
-    const fmtScore = (n) => (n === null || n === undefined ? '' : Number(n).toLocaleString());
-    function showSheetScores(scores) {
-      const ol = document.getElementById('sheet-scores');
-      ol.replaceChildren(
-        ...scores.map((p) => {
-          const li = document.createElement('li');
-          const name = document.createElement('span');
-          name.textContent = p.name;
-          const score = document.createElement('span');
-          score.className = 'nominate-sheet-score';
-          score.textContent = fmtScore(p.score);
-          li.append(name, score);
-          return li;
-        }),
-      );
-      ol.hidden = !scores.length;
-      document.getElementById('sheet-result').hidden = false;
-    }
-    document.getElementById('btn-sheet-undo').addEventListener('click', () => {
-      if (sheetBefore === null) return;
-      entries = sheetBefore;
-      openRow = -1;
-      sheetBefore = null;
-      document.getElementById('sheet-result').hidden = true;
-      document.getElementById('sheet-status').textContent = t('nominate.sheet_undone');
-      render();
     });
 
     // "Now" / "If KW won" while the battle is pending

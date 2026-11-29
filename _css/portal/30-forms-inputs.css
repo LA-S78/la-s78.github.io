@@ -380,42 +380,116 @@
 .nominate-add-status[hidden] {
   display: none;
 }
+/* Paste a list · Fill from sheet · Add/Edit sheet: three contained buttons on one line
+   (owner, 2026-11-29); the one whose panel is open is lit; their panels open underneath */
 .nominate-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px 14px;
-  margin: 8px 2px 0;
-  font-size: 0.8rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
 }
-.nominate-paste {
-  flex-basis: auto;
-}
-.nominate-paste[open] {
-  flex-basis: 100%;
-}
-.nominate-paste summary,
-.nominate-link-btn {
+.nominate-tool {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 0;
+  min-width: 0;
+  min-height: var(--control-standard, 32px);
+  padding: 0 6px;
   font: inherit;
-  color: var(--accent-text);
-  background: none;
-  border: 0;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--text-main);
+  background: var(--overlay-5);
+  border: 1px solid var(--border-color);
+  border-radius: var(--control-radius, 6px);
   cursor: pointer;
-  list-style: none;
 }
-.nominate-paste summary::-webkit-details-marker {
+.nominate-tool > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nominate-tool svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+@media (hover: hover) {
+  .nominate-tool:hover:not(:disabled) {
+    border-color: var(--accent-color);
+  }
+}
+.nominate-tool.active {
+  color: var(--accent-text);
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 18%, transparent);
+}
+.nominate-tool:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+/* Phones: no icons, so the three names fit */
+@media (max-width: 480px) {
+  .nominate-tool svg {
+    display: none;
+  }
+}
+.nominate-panel {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+}
+.nominate-panel[hidden] {
   display: none;
 }
-.nominate-paste textarea {
+.nominate-panel textarea {
   display: block;
   width: 100%;
+  height: auto;
+  min-height: 120px;
   box-sizing: border-box;
-  margin: 6px 0;
-  min-height: 0;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+.nominate-panel .nominate-sheet-now {
+  margin: 0 0 6px;
+}
+/* What a fill or paste did, with Undo and × (owner, 2026-11-29) */
+.nominate-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 10px 0 0;
+  text-align: left;
+}
+.nominate-notice[hidden] {
+  display: none;
+}
+.nominate-notice-text {
+  flex: 1;
+  min-width: 12em;
+}
+.nominate-notice-undo[hidden] {
+  display: none;
+}
+.nominate-notice-close {
+  margin-left: auto;
+  padding: 0 4px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.nominate-notice-close:hover {
+  color: var(--text-main);
 }
 .nominate-summary {
   margin: 10px 0 6px;
@@ -581,59 +655,14 @@
   color: var(--text-muted);
 }
 
-/* Nominations: "Fill from sheet" under the list (2026-11-27) */
-.nominate-sheet {
-  display: grid;
-  gap: 6px;
-  margin-top: 8px;
-}
-.nominate-sheet > .btn {
-  justify-self: start;
-}
-.nominate-sheet input[type='url'] {
-  width: 100%;
-  margin-top: 6px;
-}
+/* Nominations: where the sheet's list is, in the sheet panel */
 .nominate-sheet-now {
   display: block;
-  margin-left: 1.1em;
   font-size: 0.8rem;
   opacity: 0.8;
 }
 .nominate-sheet-now:empty {
   display: none;
-}
-.nominate-sheet-result {
-  display: grid;
-  gap: 6px;
-  justify-items: start;
-}
-.nominate-sheet-result[hidden] {
-  display: none;
-}
-.nominate-sheet-scores {
-  margin: 0;
-  padding-left: 1.6em;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  columns: 2 14em;
-  column-gap: 2em;
-  width: 100%;
-}
-.nominate-sheet-scores li {
-  break-inside: avoid;
-}
-.nominate-sheet-scores li > span:first-child {
-  color: var(--text-main);
-}
-.nominate-sheet-score {
-  margin-left: 0.5em;
-  font-variant-numeric: tabular-nums;
-}
-.nominate-sheet summary {
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: var(--text-muted);
 }
 
 /* Registration: the server's channels and roles to pick from (portal/register.html) */
@@ -761,20 +790,4 @@
 }
 .nominate-chest-view[hidden] {
   display: none;
-}
-/* Fill from sheet greyed out until a sheet is linked; the picker opens under the links */
-.nominate-link-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.nominate-sheet-panel {
-  padding: 10px;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-}
-.nominate-sheet-panel[hidden] {
-  display: none;
-}
-.nominate-sheet-panel .nominate-sheet-now {
-  margin: 0 0 6px;
 }
