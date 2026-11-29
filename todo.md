@@ -11,8 +11,8 @@ _Last tidied: 29 November 2026. Decisions behind finished work are in `docs/DECI
 
 ## 🚧 Active (next up)
 
-- [ ] **Map plans as a link** (next, 2026-11-29): share a map plan's markers as `map.html#plan=…`, with no saving on the server. (Also listed under Mid Priority.)
-- [ ] **Code layout review** (owner question, 2026-11-29): the 12-function limit put many tools' helpers side by side in `api/`; check whether each file's job is clear, and tidy only if it isn't.
+- [x] **Map plans as a link** (2026-11-29): Share plan in Planner Mode; the link opens the plan in Planner Mode on another device, with no saving on the server.
+- [x] **Code layout review** (owner question, 2026-11-29): `docs/API-MAP.md`, `/api/colors` folded into `/api/state` (10 of 12 functions), clearer helper names (#358, #359).
 
 Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 1,000 requests a day; today the site uses about one per alliance per hour, only when a page is opened.
 
@@ -93,8 +93,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 - [x] **Your alliance highlighted across the site (owner idea, 2026-11-15)** — the signed-in reader's alliance glows in the calendar's rotation, the Alliance standings, the rewards tool and the map's buff summary (#160, #161, #171).
 - [x] **Alliance pictures** — R4/R5 send a card picture and a banner from the dashboard (crop with drag and zoom, 3 a day); a Steward approves them privately from Discord; approved pictures show on the Capitol Rotation cards, the NAP Ranks rows and the calendar's Capitol holder box, fading in once loaded (#178–#180, #207, #209, #210). Stored privately in Vercel Blob.
 - [x] **Telling alliances apart** — letter case counts, accents don't: RâvN and RÂVN are two alliances everywhere (pictures, dashboards, calendar scopes, reminders, sign-in, `/rank`, map, blacklist), while RAVN is still RÂVN (#199).
-- [ ] **Map Plan Import / Export**
-  - Share map marker drawings as a link (`map.html#plan=...`), with no database writes.
+- [x] **Map Plan Import / Export** — Share plan in Planner Mode gives a link (`alliance.html?plan=…#nap-territory`), with no database writes.
 
 - [x] **Own service worker (`sw.js`)** (owner decision, 2026-11-13): replaced Workbox 4.3.1, which every visitor's browser downloaded from Google's servers unchecked, with the site's own plain worker (no outside script; a build check keeps it that way). Same jobs: offline app shell (only changed files re-downloaded on an update; Workbox's saved copy reused on the switch, so phones don't download the site again), image store, live data, offline Home fallback, update toast. Pages are saved under their plain address, so `?__WB_REVISION__=…` no longer appears in the address bar. A phone saves only its reader's language plus the pages it opens (first visit 10.9 → 5.1 MB); an update refreshes every saved page, including visited pages in other languages.
 - [ ] **Retire the old-page rescue in `sw.js`** (section 6, about 40 lines) a few weeks after November 2026, once no phone runs pages from before the update toast.

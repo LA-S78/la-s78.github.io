@@ -649,6 +649,127 @@ function savedPlan() {
   }
 }
 
+// ==========================================================================
+// SHARING A PLAN AS A LINK (owner, 2026-11-29)
+// ==========================================================================
+// "Share plan" copies a link with the plan's changes in its address (?plan=City:TAG,…; "-"
+// for Unclaimed); nothing is saved on the server. Opening it turns Planner Mode on with that
+// plan, after asking if it would replace a different plan already on the device. Tags are
+// kept as written in the plan (a link is for planning now, not for keeping).
+
+/** The plan's changes: [[cityId, owner]] where the plan differs from the live map. */
+function planChanges() {
+  const plan = draftState ? draftState.territory_ownership || {} : savedPlan();
+  const out = [];
+  for (const city of cities) {
+    const entry = plan[city.id];
+    if (!entry) continue;
+    const owner = typeof entry === 'string' ? entry : entry.owner || 'Unclaimed';
+    if (owner !== (city.owner || 'Unclaimed')) out.push([city.id, owner]);
+  }
+  return out;
+}
+
+/** The link to the plan: this page, the plan in the address, and the map's section. */
+export function planLink() {
+  const code = planChanges()
+    .map(
+      ([id, owner]) =>
+        `${encodeURIComponent(id)}:${owner === 'Unclaimed' ? '-' : encodeURIComponent(owner)}`,
+    )
+    .join(',');
+  const url = new URL(window.location.href);
+  url.search = '';
+  const section = document.getElementById('map-container')?.closest('section[id]');
+  url.hash = section ? section.id : '';
+  return `${url.origin}${url.pathname}?plan=${code}${url.hash}`;
+}
+
+let shareStatusTimer = null;
+function showShareStatus(text) {
+  const el = document.getElementById('plan-share-status');
+  if (!el) return;
+  el.textContent = text;
+  clearTimeout(shareStatusTimer);
+  shareStatusTimer = setTimeout(() => (el.textContent = ''), 8000);
+}
+
+/** Share plan: the phone's share sheet (Discord and the rest), else copied to the clipboard. */
+export async function sharePlan() {
+  if (!planChanges().length) return;
+  const link = planLink();
+  try {
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ title: document.title, url: link });
+      return;
+    }
+    await navigator.clipboard.writeText(link);
+    showShareStatus(tm('share_copied'));
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // the share sheet closed
+    window.prompt(tm('share_copy_prompt'), link);
+  }
+}
+
+/**
+ * A plan link opened on this page: its changes become this device's plan and Planner Mode is
+ * turned on (checkAndRestoreMapDraft then shows it). The link's part of the address is
+ * removed either way, so reloading doesn't ask again.
+ */
+function takeSharedPlan() {
+  const match = window.location.search.match(/[?&]plan=([^&#]*)/);
+  if (!match) return;
+  const params = new URLSearchParams(window.location.search);
+  params.delete('plan');
+  const rest = params.toString();
+  history.replaceState(
+    history.state,
+    '',
+    `${window.location.pathname}${rest ? `?${rest}` : ''}${window.location.hash}`,
+  );
+
+  const ids = new Set(cities.map((c) => c.id));
+  const live = new Map(cities.map((c) => [c.id, c.owner || 'Unclaimed']));
+  const plan = {};
+  let unreadable = false;
+  for (const part of match[1].split(',')) {
+    if (!part) continue;
+    const [rawId, rawOwner] = part.split(':');
+    let id;
+    let owner;
+    try {
+      id = decodeURIComponent(rawId || '');
+      owner = rawOwner === '-' ? 'Unclaimed' : decodeURIComponent(rawOwner || '').trim();
+    } catch (e) {
+      unreadable = true;
+      continue;
+    }
+    // A territory this map has, and something that looks like a tag
+    if (!ids.has(id) || !owner || owner.length > 12 || /[\u0000-\u001f<>"]/.test(owner)) {
+      unreadable = true;
+      continue;
+    }
+    plan[id] = { owner };
+  }
+  const changes = Object.entries(plan).filter(([id, e]) => e.owner !== live.get(id)).length;
+  if (!changes) {
+    showShareStatus(tm(unreadable ? 'share_invalid' : 'share_nothing'));
+    return;
+  }
+  // A different plan already on this device: ask before replacing it
+  const mine = planChanges();
+  const same = mine.length === changes && mine.every(([id, owner]) => plan[id]?.owner === owner);
+  if (mine.length && !same && !confirm(tm('share_replace'))) {
+    return;
+  }
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
+    localStorage.setItem(PLANNER_ON_KEY, '1');
+  } catch (e) {}
+  showShareStatus(window.tn('map_planner.share_loaded', changes));
+  document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
+}
+
 /** How many territories the plan changes (compared with the live map). */
 function planChangeCount() {
   const plan = draftState ? draftState.territory_ownership || {} : savedPlan();
@@ -782,6 +903,8 @@ export function syncPlannerControls() {
   }
   const discard = document.getElementById('btn-discard-plan');
   if (discard) discard.disabled = !isPlannerActive || count === 0;
+  const share = document.getElementById('btn-share-plan');
+  if (share) share.disabled = !isPlannerActive || count === 0;
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput) overrideInput.disabled = !isPlannerActive || showingLive;
 }
@@ -1024,6 +1147,14 @@ export function bindMapControls(svgRoot = null) {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       showLiveMap(live, svgRoot || getSvgRoot());
+    });
+  }
+  const btnShare = document.getElementById('btn-share-plan');
+  if (btnShare && !btnShare.dataset.bound) {
+    btnShare.dataset.bound = 'true';
+    btnShare.addEventListener('click', (e) => {
+      e.preventDefault();
+      sharePlan();
     });
   }
   if (btnDiscard && !btnDiscard.dataset.bound) {
@@ -1526,6 +1657,7 @@ export function enableMapHighlighting(svgRoot = null) {
  */
 export function checkAndRestoreMapDraft(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
+  takeSharedPlan();
   let on = null;
   try {
     on = localStorage.getItem(PLANNER_ON_KEY);
