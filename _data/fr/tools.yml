@@ -204,18 +204,18 @@ caravan:
   this_player: ce joueur
   confirm_new_week: Démarrer une nouvelle semaine ? Tout le monde retourne dans les disponibles (les noms et heures restent).
 chart_editor:
-  edit_title: Modifier le graphique ou le tableau
+  edit_title: Modifier le graphique ou tableau
   new_title: Nouveau graphique ou tableau
   type: Type
   type_bar: Barres
-  type_line: Ligne
+  type_line: Lignes
   type_pie: Secteurs
   type_progress: Progression
   type_table: Tableau
   title: Titre
-  title_example: ex. Scores du Duel d'Alliances
+  title_example: 'ex. : scores du Duel d''Alliances'
   note: Explication
-  note_example: ex. Minimum 15M de points de Duel requis avant la réinitialisation du vendredi
+  note_example: 'ex. : minimum 15 M de points de Duel requis avant la réinitialisation du vendredi'
   who_sees: Qui peut le voir
   officers_only: Officiers uniquement (R4/R5)
   all_members: Tous les membres de l'alliance
@@ -223,43 +223,43 @@ chart_editor:
   data_source: Source des données
   paste: Coller un tableau
   link: Lien Google Sheet / Doc
-  paste_help: Copiez les cellules de Google Sheets ou Excel (la ligne d'en-tête d'abord) et collez-les ici.
-  tab_name: Nom de l'onglet (facultatif)
+  paste_help: Copiez les cellules depuis Google Sheets ou Excel (ligne d'en-tête d'abord) et collez-les ici.
+  tab_name: Nom de l'onglet (optionnel)
   tab: Onglet
   order: Ordre
   order_sheet: Comme dans la feuille
   order_desc: Le plus haut d'abord
   order_asc: Le plus bas d'abord
-  order_asc_help: Le plus bas d'abord exclut les lignes vides dans les colonnes affichées (ceux qui n'ont pas participé).
+  order_asc_help: Le plus bas d'abord omet les lignes vides dans les colonnes affichées (ceux qui n'ont pas participé).
   limit: Afficher
   limit_all: Tous
-  tabs_on: Même plage provenant de plusieurs onglets (un onglet par semaine, par exemple)
+  tabs_on: Même plage depuis plusieurs onglets (un onglet par semaine, par exemple)
   tabs_pattern: Noms d'onglets comme
-  tabs_count: Nouveaux onglets à lire
+  tabs_count: Nombre d'onglets récents à lire
   tabs_match: "{n} onglets correspondent : {names}."
-  tabs_reads: Lit les {n} plus récents, de {oldest} à {newest}.
-  tabs_none: 'Aucun onglet ne correspond. # est n''importe quel nombre, * est n''importe quoi : "#/# *" correspond à "06/14 Duel".'
+  tabs_reads: Lit les {n} plus récents, du plus ancien ({oldest}) au plus récent ({newest}).
+  tabs_none: 'Aucun onglet ne correspond. # représente n''importe quel chiffre, * n''importe quoi : "#/# *" correspond à "06/14 Duel".'
   tabs_read: Lit {n} onglets ; le plus récent est {newest}.
   finding_tabs: Recherche des onglets de la feuille…
   reading_tabs: Lecture de {n} onglets depuis Google… cela peut prendre jusqu'à 20 secondes.
   tabs_skipped: 'Impossible de lire : {names}.'
   view_start: Les spectateurs commencent sur
-  view_help: Les spectateurs peuvent basculer entre les vues au-dessus du graphique.
-  compare: 'Permettre aux spectateurs de comparer : deux noms, ou un nom avec le top ou le bottom 5'
-  compare_pie: Permettre aux spectateurs de comparer deux noms (ou le top ou le bottom 5) dans leur propre graphique à secteurs
-  compare_line: Permettre aux spectateurs de comparer les lignes de deux noms (ou un nom avec le top ou le bottom 5 de chaque semaine)
-  grid_help: 'Faites glisser sur le tableau pour le sélectionner (sur mobile : touchez un coin, puis le coin opposé). La première ligne est l''en-tête. Puis touchez une lettre de colonne pour en faire les libellés, ou une colonne de nombres.'
+  view_help: Les spectateurs peuvent changer de vue au-dessus du graphique.
+  compare: 'Laisser les spectateurs comparer : deux noms, ou un nom avec le top/bottom 5 ou la moyenne'
+  compare_pie: Laisser les spectateurs comparer deux noms (ou le top/bottom 5, ou la moyenne) comme un secteur à part
+  compare_line: Laisser les spectateurs comparer les lignes de deux noms (ou un nom avec le top/bottom 5 de chaque semaine, ou sa moyenne)
+  grid_help: 'Faites glisser sur le tableau pour le sélectionner (sur mobile : touchez un coin, puis le coin opposé). La première ligne est l''en-tête. Touchez ensuite une lettre de colonne pour en faire les étiquettes, ou une colonne de chiffres.'
   grid_tap_second: Touchez maintenant le coin opposé du tableau.
   grid_mode: Cliquer sur une lettre de colonne définit
-  grid_labels: Libellés
-  grid_numbers: Nombres
+  grid_labels: Étiquettes
+  grid_numbers: Chiffres
   grid_more: Seules les 200 premières lignes et 60 colonnes sont affichées ici ; une plage peut aller plus loin.
-  range: Plage, ex. A1:D20 (facultatif)
+  range: 'Plage, ex. : A1:D20 (optionnel)'
   doc_table: Quel tableau dans le Doc (1, 2…)
   load: "⤓ Charger depuis Google"
   loading: "⤓ Chargement…"
-  link_help: 'Sheets : Partager → « Tous les utilisateurs disposant du lien » (ou Fichier → Partager → Publier sur le Web). Docs : Fichier → Partager → Publier sur le Web. « Synchroniser maintenant » sur la carte récupère les derniers chiffres plus tard.'
-  load_first: Chargez d'abord la feuille (⤓ Charger depuis Google).
+  link_help: 'Sheets : Partager → “Tous les utilisateurs disposant du lien” (ou Fichier → Partager → Publier sur le Web). Docs : Fichier → Partager → Publier sur le Web. “Synchroniser maintenant” sur la carte récupère les derniers chiffres plus tard.'
+  load_first: Chargez la feuille d'abord (⤓ Charger depuis Google).
   preview: Prévisualisation
   preview_empty: Collez un tableau ci-dessus pour voir le graphique.
   size: "{rows} × {columns}"
@@ -268,45 +268,45 @@ chart_editor:
   columns_one: "{n} colonne"
   columns_other: "{n} colonnes"
   at_most_500: "(500 au maximum)"
-  labels: Noms (libellés)
-  numbers_to_show: Nombres à afficher
+  labels: Noms (étiquettes)
+  numbers_to_show: Chiffres à afficher
   labels_swapped: Noms (une ligne ou barre chacun)
-  swap_line: "⇄ Inverser lignes et colonnes : une ligne par ligne, les colonnes en bas"
-  swap_bar: "⇄ Inverser lignes et colonnes : les colonnes comme barres, une couleur par ligne"
+  swap_line: "⇄ Inverser lignes et colonnes : une ligne par rangée, les colonnes le long du bas"
+  swap_bar: "⇄ Inverser lignes et colonnes : les colonnes en tant que barres, une couleur par rangée"
   swap_help: 'Pour les feuilles avec une ligne par joueur et une colonne par semaine : cochez ceci pour suivre les joueurs au fil des semaines.'
   rows_to_draw: Lignes à dessiner (jusqu'à 6)
   rows_filter: Trouver un nom…
   rows_count: "{n} sur 6 choisis"
   columns_along: Colonnes le long du bas (dans l'ordre de la feuille)
-  numbers: Nombres
-  several_columns: Plusieurs colonnes de nombres
+  numbers: Chiffres
+  several_columns: Plusieurs colonnes de chiffres
   side_by_side: Côte à côte
-  stacked_totals: 'Empilé : totaux'
-  stacked_percent: 'Empilé : chaque barre à 100%'
+  stacked_totals: 'Empilés : totaux'
+  stacked_percent: 'Empilés : chaque barre à 100 %'
   vertical: Barres verticales
   vertical_leaderboard: Barres verticales (au lieu d'un classement)
   traffic_columns: 'Rouge → jaune → vert (bas → haut) : première colonne rouge, dernière verte'
-  traffic_size: 'Rouge → jaune → vert (bas → haut) : par rang, haut en vert'
+  traffic_size: 'Rouge → jaune → vert (bas → haut) : par rang, top vert'
   traffic_reverse: 'Inversé : bas est bon (vert), haut est mauvais (rouge)'
-  traffic_target: Rouge → jaune → vert selon la proximité de chacun avec la cible
+  traffic_target: Rouge → jaune → vert selon la proximité de chacun par rapport à la cible
   traffic_target_reverse: 'Inversé : plus loin en dessous de la cible est meilleur'
   donut: Donut (anneau)
-  target: Cible pour tous
-  target_example: ex. 15M ou 15000000
+  target: Cible pour tout le monde
+  target_example: 'ex. : 15 M ou 15000000'
   target_column: "…ou une colonne de cibles"
-  use_number_above: "(utiliser le nombre ci-dessus)"
-  highlight_where: Mettre en surbrillance les lignes où
-  no_highlight: "(pas de surbrillance)"
+  use_number_above: "(utiliser le chiffre au-dessus)"
+  highlight_where: Surligner les lignes où
+  no_highlight: "(aucun surlignage)"
   at_least: est au moins
-  at_least_example: ex. 300M
+  at_least_example: 'ex. : 300 M'
 charts:
   column: Colonne {n}
-  no_numbers: Aucun chiffre à représenter dans la colonne choisie.
-  no_numbers_shown: Aucun chiffre encore pour la sélection ci-dessous. Appuyez sur un nom pour l'afficher à nouveau, ou sur un autre pour l'ajouter.
-  line_two_rows: Un graphique linéaire nécessite au moins deux lignes.
-  line_two_columns: Un graphique linéaire nécessite au moins deux colonnes en bas.
-  no_positive: Aucun nombre positif à représenter dans la colonne choisie.
-  no_targets: Aucun nombre (ou objectif) à comparer.
+  no_numbers: Aucun chiffre à mettre en graphique dans la colonne choisie.
+  no_numbers_shown: Aucun chiffre encore pour ce qui est sélectionné ci-dessous. Touchez un nom pour le réafficher, ou un autre pour l'ajouter.
+  line_two_rows: Une ligne nécessite au moins deux rangées.
+  line_two_columns: Une ligne nécessite au moins deux colonnes le long du bas.
+  no_positive: Aucun chiffre positif à mettre en graphique dans la colonne choisie.
+  no_targets: Aucun chiffre (ou cible) à comparer.
   no_table: Aucun tableau pour le moment.
   unknown_type: Type de graphique inconnu.
   draw_failed: Ce graphique n'a pas pu être dessiné ({error}).
@@ -316,19 +316,19 @@ charts:
   total_value: 'Total : {value}'
   share_of_all: "{value} · {share} du total"
   value_of_target: "{value} sur {target}"
-  to_go: 'Restant : {value}'
-  target_reached: Objectif atteint ✓
-  done: "✓ Terminé"
-  reached_target: "{done} sur {total} ont atteint l'objectif"
+  to_go: 'Reste à faire : {value}'
+  target_reached: Cible atteinte ✓
+  done: "✓ Fait"
+  reached_target: "{done} sur {total} ont atteint la cible"
   search: Rechercher…
   search_label: Rechercher dans ce tableau
-  matching: "{n} correspondance(s)"
+  matching: "{n} correspondant"
   show_all: Afficher les {n}
   show_all_rows: Afficher les {n} lignes
   show_fewer: Afficher moins
   first_rows: Affichage des {shown} premières lignes sur {n}.
-  hint_bar: Appuyez ou survolez une barre
-  hint_bar_key: Appuyez ou survolez une barre. Appuyez sur un nom dans la légende pour afficher uniquement celui-ci.
+  hint_bar: Touchez ou survolez une barre
+  hint_bar_key: Touchez ou survolez une barre. Touchez un nom dans la légende pour ne voir que celui-là.
   views: Vues
   view_latest: Onglet le plus récent
   view_weeks: Totaux par onglet
@@ -338,21 +338,22 @@ charts:
   view_total: Total de {n} onglets
   view_chart: Graphique
   view_compare: Comparer
-  search_names: Saisir un nom…
+  search_names: Tapez un nom…
   no_match: Aucun nom ne correspond.
   view_tab: Onglet à afficher
   compare_first: Premier nom
   compare_second: Deuxième nom
   compare_top: Top {n} (moyenne)
-  compare_bottom: Bas {n} (moyenne)
+  compare_bottom: Bottom {n} (moyenne)
+  compare_average: Moyenne (tout le monde)
   pair_left: 'Gauche : {name}'
   share_of_column: "{name} : {share} du total"
   pair_right: 'Droite (estompé) : {name}'
-  flip_to_asc: "⇅ Plus bas d'abord"
-  flip_to_desc: "⇅ Plus haut d'abord"
-  hint_line: Appuyez ou survolez une semaine
-  hint_pie: Appuyez ou survolez une part
-  hint_progress: Appuyez ou survolez une ligne
+  flip_to_asc: "⇅ Le plus bas d'abord"
+  flip_to_desc: "⇅ Le plus haut d'abord"
+  hint_line: Touchez ou survolez une semaine
+  hint_pie: Touchez ou survolez un secteur
+  hint_progress: Touchez ou survolez une ligne
 nominate:
   page_title: Nominations de récompenses
   name_ok: Dans la liste des membres de [{tag}]
