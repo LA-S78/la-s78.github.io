@@ -278,62 +278,35 @@ export async function handleNominateCommand(ctx) {
     );
     const nominateUrl = `https://${resolvedHost}/nominate.html?token=${token}`;
 
-    // 3. The message
+    // 3. The message (owner, 2026-11-29: short; the page explains the rest). The chest counts
+    // as the game's colours: gold, purple, blue.
     const set1 = chestsNow.standard;
     const set2 = chestsIfWon.kingdom_war;
     const result = rewardsData.period?.result;
-    const set2Counts = {
-      gold: set2.commanders_will,
-      purple: set2.loyal_servant,
-      blue: set2.followers_heart,
-    };
-    const set2Text = !period.kwWeek
-      ? say('bot_nominate.no_kw')
-      : result === 'won'
-        ? say('bot_nominate.won', set2Counts)
-        : result === 'lost'
-          ? say('bot_nominate.lost')
-          : say('bot_nominate.waiting', {
-              ...set2Counts,
-              time: `<t:${unix(period.battleEndsAt)}:t>`,
-            });
-
-    const fields = [
-      {
-        name: say('bot_nominate.commendation'),
-        value: say('bot_nominate.commendation_line', {
-          gold: set1.commanders_will,
-          purple: set1.loyal_servant,
-          blue: set1.followers_heart,
-        }),
-        inline: false,
-      },
-      { name: say('bot_nominate.battle_reward'), value: set2Text, inline: false },
+    const chests = (c) =>
+      say('bot_nominate.chests', {
+        gold: c.commanders_will,
+        purple: c.loyal_servant,
+        blue: c.followers_heart,
+      });
+    const lines = [
+      say('bot_nominate.summary', { rank, relative: `<t:${unix(period.closesAt)}:R>` }),
+      say('bot_nominate.commendation', { chests: chests(set1) }),
     ];
-
-    if (quotaData.hasBuyoutBonus) {
-      fields.push({
-        name: say('bot_nominate.buyout_title'),
-        value: say('bot_nominate.buyout_text', {
-          threat: quotaData.buyoutDetails?.threat || say('bot_nominate.buyout_default_threat'),
-        }),
-        inline: false,
-      });
-    } else if (quotaData.isWloDeducted) {
-      fields.push({
-        name: say('bot_nominate.funds_title'),
-        value: say('bot_nominate.funds_text'),
-        inline: false,
-      });
+    if (period.kwWeek) {
+      lines.push(
+        result === 'won'
+          ? say('bot_nominate.battle_won', { chests: chests(set2) })
+          : result === 'lost'
+            ? say('bot_nominate.battle_lost')
+            : say('bot_nominate.battle_pending', {
+                chests: chests(set2),
+                time: `<t:${unix(period.battleEndsAt)}:t>`,
+              }),
+      );
     }
-
-    fields.push({
-      name: say('bot_nominate.how_title'),
-      value:
-        say('bot_nominate.how_text') +
-        (period.kwWeek && result === 'pending' ? `\n${say('bot_nominate.how_waiting')}` : ''),
-      inline: false,
-    });
+    if (quotaData.hasBuyoutBonus) lines.push(say('bot_nominate.buyout'));
+    else if (quotaData.isWloDeducted) lines.push(say('bot_nominate.funds_buyout'));
 
     return res.status(200).json({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
@@ -345,13 +318,7 @@ export async function handleNominateCommand(ctx) {
               tag: matchedAllianceTag,
             }),
             color: quotaData.hasBuyoutBonus ? 0xef4444 : result === 'won' ? 0x8f0000 : 0xb8975a,
-            description: say('bot_nominate.summary', {
-              rank,
-              until: `<t:${unix(period.closesAt)}:F>`,
-              relative: `<t:${unix(period.closesAt)}:R>`,
-            }),
-            fields,
-            footer: { text: say('bot_common.link_expires_24h') },
+            description: lines.join('\n'),
           },
         ],
         components: [
