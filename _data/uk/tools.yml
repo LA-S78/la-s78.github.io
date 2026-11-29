@@ -2,6 +2,7 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
+  disclaimer: 'LA-S78 — це фанатський громадський проєкт для гри Last Asylum: Plague. Він не є офіційним вебсайтом 37Games і не пов''язаний з Last Asylum: Plague. Назви ігор та художні твори належать їхнім власникам. Актуальні ігрові дані з {tracker}.'
   sign_in_discord: Увійти через Discord
   sign_in_again: Увійти знову
   not_saved: 'Не збережено: {error}'
@@ -12,8 +13,6 @@ common:
   delete: Видалити
   remove: Прибрати
   undo: Скасувати дію
-  move_up: Перемістити вгору
-  move_down: Перемістити вниз
   copied: "✓ Скопійовано"
   optional: "(необов'язково)"
   now: зараз
@@ -25,15 +24,15 @@ common:
   off_week: Тиждень без подій
   kw_week: Тиждень Війни Королівств {n}
   copy: Копіювати
-  set_one: Подяка Короля
-  set_two: Нагорода Короля Битви
+  set_one: King's Commendation
+  set_two: King of Battle Reward
   chests:
-    commanders_will: Воля Командира
-    loyal_servant: Вірний Слуга
-    followers_heart: Серце Послідовника
-    honor_vanguard: Авангард Честі
-    fearless_hero: Безстрашний Герой
-    logistics_support: Логістична підтримка
+    commanders_will: Воля командира
+    loyal_servant: Вірний слуга
+    followers_heart: Серце послідовника
+    honor_vanguard: Авангард честі
+    fearless_hero: Безстрашний герой
+    logistics_support: Матеріально-технічне забезпечення
 dashboard:
   title: Дашборд Альянсу
   fold_show: Показати
