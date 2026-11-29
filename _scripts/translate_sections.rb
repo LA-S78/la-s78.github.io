@@ -93,6 +93,56 @@ def same_shape?(en, tr, lang)
   end
 end
 
+# What's wrong with a reply, for the log (nil when it matches): the first key that differs.
+def shape_problem(en, tr, lang, path = '')
+  case en
+  when Hash
+    return "#{path.empty? ? 'the section' : path} isn't a group of texts" unless tr.is_a?(Hash)
+    keys = tr.keys.map(&:to_s)
+    missing = en.keys.map(&:to_s) - keys
+    return "#{path}#{missing.first} is missing" unless missing.empty?
+    extra = keys - en.keys.map(&:to_s) - extra_plural_keys(en, lang)
+    return "#{path}#{extra.first} isn't in the English" unless extra.empty?
+    (keys - en.keys.map(&:to_s)).each do |few|
+      problem = shape_problem(en[few.sub(/_few\z/, '_other')], tr[few], lang, "#{path}#{few}")
+      return problem if problem
+    end
+    en.each do |k, v|
+      problem = shape_problem(v, tr[k.to_s], lang, "#{path}#{k}.")
+      return problem if problem
+    end
+    nil
+  when Array
+    return "#{path.chomp('.')} has #{tr.is_a?(Array) ? tr.length : 'no'} items, not #{en.length}" unless tr.is_a?(Array) && tr.length == en.length
+    en.each_with_index do |v, i|
+      problem = shape_problem(v, tr[i], lang, "#{path}#{i}.")
+      return problem if problem
+    end
+    nil
+  when String
+    key = path.chomp('.')
+    return "#{key} is empty" unless tr.is_a?(String) && !tr.strip.empty?
+    return nil if placeholders(tr) == placeholders(en)
+
+    "#{key} has #{placeholders(tr).join(' ').then { |p| p.empty? ? 'no placeholders' : p }}, " \
+      "not #{placeholders(en).join(' ').then { |p| p.empty? ? 'none' : p }}"
+  else
+    tr == en ? nil : "#{path.chomp('.')} differs"
+  end
+end
+
+# Gemini sometimes adds a `_few` form beside a key that only looks like a plural (set_one /
+# set_two, expires_one / expires_days: no `_other`), which used to make the whole section fail
+# on every run (owner report, 2026-11-29). Such stray forms are dropped from the reply.
+def drop_stray_few(en, tr, lang)
+  return tr unless en.is_a?(Hash) && tr.is_a?(Hash)
+  allowed = en.keys.map(&:to_s) + extra_plural_keys(en, lang)
+  tr.each_with_object({}) do |(k, v), out|
+    next if k.to_s.end_with?('_few') && !allowed.include?(k.to_s)
+    out[k] = en.key?(k) ? drop_stray_few(en[k], v, lang) : v
+  end
+end
+
 def glossary_for(lang)
   terms = JSON.parse(File.read('_data/terminology.json'))['enforced_terms'] rescue {}
   terms.filter_map { |en, by| "#{en} = #{by[lang]}" if by.is_a?(Hash) && by[lang] }.join('; ')
@@ -101,7 +151,9 @@ end
 def prompt_for(sections, lang)
   plural = if FEW_PLURAL.include?(lang)
              "For every pair of keys ending in _one and _other, also add a key ending in _few " \
-               "(the form for 2–4, e.g. \"3 строки\"); _other is then the form for 5 and more."
+               "(the form for 2–4, e.g. \"3 строки\"); _other is then the form for 5 and more. " \
+               "Add _few only where both the _one and the _other key exist (set_one and set_two, " \
+               "for example, are two different names, not a plural)."
            else
              'Keys ending in _one and _other are the singular and plural of the same text.'
            end
@@ -181,6 +233,11 @@ FILES.each do |name|
   end
 end
 overrides = (File.exist?(OVERRIDES_FILE) && YAML.load_file(OVERRIDES_FILE)) || {}
+(overrides || {}).each do |lang, sections|
+  (sections || {}).each_key do |section|
+    puts "  ⚠️ override #{lang}.#{section}: no such section in the English files; not used" unless seen[section]
+  end
+end
 
 if ADOPT
   FILES.each do |name|
@@ -239,11 +296,13 @@ FILES.each do |name|
       calls += 1
       reply = ask_gemini(todo, lang)
       todo.each do |section, value|
-        if same_shape?(value, reply[section], lang)
-          translated[section] = reply[section]
+        answer = drop_stray_few(value, reply[section], lang)
+        problem = shape_problem(value, answer, lang)
+        if problem.nil?
+          translated[section] = answer
           state["#{name}/#{lang}/#{section}"] = fingerprint(value)
         else
-          puts "  ⚠️ #{lang}/#{section}: reply didn't match the English keys or placeholders; kept as it was"
+          puts "  ⚠️ #{lang}/#{section}: reply didn't match the English (#{problem}); kept as it was"
         end
       end
     end
@@ -253,7 +312,9 @@ FILES.each do |name|
       value = translated.key?(section) ? translated[section] : current[section]
       out[section] = Marshal.load(Marshal.dump(value)) unless value.nil?
     end
-    apply_overrides(merged, english, overrides[lang] || {}, lang, lang)
+    # Only this file's sections: the other file's fixes are applied when it's done
+    fixes = (overrides[lang] || {}).select { |section, _| english.key?(section) }
+    apply_overrides(merged, english, fixes, lang, lang)
     stale.each { |section| state.delete("#{name}/#{lang}/#{section}") }
 
     text = yaml_text(merged, source)
