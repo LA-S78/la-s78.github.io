@@ -607,3 +607,11 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* "Now" / "If KW won" above the list while the battle result is pending */
+.nominate-chest-view {
+  margin: 2px 0 8px;
+}
+.nominate-chest-view[hidden] {
+  display: none;
+}

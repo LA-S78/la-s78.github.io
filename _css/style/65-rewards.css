@@ -192,23 +192,10 @@
 }
 
 /* The King of Battle Reward set (Honor Vanguard, Fearless Hero, Logistics Support): the
-   same colours, outlined in the battle's red with crossed swords, so it reads at a glance
-   (owner, 2026-11-29) */
+   same colours with the square's own edge in the battle's red (owner, 2026-11-29), so the
+   two sets tell apart at a glance */
 .chest-glyph.kw {
-  position: relative;
-  outline: 2px solid var(--war-red);
-  outline-offset: 1px;
-}
-.chest-glyph.kw::after {
-  content: '⚔';
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 0.72em;
-  line-height: 1;
-  color: #fff;
-  text-shadow: 0 0 3px rgba(0, 0, 0, 0.9);
+  border: 2px solid #d23a3a;
 }
 
 .chest-glyph.crown {
