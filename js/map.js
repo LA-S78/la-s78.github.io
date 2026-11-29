@@ -1606,7 +1606,7 @@ export async function loadLiveMapState(svgRoot = null) {
   try {
     const fresh = Promise.all([
       fetch(`/api/state?scope=map&t=${Date.now()}`),
-      fetch('/api/colors'),
+      fetch('/api/state?scope=colors'),
     ]);
     // Meanwhile, this device's last copy of the map, dimmed with "Updating…"
     savedAt = await showSavedWhileLoading('/api/state?scope=map', fresh, container, async (res) => {

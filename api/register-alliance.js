@@ -1,4 +1,6 @@
 // api/register-alliance.js
+// /registerbot's portal: links an alliance's Discord server. Also hosts: lookup (the server's
+// channels and roles for the form). Map of every endpoint: docs/API-MAP.md.
 import { mayChangeDiscord } from './_discord_send.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifyToken } from './_tokens.js';

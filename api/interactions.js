@@ -1,6 +1,7 @@
 // api/interactions.js
 // The Discord bot's endpoint: checks Discord's signature, then hands each slash command and
 // button to its module (api/_bot_*.js). The modules hold the code that used to live here.
+// Map of every endpoint: docs/API-MAP.md.
 
 import { InteractionResponseType, InteractionType, verifyKey } from 'discord-interactions';
 import { handleCalendarCommand } from './_bot_calendar.js';

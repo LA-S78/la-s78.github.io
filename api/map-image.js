@@ -1,4 +1,6 @@
 // api/map-image.js
+// The territory map as a picture. Also hosts: ?card=, the calendar cards drawn for Discord
+// (api/_calendar_cards.js). Map of every endpoint: docs/API-MAP.md.
 import fs from 'fs';
 import { Resvg } from '@resvg/resvg-js';
 import rawSvg from './_map_svg.js';

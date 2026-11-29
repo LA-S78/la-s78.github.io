@@ -1,0 +1,56 @@
+# API map: which endpoint does what
+
+Vercel's free plan allows **12 server functions**: every file in `api/` whose name doesn't
+start with `_` is one (**10 used**, 2026-11-29). So most features don't get an endpoint of
+their own: they are an *action* or *query* on an existing one, and their code lives in
+helper files (`api/_*.js`, which don't count). This page is the one place that says where
+each feature is reached and where its code is. Keep it up to date when adding an action.
+
+Each endpoint's own header comment lists what it hosts too.
+
+## Endpoints
+
+| Endpoint | Its own job | Also hosts |
+|---|---|---|
+| `/api/state` (GET) | The site's public data: `?scope=all \| alliances \| map \| rewards \| version` | Alliance colours from Discord (`colors`), the Stats tab (`stats`, `stats-players`, `stats-player`), tracker lookups (`tracker`), caravan export for sheets (`caravan-export`) |
+| `/api/calendar` | GET: the calendar (events, rotation, milestones) | POST `check-reminders`: **the 5-minute timed job** (cron-job.org): Discord reminders, Top 4 race snapshots, the Stats daily snapshot, Sanctuary skins, spotting renamed alliances |
+| `/api/manage-event` (POST) | Calendar events: `create`, `edit`, `delete` | `roles` (a server's roles for "ping a role"), `optin` (an alliance's choice for a server-wide event's reminder); the Kingdom War battle's settings |
+| `/api/dashboard` | The Alliance Dashboard: GET, and POST `save-widget`, `delete-widget`, `move-widget`, `load-source`, `sync-widget`, `sync-data`, `sheet-tabs`, `sheet-grid` | `?steward=…`: **the Steward tools page** (overview, rename / swap / retire, tidy-up, player lookup, quota…); `?positions`: "My members" on the map; `nominate-link`; the Caravan Rotor (`caravan-add`, `caravan-link`, `caravan-suggest`, `caravan-key-create`, `caravan-key-revoke`); `roster-refresh` |
+| `/api/nominate` | Nominations for the reward period | `handout` (the King's console), `?pictures`, Fill from sheet (`sheet-tabs`, `sheet-grid`, `sheet-link`) |
+| `/api/proposal` | Planner proposals to the war room (`map`, `alliance`, `blacklist`, `rewards`, `override`; `add`, `buyout`) | **Alliance pictures**: upload, Steward review, removal, and serving (`/alliance-images/<file>`, a rewrite in `vercel.json`); **the game's frames and portraits** (`/game-art/<dir>/<file>`) |
+| `/api/map-image` (GET) | The territory map as a picture (`?view`, `?mode`) for `/map` in Discord | `?card=`: **the calendar cards** drawn for `/calendar` and reminders |
+| `/api/interactions` | The Discord bot: checks Discord's signature, then hands each command or button to its `api/_bot_*.js` file | — |
+| `/api/register-alliance` (POST) | `/registerbot`'s portal: links an alliance's Discord server | `lookup`: the server's channels and roles for the form |
+| `/api/verify` (POST) | Sign-in with Discord: the 30-day login pass | — |
+
+## Features, and where their code is
+
+| Feature | Reached through | Code |
+|---|---|---|
+| Alliance list, map, blacklist | `/api/state` | `_alliances.js`, `_map_state.js`, `_gist.js` |
+| Alliance colours | `/api/state?scope=colors` (and inside every answer) | `_role_colors.js` |
+| The alliance register and permanent IDs | everywhere | `_register.js`, `_alliance_ids.js`, `_id_stores.js` and the `_*_ids.js` adapters, `_rename.js`, `_tidy_up.js` |
+| Calendar page | `/api/calendar` | `_calendar_helper.js` (cycle and rotation clock), `_calendar_events.js`, `_calendar_ids.js`, `_kw_battle.js`, `_event_optins.js`, `_event_types.js` (built) |
+| Event editing | `/api/manage-event` | `_kw_battle.js`, `_event_optins.js`, `_guild_roles.js` |
+| Discord reminders | `/api/calendar` POST `check-reminders` | `_reminders.js`, `_calendar_cards.js` |
+| `/calendar` in Discord | `/api/interactions`, cards via `/api/map-image?card=` | `_bot_calendar.js`, `_calendar_cards.js`, `_card_fonts.js` (built) |
+| Capitol rotation and reward cycle | `/api/state`, `/api/calendar`, `/api/nominate` | `_cycle_helper.js` (the rotation wheel), `_reward_period.js`, `_rewards_helper.js` (quotas), `_rewards_ids.js` |
+| Nominations and the King's console | `/api/nominate`, `/nominate` in Discord | `_nominations.js`, `_nomination_assign.js`, `_bot_rewards.js` |
+| Top 4 race | `/api/calendar` timed job, buttons in Discord | `_ascension.js`, `_race_ids.js`, `_bot_ascension.js` |
+| Stats tab | `/api/state?scope=stats…`, timed job | `_stats.js`, `_stats_ids.js`, `_tracker.js` |
+| Alliance Dashboard | `/api/dashboard` | `_dashboard.js`, `_dashboard_ids.js`, `_google_source.js`, `_sheet_list.js` |
+| Caravan Rotor | `/api/dashboard`, `/api/state?scope=caravan-export`, `/caravan` | `_dashboard.js`, `_caravan_export.js`, `_bot_caravan.js` |
+| Steward tools page | `/api/dashboard?steward=…` | `_steward_tools.js` |
+| Alliance pictures | `/api/proposal` | `_alliance_images.js`, `_images_ids.js` |
+| Players' frames and portraits | `/api/proposal` (`/game-art/…`) | `_game_art.js`, `_frames.js` |
+| Proposals and their review | `/api/proposal`, buttons in Discord | `_bot_proposals.js`, `_accept_proposal.js` |
+| Territory map picture | `/api/map-image` | `_map_svg.js`, `_centroids.js`, `_cities_data.js`, `_font_data.js` (built) |
+| Sanctuary skins (map game view) | timed job, `/api/dashboard` | `_skins.js` |
+| Registering an alliance's server | `/api/register-alliance`, `/registerbot` | `_register_checks.js`, `_bot_register.js`, `_bot_schema.js` |
+| NAP standings (`/rank`) | `/api/interactions` | `_bot_rank.js`, `_rank_helper.js` |
+| Sign-in and roles | `/api/verify`, the bot | `_tokens.js`, `_bot_roles.js`, `_officer_roles.js`, `_stewards.js` |
+| Translations of server messages | everywhere | `_messages.js`, `_generated_translations.js` (built), `_command_text.js` |
+| Posting to Discord | everywhere | `_discord_send.js`, `_after_response.js` |
+| Test site copy | `/devupdate` | `_bot_devupdate.js`, `_test_copy.js` |
+
+Files marked *built* are written by `_scripts/build.rb`; don't edit them by hand.

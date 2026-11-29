@@ -1,4 +1,5 @@
 // api/verify.js (Vercel Serverless Function)
+// Sign-in with Discord: the 30-day login pass. Map of every endpoint: docs/API-MAP.md.
 import { createSessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { findAllianceTag, findOfficerRole } from './_officer_roles.js';

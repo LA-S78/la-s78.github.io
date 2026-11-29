@@ -1,4 +1,7 @@
 // api/calendar.js
+// GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
+// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances).
+// Map of every endpoint: docs/API-MAP.md.
 import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';

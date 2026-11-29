@@ -1,4 +1,7 @@
 // api/state.js
+// The site's public data (?scope=all|alliances|map|rewards|version). Also hosts: alliance
+// colours (colors), the Stats tab (stats, stats-players, stats-player), tracker lookups
+// (tracker) and the caravan export (caravan-export). Map of every endpoint: docs/API-MAP.md.
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { allianceFrames, applyAllianceFrames } from './_alliance_images.js';
 import { caravanExport } from './_caravan_export.js';
@@ -59,11 +62,18 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const scope = String(req.query.scope || 'all').toLowerCase();
+
+  // Each alliance's Discord role colour (was /api/colors, folded in 2026-11-29 to free a
+  // function): the map, Alliance page and rewards tool. Needs no Gist, so answered first.
+  if (scope === 'colors') {
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).json(await getRoleColors());
+  }
+
   if (!isGistConfigured()) {
     return res.status(500).json({ error: 'Server Gist configuration missing' });
   }
-
-  const scope = String(req.query.scope || 'all').toLowerCase();
 
   try {
     const [gist, roleColors] = await Promise.all([readGist(), getRoleColors()]);
