@@ -728,6 +728,12 @@ function takeSharedPlan() {
     `${window.location.pathname}${rest ? `?${rest}` : ''}${window.location.hash}`,
   );
 
+  // A plan can change each territory once, so a link far longer than that is no plan of ours
+  // (Gemini's review, 2026-11-29): not read at all, rather than parsed piece by piece
+  if (match[1].length > cities.length * 60 + 100) {
+    showShareStatus(tm('share_invalid'));
+    return;
+  }
   const ids = new Set(cities.map((c) => c.id));
   const live = new Map(cities.map((c) => [c.id, c.owner || 'Unclaimed']));
   const plan = {};
@@ -745,7 +751,7 @@ function takeSharedPlan() {
       continue;
     }
     // A territory this map has, and something that looks like a tag
-    if (!ids.has(id) || !owner || owner.length > 12 || /[\u0000-\u001f<>"]/.test(owner)) {
+    if (!ids.has(id) || !owner || owner.length > 12 || /[\u0000-\u001f<>"'`]/.test(owner)) {
       unreadable = true;
       continue;
     }

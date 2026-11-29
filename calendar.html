@@ -52,6 +52,9 @@ strings: [calendar, calendar_events, event_presets, kings_scheduler, proposals, 
         <h3 class="form-title" id="form-heading">{{ "calendar_events.create_operation" | t }}</h3>
         <!-- Editing the Kingdom War battle (Stewards; api/_kw_battle.js): its timing is locked -->
         <p class="form-hint" id="evt-kw-note" hidden>{{ "calendar_events.kw_locked_note" | t }}</p>
+        <!-- Events aren't private (Gemini's review, 2026-11-29): anyone who opens the calendar
+             for an alliance, or a /calendar card, sees its events -->
+        <p class="form-hint" id="evt-public-note">{{ "calendar_events.public_note" | t }}</p>
 
         <div class="form-grid">
           <!-- The event type: the site's dropdown (js/site-select.js) with each type's icon and

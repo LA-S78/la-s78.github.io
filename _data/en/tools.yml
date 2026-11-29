@@ -643,6 +643,7 @@ calendar:
   ev_close_desc: "Chests expire at Wednesday 00:00 GT: hand out everything before then."
 
 calendar_events:
+  public_note: "Events aren't private: anyone who opens the calendar for your alliance can read them. Don't put passwords, codes or private links in them."
   reminder_hint: "Posted in your alliance's alert channel."
   reminder_hint_server: "Posted in the NAP Discord's alert channel, and in alliances that opted in."
   reminder_no_channel: "Your alliance has no alert channel yet: run /registerbot in your Discord so reminders can be posted."
