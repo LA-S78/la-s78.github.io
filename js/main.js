@@ -805,7 +805,7 @@
           MapModule.enableMapHighlighting(mapSvg);
 
           try {
-            const response = await fetch('/api/colors');
+            const response = await fetch('/api/state?scope=colors');
             if (response.ok) {
               const allianceColors = await response.json();
               if (MapModule.setAllianceColors) {

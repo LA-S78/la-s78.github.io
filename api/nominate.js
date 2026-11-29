@@ -2,6 +2,7 @@
 // Nominations for the open reward period (api/_reward_period.js). An alliance saves a ranked
 // list of players; the chests are worked out from it (api/_nomination_assign.js), here and
 // again whenever the Kingdom War result changes what's available.
+// Also hosts: handout (the King's console) and Fill from sheet (sheet-*). See docs/API-MAP.md.
 
 import { withCurrentAlliance } from './_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';

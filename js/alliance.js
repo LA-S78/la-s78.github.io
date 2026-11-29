@@ -332,7 +332,7 @@ export async function fetchLiveAllianceState() {
   try {
     const fresh = Promise.all([
       fetch(`/api/state?scope=alliances&t=${Date.now()}`),
-      fetch('/api/colors', { cache: 'no-store' }),
+      fetch('/api/state?scope=colors', { cache: 'no-store' }),
     ]);
     // Meanwhile, this device's last copy, dimmed with "Updating…". 'saved' draws the lists
     // but keeps planning off until the fresh data is in.

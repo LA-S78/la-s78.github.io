@@ -2,6 +2,8 @@
 // Leaders' proposals from the web planners -> the war-room Discord channel, for a Steward
 // to approve. Requires a login pass (api/_tokens.js), checks size and shape, and limits
 // R4/R5 to a few proposals per day.
+// Also hosts: alliance pictures (api/_alliance_images.js; /alliance-images/* via vercel.json)
+// and the game's frames and portraits (/game-art/*, api/_game_art.js). See docs/API-MAP.md.
 import { sendForm } from './_discord_send.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';

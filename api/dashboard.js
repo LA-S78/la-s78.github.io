@@ -12,6 +12,8 @@
 //      (api/_google_source.js: Google hosts only).
 //
 // Rules and storage: api/_dashboard.js and docs/DECISIONS.md ("Alliance Dashboard").
+// Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
+// (?positions), the Caravan Rotor (caravan-*), nominate-link. See docs/API-MAP.md.
 
 import {
   ID_PATTERN,

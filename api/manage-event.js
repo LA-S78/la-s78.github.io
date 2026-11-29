@@ -1,4 +1,6 @@
 // api/manage-event.js
+// Also hosts: roles (a server's roles to ping) and optin (an alliance's choice for a
+// server-wide event's reminder). Map of every endpoint: docs/API-MAP.md.
 
 // Handles creating, editing and deleting calendar events
 import { currentSession } from './_register.js';
