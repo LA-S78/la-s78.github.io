@@ -356,27 +356,27 @@ charts:
   hint_progress: Bir satıra dokunun veya fareyle üzerine gelin
 nominate:
   page_title: Ödül Adaylıkları
-  name_spelling: Oyunda {name} şeklinde yazılır
+  name_spelling: Oyunda yazılışı {name}
   loading: Adaylık sayfası yükleniyor...
   add_placeholder: 'Oyuncu ekle: isim veya ID'
   add_full: Her sandığın bir ismi var
   paste_list: Liste yapıştır
   paste_add: Bunları ekle
   already_listed: 'Zaten listede: {name}.'
-  not_added_one: '1 isim dışarıda kaldı: yeterli sandık yok.'
-  not_added_other: "{n} isim dışarıda kaldı: yeterli sandık yok."
+  not_added_one: '1 kişi dışarıda kaldı: yeterli sandık yok.'
+  not_added_other: "{n} kişi dışarıda kaldı: yeterli sandık yok."
   needs_names_one: 1 sandık için daha isim gerekli
   needs_names_other: "{n} sandık için daha isim gerekli"
-  handed_out: 'Kral tarafından dağıtıldı: olduğu gibi kalır'
-  beyond_chests: 'Bu isim için sandık kalmadı: onu veya üstündekilerden birini kaldırın.'
+  handed_out: 'Kral tarafından dağıtıldı: öyle kalacak'
+  beyond_chests: 'Bu isim için boş sandık kalmadı: ismi veya üstteki birini kaldırın.'
   use_name: "{name} kullan"
-  name_unknown_saved: "[{tag}] üye listesinde değil (yine de kaydedildi)"
-  to_check_one: 1 adet kontrol edilecek
-  to_check_other: "{n} adet kontrol edilecek"
-  players_label: Oyuncularınız, en iyiden başlayarak
-  players_placeholder: İsimler veya oyuncu ID'leri, en iyiden başlayarak…
+  name_unknown_saved: "[{tag}] üye listesinde yok (yine de kaydedildi)"
+  to_check_one: 1 kontrol edilecek
+  to_check_other: "{n} kontrol edilecek"
+  players_label: Oyuncularınız, en iyisi başta
+  players_placeholder: İsimler veya oyuncu ID'leri, en iyisi başta…
   id_found: "{id} oyuncu ID'si olarak girildi"
-  id_unknown: "[{tag}] üyesinde {id} ID'sine sahip kimse yok"
+  id_unknown: "[{tag}] içinde {id} ID'sine sahip üye yok"
   save: Listeyi Kaydet
   sheet_fill: Çizelgeden doldur
   sheet_link: Çizelge ekle
@@ -386,30 +386,35 @@ nominate:
   test_no_save: 'Test bağlantısı: kaydedilmedi'
   sheet_loading: Çizelge okunuyor…
   sheet_undo: Geri al
-  sheet_undone: Doldurma işleminden önceki listeye dönüldü.
-  sheet_filled: Çizelgeden {n} isim dolduruldu. Kontrol edin ve ardından kaydedin.
-  sheet_filled_week: Çizelgeden {n} isim dolduruldu ({week}). Kontrol edin ve ardından kaydedin.
+  list_undone: Listenin eski haline dönüldü.
+  pasted_one: Listenizden 1 isim eklendi.
+  pasted_other: Listenizden {n} isim eklendi.
+  skipped_listed_one: 1 isim zaten listedeydi.
+  skipped_listed_other: "{n} isim zaten listedeydi."
+  notice_close: Kapat
+  sheet_filled: Çizelgeden {n} isim dolduruldu.
+  sheet_filled_week: Çizelgeden {n} isim dolduruldu ({week}).
   saving: Kaydediliyor...
   link_incomplete: Bu bağlantı eksik. Yeni bir tane için Discord'da /nominate komutunu çalıştırın.
   load_failed: "{error} Yeni bir bağlantı için Discord'da /nominate komutunu çalıştırın."
-  closed: Ödüller kapalı. Bir sonraki açılış {when}.
+  closed: Ödüller kapandı. Bir sonraki açılış {when}.
   header: Sıra {rank} · {week} ödülleri · {when} tarihine kadar açık
-  banner_off_week: 'Bu hafta Krallık Savaşı yok: Sadece Kralın Övgüsü.'
-  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı sandıkları da dahil.'
-  banner_lost: 'Krallık Savaşı kaybedildi: Sadece Kralın Övgüsü.'
-  banner_pending: Savaş sonucu yaklaşık {when} zamanında belli olacak. Kazanılırsa, Savaş Kralı sandıkları eklenecektir.
+  banner_off_week: 'Bu hafta Krallık Savaşı yok: sadece Kralın Takdirnamesi.'
+  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı sandıkları da mevcut.'
+  banner_lost: 'Krallık Savaşı kaybedildi: sadece Kralın Takdirnamesi.'
+  banner_pending: Savaş sonucu yaklaşık {when} tarihinde belli olacak. Kazanılırsa, Savaş Kralı sandıkları eklenecek.
   if_won: Kazanılırsa
   no_chest: Sandık yok
   col_now: Şimdi
-  chests_now: Şu an {n} sandık
+  chests_now: Şimdi {n} sandık
   chests_if_won: Kazanılırsa {n}
   named: "{n} isimlendirildi"
-  still_need_name: "{n} tanesinin hala isme ihtiyacı var"
+  still_need_name: "{n} isim hala gerekli"
   too_many_one: 1 isim fazla
   too_many_other: "{n} isim fazla"
   remove_names_one: '1 isim kaldırın: yeterli sandık yok'
   remove_names_other: "{n} isim kaldırın: yeterli sandık yok"
-  chest_view: Hangi sandıklar gösterilecek
+  chest_view: Hangi sandıklar gösterilsin
   view_if_won: Krallık Savaşı kazanılırsa
   saved: Kaydedildi. {when} tarihine kadar değiştirebilirsiniz.
   save_failed: 'Kaydedilemedi: {error}'

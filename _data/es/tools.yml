@@ -355,20 +355,20 @@ charts:
   hint_pie: Toca o pasa el cursor sobre una porción
   hint_progress: Toca o pasa el cursor sobre una fila
 nominate:
-  page_title: Nominaciones de Recompensas
+  page_title: Nominaciones de recompensas
   name_spelling: En el juego se escribe {name}
   loading: Cargando página de nominaciones...
-  add_placeholder: 'Añadir jugador: nombre o ID'
+  add_placeholder: 'Añadir un jugador: nombre o ID'
   add_full: Cada cofre tiene un nombre
-  paste_list: Pegar una lista
+  paste_list: Pegar lista
   paste_add: Añadir estos
   already_listed: 'Ya está en la lista: {name}.'
-  not_added_one: '1 nombre omitido: no hay suficientes cofres.'
-  not_added_other: "{n} nombres omitidos: no hay suficientes cofres."
-  needs_names_one: Falta el nombre de 1 cofre
-  needs_names_other: Faltan los nombres de {n} cofres
-  handed_out: 'Entregado por el Rey: se mantiene'
-  beyond_chests: 'No queda ningún cofre para este nombre: elimínalo o elimina a alguien de arriba.'
+  not_added_one: '1 excluido: no hay suficientes cofres.'
+  not_added_other: "{n} excluidos: no hay suficientes cofres."
+  needs_names_one: 1 cofre más necesita un nombre
+  needs_names_other: "{n} cofres más necesitan un nombre"
+  handed_out: 'Entregado por el Rey: se queda'
+  beyond_chests: 'No quedan cofres para este nombre: elimínalo o quita a alguien de arriba.'
   use_name: Usar {name}
   name_unknown_saved: No está en la lista de miembros de [{tag}] (guardado de todos modos)
   to_check_one: 1 por verificar
@@ -381,14 +381,19 @@ nominate:
   sheet_fill: Rellenar desde hoja
   sheet_link: Añadir hoja
   sheet_change: Editar hoja
-  sheet_fill_off: Añade primero una hoja
+  sheet_fill_off: Añade una hoja primero
   test_banner: 'Enlace de prueba: no se guarda nada.'
   test_no_save: 'Enlace de prueba: no guardado'
   sheet_loading: Leyendo la hoja…
   sheet_undo: Deshacer
-  sheet_undone: Volver a la lista tal y como estaba antes del relleno.
-  sheet_filled: Rellenados {n} nombres de la hoja. Revísalos y luego guarda.
-  sheet_filled_week: Rellenados {n} nombres de la hoja ({week}). Revísalos y luego guarda.
+  list_undone: Volver a la lista tal como estaba.
+  pasted_one: Se añadió 1 nombre de tu lista.
+  pasted_other: Se añadieron {n} nombres de tu lista.
+  skipped_listed_one: 1 ya estaba incluido.
+  skipped_listed_other: "{n} ya estaban incluidos."
+  notice_close: Cerrar
+  sheet_filled: Se rellenaron {n} nombres desde la hoja.
+  sheet_filled_week: Se rellenaron {n} nombres desde la hoja ({week}).
   saving: Guardando...
   link_incomplete: Este enlace está incompleto. Ejecuta /nominate en Discord para obtener uno nuevo.
   load_failed: "{error} Ejecuta /nominate en Discord para obtener un nuevo enlace."
@@ -397,21 +402,21 @@ nominate:
   banner_off_week: 'No hay Guerra de Reinos esta semana: solo Recomendación del Rey.'
   banner_won: 'Guerra de Reinos ganada: también cofres de Rey de Batalla.'
   banner_lost: 'Guerra de Reinos perdida: solo Recomendación del Rey.'
-  banner_pending: Resultado de la batalla esperado para el {when}. Si se gana, se añadirán cofres de Rey de Batalla.
+  banner_pending: Resultado de la batalla esperado alrededor de {when}. Si se gana, se añadirán cofres de Rey de Batalla.
   if_won: Si se gana
   no_chest: Sin cofre
   col_now: Ahora
   chests_now: "{n} cofres ahora"
   chests_if_won: "{n} si se gana"
   named: "{n} nombrados"
-  still_need_name: "{n} aún necesitan nombre"
+  still_need_name: "{n} aún necesitan un nombre"
   too_many_one: 1 nombre de sobra
   too_many_other: "{n} nombres de sobra"
-  remove_names_one: 'Elimina 1 nombre: no hay suficientes cofres'
-  remove_names_other: 'Elimina {n} nombres: no hay suficientes cofres'
+  remove_names_one: 'Eliminar 1 nombre: no hay suficientes cofres'
+  remove_names_other: 'Eliminar {n} nombres: no hay suficientes cofres'
   chest_view: Qué cofres mostrar
   view_if_won: Si se gana la Guerra de Reinos
-  saved: Guardado. Puedes cambiarlo hasta el {when}.
+  saved: Guardado. Puedes cambiarlo hasta {when}.
   save_failed: 'No se pudo guardar: {error}'
 kings_console:
   page_title: Consola de Distribución del Rey

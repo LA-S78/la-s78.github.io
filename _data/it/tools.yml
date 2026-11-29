@@ -355,62 +355,67 @@ charts:
   hint_pie: Tocca o passa sopra una fetta
   hint_progress: Tocca o passa sopra una riga
 nominate:
-  page_title: Nomine per le ricompense
+  page_title: Nomine ai premi
   name_spelling: Nel gioco è scritto {name}
   loading: Caricamento pagina nomine...
   add_placeholder: 'Aggiungi un giocatore: nome o ID'
-  add_full: Ogni forziere ha un nome
+  add_full: Ogni baule ha un nome
   paste_list: Incolla una lista
   paste_add: Aggiungi questi
-  already_listed: 'Già in lista: {name}.'
-  not_added_one: '1 nome escluso: non ci sono abbastanza forzieri.'
-  not_added_other: "{n} nomi esclusi: non ci sono abbastanza forzieri."
-  needs_names_one: Serve un nome per 1 altro forziere
-  needs_names_other: Servono nomi per {n} altri forzieri
-  handed_out: 'Distribuito dal Re: rimane così'
-  beyond_chests: 'Nessun forziere rimasto per questo nome: rimuovi lui o qualcuno sopra.'
+  already_listed: 'Già nella lista: {name}.'
+  not_added_one: '1 escluso: non abbastanza bauli.'
+  not_added_other: "{n} esclusi: non abbastanza bauli."
+  needs_names_one: 1 altro baule necessita di un nome
+  needs_names_other: "{n} altri bauli necessitano di un nome"
+  handed_out: 'Assegnato dal Re: rimane'
+  beyond_chests: 'Nessun baule rimasto per questo nome: rimuovilo o rimuovi qualcuno sopra.'
   use_name: Usa {name}
   name_unknown_saved: Non presente nella lista membri di [{tag}] (salvato comunque)
   to_check_one: 1 da controllare
   to_check_other: "{n} da controllare"
-  players_label: I tuoi giocatori, i migliori per primi
-  players_placeholder: Nomi o ID giocatore, i migliori per primi...
+  players_label: I tuoi giocatori, prima i migliori
+  players_placeholder: Nomi o ID giocatore, prima i migliori…
   id_found: Digitato come ID giocatore {id}
   id_unknown: Nessun membro di [{tag}] ha l'ID {id}
   save: Salva lista
-  sheet_fill: Compila dal foglio
+  sheet_fill: Riempi da foglio
   sheet_link: Aggiungi foglio
   sheet_change: Modifica foglio
   sheet_fill_off: Aggiungi prima un foglio
   test_banner: 'Link di prova: nulla viene salvato.'
   test_no_save: 'Link di prova: non salvato'
-  sheet_loading: Lettura del foglio...
+  sheet_loading: Lettura del foglio…
   sheet_undo: Annulla
-  sheet_undone: Ripristinata la lista com'era prima della compilazione.
-  sheet_filled: Compilati {n} nomi dal foglio. Controllali, poi salva.
-  sheet_filled_week: Compilati {n} nomi dal foglio ({week}). Controllali, poi salva.
-  saving: Salvataggio...
-  link_incomplete: Questo link è incompleto. Esegui /nominate su Discord per averne uno nuovo.
+  list_undone: Ripristinata la lista com'era.
+  pasted_one: Aggiunto 1 nome dalla tua lista.
+  pasted_other: Aggiunti {n} nomi dalla tua lista.
+  skipped_listed_one: 1 era già presente.
+  skipped_listed_other: "{n} erano già presenti."
+  notice_close: Chiudi
+  sheet_filled: Inseriti {n} nomi dal foglio.
+  sheet_filled_week: Inseriti {n} nomi dal foglio ({week}).
+  saving: Salvataggio in corso...
+  link_incomplete: Questo link è incompleto. Esegui /nominate su Discord per uno nuovo.
   load_failed: "{error} Esegui /nominate su Discord per un nuovo link."
-  closed: Le ricompense sono chiuse. La prossima apertura {when}.
-  header: Rango {rank} · ricompense {week} · aperto fino al {when}
+  closed: Le ricompense sono chiuse. La prossima apre {when}.
+  header: Rango {rank} · {week} ricompense · aperto fino al {when}
   banner_off_week: 'Nessuna Guerra tra Regni questa settimana: solo Commendazione del Re.'
-  banner_won: 'Guerra tra Regni vinta: anche forzieri Re della Battaglia.'
+  banner_won: 'Guerra tra Regni vinta: anche i bauli del Re della Battaglia.'
   banner_lost: 'Guerra tra Regni persa: solo Commendazione del Re.'
-  banner_pending: Risultato battaglia atteso verso le {when}. Se vinta, verranno aggiunti i forzieri Re della Battaglia.
+  banner_pending: Risultato battaglia atteso verso le {when}. Se vinta, verranno aggiunti i bauli del Re della Battaglia.
   if_won: Se vinta
-  no_chest: Nessun forziere
+  no_chest: Nessun baule
   col_now: Ora
-  chests_now: "{n} forzieri ora"
+  chests_now: "{n} bauli ora"
   chests_if_won: "{n} se vinta"
   named: "{n} nominati"
-  still_need_name: "{n} richiedono ancora un nome"
+  still_need_name: "{n} necessitano ancora di un nome"
   too_many_one: 1 nome di troppo
   too_many_other: "{n} nomi di troppo"
-  remove_names_one: 'Rimuovi 1 nome: non ci sono abbastanza forzieri'
-  remove_names_other: 'Rimuovi {n} nomi: non ci sono abbastanza forzieri'
-  chest_view: Quali forzieri mostrare
-  view_if_won: Se la Guerra tra Regni è vinta
+  remove_names_one: 'Rimuovi 1 nome: non ci sono abbastanza bauli'
+  remove_names_other: 'Rimuovi {n} nomi: non ci sono abbastanza bauli'
+  chest_view: Quali bauli mostrare
+  view_if_won: Se Guerra tra Regni vinta
   saved: Salvato. Puoi modificarlo fino al {when}.
   save_failed: 'Impossibile salvare: {error}'
 kings_console:
