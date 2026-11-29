@@ -1063,6 +1063,9 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       // Sync: a square button in the title row, left of Show/Hide (owner, 2026-11-27), so the
       // line under the title keeps its place; it spins while the sheet is read
       const sync = linked && isLeader() ? `<button type="button" class="dash-icon-btn dash-head-btn" data-act="sync" title="${escapeHtml(`${t('dashboard.sync_now')}: ${t('dashboard.sync_help')}`)}" aria-label="${escapeHtml(t('dashboard.sync_now'))}">${ic('refresh')}</button>` : '';
+      // Fullscreen (owner, 2026-11-29): left of Show/Hide; hidden while the card is folded
+      // and while editing (applyFolds)
+      const full = editing ? '' : `<button type="button" class="dash-icon-btn dash-head-btn dash-full" data-act="full" title="${escapeHtml(t('dashboard.fullscreen'))}" aria-label="${escapeHtml(t('dashboard.fullscreen'))}" aria-pressed="false">${ic('maximize')}</button>`;
       const tool = (act, label, glyph, off) =>
         `<button type="button" class="dash-icon-btn" data-act="${act}" ${off ? 'disabled' : ''} title="${escapeHtml(t(label))}" aria-label="${escapeHtml(t(label))}">${glyph}</button>`;
       // ▲▼ are set for the card's place on the page by arrange() (charts and the page's own cards)
@@ -1070,7 +1073,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ? `<div class="dash-widget-tools">${tool('up', 'common.move_up', '▲')}${tool('down', 'common.move_down', '▼')}${tool('edit', 'common.edit', ic('pencil', 'solo'))}${tool('delete', 'common.delete', ic('trash', 'solo'))}</div>`
         : '';
       return `<article class="dash-card dash-widget" data-key="${escapeHtml(w.id)}" data-id="${escapeHtml(w.id)}" data-type="${escapeHtml(w.type || '')}">
-        <div class="dash-widget-head"><h3 class="dash-card-title">${escapeHtml(w.title)}${newCharts.has(w.id) && !editing ? ` <span class="dash-tag dash-new">${escapeHtml(t('dashboard.new_chart'))}</span>` : ''}</h3>${tools}${sync}</div>
+        <div class="dash-widget-head"><h3 class="dash-card-title">${escapeHtml(w.title)}${newCharts.has(w.id) && !editing ? ` <span class="dash-tag dash-new">${escapeHtml(t('dashboard.new_chart'))}</span>` : ''}</h3>${tools}${sync}${full}</div>
         <div class="dash-widget-meta">${isLeader() ? `<span>${visIcon}${escapeHtml(vis)}</span>` : ''}${updated ? `<span>${linked ? ic('link') : ''}${escapeHtml(updated)}</span>` : ''}</div>
         ${w.note ? `<p class="dash-widget-note">${escapeHtml(w.note)}</p>` : ''}
         ${isLeader() && w.data?.skipped?.length ? `<p class="dash-muted dash-small dash-skipped">${ic('warning', 'warn')}${escapeHtml(t('dashboard.tabs_skipped', { names: w.data.skipped.join(', ') }))}</p>` : ''}
@@ -1108,7 +1111,83 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       });
       arrange();
       markSeen(list.map((w) => w.id));
+      // A chart open in fullscreen stays open when the charts are drawn again (a sync)
+      if (fullKey) {
+        const card = el.querySelector(`:scope > .dash-widget[data-key="${CSS.escape(fullKey)}"]`);
+        if (card && !editing) showFull(card, true);
+        else leaveFull();
+      }
     }
+
+    // ── Fullscreen for a chart or table (owner, 2026-11-29) ──────────────────────────────
+    // The card fills the screen (the browser's own fullscreen where it allows a part of the
+    // page; iPhones don't, so there it fills the window) and is drawn again at that size.
+    // Leaving: the same button, Escape, or Back (a history step is added on the way in).
+    let fullKey = null;
+    function redrawCard(card) {
+      const w = (data.dashboard?.widgets || []).find((x) => x.id === card.dataset.key);
+      const body = card.querySelector('.dash-widget-body');
+      if (w && body) {
+        body.innerHTML = W.render(w);
+        W.mount(body, w);
+      }
+    }
+    function fullButton(card, on) {
+      const b = card.querySelector('.dash-full');
+      if (!b) return;
+      const label = t(on ? 'dashboard.fullscreen_exit' : 'dashboard.fullscreen');
+      b.innerHTML = ic(on ? 'minimize' : 'maximize');
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    }
+    /** Opens `card` fullscreen; `again`: it already was (drawn afresh), so no new history step. */
+    function showFull(card, again = false) {
+      fullKey = card.dataset.key;
+      card.classList.add('is-full');
+      document.body.classList.add('dash-full-open');
+      fullButton(card, true);
+      if (!again) {
+        history.pushState({ ...(history.state || {}), dashFull: fullKey }, '');
+        if (card.requestFullscreen && !document.fullscreenElement) card.requestFullscreen().catch(() => {});
+      }
+      redrawCard(card);
+      if (!again) card.querySelector('.dash-full')?.focus();
+    }
+    /** Closes fullscreen; `fromBack`: Back did it (the history step is already gone). */
+    function leaveFull(fromBack = false) {
+      const key = fullKey;
+      if (!key) return;
+      fullKey = null;
+      document.body.classList.remove('dash-full-open');
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if (!fromBack && history.state?.dashFull) history.back();
+      const card = $('dash-widgets').querySelector(`:scope > [data-key="${CSS.escape(key)}"]`);
+      if (!card) return;
+      card.classList.remove('is-full');
+      fullButton(card, false);
+      redrawCard(card);
+      card.scrollIntoView({ block: 'nearest' });
+      card.querySelector('.dash-full')?.focus();
+    }
+    window.addEventListener('popstate', () => leaveFull(true));
+    // The browser's own fullscreen left with its own keys or gestures
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && fullKey) leaveFull();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && fullKey) leaveFull();
+    });
+    // Turning the phone: drawn again for the new shape
+    let fullResize = null;
+    window.addEventListener('resize', () => {
+      if (!fullKey) return;
+      clearTimeout(fullResize);
+      fullResize = setTimeout(() => {
+        const card = fullKey && $('dash-widgets').querySelector(`:scope > [data-key="${CSS.escape(fullKey)}"]`);
+        if (card) redrawCard(card);
+      }, 150);
+    });
 
     // ---------- The page's order (owner request, 2026-11-23) ----------
     // Leaders move the page's own cards (Weekly Rewards, Caravan Rotor, the roster, Alliance
@@ -1241,6 +1320,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         // While editing, every card is open, so nothing is missed
         const folded = !editing && isFolded(key);
         btn.hidden = editing;
+        const fullBtn = head.querySelector(':scope > .dash-full');
+        if (fullBtn) fullBtn.hidden = folded || editing;
         card.classList.toggle('is-folded', folded);
         const label = t(folded ? 'dashboard.fold_show' : 'dashboard.fold_hide');
         btn.setAttribute('aria-expanded', String(!folded));
@@ -1386,6 +1467,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const card = b.closest('[data-key]');
       const id = card.dataset.key;
       const act = b.dataset.act;
+      if (act === 'full') return fullKey === id ? leaveFull() : showFull(card);
       const neighbour = (dir) => {
         const items = [...$('dash-widgets').children].filter((n) => n.dataset.key && shownCard(n));
         const next = items[items.indexOf(card) + dir];

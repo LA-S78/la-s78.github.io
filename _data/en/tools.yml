@@ -48,6 +48,8 @@ dashboard:
   # Each viewer's own view (2026-11-27): folding cards and their own order, on this device
   fold_show: "Show"
   fold_hide: "Hide"
+  fullscreen: "Fullscreen"
+  fullscreen_exit: "Exit fullscreen"
   new_chart: "New"
   arrange_mine: "Arrange my view"
   arrange_done: "Done"
