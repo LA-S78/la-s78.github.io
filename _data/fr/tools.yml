@@ -889,69 +889,78 @@ map_planner:
   nap_toggle: Tous les joueurs NAP
   nap_search: Trouver un joueur (nom, ID ou [TAG])...
   nap_loading: Chargement des joueurs NAP...
-  nap_refreshing: Demande de chaque alliance NAP au jeu...
+  nap_refreshing: Demande de toutes les alliances NAP au jeu...
   nap_count: "{n} joueurs dans {a} alliances NAP"
-  nap_empty: 'Aucune position enregistrée : actualiser pour charger'
+  nap_empty: 'Aucune position enregistrée pour l''instant : Actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
-  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de suivi par alliance)"
+  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de traqueur par alliance)"
   nap_refresh_wait: 'Actualisé il y a un instant : de nouveau dans {minutes} min'
   tag_ambiguous: "[{tag}] pourrait désigner plusieurs alliances ({options}). Saisissez le tag exactement, avec ses majuscules."
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
-  buff_summary: Résumé des Buffs
-  toggle_buff_summary: Basculer le résumé des Buffs
-  close_buff_summary: Fermer le résumé des Buffs
+  buff_summary: Résumé des bonus
+  toggle_buff_summary: Basculer le résumé des bonus
+  close_buff_summary: Fermer le résumé des bonus
   planner_mode: Mode Planificateur
   override_label: 'Changer pour :'
-  override_placeholder: 'EX: WLO'
-  override_help: Saisissez un tag pour remplacer les attributions par clic. Laissez vide pour faire défiler.
+  override_placeholder: EX. WLO
+  override_help: Saisissez un tag pour remplacer les assignations au clic. Laissez vide pour faire défiler.
   submit_plan: Soumettre le plan
   compare_label: Comparer le plan avec la carte en direct
   show_live: En direct
   show_plan: Mon plan
   discard: Abandonner
-  discard_confirm: Abandonner vos modifications planifiées ({n}) ? Cette action est irréversible.
-  view_locked: Désactivez le Mode Planificateur pour changer la vue
-  plan_saved: Votre plan est enregistré ({n} modifications). Activez le Mode Planificateur pour continuer.
+  discard_confirm: Abandonner vos changements planifiés ({n}) ? Cette action est irréversible.
+  share_plan: Partager le plan
+  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en mode Planificateur.'
+  share_copied: 'Lien copié : collez-le dans Discord ou un message.'
+  share_copy_prompt: 'Copier ce lien vers le plan :'
+  share_loaded_one: Plan partagé ouvert en mode Planificateur ({n} changement).
+  share_loaded_other: Plan partagé ouvert en mode Planificateur ({n} changements).
+  share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
+  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
+  share_invalid: Ce lien de plan n'a pas pu être lu.
+  view_locked: Désactivez le mode Planificateur pour changer la vue
+  plan_saved: Votre plan est enregistré ({n} changements). Activez le mode Planificateur pour continuer.
   fullscreen: Plein écran
   toggle_fullscreen: Basculer en plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Plein : Collecte'
+  solid_gather: 'Solide : Collecte'
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
-  hover: Survolez un territoire
+  hover: Survoler un territoire
   owner: 'Propriétaire :'
-  unclaimed: Non réclamé
-  buff: 'Buff :'
+  unclaimed: Non revendiqué
+  buff: 'Bonus :'
   none: Aucun
-  no_active_buff: Aucun buff actif
-  drawer_title: Distribution des Buffs d'Alliance
-  drawer_subtitle: Calcul dynamique basé sur la carte active / les attributions du planificateur
+  no_active_buff: Aucun bonus actif
+  drawer_title: Distribution des bonus d'Alliance
+  drawer_subtitle: Décompte dynamique basé sur les assignations actives de la carte / du planificateur
   no_claims: Aucune alliance ne revendique actuellement de territoire.
-  no_buffs: Aucun buff actif attribué
+  no_buffs: Aucun bonus actif assigné
   cities_one: "{n} Ville"
   cities_other: "{n} Villes"
   col_alliance: Alliance
   col_holdings: Possessions
-  col_buffs: Buffs actifs
-  buff_research_speed: Vitesse de Recherche
-  buff_troop_training_speed: Vitesse d'Entraînement des Troupes
-  buff_building_speed: Vitesse de Construction
-  buff_march_speed: Vitesse de Marche
-  buff_grain_gathering: Collecte de Grain
-  buff_grain_output: Production de Grain
-  buff_timber_gathering: Collecte de Bois
-  buff_timber_output: Production de Bois
-  buff_herb_gathering: Collecte d'Herbes
-  buff_herb_output: Production d'Herbes
-  no_changes: Aucune modification détectée dans votre projet de plan.
-  proposal_title: Soumettre une Proposition de Territoire sur la Carte
+  col_buffs: Bonus actifs
+  buff_research_speed: Vitesse de recherche
+  buff_troop_training_speed: Vitesse d'entraînement des troupes
+  buff_building_speed: Vitesse de construction
+  buff_march_speed: Vitesse de marche
+  buff_grain_gathering: Collecte de grain
+  buff_grain_output: Production de grain
+  buff_timber_gathering: Collecte de bois
+  buff_timber_output: Production de bois
+  buff_herb_gathering: Collecte d'herbes
+  buff_herb_output: Production d'herbes
+  no_changes: Aucun changement détecté dans votre projet de plan.
+  proposal_title: Soumettre une proposition de territoire sur la carte
 proposals:
   title: Soumettre une proposition
   close: Fermer

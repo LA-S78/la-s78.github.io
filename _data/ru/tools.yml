@@ -883,11 +883,11 @@ map_planner:
   zoom_reset: Показать всю карту
   members_toggle: Мои участники
   members_search: Найти участника (имя или ID)...
-  members_loading: Загрузка участников...
-  members_count: "{n} участник(а/ов) из [{tag}]"
+  members_loading: Загрузка ваших участников...
+  members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
-  members_failed: 'Не удалось показать участников: {error}'
-  members_none: Нет подходящих участников
+  members_failed: 'Участники не могут быть отображены: {error}'
+  members_none: Участники не найдены
   member_coords: X {x} · Y {y}
   member_in: в {place}
   member_close: Закрыть
@@ -898,14 +898,14 @@ map_planner:
   nap_toggle: Все игроки NAP
   nap_search: Найти игрока (имя, ID или [TAG])...
   nap_loading: Загрузка игроков NAP...
-  nap_refreshing: Запрос ко всем NAP альянсам...
+  nap_refreshing: Запрос ко всем альянсам NAP...
   nap_count: "{n} игроков в {a} альянсах NAP"
-  nap_empty: 'Позиции еще не сохранены: нажмите «Обновить», чтобы загрузить их'
+  nap_empty: 'Позиции еще не сохранены: обновите, чтобы загрузить их'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
   nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос трекера на альянс)
-  nap_refresh_wait: 'Обновлено недавно: повтор через {minutes} мин'
-  tag_ambiguous: "[{tag}] может означать несколько альянсов ({options}). Введите тег точно, учитывая регистр."
+  nap_refresh_wait: 'Обновлено недавно: снова через {minutes} мин'
+  tag_ambiguous: "[{tag}] может означать несколько альянсов ({options}). Введите тег в точности, учитывая заглавные буквы."
   levels: Уровни
   alliances: Альянсы
   resources: Ресурсы
@@ -915,35 +915,45 @@ map_planner:
   planner_mode: Режим планировщика
   override_label: 'Изменить на:'
   override_placeholder: НАПРИМЕР, WLO
-  override_help: Введите тег, чтобы переопределить назначения. Оставьте пустым для циклического выбора.
+  override_help: Введите тег для переопределения назначений. Оставьте пустым для циклического выбора.
   submit_plan: Отправить план
   compare_label: Сравнить план с текущей картой
-  show_live: Текущая
+  show_live: Живая карта
   show_plan: Мой план
   discard: Отменить
   discard_confirm: Отменить запланированные изменения ({n})? Это действие нельзя отменить.
-  view_locked: Выключите режим планировщика для изменения вида
-  plan_saved: План сохранен ({n} изм.). Включите режим планировщика, чтобы продолжить.
+  share_plan: Поделиться планом
+  share_help: 'Ссылка на этот план: открывается с вашими изменениями в Режиме планировщика.'
+  share_copied: 'Ссылка скопирована: вставьте её в Discord или сообщение.'
+  share_copy_prompt: 'Скопируйте эту ссылку на план:'
+  share_loaded_one: Общий план открыт в Режиме планировщика ({n} изменение).
+  share_loaded_few: Общий план открыт в Режиме планировщика ({n} изменения).
+  share_loaded_other: Общий план открыт в Режиме планировщика ({n} изменений).
+  share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
+  share_nothing: Эта ссылка на план не вносит изменений на текущей карте.
+  share_invalid: Не удалось прочитать ссылку на этот план.
+  view_locked: Выключите Режим планировщика, чтобы изменить вид
+  plan_saved: Ваш план сохранен ({n} изменений). Включите Режим планировщика, чтобы продолжить.
   fullscreen: Полноэкранный режим
   toggle_fullscreen: Переключить полноэкранный режим
   exit: Выйти
   grain: Зерно
-  timber: Древесина
+  timber: Дерево
   herbs: Травы
-  solid_gather: 'Сплошной: Сбор'
-  stripe_output: 'Полоса: Производство'
+  solid_gather: 'Сплошная: сбор'
+  stripe_output: 'Полоса: выработка'
   level_unknown: Уровень --
   level: Уровень {n}
-  hover: Наведите на территорию
+  hover: Наведите курсор на территорию
   owner: 'Владелец:'
-  unclaimed: Ничья
+  unclaimed: Ничейная
   buff: 'Бонус:'
   none: Нет
   no_active_buff: Нет активных бонусов
   drawer_title: Распределение бонусов альянса
-  drawer_subtitle: Динамический подсчет на основе назначений на карте/в планировщике
-  no_claims: Ни один альянс не удерживает территорию.
-  no_buffs: Активных бонусов не назначено
+  drawer_subtitle: Динамический подсчет на основе активной карты / назначений планировщика
+  no_claims: В данный момент ни один альянс не владеет территорией.
+  no_buffs: Нет активных назначенных бонусов
   cities_one: "{n} город"
   cities_few: "{n} города"
   cities_other: "{n} городов"
@@ -955,12 +965,12 @@ map_planner:
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Производство зерна
-  buff_timber_gathering: Сбор древесины
-  buff_timber_output: Производство древесины
+  buff_grain_output: Выработка зерна
+  buff_timber_gathering: Сбор дерева
+  buff_timber_output: Выработка дерева
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Производство трав
-  no_changes: В черновике плана изменений не обнаружено.
+  buff_herb_output: Выработка трав
+  no_changes: В вашем черновике плана не обнаружено изменений.
   proposal_title: Отправить предложение по территории карты
 proposals:
   title: Отправить предложение

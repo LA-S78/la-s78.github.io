@@ -874,9 +874,9 @@ map_planner:
   zoom_reset: Ganze Karte anzeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied finden (Name oder ID)...
-  members_loading: Mitglieder werden geladen...
+  members_loading: Lade deine Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
-  members_as_of: Positionen von {time}
+  members_as_of: Positionen vom {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
   members_none: Kein Mitglied gefunden
   member_coords: X {x} · Y {y}
@@ -888,15 +888,15 @@ map_planner:
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
   nap_search: Spieler finden (Name, ID oder [TAG])...
-  nap_loading: NAP-Spieler werden geladen...
+  nap_loading: Lade NAP-Spieler...
   nap_refreshing: Frage das Spiel nach jeder NAP-Allianz ab...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren, um sie zu laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren zum Laden'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
   nap_refresh_wait: 'Vor kurzem aktualisiert: erneut in {minutes} Min'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, einschließlich Großschreibung."
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, mit Großbuchstaben."
   levels: Level
   alliances: Allianzen
   resources: Ressourcen
@@ -905,35 +905,44 @@ map_planner:
   close_buff_summary: Buff-Zusammenfassung schließen
   planner_mode: Planungsmodus
   override_label: 'Ändern zu:'
-  override_placeholder: Z. B. WLO
-  override_help: Gib ein Tag ein, um die Klick-Zuweisungen zu überschreiben. Leer lassen, um durchzuwechseln.
-  submit_plan: Plan absenden
+  override_placeholder: Z.B. WLO
+  override_help: Gib ein Tag ein, um die Klickzuweisungen zu überschreiben. Leer lassen zum Durchwechseln.
+  submit_plan: Plan übermitteln
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
   discard: Verwerfen
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
+  share_plan: Plan teilen
+  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planungsmodus.'
+  share_copied: 'Link kopiert: füge ihn in Discord oder eine Nachricht ein.'
+  share_copy_prompt: 'Diesen Link zum Plan kopieren:'
+  share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
+  share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
+  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
+  share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
   view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
-  plan_saved: Dein Plan wurde gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
+  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
   grain: Getreide
   timber: Holz
   herbs: Kräuter
-  solid_gather: 'Durchgezogen: Sammeln'
-  stripe_output: 'Gestreift: Produktion'
+  solid_gather: 'Solid: Sammeln'
+  stripe_output: 'Stripe: Output'
   level_unknown: Level --
   level: Level {n}
-  hover: Fahre über ein Gebiet
+  hover: Über ein Gebiet fahren
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
   buff: 'Buff:'
-  none: Keine
+  none: Keiner
   no_active_buff: Kein aktiver Buff
   drawer_title: Allianz-Buff-Verteilung
-  drawer_subtitle: Dynamische Zählung basierend auf aktiven Karten-/Planungszuweisungen
-  no_claims: Keine Allianzen beanspruchen derzeit Gebiete.
+  drawer_subtitle: Dynamische Aufzählung basierend auf aktiven Karten- / Planungszuweisungen
+  no_claims: Keine Allianz beansprucht derzeit Gebiete.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
@@ -944,14 +953,14 @@ map_planner:
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
-  buff_grain_gathering: Getreide sammeln
-  buff_grain_output: Getreideproduktion
-  buff_timber_gathering: Holz sammeln
-  buff_timber_output: Holzproduktion
-  buff_herb_gathering: Kräuter sammeln
-  buff_herb_output: Kräuterproduktion
-  no_changes: Keine Änderungen in deinem Entwurf erkannt.
-  proposal_title: Kartengebietsvorschlag absenden
+  buff_grain_gathering: Getreide-Sammeln
+  buff_grain_output: Getreide-Output
+  buff_timber_gathering: Holz-Sammeln
+  buff_timber_output: Holz-Output
+  buff_herb_gathering: Kräuter-Sammeln
+  buff_herb_output: Kräuter-Output
+  no_changes: Keine Änderungen in deinem Planentwurf erkannt.
+  proposal_title: Vorschlag für Kartengebiet einreichen
 proposals:
   title: Vorschlag einreichen
   close: Schließen

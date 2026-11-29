@@ -889,14 +889,14 @@ map_planner:
   nap_toggle: Tüm NAP oyuncuları
   nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
+  nap_refreshing: Her NAP ittifakı için oyundan veri isteniyor...
   nap_count: "{a} NAP ittifakındaki {n} oyuncu"
-  nap_empty: 'Henüz kayıtlı konum yok: Yüklemek için yenileyin'
-  nap_missing: 'Yüklenmedi: {tags}'
+  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
+  nap_missing: 'Yüklenemedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (her ittifak için bir takipçi isteği)
-  nap_refresh_wait: 'Az önce yenilendi: {minutes} dakika içinde tekrar denenebilir'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük harfleriyle tam olarak yazın."
+  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (ittifak başına bir takipçi isteği)
+  nap_refresh_wait: 'Az önce yenilendi: {minutes} dk sonra tekrar'
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Tag'i büyük harfleriyle tam olarak girin."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
@@ -906,22 +906,31 @@ map_planner:
   planner_mode: Planlayıcı Modu
   override_label: 'Şununla değiştir:'
   override_placeholder: Örn. WLO
-  override_help: Tıklama atamalarını geçersiz kılmak için bir etiket yazın. Döngü için boş bırakın.
+  override_help: Tıklama atamalarını geçersiz kılmak için bir tag girin. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
   compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
-  discard: İptal Et
-  discard_confirm: Planlanan değişikliklerinizi ({n}) iptal etmek istiyor musunuz? Bu işlem geri alınamaz.
+  discard: Vazgeç
+  discard_confirm: Planladığınız değişiklikleri ({n}) silmek istiyor musunuz? Bu işlem geri alınamaz.
+  share_plan: Planı paylaş
+  share_help: 'Bu plana giden bağlantı: Planlayıcı Modunda değişikliklerinizle açılır.'
+  share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
+  share_copy_prompt: 'Plan bağlantısını kopyala:'
+  share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
+  share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
+  share_replace: Bu paylaşılan planı kendi planınız yerine açmak ister misiniz? Bu cihazdaki kendi planınız değiştirilecektir.
+  share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
+  share_invalid: Bu plan bağlantısı okunamadı.
   view_locked: Görünümü değiştirmek için Planlayıcı Modunu kapatın
   plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modunu açın.
-  fullscreen: Tam Ekran
-  toggle_fullscreen: Tam Ekranı Aç/Kapat
+  fullscreen: Tam ekran
+  toggle_fullscreen: Tam ekranı aç/kapat
   exit: Çıkış
   grain: Tahıl
   timber: Kereste
-  herbs: Otu
-  solid_gather: 'Dolu: Toplama'
+  herbs: Ot
+  solid_gather: 'Düz: Toplama'
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
   level: Seviye {n}
@@ -931,9 +940,9 @@ map_planner:
   buff: 'Güçlendirme:'
   none: Yok
   no_active_buff: Aktif güçlendirme yok
-  drawer_title: İttifak Güçlendirme Dağılımı
-  drawer_subtitle: Aktif harita/planlayıcı atamalarına dayalı dinamik liste
-  no_claims: Şu anda bölge talep eden ittifak yok.
+  drawer_title: İttifak Güçlendirme Dağıtımı
+  drawer_subtitle: Aktif harita / planlayıcı atamalarına göre dinamik çetele
+  no_claims: Şu anda hiçbir ittifak bölge talep etmiyor.
   no_buffs: Atanmış aktif güçlendirme yok
   cities_one: "{n} Şehir"
   cities_other: "{n} Şehir"
@@ -942,14 +951,14 @@ map_planner:
   col_buffs: Aktif Güçlendirmeler
   buff_research_speed: Araştırma Hızı
   buff_troop_training_speed: Birlik Eğitim Hızı
-  buff_building_speed: Bina Hızı
+  buff_building_speed: Bina İnşa Hızı
   buff_march_speed: Yürüyüş Hızı
   buff_grain_gathering: Tahıl Toplama
   buff_grain_output: Tahıl Üretimi
   buff_timber_gathering: Kereste Toplama
   buff_timber_output: Kereste Üretimi
-  buff_herb_gathering: Otu Toplama
-  buff_herb_output: Otu Üretimi
+  buff_herb_gathering: Ot Toplama
+  buff_herb_output: Ot Üretimi
   no_changes: Taslak planınızda değişiklik algılanmadı.
   proposal_title: Harita Bölgesi Teklifi Gönder
 proposals:
