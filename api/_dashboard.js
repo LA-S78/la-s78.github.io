@@ -6,7 +6,7 @@
 // "Alliance Dashboard"): small files keep every page's Gist read fast, stay well under
 // GitHub's 1 MB per-file limit, and two alliances editing at once never touch the same file.
 
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
 import { chestCounts } from './_nomination_assign.js';
 import { describeRewardPeriod } from './_reward_period.js';
 import { sourceRequest, MAX_TABS } from './_google_source.js';

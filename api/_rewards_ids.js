@@ -16,7 +16,7 @@
 // in the stored form. Only alliances in the register become IDs; anything else stays as
 // written, both ways.
 
-import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_register.js';
+import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_alliance_register.js';
 
 export const REWARDS_FILE = 'rewards-data.json';
 export const NOMINATIONS_FILE = 'rewards-nominations.json';

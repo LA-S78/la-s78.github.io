@@ -29,12 +29,12 @@ Each endpoint's own header comment lists what it hosts too.
 |---|---|---|
 | Alliance list, map, blacklist | `/api/state` | `_alliances.js`, `_map_state.js`, `_gist.js` |
 | Alliance colours | `/api/state?scope=colors` (and inside every answer) | `_role_colors.js` |
-| The alliance register and permanent IDs | everywhere | `_register.js`, `_alliance_ids.js`, `_id_stores.js` and the `_*_ids.js` adapters, `_rename.js`, `_tidy_up.js` |
-| Calendar page | `/api/calendar` | `_calendar_helper.js` (cycle and rotation clock), `_calendar_events.js`, `_calendar_ids.js`, `_kw_battle.js`, `_event_optins.js`, `_event_types.js` (built) |
+| The alliance register and permanent IDs | everywhere | `_alliance_register.js`, `_alliance_ids.js`, `_id_stores.js` and the `_*_ids.js` adapters, `_rename.js`, `_tidy_up.js` |
+| Calendar page | `/api/calendar` | `_cycle_clock.js` (cycle and rotation clock), `_calendar_events.js`, `_calendar_ids.js`, `_kw_battle.js`, `_event_optins.js`, `_event_types.js` (built) |
 | Event editing | `/api/manage-event` | `_kw_battle.js`, `_event_optins.js`, `_guild_roles.js` |
 | Discord reminders | `/api/calendar` POST `check-reminders` | `_reminders.js`, `_calendar_cards.js` |
 | `/calendar` in Discord | `/api/interactions`, cards via `/api/map-image?card=` | `_bot_calendar.js`, `_calendar_cards.js`, `_card_fonts.js` (built) |
-| Capitol rotation and reward cycle | `/api/state`, `/api/calendar`, `/api/nominate` | `_cycle_helper.js` (the rotation wheel), `_reward_period.js`, `_rewards_helper.js` (quotas), `_rewards_ids.js` |
+| Capitol rotation and reward cycle | `/api/state`, `/api/calendar`, `/api/nominate` | `_rotation_schedule.js` (the rotation wheel), `_reward_period.js`, `_reward_quota.js` (quotas), `_rewards_ids.js` |
 | Nominations and the King's console | `/api/nominate`, `/nominate` in Discord | `_nominations.js`, `_nomination_assign.js`, `_bot_rewards.js` |
 | Top 4 race | `/api/calendar` timed job, buttons in Discord | `_ascension.js`, `_race_ids.js`, `_bot_ascension.js` |
 | Stats tab | `/api/state?scope=stats…`, timed job | `_stats.js`, `_stats_ids.js`, `_tracker.js` |
@@ -46,8 +46,8 @@ Each endpoint's own header comment lists what it hosts too.
 | Proposals and their review | `/api/proposal`, buttons in Discord | `_bot_proposals.js`, `_accept_proposal.js` |
 | Territory map picture | `/api/map-image` | `_map_svg.js`, `_centroids.js`, `_cities_data.js`, `_font_data.js` (built) |
 | Sanctuary skins (map game view) | timed job, `/api/dashboard` | `_skins.js` |
-| Registering an alliance's server | `/api/register-alliance`, `/registerbot` | `_register_checks.js`, `_bot_register.js`, `_bot_schema.js` |
-| NAP standings (`/rank`) | `/api/interactions` | `_bot_rank.js`, `_rank_helper.js` |
+| Registering an alliance's server | `/api/register-alliance`, `/registerbot` | `_registerbot_checks.js`, `_bot_register.js`, `_bot_schema.js` |
+| NAP standings (`/rank`) | `/api/interactions` | `_bot_rank.js`, `_standings.js` |
 | Sign-in and roles | `/api/verify`, the bot | `_tokens.js`, `_bot_roles.js`, `_officer_roles.js`, `_stewards.js` |
 | Translations of server messages | everywhere | `_messages.js`, `_generated_translations.js` (built), `_command_text.js` |
 | Posting to Discord | everywhere | `_discord_send.js`, `_after_response.js` |

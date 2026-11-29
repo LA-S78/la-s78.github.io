@@ -44,7 +44,12 @@ import { fetchAlliance as fetchAllianceByTag } from './_tracker.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { getRoleColors } from './_role_colors.js';
 import { napTags } from './_ascension.js';
-import { readRegister, pendingAlliances, answerPending, REGISTER_FILE } from './_register.js';
+import {
+  readRegister,
+  pendingAlliances,
+  answerPending,
+  REGISTER_FILE,
+} from './_alliance_register.js';
 import {
   allianceRoster,
   renameInRegister,

@@ -3,7 +3,7 @@
 // list and the chests worked out from it (api/_nomination_assign.js). The chests are worked
 // out again whenever what's available changes (a Kingdom War result is recorded or changed).
 
-import { getAllianceNominationQuota } from './_rewards_helper.js';
+import { getAllianceNominationQuota } from './_reward_quota.js';
 import { assignChests, chestCounts, rankedFromSlots } from './_nomination_assign.js';
 
 /**

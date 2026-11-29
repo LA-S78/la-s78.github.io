@@ -7,15 +7,15 @@ import { allianceFrames, applyAllianceFrames } from './_alliance_images.js';
 import { caravanExport } from './_caravan_export.js';
 import { allianceLeaders } from './_tracker.js';
 import { sanitizeAlliances } from './_alliances.js';
-import { readRegister } from './_register.js';
+import { readRegister } from './_alliance_register.js';
 import { formerlyTags } from './_rename.js';
 import { liveImages } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 // Unified Read-Only State Proxy for Map, Rewards, and Alliance Hierarchy
 
-import { BASELINE_SCHEDULES } from './_cycle_helper.js';
+import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { fetchAlliance, knownMissing } from './_tracker.js';
 import {
   lookupPlayer,

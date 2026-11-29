@@ -10,7 +10,7 @@ import { getGistData, sendEphemeralMessage, weekName } from './_bot_common.js';
 import { createHash } from 'node:crypto';
 import { language, say } from './_messages.js';
 import { resolveMemberAllianceContext } from './_bot_roles.js';
-import { DEFAULT_CALENDAR_CONFIG, getCycleState, getScheduleSlot } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState, getScheduleSlot } from './_cycle_clock.js';
 import { projectEvents, shownTitle, visibleEvents } from './_calendar_events.js';
 import EVENT_TYPES from './_event_types.js';
 import { getRewardPeriod } from './_reward_period.js';

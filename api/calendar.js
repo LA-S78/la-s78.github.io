@@ -2,11 +2,11 @@
 // GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
 // (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances).
 // Map of every endpoint: docs/API-MAP.md.
-import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
-import { resolveCohortSchedule } from './_cycle_helper.js';
+import { resolveCohortSchedule } from './_rotation_schedule.js';
 import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
@@ -17,7 +17,7 @@ import { checkAscension, latestRace } from './_ascension.js';
 import { checkStatsSnapshot } from './_stats.js';
 import { flushTrackerUsage } from './_tracker.js';
 import { checkSkins } from './_skins.js';
-import { updateRegister } from './_register.js';
+import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
 
@@ -130,7 +130,7 @@ export default async function handler(req, res) {
 
   const alliances = mapState.alliances || {};
   const activeSchedule = rewardsState.cycle_state?.active_schedule || null;
-  // The plain rotation for this cycle (the 3-cycle wheel of seats; api/_cycle_helper.js). A
+  // The plain rotation for this cycle (the 3-cycle wheel of seats; api/_rotation_schedule.js). A
   // week is an override only when the schedule names someone else than this: the wheel moves
   // seats around, so the holder's rank is not expected to match the week's starting rank.
   const cycleState = rewardsState.cycle_state || {};

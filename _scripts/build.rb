@@ -97,7 +97,7 @@ File.write('js/alliance-defaults.js', <<~JS)
   /** Rank #1's tag and the three rotation seats [A, B, C] before any live schedule exists. */
   export const STARTING_ROTATION = #{JSON.generate(alliance_defaults['starting_rotation'])};
 
-  /** The first cycle's schedule from the starting rotation (as api/_cycle_helper.js builds it). */
+  /** The first cycle's schedule from the starting rotation (as api/_rotation_schedule.js builds it). */
   export function startingSchedule() {
     const [seatA, seatB, seatC] = STARTING_ROTATION.seats;
     return { downtime: seatA, week_1: seatB, week_2: seatC, week_3: STARTING_ROTATION.rank_one };

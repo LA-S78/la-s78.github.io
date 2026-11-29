@@ -5,7 +5,7 @@ import { mayChangeDiscord } from './_discord_send.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifyToken } from './_tokens.js';
 import { ALLIANCE_COMMANDS_SCHEMA } from './_bot_schema.js'; // one list, shared with the bot
-import { checkServerAccess, checkTargetServer, serverChoices } from './_register_checks.js';
+import { checkServerAccess, checkTargetServer, serverChoices } from './_registerbot_checks.js';
 import { isSteward } from './_stewards.js';
 import { inLanguage, say } from './_messages.js';
 

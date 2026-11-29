@@ -1,4 +1,7 @@
-// api/_calendar_helper.js
+// api/_cycle_clock.js
+// The 28-day cycle's clock (was _calendar_helper.js): the calendar settings' defaults, which
+// week of the cycle a date falls in (getCycleState), the cycle's milestones as events and the
+// Capitol rotation board's weeks (describeRotation). Helpers, not an endpoint.
 
 export const DEFAULT_CALENDAR_CONFIG = {
   cycle_anchor: '2026-09-21T02:00:00Z', // Monday 00:00 GT (UTC-2)

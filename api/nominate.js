@@ -4,13 +4,13 @@
 // again whenever the Kingdom War result changes what's available.
 // Also hosts: handout (the King's console) and Fill from sheet (sheet-*). See docs/API-MAP.md.
 
-import { withCurrentAlliance } from './_register.js';
+import { withCurrentAlliance } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifySessionToken, verifyToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod, syncRewardPeriod } from './_reward_period.js';
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
 import {
   CHEST_TYPES,
   chestCounts,

@@ -5,7 +5,7 @@ import { isSteward } from './_stewards.js';
 import { findAllianceTag, findOfficerRole } from './_officer_roles.js';
 import { gistJson, isGistConfigured, readGist } from './_gist.js';
 import { allianceRoleFromRoleIds } from './_alliances.js';
-import { readRegister, allianceByDiscordVar, allianceByTag } from './_register.js';
+import { readRegister, allianceByDiscordVar, allianceByTag } from './_alliance_register.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
