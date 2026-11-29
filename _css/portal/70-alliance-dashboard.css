@@ -1830,3 +1830,15 @@ body.dash-full-open {
 .dash-card.is-full .dash-fold {
   display: none;
 }
+/* The info box stays in view at the foot of the screen (owner, 2026-11-29): picking a bar
+   near the top of a long list no longer means scrolling down to read it */
+.dash-card.is-full .dw-info {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--card-bg-solid, var(--bg-color));
+  /* a shade above it, and the page's colour under it, over the screen's bottom margin */
+  box-shadow:
+    0 -10px 16px -6px rgba(0, 0, 0, 0.55),
+    0 24px 0 0 var(--card-bg-solid, var(--bg-color));
+}
