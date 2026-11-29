@@ -906,15 +906,19 @@
   /** The two names compared (w._cmp, else the first two). */
   // Groups a name can be compared with (owner request, 2026-11-23): the average of the top 5
   // and of the bottom 5 (by the total of the columns shown; the bottom leaves out those with
-  // nothing, as "lowest first" does), worked out for each tab on its own.
-  const GROUPS = ['@top', '@bottom'];
+  // nothing, as "lowest first" does), worked out for each tab on its own. And the average of
+  // everyone (owner request, 2026-11-29: e.g. a player's score against the alliance's usual),
+  // likewise leaving out those with nothing (players who left or didn't take part).
+  const GROUPS = ['@top', '@avg', '@bottom'];
   const GROUP_SIZE = 5;
   const whoName = (who) =>
     who === '@top'
       ? say('compare_top', { n: GROUP_SIZE })
       : who === '@bottom'
         ? say('compare_bottom', { n: GROUP_SIZE })
-        : who;
+        : who === '@avg'
+          ? say('compare_average')
+          : who;
 
   /** The two compared (w._cmp, else the first name and the top 5): names or groups. */
   function comparedNames(w, tabs) {
@@ -938,7 +942,7 @@
           .filter((r) => key(r[label]) && number(r[c]) > 0)
           .sort((x, y) => number(y[c]) - number(x[c]));
         if (who === '@bottom') list = list.reverse();
-        list = list.slice(0, GROUP_SIZE);
+        if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
         return list.length
           ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length))
           : '';
@@ -946,7 +950,7 @@
     const tot = (r) => sum(vals.filter((_, k) => !off.has(k)).map((c) => number(r[c])));
     let list = rows.filter((r) => key(r[label]) && tot(r) > 0).sort((x, y) => tot(y) - tot(x));
     if (who === '@bottom') list = list.reverse();
-    list = list.slice(0, GROUP_SIZE);
+    if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
     // The group's average: a blank cell counts as 0 (no points that day)
     return vals.map((c) =>
       list.length ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length)) : '',
