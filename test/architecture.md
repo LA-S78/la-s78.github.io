@@ -10,7 +10,7 @@ permalink: /architecture.html
 
   <h3>Building and publishing</h3>
   <p>Every push to <code>main</code> or <code>dev</code>: new English text is translated, the site is built in 8 languages, checked, and published.</p>
-  <pre class="mermaid">
+  <pre class="mermaid chart-build">
     flowchart TD
     %% ===========================================================
     %% 1. What people edit
@@ -92,7 +92,7 @@ permalink: /architecture.html
 
   <h3>The live site</h3>
   <p>What happens when people use the site and the Discord bot. Every page and the bot use the same 10 functions (Vercel's free plan allows 12) and the same stored data; which function hosts which feature is listed in <code>docs/API-MAP.md</code>. Every 5 minutes cron-job.org asks the site (with a shared secret) to run its timed jobs: Discord reminders, the Top 4 race and Stats snapshots, Sanctuary skins and spotting renamed alliances. The dev site posts only to the test channel.</p>
-  <pre class="mermaid">
+  <pre class="mermaid chart-live">
     flowchart TD
     U((" Players and leaders "))
 
@@ -205,6 +205,44 @@ permalink: /architecture.html
 </script>
 
 <style>
+  /* Drafting-paper backgrounds behind the charts (the owner's Gemini pictures, 2026-11-29):
+     the frame and corner marks stay at the chart's edges and only the middle repeats
+     (border-image), so a chart of any height keeps them; tinted with the theme's colour. */
+  .mermaid.chart-build { --chart-bg: url('/images/chart-bg-build.webp'); }
+  .mermaid.chart-live { --chart-bg: url('/images/chart-bg-live.webp'); }
+  .mermaid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 6px;
+    padding: 24px 8px;
+  }
+  .mermaid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-style: solid;
+    border-width: 0;
+    border-image-source: var(--chart-bg);
+    border-image-slice: 22% fill;
+    border-image-width: clamp(80px, 22vw, 220px); /* smaller corners on phones */
+    border-image-repeat: round;
+  }
+  .mermaid::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgb(var(--active-theme));
+    mix-blend-mode: color;
+    opacity: 0.16;
+  }
+  /* Group boxes half see-through, so the paper shows inside them too */
+  .mermaid .cluster rect {
+    fill-opacity: 0.5 !important;
+  }
   /* Use native site variables */
   .mermaid .cluster rect {
     stroke-width: 2px !important;
