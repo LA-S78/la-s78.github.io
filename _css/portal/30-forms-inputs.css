@@ -357,9 +357,18 @@
   border-color: var(--overlay-5);
 }
 
-.nominate-reserve {
+.nominate-ifwon {
   color: var(--text-muted);
   font-style: italic;
+}
+
+/* A name beyond every chest (the allocation is fixed for the period): flagged, not a reserve */
+.nominate-nochest {
+  color: var(--gold);
+  font-style: italic;
+}
+.nominate-assign-row.is-chestless .player-ign {
+  opacity: 0.6;
 }
 
 /* Two chest columns ("Now" and "If won") on a phone: a little smaller so the names fit */
@@ -597,4 +606,12 @@
   font-weight: normal;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+/* "Now" / "If KW won" above the list while the battle result is pending */
+.nominate-chest-view {
+  margin: 2px 0 8px;
+}
+.nominate-chest-view[hidden] {
+  display: none;
 }

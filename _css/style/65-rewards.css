@@ -191,6 +191,18 @@
   box-shadow: 0 0 6px color-mix(in srgb, var(--chest-blue) 40%, transparent);
 }
 
+/* The King of Battle Reward set (Honor Vanguard, Fearless Hero, Logistics Support): the
+   same colours with the square's own edge in the battle's red (owner, 2026-11-29), so the
+   two sets tell apart at a glance */
+.chest-glyph.kw,
+.chest-glyph.kw.gold,
+.chest-glyph.kw.purple,
+.chest-glyph.kw.blue {
+  border: 2px solid #d23a3a;
+  /* The glow in the battle's red too, instead of the chest's own colour (owner, 2026-11-29) */
+  box-shadow: 0 0 6px color-mix(in srgb, #d23a3a 60%, transparent);
+}
+
 .chest-glyph.crown {
   background: var(--war-red);
   box-shadow: 0 0 6px color-mix(in srgb, var(--war-red) 50%, transparent);
