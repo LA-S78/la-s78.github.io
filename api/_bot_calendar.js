@@ -42,7 +42,7 @@ export async function handleCalendarCommand(ctx) {
     botToken,
   });
   const calendarUrl = (tag) =>
-    `https://${resolvedHost}/calendar.html${tag ? `?alliance=${encodeURIComponent(tag)}` : ''}`;
+    `${siteOrigin(resolvedHost)}/calendar.html${tag ? `?alliance=${encodeURIComponent(tag)}` : ''}`;
   const button = (label, url) => ({
     type: 1,
     components: [{ type: 2, style: 5, label, url }],
@@ -106,7 +106,7 @@ export async function handleCalendarCommand(ctx) {
       footer: { text: `la-s78.app · ${weekName(state.clockWeek)}` },
     };
     if (listing.today.length) {
-      const origin = `https://${resolvedHost}`;
+      const origin = siteOrigin(resolvedHost);
       const shown = eventCardData(listing.today, { origin });
       header.image = {
         url: cardUrl(origin, { card: view, ...(isAlliance ? { tag: detectedTag } : {}) }, shown),
@@ -125,7 +125,7 @@ export async function handleCalendarCommand(ctx) {
   const label = detectedTag
     ? say('bot_calendar.open_alliance', { tag: detectedTag })
     : say('bot_calendar.open_full');
-  const origin = `https://${resolvedHost}`;
+  const origin = siteOrigin(resolvedHost);
   const cards = capitolCardData(state, capitol, {
     alliances,
     coloured: sanitizeAlliances(alliances, await roleColoursQuickly()),
@@ -176,6 +176,39 @@ export function roleColoursQuickly(ms = 1200) {
  * A card picture's address (api/map-image.js ?card=…). `v` changes whenever what the picture
  * shows changes (Discord keeps a copy per address), and the language is the reader's.
  */
+/**
+ * The site's own address for the cards and their pictures, from the request's host only when
+ * it's one of the site's (Gemini's review, 2026-11-29): a made-up Host or X-Forwarded-Host
+ * can't make the card server fetch pictures from elsewhere.
+ */
+export function siteOrigin(host, env = process.env) {
+  const name = String(host || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  const ours = new Set(
+    ['la-s78.app', 'dev.la-s78.app', env.VERCEL_URL, env.VERCEL_BRANCH_URL]
+      .filter(Boolean)
+      .map((h) => String(h).toLowerCase()),
+  );
+  if (ours.has(name)) return `https://${name}`;
+  return env.VERCEL_ENV === 'preview' ? 'https://dev.la-s78.app' : 'https://la-s78.app';
+}
+
+/** A picture the cards may fetch: the site's event pictures or alliance banners, nothing else. */
+export function cardPictureAllowed(url, env = process.env) {
+  try {
+    const u = new URL(url);
+    return (
+      u.protocol === 'https:' &&
+      siteOrigin(u.host, env) === u.origin &&
+      /^\/(images\/events|alliance-images)\/[A-Za-z0-9._-]+$/.test(u.pathname)
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function cardUrl(origin, params, shown) {
   const v = createHash('sha1').update(JSON.stringify(shown)).digest('hex').slice(0, 12);
   const q = new URLSearchParams({ ...params, lang: language(), v });

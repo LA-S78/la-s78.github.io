@@ -86,6 +86,9 @@ async function respond(req, res) {
       const checked = cleanEventFields(eventData, isGlobalAdmin);
       if (checked.error) return res.status(400).json({ error: checked.error });
       const f = checked.fields;
+      if ((await roleInServer(callerScope, f.custom_role_id, gist, botSecret)) === false) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
 
       const uniqueId = `evt-${callerScope.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now().toString(36)}`;
 
@@ -159,6 +162,9 @@ async function respond(req, res) {
         roleId = String(asked.role_id || '').trim();
         if (!/^\d{17,20}$/.test(roleId))
           return res.status(400).json({ error: say('api_events.role_id_needed') });
+        if ((await roleInServer(tag, roleId, gist, botSecret)) === false) {
+          return res.status(400).json({ error: say('api_events.role_not_in_server') });
+        }
       }
       if (on && !alliances[tag]?.alert_channel_id) {
         return res.status(400).json({ error: say('api_events.optin_no_channel', { tag }) });
@@ -205,6 +211,11 @@ async function respond(req, res) {
         return res.status(403).json({ error: say('api_events.kw_stewards_only') });
       const checked = cleanReminderFields(eventData || {});
       if (checked.error) return res.status(400).json({ error: checked.error });
+      if (
+        (await roleInServer('global', checked.fields?.custom_role_id, gist, botSecret)) === false
+      ) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
       const description = String(eventData?.description || '')
         .trim()
         .slice(0, 1000);
@@ -238,6 +249,9 @@ async function respond(req, res) {
       const checked = cleanEventFields(eventData, isGlobalAdmin);
       if (checked.error) return res.status(400).json({ error: checked.error });
       const f = checked.fields;
+      if ((await roleInServer(callerScope, f.custom_role_id, gist, botSecret)) === false) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
 
       const changes = {
         title: isGlobalAdmin ? `[GLOBAL] ${f.title}` : `[${existing.scope}] ${f.title}`,
@@ -346,6 +360,26 @@ async function respond(req, res) {
  * ('1h') or 'off', and how long before the start (0 to 60 minutes, in tens;
  * api/_reminders.js). Shared by events and the Kingdom War battle.
  */
+/**
+ * Is a role picked or typed for a reminder in the server that reminder pings (Gemini's review,
+ * 2026-11-29)? The alliance's registered server, or the NAP server for server-wide events.
+ * true / false, or null when it can't be told (no server known, Discord unreachable): then
+ * the role is saved as before, rather than refusing because Discord was slow.
+ */
+async function roleInServer(scope, roleId, gist, token) {
+  if (!roleId) return null;
+  const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+  const guildId = roleServerFor(scope, alliances);
+  if (!guildId) return null;
+  try {
+    // Only roles a reminder may ping: not @everyone (a choice of its own), not a bot's
+    return (await listGuildRoles(guildId, { token })).some((r) => r.id === roleId);
+  } catch (err) {
+    console.warn('Role not checked:', err.message);
+    return null;
+  }
+}
+
 function cleanReminderFields({
   notify_target = 'role',
   custom_role_id = null,

@@ -186,6 +186,7 @@ api_events:
   time_format: "Game Time must be formatted as HH:MM (00:00 to 23:59)."
   time_step: "Game Time must be in 5-minute increments (:00, :05, :10, :15, etc.)."
   role_id_needed: "Target Specific Role requires a valid 17-20 digit Discord Role ID."
+  role_not_in_server: "That role isn't in the Discord server this reminder goes to (or it's a bot's role). Pick one from the list."
   published: "Operation \"{title}\" published successfully."
   not_found: "Event not found or already deleted."
   out_of_scope: "Access Denied: You cannot modify or delete events outside your assigned scope."

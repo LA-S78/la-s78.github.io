@@ -71,6 +71,12 @@ function fit(text, size, width, bold = false) {
 /** A picture (WebP, PNG or JPEG) as a data URL resvg can read (PNG), at most `width` wide. */
 export async function pictureData(url, { width = WIDTH, timeoutMs = 4000 } = {}) {
   if (!url) return null;
+  // Only the site's own event pictures and alliance banners (Gemini's review, 2026-11-29)
+  const { cardPictureAllowed } = await import('./_bot_calendar.js');
+  if (!cardPictureAllowed(url)) {
+    console.warn('Card picture not allowed:', url);
+    return null;
+  }
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return null;
@@ -183,16 +189,27 @@ export function eventCardsPng(events) {
  * same data the bot used; the address's `v` only keeps Discord's copies apart). `tag`: the
  * alliance, for its events (they're public on the calendar page too, as ?alliance=).
  */
+// Cards drawn lately, by what they show: a request with a made-up `v` (Gemini's review,
+// 2026-11-29) is sent to the real one, and even when it isn't, nothing is drawn twice.
+const drawn = new Map(); // content key -> PNG
+const DRAWN_MAX = 24;
+const CARDS = new Set(['capitol', 'alliance', 'kingdom']);
+
 export async function serveCalendarCard(req, res) {
+  const card = String(req.query.card || '');
+  // Checked before anything is read or drawn
+  if (!CARDS.has(card)) return res.status(400).json({ error: 'Unknown card.' });
+  const askedTag = card === 'alliance' ? String(req.query.tag || '').trim() : null;
+  if (card === 'alliance' && (!askedTag || askedTag.length > 12)) {
+    return res.status(400).json({ error: 'No alliance.' });
+  }
   const { readGist } = await import('./_gist.js');
   const bot = await import('./_bot_calendar.js');
   const { getCycleState } = await import('./_cycle_clock.js');
-  const { sanitizeAlliances } = await import('./_alliances.js');
+  const { findTag, sanitizeAlliances } = await import('./_alliances.js');
   const { liveImages } = await import('./_alliance_images.js');
-  const { getRoleColors } = await import('./_role_colors.js');
-  const card = String(req.query.card || '');
-  const host = req.headers?.['x-forwarded-host'] || req.headers?.host || 'la-s78.app';
-  const origin = `https://${host}`;
+  const { language } = await import('./_messages.js');
+  const origin = bot.siteOrigin(req.headers?.['x-forwarded-host'] || req.headers?.host);
   try {
     const { calConfig, alliances, rewardsState, gist } = await bot.loadCalendar(() =>
       readGist({ timeoutMs: 4000 }),
@@ -204,27 +221,35 @@ export async function serveCalendarCard(req, res) {
     if (card === 'capitol') {
       const cards = bot.capitolCardData(state, capitol, {
         alliances,
-        coloured: sanitizeAlliances(alliances, await getRoleColors().catch(() => ({}))),
+        // As the bot makes the card's address (the same colours give the same `v`)
+        coloured: sanitizeAlliances(alliances, await bot.roleColoursQuickly()),
         banners: gist ? liveImages(gist, alliances) : {},
         origin,
       });
-      for (const c of cards) c.picture = await pictureData(c.picture);
-      png = capitolCardsPng(cards);
-    } else if (card === 'alliance' || card === 'kingdom') {
-      const tag = card === 'alliance' ? String(req.query.tag || '').trim() : null;
-      if (card === 'alliance' && !tag) return res.status(400).json({ error: 'No alliance.' });
+      const sent = canonical(req, res, bot, origin, { card }, cards);
+      if (sent) return sent;
+      png = await drawOnce(cards, async () => {
+        for (const c of cards) c.picture = await pictureData(c.picture);
+        return capitolCardsPng(cards);
+      });
+    } else {
+      // An alliance the map has (letter case counts: RâvN isn't RÂVN)
+      const tag = card === 'alliance' ? findTag(Object.keys(alliances || {}), askedTag) : null;
+      if (card === 'alliance' && !tag) return res.status(404).json({ error: 'No such alliance.' });
       const listing = bot.todaysEvents({ view: card, tag, now, state, calConfig, capitol });
       const shown = bot.eventCardData(listing.today, { origin });
       if (!shown.length) return res.status(404).json({ error: 'No events today.' });
-      const pictures = new Map();
-      for (const e of shown) {
-        if (e.picture && !pictures.has(e.picture))
-          pictures.set(e.picture, await pictureData(e.picture));
-        e.picture = e.picture ? pictures.get(e.picture) : null;
-      }
-      png = eventCardsPng(shown);
-    } else {
-      return res.status(400).json({ error: 'Unknown card.' });
+      const sent = canonical(req, res, bot, origin, { card, ...(tag ? { tag } : {}) }, shown);
+      if (sent) return sent;
+      png = await drawOnce(shown, async () => {
+        const pictures = new Map();
+        for (const e of shown) {
+          if (e.picture && !pictures.has(e.picture))
+            pictures.set(e.picture, await pictureData(e.picture));
+          e.picture = e.picture ? pictures.get(e.picture) : null;
+        }
+        return eventCardsPng(shown);
+      });
     }
     res.setHeader('Content-Type', 'image/png');
     // Each address shows one state (its `v`); kept a day at the edge, an hour in a browser
@@ -236,6 +261,34 @@ export async function serveCalendarCard(req, res) {
   } catch (err) {
     console.error('Calendar card failed:', err);
     return res.status(500).json({ error: err.message });
+  }
+
+  /**
+   * A request for anything but the card's own address (another `v`, `lang` or tag spelling)
+   * is sent there (302), as /api/state does for Stats, so made-up addresses don't each get
+   * drawn and kept. Once only (`r=1`): two server copies can disagree for a moment about
+   * the role colours, and a card is better than a loop.
+   */
+  function canonical(req, res, bot, origin, params, shown) {
+    const url = new URL(bot.cardUrl(origin, params, shown));
+    const want = url.searchParams;
+    const same = ['card', 'tag', 'lang', 'v'].every(
+      (k) => (req.query?.[k] ?? null) === want.get(k),
+    );
+    if (same || req.query?.r === '1') return null;
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=60');
+    res.setHeader('Location', `${url.pathname}${url.search}&r=1`);
+    return res.status(302).end();
+  }
+
+  /** Draws a card once for what it shows (kept for the next requests on this server copy). */
+  async function drawOnce(shown, draw) {
+    const key = `${language()}:${JSON.stringify(shown)}`;
+    if (drawn.has(key)) return drawn.get(key);
+    const png = await draw();
+    drawn.set(key, png);
+    if (drawn.size > DRAWN_MAX) drawn.delete(drawn.keys().next().value);
+    return png;
   }
 }
 
