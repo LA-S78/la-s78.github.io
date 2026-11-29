@@ -355,30 +355,33 @@ charts:
   hint_pie: Tocca o passa sopra una fetta
   hint_progress: Tocca o passa sopra una riga
 nominate:
-  page_title: Nomine per le Ricompense
-  name_spelling: Nel gioco si scrive {name}
+  page_title: Nomine per le ricompense
+  name_spelling: Nel gioco è scritto {name}
   loading: Caricamento pagina nomine...
   add_placeholder: 'Aggiungi un giocatore: nome o ID'
   add_full: Ogni forziere ha un nome
   paste_list: Incolla una lista
   paste_add: Aggiungi questi
-  already_listed: 'Già nella lista: {name}.'
+  already_listed: 'Già in lista: {name}.'
   not_added_one: '1 nome escluso: non ci sono abbastanza forzieri.'
   not_added_other: "{n} nomi esclusi: non ci sono abbastanza forzieri."
-  needs_names_one: 1 forziere ha ancora bisogno di un nome
-  needs_names_other: "{n} forzieri hanno ancora bisogno di un nome"
-  handed_out: 'Assegnato dal Re: rimane'
-  beyond_chests: 'Nessun forziere rimasto per questo nome: rimuovilo o rimuovi qualcuno sopra.'
+  needs_names_one: Serve un nome per 1 altro forziere
+  needs_names_other: Servono nomi per {n} altri forzieri
+  handed_out: 'Distribuito dal Re: rimane così'
+  beyond_chests: 'Nessun forziere rimasto per questo nome: rimuovi lui o qualcuno sopra.'
   use_name: Usa {name}
   name_unknown_saved: Non presente nella lista membri di [{tag}] (salvato comunque)
   to_check_one: 1 da controllare
   to_check_other: "{n} da controllare"
-  players_label: I tuoi giocatori, prima i migliori
-  players_placeholder: Nomi o ID giocatore, prima i migliori...
+  players_label: I tuoi giocatori, i migliori per primi
+  players_placeholder: Nomi o ID giocatore, i migliori per primi...
   id_found: Digitato come ID giocatore {id}
   id_unknown: Nessun membro di [{tag}] ha l'ID {id}
-  save: Salva Lista
+  save: Salva lista
   sheet_fill: Compila dal foglio
+  sheet_link: Aggiungi foglio
+  sheet_change: Modifica foglio
+  sheet_fill_off: Aggiungi prima un foglio
   test_banner: 'Link di prova: nulla viene salvato.'
   test_no_save: 'Link di prova: non salvato'
   sheet_loading: Lettura del foglio...
@@ -387,27 +390,27 @@ nominate:
   sheet_filled: Compilati {n} nomi dal foglio. Controllali, poi salva.
   sheet_filled_week: Compilati {n} nomi dal foglio ({week}). Controllali, poi salva.
   saving: Salvataggio...
-  link_incomplete: Questo link è incompleto. Esegui /nominate su Discord per ottenerne uno nuovo.
+  link_incomplete: Questo link è incompleto. Esegui /nominate su Discord per averne uno nuovo.
   load_failed: "{error} Esegui /nominate su Discord per un nuovo link."
-  closed: Le ricompense sono chiuse. Il prossimo {when}.
-  header: Rango {rank} · Ricompense {week} · aperto fino al {when}
+  closed: Le ricompense sono chiuse. La prossima apertura {when}.
+  header: Rango {rank} · ricompense {week} · aperto fino al {when}
   banner_off_week: 'Nessuna Guerra tra Regni questa settimana: solo Commendazione del Re.'
   banner_won: 'Guerra tra Regni vinta: anche forzieri Re della Battaglia.'
   banner_lost: 'Guerra tra Regni persa: solo Commendazione del Re.'
-  banner_pending: Risultato battaglia previsto per circa il {when}. Se vinta, verranno aggiunti i forzieri Re della Battaglia.
+  banner_pending: Risultato battaglia atteso verso le {when}. Se vinta, verranno aggiunti i forzieri Re della Battaglia.
   if_won: Se vinta
   no_chest: Nessun forziere
   col_now: Ora
   chests_now: "{n} forzieri ora"
   chests_if_won: "{n} se vinta"
   named: "{n} nominati"
-  still_need_name: "{n} necessitano ancora di un nome"
+  still_need_name: "{n} richiedono ancora un nome"
   too_many_one: 1 nome di troppo
   too_many_other: "{n} nomi di troppo"
   remove_names_one: 'Rimuovi 1 nome: non ci sono abbastanza forzieri'
   remove_names_other: 'Rimuovi {n} nomi: non ci sono abbastanza forzieri'
   chest_view: Quali forzieri mostrare
-  view_if_won: Se Guerra tra Regni vinta
+  view_if_won: Se la Guerra tra Regni è vinta
   saved: Salvato. Puoi modificarlo fino al {when}.
   save_failed: 'Impossibile salvare: {error}'
 kings_console:

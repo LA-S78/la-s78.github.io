@@ -355,11 +355,11 @@ charts:
   hint_pie: Tippe auf ein Segment oder bewege den Mauszeiger darüber
   hint_progress: Tippe auf eine Zeile oder bewege den Mauszeiger darüber
 nominate:
-  page_title: Belohnungsnominierungen
-  name_spelling: Im Spiel wird es {name} geschrieben
-  loading: Nominerungsseite wird geladen...
+  page_title: Belohnungs-Nominierungen
+  name_spelling: 'Im Spiel wird es so geschrieben: {name}'
+  loading: Lade Nominierungsseite...
   add_placeholder: 'Spieler hinzufügen: Name oder ID'
-  add_full: Jede Truhe hat einen Namen
+  add_full: Jede Truhe braucht einen Namen
   paste_list: Liste einfügen
   paste_add: Diese hinzufügen
   already_listed: 'Bereits in der Liste: {name}.'
@@ -370,36 +370,39 @@ nominate:
   handed_out: 'Vom König vergeben: bleibt bestehen'
   beyond_chests: 'Keine Truhe für diesen Namen übrig: Entferne ihn oder jemanden weiter oben.'
   use_name: "{name} verwenden"
-  name_unknown_saved: Nicht in der Mitgliederliste von [{tag}] (trotzdem gespeichert)
+  name_unknown_saved: Nicht in der Mitgliederliste von [{tag}] (dennoch gespeichert)
   to_check_one: 1 zu prüfen
   to_check_other: "{n} zu prüfen"
-  players_label: Deine Spieler, die besten zuerst
-  players_placeholder: Namen oder Spieler-IDs, die besten zuerst...
-  id_found: Als Spieler-ID {id} eingegeben
+  players_label: Deine Spieler, die Besten zuerst
+  players_placeholder: Namen oder Spieler-IDs, die Besten zuerst…
+  id_found: Eingegeben als Spieler-ID {id}
   id_unknown: Kein Mitglied von [{tag}] hat die ID {id}
   save: Liste speichern
   sheet_fill: Aus Tabelle füllen
+  sheet_link: Tabelle hinzufügen
+  sheet_change: Tabelle bearbeiten
+  sheet_fill_off: Füge zuerst eine Tabelle hinzu
   test_banner: 'Test-Link: Nichts wird gespeichert.'
   test_no_save: 'Test-Link: nicht gespeichert'
-  sheet_loading: Tabelle wird gelesen...
+  sheet_loading: Lese die Tabelle…
   sheet_undo: Rückgängig
   sheet_undone: Zurück zur Liste, wie sie vor dem Ausfüllen war.
-  sheet_filled: "{n} Namen aus der Tabelle eingetragen. Prüfe sie und speichere dann."
-  sheet_filled_week: "{n} Namen aus der Tabelle eingetragen ({week}). Prüfe sie und speichere dann."
-  saving: Wird gespeichert...
+  sheet_filled: "{n} Namen aus der Tabelle eingetragen. Überprüfe sie und speichere dann."
+  sheet_filled_week: "{n} Namen aus der Tabelle ({week}) eingetragen. Überprüfe sie und speichere dann."
+  saving: Speichere...
   link_incomplete: Dieser Link ist unvollständig. Führe /nominate in Discord für einen neuen aus.
   load_failed: "{error} Führe /nominate in Discord für einen neuen Link aus."
-  closed: Belohnungen sind geschlossen. Die nächste Öffnung {when}.
+  closed: Belohnungen sind geschlossen. Die nächste Öffnung am {when}.
   header: Rang {rank} · {week} Belohnungen · offen bis {when}
   banner_off_week: 'Kein Königreichskrieg diese Woche: Nur Belobigung des Königs.'
-  banner_won: 'Königreichskrieg gewonnen: Auch König des Kampfes-Truhen.'
+  banner_won: 'Königreichskrieg gewonnen: Auch Truhen des Kampf-Königs.'
   banner_lost: 'Königreichskrieg verloren: Nur Belobigung des Königs.'
-  banner_pending: Kampfergebnis fällig gegen {when}. Bei Sieg werden König des Kampfes-Truhen hinzugefügt.
-  if_won: Bei Sieg
+  banner_pending: Kampfergebnis gegen {when} erwartet. Falls gewonnen, werden Truhen des Kampf-Königs hinzugefügt.
+  if_won: Falls gewonnen
   no_chest: Keine Truhe
   col_now: Jetzt
   chests_now: "{n} Truhen jetzt"
-  chests_if_won: "{n} bei Sieg"
+  chests_if_won: "{n} falls gewonnen"
   named: "{n} benannt"
   still_need_name: "{n} benötigen noch einen Namen"
   too_many_one: 1 Name zu viel
@@ -407,9 +410,9 @@ nominate:
   remove_names_one: 'Entferne 1 Namen: Es sind nicht genug Truhen vorhanden'
   remove_names_other: 'Entferne {n} Namen: Es sind nicht genug Truhen vorhanden'
   chest_view: Welche Truhen anzeigen
-  view_if_won: Wenn KW gewonnen
+  view_if_won: Falls KW gewonnen
   saved: Gespeichert. Du kannst es bis {when} ändern.
-  save_failed: 'Konnte nicht speichern: {error}'
+  save_failed: 'Speichern fehlgeschlagen: {error}'
 kings_console:
   page_title: Königs-Verteilungskonsole
   title: Königs-Verteilungskonsole
