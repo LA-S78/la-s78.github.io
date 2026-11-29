@@ -264,72 +264,70 @@ bot_caravan:
   available: 'Disponible:'
   footer: El Rotor de Caravana del panel muestra la misma lista (y las sugerencias de la hoja).
 bot_nominate:
-  alliance_stewards_only: "⛔ Solo los Administradores pueden elegir una alianza. Usa /nominate sin parámetros para la tuya."
+  alliance_stewards_only: "⛔ Solo los administradores pueden elegir una alianza. Ejecuta /nominate sin ella para la tuya propia."
   unknown_alliance: "⚠️ No hay ninguna alianza con la etiqueta **{tag}** en el mapa."
-  list_title: "📋 Lista de nominaciones para [{tag}]"
-  list_none: Aún no hay una lista guardada para **[{tag}]** en este periodo. Usa /nominate para obtener el enlace.
+  list_title: "📋 Lista de nominaciones [{tag}]"
+  list_none: Aún no hay ninguna lista guardada para **[{tag}]** en este periodo. Ejecuta /nominate para obtener el enlace.
   list_saved: Guardado {when}.
-  list_reserves: "**Reservas:** {names}"
-  list_unfilled: "⚠️ Faltan nombres en {n} cofre(s)."
+  list_reserves: "**Sin cofre:** {names}"
+  list_unfilled: "⚠️ {n} cofre(s) aún necesitan un nombre."
   test_title: "🧪 Enlace de prueba — [{tag}]"
-  test_text: "{why} Aquí tienes un enlace de prueba: la página funciona normalmente, pero no se guarda nada. Válido por 24 horas."
+  test_text: "{why} Aquí tienes un enlace de prueba: la página funciona como de costumbre, pero no se guarda nada desde ella. Válido durante 24 horas."
   test_why_closed: Las recompensas están cerradas en este momento.
   test_why_no_rank: Esta alianza no tiene rango en la clasificación.
   test_why_no_chests: Esta alianza no tiene cofres en este periodo.
   server_only: "⚠️ Usa /nominate en el servidor de tu alianza o en el servidor NAP."
-  owner_server: "⛔ Nomina desde el servidor NAP o el servidor de tu alianza."
+  owner_server: "⛔ Nomina desde el servidor NAP o desde el servidor de tu alianza."
   dedicated_denied: "⛔ Solo @R5 y los roles de liderazgo ({roles}) pueden nominar para **[{tag}]**."
   r5_only: "⛔ Solo @R5 puede nominar."
-  no_tag_role: "⚠️ No se encontró ningún rol de alianza en ti (ej. `@{example}`)."
-  closed: "🔒 Las recompensas están cerradas. Próxima apertura: {opens}."
+  no_tag_role: "⚠️ No se encontró ningún rol de alianza en ti (por ejemplo, `@{example}`)."
+  closed: "🔒 Las recompensas están cerradas. La próxima apertura es {opens}."
   period_busy: "⚠️ Ocupado abriendo el nuevo periodo de recompensas: inténtalo de nuevo en unos segundos."
   no_rank: "⚠️ **[{tag}]** no tiene rango en la clasificación."
   no_chests: "⚠️ **[{tag}]** no tiene cofres en este periodo."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
   commendation: "👑 Mención: {chests}"
-  battle_pending: "⚔️ Batalla: {chests} si se gana (resultado cerca de {time})"
+  battle_pending: "⚔️ Batalla: {chests} si se gana (resultado sobre las {time})"
   battle_won: "⚔️ Batalla (ganada): {chests}"
   battle_lost: "⚔️ Batalla: perdida esta semana"
   buyout: "🛡️ Compra: +1 Voluntad del Comandante (+1 Vanguardia de Honor si se gana)"
-  funds_buyout: "⚖️ Financiando compra: −1 Voluntad del Comandante (−1 Vanguardia de Honor si se gana)"
-  title: "🎁 [{tag}] · Recompensas de {week}"
+  funds_buyout: "⚖️ Financiar una compra: −1 Voluntad del Comandante (−1 Vanguardia de Honor si se gana)"
+  title: "🎁 [{tag}] · recompensas de {week}"
   summary: 'Rango #{rank} · cierra {relative}'
   open_page: Abrir página de nominación
 bot_rewards:
-  reset_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino designados pueden borrar las nominaciones."
-  nothing_to_clear: "🔒 No hay un periodo de recompensas abierto, por lo que no hay nada que borrar."
+  reset_denied: "⛔ **Acceso denegado:** Solo los administradores del Reino designados pueden borrar las nominaciones."
+  nothing_to_clear: "🔒 No hay ningún periodo de recompensas abierto, por lo que no hay nada que borrar."
   cleared_title: "🔄 Nominaciones borradas — {week}"
   cleared_text: |-
     Las listas de todas las alianzas de esta semana fueron borradas por **{name}**.
 
     • Los líderes pueden enviar nuevas listas con `/nominate`.
     • Las recompensas cierran {closes}.
-    • Recuérdale al Rey que presione **Reset Checklist** en la consola.
-  none_eligible: "⚠️ Ninguna alianza es elegible bajo el plan de recompensas activo actualmente."
+    • Recuerda al Rey que presione **Reset Checklist** en la consola.
+  none_eligible: "⚠️ Ninguna alianza cumple los requisitos actualmente según el plan de recompensas activo."
   tag_buyout: " 🛡️ [Compra]"
   tag_funds: " ⚖️ [Compra de fondos]"
   awaiting: "⏳ **[{tag}]** (Rango #{rank}){buyout} — **Esperando lista** ({total} cofres)"
-  reserves_one: " · {count} reserva"
-  reserves_other: " · {count} reservas"
-  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nombrados{reserves} ({when})"
+  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nombrados ({when})"
   closed: "🔒 **Cerrado.** Las próximas recompensas abren {opens}."
-  open: "🎁 **Recompensas de {week}** · abiertas hasta {closes}"
-  battle_no_kw: "⚔️ Recompensa Rey de Batalla: no hay Guerra de Reinos esta semana."
-  battle_won: "⚔️ Recompensa Rey de Batalla: **ganada**, abierta."
-  battle_lost: "⚔️ Recompensa Rey de Batalla: perdida, no esta semana."
-  battle_waiting: "⚔️ Recompensa Rey de Batalla: ⏳ **esperando el resultado de la batalla** (aprox. {time}). El Rey las reparte después."
-  open_console: Abrir Consola del Rey
-  title: "📋 Estado de las recompensas de la alianza — {week}"
+  open: "🎁 **Recompensas de {week}** · abierto hasta {closes}"
+  battle_no_kw: "⚔️ Recompensa Rey de la Batalla: no hay Guerra de Reinos esta semana."
+  battle_won: "⚔️ Recompensa Rey de la Batalla: **ganada**, abierto."
+  battle_lost: "⚔️ Recompensa Rey de la Batalla: perdida, no esta semana."
+  battle_waiting: "⚔️ Recompensa Rey de la Batalla: ⏳ **esperando el resultado de la batalla** (alrededor de {time}). El Rey las reparte después."
+  open_console: Abrir consola del Rey
+  title: "📋 Estado de recompensas de alianza — {week}"
   count_line: "**{sent} de {total} alianzas han enviado una lista**"
   footer: Administración del Capitolio de Last Asylum
-  old_button: 'ℹ️ Este botón ya no se utiliza: las recompensas se abren automáticamente todos los viernes a las 20:00 GT. Registra el resultado de la Guerra de Reinos con `/rewards` (Won o Lost) después de la batalla del sábado.'
-  overrides_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino designados pueden restablecer los reemplazos del Capitolio."
+  old_button: 'ℹ️ Este botón ya no se usa: las recompensas se abren automáticamente cada viernes a las 20:00 GT. Registra el resultado de la Guerra de Reinos con `/rewards` (Ganada o Perdida) después de la batalla del sábado.'
+  overrides_denied: "⛔ **Acceso denegado:** Solo los administradores del Reino designados pueden restablecer los reemplazos del Capitolio."
   overrides_nothing: |-
-    ℹ️ Nada que restablecer: no hay reemplazos ni compras, y la rotación ya sigue el cronograma estándar.
+    ℹ️ Nada que restablecer: no hay reemplazos ni compras, y la rotación ya es el horario normal.
     {schedule}
   overrides_title: "🧹 Restablecer reemplazos del Capitolio"
   overrides_text: |-
-    Restablecido por **{name}**. La rotación ha vuelto al cronograma estándar:
+    Restablecido por **{name}**. La rotación vuelve al horario normal:
     {after}
 
     Antes: {before}

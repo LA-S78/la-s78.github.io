@@ -264,78 +264,76 @@ bot_caravan:
   available: 'Verfügbar:'
   footer: Der Caravan-Rotor im Dashboard zeigt dieselbe Liste (sowie die Vorschläge aus der Tabelle).
 bot_nominate:
-  alliance_stewards_only: "⛔ Nur Stewards können eine Allianz wählen. Nutze /nominate ohne Angabe für deine eigene."
-  unknown_alliance: "⚠️ Es gibt keine Allianz mit dem Tag **{tag}** auf der Karte."
+  alliance_stewards_only: "⛔ Nur Verwalter können eine Allianz auswählen. Führe /nominate ohne diesen Befehl für deine eigene Allianz aus."
+  unknown_alliance: "⚠️ Auf der Karte gibt es keine Allianz mit dem Tag **{tag}**."
   list_title: "📋 [{tag}] Nominierungsliste"
-  list_none: Für **[{tag}]** ist in diesem Zeitraum noch keine Liste gespeichert. Nutze /nominate für den Link.
+  list_none: Für **[{tag}]** wurde in diesem Zeitraum noch keine Liste gespeichert. Führe /nominate für den Link aus.
   list_saved: Gespeichert am {when}.
-  list_reserves: "**Reserven:** {names}"
-  list_unfilled: "⚠️ {n} Truhe(n) benötigen noch einen Namen."
+  list_reserves: "**Keine Truhe:** {names}"
+  list_unfilled: "⚠️ Für {n} Truhe(n) wird noch ein Name benötigt."
   test_title: "🧪 Test-Link — [{tag}]"
   test_text: "{why} Hier ist stattdessen ein Test-Link: Die Seite funktioniert wie gewohnt, aber es werden keine Daten gespeichert. 24 Stunden gültig."
   test_why_closed: Belohnungen sind derzeit geschlossen.
   test_why_no_rank: Diese Allianz hat keinen Rang in der Bestenliste.
   test_why_no_chests: Diese Allianz hat in diesem Zeitraum keine Truhen.
-  server_only: "⚠️ Nutze /nominate auf dem Server deiner Allianz oder dem NAP-Server."
-  owner_server: "⛔ Nominiere vom NAP-Server oder dem Server deiner Allianz aus."
-  dedicated_denied: "⛔ Nur @R5 und Führungsrollen ({roles}) können für **[{tag}]** nominieren."
+  server_only: "⚠️ Verwende /nominate auf dem Server deiner Allianz oder dem NAP-Server."
+  owner_server: "⛔ Nominiere vom NAP-Server oder vom Server deiner Allianz aus."
+  dedicated_denied: "⛔ Nur @R5 und Leitungsrollen ({roles}) können für **[{tag}]** nominieren."
   r5_only: "⛔ Nur @R5 kann nominieren."
   no_tag_role: "⚠️ Keine Allianzrolle bei dir gefunden (z. B. `@{example}`)."
-  closed: "🔒 Belohnungen sind geschlossen. Nächste Öffnung am {opens}."
-  period_busy: "⚠️ Die neue Belohnungsperiode wird gerade geöffnet: Versuche es in wenigen Sekunden erneut."
+  closed: "🔒 Belohnungen sind geschlossen. Die nächsten öffnen am {opens}."
+  period_busy: "⚠️ Die neue Belohnungsperiode wird gerade geöffnet: Bitte in wenigen Sekunden erneut versuchen."
   no_rank: "⚠️ **[{tag}]** hat keinen Rang in der Bestenliste."
   no_chests: "⚠️ **[{tag}]** hat in diesem Zeitraum keine Truhen."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
   commendation: "👑 Belobigung: {chests}"
-  battle_pending: "⚔️ Kampf: {chests} bei Sieg (Ergebnis ca. {time})"
+  battle_pending: "⚔️ Kampf: {chests} bei Sieg (Ergebnis etwa um {time})"
   battle_won: "⚔️ Kampf (gewonnen): {chests}"
   battle_lost: "⚔️ Kampf: diese Woche verloren"
-  buyout: "🛡️ Auszahlung: +1 Wille des Kommandanten (+1 Ehren-Vorhut bei Sieg)"
-  funds_buyout: "⚖️ Auszahlung finanzieren: −1 Wille des Kommandanten (−1 Ehren-Vorhut bei Sieg)"
+  buyout: "🛡️ Auszahlung: +1 Wille des Befehlshabers (+1 Ehren-Vorhut bei Sieg)"
+  funds_buyout: "⚖️ Auszahlung finanzieren: −1 Wille des Befehlshabers (−1 Ehren-Vorhut bei Sieg)"
   title: "🎁 [{tag}] · {week} Belohnungen"
   summary: 'Rang #{rank} · schließt {relative}'
   open_page: Nominierungsseite öffnen
 bot_rewards:
-  reset_denied: "⛔ **Zugriff verweigert:** Nur ernannte Königreich-Verwalter können Nominierungen löschen."
-  nothing_to_clear: "🔒 Es ist kein Belohnungszeitraum offen, daher gibt es nichts zu löschen."
+  reset_denied: "⛔ **Zugriff verweigert:** Nur zugewiesene Königreich-Verwalter können Nominierungen löschen."
+  nothing_to_clear: "🔒 Es ist keine Belohnungsperiode offen, daher gibt es nichts zu löschen."
   cleared_title: "🔄 Nominierungen gelöscht — {week}"
   cleared_text: |-
     Die Listen aller Allianzen für diese Woche wurden von **{name}** gelöscht.
 
-    • Anführer können neue Listen mit `/nominate` senden.
+    • Leiter können neue Listen mit `/nominate` senden.
     • Belohnungen schließen {closes}.
-    • Erinnere den König daran, **Checkliste zurücksetzen** auf der Konsole zu drücken.
-  none_eligible: "⚠️ Momentan sind keine Allianzen gemäß dem aktiven Belohnungsplan berechtigt."
-  tag_buyout: " 🛡️ [Ausgleich]"
-  tag_funds: " ⚖️ [Fonds-Ausgleich]"
+    • Erinnere den König daran, auf der Konsole **Checkliste zurücksetzen** zu wählen.
+  none_eligible: "⚠️ Keine Allianzen sind derzeit gemäß dem aktiven Belohnungsplan berechtigt."
+  tag_buyout: " 🛡️ [Auszahlung]"
+  tag_funds: " ⚖️ [Auszahlung finanzieren]"
   awaiting: "⏳ **[{tag}]** (Rang #{rank}){buyout} — **Warte auf Liste** ({total} Truhen)"
-  reserves_one: " · {count} Reserve"
-  reserves_other: " · {count} Reserven"
-  sent: "✅ **[{tag}]** (Rang #{rank}){buyout} — **{named}/{total}** benannt{reserves} ({when})"
+  sent: "✅ **[{tag}]** (Rang #{rank}){buyout} — **{named}/{total}** benannt ({when})"
   closed: "🔒 **Geschlossen.** Die nächsten Belohnungen öffnen {opens}."
   open: "🎁 **{week} Belohnungen** · offen bis {closes}"
-  battle_no_kw: "⚔️ Kampf-um-den-König-Belohnung: kein Königreichskrieg diese Woche."
-  battle_won: "⚔️ Kampf-um-den-König-Belohnung: **gewonnen**, offen."
-  battle_lost: "⚔️ Kampf-um-den-König-Belohnung: verloren, nicht diese Woche."
-  battle_waiting: "⚔️ Kampf-um-den-König-Belohnung: ⏳ **warte auf Kampfergebnis** (etwa {time}). Der König verteilt sie danach."
+  battle_no_kw: "⚔️ Belohnung für König des Kampfes: kein Königreichskrieg diese Woche."
+  battle_won: "⚔️ Belohnung für König des Kampfes: **gewonnen**, offen."
+  battle_lost: "⚔️ Belohnung für König des Kampfes: verloren, nicht diese Woche."
+  battle_waiting: "⚔️ Belohnung für König des Kampfes: ⏳ **warte auf Kampfergebnis** (etwa um {time}). Der König verteilt diese danach."
   open_console: Königskonsole öffnen
-  title: "📋 Allianz-Belohnungsstatus — {week}"
+  title: "📋 Status der Allianzbelohnungen — {week}"
   count_line: "**{sent} von {total} Allianzen haben eine Liste gesendet**"
-  footer: Last Asylum Kapitol-Verwaltung
-  old_button: 'ℹ️ Dieser Knopf wird nicht mehr verwendet: Belohnungen öffnen jetzt jeden Freitag um 20:00 GT von selbst. Zeichne das Königreichskrieg-Ergebnis mit `/rewards` (Gewonnen oder Verloren) nach dem Kampf am Samstag auf.'
-  overrides_denied: "⛔ **Zugriff verweigert:** Nur ernannte Königreich-Verwalter können die Kapitol-Überschreibungen zurücksetzen."
+  footer: Last Asylum Capitol Administration
+  old_button: 'ℹ️ Diese Schaltfläche wird nicht mehr verwendet: Belohnungen öffnen jetzt jeden Freitag um 20:00 GT automatisch. Zeichne das Ergebnis des Königreichskrieges nach dem Kampf am Samstag mit `/rewards` (Gewonnen oder Verloren) auf.'
+  overrides_denied: "⛔ **Zugriff verweigert:** Nur zugewiesene Königreich-Verwalter können die Capitol-Überschreibungen zurücksetzen."
   overrides_nothing: |-
-    ℹ️ Nichts zurückzusetzen: keine Überschreibungen oder Ausgleiche, und die Rotation entspricht bereits dem Standard-Zeitplan.
+    ℹ️ Nichts zurückzusetzen: keine Überschreibungen oder Auszahlungen vorhanden und die Rotation entspricht bereits dem Standardplan.
     {schedule}
-  overrides_title: "🧹 Kapitol-Überschreibungen zurücksetzen"
+  overrides_title: "🧹 Capitol-Überschreibungen zurücksetzen"
   overrides_text: |-
-    Zurückgesetzt von **{name}**. Die Rotation ist zurück beim Standard-Zeitplan:
+    Zurückgesetzt von **{name}**. Die Rotation ist wieder der Standardplan:
     {after}
 
     Vorher: {before}
 
     • Überschreibungen gelöscht: {overrides}
-    • Kriegszeit-Ausgleiche storniert: {buyouts} (in der Historie behalten)
+    • Auszahlungen während des Krieges storniert: {buyouts} (in der Historie behalten)
     • Die Liste jeder Allianz wurde für die korrigierten Truhen neu sortiert.
 bot_ascension:
   stewards_only: "⛔ Nur Königreichsverwalter können die Top 4 Reihenfolge anwenden oder beibehalten."

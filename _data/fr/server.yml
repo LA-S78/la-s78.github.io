@@ -264,36 +264,36 @@ bot_caravan:
   available: 'Disponible :'
   footer: Le Rotor de Caravane du tableau de bord affiche la même liste (et les suggestions de la feuille).
 bot_nominate:
-  alliance_stewards_only: "⛔ Seuls les intendants peuvent choisir une alliance. Lancez /nominate sans argument pour la vôtre."
-  unknown_alliance: "⚠️ Aucune alliance avec le tag **{tag}** n'est présente sur la carte."
+  alliance_stewards_only: "⛔ Seuls les intendants peuvent choisir une alliance. Exécutez /nominate sans précision pour la vôtre."
+  unknown_alliance: "⚠️ Il n'y a aucune alliance avec le tag **{tag}** sur la carte."
   list_title: "📋 Liste de nomination [{tag}]"
-  list_none: Aucune liste enregistrée pour **[{tag}]** pour cette période. Lancez /nominate pour obtenir le lien.
-  list_saved: Enregistré le {when}.
-  list_reserves: "**Réserves :** {names}"
+  list_none: Aucune liste enregistrée pour **[{tag}]** pour cette période pour le moment. Exécutez /nominate pour obtenir le lien.
+  list_saved: Enregistré {when}.
+  list_reserves: "**Aucun coffre :** {names}"
   list_unfilled: "⚠️ {n} coffre(s) ont encore besoin d'un nom."
   test_title: "🧪 Lien de test — [{tag}]"
-  test_text: "{why} Voici un lien de test à la place : la page fonctionne normalement, mais rien n'y est enregistré. Valide 24 heures."
+  test_text: "{why} Voici un lien de test à la place : la page fonctionne normalement, mais rien n'est enregistré. Valide 24 heures."
   test_why_closed: Les récompenses sont fermées pour le moment.
-  test_why_no_rank: Cette alliance n'a pas de rang dans le classement.
-  test_why_no_chests: Cette alliance n'a pas de coffres cette période.
-  server_only: "⚠️ Utilisez /nominate sur le serveur de votre alliance ou sur le serveur NAP."
-  owner_server: "⛔ Nominez depuis le serveur NAP ou le serveur de votre alliance."
-  dedicated_denied: "⛔ Seuls les @R5 et les rôles de direction ({roles}) peuvent nominer pour **[{tag}]**."
-  r5_only: "⛔ Seul le @R5 peut nominer."
+  test_why_no_rank: Cette alliance n'a aucun rang dans le classement.
+  test_why_no_chests: Cette alliance n'a aucun coffre cette période.
+  server_only: "⚠️ Utilisez /nominate dans le serveur de votre alliance ou le serveur NAP."
+  owner_server: "⛔ Nommez depuis le serveur NAP ou le serveur de votre alliance."
+  dedicated_denied: "⛔ Seuls les rôles @R5 et les dirigeants ({roles}) peuvent nommer pour **[{tag}]**."
+  r5_only: "⛔ Seul le @R5 peut nommer."
   no_tag_role: "⚠️ Aucun rôle d'alliance trouvé sur vous (ex: `@{example}`)."
-  closed: "🔒 Les récompenses sont fermées. Ouverture prochaine le {opens}."
+  closed: "🔒 Les récompenses sont fermées. La prochaine période s'ouvre {opens}."
   period_busy: "⚠️ Occupation lors de l'ouverture de la nouvelle période de récompenses : réessayez dans quelques secondes."
-  no_rank: "⚠️ **[{tag}]** n'a pas de rang dans le classement."
-  no_chests: "⚠️ **[{tag}]** n'a pas de coffres cette période."
+  no_rank: "⚠️ **[{tag}]** n'a aucun rang dans le classement."
+  no_chests: "⚠️ **[{tag}]** n'a aucun coffre cette période."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
-  commendation: "👑 Mention : {chests}"
+  commendation: "👑 Commendation : {chests}"
   battle_pending: "⚔️ Bataille : {chests} si victoire (résultat vers {time})"
   battle_won: "⚔️ Bataille (victoire) : {chests}"
   battle_lost: "⚔️ Bataille : perdue cette semaine"
-  buyout: "🛡️ Rachat : +1 Volonté du Commandant (+1 Avant-garde d'Honneur si victoire)"
-  funds_buyout: "⚖️ Financement d'un rachat : −1 Volonté du Commandant (−1 Avant-garde d'Honneur si victoire)"
+  buyout: "🛡️ Rachat : +1 Volonté du Commandant (+1 Avant-garde d'Honneur en cas de victoire)"
+  funds_buyout: "⚖️ Financement d'un rachat : −1 Volonté du Commandant (−1 Avant-garde d'Honneur en cas de victoire)"
   title: "🎁 [{tag}] · Récompenses {week}"
-  summary: Rang n°{rank} · fermeture {relative}
+  summary: 'Rang #{rank} · ferme {relative}'
   open_page: Ouvrir la page de nomination
 bot_rewards:
   reset_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent effacer les nominations."
@@ -302,30 +302,28 @@ bot_rewards:
   cleared_text: |-
     Les listes de toutes les alliances pour cette semaine ont été effacées par **{name}**.
 
-    • Les leaders peuvent envoyer de nouvelles listes avec `/nominate`.
-    • Les récompenses se terminent {closes}.
-    • Rappelez au Roi de cliquer sur **Réinitialiser la liste de contrôle** sur la console.
+    • Les chefs peuvent envoyer de nouvelles listes avec `/nominate`.
+    • Les récompenses ferment {closes}.
+    • Rappelez au Roi d'appuyer sur **Reset Checklist** sur la console.
   none_eligible: "⚠️ Aucune alliance n'est actuellement éligible selon le plan de récompenses actif."
   tag_buyout: " 🛡️ [Rachat]"
-  tag_funds: " ⚖️ [Rachat de fonds]"
-  awaiting: "⏳ **[{tag}]** (Rang #{rank}){buyout} — **En attente de la liste** ({total} coffres)"
-  reserves_one: " · {count} réserve"
-  reserves_other: " · {count} réserves"
-  sent: "✅ **[{tag}]** (Rang #{rank}){buyout} — **{named}/{total}** nommés{reserves} ({when})"
+  tag_funds: " ⚖️ [Rachat financé]"
+  awaiting: "⏳ **[{tag}]** (Rang #{rank}){buyout} — **En attente de liste** ({total} coffres)"
+  sent: "✅ **[{tag}]** (Rang #{rank}){buyout} — **{named}/{total}** nommés ({when})"
   closed: "🔒 **Fermé.** Les prochaines récompenses ouvrent {opens}."
   open: "🎁 **Récompenses {week}** · ouvertes jusqu'au {closes}"
   battle_no_kw: "⚔️ Récompense Roi de la Bataille : pas de Guerre des Royaumes cette semaine."
-  battle_won: "⚔️ Récompense Roi de la Bataille : **gagnée**, ouverte."
+  battle_won: "⚔️ Récompense Roi de la Bataille : **victoire**, ouvert."
   battle_lost: "⚔️ Récompense Roi de la Bataille : perdue, pas cette semaine."
-  battle_waiting: "⚔️ Récompense Roi de la Bataille : ⏳ **en attente du résultat de la bataille** (environ {time}). Le Roi distribue après celle-ci."
+  battle_waiting: "⚔️ Récompense Roi de la Bataille : ⏳ **en attente du résultat de la bataille** (vers {time}). Le Roi distribue après cela."
   open_console: Ouvrir la console du Roi
-  title: "📋 État des récompenses d'alliance — {week}"
+  title: "📋 État des récompenses d'Alliance — {week}"
   count_line: "**{sent} sur {total} alliances ont envoyé une liste**"
-  footer: Administration du Capitole de Last Asylum
-  old_button: 'ℹ️ Ce bouton n''est plus utilisé : les récompenses s''ouvrent désormais automatiquement chaque vendredi à 20:00 GT. Enregistrez le résultat de la Guerre des Royaumes avec `/rewards` (Gagnée ou Perdue) après la bataille du samedi.'
+  footer: Administration du Capitole Last Asylum
+  old_button: 'ℹ️ Ce bouton n''est plus utilisé : les récompenses ouvrent maintenant chaque vendredi à 20:00 GT d''elles-mêmes. Enregistrez le résultat de la Guerre des Royaumes avec `/rewards` (Gagnée ou Perdue) après la bataille de samedi.'
   overrides_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent réinitialiser les priorités du Capitole."
   overrides_nothing: |-
-    ℹ️ Rien à réinitialiser : aucune priorité ni rachat, et la rotation suit déjà le calendrier standard.
+    ℹ️ Rien à réinitialiser : aucune priorité ou rachat, et la rotation suit déjà le calendrier standard.
     {schedule}
   overrides_title: "🧹 Réinitialisation des priorités du Capitole"
   overrides_text: |-
@@ -335,7 +333,7 @@ bot_rewards:
     Avant : {before}
 
     • Priorités effacées : {overrides}
-    • Rachats en temps de guerre annulés : {buyouts} (gardés dans l'historique)
+    • Rachats en temps de guerre annulés : {buyouts} (conservés dans l'historique)
     • La liste de chaque alliance a été retriée pour les coffres corrigés.
 bot_ascension:
   stewards_only: "⛔ Seuls les Intendants du Royaume peuvent appliquer ou conserver l'ordre du Top 4."

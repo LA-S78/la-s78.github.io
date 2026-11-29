@@ -264,79 +264,77 @@ bot_caravan:
   available: 'Müsait:'
   footer: Panonun Kervan Rotoru aynı listeyi (ve sayfanın önerilerini) gösterir.
 bot_nominate:
-  alliance_stewards_only: "⛔ Sadece Sorumlular bir ittifak seçebilir. Kendi ittifakınız için bu olmadan /nominate komutunu çalıştırın."
-  unknown_alliance: "⚠️ Haritada **{tag}** etiketiyle eşleşen bir ittifak yok."
+  alliance_stewards_only: "⛔ Sadece Vekiller bir ittifak seçebilir. Kendi ittifakınız için /nominate komutunu onsuz çalıştırın."
+  unknown_alliance: "⚠️ Haritada **{tag}** etiketine sahip bir ittifak yok."
   list_title: "📋 [{tag}] aday listesi"
-  list_none: "**[{tag}]** için bu dönem henüz bir liste kaydedilmemiş. Bağlantı için /nominate komutunu çalıştırın."
-  list_saved: "{when} kaydedildi."
-  list_reserves: "**Yedekler:** {names}"
-  list_unfilled: "⚠️ {n} sandık için hala isim girilmesi gerekiyor."
+  list_none: Bu dönem **[{tag}]** için henüz kayıtlı bir liste yok. Bağlantı için /nominate komutunu çalıştırın.
+  list_saved: "{when} tarihinde kaydedildi."
+  list_reserves: "**Sandık yok:** {names}"
+  list_unfilled: "⚠️ {n} sandık için hala isim gerekiyor."
   test_title: "🧪 Test bağlantısı — [{tag}]"
-  test_text: "{why} İşte bir test bağlantısı: sayfa normal şekilde çalışıyor, ancak üzerinden hiçbir şey kaydedilmiyor. 24 saat geçerlidir."
+  test_text: "{why} İşte bir test bağlantısı: sayfa normal şekilde çalışır, ancak üzerinden hiçbir şey kaydedilmez. 24 saat geçerlidir."
   test_why_closed: Ödüller şu an kapalı.
   test_why_no_rank: Bu ittifakın sıralamada bir derecesi yok.
-  test_why_no_chests: Bu ittifakın bu dönemde hiç sandığı yok.
+  test_why_no_chests: Bu ittifakın bu dönemde sandığı yok.
   server_only: "⚠️ /nominate komutunu ittifakınızın sunucusunda veya NAP sunucusunda kullanın."
-  owner_server: "⛔ NAP sunucusundan veya kendi ittifak sunucunuzdan aday gösterin."
-  dedicated_denied: "⛔ **[{tag}]** için sadece @R5 ve liderlik rolleri ({roles}) aday gösterebilir."
+  owner_server: "⛔ NAP sunucusundan veya ittifakınızın sunucusundan aday gösterin."
+  dedicated_denied: "⛔ Sadece @R5 ve liderlik rolleri ({roles}) **[{tag}]** için aday gösterebilir."
   r5_only: "⛔ Sadece @R5 aday gösterebilir."
-  no_tag_role: "⚠️ Üzerinizde bir ittifak rolü bulunamadı (örneğin `@{example}`)."
+  no_tag_role: "⚠️ Üzerinizde hiçbir ittifak rolü bulunamadı (örneğin `@{example}`)."
   closed: "🔒 Ödüller kapalı. Bir sonraki açılış {opens}."
-  period_busy: "⚠️ Yeni ödül dönemi açılıyor: lütfen birkaç saniye içinde tekrar deneyin."
-  no_rank: "⚠️ **[{tag}]** sıralamada bir dereceye sahip değil."
-  no_chests: "⚠️ **[{tag}]** bu dönemde hiç sandığa sahip değil."
+  period_busy: "⚠️ Yeni ödül dönemi açılıyor: birkaç saniye sonra tekrar deneyin."
+  no_rank: "⚠️ **[{tag}]** sıralamada yer almıyor."
+  no_chests: "⚠️ **[{tag}]** bu dönem sandığa sahip değil."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
-  commendation: "👑 Takdirname: {chests}"
+  commendation: "👑 Övgü: {chests}"
   battle_pending: "⚔️ Savaş: kazanılırsa {chests} (sonuç yaklaşık {time})"
   battle_won: "⚔️ Savaş (kazanıldı): {chests}"
   battle_lost: "⚔️ Savaş: bu hafta kaybedildi"
-  buyout: "🛡️ Satın alma: +1 Komutanın İradesi (kazanılırsa +1 Onur Öncüsü)"
-  funds_buyout: "⚖️ Satın alma finansmanı: −1 Komutanın İradesi (kazanılırsa −1 Onur Öncüsü)"
+  buyout: "🛡️ Satın alma: +1 Komutanın İradesi (+1 Onur Öncüsü kazanılırsa)"
+  funds_buyout: "⚖️ Satın alma fonlaması: −1 Komutanın İradesi (−1 Onur Öncüsü kazanılırsa)"
   title: "🎁 [{tag}] · {week} ödülleri"
-  summary: 'Sıralama #{rank} · kapanış {relative}'
-  open_page: Adaylık sayfasını aç
+  summary: 'Derece #{rank} · kapanış {relative}'
+  open_page: Aday sayfasını aç
 bot_rewards:
-  reset_denied: "⛔ **Erişim Reddedildi:** Adaylıkları yalnızca atanmış Krallık Görevlileri temizleyebilir."
-  nothing_to_clear: "🔒 Açık bir ödül dönemi yok, bu yüzden temizlenecek bir şey yok."
+  reset_denied: "⛔ **Erişim Engellendi:** Sadece belirlenen Krallık Vekilleri adaylıkları temizleyebilir."
+  nothing_to_clear: "🔒 Ödül dönemi açık değil, bu yüzden temizlenecek bir şey yok."
   cleared_title: "🔄 Adaylıklar Temizlendi — {week}"
   cleared_text: |-
-    Tüm ittifakların bu haftaki listeleri **{name}** tarafından temizlendi.
+    Bu haftaki tüm ittifak listeleri **{name}** tarafından temizlendi.
 
-    • Liderler `/nominate` komutuyla yeni listeler gönderebilir.
-    • Ödüller {closes} kapanır.
-    • Krala konsoldaki **Reset Checklist** (Kontrol Listesini Sıfırla) düğmesine basmasını hatırlatın.
-  none_eligible: "⚠️ Mevcut ödül planına göre şu anda uygun ittifak yok."
-  tag_buyout: " 🛡️ [Satın Alma]"
-  tag_funds: " ⚖️ [Fon satın alımı]"
-  awaiting: "⏳ **[{tag}]** (Sıra #{rank}){buyout} — **Liste bekleniyor** ({total} sandık)"
-  reserves_one: " · {count} yedek"
-  reserves_other: " · {count} yedek"
-  sent: "✅ **[{tag}]** (Sıra #{rank}){buyout} — **{named}/{total}** isimlendirildi{reserves} ({when})"
-  closed: "🔒 **Kapalı.** Bir sonraki ödüller {opens} açılır."
+    • Liderler `/nominate` ile yeni listeler gönderebilir.
+    • Ödüller {closes} tarihinde kapanır.
+    • Krala konsol üzerinde **Listeyi Sıfırla** düğmesine basmasını hatırlatın.
+  none_eligible: "⚠️ Aktif ödül planı kapsamında şu an hiçbir ittifak uygun değil."
+  tag_buyout: " 🛡️ [Satın alma]"
+  tag_funds: " ⚖️ [Fon satın alma]"
+  awaiting: "⏳ **[{tag}]** (Derece #{rank}){buyout} — **Liste bekleniyor** ({total} sandık)"
+  sent: "✅ **[{tag}]** (Derece #{rank}){buyout} — **{named}/{total}** isimlendirildi ({when})"
+  closed: "🔒 **Kapalı.** Bir sonraki ödül dönemi {opens} tarihinde açılır."
   open: "🎁 **{week} ödülleri** · {closes} tarihine kadar açık"
   battle_no_kw: "⚔️ Savaş Kralı Ödülü: bu hafta Krallık Savaşı yok."
   battle_won: "⚔️ Savaş Kralı Ödülü: **kazanıldı**, açık."
   battle_lost: "⚔️ Savaş Kralı Ödülü: kaybedildi, bu hafta değil."
-  battle_waiting: "⚔️ Savaş Kralı Ödülü: ⏳ **savaş sonucunu bekliyor** (yaklaşık {time}). Kral sonuçtan sonra dağıtır."
+  battle_waiting: "⚔️ Savaş Kralı Ödülü: ⏳ **savaş sonucu bekleniyor** (yaklaşık {time}). Kral sonuçtan sonra dağıtım yapar."
   open_console: Kral Konsolunu Aç
   title: "📋 İttifak Ödül Durumu — {week}"
   count_line: "**{total} ittifaktan {sent} tanesi liste gönderdi**"
   footer: Last Asylum Başkent Yönetimi
-  old_button: 'ℹ️ Bu düğme artık kullanılmıyor: ödüller artık her Cuma saat 20:00 GT''de kendiliğinden açılıyor. Cumartesi günkü savaştan sonra `/rewards` (Kazandı veya Kaybetti) ile Krallık Savaşı sonucunu kaydedin.'
-  overrides_denied: "⛔ **Erişim Reddedildi:** Başkent geçersiz kılmalarını yalnızca atanmış Krallık Görevlileri sıfırlayabilir."
+  old_button: 'ℹ️ Bu düğme artık kullanılmıyor: ödüller artık her Cuma saat 20:00 GT''de kendiliğinden açılır. Cumartesi günkü savaştan sonra Krallık Savaşı sonucunu `/rewards` komutuyla (Won veya Lost) kaydedin.'
+  overrides_denied: "⛔ **Erişim Engellendi:** Sadece belirlenen Krallık Vekilleri Başkent geçersiz kılmalarını sıfırlayabilir."
   overrides_nothing: |-
-    ℹ️ Sıfırlanacak bir şey yok: geçersiz kılma veya satın alma yok ve rotasyon zaten standart programda.
+    ℹ️ Sıfırlanacak bir şey yok: hiçbir geçersiz kılma veya satın alma yok ve rotasyon halihazırda standart programda.
     {schedule}
   overrides_title: "🧹 Başkent Geçersiz Kılmaları Sıfırlandı"
   overrides_text: |-
-    Sıfırlayan: **{name}**. Rotasyon standart programa geri döndü:
+    **{name}** tarafından sıfırlandı. Rotasyon standart programa geri döndü:
     {after}
 
     Önce: {before}
 
-    • Temizlenen geçersiz kılmalar: {overrides}
-    • Savaş dönemi satın alımları iptal edildi: {buyouts} (geçmişte tutuldu)
-    • Her ittifakın listesi düzeltilmiş sandıklar için yeniden sıralandı.
+    • Geçersiz kılmalar temizlendi: {overrides}
+    • Savaş zamanı satın almaları iptal edildi: {buyouts} (geçmişte tutuldu)
+    • Her ittifakın listesi düzeltilen sandıklar için yeniden sıralandı.
 bot_ascension:
   stewards_only: "⛔ Sadece Krallık Vekilleri başvuru yapabilir veya İlk 4 sıralamasını koruyabilir."
   no_race: Bu yarışın sonuçları artık saklanmıyor.

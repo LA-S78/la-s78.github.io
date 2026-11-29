@@ -264,70 +264,68 @@ bot_caravan:
   available: 'Disponibili:'
   footer: Il rotore carovana della dashboard mostra lo stesso elenco (e i suggerimenti del foglio).
 bot_nominate:
-  alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /nominate senza parametri per la tua."
-  unknown_alliance: "⚠️ Non c'è alcuna alleanza con il tag **{tag}** sulla mappa."
+  alliance_stewards_only: "⛔ Solo gli Stewart possono scegliere un'alleanza. Esegui /nominate senza di esso per la tua."
+  unknown_alliance: "⚠️ Non esiste alcuna alleanza con il tag **{tag}** sulla mappa."
   list_title: "📋 Lista candidature [{tag}]"
   list_none: Nessuna lista salvata per **[{tag}]** in questo periodo. Esegui /nominate per il link.
   list_saved: Salvato {when}.
-  list_reserves: "**Riserve:** {names}"
-  list_unfilled: "⚠️ {n} forziere/i ancora senza nome."
+  list_reserves: "**Nessun forziere:** {names}"
+  list_unfilled: "⚠️ {n} forziere(i) deve ancora ricevere un nome."
   test_title: "🧪 Link di prova — [{tag}]"
-  test_text: "{why} Ecco un link di prova: la pagina funziona normalmente, ma non viene salvato nulla. Valido 24 ore."
-  test_why_closed: Le ricompense sono chiuse al momento.
-  test_why_no_rank: Questa alleanza non è presente in classifica.
-  test_why_no_chests: Questa alleanza non ha forzieri per questo periodo.
+  test_text: "{why} Ecco un link di prova: la pagina funziona normalmente, ma non viene salvato nulla. Valido per 24 ore."
+  test_why_closed: Le ricompense sono attualmente chiuse.
+  test_why_no_rank: Questa alleanza non ha un rango nella classifica.
+  test_why_no_chests: Questa alleanza non ha forzieri in questo periodo.
   server_only: "⚠️ Usa /nominate nel server della tua alleanza o nel server NAP."
   owner_server: "⛔ Candidati dal server NAP o dal server della tua alleanza."
-  dedicated_denied: "⛔ Solo @R5 e i ruoli di comando ({roles}) possono candidare per **[{tag}]**."
-  r5_only: "⛔ Solo @R5 può candidare."
+  dedicated_denied: "⛔ Solo @R5 e i ruoli di comando ({roles}) possono candidarsi per **[{tag}]**."
+  r5_only: "⛔ Solo @R5 può candidarsi."
   no_tag_role: "⚠️ Nessun ruolo di alleanza trovato su di te (es. `@{example}`)."
-  closed: "🔒 Le ricompense sono chiuse. Il prossimo periodo apre il {opens}."
-  period_busy: "⚠️ Apertura del nuovo periodo di ricompense in corso: riprova tra pochi secondi."
-  no_rank: "⚠️ **[{tag}]** non è presente in classifica."
-  no_chests: "⚠️ **[{tag}]** non ha forzieri per questo periodo."
+  closed: "🔒 Le ricompense sono chiuse. La prossima apertura {opens}."
+  period_busy: "⚠️ Occupato ad aprire il nuovo periodo di ricompense: riprova tra qualche secondo."
+  no_rank: "⚠️ **[{tag}]** non ha un rango nella classifica."
+  no_chests: "⚠️ **[{tag}]** non ha forzieri in questo periodo."
   chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
-  commendation: "👑 Commendazione: {chests}"
-  battle_pending: "⚔️ Battaglia: {chests} in caso di vittoria (risultato tra circa {time})"
+  commendation: "👑 Commenda: {chests}"
+  battle_pending: "⚔️ Battaglia: {chests} se vinta (risultato circa {time})"
   battle_won: "⚔️ Battaglia (vinta): {chests}"
   battle_lost: "⚔️ Battaglia: persa questa settimana"
   buyout: "🛡️ Acquisizione: +1 Volontà del Comandante (+1 Avanguardia d'Onore se vinta)"
   funds_buyout: "⚖️ Finanziamento acquisizione: −1 Volontà del Comandante (−1 Avanguardia d'Onore se vinta)"
   title: "🎁 [{tag}] · Ricompense {week}"
-  summary: 'Posizione #{rank} · chiusura {relative}'
-  open_page: Apri pagina candidature
+  summary: 'Rango #{rank} · chiusura {relative}'
+  open_page: Apri pagina candidatura
 bot_rewards:
-  reset_denied: "⛔ **Accesso negato:** Solo gli Steward del Regno designati possono cancellare le candidature."
+  reset_denied: "⛔ **Accesso Negato:** Solo gli Stewart del Regno designati possono cancellare le candidature."
   nothing_to_clear: "🔒 Nessun periodo di ricompensa è aperto, quindi non c'è nulla da cancellare."
   cleared_title: "🔄 Candidature cancellate — {week}"
   cleared_text: |-
-    Gli elenchi di tutte le alleanze per questa settimana sono stati cancellati da **{name}**.
+    Le liste di tutte le alleanze per questa settimana sono state cancellate da **{name}**.
 
-    • I leader possono inviare nuovi elenchi con `/nominate`.
+    • I leader possono inviare nuove liste con `/nominate`.
     • Le ricompense chiudono {closes}.
     • Ricorda al Re di premere **Reset Checklist** sulla console.
-  none_eligible: "⚠️ Nessuna alleanza è attualmente idonea secondo il piano di ricompense attivo."
-  tag_buyout: " 🛡️ [Buyout]"
-  tag_funds: " ⚖️ [Funds buyout]"
-  awaiting: "⏳ **[{tag}]** (Rango #{rank}){buyout} — **In attesa di elenco** ({total} casse)"
-  reserves_one: " · {count} riserva"
-  reserves_other: " · {count} riserve"
-  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nominati{reserves} ({when})"
-  closed: "🔒 **Chiuso.** Le prossime ricompense apriranno {opens}."
-  open: "🎁 **Ricompense {week}** · aperte fino a {closes}"
+  none_eligible: "⚠️ Nessuna alleanza è attualmente idonea secondo il piano ricompense attivo."
+  tag_buyout: " 🛡️ [Acquisizione]"
+  tag_funds: " ⚖️ [Acquisizione fondi]"
+  awaiting: "⏳ **[{tag}]** (Rango #{rank}){buyout} — **In attesa di lista** ({total} forzieri)"
+  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nominati ({when})"
+  closed: "🔒 **Chiuso.** Le prossime ricompense aprono {opens}."
+  open: "🎁 **Ricompense {week}** · aperto fino a {closes}"
   battle_no_kw: "⚔️ Ricompensa Re della Battaglia: nessuna Guerra tra Regni questa settimana."
-  battle_won: "⚔️ Ricompensa Re della Battaglia: **vinta**, aperta."
+  battle_won: "⚔️ Ricompensa Re della Battaglia: **vinta**, aperto."
   battle_lost: "⚔️ Ricompensa Re della Battaglia: persa, non questa settimana."
-  battle_waiting: "⚔️ Ricompensa Re della Battaglia: ⏳ **in attesa del risultato della battaglia** (circa {time}). Il Re le distribuirà dopo."
-  open_console: Apri console del Re
-  title: "📋 Stato ricompense Alleanza — {week}"
-  count_line: "**{sent} di {total} alleanze hanno inviato un elenco**"
-  footer: Amministrazione Capitol Last Asylum
-  old_button: 'ℹ️ Questo pulsante non è più utilizzato: le ricompense ora aprono automaticamente ogni venerdì alle 20:00 GT. Registra il risultato della Guerra tra Regni con `/rewards` (Vinta o Persa) dopo la battaglia di sabato.'
-  overrides_denied: "⛔ **Accesso negato:** Solo gli Steward del Regno designati possono resettare gli override del Capitol."
+  battle_waiting: "⚔️ Ricompensa Re della Battaglia: ⏳ **in attesa del risultato della battaglia** (circa {time}). Il Re distribuisce dopo."
+  open_console: Apri Console del Re
+  title: "📋 Stato Ricompense Alleanza — {week}"
+  count_line: "**{sent} su {total} alleanze hanno inviato una lista**"
+  footer: Amministrazione Campidoglio Last Asylum
+  old_button: 'ℹ️ Questo pulsante non è più utilizzato: le ricompense ora aprono da sole ogni venerdì alle 20:00 GT. Registra il risultato della Guerra tra Regni con `/rewards` (Vinta o Persa) dopo la battaglia di sabato.'
+  overrides_denied: "⛔ **Accesso Negato:** Solo gli Stewart del Regno designati possono resettare gli override del Campidoglio."
   overrides_nothing: |-
-    ℹ️ Nulla da resettare: nessun override o buyout, e la rotazione è già impostata sul programma standard.
+    ℹ️ Niente da resettare: nessun override o acquisizione, e la rotazione è già il programma standard.
     {schedule}
-  overrides_title: "🧹 Reset override Capitol"
+  overrides_title: "🧹 Reset Override Campidoglio"
   overrides_text: |-
     Resettato da **{name}**. La rotazione è tornata al programma standard:
     {after}
@@ -335,8 +333,8 @@ bot_rewards:
     Prima: {before}
 
     • Override cancellati: {overrides}
-    • Buyout in tempo di guerra annullati: {buyouts} (mantenuti nella cronologia)
-    • L'elenco di ogni alleanza è stato riordinato per le casse corrette.
+    • Acquisizioni in tempo di guerra annullate: {buyouts} (conservate nella cronologia)
+    • La lista di ogni alleanza è stata riordinata per i forzieri corretti.
 bot_ascension:
   stewards_only: "⛔ Solo gli Steward del Regno possono applicare o mantenere l'ordine dei primi 4."
   no_race: I risultati di questa gara non sono più memorizzati.

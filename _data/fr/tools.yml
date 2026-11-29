@@ -85,34 +85,32 @@ rewards_card:
   open: Ouvert
   closed: Fermé
   time_left: "{time} restant"
-  opens_in: ouvre dans {time}
-  closes_at: Ferme {when}
-  opens_at: Ouvre {when}, après l'événement du Capitole du vendredi
-  off_week: Semaine Off
-  kw_won: Guerre des Royaumes gagnée
-  kw_lost: Guerre des Royaumes perdue
-  kw_pending: Guerre des Royaumes en attente
+  opens_in: ouverture dans {time}
+  closes_at: Ferme le {when}
+  opens_at: Ouverture le {when}, après l'événement du Capitole du vendredi
+  off_week: Semaine de pause
+  kw_won: GR gagnée
+  kw_lost: GR perdue
+  kw_pending: GR en attente
   set_one: Mention du Roi
-  set_two: Récompense du Roi de la Bataille
-  set_two_if_won: Récompense du Roi de la Bataille, si la guerre est gagnée
+  set_two: Récompense Roi du Combat
+  set_two_if_won: Récompense Roi du Combat, si la guerre est gagnée
   if_won: si gagnée
-  no_rank: 'Pas de rang au classement : pas de coffres'
+  no_rank: 'Pas de classement : pas de coffres'
   list_sent: Liste envoyée · {count}
-  sent_at: Envoyé {when}
-  reserves_one: "({n} réserve)"
-  reserves_other: "({n} réserves)"
+  sent_at: Envoyé le {when}
   empty_slots: "{n} vide(s)"
   list_not_sent: Liste non envoyée
-  no_list_closed: Pas de liste en mode fermé
+  no_list_closed: Pas de liste quand fermé
   edit_list: Modifier
   send_list: Envoyer la liste
   ask_r5: R5 ou /nominate
-  ask_r5_help: Votre R5 peut ouvrir la page de nomination depuis ici, ou utiliser /nominate sur Discord.
-  buyout_bonus: 'Rachat : {amount} {chest} dans chaque ensemble gagné'
+  ask_r5_help: Votre R5 peut ouvrir la page de nomination ici, ou exécuter /nominate sur Discord.
+  buyout_bonus: 'Rachat : {amount} {chest} dans chaque lot gagné'
   buyout_bonus_help: Financé par WLO
   buyout_threat: 'menace : {threat}'
-  buyout_cost: 'Rachat : {amount} {chest} dans chaque ensemble'
-  buyout_cost_help: Financement de l'alliance déplacée cette semaine
+  buyout_cost: 'Rachat : {amount} {chest} dans chaque lot'
+  buyout_cost_help: Finance l'alliance déplacée cette semaine
 roster:
   title: Liste de l'alliance
   summary: "{n} membres · {might} Puissance"
@@ -357,10 +355,10 @@ charts:
   hint_pie: Touchez ou survolez un secteur
   hint_progress: Touchez ou survolez une ligne
 nominate:
-  page_title: Nominations de récompenses
+  page_title: Nominations aux Récompenses
   name_ok: Dans la liste des membres de [{tag}]
   name_spelling: Dans le jeu, il s'écrit {name}
-  name_unknown: Pas dans la liste des membres de [{tag}]
+  name_unknown: Absent de la liste des membres de [{tag}]
   names_spelling_one: '1 nom est écrit différemment dans le jeu :'
   names_spelling_other: "{n} noms sont écrits différemment dans le jeu :"
   use_game_spellings: Utiliser l'orthographe du jeu
@@ -369,12 +367,12 @@ nominate:
   did_you_mean: vouliez-vous dire
   loading: Chargement de la page de nomination...
   players_label: Vos joueurs, les meilleurs en premier
-  players_help: Un nom ou ID de joueur par ligne, les meilleurs en premier. Les noms supplémentaires sont gardés en réserve.
+  players_help: Un nom ou ID de joueur par ligne, les meilleurs en premier.
   players_placeholder: Noms ou ID de joueur, les meilleurs en premier…
   id_found: Saisi comme ID de joueur {id}
   id_unknown: Aucun membre de [{tag}] n'a l'ID {id}
   who_gets_what: Qui reçoit quoi
-  save: Enregistrer la liste
+  save: Enregistrer la Liste
   sheet_fill: Remplir depuis la feuille
   test_banner: 'Lien de test : rien n''est enregistré.'
   test_no_save: 'Lien de test : non enregistré'
@@ -384,67 +382,72 @@ nominate:
   sheet_filled: "{n} noms remplis depuis la feuille. Vérifiez-les, puis enregistrez."
   sheet_filled_week: "{n} noms remplis depuis la feuille ({week}). Vérifiez-les, puis enregistrez."
   saving: Enregistrement...
-  link_incomplete: Ce lien est incomplet. Lancez /nominate sur Discord pour en obtenir un nouveau.
-  load_failed: "{error} Lancez /nominate sur Discord pour un nouveau lien."
-  closed: Les récompenses sont clôturées. La prochaine ouverture {when}.
-  header: Rang {rank} · Récompenses de {week} · ouvert jusqu'au {when}
-  banner_off_week: 'Pas de Guerre des Royaumes cette semaine : uniquement Commendation du Roi.'
-  banner_won: 'Guerre des Royaumes gagnée : coffres Roi de la Bataille inclus.'
-  banner_lost: 'Guerre des Royaumes perdue : uniquement Commendation du Roi.'
-  banner_pending: Résultat de la bataille prévu vers {when}. En cas de victoire, les coffres Roi de la Bataille seront ajoutés.
+  link_incomplete: Ce lien est incomplet. Exécutez /nominate sur Discord pour en obtenir un nouveau.
+  load_failed: "{error} Exécutez /nominate sur Discord pour un nouveau lien."
+  closed: Les récompenses sont fermées. La prochaine ouverture est le {when}.
+  header: Rang {rank} · récompenses {week} · ouvert jusqu'au {when}
+  banner_off_week: 'Pas de Guerre des Royaumes cette semaine : Mention du Roi uniquement.'
+  banner_won: 'Guerre des Royaumes gagnée : Récompense Roi du Combat incluse.'
+  banner_lost: 'Guerre des Royaumes perdue : Mention du Roi uniquement.'
+  banner_pending: Résultat de la bataille attendu vers {when}. Si gagnée, les coffres Roi du Combat sont ajoutés.
   handed_out_title: "✓ Déjà distribué par le Roi ({n})"
-  handed_out_help: Déjà donné dans le jeu, ils restent donc tels quels. Votre liste distribue le reste.
-  reserve: Réserve
+  handed_out_help: Déjà donné dans le jeu, donc ils restent. Votre liste répartit le reste.
+  if_won: Si gagnée
+  no_chest: Pas de coffre
   col_player: Joueur
   col_chest: Coffre
   col_now: Maintenant
-  col_if_won: Si victoire
+  col_if_won: Si gagnée
   chests_now: "{n} coffres maintenant"
-  chests_if_won: "{n} si victoire"
-  named: "{n} nommé"
+  chests_if_won: "{n} si gagnée"
+  named: "{n} nommés"
   still_need_name: "{n} ont encore besoin d'un nom"
-  reserves_one: "{n} réserve"
-  reserves_other: "{n} réserves"
+  too_many_one: 1 nom de trop
+  too_many_other: "{n} noms de trop"
+  remove_names_one: 'Supprimer 1 nom : il n''y a pas assez de coffres'
+  remove_names_other: 'Supprimer {n} noms : il n''y a pas assez de coffres'
+  chest_view: Quels coffres afficher
+  view_if_won: Si GR gagnée
   listed_twice: "{name} est listé deux fois"
-  saved: Enregistré. Vous pouvez le modifier jusqu'au {when}.
-  save_failed: 'Impossible d''enregistrer : {error}'
+  saved: Enregistré. Vous pouvez modifier jusqu'au {when}.
+  save_failed: 'Échec de l''enregistrement : {error}'
 kings_console:
   page_title: Console de Distribution du Roi
   title: Console de Distribution du Roi
   loading: Chargement des nominations...
   by_chest: Par Coffre
   by_alliance: Par Alliance
-  can_tick: Appuyez sur un joueur une fois son coffre distribué en jeu. Les coches sont enregistrées pour tout le monde, et un coffre coché reste avec ce joueur si les listes sont retriées.
+  can_tick: Appuyez sur un joueur une fois que son coffre est distribué dans le jeu. Les coches sont enregistrées pour tout le monde, et un coffre coché reste avec ce joueur si les listes sont retriées.
   view_only_signed_out: 'Lecture seule. La liste de vérification du Roi peut être cochée par les R4/R5 et Intendants de {king} : connectez-vous avec Discord (en haut à droite).'
-  view_only: 'Lecture seule : la liste de vérification est cochée par les R4/R5 et Intendants du {king}.'
+  view_only: 'Lecture seule : la liste est cochée par les R4/R5 et Intendants de {king}.'
   kings_alliance: l'alliance du Roi
   load_failed: 'Échec du chargement des nominations : {error}'
-  closed: Les récompenses sont closes. Les listes ci-dessous proviennent de la semaine dernière ; les prochaines récompenses ouvriront vendredi vers 20:00 GT.
-  hold_title: 'Mise en attente des coffres :'
-  hold: "{title} attendent le résultat de la bataille de samedi avant de distribuer. Si la guerre est gagnée, les coffres de Récompense du Roi de la Bataille ouvrent et chaque liste est retriée. Les récompenses ferment le {when}."
+  closed: Les récompenses sont fermées. Les listes ci-dessous datent de la semaine dernière ; les prochaines récompenses ouvrent vendredi vers 20:00 GT.
+  hold_title: 'Retenir les coffres :'
+  hold: "{title} attendez le résultat de la bataille de samedi avant de distribuer. Si la guerre est gagnée, les coffres Récompense Roi du Combat s'ouvrent et chaque liste est retriée. Les récompenses ferment le {when}."
   won_title: 'Guerre des Royaumes gagnée :'
-  won: "{title} distribue les deux séries. Les récompenses ferment le {when} (mercredi 00:00 GT)."
-  week_title: 'Récompenses de {week} :'
-  week: "{title} distribue la Recommandation du Roi. Les récompenses ferment le {when} (mercredi 00:00 GT)."
-  buyout_title: 'Restitution de Guerre active :'
-  buyout_one: "{title} {tags} inclut des emplacements bonus Volonté du Commandant financés par la dotation de Rang #1 de WLO."
-  buyout_other: "{title} {tags} incluent des emplacements bonus Volonté du Commandant financés par la dotation de Rang #1 de WLO."
+  won: "{title} distribuez les deux lots. Les récompenses ferment le {when} (mercredi 00:00 GT)."
+  week_title: 'Récompenses {week} :'
+  week: "{title} distribuez la Mention du Roi. Les récompenses ferment le {when} (mercredi 00:00 GT)."
+  buyout_title: 'Restitution en temps de guerre active :'
+  buyout_one: "{title} {tags} inclut des emplacements bonus Volonté du Commandant financés par l'allocation de Rang #1 de WLO."
+  buyout_other: "{title} {tags} incluent des emplacements bonus Volonté du Commandant financés par l'allocation de Rang #1 de WLO."
   no_nominations: Aucune nomination soumise pour l'instant.
-  no_entries: 0 Entrée de bénéficiaire
+  no_entries: 0 Entrée de Destinataire
   progress: 'Progression : {sent} / {total} Distribué'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
-  was_named: listé en tant que {name}
-  left_alliance: Plus dans [{tag}]
+  was_named: listé comme {name}
+  left_alliance: N'est plus dans [{tag}]
   ticked_by: Distribué (verrouillé) · coché par {name} · {when}
   buyout_badge: RACHAT
   pool_reg: REG
-  pool_kw: KW
-  copy_prompt: 'Copier le nom du bénéficiaire :'
-  not_on_list: "{name} n'est plus sur la liste de [{tag}] (l'alliance a modifié)."
-  now_reserve: "{name} est maintenant en réserve sur la liste de [{tag}] : aucun coffre."
-  now_other_chest: "{name} reçoit maintenant {chest}, non {shown}."
-  stop_warning: 'Arrêt : ne pas envoyer ce {chest}. {why} Les listes ont été actualisées : copiez à nouveau le nom depuis la liste ci-dessous.'
-  stop_alert: Ne pas envoyer !
+  pool_kw: GR
+  copy_prompt: 'Copier le nom du destinataire :'
+  not_on_list: "{name} n'est plus sur la liste de [{tag}] (l'alliance l'a modifié)."
+  now_reserve: "{name} n'a plus de coffre sur la liste de [{tag}]."
+  now_other_chest: "{name} reçoit maintenant {chest}, pas {shown}."
+  stop_warning: 'Arrêt : n''envoyez pas ce {chest}. {why} Les listes ont été actualisées : copiez à nouveau le nom depuis la liste ci-dessous.'
+  stop_alert: Ne l'envoyez pas !
   lists_refreshed: Les listes ont été actualisées.
 register:
   page_title: Enregistrement du serveur d'Alliance

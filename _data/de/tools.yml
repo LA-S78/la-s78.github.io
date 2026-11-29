@@ -87,8 +87,8 @@ rewards_card:
   time_left: "{time} verbleibend"
   opens_in: öffnet in {time}
   closes_at: Schließt {when}
-  opens_at: Öffnet {when}, nach dem Event am Freitag
-  off_week: Off-Week
+  opens_at: Öffnet {when}, nach dem Kapitols-Event am Freitag
+  off_week: Zwischenwoche
   kw_won: KW gewonnen
   kw_lost: KW verloren
   kw_pending: KW ausstehend
@@ -96,22 +96,20 @@ rewards_card:
   set_two: Belohnung des Schlachtkönigs
   set_two_if_won: Belohnung des Schlachtkönigs, wenn der Krieg gewonnen wurde
   if_won: wenn gewonnen
-  no_rank: 'Kein Rang in der Rangliste: keine Truhen'
+  no_rank: 'Kein Rang in der Wertung: keine Truhen'
   list_sent: Liste gesendet · {count}
   sent_at: Gesendet {when}
-  reserves_one: "({n} Reserve)"
-  reserves_other: "({n} Reserven)"
-  empty_slots: "{n} frei"
+  empty_slots: "{n} leer"
   list_not_sent: Liste nicht gesendet
-  no_list_closed: Keine Liste bei geschlossenem Event
+  no_list_closed: Keine Liste während der Schließung
   edit_list: Bearbeiten
   send_list: Liste senden
   ask_r5: R5 oder /nominate
-  ask_r5_help: Dein R5 kann hier die Nominierungsseite öffnen oder /nominate in Discord ausführen.
-  buyout_bonus: 'Ablöse: {amount} {chest} in jedem gewonnenen Set'
+  ask_r5_help: Dein R5 kann die Nominierungsseite von hier aus öffnen oder /nominate in Discord ausführen.
+  buyout_bonus: 'Auszahlung: {amount} {chest} in jedem gewonnenen Set'
   buyout_bonus_help: Finanziert durch WLO
   buyout_threat: 'Bedrohung: {threat}'
-  buyout_cost: 'Ablöse: {amount} {chest} in jedem Set'
+  buyout_cost: 'Auszahlung: {amount} {chest} in jedem Set'
   buyout_cost_help: Finanzierung der verdrängten Allianz diese Woche
 roster:
   title: Allianz-Liste
@@ -359,91 +357,96 @@ charts:
 nominate:
   page_title: Belohnungsnominierungen
   name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: Im Spiel geschrieben als {name}
+  name_spelling: Im Spiel lautet es {name}
   name_unknown: Nicht in der Mitgliederliste von [{tag}]
   names_spelling_one: '1 Name wird im Spiel anders geschrieben:'
   names_spelling_other: "{n} Namen werden im Spiel anders geschrieben:"
-  use_game_spellings: Spielschreibweisen verwenden
-  names_unknown_one: '1 Name ist nicht in der Mitgliederliste von [{tag}] (trotzdem gespeichert):'
-  names_unknown_other: "{n} Namen sind nicht in der Mitgliederliste von [{tag}] (trotzdem gespeichert):"
+  use_game_spellings: Spiel-Schreibweisen verwenden
+  names_unknown_one: '1 Name ist nicht in der Mitgliederliste von [{tag}] (wurde trotzdem gespeichert):'
+  names_unknown_other: "{n} Namen sind nicht in der Mitgliederliste von [{tag}] (wurden trotzdem gespeichert):"
   did_you_mean: meintest du
-  loading: Nominierungsseite wird geladen...
-  players_label: Deine Spieler, die besten zuerst
-  players_help: Ein Name oder eine Spieler-ID pro Zeile, die besten zuerst. Zusätzliche Namen werden als Reserve behalten.
-  players_placeholder: Namen oder Spieler-IDs, die besten zuerst…
-  id_found: Eingegeben als Spieler-ID {id}
+  loading: Lade Nominierungsseite...
+  players_label: Deine Spieler, die Besten zuerst
+  players_help: Ein Name oder Spieler-ID pro Zeile, die Besten zuerst.
+  players_placeholder: Namen oder Spieler-IDs, die Besten zuerst…
+  id_found: Eingetragen als Spieler-ID {id}
   id_unknown: Kein Mitglied von [{tag}] hat die ID {id}
   who_gets_what: Wer bekommt was
   save: Liste speichern
   sheet_fill: Aus Tabelle füllen
   test_banner: 'Test-Link: nichts wird gespeichert.'
   test_no_save: 'Test-Link: nicht gespeichert'
-  sheet_loading: Tabelle wird gelesen…
+  sheet_loading: Lese Tabelle…
   sheet_undo: Rückgängig
-  sheet_undone: Zurück zur Liste vor dem Ausfüllen.
-  sheet_filled: "{n} Namen aus der Tabelle eingetragen. Prüfe sie und speichere dann."
-  sheet_filled_week: "{n} Namen aus der Tabelle eingetragen ({week}). Prüfe sie und speichere dann."
+  sheet_undone: Zurück zur Liste, wie sie vor dem Ausfüllen war.
+  sheet_filled: "{n} Namen aus der Tabelle gefüllt. Überprüfen und dann speichern."
+  sheet_filled_week: "{n} Namen aus der Tabelle ({week}) gefüllt. Überprüfen und dann speichern."
   saving: Speichern...
-  link_incomplete: Dieser Link ist unvollständig. Führe /nominate auf Discord für einen neuen aus.
-  load_failed: "{error} Führe /nominate auf Discord für einen neuen Link aus."
+  link_incomplete: Dieser Link ist unvollständig. Führe /nominate in Discord für einen neuen aus.
+  load_failed: "{error} Führe /nominate in Discord für einen neuen Link aus."
   closed: Belohnungen sind geschlossen. Die nächste Öffnung {when}.
   header: Rang {rank} · {week} Belohnungen · offen bis {when}
-  banner_off_week: 'Kein Königreichskrieg diese Woche: Nur Königliche Belobigung.'
-  banner_won: 'Königreichskrieg gewonnen: Auch Truhen des Schlachtkönigs.'
-  banner_lost: 'Königreichskrieg verloren: Nur Königliche Belobigung.'
-  banner_pending: Kampfergebnis etwa {when}. Falls gewonnen, werden Truhen des Schlachtkönigs hinzugefügt.
-  handed_out_title: "✓ Bereits durch den König verteilt ({n})"
-  handed_out_help: Bereits im Spiel gegeben, daher bleiben sie. Deine Liste verteilt den Rest.
-  reserve: Reserve
+  banner_off_week: 'Kein Königreichskrieg diese Woche: nur Belobigung des Königs.'
+  banner_won: 'Königreichskrieg gewonnen: auch Belohnung des Schlachtkönigs.'
+  banner_lost: 'Königreichskrieg verloren: nur Belobigung des Königs.'
+  banner_pending: Schlachtresultat etwa {when}. Wenn gewonnen, werden Belohnung des Schlachtkönigs hinzugefügt.
+  handed_out_title: "✓ Bereits durch den König ausgehändigt ({n})"
+  handed_out_help: Bereits im Spiel vergeben, also bleiben sie so. Deine Liste verteilt den Rest.
+  if_won: Wenn gewonnen
+  no_chest: Keine Truhe
   col_player: Spieler
   col_chest: Truhe
   col_now: Jetzt
-  col_if_won: Falls gewonnen
+  col_if_won: Wenn gewonnen
   chests_now: "{n} Truhen jetzt"
-  chests_if_won: "{n} falls gewonnen"
+  chests_if_won: "{n} wenn gewonnen"
   named: "{n} benannt"
   still_need_name: "{n} benötigen noch einen Namen"
-  reserves_one: "{n} Reserve"
-  reserves_other: "{n} Reserven"
-  listed_twice: "{name} ist zweimal gelistet"
-  saved: Gespeichert. Du kannst dies bis {when} ändern.
-  save_failed: 'Speichern fehlgeschlagen: {error}'
+  too_many_one: 1 Name zu viel
+  too_many_other: "{n} Namen zu viel"
+  remove_names_one: 'Entferne 1 Namen: es sind nicht genug Truhen vorhanden'
+  remove_names_other: 'Entferne {n} Namen: es sind nicht genug Truhen vorhanden'
+  chest_view: Welche Truhen anzeigen
+  view_if_won: Wenn KW gewonnen
+  listed_twice: "{name} ist doppelt aufgeführt"
+  saved: Gespeichert. Du kannst es bis {when} ändern.
+  save_failed: 'Konnte nicht speichern: {error}'
 kings_console:
-  page_title: Verteilungskonsole des Königs
-  title: Verteilungskonsole des Königs
-  loading: Nominierungen werden geladen...
+  page_title: Königs-Verteilungskonsole
+  title: Königs-Verteilungskonsole
+  loading: Lade Nominierungen...
   by_chest: Nach Truhe
   by_alliance: Nach Allianz
-  can_tick: Markiere einen Spieler, sobald seine Truhe im Spiel vergeben wurde. Haken werden für alle gespeichert, und eine markierte Truhe bleibt bei diesem Spieler, auch wenn Listen neu sortiert werden.
-  view_only_signed_out: 'Nur Ansicht. Die Checkliste des Königs kann von {king} R4/R5 und Verwaltern markiert werden: Melde dich mit Discord an (oben rechts).'
-  view_only: 'Nur Ansicht: Die Checkliste wird von {king} R4/R5 und Verwaltern markiert.'
+  can_tick: Tippe einen Spieler an, sobald die Truhe im Spiel übergeben wurde. Haken werden für alle gespeichert, und eine abgehakte Truhe bleibt beim Spieler, falls die Listen neu sortiert werden.
+  view_only_signed_out: 'Nur Ansicht. Die Checkliste des Königs kann von {king} R4/R5 und Stewards abgehakt werden: melde dich mit Discord an (oben rechts).'
+  view_only: 'Nur Ansicht: Die Checkliste wird von {king} R4/R5 und Stewards abgehakt.'
   kings_alliance: die Allianz des Königs
-  load_failed: 'Laden der Nominierungen fehlgeschlagen: {error}'
-  closed: Belohnungen sind geschlossen. Die folgenden Listen stammen aus der letzten Woche; die nächste Runde öffnet Freitag gegen 20:00 GT.
+  load_failed: 'Nominierungen konnten nicht geladen werden: {error}'
+  closed: Belohnungen sind geschlossen. Die untenstehenden Listen stammen aus der letzten Woche; die nächsten Belohnungen öffnen am Freitag gegen 20:00 GT.
   hold_title: 'Truhen zurückhalten:'
-  hold: "{title} warte auf das Kampfergebnis vom Samstag vor der Vergabe. Falls der Krieg gewonnen wurde, öffnen sich die „König der Schlacht“-Truhen und jede Liste wird neu sortiert. Belohnungen schließen {when}."
+  hold: "{title} warte auf das Schlachtresultat vom Samstag, bevor du sie aushändigst. Wenn der Krieg gewonnen wird, öffnen sich die Belohnungen des Schlachtkönigs und jede Liste wird neu sortiert. Belohnungen schließen {when}."
   won_title: 'Königreichskrieg gewonnen:'
-  won: "{title} verteile beide Sets. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  won: "{title} händige beide Sets aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
   week_title: "{week} Belohnungen:"
-  week: "{title} verteile die Belobigung des Königs. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
-  buyout_title: 'Kriegszeit-Entschädigung aktiv:'
-  buyout_one: "{title} {tags} enthält zusätzliche Plätze für den Willen des Kommandanten, finanziert aus der Zuteilung von Rang Nr. 1 von WLO."
-  buyout_other: "{title} {tags} enthalten zusätzliche Plätze für den Willen des Kommandanten, finanziert aus der Zuteilung von Rang Nr. 1 von WLO."
+  week: "{title} händige die Belobigung des Königs aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  buyout_title: 'Kriegsentschädigung aktiv:'
+  buyout_one: "{title} {tags} beinhaltet Bonus-Plätze für den Willen des Kommandanten, finanziert aus WLOs Rang #1 Zuteilung."
+  buyout_other: "{title} {tags} beinhalten Bonus-Plätze für den Willen des Kommandanten, finanziert aus WLOs Rang #1 Zuteilung."
   no_nominations: Noch keine Nominierungen eingereicht.
   no_entries: 0 Empfängereinträge
   progress: 'Fortschritt: {sent} / {total} verteilt'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
   was_named: gelistet als {name}
   left_alliance: Nicht mehr in [{tag}]
-  ticked_by: Vergeben (gesperrt) · markiert von {name} · {when}
-  buyout_badge: AUSKAUF
+  ticked_by: Ausgehändigt (gesperrt) · abgehakt von {name} · {when}
+  buyout_badge: AUSZAHLUNG
   pool_reg: REG
   pool_kw: KW
   copy_prompt: 'Empfängername kopieren:'
-  not_on_list: "{name} ist nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
-  now_reserve: "{name} ist jetzt Reserve auf der Liste von [{tag}]: keine Truhe."
+  not_on_list: "{name} steht nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
+  now_reserve: "{name} hat keine Truhe mehr auf der Liste von [{tag}]."
   now_other_chest: "{name} erhält jetzt {chest}, nicht {shown}."
-  stop_warning: 'Stopp: Sende diese {chest} nicht. {why} Die Listen wurden aktualisiert: Kopiere den Namen erneut aus der Liste unten.'
+  stop_warning: 'Stopp: sende diese {chest} nicht. {why} Die Listen wurden aktualisiert: kopiere den Namen erneut aus der Liste unten.'
   stop_alert: Nicht senden!
   lists_refreshed: Die Listen wurden aktualisiert.
 register:
