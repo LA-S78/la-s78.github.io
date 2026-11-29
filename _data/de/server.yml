@@ -264,44 +264,36 @@ bot_caravan:
   available: 'Verfügbar:'
   footer: Der Caravan-Rotor im Dashboard zeigt dieselbe Liste (sowie die Vorschläge aus der Tabelle).
 bot_nominate:
-  alliance_stewards_only: "⛔ Nur Stewards können eine Allianz wählen. Führe /nominate ohne Angabe für deine eigene aus."
-  unknown_alliance: "⚠️ Auf der Karte gibt es keine Allianz mit dem Tag **{tag}**."
+  alliance_stewards_only: "⛔ Nur Stewards können eine Allianz wählen. Nutze /nominate ohne Angabe für deine eigene."
+  unknown_alliance: "⚠️ Es gibt keine Allianz mit dem Tag **{tag}** auf der Karte."
   list_title: "📋 [{tag}] Nominierungsliste"
-  list_none: Für **[{tag}]** ist in diesem Zeitraum noch keine Liste gespeichert. Führe /nominate für den Link aus.
+  list_none: Für **[{tag}]** ist in diesem Zeitraum noch keine Liste gespeichert. Nutze /nominate für den Link.
   list_saved: Gespeichert am {when}.
   list_reserves: "**Reserven:** {names}"
   list_unfilled: "⚠️ {n} Truhe(n) benötigen noch einen Namen."
   test_title: "🧪 Test-Link — [{tag}]"
-  test_text: "{why} Hier stattdessen ein Test-Link: Die Seite funktioniert wie gewohnt, aber es wird nichts gespeichert. 24 Stunden gültig."
+  test_text: "{why} Hier ist stattdessen ein Test-Link: Die Seite funktioniert wie gewohnt, aber es werden keine Daten gespeichert. 24 Stunden gültig."
   test_why_closed: Belohnungen sind derzeit geschlossen.
   test_why_no_rank: Diese Allianz hat keinen Rang in der Bestenliste.
-  test_why_no_chests: Diese Allianz erhält in diesem Zeitraum keine Truhen.
-  server_only: "⚠️ Dieser Befehl muss innerhalb deines Allianz-Discord-Servers oder des NAP-Servers ausgeführt werden."
-  owner_server: "⛔ **Zugriff verweigert:** Belohnungs-Nominierungen können nicht von diesem Server aus eingereicht werden. Anführer müssen über den NAP-Server oder ihren Allianz-Server einreichen."
-  dedicated_denied: "⛔ **Zugriff verweigert:** Nur Mitglieder mit der Rolle **@R5** oder autorisierte Führungsrollen ({roles}) können Nominierungen für **[{tag}]** einreichen."
-  r5_only: "⛔ **Zugriff verweigert:** Nur Allianz-Anführer mit der Rolle **@R5** können Belohnungs-Nominierungen einreichen."
-  no_tag_role: "⚠️ Dein Allianz-Tag konnte nicht erkannt werden. Stelle sicher, dass dir deine Allianz-Rolle (z. B. `@{example}`) zugewiesen wurde."
-  closed: "🔒 **Belohnungen sind geschlossen.** Die Belohnungen für {week} sind am {closed} abgelaufen.\nDie nächsten Belohnungen öffnen am {opens}, nach dem Kapitol-Event am Freitag."
-  period_busy: "⚠️ Dienst ausgelastet: Der neue Belohnungszeitraum konnte nicht geöffnet werden. Bitte versuche /nominate in wenigen Sekunden erneut."
-  no_rank: "⚠️ **[{tag}]** hat keinen aktiven Rang in der Bestenliste zugewiesen."
-  no_chests: "⚠️ **[{tag}]** hat 0 Truhen gemäß der aktuellen Verteilung."
-  no_kw: Diese Woche kein Königreichskrieg.
-  won: "⚔️ **Gewonnen.** Ehren-Vorhut ×{gold} · Furchtloser Held ×{purple} · Logistikunterstützung ×{blue}"
-  lost: 'Nicht diese Woche: Der Königreichskrieg wurde verloren.'
-  waiting: "⏳ **Warte auf das Schlacht-Ergebnis** (ca. {time}). Falls gewonnen: Ehren-Vorhut ×{gold} · Furchtloser Held ×{purple} · Logistikunterstützung ×{blue}"
-  commendation: "👑 Belobigung des Königs"
-  commendation_line: Wille des Befehlshabers ×{gold} · Treuer Diener ×{purple} · Herz des Gefolgsmanns ×{blue}
-  battle_reward: "⚔️ Belohnung: König der Schlacht"
-  buyout_title: "🛡️ Kriegs-Auszahlung aktiv"
-  buyout_text: 'Beinhaltet **+1 Wille des Befehlshabers** (und **+1 Ehren-Vorhut**, falls der Krieg gewonnen wird), finanziert durch WLO für die Verteidigungs-Übersteuerung dieser Woche (Bedrohung: `{threat}`).'
-  buyout_default_threat: Rote Liste
-  funds_title: "⚖️ Kriegs-Auszahlung finanziert"
-  funds_text: 'WLO liefert **1 Wille des Befehlshabers** (und **1 Ehren-Vorhut**, falls der Krieg gewonnen wird) aus der Zuteilung von Rang #1 dieser Woche, um die Entschädigung der verdrängten Allianz zu finanzieren.'
-  how_title: "📝 So funktioniert es"
-  how_text: Liste deine Spieler **nach Stärke absteigend** auf. Die Truhen werden der Reihe nach gemäß dem Wert beider Sets vergeben; zusätzliche Namen bleiben als Reserven und rücken nach, falls mehr Truhen geöffnet werden.
-  how_waiting: "⏳ Der König verteilt nach dem Schlacht-Ergebnis, daher ändern sich die Truhen niemanden."
-  title: "🎁 {week} Belohnungen — [{tag}]"
-  summary: 'Rang #{rank} · offen bis {until} ({relative}).'
+  test_why_no_chests: Diese Allianz hat in diesem Zeitraum keine Truhen.
+  server_only: "⚠️ Nutze /nominate auf dem Server deiner Allianz oder dem NAP-Server."
+  owner_server: "⛔ Nominiere vom NAP-Server oder dem Server deiner Allianz aus."
+  dedicated_denied: "⛔ Nur @R5 und Führungsrollen ({roles}) können für **[{tag}]** nominieren."
+  r5_only: "⛔ Nur @R5 kann nominieren."
+  no_tag_role: "⚠️ Keine Allianzrolle bei dir gefunden (z. B. `@{example}`)."
+  closed: "🔒 Belohnungen sind geschlossen. Nächste Öffnung am {opens}."
+  period_busy: "⚠️ Die neue Belohnungsperiode wird gerade geöffnet: Versuche es in wenigen Sekunden erneut."
+  no_rank: "⚠️ **[{tag}]** hat keinen Rang in der Bestenliste."
+  no_chests: "⚠️ **[{tag}]** hat in diesem Zeitraum keine Truhen."
+  chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
+  commendation: "👑 Belobigung: {chests}"
+  battle_pending: "⚔️ Kampf: {chests} bei Sieg (Ergebnis ca. {time})"
+  battle_won: "⚔️ Kampf (gewonnen): {chests}"
+  battle_lost: "⚔️ Kampf: diese Woche verloren"
+  buyout: "🛡️ Auszahlung: +1 Wille des Kommandanten (+1 Ehren-Vorhut bei Sieg)"
+  funds_buyout: "⚖️ Auszahlung finanzieren: −1 Wille des Kommandanten (−1 Ehren-Vorhut bei Sieg)"
+  title: "🎁 [{tag}] · {week} Belohnungen"
+  summary: 'Rang #{rank} · schließt {relative}'
   open_page: Nominierungsseite öffnen
 bot_rewards:
   reset_denied: "⛔ **Zugriff verweigert:** Nur ernannte Königreich-Verwalter können Nominierungen löschen."

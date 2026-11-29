@@ -264,45 +264,37 @@ bot_caravan:
   available: 'Müsait:'
   footer: Panonun Kervan Rotoru aynı listeyi (ve sayfanın önerilerini) gösterir.
 bot_nominate:
-  alliance_stewards_only: "⛔ Yalnızca Kahyalar bir ittifak seçebilir. Kendi ittifakınız için komutu ittifaksız çalıştırın."
-  unknown_alliance: "⚠️ Haritada **{tag}** etiketine sahip bir ittifak yok."
+  alliance_stewards_only: "⛔ Sadece Sorumlular bir ittifak seçebilir. Kendi ittifakınız için bu olmadan /nominate komutunu çalıştırın."
+  unknown_alliance: "⚠️ Haritada **{tag}** etiketiyle eşleşen bir ittifak yok."
   list_title: "📋 [{tag}] aday listesi"
   list_none: "**[{tag}]** için bu dönem henüz bir liste kaydedilmemiş. Bağlantı için /nominate komutunu çalıştırın."
-  list_saved: "{when} tarihinde kaydedildi."
+  list_saved: "{when} kaydedildi."
   list_reserves: "**Yedekler:** {names}"
-  list_unfilled: "⚠️ {n} sandık için hala bir isme ihtiyaç var."
+  list_unfilled: "⚠️ {n} sandık için hala isim girilmesi gerekiyor."
   test_title: "🧪 Test bağlantısı — [{tag}]"
-  test_text: "{why} İşte bir test bağlantısı: sayfa normal şekilde çalışır ancak buradan hiçbir şey kaydedilmez. 24 saat geçerlidir."
-  test_why_closed: Ödüller şu anda kapalı.
-  test_why_no_rank: Bu ittifak sıralamada yer almıyor.
-  test_why_no_chests: Bu ittifakın bu dönem hiç sandığı yok.
-  server_only: "⚠️ Bu komut ittifakınızın Discord sunucusunda veya NAP sunucusunda çalıştırılmalıdır."
-  owner_server: "⛔ **Erişim Engellendi:** Ödül adayları bu sunucudan gönderilemez. Liderler NAP sunucusu veya kendi ittifak sunucuları üzerinden göndermelidir."
-  dedicated_denied: "⛔ **Erişim Engellendi:** Yalnızca **@R5** rolüne veya yetkili liderlik rollerine ({roles}) sahip olan üyeler **[{tag}]** için aday gösterebilir."
-  r5_only: "⛔ **Erişim Engellendi:** Yalnızca **@R5** rolüne sahip İttifak Liderleri ödül adaylığı gönderebilir."
-  no_tag_role: "⚠️ İttifak etiketi rolünüz tespit edilemedi. İttifak rolünüzün (örn. `@{example}`) atandığından emin olun."
-  closed: "🔒 **Ödüller kapalı.** {week} ödüllerinin süresi {closed} tarihinde doldu.\nBir sonraki ödüller Cuma günü gerçekleşecek başkent etkinliğinden sonra {opens} tarihinde açılacak."
-  period_busy: "⚠️ Hizmet meşgul: yeni ödül dönemi açılamadı. Lütfen birkaç saniye sonra /nominate komutunu tekrar deneyin."
-  no_rank: "⚠️ **[{tag}]** sıralamada aktif bir dereceye sahip değil."
-  no_chests: "⚠️ **[{tag}]** güncel dağıtımda 0 sandığa sahip."
-  no_kw: Bu hafta Krallık Savaşı yok.
-  won: "⚔️ **Kazandı.** Onur Öncüsü ×{gold} · Korkusuz Kahraman ×{purple} · Lojistik Destek ×{blue}"
-  lost: 'Bu hafta değil: Krallık Savaşı kaybedildi.'
-  waiting: "⏳ **Savaş sonucu bekleniyor** (yaklaşık {time}). Kazanılırsa: Onur Öncüsü ×{gold} · Korkusuz Kahraman ×{purple} · Lojistik Destek ×{blue}"
-  commendation: "👑 Kralın Takdiri"
-  commendation_line: Komutanın İradesi ×{gold} · Sadık Hizmetkar ×{purple} · Takipçinin Kalbi ×{blue}
-  battle_reward: "⚔️ Savaş Kralı Ödülü"
-  buyout_title: "🛡️ Savaş Zamanı Satın Alma İadesi Aktif"
-  buyout_text: 'WLO tarafından bu haftanın savunma geçersiz kılma işlemi için finanse edilen **+1 Komutanın İradesi** (ve savaş kazanılırsa **+1 Onur Öncüsü**) içerir (Tehdit: `{threat}`).'
-  buyout_default_threat: Kırmızı Liste
-  funds_title: "⚖️ Savaş Zamanı Satın Alma İadesi Finanse Edildi"
-  funds_text: WLO, yerinden edilen ittifakın iadesini finanse etmek için bu haftanın 1. Sıra tahsisatından **1 Komutanın İradesi** (ve savaş kazanılırsa **1 Onur Öncüsü**) sağlar.
-  how_title: "📝 Nasıl çalışır"
-  how_text: Oyuncularınızı **en iyiden başlayarak** listeleyin. Sandıklar her iki sette de değer sırasına göre listelenir; fazladan isimler yedek olarak tutulur ve daha fazla sandık açılırsa yukarı kaydırılır.
-  how_waiting: "⏳ Kral ödülleri savaş sonucundan sonra dağıtır, bu yüzden kimsenin sandığı değişmez."
-  title: "🎁 {week} Ödülleri — [{tag}]"
-  summary: 'Sıra #{rank} · {until} tarihine kadar açık ({relative}).'
-  open_page: Aday Sayfasını Aç
+  test_text: "{why} İşte bir test bağlantısı: sayfa normal şekilde çalışıyor, ancak üzerinden hiçbir şey kaydedilmiyor. 24 saat geçerlidir."
+  test_why_closed: Ödüller şu an kapalı.
+  test_why_no_rank: Bu ittifakın sıralamada bir derecesi yok.
+  test_why_no_chests: Bu ittifakın bu dönemde hiç sandığı yok.
+  server_only: "⚠️ /nominate komutunu ittifakınızın sunucusunda veya NAP sunucusunda kullanın."
+  owner_server: "⛔ NAP sunucusundan veya kendi ittifak sunucunuzdan aday gösterin."
+  dedicated_denied: "⛔ **[{tag}]** için sadece @R5 ve liderlik rolleri ({roles}) aday gösterebilir."
+  r5_only: "⛔ Sadece @R5 aday gösterebilir."
+  no_tag_role: "⚠️ Üzerinizde bir ittifak rolü bulunamadı (örneğin `@{example}`)."
+  closed: "🔒 Ödüller kapalı. Bir sonraki açılış {opens}."
+  period_busy: "⚠️ Yeni ödül dönemi açılıyor: lütfen birkaç saniye içinde tekrar deneyin."
+  no_rank: "⚠️ **[{tag}]** sıralamada bir dereceye sahip değil."
+  no_chests: "⚠️ **[{tag}]** bu dönemde hiç sandığa sahip değil."
+  chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
+  commendation: "👑 Takdirname: {chests}"
+  battle_pending: "⚔️ Savaş: kazanılırsa {chests} (sonuç yaklaşık {time})"
+  battle_won: "⚔️ Savaş (kazanıldı): {chests}"
+  battle_lost: "⚔️ Savaş: bu hafta kaybedildi"
+  buyout: "🛡️ Satın alma: +1 Komutanın İradesi (kazanılırsa +1 Onur Öncüsü)"
+  funds_buyout: "⚖️ Satın alma finansmanı: −1 Komutanın İradesi (kazanılırsa −1 Onur Öncüsü)"
+  title: "🎁 [{tag}] · {week} ödülleri"
+  summary: 'Sıralama #{rank} · kapanış {relative}'
+  open_page: Adaylık sayfasını aç
 bot_rewards:
   reset_denied: "⛔ **Erişim Reddedildi:** Adaylıkları yalnızca atanmış Krallık Görevlileri temizleyebilir."
   nothing_to_clear: "🔒 Açık bir ödül dönemi yok, bu yüzden temizlenecek bir şey yok."

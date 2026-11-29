@@ -264,44 +264,36 @@ bot_caravan:
   available: 'Disponible:'
   footer: El Rotor de Caravana del panel muestra la misma lista (y las sugerencias de la hoja).
 bot_nominate:
-  alliance_stewards_only: "⛔ Solo los Administradores pueden elegir una alianza. Ejecuta /nominate sin ella para la tuya."
+  alliance_stewards_only: "⛔ Solo los Administradores pueden elegir una alianza. Usa /nominate sin parámetros para la tuya."
   unknown_alliance: "⚠️ No hay ninguna alianza con la etiqueta **{tag}** en el mapa."
-  list_title: "📋 Lista de nominación de [{tag}]"
-  list_none: Aún no hay lista guardada para **[{tag}]** este periodo. Ejecuta /nominate para obtener el enlace.
+  list_title: "📋 Lista de nominaciones para [{tag}]"
+  list_none: Aún no hay una lista guardada para **[{tag}]** en este periodo. Usa /nominate para obtener el enlace.
   list_saved: Guardado {when}.
   list_reserves: "**Reservas:** {names}"
-  list_unfilled: "⚠️ {n} cofre(s) todavía necesitan un nombre."
+  list_unfilled: "⚠️ Faltan nombres en {n} cofre(s)."
   test_title: "🧪 Enlace de prueba — [{tag}]"
-  test_text: "{why} Aquí tienes un enlace de prueba: la página funciona como de costumbre, pero no se guarda nada desde ella. Válido por 24 horas."
+  test_text: "{why} Aquí tienes un enlace de prueba: la página funciona normalmente, pero no se guarda nada. Válido por 24 horas."
   test_why_closed: Las recompensas están cerradas en este momento.
   test_why_no_rank: Esta alianza no tiene rango en la clasificación.
-  test_why_no_chests: Esta alianza no tiene cofres este periodo.
-  server_only: "⚠️ Este comando debe ejecutarse dentro de tu servidor de Discord de la alianza o del servidor NAP."
-  owner_server: "⛔ **Acceso denegado:** Las nominaciones de recompensas no pueden enviarse desde este servidor. Los líderes deben enviarlas a través del servidor NAP o su servidor de alianza."
-  dedicated_denied: "⛔ **Acceso denegado:** Solo los miembros con **@R5** o roles de liderazgo autorizados ({roles}) pueden enviar nominaciones para **[{tag}]**."
-  r5_only: "⛔ **Acceso denegado:** Solo los líderes de alianza con el rol **@R5** pueden enviar nominaciones de recompensas."
-  no_tag_role: "⚠️ No se pudo detectar tu rol de etiqueta de alianza. Asegúrate de tener asignado tu rol de alianza (p. ej. `@{example}`)."
-  closed: "🔒 **Las recompensas están cerradas.** Las recompensas de {week} expiraron {closed}.\nLas próximas recompensas se abren {opens}, después del evento del Capitolio del viernes."
-  period_busy: "⚠️ Servicio ocupado: no se pudo abrir el nuevo periodo de recompensas. Por favor, vuelve a intentar /nominate en unos segundos."
-  no_rank: "⚠️ **[{tag}]** no tiene un rango activo asignado en la clasificación."
-  no_chests: "⚠️ **[{tag}]** tiene 0 cofres asignados bajo la distribución actual."
-  no_kw: No hay Guerra de Reinos esta semana.
-  won: "⚔️ **Ganado.** Vanguardia de Honor ×{gold} · Héroe Intrépido ×{purple} · Apoyo Logístico ×{blue}"
-  lost: 'No esta semana: se perdió la Guerra de Reinos.'
-  waiting: "⏳ **Esperando el resultado de la batalla** (aproximadamente {time}). Si se gana: Vanguardia de Honor ×{gold} · Héroe Intrépido ×{purple} · Apoyo Logístico ×{blue}"
-  commendation: "👑 Recomendación del Rey"
-  commendation_line: Voluntad del Comandante ×{gold} · Siervo Leal ×{purple} · Corazón del Seguidor ×{blue}
-  battle_reward: "⚔️ Recompensa del Rey de la Batalla"
-  buyout_title: "🛡️ Restitución de compra en tiempos de guerra activa"
-  buyout_text: 'Incluye **+1 Voluntad del Comandante** (y **+1 Vanguardia de Honor** si se gana la guerra), financiado por WLO para la anulación de defensa de esta semana (Amenaza: `{threat}`).'
-  buyout_default_threat: Lista Roja
-  funds_title: "⚖️ Restitución de compra en tiempos de guerra financiada"
-  funds_text: 'WLO aporta **1 Voluntad del Comandante** (y **1 Vanguardia de Honor** si se gana la guerra) de la asignación del Rango #1 de esta semana para financiar la restitución de la alianza desplazada.'
-  how_title: "📝 Cómo funciona"
-  how_text: Pon a tus jugadores **mejor primero**. Los cofres se otorgan bajando por la lista en orden de valor en ambos conjuntos; los nombres adicionales se mantienen como reservas y ascienden si se abren más cofres.
-  how_waiting: "⏳ El Rey reparte después del resultado de la batalla, por lo que el cofre de nadie cambia."
-  title: "🎁 Recompensas de {week} — [{tag}]"
-  summary: 'Rango #{rank} · abierto hasta {until} ({relative}).'
+  test_why_no_chests: Esta alianza no tiene cofres en este periodo.
+  server_only: "⚠️ Usa /nominate en el servidor de tu alianza o en el servidor NAP."
+  owner_server: "⛔ Nomina desde el servidor NAP o el servidor de tu alianza."
+  dedicated_denied: "⛔ Solo @R5 y los roles de liderazgo ({roles}) pueden nominar para **[{tag}]**."
+  r5_only: "⛔ Solo @R5 puede nominar."
+  no_tag_role: "⚠️ No se encontró ningún rol de alianza en ti (ej. `@{example}`)."
+  closed: "🔒 Las recompensas están cerradas. Próxima apertura: {opens}."
+  period_busy: "⚠️ Ocupado abriendo el nuevo periodo de recompensas: inténtalo de nuevo en unos segundos."
+  no_rank: "⚠️ **[{tag}]** no tiene rango en la clasificación."
+  no_chests: "⚠️ **[{tag}]** no tiene cofres en este periodo."
+  chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
+  commendation: "👑 Mención: {chests}"
+  battle_pending: "⚔️ Batalla: {chests} si se gana (resultado cerca de {time})"
+  battle_won: "⚔️ Batalla (ganada): {chests}"
+  battle_lost: "⚔️ Batalla: perdida esta semana"
+  buyout: "🛡️ Compra: +1 Voluntad del Comandante (+1 Vanguardia de Honor si se gana)"
+  funds_buyout: "⚖️ Financiando compra: −1 Voluntad del Comandante (−1 Vanguardia de Honor si se gana)"
+  title: "🎁 [{tag}] · Recompensas de {week}"
+  summary: 'Rango #{rank} · cierra {relative}'
   open_page: Abrir página de nominación
 bot_rewards:
   reset_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino designados pueden borrar las nominaciones."

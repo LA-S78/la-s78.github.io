@@ -264,44 +264,36 @@ bot_caravan:
   available: 'Disponible :'
   footer: Le Rotor de Caravane du tableau de bord affiche la même liste (et les suggestions de la feuille).
 bot_nominate:
-  alliance_stewards_only: "⛔ Seuls les Intendants peuvent choisir une alliance. Exécutez /nominate sans argument pour la vôtre."
-  unknown_alliance: "⚠️ Il n'y a aucune alliance avec le tag **{tag}** sur la carte."
+  alliance_stewards_only: "⛔ Seuls les intendants peuvent choisir une alliance. Lancez /nominate sans argument pour la vôtre."
+  unknown_alliance: "⚠️ Aucune alliance avec le tag **{tag}** n'est présente sur la carte."
   list_title: "📋 Liste de nomination [{tag}]"
-  list_none: Aucune liste enregistrée pour **[{tag}]** pour cette période pour le moment. Exécutez /nominate pour obtenir le lien.
-  list_saved: Enregistré {when}.
+  list_none: Aucune liste enregistrée pour **[{tag}]** pour cette période. Lancez /nominate pour obtenir le lien.
+  list_saved: Enregistré le {when}.
   list_reserves: "**Réserves :** {names}"
   list_unfilled: "⚠️ {n} coffre(s) ont encore besoin d'un nom."
   test_title: "🧪 Lien de test — [{tag}]"
-  test_text: "{why} Voici un lien de test à la place : la page fonctionne normalement, mais rien n'est enregistré. Valide 24 heures."
+  test_text: "{why} Voici un lien de test à la place : la page fonctionne normalement, mais rien n'y est enregistré. Valide 24 heures."
   test_why_closed: Les récompenses sont fermées pour le moment.
-  test_why_no_rank: Cette alliance n'a aucun rang dans le classement.
-  test_why_no_chests: Cette alliance n'a aucun coffre cette période.
-  server_only: "⚠️ Cette commande doit être exécutée au sein de votre serveur Discord d'alliance ou du serveur NAP."
-  owner_server: "⛔ **Accès refusé :** Les nominations de récompenses ne peuvent pas être soumises depuis ce serveur. Les dirigeants doivent soumettre via le serveur NAP ou leur serveur d'alliance."
-  dedicated_denied: "⛔ **Accès refusé :** Seuls les membres possédant le rôle **@R5** ou des rôles de direction autorisés ({roles}) peuvent soumettre des nominations pour **[{tag}]**."
-  r5_only: "⛔ **Accès refusé :** Seuls les dirigeants d'alliance possédant le rôle **@R5** peuvent soumettre des nominations de récompenses."
-  no_tag_role: "⚠️ Impossible de détecter votre rôle de tag d'alliance. Assurez-vous d'avoir votre rôle d'alliance (ex: `@{example}`) attribué."
-  closed: "🔒 **Les récompenses sont fermées.** Les récompenses de la semaine {week} ont expiré le {closed}.\nLes prochaines récompenses ouvrent le {opens}, après l'événement du capitole du vendredi."
-  period_busy: "⚠️ Service occupé : impossible d'ouvrir la nouvelle période de récompense. Veuillez réessayer /nominate dans quelques secondes."
-  no_rank: "⚠️ **[{tag}]** n'a pas de rang actif assigné dans le classement."
-  no_chests: "⚠️ **[{tag}]** a 0 coffre alloué selon la distribution actuelle."
-  no_kw: Pas de Guerre des Royaumes cette semaine.
-  won: "⚔️ **Gagné.** Avant-garde d'Honneur ×{gold} · Héros Intrépide ×{purple} · Support Logistique ×{blue}"
-  lost: 'Pas cette semaine : la Guerre des Royaumes a été perdue.'
-  waiting: "⏳ **En attente du résultat de la bataille** (environ {time}). Si gagné : Avant-garde d'Honneur ×{gold} · Héros Intrépide ×{purple} · Support Logistique ×{blue}"
-  commendation: "👑 Mention du Roi"
-  commendation_line: Volonté du Commandant ×{gold} · Serviteur Loyal ×{purple} · Cœur de Suiveur ×{blue}
-  battle_reward: "⚔️ Récompense du Roi de la Bataille"
-  buyout_title: "🛡️ Restitution de Rachat en Temps de Guerre Active"
-  buyout_text: 'Inclut **+1 Volonté du Commandant** (et **+1 Avant-garde d''Honneur** si la guerre est gagnée), financé par WLO pour la priorité de défense de cette semaine (Menace : `{threat}`).'
-  buyout_default_threat: Liste Rouge
-  funds_title: "⚖️ Restitution de Rachat en Temps de Guerre Financée"
-  funds_text: WLO rapporte **1 Volonté du Commandant** (et **1 Avant-garde d'Honneur** si la guerre est gagnée) de l'allocation de rang n°1 de cette semaine pour financer la restitution de l'alliance déplacée.
-  how_title: "📝 Comment ça fonctionne"
-  how_text: Listez vos joueurs **par ordre de priorité**. Les coffres sont distribués dans la liste selon leur valeur ; les noms supplémentaires sont conservés en tant que réserves et remontent si d'autres coffres s'ouvrent.
-  how_waiting: "⏳ Le Roi distribue les récompenses après le résultat de la bataille, donc le coffre de personne ne change."
-  title: "🎁 Récompenses {week} — [{tag}]"
-  summary: 'Rang #{rank} · ouvert jusqu''au {until} ({relative}).'
+  test_why_no_rank: Cette alliance n'a pas de rang dans le classement.
+  test_why_no_chests: Cette alliance n'a pas de coffres cette période.
+  server_only: "⚠️ Utilisez /nominate sur le serveur de votre alliance ou sur le serveur NAP."
+  owner_server: "⛔ Nominez depuis le serveur NAP ou le serveur de votre alliance."
+  dedicated_denied: "⛔ Seuls les @R5 et les rôles de direction ({roles}) peuvent nominer pour **[{tag}]**."
+  r5_only: "⛔ Seul le @R5 peut nominer."
+  no_tag_role: "⚠️ Aucun rôle d'alliance trouvé sur vous (ex: `@{example}`)."
+  closed: "🔒 Les récompenses sont fermées. Ouverture prochaine le {opens}."
+  period_busy: "⚠️ Occupation lors de l'ouverture de la nouvelle période de récompenses : réessayez dans quelques secondes."
+  no_rank: "⚠️ **[{tag}]** n'a pas de rang dans le classement."
+  no_chests: "⚠️ **[{tag}]** n'a pas de coffres cette période."
+  chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
+  commendation: "👑 Mention : {chests}"
+  battle_pending: "⚔️ Bataille : {chests} si victoire (résultat vers {time})"
+  battle_won: "⚔️ Bataille (victoire) : {chests}"
+  battle_lost: "⚔️ Bataille : perdue cette semaine"
+  buyout: "🛡️ Rachat : +1 Volonté du Commandant (+1 Avant-garde d'Honneur si victoire)"
+  funds_buyout: "⚖️ Financement d'un rachat : −1 Volonté du Commandant (−1 Avant-garde d'Honneur si victoire)"
+  title: "🎁 [{tag}] · Récompenses {week}"
+  summary: Rang n°{rank} · fermeture {relative}
   open_page: Ouvrir la page de nomination
 bot_rewards:
   reset_denied: "⛔ **Accès refusé :** Seuls les intendants du Royaume désignés peuvent effacer les nominations."

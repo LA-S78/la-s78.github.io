@@ -359,54 +359,54 @@ charts:
 nominate:
   page_title: Ödül Adaylıkları
   name_ok: "[{tag}] üye listesinde"
-  name_spelling: Oyunda {name} olarak yazılıyor
+  name_spelling: Oyunda yazılışı {name}
   name_unknown: "[{tag}] üye listesinde değil"
-  names_spelling_one: '1 isim oyunda farklı yazılıyor:'
-  names_spelling_other: "{n} isim oyunda farklı yazılıyor:"
+  names_spelling_one: '1 isim oyunda farklı yazılmış:'
+  names_spelling_other: "{n} isim oyunda farklı yazılmış:"
   use_game_spellings: Oyun içi yazımları kullan
-  names_unknown_one: '1 isim [{tag}] üye listesinde yok. Yine de kaydedilecek; doğru olduğundan emin olun:'
-  names_unknown_other: "{n} isim [{tag}] üye listesinde yok. Yine de kaydedilecek; doğru olduklarından emin olun:"
+  names_unknown_one: '1 isim [{tag}] üye listesinde yok (yine de kaydedildi):'
+  names_unknown_other: "{n} isim [{tag}] üye listesinde yok (yine de kaydedildi):"
   did_you_mean: şunu mu demek istediniz
   loading: Adaylık sayfası yükleniyor...
   players_label: Oyuncularınız, en iyiden başlayarak
-  players_help: Her satıra bir isim veya oyuncu kimliği yazın (veya virgülle ayırın), en iyi oyuncunuzu başa koyun. Sandıklar her iki sette de değer sırasına göre aşağı doğru dağıtılır; sandıkların ötesindeki isimler yedek olarak tutulur ve daha fazla sandık açılırsa yukarı kaydırılır.
-  players_placeholder: Tam oyun içi isimler veya oyuncu kimlikleri, en iyiden başlayarak...
+  players_help: Her satıra bir isim veya oyuncu kimliği, en iyiden başlayarak. Fazladan isimler yedek olarak tutulur.
+  players_placeholder: İsimler veya oyuncu kimlikleri, en iyiden başlayarak…
   id_found: "{id} oyuncu kimliği olarak girildi"
-  id_unknown: "[{tag}] içinde {id} kimliğine sahip bir üye yok"
+  id_unknown: "[{tag}] bünyesinde {id} kimliğine sahip üye yok"
   who_gets_what: Kim ne alacak
   save: Listeyi Kaydet
-  sheet_fill: Tablodan doldur
-  test_banner: 'Test bağlantısı (Sorumlu): bu sayfa normal çalışır, ancak hiçbir şey kaydedilmez.'
+  sheet_fill: Çizelgeden doldur
+  test_banner: 'Test bağlantısı: hiçbir şey kaydedilmez.'
   test_no_save: 'Test bağlantısı: kaydedilmedi'
-  sheet_loading: Tablo okunuyor…
+  sheet_loading: Çizelge okunuyor…
   sheet_undo: Geri al
-  sheet_undone: Doldurmadan önceki listeye dönüldü.
-  sheet_filled: Tablodan {n} isim dolduruldu. Kontrol edin ve kaydedin.
-  sheet_filled_week: Tablodan {n} isim dolduruldu ({week}). Kontrol edin ve kaydedin.
+  sheet_undone: Doldurma işleminden önceki listeye dönüldü.
+  sheet_filled: Çizelgeden {n} isim dolduruldu. Kontrol edin ve kaydedin.
+  sheet_filled_week: Çizelgeden {n} isim dolduruldu ({week}). Kontrol edin ve kaydedin.
   saving: Kaydediliyor...
-  link_incomplete: Bu bağlantı eksik. Yeni bir tane için Discord üzerinde /nominate komutunu çalıştırın.
+  link_incomplete: Bu bağlantı eksik. Yeni bir bağlantı için Discord üzerinde /nominate komutunu çalıştırın.
   load_failed: "{error} Yeni bir bağlantı için Discord üzerinde /nominate komutunu çalıştırın."
-  closed: Ödüller kapalı. Bir sonraki açılış Cuma günkü capitol etkinliğinden sonra {when}.
+  closed: Ödüller kapandı. Bir sonraki açılış {when}.
   header: Sıra {rank} · {week} ödülleri · {when} tarihine kadar açık
-  banner_off_week: Bu hafta sadece Kral'ın Takdir Belgesi (Krallık Savaşı yok).
-  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı Ödül sandıkları da açık.'
-  banner_lost: 'Krallık Savaşı kaybedildi: Bu hafta sadece Kral''ın Takdir Belgesi.'
-  banner_pending: Cumartesi günkü savaş sonucu bekleniyor (yaklaşık {when}). Kazanılırsa, Savaş Kralı Ödül sandıkları da açılacak ve listeniz yeniden sıralanacaktır. Kral dağıtımı sonuçtan sonra yaptığı için kimsenin sandığı değişmez.
-  handed_out_title: "✓ Kral tarafından dağıtıldı ({n})"
-  handed_out_help: Bu sandıklar oyun içinde verildiği için, listeniz ne derse desin bu oyuncularda kalır. Aşağıdaki liste geri kalanını paylaştırır.
+  banner_off_week: 'Bu hafta Krallık Savaşı yok: Sadece Kralın Takdirnamesi.'
+  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı sandıkları da dahil.'
+  banner_lost: 'Krallık Savaşı kaybedildi: Sadece Kralın Takdirnamesi.'
+  banner_pending: Savaş sonucu yaklaşık {when} tarihinde belli olacak. Kazanılırsa, Savaş Kralı sandıkları eklenecektir.
+  handed_out_title: "✓ Kral tarafından zaten dağıtıldı ({n})"
+  handed_out_help: Oyunda zaten verildiği için kalacaklar. Listeniz geri kalanını paylaştırır.
   reserve: Yedek
   col_player: Oyuncu
   col_chest: Sandık
   col_now: Şimdi
   col_if_won: Kazanılırsa
-  chests_now: "{n} sandık şimdi"
+  chests_now: Şu an {n} sandık
   chests_if_won: Kazanılırsa {n}
   named: "{n} isimlendirildi"
-  still_need_name: "{n} isimlendirme gerekiyor"
+  still_need_name: "{n} isimlendirilmesi gerekiyor"
   reserves_one: "{n} yedek"
   reserves_other: "{n} yedek"
   listed_twice: "{name} iki kez listelenmiş"
-  saved: Kaydedildi. Kral listenizi görüyor. {when} tarihine kadar değiştirebilirsiniz.
+  saved: Kaydedildi. {when} tarihine kadar değiştirebilirsiniz.
   save_failed: 'Kaydedilemedi: {error}'
 kings_console:
   page_title: Kral'ın Dağıtım Konsolu
