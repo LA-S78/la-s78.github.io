@@ -2,7 +2,7 @@
 
 # 📋 Roadmap
 
-_Last tidied: 20 November 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
+_Last tidied: 29 November 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
 
 ## ⭐ Top priorities
 
@@ -10,6 +10,9 @@ _Last tidied: 20 November 2026. Decisions behind finished work are in `docs/DECI
 - [x] **Disclaimer** (maintainer review, 2026-11-20; done 2026-11-22, #288): a short, unobtrusive note (footer or About) that the site is an unofficial community project, that the game's artwork belongs to its rights holders, and crediting the Last Asylum Tracker for game data. **Owner:** where it goes and what it says.
 
 ## 🚧 Active (next up)
+
+- [ ] **Map plans as a link** (next, 2026-11-29): share a map plan's markers as `map.html#plan=…`, with no saving on the server. (Also listed under Mid Priority.)
+- [ ] **Code layout review** (owner question, 2026-11-29): the 12-function limit put many tools' helpers side by side in `api/`; check whether each file's job is clear, and tidy only if it isn't.
 
 Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 1,000 requests a day; today the site uses about one per alliance per hour, only when a page is opened.
 
@@ -29,7 +32,10 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 ## 🙋 Owner to-dos
 
-- [ ] **HMDA** — now tagged "Arch" in the game (owner, 2026-11-19; maybe temporary). If it sticks, change the tag in the Alliance planner so the tracker's numbers and badge show for it.
+- [ ] **HMDA** — now tagged "Arch" in the game (owner, 2026-11-19; maybe temporary). The site now follows renames by the game's alliance number (#253), and Stewards can rename an alliance on the Steward tools page (#279); check it shows as Arch, else rename it there.
+- [ ] **Run `/registerbot sync`** (Steward) so alliance servers get the new `/calendar` (view and share, #349).
+- [ ] **Try the registration lists with a real server** (#356): channels and roles should appear once the server ID is in; "Type IDs instead" is the fallback.
+- [ ] **Duel Tools v4.7.1** (the alliance sheet's Apps Script): install it, run Setup / fix, and test the one-way sheet sync.
 - [ ] **Delete the branch `claude/calendar-capitol-box-picture`** (on GitHub): a comparison branch, no longer needed (#210 took its style).
 - [ ] **Undead Siege and Hunt Battle** — how long they last and whether they repeat (both default to 1 hour, no repeat), and whether Hunt Battle gets a guide.
 - [ ] **Pictures still to come (waiting on Gemini image limits)** — guide cards for Survival Battle, Royal Scramble, Canyon Conquest, Thief Hunt, Dwarven Pickaxe, Honor Shop, Campaign Shop, Premium Shop. Survival Battle is also a calendar event, so its picture would show there too.
@@ -78,7 +84,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
   - [x] Discord command picker descriptions (`bot_commands`; alliance servers update on `/registerbot` sync)
   - [x] `/registerbot`, `/rank`, `/devupdate` and the proposal-review buttons' private replies (the shared war-room post stays English)
   - [x] Guides: section titles, subtitles and picture descriptions are checked after translation and filled if left in English; a guide whose sections don't match the English is rebuilt from it; **Actions → Fill missing translations** fixes older guides and opens a checked pull request (#190–#192, #198)
-  - [ ] `/suggest` (later, once most other work is done): it's in the alliance servers' command list but the bot has no handler for it yet
+  - [ ] `/suggest` (later, once most other work is done): it's in the alliance servers' command list but the bot has no handler for it yet. The registration form's Officer Ticket Intake Channel is greyed out ("Not in use yet") until it exists (#356).
   - [ ] **To consider: faster re-translation** (2026-11-23). Today a change to one line re-translates its whole section in all 7 languages (one Gemini call per language, 8 s apart), on purpose, so the wording stays consistent; big sections like `charts` and `chart_editor` take minutes. Idea: still send the whole section as context, but ask Gemini to return only the new or changed lines, so replies are short and a small change takes seconds. Trade-off: slightly less chance of the rest of the section being reworded to match. (Already fixed the same day, outside the code: putting a branch on the test site no longer throws away the test site's translations, which had made the same sections translate again on every test-site update.)
 
 - [ ] **To consider: chart data in the Blob store** (Gemini's review, 2026-11-23). The dashboards' files live in the Gist, and every Gist read (every page) downloads every file. Today that's small (few alliances use charts across tabs; dashboard files are saved without spaces). **Move when** the Gist passes about 1 MB in total, or 4–5 alliances use charts across tabs: then keep each alliance's whole dashboard file (or all of a chart's data, `rows` and `older` together, never split) in the private Blob store, read with `useCache: false` as the Stats files are.
@@ -152,5 +158,12 @@ _From a measured audit of every page, all three themes, phone and desktop (Novem
 - [x] **Line icons instead of emojis** — one SVG icon set (`_data/ui_icons.yml`) across dropdowns, the dashboard, the calendar and every other tool (#181–#184); new footer and guide icons, Pinned Pages and an Event Calendar directory on the home page (#186).
 - [x] **Installed app look** — neutral theme and bottom-bar colours, install screenshots taken from the live site by a hand-run workflow (#164–#167).
 - [x] **Stewards' dashboard switcher** — every alliance, academies included, in the Alliance page's standings order; alliances outside the NAP last (#201).
+- [x] **Territory map game view** — Sanctuaries as 3x3 squares, the game's own view at the deepest zoom, frames on players' pictures, smoother pinch and drag (#245–#252, #342).
+- [x] **Alliances by permanent ID** — every store kept by the site's alliance ID instead of the tag; renames followed by the game's number; Stewards rename, swap and retire alliances; the test site fenced off from live Discord (#253–#287; plan in `docs/ALLIANCE-IDS-PLAN.md`).
+- [x] **Dashboard charts, second round** — sheet preview and drag-to-pick ranges, charts across a sheet's tabs (newest N by pattern), distinct colours and tap-to-isolate keys, compare views, fold and arrange cards, tools above the charts (#290–#345, #348).
+- [x] **Sheets feed the tools** — Fill from sheet for nominations (by player ID when there is one), a sheet picker for any layout, caravan suggestions and export, `/caravan`, leaders' R4 titles and frames on the standings cards (#326–#338).
+- [x] **Calendar in Discord** — `/calendar view` (Capitol holder cards, today's alliance or kingdom events) and `share`, drawn as cards like the site's; reminders posted as a drawn card (#349–#352).
+- [x] **Calendar reminders, more control** — pick the role to ping from the server's roles (#353); Stewards edit the Kingdom War battle's description and reminder, its timing locked and not deletable (#354); alliances opt in to server-wide events' reminders and choose who is pinged (#355).
+- [x] **Registration picks from the server** — channels and roles from lists with Refresh instead of pasted IDs; the unused ticket channel switched off (#356).
 
 </div>
