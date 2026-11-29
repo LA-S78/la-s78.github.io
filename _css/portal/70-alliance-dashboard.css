@@ -1159,7 +1159,7 @@ li.dw-sel > .dw-bar-track {
   }
   /* Full width: tables, the page's own cards, the "no charts yet" card, and a chart left alone
      in its row (arrange() in portal/dashboard.html) */
-  .dash-widgets > .dash-widget[data-type="table"],
+  .dash-widgets > .dash-widget[data-type='table'],
   .dash-widgets > .dash-slot,
   .dash-widgets > .dash-empty,
   .dash-widgets > .dash-alone {
@@ -1775,4 +1775,58 @@ li.dw-sel > .dw-bar-track {
 }
 .dash-cv-top > .dash-tag + .dash-roster-toggle {
   margin-left: 0;
+}
+
+/* Fullscreen for a chart or table (owner, 2026-11-29; portal/dashboard.html showFull): the
+   card fills the screen on a solid background and is drawn again at that size. */
+body.dash-full-open {
+  overflow: hidden;
+}
+.dash-full[hidden] {
+  display: none;
+}
+.dash-widget-head > .dash-full + .dash-fold {
+  margin-left: 0;
+}
+.dash-card.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10000; /* over the header and the phone's bottom bar */
+  width: auto;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--card-bg-solid, var(--bg-color));
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.dash-card.is-full:fullscreen {
+  background: var(--card-bg-solid, var(--bg-color));
+}
+/* Column and line charts keep their 3:1 shape, as wide as fits the screen's height */
+.dash-card.is-full .dw-chart,
+.dash-card.is-full .dw-xaxis {
+  max-width: max(320px, calc((100dvh - 185px) * 3));
+  margin-inline: auto;
+}
+/* Tables: as tall as the screen allows, scrolling inside so the header row stays on top */
+.dash-card.is-full .dw-table-wrap {
+  max-height: calc(100dvh - 170px);
+}
+/* Pies: bigger */
+.dash-card.is-full .dw-pie svg {
+  width: min(70vw, 55dvh, 420px);
+  height: min(70vw, 55dvh, 420px);
+}
+/* Every bar in fullscreen (there's room): no "Show all"; and no Hide while it fills the screen */
+.dash-card.is-full .dw-bars li.dw-extra {
+  display: grid;
+}
+.dash-card.is-full .dw-more[data-show-all],
+.dash-card.is-full .dash-fold {
+  display: none;
 }
