@@ -11,7 +11,7 @@
 
 import crypto from 'node:crypto';
 import { gistJson } from './_gist.js';
-import { readRegister } from './_register.js';
+import { readRegister } from './_alliance_register.js';
 import { currentTagOfId } from './_rename.js';
 import { dashboardFile, findAllianceKey, readDashboard } from './_dashboard.js';
 

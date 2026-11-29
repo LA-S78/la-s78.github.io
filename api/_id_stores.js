@@ -166,7 +166,7 @@ export async function moveToIds(key, { now = new Date(), update } = {}) {
   if (!store) throw new Error('Unknown store.');
   if (store.custom) return store.moveToIds({ now, update });
   const { updateGist } = await import('./_gist.js');
-  const { readRegister, REGISTER_FILE } = await import('./_register.js');
+  const { readRegister, REGISTER_FILE } = await import('./_alliance_register.js');
   let report = null;
   await (update || updateGist)((gist) => {
     const stored = JSON.parse(gist.files?.[store.file]?.content || 'null') ?? store.empty ?? null;
@@ -202,7 +202,7 @@ export async function moveToTags(key, { now = new Date(), update } = {}) {
   if (!store) throw new Error('Unknown store.');
   if (store.custom) return store.moveToTags({ now, update });
   const { updateGist } = await import('./_gist.js');
-  const { readRegister } = await import('./_register.js');
+  const { readRegister } = await import('./_alliance_register.js');
   let report = null;
   await (update || updateGist)((gist) => {
     const stored = JSON.parse(gist.files?.[store.file]?.content || 'null');

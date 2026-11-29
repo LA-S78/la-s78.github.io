@@ -186,7 +186,7 @@ export function eventCardsPng(events) {
 export async function serveCalendarCard(req, res) {
   const { readGist } = await import('./_gist.js');
   const bot = await import('./_bot_calendar.js');
-  const { getCycleState } = await import('./_calendar_helper.js');
+  const { getCycleState } = await import('./_cycle_clock.js');
   const { sanitizeAlliances } = await import('./_alliances.js');
   const { liveImages } = await import('./_alliance_images.js');
   const { getRoleColors } = await import('./_role_colors.js');

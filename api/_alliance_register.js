@@ -1,5 +1,5 @@
-// api/_register.js
-// The alliance register (docs/ALLIANCE-IDS-PLAN.md, step 0c, 2026-11-20): every alliance gets
+// api/_alliance_register.js
+// The alliance register (was _register.js; not /registerbot, which is _bot_register.js) (docs/ALLIANCE-IDS-PLAN.md, step 0c, 2026-11-20): every alliance gets
 // the site's own permanent ID, so that later steps can store everything by ID instead of by
 // tag (a tag is only a label, and alliances change theirs in the game).
 //

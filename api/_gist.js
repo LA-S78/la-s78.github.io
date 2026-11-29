@@ -5,7 +5,7 @@
 // Files starting with "_" in api/ are helpers, not public endpoints.
 
 import { STORES, storeForFile } from './_id_stores.js';
-import { readRegister, REGISTER_FILE } from './_register.js';
+import { readRegister, REGISTER_FILE } from './_alliance_register.js';
 
 const GIST_API = 'https://api.github.com/gists';
 const USER_AGENT = 'LA-S78-Compendium';

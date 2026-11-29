@@ -13,8 +13,8 @@
 // No background timer exists: the website works the period out from the clock, and the bot
 // moves the stored state on (syncRewardPeriod) the first time it's used in a new period.
 
-import { DEFAULT_CALENDAR_CONFIG, getCycleState, weekLabel } from './_calendar_helper.js';
-import { applySafeCycleReset } from './_rewards_helper.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState, weekLabel } from './_cycle_clock.js';
+import { applySafeCycleReset } from './_reward_quota.js';
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;

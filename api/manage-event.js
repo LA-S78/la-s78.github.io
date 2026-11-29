@@ -3,7 +3,7 @@
 // server-wide event's reminder). Map of every endpoint: docs/API-MAP.md.
 
 // Handles creating, editing and deleting calendar events
-import { currentSession } from './_register.js';
+import { currentSession } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifyToken, verifySessionToken } from './_tokens.js';
 // The event types the form offers (generated from _data/event_types.yml by _scripts/build.rb)

@@ -29,7 +29,7 @@
 import { get, put, list, del } from '@vercel/blob';
 import { createHmac } from 'node:crypto';
 import { gistJson, isTestDeployment } from './_gist.js';
-import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { foldName, trackerConfigured } from './_tracker.js';
 import { measureAlliances } from './_alliance_ids.js';
 import { ASCENSION_FILE, napTags } from './_ascension.js';

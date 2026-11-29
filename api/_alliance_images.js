@@ -10,7 +10,7 @@
 //   GET  ?alliance_image=<file>        an approved picture, for everyone (/alliance-images/…)
 // Pictures are kept in a private Vercel Blob store and only ever served through here; the
 // list of what is pending and live is in the Gist (alliance-images.json).
-import { currentSession } from './_register.js';
+import { currentSession } from './_alliance_register.js';
 import { sendMessage } from './_discord_send.js';
 import crypto from 'crypto';
 import { put, get, copy, del } from '@vercel/blob';

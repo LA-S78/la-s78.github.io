@@ -1,5 +1,5 @@
-// api/_register_checks.js
-// Checks an alliance's Discord server before /registerbot's portal links it to the site
+// api/_registerbot_checks.js
+// (was _register_checks.js) Checks an alliance's Discord server before /registerbot's portal links it to the site
 // (api/register-alliance.js): the bot is in it, the person registering may manage it, and
 // the channels and role they typed really are in it. Helpers, not an endpoint.
 

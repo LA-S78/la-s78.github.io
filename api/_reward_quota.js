@@ -1,7 +1,9 @@
-// api/_rewards_helper.js
-// Centralized Quota & Safe Reset Helper
+// api/_reward_quota.js
+// How many chests an alliance may nominate this week (was _rewards_helper.js): wartime
+// buyouts and WLO deductions included, the quota if the Kingdom War is won, and the safe
+// weekly reset of the rewards state. Helpers, not an endpoint.
 
-import { advanceCycleState } from './_cycle_helper.js';
+import { advanceCycleState } from './_rotation_schedule.js';
 
 /**
  * Calculates the exact chest nomination quota for an alliance for the active week.

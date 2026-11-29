@@ -22,7 +22,7 @@ import {
   onMap,
   readRegister,
   withCurrentAlliance,
-} from './_register.js';
+} from './_alliance_register.js';
 import { newCaravanKey } from './_caravan_export.js';
 import { gistJson, isGistConfigured, readGist, updateGist } from './_gist.js';
 import { createToken, verifySessionToken } from './_tokens.js';
@@ -33,7 +33,7 @@ import { stewardTools } from './_steward_tools.js';
 import { readSkinMap } from './_stats.js';
 import { allianceFrame, imageStatus, frameFor } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { getRewardPeriod } from './_reward_period.js';
 import { linkList, readSavedList, sheetCallAllowed } from './_sheet_list.js';
 import {

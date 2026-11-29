@@ -15,11 +15,11 @@ import {
 } from './_bot_common.js';
 import { inLocale, say, sayCount } from './_messages.js';
 import { resolveMemberAllianceContext } from './_bot_roles.js';
-import { DEFAULT_CALENDAR_CONFIG, weekLabel } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG, weekLabel } from './_cycle_clock.js';
 import { updateGist, gistJson } from './_gist.js';
 import { getWaitUntil } from './_after_response.js';
 import { chestCounts } from './_nomination_assign.js';
-import { resetOverrides } from './_cycle_helper.js';
+import { resetOverrides } from './_rotation_schedule.js';
 import { reassignAllNominations } from './_nominations.js';
 import {
   describeRewardPeriod,
@@ -27,7 +27,7 @@ import {
   recordKingdomWarResult,
   syncRewardPeriod,
 } from './_reward_period.js';
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
 import { findAllianceKey } from './_dashboard.js';
 import { isSteward } from './_stewards.js';
 import { createToken } from './_tokens.js';
@@ -438,7 +438,7 @@ export async function handleRewardsCommand(ctx) {
     }
 
     // Stewards: wipe this cycle's Capitol overrides and wartime buyouts (resetOverrides in
-    // api/_cycle_helper.js), then re-sort every alliance's list for the corrected chests.
+    // api/_rotation_schedule.js), then re-sort every alliance's list for the corrected chests.
     if (action === 'reset_overrides') {
       if (!isSteward(userId)) {
         return sendEphemeralMessage(res, say('bot_rewards.overrides_denied'));

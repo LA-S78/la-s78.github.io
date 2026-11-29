@@ -9,7 +9,7 @@
 // so a rename can never land on the old form. Tags that aren't an alliance in the register
 // stay as written, both ways.
 
-import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_register.js';
+import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_alliance_register.js';
 
 export const RACE_FILE = 'ascension.json';
 export const isById = (stored) => Boolean(stored && stored.version === 2);

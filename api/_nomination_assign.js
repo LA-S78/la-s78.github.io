@@ -30,7 +30,7 @@ export const MAX_NAME_LENGTH = 40;
 /**
  * Chest counts for an alliance from getAllianceNominationQuota()'s result.
  * withSet2: include set 2. Its gold count comes from the quota, so for an "if won" preview
- * compute the quota as if won (see quotaIfWon in _rewards_helper.js).
+ * compute the quota as if won (see quotaIfWon in _reward_quota.js).
  */
 export function chestCounts(quotaData, withSet2) {
   const q = quotaData?.quotas || {};

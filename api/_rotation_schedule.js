@@ -1,4 +1,7 @@
-// api/_cycle_helper.js
+// api/_rotation_schedule.js
+// Who holds the Capitol each week (was _cycle_helper.js): the 3-cycle wheel of seats from
+// the starting rotation, Steward overrides, moving to the next week or cycle, and resetting
+// overrides. Helpers, not an endpoint.
 
 import { STARTING_ROTATION } from './_alliances.js';
 

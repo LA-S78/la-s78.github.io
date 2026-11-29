@@ -21,7 +21,14 @@
 // kept a minute. If it can't be read, they throw rather than guess (a read that came back
 // empty could otherwise be written over the history).
 
-import { ID_PATTERN, followMerged, onMap, readRegister, GAME, SERVER } from './_register.js';
+import {
+  ID_PATTERN,
+  followMerged,
+  onMap,
+  readRegister,
+  GAME,
+  SERVER,
+} from './_alliance_register.js';
 
 export const MOVES_FILE = 'alliance-id-moves.json';
 

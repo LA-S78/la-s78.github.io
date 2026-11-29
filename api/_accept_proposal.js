@@ -5,7 +5,7 @@
 // public endpoint /api/accept-proposal, which took the bot token as a password; it is now an
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
-import { calculateOverrideAction } from './_cycle_helper.js';
+import { calculateOverrideAction } from './_rotation_schedule.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -17,8 +17,8 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
  * save at the same moment (a nomination, another approval) don't wipe each other out.
  */
 import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
-import { BASELINE_SCHEDULES } from './_cycle_helper.js';
-import { readRegister } from './_register.js';
+import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
+import { readRegister } from './_alliance_register.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
 
 const jsonResult = (status, json) => ({ status, json });

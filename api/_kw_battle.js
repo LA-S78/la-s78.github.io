@@ -5,7 +5,7 @@
 // `kw_battle`. Its day, time and length follow the rotation, so they can't change, and it
 // can't be deleted. Helpers, not an endpoint.
 
-import { getCycleState } from './_calendar_helper.js';
+import { getCycleState } from './_cycle_clock.js';
 
 export const KW_BATTLE_ID = 'sys-kw-battle';
 const HOUR = 3600000;
