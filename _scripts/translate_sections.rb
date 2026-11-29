@@ -131,15 +131,16 @@ def shape_problem(en, tr, lang, path = '')
   end
 end
 
-# Gemini sometimes adds a `_few` form beside a key that only looks like a plural (set_one /
-# set_two, expires_one / expires_days: no `_other`), which used to make the whole section fail
-# on every run (owner report, 2026-11-29). Such stray forms are dropped from the reply.
-def drop_stray_few(en, tr, lang)
+# Gemini sometimes invents plural forms beside a key that only looks like a plural (set_one /
+# set_two, expires_one / expires_days): `set_few`, `expires_other`. That made the whole section
+# fail on every run (owner report, 2026-11-29). Keys the English doesn't have (beyond the
+# allowed `_few` forms) are nothing the site reads, so they're dropped from the reply.
+def drop_stray_keys(en, tr, lang)
   return tr unless en.is_a?(Hash) && tr.is_a?(Hash)
   allowed = en.keys.map(&:to_s) + extra_plural_keys(en, lang)
   tr.each_with_object({}) do |(k, v), out|
-    next if k.to_s.end_with?('_few') && !allowed.include?(k.to_s)
-    out[k] = en.key?(k) ? drop_stray_few(en[k], v, lang) : v
+    next unless allowed.include?(k.to_s)
+    out[k] = en.key?(k) ? drop_stray_keys(en[k], v, lang) : v
   end
 end
 
@@ -296,7 +297,7 @@ FILES.each do |name|
       calls += 1
       reply = ask_gemini(todo, lang)
       todo.each do |section, value|
-        answer = drop_stray_few(value, reply[section], lang)
+        answer = drop_stray_keys(value, reply[section], lang)
         problem = shape_problem(value, answer, lang)
         if problem.nil?
           translated[section] = answer
