@@ -355,61 +355,60 @@ charts:
   hint_pie: Toca o pasa el cursor sobre una porción
   hint_progress: Toca o pasa el cursor sobre una fila
 nominate:
-  page_title: Nominaciones de Recompensas
-  name_ok: En la lista de miembros de [{tag}]
+  page_title: Nominaciones de recompensas
   name_spelling: En el juego se escribe {name}
-  name_unknown: No está en la lista de miembros de [{tag}]
-  names_spelling_one: '1 nombre está escrito de forma diferente en el juego:'
-  names_spelling_other: "{n} nombres están escritos de forma diferente en el juego:"
-  use_game_spellings: Usar la ortografía del juego
-  names_unknown_one: '1 nombre no está en la lista de miembros de [{tag}] (guardado de todos modos):'
-  names_unknown_other: "{n} nombres no están en la lista de miembros de [{tag}] (guardados de todos modos):"
-  did_you_mean: quisiste decir
   loading: Cargando página de nominación...
+  add_placeholder: 'Añadir jugador: nombre o ID'
+  add_full: Cada cofre tiene un nombre
+  paste_list: Pegar una lista
+  paste_add: Añadir estos
+  already_listed: 'Ya en la lista: {name}.'
+  not_added_one: '1 nombre omitido: no hay suficientes cofres.'
+  not_added_other: "{n} nombres omitidos: no hay suficientes cofres."
+  needs_names_one: Falta 1 nombre para un cofre
+  needs_names_other: Faltan {n} nombres para cofres
+  handed_out: 'Entregado por el Rey: se queda'
+  beyond_chests: 'No queda cofre para este nombre: elimínalo o quita a alguien de arriba.'
+  use_name: Usar {name}
+  name_unknown_saved: No está en la lista de miembros de [{tag}] (guardado de todas formas)
+  to_check_one: 1 por verificar
+  to_check_other: "{n} por verificar"
   players_label: Tus jugadores, los mejores primero
-  players_help: Un nombre o ID de jugador por línea, los mejores primero.
   players_placeholder: Nombres o IDs de jugador, los mejores primero…
   id_found: Escrito como ID de jugador {id}
   id_unknown: Ningún miembro de [{tag}] tiene el ID {id}
-  who_gets_what: Quién recibe qué
-  save: Guardar Lista
+  save: Guardar lista
   sheet_fill: Rellenar desde hoja
   test_banner: 'Enlace de prueba: no se guarda nada.'
   test_no_save: 'Enlace de prueba: no guardado'
   sheet_loading: Leyendo la hoja…
   sheet_undo: Deshacer
-  sheet_undone: Volver a la lista tal como estaba antes del relleno.
-  sheet_filled: Se rellenaron {n} nombres desde la hoja. Revísalos y luego guarda.
-  sheet_filled_week: Se rellenaron {n} nombres desde la hoja ({week}). Revísalos y luego guarda.
+  sheet_undone: Volver a la lista tal como estaba antes del rellenado.
+  sheet_filled: Rellenados {n} nombres desde la hoja. Verifícalos y luego guarda.
+  sheet_filled_week: Rellenados {n} nombres desde la hoja ({week}). Verifícalos y luego guarda.
   saving: Guardando...
   link_incomplete: Este enlace está incompleto. Ejecuta /nominate en Discord para obtener uno nuevo.
   load_failed: "{error} Ejecuta /nominate en Discord para obtener un nuevo enlace."
-  closed: Las recompensas están cerradas. La próxima abre el {when}.
+  closed: Las recompensas están cerradas. Abren de nuevo {when}.
   header: Rango {rank} · recompensas de {week} · abierto hasta {when}
-  banner_off_week: 'No hay Guerra de Reinos esta semana: solo Encomienda del Rey.'
+  banner_off_week: 'No hay Guerra de Reinos esta semana: solo Menciones del Rey.'
   banner_won: 'Guerra de Reinos ganada: también cofres de Rey de la Batalla.'
-  banner_lost: 'Guerra de Reinos perdida: solo Encomienda del Rey.'
-  banner_pending: Resultado de la batalla esperado alrededor del {when}. Si se gana, se añaden cofres de Rey de la Batalla.
-  handed_out_title: "✓ Ya entregado por el Rey ({n})"
-  handed_out_help: Ya entregado en el juego, así que se mantienen. Tu lista reparte el resto.
+  banner_lost: 'Guerra de Reinos perdida: solo Menciones del Rey.'
+  banner_pending: Resultado de la batalla previsto para {when}. Si se gana, se añadirán cofres de Rey de la Batalla.
   if_won: Si se gana
   no_chest: Sin cofre
-  col_player: Jugador
-  col_chest: Cofre
   col_now: Ahora
-  col_if_won: Si se gana
   chests_now: "{n} cofres ahora"
   chests_if_won: "{n} si se gana"
   named: "{n} nombrados"
-  still_need_name: "{n} todavía necesitan un nombre"
+  still_need_name: "{n} aún necesitan un nombre"
   too_many_one: 1 nombre de más
   too_many_other: "{n} nombres de más"
   remove_names_one: 'Eliminar 1 nombre: no hay suficientes cofres'
   remove_names_other: 'Eliminar {n} nombres: no hay suficientes cofres'
   chest_view: Qué cofres mostrar
   view_if_won: Si se gana la KW
-  listed_twice: "{name} está listado dos veces"
-  saved: Guardado. Puedes cambiarlo hasta el {when}.
+  saved: Guardado. Puedes cambiarlo hasta {when}.
   save_failed: 'No se pudo guardar: {error}'
 kings_console:
   page_title: Consola de Distribución del Rey

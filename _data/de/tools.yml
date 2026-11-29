@@ -356,59 +356,58 @@ charts:
   hint_progress: Tippe auf eine Zeile oder bewege den Mauszeiger darüber
 nominate:
   page_title: Belohnungsnominierungen
-  name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: Im Spiel lautet es {name}
-  name_unknown: Nicht in der Mitgliederliste von [{tag}]
-  names_spelling_one: '1 Name wird im Spiel anders geschrieben:'
-  names_spelling_other: "{n} Namen werden im Spiel anders geschrieben:"
-  use_game_spellings: Spiel-Schreibweisen verwenden
-  names_unknown_one: '1 Name ist nicht in der Mitgliederliste von [{tag}] (wurde trotzdem gespeichert):'
-  names_unknown_other: "{n} Namen sind nicht in der Mitgliederliste von [{tag}] (wurden trotzdem gespeichert):"
-  did_you_mean: meintest du
-  loading: Lade Nominierungsseite...
-  players_label: Deine Spieler, die Besten zuerst
-  players_help: Ein Name oder Spieler-ID pro Zeile, die Besten zuerst.
-  players_placeholder: Namen oder Spieler-IDs, die Besten zuerst…
-  id_found: Eingetragen als Spieler-ID {id}
+  name_spelling: Im Spiel wird es {name} geschrieben
+  loading: Nominerungsseite wird geladen...
+  add_placeholder: 'Spieler hinzufügen: Name oder ID'
+  add_full: Jede Truhe hat einen Namen
+  paste_list: Liste einfügen
+  paste_add: Diese hinzufügen
+  already_listed: 'Bereits in der Liste: {name}.'
+  not_added_one: '1 Name ausgelassen: Es sind nicht genug Truhen vorhanden.'
+  not_added_other: "{n} Namen ausgelassen: Es sind nicht genug Truhen vorhanden."
+  needs_names_one: 1 weitere Truhe benötigt einen Namen
+  needs_names_other: "{n} weitere Truhen benötigen einen Namen"
+  handed_out: 'Vom König vergeben: bleibt bestehen'
+  beyond_chests: 'Keine Truhe für diesen Namen übrig: Entferne ihn oder jemanden weiter oben.'
+  use_name: "{name} verwenden"
+  name_unknown_saved: Nicht in der Mitgliederliste von [{tag}] (trotzdem gespeichert)
+  to_check_one: 1 zu prüfen
+  to_check_other: "{n} zu prüfen"
+  players_label: Deine Spieler, die besten zuerst
+  players_placeholder: Namen oder Spieler-IDs, die besten zuerst...
+  id_found: Als Spieler-ID {id} eingegeben
   id_unknown: Kein Mitglied von [{tag}] hat die ID {id}
-  who_gets_what: Wer bekommt was
   save: Liste speichern
   sheet_fill: Aus Tabelle füllen
-  test_banner: 'Test-Link: nichts wird gespeichert.'
+  test_banner: 'Test-Link: Nichts wird gespeichert.'
   test_no_save: 'Test-Link: nicht gespeichert'
-  sheet_loading: Lese Tabelle…
+  sheet_loading: Tabelle wird gelesen...
   sheet_undo: Rückgängig
   sheet_undone: Zurück zur Liste, wie sie vor dem Ausfüllen war.
-  sheet_filled: "{n} Namen aus der Tabelle gefüllt. Überprüfen und dann speichern."
-  sheet_filled_week: "{n} Namen aus der Tabelle ({week}) gefüllt. Überprüfen und dann speichern."
-  saving: Speichern...
+  sheet_filled: "{n} Namen aus der Tabelle eingetragen. Prüfe sie und speichere dann."
+  sheet_filled_week: "{n} Namen aus der Tabelle eingetragen ({week}). Prüfe sie und speichere dann."
+  saving: Wird gespeichert...
   link_incomplete: Dieser Link ist unvollständig. Führe /nominate in Discord für einen neuen aus.
   load_failed: "{error} Führe /nominate in Discord für einen neuen Link aus."
   closed: Belohnungen sind geschlossen. Die nächste Öffnung {when}.
   header: Rang {rank} · {week} Belohnungen · offen bis {when}
-  banner_off_week: 'Kein Königreichskrieg diese Woche: nur Belobigung des Königs.'
-  banner_won: 'Königreichskrieg gewonnen: auch Belohnung des Schlachtkönigs.'
-  banner_lost: 'Königreichskrieg verloren: nur Belobigung des Königs.'
-  banner_pending: Schlachtresultat etwa {when}. Wenn gewonnen, werden Belohnung des Schlachtkönigs hinzugefügt.
-  handed_out_title: "✓ Bereits durch den König ausgehändigt ({n})"
-  handed_out_help: Bereits im Spiel vergeben, also bleiben sie so. Deine Liste verteilt den Rest.
-  if_won: Wenn gewonnen
+  banner_off_week: 'Kein Königreichskrieg diese Woche: Nur Belobigung des Königs.'
+  banner_won: 'Königreichskrieg gewonnen: Auch König des Kampfes-Truhen.'
+  banner_lost: 'Königreichskrieg verloren: Nur Belobigung des Königs.'
+  banner_pending: Kampfergebnis fällig gegen {when}. Bei Sieg werden König des Kampfes-Truhen hinzugefügt.
+  if_won: Bei Sieg
   no_chest: Keine Truhe
-  col_player: Spieler
-  col_chest: Truhe
   col_now: Jetzt
-  col_if_won: Wenn gewonnen
   chests_now: "{n} Truhen jetzt"
-  chests_if_won: "{n} wenn gewonnen"
+  chests_if_won: "{n} bei Sieg"
   named: "{n} benannt"
   still_need_name: "{n} benötigen noch einen Namen"
   too_many_one: 1 Name zu viel
   too_many_other: "{n} Namen zu viel"
-  remove_names_one: 'Entferne 1 Namen: es sind nicht genug Truhen vorhanden'
-  remove_names_other: 'Entferne {n} Namen: es sind nicht genug Truhen vorhanden'
+  remove_names_one: 'Entferne 1 Namen: Es sind nicht genug Truhen vorhanden'
+  remove_names_other: 'Entferne {n} Namen: Es sind nicht genug Truhen vorhanden'
   chest_view: Welche Truhen anzeigen
   view_if_won: Wenn KW gewonnen
-  listed_twice: "{name} ist doppelt aufgeführt"
   saved: Gespeichert. Du kannst es bis {when} ändern.
   save_failed: 'Konnte nicht speichern: {error}'
 kings_console:

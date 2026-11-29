@@ -355,24 +355,29 @@ charts:
   hint_pie: Touchez ou survolez un secteur
   hint_progress: Touchez ou survolez une ligne
 nominate:
-  page_title: Nominations aux Récompenses
-  name_ok: Dans la liste des membres de [{tag}]
+  page_title: Nominations de récompenses
   name_spelling: Dans le jeu, il s'écrit {name}
-  name_unknown: Absent de la liste des membres de [{tag}]
-  names_spelling_one: '1 nom est écrit différemment dans le jeu :'
-  names_spelling_other: "{n} noms sont écrits différemment dans le jeu :"
-  use_game_spellings: Utiliser l'orthographe du jeu
-  names_unknown_one: '1 nom n''est pas dans la liste des membres de [{tag}] (enregistré quand même) :'
-  names_unknown_other: "{n} noms ne sont pas dans la liste des membres de [{tag}] (enregistrés quand même) :"
-  did_you_mean: vouliez-vous dire
   loading: Chargement de la page de nomination...
+  add_placeholder: 'Ajouter un joueur : nom ou ID'
+  add_full: Chaque coffre a un nom
+  paste_list: Coller une liste
+  paste_add: Ajouter ceux-ci
+  already_listed: 'Déjà dans la liste : {name}.'
+  not_added_one: '1 nom exclu : il n''y a pas assez de coffres.'
+  not_added_other: "{n} noms exclus : il n'y a pas assez de coffres."
+  needs_names_one: 1 coffre supplémentaire a besoin d'un nom
+  needs_names_other: "{n} coffres supplémentaires ont besoin d'un nom"
+  handed_out: 'Distribué par le Roi : reste tel quel'
+  beyond_chests: 'Aucun coffre restant pour ce nom : retirez-le ou retirez quelqu''un au-dessus.'
+  use_name: Utiliser {name}
+  name_unknown_saved: Pas dans la liste des membres de [{tag}] (enregistré quand même)
+  to_check_one: 1 à vérifier
+  to_check_other: "{n} à vérifier"
   players_label: Vos joueurs, les meilleurs en premier
-  players_help: Un nom ou ID de joueur par ligne, les meilleurs en premier.
   players_placeholder: Noms ou ID de joueur, les meilleurs en premier…
   id_found: Saisi comme ID de joueur {id}
   id_unknown: Aucun membre de [{tag}] n'a l'ID {id}
-  who_gets_what: Qui reçoit quoi
-  save: Enregistrer la Liste
+  save: Enregistrer la liste
   sheet_fill: Remplir depuis la feuille
   test_banner: 'Lien de test : rien n''est enregistré.'
   test_no_save: 'Lien de test : non enregistré'
@@ -381,36 +386,30 @@ nominate:
   sheet_undone: Retour à la liste telle qu'elle était avant le remplissage.
   sheet_filled: "{n} noms remplis depuis la feuille. Vérifiez-les, puis enregistrez."
   sheet_filled_week: "{n} noms remplis depuis la feuille ({week}). Vérifiez-les, puis enregistrez."
-  saving: Enregistrement...
-  link_incomplete: Ce lien est incomplet. Exécutez /nominate sur Discord pour en obtenir un nouveau.
-  load_failed: "{error} Exécutez /nominate sur Discord pour un nouveau lien."
-  closed: Les récompenses sont fermées. La prochaine ouverture est le {when}.
-  header: Rang {rank} · récompenses {week} · ouvert jusqu'au {when}
-  banner_off_week: 'Pas de Guerre des Royaumes cette semaine : Mention du Roi uniquement.'
-  banner_won: 'Guerre des Royaumes gagnée : Récompense Roi du Combat incluse.'
-  banner_lost: 'Guerre des Royaumes perdue : Mention du Roi uniquement.'
-  banner_pending: Résultat de la bataille attendu vers {when}. Si gagnée, les coffres Roi du Combat sont ajoutés.
-  handed_out_title: "✓ Déjà distribué par le Roi ({n})"
-  handed_out_help: Déjà donné dans le jeu, donc ils restent. Votre liste répartit le reste.
+  saving: Enregistrement en cours...
+  link_incomplete: Ce lien est incomplet. Exécutez /nominate dans Discord pour en obtenir un nouveau.
+  load_failed: "{error} Exécutez /nominate dans Discord pour un nouveau lien."
+  closed: Les récompenses sont fermées. La prochaine ouverture est {when}.
+  header: Rang {rank} · Récompenses {week} · ouvert jusqu'au {when}
+  banner_off_week: 'Pas de Kingdom War cette semaine : Commendation du Roi uniquement.'
+  banner_won: 'Kingdom War gagnée : coffres Roi de la Bataille également.'
+  banner_lost: 'Kingdom War perdue : Commendation du Roi uniquement.'
+  banner_pending: Résultat de la bataille attendu vers {when}. En cas de victoire, les coffres Roi de la Bataille seront ajoutés.
   if_won: Si gagnée
-  no_chest: Pas de coffre
-  col_player: Joueur
-  col_chest: Coffre
+  no_chest: Aucun coffre
   col_now: Maintenant
-  col_if_won: Si gagnée
   chests_now: "{n} coffres maintenant"
   chests_if_won: "{n} si gagnée"
   named: "{n} nommés"
   still_need_name: "{n} ont encore besoin d'un nom"
-  too_many_one: 1 nom de trop
-  too_many_other: "{n} noms de trop"
-  remove_names_one: 'Supprimer 1 nom : il n''y a pas assez de coffres'
-  remove_names_other: 'Supprimer {n} noms : il n''y a pas assez de coffres'
+  too_many_one: 1 nom en trop
+  too_many_other: "{n} noms en trop"
+  remove_names_one: 'Retirer 1 nom : il n''y a pas assez de coffres'
+  remove_names_other: 'Retirer {n} noms : il n''y a pas assez de coffres'
   chest_view: Quels coffres afficher
-  view_if_won: Si GR gagnée
-  listed_twice: "{name} est listé deux fois"
-  saved: Enregistré. Vous pouvez modifier jusqu'au {when}.
-  save_failed: 'Échec de l''enregistrement : {error}'
+  view_if_won: Si KW gagnée
+  saved: Enregistré. Vous pouvez le modifier jusqu'au {when}.
+  save_failed: 'Impossible d''enregistrer : {error}'
 kings_console:
   page_title: Console de Distribution du Roi
   title: Console de Distribution du Roi
