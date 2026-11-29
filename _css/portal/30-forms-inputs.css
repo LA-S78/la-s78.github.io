@@ -384,7 +384,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 6px 18px;
+  gap: 6px 14px;
   margin: 8px 2px 0;
   font-size: 0.8rem;
 }
@@ -762,9 +762,19 @@
 .nominate-chest-view[hidden] {
   display: none;
 }
-/* "Where the list is in your sheet": quiet, under the add box's links */
-#sheet-link-box > summary {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  cursor: pointer;
+/* Fill from sheet greyed out until a sheet is linked; the picker opens under the links */
+.nominate-link-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.nominate-sheet-panel {
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.nominate-sheet-panel[hidden] {
+  display: none;
+}
+.nominate-sheet-panel .nominate-sheet-now {
+  margin: 0 0 6px;
 }

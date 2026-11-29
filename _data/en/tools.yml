@@ -406,6 +406,9 @@ nominate:
   save: "Save List"
   # "Fill from sheet": the list from the alliance's Google Sheet (Duel Tools' "Capitol Ranking" tab)
   sheet_fill: "Fill from sheet"
+  sheet_link: "Add sheet"
+  sheet_change: "Edit sheet"
+  sheet_fill_off: "Add a sheet first"
   # A Steward's test link (/nominate alliance:): everything works but saving
   test_banner: "Test link: nothing is saved."
   test_no_save: "Test link: not saved"

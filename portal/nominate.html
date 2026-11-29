@@ -40,14 +40,18 @@ strings: [nominate, roster, sheet_list]
             <button type="button" class="btn btn-secondary" id="btn-paste-add">{{ "nominate.paste_add" | t }}</button>
           </details>
           <!-- Fill the list from the alliance's Google Sheet ("Capitol Ranking" tab, Duel Tools) -->
-          <button type="button" class="nominate-link-btn" id="btn-sheet-fill">{% include ui-icon.html name="table" %}{{ "nominate.sheet_fill" | t }}</button>
+          <!-- (greyed out until a sheet is linked), and Link a sheet / Change sheet beside it
+               (owner, 2026-11-29: the old "Where the list is in your sheet" menu was hard to
+               notice) -->
+          <button type="button" class="nominate-link-btn" id="btn-sheet-fill" disabled>{% include ui-icon.html name="table" %}{{ "nominate.sheet_fill" | t }}</button>
+          <button type="button" class="nominate-link-btn" id="btn-sheet-link" aria-expanded="false" aria-controls="sheet-panel">{% include ui-icon.html name="link" %}<span id="sheet-link-label">{{ "nominate.sheet_link" | t }}</span></button>
         </div>
         <div class="nominate-sheet">
           <!-- Where the list is in the sheet (js/sheet-list.js): any tab and layout -->
-          <details id="sheet-link-box">
-            <summary>{{ "sheet_list.change" | t }} <span class="nominate-sheet-now" id="sheet-link-now"></span></summary>
+          <div class="nominate-sheet-panel" id="sheet-panel" hidden>
+            <p class="nominate-sheet-now" id="sheet-link-now"></p>
             <div id="sheet-picker"></div>
-          </details>
+          </div>
           <p class="smart-paste-desc" id="sheet-status" hidden></p>
           <!-- After a fill: the sheet's names with their scores, and Undo (the list as it was) -->
           <div class="nominate-sheet-result" id="sheet-result" hidden>
@@ -529,7 +533,8 @@ strings: [nominate, roster, sheet_list]
     // "Fill from sheet": the list from the alliance's sheet, to check and save as usual. Where
     // the list is in the sheet is picked once (the box under the button, js/sheet-list.js);
     // a Duel Tools sheet needs no picking.
-    const sheetBox = document.getElementById('sheet-link-box');
+    const sheetPanel = document.getElementById('sheet-panel');
+    const linkBtn = document.getElementById('btn-sheet-link');
     let picker = null;
     // A Steward's test link: the linked list is kept here for this visit only (nothing stored)
     let testLink = null;
@@ -543,13 +548,27 @@ strings: [nominate, roster, sheet_list]
       if (!res.ok) throw Object.assign(new Error(body.error || `HTTP ${res.status}`), { code: body.code });
       return body;
     }
-    /** The saved list's place, beside the box's title. */
+    /**
+     * Whether a sheet is linked (a picked list, or a Duel Tools sheet that needs no picking):
+     * "Fill from sheet" works only then, and the button beside it says Link a sheet or Change
+     * sheet; the panel says where the list is.
+     */
     function showSheetLink() {
       const l = data && data.alliance.sheetLink;
+      const linked = Boolean(l || testLink || (data && data.alliance.sheetUrl));
+      const fill = document.getElementById('btn-sheet-fill');
+      fill.disabled = !linked;
+      fill.title = linked ? '' : t('nominate.sheet_fill_off');
+      document.getElementById('sheet-link-label').textContent = t(linked ? 'nominate.sheet_change' : 'nominate.sheet_link');
       document.getElementById('sheet-link-now').textContent = l ? t('sheet_list.linked', { tab: l.tab, range: l.range }) : '';
     }
+    function closePicker() {
+      sheetPanel.hidden = true;
+      linkBtn.setAttribute('aria-expanded', 'false');
+    }
     function openPicker() {
-      sheetBox.open = true;
+      sheetPanel.hidden = false;
+      linkBtn.setAttribute('aria-expanded', 'true');
       if (picker || !window.SheetList) return;
       picker = SheetList.mount(document.getElementById('sheet-picker'), {
         roles: ['name', 'id', 'score'],
@@ -561,12 +580,12 @@ strings: [nominate, roster, sheet_list]
           if (body.testLink) testLink = body.testLink;
           data.alliance.sheetLink = body.link || null;
           showSheetLink();
-          sheetBox.open = false;
+          closePicker();
           applyFill(body);
         },
       });
     }
-    sheetBox.addEventListener('toggle', () => sheetBox.open && openPicker());
+    linkBtn.addEventListener('click', () => (sheetPanel.hidden ? openPicker() : closePicker()));
 
     function applyFill(body) {
       const out = document.getElementById('sheet-status');
