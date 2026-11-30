@@ -416,7 +416,7 @@ strings: [steward, alliance_images]
             .join('');
           return `<form class="st-link" data-newtag="${esc(p.id)}">
             <p>${ic('warning', 'warn')}<span>${text}</span></p>
-            ${options ? `<label class="st-small">${esc(t('steward.newtag_same'))} <select name="same">${options}</select></label>` : ''}
+            ${options ? `<label class="st-small">${esc(t('steward.newtag_same'))} <select name="same" data-site-select>${options}</select></label>` : ''}
             <div style="display: flex; flex-wrap: wrap; gap: 8px">
               ${options ? `<button type="submit" class="btn btn-secondary" value="same">${esc(t('steward.newtag_link'))}</button>` : ''}
               <button type="submit" class="btn btn-secondary" value="new">${esc(t('steward.newtag_new'))}</button>

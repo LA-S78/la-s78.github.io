@@ -772,6 +772,10 @@ main .ladder-badge,
   color: var(--text-muted);
 }
 
+/* The site's dropdown (js/site-select.js), wide enough for a tag and room to tap */
+.stats-filter .site-select {
+  min-width: 11rem;
+}
 .stats-filter select {
   padding: 3px 6px;
   font: inherit;

@@ -278,6 +278,24 @@
       }
       return top;
     }
+    /**
+     * The edges of the boxes around the dropdown that cut off what overflows them (owner
+     * report, 2026-11-30: on the Stats tab, its section hides overflow, so a list opening
+     * upwards lost its top, search box and all). The list can't be seen past them, so they
+     * count as the top and bottom too. Only for the list's side and height.
+     */
+    function clipEdges() {
+      let top = -Infinity;
+      let bottom = Infinity;
+      for (let a = wrap.parentElement; a && a !== document.body; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.overflowY === 'visible' && cs.overflowX === 'visible') continue;
+        const r = a.getBoundingClientRect();
+        top = Math.max(top, r.top);
+        bottom = Math.min(bottom, r.bottom);
+      }
+      return { top, bottom };
+    }
     /** The bottom of what can be seen: the visible part of the page, above the keyboard. */
     function visibleBottom() {
       const vv = window.visualViewport;
@@ -300,13 +318,16 @@
      */
     let side = 'down';
     function chooseSide() {
-      const top = visibleTop();
+      const screenTop = visibleTop();
       let bottom = visibleBottom();
       const vv = window.visualViewport;
       const keyboardUp = vv && vv.height < window.innerHeight * 0.8;
       if (search && !keyboardUp && window.matchMedia?.('(pointer: coarse)').matches) {
-        bottom = Math.min(bottom, top + (bottom - top) * 0.55);
+        bottom = Math.min(bottom, screenTop + (bottom - screenTop) * 0.55);
       }
+      const clip = clipEdges();
+      const top = Math.max(screenTop, clip.top);
+      bottom = Math.min(bottom, clip.bottom);
       const r = button.getBoundingClientRect();
       const below = bottom - r.bottom - 12;
       const above = r.top - top - 12;
@@ -318,8 +339,9 @@
     /** The room on the chosen side. An upward list ends at the box, so only the part of the
      * box above the keyboard counts. Never changes the side. */
     function room() {
-      const top = visibleTop();
-      const bottom = visibleBottom();
+      const clip = clipEdges();
+      const top = Math.max(visibleTop(), clip.top);
+      const bottom = Math.min(visibleBottom(), clip.bottom);
       const r = button.getBoundingClientRect();
       return side === 'up' ? Math.min(r.top, bottom) - top - 12 : bottom - r.bottom - 12;
     }

@@ -138,12 +138,8 @@
       applyAuthUIState(data.role, data.username, data.avatar, data.alliance);
       returnAfterLogin();
     } catch (error) {
+      // The identity pill says sign-in failed (its error state)
       console.error('Auth Error:', error);
-      const errorBanner = document.getElementById('gate-error');
-      if (errorBanner) {
-        errorBanner.textContent = 'Decryption Failed. Check your connection or alliance status.';
-        errorBanner.style.display = 'block';
-      }
       if (loginBtn) loginBtn.textContent = 'Log In via Discord';
       window.renderIdentityPill?.({ error: true });
     }
