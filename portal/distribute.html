@@ -335,7 +335,11 @@ strings: [kings_console]
       king = fresh.king || king;
       render();
       showCopyWarning(t('kings_console.stop_warning', { chest: shown, why }));
-      alert(`${t('kings_console.stop_alert')}\n\n${why}\n\n${t('kings_console.lists_refreshed')}`);
+      window.siteDialog.notice(`${why}\n\n${t('kings_console.lists_refreshed')}`, {
+        title: t('kings_console.stop_alert'),
+        tone: 'bad',
+        cancel: t('kings_console.stop_ok'),
+      });
     }
 
     function showCopyWarning(text) {
@@ -460,7 +464,7 @@ strings: [kings_console]
           } catch (err) {
             el.classList.toggle('sent', !done);
             el.classList.remove('saving');
-            alert(t('common.not_saved', { error: err.message }));
+            window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
             loadNominations(); // the lists may have changed
           }
         });
@@ -470,17 +474,8 @@ strings: [kings_console]
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const text = btn.getAttribute('data-copy');
-          try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = t('common.copied');
-            btn.classList.add('copied');
-            setTimeout(() => {
-              btn.textContent = t('common.copy');
-              btn.classList.remove('copied');
-            }, 1200);
-          } catch (err) {
-            prompt(t('kings_console.copy_prompt'), text);
-          }
+          // Where copying isn't allowed, the name opens in a pop-up to copy by hand
+          await window.siteCopy(text, btn, { title: t('kings_console.copy_prompt') });
           // Copied at once (phones only allow it straight after a tap), then checked against
           // the latest lists: an alliance may have corrected or removed this name since the
           // page loaded. A chest sent in the game can't be taken back, so warn before it is.

@@ -823,7 +823,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         renderRoster();
         renderCaravan();
       } catch (err) {
-        alert(err.message);
+        window.siteDialog.notice(err.message, { tone: 'bad' });
         renderRoster();
       }
     }
@@ -907,12 +907,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       el.querySelectorAll('[data-roster-id]').forEach((b) =>
         b.addEventListener('click', async () => {
           try {
-            await navigator.clipboard.writeText(b.dataset.rosterId);
-            b.textContent = t('roster.copied');
-            setTimeout(() => (b.textContent = `ID ${b.dataset.rosterId}`), 1200);
-          } catch {
-            // No clipboard (an old browser): the ID stays visible to copy by hand
-          }
+            await window.siteCopy(b.dataset.rosterId, b, { copied: t('roster.copied') });
+          } catch {}
         }),
       );
       $('roster-refresh')?.addEventListener('click', refreshRoster);
@@ -923,7 +919,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       if (error) {
         const box = $('cv-error');
         if (box) box.textContent = error;
-        else alert(t('common.not_saved', { error }));
+        else window.siteDialog.notice(t('common.not_saved', { error }), { tone: 'bad' });
         return false;
       }
       return true;
@@ -968,7 +964,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (b.dataset.cv === 'key-create' || b.dataset.cv === 'key-revoke') {
         const create = b.dataset.cv === 'key-create';
-        if (!confirm(t(create ? (data.dashboard.settings?.caravanKey ? 'caravan.key_replace_confirm' : 'caravan.key_create_confirm') : 'caravan.key_revoke_confirm'))) return;
+        const which = create ? (data.dashboard.settings?.caravanKey ? 'key_replace' : 'key_create') : 'key_revoke';
+        if (!(await window.siteDialog.confirm(t(`caravan.${which}_confirm`), { ok: t(`caravan.${which}_ok`), danger: which !== 'key_create' }))) return;
         b.disabled = true;
         try {
           const out = await dashAsk({ action: create ? 'caravan-key-create' : 'caravan-key-revoke' });
@@ -978,17 +975,12 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           data.dashboard.settings = settings;
           cvNewKey = create ? out.key : '';
         } catch (err) {
-          alert(err.message);
+          window.siteDialog.notice(err.message, { tone: 'bad' });
         }
         return renderCaravan();
       }
       if (b.dataset.cv === 'key-copy') {
-        try {
-          await navigator.clipboard.writeText(cvNewKey);
-          b.textContent = t('common.copied');
-        } catch {
-          $('cv-key')?.select();
-        }
+        if (!(await window.siteCopy(cvNewKey, b, { title: t('common.copy_title') }))) $('cv-key')?.select();
         return;
       }
       const act = b.dataset.cv;
@@ -999,13 +991,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (act === 'copy') {
         const text = caravanStatusText();
-        try {
-          await navigator.clipboard.writeText(text);
-          b.textContent = t('common.copied');
-          setTimeout(() => renderCaravan(), 1200);
-        } catch (err) {
-          prompt(t('caravan.copy_prompt'), text);
-        }
+        await window.siteCopy(text, b, { title: t('caravan.copy_prompt') });
         return;
       }
       if (act === 'edit') {
@@ -1027,11 +1013,11 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (act === 'remove') {
         const p = data.dashboard.caravan.roster.find((x) => x.id === id);
-        if (!confirm(t('caravan.confirm_remove', { name: p ? p.name : t('caravan.this_player') }))) return;
+        if (!(await window.siteDialog.confirm(t('caravan.confirm_remove', { name: p ? p.name : t('caravan.this_player') }), { ok: t('common.remove'), danger: true }))) return;
         return caravanChange({ action: 'caravan-remove', id });
       }
       if (act === 'new-week') {
-        if (!confirm(t('caravan.confirm_new_week'))) return;
+        if (!(await window.siteDialog.confirm(t('caravan.confirm_new_week'), { ok: t('caravan.new_week_ok') }))) return;
         return caravanChange({ action: 'caravan-new-week' });
       }
       b.disabled = true;
@@ -1436,8 +1422,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       renderWidgets();
     });
-    $('dash-arrange-reset').addEventListener('click', () => {
-      if (!confirm(t('dashboard.arrange_reset_confirm'))) return;
+    $('dash-arrange-reset').addEventListener('click', async () => {
+      if (!(await window.siteDialog.confirm(t('dashboard.arrange_reset_confirm'), { ok: t('dashboard.arrange_reset_ok') }))) return;
       myView().order = { tools: [], charts: [] };
       saveView();
       renderWidgets();
@@ -1512,7 +1498,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (act === 'delete') {
         const w = data.dashboard.widgets.find((x) => x.id === id);
-        if (!confirm(t('dashboard.confirm_delete', { title: w ? w.title : t('dashboard.this_chart') }))) return;
+        if (!(await window.siteDialog.confirm(t('dashboard.confirm_delete', { title: w ? w.title : t('dashboard.this_chart') }), { ok: t('dashboard.confirm_delete_ok'), danger: true }))) return;
         return save({ action: 'delete-widget', id });
       }
     });
@@ -1534,7 +1520,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         remember();
         return '';
       } catch (err) {
-        if (!change.widget && !quiet) alert(t('common.not_saved', { error: err.message }));
+        if (!change.widget && !quiet) window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
         return err.message;
       }
     }

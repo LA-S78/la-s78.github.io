@@ -504,20 +504,29 @@ export function unlinkAcademy(parentTag, academyTag) {
   updateAllianceProposalUI();
 }
 
-export function linkAcademyPrompt(parentTag) {
+export async function linkAcademyPrompt(parentTag) {
   if (!isAlliancePlannerActive) return;
 
+  // Alliances free to link (not this one, not already someone's academy), or a new tag
   const availableAcademies = Object.values(draftAlliances).filter(
     (a) => a.tag !== parentTag && !a.parent_tag,
   );
-
-  const promptOptions = availableAcademies.map((a) => `[${a.tag}]`).join(', ');
-  const selectedInput = prompt(
-    `${ta('academy_prompt', { tag: parentTag })}\n${
-      promptOptions ? ta('academy_available', { tags: promptOptions }) : ta('academy_new')
-    }`,
+  const selectedInput = await window.siteDialog.ask(
+    availableAcademies.length ? ta('academy_prompt', { tag: parentTag }) : ta('academy_new'),
+    {
+      title: ta('academy_title'),
+      icon: 'academy',
+      ok: ta('academy_ok'),
+      choices: availableAcademies.map((a) => ({
+        value: a.tag,
+        label: a.name && a.name !== a.tag ? `[${a.tag}] ${a.name}` : `[${a.tag}]`,
+      })),
+      other: ta('academy_other'),
+      placeholder: ta('academy_placeholder'),
+      maxLength: 12,
+    },
   );
-  if (!selectedInput) return;
+  if (!selectedInput || !isAlliancePlannerActive) return;
 
   // Preserve exact case (only strip brackets/@)
   const cleanTag = selectedInput.trim().replace(/[@\[\]]/g, '');
@@ -561,7 +570,7 @@ export function addContender(tag, name) {
 
   // Exact case-sensitive check ONLY so RÂVN and RâvN never conflict
   if (draftAlliances[cleanTag]) {
-    alert(ta('already_exists', { tag: cleanTag }));
+    window.siteDialog.notice(ta('already_exists', { tag: cleanTag }), { tone: 'warn' });
     return;
   }
 
@@ -1142,7 +1151,7 @@ export async function submitAllianceProposal() {
 
   const diff = calculateStandingsDiff();
   if (diff.length === 0) {
-    alert(ta('no_changes'));
+    window.siteDialog.notice(ta('no_changes'), { tone: 'info' });
     return;
   }
 
