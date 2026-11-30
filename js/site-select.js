@@ -269,7 +269,9 @@
           if (a.contains(wrap)) break;
           const pos = getComputedStyle(a).position;
           if (pos === 'fixed' || pos === 'sticky') {
-            top = Math.max(top, a.getBoundingClientRect().bottom);
+            // A bar along the top (a header), not a layer over the whole screen (a background)
+            const r = a.getBoundingClientRect();
+            if (r.height < window.innerHeight / 2) top = Math.max(top, r.bottom);
             break;
           }
         }
