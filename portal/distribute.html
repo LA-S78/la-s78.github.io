@@ -460,11 +460,13 @@ strings: [kings_console]
             const body = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
             handedOut = body.handed_out || {};
+            siteNote.clear(elRoster); // an earlier "Not saved" no longer applies
             render();
           } catch (err) {
             el.classList.toggle('sent', !done);
             el.classList.remove('saving');
-            window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
+            // Above the list (it's drawn again as the lists reload), closable
+            siteNote(elRoster, t('common.not_saved', { error: err.message }));
             loadNominations(); // the lists may have changed
           }
         });

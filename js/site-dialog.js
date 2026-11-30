@@ -14,6 +14,11 @@
  *   await siteCopy(text, button)      -> copies; the button says "Copied" for a moment, and
  *                                        where copying isn't allowed, siteDialog.copy opens
  *
+ * Problems are better shown where they happened than in a pop-up:
+ *   siteFieldError(field, text)       -> a message under a form field (also replaces the
+ *                                        browser's own "fill in this field" bubbles)
+ *   siteNote(anchor, text, { tone })  -> a closable message beside a card, list or button
+ *
  * Options for every kind: title (a heading; none by default), icon (a uiIcon name), ok and
  * cancel (button labels). Escape, the ×, or a tap outside cancel. Texts are plain text.
  * One pop-up at a time: a second waits for the first to close.
@@ -32,6 +37,8 @@
     copied: '✓ Copied',
     copy_title: 'Copy this',
     copy_hint: "Copying isn't allowed here: select the text and copy it yourself.",
+    fill_in: 'Fill this in.',
+    pick_one: 'Pick one.',
   };
   /** The site's text (common.*), or English on a page without the tool strings. */
   const L = (key) => {
@@ -208,6 +215,113 @@
     return true;
   }
 
+  // ---------- Problems shown where they happened (owner, 2026-11-30) ----------
+
+  /** What the person sees for a field: the site's dropdown for a select it upgraded. */
+  const shownFor = (field) => field.closest('.site-select') || field;
+  const focusTarget = (field) => shownFor(field).querySelector?.('.site-select-btn') || field;
+
+  /**
+   * A message under a form field (red edge, read out by screen readers), instead of a pop-up.
+   * It goes when the field is changed. With `focus`, the field is scrolled to and focused.
+   */
+  function siteFieldError(field, text, o = {}) {
+    if (!field) return;
+    siteFieldError.clear(field);
+    const shown = shownFor(field);
+    const msg = document.createElement('div');
+    msg.className = 'site-field-error';
+    msg.id = `${field.id || `f${Math.random().toString(36).slice(2, 8)}`}-error`;
+    msg.setAttribute('role', 'alert');
+    msg.innerHTML = `${icon('cross', 'bad')}<span>${esc(text)}</span>`;
+    shown.after(msg);
+    shown.classList.add('is-invalid');
+    const target = focusTarget(field);
+    target.setAttribute('aria-invalid', 'true');
+    target.setAttribute('aria-describedby', msg.id);
+    field._siteError = msg;
+    const clear = () => siteFieldError.clear(field);
+    field.addEventListener('input', clear, { once: true });
+    field.addEventListener('change', clear, { once: true });
+    if (o.focus !== false) {
+      target.focus({ preventScroll: true });
+      shown.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+  siteFieldError.clear = (field) => {
+    if (!field?._siteError) return;
+    field._siteError.remove();
+    field._siteError = null;
+    const shown = shownFor(field);
+    shown.classList.remove('is-invalid');
+    const target = focusTarget(field);
+    target.removeAttribute('aria-invalid');
+    target.removeAttribute('aria-describedby');
+  };
+
+  /**
+   * The browser's own "Please fill in this field" bubbles are replaced with these messages
+   * on every form: its words come from the field's data-error-missing / data-error / title,
+   * else the site's "Fill this in." / "Pick one.", else the browser's. This also covers a
+   * required list shown as the site's dropdown, where the browser has nothing to point at
+   * (its select is hidden) and the form just didn't send.
+   */
+  let firstInvalid = false;
+  document.addEventListener(
+    'invalid',
+    (e) => {
+      const field = e.target;
+      if (!(field instanceof HTMLElement) || !field.form) return;
+      e.preventDefault();
+      const v = field.validity;
+      const text = v.valueMissing
+        ? field.dataset.errorMissing || L(field.tagName === 'SELECT' ? 'pick_one' : 'fill_in')
+        : field.dataset.error || field.title || field.validationMessage;
+      siteFieldError(field, text, { focus: !firstInvalid });
+      if (!firstInvalid) {
+        firstInvalid = true;
+        setTimeout(() => (firstInvalid = false), 0);
+      }
+    },
+    true,
+  );
+
+  /**
+   * A message in the page, beside what it's about (e.g. a card whose save failed): the
+   * site's status-banner, closable with ×. One per anchor; showing another replaces it.
+   *   siteNote(card, text, { tone: 'bad' | 'warn' | 'good', place: 'prepend' })
+   * place: 'before' / 'after' the anchor, or 'prepend' / 'append' inside it.
+   */
+  const notes = new WeakMap();
+  function siteNote(anchor, text, o = {}) {
+    if (!anchor) return null;
+    siteNote.clear(anchor);
+    const tone = o.tone || 'bad';
+    const note = document.createElement('div');
+    note.className = `status-banner site-note ${tone === 'good' ? 'status-success' : 'warning'}`;
+    note.setAttribute('role', tone === 'good' ? 'status' : 'alert');
+    const [name, toneClass] = TONES[tone] || TONES.bad;
+    note.innerHTML = `${icon(name, toneClass)}<span class="site-note-text">${esc(text)}</span>
+      <button type="button" class="site-note-close" aria-label="${esc(L('close'))}">&times;</button>`;
+    note.querySelector('.site-note-close').addEventListener('click', () => siteNote.clear(anchor));
+    const place = o.place || 'before';
+    if (place === 'prepend') anchor.prepend(note);
+    else if (place === 'append') anchor.append(note);
+    else anchor[place](note);
+    notes.set(anchor, note);
+    if (o.scroll !== false) {
+      const r = note.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight) note.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    return note;
+  }
+  siteNote.clear = (anchor) => {
+    notes.get(anchor)?.remove();
+    notes.delete(anchor);
+  };
+
   window.siteDialog = siteDialog;
   window.siteCopy = siteCopy;
+  window.siteFieldError = siteFieldError;
+  window.siteNote = siteNote;
 })();

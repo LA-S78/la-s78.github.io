@@ -566,12 +566,15 @@ export function addContender(tag, name) {
   const cleanTag = tag.trim().replace(/[@\[\]]/g, '');
   const cleanName = name.trim() || cleanTag;
 
-  if (!cleanTag) return;
+  if (!cleanTag) return false;
 
-  // Exact case-sensitive check ONLY so RÂVN and RâvN never conflict
+  // Exact case-sensitive check ONLY so RÂVN and RâvN never conflict. Shown under the tag box,
+  // which keeps what was typed so it can be corrected.
   if (draftAlliances[cleanTag]) {
-    window.siteDialog.notice(ta('already_exists', { tag: cleanTag }), { tone: 'warn' });
-    return;
+    const box = document.getElementById('input-new-tag');
+    if (box) window.siteFieldError(box, ta('already_exists', { tag: cleanTag }));
+    else window.siteDialog.notice(ta('already_exists', { tag: cleanTag }), { tone: 'warn' });
+    return false;
   }
 
   const ladder = getSortedLadder(draftAlliances).filter((a) => a.rank !== null);
@@ -1352,8 +1355,7 @@ export function bindAllianceControls() {
     btnAddAlliance.addEventListener('click', () => {
       const tagInput = document.getElementById('input-new-tag');
       const nameInput = document.getElementById('input-new-name');
-      if (tagInput && nameInput) {
-        addContender(tagInput.value, nameInput.value);
+      if (tagInput && nameInput && addContender(tagInput.value, nameInput.value) !== false) {
         tagInput.value = '';
         nameInput.value = '';
       }

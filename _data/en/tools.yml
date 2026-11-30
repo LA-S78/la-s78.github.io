@@ -38,6 +38,9 @@ common:
   # The site's pop-up (js/site-dialog.js), 2026-11-30
   copy_title: "Copy this"
   copy_hint: "Copying isn't allowed here: select the text and copy it yourself."
+  # Form checks shown under the field (js/site-dialog.js), 2026-11-30
+  fill_in: "Fill this in."
+  pick_one: "Pick one."
   set_one: "King's Commendation"
   set_two: "King of Battle Reward"
   chests:
@@ -554,12 +557,13 @@ register:
   bad_token: "Invalid or missing registration token. Run /registerbot in the NAP server."
   malformed_token: "Malformed token. Please request a new link from Discord."
   expired: "This registration link has expired (24h limit). Run /registerbot again."
-  bad_guild: "Invalid Discord Server ID format. Must be a 17-20 digit number."
-  bad_alert_channel: "Invalid Operations Alert Channel ID format. Must be a 17-20 digit number."
-  bad_alert_role: "Invalid Alert Role ID format. Must be a 17-20 digit number (or left empty for @everyone)."
+  bad_guild: "A server ID is a number of 17 to 20 digits."
+  bad_alert_channel: "A channel ID is a number of 17 to 20 digits."
+  pick_alert_channel: "Choose the channel for alerts."
+  bad_alert_role: "A role ID is a number of 17 to 20 digits. Leave it empty for @everyone."
   bad_officer_channel: "Invalid Officer Ticket Intake Channel ID format. Must be a 17-20 digit number."
   failed: "Registration failed"
-  error: "Registration Error: {error}"
+  error: "Not registered: {error}"
   success: "Registration Successful!"
   linked: "{server} is now linked to {tag}."
   server_id: "Server ID {id}"

@@ -703,3 +703,61 @@ dialog.site-dialog::backdrop {
     justify-content: center;
   }
 }
+
+/* Problems shown where they happened (js/site-dialog.js): under a form field, and a closable
+   note beside a card or list */
+.site-field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0 2px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--status-danger-text);
+  text-align: left;
+}
+.site-field-error .ui-ic {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: 0.1em;
+}
+input.is-invalid,
+textarea.is-invalid,
+select.is-invalid,
+.site-select.is-invalid .site-select-btn {
+  border-color: var(--status-danger) !important;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--status-danger) 45%, transparent);
+}
+.site-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  margin: 8px 0;
+}
+.site-note > .ui-ic {
+  flex: none;
+  margin-top: 0.15em;
+}
+.site-note-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.site-note-close {
+  flex: none;
+  padding: 0 4px;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  cursor: pointer;
+}
+.site-note-close:hover {
+  color: var(--text-main);
+  background: transparent;
+  transform: none;
+}
