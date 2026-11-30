@@ -1408,6 +1408,7 @@ user_dashboard:
   not_saved: "This browser didn't let the site save it."
   fx_still: "Still"
   fx_bubbles: "Bubbles"
+  fx_heartbeat: "Heartbeat"
   fx_settle: "Settling"
   fx_filament: "Lantern filament"
   fx_arc: "Live arc"
@@ -1423,3 +1424,4 @@ user_dashboard:
   paint_dark: "Theme dark"
   paint_white: "White"
   paint_blue: "Arc Blue"
+  paint_blood: "Blood red"
