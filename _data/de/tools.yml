@@ -227,51 +227,51 @@ chart_editor:
   title: Titel
   title_example: z. B. Ergebnisse im Allianz-Duell
   note: Erklärung
-  note_example: z. B. Mindestens 15 Mio. Duell-Punkte bis zum Reset am Freitag erforderlich
+  note_example: z. B. Mindestens 15 Mio. Duellpunkte bis Freitag-Reset erforderlich
   who_sees: Wer kann es sehen
   officers_only: Nur Offiziere (R4/R5)
   all_members: Alle Allianzmitglieder
   data: Daten
-  data_source: Datenherkunft
+  data_source: Datenquelle
   paste: Tabelle einfügen
   link: Link zu Google Sheet / Doc
-  paste_help: Kopiere die Zellen aus Google Sheets oder Excel (zuerst die Kopfzeile) und füge sie hier ein.
+  paste_help: Kopiere die Zellen aus Google Sheets oder Excel (Kopfzeile zuerst) und füge sie hier ein.
   tab_name: Tab-Name (optional)
   tab: Tab
-  order: Reihenfolge
-  order_sheet: Wie im Sheet
+  order: Sortierung
+  order_sheet: Wie im Blatt
   order_desc: Höchste zuerst
   order_asc: Niedrigste zuerst
-  order_asc_help: Niedrigste zuerst lässt Zeilen aus, in denen die angezeigten Spalten leer sind (d. h. diejenigen, die nicht teilgenommen haben).
+  order_asc_help: Niedrigste zuerst lässt Zeilen aus, die in den angezeigten Spalten nichts enthalten (Teilnehmer ohne Punktzahl).
   limit: Anzeigen
   limit_all: Alle
   tabs_on: Gleicher Bereich aus mehreren Tabs (z. B. ein Tab pro Woche)
   tabs_pattern: Tab-Namen wie
-  tabs_count: Neueste Tabs lesen
+  tabs_count: Neueste Tabs zum Lesen
   tabs_match: "{n} Tabs stimmen überein: {names}."
   tabs_reads: Liest die neuesten {n}, von {oldest} bis {newest}.
-  tabs_none: 'Keine Tabs stimmen überein. # ist eine beliebige Zahl, * ist alles: "#/# *" findet "06/14 Duell".'
+  tabs_none: 'Kein Tab passt. # ist eine beliebige Zahl, * ist beliebig: „#/# *“ findet „06/14 Duell“.'
   tabs_read: "{n} Tabs gelesen; der neueste ist {newest}."
-  finding_tabs: Suche nach den Tabs des Sheets…
-  reading_tabs: Lese {n} Tabs von Google… das kann bis zu 20 Sekunden dauern.
+  finding_tabs: Suche Tabs in der Tabelle...
+  reading_tabs: "{n} Tabs von Google werden gelesen… das kann bis zu 20 Sekunden dauern."
   tabs_skipped: 'Konnte nicht gelesen werden: {names}.'
-  view_start: Betrachter starten bei
-  view_help: Betrachter können über dem Diagramm zwischen den Ansichten wechseln.
-  compare: 'Betrachter vergleichen lassen: zwei Namen oder ein Name mit den Top/Bottom 5 oder dem Durchschnitt'
-  compare_pie: Betrachter zwei Namen (oder die Top/Bottom 5 oder den Durchschnitt) als eigenes Kreisdiagramm vergleichen lassen
-  compare_line: Betrachter die Linien zweier Namen vergleichen lassen (oder einen Namen mit den Top/Bottom 5 jeder Woche oder dessen Durchschnitt)
-  grid_help: 'Über die Tabelle ziehen, um sie auszuwählen (am Handy: auf eine Ecke tippen, dann auf die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Beschriftung oder Zahlenspalte zu verwenden.'
+  view_start: Zuschauer starten bei
+  view_help: Zuschauer können oberhalb des Diagramms zwischen den Ansichten wechseln.
+  compare: 'Zuschauer vergleichen lassen: zwei Namen oder einen Namen mit den Top 5, Flop 5 oder dem Durchschnitt'
+  compare_pie: Zuschauer zwei Namen (oder die Top/Flop 5 oder den Durchschnitt) als eigenes Kreisdiagramm vergleichen lassen
+  compare_line: Zuschauer zwei Namenslinien (oder einen Namen mit den Top/Flop 5 jeder Woche oder dessen Durchschnitt) vergleichen lassen
+  grid_help: 'Ziehe über die Tabelle, um sie auszuwählen (am Handy: auf eine Ecke tippen, dann auf die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Beschriftung oder Zahlenspalte festzulegen.'
   grid_tap_second: Tippe jetzt auf die gegenüberliegende Ecke der Tabelle.
-  grid_mode: Klick auf einen Spaltenbuchstaben legt fest
+  grid_mode: Klick auf einen Spaltenbuchstaben setzt
   grid_labels: Beschriftungen
   grid_numbers: Zahlen
-  grid_more: Hier werden nur die ersten 200 Zeilen und 60 Spalten angezeigt; ein Bereich kann weiter reichen.
+  grid_more: Hier werden nur die ersten 200 Zeilen und 60 Spalten angezeigt; ein Bereich kann größer sein.
   range: Bereich, z. B. A1:D20 (optional)
   doc_table: Welche Tabelle im Doc (1, 2…)
   load: "⤓ Von Google laden"
-  loading: "⤓ Wird geladen…"
-  link_help: 'Sheets: Teilen → „Jeder mit dem Link kann die Ansicht öffnen“ (oder Datei → Teilen → Im Web veröffentlichen). Docs: Datei → Teilen → Im Web veröffentlichen. „Jetzt synchronisieren“ auf der Karte holt später die neuesten Zahlen.'
-  load_first: Lade zuerst das Sheet (⤓ Von Google laden).
+  loading: "⤓ Lade…"
+  link_help: 'Sheets: Teilen → „Jeder mit dem Link kann die Kommentator-Rolle lesen“ (oder Datei → Teilen → Im Web veröffentlichen). Docs: Datei → Teilen → Im Web veröffentlichen. „Jetzt synchronisieren“ auf der Karte lädt später die neuesten Zahlen.'
+  load_first: Lade zuerst das Blatt (⤓ Von Google laden).
   preview: Vorschau
   preview_empty: Füge oben eine Tabelle ein, um das Diagramm zu sehen.
   size: "{rows} × {columns}"
@@ -283,33 +283,33 @@ chart_editor:
   labels: Namen (Beschriftungen)
   numbers_to_show: Anzuzeigende Zahlen
   labels_swapped: Namen (je eine Linie oder ein Balken)
-  swap_line: "⇄ Zeilen und Spalten tauschen: eine Linie pro Zeile, die Spalten entlang der Unterseite"
-  swap_bar: "⇄ Zeilen und Spalten tauschen: die Spalten als Balken, eine Farbe pro Zeile"
-  swap_help: 'Für Sheets mit einer Zeile pro Spieler und einer Spalte pro Woche: aktiviere dies, um Spieler über die Wochen hinweg zu verfolgen.'
+  swap_line: "⇄ Zeilen und Spalten tauschen: eine Linie pro Zeile, Spalten auf der X-Achse"
+  swap_bar: "⇄ Zeilen und Spalten tauschen: Spalten als Balken, eine Farbe pro Zeile"
+  swap_help: 'Bei Tabellen mit einer Zeile pro Spieler und einer Spalte pro Woche: einschalten, um Spieler über die Wochen hinweg zu verfolgen.'
   rows_to_draw: Zu zeichnende Zeilen (bis zu 6)
-  rows_filter: Suche einen Namen…
-  rows_count: "{n} von 6 gewählt"
-  columns_along: Spalten entlang der Unterseite (in Reihenfolge des Sheets)
+  rows_filter: Name suchen…
+  rows_count: "{n} von 6 ausgewählt"
+  columns_along: Spalten auf der X-Achse (in Tabellen-Reihenfolge)
   numbers: Zahlen
   several_columns: Mehrere Zahlenspalten
   side_by_side: Nebeneinander
   stacked_totals: 'Gestapelt: Summen'
-  stacked_percent: 'Gestapelt: jeder Balken auf 100 %'
+  stacked_percent: 'Gestapelt: jeder Balken bis 100%'
   vertical: Vertikale Balken
-  vertical_leaderboard: Vertikale Balken (statt Bestenliste)
+  vertical_leaderboard: Vertikale Balken (statt Rangliste)
   traffic_columns: 'Rot → gelb → grün (niedrig → hoch): erste Spalte rot, letzte grün'
-  traffic_size: 'Rot → gelb → grün (niedrig → hoch): nach Rang, oben grün'
-  traffic_reverse: 'Umkehren: niedrig ist gut (grün), hoch ist schlecht (rot)'
-  traffic_target: Rot → gelb → grün je nachdem, wie nahe der Wert am Ziel ist
-  traffic_target_reverse: 'Umkehren: weiter unter dem Ziel ist besser'
+  traffic_size: 'Rot → gelb → grün (niedrig → hoch): nach Rang, Top-Werte grün'
+  traffic_reverse: 'Umgekehrt: niedrig ist gut (grün), hoch ist schlecht (rot)'
+  traffic_target: Rot → gelb → grün je nachdem, wie nah jeder am Ziel ist
+  traffic_target_reverse: 'Umgekehrt: je weiter unter dem Ziel, desto besser'
   donut: Donut (Ring)
   target: Ziel für alle
   target_example: z. B. 15 Mio. oder 15000000
   target_column: "…oder eine Spalte mit Zielen"
-  use_number_above: "(die Zahl oben verwenden)"
+  use_number_above: "(Zahl von oben verwenden)"
   highlight_where: Zeilen hervorheben, wo
   no_highlight: "(keine Hervorhebung)"
-  at_least: mindestens beträgt
+  at_least: mindestens ist
   at_least_example: z. B. 300 Mio.
 charts:
   column: Spalte {n}
@@ -475,20 +475,20 @@ register:
   subtitle: Allianz-Server-Integrationsportal
   step_invite: 1. Bot auf deinen Server einladen
   invite_help: Du musst den Bot zu deinem Allianz-Discord hinzufügen, bevor du die Registrierung abschließt.
-  authorize: Klicken, um den Bot zu autorisieren
+  authorize: Zum Autorisieren des Bots klicken
   step_credentials: 2. Server- & Rollen-Anmeldedaten
-  guild_id: Discord-Server-ID (Gilden-ID)
+  guild_id: Discord-Server-ID (Guild-ID)
   example: z. B. {id}
-  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Server-Symbol → {copy}. Du musst der Inhaber des Servers sein oder über {admin} oder {manage} verfügen. Die Kanäle und die Rolle unten werden damit abgeglichen.'
+  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Server-Icon → {copy}. Du musst der Server-Besitzer sein oder {admin} oder {manage} Rechte haben. Der Kanal und die Rolle unten werden damit überprüft.'
   copy_server_id: Server-ID kopieren
-  lookup_waiting: Gib die Server-ID ein, um die Kanäle und Rollen aus einer Liste auszuwählen.
+  lookup_waiting: Server-ID eingeben, um Kanäle und Rollen aus einer Liste auszuwählen.
   lookup_loading: Kanäle und Rollen des Servers werden gesucht...
-  lookup_found: "{server}: {channels} Kanäle, {roles} Rollen. Neuen Kanal in Discord erstellt? Drücke auf Aktualisieren."
-  lookup_failed: Kanäle und Rollen des Servers konnten nicht aufgelistet werden ({error}). Du kannst die IDs weiterhin unten eingeben.
+  lookup_found: "{server}: {channels} Kanäle, {roles} Rollen. Einen neuen in Discord erstellt? Drücke Aktualisieren."
+  lookup_failed: Konnte Kanäle und Rollen des Servers nicht auflisten ({error}). Du kannst die IDs weiterhin manuell eingeben.
   refresh: Aktualisieren
-  type_ids: IDs stattdessen eingeben
+  type_ids: Stattdessen IDs eingeben
   search: Suchen...
-  search_none: Keine Treffer
+  search_none: Keine Übereinstimmung
   pick_channel: Wähle einen Kanal...
   everyone_default: "@everyone (Standard)"
   not_in_server: "{id} (nicht auf diesem Server)"
@@ -496,49 +496,49 @@ register:
   administrator: Administrator
   manage_server: Server verwalten
   routing_heading: Operationen & Ticket-Routing
-  routing_help: Konfiguriere, wo der Bot öffentliche Operationsalarme postet und private Vorschläge/Tickets von Mitgliedern weiterleitet.
-  alert_channel: Operations-Alarmkanal-ID
+  routing_help: Konfiguriere, wo der Bot öffentliche Operations-Warnungen postet und private Vorschläge/Tickets von Mitgliedern weiterleitet.
+  alert_channel: Operations-Alarmkanal ID
   channel_id_title: Muss eine gültige 17-20-stellige Discord-Kanal-ID sein
   role_id_title: Muss eine gültige 17-20-stellige Discord-Rollen-ID sein
   alert_channel_help: Rechtsklick auf deinen Ankündigungs-/Alarmkanal → {copy}.
   copy_channel_id: Kanal-ID kopieren
-  alert_role: Standard-Alarmrollen-ID
+  alert_role: Standard-Alarm-Rollen-ID
   optional: "(Optional)"
   alert_role_placeholder: Leer lassen für Standard @everyone
   alert_role_help: Rechtsklick auf deine Ping-Rolle (z. B. {example}) → {copy}. Standard ist {everyone}, falls leer.
-  server_alerts: Auch serverweite Ereigniserinnerungen hier posten
-  server_alerts_help: Erinnerungen an NAP-weite Ereignisse, die von den Stewards festgelegt wurden, gehen an den NAP-Discord; aktiviere dies, um sie auch in diesem Alarmkanal zu erhalten.
+  server_alerts: Hier auch serverweite Event-Erinnerungen posten
+  server_alerts_help: Erinnerungen an NAP-weite Events, die von den Stewards gesetzt wurden, gehen an den NAP-Discord; aktiviere dies, um sie auch in diesem Alarmkanal zu erhalten.
   copy_role_id: Rollen-ID kopieren
-  officer_channel: Kanal-ID für Offizier-Tickets
-  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Vorschläge von Mitgliedern und Allianz-Tickets von {suggest} werden zur Überprüfung durch die Führung hierher geleitet.
-  private_channel: privater R4/R5 Ticket-Kanal
-  not_in_use: Noch nicht in Verwendung
-  officer_channel_off: Wird derzeit nicht benötigt
+  officer_channel: Officer-Ticket-Eingangskanal ID
+  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Mitgliedervorschläge und Allianz-Tickets von {suggest} werden zur Führungskräfte-Prüfung hierher weitergeleitet.
+  private_channel: privater R4/R5-Ticket-Kanal
+  not_in_use: Noch nicht in Gebrauch
+  officer_channel_off: Derzeit nicht benötigt
   delegated_roles: Delegierte Führungsrollen
-  delegated_roles_help: Rollen, die Tickets bearbeiten, Ereignisse verwalten und Truhen-Nominierungen einreichen können ({r5} ist immer autorisiert).
+  delegated_roles_help: Rollen, die Tickets sichten, Events verwalten und Truhen-Nominierungen einreichen können ({r5} ist immer autorisiert).
   color: Allianz-Identitätsfarbe
   preview: 'Vorschau:'
-  color_help: Wird auf deinen Operationskalender, interne Ticketkarten und unterstützte NAP-Rat-Vorschläge angewendet.
+  color_help: Wird auf deinen Operations-Kalender, interne Ticket-Karten und unterstützte NAP-Ratsvorschläge angewendet.
   submit: Server registrieren & Befehle bereitstellen
-  submitting: Server wird verifiziert & registriert...
-  bad_token: Ungültiges oder fehlendes Registrierungstoken. Führe /registerbot im NAP-Server aus.
+  submitting: Server verifizieren & registrieren…
+  bad_token: Ungültiger oder fehlender Registrierungs-Token. Führe /registerbot im NAP-Server aus.
   malformed_token: Fehlerhaftes Token. Bitte fordere einen neuen Link von Discord an.
-  expired: Dieser Registrierungslink ist abgelaufen (24h Limit). Führe /registerbot erneut aus.
+  expired: Dieser Registrierungslink ist abgelaufen (24h-Limit). Führe /registerbot erneut aus.
   bad_guild: Eine Server-ID ist eine Zahl mit 17 bis 20 Stellen.
   bad_alert_channel: Eine Kanal-ID ist eine Zahl mit 17 bis 20 Stellen.
   pick_alert_channel: Wähle den Kanal für Alarme.
   bad_alert_role: Eine Rollen-ID ist eine Zahl mit 17 bis 20 Stellen. Leer lassen für @everyone.
-  bad_officer_channel: Ungültiges Format der Offizier-Ticket-Kanal-ID. Muss eine 17-20-stellige Zahl sein.
+  bad_officer_channel: Ungültiges Format für die Officer-Ticket-Kanal-ID. Muss eine 17-20-stellige Nummer sein.
   failed: Registrierung fehlgeschlagen
   error: 'Nicht registriert: {error}'
   success: Registrierung erfolgreich!
-  linked: "{server} ist jetzt mit {tag} verknüpft."
+  linked: "{server} ist nun mit {tag} verknüpft."
   server_id: Server-ID {id}
   r_alert_channel: 'Operations-Alarmkanal:'
   r_target: 'Benachrichtigungsziel:'
   r_role: Rolle {id}
   r_default: "(Standard)"
-  r_officer_channel: 'Offizier-Ticket-Kanal:'
+  r_officer_channel: 'Officer-Ticket-Kanal:'
   r_color: 'Identitätsfarbe:'
   r_commands: 'Slash-Befehle bereitgestellt:'
   r_leaders: 'Autorisierte Führung:'

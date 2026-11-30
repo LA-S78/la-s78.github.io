@@ -219,9 +219,9 @@ chart_editor:
   edit_title: Modifica grafico o tabella
   new_title: Nuovo grafico o tabella
   type: Tipo
-  type_bar: Barre
-  type_line: Linee
-  type_pie: Torta
+  type_bar: A barre
+  type_line: A linee
+  type_pie: A torta
   type_progress: Progresso
   type_table: Tabella
   title: Titolo
@@ -234,7 +234,7 @@ chart_editor:
   data: Dati
   data_source: Da dove provengono i dati
   paste: Incolla una tabella
-  link: Link a Google Sheet / Doc
+  link: Link Google Sheet / Doc
   paste_help: Copia le celle da Google Sheets o Excel (prima la riga di intestazione) e incollale qui.
   tab_name: Nome scheda (opzionale)
   tab: Scheda
@@ -242,35 +242,35 @@ chart_editor:
   order_sheet: Come nel foglio
   order_desc: Il più alto prima
   order_asc: Il più basso prima
-  order_asc_help: Il più basso prima omette le righe vuote nelle colonne mostrate (coloro che non hanno partecipato).
+  order_asc_help: Il più basso prima esclude le righe senza valori nelle colonne mostrate (coloro che non hanno partecipato).
   limit: Mostra
-  limit_all: Tutti
+  limit_all: Tutto
   tabs_on: Stesso intervallo da diverse schede (es. una scheda per settimana)
-  tabs_pattern: Nomi delle schede simili a
+  tabs_pattern: Nomi delle schede come
   tabs_count: Schede più recenti da leggere
   tabs_match: "{n} schede corrispondono: {names}."
   tabs_reads: Legge le {n} più recenti, dalla {oldest} alla {newest}.
   tabs_none: 'Nessuna scheda corrisponde. # è un numero, * è qualsiasi cosa: "#/# *" corrisponde a "06/14 Duello".'
   tabs_read: Letto {n} schede; la più recente è {newest}.
-  finding_tabs: Ricerca schede del foglio...
-  reading_tabs: Lettura di {n} schede da Google... potrebbe richiedere fino a 20 secondi.
+  finding_tabs: Ricerca delle schede del foglio...
+  reading_tabs: Lettura di {n} schede da Google... può richiedere fino a 20 secondi.
   tabs_skipped: 'Impossibile leggere: {names}.'
-  view_start: I visualizzatori iniziano da
+  view_start: I visualizzatori iniziano su
   view_help: I visualizzatori possono passare da una vista all'altra sopra il grafico.
-  compare: 'Consenti ai visualizzatori di confrontare: due nomi, o un nome con i primi o ultimi 5 o la media'
-  compare_pie: Consenti ai visualizzatori di confrontare due nomi (o i primi o ultimi 5, o la media) come grafico a torta
+  compare: 'Consenti ai visualizzatori di confrontare: due nomi, o un nome con i primi o ultimi 5, o la media'
+  compare_pie: Consenti ai visualizzatori di confrontare due nomi (o i primi o ultimi 5, o la media) come un proprio grafico a torta
   compare_line: Consenti ai visualizzatori di confrontare le linee di due nomi (o un nome con i primi o ultimi 5 di ogni settimana, o la sua media)
-  grid_help: 'Trascina sulla tabella per selezionarla (su telefono: tocca un angolo, poi quello opposto). La prima riga è l''intestazione. Poi tocca la lettera di una colonna per renderla le etichette, o una colonna numerica.'
+  grid_help: 'Trascina sopra la tabella per selezionarla (su telefono: tocca un angolo, poi quello opposto). La prima riga è l''intestazione. Poi tocca la lettera di una colonna per renderla le etichette, o una colonna di numeri.'
   grid_tap_second: Ora tocca l'angolo opposto della tabella.
   grid_mode: Cliccare sulla lettera di una colonna imposta
   grid_labels: Etichette
   grid_numbers: Numeri
   grid_more: Qui vengono mostrate solo le prime 200 righe e 60 colonne; un intervallo può andare oltre.
   range: Intervallo, es. A1:D20 (opzionale)
-  doc_table: Quale tabella nel Doc (1, 2...)
+  doc_table: Quale tabella nel Doc (1, 2…)
   load: "⤓ Carica da Google"
   loading: "⤓ Caricamento..."
-  link_help: 'Fogli: Condividi → “Chiunque abbia il link può leggere” (o File → Condividi → Pubblica sul web). Doc: File → Condividi → Pubblica sul web. “Sincronizza ora” sulla scheda recupera i numeri più recenti in seguito.'
+  link_help: 'Sheets: Condividi → “Chiunque abbia il link può visualizzare” (o File → Condividi → Pubblica sul web). Docs: File → Condividi → Pubblica sul web. “Sincronizza ora” sulla scheda recupererà i numeri più recenti in seguito.'
   load_first: Carica prima il foglio (⤓ Carica da Google).
   preview: Anteprima
   preview_empty: Incolla una tabella sopra per vedere il grafico.
@@ -279,35 +279,35 @@ chart_editor:
   rows_other: "{n} righe"
   columns_one: "{n} colonna"
   columns_other: "{n} colonne"
-  at_most_500: "(al massimo 500)"
+  at_most_500: "(massimo 500)"
   labels: Nomi (etichette)
   numbers_to_show: Numeri da mostrare
   labels_swapped: Nomi (una linea o barra ciascuno)
   swap_line: "⇄ Scambia righe e colonne: una linea per riga, le colonne lungo il basso"
   swap_bar: "⇄ Scambia righe e colonne: le colonne come barre, un colore per riga"
-  swap_help: 'Per fogli con una riga per giocatore e una colonna per settimana: seleziona questo per seguire i giocatori nel corso delle settimane.'
+  swap_help: 'Per fogli con una riga per giocatore e una colonna per settimana: attiva questa opzione per seguire i giocatori nel corso delle settimane.'
   rows_to_draw: Righe da disegnare (fino a 6)
   rows_filter: Trova un nome...
   rows_count: "{n} di 6 scelti"
   columns_along: Colonne lungo il basso (in ordine di foglio)
   numbers: Numeri
   several_columns: Diverse colonne numeriche
-  side_by_side: Affiancati
-  stacked_totals: 'Impilati: totali'
-  stacked_percent: 'Impilati: ogni barra al 100%'
+  side_by_side: Affiancate
+  stacked_totals: 'Impilate: totali'
+  stacked_percent: 'Impilate: ogni barra al 100%'
   vertical: Barre verticali
   vertical_leaderboard: Barre verticali (invece di una classifica)
   traffic_columns: 'Rosso → giallo → verde (basso → alto): prima colonna rossa, ultima verde'
   traffic_size: 'Rosso → giallo → verde (basso → alto): per rango, i migliori verdi'
   traffic_reverse: 'Inverti: basso è buono (verde), alto è cattivo (rosso)'
   traffic_target: Rosso → giallo → verde in base a quanto ognuno è vicino all'obiettivo
-  traffic_target_reverse: 'Inverti: più si è lontani dall''obiettivo meglio è'
-  donut: Ciambella (anello)
+  traffic_target_reverse: 'Inverti: più lontano dall''obiettivo è meglio'
+  donut: Donut (anello)
   target: Obiettivo per tutti
   target_example: es. 15M o 15000000
-  target_column: "...o una colonna di obiettivi"
+  target_column: "…o una colonna di obiettivi"
   use_number_above: "(usa il numero sopra)"
-  highlight_where: Evidenzia righe dove
+  highlight_where: Evidenzia le righe dove
   no_highlight: "(nessuna evidenziazione)"
   at_least: è almeno
   at_least_example: es. 300M
@@ -472,69 +472,69 @@ kings_console:
 register:
   page_title: Registrazione Server Alleanza
   loading: Caricamento portale di registrazione...
-  subtitle: Portale Integrazione Server Alleanza
+  subtitle: Portale di Integrazione Server Alleanza
   step_invite: 1. Invita il Bot nel tuo server
   invite_help: Devi aggiungere il bot al Discord della tua alleanza prima di completare la registrazione.
   authorize: Clicca per autorizzare il Bot
   step_credentials: 2. Credenziali Server & Ruoli
-  guild_id: ID Server Discord (ID Guild)
+  guild_id: ID Server Discord (ID Gilda)
   example: es. {id}
-  guild_help: 'In Discord: Abilita Modalità Sviluppatore → Tasto destro sull''icona del tuo server → {copy}. Devi essere il proprietario del server o avere i permessi di {admin} o {manage}. I canali e i ruoli sottostanti verranno verificati.'
+  guild_help: 'In Discord: Abilita Modalità Sviluppatore → Clic destro sull''icona del tuo server → {copy}. Devi possedere quel server o avere {admin} o {manage} lì. I canali e il ruolo sottostanti sono verificati rispetto a questo.'
   copy_server_id: Copia ID Server
-  lookup_waiting: Inserisci l'ID del server per selezionare canali e ruoli da un elenco.
+  lookup_waiting: Inserisci l'ID del server per scegliere i suoi canali e ruoli da un elenco.
   lookup_loading: Ricerca canali e ruoli del server...
-  lookup_found: "{server}: {channels} canali, {roles} ruoli. Ne hai creato uno nuovo su Discord? Premi Aggiorna."
-  lookup_failed: Impossibile elencare canali e ruoli del server ({error}). Puoi inserire gli ID manualmente qui sotto.
+  lookup_found: "{server}: {channels} canali, {roles} ruoli. Ne hai creato uno nuovo in Discord? Premi Aggiorna."
+  lookup_failed: Impossibile elencare canali e ruoli del server ({error}). Puoi comunque digitare gli ID sotto.
   refresh: Aggiorna
-  type_ids: Inserisci ID manualmente
+  type_ids: Digita gli ID manualmente
   search: Cerca...
-  search_none: Nessun risultato
+  search_none: Nessuna corrispondenza
   pick_channel: Scegli un canale...
   everyone_default: "@everyone (predefinito)"
-  not_in_server: "{id} (non presente nel server)"
-  role_missing: "@{role} (ruolo inesistente)"
+  not_in_server: "{id} (non in questo server)"
+  role_missing: "@{role} (ruolo non ancora esistente)"
   administrator: Amministratore
   manage_server: Gestisci Server
   routing_heading: Operazioni & Gestione Ticket
-  routing_help: Configura dove il bot pubblica gli avvisi delle operazioni pubbliche e dove instrada i suggerimenti/ticket privati dei membri.
-  alert_channel: ID Canale Avvisi Operazioni
+  routing_help: Configura dove il bot pubblica gli avvisi operativi pubblici e instrada i suggerimenti/ticket privati dei membri.
+  alert_channel: ID Canale Avvisi Operativi
   channel_id_title: Deve essere un ID Canale Discord valido di 17-20 cifre
   role_id_title: Deve essere un ID Ruolo Discord valido di 17-20 cifre
-  alert_channel_help: Tasto destro sul tuo canale annunci/avvisi → {copy}.
+  alert_channel_help: Clic destro sul tuo canale annunci/avvisi → {copy}.
   copy_channel_id: Copia ID Canale
   alert_role: ID Ruolo Avvisi Predefinito
   optional: "(Opzionale)"
-  alert_role_placeholder: Lascia vuoto per usare @everyone
-  alert_role_help: Tasto destro sul tuo ruolo di notifica (es. {example}) → {copy}. Se lasciato vuoto, verrà usato {everyone}.
-  server_alerts: Pubblica qui anche i promemoria degli eventi del server
-  server_alerts_help: I promemoria degli eventi NAP impostati dagli Steward vanno nel Discord NAP; seleziona questa opzione per riceverli anche in questo canale avvisi.
+  alert_role_placeholder: Lascia vuoto per il valore predefinito @everyone
+  alert_role_help: Clic destro sul tuo ruolo per i ping (es. {example}) → {copy}. Predefinito su {everyone} se vuoto.
+  server_alerts: Pubblica qui anche i promemoria eventi dell'intero server
+  server_alerts_help: I promemoria degli eventi NAP stabiliti dagli Stewards vanno al Discord NAP; attiva questa opzione per riceverli anche in questo canale avvisi.
   copy_role_id: Copia ID Ruolo
-  officer_channel: ID Canale Ticket Ufficiali
-  officer_channel_help: Tasto destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza da {suggest} verranno instradati qui per la revisione della leadership.
-  private_channel: canale ticket privato R4/R5
+  officer_channel: ID Canale Ricezione Ticket Ufficiali
+  officer_channel_help: Clic destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza da {suggest} verranno instradati qui per la revisione della leadership.
+  private_channel: canale ticket R4/R5 privato
   not_in_use: Non ancora in uso
-  officer_channel_off: Non necessario al momento
+  officer_channel_off: Non necessario per ora
   delegated_roles: Ruoli di Leadership Delegati
-  delegated_roles_help: Ruoli che possono gestire ticket, organizzare eventi e inviare candidature per i forzieri ({r5} è sempre autorizzato).
+  delegated_roles_help: Ruoli che possono gestire ticket, amministrare eventi e inviare nomine per i forzieri ({r5} è sempre autorizzato).
   color: Colore Identità Alleanza
   preview: 'Anteprima:'
-  color_help: Applicato al calendario delle operazioni, alle schede dei ticket interni e alle proposte del Consiglio NAP.
+  color_help: Applicato al calendario delle operazioni, alle schede dei ticket interni e alle proposte approvate dal Consiglio NAP.
   submit: Registra Server & Distribuisci Comandi
   submitting: Verifica Server & Registrazione in corso...
   bad_token: Token di registrazione non valido o mancante. Esegui /registerbot nel server NAP.
   malformed_token: Token malformato. Richiedi un nuovo link da Discord.
-  expired: Questo link di registrazione è scaduto (limite di 24h). Esegui di nuovo /registerbot.
-  bad_guild: Un ID server deve essere un numero di 17-20 cifre.
-  bad_alert_channel: Un ID canale deve essere un numero di 17-20 cifre.
+  expired: Questo link di registrazione è scaduto (limite di 24 ore). Esegui di nuovo /registerbot.
+  bad_guild: Un ID server è un numero da 17 a 20 cifre.
+  bad_alert_channel: Un ID canale è un numero da 17 a 20 cifre.
   pick_alert_channel: Scegli il canale per gli avvisi.
-  bad_alert_role: Un ID ruolo deve essere un numero di 17-20 cifre. Lascia vuoto per @everyone.
-  bad_officer_channel: Formato ID Canale Ticket Ufficiali non valido. Deve essere un numero di 17-20 cifre.
+  bad_alert_role: Un ID ruolo è un numero da 17 a 20 cifre. Lascialo vuoto per @everyone.
+  bad_officer_channel: Formato ID Canale Ricezione Ticket Ufficiali non valido. Deve essere un numero di 17-20 cifre.
   failed: Registrazione fallita
   error: 'Non registrato: {error}'
   success: Registrazione Completata!
   linked: "{server} è ora collegato a {tag}."
   server_id: ID Server {id}
-  r_alert_channel: 'Canale Avvisi Operazioni:'
+  r_alert_channel: 'Canale Avvisi Operativi:'
   r_target: 'Destinatario Notifiche:'
   r_role: Ruolo {id}
   r_default: "(Predefinito)"

@@ -216,18 +216,18 @@ caravan:
   confirm_new_week: Yeni hafta başlatılsın mı? Herkes müsaite geri döner (isimler ve saatler kalır).
   new_week_ok: Yeni hafta başlat
 chart_editor:
-  edit_title: Grafiği veya tabloyu düzenle
+  edit_title: Grafik veya tablo düzenle
   new_title: Yeni grafik veya tablo
   type: Tür
-  type_bar: Sütun
+  type_bar: Çubuk
   type_line: Çizgi
   type_pie: Pasta
   type_progress: İlerleme
   type_table: Tablo
   title: Başlık
-  title_example: 'Örn: İttifak Düellosu puanları'
+  title_example: ör. İttifak Düellosu puanları
   note: Açıklama
-  note_example: 'Örn: Cuma sıfırlanmasına kadar en az 15M Düello puanı gerekli'
+  note_example: ör. Cuma sıfırlamasına kadar en az 15M Düello puanı gereklidir
   who_sees: Kimler görebilir
   officers_only: Sadece subaylar (R4/R5)
   all_members: Tüm ittifak üyeleri
@@ -235,43 +235,43 @@ chart_editor:
   data_source: Veri kaynağı
   paste: Tablo yapıştır
   link: Google E-Tablo / Doküman bağlantısı
-  paste_help: Hücreleri Google E-Tablolar veya Excel'den kopyalayın (önce başlık satırı) ve buraya yapıştırın.
+  paste_help: Google E-Tablolar veya Excel'den hücreleri kopyalayın (önce başlık satırı) ve buraya yapıştırın.
   tab_name: Sekme adı (isteğe bağlı)
   tab: Sekme
   order: Sıralama
-  order_sheet: Tablodaki gibi
-  order_desc: En yüksekten başlayarak
-  order_asc: En düşükten başlayarak
-  order_asc_help: En düşükten sıralama, sütunlarda verisi olmayan satırları (katılmayanlar) hariç tutar.
+  order_sheet: Sayfadaki gibi
+  order_desc: En yüksek önce
+  order_asc: En düşük önce
+  order_asc_help: En düşük önce seçeneği, sütunlarda veri olmayan satırları (katılmayanlar) hariç tutar.
   limit: Göster
   limit_all: Hepsi
-  tabs_on: Birden fazla sekmeden aynı aralık (örneğin haftalık bir sekme)
+  tabs_on: Birkaç sekmeden aynı aralık (örneğin haftalık bir sekme)
   tabs_pattern: Sekme adları şuna benzer
   tabs_count: Okunacak en yeni sekme sayısı
   tabs_match: "{n} sekme eşleşti: {names}."
-  tabs_reads: En yeni {n} tanesini, {oldest} ile {newest} arasından okur.
-  tabs_none: 'Hiçbir sekme eşleşmedi. # herhangi bir sayı, * herhangi bir şeydir: "#/# *" ifadesi "06/14 Düello" ile eşleşir.'
+  tabs_reads: En yeni {n} sekmeyi okur, {oldest} ile {newest} arası.
+  tabs_none: 'Eşleşen sekme yok. # herhangi bir sayı, * herhangi bir şeydir: "#/# *" ifadesi "06/14 Düello" ile eşleşir.'
   tabs_read: "{n} sekme okundu; en yenisi {newest}."
-  finding_tabs: Sekmeler bulunuyor…
+  finding_tabs: Sayfa sekmeleri bulunuyor…
   reading_tabs: Google'dan {n} sekme okunuyor… bu işlem 20 saniye kadar sürebilir.
   tabs_skipped: 'Okunamadı: {names}.'
   view_start: İzleyiciler şununla başlar
   view_help: İzleyiciler grafiğin üzerindeki görünümler arasında geçiş yapabilir.
-  compare: 'İzleyicilerin karşılaştırmasına izin ver: iki isim veya bir isim ile ilk/son 5 veya ortalama'
-  compare_pie: İzleyicilerin iki ismi (veya ilk/son 5'i veya ortalamayı) kendi pasta grafiklerinde karşılaştırmasına izin ver
-  compare_line: İzleyicilerin iki ismin çizgilerini (veya bir ismi her haftanın ilk/son 5'i veya ortalaması ile) karşılaştırmasına izin ver
-  grid_help: 'Seçmek için tablonun üzerinde sürükleyin (telefonda: bir köşeye, ardından zıt köşeye dokunun). İlk satır başlıktır. Ardından etiket yapmak için bir sütun harfine veya sayı sütununa dokunun.'
-  grid_tap_second: Şimdi zıt köşeye dokunun.
-  grid_mode: 'Bir sütun harfine tıklamak şunu ayarlar:'
+  compare: 'İzleyicilerin kıyaslamasına izin ver: iki isim veya bir isimle ilk/son 5 ya da ortalama'
+  compare_pie: İzleyicilerin iki ismi (veya ilk/son 5 ya da ortalamayı) kendi pasta grafiklerinde kıyaslamasına izin ver
+  compare_line: İzleyicilerin iki ismin çizgisini (veya bir ismi her haftanın ilk/son 5'i ya da ortalaması ile) kıyaslamasına izin ver
+  grid_help: 'Tabloyu seçmek için üzerine sürükleyin (telefonda: bir köşeye, ardından karşı köşeye dokunun). İlk satır başlıktır. Ardından etiket yapmak için bir sütun harfine veya sayı sütununa dokunun.'
+  grid_tap_second: Şimdi tablonun karşı köşesine dokunun.
+  grid_mode: Bir sütun harfine tıklamak şunu ayarlar
   grid_labels: Etiketler
   grid_numbers: Sayılar
-  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösterilmektedir; aralık daha ileri gidebilir.
-  range: 'Aralık, örn: A1:D20 (isteğe bağlı)'
+  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösterilir; aralık daha ileriye gidebilir.
+  range: Aralık, ör. A1:D20 (isteğe bağlı)
   doc_table: Dokümandaki hangi tablo (1, 2…)
   load: "⤓ Google'dan yükle"
   loading: "⤓ Yükleniyor…"
-  link_help: 'E-Tablolar: Paylaş → “Bağlantıya sahip olan herkes görüntüleyebilir” (veya Dosya → Paylaş → Web''de yayınla). Dokümanlar: Dosya → Paylaş → Web''de yayınla. Karttaki “Şimdi senkronize et” en son sayıları getirir.'
-  load_first: Önce tabloyu yükleyin (⤓ Google'dan yükle).
+  link_help: 'E-Tablolar: Paylaş → "Bağlantıya sahip olan herkes görüntüleyebilir" (veya Dosya → Paylaş → Web''de yayınla). Dokümanlar: Dosya → Paylaş → Web''de yayınla. Kart üzerindeki "Şimdi eşitle" düğmesi en son sayıları daha sonra çeker.'
+  load_first: Önce sayfayı yükleyin (⤓ Google'dan yükle).
   preview: Önizleme
   preview_empty: Grafiği görmek için yukarıya bir tablo yapıştırın.
   size: "{rows} × {columns}"
@@ -282,35 +282,35 @@ chart_editor:
   at_most_500: "(en fazla 500)"
   labels: İsimler (etiketler)
   numbers_to_show: Gösterilecek sayılar
-  labels_swapped: İsimler (her biri için bir çizgi veya sütun)
+  labels_swapped: İsimler (her biri bir çizgi veya çubuk)
   swap_line: "⇄ Satır ve sütunları değiştir: satır başına bir çizgi, sütunlar altta"
-  swap_bar: "⇄ Satır ve sütunları değiştir: sütunlar sütun grafiği olarak, satır başına bir renk"
-  swap_help: 'Oyuncu başına bir satır ve hafta başına bir sütun içeren tablolar için: haftalar boyunca oyuncuları takip etmek için bunu işaretleyin.'
-  rows_to_draw: Çizilecek satırlar (en fazla 6)
-  rows_filter: İsim bul…
-  rows_count: "{n} / 6 seçildi"
-  columns_along: Alttaki sütunlar (tablo sırasına göre)
+  swap_bar: "⇄ Satır ve sütunları değiştir: sütunlar çubuk olarak, satır başına bir renk"
+  swap_help: 'Satır başına bir oyuncu ve sütun başına bir hafta olan sayfalar için: oyuncuları haftalar boyunca takip etmek için bunu açın.'
+  rows_to_draw: Çizilecek satırlar (6'ya kadar)
+  rows_filter: İsim ara…
+  rows_count: 6 üzerinden {n} seçildi
+  columns_along: Alttaki sütunlar (sayfa sırasına göre)
   numbers: Sayılar
   several_columns: Birkaç sayı sütunu
   side_by_side: Yan yana
-  stacked_totals: 'Yığılmış: toplamlar'
-  stacked_percent: 'Yığılmış: her sütun %100''e'
-  vertical: Dikey sütunlar
-  vertical_leaderboard: Dikey sütunlar (skor tablosu yerine)
+  stacked_totals: 'Yığın: toplamlar'
+  stacked_percent: 'Yığın: her çubuk %100''e'
+  vertical: Dikey çubuklar
+  vertical_leaderboard: Dikey çubuklar (skor tablosu yerine)
   traffic_columns: 'Kırmızı → sarı → yeşil (düşük → yüksek): ilk sütun kırmızı, sonuncu yeşil'
-  traffic_size: 'Kırmızı → sarı → yeşil (düşük → yüksek): sıralamaya göre, ilkler yeşil'
-  traffic_reverse: 'Tersine çevir: düşük iyi (yeşil), yüksek kötü (kırmızı)'
-  traffic_target: Her birinin hedefe yakınlığına göre kırmızı → sarı → yeşil
-  traffic_target_reverse: 'Tersine çevir: hedefin altında olmak daha iyidir'
-  donut: Halka (çember)
+  traffic_size: 'Kırmızı → sarı → yeşil (düşük → yüksek): dereceye göre, en üst yeşil'
+  traffic_reverse: 'Ters: düşük iyidir (yeşil), yüksek kötüdür (kırmızı)'
+  traffic_target: Hedefe yakınlığa göre kırmızı → sarı → yeşil
+  traffic_target_reverse: 'Ters: hedeften daha uzak olmak daha iyidir'
+  donut: Halka (donut)
   target: Herkes için hedef
-  target_example: 'örn: 15M veya 15000000'
+  target_example: ör. 15M veya 15000000
   target_column: "…veya hedef sütunu"
   use_number_above: "(yukarıdaki sayıyı kullan)"
-  highlight_where: 'Şu satırları vurgula:'
+  highlight_where: 'Satırları vurgula: şunun olduğu yerler'
   no_highlight: "(vurgu yok)"
-  at_least: en az şudur
-  at_least_example: 'örn: 300M'
+  at_least: en az şuna eşit
+  at_least_example: ör. 300M
 charts:
   column: Sütun {n}
   no_numbers: Seçilen sütunda grafiklenecek sayı yok.
@@ -474,16 +474,16 @@ register:
   loading: Kayıt portalı yükleniyor...
   subtitle: İttifak Sunucusu Entegrasyon Portalı
   step_invite: 1. Botu Sunucunuza Davet Edin
-  invite_help: Kayıt işlemini tamamlamadan önce botu ittifak Discord sunucunuza eklemelisiniz.
+  invite_help: Kaydı tamamlamadan önce botu ittifak Discord'unuza eklemelisiniz.
   authorize: Botu Yetkilendirmek İçin Tıklayın
-  step_credentials: 2. Sunucu ve Rol Kimlik Bilgileri
-  guild_id: Discord Sunucu Kimliği (Sunucu ID)
+  step_credentials: 2. Sunucu & Rol Kimlik Bilgileri
+  guild_id: Discord Sunucu Kimliği (Guild ID)
   example: ör. {id}
-  guild_help: 'Discord''da: Geliştirici Modunu Etkinleştirin → Sunucu simgenize sağ tıklayın → {copy}. O sunucunun sahibi olmalı veya {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanal ve rol bilgileri bu sunucu üzerinden doğrulanır.'
+  guild_help: 'Discord''da: Geliştirici Modunu açın → Sunucu simgenize sağ tıklayın → {copy}. O sunucunun sahibi olmalı veya {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanallar ve rol buna göre kontrol edilir.'
   copy_server_id: Sunucu Kimliğini Kopyala
-  lookup_waiting: Kanal ve rollerini listeden seçmek için sunucu kimliğini girin.
+  lookup_waiting: Kanallarını ve rollerini listeden seçmek için sunucu kimliğini girin.
   lookup_loading: Sunucunun kanalları ve rolleri aranıyor...
-  lookup_found: "{server}: {channels} kanal, {roles} rol bulundu. Discord'da yeni bir tane mi oluşturdunuz? Yenile düğmesine basın."
+  lookup_found: "{server}: {channels} kanal, {roles} rol. Discord'da yeni bir tane mi oluşturdunuz? Yenile'ye basın."
   lookup_failed: Sunucunun kanalları ve rolleri listelenemedi ({error}). Kimlikleri aşağıya kendiniz yazabilirsiniz.
   refresh: Yenile
   type_ids: Bunun yerine kimlikleri yazın
@@ -491,12 +491,12 @@ register:
   search_none: Eşleşme yok
   pick_channel: Bir kanal seçin...
   everyone_default: "@everyone (varsayılan)"
-  not_in_server: "{id} (bu sunucuda yok)"
+  not_in_server: "{id} (bu sunucuda değil)"
   role_missing: "@{role} (henüz böyle bir rol yok)"
   administrator: Yönetici
   manage_server: Sunucuyu Yönet
-  routing_heading: Operasyonlar ve Talep Yönlendirme
-  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/taleplerini nereye yönlendireceğini yapılandırın.
+  routing_heading: Operasyonlar & Bilet Yönlendirme
+  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/biletlerini nereye yönlendireceğini yapılandırın.
   alert_channel: Operasyon Uyarı Kanalı Kimliği
   channel_id_title: Geçerli bir 17-20 haneli Discord Kanal Kimliği olmalıdır
   role_id_title: Geçerli bir 17-20 haneli Discord Rol Kimliği olmalıdır
@@ -504,31 +504,31 @@ register:
   copy_channel_id: Kanal Kimliğini Kopyala
   alert_role: Varsayılan Uyarı Rolü Kimliği
   optional: "(İsteğe bağlı)"
-  alert_role_placeholder: "@everyone olarak bırakmak için boş bırakın"
-  alert_role_help: Ping rolünüze sağ tıklayın (ör. {example}) → {copy}. Boş bırakılırsa {everyone} varsayılan olarak kullanılır.
+  alert_role_placeholder: Boş bırakırsanız @everyone varsayılan olur
+  alert_role_help: Ping rolünüze sağ tıklayın (ör. {example}) → {copy}. Boş bırakılırsa {everyone} varsayılan olur.
   server_alerts: Sunucu çapındaki etkinlik hatırlatıcılarını da burada paylaş
-  server_alerts_help: Steward'lar tarafından belirlenen NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da almak için işaretleyin.
+  server_alerts_help: Yöneticiler tarafından ayarlanan NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da görmek için bunu açın.
   copy_role_id: Rol Kimliğini Kopyala
-  officer_channel: Subay Talep Kanalı Kimliği
-  officer_channel_help: "{channel} kanalınıza sağ tıklayın → {copy}. {suggest} kısmından gelen üye önerileri ve ittifak talepleri yönetim incelemesi için buraya yönlendirilecektir."
-  private_channel: özel R4/R5 talep kanalı
+  officer_channel: Subay Bilet Alım Kanalı Kimliği
+  officer_channel_help: "{channel} kanalınıza sağ tıklayın → {copy}. {suggest} kısmından gelen üye önerileri ve ittifak biletleri, liderlik incelemesi için buraya yönlendirilecektir."
+  private_channel: özel R4/R5 bilet kanalı
   not_in_use: Henüz kullanımda değil
   officer_channel_off: Şimdilik gerekli değil
   delegated_roles: Yetkili Liderlik Rolleri
-  delegated_roles_help: Talep yönetimi yapabilen, etkinlikleri düzenleyebilen ve sandık adaylıkları sunabilen roller ({r5} her zaman yetkilidir).
+  delegated_roles_help: Biletleri ayıklayabilen, etkinlikleri yönetebilen ve sandık adaylıklarını gönderebilen roller ({r5} her zaman yetkilidir).
   color: İttifak Kimlik Rengi
   preview: 'Önizleme:'
-  color_help: Operasyon takviminize, dahili talep kartlarınıza ve onaylanmış NAP Konseyi önerilerine uygulanır.
-  submit: Sunucuyu Kaydet ve Komutları Dağıt
-  submitting: Sunucu doğrulanıyor ve kaydediliyor...
-  bad_token: Geçersiz veya eksik kayıt belirteci. NAP sunucusunda /registerbot komutunu çalıştırın.
-  malformed_token: Hatalı biçimlendirilmiş belirteç. Lütfen Discord'dan yeni bir bağlantı isteyin.
-  expired: Bu kayıt bağlantısının süresi dolmuş (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
+  color_help: Operasyon takviminize, dahili bilet kartlarına ve onaylanmış NAP Konseyi önerilerine uygulanır.
+  submit: Sunucuyu Kaydet & Komutları Dağıt
+  submitting: Sunucu Doğrulanıyor & Kaydediliyor...
+  bad_token: Geçersiz veya eksik kayıt jetonu. NAP sunucusunda /registerbot çalıştırın.
+  malformed_token: Hatalı biçimlendirilmiş jeton. Lütfen Discord'dan yeni bir bağlantı isteyin.
+  expired: Bu kayıt bağlantısının süresi doldu (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
   bad_guild: Sunucu kimliği 17 ila 20 haneli bir sayıdır.
   bad_alert_channel: Kanal kimliği 17 ila 20 haneli bir sayıdır.
   pick_alert_channel: Uyarılar için kanalı seçin.
   bad_alert_role: Rol kimliği 17 ila 20 haneli bir sayıdır. @everyone için boş bırakın.
-  bad_officer_channel: Geçersiz Subay Talep Kanalı Kimliği formatı. 17-20 haneli bir sayı olmalıdır.
+  bad_officer_channel: Subay Bilet Alım Kanalı Kimliği biçimi geçersiz. 17-20 haneli bir sayı olmalıdır.
   failed: Kayıt başarısız
   error: 'Kaydedilmedi: {error}'
   success: Kayıt Başarılı!
@@ -538,7 +538,7 @@ register:
   r_target: 'Bildirim Hedefi:'
   r_role: Rol {id}
   r_default: "(Varsayılan)"
-  r_officer_channel: 'Subay Talep Kanalı:'
+  r_officer_channel: 'Subay Bilet Kanalı:'
   r_color: 'Kimlik Rengi:'
   r_commands: 'Eğik Çizgi Komutları Dağıtıldı:'
   r_leaders: 'Yetkili Liderlik:'
