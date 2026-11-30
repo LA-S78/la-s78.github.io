@@ -119,11 +119,11 @@
       }</div>
       ${
         kind === 'frame' && slot.live
-          ? `<label class="dash-check ai-use-frame"><input type="checkbox" data-ai="use-frame"${ctx.images.frameOn ? ' checked' : ''}> ${esc(t('use_frame'))}</label>
+          ? `<label class="dash-check ai-use-frame site-switch"><input type="checkbox" role="switch" data-ai="use-frame"${ctx.images.frameOn ? ' checked' : ''}> ${esc(t('use_frame'))}</label>
       ${
         // Over special frames too (owner, 2026-11-23): by default only the game's plain frame
         ctx.images.frameOn
-          ? `<label class="dash-check ai-use-frame"><input type="checkbox" data-ai="frame-all"${ctx.images.frameAll ? ' checked' : ''}> ${esc(t('frame_all'))}</label>`
+          ? `<label class="dash-check ai-use-frame site-switch"><input type="checkbox" role="switch" data-ai="frame-all"${ctx.images.frameAll ? ' checked' : ''}> ${esc(t('frame_all'))}</label>`
           : ''
       }
       <p class="dash-muted dash-small">${esc(t(!ctx.images.frameOn ? 'use_frame_off' : ctx.images.frameAll ? 'use_frame_all' : 'use_frame_on'))}</p>`

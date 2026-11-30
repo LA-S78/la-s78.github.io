@@ -348,3 +348,74 @@
   white-space: normal;
   overflow: visible;
 }
+
+/* ==========================================================================
+   The site's on/off switch (owner, 2026-11-30): for a setting that's on or off
+   (Members can view, Show as a donut…); tick boxes stay for picking items from a list.
+   <label class="site-switch"><input type="checkbox" role="switch"> Text</label>
+   The checkbox itself is drawn as the switch, so the keyboard and screen readers reach it.
+   ========================================================================== */
+.site-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+label.site-switch > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--nav-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+label.site-switch > input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+label.site-switch > input[type="checkbox"]:checked {
+  background: color-mix(in srgb, var(--accent-color) 30%, transparent);
+  border-color: var(--accent-color);
+}
+label.site-switch > input[type="checkbox"]:checked::before {
+  transform: translateX(14px);
+  background: var(--accent-color);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-color) 80%, transparent);
+}
+label.site-switch > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+label.site-switch > input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  label.site-switch > input[type="checkbox"],
+  label.site-switch > input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+
+/* Tick boxes (picking items from a list) in the theme's colour, not the browser's blue */
+input[type="checkbox"]:not([role="switch"]),
+input[type="radio"] {
+  accent-color: var(--accent-color);
+}

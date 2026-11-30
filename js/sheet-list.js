@@ -82,7 +82,7 @@
       </div>
       <div class="sl-cols" hidden>
         <p class="dash-small sl-range"></p>
-        <label class="sl-bottom"><input type="checkbox" class="sl-to-bottom" checked> ${escapeHtml(L('to_bottom'))}</label>
+        <label class="sl-bottom site-switch"><input type="checkbox" class="sl-to-bottom" role="switch" checked> ${escapeHtml(L('to_bottom'))}</label>
         <div class="sl-roles">${roles
           .map(
             (r) =>
