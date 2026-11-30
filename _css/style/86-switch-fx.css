@@ -191,7 +191,7 @@
    and both showed bubbles). The default colouring is written the same way. */
 /* bubbles is also the default (in :root above); a texture's own settings that the others
    don't have are reset */
-[data-switch-fx]:not([data-switch-fx="filament"]):not([data-switch-fx="arc"]) {
+[data-switch-fx]:not([data-switch-fx="filament"]):not([data-switch-fx="arc"]):not([data-switch-fx="heartbeat"]) {
   --fx-boost: 1;
 }
 [data-switch-fx]:not([data-switch-fx="settle"]) {
@@ -243,9 +243,9 @@
   --fx-track: color-mix(in srgb, #0e4a73 75%, var(--nav-bg));
   --fx-ember: #7dd3fc;
 }
-/* Only Arc Blue changes the track's colour; a preview in another colouring inside a page set
+/* Only Arc Blue and Blood red change the track's colour; a preview in another colouring inside a page set
    to Arc Blue goes back to the theme's */
-[data-switch-paint]:not([data-switch-paint="blue"]) {
+[data-switch-paint]:not([data-switch-paint="blue"]):not([data-switch-paint="blood"]) {
   --fx-track: initial;
 }
 /* How strong the fill's layer is: the colouring's strength, more for the electric fills */
@@ -282,6 +282,9 @@
   mask-repeat: var(--fx-repeat);
   -webkit-mask-position: var(--fx-pos);
   mask-position: var(--fx-pos);
+  /* how the layers combine: added, except Heartbeat's, whose trace is cut by a fade */
+  -webkit-mask-composite: var(--fx-wcomposite, source-over);
+  mask-composite: var(--fx-composite, add);
   animation: none; /* only while on (below): an off switch costs nothing */
 }
 :is(label, span).site-switch > input[type="checkbox"]:checked::after {
@@ -376,4 +379,156 @@
   :is(label, span).site-switch.fx-off > input[type="checkbox"]::before {
     animation: none;
   }
+}
+
+/* ==========================================================================
+   Heartbeat and Blood red (owner, 2026-12-01; tried in the Switch studio test page)
+   ==========================================================================*/
+/* heartbeat: an ECG trace scrolling left out of the knob, which is the pen (owner, 2026-12-01):
+   a rounded P wave, a small Q dip, the tall R spike, a shallower S dip and a broad rounded T
+   wave, spaced as a real trace at this pace.
+   One beat per 40px tile, moved one tile per beat (seamless); the trace fades towards the left
+   (its layers are cut by a fade: mask-composite intersect), and the fill pulses as the spike
+   reaches the knob. One beat every 1.3s. */
+[data-switch-fx="heartbeat"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cpath d='M0 10 L3 10 C3.8 10 4 8.3 4.6 8.3 C5.2 8.3 5.4 10 6.2 10 L8.8 10 L9.4 10.9 L10.6 1.8 L11.8 13.2 L12.6 10 L14.8 9.8 C16.2 9.6 17.4 6.7 18.8 6.7 C20.2 6.7 21 9.6 22.2 10 L40 10' fill='none' stroke='white' stroke-opacity='.35' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M0 10 L3 10 C3.8 10 4 8.3 4.6 8.3 C5.2 8.3 5.4 10 6.2 10 L8.8 10 L9.4 10.9 L10.6 1.8 L11.8 13.2 L12.6 10 L14.8 9.8 C16.2 9.6 17.4 6.7 18.8 6.7 C20.2 6.7 21 9.6 22.2 10 L40 10' fill='none' stroke='white' stroke-width='1.15' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E"), linear-gradient(90deg, transparent 0px, rgba(0,0,0,.25) 3px, #000 13px, #000 16px, transparent 17px);
+  --fx-size: 40px 18px, 100% 100%;
+  --fx-repeat: repeat-x, no-repeat;
+  --fx-pos: 0 0, 0 0;
+  --fx-anim: fx-heartbeat 1.3s linear infinite, fx-beat 1.3s ease-out infinite;
+  --fx-composite: intersect;
+  --fx-wcomposite: source-in;
+  --fx-boost: 1.3;
+}
+[data-switch-fx]:not([data-switch-fx="heartbeat"]) {
+  --fx-composite: add;
+  --fx-wcomposite: source-over;
+}
+@keyframes fx-heartbeat {
+  from { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  to { -webkit-mask-position: -40px 0, 0 0; mask-position: -40px 0, 0 0; }
+}
+@keyframes fx-beat {
+  0% { opacity: calc(var(--fx-o) * 0.8); }
+  8% { opacity: calc(var(--fx-o) * 0.88); }
+  20% { opacity: calc(var(--fx-o) * 0.8); }
+  40%, 83% { opacity: calc(var(--fx-o) * 0.72); }
+  87% { opacity: calc(var(--fx-o) * 0.95); }
+  93% { opacity: calc(var(--fx-o) * 0.84); }
+  100% { opacity: calc(var(--fx-o) * 0.8); }
+}
+
+
+
+/* ---------- The heartbeat's beat (owner, 2026-12-01: "visibly beat"; then softer, and slower):
+   a lub-dub, the lub as the spike leaves the knob (87% of each 1.3s beat, about 46 a minute)
+   and the dub about 0.28s later (8% of the next), as in a real heartbeat. The knob throbs and glows like a heart, a
+   pulse ring ripples out from it across the track, and the track flushes from inside. Only
+   while Heartbeat is on (its variables), never during the warm-up or the ember, and not at all
+   for reduced motion. ---------- */
+@property --hb-r { syntax: "<length>"; inherits: false; initial-value: 7px; }
+@property --hb-a { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --hb-g { syntax: "<number>"; inherits: false; initial-value: 0; }
+[data-switch-fx="heartbeat"] {
+  --hb-track: fx-hb-track 1.3s linear infinite;
+  --hb-knob: fx-hb-knob 1.3s linear infinite;
+}
+[data-switch-fx]:not([data-switch-fx="heartbeat"]) {
+  --hb-track: none;
+  --hb-knob: none;
+}
+/* All of the heartbeat starts in the same frame as its trace and runs on the same 1.3s
+   clock, so the pulses stay in step with the line (owner, 2026-12-01: they drifted apart
+   after the switch was flipped, because they used to wait out the warm-up). They run
+   alongside the warm-up and the knob's slide instead: an animation that stays in an element's
+   list keeps running when the others come and go. */
+/* the flush, and the pulses' clock, on the track */
+:is(label, span).site-switch > input[type="checkbox"]:checked {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    inset 0 0 calc(var(--hb-g) * 10px) color-mix(in srgb, var(--fx-ember) calc(var(--hb-g) * 60%), transparent);
+  animation: var(--hb-track, none);
+}
+/* the pulse ring (centred on the knob, at 23px), in the track's own background: not while the
+   warm-up is drawn there */
+:is([data-switch-fx="heartbeat"] .site-switch, .site-switch[data-switch-fx="heartbeat"]):not(.fx-on):not(.fx-off) > input[type="checkbox"]:checked {
+  background-image: radial-gradient(circle at 23px 50%,
+    transparent calc(var(--hb-r) - 1.6px),
+    color-mix(in srgb, var(--fx-ember) calc(var(--hb-a) * 100%), transparent) var(--hb-r),
+    transparent calc(var(--hb-r) + 1.6px));
+  background-repeat: no-repeat;
+}
+/* while warming up: the warm-up and the pulses' clock together */
+:is(label, span).site-switch.fx-on > input[type="checkbox"]:checked {
+  animation: fx-warm 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards, var(--hb-track, none);
+}
+/* the knob: its throb, and while it slides in, the slide on top (later in the list wins) */
+:is(label, span).site-switch > input[type="checkbox"]:checked::before {
+  animation: var(--hb-knob, none);
+}
+:is(label, span).site-switch.fx-on > input[type="checkbox"]:checked::before {
+  animation: var(--hb-knob, none), fx-knob-on 0.21s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+@keyframes fx-hb-track {
+  0% { --hb-r: 13px; --hb-a: 0.14; --hb-g: 0.16; }
+  4% { --hb-r: 15px; --hb-a: 0.06; --hb-g: 0.2; }
+  8% { --hb-r: 17px; --hb-a: 0; --hb-g: 0.28; }
+  16% { --hb-g: 0.17; }
+  26% { --hb-g: 0.08; }
+  40% { --hb-g: 0; }
+  83% { --hb-r: 7px; --hb-a: 0; --hb-g: 0; }
+  87% { --hb-r: 8px; --hb-a: 0.5; --hb-g: 0.42; }
+  93% { --hb-r: 10.5px; --hb-a: 0.3; --hb-g: 0.24; }
+  100% { --hb-r: 13px; --hb-a: 0.14; --hb-g: 0.16; }
+}
+@keyframes fx-hb-knob {
+  0% {
+    transform: translateX(14px) scale(1.015);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 1.5px color-mix(in srgb, var(--fx-ember) 30%, transparent);
+  }
+  8% {
+    transform: translateX(14px) scale(1.05);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 3px color-mix(in srgb, var(--fx-ember) 55%, transparent);
+  }
+  16% {
+    transform: translateX(14px) scale(1.03);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 2.2px color-mix(in srgb, var(--fx-ember) 40%, transparent);
+  }
+  26% {
+    transform: translateX(14px) scale(1.012);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 1.2px color-mix(in srgb, var(--fx-ember) 22%, transparent);
+  }
+  40% {
+    transform: translateX(14px) scale(1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 transparent;
+  }
+  83% {
+    transform: translateX(14px) scale(1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 transparent;
+  }
+  87% {
+    transform: translateX(14px) scale(1.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 5px color-mix(in srgb, var(--fx-ember) 75%, transparent);
+  }
+  93% {
+    transform: translateX(14px) scale(1.035);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 2.5px color-mix(in srgb, var(--fx-ember) 45%, transparent);
+  }
+  100% {
+    transform: translateX(14px) scale(1.015);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 1.5px color-mix(in srgb, var(--fx-ember) 30%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(label, span).site-switch > input[type="checkbox"],
+  :is(label, span).site-switch > input[type="checkbox"]::before { animation: none !important; }
+}
+
+/* Blood red (owner, 2026-12-01): like Arc Blue, a colouring that ignores the theme: bright red
+   effects over a deep red track */
+[data-switch-paint="blood"] {
+  --fx-paint: linear-gradient(180deg, #ff6b6b 0%, #e01e2e 50%, #9b0d18 100%);
+  --fx-strength: 0.85;
+  --fx-track: color-mix(in srgb, #4a0a10 80%, var(--nav-bg));
+  --fx-ember: #ff4d4d;
 }
