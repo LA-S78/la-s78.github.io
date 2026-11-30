@@ -1800,12 +1800,12 @@ body.dash-full-open {
   border-radius: 0;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--card-bg-solid, var(--bg-color));
+  background: var(--surface-dark);
   padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
     max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
 }
 .dash-card.is-full:fullscreen {
-  background: var(--card-bg-solid, var(--bg-color));
+  background: var(--surface-dark);
 }
 /* Column and line charts keep their 3:1 shape, as wide as fits the screen's height */
 .dash-card.is-full .dw-chart,
@@ -1836,11 +1836,11 @@ body.dash-full-open {
   position: sticky;
   bottom: 0;
   z-index: 2;
-  background: var(--card-bg-solid, var(--bg-color));
+  background: var(--surface-dark);
   /* a shade above it, and the page's colour under it, over the screen's bottom margin */
   box-shadow:
     0 -10px 16px -6px rgba(0, 0, 0, 0.55),
-    0 24px 0 0 var(--card-bg-solid, var(--bg-color));
+    0 24px 0 0 var(--surface-dark);
 }
 /* The panel around a fullscreen card: its blur, transform and will-change would make the
    card's "fixed" relative to the panel instead of the window (iPhones, which fill the window

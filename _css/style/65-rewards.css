@@ -198,7 +198,7 @@
 .chest-glyph.kw.gold,
 .chest-glyph.kw.purple,
 .chest-glyph.kw.blue {
-  border: 2px solid #d23a3a;
+  border: 1px solid #d23a3a; /* as thick as the other chests' edge (owner, 2026-11-30) */
   /* The glow in the battle's red too, instead of the chest's own colour (owner, 2026-11-29) */
   box-shadow: 0 0 6px color-mix(in srgb, #d23a3a 60%, transparent);
 }
