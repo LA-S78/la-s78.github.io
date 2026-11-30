@@ -1389,3 +1389,11 @@ sheet_list:
   pick_first: "Drag over the list in the grid first."
   change: "Where the list is in your sheet"
   linked: "{tab}, cells {range}"
+
+user_dashboard:
+  page_title: "User Dashboard"
+  intro: "Your own settings for the site, saved on this device."
+  sign_in_needed: "Sign in with Discord to see your dashboard."
+  sign_in: "Sign in with Discord"
+  appearance: "Appearance"
+  appearance_soon: "Coming next: choose how the site's switches look, with a liquid fill in your theme's colours."

@@ -1,0 +1,71 @@
+---
+layout: portal
+footer: true
+title: User Dashboard
+title_key: "user_dashboard.page_title"
+permalink: /user.html
+lang: "en"
+strings: [user_dashboard]
+---
+
+<!-- The signed-in person's own page (owner request, 2026-11-30), linked from the account card
+     under Alliance Dashboard: their settings for the site. For signed-in people only, so their
+     settings could one day be saved to their account; for now they're kept on this device.
+     First section to come: Appearance (the switches' liquid fill). -->
+<div class="content-pane portal-pane-md" id="user-app">
+  <div class="portal-header">
+    <h2 class="portal-title">{% include ui-icon.html name="user" %}{{ "user_dashboard.page_title" | t }}</h2>
+    <div class="sub-text">{{ "user_dashboard.intro" | t }}</div>
+  </div>
+
+  <!-- Signed out: the page is for signed-in people -->
+  <div id="ud-signed-out" class="ud-signed-out" hidden>
+    <p class="status-banner">{{ "user_dashboard.sign_in_needed" | t }}</p>
+    <button type="button" class="btn btn-primary" id="ud-sign-in">{{ "user_dashboard.sign_in" | t }}</button>
+  </div>
+
+  <div id="ud-body" hidden>
+    <section class="ud-card" aria-labelledby="ud-appearance-title">
+      <h3 class="ud-card-title" id="ud-appearance-title">{% include ui-icon.html name="palette" %}{{ "user_dashboard.appearance" | t }}</h3>
+      <p class="ud-note">{{ "user_dashboard.appearance_soon" | t }}</p>
+    </section>
+  </div>
+</div>
+
+<style>
+  .ud-signed-out { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .ud-signed-out[hidden], #ud-body[hidden] { display: none; }
+  .ud-card {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+  }
+  .ud-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 1rem;
+    color: var(--accent-text);
+  }
+  .ud-note { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+</style>
+
+<script>
+  (() => {
+    // Signed in: a Discord name is stored (js/main.js); signed out: ask to sign in.
+    const show = () => {
+      const name = localStorage.getItem('auth-username');
+      const signedIn = Boolean(name && name !== 'undefined' && name !== 'null');
+      document.getElementById('ud-signed-out').hidden = signedIn;
+      document.getElementById('ud-body').hidden = !signedIn;
+    };
+    document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'auth-username') show();
+    });
+    show();
+  })();
+</script>
