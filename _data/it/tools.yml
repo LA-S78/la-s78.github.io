@@ -1320,7 +1320,7 @@ sheet_list:
   linked: "{tab}, celle {range}"
 user_dashboard:
   page_title: Dashboard utente
-  intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
+  intro: Le tue impostazioni per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
@@ -1331,20 +1331,23 @@ user_dashboard:
   fill: Riempimento
   colour: Colore
   default: Predefinito
-  reset: Ripristina predefinito
+  reset: Torna al predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Il browser non ha permesso al sito di salvare le impostazioni.
-  fx_still: Fermo
+  not_saved: Questo browser non ha permesso al sito di salvare.
+  fx_still: Fisso
   fx_bubbles: Bolle
-  fx_settle: Assestamento
+  fx_settle: Sedimentazione
+  fx_filament: Filamento lanterna
+  fx_arc: Arco elettrico
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
-  fx_caustic: Caustica
+  fx_caustic: Caustiche
   fx_sweep: Scia luminosa
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
+  paint_blue: Blu Arco

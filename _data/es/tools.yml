@@ -1326,7 +1326,7 @@ user_dashboard:
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están activos: un líquido moviéndose en el relleno. Guardado en este dispositivo.'
+  appearance_intro: 'Cómo se ven los interruptores del sitio al activarse: un líquido que se mueve en el relleno. Guardado en este dispositivo.'
   try_it: Probar
   fill: Relleno
   colour: Color
@@ -1337,14 +1337,17 @@ user_dashboard:
   fx_still: Quieto
   fx_bubbles: Burbujas
   fx_settle: Asentamiento
+  fx_filament: Filamento de linterna
+  fx_arc: Arco vivo
   fx_waves: Olas
   fx_tide: Marea
   fx_calm: Superficie en calma
   fx_ripple: Luz ondulada
-  fx_deep: Agua profunda
+  fx_deep: Aguas profundas
   fx_caustic: Cáusticas
   fx_sweep: Barrido de luz
   paint_grad: Degradado
   paint_light: Tema claro
   paint_dark: Tema oscuro
   paint_white: Blanco
+  paint_blue: Azul arco

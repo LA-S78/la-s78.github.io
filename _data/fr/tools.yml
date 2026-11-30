@@ -1326,17 +1326,19 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs du site lorsqu''ils sont activés : un liquide qui se déplace dans le remplissage. Enregistré sur cet appareil.'
+  appearance_intro: 'L''aspect des commutateurs du site lorsqu''ils sont activés : un liquide en mouvement dans le remplissage. Enregistré sur cet appareil.'
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
   default: Par défaut
   reset: Retour au défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas autorisé le site à enregistrer ceci.
+  not_saved: Ce navigateur n'a pas permis au site d'enregistrer ces données.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_settle: Sédimentation
+  fx_filament: Filament de lanterne
+  fx_arc: Arc électrique
   fx_waves: Vagues
   fx_tide: Marée
   fx_calm: Surface calme
@@ -1348,3 +1350,4 @@ user_dashboard:
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
+  paint_blue: Bleu Arc

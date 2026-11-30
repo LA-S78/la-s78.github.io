@@ -1320,31 +1320,34 @@ sheet_list:
   linked: "{tab}, Zellen {range}"
 user_dashboard:
   page_title: Benutzer-Dashboard
-  intro: Deine persönlichen Einstellungen für die Seite, gespeichert auf diesem Gerät.
+  intro: Deine eigenen Einstellungen für die Seite, gespeichert auf diesem Gerät.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie aktiviert sind: eine Flüssigkeit, die sich in der Füllung bewegt. Auf diesem Gerät gespeichert.'
+  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie aktiviert sind: eine Flüssigkeit, die sich in die Füllung bewegt. Auf diesem Gerät gespeichert.'
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
   default: Standard
   reset: Zurück zum Standard
   saved: Auf diesem Gerät gespeichert.
-  not_saved: Dieser Browser hat das Speichern nicht zugelassen.
-  fx_still: Still
+  not_saved: Dieser Browser hat das Speichern durch die Seite nicht zugelassen.
+  fx_still: Statisch
   fx_bubbles: Blasen
   fx_settle: Absetzend
+  fx_filament: Laternenfaden
+  fx_arc: Stromlichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
   fx_ripple: Welliges Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Ätzendes Licht
+  fx_caustic: Kaustik
   fx_sweep: Lichtschweif
   paint_grad: Verlauf
   paint_light: Design hell
   paint_dark: Design dunkel
   paint_white: Weiß
+  paint_blue: Arc Blue
