@@ -202,7 +202,7 @@
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
       wrap.classList.add('is-open');
-      fit();
+      chooseSide();
       highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
       if (search) {
         search.value = '';
@@ -292,35 +292,65 @@
      * phone, with the keyboard up, most of it was hidden): below the box, or above it when
      * there's more room there, as tall as that room allows (320px at most, 120px at least).
      */
-    function fit() {
-      if (list.hidden) return;
+    /**
+     * Which side the list opens on is decided once, when it opens (owner report, 2026-11-30:
+     * deciding again on every scroll made it flip between above and below near the middle,
+     * including during its own smooth scroll). On a phone with a search box the keyboard is
+     * about to come up, so the choice already allows for it (about 45% of the screen).
+     */
+    let side = 'down';
+    function chooseSide() {
       const top = visibleTop();
-      const bottom = visibleBottom();
+      let bottom = visibleBottom();
+      const vv = window.visualViewport;
+      const keyboardUp = vv && vv.height < window.innerHeight * 0.8;
+      if (search && !keyboardUp && window.matchMedia?.('(pointer: coarse)').matches) {
+        bottom = Math.min(bottom, top + (bottom - top) * 0.55);
+      }
       const r = button.getBoundingClientRect();
       const below = bottom - r.bottom - 12;
       const above = r.top - top - 12;
       const want = Math.min(list.scrollHeight, 320);
-      const up = below < want && above > below;
-      wrap.classList.toggle('opens-up', up);
-      list.style.maxHeight = `${Math.max(120, Math.min(320, up ? above : below))}px`;
+      side = below < want && above > below ? 'up' : 'down';
+      wrap.classList.toggle('opens-up', side === 'up');
+      fit();
+    }
+    /** The room on the chosen side. An upward list ends at the box, so only the part of the
+     * box above the keyboard counts. Never changes the side. */
+    function room() {
+      const top = visibleTop();
+      const bottom = visibleBottom();
+      const r = button.getBoundingClientRect();
+      return side === 'up' ? Math.min(r.top, bottom) - top - 12 : bottom - r.bottom - 12;
+    }
+    function fit() {
+      if (list.hidden) return;
+      list.style.maxHeight = `${Math.max(120, Math.min(320, room()))}px`;
     }
     /**
-     * The keyboard came up or went. The list opens upwards when there's room above, so the
-     * page stays still; only when neither side has room is the page scrolled, smoothly and
-     * just far enough (owner report, 2026-11-30: snapping the box to the top was jarring).
+     * The keyboard came up or went. The page stays still when the list fits on its side;
+     * otherwise it scrolls smoothly and just far enough (owner report, 2026-11-30: snapping
+     * the box to the top was jarring). An upward list whose box is behind the keyboard has
+     * its box lifted above the keyboard, so the list's lower edge shows.
      */
     const ROOM = 200;
     function keyboardMoved() {
       if (list.hidden) return;
       const top = visibleTop();
+      const bottom = visibleBottom();
       const r = button.getBoundingClientRect();
-      const below = visibleBottom() - r.bottom - 12;
-      const above = r.top - top - 12;
       const want = Math.min(list.scrollHeight, ROOM);
-      if (below < want && above < want) {
-        const by = Math.min(want - below, r.top - top - 8);
-        if (by > 0) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
+      let by = 0;
+      if (side === 'down') {
+        const below = bottom - r.bottom - 12;
+        if (below < want) by = Math.min(want - below, r.top - top - 8);
+      } else if (r.bottom > bottom - 8) {
+        by = Math.min(r.bottom - (bottom - 8), r.top - top - 8);
+      } else {
+        const above = r.top - top - 12;
+        if (above < want) by = -Math.min(want - above, bottom - 8 - r.bottom);
       }
+      if (Math.abs(by) >= 1) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
       fit();
     }
     /** The nearest box that scrolls (a fullscreen card), else the page. */
