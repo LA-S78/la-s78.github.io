@@ -16,6 +16,24 @@
     document.documentElement.setAttribute('data-switch-paint', paint || 'grad');
   } catch (e) {}
 
+  // The warm-up as a switch turns on and the ember trail as it turns off
+  // (_css/style/86-switch-fx.css): the switch is marked for 0.6s when it's flipped. Every
+  // switch on every page, including ones added later.
+  document.addEventListener('change', (e) => {
+    const input = e.target;
+    if (!(input instanceof HTMLInputElement) || input.getAttribute('role') !== 'switch') return;
+    // A page that redraws its switches on a change (the chart editor's options) has already
+    // replaced this one: mark its replacement, found by its id, instead
+    const now = input.isConnected ? input : input.id && document.getElementById(input.id);
+    const sw = now && now.closest('.site-switch');
+    if (!sw) return;
+    sw.classList.remove('fx-on', 'fx-off');
+    void sw.offsetWidth; // so it plays again if flipped twice quickly
+    sw.classList.add(input.checked ? 'fx-on' : 'fx-off');
+    clearTimeout(sw._fxTimer);
+    sw._fxTimer = setTimeout(() => sw.classList.remove('fx-on', 'fx-off'), 600);
+  });
+
   // The phone's status bar (Android: the installed app's top bar; also the browser bar) takes
   // its colour from <meta name="theme-color">. (The navigation bar at the bottom does not: on
   // the owner's Android phone it keeps the installed app's manifest theme_color, whatever the

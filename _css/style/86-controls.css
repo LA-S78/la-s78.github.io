@@ -378,7 +378,9 @@
   /* a sunken track */
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
   cursor: pointer;
-  transition: background 0.25s ease;
+  /* only the colour (not the whole background, where the warm-up and ember are drawn), and
+     quickly, so the ember shows against the dark track (Gemini) */
+  transition: background-color 0.14s ease-out;
 }
 /* The knob: raised (shading and a shadow), the same colour on and off (owner, 2026-11-30) */
 :is(label, span).site-switch > input[type="checkbox"]::before {
@@ -392,11 +394,14 @@
   background: var(--text-muted);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.12));
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.4, 1);
+  /* springy: it runs a little past its stop and settles (owner, 2026-12-01; Gemini's timing) */
+  transition: transform 0.21s cubic-bezier(0.34, 1.38, 0.64, 1);
 }
 /* On: only the fill changes, to a medium shade of the theme colour */
 :is(label, span).site-switch > input[type="checkbox"]:checked {
-  background: color-mix(in srgb, var(--accent-color) 35%, var(--nav-bg));
+  /* Arc Blue sets its own dark blue (_css/style/86-switch-fx.css) */
+  background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 35%, var(--nav-bg)));
+  transition: background-color 0.18s ease-out;
 }
 :is(label, span).site-switch > input[type="checkbox"]:checked::before {
   transform: translateX(14px);
