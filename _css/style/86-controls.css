@@ -348,3 +348,76 @@
   white-space: normal;
   overflow: visible;
 }
+
+/* ==========================================================================
+   The site's on/off switch (owner, 2026-11-30): for a setting that's on or off
+   (Members can view, Show as a donut…); tick boxes stay for picking items from a list.
+   <label class="site-switch"><input type="checkbox" role="switch"> Text</label>
+   The checkbox itself is drawn as the switch, so the keyboard and screen readers reach it.
+   ========================================================================== */
+.site-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+label.site-switch > input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--nav-bg);
+  border: 1px solid var(--border-color);
+  /* a sunken track */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+/* The knob: raised (shading and a shadow), the same colour on and off (owner, 2026-11-30) */
+label.site-switch > input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(0, 0, 0, 0.12));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 0.22s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+/* On: only the fill changes, to a medium shade of the theme colour */
+label.site-switch > input[type="checkbox"]:checked {
+  background: color-mix(in srgb, var(--accent-color) 35%, var(--nav-bg));
+}
+label.site-switch > input[type="checkbox"]:checked::before {
+  transform: translateX(14px);
+}
+label.site-switch > input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+label.site-switch > input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  label.site-switch > input[type="checkbox"],
+  label.site-switch > input[type="checkbox"]::before {
+    transition: none;
+  }
+}
+
+/* Tick boxes (picking items from a list) in the theme's colour, not the browser's blue */
+input[type="checkbox"]:not([role="switch"]),
+input[type="radio"] {
+  accent-color: var(--accent-color);
+}

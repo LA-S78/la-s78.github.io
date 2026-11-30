@@ -575,7 +575,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         </div>
         <div id="caravan-body"${caravanOpen ? '' : ' hidden'}>
         ${leader ? `<div class="dash-cv-bar">
-          <label class="dash-check"><input type="checkbox" id="cv-members"${c.membersCanView ? ' checked' : ''}> ${ic('users')}${escapeHtml(t('caravan.members_can_view'))}</label>
+          <label class="dash-check site-switch"><input type="checkbox" role="switch" id="cv-members"${c.membersCanView ? ' checked' : ''}> ${ic('users')}${escapeHtml(t('caravan.members_can_view'))}</label>
           <span class="dash-cv-actions">
             <button type="button" class="dash-icon-btn" data-cv="copy">${ic('clipboard')}${escapeHtml(t('caravan.copy_status'))}</button>
             <button type="button" class="dash-icon-btn" data-cv="new-week">${ic('refresh')}${escapeHtml(t('caravan.new_week'))}</button>
@@ -1588,7 +1588,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           </div>
           <div class="dash-muted dash-small" id="ed-sheet-status" aria-live="polite"></div>
           <div class="dash-tabs-box" id="ed-tabs-box" hidden>
-            <label class="dash-check"><input type="checkbox" id="ed-tabs-on"${w.source && w.source.tabs ? ' checked' : ''}> ${e('tabs_on')}</label>
+            <label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-tabs-on"${w.source && w.source.tabs ? ' checked' : ''}> ${e('tabs_on')}</label>
             <div class="dash-two" id="ed-tabs-opts"${w.source && w.source.tabs ? '' : ' hidden'}>
               <div><label for="ed-tabs-pattern">${e('tabs_pattern')}</label>
                 <input type="text" id="ed-tabs-pattern" maxlength="40" value="${escapeHtml((w.source && w.source.tabs && w.source.tabs.pattern) || '')}"></div>
@@ -1667,7 +1667,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           const swap = multi && Boolean(o.swap);
           html += `<label for="ed-label">${e(swap ? 'labels_swapped' : 'labels')}</label>${colSelect('ed-label', o.labelCol)}`;
           if (multi) {
-            html += `<label class="dash-check"><input type="checkbox" id="ed-swap"${swap ? ' checked' : ''}> ${e(w.type === 'line' ? 'swap_line' : 'swap_bar')}</label>`;
+            html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-swap"${swap ? ' checked' : ''}> ${e(w.type === 'line' ? 'swap_line' : 'swap_bar')}</label>`;
             html += `<p class="dash-help">${e('swap_help')}</p>`;
           }
           if (swap) {
@@ -1713,21 +1713,21 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
                 .join('')}</select></div></div>`;
             if (o.order === 'asc') html += `<p class="dash-help">${e('order_asc_help')}</p>`;
             // Compare for viewers (owner, 2026-11-23: useful for some charts, not all)
-            html += `<label class="dash-check"><input type="checkbox" id="ed-compare"${o.compare ? ' checked' : ''}> ${e('compare')}</label>`;
+            html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-compare"${o.compare ? ' checked' : ''}> ${e('compare')}</label>`;
           }
-          html += `<label class="dash-check"><input type="checkbox" id="ed-vertical"${o.vertical ? ' checked' : ''}> ${e(o.stacked ? 'vertical' : 'vertical_leaderboard')}</label>`;
-          html += `<label class="dash-check"><input type="checkbox" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e((o.valueCols || []).length > 1 ? 'traffic_columns' : 'traffic_size')}</label>`;
-          if (o.scale) html += `<label class="dash-check dash-sub"><input type="checkbox" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_reverse')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-vertical"${o.vertical ? ' checked' : ''}> ${e(o.stacked ? 'vertical' : 'vertical_leaderboard')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e((o.valueCols || []).length > 1 ? 'traffic_columns' : 'traffic_size')}</label>`;
+          if (o.scale) html += `<label class="dash-check dash-sub site-switch"><input type="checkbox" role="switch" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_reverse')}</label>`;
         }
-        if (w.type === 'pie') html += `<label class="dash-check"><input type="checkbox" id="ed-donut"${o.donut !== false ? ' checked' : ''}> ${e('donut')}</label>`;
+        if (w.type === 'pie') html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-donut"${o.donut !== false ? ' checked' : ''}> ${e('donut')}</label>`;
         // Compare on a pie, or a line chart with a row per name (swapped) (owner, 2026-11-23)
         if (w.type === 'pie' || (w.type === 'line' && o.swap))
-          html += `<label class="dash-check"><input type="checkbox" id="ed-compare"${o.compare ? ' checked' : ''}> ${e(w.type === 'pie' ? 'compare_pie' : 'compare_line')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-compare"${o.compare ? ' checked' : ''}> ${e(w.type === 'pie' ? 'compare_pie' : 'compare_line')}</label>`;
         if (w.type === 'progress') {
           html += `<label for="ed-target">${e('target')}</label><input type="text" inputmode="decimal" id="ed-target" value="${o.target ?? ''}" placeholder="${e('target_example')}">`;
           html += `<label for="ed-targetcol">${e('target_column')}</label>${colSelect('ed-targetcol', o.targetCol ?? '', { none: e('use_number_above') })}`;
-          html += `<label class="dash-check"><input type="checkbox" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e('traffic_target')}</label>`;
-          if (o.scale) html += `<label class="dash-check dash-sub"><input type="checkbox" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_target_reverse')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e('traffic_target')}</label>`;
+          if (o.scale) html += `<label class="dash-check dash-sub site-switch"><input type="checkbox" role="switch" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_target_reverse')}</label>`;
         }
         if (w.type === 'table') {
           html += `<label for="ed-hlcol">${e('highlight_where')}</label>${colSelect('ed-hlcol', o.highlightCol ?? '', { none: e('no_highlight') })}`;

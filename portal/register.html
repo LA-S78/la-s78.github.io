@@ -106,8 +106,8 @@ strings: [register]
 
           <!-- Opt-in: reminders of server-wide (Steward) events in this alert channel too -->
           <div class="portal-field">
-            <label class="cal-check-label" for="reg-server-alerts">
-              <input type="checkbox" id="reg-server-alerts" name="server_event_alerts" />
+            <label class="cal-check-label site-switch" for="reg-server-alerts">
+              <input type="checkbox" id="reg-server-alerts" name="server_event_alerts" role="switch" />
               {{ "register.server_alerts" | t }}
             </label>
             <div class="portal-hint">{{ "register.server_alerts_help" | t }}</div>

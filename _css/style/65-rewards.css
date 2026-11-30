@@ -48,51 +48,6 @@
   padding: 0 6px;
 }
 
-.toggle-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  user-select: none;
-}
-
-.toggle-switch input {
-  display: none;
-}
-
-.switch-slider {
-  width: 32px;
-  height: 18px;
-  background: var(--nav-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
-  position: relative;
-  transition: all 0.2s ease;
-}
-
-.switch-slider::before {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  background: var(--text-muted);
-  border-radius: 50%;
-  transition: all 0.2s ease;
-}
-
-.toggle-switch input:checked + .switch-slider {
-  background: rgba(var(--active-theme), 0.3);
-  border-color: var(--accent-color);
-}
-
-.toggle-switch input:checked + .switch-slider::before {
-  transform: translateX(14px);
-  background: var(--accent-color);
-  box-shadow: 0 0 6px rgba(var(--active-theme-bright), 0.8);
-}
-
 .rewards-tier-list {
   display: flex;
   flex-direction: column;

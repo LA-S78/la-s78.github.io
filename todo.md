@@ -2,10 +2,11 @@
 
 # 📋 Roadmap
 
-_Last tidied: 29 November 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
+_Last tidied: 30 November 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
 
 ## ⭐ Top priorities
 
+- [ ] **Dropdowns inside a short box that hides its overflow** (owner, 2026-11-30; #380). A site dropdown (`js/site-select.js`) inside a box that cuts off what overflows it, and that's too short to hold any list (tested: 70px), can't show its list: scrolling can't make the box taller. The fix is to draw the open list outside the box (on top of the page, placed against the button), and to keep the keyboard, scrolling and tap-outside behaviour the same. The site has no such dropdown today (its clipping boxes are whole sections), so it's a guard for later ones.
 - [ ] **Map: 4 corner landmarks** (maintainer review, 2026-11-20). The coordinate warp (`js/map-coords.js`) is pinned to five cities and the Capitol's corners; outside them it extrapolates, so markers near the map's edges and corners may drift. **Owner:** read the in-game X/Y of 4 recognisable spots near the NW, NE, SW and SE corners (a territory's corner or a landmark), and where each is on our map. Then they're added as anchor points, and edge positions are clamped onto the map.
 - [x] **Disclaimer** (maintainer review, 2026-11-20; done 2026-11-22, #288): a short, unobtrusive note (footer or About) that the site is an unofficial community project, that the game's artwork belongs to its rights holders, and crediting the Last Asylum Tracker for game data. **Owner:** where it goes and what it says.
 
