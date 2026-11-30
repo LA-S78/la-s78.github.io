@@ -1320,8 +1320,31 @@ sheet_list:
   linked: "{tab}, celdas {range}"
 user_dashboard:
   page_title: Panel de usuario
-  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
+  intro: Tus ajustes para el sitio, guardados en este dispositivo.
   sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
-  appearance_soon: 'Próximamente: elige cómo se ven los interruptores del sitio, con un relleno líquido en los colores de tu tema.'
+  fold_show: Mostrar
+  fold_hide: Ocultar
+  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están activos: un líquido moviéndose en el relleno. Guardado en este dispositivo.'
+  try_it: Probar
+  fill: Relleno
+  colour: Color
+  default: Predeterminado
+  reset: Volver al predeterminado
+  saved: Guardado en este dispositivo.
+  not_saved: Este navegador no permitió que el sitio lo guardara.
+  fx_still: Quieto
+  fx_bubbles: Burbujas
+  fx_settle: Asentamiento
+  fx_waves: Olas
+  fx_tide: Marea
+  fx_calm: Superficie en calma
+  fx_ripple: Luz ondulada
+  fx_deep: Agua profunda
+  fx_caustic: Cáusticas
+  fx_sweep: Barrido de luz
+  paint_grad: Degradado
+  paint_light: Tema claro
+  paint_dark: Tema oscuro
+  paint_white: Blanco
