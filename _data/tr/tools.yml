@@ -1318,3 +1318,10 @@ sheet_list:
   pick_first: Önce ızgara içindeki listeyi sürükleyin.
   change: Listenin tablonuzdaki yeri
   linked: "{tab}, {range} hücreleri"
+user_dashboard:
+  page_title: Kullanıcı Paneli
+  intro: Bu cihazda kayıtlı, siteye özel ayarlarınız.
+  sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
+  sign_in: Discord ile giriş yap
+  appearance: Görünüm
+  appearance_soon: 'Yakında: Sitenin anahtarlarının temanızın renkleriyle sıvı dolgulu şekilde nasıl görüneceğini seçin.'

@@ -190,10 +190,12 @@ identity:
   sign_in_again: Se reconnecter
   refresh: Actualiser l'accès
   sign_out: Se déconnecter
-  force_update: Mettre à jour l'app
+  force_update: Mettre à jour l'application
   force_updating: Mise à jour…
   dashboard: Tableau de bord de l'Alliance
   steward_tools: Outils de l'Intendant
+  user_dashboard: Tableau de bord utilisateur
+  close: Fermer
   role_steward: Intendant
   role_r5: R5
   role_r4: R4
@@ -217,4 +219,4 @@ identity:
   expires_today: La connexion expire aujourd'hui
   found_role_id: trouvé par ID de rôle
   found_role_name: trouvé par nom de rôle
-  found_nickname: trouvé par pseudo
+  found_nickname: trouvé par surnom

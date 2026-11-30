@@ -1318,3 +1318,10 @@ sheet_list:
   pick_first: Trascina prima sulla lista nella griglia.
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
+user_dashboard:
+  page_title: Dashboard utente
+  intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
+  sign_in_needed: Accedi con Discord per vedere la tua dashboard.
+  sign_in: Accedi con Discord
+  appearance: Aspetto
+  appearance_soon: 'Prossimamente: scegli l''aspetto degli interruttori del sito, con un riempimento fluido nei colori del tuo tema.'

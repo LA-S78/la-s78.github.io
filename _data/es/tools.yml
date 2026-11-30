@@ -1318,3 +1318,10 @@ sheet_list:
   pick_first: Arrastra primero sobre la lista en la cuadrícula.
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
+user_dashboard:
+  page_title: Panel de usuario
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
+  sign_in_needed: Inicia sesión con Discord para ver tu panel.
+  sign_in: Iniciar sesión con Discord
+  appearance: Apariencia
+  appearance_soon: 'Próximamente: elige cómo se ven los interruptores del sitio, con un relleno líquido en los colores de tu tema.'

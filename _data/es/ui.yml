@@ -190,11 +190,13 @@ identity:
   sign_in_again: Iniciar sesión de nuevo
   refresh: Actualizar acceso
   sign_out: Cerrar sesión
-  force_update: Actualizar aplicación
+  force_update: Actualizar app
   force_updating: Actualizando…
   dashboard: Panel de Alianza
-  steward_tools: Herramientas de Administrador
-  role_steward: Administrador
+  steward_tools: Herramientas de Steward
+  user_dashboard: Panel de usuario
+  close: Cerrar
+  role_steward: Steward
   role_r5: R5
   role_r4: R4
   role_officer: Oficial
@@ -204,17 +206,17 @@ identity:
   alliance_label: Alianza
   alliance_none: ninguna
   access_title: Tu acceso
-  access_view: Ver el mapa en tiempo real, horarios y clasificaciones
-  access_draft: Redactar planes en el Modo Planificador
-  access_join: Únete al servidor de Discord NAP para obtener más acceso
+  access_view: Ver el mapa en vivo, horarios y clasificaciones
+  access_draft: Redactar planes en modo Planificador
+  access_join: Únete al servidor Discord de NAP para más acceso
   access_ask_leader: Pide a tu R4 o R5 que envíen tus planes como propuestas
   access_send: Enviar propuestas para el mapa, clasificaciones, lista negra y recompensas (5 al día)
   access_send_unlimited: Enviar propuestas sin límite diario
   access_approve: Aprobar o rechazar propuestas en Discord
   access_expired: Tu inicio de sesión ha caducado. Inicia sesión de nuevo para enviar propuestas.
-  expires_days: La sesión caduca en {n} días
-  expires_one: La sesión caduca en 1 día
-  expires_today: La sesión caduca hoy
+  expires_days: El inicio de sesión caduca en {n} días
+  expires_one: El inicio de sesión caduca en 1 día
+  expires_today: El inicio de sesión caduca hoy
   found_role_id: encontrado por ID de rol
   found_role_name: encontrado por nombre de rol
   found_nickname: encontrado por apodo

@@ -1318,3 +1318,10 @@ sheet_list:
   pick_first: Faites glisser sur la liste dans la grille d'abord.
   change: Où se trouve la liste dans votre feuille
   linked: "{tab}, cellules {range}"
+user_dashboard:
+  page_title: Tableau de bord utilisateur
+  intro: Vos paramètres personnels pour le site, enregistrés sur cet appareil.
+  sign_in_needed: Connectez-vous avec Discord pour voir votre tableau de bord.
+  sign_in: Se connecter avec Discord
+  appearance: Apparence
+  appearance_soon: 'À venir : choisissez l''aspect des interrupteurs du site, avec un remplissage liquide aux couleurs de votre thème.'

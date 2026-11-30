@@ -1318,3 +1318,10 @@ sheet_list:
   pick_first: Ziehe zuerst über die Liste im Raster.
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
+user_dashboard:
+  page_title: Benutzer-Dashboard
+  intro: Deine persönlichen Einstellungen für die Seite, gespeichert auf diesem Gerät.
+  sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
+  sign_in: Mit Discord anmelden
+  appearance: Erscheinungsbild
+  appearance_soon: 'Demnächst: Wähle, wie die Schalter der Seite aussehen sollen, mit einer flüssigen Füllung in deinen Themenfarben.'
