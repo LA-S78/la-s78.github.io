@@ -1842,3 +1842,14 @@ body.dash-full-open {
     0 -10px 16px -6px rgba(0, 0, 0, 0.55),
     0 24px 0 0 var(--card-bg-solid, var(--bg-color));
 }
+/* The panel around a fullscreen card: its blur, transform and will-change would make the
+   card's "fixed" relative to the panel instead of the window (iPhones, which fill the window
+   rather than going fullscreen, showed it 110px down under the header) */
+body.dash-full-open .content-pane:has(.dash-card.is-full) {
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  animation: none !important;
+}
