@@ -182,17 +182,29 @@
     const head = el('div', 'id-pop-head');
     const who = el('div', 'id-pop-who');
     who.append(el('div', 'id-pop-name', id.name), allianceLine(id, t));
-    head.append(avatarImg(id.avatar, 'id-avatar id-avatar--large'), who);
+    // A close button in the corner (owner request, 2026-11-30): a tap outside and Escape still
+    // close it too, but on a phone the card covers most of the page.
+    const close = el('button', 'id-pop-close');
+    close.type = 'button';
+    close.dataset.idAction = 'close';
+    close.setAttribute('aria-label', t.close || 'Close');
+    close.innerHTML = '&times;';
+    head.append(avatarImg(id.avatar, 'id-avatar id-avatar--large'), who, close);
     const badgeRow = el('div', 'id-pop-badges');
     if (id.steward) badgeRow.append(badge('steward', t));
     badgeRow.append(badge(id.tier, t, { officer: id.officer }));
     pop.append(head, badgeRow);
 
-    pop.append(el('div', 'id-pop-title', t.access_title));
+    // What this rank can do: folded away, as it's rarely needed (owner request, 2026-11-30),
+    // except when the login has expired, as that line says what to do about it.
+    const access = el('details', 'id-pop-access-box');
+    const summary = el('summary', 'id-pop-title', t.access_title);
     const list = el('ul', 'id-pop-access');
-    for (const key of ACCESS[id.steward ? 'steward' : id.tier])
-      list.append(el('li', key === 'access_expired' ? 'is-warning' : '', t[key]));
-    pop.append(list);
+    const keys = ACCESS[id.steward ? 'steward' : id.tier];
+    for (const key of keys) list.append(el('li', key === 'access_expired' ? 'is-warning' : '', t[key]));
+    access.open = keys.includes('access_expired');
+    access.append(summary, list);
+    pop.append(access);
 
     // The alliance's dashboard (portal/dashboard.html): for signed-in members of an alliance,
     // and Stewards (who can look at any alliance's).
@@ -203,6 +215,14 @@
       dash.setAttribute('data-turbo', 'false');
       pop.append(dash);
     }
+
+    // The signed-in person's own page (portal/user.html; owner request, 2026-11-30): their
+    // settings for the site, such as its appearance. Signed-in people only.
+    const mine = el('a', 'id-pop-link');
+    mine.innerHTML = withIcon('user', t.user_dashboard || 'User Dashboard');
+    mine.href = '/user.html';
+    mine.setAttribute('data-turbo', 'false'); // a portal page, loaded in full like the others
+    pop.append(mine);
 
     // The Stewards' own page (portal/steward.html; owner request, 2026-11-20)
     if (id.steward && id.tier !== 'guest' && id.tier !== 'expired') {
@@ -266,6 +286,10 @@
       // Discord skips its "Authorize" screen for someone who already allowed the site.
       if (action === 'refresh') window.triggerDiscordLogin?.({ quiet: true });
       if (action === 'sign-out') window.triggerLogout?.();
+      if (action === 'close') {
+        setOpen(root, false);
+        pill.focus();
+      }
       if (action === 'force-update') {
         const btn = e.target.closest('[data-id-action]');
         btn.disabled = true;

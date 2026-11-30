@@ -228,6 +228,8 @@ identity:
   force_updating: "Updating…"
   dashboard: "Alliance Dashboard"
   steward_tools: "Steward Tools"
+  user_dashboard: "User Dashboard"
+  close: "Close"
   role_steward: "Steward"
   role_r5: "R5"
   role_r4: "R4"

@@ -397,6 +397,69 @@ html.kb-open footer {
   gap: 6px;
   margin-top: 10px;
 }
+/* The close button, in the card's top corner */
+.id-pop-head {
+  position: relative;
+  padding-right: 28px;
+}
+.id-pop-close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  cursor: pointer;
+}
+.id-pop-close:hover {
+  color: var(--text-main);
+  background: var(--overlay-5);
+  transform: none;
+}
+.id-pop-close:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+/* "Your access": folded, opened with a tap on its title */
+.id-pop-access-box {
+  margin-top: 12px;
+}
+.id-pop-access-box > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.id-pop-access-box > summary::-webkit-details-marker {
+  display: none;
+}
+.id-pop-access-box > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+.id-pop-access-box[open] > summary::after {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.id-pop-access-box > summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 .id-pop-title {
   margin-top: 12px;
   font-size: 0.7rem;
