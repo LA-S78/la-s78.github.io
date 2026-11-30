@@ -253,6 +253,29 @@
         vkWas = null;
       }
     }
+    /**
+     * The top of what can be seen: the visible part of the page, under anything pinned to the
+     * top of the screen over it (the site's header; owner report, 2026-11-30: a list opening
+     * upwards slid under it). A pinned box the dropdown is inside (a fullscreen card) doesn't
+     * count.
+     */
+    function visibleTop() {
+      const vv = window.visualViewport;
+      let top = vv ? vv.offsetTop : 0;
+      const x = button.getBoundingClientRect().left + 8;
+      for (const el of document.elementsFromPoint(x, top + 1)) {
+        if (wrap.contains(el)) continue;
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          if (a.contains(wrap)) break;
+          const pos = getComputedStyle(a).position;
+          if (pos === 'fixed' || pos === 'sticky') {
+            top = Math.max(top, a.getBoundingClientRect().bottom);
+            break;
+          }
+        }
+      }
+      return top;
+    }
     /** The bottom of what can be seen: the visible part of the page, above the keyboard. */
     function visibleBottom() {
       const vv = window.visualViewport;
@@ -269,8 +292,7 @@
      */
     function fit() {
       if (list.hidden) return;
-      const vv = window.visualViewport;
-      const top = vv ? vv.offsetTop : 0;
+      const top = visibleTop();
       const bottom = visibleBottom();
       const r = button.getBoundingClientRect();
       const below = bottom - r.bottom - 12;
@@ -288,8 +310,7 @@
     const ROOM = 200;
     function keyboardMoved() {
       if (list.hidden) return;
-      const vv = window.visualViewport;
-      const top = vv ? vv.offsetTop : 0;
+      const top = visibleTop();
       const r = button.getBoundingClientRect();
       const below = visibleBottom() - r.bottom - 12;
       const above = r.top - top - 12;
