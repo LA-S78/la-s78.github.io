@@ -48,6 +48,7 @@ strings: [register]
             class="slot-input"
             placeholder="{{ "register.example" | t: "id", "1333913822980735048" }}"
             pattern="^\d{17,20}$"
+            data-error="{{ "register.bad_guild" | t }}"
             required
           />
           <div class="portal-hint" data-th="register.guild_help" data-th-strong="copy:register.copy_server_id admin:register.administrator manage:register.manage_server"></div>
@@ -69,7 +70,7 @@ strings: [register]
             <label for="reg-alert-channel" class="portal-label">
               {{ "register.alert_channel" | t }} <span class="portal-req">*</span>
             </label>
-            <select id="pick-reg-alert-channel" class="slot-input reg-pick" data-site-select data-search="{{ "register.search" | t }}" data-search-none="{{ "register.search_none" | t }}" data-for="reg-alert-channel" aria-label="{{ "register.alert_channel" | t }}" hidden></select>
+            <select id="pick-reg-alert-channel" class="slot-input reg-pick" data-site-select data-search="{{ "register.search" | t }}" data-search-none="{{ "register.search_none" | t }}" data-for="reg-alert-channel" aria-label="{{ "register.alert_channel" | t }}" data-error-missing="{{ "register.pick_alert_channel" | t }}" hidden></select>
             <input
               type="text"
               id="reg-alert-channel"
@@ -78,6 +79,7 @@ strings: [register]
               placeholder="{{ "register.example" | t: "id", "1198765432109876543" }}"
               pattern="^\d{17,20}$"
               title="{{ "register.channel_id_title" | t }}"
+              data-error="{{ "register.bad_alert_channel" | t }}"
               required
             />
             <div class="portal-hint" data-th="register.alert_channel_help" data-th-strong="copy:register.copy_channel_id"></div>
@@ -97,6 +99,7 @@ strings: [register]
               placeholder="{{ "register.alert_role_placeholder" | t }}"
               pattern="^\d{17,20}$"
               title="{{ "register.role_id_title" | t }}"
+              data-error="{{ "register.bad_alert_role" | t }}"
             />
             <div class="portal-hint" data-th="register.alert_role_help" data-th-strong="copy:register.copy_role_id" data-th-code="example:@War-Alerts everyone:@everyone"></div>
           </div>
@@ -373,6 +376,9 @@ strings: [register]
         const input = document.getElementById(select.dataset.for);
         select.hidden = !on;
         input.hidden = on;
+        // A message under the one being hidden would be left behind
+        siteFieldError.clear(input);
+        siteFieldError.clear(select);
         // The ID box is what's sent; the list only writes into it
         input.required = !on && input.id !== "reg-alert-role";
         select.required = on && input.id !== "reg-alert-role";
@@ -477,18 +483,25 @@ strings: [register]
 
       const delegatedRoles = splitNames(rolesInput.value);
 
+      // Shown under the field (the form's own checks usually catch these first)
+      const shown = (id) => {
+        const pick = document.querySelector(`select[data-for="${id}"]`);
+        return pick && !pick.hidden ? pick : document.getElementById(id);
+      };
+      siteNote.clear(btn);
       if (!/^\d{17,20}$/.test(guildId)) {
-        window.siteDialog.notice(t("register.bad_guild"), { tone: 'bad' });
+        siteFieldError(document.getElementById("input-guild-id"), t("register.bad_guild"));
         return;
       }
 
       if (!/^\d{17,20}$/.test(alertChannelId)) {
-        window.siteDialog.notice(t("register.bad_alert_channel"), { tone: 'bad' });
+        const field = shown("reg-alert-channel");
+        siteFieldError(field, t(field.tagName === "SELECT" ? "register.pick_alert_channel" : "register.bad_alert_channel"));
         return;
       }
 
       if (alertRoleId && !/^\d{17,20}$/.test(alertRoleId)) {
-        window.siteDialog.notice(t("register.bad_alert_role"), { tone: 'bad' });
+        siteFieldError(shown("reg-alert-role"), t("register.bad_alert_role"));
         return;
       }
 
@@ -535,7 +548,8 @@ strings: [register]
           ${warnings ? `<br>${warnings}` : ""}
         `;
       } catch (err) {
-        window.siteDialog.notice(t("register.error", { error: err.message }), { tone: 'bad' });
+        // Above the button, where the person is looking
+        siteNote(btn, t("register.error", { error: err.message }));
         btn.disabled = false;
         btn.textContent = t("register.submit");
       }

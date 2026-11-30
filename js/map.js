@@ -973,9 +973,10 @@ export function promptTerritoryAssignment(cityId, svgRoot = null) {
     // could mean two alliances (ravn: RâvN or RÂVN) assigns nothing: type it exactly.
     const unsure = ambiguousTags(Object.keys(alliances), customOwner);
     if (unsure.length) {
-      window.siteDialog.notice(
+      // Under the box it was typed in
+      window.siteFieldError(
+        overrideInput,
         tm('tag_ambiguous', { tag: customOwner, options: unsure.map((t) => `[${t}]`).join(', ') }),
-        { tone: 'warn' },
       );
       return;
     }

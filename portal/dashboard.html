@@ -823,8 +823,9 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         renderRoster();
         renderCaravan();
       } catch (err) {
-        window.siteDialog.notice(err.message, { tone: 'bad' });
         renderRoster();
+        // Under the roster card's top line, where Refresh was pressed
+        siteNote($('dash-roster').querySelector('.dash-cv-top'), err.message, { place: 'after' });
       }
     }
 
@@ -975,7 +976,12 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           data.dashboard.settings = settings;
           cvNewKey = create ? out.key : '';
         } catch (err) {
-          window.siteDialog.notice(err.message, { tone: 'bad' });
+          renderCaravan();
+          // In the rotor's own message line, under the key buttons
+          const box = $('cv-error');
+          if (box) box.textContent = t('common.not_saved', { error: err.message });
+          else window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
+          return;
         }
         return renderCaravan();
       }
@@ -1520,7 +1526,16 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         remember();
         return '';
       } catch (err) {
-        if (!change.widget && !quiet) window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
+        if (!change.widget && !quiet) {
+          // On the card that was moved, synced or deleted, under its title
+          const key = change.id || change.key;
+          const card = key ? [...document.querySelectorAll('#dash-widgets [data-key]')].find((c) => c.dataset.key === key) : null;
+          const head = card?.querySelector(':scope > .dash-widget-head, :scope > .dash-cv-top');
+          const text = t('common.not_saved', { error: err.message });
+          if (head) siteNote(head, text, { place: 'after' });
+          else if (card) siteNote(card, text, { place: 'prepend' });
+          else window.siteDialog.notice(text, { tone: 'bad' });
+        }
         return err.message;
       }
     }
