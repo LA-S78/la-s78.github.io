@@ -27,7 +27,23 @@ strings: [user_dashboard]
   <div id="ud-body" hidden>
     <section class="ud-card" aria-labelledby="ud-appearance-title">
       <h3 class="ud-card-title" id="ud-appearance-title">{% include ui-icon.html name="palette" %}{{ "user_dashboard.appearance" | t }}</h3>
-      <p class="ud-note">{{ "user_dashboard.appearance_soon" | t }}</p>
+      <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
+
+      <!-- Try it: a real switch, drawn as every switch on the site will be -->
+      <div class="ud-try">
+        <label class="site-switch" for="ud-try"><input type="checkbox" id="ud-try" role="switch" checked> {{ "user_dashboard.try_it" | t }}</label>
+      </div>
+
+      <h4 class="ud-sub" id="ud-fx-title">{{ "user_dashboard.fill" | t }}</h4>
+      <div class="ud-fx-grid" role="radiogroup" aria-labelledby="ud-fx-title" id="ud-fx"></div>
+
+      <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
+      <div class="ud-paint" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
+
+      <div class="ud-foot">
+        <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
+        <span class="ud-saved" id="ud-saved" role="status"></span>
+      </div>
     </section>
   </div>
 </div>
@@ -51,10 +67,62 @@ strings: [user_dashboard]
     color: var(--accent-text);
   }
   .ud-note { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+  .ud-sub {
+    margin: 16px 0 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .ud-try {
+    margin-top: 12px;
+    padding: 10px 12px;
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+  .ud-fx-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 8px;
+  }
+  /* One choice: its name, and a switch showing that fill (switched on, not a control) */
+  .ud-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    color: var(--text-main);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .ud-option:hover { border-color: color-mix(in srgb, var(--accent-color) 60%, var(--border-color)); transform: none; }
+  .ud-option[aria-checked="true"] {
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 12%, var(--nav-bg));
+  }
+  .ud-option:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-option-name { min-width: 0; overflow-wrap: anywhere; }
+  .ud-option-name small { display: block; color: var(--text-muted); font-size: 0.72rem; }
+  .ud-option .site-switch { pointer-events: none; }
+  .ud-paint { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ud-paint .ud-option { flex: 1 1 130px; }
+  .ud-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+  .ud-saved { font-size: 0.82rem; color: var(--text-muted); }
 </style>
 
 <script>
   (() => {
+    const t = window.t ? (k, v) => window.t(`user_dashboard.${k}`, v) : (k) => k;
     // Signed in: a Discord name is stored (js/main.js); signed out: ask to sign in.
     const show = () => {
       const name = localStorage.getItem('auth-username');
@@ -67,5 +135,74 @@ strings: [user_dashboard]
       if (e.key === 'auth-username') show();
     });
     show();
+
+    // ---- Appearance: the switches' liquid fill (_css/style/86-switch-fx.css) ----
+    // Saved on this device; js/theme-init.js puts it on <html> before each page draws.
+    const DEFAULT = { fx: 'bubbles', paint: 'grad' };
+    const FILLS = ['still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep'];
+    const PAINTS = ['grad', 'light', 'dark', 'white'];
+    const root = document.documentElement;
+    const read = (key, fallback) => {
+      try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+    };
+    let fx = read('switch-fx', DEFAULT.fx);
+    let paint = read('switch-paint', DEFAULT.paint);
+    const esc = window.escapeHtml || ((s) => String(s));
+    // A switch showing a fill, switched on: shown, not a control
+    const preview = (attrs) =>
+      `<span class="site-switch" ${attrs} aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
+    const option = (kind, value, current, nameKey, attrs) => {
+      const isDefault = DEFAULT[kind] === value;
+      return `<button type="button" class="ud-option" role="radio" data-kind="${kind}" data-value="${value}" aria-checked="${value === current}" tabindex="${value === current ? 0 : -1}">
+        <span class="ud-option-name">${esc(t(nameKey))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(attrs)}</button>`;
+    };
+    const draw = () => {
+      // Each fill shown in the chosen colouring; each colouring shown with the chosen fill
+      document.getElementById('ud-fx').innerHTML = FILLS.map((f) => option('fx', f, fx, `fx_${f}`, `data-switch-fx="${f}"`)).join('');
+      document.getElementById('ud-paint').innerHTML = PAINTS.map((p) => option('paint', p, paint, `paint_${p}`, `data-switch-paint="${p}"`)).join('');
+    };
+    const save = () => {
+      root.setAttribute('data-switch-fx', fx);
+      root.setAttribute('data-switch-paint', paint);
+      try {
+        localStorage.setItem('switch-fx', fx);
+        localStorage.setItem('switch-paint', paint);
+        document.getElementById('ud-saved').textContent = t('saved');
+      } catch (e) {
+        document.getElementById('ud-saved').textContent = t('not_saved');
+      }
+      draw();
+      // Settling sloshes as it's switched on: replay it on the try-it switch
+      const tryIt = document.getElementById('ud-try');
+      if (tryIt.checked) {
+        tryIt.checked = false;
+        requestAnimationFrame(() => requestAnimationFrame(() => (tryIt.checked = true)));
+      }
+    };
+    const pick = (b) => {
+      if (b.dataset.kind === 'fx') fx = b.dataset.value;
+      else paint = b.dataset.value;
+      save();
+      document.querySelector(`.ud-option[data-kind="${b.dataset.kind}"][data-value="${b.dataset.value}"]`)?.focus();
+    };
+    document.getElementById('ud-body').addEventListener('click', (e) => {
+      const b = e.target.closest('.ud-option');
+      if (b) pick(b);
+    });
+    // Arrow keys move between the choices in a group, as in any radio group
+    document.getElementById('ud-body').addEventListener('keydown', (e) => {
+      const b = e.target.closest('.ud-option');
+      if (!b || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
+      e.preventDefault();
+      const group = [...b.parentElement.querySelectorAll('.ud-option')];
+      const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+      pick(group[(group.indexOf(b) + step + group.length) % group.length]);
+    });
+    document.getElementById('ud-reset').addEventListener('click', () => {
+      fx = DEFAULT.fx;
+      paint = DEFAULT.paint;
+      save();
+    });
+    draw();
   })();
 </script>
