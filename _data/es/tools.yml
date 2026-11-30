@@ -2,7 +2,7 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78 es un proyecto comunitario hecho por fans para el juego Last Asylum: Plague. No es un sitio web oficial de 37Games y no está afiliado con Last Asylum: Plague. Los nombres y el arte del juego pertenecen a sus respectivos dueños. Datos del juego en vivo de {tracker}.'
+  disclaimer: 'LA-S78 es un proyecto comunitario hecho por fans para el juego Last Asylum: Plague. No es un sitio web oficial de 37Games y no está afiliado con Last Asylum: Plague. Los nombres del juego y las ilustraciones pertenecen a sus respectivos dueños. Datos del juego en vivo del {tracker}.'
   sign_in_discord: Iniciar sesión con Discord
   sign_in_again: Iniciar sesión de nuevo
   not_saved: 'No guardado: {error}'
@@ -24,12 +24,16 @@ common:
   off_week: Semana de descanso
   kw_week: Semana de Guerra de Reinos {n}
   copy: Copiar
-  set_one: Encomienda del Rey
-  set_two: Recompensa de Rey de la Batalla
+  ok: OK
+  close: Cerrar
+  copy_title: Copiar esto
+  copy_hint: 'No se permite copiar aquí: selecciona el texto y cópialo tú mismo.'
+  set_one: Encomio del Rey
+  set_two: Recompensa del Rey de la Batalla
   chests:
     commanders_will: Voluntad del Comandante
-    loyal_servant: Siervo Leal
-    followers_heart: Corazón de Seguidor
+    loyal_servant: Sirviente Leal
+    followers_heart: Corazón del Seguidor
     honor_vanguard: Vanguardia de Honor
     fearless_hero: Héroe Intrépido
     logistics_support: Apoyo Logístico
@@ -43,42 +47,44 @@ dashboard:
   arrange_mine: Organizar mi vista
   arrange_done: Hecho
   arrange_reset: Restablecer al diseño de la alianza
-  arrange_reset_confirm: "¿Volver a colocar las tarjetas en el orden de tu alianza? (Las tarjetas plegadas permanecerán plegadas.)"
-  arrange_help: Mueve las tarjetas con ▲▼. Solo para ti, en este dispositivo; las herramientas permanecen arriba de los gráficos y un nuevo gráfico aparece en la parte superior.
+  arrange_reset_confirm: "¿Restaurar el orden de las tarjetas de tu alianza? (Las tarjetas plegadas permanecerán plegadas.)"
+  arrange_reset_ok: Restablecer el orden
+  arrange_help: Mueve las tarjetas con ▲▼. Solo para ti, en este dispositivo; las herramientas permanecen sobre las gráficas y una nueva gráfica aparece en la parte superior.
   loading: Cargando el panel de tu alianza…
   view_as: Ver como
-  page_title: Panel de la Alianza [{tag}]
+  page_title: "[{tag}] Panel de la Alianza"
   subtitle: Panel de la Alianza · {view}
   subtitle_rank: 'Panel de la Alianza · Rango #{rank} · {view}'
   not_in_nap: No está en el NAP
-  view_steward: Vista de administrador
-  view_leader: Vista de liderazgo
+  view_steward: Vista de Administrador
+  view_leader: Vista de Liderazgo
   view_member: Vista de miembro
   sign_in_title: Inicia sesión para ver el panel de tu alianza.
-  sign_in_help: Usa {sign_in} en la parte superior derecha (Discord). Tu alianza se encuentra a través de tu rol de servidor NAP.
+  sign_in_help: Usa {sign_in} en la parte superior derecha (Discord). Tu alianza se encuentra a partir de tu rol de servidor NAP.
   sign_in_button: Iniciar sesión
-  load_failed: No se pudo cargar el panel. Revisa tu conexión y actualiza. ({error})
+  load_failed: No se pudo cargar el panel. Comprueba tu conexión y actualiza. ({error})
   edit_dashboard: Editar panel
   done_editing: "✓ Edición terminada"
-  add_chart: Añadir gráfico o tabla
-  editor_label: Editor de gráficos o tablas
-  charts_label: Gráficos y tablas de la alianza
-  empty_member: Los líderes de tu alianza aún no han compartido gráficos o tablas aquí.
-  empty_editing: 'Aún no hay gráficos o tablas: usa “Añadir gráfico o tabla”.'
-  empty_leader: Aún no hay gráficos o tablas. Usa “Editar panel” para añadir uno.
+  add_chart: Añadir una gráfica o tabla
+  editor_label: Editor de gráficas o tablas
+  charts_label: Gráficas y tablas de la alianza
+  empty_member: Los líderes de tu alianza aún no han compartido gráficas o tablas aquí.
+  empty_editing: 'Aún no hay gráficas o tablas: usa "Añadir una gráfica o tabla".'
+  empty_leader: Aún no hay gráficas o tablas. Usa "Editar panel" para añadir una.
   visible_members: Todos los miembros
   visible_officers: Solo oficiales
-  google_sheet: Google Sheet
-  google_doc: Google Doc
+  google_sheet: Hoja de Google
+  google_doc: Documento de Google
   synced: sincronizado {when}
   updated: Actualizado {when}
   sync_now: Sincronizar ahora
   syncing: Sincronizando…
   syncing_tabs: Sincronizando {n} pestañas…
-  tabs_skipped: 'En la última sincronización, estas pestañas no se pudieron leer (Google iba lento o la pestaña no estaba disponible); Sincronizar ahora intentará de nuevo: {names}'
+  tabs_skipped: 'En la última sincronización, estas pestañas no pudieron leerse (Google estaba lento o la pestaña no estaba disponible); Sincronizar ahora lo intentará de nuevo: {names}'
   sync_help: Obtener los últimos números de la hoja
   confirm_delete: ¿Eliminar "{title}"? Esto no se puede deshacer.
-  this_chart: este gráfico
+  confirm_delete_ok: Eliminar gráfica
+  this_chart: esta gráfica
 rewards_card:
   title: Recompensas Semanales
   officers: Oficiales
@@ -144,34 +150,37 @@ caravan:
   show: Mostrar rotor
   hide: Ocultar rotor
   sheet_title: Sugerido por la hoja de la alianza
-  sheet_help: Si la hoja de Google de tu alianza determina quién debe recibir una caravana, carga su lista aquí y elige de ella. Muestra el sitio donde está la lista una vez (abajo); una hoja de Duelo de Alianzas se encuentra por sí misma.
+  sheet_help: Si la hoja de Google de tu alianza determina quién debe recibir una caravana, carga su lista aquí y elige a partir de ella. Muestra el sitio donde está la lista una vez (abajo); una hoja de Duelo de Alianzas se encuentra sola.
   sheet_load: Cargar sugerencias
   sheet_none: La hoja no sugiere a nadie esta semana (nadie tiene suficientes puntos).
   sheet_points: "{n} puntos"
   sheet_add: Añadir al rotor
   sheet_picked: elegido
-  key_title: Clave de sincronización de hoja
-  key_help: Permite que el script de la hoja de tu alianza lea las selecciones de este rotor (Duel Tools → Set website sync key). Solo el R5 o un Steward pueden crearla o revocarla.
-  key_none: 'Aún sin clave: la hoja no puede leer las selecciones.'
-  key_active: Una clave que termina en …{end} está activa (creada {when} por {by}).
+  key_title: Clave de sincronización de la hoja
+  key_help: Permite que el script de la hoja de tu alianza lea las elecciones de este rotor (Duelo de Alianzas → Establecer clave de sincronización del sitio). Solo el R5 o un Administrador puede crearla o revocarla.
+  key_none: 'Aún no hay clave: la hoja no puede leer las elecciones.'
+  key_active: Hay una clave activa que termina en …{end} (creada {when} por {by}).
   key_create: Crear clave
   key_replace: Reemplazar clave
   key_revoke: Revocar
-  key_once: 'Copia esta clave en la hoja ahora: no se mostrará de nuevo.'
+  key_once: 'Copia esta clave en la hoja ahora: no se volverá a mostrar.'
   key_create_confirm: "¿Crear una clave de sincronización para la hoja de tu alianza?"
   key_replace_confirm: "¿Reemplazar la clave? La hoja dejará de sincronizarse hasta que le des la nueva."
-  key_revoke_confirm: "¿Revocar la clave? La hoja ya no podrá leer las selecciones."
-  title: Rotor de Caravana
+  key_revoke_confirm: "¿Revocar la clave? La hoja ya no podrá leer las elecciones."
+  key_create_ok: Crear clave
+  key_replace_ok: Reemplazar clave
+  key_revoke_ok: Revocar clave
+  title: Rotor de Caravanas
   name_ok: En la lista de miembros de [{tag}]
   name_spelling: 'En el juego se escribe:'
   name_unknown: No está en la lista de miembros de [{tag}].
-  name_did_you_mean: "¿Querías decir:"
+  name_did_you_mean: "¿Quisiste decir?"
   name_flag_spelling: En el juego se escribe {name}
   picked_count: "{picked}/{total} elegidos"
   members_can_view: Los miembros pueden ver
   copy_status: Copiar estado
   new_week: Nueva semana
-  member_note: Elegido por tus R4 cuando una caravana esté lista.
+  member_note: Elegido por tus R4 cuando una caravana está lista.
   search: Buscar nombres…
   around_now: Alrededor de ahora
   around_now_help: Solo jugadores disponibles alrededor de ahora
@@ -182,27 +191,28 @@ caravan:
   add_players: Añadir jugadores abajo.
   no_players: Aún no hay jugadores.
   flexible: flexible
-  pick: "✓ Elegido"
+  pick: "✓ Elegir"
   back_to_available: Volver a disponible
   name: Nombre
-  from: Desde (Game Time)
-  to: Hasta (Game Time)
+  from: Desde (GT)
+  to: Hasta (GT)
   player_name: Nombre del jugador
-  add_from: Desde 18:00
-  add_to: Hasta 22:00
-  add_from_label: Disponible desde (Game Time, opcional)
-  add_to_label: Disponible hasta (Game Time, opcional)
+  add_from: Desde las 18:00
+  add_to: Hasta las 22:00
+  add_from_label: Disponible desde (GT, opcional)
+  add_to_label: Disponible hasta (GT, opcional)
   add: Añadir
-  times_help: Los horarios son Game Time (UTC-2) y opcionales; déjalos vacíos para jugadores que son flexibles.
-  status_title: "🐪 [{tag}] Rotor de Caravana: {picked}/{total} elegidos"
+  times_help: Los horarios son GT (UTC-2) y son opcionales; déjalos vacíos para jugadores flexibles.
+  status_title: "🐪 [{tag}] Rotor de Caravanas: {picked}/{total} elegidos"
   status_available: 'Disponible: {names}'
   status_picked: 'Elegido: {names}'
   nobody: nadie
   nobody_yet: nadie todavía
-  copy_prompt: 'Copiar el estado del rotor:'
-  confirm_remove: "¿Eliminar a {name} del rotor?"
+  copy_prompt: Copiar el estado del rotor
+  confirm_remove: "¿Quitar a {name} del rotor?"
   this_player: este jugador
-  confirm_new_week: "¿Iniciar una nueva semana? Todos vuelven a estar disponibles (los nombres y horarios se mantienen)."
+  confirm_new_week: "¿Empezar una nueva semana? Todos vuelven a estar disponibles (los nombres y horarios se mantienen)."
+  new_week_ok: Empezar una nueva semana
 chart_editor:
   edit_title: Editar gráfico o tabla
   new_title: Nuevo gráfico o tabla
@@ -422,26 +432,26 @@ kings_console:
   page_title: Consola de Distribución del Rey
   title: Consola de Distribución del Rey
   loading: Cargando nominaciones...
-  by_chest: Por Cofre
-  by_alliance: Por Alianza
-  can_tick: Toca a un jugador una vez que su cofre haya sido entregado en el juego. Las marcas se guardan para todos, y un cofre marcado permanece con ese jugador si se reordenan las listas.
-  view_only_signed_out: 'Solo lectura. La lista del Rey puede ser marcada por R4/R5 y Administradores de {king}: inicia sesión con Discord (arriba a la derecha).'
-  view_only: 'Solo lectura: la lista es marcada por R4/R5 y Administradores de {king}.'
+  by_chest: Por cofre
+  by_alliance: Por alianza
+  can_tick: Marca a un jugador una vez que su cofre se entregue en el juego. Las marcas se guardan para todos, y un cofre marcado permanece con ese jugador si las listas se reordenan.
+  view_only_signed_out: 'Solo lectura. La lista de verificación del Rey puede ser marcada por los R4/R5 y Administradores de {king}: inicia sesión con Discord (arriba a la derecha).'
+  view_only: 'Solo lectura: la lista de verificación es marcada por los R4/R5 y Administradores de {king}.'
   kings_alliance: la alianza del Rey
-  load_failed: 'Error al cargar nominaciones: {error}'
-  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas abren el viernes alrededor de las 20:00 GT.
-  hold_title: 'Retener cofres:'
-  hold: "{title} esperar al resultado de la batalla del sábado antes de repartir. Si la guerra se gana, los cofres de Recompensa del Rey de la Batalla se abren y cada lista se reordena. Las recompensas cierran el {when}."
+  load_failed: 'No se pudieron cargar las nominaciones: {error}'
+  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas se abren el viernes alrededor de las 20:00 GT.
+  hold_title: 'Retener los cofres:'
+  hold: "{title} esperar al resultado de la batalla del sábado antes de repartir. Si se gana la guerra, los cofres de Recompensa del Rey de la Batalla se abren y cada lista se reordena. Las recompensas cierran {when}."
   won_title: 'Guerra de Reinos ganada:'
-  won: "{title} repartir ambos sets. Las recompensas cierran el {when} (miércoles 00:00 GT)."
+  won: "{title} repartir ambos sets. Las recompensas cierran {when} (miércoles 00:00 GT)."
   week_title: 'Recompensas de {week}:'
-  week: "{title} repartir la Encomienda del Rey. Las recompensas cierran el {when} (miércoles 00:00 GT)."
-  buyout_title: 'Restitución de Guerra Activa:'
-  buyout_one: "{title} {tags} incluye espacios extra de Voluntad del Comandante financiados por la asignación del Rango #1 de WLO."
-  buyout_other: "{title} {tags} incluyen espacios extra de Voluntad del Comandante financiados por la asignación del Rango #1 de WLO."
-  no_nominations: Aún no se han enviado nominaciones.
-  no_entries: 0 Entradas de Recipientes
-  progress: 'Progreso: {sent} / {total} Distribuidos'
+  week: "{title} repartir el Encomio del Rey. Las recompensas cierran {when} (miércoles 00:00 GT)."
+  buyout_title: 'Restitución de Guerra activa:'
+  buyout_one: "{title} {tags} incluye espacios de Voluntad del Comandante extra financiados por la asignación de Rango #1 de WLO."
+  buyout_other: "{title} {tags} incluyen espacios de Voluntad del Comandante extra financiados por la asignación de Rango #1 de WLO."
+  no_nominations: No hay nominaciones enviadas todavía.
+  no_entries: 0 Entradas de destinatarios
+  progress: 'Progreso: {sent} / {total} distribuidos'
   alliance_heading: "[{tag}] • Rango {rank} ({n})"
   was_named: listado como {name}
   left_alliance: Ya no está en [{tag}]
@@ -449,13 +459,14 @@ kings_console:
   buyout_badge: COMPRA
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: 'Copiar nombre del recipiente:'
+  copy_prompt: Copiar el nombre del destinatario
   not_on_list: "{name} ya no está en la lista de [{tag}] (la alianza lo cambió)."
   now_reserve: "{name} ya no tiene un cofre en la lista de [{tag}]."
   now_other_chest: "{name} ahora recibe {chest}, no {shown}."
-  stop_warning: 'Detente: no envíes ese {chest}. {why} Las listas se han actualizado: copia el nombre de nuevo desde la lista de abajo.'
+  stop_warning: 'Detente: no envíes ese {chest}. {why} Las listas se han actualizado: copia el nombre de nuevo de la lista de abajo.'
   stop_alert: "¡No lo envíes!"
-  lists_refreshed: Las listas han sido actualizadas.
+  lists_refreshed: Las listas se han actualizado.
+  stop_ok: No lo enviaré
 register:
   page_title: Registro del Servidor de la Alianza
   loading: Cargando portal de registro...
@@ -802,14 +813,14 @@ event_presets:
   cheese_trap_title: Trampa de Queso
   cheese_trap_desc: Ayuda a defenderte del Ladrón de Queso
 alliance_planner:
-  roster: 'Lista de NAP:'
+  roster: 'Lista NAP:'
   roster_loading: "-- Alianzas"
   nap_alliances: "{n} Alianzas NAP"
   planner_mode: Modo Planificador
   submit_plan: Enviar plan
   tag_placeholder: TAG (ej. WLO)
   name_placeholder: Nombre completo de la alianza
-  add_contender: "+ Añadir competidor"
+  add_contender: "+ Añadir contendiente"
   loading_standings: Cargando la clasificación…
   standings_failed: No se pudo cargar la clasificación.
   protected_academy: Academia protegida
@@ -817,7 +828,7 @@ alliance_planner:
   academy_of: Academia de [{tag}]
   formerly: anteriormente [{tag}]
   link_academy: "+ Vincular academia"
-  nap_protected: NAP Protegido
+  nap_protected: Protegido por NAP
   show_details: Mostrar detalles
   hide_details: Ocultar detalles
   stat_might: Poder
@@ -828,17 +839,20 @@ alliance_planner:
   leader_militarist: Dios de la Guerra
   leader_diplomat: Diplomático
   leader_recruiter: Reclutador
-  tracker_credit_before: Insignias y números de
+  tracker_credit_before: Insignias y números del
   external: Externo
   revoke_nap: Revocar NAP
   grant_nap: Conceder NAP
   remove_alliance: Eliminar alianza
-  academy_prompt: 'Ingresa el tag exacto de la alianza para vincularla como Academia bajo [{tag}] (distingue entre mayúsculas y minúsculas, ej. RâvN o râvn):'
-  academy_available: 'Disponible: {tags}'
-  academy_new: 'O escribe un nuevo tag de academia para crearla:'
+  academy_prompt: Elige la alianza a vincular como academia bajo [{tag}].
+  academy_title: Vincular una academia
+  academy_new: Escribe la etiqueta de la nueva academia, exactamente como está escrita en el juego (ej. RâvN o râvn).
+  academy_other: Una nueva academia…
+  academy_placeholder: Etiqueta, ej. RâvN
+  academy_ok: Vincular academia
   already_exists: La alianza [{tag}] ya existe con esa capitalización exacta.
   no_changes: No se detectaron modificaciones en la clasificación actual.
-  proposal_title: Enviar clasificación NAP y propuesta diplomática
+  proposal_title: Enviar clasificación NAP y propuesta de diplomacia
   diff_rank: "{tag}: Rango {from} ➔ {to}"
   diff_academy: "{tag}: Asignada como Academia de {parent}"
   diff_nap: "{tag}: Estado NAP {status}"
@@ -888,7 +902,7 @@ map_planner:
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
   members_as_of: posiciones al {time}
-  members_failed: 'No se pueden mostrar los miembros: {error}'
+  members_failed: 'Los miembros no pueden mostrarse: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
   member_in: en {place}
@@ -900,66 +914,68 @@ map_planner:
   nap_toggle: Todos los jugadores NAP
   nap_search: Buscar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
-  nap_refreshing: Solicitando al juego cada alianza NAP...
+  nap_refreshing: Solicitando al juego todas las alianzas NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
   nap_empty: 'Aún no hay posiciones guardadas: Actualiza para cargarlas'
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
-  nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud del tracker por alianza)"
+  nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
   nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
-  tag_ambiguous: "[{tag}] podría referirse a más de una alianza ({options}). Escribe el tag exactamente, con sus mayúsculas."
+  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
-  buff_summary: Resumen de buffs
-  toggle_buff_summary: Alternar resumen de buffs
-  close_buff_summary: Cerrar resumen de buffs
+  buff_summary: Resumen de potenciadores
+  toggle_buff_summary: Cambiar resumen de potenciadores
+  close_buff_summary: Cerrar resumen de potenciadores
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
-  override_placeholder: P. EJ. WLO
-  override_help: Escribe un tag para anular las asignaciones de clic. Déjalo en blanco para alternar.
+  override_placeholder: EJ. WLO
+  override_help: Escribe una etiqueta para anular las asignaciones de clic. Déjalo en blanco para rotar.
   submit_plan: Enviar plan
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
   show_plan: Mi plan
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
+  discard_ok: Descartar plan
   share_plan: Compartir plan
-  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
+  share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
-  share_copy_prompt: 'Copia este enlace al plan:'
+  share_copy_prompt: Copiar el enlace al plan
   share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
   share_loaded_other: Plan compartido abierto en Modo Planificador ({n} cambios).
   share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
+  share_replace_ok: Abrir el plan compartido
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: Este enlace de plan no se pudo leer.
+  share_invalid: Este enlace de plan no pudo ser leído.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
   plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
-  toggle_fullscreen: Alternar pantalla completa
+  toggle_fullscreen: Cambiar pantalla completa
   exit: Salir
   grain: Grano
   timber: Madera
   herbs: Hierbas
   solid_gather: 'Sólido: Recolectar'
-  stripe_output: 'Franja: Producción'
+  stripe_output: 'Raya: Producción'
   level_unknown: Nivel --
   level: Nivel {n}
   hover: Pasa el ratón sobre un territorio
-  owner: 'Propietario:'
-  unclaimed: Sin reclamar
-  buff: 'Buff:'
+  owner: 'Dueño:'
+  unclaimed: Sin dueño
+  buff: 'Potenciador:'
   none: Ninguno
-  no_active_buff: Sin buff activo
-  drawer_title: Distribución de buffs de la Alianza
-  drawer_subtitle: Recuento dinámico basado en el mapa activo / asignaciones del planificador
+  no_active_buff: Sin potenciador activo
+  drawer_title: Distribución de potenciadores de la alianza
+  drawer_subtitle: Recuento dinámico basado en las asignaciones de mapa / planificador activas
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin buffs activos asignados
+  no_buffs: Sin potenciadores activos asignados
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
   col_holdings: Propiedades
-  col_buffs: Buffs activos
+  col_buffs: Potenciadores activos
   buff_research_speed: Velocidad de investigación
   buff_troop_training_speed: Velocidad de entrenamiento de tropas
   buff_building_speed: Velocidad de construcción
@@ -1038,59 +1054,60 @@ alliance_images:
   title: Imágenes de la alianza
   edit: Editar imágenes
   done: "✓ Edición terminada"
-  help: Añade una imagen detrás de la tarjeta de Rotación del Capitolio y la fila de Rangos de NAP de tu alianza, y un marco para las fotos de tus miembros. Un administrador (Steward) revisará cada una antes de que nadie más la vea.
-  rules: 'Usa el arte propio de tu alianza o el arte del juego: nada de marcas de otras alianzas, nada ofensivo, sin información personal.'
+  help: Añade una imagen detrás de la tarjeta de Rotación del Capitolio de tu alianza y la fila de Rangos NAP, y un marco para las fotos de tus miembros. Un Administrador revisa cada una antes de que alguien más la vea.
+  rules: 'Usa arte propio de tu alianza o arte del juego: sin marcas de otras alianzas, nada ofensivo, sin información personal.'
   left_today: "{left} de {max} imágenes restantes hoy para tu alianza."
-  not_ready: Las subidas de imágenes aún no están activadas.
+  not_ready: Las cargas de imágenes aún no están activadas.
   card: Tarjeta de Rotación del Capitolio
-  wide: Banner de Rangos de NAP
+  wide: Banner de Rangos NAP
   frame: Marco de avatar de la alianza
-  frame_spec: 'Un borde que rodea las fotos de tus miembros en este sitio. Haz un PNG cuadrado con fondo transparente, de 380×380 píxeles (al menos 190×190): deja el cuadrado central transparente (de 72 a 308 píxeles, como los marcos propios del juego) y decora alrededor, hasta los bordes. Una pequeña decoración sobre el centro (una guirnalda, por ejemplo) está bien.'
+  frame_spec: 'Un borde dibujado alrededor de las fotos de tus miembros en este sitio. Haz un PNG cuadrado con fondo transparente, 380×380 píxeles (al menos 190×190): deja el cuadrado central transparente (de 72 a 308 píxeles, como los marcos del juego) y decora alrededor, hasta los bordes. Una pequeña decoración sobre el centro (una guirnalda, por ejemplo) está bien.'
   use_frame: Usar para nuestros miembros
-  use_frame_on: Se muestra alrededor de las fotos de los miembros en todo el sitio, en lugar del marco simple del juego. Los miembros con un marco especial en el juego conservan el suyo.
+  use_frame_on: Se muestra alrededor de las fotos de los miembros en todo el sitio, en lugar del marco simple del juego. Los miembros con un marco especial del juego conservan el suyo.
   use_frame_all: Se muestra alrededor de la foto de cada miembro en todo el sitio, en lugar de cualquier marco del juego, incluso los especiales.
   frame_all: También sobre marcos especiales
-  use_frame_off: 'Desactivado: los miembros conservan sus marcos del juego en el sitio.'
-  frame_title: Revisar el marco de avatar
+  use_frame_off: 'Apagado: los miembros conservan sus marcos del juego en el sitio.'
+  frame_title: Comprobar el marco del avatar
   frame_check_ok: 'Se ve bien: el centro es transparente. Así es como se verá alrededor de las fotos de tus miembros.'
   frame_big: Grande
-  frame_roster: Lista de miembros
+  frame_roster: Lista
   frame_lists: Listas
   frame_not_square: Un marco debe ser cuadrado; esta imagen es {width}×{height}.
   frame_too_small: Esta imagen es solo de {width}×{height}. Un marco necesita al menos 190×190 píxeles (380×380 es mejor).
-  frame_covers: 'Este marco cubre aproximadamente el {percent}% del centro, donde se muestran las fotos de los miembros. Eso está bien si esa es la intención (una guirnalda, por ejemplo): revisa las vistas previas a continuación antes de enviarlo.'
-  frame_covers_most: 'Este marco cubre aproximadamente el {percent}% del centro, por lo que la mayor parte de la foto de cada miembro quedaría oculta. Revisa las vistas previas a continuación: envíalo solo si eso es lo que quieres.'
-  frame_not_png: Un marco de avatar debe ser un PNG (o WebP) con fondo transparente. Las imágenes JPEG no pueden tener transparencia, por lo que cubrirían las fotos de tus miembros.
+  frame_covers: 'Este marco cubre alrededor del {percent}% del centro, donde aparecen las fotos de los miembros. Eso está bien si esa es la intención (una guirnalda, por ejemplo): comprueba las vistas previas de abajo antes de enviar.'
+  frame_covers_most: 'Este marco cubre alrededor del {percent}% del centro, por lo que la mayor parte de la foto de cada miembro quedaría oculta. Comprueba las vistas previas de abajo: envíalo solo si eso es lo que deseas.'
+  frame_not_png: Un marco de avatar debe ser un PNG (o WebP) con fondo transparente. Las imágenes JPEG no pueden ser transparentes, por lo que cubrirían las fotos de tus miembros.
   frame_no_transparency: Esta imagen no tiene partes transparentes, por lo que se mostraría como un cuadrado sólido sobre las fotos de tus miembros. Guárdala como un PNG con fondo transparente.
-  frame_empty: 'Esta imagen es casi toda transparente: no hay marco para mostrar.'
-  frame_too_big: Este marco pesa {kb} KB una vez guardado; el máximo es 500 KB. Prueba con menos colores o menos detalle fino.
-  none: Sin imagen aún
-  live: En directo desde el {when}
-  pending: Esperando a un administrador (Steward) desde el {when}
-  rejected: Rechazado el {when}
-  rejected_reason: 'Rechazado el {when}: “{reason}”'
-  expired: No se revisó a tiempo ({when}). Envíalo de nuevo.
-  choose: Elegir una imagen
-  replace: Elegir una nueva imagen
-  remove: Eliminar
-  confirm_remove: "¿Eliminar {slot}? Desaparecerá para todos inmediatamente."
-  crop_title: Posicionar {slot}
-  crop_help: Arrastra para mover. Pellizca, desplázate o usa el deslizador para hacer zoom. Solo se enviará lo que esté dentro del marco.
+  frame_empty: 'Esta imagen es casi totalmente transparente: no hay marco que mostrar.'
+  frame_too_big: Este marco tiene {kb} KB una vez guardado; el máximo es 500 KB. Prueba con menos colores o menos detalle.
+  none: Sin imagen todavía
+  live: En vivo desde {when}
+  pending: Esperando a un Administrador desde {when}
+  rejected: Rechazado {when}
+  rejected_reason: 'Rechazado {when}: “{reason}”'
+  expired: No revisado a tiempo ({when}). Envíalo de nuevo.
+  choose: Elige una imagen
+  replace: Elige una nueva imagen
+  remove: Quitar
+  confirm_remove: "¿Quitar {slot}? Desaparecerá para todos inmediatamente."
+  confirm_remove_ok: Quitarla
+  crop_title: Posiciona {slot}
+  crop_help: Arrastra para mover. Pellizca, desplázate o usa el control deslizante para hacer zoom. Solo se envía lo que está dentro del marco.
   zoom: Zoom
   preview_title: Cómo se verá
   preview_phone: Teléfono
   preview_desktop: Escritorio
   preview_week: Semana 1 Vie
   preview_loot: 2 Cofres del Rey
-  preview_status: Protegido por NAP
+  preview_status: NAP Protegido
   send: Enviar para revisión
-  save_live: Guardar (en directo ahora)
+  save_live: Guardar (en vivo ahora)
   sending: Enviando…
   cancel: Cancelar
-  sent: Enviado. Un administrador (Steward) lo revisará; aparecerá una vez aprobado.
+  sent: Enviado. Un Administrador lo revisará; aparecerá una vez aprobado.
   not_image: Ese archivo no es una imagen que este navegador pueda abrir. Prueba un JPEG o PNG.
   too_small: Esa imagen es bastante pequeña ({width}×{height}); puede verse borrosa. Aún puedes enviarla.
-  load_failed: La imagen no pudo abrirse.
+  load_failed: La imagen no pudo ser abierta.
 stats:
   title: Estadísticas NAP
   views_label: Qué mostrar

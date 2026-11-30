@@ -2,13 +2,13 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78 ist ein von Fans erstelltes Community-Projekt für das Spiel Last Asylum: Plague. Es ist keine offizielle Webseite von 37Games und steht nicht in Verbindung mit Last Asylum: Plague. Spielnamen und Grafiken gehören ihren jeweiligen Eigentümern. Live-Spieldaten vom {tracker}.'
+  disclaimer: 'LA-S78 ist ein Fan-Community-Projekt für das Spiel Last Asylum: Plague. Es ist keine offizielle Website von 37Games und steht nicht in Verbindung mit Last Asylum: Plague. Spielnamen und Grafiken gehören ihren jeweiligen Eigentümern. Live-Spieldaten vom {tracker}.'
   sign_in_discord: Mit Discord anmelden
   sign_in_again: Erneut anmelden
   not_saved: 'Nicht gespeichert: {error}'
   cancel: Abbrechen
   save: Speichern
-  saving: Speichere…
+  saving: Speichern…
   edit: Bearbeiten
   delete: Löschen
   remove: Entfernen
@@ -20,46 +20,51 @@ common:
   duration_hours: "{h}Std {m}Min"
   duration_minutes: "{m}Min"
   game_time: "{time} GT"
-  your_time: "{time} deine Zeit"
-  off_week: Ruhewoche
-  kw_week: Königreichskrieg Woche {n}
+  your_time: "{time} deiner Zeit"
+  off_week: Pause-Woche
+  kw_week: Königreichskrieg-Woche {n}
   copy: Kopieren
+  ok: OK
+  close: Schließen
+  copy_title: Kopieren
+  copy_hint: 'Kopieren ist hier nicht erlaubt: Wähle den Text aus und kopiere ihn selbst.'
   set_one: Belobigung des Königs
   set_two: Belohnung für den König des Kampfes
   chests:
     commanders_will: Wille des Kommandanten
-    loyal_servant: Loyaler Diener
+    loyal_servant: Treuer Diener
     followers_heart: Herz des Gefolgsmanns
     honor_vanguard: Ehren-Vorhut
     fearless_hero: Furchtloser Held
-    logistics_support: Logistikunterstützung
+    logistics_support: Logistik-Unterstützung
 dashboard:
   title: Allianz-Dashboard
-  fold_show: Anzeigen
+  fold_show: Einblenden
   fold_hide: Ausblenden
   fullscreen: Vollbild
   fullscreen_exit: Vollbild beenden
   new_chart: Neu
-  arrange_mine: Ansicht anpassen
+  arrange_mine: Meine Ansicht sortieren
   arrange_done: Fertig
   arrange_reset: Auf Allianz-Layout zurücksetzen
-  arrange_reset_confirm: Karten in die Reihenfolge deiner Allianz zurücksetzen? (Zugeklappte Karten bleiben zugeklappt.)
-  arrange_help: Verschiebe Karten mit ▲▼. Nur für dich, auf diesem Gerät; Tools bleiben über den Diagrammen, neue Diagramme erscheinen ganz oben.
+  arrange_reset_confirm: Karten wieder in die Reihenfolge deiner Allianz bringen? (Eingeklappte Karten bleiben eingeklappt.)
+  arrange_reset_ok: Reihenfolge zurücksetzen
+  arrange_help: Verschiebe Karten mit ▲▼. Gilt nur für dich auf diesem Gerät; Tools bleiben über den Diagrammen, neue Diagramme erscheinen ganz oben.
   loading: Lade dein Allianz-Dashboard…
   view_as: Ansicht als
   page_title: "[{tag}] Allianz-Dashboard"
   subtitle: Allianz-Dashboard · {view}
   subtitle_rank: 'Allianz-Dashboard · Rang #{rank} · {view}'
-  not_in_nap: Nicht in der NAP
+  not_in_nap: Nicht im NAP
   view_steward: Verwalter-Ansicht
   view_leader: Führungs-Ansicht
   view_member: Mitglieder-Ansicht
   sign_in_title: Melde dich an, um dein Allianz-Dashboard zu sehen.
   sign_in_help: Nutze {sign_in} oben rechts (Discord). Deine Allianz wird über deine NAP-Serverrolle gefunden.
   sign_in_button: Anmelden
-  load_failed: Dashboard konnte nicht geladen werden. Überprüfe deine Verbindung und lade die Seite neu. ({error})
+  load_failed: Das Dashboard konnte nicht geladen werden. Prüfe deine Verbindung und aktualisiere die Seite. ({error})
   edit_dashboard: Dashboard bearbeiten
-  done_editing: "✓ Bearbeitung beenden"
+  done_editing: "✓ Bearbeitung beendet"
   add_chart: Diagramm oder Tabelle hinzufügen
   editor_label: Diagramm- oder Tabellen-Editor
   charts_label: Allianz-Diagramme und -Tabellen
@@ -68,16 +73,17 @@ dashboard:
   empty_leader: Noch keine Diagramme oder Tabellen. Nutze „Dashboard bearbeiten“, um eines hinzuzufügen.
   visible_members: Alle Mitglieder
   visible_officers: Nur Offiziere
-  google_sheet: Google Sheet
-  google_doc: Google Doc
+  google_sheet: Google Tabelle
+  google_doc: Google Dokument
   synced: synchronisiert {when}
   updated: Aktualisiert {when}
   sync_now: Jetzt synchronisieren
   syncing: Synchronisiere…
-  syncing_tabs: Synchronisiere {n} Tabs…
-  tabs_skipped: 'Beim letzten Sync konnten diese Tabs nicht gelesen werden (Google war langsam oder der Tab war nicht verfügbar); Jetzt synchronisieren versucht es erneut: {names}'
-  sync_help: Aktuelle Zahlen aus dem Sheet abrufen
-  confirm_delete: '"{title}" löschen? Dies kann nicht rückgängig gemacht werden.'
+  syncing_tabs: Synchronisiere {n} Reiter…
+  tabs_skipped: 'Beim letzten Sync konnten diese Reiter nicht gelesen werden (Google war langsam oder der Reiter war nicht verfügbar); „Jetzt synchronisieren“ versucht es erneut: {names}'
+  sync_help: Die neuesten Zahlen aus der Tabelle abrufen
+  confirm_delete: '"{title}" löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.'
+  confirm_delete_ok: Diagramm löschen
   this_chart: dieses Diagramm
 rewards_card:
   title: Wöchentliche Belohnungen
@@ -143,15 +149,15 @@ roster:
 caravan:
   show: Rotor anzeigen
   hide: Rotor ausblenden
-  sheet_title: Vorgeschlagen durch die Allianz-Tabelle
-  sheet_help: Wenn die Google-Tabelle deiner Allianz berechnet, wer einen Karawanen-Slot bekommen soll, lade die Liste hier und wähle aus ihr aus. Zeige die Seite, auf der die Liste ist, einmal an (unten); eine Duel Tools-Tabelle wird automatisch gefunden.
+  sheet_title: Vorschlag aus der Allianz-Tabelle
+  sheet_help: Wenn deine Allianz-Google-Tabelle berechnet, wer eine Karawane erhalten sollte, lade die Liste hier und wähle aus. Zeige einmal den Ort, an dem die Liste steht (unten); eine „Duel Tools“-Tabelle wird automatisch gefunden.
   sheet_load: Vorschläge laden
-  sheet_none: Die Tabelle schlägt diese Woche niemanden vor (niemand hat genügend Punkte).
+  sheet_none: Die Tabelle schlägt diese Woche niemanden vor (niemand hat genug Punkte).
   sheet_points: "{n} Punkte"
   sheet_add: Zum Rotor hinzufügen
   sheet_picked: ausgewählt
   key_title: Tabellen-Sync-Schlüssel
-  key_help: Erlaubt dem Skript deiner Allianz-Tabelle, die Auswahl dieses Rotors zu lesen (Duel Tools → Website-Sync-Schlüssel festlegen). Nur der R5 oder ein Verwalter kann ihn erstellen oder widerrufen.
+  key_help: Erlaubt dem Skript deiner Allianz-Tabelle, die Auswahl des Rotors zu lesen (Duel Tools → Set website sync key). Nur der R5 oder ein Verwalter kann diesen erstellen oder widerrufen.
   key_none: 'Noch kein Schlüssel: Die Tabelle kann die Auswahl nicht lesen.'
   key_active: Ein Schlüssel, der auf …{end} endet, ist aktiv (erstellt {when} von {by}).
   key_create: Schlüssel erstellen
@@ -160,25 +166,28 @@ caravan:
   key_once: 'Kopiere diesen Schlüssel jetzt in die Tabelle: Er wird nicht erneut angezeigt.'
   key_create_confirm: Sync-Schlüssel für deine Allianz-Tabelle erstellen?
   key_replace_confirm: Schlüssel ersetzen? Die Tabelle synchronisiert nicht mehr, bis du ihr den neuen Schlüssel gibst.
-  key_revoke_confirm: Schlüssel widerrufen? Die Tabelle kann die Auswahl dann nicht mehr lesen.
+  key_revoke_confirm: Schlüssel widerrufen? Die Tabelle kann die Auswahl nicht mehr lesen.
+  key_create_ok: Schlüssel erstellen
+  key_replace_ok: Schlüssel ersetzen
+  key_revoke_ok: Schlüssel widerrufen
   title: Karawanen-Rotor
   name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: 'Im Spiel wird es so geschrieben:'
+  name_spelling: 'Im Spiel geschrieben als:'
   name_unknown: Nicht in der Mitgliederliste von [{tag}].
   name_did_you_mean: 'Meintest du:'
-  name_flag_spelling: Im Spiel wird es {name} geschrieben
+  name_flag_spelling: Im Spiel geschrieben als {name}
   picked_count: "{picked}/{total} ausgewählt"
-  members_can_view: Mitglieder können ansehen
+  members_can_view: Mitglieder können dies sehen
   copy_status: Status kopieren
   new_week: Neue Woche
-  member_note: Von deinen R4s ausgewählt, wenn eine Karawane bereit ist.
+  member_note: Wird von deinen R4s ausgewählt, wenn eine Karawane bereit ist.
   search: Namen suchen…
   around_now: Etwa jetzt
   around_now_help: Nur Spieler, die etwa jetzt verfügbar sind
-  available: Diese Woche verfügbar ({n})
+  available: Verfügbar diese Woche ({n})
   picked: Diese Woche ausgewählt ({n})
-  nobody_matches: Niemand passt.
-  everyone_picked: Jeder hat diese Woche eine Karawane erhalten.
+  nobody_matches: Niemand gefunden.
+  everyone_picked: Jeder hat diese Woche bereits eine Karawane erhalten.
   add_players: Spieler unten hinzufügen.
   no_players: Noch keine Spieler.
   flexible: flexibel
@@ -188,21 +197,22 @@ caravan:
   from: Von (Game Time)
   to: Bis (Game Time)
   player_name: Spielername
-  add_from: Von 18:00
+  add_from: Ab 18:00
   add_to: Bis 22:00
   add_from_label: Verfügbar ab (Game Time, optional)
   add_to_label: Verfügbar bis (Game Time, optional)
   add: Hinzufügen
-  times_help: Zeiten sind Game Time (UTC-2) und optional; lass sie für flexible Spieler leer.
+  times_help: Die Zeiten basieren auf Game Time (UTC-2) und sind optional; lass sie leer für flexible Spieler.
   status_title: "🐪 [{tag}] Karawanen-Rotor: {picked}/{total} ausgewählt"
   status_available: 'Verfügbar: {names}'
   status_picked: 'Ausgewählt: {names}'
   nobody: niemand
   nobody_yet: noch niemand
-  copy_prompt: 'Rotor-Status kopieren:'
+  copy_prompt: Den Rotor-Status kopieren
   confirm_remove: "{name} aus dem Rotor entfernen?"
   this_player: diesen Spieler
-  confirm_new_week: Eine neue Woche starten? Jeder wird zurück auf "verfügbar" gesetzt (die Namen und Zeiten bleiben bestehen).
+  confirm_new_week: Eine neue Woche starten? Alle kehren zu „Verfügbar“ zurück (Namen und Zeiten bleiben erhalten).
+  new_week_ok: Neue Woche starten
 chart_editor:
   edit_title: Diagramm oder Tabelle bearbeiten
   new_title: Neues Diagramm oder neue Tabelle
@@ -419,43 +429,44 @@ nominate:
   saved: Gespeichert. Du kannst es bis {when} ändern.
   save_failed: 'Konnte nicht speichern: {error}'
 kings_console:
-  page_title: Königs-Verteilungskonsole
-  title: Königs-Verteilungskonsole
-  loading: Lade Nominierungen...
+  page_title: Königliche Verteilungs-Konsole
+  title: Königliche Verteilungs-Konsole
+  loading: Lade Nominierungen…
   by_chest: Nach Truhe
   by_alliance: Nach Allianz
-  can_tick: Tippe einen Spieler an, sobald die Truhe im Spiel übergeben wurde. Haken werden für alle gespeichert, und eine abgehakte Truhe bleibt beim Spieler, falls die Listen neu sortiert werden.
-  view_only_signed_out: 'Nur Ansicht. Die Checkliste des Königs kann von {king} R4/R5 und Stewards abgehakt werden: melde dich mit Discord an (oben rechts).'
-  view_only: 'Nur Ansicht: Die Checkliste wird von {king} R4/R5 und Stewards abgehakt.'
+  can_tick: Markiere einen Spieler, sobald die Truhe im Spiel übergeben wurde. Häkchen werden für alle gespeichert, und eine abgehakte Truhe bleibt beim Spieler, selbst wenn die Liste neu sortiert wird.
+  view_only_signed_out: 'Nur Lesezugriff. Die Checkliste des Königs kann von {king} R4/R5 und Verwaltern abgehakt werden: Mit Discord anmelden (oben rechts).'
+  view_only: 'Nur Lesezugriff: Die Checkliste wird von {king} R4/R5 und Verwaltern abgehakt.'
   kings_alliance: die Allianz des Königs
   load_failed: 'Nominierungen konnten nicht geladen werden: {error}'
-  closed: Belohnungen sind geschlossen. Die untenstehenden Listen stammen aus der letzten Woche; die nächsten Belohnungen öffnen am Freitag gegen 20:00 GT.
+  closed: Belohnungen sind geschlossen. Die untenstehenden Listen sind von der letzten Woche; die nächsten Belohnungen öffnen Freitag gegen 20:00 GT.
   hold_title: 'Truhen zurückhalten:'
-  hold: "{title} warte auf das Schlachtresultat vom Samstag, bevor du sie aushändigst. Wenn der Krieg gewonnen wird, öffnen sich die Belohnungen des Schlachtkönigs und jede Liste wird neu sortiert. Belohnungen schließen {when}."
+  hold: "{title} warte auf das Ergebnis der Schlacht am Samstag, bevor du sie austeilst. Wenn der Krieg gewonnen wurde, öffnen sich die „König des Kampfes“-Belohnungstruhen und jede Liste wird neu sortiert. Belohnungen schließen {when}."
   won_title: 'Königreichskrieg gewonnen:'
-  won: "{title} händige beide Sets aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  won: "{title} teile beide Sets aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
   week_title: "{week} Belohnungen:"
-  week: "{title} händige die Belobigung des Königs aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  week: "{title} teile die „Belobigung des Königs“ aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
   buyout_title: 'Kriegsentschädigung aktiv:'
-  buyout_one: "{title} {tags} beinhaltet Bonus-Plätze für den Willen des Kommandanten, finanziert aus WLOs Rang #1 Zuteilung."
-  buyout_other: "{title} {tags} beinhalten Bonus-Plätze für den Willen des Kommandanten, finanziert aus WLOs Rang #1 Zuteilung."
+  buyout_one: "{title} {tags} beinhaltet Bonus-Plätze für „Wille des Kommandanten“, finanziert aus dem Kontingent von WLO für Rang #1."
+  buyout_other: "{title} {tags} beinhalten Bonus-Plätze für „Wille des Kommandanten“, finanziert aus dem Kontingent von WLO für Rang #1."
   no_nominations: Noch keine Nominierungen eingereicht.
   no_entries: 0 Empfängereinträge
   progress: 'Fortschritt: {sent} / {total} verteilt'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
   was_named: gelistet als {name}
   left_alliance: Nicht mehr in [{tag}]
-  ticked_by: Ausgehändigt (gesperrt) · abgehakt von {name} · {when}
-  buyout_badge: AUSZAHLUNG
+  ticked_by: Ausgeteilt (gesperrt) · abgehakt von {name} · {when}
+  buyout_badge: BUYOUT
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: 'Empfängername kopieren:'
+  copy_prompt: Namen des Empfängers kopieren
   not_on_list: "{name} steht nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
   now_reserve: "{name} hat keine Truhe mehr auf der Liste von [{tag}]."
   now_other_chest: "{name} erhält jetzt {chest}, nicht {shown}."
-  stop_warning: 'Stopp: sende diese {chest} nicht. {why} Die Listen wurden aktualisiert: kopiere den Namen erneut aus der Liste unten.'
+  stop_warning: 'Stopp: Sende nicht diese {chest}. {why} Die Listen wurden aktualisiert: Kopiere den Namen erneut aus der Liste unten.'
   stop_alert: Nicht senden!
   lists_refreshed: Die Listen wurden aktualisiert.
+  stop_ok: Ich werde es nicht senden
 register:
   page_title: Allianz-Server-Registrierung
   loading: Registrierungsportal wird geladen...
@@ -802,30 +813,30 @@ event_presets:
   cheese_trap_title: Cheese-Falle
   cheese_trap_desc: Hilf dabei, den Käsedieb abzuwehren
 alliance_planner:
-  roster: 'NAP-Liste:'
+  roster: 'NAP-Mitgliederliste:'
   roster_loading: "-- Allianzen"
   nap_alliances: "{n} NAP-Allianzen"
-  planner_mode: Planer-Modus
+  planner_mode: Planungsmodus
   submit_plan: Plan einreichen
   tag_placeholder: TAG (z. B. WLO)
   name_placeholder: Vollständiger Allianzname
-  add_contender: "+ Anwärter hinzufügen"
-  loading_standings: Rangliste wird geladen...
-  standings_failed: Rangliste konnte nicht geladen werden.
+  add_contender: "+ Kandidaten hinzufügen"
+  loading_standings: Lade Rangliste…
+  standings_failed: Die Rangliste konnte nicht geladen werden.
   protected_academy: Geschützte Akademie
-  change_color: Farbe von [{tag}] ändern
+  change_color: "[{tag}] Farbe ändern"
   academy_of: Akademie von [{tag}]
   formerly: ehemals [{tag}]
   link_academy: "+ Akademie verknüpfen"
-  nap_protected: NAP-geschützt
+  nap_protected: NAP geschützt
   show_details: Details anzeigen
   hide_details: Details ausblenden
-  stat_might: Stärke
+  stat_might: Macht
   stat_members: Mitglieder
-  stat_level: Stufe {n}
-  leaders: Führung
+  stat_level: Level {n}
+  leaders: Anführer
   leader_overseer: Göttin
-  leader_militarist: Kriegsgott
+  leader_militarist: Gott des Krieges
   leader_diplomat: Diplomat
   leader_recruiter: Rekrutierer
   tracker_credit_before: Abzeichen und Zahlen vom
@@ -833,23 +844,26 @@ alliance_planner:
   revoke_nap: NAP widerrufen
   grant_nap: NAP gewähren
   remove_alliance: Allianz entfernen
-  academy_prompt: 'Gib das exakte Allianz-Tag ein, um es als Akademie unter [{tag}] zu verknüpfen (Groß-/Kleinschreibung beachten, z. B. RâvN oder râvn):'
-  academy_available: 'Verfügbar: {tags}'
-  academy_new: 'Oder gib ein neues Akademie-Tag ein, um es zu erstellen:'
-  already_exists: Die Allianz [{tag}] existiert bereits mit genau dieser Schreibweise.
-  no_changes: Keine Änderungen in der aktuellen Rangliste erkannt.
-  proposal_title: NAP-Rangliste & Diplomatievorschlag einreichen
+  academy_prompt: Wähle die Allianz aus, die als Akademie unter [{tag}] verknüpft werden soll.
+  academy_title: Eine Akademie verknüpfen
+  academy_new: Gib das Kürzel der neuen Akademie genau so ein, wie es im Spiel geschrieben wird (z. B. RâvN oder râvn).
+  academy_other: Eine neue Akademie…
+  academy_placeholder: Tag, z. B. RâvN
+  academy_ok: Akademie verknüpfen
+  already_exists: Die Allianz [{tag}] existiert bereits mit dieser exakten Schreibweise.
+  no_changes: Keine Änderungen in der aktuellen Rangliste festgestellt.
+  proposal_title: NAP-Rangliste & Diplomatie-Vorschlag einreichen
   diff_rank: "{tag}: Rang {from} ➔ {to}"
   diff_academy: "{tag}: Zugewiesen als Akademie von {parent}"
   diff_nap: "{tag}: NAP-Status {status}"
   nap_status_protected: Geschützt
   nap_status_revoked: Widerrufen
-  diff_color: "{tag}: Farbe aktualisiert auf {color}"
+  diff_color: "{tag}: Farbe aktualisiert zu {color}"
   diff_added: "{added}: Rang #{rank} ({name})"
   added_tag: "[{tag}] hinzugefügt"
   diff_removed: "{removed} aus der Rangliste"
   removed_tag: "[{tag}] entfernt"
-  diff_modified: "[{tag}] geändert"
+  diff_modified: "[{tag}] modifiziert"
   unknown: Unbekannt
 blacklist_planner:
   players_title: Blacklist-Spieler
@@ -880,12 +894,12 @@ blacklist_planner:
   sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er tritt in Kraft, sobald ein Steward ihn genehmigt.
 map_planner:
   view: 'Ansicht:'
-  zoom_in: Vergrößern
-  zoom_out: Verkleinern
-  zoom_reset: Ganze Karte anzeigen
+  zoom_in: Einzoomen
+  zoom_out: Auszoomen
+  zoom_reset: Gesamte Karte zeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied finden (Name oder ID)...
-  members_loading: Lade deine Mitglieder...
+  members_loading: Lade deine Mitglieder…
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen vom {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
@@ -893,21 +907,21 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Stärke
+  game_might: Macht
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
   nap_search: Spieler finden (Name, ID oder [TAG])...
-  nap_loading: Lade NAP-Spieler...
-  nap_refreshing: Frage das Spiel nach jeder NAP-Allianz ab...
+  nap_loading: Lade NAP-Spieler…
+  nap_refreshing: Frage das Spiel nach allen NAP-Allianzen…
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren zum Laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren, um sie zu laden'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
-  nap_refresh_wait: 'Vor kurzem aktualisiert: erneut in {minutes} Min'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, mit Großbuchstaben."
+  nap_refresh_wait: 'Vor kurzem aktualisiert: wieder in {minutes} Min'
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Kürzel exakt ein, inklusive Großschreibung."
   levels: Level
   alliances: Allianzen
   resources: Ressourcen
@@ -916,33 +930,35 @@ map_planner:
   close_buff_summary: Buff-Zusammenfassung schließen
   planner_mode: Planungsmodus
   override_label: 'Ändern zu:'
-  override_placeholder: Z.B. WLO
-  override_help: Gib ein Tag ein, um die Klickzuweisungen zu überschreiben. Leer lassen zum Durchwechseln.
-  submit_plan: Plan übermitteln
+  override_placeholder: Z. B. WLO
+  override_help: Gib ein Kürzel ein, um Zuweisungen zu überschreiben. Leer lassen, um durchzuschalten.
+  submit_plan: Plan einreichen
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
   discard: Verwerfen
-  discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
+  discard_confirm: Deine geplanten Änderungen verwerfen ({n})? Dieser Vorgang kann nicht rückgängig gemacht werden.
+  discard_ok: Plan verwerfen
   share_plan: Plan teilen
-  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planungsmodus.'
-  share_copied: 'Link kopiert: füge ihn in Discord oder eine Nachricht ein.'
-  share_copy_prompt: 'Diesen Link zum Plan kopieren:'
+  share_help: 'Ein Link zu diesem Plan: Er öffnet sich mit deinen Änderungen im Planungsmodus.'
+  share_copied: 'Link kopiert: Füge ihn in Discord oder eine Nachricht ein.'
+  share_copy_prompt: Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
-  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird überschrieben.
+  share_replace_ok: Geteilten Plan öffnen
+  share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
-  view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
-  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
+  view_locked: Schalte den Planungsmodus aus, um die Ansicht zu ändern
+  plan_saved: Dein Plan wurde gespeichert ({n} Änderungen). Schalte den Planungsmodus ein, um weiterzuarbeiten.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
   grain: Getreide
   timber: Holz
   herbs: Kräuter
-  solid_gather: 'Solid: Sammeln'
-  stripe_output: 'Stripe: Output'
+  solid_gather: 'Durchgezogen: Sammeln'
+  stripe_output: 'Gestreift: Produktion'
   level_unknown: Level --
   level: Level {n}
   hover: Über ein Gebiet fahren
@@ -951,9 +967,9 @@ map_planner:
   buff: 'Buff:'
   none: Keiner
   no_active_buff: Kein aktiver Buff
-  drawer_title: Allianz-Buff-Verteilung
-  drawer_subtitle: Dynamische Aufzählung basierend auf aktiven Karten- / Planungszuweisungen
-  no_claims: Keine Allianz beansprucht derzeit Gebiete.
+  drawer_title: Verteilung der Allianz-Buffs
+  drawer_subtitle: Dynamische Übersicht basierend auf aktiven Karten-/Planungszuweisungen
+  no_claims: Keine Allianz beansprucht derzeit ein Gebiet.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
@@ -965,12 +981,12 @@ map_planner:
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
   buff_grain_gathering: Getreide-Sammeln
-  buff_grain_output: Getreide-Output
+  buff_grain_output: Getreide-Produktion
   buff_timber_gathering: Holz-Sammeln
-  buff_timber_output: Holz-Output
+  buff_timber_output: Holz-Produktion
   buff_herb_gathering: Kräuter-Sammeln
-  buff_herb_output: Kräuter-Output
-  no_changes: Keine Änderungen in deinem Planentwurf erkannt.
+  buff_herb_output: Kräuter-Produktion
+  no_changes: Keine Änderungen in deinem Planentwurf festgestellt.
   proposal_title: Vorschlag für Kartengebiet einreichen
 proposals:
   title: Vorschlag einreichen
@@ -1035,61 +1051,62 @@ image_review:
   done_approved: Genehmigt. Das Bild ist jetzt live und der Discord-Post wurde aktualisiert.
   done_rejected: Abgelehnt. Das Bild wurde gelöscht und der Discord-Post wurde aktualisiert.
 alliance_images:
-  title: Allianzbilder
+  title: Allianz-Bilder
   edit: Bilder bearbeiten
-  done: "✓ Bearbeitung abgeschlossen"
-  help: Füge ein Bild hinter die Karte der Kapitol-Rotation deiner Allianz und die Zeile der NAP-Ränge ein, sowie einen Rahmen für die Bilder deiner Mitglieder. Ein Steward prüft jedes Bild, bevor es jemand anderes sieht.
-  rules: 'Verwende eigene Kunst deiner Allianz oder Kunst aus dem Spiel: kein Branding anderer Allianzen, nichts Anstößiges, keine persönlichen Informationen.'
+  done: "✓ Bearbeitung beendet"
+  help: Füge ein Bild hinter die Capitol-Rotationskarte deiner Allianz und die Zeile der NAP-Ränge ein, sowie einen Rahmen für die Bilder deiner Mitglieder. Ein Verwalter prüft jedes Bild, bevor es jemand anderes sieht.
+  rules: 'Nutze die eigenen Grafiken deiner Allianz oder In-Game-Grafiken: Kein Branding anderer Allianzen, nichts Anstößiges, keine persönlichen Informationen.'
   left_today: "{left} von {max} Bildern heute für deine Allianz übrig."
   not_ready: Bild-Uploads sind noch nicht aktiviert.
-  card: Kapitol-Rotationskarte
-  wide: NAP-Rangbanner
+  card: Capitol-Rotationskarte
+  wide: NAP-Rang-Banner
   frame: Allianz-Avatarrahmen
-  frame_spec: 'Ein Rahmen, der auf dieser Seite um die Bilder deiner Mitglieder gezeichnet wird. Erstelle ein quadratisches PNG mit transparentem Hintergrund, 380×380 Pixel (mindestens 190×190): lasse das mittlere Quadrat transparent (von 72 bis 308 Pixel, wie die Rahmen im Spiel) und dekoriere darum, bis zum Rand. Eine kleine Dekoration über der Mitte (z. B. ein Blumenkranz) ist in Ordnung.'
+  frame_spec: 'Ein Rahmen um die Bilder deiner Mitglieder auf dieser Website. Erstelle ein quadratisches PNG mit transparentem Hintergrund, 380×380 Pixel (mindestens 190×190): Lass das mittlere Quadrat durchsichtig (von 72 bis 308 Pixeln, wie die Rahmen des Spiels) und verziere den Rand. Eine kleine Verzierung über der Mitte (z. B. eine Girlande) ist in Ordnung.'
   use_frame: Für unsere Mitglieder verwenden
-  use_frame_on: Wird überall auf der Seite um die Bilder der Mitglieder angezeigt, anstelle des schlichten Rahmens aus dem Spiel. Mitglieder mit einem speziellen Rahmen im Spiel behalten ihren.
-  use_frame_all: Wird überall auf der Seite um jedes Mitgliedsbild angezeigt, anstelle jedes Rahmens aus dem Spiel, auch der speziellen.
+  use_frame_on: Wird überall auf der Website um die Mitgliederbilder herum angezeigt, anstelle des einfachen Rahmens des Spiels. Mitglieder mit einem speziellen In-Game-Rahmen behalten ihren.
+  use_frame_all: Wird überall auf der Website um jedes Mitgliederbild herum angezeigt, anstelle jedes In-Game-Rahmens, auch spezieller.
   frame_all: Auch über speziellen Rahmen
-  use_frame_off: 'Aus: Mitglieder behalten ihre Rahmen aus dem Spiel auf der Seite.'
+  use_frame_off: 'Aus: Mitglieder behalten ihre In-Game-Rahmen auf der Website.'
   frame_title: Avatarrahmen prüfen
-  frame_check_ok: 'Sieht gut aus: die Mitte ist transparent. So wird es um die Bilder deiner Mitglieder aussehen.'
+  frame_check_ok: 'Sieht richtig aus: Die Mitte ist durchsichtig. So wird es um die Bilder deiner Mitglieder aussehen.'
   frame_big: Groß
-  frame_roster: Liste
+  frame_roster: Mitgliederliste
   frame_lists: Listen
   frame_not_square: Ein Rahmen muss quadratisch sein; dieses Bild ist {width}×{height}.
-  frame_too_small: Dieses Bild ist nur {width}×{height}. Ein Rahmen benötigt mindestens 190×190 Pixel (380×380 ist optimal).
-  frame_covers: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, wo die Bilder der Mitglieder angezeigt werden. Das ist in Ordnung, wenn es beabsichtigt ist (z. B. eine Girlande): prüfe die Vorschauen unten, bevor du es sendest.'
-  frame_covers_most: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, sodass der Großteil des Bildes jedes Mitglieds verdeckt wäre. Prüfe die Vorschauen unten: sende es nur, wenn das so gewollt ist.'
-  frame_not_png: Ein Avatarrahmen muss ein PNG (oder WebP) mit transparentem Hintergrund sein. JPEG-Bilder können nicht transparent sein und würden die Bilder deiner Mitglieder verdecken.
-  frame_no_transparency: Dieses Bild hat keine transparenten Teile und würde daher als einfarbiges Quadrat über den Bildern deiner Mitglieder erscheinen. Speichere es als PNG mit transparentem Hintergrund.
-  frame_empty: 'Dieses Bild ist fast vollständig transparent: es gibt keinen Rahmen anzuzeigen.'
-  frame_too_big: Dieser Rahmen ist {kb} KB nach dem Speichern; das Limit liegt bei 500 KB. Versuche weniger Farben oder weniger feine Details.
+  frame_too_small: Dieses Bild ist nur {width}×{height}. Ein Rahmen benötigt mindestens 190×190 Pixel (380×380 ist am besten).
+  frame_covers: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, wo die Mitgliederbilder erscheinen. Das ist in Ordnung, wenn es so beabsichtigt ist (z. B. eine Girlande): Prüfe die Vorschau unten, bevor du es sendest.'
+  frame_covers_most: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, sodass ein Großteil des Mitgliederbildes verborgen wäre. Prüfe die Vorschau unten: Sende es nur, wenn das so gewollt ist.'
+  frame_not_png: Ein Avatarrahmen muss ein PNG (oder WebP) mit transparentem Hintergrund sein. JPEG-Bilder können nicht transparent sein und würden die Bilder der Mitglieder verdecken.
+  frame_no_transparency: Dieses Bild hat keine transparenten Teile, daher würde es als einfarbiges Quadrat über den Bildern der Mitglieder erscheinen. Speichere es als PNG mit transparentem Hintergrund.
+  frame_empty: 'Dieses Bild ist fast vollständig durchsichtig: Es gibt keinen Rahmen zu sehen.'
+  frame_too_big: Dieser Rahmen ist nach dem Speichern {kb} KB groß; das Maximum sind 500 KB. Versuche es mit weniger Farben oder weniger feinen Details.
   none: Noch kein Bild
   live: Live seit {when}
-  pending: Wartet seit {when} auf einen Steward
+  pending: Wartet seit {when} auf einen Verwalter
   rejected: Abgelehnt {when}
-  rejected_reason: 'Abgelehnt {when}: "{reason}"'
-  expired: Nicht rechtzeitig geprüft ({when}). Bitte sende es erneut.
+  rejected_reason: 'Abgelehnt {when}: „{reason}“'
+  expired: Nicht rechtzeitig geprüft ({when}). Sende es erneut.
   choose: Bild auswählen
   replace: Neues Bild auswählen
   remove: Entfernen
   confirm_remove: Den {slot} entfernen? Er verschwindet sofort für alle.
-  crop_title: Den {slot} positionieren
-  crop_help: Ziehen zum Bewegen. Zum Zoomen kneifen, scrollen oder den Schieberegler verwenden. Nur was innerhalb des Rahmens ist, wird gesendet.
+  confirm_remove_ok: Entfernen
+  crop_title: Positioniere den {slot}
+  crop_help: Ziehen zum Bewegen. Zoomen mit Gesten, Scrollen oder Schieberegler. Nur der Inhalt innerhalb des Rahmens wird gesendet.
   zoom: Zoom
   preview_title: So wird es aussehen
   preview_phone: Telefon
   preview_desktop: Desktop
   preview_week: Woche 1 Fr
   preview_loot: 2 Königstruhen
-  preview_status: NAP-geschützt
+  preview_status: NAP geschützt
   send: Zur Prüfung senden
   save_live: Speichern (jetzt live)
-  sending: Senden...
+  sending: Sende…
   cancel: Abbrechen
-  sent: Gesendet. Ein Steward wird es prüfen; es erscheint, sobald es genehmigt wurde.
+  sent: Gesendet. Ein Verwalter wird es prüfen; es erscheint nach der Genehmigung.
   not_image: Diese Datei ist kein Bild, das dieser Browser öffnen kann. Versuche ein JPEG oder PNG.
-  too_small: Dieses Bild ist recht klein ({width}×{height}); es könnte unscharf aussehen. Du kannst es trotzdem senden.
+  too_small: Das Bild ist ziemlich klein ({width}×{height}); es könnte unscharf aussehen. Du kannst es trotzdem senden.
   load_failed: Das Bild konnte nicht geöffnet werden.
 stats:
   title: NAP-Statistiken

@@ -2,10 +2,10 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi bir 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantısı yoktur. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} kaynağından alınmıştır.'
+  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi bir 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantılı değildir. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} aracılığıyla alınmaktadır.'
   sign_in_discord: Discord ile giriş yap
   sign_in_again: Tekrar giriş yap
-  not_saved: 'Kaydedilmedi: {error}'
+  not_saved: 'Kaydedilemedi: {error}'
   cancel: İptal
   save: Kaydet
   saving: Kaydediliyor…
@@ -20,10 +20,14 @@ common:
   duration_hours: "{h}s {m}d"
   duration_minutes: "{m}d"
   game_time: "{time} GT"
-  your_time: "{time} yerel saatiniz"
-  off_week: Hafta İçi
-  kw_week: Krallık Savaşı {n}. Hafta
+  your_time: "{time} sizin saatiniz"
+  off_week: Hafta Dışı
+  kw_week: Krallık Savaşı Haftası {n}
   copy: Kopyala
+  ok: Tamam
+  close: Kapat
+  copy_title: Bunu kopyala
+  copy_hint: 'Burada kopyalamaya izin verilmiyor: metni seçin ve kendiniz kopyalayın.'
   set_one: Kralın Övgüsü
   set_two: Savaş Kralı Ödülü
   chests:
@@ -43,19 +47,20 @@ dashboard:
   arrange_mine: Görünümümü düzenle
   arrange_done: Bitti
   arrange_reset: İttifak düzenine sıfırla
-  arrange_reset_confirm: Kartları ittifakınızın sırasına geri getirmek istiyor musunuz? (Kapalı kartlar kapalı kalacaktır.)
-  arrange_help: Kartları ▲▼ ile taşıyın. Sadece sizin için ve bu cihazda geçerlidir; araçlar grafiklerin üzerinde kalır ve yeni bir grafik, grafiklerin en üstünde görünür.
+  arrange_reset_confirm: Kartları ittifakınızın sırasına geri getirelim mi? (Katlanmış kartlar katlanmış kalır.)
+  arrange_reset_ok: Sıralamayı sıfırla
+  arrange_help: Kartları ▲▼ ile taşıyın. Sadece sizin için, bu cihazda geçerlidir; araçlar grafiklerin üzerinde kalır ve yeni bir grafik en üste eklenir.
   loading: İttifak paneliniz yükleniyor…
   view_as: Şu şekilde görüntüle
   page_title: "[{tag}] İttifak Paneli"
   subtitle: İttifak Paneli · {view}
   subtitle_rank: 'İttifak Paneli · Sıra #{rank} · {view}'
   not_in_nap: NAP içinde değil
-  view_steward: Kâhya görünümü
-  view_leader: Yönetim görünümü
+  view_steward: Yönetici görünümü
+  view_leader: Liderlik görünümü
   view_member: Üye görünümü
   sign_in_title: İttifak panelinizi görmek için giriş yapın.
-  sign_in_help: Sağ üst köşedeki {sign_in} (Discord) seçeneğini kullanın. İttifakınız, NAP sunucu rolünüz üzerinden bulunur.
+  sign_in_help: Sağ üstteki {sign_in} (Discord) seçeneğini kullanın. İttifakınız NAP sunucu rolünüzden bulunur.
   sign_in_button: Giriş Yap
   load_failed: Panel yüklenemedi. Bağlantınızı kontrol edin ve yenileyin. ({error})
   edit_dashboard: Paneli Düzenle
@@ -63,21 +68,22 @@ dashboard:
   add_chart: Bir grafik veya tablo ekle
   editor_label: Grafik veya tablo düzenleyici
   charts_label: İttifak grafikleri ve tabloları
-  empty_member: İttifakınızın liderleri henüz burada herhangi bir grafik veya tablo paylaşmadı.
-  empty_editing: 'Henüz grafik veya tablo yok: "Bir grafik veya tablo ekle" seçeneğini kullanın.'
-  empty_leader: Henüz grafik veya tablo yok. Bir tane eklemek için "Paneli Düzenle" seçeneğini kullanın.
+  empty_member: İttifakınızın liderleri henüz burada hiçbir grafik veya tablo paylaşmadı.
+  empty_editing: 'Henüz grafik veya tablo yok: “Bir grafik veya tablo ekle” seçeneğini kullanın.'
+  empty_leader: Henüz grafik veya tablo yok. Eklemek için “Paneli Düzenle”yi kullanın.
   visible_members: Tüm üyeler
-  visible_officers: Sadece yetkililer
+  visible_officers: Sadece subaylar
   google_sheet: Google E-Tablo
   google_doc: Google Doküman
-  synced: "{when} tarihinde eşlendi"
+  synced: "{when} tarihinde eşitlendi"
   updated: "{when} tarihinde güncellendi"
-  sync_now: Şimdi eşle
-  syncing: Eşleniyor…
-  syncing_tabs: "{n} sekme eşleniyor…"
-  tabs_skipped: 'Son eşlemede bu sekmeler okunamadı (Google yavaştı veya sekme kullanılamıyordu); Şimdi eşle seçeneği tekrar deneyecektir: {names}'
-  sync_help: Tablodan en son sayıları getir
-  confirm_delete: '"{title}" öğesini silmek istiyor musunuz? Bu işlem geri alınamaz.'
+  sync_now: Şimdi eşitle
+  syncing: Eşitleniyor…
+  syncing_tabs: "{n} sekme eşitleniyor…"
+  tabs_skipped: 'Son eşitlemede bu sekmeler okunamadı (Google yavaştı veya sekme kullanılamıyordu); Şimdi eşitle seçeneği tekrar dener: {names}'
+  sync_help: Tablodan en son verileri getir
+  confirm_delete: '"{title}" silinsin mi? Bu işlem geri alınamaz.'
+  confirm_delete_ok: Grafiği sil
   this_chart: bu grafik
 rewards_card:
   title: Haftalık Ödüller
@@ -144,23 +150,26 @@ caravan:
   show: Rotoru göster
   hide: Rotoru gizle
   sheet_title: İttifak tablosu tarafından önerilen
-  sheet_help: İttifakınızın Google Tablosu kervanı kimin alması gerektiğini hesaplıyorsa, listesini buradan yükleyin ve seçim yapın. Listenin bulunduğu siteyi bir kez gösterin (aşağıda); bir Duel Tools tablosu kendiliğinden bulunur.
+  sheet_help: İttifakınızın Google E-Tablosu kervanı kimin alması gerektiğini belirliyorsa, listesini buradan yükleyin ve seçim yapın. Listenin olduğu sayfayı bir kez gösterin (aşağıda); İttifak Düellosu araçları tablosu otomatik bulunur.
   sheet_load: Önerileri yükle
   sheet_none: Tablo bu hafta kimseyi önermiyor (yeterli puanı olan yok).
   sheet_points: "{n} puan"
   sheet_add: Rotora ekle
   sheet_picked: seçildi
   key_title: Tablo eşitleme anahtarı
-  key_help: İttifak tablonuzun script'inin bu rotorun seçimlerini okumasını sağlar (Duel Tools → Web sitesi eşitleme anahtarını ayarla). Sadece R5 veya bir Sorumlu (Steward) bunu oluşturabilir veya iptal edebilir.
-  key_none: 'Henüz anahtar yok: tablo seçimleri okuyamaz.'
-  key_active: "...{end} ile biten bir anahtar etkin ({by} tarafından {when} tarihinde oluşturuldu)."
+  key_help: İttifak tablonuzun scriptinin bu rotorun seçimlerini okumasını sağlar (İttifak Düellosu Araçları → Web sitesi eşitleme anahtarını ayarla). Sadece R5 veya bir Yönetici oluşturabilir veya iptal edebilir.
+  key_none: 'Henüz anahtar yok: tablo seçimleri okuyamıyor.'
+  key_active: "…{end} ile biten bir anahtar etkin ({when} tarihinde {by} tarafından oluşturuldu)."
   key_create: Anahtar oluştur
   key_replace: Anahtarı değiştir
   key_revoke: İptal et
   key_once: 'Bu anahtarı şimdi tabloya kopyalayın: tekrar gösterilmeyecektir.'
   key_create_confirm: İttifak tablonuz için bir eşitleme anahtarı oluşturulsun mu?
-  key_replace_confirm: Anahtar değiştirilsin mi? Yeni anahtarı tabloya girene kadar eşitleme duracaktır.
+  key_replace_confirm: Anahtar değiştirilsin mi? Yeni anahtarı verene kadar tablo eşitlenmeyi durdurur.
   key_revoke_confirm: Anahtar iptal edilsin mi? Tablo artık seçimleri okuyamayacak.
+  key_create_ok: Anahtar oluştur
+  key_replace_ok: Anahtarı değiştir
+  key_revoke_ok: Anahtarı iptal et
   title: Kervan Rotoru
   name_ok: "[{tag}] üye listesinde"
   name_spelling: 'Oyunda yazılışı:'
@@ -172,37 +181,38 @@ caravan:
   copy_status: Durumu kopyala
   new_week: Yeni hafta
   member_note: Kervan hazır olduğunda R4'leriniz tarafından seçilir.
-  search: İsimlerde ara…
+  search: İsim ara…
   around_now: Şu sıralar
   around_now_help: Sadece şu sıralar müsait olan oyuncular
   available: Bu hafta müsait ({n})
-  picked: Bu hafta seçilenler ({n})
-  nobody_matches: Eşleşen kimse yok.
+  picked: Bu hafta seçilen ({n})
+  nobody_matches: Eşleşme bulunamadı.
   everyone_picked: Bu hafta herkes kervan aldı.
-  add_players: Aşağıya oyuncu ekleyin.
+  add_players: Aşağıdan oyuncu ekleyin.
   no_players: Henüz oyuncu yok.
   flexible: esnek
   pick: "✓ Seçildi"
-  back_to_available: Müsait listesine geri al
+  back_to_available: Müsaite geri al
   name: İsim
-  from: Başlangıç (Game Time)
-  to: Bitiş (Game Time)
+  from: Başlangıç (Oyun Saati)
+  to: Bitiş (Oyun Saati)
   player_name: Oyuncu ismi
   add_from: 18:00'den itibaren
   add_to: 22:00'ye kadar
-  add_from_label: Müsaitlik başlangıcı (Game Time, isteğe bağlı)
-  add_to_label: Müsaitlik bitişi (Game Time, isteğe bağlı)
+  add_from_label: Müsaitlik başlangıcı (Oyun Saati, isteğe bağlı)
+  add_to_label: Müsaitlik bitişi (Oyun Saati, isteğe bağlı)
   add: Ekle
-  times_help: Saatler Game Time (UTC-2) cinsindendir ve isteğe bağlıdır; esnek olan oyuncular için boş bırakın.
+  times_help: Saatler Oyun Saati (UTC-2) cinsindendir ve isteğe bağlıdır; esnek olan oyuncular için boş bırakın.
   status_title: "🐪 [{tag}] Kervan Rotoru: {picked}/{total} seçildi"
   status_available: 'Müsait: {names}'
-  status_picked: 'Seçilenler: {names}'
+  status_picked: 'Seçilen: {names}'
   nobody: kimse
   nobody_yet: henüz kimse yok
-  copy_prompt: 'Rotor durumunu kopyala:'
+  copy_prompt: Rotor durumunu kopyala
   confirm_remove: "{name} rotordan çıkarılsın mı?"
   this_player: bu oyuncu
-  confirm_new_week: Yeni bir hafta başlatılsın mı? Herkes müsait listesine geri döner (isimler ve saatler kalır).
+  confirm_new_week: Yeni hafta başlatılsın mı? Herkes müsaite geri döner (isimler ve saatler kalır).
+  new_week_ok: Yeni hafta başlat
 chart_editor:
   edit_title: Grafiği veya tabloyu düzenle
   new_title: Yeni grafik veya tablo
@@ -419,24 +429,24 @@ nominate:
   saved: Kaydedildi. {when} tarihine kadar değiştirebilirsiniz.
   save_failed: 'Kaydedilemedi: {error}'
 kings_console:
-  page_title: Kralın Dağıtım Konsolu
-  title: Kralın Dağıtım Konsolu
+  page_title: Kraliyet Dağıtım Konsolu
+  title: Kraliyet Dağıtım Konsolu
   loading: Adaylıklar yükleniyor...
   by_chest: Sandığa Göre
   by_alliance: İttifaka Göre
-  can_tick: Sandıkları oyunda dağıtıldıktan sonra bir oyuncunun üzerine dokunun. İşaretler herkes için kaydedilir ve listeler yeniden sıralansa bile işaretli sandık o oyuncuda kalır.
-  view_only_signed_out: 'Sadece görüntüleme. Kralın kontrol listesi, {king} R4/R5 ve Kâhyalar tarafından işaretlenebilir: Discord ile giriş yapın (sağ üst).'
-  view_only: 'Sadece görüntüleme: kontrol listesi {king} R4/R5 ve Kâhyalar tarafından işaretlenir.'
+  can_tick: Sandığı oyunda dağıtıldıktan sonra bir oyuncuya dokunun. İşaretler herkes için kaydedilir ve listeler yeniden sıralanırsa işaretli sandık o oyuncuda kalır.
+  view_only_signed_out: 'Sadece görüntüleme. Kraliyet kontrol listesi {king} R4/R5 ve Yöneticileri tarafından işaretlenebilir: Discord ile giriş yapın (sağ üst).'
+  view_only: 'Sadece görüntüleme: kontrol listesi {king} R4/R5 ve Yöneticileri tarafından işaretlenir.'
   kings_alliance: Kralın ittifakı
   load_failed: 'Adaylıklar yüklenemedi: {error}'
-  closed: Ödüller kapalı. Aşağıdaki listeler geçen haftaya aittir; bir sonraki ödüller Cuma günü yaklaşık 20:00 GT'de açılır.
-  hold_title: 'Sandıkları bekletin:'
-  hold: "{title} dağıtmak için Cumartesi günkü savaş sonucunu bekleyin. Savaş kazanılırsa, Savaş Kralı Ödülü sandıkları açılır ve her liste yeniden sıralanır. Ödüller {when} tarihinde kapanır."
+  closed: Ödüller kapandı. Aşağıdaki listeler geçen haftaya aittir; bir sonraki ödüller Cuma yaklaşık 20:00 GT'de açılır.
+  hold_title: 'Sandıkları tutun:'
+  hold: "{title}, dağıtmadan önce Cumartesi savaş sonucunu bekler. Savaş kazanılırsa, Savaş Kralı Ödülü sandıkları açılır ve her liste yeniden sıralanır. Ödüller {when} tarihinde kapanır."
   won_title: 'Krallık Savaşı kazanıldı:'
-  won: "{title} her iki seti de dağıtın. Ödüller {when} (Çarşamba 00:00 GT) tarihinde kapanır."
+  won: "{title} her iki seti de dağıtır. Ödüller {when} tarihinde (Çarşamba 00:00 GT) kapanır."
   week_title: "{week} ödülleri:"
-  week: "{title} Kralın Takdirnamesini dağıtın. Ödüller {when} (Çarşamba 00:00 GT) tarihinde kapanır."
-  buyout_title: 'Savaş Zamanı Tazminatı Aktif:'
+  week: "{title} Kralın Övgüsü'nü dağıtır. Ödüller {when} tarihinde (Çarşamba 00:00 GT) kapanır."
+  buyout_title: 'Savaş Zamanı Tazminatı Etkin:'
   buyout_one: "{title} {tags}, WLO'nun 1. Sıra payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
   buyout_other: "{title} {tags}, WLO'nun 1. Sıra payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
   no_nominations: Henüz adaylık gönderilmedi.
@@ -446,16 +456,17 @@ kings_console:
   was_named: "{name} olarak listelendi"
   left_alliance: Artık [{tag}] içinde değil
   ticked_by: Dağıtıldı (kilitli) · {name} tarafından işaretlendi · {when}
-  buyout_badge: SATIN ALMA
-  pool_reg: NORM
-  pool_kw: KW
-  copy_prompt: 'Alıcı ismini kopyala:'
-  not_on_list: "{name}, artık [{tag}] listesinde değil (ittifak değiştirdi)."
+  buyout_badge: Tazminat
+  pool_reg: Normal
+  pool_kw: KS
+  copy_prompt: Alıcının ismini kopyala
+  not_on_list: "{name} artık [{tag}] listesinde değil (ittifak değiştirdi)."
   now_reserve: "{name} artık [{tag}] listesinde bir sandığa sahip değil."
   now_other_chest: "{name} artık {shown} değil, {chest} alıyor."
-  stop_warning: 'Dur: o {chest} gönderme. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyalayın.'
+  stop_warning: 'Dur: o {chest} sandığını gönderme. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyalayın.'
   stop_alert: Gönderme!
   lists_refreshed: Listeler yenilendi.
+  stop_ok: Göndermeyeceğim
 register:
   page_title: İttifak Sunucu Kaydı
   loading: Kayıt portalı yükleniyor...
@@ -802,20 +813,20 @@ event_presets:
   cheese_trap_title: Peynir Tuzağı
   cheese_trap_desc: Peynir Hırsızını defetmeye yardımcı olun
 alliance_planner:
-  roster: 'NAP Listesi:'
+  roster: 'NAP Kadrosu:'
   roster_loading: "-- İttifaklar"
   nap_alliances: "{n} NAP İttifakı"
   planner_mode: Planlayıcı Modu
   submit_plan: Planı Gönder
   tag_placeholder: TAG (örn. WLO)
-  name_placeholder: Tam İttifak Adı
+  name_placeholder: Tam İttifak İsmi
   add_contender: "+ Aday Ekle"
-  loading_standings: Sıralama yükleniyor...
-  standings_failed: Sıralama yüklenemedi.
-  protected_academy: Korumalı Akademi
+  loading_standings: Sıralamalar yükleniyor…
+  standings_failed: Sıralamalar yüklenemedi.
+  protected_academy: Korunan Akademi
   change_color: "[{tag}] Rengini Değiştir"
   academy_of: "[{tag}] Akademisi"
-  formerly: önceki adı [{tag}]
+  formerly: eski adıyla [{tag}]
   link_academy: "+ Akademi Bağla"
   nap_protected: NAP Korumalı
   show_details: Detayları göster
@@ -827,18 +838,21 @@ alliance_planner:
   leader_overseer: Tanrıça
   leader_militarist: Savaş Tanrısı
   leader_diplomat: Diplomat
-  leader_recruiter: İşe Alım Sorumlusu
-  tracker_credit_before: 'Rozetler ve sayılar şuradan:'
+  leader_recruiter: İşe Alımcı
+  tracker_credit_before: Rozetler ve sayılar
   external: Harici
   revoke_nap: NAP'ı İptal Et
   grant_nap: NAP Ver
   remove_alliance: İttifakı Kaldır
-  academy_prompt: "[{tag}] altında Akademi olarak bağlamak için tam ittifak etiketini girin (büyük/küçük harfe duyarlıdır, örn. RâvN veya râvn):"
-  academy_available: 'Mevcut: {tags}'
-  academy_new: 'Veya oluşturmak için yeni bir akademi etiketi yazın:'
-  already_exists: "[{tag}] ittifakı bu büyük/küçük harf düzeniyle zaten mevcut."
-  no_changes: Mevcut sıralamada bir değişiklik algılanmadı.
-  proposal_title: NAP Sıralamasını & Diplomasi Teklifini Gönder
+  academy_prompt: "[{tag}] altında akademi olarak bağlanacak ittifakı seçin."
+  academy_title: Bir akademi bağla
+  academy_new: Yeni akademinin etiketini, oyunda yazıldığı gibi (örn. RâvN veya râvn) yazın.
+  academy_other: Yeni bir akademi…
+  academy_placeholder: Etiket, örn. RâvN
+  academy_ok: Akademiyi bağla
+  already_exists: "[{tag}] ittifakı zaten tam olarak bu büyük/küçük harf kullanımıyla mevcut."
+  no_changes: Mevcut sıralamalarda değişiklik algılanmadı.
+  proposal_title: NAP Sıralaması ve Diplomasi Teklifi Gönder
   diff_rank: "{tag}: Sıra {from} ➔ {to}"
   diff_academy: "{tag}: {parent} Akademisi olarak atandı"
   diff_nap: "{tag}: NAP Durumu {status}"
@@ -846,10 +860,10 @@ alliance_planner:
   nap_status_revoked: İptal Edildi
   diff_color: "{tag}: Renk {color} olarak güncellendi"
   diff_added: "{added}: Sıra #{rank} ({name})"
-  added_tag: "[{tag}] eklendi"
-  diff_removed: "{removed} sıralamadan kaldırıldı"
-  removed_tag: "[{tag}] kaldırıldı"
-  diff_modified: "[{tag}] değiştirildi"
+  added_tag: "[{tag}] Eklendi"
+  diff_removed: Sıralamadan {removed}
+  removed_tag: "[{tag}] Kaldırıldı"
+  diff_modified: "[{tag}] Değiştirildi"
   unknown: Bilinmiyor
 blacklist_planner:
   players_title: Kara Listeye Alınan Oyuncular
@@ -894,49 +908,51 @@ map_planner:
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Leş
+  game_kills: Öldürmeler
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
   nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Her NAP ittifakı için oyundan veri isteniyor...
-  nap_count: "{a} NAP ittifakındaki {n} oyuncu"
-  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
-  nap_missing: 'Yüklenemedi: {tags}'
+  nap_refreshing: Her NAP ittifakı için oyun verisi alınıyor...
+  nap_count: "{a} NAP ittifakında {n} oyuncu"
+  nap_empty: 'Henüz konum kaydedilmedi: Yüklemek için Yenile''ye basın'
+  nap_missing: 'Yüklenmedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (ittifak başına bir takipçi isteği)
-  nap_refresh_wait: 'Az önce yenilendi: {minutes} dk sonra tekrar'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Tag'i büyük harfleriyle tam olarak girin."
+  nap_refresh_left: Bugün {max} yenilemeden {left} kaldı (ittifak başına bir takip isteği)
+  nap_refresh_wait: 'Az önce yenilendi: {minutes} dk sonra tekrar deneyin'
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harflerine dikkat ederek tam yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
-  buff_summary: Güçlendirme Özeti
-  toggle_buff_summary: Güçlendirme Özetini Aç/Kapat
-  close_buff_summary: Güçlendirme Özetini Kapat
+  buff_summary: Buff Özeti
+  toggle_buff_summary: Buff Özetini Aç/Kapat
+  close_buff_summary: Buff Özetini Kapat
   planner_mode: Planlayıcı Modu
   override_label: 'Şununla değiştir:'
   override_placeholder: Örn. WLO
-  override_help: Tıklama atamalarını geçersiz kılmak için bir tag girin. Döngüye almak için boş bırakın.
+  override_help: Atamaları değiştirmek için bir etiket yazın. Döngü için boş bırakın.
   submit_plan: Planı Gönder
   compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
   discard: Vazgeç
-  discard_confirm: Planladığınız değişiklikleri ({n}) silmek istiyor musunuz? Bu işlem geri alınamaz.
+  discard_confirm: Planladığınız değişikliklerden ({n}) vazgeçilsin mi? Bu işlem geri alınamaz.
+  discard_ok: Planı iptal et
   share_plan: Planı paylaş
-  share_help: 'Bu plana giden bağlantı: Planlayıcı Modunda değişikliklerinizle açılır.'
-  share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
-  share_copy_prompt: 'Plan bağlantısını kopyala:'
-  share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
-  share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
-  share_replace: Bu paylaşılan planı kendi planınız yerine açmak ister misiniz? Bu cihazdaki kendi planınız değiştirilecektir.
+  share_help: 'Bu plana giden bir bağlantı: Planlayıcı Modu''nda değişikliklerinizle açılır.'
+  share_copied: 'Bağlantı kopyalandı: Discord veya bir mesaja yapıştırın.'
+  share_copy_prompt: Plana giden bağlantıyı kopyala
+  share_loaded_one: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
+  share_loaded_other: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
+  share_replace: Bu paylaşılan plan, mevcut olanın yerine açılsın mı? Bu cihazdaki kendi planınız değiştirilecektir.
+  share_replace_ok: Paylaşılan planı aç
   share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
   share_invalid: Bu plan bağlantısı okunamadı.
-  view_locked: Görünümü değiştirmek için Planlayıcı Modunu kapatın
-  plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modunu açın.
+  view_locked: Görünümü değiştirmek için Planlayıcı Modu'nu kapatın
+  plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modu'nu açın.
   fullscreen: Tam ekran
-  toggle_fullscreen: Tam ekranı aç/kapat
+  toggle_fullscreen: Tam Ekranı Aç/Kapat
   exit: Çıkış
   grain: Tahıl
   timber: Kereste
@@ -948,21 +964,21 @@ map_planner:
   hover: Bir bölgenin üzerine gelin
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
-  buff: 'Güçlendirme:'
+  buff: 'Buff:'
   none: Yok
-  no_active_buff: Aktif güçlendirme yok
-  drawer_title: İttifak Güçlendirme Dağıtımı
-  drawer_subtitle: Aktif harita / planlayıcı atamalarına göre dinamik çetele
-  no_claims: Şu anda hiçbir ittifak bölge talep etmiyor.
-  no_buffs: Atanmış aktif güçlendirme yok
+  no_active_buff: Aktif buff yok
+  drawer_title: İttifak Buff Dağıtımı
+  drawer_subtitle: Aktif harita / planlayıcı atamalarına dayalı dinamik liste
+  no_claims: Şu an hiçbir ittifak bölge talep etmiyor.
+  no_buffs: Atanmış aktif buff yok
   cities_one: "{n} Şehir"
   cities_other: "{n} Şehir"
   col_alliance: İttifak
   col_holdings: Mülkler
-  col_buffs: Aktif Güçlendirmeler
+  col_buffs: Aktif Bufflar
   buff_research_speed: Araştırma Hızı
   buff_troop_training_speed: Birlik Eğitim Hızı
-  buff_building_speed: Bina İnşa Hızı
+  buff_building_speed: İnşaat Hızı
   buff_march_speed: Yürüyüş Hızı
   buff_grain_gathering: Tahıl Toplama
   buff_grain_output: Tahıl Üretimi
@@ -971,7 +987,7 @@ map_planner:
   buff_herb_gathering: Ot Toplama
   buff_herb_output: Ot Üretimi
   no_changes: Taslak planınızda değişiklik algılanmadı.
-  proposal_title: Harita Bölgesi Teklifi Gönder
+  proposal_title: Harita Bölge Teklifi Gönder
 proposals:
   title: Öneri Gönder
   close: Kapat
