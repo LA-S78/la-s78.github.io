@@ -2,7 +2,7 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi bir 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantılı değildir. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} aracılığıyla alınmaktadır.'
+  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantısı yoktur. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} aracılığıyla sağlanmaktadır.'
   sign_in_discord: Discord ile giriş yap
   sign_in_again: Tekrar giriş yap
   not_saved: 'Kaydedilemedi: {error}'
@@ -20,15 +20,17 @@ common:
   duration_hours: "{h}s {m}d"
   duration_minutes: "{m}d"
   game_time: "{time} GT"
-  your_time: "{time} sizin saatiniz"
+  your_time: "{time} yerel saatiniz"
   off_week: Hafta Dışı
-  kw_week: Krallık Savaşı Haftası {n}
+  kw_week: Krallık Savaşı {n}. Hafta
   copy: Kopyala
   ok: Tamam
   close: Kapat
   copy_title: Bunu kopyala
   copy_hint: 'Burada kopyalamaya izin verilmiyor: metni seçin ve kendiniz kopyalayın.'
-  set_one: Kralın Övgüsü
+  fill_in: Bunu doldurun.
+  pick_one: Birini seçin.
+  set_one: Kralın Takdiri
   set_two: Savaş Kralı Ödülü
   chests:
     commanders_will: Komutanın İradesi
@@ -468,16 +470,16 @@ kings_console:
   lists_refreshed: Listeler yenilendi.
   stop_ok: Göndermeyeceğim
 register:
-  page_title: İttifak Sunucu Kaydı
+  page_title: İttifak Sunucusu Kaydı
   loading: Kayıt portalı yükleniyor...
-  subtitle: İttifak Sunucu Entegrasyon Portalı
+  subtitle: İttifak Sunucusu Entegrasyon Portalı
   step_invite: 1. Botu Sunucunuza Davet Edin
-  invite_help: Kaydı tamamlamadan önce botu ittifak Discord'unuza eklemelisiniz.
-  authorize: Botu Yetkilendirmek için Tıklayın
-  step_credentials: 2. Sunucu & Rol Kimlik Bilgileri
+  invite_help: Kayıt işlemini tamamlamadan önce botu ittifak Discord sunucunuza eklemelisiniz.
+  authorize: Botu Yetkilendirmek İçin Tıklayın
+  step_credentials: 2. Sunucu ve Rol Kimlik Bilgileri
   guild_id: Discord Sunucu Kimliği (Sunucu ID)
   example: ör. {id}
-  guild_help: 'Discord''da: Geliştirici Modunu Etkinleştir → Sunucu simgesine sağ tıkla → {copy}. O sunucunun sahibi olmalı veya {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanal ve rol buna göre kontrol edilir.'
+  guild_help: 'Discord''da: Geliştirici Modunu Etkinleştirin → Sunucu simgenize sağ tıklayın → {copy}. O sunucunun sahibi olmalı veya {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanal ve rol bilgileri bu sunucu üzerinden doğrulanır.'
   copy_server_id: Sunucu Kimliğini Kopyala
   lookup_waiting: Kanal ve rollerini listeden seçmek için sunucu kimliğini girin.
   lookup_loading: Sunucunun kanalları ve rolleri aranıyor...
@@ -486,48 +488,49 @@ register:
   refresh: Yenile
   type_ids: Bunun yerine kimlikleri yazın
   search: Ara...
-  search_none: Eşleşme bulunamadı
+  search_none: Eşleşme yok
   pick_channel: Bir kanal seçin...
   everyone_default: "@everyone (varsayılan)"
-  not_in_server: "{id} (bu sunucuda değil)"
+  not_in_server: "{id} (bu sunucuda yok)"
   role_missing: "@{role} (henüz böyle bir rol yok)"
   administrator: Yönetici
   manage_server: Sunucuyu Yönet
-  routing_heading: Operasyonlar & Bilet Yönlendirme
-  routing_help: Botun halka açık operasyon uyarılarını nerede yayınlayacağını ve özel üye önerilerini/biletlerini nereye yönlendireceğini yapılandırın.
-  alert_channel: Operasyon Uyarı Kanal Kimliği
+  routing_heading: Operasyonlar ve Talep Yönlendirme
+  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/taleplerini nereye yönlendireceğini yapılandırın.
+  alert_channel: Operasyon Uyarı Kanalı Kimliği
   channel_id_title: Geçerli bir 17-20 haneli Discord Kanal Kimliği olmalıdır
   role_id_title: Geçerli bir 17-20 haneli Discord Rol Kimliği olmalıdır
-  alert_channel_help: Duyuru/uyarı kanalınıza sağ tıkla → {copy}.
+  alert_channel_help: Duyuru/uyarı kanalınıza sağ tıklayın → {copy}.
   copy_channel_id: Kanal Kimliğini Kopyala
-  alert_role: Varsayılan Uyarı Rol Kimliği
+  alert_role: Varsayılan Uyarı Rolü Kimliği
   optional: "(İsteğe bağlı)"
-  alert_role_placeholder: "@everyone varsayılanı için boş bırakın"
-  alert_role_help: Ping rolünüze sağ tıkla (ör. {example}) → {copy}. Boş bırakılırsa {everyone} varsayılır.
-  server_alerts: Sunucu genelindeki etkinlik hatırlatıcılarını da burada paylaş
-  server_alerts_help: Steward'lar tarafından belirlenen NAP genelindeki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da almak için işaretleyin.
+  alert_role_placeholder: "@everyone olarak bırakmak için boş bırakın"
+  alert_role_help: Ping rolünüze sağ tıklayın (ör. {example}) → {copy}. Boş bırakılırsa {everyone} varsayılan olarak kullanılır.
+  server_alerts: Sunucu çapındaki etkinlik hatırlatıcılarını da burada paylaş
+  server_alerts_help: Steward'lar tarafından belirlenen NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da almak için işaretleyin.
   copy_role_id: Rol Kimliğini Kopyala
-  officer_channel: Yetkili Bilet Kabul Kanal Kimliği
-  officer_channel_help: "{channel} kanalınıza sağ tıkla → {copy}. Üye önerileri ve {suggest} üzerinden gelen ittifak biletleri, liderlik incelemesi için buraya yönlendirilecektir."
-  private_channel: özel R4/R5 bilet kanalı
+  officer_channel: Subay Talep Kanalı Kimliği
+  officer_channel_help: "{channel} kanalınıza sağ tıklayın → {copy}. {suggest} kısmından gelen üye önerileri ve ittifak talepleri yönetim incelemesi için buraya yönlendirilecektir."
+  private_channel: özel R4/R5 talep kanalı
   not_in_use: Henüz kullanımda değil
   officer_channel_off: Şimdilik gerekli değil
-  delegated_roles: Yetkilendirilmiş Liderlik Rolleri
-  delegated_roles_help: Biletleri ayıklayabilen, etkinlikleri yönetebilen ve sandık adaylıklarını gönderebilen roller ({r5} her zaman yetkilidir).
+  delegated_roles: Yetkili Liderlik Rolleri
+  delegated_roles_help: Talep yönetimi yapabilen, etkinlikleri düzenleyebilen ve sandık adaylıkları sunabilen roller ({r5} her zaman yetkilidir).
   color: İttifak Kimlik Rengi
   preview: 'Önizleme:'
-  color_help: Operasyon takviminize, dahili bilet kartlarınıza ve onaylanmış NAP Konseyi önerilerine uygulanır.
-  submit: Sunucuyu Kaydet & Komutları Dağıt
-  submitting: Sunucu Doğrulanıyor & Kaydediliyor...
-  bad_token: Geçersiz veya eksik kayıt simgesi. NAP sunucusunda /registerbot komutunu çalıştırın.
-  malformed_token: Hatalı biçimlendirilmiş simge. Lütfen Discord'dan yeni bir bağlantı talep edin.
-  expired: Bu kayıt bağlantısının süresi doldu (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
-  bad_guild: Geçersiz Discord Sunucu Kimliği formatı. 17-20 haneli bir sayı olmalıdır.
-  bad_alert_channel: Geçersiz Operasyon Uyarı Kanal Kimliği formatı. 17-20 haneli bir sayı olmalıdır.
-  bad_alert_role: Geçersiz Uyarı Rol Kimliği formatı. 17-20 haneli bir sayı olmalıdır (veya @everyone için boş bırakılmalıdır).
-  bad_officer_channel: Geçersiz Yetkili Bilet Kabul Kanal Kimliği formatı. 17-20 haneli bir sayı olmalıdır.
+  color_help: Operasyon takviminize, dahili talep kartlarınıza ve onaylanmış NAP Konseyi önerilerine uygulanır.
+  submit: Sunucuyu Kaydet ve Komutları Dağıt
+  submitting: Sunucu doğrulanıyor ve kaydediliyor...
+  bad_token: Geçersiz veya eksik kayıt belirteci. NAP sunucusunda /registerbot komutunu çalıştırın.
+  malformed_token: Hatalı biçimlendirilmiş belirteç. Lütfen Discord'dan yeni bir bağlantı isteyin.
+  expired: Bu kayıt bağlantısının süresi dolmuş (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
+  bad_guild: Sunucu kimliği 17 ila 20 haneli bir sayıdır.
+  bad_alert_channel: Kanal kimliği 17 ila 20 haneli bir sayıdır.
+  pick_alert_channel: Uyarılar için kanalı seçin.
+  bad_alert_role: Rol kimliği 17 ila 20 haneli bir sayıdır. @everyone için boş bırakın.
+  bad_officer_channel: Geçersiz Subay Talep Kanalı Kimliği formatı. 17-20 haneli bir sayı olmalıdır.
   failed: Kayıt başarısız
-  error: 'Kayıt Hatası: {error}'
+  error: 'Kaydedilmedi: {error}'
   success: Kayıt Başarılı!
   linked: "{server} artık {tag} ile bağlantılı."
   server_id: Sunucu Kimliği {id}
@@ -535,10 +538,10 @@ register:
   r_target: 'Bildirim Hedefi:'
   r_role: Rol {id}
   r_default: "(Varsayılan)"
-  r_officer_channel: 'Yetkili Bilet Kanalı:'
+  r_officer_channel: 'Subay Talep Kanalı:'
   r_color: 'Kimlik Rengi:'
-  r_commands: 'Dağıtılan Slash Komutları:'
-  r_leaders: 'Yetkilendirilmiş Liderlik:'
+  r_commands: 'Eğik Çizgi Komutları Dağıtıldı:'
+  r_leaders: 'Yetkili Liderlik:'
 calendar:
   loading: Krallık takvimi yükleniyor...
   load_failed: 'Takvim yüklenemedi: {error}'
@@ -1054,57 +1057,58 @@ alliance_images:
   title: İttifak görselleri
   edit: Görselleri düzenle
   done: "✓ Düzenleme bitti"
-  help: İttifakınızın Başkent Rotasyon kartının ve NAP Sıralaması satırının arkasına bir resim, üyelerinizin resimleri için de bir çerçeve ekleyin. Bir Kâhya, başkaları görmeden önce her birini kontrol eder.
-  rules: 'Kendi ittifakınızın sanat eserlerini veya oyun içi sanat eserlerini kullanın: başka bir ittifakın markasını, saldırgan hiçbir şeyi veya kişisel bilgileri kullanmayın.'
-  left_today: İttifakınız için bugün kalan {left}/{max} görsel.
-  not_ready: Görsel yüklemeleri henüz açılmadı.
-  card: Başkent Rotasyon kartı
-  wide: NAP Sıralaması afişi
+  help: İttifakınızın Capitol Rotasyon kartının ve NAP Rütbeleri satırının arkasına bir resim ve üyelerinizin resimleri için bir çerçeve ekleyin. Bir Steward, başkaları görmeden önce her birini kontrol eder.
+  rules: 'İttifakınızın kendi resimlerini veya oyun içi resimleri kullanın: başka ittifakların markalarını, saldırgan içerikleri veya kişisel bilgileri kullanmayın.'
+  left_today: 'İttifakınız için bugün kalan hak: {left} / {max}.'
+  not_ready: Görsel yüklemeleri henüz açık değil.
+  card: Capitol Rotasyon kartı
+  wide: NAP Rütbeleri başlığı
   frame: İttifak avatar çerçevesi
-  frame_spec: 'Bu sitedeki üyelerinizin resimlerinin etrafına çizilen bir kenarlık. Şeffaf arka planlı, 380×380 piksel boyutunda (en az 190×190) kare bir PNG oluşturun: orta kısmı şeffaf bırakın (oyunun kendi çerçeveleri gibi 72 ila 308 piksel arası) ve etrafını kenarlara kadar süsleyin. Ortasının üzerinde küçük bir süsleme (örneğin bir çelenk) sorun olmaz.'
+  frame_spec: 'Sitedeki üyelerinizin resimlerinin etrafına çizilen bir kenarlık. Şeffaf arka planlı, 380×380 piksellik (en az 190×190) kare bir PNG dosyası oluşturun: orta kareyi (oyunun kendi çerçeveleri gibi 72 ila 308 piksel arası) şeffaf bırakın ve kenarlara doğru süsleyin. Ortanın üzerine küçük bir süsleme (örneğin bir çelenk) eklenebilir.'
   use_frame: Üyelerimiz için kullan
-  use_frame_on: Oyunun düz çerçevesinin yerine, site genelindeki üyelerimizin resimlerinin etrafında gösterilir. Özel oyun içi çerçevesi olan üyeler kendinkini korur.
-  use_frame_all: Oyun içi çerçeveler dahil, özel olanlar da dahil olmak üzere, site genelindeki tüm üyelerin resimlerinin etrafında gösterilir.
-  frame_all: Ayrıca özel çerçevelerin üzerinde
-  use_frame_off: 'Kapalı: üyeler sitedeki oyun içi çerçevelerini korur.'
-  frame_title: Avatar çerçevesini kontrol edin
+  use_frame_on: Sitedeki üyelerin resimlerinin etrafında, oyunun düz çerçevesinin yerine gösterilir. Özel oyun içi çerçevesi olan üyeler kendinkini korur.
+  use_frame_all: Sitedeki her üyenin resminin etrafında, oyun içi özel çerçeveler de dahil olmak üzere her çerçevenin yerine gösterilir.
+  frame_all: Özel çerçevelerin üzerinde de göster
+  use_frame_off: 'Kapalı: üyeler sitede kendi oyun içi çerçevelerini korur.'
+  frame_title: Avatar çerçevesini kontrol et
   frame_check_ok: 'Doğru görünüyor: orta kısım şeffaf. Üyelerinizin resimlerinin etrafında bu şekilde görünecek.'
   frame_big: Büyük
-  frame_roster: Liste
+  frame_roster: Kadrolar
   frame_lists: Listeler
-  frame_not_square: Çerçeve kare olmalıdır; bu resim {width}×{height} boyutunda.
-  frame_too_small: Bu resim sadece {width}×{height} boyutunda. Çerçevenin en az 190×190 piksel olması gerekir (380×380 en iyisidir).
+  frame_not_square: Çerçeve kare olmalıdır; bu resim {width}×{height} boyutlarında.
+  frame_too_small: Bu resim sadece {width}×{height}. Çerçevenin en az 190×190 piksel olması gerekir (380×380 en iyisidir).
   frame_covers: 'Bu çerçeve, üyelerin resimlerinin göründüğü orta kısmın yaklaşık %{percent}''ini kaplıyor. Eğer amaç buysa (örneğin bir çelenk gibi) sorun yok: göndermeden önce aşağıdaki önizlemeleri kontrol edin.'
-  frame_covers_most: 'Bu çerçeve, orta kısmın yaklaşık %{percent}''ini kaplıyor, yani her üyenin resminin çoğu gizlenmiş olur. Aşağıdaki önizlemeleri kontrol edin: sadece istediğiniz buysa gönderin.'
-  frame_not_png: Avatar çerçevesi, şeffaf arka plana sahip bir PNG (veya WebP) olmalıdır. JPEG resimleri şeffaf olamaz, bu yüzden üyelerinizin resimlerini kapatırlar.
-  frame_no_transparency: Bu resimde şeffaf kısım yok, bu yüzden üyelerinizin resimlerinin üzerinde düz bir kare olarak görünür. Şeffaf arka planlı bir PNG olarak kaydedin.
+  frame_covers_most: 'Bu çerçeve orta kısmın yaklaşık %{percent}''ini kaplıyor, yani her üyenin resminin çoğu gizli kalacak. Aşağıdaki önizlemeleri kontrol edin: yalnızca istediğiniz buysa gönderin.'
+  frame_not_png: Avatar çerçevesi şeffaf arka plana sahip bir PNG (veya WebP) olmalıdır. JPEG resimler şeffaf olamaz, bu yüzden üyelerinizin resimlerini kapatırlar.
+  frame_no_transparency: Bu resimde şeffaf kısım yok, bu yüzden üyelerinizin resimlerinin üzerinde düz bir kare olarak görünür. Arka planı şeffaf bir PNG olarak kaydedin.
   frame_empty: 'Bu resim neredeyse tamamen şeffaf: gösterilecek bir çerçeve yok.'
-  frame_too_big: Bu çerçeve kaydedildiğinde {kb} KB; en fazla 500 KB olabilir. Daha az renk veya daha az ince detay deneyin.
+  frame_too_big: Bu çerçeve kaydedildiğinde {kb} KB boyutunda; izin verilen en fazla boyut 500 KB'tır. Daha az renk veya daha az detay kullanmayı deneyin.
   none: Henüz resim yok
   live: "{when} tarihinden beri yayında"
-  pending: "{when} tarihinden beri Kâhya bekleniyor"
+  pending: "{when} tarihinden beri Steward onayı bekleniyor"
   rejected: "{when} tarihinde reddedildi"
-  rejected_reason: '{when} tarihinde reddedildi: "{reason}"'
+  rejected_reason: "{when} tarihinde reddedildi: “{reason}”"
   expired: Zamanında incelenmedi ({when}). Tekrar gönderin.
   choose: Bir resim seçin
   replace: Yeni bir resim seçin
   remove: Kaldır
-  confirm_remove: "{slot} kaldırılsın mı? Hemen herkes için görünmez olur."
-  crop_title: "{slot} konumlandırın"
-  crop_help: Taşımak için sürükleyin. Yakınlaştırmak için sıkıştırın, kaydırın veya kaydırıcıyı kullanın. Sadece çerçevenin içindeki kısım gönderilir.
+  confirm_remove: "{slot} ögesini kaldırmak istiyor musunuz? Herkes için hemen kaybolacaktır."
+  confirm_remove_ok: Kaldır
+  crop_title: "{slot} yerleşimini düzenleyin"
+  crop_help: Hareket ettirmek için sürükleyin. Yakınlaştırmak için çimdikleyin, kaydırın veya kaydırıcıyı kullanın. Sadece çerçevenin içindeki kısım gönderilir.
   zoom: Yakınlaştır
-  preview_title: Nasıl görüneceği
+  preview_title: Nasıl görünecek
   preview_phone: Telefon
   preview_desktop: Masaüstü
   preview_week: 1. Hafta Cum
   preview_loot: 2 Kral Sandığı
   preview_status: NAP Korumalı
-  send: İncelemeye gönder
+  send: İnceleme için gönder
   save_live: Kaydet (şimdi yayında)
-  sending: Gönderiliyor...
+  sending: Gönderiliyor…
   cancel: İptal
-  sent: Gönderildi. Bir Kâhya inceleyecek; onaylandığında görünür.
-  not_image: Bu dosya, tarayıcının açabileceği bir resim değil. JPEG veya PNG deneyin.
+  sent: Gönderildi. Bir Steward inceleyecektir; onaylandıktan sonra görünecektir.
+  not_image: Bu dosya tarayıcının açabileceği bir resim değil. JPEG veya PNG deneyin.
   too_small: Bu resim oldukça küçük ({width}×{height}); bulanık görünebilir. Yine de gönderebilirsiniz.
   load_failed: Resim açılamadı.
 stats:

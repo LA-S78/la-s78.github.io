@@ -2,13 +2,13 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78 es un proyecto comunitario hecho por fans para el juego Last Asylum: Plague. No es un sitio web oficial de 37Games y no está afiliado con Last Asylum: Plague. Los nombres del juego y las ilustraciones pertenecen a sus respectivos dueños. Datos del juego en vivo del {tracker}.'
+  disclaimer: 'LA-S78 es un proyecto comunitario hecho por fans para el juego Last Asylum: Plague. No es un sitio web oficial de 37Games y no está afiliado a Last Asylum: Plague. Los nombres de los juegos y las ilustraciones pertenecen a sus respectivos dueños. Datos del juego en tiempo real de {tracker}.'
   sign_in_discord: Iniciar sesión con Discord
   sign_in_again: Iniciar sesión de nuevo
   not_saved: 'No guardado: {error}'
   cancel: Cancelar
   save: Guardar
-  saving: Guardando…
+  saving: Guardando...
   edit: Editar
   delete: Eliminar
   remove: Quitar
@@ -20,7 +20,7 @@ common:
   duration_hours: "{h}h {m}m"
   duration_minutes: "{m}m"
   game_time: "{time} GT"
-  your_time: "{time} tu hora"
+  your_time: "{time} tu hora local"
   off_week: Semana de descanso
   kw_week: Semana de Guerra de Reinos {n}
   copy: Copiar
@@ -28,11 +28,13 @@ common:
   close: Cerrar
   copy_title: Copiar esto
   copy_hint: 'No se permite copiar aquí: selecciona el texto y cópialo tú mismo.'
+  fill_in: Completa esto.
+  pick_one: Elige uno.
   set_one: Encomio del Rey
-  set_two: Recompensa del Rey de la Batalla
+  set_two: Recompensa del Rey de Batalla
   chests:
     commanders_will: Voluntad del Comandante
-    loyal_servant: Sirviente Leal
+    loyal_servant: Siervo Leal
     followers_heart: Corazón del Seguidor
     honor_vanguard: Vanguardia de Honor
     fearless_hero: Héroe Intrépido
@@ -468,77 +470,78 @@ kings_console:
   lists_refreshed: Las listas se han actualizado.
   stop_ok: No lo enviaré
 register:
-  page_title: Registro del Servidor de la Alianza
+  page_title: Registro de Servidor de Alianza
   loading: Cargando portal de registro...
   subtitle: Portal de Integración del Servidor de la Alianza
   step_invite: 1. Invitar al Bot a tu Servidor
-  invite_help: Debes añadir el bot al Discord de tu alianza antes de completar el registro.
-  authorize: Hacer clic para Autorizar al Bot
-  step_credentials: 2. Credenciales del Servidor y Rol
-  guild_id: ID del Servidor de Discord (ID de Gremio)
+  invite_help: Debes añadir el bot a tu Discord de alianza antes de completar el registro.
+  authorize: Haz clic para autorizar al Bot
+  step_credentials: 2. Credenciales de Servidor y Rol
+  guild_id: ID del servidor de Discord (ID de gremio)
   example: ej. {id}
-  guild_help: 'En Discord: Habilita el Modo Desarrollador → Haz clic derecho en el icono de tu servidor → {copy}. Debes ser el propietario de ese servidor o tener {admin} o {manage} allí. Los canales y roles de abajo se verifican contra esto.'
-  copy_server_id: Copiar ID del Servidor
+  guild_help: 'En Discord: Activa el Modo Desarrollador → Haz clic derecho en el icono de tu servidor → {copy}. Debes ser el propietario de ese servidor o tener {admin} o {manage} en él. Los canales y el rol a continuación se verifican con él.'
+  copy_server_id: Copiar ID del servidor
   lookup_waiting: Introduce el ID del servidor para elegir sus canales y roles de una lista.
   lookup_loading: Buscando los canales y roles del servidor...
   lookup_found: "{server}: {channels} canales, {roles} roles. ¿Creaste uno nuevo en Discord? Presiona Actualizar."
   lookup_failed: No se pudieron listar los canales y roles del servidor ({error}). Aún puedes escribir los IDs a continuación.
   refresh: Actualizar
-  type_ids: Escribir IDs manualmente
+  type_ids: Escribir IDs en su lugar
   search: Buscar...
-  search_none: Sin resultados
-  pick_channel: Elegir un canal...
+  search_none: Nada coincide
+  pick_channel: Elige un canal...
   everyone_default: "@everyone (predeterminado)"
   not_in_server: "{id} (no está en este servidor)"
-  role_missing: "@{role} (aún no existe dicho rol)"
+  role_missing: "@{role} (aún no existe ese rol)"
   administrator: Administrador
-  manage_server: Gestionar Servidor
+  manage_server: Gestionar servidor
   routing_heading: Operaciones y Enrutamiento de Tickets
-  routing_help: Configura dónde el bot publica alertas de operaciones públicas y enruta sugerencias/tickets privados de los miembros.
-  alert_channel: ID del Canal de Alertas de Operaciones
+  routing_help: Configura dónde publica el bot las alertas de operaciones públicas y enruta las sugerencias/tickets privados de los miembros.
+  alert_channel: ID del canal de Alertas de Operaciones
   channel_id_title: Debe ser un ID de canal de Discord válido de 17-20 dígitos
   role_id_title: Debe ser un ID de rol de Discord válido de 17-20 dígitos
   alert_channel_help: Haz clic derecho en tu canal de anuncios/alertas → {copy}.
-  copy_channel_id: Copiar ID del Canal
-  alert_role: ID del Rol de Alerta Predeterminado
+  copy_channel_id: Copiar ID del canal
+  alert_role: ID del Rol de Alerta predeterminado
   optional: "(Opcional)"
-  alert_role_placeholder: Déjalo en blanco para usar @everyone
-  alert_role_help: Haz clic derecho en tu rol de menciones (ej. {example}) → {copy}. Se usará {everyone} si se deja en blanco.
-  server_alerts: Publicar también recordatorios de eventos del servidor aquí
-  server_alerts_help: Los recordatorios de eventos a nivel NAP establecidos por los Administradores van al Discord NAP; marca esto para recibirlos también en este canal de alertas.
-  copy_role_id: Copiar ID del Rol
-  officer_channel: ID del Canal de Recepción de Tickets de Oficiales
-  officer_channel_help: Haz clic derecho en tu {channel} → {copy}. Las propuestas de los miembros y los tickets de la alianza de {suggest} se enrutarán aquí para la revisión del liderazgo.
-  private_channel: canal de tickets privado para R4/R5
-  not_in_use: Aún no en uso
+  alert_role_placeholder: Déjalo en blanco para usar @everyone por defecto
+  alert_role_help: Haz clic derecho en tu rol de mención (ej. {example}) → {copy}. Si se deja en blanco, se usa {everyone}.
+  server_alerts: Publicar también recordatorios de eventos de todo el servidor aquí
+  server_alerts_help: Los recordatorios de eventos NAP establecidos por los Administradores van al Discord del NAP; marca esto para recibirlos también en este canal de alertas.
+  copy_role_id: Copiar ID del rol
+  officer_channel: ID del canal de Recepción de Tickets de Oficiales
+  officer_channel_help: Haz clic derecho en tu {channel} → {copy}. Las propuestas de miembros y los tickets de alianza de {suggest} se dirigirán aquí para revisión del liderazgo.
+  private_channel: canal privado de R4/R5 para tickets
+  not_in_use: No está en uso aún
   officer_channel_off: No es necesario por ahora
   delegated_roles: Roles de Liderazgo Delegado
-  delegated_roles_help: Roles que pueden triar tickets, gestionar eventos y enviar nominaciones de cofres ({r5} siempre está autorizado).
+  delegated_roles_help: Roles que pueden gestionar tickets, administrar eventos y enviar nominaciones de cofres ({r5} siempre está autorizado).
   color: Color de Identidad de la Alianza
   preview: 'Vista previa:'
   color_help: Aplicado a tu calendario de operaciones, tarjetas de tickets internos y propuestas del Consejo NAP respaldadas.
-  submit: Registrar Servidor y Desplegar Comandos
+  submit: Registrar Servidor e Implementar Comandos
   submitting: Verificando Servidor y Registrando...
-  bad_token: Token de registro inválido o ausente. Ejecuta /registerbot en el servidor NAP.
-  malformed_token: Token malformado. Por favor, solicita un nuevo enlace desde Discord.
+  bad_token: Token de registro no válido o faltante. Ejecuta /registerbot en el servidor NAP.
+  malformed_token: Token mal formado. Por favor solicita un nuevo enlace desde Discord.
   expired: Este enlace de registro ha caducado (límite de 24h). Ejecuta /registerbot de nuevo.
-  bad_guild: Formato de ID de servidor de Discord inválido. Debe ser un número de 17-20 dígitos.
-  bad_alert_channel: Formato de ID de canal de alertas de operaciones inválido. Debe ser un número de 17-20 dígitos.
-  bad_alert_role: Formato de ID de rol de alerta inválido. Debe ser un número de 17-20 dígitos (o dejar vacío para @everyone).
-  bad_officer_channel: Formato de ID de canal de recepción de tickets de oficiales inválido. Debe ser un número de 17-20 dígitos.
+  bad_guild: Un ID de servidor es un número de 17 a 20 dígitos.
+  bad_alert_channel: Un ID de canal es un número de 17 a 20 dígitos.
+  pick_alert_channel: Elige el canal para las alertas.
+  bad_alert_role: Un ID de rol es un número de 17 a 20 dígitos. Déjalo vacío para @everyone.
+  bad_officer_channel: Formato de ID de canal de Recepción de Tickets de Oficiales no válido. Debe ser un número de 17-20 dígitos.
   failed: Registro fallido
-  error: 'Error de Registro: {error}'
+  error: 'No registrado: {error}'
   success: "¡Registro Exitoso!"
-  linked: "{server} ahora está vinculado a {tag}."
-  server_id: ID del Servidor {id}
+  linked: "{server} está ahora vinculado a {tag}."
+  server_id: ID de Servidor {id}
   r_alert_channel: 'Canal de Alertas de Operaciones:'
   r_target: 'Destino de la Notificación:'
   r_role: Rol {id}
   r_default: "(Predeterminado)"
   r_officer_channel: 'Canal de Tickets de Oficiales:'
   r_color: 'Color de Identidad:'
-  r_commands: 'Comandos Slash Desplegados:'
-  r_leaders: 'Liderazgo Autorizado:'
+  r_commands: 'Comandos de barra implementados:'
+  r_leaders: 'Liderazgo autorizado:'
 calendar:
   loading: Cargando horario del Reino...
   load_failed: 'Error al cargar el calendario: {error}'
