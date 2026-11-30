@@ -1326,7 +1326,7 @@ user_dashboard:
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie aktiviert sind: eine Flüssigkeit, die sich in die Füllung bewegt. Auf diesem Gerät gespeichert.'
+  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie eingeschaltet sind: eine Flüssigkeit, die sich in der Füllung bewegt. Auf diesem Gerät gespeichert.'
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
@@ -1334,20 +1334,22 @@ user_dashboard:
   reset: Zurück zum Standard
   saved: Auf diesem Gerät gespeichert.
   not_saved: Dieser Browser hat das Speichern durch die Seite nicht zugelassen.
-  fx_still: Statisch
+  fx_still: Still
   fx_bubbles: Blasen
-  fx_settle: Absetzend
+  fx_heartbeat: Herzschlag
+  fx_settle: Absetzen
   fx_filament: Laternenfaden
-  fx_arc: Stromlichtbogen
+  fx_arc: Elektrischer Lichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Welliges Licht
+  fx_ripple: Kräusellicht
   fx_deep: Tiefes Wasser
-  fx_caustic: Kaustik
-  fx_sweep: Lichtschweif
+  fx_caustic: Ätzend
+  fx_sweep: Lichtschwenk
   paint_grad: Verlauf
-  paint_light: Design hell
-  paint_dark: Design dunkel
+  paint_light: Themen-Hell
+  paint_dark: Themen-Dunkel
   paint_white: Weiß
-  paint_blue: Arc Blue
+  paint_blue: Arc-Blau
+  paint_blood: Blutrot

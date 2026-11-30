@@ -1319,14 +1319,14 @@ sheet_list:
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
 user_dashboard:
-  page_title: Panel de usuario
-  intro: Tus ajustes para el sitio, guardados en este dispositivo.
-  sign_in_needed: Inicia sesión con Discord para ver tu panel.
+  page_title: Panel de control del usuario
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
+  sign_in_needed: Inicia sesión con Discord para ver tu panel de control.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores del sitio al activarse: un líquido que se mueve en el relleno. Guardado en este dispositivo.'
+  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están encendidos: un líquido que se mueve en el relleno. Guardado en este dispositivo.'
   try_it: Probar
   fill: Relleno
   colour: Color
@@ -1334,20 +1334,22 @@ user_dashboard:
   reset: Volver al predeterminado
   saved: Guardado en este dispositivo.
   not_saved: Este navegador no permitió que el sitio lo guardara.
-  fx_still: Quieto
+  fx_still: Inmóvil
   fx_bubbles: Burbujas
+  fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
   fx_arc: Arco vivo
-  fx_waves: Olas
+  fx_waves: Ondas
   fx_tide: Marea
   fx_calm: Superficie en calma
   fx_ripple: Luz ondulada
-  fx_deep: Aguas profundas
-  fx_caustic: Cáusticas
+  fx_deep: Agua profunda
+  fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
   paint_grad: Degradado
   paint_light: Tema claro
   paint_dark: Tema oscuro
   paint_white: Blanco
   paint_blue: Azul arco
+  paint_blood: Rojo sangre

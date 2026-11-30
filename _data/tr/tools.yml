@@ -1320,34 +1320,36 @@ sheet_list:
   linked: "{tab}, {range} hücreleri"
 user_dashboard:
   page_title: Kullanıcı Paneli
-  intro: Bu cihazda kayıtlı, siteye özel ayarlarınız.
+  intro: Bu cihazda kayıtlı olan site ayarlarınız.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitenin anahtarları açık olduğunda nasıl görüneceği: dolgu içinde hareket eden bir sıvı. Bu cihazda kayıtlıdır.'
+  appearance_intro: 'Sitenin anahtarları açık olduğunda nasıl göründüğü: dolgudaki sıvı hareketi. Bu cihazda kaydedilir.'
   try_it: Dene
-  fill: Dolgu
+  fill: Doldur
   colour: Renk
   default: Varsayılan
   reset: Varsayılana dön
-  saved: Bu cihazda kaydedildi.
+  saved: Bu cihazda kayıtlı.
   not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
-  fx_bubbles: Kabarcıklar
-  fx_settle: Çökme
+  fx_bubbles: Baloncuklar
+  fx_heartbeat: Kalp atışı
+  fx_settle: Durgunlaşma
   fx_filament: Fener filamanı
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
   fx_calm: Sakin yüzey
-  fx_ripple: Dalgalı ışık
+  fx_ripple: Işıltılı dalgalar
   fx_deep: Derin su
-  fx_caustic: Kostikler
-  fx_sweep: Işık taraması
+  fx_caustic: Kostik ışık
+  fx_sweep: Işık süpürme
   paint_grad: Gradyan
   paint_light: Tema açık
   paint_dark: Tema koyu
   paint_white: Beyaz
   paint_blue: Ark Mavisi
+  paint_blood: Kan kırmızısı

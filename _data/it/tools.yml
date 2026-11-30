@@ -1333,9 +1333,10 @@ user_dashboard:
   default: Predefinito
   reset: Torna al predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvare.
-  fx_still: Fisso
+  not_saved: Questo browser non ha permesso al sito di salvarlo.
+  fx_still: Fermo
   fx_bubbles: Bolle
+  fx_heartbeat: Battito cardiaco
   fx_settle: Sedimentazione
   fx_filament: Filamento lanterna
   fx_arc: Arco elettrico
@@ -1345,9 +1346,10 @@ user_dashboard:
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
   fx_caustic: Caustiche
-  fx_sweep: Scia luminosa
+  fx_sweep: Spazzata di luce
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
-  paint_blue: Blu Arco
+  paint_blue: Blu arco
+  paint_blood: Rosso sangue
