@@ -1144,6 +1144,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     /** Opens `card` fullscreen; `again`: it already was (drawn afresh), so no new history step. */
     function showFull(card, again = false) {
       fullKey = card.dataset.key;
+      fullAtWidth = window.innerWidth;
       card.classList.add('is-full');
       document.body.classList.add('dash-full-open');
       fullButton(card, true);
@@ -1178,10 +1179,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && fullKey) leaveFull();
     });
-    // Turning the phone: drawn again for the new shape
+    // Turning the phone: drawn again for the new shape. Only when the width changes: the
+    // on-screen keyboard (a dropdown's search box) changes just the height, and drawing again
+    // then closed the dropdown and the keyboard with it (owner report, 2026-11-30)
     let fullResize = null;
+    let fullAtWidth = window.innerWidth;
     window.addEventListener('resize', () => {
-      if (!fullKey) return;
+      if (!fullKey || window.innerWidth === fullAtWidth) return;
+      fullAtWidth = window.innerWidth;
       clearTimeout(fullResize);
       fullResize = setTimeout(() => {
         const card = fullKey && $('dash-widgets').querySelector(`:scope > [data-key="${CSS.escape(fullKey)}"]`);

@@ -202,13 +202,7 @@
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
       wrap.classList.add('is-open');
-      // Open upwards when there isn't room below
-      const r = button.getBoundingClientRect();
-      const below = window.innerHeight - r.bottom;
-      wrap.classList.toggle(
-        'opens-up',
-        below < Math.min(list.scrollHeight, 320) + 12 && r.top > below,
-      );
+      fit();
       highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
       if (search) {
         search.value = '';
@@ -216,19 +210,66 @@
         highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
         search.focus({ preventScroll: true });
       } else list.focus({ preventScroll: true });
-      document.addEventListener('pointerdown', outside, true);
+      document.addEventListener('pointerdown', outsideDown, true);
+      document.addEventListener('pointerup', outsideUp, true);
+      window.visualViewport?.addEventListener('resize', keyboardMoved);
+      window.visualViewport?.addEventListener('scroll', fit);
+      window.addEventListener('scroll', fit, true);
     }
     function close(focusButton = true) {
       if (list.hidden) return;
       list.hidden = true;
       button.setAttribute('aria-expanded', 'false');
       wrap.classList.remove('is-open', 'opens-up');
+      list.style.maxHeight = '';
       list.removeAttribute('aria-activedescendant');
-      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('pointerdown', outsideDown, true);
+      document.removeEventListener('pointerup', outsideUp, true);
+      window.visualViewport?.removeEventListener('resize', keyboardMoved);
+      window.visualViewport?.removeEventListener('scroll', fit);
+      window.removeEventListener('scroll', fit, true);
       if (focusButton) button.focus({ preventScroll: true });
     }
-    function outside(e) {
-      if (!wrap.contains(e.target)) close(false);
+
+    /**
+     * The list fits the part of the screen that's visible (owner report, 2026-11-30: on a
+     * phone, with the keyboard up, most of it was hidden): below the box, or above it when
+     * there's more room there, as tall as that room allows (320px at most, 120px at least).
+     */
+    function fit() {
+      if (list.hidden) return;
+      const vv = window.visualViewport;
+      const top = vv ? vv.offsetTop : 0;
+      const bottom = top + (vv ? vv.height : window.innerHeight);
+      const r = button.getBoundingClientRect();
+      const below = bottom - r.bottom - 12;
+      const above = r.top - top - 12;
+      const want = Math.min(list.scrollHeight, 320);
+      const up = below < want && above > below;
+      wrap.classList.toggle('opens-up', up);
+      list.style.maxHeight = `${Math.max(120, Math.min(320, up ? above : below))}px`;
+    }
+    /** The keyboard came up (the visible part shrank): bring the box up if the list is cramped. */
+    function keyboardMoved() {
+      if (list.hidden) return;
+      const vv = window.visualViewport;
+      const r = button.getBoundingClientRect();
+      const room = (vv ? vv.offsetTop + vv.height : window.innerHeight) - r.bottom;
+      if (room < 200) button.scrollIntoView({ block: 'start' });
+      fit();
+    }
+
+    // Closed by a tap outside, not by a finger that starts there to scroll the page (owner
+    // report, 2026-11-30: scrolling to see the list closed it)
+    let downAt = null;
+    function outsideDown(e) {
+      downAt = wrap.contains(e.target) ? null : { x: e.clientX, y: e.clientY };
+    }
+    function outsideUp(e) {
+      if (!downAt || wrap.contains(e.target)) return;
+      const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+      downAt = null;
+      if (moved < 10) close(false);
     }
     function choose(i) {
       const o = options()[i];
