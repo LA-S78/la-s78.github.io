@@ -208,6 +208,7 @@
         search.value = '';
         filter();
         highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
+        watchKeyboard(true);
         search.focus({ preventScroll: true });
       } else list.focus({ preventScroll: true });
       document.addEventListener('pointerdown', outsideDown, true);
@@ -228,7 +229,37 @@
       window.visualViewport?.removeEventListener('resize', keyboardMoved);
       window.visualViewport?.removeEventListener('scroll', fit);
       window.removeEventListener('scroll', fit, true);
+      watchKeyboard(false);
       if (focusButton) button.focus({ preventScroll: true });
+    }
+
+    // Where the on-screen keyboard is. Usually the visible part of the page shrinks for it
+    // (visualViewport), but in true fullscreen on Android it covers the page without shrinking
+    // it (owner report, 2026-11-30: the list's last options were behind it). Chrome's
+    // VirtualKeyboard API says where it is, once the page is told it handles the keyboard
+    // itself (overlaysContent) - only in fullscreen, while a dropdown with a search box is open.
+    const vk = typeof navigator !== 'undefined' ? navigator.virtualKeyboard : null;
+    let vkWas = null;
+    function watchKeyboard(on) {
+      if (!vk) return;
+      // Only in true fullscreen: elsewhere the page shrinks for the keyboard as usual
+      if (on && vkWas === null && document.fullscreenElement) {
+        vkWas = Boolean(vk.overlaysContent);
+        vk.overlaysContent = true;
+        vk.addEventListener('geometrychange', keyboardMoved);
+      } else if (!on && vkWas !== null) {
+        vk.removeEventListener('geometrychange', keyboardMoved);
+        vk.overlaysContent = vkWas;
+        vkWas = null;
+      }
+    }
+    /** The bottom of what can be seen: the visible part of the page, above the keyboard. */
+    function visibleBottom() {
+      const vv = window.visualViewport;
+      let bottom = (vv ? vv.offsetTop : 0) + (vv ? vv.height : window.innerHeight);
+      const kb = vk && vk.overlaysContent ? vk.boundingRect : null;
+      if (kb && kb.height > 0) bottom = Math.min(bottom, kb.top);
+      return bottom;
     }
 
     /**
@@ -240,7 +271,7 @@
       if (list.hidden) return;
       const vv = window.visualViewport;
       const top = vv ? vv.offsetTop : 0;
-      const bottom = top + (vv ? vv.height : window.innerHeight);
+      const bottom = visibleBottom();
       const r = button.getBoundingClientRect();
       const below = bottom - r.bottom - 12;
       const above = r.top - top - 12;
@@ -249,14 +280,33 @@
       wrap.classList.toggle('opens-up', up);
       list.style.maxHeight = `${Math.max(120, Math.min(320, up ? above : below))}px`;
     }
-    /** The keyboard came up (the visible part shrank): bring the box up if the list is cramped. */
+    /**
+     * The keyboard came up or went. The list opens upwards when there's room above, so the
+     * page stays still; only when neither side has room is the page scrolled, smoothly and
+     * just far enough (owner report, 2026-11-30: snapping the box to the top was jarring).
+     */
+    const ROOM = 200;
     function keyboardMoved() {
       if (list.hidden) return;
       const vv = window.visualViewport;
+      const top = vv ? vv.offsetTop : 0;
       const r = button.getBoundingClientRect();
-      const room = (vv ? vv.offsetTop + vv.height : window.innerHeight) - r.bottom;
-      if (room < 200) button.scrollIntoView({ block: 'start' });
+      const below = visibleBottom() - r.bottom - 12;
+      const above = r.top - top - 12;
+      const want = Math.min(list.scrollHeight, ROOM);
+      if (below < want && above < want) {
+        const by = Math.min(want - below, r.top - top - 8);
+        if (by > 0) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
+      }
       fit();
+    }
+    /** The nearest box that scrolls (a fullscreen card), else the page. */
+    function scrollerOf(el) {
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        const y = getComputedStyle(a).overflowY;
+        if ((y === 'auto' || y === 'scroll') && a.scrollHeight > a.clientHeight) return a;
+      }
+      return window;
     }
 
     // Closed by a tap outside, not by a finger that starts there to scroll the page (owner
