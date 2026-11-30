@@ -1,0 +1,221 @@
+/* ==========================================================================
+   The switches' liquid fill (owner, 2026-11-30): a texture moving in a switch's fill
+   while it's on. Chosen on the User Dashboard (portal/user.html), saved on the device and
+   set on <html> by js/theme-init.js before the page draws:
+     data-switch-fx     still | sweep | waves | bubbles | caustic | tide | calm | ripple | settle | deep
+     data-switch-paint  white | light | grad | dark
+   Default: bubbles, grad (owner). An element with the same attributes (a preview on the
+   User Dashboard) shows its own texture or colouring.
+
+   Each texture is defined once, as variables: the shape it draws (--fx-img, used as a mask)
+   and how it moves (--fx-anim). The colouring (--fx-paint) shows through that shape, so
+   any texture works with any colouring and every theme. Every repeating layer moves whole
+   tiles per loop, so the loops are seamless. It only moves while a switch is on, and stays
+   still for anyone whose device asks for reduced motion.
+   ========================================================================== */
+
+/* sweep: a soft band of light glides across now and then */
+[data-switch-fx="sweep"] {
+  --fx-display: block;
+  --fx-img: linear-gradient(100deg, transparent 30%, #fff 50%, transparent 70%);
+  --fx-size: 60% 100%;
+  --fx-repeat: no-repeat;
+  --fx-pos: -120% 0;
+  --fx-anim: fx-sweep 3.2s ease-in-out infinite;
+}
+@keyframes fx-sweep {
+  0% { -webkit-mask-position: -120% 0; mask-position: -120% 0; }
+  100% { -webkit-mask-position: 260% 0; mask-position: 260% 0; }
+}
+/* waves: two wave lines drift in opposite directions */
+[data-switch-fx="waves"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='20'%3E%3Cpath d='M0 9 Q6 5 12 9 T24 9 V20 H0Z' fill='white' fill-opacity='.45'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='20'%3E%3Cpath d='M0 12 Q8.5 8 17 12 T34 12 V20 H0Z' fill='white' fill-opacity='.35'/%3E%3C/svg%3E");
+  --fx-size: 24px 100%, 34px 100%;
+  --fx-repeat: repeat-x, repeat-x;
+  --fx-pos: 0 0, 0 0;
+  --fx-anim: fx-waves 2.6s linear infinite;
+}
+@keyframes fx-waves {
+  0% { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  100% { -webkit-mask-position: 24px 0, -34px 0; mask-position: 24px 0, -34px 0; }
+}
+/* bubbles: tiny bubbles rise through the fill */
+:root, [data-switch-fx="bubbles"] {
+  --fx-display: block;
+  --fx-img: radial-gradient(circle, #fff 0 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.7) 0 .9px, transparent 1.3px), radial-gradient(circle, rgba(255,255,255,.55) 0 .7px, transparent 1.1px);
+  --fx-size: 11px 14px, 13px 11px, 7px 9px;
+  --fx-repeat: repeat, repeat, repeat;
+  --fx-pos: 3px 0, 8px 5px, 1px 3px;
+  --fx-anim: fx-bubbles 2.8s linear infinite;
+}
+@keyframes fx-bubbles {
+  0% { -webkit-mask-position: 3px 0, 8px 5px, 1px 3px; mask-position: 3px 0, 8px 5px, 1px 3px; }
+  100% { -webkit-mask-position: 3px -28px, 8px -17px, 1px -24px; mask-position: 3px -28px, 8px -17px, 1px -24px; }
+}
+/* caustic: soft patches of light wander slowly */
+[data-switch-fx="caustic"] {
+  --fx-display: block;
+  --fx-img: radial-gradient(closest-side, rgba(255,255,255,.6), transparent), radial-gradient(closest-side, rgba(255,255,255,.45), transparent), radial-gradient(closest-side, rgba(255,255,255,.3), transparent);
+  --fx-size: 22px 16px, 18px 14px, 26px 18px;
+  --fx-repeat: no-repeat, no-repeat, no-repeat;
+  --fx-pos: -6px 2px, 30px 6px, 14px -4px;
+  --fx-anim: fx-caustic 5s ease-in-out infinite alternate;
+}
+@keyframes fx-caustic {
+  0% { -webkit-mask-position: -6px 2px, 30px 6px, 14px -4px; mask-position: -6px 2px, 30px 6px, 14px -4px; }
+  50% { -webkit-mask-position: 14px 6px, 6px -2px, -2px 6px; mask-position: 14px 6px, 6px -2px, -2px 6px; }
+  100% { -webkit-mask-position: 28px -2px, -8px 4px, 22px 4px; mask-position: 28px -2px, -8px 4px, 22px 4px; }
+}
+/* tide: a wavy surface flows along, rising and falling */
+[data-switch-fx="tide"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='40'%3E%3Cpath d='M0 20 Q7 16 14 20 T28 20 V40 H0Z' fill='white' fill-opacity='.4'/%3E%3C/svg%3E");
+  --fx-size: 28px 40px;
+  --fx-repeat: repeat-x;
+  --fx-pos: 0 -6px;
+  --fx-anim: fx-tide 3.4s linear infinite;
+}
+@keyframes fx-tide {
+  0% { -webkit-mask-position: 0 -6px; mask-position: 0 -6px; }
+  50% { -webkit-mask-position: 14px -14px; mask-position: 14px -14px; }
+  100% { -webkit-mask-position: 28px -6px; mask-position: 28px -6px; }
+}
+/* calm: two faint ripple lines drift slowly */
+[data-switch-fx="calm"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='20'%3E%3Cpath d='M0 7 Q7.25 5.6 14.5 7 T29 7' fill='none' stroke='white' stroke-opacity='.55' stroke-width='1'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='41' height='20'%3E%3Cpath d='M0 8 Q10.25 6.4 20.5 8 T41 8' fill='none' stroke='white' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E");
+  --fx-size: 29px 100%, 41px 100%;
+  --fx-repeat: repeat-x, repeat-x;
+  --fx-pos: 0 0, 0 1px;
+  --fx-anim: fx-calm 9s linear infinite;
+}
+@keyframes fx-calm {
+  0% { -webkit-mask-position: 0 0, 0 1px; mask-position: 0 0, 0 1px; }
+  100% { -webkit-mask-position: 58px 0, 41px 1px; mask-position: 58px 0, 41px 1px; }
+}
+/* ripple: soft light, as through shallow water */
+[data-switch-fx="ripple"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07 .2' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='34'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.1 .26' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.2 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");
+  --fx-size: 90px 40px, 70px 34px;
+  --fx-repeat: repeat, repeat;
+  --fx-pos: 0 0, 0 0;
+  --fx-anim: fx-ripple 14s linear infinite;
+}
+@keyframes fx-ripple {
+  0% { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  100% { -webkit-mask-position: 90px 0, -70px 0; mask-position: 90px 0, -70px 0; }
+}
+/* settle: sloshes and settles when switched on */
+[data-switch-fx="settle"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40'%3E%3Cpath d='M0 7 Q9 5.2 18 7 T36 7 V40 H0Z' fill='white' fill-opacity='.4'/%3E%3Cpath d='M0 7 Q9 5.2 18 7 T36 7' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E");
+  --fx-size: 36px 40px;
+  --fx-repeat: repeat-x;
+  --fx-pos: 0 10px;
+  --fx-anim: fx-settle 10s linear infinite;
+  --fx-inset: -10px -8px;
+  --fx-on-anim: fx-settle 2.2s cubic-bezier(0.25, 0.6, 0.35, 1) 1, fx-settle 10s linear infinite;
+  --fx-on-transition: none;
+}
+@keyframes fx-settle {
+  0% { -webkit-mask-position: 0 10px; mask-position: 0 10px; }
+  100% { -webkit-mask-position: 36px 10px; mask-position: 36px 10px; }
+}
+/* deep: lighter near the surface, faint light moving through */
+[data-switch-fx="deep"] {
+  --fx-display: block;
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.07 .2' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(255,255,255,.35), transparent 45%);
+  --fx-size: 90px 40px, 100% 100%;
+  --fx-repeat: repeat, no-repeat;
+  --fx-pos: 0 0, 0 0;
+  --fx-anim: fx-deep 16s linear infinite;
+}
+@keyframes fx-deep {
+  0% { -webkit-mask-position: 0 0, 0 0; mask-position: 0 0, 0 0; }
+  100% { -webkit-mask-position: 90px 0, 0 0; mask-position: 90px 0, 0 0; }
+}
+/* bubbles is also the default (in :root above); a texture's own settings that the others
+   don't have are reset */
+[data-switch-fx]:not([data-switch-fx="settle"]) {
+  --fx-inset: 0;
+  --fx-on-anim: var(--fx-anim);
+  --fx-on-transition: opacity 0.35s ease;
+}
+[data-switch-fx="still"] {
+  --fx-display: none;
+}
+@keyframes fx-settle {
+  0% { transform: rotate(0) translate(0, 0); }
+  10% { transform: rotate(-20deg) translate(-2px, 1px); }
+  26% { transform: rotate(14deg) translate(1.5px, -1px); }
+  42% { transform: rotate(-8deg) translate(-1px, 0.5px); }
+  58% { transform: rotate(4.5deg) translate(0.5px, 0); }
+  74% { transform: rotate(-2deg); }
+  88% { transform: rotate(0.8deg); }
+  100% { transform: none; }
+}
+
+/* The colourings. A theme colour over a theme-coloured fill shows less than white, so those
+   are drawn stronger. */
+:root, [data-switch-paint="grad"] {
+  --fx-paint: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 45%, var(--text-main)) 0%, var(--accent-color) 55%, color-mix(in srgb, var(--accent-color) 55%, #000) 100%);
+  --fx-strength: 0.7;
+}
+[data-switch-paint="white"] {
+  --fx-paint: #fff;
+  --fx-strength: 0.55;
+}
+[data-switch-paint="light"] {
+  --fx-paint: color-mix(in srgb, var(--accent-color) 60%, var(--text-main));
+  --fx-strength: 0.7;
+}
+[data-switch-paint="dark"] {
+  --fx-paint: color-mix(in srgb, var(--accent-color) 22%, #000);
+  --fx-strength: 0.95;
+}
+
+/* The fill's layer: under the knob, clipped to the track */
+:is(label, span).site-switch > input[type="checkbox"] {
+  overflow: hidden;
+  isolation: isolate;
+}
+:is(label, span).site-switch > input[type="checkbox"]::before {
+  z-index: 2;
+}
+:is(label, span).site-switch > input[type="checkbox"]::after {
+  content: "";
+  display: var(--fx-display, block);
+  position: absolute;
+  z-index: 1;
+  inset: var(--fx-inset, 0);
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  transform-origin: 50% 55%;
+  background: var(--fx-paint);
+  -webkit-mask-image: var(--fx-img);
+  mask-image: var(--fx-img);
+  -webkit-mask-size: var(--fx-size);
+  mask-size: var(--fx-size);
+  -webkit-mask-repeat: var(--fx-repeat);
+  mask-repeat: var(--fx-repeat);
+  -webkit-mask-position: var(--fx-pos);
+  mask-position: var(--fx-pos);
+  animation: none; /* only while on (below): an off switch costs nothing */
+}
+:is(label, span).site-switch > input[type="checkbox"]:checked::after {
+  opacity: var(--fx-strength, 0.7);
+  transition: var(--fx-on-transition, opacity 0.35s ease);
+  animation: var(--fx-on-anim, var(--fx-anim));
+}
+:is(label, span).site-switch > input[type="checkbox"]:disabled::after {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(label, span).site-switch > input[type="checkbox"]::after {
+    animation: none !important;
+  }
+}

@@ -6,6 +6,16 @@
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
 
+  // The switches' liquid fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
+  // set before the page draws, so a switch doesn't change look after it appears. Default:
+  // bubbles with the gradient colouring (owner, 2026-11-30).
+  try {
+    const fx = localStorage.getItem('switch-fx');
+    const paint = localStorage.getItem('switch-paint');
+    document.documentElement.setAttribute('data-switch-fx', fx || 'bubbles');
+    document.documentElement.setAttribute('data-switch-paint', paint || 'grad');
+  } catch (e) {}
+
   // The phone's status bar (Android: the installed app's top bar; also the browser bar) takes
   // its colour from <meta name="theme-color">. (The navigation bar at the bottom does not: on
   // the owner's Android phone it keeps the installed app's manifest theme_color, whatever the
