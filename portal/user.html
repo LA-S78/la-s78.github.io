@@ -26,7 +26,12 @@ strings: [user_dashboard]
 
   <div id="ud-body" hidden>
     <section class="ud-card" aria-labelledby="ud-appearance-title">
-      <h3 class="ud-card-title" id="ud-appearance-title">{% include ui-icon.html name="palette" %}{{ "user_dashboard.appearance" | t }}</h3>
+      <!-- Show/Hide, as on the Alliance Dashboard's cards (owner, 2026-11-30): remembered on this device -->
+      <div class="ud-card-head">
+        <h3 class="ud-card-title" id="ud-appearance-title">{% include ui-icon.html name="palette" %}{{ "user_dashboard.appearance" | t }}</h3>
+        <button type="button" class="dash-icon-btn dash-roster-toggle dash-fold" id="ud-appearance-fold" aria-controls="ud-appearance-body" aria-expanded="true">{% include ui-icon.html name="chevron" %}</button>
+      </div>
+      <div class="ud-card-body" id="ud-appearance-body">
       <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
 
       <!-- Try it: a real switch, drawn as every switch on the site will be -->
@@ -43,6 +48,7 @@ strings: [user_dashboard]
       <div class="ud-foot">
         <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
         <span class="ud-saved" id="ud-saved" role="status"></span>
+      </div>
       </div>
     </section>
   </div>
@@ -67,6 +73,11 @@ strings: [user_dashboard]
     color: var(--accent-text);
   }
   .ud-note { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+  .ud-card-head { display: flex; align-items: center; gap: 8px; }
+  .ud-card-head .ud-card-title { margin: 0; }
+  .ud-card-head .dash-fold { margin-left: auto; }
+  .ud-card-head + .ud-card-body { margin-top: 6px; }
+  .ud-card.is-folded .ud-card-body { display: none; }
   .ud-sub {
     margin: 16px 0 8px;
     font-size: 0.72rem;
@@ -204,5 +215,28 @@ strings: [user_dashboard]
       save();
     });
     draw();
+
+    // Show/Hide the Appearance card, remembered on this device (like the dashboard's cards)
+    const FOLD_KEY = 'user-dashboard-folded';
+    const card = document.getElementById('ud-appearance-fold').closest('.ud-card');
+    const setFolded = (folded) => {
+      card.classList.toggle('is-folded', folded);
+      const btn = document.getElementById('ud-appearance-fold');
+      const label = t(folded ? 'fold_show' : 'fold_hide');
+      btn.setAttribute('aria-expanded', String(!folded));
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    };
+    const foldedList = () => {
+      try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || []; } catch (e) { return []; }
+    };
+    setFolded(foldedList().includes('appearance'));
+    document.getElementById('ud-appearance-fold').addEventListener('click', () => {
+      const folded = !card.classList.contains('is-folded');
+      setFolded(folded);
+      const list = foldedList().filter((k) => k !== 'appearance');
+      if (folded) list.push('appearance');
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(list)); } catch (e) {}
+    });
   })();
 </script>

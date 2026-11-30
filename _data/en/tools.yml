@@ -1396,6 +1396,8 @@ user_dashboard:
   sign_in_needed: "Sign in with Discord to see your dashboard."
   sign_in: "Sign in with Discord"
   appearance: "Appearance"
+  fold_show: "Show"
+  fold_hide: "Hide"
   appearance_intro: "How the site's switches look when they're on: a liquid moving in the fill. Saved on this device."
   try_it: "Try it"
   fill: "Fill"
