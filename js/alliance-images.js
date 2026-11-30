@@ -177,7 +177,7 @@
       input.value = '';
       input.click();
     } else if (act === 'remove') {
-      if (!confirm(t('confirm_remove', { slot: t(kind) }))) return;
+      if (!(await window.siteDialog.confirm(t('confirm_remove', { slot: t(kind) }), { ok: t('confirm_remove_ok'), danger: true }))) return;
       b.disabled = true;
       const r = await post(section, {
         type: 'alliance_image_remove',

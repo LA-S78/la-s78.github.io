@@ -703,11 +703,12 @@ export async function sharePlan() {
       await navigator.share({ title: document.title, url: link });
       return;
     }
-    await navigator.clipboard.writeText(link);
-    showShareStatus(tm('share_copied'));
+    if (await window.siteCopy(link, null, { title: tm('share_copy_prompt') })) {
+      showShareStatus(tm('share_copied'));
+    }
   } catch (e) {
     if (e && e.name === 'AbortError') return; // the share sheet closed
-    window.prompt(tm('share_copy_prompt'), link);
+    window.siteDialog.copy(link, { title: tm('share_copy_prompt') });
   }
 }
 
@@ -716,7 +717,7 @@ export async function sharePlan() {
  * turned on (checkAndRestoreMapDraft then shows it). The link's part of the address is
  * removed either way, so reloading doesn't ask again.
  */
-function takeSharedPlan() {
+function takeSharedPlan(root) {
   const match = window.location.search.match(/[?&]plan=([^&#]*)/);
   if (!match) return;
   const params = new URLSearchParams(window.location.search);
@@ -765,15 +766,24 @@ function takeSharedPlan() {
   // A different plan already on this device: ask before replacing it
   const mine = planChanges();
   const same = mine.length === changes && mine.every(([id, owner]) => plan[id]?.owner === owner);
-  if (mine.length && !same && !confirm(tm('share_replace'))) {
-    return;
-  }
-  try {
-    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
-    localStorage.setItem(PLANNER_ON_KEY, '1');
-  } catch (e) {}
-  showShareStatus(window.tn('map_planner.share_loaded', changes));
-  document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
+  const take = () => {
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
+      localStorage.setItem(PLANNER_ON_KEY, '1');
+    } catch (e) {}
+    showShareStatus(window.tn('map_planner.share_loaded', changes));
+    document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
+  };
+  if (!mine.length || same) return take();
+  // The site's pop-up doesn't stop the page as confirm() did: the map loads with this
+  // device's own plan meanwhile, and the shared one replaces it (drawn again) if accepted.
+  window.siteDialog
+    .confirm(tm('share_replace'), { ok: tm('share_replace_ok'), danger: true })
+    .then((yes) => {
+      if (!yes) return;
+      take();
+      checkAndRestoreMapDraft(root);
+    });
 }
 
 /** How many territories the plan changes (compared with the live map). */
@@ -843,10 +853,12 @@ export function showLiveMap(live, svgRoot = null) {
 }
 
 /** Throws the plan away (after asking), staying in Planner Mode. */
-export function discardPlan(svgRoot = null) {
+export async function discardPlan(svgRoot = null) {
   const count = planChangeCount();
   if (!count) return;
-  if (!confirm(tm('discard_confirm', { n: count }))) return;
+  if (!(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), { ok: tm('discard_ok'), danger: true }))) {
+    return;
+  }
   try {
     localStorage.removeItem(DRAFT_STORAGE_KEY);
   } catch (e) {}
@@ -961,8 +973,9 @@ export function promptTerritoryAssignment(cityId, svgRoot = null) {
     // could mean two alliances (ravn: RâvN or RÂVN) assigns nothing: type it exactly.
     const unsure = ambiguousTags(Object.keys(alliances), customOwner);
     if (unsure.length) {
-      alert(
+      window.siteDialog.notice(
         tm('tag_ambiguous', { tag: customOwner, options: unsure.map((t) => `[${t}]`).join(', ') }),
+        { tone: 'warn' },
       );
       return;
     }
@@ -1012,7 +1025,7 @@ export async function submitStrategyProposal() {
 
   const payload = generateProposalPayload();
   if (!payload || payload.totalChanges === 0) {
-    alert(tm('no_changes'));
+    window.siteDialog.notice(tm('no_changes'), { tone: 'info' });
     return;
   }
 
@@ -1663,7 +1676,7 @@ export function enableMapHighlighting(svgRoot = null) {
  */
 export function checkAndRestoreMapDraft(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
-  takeSharedPlan();
+  takeSharedPlan(root);
   let on = null;
   try {
     on = localStorage.getItem(PLANNER_ON_KEY);

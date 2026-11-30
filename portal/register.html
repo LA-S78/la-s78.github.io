@@ -478,17 +478,17 @@ strings: [register]
       const delegatedRoles = splitNames(rolesInput.value);
 
       if (!/^\d{17,20}$/.test(guildId)) {
-        alert(t("register.bad_guild"));
+        window.siteDialog.notice(t("register.bad_guild"), { tone: 'bad' });
         return;
       }
 
       if (!/^\d{17,20}$/.test(alertChannelId)) {
-        alert(t("register.bad_alert_channel"));
+        window.siteDialog.notice(t("register.bad_alert_channel"), { tone: 'bad' });
         return;
       }
 
       if (alertRoleId && !/^\d{17,20}$/.test(alertRoleId)) {
-        alert(t("register.bad_alert_role"));
+        window.siteDialog.notice(t("register.bad_alert_role"), { tone: 'bad' });
         return;
       }
 
@@ -535,7 +535,7 @@ strings: [register]
           ${warnings ? `<br>${warnings}` : ""}
         `;
       } catch (err) {
-        alert(t("register.error", { error: err.message }));
+        window.siteDialog.notice(t("register.error", { error: err.message }), { tone: 'bad' });
         btn.disabled = false;
         btn.textContent = t("register.submit");
       }

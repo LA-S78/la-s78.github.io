@@ -593,3 +593,113 @@ dialog.auth-modal[open] {
   color: var(--text-main);
   font-size: 0.82rem;
 }
+
+/* ==========================================================================
+   THE SITE'S POP-UP (js/site-dialog.js): confirm, notice, copy, ask
+   The sign-in pop-up's frame and buttons; a danger question's button is red.
+   ========================================================================== */
+
+dialog.site-dialog {
+  max-width: 440px;
+  overflow: visible; /* a dropdown inside may open past the box */
+}
+dialog.site-dialog[open] {
+  animation-duration: 0.22s;
+}
+dialog.site-dialog.is-closing {
+  animation-duration: 0.16s;
+}
+dialog.site-dialog::backdrop {
+  animation-duration: 0.22s;
+}
+.site-dialog > :first-child {
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.site-dialog > :last-child {
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+.site-dialog-body {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.site-dialog-text {
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  overflow-wrap: anywhere;
+}
+.site-dialog-text .ui-ic {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.1em;
+}
+.site-dialog-copy,
+.site-dialog-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-dark);
+  color: var(--text-main);
+}
+.site-dialog-copy {
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+}
+.site-dialog-copy:focus,
+.site-dialog-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+.site-dialog-ask {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* The answer button in the theme's colour (dark text, as the site's other solid theme-colour
+   buttons); Discord blue stays for the sign-in pop-up */
+.site-dialog .btn-modal-action {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--nav-bg);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-color) 35%, transparent);
+}
+.site-dialog .btn-modal-action:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-color) 85%, var(--white)) !important;
+  border-color: color-mix(in srgb, var(--accent-color) 85%, var(--white)) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--accent-color) 55%, transparent) !important;
+}
+.site-dialog.is-danger .btn-modal-action {
+  --sd-red: color-mix(in srgb, var(--status-danger) 82%, #000); /* white text stays readable */
+  color: var(--white);
+  background: var(--sd-red);
+  border-color: var(--sd-red);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--status-danger) 35%, transparent);
+}
+.site-dialog.is-danger .btn-modal-action:hover:not(:disabled) {
+  background: var(--status-danger) !important;
+  border-color: var(--status-danger) !important;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--status-danger) 55%, transparent) !important;
+}
+@media (max-width: 480px) {
+  .site-dialog .auth-modal-footer {
+    flex-wrap: wrap-reverse;
+  }
+  .site-dialog .auth-modal-footer > * {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
