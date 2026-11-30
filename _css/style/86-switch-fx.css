@@ -41,7 +41,7 @@
   100% { -webkit-mask-position: 24px 0, -34px 0; mask-position: 24px 0, -34px 0; }
 }
 /* bubbles: tiny bubbles rise through the fill */
-:root, [data-switch-fx="bubbles"] {
+:where(:root), [data-switch-fx="bubbles"] {
   --fx-display: block;
   --fx-img: radial-gradient(circle, #fff 0 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.7) 0 .9px, transparent 1.3px), radial-gradient(circle, rgba(255,255,255,.55) 0 .7px, transparent 1.1px);
   --fx-size: 11px 14px, 13px 11px, 7px 9px;
@@ -185,6 +185,10 @@
   to { opacity: var(--fx-o); }
 }
 
+/* bubbles is also the default, for a page with no choice set. That rule is written
+   :where(:root), which weighs nothing, so a chosen fill always beats it wherever it's defined
+   (owner report, 2026-12-01: as :root it outweighed Waves and Light sweep, defined before it,
+   and both showed bubbles). The default colouring is written the same way. */
 /* bubbles is also the default (in :root above); a texture's own settings that the others
    don't have are reset */
 [data-switch-fx]:not([data-switch-fx="filament"]):not([data-switch-fx="arc"]) {
@@ -211,7 +215,7 @@
 
 /* The colourings. A theme colour over a theme-coloured fill shows less than white, so those
    are drawn stronger. */
-:root, [data-switch-paint="grad"] {
+:where(:root), [data-switch-paint="grad"] {
   --fx-paint: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 45%, var(--text-main)) 0%, var(--accent-color) 55%, color-mix(in srgb, var(--accent-color) 55%, #000) 100%);
   --fx-strength: 0.7;
   --fx-ember: color-mix(in srgb, var(--accent-color) 70%, #fff);
