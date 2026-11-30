@@ -1115,16 +1115,16 @@ stats:
   title: NAP-Statistiken
   views_label: Was anzeigen
   view_growth: NAP-Wachstum
-  chart_hint: Tippe oder bewege die Maus über einen Tag, um ihn zu lesen
+  chart_hint: Tippe auf einen Tag oder bewege den Mauszeiger darüber, um ihn zu lesen
   view_players: Top-Spieler
   view_achievements: Erfolge
-  view_lookup: Spieler-Suche
+  view_lookup: Spielersuche
   growth_title: Allianz-Wachstum
   growth_members: "{n} Mitglieder"
-  growth_more: Mehr auf dem
+  growth_more: Mehr unter dem
   growth_link: Statistik-Tab
   lookup_search: Spielername...
-  lookup_hint: Nur NAP-Spieler aus dem täglichen Snapshot. Gib mindestens 2 Buchstaben des Namens ein.
+  lookup_hint: Nur NAP-Spieler, basierend auf dem täglichen Snapshot. Gib mindestens 2 Buchstaben ihres Namens ein.
   lookup_none: Kein NAP-Spieler gefunden.
   lookup_place: "#{place} von {of} NAP-Spielern nach Macht"
   lookup_kills: Kills
@@ -1132,15 +1132,15 @@ stats:
   lookup_week: Diese Woche
   lookup_month: Letzte 30 Tage
   lookup_kills_week: Kills diese Woche
-  lookup_history: Machtentwicklung im letzten Monat
+  lookup_history: Macht im letzten Monat
   ach_strongest: Mächtigste
   ach_gain_week: Größter Zuwachs diese Woche
-  ach_kills: Meiste Kills
-  ach_kills_week: Meiste Kills diese Woche
+  ach_kills: Die meisten Kills
+  ach_kills_week: Die meisten Kills diese Woche
   ach_climb_month: Größter Sanktuarium-Aufstieg diesen Monat
   ach_away: Abseits des Hives
-  ach_away_help: Meiste Tage diesen Monat mehr als 50 Kacheln vom Allianz-Hive entfernt (wo die meisten Mitglieder sind).
-  ach_none: Noch nicht genügend Tage gesammelt.
+  ach_away_help: An den meisten Tagen diesen Monat mehr als 50 Kacheln vom Hive der Allianz entfernt (wo sich die meisten Mitglieder aufhalten).
+  ach_none: Noch nicht genug Tage erfasst.
   value_kills: "{n} Kills"
   value_levels_one: "+1 Level"
   value_levels_other: "+{n} Level"
@@ -1152,11 +1152,13 @@ stats:
   list_month: Zuwachs diesen Monat
   filter_label: Allianz
   filter_all: Alle NAP-Allianzen
-  players_none: Noch keine Spieler zum Anzeigen vorhanden.
-  players_wait_week: Die wöchentlichen Zuwächse werden angezeigt, sobald ein Snapshot von vor diesem Montag gesammelt wurde.
-  players_wait_month: Die monatlichen Zuwächse werden angezeigt, sobald Daten für einen ganzen Monat gesammelt wurden.
-  players_as_of: Stand des Snapshots vor dem {date} Reset.
-  week_note: Wochen laufen von Montag bis Sonntag (Game Time); die wöchentlichen Rekorde beginnen jeden Montag von vorn.
+  filter_search: Allianz finden
+  filter_none: Keine Allianz gefunden
+  players_none: Noch keine Spieler zum Anzeigen.
+  players_wait_week: Die Zuwächse dieser Woche werden angezeigt, sobald ein Snapshot von vor diesem Montag erfasst wurde.
+  players_wait_month: Zuwächse über einen Monat werden angezeigt, sobald ein ganzer Monat an Daten gesammelt wurde.
+  players_as_of: Stand des Snapshots vor dem Reset am {date}.
+  week_note: Wochen laufen von Montag bis Sonntag (Game Time); die wöchentlichen Rekorde beginnen jeden Montag neu.
   col_player: Spieler
   col_gain: Zuwachs
   show_more: Alle {n} anzeigen
@@ -1164,18 +1166,18 @@ stats:
   range_week: 1 Woche
   range_month: 1 Monat
   range_all: Alle
-  loading: Statistiken laden...
+  loading: Statistiken werden geladen...
   failed: Statistiken können derzeit nicht geladen werden.
   collecting: Statistiken werden einmal täglich kurz vor dem täglichen Reset (00:00 GT) gesammelt. Die Diagramme füllen sich Tag für Tag.
-  since: Täglich gesammelt seit {date}.
-  one_day: 'Bisher nur ein Tag gesammelt: Das Diagramm beginnt, sobald zwei Tage vorliegen.'
+  since: Täglich erfasst seit {date}.
+  one_day: 'Bisher erst ein Tag erfasst: Das Diagramm beginnt, sobald zwei vorliegen.'
   col_alliance: Allianz
   col_might: Macht
   col_week: 7 Tage
   col_month: 30 Tage
   no_number: "—"
-  show_hide: Tippe auf eine Allianz, um ihre Linie anzuzeigen oder auszublenden.
-  credit_before: Zahlen von
+  show_hide: Tippe auf eine Allianz, um ihre Linie ein- oder auszublenden.
+  credit_before: Zahlen vom
 steward:
   skins_title: Sanktuarium-Skins
   skins_line: "{players} NAP-Spieler · {with_skin} mit Skin · {never} nie geprüft · {last_day} am letzten Tag geprüft · ältester Check vor {days} Tagen"

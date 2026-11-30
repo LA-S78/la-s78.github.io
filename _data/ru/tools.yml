@@ -2,19 +2,19 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78 — это фанатский проект сообщества для игры Last Asylum: Plague. Он не является официальным сайтом 37Games и не связан с Last Asylum: Plague. Названия игр и изображения принадлежат их правообладателям. Актуальные игровые данные предоставлены {tracker}.'
+  disclaimer: 'LA-S78 — это фанатский проект сообщества для игры Last Asylum: Plague. Он не является официальным сайтом 37Games и не связан с Last Asylum: Plague. Названия игр и изображения принадлежат их владельцам. Данные игры в реальном времени от {tracker}.'
   sign_in_discord: Войти через Discord
   sign_in_again: Войти снова
   not_saved: 'Не сохранено: {error}'
   cancel: Отмена
   save: Сохранить
-  saving: Сохранение…
+  saving: Сохранение...
   edit: Редактировать
   delete: Удалить
   remove: Убрать
   undo: Отменить
   copied: "✓ Скопировано"
-  optional: "(опционально)"
+  optional: "(необязательно)"
   now: сейчас
   duration_days: "{d}д {h}ч"
   duration_hours: "{h}ч {m}м"
@@ -22,21 +22,23 @@ common:
   game_time: "{time} GT"
   your_time: "{time} по вашему времени"
   off_week: Межсезонье
-  kw_week: Неделя Войны Королевств {n}
-  copy: Копировать
-  ok: OK
+  kw_week: Война Королевств, неделя {n}
+  copy: Скопировать
+  ok: ОК
   close: Закрыть
-  copy_title: Копировать
-  copy_hint: 'Здесь нельзя скопировать автоматически: выделите текст и скопируйте его вручную.'
-  set_one: Комендация короля
-  set_two: Награда Короля битвы
+  copy_title: Скопировать это
+  copy_hint: 'Копирование здесь недоступно: выделите текст и скопируйте его самостоятельно.'
+  fill_in: Заполните это.
+  pick_one: Выберите один вариант.
+  set_one: Рекомендация Короля
+  set_two: Награда Короля Битвы
   chests:
-    commanders_will: Воля командира
+    commanders_will: Воля Командира
     loyal_servant: Верный слуга
     followers_heart: Сердце последователя
-    honor_vanguard: Авангард чести
+    honor_vanguard: Авангард Чести
     fearless_hero: Бесстрашный герой
-    logistics_support: Материально-техническая поддержка
+    logistics_support: Логистическая поддержка
 dashboard:
   title: Дашборд Альянса
   fold_show: Показать
@@ -1126,32 +1128,32 @@ stats:
   title: Статистика NAP
   views_label: Что показать
   view_growth: Рост NAP
-  chart_hint: Нажмите или наведите курсор на день, чтобы прочитать данные
-  view_players: Лучшие игроки
+  chart_hint: Нажмите или наведите курсор на день, чтобы просмотреть
+  view_players: Топ игроков
   view_achievements: Достижения
   view_lookup: Поиск игрока
   growth_title: Рост альянса
   growth_members: "{n} участников"
   growth_more: Больше на
-  growth_link: вкладке Статистики
+  growth_link: вкладке Статистика
   lookup_search: Имя игрока...
-  lookup_hint: Только игроки NAP из ежедневного снимка. Введите минимум 2 буквы имени.
-  lookup_none: Нет совпадений среди игроков NAP.
+  lookup_hint: Только игроки NAP, на основе ежедневного снимка. Введите минимум 2 буквы имени.
+  lookup_none: Игроков NAP не найдено.
   lookup_place: "#{place} из {of} игроков NAP по Мощи"
-  lookup_kills: Убийств
+  lookup_kills: Убийства
   lookup_level: Убежище
-  lookup_week: На этой неделе
-  lookup_month: За последние 30 дней
-  lookup_kills_week: Убийств на этой неделе
+  lookup_week: Эта неделя
+  lookup_month: Последние 30 дней
+  lookup_kills_week: Убийства за неделю
   lookup_history: Мощь за последний месяц
-  ach_strongest: Могущественнейшие
-  ach_gain_week: Наибольший прирост на этой неделе
+  ach_strongest: Сильнейшие
+  ach_gain_week: Наибольший прирост за неделю
   ach_kills: Больше всего убийств
-  ach_kills_week: Больше всего убийств на этой неделе
+  ach_kills_week: Больше всего убийств за неделю
   ach_climb_month: Самый быстрый рост Убежища в этом месяце
   ach_away: Вдали от улья
-  ach_away_help: Больше всего дней в этом месяце вне радиуса 50 клеток от улья альянса (где находится большинство участников).
-  ach_none: Пока недостаточно данных.
+  ach_away_help: Больше всего дней в этом месяце за пределами 50 плиток от улья альянса (где находится большинство его членов).
+  ach_none: Еще недостаточно накоплено данных за дни.
   value_kills: "{n} убийств"
   value_levels_one: "+1 уровень"
   value_levels_few: "+{n} уровня"
@@ -1159,17 +1161,19 @@ stats:
   value_days_one: 1 день
   value_days_few: "{n} дня"
   value_days_other: "{n} дней"
-  list_label: Список
+  list_label: Какой список
   list_strongest: Сильнейшие
   list_week: Прирост за неделю
   list_month: Прирост за месяц
   filter_label: Альянс
   filter_all: Все альянсы NAP
-  players_none: Пока нет данных.
-  players_wait_week: Данные за неделю появятся, как только соберется снимок после понедельника.
-  players_wait_month: Данные за месяц появятся после сбора статистики в течение месяца.
+  filter_search: Найти альянс
+  filter_none: Альянсов не найдено
+  players_none: Пока нет игроков для отображения.
+  players_wait_week: Прирост за неделю отображается после того, как будет собран снимок данных до этого понедельника.
+  players_wait_month: Прирост за месяц отображается после того, как будут собраны данные за месяц.
   players_as_of: По состоянию на снимок перед сбросом {date}.
-  week_note: Недели длятся с понедельника по воскресенье (Game Time); еженедельные рекорды сбрасываются каждый понедельник.
+  week_note: Недели длятся с понедельника по воскресенье (Game Time); еженедельные рекорды обнуляются каждый понедельник.
   col_player: Игрок
   col_gain: Прирост
   show_more: Показать все {n}
@@ -1178,17 +1182,17 @@ stats:
   range_month: 1 месяц
   range_all: Все время
   loading: Загрузка статистики...
-  failed: Статистика сейчас не может быть загружена.
-  collecting: Статистика собирается раз в день, перед ежедневным сбросом (00:00 GT). Графики заполняются ежедневно.
+  failed: Статистика сейчас недоступна.
+  collecting: Статистика собирается раз в день, перед ежедневным сбросом (00:00 GT). Графики заполняются день за днем.
   since: Собирается ежедневно с {date}.
-  one_day: 'Пока собраны данные только за один день: график появится, когда будет минимум два.'
+  one_day: 'Пока собран только один день: график начнет отображаться при наличии данных за два дня.'
   col_alliance: Альянс
   col_might: Мощь
   col_week: 7 дней
   col_month: 30 дней
   no_number: "—"
   show_hide: Нажмите на альянс, чтобы показать или скрыть его линию.
-  credit_before: Данные из
+  credit_before: Данные от
 steward:
   skins_title: Скины Убежища
   skins_line: "{players} NAP-игроков · {with_skin} со скином · {never} без проверки · {last_day} проверено за последний день · последняя проверка {days} дней назад"
