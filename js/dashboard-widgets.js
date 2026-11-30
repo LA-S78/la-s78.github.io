@@ -195,16 +195,47 @@
   }
 
   /**
+   * Alliances' colours (owner, 2026-12-01): a name written with its tag in square brackets,
+   * "[WLO]" or "[WLO] Wolves", takes that alliance's colour on any chart; a bare "WLO" doesn't,
+   * so it only happens when meant. The tag must match exactly, or (ignoring capitals) only one
+   * alliance. The page fills the colours in (setAllianceColours) from the site's alliance list.
+   */
+  let allyColours = {};
+  function allyColour(name) {
+    const m = /^\s*\[([^[\]]{1,16})\]/.exec(String(name ?? ''));
+    if (!m) return '';
+    const tag = m[1].trim();
+    let c = allyColours[tag];
+    if (!c) {
+      const lower = tag.toLowerCase();
+      const hits = Object.keys(allyColours).filter((t) => t.toLowerCase() === lower);
+      if (hits.length === 1) c = allyColours[hits[0]];
+    }
+    return c && /^#[0-9a-f]{6}$/i.test(c) ? c : '';
+  }
+  /** style="--dw: …" for an alliance's colour, or nothing. */
+  const allyStyle = (name) => {
+    const c = allyColour(name);
+    return c ? ` style="--dw: ${c}"` : '';
+  };
+
+  /**
    * A series' colour: the theme palette (.dw-s0…), or with options.scale traffic-light
    * colours: across the columns (first red, last green) or, given `frac`, from 0 = red to
    * 1 = green (a single column's rank, a progress bar's share of its target). Returns the attributes: class="…" and, if needed, style="…".
    */
-  function paint(w, k, n, extra = '', css = '', frac) {
+  function paint(w, k, n, extra = '', css = '', frac, name) {
     const styles = [];
     let cls = extra;
     const f = frac ?? (n > 1 ? k / (n - 1) : undefined);
+    const ally = allyColour(name);
     if (w.options?.scale && f !== undefined)
       styles.push(`--dw: ${ramp(w.options.reverse ? 1 - f : f)}`);
+    // An alliance named as [TAG]: its own colour (the class stays, for anything else it sets)
+    else if (ally) {
+      cls = `${extra ? `${extra} ` : ''}dw-s${k % SERIES}`;
+      styles.push(`--dw: ${ally}`);
+    }
     // Four or more series: six clearly different colours (the theme's mixes of two colours
     // run together at that many; checked for colour-blind readers, 2026-11-23)
     // and the two names compared (Compare), told apart at a glance
@@ -226,12 +257,12 @@
       return `<div class="dw-legend dw-legend-toggle">${names
         .map(
           (n, i) =>
-            `<button type="button" data-series="${i}" aria-pressed="${!off.has(i)}"><i ${paint(w, i, names.length)}></i>${esc(n)}</button>`,
+            `<button type="button" data-series="${i}" aria-pressed="${!off.has(i)}"><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</button>`,
         )
         .join('')}</div>`;
     }
     return `<div class="dw-legend">${names
-      .map((n, i) => `<span><i ${paint(w, i, names.length)}></i>${esc(n)}</span>`)
+      .map((n, i) => `<span><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</span>`)
       .join('')}</div>`;
   }
 
@@ -370,7 +401,7 @@
           const segs = r.values
             .map((v, k) =>
               Number.isFinite(v) && (!stacked || v > 0)
-                ? `<span ${paint(w, k, n, 'dw-bar', `width:${Math.max(0, (v / scale) * 100).toFixed(2)}%`, bySize(r))} title="${esc(tip(r, k))}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}></span>`
+                ? `<span ${paint(w, k, n, 'dw-bar', `width:${Math.max(0, (v / scale) * 100).toFixed(2)}%`, bySize(r), n > 1 ? s.names[k] : r.label)} title="${esc(tip(r, k))}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}></span>`
                 : '',
             )
             .join('');
@@ -417,7 +448,7 @@
                 : i * groupW + groupW * 0.1 + k * barW;
             const y = stacked ? base - h : 190 - h;
             if (stacked) base -= h;
-            return `<rect ${paint(w, k, n, w._pairs && i % 2 ? 'dw-pair-b' : '', '', bySize(r))} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}><title>${esc(tip(r, k))}</title></rect>`;
+            return `<rect ${paint(w, k, n, w._pairs && i % 2 ? 'dw-pair-b' : '', '', bySize(r), n > 1 ? s.names[k] : r.label)} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}><title>${esc(tip(r, k))}</title></rect>`;
           })
           .join('');
       })
@@ -503,11 +534,13 @@
             ? pts
                 .map(
                   ([px, py, r]) =>
-                    `<circle class="dw-dot ${tone(w, k)}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"><title>${esc(r.label)} · ${esc(s.names[k])}: ${short(r.values[k])}</title></circle>`,
+                    `<circle ${paint(w, k, s.names.length, 'dw-dot', '', undefined, s.names[k])} cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"><title>${esc(r.label)} · ${esc(s.names[k])}: ${short(r.values[k])}</title></circle>`,
                 )
                 .join('')
             : '';
-        return `<path class="dw-line ${tone(w, k)}" d="${d}"/>${dots}`;
+        // the same colour rule as the legend: theme colours, from four lines the distinct six
+        // (owner report, 2026-12-01: the legend switched at four and the lines didn't)
+        return `<path ${paint(w, k, s.names.length, 'dw-line', '', undefined, s.names[k])} d="${d}"/>${dots}`;
       })
       .join('');
     // One tall tap area per row (the dots are too small to tap on a phone): its readout lists
@@ -589,7 +622,7 @@
       .map((p, i) => {
         const a0 = at;
         at += (p.v / total) * Math.PI * 2;
-        return `<path class="dw-slice ${tone(w, i)}" ${pieTip(p, i)} d="${arcPath(a0, at)}"><title>${esc(p.label)}: ${short(p.v)} (${Math.round((p.v / total) * 100)}%)</title></path>`;
+        return `<path class="dw-slice ${tone(w, i)}"${allyStyle(p.label)} ${pieTip(p, i)} d="${arcPath(a0, at)}"><title>${esc(p.label)}: ${short(p.v)} (${Math.round((p.v / total) * 100)}%)</title></path>`;
       })
       .join('');
     const middle = donut
@@ -598,7 +631,7 @@
     return `<div class="dw-pie"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(w.title)}">${rings}${middle}</svg><ul class="dw-pie-legend">${parts
       .map(
         (p, i) =>
-          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"></i><span>${esc(p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
+          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"${allyStyle(p.label)}></i><span>${esc(p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
       )
       .join('')}</ul></div>`;
   }
@@ -1426,5 +1459,9 @@
       selectable(el, say(el.querySelector('[data-series]') ? 'hint_bar_key' : `hint_${w.type}`));
   }
 
-  window.DashboardWidgets = { parseTable, toText, number, short, render, mount };
+  /** Alliances' colours, { TAG: '#rrggbb' }, for names written as [TAG]. */
+  const setAllianceColours = (map) => {
+    allyColours = map && typeof map === 'object' ? { ...map } : {};
+  };
+  window.DashboardWidgets = { parseTable, toText, number, short, render, mount, setAllianceColours };
 })();

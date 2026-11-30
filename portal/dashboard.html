@@ -271,7 +271,31 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       renderCaravan();
       renderRoster();
       renderGrowth();
+      allianceColours();
       renderWidgets();
+    }
+
+    /**
+     * Alliances' colours for names written as [TAG] on the charts (owner, 2026-12-01): this
+     * alliance's (and a Steward's list) at once, then everyone's from the site's alliance list
+     * (fetched once, in the background), and the charts drawn again if a chart uses one.
+     */
+    let allianceList = null;
+    function allianceColours() {
+      const map = { ...(allianceList || {}) };
+      for (const a of [data.alliance, ...(data.alliances || [])]) if (a?.tag && a.color) map[a.tag] ??= a.color;
+      W.setAllianceColours(map);
+      if (allianceList) return;
+      allianceList = {};
+      fetch('/api/state?scope=alliances')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((body) => {
+          for (const [tag, a] of Object.entries(body?.alliances || {})) if (a?.color) allianceList[tag] = a.color;
+          W.setAllianceColours({ ...allianceList, ...Object.fromEntries([data.alliance, ...(data.alliances || [])].filter((a) => a?.tag && a.color).map((a) => [a.tag, a.color])) });
+          // Only redraw if a chart names an alliance as [TAG]
+          if (JSON.stringify(data.dashboard?.widgets || []).match(/"\s*\[[^\[\]"]{1,16}\]/)) renderWidgets();
+        })
+        .catch(() => {});
     }
 
     /**

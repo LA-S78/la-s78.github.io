@@ -222,26 +222,28 @@
   --dw: var(--text-muted);
 }
 
-/* Four or more series (2026-11-23): six clearly different colours, the same in every theme
-   (the theme's colours are mixes of two, which run together at that many). Checked for
-   colour-blind readers against the dark panels: every pair of neighbours stays apart. */
+/* Four or more series (2026-11-23): six clearly different colours (the theme's colours are
+   mixes of two, which run together at that many). Checked for colour-blind readers against
+   the dark panels: every pair of neighbours stays apart. Tinted a little (18%) towards the
+   theme's colour, so they follow the theme too (owner report, 2026-12-01: they didn't change
+   with it) while staying apart. */
 .dw-d0 {
-  --dw: #3987e5;
+  --dw: color-mix(in srgb, #3987e5 82%, var(--accent-color));
 }
 .dw-d1 {
-  --dw: #d95926;
+  --dw: color-mix(in srgb, #d95926 82%, var(--accent-color));
 }
 .dw-d2 {
-  --dw: #199e70;
+  --dw: color-mix(in srgb, #199e70 82%, var(--accent-color));
 }
 .dw-d3 {
-  --dw: #c98500;
+  --dw: color-mix(in srgb, #c98500 82%, var(--accent-color));
 }
 .dw-d4 {
-  --dw: #d55181;
+  --dw: color-mix(in srgb, #d55181 82%, var(--accent-color));
 }
 .dw-d5 {
-  --dw: #0ca30c;
+  --dw: color-mix(in srgb, #0ca30c 82%, var(--accent-color));
 }
 
 /* Sanctuary's accent is itself orange-gold, so gold would be nearly the same colour:
