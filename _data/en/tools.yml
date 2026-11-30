@@ -1216,6 +1216,8 @@ stats:
   list_month: "Gained this month"
   filter_label: "Alliance"
   filter_all: "All NAP alliances"
+  filter_search: "Find an alliance"
+  filter_none: "No alliance matches"
   players_none: "No players to show yet."
   players_wait_week: "This week's gains show once a snapshot from before this Monday has been collected."
   players_wait_month: "Gains over a month show once a month of days has been collected."
