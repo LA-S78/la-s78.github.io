@@ -184,7 +184,12 @@
       items.forEach((li, n) => li.classList.toggle('is-active', n === active));
       list.setAttribute('aria-activedescendant', items[active].id);
       search?.setAttribute('aria-activedescendant', items[active].id);
-      items[active].scrollIntoView({ block: 'nearest' });
+      // Into view within the list only: scrollIntoView would move the page too, and stop the
+      // page's own soft scroll that makes room for the list
+      const li = items[active].getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (li.top < box.top) list.scrollTop -= box.top - li.top;
+      else if (li.bottom > box.bottom) list.scrollTop += li.bottom - box.bottom;
     }
     /** Moves the highlight `by` options among those shown (the search hides some). */
     function move(by) {
@@ -287,14 +292,16 @@
     function clipEdges() {
       let top = -Infinity;
       let bottom = Infinity;
+      let fixedBottom = Infinity; // of boxes that don't scroll: scrolling can't show more of them
       for (let a = wrap.parentElement; a && a !== document.body; a = a.parentElement) {
         const cs = getComputedStyle(a);
         if (cs.overflowY === 'visible' && cs.overflowX === 'visible') continue;
         const r = a.getBoundingClientRect();
         top = Math.max(top, r.top);
         bottom = Math.min(bottom, r.bottom);
+        if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll') fixedBottom = Math.min(fixedBottom, r.bottom);
       }
-      return { top, bottom };
+      return { top, bottom, fixedBottom };
     }
     /** The bottom of what can be seen: the visible part of the page, above the keyboard. */
     function visibleBottom() {
@@ -317,6 +324,7 @@
      * about to come up, so the choice already allows for it (about 45% of the screen).
      */
     let side = 'down';
+    const MIN = 120; // the list's least height
     function chooseSide() {
       const screenTop = visibleTop();
       let bottom = visibleBottom();
@@ -332,9 +340,19 @@
       const below = bottom - r.bottom - 12;
       const above = r.top - top - 12;
       const want = Math.min(list.scrollHeight, 320);
-      side = below < want && above > below ? 'up' : 'down';
+      // Upwards only into real room (owner, 2026-11-30: a box just under the top of a section
+      // that hides its overflow opened up into nothing, as the keyboard's share made the room
+      // below look even smaller). Otherwise down, with the page scrolled softly to make room.
+      side = below < want && above > below && above >= Math.min(want, MIN) ? 'up' : 'down';
       wrap.classList.toggle('opens-up', side === 'up');
       fit();
+      // Short of room below because of the screen's edge (not a box's): scroll just enough,
+      // smoothly, never taking the box under the header. Scrolling can't make a box taller.
+      const need = Math.min(want, ROOM);
+      if (side === 'down' && below < need && clip.fixedBottom > r.bottom + 12 + need) {
+        const by = Math.min(need - below, r.top - screenTop - 8);
+        if (by > 0) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
+      }
     }
     /** The room on the chosen side. An upward list ends at the box, so only the part of the
      * box above the keyboard counts. Never changes the side. */
@@ -347,7 +365,7 @@
     }
     function fit() {
       if (list.hidden) return;
-      list.style.maxHeight = `${Math.max(120, Math.min(320, room()))}px`;
+      list.style.maxHeight = `${Math.max(MIN, Math.min(320, room()))}px`;
     }
     /**
      * The keyboard came up or went. The page stays still when the list fits on its side;
