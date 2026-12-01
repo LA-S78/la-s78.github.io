@@ -34,11 +34,43 @@ export const DUEL_TOOLS = {
   },
   caravan: {
     tab: 'Caravan Bank',
-    range: 'I1:J30',
+    range: 'K1:L30',
     cols: { name: 0, points: 1 },
     heads: { name: 'Suggested this week' },
   },
 };
+
+/**
+ * Where older Duel Tools put the same list (owner request, 2026-12-01: v4.8 added Player
+ * IDs to every tab, and the Caravan Bank's suggestions moved from I:J to K:L to make room).
+ * A sheet still on an older script, or a link saved to the old place, is read there.
+ */
+const DUEL_TOOLS_MOVED = { caravan: { from: 'I1:J30', to: 'K1:L30' } };
+
+/** The same Duel Tools list in its other place (old ↔ new), or null. */
+function movedDuelLink(link, kind) {
+  const m = DUEL_TOOLS_MOVED[kind];
+  if (!m || link.tab !== DUEL_TOOLS[kind].tab) return null;
+  const range = String(link.range || '').toUpperCase();
+  if (range !== m.from && range !== m.to) return null;
+  return { ...link, range: range === m.from ? m.to : m.from };
+}
+
+/** readList, trying a Duel Tools list's other place when its headings aren't found. */
+async function readDuelList(link, kind) {
+  try {
+    return { ...(await readList(link, kind)), link };
+  } catch (err) {
+    // Any failure (the headings differ, nothing there, or Google can't read an empty range)
+    const other = movedDuelLink(link, kind);
+    if (!other) throw err;
+    try {
+      return { ...(await readList(other, kind)), link: other };
+    } catch {
+      throw err;
+    }
+  }
+}
 
 const MAX_WIDTH = 26;
 const MAX_ROWS = 60;
@@ -150,7 +182,11 @@ export async function readList(link, kind) {
     rows.push(row);
     if (rows.length >= MAX_ROWS) break;
   }
-  if (!rows.length) throw new Error(say('api_sheets.list_no_names', { tab: link.tab || '?' }));
+  if (!rows.length) {
+    throw Object.assign(new Error(say('api_sheets.list_no_names', { tab: link.tab || '?' })), {
+      code: 'empty',
+    });
+  }
   const heads = {};
   for (const role of roles) {
     if (link.cols[role] !== undefined) heads[role] = data.columns[link.cols[role]] || '';
@@ -168,12 +204,14 @@ export async function readList(link, kind) {
  */
 export async function readSavedList(settings, kind) {
   const saved = settings?.[`${kind}Link`];
-  if (saved && saved.url) return { ...(await readList(saved, kind)), link: saved };
+  // A link to a Duel Tools list that has since moved (v4.8) is read in its new place; the
+  // saved link itself is answered unchanged, so nothing needs saving
+  if (saved && saved.url) return { ...(await readDuelList(saved, kind)), link: saved };
   const url = settings?.sheetUrl || settings?.capitolSheet;
   if (!url) throw Object.assign(new Error(say('api_sheets.list_pick')), { code: 'no_link' });
   const link = { url, gid: '', ...DUEL_TOOLS[kind] };
   try {
-    return { ...(await readList(link, kind)), link: null };
+    return { ...(await readDuelList(link, kind)), link: null };
   } catch (err) {
     // Not a Duel Tools sheet (or not set up yet): the leader picks the list instead. Only a
     // sheet Google won't share is worth saying as it is.

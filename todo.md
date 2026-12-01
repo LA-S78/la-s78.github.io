@@ -36,7 +36,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 - [ ] **HMDA** — now tagged "Arch" in the game (owner, 2026-11-19; maybe temporary). The site now follows renames by the game's alliance number (#253), and Stewards can rename an alliance on the Steward tools page (#279); check it shows as Arch, else rename it there.
 - [ ] **Run `/registerbot sync`** (Steward) so alliance servers get the new `/calendar` (view and share, #349).
 - [ ] **Try the registration lists with a real server** (#356): channels and roles should appear once the server ID is in; "Type IDs instead" is the fallback.
-- [ ] **Duel Tools v4.7.1** (the alliance sheet's Apps Script): install it, run Setup / fix, and test the one-way sheet sync.
+- [ ] **Duel Tools v4.8** (the alliance sheet's Apps Script; replaces v4.7.1): install it, run "Set up / repair tabs" then "Recalculate everything", and test the one-way sheet sync. v4.8 adds a Player ID column to every tab (for the dashboard's charts of player IDs).
 - [ ] **Delete the branch `claude/calendar-capitol-box-picture`** (on GitHub): a comparison branch, no longer needed (#210 took its style).
 - [ ] **Undead Siege and Hunt Battle** — how long they last and whether they repeat (both default to 1 hour, no repeat), and whether Hunt Battle gets a guide.
 - [ ] **Pictures still to come (waiting on Gemini image limits)** — guide cards for Survival Battle, Royal Scramble, Canyon Conquest, Thief Hunt, Dwarven Pickaxe, Honor Shop, Campaign Shop, Premium Shop. Survival Battle is also a calendar event, so its picture would show there too.

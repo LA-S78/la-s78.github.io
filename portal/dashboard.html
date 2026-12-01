@@ -742,7 +742,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       };
       cvPicker = SheetList.mount(el, {
         roles: ['name', 'points'],
-        preset: { tab: 'Caravan Bank', range: 'I1:J30', cols: { name: 0, points: 1 } },
+        // Duel Tools v4.8's place (older scripts: I1:J30, which the server also reads)
+        preset: { tab: 'Caravan Bank', range: 'K1:L30', cols: { name: 0, points: 1 } },
         url: (set.caravanLink && set.caravanLink.url) || set.sheetUrl || set.capitolSheet || '',
         link: set.caravanLink || null,
         ask,
