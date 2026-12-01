@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs du site lorsqu''ils sont activés : un liquide qui se déplace dans le remplissage. Enregistré sur cet appareil.'
+  appearance_intro: 'L''aspect des commutateurs du site lorsqu''ils sont activés : un liquide se déplaçant dans le remplissage. Enregistré sur cet appareil.'
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
@@ -1343,22 +1343,49 @@ user_dashboard:
   reset: Retour au défaut
   saved: Enregistré sur cet appareil.
   not_saved: Ce navigateur n'a pas permis au site de l'enregistrer.
-  fx_still: Immobile
+  fx_still: Fixe
   fx_bubbles: Bulles
-  fx_heartbeat: Rythme cardiaque
-  fx_settle: Stabilisation
+  fx_heartbeat: Battement de cœur
+  fx_settle: Sédimentation
   fx_filament: Filament de lanterne
   fx_arc: Arc électrique
   fx_waves: Vagues
   fx_tide: Marée
   fx_calm: Surface calme
-  fx_ripple: Lumière ondulante
+  fx_ripple: Lumière ondulée
   fx_deep: Eau profonde
-  fx_caustic: Caustiques
+  fx_caustic: Caustique
   fx_sweep: Balayage lumineux
+  fx_random: Aléatoire
+  fx_flame_flow: Feu sous pression
+  fx_smoke_flow: Fumée sous pression
+  fx_ember_swirl: Braises tourbillonnantes
+  fx_flurry: Légère rafale
+  fx_blizzard: Rafale de blizzard
+  fx_crystal: Cristal de givre
+  fx_drift: Poudreuse dérivante
+  fx_radar: Ping radar
+  fx_spores: Spores de peste
+  fx_static: Parasites radio
+  fx_molten: Fondu
+  fx_ashfall: Chute de cendres
+  group_fire: Feu & Fumée
+  group_tactical: Tactique & Peste
+  group_energy: Énergie & Impulsion
+  group_snow: Neige & Hiver
+  group_water: Basique & Eau
+  paint_random: Aléatoire
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
   paint_blue: Bleu Arc
-  paint_blood: Rouge sang
+  paint_blood: Rouge Sang
+  paint_ember: Orange Braise
+  paint_smoke: Cendre & Fumée
+  paint_frost_blue: Bleu Givre
+  paint_silver: Argent Glacé
+  paint_toxic: Toxique
+  paint_lantern: Or Lanterne
+  paint_phosphor: Phosphore
+  paint_void: Violet Vide

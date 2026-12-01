@@ -1331,34 +1331,61 @@ user_dashboard:
   page_title: Kullanıcı Paneli
   intro: Bu cihazda kayıtlı olan site ayarlarınız.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
-  sign_in: Discord ile giriş yap
+  sign_in: Discord ile Giriş Yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitenin anahtarları açık olduğunda nasıl göründüğü: dolgudaki sıvı hareketi. Bu cihazda kaydedilir.'
+  appearance_intro: 'Sitenin anahtarları açıkken nasıl göründüğü: dolguda hareket eden bir sıvı. Bu cihazda kayıtlıdır.'
   try_it: Dene
   fill: Doldur
   colour: Renk
   default: Varsayılan
   reset: Varsayılana dön
-  saved: Bu cihazda kayıtlı.
+  saved: Bu cihazda kaydedildi.
   not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
   fx_bubbles: Baloncuklar
-  fx_heartbeat: Kalp atışı
+  fx_heartbeat: Kalp Atışı
   fx_settle: Durgunlaşma
   fx_filament: Fener filamanı
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
   fx_calm: Sakin yüzey
-  fx_ripple: Işıltılı dalgalar
+  fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostik ışık
-  fx_sweep: Işık süpürme
+  fx_caustic: Kostik
+  fx_sweep: Işık taraması
+  fx_random: Rastgele
+  fx_flame_flow: Basınçlı Ateş
+  fx_smoke_flow: Basınçlı Duman
+  fx_ember_swirl: Dönen Közler
+  fx_flurry: Hafif Kar Yağışı
+  fx_blizzard: Tipi
+  fx_crystal: Don Kristali
+  fx_drift: Kar Yığını
+  fx_radar: Radar Sinyali
+  fx_spores: Plague Sporları
+  fx_static: Radyo Statik
+  fx_molten: Erimiş
+  fx_ashfall: Kül Yağışı
+  group_fire: Ateş & Duman
+  group_tactical: Taktik & Plague
+  group_energy: Enerji & Nabız
+  group_snow: Kar & Kış
+  group_water: Temeller & Su
+  paint_random: Rastgele
   paint_grad: Gradyan
   paint_light: Tema açık
   paint_dark: Tema koyu
   paint_white: Beyaz
   paint_blue: Ark Mavisi
   paint_blood: Kan kırmızısı
+  paint_ember: Köz Turuncusu
+  paint_smoke: Kül & Duman
+  paint_frost_blue: Don Mavisi
+  paint_silver: Buz Gümüşü
+  paint_toxic: Zehirli
+  paint_lantern: Fener Altını
+  paint_phosphor: Fosfor
+  paint_void: Boşluk Menekşesi

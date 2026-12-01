@@ -1345,35 +1345,62 @@ sheet_list:
 user_dashboard:
   page_title: Панель пользователя
   intro: Ваши настройки сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть свою панель управления.
+  sign_in_needed: Войдите через Discord, чтобы увидеть свою панель.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели сайта во включенном состоянии: жидкость, заполняющая форму. Сохранено на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели сайта во включенном состоянии: жидкость внутри. Сохраняется на этом устройстве.'
   try_it: Попробовать
   fill: Заполнение
   colour: Цвет
   default: По умолчанию
-  reset: Вернуть по умолчанию
+  reset: Вернуть к стандартным
   saved: Сохранено на этом устройстве.
-  not_saved: Браузер не позволил сайту сохранить настройки.
-  fx_still: Статика
+  not_saved: Браузер запретил сохранение данных для этого сайта.
+  fx_still: Статичный
   fx_bubbles: Пузырьки
   fx_heartbeat: Сердцебиение
   fx_settle: Оседание
-  fx_filament: Нить накаливания
+  fx_filament: Нить фонаря
   fx_arc: Электрическая дуга
   fx_waves: Волны
   fx_tide: Прилив
   fx_calm: Спокойная поверхность
-  fx_ripple: Рябь света
+  fx_ripple: Рябь
   fx_deep: Глубокая вода
   fx_caustic: Каустика
   fx_sweep: Световой блик
+  fx_random: Случайно
+  fx_flame_flow: Огонь под давлением
+  fx_smoke_flow: Дым под давлением
+  fx_ember_swirl: Вихрь углей
+  fx_flurry: Легкий снегопад
+  fx_blizzard: Метель
+  fx_crystal: Кристаллы льда
+  fx_drift: Снежный нанос
+  fx_radar: Радарный импульс
+  fx_spores: Споры чумы
+  fx_static: Радиопомехи
+  fx_molten: Расплав
+  fx_ashfall: Пеплопад
+  group_fire: Огонь и Дым
+  group_tactical: Тактика и Чума
+  group_energy: Энергия и Импульс
+  group_snow: Снег и Зима
+  group_water: Базовые и Вода
+  paint_random: Случайно
   paint_grad: Градиент
   paint_light: Светлая тема
   paint_dark: Темная тема
   paint_white: Белый
-  paint_blue: Синяя дуга
+  paint_blue: Электрический синий
   paint_blood: Кроваво-красный
+  paint_ember: Угольно-оранжевый
+  paint_smoke: Пепельно-серый
+  paint_frost_blue: Морозно-синий
+  paint_silver: Ледяное серебро
+  paint_toxic: Токсичный
+  paint_lantern: Золото фонаря
+  paint_phosphor: Фосфор
+  paint_void: Фиолетовая пустота

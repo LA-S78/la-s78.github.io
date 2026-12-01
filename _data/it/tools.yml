@@ -1335,18 +1335,18 @@ user_dashboard:
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori del sito quando sono attivi: un liquido che si muove nel riempimento. Salvato su questo dispositivo.'
+  appearance_intro: 'L''aspetto degli interruttori del sito quando sono attivi: un liquido che si muove nel riempimento. Salvato su questo dispositivo.'
   try_it: Prova
   fill: Riempimento
   colour: Colore
   default: Predefinito
-  reset: Torna al predefinito
+  reset: Ripristina predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvarlo.
-  fx_still: Fermo
+  not_saved: Questo browser non ha permesso al sito di salvare.
+  fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
-  fx_settle: Sedimentazione
+  fx_settle: Assestamento
   fx_filament: Filamento lanterna
   fx_arc: Arco elettrico
   fx_waves: Onde
@@ -1354,11 +1354,38 @@ user_dashboard:
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
-  fx_caustic: Caustiche
+  fx_caustic: Caustica
   fx_sweep: Spazzata di luce
+  fx_random: Casuale
+  fx_flame_flow: Fuoco pressurizzato
+  fx_smoke_flow: Fumo pressurizzato
+  fx_ember_swirl: Braci vorticose
+  fx_flurry: Leggera nevicata
+  fx_blizzard: Raffica di tormenta
+  fx_crystal: Cristallo di gelo
+  fx_drift: Accumulo di neve
+  fx_radar: Ping radar
+  fx_spores: Spore della peste
+  fx_static: Statico radio
+  fx_molten: Fuso
+  fx_ashfall: Caduta di cenere
+  group_fire: Fuoco & Fumo
+  group_tactical: Tattico & Peste
+  group_energy: Energia & Impulso
+  group_snow: Neve & Inverno
+  group_water: Base & Acqua
+  paint_random: Casuale
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
   paint_blue: Blu arco
   paint_blood: Rosso sangue
+  paint_ember: Arancione brace
+  paint_smoke: Cenere & Fumo
+  paint_frost_blue: Blu gelo
+  paint_silver: Argento ghiaccio
+  paint_toxic: Tossico
+  paint_lantern: Oro lanterna
+  paint_phosphor: Fosforo
+  paint_void: Viola vuoto

@@ -1342,9 +1342,9 @@ sheet_list:
   change: Де список знаходиться у вашій таблиці
   linked: "{tab}, клітинки {range}"
 user_dashboard:
-  page_title: Панель керування користувача
-  intro: Ваші особисті налаштування для сайту, збережені на цьому пристрої.
-  sign_in_needed: Увійдіть через Discord, щоб побачити свою панель керування.
+  page_title: Панель користувача
+  intro: Ваші власні налаштування сайту, збережені на цьому пристрої.
+  sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
   sign_in: Увійти через Discord
   appearance: Зовнішній вигляд
   fold_show: Показати
@@ -1354,25 +1354,52 @@ user_dashboard:
   fill: Заповнення
   colour: Колір
   default: За замовчуванням
-  reset: Повернути до стандартних
+  reset: Повернути стандартні
   saved: Збережено на цьому пристрої.
-  not_saved: Цей браузер не дозволив сайту зберегти це.
+  not_saved: Цей браузер не дозволив сайту виконати збереження.
   fx_still: Нерухомо
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
-  fx_filament: Нитка розжарювання
-  fx_arc: Електрична дуга
+  fx_filament: Нитки ліхтаря
+  fx_arc: Жива дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
   fx_ripple: Світлові брижі
   fx_deep: Глибока вода
   fx_caustic: Каустика
-  fx_sweep: Світловий промінь
+  fx_sweep: Світловий розмах
+  fx_random: Випадково
+  fx_flame_flow: Вогняний тиск
+  fx_smoke_flow: Димовий тиск
+  fx_ember_swirl: Вихор вуглин
+  fx_flurry: Легкий снігопад
+  fx_blizzard: Заметіль
+  fx_crystal: Кристал льоду
+  fx_drift: Сніговий дрейф
+  fx_radar: Сигнал радара
+  fx_spores: Спори чуми
+  fx_static: Радіостатика
+  fx_molten: Розплавлений
+  fx_ashfall: Попіл
+  group_fire: Вогонь та дим
+  group_tactical: Тактика та Чума
+  group_energy: Енергія та імпульс
+  group_snow: Сніг та зима
+  group_water: Основи та вода
+  paint_random: Випадково
   paint_grad: Градієнт
   paint_light: Світла тема
   paint_dark: Темна тема
   paint_white: Білий
-  paint_blue: Дугово-синій
+  paint_blue: Синя дуга
   paint_blood: Криваво-червоний
+  paint_ember: Помаранчевий вугільний
+  paint_smoke: Попіл та дим
+  paint_frost_blue: Морозно-синій
+  paint_silver: Крижане срібло
+  paint_toxic: Токсичний
+  paint_lantern: Золотий ліхтар
+  paint_phosphor: Фосфорний
+  paint_void: Фіолетова порожнеча
