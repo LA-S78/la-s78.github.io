@@ -630,7 +630,7 @@
 }
 @keyframes fx-flurry {
   0%   { -webkit-mask-position: 2px 0px, 7px 4px, 4px 9px; mask-position: 2px 0px, 7px 4px, 4px 9px; }
-  100% { -webkit-mask-position: 15px 36px, -4px 30px, 13px 26px; mask-position: 15px 36px, -4px 30px, 13px 26px; }
+  100% { -webkit-mask-position: 15px 36px, -4px 34px, 13px 35px; mask-position: 15px 36px, -4px 34px, 13px 35px; }
 }
 
 [data-switch-fx="blizzard"] {
@@ -640,7 +640,7 @@
 }
 @keyframes fx-blizzard {
   0%   { -webkit-mask-position: 0px 0px, 3px 2px, 8px 6px; mask-position: 0px 0px, 3px 2px, 8px 6px; }
-  100% { -webkit-mask-position: 48px 18px, 42px 24px, 30px 18px; mask-position: 48px 18px, 42px 24px, 30px 18px; }
+  100% { -webkit-mask-position: 48px 18px, 45px 26px, 38px 24px; mask-position: 48px 18px, 45px 26px, 38px 24px; }
 }
 
 [data-switch-fx="crystal"] {
@@ -655,12 +655,12 @@
 
 [data-switch-fx="drift"] {
   --fx-img: radial-gradient(circle, #fff 0 1.15px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.78) 0 .85px, transparent 1.25px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18'%3E%3Cpath d='M0 18 L0 14.2 Q6 11.4 13 13.8 T26 13.5 L32 14.3 L32 18 Z' fill='white' fill-opacity='.82'/%3E%3Cpath d='M0 18 L0 15.6 Q9 13.8 18 15.4 T32 15.2 L32 18 Z' fill='white' fill-opacity='.45'/%3E%3C/svg%3E");
-  --fx-size: 12px 16px, 9px 14px, 32px 18px; --fx-pos: 2px 0px, 6px 3px, 0 0; --fx-repeat: repeat, repeat, no-repeat;
+  --fx-size: 12px 16px, 9px 14px, 100% 100%; --fx-pos: 2px 0px, 6px 3px, 0 100%; --fx-repeat: repeat, repeat, no-repeat;
   --fx-anim: fx-drift 3.1s linear infinite; --fx-boost: 1.2;
 }
 @keyframes fx-drift {
-  0%   { -webkit-mask-position: 2px 0px, 6px 3px, 0 0; mask-position: 2px 0px, 6px 3px, 0 0; }
-  100% { -webkit-mask-position: -10px 32px, 15px 28px, 0 0; mask-position: -10px 32px, 15px 28px, 0 0; }
+  0%   { -webkit-mask-position: 2px 0px, 6px 3px, 0 100%; mask-position: 2px 0px, 6px 3px, 0 100%; }
+  100% { -webkit-mask-position: -10px 32px, 15px 31px, 0 100%; mask-position: -10px 32px, 15px 31px, 0 100%; }
 }
 
 /* ---------- 4. New Fills: Tactical & Plague ---------- */
@@ -778,8 +778,21 @@
   to   { -webkit-mask-position: 106.6667% 0; mask-position: 106.6667% 0; }
 }
 @keyframes fx-wide-drift {
-  0%   { -webkit-mask-position: 2px 0px, 6px 3px, 0 0; mask-position: 2px 0px, 6px 3px, 0 0; }
-  100% { -webkit-mask-position: -12px 36px, 17px 30px, 0 0; mask-position: -12px 36px, 17px 30px, 0 0; }
+  0%   { -webkit-mask-position: 2px 0px, 6px 3px, 0 100%; mask-position: 2px 0px, 6px 3px, 0 100%; }
+  100% { -webkit-mask-position: -12px 36px, 17px 33px, 0 100%; mask-position: -12px 36px, 17px 33px, 0 100%; }
+}
+@keyframes fx-wide-tide {
+  0%   { -webkit-mask-position: 0px 22%; mask-position: 0px 22%; }
+  50%  { -webkit-mask-position: 18px 82%; mask-position: 18px 82%; }
+  100% { -webkit-mask-position: 36px 22%; mask-position: 36px 22%; }
+}
+@keyframes fx-wide-settle-drift {
+  0%   { -webkit-mask-position: 0px 44%; mask-position: 0px 44%; }
+  100% { -webkit-mask-position: 44px 44%; mask-position: 44px 44%; }
+}
+@keyframes fx-wide-settle-rock {
+  0%, 100% { transform: scale(1.22) rotate(-3.5deg) translateY(0px); }
+  50%      { transform: scale(1.22) rotate(3.5deg) translateY(-1px); }
 }
 @keyframes fx-wide-caustic {
   0%   { -webkit-mask-position: 0% 20%, 100% 60%, 40% 0%; mask-position: 0% 20%, 100% 60%, 40% 0%; }
@@ -835,15 +848,15 @@
   --fill-caustic-oscale: 1;
 }
 :root {
-  --fill-tide-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='40'%3E%3Cpath d='M0 20 Q7 16 14 20 T28 20 V40 H0Z' fill='white' fill-opacity='.4'/%3E%3C/svg%3E");
-  --fill-tide-size: 28px 40px;
+  --fill-tide-img: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='36'%20height='100'%20viewBox='0%200%2036%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2046%20Q9%2038%2018%2046%20T36%2046%20V100%20H0Z'%20fill='white'%20fill-opacity='.48'/%3E%3Cpath%20d='M0%2046%20Q9%2038%2018%2046%20T36%2046'%20fill='none'%20stroke='white'%20stroke-opacity='.75'%20stroke-width='2'/%3E%3C/svg%3E");
+  --fill-tide-size: 36px 170%;
   --fill-tide-repeat: repeat-x;
-  --fill-tide-pos: 0 -6px;
-  --fill-tide-anim: fx-tide 3.4s linear infinite;
+  --fill-tide-pos: 0px 22%;
+  --fill-tide-anim: fx-wide-tide 3.4s ease-in-out infinite;
   --fill-tide-comp: add;
   --fill-tide-wcomp: source-over;
   --fill-tide-filter: none;
-  --fill-tide-boost: 1;
+  --fill-tide-boost: 1.12;
   --fill-tide-oscale: 1;
 }
 :root {
@@ -871,15 +884,15 @@
   --fill-ripple-oscale: 1;
 }
 :root {
-  --fill-settle-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='40'%3E%3Cpath d='M0 7 Q9 5.2 18 7 T36 7 V40 H0Z' fill='white' fill-opacity='.4'/%3E%3Cpath d='M0 7 Q9 5.2 18 7 T36 7' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E");
-  --fill-settle-size: 36px 40px;
+  --fill-settle-img: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='44'%20height='100'%20viewBox='0%200%2044%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2046%20Q11%2040%2022%2046%20T44%2046%20V100%20H0Z'%20fill='white'%20fill-opacity='.44'/%3E%3Cpath%20d='M0%2046%20Q11%2040%2022%2046%20T44%2046'%20fill='none'%20stroke='white'%20stroke-opacity='.92'%20stroke-width='2.2'/%3E%3C/svg%3E");
+  --fill-settle-size: 44px 160%;
   --fill-settle-repeat: repeat-x;
-  --fill-settle-pos: 0 10px;
-  --fill-settle-anim: fx-settle-drift 10s linear infinite;
+  --fill-settle-pos: 0px 44%;
+  --fill-settle-anim: fx-wide-settle-drift 3.8s linear infinite, fx-wide-settle-rock 3.8s ease-in-out infinite;
   --fill-settle-comp: add;
   --fill-settle-wcomp: source-over;
   --fill-settle-filter: none;
-  --fill-settle-boost: 1;
+  --fill-settle-boost: 1.12;
   --fill-settle-oscale: 1;
 }
 :root {
@@ -1020,10 +1033,10 @@
   --fill-crystal-oscale: 1;
 }
 :root {
-  --fill-drift-img: radial-gradient(circle, #fff 0 1.15px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.78) 0 .85px, transparent 1.25px), url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='24'%20viewBox='0%200%20100%2024'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2024%20L0%2018%20Q20%2014%2042%2017.5%20T82%2017%20L100%2018.2%20L100%2024%20Z'%20fill='white'%20fill-opacity='.82'/%3E%3Cpath%20d='M0%2024%20L0%2020%20Q28%2017.2%2058%2019.8%20T100%2019.4%20L100%2024%20Z'%20fill='white'%20fill-opacity='.45'/%3E%3C/svg%3E");
-  --fill-drift-size: 14px 18px, 11px 15px, 100% 100%;
+  --fill-drift-img: radial-gradient(circle, #fff 0 1.15px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.78) 0 .85px, transparent 1.25px), url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='100'%20height='12'%20viewBox='0%200%20100%2012'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0%2012%20L0%206.5%20Q22%202.2%2044%206.0%20T84%205.2%20L100%206.8%20L100%2012%20Z'%20fill='white'%20fill-opacity='.85'/%3E%3Cpath%20d='M0%2012%20L0%208.8%20Q30%205.5%2060%208.5%20T100%208.0%20L100%2012%20Z'%20fill='white'%20fill-opacity='.48'/%3E%3C/svg%3E");
+  --fill-drift-size: 14px 18px, 11px 15px, 100% 10px;
   --fill-drift-repeat: repeat, repeat, no-repeat;
-  --fill-drift-pos: 2px 0px, 6px 3px, 0 0;
+  --fill-drift-pos: 2px 0px, 6px 3px, 0 100%;
   --fill-drift-anim: fx-wide-drift 3.2s linear infinite;
   --fill-drift-comp: add;
   --fill-drift-wcomp: source-over;
@@ -1226,6 +1239,26 @@
   --wfx-comp: var(--fill-drift-comp);
   --wfx-wcomp: var(--fill-drift-wcomp);
   --wfx-boost: var(--fill-drift-boost);
+}
+[data-switch-fx="tide"] {
+  --wfx-img: var(--fill-tide-img);
+  --wfx-size: var(--fill-tide-size);
+  --wfx-repeat: var(--fill-tide-repeat);
+  --wfx-pos: var(--fill-tide-pos);
+  --wfx-anim: var(--fill-tide-anim);
+  --wfx-comp: var(--fill-tide-comp);
+  --wfx-wcomp: var(--fill-tide-wcomp);
+  --wfx-boost: var(--fill-tide-boost);
+}
+[data-switch-fx="settle"] {
+  --wfx-img: var(--fill-settle-img);
+  --wfx-size: var(--fill-settle-size);
+  --wfx-repeat: var(--fill-settle-repeat);
+  --wfx-pos: var(--fill-settle-pos);
+  --wfx-anim: var(--fill-settle-anim);
+  --wfx-comp: var(--fill-settle-comp);
+  --wfx-wcomp: var(--fill-settle-wcomp);
+  --wfx-boost: var(--fill-settle-boost);
 }
 [data-switch-fx="caustic"] {
   --wfx-img: var(--fill-caustic-img);
