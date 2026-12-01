@@ -37,10 +37,11 @@ strings: [user_dashboard]
       <!-- Try it: a real switch, drawn as every switch on the site will be -->
       <div class="ud-try">
         <label class="site-switch" for="ud-try"><input type="checkbox" id="ud-try" role="switch" checked> {{ "user_dashboard.try_it" | t }}</label>
+        <span class="ud-active-roll" id="ud-active-roll"></span>
       </div>
 
       <h4 class="ud-sub" id="ud-fx-title">{{ "user_dashboard.fill" | t }}</h4>
-      <div class="ud-fx-grid" role="radiogroup" aria-labelledby="ud-fx-title" id="ud-fx"></div>
+      <div class="ud-fx-groups" role="radiogroup" aria-labelledby="ud-fx-title" id="ud-fx"></div>
 
       <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
       <div class="ud-paint" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
@@ -87,15 +88,30 @@ strings: [user_dashboard]
     color: var(--text-muted);
   }
   .ud-try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
     margin-top: 12px;
     padding: 10px 12px;
     background: var(--nav-bg);
     border: 1px solid var(--border-color);
     border-radius: 8px;
   }
+  .ud-active-roll { font-size: 0.76rem; color: var(--text-muted); }
+  .ud-fx-groups { display: flex; flex-direction: column; gap: 12px; }
+  .ud-group-title {
+    margin: 0 0 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
   .ud-fx-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
     gap: 8px;
   }
   /* One choice: its name, and a switch showing that fill (switched on, not a control) */
@@ -125,8 +141,19 @@ strings: [user_dashboard]
   .ud-option-name { min-width: 0; overflow-wrap: anywhere; }
   .ud-option-name small { display: block; color: var(--text-muted); font-size: 0.72rem; }
   .ud-option .site-switch { pointer-events: none; }
-  .ud-paint { display: flex; flex-wrap: wrap; gap: 8px; }
-  .ud-paint .ud-option { flex: 1 1 130px; }
+  .ud-paint {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent-color) 45%, var(--border-color)) transparent;
+  }
+  .ud-paint .ud-option { flex: 0 0 auto; white-space: nowrap; }
+  .ud-paint .ud-option-name { overflow-wrap: normal; }
   .ud-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
   .ud-saved { font-size: 0.82rem; color: var(--text-muted); }
 </style>
@@ -150,31 +177,60 @@ strings: [user_dashboard]
     // ---- Appearance: the switches' liquid fill (_css/style/86-switch-fx.css) ----
     // Saved on this device; js/theme-init.js puts it on <html> before each page draws.
     const DEFAULT = { fx: 'bubbles', paint: 'grad' };
-    const FILLS = ['still', 'bubbles', 'heartbeat', 'settle', 'filament', 'arc', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep'];
-    const PAINTS = ['grad', 'light', 'dark', 'white', 'blue', 'blood'];
+    const FILL_GROUPS = [
+      ['group_fire',     ['flame-flow', 'smoke-flow', 'ember-swirl']],
+      ['group_tactical', ['radar', 'spores', 'static', 'molten', 'ashfall']],
+      ['group_energy',   ['heartbeat', 'filament', 'arc']],
+      ['group_snow',     ['flurry', 'blizzard', 'crystal', 'drift']],
+      ['group_water',    ['still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep']],
+    ];
+    const PAINTS = [
+      'random', 'grad', 'light', 'dark', 'white',
+      'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver',
+      'toxic', 'lantern', 'phosphor', 'void',
+    ];
     const root = document.documentElement;
     const read = (key, fallback) => {
       try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
     };
+    const keyName = (prefix, v) => `${prefix}_${v.replace(/-/g, '_')}`;
     let fx = read('switch-fx', DEFAULT.fx);
     let paint = read('switch-paint', DEFAULT.paint);
     const esc = window.escapeHtml || ((s) => String(s));
-    // A switch showing a fill, switched on: shown, not a control
     const preview = (attrs) =>
       `<span class="site-switch" ${attrs} aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
-    const option = (kind, value, current, nameKey, attrs) => {
+    const option = (kind, value, current, attrs) => {
       const isDefault = DEFAULT[kind] === value;
       return `<button type="button" class="ud-option" role="radio" data-kind="${kind}" data-value="${value}" aria-checked="${value === current}" tabindex="${value === current ? 0 : -1}">
-        <span class="ud-option-name">${esc(t(nameKey))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(attrs)}</button>`;
+        <span class="ud-option-name">${esc(t(keyName(kind, value)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(attrs)}</button>`;
+    };
+    const updateActiveRoll = () => {
+      const el = document.getElementById('ud-active-roll');
+      if (!el) return;
+      if (fx === 'random' || paint === 'random') {
+        const curFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
+        const curPaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
+        el.textContent = `${t(keyName('fx', curFx))} · ${t(keyName('paint', curPaint))}`;
+      } else {
+        el.textContent = '';
+      }
     };
     const draw = () => {
-      // Each fill shown in the chosen colouring; each colouring shown with the chosen fill
-      document.getElementById('ud-fx').innerHTML = FILLS.map((f) => option('fx', f, fx, `fx_${f}`, `data-switch-fx="${f}"`)).join('');
-      document.getElementById('ud-paint').innerHTML = PAINTS.map((p) => option('paint', p, paint, `paint_${p}`, `data-switch-paint="${p}"`)).join('');
+      const activeFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
+      const activePaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
+      const randomFxHtml = `<div class="ud-fx-grid">${option('fx', 'random', fx, `data-switch-fx="${activeFx}"`)}</div>`;
+      const groupsHtml = FILL_GROUPS.map(([gKey, items]) => `
+        <div>
+          <p class="ud-group-title">${esc(t(gKey))}</p>
+          <div class="ud-fx-grid">${items.map((f) => option('fx', f, fx, `data-switch-fx="${f}"`)).join('')}</div>
+        </div>`).join('');
+      document.getElementById('ud-fx').innerHTML = randomFxHtml + groupsHtml;
+      document.getElementById('ud-paint').innerHTML = PAINTS.map((p) =>
+        option('paint', p, paint, `data-switch-paint="${p === 'random' ? activePaint : p}"`)
+      ).join('');
+      updateActiveRoll();
     };
     const save = () => {
-      root.setAttribute('data-switch-fx', fx);
-      root.setAttribute('data-switch-paint', paint);
       try {
         localStorage.setItem('switch-fx', fx);
         localStorage.setItem('switch-paint', paint);
@@ -182,8 +238,13 @@ strings: [user_dashboard]
       } catch (e) {
         document.getElementById('ud-saved').textContent = t('not_saved');
       }
+      if (window.applySwitchPrefs) {
+        window.applySwitchPrefs();
+      } else {
+        root.setAttribute('data-switch-fx', fx === 'random' ? DEFAULT.fx : fx);
+        root.setAttribute('data-switch-paint', paint === 'random' ? DEFAULT.paint : paint);
+      }
       draw();
-      // Settling sloshes as it's switched on: replay it on the try-it switch
       const tryIt = document.getElementById('ud-try');
       if (tryIt.checked) {
         tryIt.checked = false;
@@ -200,12 +261,12 @@ strings: [user_dashboard]
       const b = e.target.closest('.ud-option');
       if (b) pick(b);
     });
-    // Arrow keys move between the choices in a group, as in any radio group
     document.getElementById('ud-body').addEventListener('keydown', (e) => {
       const b = e.target.closest('.ud-option');
       if (!b || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
       e.preventDefault();
-      const group = [...b.parentElement.querySelectorAll('.ud-option')];
+      const container = b.closest('[role="radiogroup"]');
+      const group = [...container.querySelectorAll('.ud-option')];
       const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
       pick(group[(group.indexOf(b) + step + group.length) % group.length]);
     });

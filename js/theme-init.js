@@ -8,13 +8,56 @@
 
   // The switches' liquid fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
   // set before the page draws, so a switch doesn't change look after it appears. Default:
-  // bubbles with the gradient colouring (owner, 2026-11-30).
-  try {
-    const fx = localStorage.getItem('switch-fx');
-    const paint = localStorage.getItem('switch-paint');
-    document.documentElement.setAttribute('data-switch-fx', fx || 'bubbles');
-    document.documentElement.setAttribute('data-switch-paint', paint || 'grad');
-  } catch (e) {}
+  // bubbles with the gradient colouring (owner, 2026-11-30). When set to 'random', picks a
+  // fresh fill/colour on every page load and Turbo navigation (never repeating back-to-back).
+  const RANDOM_FX = [
+    'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep',
+    'heartbeat', 'filament', 'arc',
+    'flame-flow', 'smoke-flow', 'ember-swirl',
+    'flurry', 'blizzard', 'crystal', 'drift',
+    'radar', 'spores', 'static', 'molten', 'ashfall'
+  ];
+  const RANDOM_PAINTS = [
+    'grad', 'light', 'dark', 'white',
+    'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver',
+    'toxic', 'lantern', 'phosphor', 'void'
+  ];
+  const pickRandom = (pool, prev) => {
+    const list = pool.length > 1 && prev ? pool.filter((x) => x !== prev) : pool;
+    return list[Math.floor(Math.random() * list.length)];
+  };
+  window.applySwitchPrefs = function () {
+    try {
+      const root = document.documentElement;
+      const savedFx = localStorage.getItem('switch-fx') || 'bubbles';
+      const savedPaint = localStorage.getItem('switch-paint') || 'grad';
+      let fx = savedFx;
+      let paint = savedPaint;
+      if (savedFx === 'random') {
+        const prevFx = root.getAttribute('data-switch-fx') || sessionStorage.getItem('switch-fx-roll');
+        fx = pickRandom(RANDOM_FX, prevFx);
+        sessionStorage.setItem('switch-fx-roll', fx);
+      }
+      if (savedPaint === 'random') {
+        const prevPaint = root.getAttribute('data-switch-paint') || sessionStorage.getItem('switch-paint-roll');
+        paint = pickRandom(RANDOM_PAINTS, prevPaint);
+        sessionStorage.setItem('switch-paint-roll', paint);
+      }
+      root.setAttribute('data-switch-fx', fx);
+      root.setAttribute('data-switch-paint', paint);
+      return { fx, paint };
+    } catch (e) {
+      return { fx: 'bubbles', paint: 'grad' };
+    }
+  };
+  window.applySwitchPrefs();
+  document.addEventListener('turbo:before-render', () => {
+    try {
+      if (localStorage.getItem('switch-fx') === 'random' || localStorage.getItem('switch-paint') === 'random') {
+        window.applySwitchPrefs();
+      }
+    } catch (e) {}
+  });
 
   // The warm-up as a switch turns on and the ember trail as it turns off
   // (_css/style/86-switch-fx.css): the switch is marked for 0.6s when it's flipped. Every
