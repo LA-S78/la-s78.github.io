@@ -220,6 +220,120 @@
   };
 
   /**
+   * Player and alliance IDs (owner request, 2026-12-01): a chart whose names column holds the
+   * game's IDs (options.labelKind 'player' | 'alliance') is drawn with each one's name in
+   * place of the number, everywhere a name shows (axes, legends, readouts, lists to pick
+   * from), and with their picture where there's room: a player's portrait in their frame, an
+   * alliance's badge. The page gives the names and pictures (setIds, from /api/dashboard,
+   * api/_chart_labels.js; setBadges); an ID it doesn't know stays a number.
+   */
+  const idInfo = { player: {}, alliance: {} };
+  let badges = {};
+  let idVersion = 0;
+  /** A cell as an ID ('' if it isn't one): as api/_chart_labels.js idOf. */
+  function idOf(cell, kind) {
+    const digits = String(cell ?? '')
+      .trim()
+      .replace(/[\s,.'’_]/g, '');
+    if (kind === 'player') return /^\d{5,15}$/.test(digits) ? digits : '';
+    if (kind === 'alliance') return /^\d{1,9}$/.test(digits) ? digits : '';
+    return '';
+  }
+  const VIEWER_STATE = ['_off', '_flip', '_view', '_pick', '_tab', '_cmp'];
+  /**
+   * The widget as drawn: for a chart of IDs, a copy with names in the names column (kept on
+   * the widget, so a viewer's taps stay with it), and `_idents`: { shown name: who }.
+   */
+  function named(w) {
+    const kind = w?.options?.labelKind;
+    if (!w || w._isNamed || (kind !== 'player' && kind !== 'alliance')) return w;
+    // Redrawn when the names are filled in, or the editor changes the data or options
+    const opts = JSON.stringify(w.options);
+    const last = w._named;
+    if (last && last._v === idVersion && last._src === w.data && last._opts === opts) return last;
+    const label = w.options.labelCol ?? 0;
+    const idents = {};
+    const taken = new Map();
+    const show = (cell) => {
+      const id = idOf(cell, kind);
+      const who = id && idInfo[kind][id];
+      if (!who) return cell;
+      let text =
+        kind === 'player'
+          ? who.name
+          : `[${who.tag}]${who.name && who.name !== who.tag ? ` ${who.name}` : ''}`;
+      if (!text) return cell;
+      // Two IDs with the same name (rare) stay told apart
+      if (taken.has(text) && taken.get(text) !== id) text = `${text} (${id})`;
+      taken.set(text, id);
+      idents[text] = { kind, id, ...who, badge: kind === 'alliance' ? badges[who.tag] || '' : '' };
+      return text;
+    };
+    const data = w.data || {};
+    const copy = {
+      ...w,
+      data: {
+        ...data,
+        rows: (data.rows || []).map((r) => r.map((c, i) => (i === label ? show(c) : c))),
+        ...(Array.isArray(data.older)
+          ? {
+              older: data.older.map((t) => {
+                const at = Array.isArray(t.cols) ? t.cols.indexOf(label) : -1;
+                if (at < 0 || typeof t.text !== 'string') return t;
+                const text = t.text
+                  .split('\n')
+                  .map((line) => {
+                    const cells = line.split('\t');
+                    if (at < cells.length) cells[at] = show(cells[at]);
+                    return cells.join('\t');
+                  })
+                  .join('\n');
+                return { ...t, text };
+              }),
+            }
+          : {}),
+      },
+      options: {
+        ...w.options,
+        ...(w.options.rowNames ? { rowNames: w.options.rowNames.map(show) } : {}),
+      },
+      _isNamed: true,
+      _idents: idents,
+      _v: idVersion,
+    };
+    copy._src = w.data;
+    copy._opts = opts;
+    // A viewer's choices on the last drawing carry over (names picked by the ID's old text
+    // simply fall back to the default)
+    if (last) for (const k of VIEWER_STATE) if (k in last) copy[k] = last[k];
+    // Not enumerable: a widget saved from the editor doesn't carry its drawn copy
+    Object.defineProperty(w, '_named', { value: copy, configurable: true, writable: true });
+    return copy;
+  }
+  /** Who a shown name is on a chart of IDs, or null. */
+  const whoIs = (w, name) => (w?._idents && w._idents[name]) || null;
+  /** A small picture for a name on a chart of IDs ('' when none): portrait or badge. */
+  function picOf(w, name, size = 'xs') {
+    const who = whoIs(w, name);
+    if (!who) return '';
+    if (who.kind === 'player')
+      return window.PlayerPortrait
+        ? window.PlayerPortrait.portrait(
+            { name: who.name, avatar: who.avatar, frame: who.frame },
+            size,
+          )
+        : '';
+    return who.badge
+      ? `<img class="dw-badge dw-badge-${size}" src="${esc(who.badge)}" alt="" loading="lazy" decoding="async">`
+      : '';
+  }
+  /** A name with its picture before it, for list rows (escaped). */
+  const nameWithPic = (w, name) => {
+    const pic = picOf(w, name);
+    return pic ? `${pic}<span class="dw-name">${esc(name)}</span>` : esc(name);
+  };
+
+  /**
    * A series' colour: the theme palette (.dw-s0…), or with options.scale traffic-light
    * colours: across the columns (first red, last green) or, given `frac`, from 0 = red to
    * 1 = green (a single column's rank, a progress bar's share of its target). Returns the attributes: class="…" and, if needed, style="…".
@@ -262,7 +376,10 @@
         .join('')}</div>`;
     }
     return `<div class="dw-legend">${names
-      .map((n, i) => `<span><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</span>`)
+      .map(
+        (n, i) =>
+          `<span><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</span>`,
+      )
       .join('')}</div>`;
   }
 
@@ -406,7 +523,7 @@
             )
             .join('');
           const value = stacked === 'percent' ? '' : short(stacked ? total(r) : r.values[0]);
-          return `<li class="${i >= cap ? 'dw-extra' : ''}" ${pick(r.label, ro.lines, -1, '', ro.rowBadge)}><span class="dw-bar-label" title="${esc(r.label)}">${esc(r.label)}</span><span class="dw-bar-track${stacked ? ' dw-stack' : ''}">${segs}</span><span class="dw-bar-value">${value}</span></li>`;
+          return `<li class="${i >= cap ? 'dw-extra' : ''}" ${pick(r.label, ro.lines, -1, '', ro.rowBadge)}><span class="dw-bar-label${whoIs(w, r.label) ? ' dw-has-pic' : ''}" title="${esc(r.label)}">${nameWithPic(w, r.label)}</span><span class="dw-bar-track${stacked ? ' dw-stack' : ''}">${segs}</span><span class="dw-bar-value">${value}</span></li>`;
         })
         .join('');
       return `<ol class="dw-bars${stacked === 'percent' ? ' dw-no-value' : ''}">${items}</ol>${legend(s.names, w)}${list.length > cap ? showAll(list.length) : ''}`;
@@ -631,7 +748,7 @@
     return `<div class="dw-pie"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(w.title)}">${rings}${middle}</svg><ul class="dw-pie-legend">${parts
       .map(
         (p, i) =>
-          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"${allyStyle(p.label)}></i><span>${esc(p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
+          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"${allyStyle(p.label)}></i><span${whoIs(w, p.label) ? ' class="dw-has-pic"' : ''}>${nameWithPic(w, p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
       )
       .join('')}</ul></div>`;
   }
@@ -655,7 +772,7 @@
       `<ol class="dw-bars dw-progress">${rows
         .map(
           (r, i) =>
-            `<li class="${r.pct >= 1 ? 'is-done' : ''}${i >= 25 ? ' dw-extra' : ''}" ${pick(r.label, [`${s.names[0] || say('value')}: ${say('value_of_target', { value: exact(r.v), target: exact(r.target) })}`, r.pct >= 1 ? say('target_reached') : say('to_go', { value: exact(r.target - r.v) })], -1, '', r.pct >= 1 ? say('done') : `${Math.round(r.pct * 100)}%`)}><span class="dw-bar-label" title="${esc(r.label)}">${esc(r.label)}</span><span class="dw-bar-track"><span ${o.scale ? paint(w, 0, 1, 'dw-bar', `width:${Math.min(100, r.pct * 100).toFixed(1)}%`, r.pct) : `class="dw-bar ${r.pct >= 1 ? 'dw-s0' : 'dw-s1'}" style="width:${Math.min(100, r.pct * 100).toFixed(1)}%"`} title="${esc(say('value_of_target', { value: short(r.v), target: short(r.target) }))}"></span></span><span class="dw-bar-value">${r.pct >= 1 ? '✓ ' : ''}${Math.round(r.pct * 100)}%</span></li>`,
+            `<li class="${r.pct >= 1 ? 'is-done' : ''}${i >= 25 ? ' dw-extra' : ''}" ${pick(r.label, [`${s.names[0] || say('value')}: ${say('value_of_target', { value: exact(r.v), target: exact(r.target) })}`, r.pct >= 1 ? say('target_reached') : say('to_go', { value: exact(r.target - r.v) })], -1, '', r.pct >= 1 ? say('done') : `${Math.round(r.pct * 100)}%`)}><span class="dw-bar-label${whoIs(w, r.label) ? ' dw-has-pic' : ''}" title="${esc(r.label)}">${nameWithPic(w, r.label)}</span><span class="dw-bar-track"><span ${o.scale ? paint(w, 0, 1, 'dw-bar', `width:${Math.min(100, r.pct * 100).toFixed(1)}%`, r.pct) : `class="dw-bar ${r.pct >= 1 ? 'dw-s0' : 'dw-s1'}" style="width:${Math.min(100, r.pct * 100).toFixed(1)}%"`} title="${esc(say('value_of_target', { value: short(r.v), target: short(r.target) }))}"></span></span><span class="dw-bar-value">${r.pct >= 1 ? '✓ ' : ''}${Math.round(r.pct * 100)}%</span></li>`,
         )
         .join('')}</ol>` +
       (rows.length > 25 ? showAll(rows.length) : '')
@@ -701,7 +818,11 @@
         .map((r) => {
           const hit = o.highlightCol !== undefined && number(r[o.highlightCol]) >= o.highlightMin;
           return `<tr class="${hit ? 'is-hit' : ''}">${r
-            .map((c, i) => `<td>${hit && i === o.highlightCol ? '✓ ' : ''}${esc(c)}</td>`)
+            .map((c, i) =>
+              i === (o.labelCol ?? 0) && whoIs(w, c)
+                ? `<td><span class="dw-cell-pic">${hit && i === o.highlightCol ? '✓ ' : ''}${picOf(w, c)}<span>${esc(c)}</span></span></td>`
+                : `<td>${hit && i === o.highlightCol ? '✓ ' : ''}${esc(c)}</td>`,
+            )
             .join('')}</tr>`;
         })
         .join('');
@@ -1194,6 +1315,7 @@
 
   /** The chart or table for a widget, as HTML (call mount() after inserting it). */
   function render(w) {
+    w = named(w);
     try {
       if (w.type === 'bar' || comparable(w) || tabsOf(w)) {
         const shown = viewed(w);
@@ -1304,7 +1426,19 @@
       }
       const name = document.createElement('h3');
       name.textContent = part.dataset.tip;
-      head.append(name);
+      // A player or alliance on a chart of IDs: their picture, and rank and ID under the name
+      const who = whoIs(el.dwWidget, part.dataset.tip);
+      if (who) {
+        head.classList.add('dw-who');
+        head.insertAdjacentHTML('beforeend', picOf(el.dwWidget, part.dataset.tip, 'sm'));
+        const text = document.createElement('div');
+        const sub = document.createElement('small');
+        // The rank for this alliance's own members; another alliance's player shows its tag
+        const where = who.rank || (who.kind === 'player' && who.tag ? `[${who.tag}]` : '');
+        sub.textContent = [where, say('id_value', { id: who.id })].filter(Boolean).join(' · ');
+        text.append(name, sub);
+        head.append(text);
+      } else head.append(name);
       const details = document.createElement('div');
       details.className = 'info-details';
       const on = Number(part.dataset.on);
@@ -1387,6 +1521,7 @@
 
   /** Makes a rendered widget interactive (table sorting/search, "Show all", tap to read). */
   function mount(el, w) {
+    w = named(w);
     // A table across tabs is filled from the view shown (a tab, the total, the average)
     if (w.type === 'table') fillTable(el, viewed(w));
     // Legend taps (bar charts): redraw this chart with the series shown or hidden. Only for
@@ -1463,5 +1598,29 @@
   const setAllianceColours = (map) => {
     allyColours = map && typeof map === 'object' ? { ...map } : {};
   };
-  window.DashboardWidgets = { parseTable, toText, number, short, render, mount, setAllianceColours };
+  /**
+   * Names and pictures for chart IDs: { players: { uid: {…} }, alliances: { aid: {…} } }
+   * (added to what's known), and alliances' badges by tag. Charts drawn after use them.
+   */
+  const setIds = (ids) => {
+    Object.assign(idInfo.player, ids?.players || {});
+    Object.assign(idInfo.alliance, ids?.alliances || {});
+    idVersion++;
+  };
+  const setBadges = (map) => {
+    badges = map && typeof map === 'object' ? { ...map } : {};
+    idVersion++;
+  };
+  window.DashboardWidgets = {
+    parseTable,
+    toText,
+    number,
+    short,
+    render,
+    mount,
+    setAllianceColours,
+    setIds,
+    setBadges,
+    idOf,
+  };
 })();

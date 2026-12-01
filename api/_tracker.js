@@ -273,6 +273,13 @@ export async function fetchAlliance(
   }
 }
 
+/** An alliance this server already holds (as fetchAlliance would answer), without asking the
+ * tracker; null if none or too old. */
+export function cachedAlliance(tag) {
+  const hit = cache.get(String(tag || '').trim());
+  return hit && !hit.missing && Date.now() - hit.at < CACHE_MS ? hit : null;
+}
+
 /**
  * An alliance by the game's own number for it (its `aid`), whatever its tag is now; the same
  * answer as fetchAlliance, or null. Used when a tag the site knows isn't found (renamed in

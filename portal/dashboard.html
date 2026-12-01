@@ -272,7 +272,32 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       renderRoster();
       renderGrowth();
       allianceColours();
+      // Charts of player or alliance IDs (2026-12-01): names and pictures from the server,
+      // and alliances' badges
+      if (data.ids) W.setIds(data.ids);
+      if ((data.dashboard?.widgets || []).some((x) => x.options?.labelKind === 'alliance')) allianceBadges();
       renderWidgets();
+    }
+
+    /**
+     * Alliances' badges for charts of alliance IDs: from the site's public alliance stats
+     * (/api/state?scope=tracker, the same answer the Alliance page reads, kept 2 hours), once.
+     */
+    let badgesAsked = false;
+    function allianceBadges() {
+      if (badgesAsked) return;
+      badgesAsked = true;
+      fetch('/api/state?scope=tracker')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((body) => {
+          const map = {};
+          for (const [tag, a] of Object.entries(body?.stats || {})) if (a?.badge) map[tag] = a.badge;
+          if (!Object.keys(map).length) return;
+          W.setBadges(map);
+          renderWidgets();
+          $('ed-preview')?.dispatchEvent(new Event('dw-redraw'));
+        })
+        .catch(() => {});
     }
 
     /**
@@ -1669,6 +1694,22 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ...new Set(w.data.rows.map((r) => String(r[w.options.labelCol] ?? '').trim()).filter(Boolean)),
       ];
 
+      /**
+       * What the names column holds (owner request, 2026-12-01): names, or the game's player
+       * or alliance IDs, drawn as names and pictures (js/dashboard-widgets.js named()).
+       */
+      function idKindSelect(o, table = false) {
+        const kinds = [
+          ['', e(table ? 'label_kind_none' : 'label_kind_text')],
+          ['player', e('label_kind_player')],
+          ['alliance', e('label_kind_alliance')],
+        ];
+        return `<label for="ed-idkind">${e(table ? 'label_kind_table' : 'label_kind')}</label>
+          <select id="ed-idkind" data-site-select>${kinds
+            .map(([v, name]) => `<option value="${v}"${(o.labelKind || '') === v ? ' selected' : ''}>${name}</option>`)
+            .join('')}</select>${o.labelKind ? `<p class="dash-help">${e('label_kind_help')}</p>` : ''}`;
+      }
+
       function drawOptions() {
         const o = w.options;
         const cols = w.data.columns;
@@ -1690,6 +1731,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           const multi = w.type === 'bar' || w.type === 'line';
           const swap = multi && Boolean(o.swap);
           html += `<label for="ed-label">${e(swap ? 'labels_swapped' : 'labels')}</label>${colSelect('ed-label', o.labelCol)}`;
+          html += idKindSelect(o);
           if (multi) {
             html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-swap"${swap ? ' checked' : ''}> ${e(w.type === 'line' ? 'swap_line' : 'swap_bar')}</label>`;
             html += `<p class="dash-help">${e('swap_help')}</p>`;
@@ -1754,6 +1796,9 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           if (o.scale) html += `<label class="dash-check dash-sub site-switch"><input type="checkbox" role="switch" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_target_reverse')}</label>`;
         }
         if (w.type === 'table') {
+          // A table's IDs column (2026-12-01): its names column, chosen once IDs are picked
+          html += idKindSelect(o, true);
+          if (o.labelKind) html += `<label for="ed-label">${e('id_column')}</label>${colSelect('ed-label', o.labelCol)}`;
           html += `<label for="ed-hlcol">${e('highlight_where')}</label>${colSelect('ed-hlcol', o.highlightCol ?? '', { none: e('no_highlight') })}`;
           html += `<label for="ed-hlmin">${e('at_least')}</label><input type="text" inputmode="decimal" id="ed-hlmin" value="${o.highlightMin ?? ''}" placeholder="${e('at_least_example')}">`;
         }
@@ -1810,6 +1855,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           );
           o.rowNames = [...new Set([...checkedNow, ...hiddenKept])].slice(0, 6);
         }
+        if ($('ed-idkind')) o.labelKind = $('ed-idkind').value || undefined;
         if ($('ed-vertical')) o.vertical = $('ed-vertical').checked;
         if ($('ed-stacked')) o.stacked = $('ed-stacked').value || undefined;
         if ($('ed-order')) o.order = $('ed-order').value || undefined;
@@ -1854,6 +1900,41 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         box.innerHTML = W.render(w);
         W.mount(box, w);
         highlightGrid();
+        lookUpIds();
+      }
+
+      // The editor's chart of IDs: names and pictures for IDs not seen yet (one request per
+      // change, nothing asked of the tracker: api/dashboard.js resolve-ids)
+      const idsAsked = { player: new Set(), alliance: new Set() };
+      async function lookUpIds() {
+        const kind = w.options.labelKind;
+        if (kind !== 'player' && kind !== 'alliance') return;
+        const label = w.options.labelCol ?? 0;
+        const fresh = [
+          ...new Set(
+            [...w.data.rows.map((r) => r[label]), ...(w.options.rowNames || [])]
+              .map((c) => W.idOf(c, kind))
+              .filter((id) => id && !idsAsked[kind].has(id)),
+          ),
+        ].slice(0, 2000);
+        if (!fresh.length) return;
+        fresh.forEach((id) => idsAsked[kind].add(id));
+        if (kind === 'alliance') allianceBadges();
+        try {
+          const res = await fetch('/api/dashboard', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${loginPass()}` },
+            body: JSON.stringify({ action: 'resolve-ids', kind, ids: fresh, alliance: data.alliance.tag }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok || !body.ids) return;
+          W.setIds(body.ids);
+          if (Object.keys(body.ids.players || {}).length || Object.keys(body.ids.alliances || {}).length) {
+            if ($('ed-preview')) preview();
+          }
+        } catch {
+          // The numbers stay
+        }
       }
 
       // The sheet preview (owner request, 2026-11-23): the sheet's tabs in a list, and the
@@ -2261,6 +2342,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         preview();
       });
       $('ed-cancel').addEventListener('click', closeEditor);
+      // Alliances' badges arrived (allianceBadges): the preview again
+      $('ed-preview').addEventListener('dw-redraw', preview);
       $('ed-save').addEventListener('click', async () => {
         readOptions();
         preview();

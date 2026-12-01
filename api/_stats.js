@@ -188,6 +188,13 @@ async function lookupFiles(store) {
   return files;
 }
 
+/** The daily NAP player index ({ day, players: { uid: [...] } }) or null; the dashboard's
+ * player IDs (api/_dashboard_ids.js) read it, never the tracker. */
+export async function readPlayerIndex(store = blobStore) {
+  if (store === blobStore && !blobToken()) return null;
+  return (await lookupFiles(store)).index || null;
+}
+
 /**
  * The Player lookup view (owner request, 2026-11-20): NAP players only, from the daily
  * snapshot, so a search never asks the tracker (a public page can't use up its requests).
