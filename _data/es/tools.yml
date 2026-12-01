@@ -1329,13 +1329,13 @@ sheet_list:
   linked: "{tab}, celdas {range}"
 user_dashboard:
   page_title: Panel del usuario
-  intro: Tus ajustes personales para el sitio, guardados en este dispositivo.
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
   sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están encendidos: un líquido moviéndose en el relleno. Guardado en este dispositivo.'
+  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están activados: un líquido que se mueve en el relleno. Guardado en este dispositivo.'
   try_it: Probar
   fill: Relleno
   colour: Color
@@ -1343,12 +1343,12 @@ user_dashboard:
   reset: Volver al predeterminado
   saved: Guardado en este dispositivo.
   not_saved: Este navegador no permitió que el sitio lo guardara.
-  fx_still: Estático
+  fx_still: Quieto
   fx_bubbles: Burbujas
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
-  fx_arc: Arco eléctrico
+  fx_arc: Arco vivo
   fx_waves: Olas
   fx_tide: Marea
   fx_calm: Superficie calmada
@@ -1361,19 +1361,19 @@ user_dashboard:
   fx_smoke_flow: Humo a presión
   fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
-  fx_blizzard: Ventisca
+  fx_blizzard: Ráfaga de ventisca
   fx_crystal: Cristal de escarcha
   fx_drift: Deriva de nieve
-  fx_radar: Ping de radar
-  fx_spores: Esporas de la plaga
+  fx_radar: Señal de radar
+  fx_spores: Esporas de plaga
   fx_static: Estática de radio
   fx_molten: Fundido
   fx_ashfall: Caída de ceniza
-  group_fire: Fuego y humo
-  group_tactical: Táctico y plaga
-  group_energy: Energía y pulso
-  group_snow: Nieve e invierno
-  group_water: Básico y agua
+  group_fire: Fuego y Humo
+  group_tactical: Táctico y Plaga
+  group_energy: Energía y Pulso
+  group_snow: Nieve e Invierno
+  group_water: Básico y Agua
   paint_random: Aleatorio
   paint_grad: Degradado
   paint_light: Tema claro
@@ -1382,10 +1382,19 @@ user_dashboard:
   paint_blue: Azul arco
   paint_blood: Rojo sangre
   paint_ember: Naranja brasa
-  paint_smoke: Ceniza y humo
+  paint_smoke: Ceniza y Humo
   paint_frost_blue: Azul escarcha
   paint_silver: Plata hielo
   paint_toxic: Tóxico
   paint_lantern: Dorado linterna
   paint_phosphor: Fósforo
   paint_void: Violeta vacío
+  element_label: Elemento
+  el_switch: Interruptores
+  el_toggle: Alternadores de barra
+  el_primary: Botones principales
+  el_nav: Navegación inferior
+  el_pill: Pastilla de cuenta
+  link_elements: Bloquear a un estilo de tema
+  save: Guardar
+  unsaved: Cambios sin guardar

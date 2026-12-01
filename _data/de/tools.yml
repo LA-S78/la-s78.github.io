@@ -1328,14 +1328,14 @@ sheet_list:
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
 user_dashboard:
-  page_title: Benutzer-Dashboard
-  intro: Deine persönlichen Einstellungen für die Seite, gespeichert auf diesem Gerät.
+  page_title: Nutzer-Dashboard
+  intro: Deine persönlichen Einstellungen für die Seite, die auf diesem Gerät gespeichert sind.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie aktiviert sind: eine Flüssigkeit, die sich in der Füllung bewegt. Auf diesem Gerät gespeichert.'
+  appearance_intro: 'So sehen die Schalter der Seite aus, wenn sie aktiviert sind: eine Flüssigkeit, die sich in die Füllung bewegt. Auf diesem Gerät gespeichert.'
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
@@ -1343,34 +1343,34 @@ user_dashboard:
   reset: Zurück zum Standard
   saved: Auf diesem Gerät gespeichert.
   not_saved: Dieser Browser hat das Speichern durch die Seite nicht zugelassen.
-  fx_still: Statisch
+  fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
   fx_settle: Absetzen
   fx_filament: Laternenfaden
-  fx_arc: Elektrischer Lichtbogen
+  fx_arc: Live-Lichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
   fx_ripple: Welliges Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Ätzend
-  fx_sweep: Lichtschweif
+  fx_caustic: Ätzendes Licht
+  fx_sweep: Lichtschwenk
   fx_random: Zufällig
-  fx_flame_flow: Unter Druck stehendes Feuer
-  fx_smoke_flow: Unter Druck stehender Rauch
+  fx_flame_flow: Druckfeuer
+  fx_smoke_flow: Druckrauch
   fx_ember_swirl: Wirbelnde Glut
-  fx_flurry: Sanftes Schneegestöber
+  fx_flurry: Sanftes Gestöber
   fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
-  fx_drift: Schneeverwehung
-  fx_radar: Radarsignal
-  fx_spores: Seuchensporen
-  fx_static: Funkrauschen
+  fx_drift: Pulverschnee
+  fx_radar: Radar-Ping
+  fx_spores: Pestsporen
+  fx_static: Radiostatisches Rauschen
   fx_molten: Geschmolzen
   fx_ashfall: Ascheregen
   group_fire: Feuer & Rauch
-  group_tactical: Taktik & Seuche
+  group_tactical: Taktik & Pest
   group_energy: Energie & Puls
   group_snow: Schnee & Winter
   group_water: Grundlagen & Wasser
@@ -1379,13 +1379,22 @@ user_dashboard:
   paint_light: Themenhell
   paint_dark: Themendunkel
   paint_white: Weiß
-  paint_blue: Bogenblau
+  paint_blue: Lichtbogen-Blau
   paint_blood: Blutrot
-  paint_ember: Glutorange
+  paint_ember: Glut-Orange
   paint_smoke: Asche & Rauch
-  paint_frost_blue: Frostblau
-  paint_silver: Eissilber
+  paint_frost_blue: Frost-Blau
+  paint_silver: Eis-Silber
   paint_toxic: Toxisch
-  paint_lantern: Laternengold
+  paint_lantern: Laternen-Gold
   paint_phosphor: Phosphor
-  paint_void: Leere-Violett
+  paint_void: Void-Violett
+  element_label: Element
+  el_switch: Schalter
+  el_toggle: Toolbar-Umschalter
+  el_primary: Hauptschaltflächen
+  el_nav: Untere Navigation
+  el_pill: Account-Pille
+  link_elements: Auf einen Themenstil fixieren
+  save: Speichern
+  unsaved: Ungespeicherte Änderungen

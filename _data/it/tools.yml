@@ -1328,21 +1328,21 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard utente
-  intro: Le tue impostazioni per il sito, salvate su questo dispositivo.
+  page_title: Dashboard Utente
+  intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'L''aspetto degli interruttori del sito quando sono attivi: un liquido che si muove nel riempimento. Salvato su questo dispositivo.'
+  appearance_intro: 'Come appaiono gli interruttori del sito quando sono attivi: un liquido in movimento nel riempimento. Salvato su questo dispositivo.'
   try_it: Prova
   fill: Riempimento
   colour: Colore
   default: Predefinito
   reset: Ripristina predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvare.
+  not_saved: Questo browser non ha consentito al sito di salvare.
   fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
@@ -1357,35 +1357,44 @@ user_dashboard:
   fx_caustic: Caustica
   fx_sweep: Spazzata di luce
   fx_random: Casuale
-  fx_flame_flow: Fuoco pressurizzato
-  fx_smoke_flow: Fumo pressurizzato
+  fx_flame_flow: Fuoco in pressione
+  fx_smoke_flow: Fumo in pressione
   fx_ember_swirl: Braci vorticose
-  fx_flurry: Leggera nevicata
+  fx_flurry: Fluvvio leggero
   fx_blizzard: Raffica di tormenta
-  fx_crystal: Cristallo di gelo
-  fx_drift: Accumulo di neve
+  fx_crystal: Cristallo di ghiaccio
+  fx_drift: Cumuli di neve
   fx_radar: Ping radar
   fx_spores: Spore della peste
   fx_static: Statico radio
   fx_molten: Fuso
   fx_ashfall: Caduta di cenere
-  group_fire: Fuoco & Fumo
-  group_tactical: Tattico & Peste
-  group_energy: Energia & Impulso
-  group_snow: Neve & Inverno
-  group_water: Base & Acqua
+  group_fire: Fuoco e Fumo
+  group_tactical: Tattico e Peste
+  group_energy: Energia e Impulso
+  group_snow: Neve e Inverno
+  group_water: Base e Acqua
   paint_random: Casuale
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
-  paint_blue: Blu arco
+  paint_blue: Blu Arco
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
-  paint_smoke: Cenere & Fumo
-  paint_frost_blue: Blu gelo
-  paint_silver: Argento ghiaccio
+  paint_smoke: Cenere e Fumo
+  paint_frost_blue: Blu Gelo
+  paint_silver: Argento Ghiaccio
   paint_toxic: Tossico
-  paint_lantern: Oro lanterna
+  paint_lantern: Oro Lanterna
   paint_phosphor: Fosforo
-  paint_void: Viola vuoto
+  paint_void: Viola Vuoto
+  element_label: Elemento
+  el_switch: Interruttori
+  el_toggle: Attivazioni barra strumenti
+  el_primary: Pulsanti primari
+  el_nav: Navigazione inferiore
+  el_pill: Pillola account
+  link_elements: Blocca a uno stile tema
+  save: Salva
+  unsaved: Modifiche non salvate

@@ -1335,18 +1335,18 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''aspect des commutateurs du site lorsqu''ils sont activés : un liquide se déplaçant dans le remplissage. Enregistré sur cet appareil.'
+  appearance_intro: 'L''apparence des interrupteurs du site lorsqu''ils sont activés : un liquide qui se déplace dans le remplissage. Enregistré sur cet appareil.'
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
   default: Par défaut
   reset: Retour au défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas permis au site de l'enregistrer.
+  not_saved: Ce navigateur n'a pas autorisé le site à enregistrer ceci.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_heartbeat: Battement de cœur
-  fx_settle: Sédimentation
+  fx_settle: Stabilisation
   fx_filament: Filament de lanterne
   fx_arc: Arc électrique
   fx_waves: Vagues
@@ -1359,15 +1359,15 @@ user_dashboard:
   fx_random: Aléatoire
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
-  fx_ember_swirl: Braises tourbillonnantes
-  fx_flurry: Légère rafale
-  fx_blizzard: Rafale de blizzard
+  fx_ember_swirl: Tourbillon de braises
+  fx_flurry: Rafale douce
+  fx_blizzard: Bourrasque de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Poudreuse dérivante
+  fx_drift: Poudreuse
   fx_radar: Ping radar
-  fx_spores: Spores de peste
+  fx_spores: Spores de la peste
   fx_static: Parasites radio
-  fx_molten: Fondu
+  fx_molten: En fusion
   fx_ashfall: Chute de cendres
   group_fire: Feu & Fumée
   group_tactical: Tactique & Peste
@@ -1379,13 +1379,22 @@ user_dashboard:
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
-  paint_blue: Bleu Arc
-  paint_blood: Rouge Sang
-  paint_ember: Orange Braise
+  paint_blue: Bleu arc
+  paint_blood: Rouge sang
+  paint_ember: Orange braise
   paint_smoke: Cendre & Fumée
-  paint_frost_blue: Bleu Givre
-  paint_silver: Argent Glacé
+  paint_frost_blue: Bleu givre
+  paint_silver: Argent glace
   paint_toxic: Toxique
-  paint_lantern: Or Lanterne
+  paint_lantern: Or lanterne
   paint_phosphor: Phosphore
-  paint_void: Violet Vide
+  paint_void: Violet vide
+  element_label: Élément
+  el_switch: Interrupteurs
+  el_toggle: Basculements de barre d'outils
+  el_primary: Boutons principaux
+  el_nav: Navigation inférieure
+  el_pill: Pastille de compte
+  link_elements: Verrouiller sur un style de thème
+  save: Enregistrer
+  unsaved: Modifications non enregistrées
