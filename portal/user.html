@@ -11,7 +11,7 @@ strings: [user_dashboard]
 <!-- The signed-in person's own page (owner request, 2026-11-30), linked from the account card
      under Alliance Dashboard: their settings for the site. For signed-in people only, so their
      settings could one day be saved to their account; for now they're kept on this device.
-     First section to come: Appearance (the switches' liquid fill). -->
+     First section to come: Appearance (the switches' liquid fill & UI element styles). -->
 <div class="content-pane portal-pane-md" id="user-app">
   <div class="portal-header">
     <h2 class="portal-title">{% include ui-icon.html name="user" %}{{ "user_dashboard.page_title" | t }}</h2>
@@ -34,13 +34,27 @@ strings: [user_dashboard]
       <div class="ud-card-body" id="ud-appearance-body">
         <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
 
-        <!-- Try it: a real 1x switch, drawn as every switch on the site will be -->
-        <div class="ud-try">
-          <label class="site-switch" for="ud-try"><input type="checkbox" id="ud-try" role="switch" checked> {{ "user_dashboard.try_it" | t }}</label>
-          <span class="ud-active-roll" id="ud-active-roll"></span>
+        <!-- Element slider + Lock toggle at top -->
+        <div class="ud-top-bar">
+          <div class="ud-el-bar">
+            <button type="button" class="ud-cat-arrow" id="ud-el-prev" aria-label="Previous element">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="ud-el-tabs" role="tablist" aria-label="{{ "user_dashboard.element_label" | t }}" id="ud-el-tabs"></div>
+            <button type="button" class="ud-cat-arrow" id="ud-el-next" aria-label="Next element">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+          <label class="site-switch ud-lock-toggle" for="ud-lock">
+            <input type="checkbox" id="ud-lock" role="switch" checked>
+            <span>{{ "user_dashboard.link_elements" | t }}</span>
+          </label>
         </div>
 
-        <!-- Colour picker at the top: single-row horizontally scrolling swatch bar -->
+        <!-- Slideable live preview of the selected element -->
+        <div class="ud-el-slider" id="ud-el-slider"></div>
+
+        <!-- Colour picker: single-row horizontally scrolling bar -->
         <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
         <div class="ud-swatch-bar" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
 
@@ -63,6 +77,7 @@ strings: [user_dashboard]
         <div class="ud-slider" id="ud-fx" role="radiogroup" aria-labelledby="ud-fx-title"></div>
 
         <div class="ud-foot">
+          <button type="button" class="btn btn-primary" id="ud-save">{% include ui-icon.html name="save" %}{{ "user_dashboard.save" | t }}</button>
           <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
           <span class="ud-saved" id="ud-saved" role="status"></span>
         </div>
@@ -103,21 +118,119 @@ strings: [user_dashboard]
     text-transform: uppercase;
     color: var(--text-muted);
   }
-  .ud-try {
+
+  /* Top element slider + lock toggle */
+  .ud-top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 14px;
+    gap: 10px 14px;
     margin-top: 12px;
-    padding: 10px 12px;
+  }
+  .ud-el-bar {
+    flex: 1 1 240px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ud-el-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ud-el-tabs::-webkit-scrollbar { display: none; }
+  .ud-el-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
     background: var(--nav-bg);
     border: 1px solid var(--border-color);
     border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .ud-active-roll { font-size: 0.78rem; color: var(--text-muted); }
+  .ud-el-tab:hover { color: var(--text-main); transform: none; }
+  .ud-el-tab[aria-selected="true"] {
+    color: var(--text-main);
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 18%, var(--nav-bg));
+  }
+  .ud-el-tab:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-lock-toggle { font-size: 0.82rem; color: var(--text-main); }
 
-  /* Single-row horizontally scrolling colour swatch bar (matching Switch Lab) */
+  /* Slideable element preview stage */
+  .ud-el-slider {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--nav-bg);
+  }
+  .ud-el-slider::-webkit-scrollbar { display: none; }
+  .ud-el-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 54px;
+  }
+  .ud-el-demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .ud-el-demo-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--surface-card);
+  }
+  .ud-el-demo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: var(--surface-card);
+  }
+  .ud-el-meta { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+
+  /* Single-row horizontally scrolling colour swatch bar */
   .ud-swatch-bar {
     display: flex;
     flex-wrap: nowrap;
@@ -197,13 +310,8 @@ strings: [user_dashboard]
     box-shadow: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.14s, color 0.14s, background-color 0.14s;
   }
-  .ud-random-pill:hover {
-    color: var(--text-main);
-    border-color: color-mix(in srgb, var(--accent-color) 60%, var(--border-color));
-    transform: none;
-  }
+  .ud-random-pill:hover { color: var(--text-main); transform: none; }
   .ud-random-pill[aria-checked="true"] {
     color: var(--text-main);
     border-color: var(--accent-color);
@@ -211,7 +319,7 @@ strings: [user_dashboard]
   }
   .ud-random-pill:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
 
-  /* Category navigation bar: Left arrow + scrollable tabs + Right arrow */
+  /* Slideable fill category bar */
   .ud-cat-bar {
     display: flex;
     align-items: center;
@@ -233,7 +341,6 @@ strings: [user_dashboard]
     box-shadow: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.14s, opacity 0.14s, background-color 0.14s;
   }
   .ud-cat-arrow:hover:not(:disabled) {
     border-color: var(--accent-color);
@@ -272,7 +379,6 @@ strings: [user_dashboard]
     box-shadow: none;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 0.14s, color 0.14s, background-color 0.14s;
   }
   .ud-cat-tab:hover { color: var(--text-main); transform: none; }
   .ud-cat-tab[aria-selected="true"] {
@@ -315,7 +421,6 @@ strings: [user_dashboard]
     gap: 8px;
   }
 
-  /* One fill choice: its name, and a switch showing that fill (switched on, not a control) */
   .ud-option {
     display: flex;
     align-items: center;
@@ -351,7 +456,6 @@ strings: [user_dashboard]
 <script>
   (() => {
     const t = window.t ? (k, v) => window.t(`user_dashboard.${k}`, v) : (k) => k;
-    // Signed in: a Discord name is stored (js/main.js); signed out: ask to sign in.
     const show = () => {
       const name = localStorage.getItem('auth-username');
       const signedIn = Boolean(name && name !== 'undefined' && name !== 'null');
@@ -364,9 +468,15 @@ strings: [user_dashboard]
     });
     show();
 
-    // ---- Appearance: the switches' liquid fill (_css/style/86-switch-fx.css) ----
-    // Saved on this device; js/theme-init.js puts it on <html> before each page draws.
+    // ---- Appearance: linked or per-element fills & colourings ----
     const DEFAULT = { fx: 'bubbles', paint: 'grad' };
+    const ELEMENTS = [
+      ['switch',  'el_switch'],
+      ['toggle',  'el_toggle'],
+      ['primary', 'el_primary'],
+      ['nav',     'el_nav'],
+      ['pill',    'el_pill'],
+    ];
     const FILL_GROUPS = [
       ['group_fire',     ['flame-flow', 'smoke-flow', 'ember-swirl']],
       ['group_tactical', ['radar', 'spores', 'static', 'molten', 'ashfall']],
@@ -393,89 +503,193 @@ strings: [user_dashboard]
     ];
 
     const root = document.documentElement;
-    const slider = document.getElementById('ud-fx');
-    const tabsEl = document.getElementById('ud-cat-tabs');
-    const prevBtn = document.getElementById('ud-cat-prev');
-    const nextBtn = document.getElementById('ud-cat-next');
-    const paintEl = document.getElementById('ud-paint');
-
     const read = (key, fallback) => {
       try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
     };
     const keyName = (prefix, v) => `${prefix}_${v.replace(/-/g, '_')}`;
     const esc = window.escapeHtml || ((s) => String(s));
 
-    let fx = read('switch-fx', DEFAULT.fx);
-    let paint = read('switch-paint', DEFAULT.paint);
+    let locked = read('switch-scope', 'linked') !== 'individual';
+    let masterFx = read('switch-fx', DEFAULT.fx);
+    let masterPaint = read('switch-paint', DEFAULT.paint);
 
-    // Start on whichever category holds the currently selected fill
+    // Per-element draft state (used when locked === false)
+    const elState = {};
+    for (const [elKey] of ELEMENTS) {
+      if (elKey === 'switch') {
+        elState[elKey] = {
+          fx: read('switch-fx', masterFx),
+          paint: read('switch-paint', masterPaint),
+        };
+      } else {
+        elState[elKey] = {
+          fx: read(`switch-fx-${elKey}`, masterFx),
+          paint: read(`switch-paint-${elKey}`, masterPaint),
+        };
+      }
+    }
+
+    let activeElIdx = 0;
+    let activeCat = 0;
+    let dirty = false;
+
+    const elTabsEl = document.getElementById('ud-el-tabs');
+    const elPrevBtn = document.getElementById('ud-el-prev');
+    const elNextBtn = document.getElementById('ud-el-next');
+    const elSlider = document.getElementById('ud-el-slider');
+    const lockChk = document.getElementById('ud-lock');
+    const paintEl = document.getElementById('ud-paint');
+    const catTabsEl = document.getElementById('ud-cat-tabs');
+    const catPrevBtn = document.getElementById('ud-cat-prev');
+    const catNextBtn = document.getElementById('ud-cat-next');
+    const fxSlider = document.getElementById('ud-fx');
+    const statusEl = document.getElementById('ud-saved');
+
+    const currentPair = () => {
+      if (locked) return { fx: masterFx, paint: masterPaint };
+      const elKey = ELEMENTS[activeElIdx][0];
+      return elState[elKey];
+    };
+
+    const setPair = (nextFx, nextPaint) => {
+      if (locked) {
+        masterFx = nextFx;
+        masterPaint = nextPaint;
+      } else {
+        const elKey = ELEMENTS[activeElIdx][0];
+        elState[elKey] = { fx: nextFx, paint: nextPaint };
+      }
+    };
+
     const findGroupIndex = (fillKey) => {
       const idx = FILL_GROUPS.findIndex(([, items]) => items.includes(fillKey));
       return idx >= 0 ? idx : 0;
     };
-    let activeCat = findGroupIndex(fx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : fx);
 
     const preview = (attrs) =>
       `<span class="site-switch" ${attrs} aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
 
-    const fillOption = (value) => {
+    const fillOption = (value, curFx) => {
       const isDefault = DEFAULT.fx === value;
-      const checked = value === fx;
+      const checked = value === curFx;
       return `<button type="button" class="ud-option" role="radio" data-kind="fx" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
         <span class="ud-option-name">${esc(t(keyName('fx', value)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(`data-switch-fx="${value}"`)}</button>`;
     };
 
-    const updateActiveRoll = () => {
-      const el = document.getElementById('ud-active-roll');
-      if (!el) return;
-      const curFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
-      const curPaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
-      el.textContent = `${t(keyName('fx', curFx))} · ${t(keyName('paint', curPaint))}`;
+    const renderElementDemo = (elKey, pair) => {
+      const fxAttr = `data-switch-fx="${pair.fx}"`;
+      const paintAttr = `data-switch-paint="${pair.paint}"`;
+      if (elKey === 'switch') {
+        return `<label class="site-switch" ${fxAttr} ${paintAttr}><input type="checkbox" role="switch" checked> ${esc(t('try_it'))}</label>`;
+      }
+      if (elKey === 'toggle') {
+        return `<div class="ud-el-demo-row">
+          <button type="button" class="toggle-btn is-active" aria-pressed="true" ${fxAttr} ${paintAttr}><span>${esc(t('el_toggle'))}</span></button>
+          <button type="button" class="toggle-btn" aria-pressed="false" ${fxAttr} ${paintAttr}><span>${esc(t('default'))}</span></button>
+        </div>`;
+      }
+      if (elKey === 'primary') {
+        return `<button type="button" class="btn btn-primary" ${fxAttr} ${paintAttr}><span>${esc(t('el_primary'))}</span></button>`;
+      }
+      if (elKey === 'nav') {
+        return `<div class="ud-el-demo-row">
+          <span class="ud-el-demo-nav active" ${fxAttr} ${paintAttr}><span>${esc(t('el_nav'))}</span></span>
+        </div>`;
+      }
+      return `<span class="ud-el-demo-pill" ${fxAttr} ${paintAttr}><span>${esc(t('el_pill'))}</span></span>`;
     };
 
-    const syncSliderHeight = () => {
-      const slide = slider.children[activeCat];
+    const syncFxSliderHeight = () => {
+      const slide = fxSlider.children[activeCat];
       if (slide && slide.offsetHeight > 0) {
-        slider.style.height = `${slide.offsetHeight}px`;
+        fxSlider.style.height = `${slide.offsetHeight}px`;
+      }
+    };
+
+    const updateElementChrome = () => {
+      const tabs = elTabsEl.querySelectorAll('.ud-el-tab');
+      tabs.forEach((tab, i) => {
+        const sel = i === activeElIdx;
+        tab.setAttribute('aria-selected', String(sel));
+        tab.tabIndex = sel ? 0 : -1;
+      });
+      elPrevBtn.disabled = activeElIdx <= 0;
+      elNextBtn.disabled = activeElIdx >= ELEMENTS.length - 1;
+      const activeTab = tabs[activeElIdx];
+      if (activeTab) {
+        elTabsEl.scrollTo({
+          left: Math.max(0, activeTab.offsetLeft - elTabsEl.clientWidth / 2 + activeTab.clientWidth / 2),
+          behavior: 'smooth',
+        });
+      }
+    };
+
+    const goToElement = (index, instant = false) => {
+      activeElIdx = Math.max(0, Math.min(ELEMENTS.length - 1, index));
+      const slide = elSlider.children[activeElIdx];
+      if (slide) {
+        elSlider.scrollTo({ left: slide.offsetLeft, behavior: instant ? 'auto' : 'smooth' });
+      }
+      updateElementChrome();
+      if (!locked) {
+        const pair = currentPair();
+        if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
+        drawPickers(true);
       }
     };
 
     const updateCatChrome = () => {
-      const tabs = tabsEl.querySelectorAll('.ud-cat-tab');
+      const tabs = catTabsEl.querySelectorAll('.ud-cat-tab');
       tabs.forEach((tab, i) => {
-        const isCurrent = i === activeCat;
-        tab.setAttribute('aria-selected', String(isCurrent));
-        tab.tabIndex = isCurrent ? 0 : -1;
+        const sel = i === activeCat;
+        tab.setAttribute('aria-selected', String(sel));
+        tab.tabIndex = sel ? 0 : -1;
       });
-      prevBtn.disabled = activeCat <= 0;
-      nextBtn.disabled = activeCat >= FILL_GROUPS.length - 1;
-      // Gently keep the active tab visible inside the horizontal tab strip
+      catPrevBtn.disabled = activeCat <= 0;
+      catNextBtn.disabled = activeCat >= FILL_GROUPS.length - 1;
       const activeTab = tabs[activeCat];
       if (activeTab) {
-        const left = activeTab.offsetLeft - tabsEl.clientWidth / 2 + activeTab.clientWidth / 2;
-        tabsEl.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        catTabsEl.scrollTo({
+          left: Math.max(0, activeTab.offsetLeft - catTabsEl.clientWidth / 2 + activeTab.clientWidth / 2),
+          behavior: 'smooth',
+        });
       }
-      syncSliderHeight();
+      syncFxSliderHeight();
     };
 
     const goToCategory = (index, instant = false) => {
       activeCat = Math.max(0, Math.min(FILL_GROUPS.length - 1, index));
-      const slide = slider.children[activeCat];
+      const slide = fxSlider.children[activeCat];
       if (slide) {
-        slider.scrollTo({
-          left: slide.offsetLeft,
-          behavior: instant ? 'auto' : 'smooth',
-        });
+        fxSlider.scrollTo({ left: slide.offsetLeft, behavior: instant ? 'auto' : 'smooth' });
       }
       updateCatChrome();
     };
 
-    const draw = (instantScroll = false) => {
+    const drawElementSlider = () => {
+      elTabsEl.innerHTML = ELEMENTS.map(([elKey, labelKey], i) => `
+        <button type="button" class="ud-el-tab" role="tab" data-el-idx="${i}" aria-selected="${i === activeElIdx}">
+          ${esc(t(labelKey))}
+        </button>`).join('');
+
+      elSlider.innerHTML = ELEMENTS.map(([elKey, labelKey]) => {
+        const pair = locked ? { fx: masterFx, paint: masterPaint } : elState[elKey];
+        const meta = `${esc(t(keyName('fx', pair.fx)))} · ${esc(t(keyName('paint', pair.paint)))}`;
+        return `<div class="ud-el-slide" data-el-key="${elKey}">
+          <div>${renderElementDemo(elKey, pair)}</div>
+          <span class="ud-el-meta">${meta}</span>
+        </div>`;
+      }).join('');
+
+      requestAnimationFrame(() => goToElement(activeElIdx, true));
+    };
+
+    const drawPickers = (instantScroll = true) => {
+      const pair = currentPair();
       const prevPaintScroll = paintEl.scrollLeft;
 
-      // 1. Colour swatch bar at top
       paintEl.innerHTML = PAINTS.map(([p, dotBg]) => {
-        const checked = p === paint;
+        const checked = p === pair.paint;
         return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${p}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
           <span class="ud-swatch-dot" style="background:${dotBg}"></span>
           <span>${esc(t(keyName('paint', p)))}</span>
@@ -483,83 +697,121 @@ strings: [user_dashboard]
       }).join('');
       paintEl.scrollLeft = prevPaintScroll;
 
-      // 2. Random fill shortcut pill in Fill header
       document.getElementById('ud-fx-random').innerHTML = `
-        <button type="button" class="ud-random-pill" role="radio" data-kind="fx" data-value="random" aria-checked="${fx === 'random'}">
+        <button type="button" class="ud-random-pill" role="radio" data-kind="fx" data-value="random" aria-checked="${pair.fx === 'random'}">
           <span class="ud-swatch-dot" style="background:conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)"></span>
           <span>${esc(t('fx_random'))}</span>
         </button>`;
 
-      // 3. Category tabs (with subtle dot marking whichever category contains the selected fill)
-      tabsEl.innerHTML = FILL_GROUPS.map(([gKey, items], i) => {
-        const hasSelected = items.includes(fx);
+      catTabsEl.innerHTML = FILL_GROUPS.map(([gKey, items], i) => {
+        const hasSelected = items.includes(pair.fx);
         return `<button type="button" class="ud-cat-tab" role="tab" data-cat-idx="${i}" aria-selected="${i === activeCat}">
           <span>${esc(t(gKey))}</span>${hasSelected ? '<span class="ud-cat-dot" aria-hidden="true"></span>' : ''}
         </button>`;
       }).join('');
 
-      // 4. Slideable category panels
-      slider.innerHTML = FILL_GROUPS.map(([, items]) => `
+      fxSlider.innerHTML = FILL_GROUPS.map(([, items]) => `
         <div class="ud-slide">
-          <div class="ud-fx-grid">${items.map((f) => fillOption(f)).join('')}</div>
+          <div class="ud-fx-grid">${items.map((f) => fillOption(f, pair.fx)).join('')}</div>
         </div>`).join('');
 
-      updateActiveRoll();
-      requestAnimationFrame(() => goToCategory(activeCat, true));
-      if (!instantScroll) {
-        // Keep active colour pill in view on first load without jumping vertically
-      }
+      requestAnimationFrame(() => goToCategory(activeCat, instantScroll));
     };
 
-    const save = () => {
+    const drawAll = () => {
+      lockChk.checked = locked;
+      drawElementSlider();
+      drawPickers(true);
+    };
+
+    const savePrefs = () => {
       try {
-        localStorage.setItem('switch-fx', fx);
-        localStorage.setItem('switch-paint', paint);
-        document.getElementById('ud-saved').textContent = t('saved');
+        localStorage.setItem('switch-scope', locked ? 'linked' : 'individual');
+        localStorage.setItem('switch-fx', masterFx);
+        localStorage.setItem('switch-paint', masterPaint);
+        for (const [elKey] of ELEMENTS) {
+          if (elKey === 'switch') continue;
+          localStorage.setItem(`switch-fx-${elKey}`, elState[elKey].fx);
+          localStorage.setItem(`switch-paint-${elKey}`, elState[elKey].paint);
+        }
+        dirty = false;
+        statusEl.textContent = t('saved');
       } catch (e) {
-        document.getElementById('ud-saved').textContent = t('not_saved');
+        statusEl.textContent = t('not_saved');
       }
-      if (window.applySwitchPrefs) {
-        window.applySwitchPrefs();
-      } else {
-        root.setAttribute('data-switch-fx', fx === 'random' ? DEFAULT.fx : fx);
-        root.setAttribute('data-switch-paint', paint === 'random' ? DEFAULT.paint : paint);
-      }
-      draw(true);
-      const tryIt = document.getElementById('ud-try');
-      if (tryIt.checked) {
-        tryIt.checked = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => (tryIt.checked = true)));
-      }
+      if (window.applySwitchPrefs) window.applySwitchPrefs();
+      drawAll();
     };
 
-    const pick = (b) => {
-      if (b.dataset.kind === 'fx') fx = b.dataset.value;
-      else paint = b.dataset.value;
-      save();
+    lockChk.addEventListener('change', () => {
+      locked = lockChk.checked;
+      dirty = true;
+      statusEl.textContent = t('unsaved');
+      if (locked) {
+        activeCat = findGroupIndex(masterFx);
+      } else {
+        const pair = currentPair();
+        if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
+      }
+      drawAll();
+    });
+
+    const pickChoice = (b) => {
+      const pair = currentPair();
+      const nextFx = b.dataset.kind === 'fx' ? b.dataset.value : pair.fx;
+      const nextPaint = b.dataset.kind === 'paint' ? b.dataset.value : pair.paint;
+      setPair(nextFx, nextPaint);
+      dirty = true;
+      statusEl.textContent = t('unsaved');
+      drawElementSlider();
+      drawPickers(true);
       document.querySelector(`[data-kind="${b.dataset.kind}"][data-value="${b.dataset.value}"]`)?.focus({ preventScroll: true });
     };
 
     document.getElementById('ud-body').addEventListener('click', (e) => {
+      const elTab = e.target.closest('.ud-el-tab');
+      if (elTab) {
+        goToElement(Number(elTab.dataset.elIdx));
+        return;
+      }
       const catTab = e.target.closest('.ud-cat-tab');
       if (catTab) {
         goToCategory(Number(catTab.dataset.catIdx));
         return;
       }
       const b = e.target.closest('[data-kind][data-value]');
-      if (b) pick(b);
+      if (b) pickChoice(b);
     });
 
-    prevBtn.addEventListener('click', () => goToCategory(activeCat - 1));
-    nextBtn.addEventListener('click', () => goToCategory(activeCat + 1));
+    elPrevBtn.addEventListener('click', () => goToElement(activeElIdx - 1));
+    elNextBtn.addEventListener('click', () => goToElement(activeElIdx + 1));
+    catPrevBtn.addEventListener('click', () => goToCategory(activeCat - 1));
+    catNextBtn.addEventListener('click', () => goToCategory(activeCat + 1));
 
-    // Sync active category tab when the user swipes horizontally on touch screens
-    let scrollTimer;
-    slider.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const w = slider.clientWidth || 1;
-        const idx = Math.round(slider.scrollLeft / w);
+    let elScrollTimer;
+    elSlider.addEventListener('scroll', () => {
+      clearTimeout(elScrollTimer);
+      elScrollTimer = setTimeout(() => {
+        const w = elSlider.clientWidth || 1;
+        const idx = Math.round(elSlider.scrollLeft / w);
+        if (idx !== activeElIdx && idx >= 0 && idx < ELEMENTS.length) {
+          activeElIdx = idx;
+          updateElementChrome();
+          if (!locked) {
+            const pair = currentPair();
+            if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
+            drawPickers(true);
+          }
+        }
+      }, 80);
+    }, { passive: true });
+
+    let catScrollTimer;
+    fxSlider.addEventListener('scroll', () => {
+      clearTimeout(catScrollTimer);
+      catScrollTimer = setTimeout(() => {
+        const w = fxSlider.clientWidth || 1;
+        const idx = Math.round(fxSlider.scrollLeft / w);
         if (idx !== activeCat && idx >= 0 && idx < FILL_GROUPS.length) {
           activeCat = idx;
           updateCatChrome();
@@ -567,7 +819,7 @@ strings: [user_dashboard]
       }, 80);
     }, { passive: true });
 
-    window.addEventListener('resize', syncSliderHeight);
+    window.addEventListener('resize', syncFxSliderHeight);
 
     document.getElementById('ud-body').addEventListener('keydown', (e) => {
       const b = e.target.closest('[data-kind][data-value]');
@@ -582,20 +834,27 @@ strings: [user_dashboard]
         if (next.dataset.kind === 'fx' && next.dataset.value !== 'random') {
           activeCat = findGroupIndex(next.dataset.value);
         }
-        pick(next);
+        pickChoice(next);
       }
     });
 
+    document.getElementById('ud-save').addEventListener('click', savePrefs);
+
     document.getElementById('ud-reset').addEventListener('click', () => {
-      fx = DEFAULT.fx;
-      paint = DEFAULT.paint;
+      locked = true;
+      masterFx = DEFAULT.fx;
+      masterPaint = DEFAULT.paint;
+      for (const [elKey] of ELEMENTS) {
+        elState[elKey] = { fx: DEFAULT.fx, paint: DEFAULT.paint };
+      }
+      activeElIdx = 0;
       activeCat = findGroupIndex(DEFAULT.fx);
-      save();
+      dirty = false;
+      savePrefs();
     });
 
-    draw(false);
+    drawAll();
 
-    // Show/Hide the Appearance card, remembered on this device (like the dashboard's cards)
     const FOLD_KEY = 'user-dashboard-folded';
     const card = document.getElementById('ud-appearance-fold').closest('.ud-card');
     const setFolded = (folded) => {
@@ -605,7 +864,7 @@ strings: [user_dashboard]
       btn.setAttribute('aria-expanded', String(!folded));
       btn.setAttribute('aria-label', label);
       btn.title = label;
-      if (!folded) requestAnimationFrame(syncSliderHeight);
+      if (!folded) requestAnimationFrame(syncFxSliderHeight);
     };
     const foldedList = () => {
       try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || []; } catch (e) { return []; }

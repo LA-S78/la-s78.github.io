@@ -8,8 +8,8 @@
 
   // The switches' liquid fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
   // set before the page draws, so a switch doesn't change look after it appears. Default:
-  // bubbles with the gradient colouring (owner, 2026-11-30). When set to 'random', picks a
-  // fresh fill/colour on every page load and Turbo navigation (never repeating back-to-back).
+  // bubbles with the gradient colouring (owner, 2026-11-30). Supports 'linked' or
+  // 'individual' element scopes, and 'random' rolling on each load and Turbo navigation.
   const RANDOM_FX = [
     'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep',
     'heartbeat', 'filament', 'arc',
@@ -22,40 +22,52 @@
     'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver',
     'toxic', 'lantern', 'phosphor', 'void'
   ];
+  const SLOTS = ['toggle', 'primary', 'nav', 'pill'];
   const pickRandom = (pool, prev) => {
     const list = pool.length > 1 && prev ? pool.filter((x) => x !== prev) : pool;
     return list[Math.floor(Math.random() * list.length)];
   };
+  const resolveChoice = (raw, fallback, pool, rollKey, rootAttr) => {
+    const val = raw || fallback;
+    if (val !== 'random') return val;
+    const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
+    const rolled = pickRandom(pool, prev);
+    sessionStorage.setItem(rollKey, rolled);
+    return rolled;
+  };
   window.applySwitchPrefs = function () {
+    const root = document.documentElement;
     try {
-      const root = document.documentElement;
-      const savedFx = localStorage.getItem('switch-fx') || 'bubbles';
-      const savedPaint = localStorage.getItem('switch-paint') || 'grad';
-      let fx = savedFx;
-      let paint = savedPaint;
-      if (savedFx === 'random') {
-        const prevFx = root.getAttribute('data-switch-fx') || sessionStorage.getItem('switch-fx-roll');
-        fx = pickRandom(RANDOM_FX, prevFx);
-        sessionStorage.setItem('switch-fx-roll', fx);
-      }
-      if (savedPaint === 'random') {
-        const prevPaint = root.getAttribute('data-switch-paint') || sessionStorage.getItem('switch-paint-roll');
-        paint = pickRandom(RANDOM_PAINTS, prevPaint);
-        sessionStorage.setItem('switch-paint-roll', paint);
-      }
+      const scope = localStorage.getItem('switch-scope') === 'individual' ? 'individual' : 'linked';
+      const fx = resolveChoice(localStorage.getItem('switch-fx'), 'bubbles', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
+      const paint = resolveChoice(localStorage.getItem('switch-paint'), 'grad', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
+      root.setAttribute('data-switch-scope', scope);
       root.setAttribute('data-switch-fx', fx);
       root.setAttribute('data-switch-paint', paint);
-      return { fx, paint };
+      const rolls = { fx, paint, slots: {} };
+      for (const s of SLOTS) {
+        const sFx = resolveChoice(localStorage.getItem(`switch-fx-${s}`), fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
+        const sPaint = resolveChoice(localStorage.getItem(`switch-paint-${s}`), paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
+        root.setAttribute(`data-fx-${s}`, sFx);
+        root.setAttribute(`data-paint-${s}`, sPaint);
+        rolls.slots[s] = { fx: sFx, paint: sPaint };
+      }
+      return rolls;
     } catch (e) {
-      return { fx: 'bubbles', paint: 'grad' };
+      root.setAttribute('data-switch-scope', 'linked');
+      root.setAttribute('data-switch-fx', 'bubbles');
+      root.setAttribute('data-switch-paint', 'grad');
+      return { fx: 'bubbles', paint: 'grad', slots: {} };
     }
   };
   window.applySwitchPrefs();
   document.addEventListener('turbo:before-render', () => {
     try {
-      if (localStorage.getItem('switch-fx') === 'random' || localStorage.getItem('switch-paint') === 'random') {
-        window.applySwitchPrefs();
-      }
+      const hasRandom =
+        localStorage.getItem('switch-fx') === 'random' ||
+        localStorage.getItem('switch-paint') === 'random' ||
+        SLOTS.some((s) => localStorage.getItem(`switch-fx-${s}`) === 'random' || localStorage.getItem(`switch-paint-${s}`) === 'random');
+      if (hasRandom) window.applySwitchPrefs();
     } catch (e) {}
   });
 
