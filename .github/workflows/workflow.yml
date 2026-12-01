@@ -3,6 +3,8 @@ name: Build and Deploy Multilingual Site
 on:
   push:
     branches: [main, dev]
+    paths-ignore:
+      - '_incoming/**'
   # Pull requests run the full build + sanity checks, but never translate,
   # commit, deploy or post alerts (all deploy-side steps skip pull requests).
   pull_request:
