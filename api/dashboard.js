@@ -10,6 +10,8 @@
 // POST { action: 'load-source', source } reads a Google Sheet / Doc for the editor's preview;
 //      { action: 'sync-widget', id } refreshes a saved chart from its sheet
 //      (api/_google_source.js: Google hosts only).
+// POST { action: 'resolve-ids', kind: 'player'|'alliance', ids } (leaders): names and pictures
+//      for a chart of IDs in the editor's preview (api/_chart_labels.js; the GET adds `ids`).
 //
 // Rules and storage: api/_dashboard.js and docs/DECISIONS.md ("Alliance Dashboard").
 // Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
@@ -28,10 +30,12 @@ import { gistJson, isGistConfigured, readGist, updateGist } from './_gist.js';
 import { createToken, verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
-import { fetchAlliance, memberPictures } from './_tracker.js';
+import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
-import { readSkinMap } from './_stats.js';
-import { allianceFrame, imageStatus, frameFor } from './_alliance_images.js';
+import { readPlayerIndex, readSkinMap } from './_stats.js';
+import { readAllianceIds } from './_alliance_ids.js';
+import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
+import { allianceFrame, allianceFrames, imageStatus, frameFor } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
 import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { getRewardPeriod } from './_reward_period.js';
@@ -164,10 +168,11 @@ async function respond(req, res) {
   const saved = readDashboard(gistJson(gist, dashboardFile(tag, alliances, gist), {}), tag);
   // The Caravan Rotor shows players' pictures too (step 2), for whoever can see it
   const caravanShown = Boolean(body.dashboard.caravan);
+  let live = null;
   if (access.leader || caravanShown) {
     // After a leader's refresh, a copy older than it isn't used (the tracker has the new one)
     const refreshedAt = Date.parse(saved.settings.rosterRefresh?.lastAt || '') || 0;
-    const live = await fetchAlliance(tag, {
+    live = await fetchAlliance(tag, {
       timeoutMs: 2500,
       newerThan: refreshedAt,
       use: 'alliance',
@@ -181,6 +186,13 @@ async function respond(req, res) {
     }
     if (access.leader) body.members = live ? live.members.map((m) => m.name) : null;
     if (caravanShown) body.pictures = memberPictures(live, frame);
+  }
+
+  // Charts of player or alliance IDs (2026-12-01): their names and pictures, from what the
+  // site keeps (api/_chart_labels.js); the roster only if fetched above or already held here
+  const want = wantedIds(body.dashboard.widgets);
+  if (want.player.size || want.alliance.size) {
+    body.ids = await chartIds(want, { gist, tag, alliances, roster: live || cachedAlliance(tag) });
   }
 
   if (access.leader) {
@@ -239,6 +251,19 @@ async function memberPositions(res, { gist, tag, alliances, access }) {
         frame: frameFor(frame, allianceFrameSetting),
         skin: skins[String(uid)]?.[0] || null,
       })),
+  });
+}
+
+/** Names and pictures for chart IDs (api/_chart_labels.js), from what the site already keeps. */
+function chartIds(want, { gist, tag, alliances, roster }) {
+  return resolveIds(want, {
+    roster,
+    tag,
+    ownFrame: allianceFrame(gist, tag),
+    readIndex: () => readPlayerIndex(),
+    readAids: () => readAllianceIds(),
+    alliances,
+    frames: allianceFrames(gist),
   });
 }
 
@@ -315,6 +340,19 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
 
   if (body.action === 'roster-refresh') {
     return refreshRoster(res, { gist, tag, alliances, session });
+  }
+
+  // The editor's preview of a chart of IDs (2026-12-01): names and pictures for the IDs typed
+  // or loaded, before it's saved. Nothing is asked of the tracker.
+  if (body.action === 'resolve-ids') {
+    const kind = body.kind === 'alliance' ? 'alliance' : 'player';
+    const want = { player: new Set(), alliance: new Set() };
+    for (const cell of (Array.isArray(body.ids) ? body.ids : []).slice(0, 2000)) {
+      const id = idOf(cell, kind);
+      if (id) want[kind].add(id);
+    }
+    const ids = await chartIds(want, { gist, tag, alliances, roster: cachedAlliance(tag) });
+    return res.status(200).json({ ids });
   }
 
   // Sheet requests, a light limit per alliance (Gemini's review, 2026-11-27)

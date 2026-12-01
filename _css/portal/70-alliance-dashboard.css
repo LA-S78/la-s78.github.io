@@ -1141,6 +1141,69 @@ li.dw-sel > .dw-bar-track {
   background: var(--hl-glow);
 }
 
+/* Charts of player or alliance IDs (2026-12-01): a small picture before the name where a
+   row has room (bar and progress rows, the pie's key, a table's IDs column), and a bigger
+   one with the rank and ID in the card under the chart. Fitting comes first: the picture is
+   about a line high, and the name still shortens with "…". */
+.dw-has-pic {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dw-has-pic > .dw-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* The pie's key: its name cell is itself the flex row */
+.dw-pie-legend span.dw-has-pic {
+  display: flex;
+}
+
+/* A table's IDs column: the name wraps under itself rather than shortening */
+.dw-cell-pic {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+main .dw-badge,
+.dw-badge {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+main .dw-badge.dw-badge-sm,
+.dw-badge.dw-badge-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.dw-info .info-header.dw-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dw-info .dw-who h3 {
+  margin: 0;
+}
+
+.dw-info .dw-who small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
 /* An option that belongs to the one above it (e.g. Reverse under the traffic-light colours). */
 .dash-check.dash-sub {
   margin-left: 1.6rem;

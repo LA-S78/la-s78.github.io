@@ -38,7 +38,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Nominations and the King's console | `/api/nominate`, `/nominate` in Discord | `_nominations.js`, `_nomination_assign.js`, `_bot_rewards.js` |
 | Top 4 race | `/api/calendar` timed job, buttons in Discord | `_ascension.js`, `_race_ids.js`, `_bot_ascension.js` |
 | Stats tab | `/api/state?scope=stats…`, timed job | `_stats.js`, `_stats_ids.js`, `_tracker.js` |
-| Alliance Dashboard | `/api/dashboard` | `_dashboard.js`, `_dashboard_ids.js`, `_google_source.js`, `_sheet_list.js` |
+| Alliance Dashboard | `/api/dashboard` | `_dashboard.js`, `_dashboard_ids.js`, `_chart_labels.js`, `_google_source.js`, `_sheet_list.js` |
 | Caravan Rotor | `/api/dashboard`, `/api/state?scope=caravan-export`, `/caravan` | `_dashboard.js`, `_caravan_export.js`, `_bot_caravan.js` |
 | Steward tools page | `/api/dashboard?steward=…` | `_steward_tools.js` |
 | Alliance pictures | `/api/proposal` | `_alliance_images.js`, `_images_ids.js` |

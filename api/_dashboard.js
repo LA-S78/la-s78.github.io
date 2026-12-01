@@ -13,6 +13,7 @@ import { sourceRequest, MAX_TABS } from './_google_source.js';
 import { say } from './_messages.js';
 import { findTag, tagSlug } from './_alliances.js';
 import { dashboardsById } from './_dashboard_ids.js';
+import { LABEL_KINDS } from './_chart_labels.js';
 
 /** Most bytes one alliance's dashboard file may hold (thousands of table rows). */
 // 150 KB at first; 250 KB from 2026-11-23 (owner), for charts across tabs. Every Gist read
@@ -373,6 +374,9 @@ export function cleanWidget(input, { actor = '', now = new Date().toISOString() 
     if (o.reverse) options.reverse = true;
   }
   if (w.type === 'pie') options.donut = o.donut !== false;
+  // The names column holds the game's player or alliance IDs (2026-12-01): drawn as their
+  // names and pictures (api/_dashboard_ids.js). A table's is its labelCol too.
+  if (LABEL_KINDS.includes(o.labelKind)) options.labelKind = o.labelKind;
   // Compare for pies and swapped line charts too (owner, 2026-11-23)
   if (o.compare && (w.type === 'pie' || (w.type === 'line' && swap))) options.compare = true;
   if (w.type === 'progress') {
