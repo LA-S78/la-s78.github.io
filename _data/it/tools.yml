@@ -219,9 +219,9 @@ chart_editor:
   edit_title: Modifica grafico o tabella
   new_title: Nuovo grafico o tabella
   type: Tipo
-  type_bar: A barre
-  type_line: A linee
-  type_pie: A torta
+  type_bar: Barre
+  type_line: Linee
+  type_pie: Torta
   type_progress: Progresso
   type_table: Tabella
   title: Titolo
@@ -232,7 +232,7 @@ chart_editor:
   officers_only: Solo ufficiali (R4/R5)
   all_members: Tutti i membri dell'alleanza
   data: Dati
-  data_source: Da dove provengono i dati
+  data_source: Origine dei dati
   paste: Incolla una tabella
   link: Link Google Sheet / Doc
   paste_help: Copia le celle da Google Sheets o Excel (prima la riga di intestazione) e incollale qui.
@@ -240,37 +240,37 @@ chart_editor:
   tab: Scheda
   order: Ordine
   order_sheet: Come nel foglio
-  order_desc: Il più alto prima
-  order_asc: Il più basso prima
-  order_asc_help: Il più basso prima esclude le righe senza valori nelle colonne mostrate (coloro che non hanno partecipato).
+  order_desc: Prima il più alto
+  order_asc: Prima il più basso
+  order_asc_help: Prima il più basso esclude le righe senza valori nelle colonne mostrate (chi non ha partecipato).
   limit: Mostra
-  limit_all: Tutto
+  limit_all: Tutti
   tabs_on: Stesso intervallo da diverse schede (es. una scheda per settimana)
-  tabs_pattern: Nomi delle schede come
+  tabs_pattern: Nomi delle schede tipo
   tabs_count: Schede più recenti da leggere
   tabs_match: "{n} schede corrispondono: {names}."
   tabs_reads: Legge le {n} più recenti, dalla {oldest} alla {newest}.
   tabs_none: 'Nessuna scheda corrisponde. # è un numero, * è qualsiasi cosa: "#/# *" corrisponde a "06/14 Duello".'
-  tabs_read: Letto {n} schede; la più recente è {newest}.
-  finding_tabs: Ricerca delle schede del foglio...
-  reading_tabs: Lettura di {n} schede da Google... può richiedere fino a 20 secondi.
+  tabs_read: Lette {n} schede; la più recente è {newest}.
+  finding_tabs: Ricerca schede del foglio…
+  reading_tabs: Lettura di {n} schede da Google… potrebbe richiedere fino a 20 secondi.
   tabs_skipped: 'Impossibile leggere: {names}.'
   view_start: I visualizzatori iniziano su
   view_help: I visualizzatori possono passare da una vista all'altra sopra il grafico.
   compare: 'Consenti ai visualizzatori di confrontare: due nomi, o un nome con i primi o ultimi 5, o la media'
-  compare_pie: Consenti ai visualizzatori di confrontare due nomi (o i primi o ultimi 5, o la media) come un proprio grafico a torta
-  compare_line: Consenti ai visualizzatori di confrontare le linee di due nomi (o un nome con i primi o ultimi 5 di ogni settimana, o la sua media)
-  grid_help: 'Trascina sopra la tabella per selezionarla (su telefono: tocca un angolo, poi quello opposto). La prima riga è l''intestazione. Poi tocca la lettera di una colonna per renderla le etichette, o una colonna di numeri.'
+  compare_pie: Consenti ai visualizzatori di confrontare due nomi (o i primi/ultimi 5, o la media) come un grafico a torta separato
+  compare_line: Consenti ai visualizzatori di confrontare le linee di due nomi (o un nome con i primi/ultimi 5 di ogni settimana, o la sua media)
+  grid_help: 'Trascina sulla tabella per selezionarla (su telefono: tocca un angolo, poi quello opposto). La prima riga è l''intestazione. Poi tocca la lettera di una colonna per impostarla come etichette, o una colonna numerica.'
   grid_tap_second: Ora tocca l'angolo opposto della tabella.
-  grid_mode: Cliccare sulla lettera di una colonna imposta
+  grid_mode: Cliccare una lettera di colonna imposta
   grid_labels: Etichette
   grid_numbers: Numeri
-  grid_more: Qui vengono mostrate solo le prime 200 righe e 60 colonne; un intervallo può andare oltre.
+  grid_more: Qui vengono mostrate solo le prime 200 righe e 60 colonne; un intervallo può estendersi oltre.
   range: Intervallo, es. A1:D20 (opzionale)
   doc_table: Quale tabella nel Doc (1, 2…)
   load: "⤓ Carica da Google"
-  loading: "⤓ Caricamento..."
-  link_help: 'Sheets: Condividi → “Chiunque abbia il link può visualizzare” (o File → Condividi → Pubblica sul web). Docs: File → Condividi → Pubblica sul web. “Sincronizza ora” sulla scheda recupererà i numeri più recenti in seguito.'
+  loading: "⤓ Caricamento…"
+  link_help: 'Fogli: Condividi → “Chiunque abbia il link può visualizzare” (o File → Condividi → Pubblica sul web). Doc: File → Condividi → Pubblica sul web. “Sincronizza ora” sulla scheda recupererà i numeri più recenti in seguito.'
   load_first: Carica prima il foglio (⤓ Carica da Google).
   preview: Anteprima
   preview_empty: Incolla una tabella sopra per vedere il grafico.
@@ -283,13 +283,13 @@ chart_editor:
   labels: Nomi (etichette)
   numbers_to_show: Numeri da mostrare
   labels_swapped: Nomi (una linea o barra ciascuno)
-  swap_line: "⇄ Scambia righe e colonne: una linea per riga, le colonne lungo il basso"
+  swap_line: "⇄ Scambia righe e colonne: una linea per riga, le colonne in basso"
   swap_bar: "⇄ Scambia righe e colonne: le colonne come barre, un colore per riga"
   swap_help: 'Per fogli con una riga per giocatore e una colonna per settimana: attiva questa opzione per seguire i giocatori nel corso delle settimane.'
   rows_to_draw: Righe da disegnare (fino a 6)
-  rows_filter: Trova un nome...
+  rows_filter: Trova un nome…
   rows_count: "{n} di 6 scelti"
-  columns_along: Colonne lungo il basso (in ordine di foglio)
+  columns_along: Colonne in basso (in ordine di foglio)
   numbers: Numeri
   several_columns: Diverse colonne numeriche
   side_by_side: Affiancate
@@ -298,47 +298,56 @@ chart_editor:
   vertical: Barre verticali
   vertical_leaderboard: Barre verticali (invece di una classifica)
   traffic_columns: 'Rosso → giallo → verde (basso → alto): prima colonna rossa, ultima verde'
-  traffic_size: 'Rosso → giallo → verde (basso → alto): per rango, i migliori verdi'
+  traffic_size: 'Rosso → giallo → verde (basso → alto): per grado, in alto verde'
   traffic_reverse: 'Inverti: basso è buono (verde), alto è cattivo (rosso)'
   traffic_target: Rosso → giallo → verde in base a quanto ognuno è vicino all'obiettivo
-  traffic_target_reverse: 'Inverti: più lontano dall''obiettivo è meglio'
+  traffic_target_reverse: 'Inverti: più lontano sotto l''obiettivo è meglio'
   donut: Donut (anello)
   target: Obiettivo per tutti
   target_example: es. 15M o 15000000
   target_column: "…o una colonna di obiettivi"
   use_number_above: "(usa il numero sopra)"
-  highlight_where: Evidenzia le righe dove
+  label_kind: Questa colonna contiene
+  label_kind_table: ID giocatore o alleanza
+  label_kind_text: Nomi
+  label_kind_none: "(nessuno)"
+  label_kind_player: ID giocatore
+  label_kind_alliance: ID alleanza
+  label_kind_help: 'Gli ID vengono visualizzati come nomi con la loro immagine: il ritratto di un giocatore nella sua cornice, il badge di un''alleanza e l''ID quando toccati. Noti: i tuoi membri, giocatori e alleanze nella NAP. Gli altri rimangono come numeri.'
+  id_column: Colonna ID
+  highlight_where: Evidenzia righe dove
   no_highlight: "(nessuna evidenziazione)"
   at_least: è almeno
   at_least_example: es. 300M
 charts:
   column: Colonna {n}
-  no_numbers: Nessun numero da rappresentare nella colonna scelta.
+  no_numbers: Nessun numero da rappresentare graficamente nella colonna scelta.
   no_numbers_shown: Ancora nessun numero per ciò che è selezionato sotto. Tocca un nome per mostrarlo di nuovo, o un altro per aggiungerlo.
   line_two_rows: Una linea richiede almeno due righe.
-  line_two_columns: Una linea richiede almeno due colonne lungo il basso.
-  no_positive: Nessun numero positivo da rappresentare nella colonna scelta.
+  line_two_columns: Una linea richiede almeno due colonne in basso.
+  no_positive: Nessun numero positivo da rappresentare graficamente nella colonna scelta.
   no_targets: Nessun numero (o obiettivo) da confrontare.
   no_table: Ancora nessuna tabella.
   unknown_type: Tipo di grafico sconosciuto.
   draw_failed: Impossibile disegnare questo grafico ({error}).
+  id_value: ID {id}
   other: Altro
   value: Valore
   total: Totale
   total_value: 'Totale: {value}'
   share_of_all: "{value} · {share} del totale"
   value_of_target: "{value} di {target}"
-  to_go: 'Da completare: {value}'
+  to_go: 'Mancano: {value}'
   target_reached: Obiettivo raggiunto ✓
   done: "✓ Fatto"
   reached_target: "{done} di {total} hanno raggiunto l'obiettivo"
-  search: Cerca...
+  search: Cerca…
   search_label: Cerca in questa tabella
-  matching: "{n} corrispondenze"
+  matching: "{n} corrispondenti"
   show_all: Mostra tutti i {n}
   show_all_rows: Mostra tutte le {n} righe
   show_fewer: Mostra meno
-  first_rows: Mostrate le prime {shown} di {n} righe.
+  first_rows: Visualizzazione delle prime {shown} di {n} righe.
   hint_bar: Tocca o passa sopra una barra
   hint_bar_key: Tocca o passa sopra una barra. Tocca un nome nella legenda per vedere solo quello.
   views: Viste
@@ -350,7 +359,7 @@ charts:
   view_total: Totale di {n} schede
   view_chart: Grafico
   view_compare: Confronta
-  search_names: Digita un nome...
+  search_names: Digita un nome…
   no_match: Nessun nome corrisponde.
   view_tab: Scheda da mostrare
   compare_first: Primo nome
@@ -360,9 +369,9 @@ charts:
   compare_average: Media (tutti)
   pair_left: 'Sinistra: {name}'
   share_of_column: "{name}: {share} del totale"
-  pair_right: 'Destra (sfumato): {name}'
-  flip_to_asc: "⇅ Il più basso prima"
-  flip_to_desc: "⇅ Il più alto prima"
+  pair_right: 'Destra (sfocato): {name}'
+  flip_to_asc: "⇅ Prima il più basso"
+  flip_to_desc: "⇅ Prima il più alto"
   hint_line: Tocca o passa sopra una settimana
   hint_pie: Tocca o passa sopra una fetta
   hint_progress: Tocca o passa sopra una riga

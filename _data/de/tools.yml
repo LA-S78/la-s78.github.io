@@ -225,53 +225,53 @@ chart_editor:
   type_progress: Fortschritt
   type_table: Tabelle
   title: Titel
-  title_example: z. B. Ergebnisse im Allianz-Duell
+  title_example: z. B. Allianz-Duell-Ergebnisse
   note: Erklärung
-  note_example: z. B. Mindestens 15 Mio. Duellpunkte bis Freitag-Reset erforderlich
-  who_sees: Wer kann es sehen
+  note_example: z. B. Mindestens 15M Duell-Punkte bis zum Reset am Freitag erforderlich
+  who_sees: Wer kann dies sehen
   officers_only: Nur Offiziere (R4/R5)
   all_members: Alle Allianzmitglieder
   data: Daten
   data_source: Datenquelle
   paste: Tabelle einfügen
   link: Link zu Google Sheet / Doc
-  paste_help: Kopiere die Zellen aus Google Sheets oder Excel (Kopfzeile zuerst) und füge sie hier ein.
+  paste_help: Kopiere die Zellen aus Google Sheets oder Excel (zuerst die Kopfzeile) und füge sie hier ein.
   tab_name: Tab-Name (optional)
   tab: Tab
-  order: Sortierung
-  order_sheet: Wie im Blatt
+  order: Reihenfolge
+  order_sheet: Wie im Sheet
   order_desc: Höchste zuerst
   order_asc: Niedrigste zuerst
-  order_asc_help: Niedrigste zuerst lässt Zeilen aus, die in den angezeigten Spalten nichts enthalten (Teilnehmer ohne Punktzahl).
+  order_asc_help: "„Niedrigste zuerst“ lässt Zeilen ohne Werte in den angezeigten Spalten weg (diejenigen, die nicht teilgenommen haben)."
   limit: Anzeigen
   limit_all: Alle
   tabs_on: Gleicher Bereich aus mehreren Tabs (z. B. ein Tab pro Woche)
   tabs_pattern: Tab-Namen wie
   tabs_count: Neueste Tabs zum Lesen
-  tabs_match: "{n} Tabs stimmen überein: {names}."
+  tabs_match: "{n} Tabs passen: {names}."
   tabs_reads: Liest die neuesten {n}, von {oldest} bis {newest}.
-  tabs_none: 'Kein Tab passt. # ist eine beliebige Zahl, * ist beliebig: „#/# *“ findet „06/14 Duell“.'
+  tabs_none: 'Kein Tab passt. # ist eine beliebige Zahl, * ist alles: „#/# *“ passt auf „06/14 Duell“.'
   tabs_read: "{n} Tabs gelesen; der neueste ist {newest}."
-  finding_tabs: Suche Tabs in der Tabelle...
-  reading_tabs: "{n} Tabs von Google werden gelesen… das kann bis zu 20 Sekunden dauern."
+  finding_tabs: Suche Tabs des Sheets…
+  reading_tabs: "{n} Tabs von Google lesen… dies kann bis zu 20 Sekunden dauern."
   tabs_skipped: 'Konnte nicht gelesen werden: {names}.'
-  view_start: Zuschauer starten bei
-  view_help: Zuschauer können oberhalb des Diagramms zwischen den Ansichten wechseln.
-  compare: 'Zuschauer vergleichen lassen: zwei Namen oder einen Namen mit den Top 5, Flop 5 oder dem Durchschnitt'
-  compare_pie: Zuschauer zwei Namen (oder die Top/Flop 5 oder den Durchschnitt) als eigenes Kreisdiagramm vergleichen lassen
-  compare_line: Zuschauer zwei Namenslinien (oder einen Namen mit den Top/Flop 5 jeder Woche oder dessen Durchschnitt) vergleichen lassen
-  grid_help: 'Ziehe über die Tabelle, um sie auszuwählen (am Handy: auf eine Ecke tippen, dann auf die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Beschriftung oder Zahlenspalte festzulegen.'
+  view_start: Betrachter starten bei
+  view_help: Betrachter können über dem Diagramm zwischen den Ansichten wechseln.
+  compare: 'Betrachter vergleichen lassen: zwei Namen oder einen Namen mit den Top/Bottom 5 oder dem Durchschnitt'
+  compare_pie: Betrachter zwei Namen (oder die Top/Bottom 5 oder den Durchschnitt) als eigenes Kreisdiagramm vergleichen lassen
+  compare_line: Betrachter die Linien zweier Namen vergleichen lassen (oder einen Namen mit den wöchentlichen Top/Bottom 5 oder dem Durchschnitt)
+  grid_help: 'Ziehe über die Tabelle, um sie auszuwählen (am Handy: eine Ecke antippen, dann die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Label zu verwenden, oder auf eine Zahlenspalte.'
   grid_tap_second: Tippe jetzt auf die gegenüberliegende Ecke der Tabelle.
   grid_mode: Klick auf einen Spaltenbuchstaben setzt
-  grid_labels: Beschriftungen
+  grid_labels: Labels
   grid_numbers: Zahlen
-  grid_more: Hier werden nur die ersten 200 Zeilen und 60 Spalten angezeigt; ein Bereich kann größer sein.
+  grid_more: Nur die ersten 200 Zeilen und 60 Spalten werden hier angezeigt; ein Bereich kann größer sein.
   range: Bereich, z. B. A1:D20 (optional)
   doc_table: Welche Tabelle im Doc (1, 2…)
   load: "⤓ Von Google laden"
   loading: "⤓ Lade…"
-  link_help: 'Sheets: Teilen → „Jeder mit dem Link kann die Kommentator-Rolle lesen“ (oder Datei → Teilen → Im Web veröffentlichen). Docs: Datei → Teilen → Im Web veröffentlichen. „Jetzt synchronisieren“ auf der Karte lädt später die neuesten Zahlen.'
-  load_first: Lade zuerst das Blatt (⤓ Von Google laden).
+  link_help: 'Sheets: Teilen → „Jeder mit dem Link kann ansehen“ (oder Datei → Teilen → Im Web veröffentlichen). Docs: Datei → Teilen → Im Web veröffentlichen. „Jetzt synchronisieren“ auf der Karte holt später die neuesten Zahlen.'
+  load_first: Zuerst das Sheet laden (⤓ Von Google laden).
   preview: Vorschau
   preview_empty: Füge oben eine Tabelle ein, um das Diagramm zu sehen.
   size: "{rows} × {columns}"
@@ -280,79 +280,88 @@ chart_editor:
   columns_one: "{n} Spalte"
   columns_other: "{n} Spalten"
   at_most_500: "(maximal 500)"
-  labels: Namen (Beschriftungen)
+  labels: Namen (Labels)
   numbers_to_show: Anzuzeigende Zahlen
-  labels_swapped: Namen (je eine Linie oder ein Balken)
-  swap_line: "⇄ Zeilen und Spalten tauschen: eine Linie pro Zeile, Spalten auf der X-Achse"
-  swap_bar: "⇄ Zeilen und Spalten tauschen: Spalten als Balken, eine Farbe pro Zeile"
-  swap_help: 'Bei Tabellen mit einer Zeile pro Spieler und einer Spalte pro Woche: einschalten, um Spieler über die Wochen hinweg zu verfolgen.'
+  labels_swapped: Namen (eine Linie oder ein Balken pro Name)
+  swap_line: "⇄ Zeilen und Spalten tauschen: eine Linie pro Zeile, die Spalten entlang der Unterseite"
+  swap_bar: "⇄ Zeilen und Spalten tauschen: die Spalten als Balken, eine Farbe pro Zeile"
+  swap_help: 'Für Sheets mit einer Zeile pro Spieler und einer Spalte pro Woche: schalte dies ein, um Spieler über die Wochen hinweg zu verfolgen.'
   rows_to_draw: Zu zeichnende Zeilen (bis zu 6)
-  rows_filter: Name suchen…
-  rows_count: "{n} von 6 ausgewählt"
-  columns_along: Spalten auf der X-Achse (in Tabellen-Reihenfolge)
+  rows_filter: Name finden…
+  rows_count: "{n} von 6 gewählt"
+  columns_along: Spalten entlang der Unterseite (in Reihenfolge des Sheets)
   numbers: Zahlen
   several_columns: Mehrere Zahlenspalten
   side_by_side: Nebeneinander
   stacked_totals: 'Gestapelt: Summen'
   stacked_percent: 'Gestapelt: jeder Balken bis 100%'
   vertical: Vertikale Balken
-  vertical_leaderboard: Vertikale Balken (statt Rangliste)
-  traffic_columns: 'Rot → gelb → grün (niedrig → hoch): erste Spalte rot, letzte grün'
-  traffic_size: 'Rot → gelb → grün (niedrig → hoch): nach Rang, Top-Werte grün'
+  vertical_leaderboard: Vertikale Balken (statt einer Rangliste)
+  traffic_columns: 'Rot → Gelb → Grün (niedrig → hoch): erste Spalte rot, letzte grün'
+  traffic_size: 'Rot → Gelb → Grün (niedrig → hoch): nach Rang, Top ist grün'
   traffic_reverse: 'Umgekehrt: niedrig ist gut (grün), hoch ist schlecht (rot)'
-  traffic_target: Rot → gelb → grün je nachdem, wie nah jeder am Ziel ist
-  traffic_target_reverse: 'Umgekehrt: je weiter unter dem Ziel, desto besser'
+  traffic_target: Rot → Gelb → Grün danach, wie nah jeder am Ziel ist
+  traffic_target_reverse: 'Umgekehrt: weiter unter dem Ziel ist besser'
   donut: Donut (Ring)
-  target: Ziel für alle
-  target_example: z. B. 15 Mio. oder 15000000
+  target: Ziel für jeden
+  target_example: z. B. 15M oder 15000000
   target_column: "…oder eine Spalte mit Zielen"
-  use_number_above: "(Zahl von oben verwenden)"
+  use_number_above: "(die Zahl oben verwenden)"
+  label_kind: Diese Spalte enthält
+  label_kind_table: Spieler- oder Allianz-IDs
+  label_kind_text: Namen
+  label_kind_none: "(keine)"
+  label_kind_player: Spieler-IDs
+  label_kind_alliance: Allianz-IDs
+  label_kind_help: 'IDs werden als Namen mit Bild angezeigt: das Porträt eines Spielers im Rahmen, das Logo einer Allianz und die ID beim Antippen. Bekannt: deine Mitglieder, Spieler und Allianzen im NAP. Andere bleiben Zahlen.'
+  id_column: IDs-Spalte
   highlight_where: Zeilen hervorheben, wo
   no_highlight: "(keine Hervorhebung)"
-  at_least: mindestens ist
-  at_least_example: z. B. 300 Mio.
+  at_least: mindestens beträgt
+  at_least_example: z. B. 300M
 charts:
   column: Spalte {n}
-  no_numbers: Keine Zahlen zum Darstellen in der gewählten Spalte.
-  no_numbers_shown: Noch keine Zahlen für die unten getroffene Auswahl. Tippe auf einen Namen, um ihn wieder anzuzeigen, oder auf einen anderen, um ihn hinzuzufügen.
+  no_numbers: Keine Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
+  no_numbers_shown: Noch keine Zahlen für die unten gewählte Option. Tippe auf einen Namen, um ihn wieder anzuzeigen, oder auf einen anderen, um ihn hinzuzufügen.
   line_two_rows: Eine Linie benötigt mindestens zwei Zeilen.
   line_two_columns: Eine Linie benötigt mindestens zwei Spalten entlang der Unterseite.
-  no_positive: Keine positiven Zahlen zum Darstellen in der gewählten Spalte.
+  no_positive: Keine positiven Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
   no_targets: Keine Zahlen (oder Ziele) zum Vergleichen.
   no_table: Noch keine Tabelle.
   unknown_type: Unbekannter Diagrammtyp.
   draw_failed: Dieses Diagramm konnte nicht gezeichnet werden ({error}).
+  id_value: ID {id}
   other: Andere
   value: Wert
   total: Gesamt
   total_value: 'Gesamt: {value}'
   share_of_all: "{value} · {share} von allen"
   value_of_target: "{value} von {target}"
-  to_go: 'Noch offen: {value}'
+  to_go: 'Fehlend: {value}'
   target_reached: Ziel erreicht ✓
   done: "✓ Erledigt"
   reached_target: "{done} von {total} haben das Ziel erreicht"
   search: Suche…
   search_label: Diese Tabelle durchsuchen
-  matching: "{n} Übereinstimmungen"
+  matching: "{n} Treffer"
   show_all: Alle {n} anzeigen
   show_all_rows: Alle {n} Zeilen anzeigen
   show_fewer: Weniger anzeigen
   first_rows: Zeige die ersten {shown} von {n} Zeilen.
   hint_bar: Tippe auf einen Balken oder bewege den Mauszeiger darüber
-  hint_bar_key: Tippe auf einen Balken oder bewege den Mauszeiger darüber. Tippe auf einen Namen in der Legende, um nur diesen anzuzeigen.
+  hint_bar_key: Tippe auf einen Balken oder bewege den Mauszeiger darüber. Tippe auf einen Namen im Schlüssel, um nur diesen anzuzeigen.
   views: Ansichten
   view_latest: Neuester Tab
   view_weeks: Summen pro Tab
   view_player: Ein Name pro Tab
-  view_pick: Name zum Anzeigen
+  view_pick: Name anzeigen
   view_average: Durchschnitt von {n} Tabs
   view_total: Summe von {n} Tabs
   view_chart: Diagramm
   view_compare: Vergleichen
   search_names: Namen eingeben…
-  no_match: Keine passenden Namen.
-  view_tab: Tab zum Anzeigen
+  no_match: Keine Namen passen.
+  view_tab: Tab anzeigen
   compare_first: Erster Name
   compare_second: Zweiter Name
   compare_top: Top {n} (Durchschnitt)
@@ -360,7 +369,7 @@ charts:
   compare_average: Durchschnitt (alle)
   pair_left: 'Links: {name}'
   share_of_column: "{name}: {share} der Gesamtsumme"
-  pair_right: 'Rechts (abgeblendet): {name}'
+  pair_right: 'Rechts (verblasst): {name}'
   flip_to_asc: "⇅ Niedrigste zuerst"
   flip_to_desc: "⇅ Höchste zuerst"
   hint_line: Tippe auf eine Woche oder bewege den Mauszeiger darüber

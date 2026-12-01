@@ -220,21 +220,21 @@ chart_editor:
   new_title: Nuevo gráfico o tabla
   type: Tipo
   type_bar: Barras
-  type_line: Línea
+  type_line: Líneas
   type_pie: Circular
   type_progress: Progreso
   type_table: Tabla
   title: Título
-  title_example: p. ej., puntuaciones de Duelo de Alianzas
+  title_example: p. ej., puntuaciones del Duelo de Alianzas
   note: Explicación
-  note_example: p. ej., mínimo de 15M puntos de Duelo necesarios para el reinicio del viernes
+  note_example: p. ej., mínimo de 15M de puntos de Duelo necesarios para el reinicio del viernes
   who_sees: Quién puede verlo
   officers_only: Solo oficiales (R4/R5)
   all_members: Todos los miembros de la alianza
   data: Datos
   data_source: De dónde provienen los datos
   paste: Pegar una tabla
-  link: Enlace a Google Sheet / Doc
+  link: Enlace de Google Sheet / Doc
   paste_help: Copia las celdas de Google Sheets o Excel (primero la fila de encabezado) y pégalas aquí.
   tab_name: Nombre de la pestaña (opcional)
   tab: Pestaña
@@ -242,15 +242,15 @@ chart_editor:
   order_sheet: Como en la hoja
   order_desc: El más alto primero
   order_asc: El más bajo primero
-  order_asc_help: El más bajo primero omite filas sin contenido en las columnas mostradas (aquellos que no participaron).
+  order_asc_help: El más bajo primero omite las filas sin nada en las columnas mostradas (aquellos que no participaron).
   limit: Mostrar
   limit_all: Todos
   tabs_on: Mismo rango de varias pestañas (una pestaña por semana, por ejemplo)
   tabs_pattern: Nombres de pestañas como
   tabs_count: Pestañas más recientes a leer
   tabs_match: "{n} pestañas coinciden: {names}."
-  tabs_reads: Lee las {n} más recientes, de {oldest} a {newest}.
-  tabs_none: 'Ninguna pestaña coincide. # es cualquier número, * es cualquier cosa: "#/# *" coincide con "06/14 Duelo".'
+  tabs_reads: Lee las {n} más recientes, desde {oldest} hasta {newest}.
+  tabs_none: 'Ninguna pestaña coincide. # es cualquier número, * es cualquier cosa: "#/# *" coincide con "06/14 Duel".'
   tabs_read: Leer {n} pestañas; la más reciente es {newest}.
   finding_tabs: Buscando las pestañas de la hoja…
   reading_tabs: Leyendo {n} pestañas de Google… esto puede tardar hasta 20 segundos.
@@ -258,19 +258,19 @@ chart_editor:
   view_start: Los espectadores comienzan en
   view_help: Los espectadores pueden cambiar entre las vistas sobre el gráfico.
   compare: 'Permitir a los espectadores comparar: dos nombres, o un nombre con los 5 mejores o peores, o el promedio'
-  compare_pie: Permitir a los espectadores comparar dos nombres (o los 5 mejores o peores, o el promedio) como su propio gráfico circular
+  compare_pie: Permitir a los espectadores comparar dos nombres (o los 5 mejores o peores, o el promedio) como un gráfico circular propio
   compare_line: Permitir a los espectadores comparar las líneas de dos nombres (o un nombre con los 5 mejores o peores de cada semana, o su promedio)
   grid_help: 'Arrastra sobre la tabla para seleccionarla (en un teléfono: toca una esquina, luego la opuesta). La primera fila es el encabezado. Luego toca una letra de columna para convertirla en las etiquetas, o una columna de números.'
   grid_tap_second: Ahora toca la esquina opuesta de la tabla.
   grid_mode: Hacer clic en una letra de columna establece
   grid_labels: Etiquetas
   grid_numbers: Números
-  grid_more: Solo se muestran aquí las primeras 200 filas y 60 columnas; un rango puede ir más allá.
+  grid_more: Aquí solo se muestran las primeras 200 filas y 60 columnas; un rango puede ser mayor.
   range: Rango, p. ej. A1:D20 (opcional)
   doc_table: Qué tabla en el Doc (1, 2…)
   load: "⤓ Cargar desde Google"
   loading: "⤓ Cargando…"
-  link_help: 'Sheets: Compartir → “Cualquier persona con el enlace puede ver” (o Archivo → Compartir → Publicar en la web). Docs: Archivo → Compartir → Publicar en la web. “Sincronizar ahora” en la tarjeta obtiene los números más recientes después.'
+  link_help: 'Sheets: Compartir → “Cualquier persona con el enlace puede ver” (o Archivo → Compartir → Publicar en la web). Docs: Archivo → Compartir → Publicar en la web. “Sincronizar ahora” en la tarjeta recupera los números más recientes más tarde.'
   load_first: Carga la hoja primero (⤓ Cargar desde Google).
   preview: Vista previa
   preview_empty: Pega una tabla arriba para ver el gráfico.
@@ -287,55 +287,64 @@ chart_editor:
   swap_bar: "⇄ Intercambiar filas y columnas: las columnas como barras, un color por fila"
   swap_help: 'Para hojas con una fila por jugador y una columna por semana: activa esto para seguir a los jugadores a lo largo de las semanas.'
   rows_to_draw: Filas a dibujar (hasta 6)
-  rows_filter: Encontrar un nombre…
+  rows_filter: Buscar un nombre…
   rows_count: "{n} de 6 elegidos"
   columns_along: Columnas a lo largo de la parte inferior (en el orden de la hoja)
   numbers: Números
-  several_columns: Varias columnas de números
+  several_columns: Varias columnas numéricas
   side_by_side: Lado a lado
   stacked_totals: 'Apilado: totales'
   stacked_percent: 'Apilado: cada barra al 100%'
   vertical: Barras verticales
   vertical_leaderboard: Barras verticales (en lugar de una tabla de clasificación)
   traffic_columns: 'Rojo → amarillo → verde (bajo → alto): primera columna roja, última verde'
-  traffic_size: 'Rojo → amarillo → verde (bajo → alto): por rango, el superior verde'
-  traffic_reverse: 'Inverso: bajo es bueno (verde), alto es malo (rojo)'
+  traffic_size: 'Rojo → amarillo → verde (bajo → alto): por rango, el mejor en verde'
+  traffic_reverse: 'Invertir: bajo es bueno (verde), alto es malo (rojo)'
   traffic_target: Rojo → amarillo → verde según qué tan cerca esté cada uno del objetivo
-  traffic_target_reverse: 'Inverso: cuanto más por debajo del objetivo, mejor'
-  donut: Donut (anillo)
+  traffic_target_reverse: 'Invertir: cuanto más por debajo del objetivo, mejor'
+  donut: Rosquilla (anillo)
   target: Objetivo para todos
-  target_example: p. ej. 15M o 15000000
+  target_example: p. ej., 15M o 15000000
   target_column: "…o una columna de objetivos"
-  use_number_above: "(usar el número de arriba)"
+  use_number_above: "(usa el número de arriba)"
+  label_kind: Esta columna contiene
+  label_kind_table: IDs de jugador o alianza
+  label_kind_text: Nombres
+  label_kind_none: "(ninguno)"
+  label_kind_player: IDs de jugador
+  label_kind_alliance: IDs de alianza
+  label_kind_help: 'Los IDs se muestran como nombres con su imagen: el retrato de un jugador en su marco, la insignia de una alianza y el ID al tocarlo. Conocidos: tus miembros, jugadores y alianzas en la NAP. Otros permanecen como números.'
+  id_column: Columna de IDs
   highlight_where: Resaltar filas donde
-  no_highlight: "(sin resaltado)"
-  at_least: es al menos
+  no_highlight: "(sin resaltar)"
+  at_least: sea al menos
   at_least_example: p. ej. 300M
 charts:
   column: Columna {n}
-  no_numbers: No hay números para graficar en la columna elegida.
+  no_numbers: No hay números que graficar en la columna elegida.
   no_numbers_shown: Aún no hay números para lo seleccionado abajo. Toca un nombre para mostrarlo de nuevo, u otro para añadirlo.
   line_two_rows: Una línea necesita al menos dos filas.
   line_two_columns: Una línea necesita al menos dos columnas a lo largo de la parte inferior.
-  no_positive: No hay números positivos para graficar en la columna elegida.
-  no_targets: No hay números (o objetivos) para comparar.
+  no_positive: No hay números positivos que graficar en la columna elegida.
+  no_targets: No hay números (u objetivos) para comparar.
   no_table: Aún no hay tabla.
   unknown_type: Tipo de gráfico desconocido.
-  draw_failed: Este gráfico no pudo ser dibujado ({error}).
+  draw_failed: Este gráfico no pudo dibujarse ({error}).
+  id_value: ID {id}
   other: Otro
   value: Valor
   total: Total
   total_value: 'Total: {value}'
-  share_of_all: "{value} · {share} de todo"
+  share_of_all: "{value} · {share} del total"
   value_of_target: "{value} de {target}"
-  to_go: 'Restante: {value}'
+  to_go: 'Faltan: {value}'
   target_reached: Objetivo alcanzado ✓
   done: "✓ Hecho"
   reached_target: "{done} de {total} alcanzaron el objetivo"
   search: Buscar…
   search_label: Buscar en esta tabla
   matching: "{n} coincidente"
-  show_all: Mostrar los {n}
+  show_all: Mostrar todos los {n}
   show_all_rows: Mostrar las {n} filas
   show_fewer: Mostrar menos
   first_rows: Mostrando las primeras {shown} de {n} filas.
@@ -356,7 +365,7 @@ charts:
   compare_first: Primer nombre
   compare_second: Segundo nombre
   compare_top: Top {n} (promedio)
-  compare_bottom: Peor {n} (promedio)
+  compare_bottom: Últimos {n} (promedio)
   compare_average: Promedio (todos)
   pair_left: 'Izquierda: {name}'
   share_of_column: "{name}: {share} del total"

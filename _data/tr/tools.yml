@@ -216,7 +216,7 @@ caravan:
   confirm_new_week: Yeni hafta başlatılsın mı? Herkes müsaite geri döner (isimler ve saatler kalır).
   new_week_ok: Yeni hafta başlat
 chart_editor:
-  edit_title: Grafik veya tablo düzenle
+  edit_title: Grafik veya tabloyu düzenle
   new_title: Yeni grafik veya tablo
   type: Tür
   type_bar: Çubuk
@@ -225,11 +225,11 @@ chart_editor:
   type_progress: İlerleme
   type_table: Tablo
   title: Başlık
-  title_example: ör. İttifak Düellosu puanları
+  title_example: ör. İttifak Düellosu skorları
   note: Açıklama
-  note_example: ör. Cuma sıfırlamasına kadar en az 15M Düello puanı gereklidir
+  note_example: ör. Cuma sıfırlamasına kadar en az 15M Düello puanı gerekli
   who_sees: Kimler görebilir
-  officers_only: Sadece subaylar (R4/R5)
+  officers_only: Sadece yetkililer (R4/R5)
   all_members: Tüm ittifak üyeleri
   data: Veri
   data_source: Veri kaynağı
@@ -239,39 +239,39 @@ chart_editor:
   tab_name: Sekme adı (isteğe bağlı)
   tab: Sekme
   order: Sıralama
-  order_sheet: Sayfadaki gibi
-  order_desc: En yüksek önce
-  order_asc: En düşük önce
-  order_asc_help: En düşük önce seçeneği, sütunlarda veri olmayan satırları (katılmayanlar) hariç tutar.
+  order_sheet: Tablodaki gibi
+  order_desc: En yüksekten
+  order_asc: En düşükten
+  order_asc_help: En düşükten sıralama, gösterilen sütunlarda verisi olmayan (katılmayanlar) satırları dışarıda bırakır.
   limit: Göster
-  limit_all: Hepsi
-  tabs_on: Birkaç sekmeden aynı aralık (örneğin haftalık bir sekme)
-  tabs_pattern: Sekme adları şuna benzer
-  tabs_count: Okunacak en yeni sekme sayısı
+  limit_all: Tümü
+  tabs_on: Birden fazla sekmeden aynı aralık (örneğin her hafta bir sekme)
+  tabs_pattern: Sekme adları şöyle
+  tabs_count: Okunacak en yeni sekmeler
   tabs_match: "{n} sekme eşleşti: {names}."
   tabs_reads: En yeni {n} sekmeyi okur, {oldest} ile {newest} arası.
   tabs_none: 'Eşleşen sekme yok. # herhangi bir sayı, * herhangi bir şeydir: "#/# *" ifadesi "06/14 Düello" ile eşleşir.'
   tabs_read: "{n} sekme okundu; en yenisi {newest}."
-  finding_tabs: Sayfa sekmeleri bulunuyor…
-  reading_tabs: Google'dan {n} sekme okunuyor… bu işlem 20 saniye kadar sürebilir.
+  finding_tabs: Tablodaki sekmeler bulunuyor…
+  reading_tabs: Google'dan {n} sekme okunuyor… bu işlem 20 saniye sürebilir.
   tabs_skipped: 'Okunamadı: {names}.'
-  view_start: İzleyiciler şununla başlar
+  view_start: İzleyicilerin başlangıç görünümü
   view_help: İzleyiciler grafiğin üzerindeki görünümler arasında geçiş yapabilir.
-  compare: 'İzleyicilerin kıyaslamasına izin ver: iki isim veya bir isimle ilk/son 5 ya da ortalama'
-  compare_pie: İzleyicilerin iki ismi (veya ilk/son 5 ya da ortalamayı) kendi pasta grafiklerinde kıyaslamasına izin ver
-  compare_line: İzleyicilerin iki ismin çizgisini (veya bir ismi her haftanın ilk/son 5'i ya da ortalaması ile) kıyaslamasına izin ver
-  grid_help: 'Tabloyu seçmek için üzerine sürükleyin (telefonda: bir köşeye, ardından karşı köşeye dokunun). İlk satır başlıktır. Ardından etiket yapmak için bir sütun harfine veya sayı sütununa dokunun.'
-  grid_tap_second: Şimdi tablonun karşı köşesine dokunun.
-  grid_mode: Bir sütun harfine tıklamak şunu ayarlar
+  compare: 'İzleyicilerin kıyaslamasına izin ver: iki isim, veya bir isim ile ilk/son 5 ya da ortalama'
+  compare_pie: İzleyicilerin iki ismi (veya ilk/son 5'i ya da ortalamayı) kendi pasta grafiklerinde kıyaslamasına izin ver
+  compare_line: İzleyicilerin iki ismin çizgilerini (veya bir ismi her haftanın ilk/son 5'i ya da ortalaması ile) kıyaslamasına izin ver
+  grid_help: 'Tabloyu seçmek için sürükleyin (telefonda: bir köşeye, ardından zıt köşeye dokunun). İlk satır başlıktır. Ardından etiket yapmak için bir sütun harfine veya sayı sütununa dokunun.'
+  grid_tap_second: Şimdi tablonun zıt köşesine dokunun.
+  grid_mode: Sütun harfine tıklamak şunu ayarlar
   grid_labels: Etiketler
   grid_numbers: Sayılar
-  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösterilir; aralık daha ileriye gidebilir.
+  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösteriliyor; aralık daha ileri gidebilir.
   range: Aralık, ör. A1:D20 (isteğe bağlı)
   doc_table: Dokümandaki hangi tablo (1, 2…)
   load: "⤓ Google'dan yükle"
   loading: "⤓ Yükleniyor…"
-  link_help: 'E-Tablolar: Paylaş → "Bağlantıya sahip olan herkes görüntüleyebilir" (veya Dosya → Paylaş → Web''de yayınla). Dokümanlar: Dosya → Paylaş → Web''de yayınla. Kart üzerindeki "Şimdi eşitle" düğmesi en son sayıları daha sonra çeker.'
-  load_first: Önce sayfayı yükleyin (⤓ Google'dan yükle).
+  link_help: 'E-Tablolar: Paylaş → “Bağlantıya sahip olan herkes” (veya Dosya → Paylaş → Web''de yayınla). Dokümanlar: Dosya → Paylaş → Web''de yayınla. Karttaki “Şimdi senkronize et”, en son sayıları daha sonra getirir.'
+  load_first: Önce tabloyu yükleyin (⤓ Google'dan yükle).
   preview: Önizleme
   preview_empty: Grafiği görmek için yukarıya bir tablo yapıştırın.
   size: "{rows} × {columns}"
@@ -283,89 +283,98 @@ chart_editor:
   labels: İsimler (etiketler)
   numbers_to_show: Gösterilecek sayılar
   labels_swapped: İsimler (her biri bir çizgi veya çubuk)
-  swap_line: "⇄ Satır ve sütunları değiştir: satır başına bir çizgi, sütunlar altta"
+  swap_line: "⇄ Satır ve sütunları değiştir: satır başına bir çizgi, alt tarafta sütunlar"
   swap_bar: "⇄ Satır ve sütunları değiştir: sütunlar çubuk olarak, satır başına bir renk"
-  swap_help: 'Satır başına bir oyuncu ve sütun başına bir hafta olan sayfalar için: oyuncuları haftalar boyunca takip etmek için bunu açın.'
-  rows_to_draw: Çizilecek satırlar (6'ya kadar)
+  swap_help: 'Oyuncu başına bir satır ve hafta başına bir sütun olan tablolar için: oyuncuları haftalar boyunca takip etmek için bunu açın.'
+  rows_to_draw: Çizilecek satırlar (en fazla 6)
   rows_filter: İsim ara…
-  rows_count: 6 üzerinden {n} seçildi
-  columns_along: Alttaki sütunlar (sayfa sırasına göre)
+  rows_count: 6 taneden {n} tanesi seçildi
+  columns_along: Alt taraftaki sütunlar (tablo sırasına göre)
   numbers: Sayılar
-  several_columns: Birkaç sayı sütunu
+  several_columns: Birden fazla sayı sütunu
   side_by_side: Yan yana
   stacked_totals: 'Yığın: toplamlar'
   stacked_percent: 'Yığın: her çubuk %100''e'
   vertical: Dikey çubuklar
-  vertical_leaderboard: Dikey çubuklar (skor tablosu yerine)
+  vertical_leaderboard: Dikey çubuklar (liderlik tablosu yerine)
   traffic_columns: 'Kırmızı → sarı → yeşil (düşük → yüksek): ilk sütun kırmızı, sonuncu yeşil'
   traffic_size: 'Kırmızı → sarı → yeşil (düşük → yüksek): dereceye göre, en üst yeşil'
-  traffic_reverse: 'Ters: düşük iyidir (yeşil), yüksek kötüdür (kırmızı)'
-  traffic_target: Hedefe yakınlığa göre kırmızı → sarı → yeşil
-  traffic_target_reverse: 'Ters: hedeften daha uzak olmak daha iyidir'
-  donut: Halka (donut)
+  traffic_reverse: 'Tersine: düşük iyidir (yeşil), yüksek kötüdür (kırmızı)'
+  traffic_target: Hedefe ne kadar yaklaşıldığına göre kırmızı → sarı → yeşil
+  traffic_target_reverse: 'Tersine: hedefin ne kadar altında kalındığı daha iyidir'
+  donut: Halka
   target: Herkes için hedef
   target_example: ör. 15M veya 15000000
   target_column: "…veya hedef sütunu"
   use_number_above: "(yukarıdaki sayıyı kullan)"
-  highlight_where: 'Satırları vurgula: şunun olduğu yerler'
+  label_kind: Bu sütun şunları içerir
+  label_kind_table: Oyuncu veya ittifak kimlikleri
+  label_kind_text: İsimler
+  label_kind_none: "(yok)"
+  label_kind_player: Oyuncu kimlikleri
+  label_kind_alliance: İttifak kimlikleri
+  label_kind_help: 'Kimlikler, resimleriyle birlikte isim olarak görünür: oyuncunun kendi çerçevesindeki portresi, ittifakın rozeti ve dokunulduğunda kimliği. Bilinenler: üyeleriniz, NAP içindeki oyuncular ve ittifaklar. Diğerleri sayı olarak kalır.'
+  id_column: Kimlik sütunu
+  highlight_where: Şu satırları vurgula
   no_highlight: "(vurgu yok)"
-  at_least: en az şuna eşit
+  at_least: en az şu kadar
   at_least_example: ör. 300M
 charts:
   column: Sütun {n}
   no_numbers: Seçilen sütunda grafiklenecek sayı yok.
-  no_numbers_shown: Seçilenler için henüz sayı yok. Tekrar göstermek için bir isme veya eklemek için başka bir isme dokunun.
-  line_two_rows: Çizgi grafiği için en az iki satır gerekir.
-  line_two_columns: Çizgi grafiği için altta en az iki sütun gerekir.
+  no_numbers_shown: Aşağıda seçilenler için henüz sayı yok. Tekrar göstermek için bir isme dokunun veya eklemek için başka birine.
+  line_two_rows: Çizgi için en az iki satır gerekir.
+  line_two_columns: Çizgi için alt tarafta en az iki sütun gerekir.
   no_positive: Seçilen sütunda grafiklenecek pozitif sayı yok.
-  no_targets: Karşılaştırılacak sayı (veya hedef) yok.
+  no_targets: Kıyaslanacak sayı (veya hedef) yok.
   no_table: Henüz tablo yok.
   unknown_type: Bilinmeyen grafik türü.
   draw_failed: Bu grafik çizilemedi ({error}).
+  id_value: Kimlik {id}
   other: Diğer
   value: Değer
   total: Toplam
   total_value: 'Toplam: {value}'
-  share_of_all: "{value} · toplamın {share}'i"
-  value_of_target: "{target} hedefinin {value}'si"
+  share_of_all: "{value} · tümünün {share}'i"
+  value_of_target: "{target} hedefin {value} kadarı"
   to_go: 'Kalan: {value}'
   target_reached: Hedefe ulaşıldı ✓
   done: "✓ Tamamlandı"
-  reached_target: "{total} kişiden {done} tanesi hedefe ulaştı"
+  reached_target: "{total} taneden {done} tanesi hedefe ulaştı"
   search: Ara…
-  search_label: Bu tabloda ara
-  matching: "{n} eşleşme"
-  show_all: Tüm {n} tanesini göster
-  show_all_rows: "{n} satırın hepsini göster"
+  search_label: Bu tabloyu ara
+  matching: "{n} eşleşen"
+  show_all: "{n} taneyi göster"
+  show_all_rows: "{n} satırın tümünü göster"
   show_fewer: Daha az göster
-  first_rows: "{n} satırın ilk {shown} tanesi gösteriliyor."
-  hint_bar: Bir sütuna dokunun veya fareyle üzerine gelin
-  hint_bar_key: Bir sütuna dokunun veya fareyle üzerine gelin. Sadece o veriyi görmek için anahtardan bir isme dokunun.
+  first_rows: "{n} satırdan ilk {shown} tanesi gösteriliyor."
+  hint_bar: Bir çubuğun üzerine dokunun veya gelin
+  hint_bar_key: Bir çubuğun üzerine dokunun veya gelin. Sadece o ismi görmek için anahtardan bir isme dokunun.
   views: Görünümler
   view_latest: En yeni sekme
-  view_weeks: Sekme toplamları
-  view_player: Sekme bazında bir isim
+  view_weeks: Sekme bazlı toplamlar
+  view_player: Sekme bazlı isim
   view_pick: Gösterilecek isim
   view_average: "{n} sekmenin ortalaması"
   view_total: "{n} sekmenin toplamı"
   view_chart: Grafik
-  view_compare: Karşılaştır
+  view_compare: Kıyasla
   search_names: Bir isim yazın…
-  no_match: İsim eşleşmedi.
+  no_match: Eşleşen isim yok.
   view_tab: Gösterilecek sekme
-  compare_first: Birinci isim
+  compare_first: İlk isim
   compare_second: İkinci isim
-  compare_top: İlk {n} (ortalama)
-  compare_bottom: Son {n} (ortalama)
+  compare_top: En iyi {n} (ortalama)
+  compare_bottom: En son {n} (ortalama)
   compare_average: Ortalama (herkes)
   pair_left: 'Sol: {name}'
   share_of_column: "{name}: toplamın {share}'i"
-  pair_right: 'Sağ (silik): {name}'
-  flip_to_asc: "⇅ En düşükten başlayarak"
-  flip_to_desc: "⇅ En yüksekten başlayarak"
-  hint_line: Bir haftaya dokunun veya fareyle üzerine gelin
-  hint_pie: Bir dilime dokunun veya fareyle üzerine gelin
-  hint_progress: Bir satıra dokunun veya fareyle üzerine gelin
+  pair_right: 'Sağ (soluk): {name}'
+  flip_to_asc: "⇅ En düşükten"
+  flip_to_desc: "⇅ En yüksekten"
+  hint_line: Bir haftanın üzerine dokunun veya gelin
+  hint_pie: Bir dilimin üzerine dokunun veya gelin
+  hint_progress: Bir satırın üzerine dokunun veya gelin
 nominate:
   page_title: Ödül Adaylıkları
   name_spelling: Oyunda yazılışı {name}
