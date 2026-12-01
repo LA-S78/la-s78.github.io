@@ -230,14 +230,83 @@ strings: [user_dashboard]
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    height: 46px;
+    padding: 4px 10px;
     gap: 2px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
-    font-size: 0.74rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    font-size: 0.69rem;
     font-weight: 600;
+    line-height: 1.1;
     color: var(--accent-text);
-    background: var(--fx-track, var(--surface-card));
+    background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 16%, var(--surface-card)));
+  }
+  /* Compact element previews inside each Fill option card */
+  .ud-mini-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    background-color: var(--fx-track, var(--card-bg-solid));
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+  .ud-mini-primary {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 70%, var(--border-color));
+    background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 32%, var(--nav-bg)));
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+  .ud-mini-nav {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 26px;
+    border-radius: 7px;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 16%, var(--surface-card)));
+    color: var(--accent-color);
+  }
+  .ud-mini-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 7px 0 3px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    background-color: var(--fx-track, color-mix(in srgb, var(--nav-bg) 85%, transparent));
+  }
+  .ud-mini-avatar {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent-color) 50%, var(--text-muted));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .ud-mini-bar {
+    width: 16px;
+    height: 4px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--text-main) 65%, transparent);
   }
   .ud-demo-pill {
     display: inline-flex;
@@ -480,7 +549,7 @@ strings: [user_dashboard]
     });
     show();
 
-    const DEFAULT = { fx: 'bubbles', paint: 'grad' };
+    const DEFAULT = { fx: 'still', paint: 'grad' };
     const ELEMENTS = [
       ['switch',  'el_switch'],
       ['toggle',  'el_toggle'],
@@ -585,8 +654,22 @@ strings: [user_dashboard]
       }
     };
 
-    const previewSwitch = (fxVal, paintVal) =>
-      `<span class="site-switch" data-switch-fx="${fxVal}" data-switch-paint="${paintVal}" aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
+    const previewForElement = (elKey, fxVal, paintVal) => {
+      const attrs = `data-switch-fx="${fxVal}" data-switch-paint="${paintVal}"`;
+      if (elKey === 'switch') {
+        return `<span class="site-switch" ${attrs} aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
+      }
+      if (elKey === 'toggle') {
+        return `<span class="ud-mini-toggle ud-fx-demo" ${attrs} aria-hidden="true">On</span>`;
+      }
+      if (elKey === 'primary') {
+        return `<span class="ud-mini-primary ud-fx-demo" ${attrs} aria-hidden="true">Go</span>`;
+      }
+      if (elKey === 'nav') {
+        return `<span class="ud-mini-nav ud-fx-demo" ${attrs} aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M6 21V10h12v11"/><path d="M6 10V5h2.5v2h2V5h3v2h2V5H18v5"/></svg></span>`;
+      }
+      return `<span class="ud-mini-pill ud-fx-demo" ${attrs} aria-hidden="true"><span class="ud-mini-avatar"></span><span class="ud-mini-bar"></span></span>`;
+    };
 
     const renderElementStage = () => {
       const [elKey, labelKey] = ELEMENTS[activeElIdx];
@@ -672,12 +755,13 @@ strings: [user_dashboard]
         });
       }
 
+      const activeElKey = ELEMENTS[activeElIdx][0];
       const [, items] = FILL_GROUPS[activeCat];
       fxStage.innerHTML = `<div class="ud-fx-grid">${items.map((f) => {
         const isDefault = DEFAULT.fx === f;
         const checked = f === rawPair.fx;
         return `<button type="button" class="ud-option" role="radio" data-kind="fx" data-value="${f}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
-          <span class="ud-option-name">${esc(t(keyName('fx', f)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${previewSwitch(f, vis.paint)}</button>`;
+          <span class="ud-option-name">${esc(t(keyName('fx', f)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${previewForElement(activeElKey, f, vis.paint)}</button>`;
       }).join('')}</div>`;
     };
 

@@ -8,8 +8,8 @@
 
   // The switches' liquid fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
   // set before the page draws, so a switch doesn't change look after it appears. Default:
-  // bubbles with the gradient colouring (owner, 2026-11-30). Supports 'linked' or
-  // 'individual' element scopes, and 'random' rolling on each load and Turbo navigation.
+  // still with the gradient colouring. Supports 'linked' or 'individual' element scopes,
+  // and 'random' rolling on each load and Turbo navigation.
   const RANDOM_FX = [
     'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep',
     'heartbeat', 'filament', 'arc',
@@ -39,7 +39,7 @@
     const root = document.documentElement;
     try {
       const scope = localStorage.getItem('switch-scope') === 'individual' ? 'individual' : 'linked';
-      const fx = resolveChoice(localStorage.getItem('switch-fx'), 'bubbles', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
+      const fx = resolveChoice(localStorage.getItem('switch-fx'), 'still', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
       const paint = resolveChoice(localStorage.getItem('switch-paint'), 'grad', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
       root.setAttribute('data-switch-scope', scope);
       root.setAttribute('data-switch-fx', fx);
@@ -61,9 +61,9 @@
       return rolls;
     } catch (e) {
       root.setAttribute('data-switch-scope', 'linked');
-      root.setAttribute('data-switch-fx', 'bubbles');
+      root.setAttribute('data-switch-fx', 'still');
       root.setAttribute('data-switch-paint', 'grad');
-      return { scope: 'linked', fx: 'bubbles', paint: 'grad', slots: {} };
+      return { scope: 'linked', fx: 'still', paint: 'grad', slots: {} };
     }
   };
   window.applySwitchPrefs();
