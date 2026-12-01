@@ -1342,11 +1342,11 @@ sheet_list:
   change: Де список знаходиться у вашій таблиці
   linked: "{tab}, клітинки {range}"
 user_dashboard:
-  page_title: Інформаційна панель користувача
-  intro: Ваші особисті налаштування сайту, збережені на цьому пристрої.
+  page_title: Панель користувача
+  intro: Ваші власні налаштування сайту, збережені на цьому пристрої.
   sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
   sign_in: Увійти через Discord
-  appearance: Вигляд
+  appearance: Зовнішній вигляд
   fold_show: Показати
   fold_hide: Приховати
   appearance_intro: 'Як виглядають перемикачі на сайті: рідина, що рухається під час заповнення. Збережено на цьому пристрої.'
@@ -1354,10 +1354,10 @@ user_dashboard:
   fill: Заповнення
   colour: Колір
   default: За замовчуванням
-  reset: Повернути стандартні налаштування
+  reset: За замовчуванням
   saved: Збережено на цьому пристрої.
-  not_saved: Цей браузер не дозволив сайту зберегти дані.
-  fx_still: Статичний
+  not_saved: Цей браузер не дозволив сайту виконати збереження.
+  fx_still: Нерухомо
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
@@ -1366,7 +1366,7 @@ user_dashboard:
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
-  fx_ripple: Рябь на воді
+  fx_ripple: Блики на воді
   fx_deep: Глибока вода
   fx_caustic: Каустика
   fx_sweep: Світловий промінь
@@ -1375,40 +1375,44 @@ user_dashboard:
   fx_smoke_flow: Дим під тиском
   fx_ember_swirl: Вихор іскор
   fx_flurry: Легкий снігопад
-  fx_blizzard: Заметіль
+  fx_blizzard: Порив хуртовини
   fx_crystal: Кристал льоду
-  fx_drift: Замет
-  fx_radar: Радар
+  fx_drift: Сніговий замет
+  fx_radar: Сигнал радара
   fx_spores: Спори чуми
   fx_static: Радіоперешкоди
-  fx_molten: Розплавлений метал
+  fx_molten: Розплав
   fx_ashfall: Попіл
   group_fire: Вогонь та дим
   group_tactical: Тактика та чума
   group_energy: Енергія та імпульс
   group_snow: Сніг та зима
   group_water: Основи та вода
-  paint_random: Випадковий
+  paint_random: Випадково
   paint_grad: Градієнт
   paint_light: Світла тема
   paint_dark: Темна тема
   paint_white: Білий
-  paint_blue: Електрично-синій
+  paint_blue: Дугово-синій
   paint_blood: Криваво-червоний
-  paint_ember: Жовтогарячий
+  paint_ember: Жаркий помаранчевий
   paint_smoke: Попіл та дим
   paint_frost_blue: Крижаний синій
-  paint_silver: Крижаний срібний
+  paint_silver: Крижане срібло
   paint_toxic: Токсичний
   paint_lantern: Золото ліхтаря
-  paint_phosphor: Фосфорний
-  paint_void: Космічний фіолетовий
+  paint_phosphor: Люмінесцентний
+  paint_void: Фіолетова пустота
   element_label: Елемент
   el_switch: Перемикачі
   el_toggle: Тумблери панелі інструментів
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Таблетка акаунта
-  link_elements: Використати один стиль теми
+  el_pill: Таблетка облікового запису
+  link_elements: Зафіксувати стиль теми
   save: Зберегти
-  unsaved: Не збережені зміни
+  unsaved: Незбережені зміни
+  update_default: Оновити стандарт
+  updating_default: Оновлення стандарту...
+  default_updated: Стандарт сайту оновлено.
+  default_update_failed: Не вдалося оновити стандарт сайту.

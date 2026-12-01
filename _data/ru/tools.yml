@@ -1344,21 +1344,21 @@ sheet_list:
   linked: "{tab}, ячейки {range}"
 user_dashboard:
   page_title: Панель управления
-  intro: Ваши настройки для сайта, сохраненные на этом устройстве.
+  intro: Ваши настройки сайта, сохраненные на этом устройстве.
   sign_in_needed: Войдите через Discord, чтобы увидеть панель управления.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели сайта, когда они включены: жидкость, заполняющая форму. Сохраняется на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели сайта во включенном состоянии: жидкость, заполняющая форму. Сохраняется на этом устройстве.'
   try_it: Попробовать
   fill: Заполнение
   colour: Цвет
   default: По умолчанию
-  reset: Вернуть настройки по умолчанию
+  reset: По умолчанию
   saved: Сохранено на этом устройстве.
-  not_saved: Этот браузер не позволил сайту сохранить настройки.
-  fx_still: Статика
+  not_saved: Браузер не позволил сайту сохранить это.
+  fx_still: Статично
   fx_bubbles: Пузырьки
   fx_heartbeat: Сердцебиение
   fx_settle: Оседание
@@ -1371,24 +1371,24 @@ user_dashboard:
   fx_deep: Глубокая вода
   fx_caustic: Каустика
   fx_sweep: Вспышка света
-  fx_random: Случайный
-  fx_flame_flow: Поток огня
-  fx_smoke_flow: Поток дыма
+  fx_random: Случайно
+  fx_flame_flow: Огонь под давлением
+  fx_smoke_flow: Дым под давлением
   fx_ember_swirl: Вихрь углей
-  fx_flurry: Легкий снегопад
-  fx_blizzard: Метель
-  fx_crystal: Морозный кристалл
-  fx_drift: Снежный занос
-  fx_radar: Радар
+  fx_flurry: Легкая метель
+  fx_blizzard: Порывы бурана
+  fx_crystal: Кристалл инея
+  fx_drift: Снежный нанос
+  fx_radar: Сигнал радара
   fx_spores: Споры чумы
   fx_static: Радиопомехи
   fx_molten: Расплав
-  fx_ashfall: Пеплопад
-  group_fire: Огонь и дым
-  group_tactical: Тактика и чума
-  group_energy: Энергия и импульс
-  group_snow: Снег и зима
-  group_water: Основы и вода
+  fx_ashfall: Пепелопад
+  group_fire: Огонь и Дым
+  group_tactical: Тактика и Чума
+  group_energy: Энергия и Импульс
+  group_snow: Снег и Зима
+  group_water: Основы и Вода
   paint_random: Случайный
   paint_grad: Градиент
   paint_light: Светлая тема
@@ -1396,20 +1396,24 @@ user_dashboard:
   paint_white: Белый
   paint_blue: Электрический синий
   paint_blood: Кроваво-красный
-  paint_ember: Янтарный
-  paint_smoke: Пепел и дым
-  paint_frost_blue: Морозный синий
+  paint_ember: Угольно-оранжевый
+  paint_smoke: Пепельно-серый
+  paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
-  paint_lantern: Золотой фонарь
+  paint_lantern: Золото фонаря
   paint_phosphor: Фосфор
   paint_void: Фиолетовая пустота
   element_label: Элемент
   el_switch: Переключатели
-  el_toggle: Тумблеры панели инструментов
+  el_toggle: Тумблеры панели
   el_primary: Основные кнопки
   el_nav: Нижняя навигация
-  el_pill: Учетная запись
+  el_pill: Панель аккаунта
   link_elements: Привязать к одному стилю темы
   save: Сохранить
   unsaved: Несохраненные изменения
+  update_default: Обновить стандартные
+  updating_default: Обновление стандартных настроек…
+  default_updated: Стандартные настройки обновлены.
+  default_update_failed: Не удалось обновить стандартные настройки.

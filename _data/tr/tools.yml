@@ -1329,46 +1329,46 @@ sheet_list:
   linked: "{tab}, {range} hücreleri"
 user_dashboard:
   page_title: Kullanıcı Paneli
-  intro: Site için bu cihazda kayıtlı olan kendi ayarlarınız.
+  intro: Bu cihazda kayıtlı olan site ayarlarınız.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Site anahtarları açık olduğunda nasıl göründüğü: dolguda hareket eden bir sıvı. Bu cihazda kayıtlıdır.'
+  appearance_intro: 'Sitenin anahtarları açıkken nasıl göründüğü: dolguda hareket eden bir sıvı. Bu cihazda kayıtlıdır.'
   try_it: Dene
-  fill: Dolgu
+  fill: Doldur
   colour: Renk
   default: Varsayılan
-  reset: Varsayılana dön
-  saved: Bu cihazda kayıtlı.
-  not_saved: Tarayıcınız sitenin bunu kaydetmesine izin vermedi.
+  reset: Varsayılan
+  saved: Bu cihazda kaydedildi.
+  not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
-  fx_bubbles: Kabarcıklar
-  fx_heartbeat: Kalp atışı
-  fx_settle: Durgunlaşma
+  fx_bubbles: Baloncuklar
+  fx_heartbeat: Nabız
+  fx_settle: Çökme
   fx_filament: Fener filamanı
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
-  fx_calm: Durgun yüzey
+  fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostik ışık
+  fx_caustic: Kostikler
   fx_sweep: Işık süpürme
   fx_random: Rastgele
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
-  fx_ember_swirl: Dönen Közler
-  fx_flurry: Hafif Kar Tipi
-  fx_blizzard: Kar Fırtınası
+  fx_ember_swirl: Dönen Korlar
+  fx_flurry: Hafif Kar Fırtınası
+  fx_blizzard: Btipi
   fx_crystal: Don Kristali
-  fx_drift: Kar Birikintisi
+  fx_drift: Toz Birikintisi
   fx_radar: Radar Sinyali
   fx_spores: Plague Sporları
   fx_static: Radyo Statik
   fx_molten: Erimiş
-  fx_ashfall: Kül Yağmuru
+  fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
   group_tactical: Taktik & Plague
   group_energy: Enerji & Nabız
@@ -1380,8 +1380,8 @@ user_dashboard:
   paint_dark: Tema koyu
   paint_white: Beyaz
   paint_blue: Ark Mavisi
-  paint_blood: Kan Kırmızısı
-  paint_ember: Köz Turuncusu
+  paint_blood: Kan kırmızısı
+  paint_ember: Kor Turuncusu
   paint_smoke: Kül & Duman
   paint_frost_blue: Don Mavisi
   paint_silver: Buz Gümüşü
@@ -1393,8 +1393,12 @@ user_dashboard:
   el_switch: Anahtarlar
   el_toggle: Araç çubuğu düğmeleri
   el_primary: Birincil düğmeler
-  el_nav: Alt navigasyon
+  el_nav: Alt gezinme
   el_pill: Hesap hapı
   link_elements: Tek bir tema stiline kilitle
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
+  update_default: Varsayılanı Güncelle
+  updating_default: Varsayılan güncelleniyor…
+  default_updated: Site varsayılanı güncellendi.
+  default_update_failed: Site varsayılanı güncellenemedi.
