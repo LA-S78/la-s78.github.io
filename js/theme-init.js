@@ -35,20 +35,65 @@
     sessionStorage.setItem(rollKey, rolled);
     return rolled;
   };
+  const SITE_DEF_KEY = 'site-appearance-default';
+  window.getSiteAppearanceDefault = function () {
+    const fallback = {
+      scope: 'linked',
+      fx: 'still',
+      paint: 'grad',
+      slots: {
+        toggle: { fx: 'still', paint: 'grad' },
+        primary: { fx: 'still', paint: 'grad' },
+        nav: { fx: 'still', paint: 'grad' },
+        pill: { fx: 'still', paint: 'grad' },
+      },
+    };
+    try {
+      const raw = localStorage.getItem(SITE_DEF_KEY);
+      if (!raw) return fallback;
+      const d = JSON.parse(raw);
+      if (!d || typeof d !== 'object') return fallback;
+      const scope = d.scope === 'individual' ? 'individual' : 'linked';
+      const fx = typeof d.fx === 'string' && d.fx ? d.fx : 'still';
+      const paint = typeof d.paint === 'string' && d.paint ? d.paint : 'grad';
+      const slots = {};
+      for (const s of SLOTS) {
+        const sp = d.slots && d.slots[s] ? d.slots[s] : {};
+        slots[s] = {
+          fx: typeof sp.fx === 'string' && sp.fx ? sp.fx : fx,
+          paint: typeof sp.paint === 'string' && sp.paint ? sp.paint : paint,
+        };
+      }
+      return { scope, fx, paint, slots };
+    } catch (e) {
+      return fallback;
+    }
+  };
+
   window.applySwitchPrefs = function () {
     const root = document.documentElement;
     try {
-      const scope = localStorage.getItem('switch-scope') === 'individual' ? 'individual' : 'linked';
-      const fx = resolveChoice(localStorage.getItem('switch-fx'), 'still', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
-      const paint = resolveChoice(localStorage.getItem('switch-paint'), 'grad', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
+      const siteDef = window.getSiteAppearanceDefault();
+      const hasUserScope = localStorage.getItem('switch-scope') !== null;
+      const hasUserFx = localStorage.getItem('switch-fx') !== null;
+      const hasUserPaint = localStorage.getItem('switch-paint') !== null;
+      const rawScope = hasUserScope ? localStorage.getItem('switch-scope') : siteDef.scope;
+      const scope = rawScope === 'individual' ? 'individual' : 'linked';
+      const rawFx = hasUserFx ? localStorage.getItem('switch-fx') : siteDef.fx;
+      const rawPaint = hasUserPaint ? localStorage.getItem('switch-paint') : siteDef.paint;
+      const fx = resolveChoice(rawFx, 'still', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
+      const paint = resolveChoice(rawPaint, 'grad', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
       root.setAttribute('data-switch-scope', scope);
       root.setAttribute('data-switch-fx', fx);
       root.setAttribute('data-switch-paint', paint);
       const rolls = { scope, fx, paint, slots: {} };
       for (const s of SLOTS) {
         if (scope === 'individual') {
-          const sFx = resolveChoice(localStorage.getItem(`switch-fx-${s}`), fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
-          const sPaint = resolveChoice(localStorage.getItem(`switch-paint-${s}`), paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
+          const defSlot = (siteDef.slots && siteDef.slots[s]) || { fx, paint };
+          const rawSFx = localStorage.getItem(`switch-fx-${s}`) || (hasUserFx ? fx : defSlot.fx);
+          const rawSPaint = localStorage.getItem(`switch-paint-${s}`) || (hasUserPaint ? paint : defSlot.paint);
+          const sFx = resolveChoice(rawSFx, fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
+          const sPaint = resolveChoice(rawSPaint, paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
           root.setAttribute(`data-fx-${s}`, sFx);
           root.setAttribute(`data-paint-${s}`, sPaint);
           rolls.slots[s] = { fx: sFx, paint: sPaint };
@@ -67,12 +112,48 @@
     }
   };
   window.applySwitchPrefs();
+
+  // Fetch the Steward-set site default once per session (or on demand) so visitors without
+  // personal overrides pick up site-wide default changes automatically.
+  window.refreshSiteAppearanceDefault = function () {
+    return fetch('/api/state?scope=appearance')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.appearance) {
+          try {
+            localStorage.setItem(SITE_DEF_KEY, JSON.stringify(data.appearance));
+          } catch (e) {}
+          if (localStorage.getItem('switch-fx') === null && localStorage.getItem('switch-paint') === null) {
+            window.applySwitchPrefs();
+          }
+          window.dispatchEvent(new CustomEvent('site-appearance-default-updated', { detail: data.appearance }));
+        }
+        return data && data.appearance ? data.appearance : null;
+      })
+      .catch(() => null);
+  };
+  try {
+    if (!sessionStorage.getItem('site-appearance-fetched')) {
+      sessionStorage.setItem('site-appearance-fetched', '1');
+      window.refreshSiteAppearanceDefault();
+    }
+  } catch (e) {}
+
   document.addEventListener('turbo:before-render', () => {
     try {
+      const siteDef = window.getSiteAppearanceDefault();
+      const rawFx = localStorage.getItem('switch-fx') || siteDef.fx;
+      const rawPaint = localStorage.getItem('switch-paint') || siteDef.paint;
       const hasRandom =
-        localStorage.getItem('switch-fx') === 'random' ||
-        localStorage.getItem('switch-paint') === 'random' ||
-        SLOTS.some((s) => localStorage.getItem(`switch-fx-${s}`) === 'random' || localStorage.getItem(`switch-paint-${s}`) === 'random');
+        rawFx === 'random' ||
+        rawPaint === 'random' ||
+        SLOTS.some((s) => {
+          const defSlot = (siteDef.slots && siteDef.slots[s]) || {};
+          return (
+            (localStorage.getItem(`switch-fx-${s}`) || defSlot.fx) === 'random' ||
+            (localStorage.getItem(`switch-paint-${s}`) || defSlot.paint) === 'random'
+          );
+        });
       if (hasRandom) window.applySwitchPrefs();
     } catch (e) {}
   });

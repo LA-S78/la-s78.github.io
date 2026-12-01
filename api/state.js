@@ -75,6 +75,18 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Server Gist configuration missing' });
   }
 
+  if (scope === 'appearance') {
+    try {
+      const gist = await readGist();
+      const saved = gistJson(gist, 'site-appearance.json', null);
+      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      return res.status(200).json({ appearance: saved || null });
+    } catch (error) {
+      console.error('Error loading site-appearance.json:', error);
+      return res.status(500).json({ error: 'Failed to load site appearance defaults' });
+    }
+  }
+
   try {
     const [gist, roleColors] = await Promise.all([readGist(), getRoleColors()]);
     const mapState = gistJson(gist, 'map-state.json');

@@ -72,8 +72,11 @@ strings: [user_dashboard]
         <div class="ud-fx-stage" id="ud-fx" role="radiogroup" aria-labelledby="ud-fx-title"></div>
 
         <div class="ud-foot">
-          <button type="button" class="btn btn-primary" id="ud-save">{% include ui-icon.html name="save" %}{{ "user_dashboard.save" | t }}</button>
-          <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
+          <div class="ud-foot-actions">
+            <button type="button" class="btn btn-primary" id="ud-save">{% include ui-icon.html name="save" %}{{ "user_dashboard.save" | t }}</button>
+            <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
+            <button type="button" class="btn btn-secondary" id="ud-save-default" hidden>{% include ui-icon.html name="shield" %}{{ "user_dashboard.update_default" | t }}</button>
+          </div>
           <span class="ud-saved" id="ud-saved" role="status"></span>
         </div>
       </div>
@@ -530,22 +533,51 @@ strings: [user_dashboard]
   .ud-option-name small { display: block; color: var(--text-muted); font-size: 0.72rem; }
   .ud-option .site-switch { pointer-events: none; }
 
-  .ud-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
-  .ud-saved { font-size: 0.82rem; color: var(--text-muted); }
+  .ud-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .ud-foot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .ud-foot-actions [hidden] { display: none; }
+  .ud-foot-actions .btn { white-space: nowrap; }
+  .ud-saved { font-size: 0.82rem; color: var(--text-muted); text-align: center; min-height: 1.2em; }
 </style>
 
 <script>
   (() => {
     const t = window.t ? (k, v) => window.t(`user_dashboard.${k}`, v) : (k) => k;
+    const hasStewardAccess = () => {
+      try {
+        if (localStorage.getItem('auth-steward') !== 'true') return false;
+        const pass = localStorage.getItem('auth-session');
+        if (!pass || pass === 'undefined' || pass === 'null') return false;
+        const data = JSON.parse(atob(pass.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
+        return data.kind === 'session' && Number(data.exp) > Date.now();
+      } catch (e) {
+        return false;
+      }
+    };
     const show = () => {
       const name = localStorage.getItem('auth-username');
       const signedIn = Boolean(name && name !== 'undefined' && name !== 'null');
       document.getElementById('ud-signed-out').hidden = signedIn;
       document.getElementById('ud-body').hidden = !signedIn;
+      const stBtn = document.getElementById('ud-save-default');
+      if (stBtn) stBtn.hidden = !(signedIn && hasStewardAccess());
     };
     document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
     window.addEventListener('storage', (e) => {
-      if (e.key === 'auth-username') show();
+      if (e.key && e.key.startsWith('auth-')) show();
     });
     show();
 
@@ -589,18 +621,26 @@ strings: [user_dashboard]
     const keyName = (prefix, v) => `${prefix}_${v.replace(/-/g, '_')}`;
     const esc = window.escapeHtml || ((s) => String(s));
 
-    let locked = read('switch-scope', 'linked') !== 'individual';
-    let masterFx = read('switch-fx', DEFAULT.fx);
-    let masterPaint = read('switch-paint', DEFAULT.paint);
+    const siteDef = () => (window.getSiteAppearanceDefault ? window.getSiteAppearanceDefault() : {
+      scope: 'linked', fx: DEFAULT.fx, paint: DEFAULT.paint, slots: {},
+    });
+    const initDef = siteDef();
+    const hasPersonalScope = localStorage.getItem('switch-scope') !== null;
+    const hasPersonalFx = localStorage.getItem('switch-fx') !== null;
+    const hasPersonalPaint = localStorage.getItem('switch-paint') !== null;
+    let locked = (hasPersonalScope ? read('switch-scope', initDef.scope) : initDef.scope) !== 'individual';
+    let masterFx = hasPersonalFx ? read('switch-fx', initDef.fx) : initDef.fx;
+    let masterPaint = hasPersonalPaint ? read('switch-paint', initDef.paint) : initDef.paint;
 
     const elState = {};
     for (const [elKey] of ELEMENTS) {
       if (elKey === 'switch') {
         elState[elKey] = { fx: masterFx, paint: masterPaint };
       } else {
+        const defSlot = (initDef.slots && initDef.slots[elKey]) || { fx: masterFx, paint: masterPaint };
         elState[elKey] = {
-          fx: read(`switch-fx-${elKey}`, masterFx),
-          paint: read(`switch-paint-${elKey}`, masterPaint),
+          fx: read(`switch-fx-${elKey}`, hasPersonalFx ? masterFx : defSlot.fx),
+          paint: read(`switch-paint-${elKey}`, hasPersonalPaint ? masterPaint : defSlot.paint),
         };
       }
     }
@@ -881,16 +921,83 @@ strings: [user_dashboard]
     document.getElementById('ud-save').addEventListener('click', savePrefs);
 
     document.getElementById('ud-reset').addEventListener('click', () => {
-      locked = true;
-      masterFx = DEFAULT.fx;
-      masterPaint = DEFAULT.paint;
+      const def = siteDef();
+      try {
+        localStorage.removeItem('switch-scope');
+        localStorage.removeItem('switch-fx');
+        localStorage.removeItem('switch-paint');
+        for (const [elKey] of ELEMENTS) {
+          if (elKey === 'switch') continue;
+          localStorage.removeItem(`switch-fx-${elKey}`);
+          localStorage.removeItem(`switch-paint-${elKey}`);
+        }
+        statusEl.textContent = t('saved');
+      } catch (e) {
+        statusEl.textContent = t('not_saved');
+      }
+      locked = def.scope !== 'individual';
+      masterFx = def.fx || DEFAULT.fx;
+      masterPaint = def.paint || DEFAULT.paint;
       for (const [elKey] of ELEMENTS) {
-        elState[elKey] = { fx: DEFAULT.fx, paint: DEFAULT.paint };
+        if (elKey === 'switch') {
+          elState[elKey] = { fx: masterFx, paint: masterPaint };
+        } else {
+          const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
+          elState[elKey] = { fx: sp.fx || masterFx, paint: sp.paint || masterPaint };
+        }
       }
       activeElIdx = 0;
-      activeCat = findGroupIndex(DEFAULT.fx);
-      savePrefs();
+      activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
+      if (window.applySwitchPrefs) window.applySwitchPrefs();
+      drawAll();
     });
+
+    // Steward-only: push the current Appearance selection as the site-wide default
+    const saveDefBtn = document.getElementById('ud-save-default');
+    if (saveDefBtn) {
+      saveDefBtn.addEventListener('click', async () => {
+        if (!hasStewardAccess()) return;
+        const pass = localStorage.getItem('auth-session');
+        const swFx = locked ? masterFx : elState.switch.fx;
+        const swPaint = locked ? masterPaint : elState.switch.paint;
+        const slotsPayload = {};
+        for (const [elKey] of ELEMENTS) {
+          if (elKey === 'switch') continue;
+          slotsPayload[elKey] = locked ? { fx: swFx, paint: swPaint } : elState[elKey];
+        }
+        saveDefBtn.disabled = true;
+        statusEl.textContent = t('updating_default');
+        try {
+          const res = await fetch('/api/dashboard', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${pass}`,
+            },
+            body: JSON.stringify({
+              action: 'save-site-appearance',
+              scope: locked ? 'linked' : 'individual',
+              fx: swFx,
+              paint: swPaint,
+              slots: slotsPayload,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            statusEl.textContent = data.error || t('default_update_failed');
+          } else {
+            if (data.appearance) {
+              try { localStorage.setItem('site-appearance-default', JSON.stringify(data.appearance)); } catch (e) {}
+            }
+            statusEl.textContent = t('default_updated');
+          }
+        } catch (e) {
+          statusEl.textContent = t('default_update_failed');
+        } finally {
+          saveDefBtn.disabled = false;
+        }
+      });
+    }
 
     drawAll();
 
