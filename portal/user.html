@@ -32,24 +32,40 @@ strings: [user_dashboard]
         <button type="button" class="dash-icon-btn dash-roster-toggle dash-fold" id="ud-appearance-fold" aria-controls="ud-appearance-body" aria-expanded="true">{% include ui-icon.html name="chevron" %}</button>
       </div>
       <div class="ud-card-body" id="ud-appearance-body">
-      <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
+        <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
 
-      <!-- Try it: a real switch, drawn as every switch on the site will be -->
-      <div class="ud-try">
-        <label class="site-switch" for="ud-try"><input type="checkbox" id="ud-try" role="switch" checked> {{ "user_dashboard.try_it" | t }}</label>
-        <span class="ud-active-roll" id="ud-active-roll"></span>
-      </div>
+        <!-- Try it: a real 1x switch, drawn as every switch on the site will be -->
+        <div class="ud-try">
+          <label class="site-switch" for="ud-try"><input type="checkbox" id="ud-try" role="switch" checked> {{ "user_dashboard.try_it" | t }}</label>
+          <span class="ud-active-roll" id="ud-active-roll"></span>
+        </div>
 
-      <h4 class="ud-sub" id="ud-fx-title">{{ "user_dashboard.fill" | t }}</h4>
-      <div class="ud-fx-groups" role="radiogroup" aria-labelledby="ud-fx-title" id="ud-fx"></div>
+        <!-- Colour picker at the top: single-row horizontally scrolling swatch bar -->
+        <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
+        <div class="ud-swatch-bar" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
 
-      <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
-      <div class="ud-paint" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
+        <!-- Fill categories: slideable left/right with category tabs + Random shortcut -->
+        <div class="ud-section-row">
+          <h4 class="ud-sub" id="ud-fx-title">{{ "user_dashboard.fill" | t }}</h4>
+          <div id="ud-fx-random"></div>
+        </div>
 
-      <div class="ud-foot">
-        <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
-        <span class="ud-saved" id="ud-saved" role="status"></span>
-      </div>
+        <div class="ud-cat-bar">
+          <button type="button" class="ud-cat-arrow" id="ud-cat-prev" aria-label="Previous category">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="ud-cat-tabs" role="tablist" aria-label="{{ "user_dashboard.fill" | t }}" id="ud-cat-tabs"></div>
+          <button type="button" class="ud-cat-arrow" id="ud-cat-next" aria-label="Next category">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="ud-slider" id="ud-fx" role="radiogroup" aria-labelledby="ud-fx-title"></div>
+
+        <div class="ud-foot">
+          <button type="button" class="btn btn-secondary" id="ud-reset">{% include ui-icon.html name="refresh" %}{{ "user_dashboard.reset" | t }}</button>
+          <span class="ud-saved" id="ud-saved" role="status"></span>
+        </div>
       </div>
     </section>
   </div>
@@ -80,7 +96,7 @@ strings: [user_dashboard]
   .ud-card-head + .ud-card-body { margin-top: 6px; }
   .ud-card.is-folded .ud-card-body { display: none; }
   .ud-sub {
-    margin: 16px 0 8px;
+    margin: 14px 0 8px;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -99,22 +115,207 @@ strings: [user_dashboard]
     border: 1px solid var(--border-color);
     border-radius: 8px;
   }
-  .ud-active-roll { font-size: 0.76rem; color: var(--text-muted); }
-  .ud-fx-groups { display: flex; flex-direction: column; gap: 12px; }
-  .ud-group-title {
-    margin: 0 0 6px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  .ud-active-roll { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* Single-row horizontally scrolling colour swatch bar (matching Switch Lab) */
+  .ud-swatch-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 5px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--accent-color) 45%, var(--border-color)) transparent;
+  }
+  .ud-swatch-bar::-webkit-scrollbar { height: 5px; }
+  .ud-swatch-bar::-webkit-scrollbar-track { background: transparent; }
+  .ud-swatch-bar::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--accent-color) 40%, var(--border-color));
+    border-radius: 999px;
+  }
+  .ud-swatch {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 7px;
+    font: inherit;
+    font-size: 0.78rem;
     color: var(--text-muted);
+    background: var(--nav-bg);
+    border: 1px solid color-mix(in srgb, var(--border-color) 85%, transparent);
+    border-radius: 999px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.14s, color 0.14s, background-color 0.14s;
+  }
+  .ud-swatch:hover {
+    color: var(--text-main);
+    border-color: color-mix(in srgb, var(--accent-color) 60%, var(--border-color));
+    transform: none;
+  }
+  .ud-swatch[aria-checked="true"] {
+    color: var(--text-main);
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 18%, var(--nav-bg));
+  }
+  .ud-swatch:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-swatch-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex: none;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  /* Fill header row with compact Random pill */
+  .ud-section-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0 8px;
+  }
+  .ud-section-row .ud-sub { margin: 0; }
+  .ud-random-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.14s, color 0.14s, background-color 0.14s;
+  }
+  .ud-random-pill:hover {
+    color: var(--text-main);
+    border-color: color-mix(in srgb, var(--accent-color) 60%, var(--border-color));
+    transform: none;
+  }
+  .ud-random-pill[aria-checked="true"] {
+    color: var(--text-main);
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 18%, var(--nav-bg));
+  }
+  .ud-random-pill:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+  /* Category navigation bar: Left arrow + scrollable tabs + Right arrow */
+  .ud-cat-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .ud-cat-arrow {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.14s, opacity 0.14s, background-color 0.14s;
+  }
+  .ud-cat-arrow:hover:not(:disabled) {
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 14%, var(--nav-bg));
+    transform: none;
+  }
+  .ud-cat-arrow:disabled { opacity: 0.35; cursor: default; }
+  .ud-cat-arrow:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+  .ud-cat-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ud-cat-tabs::-webkit-scrollbar { display: none; }
+  .ud-cat-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 0.14s, color 0.14s, background-color 0.14s;
+  }
+  .ud-cat-tab:hover { color: var(--text-main); transform: none; }
+  .ud-cat-tab[aria-selected="true"] {
+    color: var(--text-main);
+    border-color: var(--accent-color);
+    background: color-mix(in srgb, var(--accent-color) 18%, var(--nav-bg));
+  }
+  .ud-cat-tab:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-cat-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    flex: none;
+  }
+
+  /* Slideable category viewport */
+  .ud-slider {
+    display: flex;
+    align-items: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    transition: height 0.2s ease;
+  }
+  .ud-slider::-webkit-scrollbar { display: none; }
+  .ud-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    padding: 2px 1px;
   }
   .ud-fx-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
     gap: 8px;
   }
-  /* One choice: its name, and a switch showing that fill (switched on, not a control) */
+
+  /* One fill choice: its name, and a switch showing that fill (switched on, not a control) */
   .ud-option {
     display: flex;
     align-items: center;
@@ -131,29 +332,18 @@ strings: [user_dashboard]
     border-radius: 8px;
     box-shadow: none;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
   .ud-option:hover { border-color: color-mix(in srgb, var(--accent-color) 60%, var(--border-color)); transform: none; }
   .ud-option[aria-checked="true"] {
     border-color: var(--accent-color);
-    background: color-mix(in srgb, var(--accent-color) 12%, var(--nav-bg));
+    background: color-mix(in srgb, var(--accent-color) 14%, var(--nav-bg));
   }
   .ud-option:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
   .ud-option-name { min-width: 0; overflow-wrap: anywhere; }
   .ud-option-name small { display: block; color: var(--text-muted); font-size: 0.72rem; }
   .ud-option .site-switch { pointer-events: none; }
-  .ud-paint {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 6px;
-    scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--accent-color) 45%, var(--border-color)) transparent;
-  }
-  .ud-paint .ud-option { flex: 0 0 auto; white-space: nowrap; }
-  .ud-paint .ud-option-name { overflow-wrap: normal; }
+
   .ud-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
   .ud-saved { font-size: 0.82rem; color: var(--text-muted); }
 </style>
@@ -185,51 +375,142 @@ strings: [user_dashboard]
       ['group_water',    ['still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep']],
     ];
     const PAINTS = [
-      'random', 'grad', 'light', 'dark', 'white',
-      'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver',
-      'toxic', 'lantern', 'phosphor', 'void',
+      ['random',     'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)'],
+      ['grad',       'linear-gradient(135deg, var(--text-main), var(--accent-color))'],
+      ['light',      'color-mix(in srgb, var(--accent-color) 65%, #fff)'],
+      ['dark',       'color-mix(in srgb, var(--accent-color) 35%, #000)'],
+      ['white',      '#ffffff'],
+      ['blue',       'linear-gradient(135deg, #e0f2fe, #38bdf8)'],
+      ['blood',      'linear-gradient(135deg, #ff6b6b, #9b0d18)'],
+      ['ember',      'linear-gradient(135deg, #fde047, #ea580c)'],
+      ['smoke',      'linear-gradient(135deg, #f8fafc, #475569)'],
+      ['frost-blue', 'linear-gradient(135deg, #ffffff, #0c3547)'],
+      ['silver',     'linear-gradient(135deg, #f8fafc, #64748b)'],
+      ['toxic',      'linear-gradient(135deg, #bef264, #15803d)'],
+      ['lantern',    'linear-gradient(135deg, #fef08a, #b45309)'],
+      ['phosphor',   'linear-gradient(135deg, #86efac, #14532d)'],
+      ['void',       'linear-gradient(135deg, #f0abfc, #581c87)'],
     ];
+
     const root = document.documentElement;
+    const slider = document.getElementById('ud-fx');
+    const tabsEl = document.getElementById('ud-cat-tabs');
+    const prevBtn = document.getElementById('ud-cat-prev');
+    const nextBtn = document.getElementById('ud-cat-next');
+    const paintEl = document.getElementById('ud-paint');
+
     const read = (key, fallback) => {
       try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
     };
     const keyName = (prefix, v) => `${prefix}_${v.replace(/-/g, '_')}`;
+    const esc = window.escapeHtml || ((s) => String(s));
+
     let fx = read('switch-fx', DEFAULT.fx);
     let paint = read('switch-paint', DEFAULT.paint);
-    const esc = window.escapeHtml || ((s) => String(s));
+
+    // Start on whichever category holds the currently selected fill
+    const findGroupIndex = (fillKey) => {
+      const idx = FILL_GROUPS.findIndex(([, items]) => items.includes(fillKey));
+      return idx >= 0 ? idx : 0;
+    };
+    let activeCat = findGroupIndex(fx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : fx);
+
     const preview = (attrs) =>
       `<span class="site-switch" ${attrs} aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>`;
-    const option = (kind, value, current, attrs) => {
-      const isDefault = DEFAULT[kind] === value;
-      return `<button type="button" class="ud-option" role="radio" data-kind="${kind}" data-value="${value}" aria-checked="${value === current}" tabindex="${value === current ? 0 : -1}">
-        <span class="ud-option-name">${esc(t(keyName(kind, value)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(attrs)}</button>`;
+
+    const fillOption = (value) => {
+      const isDefault = DEFAULT.fx === value;
+      const checked = value === fx;
+      return `<button type="button" class="ud-option" role="radio" data-kind="fx" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+        <span class="ud-option-name">${esc(t(keyName('fx', value)))}${isDefault ? `<small>${esc(t('default'))}</small>` : ''}</span>${preview(`data-switch-fx="${value}"`)}</button>`;
     };
+
     const updateActiveRoll = () => {
       const el = document.getElementById('ud-active-roll');
       if (!el) return;
-      if (fx === 'random' || paint === 'random') {
-        const curFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
-        const curPaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
-        el.textContent = `${t(keyName('fx', curFx))} · ${t(keyName('paint', curPaint))}`;
-      } else {
-        el.textContent = '';
+      const curFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
+      const curPaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
+      el.textContent = `${t(keyName('fx', curFx))} · ${t(keyName('paint', curPaint))}`;
+    };
+
+    const syncSliderHeight = () => {
+      const slide = slider.children[activeCat];
+      if (slide && slide.offsetHeight > 0) {
+        slider.style.height = `${slide.offsetHeight}px`;
       }
     };
-    const draw = () => {
-      const activeFx = root.getAttribute('data-switch-fx') || DEFAULT.fx;
-      const activePaint = root.getAttribute('data-switch-paint') || DEFAULT.paint;
-      const randomFxHtml = `<div class="ud-fx-grid">${option('fx', 'random', fx, `data-switch-fx="${activeFx}"`)}</div>`;
-      const groupsHtml = FILL_GROUPS.map(([gKey, items]) => `
-        <div>
-          <p class="ud-group-title">${esc(t(gKey))}</p>
-          <div class="ud-fx-grid">${items.map((f) => option('fx', f, fx, `data-switch-fx="${f}"`)).join('')}</div>
-        </div>`).join('');
-      document.getElementById('ud-fx').innerHTML = randomFxHtml + groupsHtml;
-      document.getElementById('ud-paint').innerHTML = PAINTS.map((p) =>
-        option('paint', p, paint, `data-switch-paint="${p === 'random' ? activePaint : p}"`)
-      ).join('');
-      updateActiveRoll();
+
+    const updateCatChrome = () => {
+      const tabs = tabsEl.querySelectorAll('.ud-cat-tab');
+      tabs.forEach((tab, i) => {
+        const isCurrent = i === activeCat;
+        tab.setAttribute('aria-selected', String(isCurrent));
+        tab.tabIndex = isCurrent ? 0 : -1;
+      });
+      prevBtn.disabled = activeCat <= 0;
+      nextBtn.disabled = activeCat >= FILL_GROUPS.length - 1;
+      // Gently keep the active tab visible inside the horizontal tab strip
+      const activeTab = tabs[activeCat];
+      if (activeTab) {
+        const left = activeTab.offsetLeft - tabsEl.clientWidth / 2 + activeTab.clientWidth / 2;
+        tabsEl.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+      syncSliderHeight();
     };
+
+    const goToCategory = (index, instant = false) => {
+      activeCat = Math.max(0, Math.min(FILL_GROUPS.length - 1, index));
+      const slide = slider.children[activeCat];
+      if (slide) {
+        slider.scrollTo({
+          left: slide.offsetLeft,
+          behavior: instant ? 'auto' : 'smooth',
+        });
+      }
+      updateCatChrome();
+    };
+
+    const draw = (instantScroll = false) => {
+      const prevPaintScroll = paintEl.scrollLeft;
+
+      // 1. Colour swatch bar at top
+      paintEl.innerHTML = PAINTS.map(([p, dotBg]) => {
+        const checked = p === paint;
+        return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${p}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+          <span class="ud-swatch-dot" style="background:${dotBg}"></span>
+          <span>${esc(t(keyName('paint', p)))}</span>
+        </button>`;
+      }).join('');
+      paintEl.scrollLeft = prevPaintScroll;
+
+      // 2. Random fill shortcut pill in Fill header
+      document.getElementById('ud-fx-random').innerHTML = `
+        <button type="button" class="ud-random-pill" role="radio" data-kind="fx" data-value="random" aria-checked="${fx === 'random'}">
+          <span class="ud-swatch-dot" style="background:conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)"></span>
+          <span>${esc(t('fx_random'))}</span>
+        </button>`;
+
+      // 3. Category tabs (with subtle dot marking whichever category contains the selected fill)
+      tabsEl.innerHTML = FILL_GROUPS.map(([gKey, items], i) => {
+        const hasSelected = items.includes(fx);
+        return `<button type="button" class="ud-cat-tab" role="tab" data-cat-idx="${i}" aria-selected="${i === activeCat}">
+          <span>${esc(t(gKey))}</span>${hasSelected ? '<span class="ud-cat-dot" aria-hidden="true"></span>' : ''}
+        </button>`;
+      }).join('');
+
+      // 4. Slideable category panels
+      slider.innerHTML = FILL_GROUPS.map(([, items]) => `
+        <div class="ud-slide">
+          <div class="ud-fx-grid">${items.map((f) => fillOption(f)).join('')}</div>
+        </div>`).join('');
+
+      updateActiveRoll();
+      requestAnimationFrame(() => goToCategory(activeCat, true));
+      if (!instantScroll) {
+        // Keep active colour pill in view on first load without jumping vertically
+      }
+    };
+
     const save = () => {
       try {
         localStorage.setItem('switch-fx', fx);
@@ -244,38 +525,75 @@ strings: [user_dashboard]
         root.setAttribute('data-switch-fx', fx === 'random' ? DEFAULT.fx : fx);
         root.setAttribute('data-switch-paint', paint === 'random' ? DEFAULT.paint : paint);
       }
-      draw();
+      draw(true);
       const tryIt = document.getElementById('ud-try');
       if (tryIt.checked) {
         tryIt.checked = false;
         requestAnimationFrame(() => requestAnimationFrame(() => (tryIt.checked = true)));
       }
     };
+
     const pick = (b) => {
       if (b.dataset.kind === 'fx') fx = b.dataset.value;
       else paint = b.dataset.value;
       save();
-      document.querySelector(`.ud-option[data-kind="${b.dataset.kind}"][data-value="${b.dataset.value}"]`)?.focus();
+      document.querySelector(`[data-kind="${b.dataset.kind}"][data-value="${b.dataset.value}"]`)?.focus({ preventScroll: true });
     };
+
     document.getElementById('ud-body').addEventListener('click', (e) => {
-      const b = e.target.closest('.ud-option');
+      const catTab = e.target.closest('.ud-cat-tab');
+      if (catTab) {
+        goToCategory(Number(catTab.dataset.catIdx));
+        return;
+      }
+      const b = e.target.closest('[data-kind][data-value]');
       if (b) pick(b);
     });
+
+    prevBtn.addEventListener('click', () => goToCategory(activeCat - 1));
+    nextBtn.addEventListener('click', () => goToCategory(activeCat + 1));
+
+    // Sync active category tab when the user swipes horizontally on touch screens
+    let scrollTimer;
+    slider.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const w = slider.clientWidth || 1;
+        const idx = Math.round(slider.scrollLeft / w);
+        if (idx !== activeCat && idx >= 0 && idx < FILL_GROUPS.length) {
+          activeCat = idx;
+          updateCatChrome();
+        }
+      }, 80);
+    }, { passive: true });
+
+    window.addEventListener('resize', syncSliderHeight);
+
     document.getElementById('ud-body').addEventListener('keydown', (e) => {
-      const b = e.target.closest('.ud-option');
+      const b = e.target.closest('[data-kind][data-value]');
       if (!b || !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return;
       e.preventDefault();
       const container = b.closest('[role="radiogroup"]');
-      const group = [...container.querySelectorAll('.ud-option')];
+      if (!container) return;
+      const group = [...container.querySelectorAll('[data-kind][data-value]')];
       const step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-      pick(group[(group.indexOf(b) + step + group.length) % group.length]);
+      const next = group[(group.indexOf(b) + step + group.length) % group.length];
+      if (next) {
+        if (next.dataset.kind === 'fx' && next.dataset.value !== 'random') {
+          activeCat = findGroupIndex(next.dataset.value);
+        }
+        pick(next);
+      }
     });
+
     document.getElementById('ud-reset').addEventListener('click', () => {
       fx = DEFAULT.fx;
       paint = DEFAULT.paint;
+      activeCat = findGroupIndex(DEFAULT.fx);
       save();
     });
-    draw();
+
+    draw(false);
 
     // Show/Hide the Appearance card, remembered on this device (like the dashboard's cards)
     const FOLD_KEY = 'user-dashboard-folded';
@@ -287,6 +605,7 @@ strings: [user_dashboard]
       btn.setAttribute('aria-expanded', String(!folded));
       btn.setAttribute('aria-label', label);
       btn.title = label;
+      if (!folded) requestAnimationFrame(syncSliderHeight);
     };
     const foldedList = () => {
       try { return JSON.parse(localStorage.getItem(FOLD_KEY)) || []; } catch (e) { return []; }
