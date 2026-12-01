@@ -212,8 +212,8 @@ strings: [user_dashboard]
   }
   .ud-demo-toggle.is-on {
     background: var(--fx-track, color-mix(in srgb, var(--accent-color) 25%, var(--surface-card)));
-    color: var(--text-main);
-    border-color: color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    color: var(--fx-fg, var(--text-main));
+    border-color: var(--fx-border, color-mix(in srgb, var(--accent-color) 45%, var(--border-color)));
   }
   .ud-demo-primary {
     display: inline-flex;
@@ -223,9 +223,9 @@ strings: [user_dashboard]
     font: inherit;
     font-size: 0.84rem;
     font-weight: 600;
-    color: var(--text-main);
+    color: var(--fx-fg, var(--text-main));
     background: var(--fx-track, color-mix(in srgb, var(--accent-color) 32%, var(--surface-card)));
-    border: 1px solid color-mix(in srgb, var(--accent-color) 65%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 65%, var(--border-color)));
     border-radius: 8px;
     cursor: pointer;
   }
@@ -239,11 +239,11 @@ strings: [user_dashboard]
     padding: 4px 10px;
     gap: 2px;
     border-radius: 10px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 55%, var(--border-color)));
     font-size: 0.69rem;
     font-weight: 600;
     line-height: 1.1;
-    color: var(--accent-text);
+    color: var(--fx-fg, var(--accent-text));
     background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 16%, var(--surface-card)));
   }
   /* Compact element previews inside each Fill option card */
@@ -255,11 +255,11 @@ strings: [user_dashboard]
     width: 40px;
     height: 22px;
     border-radius: 5px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 45%, var(--border-color)));
     background-color: var(--fx-track, var(--card-bg-solid));
     font-size: 0.64rem;
     font-weight: 700;
-    color: var(--accent-text);
+    color: var(--fx-fg, var(--accent-text));
   }
   .ud-mini-primary {
     flex: none;
@@ -269,11 +269,11 @@ strings: [user_dashboard]
     width: 42px;
     height: 22px;
     border-radius: 7px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 70%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 70%, var(--border-color)));
     background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 32%, var(--nav-bg)));
     font-size: 0.64rem;
     font-weight: 700;
-    color: var(--text-main);
+    color: var(--fx-fg, var(--text-main));
   }
   .ud-mini-nav {
     flex: none;
@@ -283,9 +283,9 @@ strings: [user_dashboard]
     width: 28px;
     height: 26px;
     border-radius: 7px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 55%, var(--border-color)));
     background-color: var(--fx-track, color-mix(in srgb, var(--accent-color) 16%, var(--surface-card)));
-    color: var(--accent-color);
+    color: var(--fx-fg, var(--accent-color));
   }
   .ud-mini-pill {
     flex: none;
@@ -295,7 +295,7 @@ strings: [user_dashboard]
     height: 22px;
     padding: 0 7px 0 3px;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 45%, var(--border-color)));
     background-color: var(--fx-track, color-mix(in srgb, var(--nav-bg) 85%, transparent));
   }
   .ud-mini-avatar {
@@ -317,10 +317,10 @@ strings: [user_dashboard]
     gap: 7px;
     padding: 4px 11px 4px 5px;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 45%, var(--border-color));
+    border: 1px solid var(--fx-border, color-mix(in srgb, var(--accent-color) 45%, var(--border-color)));
     font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text-main);
+    color: var(--fx-fg, var(--text-main));
     background: var(--fx-track, var(--surface-card));
   }
   .ud-demo-avatar {
