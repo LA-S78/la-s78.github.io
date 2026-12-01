@@ -44,20 +44,26 @@
       root.setAttribute('data-switch-scope', scope);
       root.setAttribute('data-switch-fx', fx);
       root.setAttribute('data-switch-paint', paint);
-      const rolls = { fx, paint, slots: {} };
+      const rolls = { scope, fx, paint, slots: {} };
       for (const s of SLOTS) {
-        const sFx = resolveChoice(localStorage.getItem(`switch-fx-${s}`), fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
-        const sPaint = resolveChoice(localStorage.getItem(`switch-paint-${s}`), paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
-        root.setAttribute(`data-fx-${s}`, sFx);
-        root.setAttribute(`data-paint-${s}`, sPaint);
-        rolls.slots[s] = { fx: sFx, paint: sPaint };
+        if (scope === 'individual') {
+          const sFx = resolveChoice(localStorage.getItem(`switch-fx-${s}`), fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
+          const sPaint = resolveChoice(localStorage.getItem(`switch-paint-${s}`), paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
+          root.setAttribute(`data-fx-${s}`, sFx);
+          root.setAttribute(`data-paint-${s}`, sPaint);
+          rolls.slots[s] = { fx: sFx, paint: sPaint };
+        } else {
+          root.removeAttribute(`data-fx-${s}`);
+          root.removeAttribute(`data-paint-${s}`);
+          rolls.slots[s] = { fx, paint };
+        }
       }
       return rolls;
     } catch (e) {
       root.setAttribute('data-switch-scope', 'linked');
       root.setAttribute('data-switch-fx', 'bubbles');
       root.setAttribute('data-switch-paint', 'grad');
-      return { fx: 'bubbles', paint: 'grad', slots: {} };
+      return { scope: 'linked', fx: 'bubbles', paint: 'grad', slots: {} };
     }
   };
   window.applySwitchPrefs();
