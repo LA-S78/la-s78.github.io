@@ -168,30 +168,129 @@ html[data-theme="miasma"] {
   --status-bar: #3a203b;
 }
 
-/* Temporary Seasonal Theme 4: Christmas (Holly Crimson, Evergreen Pine & Candlelit Gold)
+/* Temporary Seasonal Theme 4: Christmas (Festive Gold, Holly Red, Emerald & Ice Blue)
    Remove this block (and the matching block in 25-atmospherics-effects.css + js/main.js)
    after the holiday season. */
 html[data-theme="christmas"] {
-  --active-theme: 185, 42, 52;
-  --active-theme-bright: 214, 72, 76;
-  --active-theme-vivid: 244, 152, 146;
-  --active-theme-hex: 212, 83, 83;
-  --lantern-filter: contrast(1.25) brightness(1.06) saturate(1.38) hue-rotate(235deg);
-  --status-bar: #16211b;
+  --xmas-red: #f43f5e;
+  --xmas-red-bright: #fb7185;
+  --xmas-green: #22c55e;
+  --xmas-green-bright: #4ade80;
+  --xmas-gold: #fbbf24;
+  --xmas-gold-bright: #fde68a;
+  --xmas-ice: #38bdf8;
+  --xmas-ice-bright: #7dd3fc;
 
-  /* Deep evergreen pine surfaces so crimson accents and pine backgrounds blend cleanly */
-  --bg-color: #101a15;
-  --nav-bg: #0b130f;
-  --card-bg-solid: #192620;
-  --card-bg: color-mix(in srgb, var(--card-bg-solid) 86%, transparent);
-  --surface-dark: #060a08;
-  --surface-elevated: #0c130f;
-  --surface-card: #121d18;
-  --border-color: color-mix(in srgb, rgb(var(--active-theme)) 30%, #2d4739);
+  --active-theme: 251, 191, 36;
+  --active-theme-bright: 253, 224, 71;
+  --active-theme-vivid: 254, 240, 138;
+  --active-theme-hex: 251, 191, 36;
+  --lantern-filter: contrast(1.18) brightness(1.12) saturate(1.35) hue-rotate(275deg);
+  --status-bar: #0f2930;
 
-  /* Holly crimson for headings/icons, candlelit gold for small accent text/links */
-  --accent-color: #d45353;
-  --accent-text: #ebc47c;
-  --text-main: #e6e1d6;
-  --text-muted: #9eb0a5;
+  /* Rich winter-night spruce & twilight-blue surfaces */
+  --bg-color: #0d2329;
+  --nav-bg: #0b1e24;
+  --card-bg-solid: #133138;
+  --card-bg: color-mix(in srgb, var(--card-bg-solid) 88%, transparent);
+  --surface-dark: #07151a;
+  --surface-elevated: #0e262d;
+  --surface-card: #102a30;
+  --border-color: #255a66;
+
+  /* Bright festive gold headings & crisp snow-white text */
+  --accent-color: var(--xmas-gold);
+  --accent-text: var(--xmas-gold-bright);
+  --text-main: #f8fafc;
+  --text-muted: #a8c7d1;
+}
+
+/* Festive header gradient + twinkling multi-colour fairy lights along the bottom edge */
+html[data-theme="christmas"] .lantern-header {
+  background-color: #0b1e24;
+  background-image:
+    radial-gradient(circle 280px at 18% 25%, rgba(244, 63, 94, 0.24), transparent 70%),
+    radial-gradient(circle 320px at 52% 15%, rgba(251, 191, 36, 0.22), transparent 72%),
+    radial-gradient(circle 280px at 84% 25%, rgba(34, 197, 94, 0.24), transparent 70%),
+    linear-gradient(180deg, #0d2530 0%, #0b1e24 100%);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+html[data-theme="christmas"] .debossed-title {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.45), 0 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+html[data-theme="christmas"] .subtitle {
+  color: var(--xmas-gold-bright);
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+}
+
+/* Content panes: rich frosted winter glass with subtle festive top sheen */
+html[data-theme="christmas"] .content-pane {
+  background:
+    linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, transparent 48px),
+    color-mix(in srgb, var(--surface-card) 88%, transparent);
+  border-color: color-mix(in srgb, var(--xmas-ice) 32%, var(--border-color));
+}
+
+html[data-theme="christmas"] .content-pane h2:first-child {
+  color: var(--xmas-gold);
+  border-bottom-color: color-mix(in srgb, var(--xmas-gold) 45%, var(--border-color)) !important;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.22);
+}
+
+/* Pinned cards: alternate Holly Red, Festive Gold, Emerald Green, and Ice Blue */
+html[data-theme="christmas"] .pinned-card:nth-child(4n+1) { border-top-color: var(--xmas-red); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+1) .nav-icon-svg { stroke: var(--xmas-red-bright); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+2) { border-top-color: var(--xmas-gold); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+2) .nav-icon-svg { stroke: var(--xmas-gold); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+3) { border-top-color: var(--xmas-green); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+3) .nav-icon-svg { stroke: var(--xmas-green-bright); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+4) { border-top-color: var(--xmas-ice); }
+html[data-theme="christmas"] .pinned-card:nth-child(4n+4) .nav-icon-svg { stroke: var(--xmas-ice-bright); }
+
+/* Directory cards & Guide cards: colourful festive accents per card */
+html[data-theme="christmas"] .dir-card:nth-child(4n+1),
+html[data-theme="christmas"] .guide-card:nth-child(4n+1) {
+  border-left: 3px solid var(--xmas-red);
+}
+html[data-theme="christmas"] .dir-card:nth-child(4n+1) .nav-icon-svg,
+html[data-theme="christmas"] .guide-card:nth-child(4n+1) .nav-icon-svg { stroke: var(--xmas-red-bright); }
+html[data-theme="christmas"] .dir-card:nth-child(4n+1) .dir-arrow { color: var(--xmas-red-bright); }
+
+html[data-theme="christmas"] .dir-card:nth-child(4n+2),
+html[data-theme="christmas"] .guide-card:nth-child(4n+2) {
+  border-left: 3px solid var(--xmas-green);
+}
+html[data-theme="christmas"] .dir-card:nth-child(4n+2) .nav-icon-svg,
+html[data-theme="christmas"] .guide-card:nth-child(4n+2) .nav-icon-svg { stroke: var(--xmas-green-bright); }
+html[data-theme="christmas"] .dir-card:nth-child(4n+2) .dir-arrow { color: var(--xmas-green-bright); }
+
+html[data-theme="christmas"] .dir-card:nth-child(4n+3),
+html[data-theme="christmas"] .guide-card:nth-child(4n+3) {
+  border-left: 3px solid var(--xmas-gold);
+}
+html[data-theme="christmas"] .dir-card:nth-child(4n+3) .nav-icon-svg,
+html[data-theme="christmas"] .guide-card:nth-child(4n+3) .nav-icon-svg { stroke: var(--xmas-gold); }
+html[data-theme="christmas"] .dir-card:nth-child(4n+3) .dir-arrow { color: var(--xmas-gold); }
+
+html[data-theme="christmas"] .dir-card:nth-child(4n+4),
+html[data-theme="christmas"] .guide-card:nth-child(4n+4) {
+  border-left: 3px solid var(--xmas-ice);
+}
+html[data-theme="christmas"] .dir-card:nth-child(4n+4) .nav-icon-svg,
+html[data-theme="christmas"] .guide-card:nth-child(4n+4) .nav-icon-svg { stroke: var(--xmas-ice-bright); }
+html[data-theme="christmas"] .dir-card:nth-child(4n+4) .dir-arrow { color: var(--xmas-ice-bright); }
+
+/* Footer nav icons: festive multi-colour icons when not active */
+html[data-theme="christmas"] footer .nav-item:nth-child(1):not(.active) .nav-icon-svg { stroke: var(--xmas-gold); }
+html[data-theme="christmas"] footer .nav-item:nth-child(2):not(.active) .nav-icon-svg { stroke: var(--xmas-red-bright); }
+html[data-theme="christmas"] footer .nav-item:nth-child(3):not(.active) .nav-icon-svg { stroke: var(--xmas-green-bright); }
+html[data-theme="christmas"] footer .nav-item:nth-child(4):not(.active) .nav-icon-svg { stroke: var(--xmas-ice-bright); }
+html[data-theme="christmas"] footer .nav-item:nth-child(5):not(.active) .nav-icon-svg { stroke: var(--xmas-red-bright); }
+
+html[data-theme="christmas"] .search-bar {
+  background-color: color-mix(in srgb, #0b1e24 78%, transparent);
+  border-color: color-mix(in srgb, var(--xmas-ice) 40%, var(--border-color));
 }

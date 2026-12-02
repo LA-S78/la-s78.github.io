@@ -41,7 +41,7 @@
     default: 'rgb(35, 120, 45)',
     sanctuary: 'rgb(230, 160, 80)',
     miasma: 'rgb(140, 50, 180)',
-    christmas: 'rgb(185, 42, 52)',
+    christmas: 'rgb(251, 191, 36)',
   };
 
   function enforceThemeState() {
