@@ -41,11 +41,12 @@
     default: 'rgb(35, 120, 45)',
     sanctuary: 'rgb(230, 160, 80)',
     miasma: 'rgb(140, 50, 180)',
-    christmas: 'rgb(251, 191, 36)',
   };
 
   function enforceThemeState() {
-    const savedTheme = localStorage.getItem('site-theme') || 'default';
+    const rawTheme = localStorage.getItem('site-theme') || 'default';
+    const savedTheme = themeColors[rawTheme] ? rawTheme : 'default';
+    if (rawTheme !== savedTheme) localStorage.setItem('site-theme', savedTheme);
     const root = document.documentElement;
 
     if (root.getAttribute('data-theme') !== savedTheme) {
@@ -894,7 +895,7 @@
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
-      const themes = ['default', 'sanctuary', 'miasma', 'christmas'];
+      const themes = ['default', 'sanctuary', 'miasma'];
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
       let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
       applyTheme(themes[nextIndex]);
