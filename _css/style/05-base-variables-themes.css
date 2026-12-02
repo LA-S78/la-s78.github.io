@@ -168,3 +168,30 @@ html[data-theme="miasma"] {
   --status-bar: #3a203b;
 }
 
+/* Temporary Seasonal Theme 4: Christmas (Holly Crimson, Evergreen Pine & Candlelit Gold)
+   Remove this block (and the matching block in 25-atmospherics-effects.css + js/main.js)
+   after the holiday season. */
+html[data-theme="christmas"] {
+  --active-theme: 185, 42, 52;
+  --active-theme-bright: 214, 72, 76;
+  --active-theme-vivid: 244, 152, 146;
+  --active-theme-hex: 212, 83, 83;
+  --lantern-filter: contrast(1.25) brightness(1.06) saturate(1.38) hue-rotate(235deg);
+  --status-bar: #16211b;
+
+  /* Deep evergreen pine surfaces so crimson accents and pine backgrounds blend cleanly */
+  --bg-color: #101a15;
+  --nav-bg: #0b130f;
+  --card-bg-solid: #192620;
+  --card-bg: color-mix(in srgb, var(--card-bg-solid) 86%, transparent);
+  --surface-dark: #060a08;
+  --surface-elevated: #0c130f;
+  --surface-card: #121d18;
+  --border-color: color-mix(in srgb, rgb(var(--active-theme)) 30%, #2d4739);
+
+  /* Holly crimson for headings/icons, candlelit gold for small accent text/links */
+  --accent-color: #d45353;
+  --accent-text: #ebc47c;
+  --text-main: #e6e1d6;
+  --text-muted: #9eb0a5;
+}

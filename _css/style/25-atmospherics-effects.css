@@ -140,3 +140,50 @@
   display: none;
 }
 
+/* Temporary Seasonal Theme 4: Christmas — turn header dust motes into soft falling snow
+   with occasional warm candlelit gold sparkles. */
+@keyframes christmas-snowfall {
+  0% {
+    transform: translate(-50%, -18px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(calc(-50% + 14px), 88px);
+    opacity: 0;
+  }
+}
+
+html[data-theme="christmas"] .mote {
+  background: #f0f9ff;
+  box-shadow: 0 0 5px 1px rgba(224, 242, 254, 0.75);
+  width: 4px;
+  height: 4px;
+  animation: christmas-snowfall 7.5s infinite linear;
+}
+html[data-theme="christmas"] .mote:nth-child(3n) {
+  width: 2.5px;
+  height: 2.5px;
+  animation-duration: 5.5s;
+  opacity: 0.55;
+}
+html[data-theme="christmas"] .mote:nth-child(5n) {
+  background: #fde68a;
+  box-shadow: 0 0 6px 1.5px rgba(250, 204, 21, 0.65);
+  width: 3.5px;
+  height: 3.5px;
+  animation-duration: 9.5s;
+}
+html[data-theme="christmas"] .mote:nth-child(7n) {
+  animation-duration: 6.8s;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="christmas"] .mote {
+    animation: none !important;
+  }
+}
