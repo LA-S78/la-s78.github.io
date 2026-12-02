@@ -818,6 +818,24 @@ strings: [user_dashboard]
         if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
       }
       drawAll();
+    if (window.refreshSiteAppearanceDefault && !hasPersonalFx && !hasPersonalPaint && !hasPersonalScope) {
+      window.refreshSiteAppearanceDefault().then((def) => {
+        if (!def) return;
+        locked = def.scope !== 'individual';
+        masterFx = def.fx || DEFAULT.fx;
+        masterPaint = def.paint || DEFAULT.paint;
+        for (const [elKey] of ELEMENTS) {
+          if (elKey === 'switch') {
+            elState[elKey] = { fx: masterFx, paint: masterPaint };
+          } else {
+            const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
+            elState[elKey] = { fx: sp.fx || masterFx, paint: sp.paint || masterPaint };
+          }
+        }
+        activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
+        drawAll();
+      });
+    }
     };
 
     const goToCategory = (idx) => {
@@ -988,6 +1006,7 @@ strings: [user_dashboard]
           } else {
             if (data.appearance) {
               try { localStorage.setItem('site-appearance-default', JSON.stringify(data.appearance)); } catch (e) {}
+              if (window.applySwitchPrefs) window.applySwitchPrefs();
             }
             statusEl.textContent = t('default_updated');
           }

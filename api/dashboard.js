@@ -147,7 +147,13 @@ async function respond(req, res) {
       updatedAt: Date.now(),
       updatedBy: session.name || String(session.uid || ''),
     };
-    await updateGist({ 'site-appearance.json': payload });
+    await updateGist(
+      () => ({
+        files: { 'site-appearance.json': payload },
+        description: `Update site appearance default (${payload.updatedBy || 'Steward'})`,
+      }),
+      { gist },
+    );
     return res.status(200).json({ ok: true, appearance: payload });
   }
 

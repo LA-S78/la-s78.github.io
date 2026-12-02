@@ -148,12 +148,7 @@
       })
       .catch(() => null);
   };
-  try {
-    if (!sessionStorage.getItem('site-appearance-fetched')) {
-      sessionStorage.setItem('site-appearance-fetched', '1');
-      window.refreshSiteAppearanceDefault();
-    }
-  } catch (e) {}
+  window.refreshSiteAppearanceDefault();
 
   document.addEventListener('turbo:before-render', () => {
     try {

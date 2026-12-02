@@ -79,7 +79,7 @@ export default async function handler(req, res) {
     try {
       const gist = await readGist();
       const saved = gistJson(gist, 'site-appearance.json', null);
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({ appearance: saved || null });
     } catch (error) {
       console.error('Error loading site-appearance.json:', error);
