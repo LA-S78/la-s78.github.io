@@ -168,3 +168,28 @@ html[data-theme="miasma"] {
   --status-bar: #3a203b;
 }
 
+/* Theme 4: Frost Blue (Glacial Cerulean, Frost Sky & Ice White) */
+html[data-theme="frost"] {
+  --active-theme: 46, 148, 198;
+  --active-theme-bright: 112, 200, 242;
+  --active-theme-vivid: 212, 242, 255;
+  --active-theme-hex: 112, 200, 242;
+  --lantern-filter: contrast(1.25) brightness(1.08) saturate(1.3) hue-rotate(78deg);
+  --status-bar: #0d1e28;
+
+  /* Cool arctic-slate base neutrals so blue mixes cleanly instead of muddying with brown */
+  --bg-color: color-mix(in srgb, rgb(var(--active-theme)) 10%, #0f1820);
+  --nav-bg: color-mix(in srgb, rgb(var(--active-theme)) 10%, #091117);
+  --card-bg-solid: color-mix(in srgb, rgb(var(--active-theme)) 12%, #182733);
+  --card-bg: color-mix(in srgb, var(--card-bg-solid) 86%, transparent);
+  --border-color: color-mix(in srgb, rgb(var(--active-theme)) 30%, #243b4a);
+
+  --surface-dark: color-mix(in srgb, rgb(var(--active-theme)) 8%, #050a0e);
+  --surface-elevated: color-mix(in srgb, rgb(var(--active-theme)) 8%, #0a131a);
+  --surface-card: color-mix(in srgb, rgb(var(--active-theme)) 10%, #0e1b24);
+
+  --text-main: #e4f0f7;
+  --text-muted: #94aebf;
+  --accent-color: color-mix(in srgb, rgb(var(--active-theme-bright)) 75%, #bae6fd);
+  --accent-text: color-mix(in srgb, var(--accent-color) 78%, var(--text-main));
+}

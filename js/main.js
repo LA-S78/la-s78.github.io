@@ -41,6 +41,7 @@
     default: 'rgb(35, 120, 45)',
     sanctuary: 'rgb(230, 160, 80)',
     miasma: 'rgb(140, 50, 180)',
+    frost: 'rgb(46, 148, 198)',
   };
 
   function enforceThemeState() {
@@ -895,7 +896,7 @@
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
-      const themes = ['default', 'sanctuary', 'miasma'];
+      const themes = ['default', 'sanctuary', 'miasma', 'frost'];
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
       let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
       applyTheme(themes[nextIndex]);

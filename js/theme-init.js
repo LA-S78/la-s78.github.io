@@ -1,4 +1,20 @@
 (function () {
+  // Seasonal Frost Blue greeting: switches visitors to 'frost' once per Christmas period
+  // (Dec 1 – Jan 5) before first paint, while letting them freely switch back afterwards.
+  try {
+    const now = new Date();
+    const m = now.getMonth(); // 11 = Dec, 0 = Jan
+    const d = now.getDate();
+    if (m === 11 || (m === 0 && d <= 5)) {
+      const seasonYear = m === 0 ? now.getFullYear() - 1 : now.getFullYear();
+      const promoKey = `site-theme-frost-xmas-${seasonYear}`;
+      if (!localStorage.getItem(promoKey)) {
+        localStorage.setItem('site-theme', 'frost');
+        localStorage.setItem(promoKey, '1');
+      }
+    }
+  } catch (e) {}
+
   const savedTheme = localStorage.getItem('site-theme') || 'default';
 
   // Keeps the CSS theme state snappy
