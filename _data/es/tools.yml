@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno animado y su color. Guardado en este dispositivo.'
+  appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activos: el relleno móvil y su color. Guardado en este dispositivo.'
   seasonal_themes: 'Temas de temporada'
   seasonal_note: 'En Navidad, Halloween y otras temporadas el sitio se decora y puede cambiar a un tema de temporada. Tu tema vuelve cuando termina la temporada.'
   try_it: Probar
@@ -1345,29 +1345,29 @@ user_dashboard:
   reset: Predeterminado
   saved: Guardado en este dispositivo.
   not_saved: Este navegador no permitió que el sitio lo guardara.
-  fx_still: Quieto
+  fx_still: Estático
   fx_bubbles: Burbujas
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
   fx_arc: Arco eléctrico
-  fx_waves: Olas
+  fx_waves: Ondas
   fx_tide: Marea
   fx_calm: Superficie en calma
-  fx_ripple: Luz con ondas
-  fx_deep: Agua profunda
+  fx_ripple: Luz ondulada
+  fx_deep: Aguas profundas
   fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
   fx_random: Aleatorio
-  fx_flame_flow: Fuego a presión
-  fx_smoke_flow: Humo a presión
+  fx_flame_flow: Fuego presurizado
+  fx_smoke_flow: Humo presurizado
   fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
   fx_blizzard: Ráfaga de ventisca
   fx_crystal: Cristal de escarcha
-  fx_drift: Deriva de nieve
+  fx_drift: Deriva de polvo
   fx_radar: Ping de radar
-  fx_spores: Esporas de plaga
+  fx_spores: Esporas de la plaga
   fx_static: Estática de radio
   fx_molten: Fundido
   fx_ashfall: Caída de ceniza
@@ -1388,15 +1388,15 @@ user_dashboard:
   paint_frost_blue: Azul escarcha
   paint_silver: Plata hielo
   paint_toxic: Tóxico
-  paint_lantern: Dorado linterna
+  paint_lantern: Oro linterna
   paint_phosphor: Fósforo
   paint_void: Violeta vacío
   element_label: Elemento
   el_switch: Interruptores
-  el_toggle: Conmutadores de barra
+  el_toggle: Alternadores de barra
   el_primary: Botones principales
   el_nav: Navegación inferior
-  el_pill: Etiqueta de cuenta
+  el_pill: Pastilla de cuenta
   link_elements: Bloquear a un estilo de tema
   save: Guardar
   unsaved: Cambios sin guardar

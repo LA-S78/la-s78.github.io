@@ -1343,55 +1343,55 @@ sheet_list:
   change: Где находится список в вашей таблице
   linked: "{tab}, ячейки {range}"
 user_dashboard:
-  page_title: Панель управления
+  page_title: Панель пользователя
   intro: Ваши настройки сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть панель управления.
+  sign_in_needed: Войдите через Discord, чтобы увидеть панель пользователя.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включённом состоянии: анимированная заливка и её цвет. Сохраняется на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: движущаяся заливка и её цвет. Сохраняется на этом устройстве.'
   seasonal_themes: 'Сезонные темы'
   seasonal_note: 'На Рождество, Хэллоуин и в другие праздники сайт украшается и может переключиться на сезонную тему. Ваша тема вернётся после окончания праздника.'
   try_it: Попробовать
-  fill: Заполнение
+  fill: Заливка
   colour: Цвет
   default: По умолчанию
   reset: По умолчанию
   saved: Сохранено на этом устройстве.
-  not_saved: Браузер не позволил сайту сохранить это.
+  not_saved: Браузер не позволил сайту сохранить данные.
   fx_still: Статично
   fx_bubbles: Пузырьки
   fx_heartbeat: Сердцебиение
-  fx_settle: Оседание
+  fx_settle: Успокоение
   fx_filament: Нить фонаря
-  fx_arc: Электрическая дуга
+  fx_arc: Живая дуга
   fx_waves: Волны
   fx_tide: Прилив
-  fx_calm: Спокойная поверхность
+  fx_calm: Спокойная гладь
   fx_ripple: Рябь
   fx_deep: Глубокая вода
   fx_caustic: Каустика
   fx_sweep: Вспышка света
   fx_random: Случайно
-  fx_flame_flow: Огонь под давлением
-  fx_smoke_flow: Дым под давлением
+  fx_flame_flow: Напор пламени
+  fx_smoke_flow: Напор дыма
   fx_ember_swirl: Вихрь углей
   fx_flurry: Легкая метель
-  fx_blizzard: Порывы бурана
+  fx_blizzard: Порыв вьюги
   fx_crystal: Кристалл инея
-  fx_drift: Снежный нанос
+  fx_drift: Снежный занос
   fx_radar: Сигнал радара
-  fx_spores: Споры чумы
+  fx_spores: Споры Plague
   fx_static: Радиопомехи
   fx_molten: Расплав
-  fx_ashfall: Пепелопад
-  group_fire: Огонь и Дым
-  group_tactical: Тактика и Чума
-  group_energy: Энергия и Импульс
-  group_snow: Снег и Зима
-  group_water: Основы и Вода
-  paint_random: Случайный
+  fx_ashfall: Пеплопад
+  group_fire: Огонь и дым
+  group_tactical: Тактика и Plague
+  group_energy: Энергия и импульс
+  group_snow: Снег и зима
+  group_water: Основы и вода
+  paint_random: Случайно
   paint_grad: Градиент
   paint_light: Светлая тема
   paint_dark: Темная тема
@@ -1399,7 +1399,7 @@ user_dashboard:
   paint_blue: Электрический синий
   paint_blood: Кроваво-красный
   paint_ember: Угольно-оранжевый
-  paint_smoke: Пепельно-серый
+  paint_smoke: Пепел и дым
   paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
@@ -1408,14 +1408,14 @@ user_dashboard:
   paint_void: Фиолетовая пустота
   element_label: Элемент
   el_switch: Переключатели
-  el_toggle: Тумблеры панели
+  el_toggle: Тумблеры панели инструментов
   el_primary: Основные кнопки
   el_nav: Нижняя навигация
-  el_pill: Панель аккаунта
+  el_pill: Таблетка профиля
   link_elements: Привязать к одному стилю темы
   save: Сохранить
   unsaved: Несохраненные изменения
   update_default: Обновить стандартные
-  updating_default: Обновление стандартных настроек…
-  default_updated: Стандартные настройки обновлены.
-  default_update_failed: Не удалось обновить стандартные настройки.
+  updating_default: Обновление стандартных...
+  default_updated: Настройки по умолчанию обновлены.
+  default_update_failed: Не удалось обновить настройки по умолчанию.

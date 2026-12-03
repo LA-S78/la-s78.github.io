@@ -1343,13 +1343,13 @@ sheet_list:
   linked: "{tab}, клітинки {range}"
 user_dashboard:
   page_title: Панель користувача
-  intro: Ваші власні налаштування сайту, збережені на цьому пристрої.
+  intro: Ваші особисті налаштування для сайту, збережені на цьому пристрої.
   sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
   sign_in: Увійти через Discord
   appearance: Зовнішній вигляд
   fold_show: Показати
   fold_hide: Приховати
-  appearance_intro: 'Як виглядають перемикачі та кнопки сайту в увімкненому стані: анімована заливка та її колір. Зберігається на цьому пристрої.'
+  appearance_intro: 'Як виглядають перемикачі та кнопки на сайті, коли вони активні: анімація заповнення та її колір. Зберігається на цьому пристрої.'
   seasonal_themes: 'Сезонні теми'
   seasonal_note: 'На Різдво, Гелловін та інші свята сайт прикрашається і може перейти на сезонну тему. Ваша тема повернеться після закінчення свята.'
   try_it: Спробувати
@@ -1358,63 +1358,63 @@ user_dashboard:
   default: За замовчуванням
   reset: За замовчуванням
   saved: Збережено на цьому пристрої.
-  not_saved: Цей браузер не дозволив сайту виконати збереження.
-  fx_still: Нерухомо
+  not_saved: Браузер не дозволив сайту зберегти це.
+  fx_still: Статичний
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
-  fx_filament: Нитка ліхтаря
-  fx_arc: Електрична дуга
+  fx_filament: Нитки ліхтаря
+  fx_arc: Жива дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
-  fx_ripple: Блики на воді
+  fx_ripple: Світлові брижі
   fx_deep: Глибока вода
   fx_caustic: Каустика
   fx_sweep: Світловий промінь
-  fx_random: Випадково
-  fx_flame_flow: Вогонь під тиском
-  fx_smoke_flow: Дим під тиском
+  fx_random: Випадковий
+  fx_flame_flow: Вогняний тиск
+  fx_smoke_flow: Димовий тиск
   fx_ember_swirl: Вихор іскор
   fx_flurry: Легкий снігопад
-  fx_blizzard: Порив хуртовини
+  fx_blizzard: Завірюха
   fx_crystal: Кристал льоду
   fx_drift: Сніговий замет
-  fx_radar: Сигнал радара
+  fx_radar: Радарний сигнал
   fx_spores: Спори чуми
   fx_static: Радіоперешкоди
-  fx_molten: Розплав
+  fx_molten: Розплавлений
   fx_ashfall: Попіл
   group_fire: Вогонь та дим
   group_tactical: Тактика та чума
   group_energy: Енергія та імпульс
   group_snow: Сніг та зима
   group_water: Основи та вода
-  paint_random: Випадково
+  paint_random: Випадковий
   paint_grad: Градієнт
   paint_light: Світла тема
   paint_dark: Темна тема
   paint_white: Білий
   paint_blue: Дугово-синій
   paint_blood: Криваво-червоний
-  paint_ember: Жаркий помаранчевий
+  paint_ember: Вугільно-оранжевий
   paint_smoke: Попіл та дим
-  paint_frost_blue: Крижаний синій
+  paint_frost_blue: Крижано-синій
   paint_silver: Крижане срібло
   paint_toxic: Токсичний
-  paint_lantern: Золото ліхтаря
-  paint_phosphor: Люмінесцентний
-  paint_void: Фіолетова пустота
+  paint_lantern: Ліхтарне золото
+  paint_phosphor: Фосфор
+  paint_void: Пустотний фіолет
   element_label: Елемент
   el_switch: Перемикачі
   el_toggle: Тумблери панелі інструментів
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Таблетка облікового запису
-  link_elements: Зафіксувати стиль теми
+  el_pill: Таблетка акаунту
+  link_elements: Зафіксувати один стиль теми
   save: Зберегти
   unsaved: Незбережені зміни
-  update_default: Оновити стандарт
-  updating_default: Оновлення стандарту...
-  default_updated: Стандарт сайту оновлено.
-  default_update_failed: Не вдалося оновити стандарт сайту.
+  update_default: Оновити за замовчуванням
+  updating_default: Оновлення…
+  default_updated: Налаштування за замовчуванням оновлено.
+  default_update_failed: Не вдалося оновити налаштування за замовчуванням.

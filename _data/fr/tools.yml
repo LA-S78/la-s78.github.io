@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
+  appearance_intro: 'L''aspect des boutons et interrupteurs du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: 'Thèmes saisonniers'
   seasonal_note: 'À Noël, Halloween et d''autres périodes, le site se décore et peut passer à un thème saisonnier. Votre thème revient à la fin de la période.'
   try_it: Essayer
@@ -1344,7 +1344,7 @@ user_dashboard:
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas autorisé le site à enregistrer ces paramètres.
+  not_saved: Ce navigateur a empêché le site d'enregistrer ces paramètres.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_heartbeat: Battement de cœur
@@ -1359,13 +1359,13 @@ user_dashboard:
   fx_caustic: Caustique
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
-  fx_flame_flow: Feu sous pression
-  fx_smoke_flow: Fumée sous pression
-  fx_ember_swirl: Tourbillon de braises
+  fx_flame_flow: Feu pressurisé
+  fx_smoke_flow: Fumée pressurisée
+  fx_ember_swirl: Braises tourbillonnantes
   fx_flurry: Rafale douce
-  fx_blizzard: Bourrasque de blizzard
+  fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Dérive de neige
+  fx_drift: Poudreuse
   fx_radar: Ping radar
   fx_spores: Spores de peste
   fx_static: Parasites radio
@@ -1381,11 +1381,11 @@ user_dashboard:
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
-  paint_blue: Bleu arc
+  paint_blue: Bleu Arc
   paint_blood: Rouge sang
   paint_ember: Orange braise
   paint_smoke: Cendre & Fumée
-  paint_frost_blue: Bleu givré
+  paint_frost_blue: Bleu givre
   paint_silver: Argent glace
   paint_toxic: Toxique
   paint_lantern: Or lanterne
@@ -1393,14 +1393,14 @@ user_dashboard:
   paint_void: Violet vide
   element_label: Élément
   el_switch: Interrupteurs
-  el_toggle: Basculements de barre d'outils
+  el_toggle: Bascule de barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
-  el_pill: Pastille de compte
+  el_pill: Bouton de compte
   link_elements: Verrouiller sur un style de thème
   save: Enregistrer
   unsaved: Modifications non enregistrées
   update_default: Mettre à jour par défaut
-  updating_default: Mise à jour par défaut...
+  updating_default: Mise à jour par défaut…
   default_updated: Paramètre par défaut du site mis à jour.
   default_update_failed: Impossible de mettre à jour le paramètre par défaut du site.
