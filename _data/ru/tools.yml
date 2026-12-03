@@ -1385,6 +1385,7 @@ user_dashboard:
   fx_caustic: Каустика
   fx_sweep: Световой блик
   fx_random: Случайно
+  fx_seasonal: "Сезонный"
   fx_flame_flow: Огонь под давлением
   fx_smoke_flow: Дым под давлением
   fx_ember_swirl: Вихрь углей
@@ -1403,6 +1404,7 @@ user_dashboard:
   group_snow: Снег и зима
   group_water: Основы и вода
   paint_random: Случайный
+  paint_seasonal: "Сезонный"
   paint_grad: Градиент
   paint_light: Светлая тема
   paint_dark: Темная тема

@@ -420,6 +420,7 @@ strings: [user_dashboard]
     margin: 14px 0 8px;
   }
   .ud-section-row .ud-sub { margin: 0; }
+  #ud-fx-random { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
   .ud-random-pill {
     display: inline-flex;
     align-items: center;
@@ -619,8 +620,11 @@ strings: [user_dashboard]
       ['group_snow',     ['flurry', 'blizzard', 'crystal', 'drift']],
       ['group_water',    ['still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep']],
     ];
+    // "Seasonal": the running season's fill and colouring (js/theme-init.js seasonalLook)
+    const SEASON_DOT = 'conic-gradient(from 0deg, #7dd3fc, #eab308, #e86a16, #7e22ce, #ef4444, #e5a9b8, #6cc4ab, #7dd3fc)';
     const PAINTS = [
       ['random',     'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)'],
+      ['seasonal',   SEASON_DOT],
       ['grad',       'linear-gradient(135deg, var(--text-main), var(--accent-color))'],
       ['light',      'color-mix(in srgb, var(--accent-color) 65%, #fff)'],
       ['dark',       'color-mix(in srgb, var(--accent-color) 35%, #000)'],
@@ -700,6 +704,8 @@ strings: [user_dashboard]
           else localStorage.setItem('seasonal-off', '1');
         } catch (e) {}
         window.applySeasons?.();
+        window.applySwitchPrefs?.(); // a "Seasonal" fill follows
+        drawAll();
         const theme = localStorage.getItem('site-theme') || 'default';
         document.documentElement.setAttribute('data-theme', theme);
         window.syncThemeColour?.();
@@ -730,8 +736,9 @@ strings: [user_dashboard]
           stop: t('season_preview_stop'),
         } : null);
       });
-      window.addEventListener('season-preview-changed', drawSeasonChips);
-      document.addEventListener('turbo:before-render', () => window.removeEventListener('season-preview-changed', drawSeasonChips), { once: true });
+      const onPreview = () => { drawSeasonChips(); drawAll(); };
+      window.addEventListener('season-preview-changed', onPreview);
+      document.addEventListener('turbo:before-render', () => window.removeEventListener('season-preview-changed', onPreview), { once: true });
     }
 
     const currentPair = () => {
@@ -740,8 +747,9 @@ strings: [user_dashboard]
     };
 
     const resolvePreviewPair = (pair) => {
-      const fx = pair.fx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : pair.fx;
-      const paint = pair.paint === 'random' ? (root.getAttribute('data-switch-paint') || DEFAULT.paint) : pair.paint;
+      const look = window.seasonalLook ? window.seasonalLook() : DEFAULT;
+      const fx = pair.fx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : pair.fx === 'seasonal' ? look.fx : pair.fx;
+      const paint = pair.paint === 'random' ? (root.getAttribute('data-switch-paint') || DEFAULT.paint) : pair.paint === 'seasonal' ? look.paint : pair.paint;
       return { fx, paint };
     };
 
@@ -845,6 +853,10 @@ strings: [user_dashboard]
         <button type="button" class="ud-random-pill" role="radio" data-kind="fx" data-value="random" aria-checked="${rawPair.fx === 'random'}">
           <span class="ud-swatch-dot" style="background:conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)"></span>
           <span>${esc(t('fx_random'))}</span>
+        </button>
+        <button type="button" class="ud-random-pill" role="radio" data-kind="look" data-value="seasonal" aria-checked="${rawPair.fx === 'seasonal'}">
+          <span class="ud-swatch-dot" style="background:${SEASON_DOT}"></span>
+          <span>${esc(t('fx_seasonal'))}</span>
         </button>`;
 
       catTabsEl.innerHTML = FILL_GROUPS.map(([gKey, items], i) => {
@@ -969,8 +981,10 @@ strings: [user_dashboard]
 
     const pickChoice = (b) => {
       const pair = currentPair();
-      const nextFx = b.dataset.kind === 'fx' ? b.dataset.value : pair.fx;
-      const nextPaint = b.dataset.kind === 'paint' ? b.dataset.value : pair.paint;
+      // "Seasonal" in the fill row picks the season's fill and colouring together
+      const look = b.dataset.kind === 'look';
+      const nextFx = b.dataset.kind === 'fx' || look ? b.dataset.value : pair.fx;
+      const nextPaint = b.dataset.kind === 'paint' || look ? b.dataset.value : pair.paint;
       setPair(nextFx, nextPaint);
       statusEl.textContent = t('unsaved');
       renderElementStage();

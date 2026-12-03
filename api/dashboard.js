@@ -117,13 +117,13 @@ async function respond(req, res) {
       return res.status(403).json({ error: say('api_dashboard.stewards_only') });
     }
     const ALLOWED_FX = new Set([
-      'random', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
+      'random', 'seasonal', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
       'caustic', 'sweep', 'heartbeat', 'filament', 'arc', 'flame-flow', 'smoke-flow',
       'ember-swirl', 'flurry', 'blizzard', 'crystal', 'drift', 'radar', 'spores', 'static',
       'molten', 'ashfall',
     ]);
     const ALLOWED_PAINTS = new Set([
-      'random', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
+      'random', 'seasonal', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
       'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor', 'void',
     ]);
     const SLOTS = ['toggle', 'primary', 'nav', 'pill'];

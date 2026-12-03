@@ -1370,6 +1370,7 @@ user_dashboard:
   fx_caustic: Caustique
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
+  fx_seasonal: "De saison"
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
   fx_ember_swirl: Tourbillon de braises
@@ -1388,6 +1389,7 @@ user_dashboard:
   group_snow: Neige et hiver
   group_water: Basiques et eau
   paint_random: Aléatoire
+  paint_seasonal: "De saison"
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre

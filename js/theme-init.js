@@ -24,15 +24,16 @@
   };
   const around = (centre, before, after) => [new Date(+centre - before * 864e5), new Date(+centre + after * 864e5)];
   const SEASONS = [
-    // id, theme it switches to, whether that theme exists only in season, and its dates:
+    // id, theme it switches to, whether that theme exists only in season, its look for the
+    // switches' "Seasonal" choice ([fill, colouring], _css/style/86-switch-fx.css), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
-    { id: 'christmas', theme: 'frost', from: md(12, 1), to: md(1, 5) },
-    { id: 'newyear', from: md(12, 31), to: md(1, 1) },
-    { id: 'halloween', theme: 'halloween', onlyInSeason: true, from: md(10, 24), to: md(11, 1) },
+    { id: 'christmas', theme: 'frost', look: ['crystal', 'frost-blue'], from: md(12, 1), to: md(1, 5) },
+    { id: 'newyear', look: ['spores', 'season-newyear'], from: md(12, 31), to: md(1, 1) },
+    { id: 'halloween', theme: 'halloween', onlyInSeason: true, look: ['smoke-flow', 'season-halloween'], from: md(10, 24), to: md(11, 1) },
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
-    { id: 'anniversary', from: null, to: null },
-    { id: 'lunar', range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
-    { id: 'easter', theme: 'easter', onlyInSeason: true, range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
+    { id: 'anniversary', look: ['sweep', 'lantern'], from: null, to: null },
+    { id: 'lunar', look: ['flame-flow', 'season-lunar'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
+    { id: 'easter', theme: 'easter', onlyInSeason: true, look: ['waves', 'season-easter'], range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
   ];
   const SEASON_THEMES = SEASONS.filter((s) => s.onlyInSeason).map((s) => s.theme);
   // Which occurrence of a season `now` falls in ('2026' for Christmas 2026-27), or null
@@ -170,8 +171,17 @@
     const list = pool.length > 1 && prev ? pool.filter((x) => x !== prev) : pool;
     return list[Math.floor(Math.random() * list.length)];
   };
+  // "Seasonal" (Appearance): the look of the season that's running (the latest one listed
+  // when two overlap, so New Year's Eve over Christmas), or a Steward's preview. Out of
+  // season it is the plain default: still, with the theme's own gradient.
+  window.seasonalLook = function () {
+    const active = (window.siteSeasons && window.siteSeasons.active) || [];
+    const season = SEASONS.find((s) => s.id === active[active.length - 1]);
+    return season && season.look ? { fx: season.look[0], paint: season.look[1] } : { fx: 'still', paint: 'grad' };
+  };
   const resolveChoice = (raw, fallback, pool, rollKey, rootAttr) => {
     const val = raw || fallback;
+    if (val === 'seasonal') return window.seasonalLook()[pool === RANDOM_FX ? 'fx' : 'paint'];
     if (val !== 'random') return val;
     const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
     const rolled = pickRandom(pool, prev);
