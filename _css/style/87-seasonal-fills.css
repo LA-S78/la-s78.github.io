@@ -140,7 +140,7 @@
   --fill-stars-size: 108px 40px, 108px 40px, 108px 40px;
   --fill-stars-repeat: repeat, repeat, repeat;
   --fill-stars-pos: 0px 0, 0px 0, 0px 0;
-  --fill-stars-anim: fx-season-stars 14s linear infinite;
+  --fill-stars-anim: fx-season-stars 28s linear infinite;
   --fill-stars-comp: add;
   --fill-stars-wcomp: source-over;
   --fill-stars-filter: none;
@@ -149,83 +149,155 @@
 }
 @keyframes fx-season-stars {
   0% { -webkit-mask-position: 0px 0, 0px 0, 0px 0; mask-position: 0px 0, 0px 0, 0px 0; }
-  8% { -webkit-mask-position: 4.32px 0, 4.32px 0, 4.32px 0; mask-position: 4.32px 0, 4.32px 0, 4.32px 0; }
-  8.05% { -webkit-mask-position: 58.35px 0, 4.35px 0, 4.35px 0; mask-position: 58.35px 0, 4.35px 0, 4.35px 0; }
-  11% { -webkit-mask-position: 59.94px 0, 5.94px 0, 5.94px 0; mask-position: 59.94px 0, 5.94px 0, 5.94px 0; }
-  11.05% { -webkit-mask-position: 5.97px 0, 5.97px 0, 5.97px 0; mask-position: 5.97px 0, 5.97px 0, 5.97px 0; }
-  20% { -webkit-mask-position: 10.8px 0, 10.8px 0, 10.8px 0; mask-position: 10.8px 0, 10.8px 0, 10.8px 0; }
-  20.05% { -webkit-mask-position: 10.83px 0, 64.83px 0, 10.83px 0; mask-position: 10.83px 0, 64.83px 0, 10.83px 0; }
-  23% { -webkit-mask-position: 12.42px 0, 66.42px 0, 12.42px 0; mask-position: 12.42px 0, 66.42px 0, 12.42px 0; }
-  23.05% { -webkit-mask-position: 12.45px 0, 12.45px 0, 12.45px 0; mask-position: 12.45px 0, 12.45px 0, 12.45px 0; }
-  30% { -webkit-mask-position: 16.2px 0, 16.2px 0, 16.2px 0; mask-position: 16.2px 0, 16.2px 0, 16.2px 0; }
-  30.05% { -webkit-mask-position: 16.23px 0, 16.23px 0, 70.23px 0; mask-position: 16.23px 0, 16.23px 0, 70.23px 0; }
-  33% { -webkit-mask-position: 17.82px 0, 17.82px 0, 17.82px 0; mask-position: 17.82px 0, 17.82px 0, 17.82px 0; }
-  33.05% { -webkit-mask-position: 17.85px 0, 17.85px 0, 17.85px 0; mask-position: 17.85px 0, 17.85px 0, 17.85px 0; }
-  41% { -webkit-mask-position: 22.14px 0, 22.14px 0, 22.14px 0; mask-position: 22.14px 0, 22.14px 0, 22.14px 0; }
-  41.05% { -webkit-mask-position: 76.17px 0, 22.17px 0, 22.17px 0; mask-position: 76.17px 0, 22.17px 0, 22.17px 0; }
-  44% { -webkit-mask-position: 23.76px 0, 23.76px 0, 23.76px 0; mask-position: 23.76px 0, 23.76px 0, 23.76px 0; }
-  44.05% { -webkit-mask-position: 23.79px 0, 23.79px 0, 23.79px 0; mask-position: 23.79px 0, 23.79px 0, 23.79px 0; }
-  53% { -webkit-mask-position: 28.62px 0, 28.62px 0, 28.62px 0; mask-position: 28.62px 0, 28.62px 0, 28.62px 0; }
-  53.05% { -webkit-mask-position: 28.65px 0, 82.65px 0, 28.65px 0; mask-position: 28.65px 0, 82.65px 0, 28.65px 0; }
-  56% { -webkit-mask-position: 30.24px 0, 84.24px 0, 30.24px 0; mask-position: 30.24px 0, 84.24px 0, 30.24px 0; }
-  56.05% { -webkit-mask-position: 30.27px 0, 30.27px 0, 30.27px 0; mask-position: 30.27px 0, 30.27px 0, 30.27px 0; }
-  63% { -webkit-mask-position: 34.02px 0, 34.02px 0, 34.02px 0; mask-position: 34.02px 0, 34.02px 0, 34.02px 0; }
-  63.05% { -webkit-mask-position: 34.05px 0, 34.05px 0, 88.05px 0; mask-position: 34.05px 0, 34.05px 0, 88.05px 0; }
-  66% { -webkit-mask-position: 35.64px 0, 35.64px 0, 89.64px 0; mask-position: 35.64px 0, 35.64px 0, 89.64px 0; }
-  66.05% { -webkit-mask-position: 35.67px 0, 35.67px 0, 35.67px 0; mask-position: 35.67px 0, 35.67px 0, 35.67px 0; }
-  74% { -webkit-mask-position: 39.96px 0, 39.96px 0, 39.96px 0; mask-position: 39.96px 0, 39.96px 0, 39.96px 0; }
-  74.05% { -webkit-mask-position: 93.99px 0, 39.99px 0, 39.99px 0; mask-position: 93.99px 0, 39.99px 0, 39.99px 0; }
-  77% { -webkit-mask-position: 95.58px 0, 41.58px 0, 41.58px 0; mask-position: 95.58px 0, 41.58px 0, 41.58px 0; }
-  77.05% { -webkit-mask-position: 41.61px 0, 41.61px 0, 41.61px 0; mask-position: 41.61px 0, 41.61px 0, 41.61px 0; }
-  86% { -webkit-mask-position: 46.44px 0, 46.44px 0, 46.44px 0; mask-position: 46.44px 0, 46.44px 0, 46.44px 0; }
-  86.05% { -webkit-mask-position: 46.47px 0, 100.47px 0, 46.47px 0; mask-position: 46.47px 0, 100.47px 0, 46.47px 0; }
-  89% { -webkit-mask-position: 48.06px 0, 102.06px 0, 48.06px 0; mask-position: 48.06px 0, 102.06px 0, 48.06px 0; }
-  89.05% { -webkit-mask-position: 48.09px 0, 48.09px 0, 48.09px 0; mask-position: 48.09px 0, 48.09px 0, 48.09px 0; }
-  92% { -webkit-mask-position: 49.68px 0, 49.68px 0, 49.68px 0; mask-position: 49.68px 0, 49.68px 0, 49.68px 0; }
-  92.05% { -webkit-mask-position: 49.71px 0, 49.71px 0, 103.71px 0; mask-position: 49.71px 0, 49.71px 0, 103.71px 0; }
-  95% { -webkit-mask-position: 51.3px 0, 51.3px 0, 105.3px 0; mask-position: 51.3px 0, 51.3px 0, 105.3px 0; }
-  95.05% { -webkit-mask-position: 51.33px 0, 51.33px 0, 51.33px 0; mask-position: 51.33px 0, 51.33px 0, 51.33px 0; }
-  100% { -webkit-mask-position: 54px 0, 54px 0, 54px 0; mask-position: 54px 0, 54px 0, 54px 0; }
+  4% { -webkit-mask-position: 4.32px 0, 4.32px 0, 4.32px 0; mask-position: 4.32px 0, 4.32px 0, 4.32px 0; }
+  4.03% { -webkit-mask-position: 58.35px 0, 4.35px 0, 4.35px 0; mask-position: 58.35px 0, 4.35px 0, 4.35px 0; }
+  5.5% { -webkit-mask-position: 59.94px 0, 5.94px 0, 5.94px 0; mask-position: 59.94px 0, 5.94px 0, 5.94px 0; }
+  5.53% { -webkit-mask-position: 5.97px 0, 5.97px 0, 5.97px 0; mask-position: 5.97px 0, 5.97px 0, 5.97px 0; }
+  10% { -webkit-mask-position: 10.8px 0, 10.8px 0, 10.8px 0; mask-position: 10.8px 0, 10.8px 0, 10.8px 0; }
+  10.03% { -webkit-mask-position: 10.83px 0, 64.83px 0, 10.83px 0; mask-position: 10.83px 0, 64.83px 0, 10.83px 0; }
+  11.5% { -webkit-mask-position: 12.42px 0, 66.42px 0, 12.42px 0; mask-position: 12.42px 0, 66.42px 0, 12.42px 0; }
+  11.53% { -webkit-mask-position: 12.45px 0, 12.45px 0, 12.45px 0; mask-position: 12.45px 0, 12.45px 0, 12.45px 0; }
+  15% { -webkit-mask-position: 16.2px 0, 16.2px 0, 16.2px 0; mask-position: 16.2px 0, 16.2px 0, 16.2px 0; }
+  15.02% { -webkit-mask-position: 16.23px 0, 16.23px 0, 70.23px 0; mask-position: 16.23px 0, 16.23px 0, 70.23px 0; }
+  16.5% { -webkit-mask-position: 17.82px 0, 17.82px 0, 17.82px 0; mask-position: 17.82px 0, 17.82px 0, 17.82px 0; }
+  16.53% { -webkit-mask-position: 17.85px 0, 17.85px 0, 17.85px 0; mask-position: 17.85px 0, 17.85px 0, 17.85px 0; }
+  20.5% { -webkit-mask-position: 22.14px 0, 22.14px 0, 22.14px 0; mask-position: 22.14px 0, 22.14px 0, 22.14px 0; }
+  20.52% { -webkit-mask-position: 76.17px 0, 22.17px 0, 22.17px 0; mask-position: 76.17px 0, 22.17px 0, 22.17px 0; }
+  22% { -webkit-mask-position: 23.76px 0, 23.76px 0, 23.76px 0; mask-position: 23.76px 0, 23.76px 0, 23.76px 0; }
+  22.02% { -webkit-mask-position: 23.79px 0, 23.79px 0, 23.79px 0; mask-position: 23.79px 0, 23.79px 0, 23.79px 0; }
+  26.5% { -webkit-mask-position: 28.62px 0, 28.62px 0, 28.62px 0; mask-position: 28.62px 0, 28.62px 0, 28.62px 0; }
+  26.52% { -webkit-mask-position: 28.65px 0, 82.65px 0, 28.65px 0; mask-position: 28.65px 0, 82.65px 0, 28.65px 0; }
+  28% { -webkit-mask-position: 30.24px 0, 84.24px 0, 30.24px 0; mask-position: 30.24px 0, 84.24px 0, 30.24px 0; }
+  28.02% { -webkit-mask-position: 30.27px 0, 30.27px 0, 30.27px 0; mask-position: 30.27px 0, 30.27px 0, 30.27px 0; }
+  31.5% { -webkit-mask-position: 34.02px 0, 34.02px 0, 34.02px 0; mask-position: 34.02px 0, 34.02px 0, 34.02px 0; }
+  31.52% { -webkit-mask-position: 34.05px 0, 34.05px 0, 88.05px 0; mask-position: 34.05px 0, 34.05px 0, 88.05px 0; }
+  33% { -webkit-mask-position: 35.64px 0, 35.64px 0, 89.64px 0; mask-position: 35.64px 0, 35.64px 0, 89.64px 0; }
+  33.02% { -webkit-mask-position: 35.67px 0, 35.67px 0, 35.67px 0; mask-position: 35.67px 0, 35.67px 0, 35.67px 0; }
+  37% { -webkit-mask-position: 39.96px 0, 39.96px 0, 39.96px 0; mask-position: 39.96px 0, 39.96px 0, 39.96px 0; }
+  37.03% { -webkit-mask-position: 93.99px 0, 39.99px 0, 39.99px 0; mask-position: 93.99px 0, 39.99px 0, 39.99px 0; }
+  38.5% { -webkit-mask-position: 95.58px 0, 41.58px 0, 41.58px 0; mask-position: 95.58px 0, 41.58px 0, 41.58px 0; }
+  38.52% { -webkit-mask-position: 41.61px 0, 41.61px 0, 41.61px 0; mask-position: 41.61px 0, 41.61px 0, 41.61px 0; }
+  43% { -webkit-mask-position: 46.44px 0, 46.44px 0, 46.44px 0; mask-position: 46.44px 0, 46.44px 0, 46.44px 0; }
+  43.03% { -webkit-mask-position: 46.47px 0, 100.47px 0, 46.47px 0; mask-position: 46.47px 0, 100.47px 0, 46.47px 0; }
+  44.5% { -webkit-mask-position: 48.06px 0, 102.06px 0, 48.06px 0; mask-position: 48.06px 0, 102.06px 0, 48.06px 0; }
+  44.52% { -webkit-mask-position: 48.09px 0, 48.09px 0, 48.09px 0; mask-position: 48.09px 0, 48.09px 0, 48.09px 0; }
+  46% { -webkit-mask-position: 49.68px 0, 49.68px 0, 49.68px 0; mask-position: 49.68px 0, 49.68px 0, 49.68px 0; }
+  46.02% { -webkit-mask-position: 49.71px 0, 49.71px 0, 103.71px 0; mask-position: 49.71px 0, 49.71px 0, 103.71px 0; }
+  47.5% { -webkit-mask-position: 51.3px 0, 51.3px 0, 105.3px 0; mask-position: 51.3px 0, 51.3px 0, 105.3px 0; }
+  47.52% { -webkit-mask-position: 51.33px 0, 51.33px 0, 51.33px 0; mask-position: 51.33px 0, 51.33px 0, 51.33px 0; }
+  54% { -webkit-mask-position: 58.32px 0, 58.32px 0, 58.32px 0; mask-position: 58.32px 0, 58.32px 0, 58.32px 0; }
+  54.02% { -webkit-mask-position: 112.35px 0, 58.35px 0, 58.35px 0; mask-position: 112.35px 0, 58.35px 0, 58.35px 0; }
+  55.5% { -webkit-mask-position: 113.94px 0, 59.94px 0, 59.94px 0; mask-position: 113.94px 0, 59.94px 0, 59.94px 0; }
+  55.53% { -webkit-mask-position: 59.97px 0, 59.97px 0, 59.97px 0; mask-position: 59.97px 0, 59.97px 0, 59.97px 0; }
+  60% { -webkit-mask-position: 64.8px 0, 64.8px 0, 64.8px 0; mask-position: 64.8px 0, 64.8px 0, 64.8px 0; }
+  60.02% { -webkit-mask-position: 64.83px 0, 118.83px 0, 64.83px 0; mask-position: 64.83px 0, 118.83px 0, 64.83px 0; }
+  61.5% { -webkit-mask-position: 66.42px 0, 120.42px 0, 66.42px 0; mask-position: 66.42px 0, 120.42px 0, 66.42px 0; }
+  61.52% { -webkit-mask-position: 66.45px 0, 66.45px 0, 66.45px 0; mask-position: 66.45px 0, 66.45px 0, 66.45px 0; }
+  65% { -webkit-mask-position: 70.2px 0, 70.2px 0, 70.2px 0; mask-position: 70.2px 0, 70.2px 0, 70.2px 0; }
+  65.03% { -webkit-mask-position: 70.23px 0, 70.23px 0, 124.23px 0; mask-position: 70.23px 0, 70.23px 0, 124.23px 0; }
+  66.5% { -webkit-mask-position: 71.82px 0, 71.82px 0, 125.82px 0; mask-position: 71.82px 0, 71.82px 0, 125.82px 0; }
+  66.53% { -webkit-mask-position: 71.85px 0, 71.85px 0, 71.85px 0; mask-position: 71.85px 0, 71.85px 0, 71.85px 0; }
+  70.5% { -webkit-mask-position: 76.14px 0, 76.14px 0, 76.14px 0; mask-position: 76.14px 0, 76.14px 0, 76.14px 0; }
+  70.53% { -webkit-mask-position: 130.17px 0, 76.17px 0, 76.17px 0; mask-position: 130.17px 0, 76.17px 0, 76.17px 0; }
+  72% { -webkit-mask-position: 131.76px 0, 77.76px 0, 77.76px 0; mask-position: 131.76px 0, 77.76px 0, 77.76px 0; }
+  72.02% { -webkit-mask-position: 77.79px 0, 77.79px 0, 77.79px 0; mask-position: 77.79px 0, 77.79px 0, 77.79px 0; }
+  76.5% { -webkit-mask-position: 82.62px 0, 82.62px 0, 82.62px 0; mask-position: 82.62px 0, 82.62px 0, 82.62px 0; }
+  76.53% { -webkit-mask-position: 82.65px 0, 136.65px 0, 82.65px 0; mask-position: 82.65px 0, 136.65px 0, 82.65px 0; }
+  78% { -webkit-mask-position: 84.24px 0, 138.24px 0, 84.24px 0; mask-position: 84.24px 0, 138.24px 0, 84.24px 0; }
+  78.03% { -webkit-mask-position: 84.27px 0, 84.27px 0, 84.27px 0; mask-position: 84.27px 0, 84.27px 0, 84.27px 0; }
+  81.5% { -webkit-mask-position: 88.02px 0, 88.02px 0, 88.02px 0; mask-position: 88.02px 0, 88.02px 0, 88.02px 0; }
+  81.53% { -webkit-mask-position: 88.05px 0, 88.05px 0, 142.05px 0; mask-position: 88.05px 0, 88.05px 0, 142.05px 0; }
+  83% { -webkit-mask-position: 89.64px 0, 89.64px 0, 143.64px 0; mask-position: 89.64px 0, 89.64px 0, 143.64px 0; }
+  83.03% { -webkit-mask-position: 89.67px 0, 89.67px 0, 89.67px 0; mask-position: 89.67px 0, 89.67px 0, 89.67px 0; }
+  87% { -webkit-mask-position: 93.96px 0, 93.96px 0, 93.96px 0; mask-position: 93.96px 0, 93.96px 0, 93.96px 0; }
+  87.02% { -webkit-mask-position: 147.99px 0, 93.99px 0, 93.99px 0; mask-position: 147.99px 0, 93.99px 0, 93.99px 0; }
+  88.5% { -webkit-mask-position: 149.58px 0, 95.58px 0, 95.58px 0; mask-position: 149.58px 0, 95.58px 0, 95.58px 0; }
+  88.52% { -webkit-mask-position: 95.61px 0, 95.61px 0, 95.61px 0; mask-position: 95.61px 0, 95.61px 0, 95.61px 0; }
+  93% { -webkit-mask-position: 100.44px 0, 154.44px 0, 100.44px 0; mask-position: 100.44px 0, 154.44px 0, 100.44px 0; }
+  93.03% { -webkit-mask-position: 100.47px 0, 154.47px 0, 100.47px 0; mask-position: 100.47px 0, 154.47px 0, 100.47px 0; }
+  94.5% { -webkit-mask-position: 102.06px 0, 156.06px 0, 102.06px 0; mask-position: 102.06px 0, 156.06px 0, 102.06px 0; }
+  94.53% { -webkit-mask-position: 102.09px 0, 102.09px 0, 102.09px 0; mask-position: 102.09px 0, 102.09px 0, 102.09px 0; }
+  96% { -webkit-mask-position: 103.68px 0, 103.68px 0, 103.68px 0; mask-position: 103.68px 0, 103.68px 0, 103.68px 0; }
+  96.03% { -webkit-mask-position: 103.71px 0, 103.71px 0, 157.71px 0; mask-position: 103.71px 0, 103.71px 0, 157.71px 0; }
+  97.5% { -webkit-mask-position: 105.3px 0, 105.3px 0, 159.3px 0; mask-position: 105.3px 0, 105.3px 0, 159.3px 0; }
+  97.52% { -webkit-mask-position: 105.33px 0, 105.33px 0, 105.33px 0; mask-position: 105.33px 0, 105.33px 0, 105.33px 0; }
+  100% { -webkit-mask-position: 108px 0, 108px 0, 108px 0; mask-position: 108px 0, 108px 0, 108px 0; }
 }
 @keyframes fx-map-stars {
   0% { -webkit-mask-position: 0px 0, 0px 0, 0px 0; mask-position: 0px 0, 0px 0, 0px 0; background-position: 0px 0, 0px 0, 0px 0, 0px 0, 0px 0, 0px 0; }
-  8% { -webkit-mask-position: 4.32px 0, 4.32px 0, 4.32px 0; mask-position: 4.32px 0, 4.32px 0, 4.32px 0; background-position: 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0; }
-  8.05% { -webkit-mask-position: 58.35px 0, 4.35px 0, 4.35px 0; mask-position: 58.35px 0, 4.35px 0, 4.35px 0; background-position: 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0; }
-  11% { -webkit-mask-position: 59.94px 0, 5.94px 0, 5.94px 0; mask-position: 59.94px 0, 5.94px 0, 5.94px 0; background-position: 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0; }
-  11.05% { -webkit-mask-position: 5.97px 0, 5.97px 0, 5.97px 0; mask-position: 5.97px 0, 5.97px 0, 5.97px 0; background-position: 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0; }
-  20% { -webkit-mask-position: 10.8px 0, 10.8px 0, 10.8px 0; mask-position: 10.8px 0, 10.8px 0, 10.8px 0; background-position: 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0; }
-  20.05% { -webkit-mask-position: 10.83px 0, 64.83px 0, 10.83px 0; mask-position: 10.83px 0, 64.83px 0, 10.83px 0; background-position: 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0; }
-  23% { -webkit-mask-position: 12.42px 0, 66.42px 0, 12.42px 0; mask-position: 12.42px 0, 66.42px 0, 12.42px 0; background-position: 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0; }
-  23.05% { -webkit-mask-position: 12.45px 0, 12.45px 0, 12.45px 0; mask-position: 12.45px 0, 12.45px 0, 12.45px 0; background-position: 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0; }
-  30% { -webkit-mask-position: 16.2px 0, 16.2px 0, 16.2px 0; mask-position: 16.2px 0, 16.2px 0, 16.2px 0; background-position: 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0; }
-  30.05% { -webkit-mask-position: 16.23px 0, 16.23px 0, 70.23px 0; mask-position: 16.23px 0, 16.23px 0, 70.23px 0; background-position: 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0; }
-  33% { -webkit-mask-position: 17.82px 0, 17.82px 0, 17.82px 0; mask-position: 17.82px 0, 17.82px 0, 17.82px 0; background-position: 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0; }
-  33.05% { -webkit-mask-position: 17.85px 0, 17.85px 0, 17.85px 0; mask-position: 17.85px 0, 17.85px 0, 17.85px 0; background-position: 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0; }
-  41% { -webkit-mask-position: 22.14px 0, 22.14px 0, 22.14px 0; mask-position: 22.14px 0, 22.14px 0, 22.14px 0; background-position: 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0; }
-  41.05% { -webkit-mask-position: 76.17px 0, 22.17px 0, 22.17px 0; mask-position: 76.17px 0, 22.17px 0, 22.17px 0; background-position: 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0; }
-  44% { -webkit-mask-position: 23.76px 0, 23.76px 0, 23.76px 0; mask-position: 23.76px 0, 23.76px 0, 23.76px 0; background-position: 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0; }
-  44.05% { -webkit-mask-position: 23.79px 0, 23.79px 0, 23.79px 0; mask-position: 23.79px 0, 23.79px 0, 23.79px 0; background-position: 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0; }
-  53% { -webkit-mask-position: 28.62px 0, 28.62px 0, 28.62px 0; mask-position: 28.62px 0, 28.62px 0, 28.62px 0; background-position: 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0; }
-  53.05% { -webkit-mask-position: 28.65px 0, 82.65px 0, 28.65px 0; mask-position: 28.65px 0, 82.65px 0, 28.65px 0; background-position: 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0; }
-  56% { -webkit-mask-position: 30.24px 0, 84.24px 0, 30.24px 0; mask-position: 30.24px 0, 84.24px 0, 30.24px 0; background-position: 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0; }
-  56.05% { -webkit-mask-position: 30.27px 0, 30.27px 0, 30.27px 0; mask-position: 30.27px 0, 30.27px 0, 30.27px 0; background-position: 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0; }
-  63% { -webkit-mask-position: 34.02px 0, 34.02px 0, 34.02px 0; mask-position: 34.02px 0, 34.02px 0, 34.02px 0; background-position: 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0; }
-  63.05% { -webkit-mask-position: 34.05px 0, 34.05px 0, 88.05px 0; mask-position: 34.05px 0, 34.05px 0, 88.05px 0; background-position: 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0; }
-  66% { -webkit-mask-position: 35.64px 0, 35.64px 0, 89.64px 0; mask-position: 35.64px 0, 35.64px 0, 89.64px 0; background-position: 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0; }
-  66.05% { -webkit-mask-position: 35.67px 0, 35.67px 0, 35.67px 0; mask-position: 35.67px 0, 35.67px 0, 35.67px 0; background-position: 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0; }
-  74% { -webkit-mask-position: 39.96px 0, 39.96px 0, 39.96px 0; mask-position: 39.96px 0, 39.96px 0, 39.96px 0; background-position: 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0; }
-  74.05% { -webkit-mask-position: 93.99px 0, 39.99px 0, 39.99px 0; mask-position: 93.99px 0, 39.99px 0, 39.99px 0; background-position: 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0; }
-  77% { -webkit-mask-position: 95.58px 0, 41.58px 0, 41.58px 0; mask-position: 95.58px 0, 41.58px 0, 41.58px 0; background-position: 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0; }
-  77.05% { -webkit-mask-position: 41.61px 0, 41.61px 0, 41.61px 0; mask-position: 41.61px 0, 41.61px 0, 41.61px 0; background-position: 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0; }
-  86% { -webkit-mask-position: 46.44px 0, 46.44px 0, 46.44px 0; mask-position: 46.44px 0, 46.44px 0, 46.44px 0; background-position: 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0; }
-  86.05% { -webkit-mask-position: 46.47px 0, 100.47px 0, 46.47px 0; mask-position: 46.47px 0, 100.47px 0, 46.47px 0; background-position: 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0; }
-  89% { -webkit-mask-position: 48.06px 0, 102.06px 0, 48.06px 0; mask-position: 48.06px 0, 102.06px 0, 48.06px 0; background-position: 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0; }
-  89.05% { -webkit-mask-position: 48.09px 0, 48.09px 0, 48.09px 0; mask-position: 48.09px 0, 48.09px 0, 48.09px 0; background-position: 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0; }
-  92% { -webkit-mask-position: 49.68px 0, 49.68px 0, 49.68px 0; mask-position: 49.68px 0, 49.68px 0, 49.68px 0; background-position: 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0; }
-  92.05% { -webkit-mask-position: 49.71px 0, 49.71px 0, 103.71px 0; mask-position: 49.71px 0, 49.71px 0, 103.71px 0; background-position: 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0; }
-  95% { -webkit-mask-position: 51.3px 0, 51.3px 0, 105.3px 0; mask-position: 51.3px 0, 51.3px 0, 105.3px 0; background-position: 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0; }
-  95.05% { -webkit-mask-position: 51.33px 0, 51.33px 0, 51.33px 0; mask-position: 51.33px 0, 51.33px 0, 51.33px 0; background-position: 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0; }
-  100% { -webkit-mask-position: 54px 0, 54px 0, 54px 0; mask-position: 54px 0, 54px 0, 54px 0; background-position: 54px 0, 54px 0, 54px 0, 54px 0, 54px 0, 54px 0; }
+  4% { -webkit-mask-position: 4.32px 0, 4.32px 0, 4.32px 0; mask-position: 4.32px 0, 4.32px 0, 4.32px 0; background-position: 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0, 4.32px 0; }
+  4.03% { -webkit-mask-position: 58.35px 0, 4.35px 0, 4.35px 0; mask-position: 58.35px 0, 4.35px 0, 4.35px 0; background-position: 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0, 4.35px 0; }
+  5.5% { -webkit-mask-position: 59.94px 0, 5.94px 0, 5.94px 0; mask-position: 59.94px 0, 5.94px 0, 5.94px 0; background-position: 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0, 5.94px 0; }
+  5.53% { -webkit-mask-position: 5.97px 0, 5.97px 0, 5.97px 0; mask-position: 5.97px 0, 5.97px 0, 5.97px 0; background-position: 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0, 5.97px 0; }
+  10% { -webkit-mask-position: 10.8px 0, 10.8px 0, 10.8px 0; mask-position: 10.8px 0, 10.8px 0, 10.8px 0; background-position: 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0, 10.8px 0; }
+  10.03% { -webkit-mask-position: 10.83px 0, 64.83px 0, 10.83px 0; mask-position: 10.83px 0, 64.83px 0, 10.83px 0; background-position: 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0, 10.83px 0; }
+  11.5% { -webkit-mask-position: 12.42px 0, 66.42px 0, 12.42px 0; mask-position: 12.42px 0, 66.42px 0, 12.42px 0; background-position: 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0, 12.42px 0; }
+  11.53% { -webkit-mask-position: 12.45px 0, 12.45px 0, 12.45px 0; mask-position: 12.45px 0, 12.45px 0, 12.45px 0; background-position: 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0, 12.45px 0; }
+  15% { -webkit-mask-position: 16.2px 0, 16.2px 0, 16.2px 0; mask-position: 16.2px 0, 16.2px 0, 16.2px 0; background-position: 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0, 16.2px 0; }
+  15.02% { -webkit-mask-position: 16.23px 0, 16.23px 0, 70.23px 0; mask-position: 16.23px 0, 16.23px 0, 70.23px 0; background-position: 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0, 16.23px 0; }
+  16.5% { -webkit-mask-position: 17.82px 0, 17.82px 0, 17.82px 0; mask-position: 17.82px 0, 17.82px 0, 17.82px 0; background-position: 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0, 17.82px 0; }
+  16.53% { -webkit-mask-position: 17.85px 0, 17.85px 0, 17.85px 0; mask-position: 17.85px 0, 17.85px 0, 17.85px 0; background-position: 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0, 17.85px 0; }
+  20.5% { -webkit-mask-position: 22.14px 0, 22.14px 0, 22.14px 0; mask-position: 22.14px 0, 22.14px 0, 22.14px 0; background-position: 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0, 22.14px 0; }
+  20.52% { -webkit-mask-position: 76.17px 0, 22.17px 0, 22.17px 0; mask-position: 76.17px 0, 22.17px 0, 22.17px 0; background-position: 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0, 22.17px 0; }
+  22% { -webkit-mask-position: 23.76px 0, 23.76px 0, 23.76px 0; mask-position: 23.76px 0, 23.76px 0, 23.76px 0; background-position: 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0, 23.76px 0; }
+  22.02% { -webkit-mask-position: 23.79px 0, 23.79px 0, 23.79px 0; mask-position: 23.79px 0, 23.79px 0, 23.79px 0; background-position: 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0, 23.79px 0; }
+  26.5% { -webkit-mask-position: 28.62px 0, 28.62px 0, 28.62px 0; mask-position: 28.62px 0, 28.62px 0, 28.62px 0; background-position: 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0, 28.62px 0; }
+  26.52% { -webkit-mask-position: 28.65px 0, 82.65px 0, 28.65px 0; mask-position: 28.65px 0, 82.65px 0, 28.65px 0; background-position: 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0, 28.65px 0; }
+  28% { -webkit-mask-position: 30.24px 0, 84.24px 0, 30.24px 0; mask-position: 30.24px 0, 84.24px 0, 30.24px 0; background-position: 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0, 30.24px 0; }
+  28.02% { -webkit-mask-position: 30.27px 0, 30.27px 0, 30.27px 0; mask-position: 30.27px 0, 30.27px 0, 30.27px 0; background-position: 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0, 30.27px 0; }
+  31.5% { -webkit-mask-position: 34.02px 0, 34.02px 0, 34.02px 0; mask-position: 34.02px 0, 34.02px 0, 34.02px 0; background-position: 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0, 34.02px 0; }
+  31.52% { -webkit-mask-position: 34.05px 0, 34.05px 0, 88.05px 0; mask-position: 34.05px 0, 34.05px 0, 88.05px 0; background-position: 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0, 34.05px 0; }
+  33% { -webkit-mask-position: 35.64px 0, 35.64px 0, 89.64px 0; mask-position: 35.64px 0, 35.64px 0, 89.64px 0; background-position: 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0, 35.64px 0; }
+  33.02% { -webkit-mask-position: 35.67px 0, 35.67px 0, 35.67px 0; mask-position: 35.67px 0, 35.67px 0, 35.67px 0; background-position: 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0, 35.67px 0; }
+  37% { -webkit-mask-position: 39.96px 0, 39.96px 0, 39.96px 0; mask-position: 39.96px 0, 39.96px 0, 39.96px 0; background-position: 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0, 39.96px 0; }
+  37.03% { -webkit-mask-position: 93.99px 0, 39.99px 0, 39.99px 0; mask-position: 93.99px 0, 39.99px 0, 39.99px 0; background-position: 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0, 39.99px 0; }
+  38.5% { -webkit-mask-position: 95.58px 0, 41.58px 0, 41.58px 0; mask-position: 95.58px 0, 41.58px 0, 41.58px 0; background-position: 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0, 41.58px 0; }
+  38.52% { -webkit-mask-position: 41.61px 0, 41.61px 0, 41.61px 0; mask-position: 41.61px 0, 41.61px 0, 41.61px 0; background-position: 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0, 41.61px 0; }
+  43% { -webkit-mask-position: 46.44px 0, 46.44px 0, 46.44px 0; mask-position: 46.44px 0, 46.44px 0, 46.44px 0; background-position: 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0, 46.44px 0; }
+  43.03% { -webkit-mask-position: 46.47px 0, 100.47px 0, 46.47px 0; mask-position: 46.47px 0, 100.47px 0, 46.47px 0; background-position: 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0, 46.47px 0; }
+  44.5% { -webkit-mask-position: 48.06px 0, 102.06px 0, 48.06px 0; mask-position: 48.06px 0, 102.06px 0, 48.06px 0; background-position: 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0, 48.06px 0; }
+  44.52% { -webkit-mask-position: 48.09px 0, 48.09px 0, 48.09px 0; mask-position: 48.09px 0, 48.09px 0, 48.09px 0; background-position: 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0, 48.09px 0; }
+  46% { -webkit-mask-position: 49.68px 0, 49.68px 0, 49.68px 0; mask-position: 49.68px 0, 49.68px 0, 49.68px 0; background-position: 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0, 49.68px 0; }
+  46.02% { -webkit-mask-position: 49.71px 0, 49.71px 0, 103.71px 0; mask-position: 49.71px 0, 49.71px 0, 103.71px 0; background-position: 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0, 49.71px 0; }
+  47.5% { -webkit-mask-position: 51.3px 0, 51.3px 0, 105.3px 0; mask-position: 51.3px 0, 51.3px 0, 105.3px 0; background-position: 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0, 51.3px 0; }
+  47.52% { -webkit-mask-position: 51.33px 0, 51.33px 0, 51.33px 0; mask-position: 51.33px 0, 51.33px 0, 51.33px 0; background-position: 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0, 51.33px 0; }
+  54% { -webkit-mask-position: 58.32px 0, 58.32px 0, 58.32px 0; mask-position: 58.32px 0, 58.32px 0, 58.32px 0; background-position: 58.32px 0, 58.32px 0, 58.32px 0, 58.32px 0, 58.32px 0, 58.32px 0; }
+  54.02% { -webkit-mask-position: 112.35px 0, 58.35px 0, 58.35px 0; mask-position: 112.35px 0, 58.35px 0, 58.35px 0; background-position: 58.35px 0, 58.35px 0, 58.35px 0, 58.35px 0, 58.35px 0, 58.35px 0; }
+  55.5% { -webkit-mask-position: 113.94px 0, 59.94px 0, 59.94px 0; mask-position: 113.94px 0, 59.94px 0, 59.94px 0; background-position: 59.94px 0, 59.94px 0, 59.94px 0, 59.94px 0, 59.94px 0, 59.94px 0; }
+  55.53% { -webkit-mask-position: 59.97px 0, 59.97px 0, 59.97px 0; mask-position: 59.97px 0, 59.97px 0, 59.97px 0; background-position: 59.97px 0, 59.97px 0, 59.97px 0, 59.97px 0, 59.97px 0, 59.97px 0; }
+  60% { -webkit-mask-position: 64.8px 0, 64.8px 0, 64.8px 0; mask-position: 64.8px 0, 64.8px 0, 64.8px 0; background-position: 64.8px 0, 64.8px 0, 64.8px 0, 64.8px 0, 64.8px 0, 64.8px 0; }
+  60.02% { -webkit-mask-position: 64.83px 0, 118.83px 0, 64.83px 0; mask-position: 64.83px 0, 118.83px 0, 64.83px 0; background-position: 64.83px 0, 64.83px 0, 64.83px 0, 64.83px 0, 64.83px 0, 64.83px 0; }
+  61.5% { -webkit-mask-position: 66.42px 0, 120.42px 0, 66.42px 0; mask-position: 66.42px 0, 120.42px 0, 66.42px 0; background-position: 66.42px 0, 66.42px 0, 66.42px 0, 66.42px 0, 66.42px 0, 66.42px 0; }
+  61.52% { -webkit-mask-position: 66.45px 0, 66.45px 0, 66.45px 0; mask-position: 66.45px 0, 66.45px 0, 66.45px 0; background-position: 66.45px 0, 66.45px 0, 66.45px 0, 66.45px 0, 66.45px 0, 66.45px 0; }
+  65% { -webkit-mask-position: 70.2px 0, 70.2px 0, 70.2px 0; mask-position: 70.2px 0, 70.2px 0, 70.2px 0; background-position: 70.2px 0, 70.2px 0, 70.2px 0, 70.2px 0, 70.2px 0, 70.2px 0; }
+  65.03% { -webkit-mask-position: 70.23px 0, 70.23px 0, 124.23px 0; mask-position: 70.23px 0, 70.23px 0, 124.23px 0; background-position: 70.23px 0, 70.23px 0, 70.23px 0, 70.23px 0, 70.23px 0, 70.23px 0; }
+  66.5% { -webkit-mask-position: 71.82px 0, 71.82px 0, 125.82px 0; mask-position: 71.82px 0, 71.82px 0, 125.82px 0; background-position: 71.82px 0, 71.82px 0, 71.82px 0, 71.82px 0, 71.82px 0, 71.82px 0; }
+  66.53% { -webkit-mask-position: 71.85px 0, 71.85px 0, 71.85px 0; mask-position: 71.85px 0, 71.85px 0, 71.85px 0; background-position: 71.85px 0, 71.85px 0, 71.85px 0, 71.85px 0, 71.85px 0, 71.85px 0; }
+  70.5% { -webkit-mask-position: 76.14px 0, 76.14px 0, 76.14px 0; mask-position: 76.14px 0, 76.14px 0, 76.14px 0; background-position: 76.14px 0, 76.14px 0, 76.14px 0, 76.14px 0, 76.14px 0, 76.14px 0; }
+  70.53% { -webkit-mask-position: 130.17px 0, 76.17px 0, 76.17px 0; mask-position: 130.17px 0, 76.17px 0, 76.17px 0; background-position: 76.17px 0, 76.17px 0, 76.17px 0, 76.17px 0, 76.17px 0, 76.17px 0; }
+  72% { -webkit-mask-position: 131.76px 0, 77.76px 0, 77.76px 0; mask-position: 131.76px 0, 77.76px 0, 77.76px 0; background-position: 77.76px 0, 77.76px 0, 77.76px 0, 77.76px 0, 77.76px 0, 77.76px 0; }
+  72.02% { -webkit-mask-position: 77.79px 0, 77.79px 0, 77.79px 0; mask-position: 77.79px 0, 77.79px 0, 77.79px 0; background-position: 77.79px 0, 77.79px 0, 77.79px 0, 77.79px 0, 77.79px 0, 77.79px 0; }
+  76.5% { -webkit-mask-position: 82.62px 0, 82.62px 0, 82.62px 0; mask-position: 82.62px 0, 82.62px 0, 82.62px 0; background-position: 82.62px 0, 82.62px 0, 82.62px 0, 82.62px 0, 82.62px 0, 82.62px 0; }
+  76.53% { -webkit-mask-position: 82.65px 0, 136.65px 0, 82.65px 0; mask-position: 82.65px 0, 136.65px 0, 82.65px 0; background-position: 82.65px 0, 82.65px 0, 82.65px 0, 82.65px 0, 82.65px 0, 82.65px 0; }
+  78% { -webkit-mask-position: 84.24px 0, 138.24px 0, 84.24px 0; mask-position: 84.24px 0, 138.24px 0, 84.24px 0; background-position: 84.24px 0, 84.24px 0, 84.24px 0, 84.24px 0, 84.24px 0, 84.24px 0; }
+  78.03% { -webkit-mask-position: 84.27px 0, 84.27px 0, 84.27px 0; mask-position: 84.27px 0, 84.27px 0, 84.27px 0; background-position: 84.27px 0, 84.27px 0, 84.27px 0, 84.27px 0, 84.27px 0, 84.27px 0; }
+  81.5% { -webkit-mask-position: 88.02px 0, 88.02px 0, 88.02px 0; mask-position: 88.02px 0, 88.02px 0, 88.02px 0; background-position: 88.02px 0, 88.02px 0, 88.02px 0, 88.02px 0, 88.02px 0, 88.02px 0; }
+  81.53% { -webkit-mask-position: 88.05px 0, 88.05px 0, 142.05px 0; mask-position: 88.05px 0, 88.05px 0, 142.05px 0; background-position: 88.05px 0, 88.05px 0, 88.05px 0, 88.05px 0, 88.05px 0, 88.05px 0; }
+  83% { -webkit-mask-position: 89.64px 0, 89.64px 0, 143.64px 0; mask-position: 89.64px 0, 89.64px 0, 143.64px 0; background-position: 89.64px 0, 89.64px 0, 89.64px 0, 89.64px 0, 89.64px 0, 89.64px 0; }
+  83.03% { -webkit-mask-position: 89.67px 0, 89.67px 0, 89.67px 0; mask-position: 89.67px 0, 89.67px 0, 89.67px 0; background-position: 89.67px 0, 89.67px 0, 89.67px 0, 89.67px 0, 89.67px 0, 89.67px 0; }
+  87% { -webkit-mask-position: 93.96px 0, 93.96px 0, 93.96px 0; mask-position: 93.96px 0, 93.96px 0, 93.96px 0; background-position: 93.96px 0, 93.96px 0, 93.96px 0, 93.96px 0, 93.96px 0, 93.96px 0; }
+  87.02% { -webkit-mask-position: 147.99px 0, 93.99px 0, 93.99px 0; mask-position: 147.99px 0, 93.99px 0, 93.99px 0; background-position: 93.99px 0, 93.99px 0, 93.99px 0, 93.99px 0, 93.99px 0, 93.99px 0; }
+  88.5% { -webkit-mask-position: 149.58px 0, 95.58px 0, 95.58px 0; mask-position: 149.58px 0, 95.58px 0, 95.58px 0; background-position: 95.58px 0, 95.58px 0, 95.58px 0, 95.58px 0, 95.58px 0, 95.58px 0; }
+  88.52% { -webkit-mask-position: 95.61px 0, 95.61px 0, 95.61px 0; mask-position: 95.61px 0, 95.61px 0, 95.61px 0; background-position: 95.61px 0, 95.61px 0, 95.61px 0, 95.61px 0, 95.61px 0, 95.61px 0; }
+  93% { -webkit-mask-position: 100.44px 0, 154.44px 0, 100.44px 0; mask-position: 100.44px 0, 154.44px 0, 100.44px 0; background-position: 100.44px 0, 100.44px 0, 100.44px 0, 100.44px 0, 100.44px 0, 100.44px 0; }
+  93.03% { -webkit-mask-position: 100.47px 0, 154.47px 0, 100.47px 0; mask-position: 100.47px 0, 154.47px 0, 100.47px 0; background-position: 100.47px 0, 100.47px 0, 100.47px 0, 100.47px 0, 100.47px 0, 100.47px 0; }
+  94.5% { -webkit-mask-position: 102.06px 0, 156.06px 0, 102.06px 0; mask-position: 102.06px 0, 156.06px 0, 102.06px 0; background-position: 102.06px 0, 102.06px 0, 102.06px 0, 102.06px 0, 102.06px 0, 102.06px 0; }
+  94.53% { -webkit-mask-position: 102.09px 0, 102.09px 0, 102.09px 0; mask-position: 102.09px 0, 102.09px 0, 102.09px 0; background-position: 102.09px 0, 102.09px 0, 102.09px 0, 102.09px 0, 102.09px 0, 102.09px 0; }
+  96% { -webkit-mask-position: 103.68px 0, 103.68px 0, 103.68px 0; mask-position: 103.68px 0, 103.68px 0, 103.68px 0; background-position: 103.68px 0, 103.68px 0, 103.68px 0, 103.68px 0, 103.68px 0, 103.68px 0; }
+  96.03% { -webkit-mask-position: 103.71px 0, 103.71px 0, 157.71px 0; mask-position: 103.71px 0, 103.71px 0, 157.71px 0; background-position: 103.71px 0, 103.71px 0, 103.71px 0, 103.71px 0, 103.71px 0, 103.71px 0; }
+  97.5% { -webkit-mask-position: 105.3px 0, 105.3px 0, 159.3px 0; mask-position: 105.3px 0, 105.3px 0, 159.3px 0; background-position: 105.3px 0, 105.3px 0, 105.3px 0, 105.3px 0, 105.3px 0, 105.3px 0; }
+  97.52% { -webkit-mask-position: 105.33px 0, 105.33px 0, 105.33px 0; mask-position: 105.33px 0, 105.33px 0, 105.33px 0; background-position: 105.33px 0, 105.33px 0, 105.33px 0, 105.33px 0, 105.33px 0, 105.33px 0; }
+  100% { -webkit-mask-position: 108px 0, 108px 0, 108px 0; mask-position: 108px 0, 108px 0, 108px 0; background-position: 108px 0, 108px 0, 108px 0, 108px 0, 108px 0, 108px 0; }
 }
 [data-switch-fx="stars"] {
   --fx-display: block;
@@ -245,12 +317,12 @@
   --wfx-boost: var(--fill-stars-boost);
   --fx-map: radial-gradient(circle at 10.8px 10.8px, var(--fx-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--fx-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--fx-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--fx-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--fx-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
   --fx-msize: var(--fx-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
-  --fx-mapanim: var(--fx-tone-on)fx-map-stars 14s linear infinite;
-  --fx-anim: var(--fx-mapanim, fx-season-stars 14s linear infinite);
+  --fx-mapanim: var(--fx-tone-on)fx-map-stars 28s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-season-stars 28s linear infinite);
   --wfx-map: radial-gradient(circle at 10.8px 10.8px, var(--fx-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--fx-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--fx-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--fx-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--fx-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
   --wfx-msize: var(--fx-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
-  --wfx-mapanim: var(--fx-tone-on)fx-map-stars 14s linear infinite;
-  --wfx-anim: var(--wfx-mapanim, fx-season-stars 14s linear infinite);
+  --wfx-mapanim: var(--fx-tone-on)fx-map-stars 28s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-season-stars 28s linear infinite);
 }
 [data-switch-scope="individual"][data-fx-toggle="stars"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-fx-primary="stars"] .btn-primary,
@@ -270,8 +342,8 @@
   --el-oscale: var(--fill-stars-oscale);
   --el-map: radial-gradient(circle at 10.8px 10.8px, var(--el-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--el-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--el-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--el-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--el-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
   --el-msize: var(--el-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
-  --el-mapanim: var(--el-tone-on)fx-map-stars 14s linear infinite;
-  --el-anim: var(--el-mapanim, fx-season-stars 14s linear infinite);
+  --el-mapanim: var(--el-tone-on)fx-map-stars 28s linear infinite;
+  --el-anim: var(--el-mapanim, fx-season-stars 28s linear infinite);
 }
 
 /* candy: candy-cane stripes slide along, a gloss now and then */
@@ -361,20 +433,20 @@
 }
 @keyframes fx-season-fairy-lights {
   0% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
-  33.28% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
+  33.31% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
   33.33% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
-  66.62% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
+  66.64% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
   66.67% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
-  99.95% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
+  99.98% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
   100% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; }
 }
 @keyframes fx-map-fairy-lights {
   0% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 0px 0; }
-  33.28% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 0px 0; }
+  33.31% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 0px 0; }
   33.33% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 12px 0; }
-  66.62% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 12px 0; }
+  66.64% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 12px 0; }
   66.67% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 24px 0; }
-  99.95% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 24px 0; }
+  99.98% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 24px 0; }
   100% { -webkit-mask-position: 0 0, 0 0, 0 0; mask-position: 0 0, 0 0, 0 0; background-position: 36px 0; }
 }
 [data-switch-fx="fairy-lights"] {
