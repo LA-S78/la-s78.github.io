@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs du site lorsqu''ils sont activés : un liquide en mouvement dans le remplissage. Enregistré sur cet appareil.'
+  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
   try_it: Essayer
   fill: Remplissage
   colour: Couleur

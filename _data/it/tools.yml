@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori del sito quando sono attivi: un liquido che si muove nel riempimento. Salvato su questo dispositivo.'
+  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento animato e il suo colore. Salvato su questo dispositivo.'
   try_it: Prova
   fill: Riempimento
   colour: Colore

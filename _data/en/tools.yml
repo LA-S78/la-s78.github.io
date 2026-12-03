@@ -1407,7 +1407,7 @@ user_dashboard:
   appearance: "Appearance"
   fold_show: "Show"
   fold_hide: "Hide"
-  appearance_intro: "How the site's switches look when they're on: a liquid moving in the fill. Saved on this device."
+  appearance_intro: "How the site's switches and buttons look when they're on: the moving fill and its colour. Saved on this device."
   try_it: "Try it"
   fill: "Fill"
   colour: "Colour"

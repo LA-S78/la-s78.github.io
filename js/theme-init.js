@@ -22,7 +22,7 @@
     document.documentElement.setAttribute('data-theme', savedTheme);
   }
 
-  // The switches' liquid fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
+  // The switches' fill (_css/style/86-switch-fx.css), chosen on the User Dashboard:
   // set before the page draws, so a switch doesn't change look after it appears. Default:
   // still with the gradient colouring. Supports 'linked' or 'individual' element scopes,
   // and 'random' rolling on each load and Turbo navigation.
@@ -129,26 +129,49 @@
   };
   window.applySwitchPrefs();
 
-  // Fetch the Steward-set site default once per session (or on demand) so visitors without
-  // personal overrides pick up site-wide default changes automatically.
+  // The Steward-set site default (/api/state?scope=appearance). The copy kept on this device
+  // is used straight away, so nothing waits on the network; it's checked for a newer one at
+  // most once per browser session, after the page has loaded, and not at all when this
+  // visitor has chosen their own fill and colouring (the default can't change their look).
+  // The answer comes from the CDN (5-minute cache), so visitors never read the Gist directly.
+  // An older copy never replaces a newer one: a Steward who has just saved keeps theirs
+  // even if the CDN still has the previous default for a few minutes.
+  const CHECKED_KEY = 'site-appearance-checked';
   window.refreshSiteAppearanceDefault = function () {
+    try {
+      sessionStorage.setItem(CHECKED_KEY, '1');
+    } catch (e) {}
     return fetch('/api/state?scope=appearance')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (data && data.appearance) {
+        const next = data && data.appearance;
+        if (!next) return null;
+        let kept = null;
+        try {
+          kept = JSON.parse(localStorage.getItem(SITE_DEF_KEY) || 'null');
+        } catch (e) {}
+        if (kept && Number(kept.updatedAt) > Number(next.updatedAt)) return kept;
+        const changed = JSON.stringify(kept) !== JSON.stringify(next);
+        if (changed) {
           try {
-            localStorage.setItem(SITE_DEF_KEY, JSON.stringify(data.appearance));
+            localStorage.setItem(SITE_DEF_KEY, JSON.stringify(next));
           } catch (e) {}
-          if (localStorage.getItem('switch-fx') === null && localStorage.getItem('switch-paint') === null) {
-            window.applySwitchPrefs();
-          }
-          window.dispatchEvent(new CustomEvent('site-appearance-default-updated', { detail: data.appearance }));
+          window.applySwitchPrefs();
+          window.dispatchEvent(new CustomEvent('site-appearance-default-updated', { detail: next }));
         }
-        return data && data.appearance ? data.appearance : null;
+        return next;
       })
       .catch(() => null);
   };
-  window.refreshSiteAppearanceDefault();
+  try {
+    const ownLook = localStorage.getItem('switch-fx') !== null && localStorage.getItem('switch-paint') !== null;
+    if (!ownLook && !sessionStorage.getItem(CHECKED_KEY)) {
+      const check = () => window.refreshSiteAppearanceDefault();
+      const later = () => (window.requestIdleCallback ? requestIdleCallback(check, { timeout: 5000 }) : setTimeout(check, 1500));
+      if (document.readyState === 'complete') later();
+      else window.addEventListener('load', later, { once: true });
+    }
+  } catch (e) {}
 
   document.addEventListener('turbo:before-render', () => {
     try {

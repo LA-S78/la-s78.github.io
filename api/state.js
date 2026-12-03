@@ -57,6 +57,24 @@ function resolveCycleState(raw = {}) {
   };
 }
 
+/** The site default as visitors see it: the looks and when it changed, never who changed it. */
+function publicAppearance(saved) {
+  if (!saved || typeof saved !== 'object') return null;
+  const word = (v) => (typeof v === 'string' && /^[a-z-]{1,24}$/.test(v) ? v : undefined);
+  const slots = {};
+  for (const s of ['toggle', 'primary', 'nav', 'pill']) {
+    const pair = saved.slots?.[s];
+    if (pair && typeof pair === 'object') slots[s] = { fx: word(pair.fx), paint: word(pair.paint) };
+  }
+  return {
+    scope: saved.scope === 'individual' ? 'individual' : 'linked',
+    fx: word(saved.fx),
+    paint: word(saved.paint),
+    slots,
+    updatedAt: Number(saved.updatedAt) || 0,
+  };
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -79,8 +97,12 @@ export default async function handler(req, res) {
     try {
       const gist = await readGist();
       const saved = gistJson(gist, 'site-appearance.json', null);
-      res.setHeader('Cache-Control', 'no-store');
-      return res.status(200).json({ appearance: saved || null });
+      // Every visitor's browser asks for this (js/theme-init.js, at most once a session), so
+      // the CDN answers it: one Gist read per 5 minutes however busy the site is. A Steward's
+      // change shows for them at once (portal/user.html keeps it locally) and for everyone
+      // else within 5 minutes.
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+      return res.status(200).json({ appearance: publicAppearance(saved) });
     } catch (error) {
       console.error('Error loading site-appearance.json:', error);
       return res.status(500).json({ error: 'Failed to load site appearance defaults' });
