@@ -1390,6 +1390,27 @@ user_dashboard:
   group_water: Basiques et eau
   paint_random: Aléatoire
   paint_seasonal: "De saison"
+  seasonal_none: "Aucune saison en cours. Jusqu'à la prochaine, « De saison » affiche l'aspect simple."
+  fx_presents: "Cadeaux"
+  fx_stars: "Étoiles"
+  fx_candy: "Sucres d'orge"
+  fx_fireworks: "Feux d'artifice"
+  fx_bats: "Chauves-souris"
+  fx_pumpkins: "Citrouilles"
+  fx_webs: "Toiles d'araignée"
+  fx_lanterns: "Lanternes"
+  fx_eggs: "Œufs"
+  fx_petals: "Fleurs"
+  paint_season_holly: "Houx"
+  paint_season_candy: "Sucre d'orge"
+  paint_season_newyear: "Champagne"
+  paint_season_midnight: "Minuit"
+  paint_season_halloween: "Nuit des citrouilles"
+  paint_season_lunar: "Rouge et or"
+  paint_season_jade: "Jade"
+  paint_season_easter: "Prairie à l'aube"
+  paint_season_spring: "Printemps"
+  paint_season_blossom: "Floraison"
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre

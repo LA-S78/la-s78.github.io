@@ -1404,6 +1404,27 @@ user_dashboard:
   group_water: Основи та Вода
   paint_random: Випадковий
   paint_seasonal: "Сезонний"
+  seasonal_none: "Зараз немає сезону. До наступного «Сезонний» показує звичайний вигляд."
+  fx_presents: "Подарунки"
+  fx_stars: "Зірки"
+  fx_candy: "Льодяники"
+  fx_fireworks: "Феєрверк"
+  fx_bats: "Кажани"
+  fx_pumpkins: "Гарбузи"
+  fx_webs: "Павутиння"
+  fx_lanterns: "Ліхтарики"
+  fx_eggs: "Яйця"
+  fx_petals: "Квіти"
+  paint_season_holly: "Падуб"
+  paint_season_candy: "Льодяник"
+  paint_season_newyear: "Шампанське"
+  paint_season_midnight: "Північ"
+  paint_season_halloween: "Гарбузова ніч"
+  paint_season_lunar: "Червоне й золото"
+  paint_season_jade: "Нефрит"
+  paint_season_easter: "Світанковий луг"
+  paint_season_spring: "Весна"
+  paint_season_blossom: "Цвітіння"
   paint_grad: Градієнт
   paint_light: Світла тема
   paint_dark: Темна тема

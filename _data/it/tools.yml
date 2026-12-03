@@ -1390,6 +1390,27 @@ user_dashboard:
   group_water: Base e Acqua
   paint_random: Casuale
   paint_seasonal: "Stagionale"
+  seasonal_none: "Non c'è nessuna stagione in corso. Fino alla prossima, «Stagionale» mostra l'aspetto semplice."
+  fx_presents: "Regali"
+  fx_stars: "Stelle"
+  fx_candy: "Bastoncini di zucchero"
+  fx_fireworks: "Fuochi d'artificio"
+  fx_bats: "Pipistrelli"
+  fx_pumpkins: "Zucche"
+  fx_webs: "Ragnatele"
+  fx_lanterns: "Lanterne"
+  fx_eggs: "Uova"
+  fx_petals: "Fiori"
+  paint_season_holly: "Agrifoglio"
+  paint_season_candy: "Bastoncino di zucchero"
+  paint_season_newyear: "Champagne"
+  paint_season_midnight: "Mezzanotte"
+  paint_season_halloween: "Notte delle zucche"
+  paint_season_lunar: "Rosso e oro"
+  paint_season_jade: "Giada"
+  paint_season_easter: "Prato all'alba"
+  paint_season_spring: "Primavera"
+  paint_season_blossom: "Fiore"
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro

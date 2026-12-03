@@ -1390,6 +1390,27 @@ user_dashboard:
   group_water: Básico y agua
   paint_random: Aleatorio
   paint_seasonal: "De temporada"
+  seasonal_none: "No hay ninguna temporada en curso. Hasta la próxima, «De temporada» muestra el aspecto sencillo."
+  fx_presents: "Regalos"
+  fx_stars: "Estrellas"
+  fx_candy: "Bastones de caramelo"
+  fx_fireworks: "Fuegos artificiales"
+  fx_bats: "Murciélagos"
+  fx_pumpkins: "Calabazas"
+  fx_webs: "Telarañas"
+  fx_lanterns: "Farolillos"
+  fx_eggs: "Huevos"
+  fx_petals: "Flores"
+  paint_season_holly: "Acebo"
+  paint_season_candy: "Bastón de caramelo"
+  paint_season_newyear: "Champán"
+  paint_season_midnight: "Medianoche"
+  paint_season_halloween: "Noche de calabazas"
+  paint_season_lunar: "Rojo y oro"
+  paint_season_jade: "Jade"
+  paint_season_easter: "Prado al alba"
+  paint_season_spring: "Primavera"
+  paint_season_blossom: "Flor"
   paint_grad: Degradado
   paint_light: Tema claro
   paint_dark: Tema oscuro

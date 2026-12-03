@@ -1390,6 +1390,27 @@ user_dashboard:
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
   paint_seasonal: "Saisonal"
+  seasonal_none: "Gerade läuft keine Saison. Bis zur nächsten zeigt „Saisonal“ das schlichte Aussehen."
+  fx_presents: "Geschenke"
+  fx_stars: "Sterne"
+  fx_candy: "Zuckerstangen"
+  fx_fireworks: "Feuerwerk"
+  fx_bats: "Fledermäuse"
+  fx_pumpkins: "Kürbisse"
+  fx_webs: "Spinnweben"
+  fx_lanterns: "Laternen"
+  fx_eggs: "Eier"
+  fx_petals: "Blüten"
+  paint_season_holly: "Stechpalme"
+  paint_season_candy: "Zuckerstange"
+  paint_season_newyear: "Champagner"
+  paint_season_midnight: "Mitternacht"
+  paint_season_halloween: "Kürbisnacht"
+  paint_season_lunar: "Rot & Gold"
+  paint_season_jade: "Jade"
+  paint_season_easter: "Morgenwiese"
+  paint_season_spring: "Frühling"
+  paint_season_blossom: "Blüte"
   paint_grad: Verlauf
   paint_light: Thema hell
   paint_dark: Thema dunkel

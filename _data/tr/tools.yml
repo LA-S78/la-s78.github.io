@@ -1390,6 +1390,27 @@ user_dashboard:
   group_water: Temeller & Su
   paint_random: Rastgele
   paint_seasonal: "Mevsimlik"
+  seasonal_none: "Şu anda bir sezon yok. Bir sonrakine kadar «Mevsimlik» sade görünümü gösterir."
+  fx_presents: "Hediyeler"
+  fx_stars: "Yıldızlar"
+  fx_candy: "Şeker çubukları"
+  fx_fireworks: "Havai fişekler"
+  fx_bats: "Yarasalar"
+  fx_pumpkins: "Balkabakları"
+  fx_webs: "Örümcek ağları"
+  fx_lanterns: "Fenerler"
+  fx_eggs: "Yumurtalar"
+  fx_petals: "Çiçekler"
+  paint_season_holly: "Çobanpüskülü"
+  paint_season_candy: "Şeker Kamışı"
+  paint_season_newyear: "Şampanya"
+  paint_season_midnight: "Gece Yarısı"
+  paint_season_halloween: "Balkabağı Gecesi"
+  paint_season_lunar: "Kırmızı ve Altın"
+  paint_season_jade: "Yeşim"
+  paint_season_easter: "Şafak Çayırı"
+  paint_season_spring: "Bahar"
+  paint_season_blossom: "Çiçek"
   paint_grad: Gradyan
   paint_light: Tema açık
   paint_dark: Tema koyu

@@ -117,26 +117,30 @@ async function respond(req, res) {
       return res.status(403).json({ error: say('api_dashboard.stewards_only') });
     }
     const ALLOWED_FX = new Set([
-      'random', 'seasonal', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
+      'random', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
       'caustic', 'sweep', 'heartbeat', 'filament', 'arc', 'flame-flow', 'smoke-flow',
       'ember-swirl', 'flurry', 'blizzard', 'crystal', 'drift', 'radar', 'spores', 'static',
       'molten', 'ashfall',
     ]);
     const ALLOWED_PAINTS = new Set([
-      'random', 'seasonal', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
+      'random', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
       'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor', 'void',
     ]);
+    // "Seasonal" (js/theme-init.js): 'seasonal', 'seasonal-random' or 'seasonal:<choice>'
+    const SEASONAL = /^seasonal(?:-random|:[a-z][a-z-]{0,30})?$/;
+    const okFx = (v) => ALLOWED_FX.has(v) || (typeof v === 'string' && SEASONAL.test(v));
+    const okPaint = (v) => ALLOWED_PAINTS.has(v) || (typeof v === 'string' && SEASONAL.test(v));
     const SLOTS = ['toggle', 'primary', 'nav', 'pill'];
     const scope = req.body.scope === 'individual' ? 'individual' : 'linked';
-    const fx = ALLOWED_FX.has(req.body.fx) ? req.body.fx : 'still';
-    const paint = ALLOWED_PAINTS.has(req.body.paint) ? req.body.paint : 'grad';
+    const fx = okFx(req.body.fx) ? req.body.fx : 'still';
+    const paint = okPaint(req.body.paint) ? req.body.paint : 'grad';
     const rawSlots = req.body.slots && typeof req.body.slots === 'object' ? req.body.slots : {};
     const slots = {};
     for (const s of SLOTS) {
       const pair = rawSlots[s] && typeof rawSlots[s] === 'object' ? rawSlots[s] : {};
       slots[s] = {
-        fx: scope === 'individual' && ALLOWED_FX.has(pair.fx) ? pair.fx : fx,
-        paint: scope === 'individual' && ALLOWED_PAINTS.has(pair.paint) ? pair.paint : paint,
+        fx: scope === 'individual' && okFx(pair.fx) ? pair.fx : fx,
+        paint: scope === 'individual' && okPaint(pair.paint) ? pair.paint : paint,
       };
     }
     const payload = {
