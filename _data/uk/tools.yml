@@ -1366,6 +1366,29 @@ user_dashboard:
   try_it: Спробувати
   fill: Заповнення
   colour: Колір
+  theme: "Тема"
+  theme_note: "Кольори сайту. Застосовується одразу, на цьому пристрої."
+  theme_random: "Випадковий"
+  theme_seasonal: "Сезонний"
+  theme_seasonal_none: "Сезон не активний: до наступного використовується ваша звичайна тема."
+  theme_default: "Чума"
+  theme_sanctuary: "Сховище"
+  theme_miasma: "Міазми"
+  theme_frost: "Іній"
+  theme_holly: "Падуб"
+  theme_candy: "Льодяник"
+  theme_champagne: "Шампанське"
+  theme_midnight: "Опівніч"
+  theme_silver: "Срібло"
+  theme_halloween: "Гарбуз"
+  theme_toxic: "Токсичний"
+  theme_void: "Порожнеча"
+  theme_lunar: "Червоно-золотий"
+  theme_jade: "Нефрит"
+  theme_lantern: "Ліхтар"
+  theme_easter: "Ранковий луг"
+  theme_spring: "Весна"
+  theme_blossom: "Цвітіння"
   default: За замовчуванням
   reset: За замовчуванням
   saved: Збережено на цьому пристрої.

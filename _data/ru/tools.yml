@@ -1367,6 +1367,29 @@ user_dashboard:
   try_it: Попробовать
   fill: Заливка
   colour: Цвет
+  theme: "Тема"
+  theme_note: "Цвета сайта. Применяется сразу, на этом устройстве."
+  theme_random: "Случайно"
+  theme_seasonal: "Сезонно"
+  theme_seasonal_none: "Сезон не активен: до следующего используется ваша обычная тема."
+  theme_default: "Чума"
+  theme_sanctuary: "Убежище"
+  theme_miasma: "Миазмы"
+  theme_frost: "Иней"
+  theme_holly: "Падуб"
+  theme_candy: "Леденец"
+  theme_champagne: "Шампанское"
+  theme_midnight: "Полночь"
+  theme_silver: "Серебро"
+  theme_halloween: "Тыква"
+  theme_toxic: "Токсичный"
+  theme_void: "Пустота"
+  theme_lunar: "Красно-золотой"
+  theme_jade: "Нефрит"
+  theme_lantern: "Фонарь"
+  theme_easter: "Рассвет в поле"
+  theme_spring: "Весна"
+  theme_blossom: "Цветение"
   default: По умолчанию
   reset: По умолчанию
   saved: Сохранено на этом устройстве.

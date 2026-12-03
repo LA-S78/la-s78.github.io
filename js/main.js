@@ -37,24 +37,15 @@
   };
 
   // --- THE THEME DICTATOR ---
-  const themeColors = {
-    default: 'rgb(35, 120, 45)',
-    sanctuary: 'rgb(230, 160, 80)',
-    miasma: 'rgb(140, 50, 180)',
-    frost: 'rgb(46, 148, 198)',
-    halloween: 'rgb(232, 106, 22)', // only while its season runs (js/theme-init.js, siteSeasons)
-    easter: 'rgb(229, 169, 184)', // only while its season runs
-  };
-  const EVERYDAY_THEMES = ['default', 'sanctuary', 'miasma', 'frost'];
-  // The themes the switcher offers now: the everyday ones, then any season's own theme
-  const offeredThemes = () => [...EVERYDAY_THEMES, ...((window.siteSeasons && window.siteSeasons.themes) || [])];
+  // The theme is worked out from the visitor's choice in js/theme-init.js (resolveTheme):
+  // an everyday theme, Random, or the running season's themes ("Seasonal"). Anything else
+  // that sets data-theme is put back.
+  const EVERYDAY_THEMES = window.siteEverydayThemes || ['default', 'sanctuary', 'miasma', 'frost'];
+  const resolvedTheme = () => (window.resolveTheme ? window.resolveTheme() : 'default');
 
   function enforceThemeState() {
     // A Steward's season preview shows the season's theme without saving it (js/theme-init.js)
-    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
-    const rawTheme = previewTheme || localStorage.getItem('site-theme') || 'default';
-    const savedTheme = themeColors[rawTheme] && offeredThemes().includes(rawTheme) ? rawTheme : 'default';
-    if (rawTheme !== savedTheme && !previewTheme) localStorage.setItem('site-theme', savedTheme);
+    const savedTheme = resolvedTheme();
     const root = document.documentElement;
 
     if (root.getAttribute('data-theme') !== savedTheme) {
@@ -324,20 +315,36 @@
     if (!viewer.open) viewer.showModal();
   });
 
-  function applyTheme(themeName) {
-    document.documentElement.setAttribute('data-theme', themeName);
-    localStorage.setItem('site-theme', themeName);
+  function showTheme() {
+    document.documentElement.setAttribute('data-theme', resolvedTheme());
     window.syncThemeColour?.(); // the phone's status bar follows the theme (js/theme-init.js)
   }
 
+  // The visitor chooses a theme (the header lantern, Appearance): `mode` '' (an everyday
+  // theme), 'seasonal' (one of the season's), 'random' or 'seasonal-random' (no theme)
+  window.chooseTheme = function (theme, mode) {
+    const seasons = window.siteSeasons || {};
+    try {
+      if (seasons.preview) {
+        // In a season preview this leaves the season's theme; the real season records stay
+        seasons.previewTheme = null;
+        sessionStorage.removeItem('season-preview-theme');
+      } else {
+        // The visitor chose a theme: a season that switched it no longer puts it back
+        localStorage.removeItem('season-switched');
+      }
+      if (mode) localStorage.setItem('theme-mode', mode);
+      else localStorage.removeItem('theme-mode');
+      if (mode === 'random' || mode === 'seasonal-random') sessionStorage.removeItem('theme-roll'); // roll again
+      else if (mode === 'seasonal') localStorage.setItem('theme-seasonal', theme);
+      else localStorage.setItem('site-theme', theme);
+    } catch (e) {}
+    showTheme();
+    window.dispatchEvent(new CustomEvent('site-theme-changed'));
+  };
+
   function initThemeToggle() {
-    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
-    if (previewTheme) {
-      document.documentElement.setAttribute('data-theme', previewTheme);
-      window.syncThemeColour?.();
-    } else {
-      applyTheme(localStorage.getItem('site-theme') || 'default');
-    }
+    showTheme();
     updateSeasonPreviewBadge();
   }
 
@@ -382,9 +389,7 @@
     } catch (e) {}
     window.applySeasons?.();
     window.applySwitchPrefs?.();
-    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
-    document.documentElement.setAttribute('data-theme', previewTheme || localStorage.getItem('site-theme') || 'default');
-    window.syncThemeColour?.();
+    showTheme();
     updateSeasonPreviewBadge();
     window.dispatchEvent(new CustomEvent('season-preview-changed', { detail: id || null }));
   };
@@ -959,24 +964,13 @@
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
-      const themes = offeredThemes();
-      const seasons = window.siteSeasons || {};
-      if (seasons.preview) {
-        // In a season preview the lantern leaves the season's theme, and the real season
-        // records stay as they are
-        seasons.previewTheme = null;
-        try { sessionStorage.removeItem('season-preview-theme'); } catch (err) {}
-      } else {
-        // The visitor chose a theme: a season that switched it no longer puts it back
-        localStorage.removeItem('season-switched');
-      }
+      // The lantern steps through the themes the picker offers: the season's with "Seasonal"
+      // on (while a season with themes runs), else the everyday ones
+      const list = (window.siteSeasons && window.siteSeasons.themes) || [];
+      const seasonal = window.themeChoice && window.themeChoice().mode.startsWith('seasonal') && list.length > 0;
+      const pool = seasonal ? list : EVERYDAY_THEMES;
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
-      let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
-      // The last everyday theme the visitor used: where a season-only theme falls back to
-      // when its season ends (js/theme-init.js)
-      const everyday = [themes[nextIndex], currentTheme].find((t) => EVERYDAY_THEMES.includes(t));
-      if (everyday) localStorage.setItem('site-theme-everyday', everyday);
-      applyTheme(themes[nextIndex]);
+      window.chooseTheme(pool[(pool.indexOf(currentTheme) + 1) % pool.length], seasonal ? 'seasonal' : '');
       return;
     }
     const logoutBtn = e.target.closest('#discord-logout-btn');
