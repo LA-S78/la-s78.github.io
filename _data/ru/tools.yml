@@ -1409,6 +1409,9 @@ user_dashboard:
   fx_presents: "Подарки"
   fx_xmas_crystal: Морозный кристалл
   fx_xmas_flurry: Легкий снегопад
+  fx_fairy_lights: Гирлянда
+  fx_snowdrift: Сугроб
+  fx_baubles: Ёлочные шары
   fx_stars: "Звёзды"
   fx_candy: "Леденцы"
   fx_fireworks: "Фейерверк"

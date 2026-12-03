@@ -1394,6 +1394,9 @@ user_dashboard:
   fx_presents: "Regali"
   fx_xmas_crystal: Cristallo di ghiaccio
   fx_xmas_flurry: Lieve raffica
+  fx_fairy_lights: Lucine
+  fx_snowdrift: Cumulo di neve
+  fx_baubles: Palline di Natale
   fx_stars: "Stelle"
   fx_candy: "Bastoncini di zucchero"
   fx_fireworks: "Fuochi d'artificio"

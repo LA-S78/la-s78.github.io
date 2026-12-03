@@ -1466,6 +1466,9 @@ user_dashboard:
   fx_presents: "Presents"
   fx_xmas_crystal: "Frost Crystal"
   fx_xmas_flurry: "Gentle Flurry"
+  fx_fairy_lights: "Fairy Lights"
+  fx_snowdrift: Snowdrift
+  fx_baubles: Baubles
   fx_stars: "Stars"
   fx_candy: "Candy stripes"
   fx_fireworks: "Fireworks"

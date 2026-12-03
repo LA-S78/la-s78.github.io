@@ -165,12 +165,113 @@ PLAIN = {
               9.6, [0, .7, .9, 1]),
 }
 
+
+# ---- Fairy lights, snowdrift and baubles (owner, 2026-12-03) ----------------------------------
+# Fairy lights: drooping strings of bulbs; the bulbs stay put and, with a colour map, the colours
+# step along them (a chase). Without one, the lights only breathe.
+LW, LH, SAG = 48, 30, 7
+LBULBS = [6, 18, 30, 42]
+
+
+def wire_y(x):
+    return 7 + SAG * math.sin(math.pi * x / LW)
+
+
+LIGHT_BULBS = ''.join(f"<rect x='{n(x - .8)}' y='{n(wire_y(x) - .2)}' width='1.6' height='1.4' fill='white'/>"
+                      f"<ellipse cx='{x}' cy='{n(wire_y(x) + 3.4)}' rx='1.7' ry='2.4' fill='white'/>" for x in LBULBS)
+LIGHT_HALOS = ''.join(f"<circle cx='{x}' cy='{n(wire_y(x) + 3.6)}' r='5' fill='white' fill-opacity='.16'/>" for x in LBULBS)
+LIGHT_WIRE = f"<path d='M0 7 Q{LW / 2} {7 + 2 * SAG} {LW} 7' fill='none' stroke='white' stroke-opacity='.45' stroke-width='.7'/>"
+STILL = lambda t: '0 0'
+CHASE_TIMES = sorted({0, 1} | {round(k / 3 + d, 5) for k in (1, 2, 3) for d in (-EPS, 0)} - {1 + EPS})
+
+
+def chase(t):
+    return f'{12 * min(3, int(t * 3 + 1e-4))}px 0'
+
+
+# Snowdrift: scattered flakes in two layers at their own speeds, and a drift along the bottom that
+# builds up and melts back. The drift is a share of the element's height, so it builds the same
+# on a switch as on a wide button; its paler back ridge stands above the front one.
+_rnd = __import__('random').Random(7)
+
+
+def scatter(w, h, k, r0, r1):
+    # kept off the tile's edges, so no flake has to be drawn twice for the tile to wrap
+    return [(round(_rnd.uniform(3, w - 3), 1), round(_rnd.uniform(3, h - 3), 1), round(_rnd.uniform(r0, r1), 2)) for _ in range(k)]
+
+
+SNOW1, SNOW2 = scatter(60, 76, 12, .9, 1.4), scatter(44, 52, 10, .6, .9)
+
+
+def snow_dots(pts, w, h, o):
+    return ''.join(f"<circle cx='{n(x)}' cy='{n(y)}' r='{r}' fill='white' fill-opacity='{o}'/>" for x, y, r in pts)
+
+
+def snow_spots(pts, w, h, tone, grow):
+    return [spot(x, y, r + grow, tone) for x, y, r in pts]
+
+
+def ridge(x, a, b, c, ph=0):
+    return a - b * math.sin(2 * math.pi * x / 160 + ph) - c * math.sin(2 * math.pi * 3 * x / 160 + 1 + ph)
+
+
+_front = ' '.join(f'{x},{n(ridge(x, 19, 3, 2))}' for x in range(0, 161, 4))
+_back = ' '.join(f'{x},{n(ridge(x, 10, 2.5, 1.5, 2))}' for x in range(0, 161, 4))
+MOUND = ("url(\"data:image/svg+xml," + quote("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40' preserveAspectRatio='none'>"
+         f"<polygon points='0,40 {_back} 160,40' fill='white' fill-opacity='.45'/><polygon points='0,40 {_front} 160,40' fill='white' fill-opacity='.9'/></svg>",
+         safe="/:=',. ") + "\")")
+
+
+def drift_h(t):
+    # the drift's height, as a share of the element: low, builds, holds, melts back
+    pts = [(0, 30), (.08, 30), (.55, 65), (.7, 65), (1, 30)]
+    for (a, ya), (b, yb) in zip(pts, pts[1:]):
+        if a <= t <= b:
+            u = (t - a) / (b - a)
+            return ya + (yb - ya) * u * u * (3 - 2 * u)
+    return 30
+
+
+DRIFT_TIMES = [0, .08, .2, .32, .44, .55, .7, .8, .9, 1]
+# A drift's growth is its own animation (sizes only), so the flakes' keyframes stay two stops
+GROW = {'snowdrift': (DRIFT_TIMES, ['60px 76px', '44px 52px', lambda t: f'160px {n(drift_h(t))}%'])}
+snow1 = lambda t: f'{n(60 * t)}px {n(228 * t)}px'
+snow2 = lambda t: f'{n(-44 * t)}px {n(156 * t)}px'
+
+# Baubles: on strings at different heights, in two groups swaying out of step, a glint on each
+BAUBLES = [(9, 9, 4.6, 'hi', 0), (24, 17, 3.8, 'base', 1), (37, 7, 3.2, 'hi', 1)]
+BW, BH = 44, 42
+
+
+def bauble(x, length, r):
+    return (f"<line x1='{x}' y1='0' x2='{x}' y2='{length}' stroke='white' stroke-opacity='.5' stroke-width='.5'/>"
+            f"<rect x='{n(x - 1.2)}' y='{length}' width='2.4' height='1.6' rx='.3' fill='white'/><circle cx='{x}' cy='{n(length + 1.6 + r)}' r='{r}' fill='white'/>")
+
+
+def sway(g, t):
+    return (1 if g == 0 else -1) * 1.6 * math.sin(2 * math.pi * t)
+
+
+SWAY_TIMES = [round(i / 16, 5) for i in range(17)]
+
+PLAIN.update({
+    'fairy-lights': ([(svg(LW, LH, LIGHT_BULBS), f'{LW}px {LH}px', 'repeat', STILL), (svg(LW, LH, LIGHT_HALOS), f'{LW}px {LH}px', 'repeat', STILL),
+                      (svg(LW, LH, LIGHT_WIRE), f'{LW}px {LH}px', 'repeat', STILL)], 2.4, CHASE_TIMES),
+    'snowdrift': ([(svg(60, 76, snow_dots(SNOW1, 60, 76, .95)), '60px 76px', 'repeat', snow1), (svg(44, 52, snow_dots(SNOW2, 44, 52, .7)), '44px 52px', 'repeat', snow2),
+                   (MOUND, '160px 30%', 'repeat-x', lambda t: '0 100%')], 12, [0, 1]),
+    'baubles': ([(svg(BW, BH, ''.join(bauble(x, l, r) for x, l, r, _, g in BAUBLES if g == k)), f'{BW}px {BH}px', 'repeat',
+                  (lambda k: lambda t: f'{n(sway(k, t))}px 0')(k)) for k in (0, 1)], 6.4, SWAY_TIMES),
+})
+
 # name: (tile w, h, shapes, loop seconds, move (dx, dy) in tiles, boost, comment, scale)
 # The tile is drawn at its size, then scaled by `scale` (the shapes and the tile grow together)
 FILLS = {
     'presents': (52, 36, '', 9, (0, 1), 1.15, 'presents drift down, their bows hopping', 1),
     'stars': (40, 30, '', 14, (1, 0), 1.2, 'stars drift slowly across, twinkling out of step', 1.35),
     'candy': (18, 18, '', 9.6, (4, 0), 1, 'candy-cane stripes slide along, a gloss now and then', 1),
+    'fairy-lights': (48, 30, '', 2.4, (0, 0), 1.25, 'strings of lights; with a colour map the colours chase along them', 1),
+    'snowdrift': (60, 76, '', 12, (0, 0), 1.2, 'snow in two layers, and a drift that builds up and melts back', 1),
+    'baubles': (44, 42, '', 6.4, (0, 0), 1.2, 'baubles sway on their strings, out of step, each with a glint', 1),
     'fireworks': (52, 40, burst(13, 12, 7) + burst(38, 28, 6, .8, 8) + burst(42, 7, 3.5, .6, 8), 7, (0, -1), 1.3, 'bursts rise slowly', 1.3),
     'bats': (56, 36, bat(13, 10, 1.4) + bat(38, 25, 1.1, .85) + bat(47, 8, .8, .65), 6, (-1, 0), 1.2, 'bats flit across', 1),
     'pumpkins': (56, 36, pumpkin(10, 13, 1.3) + pumpkin(31, 25, 1.1, .85) + pumpkin(47, 12, .9, .7), 8, (1, 0), 1.1, 'pumpkins roll along', 1),
@@ -267,6 +368,19 @@ MAPS = {
     'candy': {'wide': ([('linear-gradient(110deg, transparent 44%, {trim} 50%, transparent 56%)', '300% 100%', lambda t: f'{n(sweep(t))}% 0', None),
                         ('repeating-linear-gradient(45deg, {hi} 0 12.728px, {base} 12.728px 25.456px)', '36px 36px', '0 0', '72px 0')],
                        None, None, 9.6, None)},
+    # the bulbs take the three tones in turn, and the tones step one bulb along at a time
+    'fairy-lights': {'wide': ([('repeating-linear-gradient(90deg, {hi} 0 12px, {trim} 12px 24px, {base} 24px 36px)', '36px 100%', chase, None)],
+                              None, None, 2.4, None)},
+    # the drift in the base tone (rising with it), the near flakes highlight, the far ones trim
+    'snowdrift': {'wide': ([('linear-gradient({base}, {base}) no-repeat', '100% 27%', '0 100%', '0 100%')]
+                           + [(img, '60px 76px', snow1, None) for img in snow_spots(SNOW1, 60, 76, 'hi', 1.1)]
+                           + [(img, '44px 52px', snow2, None) for img in snow_spots(SNOW2, 44, 52, 'trim', 1)]
+                           + [(BASE.replace('base', 'trim'), 'auto', '0 0', '0 0')], None, None, 12, None)},
+    # a glint and a ball for each bauble (moving with its group), strings and caps in the trim tone
+    'baubles': {'wide': ([("radial-gradient(circle at " + f"{n(x - r * .35)}px {n(l + 1.6 + r - r * .4)}px, rgba(255,255,255,.95) 0 {n(r * .32)}px, transparent {n(r * .45)}px)",
+                           f'{BW}px {BH}px', (lambda g: lambda t: f'{n(sway(g, t) + 1.4 * math.sin(2 * math.pi * t + 1))}px 0')(g), None) for x, l, r, _, g in BAUBLES]
+                         + [(spot(x, l + 1.6 + r, r + .3, tone), f'{BW}px {BH}px', (lambda g: lambda t: f'{n(sway(g, t))}px 0')(g), None) for x, l, r, tone, g in BAUBLES]
+                         + [(BASE.replace('base', 'trim'), 'auto', '0 0', '0 0')], None, None, 6.4, None)},
     'xmas-crystal': {
         'sw': (tiled([spot(7, 6.5, 3.7, 'hi'), spot(19, 11.5, 3.1, 'trim'), BASE], '26px 18px', '0 0', '26px 36px'),
                '0px 0px, 0 0', '26px 36px, 0 0', 4.6, 'fx-crystal 4.6s linear infinite'),
@@ -279,7 +393,7 @@ MAPS = {
         'wide': (tiled(alternate([(x, y, r + 1.2) for x, y, r in FLURRY], 89, 53), '89px 53px', '0 0', '89px 159px') + [(BASE, 'auto', '0 0', '0 0')],
                  '0px 0px, 0px 0px', '89px 159px, -71px 129px', 6.4, 'fx-wide-flurry 6.4s linear infinite')},
 }
-BREATHE = {'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
+BREATHE = {'fairy-lights': 'fx-breathe 2.4s ease-in-out infinite alternate', 'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
 
 
 def map_spec(name, ctx):
@@ -292,9 +406,9 @@ def map_vars(c, tp, name, ctx, plain):
     on = f'var(--{tp}-tone-on)'
     tones = {t: f'var(--{tp}-tone-{t})' for t in ('base', 'hi', 'trim')}
     kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' and 'sw' in MAPS[name] else '')
-    extra = f', {BREATHE[name]}' if name in BREATHE else ''
+    extra = (f', {BREATHE[name]}' if name in BREATHE else '') + grow_anim(name, f'fx-map-{name}-grow')
     return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
-            f'  --{c}-msize: {on}{", ".join(sz for _, sz, _, _ in layers)};',
+            f'  --{c}-msize: {on}{", ".join(at(sz, 0) for _, sz, _, _ in layers)};',
             f'  --{c}-mapanim: {on}{kf} {secs}s linear infinite{extra};',
             f'  --{c}-anim: var(--{c}-mapanim, {plain});']
 
@@ -312,30 +426,61 @@ def lerp(a, b):
     return at
 
 
-def keyframes(kf, times, mask, bg=None):
-    # mask, bg: lists of position-at-t functions, one per layer
+def at(v, t):
+    return v(t) if callable(v) else v
+
+
+def keyframes(kf, times, mask, bg=None, msize=None, bsize=None):
+    # mask, bg: lists of position-at-t functions, one per layer; msize, bsize: sizes (string or
+    # size at t), written only when one of them changes
     out = [f'@keyframes {kf} {{']
     for t in times:
         m = ', '.join(f(t) for f in mask)
         line = f'  {n(t * 100) if 0 < t < 1 else (0 if t == 0 else 100)}% {{ -webkit-mask-position: {m}; mask-position: {m};'
+        if msize and any(callable(v) for v in msize):
+            ms = ', '.join(at(v, t) for v in msize)
+            line += f' -webkit-mask-size: {ms}; mask-size: {ms};'
         if bg:
             line += f' background-position: {", ".join(f(t) for f in bg)};'
+        if bsize and any(callable(v) for v in bsize):
+            line += f' background-size: {", ".join(at(v, t) for v in bsize)};'
         out.append(line + ' }')
     return out + ['}']
 
 
+def grow_keyframes(kf, name, bg_layers=None):
+    times, msize = GROW[name]
+    out = [f'@keyframes {kf} {{']
+    for t in times:
+        ms = ', '.join(at(v, t) for v in msize)
+        line = f'  {n(t * 100) if 0 < t < 1 else (0 if t == 0 else 100)}% {{ -webkit-mask-size: {ms}; mask-size: {ms};'
+        if bg_layers:
+            # the drift's base layer grows with it; the rest keep their size
+            sizes = [f'100% {n(drift_h(t) * .9)}%'] + [at(l[1], t) for l in bg_layers[1:]]
+            line += f' background-size: {", ".join(sizes)};'
+        out.append(line + ' }')
+    return out + ['}']
+
+
+def grow_anim(name, kf):
+    return f', {kf} {PLAIN[name][1]}s linear infinite' if name in GROW else ''
+
+
 def map_keyframes(name):
     out = []
+    if name in GROW:
+        out += grow_keyframes(f'fx-map-{name}-grow', name, MAPS[name]['wide'][0])
     for ctx in MAPS[name]:
         layers, mfrom, mto, _, _ = MAPS[name][ctx]
         kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' else '')
         bg = [f if callable(f) else lerp(f, t) for _, _, f, t in layers]
+        msize = None
         if mfrom is None:
-            mask, times = [f for *_, f in PLAIN[name][0]], PLAIN[name][2]
+            mask, times, msize = [f for *_, f in PLAIN[name][0]], PLAIN[name][2], [l[1] for l in PLAIN[name][0]]
         else:
             mask, times = [lerp(mfrom, mto)], [0, 1]
         times = sorted(set(times) | ({0, 1}))
-        out += keyframes(kf, times, mask, bg)
+        out += keyframes(kf, times, mask, bg, msize, [l[1] for l in layers])
     return out
 
 
@@ -357,13 +502,16 @@ css = ['/* Generated by tools/seasonal-fills/build.py: edit that, not this. */',
 for name, (w0, h0, body, secs, (mx, my), boost, note, k) in FILLS.items():
     w, h = round(w0 * k), round(h0 * k)
     anim = f'fx-season-{name} {secs}s linear infinite'
-    if name == 'fireworks':
+    if name in ('fireworks', 'fairy-lights'):
         anim += ', fx-breathe 1.9s ease-in-out infinite alternate'
     if name in PLAIN:
         layers, _, times = PLAIN[name]
-        img, size, repeat = (', '.join(l[i] for l in layers) for i in range(3))
+        img, size, repeat = (', '.join(at(l[i], 0) for l in layers) for i in range(3))
         pos = ', '.join(l[3](0) for l in layers)
-        plain_kf = keyframes(f'fx-season-{name}', times, [l[3] for l in layers])
+        plain_kf = keyframes(f'fx-season-{name}', times, [l[3] for l in layers], msize=[l[1] for l in layers])
+        if name in GROW:
+            plain_kf += grow_keyframes(f'fx-season-{name}-grow', name)
+            anim += grow_anim(name, f'fx-season-{name}-grow')
     else:
         img, size, repeat, pos = svg(w, h, body, k), f'{w}px {h}px', 'repeat', '0 0'
         plain_kf = [f'@keyframes fx-season-{name} {{',
