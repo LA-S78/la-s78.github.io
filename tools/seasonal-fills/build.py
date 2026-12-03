@@ -134,8 +134,10 @@ HOP_TIMES = sorted({round((i + f) / 6, 5) for i in range(6) for f in (0, .07, .1
 # stars: three groups, each drawn bright and again dim one tile along (a tile twice as wide);
 # a group twinkles by jumping one tile for a moment, so bright and dim swap
 STAR_GROUPS = [[0, 3], [1, 4], [2]]
-TWINKLES = [[.08, .41, .74], [.2, .53, .86], [.3, .63, .92]]
-TW, EPS = .03, .0005
+# The stars drift a whole tile (two star widths) a loop, so the loop is twice the old 14 s and each
+# group twinkles six times in it; drifting half a tile made every star swap bright and dim at the loop end.
+TWINKLES = [[(e + h) / 2 for h in (0, 1) for e in es] for es in ([.08, .41, .74], [.2, .53, .86], [.3, .63, .92])]
+TW, EPS = .015, .00025
 
 
 def twinkling(g, t):
@@ -157,8 +159,8 @@ PLAIN = {
                   (svg(52, 36, ''.join(present(*p, part='bow') for p in PRESENTS)), '52px 36px', 'repeat', lambda t: f'0 {n(36 * t + hop(t))}px')],
                  9, HOP_TIMES),
     'stars': ([(svg(108, 40, ''.join(star(STARS[i][0], STARS[i][1], STARS[i][2], STARS[i][3]) + star(STARS[i][0] + 40, STARS[i][1], STARS[i][2] * .7, STARS[i][3] * .5)
-                                     for i in grp), SK), '108px 40px', 'repeat', (lambda g: lambda t: f'{n(54 * t + (54 if twinkling(g, t) else 0))}px 0')(g))
-               for g, grp in enumerate(STAR_GROUPS)], 14, STAR_TIMES),
+                                     for i in grp), SK), '108px 40px', 'repeat', (lambda g: lambda t: f'{n(108 * t + (54 if twinkling(g, t) else 0))}px 0')(g))
+               for g, grp in enumerate(STAR_GROUPS)], 28, STAR_TIMES),
     # four tiles a loop (two of the colour map's), with a gloss crossing once
     'candy': ([(svg(18, 18, CANDY), '18px 18px', 'repeat', lambda t: f'{n(72 * t)}px 0'),
                ('linear-gradient(110deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%)', '300% 100%', 'no-repeat', lambda t: f'{n(sweep(t))}% 0')],
@@ -267,7 +269,7 @@ PLAIN.update({
 # The tile is drawn at its size, then scaled by `scale` (the shapes and the tile grow together)
 FILLS = {
     'presents': (52, 36, '', 9, (0, 1), 1.15, 'presents drift down, their bows hopping', 1),
-    'stars': (40, 30, '', 14, (1, 0), 1.2, 'stars drift slowly across, twinkling out of step', 1.35),
+    'stars': (40, 30, '', 28, (1, 0), 1.2, 'stars drift slowly across, twinkling out of step', 1.35),
     'candy': (18, 18, '', 9.6, (4, 0), 1, 'candy-cane stripes slide along, a gloss now and then', 1),
     'fairy-lights': (48, 30, '', 2.4, (0, 0), 1.25, 'strings of lights; with a colour map the colours chase along them', 1),
     'snowdrift': (60, 76, '', 12, (0, 0), 1.2, 'snow in two layers, and a drift that builds up and melts back', 1),
@@ -461,7 +463,7 @@ PLAIN.update({
 # A layer's `from` can instead be its position at t (`to` None). Mask None: the fill's PLAIN layers.
 MAPS = {
     'presents': {'wide': (presents_map(), None, None, 9, None)},
-    'stars': {'wide': (tiled([spot(x * SK, y * SK, r * SK + 1, t) for x, y, r, o, t in STARS] + [BASE], '54px 40px', '0 0', '54px 0'), None, None, 14, None)},
+    'stars': {'wide': (tiled([spot(x * SK, y * SK, r * SK + 1, t) for x, y, r, o, t in STARS] + [BASE], '54px 40px', '0 0', '108px 0'), None, None, 28, None)},
     # two stripes to a repeat (twice the mask's tile), under a gloss in the trim tone
     'candy': {'wide': ([('linear-gradient(110deg, transparent 44%, {trim} 50%, transparent 56%)', '300% 100%', lambda t: f'{n(sweep(t))}% 0', None),
                         ('repeating-linear-gradient(45deg, {hi} 0 12.728px, {base} 12.728px 25.456px)', '36px 36px', '0 0', '72px 0')],
