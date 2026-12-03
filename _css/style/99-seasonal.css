@@ -20,12 +20,22 @@ html[data-season~="halloween"] .lantern-container {
 }
 html[data-season~="christmas"] #theme-toggle.lantern-img,
 html[data-season~="halloween"] #theme-toggle.lantern-img {
-  width: 90px;
-  height: 90px;
+  /* Exactly the lantern's box (90px; 125px from 768px wide: 90-media-queries.css), so the
+     art sits where the lantern does */
+  --lantern-size: 90px;
+  width: var(--lantern-size);
+  height: var(--lantern-size);
   box-sizing: border-box;
-  padding-left: 90px; /* hides the lantern picture; the season's art is the background */
-  background: var(--season-switcher) center bottom / contain no-repeat;
+  padding-left: var(--lantern-size); /* hides the lantern picture; the season's art is the background */
+  background: var(--season-switcher) center / contain no-repeat;
   filter: drop-shadow(0 0 8px var(--season-switcher-glow, rgba(var(--active-theme-bright), 0.35)));
+}
+
+@media (min-width: 768px) {
+  html[data-season~="christmas"] #theme-toggle.lantern-img,
+  html[data-season~="halloween"] #theme-toggle.lantern-img {
+    --lantern-size: 125px;
+  }
 }
 
 /* Lights along the header's bottom edge */
@@ -75,11 +85,6 @@ html[data-season~="newyear"] {
 html[data-season~="halloween"] {
   --season-switcher: url("/images/seasonal/halloween-tree.webp");
   --season-switcher-glow: rgba(255, 130, 30, 0.45);
-}
-html[data-season~="halloween"] #theme-toggle.lantern-img {
-  width: 112px;
-  height: 96px;
-  padding-left: 112px;
 }
 @keyframes halloween-flicker {
   0%, 100% { filter: brightness(1) drop-shadow(0 0 5px rgba(255, 130, 20, 0.5)); }
