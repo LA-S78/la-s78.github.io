@@ -8,6 +8,7 @@ lists below and run:
     python3 tools/seasonal-fills/build.py
 """
 import math
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -27,7 +28,7 @@ def star(cx, cy, r, o=1, points=5, inner=0.45):
     return f"<polygon points='{' '.join(pts)}' fill='white' fill-opacity='{o}'/>"
 
 
-def present(x, y, w, h, o=1):
+def present(x, y, w, h, o=1, part='all'):
     # Box in four parts with the ribbon in the gap (fainter, so it still reads in one colour),
     # and a two-loop bow on top
     g, hw, hh = 1.3, w / 2, h / 2
@@ -38,7 +39,7 @@ def present(x, y, w, h, o=1):
            f"<rect x='{n(x)}' y='{n(y + hh - .5)}' width='{n(w)}' height='1' fill='white' fill-opacity='{n(o * .6)}'/>")
     bx = x + hw
     bow = ''.join(f"<ellipse cx='{n(bx + d)}' cy='{n(y - 1.3)}' rx='1.9' ry='1.3' fill='white' fill-opacity='{o}'/>" for d in (-1.8, 1.8))
-    return parts + rib + bow
+    return {'all': parts + rib + bow, 'box': parts + rib, 'bow': bow}[part]
 
 
 def burst(cx, cy, r, o=1, rays=10):
@@ -112,13 +113,64 @@ def svg(w, h, body, k=1):
 PRESENTS = [(5, 9, 12, 10, 1), (30, 23, 10, 9, .85), (41, 5, 8, 7, .7)]
 # x, y, radius, opacity, the tone it takes in a colour map
 STARS = [(8, 8, 3.4, 1, 'hi'), (28, 6, 2.2, .7, 'trim'), (22, 21, 3, 1, 'base'), (4, 24, 1.8, .6, 'trim'), (36, 25, 1.6, .8, 'hi')]
+CANDY = "<polygon points='0,0 6,0 18,12 18,18 12,18 0,6' fill='white' fill-opacity='.9'/><polygon points='12,0 18,0 18,6' fill='white' fill-opacity='.9'/><polygon points='0,12 6,18 0,18' fill='white' fill-opacity='.9'/>"
+
+
+# ---- Fills with more than one moving part ----------------------------------------------------
+# Their mask has several layers, each with its own path; the keyframes are sampled at `times`
+# (fractions of the loop) and are straight lines in between.
+def hop(t, hops=6):
+    # bows: a small hop and a settle, `hops` times a loop
+    ph = (t * hops) % 1
+    pts = [(0, 0), (.07, -1.4), (.14, 0), (.18, -.45), (.22, 0), (1, 0)]
+    for (a, ya), (b, yb) in zip(pts, pts[1:]):
+        if a <= ph <= b:
+            return ya + (yb - ya) * (ph - a) / (b - a)
+    return 0
+
+
+HOP_TIMES = sorted({round((i + f) / 6, 5) for i in range(6) for f in (0, .07, .14, .18, .22)} | {1})
+
+# stars: three groups, each drawn bright and again dim one tile along (a tile twice as wide);
+# a group twinkles by jumping one tile for a moment, so bright and dim swap
+STAR_GROUPS = [[0, 3], [1, 4], [2]]
+TWINKLES = [[.08, .41, .74], [.2, .53, .86], [.3, .63, .92]]
+TW, EPS = .03, .0005
+
+
+def twinkling(g, t):
+    return any(e < t <= e + TW for e in TWINKLES[g])
+
+
+STAR_TIMES = sorted({0, 1} | {round(v, 5) for es in TWINKLES for e in es for v in (e, e + EPS, e + TW, e + TW + EPS)})
+
+
+def sweep(t, a=.7, b=.9):
+    # candy's gloss: parked off to the left, crosses once, then waits off to the right
+    return 100 if t < a else 0 if t > b else 100 - 100 * (t - a) / (b - a)
+
+
+SK = 1.35
+# name: (mask layers [(image, size, repeat, position at t)], loop seconds, keyframe times)
+PLAIN = {
+    'presents': ([(svg(52, 36, ''.join(present(*p, part='box') for p in PRESENTS)), '52px 36px', 'repeat', lambda t: f'0 {n(36 * t)}px'),
+                  (svg(52, 36, ''.join(present(*p, part='bow') for p in PRESENTS)), '52px 36px', 'repeat', lambda t: f'0 {n(36 * t + hop(t))}px')],
+                 9, HOP_TIMES),
+    'stars': ([(svg(108, 40, ''.join(star(STARS[i][0], STARS[i][1], STARS[i][2], STARS[i][3]) + star(STARS[i][0] + 40, STARS[i][1], STARS[i][2] * .7, STARS[i][3] * .5)
+                                     for i in grp), SK), '108px 40px', 'repeat', (lambda g: lambda t: f'{n(54 * t + (54 if twinkling(g, t) else 0))}px 0')(g))
+               for g, grp in enumerate(STAR_GROUPS)], 14, STAR_TIMES),
+    # four tiles a loop (two of the colour map's), with a gloss crossing once
+    'candy': ([(svg(18, 18, CANDY), '18px 18px', 'repeat', lambda t: f'{n(72 * t)}px 0'),
+               ('linear-gradient(110deg, transparent 42%, rgba(255,255,255,.45) 50%, transparent 58%)', '300% 100%', 'no-repeat', lambda t: f'{n(sweep(t))}% 0')],
+              9.6, [0, .7, .9, 1]),
+}
 
 # name: (tile w, h, shapes, loop seconds, move (dx, dy) in tiles, boost, comment, scale)
 # The tile is drawn at its size, then scaled by `scale` (the shapes and the tile grow together)
 FILLS = {
-    'presents': (52, 36, ''.join(present(*p) for p in PRESENTS), 9, (0, 1), 1.15, 'presents drift down', 1),
-    'stars': (40, 30, ''.join(star(x, y, r, o) for x, y, r, o, _ in STARS), 14, (1, 0), 1.2, 'stars drift slowly across and twinkle', 1.35),
-    'candy': (18, 18, "<polygon points='0,0 6,0 18,12 18,18 12,18 0,6' fill='white' fill-opacity='.9'/><polygon points='12,0 18,0 18,6' fill='white' fill-opacity='.9'/><polygon points='0,12 6,18 0,18' fill='white' fill-opacity='.9'/>", 2.4, (1, 0), 1, 'candy-cane stripes slide along', 1),
+    'presents': (52, 36, '', 9, (0, 1), 1.15, 'presents drift down, their bows hopping', 1),
+    'stars': (40, 30, '', 14, (1, 0), 1.2, 'stars drift slowly across, twinkling out of step', 1.35),
+    'candy': (18, 18, '', 9.6, (4, 0), 1, 'candy-cane stripes slide along, a gloss now and then', 1),
     'fireworks': (52, 40, burst(13, 12, 7) + burst(38, 28, 6, .8, 8) + burst(42, 7, 3.5, .6, 8), 7, (0, -1), 1.3, 'bursts rise slowly', 1.3),
     'bats': (56, 36, bat(13, 10, 1.4) + bat(38, 25, 1.1, .85) + bat(47, 8, .8, .65), 6, (-1, 0), 1.2, 'bats flit across', 1),
     'pumpkins': (56, 36, pumpkin(10, 13, 1.3) + pumpkin(31, 25, 1.1, .85) + pumpkin(47, 12, .9, .7), 8, (1, 0), 1.1, 'pumpkins roll along', 1),
@@ -198,22 +250,23 @@ def presents_map():
     bows, ribbons = [], []
     for x, y, w, h, o in PRESENTS:
         bx, by = x + w / 2, y + h / 2
-        bows.append(f'radial-gradient(4.2px 1.9px at {n(bx)}px {n(y - 1.3)}px, {{hi}} 96%, transparent 100%)')
+        bows.append((f'radial-gradient(4.2px 1.9px at {n(bx)}px {n(y - 1.3)}px, {{hi}} 96%, transparent 100%)', '52px 36px',
+                     lambda t: f'0 {n(36 * t + hop(t))}px', None))
         ribbons.append(f'linear-gradient(90deg, transparent {n(bx - .6)}px, {{trim}} {n(bx - .6)}px {n(bx + .6)}px, transparent {n(bx + .6)}px)')
         ribbons.append(f'linear-gradient(180deg, transparent {n(by - .6)}px, {{trim}} {n(by - .6)}px {n(by + .6)}px, transparent {n(by + .6)}px)')
-    return bows + ribbons + [BASE]
+    return bows + tiled(ribbons + [BASE], '52px 36px', '0 0', '0 36px')
 
 
-SK = 1.35
 # name: {'wide': ..., 'sw': ... (the switch's own tile, if it has one)}, each:
 #   (map layers [(image, size, from, to)], mask from, mask to, seconds, plain animation)
+# A layer's `from` can instead be its position at t (`to` None). Mask None: the fill's PLAIN layers.
 MAPS = {
-    'presents': {'wide': (tiled(presents_map(), '52px 36px', '0 0', '0 36px'), '0 0', '0 36px', 9, None)},
-    'stars': {'wide': (tiled([spot(x * SK, y * SK, r * SK + 1, t) for x, y, r, o, t in STARS] + [BASE], '54px 40px', '0 0', '54px 0'),
-                       '0 0', '54px 0', 14, None)},
-    # two stripes to a repeat, so it moves two tiles a loop (at the same speed)
-    'candy': {'wide': ([('repeating-linear-gradient(45deg, {hi} 0 12.728px, {base} 12.728px 25.456px)', '36px 36px', '0 0', '36px 0')],
-                       '0 0', '36px 0', 4.8, None)},
+    'presents': {'wide': (presents_map(), None, None, 9, None)},
+    'stars': {'wide': (tiled([spot(x * SK, y * SK, r * SK + 1, t) for x, y, r, o, t in STARS] + [BASE], '54px 40px', '0 0', '54px 0'), None, None, 14, None)},
+    # two stripes to a repeat (twice the mask's tile), under a gloss in the trim tone
+    'candy': {'wide': ([('linear-gradient(110deg, transparent 44%, {trim} 50%, transparent 56%)', '300% 100%', lambda t: f'{n(sweep(t))}% 0', None),
+                        ('repeating-linear-gradient(45deg, {hi} 0 12.728px, {base} 12.728px 25.456px)', '36px 36px', '0 0', '72px 0')],
+                       None, None, 9.6, None)},
     'xmas-crystal': {
         'sw': (tiled([spot(7, 6.5, 3.7, 'hi'), spot(19, 11.5, 3.1, 'trim'), BASE], '26px 18px', '0 0', '26px 36px'),
                '0px 0px, 0 0', '26px 36px, 0 0', 4.6, 'fx-crystal 4.6s linear infinite'),
@@ -226,7 +279,7 @@ MAPS = {
         'wide': (tiled(alternate([(x, y, r + 1.2) for x, y, r in FLURRY], 89, 53), '89px 53px', '0 0', '89px 159px') + [(BASE, 'auto', '0 0', '0 0')],
                  '0px 0px, 0px 0px', '89px 159px, -71px 129px', 6.4, 'fx-wide-flurry 6.4s linear infinite')},
 }
-BREATHE = {'stars': 'fx-breathe 1.9s ease-in-out infinite alternate', 'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
+BREATHE = {'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
 
 
 def map_spec(name, ctx):
@@ -246,15 +299,43 @@ def map_vars(c, tp, name, ctx, plain):
             f'  --{c}-anim: var(--{c}-mapanim, {plain});']
 
 
+def lerp(a, b):
+    # '0 0' -> '72px 0' as a position at t
+    pa, pb = a.split(), b.split()
+
+    def at(t):
+        out = []
+        for x, y in zip(pa, pb):
+            unit = re.sub(r'[-\d.]', '', y) or re.sub(r'[-\d.]', '', x)
+            out.append(n(float(re.sub(r'[^-\d.]', '', x)) * (1 - t) + float(re.sub(r'[^-\d.]', '', y)) * t) + unit)
+        return ' '.join(out)
+    return at
+
+
+def keyframes(kf, times, mask, bg=None):
+    # mask, bg: lists of position-at-t functions, one per layer
+    out = [f'@keyframes {kf} {{']
+    for t in times:
+        m = ', '.join(f(t) for f in mask)
+        line = f'  {n(t * 100) if 0 < t < 1 else (0 if t == 0 else 100)}% {{ -webkit-mask-position: {m}; mask-position: {m};'
+        if bg:
+            line += f' background-position: {", ".join(f(t) for f in bg)};'
+        out.append(line + ' }')
+    return out + ['}']
+
+
 def map_keyframes(name):
     out = []
     for ctx in MAPS[name]:
         layers, mfrom, mto, _, _ = MAPS[name][ctx]
         kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' else '')
-        bfrom, bto = ', '.join(f for _, _, f, _ in layers), ', '.join(t for _, _, _, t in layers)
-        out += [f'@keyframes {kf} {{',
-                f'  from {{ -webkit-mask-position: {mfrom}; mask-position: {mfrom}; background-position: {bfrom}; }}',
-                f'  to {{ -webkit-mask-position: {mto}; mask-position: {mto}; background-position: {bto}; }}', '}']
+        bg = [f if callable(f) else lerp(f, t) for _, _, f, t in layers]
+        if mfrom is None:
+            mask, times = [f for *_, f in PLAIN[name][0]], PLAIN[name][2]
+        else:
+            mask, times = [lerp(mfrom, mto)], [0, 1]
+        times = sorted(set(times) | ({0, 1}))
+        out += keyframes(kf, times, mask, bg)
     return out
 
 
@@ -276,16 +357,24 @@ css = ['/* Generated by tools/seasonal-fills/build.py: edit that, not this. */',
 for name, (w0, h0, body, secs, (mx, my), boost, note, k) in FILLS.items():
     w, h = round(w0 * k), round(h0 * k)
     anim = f'fx-season-{name} {secs}s linear infinite'
-    if name in ('stars', 'fireworks'):
+    if name == 'fireworks':
         anim += ', fx-breathe 1.9s ease-in-out infinite alternate'
+    if name in PLAIN:
+        layers, _, times = PLAIN[name]
+        img, size, repeat = (', '.join(l[i] for l in layers) for i in range(3))
+        pos = ', '.join(l[3](0) for l in layers)
+        plain_kf = keyframes(f'fx-season-{name}', times, [l[3] for l in layers])
+    else:
+        img, size, repeat, pos = svg(w, h, body, k), f'{w}px {h}px', 'repeat', '0 0'
+        plain_kf = [f'@keyframes fx-season-{name} {{',
+                    f'  from {{ -webkit-mask-position: 0 0; mask-position: 0 0; }}',
+                    f'  to {{ -webkit-mask-position: {mx * w}px {my * h}px; mask-position: {mx * w}px {my * h}px; }}', '}']
     css += [f'/* {name}: {note} */', ':root {',
-            f'  --fill-{name}-img: {svg(w, h, body, k)};', f'  --fill-{name}-size: {w}px {h}px;',
-            f'  --fill-{name}-repeat: repeat;', f'  --fill-{name}-pos: 0 0;', f'  --fill-{name}-anim: {anim};',
+            f'  --fill-{name}-img: {img};', f'  --fill-{name}-size: {size};',
+            f'  --fill-{name}-repeat: {repeat};', f'  --fill-{name}-pos: {pos};', f'  --fill-{name}-anim: {anim};',
             f'  --fill-{name}-comp: add;', f'  --fill-{name}-wcomp: source-over;', f'  --fill-{name}-filter: none;',
             f'  --fill-{name}-boost: {boost};', f'  --fill-{name}-oscale: 1;', '}',
-            f'@keyframes fx-season-{name} {{',
-            f'  from {{ -webkit-mask-position: 0 0; mask-position: 0 0; }}',
-            f'  to {{ -webkit-mask-position: {mx * w}px {my * h}px; mask-position: {mx * w}px {my * h}px; }}', '}',
+            *plain_kf,
             *(map_keyframes(name) if name in MAPS else []),
             f'[data-switch-fx="{name}"] {{', '  --fx-display: block;']
     for v in ('img', 'size', 'repeat', 'pos', 'anim', 'boost'):
