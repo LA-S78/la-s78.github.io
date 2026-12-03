@@ -50,9 +50,11 @@
   const offeredThemes = () => [...EVERYDAY_THEMES, ...((window.siteSeasons && window.siteSeasons.themes) || [])];
 
   function enforceThemeState() {
-    const rawTheme = localStorage.getItem('site-theme') || 'default';
+    // A Steward's season preview shows the season's theme without saving it (js/theme-init.js)
+    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
+    const rawTheme = previewTheme || localStorage.getItem('site-theme') || 'default';
     const savedTheme = themeColors[rawTheme] && offeredThemes().includes(rawTheme) ? rawTheme : 'default';
-    if (rawTheme !== savedTheme) localStorage.setItem('site-theme', savedTheme);
+    if (rawTheme !== savedTheme && !previewTheme) localStorage.setItem('site-theme', savedTheme);
     const root = document.documentElement;
 
     if (root.getAttribute('data-theme') !== savedTheme) {
@@ -329,8 +331,64 @@
   }
 
   function initThemeToggle() {
-    applyTheme(localStorage.getItem('site-theme') || 'default');
+    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
+    if (previewTheme) {
+      document.documentElement.setAttribute('data-theme', previewTheme);
+      window.syncThemeColour?.();
+    } else {
+      applyTheme(localStorage.getItem('site-theme') || 'default');
+    }
+    updateSeasonPreviewBadge();
   }
+
+  // A Steward's season preview (portal/user.html, js/theme-init.js): a small badge on every
+  // page of the tab says which season is showing, with a button to end it
+  function updateSeasonPreviewBadge() {
+    const id = window.siteSeasons && window.siteSeasons.preview;
+    let badge = document.getElementById('season-preview-badge');
+    if (!id) {
+      badge?.remove();
+      return;
+    }
+    // The words come from the dashboard that started it, in its language: most pages don't
+    // carry the dashboard's strings
+    let text = {};
+    try { text = JSON.parse(sessionStorage.getItem('season-preview-text') || '{}'); } catch (e) {}
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'season-preview-badge';
+      badge.className = 'season-preview-badge';
+      badge.setAttribute('role', 'status');
+      badge.innerHTML = '<span></span><button type="button"></button>';
+      badge.querySelector('button').addEventListener('click', () => window.stopSeasonPreview());
+      document.body.appendChild(badge);
+    }
+    badge.querySelector('span').textContent = text.label || `Season preview: ${id}`;
+    badge.querySelector('button').textContent = text.stop || 'Stop';
+  }
+
+  // Start (id, with the badge's words { label, stop }) or end (null) a season preview in this tab
+  window.setSeasonPreview = function (id, text) {
+    try {
+      if (id) {
+        sessionStorage.setItem('season-preview', id);
+        sessionStorage.setItem('season-preview-theme', '1');
+        sessionStorage.setItem('season-preview-text', JSON.stringify(text || {}));
+      } else {
+        sessionStorage.removeItem('season-preview');
+        sessionStorage.removeItem('season-preview-theme');
+        sessionStorage.removeItem('season-preview-text');
+      }
+    } catch (e) {}
+    window.applySeasons?.();
+    window.applySwitchPrefs?.();
+    const previewTheme = window.siteSeasons && window.siteSeasons.previewTheme;
+    document.documentElement.setAttribute('data-theme', previewTheme || localStorage.getItem('site-theme') || 'default');
+    window.syncThemeColour?.();
+    updateSeasonPreviewBadge();
+    window.dispatchEvent(new CustomEvent('season-preview-changed', { detail: id || null }));
+  };
+  window.stopSeasonPreview = () => window.setSeasonPreview(null);
 
   function highlightCurrentSurvivalBattle() {
     const table = document.querySelector('.schedule-table');
@@ -902,8 +960,16 @@
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
       const themes = offeredThemes();
-      // The visitor chose a theme: a season that switched it no longer puts it back
-      localStorage.removeItem('season-switched');
+      const seasons = window.siteSeasons || {};
+      if (seasons.preview) {
+        // In a season preview the lantern leaves the season's theme, and the real season
+        // records stay as they are
+        seasons.previewTheme = null;
+        try { sessionStorage.removeItem('season-preview-theme'); } catch (err) {}
+      } else {
+        // The visitor chose a theme: a season that switched it no longer puts it back
+        localStorage.removeItem('season-switched');
+      }
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
       let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
       // The last everyday theme the visitor used: where a season-only theme falls back to

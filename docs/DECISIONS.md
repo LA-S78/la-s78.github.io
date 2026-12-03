@@ -155,6 +155,7 @@ under *Must not change*, or someone will "fix" it.
   - Frost stays in the theme switcher all year; the Halloween and Easter themes exist only during their seasons, then falls back to the last everyday theme the visitor chose, or Plague (owner decision 2026-12-03).
   - Appearance has a "Seasonal themes" switch (on by default; `localStorage` `seasonal-off`). Turning it off removes the art and puts a season-switched theme back at once.
   - Visitors switched to Frost by the earlier Christmas greeting (before this, nothing was saved) go back to Plague after Christmas 2026.
+  - Stewards can preview any season from Appearance ("Preview a season"): this tab only (`sessionStorage` `season-preview`), shown on every page with a badge and a Stop button. It ignores the date and the opt-out, and saves, switches and puts back nothing, so the visitor records above are never touched by a preview.
 - **Art:** Gemini makes it; ask for the original on black *and* a copy with the background removed, then run `tools/seasonal-art/merge.py` (keeps the transparency and the glow).
 - **Open questions:** the server anniversary's date; switcher art and garlands for New Year, Lunar New Year and the anniversary (they use coloured light strings until then).
 

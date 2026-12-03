@@ -1338,6 +1338,17 @@ user_dashboard:
   appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
   seasonal_note: Zu Weihnachten, Halloween und anderen Anlässen putzt sich die Seite heraus und wechselt eventuell zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, sobald die Saison endet.
+  season_preview: "Saison-Vorschau"
+  season_preview_note: "Nur für Stewards. Zeigt die Dekoration und das Thema einer Saison in diesem Tab so, wie Besucher sie sehen, ohne Einstellungen zu ändern. Endet, wenn du den Tab schließt oder auf Beenden tippst."
+  season_preview_off: "Keine"
+  season_preview_badge: "Saison-Vorschau: {season}"
+  season_preview_stop: "Beenden"
+  season_christmas: "Weihnachten"
+  season_newyear: "Silvester"
+  season_halloween: "Halloween"
+  season_anniversary: "Server-Jubiläum"
+  season_lunar: "Mondneujahr"
+  season_easter: "Ostern"
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe

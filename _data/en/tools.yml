@@ -1410,6 +1410,17 @@ user_dashboard:
   appearance_intro: "How the site's switches and buttons look when they're on: the moving fill and its colour. Saved on this device."
   seasonal_themes: 'Seasonal themes'
   seasonal_note: 'At Christmas, Halloween and other seasons the site dresses up and may switch to a seasonal theme. Your own theme comes back when the season ends.'
+  season_preview: "Preview a season"
+  season_preview_note: "Stewards only. Shows a season's decorations and theme in this tab, as visitors will see them, without changing anyone's settings. It ends when you close the tab or press Stop."
+  season_preview_off: "None"
+  season_preview_badge: "Season preview: {season}"
+  season_preview_stop: "Stop"
+  season_christmas: "Christmas"
+  season_newyear: "New Year's Eve"
+  season_halloween: "Halloween"
+  season_anniversary: "Server anniversary"
+  season_lunar: "Lunar New Year"
+  season_easter: "Easter"
   try_it: "Try it"
   fill: "Fill"
   colour: "Colour"

@@ -36,6 +36,12 @@ strings: [user_dashboard]
             <span>{{ "user_dashboard.seasonal_themes" | t }}</span>
           </label>
           <p class="ud-note ud-season-note" id="ud-seasonal-note">{{ "user_dashboard.seasonal_note" | t }}</p>
+          <!-- Stewards: preview a season in this tab (js/main.js setSeasonPreview) -->
+          <div class="ud-season-preview" id="ud-season-preview" hidden>
+            <h4 class="ud-sub" id="ud-season-preview-title">{{ "user_dashboard.season_preview" | t }}</h4>
+            <div class="ud-season-chips" role="radiogroup" aria-labelledby="ud-season-preview-title" aria-describedby="ud-season-preview-note" id="ud-season-chips"></div>
+            <p class="ud-note ud-season-note" id="ud-season-preview-note">{{ "user_dashboard.season_preview_note" | t }}</p>
+          </div>
         </div>
 
         <!-- Element picker bar + Lock toggle -->
@@ -179,6 +185,10 @@ strings: [user_dashboard]
   .ud-lock-toggle { font-size: 0.82rem; color: var(--text-main); }
   .ud-season-row { margin: 0.7rem 0 0.9rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: 10px; }
   .ud-season-note { margin-top: 0.3rem; font-size: 0.78rem; }
+  .ud-season-preview { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--border-color); }
+  .ud-season-preview[hidden] { display: none; }
+  .ud-season-preview .ud-sub { margin: 0 0 0.4rem; }
+  .ud-season-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
   /* Single live element preview stage (never resets scroll) */
   .ud-el-stage {
@@ -585,6 +595,8 @@ strings: [user_dashboard]
       document.getElementById('ud-body').hidden = !signedIn;
       const stBtn = document.getElementById('ud-save-default');
       if (stBtn) stBtn.hidden = !(signedIn && hasStewardAccess());
+      const preview = document.getElementById('ud-season-preview');
+      if (preview) preview.hidden = !(signedIn && hasStewardAccess());
     };
     document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
     window.addEventListener('storage', (e) => {
@@ -692,6 +704,34 @@ strings: [user_dashboard]
         document.documentElement.setAttribute('data-theme', theme);
         window.syncThemeColour?.();
       });
+    }
+
+    // Stewards: preview a season in this tab. Each chip shows that season as visitors will
+    // see it (art, and its theme if it has one); None ends the preview.
+    const seasonChips = document.getElementById('ud-season-chips');
+    const drawSeasonChips = () => {
+      if (!seasonChips) return;
+      const current = (window.siteSeasons && window.siteSeasons.preview) || '';
+      const ids = ['', ...(window.siteSeasonList || [])];
+      seasonChips.innerHTML = ids.map((id) => `
+        <button type="button" class="ud-random-pill" role="radio" data-season-preview="${id}" aria-checked="${id === current}">
+          ${esc(t(id ? `season_${id}` : 'season_preview_off'))}
+        </button>`).join('');
+    };
+    if (seasonChips) {
+      drawSeasonChips();
+      seasonChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-season-preview]');
+        if (!chip || !window.setSeasonPreview) return;
+        const id = chip.dataset.seasonPreview;
+        if (id && !hasStewardAccess()) return;
+        window.setSeasonPreview(id || null, id ? {
+          label: t('season_preview_badge', { season: t(`season_${id}`) }),
+          stop: t('season_preview_stop'),
+        } : null);
+      });
+      window.addEventListener('season-preview-changed', drawSeasonChips);
+      document.addEventListener('turbo:before-render', () => window.removeEventListener('season-preview-changed', drawSeasonChips), { once: true });
     }
 
     const currentPair = () => {

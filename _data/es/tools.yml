@@ -1338,6 +1338,17 @@ user_dashboard:
   appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activos: el relleno móvil y su color. Guardado en este dispositivo.'
   seasonal_themes: Temas de temporada
   seasonal_note: En Navidad, Halloween y otras épocas, el sitio cambia de aspecto y puede adoptar un tema de temporada. Tu tema volverá cuando termine la temporada.
+  season_preview: "Previsualizar una temporada"
+  season_preview_note: "Solo para Stewards. Muestra la decoración y el tema de una temporada en esta pestaña, tal como los verán los visitantes, sin cambiar los ajustes de nadie. Termina al cerrar la pestaña o al pulsar Detener."
+  season_preview_off: "Ninguna"
+  season_preview_badge: "Vista previa de temporada: {season}"
+  season_preview_stop: "Detener"
+  season_christmas: "Navidad"
+  season_newyear: "Nochevieja"
+  season_halloween: "Halloween"
+  season_anniversary: "Aniversario del servidor"
+  season_lunar: "Año Nuevo Lunar"
+  season_easter: "Pascua"
   try_it: Probar
   fill: Relleno
   colour: Color

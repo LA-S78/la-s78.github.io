@@ -51,8 +51,38 @@
     if (today >= s.from) return String(y); // crosses the new year: December part
     return today <= s.to ? String(y - 1) : null; // January part belongs to last year's season
   };
+  // Steward preview (Appearance, Stewards only): sessionStorage 'season-preview' holds a season
+  // id. This tab then shows that season's art, and its theme until the lantern is used
+  // ('season-preview-theme'), whatever the date and the opt-out, and nothing is saved, switched
+  // or put back: the visitor records above are left alone. It ends with the tab or with Stop.
+  const previewing = () => {
+    try {
+      const id = sessionStorage.getItem('season-preview');
+      return SEASONS.find((s) => s.id === id) || null;
+    } catch (e) {
+      return null;
+    }
+  };
+  window.siteSeasonList = SEASONS.map((s) => s.id);
+
   // Run before the page draws, and again when the visitor flips "Seasonal themes" (Appearance)
   window.applySeasons = function () {
+    const pv = previewing();
+    if (pv) {
+      let useTheme = false;
+      try {
+        useTheme = sessionStorage.getItem('season-preview-theme') === '1';
+      } catch (e) {}
+      window.siteSeasons = {
+        active: [pv.id],
+        themes: pv.onlyInSeason ? [pv.theme] : [],
+        seasonThemes: SEASON_THEMES,
+        preview: pv.id,
+        previewTheme: useTheme ? pv.theme || null : null,
+      };
+      document.documentElement.setAttribute('data-season', pv.id);
+      return;
+    }
     try {
       const store = localStorage;
       const now = new Date();
@@ -112,7 +142,7 @@
   };
   window.applySeasons();
 
-  const savedTheme = localStorage.getItem('site-theme') || 'default';
+  const savedTheme = window.siteSeasons.previewTheme || localStorage.getItem('site-theme') || 'default';
 
   // Keeps the CSS theme state snappy
   if (savedTheme !== 'default') {

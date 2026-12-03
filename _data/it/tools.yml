@@ -1338,6 +1338,17 @@ user_dashboard:
   appearance_intro: 'Come appaiono interruttori e pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
   seasonal_note: A Natale, Halloween e durante altre festività il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo al termine della stagione.
+  season_preview: "Anteprima di una stagione"
+  season_preview_note: "Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedranno i visitatori, senza cambiare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Interrompi."
+  season_preview_off: "Nessuna"
+  season_preview_badge: "Anteprima stagione: {season}"
+  season_preview_stop: "Interrompi"
+  season_christmas: "Natale"
+  season_newyear: "Capodanno"
+  season_halloween: "Halloween"
+  season_anniversary: "Anniversario del server"
+  season_lunar: "Capodanno lunare"
+  season_easter: "Pasqua"
   try_it: Prova
   fill: Riempimento
   colour: Colore

@@ -1338,6 +1338,17 @@ user_dashboard:
   appearance_intro: 'Sitenin anahtarları ve düğmeleri açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
   seasonal_themes: Sezonsal temalar
   seasonal_note: Noel, Cadılar Bayramı ve diğer dönemlerde site süslenir ve sezonsal bir temaya geçebilir. Sezon bittiğinde kendi temanız geri döner.
+  season_preview: "Bir sezonu önizle"
+  season_preview_note: "Yalnızca Steward'lar için. Bir sezonun süslerini ve temasını bu sekmede, ziyaretçilerin göreceği şekilde gösterir; kimsenin ayarlarını değiştirmez. Sekmeyi kapattığınızda veya Durdur'a bastığınızda biter."
+  season_preview_off: "Yok"
+  season_preview_badge: "Sezon önizlemesi: {season}"
+  season_preview_stop: "Durdur"
+  season_christmas: "Noel"
+  season_newyear: "Yılbaşı Gecesi"
+  season_halloween: "Cadılar Bayramı"
+  season_anniversary: "Sunucu yıldönümü"
+  season_lunar: "Ay Yeni Yılı"
+  season_easter: "Paskalya"
   try_it: Dene
   fill: Dolgu
   colour: Renk
