@@ -1397,6 +1397,10 @@ user_dashboard:
   fx_fairy_lights: Lichterkette
   fx_snowdrift: Schneewehe
   fx_baubles: Christbaumkugeln
+  fx_ny_bubbles: Blasen
+  fx_confetti: Konfetti
+  fx_glitter: Glitzer
+  fx_streamers: Luftschlangen
   fx_stars: Sterne
   fx_candy: Zuckerstangen-Streifen
   fx_fireworks: Feuerwerk

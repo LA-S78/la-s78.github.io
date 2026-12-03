@@ -614,56 +614,251 @@
   --el-anim: var(--el-mapanim, fx-season-baubles 6.4s linear infinite);
 }
 
-/* fireworks: bursts rise slowly */
+/* confetti: confetti in four layers, each falling and fluttering at its own pace */
 :root {
-  --fill-fireworks-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='52'%3E%3Cg transform='scale%281.3%29'%3E%3Cline x1='15.45' y1='12' x2='18.95' y2='12' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='20' cy='12' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='14.98' y1='13.44' x2='17.81' y2='15.5' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='18.66' cy='16.11' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='13.76' y1='14.33' x2='14.84' y2='17.66' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='15.16' cy='18.66' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='12.24' y1='14.33' x2='11.16' y2='17.66' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='10.84' cy='18.66' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='11.02' y1='13.44' x2='8.19' y2='15.5' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='7.34' cy='16.11' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='10.55' y1='12' x2='7.05' y2='12' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='6' cy='12' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='11.02' y1='10.56' x2='8.19' y2='8.5' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='7.34' cy='7.89' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='12.24' y1='9.67' x2='11.16' y2='6.34' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='10.84' cy='5.34' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='13.76' y1='9.67' x2='14.84' y2='6.34' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='15.16' cy='5.34' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='14.98' y1='10.56' x2='17.81' y2='8.5' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='1'/%3E%3Ccircle cx='18.66' cy='7.89' r='.6' fill='white' fill-opacity='1'/%3E%3Cline x1='40.1' y1='28' x2='43.1' y2='28' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='44' cy='28' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='39.48' y1='29.48' x2='41.61' y2='31.61' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='42.24' cy='32.24' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='38' y1='30.1' x2='38' y2='33.1' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='38' cy='34' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='36.52' y1='29.48' x2='34.39' y2='31.61' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='33.76' cy='32.24' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='35.9' y1='28' x2='32.9' y2='28' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='32' cy='28' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='36.52' y1='26.52' x2='34.39' y2='24.39' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='33.76' cy='23.76' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='38' y1='25.9' x2='38' y2='22.9' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='38' cy='22' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='39.48' y1='26.52' x2='41.61' y2='24.39' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.8'/%3E%3Ccircle cx='42.24' cy='23.76' r='.6' fill='white' fill-opacity='0.8'/%3E%3Cline x1='43.23' y1='7' x2='44.98' y2='7' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='45.5' cy='7' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='42.87' y1='7.87' x2='44.1' y2='9.1' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='44.47' cy='9.47' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='42' y1='8.22' x2='42' y2='9.97' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='42' cy='10.5' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='41.13' y1='7.87' x2='39.9' y2='9.1' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='39.53' cy='9.47' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='40.77' y1='7' x2='39.02' y2='7' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='38.5' cy='7' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='41.13' y1='6.13' x2='39.9' y2='4.9' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='39.53' cy='4.53' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='42' y1='5.78' x2='42' y2='4.03' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='42' cy='3.5' r='.6' fill='white' fill-opacity='0.6'/%3E%3Cline x1='42.87' y1='6.13' x2='44.1' y2='4.9' stroke='white' stroke-width='.7' stroke-linecap='round' stroke-opacity='0.6'/%3E%3Ccircle cx='44.47' cy='4.53' r='.6' fill='white' fill-opacity='0.6'/%3E%3C/g%3E%3C/svg%3E");
-  --fill-fireworks-size: 68px 52px;
-  --fill-fireworks-repeat: repeat;
-  --fill-fireworks-pos: 0 0;
-  --fill-fireworks-anim: fx-season-fireworks 7s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate;
-  --fill-fireworks-comp: add;
-  --fill-fireworks-wcomp: source-over;
-  --fill-fireworks-filter: none;
-  --fill-fireworks-boost: 1.3;
-  --fill-fireworks-oscale: 1;
+  --fill-confetti-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='61' height='73'%3E%3Cpath d='M32.97 62.77 q1 -1.6 2 0 t2 0' fill='none' stroke='white' stroke-width='.9' stroke-linecap='round' transform='rotate%28122.76 34.97 62.77%29'/%3E%3Crect x='47.59' y='67.67' width='3.6' height='1.48' rx='.3' transform='rotate%28120.83 49.39 68.41%29' fill='white'/%3E%3Crect x='50.17' y='40.35' width='3.56' height='1.29' rx='.3' transform='rotate%28128.49 51.95 40.99%29' fill='white'/%3E%3Cpath d='M17.1 8.12 q1 -1.6 2 0 t2 0' fill='none' stroke='white' stroke-width='.9' stroke-linecap='round' transform='rotate%28153.71 19.1 8.12%29'/%3E%3Crect x='7.29' y='55.35' width='2.81' height='1.38' rx='.3' transform='rotate%2873.88 8.69 56.04%29' fill='white'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='47' height='59'%3E%3Crect x='36.34' y='5.67' width='3.41' height='1.17' rx='.3' transform='rotate%28110.62 38.04 6.25%29' fill='white'/%3E%3Cpath d='M36.36 54.01 q1 -1.6 2 0 t2 0' fill='none' stroke='white' stroke-width='.9' stroke-linecap='round' transform='rotate%2890.98 38.36 54.01%29'/%3E%3Crect x='14.74' y='7.32' width='2.68' height='1.2' rx='.3' transform='rotate%28107.96 16.08 7.93%29' fill='white'/%3E%3Cpath d='M25.81 11.97 q1 -1.6 2 0 t2 0' fill='none' stroke='white' stroke-width='.9' stroke-linecap='round' transform='rotate%287.64 27.81 11.97%29'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='83' height='67'%3E%3Crect x='26.02' y='59.93' width='3.04' height='1.26' rx='.3' transform='rotate%28161.4 27.54 60.56%29' fill='white'/%3E%3Crect x='51.21' y='38.06' width='2.16' height='2.16' transform='rotate%28100.67 52.29 39.14%29' fill='white'/%3E%3Crect x='40.62' y='28.7' width='2.82' height='1.49' rx='.3' transform='rotate%28129.66 42.03 29.44%29' fill='white'/%3E%3Crect x='41.48' y='35.85' width='3.21' height='1.01' rx='.3' transform='rotate%282.06 43.08 36.36%29' fill='white'/%3E%3Crect x='49.24' y='40.36' width='1.88' height='1.88' transform='rotate%2810.81 50.18 41.3%29' fill='white'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='53' height='89'%3E%3Crect x='33.76' y='31.75' width='1.61' height='1.61' transform='rotate%28127.25 34.57 32.56%29' fill='white'/%3E%3Crect x='5.21' y='58.11' width='3.04' height='1.3' rx='.3' transform='rotate%28173.4 6.73 58.76%29' fill='white'/%3E%3Crect x='16.78' y='32.91' width='3.23' height='1.15' rx='.3' transform='rotate%2856.28 18.4 33.48%29' fill='white'/%3E%3Crect x='19.26' y='65.98' width='3.43' height='1.16' rx='.3' transform='rotate%284.85 20.97 66.55%29' fill='white'/%3E%3C/svg%3E");
+  --fill-confetti-size: 61px 73px, 47px 59px, 83px 67px, 53px 89px;
+  --fill-confetti-repeat: repeat, repeat, repeat, repeat;
+  --fill-confetti-pos: 0px 0px, 2.55px 0px, 1.16px 0px, -0.36px 0px;
+  --fill-confetti-anim: fx-season-confetti 24s linear infinite;
+  --fill-confetti-comp: add;
+  --fill-confetti-wcomp: source-over;
+  --fill-confetti-filter: none;
+  --fill-confetti-boost: 1.25;
+  --fill-confetti-oscale: 1;
 }
-@keyframes fx-season-fireworks {
-  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
-  to { -webkit-mask-position: 0px -52px; mask-position: 0px -52px; }
+@keyframes fx-season-confetti {
+  0% { -webkit-mask-position: 0px 0px, 2.55px 0px, 1.16px 0px, -0.36px 0px; mask-position: 0px 0px, 2.55px 0px, 1.16px 0px, -0.36px 0px; }
+  2.08% { -webkit-mask-position: 3.5px 9.12px, 0.12px 6.14px, 0.06px 9.77px, -3.03px 5.56px; mask-position: 3.5px 9.12px, 0.12px 6.14px, 0.06px 9.77px, -3.03px 5.56px; }
+  4.17% { -webkit-mask-position: 1.41px 18.25px, 0.17px 12.29px, 0.56px 19.54px, -0.56px 11.13px; mask-position: 1.41px 18.25px, 0.17px 12.29px, 0.56px 19.54px, -0.56px 11.13px; }
+  6.25% { -webkit-mask-position: 0.4px 27.38px, -2.7px 18.44px, -1.1px 29.31px, 2.8px 16.69px; mask-position: 0.4px 27.38px, -2.7px 18.44px, -1.1px 29.31px, 2.8px 16.69px; }
+  8.33% { -webkit-mask-position: 0.26px 36.5px, -0.56px 24.58px, -4.44px 39.08px, 0.85px 22.25px; mask-position: 0.26px 36.5px, -0.56px 24.58px, -4.44px 39.08px, 0.85px 22.25px; }
+  10.42% { -webkit-mask-position: -3.18px 45.63px, 2.32px 30.73px, -4.56px 48.86px, 0.77px 27.81px; mask-position: -3.18px 45.63px, 2.32px 30.73px, -4.56px 48.86px, 0.77px 27.81px; }
+  12.5% { -webkit-mask-position: -2.94px 54.75px, 0.58px 36.88px, -0.31px 58.62px, -0.88px 33.38px; mask-position: -2.94px 54.75px, 0.58px 36.88px, -0.31px 58.62px, -0.88px 33.38px; }
+  14.58% { -webkit-mask-position: 1.78px 63.87px, 0.86px 43.02px, 3.34px 68.39px, -3.4px 38.94px; mask-position: 1.78px 63.87px, 0.86px 43.02px, 3.34px 68.39px, -3.4px 38.94px; }
+  16.67% { -webkit-mask-position: 2.25px 73px, -2.51px 49.17px, 2.93px 78.17px, 0.41px 44.5px; mask-position: 2.25px 73px, -2.51px 49.17px, 2.93px 78.17px, 0.41px 44.5px; }
+  18.75% { -webkit-mask-position: 0.96px 82.12px, -1.41px 55.31px, 1.34px 87.94px, 1.99px 50.06px; mask-position: 0.96px 82.12px, -1.41px 55.31px, 1.34px 87.94px, 1.99px 50.06px; }
+  20.83% { -webkit-mask-position: 1.78px 91.25px, 1.85px 61.46px, 1.88px 97.71px, 0.87px 55.62px; mask-position: 1.78px 91.25px, 1.85px 61.46px, 1.88px 97.71px, 0.87px 55.62px; }
+  22.92% { -webkit-mask-position: -0.99px 100.38px, 0.79px 67.61px, 2.32px 107.48px, 1.57px 61.19px; mask-position: -0.99px 100.38px, 0.79px 67.61px, 2.32px 107.48px, 1.57px 61.19px; }
+  25% { -webkit-mask-position: -4.16px 109.5px, 1.56px 73.75px, -0.72px 117.25px, -1.86px 66.75px; mask-position: -4.16px 109.5px, 1.56px 73.75px, -0.72px 117.25px, -1.86px 66.75px; }
+  27.08% { -webkit-mask-position: -0.99px 118.62px, -2.01px 79.89px, -4.78px 127.02px, -3px 72.31px; mask-position: -0.99px 118.62px, -2.01px 79.89px, -4.78px 127.02px, -3px 72.31px; }
+  29.17% { -webkit-mask-position: 1.78px 127.75px, -2.07px 86.04px, -4.7px 136.79px, 0.9px 77.88px; mask-position: 1.78px 127.75px, -2.07px 86.04px, -4.7px 136.79px, 0.9px 77.88px; }
+  31.25% { -webkit-mask-position: 0.96px 136.88px, 1.21px 92.19px, -0.79px 146.56px, 0.99px 83.44px; mask-position: 0.96px 136.88px, 1.21px 92.19px, -0.79px 146.56px, 0.99px 83.44px; }
+  33.33% { -webkit-mask-position: 2.25px 146px, 0.73px 98.33px, 1.77px 156.33px, 1.59px 89px; mask-position: 2.25px 146px, 0.73px 98.33px, 1.77px 156.33px, 1.59px 89px; }
+  35.42% { -webkit-mask-position: 1.78px 155.13px, 2.17px 104.48px, 1.28px 166.11px, 1.68px 94.56px; mask-position: 1.78px 155.13px, 2.17px 104.48px, 1.28px 166.11px, 1.68px 94.56px; }
+  37.5% { -webkit-mask-position: -2.94px 164.25px, -1.27px 110.62px, 1.32px 175.88px, -2.72px 100.12px; mask-position: -2.94px 164.25px, -1.27px 110.62px, 1.32px 175.88px, -2.72px 100.12px; }
+  39.58% { -webkit-mask-position: -3.18px 173.37px, -2.46px 116.77px, 3.42px 185.64px, -2.06px 105.69px; mask-position: -3.18px 173.37px, -2.46px 116.77px, 3.42px 185.64px, -2.06px 105.69px; }
+  41.67% { -webkit-mask-position: 0.26px 182.5px, 0.51px 122.92px, 3.72px 195.42px, 0.62px 111.25px; mask-position: 0.26px 182.5px, 0.51px 122.92px, 3.72px 195.42px, 0.62px 111.25px; }
+  43.75% { -webkit-mask-position: 0.4px 191.62px, 0.39px 129.06px, -0.22px 205.19px, 0.38px 116.81px; mask-position: 0.4px 191.62px, 0.39px 129.06px, -0.22px 205.19px, 0.38px 116.81px; }
+  45.83% { -webkit-mask-position: 1.41px 200.75px, 2.57px 135.21px, -4.39px 214.96px, 2.6px 122.37px; mask-position: 1.41px 200.75px, 2.57px 135.21px, -4.39px 214.96px, 2.6px 122.37px; }
+  47.92% { -webkit-mask-position: 3.5px 209.88px, -0.38px 141.36px, -4.13px 224.73px, 1.05px 127.94px; mask-position: 3.5px 209.88px, -0.38px 141.36px, -4.13px 224.73px, 1.05px 127.94px; }
+  50% { -webkit-mask-position: 0px 219px, -2.55px 147.5px, -1.16px 234.5px, -2.97px 133.5px; mask-position: 0px 219px, -2.55px 147.5px, -1.16px 234.5px, -2.97px 133.5px; }
+  52.08% { -webkit-mask-position: -3.5px 228.12px, -0.12px 153.64px, -0.06px 244.27px, -1.13px 139.06px; mask-position: -3.5px 228.12px, -0.12px 153.64px, -0.06px 244.27px, -1.13px 139.06px; }
+  54.17% { -webkit-mask-position: -1.41px 237.25px, -0.17px 159.79px, -0.56px 254.04px, -0.26px 144.63px; mask-position: -1.41px 237.25px, -0.17px 159.79px, -0.56px 254.04px, -0.26px 144.63px; }
+  56.25% { -webkit-mask-position: -0.4px 246.38px, 2.7px 165.94px, 1.1px 263.81px, 0.53px 150.19px; mask-position: -0.4px 246.38px, 2.7px 165.94px, 1.1px 263.81px, 0.53px 150.19px; }
+  58.33% { -webkit-mask-position: -0.26px 255.5px, 0.56px 172.08px, 4.44px 273.58px, 3.3px 155.75px; mask-position: -0.26px 255.5px, 0.56px 172.08px, 4.44px 273.58px, 3.3px 155.75px; }
+  60.42% { -webkit-mask-position: 3.18px 264.63px, -2.32px 178.23px, 4.56px 283.36px, 0.05px 161.31px; mask-position: 3.18px 264.63px, -2.32px 178.23px, 4.56px 283.36px, 0.05px 161.31px; }
+  62.5% { -webkit-mask-position: 2.94px 273.75px, -0.58px 184.38px, 0.31px 293.12px, -2.45px 166.88px; mask-position: 2.94px 273.75px, -0.58px 184.38px, 0.31px 293.12px, -2.45px 166.88px; }
+  64.58% { -webkit-mask-position: -1.78px 282.87px, -0.86px 190.52px, -3.34px 302.89px, -0.76px 172.44px; mask-position: -1.78px 282.87px, -0.86px 190.52px, -3.34px 302.89px, -0.76px 172.44px; }
+  66.67% { -webkit-mask-position: -2.25px 292px, 2.51px 196.67px, -2.93px 312.67px, -1.23px 178px; mask-position: -2.25px 292px, 2.51px 196.67px, -2.93px 312.67px, -1.23px 178px; }
+  68.75% { -webkit-mask-position: -0.96px 301.12px, 1.41px 202.81px, -1.34px 322.44px, 1.34px 183.56px; mask-position: -0.96px 301.12px, 1.41px 202.81px, -1.34px 322.44px, 1.34px 183.56px; }
+  70.83% { -webkit-mask-position: -1.78px 310.25px, -1.85px 208.96px, -1.88px 332.21px, 3.29px 189.12px; mask-position: -1.78px 310.25px, -1.85px 208.96px, -1.88px 332.21px, 3.29px 189.12px; }
+  72.92% { -webkit-mask-position: 0.99px 319.38px, -0.79px 215.11px, -2.32px 341.98px, -0.74px 194.69px; mask-position: 0.99px 319.38px, -0.79px 215.11px, -2.32px 341.98px, -0.74px 194.69px; }
+  75% { -webkit-mask-position: 4.16px 328.5px, -1.56px 221.25px, 0.72px 351.75px, -1.47px 200.25px; mask-position: 4.16px 328.5px, -1.56px 221.25px, 0.72px 351.75px, -1.47px 200.25px; }
+  77.08% { -webkit-mask-position: 0.99px 337.62px, 2.01px 227.39px, 4.78px 361.52px, -1.16px 205.81px; mask-position: 0.99px 337.62px, 2.01px 227.39px, 4.78px 361.52px, -1.16px 205.81px; }
+  79.17% { -webkit-mask-position: -1.78px 346.75px, 2.07px 233.54px, 4.7px 371.29px, -1.72px 211.38px; mask-position: -1.78px 346.75px, 2.07px 233.54px, 4.7px 371.29px, -1.72px 211.38px; }
+  81.25% { -webkit-mask-position: -0.96px 355.88px, -1.21px 239.69px, 0.79px 381.06px, 2.34px 216.94px; mask-position: -0.96px 355.88px, -1.21px 239.69px, 0.79px 381.06px, 2.34px 216.94px; }
+  83.33% { -webkit-mask-position: -2.25px 365px, -0.73px 245.83px, -1.77px 390.83px, 2.57px 222.5px; mask-position: -2.25px 365px, -0.73px 245.83px, -1.77px 390.83px, 2.57px 222.5px; }
+  85.42% { -webkit-mask-position: -1.78px 374.13px, -2.17px 251.98px, -1.28px 400.61px, -0.86px 228.06px; mask-position: -1.78px 374.13px, -2.17px 251.98px, -1.28px 400.61px, -0.86px 228.06px; }
+  87.5% { -webkit-mask-position: 2.94px 383.25px, 1.27px 258.12px, -1.32px 410.38px, -0.61px 233.62px; mask-position: 2.94px 383.25px, 1.27px 258.12px, -1.32px 410.38px, -0.61px 233.62px; }
+  89.58% { -webkit-mask-position: 3.18px 392.37px, 2.46px 264.27px, -3.42px 420.14px, -2.1px 239.19px; mask-position: 3.18px 392.37px, 2.46px 264.27px, -3.42px 420.14px, -2.1px 239.19px; }
+  91.67% { -webkit-mask-position: -0.26px 401.5px, -0.51px 270.42px, -3.72px 429.92px, -1.45px 244.75px; mask-position: -0.26px 401.5px, -0.51px 270.42px, -3.72px 429.92px, -1.45px 244.75px; }
+  93.75% { -webkit-mask-position: -0.4px 410.62px, -0.39px 276.56px, 0.22px 439.69px, 2.95px 250.31px; mask-position: -0.4px 410.62px, -0.39px 276.56px, 0.22px 439.69px, 2.95px 250.31px; }
+  95.83% { -webkit-mask-position: -1.41px 419.75px, -2.57px 282.71px, 4.39px 449.46px, 1.55px 255.87px; mask-position: -1.41px 419.75px, -2.57px 282.71px, 4.39px 449.46px, 1.55px 255.87px; }
+  97.92% { -webkit-mask-position: -3.5px 428.88px, 0.38px 288.86px, 4.13px 459.23px, -0.23px 261.44px; mask-position: -3.5px 428.88px, 0.38px 288.86px, 4.13px 459.23px, -0.23px 261.44px; }
+  100% { -webkit-mask-position: -0px 438px, 2.55px 295px, 1.16px 469px, -0.36px 267px; mask-position: -0px 438px, 2.55px 295px, 1.16px 469px, -0.36px 267px; }
 }
-[data-switch-fx="fireworks"] {
+[data-switch-fx="confetti"] {
   --fx-display: block;
-  --fx-img: var(--fill-fireworks-img);
-  --fx-size: var(--fill-fireworks-size);
-  --fx-repeat: var(--fill-fireworks-repeat);
-  --fx-pos: var(--fill-fireworks-pos);
-  --fx-anim: var(--fill-fireworks-anim);
-  --fx-boost: var(--fill-fireworks-boost);
-  --wfx-img: var(--fill-fireworks-img);
-  --wfx-size: var(--fill-fireworks-size);
-  --wfx-repeat: var(--fill-fireworks-repeat);
-  --wfx-pos: var(--fill-fireworks-pos);
-  --wfx-anim: var(--fill-fireworks-anim);
-  --wfx-comp: var(--fill-fireworks-comp);
-  --wfx-wcomp: var(--fill-fireworks-wcomp);
-  --wfx-boost: var(--fill-fireworks-boost);
+  --fx-img: var(--fill-confetti-img);
+  --fx-size: var(--fill-confetti-size);
+  --fx-repeat: var(--fill-confetti-repeat);
+  --fx-pos: var(--fill-confetti-pos);
+  --fx-anim: var(--fill-confetti-anim);
+  --fx-boost: var(--fill-confetti-boost);
+  --wfx-img: var(--fill-confetti-img);
+  --wfx-size: var(--fill-confetti-size);
+  --wfx-repeat: var(--fill-confetti-repeat);
+  --wfx-pos: var(--fill-confetti-pos);
+  --wfx-anim: var(--fill-confetti-anim);
+  --wfx-comp: var(--fill-confetti-comp);
+  --wfx-wcomp: var(--fill-confetti-wcomp);
+  --wfx-boost: var(--fill-confetti-boost);
+  --fx-map: repeating-linear-gradient(62deg, var(--fx-tone-hi) 0 7px, var(--fx-tone-trim) 7px 14px, var(--fx-tone-base) 14px 21px);
+  --fx-msize: var(--fx-tone-on)auto;
+  --wfx-map: repeating-linear-gradient(62deg, var(--fx-tone-hi) 0 7px, var(--fx-tone-trim) 7px 14px, var(--fx-tone-base) 14px 21px);
+  --wfx-msize: var(--fx-tone-on)auto;
 }
-[data-switch-scope="individual"][data-fx-toggle="fireworks"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-fx-primary="fireworks"] .btn-primary,
-[data-switch-scope="individual"][data-fx-nav="fireworks"] footer .nav-item,
-[data-switch-scope="individual"][data-fx-pill="fireworks"] .id-pill {
+[data-switch-scope="individual"][data-fx-toggle="confetti"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="confetti"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="confetti"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="confetti"] .id-pill {
   --el-display: block;
   --el-op: initial;
-  --el-img: var(--fill-fireworks-img);
-  --el-size: var(--fill-fireworks-size);
-  --el-repeat: var(--fill-fireworks-repeat);
-  --el-pos: var(--fill-fireworks-pos);
-  --el-anim: var(--fill-fireworks-anim);
-  --el-comp: var(--fill-fireworks-comp);
-  --el-wcomp: var(--fill-fireworks-wcomp);
-  --el-filter: var(--fill-fireworks-filter);
-  --el-boost: var(--fill-fireworks-boost);
-  --el-oscale: var(--fill-fireworks-oscale);
+  --el-img: var(--fill-confetti-img);
+  --el-size: var(--fill-confetti-size);
+  --el-repeat: var(--fill-confetti-repeat);
+  --el-pos: var(--fill-confetti-pos);
+  --el-anim: var(--fill-confetti-anim);
+  --el-comp: var(--fill-confetti-comp);
+  --el-wcomp: var(--fill-confetti-wcomp);
+  --el-filter: var(--fill-confetti-filter);
+  --el-boost: var(--fill-confetti-boost);
+  --el-oscale: var(--fill-confetti-oscale);
+  --el-map: repeating-linear-gradient(62deg, var(--el-tone-hi) 0 7px, var(--el-tone-trim) 7px 14px, var(--el-tone-base) 14px 21px);
+  --el-msize: var(--el-tone-on)auto;
+}
+
+/* glitter: a still field of sparkles; with a colour map a band of light sweeps across */
+:root {
+  --fill-glitter-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='36'%3E%3Cpath d='M13.47 17.53L13.92 18.88L15.26 19.33L13.92 19.77L13.47 21.12L13.02 19.77L11.68 19.33L13.02 18.88Z' fill='white'/%3E%3Cpath d='M29.57 20.47L29.9 21.45L30.88 21.77L29.9 22.1L29.57 23.08L29.25 22.1L28.27 21.77L29.25 21.45Z' fill='white'/%3E%3Cpath d='M3.58 26.51L3.98 27.72L5.19 28.12L3.98 28.53L3.58 29.74L3.18 28.53L1.96 28.12L3.18 27.72Z' fill='white'/%3E%3Cpath d='M13.31 30.92L13.8 32.38L15.26 32.87L13.8 33.36L13.31 34.82L12.82 33.36L11.36 32.87L12.82 32.38Z' fill='white'/%3E%3Cpath d='M39.8 15.07L40.36 16.73L42.03 17.29L40.36 17.85L39.8 19.51L39.25 17.85L37.58 17.29L39.25 16.73Z' fill='white'/%3E%3Cpath d='M9.63 19.46L10.27 21.4L12.22 22.05L10.27 22.69L9.63 24.63L8.98 22.69L7.04 22.05L8.98 21.4Z' fill='white'/%3E%3Cpath d='M26.02 22.96L26.59 24.67L28.29 25.24L26.59 25.81L26.02 27.51L25.45 25.81L23.75 25.24L25.45 24.67Z' fill='white'/%3E%3Cpath d='M5.82 23.6L6.35 25.21L7.96 25.75L6.35 26.28L5.82 27.89L5.28 26.28L3.67 25.75L5.28 25.21Z' fill='white'/%3E%3Cpath d='M16.26 1.35L16.9 3.28L18.84 3.93L16.9 4.58L16.26 6.52L15.61 4.58L13.67 3.93L15.61 3.28Z' fill='white'/%3E%3Cpath d='M23.8 21.96L24.45 23.91L26.41 24.56L24.45 25.22L23.8 27.17L23.15 25.22L21.19 24.56L23.15 23.91Z' fill='white'/%3E%3Cpath d='M34.42 28.8L34.88 30.17L36.25 30.63L34.88 31.09L34.42 32.46L33.96 31.09L32.59 30.63L33.96 30.17Z' fill='white'/%3E%3Cpath d='M38.24 13.64L38.91 15.66L40.94 16.34L38.91 17.01L38.24 19.04L37.57 17.01L35.54 16.34L37.57 15.66Z' fill='white'/%3E%3Cpath d='M41.67 4.51L42.02 5.57L43.09 5.92L42.02 6.28L41.67 7.34L41.32 6.28L40.25 5.92L41.32 5.57Z' fill='white'/%3E%3Cpath d='M12.55 30.07L13.02 31.49L14.45 31.96L13.02 32.44L12.55 33.86L12.07 32.44L10.65 31.96L12.07 31.49Z' fill='white'/%3E%3Cpath d='M30.57 10.02L31.08 11.53L32.58 12.03L31.08 12.53L30.57 14.04L30.07 12.53L28.56 12.03L30.07 11.53Z' fill='white'/%3E%3Cpath d='M19.98 11.39L20.51 12.99L22.11 13.53L20.51 14.06L19.98 15.66L19.44 14.06L17.84 13.53L19.44 12.99Z' fill='white'/%3E%3C/svg%3E");
+  --fill-glitter-size: 50px 36px;
+  --fill-glitter-repeat: repeat;
+  --fill-glitter-pos: 0 0;
+  --fill-glitter-anim: fx-season-glitter 3.2s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate;
+  --fill-glitter-comp: add;
+  --fill-glitter-wcomp: source-over;
+  --fill-glitter-filter: none;
+  --fill-glitter-boost: 1.3;
+  --fill-glitter-oscale: 1;
+}
+@keyframes fx-season-glitter {
+  0% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+@keyframes fx-map-glitter {
+  0% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 100% 0, 0 0; }
+  20% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 100% 0, 0 0; }
+  30% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 89.6% 0, 0 0; }
+  40% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 64.8% 0, 0 0; }
+  50% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 35.2% 0, 0 0; }
+  60% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 10.4% 0, 0 0; }
+  70% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 0% 0, 0 0; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 0% 0, 0 0; }
+}
+[data-switch-fx="glitter"] {
+  --fx-display: block;
+  --fx-img: var(--fill-glitter-img);
+  --fx-size: var(--fill-glitter-size);
+  --fx-repeat: var(--fill-glitter-repeat);
+  --fx-pos: var(--fill-glitter-pos);
+  --fx-anim: var(--fill-glitter-anim);
+  --fx-boost: var(--fill-glitter-boost);
+  --wfx-img: var(--fill-glitter-img);
+  --wfx-size: var(--fill-glitter-size);
+  --wfx-repeat: var(--fill-glitter-repeat);
+  --wfx-pos: var(--fill-glitter-pos);
+  --wfx-anim: var(--fill-glitter-anim);
+  --wfx-comp: var(--fill-glitter-comp);
+  --wfx-wcomp: var(--fill-glitter-wcomp);
+  --wfx-boost: var(--fill-glitter-boost);
+  --fx-map: linear-gradient(115deg, transparent 38%, var(--fx-tone-hi) 47% 53%, transparent 62%) no-repeat, linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)300% 100%, auto;
+  --fx-mapanim: var(--fx-tone-on)fx-map-glitter 3.2s linear infinite, fx-breathe 2.2s ease-in-out infinite alternate;
+  --fx-anim: var(--fx-mapanim, fx-season-glitter 3.2s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
+  --wfx-map: linear-gradient(115deg, transparent 38%, var(--fx-tone-hi) 47% 53%, transparent 62%) no-repeat, linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)300% 100%, auto;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-glitter 3.2s linear infinite, fx-breathe 2.2s ease-in-out infinite alternate;
+  --wfx-anim: var(--wfx-mapanim, fx-season-glitter 3.2s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
+}
+[data-switch-scope="individual"][data-fx-toggle="glitter"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="glitter"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="glitter"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="glitter"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-glitter-img);
+  --el-size: var(--fill-glitter-size);
+  --el-repeat: var(--fill-glitter-repeat);
+  --el-pos: var(--fill-glitter-pos);
+  --el-anim: var(--fill-glitter-anim);
+  --el-comp: var(--fill-glitter-comp);
+  --el-wcomp: var(--fill-glitter-wcomp);
+  --el-filter: var(--fill-glitter-filter);
+  --el-boost: var(--fill-glitter-boost);
+  --el-oscale: var(--fill-glitter-oscale);
+  --el-map: linear-gradient(115deg, transparent 38%, var(--el-tone-hi) 47% 53%, transparent 62%) no-repeat, linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)300% 100%, auto;
+  --el-mapanim: var(--el-tone-on)fx-map-glitter 3.2s linear infinite, fx-breathe 2.2s ease-in-out infinite alternate;
+  --el-anim: var(--el-mapanim, fx-season-glitter 3.2s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
+}
+
+/* streamers: wavy ribbons drift down and across */
+:root {
+  --fill-streamers-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='36'%3E%3Cpolyline points='0,6 3,6.8 6,7.53 9,8.1 12,8.47 15,8.6 18,8.47 21,8.1 24,7.53 27,6.8 30,6 33,5.2 36,4.47 39,3.9 42,3.53 45,3.4 48,3.53 51,3.9 54,4.47 57,5.2 60,6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpolyline points='0,20 3,19.62 6,19.08 9,18.44 12,17.75 15,17.08 18,16.51 21,16.08 24,15.84 27,15.81 30,16 33,16.38 36,16.92 39,17.56 42,18.25 45,18.92 48,19.49 51,19.92 54,20.16 57,20.19 60,20' fill='none' stroke='white' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpolyline points='0,27.88 3,27.42 6,27.21 9,27.27 12,27.6 15,28.17 18,28.91 21,29.76 24,30.64 27,31.45 30,32.12 33,32.58 36,32.79 39,32.73 42,32.4 45,31.83 48,31.09 51,30.24 54,29.36 57,28.55 60,27.88' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  --fill-streamers-size: 60px 36px;
+  --fill-streamers-repeat: repeat;
+  --fill-streamers-pos: 0px 0px;
+  --fill-streamers-anim: fx-season-streamers 9s linear infinite;
+  --fill-streamers-comp: add;
+  --fill-streamers-wcomp: source-over;
+  --fill-streamers-filter: none;
+  --fill-streamers-boost: 1.15;
+  --fill-streamers-oscale: 1;
+}
+@keyframes fx-season-streamers {
+  0% { -webkit-mask-position: 0px 0px; mask-position: 0px 0px; }
+  100% { -webkit-mask-position: -120px 36px; mask-position: -120px 36px; }
+}
+@keyframes fx-map-streamers {
+  0% { -webkit-mask-position: 0px 0px; mask-position: 0px 0px; background-position: 0px 0px; }
+  100% { -webkit-mask-position: -120px 36px; mask-position: -120px 36px; background-position: -120px 36px; }
+}
+[data-switch-fx="streamers"] {
+  --fx-display: block;
+  --fx-img: var(--fill-streamers-img);
+  --fx-size: var(--fill-streamers-size);
+  --fx-repeat: var(--fill-streamers-repeat);
+  --fx-pos: var(--fill-streamers-pos);
+  --fx-anim: var(--fill-streamers-anim);
+  --fx-boost: var(--fill-streamers-boost);
+  --wfx-img: var(--fill-streamers-img);
+  --wfx-size: var(--fill-streamers-size);
+  --wfx-repeat: var(--fill-streamers-repeat);
+  --wfx-pos: var(--fill-streamers-pos);
+  --wfx-anim: var(--fill-streamers-anim);
+  --wfx-comp: var(--fill-streamers-comp);
+  --wfx-wcomp: var(--fill-streamers-wcomp);
+  --wfx-boost: var(--fill-streamers-boost);
+  --fx-map: linear-gradient(var(--fx-tone-hi) 0 12px, var(--fx-tone-trim) 12px 24px, var(--fx-tone-base) 24px 36px);
+  --fx-msize: var(--fx-tone-on)60px 36px;
+  --fx-mapanim: var(--fx-tone-on)fx-map-streamers 9s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-season-streamers 9s linear infinite);
+  --wfx-map: linear-gradient(var(--fx-tone-hi) 0 12px, var(--fx-tone-trim) 12px 24px, var(--fx-tone-base) 24px 36px);
+  --wfx-msize: var(--fx-tone-on)60px 36px;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-streamers 9s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-season-streamers 9s linear infinite);
+}
+[data-switch-scope="individual"][data-fx-toggle="streamers"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="streamers"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="streamers"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="streamers"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-streamers-img);
+  --el-size: var(--fill-streamers-size);
+  --el-repeat: var(--fill-streamers-repeat);
+  --el-pos: var(--fill-streamers-pos);
+  --el-anim: var(--fill-streamers-anim);
+  --el-comp: var(--fill-streamers-comp);
+  --el-wcomp: var(--fill-streamers-wcomp);
+  --el-filter: var(--fill-streamers-filter);
+  --el-boost: var(--fill-streamers-boost);
+  --el-oscale: var(--fill-streamers-oscale);
+  --el-map: linear-gradient(var(--el-tone-hi) 0 12px, var(--el-tone-trim) 12px 24px, var(--el-tone-base) 24px 36px);
+  --el-msize: var(--el-tone-on)60px 36px;
+  --el-mapanim: var(--el-tone-on)fx-map-streamers 9s linear infinite;
+  --el-anim: var(--el-mapanim, fx-season-streamers 9s linear infinite);
 }
 
 /* bats: bats flit across */
@@ -1218,7 +1413,7 @@
   --el-border: var(--paint-season-blossom-border);
 }
 
-/* xmas-crystal: crystal with a colour map (Christmas) */
+/* xmas-crystal: crystal with a colour map */
 [data-switch-fx="xmas-crystal"] {
   --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18'%3E%3Cg stroke='white' stroke-linecap='round'%3E%3Cg transform='translate(7 6.5)' stroke-width='.8'%3E%3Cline x1='0' y1='-2.7' x2='0' y2='2.7'/%3E%3Cline x1='-2.35' y1='-1.35' x2='2.35' y2='1.35'/%3E%3Cline x1='-2.35' y1='1.35' x2='2.35' y2='-1.35'/%3E%3C/g%3E%3Cg transform='translate(19 11.5)' stroke-width='.7' stroke-opacity='.8'%3E%3Cline x1='0' y1='-2.1' x2='0' y2='2.1'/%3E%3Cline x1='-1.8' y1='-1.05' x2='1.8' y2='1.05'/%3E%3Cline x1='-1.8' y1='1.05' x2='1.8' y2='-1.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(0deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.16) 28%, transparent 55%);
   --fx-size: 26px 18px, 100% 100%; --fx-pos: 0 0, 0 0; --fx-repeat: repeat, no-repeat;
@@ -1267,7 +1462,7 @@
   100% { -webkit-mask-position: 97px 118px, 0 0; mask-position: 97px 118px, 0 0; background-position: 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px; }
 }
 
-/* xmas-flurry: flurry with a colour map (Christmas) */
+/* xmas-flurry: flurry with a colour map */
 [data-switch-fx="xmas-flurry"] {
   --fx-img: radial-gradient(circle, #fff 0 1.25px, transparent 1.7px), radial-gradient(circle, rgba(255,255,255,.82) 0 .95px, transparent 1.35px), radial-gradient(circle, rgba(255,255,255,.6) 0 .75px, transparent 1.1px);
   --fx-size: 13px 18px, 11px 15px, 9px 13px; --fx-pos: 2px 0px, 7px 4px, 4px 9px; --fx-repeat: repeat, repeat, repeat;
@@ -1316,6 +1511,150 @@
   100% { -webkit-mask-position: 89px 159px, -71px 129px; mask-position: 89px 159px, -71px 129px; background-position: 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 0 0; }
 }
 
+/* ny-bubbles: bubbles with a colour map */
+[data-switch-fx="ny-bubbles"] {
+  --fx-display: block;
+  --fx-img: radial-gradient(circle, #fff 0 1.2px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.7) 0 .9px, transparent 1.3px), radial-gradient(circle, rgba(255,255,255,.55) 0 .7px, transparent 1.1px);
+  --fx-size: 11px 14px, 13px 11px, 7px 9px;
+  --fx-repeat: repeat, repeat, repeat;
+  --fx-pos: 3px 0, 8px 5px, 1px 3px;
+  --fx-map: radial-gradient(circle, var(--fx-tone-hi) 0 2.2px, transparent 2.4px), radial-gradient(circle, var(--fx-tone-trim) 0 1.9px, transparent 2.1px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)11px 14px, 13px 11px, auto;
+  --fx-mapanim: var(--fx-tone-on)fx-map-ny-bubbles-sw 2.8s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-bubbles 2.8s linear infinite);
+  --wfx-img: var(--fill-bubbles-img);
+  --wfx-size: var(--fill-bubbles-size);
+  --wfx-repeat: var(--fill-bubbles-repeat);
+  --wfx-pos: var(--fill-bubbles-pos);
+  --wfx-comp: var(--fill-bubbles-comp);
+  --wfx-wcomp: var(--fill-bubbles-wcomp);
+  --wfx-boost: var(--fill-bubbles-boost);
+  --wfx-map: radial-gradient(circle at 48.2px 11.5px, var(--fx-tone-trim) 0 2.21px, transparent 2.41px), radial-gradient(circle at -2.9px 54.5px, var(--fx-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 80.1px 54.5px, var(--fx-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 38.8px 39.1px, var(--fx-tone-hi) 0 2.48px, transparent 2.68px), radial-gradient(circle at 17.8px 13.1px, var(--fx-tone-hi) 0 2.75px, transparent 2.95px), radial-gradient(circle at 23.9px 40.9px, var(--fx-tone-trim) 0 2.77px, transparent 2.97px), radial-gradient(circle at 17.6px -1.7px, var(--fx-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 17.6px 57.3px, var(--fx-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 7.4px 45.4px, var(--fx-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 30.4px 27.8px, var(--fx-tone-hi) 0 2.44px, transparent 2.64px), radial-gradient(circle at 33.5px 12.3px, var(--fx-tone-trim) 0 2.81px, transparent 3.01px), radial-gradient(circle at 56.5px 39.2px, var(--fx-tone-hi) 0 2.54px, transparent 2.74px), radial-gradient(circle at 73.2px 23.3px, var(--fx-tone-trim) 0 2.42px, transparent 2.62px), radial-gradient(circle at 0.8px 33.3px, var(--fx-tone-hi) 0 2.19px, transparent 2.39px), radial-gradient(circle at 83.8px 33.3px, var(--fx-tone-hi) 0 2.19px, transparent 2.39px), radial-gradient(circle at 69.6px 7px, var(--fx-tone-hi) 0 2.82px, transparent 3.02px), radial-gradient(circle at 67.2px 46.7px, var(--fx-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 4.5px 13px, var(--fx-tone-trim) 0 2.79px, transparent 2.99px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, auto;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-ny-bubbles 3.8s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-wide-bubbles 3.8s linear infinite);
+}
+[data-switch-scope="individual"][data-fx-toggle="ny-bubbles"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="ny-bubbles"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="ny-bubbles"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="ny-bubbles"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-bubbles-img);
+  --el-size: var(--fill-bubbles-size);
+  --el-repeat: var(--fill-bubbles-repeat);
+  --el-pos: var(--fill-bubbles-pos);
+  --el-comp: var(--fill-bubbles-comp);
+  --el-wcomp: var(--fill-bubbles-wcomp);
+  --el-filter: var(--fill-bubbles-filter);
+  --el-boost: var(--fill-bubbles-boost);
+  --el-oscale: var(--fill-bubbles-oscale);
+  --el-map: radial-gradient(circle at 48.2px 11.5px, var(--el-tone-trim) 0 2.21px, transparent 2.41px), radial-gradient(circle at -2.9px 54.5px, var(--el-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 80.1px 54.5px, var(--el-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 38.8px 39.1px, var(--el-tone-hi) 0 2.48px, transparent 2.68px), radial-gradient(circle at 17.8px 13.1px, var(--el-tone-hi) 0 2.75px, transparent 2.95px), radial-gradient(circle at 23.9px 40.9px, var(--el-tone-trim) 0 2.77px, transparent 2.97px), radial-gradient(circle at 17.6px -1.7px, var(--el-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 17.6px 57.3px, var(--el-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 7.4px 45.4px, var(--el-tone-hi) 0 2.26px, transparent 2.46px), radial-gradient(circle at 30.4px 27.8px, var(--el-tone-hi) 0 2.44px, transparent 2.64px), radial-gradient(circle at 33.5px 12.3px, var(--el-tone-trim) 0 2.81px, transparent 3.01px), radial-gradient(circle at 56.5px 39.2px, var(--el-tone-hi) 0 2.54px, transparent 2.74px), radial-gradient(circle at 73.2px 23.3px, var(--el-tone-trim) 0 2.42px, transparent 2.62px), radial-gradient(circle at 0.8px 33.3px, var(--el-tone-hi) 0 2.19px, transparent 2.39px), radial-gradient(circle at 83.8px 33.3px, var(--el-tone-hi) 0 2.19px, transparent 2.39px), radial-gradient(circle at 69.6px 7px, var(--el-tone-hi) 0 2.82px, transparent 3.02px), radial-gradient(circle at 67.2px 46.7px, var(--el-tone-trim) 0 2.75px, transparent 2.95px), radial-gradient(circle at 4.5px 13px, var(--el-tone-trim) 0 2.79px, transparent 2.99px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, 83px 59px, auto;
+  --el-mapanim: var(--el-tone-on)fx-map-ny-bubbles 3.8s linear infinite;
+  --el-anim: var(--el-mapanim, fx-wide-bubbles 3.8s linear infinite);
+}
+@keyframes fx-map-ny-bubbles-sw {
+  0% { -webkit-mask-position: 3px 0px, 8px 5px, 1px 3px; mask-position: 3px 0px, 8px 5px, 1px 3px; background-position: 3px 0px, 8px 5px, 0 0; }
+  100% { -webkit-mask-position: 3px -28px, 8px -17px, 1px -24px; mask-position: 3px -28px, 8px -17px, 1px -24px; background-position: 3px -28px, 8px -17px, 0 0; }
+}
+@keyframes fx-map-ny-bubbles {
+  0% { -webkit-mask-position: 0px 0px, 0px 0px; mask-position: 0px 0px, 0px 0px; background-position: 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0px, 0 0; }
+  100% { -webkit-mask-position: 0px -59px, 0px -94px; mask-position: 0px -59px, 0px -94px; background-position: 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 -59px, 0 0; }
+}
+
+/* fireworks: rockets climb and burst, the sparks spread, fall and fade (frame by frame) */
+:root {
+  --fw-strip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='4420'%3E%3Cg transform='translate%280 0%29'%3E%3Cpath d='M42 81.8V70' stroke='white' stroke-opacity='.45' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M42 70h0' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 170%29'%3E%3Cpath d='M42 67.8V56' stroke='white' stroke-opacity='.45' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M42 56h0' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 340%29'%3E%3Cpath d='M42 53.8V42' stroke='white' stroke-opacity='.45' stroke-width='1.3' stroke-linecap='round'/%3E%3Cpath d='M42 42h0' stroke='white' stroke-width='2.7' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 510%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M42 42h0' stroke-width='8.4' stroke-opacity='.8'/%3E%3Cpath d='M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42M42 42L42 42' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0M42 42h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 680%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M44.3 42L44.9 42M44 42.8L44.6 43M44 43.2L44.6 43.5M43.7 43.5L44.2 43.9M43.2 44.3L43.6 45M42.7 43.8L42.9 44.3M42.3 44.7L42.3 45.4M41.5 43.5L41.4 43.9M40.3 44.3L39.8 45M40.3 43.6L39.8 44.1M40.8 42.9L40.4 43.1M40.5 42.4L40.1 42.5M40.2 42.2L39.7 42.2M39.9 41.7L39.3 41.6M39.6 40.7L39 40.3M40.3 40.3L39.8 39.8M40.8 39.9L40.4 39.3M41.5 40.2L41.4 39.7M42.3 39.1L42.4 38.3M42.8 39.7L43.1 39M42.8 40.4L43.1 40M43.1 40.9L43.3 40.5M43.8 41.1L44.4 40.9M44 41.7L44.6 41.6' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M44.9 42h0M44.6 43h0M44.6 43.5h0M44.2 43.9h0M43.6 45h0M42.9 44.3h0M42.3 45.4h0M41.4 43.9h0M39.8 45h0M39.8 44.1h0M40.4 43.1h0M40.1 42.5h0M39.7 42.2h0M39.3 41.6h0M39 40.3h0M39.8 39.8h0M40.4 39.3h0M41.4 39.7h0M42.4 38.3h0M43.1 39h0M43.1 40h0M43.3 40.5h0M44.4 40.9h0M44.6 41.6h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 850%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M46.4 42L47.7 42M45.9 43.5L47 44M45.9 44.3L47 45M45.2 44.9L46.2 45.7M44.4 46.5L45.1 47.8M43.3 45.5L43.7 46.5M42.5 47.2L42.6 48.6M41.1 44.9L40.9 45.7M38.7 46.5L37.7 47.8M38.6 45.2L37.7 46.1M39.6 43.7L39 44.2M39.1 42.8L38.3 43.1M38.5 42.3L37.5 42.4M37.9 41.5L36.7 41.3M37.4 39.5L36.2 38.8M38.7 38.8L37.8 37.9M39.6 38L39 36.9M41 38.6L40.8 37.6M42.7 36.5L42.9 34.9M43.6 37.5L44.1 36.3M43.6 39L44.1 38.1M44 39.8L44.6 39.2M45.6 40.3L46.6 39.8M45.9 41.4L47 41.2' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M47.7 42h0M47 44h0M47 45h0M46.2 45.7h0M45.1 47.8h0M43.7 46.5h0M42.6 48.6h0M40.9 45.7h0M37.7 47.8h0M37.7 46.1h0M39 44.2h0M38.3 43.1h0M37.5 42.4h0M36.7 41.3h0M36.2 38.8h0M37.8 37.9h0M39 36.9h0M40.8 37.6h0M42.9 34.9h0M44.1 36.3h0M44.1 38.1h0M44.6 39.2h0M46.6 39.8h0M47 41.2h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1020%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M48.4 42.1L50.2 42.1M47.6 44.3L49.2 44.9M47.6 45.4L49.2 46.4M46.7 46.2L48 47.4M45.5 48.6L46.5 50.5M43.9 47.2L44.4 48.6M42.7 49.5L42.9 51.7M40.7 46.2L40.3 47.4M37.2 48.6L35.8 50.5M37.1 46.7L35.8 48M38.6 44.5L37.6 45.2M37.8 43.3L36.6 43.6M36.9 42.5L35.5 42.7M36.1 41.3L34.4 41.1M35.4 38.5L33.5 37.5M37.3 37.4L35.9 36.1M38.6 36.3L37.6 34.6M40.6 37.1L40.2 35.7M43 34L43.3 31.8M44.4 35.6L45 33.8M44.3 37.7L45 36.5M44.9 38.9L45.8 38M47.1 39.6L48.6 38.9M47.6 41.2L49.2 40.9' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M50.2 42.1h0M49.2 44.9h0M49.2 46.4h0M48 47.4h0M46.5 50.5h0M44.4 48.6h0M42.9 51.7h0M40.3 47.4h0M35.8 50.5h0M35.8 48h0M37.6 45.2h0M36.6 43.6h0M35.5 42.7h0M34.4 41.1h0M33.5 37.5h0M35.9 36.1h0M37.6 34.6h0M40.2 35.7h0M43.3 31.8h0M45 33.8h0M45 36.5h0M45.8 38h0M48.6 38.9h0M49.2 40.9h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1190%29'%3E%3Cg opacity='0.98' stroke='white' stroke-linecap='round'%3E%3Cpath d='M50.2 42.2L52.5 42.2M49.2 45L51.3 45.9M49.2 46.5L51.3 47.7M48 47.5L49.8 49M46.5 50.6L47.7 53M44.4 48.7L45.1 50.6M42.9 51.8L43.2 54.5M40.3 47.5L39.9 49.1M35.8 50.6L34.1 53M35.8 48.1L34 49.8M37.6 45.3L36.4 46.3M36.6 43.7L35.1 44.2M35.5 42.8L33.6 43M34.4 41.1L32.2 40.9M33.5 37.6L31.1 36.3M35.9 36.1L34.2 34.5M37.6 34.7L36.4 32.6M40.2 35.8L39.7 34M43.3 31.8L43.6 29M45 33.8L45.9 31.5M45 36.5L45.8 35M45.8 38.1L46.9 37M48.6 39L50.5 38.2M49.2 41L51.2 40.7' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M52.5 42.2h0M51.3 45.9h0M51.3 47.7h0M49.8 49h0M47.7 53h0M45.1 50.6h0M43.2 54.5h0M39.9 49.1h0M34.1 53h0M34 49.8h0M36.4 46.3h0M35.1 44.2h0M33.6 43h0M32.2 40.9h0M31.1 36.3h0M34.2 34.5h0M36.4 32.6h0M39.7 34h0M43.6 29h0M45.9 31.5h0M45.8 35h0M46.9 37h0M50.5 38.2h0M51.2 40.7h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1360%29'%3E%3Cg opacity='0.94' stroke='white' stroke-linecap='round'%3E%3Cpath d='M51.9 42.3L54.7 42.4M50.7 45.8L53.2 46.8M50.7 47.5L53.2 49.1M49.3 48.7L51.3 50.6M47.4 52.5L48.9 55.4M44.9 50.2L45.7 52.5M43.1 53.9L43.4 57.2M40 48.8L39.4 50.7M34.5 52.5L32.4 55.4M34.5 49.4L32.4 51.5M36.7 46.1L35.2 47.3M35.5 44.2L33.6 44.7M34.1 43L31.9 43.3M32.8 41.1L30.2 40.8M31.8 36.7L28.9 35.2M34.7 35L32.6 33.1M36.7 33.3L35.2 30.8M39.8 34.6L39.2 32.5M43.5 29.9L43.9 26.4M45.7 32.2L46.7 29.5M45.6 35.5L46.6 33.7M46.6 37.4L47.8 36.1M50 38.5L52.2 37.5M50.7 40.9L53.1 40.6' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M54.7 42.4h0M53.2 46.8h0M53.2 49.1h0M51.3 50.6h0M48.9 55.4h0M45.7 52.5h0M43.4 57.2h0M39.4 50.7h0M32.4 55.4h0M32.4 51.5h0M35.2 47.3h0M33.6 44.7h0M31.9 43.3h0M30.2 40.8h0M28.9 35.2h0M32.6 33.1h0M35.2 30.8h0M39.2 32.5h0M43.9 26.4h0M46.7 29.5h0M46.6 33.7h0M47.8 36.1h0M52.2 37.5h0M53.1 40.6h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1530%29'%3E%3Cg opacity='0.89' stroke='white' stroke-linecap='round'%3E%3Cpath d='M53.5 42.5L56.7 42.6M52.1 46.5L54.9 47.7M52.1 48.5L54.9 50.3M50.4 49.9L52.8 52.1M48.2 54.3L50 57.7M45.4 51.6L46.3 54.3M43.3 55.9L43.7 59.8M39.7 49.9L39 52.2M33.4 54.2L31 57.7M33.3 50.7L30.9 53.2M35.9 46.9L34.1 48.3M34.5 44.6L32.3 45.3M32.9 43.3L30.3 43.7M31.4 41.1L28.4 40.8M30.2 36.1L26.8 34.4M33.5 34.1L31.1 31.8M35.9 32.1L34.2 29.3M39.5 33.6L38.8 31.2M43.7 28.1L44.2 24.2M46.2 30.8L47.4 27.7M46.2 34.6L47.3 32.5M47.3 36.8L48.8 35.3M51.2 38.1L53.8 37M52 40.8L54.9 40.5' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M56.7 42.6h0M54.9 47.7h0M54.9 50.3h0M52.8 52.1h0M50 57.7h0M46.3 54.3h0M43.7 59.8h0M39 52.2h0M31 57.7h0M30.9 53.2h0M34.1 48.3h0M32.3 45.3h0M30.3 43.7h0M28.4 40.8h0M26.8 34.4h0M31.1 31.8h0M34.2 29.3h0M38.8 31.2h0M44.2 24.2h0M47.4 27.7h0M47.3 32.5h0M48.8 35.3h0M53.8 37h0M54.9 40.5h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1700%29'%3E%3Cg opacity='0.85' stroke='white' stroke-linecap='round'%3E%3Cpath d='M54.9 42.7L58.5 42.9M53.3 47.2L56.5 48.6M53.3 49.5L56.5 51.5M51.5 51L54.1 53.5M49 55.9L51 59.8M45.8 53L46.8 56M43.5 57.7L43.9 62.2M39.4 51.1L38.7 53.6M32.3 55.9L29.6 59.8M32.2 52L29.5 54.7M35.1 47.7L33.2 49.2M33.5 45.1L31.2 45.9M31.8 43.6L28.9 44.1M30.1 41.1L26.7 40.8M28.7 35.5L25 33.6M32.5 33.3L29.8 30.8M35.1 31L33.2 27.9M39.2 32.7L38.4 30.1M44 26.5L44.5 22.2M46.7 29.6L48.1 26.1M46.7 33.9L48 31.6M47.9 36.3L49.6 34.7M52.4 37.8L55.3 36.5M53.3 40.9L56.4 40.5' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M58.5 42.9h0M56.5 48.6h0M56.5 51.5h0M54.1 53.5h0M51 59.8h0M46.8 56h0M43.9 62.2h0M38.7 53.6h0M29.6 59.8h0M29.5 54.7h0M33.2 49.2h0M31.2 45.9h0M28.9 44.1h0M26.7 40.8h0M25 33.6h0M29.8 30.8h0M33.2 27.9h0M38.4 30.1h0M44.5 22.2h0M48.1 26.1h0M48 31.6h0M49.6 34.7h0M55.3 36.5h0M56.4 40.5h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1870%29'%3E%3Cg opacity='0.8' stroke='white' stroke-linecap='round'%3E%3Cpath d='M56.1 43L60.1 43.2M54.4 47.9L57.9 49.5M54.4 50.4L58 52.7M52.4 52.1L55.3 54.9M49.7 57.5L51.9 61.8M46.2 54.2L47.3 57.6M43.6 59.5L44.1 64.4M39.1 52.2L38.3 55M31.4 57.5L28.4 61.8M31.3 53.1L28.2 56.2M34.4 48.4L32.3 50.2M32.7 45.6L30.1 46.6M30.8 44L27.6 44.5M28.9 41.2L25.2 40.9M27.4 35L23.3 33M31.5 32.6L28.6 29.9M34.5 30.1L32.3 26.7M38.9 32L38 29.1M44.2 25.2L44.8 20.4M47.2 28.6L48.7 24.8M47.1 33.3L48.6 30.8M48.5 36L50.3 34.2M53.4 37.5L56.6 36.2M54.4 40.9L57.9 40.6' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M60.1 43.2h0M57.9 49.5h0M58 52.7h0M55.3 54.9h0M51.9 61.8h0M47.3 57.6h0M44.1 64.4h0M38.3 55h0M28.4 61.8h0M28.2 56.2h0M32.3 50.2h0M30.1 46.6h0M27.6 44.5h0M25.2 40.9h0M23.3 33h0M28.6 29.9h0M32.3 26.7h0M38 29.1h0M44.8 20.4h0M48.7 24.8h0M48.6 30.8h0M50.3 34.2h0M56.6 36.2h0M57.9 40.6h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2040%29'%3E%3Cg opacity='0.76' stroke='white' stroke-linecap='round'%3E%3Cpath d='M57.3 43.3L61.6 43.6M55.4 48.6L59.2 50.4M55.5 51.3L59.3 53.8M53.2 53.1L56.4 56.2M50.3 59L52.6 63.7M46.5 55.4L47.8 59.2M43.7 61.1L44.2 66.5M38.9 53.2L38 56.3M30.5 58.9L27.3 63.6M30.4 54.2L27.1 57.6M33.8 49.1L31.5 51.1M32 46.1L29.1 47.2M29.9 44.4L26.4 45M27.8 41.3L23.8 41.1M26.2 34.7L21.8 32.6M30.7 32.1L27.5 29.2M33.9 29.4L31.6 25.8M38.6 31.4L37.7 28.4M44.3 24.1L45 18.9M47.6 27.7L49.2 23.6M47.6 32.8L49.1 30.1M49 35.7L51 33.9M54.3 37.4L57.8 36M55.4 41.1L59.1 40.7' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M61.6 43.6h0M59.2 50.4h0M59.3 53.8h0M56.4 56.2h0M52.6 63.7h0M47.8 59.2h0M44.2 66.5h0M38 56.3h0M27.3 63.6h0M27.1 57.6h0M31.5 51.1h0M29.1 47.2h0M26.4 45h0M23.8 41.1h0M21.8 32.6h0M27.5 29.2h0M31.6 25.8h0M37.7 28.4h0M45 18.9h0M49.2 23.6h0M49.1 30.1h0M51 33.9h0M57.8 36h0M59.1 40.7h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2210%29'%3E%3Cg opacity='0.71' stroke='white' stroke-linecap='round'%3E%3Cpath d='M58.3 43.6L62.9 44M56.3 49.3L60.4 51.3M56.4 52.1L60.4 54.9M54 54.1L57.4 57.5M50.9 60.3L53.4 65.4M46.8 56.6L48.1 60.6M43.9 62.6L44.4 68.4M38.7 54.2L37.8 57.6M29.7 60.3L26.3 65.4M29.6 55.3L26.1 59M33.3 49.9L30.8 52M31.3 46.6L28.3 47.8M29.1 44.8L25.4 45.5M26.9 41.5L22.6 41.4M25.2 34.4L20.4 32.2M29.9 31.6L26.5 28.7M33.3 28.8L30.9 25M38.4 30.9L37.4 27.8M44.5 23.1L45.2 17.7M48 27L49.7 22.7M47.9 32.4L49.6 29.6M49.5 35.5L51.6 33.6M55.1 37.3L58.8 35.9M56.3 41.2L60.3 41' stroke-opacity='.45' stroke-width='1.1'/%3E%3Cpath d='M62.9 44h0M60.4 51.3h0M60.4 54.9h0M57.4 57.5h0M53.4 65.4h0M48.1 60.6h0M44.4 68.4h0M37.8 57.6h0M26.3 65.4h0M26.1 59h0M30.8 52h0M28.3 47.8h0M25.4 45.5h0M22.6 41.4h0M20.4 32.2h0M26.5 28.7h0M30.9 25h0M37.4 27.8h0M45.2 17.7h0M49.7 22.7h0M49.6 29.6h0M51.6 33.6h0M58.8 35.9h0M60.3 41h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2380%29'%3E%3Cg opacity='0.66' stroke='white' stroke-linecap='round'%3E%3Cpath d='M64 44.5h0M61.4 52.1h0M61.4 56h0M58.2 58.7h0M54 67.1h0M48.5 62h0M44.5 70.2h0M37.5 58.8h0M25.4 67h0M25.3 60.3h0M30.2 52.9h0M27.5 48.5h0M24.5 46h0M21.5 41.7h0M19.3 32h0M25.7 28.3h0M30.2 24.4h0M37.1 27.3h0M45.4 16.7h0M50.1 22h0M50 29.3h0M52.1 33.5h0M59.7 36h0M61.3 41.3h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2550%29'%3E%3Cg opacity='0.61' stroke='white' stroke-linecap='round'%3E%3Cpath d='M65 45h0M62.2 53h0M62.3 57h0M58.9 59.8h0M54.5 68.6h0M48.8 63.3h0M44.6 71.9h0M37.3 59.9h0M24.7 68.6h0M24.5 61.5h0M29.7 53.8h0M26.9 49.2h0M23.7 46.6h0M20.6 42.1h0M18.2 32h0M24.9 28h0M29.7 24h0M36.9 27.1h0M45.5 16h0M50.5 21.5h0M50.4 29.1h0M52.6 33.5h0M60.5 36.1h0M62.2 41.6h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2720%29'%3E%3Cg opacity='0.56' stroke='white' stroke-linecap='round'%3E%3Cpath d='M65.9 45.6h0M63 53.8h0M63 58h0M59.6 60.9h0M55 70h0M49 64.5h0M44.7 73.4h0M37.2 61h0M24 70h0M23.9 62.7h0M29.2 54.7h0M26.3 49.9h0M23 47.2h0M19.8 42.5h0M17.4 32.1h0M24.3 28h0M29.3 23.8h0M36.7 27h0M45.6 15.5h0M50.8 21.2h0M50.7 29.1h0M53 33.7h0M61.2 36.3h0M62.9 42.1h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2890%29'%3E%3Cg opacity='0.5' stroke='white' stroke-linecap='round'%3E%3Cpath d='M66.6 46.2h0M63.6 54.7h0M60.1 62h0M55.4 71.4h0M44.8 74.9h0M37 62.1h0M23.3 63.8h0M28.8 55.6h0M22.5 47.9h0M19.2 43h0M23.8 28.1h0M28.9 23.7h0M45.8 15.2h0M51.1 21.1h0M53.3 33.9h0M61.8 36.6h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3060%29'%3E%3Cg opacity='0.45' stroke='white' stroke-linecap='round'%3E%3Cpath d='M67.2 46.8h0M64.1 55.5h0M60.5 63h0M55.7 72.6h0M44.9 76.2h0M36.9 63.1h0M22.9 64.9h0M28.5 56.4h0M22 48.6h0M18.6 43.6h0M23.3 28.3h0M28.6 23.8h0M45.8 15.1h0M51.3 21.1h0M53.6 34.3h0M62.3 37.1h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3230%29'%3E%3Cg opacity='0.39' stroke='white' stroke-linecap='round'%3E%3Cpath d='M67.7 47.5h0M64.6 60.9h0M60.9 64h0M49.5 67.9h0M44.9 77.4h0M22.7 73.8h0M22.5 65.9h0M25.1 52.2h0M21.6 49.3h0M15.5 33h0M23 28.6h0M36.3 27.5h0M45.9 15.2h0M51.3 29.8h0M53.8 34.7h0M64.5 43.8h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3400%29'%3E%3Cg opacity='0.33' stroke='white' stroke-linecap='round'%3E%3Cpath d='M68 48.3h0M64.9 61.8h0M61.1 65h0M49.6 68.9h0M45 78.6h0M22.4 74.9h0M22.3 66.9h0M24.9 53h0M21.3 50.1h0M15.2 33.6h0M22.7 29.1h0M36.3 28h0M46 15.5h0M51.5 30.4h0M54 35.3h0M64.8 44.4h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3570%29'%3E%3Cg opacity='0.27' stroke='white' stroke-linecap='round'%3E%3Cpath d='M65.1 58.1h0M65.1 62.8h0M56.3 76h0M49.7 69.9h0M36.7 66.1h0M22.3 75.9h0M27.9 59.1h0M24.7 53.8h0M17.6 45.7h0M14.9 34.2h0M28 25.1h0M36.2 28.6h0M51.7 22.3h0M51.5 31h0M63.1 38.9h0M65 45.2h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3740%29'%3E%3Cg opacity='0.2' stroke='white' stroke-linecap='round'%3E%3Cpath d='M65.2 59h0M65.3 63.7h0M56.4 76.9h0M49.8 70.9h0M36.6 67h0M22.1 76.9h0M27.9 60h0M24.6 54.7h0M17.5 46.5h0M14.8 35h0M27.9 25.8h0M36.2 29.3h0M51.7 22.9h0M51.6 31.7h0M63.3 39.7h0M65.1 46h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3910%29'%3E%3Cg opacity='0.12' stroke='white' stroke-linecap='round'%3E%3Cpath d='M68.5 50.8h0M65.3 59.9h0M61.5 67.8h0M56.4 77.9h0M45 81.7h0M36.6 67.9h0M21.9 69.7h0M27.8 60.9h0M21 52.6h0M17.4 47.4h0M22.4 31.3h0M27.9 26.6h0M46 17.4h0M51.8 23.8h0M54.2 37.6h0M63.3 40.5h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 4080%29'%3E%3Cg opacity='0' stroke='white' stroke-linecap='round'%3E%3Cpath d='M68.5 51.7h0M65.3 60.9h0M61.5 68.7h0M56.4 78.9h0M45 82.6h0M36.6 68.9h0M21.9 70.7h0M27.8 61.8h0M20.9 53.6h0M17.4 48.3h0M22.4 32.2h0M27.9 27.5h0M46 18.3h0M51.8 24.7h0M54.2 38.5h0M63.3 41.4h0' stroke-width='2.8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --fw-strip-sw: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='4420'%3E%3Cg transform='translate%280 0%29'%3E%3Cpath d='M14 27.3V23.3' stroke='white' stroke-opacity='.45' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M14 23.3h0' stroke='white' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 170%29'%3E%3Cpath d='M14 22.6V18.7' stroke='white' stroke-opacity='.45' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M14 18.7h0' stroke='white' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 340%29'%3E%3Cpath d='M14 17.9V14' stroke='white' stroke-opacity='.45' stroke-width='0.6' stroke-linecap='round'/%3E%3Cpath d='M14 14h0' stroke='white' stroke-width='1.3' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate%280 510%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M14 14h0' stroke-width='4.2' stroke-opacity='.8'/%3E%3Cpath d='M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14M14 14L14 14' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0M14 14h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 680%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M14.7 14L14.9 14M14.6 14.3L14.8 14.3M14.7 14.4L14.8 14.5M14.5 14.5L14.7 14.6M14.4 14.8L14.5 15M14.2 14.6L14.3 14.7M14.1 14.9L14.1 15.1M13.9 14.5L13.8 14.6M13.4 14.8L13.3 15M13.4 14.5L13.3 14.7M13.6 14.3L13.5 14.4M13.5 14.1L13.4 14.2M13.4 14.1L13.2 14.1M13.3 13.9L13.1 13.9M13.2 13.6L13 13.5M13.5 13.5L13.3 13.3M13.6 13.3L13.5 13.1M13.8 13.4L13.8 13.3M14.1 13.1L14.1 12.8M14.3 13.2L14.3 13M14.3 13.5L14.3 13.3M14.3 13.6L14.4 13.5M14.6 13.7L14.8 13.6M14.6 13.9L14.8 13.9' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M14.9 14h0M14.8 14.3h0M14.8 14.5h0M14.7 14.6h0M14.5 15h0M14.3 14.7h0M14.1 15.1h0M13.8 14.6h0M13.3 15h0M13.3 14.7h0M13.5 14.4h0M13.4 14.2h0M13.2 14.1h0M13.1 13.9h0M13 13.5h0M13.3 13.3h0M13.5 13.1h0M13.8 13.3h0M14.1 12.8h0M14.3 13h0M14.3 13.3h0M14.4 13.5h0M14.8 13.6h0M14.8 13.9h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 850%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M15.4 14L15.8 14M15.3 14.5L15.6 14.6M15.3 14.8L15.6 15M15.1 14.9L15.3 15.2M14.8 15.5L15 15.9M14.4 15.1L14.5 15.5M14.2 15.7L14.2 16.1M13.7 14.9L13.6 15.2M12.9 15.5L12.6 15.9M12.9 15L12.6 15.3M13.2 14.6L13 14.7M13.1 14.3L12.8 14.3M12.9 14.1L12.5 14.1M12.7 13.8L12.3 13.8M12.5 13.2L12.1 13M12.9 13L12.6 12.7M13.2 12.7L13 12.3M13.7 12.9L13.6 12.6M14.2 12.2L14.3 11.7M14.5 12.6L14.7 12.1M14.5 13L14.7 12.8M14.7 13.3L14.8 13.1M15.1 13.5L15.5 13.3M15.2 13.8L15.6 13.7' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M15.8 14h0M15.6 14.6h0M15.6 15h0M15.3 15.2h0M15 15.9h0M14.5 15.5h0M14.2 16.1h0M13.6 15.2h0M12.6 15.9h0M12.6 15.3h0M13 14.7h0M12.8 14.3h0M12.5 14.1h0M12.3 13.8h0M12.1 13h0M12.6 12.7h0M13 12.3h0M13.6 12.6h0M14.3 11.7h0M14.7 12.1h0M14.7 12.8h0M14.8 13.1h0M15.5 13.3h0M15.6 13.7h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1020%29'%3E%3Cg opacity='1' stroke='white' stroke-linecap='round'%3E%3Cpath d='M16.1 14L16.7 14M15.8 14.7L16.3 15M15.8 15.1L16.3 15.4M15.5 15.4L16 15.7M15.1 16.2L15.4 16.8M14.6 15.7L14.8 16.1M14.2 16.4L14.3 17.1M13.6 15.4L13.5 15.8M12.4 16.1L12 16.8M12.4 15.5L12 15.9M12.9 14.8L12.6 15.1M12.6 14.4L12.3 14.5M12.4 14.2L11.9 14.2M12.1 13.8L11.5 13.7M11.9 12.9L11.3 12.5M12.5 12.5L12 12.1M12.9 12.1L12.6 11.6M13.5 12.4L13.4 12M14.3 11.4L14.4 10.7M14.8 11.9L15 11.3M14.8 12.6L15 12.2M15 13L15.2 12.7M15.7 13.2L16.1 13M15.8 13.7L16.3 13.7' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M16.7 14h0M16.3 15h0M16.3 15.4h0M16 15.7h0M15.4 16.8h0M14.8 16.1h0M14.3 17.1h0M13.5 15.8h0M12 16.8h0M12 15.9h0M12.6 15.1h0M12.3 14.5h0M11.9 14.2h0M11.5 13.7h0M11.3 12.5h0M12 12.1h0M12.6 11.6h0M13.4 12h0M14.4 10.7h0M15 11.3h0M15 12.2h0M15.2 12.7h0M16.1 13h0M16.3 13.7h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1190%29'%3E%3Cg opacity='0.98' stroke='white' stroke-linecap='round'%3E%3Cpath d='M16.7 14.1L17.4 14.1M16.3 15L17 15.3M16.3 15.5L17 15.9M16 15.8L16.5 16.3M15.4 16.8L15.9 17.6M14.8 16.2L15 16.8M14.3 17.2L14.4 18.1M13.5 15.8L13.3 16.3M12 16.8L11.4 17.6M12 16L11.4 16.5M12.6 15.1L12.2 15.4M12.3 14.6L11.8 14.7M11.9 14.3L11.3 14.3M11.5 13.7L10.8 13.7M11.3 12.6L10.5 12.2M12 12.1L11.5 11.6M12.6 11.6L12.2 11M13.4 12L13.2 11.4M14.4 10.7L14.5 9.8M15 11.4L15.3 10.6M15 12.2L15.2 11.7M15.2 12.7L15.6 12.4M16.1 13L16.7 12.8M16.3 13.7L17 13.6' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M17.4 14.1h0M17 15.3h0M17 15.9h0M16.5 16.3h0M15.9 17.6h0M15 16.8h0M14.4 18.1h0M13.3 16.3h0M11.4 17.6h0M11.4 16.5h0M12.2 15.4h0M11.8 14.7h0M11.3 14.3h0M10.8 13.7h0M10.5 12.2h0M11.5 11.6h0M12.2 11h0M13.2 11.4h0M14.5 9.8h0M15.3 10.6h0M15.2 11.7h0M15.6 12.4h0M16.7 12.8h0M17 13.6h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1360%29'%3E%3Cg opacity='0.94' stroke='white' stroke-linecap='round'%3E%3Cpath d='M17.2 14.1L18.1 14.2M16.8 15.2L17.6 15.6M16.8 15.8L17.6 16.3M16.4 16.2L17 16.8M15.7 17.4L16.2 18.4M14.9 16.7L15.2 17.4M14.4 17.9L14.5 18.9M13.4 16.2L13.2 16.8M11.6 17.4L10.9 18.4M11.6 16.4L10.9 17.1M12.3 15.3L11.8 15.7M11.9 14.7L11.3 14.9M11.5 14.3L10.7 14.4M11 13.7L10.2 13.6M10.7 12.3L9.8 11.8M11.6 11.8L11 11.1M12.3 11.2L11.8 10.4M13.3 11.6L13.1 11M14.5 10.1L14.6 9M15.2 10.9L15.5 10M15.2 11.9L15.5 11.3M15.5 12.5L15.9 12.1M16.6 12.9L17.3 12.6M16.8 13.7L17.6 13.5' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M18.1 14.2h0M17.6 15.6h0M17.6 16.3h0M17 16.8h0M16.2 18.4h0M15.2 17.4h0M14.5 18.9h0M13.2 16.8h0M10.9 18.4h0M10.9 17.1h0M11.8 15.7h0M11.3 14.9h0M10.7 14.4h0M10.2 13.6h0M9.8 11.8h0M11 11.1h0M11.8 10.4h0M13.1 11h0M14.6 9h0M15.5 10h0M15.5 11.3h0M15.9 12.1h0M17.3 12.6h0M17.6 13.5h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1530%29'%3E%3Cg opacity='0.89' stroke='white' stroke-linecap='round'%3E%3Cpath d='M17.7 14.2L18.8 14.2M17.3 15.5L18.2 15.9M17.3 16.1L18.2 16.7M16.7 16.6L17.5 17.3M16 18L16.6 19.1M15.1 17.1L15.4 18M14.4 18.5L14.5 19.8M13.2 16.6L13 17.3M11.2 18L10.4 19.1M11.2 16.8L10.4 17.6M12 15.6L11.5 16M11.6 14.9L10.9 15.1M11.1 14.4L10.2 14.6M10.6 13.7L9.6 13.6M10.2 12.1L9.1 11.5M11.3 11.5L10.5 10.7M12 10.8L11.5 9.9M13.2 11.3L13 10.5M14.6 9.5L14.7 8.2M15.4 10.4L15.8 9.4M15.3 11.6L15.7 11M15.7 12.3L16.2 11.9M17 12.8L17.8 12.4M17.2 13.6L18.2 13.5' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M18.8 14.2h0M18.2 15.9h0M18.2 16.7h0M17.5 17.3h0M16.6 19.1h0M15.4 18h0M14.5 19.8h0M13 17.3h0M10.4 19.1h0M10.4 17.6h0M11.5 16h0M10.9 15.1h0M10.2 14.6h0M9.6 13.6h0M9.1 11.5h0M10.5 10.7h0M11.5 9.9h0M13 10.5h0M14.7 8.2h0M15.8 9.4h0M15.7 11h0M16.2 11.9h0M17.8 12.4h0M18.2 13.5h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1700%29'%3E%3Cg opacity='0.85' stroke='white' stroke-linecap='round'%3E%3Cpath d='M18.2 14.3L19.3 14.3M17.7 15.7L18.7 16.2M17.7 16.4L18.7 17.1M17.1 16.9L17.9 17.8M16.3 18.5L16.9 19.8M15.2 17.6L15.6 18.6M14.5 19.1L14.6 20.6M13.2 17L12.9 17.8M10.9 18.5L10 19.8M10.8 17.2L9.9 18.2M11.8 15.9L11.1 16.4M11.3 15L10.5 15.3M10.7 14.6L9.8 14.7M10.1 13.7L9 13.6M9.7 11.9L8.5 11.3M10.9 11.2L10 10.4M11.8 10.5L11.2 9.5M13.1 11L12.8 10.2M14.6 9L14.8 7.6M15.5 10L16 8.9M15.5 11.4L15.9 10.7M15.9 12.2L16.5 11.7M17.3 12.7L18.3 12.3M17.6 13.7L18.7 13.5' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M19.3 14.3h0M18.7 16.2h0M18.7 17.1h0M17.9 17.8h0M16.9 19.8h0M15.6 18.6h0M14.6 20.6h0M12.9 17.8h0M10 19.8h0M9.9 18.2h0M11.1 16.4h0M10.5 15.3h0M9.8 14.7h0M9 13.6h0M8.5 11.3h0M10 10.4h0M11.2 9.5h0M12.8 10.2h0M14.8 7.6h0M16 8.9h0M15.9 10.7h0M16.5 11.7h0M18.3 12.3h0M18.7 13.5h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 1870%29'%3E%3Cg opacity='0.8' stroke='white' stroke-linecap='round'%3E%3Cpath d='M18.6 14.4L19.9 14.4M18 15.9L19.2 16.5M18 16.7L19.2 17.5M17.4 17.3L18.3 18.2M16.5 19L17.2 20.4M15.3 18L15.7 19.1M14.5 19.7L14.7 21.3M13.1 17.3L12.8 18.2M10.6 19L9.6 20.4M10.5 17.6L9.5 18.6M11.6 16.1L10.9 16.7M11 15.2L10.1 15.5M10.4 14.7L9.3 14.9M9.8 13.8L8.6 13.7M9.3 11.8L8 11.1M10.6 11L9.7 10.1M11.6 10.2L10.9 9.1M13 10.8L12.7 9.9M14.7 8.6L14.9 7.1M15.7 9.7L16.2 8.5M15.7 11.2L16.1 10.4M16.1 12.1L16.7 11.5M17.7 12.6L18.7 12.2M18 13.7L19.1 13.6' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M19.9 14.4h0M19.2 16.5h0M19.2 17.5h0M18.3 18.2h0M17.2 20.4h0M15.7 19.1h0M14.7 21.3h0M12.8 18.2h0M9.6 20.4h0M9.5 18.6h0M10.9 16.7h0M10.1 15.5h0M9.3 14.9h0M8.6 13.7h0M8 11.1h0M9.7 10.1h0M10.9 9.1h0M12.7 9.9h0M14.9 7.1h0M16.2 8.5h0M16.1 10.4h0M16.7 11.5h0M18.7 12.2h0M19.1 13.6h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2040%29'%3E%3Cg opacity='0.76' stroke='white' stroke-linecap='round'%3E%3Cpath d='M18.9 14.5L20.3 14.6M18.3 16.2L19.6 16.8M18.4 17L19.6 17.9M17.6 17.6L18.7 18.6M16.7 19.5L17.4 21.1M15.5 18.4L15.9 19.6M14.6 20.2L14.7 22M13 17.7L12.7 18.7M10.3 19.5L9.2 21.1M10.2 18L9.2 19.1M11.4 16.3L10.6 17M10.7 15.4L9.8 15.7M10.1 14.8L9 15M9.4 13.8L8.1 13.8M8.9 11.7L7.5 11M10.3 10.8L9.3 9.9M11.4 10L10.6 8.8M12.9 10.6L12.6 9.6M14.8 8.2L15 6.6M15.8 9.4L16.3 8.1M15.8 11.1L16.3 10.2M16.3 12L16.9 11.4M18 12.5L19.1 12.1M18.3 13.7L19.5 13.6' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M20.3 14.6h0M19.6 16.8h0M19.6 17.9h0M18.7 18.6h0M17.4 21.1h0M15.9 19.6h0M14.7 22h0M12.7 18.7h0M9.2 21.1h0M9.2 19.1h0M10.6 17h0M9.8 15.7h0M9 15h0M8.1 13.8h0M7.5 11h0M9.3 9.9h0M10.6 8.8h0M12.6 9.6h0M15 6.6h0M16.3 8.1h0M16.3 10.2h0M16.9 11.4h0M19.1 12.1h0M19.5 13.6h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2210%29'%3E%3Cg opacity='0.71' stroke='white' stroke-linecap='round'%3E%3Cpath d='M19.3 14.6L20.8 14.7M18.6 16.4L19.9 17.1M18.6 17.3L20 18.2M17.9 18L19 19.1M16.9 20L17.7 21.6M15.5 18.8L16 20.1M14.6 20.7L14.8 22.6M12.9 18L12.6 19.1M10 20L8.9 21.6M10 18.4L8.9 19.6M11.2 16.6L10.4 17.3M10.5 15.5L9.6 16M9.8 14.9L8.6 15.2M9.1 13.9L7.7 13.9M8.6 11.6L7 10.9M10.1 10.7L9 9.7M11.2 9.8L10.4 8.6M12.8 10.5L12.5 9.5M14.8 7.9L15 6.2M15.9 9.2L16.5 7.8M15.9 10.9L16.5 10.1M16.4 11.9L17.1 11.4M18.2 12.5L19.4 12.1M18.6 13.8L19.9 13.7' stroke-opacity='.45' stroke-width='0.6'/%3E%3Cpath d='M20.8 14.7h0M19.9 17.1h0M20 18.2h0M19 19.1h0M17.7 21.6h0M16 20.1h0M14.8 22.6h0M12.6 19.1h0M8.9 21.6h0M8.9 19.6h0M10.4 17.3h0M9.6 16h0M8.6 15.2h0M7.7 13.9h0M7 10.9h0M9 9.7h0M10.4 8.6h0M12.5 9.5h0M15 6.2h0M16.5 7.8h0M16.5 10.1h0M17.1 11.4h0M19.4 12.1h0M19.9 13.7h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2380%29'%3E%3Cg opacity='0.66' stroke='white' stroke-linecap='round'%3E%3Cpath d='M21.1 14.9h0M20.3 17.3h0M20.3 18.6h0M19.2 19.5h0M17.9 22.2h0M16.1 20.5h0M14.8 23.2h0M12.6 19.5h0M8.6 22.2h0M8.6 20h0M10.2 17.6h0M9.3 16.2h0M8.3 15.4h0M7.4 14h0M6.6 10.9h0M8.7 9.6h0M10.2 8.4h0M12.4 9.3h0M15.1 5.9h0M16.6 7.6h0M16.6 10h0M17.3 11.3h0M19.7 12.1h0M20.2 13.8h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2550%29'%3E%3Cg opacity='0.61' stroke='white' stroke-linecap='round'%3E%3Cpath d='M21.5 15.1h0M20.5 17.6h0M20.6 18.9h0M19.5 19.9h0M18.1 22.7h0M16.2 21h0M14.8 23.8h0M12.5 19.9h0M8.4 22.7h0M8.3 20.4h0M10 17.9h0M9.1 16.4h0M8.1 15.6h0M7.1 14.1h0M6.3 10.8h0M8.5 9.6h0M10 8.3h0M12.4 9.3h0M15.1 5.7h0M16.7 7.5h0M16.7 9.9h0M17.4 11.3h0M20 12.2h0M20.5 14h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2720%29'%3E%3Cg opacity='0.56' stroke='white' stroke-linecap='round'%3E%3Cpath d='M21.7 15.3h0M20.8 17.9h0M20.8 19.3h0M19.7 20.2h0M18.2 23.2h0M16.3 21.4h0M14.9 24.3h0M12.4 20.3h0M8.2 23.2h0M8.1 20.8h0M9.9 18.2h0M8.9 16.7h0M7.9 15.8h0M6.8 14.3h0M6 10.9h0M8.3 9.6h0M9.9 8.2h0M12.3 9.2h0M15.2 5.5h0M16.9 7.4h0M16.8 9.9h0M17.6 11.4h0M20.2 12.3h0M20.8 14.1h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 2890%29'%3E%3Cg opacity='0.5' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22 15.5h0M21 18.2h0M19.9 20.6h0M18.3 23.6h0M14.9 24.8h0M12.4 20.6h0M8 21.2h0M9.7 18.5h0M7.7 16h0M6.6 14.4h0M8.1 9.6h0M9.8 8.2h0M15.2 5.4h0M16.9 7.3h0M17.7 11.5h0M20.4 12.4h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3060%29'%3E%3Cg opacity='0.45' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22.2 15.7h0M21.2 18.5h0M20 20.9h0M18.4 24h0M14.9 25.2h0M12.3 21h0M7.8 21.5h0M9.6 18.8h0M7.5 16.3h0M6.4 14.6h0M8 9.7h0M9.7 8.3h0M15.2 5.4h0M17 7.4h0M17.8 11.6h0M20.6 12.5h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3230%29'%3E%3Cg opacity='0.39' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22.3 15.9h0M21.3 20.3h0M20.1 21.3h0M16.4 22.5h0M14.9 25.6h0M7.8 24.4h0M7.7 21.9h0M8.5 17.5h0M7.4 16.5h0M5.4 11.2h0M7.9 9.8h0M12.2 9.5h0M15.3 5.5h0M17 10.2h0M17.8 11.8h0M21.3 14.7h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3400%29'%3E%3Cg opacity='0.33' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22.4 16.2h0M21.4 20.6h0M20.2 21.6h0M16.5 22.9h0M15 26h0M7.7 24.8h0M7.6 22.2h0M8.5 17.7h0M7.3 16.8h0M5.3 11.4h0M7.8 10h0M12.1 9.6h0M15.3 5.6h0M17.1 10.4h0M17.9 12h0M21.4 15h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3570%29'%3E%3Cg opacity='0.27' stroke='white' stroke-linecap='round'%3E%3Cpath d='M21.5 19.4h0M21.5 20.9h0M18.6 25.2h0M16.5 23.2h0M12.3 22h0M7.6 25.2h0M9.5 19.7h0M8.4 18h0M6.1 15.4h0M5.2 11.7h0M9.5 8.7h0M12.1 9.9h0M17.1 7.8h0M17.1 10.6h0M20.8 13.2h0M21.4 15.2h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3740%29'%3E%3Cg opacity='0.2' stroke='white' stroke-linecap='round'%3E%3Cpath d='M21.5 19.7h0M21.5 21.2h0M18.6 25.5h0M16.5 23.6h0M12.3 22.3h0M7.6 25.5h0M9.4 20h0M8.4 18.3h0M6.1 15.7h0M5.2 11.9h0M9.4 9h0M12.1 10.1h0M17.2 8.1h0M17.1 10.9h0M20.9 13.5h0M21.5 15.5h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 3910%29'%3E%3Cg opacity='0.12' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22.6 17.1h0M21.5 20h0M20.3 22.6h0M18.7 25.9h0M15 27.1h0M12.3 22.6h0M7.5 23.2h0M9.4 20.4h0M7.2 17.7h0M6 16h0M7.7 10.8h0M9.4 9.3h0M15.3 6.3h0M17.2 8.3h0M17.9 12.8h0M20.9 13.8h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3Cg transform='translate%280 4080%29'%3E%3Cg opacity='0' stroke='white' stroke-linecap='round'%3E%3Cpath d='M22.6 17.4h0M21.5 20.4h0M20.3 22.9h0M18.7 26.2h0M15 27.4h0M12.3 23h0M7.5 23.5h0M9.4 20.7h0M7.2 18h0M6 16.3h0M7.7 11.1h0M9.4 9.6h0M15.3 6.6h0M17.2 8.7h0M17.9 13.1h0M20.9 14.1h0' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  --fill-fireworks-img: var(--fw-strip), var(--fw-strip), var(--fw-strip), var(--fw-strip), var(--fw-strip);
+  --fill-fireworks-size: 84px 4420px;
+  --fill-fireworks-repeat: no-repeat;
+  --fill-fireworks-pos: calc(14% + -30.24px) calc(40% + 1726px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px);
+  --fill-fireworks-anim: fx-season-fireworks 3.3s linear infinite;
+  --fill-fireworks-comp: add;
+  --fill-fireworks-wcomp: source-over;
+  --fill-fireworks-filter: none;
+  --fill-fireworks-boost: 1.35;
+  --fill-fireworks-oscale: 1;
+}
+@keyframes fx-season-fireworks {
+  0% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + 1726px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); mask-position: calc(14% + -30.24px) calc(40% + 1726px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); animation-timing-function: steps(11, end); }
+  14.67% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -144px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -144px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(5, end); }
+  21.32% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -994px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -994px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); }
+  21.33% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -994px), calc(72% + 18.48px) calc(32% + 1372.4px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -994px), calc(72% + 18.48px) calc(32% + 1372.4px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(9, end); }
+  33.33% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -157.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -157.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(8, end); }
+  43.99% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -1517.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -1517.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); }
+  44% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -1517.6px), calc(44% + -5.04px) calc(62% + 2698.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -1517.6px), calc(44% + -5.04px) calc(62% + 2698.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(8, end); }
+  54.67% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 1338.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 1338.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(7, end); }
+  63.99% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 148.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 148.4px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -3319.6px); }
+  64% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 148.4px), calc(90% + 33.6px) calc(70% + 3052px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + 148.4px), calc(90% + 33.6px) calc(70% + 3052px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(10, end); }
+  77.33% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 1352px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 1352px), calc(30% + -16.8px) calc(22% + -3319.6px); animation-timing-function: steps(3, end); }
+  81.32% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 842px), calc(30% + -16.8px) calc(22% + -3319.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 842px), calc(30% + -16.8px) calc(22% + -3319.6px); }
+  81.33% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 842px), calc(30% + -16.8px) calc(22% + 930.4px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + 842px), calc(30% + -16.8px) calc(22% + 930.4px); animation-timing-function: steps(12, end); }
+  97.33% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1109.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1109.6px); animation-timing-function: steps(2, end); }
+  99.99% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); mask-position: calc(14% + -30.24px) calc(40% + -2524px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); }
+  100% { -webkit-mask-position: calc(14% + -30.24px) calc(40% + 1726px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); mask-position: calc(14% + -30.24px) calc(40% + 1726px), calc(72% + 18.48px) calc(32% + -2877.6px), calc(44% + -5.04px) calc(62% + -1551.6px), calc(90% + 33.6px) calc(70% + -1198px), calc(30% + -16.8px) calc(22% + -1449.6px); }
+}
+@keyframes fx-season-fireworks-sw {
+  0% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + 1754px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); mask-position: calc(14% + -10.08px) calc(40% + 1754px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); animation-timing-function: steps(11, end); }
+  14.67% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -116px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -116px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(5, end); }
+  21.32% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -966px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -966px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); }
+  21.33% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -966px), calc(72% + 6.16px) calc(32% + 1400.4px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -966px), calc(72% + 6.16px) calc(32% + 1400.4px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(9, end); }
+  33.33% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -129.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -129.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(8, end); }
+  43.99% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -1489.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -1489.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); }
+  44% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -1489.6px), calc(44% + -1.68px) calc(62% + 2726.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -1489.6px), calc(44% + -1.68px) calc(62% + 2726.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(8, end); }
+  54.67% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 1366.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 1366.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(7, end); }
+  63.99% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 176.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 176.4px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -3291.6px); }
+  64% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 176.4px), calc(90% + 11.2px) calc(70% + 3080px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + 176.4px), calc(90% + 11.2px) calc(70% + 3080px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(10, end); }
+  77.33% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 1380px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 1380px), calc(30% + -5.6px) calc(22% + -3291.6px); animation-timing-function: steps(3, end); }
+  81.32% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 870px), calc(30% + -5.6px) calc(22% + -3291.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 870px), calc(30% + -5.6px) calc(22% + -3291.6px); }
+  81.33% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 870px), calc(30% + -5.6px) calc(22% + 958.4px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + 870px), calc(30% + -5.6px) calc(22% + 958.4px); animation-timing-function: steps(12, end); }
+  97.33% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1081.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1081.6px); animation-timing-function: steps(2, end); }
+  99.99% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); mask-position: calc(14% + -10.08px) calc(40% + -2496px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); }
+  100% { -webkit-mask-position: calc(14% + -10.08px) calc(40% + 1754px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); mask-position: calc(14% + -10.08px) calc(40% + 1754px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px); }
+}
+[data-switch-fx="fireworks"] {
+  --fx-display: block;
+  --fx-img: var(--fw-strip-sw), var(--fw-strip-sw), var(--fw-strip-sw), var(--fw-strip-sw), var(--fw-strip-sw);
+  --fx-size: 28px 4420px;
+  --fx-repeat: no-repeat;
+  --fx-pos: calc(14% + -10.08px) calc(40% + 1754px), calc(72% + 6.16px) calc(32% + -2849.6px), calc(44% + -1.68px) calc(62% + -1523.6px), calc(90% + 11.2px) calc(70% + -1170px), calc(30% + -5.6px) calc(22% + -1421.6px);
+  --fx-anim: fx-season-fireworks-sw 3.3s linear infinite;
+  --fx-boost: 1.35;
+  --fx-map: radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(14% + -10.08px) calc(40% + -1.4px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(72% + 6.16px) calc(32% + -3.64px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(44% + -1.68px) calc(62% + 4.76px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(90% + 11.2px) calc(70% + 7px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(30% + -5.6px) calc(22% + -6.44px) no-repeat, linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)28px 28px, 28px 28px, 28px 28px, 28px 28px, 28px 28px, auto;
+  --wfx-img: var(--fill-fireworks-img);
+  --wfx-size: var(--fill-fireworks-size);
+  --wfx-repeat: var(--fill-fireworks-repeat);
+  --wfx-pos: var(--fill-fireworks-pos);
+  --wfx-anim: var(--fill-fireworks-anim);
+  --wfx-comp: var(--fill-fireworks-comp);
+  --wfx-wcomp: var(--fill-fireworks-wcomp);
+  --wfx-boost: var(--fill-fireworks-boost);
+  --wfx-map: radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(14% + -30.24px) calc(40% + -4.4px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(72% + 18.48px) calc(32% + -11.12px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(44% + -5.04px) calc(62% + 14.08px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(90% + 33.6px) calc(70% + 20.8px) no-repeat, radial-gradient(closest-side, var(--fx-tone-hi) 0 30%, var(--fx-tone-trim) 62%, var(--fx-tone-base) 100%) calc(30% + -16.8px) calc(22% + -19.52px) no-repeat, linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)84px 84px, 84px 84px, 84px 84px, 84px 84px, 84px 84px, auto;
+}
+[data-switch-scope="individual"][data-fx-toggle="fireworks"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="fireworks"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="fireworks"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="fireworks"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-fireworks-img);
+  --el-size: var(--fill-fireworks-size);
+  --el-repeat: var(--fill-fireworks-repeat);
+  --el-pos: var(--fill-fireworks-pos);
+  --el-anim: var(--fill-fireworks-anim);
+  --el-comp: var(--fill-fireworks-comp);
+  --el-wcomp: var(--fill-fireworks-wcomp);
+  --el-filter: var(--fill-fireworks-filter);
+  --el-boost: var(--fill-fireworks-boost);
+  --el-oscale: var(--fill-fireworks-oscale);
+  --el-map: radial-gradient(closest-side, var(--el-tone-hi) 0 30%, var(--el-tone-trim) 62%, var(--el-tone-base) 100%) calc(14% + -30.24px) calc(40% + -4.4px) no-repeat, radial-gradient(closest-side, var(--el-tone-hi) 0 30%, var(--el-tone-trim) 62%, var(--el-tone-base) 100%) calc(72% + 18.48px) calc(32% + -11.12px) no-repeat, radial-gradient(closest-side, var(--el-tone-hi) 0 30%, var(--el-tone-trim) 62%, var(--el-tone-base) 100%) calc(44% + -5.04px) calc(62% + 14.08px) no-repeat, radial-gradient(closest-side, var(--el-tone-hi) 0 30%, var(--el-tone-trim) 62%, var(--el-tone-base) 100%) calc(90% + 33.6px) calc(70% + 20.8px) no-repeat, radial-gradient(closest-side, var(--el-tone-hi) 0 30%, var(--el-tone-trim) 62%, var(--el-tone-base) 100%) calc(30% + -16.8px) calc(22% + -19.52px) no-repeat, linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)84px 84px, 84px 84px, 84px 84px, 84px 84px, 84px 84px, auto;
+}
+
 /* season-holly: tones for colour maps */
 [data-switch-paint="season-holly"] {
   --fx-tone-on: ;
@@ -1340,6 +1679,45 @@
 [data-switch-scope="individual"][data-paint-pill="season-candy"] .id-pill {
   --el-tone-on: ;
   --el-tone-base: #f8fafc; --el-tone-hi: #ef4444; --el-tone-trim: #f9a8d4;
+}
+
+/* season-newyear: tones for colour maps */
+[data-switch-paint="season-newyear"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #eab308; --fx-tone-hi: #ffffff; --fx-tone-trim: #fde68a;
+}
+[data-switch-scope="individual"][data-paint-toggle="season-newyear"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="season-newyear"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="season-newyear"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="season-newyear"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #eab308; --el-tone-hi: #ffffff; --el-tone-trim: #fde68a;
+}
+
+/* season-midnight: tones for colour maps */
+[data-switch-paint="season-midnight"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #6366f1; --fx-tone-hi: #f8fafc; --fx-tone-trim: #fbbf24;
+}
+[data-switch-scope="individual"][data-paint-toggle="season-midnight"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="season-midnight"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="season-midnight"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="season-midnight"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #6366f1; --el-tone-hi: #f8fafc; --el-tone-trim: #fbbf24;
+}
+
+/* silver: tones for colour maps */
+[data-switch-paint="silver"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #94a3b8; --fx-tone-hi: #ffffff; --fx-tone-trim: #e2e8f0;
+}
+[data-switch-scope="individual"][data-paint-toggle="silver"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="silver"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="silver"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="silver"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #94a3b8; --el-tone-hi: #ffffff; --el-tone-trim: #e2e8f0;
 }
 
 /* frost-blue: tones for colour maps */
