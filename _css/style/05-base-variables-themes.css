@@ -118,7 +118,8 @@ html[data-theme="default"],
   --chest-blue: #0070f3;
 
   /* T10 calc */
-  --node-bg: #2a2726;
+  /* table headers too (guides, schedules): the theme's card colour, lifted a little (was a fixed brown) */
+  --node-bg: color-mix(in srgb, var(--card-bg-solid) 96%, var(--text-main));
   --line-color: #4a6c82;
   --node-border: #6495ed;
 
