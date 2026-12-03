@@ -1335,20 +1335,20 @@ user_dashboard:
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitedeki anahtarların ve düğmelerin açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
-  seasonal_themes: 'Mevsimsel temalar'
-  seasonal_note: 'Noel, Cadılar Bayramı ve diğer dönemlerde site süslenir ve mevsimsel bir temaya geçebilir. Dönem bitince kendi temanız geri gelir.'
+  appearance_intro: 'Sitenin anahtarları ve düğmeleri açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
+  seasonal_themes: Sezonsal temalar
+  seasonal_note: Noel, Cadılar Bayramı ve diğer dönemlerde site süslenir ve sezonsal bir temaya geçebilir. Sezon bittiğinde kendi temanız geri döner.
   try_it: Dene
   fill: Dolgu
   colour: Renk
   default: Varsayılan
   reset: Varsayılan
   saved: Bu cihazda kayıtlı.
-  not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
+  not_saved: Tarayıcı, sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
   fx_bubbles: Baloncuklar
-  fx_heartbeat: Kalp Atışı
-  fx_settle: Çökme
+  fx_heartbeat: Kalp atışı
+  fx_settle: Durgunlaşma
   fx_filament: Fener filamanı
   fx_arc: Canlı ark
   fx_waves: Dalgalar
@@ -1361,31 +1361,31 @@ user_dashboard:
   fx_random: Rastgele
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
-  fx_ember_swirl: Dönen Közler
-  fx_flurry: Hafif Kar Yağışı
-  fx_blizzard: Kar Fırtınası
+  fx_ember_swirl: Dönen Korlar
+  fx_flurry: Hafif Kar Tipi
+  fx_blizzard: Btipi
   fx_crystal: Don Kristali
   fx_drift: Kar Yığını
   fx_radar: Radar Sinyali
-  fx_spores: Veba Sporları
+  fx_spores: Plague Sporları
   fx_static: Radyo Statik
   fx_molten: Erimiş
   fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
-  group_tactical: Taktik & Veba
-  group_energy: Enerji & Nabız
+  group_tactical: Taktiksel & Plague
+  group_energy: Enerji & Darbe
   group_snow: Kar & Kış
   group_water: Temeller & Su
   paint_random: Rastgele
   paint_grad: Gradyan
-  paint_light: Tema aydınlık
-  paint_dark: Tema karanlık
+  paint_light: Tema açık
+  paint_dark: Tema koyu
   paint_white: Beyaz
   paint_blue: Ark Mavisi
-  paint_blood: Kan Kırmızısı
-  paint_ember: Köz Turuncusu
+  paint_blood: Kan kırmızısı
+  paint_ember: Kor Turuncusu
   paint_smoke: Kül & Duman
-  paint_frost_blue: Don Mavisi
+  paint_frost_blue: Buz Mavisi
   paint_silver: Buz Gümüşü
   paint_toxic: Zehirli
   paint_lantern: Fener Altını
@@ -1393,9 +1393,9 @@ user_dashboard:
   paint_void: Boşluk Menekşesi
   element_label: Öğe
   el_switch: Anahtarlar
-  el_toggle: Araç çubuğu açma/kapama
+  el_toggle: Araç çubuğu düğmeleri
   el_primary: Birincil düğmeler
-  el_nav: Alt navigasyon
+  el_nav: Alt gezinme
   el_pill: Hesap hapı
   link_elements: Tek bir tema stiline kilitle
   save: Kaydet

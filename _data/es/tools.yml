@@ -1328,16 +1328,16 @@ sheet_list:
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
 user_dashboard:
-  page_title: Panel de control del usuario
+  page_title: Panel de usuario
   intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
-  sign_in_needed: Inicia sesión con Discord para ver tu panel de control.
+  sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
   appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activos: el relleno móvil y su color. Guardado en este dispositivo.'
-  seasonal_themes: 'Temas de temporada'
-  seasonal_note: 'En Navidad, Halloween y otras temporadas el sitio se decora y puede cambiar a un tema de temporada. Tu tema vuelve cuando termina la temporada.'
+  seasonal_themes: Temas de temporada
+  seasonal_note: En Navidad, Halloween y otras épocas, el sitio cambia de aspecto y puede adoptar un tema de temporada. Tu tema volverá cuando termine la temporada.
   try_it: Probar
   fill: Relleno
   colour: Color
@@ -1350,10 +1350,10 @@ user_dashboard:
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
-  fx_arc: Arco eléctrico
+  fx_arc: Arco vivo
   fx_waves: Ondas
   fx_tide: Marea
-  fx_calm: Superficie en calma
+  fx_calm: Superficie calmada
   fx_ripple: Luz ondulada
   fx_deep: Aguas profundas
   fx_caustic: Cáusticos
@@ -1363,9 +1363,9 @@ user_dashboard:
   fx_smoke_flow: Humo presurizado
   fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
-  fx_blizzard: Ráfaga de ventisca
+  fx_blizzard: Ventisca
   fx_crystal: Cristal de escarcha
-  fx_drift: Deriva de polvo
+  fx_drift: Acumulación de nieve
   fx_radar: Ping de radar
   fx_spores: Esporas de la plaga
   fx_static: Estática de radio

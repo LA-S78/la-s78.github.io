@@ -1328,23 +1328,23 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard Utente
+  page_title: Dashboard utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
-  seasonal_themes: 'Temi stagionali'
-  seasonal_note: 'A Natale, Halloween e in altri periodi il sito si addobba e può passare a un tema stagionale. Il tuo tema torna alla fine del periodo.'
+  appearance_intro: 'Come appaiono interruttori e pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
+  seasonal_themes: Temi stagionali
+  seasonal_note: A Natale, Halloween e durante altre festività il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo al termine della stagione.
   try_it: Prova
   fill: Riempimento
   colour: Colore
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvare.
+  not_saved: Il browser non ha permesso al sito di salvare le modifiche.
   fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
@@ -1357,35 +1357,35 @@ user_dashboard:
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
   fx_caustic: Caustica
-  fx_sweep: Scia luminosa
+  fx_sweep: Spazzata di luce
   fx_random: Casuale
   fx_flame_flow: Fuoco in pressione
   fx_smoke_flow: Fumo in pressione
-  fx_ember_swirl: Braci vorticanti
-  fx_flurry: Fioccata leggera
+  fx_ember_swirl: Braci vorticose
+  fx_flurry: Lieve raffica
   fx_blizzard: Raffica di tormenta
   fx_crystal: Cristallo di ghiaccio
   fx_drift: Cumuli di neve
   fx_radar: Ping radar
   fx_spores: Spore della peste
-  fx_static: Interferenza radio
+  fx_static: Disturbo radio
   fx_molten: Fuso
   fx_ashfall: Pioggia di cenere
   group_fire: Fuoco e Fumo
   group_tactical: Tattico e Peste
   group_energy: Energia e Impulso
   group_snow: Neve e Inverno
-  group_water: Elementi base e Acqua
+  group_water: Base e Acqua
   paint_random: Casuale
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
-  paint_blue: Blu Arco
+  paint_blue: Blu arco
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
   paint_smoke: Cenere e Fumo
-  paint_frost_blue: Blu ghiaccio
+  paint_frost_blue: Blu gelo
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1393,14 +1393,14 @@ user_dashboard:
   paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Attivatori barra strumenti
-  el_primary: Pulsanti primari
+  el_toggle: Attivazioni barra strumenti
+  el_primary: Pulsanti principali
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca su uno stile di tema
+  link_elements: Blocca a uno stile tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
-  updating_default: Aggiornamento predefinito...
+  updating_default: Aggiornamento in corso...
   default_updated: Predefinito del sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.

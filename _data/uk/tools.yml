@@ -1349,47 +1349,47 @@ user_dashboard:
   appearance: Зовнішній вигляд
   fold_show: Показати
   fold_hide: Приховати
-  appearance_intro: 'Як виглядають перемикачі та кнопки на сайті, коли вони активні: анімація заповнення та її колір. Зберігається на цьому пристрої.'
-  seasonal_themes: 'Сезонні теми'
-  seasonal_note: 'На Різдво, Гелловін та інші свята сайт прикрашається і може перейти на сезонну тему. Ваша тема повернеться після закінчення свята.'
-  try_it: Спробувати
-  fill: Заповнення
+  appearance_intro: 'Як виглядають перемикачі та кнопки сайту, коли вони увімкнені: динамічна заливка та її колір. Збережено на цьому пристрої.'
+  seasonal_themes: Сезонні теми
+  seasonal_note: Під час Різдва, Хелловіну та інших сезонів сайт змінює оформлення і може перемикатися на сезонну тему. Ваша власна тема повернеться, коли сезон закінчиться.
+  try_it: Випробувати
+  fill: Заливка
   colour: Колір
   default: За замовчуванням
   reset: За замовчуванням
   saved: Збережено на цьому пристрої.
-  not_saved: Браузер не дозволив сайту зберегти це.
-  fx_still: Статичний
+  not_saved: Цей браузер не дозволив сайту зберегти це.
+  fx_still: Нерухомий
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
-  fx_filament: Нитки ліхтаря
-  fx_arc: Жива дуга
+  fx_filament: Нитка лампи
+  fx_arc: Електрична дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
   fx_ripple: Світлові брижі
   fx_deep: Глибока вода
   fx_caustic: Каустика
-  fx_sweep: Світловий промінь
+  fx_sweep: Світловий спалах
   fx_random: Випадковий
-  fx_flame_flow: Вогняний тиск
-  fx_smoke_flow: Димовий тиск
+  fx_flame_flow: Стиснений вогонь
+  fx_smoke_flow: Стиснений дим
   fx_ember_swirl: Вихор іскор
   fx_flurry: Легкий снігопад
   fx_blizzard: Завірюха
   fx_crystal: Кристал льоду
   fx_drift: Сніговий замет
-  fx_radar: Радарний сигнал
+  fx_radar: Сигнал радара
   fx_spores: Спори чуми
-  fx_static: Радіоперешкоди
-  fx_molten: Розплавлений
-  fx_ashfall: Попіл
+  fx_static: Радіошум
+  fx_molten: Розплав
+  fx_ashfall: Попілопад
   group_fire: Вогонь та дим
-  group_tactical: Тактика та чума
-  group_energy: Енергія та імпульс
-  group_snow: Сніг та зима
-  group_water: Основи та вода
+  group_tactical: Тактика та Чума
+  group_energy: Енергія та Імпульс
+  group_snow: Сніг та Зима
+  group_water: Основи та Вода
   paint_random: Випадковий
   paint_grad: Градієнт
   paint_light: Світла тема
@@ -1397,24 +1397,24 @@ user_dashboard:
   paint_white: Білий
   paint_blue: Дугово-синій
   paint_blood: Криваво-червоний
-  paint_ember: Вугільно-оранжевий
+  paint_ember: Іскристий помаранчевий
   paint_smoke: Попіл та дим
-  paint_frost_blue: Крижано-синій
+  paint_frost_blue: Морозно-синій
   paint_silver: Крижане срібло
   paint_toxic: Токсичний
   paint_lantern: Ліхтарне золото
-  paint_phosphor: Фосфор
-  paint_void: Пустотний фіолет
+  paint_phosphor: Люмінофор
+  paint_void: Фіолетова порожнеча
   element_label: Елемент
   el_switch: Перемикачі
   el_toggle: Тумблери панелі інструментів
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Таблетка акаунту
-  link_elements: Зафіксувати один стиль теми
+  el_pill: Таблетка облікового запису
+  link_elements: Закріпити один стиль теми
   save: Зберегти
   unsaved: Незбережені зміни
   update_default: Оновити за замовчуванням
-  updating_default: Оновлення…
+  updating_default: Оновлення за замовчуванням…
   default_updated: Налаштування за замовчуванням оновлено.
   default_update_failed: Не вдалося оновити налаштування за замовчуванням.
