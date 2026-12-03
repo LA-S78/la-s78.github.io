@@ -1328,20 +1328,20 @@ sheet_list:
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
 user_dashboard:
-  page_title: Nutzer-Dashboard
+  page_title: Benutzer-Dashboard
   intro: Deine eigenen Einstellungen für die Seite, gespeichert auf diesem Gerät.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'Wie die Schalter und Tasten der Seite aussehen, wenn sie aktiv sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
-  seasonal_themes: Saisonale Designs
-  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten wirft sich die Seite in Schale und wechselt ggf. zu einem saisonalen Design. Dein eigenes Design kehrt zurück, sobald die Saison endet.
-  season_preview: Saison-Vorschau
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Design einer Saison in diesem Tab an, so wie Besucher sie sehen würden, ohne Einstellungen zu ändern. Die Vorschau endet, wenn du den Tab schließt oder auf Stopp drückst.
+  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
+  seasonal_themes: Saisonale Themen
+  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten macht sich die Seite schick und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
+  season_preview: Eine Saison in der Vorschau anzeigen
+  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab so an, wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder auf Stopp drückst.
   season_preview_off: Keine
-  season_preview_badge: 'Saison-Vorschau: {season}'
+  season_preview_badge: 'Saisonaler Vorschaumodus: {season}'
   season_preview_stop: Stopp
   season_christmas: Weihnachten
   season_newyear: Silvester
@@ -1352,55 +1352,55 @@ user_dashboard:
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
-  theme: "Design"
-  theme_note: "Die Farben der Website. Gilt sofort, auf diesem Gerät."
-  theme_random: "Zufällig"
-  theme_seasonal: "Saisonal"
-  theme_seasonal_none: "Keine Saison aktiv: bis zur nächsten gilt dein Alltagsdesign."
-  theme_default: "Seuche"
-  theme_sanctuary: "Sanktuarium"
-  theme_miasma: "Miasma"
-  theme_frost: "Frost"
-  theme_holly: "Stechpalme"
-  theme_candy: "Zuckerstange"
-  theme_champagne: "Champagner"
-  theme_midnight: "Mitternacht"
-  theme_silver: "Silber"
-  theme_halloween: "Kürbis"
-  theme_toxic: "Toxisch"
-  theme_void: "Leere"
-  theme_lunar: "Rot & Gold"
-  theme_jade: "Jade"
-  theme_lantern: "Laterne"
-  theme_easter: "Morgengrauen"
-  theme_spring: "Frühling"
-  theme_blossom: "Blüte"
+  theme: Thema
+  theme_note: Die Farben der Seite. Ändert sich sofort auf diesem Gerät.
+  theme_random: Zufällig
+  theme_seasonal: Saisonal
+  theme_seasonal_none: 'Es läuft keine Saison: Bis zur nächsten wird dein Alltagsthema verwendet.'
+  theme_default: Plague
+  theme_sanctuary: Sanktuarium
+  theme_miasma: Miasma
+  theme_frost: Frost
+  theme_holly: Stechpalme
+  theme_candy: Zuckerstange
+  theme_champagne: Champagner
+  theme_midnight: Mitternacht
+  theme_silver: Silber
+  theme_halloween: Kürbis
+  theme_toxic: Toxisch
+  theme_void: Leere
+  theme_lunar: Rot & Gold
+  theme_jade: Jade
+  theme_lantern: Laterne
+  theme_easter: Morgengrauen-Wiese
+  theme_spring: Frühling
+  theme_blossom: Blüte
   default: Standard
   reset: Standard
   saved: Auf diesem Gerät gespeichert.
-  not_saved: Dieser Browser hat das Speichern nicht erlaubt.
+  not_saved: Dieser Browser hat das Speichern auf der Seite verhindert.
   fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Absetzen
+  fx_settle: Sich absetzend
   fx_filament: Laternenfaden
-  fx_arc: Live-Bogen
+  fx_arc: Live-Lichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Welliges Licht
+  fx_ripple: Kräusellicht
   fx_deep: Tiefes Wasser
   fx_caustic: Kaustik
-  fx_sweep: Lichtschweif
+  fx_sweep: Lichtschwenk
   fx_random: Zufällig
   fx_seasonal: Saisonal
-  fx_flame_flow: Druckfeuer
-  fx_smoke_flow: Druckrauch
+  fx_flame_flow: Unter Druck stehendes Feuer
+  fx_smoke_flow: Unter Druck stehender Rauch
   fx_ember_swirl: Wirbelnde Glut
   fx_flurry: Sanftes Gestöber
   fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
-  fx_drift: Schneeverwehung
+  fx_drift: Pulverschnee-Verwehung
   fx_radar: Radar-Ping
   fx_spores: Plaguesporen
   fx_static: Funkrauschen
@@ -1413,7 +1413,7 @@ user_dashboard:
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
   paint_seasonal: Saisonal
-  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal den schlichten Look.
+  seasonal_none: Es läuft keine Saison. Bis zur nächsten zeigt 'Saisonal' das schlichte Design.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
   fx_xmas_flurry: Sanftes Gestöber
@@ -1425,20 +1425,20 @@ user_dashboard:
   fx_glitter: Glitzer
   fx_streamers: Luftschlangen
   fx_stars: Sterne
-  fx_candy: Zuckerstangen-Muster
+  fx_candy: Zuckerstangenstreifen
   fx_fireworks: Feuerwerk
   fx_bats: Fledermäuse
   fx_pumpkins: Kürbisse
   fx_webs: Spinnweben
   fx_lanterns: Laternen
   fx_hanging_lanterns: Hängende Laternen
-  fx_firecrackers: Böller
+  fx_firecrackers: Kracher
   fx_red_envelopes: Rote Umschläge
   fx_gold_coins: Goldmünzen
   fx_plum_blossom: Pflaumenblüte
   fx_dragon_dance: Drachentanz
   fx_eggs: Eier
-  fx_petals: Blüten
+  fx_petals: Blüte
   paint_season_holly: Stechpalme
   paint_season_candy: Zuckerstange
   paint_season_newyear: Champagner
@@ -1446,14 +1446,14 @@ user_dashboard:
   paint_season_halloween: Kürbisnacht
   paint_season_lunar: Rot & Gold
   paint_season_jade: Jade
-  paint_season_easter: Morgengrauen
+  paint_season_easter: Morgengrauen-Wiese
   paint_season_spring: Frühling
   paint_season_blossom: Blüte
-  paint_grad: Verlauf
-  paint_light: Design hell
-  paint_dark: Design dunkel
+  paint_grad: Farbverlauf
+  paint_light: Themenlicht
+  paint_dark: Themendunkel
   paint_white: Weiß
-  paint_blue: Bogenblau
+  paint_blue: Lichtbogen-Blau
   paint_blood: Blutrot
   paint_ember: Glutorange
   paint_smoke: Asche & Rauch
@@ -1462,17 +1462,17 @@ user_dashboard:
   paint_toxic: Toxisch
   paint_lantern: Laternengold
   paint_phosphor: Phosphor
-  paint_void: Viod-Violett
+  paint_void: Leeres Violett
   element_label: Element
   el_switch: Schalter
-  el_toggle: Toolbar-Schalter
-  el_primary: Hauptschaltflächen
+  el_toggle: Toolbar-Umschalter
+  el_primary: Haupt-Buttons
   el_nav: Untere Navigation
-  el_pill: Account-Chip
-  link_elements: An einen Design-Stil binden
+  el_pill: Konten-Pille
+  link_elements: An einen Themenstil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren
-  updating_default: Standard wird aktualisiert…
-  default_updated: Seitenstandard aktualisiert.
-  default_update_failed: Der Seitenstandard konnte nicht aktualisiert werden.
+  updating_default: Aktualisiere Standard…
+  default_updated: Seiten-Standard aktualisiert.
+  default_update_failed: Konnte den Seiten-Standard nicht aktualisieren.

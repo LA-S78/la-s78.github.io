@@ -1345,16 +1345,16 @@ sheet_list:
 user_dashboard:
   page_title: Панель пользователя
   intro: Ваши личные настройки сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть свою панель.
+  sign_in_needed: Войдите через Discord, чтобы увидеть панель пользователя.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: движущаяся заливка и ее цвет. Сохраняется на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: цвет и анимация заливки. Сохраняется на этом устройстве.'
   seasonal_themes: Сезонные темы
-  seasonal_note: На Рождество, Хэллоуин и в другие сезоны сайт преображается и может переключаться на сезонную тему. Ваша собственная тема вернется, когда сезон закончится.
+  seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша обычная тема вернется после окончания сезона.
   season_preview: Предпросмотр сезона
-  season_preview_note: Только для распорядителей. Показывает украшения и тему сезона на этой вкладке в том виде, в каком их увидят посетители, не меняя ничьих настроек. Предпросмотр закончится, когда вы закроете вкладку или нажмете «Стоп».
+  season_preview_note: Только для смотрителей. Показывает праздничные украшения и тему в этой вкладке так, как их увидят посетители, без изменения настроек для остальных. Предпросмотр закончится, если закрыть вкладку или нажать «Стоп».
   season_preview_off: Нет
   season_preview_badge: 'Предпросмотр сезона: {season}'
   season_preview_stop: Стоп
@@ -1367,86 +1367,86 @@ user_dashboard:
   try_it: Попробовать
   fill: Заливка
   colour: Цвет
-  theme: "Тема"
-  theme_note: "Цвета сайта. Применяется сразу, на этом устройстве."
-  theme_random: "Случайно"
-  theme_seasonal: "Сезонно"
-  theme_seasonal_none: "Сезон не активен: до следующего используется ваша обычная тема."
-  theme_default: "Чума"
-  theme_sanctuary: "Убежище"
-  theme_miasma: "Миазмы"
-  theme_frost: "Иней"
-  theme_holly: "Падуб"
-  theme_candy: "Леденец"
-  theme_champagne: "Шампанское"
-  theme_midnight: "Полночь"
-  theme_silver: "Серебро"
-  theme_halloween: "Тыква"
-  theme_toxic: "Токсичный"
-  theme_void: "Пустота"
-  theme_lunar: "Красно-золотой"
-  theme_jade: "Нефрит"
-  theme_lantern: "Фонарь"
-  theme_easter: "Рассвет в поле"
-  theme_spring: "Весна"
-  theme_blossom: "Цветение"
+  theme: Тема
+  theme_note: Цветовая схема сайта. Применяется сразу и на этом устройстве.
+  theme_random: Случайная
+  theme_seasonal: Сезонная
+  theme_seasonal_none: 'Сезон не активен: до следующего сезона используется ваша обычная тема.'
+  theme_default: Plague
+  theme_sanctuary: Убежище
+  theme_miasma: Миазм
+  theme_frost: Мороз
+  theme_holly: Падуб
+  theme_candy: Леденец
+  theme_champagne: Шампанское
+  theme_midnight: Полночь
+  theme_silver: Серебро
+  theme_halloween: Тыква
+  theme_toxic: Токсичный
+  theme_void: Пустота
+  theme_lunar: Красно-золотой
+  theme_jade: Нефрит
+  theme_lantern: Фонарь
+  theme_easter: Рассвет на лугу
+  theme_spring: Весна
+  theme_blossom: Цветение
   default: По умолчанию
   reset: По умолчанию
   saved: Сохранено на этом устройстве.
-  not_saved: Браузер не позволил сайту сохранить настройки.
+  not_saved: Браузер запретил сайту сохранять настройки.
   fx_still: Статично
-  fx_bubbles: Пузыри
-  fx_heartbeat: Пульс
+  fx_bubbles: Пузырьки
+  fx_heartbeat: Сердцебиение
   fx_settle: Оседание
-  fx_filament: Нить лампы
+  fx_filament: Нить фонаря
   fx_arc: Живая дуга
   fx_waves: Волны
   fx_tide: Прилив
   fx_calm: Спокойная гладь
-  fx_ripple: Свет в воде
+  fx_ripple: Рябь света
   fx_deep: Глубокая вода
   fx_caustic: Каустика
-  fx_sweep: Световой блик
-  fx_random: Случайно
-  fx_seasonal: Сезонно
-  fx_flame_flow: Нагнетаемый огонь
-  fx_smoke_flow: Нагнетаемый дым
+  fx_sweep: Луч света
+  fx_random: Случайный
+  fx_seasonal: Сезонный
+  fx_flame_flow: Огонь под давлением
+  fx_smoke_flow: Дым под давлением
   fx_ember_swirl: Вихрь углей
-  fx_flurry: Легкие снежинки
-  fx_blizzard: Метель
+  fx_flurry: Легкая метель
+  fx_blizzard: Порыв вьюги
   fx_crystal: Морозный кристалл
-  fx_drift: Снежный нанос
+  fx_drift: Снежный сугроб
   fx_radar: Сигнал радара
-  fx_spores: Споры чумы
+  fx_spores: Споры Plague
   fx_static: Радиопомехи
   fx_molten: Расплав
   fx_ashfall: Пеплопад
   group_fire: Огонь и дым
-  group_tactical: Тактика и чума
+  group_tactical: Тактика и Plague
   group_energy: Энергия и импульс
   group_snow: Снег и зима
   group_water: Основы и вода
-  paint_random: Случайно
-  paint_seasonal: Сезонно
-  seasonal_none: Сезон не активен. До следующего сезона в режиме «Сезонно» будет отображаться обычный вид.
+  paint_random: Случайный
+  paint_seasonal: Сезонный
+  seasonal_none: Сезон не активен. До начала следующего «Сезонный» показывает обычный вид.
   fx_presents: Подарки
   fx_xmas_crystal: Морозный кристалл
-  fx_xmas_flurry: Легкие снежинки
-  fx_fairy_lights: Гирлянда
-  fx_snowdrift: Снежный нанос
+  fx_xmas_flurry: Легкая метель
+  fx_fairy_lights: Гирлянды
+  fx_snowdrift: Снежный сугроб
   fx_baubles: Елочные шары
-  fx_ny_bubbles: Пузыри
+  fx_ny_bubbles: Пузырьки
   fx_confetti: Конфетти
   fx_glitter: Блестки
   fx_streamers: Серпантин
   fx_stars: Звезды
-  fx_candy: Полосатая карамель
+  fx_candy: Полосатый леденец
   fx_fireworks: Фейерверк
   fx_bats: Летучие мыши
   fx_pumpkins: Тыквы
   fx_webs: Паутина
   fx_lanterns: Фонари
-  fx_hanging_lanterns: Висящие фонарики
+  fx_hanging_lanterns: Подвесные фонари
   fx_firecrackers: Петарды
   fx_red_envelopes: Красные конверты
   fx_gold_coins: Золотые монеты
@@ -1458,36 +1458,36 @@ user_dashboard:
   paint_season_candy: Леденец
   paint_season_newyear: Шампанское
   paint_season_midnight: Полночь
-  paint_season_halloween: Тыквенная ночь
+  paint_season_halloween: Ночь тыкв
   paint_season_lunar: Красно-золотой
   paint_season_jade: Нефрит
-  paint_season_easter: Рассвет в поле
+  paint_season_easter: Рассвет на лугу
   paint_season_spring: Весна
   paint_season_blossom: Цветение
   paint_grad: Градиент
   paint_light: Светлая тема
   paint_dark: Темная тема
   paint_white: Белый
-  paint_blue: Электрический синий
+  paint_blue: Синяя дуга
   paint_blood: Кроваво-красный
   paint_ember: Угольно-оранжевый
   paint_smoke: Пепел и дым
   paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
-  paint_lantern: Фонарный золотой
+  paint_lantern: Золотой фонарь
   paint_phosphor: Фосфор
   paint_void: Фиолетовая пустота
   element_label: Элемент
   el_switch: Переключатели
-  el_toggle: Тумблеры панели
+  el_toggle: Тумблеры панели инструментов
   el_primary: Основные кнопки
   el_nav: Нижняя навигация
-  el_pill: Учетная запись
+  el_pill: Таблетка профиля
   link_elements: Привязать к одному стилю темы
   save: Сохранить
-  unsaved: Несохраненные изменения
-  update_default: Обновить настройки по умолчанию
-  updating_default: Обновление настроек по умолчанию…
-  default_updated: Настройки сайта по умолчанию обновлены.
-  default_update_failed: Не удалось обновить настройки сайта по умолчанию.
+  unsaved: Есть несохраненные изменения
+  update_default: Обновить по умолчанию
+  updating_default: Обновление...
+  default_updated: Настройка по умолчанию обновлена.
+  default_update_failed: Не удалось обновить настройку по умолчанию.

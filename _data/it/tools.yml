@@ -1328,18 +1328,18 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard Utente
+  page_title: Dashboard utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
+  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il relativo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e in altre stagioni il sito cambia aspetto e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà quando la stagione finisce.
+  seasonal_note: A Natale, Halloween e durante altre stagioni il sito cambia aspetto e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà al termine della stagione.
   season_preview: Anteprima di una stagione
-  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
+  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, così come li vedranno i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1349,73 +1349,73 @@ user_dashboard:
   season_anniversary: Anniversario del server
   season_lunar: Capodanno lunare
   season_easter: Pasqua
-  try_it: Provalo
+  try_it: Prova
   fill: Riempimento
   colour: Colore
-  theme: "Tema"
-  theme_note: "I colori del sito. Si applica subito, su questo dispositivo."
-  theme_random: "Casuale"
-  theme_seasonal: "Stagionale"
-  theme_seasonal_none: "Nessuna stagione in corso: fino alla prossima si usa il tuo tema abituale."
-  theme_default: "Peste"
-  theme_sanctuary: "Santuario"
-  theme_miasma: "Miasma"
-  theme_frost: "Gelo"
-  theme_holly: "Agrifoglio"
-  theme_candy: "Bastoncino di zucchero"
-  theme_champagne: "Champagne"
-  theme_midnight: "Mezzanotte"
-  theme_silver: "Argento"
-  theme_halloween: "Zucca"
-  theme_toxic: "Tossico"
-  theme_void: "Vuoto"
-  theme_lunar: "Rosso e Oro"
-  theme_jade: "Giada"
-  theme_lantern: "Lanterna"
-  theme_easter: "Prato all'alba"
-  theme_spring: "Primavera"
-  theme_blossom: "Fiori"
+  theme: Tema
+  theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
+  theme_random: Casuale
+  theme_seasonal: Stagionale
+  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema quotidiano.'
+  theme_default: Plague
+  theme_sanctuary: Santuario
+  theme_miasma: Miasma
+  theme_frost: Gelo
+  theme_holly: Agrifoglio
+  theme_candy: Bastoncino di zucchero
+  theme_champagne: Champagne
+  theme_midnight: Mezzanotte
+  theme_silver: Argento
+  theme_halloween: Zucca
+  theme_toxic: Tossico
+  theme_void: Vuoto
+  theme_lunar: Rosso & Oro
+  theme_jade: Giada
+  theme_lantern: Lanterna
+  theme_easter: Prato all'alba
+  theme_spring: Primavera
+  theme_blossom: Fioritura
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
   not_saved: Questo browser non ha permesso al sito di salvarlo.
-  fx_still: Fisso
+  fx_still: Fermo
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
-  fx_filament: Filamento lampada
-  fx_arc: Arco elettrico
+  fx_filament: Filamento lanterna
+  fx_arc: Arco attivo
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
   fx_caustic: Caustica
-  fx_sweep: Scansione luce
+  fx_sweep: Scia luminosa
   fx_random: Casuale
   fx_seasonal: Stagionale
-  fx_flame_flow: Fuoco in pressione
-  fx_smoke_flow: Fumo in pressione
+  fx_flame_flow: Fuoco a pressione
+  fx_smoke_flow: Fumo a pressione
   fx_ember_swirl: Braci vorticose
   fx_flurry: Lieve nevicata
   fx_blizzard: Raffica di tormenta
-  fx_crystal: Cristallo di brina
+  fx_crystal: Cristallo di ghiaccio
   fx_drift: Cumuli di neve
   fx_radar: Ping radar
   fx_spores: Spore della peste
-  fx_static: Interferenza radio
+  fx_static: Statico radio
   fx_molten: Fuso
-  fx_ashfall: Pioggia di cenere
-  group_fire: Fuoco e Fumo
-  group_tactical: Tattico e Peste
-  group_energy: Energia e Impulso
-  group_snow: Neve e Inverno
-  group_water: Base e Acqua
+  fx_ashfall: Caduta di cenere
+  group_fire: Fuoco & Fumo
+  group_tactical: Tattica & Peste
+  group_energy: Energia & Impulso
+  group_snow: Neve & Inverno
+  group_water: Base & Acqua
   paint_random: Casuale
   paint_seasonal: Stagionale
-  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto standard.
+  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostrerà l'aspetto standard.
   fx_presents: Regali
-  fx_xmas_crystal: Cristallo di brina
+  fx_xmas_crystal: Cristallo di ghiaccio
   fx_xmas_flurry: Lieve nevicata
   fx_fairy_lights: Luci fatate
   fx_snowdrift: Cumulo di neve
@@ -1425,39 +1425,39 @@ user_dashboard:
   fx_glitter: Glitter
   fx_streamers: Strisce colorate
   fx_stars: Stelle
-  fx_candy: Bastoncini di zucchero
+  fx_candy: Strisce di zucchero
   fx_fireworks: Fuochi d'artificio
   fx_bats: Pipistrelli
   fx_pumpkins: Zucche
   fx_webs: Ragnatele
   fx_lanterns: Lanterne
-  fx_hanging_lanterns: Lanterne appese
+  fx_hanging_lanterns: Lanterne sospese
   fx_firecrackers: Petardi
   fx_red_envelopes: Buste rosse
   fx_gold_coins: Monete d'oro
-  fx_plum_blossom: Fiori di pruno
+  fx_plum_blossom: Fiori di prugno
   fx_dragon_dance: Danza del drago
   fx_eggs: Uova
-  fx_petals: Fiori
+  fx_petals: Fioritura
   paint_season_holly: Agrifoglio
   paint_season_candy: Bastoncino di zucchero
   paint_season_newyear: Champagne
   paint_season_midnight: Mezzanotte
   paint_season_halloween: Notte di zucche
-  paint_season_lunar: Rosso e Oro
+  paint_season_lunar: Rosso & Oro
   paint_season_jade: Giada
   paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
-  paint_season_blossom: Fiori
+  paint_season_blossom: Fioritura
   paint_grad: Gradiente
-  paint_light: Tema chiaro
-  paint_dark: Tema scuro
+  paint_light: Luce del tema
+  paint_dark: Scuri del tema
   paint_white: Bianco
-  paint_blue: Blu elettrico
+  paint_blue: Blu arco
   paint_blood: Rosso sangue
-  paint_ember: Arancio brace
-  paint_smoke: Cenere e Fumo
-  paint_frost_blue: Blu gelo
+  paint_ember: Arancione brace
+  paint_smoke: Cenere & Fumo
+  paint_frost_blue: Blu ghiaccio
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1469,10 +1469,10 @@ user_dashboard:
   el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile di tema
+  link_elements: Blocca a uno stile tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
-  updating_default: Aggiornamento predefinito...
+  updating_default: Aggiornamento predefinito in corso...
   default_updated: Predefinito del sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.
