@@ -44,6 +44,14 @@ strings: [user_dashboard]
           </div>
         </div>
 
+        <!-- Theme (js/theme-init.js resolveTheme, js/main.js chooseTheme): applies at once, not part of Save -->
+        <div class="ud-section-row">
+          <h4 class="ud-sub" id="ud-theme-title">{{ "user_dashboard.theme" | t }}</h4>
+          <div class="ud-mode-pills" id="ud-theme-modes"></div>
+        </div>
+        <p class="ud-note ud-theme-note">{{ "user_dashboard.theme_note" | t }}</p>
+        <div class="ud-theme-grid" role="radiogroup" aria-labelledby="ud-theme-title" id="ud-theme"></div>
+
         <!-- Element picker bar + Lock toggle -->
         <div class="ud-top-bar">
           <div class="ud-el-bar">
@@ -428,6 +436,40 @@ strings: [user_dashboard]
   .ud-season-none { margin: 4px 0 8px; font-size: 0.8rem; }
   .ud-season-label { margin: 0 0 8px; font-size: 0.8rem; color: var(--text-muted); }
   .ud-cat-bar[hidden] { display: none; }
+
+  /* Theme cards: each shows its theme's colours ([data-theme-card], 05-base-variables-themes.css) */
+  .ud-theme-note { margin: -4px 0 8px; font-size: 0.8rem; }
+  .ud-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin: 0 0 18px; }
+  .ud-theme-grid > .ud-season-none { grid-column: 1 / -1; margin: 0; }
+  .ud-theme {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 6px;
+    font: inherit;
+    color: var(--text-main);
+    text-align: center;
+    background: var(--card-bg-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ud-theme:hover { transform: none; border-color: var(--accent-color); }
+  .ud-theme[aria-checked="true"] { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+  .ud-theme:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-theme-prev { position: relative; display: block; height: 58px; overflow: hidden; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 6px; }
+  .ud-theme-prev > span { position: absolute; display: block; border-radius: 2px; }
+  .ud-theme-bar { inset: 0 0 auto 0; height: 11px; border-radius: 0 !important; background: linear-gradient(90deg, var(--nav-bg), rgb(var(--active-theme) / 0.45), var(--nav-bg)); border-bottom: 1px solid rgb(var(--active-theme-bright)); }
+  .ud-theme-card { left: 8px; right: 8px; top: 17px; bottom: 6px; background: var(--card-bg-solid); border: 1px solid var(--border-color); border-radius: 4px !important; }
+  .ud-theme-h { left: 14px; top: 22px; width: 38%; height: 5px; background: var(--accent-color); }
+  .ud-theme-l { left: 14px; top: 31px; width: 58%; height: 3px; background: var(--text-main); opacity: 0.75; }
+  .ud-theme-m { left: 14px; top: 38px; width: 44%; height: 3px; background: var(--text-muted); }
+  .ud-theme-b { right: 14px; bottom: 11px; width: 22px; height: 8px; border-radius: 3px !important; background: rgb(var(--active-theme-bright)); }
+  .ud-theme-name { font-size: 0.82rem; overflow-wrap: anywhere; }
   .ud-random-pill {
     display: inline-flex;
     align-items: center;
@@ -760,10 +802,63 @@ strings: [user_dashboard]
         window.applySeasons?.();
         window.applySwitchPrefs?.(); // a "Seasonal" fill follows
         drawAll();
-        const theme = localStorage.getItem('site-theme') || 'default';
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', window.resolveTheme ? window.resolveTheme() : 'default');
         window.syncThemeColour?.();
+        drawTheme();
       });
+    }
+
+    // Theme: an everyday theme, or with "Seasonal" the running season's; "Random" rolls one a
+    // visit (from the season's with "Seasonal" on). Chosen at once (js/main.js chooseTheme).
+    const themeEl = document.getElementById('ud-theme');
+    const EVERYDAY_THEMES = window.siteEverydayThemes || ['default', 'sanctuary', 'miasma', 'frost'];
+    let lastSeasonalTheme = '';
+    const drawTheme = () => {
+      if (!themeEl) return;
+      const c = window.themeChoice ? window.themeChoice() : { mode: '', plain: 'default', seasonal: '' };
+      const m = { random: c.mode === 'random' || c.mode === 'seasonal-random', seasonal: c.mode.startsWith('seasonal') };
+      const seasonList = (window.siteSeasons && window.siteSeasons.themes) || [];
+      const showing = document.documentElement.getAttribute('data-theme') || 'default';
+      const list = m.seasonal && seasonList.length ? seasonList : EVERYDAY_THEMES;
+      document.getElementById('ud-theme-modes').innerHTML = modePills('theme', c.mode);
+      const title = document.getElementById('ud-theme-title');
+      const opts = seasonOpts();
+      title.textContent = t('theme') + (m.seasonal && seasonList.length && opts.season ? ` · ${t(`season_${opts.season}`)}` : '');
+      themeEl.innerHTML = (m.seasonal && !seasonList.length ? `<p class="ud-note ud-season-none">${esc(t('theme_seasonal_none'))}</p>` : '') + list.map((id) => {
+        const checked = !m.random && id === showing;
+        return `<button type="button" class="ud-theme" role="radio" data-theme-card="${id}" data-theme-pick="${id}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+          <span class="ud-theme-prev" aria-hidden="true"><span class="ud-theme-bar"></span><span class="ud-theme-card"></span><span class="ud-theme-h"></span><span class="ud-theme-l"></span><span class="ud-theme-m"></span><span class="ud-theme-b"></span></span>
+          <span class="ud-theme-name">${esc(t(`theme_${id}`))}</span>
+        </button>`;
+      }).join('');
+    };
+    if (themeEl) {
+      themeEl.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-theme-pick]');
+        if (!card || !window.chooseTheme) return;
+        const id = card.dataset.themePick;
+        const seasonal = ((window.siteSeasons && window.siteSeasons.themes) || []).includes(id) && window.themeChoice().mode.startsWith('seasonal');
+        window.chooseTheme(id, seasonal ? 'seasonal' : '');
+      });
+      document.getElementById('ud-theme-modes').addEventListener('click', (e) => {
+        const pill = e.target.closest('[data-mode]');
+        if (!pill || !window.chooseTheme) return;
+        const c = window.themeChoice();
+        const m = { random: c.mode === 'random' || c.mode === 'seasonal-random', seasonal: c.mode.startsWith('seasonal') };
+        m[pill.dataset.mode] = !m[pill.dataset.mode];
+        if (m.random) window.chooseTheme(null, m.seasonal ? 'seasonal-random' : 'random');
+        else if (m.seasonal) {
+          const list = (window.siteSeasons && window.siteSeasons.themes) || [];
+          const keep = list.includes(c.seasonal) ? c.seasonal : lastSeasonalTheme;
+          window.chooseTheme(list.includes(keep) ? keep : list[0] || '', 'seasonal');
+        } else {
+          if (c.mode.startsWith('seasonal')) lastSeasonalTheme = c.seasonal;
+          window.chooseTheme(c.plain, '');
+        }
+      });
+      const onTheme = () => drawTheme();
+      window.addEventListener('site-theme-changed', onTheme);
+      document.addEventListener('turbo:before-render', () => window.removeEventListener('site-theme-changed', onTheme), { once: true });
     }
 
     // Stewards: preview a season in this tab. Each chip shows that season as visitors will
@@ -790,7 +885,7 @@ strings: [user_dashboard]
           stop: t('season_preview_stop'),
         } : null);
       });
-      const onPreview = () => { drawSeasonChips(); drawAll(); };
+      const onPreview = () => { drawSeasonChips(); drawAll(); drawTheme(); };
       window.addEventListener('season-preview-changed', onPreview);
       document.addEventListener('turbo:before-render', () => window.removeEventListener('season-preview-changed', onPreview), { once: true });
     }
@@ -1081,7 +1176,7 @@ strings: [user_dashboard]
         return;
       }
       const b = e.target.closest('[data-kind][data-value], [data-kind][data-mode]');
-      if (b) pickChoice(b);
+      if (b && b.dataset.kind !== 'theme') pickChoice(b); // the theme's pills have their own handler
     });
 
     elPrevBtn.addEventListener('click', () => goToElement(activeElIdx - 1));
@@ -1172,6 +1267,7 @@ strings: [user_dashboard]
     }
 
     drawAll();
+    drawTheme();
     // A visitor who hasn't chosen their own look sees the newest site default: checked once,
     // when the dashboard opens
     if (window.refreshSiteAppearanceDefault && !hasPersonalFx && !hasPersonalPaint && !hasPersonalScope) {

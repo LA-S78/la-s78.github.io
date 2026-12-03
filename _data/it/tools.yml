@@ -1352,6 +1352,29 @@ user_dashboard:
   try_it: Provalo
   fill: Riempimento
   colour: Colore
+  theme: "Tema"
+  theme_note: "I colori del sito. Si applica subito, su questo dispositivo."
+  theme_random: "Casuale"
+  theme_seasonal: "Stagionale"
+  theme_seasonal_none: "Nessuna stagione in corso: fino alla prossima si usa il tuo tema abituale."
+  theme_default: "Peste"
+  theme_sanctuary: "Santuario"
+  theme_miasma: "Miasma"
+  theme_frost: "Gelo"
+  theme_holly: "Agrifoglio"
+  theme_candy: "Bastoncino di zucchero"
+  theme_champagne: "Champagne"
+  theme_midnight: "Mezzanotte"
+  theme_silver: "Argento"
+  theme_halloween: "Zucca"
+  theme_toxic: "Tossico"
+  theme_void: "Vuoto"
+  theme_lunar: "Rosso e Oro"
+  theme_jade: "Giada"
+  theme_lantern: "Lanterna"
+  theme_easter: "Prato all'alba"
+  theme_spring: "Primavera"
+  theme_blossom: "Fiori"
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.

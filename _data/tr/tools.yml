@@ -1352,6 +1352,29 @@ user_dashboard:
   try_it: Dene
   fill: Dolgu
   colour: Renk
+  theme: "Tema"
+  theme_note: "Sitenin renkleri. Hemen uygulanır, bu cihazda."
+  theme_random: "Rastgele"
+  theme_seasonal: "Sezonluk"
+  theme_seasonal_none: "Etkin sezon yok: bir sonrakine kadar her zamanki temanız kullanılır."
+  theme_default: "Veba"
+  theme_sanctuary: "Sığınak"
+  theme_miasma: "Miazma"
+  theme_frost: "Ayaz"
+  theme_holly: "Çobanpüskülü"
+  theme_candy: "Şeker Bastonu"
+  theme_champagne: "Şampanya"
+  theme_midnight: "Gece Yarısı"
+  theme_silver: "Gümüş"
+  theme_halloween: "Balkabağı"
+  theme_toxic: "Zehirli"
+  theme_void: "Boşluk"
+  theme_lunar: "Kırmızı & Altın"
+  theme_jade: "Yeşim"
+  theme_lantern: "Fener"
+  theme_easter: "Şafak Çayırı"
+  theme_spring: "Bahar"
+  theme_blossom: "Çiçeklenme"
   default: Varsayılan
   reset: Varsayılan
   saved: Bu cihazda kayıtlı.

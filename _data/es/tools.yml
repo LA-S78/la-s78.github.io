@@ -1352,6 +1352,29 @@ user_dashboard:
   try_it: Probar
   fill: Relleno
   colour: Color
+  theme: "Tema"
+  theme_note: "Los colores del sitio. Se aplica al instante, en este dispositivo."
+  theme_random: "Aleatorio"
+  theme_seasonal: "Estacional"
+  theme_seasonal_none: "No hay ninguna temporada en curso: hasta la próxima se usa tu tema habitual."
+  theme_default: "Plaga"
+  theme_sanctuary: "Santuario"
+  theme_miasma: "Miasma"
+  theme_frost: "Escarcha"
+  theme_holly: "Acebo"
+  theme_candy: "Bastón de caramelo"
+  theme_champagne: "Champán"
+  theme_midnight: "Medianoche"
+  theme_silver: "Plata"
+  theme_halloween: "Calabaza"
+  theme_toxic: "Tóxico"
+  theme_void: "Vacío"
+  theme_lunar: "Rojo y Dorado"
+  theme_jade: "Jade"
+  theme_lantern: "Farol"
+  theme_easter: "Amanecer en el prado"
+  theme_spring: "Primavera"
+  theme_blossom: "Flor"
   default: Predeterminado
   reset: Predeterminado
   saved: Guardado en este dispositivo.

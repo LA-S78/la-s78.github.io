@@ -1352,6 +1352,29 @@ user_dashboard:
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
+  theme: "Thème"
+  theme_note: "Les couleurs du site. Appliqué tout de suite, sur cet appareil."
+  theme_random: "Aléatoire"
+  theme_seasonal: "Saisonnier"
+  theme_seasonal_none: "Aucune saison en cours : jusqu'à la prochaine, votre thème habituel s'applique."
+  theme_default: "Peste"
+  theme_sanctuary: "Sanctuaire"
+  theme_miasma: "Miasme"
+  theme_frost: "Givre"
+  theme_holly: "Houx"
+  theme_candy: "Sucre d'orge"
+  theme_champagne: "Champagne"
+  theme_midnight: "Minuit"
+  theme_silver: "Argent"
+  theme_halloween: "Citrouille"
+  theme_toxic: "Toxique"
+  theme_void: "Néant"
+  theme_lunar: "Rouge et Or"
+  theme_jade: "Jade"
+  theme_lantern: "Lanterne"
+  theme_easter: "Aube printanière"
+  theme_spring: "Printemps"
+  theme_blossom: "Fleurs"
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.

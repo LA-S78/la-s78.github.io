@@ -1352,6 +1352,29 @@ user_dashboard:
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
+  theme: "Design"
+  theme_note: "Die Farben der Website. Gilt sofort, auf diesem Gerät."
+  theme_random: "Zufällig"
+  theme_seasonal: "Saisonal"
+  theme_seasonal_none: "Keine Saison aktiv: bis zur nächsten gilt dein Alltagsdesign."
+  theme_default: "Seuche"
+  theme_sanctuary: "Sanktuarium"
+  theme_miasma: "Miasma"
+  theme_frost: "Frost"
+  theme_holly: "Stechpalme"
+  theme_candy: "Zuckerstange"
+  theme_champagne: "Champagner"
+  theme_midnight: "Mitternacht"
+  theme_silver: "Silber"
+  theme_halloween: "Kürbis"
+  theme_toxic: "Toxisch"
+  theme_void: "Leere"
+  theme_lunar: "Rot & Gold"
+  theme_jade: "Jade"
+  theme_lantern: "Laterne"
+  theme_easter: "Morgengrauen"
+  theme_spring: "Frühling"
+  theme_blossom: "Blüte"
   default: Standard
   reset: Standard
   saved: Auf diesem Gerät gespeichert.

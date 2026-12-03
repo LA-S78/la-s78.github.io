@@ -1,14 +1,13 @@
 (function () {
-  // Seasons (_css/style/99-seasonal.css). Each season has its dates and, if it has one, the
-  // theme it switches visitors to. The season's art (html[data-season~="…"]) shows whatever the
-  // theme; a theme marked `onlyInSeason` is offered in the theme switcher only while its season
-  // runs. Everything is worked out on the device from the date: no network.
+  // Seasons (_css/style/99-seasonal.css). Each season has its dates, its own site themes and,
+  // for some, a theme switch. The season's art (html[data-season~="…"]) shows whatever the
+  // theme; the season's themes are offered (the theme picker's "Seasonal") only while it runs.
+  // Everything is worked out on the device from the date: no network.
   //
-  // On a visitor's first visit in a season, the theme they had is saved and the season's theme
-  // switched on. When the season ends it is put back, unless they chose a theme themselves in
-  // the meantime (js/main.js clears the record when the theme switcher is used). A visitor
-  // still on a season-only theme after its season (picked by hand) goes back to the last
-  // everyday theme they used, or the default.
+  // On a visitor's first visit in a season that switches, their theme choice is put on
+  // "Seasonal" (the season's first theme) and what they had is saved. When the season ends it
+  // comes back, unless they chose a theme themselves in the meantime (js/main.js and the
+  // Appearance page clear the record when a theme is chosen).
   // Opt-out: Appearance, "Seasonal themes" (localStorage 'seasonal-off'): no art, no switch,
   // and a theme switched by a season is put back straight away.
   const md = (m, d) => m * 100 + d; // month (1-12) and day as one comparable number
@@ -24,19 +23,25 @@
   };
   const around = (centre, before, after) => [new Date(+centre - before * 864e5), new Date(+centre + after * 864e5)];
   const SEASONS = [
-    // id, theme it switches to, whether that theme exists only in season, the fills and
-    // colourings the switches' "Seasonal" choice offers (the first of each is its default;
-    // _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
+    // id; theme: set when the season switches visitors' theme on their first visit in it (they
+    // are put on "Seasonal", which starts at its first theme); themes: the site themes the
+    // theme picker's "Seasonal" choice offers (_css/style/05-base-variables-themes.css); the
+    // fills and colourings the switches' "Seasonal" choice offers (the first of each is its
+    // default; _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
-    { id: 'christmas', theme: 'frost', fills: ['xmas-crystal', 'xmas-flurry', 'fairy-lights', 'snowdrift', 'baubles', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
-    { id: 'newyear', fills: ['fireworks', 'confetti', 'ny-bubbles', 'glitter', 'streamers'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
-    { id: 'halloween', theme: 'halloween', onlyInSeason: true, fills: ['smoke-flow', 'bats', 'pumpkins', 'webs', 'ember-swirl'], colours: ['season-halloween', 'toxic', 'void', 'ember'], from: md(10, 24), to: md(11, 1) },
+    { id: 'christmas', theme: 'frost', themes: ['frost', 'holly', 'candy'], fills: ['xmas-crystal', 'xmas-flurry', 'fairy-lights', 'snowdrift', 'baubles', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
+    { id: 'newyear', themes: ['champagne', 'midnight', 'silver'], fills: ['fireworks', 'confetti', 'ny-bubbles', 'glitter', 'streamers'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
+    { id: 'halloween', theme: 'halloween', themes: ['halloween', 'toxic', 'void'], fills: ['smoke-flow', 'bats', 'pumpkins', 'webs', 'ember-swirl'], colours: ['season-halloween', 'toxic', 'void', 'ember'], from: md(10, 24), to: md(11, 1) },
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
     { id: 'anniversary', fills: ['sweep', 'fireworks', 'spores', 'stars'], colours: ['lantern', 'season-newyear', 'silver'], from: null, to: null },
-    { id: 'lunar', fills: ['lanterns', 'hanging-lanterns', 'firecrackers', 'red-envelopes', 'gold-coins', 'plum-blossom', 'dragon-dance', 'fireworks'], colours: ['season-lunar', 'season-jade', 'lantern'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
-    { id: 'easter', theme: 'easter', onlyInSeason: true, fills: ['waves', 'eggs', 'petals', 'bubbles'], colours: ['season-easter', 'season-spring', 'season-blossom'], range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
+    { id: 'lunar', themes: ['lunar', 'jade', 'lantern'], fills: ['lanterns', 'hanging-lanterns', 'firecrackers', 'red-envelopes', 'gold-coins', 'plum-blossom', 'dragon-dance', 'fireworks'], colours: ['season-lunar', 'season-jade', 'lantern'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
+    { id: 'easter', theme: 'easter', themes: ['easter', 'spring', 'blossom'], fills: ['waves', 'eggs', 'petals', 'bubbles'], colours: ['season-easter', 'season-spring', 'season-blossom'], range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
   ];
-  const SEASON_THEMES = SEASONS.filter((s) => s.onlyInSeason).map((s) => s.theme);
+  // The everyday themes (the theme picker without "Seasonal"; js/main.js has their colours), and
+  // every theme that exists only in season
+  const EVERYDAY_THEMES = ['default', 'sanctuary', 'miasma', 'frost'];
+  const SEASON_THEMES = [...new Set(SEASONS.flatMap((s) => s.themes || []))].filter((t) => !EVERYDAY_THEMES.includes(t));
+  window.siteEverydayThemes = EVERYDAY_THEMES;
   // Which occurrence of a season `now` falls in ('2026' for Christmas 2026-27), or null
   const occurrence = (s, now) => {
     const y = now.getFullYear();
@@ -77,10 +82,10 @@
       } catch (e) {}
       window.siteSeasons = {
         active: [pv.id],
-        themes: pv.onlyInSeason ? [pv.theme] : [],
+        themes: pv.themes || [],
         seasonThemes: SEASON_THEMES,
         preview: pv.id,
-        previewTheme: useTheme ? pv.theme || null : null,
+        previewTheme: useTheme ? (pv.themes || [])[0] || null : null,
       };
       document.documentElement.setAttribute('data-season', pv.id);
       return;
@@ -92,7 +97,8 @@
       const active = off ? [] : SEASONS.map((s) => ({ s, occ: occurrence(s, now) })).filter((x) => x.occ);
       window.siteSeasons = {
         active: active.map((x) => x.s.id),
-        themes: active.filter((x) => x.s.onlyInSeason).map((x) => x.s.theme), // offered in the switcher now
+        // the running season's themes (the latest listed with themes, so New Year over Christmas)
+        themes: (active.filter((x) => x.s.themes).pop() || { s: {} }).s.themes || [],
         seasonThemes: SEASON_THEMES, // every theme that exists only in season
       };
       if (active.length) document.documentElement.setAttribute('data-season', window.siteSeasons.active.join(' '));
@@ -114,7 +120,13 @@
       const switched = JSON.parse(store.getItem('season-switched') || 'null');
       if (switched && !active.some((x) => x.s.id === switched.season && x.occ === switched.occ)) {
         const season = SEASONS.find((s) => s.id === switched.season);
-        if (season && store.getItem('site-theme') === season.theme) {
+        if ('mode' in switched) {
+          // switched to "Seasonal" (since 2026-12-03): the visitor's own choice comes back
+          if (store.getItem('theme-mode') === 'seasonal') {
+            if (switched.mode) store.setItem('theme-mode', switched.mode);
+            else store.removeItem('theme-mode');
+          }
+        } else if (season && store.getItem('site-theme') === season.theme) {
           const back = switched.from && !SEASON_THEMES.includes(switched.from) ? switched.from : 'default';
           store.setItem('site-theme', back);
         }
@@ -126,14 +138,16 @@
         const seen = `season-seen-${s.id}-${occ}`;
         if (!s.theme || store.getItem(seen)) continue;
         store.setItem(seen, '1');
-        const current = store.getItem('site-theme') || 'default';
-        if (current === s.theme) continue;
-        store.setItem('season-switched', JSON.stringify({ season: s.id, occ, from: current }));
-        store.setItem('site-theme', s.theme);
+        const mode = store.getItem('theme-mode') || '';
+        if (mode.startsWith('seasonal')) continue; // already seasonal
+        store.setItem('season-switched', JSON.stringify({ season: s.id, occ, mode }));
+        store.setItem('theme-mode', 'seasonal');
+        store.removeItem('theme-seasonal'); // starts at the season's first theme
         break; // one season's theme at a time
       }
 
-      // A season-only theme whose season isn't running (picked by hand, or seasons turned off)
+      // A season-only theme kept as the everyday theme (picked with the lantern before
+      // 2026-12-03) whose season isn't running
       const theme = store.getItem('site-theme');
       if (SEASON_THEMES.includes(theme) && !window.siteSeasons.themes.includes(theme)) {
         store.setItem('site-theme', store.getItem('site-theme-everyday') || 'default');
@@ -144,7 +158,36 @@
   };
   window.applySeasons();
 
-  const savedTheme = window.siteSeasons.previewTheme || localStorage.getItem('site-theme') || 'default';
+  // The theme (Appearance, Theme): an everyday theme ('site-theme'), or with 'theme-mode' set:
+  // 'random' (an everyday theme, rolled once a visit), 'seasonal' (the running season's theme
+  // 'theme-seasonal', else its first) or 'seasonal-random' (one of the season's, rolled once a
+  // visit). Out of season "Seasonal" is the everyday theme, and "Seasonal" + "Random" a random one.
+  window.themeChoice = function () {
+    const get = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+    const mode = get('theme-mode');
+    return { mode: ['random', 'seasonal', 'seasonal-random'].includes(mode) ? mode : '', plain: get('site-theme') || 'default', seasonal: get('theme-seasonal') };
+  };
+  window.resolveTheme = function () {
+    const seasons = window.siteSeasons || {};
+    if (seasons.previewTheme) return seasons.previewTheme;
+    const c = window.themeChoice();
+    const list = seasons.themes || [];
+    const roll = (pool) => {
+      let prev = '';
+      try { prev = sessionStorage.getItem('theme-roll') || ''; } catch (e) {}
+      if (pool.includes(prev)) return prev; // once a visit
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      try { sessionStorage.setItem('theme-roll', pick); } catch (e) {}
+      return pick;
+    };
+    if (c.mode.startsWith('seasonal') && list.length) {
+      if (c.mode === 'seasonal-random') return roll(list);
+      return list.includes(c.seasonal) ? c.seasonal : list[0];
+    }
+    if (c.mode === 'random' || c.mode === 'seasonal-random') return roll(EVERYDAY_THEMES);
+    return EVERYDAY_THEMES.includes(c.plain) || list.includes(c.plain) ? c.plain : 'default';
+  };
+  const savedTheme = window.resolveTheme();
 
   // Keeps the CSS theme state snappy
   if (savedTheme !== 'default') {
