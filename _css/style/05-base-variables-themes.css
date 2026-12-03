@@ -221,3 +221,29 @@ html[data-theme="halloween"] {
   --accent-color: color-mix(in srgb, rgb(var(--active-theme-bright)) 78%, #ffc46b);
   --accent-text: color-mix(in srgb, var(--accent-color) 78%, var(--text-main));
 }
+
+/* Theme 6: Easter, "Dawn Meadow" (dusty rose on deep forest-teal; owner choice 2026-12-03, from
+   Gemini's palette notes). Offered only while the Easter season runs (js/theme-init.js). */
+html[data-theme="easter"] {
+  --active-theme: 214, 150, 168;
+  --active-theme-bright: 229, 169, 184;
+  --active-theme-vivid: 242, 198, 209;
+  --active-theme-hex: 229, 169, 184;
+  --lantern-filter: contrast(1.2) brightness(1.05) saturate(1.1) hue-rotate(250deg);
+  --status-bar: #0a1412;
+
+  --bg-color: #101d1b;
+  --nav-bg: #0a1412;
+  --card-bg-solid: #192d29;
+  --card-bg: color-mix(in srgb, var(--card-bg-solid) 86%, transparent);
+  --border-color: #2a4d45;
+
+  --surface-dark: #07100e;
+  --surface-elevated: #0a1412;
+  --surface-card: #142521;
+
+  --text-main: #e8f1ee;
+  --text-muted: #9ab3ac;
+  --accent-color: #e5a9b8;
+  --accent-text: #f2c6d1;
+}

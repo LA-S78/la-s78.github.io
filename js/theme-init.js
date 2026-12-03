@@ -32,7 +32,7 @@
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
     { id: 'anniversary', from: null, to: null },
     { id: 'lunar', range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
-    { id: 'easter', range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
+    { id: 'easter', theme: 'easter', onlyInSeason: true, range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
   ];
   const SEASON_THEMES = SEASONS.filter((s) => s.onlyInSeason).map((s) => s.theme);
   // Which occurrence of a season `now` falls in ('2026' for Christmas 2026-27), or null

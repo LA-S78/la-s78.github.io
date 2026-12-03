@@ -15,11 +15,13 @@
 /* The art takes the lantern's place on the theme switcher (seasons with switcher art; the
    others keep the lantern untouched) */
 html[data-season~="christmas"] .lantern-container,
-html[data-season~="halloween"] .lantern-container {
+html[data-season~="halloween"] .lantern-container,
+html[data-season~="easter"] .lantern-container {
   mix-blend-mode: normal;
 }
 html[data-season~="christmas"] #theme-toggle.lantern-img,
-html[data-season~="halloween"] #theme-toggle.lantern-img {
+html[data-season~="halloween"] #theme-toggle.lantern-img,
+html[data-season~="easter"] #theme-toggle.lantern-img {
   /* Exactly the lantern's box (90px; 125px from 768px wide: 90-media-queries.css), so the
      art sits where the lantern does */
   --lantern-size: 90px;
@@ -33,7 +35,8 @@ html[data-season~="halloween"] #theme-toggle.lantern-img {
 
 @media (min-width: 768px) {
   html[data-season~="christmas"] #theme-toggle.lantern-img,
-  html[data-season~="halloween"] #theme-toggle.lantern-img {
+  html[data-season~="halloween"] #theme-toggle.lantern-img,
+  html[data-season~="easter"] #theme-toggle.lantern-img {
     --lantern-size: 125px;
   }
 }
@@ -127,10 +130,32 @@ html[data-season~="lunar"] {
   --bulb-4: #ffb703;
 }
 
-/* --- Easter (Good Friday – Easter Monday): pastel lights ------------------------------- */
+/* --- Easter (Good Friday – Easter Monday; its own theme, "Dawn Meadow") ------------------- */
 html[data-season~="easter"] {
-  --bulb-1: #f9a8d4;
-  --bulb-2: #fde68a;
-  --bulb-3: #a7f3d0;
-  --bulb-4: #c4b5fd;
+  --season-switcher: url("/images/seasonal/easter-egg.webp");
+  --season-switcher-glow: rgba(240, 190, 90, 0.45);
+}
+@keyframes easter-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+html[data-season~="easter"] .lantern-edge-highlight {
+  --garland-h: 34px;
+  height: var(--garland-h);
+  top: calc(100% - var(--garland-h) * 0.22);
+  z-index: 5;
+  opacity: 1;
+  background: url("/images/seasonal/easter-garland.webp") 0 0 / auto var(--garland-h) repeat-x;
+  animation: easter-glow 3.6s ease-in-out infinite;
+}
+/* In the everyday themes, a soft dark band behind the bunting */
+html[data-season~="easter"]:not([data-theme="easter"]) .lantern-edge-highlight {
+  background:
+    url("/images/seasonal/easter-garland.webp") 0 0 / auto var(--garland-h) repeat-x,
+    linear-gradient(to bottom, transparent 0%, rgba(10, 14, 8, 0.6) 25%, rgba(10, 14, 8, 0.6) 75%, transparent 100%);
+}
+@media (min-width: 900px) {
+  html[data-season~="easter"] .lantern-edge-highlight {
+    --garland-h: 44px;
+  }
 }

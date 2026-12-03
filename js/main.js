@@ -43,6 +43,7 @@
     miasma: 'rgb(140, 50, 180)',
     frost: 'rgb(46, 148, 198)',
     halloween: 'rgb(232, 106, 22)', // only while its season runs (js/theme-init.js, siteSeasons)
+    easter: 'rgb(229, 169, 184)', // only while its season runs
   };
   const EVERYDAY_THEMES = ['default', 'sanctuary', 'miasma', 'frost'];
   // The themes the switcher offers now: the everyday ones, then any season's own theme

@@ -151,12 +151,12 @@ under *Must not change*, or someone will "fix" it.
 - **Purpose:** The site dresses up for Christmas (1 Dec – 5 Jan), New Year's Eve (31 Dec – 1 Jan, layered on Christmas), Halloween (24 Oct – 1 Nov), Lunar New Year (day before to a week after), Easter (Good Friday – Easter Monday, Western date, computed) and the server anniversary (dates to come), without anyone having to switch it on or remove it.
 - **Constraints:** Decided on the device from the date, before the page draws (`html[data-season]`): no network, no flash. Rules are scoped to their season, and season art lives in `images/seasonal/`, left out of the offline precache, so out of season it costs a few KB of CSS and downloads nothing.
 - **Must not change:**
-  - A season's art shows whatever the theme. Its theme (Christmas → Frost, Halloween → Halloween) is switched on at the visitor's first visit of that season, with the theme they had saved; it is put back when the season ends unless they used the theme switcher in the meantime (owner decision 2026-12-03).
-  - Frost stays in the theme switcher all year; Halloween's theme exists only during its season, then falls back to the last everyday theme the visitor chose, or Plague (owner decision 2026-12-03).
+  - A season's art shows whatever the theme. Its theme (Christmas → Frost, Halloween → Halloween, Easter → Easter "Dawn Meadow", owner's choice of Gemini's palettes) is switched on at the visitor's first visit of that season, with the theme they had saved; it is put back when the season ends unless they used the theme switcher in the meantime (owner decision 2026-12-03).
+  - Frost stays in the theme switcher all year; the Halloween and Easter themes exist only during their seasons, then falls back to the last everyday theme the visitor chose, or Plague (owner decision 2026-12-03).
   - Appearance has a "Seasonal themes" switch (on by default; `localStorage` `seasonal-off`). Turning it off removes the art and puts a season-switched theme back at once.
   - Visitors switched to Frost by the earlier Christmas greeting (before this, nothing was saved) go back to Plague after Christmas 2026.
 - **Art:** Gemini makes it; ask for the original on black *and* a copy with the background removed, then run `tools/seasonal-art/merge.py` (keeps the transparency and the glow).
-- **Open questions:** the server anniversary's date; switcher art and garlands for New Year, Lunar New Year, Easter and the anniversary (they use coloured light strings until then).
+- **Open questions:** the server anniversary's date; switcher art and garlands for New Year, Lunar New Year and the anniversary (they use coloured light strings until then).
 
 ## Calendar & event management
 - **Purpose:** Displays the 28-day Kingdom War & Capitol rotation cycle alongside global and alliance-scoped operations (`calendar.html`, `/calendar`).
