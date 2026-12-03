@@ -272,7 +272,9 @@ FILLS = {
     'fairy-lights': (48, 30, '', 2.4, (0, 0), 1.25, 'strings of lights; with a colour map the colours chase along them', 1),
     'snowdrift': (60, 76, '', 12, (0, 0), 1.2, 'snow in two layers, and a drift that builds up and melts back', 1),
     'baubles': (44, 42, '', 6.4, (0, 0), 1.2, 'baubles sway on their strings, out of step, each with a glint', 1),
-    'fireworks': (52, 40, burst(13, 12, 7) + burst(38, 28, 6, .8, 8) + burst(42, 7, 3.5, .6, 8), 7, (0, -1), 1.3, 'bursts rise slowly', 1.3),
+    'confetti': (61, 73, '', 24, (0, 0), 1.25, 'confetti in four layers, each falling and fluttering at its own pace', 1),
+    'glitter': (50, 36, '', 3.2, (0, 0), 1.3, 'a still field of sparkles; with a colour map a band of light sweeps across', 1),
+    'streamers': (60, 36, '', 9, (0, 0), 1.15, 'wavy ribbons drift down and across', 1),
     'bats': (56, 36, bat(13, 10, 1.4) + bat(38, 25, 1.1, .85) + bat(47, 8, .8, .65), 6, (-1, 0), 1.2, 'bats flit across', 1),
     'pumpkins': (56, 36, pumpkin(10, 13, 1.3) + pumpkin(31, 25, 1.1, .85) + pumpkin(47, 12, .9, .7), 8, (1, 0), 1.1, 'pumpkins roll along', 1),
     'webs': (46, 34, web(10, 10, 9) + web(35, 26, 7, .7), 16, (0, 1), 1.25, 'cobwebs drift down slowly', 1.25),
@@ -309,6 +311,9 @@ SLOTS = [('toggle', ':is(.toggle-btn, .draft-btn)'), ('primary', '.btn-primary')
 TONES = {
     'season-holly': ('#16a34a', '#ef4444', '#facc15'),
     'season-candy': ('#f8fafc', '#ef4444', '#f9a8d4'),
+    'season-newyear': ('#eab308', '#ffffff', '#fde68a'),
+    'season-midnight': ('#6366f1', '#f8fafc', '#fbbf24'),
+    'silver': ('#94a3b8', '#ffffff', '#e2e8f0'),
     'frost-blue': ('#7dd3fc', '#ffffff', '#bae6fd'),
     'lantern': ('#f59e0b', '#fde047', '#fef3c7'),
 }
@@ -325,8 +330,13 @@ SW = Path(__file__).resolve().parents[2] / '_css/style/86-switch-fx.css'
 def switch_block(name):
     """The everyday switch rule for a fill (86-switch-fx.css), to copy for its Christmas twin"""
     text = SW.read_text()
-    start = text.index(f'[data-switch-fx="{name}"] {{\n  --fx-img:')
-    return text[start:text.index('\n}', start)].split('{\n', 1)[1]
+    head, start = f'[data-switch-fx="{name}"] {{\n', 0
+    while True:  # the rule that draws the switch: the one with its own --fx-img
+        start = text.index(head, start)
+        block = text[start:text.index('\n}', start)]
+        if '--fx-img:' in block:
+            return block.split('{\n', 1)[1]
+        start += 1
 
 
 def alternate(points, w, h, tones=('hi', 'trim')):
@@ -340,6 +350,15 @@ def tiled(layers, size, frm, to):
     return [(img, size, frm, to) for img in layers]
 
 
+def everyday_circles(name):
+    # the circles of an everyday fill's first wide layer (86-switch-fx.css), for its seasonal twin's map
+    text = SW.read_text()
+    i = text.index(f'--fill-{name}-img:')
+    first = __import__('urllib.parse', fromlist=['unquote']).unquote(text[i:text.index('), url(', i)])
+    return [(float(x), float(y), float(r)) for x, y, r in re.findall(r"<circle cx='([-\d.]+)' cy='([-\d.]+)' r='([-\d.]+)'", first)]
+
+
+BUBBLES = everyday_circles('bubbles')
 CRYSTAL = [(20.0, 23.4, 3.3), (79.1, 14.0, 2.69), (36.4, -0.4, 2.45), (36.4, 58.6, 2.45), (60.1, 47.3, 2.89), (59.2, 23.0, 3.05),
            (91.7, 34.1, 3.24), (9.3, 3.6, 2.24), (9.3, 62.6, 2.24), (36.8, 37.7, 2.5), (82.3, 52.6, 2.74)]
 FLURRY = [(2.8, -1.7, 1.31), (2.8, 51.3, 1.31), (91.8, -1.7, 1.31), (91.8, 51.3, 1.31), (17.3, -0.3, 1.56), (17.3, 52.7, 1.56), (84.3, 13.7, 1.48),
@@ -356,6 +375,85 @@ def presents_map():
         ribbons.append(f'linear-gradient(90deg, transparent {n(bx - .6)}px, {{trim}} {n(bx - .6)}px {n(bx + .6)}px, transparent {n(bx + .6)}px)')
         ribbons.append(f'linear-gradient(180deg, transparent {n(by - .6)}px, {{trim}} {n(by - .6)}px {n(by + .6)}px, transparent {n(by + .6)}px)')
     return bows + tiled(ribbons + [BASE], '52px 36px', '0 0', '0 36px')
+
+
+
+def lerp(a, b):
+    # '0 0' -> '72px 0' as a position at t
+    pa, pb = a.split(), b.split()
+
+    def at(t):
+        out = []
+        for x, y in zip(pa, pb):
+            unit = re.sub(r'[-\d.]', '', y) or re.sub(r'[-\d.]', '', x)
+            out.append(n(float(re.sub(r'[^-\d.]', '', x)) * (1 - t) + float(re.sub(r'[^-\d.]', '', y)) * t) + unit)
+        return ' '.join(out)
+    return at
+
+
+# ---- New Year (owner, 2026-12-03): confetti, glitter and streamers -------------------------------
+# Confetti: four sparse layers, each with its own tile, fall speed and two-rhythm flutter, so no two
+# pieces move in step. With a colour map they fall through a still pattern of the three tones, so
+# they flash between them as they tumble.
+_crnd = __import__('random').Random(3)
+
+
+def confetti_bits(w, h, k):
+    out = ''
+    for _ in range(k):
+        x, y, a = _crnd.uniform(4, w - 4), _crnd.uniform(4, h - 4), _crnd.uniform(0, 180)
+        kind = _crnd.random()
+        rot = f"transform='rotate({n(a)} {n(x)} {n(y)})'"
+        if kind < .6:
+            ln, th = _crnd.uniform(2.4, 3.8), _crnd.uniform(1, 1.5)
+            out += f"<rect x='{n(x - ln / 2)}' y='{n(y - th / 2)}' width='{n(ln)}' height='{n(th)}' rx='.3' {rot} fill='white'/>"
+        elif kind < .85:
+            q = _crnd.uniform(1.6, 2.2)
+            out += f"<rect x='{n(x - q / 2)}' y='{n(y - q / 2)}' width='{n(q)}' height='{n(q)}' {rot} fill='white'/>"
+        else:
+            out += f"<path d='M{n(x - 2)} {n(y)} q1 -1.6 2 0 t2 0' fill='none' stroke='white' stroke-width='.9' stroke-linecap='round' {rot}/>"
+    return out
+
+
+# (tile w, h, pieces, tiles fallen a loop, flutter cycles a loop, flutter px, phase)
+CONFETTI = [(61, 73, 5, 6, 7, 2.6, 0), (47, 59, 4, 5, 9, 2.0, 1.3), (83, 67, 5, 7, 5, 3.4, 2.1), (53, 89, 4, 3, 8, 2.2, 4.0)]
+
+
+def flutter(w, h, k, fall, f, amp, ph):
+    return lambda t: f'{n(amp * math.sin(2 * math.pi * f * t + ph) + .6 * amp * math.sin(2 * math.pi * (2 * f + 1) * t + 2 * ph))}px {n(h * fall * t)}px'
+
+
+# Glitter: a still field of tiny four-point sparkles; with a colour map a band of light sweeps across
+# and they flash as it passes (without one, they breathe)
+def sparkle(x, y, s):
+    return (f"<path d='M{n(x)} {n(y - 2 * s)}L{n(x + .5 * s)} {n(y - .5 * s)}L{n(x + 2 * s)} {n(y)}L{n(x + .5 * s)} {n(y + .5 * s)}"
+            f"L{n(x)} {n(y + 2 * s)}L{n(x - .5 * s)} {n(y + .5 * s)}L{n(x - 2 * s)} {n(y)}L{n(x - .5 * s)} {n(y - .5 * s)}Z' fill='white'/>")
+
+
+GLITTER = ''.join(sparkle(_crnd.uniform(3, 47), _crnd.uniform(3, 33), _crnd.uniform(.6, 1.4)) for _ in range(16))
+GLINT_TIMES = [0, .2, .3, .4, .5, .6, .7, 1]
+
+
+def glint(t):
+    # parked off to the right, crosses (eased), then waits off to the left
+    u = min(1, max(0, (t - .2) / .5))
+    return f'{n(100 - 100 * u * u * (3 - 2 * u))}% 0'
+
+
+# Streamers: wavy ribbons drifting down and across, each in its own tone
+def streamer(y, amp, ph, sw):
+    pts = ' '.join(f'{x},{n(y + amp * math.sin(2 * math.pi * x / 60 + ph))}' for x in range(0, 61, 3))
+    return f"<polyline points='{pts}' fill='none' stroke='white' stroke-width='{sw}' stroke-linecap='round'/>"
+
+
+STREAMERS = streamer(6, 2.6, 0, 1.6) + streamer(18, 2.2, 2, 1.3) + streamer(30, 2.8, 4, 1.5)
+
+PLAIN.update({
+    'confetti': ([(svg(w, h, confetti_bits(w, h, k)), f'{w}px {h}px', 'repeat', flutter(w, h, k, fall, f, amp, ph))
+                  for w, h, k, fall, f, amp, ph in CONFETTI], 24, [round(i / 48, 5) for i in range(49)]),
+    'glitter': ([(svg(50, 36, GLITTER), '50px 36px', 'repeat', STILL)], 3.2, [0, 1]),
+    'streamers': ([(svg(60, 36, STREAMERS), '60px 36px', 'repeat', lerp('0 0', '-120px 36px'))], 9, [0, 1]),
+})
 
 
 # name: {'wide': ..., 'sw': ... (the switch's own tile, if it has one)}, each:
@@ -381,6 +479,17 @@ MAPS = {
                            f'{BW}px {BH}px', (lambda g: lambda t: f'{n(sway(g, t) + 1.4 * math.sin(2 * math.pi * t + 1))}px 0')(g), None) for x, l, r, _, g in BAUBLES]
                          + [(spot(x, l + 1.6 + r, r + .3, tone), f'{BW}px {BH}px', (lambda g: lambda t: f'{n(sway(g, t))}px 0')(g), None) for x, l, r, tone, g in BAUBLES]
                          + [(BASE.replace('base', 'trim'), 'auto', '0 0', '0 0')], None, None, 6.4, None)},
+    # the pieces tumble through a still pattern of the three tones (the map doesn't move)
+    'confetti': {'wide': ([('repeating-linear-gradient(62deg, {hi} 0 7px, {trim} 7px 14px, {base} 14px 21px)', 'auto', '0 0', '0 0')], None, None, 24, None)},
+    'glitter': {'wide': ([('linear-gradient(115deg, transparent 38%, {hi} 47% 53%, transparent 62%) no-repeat', '300% 100%', glint, None), (BASE, 'auto', '0 0', '0 0')],
+                         None, None, 3.2, None)},
+    'streamers': {'wide': ([('linear-gradient({hi} 0 12px, {trim} 12px 24px, {base} 24px 36px)', '60px 36px', '0 0', '-120px 36px')], None, None, 9, None)},
+    'ny-bubbles': {
+        'sw': ([('radial-gradient(circle, {hi} 0 2.2px, transparent 2.4px)', '11px 14px', '3px 0', '3px -28px'),
+                ('radial-gradient(circle, {trim} 0 1.9px, transparent 2.1px)', '13px 11px', '8px 5px', '8px -17px'), (BASE, 'auto', '0 0', '0 0')],
+               '3px 0, 8px 5px, 1px 3px', '3px -28px, 8px -17px, 1px -24px', 2.8, 'fx-bubbles 2.8s linear infinite'),
+        'wide': (tiled(alternate([(x, y, r + 1.2) for x, y, r in BUBBLES], 83, 59), '83px 59px', '0 0', '0 -59px') + [(BASE, 'auto', '0 0', '0 0')],
+                 '0px 0px, 0px 0px', '0px -59px, 0px -94px', 3.8, 'fx-wide-bubbles 3.8s linear infinite')},
     'xmas-crystal': {
         'sw': (tiled([spot(7, 6.5, 3.7, 'hi'), spot(19, 11.5, 3.1, 'trim'), BASE], '26px 18px', '0 0', '26px 36px'),
                '0px 0px, 0 0', '26px 36px, 0 0', 4.6, 'fx-crystal 4.6s linear infinite'),
@@ -393,7 +502,7 @@ MAPS = {
         'wide': (tiled(alternate([(x, y, r + 1.2) for x, y, r in FLURRY], 89, 53), '89px 53px', '0 0', '89px 159px') + [(BASE, 'auto', '0 0', '0 0')],
                  '0px 0px, 0px 0px', '89px 159px, -71px 129px', 6.4, 'fx-wide-flurry 6.4s linear infinite')},
 }
-BREATHE = {'fairy-lights': 'fx-breathe 2.4s ease-in-out infinite alternate', 'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
+BREATHE = {'glitter': 'fx-breathe 2.2s ease-in-out infinite alternate', 'fairy-lights': 'fx-breathe 2.4s ease-in-out infinite alternate', 'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
 
 
 def map_spec(name, ctx):
@@ -407,23 +516,13 @@ def map_vars(c, tp, name, ctx, plain):
     tones = {t: f'var(--{tp}-tone-{t})' for t in ('base', 'hi', 'trim')}
     kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' and 'sw' in MAPS[name] else '')
     extra = (f', {BREATHE[name]}' if name in BREATHE else '') + grow_anim(name, f'fx-map-{name}-grow')
+    if name in STATIC_MAPS:
+        return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
+                f'  --{c}-msize: {on}{", ".join(at(sz, 0) for _, sz, _, _ in layers)};']
     return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
             f'  --{c}-msize: {on}{", ".join(at(sz, 0) for _, sz, _, _ in layers)};',
             f'  --{c}-mapanim: {on}{kf} {secs}s linear infinite{extra};',
             f'  --{c}-anim: var(--{c}-mapanim, {plain});']
-
-
-def lerp(a, b):
-    # '0 0' -> '72px 0' as a position at t
-    pa, pb = a.split(), b.split()
-
-    def at(t):
-        out = []
-        for x, y in zip(pa, pb):
-            unit = re.sub(r'[-\d.]', '', y) or re.sub(r'[-\d.]', '', x)
-            out.append(n(float(re.sub(r'[^-\d.]', '', x)) * (1 - t) + float(re.sub(r'[^-\d.]', '', y)) * t) + unit)
-        return ' '.join(out)
-    return at
 
 
 def at(v, t):
@@ -466,8 +565,15 @@ def grow_anim(name, kf):
     return f', {kf} {PLAIN[name][1]}s linear infinite' if name in GROW else ''
 
 
+
+STATIC_MAPS = {'confetti'}  # maps that don't move: the fill's own animation is enough
+MAP_TIMES = {'glitter': GLINT_TIMES}
+
+
 def map_keyframes(name):
     out = []
+    if name in STATIC_MAPS:
+        return out
     if name in GROW:
         out += grow_keyframes(f'fx-map-{name}-grow', name, MAPS[name]['wide'][0])
     for ctx in MAPS[name]:
@@ -479,7 +585,7 @@ def map_keyframes(name):
             mask, times, msize = [f for *_, f in PLAIN[name][0]], PLAIN[name][2], [l[1] for l in PLAIN[name][0]]
         else:
             mask, times = [lerp(mfrom, mto)], [0, 1]
-        times = sorted(set(times) | ({0, 1}))
+        times = sorted(set(times) | {0, 1} | set(MAP_TIMES.get(name, [])))
         out += keyframes(kf, times, mask, bg, msize, [l[1] for l in layers])
     return out
 
@@ -502,7 +608,7 @@ css = ['/* Generated by tools/seasonal-fills/build.py: edit that, not this. */',
 for name, (w0, h0, body, secs, (mx, my), boost, note, k) in FILLS.items():
     w, h = round(w0 * k), round(h0 * k)
     anim = f'fx-season-{name} {secs}s linear infinite'
-    if name in ('fireworks', 'fairy-lights'):
+    if name in ('fairy-lights', 'glitter'):
         anim += ', fx-breathe 1.9s ease-in-out infinite alternate'
     if name in PLAIN:
         layers, _, times = PLAIN[name]
@@ -543,14 +649,14 @@ for name, (grad, st, tr, em, fg, bd) in COLOURS.items():
             f'  --paint-{name}-track: {tr};', f'  --paint-{name}-fg: {fg};', f'  --paint-{name}-border: {bd};', '}',
             slot_selector('paint', name) + ' {', f'  --el-paint: var(--paint-{name});', f'  --el-strength: var(--paint-{name}-strength, 0.78);',
             f'  --el-track: var(--paint-{name}-track, initial);', f'  --el-fg: var(--paint-{name}-fg);', f'  --el-border: var(--paint-{name}-border);', '}', '']
-# Christmas twins of two everyday fills: the same shapes, with a colour map
-for name, base in (('xmas-crystal', 'crystal'), ('xmas-flurry', 'flurry')):
+# Seasonal twins of everyday fills: the same shapes, with a colour map (Christmas, New Year)
+for name, base in (('xmas-crystal', 'crystal'), ('xmas-flurry', 'flurry'), ('ny-bubbles', 'bubbles')):
     plain_sw, plain_w = MAPS[name]['sw'][4], MAPS[name]['wide'][4]
     if name in BREATHE:
         plain_sw += ', ' + BREATHE[name]
         plain_w += ', ' + BREATHE[name]
     sw = '\n'.join(l for l in switch_block(base).split('\n') if not l.strip().startswith('--fx-anim'))
-    css += [f'/* {name}: {base} with a colour map (Christmas) */', f'[data-switch-fx="{name}"] {{', sw.rstrip()]
+    css += [f'/* {name}: {base} with a colour map */', f'[data-switch-fx="{name}"] {{', sw.rstrip()]
     css += map_vars('fx', 'fx', name, 'sw', plain_sw)
     for v in ('img', 'size', 'repeat', 'pos', 'comp', 'wcomp', 'boost'):
         css.append(f'  --wfx-{v}: var(--fill-{base}-{v});')
@@ -559,6 +665,120 @@ for name, base in (('xmas-crystal', 'crystal'), ('xmas-flurry', 'flurry')):
     for v in ('img', 'size', 'repeat', 'pos', 'comp', 'wcomp', 'filter', 'boost', 'oscale'):
         css.append(f'  --el-{v}: var(--fill-{base}-{v});')
     css += map_vars('el', 'el', name, 'wide', plain_w) + ['}', *map_keyframes(name), '']
+# ---- Fireworks (owner, 2026-12-03): frame by frame ----------------------------------------------
+# A rocket climbs, the shell bursts, and the sparks fly out at the same size, slow, fall under
+# gravity and fade. Each burst is a strip of frames stacked far apart (more than any element is
+# tall), so only the frame in use is ever over the element; the strip is stepped one frame at a
+# time. All bursts start on a shared grid of frame times, so one set of keyframes with steps()
+# moves every running burst together, evenly. With a colour map each burst is white-hot at the
+# core and takes the colouring's tones further out.
+def p1(v):
+    return f'{v:.1f}'.rstrip('0').rstrip('.')
+
+
+def burst_frames(s, rmax, dot, drop, seed, nb=22):
+    rr = __import__('random').Random(seed)
+    rays = [(i * 2 * math.pi / 24 + rr.uniform(-.12, .12), rr.uniform(.5, 1)) for i in range(24)]
+    frames, c = [], s / 2
+    for k in range(3):  # the rocket, climbing to the centre
+        y = s - (s / 2) * (k + 1) / 3
+        frames.append(f"<path d='M{p1(c)} {p1(y + s * .14)}V{p1(y)}' stroke='white' stroke-opacity='.45' stroke-width='{p1(dot * .9)}' stroke-linecap='round'/>"
+                      f"<path d='M{p1(c)} {p1(y)}h0' stroke='white' stroke-width='{p1(dot * 1.9)}' stroke-linecap='round'/>")
+    for k in range(nb):
+        u = k / (nb - 1)
+        dots = streaks = ''
+        for i, (a, sp) in enumerate(rays):
+            if k > nb * .6 and (i + k // 2) % 3 == 0:  # a few sparks go out early: a twinkle as they fade
+                continue
+            r, dy = rmax * sp * (1 - (1 - u) ** 2.4), drop * u * u
+            x, y = c + r * math.cos(a), c + r * math.sin(a) + dy
+            dots += f'M{p1(x)} {p1(y)}h0'
+            if k < nb // 2:  # a short streak behind each spark while it's fast
+                r2 = r * .78
+                streaks += f'M{p1(c + r2 * math.cos(a))} {p1(c + r2 * math.sin(a) + dy * .8)}L{p1(x)} {p1(y)}'
+        out = f"<g opacity='{n(min(1, 1.15 * (1 - u) ** .75))}' stroke='white' stroke-linecap='round'>"
+        if k == 0:
+            out += f"<path d='M{p1(c)} {p1(c)}h0' stroke-width='{p1(dot * 6)}' stroke-opacity='.8'/>"
+        if streaks:
+            out += f"<path d='{streaks}' stroke-opacity='.45' stroke-width='{p1(dot * .8)}'/>"
+        frames.append(out + f"<path d='{dots}' stroke-width='{p1(dot * 2)}'/></g>")
+    return frames
+
+
+FW_SP, FW_TICK, FW_TICKS = 170, .044, 75           # frame spacing; a frame's time; frames a loop (3.3s)
+FW_BURSTS = [(.14, .4, 0), (.72, .32, 16), (.44, .62, 33), (.9, .7, 48), (.3, .22, 61)]  # x, y, start (frames)
+FW_SIZES = {'wide': (84, 34, 1.4, 10), 'sw': (28, 11, .7, 3.5)}  # frame size, burst radius, spark, drop
+
+
+def fw_strip(ctx):
+    s, rmax, dot, drop = FW_SIZES[ctx]
+    frames = burst_frames(s, rmax, dot, drop, 11)
+    body = ''.join(f"<g transform='translate(0 {i * FW_SP})'>{f}</g>" for i, f in enumerate(frames))
+    return svg(s, (len(frames) + 1) * FW_SP, body), len(frames)
+
+
+def fw_css(ctx):
+    s, rmax, dot, drop = FW_SIZES[ctx]
+    img, nf = fw_strip(ctx)
+    h = (nf + 1) * FW_SP
+
+    def pos(px, py, k):  # frame k of the strip, centred at (px, py) of the element; k = nf is the empty slot
+        return f'calc({n(px * 100)}% + {n(px * s - s / 2)}px) calc({n(py * 100)}% + {n(py * h - k * FW_SP - s / 2)}px)'
+
+    def frame(start, tick):
+        d = (tick - start) % FW_TICKS
+        return d if d < nf else nf
+
+    def stop(tick, frames, steps=None):
+        pct = n(tick / FW_TICKS * 100)
+        m = ', '.join(pos(px, py, k) for (px, py, _), k in zip(FW_BURSTS, frames))
+        tf = f' animation-timing-function: steps({steps}, end);' if steps else ''
+        return f'  {pct}% {{ -webkit-mask-position: {m}; mask-position: {m};{tf} }}'
+
+    starts = sorted({st % FW_TICKS for _, _, st in FW_BURSTS})
+    bounds = sorted({0, FW_TICKS} | set(starts) | {(st + nf) % FW_TICKS for st in starts})
+    kf = f'fx-season-fireworks{"-sw" if ctx == "sw" else ""}'
+    out = [f'@keyframes {kf} {{']
+    for a, b in zip(bounds, bounds[1:]):
+        out.append(stop(a, [frame(st, a) for _, _, st in FW_BURSTS], b - a))
+        # just before a burst starts it is still empty, and the others have stepped to their frame at b
+        if any(st % FW_TICKS == b % FW_TICKS for _, _, st in FW_BURSTS):
+            pre = [nf if st % FW_TICKS == b % FW_TICKS else frame(st, b) for _, _, st in FW_BURSTS]
+            out.append(stop(b - .01, pre).replace(f'{n((b - .01) / FW_TICKS * 100)}%', f'{n(b / FW_TICKS * 100 - .01)}%'))
+    out.append(stop(FW_TICKS, [frame(st, FW_TICKS) for _, _, st in FW_BURSTS]))
+    out.append('}')
+    idle = ', '.join(pos(px, py, frame(st, 0)) for px, py, st in FW_BURSTS)
+    bpos = [f'calc({n(px * 100)}% + {n(px * s - s / 2)}px) calc({n(py * 100)}% + {n(py * s - s / 2 + drop * .4)}px)' for px, py, _ in FW_BURSTS]
+    return img, f'{s}px {h}px', idle, f'{kf} {round(FW_TICKS * FW_TICK, 2)}s linear infinite', out, bpos, s
+
+
+def fw_map(tp, bpos, s):
+    on = f'var(--{tp}-tone-on)'
+    t = {k: f'var(--{tp}-tone-{k})' for k in ('base', 'hi', 'trim')}
+    layers = [f"radial-gradient(closest-side, {t['hi']} 0 30%, {t['trim']} 62%, {t['base']} 100%) {p} no-repeat" for p in bpos]
+    return [f'  --{tp if tp == "el" else "X"}-map: {", ".join(layers + [f"linear-gradient({t["base"]}, {t["base"]})"])};',
+            f'  --{tp if tp == "el" else "X"}-msize: {on}{", ".join([f"{s}px {s}px"] * len(bpos) + ["auto"])};']
+
+
+fw_w, fw_s = fw_css('wide'), fw_css('sw')
+nb = len(FW_BURSTS)
+css += ['/* fireworks: rockets climb and burst, the sparks spread, fall and fade (frame by frame) */', ':root {',
+        f'  --fw-strip: {fw_w[0]};', f'  --fw-strip-sw: {fw_s[0]};',
+        f'  --fill-fireworks-img: {", ".join(["var(--fw-strip)"] * nb)};', f'  --fill-fireworks-size: {fw_w[1]};',
+        '  --fill-fireworks-repeat: no-repeat;', f'  --fill-fireworks-pos: {fw_w[2]};', f'  --fill-fireworks-anim: {fw_w[3]};',
+        '  --fill-fireworks-comp: add;', '  --fill-fireworks-wcomp: source-over;', '  --fill-fireworks-filter: none;',
+        '  --fill-fireworks-boost: 1.35;', '  --fill-fireworks-oscale: 1;', '}', *fw_w[4], *fw_s[4],
+        '[data-switch-fx="fireworks"] {', '  --fx-display: block;',
+        f'  --fx-img: {", ".join(["var(--fw-strip-sw)"] * nb)};', f'  --fx-size: {fw_s[1]};', '  --fx-repeat: no-repeat;',
+        f'  --fx-pos: {fw_s[2]};', f'  --fx-anim: {fw_s[3]};', '  --fx-boost: 1.35;']
+css += [l.replace('--X-', '--fx-') for l in fw_map('fx', fw_s[5], fw_s[6])]
+for v in ('img', 'size', 'repeat', 'pos', 'anim', 'comp', 'wcomp', 'boost'):
+    css.append(f'  --wfx-{v}: var(--fill-fireworks-{v});')
+css += [l.replace('--X-', '--wfx-') for l in fw_map('fx', fw_w[5], fw_w[6])]
+css += ['}', slot_selector('fx', 'fireworks') + ' {', '  --el-display: block;', '  --el-op: initial;']
+for v in ('img', 'size', 'repeat', 'pos', 'anim', 'comp', 'wcomp', 'filter', 'boost', 'oscale'):
+    css.append(f'  --el-{v}: var(--fill-fireworks-{v});')
+css += fw_map('el', fw_w[5], fw_w[6]) + ['}', '']
 for name, (b, hi, trim) in TONES.items():
     vals = lambda p: [f'  --{p}-tone-on: ;', f'  --{p}-tone-base: {b}; --{p}-tone-hi: {hi}; --{p}-tone-trim: {trim};']
     css += [f'/* {name}: tones for colour maps */', f'[data-switch-paint="{name}"] {{', *vals('fx'), '}',

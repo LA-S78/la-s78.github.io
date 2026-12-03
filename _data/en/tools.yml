@@ -1469,6 +1469,10 @@ user_dashboard:
   fx_fairy_lights: "Fairy Lights"
   fx_snowdrift: Snowdrift
   fx_baubles: Baubles
+  fx_ny_bubbles: "Bubbles"
+  fx_confetti: Confetti
+  fx_glitter: Glitter
+  fx_streamers: Streamers
   fx_stars: "Stars"
   fx_candy: "Candy stripes"
   fx_fireworks: "Fireworks"
