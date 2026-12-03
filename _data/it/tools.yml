@@ -1328,22 +1328,22 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard utente
+  page_title: Dashboard Utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento animato e il suo colore. Salvato su questo dispositivo.'
+  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   try_it: Prova
   fill: Riempimento
   colour: Colore
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha consentito al sito di salvare.
-  fx_still: Fermo
+  not_saved: Questo browser non ha permesso al sito di salvare.
+  fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
@@ -1357,23 +1357,23 @@ user_dashboard:
   fx_caustic: Caustica
   fx_sweep: Scia luminosa
   fx_random: Casuale
-  fx_flame_flow: Fuoco pressurizzato
-  fx_smoke_flow: Fumo pressurizzato
-  fx_ember_swirl: Braci vorticose
-  fx_flurry: Turbine leggero
-  fx_blizzard: Raffica di bufera
-  fx_crystal: Cristallo di gelo
-  fx_drift: Cumulo di polvere
+  fx_flame_flow: Fuoco in pressione
+  fx_smoke_flow: Fumo in pressione
+  fx_ember_swirl: Braci vorticanti
+  fx_flurry: Fioccata leggera
+  fx_blizzard: Raffica di tormenta
+  fx_crystal: Cristallo di ghiaccio
+  fx_drift: Cumuli di neve
   fx_radar: Ping radar
-  fx_spores: Spore di piaga
+  fx_spores: Spore della peste
   fx_static: Interferenza radio
   fx_molten: Fuso
-  fx_ashfall: Caduta di cenere
+  fx_ashfall: Pioggia di cenere
   group_fire: Fuoco e Fumo
-  group_tactical: Tattico e Piaga
+  group_tactical: Tattico e Peste
   group_energy: Energia e Impulso
   group_snow: Neve e Inverno
-  group_water: Base e Acqua
+  group_water: Elementi base e Acqua
   paint_random: Casuale
   paint_grad: Gradiente
   paint_light: Tema chiaro
@@ -1391,11 +1391,11 @@ user_dashboard:
   paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Attivazioni barra strumenti
+  el_toggle: Attivatori barra strumenti
   el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile tema
+  link_elements: Blocca su uno stile di tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito

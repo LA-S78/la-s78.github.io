@@ -1335,17 +1335,17 @@ user_dashboard:
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitenin anahtarları ve düğmeleri açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
+  appearance_intro: 'Sitedeki anahtarların ve düğmelerin açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
   try_it: Dene
-  fill: Doldur
+  fill: Dolgu
   colour: Renk
   default: Varsayılan
   reset: Varsayılan
-  saved: Bu cihazda kaydedildi.
+  saved: Bu cihazda kayıtlı.
   not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
   fx_bubbles: Baloncuklar
-  fx_heartbeat: Nabız
+  fx_heartbeat: Kalp Atışı
   fx_settle: Çökme
   fx_filament: Fener filamanı
   fx_arc: Canlı ark
@@ -1354,34 +1354,34 @@ user_dashboard:
   fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostikler
-  fx_sweep: Işık süpürme
+  fx_caustic: Kostik
+  fx_sweep: Işık taraması
   fx_random: Rastgele
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
-  fx_ember_swirl: Dönen Korlar
-  fx_flurry: Hafif Kar Fırtınası
-  fx_blizzard: Btipi
+  fx_ember_swirl: Dönen Közler
+  fx_flurry: Hafif Kar Yağışı
+  fx_blizzard: Kar Fırtınası
   fx_crystal: Don Kristali
-  fx_drift: Toz Birikintisi
+  fx_drift: Kar Yığını
   fx_radar: Radar Sinyali
-  fx_spores: Plague Sporları
+  fx_spores: Veba Sporları
   fx_static: Radyo Statik
   fx_molten: Erimiş
   fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
-  group_tactical: Taktik & Plague
+  group_tactical: Taktik & Veba
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
   group_water: Temeller & Su
   paint_random: Rastgele
   paint_grad: Gradyan
-  paint_light: Tema açık
-  paint_dark: Tema koyu
+  paint_light: Tema aydınlık
+  paint_dark: Tema karanlık
   paint_white: Beyaz
   paint_blue: Ark Mavisi
-  paint_blood: Kan kırmızısı
-  paint_ember: Kor Turuncusu
+  paint_blood: Kan Kırmızısı
+  paint_ember: Köz Turuncusu
   paint_smoke: Kül & Duman
   paint_frost_blue: Don Mavisi
   paint_silver: Buz Gümüşü
@@ -1391,14 +1391,14 @@ user_dashboard:
   paint_void: Boşluk Menekşesi
   element_label: Öğe
   el_switch: Anahtarlar
-  el_toggle: Araç çubuğu düğmeleri
+  el_toggle: Araç çubuğu açma/kapama
   el_primary: Birincil düğmeler
-  el_nav: Alt gezinme
+  el_nav: Alt navigasyon
   el_pill: Hesap hapı
   link_elements: Tek bir tema stiline kilitle
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle
-  updating_default: Varsayılan güncelleniyor…
+  updating_default: Varsayılan güncelleniyor...
   default_updated: Site varsayılanı güncellendi.
   default_update_failed: Site varsayılanı güncellenemedi.
