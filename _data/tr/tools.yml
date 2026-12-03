@@ -1408,12 +1408,12 @@ user_dashboard:
   fx_pumpkins: Balkabakları
   fx_webs: Örümcek Ağları
   fx_lanterns: Fenerler
-  fx_hanging_lanterns: "Asılı fenerler"
-  fx_firecrackers: "Kestane fişeği"
-  fx_red_envelopes: "Kırmızı zarflar"
-  fx_gold_coins: "Altın paralar"
-  fx_plum_blossom: "Erik çiçeği"
-  fx_dragon_dance: "Ejderha dansı"
+  fx_hanging_lanterns: Asılı fenerler
+  fx_firecrackers: Kestane fişeği
+  fx_red_envelopes: Kırmızı zarflar
+  fx_gold_coins: Altın paralar
+  fx_plum_blossom: Erik çiçeği
+  fx_dragon_dance: Ejderha dansı
   fx_eggs: Yumurtalar
   fx_petals: Çiçeklenme
   paint_season_holly: Çobanpüskülü

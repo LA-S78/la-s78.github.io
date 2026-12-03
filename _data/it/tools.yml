@@ -1408,12 +1408,12 @@ user_dashboard:
   fx_pumpkins: Zucche
   fx_webs: Ragnatele
   fx_lanterns: Lanterne
-  fx_hanging_lanterns: "Lanterne appese"
-  fx_firecrackers: "Petardi"
-  fx_red_envelopes: "Buste rosse"
-  fx_gold_coins: "Monete d'oro"
-  fx_plum_blossom: "Fiori di pruno"
-  fx_dragon_dance: "Danza del drago"
+  fx_hanging_lanterns: Lanterne appese
+  fx_firecrackers: Petardi
+  fx_red_envelopes: Buste rosse
+  fx_gold_coins: Monete d'oro
+  fx_plum_blossom: Fiori di pruno
+  fx_dragon_dance: Danza del drago
   fx_eggs: Uova
   fx_petals: Fiori
   paint_season_holly: Agrifoglio

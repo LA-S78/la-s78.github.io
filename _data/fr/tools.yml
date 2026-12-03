@@ -1408,12 +1408,12 @@ user_dashboard:
   fx_pumpkins: Citrouilles
   fx_webs: Toiles d'araignée
   fx_lanterns: Lanternes
-  fx_hanging_lanterns: "Lanternes suspendues"
-  fx_firecrackers: "Pétards"
-  fx_red_envelopes: "Enveloppes rouges"
-  fx_gold_coins: "Pièces d'or"
-  fx_plum_blossom: "Fleurs de prunier"
-  fx_dragon_dance: "Danse du dragon"
+  fx_hanging_lanterns: Lanternes suspendues
+  fx_firecrackers: Pétards
+  fx_red_envelopes: Enveloppes rouges
+  fx_gold_coins: Pièces d'or
+  fx_plum_blossom: Fleurs de prunier
+  fx_dragon_dance: Danse du dragon
   fx_eggs: Œufs
   fx_petals: Fleurs
   paint_season_holly: Houx
