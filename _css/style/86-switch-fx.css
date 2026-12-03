@@ -1371,1763 +1371,679 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--el-toggle-track, var(--fx-track, var(--card-bg-solid)));
+  background-color: var(--el-track, var(--fx-track, var(--card-bg-solid)));
 }
 :root[data-switch-fx] :is(.toggle-btn.active, .toggle-btn[aria-pressed="true"], .draft-btn[aria-pressed="true"]):not(.ud-fx-demo)::after {
   content: "";
-  display: var(--el-toggle-display, var(--fx-display, block));
+  display: var(--el-display, var(--fx-display, block));
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: calc(min(1, var(--el-toggle-strength, var(--fx-strength, 0.7)) * var(--el-toggle-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-toggle-oscale, var(--fx-o-scale, 1))) * var(--el-toggle-op, 0.52));
-  background: var(--el-toggle-paint, var(--fx-paint));
-  filter: var(--el-toggle-filter, var(--fx-filter, none));
-  -webkit-mask-image: var(--el-toggle-img, var(--wfx-img, var(--fx-img)));
-  mask-image: var(--el-toggle-img, var(--wfx-img, var(--fx-img)));
-  -webkit-mask-size: var(--el-toggle-size, var(--wfx-size, var(--fx-size)));
-  mask-size: var(--el-toggle-size, var(--wfx-size, var(--fx-size)));
-  -webkit-mask-repeat: var(--el-toggle-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  mask-repeat: var(--el-toggle-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  -webkit-mask-position: var(--el-toggle-pos, var(--wfx-pos, var(--fx-pos)));
-  mask-position: var(--el-toggle-pos, var(--wfx-pos, var(--fx-pos)));
-  -webkit-mask-composite: var(--el-toggle-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
-  mask-composite: var(--el-toggle-comp, var(--wfx-comp, var(--fx-composite, add)));
-  animation: var(--el-toggle-anim, var(--wfx-anim, var(--fx-anim)));
+  opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.52));
+  background: var(--el-paint, var(--fx-paint));
+  filter: var(--el-filter, var(--fx-filter, none));
+  -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  -webkit-mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  -webkit-mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  -webkit-mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  -webkit-mask-composite: var(--el-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
+  mask-composite: var(--el-comp, var(--wfx-comp, var(--fx-composite, add)));
+  animation: var(--el-anim, var(--wfx-anim, var(--fx-anim)));
 }
 :root[data-switch-fx] .btn-primary:not(:disabled):not(.ud-fx-demo) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--el-primary-track, var(--fx-track, color-mix(in srgb, var(--accent-color) 32%, var(--nav-bg))));
+  background-color: var(--el-track, var(--fx-track, color-mix(in srgb, var(--accent-color) 32%, var(--nav-bg))));
   border-color: color-mix(in srgb, var(--accent-color) 70%, var(--border-color));
   color: var(--text-main);
 }
 :root[data-switch-fx] .btn-primary:not(:disabled):not(.ud-fx-demo)::after {
   content: "";
-  display: var(--el-primary-display, var(--fx-display, block));
+  display: var(--el-display, var(--fx-display, block));
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: calc(min(1, var(--el-primary-strength, var(--fx-strength, 0.7)) * var(--el-primary-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-primary-oscale, var(--fx-o-scale, 1))) * var(--el-primary-op, 0.52));
-  background: var(--el-primary-paint, var(--fx-paint));
-  filter: var(--el-primary-filter, var(--fx-filter, none));
-  -webkit-mask-image: var(--el-primary-img, var(--wfx-img, var(--fx-img)));
-  mask-image: var(--el-primary-img, var(--wfx-img, var(--fx-img)));
-  -webkit-mask-size: var(--el-primary-size, var(--wfx-size, var(--fx-size)));
-  mask-size: var(--el-primary-size, var(--wfx-size, var(--fx-size)));
-  -webkit-mask-repeat: var(--el-primary-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  mask-repeat: var(--el-primary-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  -webkit-mask-position: var(--el-primary-pos, var(--wfx-pos, var(--fx-pos)));
-  mask-position: var(--el-primary-pos, var(--wfx-pos, var(--fx-pos)));
-  -webkit-mask-composite: var(--el-primary-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
-  mask-composite: var(--el-primary-comp, var(--wfx-comp, var(--fx-composite, add)));
-  animation: var(--el-primary-anim, var(--wfx-anim, var(--fx-anim)));
+  opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.52));
+  background: var(--el-paint, var(--fx-paint));
+  filter: var(--el-filter, var(--fx-filter, none));
+  -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  -webkit-mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  -webkit-mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  -webkit-mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  -webkit-mask-composite: var(--el-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
+  mask-composite: var(--el-comp, var(--wfx-comp, var(--fx-composite, add)));
+  animation: var(--el-anim, var(--wfx-anim, var(--fx-anim)));
 }
 :root[data-switch-fx] footer .nav-item.active:not(.ud-fx-demo) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--el-nav-track, var(--fx-track, color-mix(in srgb, var(--accent-color) 18%, var(--surface-card))));
+  background-color: var(--el-track, var(--fx-track, color-mix(in srgb, var(--accent-color) 18%, var(--surface-card))));
 }
 :root[data-switch-fx] footer .nav-item.active:not(.ud-fx-demo)::after {
   content: "";
-  display: var(--el-nav-display, var(--fx-display, block));
+  display: var(--el-display, var(--fx-display, block));
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: calc(min(1, var(--el-nav-strength, var(--fx-strength, 0.7)) * var(--el-nav-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-nav-oscale, var(--fx-o-scale, 1))) * var(--el-nav-op, 0.50));
-  background: var(--el-nav-paint, var(--fx-paint));
-  filter: var(--el-nav-filter, var(--fx-filter, none));
-  -webkit-mask-image: var(--el-nav-img, var(--wfx-img, var(--fx-img)));
-  mask-image: var(--el-nav-img, var(--wfx-img, var(--fx-img)));
-  -webkit-mask-size: var(--el-nav-size, var(--wfx-size, var(--fx-size)));
-  mask-size: var(--el-nav-size, var(--wfx-size, var(--fx-size)));
-  -webkit-mask-repeat: var(--el-nav-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  mask-repeat: var(--el-nav-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  -webkit-mask-position: var(--el-nav-pos, var(--wfx-pos, var(--fx-pos)));
-  mask-position: var(--el-nav-pos, var(--wfx-pos, var(--fx-pos)));
-  -webkit-mask-composite: var(--el-nav-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
-  mask-composite: var(--el-nav-comp, var(--wfx-comp, var(--fx-composite, add)));
-  animation: var(--el-nav-anim, var(--wfx-anim, var(--fx-anim)));
+  opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.50));
+  background: var(--el-paint, var(--fx-paint));
+  filter: var(--el-filter, var(--fx-filter, none));
+  -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  -webkit-mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  -webkit-mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  -webkit-mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  -webkit-mask-composite: var(--el-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
+  mask-composite: var(--el-comp, var(--wfx-comp, var(--fx-composite, add)));
+  animation: var(--el-anim, var(--wfx-anim, var(--fx-anim)));
 }
 :root[data-switch-fx] .id-pill-wrap:not([data-tier="signed-out"]) .id-pill:not(.ud-fx-demo) {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background-color: var(--el-pill-track, var(--fx-track, color-mix(in srgb, var(--nav-bg) 85%, transparent)));
+  background-color: var(--el-track, var(--fx-track, color-mix(in srgb, var(--nav-bg) 85%, transparent)));
 }
 :root[data-switch-fx] .id-pill-wrap:not([data-tier="signed-out"]) .id-pill:not(.ud-fx-demo)::after {
   content: "";
-  display: var(--el-pill-display, var(--fx-display, block));
+  display: var(--el-display, var(--fx-display, block));
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  opacity: calc(min(1, var(--el-pill-strength, var(--fx-strength, 0.7)) * var(--el-pill-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-pill-oscale, var(--fx-o-scale, 1))) * var(--el-pill-op, 0.50));
-  background: var(--el-pill-paint, var(--fx-paint));
-  filter: var(--el-pill-filter, var(--fx-filter, none));
-  -webkit-mask-image: var(--el-pill-img, var(--wfx-img, var(--fx-img)));
-  mask-image: var(--el-pill-img, var(--wfx-img, var(--fx-img)));
-  -webkit-mask-size: var(--el-pill-size, var(--wfx-size, var(--fx-size)));
-  mask-size: var(--el-pill-size, var(--wfx-size, var(--fx-size)));
-  -webkit-mask-repeat: var(--el-pill-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  mask-repeat: var(--el-pill-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
-  -webkit-mask-position: var(--el-pill-pos, var(--wfx-pos, var(--fx-pos)));
-  mask-position: var(--el-pill-pos, var(--wfx-pos, var(--fx-pos)));
-  -webkit-mask-composite: var(--el-pill-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
-  mask-composite: var(--el-pill-comp, var(--wfx-comp, var(--fx-composite, add)));
-  animation: var(--el-pill-anim, var(--wfx-anim, var(--fx-anim)));
-}
-:root[data-switch-scope="individual"][data-fx-toggle="still"] {
-  --el-toggle-display: none;
-  --el-toggle-op: 0;
-  --el-toggle-anim: none;
-}
-:root[data-switch-scope="individual"][data-fx-toggle="bubbles"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-bubbles-img);
-  --el-toggle-size: var(--fill-bubbles-size);
-  --el-toggle-repeat: var(--fill-bubbles-repeat);
-  --el-toggle-pos: var(--fill-bubbles-pos);
-  --el-toggle-anim: var(--fill-bubbles-anim);
-  --el-toggle-comp: var(--fill-bubbles-comp);
-  --el-toggle-wcomp: var(--fill-bubbles-wcomp);
-  --el-toggle-filter: var(--fill-bubbles-filter);
-  --el-toggle-boost: var(--fill-bubbles-boost);
-  --el-toggle-oscale: var(--fill-bubbles-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="settle"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-settle-img);
-  --el-toggle-size: var(--fill-settle-size);
-  --el-toggle-repeat: var(--fill-settle-repeat);
-  --el-toggle-pos: var(--fill-settle-pos);
-  --el-toggle-anim: var(--fill-settle-anim);
-  --el-toggle-comp: var(--fill-settle-comp);
-  --el-toggle-wcomp: var(--fill-settle-wcomp);
-  --el-toggle-filter: var(--fill-settle-filter);
-  --el-toggle-boost: var(--fill-settle-boost);
-  --el-toggle-oscale: var(--fill-settle-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="waves"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-waves-img);
-  --el-toggle-size: var(--fill-waves-size);
-  --el-toggle-repeat: var(--fill-waves-repeat);
-  --el-toggle-pos: var(--fill-waves-pos);
-  --el-toggle-anim: var(--fill-waves-anim);
-  --el-toggle-comp: var(--fill-waves-comp);
-  --el-toggle-wcomp: var(--fill-waves-wcomp);
-  --el-toggle-filter: var(--fill-waves-filter);
-  --el-toggle-boost: var(--fill-waves-boost);
-  --el-toggle-oscale: var(--fill-waves-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="tide"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-tide-img);
-  --el-toggle-size: var(--fill-tide-size);
-  --el-toggle-repeat: var(--fill-tide-repeat);
-  --el-toggle-pos: var(--fill-tide-pos);
-  --el-toggle-anim: var(--fill-tide-anim);
-  --el-toggle-comp: var(--fill-tide-comp);
-  --el-toggle-wcomp: var(--fill-tide-wcomp);
-  --el-toggle-filter: var(--fill-tide-filter);
-  --el-toggle-boost: var(--fill-tide-boost);
-  --el-toggle-oscale: var(--fill-tide-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="calm"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-calm-img);
-  --el-toggle-size: var(--fill-calm-size);
-  --el-toggle-repeat: var(--fill-calm-repeat);
-  --el-toggle-pos: var(--fill-calm-pos);
-  --el-toggle-anim: var(--fill-calm-anim);
-  --el-toggle-comp: var(--fill-calm-comp);
-  --el-toggle-wcomp: var(--fill-calm-wcomp);
-  --el-toggle-filter: var(--fill-calm-filter);
-  --el-toggle-boost: var(--fill-calm-boost);
-  --el-toggle-oscale: var(--fill-calm-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="ripple"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-ripple-img);
-  --el-toggle-size: var(--fill-ripple-size);
-  --el-toggle-repeat: var(--fill-ripple-repeat);
-  --el-toggle-pos: var(--fill-ripple-pos);
-  --el-toggle-anim: var(--fill-ripple-anim);
-  --el-toggle-comp: var(--fill-ripple-comp);
-  --el-toggle-wcomp: var(--fill-ripple-wcomp);
-  --el-toggle-filter: var(--fill-ripple-filter);
-  --el-toggle-boost: var(--fill-ripple-boost);
-  --el-toggle-oscale: var(--fill-ripple-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="deep"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-deep-img);
-  --el-toggle-size: var(--fill-deep-size);
-  --el-toggle-repeat: var(--fill-deep-repeat);
-  --el-toggle-pos: var(--fill-deep-pos);
-  --el-toggle-anim: var(--fill-deep-anim);
-  --el-toggle-comp: var(--fill-deep-comp);
-  --el-toggle-wcomp: var(--fill-deep-wcomp);
-  --el-toggle-filter: var(--fill-deep-filter);
-  --el-toggle-boost: var(--fill-deep-boost);
-  --el-toggle-oscale: var(--fill-deep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="caustic"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-caustic-img);
-  --el-toggle-size: var(--fill-caustic-size);
-  --el-toggle-repeat: var(--fill-caustic-repeat);
-  --el-toggle-pos: var(--fill-caustic-pos);
-  --el-toggle-anim: var(--fill-caustic-anim);
-  --el-toggle-comp: var(--fill-caustic-comp);
-  --el-toggle-wcomp: var(--fill-caustic-wcomp);
-  --el-toggle-filter: var(--fill-caustic-filter);
-  --el-toggle-boost: var(--fill-caustic-boost);
-  --el-toggle-oscale: var(--fill-caustic-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="sweep"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-sweep-img);
-  --el-toggle-size: var(--fill-sweep-size);
-  --el-toggle-repeat: var(--fill-sweep-repeat);
-  --el-toggle-pos: var(--fill-sweep-pos);
-  --el-toggle-anim: var(--fill-sweep-anim);
-  --el-toggle-comp: var(--fill-sweep-comp);
-  --el-toggle-wcomp: var(--fill-sweep-wcomp);
-  --el-toggle-filter: var(--fill-sweep-filter);
-  --el-toggle-boost: var(--fill-sweep-boost);
-  --el-toggle-oscale: var(--fill-sweep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="filament"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-filament-img);
-  --el-toggle-size: var(--fill-filament-size);
-  --el-toggle-repeat: var(--fill-filament-repeat);
-  --el-toggle-pos: var(--fill-filament-pos);
-  --el-toggle-anim: var(--fill-filament-anim);
-  --el-toggle-comp: var(--fill-filament-comp);
-  --el-toggle-wcomp: var(--fill-filament-wcomp);
-  --el-toggle-filter: var(--fill-filament-filter);
-  --el-toggle-boost: var(--fill-filament-boost);
-  --el-toggle-oscale: var(--fill-filament-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="arc"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-arc-img);
-  --el-toggle-size: var(--fill-arc-size);
-  --el-toggle-repeat: var(--fill-arc-repeat);
-  --el-toggle-pos: var(--fill-arc-pos);
-  --el-toggle-anim: var(--fill-arc-anim);
-  --el-toggle-comp: var(--fill-arc-comp);
-  --el-toggle-wcomp: var(--fill-arc-wcomp);
-  --el-toggle-filter: var(--fill-arc-filter);
-  --el-toggle-boost: var(--fill-arc-boost);
-  --el-toggle-oscale: var(--fill-arc-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="heartbeat"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-heartbeat-img);
-  --el-toggle-size: var(--fill-heartbeat-size);
-  --el-toggle-repeat: var(--fill-heartbeat-repeat);
-  --el-toggle-pos: var(--fill-heartbeat-pos);
-  --el-toggle-anim: var(--fill-heartbeat-anim);
-  --el-toggle-comp: var(--fill-heartbeat-comp);
-  --el-toggle-wcomp: var(--fill-heartbeat-wcomp);
-  --el-toggle-filter: var(--fill-heartbeat-filter);
-  --el-toggle-boost: var(--fill-heartbeat-boost);
-  --el-toggle-oscale: var(--fill-heartbeat-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="flame-flow"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-flame-flow-img);
-  --el-toggle-size: var(--fill-flame-flow-size);
-  --el-toggle-repeat: var(--fill-flame-flow-repeat);
-  --el-toggle-pos: var(--fill-flame-flow-pos);
-  --el-toggle-anim: var(--fill-flame-flow-anim);
-  --el-toggle-comp: var(--fill-flame-flow-comp);
-  --el-toggle-wcomp: var(--fill-flame-flow-wcomp);
-  --el-toggle-filter: var(--fill-flame-flow-filter);
-  --el-toggle-boost: var(--fill-flame-flow-boost);
-  --el-toggle-oscale: var(--fill-flame-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="smoke-flow"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-smoke-flow-img);
-  --el-toggle-size: var(--fill-smoke-flow-size);
-  --el-toggle-repeat: var(--fill-smoke-flow-repeat);
-  --el-toggle-pos: var(--fill-smoke-flow-pos);
-  --el-toggle-anim: var(--fill-smoke-flow-anim);
-  --el-toggle-comp: var(--fill-smoke-flow-comp);
-  --el-toggle-wcomp: var(--fill-smoke-flow-wcomp);
-  --el-toggle-filter: var(--fill-smoke-flow-filter);
-  --el-toggle-boost: var(--fill-smoke-flow-boost);
-  --el-toggle-oscale: var(--fill-smoke-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="ember-swirl"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-ember-swirl-img);
-  --el-toggle-size: var(--fill-ember-swirl-size);
-  --el-toggle-repeat: var(--fill-ember-swirl-repeat);
-  --el-toggle-pos: var(--fill-ember-swirl-pos);
-  --el-toggle-anim: var(--fill-ember-swirl-anim);
-  --el-toggle-comp: var(--fill-ember-swirl-comp);
-  --el-toggle-wcomp: var(--fill-ember-swirl-wcomp);
-  --el-toggle-filter: var(--fill-ember-swirl-filter);
-  --el-toggle-boost: var(--fill-ember-swirl-boost);
-  --el-toggle-oscale: var(--fill-ember-swirl-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="flurry"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-flurry-img);
-  --el-toggle-size: var(--fill-flurry-size);
-  --el-toggle-repeat: var(--fill-flurry-repeat);
-  --el-toggle-pos: var(--fill-flurry-pos);
-  --el-toggle-anim: var(--fill-flurry-anim);
-  --el-toggle-comp: var(--fill-flurry-comp);
-  --el-toggle-wcomp: var(--fill-flurry-wcomp);
-  --el-toggle-filter: var(--fill-flurry-filter);
-  --el-toggle-boost: var(--fill-flurry-boost);
-  --el-toggle-oscale: var(--fill-flurry-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="blizzard"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-blizzard-img);
-  --el-toggle-size: var(--fill-blizzard-size);
-  --el-toggle-repeat: var(--fill-blizzard-repeat);
-  --el-toggle-pos: var(--fill-blizzard-pos);
-  --el-toggle-anim: var(--fill-blizzard-anim);
-  --el-toggle-comp: var(--fill-blizzard-comp);
-  --el-toggle-wcomp: var(--fill-blizzard-wcomp);
-  --el-toggle-filter: var(--fill-blizzard-filter);
-  --el-toggle-boost: var(--fill-blizzard-boost);
-  --el-toggle-oscale: var(--fill-blizzard-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="crystal"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-crystal-img);
-  --el-toggle-size: var(--fill-crystal-size);
-  --el-toggle-repeat: var(--fill-crystal-repeat);
-  --el-toggle-pos: var(--fill-crystal-pos);
-  --el-toggle-anim: var(--fill-crystal-anim);
-  --el-toggle-comp: var(--fill-crystal-comp);
-  --el-toggle-wcomp: var(--fill-crystal-wcomp);
-  --el-toggle-filter: var(--fill-crystal-filter);
-  --el-toggle-boost: var(--fill-crystal-boost);
-  --el-toggle-oscale: var(--fill-crystal-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="drift"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-drift-img);
-  --el-toggle-size: var(--fill-drift-size);
-  --el-toggle-repeat: var(--fill-drift-repeat);
-  --el-toggle-pos: var(--fill-drift-pos);
-  --el-toggle-anim: var(--fill-drift-anim);
-  --el-toggle-comp: var(--fill-drift-comp);
-  --el-toggle-wcomp: var(--fill-drift-wcomp);
-  --el-toggle-filter: var(--fill-drift-filter);
-  --el-toggle-boost: var(--fill-drift-boost);
-  --el-toggle-oscale: var(--fill-drift-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="radar"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-radar-img);
-  --el-toggle-size: var(--fill-radar-size);
-  --el-toggle-repeat: var(--fill-radar-repeat);
-  --el-toggle-pos: var(--fill-radar-pos);
-  --el-toggle-anim: var(--fill-radar-anim);
-  --el-toggle-comp: var(--fill-radar-comp);
-  --el-toggle-wcomp: var(--fill-radar-wcomp);
-  --el-toggle-filter: var(--fill-radar-filter);
-  --el-toggle-boost: var(--fill-radar-boost);
-  --el-toggle-oscale: var(--fill-radar-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="spores"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-spores-img);
-  --el-toggle-size: var(--fill-spores-size);
-  --el-toggle-repeat: var(--fill-spores-repeat);
-  --el-toggle-pos: var(--fill-spores-pos);
-  --el-toggle-anim: var(--fill-spores-anim);
-  --el-toggle-comp: var(--fill-spores-comp);
-  --el-toggle-wcomp: var(--fill-spores-wcomp);
-  --el-toggle-filter: var(--fill-spores-filter);
-  --el-toggle-boost: var(--fill-spores-boost);
-  --el-toggle-oscale: var(--fill-spores-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="static"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-static-img);
-  --el-toggle-size: var(--fill-static-size);
-  --el-toggle-repeat: var(--fill-static-repeat);
-  --el-toggle-pos: var(--fill-static-pos);
-  --el-toggle-anim: var(--fill-static-anim);
-  --el-toggle-comp: var(--fill-static-comp);
-  --el-toggle-wcomp: var(--fill-static-wcomp);
-  --el-toggle-filter: var(--fill-static-filter);
-  --el-toggle-boost: var(--fill-static-boost);
-  --el-toggle-oscale: var(--fill-static-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="molten"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-molten-img);
-  --el-toggle-size: var(--fill-molten-size);
-  --el-toggle-repeat: var(--fill-molten-repeat);
-  --el-toggle-pos: var(--fill-molten-pos);
-  --el-toggle-anim: var(--fill-molten-anim);
-  --el-toggle-comp: var(--fill-molten-comp);
-  --el-toggle-wcomp: var(--fill-molten-wcomp);
-  --el-toggle-filter: var(--fill-molten-filter);
-  --el-toggle-boost: var(--fill-molten-boost);
-  --el-toggle-oscale: var(--fill-molten-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-toggle="ashfall"] {
-  --el-toggle-display: block;
-  --el-toggle-op: 0.52;
-  --el-toggle-img: var(--fill-ashfall-img);
-  --el-toggle-size: var(--fill-ashfall-size);
-  --el-toggle-repeat: var(--fill-ashfall-repeat);
-  --el-toggle-pos: var(--fill-ashfall-pos);
-  --el-toggle-anim: var(--fill-ashfall-anim);
-  --el-toggle-comp: var(--fill-ashfall-comp);
-  --el-toggle-wcomp: var(--fill-ashfall-wcomp);
-  --el-toggle-filter: var(--fill-ashfall-filter);
-  --el-toggle-boost: var(--fill-ashfall-boost);
-  --el-toggle-oscale: var(--fill-ashfall-oscale);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="grad"] {
-  --el-toggle-paint: var(--paint-grad);
-  --el-toggle-strength: var(--paint-grad-strength, 0.78);
-  --el-toggle-track: var(--paint-grad-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="light"] {
-  --el-toggle-paint: var(--paint-light);
-  --el-toggle-strength: var(--paint-light-strength, 0.78);
-  --el-toggle-track: var(--paint-light-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="dark"] {
-  --el-toggle-paint: var(--paint-dark);
-  --el-toggle-strength: var(--paint-dark-strength, 0.78);
-  --el-toggle-track: var(--paint-dark-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="white"] {
-  --el-toggle-paint: var(--paint-white);
-  --el-toggle-strength: var(--paint-white-strength, 0.78);
-  --el-toggle-track: var(--paint-white-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="blue"] {
-  --el-toggle-paint: var(--paint-blue);
-  --el-toggle-strength: var(--paint-blue-strength, 0.78);
-  --el-toggle-track: var(--paint-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="blood"] {
-  --el-toggle-paint: var(--paint-blood);
-  --el-toggle-strength: var(--paint-blood-strength, 0.78);
-  --el-toggle-track: var(--paint-blood-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="ember"] {
-  --el-toggle-paint: var(--paint-ember);
-  --el-toggle-strength: var(--paint-ember-strength, 0.78);
-  --el-toggle-track: var(--paint-ember-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="smoke"] {
-  --el-toggle-paint: var(--paint-smoke);
-  --el-toggle-strength: var(--paint-smoke-strength, 0.78);
-  --el-toggle-track: var(--paint-smoke-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="frost-blue"] {
-  --el-toggle-paint: var(--paint-frost-blue);
-  --el-toggle-strength: var(--paint-frost-blue-strength, 0.78);
-  --el-toggle-track: var(--paint-frost-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="silver"] {
-  --el-toggle-paint: var(--paint-silver);
-  --el-toggle-strength: var(--paint-silver-strength, 0.78);
-  --el-toggle-track: var(--paint-silver-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="toxic"] {
-  --el-toggle-paint: var(--paint-toxic);
-  --el-toggle-strength: var(--paint-toxic-strength, 0.78);
-  --el-toggle-track: var(--paint-toxic-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="lantern"] {
-  --el-toggle-paint: var(--paint-lantern);
-  --el-toggle-strength: var(--paint-lantern-strength, 0.78);
-  --el-toggle-track: var(--paint-lantern-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="phosphor"] {
-  --el-toggle-paint: var(--paint-phosphor);
-  --el-toggle-strength: var(--paint-phosphor-strength, 0.78);
-  --el-toggle-track: var(--paint-phosphor-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="void"] {
-  --el-toggle-paint: var(--paint-void);
-  --el-toggle-strength: var(--paint-void-strength, 0.78);
-  --el-toggle-track: var(--paint-void-track, initial);
-}
-:root[data-switch-scope="individual"][data-fx-primary="still"] {
-  --el-primary-display: none;
-  --el-primary-op: 0;
-  --el-primary-anim: none;
-}
-:root[data-switch-scope="individual"][data-fx-primary="bubbles"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-bubbles-img);
-  --el-primary-size: var(--fill-bubbles-size);
-  --el-primary-repeat: var(--fill-bubbles-repeat);
-  --el-primary-pos: var(--fill-bubbles-pos);
-  --el-primary-anim: var(--fill-bubbles-anim);
-  --el-primary-comp: var(--fill-bubbles-comp);
-  --el-primary-wcomp: var(--fill-bubbles-wcomp);
-  --el-primary-filter: var(--fill-bubbles-filter);
-  --el-primary-boost: var(--fill-bubbles-boost);
-  --el-primary-oscale: var(--fill-bubbles-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="settle"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-settle-img);
-  --el-primary-size: var(--fill-settle-size);
-  --el-primary-repeat: var(--fill-settle-repeat);
-  --el-primary-pos: var(--fill-settle-pos);
-  --el-primary-anim: var(--fill-settle-anim);
-  --el-primary-comp: var(--fill-settle-comp);
-  --el-primary-wcomp: var(--fill-settle-wcomp);
-  --el-primary-filter: var(--fill-settle-filter);
-  --el-primary-boost: var(--fill-settle-boost);
-  --el-primary-oscale: var(--fill-settle-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="waves"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-waves-img);
-  --el-primary-size: var(--fill-waves-size);
-  --el-primary-repeat: var(--fill-waves-repeat);
-  --el-primary-pos: var(--fill-waves-pos);
-  --el-primary-anim: var(--fill-waves-anim);
-  --el-primary-comp: var(--fill-waves-comp);
-  --el-primary-wcomp: var(--fill-waves-wcomp);
-  --el-primary-filter: var(--fill-waves-filter);
-  --el-primary-boost: var(--fill-waves-boost);
-  --el-primary-oscale: var(--fill-waves-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="tide"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-tide-img);
-  --el-primary-size: var(--fill-tide-size);
-  --el-primary-repeat: var(--fill-tide-repeat);
-  --el-primary-pos: var(--fill-tide-pos);
-  --el-primary-anim: var(--fill-tide-anim);
-  --el-primary-comp: var(--fill-tide-comp);
-  --el-primary-wcomp: var(--fill-tide-wcomp);
-  --el-primary-filter: var(--fill-tide-filter);
-  --el-primary-boost: var(--fill-tide-boost);
-  --el-primary-oscale: var(--fill-tide-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="calm"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-calm-img);
-  --el-primary-size: var(--fill-calm-size);
-  --el-primary-repeat: var(--fill-calm-repeat);
-  --el-primary-pos: var(--fill-calm-pos);
-  --el-primary-anim: var(--fill-calm-anim);
-  --el-primary-comp: var(--fill-calm-comp);
-  --el-primary-wcomp: var(--fill-calm-wcomp);
-  --el-primary-filter: var(--fill-calm-filter);
-  --el-primary-boost: var(--fill-calm-boost);
-  --el-primary-oscale: var(--fill-calm-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="ripple"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-ripple-img);
-  --el-primary-size: var(--fill-ripple-size);
-  --el-primary-repeat: var(--fill-ripple-repeat);
-  --el-primary-pos: var(--fill-ripple-pos);
-  --el-primary-anim: var(--fill-ripple-anim);
-  --el-primary-comp: var(--fill-ripple-comp);
-  --el-primary-wcomp: var(--fill-ripple-wcomp);
-  --el-primary-filter: var(--fill-ripple-filter);
-  --el-primary-boost: var(--fill-ripple-boost);
-  --el-primary-oscale: var(--fill-ripple-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="deep"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-deep-img);
-  --el-primary-size: var(--fill-deep-size);
-  --el-primary-repeat: var(--fill-deep-repeat);
-  --el-primary-pos: var(--fill-deep-pos);
-  --el-primary-anim: var(--fill-deep-anim);
-  --el-primary-comp: var(--fill-deep-comp);
-  --el-primary-wcomp: var(--fill-deep-wcomp);
-  --el-primary-filter: var(--fill-deep-filter);
-  --el-primary-boost: var(--fill-deep-boost);
-  --el-primary-oscale: var(--fill-deep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="caustic"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-caustic-img);
-  --el-primary-size: var(--fill-caustic-size);
-  --el-primary-repeat: var(--fill-caustic-repeat);
-  --el-primary-pos: var(--fill-caustic-pos);
-  --el-primary-anim: var(--fill-caustic-anim);
-  --el-primary-comp: var(--fill-caustic-comp);
-  --el-primary-wcomp: var(--fill-caustic-wcomp);
-  --el-primary-filter: var(--fill-caustic-filter);
-  --el-primary-boost: var(--fill-caustic-boost);
-  --el-primary-oscale: var(--fill-caustic-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="sweep"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-sweep-img);
-  --el-primary-size: var(--fill-sweep-size);
-  --el-primary-repeat: var(--fill-sweep-repeat);
-  --el-primary-pos: var(--fill-sweep-pos);
-  --el-primary-anim: var(--fill-sweep-anim);
-  --el-primary-comp: var(--fill-sweep-comp);
-  --el-primary-wcomp: var(--fill-sweep-wcomp);
-  --el-primary-filter: var(--fill-sweep-filter);
-  --el-primary-boost: var(--fill-sweep-boost);
-  --el-primary-oscale: var(--fill-sweep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="filament"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-filament-img);
-  --el-primary-size: var(--fill-filament-size);
-  --el-primary-repeat: var(--fill-filament-repeat);
-  --el-primary-pos: var(--fill-filament-pos);
-  --el-primary-anim: var(--fill-filament-anim);
-  --el-primary-comp: var(--fill-filament-comp);
-  --el-primary-wcomp: var(--fill-filament-wcomp);
-  --el-primary-filter: var(--fill-filament-filter);
-  --el-primary-boost: var(--fill-filament-boost);
-  --el-primary-oscale: var(--fill-filament-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="arc"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-arc-img);
-  --el-primary-size: var(--fill-arc-size);
-  --el-primary-repeat: var(--fill-arc-repeat);
-  --el-primary-pos: var(--fill-arc-pos);
-  --el-primary-anim: var(--fill-arc-anim);
-  --el-primary-comp: var(--fill-arc-comp);
-  --el-primary-wcomp: var(--fill-arc-wcomp);
-  --el-primary-filter: var(--fill-arc-filter);
-  --el-primary-boost: var(--fill-arc-boost);
-  --el-primary-oscale: var(--fill-arc-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="heartbeat"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-heartbeat-img);
-  --el-primary-size: var(--fill-heartbeat-size);
-  --el-primary-repeat: var(--fill-heartbeat-repeat);
-  --el-primary-pos: var(--fill-heartbeat-pos);
-  --el-primary-anim: var(--fill-heartbeat-anim);
-  --el-primary-comp: var(--fill-heartbeat-comp);
-  --el-primary-wcomp: var(--fill-heartbeat-wcomp);
-  --el-primary-filter: var(--fill-heartbeat-filter);
-  --el-primary-boost: var(--fill-heartbeat-boost);
-  --el-primary-oscale: var(--fill-heartbeat-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="flame-flow"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-flame-flow-img);
-  --el-primary-size: var(--fill-flame-flow-size);
-  --el-primary-repeat: var(--fill-flame-flow-repeat);
-  --el-primary-pos: var(--fill-flame-flow-pos);
-  --el-primary-anim: var(--fill-flame-flow-anim);
-  --el-primary-comp: var(--fill-flame-flow-comp);
-  --el-primary-wcomp: var(--fill-flame-flow-wcomp);
-  --el-primary-filter: var(--fill-flame-flow-filter);
-  --el-primary-boost: var(--fill-flame-flow-boost);
-  --el-primary-oscale: var(--fill-flame-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="smoke-flow"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-smoke-flow-img);
-  --el-primary-size: var(--fill-smoke-flow-size);
-  --el-primary-repeat: var(--fill-smoke-flow-repeat);
-  --el-primary-pos: var(--fill-smoke-flow-pos);
-  --el-primary-anim: var(--fill-smoke-flow-anim);
-  --el-primary-comp: var(--fill-smoke-flow-comp);
-  --el-primary-wcomp: var(--fill-smoke-flow-wcomp);
-  --el-primary-filter: var(--fill-smoke-flow-filter);
-  --el-primary-boost: var(--fill-smoke-flow-boost);
-  --el-primary-oscale: var(--fill-smoke-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="ember-swirl"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-ember-swirl-img);
-  --el-primary-size: var(--fill-ember-swirl-size);
-  --el-primary-repeat: var(--fill-ember-swirl-repeat);
-  --el-primary-pos: var(--fill-ember-swirl-pos);
-  --el-primary-anim: var(--fill-ember-swirl-anim);
-  --el-primary-comp: var(--fill-ember-swirl-comp);
-  --el-primary-wcomp: var(--fill-ember-swirl-wcomp);
-  --el-primary-filter: var(--fill-ember-swirl-filter);
-  --el-primary-boost: var(--fill-ember-swirl-boost);
-  --el-primary-oscale: var(--fill-ember-swirl-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="flurry"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-flurry-img);
-  --el-primary-size: var(--fill-flurry-size);
-  --el-primary-repeat: var(--fill-flurry-repeat);
-  --el-primary-pos: var(--fill-flurry-pos);
-  --el-primary-anim: var(--fill-flurry-anim);
-  --el-primary-comp: var(--fill-flurry-comp);
-  --el-primary-wcomp: var(--fill-flurry-wcomp);
-  --el-primary-filter: var(--fill-flurry-filter);
-  --el-primary-boost: var(--fill-flurry-boost);
-  --el-primary-oscale: var(--fill-flurry-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="blizzard"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-blizzard-img);
-  --el-primary-size: var(--fill-blizzard-size);
-  --el-primary-repeat: var(--fill-blizzard-repeat);
-  --el-primary-pos: var(--fill-blizzard-pos);
-  --el-primary-anim: var(--fill-blizzard-anim);
-  --el-primary-comp: var(--fill-blizzard-comp);
-  --el-primary-wcomp: var(--fill-blizzard-wcomp);
-  --el-primary-filter: var(--fill-blizzard-filter);
-  --el-primary-boost: var(--fill-blizzard-boost);
-  --el-primary-oscale: var(--fill-blizzard-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="crystal"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-crystal-img);
-  --el-primary-size: var(--fill-crystal-size);
-  --el-primary-repeat: var(--fill-crystal-repeat);
-  --el-primary-pos: var(--fill-crystal-pos);
-  --el-primary-anim: var(--fill-crystal-anim);
-  --el-primary-comp: var(--fill-crystal-comp);
-  --el-primary-wcomp: var(--fill-crystal-wcomp);
-  --el-primary-filter: var(--fill-crystal-filter);
-  --el-primary-boost: var(--fill-crystal-boost);
-  --el-primary-oscale: var(--fill-crystal-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="drift"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-drift-img);
-  --el-primary-size: var(--fill-drift-size);
-  --el-primary-repeat: var(--fill-drift-repeat);
-  --el-primary-pos: var(--fill-drift-pos);
-  --el-primary-anim: var(--fill-drift-anim);
-  --el-primary-comp: var(--fill-drift-comp);
-  --el-primary-wcomp: var(--fill-drift-wcomp);
-  --el-primary-filter: var(--fill-drift-filter);
-  --el-primary-boost: var(--fill-drift-boost);
-  --el-primary-oscale: var(--fill-drift-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="radar"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-radar-img);
-  --el-primary-size: var(--fill-radar-size);
-  --el-primary-repeat: var(--fill-radar-repeat);
-  --el-primary-pos: var(--fill-radar-pos);
-  --el-primary-anim: var(--fill-radar-anim);
-  --el-primary-comp: var(--fill-radar-comp);
-  --el-primary-wcomp: var(--fill-radar-wcomp);
-  --el-primary-filter: var(--fill-radar-filter);
-  --el-primary-boost: var(--fill-radar-boost);
-  --el-primary-oscale: var(--fill-radar-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="spores"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-spores-img);
-  --el-primary-size: var(--fill-spores-size);
-  --el-primary-repeat: var(--fill-spores-repeat);
-  --el-primary-pos: var(--fill-spores-pos);
-  --el-primary-anim: var(--fill-spores-anim);
-  --el-primary-comp: var(--fill-spores-comp);
-  --el-primary-wcomp: var(--fill-spores-wcomp);
-  --el-primary-filter: var(--fill-spores-filter);
-  --el-primary-boost: var(--fill-spores-boost);
-  --el-primary-oscale: var(--fill-spores-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="static"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-static-img);
-  --el-primary-size: var(--fill-static-size);
-  --el-primary-repeat: var(--fill-static-repeat);
-  --el-primary-pos: var(--fill-static-pos);
-  --el-primary-anim: var(--fill-static-anim);
-  --el-primary-comp: var(--fill-static-comp);
-  --el-primary-wcomp: var(--fill-static-wcomp);
-  --el-primary-filter: var(--fill-static-filter);
-  --el-primary-boost: var(--fill-static-boost);
-  --el-primary-oscale: var(--fill-static-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="molten"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-molten-img);
-  --el-primary-size: var(--fill-molten-size);
-  --el-primary-repeat: var(--fill-molten-repeat);
-  --el-primary-pos: var(--fill-molten-pos);
-  --el-primary-anim: var(--fill-molten-anim);
-  --el-primary-comp: var(--fill-molten-comp);
-  --el-primary-wcomp: var(--fill-molten-wcomp);
-  --el-primary-filter: var(--fill-molten-filter);
-  --el-primary-boost: var(--fill-molten-boost);
-  --el-primary-oscale: var(--fill-molten-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-primary="ashfall"] {
-  --el-primary-display: block;
-  --el-primary-op: 0.52;
-  --el-primary-img: var(--fill-ashfall-img);
-  --el-primary-size: var(--fill-ashfall-size);
-  --el-primary-repeat: var(--fill-ashfall-repeat);
-  --el-primary-pos: var(--fill-ashfall-pos);
-  --el-primary-anim: var(--fill-ashfall-anim);
-  --el-primary-comp: var(--fill-ashfall-comp);
-  --el-primary-wcomp: var(--fill-ashfall-wcomp);
-  --el-primary-filter: var(--fill-ashfall-filter);
-  --el-primary-boost: var(--fill-ashfall-boost);
-  --el-primary-oscale: var(--fill-ashfall-oscale);
-}
-:root[data-switch-scope="individual"][data-paint-primary="grad"] {
-  --el-primary-paint: var(--paint-grad);
-  --el-primary-strength: var(--paint-grad-strength, 0.78);
-  --el-primary-track: var(--paint-grad-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="light"] {
-  --el-primary-paint: var(--paint-light);
-  --el-primary-strength: var(--paint-light-strength, 0.78);
-  --el-primary-track: var(--paint-light-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="dark"] {
-  --el-primary-paint: var(--paint-dark);
-  --el-primary-strength: var(--paint-dark-strength, 0.78);
-  --el-primary-track: var(--paint-dark-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="white"] {
-  --el-primary-paint: var(--paint-white);
-  --el-primary-strength: var(--paint-white-strength, 0.78);
-  --el-primary-track: var(--paint-white-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="blue"] {
-  --el-primary-paint: var(--paint-blue);
-  --el-primary-strength: var(--paint-blue-strength, 0.78);
-  --el-primary-track: var(--paint-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="blood"] {
-  --el-primary-paint: var(--paint-blood);
-  --el-primary-strength: var(--paint-blood-strength, 0.78);
-  --el-primary-track: var(--paint-blood-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="ember"] {
-  --el-primary-paint: var(--paint-ember);
-  --el-primary-strength: var(--paint-ember-strength, 0.78);
-  --el-primary-track: var(--paint-ember-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="smoke"] {
-  --el-primary-paint: var(--paint-smoke);
-  --el-primary-strength: var(--paint-smoke-strength, 0.78);
-  --el-primary-track: var(--paint-smoke-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="frost-blue"] {
-  --el-primary-paint: var(--paint-frost-blue);
-  --el-primary-strength: var(--paint-frost-blue-strength, 0.78);
-  --el-primary-track: var(--paint-frost-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="silver"] {
-  --el-primary-paint: var(--paint-silver);
-  --el-primary-strength: var(--paint-silver-strength, 0.78);
-  --el-primary-track: var(--paint-silver-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="toxic"] {
-  --el-primary-paint: var(--paint-toxic);
-  --el-primary-strength: var(--paint-toxic-strength, 0.78);
-  --el-primary-track: var(--paint-toxic-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="lantern"] {
-  --el-primary-paint: var(--paint-lantern);
-  --el-primary-strength: var(--paint-lantern-strength, 0.78);
-  --el-primary-track: var(--paint-lantern-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="phosphor"] {
-  --el-primary-paint: var(--paint-phosphor);
-  --el-primary-strength: var(--paint-phosphor-strength, 0.78);
-  --el-primary-track: var(--paint-phosphor-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-primary="void"] {
-  --el-primary-paint: var(--paint-void);
-  --el-primary-strength: var(--paint-void-strength, 0.78);
-  --el-primary-track: var(--paint-void-track, initial);
-}
-:root[data-switch-scope="individual"][data-fx-nav="still"] {
-  --el-nav-display: none;
-  --el-nav-op: 0;
-  --el-nav-anim: none;
-}
-:root[data-switch-scope="individual"][data-fx-nav="bubbles"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-bubbles-img);
-  --el-nav-size: var(--fill-bubbles-size);
-  --el-nav-repeat: var(--fill-bubbles-repeat);
-  --el-nav-pos: var(--fill-bubbles-pos);
-  --el-nav-anim: var(--fill-bubbles-anim);
-  --el-nav-comp: var(--fill-bubbles-comp);
-  --el-nav-wcomp: var(--fill-bubbles-wcomp);
-  --el-nav-filter: var(--fill-bubbles-filter);
-  --el-nav-boost: var(--fill-bubbles-boost);
-  --el-nav-oscale: var(--fill-bubbles-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="settle"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-settle-img);
-  --el-nav-size: var(--fill-settle-size);
-  --el-nav-repeat: var(--fill-settle-repeat);
-  --el-nav-pos: var(--fill-settle-pos);
-  --el-nav-anim: var(--fill-settle-anim);
-  --el-nav-comp: var(--fill-settle-comp);
-  --el-nav-wcomp: var(--fill-settle-wcomp);
-  --el-nav-filter: var(--fill-settle-filter);
-  --el-nav-boost: var(--fill-settle-boost);
-  --el-nav-oscale: var(--fill-settle-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="waves"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-waves-img);
-  --el-nav-size: var(--fill-waves-size);
-  --el-nav-repeat: var(--fill-waves-repeat);
-  --el-nav-pos: var(--fill-waves-pos);
-  --el-nav-anim: var(--fill-waves-anim);
-  --el-nav-comp: var(--fill-waves-comp);
-  --el-nav-wcomp: var(--fill-waves-wcomp);
-  --el-nav-filter: var(--fill-waves-filter);
-  --el-nav-boost: var(--fill-waves-boost);
-  --el-nav-oscale: var(--fill-waves-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="tide"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-tide-img);
-  --el-nav-size: var(--fill-tide-size);
-  --el-nav-repeat: var(--fill-tide-repeat);
-  --el-nav-pos: var(--fill-tide-pos);
-  --el-nav-anim: var(--fill-tide-anim);
-  --el-nav-comp: var(--fill-tide-comp);
-  --el-nav-wcomp: var(--fill-tide-wcomp);
-  --el-nav-filter: var(--fill-tide-filter);
-  --el-nav-boost: var(--fill-tide-boost);
-  --el-nav-oscale: var(--fill-tide-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="calm"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-calm-img);
-  --el-nav-size: var(--fill-calm-size);
-  --el-nav-repeat: var(--fill-calm-repeat);
-  --el-nav-pos: var(--fill-calm-pos);
-  --el-nav-anim: var(--fill-calm-anim);
-  --el-nav-comp: var(--fill-calm-comp);
-  --el-nav-wcomp: var(--fill-calm-wcomp);
-  --el-nav-filter: var(--fill-calm-filter);
-  --el-nav-boost: var(--fill-calm-boost);
-  --el-nav-oscale: var(--fill-calm-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="ripple"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-ripple-img);
-  --el-nav-size: var(--fill-ripple-size);
-  --el-nav-repeat: var(--fill-ripple-repeat);
-  --el-nav-pos: var(--fill-ripple-pos);
-  --el-nav-anim: var(--fill-ripple-anim);
-  --el-nav-comp: var(--fill-ripple-comp);
-  --el-nav-wcomp: var(--fill-ripple-wcomp);
-  --el-nav-filter: var(--fill-ripple-filter);
-  --el-nav-boost: var(--fill-ripple-boost);
-  --el-nav-oscale: var(--fill-ripple-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="deep"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-deep-img);
-  --el-nav-size: var(--fill-deep-size);
-  --el-nav-repeat: var(--fill-deep-repeat);
-  --el-nav-pos: var(--fill-deep-pos);
-  --el-nav-anim: var(--fill-deep-anim);
-  --el-nav-comp: var(--fill-deep-comp);
-  --el-nav-wcomp: var(--fill-deep-wcomp);
-  --el-nav-filter: var(--fill-deep-filter);
-  --el-nav-boost: var(--fill-deep-boost);
-  --el-nav-oscale: var(--fill-deep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="caustic"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-caustic-img);
-  --el-nav-size: var(--fill-caustic-size);
-  --el-nav-repeat: var(--fill-caustic-repeat);
-  --el-nav-pos: var(--fill-caustic-pos);
-  --el-nav-anim: var(--fill-caustic-anim);
-  --el-nav-comp: var(--fill-caustic-comp);
-  --el-nav-wcomp: var(--fill-caustic-wcomp);
-  --el-nav-filter: var(--fill-caustic-filter);
-  --el-nav-boost: var(--fill-caustic-boost);
-  --el-nav-oscale: var(--fill-caustic-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="sweep"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-sweep-img);
-  --el-nav-size: var(--fill-sweep-size);
-  --el-nav-repeat: var(--fill-sweep-repeat);
-  --el-nav-pos: var(--fill-sweep-pos);
-  --el-nav-anim: var(--fill-sweep-anim);
-  --el-nav-comp: var(--fill-sweep-comp);
-  --el-nav-wcomp: var(--fill-sweep-wcomp);
-  --el-nav-filter: var(--fill-sweep-filter);
-  --el-nav-boost: var(--fill-sweep-boost);
-  --el-nav-oscale: var(--fill-sweep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="filament"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-filament-img);
-  --el-nav-size: var(--fill-filament-size);
-  --el-nav-repeat: var(--fill-filament-repeat);
-  --el-nav-pos: var(--fill-filament-pos);
-  --el-nav-anim: var(--fill-filament-anim);
-  --el-nav-comp: var(--fill-filament-comp);
-  --el-nav-wcomp: var(--fill-filament-wcomp);
-  --el-nav-filter: var(--fill-filament-filter);
-  --el-nav-boost: var(--fill-filament-boost);
-  --el-nav-oscale: var(--fill-filament-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="arc"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-arc-img);
-  --el-nav-size: var(--fill-arc-size);
-  --el-nav-repeat: var(--fill-arc-repeat);
-  --el-nav-pos: var(--fill-arc-pos);
-  --el-nav-anim: var(--fill-arc-anim);
-  --el-nav-comp: var(--fill-arc-comp);
-  --el-nav-wcomp: var(--fill-arc-wcomp);
-  --el-nav-filter: var(--fill-arc-filter);
-  --el-nav-boost: var(--fill-arc-boost);
-  --el-nav-oscale: var(--fill-arc-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="heartbeat"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-heartbeat-img);
-  --el-nav-size: var(--fill-heartbeat-size);
-  --el-nav-repeat: var(--fill-heartbeat-repeat);
-  --el-nav-pos: var(--fill-heartbeat-pos);
-  --el-nav-anim: var(--fill-heartbeat-anim);
-  --el-nav-comp: var(--fill-heartbeat-comp);
-  --el-nav-wcomp: var(--fill-heartbeat-wcomp);
-  --el-nav-filter: var(--fill-heartbeat-filter);
-  --el-nav-boost: var(--fill-heartbeat-boost);
-  --el-nav-oscale: var(--fill-heartbeat-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="flame-flow"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-flame-flow-img);
-  --el-nav-size: var(--fill-flame-flow-size);
-  --el-nav-repeat: var(--fill-flame-flow-repeat);
-  --el-nav-pos: var(--fill-flame-flow-pos);
-  --el-nav-anim: var(--fill-flame-flow-anim);
-  --el-nav-comp: var(--fill-flame-flow-comp);
-  --el-nav-wcomp: var(--fill-flame-flow-wcomp);
-  --el-nav-filter: var(--fill-flame-flow-filter);
-  --el-nav-boost: var(--fill-flame-flow-boost);
-  --el-nav-oscale: var(--fill-flame-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="smoke-flow"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-smoke-flow-img);
-  --el-nav-size: var(--fill-smoke-flow-size);
-  --el-nav-repeat: var(--fill-smoke-flow-repeat);
-  --el-nav-pos: var(--fill-smoke-flow-pos);
-  --el-nav-anim: var(--fill-smoke-flow-anim);
-  --el-nav-comp: var(--fill-smoke-flow-comp);
-  --el-nav-wcomp: var(--fill-smoke-flow-wcomp);
-  --el-nav-filter: var(--fill-smoke-flow-filter);
-  --el-nav-boost: var(--fill-smoke-flow-boost);
-  --el-nav-oscale: var(--fill-smoke-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="ember-swirl"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-ember-swirl-img);
-  --el-nav-size: var(--fill-ember-swirl-size);
-  --el-nav-repeat: var(--fill-ember-swirl-repeat);
-  --el-nav-pos: var(--fill-ember-swirl-pos);
-  --el-nav-anim: var(--fill-ember-swirl-anim);
-  --el-nav-comp: var(--fill-ember-swirl-comp);
-  --el-nav-wcomp: var(--fill-ember-swirl-wcomp);
-  --el-nav-filter: var(--fill-ember-swirl-filter);
-  --el-nav-boost: var(--fill-ember-swirl-boost);
-  --el-nav-oscale: var(--fill-ember-swirl-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="flurry"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-flurry-img);
-  --el-nav-size: var(--fill-flurry-size);
-  --el-nav-repeat: var(--fill-flurry-repeat);
-  --el-nav-pos: var(--fill-flurry-pos);
-  --el-nav-anim: var(--fill-flurry-anim);
-  --el-nav-comp: var(--fill-flurry-comp);
-  --el-nav-wcomp: var(--fill-flurry-wcomp);
-  --el-nav-filter: var(--fill-flurry-filter);
-  --el-nav-boost: var(--fill-flurry-boost);
-  --el-nav-oscale: var(--fill-flurry-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="blizzard"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-blizzard-img);
-  --el-nav-size: var(--fill-blizzard-size);
-  --el-nav-repeat: var(--fill-blizzard-repeat);
-  --el-nav-pos: var(--fill-blizzard-pos);
-  --el-nav-anim: var(--fill-blizzard-anim);
-  --el-nav-comp: var(--fill-blizzard-comp);
-  --el-nav-wcomp: var(--fill-blizzard-wcomp);
-  --el-nav-filter: var(--fill-blizzard-filter);
-  --el-nav-boost: var(--fill-blizzard-boost);
-  --el-nav-oscale: var(--fill-blizzard-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="crystal"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-crystal-img);
-  --el-nav-size: var(--fill-crystal-size);
-  --el-nav-repeat: var(--fill-crystal-repeat);
-  --el-nav-pos: var(--fill-crystal-pos);
-  --el-nav-anim: var(--fill-crystal-anim);
-  --el-nav-comp: var(--fill-crystal-comp);
-  --el-nav-wcomp: var(--fill-crystal-wcomp);
-  --el-nav-filter: var(--fill-crystal-filter);
-  --el-nav-boost: var(--fill-crystal-boost);
-  --el-nav-oscale: var(--fill-crystal-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="drift"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-drift-img);
-  --el-nav-size: var(--fill-drift-size);
-  --el-nav-repeat: var(--fill-drift-repeat);
-  --el-nav-pos: var(--fill-drift-pos);
-  --el-nav-anim: var(--fill-drift-anim);
-  --el-nav-comp: var(--fill-drift-comp);
-  --el-nav-wcomp: var(--fill-drift-wcomp);
-  --el-nav-filter: var(--fill-drift-filter);
-  --el-nav-boost: var(--fill-drift-boost);
-  --el-nav-oscale: var(--fill-drift-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="radar"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-radar-img);
-  --el-nav-size: var(--fill-radar-size);
-  --el-nav-repeat: var(--fill-radar-repeat);
-  --el-nav-pos: var(--fill-radar-pos);
-  --el-nav-anim: var(--fill-radar-anim);
-  --el-nav-comp: var(--fill-radar-comp);
-  --el-nav-wcomp: var(--fill-radar-wcomp);
-  --el-nav-filter: var(--fill-radar-filter);
-  --el-nav-boost: var(--fill-radar-boost);
-  --el-nav-oscale: var(--fill-radar-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="spores"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-spores-img);
-  --el-nav-size: var(--fill-spores-size);
-  --el-nav-repeat: var(--fill-spores-repeat);
-  --el-nav-pos: var(--fill-spores-pos);
-  --el-nav-anim: var(--fill-spores-anim);
-  --el-nav-comp: var(--fill-spores-comp);
-  --el-nav-wcomp: var(--fill-spores-wcomp);
-  --el-nav-filter: var(--fill-spores-filter);
-  --el-nav-boost: var(--fill-spores-boost);
-  --el-nav-oscale: var(--fill-spores-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="static"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-static-img);
-  --el-nav-size: var(--fill-static-size);
-  --el-nav-repeat: var(--fill-static-repeat);
-  --el-nav-pos: var(--fill-static-pos);
-  --el-nav-anim: var(--fill-static-anim);
-  --el-nav-comp: var(--fill-static-comp);
-  --el-nav-wcomp: var(--fill-static-wcomp);
-  --el-nav-filter: var(--fill-static-filter);
-  --el-nav-boost: var(--fill-static-boost);
-  --el-nav-oscale: var(--fill-static-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="molten"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-molten-img);
-  --el-nav-size: var(--fill-molten-size);
-  --el-nav-repeat: var(--fill-molten-repeat);
-  --el-nav-pos: var(--fill-molten-pos);
-  --el-nav-anim: var(--fill-molten-anim);
-  --el-nav-comp: var(--fill-molten-comp);
-  --el-nav-wcomp: var(--fill-molten-wcomp);
-  --el-nav-filter: var(--fill-molten-filter);
-  --el-nav-boost: var(--fill-molten-boost);
-  --el-nav-oscale: var(--fill-molten-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-nav="ashfall"] {
-  --el-nav-display: block;
-  --el-nav-op: 0.50;
-  --el-nav-img: var(--fill-ashfall-img);
-  --el-nav-size: var(--fill-ashfall-size);
-  --el-nav-repeat: var(--fill-ashfall-repeat);
-  --el-nav-pos: var(--fill-ashfall-pos);
-  --el-nav-anim: var(--fill-ashfall-anim);
-  --el-nav-comp: var(--fill-ashfall-comp);
-  --el-nav-wcomp: var(--fill-ashfall-wcomp);
-  --el-nav-filter: var(--fill-ashfall-filter);
-  --el-nav-boost: var(--fill-ashfall-boost);
-  --el-nav-oscale: var(--fill-ashfall-oscale);
-}
-:root[data-switch-scope="individual"][data-paint-nav="grad"] {
-  --el-nav-paint: var(--paint-grad);
-  --el-nav-strength: var(--paint-grad-strength, 0.78);
-  --el-nav-track: var(--paint-grad-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="light"] {
-  --el-nav-paint: var(--paint-light);
-  --el-nav-strength: var(--paint-light-strength, 0.78);
-  --el-nav-track: var(--paint-light-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="dark"] {
-  --el-nav-paint: var(--paint-dark);
-  --el-nav-strength: var(--paint-dark-strength, 0.78);
-  --el-nav-track: var(--paint-dark-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="white"] {
-  --el-nav-paint: var(--paint-white);
-  --el-nav-strength: var(--paint-white-strength, 0.78);
-  --el-nav-track: var(--paint-white-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="blue"] {
-  --el-nav-paint: var(--paint-blue);
-  --el-nav-strength: var(--paint-blue-strength, 0.78);
-  --el-nav-track: var(--paint-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="blood"] {
-  --el-nav-paint: var(--paint-blood);
-  --el-nav-strength: var(--paint-blood-strength, 0.78);
-  --el-nav-track: var(--paint-blood-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="ember"] {
-  --el-nav-paint: var(--paint-ember);
-  --el-nav-strength: var(--paint-ember-strength, 0.78);
-  --el-nav-track: var(--paint-ember-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="smoke"] {
-  --el-nav-paint: var(--paint-smoke);
-  --el-nav-strength: var(--paint-smoke-strength, 0.78);
-  --el-nav-track: var(--paint-smoke-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="frost-blue"] {
-  --el-nav-paint: var(--paint-frost-blue);
-  --el-nav-strength: var(--paint-frost-blue-strength, 0.78);
-  --el-nav-track: var(--paint-frost-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="silver"] {
-  --el-nav-paint: var(--paint-silver);
-  --el-nav-strength: var(--paint-silver-strength, 0.78);
-  --el-nav-track: var(--paint-silver-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="toxic"] {
-  --el-nav-paint: var(--paint-toxic);
-  --el-nav-strength: var(--paint-toxic-strength, 0.78);
-  --el-nav-track: var(--paint-toxic-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="lantern"] {
-  --el-nav-paint: var(--paint-lantern);
-  --el-nav-strength: var(--paint-lantern-strength, 0.78);
-  --el-nav-track: var(--paint-lantern-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="phosphor"] {
-  --el-nav-paint: var(--paint-phosphor);
-  --el-nav-strength: var(--paint-phosphor-strength, 0.78);
-  --el-nav-track: var(--paint-phosphor-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-nav="void"] {
-  --el-nav-paint: var(--paint-void);
-  --el-nav-strength: var(--paint-void-strength, 0.78);
-  --el-nav-track: var(--paint-void-track, initial);
-}
-:root[data-switch-scope="individual"][data-fx-pill="still"] {
-  --el-pill-display: none;
-  --el-pill-op: 0;
-  --el-pill-anim: none;
-}
-:root[data-switch-scope="individual"][data-fx-pill="bubbles"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-bubbles-img);
-  --el-pill-size: var(--fill-bubbles-size);
-  --el-pill-repeat: var(--fill-bubbles-repeat);
-  --el-pill-pos: var(--fill-bubbles-pos);
-  --el-pill-anim: var(--fill-bubbles-anim);
-  --el-pill-comp: var(--fill-bubbles-comp);
-  --el-pill-wcomp: var(--fill-bubbles-wcomp);
-  --el-pill-filter: var(--fill-bubbles-filter);
-  --el-pill-boost: var(--fill-bubbles-boost);
-  --el-pill-oscale: var(--fill-bubbles-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="settle"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-settle-img);
-  --el-pill-size: var(--fill-settle-size);
-  --el-pill-repeat: var(--fill-settle-repeat);
-  --el-pill-pos: var(--fill-settle-pos);
-  --el-pill-anim: var(--fill-settle-anim);
-  --el-pill-comp: var(--fill-settle-comp);
-  --el-pill-wcomp: var(--fill-settle-wcomp);
-  --el-pill-filter: var(--fill-settle-filter);
-  --el-pill-boost: var(--fill-settle-boost);
-  --el-pill-oscale: var(--fill-settle-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="waves"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-waves-img);
-  --el-pill-size: var(--fill-waves-size);
-  --el-pill-repeat: var(--fill-waves-repeat);
-  --el-pill-pos: var(--fill-waves-pos);
-  --el-pill-anim: var(--fill-waves-anim);
-  --el-pill-comp: var(--fill-waves-comp);
-  --el-pill-wcomp: var(--fill-waves-wcomp);
-  --el-pill-filter: var(--fill-waves-filter);
-  --el-pill-boost: var(--fill-waves-boost);
-  --el-pill-oscale: var(--fill-waves-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="tide"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-tide-img);
-  --el-pill-size: var(--fill-tide-size);
-  --el-pill-repeat: var(--fill-tide-repeat);
-  --el-pill-pos: var(--fill-tide-pos);
-  --el-pill-anim: var(--fill-tide-anim);
-  --el-pill-comp: var(--fill-tide-comp);
-  --el-pill-wcomp: var(--fill-tide-wcomp);
-  --el-pill-filter: var(--fill-tide-filter);
-  --el-pill-boost: var(--fill-tide-boost);
-  --el-pill-oscale: var(--fill-tide-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="calm"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-calm-img);
-  --el-pill-size: var(--fill-calm-size);
-  --el-pill-repeat: var(--fill-calm-repeat);
-  --el-pill-pos: var(--fill-calm-pos);
-  --el-pill-anim: var(--fill-calm-anim);
-  --el-pill-comp: var(--fill-calm-comp);
-  --el-pill-wcomp: var(--fill-calm-wcomp);
-  --el-pill-filter: var(--fill-calm-filter);
-  --el-pill-boost: var(--fill-calm-boost);
-  --el-pill-oscale: var(--fill-calm-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="ripple"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-ripple-img);
-  --el-pill-size: var(--fill-ripple-size);
-  --el-pill-repeat: var(--fill-ripple-repeat);
-  --el-pill-pos: var(--fill-ripple-pos);
-  --el-pill-anim: var(--fill-ripple-anim);
-  --el-pill-comp: var(--fill-ripple-comp);
-  --el-pill-wcomp: var(--fill-ripple-wcomp);
-  --el-pill-filter: var(--fill-ripple-filter);
-  --el-pill-boost: var(--fill-ripple-boost);
-  --el-pill-oscale: var(--fill-ripple-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="deep"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-deep-img);
-  --el-pill-size: var(--fill-deep-size);
-  --el-pill-repeat: var(--fill-deep-repeat);
-  --el-pill-pos: var(--fill-deep-pos);
-  --el-pill-anim: var(--fill-deep-anim);
-  --el-pill-comp: var(--fill-deep-comp);
-  --el-pill-wcomp: var(--fill-deep-wcomp);
-  --el-pill-filter: var(--fill-deep-filter);
-  --el-pill-boost: var(--fill-deep-boost);
-  --el-pill-oscale: var(--fill-deep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="caustic"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-caustic-img);
-  --el-pill-size: var(--fill-caustic-size);
-  --el-pill-repeat: var(--fill-caustic-repeat);
-  --el-pill-pos: var(--fill-caustic-pos);
-  --el-pill-anim: var(--fill-caustic-anim);
-  --el-pill-comp: var(--fill-caustic-comp);
-  --el-pill-wcomp: var(--fill-caustic-wcomp);
-  --el-pill-filter: var(--fill-caustic-filter);
-  --el-pill-boost: var(--fill-caustic-boost);
-  --el-pill-oscale: var(--fill-caustic-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="sweep"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-sweep-img);
-  --el-pill-size: var(--fill-sweep-size);
-  --el-pill-repeat: var(--fill-sweep-repeat);
-  --el-pill-pos: var(--fill-sweep-pos);
-  --el-pill-anim: var(--fill-sweep-anim);
-  --el-pill-comp: var(--fill-sweep-comp);
-  --el-pill-wcomp: var(--fill-sweep-wcomp);
-  --el-pill-filter: var(--fill-sweep-filter);
-  --el-pill-boost: var(--fill-sweep-boost);
-  --el-pill-oscale: var(--fill-sweep-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="filament"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-filament-img);
-  --el-pill-size: var(--fill-filament-size);
-  --el-pill-repeat: var(--fill-filament-repeat);
-  --el-pill-pos: var(--fill-filament-pos);
-  --el-pill-anim: var(--fill-filament-anim);
-  --el-pill-comp: var(--fill-filament-comp);
-  --el-pill-wcomp: var(--fill-filament-wcomp);
-  --el-pill-filter: var(--fill-filament-filter);
-  --el-pill-boost: var(--fill-filament-boost);
-  --el-pill-oscale: var(--fill-filament-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="arc"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-arc-img);
-  --el-pill-size: var(--fill-arc-size);
-  --el-pill-repeat: var(--fill-arc-repeat);
-  --el-pill-pos: var(--fill-arc-pos);
-  --el-pill-anim: var(--fill-arc-anim);
-  --el-pill-comp: var(--fill-arc-comp);
-  --el-pill-wcomp: var(--fill-arc-wcomp);
-  --el-pill-filter: var(--fill-arc-filter);
-  --el-pill-boost: var(--fill-arc-boost);
-  --el-pill-oscale: var(--fill-arc-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="heartbeat"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-heartbeat-img);
-  --el-pill-size: var(--fill-heartbeat-size);
-  --el-pill-repeat: var(--fill-heartbeat-repeat);
-  --el-pill-pos: var(--fill-heartbeat-pos);
-  --el-pill-anim: var(--fill-heartbeat-anim);
-  --el-pill-comp: var(--fill-heartbeat-comp);
-  --el-pill-wcomp: var(--fill-heartbeat-wcomp);
-  --el-pill-filter: var(--fill-heartbeat-filter);
-  --el-pill-boost: var(--fill-heartbeat-boost);
-  --el-pill-oscale: var(--fill-heartbeat-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="flame-flow"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-flame-flow-img);
-  --el-pill-size: var(--fill-flame-flow-size);
-  --el-pill-repeat: var(--fill-flame-flow-repeat);
-  --el-pill-pos: var(--fill-flame-flow-pos);
-  --el-pill-anim: var(--fill-flame-flow-anim);
-  --el-pill-comp: var(--fill-flame-flow-comp);
-  --el-pill-wcomp: var(--fill-flame-flow-wcomp);
-  --el-pill-filter: var(--fill-flame-flow-filter);
-  --el-pill-boost: var(--fill-flame-flow-boost);
-  --el-pill-oscale: var(--fill-flame-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="smoke-flow"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-smoke-flow-img);
-  --el-pill-size: var(--fill-smoke-flow-size);
-  --el-pill-repeat: var(--fill-smoke-flow-repeat);
-  --el-pill-pos: var(--fill-smoke-flow-pos);
-  --el-pill-anim: var(--fill-smoke-flow-anim);
-  --el-pill-comp: var(--fill-smoke-flow-comp);
-  --el-pill-wcomp: var(--fill-smoke-flow-wcomp);
-  --el-pill-filter: var(--fill-smoke-flow-filter);
-  --el-pill-boost: var(--fill-smoke-flow-boost);
-  --el-pill-oscale: var(--fill-smoke-flow-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="ember-swirl"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-ember-swirl-img);
-  --el-pill-size: var(--fill-ember-swirl-size);
-  --el-pill-repeat: var(--fill-ember-swirl-repeat);
-  --el-pill-pos: var(--fill-ember-swirl-pos);
-  --el-pill-anim: var(--fill-ember-swirl-anim);
-  --el-pill-comp: var(--fill-ember-swirl-comp);
-  --el-pill-wcomp: var(--fill-ember-swirl-wcomp);
-  --el-pill-filter: var(--fill-ember-swirl-filter);
-  --el-pill-boost: var(--fill-ember-swirl-boost);
-  --el-pill-oscale: var(--fill-ember-swirl-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="flurry"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-flurry-img);
-  --el-pill-size: var(--fill-flurry-size);
-  --el-pill-repeat: var(--fill-flurry-repeat);
-  --el-pill-pos: var(--fill-flurry-pos);
-  --el-pill-anim: var(--fill-flurry-anim);
-  --el-pill-comp: var(--fill-flurry-comp);
-  --el-pill-wcomp: var(--fill-flurry-wcomp);
-  --el-pill-filter: var(--fill-flurry-filter);
-  --el-pill-boost: var(--fill-flurry-boost);
-  --el-pill-oscale: var(--fill-flurry-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="blizzard"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-blizzard-img);
-  --el-pill-size: var(--fill-blizzard-size);
-  --el-pill-repeat: var(--fill-blizzard-repeat);
-  --el-pill-pos: var(--fill-blizzard-pos);
-  --el-pill-anim: var(--fill-blizzard-anim);
-  --el-pill-comp: var(--fill-blizzard-comp);
-  --el-pill-wcomp: var(--fill-blizzard-wcomp);
-  --el-pill-filter: var(--fill-blizzard-filter);
-  --el-pill-boost: var(--fill-blizzard-boost);
-  --el-pill-oscale: var(--fill-blizzard-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="crystal"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-crystal-img);
-  --el-pill-size: var(--fill-crystal-size);
-  --el-pill-repeat: var(--fill-crystal-repeat);
-  --el-pill-pos: var(--fill-crystal-pos);
-  --el-pill-anim: var(--fill-crystal-anim);
-  --el-pill-comp: var(--fill-crystal-comp);
-  --el-pill-wcomp: var(--fill-crystal-wcomp);
-  --el-pill-filter: var(--fill-crystal-filter);
-  --el-pill-boost: var(--fill-crystal-boost);
-  --el-pill-oscale: var(--fill-crystal-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="drift"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-drift-img);
-  --el-pill-size: var(--fill-drift-size);
-  --el-pill-repeat: var(--fill-drift-repeat);
-  --el-pill-pos: var(--fill-drift-pos);
-  --el-pill-anim: var(--fill-drift-anim);
-  --el-pill-comp: var(--fill-drift-comp);
-  --el-pill-wcomp: var(--fill-drift-wcomp);
-  --el-pill-filter: var(--fill-drift-filter);
-  --el-pill-boost: var(--fill-drift-boost);
-  --el-pill-oscale: var(--fill-drift-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="radar"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-radar-img);
-  --el-pill-size: var(--fill-radar-size);
-  --el-pill-repeat: var(--fill-radar-repeat);
-  --el-pill-pos: var(--fill-radar-pos);
-  --el-pill-anim: var(--fill-radar-anim);
-  --el-pill-comp: var(--fill-radar-comp);
-  --el-pill-wcomp: var(--fill-radar-wcomp);
-  --el-pill-filter: var(--fill-radar-filter);
-  --el-pill-boost: var(--fill-radar-boost);
-  --el-pill-oscale: var(--fill-radar-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="spores"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-spores-img);
-  --el-pill-size: var(--fill-spores-size);
-  --el-pill-repeat: var(--fill-spores-repeat);
-  --el-pill-pos: var(--fill-spores-pos);
-  --el-pill-anim: var(--fill-spores-anim);
-  --el-pill-comp: var(--fill-spores-comp);
-  --el-pill-wcomp: var(--fill-spores-wcomp);
-  --el-pill-filter: var(--fill-spores-filter);
-  --el-pill-boost: var(--fill-spores-boost);
-  --el-pill-oscale: var(--fill-spores-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="static"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-static-img);
-  --el-pill-size: var(--fill-static-size);
-  --el-pill-repeat: var(--fill-static-repeat);
-  --el-pill-pos: var(--fill-static-pos);
-  --el-pill-anim: var(--fill-static-anim);
-  --el-pill-comp: var(--fill-static-comp);
-  --el-pill-wcomp: var(--fill-static-wcomp);
-  --el-pill-filter: var(--fill-static-filter);
-  --el-pill-boost: var(--fill-static-boost);
-  --el-pill-oscale: var(--fill-static-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="molten"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-molten-img);
-  --el-pill-size: var(--fill-molten-size);
-  --el-pill-repeat: var(--fill-molten-repeat);
-  --el-pill-pos: var(--fill-molten-pos);
-  --el-pill-anim: var(--fill-molten-anim);
-  --el-pill-comp: var(--fill-molten-comp);
-  --el-pill-wcomp: var(--fill-molten-wcomp);
-  --el-pill-filter: var(--fill-molten-filter);
-  --el-pill-boost: var(--fill-molten-boost);
-  --el-pill-oscale: var(--fill-molten-oscale);
-}
-:root[data-switch-scope="individual"][data-fx-pill="ashfall"] {
-  --el-pill-display: block;
-  --el-pill-op: 0.50;
-  --el-pill-img: var(--fill-ashfall-img);
-  --el-pill-size: var(--fill-ashfall-size);
-  --el-pill-repeat: var(--fill-ashfall-repeat);
-  --el-pill-pos: var(--fill-ashfall-pos);
-  --el-pill-anim: var(--fill-ashfall-anim);
-  --el-pill-comp: var(--fill-ashfall-comp);
-  --el-pill-wcomp: var(--fill-ashfall-wcomp);
-  --el-pill-filter: var(--fill-ashfall-filter);
-  --el-pill-boost: var(--fill-ashfall-boost);
-  --el-pill-oscale: var(--fill-ashfall-oscale);
-}
-:root[data-switch-scope="individual"][data-paint-pill="grad"] {
-  --el-pill-paint: var(--paint-grad);
-  --el-pill-strength: var(--paint-grad-strength, 0.78);
-  --el-pill-track: var(--paint-grad-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="light"] {
-  --el-pill-paint: var(--paint-light);
-  --el-pill-strength: var(--paint-light-strength, 0.78);
-  --el-pill-track: var(--paint-light-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="dark"] {
-  --el-pill-paint: var(--paint-dark);
-  --el-pill-strength: var(--paint-dark-strength, 0.78);
-  --el-pill-track: var(--paint-dark-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="white"] {
-  --el-pill-paint: var(--paint-white);
-  --el-pill-strength: var(--paint-white-strength, 0.78);
-  --el-pill-track: var(--paint-white-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="blue"] {
-  --el-pill-paint: var(--paint-blue);
-  --el-pill-strength: var(--paint-blue-strength, 0.78);
-  --el-pill-track: var(--paint-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="blood"] {
-  --el-pill-paint: var(--paint-blood);
-  --el-pill-strength: var(--paint-blood-strength, 0.78);
-  --el-pill-track: var(--paint-blood-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="ember"] {
-  --el-pill-paint: var(--paint-ember);
-  --el-pill-strength: var(--paint-ember-strength, 0.78);
-  --el-pill-track: var(--paint-ember-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="smoke"] {
-  --el-pill-paint: var(--paint-smoke);
-  --el-pill-strength: var(--paint-smoke-strength, 0.78);
-  --el-pill-track: var(--paint-smoke-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="frost-blue"] {
-  --el-pill-paint: var(--paint-frost-blue);
-  --el-pill-strength: var(--paint-frost-blue-strength, 0.78);
-  --el-pill-track: var(--paint-frost-blue-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="silver"] {
-  --el-pill-paint: var(--paint-silver);
-  --el-pill-strength: var(--paint-silver-strength, 0.78);
-  --el-pill-track: var(--paint-silver-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="toxic"] {
-  --el-pill-paint: var(--paint-toxic);
-  --el-pill-strength: var(--paint-toxic-strength, 0.78);
-  --el-pill-track: var(--paint-toxic-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="lantern"] {
-  --el-pill-paint: var(--paint-lantern);
-  --el-pill-strength: var(--paint-lantern-strength, 0.78);
-  --el-pill-track: var(--paint-lantern-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="phosphor"] {
-  --el-pill-paint: var(--paint-phosphor);
-  --el-pill-strength: var(--paint-phosphor-strength, 0.78);
-  --el-pill-track: var(--paint-phosphor-track, initial);
-}
-:root[data-switch-scope="individual"][data-paint-pill="void"] {
-  --el-pill-paint: var(--paint-void);
-  --el-pill-strength: var(--paint-void-strength, 0.78);
-  --el-pill-track: var(--paint-void-track, initial);
+  opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.50));
+  background: var(--el-paint, var(--fx-paint));
+  filter: var(--el-filter, var(--fx-filter, none));
+  -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
+  -webkit-mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  mask-size: var(--el-size, var(--wfx-size, var(--fx-size)));
+  -webkit-mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  mask-repeat: var(--el-repeat, var(--wfx-repeat, var(--fx-repeat, repeat)));
+  -webkit-mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  mask-position: var(--el-pos, var(--wfx-pos, var(--fx-pos)));
+  -webkit-mask-composite: var(--el-wcomp, var(--wfx-wcomp, var(--fx-wcomposite, source-over)));
+  mask-composite: var(--el-comp, var(--wfx-comp, var(--fx-composite, add)));
+  animation: var(--el-anim, var(--wfx-anim, var(--fx-anim)));
+}
+/* Per-element choices (Appearance, "each element separately"): theme-init puts
+   data-fx-<slot> / data-paint-<slot> on <html>; one rule per fill or paint sets the
+   --el-* values on the elements of every slot that chose it, and each slot's rules
+   below read them. A fill leaves --el-op to the slot's own default. */
+[data-switch-scope="individual"][data-fx-toggle="still"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="still"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="still"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="still"] .id-pill {
+  --el-display: none;
+  --el-op: 0;
+  --el-anim: none;
+}
+[data-switch-scope="individual"][data-fx-toggle="bubbles"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="bubbles"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="bubbles"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="bubbles"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-bubbles-img);
+  --el-size: var(--fill-bubbles-size);
+  --el-repeat: var(--fill-bubbles-repeat);
+  --el-pos: var(--fill-bubbles-pos);
+  --el-anim: var(--fill-bubbles-anim);
+  --el-comp: var(--fill-bubbles-comp);
+  --el-wcomp: var(--fill-bubbles-wcomp);
+  --el-filter: var(--fill-bubbles-filter);
+  --el-boost: var(--fill-bubbles-boost);
+  --el-oscale: var(--fill-bubbles-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="settle"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="settle"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="settle"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="settle"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-settle-img);
+  --el-size: var(--fill-settle-size);
+  --el-repeat: var(--fill-settle-repeat);
+  --el-pos: var(--fill-settle-pos);
+  --el-anim: var(--fill-settle-anim);
+  --el-comp: var(--fill-settle-comp);
+  --el-wcomp: var(--fill-settle-wcomp);
+  --el-filter: var(--fill-settle-filter);
+  --el-boost: var(--fill-settle-boost);
+  --el-oscale: var(--fill-settle-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="waves"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="waves"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="waves"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="waves"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-waves-img);
+  --el-size: var(--fill-waves-size);
+  --el-repeat: var(--fill-waves-repeat);
+  --el-pos: var(--fill-waves-pos);
+  --el-anim: var(--fill-waves-anim);
+  --el-comp: var(--fill-waves-comp);
+  --el-wcomp: var(--fill-waves-wcomp);
+  --el-filter: var(--fill-waves-filter);
+  --el-boost: var(--fill-waves-boost);
+  --el-oscale: var(--fill-waves-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="tide"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="tide"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="tide"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="tide"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-tide-img);
+  --el-size: var(--fill-tide-size);
+  --el-repeat: var(--fill-tide-repeat);
+  --el-pos: var(--fill-tide-pos);
+  --el-anim: var(--fill-tide-anim);
+  --el-comp: var(--fill-tide-comp);
+  --el-wcomp: var(--fill-tide-wcomp);
+  --el-filter: var(--fill-tide-filter);
+  --el-boost: var(--fill-tide-boost);
+  --el-oscale: var(--fill-tide-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="calm"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="calm"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="calm"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="calm"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-calm-img);
+  --el-size: var(--fill-calm-size);
+  --el-repeat: var(--fill-calm-repeat);
+  --el-pos: var(--fill-calm-pos);
+  --el-anim: var(--fill-calm-anim);
+  --el-comp: var(--fill-calm-comp);
+  --el-wcomp: var(--fill-calm-wcomp);
+  --el-filter: var(--fill-calm-filter);
+  --el-boost: var(--fill-calm-boost);
+  --el-oscale: var(--fill-calm-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="ripple"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="ripple"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="ripple"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="ripple"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-ripple-img);
+  --el-size: var(--fill-ripple-size);
+  --el-repeat: var(--fill-ripple-repeat);
+  --el-pos: var(--fill-ripple-pos);
+  --el-anim: var(--fill-ripple-anim);
+  --el-comp: var(--fill-ripple-comp);
+  --el-wcomp: var(--fill-ripple-wcomp);
+  --el-filter: var(--fill-ripple-filter);
+  --el-boost: var(--fill-ripple-boost);
+  --el-oscale: var(--fill-ripple-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="deep"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="deep"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="deep"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="deep"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-deep-img);
+  --el-size: var(--fill-deep-size);
+  --el-repeat: var(--fill-deep-repeat);
+  --el-pos: var(--fill-deep-pos);
+  --el-anim: var(--fill-deep-anim);
+  --el-comp: var(--fill-deep-comp);
+  --el-wcomp: var(--fill-deep-wcomp);
+  --el-filter: var(--fill-deep-filter);
+  --el-boost: var(--fill-deep-boost);
+  --el-oscale: var(--fill-deep-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="caustic"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="caustic"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="caustic"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="caustic"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-caustic-img);
+  --el-size: var(--fill-caustic-size);
+  --el-repeat: var(--fill-caustic-repeat);
+  --el-pos: var(--fill-caustic-pos);
+  --el-anim: var(--fill-caustic-anim);
+  --el-comp: var(--fill-caustic-comp);
+  --el-wcomp: var(--fill-caustic-wcomp);
+  --el-filter: var(--fill-caustic-filter);
+  --el-boost: var(--fill-caustic-boost);
+  --el-oscale: var(--fill-caustic-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="sweep"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="sweep"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="sweep"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="sweep"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-sweep-img);
+  --el-size: var(--fill-sweep-size);
+  --el-repeat: var(--fill-sweep-repeat);
+  --el-pos: var(--fill-sweep-pos);
+  --el-anim: var(--fill-sweep-anim);
+  --el-comp: var(--fill-sweep-comp);
+  --el-wcomp: var(--fill-sweep-wcomp);
+  --el-filter: var(--fill-sweep-filter);
+  --el-boost: var(--fill-sweep-boost);
+  --el-oscale: var(--fill-sweep-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="filament"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="filament"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="filament"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="filament"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-filament-img);
+  --el-size: var(--fill-filament-size);
+  --el-repeat: var(--fill-filament-repeat);
+  --el-pos: var(--fill-filament-pos);
+  --el-anim: var(--fill-filament-anim);
+  --el-comp: var(--fill-filament-comp);
+  --el-wcomp: var(--fill-filament-wcomp);
+  --el-filter: var(--fill-filament-filter);
+  --el-boost: var(--fill-filament-boost);
+  --el-oscale: var(--fill-filament-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="arc"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="arc"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="arc"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="arc"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-arc-img);
+  --el-size: var(--fill-arc-size);
+  --el-repeat: var(--fill-arc-repeat);
+  --el-pos: var(--fill-arc-pos);
+  --el-anim: var(--fill-arc-anim);
+  --el-comp: var(--fill-arc-comp);
+  --el-wcomp: var(--fill-arc-wcomp);
+  --el-filter: var(--fill-arc-filter);
+  --el-boost: var(--fill-arc-boost);
+  --el-oscale: var(--fill-arc-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="heartbeat"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="heartbeat"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="heartbeat"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="heartbeat"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-heartbeat-img);
+  --el-size: var(--fill-heartbeat-size);
+  --el-repeat: var(--fill-heartbeat-repeat);
+  --el-pos: var(--fill-heartbeat-pos);
+  --el-anim: var(--fill-heartbeat-anim);
+  --el-comp: var(--fill-heartbeat-comp);
+  --el-wcomp: var(--fill-heartbeat-wcomp);
+  --el-filter: var(--fill-heartbeat-filter);
+  --el-boost: var(--fill-heartbeat-boost);
+  --el-oscale: var(--fill-heartbeat-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="flame-flow"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="flame-flow"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="flame-flow"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="flame-flow"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-flame-flow-img);
+  --el-size: var(--fill-flame-flow-size);
+  --el-repeat: var(--fill-flame-flow-repeat);
+  --el-pos: var(--fill-flame-flow-pos);
+  --el-anim: var(--fill-flame-flow-anim);
+  --el-comp: var(--fill-flame-flow-comp);
+  --el-wcomp: var(--fill-flame-flow-wcomp);
+  --el-filter: var(--fill-flame-flow-filter);
+  --el-boost: var(--fill-flame-flow-boost);
+  --el-oscale: var(--fill-flame-flow-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="smoke-flow"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="smoke-flow"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="smoke-flow"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="smoke-flow"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-smoke-flow-img);
+  --el-size: var(--fill-smoke-flow-size);
+  --el-repeat: var(--fill-smoke-flow-repeat);
+  --el-pos: var(--fill-smoke-flow-pos);
+  --el-anim: var(--fill-smoke-flow-anim);
+  --el-comp: var(--fill-smoke-flow-comp);
+  --el-wcomp: var(--fill-smoke-flow-wcomp);
+  --el-filter: var(--fill-smoke-flow-filter);
+  --el-boost: var(--fill-smoke-flow-boost);
+  --el-oscale: var(--fill-smoke-flow-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="ember-swirl"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="ember-swirl"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="ember-swirl"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="ember-swirl"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-ember-swirl-img);
+  --el-size: var(--fill-ember-swirl-size);
+  --el-repeat: var(--fill-ember-swirl-repeat);
+  --el-pos: var(--fill-ember-swirl-pos);
+  --el-anim: var(--fill-ember-swirl-anim);
+  --el-comp: var(--fill-ember-swirl-comp);
+  --el-wcomp: var(--fill-ember-swirl-wcomp);
+  --el-filter: var(--fill-ember-swirl-filter);
+  --el-boost: var(--fill-ember-swirl-boost);
+  --el-oscale: var(--fill-ember-swirl-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="flurry"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="flurry"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="flurry"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="flurry"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-flurry-img);
+  --el-size: var(--fill-flurry-size);
+  --el-repeat: var(--fill-flurry-repeat);
+  --el-pos: var(--fill-flurry-pos);
+  --el-anim: var(--fill-flurry-anim);
+  --el-comp: var(--fill-flurry-comp);
+  --el-wcomp: var(--fill-flurry-wcomp);
+  --el-filter: var(--fill-flurry-filter);
+  --el-boost: var(--fill-flurry-boost);
+  --el-oscale: var(--fill-flurry-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="blizzard"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="blizzard"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="blizzard"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="blizzard"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-blizzard-img);
+  --el-size: var(--fill-blizzard-size);
+  --el-repeat: var(--fill-blizzard-repeat);
+  --el-pos: var(--fill-blizzard-pos);
+  --el-anim: var(--fill-blizzard-anim);
+  --el-comp: var(--fill-blizzard-comp);
+  --el-wcomp: var(--fill-blizzard-wcomp);
+  --el-filter: var(--fill-blizzard-filter);
+  --el-boost: var(--fill-blizzard-boost);
+  --el-oscale: var(--fill-blizzard-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="crystal"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="crystal"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="crystal"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="crystal"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-crystal-img);
+  --el-size: var(--fill-crystal-size);
+  --el-repeat: var(--fill-crystal-repeat);
+  --el-pos: var(--fill-crystal-pos);
+  --el-anim: var(--fill-crystal-anim);
+  --el-comp: var(--fill-crystal-comp);
+  --el-wcomp: var(--fill-crystal-wcomp);
+  --el-filter: var(--fill-crystal-filter);
+  --el-boost: var(--fill-crystal-boost);
+  --el-oscale: var(--fill-crystal-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="drift"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="drift"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="drift"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="drift"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-drift-img);
+  --el-size: var(--fill-drift-size);
+  --el-repeat: var(--fill-drift-repeat);
+  --el-pos: var(--fill-drift-pos);
+  --el-anim: var(--fill-drift-anim);
+  --el-comp: var(--fill-drift-comp);
+  --el-wcomp: var(--fill-drift-wcomp);
+  --el-filter: var(--fill-drift-filter);
+  --el-boost: var(--fill-drift-boost);
+  --el-oscale: var(--fill-drift-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="radar"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="radar"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="radar"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="radar"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-radar-img);
+  --el-size: var(--fill-radar-size);
+  --el-repeat: var(--fill-radar-repeat);
+  --el-pos: var(--fill-radar-pos);
+  --el-anim: var(--fill-radar-anim);
+  --el-comp: var(--fill-radar-comp);
+  --el-wcomp: var(--fill-radar-wcomp);
+  --el-filter: var(--fill-radar-filter);
+  --el-boost: var(--fill-radar-boost);
+  --el-oscale: var(--fill-radar-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="spores"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="spores"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="spores"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="spores"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-spores-img);
+  --el-size: var(--fill-spores-size);
+  --el-repeat: var(--fill-spores-repeat);
+  --el-pos: var(--fill-spores-pos);
+  --el-anim: var(--fill-spores-anim);
+  --el-comp: var(--fill-spores-comp);
+  --el-wcomp: var(--fill-spores-wcomp);
+  --el-filter: var(--fill-spores-filter);
+  --el-boost: var(--fill-spores-boost);
+  --el-oscale: var(--fill-spores-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="static"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="static"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="static"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="static"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-static-img);
+  --el-size: var(--fill-static-size);
+  --el-repeat: var(--fill-static-repeat);
+  --el-pos: var(--fill-static-pos);
+  --el-anim: var(--fill-static-anim);
+  --el-comp: var(--fill-static-comp);
+  --el-wcomp: var(--fill-static-wcomp);
+  --el-filter: var(--fill-static-filter);
+  --el-boost: var(--fill-static-boost);
+  --el-oscale: var(--fill-static-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="molten"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="molten"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="molten"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="molten"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-molten-img);
+  --el-size: var(--fill-molten-size);
+  --el-repeat: var(--fill-molten-repeat);
+  --el-pos: var(--fill-molten-pos);
+  --el-anim: var(--fill-molten-anim);
+  --el-comp: var(--fill-molten-comp);
+  --el-wcomp: var(--fill-molten-wcomp);
+  --el-filter: var(--fill-molten-filter);
+  --el-boost: var(--fill-molten-boost);
+  --el-oscale: var(--fill-molten-oscale);
+}
+[data-switch-scope="individual"][data-fx-toggle="ashfall"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="ashfall"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="ashfall"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="ashfall"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-ashfall-img);
+  --el-size: var(--fill-ashfall-size);
+  --el-repeat: var(--fill-ashfall-repeat);
+  --el-pos: var(--fill-ashfall-pos);
+  --el-anim: var(--fill-ashfall-anim);
+  --el-comp: var(--fill-ashfall-comp);
+  --el-wcomp: var(--fill-ashfall-wcomp);
+  --el-filter: var(--fill-ashfall-filter);
+  --el-boost: var(--fill-ashfall-boost);
+  --el-oscale: var(--fill-ashfall-oscale);
+}
+[data-switch-scope="individual"][data-paint-toggle="grad"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="grad"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="grad"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="grad"] .id-pill {
+  --el-paint: var(--paint-grad);
+  --el-strength: var(--paint-grad-strength, 0.78);
+  --el-track: var(--paint-grad-track, initial);
+  --el-fg: var(--paint-grad-fg);
+  --el-border: var(--paint-grad-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="light"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="light"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="light"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="light"] .id-pill {
+  --el-paint: var(--paint-light);
+  --el-strength: var(--paint-light-strength, 0.78);
+  --el-track: var(--paint-light-track, initial);
+  --el-fg: var(--paint-light-fg);
+  --el-border: var(--paint-light-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="dark"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="dark"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="dark"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="dark"] .id-pill {
+  --el-paint: var(--paint-dark);
+  --el-strength: var(--paint-dark-strength, 0.78);
+  --el-track: var(--paint-dark-track, initial);
+  --el-fg: var(--paint-dark-fg);
+  --el-border: var(--paint-dark-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="white"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="white"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="white"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="white"] .id-pill {
+  --el-paint: var(--paint-white);
+  --el-strength: var(--paint-white-strength, 0.78);
+  --el-track: var(--paint-white-track, initial);
+  --el-fg: var(--paint-white-fg);
+  --el-border: var(--paint-white-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="blue"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="blue"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="blue"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="blue"] .id-pill {
+  --el-paint: var(--paint-blue);
+  --el-strength: var(--paint-blue-strength, 0.78);
+  --el-track: var(--paint-blue-track, initial);
+  --el-fg: var(--paint-blue-fg);
+  --el-border: var(--paint-blue-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="blood"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="blood"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="blood"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="blood"] .id-pill {
+  --el-paint: var(--paint-blood);
+  --el-strength: var(--paint-blood-strength, 0.78);
+  --el-track: var(--paint-blood-track, initial);
+  --el-fg: var(--paint-blood-fg);
+  --el-border: var(--paint-blood-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="ember"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="ember"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="ember"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="ember"] .id-pill {
+  --el-paint: var(--paint-ember);
+  --el-strength: var(--paint-ember-strength, 0.78);
+  --el-track: var(--paint-ember-track, initial);
+  --el-fg: var(--paint-ember-fg);
+  --el-border: var(--paint-ember-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="smoke"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="smoke"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="smoke"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="smoke"] .id-pill {
+  --el-paint: var(--paint-smoke);
+  --el-strength: var(--paint-smoke-strength, 0.78);
+  --el-track: var(--paint-smoke-track, initial);
+  --el-fg: var(--paint-smoke-fg);
+  --el-border: var(--paint-smoke-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="frost-blue"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="frost-blue"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="frost-blue"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="frost-blue"] .id-pill {
+  --el-paint: var(--paint-frost-blue);
+  --el-strength: var(--paint-frost-blue-strength, 0.78);
+  --el-track: var(--paint-frost-blue-track, initial);
+  --el-fg: var(--paint-frost-blue-fg);
+  --el-border: var(--paint-frost-blue-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="silver"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="silver"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="silver"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="silver"] .id-pill {
+  --el-paint: var(--paint-silver);
+  --el-strength: var(--paint-silver-strength, 0.78);
+  --el-track: var(--paint-silver-track, initial);
+  --el-fg: var(--paint-silver-fg);
+  --el-border: var(--paint-silver-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="toxic"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="toxic"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="toxic"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="toxic"] .id-pill {
+  --el-paint: var(--paint-toxic);
+  --el-strength: var(--paint-toxic-strength, 0.78);
+  --el-track: var(--paint-toxic-track, initial);
+  --el-fg: var(--paint-toxic-fg);
+  --el-border: var(--paint-toxic-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="lantern"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="lantern"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="lantern"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="lantern"] .id-pill {
+  --el-paint: var(--paint-lantern);
+  --el-strength: var(--paint-lantern-strength, 0.78);
+  --el-track: var(--paint-lantern-track, initial);
+  --el-fg: var(--paint-lantern-fg);
+  --el-border: var(--paint-lantern-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="phosphor"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="phosphor"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="phosphor"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="phosphor"] .id-pill {
+  --el-paint: var(--paint-phosphor);
+  --el-strength: var(--paint-phosphor-strength, 0.78);
+  --el-track: var(--paint-phosphor-track, initial);
+  --el-fg: var(--paint-phosphor-fg);
+  --el-border: var(--paint-phosphor-border);
+}
+[data-switch-scope="individual"][data-paint-toggle="void"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="void"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="void"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="void"] .id-pill {
+  --el-paint: var(--paint-void);
+  --el-strength: var(--paint-void-strength, 0.78);
+  --el-track: var(--paint-void-track, initial);
+  --el-fg: var(--paint-void-fg);
+  --el-border: var(--paint-void-border);
 }
 /* Local preview helper for Appearance menu element demos (uses its own data-switch-fx/paint
    with z-index: -1 so bare text nodes always sit cleanly above the texture) */
@@ -3283,263 +2199,39 @@
   --paint-void-border: color-mix(in srgb, #e879f9 72%, #3b0764);
 }
 :root[data-switch-fx] :is(.toggle-btn.active, .toggle-btn[aria-pressed="true"], .draft-btn[aria-pressed="true"]):not(.ud-fx-demo) {
-  color: var(--el-toggle-fg, var(--fx-fg, #f8fafc));
-  border-color: var(--el-toggle-border, var(--fx-border, var(--border-color)));
+  color: var(--el-fg, var(--fx-fg, #f8fafc));
+  border-color: var(--el-border, var(--fx-border, var(--border-color)));
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.78);
 }
 :root[data-switch-fx] :is(.toggle-btn.active, .toggle-btn[aria-pressed="true"], .draft-btn[aria-pressed="true"]):not(.ud-fx-demo) svg {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.75));
 }
-:root[data-switch-scope="individual"][data-paint-toggle="grad"] {
-  --el-toggle-fg: var(--paint-grad-fg);
-  --el-toggle-border: var(--paint-grad-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="light"] {
-  --el-toggle-fg: var(--paint-light-fg);
-  --el-toggle-border: var(--paint-light-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="dark"] {
-  --el-toggle-fg: var(--paint-dark-fg);
-  --el-toggle-border: var(--paint-dark-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="white"] {
-  --el-toggle-fg: var(--paint-white-fg);
-  --el-toggle-border: var(--paint-white-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="blue"] {
-  --el-toggle-fg: var(--paint-blue-fg);
-  --el-toggle-border: var(--paint-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="blood"] {
-  --el-toggle-fg: var(--paint-blood-fg);
-  --el-toggle-border: var(--paint-blood-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="ember"] {
-  --el-toggle-fg: var(--paint-ember-fg);
-  --el-toggle-border: var(--paint-ember-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="smoke"] {
-  --el-toggle-fg: var(--paint-smoke-fg);
-  --el-toggle-border: var(--paint-smoke-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="frost-blue"] {
-  --el-toggle-fg: var(--paint-frost-blue-fg);
-  --el-toggle-border: var(--paint-frost-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="silver"] {
-  --el-toggle-fg: var(--paint-silver-fg);
-  --el-toggle-border: var(--paint-silver-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="toxic"] {
-  --el-toggle-fg: var(--paint-toxic-fg);
-  --el-toggle-border: var(--paint-toxic-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="lantern"] {
-  --el-toggle-fg: var(--paint-lantern-fg);
-  --el-toggle-border: var(--paint-lantern-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="phosphor"] {
-  --el-toggle-fg: var(--paint-phosphor-fg);
-  --el-toggle-border: var(--paint-phosphor-border);
-}
-:root[data-switch-scope="individual"][data-paint-toggle="void"] {
-  --el-toggle-fg: var(--paint-void-fg);
-  --el-toggle-border: var(--paint-void-border);
-}
 :root[data-switch-fx] .btn-primary:not(:disabled):not(.ud-fx-demo) {
-  color: var(--el-primary-fg, var(--fx-fg, #f8fafc));
-  border-color: var(--el-primary-border, var(--fx-border, var(--border-color)));
+  color: var(--el-fg, var(--fx-fg, #f8fafc));
+  border-color: var(--el-border, var(--fx-border, var(--border-color)));
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.78);
 }
 :root[data-switch-fx] .btn-primary:not(:disabled):not(.ud-fx-demo) svg {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.75));
 }
-:root[data-switch-scope="individual"][data-paint-primary="grad"] {
-  --el-primary-fg: var(--paint-grad-fg);
-  --el-primary-border: var(--paint-grad-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="light"] {
-  --el-primary-fg: var(--paint-light-fg);
-  --el-primary-border: var(--paint-light-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="dark"] {
-  --el-primary-fg: var(--paint-dark-fg);
-  --el-primary-border: var(--paint-dark-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="white"] {
-  --el-primary-fg: var(--paint-white-fg);
-  --el-primary-border: var(--paint-white-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="blue"] {
-  --el-primary-fg: var(--paint-blue-fg);
-  --el-primary-border: var(--paint-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="blood"] {
-  --el-primary-fg: var(--paint-blood-fg);
-  --el-primary-border: var(--paint-blood-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="ember"] {
-  --el-primary-fg: var(--paint-ember-fg);
-  --el-primary-border: var(--paint-ember-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="smoke"] {
-  --el-primary-fg: var(--paint-smoke-fg);
-  --el-primary-border: var(--paint-smoke-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="frost-blue"] {
-  --el-primary-fg: var(--paint-frost-blue-fg);
-  --el-primary-border: var(--paint-frost-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="silver"] {
-  --el-primary-fg: var(--paint-silver-fg);
-  --el-primary-border: var(--paint-silver-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="toxic"] {
-  --el-primary-fg: var(--paint-toxic-fg);
-  --el-primary-border: var(--paint-toxic-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="lantern"] {
-  --el-primary-fg: var(--paint-lantern-fg);
-  --el-primary-border: var(--paint-lantern-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="phosphor"] {
-  --el-primary-fg: var(--paint-phosphor-fg);
-  --el-primary-border: var(--paint-phosphor-border);
-}
-:root[data-switch-scope="individual"][data-paint-primary="void"] {
-  --el-primary-fg: var(--paint-void-fg);
-  --el-primary-border: var(--paint-void-border);
-}
 :root[data-switch-fx] footer .nav-item.active:not(.ud-fx-demo) {
-  color: var(--el-nav-fg, var(--fx-fg, #f8fafc));
-  border-color: var(--el-nav-border, var(--fx-border, var(--border-color)));
+  color: var(--el-fg, var(--fx-fg, #f8fafc));
+  border-color: var(--el-border, var(--fx-border, var(--border-color)));
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.78);
 }
 :root[data-switch-fx] footer .nav-item.active:not(.ud-fx-demo) svg {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.75));
 }
 :root[data-switch-fx] footer .nav-item.active:not(.ud-fx-demo) .nav-icon-svg {
-  stroke: var(--el-nav-fg, var(--fx-fg, #f8fafc));
-}
-:root[data-switch-scope="individual"][data-paint-nav="grad"] {
-  --el-nav-fg: var(--paint-grad-fg);
-  --el-nav-border: var(--paint-grad-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="light"] {
-  --el-nav-fg: var(--paint-light-fg);
-  --el-nav-border: var(--paint-light-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="dark"] {
-  --el-nav-fg: var(--paint-dark-fg);
-  --el-nav-border: var(--paint-dark-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="white"] {
-  --el-nav-fg: var(--paint-white-fg);
-  --el-nav-border: var(--paint-white-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="blue"] {
-  --el-nav-fg: var(--paint-blue-fg);
-  --el-nav-border: var(--paint-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="blood"] {
-  --el-nav-fg: var(--paint-blood-fg);
-  --el-nav-border: var(--paint-blood-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="ember"] {
-  --el-nav-fg: var(--paint-ember-fg);
-  --el-nav-border: var(--paint-ember-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="smoke"] {
-  --el-nav-fg: var(--paint-smoke-fg);
-  --el-nav-border: var(--paint-smoke-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="frost-blue"] {
-  --el-nav-fg: var(--paint-frost-blue-fg);
-  --el-nav-border: var(--paint-frost-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="silver"] {
-  --el-nav-fg: var(--paint-silver-fg);
-  --el-nav-border: var(--paint-silver-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="toxic"] {
-  --el-nav-fg: var(--paint-toxic-fg);
-  --el-nav-border: var(--paint-toxic-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="lantern"] {
-  --el-nav-fg: var(--paint-lantern-fg);
-  --el-nav-border: var(--paint-lantern-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="phosphor"] {
-  --el-nav-fg: var(--paint-phosphor-fg);
-  --el-nav-border: var(--paint-phosphor-border);
-}
-:root[data-switch-scope="individual"][data-paint-nav="void"] {
-  --el-nav-fg: var(--paint-void-fg);
-  --el-nav-border: var(--paint-void-border);
+  stroke: var(--el-fg, var(--fx-fg, #f8fafc));
 }
 :root[data-switch-fx] .id-pill-wrap:not([data-tier="signed-out"]) .id-pill:not(.ud-fx-demo) {
-  color: var(--el-pill-fg, var(--fx-fg, #f8fafc));
-  border-color: var(--el-pill-border, var(--fx-border, var(--border-color)));
+  color: var(--el-fg, var(--fx-fg, #f8fafc));
+  border-color: var(--el-border, var(--fx-border, var(--border-color)));
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.78);
 }
 :root[data-switch-fx] .id-pill-wrap:not([data-tier="signed-out"]) .id-pill:not(.ud-fx-demo) svg {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 3px rgba(0, 0, 0, 0.75));
-}
-:root[data-switch-scope="individual"][data-paint-pill="grad"] {
-  --el-pill-fg: var(--paint-grad-fg);
-  --el-pill-border: var(--paint-grad-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="light"] {
-  --el-pill-fg: var(--paint-light-fg);
-  --el-pill-border: var(--paint-light-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="dark"] {
-  --el-pill-fg: var(--paint-dark-fg);
-  --el-pill-border: var(--paint-dark-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="white"] {
-  --el-pill-fg: var(--paint-white-fg);
-  --el-pill-border: var(--paint-white-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="blue"] {
-  --el-pill-fg: var(--paint-blue-fg);
-  --el-pill-border: var(--paint-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="blood"] {
-  --el-pill-fg: var(--paint-blood-fg);
-  --el-pill-border: var(--paint-blood-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="ember"] {
-  --el-pill-fg: var(--paint-ember-fg);
-  --el-pill-border: var(--paint-ember-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="smoke"] {
-  --el-pill-fg: var(--paint-smoke-fg);
-  --el-pill-border: var(--paint-smoke-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="frost-blue"] {
-  --el-pill-fg: var(--paint-frost-blue-fg);
-  --el-pill-border: var(--paint-frost-blue-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="silver"] {
-  --el-pill-fg: var(--paint-silver-fg);
-  --el-pill-border: var(--paint-silver-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="toxic"] {
-  --el-pill-fg: var(--paint-toxic-fg);
-  --el-pill-border: var(--paint-toxic-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="lantern"] {
-  --el-pill-fg: var(--paint-lantern-fg);
-  --el-pill-border: var(--paint-lantern-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="phosphor"] {
-  --el-pill-fg: var(--paint-phosphor-fg);
-  --el-pill-border: var(--paint-phosphor-border);
-}
-:root[data-switch-scope="individual"][data-paint-pill="void"] {
-  --el-pill-fg: var(--paint-void-fg);
-  --el-pill-border: var(--paint-void-border);
 }
 /* Legibility & paint-matched borders on Appearance menu element previews (#1 + #2 + #4) */
 .ud-fx-demo {
