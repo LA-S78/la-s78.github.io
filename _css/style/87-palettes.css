@@ -104,6 +104,7 @@ html[data-theme="frost"],
   --fx-border: #97c0d5;
   --fx-tone-on: ;
   --fx-tone-base: #2e94c6; --fx-tone-hi: #d8f0ff; --fx-tone-trim: #bae7ff;
+  --fx-tone-light: #d8f0ff;
 }
 :root {
   --paint-frost-blue: linear-gradient(180deg, #eff6fb 0%, #d8f0ff 30%, #83c2e3 55%, #2e94c6 80%, #005173 100%);
@@ -119,6 +120,7 @@ html[data-theme="frost"],
   --el-fg: var(--paint-frost-blue-fg); --el-border: var(--paint-frost-blue-border);
   --el-tone-on: ;
   --el-tone-base: #2e94c6; --el-tone-hi: #d8f0ff; --el-tone-trim: #bae7ff;
+  --el-tone-light: #d8f0ff;
 }
 
 /* halloween: main #e86a16, background #21141b, highlight #f68b27, trim #993a96, tones thm */
@@ -150,6 +152,7 @@ html[data-theme="halloween"],
   --fx-border: #c36132;
   --fx-tone-on: ;
   --fx-tone-base: #993a96; --fx-tone-hi: #f68b27; --fx-tone-trim: #e86a16;
+  --fx-tone-light: #f68b27;
 }
 :root {
   --paint-season-halloween: linear-gradient(180deg, #fff2ea 0%, #f68b27 30%, #c8635f 55%, #993a96 80%, #4d004d 100%);
@@ -165,6 +168,7 @@ html[data-theme="halloween"],
   --el-fg: var(--paint-season-halloween-fg); --el-border: var(--paint-season-halloween-border);
   --el-tone-on: ;
   --el-tone-base: #993a96; --el-tone-hi: #f68b27; --el-tone-trim: #e86a16;
+  --el-tone-light: #f68b27;
 }
 
 /* easter: main #d696a8, background #101d1b, highlight #76bcbb, trim #ffbcc7, tones htm */
@@ -196,6 +200,7 @@ html[data-theme="easter"],
   --fx-border: #b39ea6;
   --fx-tone-on: ;
   --fx-tone-base: #76bcbb; --fx-tone-hi: #ffbcc7; --fx-tone-trim: #d696a8;
+  --fx-tone-light: #ffbcc7;
 }
 :root {
   --paint-season-easter: linear-gradient(180deg, #fff1f3 0%, #ffbcc7 30%, #bbbcc1 55%, #76bcbb 80%, #035959 100%);
@@ -211,6 +216,7 @@ html[data-theme="easter"],
   --el-fg: var(--paint-season-easter-fg); --el-border: var(--paint-season-easter-border);
   --el-tone-on: ;
   --el-tone-base: #76bcbb; --el-tone-hi: #ffbcc7; --el-tone-trim: #d696a8;
+  --el-tone-light: #ffbcc7;
 }
 
 /* holly: main #c8282d, background #0f1a13, highlight #339646, trim #facc15, tones hmt */
@@ -242,6 +248,7 @@ html[data-theme="holly"],
   --fx-border: #8c3427;
   --fx-tone-on: ;
   --fx-tone-base: #339646; --fx-tone-hi: #c8282d; --fx-tone-trim: #facc15;
+  --fx-tone-light: #facc15;
 }
 :root {
   --paint-season-holly: linear-gradient(180deg, #fff2f0 0%, #c8282d 30%, #7e5f3a 55%, #339646 80%, #005018 100%);
@@ -257,9 +264,10 @@ html[data-theme="holly"],
   --el-fg: var(--paint-season-holly-fg); --el-border: var(--paint-season-holly-border);
   --el-tone-on: ;
   --el-tone-base: #339646; --el-tone-hi: #c8282d; --el-tone-trim: #facc15;
+  --el-tone-light: #facc15;
 }
 
-/* candy: main #dc3246, background #1b1316, highlight #ffe0dc, trim #f9a8d4, tones hmt */
+/* candy: main #dc3246, background #1b1316, highlight #f8fafc, trim #f9a8d4, tones hmt */
 html[data-theme="candy"],
 [data-theme-card="candy"] {
   --active-theme: 220, 50, 70;
@@ -282,17 +290,18 @@ html[data-theme="candy"],
   --accent-text: #febcba;
 }
 [data-switch-paint="season-candy"] {
-  --fx-paint: linear-gradient(180deg, #fff1f1 0%, #dc3246 30%, #ee8991 55%, #ffe0dc 80%, #5f4643 100%);
-  --fx-strength: 0.92; --fx-track: #1c0907; --fx-ember: #dc3246;
+  --fx-paint: linear-gradient(180deg, #fff1f1 0%, #dc3246 30%, #ea96a1 55%, #f8fafc 80%, #4c4d4f 100%);
+  --fx-strength: 0.92; --fx-track: #0e1011; --fx-ember: #dc3246;
   --fx-fg: #fff4f3;
-  --fx-border: #b73845;
+  --fx-border: #b13a49;
   --fx-tone-on: ;
-  --fx-tone-base: #ffe0dc; --fx-tone-hi: #dc3246; --fx-tone-trim: #f9a8d4;
+  --fx-tone-base: #f8fafc; --fx-tone-hi: #dc3246; --fx-tone-trim: #f9a8d4;
+  --fx-tone-light: #f8fafc;
 }
 :root {
-  --paint-season-candy: linear-gradient(180deg, #fff1f1 0%, #dc3246 30%, #ee8991 55%, #ffe0dc 80%, #5f4643 100%);
-  --paint-season-candy-strength: 0.92; --paint-season-candy-track: #1c0907;
-  --paint-season-candy-fg: #fff4f3; --paint-season-candy-border: #b73845;
+  --paint-season-candy: linear-gradient(180deg, #fff1f1 0%, #dc3246 30%, #ea96a1 55%, #f8fafc 80%, #4c4d4f 100%);
+  --paint-season-candy-strength: 0.92; --paint-season-candy-track: #0e1011;
+  --paint-season-candy-fg: #fff4f3; --paint-season-candy-border: #b13a49;
 }
 [data-switch-scope="individual"][data-paint-toggle="season-candy"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-paint-primary="season-candy"] .btn-primary,
@@ -302,10 +311,11 @@ html[data-theme="candy"],
   --el-strength: var(--paint-season-candy-strength); --el-track: var(--paint-season-candy-track);
   --el-fg: var(--paint-season-candy-fg); --el-border: var(--paint-season-candy-border);
   --el-tone-on: ;
-  --el-tone-base: #ffe0dc; --el-tone-hi: #dc3246; --el-tone-trim: #f9a8d4;
+  --el-tone-base: #f8fafc; --el-tone-hi: #dc3246; --el-tone-trim: #f9a8d4;
+  --el-tone-light: #f8fafc;
 }
 
-/* champagne: main #c8a03c, background #15130e, highlight #f2e5a5, trim #fde68a, tones mht */
+/* champagne: main #c8a03c, background #15130e, highlight #eab308, trim #94a3b8, tones thm */
 html[data-theme="champagne"],
 [data-theme-card="champagne"] {
   --active-theme: 200, 160, 60;
@@ -328,17 +338,18 @@ html[data-theme="champagne"],
   --accent-text: #f9e2af;
 }
 [data-switch-paint="season-newyear"] {
-  --fx-paint: linear-gradient(180deg, #f9f6e3 0%, #f2e5a5 30%, #ddc371 55%, #c8a03c 80%, #614900 100%);
-  --fx-strength: 0.92; --fx-track: #160e00; --fx-ember: #f2e5a5;
-  --fx-fg: #fbf7e5;
-  --fx-border: #c6b673;
+  --fx-paint: linear-gradient(180deg, #fff4dd 0%, #eab308 30%, #bfab60 55%, #94a3b8 80%, #414e60 100%);
+  --fx-strength: 0.92; --fx-track: #06101e; --fx-ember: #eab308;
+  --fx-fg: #fef6e4;
+  --fx-border: #b79522;
   --fx-tone-on: ;
-  --fx-tone-base: #c8a03c; --fx-tone-hi: #f2e5a5; --fx-tone-trim: #fde68a;
+  --fx-tone-base: #94a3b8; --fx-tone-hi: #eab308; --fx-tone-trim: #c8a03c;
+  --fx-tone-light: #eab308;
 }
 :root {
-  --paint-season-newyear: linear-gradient(180deg, #f9f6e3 0%, #f2e5a5 30%, #ddc371 55%, #c8a03c 80%, #614900 100%);
-  --paint-season-newyear-strength: 0.92; --paint-season-newyear-track: #160e00;
-  --paint-season-newyear-fg: #fbf7e5; --paint-season-newyear-border: #c6b673;
+  --paint-season-newyear: linear-gradient(180deg, #fff4dd 0%, #eab308 30%, #bfab60 55%, #94a3b8 80%, #414e60 100%);
+  --paint-season-newyear-strength: 0.92; --paint-season-newyear-track: #06101e;
+  --paint-season-newyear-fg: #fef6e4; --paint-season-newyear-border: #b79522;
 }
 [data-switch-scope="individual"][data-paint-toggle="season-newyear"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-paint-primary="season-newyear"] .btn-primary,
@@ -348,7 +359,8 @@ html[data-theme="champagne"],
   --el-strength: var(--paint-season-newyear-strength); --el-track: var(--paint-season-newyear-track);
   --el-fg: var(--paint-season-newyear-fg); --el-border: var(--paint-season-newyear-border);
   --el-tone-on: ;
-  --el-tone-base: #c8a03c; --el-tone-hi: #f2e5a5; --el-tone-trim: #fde68a;
+  --el-tone-base: #94a3b8; --el-tone-hi: #eab308; --el-tone-trim: #c8a03c;
+  --el-tone-light: #eab308;
 }
 
 /* midnight: main #5a5ad2, background #0e1024, highlight #fcbe00, trim #b8c6ff, tones mth */
@@ -382,6 +394,7 @@ html[data-theme="midnight"],
   --fx-border: #8c94d6;
   --fx-tone-on: ;
   --fx-tone-base: #5a5ad2; --fx-tone-hi: #b8c6ff; --fx-tone-trim: #fcbe00;
+  --fx-tone-light: #b8c6ff;
 }
 :root {
   --paint-season-midnight: linear-gradient(180deg, #f2f5ff 0%, #b8c6ff 30%, #8990e9 55%, #5a5ad2 80%, #272076 100%);
@@ -397,6 +410,7 @@ html[data-theme="midnight"],
   --el-fg: var(--paint-season-midnight-fg); --el-border: var(--paint-season-midnight-border);
   --el-tone-on: ;
   --el-tone-base: #5a5ad2; --el-tone-hi: #b8c6ff; --el-tone-trim: #fcbe00;
+  --el-tone-light: #b8c6ff;
 }
 
 /* silver: main #8291a5, background #121417, highlight #eaedf4, trim #e2e8f0, tones mht */
@@ -428,6 +442,7 @@ html[data-theme="silver"],
   --fx-border: #b7bdc8;
   --fx-tone-on: ;
   --fx-tone-base: #8291a5; --fx-tone-hi: #eaedf4; --fx-tone-trim: #e2e8f0;
+  --fx-tone-light: #eaedf4;
 }
 :root {
   --paint-silver: linear-gradient(180deg, #f4f5f7 0%, #eaedf4 30%, #b6bfcd 55%, #8291a5 80%, #414e60 100%);
@@ -443,6 +458,7 @@ html[data-theme="silver"],
   --el-fg: var(--paint-silver-fg); --el-border: var(--paint-silver-border);
   --el-tone-on: ;
   --el-tone-base: #8291a5; --el-tone-hi: #eaedf4; --el-tone-trim: #e2e8f0;
+  --el-tone-light: #eaedf4;
 }
 
 /* toxic: main #64aa1e, background #0e140b, highlight #a9e241, trim #57e182, tones thm */
@@ -474,6 +490,7 @@ html[data-theme="toxic"],
   --fx-border: #76ba3a;
   --fx-tone-on: ;
   --fx-tone-base: #57e182; --fx-tone-hi: #a9e241; --fx-tone-trim: #64aa1e;
+  --fx-tone-light: #a9e241;
 }
 :root {
   --paint-toxic: linear-gradient(180deg, #eafdd3 0%, #a9e241 30%, #80e262 55%, #57e182 80%, #005e29 100%);
@@ -489,6 +506,7 @@ html[data-theme="toxic"],
   --el-fg: var(--paint-toxic-fg); --el-border: var(--paint-toxic-border);
   --el-tone-on: ;
   --el-tone-base: #57e182; --el-tone-hi: #a9e241; --el-tone-trim: #64aa1e;
+  --el-tone-light: #a9e241;
 }
 
 /* void: main #a032c8, background #120b17, highlight #a34fee, trim #e878f8, tones htm */
@@ -520,6 +538,7 @@ html[data-theme="void"],
   --fx-border: #bc60d4;
   --fx-tone-on: ;
   --fx-tone-base: #a34fee; --fx-tone-hi: #e878f8; --fx-tone-trim: #a032c8;
+  --fx-tone-light: #e878f8;
 }
 :root {
   --paint-void: linear-gradient(180deg, #fdf0ff 0%, #e878f8 30%, #c664f3 55%, #a34fee 80%, #56297f 100%);
@@ -535,6 +554,7 @@ html[data-theme="void"],
   --el-fg: var(--paint-void-fg); --el-border: var(--paint-void-border);
   --el-tone-on: ;
   --el-tone-base: #a34fee; --el-tone-hi: #e878f8; --el-tone-trim: #a032c8;
+  --el-tone-light: #e878f8;
 }
 
 /* lunar: main #c82828, background #1a0e0d, highlight #f9ac37, trim #fef3c7, tones mht */
@@ -566,6 +586,7 @@ html[data-theme="lunar"],
   --fx-border: #cd7828;
   --fx-tone-on: ;
   --fx-tone-base: #c82828; --fx-tone-hi: #f9ac37; --fx-tone-trim: #fef3c7;
+  --fx-tone-light: #fef3c7;
 }
 :root {
   --paint-season-lunar: linear-gradient(180deg, #fff3e5 0%, #f9ac37 30%, #e16a30 55%, #c82828 80%, #670006 100%);
@@ -581,6 +602,7 @@ html[data-theme="lunar"],
   --el-fg: var(--paint-season-lunar-fg); --el-border: var(--paint-season-lunar-border);
   --el-tone-on: ;
   --el-tone-base: #c82828; --el-tone-hi: #f9ac37; --el-tone-trim: #fef3c7;
+  --el-tone-light: #fef3c7;
 }
 
 /* jade: main #148c69, background #0b1714, highlight #9dca7a, trim #d1fae5, tones mht */
@@ -612,6 +634,7 @@ html[data-theme="jade"],
   --fx-border: #6ea264;
   --fx-tone-on: ;
   --fx-tone-base: #148c69; --fx-tone-hi: #9dca7a; --fx-tone-trim: #d1fae5;
+  --fx-tone-light: #d1fae5;
 }
 :root {
   --paint-season-jade: linear-gradient(180deg, #ecfbe3 0%, #9dca7a 30%, #59ab72 55%, #148c69 80%, #004632 100%);
@@ -627,6 +650,7 @@ html[data-theme="jade"],
   --el-fg: var(--paint-season-jade-fg); --el-border: var(--paint-season-jade-border);
   --el-tone-on: ;
   --el-tone-base: #148c69; --el-tone-hi: #9dca7a; --el-tone-trim: #d1fae5;
+  --el-tone-light: #d1fae5;
 }
 
 /* lantern: main #dc8c14, background #19130a, highlight #f8d434, trim #fef3c7, tones mht */
@@ -658,6 +682,7 @@ html[data-theme="lantern"],
   --fx-border: #cea824;
   --fx-tone-on: ;
   --fx-tone-base: #dc8c14; --fx-tone-hi: #f8d434; --fx-tone-trim: #fef3c7;
+  --fx-tone-light: #fef3c7;
 }
 :root {
   --paint-lantern: linear-gradient(180deg, #fff6d1 0%, #f8d434 30%, #eab024 55%, #dc8c14 80%, #6d4200 100%);
@@ -673,6 +698,7 @@ html[data-theme="lantern"],
   --el-fg: var(--paint-lantern-fg); --el-border: var(--paint-lantern-border);
   --el-tone-on: ;
   --el-tone-base: #dc8c14; --el-tone-hi: #f8d434; --el-tone-trim: #fef3c7;
+  --el-tone-light: #fef3c7;
 }
 
 /* spring: main #8c6edc, background #15131f, highlight #e3d4b5, trim #ae9bff, tones thm */
@@ -704,6 +730,7 @@ html[data-theme="spring"],
   --fx-border: #b7a5ab;
   --fx-tone-on: ;
   --fx-tone-base: #ae9bff; --fx-tone-hi: #e3d4b5; --fx-tone-trim: #8c6edc;
+  --fx-tone-light: #e3d4b5;
 }
 :root {
   --paint-season-spring: linear-gradient(180deg, #f9f5eb 0%, #e3d4b5 30%, #c9b8da 55%, #ae9bff 80%, #503992 100%);
@@ -719,6 +746,7 @@ html[data-theme="spring"],
   --el-fg: var(--paint-season-spring-fg); --el-border: var(--paint-season-spring-border);
   --el-tone-on: ;
   --el-tone-base: #ae9bff; --el-tone-hi: #e3d4b5; --el-tone-trim: #8c6edc;
+  --el-tone-light: #e3d4b5;
 }
 
 /* blossom: main #dc5a96, background #1c1118, highlight #e8619c, trim #ff9ac2, tones htm */
@@ -750,6 +778,7 @@ html[data-theme="blossom"],
   --fx-border: #da75a0;
   --fx-tone-on: ;
   --fx-tone-base: #e8619c; --fx-tone-hi: #ff9ac2; --fx-tone-trim: #dc5a96;
+  --fx-tone-light: #ff9ac2;
 }
 :root {
   --paint-season-blossom: linear-gradient(180deg, #fff1f6 0%, #ff9ac2 30%, #f47eaf 55%, #e8619c 80%, #832050 100%);
@@ -765,6 +794,7 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-season-blossom-fg); --el-border: var(--paint-season-blossom-border);
   --el-tone-on: ;
   --el-tone-base: #e8619c; --el-tone-hi: #ff9ac2; --el-tone-trim: #dc5a96;
+  --el-tone-light: #ff9ac2;
 }
 
 /* blue: main #62cbfc, background #061821, highlight #77ccf8, trim #e0f2fe, tones mht */
@@ -775,6 +805,7 @@ html[data-theme="blossom"],
   --fx-border: #53a8d0;
   --fx-tone-on: ;
   --fx-tone-base: #62cbfc; --fx-tone-hi: #77ccf8; --fx-tone-trim: #e0f2fe;
+  --fx-tone-light: #e0f2fe;
 }
 :root {
   --paint-blue: linear-gradient(180deg, #eaf7ff 0%, #77ccf8 30%, #6dccfa 55%, #62cbfc 80%, #005573 100%);
@@ -790,6 +821,7 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-blue-fg); --el-border: var(--paint-blue-border);
   --el-tone-on: ;
   --el-tone-base: #62cbfc; --el-tone-hi: #77ccf8; --el-tone-trim: #e0f2fe;
+  --el-tone-light: #e0f2fe;
 }
 
 /* blood: main #c00019, background #22100f, highlight #fecaca, trim #f84447, tones mth */
@@ -800,6 +832,7 @@ html[data-theme="blossom"],
   --fx-border: #c83033;
   --fx-tone-on: ;
   --fx-tone-base: #c00019; --fx-tone-hi: #f84447; --fx-tone-trim: #fecaca;
+  --fx-tone-light: #fecaca;
 }
 :root {
   --paint-blood: linear-gradient(180deg, #fff2f0 0%, #f84447 30%, #dc2230 55%, #c00019 80%, #580006 100%);
@@ -815,6 +848,7 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-blood-fg); --el-border: var(--paint-blood-border);
   --el-tone-on: ;
   --el-tone-base: #c00019; --el-tone-hi: #f84447; --el-tone-trim: #fecaca;
+  --el-tone-light: #fecaca;
 }
 
 /* ember: main #ff9660, background #21120a, highlight #fde047, trim #f8972a, tones mth */
@@ -825,6 +859,7 @@ html[data-theme="blossom"],
   --fx-border: #d3791d;
   --fx-tone-on: ;
   --fx-tone-base: #ff9660; --fx-tone-hi: #f8972a; --fx-tone-trim: #fde047;
+  --fx-tone-light: #fde047;
 }
 :root {
   --paint-ember: linear-gradient(180deg, #fff3e8 0%, #f8972a 30%, #fc9745 55%, #ff9660 80%, #7e3400 100%);
@@ -840,6 +875,7 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-ember-fg); --el-border: var(--paint-ember-border);
   --el-tone-on: ;
   --el-tone-base: #ff9660; --el-tone-hi: #f8972a; --el-tone-trim: #fde047;
+  --el-tone-light: #fde047;
 }
 
 /* smoke: main #d7e3f3, background #0e1721, highlight #bec8d6, trim #f8fafc, tones mht */
@@ -850,6 +886,7 @@ html[data-theme="blossom"],
   --fx-border: #99a3b1;
   --fx-tone-on: ;
   --fx-tone-base: #d7e3f3; --fx-tone-hi: #bec8d6; --fx-tone-trim: #f8fafc;
+  --fx-tone-light: #f8fafc;
 }
 :root {
   --paint-smoke: linear-gradient(180deg, #f2f5fa 0%, #bec8d6 30%, #cbd6e5 55%, #d7e3f3 80%, #444e5b 100%);
@@ -865,6 +902,7 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-smoke-fg); --el-border: var(--paint-smoke-border);
   --el-tone-on: ;
   --el-tone-base: #d7e3f3; --el-tone-hi: #bec8d6; --el-tone-trim: #f8fafc;
+  --el-tone-light: #f8fafc;
 }
 
 /* phosphor: main #55db83, background #0b1a0f, highlight #37c86c, trim #dcfce7, tones hmt */
@@ -875,6 +913,7 @@ html[data-theme="blossom"],
   --fx-border: #3bb568;
   --fx-tone-on: ;
   --fx-tone-base: #37c86c; --fx-tone-hi: #55db83; --fx-tone-trim: #dcfce7;
+  --fx-tone-light: #dcfce7;
 }
 :root {
   --paint-phosphor: linear-gradient(180deg, #dfffe6 0%, #55db83 30%, #46d278 55%, #37c86c 80%, #005d2a 100%);
@@ -890,4 +929,5 @@ html[data-theme="blossom"],
   --el-fg: var(--paint-phosphor-fg); --el-border: var(--paint-phosphor-border);
   --el-tone-on: ;
   --el-tone-base: #37c86c; --el-tone-hi: #55db83; --el-tone-trim: #dcfce7;
+  --el-tone-light: #dcfce7;
 }

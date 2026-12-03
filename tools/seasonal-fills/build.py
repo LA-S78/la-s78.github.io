@@ -442,8 +442,9 @@ MAPS = {
     # the bulbs take the three tones in turn, and the tones step one bulb along at a time
     'fairy-lights': {'wide': ([('repeating-linear-gradient(90deg, {hi} 0 12px, {trim} 12px 24px, {base} 24px 36px)', '36px 100%', chase, None)],
                               None, None, 2.4, None)},
-    # the drift in the base tone (rising with it), the near flakes highlight, the far ones trim
-    'snowdrift': {'wide': ([('linear-gradient({base}, {base}) no-repeat', '100% 27%', '0 100%', '0 100%')]
+    # the drift in the palette's lightest tone, so it reads as snow (rising with it), the near
+    # flakes highlight, the far ones trim
+    'snowdrift': {'wide': ([('linear-gradient({light}, {light}) no-repeat', '100% 27%', '0 100%', '0 100%')]
                            + [(img, '60px 76px', snow1, None) for img in snow_spots(SNOW1, 60, 76, 'hi', 1.1)]
                            + [(img, '44px 52px', snow2, None) for img in snow_spots(SNOW2, 44, 52, 'trim', 1)]
                            + [(BASE.replace('base', 'trim'), 'auto', '0 0', '0 0')], None, None, 12, None)},
@@ -454,7 +455,8 @@ MAPS = {
                          + [(BASE.replace('base', 'trim'), 'auto', '0 0', '0 0')], None, None, 6.4, None)},
     # the pieces tumble through a still pattern of the three tones (the map doesn't move)
     'confetti': {'wide': ([('repeating-linear-gradient(62deg, {hi} 0 7px, {trim} 7px 14px, {base} 14px 21px)', 'auto', '0 0', '0 0')], None, None, 24, None)},
-    'glitter': {'wide': ([('linear-gradient(115deg, transparent 38%, {hi} 47% 53%, transparent 62%) no-repeat', '300% 100%', glint, None), (BASE, 'auto', '0 0', '0 0')],
+    # the sparkles in the lightest tone (gold on Champagne), a band of the highlight sweeping across
+    'glitter': {'wide': ([('linear-gradient(115deg, transparent 38%, {hi} 47% 53%, transparent 62%) no-repeat', '300% 100%', glint, None), (BASE.replace('base', 'light'), 'auto', '0 0', '0 0')],
                          None, None, 3.2, None)},
     'streamers': {'wide': ([('linear-gradient({hi} 0 12px, {trim} 12px 24px, {base} 24px 36px)', '60px 36px', '0 0', '-120px 36px')], None, None, 9, None)},
     'ny-bubbles': {
@@ -486,13 +488,18 @@ def map_vars(c, tp, name, ctx, plain):
     """--<c>-map / -msize / -anim for a mapped fill, its tones read from --<tp>-tone-*"""
     layers, _, _, secs, _ = map_spec(name, ctx)
     on = f'var(--{tp}-tone-on)'
-    tones = {t: f'var(--{tp}-tone-{t})' for t in ('base', 'hi', 'trim')}
+    tones = {t: f'var(--{tp}-tone-{t})' for t in ('base', 'hi', 'trim', 'light')}
+    # each layer's place at the start, in the layer itself: the keyframes move it, but without
+    # them (reduced motion) it would sit at 0 0 (the snowdrift's colour above its drift)
+    def placed(img, frm):
+        pos = (frm if callable(frm) else lerp(frm, frm))(0)
+        return img.format(**tones) + ('' if pos in ('0 0', '0px 0px') else f' {pos}')
     kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' and 'sw' in MAPS[name] else '')
     extra = (f', {BREATHE[name]}' if name in BREATHE else '') + grow_anim(name, f'fx-map-{name}-grow')
     if name in STATIC_MAPS:
-        return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
+        return [f'  --{c}-map: {", ".join(placed(img, frm) for img, _, frm, _ in layers)};',
                 f'  --{c}-msize: {on}{", ".join(at(sz, 0) for _, sz, _, _ in layers)};']
-    return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
+    return [f'  --{c}-map: {", ".join(placed(img, frm) for img, _, frm, _ in layers)};',
             f'  --{c}-msize: {on}{", ".join(at(sz, 0) for _, sz, _, _ in layers)};',
             f'  --{c}-mapanim: {on}{kf} {secs}s linear infinite{extra};',
             f'  --{c}-anim: var(--{c}-mapanim, {plain});']

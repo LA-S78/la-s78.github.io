@@ -233,7 +233,7 @@
 [data-switch-paint] {
   --fx-track: initial;
   /* colour-map tones: only palettes have them (87-palettes.css) */
-  --fx-tone-on: initial; --fx-tone-base: initial; --fx-tone-hi: initial; --fx-tone-trim: initial;
+  --fx-tone-on: initial; --fx-tone-base: initial; --fx-tone-hi: initial; --fx-tone-trim: initial; --fx-tone-light: initial;
 }
 :where(:root), [data-switch-paint="grad"] {
   --fx-paint: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 45%, var(--text-main)) 0%, var(--accent-color) 55%, color-mix(in srgb, var(--accent-color) 55%, #000) 100%);

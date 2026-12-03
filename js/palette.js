@@ -177,7 +177,13 @@
       ember: t.hi,
       fg: set(t.hi, { L: 0.975, Cmax: 0.025 }),
       border: mix(t.hi, dark, 0.7),
-      tones: [t.base, t.hi, t.trim],
+      // the palest of the three, for whatever should read as light whatever the order (snow, sparkles)
+      tones: [
+        t.base,
+        t.hi,
+        t.trim,
+        [t.base, t.hi, t.trim].reduce((a, b) => (toLch(b)[0] > toLch(a)[0] ? b : a)),
+      ],
     };
   }
 
@@ -251,7 +257,7 @@
     candy: {
       main: '#dc3246',
       bg: '#1b1316',
-      hi: '#ffe0dc',
+      hi: '#f8fafc',
       trim: '#f9a8d4',
       order: 'hmt',
       theme: 'candy',
@@ -260,9 +266,9 @@
     champagne: {
       main: '#c8a03c',
       bg: '#15130e',
-      hi: '#f2e5a5',
-      trim: '#fde68a',
-      order: 'mht',
+      hi: '#eab308',
+      trim: '#94a3b8',
+      order: 'thm',
       theme: 'champagne',
       paint: 'season-newyear',
     },

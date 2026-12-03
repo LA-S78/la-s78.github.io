@@ -21,6 +21,7 @@ const decls = (o, pad = '  ') => Object.entries(o).map(([k, v]) => `${pad}${k}: 
 const tones = (pre, t) => [
   `  --${pre}-tone-on: ;`,
   `  --${pre}-tone-base: ${t[0]}; --${pre}-tone-hi: ${t[1]}; --${pre}-tone-trim: ${t[2]};`,
+  `  --${pre}-tone-light: ${t[3]};`,
 ];
 
 const css = [
