@@ -1406,6 +1406,11 @@ user_dashboard:
   paint_seasonal: Сезонний
   seasonal_none: Зараз немає активного сезону. До наступного сезону «Сезонний» відображатиме звичайний вигляд.
   fx_presents: Подарунки
+  fx_xmas_crystal: Кристал льоду
+  fx_xmas_flurry: Легкий снігопад
+  fx_fairy_lights: Гірлянда
+  fx_snowdrift: Замет
+  fx_baubles: Ялинкові кулі
   fx_stars: Зірки
   fx_candy: Цукрові смужки
   fx_fireworks: Феєрверки

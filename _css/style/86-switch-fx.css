@@ -287,7 +287,8 @@
   /* switched off: the effect cuts out at once, so the ember trail takes over (Gemini) */
   transition: opacity 0.05s ease;
   transform-origin: 50% 55%;
-  background: var(--fx-paint);
+  background: var(--fx-map, var(--fx-paint));
+  background-size: var(--fx-msize, auto);
   filter: var(--fx-filter, none);
   -webkit-mask-image: var(--fx-img);
   mask-image: var(--fx-img);
@@ -1382,7 +1383,9 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.52));
-  background: var(--el-paint, var(--fx-paint));
+  /* a colour map (87-seasonal-fills.css) tints each part of the fill its own tone */
+  background: var(--el-map, var(--wfx-map, var(--el-paint, var(--fx-paint))));
+  background-size: var(--el-msize, var(--wfx-msize, auto));
   filter: var(--el-filter, var(--fx-filter, none));
   -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
   mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
@@ -1413,7 +1416,9 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.52));
-  background: var(--el-paint, var(--fx-paint));
+  /* a colour map (87-seasonal-fills.css) tints each part of the fill its own tone */
+  background: var(--el-map, var(--wfx-map, var(--el-paint, var(--fx-paint))));
+  background-size: var(--el-msize, var(--wfx-msize, auto));
   filter: var(--el-filter, var(--fx-filter, none));
   -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
   mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
@@ -1442,7 +1447,9 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.50));
-  background: var(--el-paint, var(--fx-paint));
+  /* a colour map (87-seasonal-fills.css) tints each part of the fill its own tone */
+  background: var(--el-map, var(--wfx-map, var(--el-paint, var(--fx-paint))));
+  background-size: var(--el-msize, var(--wfx-msize, auto));
   filter: var(--el-filter, var(--fx-filter, none));
   -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
   mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
@@ -1471,7 +1478,9 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: calc(min(1, var(--el-strength, var(--fx-strength, 0.7)) * var(--el-boost, var(--wfx-boost, var(--fx-boost, 1))) * var(--el-oscale, var(--fx-o-scale, 1))) * var(--el-op, 0.50));
-  background: var(--el-paint, var(--fx-paint));
+  /* a colour map (87-seasonal-fills.css) tints each part of the fill its own tone */
+  background: var(--el-map, var(--wfx-map, var(--el-paint, var(--fx-paint))));
+  background-size: var(--el-msize, var(--wfx-msize, auto));
   filter: var(--el-filter, var(--fx-filter, none));
   -webkit-mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
   mask-image: var(--el-img, var(--wfx-img, var(--fx-img)));
@@ -2061,7 +2070,8 @@
   border-radius: inherit;
   pointer-events: none;
   opacity: calc(min(1, var(--fx-strength, 0.7) * var(--wfx-boost, var(--fx-boost, 1)) * var(--fx-o-scale, 1)) * 0.52);
-  background: var(--fx-paint);
+  background: var(--wfx-map, var(--fx-paint));
+  background-size: var(--wfx-msize, auto);
   filter: var(--fx-filter, none);
   -webkit-mask-image: var(--wfx-img, var(--fx-img));
   mask-image: var(--wfx-img, var(--fx-img));

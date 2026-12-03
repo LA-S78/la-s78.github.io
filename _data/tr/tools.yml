@@ -1392,6 +1392,11 @@ user_dashboard:
   paint_seasonal: Sezonsal
   seasonal_none: Sezon aktif değil. Bir sonrakine kadar Sezonsal ayarı sade görünümü gösterir.
   fx_presents: Hediyeler
+  fx_xmas_crystal: Don Kristali
+  fx_xmas_flurry: Hafif Kar Tipi
+  fx_fairy_lights: Peri Işıkları
+  fx_snowdrift: Kar Yığını
+  fx_baubles: Yılbaşı Topları
   fx_stars: Yıldızlar
   fx_candy: Şeker çizgileri
   fx_fireworks: Havai fişekler
