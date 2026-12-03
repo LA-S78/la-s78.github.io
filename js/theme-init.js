@@ -434,7 +434,7 @@
   };
   window.syncThemeColour = function () {
     if (!document.body) return;
-    // The header's top edge in this theme (--status-bar, measured: _css/style/05-…themes.css)
+    // The header's top edge in this theme (--status-bar, from the palette: _css/style/87-palettes.css)
     const probe = document.createElement('div');
     probe.style.cssText =
       'position:absolute;width:0;height:0;visibility:hidden;background-color:var(--status-bar)';

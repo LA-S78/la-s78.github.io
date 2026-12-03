@@ -232,6 +232,8 @@
    are drawn stronger. Reset --fx-track on every paint container so fixed paints don't leak. */
 [data-switch-paint] {
   --fx-track: initial;
+  /* colour-map tones: only palettes have them (87-palettes.css) */
+  --fx-tone-on: initial; --fx-tone-base: initial; --fx-tone-hi: initial; --fx-tone-trim: initial;
 }
 :where(:root), [data-switch-paint="grad"] {
   --fx-paint: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 45%, var(--text-main)) 0%, var(--accent-color) 55%, color-mix(in srgb, var(--accent-color) 55%, #000) 100%);
@@ -252,14 +254,6 @@
   --fx-paint: color-mix(in srgb, var(--accent-color) 22%, #000);
   --fx-strength: 0.95;
   --fx-ember: var(--accent-color);
-}
-/* Arc Blue (owner, 2026-12-01; from Gemini's demo): the one colouring that ignores the theme,
-   electric-blue effects over a dark blue fill */
-[data-switch-paint="blue"] {
-  --fx-paint: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%);
-  --fx-strength: 0.8;
-  --fx-track: color-mix(in srgb, #0e4a73 75%, var(--nav-bg));
-  --fx-ember: #7dd3fc;
 }
 
 /* How strong the fill's layer is: the colouring's strength, more for the electric fills */
@@ -540,15 +534,6 @@
   :is(label, span).site-switch > input[type="checkbox"]::before { animation: none !important; }
 }
 
-/* Blood red (owner, 2026-12-01): like Arc Blue, a colouring that ignores the theme: bright red
-   effects over a deep red track */
-[data-switch-paint="blood"] {
-  --fx-paint: linear-gradient(180deg, #ff6b6b 0%, #e01e2e 50%, #9b0d18 100%);
-  --fx-strength: 0.85;
-  --fx-track: color-mix(in srgb, #4a0a10 80%, var(--nav-bg));
-  --fx-ember: #ff4d4d;
-}
-
 
 /* ---------- 2. New Fills: Fire & Smoke (locked defaults: 0.60x / 70% / 160% / 100%) ---------- */
 /* ==========================================================================
@@ -719,40 +704,6 @@
 @keyframes fx-ashfall {
   0%   { -webkit-mask-position: 0 0, 3px 2px;         mask-position: 0 0, 3px 2px; }
   100% { -webkit-mask-position: 64px 18px, 45px 26px; mask-position: 64px 18px, 45px 26px; }
-}
-
-/* ---------- 5. New Fixed Colourings (8 additions to existing 6) ---------- */
-[data-switch-paint="ember"] {
-  --fx-paint: linear-gradient(180deg, #c2410c 0%, #f97316 22%, #fde047 44%, #fffbeb 50%, #fde047 56%, #f97316 78%, #c2410c 100%);
-  --fx-strength: 0.98; --fx-track: #180703; --fx-ember: #fb923c;
-}
-[data-switch-paint="smoke"] {
-  --fx-paint: linear-gradient(180deg, #475569 0%, #94a3b8 24%, #e2e8f0 46%, #f8fafc 54%, #cbd5e1 76%, #475569 100%);
-  --fx-strength: 0.94; --fx-track: #0d1117; --fx-ember: #cbd5e1;
-}
-[data-switch-paint="frost-blue"] {
-  --fx-paint: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #7dd3fc 100%);
-  --fx-strength: 0.86; --fx-track: color-mix(in srgb, #0c3547 82%, var(--nav-bg)); --fx-ember: #bae6fd;
-}
-[data-switch-paint="silver"] {
-  --fx-paint: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 65%, #94a3b8 100%);
-  --fx-strength: 0.84; --fx-track: color-mix(in srgb, #27303f 78%, var(--nav-bg)); --fx-ember: #e2e8f0;
-}
-[data-switch-paint="toxic"] {
-  --fx-paint: linear-gradient(180deg, #ecfccb 0%, #bef264 38%, #4ade80 72%, #15803d 100%);
-  --fx-strength: 0.92; --fx-track: #061c0b; --fx-ember: #a3e635;
-}
-[data-switch-paint="lantern"] {
-  --fx-paint: linear-gradient(180deg, #fef9c3 0%, #facc15 45%, #ca8a04 82%, #854d0e 100%);
-  --fx-strength: 0.92; --fx-track: #211404; --fx-ember: #facc15;
-}
-[data-switch-paint="phosphor"] {
-  --fx-paint: linear-gradient(180deg, #dcfce7 0%, #86efac 40%, #22c55e 78%, #14532d 100%);
-  --fx-strength: 0.92; --fx-track: #04140a; --fx-ember: #4ade80;
-}
-[data-switch-paint="void"] {
-  --fx-paint: linear-gradient(180deg, #fae8ff 0%, #e879f9 42%, #a855f7 78%, #581c87 100%);
-  --fx-strength: 0.90; --fx-track: #170821; --fx-ember: #e879f9;
 }
 
 /* ==========================================================================
@@ -1147,56 +1098,6 @@
 :root {
   --paint-dark: color-mix(in srgb, var(--accent-color) 22%, #000);
   --paint-dark-strength: 0.95;
-}
-:root {
-  --paint-blue: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%);
-  --paint-blue-strength: 0.8;
-  --paint-blue-track: color-mix(in srgb, #0e4a73 75%, var(--nav-bg));
-}
-:root {
-  --paint-blood: linear-gradient(180deg, #ff6b6b 0%, #e01e2e 50%, #9b0d18 100%);
-  --paint-blood-strength: 0.85;
-  --paint-blood-track: color-mix(in srgb, #4a0a10 80%, var(--nav-bg));
-}
-:root {
-  --paint-ember: linear-gradient(180deg, #c2410c 0%, #f97316 22%, #fde047 44%, #fffbeb 50%, #fde047 56%, #f97316 78%, #c2410c 100%);
-  --paint-ember-strength: 0.98;
-  --paint-ember-track: #180703;
-}
-:root {
-  --paint-smoke: linear-gradient(180deg, #475569 0%, #94a3b8 24%, #e2e8f0 46%, #f8fafc 54%, #cbd5e1 76%, #475569 100%);
-  --paint-smoke-strength: 0.94;
-  --paint-smoke-track: #0d1117;
-}
-:root {
-  --paint-frost-blue: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #7dd3fc 100%);
-  --paint-frost-blue-strength: 0.86;
-  --paint-frost-blue-track: color-mix(in srgb, #0c3547 82%, var(--nav-bg));
-}
-:root {
-  --paint-silver: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 65%, #94a3b8 100%);
-  --paint-silver-strength: 0.84;
-  --paint-silver-track: color-mix(in srgb, #27303f 78%, var(--nav-bg));
-}
-:root {
-  --paint-toxic: linear-gradient(180deg, #ecfccb 0%, #bef264 38%, #4ade80 72%, #15803d 100%);
-  --paint-toxic-strength: 0.92;
-  --paint-toxic-track: #061c0b;
-}
-:root {
-  --paint-lantern: linear-gradient(180deg, #fef9c3 0%, #facc15 45%, #ca8a04 82%, #854d0e 100%);
-  --paint-lantern-strength: 0.92;
-  --paint-lantern-track: #211404;
-}
-:root {
-  --paint-phosphor: linear-gradient(180deg, #dcfce7 0%, #86efac 40%, #22c55e 78%, #14532d 100%);
-  --paint-phosphor-strength: 0.92;
-  --paint-phosphor-track: #04140a;
-}
-:root {
-  --paint-void: linear-gradient(180deg, #fae8ff 0%, #e879f9 42%, #a855f7 78%, #581c87 100%);
-  --paint-void-strength: 0.90;
-  --paint-void-track: #170821;
 }
 [data-switch-fx] {
   --wfx-img: initial;
@@ -1954,106 +1855,6 @@
   --el-fg: var(--paint-white-fg);
   --el-border: var(--paint-white-border);
 }
-[data-switch-scope="individual"][data-paint-toggle="blue"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="blue"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="blue"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="blue"] .id-pill {
-  --el-paint: var(--paint-blue);
-  --el-strength: var(--paint-blue-strength, 0.78);
-  --el-track: var(--paint-blue-track, initial);
-  --el-fg: var(--paint-blue-fg);
-  --el-border: var(--paint-blue-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="blood"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="blood"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="blood"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="blood"] .id-pill {
-  --el-paint: var(--paint-blood);
-  --el-strength: var(--paint-blood-strength, 0.78);
-  --el-track: var(--paint-blood-track, initial);
-  --el-fg: var(--paint-blood-fg);
-  --el-border: var(--paint-blood-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="ember"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="ember"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="ember"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="ember"] .id-pill {
-  --el-paint: var(--paint-ember);
-  --el-strength: var(--paint-ember-strength, 0.78);
-  --el-track: var(--paint-ember-track, initial);
-  --el-fg: var(--paint-ember-fg);
-  --el-border: var(--paint-ember-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="smoke"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="smoke"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="smoke"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="smoke"] .id-pill {
-  --el-paint: var(--paint-smoke);
-  --el-strength: var(--paint-smoke-strength, 0.78);
-  --el-track: var(--paint-smoke-track, initial);
-  --el-fg: var(--paint-smoke-fg);
-  --el-border: var(--paint-smoke-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="frost-blue"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="frost-blue"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="frost-blue"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="frost-blue"] .id-pill {
-  --el-paint: var(--paint-frost-blue);
-  --el-strength: var(--paint-frost-blue-strength, 0.78);
-  --el-track: var(--paint-frost-blue-track, initial);
-  --el-fg: var(--paint-frost-blue-fg);
-  --el-border: var(--paint-frost-blue-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="silver"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="silver"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="silver"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="silver"] .id-pill {
-  --el-paint: var(--paint-silver);
-  --el-strength: var(--paint-silver-strength, 0.78);
-  --el-track: var(--paint-silver-track, initial);
-  --el-fg: var(--paint-silver-fg);
-  --el-border: var(--paint-silver-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="toxic"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="toxic"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="toxic"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="toxic"] .id-pill {
-  --el-paint: var(--paint-toxic);
-  --el-strength: var(--paint-toxic-strength, 0.78);
-  --el-track: var(--paint-toxic-track, initial);
-  --el-fg: var(--paint-toxic-fg);
-  --el-border: var(--paint-toxic-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="lantern"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="lantern"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="lantern"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="lantern"] .id-pill {
-  --el-paint: var(--paint-lantern);
-  --el-strength: var(--paint-lantern-strength, 0.78);
-  --el-track: var(--paint-lantern-track, initial);
-  --el-fg: var(--paint-lantern-fg);
-  --el-border: var(--paint-lantern-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="phosphor"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="phosphor"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="phosphor"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="phosphor"] .id-pill {
-  --el-paint: var(--paint-phosphor);
-  --el-strength: var(--paint-phosphor-strength, 0.78);
-  --el-track: var(--paint-phosphor-track, initial);
-  --el-fg: var(--paint-phosphor-fg);
-  --el-border: var(--paint-phosphor-border);
-}
-[data-switch-scope="individual"][data-paint-toggle="void"] :is(.toggle-btn, .draft-btn),
-[data-switch-scope="individual"][data-paint-primary="void"] .btn-primary,
-[data-switch-scope="individual"][data-paint-nav="void"] footer .nav-item,
-[data-switch-scope="individual"][data-paint-pill="void"] .id-pill {
-  --el-paint: var(--paint-void);
-  --el-strength: var(--paint-void-strength, 0.78);
-  --el-track: var(--paint-void-track, initial);
-  --el-fg: var(--paint-void-fg);
-  --el-border: var(--paint-void-border);
-}
 /* Local preview helper for Appearance menu element demos (uses its own data-switch-fx/paint
    with z-index: -1 so bare text nodes always sit cleanly above the texture) */
 .ud-fx-demo {
@@ -2127,86 +1928,6 @@
 :root {
   --paint-white-fg: #ffffff;
   --paint-white-border: rgba(255, 255, 255, 0.58);
-}
-[data-switch-paint="blue"] {
-  --fx-fg: #f0f9ff;
-  --fx-border: color-mix(in srgb, #38bdf8 72%, #082f49);
-}
-:root {
-  --paint-blue-fg: #f0f9ff;
-  --paint-blue-border: color-mix(in srgb, #38bdf8 72%, #082f49);
-}
-[data-switch-paint="blood"] {
-  --fx-fg: #fff1f2;
-  --fx-border: color-mix(in srgb, #ff4d4d 72%, #450a0a);
-}
-:root {
-  --paint-blood-fg: #fff1f2;
-  --paint-blood-border: color-mix(in srgb, #ff4d4d 72%, #450a0a);
-}
-[data-switch-paint="ember"] {
-  --fx-fg: #fffbeb;
-  --fx-border: color-mix(in srgb, #fb923c 75%, #431407);
-}
-:root {
-  --paint-ember-fg: #fffbeb;
-  --paint-ember-border: color-mix(in srgb, #fb923c 75%, #431407);
-}
-[data-switch-paint="smoke"] {
-  --fx-fg: #f8fafc;
-  --fx-border: color-mix(in srgb, #cbd5e1 62%, #1e293b);
-}
-:root {
-  --paint-smoke-fg: #f8fafc;
-  --paint-smoke-border: color-mix(in srgb, #cbd5e1 62%, #1e293b);
-}
-[data-switch-paint="frost-blue"] {
-  --fx-fg: #f0f9ff;
-  --fx-border: color-mix(in srgb, #7dd3fc 72%, #0c3547);
-}
-:root {
-  --paint-frost-blue-fg: #f0f9ff;
-  --paint-frost-blue-border: color-mix(in srgb, #7dd3fc 72%, #0c3547);
-}
-[data-switch-paint="silver"] {
-  --fx-fg: #f8fafc;
-  --fx-border: color-mix(in srgb, #e2e8f0 62%, #334155);
-}
-:root {
-  --paint-silver-fg: #f8fafc;
-  --paint-silver-border: color-mix(in srgb, #e2e8f0 62%, #334155);
-}
-[data-switch-paint="toxic"] {
-  --fx-fg: #f7fee7;
-  --fx-border: color-mix(in srgb, #a3e635 72%, #052e16);
-}
-:root {
-  --paint-toxic-fg: #f7fee7;
-  --paint-toxic-border: color-mix(in srgb, #a3e635 72%, #052e16);
-}
-[data-switch-paint="lantern"] {
-  --fx-fg: #fefce8;
-  --fx-border: color-mix(in srgb, #facc15 72%, #422006);
-}
-:root {
-  --paint-lantern-fg: #fefce8;
-  --paint-lantern-border: color-mix(in srgb, #facc15 72%, #422006);
-}
-[data-switch-paint="phosphor"] {
-  --fx-fg: #f0fdf4;
-  --fx-border: color-mix(in srgb, #4ade80 72%, #052e16);
-}
-:root {
-  --paint-phosphor-fg: #f0fdf4;
-  --paint-phosphor-border: color-mix(in srgb, #4ade80 72%, #052e16);
-}
-[data-switch-paint="void"] {
-  --fx-fg: #fdf4ff;
-  --fx-border: color-mix(in srgb, #e879f9 72%, #3b0764);
-}
-:root {
-  --paint-void-fg: #fdf4ff;
-  --paint-void-border: color-mix(in srgb, #e879f9 72%, #3b0764);
 }
 :root[data-switch-fx] :is(.toggle-btn.active, .toggle-btn[aria-pressed="true"], .draft-btn[aria-pressed="true"]):not(.ud-fx-demo) {
   color: var(--el-fg, var(--fx-fg, #f8fafc));
