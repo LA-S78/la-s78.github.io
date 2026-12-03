@@ -1336,6 +1336,8 @@ user_dashboard:
   fold_show: Anzeigen
   fold_hide: Ausblenden
   appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die sich bewegende Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
+  seasonal_themes: 'Saisonale Designs'
+  seasonal_note: 'Zu Weihnachten, Halloween und anderen Anlässen schmückt sich die Seite und wechselt eventuell zu einem saisonalen Design. Dein eigenes Design kehrt danach zurück.'
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe

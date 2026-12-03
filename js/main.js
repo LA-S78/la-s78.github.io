@@ -42,11 +42,16 @@
     sanctuary: 'rgb(230, 160, 80)',
     miasma: 'rgb(140, 50, 180)',
     frost: 'rgb(46, 148, 198)',
+    halloween: 'rgb(232, 106, 22)', // only while its season runs (js/theme-init.js, siteSeasons)
+    easter: 'rgb(229, 169, 184)', // only while its season runs
   };
+  const EVERYDAY_THEMES = ['default', 'sanctuary', 'miasma', 'frost'];
+  // The themes the switcher offers now: the everyday ones, then any season's own theme
+  const offeredThemes = () => [...EVERYDAY_THEMES, ...((window.siteSeasons && window.siteSeasons.themes) || [])];
 
   function enforceThemeState() {
     const rawTheme = localStorage.getItem('site-theme') || 'default';
-    const savedTheme = themeColors[rawTheme] ? rawTheme : 'default';
+    const savedTheme = themeColors[rawTheme] && offeredThemes().includes(rawTheme) ? rawTheme : 'default';
     if (rawTheme !== savedTheme) localStorage.setItem('site-theme', savedTheme);
     const root = document.documentElement;
 
@@ -896,9 +901,15 @@
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
-      const themes = ['default', 'sanctuary', 'miasma', 'frost'];
+      const themes = offeredThemes();
+      // The visitor chose a theme: a season that switched it no longer puts it back
+      localStorage.removeItem('season-switched');
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
       let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
+      // The last everyday theme the visitor used: where a season-only theme falls back to
+      // when its season ends (js/theme-init.js)
+      const everyday = [themes[nextIndex], currentTheme].find((t) => EVERYDAY_THEMES.includes(t));
+      if (everyday) localStorage.setItem('site-theme-everyday', everyday);
       applyTheme(themes[nextIndex]);
       return;
     }

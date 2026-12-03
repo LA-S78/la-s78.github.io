@@ -29,6 +29,15 @@ strings: [user_dashboard]
       <div class="ud-card-body" id="ud-appearance-body">
         <p class="ud-note">{{ "user_dashboard.appearance_intro" | t }}</p>
 
+        <!-- Seasonal themes (js/theme-init.js applySeasons): applies at once, not part of Save -->
+        <div class="ud-season-row">
+          <label class="site-switch ud-lock-toggle" for="ud-seasonal">
+            <input type="checkbox" id="ud-seasonal" role="switch" checked aria-describedby="ud-seasonal-note">
+            <span>{{ "user_dashboard.seasonal_themes" | t }}</span>
+          </label>
+          <p class="ud-note ud-season-note" id="ud-seasonal-note">{{ "user_dashboard.seasonal_note" | t }}</p>
+        </div>
+
         <!-- Element picker bar + Lock toggle -->
         <div class="ud-top-bar">
           <div class="ud-el-bar">
@@ -168,6 +177,8 @@ strings: [user_dashboard]
   }
   .ud-el-tab:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
   .ud-lock-toggle { font-size: 0.82rem; color: var(--text-main); }
+  .ud-season-row { margin: 0.7rem 0 0.9rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: 10px; }
+  .ud-season-note { margin-top: 0.3rem; font-size: 0.78rem; }
 
   /* Single live element preview stage (never resets scroll) */
   .ud-el-stage {
@@ -665,6 +676,23 @@ strings: [user_dashboard]
     const catNextBtn = document.getElementById('ud-cat-next');
     const fxStage = document.getElementById('ud-fx');
     const statusEl = document.getElementById('ud-saved');
+
+    // Seasonal themes: on unless the visitor turned them off. Flipping it re-runs the season
+    // check, which also puts back a theme a season had switched (js/theme-init.js).
+    const seasonalChk = document.getElementById('ud-seasonal');
+    if (seasonalChk) {
+      try { seasonalChk.checked = localStorage.getItem('seasonal-off') !== '1'; } catch (e) {}
+      seasonalChk.addEventListener('change', () => {
+        try {
+          if (seasonalChk.checked) localStorage.removeItem('seasonal-off');
+          else localStorage.setItem('seasonal-off', '1');
+        } catch (e) {}
+        window.applySeasons?.();
+        const theme = localStorage.getItem('site-theme') || 'default';
+        document.documentElement.setAttribute('data-theme', theme);
+        window.syncThemeColour?.();
+      });
+    }
 
     const currentPair = () => {
       if (locked) return { fx: masterFx, paint: masterPaint };
