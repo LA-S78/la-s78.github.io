@@ -1406,6 +1406,8 @@ user_dashboard:
   paint_seasonal: "Сезонний"
   seasonal_none: "Зараз немає сезону. До наступного «Сезонний» показує звичайний вигляд."
   fx_presents: "Подарунки"
+  fx_xmas_crystal: Кристал льоду
+  fx_xmas_flurry: Легкий снігопад
   fx_stars: "Зірки"
   fx_candy: "Льодяники"
   fx_fireworks: "Феєрверк"

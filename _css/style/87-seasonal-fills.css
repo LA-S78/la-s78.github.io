@@ -3,9 +3,14 @@
    SEASONS `fills` / `colours`). Each fill is defined once (--fill-<name>-*) and used by the
    switch (--fx-*), wide elements (--wfx-*) and each element chosen separately (--el-*). */
 
+/* Colour maps (see build.py): a fill or colouring with none clears what it would inherit */
+[data-switch-fx] { --fx-map: initial; --fx-msize: initial; --wfx-map: initial; --wfx-msize: initial; }
+[data-switch-paint] { --fx-tone-on: initial; --fx-tone-base: initial; --fx-tone-hi: initial; --fx-tone-trim: initial; }
+[data-switch-scope="individual"] :is(:is(.toggle-btn, .draft-btn), .btn-primary, footer .nav-item, .id-pill):not([data-switch-fx]) { --wfx-map: initial; --wfx-msize: initial; }
+
 /* presents: presents drift down */
 :root {
-  --fill-presents-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='36'%3E%3Crect x='5' y='9' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='5' y='14.65' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='11.65' y='9' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='11.65' y='14.65' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Cellipse cx='9.4' cy='7.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='1'/%3E%3Cellipse cx='12.6' cy='7.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='1'/%3E%3Crect x='30' y='23' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='30' y='28.15' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='35.65' y='23' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='35.65' y='28.15' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Cellipse cx='33.4' cy='21.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='0.85'/%3E%3Cellipse cx='36.6' cy='21.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='0.85'/%3E%3Crect x='41' y='5' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='41' y='9.15' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='45.65' y='5' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='45.65' y='9.15' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Cellipse cx='43.4' cy='3.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='0.7'/%3E%3Cellipse cx='46.6' cy='3.8' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='0.7'/%3E%3C/svg%3E");
+  --fill-presents-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='36'%3E%3Crect x='5' y='9' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='5' y='14.65' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='11.65' y='9' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='11.65' y='14.65' width='5.35' height='4.35' rx='.6' fill='white' fill-opacity='1'/%3E%3Crect x='10.5' y='9' width='1' height='10' fill='white' fill-opacity='0.6'/%3E%3Crect x='5' y='13.5' width='12' height='1' fill='white' fill-opacity='0.6'/%3E%3Cellipse cx='9.2' cy='7.7' rx='1.9' ry='1.3' fill='white' fill-opacity='1'/%3E%3Cellipse cx='12.8' cy='7.7' rx='1.9' ry='1.3' fill='white' fill-opacity='1'/%3E%3Crect x='30' y='23' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='30' y='28.15' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='35.65' y='23' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='35.65' y='28.15' width='4.35' height='3.85' rx='.6' fill='white' fill-opacity='0.85'/%3E%3Crect x='34.5' y='23' width='1' height='9' fill='white' fill-opacity='0.51'/%3E%3Crect x='30' y='27' width='10' height='1' fill='white' fill-opacity='0.51'/%3E%3Cellipse cx='33.2' cy='21.7' rx='1.9' ry='1.3' fill='white' fill-opacity='0.85'/%3E%3Cellipse cx='36.8' cy='21.7' rx='1.9' ry='1.3' fill='white' fill-opacity='0.85'/%3E%3Crect x='41' y='5' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='41' y='9.15' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='45.65' y='5' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='45.65' y='9.15' width='3.35' height='2.85' rx='.6' fill='white' fill-opacity='0.7'/%3E%3Crect x='44.5' y='5' width='1' height='7' fill='white' fill-opacity='0.42'/%3E%3Crect x='41' y='8' width='8' height='1' fill='white' fill-opacity='0.42'/%3E%3Cellipse cx='43.2' cy='3.7' rx='1.9' ry='1.3' fill='white' fill-opacity='0.7'/%3E%3Cellipse cx='46.8' cy='3.7' rx='1.9' ry='1.3' fill='white' fill-opacity='0.7'/%3E%3C/svg%3E");
   --fill-presents-size: 52px 36px;
   --fill-presents-repeat: repeat;
   --fill-presents-pos: 0 0;
@@ -19,6 +24,10 @@
 @keyframes fx-season-presents {
   from { -webkit-mask-position: 0 0; mask-position: 0 0; }
   to { -webkit-mask-position: 0px 36px; mask-position: 0px 36px; }
+}
+@keyframes fx-map-presents {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { -webkit-mask-position: 0 36px; mask-position: 0 36px; background-position: 0 36px, 0 36px, 0 36px, 0 36px, 0 36px, 0 36px, 0 36px, 0 36px, 0 36px, 0 36px; }
 }
 [data-switch-fx="presents"] {
   --fx-display: block;
@@ -36,6 +45,14 @@
   --wfx-comp: var(--fill-presents-comp);
   --wfx-wcomp: var(--fill-presents-wcomp);
   --wfx-boost: var(--fill-presents-boost);
+  --fx-map: radial-gradient(4.2px 1.9px at 11px 7.7px, var(--fx-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 35px 21.7px, var(--fx-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 45px 3.7px, var(--fx-tone-hi) 96%, transparent 100%), linear-gradient(90deg, transparent 10.4px, var(--fx-tone-trim) 10.4px 11.6px, transparent 11.6px), linear-gradient(180deg, transparent 13.4px, var(--fx-tone-trim) 13.4px 14.6px, transparent 14.6px), linear-gradient(90deg, transparent 34.4px, var(--fx-tone-trim) 34.4px 35.6px, transparent 35.6px), linear-gradient(180deg, transparent 26.9px, var(--fx-tone-trim) 26.9px 28.1px, transparent 28.1px), linear-gradient(90deg, transparent 44.4px, var(--fx-tone-trim) 44.4px 45.6px, transparent 45.6px), linear-gradient(180deg, transparent 7.9px, var(--fx-tone-trim) 7.9px 9.1px, transparent 9.1px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px;
+  --fx-mapanim: var(--fx-tone-on)fx-map-presents 9s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-season-presents 9s linear infinite);
+  --wfx-map: radial-gradient(4.2px 1.9px at 11px 7.7px, var(--fx-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 35px 21.7px, var(--fx-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 45px 3.7px, var(--fx-tone-hi) 96%, transparent 100%), linear-gradient(90deg, transparent 10.4px, var(--fx-tone-trim) 10.4px 11.6px, transparent 11.6px), linear-gradient(180deg, transparent 13.4px, var(--fx-tone-trim) 13.4px 14.6px, transparent 14.6px), linear-gradient(90deg, transparent 34.4px, var(--fx-tone-trim) 34.4px 35.6px, transparent 35.6px), linear-gradient(180deg, transparent 26.9px, var(--fx-tone-trim) 26.9px 28.1px, transparent 28.1px), linear-gradient(90deg, transparent 44.4px, var(--fx-tone-trim) 44.4px 45.6px, transparent 45.6px), linear-gradient(180deg, transparent 7.9px, var(--fx-tone-trim) 7.9px 9.1px, transparent 9.1px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-presents 9s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-season-presents 9s linear infinite);
 }
 [data-switch-scope="individual"][data-fx-toggle="presents"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-fx-primary="presents"] .btn-primary,
@@ -53,6 +70,10 @@
   --el-filter: var(--fill-presents-filter);
   --el-boost: var(--fill-presents-boost);
   --el-oscale: var(--fill-presents-oscale);
+  --el-map: radial-gradient(4.2px 1.9px at 11px 7.7px, var(--el-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 35px 21.7px, var(--el-tone-hi) 96%, transparent 100%), radial-gradient(4.2px 1.9px at 45px 3.7px, var(--el-tone-hi) 96%, transparent 100%), linear-gradient(90deg, transparent 10.4px, var(--el-tone-trim) 10.4px 11.6px, transparent 11.6px), linear-gradient(180deg, transparent 13.4px, var(--el-tone-trim) 13.4px 14.6px, transparent 14.6px), linear-gradient(90deg, transparent 34.4px, var(--el-tone-trim) 34.4px 35.6px, transparent 35.6px), linear-gradient(180deg, transparent 26.9px, var(--el-tone-trim) 26.9px 28.1px, transparent 28.1px), linear-gradient(90deg, transparent 44.4px, var(--el-tone-trim) 44.4px 45.6px, transparent 45.6px), linear-gradient(180deg, transparent 7.9px, var(--el-tone-trim) 7.9px 9.1px, transparent 9.1px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px, 52px 36px;
+  --el-mapanim: var(--el-tone-on)fx-map-presents 9s linear infinite;
+  --el-anim: var(--el-mapanim, fx-season-presents 9s linear infinite);
 }
 
 /* stars: stars drift slowly across and twinkle */
@@ -72,6 +93,10 @@
   from { -webkit-mask-position: 0 0; mask-position: 0 0; }
   to { -webkit-mask-position: 54px 0px; mask-position: 54px 0px; }
 }
+@keyframes fx-map-stars {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { -webkit-mask-position: 54px 0; mask-position: 54px 0; background-position: 54px 0, 54px 0, 54px 0, 54px 0, 54px 0, 54px 0; }
+}
 [data-switch-fx="stars"] {
   --fx-display: block;
   --fx-img: var(--fill-stars-img);
@@ -88,6 +113,14 @@
   --wfx-comp: var(--fill-stars-comp);
   --wfx-wcomp: var(--fill-stars-wcomp);
   --wfx-boost: var(--fill-stars-boost);
+  --fx-map: radial-gradient(circle at 10.8px 10.8px, var(--fx-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--fx-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--fx-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--fx-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--fx-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
+  --fx-mapanim: var(--fx-tone-on)fx-map-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate;
+  --fx-anim: var(--fx-mapanim, fx-season-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
+  --wfx-map: radial-gradient(circle at 10.8px 10.8px, var(--fx-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--fx-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--fx-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--fx-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--fx-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate;
+  --wfx-anim: var(--wfx-mapanim, fx-season-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
 }
 [data-switch-scope="individual"][data-fx-toggle="stars"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-fx-primary="stars"] .btn-primary,
@@ -105,6 +138,10 @@
   --el-filter: var(--fill-stars-filter);
   --el-boost: var(--fill-stars-boost);
   --el-oscale: var(--fill-stars-oscale);
+  --el-map: radial-gradient(circle at 10.8px 10.8px, var(--el-tone-hi) 0 5.59px, transparent 5.79px), radial-gradient(circle at 37.8px 8.1px, var(--el-tone-trim) 0 3.97px, transparent 4.17px), radial-gradient(circle at 29.7px 28.35px, var(--el-tone-base) 0 5.05px, transparent 5.25px), radial-gradient(circle at 5.4px 32.4px, var(--el-tone-trim) 0 3.43px, transparent 3.63px), radial-gradient(circle at 48.6px 33.75px, var(--el-tone-hi) 0 3.16px, transparent 3.36px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px, 54px 40px;
+  --el-mapanim: var(--el-tone-on)fx-map-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate;
+  --el-anim: var(--el-mapanim, fx-season-stars 14s linear infinite, fx-breathe 1.9s ease-in-out infinite alternate);
 }
 
 /* candy: candy-cane stripes slide along */
@@ -124,6 +161,10 @@
   from { -webkit-mask-position: 0 0; mask-position: 0 0; }
   to { -webkit-mask-position: 18px 0px; mask-position: 18px 0px; }
 }
+@keyframes fx-map-candy {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; background-position: 0 0; }
+  to { -webkit-mask-position: 36px 0; mask-position: 36px 0; background-position: 36px 0; }
+}
 [data-switch-fx="candy"] {
   --fx-display: block;
   --fx-img: var(--fill-candy-img);
@@ -140,6 +181,14 @@
   --wfx-comp: var(--fill-candy-comp);
   --wfx-wcomp: var(--fill-candy-wcomp);
   --wfx-boost: var(--fill-candy-boost);
+  --fx-map: repeating-linear-gradient(45deg, var(--fx-tone-hi) 0 12.728px, var(--fx-tone-base) 12.728px 25.456px);
+  --fx-msize: var(--fx-tone-on)36px 36px;
+  --fx-mapanim: var(--fx-tone-on)fx-map-candy 4.8s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-season-candy 2.4s linear infinite);
+  --wfx-map: repeating-linear-gradient(45deg, var(--fx-tone-hi) 0 12.728px, var(--fx-tone-base) 12.728px 25.456px);
+  --wfx-msize: var(--fx-tone-on)36px 36px;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-candy 4.8s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-season-candy 2.4s linear infinite);
 }
 [data-switch-scope="individual"][data-fx-toggle="candy"] :is(.toggle-btn, .draft-btn),
 [data-switch-scope="individual"][data-fx-primary="candy"] .btn-primary,
@@ -157,6 +206,10 @@
   --el-filter: var(--fill-candy-filter);
   --el-boost: var(--fill-candy-boost);
   --el-oscale: var(--fill-candy-oscale);
+  --el-map: repeating-linear-gradient(45deg, var(--el-tone-hi) 0 12.728px, var(--el-tone-base) 12.728px 25.456px);
+  --el-msize: var(--el-tone-on)36px 36px;
+  --el-mapanim: var(--el-tone-on)fx-map-candy 4.8s linear infinite;
+  --el-anim: var(--el-mapanim, fx-season-candy 2.4s linear infinite);
 }
 
 /* fireworks: bursts rise slowly */
@@ -761,4 +814,154 @@
   --el-track: var(--paint-season-blossom-track, initial);
   --el-fg: var(--paint-season-blossom-fg);
   --el-border: var(--paint-season-blossom-border);
+}
+
+/* xmas-crystal: crystal with a colour map (Christmas) */
+[data-switch-fx="xmas-crystal"] {
+  --fx-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='18'%3E%3Cg stroke='white' stroke-linecap='round'%3E%3Cg transform='translate(7 6.5)' stroke-width='.8'%3E%3Cline x1='0' y1='-2.7' x2='0' y2='2.7'/%3E%3Cline x1='-2.35' y1='-1.35' x2='2.35' y2='1.35'/%3E%3Cline x1='-2.35' y1='1.35' x2='2.35' y2='-1.35'/%3E%3C/g%3E%3Cg transform='translate(19 11.5)' stroke-width='.7' stroke-opacity='.8'%3E%3Cline x1='0' y1='-2.1' x2='0' y2='2.1'/%3E%3Cline x1='-1.8' y1='-1.05' x2='1.8' y2='1.05'/%3E%3Cline x1='-1.8' y1='1.05' x2='1.8' y2='-1.05'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(0deg, rgba(255,255,255,.52) 0%, rgba(255,255,255,.16) 28%, transparent 55%);
+  --fx-size: 26px 18px, 100% 100%; --fx-pos: 0 0, 0 0; --fx-repeat: repeat, no-repeat;
+  --fx-map: radial-gradient(circle at 7px 6.5px, var(--fx-tone-hi) 0 3.7px, transparent 3.9px), radial-gradient(circle at 19px 11.5px, var(--fx-tone-trim) 0 3.1px, transparent 3.3px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)26px 18px, 26px 18px, 26px 18px;
+  --fx-mapanim: var(--fx-tone-on)fx-map-xmas-crystal-sw 4.6s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate;
+  --fx-anim: var(--fx-mapanim, fx-crystal 4.6s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate);
+  --wfx-img: var(--fill-crystal-img);
+  --wfx-size: var(--fill-crystal-size);
+  --wfx-repeat: var(--fill-crystal-repeat);
+  --wfx-pos: var(--fill-crystal-pos);
+  --wfx-comp: var(--fill-crystal-comp);
+  --wfx-wcomp: var(--fill-crystal-wcomp);
+  --wfx-boost: var(--fill-crystal-boost);
+  --wfx-map: radial-gradient(circle at 20px 23.4px, var(--fx-tone-trim) 0 4.4px, transparent 4.6px), radial-gradient(circle at 79.1px 14px, var(--fx-tone-hi) 0 3.79px, transparent 3.99px), radial-gradient(circle at 36.4px -0.4px, var(--fx-tone-hi) 0 3.55px, transparent 3.75px), radial-gradient(circle at 36.4px 58.6px, var(--fx-tone-hi) 0 3.55px, transparent 3.75px), radial-gradient(circle at 60.1px 47.3px, var(--fx-tone-trim) 0 3.99px, transparent 4.19px), radial-gradient(circle at 59.2px 23px, var(--fx-tone-hi) 0 4.15px, transparent 4.35px), radial-gradient(circle at 91.7px 34.1px, var(--fx-tone-hi) 0 4.34px, transparent 4.54px), radial-gradient(circle at 9.3px 3.6px, var(--fx-tone-hi) 0 3.34px, transparent 3.54px), radial-gradient(circle at 9.3px 62.6px, var(--fx-tone-hi) 0 3.34px, transparent 3.54px), radial-gradient(circle at 36.8px 37.7px, var(--fx-tone-trim) 0 3.6px, transparent 3.8px), radial-gradient(circle at 82.3px 52.6px, var(--fx-tone-trim) 0 3.84px, transparent 4.04px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-xmas-crystal 7.2s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate;
+  --wfx-anim: var(--wfx-mapanim, fx-wide-crystal 7.2s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate);
+}
+[data-switch-scope="individual"][data-fx-toggle="xmas-crystal"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="xmas-crystal"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="xmas-crystal"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="xmas-crystal"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-crystal-img);
+  --el-size: var(--fill-crystal-size);
+  --el-repeat: var(--fill-crystal-repeat);
+  --el-pos: var(--fill-crystal-pos);
+  --el-comp: var(--fill-crystal-comp);
+  --el-wcomp: var(--fill-crystal-wcomp);
+  --el-filter: var(--fill-crystal-filter);
+  --el-boost: var(--fill-crystal-boost);
+  --el-oscale: var(--fill-crystal-oscale);
+  --el-map: radial-gradient(circle at 20px 23.4px, var(--el-tone-trim) 0 4.4px, transparent 4.6px), radial-gradient(circle at 79.1px 14px, var(--el-tone-hi) 0 3.79px, transparent 3.99px), radial-gradient(circle at 36.4px -0.4px, var(--el-tone-hi) 0 3.55px, transparent 3.75px), radial-gradient(circle at 36.4px 58.6px, var(--el-tone-hi) 0 3.55px, transparent 3.75px), radial-gradient(circle at 60.1px 47.3px, var(--el-tone-trim) 0 3.99px, transparent 4.19px), radial-gradient(circle at 59.2px 23px, var(--el-tone-hi) 0 4.15px, transparent 4.35px), radial-gradient(circle at 91.7px 34.1px, var(--el-tone-hi) 0 4.34px, transparent 4.54px), radial-gradient(circle at 9.3px 3.6px, var(--el-tone-hi) 0 3.34px, transparent 3.54px), radial-gradient(circle at 9.3px 62.6px, var(--el-tone-hi) 0 3.34px, transparent 3.54px), radial-gradient(circle at 36.8px 37.7px, var(--el-tone-trim) 0 3.6px, transparent 3.8px), radial-gradient(circle at 82.3px 52.6px, var(--el-tone-trim) 0 3.84px, transparent 4.04px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px, 97px 59px;
+  --el-mapanim: var(--el-tone-on)fx-map-xmas-crystal 7.2s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate;
+  --el-anim: var(--el-mapanim, fx-wide-crystal 7.2s linear infinite, fx-breathe 2.8s ease-in-out infinite alternate);
+}
+@keyframes fx-map-xmas-crystal-sw {
+  from { -webkit-mask-position: 0px 0px, 0 0; mask-position: 0px 0px, 0 0; background-position: 0 0, 0 0, 0 0; }
+  to { -webkit-mask-position: 26px 36px, 0 0; mask-position: 26px 36px, 0 0; background-position: 26px 36px, 26px 36px, 26px 36px; }
+}
+@keyframes fx-map-xmas-crystal {
+  from { -webkit-mask-position: 0px 0px, 0 0; mask-position: 0px 0px, 0 0; background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { -webkit-mask-position: 97px 118px, 0 0; mask-position: 97px 118px, 0 0; background-position: 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px, 97px 118px; }
+}
+
+/* xmas-flurry: flurry with a colour map (Christmas) */
+[data-switch-fx="xmas-flurry"] {
+  --fx-img: radial-gradient(circle, #fff 0 1.25px, transparent 1.7px), radial-gradient(circle, rgba(255,255,255,.82) 0 .95px, transparent 1.35px), radial-gradient(circle, rgba(255,255,255,.6) 0 .75px, transparent 1.1px);
+  --fx-size: 13px 18px, 11px 15px, 9px 13px; --fx-pos: 2px 0px, 7px 4px, 4px 9px; --fx-repeat: repeat, repeat, repeat;
+  --fx-map: radial-gradient(circle, var(--fx-tone-hi) 0 2.3px, transparent 2.5px), radial-gradient(circle, var(--fx-tone-trim) 0 2px, transparent 2.2px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --fx-msize: var(--fx-tone-on)13px 18px, 11px 15px, auto;
+  --fx-mapanim: var(--fx-tone-on)fx-map-xmas-flurry-sw 3.4s linear infinite;
+  --fx-anim: var(--fx-mapanim, fx-flurry 3.4s linear infinite);
+  --wfx-img: var(--fill-flurry-img);
+  --wfx-size: var(--fill-flurry-size);
+  --wfx-repeat: var(--fill-flurry-repeat);
+  --wfx-pos: var(--fill-flurry-pos);
+  --wfx-comp: var(--fill-flurry-comp);
+  --wfx-wcomp: var(--fill-flurry-wcomp);
+  --wfx-boost: var(--fill-flurry-boost);
+  --wfx-map: radial-gradient(circle at 2.8px -1.7px, var(--fx-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 2.8px 51.3px, var(--fx-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 91.8px -1.7px, var(--fx-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 91.8px 51.3px, var(--fx-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 17.3px -0.3px, var(--fx-tone-trim) 0 2.76px, transparent 2.96px), radial-gradient(circle at 17.3px 52.7px, var(--fx-tone-trim) 0 2.76px, transparent 2.96px), radial-gradient(circle at 84.3px 13.7px, var(--fx-tone-hi) 0 2.68px, transparent 2.88px), radial-gradient(circle at 45.9px 21.1px, var(--fx-tone-trim) 0 2.16px, transparent 2.36px), radial-gradient(circle at 36.5px 41.9px, var(--fx-tone-hi) 0 2.67px, transparent 2.87px), radial-gradient(circle at 48.4px 36.4px, var(--fx-tone-hi) 0 2.27px, transparent 2.47px), radial-gradient(circle at 52.9px 6.4px, var(--fx-tone-trim) 0 2.47px, transparent 2.67px), radial-gradient(circle at 30.1px 8.3px, var(--fx-tone-trim) 0 2.44px, transparent 2.64px), radial-gradient(circle at 62.5px 43.8px, var(--fx-tone-hi) 0 2.2px, transparent 2.4px), radial-gradient(circle at -0.8px 38.8px, var(--fx-tone-trim) 0 2.24px, transparent 2.44px), radial-gradient(circle at 88.2px 38.8px, var(--fx-tone-trim) 0 2.24px, transparent 2.44px), radial-gradient(circle at 80px 26.1px, var(--fx-tone-trim) 0 2.42px, transparent 2.62px), radial-gradient(circle at 24.1px 29.3px, var(--fx-tone-hi) 0 2.17px, transparent 2.37px), radial-gradient(circle at 14.8px 38px, var(--fx-tone-hi) 0 2.32px, transparent 2.52px), radial-gradient(circle at 6.4px 22.8px, var(--fx-tone-trim) 0 2.39px, transparent 2.59px), radial-gradient(circle at 71.5px 2.3px, var(--fx-tone-hi) 0 2.65px, transparent 2.85px), radial-gradient(circle at 71.5px 55.3px, var(--fx-tone-hi) 0 2.65px, transparent 2.85px), radial-gradient(circle at 66.7px 24.7px, var(--fx-tone-trim) 0 2.72px, transparent 2.92px), linear-gradient(var(--fx-tone-base), var(--fx-tone-base));
+  --wfx-msize: var(--fx-tone-on)89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, auto;
+  --wfx-mapanim: var(--fx-tone-on)fx-map-xmas-flurry 6.4s linear infinite;
+  --wfx-anim: var(--wfx-mapanim, fx-wide-flurry 6.4s linear infinite);
+}
+[data-switch-scope="individual"][data-fx-toggle="xmas-flurry"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-fx-primary="xmas-flurry"] .btn-primary,
+[data-switch-scope="individual"][data-fx-nav="xmas-flurry"] footer .nav-item,
+[data-switch-scope="individual"][data-fx-pill="xmas-flurry"] .id-pill {
+  --el-display: block;
+  --el-op: initial;
+  --el-img: var(--fill-flurry-img);
+  --el-size: var(--fill-flurry-size);
+  --el-repeat: var(--fill-flurry-repeat);
+  --el-pos: var(--fill-flurry-pos);
+  --el-comp: var(--fill-flurry-comp);
+  --el-wcomp: var(--fill-flurry-wcomp);
+  --el-filter: var(--fill-flurry-filter);
+  --el-boost: var(--fill-flurry-boost);
+  --el-oscale: var(--fill-flurry-oscale);
+  --el-map: radial-gradient(circle at 2.8px -1.7px, var(--el-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 2.8px 51.3px, var(--el-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 91.8px -1.7px, var(--el-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 91.8px 51.3px, var(--el-tone-hi) 0 2.51px, transparent 2.71px), radial-gradient(circle at 17.3px -0.3px, var(--el-tone-trim) 0 2.76px, transparent 2.96px), radial-gradient(circle at 17.3px 52.7px, var(--el-tone-trim) 0 2.76px, transparent 2.96px), radial-gradient(circle at 84.3px 13.7px, var(--el-tone-hi) 0 2.68px, transparent 2.88px), radial-gradient(circle at 45.9px 21.1px, var(--el-tone-trim) 0 2.16px, transparent 2.36px), radial-gradient(circle at 36.5px 41.9px, var(--el-tone-hi) 0 2.67px, transparent 2.87px), radial-gradient(circle at 48.4px 36.4px, var(--el-tone-hi) 0 2.27px, transparent 2.47px), radial-gradient(circle at 52.9px 6.4px, var(--el-tone-trim) 0 2.47px, transparent 2.67px), radial-gradient(circle at 30.1px 8.3px, var(--el-tone-trim) 0 2.44px, transparent 2.64px), radial-gradient(circle at 62.5px 43.8px, var(--el-tone-hi) 0 2.2px, transparent 2.4px), radial-gradient(circle at -0.8px 38.8px, var(--el-tone-trim) 0 2.24px, transparent 2.44px), radial-gradient(circle at 88.2px 38.8px, var(--el-tone-trim) 0 2.24px, transparent 2.44px), radial-gradient(circle at 80px 26.1px, var(--el-tone-trim) 0 2.42px, transparent 2.62px), radial-gradient(circle at 24.1px 29.3px, var(--el-tone-hi) 0 2.17px, transparent 2.37px), radial-gradient(circle at 14.8px 38px, var(--el-tone-hi) 0 2.32px, transparent 2.52px), radial-gradient(circle at 6.4px 22.8px, var(--el-tone-trim) 0 2.39px, transparent 2.59px), radial-gradient(circle at 71.5px 2.3px, var(--el-tone-hi) 0 2.65px, transparent 2.85px), radial-gradient(circle at 71.5px 55.3px, var(--el-tone-hi) 0 2.65px, transparent 2.85px), radial-gradient(circle at 66.7px 24.7px, var(--el-tone-trim) 0 2.72px, transparent 2.92px), linear-gradient(var(--el-tone-base), var(--el-tone-base));
+  --el-msize: var(--el-tone-on)89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, 89px 53px, auto;
+  --el-mapanim: var(--el-tone-on)fx-map-xmas-flurry 6.4s linear infinite;
+  --el-anim: var(--el-mapanim, fx-wide-flurry 6.4s linear infinite);
+}
+@keyframes fx-map-xmas-flurry-sw {
+  from { -webkit-mask-position: 2px 0px, 7px 4px, 4px 9px; mask-position: 2px 0px, 7px 4px, 4px 9px; background-position: 2px 0px, 7px 4px, 0 0; }
+  to { -webkit-mask-position: 15px 36px, -4px 34px, 13px 35px; mask-position: 15px 36px, -4px 34px, 13px 35px; background-position: 15px 36px, -4px 34px, 0 0; }
+}
+@keyframes fx-map-xmas-flurry {
+  from { -webkit-mask-position: 0px 0px, 0px 0px; mask-position: 0px 0px, 0px 0px; background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to { -webkit-mask-position: 89px 159px, -71px 129px; mask-position: 89px 159px, -71px 129px; background-position: 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 89px 159px, 0 0; }
+}
+
+/* season-holly: tones for colour maps */
+[data-switch-paint="season-holly"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #16a34a; --fx-tone-hi: #ef4444; --fx-tone-trim: #facc15;
+}
+[data-switch-scope="individual"][data-paint-toggle="season-holly"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="season-holly"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="season-holly"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="season-holly"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #16a34a; --el-tone-hi: #ef4444; --el-tone-trim: #facc15;
+}
+
+/* season-candy: tones for colour maps */
+[data-switch-paint="season-candy"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #f8fafc; --fx-tone-hi: #ef4444; --fx-tone-trim: #f9a8d4;
+}
+[data-switch-scope="individual"][data-paint-toggle="season-candy"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="season-candy"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="season-candy"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="season-candy"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #f8fafc; --el-tone-hi: #ef4444; --el-tone-trim: #f9a8d4;
+}
+
+/* frost-blue: tones for colour maps */
+[data-switch-paint="frost-blue"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #7dd3fc; --fx-tone-hi: #ffffff; --fx-tone-trim: #bae6fd;
+}
+[data-switch-scope="individual"][data-paint-toggle="frost-blue"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="frost-blue"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="frost-blue"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="frost-blue"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #7dd3fc; --el-tone-hi: #ffffff; --el-tone-trim: #bae6fd;
+}
+
+/* lantern: tones for colour maps */
+[data-switch-paint="lantern"] {
+  --fx-tone-on: ;
+  --fx-tone-base: #f59e0b; --fx-tone-hi: #fde047; --fx-tone-trim: #fef3c7;
+}
+[data-switch-scope="individual"][data-paint-toggle="lantern"] :is(.toggle-btn, .draft-btn),
+[data-switch-scope="individual"][data-paint-primary="lantern"] .btn-primary,
+[data-switch-scope="individual"][data-paint-nav="lantern"] footer .nav-item,
+[data-switch-scope="individual"][data-paint-pill="lantern"] .id-pill {
+  --el-tone-on: ;
+  --el-tone-base: #f59e0b; --el-tone-hi: #fde047; --el-tone-trim: #fef3c7;
 }

@@ -28,15 +28,17 @@ def star(cx, cy, r, o=1, points=5, inner=0.45):
 
 
 def present(x, y, w, h, o=1):
-    # Box in four parts with a ribbon-shaped gap, and a bow on top
+    # Box in four parts with the ribbon in the gap (fainter, so it still reads in one colour),
+    # and a two-loop bow on top
     g, hw, hh = 1.3, w / 2, h / 2
     parts = ''.join(
         f"<rect x='{n(x + dx)}' y='{n(y + dy)}' width='{n(hw - g / 2)}' height='{n(hh - g / 2)}' rx='.6' fill='white' fill-opacity='{o}'/>"
         for dx in (0, hw + g / 2) for dy in (0, hh + g / 2))
+    rib = (f"<rect x='{n(x + hw - .5)}' y='{n(y)}' width='1' height='{n(h)}' fill='white' fill-opacity='{n(o * .6)}'/>"
+           f"<rect x='{n(x)}' y='{n(y + hh - .5)}' width='{n(w)}' height='1' fill='white' fill-opacity='{n(o * .6)}'/>")
     bx = x + hw
-    bow = (f"<ellipse cx='{n(bx - 1.6)}' cy='{n(y - 1.2)}' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='{o}'/>"
-           f"<ellipse cx='{n(bx + 1.6)}' cy='{n(y - 1.2)}' rx='1.6' ry='1.1' fill='none' stroke='white' stroke-width='.8' stroke-opacity='{o}'/>")
-    return parts + bow
+    bow = ''.join(f"<ellipse cx='{n(bx + d)}' cy='{n(y - 1.3)}' rx='1.9' ry='1.3' fill='white' fill-opacity='{o}'/>" for d in (-1.8, 1.8))
+    return parts + rib + bow
 
 
 def burst(cx, cy, r, o=1, rays=10):
@@ -107,11 +109,15 @@ def svg(w, h, body, k=1):
     return "url(\"data:image/svg+xml," + quote(f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}'>{body}</svg>", safe="/:=',. ") + "\")"
 
 
+PRESENTS = [(5, 9, 12, 10, 1), (30, 23, 10, 9, .85), (41, 5, 8, 7, .7)]
+# x, y, radius, opacity, the tone it takes in a colour map
+STARS = [(8, 8, 3.4, 1, 'hi'), (28, 6, 2.2, .7, 'trim'), (22, 21, 3, 1, 'base'), (4, 24, 1.8, .6, 'trim'), (36, 25, 1.6, .8, 'hi')]
+
 # name: (tile w, h, shapes, loop seconds, move (dx, dy) in tiles, boost, comment, scale)
 # The tile is drawn at its size, then scaled by `scale` (the shapes and the tile grow together)
 FILLS = {
-    'presents': (52, 36, present(5, 9, 12, 10) + present(30, 23, 10, 9, .85) + present(41, 5, 8, 7, .7), 9, (0, 1), 1.15, 'presents drift down', 1),
-    'stars': (40, 30, star(8, 8, 3.4) + star(28, 6, 2.2, .7) + star(22, 21, 3) + star(4, 24, 1.8, .6) + star(36, 25, 1.6, .8), 14, (1, 0), 1.2, 'stars drift slowly across and twinkle', 1.35),
+    'presents': (52, 36, ''.join(present(*p) for p in PRESENTS), 9, (0, 1), 1.15, 'presents drift down', 1),
+    'stars': (40, 30, ''.join(star(x, y, r, o) for x, y, r, o, _ in STARS), 14, (1, 0), 1.2, 'stars drift slowly across and twinkle', 1.35),
     'candy': (18, 18, "<polygon points='0,0 6,0 18,12 18,18 12,18 0,6' fill='white' fill-opacity='.9'/><polygon points='12,0 18,0 18,6' fill='white' fill-opacity='.9'/><polygon points='0,12 6,18 0,18' fill='white' fill-opacity='.9'/>", 2.4, (1, 0), 1, 'candy-cane stripes slide along', 1),
     'fireworks': (52, 40, burst(13, 12, 7) + burst(38, 28, 6, .8, 8) + burst(42, 7, 3.5, .6, 8), 7, (0, -1), 1.3, 'bursts rise slowly', 1.3),
     'bats': (56, 36, bat(13, 10, 1.4) + bat(38, 25, 1.1, .85) + bat(47, 8, .8, .65), 6, (-1, 0), 1.2, 'bats flit across', 1),
@@ -139,6 +145,122 @@ COLOURS = {
 SLOTS = [('toggle', ':is(.toggle-btn, .draft-btn)'), ('primary', '.btn-primary'), ('nav', 'footer .nav-item'), ('pill', '.id-pill')]
 
 
+# ---- Colour maps ---------------------------------------------------------------------------
+# A toned colouring gives three tones (base, highlight, trim), and a mapped fill paints each of
+# its parts in one of them (Holly presents: green boxes, gold ribbons, red bows). The map is the
+# fill's background, tiled and moved with the mask so the parts stay coloured as they drift.
+# Tones are set where the colouring is: --fx-tone-* on the page or a preview, --el-tone-* on an
+# element chosen separately. --*-tone-on is empty when a colouring has tones and undefined when
+# it hasn't; every map value starts with it, so with an untoned colouring the map is invalid and
+# the fill falls back to the colouring's gradient, moving as it always has.
+TONES = {
+    'season-holly': ('#16a34a', '#ef4444', '#facc15'),
+    'season-candy': ('#f8fafc', '#ef4444', '#f9a8d4'),
+    'frost-blue': ('#7dd3fc', '#ffffff', '#bae6fd'),
+    'lantern': ('#f59e0b', '#fde047', '#fef3c7'),
+}
+
+
+def spot(x, y, r, tone):
+    return f'radial-gradient(circle at {n(x)}px {n(y)}px, {{{tone}}} 0 {n(r)}px, transparent {n(r + .2)}px)'
+
+
+BASE = 'linear-gradient({base}, {base})'
+SW = Path(__file__).resolve().parents[2] / '_css/style/86-switch-fx.css'
+
+
+def switch_block(name):
+    """The everyday switch rule for a fill (86-switch-fx.css), to copy for its Christmas twin"""
+    text = SW.read_text()
+    start = text.index(f'[data-switch-fx="{name}"] {{\n  --fx-img:')
+    return text[start:text.index('\n}', start)].split('{\n', 1)[1]
+
+
+def alternate(points, w, h, tones=('hi', 'trim')):
+    # A shape that wraps across the tile's edge is drawn twice; both copies take one tone
+    keys = sorted({(round(x % w, 1), round(y % h, 1)) for x, y, r in points})
+    tone = {k: tones[i % len(tones)] for i, k in enumerate(keys)}
+    return [spot(x, y, r, tone[(round(x % w, 1), round(y % h, 1))]) for x, y, r in points]
+
+
+def tiled(layers, size, frm, to):
+    return [(img, size, frm, to) for img in layers]
+
+
+CRYSTAL = [(20.0, 23.4, 3.3), (79.1, 14.0, 2.69), (36.4, -0.4, 2.45), (36.4, 58.6, 2.45), (60.1, 47.3, 2.89), (59.2, 23.0, 3.05),
+           (91.7, 34.1, 3.24), (9.3, 3.6, 2.24), (9.3, 62.6, 2.24), (36.8, 37.7, 2.5), (82.3, 52.6, 2.74)]
+FLURRY = [(2.8, -1.7, 1.31), (2.8, 51.3, 1.31), (91.8, -1.7, 1.31), (91.8, 51.3, 1.31), (17.3, -0.3, 1.56), (17.3, 52.7, 1.56), (84.3, 13.7, 1.48),
+          (45.9, 21.1, .96), (36.5, 41.9, 1.47), (48.4, 36.4, 1.07), (52.9, 6.4, 1.27), (30.1, 8.3, 1.24), (62.5, 43.8, 1.0), (-.8, 38.8, 1.04),
+          (88.2, 38.8, 1.04), (80.0, 26.1, 1.22), (24.1, 29.3, .97), (14.8, 38.0, 1.12), (6.4, 22.8, 1.19), (71.5, 2.3, 1.45), (71.5, 55.3, 1.45), (66.7, 24.7, 1.52)]
+
+
+def presents_map():
+    bows, ribbons = [], []
+    for x, y, w, h, o in PRESENTS:
+        bx, by = x + w / 2, y + h / 2
+        bows.append(f'radial-gradient(4.2px 1.9px at {n(bx)}px {n(y - 1.3)}px, {{hi}} 96%, transparent 100%)')
+        ribbons.append(f'linear-gradient(90deg, transparent {n(bx - .6)}px, {{trim}} {n(bx - .6)}px {n(bx + .6)}px, transparent {n(bx + .6)}px)')
+        ribbons.append(f'linear-gradient(180deg, transparent {n(by - .6)}px, {{trim}} {n(by - .6)}px {n(by + .6)}px, transparent {n(by + .6)}px)')
+    return bows + ribbons + [BASE]
+
+
+SK = 1.35
+# name: {'wide': ..., 'sw': ... (the switch's own tile, if it has one)}, each:
+#   (map layers [(image, size, from, to)], mask from, mask to, seconds, plain animation)
+MAPS = {
+    'presents': {'wide': (tiled(presents_map(), '52px 36px', '0 0', '0 36px'), '0 0', '0 36px', 9, None)},
+    'stars': {'wide': (tiled([spot(x * SK, y * SK, r * SK + 1, t) for x, y, r, o, t in STARS] + [BASE], '54px 40px', '0 0', '54px 0'),
+                       '0 0', '54px 0', 14, None)},
+    # two stripes to a repeat, so it moves two tiles a loop (at the same speed)
+    'candy': {'wide': ([('repeating-linear-gradient(45deg, {hi} 0 12.728px, {base} 12.728px 25.456px)', '36px 36px', '0 0', '36px 0')],
+                       '0 0', '36px 0', 4.8, None)},
+    'xmas-crystal': {
+        'sw': (tiled([spot(7, 6.5, 3.7, 'hi'), spot(19, 11.5, 3.1, 'trim'), BASE], '26px 18px', '0 0', '26px 36px'),
+               '0px 0px, 0 0', '26px 36px, 0 0', 4.6, 'fx-crystal 4.6s linear infinite'),
+        'wide': (tiled(alternate([(x, y, r + 1.1) for x, y, r in CRYSTAL], 97, 59) + [BASE], '97px 59px', '0 0', '97px 118px'),
+                 '0px 0px, 0 0', '97px 118px, 0 0', 7.2, 'fx-wide-crystal 7.2s linear infinite')},
+    'xmas-flurry': {
+        'sw': ([('radial-gradient(circle, {hi} 0 2.3px, transparent 2.5px)', '13px 18px', '2px 0px', '15px 36px'),
+                ('radial-gradient(circle, {trim} 0 2px, transparent 2.2px)', '11px 15px', '7px 4px', '-4px 34px'), (BASE, 'auto', '0 0', '0 0')],
+               '2px 0px, 7px 4px, 4px 9px', '15px 36px, -4px 34px, 13px 35px', 3.4, 'fx-flurry 3.4s linear infinite'),
+        'wide': (tiled(alternate([(x, y, r + 1.2) for x, y, r in FLURRY], 89, 53), '89px 53px', '0 0', '89px 159px') + [(BASE, 'auto', '0 0', '0 0')],
+                 '0px 0px, 0px 0px', '89px 159px, -71px 129px', 6.4, 'fx-wide-flurry 6.4s linear infinite')},
+}
+BREATHE = {'stars': 'fx-breathe 1.9s ease-in-out infinite alternate', 'xmas-crystal': 'fx-breathe 2.8s ease-in-out infinite alternate'}
+
+
+def map_spec(name, ctx):
+    return MAPS[name].get(ctx) or MAPS[name]['wide']
+
+
+def map_vars(c, tp, name, ctx, plain):
+    """--<c>-map / -msize / -anim for a mapped fill, its tones read from --<tp>-tone-*"""
+    layers, _, _, secs, _ = map_spec(name, ctx)
+    on = f'var(--{tp}-tone-on)'
+    tones = {t: f'var(--{tp}-tone-{t})' for t in ('base', 'hi', 'trim')}
+    kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' and 'sw' in MAPS[name] else '')
+    extra = f', {BREATHE[name]}' if name in BREATHE else ''
+    return [f'  --{c}-map: {", ".join(img.format(**tones) for img, *_ in layers)};',
+            f'  --{c}-msize: {on}{", ".join(sz for _, sz, _, _ in layers)};',
+            f'  --{c}-mapanim: {on}{kf} {secs}s linear infinite{extra};',
+            f'  --{c}-anim: var(--{c}-mapanim, {plain});']
+
+
+def map_keyframes(name):
+    out = []
+    for ctx in MAPS[name]:
+        layers, mfrom, mto, _, _ = MAPS[name][ctx]
+        kf = f'fx-map-{name}' + ('-sw' if ctx == 'sw' else '')
+        bfrom, bto = ', '.join(f for _, _, f, _ in layers), ', '.join(t for _, _, _, t in layers)
+        out += [f'@keyframes {kf} {{',
+                f'  from {{ -webkit-mask-position: {mfrom}; mask-position: {mfrom}; background-position: {bfrom}; }}',
+                f'  to {{ -webkit-mask-position: {mto}; mask-position: {mto}; background-position: {bto}; }}', '}']
+    return out
+
+
+HOSTS = ', '.join(h for _, h in SLOTS)
+
+
 def slot_selector(kind, name):
     return ',\n'.join(f'[data-switch-scope="individual"][data-{kind}-{s}="{name}"] {h}' for s, h in SLOTS)
 
@@ -146,7 +268,11 @@ def slot_selector(kind, name):
 css = ['/* Generated by tools/seasonal-fills/build.py: edit that, not this. */',
        '/* The fills and colourings only the switches\' "Seasonal" choice offers (js/theme-init.js',
        '   SEASONS `fills` / `colours`). Each fill is defined once (--fill-<name>-*) and used by the',
-       '   switch (--fx-*), wide elements (--wfx-*) and each element chosen separately (--el-*). */', '']
+       '   switch (--fx-*), wide elements (--wfx-*) and each element chosen separately (--el-*). */', '',
+       '/* Colour maps (see build.py): a fill or colouring with none clears what it would inherit */',
+       '[data-switch-fx] { --fx-map: initial; --fx-msize: initial; --wfx-map: initial; --wfx-msize: initial; }',
+       '[data-switch-paint] { --fx-tone-on: initial; --fx-tone-base: initial; --fx-tone-hi: initial; --fx-tone-trim: initial; }',
+       f'[data-switch-scope="individual"] :is({HOSTS}):not([data-switch-fx]) {{ --wfx-map: initial; --wfx-msize: initial; }}', '']
 for name, (w0, h0, body, secs, (mx, my), boost, note, k) in FILLS.items():
     w, h = round(w0 * k), round(h0 * k)
     anim = f'fx-season-{name} {secs}s linear infinite'
@@ -160,14 +286,19 @@ for name, (w0, h0, body, secs, (mx, my), boost, note, k) in FILLS.items():
             f'@keyframes fx-season-{name} {{',
             f'  from {{ -webkit-mask-position: 0 0; mask-position: 0 0; }}',
             f'  to {{ -webkit-mask-position: {mx * w}px {my * h}px; mask-position: {mx * w}px {my * h}px; }}', '}',
+            *(map_keyframes(name) if name in MAPS else []),
             f'[data-switch-fx="{name}"] {{', '  --fx-display: block;']
     for v in ('img', 'size', 'repeat', 'pos', 'anim', 'boost'):
         css.append(f'  --fx-{v}: var(--fill-{name}-{v});')
     for v in ('img', 'size', 'repeat', 'pos', 'anim', 'comp', 'wcomp', 'boost'):
         css.append(f'  --wfx-{v}: var(--fill-{name}-{v});')
+    if name in MAPS:
+        css += map_vars('fx', 'fx', name, 'sw', anim) + map_vars('wfx', 'fx', name, 'wide', anim)
     css += ['}', slot_selector('fx', name) + ' {', '  --el-display: block;', '  --el-op: initial;']
     for v in ('img', 'size', 'repeat', 'pos', 'anim', 'comp', 'wcomp', 'filter', 'boost', 'oscale'):
         css.append(f'  --el-{v}: var(--fill-{name}-{v});')
+    if name in MAPS:
+        css += map_vars('el', 'el', name, 'wide', anim)
     css += ['}', '']
 for name, (grad, st, tr, em, fg, bd) in COLOURS.items():
     css += [f'[data-switch-paint="{name}"] {{', f'  --fx-paint: {grad};', f'  --fx-strength: {st}; --fx-track: {tr}; --fx-ember: {em};',
@@ -175,5 +306,25 @@ for name, (grad, st, tr, em, fg, bd) in COLOURS.items():
             f'  --paint-{name}-track: {tr};', f'  --paint-{name}-fg: {fg};', f'  --paint-{name}-border: {bd};', '}',
             slot_selector('paint', name) + ' {', f'  --el-paint: var(--paint-{name});', f'  --el-strength: var(--paint-{name}-strength, 0.78);',
             f'  --el-track: var(--paint-{name}-track, initial);', f'  --el-fg: var(--paint-{name}-fg);', f'  --el-border: var(--paint-{name}-border);', '}', '']
+# Christmas twins of two everyday fills: the same shapes, with a colour map
+for name, base in (('xmas-crystal', 'crystal'), ('xmas-flurry', 'flurry')):
+    plain_sw, plain_w = MAPS[name]['sw'][4], MAPS[name]['wide'][4]
+    if name in BREATHE:
+        plain_sw += ', ' + BREATHE[name]
+        plain_w += ', ' + BREATHE[name]
+    sw = '\n'.join(l for l in switch_block(base).split('\n') if not l.strip().startswith('--fx-anim'))
+    css += [f'/* {name}: {base} with a colour map (Christmas) */', f'[data-switch-fx="{name}"] {{', sw.rstrip()]
+    css += map_vars('fx', 'fx', name, 'sw', plain_sw)
+    for v in ('img', 'size', 'repeat', 'pos', 'comp', 'wcomp', 'boost'):
+        css.append(f'  --wfx-{v}: var(--fill-{base}-{v});')
+    css += map_vars('wfx', 'fx', name, 'wide', plain_w)
+    css += ['}', slot_selector('fx', name) + ' {', '  --el-display: block;', '  --el-op: initial;']
+    for v in ('img', 'size', 'repeat', 'pos', 'comp', 'wcomp', 'filter', 'boost', 'oscale'):
+        css.append(f'  --el-{v}: var(--fill-{base}-{v});')
+    css += map_vars('el', 'el', name, 'wide', plain_w) + ['}', *map_keyframes(name), '']
+for name, (b, hi, trim) in TONES.items():
+    vals = lambda p: [f'  --{p}-tone-on: ;', f'  --{p}-tone-base: {b}; --{p}-tone-hi: {hi}; --{p}-tone-trim: {trim};']
+    css += [f'/* {name}: tones for colour maps */', f'[data-switch-paint="{name}"] {{', *vals('fx'), '}',
+            slot_selector('paint', name) + ' {', *vals('el'), '}', '']
 OUT.write_text('\n'.join(css))
-print(f'{OUT.name}: {len(FILLS)} fills, {len(COLOURS)} colourings, {OUT.stat().st_size} bytes')
+print(f'{OUT.name}: {len(FILLS)} fills, {len(COLOURS)} colourings, {len(MAPS)} colour maps, {OUT.stat().st_size} bytes')

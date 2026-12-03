@@ -1392,6 +1392,8 @@ user_dashboard:
   paint_seasonal: "Mevsimlik"
   seasonal_none: "Şu anda bir sezon yok. Bir sonrakine kadar «Mevsimlik» sade görünümü gösterir."
   fx_presents: "Hediyeler"
+  fx_xmas_crystal: Don Kristali
+  fx_xmas_flurry: Hafif Kar Tipi
   fx_stars: "Yıldızlar"
   fx_candy: "Şeker çubukları"
   fx_fireworks: "Havai fişekler"

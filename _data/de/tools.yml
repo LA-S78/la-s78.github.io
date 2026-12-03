@@ -1392,6 +1392,8 @@ user_dashboard:
   paint_seasonal: "Saisonal"
   seasonal_none: "Gerade läuft keine Saison. Bis zur nächsten zeigt „Saisonal“ das schlichte Aussehen."
   fx_presents: "Geschenke"
+  fx_xmas_crystal: Frostkristall
+  fx_xmas_flurry: Sanftes Schneegestöber
   fx_stars: "Sterne"
   fx_candy: "Zuckerstangen"
   fx_fireworks: "Feuerwerk"

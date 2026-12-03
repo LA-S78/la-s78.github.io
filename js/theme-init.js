@@ -28,7 +28,7 @@
     // colourings the switches' "Seasonal" choice offers (the first of each is its default;
     // _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
-    { id: 'christmas', theme: 'frost', fills: ['crystal', 'flurry', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
+    { id: 'christmas', theme: 'frost', fills: ['xmas-crystal', 'xmas-flurry', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
     { id: 'newyear', fills: ['spores', 'fireworks', 'bubbles', 'stars'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
     { id: 'halloween', theme: 'halloween', onlyInSeason: true, fills: ['smoke-flow', 'bats', 'pumpkins', 'webs', 'ember-swirl'], colours: ['season-halloween', 'toxic', 'void', 'ember'], from: md(10, 24), to: md(11, 1) },
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
