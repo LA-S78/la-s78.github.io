@@ -80,13 +80,6 @@ def web(cx, cy, r, o=1):
     return out
 
 
-def lantern(cx, cy, s, o=1):
-    return (f"<rect x='{n(cx - 2 * s)}' y='{n(cy - 4.2 * s)}' width='{n(4 * s)}' height='{n(1 * s)}' rx='.3' fill='white' fill-opacity='{o}'/>"
-            f"<ellipse cx='{n(cx)}' cy='{n(cy)}' rx='{n(4 * s)}' ry='{n(3.4 * s)}' fill='white' fill-opacity='{n(o * .9)}'/>"
-            f"<rect x='{n(cx - 2 * s)}' y='{n(cy + 3.2 * s)}' width='{n(4 * s)}' height='{n(1 * s)}' rx='.3' fill='white' fill-opacity='{o}'/>"
-            f"<line x1='{n(cx)}' y1='{n(cy + 4.2 * s)}' x2='{n(cx)}' y2='{n(cy + 6.5 * s)}' stroke='white' stroke-width='.6' stroke-opacity='{o}'/>")
-
-
 def egg(cx, cy, s, o=1):
     # An egg with a band (a gap) around its middle
     d = (f"M{n(cx)} {n(cy - 4 * s)} C{n(cx + 3 * s)} {n(cy - 4 * s)} {n(cx + 3.3 * s)} {n(cy + 1 * s)} {n(cx + 3.1 * s)} {n(cy + 1.6 * s)} "
@@ -280,7 +273,6 @@ FILLS = {
     'bats': (56, 36, bat(13, 10, 1.4) + bat(38, 25, 1.1, .85) + bat(47, 8, .8, .65), 6, (-1, 0), 1.2, 'bats flit across', 1),
     'pumpkins': (56, 36, pumpkin(10, 13, 1.3) + pumpkin(31, 25, 1.1, .85) + pumpkin(47, 12, .9, .7), 8, (1, 0), 1.1, 'pumpkins roll along', 1),
     'webs': (46, 34, web(10, 10, 9) + web(35, 26, 7, .7), 16, (0, 1), 1.25, 'cobwebs drift down slowly', 1.25),
-    'lanterns': (44, 40, lantern(10, 11, 1.3) + lantern(31, 25, 1.1, .8), 9, (0, -1), 1.1, 'lanterns float up', 1),
     'eggs': (48, 34, egg(9, 11, 1.4) + egg(27, 23, 1.2, .85) + egg(41, 9, 1, .7), 8, (1, 0), 1.1, 'eggs roll along', 1),
     'petals': (44, 34, blossom(9, 9, 1.6) + blossom(28, 22, 1.3, .85, .5) + blossom(37, 7, 1, .7, .9) + blossom(10, 27, .9, .6, .3), 10, (1, 1), 1.15, 'blossom drifts down and across', 1),
 }
@@ -318,6 +310,8 @@ TONES = {
     'silver': ('#94a3b8', '#ffffff', '#e2e8f0'),
     'frost-blue': ('#7dd3fc', '#ffffff', '#bae6fd'),
     'lantern': ('#f59e0b', '#fde047', '#fef3c7'),
+    'season-lunar': ('#dc2626', '#fbbf24', '#fef3c7'),
+    'season-jade': ('#059669', '#fbbf24', '#d1fae5'),
 }
 
 
@@ -781,6 +775,9 @@ css += ['}', slot_selector('fx', 'fireworks') + ' {', '  --el-display: block;', 
 for v in ('img', 'size', 'repeat', 'pos', 'anim', 'comp', 'wcomp', 'filter', 'boost', 'oscale'):
     css.append(f'  --el-{v}: var(--fill-fireworks-{v});')
 css += fw_map('el', fw_w[5], fw_w[6]) + ['}', '']
+# ---- Lunar New Year: live fills, in lunar.py ------------------------------------------------
+import lunar  # noqa: E402
+css += lunar.lunar_css(slot_selector)[0]
 for name, (b, hi, trim) in TONES.items():
     vals = lambda p: [f'  --{p}-tone-on: ;', f'  --{p}-tone-base: {b}; --{p}-tone-hi: {hi}; --{p}-tone-trim: {trim};']
     css += [f'/* {name}: tones for colour maps */', f'[data-switch-paint="{name}"] {{', *vals('fx'), '}',

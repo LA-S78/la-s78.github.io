@@ -1408,6 +1408,12 @@ user_dashboard:
   fx_pumpkins: Kürbisse
   fx_webs: Spinnweben
   fx_lanterns: Laternen
+  fx_hanging_lanterns: "Hängende Laternen"
+  fx_firecrackers: "Böller"
+  fx_red_envelopes: "Rote Umschläge"
+  fx_gold_coins: "Goldmünzen"
+  fx_plum_blossom: "Pflaumenblüte"
+  fx_dragon_dance: "Drachentanz"
   fx_eggs: Eier
   fx_petals: Blüten
   paint_season_holly: Stechpalme

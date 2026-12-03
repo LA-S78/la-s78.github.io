@@ -33,7 +33,7 @@
     { id: 'halloween', theme: 'halloween', onlyInSeason: true, fills: ['smoke-flow', 'bats', 'pumpkins', 'webs', 'ember-swirl'], colours: ['season-halloween', 'toxic', 'void', 'ember'], from: md(10, 24), to: md(11, 1) },
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
     { id: 'anniversary', fills: ['sweep', 'fireworks', 'spores', 'stars'], colours: ['lantern', 'season-newyear', 'silver'], from: null, to: null },
-    { id: 'lunar', fills: ['flame-flow', 'lanterns', 'fireworks', 'ember-swirl'], colours: ['season-lunar', 'season-jade', 'lantern'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
+    { id: 'lunar', fills: ['lanterns', 'hanging-lanterns', 'firecrackers', 'red-envelopes', 'gold-coins', 'plum-blossom', 'dragon-dance', 'fireworks'], colours: ['season-lunar', 'season-jade', 'lantern'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
     { id: 'easter', theme: 'easter', onlyInSeason: true, fills: ['waves', 'eggs', 'petals', 'bubbles'], colours: ['season-easter', 'season-spring', 'season-blossom'], range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
   ];
   const SEASON_THEMES = SEASONS.filter((s) => s.onlyInSeason).map((s) => s.theme);
