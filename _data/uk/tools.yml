@@ -1422,6 +1422,12 @@ user_dashboard:
   fx_pumpkins: Гарбузи
   fx_webs: Павутина
   fx_lanterns: Ліхтарі
+  fx_hanging_lanterns: "Підвісні ліхтарики"
+  fx_firecrackers: "Петарди"
+  fx_red_envelopes: "Червоні конверти"
+  fx_gold_coins: "Золоті монети"
+  fx_plum_blossom: "Цвіт сливи"
+  fx_dragon_dance: "Танець дракона"
   fx_eggs: Яйця
   fx_petals: Квіти
   paint_season_holly: Падуб

@@ -1423,6 +1423,12 @@ user_dashboard:
   fx_pumpkins: Тыквы
   fx_webs: Паутина
   fx_lanterns: Фонари
+  fx_hanging_lanterns: "Висящие фонарики"
+  fx_firecrackers: "Петарды"
+  fx_red_envelopes: "Красные конверты"
+  fx_gold_coins: "Золотые монеты"
+  fx_plum_blossom: "Цветы сливы"
+  fx_dragon_dance: "Танец дракона"
   fx_eggs: Яйца
   fx_petals: Цветение
   paint_season_holly: Падуб
