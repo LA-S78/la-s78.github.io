@@ -176,7 +176,7 @@ svg #layer1 path:hover {
   padding: 0;
   font-size: 0.88rem;
   font-family: var(--font-headers);
-  color: #f3f0e8;
+  color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -291,7 +291,7 @@ svg #layer1 path:hover {
   font-size: 0.78rem;
   border: 1px solid transparent;
   background: transparent;
-  color: #8c827a;
+  color: var(--text-muted);
   cursor: pointer;
   border-radius: 3px;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -299,7 +299,7 @@ svg #layer1 path:hover {
 }
 
 .toggle-btn:hover {
-  color: #e2d7c9;
+  color: var(--text-main);
 }
 
 .toggle-btn.active {
@@ -321,7 +321,7 @@ svg #layer1 path:hover {
   box-sizing: border-box;
   background: var(--surface-card);
   border: 1px solid var(--overlay-12);
-  color: #c4b8aa;
+  color: color-mix(in srgb, var(--text-main) 60%, var(--text-muted));
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -336,7 +336,7 @@ svg #layer1 path:hover {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #52473e;
+  background-color: var(--border-color);
   transition: all 0.2s ease;
 }
 

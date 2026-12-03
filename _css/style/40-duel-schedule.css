@@ -61,7 +61,7 @@
   width: 100%;
   border-collapse: collapse;
   background: var(--bg-color);
-  color: #e0d8cc;
+  color: var(--text-main);
   font-size: 0.85rem;
 }
 .schedule-table th,
