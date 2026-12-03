@@ -1329,25 +1329,25 @@ sheet_list:
   linked: "{tab}, cellules {range}"
 user_dashboard:
   page_title: Tableau de bord utilisateur
-  intro: Vos propres paramètres pour le site, enregistrés sur cet appareil.
+  intro: Vos paramètres personnels pour le site, enregistrés sur cet appareil.
   sign_in_needed: Connectez-vous avec Discord pour voir votre tableau de bord.
   sign_in: Se connecter avec Discord
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
+  appearance_intro: 'L''aspect des boutons et interrupteurs du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre propre thème revient lorsque la saison se termine.
+  seasonal_note: À Noël, Halloween et pendant d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre thème habituel reviendra à la fin de la saison.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux stewards. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Stop.
+  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Arrêter.
   season_preview_off: Aucun
-  season_preview_badge: 'Prévisualisation de saison : {season}'
+  season_preview_badge: 'Aperçu de la saison : {season}'
   season_preview_stop: Arrêter
   season_christmas: Noël
   season_newyear: Réveillon du Nouvel An
   season_halloween: Halloween
   season_anniversary: Anniversaire du serveur
-  season_lunar: Nouvel An lunaire
+  season_lunar: Nouvel An Lunaire
   season_easter: Pâques
   try_it: Essayer
   fill: Remplissage
@@ -1355,7 +1355,7 @@ user_dashboard:
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas permis au site de l'enregistrer.
+  not_saved: Ce navigateur n'a pas permis au site d'enregistrer ces paramètres.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_heartbeat: Battement de cœur
@@ -1365,7 +1365,7 @@ user_dashboard:
   fx_waves: Vagues
   fx_tide: Marée
   fx_calm: Surface calme
-  fx_ripple: Lumière ondulée
+  fx_ripple: Lumière ondulante
   fx_deep: Eau profonde
   fx_caustic: Caustiques
   fx_sweep: Balayage lumineux
@@ -1373,29 +1373,29 @@ user_dashboard:
   fx_seasonal: Saisonnier
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
-  fx_ember_swirl: Tourbillon de braises
+  fx_ember_swirl: Braises tourbillonnantes
   fx_flurry: Légère rafale
   fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Dérive de neige
-  fx_radar: Signal radar
+  fx_drift: Poudreuse dérivante
+  fx_radar: Ping radar
   fx_spores: Spores de peste
   fx_static: Parasites radio
-  fx_molten: Fondu
+  fx_molten: En fusion
   fx_ashfall: Chute de cendres
-  group_fire: Feu & Fumée
-  group_tactical: Tactique & Peste
-  group_energy: Énergie & Impulsion
-  group_snow: Neige & Hiver
-  group_water: Bases & Eau
+  group_fire: Feu et Fumée
+  group_tactical: Tactique et Peste
+  group_energy: Énergie et Pulsation
+  group_snow: Neige et Hiver
+  group_water: Basique et Eau
   paint_random: Aléatoire
   paint_seasonal: Saisonnier
-  seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, Saisonnier affiche l'apparence standard.
+  seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, l'option Saisonnier affichera l'aspect standard.
   fx_presents: Cadeaux
   fx_xmas_crystal: Cristal de givre
   fx_xmas_flurry: Légère rafale
   fx_fairy_lights: Guirlande lumineuse
-  fx_snowdrift: Congère
+  fx_snowdrift: Banc de neige
   fx_baubles: Boules de Noël
   fx_ny_bubbles: Bulles
   fx_confetti: Confettis
@@ -1414,8 +1414,8 @@ user_dashboard:
   paint_season_candy: Sucre d'orge
   paint_season_newyear: Champagne
   paint_season_midnight: Minuit
-  paint_season_halloween: Nuit de citrouille
-  paint_season_lunar: Rouge & Or
+  paint_season_halloween: Nuit de citrouilles
+  paint_season_lunar: Rouge et Or
   paint_season_jade: Jade
   paint_season_easter: Aube printanière
   paint_season_spring: Printemps
@@ -1424,22 +1424,22 @@ user_dashboard:
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
-  paint_blue: Bleu arc
+  paint_blue: Bleu arc électrique
   paint_blood: Rouge sang
   paint_ember: Orange braise
-  paint_smoke: Cendre & Fumée
+  paint_smoke: Cendre et Fumée
   paint_frost_blue: Bleu givre
-  paint_silver: Argent glace
+  paint_silver: Argent glacé
   paint_toxic: Toxique
   paint_lantern: Or lanterne
   paint_phosphor: Phosphore
   paint_void: Violet vide
   element_label: Élément
   el_switch: Interrupteurs
-  el_toggle: Basculeurs de barre d'outils
+  el_toggle: Bascules de barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
-  el_pill: Pilule de compte
+  el_pill: Pastille de compte
   link_elements: Verrouiller sur un style de thème
   save: Enregistrer
   unsaved: Modifications non enregistrées

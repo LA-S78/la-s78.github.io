@@ -1337,9 +1337,9 @@ user_dashboard:
   fold_hide: Ausblenden
   appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten putzt sich die Seite heraus und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
-  season_preview: Vorschau einer Saison
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab an, so wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
+  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten schmückt sich die Seite und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
+  season_preview: Saison-Vorschau
+  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab so an, wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
   season_preview_off: Keine
   season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
@@ -1359,22 +1359,22 @@ user_dashboard:
   fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Sich setzend
+  fx_settle: Absetzend
   fx_filament: Laternenfaden
-  fx_arc: Live-Lichtbogen
+  fx_arc: Live-Bogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Welliges Licht
+  fx_ripple: Kräuselndes Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Ätzendes Licht
+  fx_caustic: Ätzend
   fx_sweep: Lichtschweif
   fx_random: Zufällig
   fx_seasonal: Saisonal
   fx_flame_flow: Unter Druck stehendes Feuer
   fx_smoke_flow: Unter Druck stehender Rauch
   fx_ember_swirl: Wirbelnde Glut
-  fx_flurry: Sanftes Schneegestöber
+  fx_flurry: Sanftes Gestöber
   fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
   fx_drift: Schneeverwehung
@@ -1390,13 +1390,13 @@ user_dashboard:
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
   paint_seasonal: Saisonal
-  seasonal_none: Es läuft keine Saison. Bis zur nächsten zeigt 'Saisonal' das schlichte Aussehen.
+  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal das schlichte Design.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
-  fx_xmas_flurry: Sanftes Schneegestöber
+  fx_xmas_flurry: Sanftes Gestöber
   fx_fairy_lights: Lichterkette
-  fx_snowdrift: Schneewehe
-  fx_baubles: Christbaumkugeln
+  fx_snowdrift: Schneeverwehung
+  fx_baubles: Weihnachtskugeln
   fx_ny_bubbles: Blasen
   fx_confetti: Konfetti
   fx_glitter: Glitzer
@@ -1417,33 +1417,33 @@ user_dashboard:
   paint_season_halloween: Kürbisnacht
   paint_season_lunar: Rot & Gold
   paint_season_jade: Jade
-  paint_season_easter: Morgengrauen
+  paint_season_easter: Frühlingsmorgen
   paint_season_spring: Frühling
   paint_season_blossom: Blüten
   paint_grad: Verlauf
   paint_light: Themenhell
   paint_dark: Themendunkel
   paint_white: Weiß
-  paint_blue: Lichtbogen-Blau
+  paint_blue: Bogenblau
   paint_blood: Blutrot
   paint_ember: Glutorange
   paint_smoke: Asche & Rauch
   paint_frost_blue: Frostblau
   paint_silver: Eissilber
   paint_toxic: Toxisch
-  paint_lantern: Laternen-Gold
+  paint_lantern: Laternengold
   paint_phosphor: Phosphor
-  paint_void: Leeren-Violett
+  paint_void: Vakuum-Violett
   element_label: Element
   el_switch: Schalter
-  el_toggle: Toolbar-Schalter
-  el_primary: Haupt-Buttons
+  el_toggle: Toolbar-Umschalter
+  el_primary: Primäre Buttons
   el_nav: Untere Navigation
-  el_pill: Account-Info
+  el_pill: Kontopille
   link_elements: An einen Themenstil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren
-  updating_default: Standard wird aktualisiert...
-  default_updated: Seiten-Standard aktualisiert.
-  default_update_failed: Seiten-Standard konnte nicht aktualisiert werden.
+  updating_default: Aktualisiere Standard...
+  default_updated: Seitenstandard aktualisiert.
+  default_update_failed: Seitenstandard konnte nicht aktualisiert werden.
