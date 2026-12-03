@@ -1338,6 +1338,17 @@ user_dashboard:
   appearance_intro: 'L''aspect des interrupteurs et des boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
   seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de nouvelles couleurs et peut passer à un thème saisonnier. Votre thème personnel reviendra à la fin de la saison.
+  season_preview: "Prévisualiser une saison"
+  season_preview_note: "Réservé aux Stewards. Affiche la décoration et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les réglages de personne. L'aperçu s'arrête quand vous fermez l'onglet ou appuyez sur Arrêter."
+  season_preview_off: "Aucune"
+  season_preview_badge: "Aperçu de saison : {season}"
+  season_preview_stop: "Arrêter"
+  season_christmas: "Noël"
+  season_newyear: "Réveillon du Nouvel An"
+  season_halloween: "Halloween"
+  season_anniversary: "Anniversaire du serveur"
+  season_lunar: "Nouvel An lunaire"
+  season_easter: "Pâques"
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
@@ -1359,6 +1370,7 @@ user_dashboard:
   fx_caustic: Caustique
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
+  fx_seasonal: "De saison"
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
   fx_ember_swirl: Tourbillon de braises
@@ -1377,6 +1389,28 @@ user_dashboard:
   group_snow: Neige et hiver
   group_water: Basiques et eau
   paint_random: Aléatoire
+  paint_seasonal: "De saison"
+  seasonal_none: "Aucune saison en cours. Jusqu'à la prochaine, « De saison » affiche l'aspect simple."
+  fx_presents: "Cadeaux"
+  fx_stars: "Étoiles"
+  fx_candy: "Sucres d'orge"
+  fx_fireworks: "Feux d'artifice"
+  fx_bats: "Chauves-souris"
+  fx_pumpkins: "Citrouilles"
+  fx_webs: "Toiles d'araignée"
+  fx_lanterns: "Lanternes"
+  fx_eggs: "Œufs"
+  fx_petals: "Fleurs"
+  paint_season_holly: "Houx"
+  paint_season_candy: "Sucre d'orge"
+  paint_season_newyear: "Champagne"
+  paint_season_midnight: "Minuit"
+  paint_season_halloween: "Nuit des citrouilles"
+  paint_season_lunar: "Rouge et or"
+  paint_season_jade: "Jade"
+  paint_season_easter: "Prairie à l'aube"
+  paint_season_spring: "Printemps"
+  paint_season_blossom: "Floraison"
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre

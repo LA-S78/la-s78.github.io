@@ -126,17 +126,21 @@ async function respond(req, res) {
       'random', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
       'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor', 'void',
     ]);
+    // "Seasonal" (js/theme-init.js): 'seasonal', 'seasonal-random' or 'seasonal:<choice>'
+    const SEASONAL = /^seasonal(?:-random|:[a-z][a-z-]{0,30})?$/;
+    const okFx = (v) => ALLOWED_FX.has(v) || (typeof v === 'string' && SEASONAL.test(v));
+    const okPaint = (v) => ALLOWED_PAINTS.has(v) || (typeof v === 'string' && SEASONAL.test(v));
     const SLOTS = ['toggle', 'primary', 'nav', 'pill'];
     const scope = req.body.scope === 'individual' ? 'individual' : 'linked';
-    const fx = ALLOWED_FX.has(req.body.fx) ? req.body.fx : 'still';
-    const paint = ALLOWED_PAINTS.has(req.body.paint) ? req.body.paint : 'grad';
+    const fx = okFx(req.body.fx) ? req.body.fx : 'still';
+    const paint = okPaint(req.body.paint) ? req.body.paint : 'grad';
     const rawSlots = req.body.slots && typeof req.body.slots === 'object' ? req.body.slots : {};
     const slots = {};
     for (const s of SLOTS) {
       const pair = rawSlots[s] && typeof rawSlots[s] === 'object' ? rawSlots[s] : {};
       slots[s] = {
-        fx: scope === 'individual' && ALLOWED_FX.has(pair.fx) ? pair.fx : fx,
-        paint: scope === 'individual' && ALLOWED_PAINTS.has(pair.paint) ? pair.paint : paint,
+        fx: scope === 'individual' && okFx(pair.fx) ? pair.fx : fx,
+        paint: scope === 'individual' && okPaint(pair.paint) ? pair.paint : paint,
       };
     }
     const payload = {

@@ -1352,6 +1352,17 @@ user_dashboard:
   appearance_intro: 'Як виглядають перемикачі та кнопки сайту, коли вони увімкнені: динамічна заливка та її колір. Збережено на цьому пристрої.'
   seasonal_themes: Сезонні теми
   seasonal_note: Під час Різдва, Хелловіну та інших сезонів сайт змінює оформлення і може перемикатися на сезонну тему. Ваша власна тема повернеться, коли сезон закінчиться.
+  season_preview: "Переглянути сезон"
+  season_preview_note: "Лише для Стюардів. Показує оформлення й тему сезону в цій вкладці так, як їх побачать відвідувачі, не змінюючи нічиїх налаштувань. Завершується, коли ви закриваєте вкладку або натискаєте «Зупинити»."
+  season_preview_off: "Немає"
+  season_preview_badge: "Попередній перегляд сезону: {season}"
+  season_preview_stop: "Зупинити"
+  season_christmas: "Різдво"
+  season_newyear: "Новорічна ніч"
+  season_halloween: "Гелловін"
+  season_anniversary: "Річниця сервера"
+  season_lunar: "Місячний Новий рік"
+  season_easter: "Великдень"
   try_it: Випробувати
   fill: Заливка
   colour: Колір
@@ -1373,6 +1384,7 @@ user_dashboard:
   fx_caustic: Каустика
   fx_sweep: Світловий спалах
   fx_random: Випадковий
+  fx_seasonal: "Сезонний"
   fx_flame_flow: Стиснений вогонь
   fx_smoke_flow: Стиснений дим
   fx_ember_swirl: Вихор іскор
@@ -1391,6 +1403,28 @@ user_dashboard:
   group_snow: Сніг та Зима
   group_water: Основи та Вода
   paint_random: Випадковий
+  paint_seasonal: "Сезонний"
+  seasonal_none: "Зараз немає сезону. До наступного «Сезонний» показує звичайний вигляд."
+  fx_presents: "Подарунки"
+  fx_stars: "Зірки"
+  fx_candy: "Льодяники"
+  fx_fireworks: "Феєрверк"
+  fx_bats: "Кажани"
+  fx_pumpkins: "Гарбузи"
+  fx_webs: "Павутиння"
+  fx_lanterns: "Ліхтарики"
+  fx_eggs: "Яйця"
+  fx_petals: "Квіти"
+  paint_season_holly: "Падуб"
+  paint_season_candy: "Льодяник"
+  paint_season_newyear: "Шампанське"
+  paint_season_midnight: "Північ"
+  paint_season_halloween: "Гарбузова ніч"
+  paint_season_lunar: "Червоне й золото"
+  paint_season_jade: "Нефрит"
+  paint_season_easter: "Світанковий луг"
+  paint_season_spring: "Весна"
+  paint_season_blossom: "Цвітіння"
   paint_grad: Градієнт
   paint_light: Світла тема
   paint_dark: Темна тема

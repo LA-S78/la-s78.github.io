@@ -159,3 +159,34 @@ html[data-season~="easter"]:not([data-theme="easter"]) .lantern-edge-highlight {
     --garland-h: 44px;
   }
 }
+
+/* A Steward's season preview (portal/user.html, js/main.js): which season this tab shows,
+   with a button to end it. Above the bottom navigation, clear of the page's own buttons. */
+.season-preview-badge {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 72px);
+  transform: translateX(-50%);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 32px);
+  padding: 4px 4px 4px 12px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--nav-bg) 92%, transparent);
+  border: 1px solid var(--accent-color);
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+.season-preview-badge button {
+  padding: 3px 10px;
+  font: inherit;
+  color: var(--accent-text, var(--text-main));
+  background: color-mix(in srgb, var(--accent-color) 22%, transparent);
+  border: 1px solid var(--accent-color);
+  border-radius: 999px;
+  cursor: pointer;
+}

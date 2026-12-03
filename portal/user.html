@@ -36,6 +36,12 @@ strings: [user_dashboard]
             <span>{{ "user_dashboard.seasonal_themes" | t }}</span>
           </label>
           <p class="ud-note ud-season-note" id="ud-seasonal-note">{{ "user_dashboard.seasonal_note" | t }}</p>
+          <!-- Stewards: preview a season in this tab (js/main.js setSeasonPreview) -->
+          <div class="ud-season-preview" id="ud-season-preview" hidden>
+            <h4 class="ud-sub" id="ud-season-preview-title">{{ "user_dashboard.season_preview" | t }}</h4>
+            <div class="ud-season-chips" role="radiogroup" aria-labelledby="ud-season-preview-title" aria-describedby="ud-season-preview-note" id="ud-season-chips"></div>
+            <p class="ud-note ud-season-note" id="ud-season-preview-note">{{ "user_dashboard.season_preview_note" | t }}</p>
+          </div>
         </div>
 
         <!-- Element picker bar + Lock toggle -->
@@ -59,13 +65,17 @@ strings: [user_dashboard]
         <div class="ud-el-stage" id="ud-el-stage"></div>
 
         <!-- Colour picker: single-row horizontally scrolling bar -->
-        <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
+        <!-- Colour, with Random and Seasonal on the right (as for Fill) -->
+        <div class="ud-section-row">
+          <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
+          <div class="ud-mode-pills" id="ud-paint-modes"></div>
+        </div>
         <div class="ud-swatch-bar" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
 
         <!-- Fill categories: slideable left/right with category tabs + Random shortcut -->
         <div class="ud-section-row">
           <h4 class="ud-sub" id="ud-fx-title">{{ "user_dashboard.fill" | t }}</h4>
-          <div id="ud-fx-random"></div>
+          <div class="ud-mode-pills" id="ud-fx-modes"></div>
         </div>
 
         <div class="ud-cat-bar">
@@ -179,6 +189,10 @@ strings: [user_dashboard]
   .ud-lock-toggle { font-size: 0.82rem; color: var(--text-main); }
   .ud-season-row { margin: 0.7rem 0 0.9rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: 10px; }
   .ud-season-note { margin-top: 0.3rem; font-size: 0.78rem; }
+  .ud-season-preview { margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px dashed var(--border-color); }
+  .ud-season-preview[hidden] { display: none; }
+  .ud-season-preview .ud-sub { margin: 0 0 0.4rem; }
+  .ud-season-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
   /* Single live element preview stage (never resets scroll) */
   .ud-el-stage {
@@ -410,6 +424,10 @@ strings: [user_dashboard]
     margin: 14px 0 8px;
   }
   .ud-section-row .ud-sub { margin: 0; }
+  .ud-mode-pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .ud-season-none { margin: 4px 0 8px; font-size: 0.8rem; }
+  .ud-season-label { margin: 0 0 8px; font-size: 0.8rem; color: var(--text-muted); }
+  .ud-cat-bar[hidden] { display: none; }
   .ud-random-pill {
     display: inline-flex;
     align-items: center;
@@ -585,6 +603,8 @@ strings: [user_dashboard]
       document.getElementById('ud-body').hidden = !signedIn;
       const stBtn = document.getElementById('ud-save-default');
       if (stBtn) stBtn.hidden = !(signedIn && hasStewardAccess());
+      const preview = document.getElementById('ud-season-preview');
+      if (preview) preview.hidden = !(signedIn && hasStewardAccess());
     };
     document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
     window.addEventListener('storage', (e) => {
@@ -607,8 +627,9 @@ strings: [user_dashboard]
       ['group_snow',     ['flurry', 'blizzard', 'crystal', 'drift']],
       ['group_water',    ['still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep', 'caustic', 'sweep']],
     ];
+    // "Seasonal": the running season's fill and colouring (js/theme-init.js seasonalLook)
+    const SEASON_DOT = 'conic-gradient(from 0deg, #7dd3fc, #eab308, #e86a16, #7e22ce, #ef4444, #e5a9b8, #6cc4ab, #7dd3fc)';
     const PAINTS = [
-      ['random',     'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)'],
       ['grad',       'linear-gradient(135deg, var(--text-main), var(--accent-color))'],
       ['light',      'color-mix(in srgb, var(--accent-color) 65%, #fff)'],
       ['dark',       'color-mix(in srgb, var(--accent-color) 35%, #000)'],
@@ -624,6 +645,55 @@ strings: [user_dashboard]
       ['phosphor',   'linear-gradient(135deg, #86efac, #14532d)'],
       ['void',       'linear-gradient(135deg, #f0abfc, #581c87)'],
     ];
+
+    // Colourings offered only in season (_css/style/87-seasonal-fills.css)
+    const SEASON_PAINTS = [
+      ['season-holly',     'linear-gradient(135deg, #ef4444, #15803d)'],
+      ['season-candy',     'linear-gradient(135deg, #ffffff, #ef4444)'],
+      ['season-newyear',   'linear-gradient(135deg, #fde68a, #94a3b8)'],
+      ['season-midnight',  'linear-gradient(135deg, #c7d2fe, #1e1b4b)'],
+      ['season-halloween', 'linear-gradient(135deg, #fb923c, #7e22ce)'],
+      ['season-lunar',     'linear-gradient(135deg, #fbbf24, #b91c1c)'],
+      ['season-jade',      'linear-gradient(135deg, #fef3c7, #059669)'],
+      ['season-easter',    'linear-gradient(135deg, #f2c6d1, #6cc4ab)'],
+      ['season-spring',    'linear-gradient(135deg, #fde68a, #a78bfa)'],
+      ['season-blossom',   'linear-gradient(135deg, #ffffff, #f472b6)'],
+    ];
+    const DOTS = Object.fromEntries([...PAINTS, ...SEASON_PAINTS]);
+    const RANDOM_DOT = 'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)';
+
+    // Random and Seasonal are two switches on each of Colour and Fill, kept in one value:
+    // a choice ('grad'), 'random', 'seasonal' / 'seasonal:<choice>' (js/theme-init.js), or
+    // 'seasonal-random' (a mix of the season's choices)
+    const modeOf = (v) => ({ random: v === 'random' || v === 'seasonal-random', seasonal: String(v).startsWith('seasonal') });
+    const seasonOpts = () => (window.seasonalOptions ? window.seasonalOptions() : { season: null, fx: [], paint: [] });
+    const seasonalPick = (kind, v) => {
+      const list = seasonOpts()[kind];
+      const pick = String(v).startsWith('seasonal:') ? String(v).slice(9) : '';
+      return list.includes(pick) ? pick : list[0] || null;
+    };
+    // What each switch goes back to when turned off: the last plain and seasonal choices
+    const lastChoice = { fx: { plain: DEFAULT.fx, seasonal: 'seasonal' }, paint: { plain: DEFAULT.paint, seasonal: 'seasonal' } };
+    const remember = (kind, v) => {
+      if (v === 'random' || v === 'seasonal-random') return;
+      lastChoice[kind][String(v).startsWith('seasonal') ? 'seasonal' : 'plain'] = v;
+    };
+    const flipMode = (kind, which, v) => {
+      const m = modeOf(v);
+      m[which] = !m[which];
+      if (m.random && m.seasonal) return 'seasonal-random';
+      if (m.random) return 'random';
+      return m.seasonal ? lastChoice[kind].seasonal : lastChoice[kind].plain;
+    };
+    const choiceLabel = (kind, v) => {
+      if (v === 'random') return t(`${kind}_random`);
+      if (v === 'seasonal-random') return `${t(`${kind}_seasonal`)} · ${t(`${kind}_random`)}`;
+      if (String(v).startsWith('seasonal')) {
+        const pick = seasonalPick(kind, v);
+        return pick ? t(keyName(kind, pick)) : t(`${kind}_seasonal`);
+      }
+      return t(keyName(kind, v));
+    };
 
     const root = document.documentElement;
     const read = (key, fallback) => {
@@ -688,21 +758,56 @@ strings: [user_dashboard]
           else localStorage.setItem('seasonal-off', '1');
         } catch (e) {}
         window.applySeasons?.();
+        window.applySwitchPrefs?.(); // a "Seasonal" fill follows
+        drawAll();
         const theme = localStorage.getItem('site-theme') || 'default';
         document.documentElement.setAttribute('data-theme', theme);
         window.syncThemeColour?.();
       });
     }
 
+    // Stewards: preview a season in this tab. Each chip shows that season as visitors will
+    // see it (art, and its theme if it has one); None ends the preview.
+    const seasonChips = document.getElementById('ud-season-chips');
+    const drawSeasonChips = () => {
+      if (!seasonChips) return;
+      const current = (window.siteSeasons && window.siteSeasons.preview) || '';
+      const ids = ['', ...(window.siteSeasonList || [])];
+      seasonChips.innerHTML = ids.map((id) => `
+        <button type="button" class="ud-random-pill" role="radio" data-season-preview="${id}" aria-checked="${id === current}">
+          ${esc(t(id ? `season_${id}` : 'season_preview_off'))}
+        </button>`).join('');
+    };
+    if (seasonChips) {
+      drawSeasonChips();
+      seasonChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-season-preview]');
+        if (!chip || !window.setSeasonPreview) return;
+        const id = chip.dataset.seasonPreview;
+        if (id && !hasStewardAccess()) return;
+        window.setSeasonPreview(id || null, id ? {
+          label: t('season_preview_badge', { season: t(`season_${id}`) }),
+          stop: t('season_preview_stop'),
+        } : null);
+      });
+      const onPreview = () => { drawSeasonChips(); drawAll(); };
+      window.addEventListener('season-preview-changed', onPreview);
+      document.addEventListener('turbo:before-render', () => window.removeEventListener('season-preview-changed', onPreview), { once: true });
+    }
+
+    let edited = false; // the visitor has changed something on this visit
     const currentPair = () => {
       if (locked) return { fx: masterFx, paint: masterPaint };
       return elState[ELEMENTS[activeElIdx][0]];
     };
 
     const resolvePreviewPair = (pair) => {
-      const fx = pair.fx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : pair.fx;
-      const paint = pair.paint === 'random' ? (root.getAttribute('data-switch-paint') || DEFAULT.paint) : pair.paint;
-      return { fx, paint };
+      const one = (kind, v, attr) => {
+        if (modeOf(v).random) return root.getAttribute(attr) || DEFAULT[kind];
+        if (modeOf(v).seasonal) return seasonalPick(kind, v) || DEFAULT[kind];
+        return v;
+      };
+      return { fx: one('fx', pair.fx, 'data-switch-fx'), paint: one('paint', pair.paint, 'data-switch-paint') };
     };
 
     const setPair = (nextFx, nextPaint) => {
@@ -744,7 +849,7 @@ strings: [user_dashboard]
       const rawPair = currentPair();
       const vis = resolvePreviewPair(rawPair);
       const attrs = `data-switch-fx="${vis.fx}" data-switch-paint="${vis.paint}"`;
-      const meta = `${esc(t(keyName('fx', rawPair.fx)))} · ${esc(t(keyName('paint', rawPair.paint)))}`;
+      const meta = `${esc(choiceLabel('fx', rawPair.fx))} · ${esc(choiceLabel('paint', rawPair.paint))}`;
 
       let demoHtml = '';
       if (elKey === 'switch') {
@@ -787,25 +892,53 @@ strings: [user_dashboard]
       }
     };
 
+    const modePills = (kind, v) => {
+      const m = modeOf(v);
+      return `
+        <button type="button" class="ud-random-pill" role="switch" data-mode="random" data-kind="${kind}" aria-checked="${m.random}">
+          <span class="ud-swatch-dot" style="background:${RANDOM_DOT}"></span><span>${esc(t(`${kind}_random`))}</span>
+        </button>
+        <button type="button" class="ud-random-pill" role="switch" data-mode="seasonal" data-kind="${kind}" aria-checked="${m.seasonal}">
+          <span class="ud-swatch-dot" style="background:${SEASON_DOT}"></span><span>${esc(t(`${kind}_seasonal`))}</span>
+        </button>`;
+    };
+
     const renderPickers = () => {
       const rawPair = currentPair();
       const vis = resolvePreviewPair(rawPair);
+      const opts = seasonOpts();
+      const fxMode = modeOf(rawPair.fx);
+      const paintMode = modeOf(rawPair.paint);
       const prevPaintScroll = paintEl.scrollLeft;
+      const noSeason = `<p class="ud-note ud-season-none">${esc(t('seasonal_none'))}</p>`;
 
-      paintEl.innerHTML = PAINTS.map(([p, dotBg]) => {
-        const checked = p === rawPair.paint;
-        return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${p}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
-          <span class="ud-swatch-dot" style="background:${dotBg}"></span>
+      // Colour: the season's colourings while Seasonal is on, else the everyday ones
+      document.getElementById('ud-paint-modes').innerHTML = modePills('paint', rawPair.paint);
+      const paintPick = paintMode.seasonal ? seasonalPick('paint', rawPair.paint) : rawPair.paint;
+      const paintList = paintMode.seasonal ? opts.paint : PAINTS.map(([p]) => p);
+      paintEl.innerHTML = paintMode.seasonal && !paintList.length ? noSeason : paintList.map((p) => {
+        const checked = !paintMode.random && p === paintPick;
+        const value = paintMode.seasonal ? `seasonal:${p}` : p;
+        return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+          <span class="ud-swatch-dot" style="background:${DOTS[p] || SEASON_DOT}"></span>
           <span>${esc(t(keyName('paint', p)))}</span>
         </button>`;
       }).join('');
       paintEl.scrollLeft = prevPaintScroll;
 
-      document.getElementById('ud-fx-random').innerHTML = `
-        <button type="button" class="ud-random-pill" role="radio" data-kind="fx" data-value="random" aria-checked="${rawPair.fx === 'random'}">
-          <span class="ud-swatch-dot" style="background:conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)"></span>
-          <span>${esc(t('fx_random'))}</span>
-        </button>`;
+      // Fill: the season's fills while Seasonal is on (no categories), else the categories
+      document.getElementById('ud-fx-modes').innerHTML = modePills('fx', rawPair.fx);
+      document.querySelector('.ud-cat-bar').hidden = fxMode.seasonal;
+      const activeElKey = ELEMENTS[activeElIdx][0];
+      if (fxMode.seasonal) {
+        const fxPick = seasonalPick('fx', rawPair.fx);
+        fxStage.innerHTML = !opts.fx.length ? noSeason : `<p class="ud-season-label">${esc(t(`season_${opts.season}`))}</p><div class="ud-fx-grid">${opts.fx.map((f) => {
+          const checked = !fxMode.random && f === fxPick;
+          return `<button type="button" class="ud-option" role="radio" data-kind="fx" data-value="seasonal:${f}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+            <span class="ud-option-name">${esc(t(keyName('fx', f)))}</span>${previewForElement(activeElKey, f, vis.paint)}</button>`;
+        }).join('')}</div>`;
+        return;
+      }
 
       catTabsEl.innerHTML = FILL_GROUPS.map(([gKey, items], i) => {
         const hasSelected = items.includes(rawPair.fx);
@@ -823,7 +956,6 @@ strings: [user_dashboard]
         });
       }
 
-      const activeElKey = ELEMENTS[activeElIdx][0];
       const [, items] = FILL_GROUPS[activeCat];
       fxStage.innerHTML = `<div class="ud-fx-grid">${items.map((f) => {
         const isDefault = DEFAULT.fx === f;
@@ -846,24 +978,6 @@ strings: [user_dashboard]
         if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
       }
       drawAll();
-    if (window.refreshSiteAppearanceDefault && !hasPersonalFx && !hasPersonalPaint && !hasPersonalScope) {
-      window.refreshSiteAppearanceDefault().then((def) => {
-        if (!def) return;
-        locked = def.scope !== 'individual';
-        masterFx = def.fx || DEFAULT.fx;
-        masterPaint = def.paint || DEFAULT.paint;
-        for (const [elKey] of ELEMENTS) {
-          if (elKey === 'switch') {
-            elState[elKey] = { fx: masterFx, paint: masterPaint };
-          } else {
-            const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
-            elState[elKey] = { fx: sp.fx || masterFx, paint: sp.paint || masterPaint };
-          }
-        }
-        activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
-        drawAll();
-      });
-    }
     };
 
     const goToCategory = (idx) => {
@@ -915,6 +1029,7 @@ strings: [user_dashboard]
 
     lockChk.addEventListener('change', () => {
       locked = lockChk.checked;
+      edited = true;
       statusEl.textContent = t('unsaved');
       if (locked) {
         masterFx = elState.switch.fx;
@@ -929,13 +1044,23 @@ strings: [user_dashboard]
 
     const pickChoice = (b) => {
       const pair = currentPair();
-      const nextFx = b.dataset.kind === 'fx' ? b.dataset.value : pair.fx;
-      const nextPaint = b.dataset.kind === 'paint' ? b.dataset.value : pair.paint;
+      const kind = b.dataset.kind;
+      // A Random or Seasonal pill flips that switch; an option is a choice (Random off)
+      const value = b.dataset.mode ? flipMode(kind, b.dataset.mode, pair[kind]) : b.dataset.value;
+      remember(kind, pair[kind]);
+      remember(kind, value);
+      const nextFx = kind === 'fx' ? value : pair.fx;
+      const nextPaint = kind === 'paint' ? value : pair.paint;
+      if (kind === 'fx' && !modeOf(value).random && !modeOf(value).seasonal) activeCat = findGroupIndex(value);
       setPair(nextFx, nextPaint);
+      edited = true;
       statusEl.textContent = t('unsaved');
       renderElementStage();
       renderPickers();
-      document.querySelector(`[data-kind="${b.dataset.kind}"][data-value="${b.dataset.value}"]`)?.focus({ preventScroll: true });
+      const again = b.dataset.mode
+        ? `[data-kind="${kind}"][data-mode="${b.dataset.mode}"]`
+        : `[data-kind="${kind}"][data-value="${b.dataset.value}"]`;
+      document.querySelector(again)?.focus({ preventScroll: true });
     };
 
     document.getElementById('ud-body').addEventListener('click', (e) => {
@@ -955,7 +1080,7 @@ strings: [user_dashboard]
         goToCategory(Number(catTab.dataset.catIdx));
         return;
       }
-      const b = e.target.closest('[data-kind][data-value]');
+      const b = e.target.closest('[data-kind][data-value], [data-kind][data-mode]');
       if (b) pickChoice(b);
     });
 
@@ -1047,6 +1172,27 @@ strings: [user_dashboard]
     }
 
     drawAll();
+    // A visitor who hasn't chosen their own look sees the newest site default: checked once,
+    // when the dashboard opens
+    if (window.refreshSiteAppearanceDefault && !hasPersonalFx && !hasPersonalPaint && !hasPersonalScope) {
+      window.refreshSiteAppearanceDefault().then((def) => {
+        // Not over choices made meanwhile, saved or not
+        if (!def || edited || localStorage.getItem('switch-fx') !== null) return;
+        locked = def.scope !== 'individual';
+        masterFx = def.fx || DEFAULT.fx;
+        masterPaint = def.paint || DEFAULT.paint;
+        for (const [elKey] of ELEMENTS) {
+          if (elKey === 'switch') {
+            elState[elKey] = { fx: masterFx, paint: masterPaint };
+          } else {
+            const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
+            elState[elKey] = { fx: sp.fx || masterFx, paint: sp.paint || masterPaint };
+          }
+        }
+        activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
+        drawAll();
+      });
+    }
 
     const FOLD_KEY = 'user-dashboard-folded';
     const card = document.getElementById('ud-appearance-fold').closest('.ud-card');

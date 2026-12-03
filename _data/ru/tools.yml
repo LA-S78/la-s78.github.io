@@ -1353,6 +1353,17 @@ user_dashboard:
   appearance_intro: 'Как выглядят переключатели и кнопки сайта в активном состоянии: анимация заполнения и цвет. Сохраняется на этом устройстве.'
   seasonal_themes: Сезонные темы
   seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша тема вернется, когда сезон закончится.
+  season_preview: "Предпросмотр сезона"
+  season_preview_note: "Только для Стюардов. Показывает оформление и тему сезона в этой вкладке так, как их увидят посетители, не меняя ничьих настроек. Заканчивается, когда вы закрываете вкладку или нажимаете «Остановить»."
+  season_preview_off: "Нет"
+  season_preview_badge: "Предпросмотр сезона: {season}"
+  season_preview_stop: "Остановить"
+  season_christmas: "Рождество"
+  season_newyear: "Канун Нового года"
+  season_halloween: "Хэллоуин"
+  season_anniversary: "Годовщина сервера"
+  season_lunar: "Лунный Новый год"
+  season_easter: "Пасха"
   try_it: Попробовать
   fill: Заполнение
   colour: Цвет
@@ -1374,6 +1385,7 @@ user_dashboard:
   fx_caustic: Каустика
   fx_sweep: Световой блик
   fx_random: Случайно
+  fx_seasonal: "Сезонный"
   fx_flame_flow: Огонь под давлением
   fx_smoke_flow: Дым под давлением
   fx_ember_swirl: Вихрь углей
@@ -1392,6 +1404,28 @@ user_dashboard:
   group_snow: Снег и зима
   group_water: Основы и вода
   paint_random: Случайный
+  paint_seasonal: "Сезонный"
+  seasonal_none: "Сейчас нет сезона. До следующего «Сезонный» показывает обычный вид."
+  fx_presents: "Подарки"
+  fx_stars: "Звёзды"
+  fx_candy: "Леденцы"
+  fx_fireworks: "Фейерверк"
+  fx_bats: "Летучие мыши"
+  fx_pumpkins: "Тыквы"
+  fx_webs: "Паутина"
+  fx_lanterns: "Фонарики"
+  fx_eggs: "Яйца"
+  fx_petals: "Цветы"
+  paint_season_holly: "Остролист"
+  paint_season_candy: "Леденец"
+  paint_season_newyear: "Шампанское"
+  paint_season_midnight: "Полночь"
+  paint_season_halloween: "Тыквенная ночь"
+  paint_season_lunar: "Красный и золотой"
+  paint_season_jade: "Нефрит"
+  paint_season_easter: "Рассветный луг"
+  paint_season_spring: "Весна"
+  paint_season_blossom: "Цветение"
   paint_grad: Градиент
   paint_light: Светлая тема
   paint_dark: Темная тема

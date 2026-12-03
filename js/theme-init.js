@@ -24,15 +24,17 @@
   };
   const around = (centre, before, after) => [new Date(+centre - before * 864e5), new Date(+centre + after * 864e5)];
   const SEASONS = [
-    // id, theme it switches to, whether that theme exists only in season, and its dates:
+    // id, theme it switches to, whether that theme exists only in season, the fills and
+    // colourings the switches' "Seasonal" choice offers (the first of each is its default;
+    // _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
-    { id: 'christmas', theme: 'frost', from: md(12, 1), to: md(1, 5) },
-    { id: 'newyear', from: md(12, 31), to: md(1, 1) },
-    { id: 'halloween', theme: 'halloween', onlyInSeason: true, from: md(10, 24), to: md(11, 1) },
+    { id: 'christmas', theme: 'frost', fills: ['crystal', 'flurry', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
+    { id: 'newyear', fills: ['spores', 'fireworks', 'bubbles', 'stars'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
+    { id: 'halloween', theme: 'halloween', onlyInSeason: true, fills: ['smoke-flow', 'bats', 'pumpkins', 'webs', 'ember-swirl'], colours: ['season-halloween', 'toxic', 'void', 'ember'], from: md(10, 24), to: md(11, 1) },
     // Server anniversary: dates to come (owner). Set from/to (e.g. md(6, 14), md(6, 16)) to switch it on.
-    { id: 'anniversary', from: null, to: null },
-    { id: 'lunar', range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
-    { id: 'easter', theme: 'easter', onlyInSeason: true, range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
+    { id: 'anniversary', fills: ['sweep', 'fireworks', 'spores', 'stars'], colours: ['lantern', 'season-newyear', 'silver'], from: null, to: null },
+    { id: 'lunar', fills: ['flame-flow', 'lanterns', 'fireworks', 'ember-swirl'], colours: ['season-lunar', 'season-jade', 'lantern'], range: (y) => (LUNAR[y] ? around(new Date(`${y}-${LUNAR[y]}T00:00:00`), 1, 7) : null) },
+    { id: 'easter', theme: 'easter', onlyInSeason: true, fills: ['waves', 'eggs', 'petals', 'bubbles'], colours: ['season-easter', 'season-spring', 'season-blossom'], range: (y) => around(easter(y), 2, 1) }, // Good Friday to Easter Monday
   ];
   const SEASON_THEMES = SEASONS.filter((s) => s.onlyInSeason).map((s) => s.theme);
   // Which occurrence of a season `now` falls in ('2026' for Christmas 2026-27), or null
@@ -51,8 +53,38 @@
     if (today >= s.from) return String(y); // crosses the new year: December part
     return today <= s.to ? String(y - 1) : null; // January part belongs to last year's season
   };
+  // Steward preview (Appearance, Stewards only): sessionStorage 'season-preview' holds a season
+  // id. This tab then shows that season's art, and its theme until the lantern is used
+  // ('season-preview-theme'), whatever the date and the opt-out, and nothing is saved, switched
+  // or put back: the visitor records above are left alone. It ends with the tab or with Stop.
+  const previewing = () => {
+    try {
+      const id = sessionStorage.getItem('season-preview');
+      return SEASONS.find((s) => s.id === id) || null;
+    } catch (e) {
+      return null;
+    }
+  };
+  window.siteSeasonList = SEASONS.map((s) => s.id);
+
   // Run before the page draws, and again when the visitor flips "Seasonal themes" (Appearance)
   window.applySeasons = function () {
+    const pv = previewing();
+    if (pv) {
+      let useTheme = false;
+      try {
+        useTheme = sessionStorage.getItem('season-preview-theme') === '1';
+      } catch (e) {}
+      window.siteSeasons = {
+        active: [pv.id],
+        themes: pv.onlyInSeason ? [pv.theme] : [],
+        seasonThemes: SEASON_THEMES,
+        preview: pv.id,
+        previewTheme: useTheme ? pv.theme || null : null,
+      };
+      document.documentElement.setAttribute('data-season', pv.id);
+      return;
+    }
     try {
       const store = localStorage;
       const now = new Date();
@@ -112,7 +144,7 @@
   };
   window.applySeasons();
 
-  const savedTheme = localStorage.getItem('site-theme') || 'default';
+  const savedTheme = window.siteSeasons.previewTheme || localStorage.getItem('site-theme') || 'default';
 
   // Keeps the CSS theme state snappy
   if (savedTheme !== 'default') {
@@ -140,8 +172,40 @@
     const list = pool.length > 1 && prev ? pool.filter((x) => x !== prev) : pool;
     return list[Math.floor(Math.random() * list.length)];
   };
+  // "Seasonal" (Appearance), for the fill and the colouring separately. The season is the one
+  // running (the latest listed when two overlap, so New Year's Eve over Christmas), or a
+  // Steward's preview. Values: 'seasonal' (the season's first option), 'seasonal:<option>'
+  // (that option while its season runs, else the season's first), 'seasonal-random' (one of
+  // the season's options, rolled like Random). Out of season, or with seasons turned off, it
+  // is the plain look: still, with the theme's own gradient.
+  const currentSeason = () => {
+    const active = (window.siteSeasons && window.siteSeasons.active) || [];
+    return SEASONS.find((s) => s.id === active[active.length - 1] && s.fills) || null;
+  };
+  window.seasonalOptions = function () {
+    const season = currentSeason();
+    return season ? { season: season.id, fx: season.fills, paint: season.colours } : { season: null, fx: [], paint: [] };
+  };
+  window.seasonalLook = function () {
+    const o = window.seasonalOptions();
+    return { fx: o.fx[0] || 'still', paint: o.paint[0] || 'grad' };
+  };
+  const isRandom = (v) => v === 'random' || v === 'seasonal-random';
+  const resolveSeasonal = (val, kind, rollKey, rootAttr) => {
+    const list = window.seasonalOptions()[kind];
+    if (!list.length) return kind === 'fx' ? 'still' : 'grad';
+    if (val === 'seasonal-random') {
+      const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
+      const rolled = pickRandom(list, list.includes(prev) ? prev : null);
+      sessionStorage.setItem(rollKey, rolled);
+      return rolled;
+    }
+    const pick = val.startsWith('seasonal:') ? val.slice(9) : '';
+    return list.includes(pick) ? pick : list[0];
+  };
   const resolveChoice = (raw, fallback, pool, rollKey, rootAttr) => {
     const val = raw || fallback;
+    if (/^seasonal($|:|-random$)/.test(val)) return resolveSeasonal(val, pool === RANDOM_FX ? 'fx' : 'paint', rollKey, rootAttr);
     if (val !== 'random') return val;
     const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
     const rolled = pickRandom(pool, prev);
@@ -263,7 +327,8 @@
   try {
     const ownLook = localStorage.getItem('switch-fx') !== null && localStorage.getItem('switch-paint') !== null;
     if (!ownLook && !sessionStorage.getItem(CHECKED_KEY)) {
-      const check = () => window.refreshSiteAppearanceDefault();
+      // Not when a page (the User Dashboard) has checked in the meantime
+      const check = () => !sessionStorage.getItem(CHECKED_KEY) && window.refreshSiteAppearanceDefault();
       const later = () => (window.requestIdleCallback ? requestIdleCallback(check, { timeout: 5000 }) : setTimeout(check, 1500));
       if (document.readyState === 'complete') later();
       else window.addEventListener('load', later, { once: true });
@@ -276,13 +341,13 @@
       const rawFx = localStorage.getItem('switch-fx') || siteDef.fx;
       const rawPaint = localStorage.getItem('switch-paint') || siteDef.paint;
       const hasRandom =
-        rawFx === 'random' ||
-        rawPaint === 'random' ||
+        isRandom(rawFx) ||
+        isRandom(rawPaint) ||
         SLOTS.some((s) => {
           const defSlot = (siteDef.slots && siteDef.slots[s]) || {};
           return (
-            (localStorage.getItem(`switch-fx-${s}`) || defSlot.fx) === 'random' ||
-            (localStorage.getItem(`switch-paint-${s}`) || defSlot.paint) === 'random'
+            isRandom(localStorage.getItem(`switch-fx-${s}`) || defSlot.fx) ||
+            isRandom(localStorage.getItem(`switch-paint-${s}`) || defSlot.paint)
           );
         });
       if (hasRandom) window.applySwitchPrefs();
