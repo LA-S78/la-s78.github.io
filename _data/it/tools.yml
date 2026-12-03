@@ -1328,94 +1328,94 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard utente
+  page_title: Dashboard Utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono interruttori e pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
+  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e durante altre festività il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo al termine della stagione.
-  season_preview: "Anteprima di una stagione"
-  season_preview_note: "Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedranno i visitatori, senza cambiare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Interrompi."
-  season_preview_off: "Nessuna"
-  season_preview_badge: "Anteprima stagione: {season}"
-  season_preview_stop: "Interrompi"
-  season_christmas: "Natale"
-  season_newyear: "Capodanno"
-  season_halloween: "Halloween"
-  season_anniversary: "Anniversario del server"
-  season_lunar: "Capodanno lunare"
-  season_easter: "Pasqua"
+  seasonal_note: A Natale, Halloween e durante altre stagioni, il sito si veste a festa e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo quando la stagione finisce.
+  season_preview: Anteprima stagione
+  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
+  season_preview_off: Nessuna
+  season_preview_badge: 'Anteprima stagione: {season}'
+  season_preview_stop: Stop
+  season_christmas: Natale
+  season_newyear: Capodanno
+  season_halloween: Halloween
+  season_anniversary: Anniversario del server
+  season_lunar: Capodanno lunare
+  season_easter: Pasqua
   try_it: Prova
   fill: Riempimento
   colour: Colore
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Il browser non ha permesso al sito di salvare le modifiche.
+  not_saved: Questo browser non ha permesso al sito di salvarlo.
   fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
   fx_filament: Filamento lanterna
-  fx_arc: Arco elettrico
+  fx_arc: Arco attivo
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
-  fx_deep: Acqua profonda
+  fx_deep: Acque profonde
   fx_caustic: Caustica
-  fx_sweep: Spazzata di luce
+  fx_sweep: Scansione luce
   fx_random: Casuale
-  fx_seasonal: "Stagionale"
+  fx_seasonal: Stagionale
   fx_flame_flow: Fuoco in pressione
   fx_smoke_flow: Fumo in pressione
   fx_ember_swirl: Braci vorticose
-  fx_flurry: Lieve raffica
+  fx_flurry: Turbine leggero
   fx_blizzard: Raffica di tormenta
-  fx_crystal: Cristallo di ghiaccio
-  fx_drift: Cumuli di neve
+  fx_crystal: Cristallo di gelo
+  fx_drift: Cumulo di polvere
   fx_radar: Ping radar
-  fx_spores: Spore della peste
+  fx_spores: Spore della piaga
   fx_static: Disturbo radio
   fx_molten: Fuso
   fx_ashfall: Pioggia di cenere
   group_fire: Fuoco e Fumo
-  group_tactical: Tattico e Peste
+  group_tactical: Tattico e Piaga
   group_energy: Energia e Impulso
   group_snow: Neve e Inverno
-  group_water: Base e Acqua
+  group_water: Elementari e Acqua
   paint_random: Casuale
-  paint_seasonal: "Stagionale"
-  seasonal_none: "Non c'è nessuna stagione in corso. Fino alla prossima, «Stagionale» mostra l'aspetto semplice."
-  fx_presents: "Regali"
+  paint_seasonal: Stagionale
+  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto standard.
+  fx_presents: Regali
   fx_xmas_crystal: Cristallo di ghiaccio
   fx_xmas_flurry: Lieve raffica
   fx_fairy_lights: Lucine
   fx_snowdrift: Cumulo di neve
   fx_baubles: Palline di Natale
-  fx_stars: "Stelle"
-  fx_candy: "Bastoncini di zucchero"
-  fx_fireworks: "Fuochi d'artificio"
-  fx_bats: "Pipistrelli"
-  fx_pumpkins: "Zucche"
-  fx_webs: "Ragnatele"
-  fx_lanterns: "Lanterne"
-  fx_eggs: "Uova"
-  fx_petals: "Fiori"
-  paint_season_holly: "Agrifoglio"
-  paint_season_candy: "Bastoncino di zucchero"
-  paint_season_newyear: "Champagne"
-  paint_season_midnight: "Mezzanotte"
-  paint_season_halloween: "Notte delle zucche"
-  paint_season_lunar: "Rosso e oro"
-  paint_season_jade: "Giada"
-  paint_season_easter: "Prato all'alba"
-  paint_season_spring: "Primavera"
-  paint_season_blossom: "Fiore"
+  fx_stars: Stelle
+  fx_candy: Strisce di caramella
+  fx_fireworks: Fuochi d'artificio
+  fx_bats: Pipistrelli
+  fx_pumpkins: Zucche
+  fx_webs: Ragnatele
+  fx_lanterns: Lanterne
+  fx_eggs: Uova
+  fx_petals: Fiori
+  paint_season_holly: Agrifoglio
+  paint_season_candy: Bastoncino di zucchero
+  paint_season_newyear: Champagne
+  paint_season_midnight: Mezzanotte
+  paint_season_halloween: Notte di zucche
+  paint_season_lunar: Rosso e Oro
+  paint_season_jade: Giada
+  paint_season_easter: Prato all'alba
+  paint_season_spring: Primavera
+  paint_season_blossom: Fioritura
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
@@ -1424,7 +1424,7 @@ user_dashboard:
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
   paint_smoke: Cenere e Fumo
-  paint_frost_blue: Blu gelo
+  paint_frost_blue: Blu ghiaccio
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1432,14 +1432,14 @@ user_dashboard:
   paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Attivazioni barra strumenti
+  el_toggle: Attiva/disattiva barra strumenti
   el_primary: Pulsanti principali
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile tema
+  link_elements: Blocca a uno stile di tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
-  updating_default: Aggiornamento in corso...
+  updating_default: Aggiornamento predefinito...
   default_updated: Predefinito del sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.

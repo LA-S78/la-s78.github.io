@@ -1329,117 +1329,117 @@ sheet_list:
   linked: "{tab}, Zellen {range}"
 user_dashboard:
   page_title: Benutzer-Dashboard
-  intro: Deine persönlichen Einstellungen für diese Website, auf diesem Gerät gespeichert.
+  intro: Deine persönlichen Einstellungen für die Seite, auf diesem Gerät gespeichert.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
+  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Anlässen putzt sich die Seite heraus und wechselt eventuell zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, sobald die Saison endet.
-  season_preview: "Saison-Vorschau"
-  season_preview_note: "Nur für Stewards. Zeigt die Dekoration und das Thema einer Saison in diesem Tab so, wie Besucher sie sehen, ohne Einstellungen zu ändern. Endet, wenn du den Tab schließt oder auf Beenden tippst."
-  season_preview_off: "Keine"
-  season_preview_badge: "Saison-Vorschau: {season}"
-  season_preview_stop: "Beenden"
-  season_christmas: "Weihnachten"
-  season_newyear: "Silvester"
-  season_halloween: "Halloween"
-  season_anniversary: "Server-Jubiläum"
-  season_lunar: "Mondneujahr"
-  season_easter: "Ostern"
+  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten putzt sich die Seite heraus und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
+  season_preview: Vorschau einer Saison
+  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab an, so wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
+  season_preview_off: Keine
+  season_preview_badge: 'Saison-Vorschau: {season}'
+  season_preview_stop: Stopp
+  season_christmas: Weihnachten
+  season_newyear: Silvester
+  season_halloween: Halloween
+  season_anniversary: Server-Jubiläum
+  season_lunar: Mond-Neujahr
+  season_easter: Ostern
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
   default: Standard
   reset: Standard
   saved: Auf diesem Gerät gespeichert.
-  not_saved: Dieser Browser hat das Speichern nicht zugelassen.
-  fx_still: Statisch
+  not_saved: Dieser Browser hat das Speichern nicht erlaubt.
+  fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Setzend
+  fx_settle: Sich setzend
   fx_filament: Laternenfaden
-  fx_arc: Lichtbogen
+  fx_arc: Live-Lichtbogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Lichtwellen
+  fx_ripple: Welliges Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Kaustik
-  fx_sweep: Lichtwelle
+  fx_caustic: Ätzendes Licht
+  fx_sweep: Lichtschweif
   fx_random: Zufällig
-  fx_seasonal: "Saisonal"
-  fx_flame_flow: Druckfeuer
-  fx_smoke_flow: Druckrauch
+  fx_seasonal: Saisonal
+  fx_flame_flow: Unter Druck stehendes Feuer
+  fx_smoke_flow: Unter Druck stehender Rauch
   fx_ember_swirl: Wirbelnde Glut
   fx_flurry: Sanftes Schneegestöber
   fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
-  fx_drift: Schneewehe
+  fx_drift: Schneeverwehung
   fx_radar: Radar-Ping
-  fx_spores: Seuchensporen
+  fx_spores: Plaguesporen
   fx_static: Funkrauschen
   fx_molten: Geschmolzen
   fx_ashfall: Ascheregen
   group_fire: Feuer & Rauch
-  group_tactical: Taktik & Seuche
+  group_tactical: Taktik & Plague
   group_energy: Energie & Puls
   group_snow: Schnee & Winter
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
-  paint_seasonal: "Saisonal"
-  seasonal_none: "Gerade läuft keine Saison. Bis zur nächsten zeigt „Saisonal“ das schlichte Aussehen."
-  fx_presents: "Geschenke"
+  paint_seasonal: Saisonal
+  seasonal_none: Es läuft keine Saison. Bis zur nächsten zeigt 'Saisonal' das schlichte Aussehen.
+  fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
   fx_xmas_flurry: Sanftes Schneegestöber
   fx_fairy_lights: Lichterkette
   fx_snowdrift: Schneewehe
   fx_baubles: Christbaumkugeln
-  fx_stars: "Sterne"
-  fx_candy: "Zuckerstangen"
-  fx_fireworks: "Feuerwerk"
-  fx_bats: "Fledermäuse"
-  fx_pumpkins: "Kürbisse"
-  fx_webs: "Spinnweben"
-  fx_lanterns: "Laternen"
-  fx_eggs: "Eier"
-  fx_petals: "Blüten"
-  paint_season_holly: "Stechpalme"
-  paint_season_candy: "Zuckerstange"
-  paint_season_newyear: "Champagner"
-  paint_season_midnight: "Mitternacht"
-  paint_season_halloween: "Kürbisnacht"
-  paint_season_lunar: "Rot & Gold"
-  paint_season_jade: "Jade"
-  paint_season_easter: "Morgenwiese"
-  paint_season_spring: "Frühling"
-  paint_season_blossom: "Blüte"
+  fx_stars: Sterne
+  fx_candy: Zuckerstangen-Streifen
+  fx_fireworks: Feuerwerk
+  fx_bats: Fledermäuse
+  fx_pumpkins: Kürbisse
+  fx_webs: Spinnweben
+  fx_lanterns: Laternen
+  fx_eggs: Eier
+  fx_petals: Blüten
+  paint_season_holly: Stechpalme
+  paint_season_candy: Zuckerstange
+  paint_season_newyear: Champagner
+  paint_season_midnight: Mitternacht
+  paint_season_halloween: Kürbisnacht
+  paint_season_lunar: Rot & Gold
+  paint_season_jade: Jade
+  paint_season_easter: Morgengrauen
+  paint_season_spring: Frühling
+  paint_season_blossom: Blüten
   paint_grad: Verlauf
-  paint_light: Thema hell
-  paint_dark: Thema dunkel
+  paint_light: Themenhell
+  paint_dark: Themendunkel
   paint_white: Weiß
-  paint_blue: Bogen-Blau
+  paint_blue: Lichtbogen-Blau
   paint_blood: Blutrot
-  paint_ember: Glut-Orange
+  paint_ember: Glutorange
   paint_smoke: Asche & Rauch
-  paint_frost_blue: Frost-Blau
-  paint_silver: Eis-Silber
+  paint_frost_blue: Frostblau
+  paint_silver: Eissilber
   paint_toxic: Toxisch
   paint_lantern: Laternen-Gold
   paint_phosphor: Phosphor
   paint_void: Leeren-Violett
   element_label: Element
   el_switch: Schalter
-  el_toggle: Toolbar-Umschalter
-  el_primary: Primäre Buttons
+  el_toggle: Toolbar-Schalter
+  el_primary: Haupt-Buttons
   el_nav: Untere Navigation
-  el_pill: Account-Pill
+  el_pill: Account-Info
   link_elements: An einen Themenstil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren
-  updating_default: Aktualisiere Standard…
+  updating_default: Standard wird aktualisiert...
   default_updated: Seiten-Standard aktualisiert.
   default_update_failed: Seiten-Standard konnte nicht aktualisiert werden.
