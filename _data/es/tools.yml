@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores del sitio cuando están activados: un líquido moviéndose en el relleno. Guardado en este dispositivo.'
+  appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno animado y su color. Guardado en este dispositivo.'
   try_it: Probar
   fill: Relleno
   colour: Color

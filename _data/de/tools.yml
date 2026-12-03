@@ -1335,7 +1335,7 @@ user_dashboard:
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'Wie die Schalter der Seite aussehen, wenn sie aktiviert sind: eine Flüssigkeit, die sich in der Füllung bewegt. Auf diesem Gerät gespeichert.'
+  appearance_intro: 'Wie die Schalter und Knöpfe der Seite aussehen, wenn sie aktiviert sind: die bewegte Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
