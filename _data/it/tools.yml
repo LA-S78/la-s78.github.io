@@ -1328,8 +1328,8 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard Utente
-  intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
+  page_title: Dashboard utente
+  intro: Le tue impostazioni per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
@@ -1337,9 +1337,9 @@ user_dashboard:
   fold_hide: Nascondi
   appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e durante altre stagioni, il sito si veste a festa e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo quando la stagione finisce.
+  seasonal_note: A Natale, Halloween e in altre stagioni il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema tornerà al termine della stagione.
   season_preview: Anteprima stagione
-  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
+  season_preview_note: Solo per gli steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedranno i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1355,7 +1355,7 @@ user_dashboard:
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvarlo.
+  not_saved: Questo browser non ha consentito al sito di salvarlo.
   fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
@@ -1366,35 +1366,35 @@ user_dashboard:
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
-  fx_deep: Acque profonde
+  fx_deep: Acqua profonda
   fx_caustic: Caustica
-  fx_sweep: Scansione luce
+  fx_sweep: Spazzata di luce
   fx_random: Casuale
   fx_seasonal: Stagionale
   fx_flame_flow: Fuoco in pressione
   fx_smoke_flow: Fumo in pressione
   fx_ember_swirl: Braci vorticose
-  fx_flurry: Turbine leggero
-  fx_blizzard: Raffica di tormenta
+  fx_flurry: Fioccata leggera
+  fx_blizzard: Raffica di bufera
   fx_crystal: Cristallo di gelo
-  fx_drift: Cumulo di polvere
+  fx_drift: Cumulo di neve
   fx_radar: Ping radar
-  fx_spores: Spore della piaga
+  fx_spores: Spore della peste
   fx_static: Disturbo radio
   fx_molten: Fuso
   fx_ashfall: Pioggia di cenere
-  group_fire: Fuoco e Fumo
-  group_tactical: Tattico e Piaga
-  group_energy: Energia e Impulso
-  group_snow: Neve e Inverno
-  group_water: Elementari e Acqua
+  group_fire: Fuoco e fumo
+  group_tactical: Tattica e peste
+  group_energy: Energia e impulso
+  group_snow: Neve e inverno
+  group_water: Elementi base e acqua
   paint_random: Casuale
   paint_seasonal: Stagionale
-  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto standard.
+  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto semplice.
   fx_presents: Regali
-  fx_xmas_crystal: Cristallo di ghiaccio
-  fx_xmas_flurry: Lieve raffica
-  fx_fairy_lights: Lucine
+  fx_xmas_crystal: Cristallo di gelo
+  fx_xmas_flurry: Fioccata leggera
+  fx_fairy_lights: Luci fatate
   fx_snowdrift: Cumulo di neve
   fx_baubles: Palline di Natale
   fx_stars: Stelle
@@ -1411,11 +1411,11 @@ user_dashboard:
   paint_season_newyear: Champagne
   paint_season_midnight: Mezzanotte
   paint_season_halloween: Notte di zucche
-  paint_season_lunar: Rosso e Oro
+  paint_season_lunar: Rosso e oro
   paint_season_jade: Giada
   paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
-  paint_season_blossom: Fioritura
+  paint_season_blossom: Fiori
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
@@ -1423,8 +1423,8 @@ user_dashboard:
   paint_blue: Blu arco
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
-  paint_smoke: Cenere e Fumo
-  paint_frost_blue: Blu ghiaccio
+  paint_smoke: Cenere e fumo
+  paint_frost_blue: Blu gelo
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1432,14 +1432,14 @@ user_dashboard:
   paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Attiva/disattiva barra strumenti
+  el_toggle: Attivatori barra strumenti
   el_primary: Pulsanti principali
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile di tema
+  link_elements: Blocca a uno stile tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
   updating_default: Aggiornamento predefinito...
-  default_updated: Predefinito del sito aggiornato.
+  default_updated: Predefinito sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.

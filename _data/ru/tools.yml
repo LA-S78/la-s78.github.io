@@ -1343,18 +1343,18 @@ sheet_list:
   change: Где находится список в вашей таблице
   linked: "{tab}, ячейки {range}"
 user_dashboard:
-  page_title: Панель управления
-  intro: Ваши личные настройки сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть свою панель управления.
+  page_title: Панель пользователя
+  intro: Ваши настройки сайта, сохраненные на этом устройстве.
+  sign_in_needed: Войдите через Discord, чтобы увидеть панель управления.
   sign_in: Войти через Discord
-  appearance: Внешний вид
+  appearance: Оформление
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: анимация заполнения и цвет. Сохраняется на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: заполнение и цвет. Сохранено на этом устройстве.'
   seasonal_themes: Сезонные темы
-  seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша тема вернется, когда сезон закончится.
+  seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша личная тема вернется, когда сезон закончится.
   season_preview: Предпросмотр сезона
-  season_preview_note: Только для управляющих. Показывает праздничные украшения и тему в этой вкладке так, как их увидят посетители, не меняя ничьих настроек. Предпросмотр завершится при закрытии вкладки или нажатии кнопки «Стоп».
+  season_preview_note: Только для управляющих. Показывает украшения и тему сезона на этой вкладке, как их увидят посетители, не меняя ничьих настроек. Предпросмотр завершится при закрытии вкладки или нажатии кнопки «Стоп».
   season_preview_off: Нет
   season_preview_badge: 'Предпросмотр сезона: {season}'
   season_preview_stop: Стоп
@@ -1371,49 +1371,49 @@ user_dashboard:
   reset: По умолчанию
   saved: Сохранено на этом устройстве.
   not_saved: Браузер не позволил сайту сохранить настройки.
-  fx_still: Статично
-  fx_bubbles: Пузыри
-  fx_heartbeat: Пульсация
+  fx_still: Статичный
+  fx_bubbles: Пузырьки
+  fx_heartbeat: Сердцебиение
   fx_settle: Оседание
-  fx_filament: Нить фонаря
-  fx_arc: Живая дуга
+  fx_filament: Нить накаливания
+  fx_arc: Электрическая дуга
   fx_waves: Волны
   fx_tide: Прилив
-  fx_calm: Спокойная поверхность
-  fx_ripple: Рябь света
+  fx_calm: Спокойная гладь
+  fx_ripple: Рябь
   fx_deep: Глубокая вода
   fx_caustic: Каустика
-  fx_sweep: Световой блик
+  fx_sweep: Скользящий свет
   fx_random: Случайно
   fx_seasonal: Сезонный
-  fx_flame_flow: Нагнетаемый огонь
-  fx_smoke_flow: Нагнетаемый дым
+  fx_flame_flow: Напор пламени
+  fx_smoke_flow: Напор дыма
   fx_ember_swirl: Вихрь углей
-  fx_flurry: Легкий снегопад
-  fx_blizzard: Метель
-  fx_crystal: Кристалл инея
+  fx_flurry: Легкая метель
+  fx_blizzard: Буран
+  fx_crystal: Морозный кристалл
   fx_drift: Снежный занос
-  fx_radar: Радар
+  fx_radar: Сигнал радара
   fx_spores: Споры чумы
   fx_static: Радиопомехи
   fx_molten: Расплав
-  fx_ashfall: Пепел
+  fx_ashfall: Пеплопад
   group_fire: Огонь и дым
   group_tactical: Тактика и чума
   group_energy: Энергия и импульс
   group_snow: Снег и зима
-  group_water: Основы и вода
-  paint_random: Случайный
+  group_water: Базовые и вода
+  paint_random: Случайно
   paint_seasonal: Сезонный
-  seasonal_none: Сейчас не время праздников. До следующего сезона в «Сезонном» режиме отображается стандартный вид.
+  seasonal_none: Сезон не активен. До следующего сезона в режиме «Сезонный» отображается обычный вид.
   fx_presents: Подарки
   fx_xmas_crystal: Морозный кристалл
-  fx_xmas_flurry: Легкий снегопад
+  fx_xmas_flurry: Легкая метель
   fx_fairy_lights: Гирлянда
-  fx_snowdrift: Сугроб
-  fx_baubles: Ёлочные шары
+  fx_snowdrift: Снежный занос
+  fx_baubles: Елочные шары
   fx_stars: Звезды
-  fx_candy: Полосатые леденцы
+  fx_candy: Леденцовые полосы
   fx_fireworks: Фейерверк
   fx_bats: Летучие мыши
   fx_pumpkins: Тыквы
@@ -1421,13 +1421,13 @@ user_dashboard:
   fx_lanterns: Фонари
   fx_eggs: Яйца
   fx_petals: Цветение
-  paint_season_holly: Остролист
+  paint_season_holly: Падуб
   paint_season_candy: Леденец
   paint_season_newyear: Шампанское
   paint_season_midnight: Полночь
   paint_season_halloween: Тыквенная ночь
   paint_season_lunar: Красно-золотой
-  paint_season_jade: Нефритовый
+  paint_season_jade: Нефрит
   paint_season_easter: Утренний луг
   paint_season_spring: Весна
   paint_season_blossom: Цветение
@@ -1435,26 +1435,26 @@ user_dashboard:
   paint_light: Светлая тема
   paint_dark: Темная тема
   paint_white: Белый
-  paint_blue: Синяя дуга
+  paint_blue: Электрический синий
   paint_blood: Кроваво-красный
   paint_ember: Угольно-оранжевый
   paint_smoke: Пепел и дым
-  paint_frost_blue: Морозный синий
+  paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
-  paint_lantern: Золотой фонарь
-  paint_phosphor: Люминофор
-  paint_void: Фиолетовая пустота
+  paint_lantern: Фонарный золотой
+  paint_phosphor: Фосфор
+  paint_void: Пустотный фиолетовый
   element_label: Элемент
   el_switch: Переключатели
-  el_toggle: Тумблеры панели
+  el_toggle: Тумблеры панели инструментов
   el_primary: Основные кнопки
   el_nav: Нижняя навигация
-  el_pill: Учетная запись
+  el_pill: Таблетка аккаунта
   link_elements: Привязать к одному стилю темы
   save: Сохранить
   unsaved: Несохраненные изменения
-  update_default: Обновить стандарт
-  updating_default: Обновление стандарта…
-  default_updated: Стандарт сайта обновлен.
-  default_update_failed: Не удалось обновить стандарт сайта.
+  update_default: Обновить по умолчанию
+  updating_default: Обновление настроек по умолчанию…
+  default_updated: Настройки по умолчанию обновлены.
+  default_update_failed: Не удалось обновить настройки по умолчанию.
