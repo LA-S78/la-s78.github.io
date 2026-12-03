@@ -1336,15 +1336,15 @@ user_dashboard:
   fold_show: Mostrar
   fold_hide: Ocultar
   appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno en movimiento y su color. Guardado en este dispositivo.'
-  seasonal_themes: Temas de temporada
-  seasonal_note: En Navidad, Halloween y otras temporadas, el sitio se viste acorde y puede cambiar a un tema de temporada. Tu tema habitual vuelve cuando termina la temporada.
+  seasonal_themes: Temas estacionales
+  seasonal_note: En Navidad, Halloween y otras temporadas, el sitio se disfraza y puede cambiar a un tema estacional. Tu tema volverá cuando termine la temporada.
   season_preview: Previsualizar una temporada
   season_preview_note: Solo para administradores. Muestra las decoraciones y el tema de una temporada en esta pestaña, tal como los verán los visitantes, sin cambiar la configuración de nadie. Termina cuando cierras la pestaña o presionas Detener.
-  season_preview_off: Ninguna
-  season_preview_badge: 'Previsualización de temporada: {season}'
+  season_preview_off: Ninguno
+  season_preview_badge: 'Vista previa de temporada: {season}'
   season_preview_stop: Detener
   season_christmas: Navidad
-  season_newyear: Fin de año
+  season_newyear: Nochevieja
   season_halloween: Halloween
   season_anniversary: Aniversario del servidor
   season_lunar: Año Nuevo Lunar
@@ -1355,42 +1355,42 @@ user_dashboard:
   default: Predeterminado
   reset: Predeterminado
   saved: Guardado en este dispositivo.
-  not_saved: Este navegador no permitió que el sitio lo guardara.
+  not_saved: Este navegador no permitió que el sitio guardara esto.
   fx_still: Estático
   fx_bubbles: Burbujas
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
   fx_arc: Arco vivo
-  fx_waves: Ondas
+  fx_waves: Olas
   fx_tide: Marea
-  fx_calm: Superficie en calma
-  fx_ripple: Luz ondulante
+  fx_calm: Superficie tranquila
+  fx_ripple: Luz ondulada
   fx_deep: Agua profunda
   fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
   fx_random: Aleatorio
-  fx_seasonal: De temporada
+  fx_seasonal: Estacional
   fx_flame_flow: Fuego presurizado
   fx_smoke_flow: Humo presurizado
   fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
   fx_blizzard: Ventisca
   fx_crystal: Cristal de escarcha
-  fx_drift: Polvo a la deriva
+  fx_drift: Deriva de nieve
   fx_radar: Ping de radar
   fx_spores: Esporas de plaga
   fx_static: Estática de radio
   fx_molten: Fundido
-  fx_ashfall: Caída de ceniza
+  fx_ashfall: Lluvia de ceniza
   group_fire: Fuego y Humo
   group_tactical: Táctico y Plaga
   group_energy: Energía y Pulso
   group_snow: Nieve e Invierno
   group_water: Básico y Agua
   paint_random: Aleatorio
-  paint_seasonal: De temporada
-  seasonal_none: No hay ninguna temporada activa. Hasta la próxima, "De temporada" mostrará el aspecto sencillo.
+  paint_seasonal: Estacional
+  seasonal_none: No hay ninguna temporada activa. Hasta la próxima, Estacional muestra el aspecto estándar.
   fx_presents: Regalos
   fx_xmas_crystal: Cristal de escarcha
   fx_xmas_flurry: Ráfaga suave
@@ -1399,7 +1399,7 @@ user_dashboard:
   fx_baubles: Adornos
   fx_ny_bubbles: Burbujas
   fx_confetti: Confeti
-  fx_glitter: Purpurina
+  fx_glitter: Brillantina
   fx_streamers: Serpentinas
   fx_stars: Estrellas
   fx_candy: Rayas de caramelo
@@ -1415,9 +1415,9 @@ user_dashboard:
   paint_season_newyear: Champán
   paint_season_midnight: Medianoche
   paint_season_halloween: Noche de calabazas
-  paint_season_lunar: Rojo y Oro
+  paint_season_lunar: Rojo y Dorado
   paint_season_jade: Jade
-  paint_season_easter: Prado al amanecer
+  paint_season_easter: Amanecer en el prado
   paint_season_spring: Primavera
   paint_season_blossom: Flor
   paint_grad: Degradado
@@ -1431,16 +1431,16 @@ user_dashboard:
   paint_frost_blue: Azul escarcha
   paint_silver: Plata hielo
   paint_toxic: Tóxico
-  paint_lantern: Oro linterna
+  paint_lantern: Dorado linterna
   paint_phosphor: Fósforo
   paint_void: Violeta vacío
   element_label: Elemento
   el_switch: Interruptores
-  el_toggle: Conmutadores de barra
+  el_toggle: Alternadores de barra
   el_primary: Botones principales
   el_nav: Navegación inferior
-  el_pill: Cápsula de cuenta
-  link_elements: Bloquear en un estilo de tema
+  el_pill: Etiqueta de cuenta
+  link_elements: Bloquear a un estilo de tema
   save: Guardar
   unsaved: Cambios sin guardar
   update_default: Actualizar predeterminado

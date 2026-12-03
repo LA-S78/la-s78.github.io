@@ -1328,18 +1328,18 @@ sheet_list:
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
 user_dashboard:
-  page_title: Benutzer-Dashboard
-  intro: Deine persönlichen Einstellungen für die Seite, auf diesem Gerät gespeichert.
+  page_title: Nutzer-Dashboard
+  intro: Deine eigenen Einstellungen für die Seite, gespeichert auf diesem Gerät.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
-  seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten schmückt sich die Seite und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
+  appearance_intro: 'Wie die Schalter und Tasten der Seite aussehen, wenn sie aktiv sind: die bewegliche Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
+  seasonal_themes: Saisonale Designs
+  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten wirft sich die Seite in Schale und wechselt ggf. zu einem saisonalen Design. Dein eigenes Design kehrt zurück, sobald die Saison endet.
   season_preview: Saison-Vorschau
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab so an, wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
+  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Design einer Saison in diesem Tab an, so wie Besucher sie sehen würden, ohne Einstellungen zu ändern. Die Vorschau endet, wenn du den Tab schließt oder auf Stopp drückst.
   season_preview_off: Keine
   season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
@@ -1359,20 +1359,20 @@ user_dashboard:
   fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Absetzend
+  fx_settle: Absetzen
   fx_filament: Laternenfaden
   fx_arc: Live-Bogen
   fx_waves: Wellen
   fx_tide: Gezeiten
   fx_calm: Ruhige Oberfläche
-  fx_ripple: Kräuselndes Licht
+  fx_ripple: Welliges Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Ätzend
+  fx_caustic: Kaustik
   fx_sweep: Lichtschweif
   fx_random: Zufällig
   fx_seasonal: Saisonal
-  fx_flame_flow: Unter Druck stehendes Feuer
-  fx_smoke_flow: Unter Druck stehender Rauch
+  fx_flame_flow: Druckfeuer
+  fx_smoke_flow: Druckrauch
   fx_ember_swirl: Wirbelnde Glut
   fx_flurry: Sanftes Gestöber
   fx_blizzard: Schneesturm
@@ -1390,7 +1390,7 @@ user_dashboard:
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
   paint_seasonal: Saisonal
-  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal das schlichte Design.
+  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal den schlichten Look.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
   fx_xmas_flurry: Sanftes Gestöber
@@ -1402,7 +1402,7 @@ user_dashboard:
   fx_glitter: Glitzer
   fx_streamers: Luftschlangen
   fx_stars: Sterne
-  fx_candy: Zuckerstangen-Streifen
+  fx_candy: Zuckerstangen-Muster
   fx_fireworks: Feuerwerk
   fx_bats: Fledermäuse
   fx_pumpkins: Kürbisse
@@ -1417,12 +1417,12 @@ user_dashboard:
   paint_season_halloween: Kürbisnacht
   paint_season_lunar: Rot & Gold
   paint_season_jade: Jade
-  paint_season_easter: Frühlingsmorgen
+  paint_season_easter: Morgengrauen
   paint_season_spring: Frühling
-  paint_season_blossom: Blüten
+  paint_season_blossom: Blüte
   paint_grad: Verlauf
-  paint_light: Themenhell
-  paint_dark: Themendunkel
+  paint_light: Design hell
+  paint_dark: Design dunkel
   paint_white: Weiß
   paint_blue: Bogenblau
   paint_blood: Blutrot
@@ -1433,17 +1433,17 @@ user_dashboard:
   paint_toxic: Toxisch
   paint_lantern: Laternengold
   paint_phosphor: Phosphor
-  paint_void: Vakuum-Violett
+  paint_void: Viod-Violett
   element_label: Element
   el_switch: Schalter
-  el_toggle: Toolbar-Umschalter
-  el_primary: Primäre Buttons
+  el_toggle: Toolbar-Schalter
+  el_primary: Hauptschaltflächen
   el_nav: Untere Navigation
-  el_pill: Kontopille
-  link_elements: An einen Themenstil binden
+  el_pill: Account-Chip
+  link_elements: An einen Design-Stil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren
-  updating_default: Aktualisiere Standard...
+  updating_default: Standard wird aktualisiert…
   default_updated: Seitenstandard aktualisiert.
-  default_update_failed: Seitenstandard konnte nicht aktualisiert werden.
+  default_update_failed: Der Seitenstandard konnte nicht aktualisiert werden.

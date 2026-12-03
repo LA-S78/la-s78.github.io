@@ -1344,75 +1344,75 @@ sheet_list:
 user_dashboard:
   page_title: Панель користувача
   intro: Ваші особисті налаштування сайту, що зберігаються на цьому пристрої.
-  sign_in_needed: Увійдіть через Discord, щоб побачити вашу панель.
+  sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
   sign_in: Увійти через Discord
   appearance: Зовнішній вигляд
   fold_show: Показати
   fold_hide: Приховати
-  appearance_intro: 'Те, як виглядають перемикачі та кнопки сайту, коли вони увімкнені: динамічна заливка та її колір. Зберігається на цьому пристрої.'
+  appearance_intro: 'Як виглядають перемикачі та кнопки на сайті, коли вони активні: анімація заповнення та її колір. Зберігається на цьому пристрої.'
   seasonal_themes: Сезонні теми
-  seasonal_note: На Різдво, Хелловін та інші свята сайт змінює оформлення на сезонну тему. Ваша особиста тема повернеться після закінчення сезону.
+  seasonal_note: На Різдво, Хелловін та інші свята сайт змінює оформлення і може перемикатися на сезонну тему. Ваша власна тема повернеться після закінчення сезону.
   season_preview: Попередній перегляд сезону
-  season_preview_note: Тільки для стюардів. Показує прикраси та тему сезону на цій вкладці так, як їх бачитимуть відвідувачі, не змінюючи чиїхось налаштувань. Завершується при закритті вкладки або натисканні кнопки «Стоп».
+  season_preview_note: Тільки для стюардів. Показує святкові декорації та тему у цій вкладці, як їх бачать відвідувачі, не змінюючи налаштувань для інших. Завершується, коли ви закриваєте вкладку або натискаєте «Зупинити».
   season_preview_off: Немає
-  season_preview_badge: 'Попередній перегляд сезону: {season}'
-  season_preview_stop: Стоп
+  season_preview_badge: 'Перегляд сезону: {season}'
+  season_preview_stop: Зупинити
   season_christmas: Різдво
-  season_newyear: Новорічна ніч
+  season_newyear: Новий рік
   season_halloween: Хелловін
   season_anniversary: Річниця сервера
   season_lunar: Місячний Новий рік
   season_easter: Великдень
   try_it: Спробувати
-  fill: Заливка
+  fill: Заповнення
   colour: Колір
   default: За замовчуванням
   reset: За замовчуванням
   saved: Збережено на цьому пристрої.
   not_saved: Цей браузер не дозволив сайту зберегти налаштування.
-  fx_still: Статично
+  fx_still: Статичний
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
   fx_filament: Нитка розжарювання
-  fx_arc: Електрична дуга
+  fx_arc: Жива дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
-  fx_ripple: Блиск на воді
+  fx_ripple: Світлові брижі
   fx_deep: Глибока вода
   fx_caustic: Каустика
   fx_sweep: Світловий промінь
-  fx_random: Випадково
-  fx_seasonal: Сезонно
+  fx_random: Випадковий
+  fx_seasonal: Сезонний
   fx_flame_flow: Вогонь під тиском
   fx_smoke_flow: Дим під тиском
   fx_ember_swirl: Вихор іскор
   fx_flurry: Легкий снігопад
-  fx_blizzard: Заметіль
-  fx_crystal: Морозний кристал
+  fx_blizzard: Хуртовина
+  fx_crystal: Кристал морозу
   fx_drift: Сніговий замет
-  fx_radar: Радарний сигнал
+  fx_radar: Сигнал радара
   fx_spores: Спори чуми
   fx_static: Радіоперешкоди
   fx_molten: Розплав
-  fx_ashfall: Попіл
-  group_fire: Вогонь і Дим
-  group_tactical: Тактика та Чума
-  group_energy: Енергія та Імпульс
-  group_snow: Сніг та Зима
-  group_water: Основи та Вода
+  fx_ashfall: Попелопад
+  group_fire: Вогонь та дим
+  group_tactical: Тактика та чума
+  group_energy: Енергія та імпульс
+  group_snow: Сніг та зима
+  group_water: Основи та вода
   paint_random: Випадковий
   paint_seasonal: Сезонний
-  seasonal_none: Сезон не триває. До наступного сезону налаштування «Сезонно» відображатимуть звичайний вигляд.
+  seasonal_none: Сезон не активний. До наступного разу «Сезонний» показуватиме звичайний вигляд.
   fx_presents: Подарунки
-  fx_xmas_crystal: Морозний кристал
+  fx_xmas_crystal: Кристал морозу
   fx_xmas_flurry: Легкий снігопад
   fx_fairy_lights: Гірлянди
   fx_snowdrift: Сніговий замет
-  fx_baubles: Ялинкові прикраси
+  fx_baubles: Кульки
   fx_ny_bubbles: Бульбашки
-  fx_confetti: Конфеті
+  fx_confetti: Конфетті
   fx_glitter: Блискітки
   fx_streamers: Серпантин
   fx_stars: Зірки
@@ -1420,10 +1420,10 @@ user_dashboard:
   fx_fireworks: Феєрверки
   fx_bats: Кажани
   fx_pumpkins: Гарбузи
-  fx_webs: Павутиння
+  fx_webs: Павутина
   fx_lanterns: Ліхтарі
   fx_eggs: Яйця
-  fx_petals: Цвітіння
+  fx_petals: Квіти
   paint_season_holly: Падуб
   paint_season_candy: Льодяник
   paint_season_newyear: Шампанське
@@ -1438,26 +1438,26 @@ user_dashboard:
   paint_light: Світла тема
   paint_dark: Темна тема
   paint_white: Білий
-  paint_blue: Електричний синій
+  paint_blue: Дугово-синій
   paint_blood: Криваво-червоний
-  paint_ember: Вугільно-помаранчевий
-  paint_smoke: Попіл та Дим
-  paint_frost_blue: Морозний синій
+  paint_ember: Вугільно-оранжевий
+  paint_smoke: Попіл та дим
+  paint_frost_blue: Морозно-синій
   paint_silver: Крижане срібло
   paint_toxic: Токсичний
-  paint_lantern: Золотий ліхтар
-  paint_phosphor: Фосфор
-  paint_void: Фіолетова порожнеча
+  paint_lantern: Ліхтарно-золотий
+  paint_phosphor: Фосфорний
+  paint_void: Космічний фіолет
   element_label: Елемент
   el_switch: Перемикачі
   el_toggle: Тумблери панелі інструментів
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Таблетка облікового запису
+  el_pill: Картка акаунту
   link_elements: Прив'язати до одного стилю теми
   save: Зберегти
-  unsaved: Не збережені зміни
-  update_default: Оновити значення за замовчуванням
-  updating_default: Оновлення значення за замовчуванням…
-  default_updated: Налаштування за замовчуванням оновлено.
+  unsaved: Незбережені зміни
+  update_default: Оновити за замовчуванням
+  updating_default: Оновлення за замовчуванням…
+  default_updated: Налаштування сайту за замовчуванням оновлено.
   default_update_failed: Не вдалося оновити налаштування за замовчуванням.

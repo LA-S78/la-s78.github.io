@@ -1335,19 +1335,19 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''aspect des boutons et interrupteurs du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
+  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et pendant d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre thème habituel reviendra à la fin de la saison.
+  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de décorations et peut adopter un thème saisonnier. Votre thème habituel reviendra à la fin de la saison.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Arrêter.
-  season_preview_off: Aucun
+  season_preview_note: Réservé aux administrateurs. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Arrêter.
+  season_preview_off: Aucune
   season_preview_badge: 'Aperçu de la saison : {season}'
   season_preview_stop: Arrêter
   season_christmas: Noël
   season_newyear: Réveillon du Nouvel An
   season_halloween: Halloween
   season_anniversary: Anniversaire du serveur
-  season_lunar: Nouvel An Lunaire
+  season_lunar: Nouvel An lunaire
   season_easter: Pâques
   try_it: Essayer
   fill: Remplissage
@@ -1355,7 +1355,7 @@ user_dashboard:
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas permis au site d'enregistrer ces paramètres.
+  not_saved: Ce navigateur n'a pas permis au site d'enregistrer ces données.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_heartbeat: Battement de cœur
@@ -1365,42 +1365,42 @@ user_dashboard:
   fx_waves: Vagues
   fx_tide: Marée
   fx_calm: Surface calme
-  fx_ripple: Lumière ondulante
+  fx_ripple: Lumière ondulée
   fx_deep: Eau profonde
-  fx_caustic: Caustiques
+  fx_caustic: Caustique
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
   fx_seasonal: Saisonnier
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
   fx_ember_swirl: Braises tourbillonnantes
-  fx_flurry: Légère rafale
+  fx_flurry: Légère bourrasque
   fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Poudreuse dérivante
-  fx_radar: Ping radar
+  fx_drift: Dérive de neige
+  fx_radar: Radar Ping
   fx_spores: Spores de peste
   fx_static: Parasites radio
   fx_molten: En fusion
   fx_ashfall: Chute de cendres
-  group_fire: Feu et Fumée
-  group_tactical: Tactique et Peste
-  group_energy: Énergie et Pulsation
-  group_snow: Neige et Hiver
-  group_water: Basique et Eau
+  group_fire: Feu et fumée
+  group_tactical: Tactique et peste
+  group_energy: Énergie et impulsion
+  group_snow: Neige et hiver
+  group_water: Basiques et eau
   paint_random: Aléatoire
   paint_seasonal: Saisonnier
-  seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, l'option Saisonnier affichera l'aspect standard.
+  seasonal_none: Aucune saison n'est en cours. En attendant la prochaine, l'option Saisonnier affiche l'aspect simple.
   fx_presents: Cadeaux
   fx_xmas_crystal: Cristal de givre
-  fx_xmas_flurry: Légère rafale
-  fx_fairy_lights: Guirlande lumineuse
+  fx_xmas_flurry: Légère bourrasque
+  fx_fairy_lights: Guirlandes lumineuses
   fx_snowdrift: Banc de neige
   fx_baubles: Boules de Noël
   fx_ny_bubbles: Bulles
   fx_confetti: Confettis
   fx_glitter: Paillettes
-  fx_streamers: Serpentins
+  fx_streamers: Cotillons
   fx_stars: Étoiles
   fx_candy: Rayures de bonbon
   fx_fireworks: Feux d'artifice
@@ -1414,7 +1414,7 @@ user_dashboard:
   paint_season_candy: Sucre d'orge
   paint_season_newyear: Champagne
   paint_season_midnight: Minuit
-  paint_season_halloween: Nuit de citrouilles
+  paint_season_halloween: Nuit des citrouilles
   paint_season_lunar: Rouge et Or
   paint_season_jade: Jade
   paint_season_easter: Aube printanière
@@ -1424,19 +1424,19 @@ user_dashboard:
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
-  paint_blue: Bleu arc électrique
+  paint_blue: Bleu électrique
   paint_blood: Rouge sang
   paint_ember: Orange braise
-  paint_smoke: Cendre et Fumée
-  paint_frost_blue: Bleu givre
-  paint_silver: Argent glacé
+  paint_smoke: Cendre et fumée
+  paint_frost_blue: Bleu givré
+  paint_silver: Argent givré
   paint_toxic: Toxique
   paint_lantern: Or lanterne
   paint_phosphor: Phosphore
   paint_void: Violet vide
   element_label: Élément
   el_switch: Interrupteurs
-  el_toggle: Bascules de barre d'outils
+  el_toggle: Basculeurs de barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
   el_pill: Pastille de compte
@@ -1444,6 +1444,6 @@ user_dashboard:
   save: Enregistrer
   unsaved: Modifications non enregistrées
   update_default: Mettre à jour par défaut
-  updating_default: Mise à jour par défaut…
+  updating_default: Mise à jour par défaut...
   default_updated: Valeur par défaut du site mise à jour.
   default_update_failed: Impossible de mettre à jour la valeur par défaut du site.

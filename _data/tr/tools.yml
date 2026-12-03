@@ -1335,11 +1335,11 @@ user_dashboard:
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitenin anahtarları ve düğmeleri açık olduğunda nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
-  seasonal_themes: Mevsimsel temalar
-  seasonal_note: Noel, Cadılar Bayramı ve diğer sezonlarda site süslenir ve mevsimsel bir temaya geçebilir. Sezon bittiğinde kendi temanız geri gelir.
+  appearance_intro: 'Site anahtarları ve butonlarının açık olduklarındaki görünümü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
+  seasonal_themes: Sezonluk temalar
+  seasonal_note: Noel, Cadılar Bayramı ve diğer sezonlarda site süslenir ve sezonluk temaya geçebilir. Sezon bittiğinde kendi temanıza geri dönersiniz.
   season_preview: Bir sezonu önizle
-  season_preview_note: Sadece görevliler içindir. Kimsenin ayarlarını değiştirmeden, ziyaretçilerin göreceği şekilde bu sekmede bir sezonun süslemelerini ve temasını gösterir. Sekmeyi kapattığınızda veya Durdur'a bastığınızda sona erer.
+  season_preview_note: Sadece görevliler için. Bu sekmede, ziyaretçilerin göreceği şekilde, kimsenin ayarlarını değiştirmeden bir sezonun dekorasyonlarını ve temasını gösterir. Sekmeyi kapattığınızda veya Durdur'a bastığınızda sona erer.
   season_preview_off: Yok
   season_preview_badge: 'Sezon önizlemesi: {season}'
   season_preview_stop: Durdur
@@ -1354,64 +1354,64 @@ user_dashboard:
   colour: Renk
   default: Varsayılan
   reset: Varsayılan
-  saved: Bu cihazda kaydedildi.
-  not_saved: Bu tarayıcı sitenin kaydetmesine izin vermedi.
+  saved: Bu cihazda kayıtlı.
+  not_saved: Tarayıcı, sitenin bunu kaydetmesine izin vermedi.
   fx_still: Sabit
   fx_bubbles: Baloncuklar
-  fx_heartbeat: Kalp atışı
-  fx_settle: Yerleşen
-  fx_filament: Fener filamanı
+  fx_heartbeat: Kalp Atışı
+  fx_settle: Çökme
+  fx_filament: Fener filamenti
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
   fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostik
-  fx_sweep: Işık taraması
+  fx_caustic: Kostikler
+  fx_sweep: Işık süpürme
   fx_random: Rastgele
-  fx_seasonal: Mevsimsel
+  fx_seasonal: Sezonluk
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
   fx_ember_swirl: Dönen Közler
   fx_flurry: Hafif Kar Yağışı
-  fx_blizzard: Fırtına
-  fx_crystal: Buz Kristali
+  fx_blizzard: Kar Fırtınası
+  fx_crystal: Don Kristali
   fx_drift: Kar Yığını
   fx_radar: Radar Sinyali
-  fx_spores: Veba Sporları
+  fx_spores: Plague Sporları
   fx_static: Radyo Paraziti
   fx_molten: Erimiş
   fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
-  group_tactical: Taktik & Veba
+  group_tactical: Taktiksel & Plague
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
   group_water: Temeller & Su
   paint_random: Rastgele
-  paint_seasonal: Mevsimsel
-  seasonal_none: Hiçbir sezon aktif değil. Bir sonrakine kadar, Mevsimsel normal görünümü gösterir.
+  paint_seasonal: Sezonluk
+  seasonal_none: Şu an bir sezon yok. Bir sonrakine kadar, Sezonluk düz görünümü gösterir.
   fx_presents: Hediyeler
-  fx_xmas_crystal: Buz Kristali
+  fx_xmas_crystal: Don Kristali
   fx_xmas_flurry: Hafif Kar Yağışı
   fx_fairy_lights: Peri Işıkları
   fx_snowdrift: Kar Yığını
-  fx_baubles: Yılbaşı Süsleri
+  fx_baubles: Süsler
   fx_ny_bubbles: Baloncuklar
   fx_confetti: Konfeti
-  fx_glitter: Simli
-  fx_streamers: Serpantin
+  fx_glitter: Sim
+  fx_streamers: Pankartlar
   fx_stars: Yıldızlar
   fx_candy: Şeker çubukları
-  fx_fireworks: Havai fişekler
+  fx_fireworks: Havai Fişekler
   fx_bats: Yarasalar
   fx_pumpkins: Balkabakları
-  fx_webs: Örümcek ağları
+  fx_webs: Örümcek Ağları
   fx_lanterns: Fenerler
   fx_eggs: Yumurtalar
-  fx_petals: Çiçek yaprakları
+  fx_petals: Çiçeklenme
   paint_season_holly: Çobanpüskülü
-  paint_season_candy: Şeker Çubuğu
+  paint_season_candy: Şeker Bastonu
   paint_season_newyear: Şampanya
   paint_season_midnight: Gece Yarısı
   paint_season_halloween: Balkabağı Gecesi
@@ -1419,7 +1419,7 @@ user_dashboard:
   paint_season_jade: Yeşim
   paint_season_easter: Şafak Çayırı
   paint_season_spring: Bahar
-  paint_season_blossom: Çiçek Açma
+  paint_season_blossom: Çiçeklenme
   paint_grad: Gradyan
   paint_light: Tema açık
   paint_dark: Tema koyu
@@ -1428,7 +1428,7 @@ user_dashboard:
   paint_blood: Kan kırmızısı
   paint_ember: Köz Turuncusu
   paint_smoke: Kül & Duman
-  paint_frost_blue: Buz Mavisi
+  paint_frost_blue: Don Mavisi
   paint_silver: Buz Gümüşü
   paint_toxic: Zehirli
   paint_lantern: Fener Altını
@@ -1436,14 +1436,14 @@ user_dashboard:
   paint_void: Boşluk Menekşesi
   element_label: Öğe
   el_switch: Anahtarlar
-  el_toggle: Araç çubuğu düğmeleri
-  el_primary: Birincil düğmeler
+  el_toggle: Araç çubuğu geçişleri
+  el_primary: Birincil butonlar
   el_nav: Alt navigasyon
-  el_pill: Hesap kapsülü
+  el_pill: Hesap hapı
   link_elements: Tek bir tema stiline kilitle
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle
-  updating_default: Varsayılan güncelleniyor...
+  updating_default: Varsayılan güncelleniyor…
   default_updated: Site varsayılanı güncellendi.
   default_update_failed: Site varsayılanı güncellenemedi.
