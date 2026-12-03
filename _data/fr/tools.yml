@@ -1335,30 +1335,30 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''aspect des interrupteurs et des boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
+  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de nouvelles couleurs et peut passer à un thème saisonnier. Votre thème personnel reviendra à la fin de la saison.
-  season_preview: "Prévisualiser une saison"
-  season_preview_note: "Réservé aux Stewards. Affiche la décoration et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les réglages de personne. L'aperçu s'arrête quand vous fermez l'onglet ou appuyez sur Arrêter."
-  season_preview_off: "Aucune"
-  season_preview_badge: "Aperçu de saison : {season}"
-  season_preview_stop: "Arrêter"
-  season_christmas: "Noël"
-  season_newyear: "Réveillon du Nouvel An"
-  season_halloween: "Halloween"
-  season_anniversary: "Anniversaire du serveur"
-  season_lunar: "Nouvel An lunaire"
-  season_easter: "Pâques"
+  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre propre thème revient lorsque la saison se termine.
+  season_preview: Prévisualiser une saison
+  season_preview_note: Réservé aux stewards. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Stop.
+  season_preview_off: Aucun
+  season_preview_badge: 'Prévisualisation de saison : {season}'
+  season_preview_stop: Arrêter
+  season_christmas: Noël
+  season_newyear: Réveillon du Nouvel An
+  season_halloween: Halloween
+  season_anniversary: Anniversaire du serveur
+  season_lunar: Nouvel An lunaire
+  season_easter: Pâques
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas permis au site d'enregistrer ces paramètres.
+  not_saved: Ce navigateur n'a pas permis au site de l'enregistrer.
   fx_still: Fixe
   fx_bubbles: Bulles
-  fx_heartbeat: Rythme cardiaque
+  fx_heartbeat: Battement de cœur
   fx_settle: Stabilisation
   fx_filament: Filament de lanterne
   fx_arc: Arc électrique
@@ -1367,50 +1367,50 @@ user_dashboard:
   fx_calm: Surface calme
   fx_ripple: Lumière ondulée
   fx_deep: Eau profonde
-  fx_caustic: Caustique
+  fx_caustic: Caustiques
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
-  fx_seasonal: "De saison"
+  fx_seasonal: Saisonnier
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
   fx_ember_swirl: Tourbillon de braises
   fx_flurry: Légère rafale
   fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Poudreuse
-  fx_radar: Ping radar
+  fx_drift: Dérive de neige
+  fx_radar: Signal radar
   fx_spores: Spores de peste
   fx_static: Parasites radio
-  fx_molten: En fusion
+  fx_molten: Fondu
   fx_ashfall: Chute de cendres
-  group_fire: Feu et fumée
-  group_tactical: Tactique et peste
-  group_energy: Énergie et impulsion
-  group_snow: Neige et hiver
-  group_water: Basiques et eau
+  group_fire: Feu & Fumée
+  group_tactical: Tactique & Peste
+  group_energy: Énergie & Impulsion
+  group_snow: Neige & Hiver
+  group_water: Bases & Eau
   paint_random: Aléatoire
-  paint_seasonal: "De saison"
-  seasonal_none: "Aucune saison en cours. Jusqu'à la prochaine, « De saison » affiche l'aspect simple."
-  fx_presents: "Cadeaux"
-  fx_stars: "Étoiles"
-  fx_candy: "Sucres d'orge"
-  fx_fireworks: "Feux d'artifice"
-  fx_bats: "Chauves-souris"
-  fx_pumpkins: "Citrouilles"
-  fx_webs: "Toiles d'araignée"
-  fx_lanterns: "Lanternes"
-  fx_eggs: "Œufs"
-  fx_petals: "Fleurs"
-  paint_season_holly: "Houx"
-  paint_season_candy: "Sucre d'orge"
-  paint_season_newyear: "Champagne"
-  paint_season_midnight: "Minuit"
-  paint_season_halloween: "Nuit des citrouilles"
-  paint_season_lunar: "Rouge et or"
-  paint_season_jade: "Jade"
-  paint_season_easter: "Prairie à l'aube"
-  paint_season_spring: "Printemps"
-  paint_season_blossom: "Floraison"
+  paint_seasonal: Saisonnier
+  seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, Saisonnier affiche l'apparence standard.
+  fx_presents: Cadeaux
+  fx_stars: Étoiles
+  fx_candy: Rayures de bonbon
+  fx_fireworks: Feux d'artifice
+  fx_bats: Chauves-souris
+  fx_pumpkins: Citrouilles
+  fx_webs: Toiles d'araignée
+  fx_lanterns: Lanternes
+  fx_eggs: Œufs
+  fx_petals: Fleurs
+  paint_season_holly: Houx
+  paint_season_candy: Sucre d'orge
+  paint_season_newyear: Champagne
+  paint_season_midnight: Minuit
+  paint_season_halloween: Nuit de citrouille
+  paint_season_lunar: Rouge & Or
+  paint_season_jade: Jade
+  paint_season_easter: Aube printanière
+  paint_season_spring: Printemps
+  paint_season_blossom: Fleurs
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre
@@ -1418,23 +1418,23 @@ user_dashboard:
   paint_blue: Bleu arc
   paint_blood: Rouge sang
   paint_ember: Orange braise
-  paint_smoke: Cendre et fumée
-  paint_frost_blue: Bleu givré
+  paint_smoke: Cendre & Fumée
+  paint_frost_blue: Bleu givre
   paint_silver: Argent glace
   paint_toxic: Toxique
   paint_lantern: Or lanterne
   paint_phosphor: Phosphore
-  paint_void: Violet néant
+  paint_void: Violet vide
   element_label: Élément
   el_switch: Interrupteurs
-  el_toggle: Bascules de barre d'outils
+  el_toggle: Basculeurs de barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
-  el_pill: Pastille de compte
+  el_pill: Pilule de compte
   link_elements: Verrouiller sur un style de thème
   save: Enregistrer
   unsaved: Modifications non enregistrées
   update_default: Mettre à jour par défaut
-  updating_default: Mise à jour par défaut en cours...
-  default_updated: Paramètres par défaut du site mis à jour.
-  default_update_failed: Impossible de mettre à jour les paramètres par défaut du site.
+  updating_default: Mise à jour par défaut…
+  default_updated: Valeur par défaut du site mise à jour.
+  default_update_failed: Impossible de mettre à jour la valeur par défaut du site.
