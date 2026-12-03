@@ -1336,6 +1336,8 @@ user_dashboard:
   fold_show: Afficher
   fold_hide: Masquer
   appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
+  seasonal_themes: 'Thèmes saisonniers'
+  seasonal_note: 'À Noël, Halloween et d''autres périodes, le site se décore et peut passer à un thème saisonnier. Votre thème revient à la fin de la période.'
   try_it: Essayer
   fill: Remplissage
   colour: Couleur

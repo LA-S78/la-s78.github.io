@@ -1,0 +1,131 @@
+/* ==========================================================================
+   SEASONS
+   js/theme-init.js sets html[data-season] from the date before the page draws, e.g.
+   data-season="christmas" or "christmas newyear"; nothing at all outside a season or when the
+   visitor has turned seasonal themes off (Appearance). Every rule here is scoped to its
+   season, so out of season none of it applies and its pictures are never downloaded
+   (images/seasonal/, left out of the offline precache: _scripts/precache_list.rb).
+
+   A season's art shows whatever the theme. Its own theme, if it has one, is in
+   05-base-variables-themes.css. Adding a season: a row in theme-init.js's SEASONS, a block here.
+   Art from Gemini: ask for the original on black and a copy with the background removed, then
+   run tools/seasonal-art/merge.py to keep the transparency and the glow.
+   ========================================================================== */
+
+/* The art takes the lantern's place on the theme switcher (seasons with switcher art; the
+   others keep the lantern untouched) */
+html[data-season~="christmas"] .lantern-container,
+html[data-season~="halloween"] .lantern-container {
+  mix-blend-mode: normal;
+}
+html[data-season~="christmas"] #theme-toggle.lantern-img,
+html[data-season~="halloween"] #theme-toggle.lantern-img {
+  width: 90px;
+  height: 90px;
+  box-sizing: border-box;
+  padding-left: 90px; /* hides the lantern picture; the season's art is the background */
+  background: var(--season-switcher) center bottom / contain no-repeat;
+  filter: drop-shadow(0 0 8px var(--season-switcher-glow, rgba(var(--active-theme-bright), 0.35)));
+}
+
+/* Lights along the header's bottom edge */
+@keyframes season-lights-twinkle {
+  0%, 100% { opacity: 0.95; filter: brightness(1.05); }
+  50% { opacity: 0.72; filter: brightness(1.25); }
+}
+html[data-season] .lantern-edge-highlight {
+  height: 5px;
+  top: calc(100% - 2px);
+  box-shadow: none;
+  pointer-events: none;
+  animation: season-lights-twinkle 2.8s ease-in-out infinite;
+}
+/* A string of four coloured bulbs, repeated (seasons without their own garland picture) */
+html[data-season] .lantern-edge-highlight {
+  background:
+    radial-gradient(circle 2.4px at 12px 2.5px, var(--bulb-1) 0%, color-mix(in srgb, var(--bulb-1) 35%, transparent) 55%, transparent 100%) 0 0 / 72px 5px repeat-x,
+    radial-gradient(circle 2.4px at 30px 2.5px, var(--bulb-2) 0%, color-mix(in srgb, var(--bulb-2) 35%, transparent) 55%, transparent 100%) 0 0 / 72px 5px repeat-x,
+    radial-gradient(circle 2.4px at 48px 2.5px, var(--bulb-3) 0%, color-mix(in srgb, var(--bulb-3) 35%, transparent) 55%, transparent 100%) 0 0 / 72px 5px repeat-x,
+    radial-gradient(circle 2.4px at 66px 2.5px, var(--bulb-4) 0%, color-mix(in srgb, var(--bulb-4) 35%, transparent) 55%, transparent 100%) 0 0 / 72px 5px repeat-x;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-season] .lantern-edge-highlight {
+    animation: none !important;
+  }
+}
+
+/* --- Christmas (1 Dec – 5 Jan; switches to Frost) ----------------------- */
+html[data-season~="christmas"] {
+  --season-switcher: url("/images/seasonal/christmas-tree.webp");
+  --bulb-1: #ff4d5a;
+  --bulb-2: #ffd166;
+  --bulb-3: #2ee580;
+  --bulb-4: #38bdf8;
+}
+
+/* --- New Year's Eve (31 Dec – 1 Jan, during Christmas): gold and silver lights --------- */
+html[data-season~="newyear"] {
+  --bulb-1: #ffd700;
+  --bulb-2: #f8fafc;
+  --bulb-3: #fbbf24;
+  --bulb-4: #cbd5e1;
+}
+
+/* --- Halloween (24 Oct – 1 Nov; its own theme) ---------------------------- */
+html[data-season~="halloween"] {
+  --season-switcher: url("/images/seasonal/halloween-tree.webp");
+  --season-switcher-glow: rgba(255, 130, 30, 0.45);
+}
+html[data-season~="halloween"] #theme-toggle.lantern-img {
+  width: 112px;
+  height: 96px;
+  padding-left: 112px;
+}
+@keyframes halloween-flicker {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 5px rgba(255, 130, 20, 0.5)); }
+  45% { filter: brightness(1.18) drop-shadow(0 0 9px rgba(170, 80, 255, 0.55)); }
+}
+html[data-season~="halloween"] .lantern-edge-highlight {
+  --garland-h: 32px;
+  height: var(--garland-h);
+  top: calc(100% - var(--garland-h) * 0.31);
+  z-index: 5;
+  opacity: 1;
+  background: url("/images/seasonal/halloween-garland.webp") 0 0 / auto var(--garland-h) repeat-x;
+  animation: halloween-flicker 3.2s ease-in-out infinite;
+}
+/* In the everyday themes, a soft dark band behind the garland so it sits on its own shadow */
+html[data-season~="halloween"]:not([data-theme="halloween"]) .lantern-edge-highlight {
+  background:
+    url("/images/seasonal/halloween-garland.webp") 0 0 / auto var(--garland-h) repeat-x,
+    linear-gradient(to bottom, transparent 0%, rgba(12, 8, 16, 0.62) 28%, rgba(12, 8, 16, 0.62) 72%, transparent 100%);
+}
+@media (min-width: 900px) {
+  html[data-season~="halloween"] .lantern-edge-highlight {
+    --garland-h: 42px;
+  }
+}
+
+/* --- Server anniversary (dates to come): gold and orange confetti lights ------------------ */
+html[data-season~="anniversary"] {
+  --bulb-1: #ffd700;
+  --bulb-2: #ff8a3d;
+  --bulb-3: #fff3c4;
+  --bulb-4: #e0b354;
+}
+
+/* --- Lunar New Year (from the day before to a week after): red and gold lanterns --------- */
+html[data-season~="lunar"] {
+  --bulb-1: #ef233c;
+  --bulb-2: #ffcf40;
+  --bulb-3: #d90429;
+  --bulb-4: #ffb703;
+}
+
+/* --- Easter (Good Friday – Easter Monday): pastel lights ------------------------------- */
+html[data-season~="easter"] {
+  --bulb-1: #f9a8d4;
+  --bulb-2: #fde68a;
+  --bulb-3: #a7f3d0;
+  --bulb-4: #c4b5fd;
+}

@@ -193,3 +193,31 @@ html[data-theme="frost"] {
   --accent-color: color-mix(in srgb, rgb(var(--active-theme-bright)) 75%, #bae6fd);
   --accent-text: color-mix(in srgb, var(--accent-color) 78%, var(--text-main));
 }
+
+/* Theme 5: Halloween (pumpkin orange on purple-black). Offered only while the Halloween season
+   runs (js/theme-init.js); the purple-black base keeps it apart from Sanctuary (orange on
+   brown) and Miasma (purple on brown). */
+html[data-theme="halloween"] {
+  --active-theme: 232, 106, 22;
+  --active-theme-bright: 255, 140, 40;
+  --active-theme-vivid: 255, 196, 120;
+  --active-theme-hex: 255, 140, 40;
+  --lantern-filter: contrast(1.25) brightness(1.05) saturate(1.3) hue-rotate(300deg);
+  --hw-purple: 150, 70, 210;
+  --status-bar: #24121f;
+
+  --bg-color: color-mix(in srgb, rgb(var(--active-theme)) 6%, #140e1b);
+  --nav-bg: color-mix(in srgb, rgb(var(--active-theme)) 6%, #0c0811);
+  --card-bg-solid: color-mix(in srgb, rgb(var(--active-theme)) 8%, #221829);
+  --card-bg: color-mix(in srgb, var(--card-bg-solid) 86%, transparent);
+  --border-color: color-mix(in srgb, rgb(var(--active-theme)) 32%, #3a2948);
+
+  --surface-dark: color-mix(in srgb, rgb(var(--active-theme)) 5%, #08050c);
+  --surface-elevated: color-mix(in srgb, rgb(var(--active-theme)) 6%, #110b17);
+  --surface-card: color-mix(in srgb, rgb(var(--active-theme)) 8%, #1a1221);
+
+  --text-main: #eee0cf;
+  --text-muted: #ab99b2;
+  --accent-color: color-mix(in srgb, rgb(var(--active-theme-bright)) 78%, #ffc46b);
+  --accent-text: color-mix(in srgb, var(--accent-color) 78%, var(--text-main));
+}

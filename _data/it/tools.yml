@@ -1336,6 +1336,8 @@ user_dashboard:
   fold_show: Mostra
   fold_hide: Nascondi
   appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento animato e il suo colore. Salvato su questo dispositivo.'
+  seasonal_themes: 'Temi stagionali'
+  seasonal_note: 'A Natale, Halloween e in altri periodi il sito si addobba e può passare a un tema stagionale. Il tuo tema torna alla fine del periodo.'
   try_it: Prova
   fill: Riempimento
   colour: Colore

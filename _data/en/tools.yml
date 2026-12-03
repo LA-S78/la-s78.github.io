@@ -1408,6 +1408,8 @@ user_dashboard:
   fold_show: "Show"
   fold_hide: "Hide"
   appearance_intro: "How the site's switches and buttons look when they're on: the moving fill and its colour. Saved on this device."
+  seasonal_themes: 'Seasonal themes'
+  seasonal_note: 'At Christmas, Halloween and other seasons the site dresses up and may switch to a seasonal theme. Your own theme comes back when the season ends.'
   try_it: "Try it"
   fill: "Fill"
   colour: "Colour"

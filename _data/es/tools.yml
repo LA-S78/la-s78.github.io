@@ -1336,6 +1336,8 @@ user_dashboard:
   fold_show: Mostrar
   fold_hide: Ocultar
   appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno animado y su color. Guardado en este dispositivo.'
+  seasonal_themes: 'Temas de temporada'
+  seasonal_note: 'En Navidad, Halloween y otras temporadas el sitio se decora y puede cambiar a un tema de temporada. Tu tema vuelve cuando termina la temporada.'
   try_it: Probar
   fill: Relleno
   colour: Color

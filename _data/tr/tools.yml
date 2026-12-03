@@ -1336,6 +1336,8 @@ user_dashboard:
   fold_show: Göster
   fold_hide: Gizle
   appearance_intro: 'Sitenin anahtarları ve düğmeleri açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
+  seasonal_themes: 'Mevsimsel temalar'
+  seasonal_note: 'Noel, Cadılar Bayramı ve diğer dönemlerde site süslenir ve mevsimsel bir temaya geçebilir. Dönem bitince kendi temanız geri gelir.'
   try_it: Dene
   fill: Doldur
   colour: Renk
