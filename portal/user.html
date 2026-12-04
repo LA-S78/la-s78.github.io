@@ -51,6 +51,8 @@ strings: [user_dashboard]
         </div>
         <p class="ud-note ud-theme-note">{{ "user_dashboard.theme_note" | t }}</p>
         <div class="ud-theme-grid" role="radiogroup" aria-labelledby="ud-theme-title" id="ud-theme"></div>
+        <!-- Custom: the visitor's own palettes, made here (js/palette.js); the page shows one while it's edited -->
+        <section class="ud-pal" id="ud-pal-editor" aria-labelledby="ud-pal-title" hidden></section>
 
         <!-- Element picker bar + Lock toggle -->
         <div class="ud-top-bar">
@@ -470,6 +472,136 @@ strings: [user_dashboard]
   .ud-theme-m { left: 14px; top: 38px; width: 44%; height: 3px; background: var(--text-muted); }
   .ud-theme-b { right: 14px; bottom: 11px; width: 22px; height: 8px; border-radius: 3px !important; background: rgb(var(--active-theme-bright)); }
   .ud-theme-name { font-size: 0.82rem; overflow-wrap: anywhere; }
+  /* Custom: the visitor's own palettes, each with an edit button, and a card to make one */
+  .ud-theme-slot { position: relative; display: grid; min-width: 0; }
+  .ud-pal-edit {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    color: var(--text-main);
+    background: color-mix(in srgb, var(--nav-bg) 88%, transparent);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .ud-pal-edit:hover { transform: none; border-color: var(--accent-color); }
+  .ud-pal-edit:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+  .ud-pal-new { color: var(--text-muted); border-style: dashed; }
+  .ud-pal-new .ud-theme-prev { display: grid; place-items: center; background: transparent; border-style: dashed; }
+  .ud-pal-plus { font-size: 1.6rem; line-height: 1; color: var(--accent-color); }
+
+  /* The palette editor */
+  .ud-pal {
+    margin: -6px 0 18px;
+    padding: 12px 14px 14px;
+    background: var(--card-bg-solid);
+    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+    border-radius: 12px;
+  }
+  .ud-pal[hidden] { display: none; }
+  .ud-pal-head .ud-sub { margin: 0 0 2px; }
+  .ud-pal-head .ud-note { margin: 0 0 10px; font-size: 0.8rem; }
+  .ud-pal-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .ud-pal-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 0.8rem; color: var(--text-muted); }
+  .ud-pal-field input[type="text"] {
+    padding: 7px 10px;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+  .ud-pal-colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+  .ud-pal-colour {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+  }
+  .ud-pal-colour input[type="color"] {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .ud-pal-colour input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+  .ud-pal-colour input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 7px; }
+  .ud-pal-colour input[type="color"]::-moz-color-swatch { border: 0; border-radius: 7px; }
+  .ud-pal-colour-text { display: flex; flex-direction: column; flex: 1; min-width: 0; font-size: 0.86rem; color: var(--text-main); }
+  .ud-pal-colour-text small { font-size: 0.74rem; color: var(--text-muted); }
+  .ud-pal-hex {
+    flex: none;
+    width: 6.2em;
+    padding: 5px 7px;
+    font: inherit;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+  }
+  .ud-pal-dark { margin: 8px 0 0; font-size: 0.78rem; }
+  .ud-pal-dark .ud-swatch-dot { vertical-align: -1px; margin: 0 4px; }
+  .ud-pal-dark[hidden] { display: none; }
+  .ud-pal-sub { margin: 14px 0 2px; font-size: 0.86rem; color: var(--text-main); }
+  .ud-pal-tones-note { margin: 0 0 8px; font-size: 0.78rem; }
+  .ud-pal-tones { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; }
+  .ud-pal-tone { display: flex; flex-direction: column; gap: 3px; font-size: 0.72rem; color: var(--text-muted); }
+  .ud-pal-tone-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 7px;
+    font-size: 0.8rem;
+    color: var(--text-main);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+  }
+  .ud-pal-swap {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  @media (max-width: 480px) {
+    /* one slot a row, the swaps between them */
+    .ud-pal-tones { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .ud-pal-tone { flex-direction: row; align-items: center; gap: 8px; }
+    .ud-pal-tone small { min-width: 5.5em; }
+    .ud-pal-swap { margin-left: 5.5em; transform: rotate(90deg); }
+    .ud-pal-tones .ud-pal-swap:hover { transform: rotate(90deg); }
+  }
+  .ud-pal-swap:hover { transform: none; color: var(--text-main); border-color: var(--border-color); }
+  .ud-pal-swap:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+  .ud-pal-demo { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+  .ud-pal-demo { align-items: center; }
+  .ud-pal-demo .ud-demo-primary { cursor: default; min-width: 96px; justify-content: center; padding: 10px 16px; }
+  .ud-pal-demo .ud-pal-grad { background: var(--fx-paint); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7); }
+  .ud-pal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  .ud-pal-delete { margin-right: auto; }
+  .ud-pal-delete.is-armed { color: #fff; background: #9b1c1c; border-color: #c53030; }
   .ud-random-pill {
     display: inline-flex;
     align-items: center;
@@ -727,6 +859,18 @@ strings: [user_dashboard]
       if (m.random) return 'random';
       return m.seasonal ? lastChoice[kind].seasonal : lastChoice[kind].plain;
     };
+    // One of the visitor's own palettes as a colouring ('custom-c1'): its name, and its gradient
+    const ownPalette = (v) => /^custom-c\d$/.test(v) && window.SitePalette ? window.SitePalette.customList().find((p) => `custom-${p.id}` === v) : null;
+    const paintName = (v) => {
+      if (/^custom-c\d$/.test(v)) { const p = ownPalette(v); return p ? p.name : t('paint_grad'); }
+      return t(keyName('paint', v));
+    };
+    const paintDot = (v) => {
+      const p = ownPalette(v);
+      if (!p) return DOTS[v] || SEASON_DOT;
+      const [base, hi] = window.SitePalette.paint(p).tones;
+      return `linear-gradient(135deg, ${hi}, ${base})`;
+    };
     const choiceLabel = (kind, v) => {
       if (v === 'random') return t(`${kind}_random`);
       if (v === 'seasonal-random') return `${t(`${kind}_seasonal`)} · ${t(`${kind}_random`)}`;
@@ -734,7 +878,7 @@ strings: [user_dashboard]
         const pick = seasonalPick(kind, v);
         return pick ? t(keyName(kind, pick)) : t(`${kind}_seasonal`);
       }
-      return t(keyName(kind, v));
+      return kind === 'paint' ? paintName(v) : t(keyName(kind, v));
     };
 
     const root = document.documentElement;
@@ -808,53 +952,282 @@ strings: [user_dashboard]
       });
     }
 
-    // Theme: an everyday theme, or with "Seasonal" the running season's; "Random" rolls one a
-    // visit (from the season's with "Seasonal" on). Chosen at once (js/main.js chooseTheme).
+    // Theme: an everyday theme, or with "Seasonal" the running season's, or with "Custom" one
+    // of the visitor's own palettes; "Random" rolls one a visit from whichever list is showing.
+    // Seasonal and Custom don't go together. Chosen at once (js/main.js chooseTheme).
     const themeEl = document.getElementById('ud-theme');
     const EVERYDAY_THEMES = window.siteEverydayThemes || ['default', 'sanctuary', 'miasma', 'frost'];
+    const PAL = window.SitePalette;
+    const mine = () => (PAL ? PAL.customList() : []);
+    const themeModes = (c) => ({ random: c.mode.endsWith('random'), seasonal: c.mode.startsWith('seasonal'), custom: c.mode.startsWith('custom') });
+    const PREVIEW_SPANS = '<span class="ud-theme-bar"></span><span class="ud-theme-card"></span><span class="ud-theme-h"></span><span class="ud-theme-l"></span><span class="ud-theme-m"></span><span class="ud-theme-b"></span>';
+    const EDIT_ICON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
     let lastSeasonalTheme = '';
     const drawTheme = () => {
       if (!themeEl) return;
-      const c = window.themeChoice ? window.themeChoice() : { mode: '', plain: 'default', seasonal: '' };
-      const m = { random: c.mode === 'random' || c.mode === 'seasonal-random', seasonal: c.mode.startsWith('seasonal') };
+      const c = window.themeChoice ? window.themeChoice() : { mode: '', plain: 'default', seasonal: '', custom: '' };
+      const m = themeModes(c);
       const seasonList = (window.siteSeasons && window.siteSeasons.themes) || [];
-      const showing = document.documentElement.getAttribute('data-theme') || 'default';
-      const list = m.seasonal && seasonList.length ? seasonList : EVERYDAY_THEMES;
-      document.getElementById('ud-theme-modes').innerHTML = modePills('theme', c.mode);
+      const showing = editing ? editing.was : document.documentElement.getAttribute('data-theme') || 'default';
+      document.getElementById('ud-theme-modes').innerHTML = modePills('theme', c.mode, m);
       const title = document.getElementById('ud-theme-title');
       const opts = seasonOpts();
       title.textContent = t('theme') + (m.seasonal && seasonList.length && opts.season ? ` · ${t(`season_${opts.season}`)}` : '');
-      themeEl.innerHTML = (m.seasonal && !seasonList.length ? `<p class="ud-note ud-season-none">${esc(t('theme_seasonal_none'))}</p>` : '') + list.map((id) => {
+      const card = (id, name) => {
         const checked = !m.random && id === showing;
         return `<button type="button" class="ud-theme" role="radio" data-theme-card="${id}" data-theme-pick="${id}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
-          <span class="ud-theme-prev" aria-hidden="true"><span class="ud-theme-bar"></span><span class="ud-theme-card"></span><span class="ud-theme-h"></span><span class="ud-theme-l"></span><span class="ud-theme-m"></span><span class="ud-theme-b"></span></span>
-          <span class="ud-theme-name">${esc(t(`theme_${id}`))}</span>
+          <span class="ud-theme-prev" aria-hidden="true">${PREVIEW_SPANS}</span>
+          <span class="ud-theme-name">${esc(name)}</span>
         </button>`;
+      };
+      if (m.custom) {
+        const list = mine();
+        themeEl.innerHTML = (list.length ? '' : `<p class="ud-note ud-season-none">${esc(t('theme_custom_none'))}</p>`) + list.map((p) => `
+          <div class="ud-theme-slot">${card(`custom-${p.id}`, p.name)}
+            <button type="button" class="ud-pal-edit" data-pal-edit="${p.id}" aria-label="${esc(t('pal_edit_named', { name: p.name }))}">${EDIT_ICON}</button>
+          </div>`).join('') + (list.length < PAL.MAX_CUSTOM ? `
+          <button type="button" class="ud-theme ud-pal-new" data-pal-new>
+            <span class="ud-theme-prev" aria-hidden="true"><span class="ud-pal-plus">+</span></span>
+            <span class="ud-theme-name">${esc(t('pal_new'))}</span>
+          </button>` : '');
+        return;
+      }
+      const list = m.seasonal && seasonList.length ? seasonList : EVERYDAY_THEMES;
+      themeEl.innerHTML = (m.seasonal && !seasonList.length ? `<p class="ud-note ud-season-none">${esc(t('theme_seasonal_none'))}</p>` : '') +
+        list.map((id) => card(id, t(`theme_${id}`))).join('');
+    };
+
+    // ---- the palette editor ----------------------------------------------------------------
+    // Four colours and a tone order (js/palette.js). While it's open the page shows the palette
+    // being made ('custom-edit', window.themePreview); Save keeps it and makes it the theme.
+    const palEl = document.getElementById('ud-pal-editor');
+    const COLOURS = [['main', 'pal_main', 'pal_main_hint'], ['bg', 'pal_bg', 'pal_bg_hint'], ['hi', 'pal_hi', 'pal_hi_hint'], ['trim', 'pal_trim', 'pal_trim_hint']];
+    const LETTER = { m: 'main', h: 'hi', t: 'trim' };
+    const DEMOS = [['presents', 'fx_presents'], ['snowdrift', 'fx_snowdrift']];
+    let editing = null; // { id (null for a new one), name, main, bg, hi, trim, order, was (the theme before) }
+    let deleteArmed = false;
+    const builtinName = (k) => {
+      const b = PAL.BUILTIN[k];
+      return b.theme ? t(`theme_${b.theme}`) : t(keyName('paint', b.paint));
+    };
+    const colourOf = (p) => ({ main: p.main, bg: p.bg, hi: p.hi, trim: p.trim, order: p.order });
+    const showPage = () => {
+      document.documentElement.setAttribute('data-theme', window.resolveTheme ? window.resolveTheme() : 'default');
+      window.syncThemeColour?.();
+    };
+    const refreshDraft = () => {
+      PAL.applyCustom(editing);
+      window.themePreview = 'custom-edit';
+      showPage();
+      // the background as the page shows it (kept dark)
+      const shown = PAL.theme(editing)['--bg-color'];
+      const note = palEl.querySelector('#ud-pal-dark');
+      note.hidden = shown.toLowerCase() === editing.bg.toLowerCase();
+      note.innerHTML = `<span class="ud-swatch-dot" style="background:${editing.bg}"></span>→<span class="ud-swatch-dot" style="background:${shown}"></span>${esc(t('pal_bg_dark', { hex: shown }))}`;
+      palEl.querySelector('#ud-pal-tones').innerHTML = editing.order.split('').map((l, i) => {
+        const key = LETTER[l];
+        const label = t(COLOURS.find(([k]) => k === key)[1]);
+        const slot = `<span class="ud-pal-tone"><small>${i + 1} · ${esc(t(`pal_slot_${i + 1}`))}</small>
+          <span class="ud-pal-tone-chip"><span class="ud-swatch-dot" style="background:${editing[key]}"></span>${esc(label)}</span></span>`;
+        if (i === 2) return slot;
+        const next = t(COLOURS.find(([k]) => k === LETTER[editing.order[i + 1]])[1]);
+        return `${slot}<button type="button" class="ud-pal-swap" data-pal-swap="${i}" aria-label="${esc(t('pal_swap', { a: label, b: next }))}">⇄</button>`;
       }).join('');
     };
+    const drawEditor = () => {
+      const fromOpts = Object.keys(PAL.BUILTIN).map((k) => `<option value="${k}">${esc(builtinName(k))}</option>`).join('');
+      palEl.innerHTML = `
+        <div class="ud-pal-head">
+          <h4 class="ud-sub" id="ud-pal-title">${esc(t(editing.id ? 'pal_editor_edit' : 'pal_editor_new'))}</h4>
+          <p class="ud-note">${esc(t('pal_preview_note'))}</p>
+        </div>
+        <div class="ud-pal-fields">
+          <label class="ud-pal-field"><span>${esc(t('pal_name'))}</span>
+            <input type="text" id="ud-pal-name" maxlength="24" autocomplete="off" value="${esc(editing.name)}" placeholder="${esc(t('pal_name_default', { n: (editing.id || freeId() || 'c1').slice(1) }))}"></label>
+          <label class="ud-pal-field"><span>${esc(t('pal_start'))}</span>
+            <select id="ud-pal-from" data-site-select><option value="">${esc(t('pal_start_pick'))}</option>${fromOpts}</select></label>
+        </div>
+        <div class="ud-pal-colours">${COLOURS.map(([k, label, hint]) => `
+          <div class="ud-pal-colour">
+            <input type="color" id="ud-pal-${k}" data-pal-colour="${k}" value="${editing[k]}" aria-label="${esc(t(label))}">
+            <span class="ud-pal-colour-text"><label for="ud-pal-${k}-hex">${esc(t(label))}</label><small>${esc(t(hint))}</small></span>
+            <input type="text" class="ud-pal-hex" id="ud-pal-${k}-hex" data-pal-hex="${k}" value="${editing[k]}" maxlength="7" spellcheck="false" autocomplete="off">
+          </div>`).join('')}
+        </div>
+        <p class="ud-note ud-pal-dark" id="ud-pal-dark" hidden></p>
+        <h5 class="ud-pal-sub">${esc(t('pal_tones'))}</h5>
+        <p class="ud-note ud-pal-tones-note">${esc(t('pal_tones_note'))}</p>
+        <div class="ud-pal-tones" id="ud-pal-tones"></div>
+        <div class="ud-pal-demo">${DEMOS.map(([fx, label]) => `
+          <span class="ud-demo-primary ud-fx-demo" data-switch-fx="${fx}" data-switch-paint="custom-edit"><span>${esc(t(label))}</span></span>`).join('')}
+          <span class="ud-demo-primary ud-pal-grad" data-switch-paint="custom-edit"><span>${esc(t('pal_gradient'))}</span></span>
+          <span class="site-switch" data-switch-paint="custom-edit" aria-hidden="true"><input type="checkbox" role="switch" checked tabindex="-1"></span>
+        </div>
+        <div class="ud-pal-actions">
+          ${editing.id ? `<button type="button" class="btn btn-secondary ud-pal-delete" data-pal-act="delete">${esc(t('pal_delete'))}</button>` : ''}
+          <button type="button" class="btn btn-secondary" data-pal-act="cancel">${esc(t('pal_cancel'))}</button>
+          <button type="button" class="btn btn-primary" data-pal-act="save">${esc(t('pal_save'))}</button>
+        </div>`;
+      refreshDraft();
+    };
+    const freeId = () => ['c1', 'c2', 'c3'].slice(0, PAL.MAX_CUSTOM).find((id) => !mine().some((p) => p.id === id));
+    const openEditor = (id) => {
+      if (!PAL || !palEl) return;
+      const was = editing ? editing.was : document.documentElement.getAttribute('data-theme') || 'default';
+      const saved = id && mine().find((p) => p.id === id);
+      if (!saved && !freeId()) return;
+      // a new palette starts from the theme on show
+      const fromKey = Object.keys(PAL.BUILTIN).find((k) => PAL.BUILTIN[k].theme === was);
+      const fromCustom = mine().find((p) => `custom-${p.id}` === was);
+      const start = saved || fromCustom || PAL.BUILTIN[fromKey || 'plague'];
+      editing = { id: saved ? id : null, name: saved ? saved.name : '', ...colourOf(start), was };
+      deleteArmed = false;
+      drawEditor();
+      palEl.hidden = false;
+      drawTheme();
+      palEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      palEl.querySelector('#ud-pal-name').focus({ preventScroll: true });
+    };
+    const closeEditor = () => {
+      if (!editing) return;
+      editing = null;
+      window.themePreview = null;
+      palEl.hidden = true;
+      palEl.innerHTML = '';
+      PAL.applyCustom();
+      showPage();
+    };
+    const savePalette = () => {
+      const id = editing.id || freeId();
+      if (!id) return;
+      const entry = { id, name: editing.name.trim() || t('pal_name_default', { n: id.slice(1) }), ...colourOf(editing) };
+      const list = mine().filter((p) => p.id !== id);
+      list.push(entry);
+      list.sort((a, b) => a.id.localeCompare(b.id));
+      PAL.saveCustom(list);
+      closeEditor();
+      window.chooseTheme(id, 'custom');
+      window.applySwitchPrefs?.(); // a colouring made from it follows
+      drawAll();
+    };
+    const deletePalette = () => {
+      const id = editing.id;
+      const list = mine().filter((p) => p.id !== id);
+      PAL.saveCustom(list);
+      // anything coloured with it goes back to the default colouring
+      const gone = `custom-${id}`;
+      try {
+        for (const k of ['switch-paint', ...ELEMENTS.map(([el]) => `switch-paint-${el}`)]) {
+          if (localStorage.getItem(k) === gone) localStorage.removeItem(k);
+        }
+      } catch (e) {}
+      if (masterPaint === gone) masterPaint = siteDef().paint;
+      for (const [el] of ELEMENTS) if (elState[el].paint === gone) elState[el].paint = masterPaint;
+      closeEditor();
+      const c = window.themeChoice();
+      if (c.mode === 'custom' && c.custom === id) {
+        if (list.length) window.chooseTheme(list[0].id, 'custom');
+        else window.chooseTheme(c.plain, '');
+      } // a roll that was this one rolls again by itself (js/theme-init.js resolveTheme)
+      window.applySwitchPrefs?.();
+      drawAll();
+    };
+    if (palEl && PAL) {
+      palEl.addEventListener('input', (e) => {
+        if (!editing) return;
+        const el = e.target;
+        if (el.id === 'ud-pal-name') { editing.name = el.value; return; }
+        if (el.dataset.palColour) {
+          editing[el.dataset.palColour] = el.value;
+          palEl.querySelector(`[data-pal-hex="${el.dataset.palColour}"]`).value = el.value;
+          refreshDraft();
+        } else if (el.dataset.palHex) {
+          let v = el.value.trim();
+          if (!v.startsWith('#')) v = `#${v}`;
+          if (/^#[0-9a-f]{3}$/i.test(v)) v = `#${v[1]}${v[1]}${v[2]}${v[2]}${v[3]}${v[3]}`;
+          if (!/^#[0-9a-f]{6}$/i.test(v)) return;
+          editing[el.dataset.palHex] = v.toLowerCase();
+          palEl.querySelector(`[data-pal-colour="${el.dataset.palHex}"]`).value = v.toLowerCase();
+          refreshDraft();
+        }
+      });
+      palEl.addEventListener('change', (e) => {
+        if (!editing) return;
+        const el = e.target;
+        if (el.dataset.palHex) el.value = editing[el.dataset.palHex]; // tidy, or put back a half-typed one
+        if (el.id === 'ud-pal-from' && PAL.BUILTIN[el.value]) {
+          Object.assign(editing, colourOf(PAL.BUILTIN[el.value]));
+          for (const [k] of COLOURS) {
+            palEl.querySelector(`[data-pal-colour="${k}"]`).value = editing[k];
+            palEl.querySelector(`[data-pal-hex="${k}"]`).value = editing[k];
+          }
+          refreshDraft();
+        }
+      });
+      palEl.addEventListener('click', (e) => {
+        if (!editing) return;
+        const swap = e.target.closest('[data-pal-swap]');
+        if (swap) {
+          const o = editing.order.split('');
+          const i = Number(swap.dataset.palSwap);
+          [o[i], o[i + 1]] = [o[i + 1], o[i]];
+          editing.order = o.join('');
+          refreshDraft();
+          palEl.querySelector(`[data-pal-swap="${i}"]`)?.focus();
+          return;
+        }
+        const act = e.target.closest('[data-pal-act]');
+        if (!act) return;
+        if (act.dataset.palAct === 'save') savePalette();
+        else if (act.dataset.palAct === 'cancel') { closeEditor(); drawTheme(); }
+        else if (act.dataset.palAct === 'delete') {
+          if (deleteArmed) return deletePalette();
+          deleteArmed = true;
+          act.textContent = t('pal_delete_confirm');
+          act.classList.add('is-armed');
+        }
+      });
+      palEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeEditor(); drawTheme(); }
+      });
+      // leaving the page mid-edit puts the theme back
+      document.addEventListener('turbo:before-render', () => { if (editing) { window.themePreview = null; PAL.applyCustom(); } editing = null; }, { once: true });
+    }
+
     if (themeEl) {
       themeEl.addEventListener('click', (e) => {
+        if (e.target.closest('[data-pal-new]')) return openEditor(null);
+        const edit = e.target.closest('[data-pal-edit]');
+        if (edit) return openEditor(edit.dataset.palEdit);
         const card = e.target.closest('[data-theme-pick]');
         if (!card || !window.chooseTheme) return;
+        closeEditor();
         const id = card.dataset.themePick;
+        if (id.startsWith('custom-')) return window.chooseTheme(id.slice(7), 'custom');
         const seasonal = ((window.siteSeasons && window.siteSeasons.themes) || []).includes(id) && window.themeChoice().mode.startsWith('seasonal');
         window.chooseTheme(id, seasonal ? 'seasonal' : '');
       });
       document.getElementById('ud-theme-modes').addEventListener('click', (e) => {
         const pill = e.target.closest('[data-mode]');
         if (!pill || !window.chooseTheme) return;
+        closeEditor();
         const c = window.themeChoice();
-        const m = { random: c.mode === 'random' || c.mode === 'seasonal-random', seasonal: c.mode.startsWith('seasonal') };
-        m[pill.dataset.mode] = !m[pill.dataset.mode];
-        if (m.random) window.chooseTheme(null, m.seasonal ? 'seasonal-random' : 'random');
+        const m = themeModes(c);
+        const which = pill.dataset.mode;
+        m[which] = !m[which];
+        if (which === 'seasonal' && m.seasonal) m.custom = false; // one or the other
+        if (which === 'custom' && m.custom) m.seasonal = false;
+        if (c.mode.startsWith('seasonal') && !m.seasonal) lastSeasonalTheme = c.seasonal;
+        if (m.random) window.chooseTheme(null, m.seasonal ? 'seasonal-random' : m.custom ? 'custom-random' : 'random');
         else if (m.seasonal) {
           const list = (window.siteSeasons && window.siteSeasons.themes) || [];
           const keep = list.includes(c.seasonal) ? c.seasonal : lastSeasonalTheme;
           window.chooseTheme(list.includes(keep) ? keep : list[0] || '', 'seasonal');
-        } else {
-          if (c.mode.startsWith('seasonal')) lastSeasonalTheme = c.seasonal;
-          window.chooseTheme(c.plain, '');
-        }
+        } else if (m.custom) {
+          const list = mine();
+          window.chooseTheme(list.some((p) => p.id === c.custom) ? c.custom : list[0] ? list[0].id : '', 'custom');
+          if (!list.length) openEditor(null); // nothing to pick yet: make one
+        } else window.chooseTheme(c.plain, '');
       });
       const onTheme = () => drawTheme();
       window.addEventListener('site-theme-changed', onTheme);
@@ -987,15 +1360,14 @@ strings: [user_dashboard]
       }
     };
 
-    const modePills = (kind, v) => {
-      const m = modeOf(v);
-      return `
-        <button type="button" class="ud-random-pill" role="switch" data-mode="random" data-kind="${kind}" aria-checked="${m.random}">
-          <span class="ud-swatch-dot" style="background:${RANDOM_DOT}"></span><span>${esc(t(`${kind}_random`))}</span>
-        </button>
-        <button type="button" class="ud-random-pill" role="switch" data-mode="seasonal" data-kind="${kind}" aria-checked="${m.seasonal}">
-          <span class="ud-swatch-dot" style="background:${SEASON_DOT}"></span><span>${esc(t(`${kind}_seasonal`))}</span>
+    // Custom (theme only for now): the visitor's own palettes, shown as four colours
+    const CUSTOM_DOT = 'conic-gradient(#e6a050 0 25%, #2e94c6 0 50%, #8c32b4 0 75%, #5e9649 0)';
+    const modePills = (kind, v, m = modeOf(v)) => {
+      const pill = (mode, dot) => `
+        <button type="button" class="ud-random-pill" role="switch" data-mode="${mode}" data-kind="${kind}" aria-checked="${Boolean(m[mode])}">
+          <span class="ud-swatch-dot" style="background:${dot}"></span><span>${esc(t(`${kind}_${mode}`))}</span>
         </button>`;
+      return pill('random', RANDOM_DOT) + pill('seasonal', SEASON_DOT) + ('custom' in m ? pill('custom', CUSTOM_DOT) : '');
     };
 
     const renderPickers = () => {
@@ -1010,13 +1382,13 @@ strings: [user_dashboard]
       // Colour: the season's colourings while Seasonal is on, else the everyday ones
       document.getElementById('ud-paint-modes').innerHTML = modePills('paint', rawPair.paint);
       const paintPick = paintMode.seasonal ? seasonalPick('paint', rawPair.paint) : rawPair.paint;
-      const paintList = paintMode.seasonal ? opts.paint : PAINTS.map(([p]) => p);
+      const paintList = paintMode.seasonal ? opts.paint : [...PAINTS.map(([p]) => p), ...mine().map((p) => `custom-${p.id}`)];
       paintEl.innerHTML = paintMode.seasonal && !paintList.length ? noSeason : paintList.map((p) => {
         const checked = !paintMode.random && p === paintPick;
         const value = paintMode.seasonal ? `seasonal:${p}` : p;
         return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
-          <span class="ud-swatch-dot" style="background:${DOTS[p] || SEASON_DOT}"></span>
-          <span>${esc(t(keyName('paint', p)))}</span>
+          <span class="ud-swatch-dot" style="background:${paintDot(p)}"></span>
+          <span>${esc(paintName(p))}</span>
         </button>`;
       }).join('');
       paintEl.scrollLeft = prevPaintScroll;

@@ -321,7 +321,8 @@
   }
 
   // The visitor chooses a theme (the header lantern, Appearance): `mode` '' (an everyday
-  // theme), 'seasonal' (one of the season's), 'random' or 'seasonal-random' (no theme)
+  // theme), 'seasonal' (one of the season's), 'custom' (one of their own palettes, by its id:
+  // 'c1'), or 'random', 'seasonal-random', 'custom-random' (no theme)
   window.chooseTheme = function (theme, mode) {
     const seasons = window.siteSeasons || {};
     try {
@@ -335,8 +336,9 @@
       }
       if (mode) localStorage.setItem('theme-mode', mode);
       else localStorage.removeItem('theme-mode');
-      if (mode === 'random' || mode === 'seasonal-random') sessionStorage.removeItem('theme-roll'); // roll again
+      if (mode && mode.endsWith('random')) sessionStorage.removeItem('theme-roll'); // roll again
       else if (mode === 'seasonal') localStorage.setItem('theme-seasonal', theme);
+      else if (mode === 'custom') localStorage.setItem('theme-custom', theme);
       else localStorage.setItem('site-theme', theme);
     } catch (e) {}
     showTheme();
@@ -965,12 +967,17 @@
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
       // The lantern steps through the themes the picker offers: the season's with "Seasonal"
-      // on (while a season with themes runs), else the everyday ones
+      // on (while a season with themes runs), the visitor's own with "Custom", else the everyday ones
       const list = (window.siteSeasons && window.siteSeasons.themes) || [];
-      const seasonal = window.themeChoice && window.themeChoice().mode.startsWith('seasonal') && list.length > 0;
-      const pool = seasonal ? list : EVERYDAY_THEMES;
+      const mode = window.themeChoice ? window.themeChoice().mode : '';
+      const mine = window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : [];
+      const seasonal = mode.startsWith('seasonal') && list.length > 0;
+      const custom = mode.startsWith('custom') && mine.length > 0;
+      const pool = seasonal ? list : custom ? mine : EVERYDAY_THEMES;
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
-      window.chooseTheme(pool[(pool.indexOf(currentTheme) + 1) % pool.length], seasonal ? 'seasonal' : '');
+      const next = pool[(pool.indexOf(currentTheme) + 1) % pool.length];
+      if (custom) window.chooseTheme(next.slice(7), 'custom');
+      else window.chooseTheme(next, seasonal ? 'seasonal' : '');
       return;
     }
     const logoutBtn = e.target.closest('#discord-logout-btn');

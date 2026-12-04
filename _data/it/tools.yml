@@ -1357,6 +1357,37 @@ user_dashboard:
   theme_random: Casuale
   theme_seasonal: Stagionale
   theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema quotidiano.'
+  theme_custom: "Personalizzato"
+  theme_custom_none: "Non hai ancora creato una tavolozza: fino ad allora viene usato il tuo tema quotidiano."
+  pal_new: "Nuova tavolozza"
+  pal_edit_named: "Modifica {name}"
+  pal_editor_new: "Nuova tavolozza"
+  pal_editor_edit: "Modifica tavolozza"
+  pal_preview_note: "Mentre la modifichi, tutta la pagina mostra la tua tavolozza. Fino a 3."
+  pal_name: "Nome"
+  pal_name_default: "La mia tavolozza {n}"
+  pal_start: "Parti da"
+  pal_start_pick: "Scegli un tema…"
+  pal_main: "Principale"
+  pal_main_hint: "Pulsanti, link e bagliori"
+  pal_bg: "Sfondo"
+  pal_bg_hint: "La pagina dietro a tutto"
+  pal_hi: "Risalto"
+  pal_hi_hint: "Il secondo colore degli interruttori"
+  pal_trim: "Bordo"
+  pal_trim_hint: "Il terzo colore degli interruttori"
+  pal_bg_dark: "Gli sfondi restano scuri perché il testo sia leggibile: questo appare come {hex}."
+  pal_tones: "Ordine dei toni"
+  pal_tones_note: "Quale colore va dove nei riempimenti. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. La sfumatura va da 2 in alto a 1 in basso."
+  pal_slot_1: "Scatola"
+  pal_slot_2: "Fiocco"
+  pal_slot_3: "Nastro"
+  pal_swap: "Scambia {a} e {b}"
+  pal_gradient: "Sfumatura"
+  pal_save: "Salva tavolozza"
+  pal_cancel: "Annulla"
+  pal_delete: "Elimina"
+  pal_delete_confirm: "Eliminare definitivamente?"
   theme_default: Plague
   theme_sanctuary: Santuario
   theme_miasma: Miasma

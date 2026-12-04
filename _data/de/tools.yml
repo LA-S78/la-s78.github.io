@@ -1357,6 +1357,37 @@ user_dashboard:
   theme_random: Zufällig
   theme_seasonal: Saisonal
   theme_seasonal_none: 'Es läuft keine Saison: Bis zur nächsten wird dein Alltagsthema verwendet.'
+  theme_custom: "Eigene"
+  theme_custom_none: "Du hast noch keine Palette erstellt: Bis dahin wird dein Alltagsthema verwendet."
+  pal_new: "Neue Palette"
+  pal_edit_named: "{name} bearbeiten"
+  pal_editor_new: "Neue Palette"
+  pal_editor_edit: "Palette bearbeiten"
+  pal_preview_note: "Während du bearbeitest, zeigt die ganze Seite deine Palette. Bis zu 3 möglich."
+  pal_name: "Name"
+  pal_name_default: "Meine Palette {n}"
+  pal_start: "Ausgehend von"
+  pal_start_pick: "Thema wählen…"
+  pal_main: "Hauptfarbe"
+  pal_main_hint: "Knöpfe, Links und Leuchten"
+  pal_bg: "Hintergrund"
+  pal_bg_hint: "Die Seite hinter allem"
+  pal_hi: "Akzent"
+  pal_hi_hint: "Die zweite Farbe der Schalter"
+  pal_trim: "Besatz"
+  pal_trim_hint: "Die dritte Farbe der Schalter"
+  pal_bg_dark: "Hintergründe bleiben dunkel, damit Text gut lesbar ist: Dieser wird als {hex} angezeigt."
+  pal_tones: "Farbreihenfolge"
+  pal_tones_note: "Welche Farbe wohin in den Schalterfüllungen kommt. Bei Geschenke: 1 ist die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf geht von 2 oben zu 1 unten."
+  pal_slot_1: "Schachtel"
+  pal_slot_2: "Schleife"
+  pal_slot_3: "Band"
+  pal_swap: "{a} und {b} tauschen"
+  pal_gradient: "Verlauf"
+  pal_save: "Palette speichern"
+  pal_cancel: "Abbrechen"
+  pal_delete: "Löschen"
+  pal_delete_confirm: "Endgültig löschen?"
   theme_default: Plague
   theme_sanctuary: Sanktuarium
   theme_miasma: Miasma
