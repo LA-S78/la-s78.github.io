@@ -1329,17 +1329,17 @@ sheet_list:
   linked: "{tab}, celle {range}"
 user_dashboard:
   page_title: Dashboard utente
-  intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
+  intro: Le tue impostazioni per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il relativo colore. Salvato su questo dispositivo.'
+  appearance_intro: 'L''aspetto degli interruttori e dei pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e durante altre stagioni il sito cambia aspetto e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà al termine della stagione.
+  seasonal_note: A Natale, Halloween e in altre stagioni il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà quando la stagione finisce.
   season_preview: Anteprima di una stagione
-  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, così come li vedranno i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
+  season_preview_note: Solo per gli amministratori. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1356,38 +1356,38 @@ user_dashboard:
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
   theme_random: Casuale
   theme_seasonal: Stagionale
-  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema quotidiano.'
-  theme_custom: "Personalizzato"
-  theme_custom_none: "Non hai ancora creato una tavolozza: fino ad allora viene usato il tuo tema quotidiano."
-  pal_new: "Nuova tavolozza"
-  pal_edit_named: "Modifica {name}"
-  pal_editor_new: "Nuova tavolozza"
-  pal_editor_edit: "Modifica tavolozza"
-  pal_preview_note: "Mentre la modifichi, tutta la pagina mostra la tua tavolozza. Fino a 3."
-  pal_name: "Nome"
-  pal_name_default: "La mia tavolozza {n}"
-  pal_start: "Parti da"
-  pal_start_pick: "Scegli un tema…"
-  pal_main: "Principale"
-  pal_main_hint: "Pulsanti, link e bagliori"
-  pal_bg: "Sfondo"
-  pal_bg_hint: "La pagina dietro a tutto"
-  pal_hi: "Risalto"
-  pal_hi_hint: "Il secondo colore degli interruttori"
-  pal_trim: "Bordo"
-  pal_trim_hint: "Il terzo colore degli interruttori"
-  pal_bg_dark: "Gli sfondi restano scuri perché il testo sia leggibile: questo appare come {hex}."
-  pal_tones: "Ordine dei toni"
-  pal_tones_note: "Quale colore va dove nei riempimenti. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. La sfumatura va da 2 in alto a 1 in basso."
-  pal_slot_1: "Scatola"
-  pal_slot_2: "Fiocco"
-  pal_slot_3: "Nastro"
-  pal_swap: "Scambia {a} e {b}"
-  pal_gradient: "Sfumatura"
-  pal_save: "Salva tavolozza"
-  pal_cancel: "Annulla"
-  pal_delete: "Elimina"
-  pal_delete_confirm: "Eliminare definitivamente?"
+  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, viene utilizzato il tuo tema quotidiano.'
+  theme_custom: Personalizzato
+  theme_custom_none: 'Non hai ancora creato una palette: fino a quando non lo farai, verrà utilizzato il tuo tema quotidiano.'
+  pal_new: Nuova palette
+  pal_edit_named: Modifica {name}
+  pal_editor_new: Nuova palette
+  pal_editor_edit: Modifica palette
+  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_name: Nome
+  pal_name_default: La mia palette {n}
+  pal_start: Inizia da
+  pal_start_pick: Scegli un tema…
+  pal_main: Principale
+  pal_main_hint: Pulsanti, link e bagliori
+  pal_bg: Sfondo
+  pal_bg_hint: La pagina dietro ogni cosa
+  pal_hi: Evidenziato
+  pal_hi_hint: Il secondo colore negli interruttori
+  pal_trim: Bordo
+  pal_trim_hint: Il terzo colore negli interruttori
+  pal_bg_dark: 'Gli sfondi sono mantenuti scuri affinché il testo rimanga facile da leggere: questo appare come {hex}.'
+  pal_tones: Ordine dei toni
+  pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. Nei Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente va dal 2 in alto all''1 in basso.'
+  pal_slot_1: Scatola
+  pal_slot_2: Fiocco
+  pal_slot_3: Nastro
+  pal_swap: Scambia {a} e {b}
+  pal_gradient: Gradiente
+  pal_save: Salva palette
+  pal_cancel: Annulla
+  pal_delete: Elimina
+  pal_delete_confirm: Eliminare definitivamente?
   theme_default: Plague
   theme_sanctuary: Santuario
   theme_miasma: Miasma
@@ -1409,8 +1409,8 @@ user_dashboard:
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvarlo.
-  fx_still: Fermo
+  not_saved: Questo browser non ha consentito al sito di salvarlo.
+  fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
@@ -1422,26 +1422,26 @@ user_dashboard:
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
   fx_caustic: Caustica
-  fx_sweep: Scia luminosa
+  fx_sweep: Scansione luce
   fx_random: Casuale
   fx_seasonal: Stagionale
-  fx_flame_flow: Fuoco a pressione
-  fx_smoke_flow: Fumo a pressione
+  fx_flame_flow: Fuoco pressurizzato
+  fx_smoke_flow: Fumo pressurizzato
   fx_ember_swirl: Braci vorticose
-  fx_flurry: Lieve nevicata
+  fx_flurry: Lieve raffica
   fx_blizzard: Raffica di tormenta
   fx_crystal: Cristallo di ghiaccio
-  fx_drift: Cumuli di neve
+  fx_drift: Cumulo di polvere
   fx_radar: Ping radar
   fx_spores: Spore della peste
   fx_static: Statico radio
   fx_molten: Fuso
   fx_ashfall: Caduta di cenere
   group_fire: Fuoco & Fumo
-  group_tactical: Tattica & Peste
+  group_tactical: Tattico & Peste
   group_energy: Energia & Impulso
   group_snow: Neve & Inverno
-  group_water: Base & Acqua
+  group_water: Elementari & Acqua
   paint_random: Casuale
   paint_seasonal: Stagionale
   paint_custom: "Personalizzato"
@@ -1451,17 +1451,17 @@ user_dashboard:
   paint_sanctuary: "Santuario"
   paint_miasma: "Miasma"
   paint_switch_only: "Solo interruttori"
-  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostrerà l'aspetto standard.
+  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto semplice.
   fx_presents: Regali
   fx_xmas_crystal: Cristallo di ghiaccio
-  fx_xmas_flurry: Lieve nevicata
+  fx_xmas_flurry: Lieve raffica
   fx_fairy_lights: Luci fatate
   fx_snowdrift: Cumulo di neve
-  fx_baubles: Palline
+  fx_baubles: Palline di Natale
   fx_ny_bubbles: Bolle
   fx_confetti: Coriandoli
   fx_glitter: Glitter
-  fx_streamers: Strisce colorate
+  fx_streamers: Strisce
   fx_stars: Stelle
   fx_candy: Strisce di zucchero
   fx_fireworks: Fuochi d'artificio
@@ -1469,7 +1469,7 @@ user_dashboard:
   fx_pumpkins: Zucche
   fx_webs: Ragnatele
   fx_lanterns: Lanterne
-  fx_hanging_lanterns: Lanterne sospese
+  fx_hanging_lanterns: Lanterne appese
   fx_firecrackers: Petardi
   fx_red_envelopes: Buste rosse
   fx_gold_coins: Monete d'oro
@@ -1481,21 +1481,21 @@ user_dashboard:
   paint_season_candy: Bastoncino di zucchero
   paint_season_newyear: Champagne
   paint_season_midnight: Mezzanotte
-  paint_season_halloween: Notte di zucche
+  paint_season_halloween: Notte di zucca
   paint_season_lunar: Rosso & Oro
   paint_season_jade: Giada
   paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
   paint_season_blossom: Fioritura
   paint_grad: Gradiente
-  paint_light: Luce del tema
-  paint_dark: Scuri del tema
+  paint_light: Tema chiaro
+  paint_dark: Tema scuro
   paint_white: Bianco
   paint_blue: Blu arco
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
   paint_smoke: Cenere & Fumo
-  paint_frost_blue: Blu ghiaccio
+  paint_frost_blue: Blu gelo
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1507,10 +1507,10 @@ user_dashboard:
   el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile tema
+  link_elements: Blocca a uno stile di tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
-  updating_default: Aggiornamento predefinito in corso...
+  updating_default: Aggiornamento predefinito…
   default_updated: Predefinito del sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.

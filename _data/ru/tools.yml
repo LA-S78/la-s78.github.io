@@ -1343,18 +1343,18 @@ sheet_list:
   change: Где находится список в вашей таблице
   linked: "{tab}, ячейки {range}"
 user_dashboard:
-  page_title: Панель пользователя
-  intro: Ваши личные настройки сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть панель пользователя.
+  page_title: Панель управления
+  intro: Ваши настройки сайта, сохраненные на этом устройстве.
+  sign_in_needed: Войдите через Discord, чтобы увидеть панель управления.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
   fold_hide: Скрыть
-  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: цвет и анимация заливки. Сохраняется на этом устройстве.'
+  appearance_intro: 'Как выглядят переключатели и кнопки сайта во включенном состоянии: движущаяся заливка и ее цвет. Сохраняется на этом устройстве.'
   seasonal_themes: Сезонные темы
-  seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша обычная тема вернется после окончания сезона.
+  seasonal_note: На Рождество, Хэллоуин и другие праздники сайт преображается и может переключаться на сезонную тему. Ваша собственная тема вернется, когда сезон закончится.
   season_preview: Предпросмотр сезона
-  season_preview_note: Только для смотрителей. Показывает праздничные украшения и тему в этой вкладке так, как их увидят посетители, без изменения настроек для остальных. Предпросмотр закончится, если закрыть вкладку или нажать «Стоп».
+  season_preview_note: Только для распорядителей. Показывает украшения и тему сезона на этой вкладке так, как их увидят посетители, без изменения чьих-либо настроек. Заканчивается, когда вы закрываете вкладку или нажимаете «Стоп».
   season_preview_off: Нет
   season_preview_badge: 'Предпросмотр сезона: {season}'
   season_preview_stop: Стоп
@@ -1368,44 +1368,44 @@ user_dashboard:
   fill: Заливка
   colour: Цвет
   theme: Тема
-  theme_note: Цветовая схема сайта. Применяется сразу и на этом устройстве.
+  theme_note: Цвета сайта. Изменяются сразу на этом устройстве.
   theme_random: Случайная
   theme_seasonal: Сезонная
-  theme_seasonal_none: 'Сезон не активен: до следующего сезона используется ваша обычная тема.'
-  theme_custom: "Своя"
-  theme_custom_none: "Вы ещё не создали палитру: пока её нет, используется ваша обычная тема."
-  pal_new: "Новая палитра"
-  pal_edit_named: "Изменить {name}"
-  pal_editor_new: "Новая палитра"
-  pal_editor_edit: "Изменить палитру"
-  pal_preview_note: "Пока вы редактируете, вся страница показывает вашу палитру. До 3 палитр."
-  pal_name: "Название"
-  pal_name_default: "Моя палитра {n}"
-  pal_start: "Взять за основу"
-  pal_start_pick: "Выберите тему…"
-  pal_main: "Основной"
-  pal_main_hint: "Кнопки, ссылки и свечение"
-  pal_bg: "Фон"
-  pal_bg_hint: "Страница позади всего"
-  pal_hi: "Акцент"
-  pal_hi_hint: "Второй цвет переключателей"
-  pal_trim: "Отделка"
-  pal_trim_hint: "Третий цвет переключателей"
-  pal_bg_dark: "Фон остаётся тёмным, чтобы текст легко читался: этот показан как {hex}."
-  pal_tones: "Порядок тонов"
-  pal_tones_note: "Какой цвет куда идёт в заливках. В «Подарках»: 1 — коробка, 2 — бант, 3 — лента. Градиент идёт от 2 сверху к 1 снизу."
-  pal_slot_1: "Коробка"
-  pal_slot_2: "Бант"
-  pal_slot_3: "Лента"
-  pal_swap: "Поменять {a} и {b}"
-  pal_gradient: "Градиент"
-  pal_save: "Сохранить палитру"
-  pal_cancel: "Отмена"
-  pal_delete: "Удалить"
-  pal_delete_confirm: "Удалить навсегда?"
-  theme_default: Plague
+  theme_seasonal_none: 'Сезон не запущен: до начала следующего используется ваша повседневная тема.'
+  theme_custom: Пользовательская
+  theme_custom_none: 'Вы еще не создали палитру: до этого момента используется ваша повседневная тема.'
+  pal_new: Новая палитра
+  pal_edit_named: Изменить {name}
+  pal_editor_new: Новая палитра
+  pal_editor_edit: Изменить палитру
+  pal_preview_note: Вся страница показывает вашу палитру во время редактирования. Можно сохранить до 3 штук.
+  pal_name: Название
+  pal_name_default: Моя палитра {n}
+  pal_start: Начать с
+  pal_start_pick: Выбрать тему…
+  pal_main: Основной
+  pal_main_hint: Кнопки, ссылки и свечение
+  pal_bg: Фон
+  pal_bg_hint: Страница за всеми элементами
+  pal_hi: Акцент
+  pal_hi_hint: Второй цвет в переключателях
+  pal_trim: Отделка
+  pal_trim_hint: Третий цвет в переключателях
+  pal_bg_dark: 'Фоны остаются темными, чтобы текст было легко читать: этот отображается как {hex}.'
+  pal_tones: Порядок тонов
+  pal_tones_note: 'Какой цвет где находится в заливке переключателей. В «Подарках»: 1 — коробка, 2 — бант, 3 — лента. Градиент идет от 2 сверху к 1 снизу.'
+  pal_slot_1: Коробка
+  pal_slot_2: Бант
+  pal_slot_3: Лента
+  pal_swap: Поменять местами {a} и {b}
+  pal_gradient: Градиент
+  pal_save: Сохранить палитру
+  pal_cancel: Отмена
+  pal_delete: Удалить
+  pal_delete_confirm: Удалить навсегда?
+  theme_default: Чумная
   theme_sanctuary: Убежище
-  theme_miasma: Миазм
+  theme_miasma: Миазма
   theme_frost: Мороз
   theme_holly: Падуб
   theme_candy: Леденец
@@ -1413,47 +1413,47 @@ user_dashboard:
   theme_midnight: Полночь
   theme_silver: Серебро
   theme_halloween: Тыква
-  theme_toxic: Токсичный
+  theme_toxic: Токсичная
   theme_void: Пустота
-  theme_lunar: Красно-золотой
+  theme_lunar: Красно-золотая
   theme_jade: Нефрит
   theme_lantern: Фонарь
-  theme_easter: Рассвет на лугу
+  theme_easter: Утренний луг
   theme_spring: Весна
   theme_blossom: Цветение
   default: По умолчанию
   reset: По умолчанию
   saved: Сохранено на этом устройстве.
-  not_saved: Браузер запретил сайту сохранять настройки.
-  fx_still: Статично
-  fx_bubbles: Пузырьки
+  not_saved: Этот браузер не позволил сайту сохранить настройки.
+  fx_still: Статичный
+  fx_bubbles: Пузыри
   fx_heartbeat: Сердцебиение
   fx_settle: Оседание
-  fx_filament: Нить фонаря
+  fx_filament: Нить накаливания
   fx_arc: Живая дуга
   fx_waves: Волны
   fx_tide: Прилив
-  fx_calm: Спокойная гладь
-  fx_ripple: Рябь света
+  fx_calm: Спокойная поверхность
+  fx_ripple: Рябь
   fx_deep: Глубокая вода
   fx_caustic: Каустика
-  fx_sweep: Луч света
+  fx_sweep: Световая волна
   fx_random: Случайный
   fx_seasonal: Сезонный
   fx_flame_flow: Огонь под давлением
   fx_smoke_flow: Дым под давлением
   fx_ember_swirl: Вихрь углей
-  fx_flurry: Легкая метель
-  fx_blizzard: Порыв вьюги
-  fx_crystal: Морозный кристалл
+  fx_flurry: Легкий снегопад
+  fx_blizzard: Метель
+  fx_crystal: Кристалл инея
   fx_drift: Снежный сугроб
-  fx_radar: Сигнал радара
-  fx_spores: Споры Plague
+  fx_radar: Радарный пинг
+  fx_spores: Споры чумы
   fx_static: Радиопомехи
   fx_molten: Расплав
   fx_ashfall: Пеплопад
   group_fire: Огонь и дым
-  group_tactical: Тактика и Plague
+  group_tactical: Тактика и чума
   group_energy: Энергия и импульс
   group_snow: Снег и зима
   group_water: Основы и вода
@@ -1462,18 +1462,18 @@ user_dashboard:
   paint_custom: "Своя"
   paint_custom_none: "Вы ещё не создали палитру: создайте её, чтобы раскрасить переключатели."
   paint_match: "Как страница"
-  paint_plague: "Plague"
+  paint_plague: "Чумная"
   paint_sanctuary: "Убежище"
-  paint_miasma: "Миазм"
+  paint_miasma: "Миазма"
   paint_switch_only: "Только переключатели"
-  seasonal_none: Сезон не активен. До начала следующего «Сезонный» показывает обычный вид.
+  seasonal_none: Сезон не запущен. До начала следующего «Сезонный» показывает обычный вид.
   fx_presents: Подарки
-  fx_xmas_crystal: Морозный кристалл
-  fx_xmas_flurry: Легкая метель
+  fx_xmas_crystal: Кристалл инея
+  fx_xmas_flurry: Легкий снегопад
   fx_fairy_lights: Гирлянды
   fx_snowdrift: Снежный сугроб
   fx_baubles: Елочные шары
-  fx_ny_bubbles: Пузырьки
+  fx_ny_bubbles: Пузыри
   fx_confetti: Конфетти
   fx_glitter: Блестки
   fx_streamers: Серпантин
@@ -1491,15 +1491,15 @@ user_dashboard:
   fx_plum_blossom: Цветы сливы
   fx_dragon_dance: Танец дракона
   fx_eggs: Яйца
-  fx_petals: Цветение
+  fx_petals: Лепестки
   paint_season_holly: Падуб
   paint_season_candy: Леденец
   paint_season_newyear: Шампанское
   paint_season_midnight: Полночь
-  paint_season_halloween: Ночь тыкв
-  paint_season_lunar: Красно-золотой
+  paint_season_halloween: Тыквенная ночь
+  paint_season_lunar: Красно-золотая
   paint_season_jade: Нефрит
-  paint_season_easter: Рассвет на лугу
+  paint_season_easter: Утренний луг
   paint_season_spring: Весна
   paint_season_blossom: Цветение
   paint_grad: Градиент
@@ -1513,7 +1513,7 @@ user_dashboard:
   paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
-  paint_lantern: Золотой фонарь
+  paint_lantern: Фонарное золото
   paint_phosphor: Фосфор
   paint_void: Фиолетовая пустота
   element_label: Элемент
@@ -1521,11 +1521,11 @@ user_dashboard:
   el_toggle: Тумблеры панели инструментов
   el_primary: Основные кнопки
   el_nav: Нижняя навигация
-  el_pill: Таблетка профиля
+  el_pill: Таблетка аккаунта
   link_elements: Привязать к одному стилю темы
   save: Сохранить
-  unsaved: Есть несохраненные изменения
-  update_default: Обновить по умолчанию
-  updating_default: Обновление...
-  default_updated: Настройка по умолчанию обновлена.
-  default_update_failed: Не удалось обновить настройку по умолчанию.
+  unsaved: Несохраненные изменения
+  update_default: Обновить стандарт
+  updating_default: Обновление стандарта…
+  default_updated: Стандарт сайта обновлен.
+  default_update_failed: Не удалось обновить стандарт сайта.
