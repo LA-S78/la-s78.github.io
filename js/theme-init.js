@@ -251,6 +251,8 @@
     // The colour lost its Random (owner, 2026-12-04): a Random colour saved before is Match
     // page, the season's or a palette of the visitor's without the roll
     if (pool === RANDOM_PAINTS && /(^|-)random$/.test(val)) val = val === 'seasonal-random' ? 'seasonal' : val === 'custom-random' ? 'custom-first' : 'match';
+    // and so did the fill's: a Random fill is Still, a seasonal Random one the season's first
+    if (pool === RANDOM_FX && (val === 'random' || val === 'seasonal-random')) val = val === 'random' ? 'still' : 'seasonal';
     // one of the visitor's own palettes as the colouring ('custom-c1'), if it's still saved;
     // 'custom-random' rolls one of them (none saved: Match page)
     const mine = window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : [];
@@ -326,9 +328,9 @@
         if (scope === 'individual') {
           const defSlot = (siteDef.slots && siteDef.slots[s]) || { fx, paint };
           const rawSFx = localStorage.getItem(`switch-fx-${s}`) || (hasUserFx ? fx : defSlot.fx);
-          const rawSPaint = localStorage.getItem(`switch-paint-${s}`) || (hasUserPaint ? paint : defSlot.paint);
           const sFx = resolveChoice(rawSFx, fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
-          const sPaint = resolveChoice(rawSPaint, paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
+          // one colour for every element, unlocked too (owner, 2026-12-04): only the fill differs
+          const sPaint = paint;
           root.setAttribute(`data-fx-${s}`, sFx);
           root.setAttribute(`data-paint-${s}`, sPaint);
           rolls.slots[s] = { fx: sFx, paint: sPaint };

@@ -1423,7 +1423,6 @@ user_dashboard:
   fx_deep: Derin su
   fx_caustic: Kostikler
   fx_sweep: Işık süpürme
-  fx_random: Rastgele
   fx_seasonal: Mevsimsel
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
@@ -1506,7 +1505,6 @@ user_dashboard:
   el_primary: Birincil düğmeler
   el_nav: Alt navigasyon
   el_pill: Hesap hapı
-  link_elements: Tek bir tema stiline kilitle
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle

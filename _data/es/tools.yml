@@ -1423,7 +1423,6 @@ user_dashboard:
   fx_deep: Agua profunda
   fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
-  fx_random: Aleatorio
   fx_seasonal: Estacional
   fx_flame_flow: Fuego presurizado
   fx_smoke_flow: Humo presurizado
@@ -1506,7 +1505,6 @@ user_dashboard:
   el_primary: Botones principales
   el_nav: Navegación inferior
   el_pill: Pastilla de cuenta
-  link_elements: Bloquear a un estilo de tema
   save: Guardar
   unsaved: Cambios sin guardar
   update_default: Actualizar predeterminado

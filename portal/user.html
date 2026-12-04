@@ -77,7 +77,7 @@ strings: [user_dashboard]
           </div>
           <label class="site-switch ud-lock-toggle" for="ud-lock">
             <input type="checkbox" id="ud-lock" role="switch" checked>
-            <span>{{ "user_dashboard.link_elements" | t }}</span>
+            <span>{{ "user_dashboard.link_fills" | t }}</span>
           </label>
         </div>
 
@@ -930,15 +930,14 @@ strings: [user_dashboard]
     ];
     const TINTS = new Set(['light', 'dark', 'white']); // the page's accent, no tones of their own
     const SWITCH_ONLY = new Set(Object.values((window.SitePalette && window.SitePalette.BUILTIN) || {}).filter((b) => b.switchOnly).map((b) => b.paint));
-    const RANDOM_DOT = 'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)';
 
-    // Fill has two switches, Random and Seasonal, kept in one value: a choice ('still'), 'random',
-    // 'seasonal' / 'seasonal:<choice>' (js/theme-init.js), or 'seasonal-random' (a mix of the
-    // season's). Colour has Seasonal and Custom (one of the visitor's own palettes, 'custom-c1'),
-    // which exclude each other, and no Random (owner, 2026-12-04: not worth a colour that clashes
-    // with the theme); a Random colour saved before reads as Match page.
+    // Fill has a Seasonal switch: a choice ('still') or 'seasonal' / 'seasonal:<choice>'
+    // (js/theme-init.js). Colour has Seasonal and Custom (one of the visitor's own palettes,
+    // 'custom-c1'), which exclude each other. No Random on either (owner, 2026-12-04: not worth
+    // the inconsistency); a Random saved before reads as the same choice without it.
     const isCustom = (v) => /^custom-(c\d|random)$/.test(String(v));
-    const modeOf = (v) => ({ random: v === 'random' || v === 'seasonal-random' || v === 'custom-random', seasonal: String(v).startsWith('seasonal'), custom: isCustom(v) });
+    const modeOf = (v) => ({ seasonal: String(v).startsWith('seasonal'), custom: isCustom(v) });
+    const normFx = (v) => (v === 'random' ? DEFAULT.fx : v === 'seasonal-random' ? 'seasonal' : v);
     // Gradient became Match page; the Random colours went (owner, 2026-12-04)
     const normPaint = (v) => {
       if (v === 'grad' || v === 'random') return 'match';
@@ -958,7 +957,6 @@ strings: [user_dashboard]
     // What each switch goes back to when turned off: the last plain and seasonal choices
     const lastChoice = { fx: { plain: DEFAULT.fx, seasonal: 'seasonal' }, paint: { plain: DEFAULT.paint, seasonal: 'seasonal', custom: '' } };
     const remember = (kind, v) => {
-      if (modeOf(v).random) return;
       lastChoice[kind][isCustom(v) ? 'custom' : String(v).startsWith('seasonal') ? 'seasonal' : 'plain'] = v;
     };
     const flipMode = (kind, which, v) => {
@@ -966,13 +964,10 @@ strings: [user_dashboard]
       m[which] = !m[which];
       if (which === 'seasonal' && m.seasonal) m.custom = false; // one or the other
       if (which === 'custom' && m.custom) m.seasonal = false;
-      if (m.random && m.seasonal) return 'seasonal-random';
-      if (m.random && m.custom) return 'custom-random';
-      if (m.random) return 'random';
       if (m.seasonal) return lastChoice[kind].seasonal;
       if (m.custom) {
         const ids = mine().map((p) => `custom-${p.id}`);
-        return ids.includes(lastChoice[kind].custom) ? lastChoice[kind].custom : ids[0] || 'custom-random';
+        return ids.includes(lastChoice[kind].custom) ? lastChoice[kind].custom : ids[0] || 'match';
       }
       return lastChoice[kind].plain;
     };
@@ -986,8 +981,6 @@ strings: [user_dashboard]
     };
 
     const choiceLabel = (kind, v) => {
-      if (v === 'random') return t(`${kind}_random`);
-      if (v === 'seasonal-random') return `${t(`${kind}_seasonal`)} · ${t(`${kind}_random`)}`;
       if (String(v).startsWith('seasonal')) {
         const pick = seasonalPick(kind, v);
         return pick ? t(keyName(kind, pick)) : t(`${kind}_seasonal`);
@@ -1010,7 +1003,7 @@ strings: [user_dashboard]
     const hasPersonalFx = localStorage.getItem('switch-fx') !== null;
     const hasPersonalPaint = localStorage.getItem('switch-paint') !== null;
     let locked = (hasPersonalScope ? read('switch-scope', initDef.scope) : initDef.scope) !== 'individual';
-    let masterFx = hasPersonalFx ? read('switch-fx', initDef.fx) : initDef.fx;
+    let masterFx = normFx(hasPersonalFx ? read('switch-fx', initDef.fx) : initDef.fx);
     let masterPaint = normPaint(hasPersonalPaint ? read('switch-paint', initDef.paint) : initDef.paint);
 
     const elState = {};
@@ -1020,11 +1013,15 @@ strings: [user_dashboard]
       } else {
         const defSlot = (initDef.slots && initDef.slots[elKey]) || { fx: masterFx, paint: masterPaint };
         elState[elKey] = {
-          fx: read(`switch-fx-${elKey}`, hasPersonalFx ? masterFx : defSlot.fx),
-          paint: normPaint(read(`switch-paint-${elKey}`, hasPersonalPaint ? masterPaint : defSlot.paint)),
+          fx: normFx(read(`switch-fx-${elKey}`, hasPersonalFx ? masterFx : defSlot.fx)),
+          paint: masterPaint,
         };
       }
     }
+    // One colour for every element, locked or not (owner, 2026-12-04); only the fill can differ
+    const oneColour = () => {
+      for (const [elKey] of ELEMENTS) elState[elKey].paint = masterPaint;
+    };
 
     const findGroupIndex = (fillKey) => {
       const idx = FILL_GROUPS.findIndex(([, items]) => items.includes(fillKey));
@@ -1032,7 +1029,7 @@ strings: [user_dashboard]
     };
 
     let activeElIdx = 0;
-    let activeCat = findGroupIndex(masterFx === 'random' ? (root.getAttribute('data-switch-fx') || DEFAULT.fx) : masterFx);
+    let activeCat = findGroupIndex(masterFx);
     let demoToggleIdx = 0;
 
     const elTabsEl = document.getElementById('ud-el-tabs');
@@ -1153,11 +1150,7 @@ strings: [user_dashboard]
     // choice covers), "Try it" and the Fill cards take it, and the theme stays. Anything else
     // previews as the theme. The switch attributes it replaces are put back on close.
     let paintPreview = null; // { attr: previous value }
-    const paintTargets = () => {
-      const el = ELEMENTS[activeElIdx][0];
-      if (locked) return ['data-switch-paint', ...ELEMENTS.slice(1).map(([k]) => `data-paint-${k}`)];
-      return [el === 'switch' ? 'data-switch-paint' : `data-paint-${el}`];
-    };
+    const paintTargets = () => ['data-switch-paint', ...ELEMENTS.slice(1).map(([k]) => `data-paint-${k}`)];
     const startPaintPreview = () => {
       if (paintPreview) return;
       paintPreview = {};
@@ -1305,7 +1298,7 @@ strings: [user_dashboard]
         }
       } catch (e) {}
       if (masterPaint === gone) masterPaint = normPaint(siteDef().paint);
-      for (const [el] of ELEMENTS) if (elState[el].paint === gone) elState[el].paint = masterPaint;
+      oneColour();
       closeEditor();
       const c = window.themeChoice();
       if (c.mode === 'custom' && c.custom === id) {
@@ -1461,7 +1454,6 @@ strings: [user_dashboard]
 
     const resolvePreviewPair = (pair) => {
       const one = (kind, v, attr) => {
-        if (modeOf(v).random) return root.getAttribute(attr) || DEFAULT[kind];
         if (modeOf(v).seasonal) return seasonalPick(kind, v) || DEFAULT[kind];
         return v;
       };
@@ -1477,12 +1469,12 @@ strings: [user_dashboard]
           elState[elKey] = { fx: nextFx, paint: nextPaint };
         }
       } else {
+        // the fill is this element's; the colour is every element's
         const elKey = ELEMENTS[activeElIdx][0];
-        elState[elKey] = { fx: nextFx, paint: nextPaint };
-        if (elKey === 'switch') {
-          masterFx = nextFx;
-          masterPaint = nextPaint;
-        }
+        elState[elKey].fx = nextFx;
+        if (elKey === 'switch') masterFx = nextFx;
+        masterPaint = nextPaint;
+        oneColour();
       }
     };
 
@@ -1559,7 +1551,7 @@ strings: [user_dashboard]
           <span class="ud-swatch-dot" style="background:${dot}"></span><span>${esc(t(`${kind}_${mode}`))}</span>
         </button>`;
       // Random only for Fill (owner, 2026-12-04)
-      return (kind === 'fx' ? pill('random', RANDOM_DOT) : '') + pill('seasonal', SEASON_DOT) + (kind !== 'fx' ? pill('custom', CUSTOM_DOT) : '');
+      return pill('seasonal', SEASON_DOT) + (kind !== 'fx' ? pill('custom', CUSTOM_DOT) : '');
     };
 
     const renderPickers = () => {
@@ -1611,7 +1603,7 @@ strings: [user_dashboard]
       if (fxMode.seasonal) {
         const fxPick = seasonalPick('fx', rawPair.fx);
         fxStage.innerHTML = !opts.fx.length ? noSeason : `<p class="ud-season-label">${esc(t(`season_${opts.season}`))}</p><div class="ud-fx-grid">${opts.fx.map((f) => {
-          const checked = !fxMode.random && f === fxPick;
+          const checked = f === fxPick;
           return `<button type="button" class="ud-option" role="radio" data-kind="fx" data-value="seasonal:${f}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
             <span class="ud-option-name">${esc(t(keyName('fx', f)))}</span>${previewForElement(activeElKey, f, vis.paint)}</button>`;
         }).join('')}</div>`;
@@ -1654,7 +1646,7 @@ strings: [user_dashboard]
       paintOpen = false;
       if (!locked) {
         const pair = currentPair();
-        if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
+        activeCat = findGroupIndex(pair.fx);
       }
       drawAll();
     };
@@ -1668,7 +1660,7 @@ strings: [user_dashboard]
       try {
         localStorage.setItem('switch-scope', locked ? 'linked' : 'individual');
         const swFx = locked ? masterFx : elState.switch.fx;
-        const swPaint = locked ? masterPaint : elState.switch.paint;
+        const swPaint = masterPaint;
         localStorage.setItem('switch-fx', swFx);
         localStorage.setItem('switch-paint', swPaint);
         for (const [elKey] of ELEMENTS) {
@@ -1733,10 +1725,10 @@ strings: [user_dashboard]
       if (locked) {
         masterFx = elState.switch.fx;
         masterPaint = elState.switch.paint;
-        if (masterFx !== 'random') activeCat = findGroupIndex(masterFx);
+        activeCat = findGroupIndex(masterFx);
       } else {
         const pair = currentPair();
-        if (pair.fx !== 'random') activeCat = findGroupIndex(pair.fx);
+        activeCat = findGroupIndex(pair.fx);
       }
       drawAll();
     });
@@ -1753,7 +1745,7 @@ strings: [user_dashboard]
       remember(kind, value);
       const nextFx = kind === 'fx' ? value : pair.fx;
       const nextPaint = kind === 'paint' ? value : pair.paint;
-      if (kind === 'fx' && !modeOf(value).random && !modeOf(value).seasonal) activeCat = findGroupIndex(value);
+      if (kind === 'fx' && !modeOf(value).seasonal) activeCat = findGroupIndex(value);
       setPair(nextFx, nextPaint);
       edited = true;
       statusEl.textContent = t('unsaved');
@@ -1810,18 +1802,19 @@ strings: [user_dashboard]
         statusEl.textContent = t('not_saved');
       }
       locked = def.scope !== 'individual';
-      masterFx = def.fx || DEFAULT.fx;
+      masterFx = normFx(def.fx || DEFAULT.fx);
       masterPaint = normPaint(def.paint || DEFAULT.paint);
       for (const [elKey] of ELEMENTS) {
         if (elKey === 'switch') {
           elState[elKey] = { fx: masterFx, paint: masterPaint };
         } else {
           const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
-          elState[elKey] = { fx: sp.fx || masterFx, paint: sp.paint || masterPaint };
+          elState[elKey] = { fx: normFx(sp.fx || masterFx), paint: masterPaint };
         }
       }
+      paintOpen = false;
       activeElIdx = 0;
-      activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
+      activeCat = findGroupIndex(masterFx);
       if (window.applySwitchPrefs) window.applySwitchPrefs();
       drawAll();
     });
@@ -1833,7 +1826,7 @@ strings: [user_dashboard]
         if (!hasStewardAccess()) return;
         const pass = localStorage.getItem('auth-session');
         const swFx = locked ? masterFx : elState.switch.fx;
-        const swPaint = locked ? masterPaint : elState.switch.paint;
+        const swPaint = masterPaint;
         const slotsPayload = {};
         for (const [elKey] of ELEMENTS) {
           if (elKey === 'switch') continue;
@@ -1883,18 +1876,18 @@ strings: [user_dashboard]
         // Not over choices made meanwhile, saved or not
         if (!def || edited || localStorage.getItem('switch-fx') !== null) return;
         locked = def.scope !== 'individual';
-        masterFx = def.fx || DEFAULT.fx;
+        masterFx = normFx(def.fx || DEFAULT.fx);
         masterPaint = normPaint(def.paint || DEFAULT.paint);
         for (const [elKey] of ELEMENTS) {
           if (elKey === 'switch') {
             elState[elKey] = { fx: masterFx, paint: masterPaint };
           } else {
             const sp = (def.slots && def.slots[elKey]) || { fx: masterFx, paint: masterPaint };
-            elState[elKey] = { fx: sp.fx || masterFx, paint: normPaint(sp.paint || masterPaint) };
+            elState[elKey] = { fx: normFx(sp.fx || masterFx), paint: masterPaint };
           }
         }
         paintOpen = false;
-        activeCat = findGroupIndex(masterFx === 'random' ? DEFAULT.fx : masterFx);
+        activeCat = findGroupIndex(masterFx);
         drawAll();
       });
     }

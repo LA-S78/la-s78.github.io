@@ -1400,10 +1400,11 @@ sheet_list:
   linked: "{tab}, cells {range}"
 
 user_dashboard:
+  link_fills: "Same fill on all"
   appearance_about: "Two parts, both kept on this device. Site theme colours every page and changes straight away. Buttons & switches styles the controls themselves: their colour and the moving fill they show when on; press Save to keep it."
   group_theme: "Site theme"
   group_style: "Buttons & switches"
-  style_note: "How switches, toggles, buttons and tabs look when they're on. Lock them to one style, or unlock to style each on its own."
+  style_note: "How switches, toggles, buttons and tabs look when they're on. The colour applies to all of them; unlock the fill to give each its own."
   seasonal_short: "Decorations and themes for Christmas, Halloween and other seasons."
   season_preview_short: "Shows a season in this tab only. Press Stop to end it."
   paint_match_theme: "Match theme"
@@ -1508,7 +1509,6 @@ user_dashboard:
   fx_deep: "Deep water"
   fx_caustic: "Caustics"
   fx_sweep: "Light sweep"
-  fx_random: "Random"
   fx_seasonal: "Seasonal"
   fx_flame_flow: "Pressurised Fire"
   fx_smoke_flow: "Pressurised Smoke"
@@ -1591,7 +1591,6 @@ user_dashboard:
   el_primary: "Primary buttons"
   el_nav: "Bottom nav"
   el_pill: "Account pill"
-  link_elements: "Lock to one theme style"
   save: "Save"
   unsaved: "Unsaved changes"
   update_default: "Update Default"

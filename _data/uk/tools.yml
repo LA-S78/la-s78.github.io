@@ -1437,7 +1437,6 @@ user_dashboard:
   fx_deep: Глибока вода
   fx_caustic: Каустика
   fx_sweep: Світловий спалах
-  fx_random: Випадково
   fx_seasonal: Сезонно
   fx_flame_flow: Стиснутий вогонь
   fx_smoke_flow: Стиснутий дим
@@ -1520,7 +1519,6 @@ user_dashboard:
   el_primary: Основні кнопки
   el_nav: Нижня навігація
   el_pill: Таблетка акаунту
-  link_elements: Прив'язати до одного стилю теми
   save: Зберегти
   unsaved: Незбережені зміни
   update_default: Оновити за замовчуванням

@@ -1423,7 +1423,6 @@ user_dashboard:
   fx_deep: Acqua profonda
   fx_caustic: Caustica
   fx_sweep: Scansione luce
-  fx_random: Casuale
   fx_seasonal: Stagionale
   fx_flame_flow: Fuoco in pressione
   fx_smoke_flow: Fumo in pressione
@@ -1506,7 +1505,6 @@ user_dashboard:
   el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca su uno stile di tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
