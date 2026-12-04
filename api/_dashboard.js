@@ -458,8 +458,9 @@ export function cleanWidget(input, { actor = '', now = new Date().toISOString() 
  * request): the tools always come first, then the charts (Alliance growth and the alliance's
  * own charts); cards move only within their group.
  */
-export const BUILT_INS = Object.freeze(['rewards', 'caravan', 'roster', 'growth']);
-export const TOOL_KEYS = Object.freeze(['rewards', 'caravan', 'roster']);
+export const BUILT_INS = Object.freeze(['rewards', 'caravan', 'roster', 'migration', 'growth']);
+// 'migration': the server migration tool's tables shared with the alliance (officers only)
+export const TOOL_KEYS = Object.freeze(['rewards', 'caravan', 'roster', 'migration']);
 export const groupOf = (key) => (TOOL_KEYS.includes(key) ? 'tools' : 'charts');
 
 /**

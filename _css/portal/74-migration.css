@@ -292,6 +292,55 @@ th[aria-sort] .mg-sort {
   border-radius: 6px;
 }
 
+/* Sharing: three choices, the alliance picker beside "One alliance" */
+.mg-share-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
+}
+.mg-share-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.mg-share-one {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+/* The site dropdown takes the width it's given (contain: inline-size), so give it one */
+.mg-share-one .site-select,
+.mg-share-one select {
+  width: min(260px, 70vw);
+}
+.mg-shared {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 0;
+}
+
+/* On the dashboard: the card is the box, so the tables sit straight in it, a rule between */
+.dash-migration .mg-table {
+  margin-top: 0.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.dash-migration .mg-table + .mg-table {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-color);
+}
+.dash-migration .mg-status {
+  margin: 0.35rem 0 0;
+}
+
 /* The sheet picker's extra columns (js/sheet-list.js, opts.extras) */
 .sl-extras {
   margin: 0.6rem 0;

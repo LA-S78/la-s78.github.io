@@ -32,7 +32,7 @@ import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
-import { migrationSteward } from './_migration.js';
+import { migrationForAlliance, migrationSteward } from './_migration.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -262,6 +262,13 @@ async function respond(req, res) {
       canRemove:
         steward || (session.role === 'R5' && findAllianceKey(alliances, session.alliance) === tag),
     };
+    // The server migration tool's tables a Steward shared with this alliance (read only,
+    // only the columns ticked for officers; api/_migration.js). Left out when none is.
+    const allianceId = allianceByTag(readRegister(gist), tag)?.id;
+    const migration = allianceId
+      ? await migrationForAlliance(gist, allianceId).catch(() => [])
+      : [];
+    if (migration.length) body.migration = migration;
     body.rewards = rewardStatus({
       tag,
       rewardsData: gistJson(gist, 'rewards-data.json'),
