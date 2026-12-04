@@ -1,0 +1,334 @@
+/* ==========================================================================
+   The server migration tool (js/migration.js; owner request, 2026-12-04): on the Steward
+   page, and (step 3) as a card on the dashboards of alliances it's shared with
+   ========================================================================== */
+
+/* On the Steward page: the whole width, under the player lookup */
+.st-migration {
+  grid-column: 1 / -1;
+}
+
+.mg-tool-head,
+.mg-table-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mg-tool-head::-webkit-details-marker,
+.mg-table-head::-webkit-details-marker {
+  display: none;
+}
+.mg-tool-head h3 {
+  margin: 0;
+}
+.mg-chev {
+  display: inline-flex;
+  margin-left: auto;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+.mg-chev svg {
+  width: 16px;
+  height: 16px;
+}
+details:not([open]) > summary > .mg-chev {
+  transform: rotate(-90deg);
+}
+.mg-tool-head:focus-visible,
+.mg-table-head:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.mg-tool[open] > .mg-tool-head {
+  margin-bottom: 0.4rem;
+}
+
+/* Each table: a group with a line round it (no box in a box: the card is the box) */
+.mg-table {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.7rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+.mg-table-title {
+  font-weight: 700;
+  color: var(--heading-color, var(--accent-text));
+}
+.mg-count {
+  color: var(--text-muted);
+}
+.mg-table[open] > .mg-table-head {
+  margin-bottom: 0.5rem;
+}
+
+.mg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.mg-search {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text-main);
+  background: var(--overlay-5);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+.mg-error,
+.mg-note:not(:empty) {
+  color: var(--text-main);
+}
+
+/* The table: scrolls sideways on phones, the player column stays put */
+.mg-scroll {
+  margin-top: 0.4rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.mg-grid {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+.mg-grid th,
+.mg-grid td {
+  font-family: inherit;
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+.mg-grid tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.mg-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface-raised, var(--card-bg-solid));
+}
+.mg-grid tbody th,
+.mg-grid thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface-raised, var(--card-bg-solid));
+  font-weight: normal;
+}
+.mg-grid tbody td {
+  background: var(--surface-inset, var(--bg-color));
+}
+.mg-grid tbody tr:hover > * {
+  background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-inset, var(--bg-color)));
+}
+.mg-grid tbody tr:hover > th {
+  background: color-mix(
+    in srgb,
+    var(--accent-color) 10%,
+    var(--surface-raised, var(--card-bg-solid))
+  );
+}
+.mg-grid tr.is-unknown > th strong {
+  color: var(--text-muted);
+}
+.mg-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mg-sort:hover,
+th[aria-sort] .mg-sort {
+  color: var(--text-main);
+}
+.mg-sort:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.mg-arrow {
+  font-size: 0.65rem;
+}
+.mg-empty {
+  padding: 14px;
+  text-align: center;
+  color: var(--text-muted);
+}
+.mg-player {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+}
+.mg-player > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+.mg-player strong {
+  color: var(--text-main);
+}
+.mg-player small,
+.mg-grid small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.mg-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.mg-was {
+  display: inline-block;
+  margin-right: 8px;
+}
+
+/* Settings: the sheet and the columns, under a rule rather than in a box */
+.mg-settings {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.6rem 0 0.2rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+.mg-settings[hidden] {
+  display: none;
+}
+.mg-set + .mg-set {
+  margin-top: 0.8rem;
+}
+.mg-set h4 {
+  margin: 0 0 0.2rem;
+  font-size: 0.85rem;
+}
+.mg-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+.mg-picker {
+  margin-top: 0.6rem;
+}
+.mg-cols {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.mg-cols li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--overlay-5);
+}
+.mg-cols li.is-fixed {
+  color: var(--text-muted);
+}
+.mg-col-name {
+  flex: 1 1 140px;
+  min-width: 0;
+  font-size: 0.86rem;
+  color: var(--text-main);
+}
+.mg-col-name small,
+.mg-cols li.is-fixed small {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.mg-officers {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.mg-col-moves {
+  display: inline-flex;
+  gap: 4px;
+}
+.mg-col-moves .dash-icon-btn {
+  min-width: 30px;
+  min-height: 30px;
+  font-size: 0.7rem;
+}
+.mg-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.mg-add select {
+  padding: 5px 8px;
+  font: inherit;
+  color: var(--text-main);
+  background: var(--nav-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+/* The sheet picker's extra columns (js/sheet-list.js, opts.extras) */
+.sl-extras {
+  margin: 0.6rem 0;
+  padding: 0;
+  border: 0;
+}
+.sl-extras legend {
+  padding: 0;
+  margin-bottom: 0.3rem;
+}
+.sl-extra-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.sl-extra {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+/* Phones: the player column wraps instead of taking most of the width */
+@media (max-width: 600px) {
+  .mg-grid tbody th,
+  .mg-grid thead th:first-child {
+    min-width: 150px;
+    max-width: 150px;
+    white-space: normal;
+  }
+  .mg-player {
+    min-width: 0;
+    gap: 6px;
+  }
+  .mg-player > span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
