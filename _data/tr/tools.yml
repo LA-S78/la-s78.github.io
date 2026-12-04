@@ -1329,41 +1329,41 @@ sheet_list:
   linked: "{tab}, {range} hücreleri"
 user_dashboard:
   page_title: Kullanıcı Paneli
-  intro: Sitenin bu cihazda kayıtlı olan kendi ayarlarınız.
+  intro: Bu cihazda kayıtlı olan site ayarlarınız.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitenin anahtarları ve düğmeleri açıkken nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
+  appearance_intro: 'Sitenin anahtarları ve düğmeleri açık olduğunda nasıl göründüğü: hareketli dolgu ve rengi. Bu cihazda kayıtlıdır.'
   seasonal_themes: Sezonluk temalar
-  seasonal_note: Noel, Cadılar Bayramı ve diğer sezonlarda site süslenir ve sezonluk bir temaya geçebilir. Sezon bittiğinde kendi temanız geri gelir.
+  seasonal_note: Noel, Cadılar Bayramı ve diğer sezonlarda site özel bir görünüme bürünür ve sezonluk bir temaya geçebilir. Sezon bittiğinde kendi temanız geri gelir.
   season_preview: Bir sezonu önizle
-  season_preview_note: Sadece sorumlular için. Ziyaretçilerin göreceği gibi, kimsenin ayarlarını değiştirmeden, bu sekmede bir sezonun süslemelerini ve temasını gösterir. Sekmeyi kapattığınızda veya Durdur'a bastığınızda sona erer.
+  season_preview_note: Sadece sorumlular için. Kimsenin ayarlarını değiştirmeden, ziyaretçilerin göreceği gibi bu sekmede bir sezonun süslemelerini ve temasını gösterir. Sekmeyi kapattığınızda veya Durdur düğmesine bastığınızda sona erer.
   season_preview_off: Yok
   season_preview_badge: 'Sezon önizlemesi: {season}'
   season_preview_stop: Durdur
   season_christmas: Noel
-  season_newyear: Yılbaşı Gecesi
+  season_newyear: Yılbaşı
   season_halloween: Cadılar Bayramı
-  season_anniversary: Sunucu yıl dönümü
+  season_anniversary: Sunucu yıldönümü
   season_lunar: Ay Yeni Yılı
   season_easter: Paskalya
   try_it: Dene
   fill: Dolgu
   colour: Renk
   theme: Tema
-  theme_note: Sitenin renkleri. Bu cihazda hemen değişir.
+  theme_note: Sitenin renkleri. Bu cihazda anında değişiklik yapar.
   theme_random: Rastgele
   theme_seasonal: Sezonluk
-  theme_seasonal_none: 'Hiçbir sezon aktif değil: bir sonrakine kadar günlük temanız kullanılır.'
+  theme_seasonal_none: 'Şu an bir sezon yok: bir sonrakine kadar günlük temanız kullanılır.'
   theme_custom: Özel
-  theme_custom_none: 'Henüz bir palet yapmadınız: yapana kadar günlük temanız kullanılır.'
+  theme_custom_none: 'Henüz bir palet oluşturmadınız: oluşturana kadar günlük temanız kullanılır.'
   pal_new: Yeni palet
-  pal_edit_named: "{name} öğesini düzenle"
+  pal_edit_named: "{name} düzenle"
   pal_editor_new: Yeni palet
   pal_editor_edit: Paleti düzenle
-  pal_preview_note: Siz düzenlerken tüm sayfa paletinizi gösterir. 3 taneye kadar saklayın.
+  pal_preview_note: Siz düzenlerken tüm sayfa paletinizi gösterir. En fazla 3 adet saklayabilirsiniz.
   pal_name: İsim
   pal_name_default: Paletim {n}
   pal_start: Şundan başla
@@ -1376,24 +1376,24 @@ user_dashboard:
   pal_hi_hint: Anahtarlardaki ikinci renk
   pal_trim: Kenar
   pal_trim_hint: Anahtarlardaki üçüncü renk
-  pal_bg_dark: 'Metnin kolay okunması için arka planlar koyu tutulur: bu {hex} olarak görünür.'
+  pal_bg_dark: 'Metnin kolay okunabilmesi için arka planlar koyu tutulur: bu {hex} olarak görünür.'
   pal_tones: Ton sırası
-  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 şerittir. Gradyan, yukarıda 2''den aşağıda 1''e kadar çalışır.'
+  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 kurdele, 3 şerittir. Gradyan, üstte 2''den altta 1''e doğru ilerler.'
   pal_slot_1: Kutu
-  pal_slot_2: Fiyonk
+  pal_slot_2: Kurdele
   pal_slot_3: Şerit
-  pal_swap: "{a} ve {b} öğesini değiştir"
+  pal_swap: "{a} ile {b} değiştir"
   pal_gradient: Gradyan
   pal_save: Paleti kaydet
   pal_cancel: İptal
   pal_delete: Sil
   pal_delete_confirm: Tamamen silinsin mi?
-  theme_default: Veba
+  theme_default: Plague
   theme_sanctuary: Sığınak
   theme_miasma: Miasma
   theme_frost: Don
   theme_holly: Çobanpüskülü
-  theme_candy: Şeker Çubuk
+  theme_candy: Şeker Çubuğu
   theme_champagne: Şampanya
   theme_midnight: Gece Yarısı
   theme_silver: Gümüş
@@ -1410,58 +1410,58 @@ user_dashboard:
   reset: Varsayılan
   saved: Bu cihazda kaydedildi.
   not_saved: Bu tarayıcı sitenin bunu kaydetmesine izin vermedi.
-  fx_still: Durağan
+  fx_still: Hareketsiz
   fx_bubbles: Baloncuklar
   fx_heartbeat: Kalp atışı
-  fx_settle: Yerleşme
-  fx_filament: Fener filamenti
+  fx_settle: Çökme
+  fx_filament: Fener filamanı
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
   fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostikler
+  fx_caustic: Kostik
   fx_sweep: Işık süpürme
   fx_random: Rastgele
   fx_seasonal: Sezonluk
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
-  fx_ember_swirl: Dönen Közler
-  fx_flurry: Hafif Kar Yağışı
-  fx_blizzard: Tipi
+  fx_ember_swirl: Dönen Korlar
+  fx_flurry: Hafif Kar Tipi
+  fx_blizzard: Kar Fırtınası
   fx_crystal: Don Kristali
-  fx_drift: Kar Yığını
+  fx_drift: Toz Kar
   fx_radar: Radar Sinyali
-  fx_spores: Veba Sporları
+  fx_spores: Plague Sporları
   fx_static: Radyo Statik
   fx_molten: Erimiş
   fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
-  group_tactical: Taktik & Veba
+  group_tactical: Taktik & Plague
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
   group_water: Temeller & Su
   paint_random: Rastgele
   paint_seasonal: Sezonluk
-  paint_custom: "Özel"
-  paint_custom_none: "Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun."
-  paint_match: "Sayfaya uygun"
-  paint_plague: "Veba"
-  paint_sanctuary: "Sığınak"
-  paint_miasma: "Miasma"
-  paint_switch_only: "Yalnızca anahtarlar"
-  seasonal_none: Hiçbir sezon aktif değil. Bir sonrakine kadar Sezonluk, sade görünümü gösterir.
+  paint_custom: Özel
+  paint_custom_none: 'Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun.'
+  paint_match: Sayfayla eşle
+  paint_plague: Plague
+  paint_sanctuary: Sığınak
+  paint_miasma: Miasma
+  paint_switch_only: Sadece anahtarlar
+  seasonal_none: Şu an bir sezon yok. Bir sonrakine kadar Sezonluk düz görünümü gösterir.
   fx_presents: Hediyeler
   fx_xmas_crystal: Don Kristali
-  fx_xmas_flurry: Hafif Kar Yağışı
+  fx_xmas_flurry: Hafif Kar Tipi
   fx_fairy_lights: Peri Işıkları
-  fx_snowdrift: Kar Yığını
+  fx_snowdrift: Kar yığını
   fx_baubles: Süsler
   fx_ny_bubbles: Baloncuklar
   fx_confetti: Konfeti
   fx_glitter: Sim
-  fx_streamers: Pankartlar
+  fx_streamers: Yılbaşı süsleri
   fx_stars: Yıldızlar
   fx_candy: Şeker çizgileri
   fx_fireworks: Havai fişekler
@@ -1478,7 +1478,7 @@ user_dashboard:
   fx_eggs: Yumurtalar
   fx_petals: Çiçek
   paint_season_holly: Çobanpüskülü
-  paint_season_candy: Şeker Çubuk
+  paint_season_candy: Şeker Çubuğu
   paint_season_newyear: Şampanya
   paint_season_midnight: Gece Yarısı
   paint_season_halloween: Balkabağı Gecesi
@@ -1493,7 +1493,7 @@ user_dashboard:
   paint_white: Beyaz
   paint_blue: Ark Mavisi
   paint_blood: Kan kırmızısı
-  paint_ember: Köz Turuncusu
+  paint_ember: Kor Turuncusu
   paint_smoke: Kül & Duman
   paint_frost_blue: Don Mavisi
   paint_silver: Buz Gümüşü
@@ -1504,10 +1504,10 @@ user_dashboard:
   element_label: Öğe
   el_switch: Anahtarlar
   el_toggle: Araç çubuğu düğmeleri
-  el_primary: Ana düğmeler
+  el_primary: Birincil düğmeler
   el_nav: Alt gezinme
-  el_pill: Hesap hapı
-  link_elements: Bir tema stiline kilitle
+  el_pill: Hesap kapsülü
+  link_elements: Tek bir tema stiline kilitle
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle
