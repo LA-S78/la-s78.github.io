@@ -153,6 +153,10 @@
       '--text-muted': mix(text, bg, 0.69),
       '--accent-color': accent,
       '--accent-text': set(accent, { L: Math.min(0.92, toLch(accent)[0] + 0.07), Cx: 0.62 }),
+      // the header's second colour: the lantern glow's outer ring and every third mote take the
+      // base tone (the main colour, unless the tone order puts another first: Halloween's purple)
+      '--glow-second': triple(tones(p).base),
+      '--mote-second': set(tones(p).base, { Lmin: 0.72 }),
       // T10 calculator links: steel blue everywhere, a warm silver on blue pages where blue
       // would sink into the background (owner, 2026-12-03)
       ...(isBlue(p) ? { '--line-color': '#8a8170', '--node-border': '#d6c7a1' } : {}),

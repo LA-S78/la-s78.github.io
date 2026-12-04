@@ -119,7 +119,3 @@
 /* The themes (page colours, lantern, status bar) are palettes: js/palette.js, generated into
    87-palettes.css by tools/palettes/build.mjs. */
 
-/* Halloween's second colour, for the lantern glow (25-atmospherics-effects.css) */
-html[data-theme="halloween"] {
-  --hw-purple: 150, 70, 210;
-}
