@@ -10,7 +10,7 @@
   width: 100%;
   height: calc(90px + env(safe-area-inset-top)) !important;
   min-height: calc(90px + env(safe-area-inset-top)) !important;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--trim-soft, var(--border-color));
   background-color: var(--nav-bg);
   z-index: 200;
   background-image: radial-gradient(
@@ -183,8 +183,8 @@ html.kb-open footer {
   white-space: nowrap;
 }
 .nav-item.active {
-  color: var(--accent-text);
-  border-color: color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
+  color: var(--heading-color, var(--accent-text));
+  border-color: var(--trim-soft, color-mix(in srgb, var(--accent-color) 55%, var(--border-color)));
   background-color: color-mix(in srgb, var(--accent-color) 16%, var(--surface-card));
 }
 .nav-icon-svg {

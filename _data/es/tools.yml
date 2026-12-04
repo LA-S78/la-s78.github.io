@@ -1377,9 +1377,9 @@ user_dashboard:
   pal_bg: Fondo
   pal_bg_hint: La página detrás de todo
   pal_hi: Resaltado
-  pal_hi_hint: El segundo color en los interruptores
+  pal_hi_hint: "Realces de los interruptores y, si es un color intenso, los títulos"
   pal_trim: Borde
-  pal_trim_hint: El tercer color en los interruptores
+  pal_trim_hint: "Ribete de los interruptores y las líneas y bordes de la página"
   pal_bg_dark: 'Los fondos se mantienen oscuros para que el texto sea fácil de leer: este se muestra como {hex}.'
   pal_tones: Orden de tonos
   pal_tones_note: 'Qué color va en qué lugar en el relleno de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde el 2 en la parte superior hasta el 1 en la inferior.'

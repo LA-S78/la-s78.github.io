@@ -1377,9 +1377,9 @@ user_dashboard:
   pal_bg: Arrière-plan
   pal_bg_hint: La page derrière tout le reste
   pal_hi: Surlignage
-  pal_hi_hint: La deuxième couleur dans les interrupteurs
+  pal_hi_hint: "Reflets des interrupteurs et, si elle est vive, les titres"
   pal_trim: Bordure
-  pal_trim_hint: La troisième couleur dans les interrupteurs
+  pal_trim_hint: "Liseré des interrupteurs, et les lignes et bordures de la page"
   pal_bg_dark: 'Les arrière-plans restent sombres pour que le texte reste lisible : celui-ci apparaît en {hex}.'
   pal_tones: Ordre des tons
   pal_tones_note: 'Quelle couleur va où dans le remplissage des interrupteurs. Dans Cadeaux : 1 est la boîte, 2 le nœud, 3 le ruban. Le dégradé va de 2 en haut à 1 en bas.'

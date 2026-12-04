@@ -1377,9 +1377,9 @@ user_dashboard:
   pal_bg: Hintergrund
   pal_bg_hint: Die Seite hinter allem
   pal_hi: Highlight
-  pal_hi_hint: Die zweite Farbe in den Schaltern
+  pal_hi_hint: "Schalter-Akzente und, wenn sie kräftig ist, Überschriften"
   pal_trim: Akzent
-  pal_trim_hint: Die dritte Farbe in den Schaltern
+  pal_trim_hint: "Schalter-Besatz sowie Linien und Ränder der Seite"
   pal_bg_dark: 'Hintergründe bleiben dunkel, damit der Text gut lesbar ist: Dieser wird als {hex} angezeigt.'
   pal_tones: Farbton-Reihenfolge
   pal_tones_note: 'Welche Farbe kommt wohin in die Schalterfüllung? Bei Geschenken: 1 ist die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf geht von 2 oben bis 1 unten.'

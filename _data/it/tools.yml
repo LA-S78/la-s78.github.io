@@ -1377,9 +1377,9 @@ user_dashboard:
   pal_bg: Sfondo
   pal_bg_hint: La pagina dietro tutto
   pal_hi: Evidenziato
-  pal_hi_hint: Il secondo colore negli interruttori
+  pal_hi_hint: "Risalti degli interruttori e, se è un colore deciso, i titoli"
   pal_trim: Bordo
-  pal_trim_hint: Il terzo colore negli interruttori
+  pal_trim_hint: "Bordo degli interruttori, e le linee e i bordi della pagina"
   pal_bg_dark: 'Gli sfondi sono mantenuti scuri affinché il testo rimanga facile da leggere: questo viene mostrato come {hex}.'
   pal_tones: Ordine toni
   pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente va dal 2 in alto all''1 in basso.'

@@ -464,8 +464,8 @@ dialog.auth-modal[open] {
 }
 .content-pane h2:first-child {
   font-size: 1.2rem;
-  color: var(--accent-color);
-  border-bottom: 2px solid var(--border-color) !important;
+  color: var(--heading-color, var(--accent-color));
+  border-bottom: 2px solid var(--trim-line, var(--border-color)) !important;
   padding-bottom: 10px;
   margin-bottom: 20px;
 }
