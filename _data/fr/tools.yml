@@ -1364,6 +1364,9 @@ user_dashboard:
   pal_editor_new: Nouvelle palette
   pal_editor_edit: Modifier la palette
   pal_preview_note: La page entière affiche votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
+  pal_for_theme: "Enregistrer en fait votre thème."
+  pal_for_paint: "Enregistrer en fait la couleur de vos interrupteurs (puis appuyez sur Enregistrer en bas pour la garder)."
+  pal_for_edit: "Enregistrer la met à jour partout où vous l'utilisez."
   pal_name: Nom
   pal_name_default: Ma palette {n}
   pal_start: Démarrer depuis

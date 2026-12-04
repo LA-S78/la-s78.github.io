@@ -1364,6 +1364,9 @@ user_dashboard:
   pal_editor_new: Nuova palette
   pal_editor_edit: Modifica palette
   pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_for_theme: "Salva la rende il tuo tema."
+  pal_for_paint: "Salva la rende il colore dei tuoi interruttori (poi premi Salva in basso per mantenerla)."
+  pal_for_edit: "Salva la aggiorna ovunque la usi."
   pal_name: Nome
   pal_name_default: La mia palette {n}
   pal_start: Inizia da

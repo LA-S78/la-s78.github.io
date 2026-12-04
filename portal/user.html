@@ -545,6 +545,7 @@ strings: [user_dashboard]
     border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
     border-radius: 12px;
   }
+  .ud-pal { scroll-margin-top: calc(100px + env(safe-area-inset-top)); scroll-margin-bottom: 90px; } /* clear of the header and footer */
   .ud-pal[hidden] { display: none; }
   .ud-pal-head .ud-sub { margin: 0 0 2px; }
   .ud-pal-head .ud-note { margin: 0 0 10px; font-size: 0.8rem; }
@@ -1066,7 +1067,7 @@ strings: [user_dashboard]
       palEl.innerHTML = `
         <div class="ud-pal-head">
           <h4 class="ud-sub" id="ud-pal-title">${esc(t(editing.id ? 'pal_editor_edit' : 'pal_editor_new'))}</h4>
-          <p class="ud-note">${esc(t('pal_preview_note'))}</p>
+          <p class="ud-note">${esc(t('pal_preview_note'))} ${esc(t(editing.id ? 'pal_for_edit' : editing.use === 'paint' ? 'pal_for_paint' : 'pal_for_theme'))}</p>
         </div>
         <div class="ud-pal-fields">
           <label class="ud-pal-field"><span>${esc(t('pal_name'))}</span>
@@ -1110,10 +1111,13 @@ strings: [user_dashboard]
       const start = saved || fromCustom || PAL.BUILTIN[fromKey || 'plague'];
       editing = { id: saved ? id : null, name: saved ? saved.name : '', ...colourOf(start), was, use };
       deleteArmed = false;
+      // it opens under the section it was opened from: the Colour cards, or Theme's
+      const home = document.getElementById(use === 'paint' ? 'ud-paint' : 'ud-theme');
+      if (home && palEl.previousElementSibling !== home) home.after(palEl);
       drawEditor();
       palEl.hidden = false;
       drawTheme();
-      palEl.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      palEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
       palEl.querySelector('#ud-pal-name').focus({ preventScroll: true });
     };
     const closeEditor = () => {
