@@ -285,6 +285,11 @@ svg #layer1 path:hover {
   border-radius: 4px;
   padding: 2px;
 }
+/* The toolbar is drawn in the nav colour, so its switches go raised rather than nav on nav
+   (owner, 2026-12-04: they lost their edges, worst in full screen) */
+.map-controls .segmented-control {
+  background: var(--surface-raised, var(--card-bg-solid));
+}
 
 .toggle-btn {
   padding: 0.25rem 0.65rem;

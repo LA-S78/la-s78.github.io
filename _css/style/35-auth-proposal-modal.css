@@ -455,7 +455,7 @@ dialog.auth-modal[open] {
 }
 /* Inside an inset area the controls go back to raised: anything drawn in the nav colour
    (tabs, pills, inputs) would be dark on dark there (owner, 2026-12-04: nesting alternates) */
-.ud-card,
+.ud-group,
 .ops-override-box {
   --nav-bg: var(--surface-raised, var(--card-bg-solid));
   --surface-dark: var(--surface-raised, var(--card-bg-solid));
