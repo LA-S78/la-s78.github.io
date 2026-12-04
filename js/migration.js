@@ -382,6 +382,16 @@
   // ---- The dashboard's card (officers of an alliance a table is shared with; read only) ----
 
   const cardState = new WeakMap();
+  // Which of the card's tables are closed, kept on this device like the Steward page's
+  // (owner report, 2026-12-04: they opened again on every visit)
+  const CARD_FOLD_KEY = 'dash-migration-open';
+  function cardOpen() {
+    try {
+      return JSON.parse(localStorage.getItem(CARD_FOLD_KEY) || '{}') || {};
+    } catch {
+      return {};
+    }
+  }
 
   /**
    * Draws the shared tables into `el` (the card's body): [{ table, columns, rows, sheetAt }]
@@ -399,6 +409,22 @@
         st.view[tb].filter = s.value;
         drawCardRows(el, st, tb);
       });
+      // 'toggle' doesn't bubble: caught on the way down
+      el.addEventListener(
+        'toggle',
+        (e) => {
+          const d = e.target;
+          if (!d.matches?.('details.mg-table[data-table]')) return;
+          const open = cardOpen();
+          open[d.dataset.table] = d.open;
+          try {
+            localStorage.setItem(CARD_FOLD_KEY, JSON.stringify(open));
+          } catch {
+            /* private mode: not remembered */
+          }
+        },
+        true,
+      );
       el.addEventListener('click', (e) => {
         const b = e.target.closest('.mg-sort');
         if (!b) return;
@@ -412,10 +438,13 @@
     // Drawn again while one is fullscreen (new data): the new one stays fullscreen
     const wasFull = full && el.contains(full) ? full.dataset.table : null;
     tables.forEach((d) => (st.view[d.table] = st.view[d.table] || { sort: null, filter: '' }));
+    const open = cardOpen();
     el.innerHTML = tables
       .map((d) => {
         const v = st.view[d.table];
-        return `<details class="mg-table" data-table="${esc(d.table)}" open>
+        // Shown fullscreen: open whatever was remembered
+        const shut = open[d.table] === false && wasFull !== d.table;
+        return `<details class="mg-table" data-table="${esc(d.table)}"${shut ? '' : ' open'}>
           <summary class="mg-table-head"><span class="mg-table-title">${esc(L(`table_${d.table}`))}</span><small class="mg-count">${esc(LN('players', d.rows.length))}</small><span class="mg-chev" aria-hidden="true">${ic('chevron')}</span></summary>
           <div class="mg-bar"><input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}">${fullButton(false)}</div>
           <p class="dash-muted dash-small mg-status">${esc(L('card_read', { when: when(d.sheetAt) || '—' }))}</p>
