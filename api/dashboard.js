@@ -32,7 +32,7 @@ import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
-import { migrationForAlliance, migrationSteward } from './_migration.js';
+import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -204,6 +204,17 @@ async function respond(req, res) {
   // alliance members' Sanctuaries are. Leaders only, their own alliance only (Stewards: the
   // alliance asked for); from the roster's lookup, so no extra tracker requests.
   if (req.query?.positions) return memberPositions(res, { gist, tag, alliances, access });
+
+  // The migration tool's coordinates (owner request, 2026-12-04): where a table's player is on
+  // their server, and their alliance there, for the map page (api/_migration.js)
+  if (req.query?.['migration-map']) {
+    return migrationMap(req, res, {
+      gist,
+      steward,
+      leader: access.leader,
+      allianceId: allianceByTag(readRegister(gist), tag)?.id,
+    });
+  }
 
   const body = {
     viewer: { name: session.name || '', tier: access.tier, canNominate: access.canNominate },

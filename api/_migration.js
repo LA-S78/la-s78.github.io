@@ -34,7 +34,7 @@ import { put, get } from '@vercel/blob';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import { isSteward } from './_stewards.js';
 import { onMap, readRegister } from './_alliance_register.js';
-import { fetchPlayer, trackerConfigured } from './_tracker.js';
+import { fetchAllianceOn, fetchPlayer, trackerConfigured } from './_tracker.js';
 import { fetchSourceTable, fetchSheetTabs, fetchSheetGrid } from './_google_source.js';
 import { sameHeading, sheetCallAllowed } from './_sheet_list.js';
 import { say } from './_messages.js';
@@ -51,6 +51,10 @@ export const FRESH_FOR_MIN = 60;
 export const DAILY_MAX = 400;
 /** The tracker's own count: the tool stops while fewer than this are left today. */
 export const KEEP_SPARE = 150;
+/** Another server's alliance on the map: kept this long, and this many asked a day (all
+ *  Stewards and officers together; owner, 2026-12-04). */
+export const SERVER_ALLIANCE_KEEP_MS = 24 * 60 * 60 * 1000;
+export const SERVER_ALLIANCES_PER_DAY = 20;
 /** Lookups in one 5-minute check, and at once (as the skin collection). */
 const PER_RUN = 40;
 const BATCH = 8;
@@ -100,6 +104,11 @@ const blobToken = () =>
 const prefix = () => (isTestDeployment() ? 'test/migration' : 'migration');
 export const rowsPath = (table) => `${prefix()}/${table}.json`;
 const USAGE = () => `${prefix()}/usage.json`;
+// The map of another server (owner request, 2026-12-04): each alliance's members kept a day,
+// and how many alliances were looked up today, between everyone
+const serverAlliancePath = (server, tag) =>
+  `${prefix()}/servers/${Number(server)}/${encodeURIComponent(tag)}.json`;
+const MAP_USAGE = () => `${prefix()}/map-usage.json`;
 
 async function blobRead(path) {
   try {
@@ -335,6 +344,8 @@ export function keptPlayer(p) {
     language: p.language,
     avatar: p.avatar,
     frame: p.frame,
+    // The Sanctuary's skin, for the map of the player's server
+    skin: p.skin || null,
     ranks: p.ranks,
     firstSeen: p.firstSeen,
     lastSeen: p.lastSeen,
@@ -569,6 +580,140 @@ async function stewardView(gist, store, now = Date.now()) {
     usage: { used: usage.used, max: DAILY_MAX },
     tracker: trackerConfigured(),
   };
+}
+
+// ---- The map of a player's server (owner request, 2026-12-04) ----
+
+/** A member as the map draws them (js/map-members.js). */
+const mapMember = (m, tag) => ({
+  uid: String(m.uid),
+  name: m.name,
+  tag,
+  power: m.power || 0,
+  kills: m.kills ?? null,
+  level: m.level ?? null,
+  rank: m.rank || '',
+  x: m.x,
+  y: m.y,
+  avatar: m.avatar || null,
+  frame: m.frame || null,
+});
+
+/**
+ * GET /api/dashboard?migration-map=1&table=…&id=…: where a table's player is, for the map
+ * page, and their alliance's members on that server (one tracker request an alliance, kept a
+ * day, SERVER_ALLIANCES_PER_DAY a day between everyone). Stewards; or the officers of an
+ * alliance the table is shared with, when the Position column is shown to officers (then the
+ * card has only the columns ticked for them).
+ * Answers { server, player, alliance: { tag, name, at, members } | null, note, lookups }.
+ */
+export async function migrationMap(
+  req,
+  res,
+  {
+    gist,
+    steward,
+    leader,
+    allianceId,
+    store = migrationStore,
+    fetchAlliance = fetchAllianceOn,
+    now = Date.now(),
+  },
+) {
+  const table = String(req.query?.table || '');
+  const id = String(req.query?.id || '');
+  if (!TABLES.includes(table))
+    return res.status(400).json({ error: say('api_migration.no_table') });
+  if (!store.ready()) return res.status(503).json({ error: say('api_migration.no_store') });
+  const s = readMigration(gist).tables[table];
+  const officer =
+    !steward &&
+    leader &&
+    sharedWith(s.share, allianceId) &&
+    s.columns.some((c) => c.key === 'g:position' && c.officers);
+  if (!s.link || (!steward && !officer))
+    return res.status(403).json({ error: say('api_migration.map_not_allowed') });
+
+  const file = (await store.read(rowsPath(table))) || emptyRows();
+  const row = id && (file.rows || []).find((r) => r.id === id);
+  // Officers: only what the Steward shows them (officerRow), as on their dashboard
+  const p = row?.p ? (steward ? row.p : officerRow(row, s.columns).p) : null;
+  if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y))
+    return res.status(404).json({ error: say('api_migration.map_no_position') });
+  const server = Number(row.p.server) || null;
+  const player = {
+    uid: row.id,
+    name: p.name || row.name,
+    tag: p.tag || '',
+    allianceName: p.allianceName || '',
+    power: p.power ?? null,
+    kills: p.kills ?? null,
+    level: p.level ?? null,
+    x: p.x,
+    y: p.y,
+    avatar: p.avatar || null,
+    frame: p.frame || null,
+    skin: steward ? row.p.skin || null : null,
+    at: row.at || null,
+  };
+
+  // Their alliance on that server: kept a day; else asked, within the day's share
+  let alliance = null;
+  let note = player.tag ? '' : 'no_alliance';
+  const usage = await store.read(MAP_USAGE());
+  const today = usage?.day === gameDay(now) ? usage : { day: gameDay(now), used: 0 };
+  if (player.tag && server) {
+    const path = serverAlliancePath(server, player.tag);
+    const kept = await store.read(path);
+    const fresh = kept && now - Date.parse(kept.at) < SERVER_ALLIANCE_KEEP_MS;
+    if (fresh && kept.missing) note = 'alliance_not_found';
+    else if (fresh) alliance = kept;
+    else if (!trackerConfigured()) note = 'no_tracker';
+    else {
+      const toolUsage = await readUsage(store, now);
+      if (today.used >= SERVER_ALLIANCES_PER_DAY || toolUsage.used >= DAILY_MAX) {
+        note = 'lookups_used';
+        if (kept && !kept.missing) alliance = kept; // yesterday's, better than none
+      } else {
+        const got = await fetchAlliance(server, player.tag, { use: 'migration' });
+        today.used += 1;
+        toolUsage.used += 1;
+        await store.write(MAP_USAGE(), today);
+        await store.write(USAGE(), toolUsage);
+        const at = new Date(now).toISOString();
+        if (got.alliance) {
+          alliance = {
+            at,
+            server,
+            tag: got.alliance.tag,
+            name: got.alliance.name,
+            members: got.alliance.members
+              .filter((m) => Number.isFinite(m.x) && Number.isFinite(m.y))
+              .map((m) => mapMember(m, got.alliance.tag)),
+          };
+          await store.write(path, alliance);
+        } else if (got.error === 'not_found') {
+          note = 'alliance_not_found';
+          await store.write(path, { at, missing: true });
+        } else {
+          note = 'alliance_unavailable';
+          if (kept && !kept.missing) alliance = kept;
+        }
+      }
+    }
+  }
+  // Officers see the members only as the player's alliance column allows (the tag is shown)
+  if (alliance && !steward && !player.tag) alliance = null;
+  return res.status(200).json({
+    // The server number as the table shows it (officers: when its column is shown to them)
+    server: steward || p.server != null ? server : null,
+    player,
+    alliance: alliance
+      ? { tag: alliance.tag, name: alliance.name, at: alliance.at, members: alliance.members }
+      : null,
+    note,
+    lookups: { used: today.used, max: SERVER_ALLIANCES_PER_DAY },
+  });
 }
 
 // ---- The Steward page's requests ----

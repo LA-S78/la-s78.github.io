@@ -438,6 +438,40 @@ export async function fetchPlayer(
   }
 }
 
+/**
+ * An alliance on any server by its exact tag (the migration tool's map of another server,
+ * owner request 2026-12-04): { alliance, quota } with the members' positions, or { error }
+ * ('not_found' | 'unavailable'). Not kept here: the caller keeps it a day.
+ */
+export async function fetchAllianceOn(
+  server,
+  tag,
+  { use = 'migration', env = process.env, fetchImpl = fetch } = {},
+) {
+  const key = trackerKey(env);
+  const clean = String(tag || '').trim();
+  const kid = Number(server);
+  if (!key) return { error: 'unavailable' };
+  if (!clean || !Number.isInteger(kid) || kid <= 0) return { error: 'not_found' };
+  try {
+    const res = await trackerGet(`/alliances/${kid}/${encodeURIComponent(clean)}`, {
+      key,
+      use,
+      timeoutMs: 8000,
+      fetchImpl,
+    });
+    if (res.status === 404 || res.status === 409) return { error: 'not_found' };
+    if (!res.ok || !res.data) return { error: 'unavailable', status: res.status };
+    const alliance = slim(res.data);
+    // Only the alliance asked for (the tracker matches tags by letter case too)
+    if (alliance.tag !== clean) return { error: 'not_found', quota: res.data.quota || null };
+    return { alliance, quota: res.data.quota || null };
+  } catch (err) {
+    console.warn(`Tracker: [${clean}] on ${kid} failed:`, err.message);
+    return { error: 'unavailable' };
+  }
+}
+
 /** Today's tracker requests ({ limit, used, remaining, … }): costs one request itself. */
 export async function fetchQuota({ use = 'steward', env = process.env, fetchImpl = fetch } = {}) {
   const key = trackerKey(env);
