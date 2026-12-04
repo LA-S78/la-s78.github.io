@@ -74,6 +74,49 @@
     return n * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2].toLowerCase()] || 1);
   }
 
+  // ---- The sheet's name against the game's ----
+
+  // Characters that show as nothing (or a blank) but aren't spaces: often in game names
+  const INVISIBLE =
+    /[\u00AD\u115F\u1160\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u3164\uFEFF\uFFA0]/g;
+  /** A name as it reads: no case, accents, spaces, symbols or invisible characters (as
+   *  js/name-check.js foldName, plus the invisible ones). */
+  const fold = (v) =>
+    String(v || '')
+      .replace(INVISIBLE, '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]/gu, '');
+  /** null: the same; 'close': the same but for case, spaces, symbols or hidden characters;
+   *  'other': a different name (including look-alike letters from another alphabet). */
+  function nameDiff(a, b) {
+    if (a.trim() === b.trim()) return null;
+    return fold(a) && fold(a) === fold(b) ? 'close' : 'other';
+  }
+  /** The characters in a name that aren't plain letters, digits or spaces, with their codes
+   *  ("U+3164"), so a difference that can't be seen can be named. */
+  function oddChars(v) {
+    const out = [];
+    for (const c of String(v)) {
+      if (/[A-Za-z0-9 ]/.test(c)) continue;
+      const code = `U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`;
+      const shown = c.match(INVISIBLE) || /\s/.test(c) ? '' : `${c} `;
+      if (!out.includes(shown + code)) out.push(shown + code);
+    }
+    return out.join(', ');
+  }
+  function diffMark(kind, sheet, game) {
+    const parts = [L(kind === 'close' ? 'name_close' : 'name_differs', { name: game })];
+    const s = oddChars(sheet);
+    const g = oddChars(game);
+    if (s) parts.push(L('name_chars_sheet', { chars: s }));
+    if (g) parts.push(L('name_chars_game', { chars: g }));
+    const text = esc(parts.join(' '));
+    // A button: a tap shows the explanation under the name (phones can't hover a title)
+    return ` <button type="button" class="mg-diff is-${kind}" title="${text}" aria-label="${text}" aria-expanded="false">${kind === 'close' ? '≈' : '≠'}</button>`;
+  }
+
   /** A column's title: a tracker detail's name, or the sheet's own heading. */
   const columnTitle = (key) => (key.startsWith('g:') ? L(`f_${key.slice(2)}`) : key.slice(2));
 
@@ -92,12 +135,13 @@
         ? { html: esc(row.id), sort: Number(row.id) || row.id }
         : { html: '', sort: null };
     if (f === 'sheetName') {
-      // Only when it isn't the game name (the player column shows that)
-      const differs =
-        row.name && (!p?.name || p.name.trim().toLowerCase() !== row.name.trim().toLowerCase());
-      return differs && p?.name
-        ? { html: esc(row.name), sort: row.name.toLowerCase() }
-        : { html: '', sort: null };
+      // Always the sheet's name (owner, 2026-12-04), marked when it isn't the game name
+      if (!row.name) return { html: '', sort: null };
+      const diff = p?.name ? nameDiff(row.name, p.name) : null;
+      return {
+        html: `${esc(row.name)}${diff ? diffMark(diff, row.name, p.name) : ''}`,
+        sort: row.name.toLowerCase(),
+      };
     }
     if (!p) return { html: '', sort: null };
     switch (f) {
@@ -302,6 +346,20 @@
       if (b) {
         const d = b.closest('details.mg-table');
         if (d) return full === d ? leaveFull() : showFull(d);
+      }
+      // The name marker: its explanation under the name, and away again
+      const mark = e.target.closest('.mg-diff');
+      if (mark) {
+        const open = mark.getAttribute('aria-expanded') === 'true';
+        mark.setAttribute('aria-expanded', String(!open));
+        const note = mark.nextElementSibling;
+        if (open && note?.classList.contains('mg-diff-note')) note.remove();
+        if (!open)
+          mark.insertAdjacentHTML(
+            'afterend',
+            `<small class="mg-diff-note">${esc(mark.title)}</small>`,
+          );
+        return;
       }
       // No folding a table away while it fills the screen
       if (full && e.target.closest('summary') && e.target.closest('details') === full)

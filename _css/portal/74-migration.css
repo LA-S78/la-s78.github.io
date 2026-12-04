@@ -227,6 +227,37 @@ th[aria-sort] .mg-sort {
   align-items: center;
   gap: 3px;
 }
+.mg-diff {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mg-diff:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+.mg-diff-note {
+  display: block;
+  max-width: 260px;
+  margin-top: 3px;
+  white-space: normal;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.mg-diff.is-other {
+  color: var(--status-warning);
+  background: color-mix(in srgb, var(--status-warning) 15%, transparent);
+}
+.mg-diff.is-close {
+  color: var(--text-muted);
+  background: var(--overlay-5);
+}
 .mg-was {
   display: inline-block;
   margin-right: 8px;
