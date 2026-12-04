@@ -1531,60 +1531,61 @@ user_dashboard:
   default_update_failed: Impossibile aggiornare il predefinito del sito.
 migration:
   title: Migrazione server
-  intro: Giocatori che richiedono di trasferirsi sul nostro server e giocatori che non sono benvenuti. Ogni tabella legge un foglio Google da te mantenuto e aggiunge i dettagli di gioco di ogni giocatore dal Last Asylum Tracker. Si aggiorna automaticamente una volta al giorno.
-  usage: 'Richieste al tracker da questo strumento oggi: {used} su {max}.'
+  intro: Giocatori che richiedono di trasferirsi nel nostro server e giocatori non graditi. Ogni tabella legge un foglio Google da te gestito e aggiunge i dettagli di gioco di ogni giocatore dal Last Asylum Tracker. Si aggiorna automaticamente una volta al giorno.
+  usage: 'Richieste Tracker effettuate da questo strumento oggi: {used} su {max}.'
   no_tracker: Il Last Asylum Tracker non è configurato qui, quindi non è possibile cercare i giocatori.
   loading: Caricamento…
   table_applications: Candidature
-  table_blacklist: Blacklist
+  table_blacklist: Lista nera
   players_one: "{count} giocatore"
   players_other: "{count} giocatori"
   not_linked: nessun foglio ancora
-  link_intro: 'Collega il foglio da cui proviene questa tabella: scegli la scheda e le celle, la colonna dei nomi e la colonna degli ID giocatore (i giocatori vengono cercati tramite ID), quindi seleziona eventuali altre colonne da mostrare, come note o accettato/rifiutato. Fino a {max} giocatori.'
+  link_intro: 'Collega il foglio da cui proviene questa tabella: scegli la scheda e le celle, la colonna dei nomi e quella degli ID giocatore (i giocatori vengono cercati tramite ID), quindi spunta le altre colonne da mostrare, come note o accettato/rifiutato. Fino a {max} giocatori.'
   search: Cerca nomi, ID, note…
   refresh: Aggiorna
   settings: Foglio e colonne
   status: Foglio "{tab}" {range} · letto {sheet} · giocatori cercati {players}
-  refresh_left_one: "{count} aggiornamento rimanente oggi"
-  refresh_left_other: "{count} aggiornamenti rimanenti oggi"
+  refresh_left_one: "{count} aggiornamento rimasto oggi"
+  refresh_left_other: "{count} aggiornamenti rimasti oggi"
   refresh_none_left: nessun aggiornamento rimasto oggi
   refresh_at: prossimo aggiornamento da {time}
   refresh_running: aggiornamento in corso…
   sheet_error: 'Impossibile leggere il foglio, viene mostrata l''ultima copia: {error}'
   looking_up: Lettura del foglio e ricerca giocatori in corso…
-  looking_up_left_one: Ricerca giocatori… {count} rimanenti.
-  looking_up_left_other: Ricerca giocatori… {count} rimanenti.
-  looking_up_stopped_one: Interrotto con {count} giocatore non cercato (la quota giornaliera del tracker è esaurita, o è occupato). L'aggiornamento giornaliero li includerà.
-  looking_up_stopped_other: Interrotto con {count} giocatori non cercati (la quota giornaliera del tracker è esaurita, o è occupato). L'aggiornamento giornaliero li includerà.
+  looking_up_left_one: Ricerca giocatori… {count} rimasto.
+  looking_up_left_other: Ricerca giocatori… {count} rimasti.
+  looking_up_stopped_one: Interrotto con {count} giocatore non cercato (la quota giornaliera del tracker è esaurita o è occupato). L'aggiornamento giornaliero lo includerà.
+  looking_up_stopped_other: Interrotto con {count} giocatori non cercati (la quota giornaliera del tracker è esaurita o è occupato). L'aggiornamento giornaliero li includerà.
   looked_up: Aggiornato.
   player: Giocatore
-  listed_as: elencato come {name}
-  no_id: Nessun ID giocatore nel foglio
-  not_found: 'Non trovato nel gioco: controlla l''ID'
+  warn_no_id: Nessun ID nel foglio
+  warn_not_found: ID non trovato nel gioco
   not_read: Non ancora cercato
   no_alliance: Nessuna alleanza
   online: Online
-  none_match: Nessun giocatore corrisponde.
-  no_rows: Nessun giocatore ancora nel foglio.
+  none_match: Nessun giocatore trovato.
+  no_rows: Nessun giocatore nel foglio.
   sheet_title: Foglio
   sheet_now: '"{tab}", celle {range} · collegato da {by}, {when}'
   sheet_change: Cambia foglio o colonne
   sheet_unlink: Scollega
   unlink_confirm: Scollegare il foglio {table}? La tabella si svuoterà e smetterà di essere condivisa; il foglio stesso non verrà toccato.
   columns_title: Colonne
-  columns_help: Ordina le colonne della tabella. Selezionare Ufficiali mostra una colonna agli ufficiali delle alleanze con cui la tabella è condivisa; il resto rimane per gli Steward.
-  always_first: sempre prima
+  columns_help: Ordina le colonne della tabella. Spuntando Ufficiali si mostra una colonna agli ufficiali delle alleanze con cui la tabella è condivisa; le restanti rimangono per gli Steward.
+  always_first: sempre per prima
   from_sheet: foglio
   officers: Ufficiali
   officers_help: Mostra questa colonna agli ufficiali quando la tabella è condivisa
   move_up: Sposta su
   move_down: Sposta giù
   remove: Rimuovi colonna
-  add_column: Aggiungi una colonna
+  add_column: Aggiungi colonna
   add_pick: Scegli…
   save_columns: Salva colonne
   undo_columns: Annulla modifiche
   columns_saved: Colonne salvate.
+  f_id: ID Giocatore
+  f_sheetName: Nome nel foglio
   f_alliance: Alleanza
   f_server: Server
   f_power: Potenza
@@ -1597,15 +1598,15 @@ migration:
   f_firstSeen: Visto per la prima volta
   f_vip: VIP
   f_online: Online
-  f_lastSeen: Ultima volta visto
+  f_lastSeen: Ultima attività
   f_position: Posizione
   f_shield: Scudo
   f_language: Lingua
-  shared_none: Non condiviso con alcuna alleanza
+  shared_none: Non condiviso con nessuna alleanza
   shared_one: Condiviso con gli ufficiali di {alliance}
   shared_all: Condiviso con gli ufficiali di ogni alleanza
   share_title: Condivisione
-  share_help: Gli ufficiali (R4 e R5) delle alleanze che scegli vedranno questa tabella sulla loro dashboard, in sola lettura, con solo le colonne selezionate come Ufficiali.
+  share_help: Gli ufficiali (R4 e R5) delle alleanze che scegli vedranno questa tabella sulla loro dashboard, in sola lettura, con le sole colonne spuntate come Ufficiali.
   share_none: Nessuna alleanza
   share_one: 'Un''alleanza:'
   share_all: Tutte le alleanze
@@ -1615,3 +1616,5 @@ migration:
   card_title: Migrazione server
   card_tag: Sola lettura
   card_read: Condiviso dagli Steward, dal loro foglio, letto {when}.
+  fullscreen: Schermo intero
+  fullscreen_exit: Esci dallo schermo intero

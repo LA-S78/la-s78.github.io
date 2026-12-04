@@ -1531,16 +1531,16 @@ user_dashboard:
   default_update_failed: Konnte den Seitenstandard nicht aktualisieren.
 migration:
   title: Servermigration
-  intro: Spieler, die sich für einen Umzug auf unseren Server bewerben, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet, das du verwaltest, und fügt die Spieldaten jedes Spielers vom Last Asylum Tracker hinzu. Es aktualisiert sich einmal täglich von selbst.
-  usage: 'Tracker-Anfragen durch dieses Tool heute: {used} von {max}.'
-  no_tracker: Der Last Asylum Tracker ist hier nicht eingerichtet, daher können keine Spieler nachgeschlagen werden.
+  intro: Spieler, die sich für unseren Server bewerben, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet, das du verwaltest, und fügt die Spieldaten jedes Spielers aus dem Last Asylum Tracker hinzu. Es aktualisiert sich einmal täglich von selbst.
+  usage: 'Tracker-Anfragen dieses Tools heute: {used} von {max}.'
+  no_tracker: Der Last Asylum Tracker ist hier nicht eingerichtet, daher können Spieler nicht nachgeschlagen werden.
   loading: Laden…
   table_applications: Bewerbungen
   table_blacklist: Blacklist
   players_one: "{count} Spieler"
   players_other: "{count} Spieler"
-  not_linked: noch kein Sheet verknüpft
-  link_intro: 'Verknüpfe das Sheet, aus dem diese Tabelle stammt: Wähle den Tab und die Zellen, die Spalte für Namen und die Spalte für Spieler-IDs (Spieler werden über die ID gesucht), und markiere dann andere Spalten zur Anzeige, wie z.B. Notizen oder Angenommen/Abgelehnt. Bis zu {max} Spieler.'
+  not_linked: noch kein Sheet
+  link_intro: 'Verknüpfe das Sheet, aus dem diese Tabelle stammt: Wähle das Tabellenblatt und die Zellen, die Spalte für die Namen und die Spalte für die Spieler-IDs (Spieler werden anhand der ID nachgeschlagen), und markiere dann alle anderen Spalten, die angezeigt werden sollen, wie z.B. Notizen oder angenommen/abgelehnt. Bis zu {max} Spieler.'
   search: Namen, IDs, Notizen durchsuchen…
   refresh: Aktualisieren
   settings: Sheet & Spalten
@@ -1549,34 +1549,33 @@ migration:
   refresh_left_other: "{count} Aktualisierungen heute übrig"
   refresh_none_left: keine Aktualisierungen heute übrig
   refresh_at: nächste Aktualisierung ab {time}
-  refresh_running: wird aktualisiert…
+  refresh_running: aktualisiere…
   sheet_error: 'Das Sheet konnte nicht gelesen werden, daher wird die letzte Kopie angezeigt: {error}'
   looking_up: Lese das Sheet und schlage Spieler nach…
-  looking_up_left_one: Schlage Spieler nach… {count} übrig.
-  looking_up_left_other: Schlage Spieler nach… {count} übrig.
-  looking_up_stopped_one: Gestoppt, {count} Spieler wurde nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist beschäftigt). Die tägliche Aktualisierung holt dies nach.
-  looking_up_stopped_other: Gestoppt, {count} Spieler wurden nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist beschäftigt). Die tägliche Aktualisierung holt dies nach.
+  looking_up_left_one: Schlage Spieler nach… noch {count} übrig.
+  looking_up_left_other: Schlage Spieler nach… noch {count} übrig.
+  looking_up_stopped_one: Gestoppt, {count} Spieler nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist ausgelastet). Die tägliche Aktualisierung holt dies nach.
+  looking_up_stopped_other: Gestoppt, {count} Spieler nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist ausgelastet). Die tägliche Aktualisierung holt dies nach.
   looked_up: Auf dem neuesten Stand.
   player: Spieler
-  listed_as: gelistet als {name}
-  no_id: Keine Spieler-ID im Sheet
-  not_found: 'Im Spiel nicht gefunden: Überprüfe die ID'
+  warn_no_id: Keine ID im Sheet
+  warn_not_found: ID im Spiel nicht gefunden
   not_read: Noch nicht nachgeschlagen
   no_alliance: Keine Allianz
   online: Online
-  none_match: Keine Spieler gefunden.
+  none_match: Keine passenden Spieler.
   no_rows: Noch keine Spieler im Sheet.
   sheet_title: Sheet
   sheet_now: '"{tab}", Zellen {range} · verknüpft von {by}, {when}'
   sheet_change: Sheet oder Spalten ändern
   sheet_unlink: Verknüpfung aufheben
-  unlink_confirm: Verknüpfung des {table}-Sheets aufheben? Die Tabelle wird geleert und nicht mehr geteilt; das Sheet selbst wird nicht angerührt.
+  unlink_confirm: Verknüpfung des Sheets {table} aufheben? Die Tabelle wird geleert und nicht mehr geteilt; das Sheet selbst bleibt unberührt.
   columns_title: Spalten
-  columns_help: Ordne die Spalten der Tabelle. Das Markieren von Offizieren zeigt eine Spalte für die Offiziere der Allianzen an, mit denen die Tabelle geteilt wird; der Rest bleibt für Stewards.
+  columns_help: Ordne die Spalten der Tabelle an. Das Markieren von Offizieren zeigt eine Spalte für die Offiziere der Allianzen an, mit denen die Tabelle geteilt wird; der Rest bleibt für die Stewards.
   always_first: immer zuerst
   from_sheet: Sheet
   officers: Offiziere
-  officers_help: Diese Spalte Offizieren anzeigen, wenn die Tabelle geteilt wird
+  officers_help: Diese Spalte für Offiziere anzeigen, wenn die Tabelle geteilt wird
   move_up: Nach oben
   move_down: Nach unten
   remove: Spalte entfernen
@@ -1585,14 +1584,16 @@ migration:
   save_columns: Spalten speichern
   undo_columns: Änderungen rückgängig machen
   columns_saved: Spalten gespeichert.
+  f_id: Spieler-ID
+  f_sheetName: Name im Sheet
   f_alliance: Allianz
   f_server: Server
-  f_power: Macht
+  f_power: Stärke
   f_kills: Kills
   f_level: Sanktuarium
-  f_mightRank: Macht-Rang
-  f_killsRank: Kills-Rang
-  f_heroesRank: Helden-Rang
+  f_mightRank: Stärkerang
+  f_killsRank: Killrang
+  f_heroesRank: Heldenrang
   f_history: Frühere Namen
   f_firstSeen: Zuerst gesehen
   f_vip: VIP
@@ -1602,16 +1603,18 @@ migration:
   f_shield: Schild
   f_language: Sprache
   shared_none: Mit keiner Allianz geteilt
-  shared_one: Geteilt mit Offizieren von {alliance}
-  shared_all: Geteilt mit Offizieren jeder Allianz
+  shared_one: Geteilt mit den Offizieren von {alliance}
+  shared_all: Geteilt mit den Offizieren jeder Allianz
   share_title: Teilen
-  share_help: Offiziere (R4 und R5) der von dir gewählten Allianzen sehen diese Tabelle auf ihrem Dashboard, schreibgeschützt, nur mit den als Offiziere markierten Spalten.
+  share_help: Offiziere (R4 und R5) der Allianzen, die du auswählst, sehen diese Tabelle auf ihrem Dashboard, nur lesbar, und nur mit den Spalten, die als Offiziere markiert sind.
   share_none: Keine Allianz
   share_one: 'Eine Allianz:'
   share_all: Alle Allianzen
-  share_pick: Allianz wählen
+  share_pick: Allianz auswählen
   share_save: Teilen speichern
   share_saved: Teilen gespeichert.
   card_title: Servermigration
-  card_tag: Schreibgeschützt
+  card_tag: Nur lesbar
   card_read: Geteilt von den Stewards, aus ihrem Sheet, gelesen {when}.
+  fullscreen: Vollbild
+  fullscreen_exit: Vollbild verlassen

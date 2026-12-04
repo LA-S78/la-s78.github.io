@@ -1531,50 +1531,49 @@ user_dashboard:
   default_update_failed: Site varsayılanı güncellenemedi.
 migration:
   title: Sunucu göçü
-  intro: Sunucumuza taşınmak için başvuran oyuncular ve istenmeyen oyuncular. Her tablo, tuttuğunuz bir Google Sayfasını okur ve her oyuncunun oyun detaylarını Last Asylum Tracker'dan ekler. Günde bir kez kendi kendine yenilenir.
+  intro: Sunucumuza taşınmak için başvuran oyuncular ve hoş karşılanmayan oyuncular. Her tablo, tuttuğunuz Google E-Tablosunu okur ve Last Asylum Tracker'dan her oyuncunun oyun detaylarını ekler. Günde bir kez kendi kendine yenilenir.
   usage: 'Bu araç tarafından bugün yapılan Tracker istekleri: {max} üzerinden {used}.'
-  no_tracker: Last Asylum Tracker burada ayarlı değil, bu yüzden oyuncular sorgulanamıyor.
+  no_tracker: Last Asylum Tracker burada ayarlanmamış, bu yüzden oyuncular sorgulanamaz.
   loading: Yükleniyor…
   table_applications: Başvurular
   table_blacklist: Kara liste
   players_one: "{count} oyuncu"
   players_other: "{count} oyuncu"
-  not_linked: henüz sayfa yok
-  link_intro: 'Bu tablonun kaynaklandığı sayfayı bağlayın: sekmeyi ve hücreleri, isim sütununu ve oyuncu kimlikleri sütununu (oyuncular ID ile sorgulanır) seçin, ardından notlar veya kabul edildi/reddedildi gibi göstermek istediğiniz diğer sütunları işaretleyin. {max} oyuncuya kadar.'
-  search: İsimleri, ID'leri, notları ara…
+  not_linked: henüz e-tablo yok
+  link_intro: 'Bu tablonun kaynaklandığı e-tabloyu bağlayın: sekmeyi ve hücreleri, isim sütununu ve oyuncu kimliği sütununu (oyuncular kimliklerine göre aranır) seçin, ardından notlar veya kabul edilen/reddedilen gibi gösterilecek diğer sütunları işaretleyin. En fazla {max} oyuncu.'
+  search: İsimleri, kimlikleri, notları ara…
   refresh: Yenile
-  settings: Sayfa & sütunlar
-  status: Sayfa "{tab}" {range} · okundu {sheet} · sorgulanan oyuncular {players}
-  refresh_left_one: bugün {count} yenileme hakkı kaldı
-  refresh_left_other: bugün {count} yenileme hakkı kaldı
+  settings: E-Tablo ve sütunlar
+  status: '"{tab}" e-tablosu {range} · okundu {sheet} · sorgulanan oyuncular {players}'
+  refresh_left_one: Bugün {count} yenileme hakkı kaldı
+  refresh_left_other: Bugün {count} yenileme hakkı kaldı
   refresh_none_left: bugün hiç yenileme hakkı kalmadı
-  refresh_at: sonraki yenileme {time} itibarıyla
+  refresh_at: bir sonraki yenileme {time} itibarıyla
   refresh_running: yenileniyor…
-  sheet_error: 'Sayfa okunamadı, bu yüzden son kopya gösteriliyor: {error}'
-  looking_up: Sayfa okunuyor ve oyuncular sorgulanıyor…
+  sheet_error: 'E-tablo okunamadı, bu yüzden son kopyası gösteriliyor: {error}'
+  looking_up: E-tablo okunuyor ve oyuncular sorgulanıyor…
   looking_up_left_one: Oyuncular sorgulanıyor… {count} kaldı.
   looking_up_left_other: Oyuncular sorgulanıyor… {count} kaldı.
-  looking_up_stopped_one: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük kotası doldu veya meşgul). Günlük yenileme bunları alacaktır."
-  looking_up_stopped_other: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük kotası doldu veya meşgul). Günlük yenileme bunları alacaktır."
+  looking_up_stopped_one: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük paylaşım limiti doldu veya meşgul). Günlük yenileme onları alacaktır."
+  looking_up_stopped_other: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük paylaşım limiti doldu veya meşgul). Günlük yenileme onları alacaktır."
   looked_up: Güncel.
   player: Oyuncu
-  listed_as: "{name} olarak listelenmiş"
-  no_id: Sayfada oyuncu ID'si yok
-  not_found: 'Oyunda bulunamadı: ID''yi kontrol edin'
+  warn_no_id: E-tabloda kimlik yok
+  warn_not_found: Kimlik oyunda bulunamadı
   not_read: Henüz sorgulanmadı
   no_alliance: İttifak yok
   online: Çevrimiçi
-  none_match: Eşleşen oyuncu yok.
-  no_rows: Sayfada henüz oyuncu yok.
-  sheet_title: Sayfa
-  sheet_now: '"{tab}", hücreler {range} · {by} tarafından bağlandı, {when}'
-  sheet_change: Sayfayı veya sütunları değiştir
+  none_match: Hiçbir oyuncu eşleşmiyor.
+  no_rows: E-tabloda henüz oyuncu yok.
+  sheet_title: E-Tablo
+  sheet_now: '"{tab}", {range} hücreleri · bağlayan {by}, {when}'
+  sheet_change: E-tabloyu veya sütunları değiştir
   sheet_unlink: Bağlantıyı kes
-  unlink_confirm: "{table} sayfasının bağlantısı kesilsin mi? Tablo boşaltılacak ve paylaşımı durdurulacaktır; sayfanın kendisine dokunulmayacaktır."
+  unlink_confirm: "{table} e-tablosunun bağlantısı kesilsin mi? Tablo boşalacak ve paylaşılmayı bırakacak; e-tablonun kendisine dokunulmayacaktır."
   columns_title: Sütunlar
-  columns_help: Tablo sütunlarını sıralayın. Yetkilileri işaretlemek, tablonun paylaşıldığı ittifakların yetkililerine bir sütun gösterir; diğerleri Görevliler için kalır.
+  columns_help: Tablonun sütunlarını sıralayın. Yetkilileri işaretlemek, tablonun paylaşıldığı ittifakların yetkililerine bir sütun gösterir; geri kalanı Görevliler için kalır.
   always_first: her zaman ilk
-  from_sheet: sayfa
+  from_sheet: e-tablo
   officers: Yetkililer
   officers_help: Tablo paylaşıldığında bu sütunu yetkililere göster
   move_up: Yukarı taşı
@@ -1585,6 +1584,8 @@ migration:
   save_columns: Sütunları kaydet
   undo_columns: Değişiklikleri geri al
   columns_saved: Sütunlar kaydedildi.
+  f_id: Oyuncu Kimliği
+  f_sheetName: E-tablodaki isim
   f_alliance: İttifak
   f_server: Sunucu
   f_power: Güç
@@ -1598,14 +1599,14 @@ migration:
   f_vip: VIP
   f_online: Çevrimiçi
   f_lastSeen: Son görülme
-  f_position: Pozisyon
+  f_position: Konum
   f_shield: Kalkan
   f_language: Dil
   shared_none: Hiçbir ittifakla paylaşılmadı
   shared_one: "{alliance} yetkilileriyle paylaşıldı"
   shared_all: Tüm ittifakların yetkilileriyle paylaşıldı
   share_title: Paylaşım
-  share_help: Seçtiğiniz ittifakların yetkilileri (R4 ve R5), bu tabloyu panellerinde salt okunur olarak ve yalnızca Yetkililer olarak işaretlenmiş sütunlarla görürler.
+  share_help: Seçtiğiniz ittifakların yetkilileri (R4 ve R5), bu tabloyu panolarında yalnızca Yetkililer olarak işaretlenmiş sütunlarla salt okunur olarak görürler.
   share_none: İttifak yok
   share_one: 'Bir ittifak:'
   share_all: Tüm ittifaklar
@@ -1614,4 +1615,6 @@ migration:
   share_saved: Paylaşım kaydedildi.
   card_title: Sunucu göçü
   card_tag: Salt okunur
-  card_read: Görevliler tarafından, sayfalarından paylaşıldı, {when} okundu.
+  card_read: Görevliler tarafından kendi e-tablolarından paylaşıldı, okundu {when}.
+  fullscreen: Tam ekran
+  fullscreen_exit: Tam ekrandan çık
