@@ -189,6 +189,11 @@
       '--surface-dark': nav,
       '--surface-elevated': bg,
       '--surface-card': mix(card, bg, 0.5),
+      // Two levels of surface (owner, 2026-12-04): section panes are raised (the card colour,
+      // in full), and what sits inside a pane is inset (the background), so nesting always
+      // reads, whatever the palette. Rule for new components: inside a pane, use inset.
+      '--surface-raised': card,
+      '--surface-inset': bg,
       '--text-main': text,
       '--text-muted': mix(text, bg, 0.69),
       '--accent-color': accent,

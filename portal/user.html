@@ -137,7 +137,7 @@ strings: [user_dashboard]
   .ud-card {
     margin-top: 14px;
     padding: 14px 16px;
-    background: var(--surface-card);
+    background: var(--surface-inset, var(--surface-card)); /* inside the page's pane */
     border: 1px solid var(--border-color);
     border-radius: 10px;
   }
@@ -235,7 +235,7 @@ strings: [user_dashboard]
   .ud-season-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
   /* The two parts: Site theme, Buttons & switches; each folds */
-  .ud-group { margin-top: 12px; padding: 10px 12px 12px; border: 1px solid var(--border-color); border-radius: 10px; background: color-mix(in srgb, var(--nav-bg) 35%, transparent); }
+  .ud-group { margin-top: 12px; padding: 10px 12px 12px; border: 1px solid var(--border-color); border-radius: 10px; }
   .ud-group-head, .ud-season-preview-head { list-style: none; -webkit-tap-highlight-color: transparent; }
   .ud-group-head::-webkit-details-marker, .ud-season-preview-head::-webkit-details-marker { display: none; }
   .ud-group-head { display: flex; align-items: center; gap: 8px; cursor: pointer; }
