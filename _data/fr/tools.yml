@@ -1337,12 +1337,12 @@ user_dashboard:
   fold_hide: Masquer
   appearance_intro: 'L''aspect des boutons et interrupteurs du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et pendant d'autres périodes, le site revêt ses habits de fête et peut basculer sur un thème saisonnier. Votre thème habituel revient à la fin de la saison.
+  seasonal_note: À Noël, Halloween et pendant d'autres périodes, le site change de look et peut passer à un thème saisonnier. Votre thème habituel revient à la fin de la saison.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, comme les visiteurs les verront, sans modifier les paramètres de quiconque. Cela s'arrête lorsque vous fermez l'onglet ou appuyez sur Stop.
+  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela s'arrête si vous fermez l'onglet ou appuyez sur Arrêter.
   season_preview_off: Aucun
   season_preview_badge: 'Prévisualisation de saison : {season}'
-  season_preview_stop: Stop
+  season_preview_stop: Arrêter
   season_christmas: Noël
   season_newyear: Réveillon du Nouvel An
   season_halloween: Halloween
@@ -1353,40 +1353,40 @@ user_dashboard:
   fill: Remplissage
   colour: Couleur
   theme: Thème
-  theme_note: Les couleurs du site. Changent immédiatement sur cet appareil.
+  theme_note: Les couleurs du site. Changement immédiat, sur cet appareil.
   theme_random: Aléatoire
   theme_seasonal: Saisonnier
   theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème quotidien est utilisé.'
   theme_custom: Personnalisé
-  theme_custom_none: 'Vous n''avez pas encore créé de palette : jusqu''à ce que ce soit le cas, votre thème quotidien est utilisé.'
+  theme_custom_none: 'Vous n''avez pas encore créé de palette : jusqu''à ce que vous le fassiez, votre thème quotidien est utilisé.'
   pal_new: Nouvelle palette
   pal_edit_named: Modifier {name}
   pal_editor_new: Nouvelle palette
   pal_editor_edit: Modifier la palette
-  pal_preview_note: La page entière affiche votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
-  pal_preview_note_paint: "Pendant que vous la modifiez, les interrupteurs, « Essayer » et les remplissages affichent votre palette. Jusqu'à 3."
-  pal_for_theme: "Enregistrer en fait votre thème."
-  pal_for_paint: "Enregistrer en fait la couleur de vos interrupteurs (puis appuyez sur Enregistrer en bas pour la garder)."
-  pal_for_edit: "Enregistrer la met à jour partout où vous l'utilisez."
+  pal_preview_note: Toute la page affiche votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
+  pal_preview_note_paint: Les interrupteurs, l'option Essayer et les remplissages affichent votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
+  pal_for_theme: Enregistrer la palette en fait votre thème.
+  pal_for_paint: Enregistrer la palette en fait la couleur de vos interrupteurs ; appuyez ensuite sur Enregistrer en bas pour conserver les modifications.
+  pal_for_edit: Enregistrer la palette met à jour son utilisation partout.
   pal_name: Nom
   pal_name_default: Ma palette {n}
-  pal_start: Démarrer depuis
+  pal_start: Commencer depuis
   pal_start_pick: Choisir un thème…
   pal_main: Principal
   pal_main_hint: Boutons, liens et lueurs
   pal_bg: Arrière-plan
   pal_bg_hint: La page derrière tout le reste
-  pal_hi: Surlignage
+  pal_hi: Surbrillance
   pal_hi_hint: "Reflets des interrupteurs et, si elle est vive, les titres"
-  pal_trim: Bordure
+  pal_trim: Garniture
   pal_trim_hint: "Liseré des interrupteurs, et les lignes et bordures de la page"
-  pal_bg_dark: 'Les arrière-plans restent sombres pour que le texte reste lisible : celui-ci apparaît en {hex}.'
+  pal_bg_dark: 'Les arrière-plans restent sombres pour faciliter la lecture du texte : celui-ci s''affiche en {hex}.'
   pal_tones: Ordre des tons
   pal_tones_note: 'Quelle couleur va où dans le remplissage des interrupteurs. Dans Cadeaux : 1 est la boîte, 2 le nœud, 3 le ruban. Le dégradé va de 2 en haut à 1 en bas.'
   pal_slot_1: Boîte
   pal_slot_2: Nœud
   pal_slot_3: Ruban
-  pal_swap: Échanger {a} et {b}
+  pal_swap: Inverser {a} et {b}
   pal_gradient: Dégradé
   pal_save: Enregistrer la palette
   pal_cancel: Annuler
@@ -1407,7 +1407,7 @@ user_dashboard:
   theme_lunar: Rouge & Or
   theme_jade: Jade
   theme_lantern: Lanterne
-  theme_easter: Prairie de l'aube
+  theme_easter: Aube printanière
   theme_spring: Printemps
   theme_blossom: Floraison
   default: Par défaut
@@ -1432,13 +1432,13 @@ user_dashboard:
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
   fx_ember_swirl: Tourbillon de braises
-  fx_flurry: Rafale légère
-  fx_blizzard: Tempête de blizzard
+  fx_flurry: Légère rafale
+  fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Poudreuse dérivante
-  fx_radar: Ping radar
+  fx_drift: Dérive de poudreuse
+  fx_radar: Radar
   fx_spores: Spores de peste
-  fx_static: Bruit statique radio
+  fx_static: Parasites radio
   fx_molten: En fusion
   fx_ashfall: Chute de cendres
   group_fire: Feu & Fumée
@@ -1449,25 +1449,25 @@ user_dashboard:
   paint_random: Aléatoire
   paint_seasonal: Saisonnier
   paint_custom: Personnalisé
-  paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les interrupteurs avec.'
-  paint_match: Assortir la page
+  paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les interrupteurs.'
+  paint_match: Assortir à la page
   paint_plague: Peste
   paint_sanctuary: Sanctuaire
   paint_miasma: Miasme
-  paint_switch_only: Interrupteurs seulement
+  paint_switch_only: Interrupteurs uniquement
   seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, Saisonnier affiche le look standard.
   fx_presents: Cadeaux
   fx_xmas_crystal: Cristal de givre
-  fx_xmas_flurry: Rafale légère
+  fx_xmas_flurry: Légère rafale
   fx_fairy_lights: Guirlandes lumineuses
   fx_snowdrift: Banc de neige
   fx_baubles: Boules de Noël
   fx_ny_bubbles: Bulles
   fx_confetti: Confettis
   fx_glitter: Paillettes
-  fx_streamers: Guirlandes
+  fx_streamers: Cotillons
   fx_stars: Étoiles
-  fx_candy: Rayures de bonbon
+  fx_candy: Rayures de sucre d'orge
   fx_fireworks: Feux d'artifice
   fx_bats: Chauves-souris
   fx_pumpkins: Citrouilles
@@ -1485,10 +1485,10 @@ user_dashboard:
   paint_season_candy: Sucre d'orge
   paint_season_newyear: Champagne
   paint_season_midnight: Minuit
-  paint_season_halloween: Nuit des citrouilles
+  paint_season_halloween: Nuit de citrouille
   paint_season_lunar: Rouge & Or
   paint_season_jade: Jade
-  paint_season_easter: Prairie de l'aube
+  paint_season_easter: Aube printanière
   paint_season_spring: Printemps
   paint_season_blossom: Floraison
   paint_grad: Dégradé
@@ -1500,21 +1500,21 @@ user_dashboard:
   paint_ember: Orange braise
   paint_smoke: Cendre & Fumée
   paint_frost_blue: Bleu givre
-  paint_silver: Argent glace
+  paint_silver: Argent glacé
   paint_toxic: Toxique
   paint_lantern: Or lanterne
   paint_phosphor: Phosphore
   paint_void: Violet vide
   element_label: Élément
   el_switch: Interrupteurs
-  el_toggle: Basculeurs de barre d'outils
+  el_toggle: Bascule barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
-  el_pill: Pilule de compte
+  el_pill: Pastille de compte
   link_elements: Verrouiller sur un style de thème
   save: Enregistrer
   unsaved: Modifications non enregistrées
-  update_default: Mettre à jour le défaut
-  updating_default: Mise à jour du défaut...
-  default_updated: Défaut du site mis à jour.
-  default_update_failed: Impossible de mettre à jour le défaut du site.
+  update_default: Mettre à jour par défaut
+  updating_default: Mise à jour par défaut…
+  default_updated: Par défaut mis à jour.
+  default_update_failed: Impossible de mettre à jour le paramètre par défaut.

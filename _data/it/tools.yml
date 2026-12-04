@@ -1328,7 +1328,7 @@ sheet_list:
   change: Dove si trova la lista nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  page_title: Dashboard Utente
+  page_title: Dashboard utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
@@ -1337,9 +1337,9 @@ user_dashboard:
   fold_hide: Nascondi
   appearance_intro: 'L''aspetto degli interruttori e dei pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e durante altre festività, il sito si veste a tema e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà quando la stagione finirà.
+  seasonal_note: A Natale, Halloween e durante altre stagioni, il sito si addobba e potrebbe passare a un tema stagionale. Il tuo tema tornerà attivo al termine della stagione.
   season_preview: Anteprima di una stagione
-  season_preview_note: Solo per gli amministratori. Mostra le decorazioni e il tema di una stagione in questa scheda, così come li vedranno i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
+  season_preview_note: Solo per steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1356,18 +1356,18 @@ user_dashboard:
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
   theme_random: Casuale
   theme_seasonal: Stagionale
-  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema abituale.'
+  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema quotidiano.'
   theme_custom: Personalizzato
-  theme_custom_none: 'Non hai ancora creato una palette: fino a quando non lo farai, verrà usato il tuo tema abituale.'
+  theme_custom_none: 'Non hai ancora creato una palette: finché non lo farai, verrà usato il tuo tema quotidiano.'
   pal_new: Nuova palette
   pal_edit_named: Modifica {name}
   pal_editor_new: Nuova palette
   pal_editor_edit: Modifica palette
-  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi tenerne fino a 3.
-  pal_preview_note_paint: "Mentre la modifichi, gli interruttori, «Prova» e i riempimenti mostrano la tua tavolozza. Fino a 3."
-  pal_for_theme: "Salva la rende il tuo tema."
-  pal_for_paint: "Salva la rende il colore dei tuoi interruttori (poi premi Salva in basso per mantenerla)."
-  pal_for_edit: "Salva la aggiorna ovunque la usi."
+  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi conservarne fino a 3.
+  pal_preview_note_paint: Gli interruttori, Prova e i riempimenti mostrano la tua palette mentre la modifichi. Puoi conservarne fino a 3.
+  pal_for_theme: Salva palette la imposta come tema.
+  pal_for_paint: Salva palette la imposta come colore degli interruttori; poi premi Salva in basso per mantenerla.
+  pal_for_edit: Salva palette aggiorna la palette ovunque venga usata.
   pal_name: Nome
   pal_name_default: La mia palette {n}
   pal_start: Inizia da
@@ -1376,13 +1376,13 @@ user_dashboard:
   pal_main_hint: Pulsanti, link e bagliori
   pal_bg: Sfondo
   pal_bg_hint: La pagina dietro tutto
-  pal_hi: Evidenziato
+  pal_hi: Evidenziazione
   pal_hi_hint: "Risalti degli interruttori e, se è un colore deciso, i titoli"
   pal_trim: Bordo
   pal_trim_hint: "Bordo degli interruttori, e le linee e i bordi della pagina"
-  pal_bg_dark: 'Gli sfondi sono mantenuti scuri affinché il testo rimanga facile da leggere: questo viene mostrato come {hex}.'
-  pal_tones: Ordine toni
-  pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente va dal 2 in alto all''1 in basso.'
+  pal_bg_dark: 'Gli sfondi sono mantenuti scuri affinché il testo rimanga facile da leggere: questo appare come {hex}.'
+  pal_tones: Ordine dei toni
+  pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente va da 2 in alto a 1 in basso.'
   pal_slot_1: Scatola
   pal_slot_2: Fiocco
   pal_slot_3: Nastro
@@ -1392,7 +1392,7 @@ user_dashboard:
   pal_cancel: Annulla
   pal_delete: Elimina
   pal_delete_confirm: Eliminare definitivamente?
-  theme_default: Plaga
+  theme_default: Plague
   theme_sanctuary: Santuario
   theme_miasma: Miasma
   theme_frost: Gelo
@@ -1407,42 +1407,42 @@ user_dashboard:
   theme_lunar: Rosso & Oro
   theme_jade: Giada
   theme_lantern: Lanterna
-  theme_easter: Prato dell'alba
+  theme_easter: Prato all'alba
   theme_spring: Primavera
   theme_blossom: Fioritura
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvarlo.
+  not_saved: Questo browser non ha consentito al sito di salvarlo.
   fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
   fx_filament: Filamento lanterna
-  fx_arc: Arco elettrico
+  fx_arc: Arco attivo
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
-  fx_caustic: Caustiche
+  fx_caustic: Caustica
   fx_sweep: Scia luminosa
   fx_random: Casuale
   fx_seasonal: Stagionale
-  fx_flame_flow: Fuoco in pressione
-  fx_smoke_flow: Fumo in pressione
+  fx_flame_flow: Fuoco pressurizzato
+  fx_smoke_flow: Fumo pressurizzato
   fx_ember_swirl: Braci vorticose
   fx_flurry: Lieve nevicata
   fx_blizzard: Raffica di bufera
   fx_crystal: Cristallo di ghiaccio
-  fx_drift: Cumuli di neve
+  fx_drift: Cumuli di polvere
   fx_radar: Ping radar
-  fx_spores: Spore della piaga
+  fx_spores: Spore della peste
   fx_static: Disturbo radio
   fx_molten: Fuso
   fx_ashfall: Pioggia di cenere
   group_fire: Fuoco & Fumo
-  group_tactical: Tattico & Plaga
+  group_tactical: Tattico & Peste
   group_energy: Energia & Impulso
   group_snow: Neve & Inverno
   group_water: Base & Acqua
@@ -1451,7 +1451,7 @@ user_dashboard:
   paint_custom: Personalizzato
   paint_custom_none: 'Non hai ancora creato una palette: creane una per colorare gli interruttori.'
   paint_match: Abbina pagina
-  paint_plague: Plaga
+  paint_plague: Peste
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruttori
@@ -1465,9 +1465,9 @@ user_dashboard:
   fx_ny_bubbles: Bolle
   fx_confetti: Coriandoli
   fx_glitter: Glitter
-  fx_streamers: Strisce colorate
+  fx_streamers: Strisce
   fx_stars: Stelle
-  fx_candy: Strisce di zucchero
+  fx_candy: Strisce di caramelle
   fx_fireworks: Fuochi d'artificio
   fx_bats: Pipistrelli
   fx_pumpkins: Zucche
@@ -1488,7 +1488,7 @@ user_dashboard:
   paint_season_halloween: Notte di zucca
   paint_season_lunar: Rosso & Oro
   paint_season_jade: Giada
-  paint_season_easter: Prato dell'alba
+  paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
   paint_season_blossom: Fioritura
   paint_grad: Gradiente
@@ -1499,7 +1499,7 @@ user_dashboard:
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
   paint_smoke: Cenere & Fumo
-  paint_frost_blue: Blu ghiaccio
+  paint_frost_blue: Blu gelo
   paint_silver: Argento ghiaccio
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
@@ -1507,14 +1507,14 @@ user_dashboard:
   paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Attiva/disattiva toolbar
+  el_toggle: Attivazioni barra strumenti
   el_primary: Pulsanti principali
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca su uno stile di tema
+  link_elements: Blocca a uno stile di tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito
   updating_default: Aggiornamento predefinito…
-  default_updated: Predefinito del sito aggiornato.
+  default_updated: Predefinito sito aggiornato.
   default_update_failed: Impossibile aggiornare il predefinito del sito.
