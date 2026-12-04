@@ -1328,23 +1328,23 @@ sheet_list:
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
 user_dashboard:
-  page_title: Panel de usuario
-  intro: Tus configuraciones para el sitio, guardadas en este dispositivo.
+  page_title: Panel de Usuario
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
   sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
   appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno en movimiento y su color. Guardado en este dispositivo.'
-  seasonal_themes: Temas de temporada
-  seasonal_note: En Navidad, Halloween y otras temporadas, el sitio se viste acorde y puede cambiar a un tema de temporada. Tu tema habitual vuelve cuando termina la temporada.
+  seasonal_themes: Temas estacionales
+  seasonal_note: En Navidad, Halloween y otras temporadas, el sitio se engalana y puede cambiar a un tema estacional. Tu tema habitual volverá cuando termine la temporada.
   season_preview: Previsualizar una temporada
-  season_preview_note: Solo para administradores. Muestra las decoraciones y el tema de una temporada en esta pestaña, tal como los verán los visitantes, sin cambiar la configuración de nadie. Termina cuando cierras la pestaña o presionas Detener.
-  season_preview_off: Ninguna
+  season_preview_note: Solo para Administradores. Muestra las decoraciones y el tema de una temporada en esta pestaña, tal como los verán los visitantes, sin cambiar los ajustes de nadie. Termina cuando cierras la pestaña o pulsas Detener.
+  season_preview_off: Ninguno
   season_preview_badge: 'Previsualización de temporada: {season}'
   season_preview_stop: Detener
   season_christmas: Navidad
-  season_newyear: Víspera de Año Nuevo
+  season_newyear: Nochevieja
   season_halloween: Halloween
   season_anniversary: Aniversario del servidor
   season_lunar: Año Nuevo Lunar
@@ -1353,27 +1353,27 @@ user_dashboard:
   fill: Relleno
   colour: Color
   theme: Tema
-  theme_note: Los colores del sitio. Cambian al instante en este dispositivo.
+  theme_note: Los colores del sitio. Cambian al instante, en este dispositivo.
   theme_random: Aleatorio
-  theme_seasonal: De temporada
-  theme_seasonal_none: 'No hay ninguna temporada en curso: hasta la próxima, se utiliza tu tema cotidiano.'
+  theme_seasonal: Estacional
+  theme_seasonal_none: 'No hay ninguna temporada en curso: hasta la próxima, se utiliza tu tema diario.'
   theme_custom: Personalizado
-  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se utiliza tu tema cotidiano.'
+  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se utiliza tu tema diario.'
   pal_new: Nueva paleta
   pal_edit_named: Editar {name}
   pal_editor_new: Nueva paleta
   pal_editor_edit: Editar paleta
   pal_preview_note: Toda la página muestra tu paleta mientras la editas. Guarda hasta 3.
-  pal_preview_note_paint: "Mientras la editas, los interruptores, «Probar» y los rellenos muestran tu paleta. Hasta 3."
-  pal_for_theme: "Guardar la convierte en tu tema."
-  pal_for_paint: "Guardar la convierte en el color de tus interruptores (luego pulsa Guardar abajo para conservarla)."
-  pal_for_edit: "Guardar la actualiza allí donde la uses."
+  pal_preview_note_paint: Los interruptores, Probar y los rellenos muestran tu paleta mientras la editas. Guarda hasta 3.
+  pal_for_theme: Guardar paleta la convierte en tu tema.
+  pal_for_paint: Guardar paleta la convierte en el color de tus interruptores; luego pulsa Guardar en la parte inferior para conservarla.
+  pal_for_edit: Guardar paleta la actualiza donde sea que la uses.
   pal_name: Nombre
   pal_name_default: Mi paleta {n}
   pal_start: Empezar desde
-  pal_start_pick: Elegir un tema…
+  pal_start_pick: Elige un tema…
   pal_main: Principal
-  pal_main_hint: Botones, enlaces y brillos
+  pal_main_hint: Botones, enlaces y resplandores
   pal_bg: Fondo
   pal_bg_hint: La página detrás de todo
   pal_hi: Resaltado
@@ -1382,7 +1382,7 @@ user_dashboard:
   pal_trim_hint: El tercer color en los interruptores
   pal_bg_dark: 'Los fondos se mantienen oscuros para que el texto sea fácil de leer: este se muestra como {hex}.'
   pal_tones: Orden de tonos
-  pal_tones_note: 'Qué color va en qué lugar en el relleno de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde el 2 en la parte superior hasta el 1 en la inferior.'
+  pal_tones_note: 'Qué color va dónde en los rellenos de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde el 2 en la parte superior hasta el 1 en la parte inferior.'
   pal_slot_1: Caja
   pal_slot_2: Lazo
   pal_slot_3: Cinta
@@ -1404,22 +1404,22 @@ user_dashboard:
   theme_halloween: Calabaza
   theme_toxic: Tóxico
   theme_void: Vacío
-  theme_lunar: Rojo y Dorado
+  theme_lunar: Rojo y Oro
   theme_jade: Jade
   theme_lantern: Linterna
-  theme_easter: Prado del amanecer
+  theme_easter: Prado del Amanecer
   theme_spring: Primavera
   theme_blossom: Floración
   default: Predeterminado
   reset: Predeterminado
   saved: Guardado en este dispositivo.
   not_saved: Este navegador no permitió que el sitio lo guardara.
-  fx_still: Quieto
+  fx_still: Estático
   fx_bubbles: Burbujas
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
-  fx_arc: Arco activo
+  fx_arc: Arco vivo
   fx_waves: Olas
   fx_tide: Marea
   fx_calm: Superficie en calma
@@ -1428,15 +1428,15 @@ user_dashboard:
   fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
   fx_random: Aleatorio
-  fx_seasonal: De temporada
-  fx_flame_flow: Fuego presurizado
-  fx_smoke_flow: Humo presurizado
-  fx_ember_swirl: Remolino de brasas
+  fx_seasonal: Estacional
+  fx_flame_flow: Fuego a presión
+  fx_smoke_flow: Humo a presión
+  fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
   fx_blizzard: Ventisca
   fx_crystal: Cristal de escarcha
   fx_drift: Deriva de polvo
-  fx_radar: Señal de radar
+  fx_radar: Ping de radar
   fx_spores: Esporas de plaga
   fx_static: Estática de radio
   fx_molten: Fundido
@@ -1447,15 +1447,15 @@ user_dashboard:
   group_snow: Nieve e Invierno
   group_water: Básico y Agua
   paint_random: Aleatorio
-  paint_seasonal: De temporada
+  paint_seasonal: Estacional
   paint_custom: Personalizado
   paint_custom_none: 'Aún no has creado una paleta: crea una para colorear los interruptores con ella.'
-  paint_match: Coincidir con página
+  paint_match: Coincidir página
   paint_plague: Plaga
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruptores
-  seasonal_none: No hay ninguna temporada en curso. Hasta la próxima, De temporada muestra el aspecto básico.
+  seasonal_none: No hay ninguna temporada en curso. Hasta la próxima, Estacional muestra el aspecto sencillo.
   fx_presents: Regalos
   fx_xmas_crystal: Cristal de escarcha
   fx_xmas_flurry: Ráfaga suave
@@ -1464,7 +1464,7 @@ user_dashboard:
   fx_baubles: Adornos
   fx_ny_bubbles: Burbujas
   fx_confetti: Confeti
-  fx_glitter: Purpurina
+  fx_glitter: Brillantina
   fx_streamers: Serpentinas
   fx_stars: Estrellas
   fx_candy: Rayas de caramelo
@@ -1486,31 +1486,31 @@ user_dashboard:
   paint_season_newyear: Champán
   paint_season_midnight: Medianoche
   paint_season_halloween: Noche de calabazas
-  paint_season_lunar: Rojo y Dorado
+  paint_season_lunar: Rojo y Oro
   paint_season_jade: Jade
-  paint_season_easter: Prado del amanecer
+  paint_season_easter: Prado del Amanecer
   paint_season_spring: Primavera
   paint_season_blossom: Floración
   paint_grad: Degradado
-  paint_light: Tema claro
-  paint_dark: Tema oscuro
+  paint_light: Luz del tema
+  paint_dark: Oscuridad del tema
   paint_white: Blanco
-  paint_blue: Azul arco
+  paint_blue: Azul Arco
   paint_blood: Rojo sangre
   paint_ember: Naranja brasa
   paint_smoke: Ceniza y Humo
   paint_frost_blue: Azul escarcha
   paint_silver: Plata hielo
   paint_toxic: Tóxico
-  paint_lantern: Oro de linterna
+  paint_lantern: Oro linterna
   paint_phosphor: Fósforo
   paint_void: Violeta vacío
   element_label: Elemento
   el_switch: Interruptores
-  el_toggle: Conmutadores de barra de herramientas
-  el_primary: Botones primarios
+  el_toggle: Alternadores de barra de herramientas
+  el_primary: Botones principales
   el_nav: Navegación inferior
-  el_pill: Píldora de cuenta
+  el_pill: Pastilla de cuenta
   link_elements: Bloquear a un estilo de tema
   save: Guardar
   unsaved: Cambios sin guardar
