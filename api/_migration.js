@@ -33,7 +33,7 @@
 import { put, get } from '@vercel/blob';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import { isSteward } from './_stewards.js';
-import { readRegister } from './_alliance_register.js';
+import { onMap, readRegister } from './_alliance_register.js';
 import { fetchPlayer, trackerConfigured } from './_tracker.js';
 import { fetchSourceTable, fetchSheetTabs, fetchSheetGrid } from './_google_source.js';
 import { sameHeading, sheetCallAllowed } from './_sheet_list.js';
@@ -308,7 +308,7 @@ export function cleanShare(raw, register) {
   const mode = ['none', 'one', 'all'].includes(raw?.mode) ? raw.mode : 'none';
   if (mode !== 'one') return { mode };
   const id = String(raw?.alliance || '');
-  return register.alliances?.[id] ? { mode, alliance: id } : { mode: 'none' };
+  return onMap(register.alliances?.[id]) ? { mode, alliance: id } : { mode: 'none' };
 }
 
 // ---- Tracker rows ----
@@ -519,6 +519,13 @@ export async function migrationForAlliance(gist, allianceId, { store = migration
   return out;
 }
 
+/** The alliances a table can be shared with: those on the map, by tag. */
+export const shareChoices = (register) =>
+  Object.values(register.alliances || {})
+    .filter(onMap)
+    .map((a) => ({ id: a.id, tag: a.tag, name: a.name || '' }))
+    .sort((a, b) => String(a.tag).localeCompare(String(b.tag)));
+
 /** Everything the Steward page shows for the tool. */
 async function stewardView(gist, store, now = Date.now()) {
   const cfg = readMigration(gist);
@@ -541,6 +548,7 @@ async function stewardView(gist, store, now = Date.now()) {
   const usage = await readUsage(store, now);
   return {
     tables,
+    alliances: shareChoices(readRegister(gist)),
     fields: Object.fromEntries(
       Object.entries(GAME_FIELDS).map(([k, v]) => [k, { officers: v.officers }]),
     ),

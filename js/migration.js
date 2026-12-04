@@ -8,7 +8,9 @@
  *   MigrationTool.mount(el, { post, get })   the Steward page's tool: link a sheet (the sheet
  *                                            picker, js/sheet-list.js), arrange the columns,
  *                                            refresh, search and sort
- *   MigrationTool.table(table, columns)      a table's markup (read only), for any page
+ *   MigrationTool.card(el, tables)           the dashboard's read-only card, for officers of
+ *                                            an alliance a table is shared with
+ *   MigrationTool.table(rows, columns)       a table's markup (read only)
  *
  * Strings: the page's `migration` and `sheet_list` sections (_data/<lang>/tools.yml).
  * Styles: _css/portal/74-migration.css.
@@ -232,7 +234,66 @@
     return { key, dir: numeric && !lowFirst ? 'desc' : 'asc' };
   }
 
+  // ---- The dashboard's card (officers of an alliance a table is shared with; read only) ----
+
+  const cardState = new WeakMap();
+
+  /**
+   * Draws the shared tables into `el` (the card's body): [{ table, columns, rows, sheetAt }]
+   * from api/_migration.js migrationForAlliance(). Search and sort are kept between draws.
+   */
+  function card(el, tables) {
+    let st = cardState.get(el);
+    if (!st) {
+      st = { view: {}, tables: [] };
+      cardState.set(el, st);
+      el.addEventListener('input', (e) => {
+        const s = e.target.closest('.mg-search');
+        if (!s) return;
+        const tb = s.closest('[data-table]').dataset.table;
+        st.view[tb].filter = s.value;
+        drawCardRows(el, st, tb);
+      });
+      el.addEventListener('click', (e) => {
+        const b = e.target.closest('.mg-sort');
+        if (!b) return;
+        const tb = b.closest('[data-table]').dataset.table;
+        const d = st.tables.find((x) => x.table === tb);
+        st.view[tb].sort = nextSort(st.view[tb].sort, b.dataset.sort, d.rows);
+        drawCardRows(el, st, tb);
+      });
+    }
+    st.tables = tables;
+    tables.forEach((d) => (st.view[d.table] = st.view[d.table] || { sort: null, filter: '' }));
+    el.innerHTML = tables
+      .map((d) => {
+        const v = st.view[d.table];
+        return `<details class="mg-table" data-table="${esc(d.table)}" open>
+          <summary class="mg-table-head"><span class="mg-table-title">${esc(L(`table_${d.table}`))}</span><small class="mg-count">${esc(LN('players', d.rows.length))}</small><span class="mg-chev" aria-hidden="true">${ic('chevron')}</span></summary>
+          <div class="mg-bar"><input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}"></div>
+          <p class="dash-muted dash-small mg-status">${esc(L('card_read', { when: when(d.sheetAt) || '—' }))}</p>
+          <div class="mg-rows">${table(d.rows, d.columns, v)}</div>
+        </details>`;
+      })
+      .join('');
+  }
+  function drawCardRows(el, st, tb) {
+    const d = st.tables.find((x) => x.table === tb);
+    const box = el.querySelector(`[data-table="${CSS.escape(tb)}"] .mg-rows`);
+    if (d && box) box.innerHTML = table(d.rows, d.columns, st.view[tb]);
+  }
+
   // ---- The Steward page's tool ----
+
+  /** Who a table is shared with, in words. */
+  function shareText(share, alliances) {
+    if (share?.mode === 'all') return L('shared_all');
+    if (share?.mode === 'one') {
+      const a = (alliances || []).find((x) => x.id === share.alliance);
+      return L('shared_one', { alliance: a ? `[${a.tag}]` : '?' });
+    }
+    return L('shared_none');
+  }
 
   function mount(el, { post, get }) {
     const FOLD_KEY = 'st-migration-open';
@@ -326,6 +387,7 @@
             players: when(lastRead) || '—',
           }),
         )} · ${esc(refreshText)}</p>
+        <p class="st-small mg-shared">${ic(d.share?.mode && d.share.mode !== 'none' ? 'users' : 'lock')}${esc(shareText(d.share, data.alliances))}</p>
         ${d.sheetError ? `<p class="st-small mg-error">${ic('warning', 'warn')}${esc(L('sheet_error', { error: d.sheetError }))}</p>` : ''}
         ${v.note ? `<p class="st-small mg-note" aria-live="polite">${esc(v.note)}</p>` : '<p class="st-small mg-note" aria-live="polite"></p>'}
         <div class="mg-settings"${v.settings ? '' : ' hidden'}></div>
@@ -401,6 +463,7 @@
       const d = data.tables[tb];
       const v = view[tb];
       if (!v.draft) v.draft = d.columns.map((c) => ({ ...c }));
+      if (!v.share) v.share = { mode: 'none', ...(d.share || {}) };
       const box = bodyOf(tb).querySelector('.mg-settings');
       const shown = new Set(v.draft.map((c) => c.key));
       const all = [
@@ -453,6 +516,38 @@
             <button type="button" class="btn btn-primary mg-save"${changed ? '' : ' disabled'}>${ic('save')}${esc(L('save_columns'))}</button>
             <button type="button" class="btn btn-secondary mg-undo"${changed ? '' : ' disabled'}>${esc(L('undo_columns'))}</button>
           </div>
+        </section>
+        ${shareSection(tb)}`;
+      window.SiteSelect?.enhanceAll?.(box);
+    }
+
+    /** Sharing (owner, 2026-12-04): no one, one alliance or every alliance, per table. */
+    function shareSection(tb) {
+      const d = data.tables[tb];
+      const sh = view[tb].share;
+      const alliances = data.alliances || [];
+      const changed =
+        sh.mode !== (d.share?.mode || 'none') ||
+        (sh.mode === 'one' && sh.alliance !== d.share?.alliance);
+      const ready = sh.mode !== 'one' || Boolean(sh.alliance);
+      const radio = (mode) =>
+        `<label class="mg-share-opt"><input type="radio" name="mg-share-${tb}" value="${mode}"${sh.mode === mode ? ' checked' : ''}> ${esc(L(`share_${mode}`))}</label>`;
+      return `<section class="mg-set mg-share">
+          <h4>${esc(L('share_title'))}</h4>
+          <p class="st-small">${esc(L('share_help'))}</p>
+          <div class="mg-share-opts" role="radiogroup" aria-label="${esc(L('share_title'))}">
+            ${radio('none')}
+            <span class="mg-share-one">${radio('one')}
+              <select class="mg-share-alliance" data-site-select aria-label="${esc(L('share_pick'))}"${sh.mode === 'one' ? '' : ' disabled'}>
+                <option value="">${esc(L('share_pick'))}</option>
+                ${alliances.map((a) => `<option value="${esc(a.id)}"${sh.alliance === a.id ? ' selected' : ''}>[${esc(a.tag)}] ${esc(a.name)}</option>`).join('')}
+              </select>
+            </span>
+            ${radio('all')}
+          </div>
+          <div class="mg-set-actions">
+            <button type="button" class="btn btn-primary mg-share-save"${changed && ready ? '' : ' disabled'}>${ic('save')}${esc(L('share_save'))}</button>
+          </div>
         </section>`;
     }
 
@@ -471,6 +566,15 @@
       if (!body) return;
       const tb = body.dataset.table;
       const v = view[tb];
+      if (e.target.name === `mg-share-${tb}` || e.target.classList.contains('mg-share-alliance')) {
+        const box = body.querySelector('.mg-share');
+        const mode = box.querySelector(`input[name="mg-share-${tb}"]:checked`)?.value || 'none';
+        const alliance = box.querySelector('.mg-share-alliance').value;
+        v.share = mode === 'one' ? { mode, alliance } : { mode };
+        box.outerHTML = shareSection(tb);
+        window.SiteSelect?.enhanceAll?.(body.querySelector('.mg-share'));
+        return;
+      }
       if (e.target.classList.contains('mg-off')) {
         v.draft[Number(e.target.closest('li').dataset.i)].officers = e.target.checked;
         settings(tb);
@@ -500,7 +604,10 @@
       if (btn.classList.contains('mg-refresh')) return runRefresh(tb, 'refresh');
       if (btn.classList.contains('mg-settings-btn')) {
         v.settings = !v.settings;
-        if (!v.settings) v.draft = null;
+        if (!v.settings) {
+          v.draft = null;
+          v.share = null;
+        }
         return render(tb);
       }
       if (btn.classList.contains('mg-change')) {
@@ -513,7 +620,14 @@
         if (!confirm(L('unlink_confirm', { table: L(`table_${tb}`) }))) return;
         try {
           await post({ action: 'migration-unlink', table: tb });
-          view[tb] = { sort: null, filter: '', settings: false, draft: null, note: '' };
+          view[tb] = {
+            sort: null,
+            filter: '',
+            settings: false,
+            draft: null,
+            share: null,
+            note: '',
+          };
           await load();
         } catch (err) {
           note(tb, err.message);
@@ -540,6 +654,20 @@
         v.draft = null;
         return settings(tb);
       }
+      if (btn.classList.contains('mg-share-save')) {
+        btn.disabled = true;
+        try {
+          const out = await post({ action: 'migration-share', table: tb, share: v.share });
+          d.share = out.share;
+          v.share = null;
+          note(tb, L('share_saved'));
+          render(tb);
+        } catch (err) {
+          note(tb, err.message);
+          btn.disabled = false;
+        }
+        return;
+      }
       if (btn.classList.contains('mg-save')) {
         btn.disabled = true;
         try {
@@ -559,5 +687,5 @@
     return { reload: load };
   }
 
-  window.MigrationTool = { mount, table, nextSort, columnTitle };
+  window.MigrationTool = { mount, card, table, nextSort, columnTitle };
 })();

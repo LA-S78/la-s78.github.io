@@ -5,7 +5,7 @@ title: Alliance Dashboard
 title_key: "dashboard.title"
 permalink: /dashboard.html
 lang: "en"
-strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_data, alliance_images, stats, sheet_list]
+strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_data, alliance_images, stats, sheet_list, migration]
 ---
 
 <div class="content-pane portal-pane-lg" id="dashboard-app">
@@ -57,6 +57,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     <div class="dash-slot" data-key="roster">
       <section class="dash-card dash-roster" id="dash-roster" hidden aria-labelledby="dash-roster-title"></section>
     </div>
+    <!-- The server migration tool's tables a Steward shared with this alliance (owner request,
+         2026-12-04): officers only, read only; movable with the tools, never deleted -->
+    <div class="dash-slot" data-key="migration">
+      <section class="dash-card dash-migration" id="dash-migration" hidden aria-labelledby="dash-migration-title">
+        <h3 class="dash-card-title" id="dash-migration-title">{% include ui-icon.html name="lock" %}{{ "migration.card_title" | t }} <span class="dash-tag">{{ "migration.card_tag" | t }}</span></h3>
+        <div id="dash-migration-body"></div>
+      </section>
+    </div>
     <!-- The alliance's Might and members over time, from the Stats tab's daily snapshot -->
     <div class="dash-slot" data-key="growth">
       <section class="dash-card dash-growth" id="dash-growth" hidden aria-labelledby="dash-growth-title"></section>
@@ -74,6 +82,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
 <script src="/js/dashboard-widgets.js"></script>
 <script src="/js/alliance-images.js"></script>
 <script src="/js/sheet-list.js"></script>
+<script src="/js/migration.js"></script>
 <script>
   (function () {
     // escapeHtml() is the shared helper from /js/escape-html.js (loaded in <head>).
@@ -165,7 +174,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     // Takes away a dashboard drawn from a saved copy (after the server refused)
     function hideDashboard() {
       data = null;
-      ['dash-rewards', 'dash-caravan', 'dash-edit-bar', 'dash-editor', 'dash-images', 'dash-widgets', 'dash-switcher'].forEach((id) => ($(id).hidden = true));
+      ['dash-rewards', 'dash-caravan', 'dash-migration', 'dash-edit-bar', 'dash-editor', 'dash-images', 'dash-widgets', 'dash-switcher'].forEach((id) => ($(id).hidden = true));
       window.AllianceImages?.close($('dash-images'));
       const badge = $('dash-alliance');
       badge.textContent = t('dashboard.title');
@@ -270,6 +279,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       renderRewards();
       renderCaravan();
       renderRoster();
+      renderMigration();
       renderGrowth();
       allianceColours();
       // Charts of player or alliance IDs (2026-12-01): names and pictures from the server,
@@ -404,6 +414,15 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const h = Math.floor((ms % 864e5) / 36e5);
       const m = Math.floor((ms % 36e5) / 6e4);
       return d ? t('common.duration_days', { d, h }) : h ? t('common.duration_hours', { h, m }) : t('common.duration_minutes', { m });
+    }
+
+    // The server migration tool's shared tables (js/migration.js; the server sends them only
+    // to the officers of an alliance a Steward shared a table with)
+    function renderMigration() {
+      const list = data.migration;
+      const show = Array.isArray(list) && list.length > 0 && Boolean(window.MigrationTool);
+      $('dash-migration').hidden = !show;
+      if (show) window.MigrationTool.card($('dash-migration-body'), list);
     }
 
     function renderRewards() {
@@ -1240,11 +1259,11 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     // Leaders move the page's own cards (Weekly Rewards, Caravan Rotor, the roster, Alliance
     // growth) among the charts with the same ▲▼, in edit mode. The order is saved for the
     // alliance (dashboard.layout; api/_dashboard.js layoutOrder, move-item).
-    const BUILT_INS = ['rewards', 'caravan', 'roster', 'growth'];
-    const BUILT_IN_NAMES = { rewards: 'rewards_card.title', caravan: 'caravan.title', roster: 'roster.title', growth: 'stats.growth_title' };
+    const BUILT_INS = ['rewards', 'caravan', 'roster', 'migration', 'growth'];
+    const BUILT_IN_NAMES = { rewards: 'rewards_card.title', caravan: 'caravan.title', roster: 'roster.title', migration: 'migration.card_title', growth: 'stats.growth_title' };
     // Two groups (owner request, 2026-11-27): the tools always above the charts (Alliance
     // growth and the alliance's own); cards move only within their group.
-    const TOOLS = ['rewards', 'caravan', 'roster'];
+    const TOOLS = ['rewards', 'caravan', 'roster', 'migration'];
     const groupOf = (key) => (TOOLS.includes(key) ? 'tools' : 'charts');
     /** As api/_dashboard.js layoutOrder(): tools then charts, each in the saved order; unnamed ones (a new chart) first in their group. */
     function layoutOrder(layout, ids) {
@@ -1394,10 +1413,11 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const tool = (act, label, glyph) =>
         `<button type="button" class="dash-icon-btn" data-act="${act}" title="${escapeHtml(t(label))}" aria-label="${escapeHtml(t(label))}">${glyph}</button>`;
       el.querySelectorAll(':scope > .dash-slot').forEach((slot) => {
-        let bar = slot.querySelector(':scope > .dash-slot-tools');
+        // The leaders' bar, not the viewer's own "Arrange my view" one (same look, also here)
+        let bar = slot.querySelector(':scope > .dash-slot-tools:not(.dash-my-tools)');
         if (!bar) {
           slot.insertAdjacentHTML('afterbegin', `<div class="dash-slot-tools"><span>${escapeHtml(t(BUILT_IN_NAMES[slot.dataset.key]))}</span>${tool('up', 'common.move_up', '▲')}${tool('down', 'common.move_down', '▼')}</div>`);
-          bar = slot.querySelector(':scope > .dash-slot-tools');
+          bar = slot.querySelector(':scope > .dash-slot-tools:not(.dash-my-tools)');
         }
         bar.hidden = !(editing && isLeader());
       });
