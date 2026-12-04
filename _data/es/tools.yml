@@ -905,7 +905,7 @@ blacklist_planner:
   what_player: jugador
   sent: Propuesta de lista negra enviada al liderazgo en Discord. Se aplica una vez que un Steward la apruebe.
 map_planner:
-  view: 'Ver:'
+  view: 'Vista:'
   zoom_in: Acercar
   zoom_out: Alejar
   zoom_reset: Mostrar todo el mapa
@@ -914,7 +914,7 @@ map_planner:
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
   members_as_of: posiciones al {time}
-  members_failed: 'Los miembros no pueden mostrarse: {error}'
+  members_failed: 'No se pueden mostrar los miembros: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
   member_in: en {place}
@@ -928,31 +928,48 @@ map_planner:
   nap_loading: Cargando jugadores NAP...
   nap_refreshing: Solicitando al juego todas las alianzas NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
-  nap_empty: 'Aún no hay posiciones guardadas: Actualiza para cargarlas'
+  nap_empty: 'Aún no hay posiciones guardadas: actualiza para cargarlas'
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
   nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
   nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
+  server_loading: Cargando el mapa del servidor {server}...
+  server_loading_unknown: Cargando el mapa de su servidor...
+  server_title: Servidor {server}
+  server_title_unknown: Su servidor
+  server_player: "{name} en X {x} · Y {y}"
+  server_members: "{n} miembros de [{tag}] {name}"
+  server_alone: 'Solo {name}: su alianza no se muestra'
+  server_as_of: al {time}
+  server_lookups: "{used} de {max} consultas de alianza usadas hoy"
+  server_note_no_alliance: No están en ninguna alianza.
+  server_note_alliance_not_found: Su alianza no fue encontrada en ese servidor.
+  server_note_no_tracker: Las alianzas no pueden ser consultadas ahora mismo.
+  server_note_lookups_used: 'Las consultas de alianza de hoy se han agotado: intenta de nuevo mañana.'
+  server_note_alliance_unavailable: 'El rastreador no respondió: su alianza no se muestra.'
+  server_same_map: No se sabe qué territorios tienen allí, por lo que el mapa muestra niveles.
+  server_back: Volver a nuestro mapa
+  server_failed: 'El mapa de su servidor no puede mostrarse: {error}'
   tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
-  buff_summary: Resumen de potenciadores
-  toggle_buff_summary: Cambiar resumen de potenciadores
-  close_buff_summary: Cerrar resumen de potenciadores
+  buff_summary: Resumen de Buffs
+  toggle_buff_summary: Alternar Resumen de Buffs
+  close_buff_summary: Cerrar Resumen de Buffs
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
   override_placeholder: EJ. WLO
   override_help: Escribe una etiqueta para anular las asignaciones de clic. Déjalo en blanco para rotar.
   submit_plan: Enviar plan
-  compare_label: Comparar el plan con el mapa en vivo
-  show_live: En vivo
+  compare_label: Comparar el plan con el mapa en tiempo real
+  show_live: En tiempo real
   show_plan: Mi plan
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
-  share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
+  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
   share_copy_prompt: Copiar el enlace al plan
   share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
@@ -960,34 +977,34 @@ map_planner:
   share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
   share_replace_ok: Abrir el plan compartido
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: Este enlace de plan no pudo ser leído.
+  share_invalid: Este enlace de plan no pudo leerse.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
   plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
-  toggle_fullscreen: Cambiar pantalla completa
+  toggle_fullscreen: Alternar pantalla completa
   exit: Salir
   grain: Grano
   timber: Madera
   herbs: Hierbas
   solid_gather: 'Sólido: Recolectar'
-  stripe_output: 'Raya: Producción'
+  stripe_output: 'Franja: Producción'
   level_unknown: Nivel --
   level: Nivel {n}
   hover: Pasa el ratón sobre un territorio
-  owner: 'Dueño:'
-  unclaimed: Sin dueño
-  buff: 'Potenciador:'
+  owner: 'Propietario:'
+  unclaimed: Sin reclamar
+  buff: 'Buff:'
   none: Ninguno
-  no_active_buff: Sin potenciador activo
-  drawer_title: Distribución de potenciadores de la alianza
+  no_active_buff: Sin buff activo
+  drawer_title: Distribución de Buffs de Alianza
   drawer_subtitle: Recuento dinámico basado en las asignaciones de mapa / planificador activas
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin potenciadores activos asignados
+  no_buffs: Sin buffs activos asignados
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
   col_holdings: Propiedades
-  col_buffs: Potenciadores activos
+  col_buffs: Buffs activos
   buff_research_speed: Velocidad de investigación
   buff_troop_training_speed: Velocidad de entrenamiento de tropas
   buff_building_speed: Velocidad de construcción
@@ -999,7 +1016,7 @@ map_planner:
   buff_herb_gathering: Recolección de hierbas
   buff_herb_output: Producción de hierbas
   no_changes: No se detectaron cambios en tu borrador de plan.
-  proposal_title: Enviar propuesta de territorio del mapa
+  proposal_title: Enviar propuesta de territorio en el mapa
 proposals:
   title: Enviar propuesta
   close: Cerrar
@@ -1531,51 +1548,51 @@ user_dashboard:
   default_update_failed: No se pudo actualizar el predeterminado del sitio.
 migration:
   title: Migración de servidor
-  intro: Jugadores que solicitan mudarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una hoja de Google que mantienes y añade los detalles de juego de cada jugador desde Last Asylum Tracker. Se actualiza sola una vez al día.
-  usage: 'Solicitudes a Tracker hechas por esta herramienta hoy: {used} de {max}.'
-  no_tracker: Last Asylum Tracker no está configurado aquí, por lo que no se pueden consultar los jugadores.
+  intro: Jugadores que solicitan trasladarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una Hoja de cálculo de Google que mantienes y añade los detalles de juego de cada jugador desde el Last Asylum Tracker. Se actualiza sola una vez al día.
+  usage: 'Consultas de rastreador mediante esta herramienta hoy: {used} de {max}.'
+  no_tracker: El Last Asylum Tracker no está configurado aquí, por lo que no se pueden consultar los jugadores.
   loading: Cargando…
   table_applications: Solicitudes
   table_blacklist: Lista negra
   players_one: "{count} jugador"
   players_other: "{count} jugadores"
-  not_linked: aún sin hoja
-  link_intro: 'Vincula la hoja de la que proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de ID de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna a mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
-  search: Buscar nombres, ID, notas…
+  not_linked: sin hoja todavía
+  link_intro: 'Vincula la hoja de la que proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de IDs de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna para mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
+  search: Buscar nombres, IDs, notas…
   refresh: Actualizar
   settings: Hoja y columnas
-  status: Hoja "{tab}" {range} · leída {sheet} · jugadores consultados {players}
+  status: Hoja "{tab}" {range} · lectura {sheet} · jugadores consultados {players}
   refresh_left_one: "{count} actualización restante hoy"
   refresh_left_other: "{count} actualizaciones restantes hoy"
   refresh_none_left: sin actualizaciones restantes hoy
-  refresh_at: próxima actualización desde las {time}
+  refresh_at: próxima actualización desde {time}
   refresh_running: actualizando…
-  sheet_error: 'No se pudo leer la hoja, así que se muestra la última copia: {error}'
+  sheet_error: 'La hoja no pudo leerse, por lo que se muestra la última copia: {error}'
   looking_up: Leyendo la hoja y buscando jugadores…
-  looking_up_left_one: Buscando jugadores… {count} restante.
-  looking_up_left_other: Buscando jugadores… {count} restantes.
-  looking_up_stopped_one: Detenido con {count} jugador no consultado (se agotó la cuota diaria del tracker o está ocupado). La actualización diaria los incluirá.
-  looking_up_stopped_other: Detenido con {count} jugadores no consultados (se agotó la cuota diaria del tracker o está ocupado). La actualización diaria los incluirá.
-  looked_up: Al día.
+  looking_up_left_one: Buscando jugadores… queda {count}.
+  looking_up_left_other: Buscando jugadores… quedan {count}.
+  looking_up_stopped_one: Detenido con {count} jugador no consultado (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria los recuperará.
+  looking_up_stopped_other: Detenido con {count} jugadores no consultados (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria los recuperará.
+  looked_up: Actualizado.
   player: Jugador
   warn_no_id: Sin ID en la hoja
   warn_not_found: ID no encontrado en el juego
   not_read: Aún no consultado
   no_alliance: Sin alianza
   online: En línea
-  none_match: No hay coincidencias.
+  none_match: Ningún jugador coincide.
   no_rows: Aún no hay jugadores en la hoja.
   sheet_title: Hoja
-  sheet_now: '"{tab}", celdas {range} · vinculada por {by}, {when}'
+  sheet_now: '"{tab}", celdas {range} · vinculado por {by}, {when}'
   sheet_change: Cambiar hoja o columnas
   sheet_unlink: Desvincular
-  unlink_confirm: "¿Desvincular la hoja {table}? La tabla se vacía y deja de compartirse; la hoja en sí no se modifica."
+  unlink_confirm: "¿Desvincular la hoja de {table}? La tabla se vacía y deja de compartirse; la hoja en sí no se toca."
   columns_title: Columnas
-  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto es para los Administradores.
+  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto se queda para los Administradores.
   always_first: siempre primero
   from_sheet: hoja
   officers: Oficiales
-  officers_help: Mostrar esta columna a los oficiales cuando la tabla se comparte
+  officers_help: Mostrar esta columna a los oficiales cuando se comparte la tabla
   move_up: Mover arriba
   move_down: Mover abajo
   remove: Eliminar columna
@@ -1603,20 +1620,26 @@ migration:
   f_shield: Escudo
   f_language: Idioma
   shared_none: No compartido con ninguna alianza
-  shared_one: Compartido con oficiales de {alliance}
-  shared_all: Compartido con oficiales de todas las alianzas
+  shared_one: Compartido con los oficiales de {alliance}
+  shared_all: Compartido con los oficiales de todas las alianzas
   share_title: Compartir
   share_help: Los oficiales (R4 y R5) de las alianzas que elijas ven esta tabla en su panel, solo lectura, con solo las columnas marcadas como Oficiales.
   share_none: Sin alianza
   share_one: 'Una alianza:'
   share_all: Todas las alianzas
   share_pick: Elegir una alianza
-  share_save: Guardar configuración de compartir
-  share_saved: Configuración guardada.
+  share_save: Guardar uso compartido
+  share_saved: Uso compartido guardado.
   card_title: Migración de servidor
   card_tag: Solo lectura
-  card_read: Compartido por los Administradores, desde su hoja, leído {when}.
+  card_read: Compartido por los Administradores, desde su hoja, lectura {when}.
   fullscreen: Pantalla completa
   fullscreen_exit: Salir de pantalla completa
   mark_close: Casi el nombre del juego
   mark_other: No es el nombre del juego
+  map_open: Mostrar en el mapa de su servidor
+  map_title: Mostrar en el mapa
+  map_confirm: "¿Abrir el mapa del servidor {server} y mostrar a {name} en {x}, {y}?"
+  map_confirm_unknown: "¿Abrir el mapa del servidor de {name} y mostrarlo en {x}, {y}?"
+  map_confirm_note: Los miembros de su alianza también se muestran. Consultar una alianza usa una de las consultas compartidas del día, a menos que alguien ya lo haya hecho hoy.
+  map_ok: Abrir el mapa

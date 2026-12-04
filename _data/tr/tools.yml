@@ -920,51 +920,68 @@ map_planner:
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Öldürmeler
+  game_kills: Lejyon Leşi
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
   nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Her NAP ittifakı için oyun verisi alınıyor...
-  nap_count: "{a} NAP ittifakında {n} oyuncu"
-  nap_empty: 'Henüz konum kaydedilmedi: Yüklemek için Yenile''ye basın'
-  nap_missing: 'Yüklenmedi: {tags}'
+  nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
+  nap_count: "{a} NAP ittifakındaki {n} oyuncu"
+  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
+  nap_missing: 'Yüklenemedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün {max} yenilemeden {left} kaldı (ittifak başına bir takip isteği)
-  nap_refresh_wait: 'Az önce yenilendi: {minutes} dk sonra tekrar deneyin'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harflerine dikkat ederek tam yazın."
+  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (her ittifak için bir takipçi isteği)
+  nap_refresh_wait: 'Az önce yenilendi: {minutes} dakika sonra tekrar deneyin'
+  server_loading: "{server} sunucusunun haritası yükleniyor..."
+  server_loading_unknown: İlgili sunucunun haritası yükleniyor...
+  server_title: Sunucu {server}
+  server_title_unknown: İlgili sunucu
+  server_player: "{name}, X {x} · Y {y} konumunda"
+  server_members: "[{tag}] {name} üyesi {n} kişi"
+  server_alone: 'Sadece {name}: ittifakı gösterilmiyor'
+  server_as_of: "{time} itibarıyla"
+  server_lookups: Bugün kullanılan {max} ittifak aramasından {used} tanesi
+  server_note_no_alliance: Bir ittifakta değiller.
+  server_note_alliance_not_found: İttifakları bu sunucuda bulunamadı.
+  server_note_no_tracker: İttifaklar şu anda aranamıyor.
+  server_note_lookups_used: 'Bugünkü ittifak arama hakkınız tükendi: yarın tekrar deneyin.'
+  server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
+  server_same_map: Orada hangi bölgeyi kimin tuttuğu bilinmediği için harita seviyeleri gösteriyor.
+  server_back: Haritamıza dön
+  server_failed: 'İlgili sunucunun haritası gösterilemiyor: {error}'
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harf duyarlı olacak şekilde tam olarak yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
-  buff_summary: Buff Özeti
-  toggle_buff_summary: Buff Özetini Aç/Kapat
-  close_buff_summary: Buff Özetini Kapat
+  buff_summary: Takviye Özeti
+  toggle_buff_summary: Takviye Özetini Aç/Kapat
+  close_buff_summary: Takviye Özetini Kapat
   planner_mode: Planlayıcı Modu
   override_label: 'Şununla değiştir:'
-  override_placeholder: Örn. WLO
-  override_help: Atamaları değiştirmek için bir etiket yazın. Döngü için boş bırakın.
+  override_placeholder: ÖRN. WLO
+  override_help: Tıklama atamalarını geçersiz kılmak için bir etiket yazın. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
   compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
-  discard: Vazgeç
-  discard_confirm: Planladığınız değişikliklerden ({n}) vazgeçilsin mi? Bu işlem geri alınamaz.
+  discard: İptal Et
+  discard_confirm: Planladığınız değişiklikleri ({n}) iptal etmek istiyor musunuz? Bu işlem geri alınamaz.
   discard_ok: Planı iptal et
   share_plan: Planı paylaş
-  share_help: 'Bu plana giden bir bağlantı: Planlayıcı Modu''nda değişikliklerinizle açılır.'
-  share_copied: 'Bağlantı kopyalandı: Discord veya bir mesaja yapıştırın.'
-  share_copy_prompt: Plana giden bağlantıyı kopyala
+  share_help: 'Bu plana giden bağlantı: Planlayıcı Modu''nda değişikliklerinizle birlikte açılır.'
+  share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
+  share_copy_prompt: Planın bağlantısını kopyala
   share_loaded_one: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
   share_loaded_other: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
-  share_replace: Bu paylaşılan plan, mevcut olanın yerine açılsın mı? Bu cihazdaki kendi planınız değiştirilecektir.
+  share_replace: Bu paylaşılan planı sizinkinin yerine açmak istiyor musunuz? Bu cihazdaki kendi planınız değiştirilecek.
   share_replace_ok: Paylaşılan planı aç
   share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
   share_invalid: Bu plan bağlantısı okunamadı.
   view_locked: Görünümü değiştirmek için Planlayıcı Modu'nu kapatın
   plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modu'nu açın.
   fullscreen: Tam ekran
-  toggle_fullscreen: Tam Ekranı Aç/Kapat
+  toggle_fullscreen: Tam ekran yap
   exit: Çıkış
   grain: Tahıl
   timber: Kereste
@@ -976,18 +993,18 @@ map_planner:
   hover: Bir bölgenin üzerine gelin
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
-  buff: 'Buff:'
+  buff: 'Takviye:'
   none: Yok
-  no_active_buff: Aktif buff yok
-  drawer_title: İttifak Buff Dağıtımı
-  drawer_subtitle: Aktif harita / planlayıcı atamalarına dayalı dinamik liste
-  no_claims: Şu an hiçbir ittifak bölge talep etmiyor.
-  no_buffs: Atanmış aktif buff yok
+  no_active_buff: Aktif takviye yok
+  drawer_title: İttifak Takviyesi Dağıtımı
+  drawer_subtitle: Aktif harita/planlayıcı atamalarına dayalı dinamik liste
+  no_claims: Şu anda bölge talep eden ittifak yok.
+  no_buffs: Atanmış aktif takviye yok
   cities_one: "{n} Şehir"
   cities_other: "{n} Şehir"
   col_alliance: İttifak
   col_holdings: Mülkler
-  col_buffs: Aktif Bufflar
+  col_buffs: Aktif Takviyeler
   buff_research_speed: Araştırma Hızı
   buff_troop_training_speed: Birlik Eğitim Hızı
   buff_building_speed: İnşaat Hızı
@@ -999,7 +1016,7 @@ map_planner:
   buff_herb_gathering: Ot Toplama
   buff_herb_output: Ot Üretimi
   no_changes: Taslak planınızda değişiklik algılanmadı.
-  proposal_title: Harita Bölge Teklifi Gönder
+  proposal_title: Harita Bölgesi Teklifi Gönder
 proposals:
   title: Öneri Gönder
   close: Kapat
@@ -1531,51 +1548,51 @@ user_dashboard:
   default_update_failed: Site varsayılanı güncellenemedi.
 migration:
   title: Sunucu göçü
-  intro: Sunucumuza taşınmak için başvuran oyuncular ve hoş karşılanmayan oyuncular. Her tablo, tuttuğunuz bir Google Sayfasını okur ve Last Asylum Tracker'dan her oyuncunun oyun detaylarını ekler. Günde bir kez kendi kendine yenilenir.
-  usage: 'Bu araç tarafından bugün yapılan Tracker istekleri: {max} üzerinden {used}.'
-  no_tracker: Last Asylum Tracker burada ayarlanmamış, bu yüzden oyuncular sorgulanamıyor.
+  intro: Sunucumuza taşınmak için başvuran oyuncular ve istenmeyen oyuncular. Her tablo tuttuğunuz bir Google Sayfasını okur ve Last Asylum Tracker'dan her oyuncunun oyun detaylarını ekler. Günde bir kez otomatik olarak yenilenir.
+  usage: 'Bu araç tarafından bugün yapılan takipçi istekleri: {used} / {max}.'
+  no_tracker: Last Asylum Tracker burada ayarlanmamış, bu yüzden oyuncular aranamaz.
   loading: Yükleniyor...
   table_applications: Başvurular
-  table_blacklist: Kara liste
+  table_blacklist: Kara Liste
   players_one: "{count} oyuncu"
   players_other: "{count} oyuncu"
   not_linked: henüz sayfa yok
-  link_intro: 'Bu tablonun kaynaklandığı sayfayı bağlayın: sekmeyi ve hücreleri, isim sütununu ve oyuncu kimlikleri sütununu (oyuncular kimliğe göre sorgulanır) seçin, ardından notlar veya kabul edildi/reddedildi gibi göstermek istediğiniz diğer sütunları işaretleyin. {max} oyuncuya kadar.'
-  search: İsimleri, kimlikleri, notları ara...
+  link_intro: 'Bu tablonun kaynaklandığı sayfayı bağlayın: sekmeyi ve hücreleri, isimler sütununu ve oyuncu ID''leri sütununu seçin (oyuncular ID ile aranır), ardından notlar veya kabul/red gibi göstermek istediğiniz diğer sütunları işaretleyin. En fazla {max} oyuncu.'
+  search: İsimleri, ID'leri, notları ara...
   refresh: Yenile
   settings: Sayfa ve sütunlar
-  status: '"{tab}" sayfası {range} · {sheet} okundu · sorgulanan oyuncular {players}'
-  refresh_left_one: Bugün kalan {count} yenileme hakkı
-  refresh_left_other: Bugün kalan {count} yenileme hakkı
-  refresh_none_left: bugün hiç yenileme hakkı kalmadı
-  refresh_at: bir sonraki yenileme {time} zamanında
+  status: '"{tab}" sayfası {range} · okunan {sheet} · aranan oyuncular {players}'
+  refresh_left_one: bugün {count} yenileme hakkı kaldı
+  refresh_left_other: bugün {count} yenileme hakkı kaldı
+  refresh_none_left: bugün yenileme hakkı kalmadı
+  refresh_at: bir sonraki yenileme {time} itibarıyla
   refresh_running: yenileniyor...
   sheet_error: 'Sayfa okunamadı, bu yüzden son kopya gösteriliyor: {error}'
-  looking_up: Sayfa okunuyor ve oyuncular sorgulanıyor...
-  looking_up_left_one: Oyuncular sorgulanıyor... {count} kaldı.
-  looking_up_left_other: Oyuncular sorgulanıyor... {count} kaldı.
-  looking_up_stopped_one: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük paylaşımı tükendi veya meşgul). Günlük yenileme onları alacaktır."
-  looking_up_stopped_other: "{count} oyuncu sorgulanmadan durduruldu (tracker'ın günlük paylaşımı tükendi veya meşgul). Günlük yenileme onları alacaktır."
+  looking_up: Sayfa okunuyor ve oyuncular aranıyor...
+  looking_up_left_one: Oyuncular aranıyor... {count} kaldı.
+  looking_up_left_other: Oyuncular aranıyor... {count} kaldı.
+  looking_up_stopped_one: "{count} oyuncu aranmadan durduruldu (takipçinin günlük paylaşım limiti doldu veya meşgul). Günlük yenileme onları alacaktır."
+  looking_up_stopped_other: "{count} oyuncu aranmadan durduruldu (takipçinin günlük paylaşım limiti doldu veya meşgul). Günlük yenileme onları alacaktır."
   looked_up: Güncel.
   player: Oyuncu
-  warn_no_id: Sayfada kimlik yok
-  warn_not_found: Kimlik oyunda bulunamadı
-  not_read: Henüz sorgulanmadı
+  warn_no_id: Sayfada ID yok
+  warn_not_found: ID oyunda bulunamadı
+  not_read: Henüz aranmadı
   no_alliance: İttifak yok
   online: Çevrimiçi
-  none_match: Hiçbir oyuncu eşleşmedi.
+  none_match: Eşleşen oyuncu yok.
   no_rows: Sayfada henüz oyuncu yok.
   sheet_title: Sayfa
-  sheet_now: '"{tab}", {range} hücreleri · {by} tarafından bağlandı, {when}'
+  sheet_now: '"{tab}", hücreler {range} · {by} tarafından bağlandı, {when}'
   sheet_change: Sayfayı veya sütunları değiştir
   sheet_unlink: Bağlantıyı kes
-  unlink_confirm: "{table} sayfasının bağlantısı kesilsin mi? Tablo boşalacak ve paylaşılmayı durduracaktır; sayfanın kendisine dokunulmayacaktır."
+  unlink_confirm: "{table} sayfasının bağlantısını kesmek istiyor musunuz? Tablo boşalacak ve paylaşımı duracaktır; sayfanın kendisine dokunulmayacaktır."
   columns_title: Sütunlar
-  columns_help: Tablonun sütunlarını sıralayın. Yetkilileri işaretlemek, tablonun paylaşıldığı ittifakların yetkilileri için bir sütun gösterir; diğerleri Görevliler için kalır.
+  columns_help: Tablonun sütunlarını sıralayın. Yöneticiler'i işaretlemek, tablonun paylaşıldığı ittifakların yöneticilerine bir sütun gösterir; geri kalanlar Sorumlular içindir.
   always_first: her zaman ilk
   from_sheet: sayfa
-  officers: Yetkililer
-  officers_help: Tablo paylaşıldığında bu sütunu yetkililere göster
+  officers: Yöneticiler
+  officers_help: Tablo paylaşıldığında bu sütunu yöneticilere göster
   move_up: Yukarı taşı
   move_down: Aşağı taşı
   remove: Sütunu kaldır
@@ -1584,15 +1601,15 @@ migration:
   save_columns: Sütunları kaydet
   undo_columns: Değişiklikleri geri al
   columns_saved: Sütunlar kaydedildi.
-  f_id: Oyuncu kimliği
+  f_id: Oyuncu ID
   f_sheetName: Sayfadaki isim
   f_alliance: İttifak
   f_server: Sunucu
   f_power: Güç
-  f_kills: Öldürme
+  f_kills: Lejyon Leşi
   f_level: Sığınak
   f_mightRank: Güç sıralaması
-  f_killsRank: Öldürme sıralaması
+  f_killsRank: Leş sıralaması
   f_heroesRank: Kahraman sıralaması
   f_history: Önceki isimler
   f_firstSeen: İlk görülme
@@ -1603,10 +1620,10 @@ migration:
   f_shield: Kalkan
   f_language: Dil
   shared_none: Hiçbir ittifakla paylaşılmadı
-  shared_one: "{alliance} yetkilileriyle paylaşıldı"
-  shared_all: Her ittifakın yetkilileriyle paylaşıldı
+  shared_one: "{alliance} yöneticileriyle paylaşıldı"
+  shared_all: Tüm ittifakların yöneticileriyle paylaşıldı
   share_title: Paylaşım
-  share_help: Seçtiğiniz ittifakların yetkilileri (R4 ve R5), seçtiğiniz sütunlar Yetkililer olarak işaretlenmiş şekilde bu tabloyu panellerinde salt okunur olarak görürler.
+  share_help: Seçtiğiniz ittifakların yöneticileri (R4 ve R5), bu tabloyu panellerinde salt okunur olarak görür ve yalnızca Yöneticiler olarak işaretlenen sütunları görürler.
   share_none: İttifak yok
   share_one: 'Bir ittifak:'
   share_all: Tüm ittifaklar
@@ -1615,8 +1632,14 @@ migration:
   share_saved: Paylaşım kaydedildi.
   card_title: Sunucu göçü
   card_tag: Salt okunur
-  card_read: Görevliler tarafından kendi sayfalarından paylaşıldı, {when} okundu.
+  card_read: Sorumlular tarafından paylaşıldı, sayfalarından, {when} tarihinde okundu.
   fullscreen: Tam ekran
   fullscreen_exit: Tam ekrandan çık
-  mark_close: Oyun ismiyle yakın
+  mark_close: Oyun ismiyle neredeyse aynı
   mark_other: Oyun ismi değil
+  map_open: İlgili sunucunun haritasında göster
+  map_title: Haritada göster
+  map_confirm: "{server} sunucusunun haritasını açıp {name} oyuncusunu {x}, {y} konumunda göstermek ister misiniz?"
+  map_confirm_unknown: "{name} oyuncusunun sunucusunun haritasını açıp onları {x}, {y} konumunda göstermek ister misiniz?"
+  map_confirm_note: İttifak üyeleri de gösterilecektir. Bir ittifakı aramak, eğer bugün başka biri tarafından yapılmadıysa, günlük paylaşılan arama haklarından birini kullanır.
+  map_ok: Haritayı aç

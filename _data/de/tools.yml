@@ -906,12 +906,12 @@ blacklist_planner:
   sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er tritt in Kraft, sobald ein Steward ihn genehmigt.
 map_planner:
   view: 'Ansicht:'
-  zoom_in: Einzoomen
-  zoom_out: Auszoomen
+  zoom_in: Vergrößern
+  zoom_out: Verkleinern
   zoom_reset: Gesamte Karte zeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied finden (Name oder ID)...
-  members_loading: Lade deine Mitglieder…
+  members_loading: Lade Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen vom {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
@@ -919,86 +919,103 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Macht
+  game_might: Kampfkraft
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
   nap_search: Spieler finden (Name, ID oder [TAG])...
-  nap_loading: Lade NAP-Spieler…
-  nap_refreshing: Frage das Spiel nach allen NAP-Allianzen…
+  nap_loading: Lade NAP-Spieler...
+  nap_refreshing: Frage das Spiel nach allen NAP-Allianzen...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren, um sie zu laden'
+  nap_empty: 'Keine Positionen gespeichert: Aktualisieren zum Laden'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
-  nap_refresh_wait: 'Vor kurzem aktualisiert: wieder in {minutes} Min'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Kürzel exakt ein, inklusive Großschreibung."
-  levels: Level
+  nap_refresh_wait: 'Gerade aktualisiert: wieder in {minutes} Min'
+  server_loading: Lade die Karte von Server {server}...
+  server_loading_unknown: Lade die Karte ihres Servers...
+  server_title: Server {server}
+  server_title_unknown: Ihr Server
+  server_player: "{name} bei X {x} · Y {y}"
+  server_members: "{n} Mitglieder von [{tag}] {name}"
+  server_alone: 'Nur {name}: ihre Allianz wird nicht angezeigt'
+  server_as_of: vom {time}
+  server_lookups: "{used} von {max} Allianz-Suchen heute verwendet"
+  server_note_no_alliance: Sie sind in keiner Allianz.
+  server_note_alliance_not_found: Ihre Allianz wurde auf diesem Server nicht gefunden.
+  server_note_no_tracker: Allianzen können aktuell nicht gesucht werden.
+  server_note_lookups_used: 'Die Allianz-Suchen für heute sind aufgebraucht: morgen erneut versuchen.'
+  server_note_alliance_unavailable: 'Der Tracker hat nicht geantwortet: ihre Allianz wird nicht angezeigt.'
+  server_same_map: Es ist nicht bekannt, wer dort welches Gebiet hält, daher zeigt die Karte Stufen.
+  server_back: Zurück zur Karte
+  server_failed: 'Die Karte ihres Servers kann nicht angezeigt werden: {error}'
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, inklusive Großbuchstaben."
+  levels: Stufen
   alliances: Allianzen
   resources: Ressourcen
   buff_summary: Buff-Zusammenfassung
   toggle_buff_summary: Buff-Zusammenfassung umschalten
   close_buff_summary: Buff-Zusammenfassung schließen
-  planner_mode: Planungsmodus
+  planner_mode: Planer-Modus
   override_label: 'Ändern zu:'
-  override_placeholder: Z. B. WLO
-  override_help: Gib ein Kürzel ein, um Zuweisungen zu überschreiben. Leer lassen, um durchzuschalten.
+  override_placeholder: Z.B. WLO
+  override_help: Tag eingeben, um Zuweisungen per Klick zu überschreiben. Leer lassen zum Durchwechseln.
   submit_plan: Plan einreichen
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
   discard: Verwerfen
-  discard_confirm: Deine geplanten Änderungen verwerfen ({n})? Dieser Vorgang kann nicht rückgängig gemacht werden.
+  discard_confirm: Geplante Änderungen verwerfen ({n})? Dies kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
   share_plan: Plan teilen
-  share_help: 'Ein Link zu diesem Plan: Er öffnet sich mit deinen Änderungen im Planungsmodus.'
-  share_copied: 'Link kopiert: Füge ihn in Discord oder eine Nachricht ein.'
+  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planer-Modus.'
+  share_copied: 'Link kopiert: füge ihn auf Discord oder in eine Nachricht ein.'
   share_copy_prompt: Link zum Plan kopieren
-  share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
-  share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird überschrieben.
+  share_loaded_one: Geteilter Plan im Planer-Modus geöffnet ({n} Änderung).
+  share_loaded_other: Geteilter Plan im Planer-Modus geöffnet ({n} Änderungen).
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
   share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
-  view_locked: Schalte den Planungsmodus aus, um die Ansicht zu ändern
-  plan_saved: Dein Plan wurde gespeichert ({n} Änderungen). Schalte den Planungsmodus ein, um weiterzuarbeiten.
+  view_locked: Deaktiviere den Planer-Modus, um die Ansicht zu ändern
+  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planer-Modus, um fortzufahren.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
   grain: Getreide
   timber: Holz
   herbs: Kräuter
-  solid_gather: 'Durchgezogen: Sammeln'
-  stripe_output: 'Gestreift: Produktion'
-  level_unknown: Level --
-  level: Level {n}
+  solid_gather: 'Solid: Sammeln'
+  stripe_output: 'Stripe: Produktion'
+  level_unknown: Stufe --
+  level: Stufe {n}
   hover: Über ein Gebiet fahren
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
   buff: 'Buff:'
   none: Keiner
   no_active_buff: Kein aktiver Buff
-  drawer_title: Verteilung der Allianz-Buffs
-  drawer_subtitle: Dynamische Übersicht basierend auf aktiven Karten-/Planungszuweisungen
-  no_claims: Keine Allianz beansprucht derzeit ein Gebiet.
+  drawer_title: Allianz-Buff-Verteilung
+  drawer_subtitle: Dynamische Aufstellung basierend auf aktiver Karte / Planer-Zuweisungen
+  no_claims: Aktuell beanspruchen keine Allianzen Gebiete.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
   col_alliance: Allianz
-  col_holdings: Besitzungen
+  col_holdings: Besitztümer
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
-  buff_grain_gathering: Getreide-Sammeln
-  buff_grain_output: Getreide-Produktion
-  buff_timber_gathering: Holz-Sammeln
-  buff_timber_output: Holz-Produktion
-  buff_herb_gathering: Kräuter-Sammeln
-  buff_herb_output: Kräuter-Produktion
-  no_changes: Keine Änderungen in deinem Planentwurf festgestellt.
+  buff_grain_gathering: Getreidesammeln
+  buff_grain_output: Getreideproduktion
+  buff_timber_gathering: Holzsammeln
+  buff_timber_output: Holzproduktion
+  buff_herb_gathering: Kräutersammeln
+  buff_herb_output: Kräuterproduktion
+  no_changes: Keine Änderungen in deinem Entwurf gefunden.
   proposal_title: Vorschlag für Kartengebiet einreichen
 proposals:
   title: Vorschlag einreichen
@@ -1531,47 +1548,47 @@ user_dashboard:
   default_update_failed: Konnte den Seitenstandard nicht aktualisieren.
 migration:
   title: Servermigration
-  intro: Spieler, die einen Wechsel auf unseren Server beantragen, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet, das du verwaltest, und fügt die Spieldaten jedes Spielers vom Last Asylum Tracker hinzu. Sie aktualisiert sich einmal täglich von selbst.
+  intro: Spieler, die sich für unseren Server bewerben, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet von dir und ergänzt jedes Spielerdetail vom Last Asylum Tracker. Es aktualisiert sich täglich von selbst.
   usage: 'Tracker-Anfragen durch dieses Tool heute: {used} von {max}.'
-  no_tracker: Der Last Asylum Tracker ist hier nicht eingerichtet, daher können Spieler nicht nachgeschlagen werden.
-  loading: Lädt…
+  no_tracker: Der Last Asylum Tracker ist hier nicht eingerichtet, daher können Spieler nicht gesucht werden.
+  loading: Lade…
   table_applications: Bewerbungen
   table_blacklist: Blacklist
   players_one: "{count} Spieler"
   players_other: "{count} Spieler"
   not_linked: noch kein Sheet
-  link_intro: 'Verknüpfe das Sheet, aus dem diese Tabelle stammt: Wähle das Tabellenblatt und die Zellen, die Namensspalte und die Spieler-ID-Spalte (Spieler werden anhand ihrer ID gesucht), und wähle dann weitere Spalten aus, die angezeigt werden sollen, wie Notizen oder akzeptiert/abgelehnt. Bis zu {max} Spieler.'
+  link_intro: 'Verknüpfe das Sheet, aus dem diese Tabelle stammt: Wähle den Reiter und die Zellen, die Namensspalte und die Spieler-ID-Spalte (Spieler werden per ID gesucht), dann wähle weitere Spalten zum Anzeigen, wie Notizen oder akzeptiert/abgelehnt. Bis zu {max} Spieler.'
   search: Namen, IDs, Notizen durchsuchen…
   refresh: Aktualisieren
   settings: Sheet & Spalten
-  status: Sheet "{tab}" {range} · gelesen {sheet} · Spieler nachgeschlagen {players}
+  status: Sheet "{tab}" {range} · gelesen {sheet} · Spieler gesucht {players}
   refresh_left_one: "{count} Aktualisierung heute übrig"
   refresh_left_other: "{count} Aktualisierungen heute übrig"
   refresh_none_left: keine Aktualisierungen heute übrig
   refresh_at: nächste Aktualisierung ab {time}
-  refresh_running: wird aktualisiert…
+  refresh_running: aktualisiere…
   sheet_error: 'Das Sheet konnte nicht gelesen werden, daher wird die letzte Kopie angezeigt: {error}'
-  looking_up: Lese das Sheet und schlage Spieler nach…
-  looking_up_left_one: Schlage Spieler nach… {count} übrig.
-  looking_up_left_other: Schlage Spieler nach… {count} übrig.
-  looking_up_stopped_one: Angehalten, {count} Spieler wurde nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist ausgelastet). Die tägliche Aktualisierung holt dies nach.
-  looking_up_stopped_other: Angehalten, {count} Spieler wurden nicht nachgeschlagen (das tägliche Kontingent des Trackers ist aufgebraucht oder er ist ausgelastet). Die tägliche Aktualisierung holt dies nach.
+  looking_up: Lese Sheet und suche Spieler…
+  looking_up_left_one: Suche Spieler… {count} übrig.
+  looking_up_left_other: Suche Spieler… {count} übrig.
+  looking_up_stopped_one: 'Gestoppt: {count} Spieler nicht gesucht (das tägliche Limit des Trackers ist erreicht oder er ist ausgelastet). Die tägliche Aktualisierung holt sie nach.'
+  looking_up_stopped_other: 'Gestoppt: {count} Spieler nicht gesucht (das tägliche Limit des Trackers ist erreicht oder er ist ausgelastet). Die tägliche Aktualisierung holt sie nach.'
   looked_up: Auf dem neuesten Stand.
   player: Spieler
   warn_no_id: Keine ID im Sheet
   warn_not_found: ID im Spiel nicht gefunden
-  not_read: Noch nicht nachgeschlagen
+  not_read: Noch nicht gesucht
   no_alliance: Keine Allianz
   online: Online
-  none_match: Keine Spieler gefunden.
+  none_match: Keine Spieler passen.
   no_rows: Noch keine Spieler im Sheet.
   sheet_title: Sheet
   sheet_now: '"{tab}", Zellen {range} · verknüpft von {by}, {when}'
   sheet_change: Sheet oder Spalten ändern
   sheet_unlink: Verknüpfung aufheben
-  unlink_confirm: Verknüpfung des {table}-Sheets aufheben? Die Tabelle leert sich und wird nicht mehr geteilt; das Sheet selbst bleibt unberührt.
+  unlink_confirm: Verknüpfung zum {table}-Sheet aufheben? Die Tabelle wird geleert und nicht mehr geteilt; das Sheet selbst wird nicht berührt.
   columns_title: Spalten
-  columns_help: Ordne die Spalten der Tabelle. Wenn du Offiziere markierst, wird eine Spalte für Offiziere der Allianzen angezeigt, mit denen die Tabelle geteilt wird; der Rest bleibt für Verwalter.
+  columns_help: Sortiere die Spalten der Tabelle. Wenn 'Offiziere' ausgewählt ist, wird eine Spalte für Offiziere der geteilten Allianzen angezeigt; der Rest bleibt für Stewards.
   always_first: immer zuerst
   from_sheet: Sheet
   officers: Offiziere
@@ -1580,18 +1597,18 @@ migration:
   move_down: Nach unten
   remove: Spalte entfernen
   add_column: Spalte hinzufügen
-  add_pick: Auswählen…
+  add_pick: Wählen…
   save_columns: Spalten speichern
-  undo_columns: Änderungen rückgängig machen
+  undo_columns: Änderungen rückgängig
   columns_saved: Spalten gespeichert.
   f_id: Spieler-ID
   f_sheetName: Name im Sheet
   f_alliance: Allianz
   f_server: Server
-  f_power: Macht
+  f_power: Kampfkraft
   f_kills: Kills
   f_level: Sanktuarium
-  f_mightRank: Macht-Rang
+  f_mightRank: Kampfkraft-Rang
   f_killsRank: Kills-Rang
   f_heroesRank: Helden-Rang
   f_history: Frühere Namen
@@ -1604,19 +1621,25 @@ migration:
   f_language: Sprache
   shared_none: Mit keiner Allianz geteilt
   shared_one: Geteilt mit Offizieren von {alliance}
-  shared_all: Geteilt mit Offizieren aller Allianzen
-  share_title: Teilen
-  share_help: Offiziere (R4 und R5) der Allianzen, die du auswählst, sehen diese Tabelle auf ihrem Dashboard, nur lesbar und nur mit den als Offiziere markierten Spalten.
+  shared_all: Geteilt mit Offizieren jeder Allianz
+  share_title: Freigabe
+  share_help: Offiziere (R4 und R5) der von dir gewählten Allianzen sehen diese Tabelle auf ihrem Dashboard (nur Lesezugriff) mit nur den Spalten, die für Offiziere freigegeben wurden.
   share_none: Keine Allianz
   share_one: 'Eine Allianz:'
   share_all: Alle Allianzen
   share_pick: Allianz wählen
-  share_save: Teilen-Einstellungen speichern
-  share_saved: Teilen-Einstellungen gespeichert.
+  share_save: Freigabe speichern
+  share_saved: Freigabe gespeichert.
   card_title: Servermigration
-  card_tag: Nur lesen
-  card_read: Geteilt von den Verwaltern, aus ihrem Sheet, gelesen {when}.
+  card_tag: Nur Lesezugriff
+  card_read: Geteilt von den Stewards, aus ihrem Sheet, gelesen {when}.
   fullscreen: Vollbild
-  fullscreen_exit: Vollbild beenden
-  mark_close: Fast der Spielname
-  mark_other: Nicht der Spielname
+  fullscreen_exit: Vollbild verlassen
+  mark_close: Fast der Name im Spiel
+  mark_other: Nicht der Name im Spiel
+  map_open: Auf der Karte ihres Servers zeigen
+  map_title: Auf Karte zeigen
+  map_confirm: Karte von Server {server} öffnen und {name} bei {x}, {y} zeigen?
+  map_confirm_unknown: Karte von {name}s Server öffnen und sie bei {x}, {y} zeigen?
+  map_confirm_note: Die Mitglieder ihrer Allianz werden ebenfalls angezeigt. Das Suchen einer Allianz verbraucht eine der täglichen freigegebenen Suchanfragen, es sei denn, jemand anderes hat es heute bereits getan.
+  map_ok: Karte öffnen
