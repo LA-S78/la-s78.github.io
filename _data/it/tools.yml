@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e in altre stagioni il sito cambia aspetto e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà al termine della stagione.
   season_preview: Anteprima di una stagione
-  season_preview_note: Solo per gli steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Colore
   theme: Tema
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
-  theme_random: Casuale
   theme_seasonal: Stagionale
   theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, viene utilizzato il tuo tema abituale.'
   theme_custom: Personalizzato
@@ -1446,7 +1442,6 @@ user_dashboard:
   group_energy: Energia & Impulso
   group_snow: Neve & Inverno
   group_water: Elementi base & Acqua
-  paint_random: Casuale
   paint_seasonal: Stagionale
   paint_custom: Personalizzato
   paint_custom_none: 'Non hai ancora creato una palette: creane una per colorare gli interruttori.'

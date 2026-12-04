@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Verbergen
-  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegte Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Jahreszeiten putzt sich die Seite heraus und wechselt eventuell zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, sobald die Saison endet.
   season_preview: Saison-Vorschau
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab an, so wie Besucher sie sehen, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
   season_preview_off: Keine
   season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Farbe
   theme: Thema
   theme_note: Die Farben der Seite. Ändert sich sofort, auf diesem Gerät.
-  theme_random: Zufällig
   theme_seasonal: Saisonal
   theme_seasonal_none: 'Keine Saison aktiv: Bis zur nächsten wird dein alltägliches Thema verwendet.'
   theme_custom: Benutzerdefiniert
@@ -1446,7 +1442,6 @@ user_dashboard:
   group_energy: Energie & Puls
   group_snow: Schnee & Winter
   group_water: Grundlagen & Wasser
-  paint_random: Zufällig
   paint_seasonal: Saisonal
   paint_custom: Benutzerdefiniert
   paint_custom_none: 'Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit einzufärben.'

@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''aspect des commutateurs et des boutons du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et pendant d'autres périodes, le site se pare de décorations et peut basculer sur un thème saisonnier. Votre propre thème sera rétabli à la fin de la saison.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela s'arrête lorsque vous fermez l'onglet ou appuyez sur Arrêter.
   season_preview_off: Aucun
   season_preview_badge: 'Aperçu de la saison : {season}'
   season_preview_stop: Arrêter
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Couleur
   theme: Thème
   theme_note: Les couleurs du site. Changent immédiatement sur cet appareil.
-  theme_random: Aléatoire
   theme_seasonal: Saisonnier
   theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème habituel est utilisé.'
   theme_custom: Personnalisé
@@ -1446,7 +1442,6 @@ user_dashboard:
   group_energy: Énergie & Impulsion
   group_snow: Neige & Hiver
   group_water: Basiques & Eau
-  paint_random: Aléatoire
   paint_seasonal: Saisonnier
   paint_custom: Personnalisé
   paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les commutateurs avec.'

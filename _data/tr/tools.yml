@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  appearance_intro: 'Sitedeki anahtarlar ve düğmeler açıkken nasıl görünecekleri: hareketli dolgu ve rengi. Bu cihazda kaydedilir.'
   seasonal_themes: Mevsimsel temalar
-  seasonal_note: Noel, Cadılar Bayramı ve diğer sezonlarda site süslenir ve mevsimsel bir temaya geçebilir. Sezon sona erdiğinde kendi temanız geri döner.
   season_preview: Bir sezonu önizle
-  season_preview_note: Sadece görevliler için. Ziyaretçilerin göreceği gibi, kimsenin ayarlarını değiştirmeden bu sekmede bir sezonun dekorasyonlarını ve temasını gösterir. Sekmeyi kapattığınızda veya Durdur'a bastığınızda sona erer.
   season_preview_off: Hiçbiri
   season_preview_badge: 'Sezon önizlemesi: {season}'
   season_preview_stop: Durdur
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Renk
   theme: Tema
   theme_note: Sitenin renkleri. Bu cihazda hemen değişir.
-  theme_random: Rastgele
   theme_seasonal: Mevsimsel
   theme_seasonal_none: 'Aktif bir sezon yok: bir sonrakine kadar günlük temanız kullanılır.'
   theme_custom: Özel
@@ -1446,7 +1442,6 @@ user_dashboard:
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
   group_water: Temel & Su
-  paint_random: Rastgele
   paint_seasonal: Mevsimsel
   paint_custom: Özel
   paint_custom_none: 'Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun.'

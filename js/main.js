@@ -321,8 +321,8 @@
   }
 
   // The visitor chooses a theme (the header lantern, Appearance): `mode` '' (an everyday
-  // theme), 'seasonal' (one of the season's), 'custom' (one of their own palettes, by its id:
-  // 'c1'), or 'random', 'seasonal-random', 'custom-random' (no theme)
+  // theme), 'seasonal' (one of the season's) or 'custom' (one of their own palettes, by its id:
+  // 'c1')
   window.chooseTheme = function (theme, mode) {
     const seasons = window.siteSeasons || {};
     try {
@@ -336,8 +336,7 @@
       }
       if (mode) localStorage.setItem('theme-mode', mode);
       else localStorage.removeItem('theme-mode');
-      if (mode && mode.endsWith('random')) sessionStorage.removeItem('theme-roll'); // roll again
-      else if (mode === 'seasonal') localStorage.setItem('theme-seasonal', theme);
+      if (mode === 'seasonal') localStorage.setItem('theme-seasonal', theme);
       else if (mode === 'custom') localStorage.setItem('theme-custom', theme);
       else localStorage.setItem('site-theme', theme);
     } catch (e) {}
