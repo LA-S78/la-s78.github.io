@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Erscheinungsbild
   fold_show: Anzeigen
   fold_hide: Ausblenden
-  appearance_intro: 'So sehen die Schalter und Buttons der Seite aus, wenn sie aktiv sind: die Bewegungsfüllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten schmückt sich die Seite und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
   season_preview: Saison-Vorschau
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab, wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
   season_preview_off: Keine
   season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Farbe
   theme: Thema
   theme_note: Die Farben der Seite. Ändert sich sofort auf diesem Gerät.
-  theme_random: Zufällig
   theme_seasonal: Saisonal
   theme_seasonal_none: 'Es läuft keine Saison: Bis zur nächsten wird dein Alltagsthema verwendet.'
   theme_custom: Benutzerdefiniert
@@ -1432,7 +1428,6 @@ user_dashboard:
   fx_deep: Tiefes Wasser
   fx_caustic: Ätzend
   fx_sweep: Licht-Sweep
-  fx_random: Zufällig
   fx_seasonal: Saisonal
   fx_flame_flow: Unter Druck stehendes Feuer
   fx_smoke_flow: Unter Druck stehender Rauch
@@ -1451,7 +1446,6 @@ user_dashboard:
   group_energy: Energie & Puls
   group_snow: Schnee & Winter
   group_water: Grundlagen & Wasser
-  paint_random: Zufällig
   paint_seasonal: Saisonal
   paint_custom: Benutzerdefiniert
   paint_custom_none: 'Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit einzufärben.'
@@ -1516,7 +1510,6 @@ user_dashboard:
   el_primary: Haupt-Buttons
   el_nav: Untere Navigation
   el_pill: Kontopille
-  link_elements: An einen Themenstil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren

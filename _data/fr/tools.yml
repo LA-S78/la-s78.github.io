@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre propre thème revient lorsque la saison se termine.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux administrateurs. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Arrêter.
   season_preview_off: Aucun
   season_preview_badge: 'Prévisualisation de saison : {season}'
   season_preview_stop: Arrêter
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Couleur
   theme: Thème
   theme_note: Les couleurs du site. Changent immédiatement, sur cet appareil.
-  theme_random: Aléatoire
   theme_seasonal: Saisonnier
   theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème quotidien est utilisé.'
   theme_custom: Personnalisé
@@ -1432,7 +1428,6 @@ user_dashboard:
   fx_deep: Eau profonde
   fx_caustic: Caustiques
   fx_sweep: Balayage lumineux
-  fx_random: Aléatoire
   fx_seasonal: Saisonnier
   fx_flame_flow: Feu sous pression
   fx_smoke_flow: Fumée sous pression
@@ -1451,7 +1446,6 @@ user_dashboard:
   group_energy: Énergie & Pulsation
   group_snow: Neige & Hiver
   group_water: Bases & Eau
-  paint_random: Aléatoire
   paint_seasonal: Saisonnier
   paint_custom: Personnalisé
   paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les interrupteurs.'
@@ -1516,7 +1510,6 @@ user_dashboard:
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
   el_pill: Pastille de compte
-  link_elements: Verrouiller sur un style de thème
   save: Enregistrer
   unsaved: Modifications non enregistrées
   update_default: Mettre à jour par défaut

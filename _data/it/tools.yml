@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Aspetto
   fold_show: Mostra
   fold_hide: Nascondi
-  appearance_intro: 'Come appaiono gli interruttori e i pulsanti del sito quando sono attivi: il riempimento in movimento e il suo colore. Salvato su questo dispositivo.'
   seasonal_themes: Temi stagionali
-  seasonal_note: A Natale, Halloween e durante altre festività il sito cambia veste e potrebbe passare a un tema stagionale. Il tuo tema abituale tornerà quando la stagione finisce.
   season_preview: Anteprima stagione
-  season_preview_note: Solo per gli Steward. Mostra le decorazioni e il tema di una stagione in questa scheda, come li vedrebbero i visitatori, senza modificare le impostazioni di nessuno. Termina quando chiudi la scheda o premi Stop.
   season_preview_off: Nessuna
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Colore
   theme: Tema
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
-  theme_random: Casuale
   theme_seasonal: Stagionale
   theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tuo tema abituale.'
   theme_custom: Personalizzato
@@ -1432,7 +1428,6 @@ user_dashboard:
   fx_deep: Acqua profonda
   fx_caustic: Caustica
   fx_sweep: Scia luminosa
-  fx_random: Casuale
   fx_seasonal: Stagionale
   fx_flame_flow: Fuoco pressurizzato
   fx_smoke_flow: Fumo pressurizzato
@@ -1451,7 +1446,6 @@ user_dashboard:
   group_energy: Energia & Impulso
   group_snow: Neve & Inverno
   group_water: Base & Acqua
-  paint_random: Casuale
   paint_seasonal: Stagionale
   paint_custom: Personalizzato
   paint_custom_none: 'Non hai ancora creato una palette: creane una per colorare gli interruttori.'
@@ -1516,7 +1510,6 @@ user_dashboard:
   el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
-  link_elements: Blocca a uno stile tema
   save: Salva
   unsaved: Modifiche non salvate
   update_default: Aggiorna predefinito

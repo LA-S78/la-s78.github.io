@@ -1335,11 +1335,8 @@ user_dashboard:
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  appearance_intro: 'Cómo se ven los interruptores y botones del sitio cuando están activados: el relleno en movimiento y su color. Guardado en este dispositivo.'
   seasonal_themes: Temas estacionales
-  seasonal_note: En Navidad, Halloween y otras temporadas, el sitio se engalana y puede cambiar a un tema estacional. Tu tema habitual volverá cuando termine la temporada.
   season_preview: Previsualizar una temporada
-  season_preview_note: Solo para administradores. Muestra las decoraciones y el tema de una temporada en esta pestaña, tal como los verán los visitantes, sin cambiar la configuración de nadie. Termina al cerrar la pestaña o pulsar Detener.
   season_preview_off: Ninguno
   season_preview_badge: 'Previsualización de temporada: {season}'
   season_preview_stop: Detener
@@ -1354,7 +1351,6 @@ user_dashboard:
   colour: Color
   theme: Tema
   theme_note: Los colores del sitio. Cambian al instante, en este dispositivo.
-  theme_random: Aleatorio
   theme_seasonal: Estacional
   theme_seasonal_none: 'No hay ninguna temporada activa: hasta la siguiente, se usa tu tema cotidiano.'
   theme_custom: Personalizado
@@ -1432,7 +1428,6 @@ user_dashboard:
   fx_deep: Agua profunda
   fx_caustic: Cáustica
   fx_sweep: Barrido de luz
-  fx_random: Aleatorio
   fx_seasonal: Estacional
   fx_flame_flow: Fuego a presión
   fx_smoke_flow: Humo a presión
@@ -1451,7 +1446,6 @@ user_dashboard:
   group_energy: Energía y pulso
   group_snow: Nieve e invierno
   group_water: Básico y agua
-  paint_random: Aleatorio
   paint_seasonal: Estacional
   paint_custom: Personalizado
   paint_custom_none: 'Aún no has creado una paleta: crea una para colorear los interruptores con ella.'
@@ -1516,7 +1510,6 @@ user_dashboard:
   el_primary: Botones principales
   el_nav: Navegación inferior
   el_pill: Pastilla de cuenta
-  link_elements: Bloquear a un estilo de tema
   save: Guardar
   unsaved: Cambios sin guardar
   update_default: Actualizar predeterminado

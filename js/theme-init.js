@@ -160,16 +160,14 @@
   window.applySeasons();
 
   // The theme (Appearance, Theme): an everyday theme ('site-theme'), or with 'theme-mode' set:
-  // 'random' (an everyday theme, rolled once a visit), 'seasonal' (the running season's theme
-  // 'theme-seasonal', else its first) or 'seasonal-random' (one of the season's, rolled once a
-  // visit). Out of season "Seasonal" is the everyday theme, and "Seasonal" + "Random" a random one.
-  // 'custom' (one of the visitor's own palettes, 'theme-custom') or 'custom-random' (one of
-  // them, rolled once a visit). Custom and Seasonal don't go together; Custom with no palettes
-  // saved is the everyday theme.
+  // 'seasonal' (the running season's theme 'theme-seasonal', else its first; out of season the
+  // everyday theme) or 'custom' (one of the visitor's own palettes, 'theme-custom'; with none
+  // saved, the everyday theme). Custom and Seasonal don't go together. The Random modes went
+  // (owner, 2026-12-04): one saved before reads as the same choice without Random.
   window.themeChoice = function () {
     const get = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
-    const mode = get('theme-mode');
-    const modes = ['random', 'seasonal', 'seasonal-random', 'custom', 'custom-random'];
+    const mode = get('theme-mode').replace(/^random$/, '').replace(/-random$/, '');
+    const modes = ['seasonal', 'custom'];
     return { mode: modes.includes(mode) ? mode : '', plain: get('site-theme') || 'default', seasonal: get('theme-seasonal'), custom: get('theme-custom') };
   };
   // The visitor's own palettes as themes ('custom-c1' ...), their rules written now
@@ -182,24 +180,9 @@
     if (seasons.previewTheme) return seasons.previewTheme;
     const c = window.themeChoice();
     const list = seasons.themes || [];
-    const roll = (pool) => {
-      let prev = '';
-      try { prev = sessionStorage.getItem('theme-roll') || ''; } catch (e) {}
-      if (pool.includes(prev)) return prev; // once a visit
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      try { sessionStorage.setItem('theme-roll', pick); } catch (e) {}
-      return pick;
-    };
     const mine = customThemes();
-    if (c.mode.startsWith('custom') && mine.length) {
-      if (c.mode === 'custom-random') return roll(mine);
-      return mine.includes(`custom-${c.custom}`) ? `custom-${c.custom}` : mine[0];
-    }
-    if (c.mode.startsWith('seasonal') && list.length) {
-      if (c.mode === 'seasonal-random') return roll(list);
-      return list.includes(c.seasonal) ? c.seasonal : list[0];
-    }
-    if (c.mode === 'random' || c.mode === 'seasonal-random' || c.mode === 'custom-random') return roll(EVERYDAY_THEMES);
+    if (c.mode === 'custom' && mine.length) return mine.includes(`custom-${c.custom}`) ? `custom-${c.custom}` : mine[0];
+    if (c.mode === 'seasonal' && list.length) return list.includes(c.seasonal) ? c.seasonal : list[0];
     return EVERYDAY_THEMES.includes(c.plain) || list.includes(c.plain) ? c.plain : 'default';
   };
   const savedTheme = window.resolveTheme();
@@ -265,10 +248,16 @@
     let val = raw || fallback;
     // Gradient became "Match page" (the page theme's own colouring, 2026-12-04)
     if (val === 'grad') val = 'match';
+    // The colour lost its Random (owner, 2026-12-04): a Random colour saved before is Match
+    // page, the season's or a palette of the visitor's without the roll
+    if (pool === RANDOM_PAINTS && /(^|-)random$/.test(val)) val = val === 'seasonal-random' ? 'seasonal' : val === 'custom-random' ? 'custom-first' : 'match';
+    // and so did the fill's: a Random fill is Still, a seasonal Random one the season's first
+    if (pool === RANDOM_FX && (val === 'random' || val === 'seasonal-random')) val = val === 'random' ? 'still' : 'seasonal';
     // one of the visitor's own palettes as the colouring ('custom-c1'), if it's still saved;
     // 'custom-random' rolls one of them (none saved: Match page)
     const mine = window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : [];
     if (/^custom-c\d$/.test(val) && !mine.includes(val)) val = fallback === val || !fallback ? 'match' : fallback;
+    if (val === 'custom-first') return mine[0] || 'match';
     if (val === 'custom-random') {
       if (!mine.length) return 'match';
       const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
@@ -339,9 +328,9 @@
         if (scope === 'individual') {
           const defSlot = (siteDef.slots && siteDef.slots[s]) || { fx, paint };
           const rawSFx = localStorage.getItem(`switch-fx-${s}`) || (hasUserFx ? fx : defSlot.fx);
-          const rawSPaint = localStorage.getItem(`switch-paint-${s}`) || (hasUserPaint ? paint : defSlot.paint);
           const sFx = resolveChoice(rawSFx, fx, RANDOM_FX, `switch-fx-${s}-roll`, `data-fx-${s}`);
-          const sPaint = resolveChoice(rawSPaint, paint, RANDOM_PAINTS, `switch-paint-${s}-roll`, `data-paint-${s}`);
+          // one colour for every element, unlocked too (owner, 2026-12-04): only the fill differs
+          const sPaint = paint;
           root.setAttribute(`data-fx-${s}`, sFx);
           root.setAttribute(`data-paint-${s}`, sPaint);
           rolls.slots[s] = { fx: sFx, paint: sPaint };
