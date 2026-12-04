@@ -249,6 +249,33 @@ th[aria-sort] .mg-sort {
   margin-right: 8px;
 }
 
+/* Coordinates: open the map of the player's server (js/migration.js positionCell) */
+.mg-pos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font: inherit;
+  white-space: nowrap;
+  color: var(--accent-text);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.mg-pos:hover,
+.mg-pos:focus-visible {
+  border-color: var(--accent-color);
+  text-decoration: none;
+}
+.mg-pos .ui-ic {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
 /* Settings: the sheet and the columns, under a rule rather than in a box */
 .mg-settings {
   margin: 0.6rem 0 0.2rem;

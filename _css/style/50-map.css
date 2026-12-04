@@ -928,3 +928,103 @@ svg #layer1 path:hover {
 .game-map svg.members-on #layer1 path {
   cursor: default;
 }
+
+/* ==========================================================================
+   Another server's map (owner request, 2026-12-04; js/map-members.js showServer): opened from
+   a migration table's coordinates. A banner says which server and player; the map waits in
+   a loading state; our own alliances' views, labels and the planner are put away.
+   ========================================================================== */
+
+.map-server-banner {
+  margin: 0 0 0.6rem;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  background: var(--overlay-5);
+}
+
+.map-server-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.map-server-head > .ui-ic {
+  color: var(--accent-text);
+}
+
+.map-server-head > span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.map-server-back {
+  margin-left: auto;
+}
+
+.map-server-meta {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.map-server-meta a {
+  color: inherit;
+}
+
+/* Our server's things don't belong on another server's map */
+#map-container.is-other-server #btn-mode-alliance,
+#map-container.is-other-server #btn-toggle-buffs,
+#map-container.is-other-server .control-group.right,
+#map-container.is-other-server #planner-override-container,
+#map-container.is-other-server #btn-map-members,
+#map-container.is-other-server #btn-map-nap,
+#map-container.is-other-server .map-members-status,
+#map-container.is-other-server #territory-labels,
+#map-container.is-other-server .live-data-notice,
+#map-container.is-other-server #territory-info-card {
+  display: none !important;
+}
+
+/* Waiting for the player and their alliance */
+.map-server-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bg-color, #000) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.map-server-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--overlay-10, rgba(255, 255, 255, 0.15));
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: map-server-spin 0.9s linear infinite;
+}
+
+@keyframes map-server-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-server-spinner {
+    animation-duration: 3s;
+  }
+}
+
+#map-container.is-server-loading .game-map {
+  position: relative;
+  min-height: 220px;
+}

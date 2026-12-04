@@ -622,6 +622,9 @@ export async function migrationMap(
 ) {
   const table = String(req.query?.table || '');
   const id = String(req.query?.id || '');
+  // Officers who aren't shown the IDs link by the row's place in the table instead (the
+  // dashboard's rows come in the file's order: migrationForAlliance)
+  const place = req.query?.row !== undefined ? Number(req.query.row) : NaN;
   if (!TABLES.includes(table))
     return res.status(400).json({ error: say('api_migration.no_table') });
   if (!store.ready()) return res.status(503).json({ error: say('api_migration.no_store') });
@@ -635,14 +638,18 @@ export async function migrationMap(
     return res.status(403).json({ error: say('api_migration.map_not_allowed') });
 
   const file = (await store.read(rowsPath(table))) || emptyRows();
-  const row = id && (file.rows || []).find((r) => r.id === id);
+  const rows = file.rows || [];
+  const row = id ? rows.find((r) => r.id === id) : Number.isInteger(place) ? rows[place] : null;
   // Officers: only what the Steward shows them (officerRow), as on their dashboard
   const p = row?.p ? (steward ? row.p : officerRow(row, s.columns).p) : null;
   if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y))
     return res.status(404).json({ error: say('api_migration.map_no_position') });
   const server = Number(row.p.server) || null;
+  // Officers not shown the IDs get none: not the player's, and the player isn't among their
+  // alliance's members below (the map tells them apart by this stand-in)
+  const showId = steward || s.columns.some((c) => c.key === 'g:id' && c.officers);
   const player = {
-    uid: row.id,
+    uid: showId ? row.id : 'player',
     name: p.name || row.name,
     tag: p.tag || '',
     allianceName: p.allianceName || '',
@@ -709,7 +716,14 @@ export async function migrationMap(
     server: steward || p.server != null ? server : null,
     player,
     alliance: alliance
-      ? { tag: alliance.tag, name: alliance.name, at: alliance.at, members: alliance.members }
+      ? {
+          tag: alliance.tag,
+          name: alliance.name,
+          at: alliance.at,
+          members: showId
+            ? alliance.members
+            : alliance.members.filter((m) => String(m.uid) !== String(row.id)),
+        }
       : null,
     note,
     lookups: { used: today.used, max: SERVER_ALLIANCES_PER_DAY },
