@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images]
+strings: [steward, alliance_images, migration, sheet_list]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -51,6 +51,9 @@ strings: [steward, alliance_images]
       <div id="st-player"></div>
     </section>
 
+    <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
+    <section class="st-card st-migration" id="st-migration"></section>
+
     <!-- Waiting for a Steward: alliance pictures sent for review -->
     <section class="st-card">
       <h3>{% include ui-icon.html name="image" %}{{ "steward.pending_title" | t }}</h3>
@@ -77,6 +80,8 @@ strings: [steward, alliance_images]
 
 <script type="module" src="/js/player-portrait.js"></script>
 <script src="/js/alliance-images.js"></script>
+<script src="/js/sheet-list.js"></script>
+<script src="/js/migration.js"></script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -529,7 +534,7 @@ strings: [steward, alliance_images]
       `<p class="st-quota"><strong>${esc(count(q.used))}</strong> / ${esc(count(q.limit))} <small>${esc(t('steward.quota_used'))}</small></p>`;
 
     // Today's usage without asking the tracker: its latest figure, and what made the requests
-    const USES = ['automation', 'alliance', 'public', 'steward', 'other'];
+    const USES = ['automation', 'alliance', 'public', 'steward', 'migration', 'other'];
     function untilReset() {
       const now = new Date();
       const next = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
@@ -665,7 +670,29 @@ strings: [steward, alliance_images]
       mismatched(data.mismatched || []);
       newTags(data.newTags || []);
       tidyBox(data.tidy);
+      // The migration tool loads its own data (its rows can be long)
+      if (!migration) {
+        migration = window.MigrationTool.mount($('st-migration'), {
+          get: async () => {
+            const r = await ask('steward=migration');
+            const out = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(out.error || r.statusText);
+            return out;
+          },
+          post: async (body) => {
+            const r = await fetch('/api/dashboard', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${pass()}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            const out = await r.json().catch(() => ({}));
+            if (!r.ok) throw new Error(out.error || r.statusText);
+            return out;
+          },
+        });
+      }
     }
+    let migration = null;
     load().catch((err) => show(err.message, 'error'));
   })();
 </script>

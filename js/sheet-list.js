@@ -14,6 +14,8 @@
  *     ask: (action, body) => Promise<json>,  // 'sheet-tabs' {url}, 'sheet-grid' {url, gid},
  *                                            // 'sheet-link' {link}
  *     onLinked: (result) => {},            // the server's answer to 'sheet-link'
+ *     extras: 12,                          // optional: up to this many more columns, ticked
+ *                                          // (the migration tool; sent as link.extras)
  *   });
  *
  * Strings: the page's `sheet_list` section (_data/<lang>/tools.yml). Styles: the dashboard's
@@ -60,6 +62,8 @@
     let grid = null; // { letters, rows: [{ n, cells }], more }
     let range = null; // { c1, c2, r1, r2 }
     let cols = {}; // role → index within the range
+    let extras = []; // more columns kept with the list (opts.extras), indexes within the range
+    const maxExtras = Number(opts.extras) || 0;
     let tab = null; // { name, gid }
     let tabsFor = '';
     const saved = opts.link || null;
@@ -89,6 +93,11 @@
               `<label>${escapeHtml(L(`role_${r}`))}<select data-role="${r}" data-site-select></select></label>`,
           )
           .join('')}</div>
+        ${
+          maxExtras
+            ? `<fieldset class="sl-extras"><legend class="dash-small">${escapeHtml(L('extras', { max: maxExtras }))}</legend><div class="sl-extra-list"></div></fieldset>`
+            : ''
+        }
         <p class="dash-muted dash-small">${escapeHtml(L('preview'))}</p>
         <ol class="sl-preview"></ol>
         <button type="button" class="btn sl-use">${uiIcon('check')}${escapeHtml(L('use'))}</button>
@@ -142,6 +151,7 @@
       grid = null;
       range = null;
       cols = {};
+      extras = [];
       $('.sl-cols').hidden = true;
       $('.sl-grid-box').hidden = false;
       $('.sl-grid').innerHTML =
@@ -160,6 +170,7 @@
         range = rangeOf(start.range);
         $('.sl-to-bottom').checked = range.r2 === Infinity;
         cols = { ...(start.cols || {}) };
+        extras = Array.isArray(start.extras) ? [...start.extras] : [];
         showCols();
       }
     }
@@ -199,11 +210,12 @@
 
     function highlight(drag) {
       const r = drag || range;
-      const mapped = new Set(
-        Object.entries(cols)
+      const mapped = new Set([
+        ...Object.entries(cols)
           .filter(([k]) => k !== 'name')
           .map(([, v]) => v),
-      );
+        ...extras,
+      ]);
       el.querySelectorAll('.sl-grid td, .sl-grid th.col').forEach((cell) => {
         const c = Number(cell.dataset.c ?? cell.dataset.col);
         const inCols = r && c >= r.c1 && c <= r.c2;
@@ -248,7 +260,14 @@
           );
           cols.name = i >= 0 ? i : 0;
         }
+        // Every other column is kept too, at first (untick what isn't wanted)
+        const used = new Set(Object.values(cols));
+        extras = heads
+          .map((_, i) => i)
+          .filter((i) => !used.has(i))
+          .slice(0, maxExtras);
       }
+      drawExtras(heads);
       el.querySelectorAll('.sl-roles select').forEach((sel) => {
         const role = sel.dataset.role;
         const opt = (v, text) =>
@@ -266,13 +285,32 @@
       highlight();
     }
 
+    /** The tick list of the range's other columns (opts.extras). */
+    function drawExtras(heads) {
+      const list = $('.sl-extra-list');
+      if (!list) return;
+      const used = new Set(Object.values(cols));
+      extras = extras.filter((i) => !used.has(i) && i < heads.length);
+      list.innerHTML = heads
+        .map((h, i) =>
+          used.has(i)
+            ? ''
+            : `<label class="sl-extra"><input type="checkbox" value="${i}"${extras.includes(i) ? ' checked' : ''}> ${escapeHtml(`${colLetter(range.c1 + i)}${h ? ` · ${h}` : ''}`)}</label>`,
+        )
+        .join('');
+    }
+
     function preview() {
       const rows = listRows().slice(0, 5);
       const extra = roles.filter((r) => r !== 'name' && cols[r] !== undefined);
+      const more = extras.slice(0, 3);
       $('.sl-preview').innerHTML = rows.length
         ? rows
             .map((n) => {
-              const bits = extra.map((r) => cellText(range.c1 + cols[r], n)).filter(Boolean);
+              const bits = [
+                ...extra.map((r) => cellText(range.c1 + cols[r], n)),
+                ...more.map((i) => cellText(range.c1 + i, n)),
+              ].filter(Boolean);
               return `<li><span>${escapeHtml(cellText(range.c1 + cols.name, n))}</span>${bits.length ? `<span class="dash-muted"> · ${escapeHtml(bits.join(' · '))}</span>` : ''}</li>`;
             })
             .join('')
@@ -349,6 +387,24 @@
       if (!sel) return;
       if (sel.value === '') delete cols[sel.dataset.role];
       else cols[sel.dataset.role] = Number(sel.value);
+      if (maxExtras) {
+        const heads = [];
+        for (let i = 0; i <= range.c2 - range.c1; i++) heads.push(cellText(range.c1 + i, range.r1));
+        drawExtras(heads);
+      }
+      preview();
+      highlight();
+    });
+    el.querySelector('.sl-extra-list')?.addEventListener('change', (ev) => {
+      const box = ev.target.closest('input[type="checkbox"]');
+      if (!box) return;
+      const i = Number(box.value);
+      if (box.checked && extras.length >= maxExtras) {
+        box.checked = false;
+        return error(L('extras_full', { max: maxExtras }));
+      }
+      extras = box.checked ? [...extras, i].sort((a, b) => a - b) : extras.filter((x) => x !== i);
+      error('');
       preview();
       highlight();
     });
@@ -365,6 +421,7 @@
             tab: tab.name,
             range: rangeText(range, $('.sl-to-bottom').checked),
             cols,
+            ...(maxExtras ? { extras } : {}),
           },
         });
         error('');
