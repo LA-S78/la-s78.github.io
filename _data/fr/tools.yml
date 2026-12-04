@@ -1531,48 +1531,48 @@ user_dashboard:
   default_update_failed: Impossible de mettre à jour la valeur par défaut du site.
 migration:
   title: Migration de serveur
-  intro: Joueurs postulant pour notre serveur et joueurs indésirables. Chaque tableau lit un Google Sheet que vous maintenez et ajoute les détails de jeu de chaque joueur depuis le Last Asylum Tracker. Il se rafraîchit automatiquement une fois par jour.
-  usage: 'Requêtes Tracker utilisées par cet outil aujourd''hui : {used} sur {max}.'
+  intro: Joueurs demandant à rejoindre notre serveur et joueurs indésirables. Chaque tableau lit une feuille Google Sheets que vous gérez et ajoute les détails de chaque joueur depuis le Last Asylum Tracker. Il se rafraîchit automatiquement une fois par jour.
+  usage: 'Requêtes Tracker par cet outil aujourd''hui : {used} sur {max}.'
   no_tracker: Le Last Asylum Tracker n'est pas configuré ici, les joueurs ne peuvent donc pas être recherchés.
-  loading: Chargement…
+  loading: Chargement...
   table_applications: Candidatures
   table_blacklist: Liste noire
   players_one: "{count} joueur"
   players_other: "{count} joueurs"
   not_linked: aucune feuille liée
-  link_intro: 'Liez la feuille source : choisissez l''onglet et les cellules, la colonne des noms et celle des IDs de joueur (les joueurs sont recherchés par ID), puis cochez les autres colonnes à afficher, comme les notes ou statut accepté/refusé. Jusqu''à {max} joueurs.'
-  search: Rechercher noms, IDs, notes…
+  link_intro: 'Liez la feuille d''où provient ce tableau : choisissez l''onglet et les cellules, la colonne des noms et celle des ID des joueurs (les joueurs sont recherchés par ID), puis cochez les autres colonnes à afficher, comme les notes ou statut accepté/refusé. Jusqu''à {max} joueurs.'
+  search: Rechercher noms, ID, notes...
   refresh: Rafraîchir
-  settings: Feuille & colonnes
-  status: Feuille "{tab}" {range} · lecture {sheet} · joueurs recherchés {players}
+  settings: Feuille et colonnes
+  status: Feuille "{tab}" {range} · lue {sheet} · joueurs recherchés {players}
   refresh_left_one: "{count} rafraîchissement restant aujourd'hui"
   refresh_left_other: "{count} rafraîchissements restants aujourd'hui"
   refresh_none_left: aucun rafraîchissement restant aujourd'hui
-  refresh_at: prochain rafraîchissement à partir de {time}
-  refresh_running: rafraîchissement en cours…
+  refresh_at: prochain rafraîchissement à {time}
+  refresh_running: rafraîchissement en cours...
   sheet_error: 'La feuille n''a pas pu être lue, la dernière copie est affichée : {error}'
-  looking_up: Lecture de la feuille et recherche des joueurs…
-  looking_up_left_one: Recherche des joueurs… {count} restant.
-  looking_up_left_other: Recherche des joueurs… {count} restants.
-  looking_up_stopped_one: Arrêté avec {count} joueur non recherché (quotidien du tracker épuisé ou occupé). Le rafraîchissement quotidien le prendra en compte.
-  looking_up_stopped_other: Arrêté avec {count} joueurs non recherchés (quotidien du tracker épuisé ou occupé). Le rafraîchissement quotidien les prendra en compte.
+  looking_up: Lecture de la feuille et recherche des joueurs...
+  looking_up_left_one: Recherche des joueurs... {count} restant.
+  looking_up_left_other: Recherche des joueurs... {count} restant.
+  looking_up_stopped_one: Arrêté avec {count} joueur non trouvé (le quota quotidien du tracker est atteint ou il est occupé). Le rafraîchissement quotidien les traitera.
+  looking_up_stopped_other: Arrêté avec {count} joueurs non trouvés (le quota quotidien du tracker est atteint ou il est occupé). Le rafraîchissement quotidien les traitera.
   looked_up: À jour.
   player: Joueur
-  listed_as: listé comme {name}
-  no_id: Aucun ID de joueur dans la feuille
+  listed_as: listé en tant que {name}
+  no_id: Aucun ID joueur dans la feuille
   not_found: 'Introuvable dans le jeu : vérifiez l''ID'
   not_read: Pas encore recherché
   no_alliance: Aucune alliance
   online: En ligne
   none_match: Aucun joueur ne correspond.
-  no_rows: Aucun joueur dans la feuille pour l'instant.
+  no_rows: Aucun joueur dans la feuille pour le moment.
   sheet_title: Feuille
-  sheet_now: '"{tab}", cellules {range} · liée par {by}, le {when}'
+  sheet_now: '"{tab}", cellules {range} · liée par {by}, {when}'
   sheet_change: Changer de feuille ou de colonnes
   sheet_unlink: Dissocier
-  unlink_confirm: Dissocier la feuille {table} ? Le tableau se videra et ne sera plus partagé ; la feuille elle-même n'est pas modifiée.
+  unlink_confirm: Dissocier la feuille {table} ? Le tableau sera vidé et ne sera plus partagé ; la feuille elle-même n'est pas modifiée.
   columns_title: Colonnes
-  columns_help: Ordonnez les colonnes du tableau. Cocher "Officiers" affiche une colonne aux officiers des alliances avec lesquelles le tableau est partagé ; les autres restent pour les Intendants.
+  columns_help: Organisez les colonnes du tableau. Cocher "Officiers" affiche la colonne aux officiers des alliances avec lesquelles le tableau est partagé ; les autres restent pour les intendants.
   always_first: toujours en premier
   from_sheet: feuille
   officers: Officiers
@@ -1581,7 +1581,7 @@ migration:
   move_down: Déplacer vers le bas
   remove: Supprimer la colonne
   add_column: Ajouter une colonne
-  add_pick: Choisir…
+  add_pick: Choisir...
   save_columns: Enregistrer les colonnes
   undo_columns: Annuler les modifications
   columns_saved: Colonnes enregistrées.
@@ -1590,14 +1590,28 @@ migration:
   f_power: Puissance
   f_kills: Éliminations
   f_level: Sanctuaire
-  f_mightRank: Rang de puissance
-  f_killsRank: Rang d'éliminations
-  f_heroesRank: Rang des héros
+  f_mightRank: Classement puissance
+  f_killsRank: Classement éliminations
+  f_heroesRank: Classement héros
   f_history: Anciens noms
-  f_firstSeen: Vu la première fois
+  f_firstSeen: Première apparition
   f_vip: VIP
   f_online: En ligne
-  f_lastSeen: Vu pour la dernière fois
+  f_lastSeen: Dernière connexion
   f_position: Position
   f_shield: Bouclier
   f_language: Langue
+  shared_none: Non partagé avec aucune alliance
+  shared_one: Partagé avec les officiers de {alliance}
+  shared_all: Partagé avec les officiers de chaque alliance
+  share_title: Partage
+  share_help: Les officiers (R4 et R5) des alliances que vous choisissez voient ce tableau sur leur tableau de bord, en lecture seule, avec uniquement les colonnes cochées "Officiers".
+  share_none: Aucune alliance
+  share_one: 'Une alliance :'
+  share_all: Toutes les alliances
+  share_pick: Choisir une alliance
+  share_save: Enregistrer le partage
+  share_saved: Partage enregistré.
+  card_title: Migration de serveur
+  card_tag: Lecture seule
+  card_read: Partagé par les intendants, depuis leur feuille, lu {when}.

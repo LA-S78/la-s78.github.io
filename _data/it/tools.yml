@@ -1531,31 +1531,31 @@ user_dashboard:
   default_update_failed: Impossibile aggiornare il predefinito del sito.
 migration:
   title: Migrazione server
-  intro: Giocatori che chiedono di trasferirsi sul nostro server e giocatori non graditi. Ogni tabella legge un foglio Google che mantieni e aggiunge i dettagli di gioco di ogni giocatore da Last Asylum Tracker. Si aggiorna da solo una volta al giorno.
-  usage: 'Richieste Tracker tramite questo strumento oggi: {used} di {max}.'
-  no_tracker: Last Asylum Tracker non è impostato qui, quindi non è possibile cercare i giocatori.
+  intro: Giocatori che richiedono di trasferirsi sul nostro server e giocatori che non sono benvenuti. Ogni tabella legge un foglio Google da te mantenuto e aggiunge i dettagli di gioco di ogni giocatore dal Last Asylum Tracker. Si aggiorna automaticamente una volta al giorno.
+  usage: 'Richieste al tracker da questo strumento oggi: {used} su {max}.'
+  no_tracker: Il Last Asylum Tracker non è configurato qui, quindi non è possibile cercare i giocatori.
   loading: Caricamento…
-  table_applications: Applicazioni
-  table_blacklist: Lista nera
+  table_applications: Candidature
+  table_blacklist: Blacklist
   players_one: "{count} giocatore"
   players_other: "{count} giocatori"
   not_linked: nessun foglio ancora
-  link_intro: 'Collega il foglio da cui proviene questa tabella: scegli la scheda e le celle, la colonna dei nomi e quella degli ID giocatore (i giocatori vengono cercati per ID), quindi spunta eventuali altre colonne da mostrare, come note o accettato/rifiutato. Fino a {max} giocatori.'
+  link_intro: 'Collega il foglio da cui proviene questa tabella: scegli la scheda e le celle, la colonna dei nomi e la colonna degli ID giocatore (i giocatori vengono cercati tramite ID), quindi seleziona eventuali altre colonne da mostrare, come note o accettato/rifiutato. Fino a {max} giocatori.'
   search: Cerca nomi, ID, note…
   refresh: Aggiorna
   settings: Foglio e colonne
   status: Foglio "{tab}" {range} · letto {sheet} · giocatori cercati {players}
-  refresh_left_one: "{count} aggiornamento rimasto oggi"
-  refresh_left_other: "{count} aggiornamenti rimasti oggi"
+  refresh_left_one: "{count} aggiornamento rimanente oggi"
+  refresh_left_other: "{count} aggiornamenti rimanenti oggi"
   refresh_none_left: nessun aggiornamento rimasto oggi
   refresh_at: prossimo aggiornamento da {time}
   refresh_running: aggiornamento in corso…
   sheet_error: 'Impossibile leggere il foglio, viene mostrata l''ultima copia: {error}'
-  looking_up: Lettura del foglio e ricerca giocatori…
-  looking_up_left_one: Ricerca giocatori… {count} rimanente.
+  looking_up: Lettura del foglio e ricerca giocatori in corso…
+  looking_up_left_one: Ricerca giocatori… {count} rimanenti.
   looking_up_left_other: Ricerca giocatori… {count} rimanenti.
-  looking_up_stopped_one: Fermato con {count} giocatore non cercato (la quota giornaliera del tracker è esaurita o è occupato). L'aggiornamento giornaliero lo riprenderà.
-  looking_up_stopped_other: Fermato con {count} giocatori non cercati (la quota giornaliera del tracker è esaurita o è occupato). L'aggiornamento giornaliero li riprenderà.
+  looking_up_stopped_one: Interrotto con {count} giocatore non cercato (la quota giornaliera del tracker è esaurita, o è occupato). L'aggiornamento giornaliero li includerà.
+  looking_up_stopped_other: Interrotto con {count} giocatori non cercati (la quota giornaliera del tracker è esaurita, o è occupato). L'aggiornamento giornaliero li includerà.
   looked_up: Aggiornato.
   player: Giocatore
   listed_as: elencato come {name}
@@ -1570,9 +1570,9 @@ migration:
   sheet_now: '"{tab}", celle {range} · collegato da {by}, {when}'
   sheet_change: Cambia foglio o colonne
   sheet_unlink: Scollega
-  unlink_confirm: Scollegare il foglio {table}? La tabella si svuota e smette di essere condivisa; il foglio stesso non viene toccato.
+  unlink_confirm: Scollegare il foglio {table}? La tabella si svuoterà e smetterà di essere condivisa; il foglio stesso non verrà toccato.
   columns_title: Colonne
-  columns_help: Ordina le colonne della tabella. Spuntando Ufficiali si mostra una colonna agli ufficiali delle alleanze con cui la tabella è condivisa; il resto rimane per gli Steward.
+  columns_help: Ordina le colonne della tabella. Selezionare Ufficiali mostra una colonna agli ufficiali delle alleanze con cui la tabella è condivisa; il resto rimane per gli Steward.
   always_first: sempre prima
   from_sheet: foglio
   officers: Ufficiali
@@ -1580,7 +1580,7 @@ migration:
   move_up: Sposta su
   move_down: Sposta giù
   remove: Rimuovi colonna
-  add_column: Aggiungi colonna
+  add_column: Aggiungi una colonna
   add_pick: Scegli…
   save_columns: Salva colonne
   undo_columns: Annulla modifiche
@@ -1590,14 +1590,28 @@ migration:
   f_power: Potenza
   f_kills: Uccisioni
   f_level: Santuario
-  f_mightRank: Rango Potenza
-  f_killsRank: Rango Uccisioni
-  f_heroesRank: Rango Eroi
+  f_mightRank: Classifica Potenza
+  f_killsRank: Classifica Uccisioni
+  f_heroesRank: Classifica Eroi
   f_history: Nomi precedenti
-  f_firstSeen: Visto la prima volta
+  f_firstSeen: Visto per la prima volta
   f_vip: VIP
   f_online: Online
-  f_lastSeen: Visto l'ultima volta
+  f_lastSeen: Ultima volta visto
   f_position: Posizione
   f_shield: Scudo
   f_language: Lingua
+  shared_none: Non condiviso con alcuna alleanza
+  shared_one: Condiviso con gli ufficiali di {alliance}
+  shared_all: Condiviso con gli ufficiali di ogni alleanza
+  share_title: Condivisione
+  share_help: Gli ufficiali (R4 e R5) delle alleanze che scegli vedranno questa tabella sulla loro dashboard, in sola lettura, con solo le colonne selezionate come Ufficiali.
+  share_none: Nessuna alleanza
+  share_one: 'Un''alleanza:'
+  share_all: Tutte le alleanze
+  share_pick: Scegli un'alleanza
+  share_save: Salva condivisione
+  share_saved: Condivisione salvata.
+  card_title: Migrazione server
+  card_tag: Sola lettura
+  card_read: Condiviso dagli Steward, dal loro foglio, letto {when}.
