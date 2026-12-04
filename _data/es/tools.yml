@@ -1531,31 +1531,31 @@ user_dashboard:
   default_update_failed: No se pudo actualizar el predeterminado del sitio.
 migration:
   title: Migración de servidor
-  intro: Jugadores que solicitan mudarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una hoja de Google que mantienes y añade los detalles de juego de cada jugador desde el Last Asylum Tracker. Se actualiza sola una vez al día.
-  usage: 'Solicitudes al tracker de esta herramienta hoy: {used} de {max}.'
-  no_tracker: El Last Asylum Tracker no está configurado aquí, por lo que no se pueden consultar los jugadores.
-  loading: Cargando...
+  intro: Jugadores que solicitan mudarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una hoja de Google que mantienes y añade los detalles de juego de cada jugador desde Last Asylum Tracker. Se actualiza sola una vez al día.
+  usage: 'Solicitudes a Tracker hechas por esta herramienta hoy: {used} de {max}.'
+  no_tracker: Last Asylum Tracker no está configurado aquí, por lo que no se pueden consultar los jugadores.
+  loading: Cargando…
   table_applications: Solicitudes
   table_blacklist: Lista negra
   players_one: "{count} jugador"
   players_other: "{count} jugadores"
   not_linked: aún sin hoja
-  link_intro: 'Vincula la hoja de donde proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de IDs de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna para mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
-  search: Buscar nombres, IDs, notas...
+  link_intro: 'Vincula la hoja de la que proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de ID de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna a mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
+  search: Buscar nombres, ID, notas…
   refresh: Actualizar
   settings: Hoja y columnas
   status: Hoja "{tab}" {range} · leída {sheet} · jugadores consultados {players}
   refresh_left_one: "{count} actualización restante hoy"
   refresh_left_other: "{count} actualizaciones restantes hoy"
-  refresh_none_left: no quedan actualizaciones hoy
-  refresh_at: próxima actualización a las {time}
-  refresh_running: actualizando...
-  sheet_error: 'La hoja no pudo ser leída, así que se muestra la última copia: {error}'
-  looking_up: Leyendo la hoja y buscando jugadores...
-  looking_up_left_one: Buscando jugadores... {count} restante.
-  looking_up_left_other: Buscando jugadores... {count} restantes.
-  looking_up_stopped_one: Detenido con {count} jugador no consultado (la cuota diaria del tracker se agotó, o está ocupado). La actualización diaria los incluirá.
-  looking_up_stopped_other: Detenido con {count} jugadores no consultados (la cuota diaria del tracker se agotó, o está ocupado). La actualización diaria los incluirá.
+  refresh_none_left: sin actualizaciones restantes hoy
+  refresh_at: próxima actualización desde las {time}
+  refresh_running: actualizando…
+  sheet_error: 'No se pudo leer la hoja, así que se muestra la última copia: {error}'
+  looking_up: Leyendo la hoja y buscando jugadores…
+  looking_up_left_one: Buscando jugadores… {count} restante.
+  looking_up_left_other: Buscando jugadores… {count} restantes.
+  looking_up_stopped_one: Detenido con {count} jugador no consultado (se agotó la cuota diaria del tracker o está ocupado). La actualización diaria los incluirá.
+  looking_up_stopped_other: Detenido con {count} jugadores no consultados (se agotó la cuota diaria del tracker o está ocupado). La actualización diaria los incluirá.
   looked_up: Al día.
   player: Jugador
   warn_no_id: Sin ID en la hoja
@@ -1563,24 +1563,24 @@ migration:
   not_read: Aún no consultado
   no_alliance: Sin alianza
   online: En línea
-  none_match: Ningún jugador coincide.
+  none_match: No hay coincidencias.
   no_rows: Aún no hay jugadores en la hoja.
   sheet_title: Hoja
   sheet_now: '"{tab}", celdas {range} · vinculada por {by}, {when}'
   sheet_change: Cambiar hoja o columnas
   sheet_unlink: Desvincular
-  unlink_confirm: "¿Desvincular la hoja {table}? La tabla se vaciará y dejará de compartirse; la hoja en sí no se verá afectada."
+  unlink_confirm: "¿Desvincular la hoja {table}? La tabla se vacía y deja de compartirse; la hoja en sí no se modifica."
   columns_title: Columnas
-  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto permanece para los Administradores.
+  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto es para los Administradores.
   always_first: siempre primero
   from_sheet: hoja
   officers: Oficiales
-  officers_help: Mostrar esta columna a los oficiales cuando la tabla sea compartida
-  move_up: Mover hacia arriba
-  move_down: Mover hacia abajo
+  officers_help: Mostrar esta columna a los oficiales cuando la tabla se comparte
+  move_up: Mover arriba
+  move_down: Mover abajo
   remove: Eliminar columna
   add_column: Añadir una columna
-  add_pick: Elegir...
+  add_pick: Elegir…
   save_columns: Guardar columnas
   undo_columns: Deshacer cambios
   columns_saved: Columnas guardadas.
@@ -1604,17 +1604,19 @@ migration:
   f_language: Idioma
   shared_none: No compartido con ninguna alianza
   shared_one: Compartido con oficiales de {alliance}
-  shared_all: Compartido con oficiales de cada alianza
+  shared_all: Compartido con oficiales de todas las alianzas
   share_title: Compartir
-  share_help: Los oficiales (R4 y R5) de las alianzas que elijas verán esta tabla en su panel, solo lectura, con solo las columnas marcadas como Oficiales.
-  share_none: Ninguna alianza
+  share_help: Los oficiales (R4 y R5) de las alianzas que elijas ven esta tabla en su panel, solo lectura, con solo las columnas marcadas como Oficiales.
+  share_none: Sin alianza
   share_one: 'Una alianza:'
   share_all: Todas las alianzas
   share_pick: Elegir una alianza
-  share_save: Guardar configuración
+  share_save: Guardar configuración de compartir
   share_saved: Configuración guardada.
   card_title: Migración de servidor
   card_tag: Solo lectura
   card_read: Compartido por los Administradores, desde su hoja, leído {when}.
   fullscreen: Pantalla completa
   fullscreen_exit: Salir de pantalla completa
+  mark_close: Casi el nombre del juego
+  mark_other: No es el nombre del juego
