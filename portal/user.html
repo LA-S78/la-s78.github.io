@@ -598,6 +598,24 @@ strings: [user_dashboard]
     border-radius: 6px;
   }
   .ud-pal-dark { margin: 8px 0 0; font-size: 0.78rem; }
+  .ud-pal-colour-name { display: flex; align-items: center; gap: 8px; }
+  .ud-pal-auto {
+    flex: none;
+    padding: 1px 9px;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--nav-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ud-pal-auto[aria-pressed="true"] {
+    color: var(--accent-text, var(--accent-color));
+    background: color-mix(in srgb, var(--accent-color) 18%, var(--nav-bg));
+    border-color: var(--accent-color);
+  }
   .ud-pal-dark .ud-swatch-dot { vertical-align: -1px; margin: 0 4px; }
   .ud-pal-dark[hidden] { display: none; }
   .ud-pal-sub { margin: 14px 0 2px; font-size: 0.86rem; color: var(--text-main); }
@@ -1032,7 +1050,8 @@ strings: [user_dashboard]
     // Four colours and a tone order (js/palette.js). While it's open the page shows the palette
     // being made ('custom-edit', window.themePreview); Save keeps it and makes it the theme.
     const palEl = document.getElementById('ud-pal-editor');
-    const COLOURS = [['main', 'pal_main', 'pal_main_hint'], ['bg', 'pal_bg', 'pal_bg_hint'], ['hi', 'pal_hi', 'pal_hi_hint'], ['trim', 'pal_trim', 'pal_trim_hint']];
+    // Card is optional: left on Auto it's the background a step lighter (js/palette.js, cardOf)
+    const COLOURS = [['main', 'pal_main', 'pal_main_hint'], ['bg', 'pal_bg', 'pal_bg_hint'], ['card', 'pal_card', 'pal_card_hint'], ['hi', 'pal_hi', 'pal_hi_hint'], ['trim', 'pal_trim', 'pal_trim_hint']];
     const LETTER = { m: 'main', h: 'hi', t: 'trim' };
     const DEMOS = [['presents', 'fx_presents'], ['snowdrift', 'fx_snowdrift']];
     let editing = null; // { id (null for a new one), name, main, bg, hi, trim, order, was (the theme before) }
@@ -1041,7 +1060,19 @@ strings: [user_dashboard]
       const b = PAL.BUILTIN[k];
       return b.theme ? t(`theme_${b.theme}`) : t(keyName('paint', b.paint));
     };
-    const colourOf = (p) => ({ main: p.main, bg: p.bg, hi: p.hi, trim: p.trim, order: p.order });
+    const colourOf = (p) => ({ main: p.main, bg: p.bg, ...(p.card ? { card: p.card } : {}), hi: p.hi, trim: p.trim, order: p.order });
+    // a colour as the inputs show it: Card on Auto shows the colour it works out to
+    const shownColour = (k) => editing[k] || (k === 'card' ? PAL.cardOf(editing) : '');
+    const syncInputs = () => {
+      for (const [k] of COLOURS) {
+        const v = shownColour(k);
+        const pick = palEl.querySelector(`[data-pal-colour="${k}"]`);
+        const hex = palEl.querySelector(`[data-pal-hex="${k}"]`);
+        if (pick && pick.value !== v) pick.value = v;
+        if (hex && document.activeElement !== hex) hex.value = v;
+      }
+      palEl.querySelector('[data-pal-auto]')?.setAttribute('aria-pressed', String(!editing.card));
+    };
     const showPage = () => {
       document.documentElement.setAttribute('data-theme', window.resolveTheme ? window.resolveTheme() : 'default');
       window.syncThemeColour?.();
@@ -1081,6 +1112,12 @@ strings: [user_dashboard]
       const note = palEl.querySelector('#ud-pal-dark');
       note.hidden = shown.toLowerCase() === editing.bg.toLowerCase();
       note.innerHTML = `<span class="ud-swatch-dot" style="background:${editing.bg}"></span>→<span class="ud-swatch-dot" style="background:${shown}"></span>${esc(t('pal_bg_dark', { hex: shown }))}`;
+      // and a picked card colour, kept dark the same way
+      const card = PAL.cardOf(editing);
+      const cardNote = palEl.querySelector('#ud-pal-card-dark');
+      cardNote.hidden = !editing.card || card.toLowerCase() === editing.card.toLowerCase();
+      if (!cardNote.hidden) cardNote.innerHTML = `<span class="ud-swatch-dot" style="background:${editing.card}"></span>→<span class="ud-swatch-dot" style="background:${card}"></span>${esc(t('pal_card_dark', { hex: card }))}`;
+      syncInputs();
       palEl.querySelector('#ud-pal-tones').innerHTML = editing.order.split('').map((l, i) => {
         const key = LETTER[l];
         const label = t(COLOURS.find(([k]) => k === key)[1]);
@@ -1106,12 +1143,13 @@ strings: [user_dashboard]
         </div>
         <div class="ud-pal-colours">${COLOURS.map(([k, label, hint]) => `
           <div class="ud-pal-colour">
-            <input type="color" id="ud-pal-${k}" data-pal-colour="${k}" value="${editing[k]}" aria-label="${esc(t(label))}">
-            <span class="ud-pal-colour-text"><label for="ud-pal-${k}-hex">${esc(t(label))}</label><small>${esc(t(hint))}</small></span>
-            <input type="text" class="ud-pal-hex" id="ud-pal-${k}-hex" data-pal-hex="${k}" value="${editing[k]}" maxlength="7" spellcheck="false" autocomplete="off">
+            <input type="color" id="ud-pal-${k}" data-pal-colour="${k}" value="${shownColour(k)}" aria-label="${esc(t(label))}">
+            <span class="ud-pal-colour-text"><span class="ud-pal-colour-name"><label for="ud-pal-${k}-hex">${esc(t(label))}</label>${k === 'card' ? `<button type="button" class="ud-pal-auto" data-pal-auto aria-pressed="${!editing.card}" title="${esc(t('pal_card_auto_hint'))}">${esc(t('pal_card_auto'))}</button>` : ''}</span><small>${esc(t(hint))}</small></span>
+            <input type="text" class="ud-pal-hex" id="ud-pal-${k}-hex" data-pal-hex="${k}" value="${shownColour(k)}" maxlength="7" spellcheck="false" autocomplete="off">
           </div>`).join('')}
         </div>
         <p class="ud-note ud-pal-dark" id="ud-pal-dark" hidden></p>
+        <p class="ud-note ud-pal-dark" id="ud-pal-card-dark" hidden></p>
         <h5 class="ud-pal-sub">${esc(t('pal_tones'))}</h5>
         <p class="ud-note ud-pal-tones-note">${esc(t('pal_tones_note'))}</p>
         <div class="ud-pal-tones" id="ud-pal-tones"></div>
@@ -1227,18 +1265,22 @@ strings: [user_dashboard]
       palEl.addEventListener('change', (e) => {
         if (!editing) return;
         const el = e.target;
-        if (el.dataset.palHex) el.value = editing[el.dataset.palHex]; // tidy, or put back a half-typed one
+        if (el.dataset.palHex) el.value = shownColour(el.dataset.palHex); // tidy, or put back a half-typed one
         if (el.id === 'ud-pal-from' && PAL.BUILTIN[el.value]) {
+          delete editing.card;
           Object.assign(editing, colourOf(PAL.BUILTIN[el.value]));
-          for (const [k] of COLOURS) {
-            palEl.querySelector(`[data-pal-colour="${k}"]`).value = editing[k];
-            palEl.querySelector(`[data-pal-hex="${k}"]`).value = editing[k];
-          }
           refreshDraft();
         }
       });
       palEl.addEventListener('click', (e) => {
         if (!editing) return;
+        if (e.target.closest('[data-pal-auto]')) {
+          // Auto: the card follows the background again
+          if (editing.card) delete editing.card;
+          else editing.card = PAL.cardOf(editing); // off Auto, starting from what it shows
+          refreshDraft();
+          return;
+        }
         const swap = e.target.closest('[data-pal-swap]');
         if (swap) {
           const o = editing.order.split('');

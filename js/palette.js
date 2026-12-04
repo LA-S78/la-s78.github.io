@@ -4,6 +4,10 @@
      main        the theme colour: lantern, active tabs, bright and vivid fills, the accent
      bg          the page background; kept dark (lightness capped), as everything on the site is
                  drawn for a dark page
+     card        optional: the cards' background. Left out ("auto") it's the background a step
+                 lighter, as it always was; picked, it's kept dark enough for the text (owner,
+                 2026-12-04: so the page and its cards can contrast). Not in the tone order,
+                 which is about the switches
      hi, trim    the other two colours of the switches' colouring
      order       which colour fills each of the colour maps' three tones (base, highlight, trim),
                  as three letters of m (main), h (hi) and t (trim): 'hmt' = base hi, highlight
@@ -130,6 +134,8 @@
   // ---- the formulas -----------------------------------------------------------------------
   const BG_L_MAX = 0.26,
     BG_C_MAX = 0.05; // the page stays dark (see the header comment)
+  const CARD_L_MAX = 0.34,
+    CARD_C_MAX = 0.12; // a picked card colour: only kept dark enough for the text, not greyed
   const HI_C_MIN = 0.085; // a Highlight this colourful (OKLCH chroma) colours the headings
 
   function tones(p) {
@@ -138,13 +144,21 @@
     return { base: pick[o[0]], hi: pick[o[1]], trim: pick[o[2]] };
   }
 
+  // The cards' background: as picked (kept dark), or "auto", the page's a step lighter
+  function cardOf(p, bg = set(p.bg, { Lmax: BG_L_MAX, Cmax: BG_C_MAX })) {
+    return p.card ? set(p.card, { Lmax: CARD_L_MAX, Cmax: CARD_C_MAX }) : set(bg, { dL: 0.055 });
+  }
+
   // The page theme's variables for a palette (hex colours; --active-theme* as "r, g, b")
   function theme(p) {
     const bg = set(p.bg, { Lmax: BG_L_MAX, Cmax: BG_C_MAX });
     const [bL, bC] = toLch(bg);
     const nav = set(bg, { dL: -0.033 });
-    const card = set(bg, { dL: 0.055 });
-    const border = set(bg, { dL: 0.175, C: Math.min(0.075, bC * 2.7) });
+    const card = cardOf(p, bg);
+    const cC = toLch(card)[1];
+    const border = p.card
+      ? set(card, { dL: 0.12, C: Math.min(0.075, cC * 2.7) })
+      : set(bg, { dL: 0.175, C: Math.min(0.075, bC * 2.7) });
     const text = set(bg, { L: 0.95, C: Math.min(0.022, bC * 0.9) });
     const [mL, mC] = toLch(p.main);
     const accent = readable(p.main, card, 4.5);
@@ -507,7 +521,8 @@
   }
 
   // ---- custom palettes (Appearance, "Custom") ----------------------------------------------------
-  // Up to three, on this device ('site-palettes': [{ id: 'c1', name, main, bg, hi, trim, order }]).
+  // Up to three, on this device ('site-palettes': [{ id: 'c1', name, main, bg, card?, hi, trim,
+  // order }]; no card is "auto").
   // Each is a theme 'custom-<id>' and a colouring of the same name; their rules go in one
   // <style id="site-palettes"> in the head, written before the page draws (js/theme-init.js).
   const MAX_CUSTOM = 3;
@@ -517,6 +532,7 @@
     p &&
     /^c[1-9]$/.test(p.id) &&
     ['main', 'bg', 'hi', 'trim'].every((k) => HEX.test(p[k])) &&
+    (p.card == null || HEX.test(p.card)) &&
     ORDERS.includes(p.order);
   function customList() {
     try {
@@ -561,6 +577,7 @@
     saveCustom,
     applyCustom,
     theme,
+    cardOf,
     paint,
     tones,
     set,
