@@ -995,6 +995,9 @@ strings: [user_dashboard]
       if (!themeEl) return;
       const c = window.themeChoice ? window.themeChoice() : { mode: '', plain: 'default', seasonal: '', custom: '' };
       const m = themeModes(c);
+      // Custom shows on only with a palette saved, or while one is made from Theme's Custom
+      if (!mine().length) m.custom = false;
+      if (editing && editing.use === 'theme' && !editing.id) Object.assign(m, { custom: true, seasonal: false, random: false });
       const seasonList = (window.siteSeasons && window.siteSeasons.themes) || [];
       const showing = editing ? editing.was : document.documentElement.getAttribute('data-theme') || 'default';
       document.getElementById('ud-theme-modes').innerHTML = modePills('theme', c.mode, m);
@@ -1117,12 +1120,15 @@ strings: [user_dashboard]
       drawEditor();
       palEl.hidden = false;
       drawTheme();
+      if (use === 'paint') renderPickers();
       palEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
       palEl.querySelector('#ud-pal-name').focus({ preventScroll: true });
     };
     const closeEditor = () => {
       if (!editing) return;
+      const fromColour = editing.use === 'paint';
       editing = null;
+      if (fromColour) renderPickers(); // Colour's Custom goes back to how it was
       window.themePreview = null;
       palEl.hidden = true;
       palEl.innerHTML = '';
@@ -1250,11 +1256,16 @@ strings: [user_dashboard]
       document.getElementById('ud-theme-modes').addEventListener('click', (e) => {
         const pill = e.target.closest('[data-mode]');
         if (!pill || !window.chooseTheme) return;
+        const making = editing && !editing.id && editing.use === 'theme';
         closeEditor();
+        if (making && pill.dataset.mode === 'custom') return drawTheme(); // Custom off again: the new palette is dropped
         const c = window.themeChoice();
         const m = themeModes(c);
+        if (!mine().length) m.custom = false;
         const which = pill.dataset.mode;
         m[which] = !m[which];
+        // Custom with no palettes yet: make one first; Custom stays off unless it's saved
+        if (m.custom && !mine().length) return openEditor(null, 'theme');
         if (which === 'seasonal' && m.seasonal) m.custom = false; // one or the other
         if (which === 'custom' && m.custom) m.seasonal = false;
         if (c.mode.startsWith('seasonal') && !m.seasonal) lastSeasonalTheme = c.seasonal;
@@ -1265,8 +1276,7 @@ strings: [user_dashboard]
           window.chooseTheme(list.includes(keep) ? keep : list[0] || '', 'seasonal');
         } else if (m.custom) {
           const list = mine();
-          window.chooseTheme(list.some((p) => p.id === c.custom) ? c.custom : list[0] ? list[0].id : '', 'custom');
-          if (!list.length) openEditor(null); // nothing to pick yet: make one
+          window.chooseTheme(list.some((p) => p.id === c.custom) ? c.custom : list[0].id, 'custom');
         } else window.chooseTheme(c.plain, '');
       });
       const onTheme = () => drawTheme();
@@ -1416,11 +1426,13 @@ strings: [user_dashboard]
       const opts = seasonOpts();
       const fxMode = modeOf(rawPair.fx);
       const paintMode = modeOf(rawPair.paint);
+      // a palette being made from Colour's Custom: Custom shows on until it's saved or cancelled
+      if (editing && editing.use === 'paint' && !paintMode.custom) Object.assign(paintMode, { custom: true, seasonal: false, random: false });
       const noSeason = `<p class="ud-note ud-season-none">${esc(t('seasonal_none'))}</p>`;
 
       // Colour: the season's colourings while Seasonal is on, the visitor's own palettes with
       // Custom, else the everyday ones; each a card showing the colouring and its three tones
-      document.getElementById('ud-paint-modes').innerHTML = modePills('paint', rawPair.paint);
+      document.getElementById('ud-paint-modes').innerHTML = modePills('paint', rawPair.paint, paintMode);
       const ownIds = mine().map((p) => `custom-${p.id}`);
       const paintPick = paintMode.seasonal ? seasonalPick('paint', rawPair.paint) : rawPair.paint;
       const paintList = paintMode.seasonal ? opts.paint : paintMode.custom ? ownIds : PAINTS;
@@ -1560,7 +1572,8 @@ strings: [user_dashboard]
     const pickChoice = (b) => {
       const pair = currentPair();
       const kind = b.dataset.kind;
-      // Custom with no palettes yet: make one first
+      // Custom with no palettes yet: make one first (and tapped again while making it: drop it)
+      if (b.dataset.mode === 'custom' && editing && !editing.id && editing.use === 'paint') return closeEditor();
       if (b.dataset.mode === 'custom' && !modeOf(pair[kind]).custom && !mine().length) return openEditor(null, 'paint');
       // A Random or Seasonal pill flips that switch; an option is a choice (Random off)
       const value = b.dataset.mode ? flipMode(kind, b.dataset.mode, pair[kind]) : b.dataset.value;
