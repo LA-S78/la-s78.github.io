@@ -1377,9 +1377,9 @@ user_dashboard:
   pal_bg: Arka plan
   pal_bg_hint: Her şeyin arkasındaki sayfa
   pal_hi: Vurgu
-  pal_hi_hint: Anahtarlardaki ikinci renk
+  pal_hi_hint: "Anahtar vurguları ve, canlı bir renkse, başlıklar"
   pal_trim: Kenar
-  pal_trim_hint: Anahtarlardaki üçüncü renk
+  pal_trim_hint: "Anahtar kenarları ile sayfanın çizgileri ve kenarlıkları"
   pal_bg_dark: 'Arka planlar koyu tutulur böylece metin kolayca okunur: bu renk {hex} olarak görünür.'
   pal_tones: Ton sırası
   pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 kurdeledir. Gradyan yukarıda 2''den aşağıda 1''e doğru akar.'

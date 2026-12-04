@@ -112,6 +112,7 @@
   // ---- the formulas -----------------------------------------------------------------------
   const BG_L_MAX = 0.26,
     BG_C_MAX = 0.05; // the page stays dark (see the header comment)
+  const HI_C_MIN = 0.085; // a Highlight this colourful (OKLCH chroma) colours the headings
 
   function tones(p) {
     const pick = { m: p.main, h: p.hi, t: p.trim };
@@ -130,6 +131,11 @@
     const [mL, mC] = toLch(p.main);
     const accent = set(p.main, { L: Math.min(0.88, Math.max(0.7, 0.42 + mL * 0.62)), Cx: 0.92 });
     const bright = set(p.main, { L: Math.min(0.86, mL + 0.11) });
+    // Highlight and Trim on the page (owner, 2026-12-04): Trim draws the lines and borders; the
+    // headings take Highlight when it's a real colour, else stay on Main (a white or pale
+    // Highlight, the bright top of a switch gradient, would wash them out: Frost, Candy Cane)
+    const heading = toLch(p.hi)[1] >= HI_C_MIN ? set(p.hi, { Lmin: 0.74, Lmax: 0.9 }) : accent;
+    const trimLine = set(p.trim, { Lmin: 0.55, Lmax: 0.8 }); // a white Trim reads as a soft line, not a glare
     const hue = hslHue(p.main);
     const sat = Math.max(0.15, Math.min(1.3, mC / 0.13))
       .toFixed(2)
@@ -145,7 +151,9 @@
       '--nav-bg': nav,
       '--card-bg-solid': card,
       '--card-bg': `color-mix(in srgb, ${card} 86%, transparent)`,
-      '--border-color': border,
+      '--border-color': mix(border, trimLine, 0.3),
+      '--trim-line': trimLine,
+      '--trim-soft': mix(border, trimLine, 0.55),
       '--surface-dark': nav,
       '--surface-elevated': bg,
       '--surface-card': mix(card, bg, 0.5),
@@ -153,6 +161,7 @@
       '--text-muted': mix(text, bg, 0.69),
       '--accent-color': accent,
       '--accent-text': set(accent, { L: Math.min(0.92, toLch(accent)[0] + 0.07), Cx: 0.62 }),
+      '--heading-color': heading,
       // the header's second colour: the lantern glow's outer ring and every third mote take the
       // base tone (the main colour, unless the tone order puts another first: Halloween's purple)
       '--glow-second': triple(tones(p).base),
