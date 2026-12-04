@@ -221,7 +221,7 @@
     'radar', 'spores', 'static', 'molten', 'ashfall'
   ];
   const RANDOM_PAINTS = [
-    'grad', 'light', 'dark', 'white',
+    'light', 'dark', 'white', 'plague', 'sanctuary', 'miasma',
     'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver',
     'toxic', 'lantern', 'phosphor', 'void'
   ];
@@ -246,12 +246,12 @@
   };
   window.seasonalLook = function () {
     const o = window.seasonalOptions();
-    return { fx: o.fx[0] || 'still', paint: o.paint[0] || 'grad' };
+    return { fx: o.fx[0] || 'still', paint: o.paint[0] || 'match' };
   };
   const isRandom = (v) => v === 'random' || v === 'seasonal-random';
   const resolveSeasonal = (val, kind, rollKey, rootAttr) => {
     const list = window.seasonalOptions()[kind];
-    if (!list.length) return kind === 'fx' ? 'still' : 'grad';
+    if (!list.length) return kind === 'fx' ? 'still' : 'match';
     if (val === 'seasonal-random') {
       const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
       const rolled = pickRandom(list, list.includes(prev) ? prev : null);
@@ -263,8 +263,19 @@
   };
   const resolveChoice = (raw, fallback, pool, rollKey, rootAttr) => {
     let val = raw || fallback;
-    // one of the visitor's own palettes as the colouring ('custom-c1'), if it's still saved
-    if (/^custom-c\d$/.test(val) && !(window.SitePalette && window.SitePalette.customList().some((p) => `custom-${p.id}` === val))) val = fallback === val ? 'grad' : fallback;
+    // Gradient became "Match page" (the page theme's own colouring, 2026-12-04)
+    if (val === 'grad') val = 'match';
+    // one of the visitor's own palettes as the colouring ('custom-c1'), if it's still saved;
+    // 'custom-random' rolls one of them (none saved: Match page)
+    const mine = window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : [];
+    if (/^custom-c\d$/.test(val) && !mine.includes(val)) val = fallback === val || !fallback ? 'match' : fallback;
+    if (val === 'custom-random') {
+      if (!mine.length) return 'match';
+      const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
+      const rolled = pickRandom(mine, mine.includes(prev) ? prev : null);
+      sessionStorage.setItem(rollKey, rolled);
+      return rolled;
+    }
     if (/^seasonal($|:|-random$)/.test(val)) return resolveSeasonal(val, pool === RANDOM_FX ? 'fx' : 'paint', rollKey, rootAttr);
     if (val !== 'random') return val;
     const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);
@@ -277,12 +288,12 @@
     const fallback = {
       scope: 'linked',
       fx: 'still',
-      paint: 'grad',
+      paint: 'match',
       slots: {
-        toggle: { fx: 'still', paint: 'grad' },
-        primary: { fx: 'still', paint: 'grad' },
-        nav: { fx: 'still', paint: 'grad' },
-        pill: { fx: 'still', paint: 'grad' },
+        toggle: { fx: 'still', paint: 'match' },
+        primary: { fx: 'still', paint: 'match' },
+        nav: { fx: 'still', paint: 'match' },
+        pill: { fx: 'still', paint: 'match' },
       },
     };
     try {
@@ -292,7 +303,7 @@
       if (!d || typeof d !== 'object') return fallback;
       const scope = d.scope === 'individual' ? 'individual' : 'linked';
       const fx = typeof d.fx === 'string' && d.fx ? d.fx : 'still';
-      const paint = typeof d.paint === 'string' && d.paint ? d.paint : 'grad';
+      const paint = typeof d.paint === 'string' && d.paint ? d.paint : 'match';
       const slots = {};
       for (const s of SLOTS) {
         const sp = d.slots && d.slots[s] ? d.slots[s] : {};
@@ -319,7 +330,7 @@
       const rawFx = hasUserFx ? localStorage.getItem('switch-fx') : siteDef.fx;
       const rawPaint = hasUserPaint ? localStorage.getItem('switch-paint') : siteDef.paint;
       const fx = resolveChoice(rawFx, 'still', RANDOM_FX, 'switch-fx-roll', 'data-switch-fx');
-      const paint = resolveChoice(rawPaint, 'grad', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
+      const paint = resolveChoice(rawPaint, 'match', RANDOM_PAINTS, 'switch-paint-roll', 'data-switch-paint');
       root.setAttribute('data-switch-scope', scope);
       root.setAttribute('data-switch-fx', fx);
       root.setAttribute('data-switch-paint', paint);
@@ -344,8 +355,8 @@
     } catch (e) {
       root.setAttribute('data-switch-scope', 'linked');
       root.setAttribute('data-switch-fx', 'still');
-      root.setAttribute('data-switch-paint', 'grad');
-      return { scope: 'linked', fx: 'still', paint: 'grad', slots: {} };
+      root.setAttribute('data-switch-paint', 'match');
+      return { scope: 'linked', fx: 'still', paint: 'match', slots: {} };
     }
   };
   window.applySwitchPrefs();

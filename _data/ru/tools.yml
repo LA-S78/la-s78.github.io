@@ -1459,6 +1459,13 @@ user_dashboard:
   group_water: Основы и вода
   paint_random: Случайный
   paint_seasonal: Сезонный
+  paint_custom: "Своя"
+  paint_custom_none: "Вы ещё не создали палитру: создайте её, чтобы раскрасить переключатели."
+  paint_match: "Как страница"
+  paint_plague: "Чумная"
+  paint_sanctuary: "Убежище"
+  paint_miasma: "Миазма"
+  paint_switch_only: "Только переключатели"
   seasonal_none: Сезон не запущен. До начала следующего «Сезонный» показывает обычный вид.
   fx_presents: Подарки
   fx_xmas_crystal: Кристалл инея

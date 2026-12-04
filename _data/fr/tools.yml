@@ -1444,6 +1444,13 @@ user_dashboard:
   group_water: Basique & Eau
   paint_random: Aléatoire
   paint_seasonal: Saisonnier
+  paint_custom: "Personnalisé"
+  paint_custom_none: "Vous n'avez pas encore créé de palette : créez-en une pour colorer les interrupteurs."
+  paint_match: "Comme la page"
+  paint_plague: "Peste"
+  paint_sanctuary: "Sanctuaire"
+  paint_miasma: "Miasme"
+  paint_switch_only: "Interrupteurs seulement"
   seasonal_none: Aucune saison n'est en cours. Jusqu'à la prochaine, Saisonnier affiche l'aspect sobre.
   fx_presents: Cadeaux
   fx_xmas_crystal: Cristal de givre

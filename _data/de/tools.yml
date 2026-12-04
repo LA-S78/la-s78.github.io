@@ -1444,6 +1444,13 @@ user_dashboard:
   group_water: Grundlagen & Wasser
   paint_random: Zufällig
   paint_seasonal: Saisonal
+  paint_custom: "Eigene"
+  paint_custom_none: "Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit einzufärben."
+  paint_match: "Wie die Seite"
+  paint_plague: "Plague"
+  paint_sanctuary: "Sanktuarium"
+  paint_miasma: "Miasma"
+  paint_switch_only: "Nur Schalter"
   seasonal_none: Keine Saison läuft. Bis zur nächsten zeigt Saisonal das schlichte Aussehen.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
