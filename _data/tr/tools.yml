@@ -1364,6 +1364,10 @@ user_dashboard:
   pal_editor_new: Yeni palet
   pal_editor_edit: Paleti düzenle
   pal_preview_note: Siz düzenlerken tüm sayfa paletinizi gösterir. En fazla 3 adet saklayabilirsiniz.
+  pal_preview_note_paint: "Düzenlerken anahtarlar, \"Dene\" ve dolgular paletinizi gösterir. En fazla 3."
+  pal_for_theme: "Kaydet, onu temanız yapar."
+  pal_for_paint: "Kaydet, onu anahtarlarınızın rengi yapar (korumak için ardından aşağıdaki Kaydet'e basın)."
+  pal_for_edit: "Kaydet, onu kullandığınız her yerde günceller."
   pal_name: İsim
   pal_name_default: Paletim {n}
   pal_start: Şundan başla
