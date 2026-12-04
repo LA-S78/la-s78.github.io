@@ -23,6 +23,8 @@
   const lang = document.documentElement.lang || undefined;
   const TABLES = ['applications', 'blacklist'];
   const FIELDS = [
+    'id',
+    'sheetName',
     'alliance',
     'server',
     'power',
@@ -84,8 +86,20 @@
       return { html: esc(v), sort: n ?? String(v).toLowerCase() };
     }
     const p = row.p;
-    if (!p) return { html: '', sort: null };
     const f = key.slice(2);
+    if (f === 'id')
+      return row.id
+        ? { html: esc(row.id), sort: Number(row.id) || row.id }
+        : { html: '', sort: null };
+    if (f === 'sheetName') {
+      // Only when it isn't the game name (the player column shows that)
+      const differs =
+        row.name && (!p?.name || p.name.trim().toLowerCase() !== row.name.trim().toLowerCase());
+      return differs && p?.name
+        ? { html: esc(row.name), sort: row.name.toLowerCase() }
+        : { html: '', sort: null };
+    }
+    if (!p) return { html: '', sort: null };
     switch (f) {
       case 'alliance':
         return p.tag
@@ -141,25 +155,31 @@
     }
   }
 
-  /** The first column: picture, name (the game's, with the sheet's if it differs), ID. */
+  /** No ID in the sheet (officers may not be sent the ID itself: `noId` says so). */
+  const noId = (row) => (row.noId !== undefined ? row.noId : !row.id);
+
+  /**
+   * The first column: picture and game name (the sheet's name when the game's isn't known),
+   * and a short warning when the row has no details. The ID and the sheet's name are columns
+   * of their own (owner, 2026-12-04: room for the rest).
+   */
   function playerCell(row) {
     const p = row.p;
     const name = p?.name || row.name || '?';
+    // Not lazy: a picture loading late in the sticky column wasn't always drawn on phones
     const pic = window.PlayerPortrait
-      ? window.PlayerPortrait.portrait({ name, avatar: p?.avatar, frame: p?.frame }, 'sm')
+      ? window.PlayerPortrait.portrait({ name, avatar: p?.avatar, frame: p?.frame }, 'sm').replace(
+          / loading="lazy"/g,
+          '',
+        )
       : '';
-    const listed =
-      p?.name && row.name && p.name.trim().toLowerCase() !== row.name.trim().toLowerCase()
-        ? `<small class="mg-listed">${esc(L('listed_as', { name: row.name }))}</small>`
-        : '';
     let note = '';
-    if (!row.id) note = `<small class="mg-warn">${ic('warning', 'warn')}${esc(L('no_id'))}</small>`;
+    if (noId(row))
+      note = `<small class="mg-warn">${ic('warning', 'warn')}${esc(L('warn_no_id'))}</small>`;
     else if (row.err === 'not_found')
-      note = `<small class="mg-warn">${ic('warning', 'warn')}${esc(L('not_found'))}</small>`;
+      note = `<small class="mg-warn">${ic('warning', 'warn')}${esc(L('warn_not_found'))}</small>`;
     else if (!p) note = `<small class="mg-muted">${esc(L('not_read'))}</small>`;
-    return `<div class="mg-player">${pic}<span><strong>${esc(name)}</strong>${listed}${
-      row.id ? `<small class="mg-id">ID ${esc(row.id)}</small>` : ''
-    }${note}</span></div>`;
+    return `<div class="mg-player">${pic}<span><strong>${esc(name)}</strong>${note}</span></div>`;
   }
 
   /**
@@ -213,7 +233,7 @@
       ? list
           .map(
             ({ r }) =>
-              `<tr${r.err === 'not_found' || !r.id ? ' class="is-unknown"' : ''}><th scope="row">${playerCell(r)}</th>${columns
+              `<tr${r.err === 'not_found' || noId(r) ? ' class="is-unknown"' : ''}><th scope="row">${playerCell(r)}</th>${columns
                 .map((c) => `<td>${cell(r, c.key).html}</td>`)
                 .join('')}</tr>`,
           )
@@ -232,6 +252,68 @@
     const numeric = typeof sample === 'number';
     const lowFirst = /Rank$/.test(key) || key === 'g:firstSeen';
     return { key, dir: numeric && !lowFirst ? 'desc' : 'asc' };
+  }
+
+  // ---- Fullscreen (owner, 2026-12-04): one table fills the screen, on either page ----
+
+  let full = null; // the <details class="mg-table"> shown fullscreen
+  const fullButton = (on) => {
+    const label = esc(L(on ? 'fullscreen_exit' : 'fullscreen'));
+    return `<button type="button" class="dash-icon-btn mg-full-btn" aria-pressed="${on}" title="${label}" aria-label="${label}">${ic(on ? 'minimize' : 'maximize')}</button>`;
+  };
+  /** Shows `d` fullscreen (the classes only: also used when the table is drawn again). */
+  function markFull(d) {
+    full = d;
+    d.open = true;
+    d.classList.add('is-full');
+    document.body.classList.add('mg-full-open');
+    const b = d.querySelector('.mg-full-btn');
+    if (b) b.outerHTML = fullButton(true);
+  }
+  function showFull(d) {
+    if (full) leaveFull();
+    markFull(d);
+    history.pushState({ ...(history.state || {}), mgFull: true }, '');
+    if (d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen().catch(() => {});
+    d.querySelector('.mg-full-btn')?.focus();
+  }
+  /** `fromBack`: Back closed it (its history step is already gone). */
+  function leaveFull(fromBack = false) {
+    const d = full;
+    if (!d) return;
+    full = null;
+    d.classList.remove('is-full');
+    document.body.classList.remove('mg-full-open');
+    const b = d.querySelector('.mg-full-btn');
+    if (b) b.outerHTML = fullButton(false);
+    if (document.fullscreenElement && document.exitFullscreen)
+      document.exitFullscreen().catch(() => {});
+    if (!fromBack && history.state?.mgFull) history.back();
+    if (d.isConnected) {
+      d.scrollIntoView({ block: 'nearest' });
+      d.querySelector('.mg-full-btn')?.focus();
+    }
+  }
+  // Once for the page, however often this script is loaded (page changes without a reload)
+  if (!window.__mgFullWired) {
+    window.__mgFullWired = true;
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('.mg-full-btn');
+      if (b) {
+        const d = b.closest('details.mg-table');
+        if (d) return full === d ? leaveFull() : showFull(d);
+      }
+      // No folding a table away while it fills the screen
+      if (full && e.target.closest('summary') && e.target.closest('details') === full)
+        e.preventDefault();
+    });
+    window.addEventListener('popstate', () => leaveFull(true));
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && full) leaveFull();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && full) leaveFull();
+    });
   }
 
   // ---- The dashboard's card (officers of an alliance a table is shared with; read only) ----
@@ -264,18 +346,25 @@
       });
     }
     st.tables = tables;
+    // Drawn again while one is fullscreen (new data): the new one stays fullscreen
+    const wasFull = full && el.contains(full) ? full.dataset.table : null;
     tables.forEach((d) => (st.view[d.table] = st.view[d.table] || { sort: null, filter: '' }));
     el.innerHTML = tables
       .map((d) => {
         const v = st.view[d.table];
         return `<details class="mg-table" data-table="${esc(d.table)}" open>
           <summary class="mg-table-head"><span class="mg-table-title">${esc(L(`table_${d.table}`))}</span><small class="mg-count">${esc(LN('players', d.rows.length))}</small><span class="mg-chev" aria-hidden="true">${ic('chevron')}</span></summary>
-          <div class="mg-bar"><input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}"></div>
+          <div class="mg-bar"><input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}">${fullButton(false)}</div>
           <p class="dash-muted dash-small mg-status">${esc(L('card_read', { when: when(d.sheetAt) || '—' }))}</p>
           <div class="mg-rows">${table(d.rows, d.columns, v)}</div>
         </details>`;
       })
       .join('');
+    if (wasFull) {
+      const d = el.querySelector(`details[data-table="${CSS.escape(wasFull)}"]`);
+      if (d) markFull(d);
+      else leaveFull();
+    }
   }
   function drawCardRows(el, st, tb) {
     const d = st.tables.find((x) => x.table === tb);
@@ -378,6 +467,7 @@
           <input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}">
           <button type="button" class="btn btn-secondary mg-refresh"${!data.tracker || !r.left || r.nextAt || v.busy ? ' disabled' : ''}>${ic('refresh')}${esc(L('refresh'))}</button>
           <button type="button" class="btn btn-secondary mg-settings-btn" aria-expanded="${v.settings}">${ic('pencil')}${esc(L('settings'))}</button>
+          ${fullButton(full === body.closest('details'))}
         </div>
         <p class="st-small mg-status">${esc(
           L('status', {

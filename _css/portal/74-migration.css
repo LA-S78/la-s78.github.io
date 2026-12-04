@@ -86,7 +86,7 @@ details:not([open]) > summary > .mg-chev {
   color: var(--text-main);
 }
 
-/* The table: scrolls sideways on phones, the player column stays put */
+/* The table: scrolls sideways on phones (in fullscreen the player column stays put) */
 .mg-scroll {
   margin-top: 0.4rem;
   overflow-x: auto;
@@ -97,38 +97,66 @@ details:not([open]) > summary > .mg-chev {
 .mg-grid {
   width: 100%;
   margin: 0;
-  border-collapse: collapse;
+  /* Separate, not collapsed, borders: a sticky cell in a collapsed-border table wasn't
+     always drawn on phones until tapped (owner report, 2026-12-04) */
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.82rem;
 }
 .mg-grid th,
 .mg-grid td {
   font-family: inherit;
-  padding: 6px 8px;
+  padding: 6px 10px;
   text-align: left;
   vertical-align: middle;
   border: 0;
   border-bottom: 1px solid var(--border-color);
   white-space: nowrap;
 }
+/* A line between columns, so each value reads with its heading (owner, 2026-12-04) */
+.mg-grid th + th,
+.mg-grid th + td,
+.mg-grid td + td {
+  border-left: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
+}
 .mg-grid tbody tr:last-child > * {
   border-bottom: 0;
 }
 .mg-grid thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   background: var(--surface-raised, var(--card-bg-solid));
+  border-bottom: 2px solid var(--border-color);
 }
 .mg-grid tbody th,
 .mg-grid thead th:first-child {
+  background: var(--surface-raised, var(--card-bg-solid));
+  background-clip: padding-box;
+  font-weight: normal;
+  border-right: 1px solid var(--border-color);
+}
+/* The heading row and the player column stay put only in fullscreen (owner report,
+   2026-12-04): on the page, inside its blurred panel, phones failed to draw some rows' stuck
+   player cells while the page scrolled (one layer per row, up to 150), until tapped.
+   Fullscreen is outside the panel, its effects switched off (below). */
+details.mg-table.is-full .mg-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+details.mg-table.is-full .mg-grid tbody th,
+details.mg-table.is-full .mg-grid thead th:first-child {
   position: sticky;
   left: 0;
   z-index: 2;
-  background: var(--surface-raised, var(--card-bg-solid));
-  font-weight: normal;
+}
+details.mg-table.is-full .mg-grid thead th:first-child {
+  z-index: 3;
 }
 .mg-grid tbody td {
   background: var(--surface-inset, var(--bg-color));
+}
+/* Every other row a shade lighter, to follow a row across */
+.mg-grid tbody tr:nth-child(even) > td {
+  background: color-mix(in srgb, var(--text-main) 7%, var(--surface-inset, var(--bg-color)));
 }
 .mg-grid tbody tr:hover > * {
   background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-inset, var(--bg-color)));
@@ -151,7 +179,7 @@ details:not([open]) > summary > .mg-chev {
   font: inherit;
   font-weight: 700;
   font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--text-main);
   background: none;
   border: 0;
   cursor: pointer;
@@ -364,12 +392,58 @@ th[aria-sort] .mg-sort {
   cursor: pointer;
 }
 
+/* Fullscreen (js/migration.js showFull): the table fills the screen on a solid background,
+   scrolling inside so the heading row and the player column stay put */
+body.mg-full-open {
+  overflow: hidden;
+}
+details.mg-table.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10000; /* over the header and the phone's bottom bar */
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-dark);
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+details.mg-table.is-full:fullscreen {
+  background: var(--surface-dark);
+}
+details.mg-table.is-full > summary {
+  cursor: default;
+}
+details.mg-table.is-full .mg-chev {
+  display: none;
+}
+details.mg-table.is-full .mg-scroll {
+  max-height: calc(100dvh - 150px);
+  overflow: auto;
+}
+/* Anything around it that would hold a "fixed" table inside itself rather than the window
+   (a panel's blur, transform or will-change; iPhones fill the window, not the screen) */
+body.mg-full-open *:has(details.mg-table.is-full) {
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  animation: none !important;
+  contain: none !important;
+}
+.mg-full-btn {
+  flex: none;
+}
+
 /* Phones: the player column wraps instead of taking most of the width */
 @media (max-width: 600px) {
   .mg-grid tbody th,
   .mg-grid thead th:first-child {
-    min-width: 150px;
-    max-width: 150px;
+    min-width: 128px;
+    max-width: 128px;
     white-space: normal;
   }
   .mg-player {
