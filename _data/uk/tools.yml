@@ -1343,20 +1343,20 @@ sheet_list:
   linked: "{tab}, клітинки {range}"
 user_dashboard:
   page_title: Панель користувача
-  intro: Ваші власні налаштування сайту, збережені на цьому пристрої.
-  sign_in_needed: Увійдіть через Discord, щоб побачити свою панель керування.
+  intro: Ваші особисті налаштування сайту, збережені на цьому пристрої.
+  sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
   sign_in: Увійти через Discord
   appearance: Зовнішній вигляд
   fold_show: Показати
   fold_hide: Приховати
-  appearance_intro: 'Як виглядають перемикачі та кнопки сайту, коли вони увімкнені: заливка та її колір. Збережено на цьому пристрої.'
+  appearance_intro: 'Як виглядають перемикачі та кнопки сайту у ввімкненому стані: рухоме заповнення та його колір. Зберігається на цьому пристрої.'
   seasonal_themes: Сезонні теми
-  seasonal_note: На Різдво, Хелловін та інші свята сайт змінює оформлення і може перемикатися на сезонну тему. Ваша власна тема повернеться після закінчення сезону.
+  seasonal_note: На Різдво, Хелловін та інші свята сайт змінює свій вигляд і може перемикатися на сезонну тему. Ваша власна тема повернеться, коли сезон закінчиться.
   season_preview: Попередній перегляд сезону
-  season_preview_note: Тільки для стюардів. Показує прикраси та тему сезону на цій вкладці так, як їх бачитимуть відвідувачі, не змінюючи чиїхось налаштувань. Перегляд завершується, коли ви закриваєте вкладку або натискаєте «Зупинити».
+  season_preview_note: Тільки для стюардів. Показує прикраси та тему сезону на цій вкладці так, як їх бачитимуть відвідувачі, не змінюючи чиїхось налаштувань. Перегляд завершиться, коли ви закриєте вкладку або натиснете «Стоп».
   season_preview_off: Немає
   season_preview_badge: 'Попередній перегляд сезону: {season}'
-  season_preview_stop: Зупинити
+  season_preview_stop: Стоп
   season_christmas: Різдво
   season_newyear: Новорічна ніч
   season_halloween: Хелловін
@@ -1364,39 +1364,39 @@ user_dashboard:
   season_lunar: Місячний Новий рік
   season_easter: Великдень
   try_it: Спробувати
-  fill: Заливка
+  fill: Заповнення
   colour: Колір
   theme: Тема
   theme_note: Кольори сайту. Змінюються миттєво на цьому пристрої.
   theme_random: Випадкова
   theme_seasonal: Сезонна
-  theme_seasonal_none: 'Сезон не активний: до наступного сезону використовується ваша повсякденна тема.'
-  theme_custom: Власна
+  theme_seasonal_none: 'Жоден сезон зараз не активний: до наступного сезону використовується ваша повсякденна тема.'
+  theme_custom: Користувацька
   theme_custom_none: 'Ви ще не створили палітру: доки не створите, використовується ваша повсякденна тема.'
   pal_new: Нова палітра
   pal_edit_named: Редагувати {name}
   pal_editor_new: Нова палітра
   pal_editor_edit: Редагувати палітру
-  pal_preview_note: Уся сторінка відображає вашу палітру під час редагування. Зберігайте до 3.
-  pal_preview_note_paint: Перемикачі, кнопка «Спробувати» та заливки відображають вашу палітру під час редагування. Зберігайте до 3.
-  pal_for_theme: Збереження палітри робить її вашою темою.
-  pal_for_paint: Збереження палітри робить її кольором ваших перемикачів; потім натисніть «Зберегти» внизу, щоб застосувати.
+  pal_preview_note: Сторінка відображає вашу палітру під час її редагування. Можна зберегти до 3 палітр.
+  pal_preview_note_paint: Перемикачі, «Спробувати» та заповнення відображають вашу палітру під час її редагування. Можна зберегти до 3 палітр.
+  pal_for_theme: Збереження палітри зробить її вашою темою.
+  pal_for_paint: Збереження палітри зробить її кольором ваших перемикачів; потім натисніть «Зберегти» внизу, щоб застосувати.
   pal_for_edit: Збереження палітри оновлює її всюди, де вона використовується.
   pal_name: Назва
   pal_name_default: Моя палітра {n}
   pal_start: Почати з
-  pal_start_pick: Виберіть тему…
+  pal_start_pick: Вибрати тему…
   pal_main: Основний
   pal_main_hint: Кнопки, посилання та світіння
   pal_bg: Фон
-  pal_bg_hint: Сторінка позаду всього
-  pal_hi: Виділення
-  pal_hi_hint: "Відблиски перемикачів, а якщо колір насичений, то й заголовки"
+  pal_bg_hint: Фон сторінки
+  pal_hi: Акцент
+  pal_hi_hint: Акценти перемикачів та заголовки, якщо це насичений колір
   pal_trim: Оздоблення
-  pal_trim_hint: "Оздоблення перемикачів, а також лінії та рамки сторінки"
-  pal_bg_dark: 'Фони залишаються темними, щоб текст було легко читати: цей відображається як {hex}.'
+  pal_trim_hint: Оздоблення перемикачів, а також лінії та межі сторінки
+  pal_bg_dark: 'Фони залишаються темними, щоб текст легко читався: цей відображається як {hex}.'
   pal_tones: Порядок тонів
-  pal_tones_note: 'Який колір де знаходиться в заливці перемикачів. У «Подарунках»: 1 — коробка, 2 — бант, 3 — стрічка. Градієнт іде від 2 зверху до 1 знизу.'
+  pal_tones_note: 'Який колір де розміщується у заповненні перемикачів. У «Подарунках»: 1 — коробка, 2 — бант, 3 — стрічка. Градієнт йде від 2 зверху до 1 знизу.'
   pal_slot_1: Коробка
   pal_slot_2: Бант
   pal_slot_3: Стрічка
@@ -1406,7 +1406,7 @@ user_dashboard:
   pal_cancel: Скасувати
   pal_delete: Видалити
   pal_delete_confirm: Видалити назавжди?
-  theme_default: Чума
+  theme_default: Чумна
   theme_sanctuary: Сховище
   theme_miasma: Міазма
   theme_frost: Мороз
@@ -1421,61 +1421,61 @@ user_dashboard:
   theme_lunar: Червоно-золота
   theme_jade: Нефрит
   theme_lantern: Ліхтар
-  theme_easter: Ранковий луг
+  theme_easter: Світанковий луг
   theme_spring: Весна
-  theme_blossom: Цвітіння
+  theme_blossom: Цвіт
   default: За замовчуванням
   reset: За замовчуванням
   saved: Збережено на цьому пристрої.
-  not_saved: Цей браузер не дозволив сайту виконати збереження.
-  fx_still: Нерухомий
+  not_saved: Цей браузер не дозволив сайту зберегти налаштування.
+  fx_still: Статично
   fx_bubbles: Бульбашки
   fx_heartbeat: Серцебиття
   fx_settle: Осідання
-  fx_filament: Нитка розжарювання
+  fx_filament: Нитки ліхтаря
   fx_arc: Жива дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
-  fx_ripple: Світлові брижі
+  fx_ripple: Рябь
   fx_deep: Глибока вода
   fx_caustic: Каустика
-  fx_sweep: Світловий промінь
-  fx_random: Випадковий
-  fx_seasonal: Сезонний
-  fx_flame_flow: Стиснений вогонь
-  fx_smoke_flow: Стиснений дим
-  fx_ember_swirl: Вихор вуглин
-  fx_flurry: Легкий снігопад
-  fx_blizzard: Завірюха
-  fx_crystal: Кристал льоду
+  fx_sweep: Світловий спалах
+  fx_random: Випадково
+  fx_seasonal: Сезонно
+  fx_flame_flow: Стиснутий вогонь
+  fx_smoke_flow: Стиснутий дим
+  fx_ember_swirl: Вихор іскор
+  fx_flurry: Легка завірюха
+  fx_blizzard: Буран
+  fx_crystal: Морозний кристал
   fx_drift: Сніговий замет
-  fx_radar: Радарний пінг
-  fx_spores: Спори Чуми
+  fx_radar: Радарний сигнал
+  fx_spores: Спори чуми
   fx_static: Радіоперешкоди
   fx_molten: Розплав
   fx_ashfall: Попіл
-  group_fire: Вогонь та дим
+  group_fire: Вогонь і дим
   group_tactical: Тактика та Чума
-  group_energy: Енергія та пульс
-  group_snow: Сніг та зима
-  group_water: Основи та вода
-  paint_random: Випадковий
-  paint_seasonal: Сезонний
-  paint_custom: Власний
+  group_energy: Енергія та Імпульс
+  group_snow: Сніг та Зима
+  group_water: Основи та Вода
+  paint_random: Випадково
+  paint_seasonal: Сезонно
+  paint_custom: Користувацька
   paint_custom_none: 'Ви ще не створили палітру: створіть її, щоб розфарбувати перемикачі.'
   paint_match: Відповідно до сторінки
-  paint_plague: Чума
+  paint_plague: Чумна
   paint_sanctuary: Сховище
   paint_miasma: Міазма
   paint_switch_only: Тільки перемикачі
-  seasonal_none: Сезон не активний. До наступного сезону «Сезонний» показує звичайний вигляд.
+  seasonal_none: Жоден сезон не активний. До наступного сезону налаштування «Сезонно» показує стандартний вигляд.
   fx_presents: Подарунки
-  fx_xmas_crystal: Кристал льоду
-  fx_xmas_flurry: Легкий снігопад
-  fx_fairy_lights: Гірлянда
+  fx_xmas_crystal: Морозний кристал
+  fx_xmas_flurry: Легка завірюха
+  fx_fairy_lights: Гірлянди
   fx_snowdrift: Сніговий замет
-  fx_baubles: Кульки
+  fx_baubles: Ялинкові прикраси
   fx_ny_bubbles: Бульбашки
   fx_confetti: Конфетті
   fx_glitter: Блискітки
@@ -1494,41 +1494,41 @@ user_dashboard:
   fx_plum_blossom: Цвіт сливи
   fx_dragon_dance: Танець дракона
   fx_eggs: Яйця
-  fx_petals: Цвітіння
+  fx_petals: Цвіт
   paint_season_holly: Гостролист
   paint_season_candy: Льодяник
   paint_season_newyear: Шампанське
   paint_season_midnight: Опівніч
-  paint_season_halloween: Ніч гарбузів
+  paint_season_halloween: Гарбузова ніч
   paint_season_lunar: Червоно-золота
   paint_season_jade: Нефрит
-  paint_season_easter: Ранковий луг
+  paint_season_easter: Світанковий луг
   paint_season_spring: Весна
-  paint_season_blossom: Цвітіння
+  paint_season_blossom: Цвіт
   paint_grad: Градієнт
-  paint_light: Світла тема
-  paint_dark: Темна тема
+  paint_light: Тема світла
+  paint_dark: Тема темряви
   paint_white: Білий
   paint_blue: Синя дуга
   paint_blood: Криваво-червоний
-  paint_ember: Вугільно-оранжевий
+  paint_ember: Помаранчевий вуглин
   paint_smoke: Попіл та дим
-  paint_frost_blue: Морозно-синій
+  paint_frost_blue: Морозно-блакитний
   paint_silver: Крижане срібло
   paint_toxic: Токсичний
-  paint_lantern: Золото ліхтарів
-  paint_phosphor: Фосфор
+  paint_lantern: Ліхтарне золото
+  paint_phosphor: Люмінесцентний
   paint_void: Фіолетова порожнеча
   element_label: Елемент
   el_switch: Перемикачі
   el_toggle: Перемикачі панелі інструментів
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Таблетка облікового запису
+  el_pill: Таблетка акаунту
   link_elements: Прив'язати до одного стилю теми
   save: Зберегти
-  unsaved: Не збережені зміни
-  update_default: Оновити стандарт
-  updating_default: Оновлення стандарту…
-  default_updated: Стандарт сайту оновлено.
-  default_update_failed: Не вдалося оновити стандарт сайту.
+  unsaved: Незбережені зміни
+  update_default: Оновити за замовчуванням
+  updating_default: Оновлення за замовчуванням…
+  default_updated: Налаштування за замовчуванням оновлено.
+  default_update_failed: Не вдалося оновити налаштування за замовчуванням.
