@@ -194,7 +194,7 @@
 
 /* Override Box - Resets top padding and title margins */
 .ops-override-box {
-  background: var(--surface-card);
+  background: var(--surface-inset, var(--surface-card));
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 12px 14px; /* compact padding */

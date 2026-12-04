@@ -10,7 +10,7 @@
 }
 .duel-day {
   flex: 1 1 350px;
-  background: var(--card-bg);
+  background: var(--surface-inset, var(--card-bg));
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 20px;

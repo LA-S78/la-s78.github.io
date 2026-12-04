@@ -327,6 +327,14 @@ svg #layer1 path:hover {
   transition: all 0.2s ease;
 }
 
+/* in a pane it's inset; on the planners' dark toolbar it stays as it was */
+.content-pane .draft-btn {
+  background: var(--surface-inset, var(--surface-card));
+}
+.content-pane .map-controls .draft-btn {
+  background: var(--surface-card);
+}
+
 .draft-btn:hover {
   border-color: var(--overlay-25);
   color: var(--white);
