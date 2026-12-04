@@ -74,6 +74,33 @@
     return n * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2].toLowerCase()] || 1);
   }
 
+  // ---- The sheet's name against the game's ----
+
+  // Characters that show as nothing (or a blank) but aren't spaces: often in game names
+  const INVISIBLE =
+    /[\u00AD\u115F\u1160\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u3164\uFEFF\uFFA0]/g;
+  /** A name as it reads: no case, accents, spaces, symbols or invisible characters (as
+   *  js/name-check.js foldName, plus the invisible ones). */
+  const fold = (v) =>
+    String(v || '')
+      .replace(INVISIBLE, '')
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]/gu, '');
+  /** null: the same; 'close': the same but for case, spaces, symbols or hidden characters;
+   *  'other': a different name (including look-alike letters from another alphabet). */
+  function nameDiff(a, b) {
+    if (a.trim() === b.trim()) return null;
+    return fold(a) && fold(a) === fold(b) ? 'close' : 'other';
+  }
+  /** Just the symbol (owner, 2026-12-04: an explanation was too long); a short label for
+   *  screen readers and a mouse pointer. */
+  function diffMark(kind) {
+    const label = esc(L(kind === 'close' ? 'mark_close' : 'mark_other'));
+    return ` <span class="mg-diff is-${kind}" role="img" title="${label}" aria-label="${label}">${kind === 'close' ? '≈' : '≠'}</span>`;
+  }
+
   /** A column's title: a tracker detail's name, or the sheet's own heading. */
   const columnTitle = (key) => (key.startsWith('g:') ? L(`f_${key.slice(2)}`) : key.slice(2));
 
@@ -92,12 +119,13 @@
         ? { html: esc(row.id), sort: Number(row.id) || row.id }
         : { html: '', sort: null };
     if (f === 'sheetName') {
-      // Only when it isn't the game name (the player column shows that)
-      const differs =
-        row.name && (!p?.name || p.name.trim().toLowerCase() !== row.name.trim().toLowerCase());
-      return differs && p?.name
-        ? { html: esc(row.name), sort: row.name.toLowerCase() }
-        : { html: '', sort: null };
+      // Always the sheet's name (owner, 2026-12-04), marked when it isn't the game name
+      if (!row.name) return { html: '', sort: null };
+      const diff = p?.name ? nameDiff(row.name, p.name) : null;
+      return {
+        html: `${esc(row.name)}${diff ? diffMark(diff) : ''}`,
+        sort: row.name.toLowerCase(),
+      };
     }
     if (!p) return { html: '', sort: null };
     switch (f) {

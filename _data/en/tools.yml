@@ -1693,3 +1693,5 @@ migration:
   card_read: "Shared by the Stewards, from their sheet, read {when}."
   fullscreen: "Fullscreen"
   fullscreen_exit: "Leave fullscreen"
+  mark_close: "Nearly the game name"
+  mark_other: "Not the game name"
