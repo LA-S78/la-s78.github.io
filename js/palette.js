@@ -92,6 +92,24 @@
     if (o.Lmin != null) L = Math.max(L, o.Lmin);
     return fromLch([L, C, h]);
   }
+  // WCAG contrast ratio between two colours
+  const lum = (hex) =>
+    hex2rgb(hex)
+      .map((v) => v / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+      .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+  };
+  // The colour as picked if it reads against `on`, else lifted only as far as it must be
+  // (owner, 2026-12-04: a fixed lightness floor turned reds pink)
+  function readable(hex, on, ratio) {
+    let out = hex;
+    for (let L = toLch(hex)[0]; contrast(out, on) < ratio && L < 0.96; L += 0.01)
+      out = set(hex, { L });
+    return out;
+  }
   // sRGB mix, as CSS color-mix(in srgb, a t*100%, b)
   const mix = (a, b, t) => {
     const x = hex2rgb(a),
@@ -129,12 +147,12 @@
     const border = set(bg, { dL: 0.175, C: Math.min(0.075, bC * 2.7) });
     const text = set(bg, { L: 0.95, C: Math.min(0.022, bC * 0.9) });
     const [mL, mC] = toLch(p.main);
-    const accent = set(p.main, { L: Math.min(0.88, Math.max(0.7, 0.42 + mL * 0.62)), Cx: 0.92 });
+    const accent = readable(p.main, card, 4.5);
     const bright = set(p.main, { L: Math.min(0.86, mL + 0.11) });
     // Highlight and Trim on the page (owner, 2026-12-04): Trim draws the lines and borders; the
     // headings take Highlight when it's a real colour, else stay on Main (a white or pale
     // Highlight, the bright top of a switch gradient, would wash them out: Frost, Candy Cane)
-    const heading = toLch(p.hi)[1] >= HI_C_MIN ? set(p.hi, { Lmin: 0.74, Lmax: 0.9 }) : accent;
+    const heading = toLch(p.hi)[1] >= HI_C_MIN ? readable(p.hi, card, 4.5) : accent;
     const trimLine = set(p.trim, { Lmin: 0.55, Lmax: 0.8 }); // a white Trim reads as a soft line, not a glare
     const hue = hslHue(p.main);
     const sat = Math.max(0.15, Math.min(1.3, mC / 0.13))
@@ -160,12 +178,12 @@
       '--text-main': text,
       '--text-muted': mix(text, bg, 0.69),
       '--accent-color': accent,
-      '--accent-text': set(accent, { L: Math.min(0.92, toLch(accent)[0] + 0.07), Cx: 0.62 }),
+      '--accent-text': readable(accent, card, 5.5),
       '--heading-color': heading,
       // the header's second colour: the lantern glow's outer ring and every third mote take the
       // base tone (the main colour, unless the tone order puts another first: Halloween's purple)
       '--glow-second': triple(tones(p).base),
-      '--mote-second': set(tones(p).base, { Lmin: 0.72 }),
+      '--mote-second': readable(tones(p).base, bg, 3),
       // T10 calculator links: steel blue everywhere, a warm silver on blue pages where blue
       // would sink into the background (owner, 2026-12-03)
       ...(isBlue(p) ? { '--line-color': '#8a8170', '--node-border': '#d6c7a1' } : {}),
