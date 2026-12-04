@@ -183,6 +183,36 @@
     }
   }
 
+  /**
+   * Coordinates open the map of the player's server (owner request, 2026-12-04): a button
+   * that asks first (js/map-members.js draws it). The player is named by their ID, or, for
+   * officers who aren't shown IDs, by the row's place in the table (`i`: the server's order).
+   */
+  function positionCell(row, i) {
+    const p = row.p;
+    if (!p || !Number.isFinite(p.x)) return '';
+    const ref = row.id ? `id=${encodeURIComponent(row.id)}` : `row=${i}`;
+    return `<button type="button" class="mg-pos" data-ref="${esc(ref)}" data-name="${esc(p.name || row.name || '')}" data-server="${esc(p.server ?? '')}" data-x="${esc(p.x)}" data-y="${esc(p.y)}" title="${esc(L('map_open'))}">${ic('map')}<span>${esc(`${p.x}, ${p.y}`)}</span></button>`;
+  }
+
+  /** Coordinates pressed: ask, then the map page with the player (js/map-members.js). */
+  async function openOnMap(b) {
+    const tb = b.closest('[data-table]')?.dataset.table;
+    if (!tb) return;
+    const d = b.dataset;
+    const vars = { name: d.name, x: d.x, y: d.y, server: d.server };
+    const text = `${L(d.server ? 'map_confirm' : 'map_confirm_unknown', vars)}\n\n${L('map_confirm_note')}`;
+    const ok = await window.siteDialog.confirm(text, {
+      title: L('map_title'),
+      icon: 'map',
+      ok: L('map_ok'),
+    });
+    if (!ok) return;
+    if (full) leaveFull(true);
+    const home = document.documentElement.lang || 'en';
+    window.location.href = `/${home}/map/?mig=${encodeURIComponent(tb)}&${d.ref}${d.server ? `&server=${encodeURIComponent(d.server)}` : ''}`;
+  }
+
   /** No ID in the sheet (officers may not be sent the ID itself: `noId` says so). */
   const noId = (row) => (row.noId !== undefined ? row.noId : !row.id);
 
@@ -260,9 +290,12 @@
     const body = list.length
       ? list
           .map(
-            ({ r }) =>
+            ({ r, i }) =>
               `<tr${r.err === 'not_found' || noId(r) ? ' class="is-unknown"' : ''}><th scope="row">${playerCell(r)}</th>${columns
-                .map((c) => `<td>${cell(r, c.key).html}</td>`)
+                .map(
+                  (c) =>
+                    `<td>${c.key === 'g:position' ? positionCell(r, i) : cell(r, c.key).html}</td>`,
+                )
                 .join('')}</tr>`,
           )
           .join('')
@@ -326,6 +359,8 @@
   if (!window.__mgFullWired) {
     window.__mgFullWired = true;
     document.addEventListener('click', (e) => {
+      const pos = e.target.closest('.mg-pos');
+      if (pos && pos.closest('.mg-grid')) return openOnMap(pos);
       const b = e.target.closest('.mg-full-btn');
       if (b) {
         const d = b.closest('details.mg-table');
