@@ -66,6 +66,10 @@ const GT_OFFSET_MS = -2 * 3600000;
  * Steward-only until now (the player lookup), so they start hidden from officers.
  */
 export const GAME_FIELDS = {
+  // The player's ID, and the name the sheet gives them (shown only when it isn't their game
+  // name): columns of their own since 2026-12-04 (owner), no longer under the name
+  id: { officers: true },
+  sheetName: { officers: true },
   alliance: { officers: true },
   server: { officers: true },
   power: { officers: true },
@@ -84,7 +88,7 @@ export const GAME_FIELDS = {
   language: { officers: false },
 };
 /** What a newly linked table shows (the rest can be added). */
-const DEFAULT_GAME_COLUMNS = ['alliance', 'server', 'power', 'level', 'kills', 'history'];
+const DEFAULT_GAME_COLUMNS = ['id', 'alliance', 'server', 'power', 'level', 'kills', 'history'];
 
 export const gameDay = (ms = Date.now()) => new Date(ms + GT_OFFSET_MS).toISOString().slice(0, 10);
 const gtHour = (ms) => new Date(ms + GT_OFFSET_MS).getUTCHours();
@@ -468,9 +472,13 @@ const FIELD_PARTS = {
  *  columns a Steward ticked for them. */
 export function officerRow(r, columns) {
   const p = r.p || {};
+  // The ID only when its column is shown to officers; whether there is one, always (the
+  // player column's "no ID in the sheet")
+  const showId = columns.some((c) => c.key === 'g:id' && c.officers);
   const out = {
     name: r.name,
-    id: r.id,
+    id: showId ? r.id : null,
+    noId: !r.id,
     sheet: {},
     p: r.p ? { name: p.name, avatar: p.avatar, frame: p.frame } : null,
     err: r.err || null,
