@@ -102,12 +102,6 @@ html[data-season~="halloween"] .lantern-edge-highlight {
   background: url("/images/seasonal/halloween-garland.webp") 0 0 / auto var(--garland-h) repeat-x;
   animation: halloween-flicker 3.2s ease-in-out infinite;
 }
-/* In the everyday themes, a soft dark band behind the garland so it sits on its own shadow */
-html[data-season~="halloween"]:not([data-theme="halloween"]) .lantern-edge-highlight {
-  background:
-    url("/images/seasonal/halloween-garland.webp") 0 0 / auto var(--garland-h) repeat-x,
-    linear-gradient(to bottom, transparent 0%, rgba(12, 8, 16, 0.62) 28%, rgba(12, 8, 16, 0.62) 72%, transparent 100%);
-}
 @media (min-width: 900px) {
   html[data-season~="halloween"] .lantern-edge-highlight {
     --garland-h: 42px;
@@ -147,12 +141,6 @@ html[data-season~="easter"] .lantern-edge-highlight {
   opacity: 1;
   background: url("/images/seasonal/easter-garland.webp") 0 0 / auto var(--garland-h) repeat-x;
   animation: easter-glow 3.6s ease-in-out infinite;
-}
-/* In the everyday themes, a soft dark band behind the bunting */
-html[data-season~="easter"]:not([data-theme="easter"]) .lantern-edge-highlight {
-  background:
-    url("/images/seasonal/easter-garland.webp") 0 0 / auto var(--garland-h) repeat-x,
-    linear-gradient(to bottom, transparent 0%, rgba(10, 14, 8, 0.6) 25%, rgba(10, 14, 8, 0.6) 75%, transparent 100%);
 }
 @media (min-width: 900px) {
   html[data-season~="easter"] .lantern-edge-highlight {

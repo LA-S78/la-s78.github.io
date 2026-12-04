@@ -28,7 +28,7 @@
   background: radial-gradient(
     circle 400px at center 40%,
     rgba(var(--active-theme), 0.4) 0%,
-    rgba(var(--active-theme), 0.15) 50%,
+    rgba(var(--glow-second, var(--active-theme)), 0.15) 50%,
     transparent 100%
   );
   animation:
@@ -122,6 +122,9 @@
   transform: translate(-50%, -50%);
 }
 .mote:nth-child(3n) {
+  /* the palette's second colour (87-palettes.css) */
+  background: var(--mote-second, var(--accent-color));
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--mote-second, var(--accent-color)) 60%, transparent);
   animation-duration: 8s;
   width: 2px;
   height: 2px;
@@ -140,39 +143,3 @@
   display: none;
 }
 
-/* Theme 4: Frost Blue — crisp ice-white header motes */
-html[data-theme="frost"] .mote {
-  background: #e0f2fe;
-  box-shadow: 0 0 6px 1.5px rgba(125, 211, 252, 0.75);
-}
-
-/* Theme 5: Halloween — orange and purple embers, and a glow that fades from orange to purple */
-html[data-theme="halloween"] .mote {
-  background: #ffb347;
-  box-shadow: 0 0 7px 2px rgba(255, 120, 20, 0.8);
-}
-html[data-theme="halloween"] .mote:nth-child(3n) {
-  background: #c084fc;
-  box-shadow: 0 0 7px 2px rgba(168, 85, 247, 0.8);
-}
-/* Theme 6: Easter — pale cream motes and a soft rose glow */
-html[data-theme="easter"] .mote {
-  background: #fff3e8;
-  box-shadow: 0 0 6px 1.5px rgba(242, 198, 209, 0.7);
-}
-html[data-theme="easter"] .lantern-flicker-layer {
-  background: radial-gradient(
-    circle 420px at center 40%,
-    rgba(var(--active-theme), 0.3) 0%,
-    rgba(125, 211, 200, 0.1) 55%,
-    transparent 100%
-  );
-}
-html[data-theme="halloween"] .lantern-flicker-layer {
-  background: radial-gradient(
-    circle 420px at center 40%,
-    rgba(var(--active-theme), 0.38) 0%,
-    rgba(var(--hw-purple), 0.18) 55%,
-    transparent 100%
-  );
-}
