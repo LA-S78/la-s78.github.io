@@ -88,9 +88,12 @@
       button.setAttribute('aria-labelledby', `${nameId} ${button.id}`);
       list.setAttribute('aria-labelledby', nameId);
       label.addEventListener('click', (e) => {
-        if (wrap.contains(e.target)) return; // a click on the dropdown itself
+        // A click inside the dropdown (an option in its open list) would otherwise also
+        // "click the label", which passes the click on to the hidden <select>: on phones its
+        // own picker opened on top of ours, so each choice took two taps (owner report,
+        // 2026-12-04). The dropdown's own handlers have already run by now.
         e.preventDefault();
-        button.focus();
+        if (!wrap.contains(e.target)) button.focus();
       });
     } else if (select.getAttribute('aria-label')) {
       button.setAttribute('aria-label', select.getAttribute('aria-label'));
