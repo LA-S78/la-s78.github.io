@@ -660,7 +660,8 @@ export async function migrationMap(
     y: p.y,
     avatar: p.avatar || null,
     frame: p.frame || null,
-    skin: steward ? row.p.skin || null : null,
+    // The Sanctuary's skin from the daily lookup (a picture only, so officers get it too)
+    skin: row.p.skin || null,
     at: row.at || null,
   };
 
@@ -711,6 +712,19 @@ export async function migrationMap(
   }
   // Officers see the members only as the player's alliance column allows (the tag is shown)
   if (alliance && !steward && !player.tag) alliance = null;
+  // Members who are in a table too have their skin from its daily lookup (no extra request):
+  // every table for Stewards, the tables shared with them for officers
+  let members = alliance?.members || [];
+  if (members.length) {
+    const skins = new Map();
+    const config = readMigration(gist).tables;
+    for (const t of TABLES) {
+      if (!steward && (!config[t]?.link || !sharedWith(config[t].share, allianceId))) continue;
+      const f = t === table ? file : (await store.read(rowsPath(t))) || emptyRows();
+      for (const r of f.rows || []) if (r.id && r.p?.skin) skins.set(String(r.id), r.p.skin);
+    }
+    members = members.map((m) => (skins.has(m.uid) ? { ...m, skin: skins.get(m.uid) } : m));
+  }
   return res.status(200).json({
     // The server number as the table shows it (officers: when its column is shown to them)
     server: steward || p.server != null ? server : null,
@@ -720,9 +734,7 @@ export async function migrationMap(
           tag: alliance.tag,
           name: alliance.name,
           at: alliance.at,
-          members: showId
-            ? alliance.members
-            : alliance.members.filter((m) => String(m.uid) !== String(row.id)),
+          members: showId ? members : members.filter((m) => String(m.uid) !== String(row.id)),
         }
       : null,
     note,
