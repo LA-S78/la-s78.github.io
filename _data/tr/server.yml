@@ -89,14 +89,16 @@ api_sheets:
   too_many: İttifakınızdan son bir dakika içinde çok fazla tablo isteği geldi. Biraz bekleyin ve tekrar deneyin.
   list_pick: 'Listenin tablonuzdaki yerini seçin: sekmesi, hücreleri ve isimlerin hangi sütunda olduğu.'
 api_migration:
-  no_store: Göç aracı, bu dağıtımda bulunmayan sitenin özel dosya deposuna ihtiyaç duyar.
+  no_store: Taşıma aracı, bu dağıtımda bulunmayan sitenin özel dosya deposuna ihtiyaç duyar.
   no_tracker: Last Asylum Tracker bu dağıtımda kurulu değil, bu yüzden oyuncular aranamaz.
   no_table: Uygulamalar veya Kara Liste seçin.
   link_first: Önce bu tabloya bir sayfa bağlayın.
-  id_needed: 'Hangi sütunun oyuncu kimliklerine sahip olduğunu seçin: oyuncular kimliklerine göre aranır.'
-  too_many_extras: Sayfadan en fazla {max} ek sütun eklenebilir.
+  id_needed: 'Oyuncu kimliklerini içeren sütunu seçin: oyuncular kimliklerine göre aranır.'
+  too_many_extras: Sayfadan en fazla {max} ek sütun.
   refresh_used: Bu tablo bugün {count} yenileme hakkını kullandı. Günde bir kez otomatik olarak yenilenir.
   refresh_wait: 'Yakın zamanda yenilendi: {minutes} dakika sonra tekrar deneyin.'
+  map_not_allowed: Bu tablonun konumları sizinle paylaşılmamış.
+  map_no_position: 'Bu oyuncunun konumu henüz bilinmiyor: tablo oyuncuları günde bir kez arar.'
 api_nominate:
   test_no_save: 'Bu bir Kahya test bağlantısıdır: listeler buradan kaydedilmez.'
   sheet_link_needed: Önce ittifakınızın Google E-Tablo bağlantısını yapıştırın.

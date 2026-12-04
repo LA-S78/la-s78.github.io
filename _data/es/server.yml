@@ -92,11 +92,13 @@ api_migration:
   no_store: La herramienta de migración necesita el almacenamiento de archivos privado del sitio, el cual este despliegue no tiene.
   no_tracker: Last Asylum Tracker no está configurado en este despliegue, por lo que no se pueden buscar jugadores.
   no_table: Elige Aplicaciones o Lista negra.
-  link_first: Vincula una hoja a esta tabla primero.
-  id_needed: 'Elige qué columna contiene las ID de jugador: los jugadores se buscan por ID.'
+  link_first: Vincula primero una hoja a esta tabla.
+  id_needed: 'Elige qué columna contiene los ID de jugador: los jugadores se buscan por ID.'
   too_many_extras: Como máximo {max} columnas adicionales de la hoja.
-  refresh_used: Esta tabla ha utilizado sus {count} actualizaciones hoy. Se actualiza sola una vez al día.
-  refresh_wait: 'Actualizado recientemente: inténtalo de nuevo en {minutes} min.'
+  refresh_used: Esta tabla ha agotado sus {count} actualizaciones de hoy. Se actualiza sola una vez al día.
+  refresh_wait: 'Actualizado recientemente: intenta de nuevo en {minutes} min.'
+  map_not_allowed: Las posiciones de esta tabla no están compartidas contigo.
+  map_no_position: 'La posición de este jugador aún no se conoce: la tabla busca jugadores una vez al día.'
 api_nominate:
   test_no_save: 'Este es un enlace de prueba de Administrador: las listas no se guardan desde él.'
   sheet_link_needed: Pega primero el enlace de la Hoja de Google de tu alianza.
