@@ -80,7 +80,7 @@ strings: [user_dashboard]
           <h4 class="ud-sub" id="ud-paint-title">{{ "user_dashboard.colour" | t }}</h4>
           <div class="ud-mode-pills" id="ud-paint-modes"></div>
         </div>
-        <div class="ud-swatch-bar" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
+        <div class="ud-paint-grid" role="radiogroup" aria-labelledby="ud-paint-title" id="ud-paint"></div>
 
         <!-- Fill categories: slideable left/right with category tabs + Random shortcut -->
         <div class="ud-section-row">
@@ -472,6 +472,47 @@ strings: [user_dashboard]
   .ud-theme-m { left: 14px; top: 38px; width: 44%; height: 3px; background: var(--text-muted); }
   .ud-theme-b { right: 14px; bottom: 11px; width: 22px; height: 8px; border-radius: 3px !important; background: rgb(var(--active-theme-bright)); }
   .ud-theme-name { font-size: 0.82rem; overflow-wrap: anywhere; }
+  /* Colour cards: each shows its colouring ([data-switch-paint], 87-palettes.css) and its three tones */
+  .ud-paint-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin: 0 0 6px; }
+  .ud-paint-grid > .ud-season-none { grid-column: 1 / -1; margin: 0; }
+  .ud-paint-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    margin: 0;
+    padding: 5px;
+    font: inherit;
+    color: var(--text-main);
+    text-align: center;
+    background: var(--card-bg-solid);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ud-paint-card:hover { transform: none; border-color: var(--accent-color); }
+  .ud-paint-card[aria-checked="true"] { outline: 2px solid var(--accent-color); outline-offset: 1px; }
+  .ud-paint-card:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+  .ud-paint-prev {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 34px;
+    background: var(--fx-paint);
+    border: 1px solid var(--fx-border, var(--border-color));
+    border-radius: 6px;
+  }
+  .ud-paint-tones { position: absolute; right: 5px; bottom: 4px; display: flex; gap: 3px; }
+  .ud-paint-tones i { width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+  .ud-paint-tones i:nth-child(1) { background: var(--fx-tone-base, transparent); }
+  .ud-paint-tones i:nth-child(2) { background: var(--fx-tone-hi, transparent); }
+  .ud-paint-tones i:nth-child(3) { background: var(--fx-tone-trim, transparent); }
+  .ud-paint-prev:not([data-switch-paint]) { background: transparent; border-style: dashed; }
+  .ud-paint-card .ud-theme-name { font-size: 0.78rem; }
+  .ud-paint-tag { display: block; font-size: 0.66rem; color: var(--text-muted); }
+
   /* Custom: the visitor's own palettes, each with an edit button, and a card to make one */
   .ud-theme-slot { position: relative; display: grid; min-width: 0; }
   .ud-pal-edit {
@@ -786,7 +827,7 @@ strings: [user_dashboard]
     });
     show();
 
-    const DEFAULT = { fx: 'still', paint: 'grad' };
+    const DEFAULT = { fx: 'still', paint: 'match' };
     const ELEMENTS = [
       ['switch',  'el_switch'],
       ['toggle',  'el_toggle'],
@@ -803,43 +844,23 @@ strings: [user_dashboard]
     ];
     // "Seasonal": the running season's fill and colouring (js/theme-init.js seasonalLook)
     const SEASON_DOT = 'conic-gradient(from 0deg, #7dd3fc, #eab308, #e86a16, #7e22ce, #ef4444, #e5a9b8, #6cc4ab, #7dd3fc)';
+    // Colour: "Match page" (the page theme's own colouring, js/palette.js), the page's light,
+    // dark and white, then every palette's colouring; those with no page theme are marked
     const PAINTS = [
-      ['grad',       'linear-gradient(135deg, var(--text-main), var(--accent-color))'],
-      ['light',      'color-mix(in srgb, var(--accent-color) 65%, #fff)'],
-      ['dark',       'color-mix(in srgb, var(--accent-color) 35%, #000)'],
-      ['white',      '#ffffff'],
-      ['blue',       'linear-gradient(135deg, #e0f2fe, #38bdf8)'],
-      ['blood',      'linear-gradient(135deg, #ff6b6b, #9b0d18)'],
-      ['ember',      'linear-gradient(135deg, #fde047, #ea580c)'],
-      ['smoke',      'linear-gradient(135deg, #f8fafc, #475569)'],
-      ['frost-blue', 'linear-gradient(135deg, #ffffff, #0c3547)'],
-      ['silver',     'linear-gradient(135deg, #f8fafc, #64748b)'],
-      ['toxic',      'linear-gradient(135deg, #bef264, #15803d)'],
-      ['lantern',    'linear-gradient(135deg, #fef08a, #b45309)'],
-      ['phosphor',   'linear-gradient(135deg, #86efac, #14532d)'],
-      ['void',       'linear-gradient(135deg, #f0abfc, #581c87)'],
+      'match', 'light', 'dark', 'white', 'plague', 'sanctuary', 'miasma', 'frost-blue', 'silver',
+      'toxic', 'void', 'lantern', 'blue', 'blood', 'ember', 'smoke', 'phosphor',
     ];
-
-    // Colourings offered only in season (_css/style/87-seasonal-fills.css)
-    const SEASON_PAINTS = [
-      ['season-holly',     'linear-gradient(135deg, #ef4444, #15803d)'],
-      ['season-candy',     'linear-gradient(135deg, #ffffff, #ef4444)'],
-      ['season-newyear',   'linear-gradient(135deg, #fde68a, #94a3b8)'],
-      ['season-midnight',  'linear-gradient(135deg, #c7d2fe, #1e1b4b)'],
-      ['season-halloween', 'linear-gradient(135deg, #fb923c, #7e22ce)'],
-      ['season-lunar',     'linear-gradient(135deg, #fbbf24, #b91c1c)'],
-      ['season-jade',      'linear-gradient(135deg, #fef3c7, #059669)'],
-      ['season-easter',    'linear-gradient(135deg, #f2c6d1, #6cc4ab)'],
-      ['season-spring',    'linear-gradient(135deg, #fde68a, #a78bfa)'],
-      ['season-blossom',   'linear-gradient(135deg, #ffffff, #f472b6)'],
-    ];
-    const DOTS = Object.fromEntries([...PAINTS, ...SEASON_PAINTS]);
+    const TINTS = new Set(['light', 'dark', 'white']); // the page's accent, no tones of their own
+    const SWITCH_ONLY = new Set(Object.values((window.SitePalette && window.SitePalette.BUILTIN) || {}).filter((b) => b.switchOnly).map((b) => b.paint));
     const RANDOM_DOT = 'conic-gradient(from 0deg, #fde047, #f97316, #ef4444, #a855f7, #38bdf8, #4ade80, #fde047)';
 
     // Random and Seasonal are two switches on each of Colour and Fill, kept in one value:
-    // a choice ('grad'), 'random', 'seasonal' / 'seasonal:<choice>' (js/theme-init.js), or
-    // 'seasonal-random' (a mix of the season's choices)
-    const modeOf = (v) => ({ random: v === 'random' || v === 'seasonal-random', seasonal: String(v).startsWith('seasonal') });
+    // a choice ('match'), 'random', 'seasonal' / 'seasonal:<choice>' (js/theme-init.js), or
+    // 'seasonal-random' (a mix of the season's choices). Colour also has Custom: one of the
+    // visitor's own palettes ('custom-c1') or 'custom-random'; Custom and Seasonal exclude each other.
+    const isCustom = (v) => /^custom-(c\d|random)$/.test(String(v));
+    const modeOf = (v) => ({ random: v === 'random' || v === 'seasonal-random' || v === 'custom-random', seasonal: String(v).startsWith('seasonal'), custom: isCustom(v) });
+    const normPaint = (v) => (v === 'grad' ? 'match' : v); // Gradient became Match page
     const seasonOpts = () => (window.seasonalOptions ? window.seasonalOptions() : { season: null, fx: [], paint: [] });
     const seasonalPick = (kind, v) => {
       const list = seasonOpts()[kind];
@@ -847,30 +868,36 @@ strings: [user_dashboard]
       return list.includes(pick) ? pick : list[0] || null;
     };
     // What each switch goes back to when turned off: the last plain and seasonal choices
-    const lastChoice = { fx: { plain: DEFAULT.fx, seasonal: 'seasonal' }, paint: { plain: DEFAULT.paint, seasonal: 'seasonal' } };
+    const lastChoice = { fx: { plain: DEFAULT.fx, seasonal: 'seasonal' }, paint: { plain: DEFAULT.paint, seasonal: 'seasonal', custom: '' } };
     const remember = (kind, v) => {
-      if (v === 'random' || v === 'seasonal-random') return;
-      lastChoice[kind][String(v).startsWith('seasonal') ? 'seasonal' : 'plain'] = v;
+      if (modeOf(v).random) return;
+      lastChoice[kind][isCustom(v) ? 'custom' : String(v).startsWith('seasonal') ? 'seasonal' : 'plain'] = v;
     };
     const flipMode = (kind, which, v) => {
       const m = modeOf(v);
       m[which] = !m[which];
+      if (which === 'seasonal' && m.seasonal) m.custom = false; // one or the other
+      if (which === 'custom' && m.custom) m.seasonal = false;
       if (m.random && m.seasonal) return 'seasonal-random';
+      if (m.random && m.custom) return 'custom-random';
       if (m.random) return 'random';
-      return m.seasonal ? lastChoice[kind].seasonal : lastChoice[kind].plain;
+      if (m.seasonal) return lastChoice[kind].seasonal;
+      if (m.custom) {
+        const ids = mine().map((p) => `custom-${p.id}`);
+        return ids.includes(lastChoice[kind].custom) ? lastChoice[kind].custom : ids[0] || 'custom-random';
+      }
+      return lastChoice[kind].plain;
     };
+
     // One of the visitor's own palettes as a colouring ('custom-c1'): its name, and its gradient
     const ownPalette = (v) => /^custom-c\d$/.test(v) && window.SitePalette ? window.SitePalette.customList().find((p) => `custom-${p.id}` === v) : null;
     const paintName = (v) => {
-      if (/^custom-c\d$/.test(v)) { const p = ownPalette(v); return p ? p.name : t('paint_grad'); }
+      if (/^custom-c\d$/.test(v)) { const p = ownPalette(v); return p ? p.name : t('paint_match'); }
+      if (v === 'custom-random') return `${t('paint_custom')} · ${t('paint_random')}`;
+      if (v === 'grad') return t('paint_match');
       return t(keyName('paint', v));
     };
-    const paintDot = (v) => {
-      const p = ownPalette(v);
-      if (!p) return DOTS[v] || SEASON_DOT;
-      const [base, hi] = window.SitePalette.paint(p).tones;
-      return `linear-gradient(135deg, ${hi}, ${base})`;
-    };
+
     const choiceLabel = (kind, v) => {
       if (v === 'random') return t(`${kind}_random`);
       if (v === 'seasonal-random') return `${t(`${kind}_seasonal`)} · ${t(`${kind}_random`)}`;
@@ -897,7 +924,7 @@ strings: [user_dashboard]
     const hasPersonalPaint = localStorage.getItem('switch-paint') !== null;
     let locked = (hasPersonalScope ? read('switch-scope', initDef.scope) : initDef.scope) !== 'individual';
     let masterFx = hasPersonalFx ? read('switch-fx', initDef.fx) : initDef.fx;
-    let masterPaint = hasPersonalPaint ? read('switch-paint', initDef.paint) : initDef.paint;
+    let masterPaint = normPaint(hasPersonalPaint ? read('switch-paint', initDef.paint) : initDef.paint);
 
     const elState = {};
     for (const [elKey] of ELEMENTS) {
@@ -907,7 +934,7 @@ strings: [user_dashboard]
         const defSlot = (initDef.slots && initDef.slots[elKey]) || { fx: masterFx, paint: masterPaint };
         elState[elKey] = {
           fx: read(`switch-fx-${elKey}`, hasPersonalFx ? masterFx : defSlot.fx),
-          paint: read(`switch-paint-${elKey}`, hasPersonalPaint ? masterPaint : defSlot.paint),
+          paint: normPaint(read(`switch-paint-${elKey}`, hasPersonalPaint ? masterPaint : defSlot.paint)),
         };
       }
     }
@@ -1071,7 +1098,8 @@ strings: [user_dashboard]
       refreshDraft();
     };
     const freeId = () => ['c1', 'c2', 'c3'].slice(0, PAL.MAX_CUSTOM).find((id) => !mine().some((p) => p.id === id));
-    const openEditor = (id) => {
+    // `use`: what Save makes of a new palette, the theme ('theme') or the colouring ('paint')
+    const openEditor = (id, use = 'theme') => {
       if (!PAL || !palEl) return;
       const was = editing ? editing.was : document.documentElement.getAttribute('data-theme') || 'default';
       const saved = id && mine().find((p) => p.id === id);
@@ -1080,7 +1108,7 @@ strings: [user_dashboard]
       const fromKey = Object.keys(PAL.BUILTIN).find((k) => PAL.BUILTIN[k].theme === was);
       const fromCustom = mine().find((p) => `custom-${p.id}` === was);
       const start = saved || fromCustom || PAL.BUILTIN[fromKey || 'plague'];
-      editing = { id: saved ? id : null, name: saved ? saved.name : '', ...colourOf(start), was };
+      editing = { id: saved ? id : null, name: saved ? saved.name : '', ...colourOf(start), was, use };
       deleteArmed = false;
       drawEditor();
       palEl.hidden = false;
@@ -1105,8 +1133,16 @@ strings: [user_dashboard]
       list.push(entry);
       list.sort((a, b) => a.id.localeCompare(b.id));
       PAL.saveCustom(list);
+      const use = editing.use;
       closeEditor();
-      window.chooseTheme(id, 'custom');
+      if (use === 'paint') {
+        // made from Colour: it becomes the colouring (kept with Save, like any other choice)
+        const pair = currentPair();
+        remember('paint', `custom-${id}`);
+        setPair(pair.fx, `custom-${id}`);
+        edited = true;
+        statusEl.textContent = t('unsaved');
+      } else window.chooseTheme(id, 'custom');
       window.applySwitchPrefs?.(); // a colouring made from it follows
       drawAll();
     };
@@ -1121,7 +1157,7 @@ strings: [user_dashboard]
           if (localStorage.getItem(k) === gone) localStorage.removeItem(k);
         }
       } catch (e) {}
-      if (masterPaint === gone) masterPaint = siteDef().paint;
+      if (masterPaint === gone) masterPaint = normPaint(siteDef().paint);
       for (const [el] of ELEMENTS) if (elState[el].paint === gone) elState[el].paint = masterPaint;
       closeEditor();
       const c = window.themeChoice();
@@ -1360,14 +1396,14 @@ strings: [user_dashboard]
       }
     };
 
-    // Custom (theme only for now): the visitor's own palettes, shown as four colours
+    // Custom (Theme and Colour): the visitor's own palettes, shown as four colours
     const CUSTOM_DOT = 'conic-gradient(#e6a050 0 25%, #2e94c6 0 50%, #8c32b4 0 75%, #5e9649 0)';
     const modePills = (kind, v, m = modeOf(v)) => {
       const pill = (mode, dot) => `
         <button type="button" class="ud-random-pill" role="switch" data-mode="${mode}" data-kind="${kind}" aria-checked="${Boolean(m[mode])}">
           <span class="ud-swatch-dot" style="background:${dot}"></span><span>${esc(t(`${kind}_${mode}`))}</span>
         </button>`;
-      return pill('random', RANDOM_DOT) + pill('seasonal', SEASON_DOT) + ('custom' in m ? pill('custom', CUSTOM_DOT) : '');
+      return pill('random', RANDOM_DOT) + pill('seasonal', SEASON_DOT) + (kind !== 'fx' ? pill('custom', CUSTOM_DOT) : '');
     };
 
     const renderPickers = () => {
@@ -1376,22 +1412,30 @@ strings: [user_dashboard]
       const opts = seasonOpts();
       const fxMode = modeOf(rawPair.fx);
       const paintMode = modeOf(rawPair.paint);
-      const prevPaintScroll = paintEl.scrollLeft;
       const noSeason = `<p class="ud-note ud-season-none">${esc(t('seasonal_none'))}</p>`;
 
-      // Colour: the season's colourings while Seasonal is on, else the everyday ones
+      // Colour: the season's colourings while Seasonal is on, the visitor's own palettes with
+      // Custom, else the everyday ones; each a card showing the colouring and its three tones
       document.getElementById('ud-paint-modes').innerHTML = modePills('paint', rawPair.paint);
+      const ownIds = mine().map((p) => `custom-${p.id}`);
       const paintPick = paintMode.seasonal ? seasonalPick('paint', rawPair.paint) : rawPair.paint;
-      const paintList = paintMode.seasonal ? opts.paint : [...PAINTS.map(([p]) => p), ...mine().map((p) => `custom-${p.id}`)];
-      paintEl.innerHTML = paintMode.seasonal && !paintList.length ? noSeason : paintList.map((p) => {
+      const paintList = paintMode.seasonal ? opts.paint : paintMode.custom ? ownIds : PAINTS;
+      const paintCard = (p) => {
         const checked = !paintMode.random && p === paintPick;
         const value = paintMode.seasonal ? `seasonal:${p}` : p;
-        return `<button type="button" class="ud-swatch" role="radio" data-kind="paint" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
-          <span class="ud-swatch-dot" style="background:${paintDot(p)}"></span>
-          <span>${esc(paintName(p))}</span>
+        const tag = SWITCH_ONLY.has(p) ? `<small class="ud-paint-tag">${esc(t('paint_switch_only'))}</small>` : '';
+        return `<button type="button" class="ud-paint-card" role="radio" data-kind="paint" data-value="${value}" aria-checked="${checked}" tabindex="${checked ? 0 : -1}">
+          <span class="ud-paint-prev" data-switch-paint="${p}" aria-hidden="true">${TINTS.has(p) ? '' : '<span class="ud-paint-tones"><i></i><i></i><i></i></span>'}</span>
+          <span class="ud-theme-name">${esc(paintName(p))}${tag}</span>
         </button>`;
-      }).join('');
-      paintEl.scrollLeft = prevPaintScroll;
+      };
+      const newCard = paintMode.custom && ownIds.length < PAL.MAX_CUSTOM ? `
+        <button type="button" class="ud-paint-card ud-pal-new" data-pal-new="paint">
+          <span class="ud-paint-prev" aria-hidden="true"><span class="ud-pal-plus">+</span></span>
+          <span class="ud-theme-name">${esc(t('pal_new'))}</span>
+        </button>` : '';
+      paintEl.innerHTML = paintMode.seasonal && !paintList.length ? noSeason
+        : (paintMode.custom && !paintList.length ? `<p class="ud-note ud-season-none">${esc(t('paint_custom_none'))}</p>` : '') + paintList.map(paintCard).join('') + newCard;
 
       // Fill: the season's fills while Seasonal is on (no categories), else the categories
       document.getElementById('ud-fx-modes').innerHTML = modePills('fx', rawPair.fx);
@@ -1512,6 +1556,8 @@ strings: [user_dashboard]
     const pickChoice = (b) => {
       const pair = currentPair();
       const kind = b.dataset.kind;
+      // Custom with no palettes yet: make one first
+      if (b.dataset.mode === 'custom' && !modeOf(pair[kind]).custom && !mine().length) return openEditor(null, 'paint');
       // A Random or Seasonal pill flips that switch; an option is a choice (Random off)
       const value = b.dataset.mode ? flipMode(kind, b.dataset.mode, pair[kind]) : b.dataset.value;
       remember(kind, pair[kind]);
@@ -1547,6 +1593,7 @@ strings: [user_dashboard]
         goToCategory(Number(catTab.dataset.catIdx));
         return;
       }
+      if (e.target.closest('[data-pal-new="paint"]')) return openEditor(null, 'paint');
       const b = e.target.closest('[data-kind][data-value], [data-kind][data-mode]');
       if (b && b.dataset.kind !== 'theme') pickChoice(b); // the theme's pills have their own handler
     });
@@ -1575,7 +1622,7 @@ strings: [user_dashboard]
       }
       locked = def.scope !== 'individual';
       masterFx = def.fx || DEFAULT.fx;
-      masterPaint = def.paint || DEFAULT.paint;
+      masterPaint = normPaint(def.paint || DEFAULT.paint);
       for (const [elKey] of ELEMENTS) {
         if (elKey === 'switch') {
           elState[elKey] = { fx: masterFx, paint: masterPaint };
@@ -1648,7 +1695,7 @@ strings: [user_dashboard]
         if (!def || edited || localStorage.getItem('switch-fx') !== null) return;
         locked = def.scope !== 'individual';
         masterFx = def.fx || DEFAULT.fx;
-        masterPaint = def.paint || DEFAULT.paint;
+        masterPaint = normPaint(def.paint || DEFAULT.paint);
         for (const [elKey] of ELEMENTS) {
           if (elKey === 'switch') {
             elState[elKey] = { fx: masterFx, paint: masterPaint };

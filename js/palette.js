@@ -205,6 +205,7 @@
       trim: '#b8975a',
       order: 'mht',
       theme: 'default',
+      paint: 'plague',
     },
     sanctuary: {
       main: '#e6a050',
@@ -213,6 +214,7 @@
       trim: '#b8975a',
       order: 'mht',
       theme: 'sanctuary',
+      paint: 'sanctuary',
     },
     miasma: {
       main: '#8c32b4',
@@ -221,6 +223,7 @@
       trim: '#b8975a',
       order: 'mht',
       theme: 'miasma',
+      paint: 'miasma',
     },
     frost: {
       main: '#2e94c6',
@@ -430,8 +433,30 @@
     if (paintId) {
       const d = paint(p),
         n = paintId;
+      // "Match page" ('match'): a palette that is also a theme colours the switches while its
+      // theme is on show, in CSS alone, so it follows every change of theme (and the editor)
+      const pages = themeId
+        ? [
+            `html[data-theme="${themeId}"]`,
+            ...(themeId === 'default' ? ['html:not([data-theme])'] : []),
+          ]
+        : [];
+      const own = [
+        `[data-switch-paint="${n}"]`,
+        ...pages.flatMap((h) => [
+          `${h}[data-switch-paint="match"]`,
+          `${h} [data-switch-paint="match"]`,
+        ]),
+      ];
+      const slotSel = (s, h) =>
+        [
+          `[data-switch-scope="individual"][data-paint-${s}="${n}"] ${h}`,
+          ...pages.map(
+            (pg) => `${pg}[data-switch-scope="individual"][data-paint-${s}="match"] ${h}`,
+          ),
+        ].join(',\n');
       lines.push(
-        `[data-switch-paint="${n}"] {`,
+        own.join(',\n') + ' {',
         `  --fx-paint: ${d.paint};`,
         `  --fx-strength: ${d.strength}; --fx-track: ${d.track}; --fx-ember: ${d.ember};`,
         `  --fx-fg: ${d.fg};`,
@@ -443,9 +468,7 @@
         `  --paint-${n}-strength: ${d.strength}; --paint-${n}-track: ${d.track};`,
         `  --paint-${n}-fg: ${d.fg}; --paint-${n}-border: ${d.border};`,
         '}',
-        SLOTS.map(([s, h]) => `[data-switch-scope="individual"][data-paint-${s}="${n}"] ${h}`).join(
-          ',\n',
-        ) + ' {',
+        SLOTS.map(([s, h]) => slotSel(s, h)).join(',\n') + ' {',
         `  --el-paint: var(--paint-${n});`,
         `  --el-strength: var(--paint-${n}-strength); --el-track: var(--paint-${n}-track);`,
         `  --el-fg: var(--paint-${n}-fg); --el-border: var(--paint-${n}-border);`,

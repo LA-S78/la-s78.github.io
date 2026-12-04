@@ -1444,6 +1444,13 @@ user_dashboard:
   group_water: Temeller & Su
   paint_random: Rastgele
   paint_seasonal: Mevsimsel
+  paint_custom: "Özel"
+  paint_custom_none: "Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun."
+  paint_match: "Sayfaya uygun"
+  paint_plague: "Plague"
+  paint_sanctuary: "Sığınak"
+  paint_miasma: "Miasma"
+  paint_switch_only: "Yalnızca anahtarlar"
   seasonal_none: Aktif bir sezon yok. Bir sonrakine kadar Mevsimsel ayarı sade görünümü gösterir.
   fx_presents: Hediyeler
   fx_xmas_crystal: Don Kristali

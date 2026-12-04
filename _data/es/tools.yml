@@ -1444,6 +1444,13 @@ user_dashboard:
   group_water: Básico y Agua
   paint_random: Aleatorio
   paint_seasonal: Estacional
+  paint_custom: "Personalizado"
+  paint_custom_none: "Aún no has creado una paleta: crea una para colorear los interruptores con ella."
+  paint_match: "Como la página"
+  paint_plague: "Plague"
+  paint_sanctuary: "Sanctuary"
+  paint_miasma: "Miasma"
+  paint_switch_only: "Solo interruptores"
   seasonal_none: No hay ninguna temporada en curso. Hasta la próxima, Estacional muestra el aspecto sencillo.
   fx_presents: Regalos
   fx_xmas_crystal: Cristal de escarcha

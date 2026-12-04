@@ -123,8 +123,9 @@ async function respond(req, res) {
       'molten', 'ashfall',
     ]);
     const ALLOWED_PAINTS = new Set([
-      'random', 'grad', 'light', 'dark', 'white', 'blue', 'blood', 'ember', 'smoke',
-      'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor', 'void',
+      'random', 'match', 'grad', 'light', 'dark', 'white', 'plague', 'sanctuary', 'miasma',
+      'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor',
+      'void',
     ]);
     // "Seasonal" (js/theme-init.js): 'seasonal', 'seasonal-random' or 'seasonal:<choice>'
     const SEASONAL = /^seasonal(?:-random|:[a-z][a-z-]{0,30})?$/;
@@ -133,7 +134,7 @@ async function respond(req, res) {
     const SLOTS = ['toggle', 'primary', 'nav', 'pill'];
     const scope = req.body.scope === 'individual' ? 'individual' : 'linked';
     const fx = okFx(req.body.fx) ? req.body.fx : 'still';
-    const paint = okPaint(req.body.paint) ? req.body.paint : 'grad';
+    const paint = okPaint(req.body.paint) ? req.body.paint : 'match';
     const rawSlots = req.body.slots && typeof req.body.slots === 'object' ? req.body.slots : {};
     const slots = {};
     for (const s of SLOTS) {

@@ -1458,6 +1458,13 @@ user_dashboard:
   group_water: Основи та вода
   paint_random: Випадково
   paint_seasonal: Сезонно
+  paint_custom: "Своя"
+  paint_custom_none: "Ви ще не створили палітру: створіть її, щоб розфарбувати перемикачі."
+  paint_match: "Як сторінка"
+  paint_plague: "Чумна"
+  paint_sanctuary: "Сховище"
+  paint_miasma: "Міазма"
+  paint_switch_only: "Лише перемикачі"
   seasonal_none: Сезон не активний. До наступного сезону «Сезонно» показує звичайний вигляд.
   fx_presents: Подарунки
   fx_xmas_crystal: Морозний кристал

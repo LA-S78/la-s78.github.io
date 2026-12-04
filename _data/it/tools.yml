@@ -1444,6 +1444,13 @@ user_dashboard:
   group_water: Base & Acqua
   paint_random: Casuale
   paint_seasonal: Stagionale
+  paint_custom: "Personalizzato"
+  paint_custom_none: "Non hai ancora creato una tavolozza: creane una per colorare gli interruttori."
+  paint_match: "Come la pagina"
+  paint_plague: "Plague"
+  paint_sanctuary: "Santuario"
+  paint_miasma: "Miasma"
+  paint_switch_only: "Solo interruttori"
   seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostrerà l'aspetto standard.
   fx_presents: Regali
   fx_xmas_crystal: Cristallo di ghiaccio
