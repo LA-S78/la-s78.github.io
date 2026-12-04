@@ -1364,6 +1364,7 @@ user_dashboard:
   pal_editor_new: Nueva paleta
   pal_editor_edit: Editar paleta
   pal_preview_note: Toda la página muestra tu paleta mientras la editas. Mantén hasta 3.
+  pal_preview_note_paint: "Mientras la editas, los interruptores, «Probar» y los rellenos muestran tu paleta. Hasta 3."
   pal_for_theme: "Guardar la convierte en tu tema."
   pal_for_paint: "Guardar la convierte en el color de tus interruptores (luego pulsa Guardar abajo para conservarla)."
   pal_for_edit: "Guardar la actualiza allí donde la uses."

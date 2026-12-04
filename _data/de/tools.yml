@@ -1364,6 +1364,7 @@ user_dashboard:
   pal_editor_new: Neue Palette
   pal_editor_edit: Palette bearbeiten
   pal_preview_note: Die gesamte Seite zeigt deine Palette, während du sie bearbeitest. Behalte bis zu 3.
+  pal_preview_note_paint: "Während du bearbeitest, zeigen die Schalter, „Ausprobieren“ und die Füllungen deine Palette. Bis zu 3 möglich."
   pal_for_theme: "Speichern macht sie zu deinem Thema."
   pal_for_paint: "Speichern macht sie zur Farbe deiner Schalter (dann unten auf Speichern drücken, um sie zu behalten)."
   pal_for_edit: "Speichern aktualisiert sie überall, wo du sie verwendest."

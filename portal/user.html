@@ -1046,9 +1046,35 @@ strings: [user_dashboard]
       document.documentElement.setAttribute('data-theme', window.resolveTheme ? window.resolveTheme() : 'default');
       window.syncThemeColour?.();
     };
+    // A palette made from Colour previews as a colouring: the page's switches (those the
+    // choice covers), "Try it" and the Fill cards take it, and the theme stays. Anything else
+    // previews as the theme. The switch attributes it replaces are put back on close.
+    let paintPreview = null; // { attr: previous value }
+    const paintTargets = () => {
+      const el = ELEMENTS[activeElIdx][0];
+      if (locked) return ['data-switch-paint', ...ELEMENTS.slice(1).map(([k]) => `data-paint-${k}`)];
+      return [el === 'switch' ? 'data-switch-paint' : `data-paint-${el}`];
+    };
+    const startPaintPreview = () => {
+      if (paintPreview) return;
+      paintPreview = {};
+      for (const a of paintTargets()) {
+        paintPreview[a] = root.getAttribute(a);
+        root.setAttribute(a, 'custom-edit');
+      }
+    };
+    const endPaintPreview = () => {
+      if (!paintPreview) return;
+      for (const [a, v] of Object.entries(paintPreview)) {
+        if (v === null) root.removeAttribute(a);
+        else root.setAttribute(a, v);
+      }
+      paintPreview = null;
+    };
     const refreshDraft = () => {
       PAL.applyCustom(editing);
-      window.themePreview = 'custom-edit';
+      if (editing.use === 'paint' && !editing.id) startPaintPreview();
+      else window.themePreview = 'custom-edit';
       showPage();
       // the background as the page shows it (kept dark)
       const shown = PAL.theme(editing)['--bg-color'];
@@ -1070,7 +1096,7 @@ strings: [user_dashboard]
       palEl.innerHTML = `
         <div class="ud-pal-head">
           <h4 class="ud-sub" id="ud-pal-title">${esc(t(editing.id ? 'pal_editor_edit' : 'pal_editor_new'))}</h4>
-          <p class="ud-note">${esc(t('pal_preview_note'))} ${esc(t(editing.id ? 'pal_for_edit' : editing.use === 'paint' ? 'pal_for_paint' : 'pal_for_theme'))}</p>
+          <p class="ud-note">${esc(t(editing.use === 'paint' && !editing.id ? 'pal_preview_note_paint' : 'pal_preview_note'))} ${esc(t(editing.id ? 'pal_for_edit' : editing.use === 'paint' ? 'pal_for_paint' : 'pal_for_theme'))}</p>
         </div>
         <div class="ud-pal-fields">
           <label class="ud-pal-field"><span>${esc(t('pal_name'))}</span>
@@ -1120,7 +1146,7 @@ strings: [user_dashboard]
       drawEditor();
       palEl.hidden = false;
       drawTheme();
-      if (use === 'paint') renderPickers();
+      if (use === 'paint') drawAll(); // "Try it" and the Fill cards show the new palette
       palEl.scrollIntoView({ block: 'start', behavior: 'smooth' });
       palEl.querySelector('#ud-pal-name').focus({ preventScroll: true });
     };
@@ -1128,7 +1154,8 @@ strings: [user_dashboard]
       if (!editing) return;
       const fromColour = editing.use === 'paint';
       editing = null;
-      if (fromColour) renderPickers(); // Colour's Custom goes back to how it was
+      endPaintPreview();
+      if (fromColour) drawAll(); // Colour's Custom, "Try it" and the Fill cards go back
       window.themePreview = null;
       palEl.hidden = true;
       palEl.innerHTML = '';
@@ -1325,7 +1352,8 @@ strings: [user_dashboard]
         if (modeOf(v).seasonal) return seasonalPick(kind, v) || DEFAULT[kind];
         return v;
       };
-      return { fx: one('fx', pair.fx, 'data-switch-fx'), paint: one('paint', pair.paint, 'data-switch-paint') };
+      const paint = paintPreview ? 'custom-edit' : one('paint', pair.paint, 'data-switch-paint');
+      return { fx: one('fx', pair.fx, 'data-switch-fx'), paint };
     };
 
     const setPair = (nextFx, nextPaint) => {
