@@ -17,6 +17,7 @@ import { checkAscension, latestRace } from './_ascension.js';
 import { checkStatsSnapshot } from './_stats.js';
 import { flushTrackerUsage } from './_tracker.js';
 import { checkSkins } from './_skins.js';
+import { checkMigration } from './_migration.js';
 import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
@@ -69,6 +70,16 @@ export default async function handler(req, res) {
       } catch (err) {
         console.error('Stats snapshot failed:', err);
         report.stats = { error: err.message };
+      }
+      // The Stewards' migration tables (api/_migration.js): once a day, before the skins
+      try {
+        report.migration = await checkMigration({
+          gist: await readGist({ timeoutMs: 4000 }),
+          dryRun,
+        });
+      } catch (err) {
+        console.error('Migration refresh failed:', err);
+        report.migration = { error: err.message };
       }
       // Sanctuary skins for the map's game view (api/_skins.js): before the tracker's day
       // ends, with half of its spare requests

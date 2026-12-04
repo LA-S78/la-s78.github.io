@@ -32,6 +32,7 @@ import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
+import { migrationSteward } from './_migration.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -108,6 +109,13 @@ async function respond(req, res) {
   const mapState = gistJson(gist, 'map-state.json');
   const alliances = mapState.alliances || {};
 
+  // The server migration tool (api/_migration.js): Stewards only, checked in there
+  if (
+    (req.method === 'GET' && req.query?.steward === 'migration') ||
+    (req.method === 'POST' && String(req.body?.action || '').startsWith('migration-'))
+  ) {
+    return migrationSteward(req, res, { gist, session });
+  }
   // The Steward tools page (portal/steward.html): Stewards only, checked in there
   if (req.method === 'GET' && req.query?.steward) return stewardTools(req, res, { gist, session });
 
