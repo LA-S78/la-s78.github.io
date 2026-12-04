@@ -86,7 +86,7 @@ details:not([open]) > summary > .mg-chev {
   color: var(--text-main);
 }
 
-/* The table: scrolls sideways on phones, the player column stays put */
+/* The table: scrolls sideways on phones (in fullscreen the player column stays put) */
 .mg-scroll {
   margin-top: 0.4rem;
   overflow-x: auto;
@@ -123,24 +123,32 @@ details:not([open]) > summary > .mg-chev {
   border-bottom: 0;
 }
 .mg-grid thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   background: var(--surface-raised, var(--card-bg-solid));
   border-bottom: 2px solid var(--border-color);
 }
 .mg-grid tbody th,
 .mg-grid thead th:first-child {
-  position: sticky;
-  left: 0;
-  z-index: 2;
   background: var(--surface-raised, var(--card-bg-solid));
   background-clip: padding-box;
   font-weight: normal;
-  /* the column's own edge, so rows scrolling under it don't seem to run into it */
   border-right: 1px solid var(--border-color);
 }
-.mg-grid thead th:first-child {
+/* The heading row and the player column stay put only in fullscreen (owner report,
+   2026-12-04): on the page, inside its blurred panel, phones failed to draw some rows' stuck
+   player cells while the page scrolled (one layer per row, up to 150), until tapped.
+   Fullscreen is outside the panel, its effects switched off (below). */
+details.mg-table.is-full .mg-grid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+details.mg-table.is-full .mg-grid tbody th,
+details.mg-table.is-full .mg-grid thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+details.mg-table.is-full .mg-grid thead th:first-child {
   z-index: 3;
 }
 .mg-grid tbody td {
