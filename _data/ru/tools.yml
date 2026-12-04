@@ -1372,6 +1372,37 @@ user_dashboard:
   theme_random: Случайная
   theme_seasonal: Сезонная
   theme_seasonal_none: 'Сезон не активен: до следующего сезона используется ваша обычная тема.'
+  theme_custom: "Своя"
+  theme_custom_none: "Вы ещё не создали палитру: пока её нет, используется ваша обычная тема."
+  pal_new: "Новая палитра"
+  pal_edit_named: "Изменить {name}"
+  pal_editor_new: "Новая палитра"
+  pal_editor_edit: "Изменить палитру"
+  pal_preview_note: "Пока вы редактируете, вся страница показывает вашу палитру. До 3 палитр."
+  pal_name: "Название"
+  pal_name_default: "Моя палитра {n}"
+  pal_start: "Взять за основу"
+  pal_start_pick: "Выберите тему…"
+  pal_main: "Основной"
+  pal_main_hint: "Кнопки, ссылки и свечение"
+  pal_bg: "Фон"
+  pal_bg_hint: "Страница позади всего"
+  pal_hi: "Акцент"
+  pal_hi_hint: "Второй цвет переключателей"
+  pal_trim: "Отделка"
+  pal_trim_hint: "Третий цвет переключателей"
+  pal_bg_dark: "Фон остаётся тёмным, чтобы текст легко читался: этот показан как {hex}."
+  pal_tones: "Порядок тонов"
+  pal_tones_note: "Какой цвет куда идёт в заливках. В «Подарках»: 1 — коробка, 2 — бант, 3 — лента. Градиент идёт от 2 сверху к 1 снизу."
+  pal_slot_1: "Коробка"
+  pal_slot_2: "Бант"
+  pal_slot_3: "Лента"
+  pal_swap: "Поменять {a} и {b}"
+  pal_gradient: "Градиент"
+  pal_save: "Сохранить палитру"
+  pal_cancel: "Отмена"
+  pal_delete: "Удалить"
+  pal_delete_confirm: "Удалить навсегда?"
   theme_default: Plague
   theme_sanctuary: Убежище
   theme_miasma: Миазм

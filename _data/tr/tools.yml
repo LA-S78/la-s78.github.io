@@ -1357,6 +1357,37 @@ user_dashboard:
   theme_random: Rastgele
   theme_seasonal: Mevsimsel
   theme_seasonal_none: 'Şu an aktif bir sezon yok: bir sonraki sezona kadar günlük temanız kullanılır.'
+  theme_custom: "Özel"
+  theme_custom_none: "Henüz bir palet oluşturmadınız: oluşturana kadar günlük temanız kullanılır."
+  pal_new: "Yeni palet"
+  pal_edit_named: "{name} paletini düzenle"
+  pal_editor_new: "Yeni palet"
+  pal_editor_edit: "Paleti düzenle"
+  pal_preview_note: "Düzenlerken tüm sayfa paletinizi gösterir. En fazla 3."
+  pal_name: "Ad"
+  pal_name_default: "Paletim {n}"
+  pal_start: "Başlangıç"
+  pal_start_pick: "Bir tema seçin…"
+  pal_main: "Ana renk"
+  pal_main_hint: "Düğmeler, bağlantılar ve parıltılar"
+  pal_bg: "Arka plan"
+  pal_bg_hint: "Her şeyin arkasındaki sayfa"
+  pal_hi: "Vurgu"
+  pal_hi_hint: "Anahtarlardaki ikinci renk"
+  pal_trim: "Kenar"
+  pal_trim_hint: "Anahtarlardaki üçüncü renk"
+  pal_bg_dark: "Metin kolay okunsun diye arka planlar koyu tutulur: bu {hex} olarak gösterilir."
+  pal_tones: "Ton sırası"
+  pal_tones_note: "Dolgularda hangi rengin nereye gittiği. Hediyeler'de: 1 kutu, 2 fiyonk, 3 kurdele. Geçiş üstte 2'den altta 1'e gider."
+  pal_slot_1: "Kutu"
+  pal_slot_2: "Fiyonk"
+  pal_slot_3: "Kurdele"
+  pal_swap: "{a} ile {b} yer değiştir"
+  pal_gradient: "Geçiş"
+  pal_save: "Paleti kaydet"
+  pal_cancel: "İptal"
+  pal_delete: "Sil"
+  pal_delete_confirm: "Kalıcı olarak silinsin mi?"
   theme_default: Plague
   theme_sanctuary: Sığınak
   theme_miasma: Miasma

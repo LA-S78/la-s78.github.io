@@ -404,8 +404,112 @@
     },
   };
 
+  // ---- CSS -------------------------------------------------------------------------------------
+  // A palette's rules: as a page theme (data-theme, and data-theme-card for the Appearance
+  // cards) when `themeId` is given, and as a switch colouring (data-switch-paint, and
+  // data-paint-<slot> for an element chosen separately) when `paintId` is
+  const SLOTS = [
+    ['toggle', ':is(.toggle-btn, .draft-btn)'],
+    ['primary', '.btn-primary'],
+    ['nav', 'footer .nav-item'],
+    ['pill', '.id-pill'],
+  ];
+  function css(p, themeId, paintId) {
+    const decls = (o) => Object.entries(o).map(([k, v]) => `  ${k}: ${v};`);
+    const toneDecls = (pre, t) => [
+      `  --${pre}-tone-on: ;`,
+      `  --${pre}-tone-base: ${t[0]}; --${pre}-tone-hi: ${t[1]}; --${pre}-tone-trim: ${t[2]};`,
+      `  --${pre}-tone-light: ${t[3]};`,
+    ];
+    const lines = [];
+    if (themeId) {
+      const sel = [`html[data-theme="${themeId}"]`, `[data-theme-card="${themeId}"]`];
+      if (themeId === 'default') sel.unshift(':root');
+      lines.push(sel.join(',\n') + ' {', ...decls(theme(p)), '}');
+    }
+    if (paintId) {
+      const d = paint(p),
+        n = paintId;
+      lines.push(
+        `[data-switch-paint="${n}"] {`,
+        `  --fx-paint: ${d.paint};`,
+        `  --fx-strength: ${d.strength}; --fx-track: ${d.track}; --fx-ember: ${d.ember};`,
+        `  --fx-fg: ${d.fg};`,
+        `  --fx-border: ${d.border};`,
+        ...toneDecls('fx', d.tones),
+        '}',
+        ':root {',
+        `  --paint-${n}: ${d.paint};`,
+        `  --paint-${n}-strength: ${d.strength}; --paint-${n}-track: ${d.track};`,
+        `  --paint-${n}-fg: ${d.fg}; --paint-${n}-border: ${d.border};`,
+        '}',
+        SLOTS.map(([s, h]) => `[data-switch-scope="individual"][data-paint-${s}="${n}"] ${h}`).join(
+          ',\n',
+        ) + ' {',
+        `  --el-paint: var(--paint-${n});`,
+        `  --el-strength: var(--paint-${n}-strength); --el-track: var(--paint-${n}-track);`,
+        `  --el-fg: var(--paint-${n}-fg); --el-border: var(--paint-${n}-border);`,
+        ...toneDecls('el', d.tones),
+        '}',
+      );
+    }
+    return lines.join('\n');
+  }
+
+  // ---- custom palettes (Appearance, "Custom") ----------------------------------------------------
+  // Up to three, on this device ('site-palettes': [{ id: 'c1', name, main, bg, hi, trim, order }]).
+  // Each is a theme 'custom-<id>' and a colouring of the same name; their rules go in one
+  // <style id="site-palettes"> in the head, written before the page draws (js/theme-init.js).
+  const MAX_CUSTOM = 3;
+  const HEX = /^#[0-9a-f]{6}$/i;
+  const ORDERS = ['mht', 'mth', 'hmt', 'htm', 'tmh', 'thm'];
+  const valid = (p) =>
+    p &&
+    /^c[1-9]$/.test(p.id) &&
+    ['main', 'bg', 'hi', 'trim'].every((k) => HEX.test(p[k])) &&
+    ORDERS.includes(p.order);
+  function customList() {
+    try {
+      const list = JSON.parse(localStorage.getItem('site-palettes') || '[]');
+      return Array.isArray(list) ? list.filter(valid).slice(0, MAX_CUSTOM) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+  function saveCustom(list) {
+    try {
+      localStorage.setItem(
+        'site-palettes',
+        JSON.stringify(list.filter(valid).slice(0, MAX_CUSTOM)),
+      );
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  // Write the rules for the saved palettes (and `extra`, a palette being edited, as 'custom-edit')
+  function applyCustom(extra) {
+    if (typeof document === 'undefined') return;
+    let el = document.getElementById('site-palettes');
+    if (!el) {
+      el = document.createElement('style');
+      el.id = 'site-palettes';
+      document.head.appendChild(el);
+    }
+    const rules = customList().map((p) => css(p, `custom-${p.id}`, `custom-${p.id}`));
+    if (extra && valid({ ...extra, id: 'c9' }))
+      rules.push(css(extra, 'custom-edit', 'custom-edit'));
+    el.textContent = rules.join('\n');
+  }
+
   const api = {
     BUILTIN,
+    ORDERS,
+    MAX_CUSTOM,
+    css,
+    customList,
+    saveCustom,
+    applyCustom,
     theme,
     paint,
     tones,

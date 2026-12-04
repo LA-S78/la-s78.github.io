@@ -1357,6 +1357,37 @@ user_dashboard:
   theme_random: Aléatoire
   theme_seasonal: Saisonnier
   theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème quotidien est utilisé.'
+  theme_custom: "Personnalisé"
+  theme_custom_none: "Vous n'avez pas encore créé de palette : en attendant, votre thème quotidien est utilisé."
+  pal_new: "Nouvelle palette"
+  pal_edit_named: "Modifier {name}"
+  pal_editor_new: "Nouvelle palette"
+  pal_editor_edit: "Modifier la palette"
+  pal_preview_note: "Toute la page affiche votre palette pendant que vous la modifiez. Jusqu'à 3."
+  pal_name: "Nom"
+  pal_name_default: "Ma palette {n}"
+  pal_start: "Partir de"
+  pal_start_pick: "Choisir un thème…"
+  pal_main: "Principale"
+  pal_main_hint: "Boutons, liens et lueurs"
+  pal_bg: "Arrière-plan"
+  pal_bg_hint: "La page derrière tout"
+  pal_hi: "Accent"
+  pal_hi_hint: "La deuxième couleur des interrupteurs"
+  pal_trim: "Liseré"
+  pal_trim_hint: "La troisième couleur des interrupteurs"
+  pal_bg_dark: "Les arrière-plans restent sombres pour que le texte reste lisible : celui-ci s'affiche en {hex}."
+  pal_tones: "Ordre des tons"
+  pal_tones_note: "Quelle couleur va où dans les remplissages. Dans Cadeaux : 1 est la boîte, 2 le nœud, 3 le ruban. Le dégradé va de 2 en haut à 1 en bas."
+  pal_slot_1: "Boîte"
+  pal_slot_2: "Nœud"
+  pal_slot_3: "Ruban"
+  pal_swap: "Échanger {a} et {b}"
+  pal_gradient: "Dégradé"
+  pal_save: "Enregistrer la palette"
+  pal_cancel: "Annuler"
+  pal_delete: "Supprimer"
+  pal_delete_confirm: "Supprimer définitivement ?"
   theme_default: Plague
   theme_sanctuary: Sanctuaire
   theme_miasma: Miasme

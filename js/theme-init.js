@@ -140,6 +140,7 @@
         store.setItem(seen, '1');
         const mode = store.getItem('theme-mode') || '';
         if (mode.startsWith('seasonal')) continue; // already seasonal
+        if (mode.startsWith('custom')) continue; // their own palette stays (owner, 2026-12-03)
         store.setItem('season-switched', JSON.stringify({ season: s.id, occ, mode }));
         store.setItem('theme-mode', 'seasonal');
         store.removeItem('theme-seasonal'); // starts at the season's first theme
@@ -162,12 +163,21 @@
   // 'random' (an everyday theme, rolled once a visit), 'seasonal' (the running season's theme
   // 'theme-seasonal', else its first) or 'seasonal-random' (one of the season's, rolled once a
   // visit). Out of season "Seasonal" is the everyday theme, and "Seasonal" + "Random" a random one.
+  // 'custom' (one of the visitor's own palettes, 'theme-custom') or 'custom-random' (one of
+  // them, rolled once a visit). Custom and Seasonal don't go together; Custom with no palettes
+  // saved is the everyday theme.
   window.themeChoice = function () {
     const get = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
     const mode = get('theme-mode');
-    return { mode: ['random', 'seasonal', 'seasonal-random'].includes(mode) ? mode : '', plain: get('site-theme') || 'default', seasonal: get('theme-seasonal') };
+    const modes = ['random', 'seasonal', 'seasonal-random', 'custom', 'custom-random'];
+    return { mode: modes.includes(mode) ? mode : '', plain: get('site-theme') || 'default', seasonal: get('theme-seasonal'), custom: get('theme-custom') };
   };
+  // The visitor's own palettes as themes ('custom-c1' ...), their rules written now
+  const customThemes = () => (window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : []);
+  window.SitePalette?.applyCustom();
   window.resolveTheme = function () {
+    // The palette editor shows the palette being made on the whole page (portal/user.html)
+    if (window.themePreview) return window.themePreview;
     const seasons = window.siteSeasons || {};
     if (seasons.previewTheme) return seasons.previewTheme;
     const c = window.themeChoice();
@@ -180,11 +190,16 @@
       try { sessionStorage.setItem('theme-roll', pick); } catch (e) {}
       return pick;
     };
+    const mine = customThemes();
+    if (c.mode.startsWith('custom') && mine.length) {
+      if (c.mode === 'custom-random') return roll(mine);
+      return mine.includes(`custom-${c.custom}`) ? `custom-${c.custom}` : mine[0];
+    }
     if (c.mode.startsWith('seasonal') && list.length) {
       if (c.mode === 'seasonal-random') return roll(list);
       return list.includes(c.seasonal) ? c.seasonal : list[0];
     }
-    if (c.mode === 'random' || c.mode === 'seasonal-random') return roll(EVERYDAY_THEMES);
+    if (c.mode === 'random' || c.mode === 'seasonal-random' || c.mode === 'custom-random') return roll(EVERYDAY_THEMES);
     return EVERYDAY_THEMES.includes(c.plain) || list.includes(c.plain) ? c.plain : 'default';
   };
   const savedTheme = window.resolveTheme();
@@ -247,7 +262,9 @@
     return list.includes(pick) ? pick : list[0];
   };
   const resolveChoice = (raw, fallback, pool, rollKey, rootAttr) => {
-    const val = raw || fallback;
+    let val = raw || fallback;
+    // one of the visitor's own palettes as the colouring ('custom-c1'), if it's still saved
+    if (/^custom-c\d$/.test(val) && !(window.SitePalette && window.SitePalette.customList().some((p) => `custom-${p.id}` === val))) val = fallback === val ? 'grad' : fallback;
     if (/^seasonal($|:|-random$)/.test(val)) return resolveSeasonal(val, pool === RANDOM_FX ? 'fx' : 'paint', rollKey, rootAttr);
     if (val !== 'random') return val;
     const prev = (rootAttr && document.documentElement.getAttribute(rootAttr)) || sessionStorage.getItem(rollKey);

@@ -1357,6 +1357,37 @@ user_dashboard:
   theme_random: Aleatorio
   theme_seasonal: Estacional
   theme_seasonal_none: 'No hay ninguna temporada en curso: hasta la próxima, se utiliza tu tema habitual.'
+  theme_custom: "Personalizado"
+  theme_custom_none: "Aún no has creado una paleta: hasta entonces se usa tu tema habitual."
+  pal_new: "Nueva paleta"
+  pal_edit_named: "Editar {name}"
+  pal_editor_new: "Nueva paleta"
+  pal_editor_edit: "Editar paleta"
+  pal_preview_note: "Toda la página muestra tu paleta mientras la editas. Hasta 3."
+  pal_name: "Nombre"
+  pal_name_default: "Mi paleta {n}"
+  pal_start: "Partir de"
+  pal_start_pick: "Elige un tema…"
+  pal_main: "Principal"
+  pal_main_hint: "Botones, enlaces y brillos"
+  pal_bg: "Fondo"
+  pal_bg_hint: "La página detrás de todo"
+  pal_hi: "Realce"
+  pal_hi_hint: "El segundo color de los interruptores"
+  pal_trim: "Ribete"
+  pal_trim_hint: "El tercer color de los interruptores"
+  pal_bg_dark: "Los fondos se mantienen oscuros para que el texto se lea bien: este se muestra como {hex}."
+  pal_tones: "Orden de tonos"
+  pal_tones_note: "Qué color va en cada parte de los rellenos. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va de 2 arriba a 1 abajo."
+  pal_slot_1: "Caja"
+  pal_slot_2: "Lazo"
+  pal_slot_3: "Cinta"
+  pal_swap: "Intercambiar {a} y {b}"
+  pal_gradient: "Degradado"
+  pal_save: "Guardar paleta"
+  pal_cancel: "Cancelar"
+  pal_delete: "Eliminar"
+  pal_delete_confirm: "¿Eliminar definitivamente?"
   theme_default: Plague
   theme_sanctuary: Sanctuary
   theme_miasma: Miasma
