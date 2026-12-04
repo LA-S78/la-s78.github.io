@@ -1189,20 +1189,20 @@ stats:
   credit_before: Chiffres du
 steward:
   skins_title: Skins du Sanctuaire
-  skins_line: "{players} joueurs NAP · {with_skin} avec un skin · {never} jamais vérifiés · {last_day} vérifiés dans la dernière journée · vérification la plus ancienne il y a {days} jours"
-  skins_night: 'La nuit dernière ({day}) : {used} de {budget} recherches utilisées.'
+  skins_line: "{players} joueurs NAP · {with_skin} avec un skin · {never} jamais vérifiés · {last_day} vérifiés durant la dernière journée · vérification la plus ancienne il y a {days} jours"
+  skins_night: 'La nuit dernière ({day}) : {used} recherches sur {budget} utilisées.'
   skins_no_night: Aucune collecte nocturne n'a encore été effectuée.
-  tidy_title: 'IDs d''alliance : nettoyage'
-  tidy_help: 'Tout est maintenant stocké par ID d''alliance. Le déplacement a laissé {gist} fichiers de sauvegarde et {dashboards} anciens fichiers de tableau de bord dans le Gist. Supprimez-les si vous êtes satisfait : le Gist conserve ses révisions précédentes. Les fichiers de sauvegarde des Stats {stats} sont conservés (le stockage Blob n''a pas de révisions).'
+  tidy_title: 'IDs d''Alliance : nettoyage'
+  tidy_help: 'Tout est maintenant stocké par ID d''alliance. Les déplacements ont laissé {gist} fichiers de sauvegarde et {dashboards} anciens fichiers de tableau de bord dans le Gist. Supprimez-les une fois que vous êtes satisfait : le Gist conserve ses révisions antérieures. Les fichiers de sauvegarde des Stats {stats} sont conservés (le stockage Blob ne dispose pas de révisions).'
   tidy_button: Supprimer les sauvegardes
-  tidy_confirm: Supprimer les sauvegardes des déplacements d'IDs d'alliance ?
-  tidy_done: 'Supprimés : {gist} fichiers de sauvegarde et {dashboards} anciens fichiers de tableau de bord. Les sauvegardes des Stats sont conservées.'
-  roster_title: Paramètres de l'alliance
+  tidy_confirm: Supprimer les sauvegardes des déplacements d'ID d'alliance ?
+  tidy_done: 'Supprimés : {gist} fichiers de sauvegarde et {dashboards} anciens fichiers de tableau de bord. Les sauvegardes de Stats sont conservées.'
+  roster_title: Paramètres d'alliance
   roster_pick: Choisir une alliance à modifier…
-  roster_search: Trouver une alliance
+  roster_search: Rechercher une alliance
   roster_off_map: hors de la carte
   roster_retired: retirée
-  rename_help: Renommer change le tag partout instantanément (son historique, ses événements, ses images, ses tableaux de bord et ses Stats restent avec lui). Les pages publiques affichent "anciennement [OLD]" pendant 30 jours.
+  rename_help: Renommer modifie le tag partout immédiatement (son historique, ses événements, ses images, ses tableaux de bord et ses Stats restent liés). Les pages publiques affichent "anciennement [OLD]" pendant 30 jours.
   roster_was: était [{tag}] jusqu'au {until}
   rename_placeholder: Nouveau tag
   tag_label: Tag
@@ -1210,41 +1210,41 @@ steward:
   name_button: Enregistrer le nom
   name_saved: Nom enregistré.
   images_title: Images
-  images_help: Vos téléchargements ici sont publiés immédiatement, sans examen. Les propres téléchargements des chefs arrivent toujours chez vous pour examen.
+  images_help: Vos téléchargements ici sont publiés immédiatement, sans examen préalable. Les téléchargements des chefs vous sont toujours envoyés pour examen.
   rename_button: Renommer
-  rename_confirm: Renommer [{from}] en [{to}] ? Chaque page affiche le nouveau tag instantanément.
+  rename_confirm: Renommer [{from}] en [{to}] ? Chaque page affichera le nouveau tag instantanément.
   rename_one_click: Renommer [{old}] en [{now}]
   swap_title: 'Échanger les tags avec :'
   swap_button: Échanger les tags
   swap_confirm: Échanger les tags de [{a}] et [{b}] ?
-  off_map_title: 'Retiré de la carte (dans le planificateur d''Alliance) :'
+  off_map_title: 'Supprimé de la carte (dans le planificateur d''alliance) :'
   retire_button: Retirer
-  retire_confirm: Retirer [{tag}] ? Il est conservé avec son historique (alliances retirées, ci-dessous) et peut être réactivé.
+  retire_confirm: Retirer [{tag}] ? Elle est conservée avec son historique (alliances retirées, ci-dessous) et peut être rétablie.
   retired_title: Alliances retirées ({n})
-  unretire_button: Réactiver
+  unretire_button: Rétablir
   roster_saved: Enregistré.
-  newtag: "{tag} est nouveau sur la carte. Est-ce une alliance que le site connaissait déjà, renommée ou de retour sur la carte ? Tant que vous ne répondez pas, elle commence sans aucune donnée, et les membres de l'ancienne alliance sont invités à se reconnecter."
+  newtag: "{tag} est nouveau sur la carte. Est-ce une alliance que le site connaissait déjà, renommée ou de retour sur la carte ? Jusqu'à votre réponse, elle commence sans aucune donnée, et les membres de l'ancienne alliance devront se reconnecter."
   newtag_same: 'Même alliance que :'
   newtag_new: C'est une nouvelle alliance
   newtag_link: Lier
-  page_title: Outils de gestion
-  intro: 'Outils pour les Gestionnaires de Royaume : ce qui vous attend et une recherche de joueur en direct.'
+  page_title: Outils de l'Intendant
+  intro: 'Outils pour les Intendants du Royaume : ce qui vous attend et une recherche de joueur en direct.'
   loading: Chargement…
   sign_in: Se connecter avec Discord
-  sign_in_needed: Connectez-vous avec Discord pour ouvrir les outils de gestion.
-  stewards_only: Seuls les Gestionnaires de Royaume peuvent ouvrir les outils de gestion.
+  sign_in_needed: Connectez-vous avec Discord pour ouvrir les outils de l'Intendant.
+  stewards_only: Seuls les Intendants du Royaume peuvent ouvrir les outils de l'Intendant.
   lookup_title: Recherche de joueur
-  lookup_help: 'N''importe quel joueur, en direct du jeu : son alliance, ses chiffres, ses anciens noms et alliances. Tapez un ID de joueur, ou un nom pour trouver l''ID d''un joueur NAP.'
-  lookup_placeholder: ID de joueur, ou nom d'un joueur NAP
+  lookup_help: 'N''importe quel joueur, en direct du jeu : son alliance, ses statistiques, ainsi que ses anciens noms et alliances. Tapez un ID de joueur, ou un nom pour trouver l''ID d''un joueur NAP.'
+  lookup_placeholder: ID de joueur ou nom d'un joueur NAP
   lookup_go: Rechercher
-  lookup_id_needed: Tapez un ID de joueur (le numéro sur son profil), ou choisissez un joueur NAP parmi les noms trouvés.
-  lookups_left: "{left} sur {max} recherches en direct restantes aujourd'hui (partagées par tous les gestionnaires)."
+  lookup_id_needed: Tapez un ID de joueur (le nombre sur son profil) ou choisissez un joueur NAP parmi les noms trouvés.
+  lookups_left: "{left} recherches en direct sur {max} restantes aujourd'hui (partagées par tous les Intendants)."
   looking: Interrogation du jeu…
-  name_none: Aucun joueur NAP avec ce nom. Pour toute autre personne, utilisez son ID de joueur.
+  name_none: Aucun joueur NAP trouvé avec ce nom. Pour toute autre personne, utilisez son ID de joueur.
   no_alliance: Aucune alliance
   server: Serveur {n}
-  online: En ligne maintenant
-  last_seen: Vu pour la dernière fois {when}
+  online: En ligne
+  last_seen: Vu pour la dernière fois le {when}
   shielded: Bouclier actif
   might: Puissance
   kills: Éliminations
@@ -1252,80 +1252,84 @@ steward:
   vip: VIP
   position: Position (X, Y)
   language: Langue
-  ranks: 'Rangs du royaume : #{might} Puissance · #{kills} Éliminations · #{heroes} Héros'
+  ranks: 'Rang dans le Royaume : #{might} Puissance · #{kills} Éliminations · #{heroes} Héros'
   history_title: Noms et alliances
-  history_none: Aucun nom ou alliance précédent observé.
+  history_none: Aucun ancien nom ou alliance trouvé.
   seen_from: depuis {when}
-  first_seen: Vu pour la première fois par le tracker {when}.
-  renamed: "{old} est maintenant {now} dans le jeu. Il est toujours mesuré (Stats et course au Top 4) par son numéro de jeu, mais le site l'appelle toujours {old}."
-  renamed_fix: Renommez-le dans le planificateur d'Alliance
-  test_copy: "🧪 Site de test : ses données ont été copiées depuis le site en direct {when} (/devupdate dans Discord effectue une nouvelle copie)."
-  test_copy_none: "🧪 Site de test : ses données n'ont pas encore été copiées depuis le site en direct. Exécutez /devupdate dans Discord pour une nouvelle copie."
-  mismatch: "{tag} dans le jeu répond maintenant avec une alliance différente : {got}. Le site continue de mesurer l'alliance qu'il connaît sous le nom {tag} ({known}) par son numéro de jeu, et ne compte pas la nouvelle comme étant celle-ci."
+  first_seen: Vu pour la première fois par le tracker le {when}.
+  renamed: "{old} est maintenant {now} dans le jeu. Elle est toujours mesurée (Stats et la course au Top 4) par son numéro de jeu, mais le site l'appelle toujours {old}."
+  renamed_fix: Renommez-la dans le planificateur d'alliance
+  test_copy: "🧪 Site de test : ses données ont été copiées depuis le site en direct le {when} (/devupdate dans Discord crée une copie fraîche)."
+  test_copy_none: "🧪 Site de test : ses données n'ont pas encore été copiées depuis le site en direct. Lancez /devupdate dans Discord pour une copie fraîche."
+  mismatch: "{tag} dans le jeu répond maintenant avec une alliance différente : {got}. Le site continue de mesurer l'alliance connue sous le nom de {tag} ({known}) par son numéro de jeu, et ne compte pas la nouvelle comme telle."
   mismatch_relink: 'C''est la même alliance : relier'
-  mismatch_relink_help: Uniquement si {got} est bien l'alliance visée par le site (le premier lien était erroné, ou le jeu l'a renuméroté). Le retrait ou le renommage nécessitent des étapes ultérieures.
-  unfound: "{tag} n'a pas été trouvé dans le jeu, il n'est donc pas mesuré (Stats et course au Top 4). S'il a changé son tag dans le jeu, tapez le nouveau et le site le suivra."
+  mismatch_relink_help: Uniquement si {got} est vraiment l'alliance que le site désigne (le premier lien était erroné ou le jeu l'a renumérotée). Le retrait ou le renommage nécessitent des étapes ultérieures.
+  unfound: "{tag} n'a pas été trouvé dans le jeu et n'est donc pas mesuré (Stats et course au Top 4). S'il a changé de tag dans le jeu, tapez le nouveau et le site le suivra."
   unfound_now: Son tag actuel dans le jeu
   unfound_placeholder: ex. Arch
   unfound_link: Lier
   unfound_checking: Vérification avec le jeu...
-  unfound_left: "{left} sur {max} liens restants aujourd'hui (chaque demande interroge le jeu une fois)"
-  pending_title: En attente d'examen
+  unfound_left: "{left} liens sur {max} restants aujourd'hui (chaque opération interroge le jeu une fois)"
+  pending_title: En attente de révision
   pending_none: Aucune image d'alliance en attente.
-  sent_by: Envoyé par {name}, {when}
+  sent_by: Envoyé par {name}, le {when}
   race_title: Course au Top 4
-  race_none: Aucune course mesurée pour le moment.
-  race_progress: "{n} sur 3 jours de Duel mesurés jusqu'à présent."
-  race_finished: 'Les 3 jours ont été mesurés : les résultats sont dans la direction du NAP.'
+  race_none: Aucune course mesurée pour l'instant.
+  race_progress: "{n} jour(s) sur 3 du Duel mesuré(s) jusqu'à présent."
+  race_finished: '3 jours mesurés : les résultats sont disponibles auprès de la direction NAP.'
   race_missing: 'Non mesuré : {tags}'
-  race_more: Tableau complet sur la page des Règles
-  quota_title: Requêtes du tracker
-  quota_help: Le Last Asylum Tracker autorise 1 000 requêtes par jour, recommençant à 00:00 UTC. Le chiffre ci-dessous est le dernier fourni par le tracker au site, donc l'afficher ne coûte rien ; vérifier maintenant coûte une requête.
+  race_more: Tableau complet sur la page des règles
+  quota_title: Requêtes du Tracker
+  quota_help: Le Last Asylum Tracker autorise 1 000 requêtes par jour, réinitialisées à 00:00 UTC. Le chiffre ci-dessous est le dernier fourni au site ; cela ne coûte donc rien à afficher ; vérifier maintenant coûte une requête.
   quota_check: Vérifier maintenant
   quota_used: utilisé aujourd'hui
   quota_failed: Le tracker n'a pas pu être contacté.
   quota_as_of: Au {when}
   quota_none: Le site n'a encore rien demandé au tracker aujourd'hui.
-  quota_resets: Recommence dans {time}
+  quota_resets: Réinitialisation dans {time}
   usage_title: Utilisation
   usage_automation: Automatisation
-  usage_automation_help: Instantané des Stats quotidiennes et course au Top 4
+  usage_automation_help: Instantané quotidien des Stats et course au Top 4
   usage_alliance: Outils d'alliance
   usage_alliance_help: Tableaux de bord, liste des membres, nominations
   usage_public: Pages publiques
   usage_public_help: Cartes de classement sur la page Alliance
-  usage_steward: Outils de gestion
+  usage_steward: Outils de l'Intendant
   usage_steward_help: Recherches de joueurs, rafraîchissements de carte et vérifications d'utilisation
+  usage_migration: Outil de migration
+  usage_migration_help: Candidatures et recherches de liste noire
   usage_other: Autre
   usage_other_help: Tout ce qui n'est pas étiqueté
   usage_unrecorded: Non enregistré
-  usage_unrecorded_help: Compté par le tracker, pas encore enregistré ici (chaque serveur sauvegarde toutes les quelques minutes)
-  usage_none: Aucune requête notée pour le moment aujourd'hui.
+  usage_unrecorded_help: Compté par le tracker, pas encore sauvegardé ici (chaque serveur enregistre toutes les quelques minutes)
+  usage_none: Aucune requête notée pour aujourd'hui.
 sheet_list:
-  intro: Indiquez le site où se trouve la liste dans le Google Sheet de votre alliance (partagé en "Tous les utilisateurs disposant du lien peuvent consulter"). Il sera mémorisé pour la prochaine fois.
+  intro: Indiquez au site où se trouve la liste dans le Google Sheet de votre alliance (partagé en "Tous les utilisateurs disposant du lien peuvent lire"). Ceci sera mémorisé pour la prochaine fois.
   link_label: Lien Google Sheet
   open: Ouvrir la feuille
   not_sheet: Collez le lien d'un Google Sheet (https://docs.google.com/spreadsheets/…).
   finding_tabs: Recherche des onglets de la feuille…
   loading: Chargement…
   tab: Onglet
-  grid_help: Faites glisser sur la liste, en incluant la ligne d'en-tête. Sur téléphone, appuyez sur la première cellule, puis la dernière.
+  grid_help: Faites glisser sur la liste, incluant la ligne d'en-têtes. Sur mobile, appuyez sur la première cellule, puis sur la dernière.
   tap_second: Appuyez maintenant sur le coin opposé de la liste.
-  grid_more: Seules les 200 premières lignes et 60 premières colonnes sont affichées ici.
-  duel_tools: 'Onglet Duel d''Alliances "{tab}" trouvé : il est sélectionné pour vous. Appuyez sur "Utiliser cette liste" si cela semble correct.'
+  grid_more: Seules les 200 premières lignes et 60 colonnes sont affichées ici.
+  duel_tools: 'Onglet Outils de Duel "{tab}" trouvé : il est sélectionné pour vous. Appuyez sur "Utiliser cette liste" si cela semble correct.'
   range: 'Cellules : {range}'
-  to_bottom: Continuer la lecture jusqu'au bas de la feuille (pour une liste qui s'agrandit)
+  to_bottom: Continuer la lecture jusqu'en bas de la feuille (pour une liste qui s'agrandit)
   role_name: Noms
-  role_id: ID de joueur
+  role_id: IDs de joueur
   role_score: Scores
   role_points: Points
   none: "— aucun —"
-  preview: 'Les premiers joueurs dedans :'
-  no_rows: Pas encore de noms sous les en-têtes.
+  preview: 'Les premiers joueurs :'
+  no_rows: Aucun nom sous les en-têtes pour l'instant.
   use: Utiliser cette liste
   saving: Vérification de la liste avec Google…
   pick_first: Faites glisser sur la liste dans la grille d'abord.
-  change: Où se trouve la liste dans votre feuille
+  extras: 'Autres colonnes à afficher (jusqu''à {max}) :'
+  extras_full: Au maximum {max} autres colonnes.
+  change: Emplacement de la liste dans votre feuille
   linked: "{tab}, cellules {range}"
 user_dashboard:
   link_fills: Même remplissage sur tout
@@ -1525,3 +1529,75 @@ user_dashboard:
   updating_default: Mise à jour par défaut…
   default_updated: Valeur par défaut du site mise à jour.
   default_update_failed: Impossible de mettre à jour la valeur par défaut du site.
+migration:
+  title: Migration de serveur
+  intro: Joueurs postulant pour notre serveur et joueurs indésirables. Chaque tableau lit un Google Sheet que vous maintenez et ajoute les détails de jeu de chaque joueur depuis le Last Asylum Tracker. Il se rafraîchit automatiquement une fois par jour.
+  usage: 'Requêtes Tracker utilisées par cet outil aujourd''hui : {used} sur {max}.'
+  no_tracker: Le Last Asylum Tracker n'est pas configuré ici, les joueurs ne peuvent donc pas être recherchés.
+  loading: Chargement…
+  table_applications: Candidatures
+  table_blacklist: Liste noire
+  players_one: "{count} joueur"
+  players_other: "{count} joueurs"
+  not_linked: aucune feuille liée
+  link_intro: 'Liez la feuille source : choisissez l''onglet et les cellules, la colonne des noms et celle des IDs de joueur (les joueurs sont recherchés par ID), puis cochez les autres colonnes à afficher, comme les notes ou statut accepté/refusé. Jusqu''à {max} joueurs.'
+  search: Rechercher noms, IDs, notes…
+  refresh: Rafraîchir
+  settings: Feuille & colonnes
+  status: Feuille "{tab}" {range} · lecture {sheet} · joueurs recherchés {players}
+  refresh_left_one: "{count} rafraîchissement restant aujourd'hui"
+  refresh_left_other: "{count} rafraîchissements restants aujourd'hui"
+  refresh_none_left: aucun rafraîchissement restant aujourd'hui
+  refresh_at: prochain rafraîchissement à partir de {time}
+  refresh_running: rafraîchissement en cours…
+  sheet_error: 'La feuille n''a pas pu être lue, la dernière copie est affichée : {error}'
+  looking_up: Lecture de la feuille et recherche des joueurs…
+  looking_up_left_one: Recherche des joueurs… {count} restant.
+  looking_up_left_other: Recherche des joueurs… {count} restants.
+  looking_up_stopped_one: Arrêté avec {count} joueur non recherché (quotidien du tracker épuisé ou occupé). Le rafraîchissement quotidien le prendra en compte.
+  looking_up_stopped_other: Arrêté avec {count} joueurs non recherchés (quotidien du tracker épuisé ou occupé). Le rafraîchissement quotidien les prendra en compte.
+  looked_up: À jour.
+  player: Joueur
+  listed_as: listé comme {name}
+  no_id: Aucun ID de joueur dans la feuille
+  not_found: 'Introuvable dans le jeu : vérifiez l''ID'
+  not_read: Pas encore recherché
+  no_alliance: Aucune alliance
+  online: En ligne
+  none_match: Aucun joueur ne correspond.
+  no_rows: Aucun joueur dans la feuille pour l'instant.
+  sheet_title: Feuille
+  sheet_now: '"{tab}", cellules {range} · liée par {by}, le {when}'
+  sheet_change: Changer de feuille ou de colonnes
+  sheet_unlink: Dissocier
+  unlink_confirm: Dissocier la feuille {table} ? Le tableau se videra et ne sera plus partagé ; la feuille elle-même n'est pas modifiée.
+  columns_title: Colonnes
+  columns_help: Ordonnez les colonnes du tableau. Cocher "Officiers" affiche une colonne aux officiers des alliances avec lesquelles le tableau est partagé ; les autres restent pour les Intendants.
+  always_first: toujours en premier
+  from_sheet: feuille
+  officers: Officiers
+  officers_help: Afficher cette colonne aux officiers lorsque le tableau est partagé
+  move_up: Déplacer vers le haut
+  move_down: Déplacer vers le bas
+  remove: Supprimer la colonne
+  add_column: Ajouter une colonne
+  add_pick: Choisir…
+  save_columns: Enregistrer les colonnes
+  undo_columns: Annuler les modifications
+  columns_saved: Colonnes enregistrées.
+  f_alliance: Alliance
+  f_server: Serveur
+  f_power: Puissance
+  f_kills: Éliminations
+  f_level: Sanctuaire
+  f_mightRank: Rang de puissance
+  f_killsRank: Rang d'éliminations
+  f_heroesRank: Rang des héros
+  f_history: Anciens noms
+  f_firstSeen: Vu la première fois
+  f_vip: VIP
+  f_online: En ligne
+  f_lastSeen: Vu pour la dernière fois
+  f_position: Position
+  f_shield: Bouclier
+  f_language: Langue

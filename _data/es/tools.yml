@@ -1188,31 +1188,31 @@ stats:
   show_hide: Toca una alianza para mostrar u ocultar su línea.
   credit_before: Números de la
 steward:
-  skins_title: Skins del Santuario
-  skins_line: "{players} jugadores NAP · {with_skin} con skin · {never} nunca comprobados · {last_day} comprobados en el último día · comprobación más antigua hace {days} días"
+  skins_title: Aspectos del Santuario
+  skins_line: "{players} jugadores NAP · {with_skin} con aspecto · {never} nunca comprobado · {last_day} comprobado en el último día · comprobación más antigua hace {days} días"
   skins_night: 'Anoche ({day}): {used} de {budget} búsquedas utilizadas.'
-  skins_no_night: Aún no se ha ejecutado ninguna recopilación nocturna.
+  skins_no_night: No se ha ejecutado ninguna recopilación nocturna todavía.
   tidy_title: 'IDs de Alianza: limpieza'
-  tidy_help: 'Todo se almacena ahora por ID de alianza. Los cambios dejaron {gist} archivos de copia de seguridad y {dashboards} archivos de dashboard antiguos en el Gist. Elimínalos cuando estés satisfecho: el Gist conserva sus revisiones anteriores. Se conservan los archivos de copia de seguridad de Stats {stats} (el almacenamiento Blob no tiene revisiones).'
-  tidy_button: Eliminar copias de seguridad
-  tidy_confirm: "¿Eliminar las copias de seguridad de los movimientos de IDs de alianza?"
-  tidy_done: 'Eliminados: {gist} archivos de copia de seguridad y {dashboards} archivos de dashboard antiguos. Las copias de seguridad de Stats se mantienen.'
+  tidy_help: 'Todo se almacena por ID de alianza ahora. Los movimientos dejaron {gist} archivos de respaldo y {dashboards} archivos de panel antiguos en el Gist. Elimínalos una vez que estés satisfecho: el Gist mantiene sus revisiones anteriores. Los archivos de respaldo de Stats {stats} se conservan (el almacenamiento Blob no tiene revisiones).'
+  tidy_button: Eliminar respaldos
+  tidy_confirm: "¿Eliminar los respaldos de los cambios de ID de alianza?"
+  tidy_done: 'Eliminados: {gist} archivos de respaldo y {dashboards} archivos de panel antiguos. Los respaldos de Stats se conservan.'
   roster_title: Configuración de alianza
-  roster_pick: Elige una alianza para editar...
+  roster_pick: Elige una alianza para editar…
   roster_search: Buscar una alianza
   roster_off_map: fuera del mapa
   roster_retired: retirado
-  rename_help: Renombrar cambia la etiqueta en todas partes a la vez (su historial, eventos, imágenes, dashboards y Stats permanecen con ella). Las páginas públicas muestran "anteriormente [OLD]" durante 30 días.
-  roster_was: era [{tag}] hasta {until}
+  rename_help: Cambiar el nombre actualiza la etiqueta en todas partes (su historial, eventos, imágenes, paneles y Stats se mantienen). Las páginas públicas muestran "anteriormente [OLD]" durante 30 días.
+  roster_was: era [{tag}] hasta el {until}
   rename_placeholder: Nueva etiqueta
   tag_label: Etiqueta
   name_label: Nombre
   name_button: Guardar nombre
   name_saved: Nombre guardado.
   images_title: Imágenes
-  images_help: Tus subidas aquí se publican al instante, sin revisión previa. Las subidas de los líderes aún llegan a ti para su revisión.
+  images_help: Tus subidas aquí se publican al instante, sin revisión previa. Las subidas propias de los líderes aún llegan a ti para su revisión.
   rename_button: Renombrar
-  rename_confirm: "¿Renombrar [{from}] a [{to}]? Cada página mostrará la nueva etiqueta de inmediato."
+  rename_confirm: "¿Renombrar [{from}] a [{to}]? Cada página muestra la nueva etiqueta al instante."
   rename_one_click: Renombrar [{old}] a [{now}]
   swap_title: 'Intercambiar etiquetas con:'
   swap_button: Intercambiar etiquetas
@@ -1223,24 +1223,24 @@ steward:
   retired_title: Alianzas retiradas ({n})
   unretire_button: Recuperar
   roster_saved: Guardado.
-  newtag: "{tag} es nueva en el mapa. ¿Es una alianza que el sitio ya conocía, renombrada o de vuelta en el mapa? Hasta que respondas, no empieza con nada de ellos, y a los miembros de la antigua alianza se les pedirá que inicien sesión de nuevo."
+  newtag: "{tag} es nueva en el mapa. ¿Es una alianza que el sitio ya conocía, renombrada o de vuelta en el mapa? Hasta que no respondas, no tendrá ninguno de sus datos y se pedirá a los miembros de la antigua alianza que vuelvan a iniciar sesión."
   newtag_same: 'Misma alianza que:'
-  newtag_new: Es una nueva alianza
-  newtag_link: Vincular
+  newtag_new: Es una alianza nueva
+  newtag_link: Enlace
   page_title: Herramientas de Administrador
   intro: 'Herramientas para Administradores de Reino: qué está esperando por ti y una búsqueda de jugadores en vivo.'
-  loading: Cargando...
+  loading: Cargando…
   sign_in: Iniciar sesión con Discord
   sign_in_needed: Inicia sesión con Discord para abrir las herramientas de Administrador.
   stewards_only: Solo los Administradores de Reino pueden abrir las herramientas de Administrador.
   lookup_title: Búsqueda de jugadores
-  lookup_help: 'Cualquier jugador, en vivo desde el juego: su alianza, números y nombres y alianzas anteriores. Escribe un ID de jugador o un nombre para encontrar el ID de un jugador NAP.'
+  lookup_help: 'Cualquier jugador, en vivo desde el juego: su alianza, estadísticas, nombres anteriores y alianzas. Escribe un ID de jugador, o un nombre para encontrar el ID de un jugador NAP.'
   lookup_placeholder: ID de jugador, o nombre de un jugador NAP
   lookup_go: Buscar
-  lookup_id_needed: Escribe un ID de jugador (el número en su perfil) o elige un jugador NAP de los nombres encontrados.
+  lookup_id_needed: Escribe un ID de jugador (el número en su perfil), o elige un jugador NAP de los nombres encontrados.
   lookups_left: "{left} de {max} búsquedas en vivo restantes hoy (compartidas por todos los Administradores)."
-  looking: Consultando al juego...
-  name_none: No hay ningún jugador NAP con ese nombre. Para cualquier otro, utiliza su ID de jugador.
+  looking: Preguntando al juego…
+  name_none: No hay ningún jugador NAP con ese nombre. Para cualquier otro, usa su ID de jugador.
   no_alliance: Sin alianza
   server: Servidor {n}
   online: En línea ahora
@@ -1257,74 +1257,78 @@ steward:
   history_none: No se han visto nombres o alianzas anteriores.
   seen_from: desde {when}
   first_seen: Visto por primera vez por el rastreador {when}.
-  renamed: "{old} es ahora {now} en el juego. Todavía se mide (Stats y la carrera de los 4 mejores) por el número del juego para ella, pero el sitio todavía la llama {old}."
+  renamed: "{old} es ahora {now} en el juego. Todavía es medido (Stats y la carrera por el Top 4) por el número del juego para ella, pero el sitio todavía la llama {old}."
   renamed_fix: Renómbrala en el planificador de Alianza
-  test_copy: "🧪 Sitio de prueba: sus datos fueron copiados desde el sitio en vivo {when} (/devupdate en Discord hace una copia nueva)."
-  test_copy_none: "🧪 Sitio de prueba: sus datos aún no se han copiado desde el sitio en vivo. Ejecuta /devupdate en Discord para obtener una copia nueva."
-  mismatch: "{tag} en el juego responde ahora con una alianza diferente: {got}. El sitio sigue midiendo la alianza que conoce como {tag} ({known}) por el número del juego para ella, y no cuenta la nueva como tal."
-  mismatch_relink: 'Es la misma alianza: revincular'
-  mismatch_relink_help: Solo si {got} es realmente la alianza a la que se refiere el sitio (el primer enlace fue incorrecto o el juego la renumeró). Retirar o renombrar conlleva pasos posteriores.
-  unfound: "{tag} no se encontró en el juego, por lo que no se está midiendo (Stats y la carrera de los 4 mejores). Si cambió su etiqueta en el juego, escribe la nueva y el sitio la seguirá."
+  test_copy: "🧪 Sitio de prueba: sus datos fueron copiados del sitio en vivo {when} (/devupdate en Discord hace una copia nueva)."
+  test_copy_none: "🧪 Sitio de prueba: sus datos aún no han sido copiados del sitio en vivo. Ejecuta /devupdate en Discord para una copia nueva."
+  mismatch: "{tag} en el juego ahora responde con una alianza diferente: {got}. El sitio mantiene la medición de la alianza que conoce como {tag} ({known}) por el número del juego para ella, y no cuenta a la nueva como tal."
+  mismatch_relink: 'Es la misma alianza: volver a enlazar'
+  mismatch_relink_help: Solo si {got} realmente es la alianza a la que se refiere el sitio (el primer enlace estaba mal, o el juego la renumeró). Retirar o renombrar vienen con pasos posteriores.
+  unfound: "{tag} no se encontró en el juego, por lo que no está siendo medida (Stats y la carrera por el Top 4). Si cambió su etiqueta en el juego, escribe la nueva y el sitio la seguirá."
   unfound_now: Su etiqueta en el juego ahora
   unfound_placeholder: ej. Arch
-  unfound_link: Vincular
+  unfound_link: Enlace
   unfound_checking: Comprobando con el juego...
   unfound_left: "{left} de {max} enlaces restantes hoy (cada uno pregunta al juego una vez)"
   pending_title: Esperando revisión
   pending_none: No hay imágenes de alianza esperando.
   sent_by: Enviado por {name}, {when}
-  race_title: Carrera de los 4 mejores
+  race_title: Carrera por el Top 4
   race_none: Aún no se ha medido ninguna carrera.
   race_progress: "{n} de 3 días de Duelo medidos hasta ahora."
-  race_finished: '3 días medidos: los resultados están en el liderazgo de NAP.'
-  race_missing: 'No medidos: {tags}'
+  race_finished: '3 días medidos: los resultados están en el liderazgo NAP.'
+  race_missing: 'No medido: {tags}'
   race_more: Tabla completa en la página de Reglas
   quota_title: Solicitudes del rastreador
-  quota_help: Last Asylum Tracker permite 1.000 solicitudes al día, reiniciando a las 00:00 UTC. La cifra de abajo es la última que el rastreador dio al sitio, por lo que no cuesta nada mostrarla; comprobar ahora cuesta una solicitud.
+  quota_help: El Last Asylum Tracker permite 1,000 solicitudes al día, comenzando de nuevo a las 00:00 UTC. La cifra de abajo es la última que el rastreador dio al sitio, por lo que no cuesta nada mostrarla; comprobar ahora cuesta una solicitud.
   quota_check: Comprobar ahora
   quota_used: usado hoy
-  quota_failed: No se pudo contactar con el rastreador.
+  quota_failed: No se pudo contactar al rastreador.
   quota_as_of: A fecha de {when}
   quota_none: El sitio aún no ha pedido nada al rastreador hoy.
-  quota_resets: Se reinicia en {time}
+  quota_resets: Comienza de nuevo en {time}
   usage_title: Qué los utilizó
   usage_automation: Automatización
-  usage_automation_help: Instantánea diaria de Stats y carrera de los 4 mejores
-  usage_alliance: Herramientas de alianza
-  usage_alliance_help: Dashboards, roster, nominaciones
+  usage_automation_help: Instantánea de Stats diaria y carrera por el Top 4
+  usage_alliance: Herramientas de Alianza
+  usage_alliance_help: Paneles, lista de miembros, nominaciones
   usage_public: Páginas públicas
   usage_public_help: Tarjetas de posiciones en la página de Alianza
   usage_steward: Herramientas de Administrador
-  usage_steward_help: Búsquedas de jugadores, actualizaciones de mapas y comprobaciones de uso
+  usage_steward_help: Búsquedas de jugadores, actualizaciones de mapa y comprobaciones de uso
+  usage_migration: Herramienta de migración
+  usage_migration_help: Solicitudes y búsquedas de lista negra
   usage_other: Otro
   usage_other_help: Cualquier cosa no etiquetada
   usage_unrecorded: No registrado
   usage_unrecorded_help: Contado por el rastreador, aún no guardado aquí (cada servidor guarda cada pocos minutos)
-  usage_none: Aún no se han notado solicitudes hoy.
+  usage_none: No hay solicitudes registradas todavía hoy.
 sheet_list:
-  intro: Muestra el sitio donde se encuentra la lista en la Hoja de Google de tu alianza (compartida como "Cualquier persona con el enlace puede ver"). Se recordará para la próxima vez.
-  link_label: Enlace de Hoja de Google
+  intro: Muestra al sitio dónde está la lista en la Hoja de Cálculo de Google de tu alianza (compartida como "Cualquier persona con el enlace puede leer"). Se recordará para la próxima vez.
+  link_label: Enlace a Hoja de Cálculo de Google
   open: Abrir hoja
-  not_sheet: Pega el enlace a una Hoja de Google (https://docs.google.com/spreadsheets/…).
-  finding_tabs: Buscando las pestañas de la hoja…
+  not_sheet: Pega el enlace a una Hoja de Cálculo de Google (https://docs.google.com/spreadsheets/…).
+  finding_tabs: Encontrando las pestañas de la hoja…
   loading: Cargando…
   tab: Pestaña
-  grid_help: Arrastra sobre la lista, incluyendo su fila de encabezados. En un teléfono, toca la primera celda y luego la última.
+  grid_help: Arrastra sobre la lista, incluida su fila de encabezados. En un teléfono, toca la primera celda y luego la última.
   tap_second: Ahora toca la esquina opuesta de la lista.
   grid_more: Solo se muestran aquí las primeras 200 filas y 60 columnas.
-  duel_tools: 'Se encontró la pestaña de Herramientas de Duelo "{tab}": ha sido elegida para ti. Pulsa "Usar esta lista" si parece correcta.'
+  duel_tools: 'Encontrada la pestaña de Duelo de Alianzas "{tab}": está seleccionada para ti. Presiona "Usar esta lista" si parece correcta.'
   range: 'Celdas: {range}'
-  to_bottom: Seguir leyendo hasta el final de la hoja (para una lista que crece)
+  to_bottom: Seguir leyendo hasta la parte inferior de la hoja (para una lista que crece)
   role_name: Nombres
   role_id: IDs de jugador
   role_score: Puntuaciones
   role_points: Puntos
   none: "— ninguno —"
   preview: 'Los primeros jugadores en ella:'
-  no_rows: Todavía no hay nombres bajo los encabezados.
+  no_rows: Aún no hay nombres bajo los encabezados.
   use: Usar esta lista
   saving: Comprobando la lista con Google…
-  pick_first: Arrastra primero sobre la lista en la cuadrícula.
+  pick_first: Arrastra sobre la lista en la cuadrícula primero.
+  extras: 'Otras columnas para mostrar (hasta {max}):'
+  extras_full: Como máximo {max} otras columnas.
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
 user_dashboard:
@@ -1525,3 +1529,75 @@ user_dashboard:
   updating_default: Actualizando predeterminado...
   default_updated: Predeterminado del sitio actualizado.
   default_update_failed: No se pudo actualizar el predeterminado del sitio.
+migration:
+  title: Migración de servidor
+  intro: Jugadores que solicitan mudarse a nuestro servidor y jugadores que no son bienvenidos. Cada tabla lee una Hoja de Cálculo de Google que mantienes y añade los detalles del juego de cada jugador desde el Last Asylum Tracker. Se actualiza sola una vez al día.
+  usage: 'Solicitudes al rastreador por esta herramienta hoy: {used} de {max}.'
+  no_tracker: El Last Asylum Tracker no está configurado aquí, por lo que no se pueden buscar jugadores.
+  loading: Cargando…
+  table_applications: Solicitudes
+  table_blacklist: Lista negra
+  players_one: "{count} jugador"
+  players_other: "{count} jugadores"
+  not_linked: aún no hay hoja
+  link_intro: 'Enlaza la hoja de la que proviene esta tabla: elige la pestaña y las celdas, la columna de nombres y la columna de IDs de jugador (los jugadores se buscan por ID), luego marca cualquier otra columna para mostrar, como notas o aceptado/rechazado. Hasta {max} jugadores.'
+  search: Buscar nombres, IDs, notas…
+  refresh: Actualizar
+  settings: Hoja y columnas
+  status: Hoja "{tab}" {range} · leída {sheet} · jugadores buscados {players}
+  refresh_left_one: "{count} actualización restante hoy"
+  refresh_left_other: "{count} actualizaciones restantes hoy"
+  refresh_none_left: no quedan actualizaciones hoy
+  refresh_at: próxima actualización a partir de las {time}
+  refresh_running: actualizando…
+  sheet_error: 'No se pudo leer la hoja, así que se muestra la última copia: {error}'
+  looking_up: Leyendo la hoja y buscando jugadores…
+  looking_up_left_one: Buscando jugadores… {count} restante.
+  looking_up_left_other: Buscando jugadores… {count} restantes.
+  looking_up_stopped_one: Detenido con {count} jugador no buscado (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria lo recogerá.
+  looking_up_stopped_other: Detenido con {count} jugadores no buscados (la cuota diaria del rastreador se agotó, o está ocupado). La actualización diaria los recogerá.
+  looked_up: Al día.
+  player: Jugador
+  listed_as: listado como {name}
+  no_id: Sin ID de jugador en la hoja
+  not_found: 'No encontrado en el juego: comprueba el ID'
+  not_read: Aún no buscado
+  no_alliance: Sin alianza
+  online: En línea
+  none_match: No hay jugadores coincidentes.
+  no_rows: Aún no hay jugadores en la hoja.
+  sheet_title: Hoja
+  sheet_now: '"{tab}", celdas {range} · enlazada por {by}, {when}'
+  sheet_change: Cambiar hoja o columnas
+  sheet_unlink: Desenlazar
+  unlink_confirm: "¿Desenlazar la hoja de {table}? La tabla se vacía y deja de compartirse; la hoja en sí no se toca."
+  columns_title: Columnas
+  columns_help: Ordena las columnas de la tabla. Marcar Oficiales muestra una columna a los oficiales de las alianzas con las que se comparte la tabla; el resto permanece para los Administradores.
+  always_first: siempre primero
+  from_sheet: hoja
+  officers: Oficiales
+  officers_help: Mostrar esta columna a oficiales cuando la tabla se comparte
+  move_up: Mover arriba
+  move_down: Mover abajo
+  remove: Eliminar columna
+  add_column: Añadir columna
+  add_pick: Elegir…
+  save_columns: Guardar columnas
+  undo_columns: Deshacer cambios
+  columns_saved: Columnas guardadas.
+  f_alliance: Alianza
+  f_server: Servidor
+  f_power: Poder
+  f_kills: Bajas
+  f_level: Santuario
+  f_mightRank: Rango de Poder
+  f_killsRank: Rango de Bajas
+  f_heroesRank: Rango de Héroes
+  f_history: Nombres anteriores
+  f_firstSeen: Visto por primera vez
+  f_vip: VIP
+  f_online: En línea
+  f_lastSeen: Visto por última vez
+  f_position: Posición
+  f_shield: Escudo
+  f_language: Idioma

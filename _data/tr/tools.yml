@@ -1189,20 +1189,20 @@ stats:
   credit_before: 'Veriler şuradan:'
 steward:
   skins_title: Sığınak görünümleri
-  skins_line: "{players} NAP oyuncusu · {with_skin} görünüm sahibi · {never} hiç kontrol edilmedi · {last_day} son gün içinde kontrol edildi · en eski kontrol {days} gün önce"
-  skins_night: 'Dün gece ({day}): {budget} sorgulama hakkından {used} adedi kullanıldı.'
-  skins_no_night: Henüz gece verisi toplanmadı.
-  tidy_title: 'İttifak kimlikleri: temizlik'
-  tidy_help: 'Artık her şey ittifak kimliğine göre depolanıyor. Bu taşıma işlemi Gist içinde {gist} yedek dosyası ve {dashboards} eski panel dosyası bıraktı. Memnun kaldığınızda bunları silebilirsiniz: Gist eski revizyonlarını tutmaya devam eder. {stats} İstatistik yedek dosyaları tutulmaya devam eder (Blob deposunda revizyon bulunmaz).'
+  skins_line: "{players} NAP oyuncusu · {with_skin} görünümü olan · {never} hiç kontrol edilmedi · {last_day} son gün içinde kontrol edildi · en eski kontrol {days} gün önce"
+  skins_night: 'Dün gece ({day}): {budget} sorgudan {used} tanesi kullanıldı.'
+  skins_no_night: Henüz gece toplama işlemi çalıştırılmadı.
+  tidy_title: 'İttifak Kimlikleri: temizlik'
+  tidy_help: 'Her şey artık İttifak Kimliği ile saklanıyor. Taşınma işlemi Gist içinde {gist} yedek dosyası ve {dashboards} eski panel dosyası bıraktı. Memnun kaldığınızda bunları silin: Gist önceki revizyonlarını tutmaya devam eder. {stats} İstatistik yedek dosyaları korunur (Blob deposunda revizyon yoktur).'
   tidy_button: Yedekleri sil
-  tidy_confirm: İttifak kimliği taşıma yedekleri silinsin mi?
-  tidy_done: 'Silinen: {gist} yedek dosyası ve {dashboards} eski panel dosyası. İstatistik yedekleri tutuldu.'
+  tidy_confirm: İttifak Kimliği taşıma yedekleri silinsin mi?
+  tidy_done: 'Silindi: {gist} yedek dosyası ve {dashboards} eski panel dosyası. İstatistik yedekleri korundu.'
   roster_title: İttifak ayarları
-  roster_pick: Düzenlemek için bir ittifak seçin…
+  roster_pick: Düzenlenecek bir ittifak seçin…
   roster_search: Bir ittifak bulun
   roster_off_map: harita dışı
   roster_retired: emekli
-  rename_help: Yeniden adlandırma, etiketi her yerde aynı anda değiştirir (geçmişi, etkinlikleri, resimleri, panelleri ve İstatistikleri onunla birlikte kalır). Genel sayfalarda 30 gün boyunca "eskiden [OLD]" ibaresi görünür.
+  rename_help: Yeniden adlandırma, etiketi her yerde aynı anda değiştirir (geçmişi, etkinlikleri, resimleri, panelleri ve İstatistikleri onunla kalır). Halka açık sayfalar 30 gün boyunca "eskiden [OLD]" ifadesini gösterir.
   roster_was: "{until} tarihine kadar [{tag}] idi"
   rename_placeholder: Yeni etiket
   tag_label: Etiket
@@ -1210,37 +1210,37 @@ steward:
   name_button: İsmi kaydet
   name_saved: İsim kaydedildi.
   images_title: Resimler
-  images_help: Buraya yüklediğiniz resimler, onay gerektirmeden hemen yayına girer. Liderlerin kendi yükledikleri resimler hala incelemeniz için size gelir.
+  images_help: Buraya yükledikleriniz inceleme sonrası olmadan anında yayına girer. Liderlerin kendi yükledikleri yine size inceleme için gelir.
   rename_button: Yeniden adlandır
   rename_confirm: "[{from}] etiketi [{to}] olarak değiştirilsin mi? Her sayfa yeni etiketi anında gösterir."
   rename_one_click: "[{old}] etiketini [{now}] olarak değiştir"
-  swap_title: 'Etiketleri şununla takas et:'
-  swap_button: Etiketleri takas et
-  swap_confirm: "[{a}] ve [{b}] etiketleri takas edilsin mi?"
-  off_map_title: 'Haritadan kaldırıldı (İttifak planlayıcısında):'
+  swap_title: 'Etiketleri şununla değiş tokuş yap:'
+  swap_button: Etiketleri değiştir
+  swap_confirm: "[{a}] ve [{b}] etiketleri değiştirilsin mi?"
+  off_map_title: 'Haritadan kaldırıldı (İttifak planlayıcıda):'
   retire_button: Emekli et
-  retire_confirm: "[{tag}] emekli edilsin mi? Geçmişiyle birlikte saklanır (aşağıdaki emekli ittifaklar bölümünde) ve geri getirilebilir."
+  retire_confirm: "[{tag}] emekli edilsin mi? Geçmişiyle birlikte saklanır (aşağıdaki emekli ittifaklar) ve geri getirilebilir."
   retired_title: Emekli ittifaklar ({n})
   unretire_button: Geri getir
   roster_saved: Kaydedildi.
-  newtag: "{tag} haritada yeni. Bu sitenin zaten bildiği, yeniden adlandırılmış veya haritaya geri dönmüş bir ittifak mı? Siz cevap verene kadar, onların hiçbir verisiyle başlamaz ve eski ittifakın üyelerinden tekrar giriş yapmaları istenir."
+  newtag: "{tag} haritada yeni. Site tarafından zaten bilinen, yeniden adlandırılmış veya haritaya geri dönmüş bir ittifak mı? Siz cevap verene kadar, onların hiçbir verisi olmadan başlar ve eski ittifakın üyelerinden tekrar giriş yapmaları istenir."
   newtag_same: 'Şununla aynı ittifak:'
   newtag_new: Bu yeni bir ittifak
   newtag_link: Bağla
-  page_title: Steward Araçları
-  intro: 'Krallık Stewardları için araçlar: sizi nelerin beklediği ve canlı oyuncu sorgulama.'
+  page_title: Kraliyet Görevlisi Araçları
+  intro: 'Kraliyet Görevlileri için araçlar: sizi neyin beklediği ve canlı oyuncu sorgulama.'
   loading: Yükleniyor…
   sign_in: Discord ile giriş yap
-  sign_in_needed: Steward araçlarını açmak için Discord ile giriş yapın.
-  stewards_only: Steward araçlarını yalnızca Krallık Stewardları açabilir.
+  sign_in_needed: Kraliyet Görevlisi araçlarını açmak için Discord ile giriş yapın.
+  stewards_only: Sadece Kraliyet Görevlileri bu araçları açabilir.
   lookup_title: Oyuncu sorgulama
-  lookup_help: 'Oyundan canlı olarak herhangi bir oyuncu: ittifakı, sayısal verileri ve önceki isimleri ile ittifakları. Bir oyuncu kimliği yazın veya bir NAP oyuncusunun kimliğini bulmak için bir isim girin.'
-  lookup_placeholder: Oyuncu kimliği veya NAP oyuncusunun ismi
+  lookup_help: 'Oyundan canlı olarak herhangi bir oyuncu: ittifakı, sayıları, önceki isimleri ve ittifakları. Bir oyuncu ID''si veya bir NAP oyuncusunun ID''sini bulmak için ismini yazın.'
+  lookup_placeholder: Oyuncu ID'si veya bir NAP oyuncusunun ismi
   lookup_go: Sorgula
-  lookup_id_needed: Bir oyuncu kimliği (profilindeki numara) yazın veya bulunan isimlerden bir NAP oyuncusu seçin.
-  lookups_left: 'Bugün kalan canlı sorgulama hakkı: {left} / {max} (tüm Stewardlar tarafından paylaşılır).'
+  lookup_id_needed: Bir oyuncu ID'si (profilindeki sayı) yazın veya bulunan isimlerden bir NAP oyuncusu seçin.
+  lookups_left: Bugün kalan {max} canlı sorgudan {left} tanesi kaldı (tüm Kraliyet Görevlileri tarafından paylaşılır).
   looking: Oyuna soruluyor…
-  name_none: Bu isimde bir NAP oyuncusu yok. Diğer herkes için oyuncu kimliğini kullanın.
+  name_none: Bu isimde bir NAP oyuncusu yok. Diğer herkes için oyuncu ID'lerini kullanın.
   no_alliance: İttifak yok
   server: Sunucu {n}
   online: Şu an çevrimiçi
@@ -1252,71 +1252,73 @@ steward:
   vip: VIP
   position: Konum (X, Y)
   language: Dil
-  ranks: 'Krallık sıralaması: #{might} Güç · #{kills} Leş · #{heroes} Kahraman'
+  ranks: 'Krallık sıralaması: #{might} Güç · #{kills} Leş · #{heroes} Kahramanlar'
   history_title: İsimler ve ittifaklar
-  history_none: Daha önce görülmüş bir isim veya ittifak yok.
+  history_none: Daha önceki isimler veya ittifaklar görülmedi.
   seen_from: "{when} tarihinden beri"
-  first_seen: Takipçi tarafından ilk görülme zamanı {when}.
-  renamed: "{old} artık oyunda {now} olarak geçiyor. Oyunun atadığı numarayla ölçülmeye devam ediyor (İstatistikler ve İlk 4 yarışı), ancak site hala ona {old} diyor."
-  renamed_fix: İttifak planlayıcısında yeniden adlandırın
-  test_copy: "🧪 Test sitesi: verileri canlı siteden {when} tarihinde kopyalandı (Discord'da /devupdate yeni bir kopya oluşturur)."
+  first_seen: Takipçi tarafından ilk görülme {when}.
+  renamed: "{old} artık oyunda {now}. Oyunun numarası ile ölçülmeye devam ediyor (İstatistikler ve İlk 4 yarışı), ancak site hala ona {old} diyor."
+  renamed_fix: İttifak planlayıcıda yeniden adlandır
+  test_copy: "🧪 Test sitesi: verileri {when} tarihinde canlı siteden kopyalandı (Discord'da /devupdate yeni bir kopya oluşturur)."
   test_copy_none: "🧪 Test sitesi: verileri henüz canlı siteden kopyalanmadı. Yeni bir kopya için Discord'da /devupdate komutunu çalıştırın."
-  mismatch: 'Oyundaki {tag} şu an farklı bir ittifak veriyor: {got}. Site, {tag} ({known}) olarak bildiği ittifakı oyunun ona atadığı numarayla ölçmeye devam ediyor ve yenisini o olarak saymıyor.'
-  mismatch_relink: 'Bu aynı ittifak: yeniden bağla'
-  mismatch_relink_help: Yalnızca {got} gerçekten sitenin kastettiği ittifak ise (ilk bağlantı yanlışsa veya oyun ittifakı yeniden numaralandırdıysa). Emekli etme veya yeniden adlandırma daha sonraki adımlardır.
-  unfound: "{tag} oyunda bulunamadı, bu yüzden ölçülmüyor (İstatistikler ve İlk 4 yarışı). Eğer oyunda etiketini değiştirdiyse, yenisini yazın ve site onu takip edecektir."
-  unfound_now: Oyundaki güncel etiketi
-  unfound_placeholder: 'Örn: Arch'
+  mismatch: 'Oyundaki {tag} şu an farklı bir ittifakla yanıt veriyor: {got}. Site, {tag} ({known}) olarak bildiği ittifakı oyunun numarasıyla ölçmeye devam ediyor ve yenisini onun yerine saymıyor.'
+  mismatch_relink: 'Aynı ittifak: yeniden bağla'
+  mismatch_relink_help: Yalnızca {got} gerçekten de sitenin kastettiği ittifak ise (ilk bağlantı yanlışsa veya oyun yeniden numaralandırdıysa). Emekli etme veya yeniden adlandırma daha sonraki adımlarla yapılır.
+  unfound: "{tag} oyunda bulunamadı, bu yüzden ölçülmüyor (İstatistikler ve İlk 4 yarışı). Eğer oyunda etiketini değiştirdiyse, yenisini yazın, site onu takip edecektir."
+  unfound_now: Oyundaki etiketi artık
+  unfound_placeholder: ör. Arch
   unfound_link: Bağla
   unfound_checking: Oyunla kontrol ediliyor...
-  unfound_left: 'Bugün kalan bağlantı hakkı: {left} / {max} (her biri oyuna bir kez sorar)'
-  pending_title: İnceleme bekliyor
+  unfound_left: Bugün kalan {max} bağlantıdan {left} tanesi kaldı (her biri oyuna bir kez sorar)
+  pending_title: İnceleme bekleniyor
   pending_none: İnceleme bekleyen ittifak resmi yok.
-  sent_by: "{name} tarafından gönderildi, {when}"
+  sent_by: Gönderen {name}, {when}
   race_title: İlk 4 yarışı
   race_none: Henüz ölçülen bir yarış yok.
-  race_progress: Şu ana kadar 3 Düello gününden {n} kadarı ölçüldü.
+  race_progress: 3 Düellodan {n} günü ölçüldü.
   race_finished: '3 günün tamamı ölçüldü: sonuçlar NAP liderliğinde.'
-  race_missing: 'Ölçülmeyenler: {tags}'
-  race_more: Tam tablo Kurallar sayfasında
+  race_missing: 'Ölçülmedi: {tags}'
+  race_more: Kurallar sayfasında tam tablo
   quota_title: Takipçi istekleri
-  quota_help: Last Asylum Tracker günlük 1.000 isteğe izin verir, sıfırlanma UTC 00:00'da gerçekleşir. Aşağıdaki rakam takipçinin siteye verdiği son değerdir, bu yüzden görüntülemek ücretsizdir; şu an kontrol etmek bir istek harcar.
+  quota_help: Last Asylum Tracker günde 1.000 isteğe izin verir, 00:00 UTC'de sıfırlanır. Aşağıdaki rakam takipçinin siteye verdiği son rakamdır, bu yüzden göstermek bir maliyeti yoktur; şimdi kontrol etmek bir istek harcar.
   quota_check: Şimdi kontrol et
   quota_used: bugün kullanıldı
   quota_failed: Takipçiye ulaşılamadı.
   quota_as_of: "{when} itibarıyla"
   quota_none: Site bugün takipçiye henüz bir şey sormadı.
-  quota_resets: "{time} sonra sıfırlanır"
+  quota_resets: "{time} içinde sıfırlanır"
   usage_title: Neler harcadı
   usage_automation: Otomasyon
-  usage_automation_help: Günlük İstatistik anlık görüntüsü ve İlk 4 yarışı
+  usage_automation_help: Günlük İstatistikler anlık görüntüsü ve İlk 4 yarışı
   usage_alliance: İttifak araçları
   usage_alliance_help: Paneller, kadro, adaylıklar
-  usage_public: Genel sayfalar
-  usage_public_help: İttifak sayfasındaki puan durumu kartları
-  usage_steward: Steward araçları
-  usage_steward_help: Oyuncu sorguları, harita yenilemeleri ve kullanım kontrolleri
+  usage_public: Halka açık sayfalar
+  usage_public_help: İttifak sayfasındaki sıralama kartları
+  usage_steward: Kraliyet Görevlisi araçları
+  usage_steward_help: Oyuncu sorgulama, harita yenilemeleri ve kullanım kontrolleri
+  usage_migration: Göç aracı
+  usage_migration_help: Başvurular ve Kara liste sorgulamaları
   usage_other: Diğer
   usage_other_help: Etiketlenmemiş her şey
-  usage_unrecorded: Kaydedilmemiş
-  usage_unrecorded_help: Takipçi tarafından sayılan ancak buraya henüz kaydedilmemiş (her sunucu birkaç dakikada bir kaydeder)
+  usage_unrecorded: Kaydedilmedi
+  usage_unrecorded_help: Takipçi tarafından sayıldı, buraya henüz kaydedilmedi (her sunucu birkaç dakikada bir kaydeder)
   usage_none: Bugün henüz kaydedilen bir istek yok.
 sheet_list:
-  intro: İttifakınızın Google E-Tablosundaki ("Bağlantıya sahip herkes görüntüleyebilir" olarak paylaşılan) listeyi gösterin. Bir dahaki sefere hatırlanacaktır.
-  link_label: Google E-Tablo bağlantısı
-  open: Tabloyu aç
-  not_sheet: Bir Google E-Tablo bağlantısını yapıştırın (https://docs.google.com/spreadsheets/…).
-  finding_tabs: Tablonun sekmeleri bulunuyor…
+  intro: İttifakınızın Google Sayfası içindeki listenin yerini siteye gösterin ("Bağlantıya sahip olan herkes görüntüleyebilir" olarak paylaşılmış olmalı). Bir dahaki sefer için hatırlanır.
+  link_label: Google Sayfa bağlantısı
+  open: Sayfayı aç
+  not_sheet: Bir Google Sayfasına giden bağlantıyı yapıştırın (https://docs.google.com/spreadsheets/…).
+  finding_tabs: Sayfanın sekmeleri bulunuyor…
   loading: Yükleniyor…
   tab: Sekme
-  grid_help: Başlık satırı dahil olmak üzere listeyi sürükleyin. Telefonda, ilk hücreye ve ardından son hücreye dokunun.
+  grid_help: Başlık satırı dahil olmak üzere listenin üzerini sürükleyin. Telefonda, ilk hücreye, ardından sonuncusuna dokunun.
   tap_second: Şimdi listenin karşı köşesine dokunun.
-  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösterilmektedir.
+  grid_more: Burada sadece ilk 200 satır ve 60 sütun gösterilir.
   duel_tools: '"{tab}" Düello Araçları sekmesi bulundu: sizin için seçildi. Doğru görünüyorsa "Bu listeyi kullan"a basın.'
   range: 'Hücreler: {range}'
-  to_bottom: Tablonun sonuna kadar okumaya devam et (büyüyen bir liste için)
+  to_bottom: Sayfanın en altına kadar okumaya devam et (büyüyen bir liste için)
   role_name: İsimler
-  role_id: Oyuncu Kimlikleri
+  role_id: Oyuncu ID'leri
   role_score: Skorlar
   role_points: Puanlar
   none: "— yok —"
@@ -1324,9 +1326,11 @@ sheet_list:
   no_rows: Başlıkların altında henüz isim yok.
   use: Bu listeyi kullan
   saving: Liste Google ile kontrol ediliyor…
-  pick_first: Önce ızgara içindeki listeyi sürükleyin.
-  change: Listenin tablonuzdaki yeri
-  linked: "{tab}, {range} hücreleri"
+  pick_first: Önce kılavuzdaki listenin üzerini sürükleyin.
+  extras: 'Gösterilecek diğer sütunlar ({max} adede kadar):'
+  extras_full: En fazla {max} diğer sütun.
+  change: Listenin sayfanızdaki yeri
+  linked: "{tab}, hücreler {range}"
 user_dashboard:
   link_fills: Hepsine aynı dolgu
   appearance_about: 'İki parça, ikisi de bu cihazda tutulur. Site teması her sayfayı renklendirir ve anında değiştirir. Düğmeler ve anahtarlar ise kontrollerin kendisini şekillendirir: renkleri ve açıkken gösterdikleri hareketli dolgu; tutmak için Kaydet''e basın.'
@@ -1525,3 +1529,75 @@ user_dashboard:
   updating_default: Varsayılan güncelleniyor…
   default_updated: Site varsayılanı güncellendi.
   default_update_failed: Site varsayılanı güncellenemedi.
+migration:
+  title: Sunucu göçü
+  intro: Sunucumuza taşınmak için başvuran oyuncular ve istenmeyen oyuncular. Her tablo tuttuğunuz bir Google Sayfasını okur ve her oyuncunun oyun detaylarını Last Asylum Tracker'dan ekler. Günde bir kez kendiliğinden yenilenir.
+  usage: 'Bu aracın bugün yaptığı takipçi istekleri: {max} üzerinden {used}.'
+  no_tracker: Last Asylum Tracker burada ayarlanmamış, bu yüzden oyuncular sorgulanamaz.
+  loading: Yükleniyor…
+  table_applications: Başvurular
+  table_blacklist: Kara liste
+  players_one: "{count} oyuncu"
+  players_other: "{count} oyuncu"
+  not_linked: henüz sayfa yok
+  link_intro: 'Bu tablonun geldiği sayfayı bağlayın: sekmeyi ve hücreleri, isimler sütununu ve oyuncu ID sütununu seçin (oyuncular ID''ye göre sorgulanır), ardından notlar veya kabul edilen/reddedilen gibi gösterilecek diğer sütunları işaretleyin. {max} oyuncuya kadar.'
+  search: İsimleri, ID'leri, notları ara…
+  refresh: Yenile
+  settings: Sayfa & sütunlar
+  status: '"{tab}" sayfası {range} · okunan {sheet} · sorgulanan oyuncular {players}'
+  refresh_left_one: bugün {count} yenileme kaldı
+  refresh_left_other: bugün {count} yenileme kaldı
+  refresh_none_left: bugün yenileme kalmadı
+  refresh_at: "{time} saatinden itibaren bir sonraki yenileme"
+  refresh_running: yenileniyor…
+  sheet_error: 'Sayfa okunamadı, bu yüzden son kopyası gösteriliyor: {error}'
+  looking_up: Sayfa okunuyor ve oyuncular sorgulanıyor…
+  looking_up_left_one: Oyuncular sorgulanıyor… {count} kaldı.
+  looking_up_left_other: Oyuncular sorgulanıyor… {count} kaldı.
+  looking_up_stopped_one: "{count} oyuncu sorgulanmadan durduruldu (takipçinin günlük payı doldu veya meşgul). Günlük yenileme onları alacaktır."
+  looking_up_stopped_other: "{count} oyuncu sorgulanmadan durduruldu (takipçinin günlük payı doldu veya meşgul). Günlük yenileme onları alacaktır."
+  looked_up: Güncel.
+  player: Oyuncu
+  listed_as: "{name} olarak listelenmiş"
+  no_id: Sayfada oyuncu ID'si yok
+  not_found: 'Oyunda bulunamadı: ID''yi kontrol edin'
+  not_read: Henüz sorgulanmadı
+  no_alliance: İttifak yok
+  online: Çevrimiçi
+  none_match: Eşleşen oyuncu yok.
+  no_rows: Sayfada henüz oyuncu yok.
+  sheet_title: Sayfa
+  sheet_now: '"{tab}", hücreler {range} · {by} tarafından bağlandı, {when}'
+  sheet_change: Sayfayı veya sütunları değiştir
+  sheet_unlink: Bağlantıyı kes
+  unlink_confirm: "{table} sayfasının bağlantısı kesilsin mi? Tablo boşalır ve paylaşımı durur; sayfanın kendisine dokunulmaz."
+  columns_title: Sütunlar
+  columns_help: Tablonun sütunlarını sıralayın. Görevlileri işaretlemek, tablonun paylaşıldığı ittifakların görevlilerine bir sütun gösterir; geri kalanı Kraliyet Görevlileri için kalır.
+  always_first: her zaman ilk
+  from_sheet: sayfa
+  officers: Görevliler
+  officers_help: Tablo paylaşıldığında bu sütunu görevlilere göster
+  move_up: Yukarı taşı
+  move_down: Aşağı taşı
+  remove: Sütunu kaldır
+  add_column: Sütun ekle
+  add_pick: Seç…
+  save_columns: Sütunları kaydet
+  undo_columns: Değişiklikleri geri al
+  columns_saved: Sütunlar kaydedildi.
+  f_alliance: İttifak
+  f_server: Sunucu
+  f_power: Güç
+  f_kills: Leş
+  f_level: Sığınak
+  f_mightRank: Güç sıralaması
+  f_killsRank: Leş sıralaması
+  f_heroesRank: Kahraman sıralaması
+  f_history: Önceki isimler
+  f_firstSeen: İlk görülme
+  f_vip: VIP
+  f_online: Çevrimiçi
+  f_lastSeen: Son görülme
+  f_position: Konum
+  f_shield: Kalkan
+  f_language: Dil
