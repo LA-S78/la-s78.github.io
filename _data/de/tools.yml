@@ -1328,18 +1328,18 @@ sheet_list:
   change: Wo die Liste in deiner Tabelle steht
   linked: "{tab}, Zellen {range}"
 user_dashboard:
-  page_title: Benutzer-Dashboard
-  intro: Deine eigenen Website-Einstellungen, gespeichert auf diesem Gerät.
+  page_title: Nutzer-Dashboard
+  intro: Deine eigenen Einstellungen für die Seite, gespeichert auf diesem Gerät.
   sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
   sign_in: Mit Discord anmelden
   appearance: Erscheinungsbild
   fold_show: Anzeigen
-  fold_hide: Verbergen
-  appearance_intro: 'Wie die Schalter und Buttons der Seite aussehen, wenn sie aktiviert sind: die bewegte Füllung und ihre Farbe. Auf diesem Gerät gespeichert.'
+  fold_hide: Ausblenden
+  appearance_intro: 'So sehen die Schalter und Buttons der Seite aus, wenn sie aktiv sind: die Bewegungsfüllung und ihre Farbe. Auf diesem Gerät gespeichert.'
   seasonal_themes: Saisonale Themen
-  seasonal_note: Zu Weihnachten, Halloween und anderen Jahreszeiten putzt sich die Seite heraus und wechselt eventuell zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, sobald die Saison endet.
+  seasonal_note: Zu Weihnachten, Halloween und anderen Zeiten schmückt sich die Seite und wechselt möglicherweise zu einem saisonalen Thema. Dein eigenes Thema kehrt zurück, wenn die Saison endet.
   season_preview: Saison-Vorschau
-  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab an, so wie Besucher sie sehen, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
+  season_preview_note: Nur für Stewards. Zeigt die Dekorationen und das Thema einer Saison in diesem Tab, wie Besucher sie sehen würden, ohne die Einstellungen von jemandem zu ändern. Es endet, wenn du den Tab schließt oder Stopp drückst.
   season_preview_off: Keine
   season_preview_badge: 'Saison-Vorschau: {season}'
   season_preview_stop: Stopp
@@ -1347,47 +1347,52 @@ user_dashboard:
   season_newyear: Silvester
   season_halloween: Halloween
   season_anniversary: Server-Jubiläum
-  season_lunar: Mondneujahr
+  season_lunar: Mond-Neujahr
   season_easter: Ostern
   try_it: Ausprobieren
   fill: Füllung
   colour: Farbe
   theme: Thema
-  theme_note: Die Farben der Seite. Ändert sich sofort, auf diesem Gerät.
+  theme_note: Die Farben der Seite. Ändert sich sofort auf diesem Gerät.
   theme_random: Zufällig
   theme_seasonal: Saisonal
-  theme_seasonal_none: 'Keine Saison aktiv: Bis zur nächsten wird dein alltägliches Thema verwendet.'
+  theme_seasonal_none: 'Es läuft keine Saison: Bis zur nächsten wird dein Alltagsthema verwendet.'
   theme_custom: Benutzerdefiniert
-  theme_custom_none: 'Du hast noch keine Palette erstellt: Bis du das tust, wird dein alltägliches Thema verwendet.'
+  theme_custom_none: 'Du hast noch keine Palette erstellt: Bis du das tust, wird dein Alltagsthema verwendet.'
   pal_new: Neue Palette
   pal_edit_named: "{name} bearbeiten"
   pal_editor_new: Neue Palette
   pal_editor_edit: Palette bearbeiten
-  pal_preview_note: Die gesamte Seite zeigt deine Palette, während du sie bearbeitest. Behalte bis zu 3.
-  pal_preview_note_paint: Die Schalter, Ausprobieren und die Füllungen zeigen deine Palette, während du sie bearbeitest. Behalte bis zu 3.
+  pal_preview_note: Die gesamte Seite zeigt deine Palette während der Bearbeitung. Behalte bis zu 3.
+  pal_preview_note_paint: Die Schalter, Ausprobieren und die Füllungen zeigen deine Palette während der Bearbeitung. Behalte bis zu 3.
   pal_for_theme: Palette speichern macht sie zu deinem Thema.
   pal_for_paint: Palette speichern macht sie zur Farbe deiner Schalter; drücke dann unten auf Speichern, um sie zu behalten.
   pal_for_edit: Palette speichern aktualisiert sie überall, wo du sie verwendest.
   pal_name: Name
   pal_name_default: Meine Palette {n}
   pal_start: Starten von
-  pal_start_pick: Wähle ein Thema…
-  pal_main: Hauptfarbe
+  pal_start_pick: Ein Thema wählen…
+  pal_main: Haupt
   pal_main_hint: Buttons, Links und Leuchten
   pal_bg: Hintergrund
   pal_bg_hint: Die Seite hinter allem
-  pal_hi: Highlight
-  pal_hi_hint: Schalter-Highlights und Überschriften bei kräftigen Farben
-  pal_trim: Rand
-  pal_trim_hint: Schalter-Rahmen sowie Linien und Ränder der Seite
-  pal_bg_dark: 'Hintergründe werden dunkel gehalten, damit der Text gut lesbar bleibt: Dieser wird als {hex} angezeigt.'
-  pal_tones: Farbton-Reihenfolge
-  pal_tones_note: 'Welche Farbe wohin in die Schalterfüllungen kommt. Bei Geschenken: 1 ist die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf verläuft von 2 oben bis 1 unten.'
+  pal_card: Karte
+  pal_card_hint: Karten und Paneele; Auto folgt dem Hintergrund
+  pal_card_auto: Auto
+  pal_card_auto_hint: Dem Hintergrund folgen
+  pal_hi: Hervorhebung
+  pal_hi_hint: Schalter-Hervorhebungen und Überschriften, wenn es eine starke Farbe ist
+  pal_trim: Besatz
+  pal_trim_hint: Schalter-Besatz sowie Linien und Ränder der Seite
+  pal_bg_dark: 'Hintergründe werden dunkel gehalten, damit der Text gut lesbar bleibt: dieser wird als {hex} angezeigt.'
+  pal_card_dark: 'Karten werden ebenfalls dunkel gehalten: diese wird als {hex} angezeigt.'
+  pal_tones: Ton-Reihenfolge
+  pal_tones_note: 'Welche Farbe kommt wo in die Schalterfüllungen. Bei Geschenken: 1 ist die Schachtel, 2 die Schleife, 3 das Band. Der Verlauf verläuft von 2 oben bis 1 unten.'
   pal_slot_1: Schachtel
   pal_slot_2: Schleife
   pal_slot_3: Band
   pal_swap: "{a} und {b} tauschen"
-  pal_gradient: Farbverlauf
+  pal_gradient: Verlauf
   pal_save: Palette speichern
   pal_cancel: Abbrechen
   pal_delete: Löschen
@@ -1407,17 +1412,17 @@ user_dashboard:
   theme_lunar: Rot & Gold
   theme_jade: Jade
   theme_lantern: Laterne
-  theme_easter: Morgenwiese
+  theme_easter: Morgengrauen-Wiese
   theme_spring: Frühling
   theme_blossom: Blüte
   default: Standard
   reset: Standard
   saved: Auf diesem Gerät gespeichert.
-  not_saved: Dieser Browser hat das Speichern durch die Seite nicht erlaubt.
+  not_saved: Dieser Browser hat das Speichern nicht erlaubt.
   fx_still: Still
   fx_bubbles: Blasen
   fx_heartbeat: Herzschlag
-  fx_settle: Setzen
+  fx_settle: Absetzen
   fx_filament: Laternenfaden
   fx_arc: Live-Bogen
   fx_waves: Wellen
@@ -1425,22 +1430,22 @@ user_dashboard:
   fx_calm: Ruhige Oberfläche
   fx_ripple: Welliges Licht
   fx_deep: Tiefes Wasser
-  fx_caustic: Kaustiken
-  fx_sweep: Lichtschwenk
+  fx_caustic: Ätzend
+  fx_sweep: Licht-Sweep
   fx_random: Zufällig
   fx_seasonal: Saisonal
   fx_flame_flow: Unter Druck stehendes Feuer
   fx_smoke_flow: Unter Druck stehender Rauch
   fx_ember_swirl: Wirbelnde Glut
   fx_flurry: Sanftes Gestöber
-  fx_blizzard: Schneesturm-Böe
+  fx_blizzard: Schneesturm
   fx_crystal: Frostkristall
-  fx_drift: Puderschnee
+  fx_drift: Pulverschnee-Verwehung
   fx_radar: Radar-Ping
   fx_spores: Plague-Sporen
-  fx_static: Funkrauschen
+  fx_static: Radiostörungen
   fx_molten: Geschmolzen
-  fx_ashfall: Ascheregen
+  fx_ashfall: Aschenregen
   group_fire: Feuer & Rauch
   group_tactical: Taktik & Plague
   group_energy: Energie & Puls
@@ -1450,12 +1455,12 @@ user_dashboard:
   paint_seasonal: Saisonal
   paint_custom: Benutzerdefiniert
   paint_custom_none: 'Du hast noch keine Palette erstellt: Erstelle eine, um die Schalter damit einzufärben.'
-  paint_match: An Seite anpassen
+  paint_match: Seite anpassen
   paint_plague: Plague
   paint_sanctuary: Sanktuarium
   paint_miasma: Miasma
   paint_switch_only: Nur Schalter
-  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal den schlichten Look.
+  seasonal_none: Es läuft keine Saison. Bis zur nächsten zeigt Saisonal den schlichten Look.
   fx_presents: Geschenke
   fx_xmas_crystal: Frostkristall
   fx_xmas_flurry: Sanftes Gestöber
@@ -1467,7 +1472,7 @@ user_dashboard:
   fx_glitter: Glitzer
   fx_streamers: Luftschlangen
   fx_stars: Sterne
-  fx_candy: Zuckerstreifen
+  fx_candy: Zuckerstangen-Streifen
   fx_fireworks: Feuerwerk
   fx_bats: Fledermäuse
   fx_pumpkins: Kürbisse
@@ -1480,7 +1485,7 @@ user_dashboard:
   fx_plum_blossom: Pflaumenblüte
   fx_dragon_dance: Drachentanz
   fx_eggs: Eier
-  fx_petals: Blüten
+  fx_petals: Blüte
   paint_season_holly: Stechpalme
   paint_season_candy: Zuckerstange
   paint_season_newyear: Champagner
@@ -1488,21 +1493,21 @@ user_dashboard:
   paint_season_halloween: Kürbisnacht
   paint_season_lunar: Rot & Gold
   paint_season_jade: Jade
-  paint_season_easter: Morgenwiese
+  paint_season_easter: Morgengrauen-Wiese
   paint_season_spring: Frühling
   paint_season_blossom: Blüte
-  paint_grad: Farbverlauf
-  paint_light: Themenhell
-  paint_dark: Themendunkel
+  paint_grad: Verlauf
+  paint_light: Thema hell
+  paint_dark: Thema dunkel
   paint_white: Weiß
   paint_blue: Arc-Blau
   paint_blood: Blutrot
-  paint_ember: Glutorange
+  paint_ember: Glut-Orange
   paint_smoke: Asche & Rauch
   paint_frost_blue: Frostblau
   paint_silver: Eissilber
   paint_toxic: Toxisch
-  paint_lantern: Laternengold
+  paint_lantern: Laternen-Gold
   paint_phosphor: Phosphor
   paint_void: Leeren-Violett
   element_label: Element
@@ -1510,11 +1515,11 @@ user_dashboard:
   el_toggle: Symbolleisten-Umschalter
   el_primary: Haupt-Buttons
   el_nav: Untere Navigation
-  el_pill: Account-Info
+  el_pill: Kontopille
   link_elements: An einen Themenstil binden
   save: Speichern
   unsaved: Ungespeicherte Änderungen
   update_default: Standard aktualisieren
-  updating_default: Standard wird aktualisiert…
-  default_updated: Seitenstandard aktualisiert.
-  default_update_failed: Seitenstandard konnte nicht aktualisiert werden.
+  updating_default: Aktualisiere Standard…
+  default_updated: Seiten-Standard aktualisiert.
+  default_update_failed: Der Seiten-Standard konnte nicht aktualisiert werden.

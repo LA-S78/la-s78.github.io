@@ -1329,91 +1329,96 @@ sheet_list:
   linked: "{tab}, cellules {range}"
 user_dashboard:
   page_title: Tableau de bord utilisateur
-  intro: Vos paramètres personnels pour le site, enregistrés sur cet appareil.
+  intro: Vos propres paramètres pour le site, enregistrés sur cet appareil.
   sign_in_needed: Connectez-vous avec Discord pour voir votre tableau de bord.
   sign_in: Se connecter avec Discord
   appearance: Apparence
   fold_show: Afficher
   fold_hide: Masquer
-  appearance_intro: 'L''aspect des commutateurs et des boutons du site lorsqu''ils sont activés : le remplissage animé et sa couleur. Enregistré sur cet appareil.'
+  appearance_intro: 'L''apparence des interrupteurs et boutons du site lorsqu''ils sont activés : le remplissage en mouvement et sa couleur. Enregistré sur cet appareil.'
   seasonal_themes: Thèmes saisonniers
-  seasonal_note: À Noël, Halloween et pendant d'autres périodes, le site se pare de décorations et peut basculer sur un thème saisonnier. Votre propre thème sera rétabli à la fin de la saison.
+  seasonal_note: À Noël, Halloween et lors d'autres saisons, le site se pare de décorations et peut passer à un thème saisonnier. Votre propre thème revient lorsque la saison se termine.
   season_preview: Prévisualiser une saison
-  season_preview_note: Réservé aux intendants. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela s'arrête lorsque vous fermez l'onglet ou appuyez sur Arrêter.
+  season_preview_note: Réservé aux administrateurs. Affiche les décorations et le thème d'une saison dans cet onglet, tels que les visiteurs les verront, sans modifier les paramètres de quiconque. Cela se termine lorsque vous fermez l'onglet ou appuyez sur Arrêter.
   season_preview_off: Aucun
-  season_preview_badge: 'Aperçu de la saison : {season}'
+  season_preview_badge: 'Prévisualisation de saison : {season}'
   season_preview_stop: Arrêter
   season_christmas: Noël
   season_newyear: Réveillon du Nouvel An
   season_halloween: Halloween
   season_anniversary: Anniversaire du serveur
-  season_lunar: Nouvel An lunaire
+  season_lunar: Nouvel An Lunaire
   season_easter: Pâques
   try_it: Essayer
   fill: Remplissage
   colour: Couleur
   theme: Thème
-  theme_note: Les couleurs du site. Changent immédiatement sur cet appareil.
+  theme_note: Les couleurs du site. Changent immédiatement, sur cet appareil.
   theme_random: Aléatoire
   theme_seasonal: Saisonnier
-  theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème habituel est utilisé.'
+  theme_seasonal_none: 'Aucune saison en cours : jusqu''à la prochaine, votre thème quotidien est utilisé.'
   theme_custom: Personnalisé
-  theme_custom_none: 'Vous n''avez pas encore créé de palette : jusqu''à ce que vous le fassiez, votre thème habituel est utilisé.'
+  theme_custom_none: 'Vous n''avez pas encore créé de palette : jusqu''à ce que vous le fassiez, votre thème quotidien est utilisé.'
   pal_new: Nouvelle palette
   pal_edit_named: Modifier {name}
   pal_editor_new: Nouvelle palette
   pal_editor_edit: Modifier la palette
-  pal_preview_note: La page entière affiche votre palette pendant que vous la modifiez. Gardez jusqu'à 3 palettes.
-  pal_preview_note_paint: Les commutateurs, l'option Essayer et les remplissages affichent votre palette pendant que vous la modifiez. Gardez jusqu'à 3 palettes.
+  pal_preview_note: Toute la page affiche votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
+  pal_preview_note_paint: Les interrupteurs, le bouton Essayer et les remplissages affichent votre palette pendant que vous la modifiez. Gardez-en jusqu'à 3.
   pal_for_theme: Enregistrer la palette en fait votre thème.
-  pal_for_paint: Enregistrer la palette en fait la couleur de vos commutateurs ; puis appuyez sur Enregistrer en bas pour la conserver.
-  pal_for_edit: Enregistrer la palette met à jour celle-ci partout où vous l'utilisez.
+  pal_for_paint: Enregistrer la palette en fait la couleur de vos interrupteurs ; puis appuyez sur Enregistrer en bas pour la conserver.
+  pal_for_edit: Enregistrer la palette met à jour son utilisation partout.
   pal_name: Nom
   pal_name_default: Ma palette {n}
-  pal_start: Commencer depuis
+  pal_start: Démarrer depuis
   pal_start_pick: Choisir un thème…
   pal_main: Principal
   pal_main_hint: Boutons, liens et lueurs
   pal_bg: Arrière-plan
   pal_bg_hint: La page derrière tout le reste
+  pal_card: Carte
+  pal_card_hint: Cartes et panneaux ; Automatique suit l'arrière-plan
+  pal_card_auto: Auto
+  pal_card_auto_hint: Suivre l'arrière-plan
   pal_hi: Surbrillance
-  pal_hi_hint: Surbrillance des commutateurs et titres lorsqu'il s'agit d'une couleur vive
+  pal_hi_hint: Surbrillances des interrupteurs, et titres lorsqu'il s'agit d'une couleur vive
   pal_trim: Bordure
-  pal_trim_hint: Bordure des commutateurs, ainsi que les lignes et contours de la page
-  pal_bg_dark: 'Les arrière-plans sont maintenus sombres pour que le texte reste facile à lire : celui-ci s''affiche sous la forme {hex}.'
+  pal_trim_hint: Bordure des interrupteurs, et lignes et contours de la page
+  pal_bg_dark: 'Les arrière-plans restent sombres pour que le texte reste facile à lire : celui-ci s''affiche en {hex}.'
+  pal_card_dark: 'Les cartes restent également sombres : celle-ci s''affiche en {hex}.'
   pal_tones: Ordre des tons
-  pal_tones_note: 'Quelle couleur va où dans les remplissages des commutateurs. Pour les Cadeaux : 1 est la boîte, 2 le nœud, 3 le ruban. Le dégradé va de 2 en haut à 1 en bas.'
+  pal_tones_note: 'Quelle couleur va où dans les remplissages des interrupteurs. Dans Cadeaux : 1 est la boîte, 2 le nœud, 3 le ruban. Le dégradé va de 2 en haut à 1 en bas.'
   pal_slot_1: Boîte
   pal_slot_2: Nœud
   pal_slot_3: Ruban
-  pal_swap: Échanger {a} et {b}
+  pal_swap: Inverser {a} et {b}
   pal_gradient: Dégradé
   pal_save: Enregistrer la palette
   pal_cancel: Annuler
   pal_delete: Supprimer
   pal_delete_confirm: Supprimer définitivement ?
   theme_default: Plague
-  theme_sanctuary: Sanctuary
-  theme_miasma: Miasma
-  theme_frost: Frost
-  theme_holly: Holly
-  theme_candy: Candy Cane
+  theme_sanctuary: Sanctuaire
+  theme_miasma: Miasme
+  theme_frost: Givre
+  theme_holly: Houx
+  theme_candy: Sucre d'orge
   theme_champagne: Champagne
-  theme_midnight: Midnight
-  theme_silver: Silver
-  theme_halloween: Pumpkin
-  theme_toxic: Toxic
-  theme_void: Void
-  theme_lunar: Red & Gold
+  theme_midnight: Minuit
+  theme_silver: Argent
+  theme_halloween: Citrouille
+  theme_toxic: Toxique
+  theme_void: Vide
+  theme_lunar: Rouge & Or
   theme_jade: Jade
-  theme_lantern: Lantern
-  theme_easter: Dawn Meadow
-  theme_spring: Spring
-  theme_blossom: Blossom
+  theme_lantern: Lanterne
+  theme_easter: Aube printanière
+  theme_spring: Printemps
+  theme_blossom: Floraison
   default: Par défaut
   reset: Par défaut
   saved: Enregistré sur cet appareil.
-  not_saved: Ce navigateur n'a pas autorisé le site à enregistrer ceci.
+  not_saved: Ce navigateur n'a pas permis au site de l'enregistrer.
   fx_still: Fixe
   fx_bubbles: Bulles
   fx_heartbeat: Battement de cœur
@@ -1425,7 +1430,7 @@ user_dashboard:
   fx_calm: Surface calme
   fx_ripple: Lumière ondulée
   fx_deep: Eau profonde
-  fx_caustic: Caustique
+  fx_caustic: Caustiques
   fx_sweep: Balayage lumineux
   fx_random: Aléatoire
   fx_seasonal: Saisonnier
@@ -1435,43 +1440,43 @@ user_dashboard:
   fx_flurry: Légère rafale
   fx_blizzard: Rafale de blizzard
   fx_crystal: Cristal de givre
-  fx_drift: Dérive de poudre
-  fx_radar: Radar
+  fx_drift: Dérive de poudreuse
+  fx_radar: Ping radar
   fx_spores: Spores de peste
   fx_static: Bruit radio
-  fx_molten: En fusion
+  fx_molten: Fondu
   fx_ashfall: Chute de cendres
   group_fire: Feu & Fumée
   group_tactical: Tactique & Peste
-  group_energy: Énergie & Impulsion
+  group_energy: Énergie & Pulsation
   group_snow: Neige & Hiver
-  group_water: Basiques & Eau
+  group_water: Bases & Eau
   paint_random: Aléatoire
   paint_seasonal: Saisonnier
   paint_custom: Personnalisé
-  paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les commutateurs avec.'
+  paint_custom_none: 'Vous n''avez pas encore créé de palette : créez-en une pour colorer les interrupteurs.'
   paint_match: Assortir la page
-  paint_plague: Plague
-  paint_sanctuary: Sanctuary
-  paint_miasma: Miasma
-  paint_switch_only: Commutateurs seulement
+  paint_plague: Peste
+  paint_sanctuary: Sanctuaire
+  paint_miasma: Miasme
+  paint_switch_only: Interrupteurs seulement
   seasonal_none: Aucune saison en cours. Jusqu'à la prochaine, Saisonnier affiche l'apparence simple.
   fx_presents: Cadeaux
   fx_xmas_crystal: Cristal de givre
   fx_xmas_flurry: Légère rafale
   fx_fairy_lights: Guirlandes lumineuses
-  fx_snowdrift: Congère
+  fx_snowdrift: Banc de neige
   fx_baubles: Boules de Noël
   fx_ny_bubbles: Bulles
   fx_confetti: Confettis
   fx_glitter: Paillettes
-  fx_streamers: Cotillons
+  fx_streamers: Rubans
   fx_stars: Étoiles
   fx_candy: Rayures de bonbon
   fx_fireworks: Feux d'artifice
   fx_bats: Chauves-souris
   fx_pumpkins: Citrouilles
-  fx_webs: Toiles d'araignées
+  fx_webs: Toiles d'araignée
   fx_lanterns: Lanternes
   fx_hanging_lanterns: Lanternes suspendues
   fx_firecrackers: Pétards
@@ -1480,7 +1485,7 @@ user_dashboard:
   fx_plum_blossom: Fleur de prunier
   fx_dragon_dance: Danse du dragon
   fx_eggs: Œufs
-  fx_petals: Fleur
+  fx_petals: Floraison
   paint_season_holly: Houx
   paint_season_candy: Sucre d'orge
   paint_season_newyear: Champagne
@@ -1488,25 +1493,25 @@ user_dashboard:
   paint_season_halloween: Nuit de citrouille
   paint_season_lunar: Rouge & Or
   paint_season_jade: Jade
-  paint_season_easter: Prairies à l'aube
+  paint_season_easter: Aube printanière
   paint_season_spring: Printemps
-  paint_season_blossom: Fleur
+  paint_season_blossom: Floraison
   paint_grad: Dégradé
   paint_light: Thème clair
   paint_dark: Thème sombre
   paint_white: Blanc
-  paint_blue: Bleu électrique
+  paint_blue: Bleu arc
   paint_blood: Rouge sang
   paint_ember: Orange braise
   paint_smoke: Cendre & Fumée
-  paint_frost_blue: Bleu givré
-  paint_silver: Argent glacé
+  paint_frost_blue: Bleu givre
+  paint_silver: Argent glace
   paint_toxic: Toxique
   paint_lantern: Or lanterne
   paint_phosphor: Phosphore
   paint_void: Violet vide
   element_label: Élément
-  el_switch: Commutateurs
+  el_switch: Interrupteurs
   el_toggle: Bascules de barre d'outils
   el_primary: Boutons principaux
   el_nav: Navigation inférieure
@@ -1516,5 +1521,5 @@ user_dashboard:
   unsaved: Modifications non enregistrées
   update_default: Mettre à jour par défaut
   updating_default: Mise à jour par défaut…
-  default_updated: Paramètre par défaut du site mis à jour.
-  default_update_failed: Impossible de mettre à jour le paramètre par défaut du site.
+  default_updated: Par défaut du site mis à jour.
+  default_update_failed: Impossible de mettre à jour le par défaut du site.
