@@ -1329,15 +1329,15 @@ sheet_list:
   linked: "{tab}, {range} hücreleri"
 user_dashboard:
   page_title: Kullanıcı Paneli
-  intro: Bu cihazda kaydedilen, siteye özel ayarlarınız.
+  intro: Bu cihazda kayıtlı olan site ayarlarınız.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
-  seasonal_themes: Mevsimsel temalar
+  seasonal_themes: Sezonluk temalar
   season_preview: Bir sezonu önizle
-  season_preview_off: Hiçbiri
+  season_preview_off: Yok
   season_preview_badge: 'Sezon önizlemesi: {season}'
   season_preview_stop: Durdur
   season_christmas: Noel
@@ -1350,44 +1350,49 @@ user_dashboard:
   fill: Dolgu
   colour: Renk
   theme: Tema
-  theme_note: Sitenin renkleri. Bu cihazda hemen değişir.
-  theme_seasonal: Mevsimsel
-  theme_seasonal_none: 'Aktif bir sezon yok: bir sonrakine kadar günlük temanız kullanılır.'
+  theme_note: Sitenin renkleri. Bu cihazda anında değişir.
+  theme_seasonal: Sezonluk
+  theme_seasonal_none: 'Hiçbir sezon aktif değil: bir sonrakine kadar günlük temanız kullanılır.'
   theme_custom: Özel
   theme_custom_none: 'Henüz bir palet oluşturmadınız: oluşturana kadar günlük temanız kullanılır.'
   pal_new: Yeni palet
-  pal_edit_named: "{name} öğesini düzenle"
+  pal_edit_named: "{name} düzenle"
   pal_editor_new: Yeni palet
   pal_editor_edit: Paleti düzenle
-  pal_preview_note: Siz düzenlerken tüm sayfa paletinizi gösterir. En fazla 3 adet tutun.
-  pal_preview_note_paint: Siz düzenlerken anahtarlar, Dene butonu ve dolgular paletinizi gösterir. En fazla 3 adet tutun.
+  pal_preview_note: Düzenlerken tüm sayfa paletinizi gösterir. 3 taneye kadar saklayabilirsiniz.
+  pal_preview_note_paint: Düzenlerken anahtarlar, Dene düğmesi ve dolgular paletinizi gösterir. 3 taneye kadar saklayabilirsiniz.
   pal_for_theme: Paleti kaydetmek onu temanız yapar.
-  pal_for_paint: Paleti kaydetmek onu anahtarlarınızın rengi yapar; ardından saklamak için alttaki Kaydet'e basın.
-  pal_for_edit: Paleti kaydetmek, kullandığınız her yerde güncellenmesini sağlar.
-  pal_name: İsim
+  pal_for_paint: Paleti kaydetmek onu anahtarlarınızın rengi yapar; ardından tutmak için alttaki Kaydet düğmesine basın.
+  pal_for_edit: Paleti kaydetmek onu kullandığınız her yerde günceller.
+  pal_name: Ad
   pal_name_default: Paletim {n}
-  pal_start: Şundan başla
+  pal_start: 'Başlangıç:'
   pal_start_pick: Bir tema seçin…
   pal_main: Ana
-  pal_main_hint: Düğmeler, bağlantılar ve parlamalar
+  pal_main_hint: Düğmeler, bağlantılar ve parıltılar
   pal_bg: Arka plan
   pal_bg_hint: Her şeyin arkasındaki sayfa
+  pal_card: Kart
+  pal_card_hint: Kartlar ve paneller; Otomatik, arka planı takip eder
+  pal_card_auto: Otomatik
+  pal_card_auto_hint: Arka planı takip et
   pal_hi: Vurgu
-  pal_hi_hint: Anahtar vurguları ve güçlü renkli başlıklar
-  pal_trim: Kenar
-  pal_trim_hint: Anahtar kenarları ile sayfa çizgileri ve sınırları
-  pal_bg_dark: 'Metinlerin kolay okunabilmesi için arka planlar koyu tutulur: bu {hex} olarak görünür.'
+  pal_hi_hint: Anahtar vurguları ve güçlü bir renk olduğunda başlıklar
+  pal_trim: Kenarlık
+  pal_trim_hint: Anahtar kenarlığı ve sayfanın çizgileri ile sınırları
+  pal_bg_dark: 'Metnin kolay okunması için arka planlar koyu tutulur: bu {hex} olarak görünür.'
+  pal_card_dark: 'Kartlar da koyu tutulur: bu {hex} olarak görünür.'
   pal_tones: Ton sırası
-  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 kurdeledir. Gradyan tepede 2''den altta 1''e doğru akar.'
+  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 şerit. Gradyan yukarıda 2''den aşağıda 1''e doğru gider.'
   pal_slot_1: Kutu
   pal_slot_2: Fiyonk
-  pal_slot_3: Kurdele
+  pal_slot_3: Şerit
   pal_swap: "{a} ve {b} yer değiştir"
   pal_gradient: Gradyan
   pal_save: Paleti kaydet
   pal_cancel: İptal
   pal_delete: Sil
-  pal_delete_confirm: Kalıcı olarak silinsin mi?
+  pal_delete_confirm: Tamamen silinsin mi?
   theme_default: Plague
   theme_sanctuary: Sığınak
   theme_miasma: Miasma
@@ -1408,57 +1413,57 @@ user_dashboard:
   theme_blossom: Çiçek
   default: Varsayılan
   reset: Varsayılan
-  saved: Bu cihazda kaydedildi.
-  not_saved: Tarayıcınız sitenin bunu kaydetmesine izin vermedi.
-  fx_still: Sabit
+  saved: Bu cihazda kayıtlı.
+  not_saved: Bu tarayıcı sitenin kaydetmesine izin vermedi.
+  fx_still: Hareketsiz
   fx_bubbles: Baloncuklar
-  fx_heartbeat: Kalp atışı
-  fx_settle: Yerleşiyor
-  fx_filament: Fener filamenti
+  fx_heartbeat: Kalp Atışı
+  fx_settle: Çökme
+  fx_filament: Fener teli
   fx_arc: Canlı ark
   fx_waves: Dalgalar
   fx_tide: Gelgit
   fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostikler
-  fx_sweep: Işık süpürme
-  fx_seasonal: Mevsimsel
+  fx_caustic: Yakıcı ışıklar
+  fx_sweep: Işık taraması
+  fx_seasonal: Sezonluk
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
   fx_ember_swirl: Dönen Közler
-  fx_flurry: Hafif Kar Fırtınası
-  fx_blizzard: Btipi
+  fx_flurry: Hafif Kar Yağışı
+  fx_blizzard: Tipi
   fx_crystal: Don Kristali
-  fx_drift: Kar Yığını
+  fx_drift: Kar Birikintisi
   fx_radar: Radar Sinyali
   fx_spores: Plague Sporları
-  fx_static: Radyo Statik
+  fx_static: Radyo Statiği
   fx_molten: Erimiş
-  fx_ashfall: Kül Yağmuru
+  fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
   group_tactical: Taktik & Plague
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
-  group_water: Temel & Su
-  paint_seasonal: Mevsimsel
+  group_water: Temeller & Su
+  paint_seasonal: Sezonluk
   paint_custom: Özel
   paint_custom_none: 'Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun.'
-  paint_match: Sayfa eşleşmesi
+  paint_match: Sayfayla eşleştir
   paint_plague: Plague
   paint_sanctuary: Sığınak
   paint_miasma: Miasma
   paint_switch_only: Sadece anahtarlar
-  seasonal_none: Aktif bir sezon yok. Bir sonrakine kadar, Mevsimsel normal görünümü gösterir.
+  seasonal_none: Hiçbir sezon aktif değil. Bir sonrakine kadar Sezonluk düz görünümü gösterir.
   fx_presents: Hediyeler
   fx_xmas_crystal: Don Kristali
-  fx_xmas_flurry: Hafif Kar Fırtınası
+  fx_xmas_flurry: Hafif Kar Yağışı
   fx_fairy_lights: Peri Işıkları
-  fx_snowdrift: Kar Yığını
+  fx_snowdrift: Kar Birikintisi
   fx_baubles: Süsler
   fx_ny_bubbles: Baloncuklar
   fx_confetti: Konfeti
-  fx_glitter: Parıltı
+  fx_glitter: Sim
   fx_streamers: Pankartlar
   fx_stars: Yıldızlar
   fx_candy: Şeker şeritleri
@@ -1493,7 +1498,7 @@ user_dashboard:
   paint_blood: Kan kırmızısı
   paint_ember: Köz Turuncusu
   paint_smoke: Kül & Duman
-  paint_frost_blue: Buz Mavisi
+  paint_frost_blue: Don Mavisi
   paint_silver: Buz Gümüşü
   paint_toxic: Zehirli
   paint_lantern: Fener Altını
@@ -1508,6 +1513,6 @@ user_dashboard:
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle
-  updating_default: Varsayılan güncelleniyor...
+  updating_default: Varsayılan güncelleniyor…
   default_updated: Site varsayılanı güncellendi.
   default_update_failed: Site varsayılanı güncellenemedi.

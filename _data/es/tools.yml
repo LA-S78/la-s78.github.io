@@ -1329,7 +1329,7 @@ sheet_list:
   linked: "{tab}, celdas {range}"
 user_dashboard:
   page_title: Panel de usuario
-  intro: Tu propia configuración para el sitio, guardada en este dispositivo.
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
   sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
@@ -1352,17 +1352,17 @@ user_dashboard:
   theme: Tema
   theme_note: Los colores del sitio. Cambian al instante, en este dispositivo.
   theme_seasonal: Estacional
-  theme_seasonal_none: 'No hay ninguna temporada activa: hasta la próxima, se utiliza tu tema diario.'
+  theme_seasonal_none: 'No hay ninguna temporada activa: hasta la siguiente, se usa tu tema cotidiano.'
   theme_custom: Personalizado
-  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se utiliza tu tema diario.'
+  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se usa tu tema cotidiano.'
   pal_new: Nueva paleta
   pal_edit_named: Editar {name}
   pal_editor_new: Nueva paleta
   pal_editor_edit: Editar paleta
   pal_preview_note: Toda la página muestra tu paleta mientras la editas. Puedes guardar hasta 3.
   pal_preview_note_paint: Los interruptores, Probar y los rellenos muestran tu paleta mientras la editas. Puedes guardar hasta 3.
-  pal_for_theme: Guardar paleta la convierte en tu tema.
-  pal_for_paint: Guardar paleta la convierte en el color de tus interruptores; luego presiona Guardar al final para conservarla.
+  pal_for_theme: Guardar paleta la establece como tu tema.
+  pal_for_paint: Guardar paleta la establece como el color de tus interruptores; luego pulsa Guardar abajo para conservarla.
   pal_for_edit: Guardar paleta la actualiza donde sea que la uses.
   pal_name: Nombre
   pal_name_default: Mi paleta {n}
@@ -1372,13 +1372,18 @@ user_dashboard:
   pal_main_hint: Botones, enlaces y brillos
   pal_bg: Fondo
   pal_bg_hint: La página detrás de todo
+  pal_card: Tarjeta
+  pal_card_hint: Tarjetas y paneles; Auto sigue al fondo
+  pal_card_auto: Auto
+  pal_card_auto_hint: Sigue al fondo
   pal_hi: Resaltado
-  pal_hi_hint: Resaltados de interruptores y encabezados cuando es un color fuerte
+  pal_hi_hint: Resaltados de interruptor y encabezados cuando es un color fuerte
   pal_trim: Borde
-  pal_trim_hint: Borde de interruptores, y las líneas y bordes de la página
+  pal_trim_hint: Borde del interruptor y líneas y bordes de la página
   pal_bg_dark: 'Los fondos se mantienen oscuros para que el texto sea fácil de leer: este se muestra como {hex}.'
+  pal_card_dark: 'Las tarjetas también se mantienen oscuras: esta se muestra como {hex}.'
   pal_tones: Orden de tonos
-  pal_tones_note: 'Qué color va dónde en los rellenos de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va del 2 arriba al 1 abajo.'
+  pal_tones_note: 'Qué color va dónde en el relleno de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde 2 arriba hasta 1 abajo.'
   pal_slot_1: Caja
   pal_slot_2: Lazo
   pal_slot_3: Cinta
@@ -1400,12 +1405,12 @@ user_dashboard:
   theme_halloween: Calabaza
   theme_toxic: Tóxico
   theme_void: Vacío
-  theme_lunar: Rojo y Dorado
+  theme_lunar: Rojo y Oro
   theme_jade: Jade
   theme_lantern: Linterna
   theme_easter: Prado del amanecer
   theme_spring: Primavera
-  theme_blossom: Flor
+  theme_blossom: Floración
   default: Predeterminado
   reset: Predeterminado
   saved: Guardado en este dispositivo.
@@ -1416,46 +1421,46 @@ user_dashboard:
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
   fx_arc: Arco vivo
-  fx_waves: Olas
+  fx_waves: Ondas
   fx_tide: Marea
-  fx_calm: Superficie en calma
-  fx_ripple: Luz ondulada
+  fx_calm: Superficie tranquila
+  fx_ripple: Luz ondulante
   fx_deep: Agua profunda
-  fx_caustic: Cáusticos
+  fx_caustic: Cáustica
   fx_sweep: Barrido de luz
   fx_seasonal: Estacional
-  fx_flame_flow: Fuego presurizado
-  fx_smoke_flow: Humo presurizado
-  fx_ember_swirl: Ascuas giratorias
+  fx_flame_flow: Fuego a presión
+  fx_smoke_flow: Humo a presión
+  fx_ember_swirl: Brasas giratorias
   fx_flurry: Ráfaga suave
   fx_blizzard: Ventisca
   fx_crystal: Cristal de escarcha
-  fx_drift: Deriva de polvo
-  fx_radar: Ping de radar
+  fx_drift: Deriva de nieve
+  fx_radar: Señal de radar
   fx_spores: Esporas de plaga
   fx_static: Estática de radio
   fx_molten: Fundido
-  fx_ashfall: Caída de ceniza
-  group_fire: Fuego y Humo
-  group_tactical: Táctico y Plaga
-  group_energy: Energía y Pulso
-  group_snow: Nieve e Invierno
-  group_water: Básico y Agua
+  fx_ashfall: Lluvia de ceniza
+  group_fire: Fuego y humo
+  group_tactical: Táctico y plaga
+  group_energy: Energía y pulso
+  group_snow: Nieve e invierno
+  group_water: Básico y agua
   paint_seasonal: Estacional
   paint_custom: Personalizado
   paint_custom_none: 'Aún no has creado una paleta: crea una para colorear los interruptores con ella.'
-  paint_match: Coincidir con la página
+  paint_match: Coincidir página
   paint_plague: Plaga
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruptores
-  seasonal_none: No hay ninguna temporada activa. Hasta la próxima, Estacional muestra el aspecto simple.
+  seasonal_none: No hay ninguna temporada activa. Hasta la siguiente, Estacional muestra el aspecto simple.
   fx_presents: Regalos
   fx_xmas_crystal: Cristal de escarcha
   fx_xmas_flurry: Ráfaga suave
   fx_fairy_lights: Luces de hadas
   fx_snowdrift: Ventisquero
-  fx_baubles: Adornos
+  fx_baubles: Bolas de Navidad
   fx_ny_bubbles: Burbujas
   fx_confetti: Confeti
   fx_glitter: Brillantina
@@ -1474,29 +1479,29 @@ user_dashboard:
   fx_plum_blossom: Flor de ciruelo
   fx_dragon_dance: Danza del dragón
   fx_eggs: Huevos
-  fx_petals: Flor
+  fx_petals: Floración
   paint_season_holly: Acebo
   paint_season_candy: Bastón de caramelo
   paint_season_newyear: Champán
   paint_season_midnight: Medianoche
   paint_season_halloween: Noche de calabazas
-  paint_season_lunar: Rojo y Dorado
+  paint_season_lunar: Rojo y Oro
   paint_season_jade: Jade
   paint_season_easter: Prado del amanecer
   paint_season_spring: Primavera
-  paint_season_blossom: Flor
+  paint_season_blossom: Floración
   paint_grad: Degradado
   paint_light: Tema claro
   paint_dark: Tema oscuro
   paint_white: Blanco
   paint_blue: Azul arco
   paint_blood: Rojo sangre
-  paint_ember: Naranja ascuas
-  paint_smoke: Ceniza y Humo
+  paint_ember: Naranja brasa
+  paint_smoke: Ceniza y humo
   paint_frost_blue: Azul escarcha
   paint_silver: Plata hielo
   paint_toxic: Tóxico
-  paint_lantern: Dorado linterna
+  paint_lantern: Oro linterna
   paint_phosphor: Fósforo
   paint_void: Violeta vacío
   element_label: Elemento
