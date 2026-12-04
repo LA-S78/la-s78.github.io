@@ -88,6 +88,15 @@ api_sheets:
   list_no_names: In den verknüpften Zellen auf "{tab}" sind keine Namen vorhanden.
   too_many: In der letzten Minute gab es zu viele Anfragen für Tabellenblätter von deiner Allianz. Warte kurz und versuche es erneut.
   list_pick: 'Wähle aus, wo sich die Liste in deinem Tabellenblatt befindet: Reiter, Zellen und welche Spalte die Namen enthält.'
+api_migration:
+  no_store: Das Migrationstool benötigt den privaten Dateispeicher der Website, über den diese Bereitstellung nicht verfügt.
+  no_tracker: Der Last Asylum Tracker ist in dieser Bereitstellung nicht eingerichtet, daher können Spieler nicht nachgeschlagen werden.
+  no_table: Wähle Anwendungen oder die Blacklist aus.
+  link_first: Verknüpfe zuerst ein Blatt mit dieser Tabelle.
+  id_needed: 'Wähle die Spalte mit den Spieler-IDs aus: Spieler werden anhand der ID gesucht.'
+  too_many_extras: Maximal {max} zusätzliche Spalten aus dem Blatt.
+  refresh_used: Diese Tabelle hat heute ihre {count} Aktualisierungen verbraucht. Sie aktualisiert sich einmal täglich von selbst.
+  refresh_wait: 'Kürzlich aktualisiert: Versuche es in {minutes} Min. erneut.'
 api_nominate:
   test_no_save: 'Dies ist ein Test-Link für Stewards: Listen werden hierüber nicht gespeichert.'
   sheet_link_needed: Füge zuerst den Google-Tabellen-Link deiner Allianz ein.

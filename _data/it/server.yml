@@ -88,6 +88,15 @@ api_sheets:
   list_no_names: Non ci sono nomi nelle celle collegate in "{tab}".
   too_many: Troppe richieste di fogli dalla tua alleanza nell'ultimo minuto. Attendi un momento, poi riprova.
   list_pick: 'Scegli dove si trova la lista nel tuo foglio: la sua scheda, le sue celle e quale colonna contiene i nomi.'
+api_migration:
+  no_store: Lo strumento di migrazione richiede l'archiviazione file privata del sito, di cui questa implementazione non dispone.
+  no_tracker: Last Asylum Tracker non è configurato su questa implementazione, quindi non è possibile cercare i giocatori.
+  no_table: Scegli Applicazioni o Lista Nera.
+  link_first: Collega prima un foglio a questa tabella.
+  id_needed: 'Scegli quale colonna contiene gli ID giocatore: i giocatori vengono cercati tramite ID.'
+  too_many_extras: Al massimo {max} colonne extra dal foglio.
+  refresh_used: Questa tabella ha esaurito i {count} aggiornamenti odierni. Si aggiorna automaticamente una volta al giorno.
+  refresh_wait: 'Aggiornato di recente: riprova tra {minutes} min.'
 api_nominate:
   test_no_save: 'Questo è un link di test dello Steward: gli elenchi non vengono salvati da qui.'
   sheet_link_needed: Incolla prima il link del foglio Google della tua alleanza.

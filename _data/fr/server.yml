@@ -88,6 +88,15 @@ api_sheets:
   list_no_names: Il n'y a aucun nom dans les cellules liées sur "{tab}".
   too_many: Trop de requêtes de feuilles de la part de votre alliance au cours de la dernière minute. Attendez un instant, puis réessayez.
   list_pick: 'Choisissez où se trouve la liste dans votre feuille : son onglet, ses cellules, et quelle colonne contient les noms.'
+api_migration:
+  no_store: L'outil de migration nécessite le stockage de fichiers privé du site, dont ce déploiement ne dispose pas.
+  no_tracker: Le Last Asylum Tracker n'est pas configuré sur ce déploiement, il est donc impossible de rechercher les joueurs.
+  no_table: Choisissez Applications ou Liste noire.
+  link_first: Liez d'abord une feuille à ce tableau.
+  id_needed: 'Choisissez quelle colonne contient les identifiants de joueur : les joueurs sont recherchés par ID.'
+  too_many_extras: Au maximum {max} colonnes supplémentaires depuis la feuille.
+  refresh_used: Ce tableau a atteint ses {count} actualisations aujourd'hui. Il s'actualise automatiquement une fois par jour.
+  refresh_wait: 'Actualisé récemment : réessayez dans {minutes} min.'
 api_nominate:
   test_no_save: 'Ceci est un lien de test de l''Intendant : les listes ne sont pas enregistrées à partir de celui-ci.'
   sheet_link_needed: Collez d'abord le lien Google Sheet de votre alliance.
