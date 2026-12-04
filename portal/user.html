@@ -134,13 +134,9 @@ strings: [user_dashboard]
 <style>
   .ud-signed-out { display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .ud-signed-out[hidden], #ud-body[hidden] { display: none; }
-  .ud-card {
-    margin-top: 14px;
-    padding: 14px 16px;
-    background: var(--surface-inset, var(--surface-card)); /* inside the page's pane */
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-  }
+  /* No box of its own: the page's pane is already the card, and the two groups below are
+     the boxes inside it (owner, 2026-12-04: the editor sat six boxes deep on a phone) */
+  .ud-card { margin-top: 14px; }
   .ud-card-title {
     display: flex;
     align-items: center;
@@ -215,7 +211,7 @@ strings: [user_dashboard]
   }
   .ud-el-tab:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
   .ud-lock-toggle { font-size: 0.82rem; color: var(--text-main); }
-  .ud-season-row { margin: 0.7rem 0 0.9rem; padding: 0.6rem 0.75rem; border: 1px solid var(--border-color); border-radius: 10px; }
+  .ud-season-row { margin: 0.7rem 0 0.9rem; padding: 0 0 0.7rem; border-bottom: 1px solid var(--border-color); }
   .ud-season-note { margin-top: 0.3rem; font-size: 0.78rem; }
   .ud-season-preview { margin-top: 0.6rem; padding-top: 0.5rem; border-top: 1px dashed var(--border-color); }
   .ud-season-preview[hidden] { display: none; }
@@ -235,7 +231,7 @@ strings: [user_dashboard]
   .ud-season-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
   /* The two parts: Site theme, Buttons & switches; each folds */
-  .ud-group { margin-top: 12px; padding: 10px 12px 12px; border: 1px solid var(--border-color); border-radius: 10px; }
+  .ud-group { margin-top: 12px; padding: 10px 12px 12px; background: var(--surface-inset, var(--surface-card)); border: 1px solid var(--border-color); border-radius: 10px; }
   .ud-group-head, .ud-season-preview-head { list-style: none; -webkit-tap-highlight-color: transparent; }
   .ud-group-head::-webkit-details-marker, .ud-season-preview-head::-webkit-details-marker { display: none; }
   .ud-group-head { display: flex; align-items: center; gap: 8px; cursor: pointer; }
@@ -597,12 +593,12 @@ strings: [user_dashboard]
   .ud-pal-plus { font-size: 1.6rem; line-height: 1; color: var(--accent-color); }
 
   /* The palette editor */
+  /* Open in the group, under a rule, rather than a box of its own: the room goes to the
+     colour rows on a phone */
   .ud-pal {
-    margin: -6px 0 18px;
-    padding: 12px 14px 14px;
-    background: var(--card-bg-solid);
-    border: 1px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
-    border-radius: 12px;
+    margin: 6px 0 6px;
+    padding: 12px 0 0;
+    border-top: 2px solid color-mix(in srgb, var(--accent-color) 55%, var(--border-color));
   }
   .ud-pal { scroll-margin-top: calc(100px + env(safe-area-inset-top)); scroll-margin-bottom: 90px; } /* clear of the header and footer */
   .ud-pal[hidden] { display: none; }
@@ -615,7 +611,7 @@ strings: [user_dashboard]
     font: inherit;
     font-size: 0.9rem;
     color: var(--text-main);
-    background: var(--bg-color);
+    background: var(--nav-bg);
     border: 1px solid var(--border-color);
     border-radius: 8px;
   }
@@ -625,7 +621,6 @@ strings: [user_dashboard]
     align-items: center;
     gap: 10px;
     padding: 6px 8px;
-    background: var(--bg-color);
     border: 1px solid var(--border-color);
     border-radius: 8px;
   }
