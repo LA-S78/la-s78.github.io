@@ -18,6 +18,7 @@ import {
 } from './_gist.js';
 import { isImageRequest, handleImageRequest } from './_alliance_images.js';
 import { serveGameArt } from './_game_art.js';
+import { ID_PATTERN, MAX_IDS, canSeal, knownAsText, resolveProposalIds } from './_blacklist.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -163,7 +164,7 @@ const smallInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
  * Rejects proposals that are too big or the wrong shape. Limits are generous: they stop
  * spam and malformed data, not normal use. Returns { status, error } or null.
  */
-function validateProposal(payload) {
+export function validateProposal(payload) {
   if (!isObj(payload)) return { status: 400, error: 'Invalid proposal.' };
   if (Buffer.byteLength(JSON.stringify(payload)) > 3.5 * 1024 * 1024) {
     return { status: 413, error: say('api_proposals.too_large') };
@@ -229,7 +230,7 @@ function validateProposal(payload) {
     for (const c of d) {
       if (
         !isObj(c) ||
-        !['add', 'remove'].includes(c.action) ||
+        !['add', 'remove', 'id'].includes(c.action) ||
         !['players', 'alliances'].includes(c.category) ||
         typeof c.target !== 'string' ||
         !c.target.trim() ||
@@ -237,7 +238,15 @@ function validateProposal(payload) {
       ) {
         return bad('blacklist change');
       }
+      // A player's in-game ID (optional; 'id' gives one to a player already listed)
+      if (c.id !== undefined && (c.category !== 'players' || !ID_PATTERN.test(String(c.id)))) {
+        return bad('player ID');
+      }
+      if (c.action === 'id' && (c.category !== 'players' || c.id === undefined)) {
+        return bad('player ID');
+      }
     }
+    if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('player IDs');
   } else if (type === 'override') {
     if (!smallInt(Number(payload.targetWeek), 1, 4) || !shortText(payload.threatName, 64)) {
       return bad('defense override');
@@ -281,7 +290,7 @@ function proposalChannel(liveChannelId) {
  */
 const result = (status, json) => ({ status, json });
 
-async function dispatchProposal(payload, botToken, submitter) {
+export async function dispatchProposal(payload, botToken, submitter) {
   const nowUnix = Math.floor(Date.now() / 1000);
   const submitterValue = `\`${submitter.name}\` (<@${submitter.uid}>)`;
 
@@ -603,14 +612,25 @@ async function dispatchProposal(payload, botToken, submitter) {
       // 3B. NAP BLACKLIST PROPOSAL (add/remove players and alliances)
       // ======================================================================
       case 'blacklist': {
-        const { notes, diff } = payload;
-        const lines = diff.map((d) => {
+        const { notes } = payload;
+        // Player IDs are looked up first, so Discord shows who they are, never the ID
+        // (api/_blacklist.js); without a key to seal them with, they're left out
+        const withIds = canSeal()
+          ? payload.diff
+          : payload.diff.filter((d) => d.action !== 'id').map(({ id, ...d }) => d);
+        const { diff, notes: known } = await resolveProposalIds(withIds);
+        const lines = withIds.map((d, i) => {
           const target = d.category === 'alliances' ? `[${d.target}]` : d.target;
           const what = d.category === 'alliances' ? 'alliance' : 'player';
+          const as = knownAsText(known[i]);
+          if (d.action === 'id') return `• 🔎 **ID for** ${what} \`${target}\`${as}`;
           return d.action === 'add'
-            ? `• ⚠️ **Add** ${what} \`${target}\``
+            ? `• ⚠️ **Add** ${what} \`${target}\`${as}`
             : `• ✅ **Remove** ${what} \`${target}\``;
         });
+        if (diff.length === 0) {
+          return result(400, { error: 'The player ID given isn’t in the game.' });
+        }
         let changes = lines.slice(0, 20).join('\n');
         if (lines.length > 20) changes += `\n*...and ${lines.length - 20} more changes*`;
 
@@ -653,8 +673,15 @@ async function dispatchProposal(payload, botToken, submitter) {
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify({ embeds: [markTest(embed)], components }));
         // Only the changes: on approval they are applied to the blacklist as it is then.
+        // Player IDs only sealed (api/_blacklist.js): anyone in the channel can open this file
         const blueprintData = {
-          diff: diff.map(({ action, category, target }) => ({ action, category, target })),
+          diff: diff.map(({ action, category, target, sid, seen }) => ({
+            action,
+            category,
+            target,
+            ...(sid ? { sid } : {}),
+            ...(seen ? { seen } : {}),
+          })),
         };
         formData.append(
           'files[0]',

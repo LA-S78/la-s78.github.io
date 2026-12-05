@@ -333,6 +333,50 @@
   font-weight: 700;
 }
 
+/* A player followed by their ID: picture, listed name, and their name in the game now */
+.blacklist-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid color-mix(in srgb, var(--status-danger) 50%, transparent);
+}
+.blacklist-who {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.blacklist-seen {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.blacklist-item.is-renamed .blacklist-seen {
+  color: var(--status-warning);
+}
+.blacklist-item.is-renamed .blacklist-seen strong {
+  color: var(--text-main);
+}
+.btn-blacklist-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--status-danger) 40%, transparent);
+  border-radius: 3px;
+  color: var(--status-danger-hover);
+  cursor: pointer;
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 2px 4px;
+}
+.btn-blacklist-id .ui-ic {
+  width: 0.9em;
+  height: 0.9em;
+}
+
 .btn-blacklist-del {
   background: transparent;
   border: none;
@@ -345,8 +389,12 @@
 
 .planner-blacklist-add {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 8px;
+}
+.planner-blacklist-add .blacklist-id-input {
+  width: 11.5em;
 }
 /* Only while editing the blacklist (the site has no general .hidden rule) */
 .planner-blacklist-add.hidden {
