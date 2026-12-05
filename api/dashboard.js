@@ -33,6 +33,7 @@ import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
 import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
+import { blacklistSteward } from './_blacklist.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -115,6 +116,13 @@ async function respond(req, res) {
     (req.method === 'POST' && String(req.body?.action || '').startsWith('migration-'))
   ) {
     return migrationSteward(req, res, { gist, session });
+  }
+  // The blacklist's Steward extras (api/_blacklist.js): Stewards only, checked in there
+  if (
+    (req.method === 'GET' && req.query?.steward === 'blacklist') ||
+    (req.method === 'POST' && req.body?.action === 'blacklist-refresh')
+  ) {
+    return blacklistSteward(req, res, { gist, session });
   }
   // The Steward tools page (portal/steward.html): Stewards only, checked in there
   if (req.method === 'GET' && req.query?.steward) return stewardTools(req, res, { gist, session });

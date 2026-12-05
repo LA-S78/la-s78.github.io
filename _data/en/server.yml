@@ -93,6 +93,10 @@ api_sheets:
   too_many: "Too many sheet requests from your alliance in the last minute. Wait a moment, then try again."
   list_pick: "Choose where the list is in your sheet: its tab, its cells, and which column has the names."
 
+api_blacklist:
+  no_store: "The blacklist's IDs need the site's private file store, which this deployment doesn't have."
+  refresh_used: "The blacklist has had its {count} refreshes today. It refreshes by itself once a day."
+
 api_migration:
   no_store: "The migration tool needs the site's private file store, which this deployment doesn't have."
   no_tracker: "The Last Asylum Tracker isn't set up on this deployment, so players can't be looked up."

@@ -72,6 +72,10 @@ let blacklistSeenAlliances = {};
 let draftAllianceIds = {};
 const AID_RE = /^\d{3,10}$/;
 const BY_TAG = 'tag';
+/** Stewards only (api/_blacklist.js blacklistSteward): where listed players are and when they
+ *  were last online, and the Refresh's allowance. null until loaded (or not a Steward). */
+let stewardBl = null;
+let stewardBusy = false;
 export let liveDiscordColors = {};
 /** 'loading' | 'ok' | 'failed': whether the live standings and blacklist have arrived. */
 let liveState = 'loading';
@@ -1015,6 +1019,158 @@ function leadersHtml(stats) {
     .join('')}</ul>`;
 }
 
+// ---- Stewards: position, last online, Refresh (owner request, 2026-12-05) ----
+
+function isStewardUser() {
+  try {
+    return (
+      Boolean(localStorage.getItem('auth-session')) &&
+      localStorage.getItem('auth-steward') === 'true'
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** "3 hours ago", in the page's language. */
+function ago(iso) {
+  const t = Date.parse(iso || '');
+  if (!Number.isFinite(t)) return '';
+  const s = (t - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', {
+    numeric: 'auto',
+  });
+  for (const [unit, size] of [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]) {
+    if (Math.abs(s) >= size || unit === 'minute') return rtf.format(Math.round(s / size), unit);
+  }
+  return '';
+}
+
+/** A Steward's line on a listed player's card: coordinates (to the map) and online. */
+function stewardLine(player, idx) {
+  const st = stewardBl?.players?.[idKey(player)];
+  if (!st || st.missing) return '';
+  const parts = [];
+  if (st.x !== null && st.y !== null) {
+    const elsewhere = st.server && stewardBl.server && st.server !== stewardBl.server;
+    const name = blacklistSeen[idKey(player)]?.name || player;
+    parts.push(
+      elsewhere
+        ? `<span class="blacklist-pos is-elsewhere" title="${esc(tb('st_other_server', { server: st.server }))}">${ic('map')}${esc(`S${st.server} · ${st.x}, ${st.y}`)}</span>`
+        : `<button type="button" class="blacklist-pos" data-action="show-on-map" data-index="${idx}" title="${esc(tb('st_show', { name }))}">${ic('map')}<span>${esc(`${st.x}, ${st.y}`)}</span></button>`,
+    );
+  }
+  if (st.online)
+    parts.push(
+      `<span class="blacklist-online is-on">${ic('dot', 'ok')}${esc(tb('st_online'))}</span>`,
+    );
+  else if (st.lastSeen)
+    parts.push(
+      `<span class="blacklist-online">${esc(tb('st_last_seen', { when: ago(st.lastSeen) }))}</span>`,
+    );
+  return parts.length ? `<small class="blacklist-steward-line">${parts.join('')}</small>` : '';
+}
+
+/** The Steward bar under the players: the note and the Refresh button. */
+function renderStewardBar() {
+  const box = document.getElementById('planner-add-player-box');
+  let bar = document.getElementById('blacklist-steward-bar');
+  if (!stewardBl || !stewardBl.ids) {
+    bar?.remove();
+    return;
+  }
+  if (!bar && box) {
+    bar = document.createElement('div');
+    bar.id = 'blacklist-steward-bar';
+    bar.className = 'blacklist-steward-bar';
+    bar.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-blacklist-refresh')) loadStewardBlacklist(true);
+    });
+    box.after(bar);
+  }
+  if (!bar) return;
+  const r = stewardBl.refresh || {};
+  const wait = r.nextAt ? Math.ceil((Date.parse(r.nextAt) - Date.now()) / 60000) : 0;
+  const note =
+    wait > 0
+      ? tb('st_refresh_wait', { minutes: wait })
+      : tb('st_refresh_left', { left: r.left ?? 0, max: stewardBl.max ?? 3 });
+  bar.innerHTML = `
+    <span class="blacklist-steward-note">${ic('shield')}${esc(tb('st_note'))}</span>
+    <span class="blacklist-steward-refresh">
+      <button type="button" class="draft-btn" id="btn-blacklist-refresh" ${stewardBusy || !r.left || wait > 0 ? 'disabled' : ''}>${ic('refresh')}<span>${esc(tb(stewardBusy ? 'st_refreshing' : 'st_refresh'))}</span></button>
+      <small>${esc(note)}</small>
+    </span>`;
+}
+
+/** Loads the Steward view (or runs a Refresh), then draws the blacklist again. */
+async function loadStewardBlacklist(refresh = false) {
+  if (!isStewardUser() || stewardBusy) return;
+  stewardBusy = refresh;
+  if (refresh) renderStewardBar();
+  try {
+    const pass = localStorage.getItem('auth-session') || '';
+    const res = await fetch(
+      refresh ? '/api/dashboard' : '/api/dashboard?steward=blacklist',
+      refresh
+        ? {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${pass}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'blacklist-refresh' }),
+          }
+        : { headers: { Authorization: `Bearer ${pass}` }, cache: 'no-store' },
+    );
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    stewardBl = body;
+    if (refresh) {
+      showBlacklistStatus(
+        esc(body.asked ? tb('st_refreshed', { n: body.asked }) : tb('st_nothing')),
+        body.asked ? 'success' : 'info',
+      );
+      // The public names and pictures may have changed too
+      if (body.asked) fetchLiveAllianceState();
+    }
+  } catch (err) {
+    if (refresh || !stewardBl)
+      showBlacklistStatus(esc(tb('st_failed', { error: err.message })), 'warning');
+  } finally {
+    stewardBusy = false;
+    renderBlacklist();
+  }
+}
+
+/** A Steward's coordinates: the NAP Territory map, showing the player (js/map-members.js). */
+function showOnMap(index) {
+  const player = (isBlacklistEditing ? draftBlacklist : originalBlacklist).players[index];
+  const st = stewardBl?.players?.[idKey(player)];
+  if (!player || !st || st.x === null) return;
+  const seen = blacklistSeen[idKey(player)] || {};
+  document.getElementById('nap-territory')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.dispatchEvent(
+    new CustomEvent('map:show-player', {
+      detail: {
+        listed: player,
+        name: seen.name || player,
+        tag: seen.tag || '',
+        avatar: seen.avatar || null,
+        frame: seen.frame || null,
+        x: st.x,
+        y: st.y,
+        power: st.power,
+        level: st.level,
+        kills: st.kills,
+        skin: st.skin,
+        at: st.at,
+      },
+    }),
+  );
+}
+
 export function renderBlacklist() {
   const playersContainer = document.getElementById('blacklist-players-container');
   const alliancesContainer = document.getElementById('blacklist-alliances-container');
@@ -1036,6 +1192,8 @@ export function renderBlacklist() {
     }
     return;
   }
+
+  renderStewardBar();
 
   if (playersContainer) {
     if (activeBlacklist.players.length === 0) {
@@ -1060,12 +1218,14 @@ export function renderBlacklist() {
           const idBtn = isBlacklistEditing
             ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-type="players" data-index="${idx}" title="${esc(tb(seen ? 'id_change' : 'id_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
             : '';
+          const st = stewardLine(player, idx);
           return `
         <div class="blacklist-item${seen ? ' has-seen' : ''}${renamed ? ' is-renamed' : ''}">
           ${pic}
           <span class="blacklist-who">
             <span class="blacklist-ign">${esc(player)}</span>
             ${sub ? `<small class="blacklist-seen">${sub}</small>` : ''}
+            ${st}
           </span>
           ${idBtn}
           ${isBlacklistEditing ? `<button type="button" class="btn-blacklist-del" data-action="del-blacklist" data-type="players" data-index="${idx}">&times;</button>` : ''}
@@ -1591,6 +1751,11 @@ export function bindAllianceControls() {
     if (list.dataset.bound) return;
     list.dataset.bound = 'true';
     list.addEventListener('click', (e) => {
+      const mapBtn = e.target.closest('[data-action="show-on-map"]');
+      if (mapBtn) {
+        showOnMap(parseInt(mapBtn.dataset.index, 10));
+        return;
+      }
       if (!isBlacklistEditing) return;
       const idBtn = e.target.closest('[data-action="id-blacklist"]');
       if (idBtn) {
@@ -1610,6 +1775,7 @@ export function bindAllianceControls() {
   renderBlacklist();
 
   fetchLiveAllianceState().then(() => {
+    if (liveState === 'ok') loadStewardBlacklist();
     // A saved plan only makes sense next to the live data it was made from.
     if (liveState === 'ok') checkAndRestoreAllianceDraft();
   });
