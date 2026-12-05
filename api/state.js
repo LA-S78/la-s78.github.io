@@ -132,10 +132,13 @@ export default async function handler(req, res) {
     for (const [tag, was] of Object.entries(formerlyTags(readRegister(gist)))) {
       if (cleanAlliances[tag]) cleanAlliances[tag].formerly = was;
     }
+    // Listed players' and alliances' current names and pictures, from their IDs
+    // (api/_blacklist.js LIVE_FILE)
+    const blacklistLive = gistJson(gist, 'blacklist-live.json', {});
     const blacklist = {
       ...(mapState.blacklist || { players: [], alliances: [] }),
-      // Listed players' current names and pictures, from their IDs (api/_blacklist.js)
-      seen: gistJson(gist, 'blacklist-live.json', { players: {} }).players || {}, // LIVE_FILE
+      seen: blacklistLive.players || {},
+      seenAlliances: blacklistLive.alliances || {},
     };
     // Approved card pictures (api/_alliance_images.js): { TAG: { card, wide } }
     const allianceImages = liveImages(gist, mapState.alliances || {});

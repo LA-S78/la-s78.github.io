@@ -226,7 +226,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
         }
 
         const revision = Date.now().toString(36);
-        let listedAfter = [];
+        let listedAfter = { players: [], alliances: [] };
         await updateGist((gist) => {
           const currentState = gistJson(gist, 'map-state.json', {
             alliances: {},
@@ -260,17 +260,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           currentState.revision = revision;
           currentState.lastUpdated = new Date().toISOString();
           currentState.updatedBy = submittedBy || 'Discord Admin';
-          listedAfter = blacklist.players;
+          listedAfter = blacklist;
 
           return {
             files: {
               'map-state.json': currentState,
-              // Players' current names and pictures (api/_blacklist.js), no IDs
-              [LIVE_FILE]: liveAfter(
-                diff,
-                blacklist.players,
-                gistJson(gist, LIVE_FILE, { players: {} }),
-              ),
+              // Current names and pictures (api/_blacklist.js), no IDs
+              [LIVE_FILE]: liveAfter(diff, blacklist, gistJson(gist, LIVE_FILE, {})),
             },
             description: `Blacklist updated by ${submittedBy || 'Admin'} at ${new Date().toISOString()}`,
           };
@@ -280,10 +276,10 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
         let idsNote = '';
         try {
           if (!(await saveApprovedIds(diff, listedAfter)))
-            idsNote = ' Player IDs not kept: no Blob store.';
+            idsNote = ' IDs not kept: no Blob store.';
         } catch (err) {
           console.error('Blacklist IDs not saved:', err);
-          idsNote = ' Player IDs not kept (storage error).';
+          idsNote = ' IDs not kept (storage error).';
         }
 
         return jsonResult(200, {

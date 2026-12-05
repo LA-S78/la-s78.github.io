@@ -342,6 +342,12 @@
   flex-shrink: 0;
   border: 1px solid color-mix(in srgb, var(--status-danger) 50%, transparent);
 }
+/* An alliance's emblem keeps its own shape (no circle, no edge) */
+.blacklist-avatar.is-badge {
+  border-radius: 4px;
+  border: 0;
+  object-fit: contain;
+}
 .blacklist-who {
   display: inline-flex;
   flex-direction: column;

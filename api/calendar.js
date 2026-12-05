@@ -82,7 +82,7 @@ export default async function handler(req, res) {
         console.error('Migration refresh failed:', err);
         report.migration = { error: err.message };
       }
-      // Blacklisted players with an ID (api/_blacklist.js): once a day, after the migration
+      // Blacklisted players and alliances with an ID (api/_blacklist.js): once a day, after the migration
       // tables (the same daily cap)
       try {
         report.blacklist = await checkBlacklist({
