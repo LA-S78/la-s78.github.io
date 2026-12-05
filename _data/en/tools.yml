@@ -949,6 +949,22 @@ blacklist_planner:
   what_alliance: "alliance"
   what_player: "player"
   sent: "Blacklist proposal sent to leadership on Discord. It applies once a Steward approves it."
+  # Player IDs (owner request, 2026-12-05): optional; the site follows the player by ID, so a rename doesn't hide them
+  id_placeholder: "Player ID (optional)"
+  id_hint: "Their in-game player ID. The site then follows them daily, so a new name doesn't hide them. The ID stays private: Discord shows who it is, not the number."
+  id_invalid: "A player ID is 5 to 15 digits."
+  id_button: "ID"
+  id_title: "Add their player ID"
+  id_change: "Change their player ID"
+  id_ask: "The in-game player ID of {name}. It stays private: the proposal shows who the ID belongs to, not the number."
+  id_ok: "Add ID"
+  id_added: "Player ID for {name} added to your plan. It isn't sent yet: press {submit} above the blacklist to send it to leadership for approval."
+  id_pending: "ID added: sent with your proposal"
+  seen_now: "Now {name} in the game"
+  seen_same: "Same name in the game"
+  seen_missing: "Not found in the game any more"
+  diff_with_id: "with their player ID"
+  diff_id: "Add the player ID of {name}"
 
 map_planner:
   view: "View:"

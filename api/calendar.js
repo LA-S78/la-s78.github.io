@@ -18,6 +18,7 @@ import { checkStatsSnapshot } from './_stats.js';
 import { flushTrackerUsage } from './_tracker.js';
 import { checkSkins } from './_skins.js';
 import { checkMigration } from './_migration.js';
+import { checkBlacklist } from './_blacklist.js';
 import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
@@ -80,6 +81,17 @@ export default async function handler(req, res) {
       } catch (err) {
         console.error('Migration refresh failed:', err);
         report.migration = { error: err.message };
+      }
+      // Blacklisted players with an ID (api/_blacklist.js): once a day, after the migration
+      // tables (the same daily cap)
+      try {
+        report.blacklist = await checkBlacklist({
+          gist: await readGist({ timeoutMs: 4000 }),
+          dryRun,
+        });
+      } catch (err) {
+        console.error('Blacklist lookups failed:', err);
+        report.blacklist = { error: err.message };
       }
       // Sanctuary skins for the map's game view (api/_skins.js): before the tracker's day
       // ends, with half of its spare requests

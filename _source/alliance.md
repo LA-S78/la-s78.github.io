@@ -105,6 +105,7 @@ nav_id: "blacklist"
     </div>
     <div id="planner-add-player-box" class="planner-blacklist-add hidden">
       <input type="text" id="input-new-player" placeholder="{{ "blacklist_planner.player_placeholder" | t }}" />
+      <input type="text" id="input-new-player-id" class="blacklist-id-input" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="{{ "blacklist_planner.id_placeholder" | t }}" aria-label="{{ "blacklist_planner.id_placeholder" | t }}" title="{{ "blacklist_planner.id_hint" | t }}" />
       <button id="btn-add-blacklist-player" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>
   </div>
