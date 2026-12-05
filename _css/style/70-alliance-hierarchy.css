@@ -365,6 +365,69 @@
 .blacklist-item.is-renamed .blacklist-seen strong {
   color: var(--text-main);
 }
+/* Stewards only: coordinates (to the map) and when they were last online */
+.blacklist-steward-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.blacklist-pos {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--accent-color);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+.blacklist-pos.is-elsewhere {
+  color: var(--text-muted);
+  cursor: default;
+  text-decoration: none;
+}
+.blacklist-pos .ui-ic,
+.blacklist-online .ui-ic {
+  width: 11px;
+  height: 11px;
+}
+.blacklist-online {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.blacklist-online.is-on {
+  color: var(--status-success);
+}
+.blacklist-steward-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px dashed color-mix(in srgb, var(--accent-color) 40%, transparent);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+.blacklist-steward-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.blacklist-steward-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .btn-blacklist-id {
   display: inline-flex;
   align-items: center;

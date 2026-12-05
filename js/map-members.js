@@ -61,6 +61,8 @@ function isSteward() {
 
 /** A shared marker with members of several alliances: a neutral colour. */
 const MIXED = '#d8d2c4';
+/** A blacklisted player's marker. */
+const SPOT = '#ef4444';
 
 function loginPass() {
   try {
@@ -330,7 +332,8 @@ function start() {
         });
     }
     updateMaxZoom();
-    const colorOf = (m) => getAllianceColor(m.tag || state.tag);
+    // A blacklisted player shown from the Blacklist (Stewards): the blacklist's red
+    const colorOf = (m) => (state.mode === 'spot' ? SPOT : getAllianceColor(m.tag || state.tag));
     const perPx = unitsPerPx();
     groups = groupsOnScreen(perPx);
     const vb = svg.viewBox?.baseVal;
@@ -870,6 +873,51 @@ function start() {
       history.replaceState(history.state, '', u);
     } catch {}
   }
+
+  // ---- One blacklisted player (owner request, 2026-12-05) ----
+  // A Steward's coordinates on the Alliance page's Blacklist (js/alliance.js) send the player
+  // here ('map:show-player'), with what the Steward view already has: no request of its own.
+  // Our own server's map, territories as they are; Hide (or any other view) puts it away.
+  async function showPlayer(p) {
+    if (!Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y))) return;
+    if (container.classList.contains('is-other-server')) leaveServer();
+    if (state.on) turnOff();
+    await mapReady();
+    const uid = `bl:${p.listed || p.name}`;
+    state.mode = 'spot';
+    state.members = [
+      {
+        uid,
+        name: p.name || p.listed || '',
+        tag: p.tag || '',
+        x: Number(p.x),
+        y: Number(p.y),
+        avatar: p.avatar || null,
+        frame: p.frame || null,
+        power: Number(p.power) || NaN,
+        level: p.level || null,
+        kills: p.kills ?? null,
+        skin: p.skin || null,
+        rank: '',
+      },
+    ];
+    smallest = null;
+    footprints.clear();
+    state.tag = p.tag || '';
+    state.takenAt = p.at || null;
+    state.on = true;
+    root()?.classList.add('members-on');
+    search.hidden = true;
+    status.innerHTML = `<span class="map-spot-status">${ic('ban', 'bad')}${esc(tm('spot_status', { name: p.name || p.listed, x: p.x, y: p.y }))}</span> <button type="button" class="draft-btn" id="btn-map-spot-hide">${ic('cross')}<span>${esc(tm('spot_hide'))}</span></button>`;
+    status.querySelector('#btn-map-spot-hide')?.addEventListener('click', () => turnOff());
+    draw();
+    pick(uid);
+    search.value = '';
+  }
+  // One listener: the map of the page shown now (a page swap starts this again)
+  if (window.mapShowPlayer) window.removeEventListener('map:show-player', window.mapShowPlayer);
+  window.mapShowPlayer = (e) => showPlayer(e.detail || {});
+  window.addEventListener('map:show-player', window.mapShowPlayer);
 
   btn.addEventListener('click', () =>
     state.on && state.mode === 'mine' ? turnOff() : turnOn('mine'),

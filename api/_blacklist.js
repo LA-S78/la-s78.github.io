@@ -36,7 +36,18 @@ import {
   pictureUrl,
   trackerConfigured,
 } from './_tracker.js';
-import { lookUpRows, migrationDue, gameDay, migrationStore } from './_migration.js';
+import {
+  FRESH_FOR_MIN,
+  REFRESH_PER_DAY,
+  lookUpRows,
+  migrationDue,
+  gameDay,
+  migrationStore,
+  refreshState,
+} from './_migration.js';
+import { isSteward } from './_stewards.js';
+import { SERVER_NUMBER } from './_server.js';
+import { say } from './_messages.js';
 
 export const LIVE_FILE = 'blacklist-live.json';
 export const MAX_IDS = 10;
@@ -367,9 +378,14 @@ export async function checkBlacklist({
     if (n) await store.write(ROWS_PATH(c), files[c]);
     asked += n;
   }
-  // The public file, from the rows (only when something in it changed)
-  const state = gistJson(gist, 'map-state.json').blacklist || {};
-  const listed = listedSets(state);
+  const saved = await publishLive({ gist, files, save, now });
+  return { due: true, asked, left: left - asked, saved };
+}
+
+/** Saves what everyone may see (the Gist's LIVE_FILE) from the rows, only when something in
+ *  it changed; true when saved. */
+async function publishLive({ gist, files, save, now }) {
+  const listed = listedSets(gistJson(gist, 'map-state.json').blacklist || {});
   const next = emptyLive();
   for (const c of CATEGORIES) {
     for (const r of files[c]?.rows || []) {
@@ -382,15 +398,142 @@ export async function checkBlacklist({
   const same = CATEGORIES.every(
     (c) => JSON.stringify(stripAt(before[c] || {})) === JSON.stringify(stripAt(next[c])),
   );
-  let saved = false;
-  if (!same) {
-    await save(() => ({
-      files: { [LIVE_FILE]: next },
-      description: `Blacklist looked up at ${new Date(now).toISOString()}`,
-    }));
-    saved = true;
+  if (same) return false;
+  await save(() => ({
+    files: { [LIVE_FILE]: next },
+    description: `Blacklist looked up at ${new Date(now).toISOString()}`,
+  }));
+  return true;
+}
+
+// ---- Stewards (owner request, 2026-12-05): where listed players are, when they were last
+// online, and a Refresh. Through /api/dashboard (?steward=blacklist, action
+// 'blacklist-refresh'); positions and online times never leave this view. ----
+
+/** A refresh asks only those not read in the last hour (the migration tool's rule). */
+const readRecently = (r, now) => r.at && now - Date.parse(r.at) < FRESH_FOR_MIN * 60000;
+
+/** What a Steward sees of the listed players with an ID. */
+async function stewardView(gist, store, now = Date.now()) {
+  const listed = listedSets(gistJson(gist, 'map-state.json').blacklist || {});
+  const file = (await store.read(ROWS_PATH('players'))) || { rows: [] };
+  const players = {};
+  for (const r of file.rows || []) {
+    const key = lower(r.name);
+    if (!listed.players.has(key) || !r.p) continue;
+    const p = r.p;
+    const pos = Number.isFinite(p.x) && Number.isFinite(p.y);
+    players[key] = {
+      x: pos ? p.x : null,
+      y: pos ? p.y : null,
+      server: p.server ?? null,
+      online: p.online === true,
+      lastSeen: p.lastSeen || null,
+      power: Number(p.power) || null,
+      level: Number(p.level) || null,
+      kills: Number(p.kills) || null,
+      skin: p.skin || null,
+      at: r.at || null,
+      missing: r.err === 'not_found',
+    };
   }
-  return { due: true, asked, left: left - asked, saved };
+  let ids = 0;
+  for (const c of CATEGORIES) {
+    const f = c === 'players' ? file : await store.read(ROWS_PATH(c));
+    ids += (f?.rows || []).filter((r) => r.id && listed[c].has(lower(r.name))).length;
+  }
+  return {
+    players,
+    ids,
+    server: SERVER_NUMBER,
+    refresh: refreshState(file, now),
+    max: REFRESH_PER_DAY,
+  };
+}
+
+/**
+ * GET ?steward=blacklist and POST { action: 'blacklist-refresh' } (api/dashboard.js).
+ * Stewards only. A refresh asks the game again about every listed player and alliance with
+ * an ID not read in the last hour, REFRESH_PER_DAY a day between all Stewards, half an hour
+ * apart (counted in the players' file), within the migration tool's daily cap.
+ */
+export async function blacklistSteward(
+  req,
+  res,
+  {
+    gist,
+    session,
+    store = blacklistStore,
+    usageStore = migrationStore,
+    fetchOne,
+    fetchAllianceOne = lookUpAllianceById,
+    save = updateGist,
+    now = Date.now(),
+  },
+) {
+  if (!isSteward(session?.uid)) {
+    return res.status(403).json({ error: say('api_dashboard.stewards_only') });
+  }
+  if (!store.ready()) return res.status(503).json({ error: say('api_blacklist.no_store') });
+  if (req.method === 'GET') return res.status(200).json(await stewardView(gist, store, now));
+
+  if (!trackerConfigured()) return res.status(503).json({ error: say('api_migration.no_tracker') });
+  const files = {};
+  for (const c of CATEGORIES) files[c] = (await store.read(ROWS_PATH(c))) || { rows: [] };
+  const state = refreshState(files.players, now);
+  if (!state.left)
+    return res
+      .status(429)
+      .json({ error: say('api_blacklist.refresh_used', { count: REFRESH_PER_DAY }) });
+  if (state.nextAt)
+    return res.status(429).json({
+      error: say('api_migration.refresh_wait', {
+        minutes: Math.ceil((Date.parse(state.nextAt) - now) / 60000),
+      }),
+    });
+  const listed = listedSets(gistJson(gist, 'map-state.json').blacklist || {});
+  let asked = 0;
+  const deadline = Date.now() + 15000;
+  for (const c of CATEGORIES) {
+    const want = (r) => listed[c].has(lower(r.name)) && !readRecently(r, now);
+    const n = await lookUpRows(files[c].rows, want, {
+      deadline,
+      store: usageStore,
+      now,
+      use: 'blacklist',
+      ...(c === 'alliances'
+        ? { fetchOne: fetchAllianceOne, pick: (f) => keptAlliance(f?.alliance) }
+        : fetchOne
+          ? { fetchOne }
+          : {}),
+    });
+    if (n && c !== 'players') await store.write(ROWS_PATH(c), files[c]); // players: below
+    asked += n;
+  }
+  // Counted only when something was asked (all read in the last hour: nothing to do)
+  if (asked) {
+    const r = files.players.refresh || {};
+    const used = r.day === gameDay(now) ? r.used || 0 : 0;
+    files.players.refresh = {
+      day: gameDay(now),
+      used: used + 1,
+      last: new Date(now).toISOString(),
+    };
+  }
+  if (asked) {
+    await store.write(ROWS_PATH('players'), files.players);
+    await publishLive({ gist, files, save, now });
+  }
+  const left = CATEGORIES.reduce(
+    (n, c) => n + files[c].rows.filter((r) => r.id && listed[c].has(lower(r.name)) && !r.at).length,
+    0,
+  );
+  return res.status(200).json({
+    ok: true,
+    asked,
+    notAsked: left,
+    ...(await stewardView(gist, store, now)),
+  });
 }
 
 /** The public file without its "when" times, so a day's lookups that changed nothing don't
