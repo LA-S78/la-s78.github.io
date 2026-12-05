@@ -886,59 +886,71 @@ blacklist_planner:
   edit: Modifier la liste noire
   stop_editing: Arrêter la modification
   submit: Soumettre la liste noire
-  loading: Chargement…
+  loading: Chargement...
   failed: Impossible de charger la liste noire.
-  no_players: Aucun commandant rebelle sur liste noire.
+  no_players: Aucun commandant renégat sur liste noire.
   no_alliances: Aucune alliance hostile sur liste noire.
-  added: "{name} ajouté à votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer aux dirigeants pour approbation."
-  removed: "{name} retiré de votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer aux dirigeants pour approbation."
+  added: "{name} a été ajouté à votre plan. Il n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
+  removed: "{name} a été retiré de votre plan. Il n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
   duplicate: "{name} est déjà sur la liste noire."
   press_edit: Appuyez d'abord sur {edit}.
   add_failed: 'Impossible d''ajouter {name} : {error}'
-  no_changes: Aucun changement de liste noire à envoyer.
+  no_changes: Aucun changement à envoyer sur la liste noire.
   proposal_title: Soumettre une proposition de liste noire NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Ajouter
   remove_word: Retirer
-  what_alliance: l'alliance
-  what_player: le joueur
-  sent: Proposition de liste noire envoyée aux dirigeants sur Discord. Elle s'appliquera une fois approuvée par un intendant.
-  id_placeholder: ID du joueur (optionnel)
-  id_hint: 'Leur ID de joueur en jeu. Le site les suivra quotidiennement, ainsi un nouveau nom ne les cachera pas. L''ID reste privé : Discord montre qui c''est, pas le numéro.'
-  id_invalid: Un ID de joueur doit comporter entre 5 et 15 chiffres.
+  what_alliance: alliance
+  what_player: joueur
+  sent: Proposition de liste noire envoyée à la direction sur Discord. Elle s'appliquera dès qu'un intendant l'approuvera.
+  id_placeholder: ID joueur (optionnel)
+  id_hint: 'Leur ID joueur en jeu. Le site les suivra quotidiennement, ainsi un nouveau nom ne permet pas de les dissimuler. L''ID reste privé : Discord affiche l''identité, pas le numéro.'
+  id_invalid: Un ID joueur doit contenir entre 5 et 15 chiffres.
   id_button: ID
-  id_title: Ajouter leur ID de joueur
-  id_change: Changer leur ID de joueur
-  id_ask: 'L''ID de joueur en jeu de {name}. Il reste privé : la proposition montre à qui appartient l''ID, pas le numéro.'
+  id_title: Ajouter leur ID joueur
+  id_change: Changer leur ID joueur
+  id_ask: 'L''ID joueur en jeu de {name}. Il reste privé : la proposition montre à qui appartient l''ID, pas le numéro.'
   id_ok: Ajouter l'ID
-  id_added: 'L''ID de joueur pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer aux dirigeants pour approbation.'
+  id_added: 'L''ID joueur pour {name} a été ajouté à votre plan. Il n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer à la direction pour approbation.'
   id_pending: 'ID ajouté : envoyé avec votre proposition'
-  seen_now: Désormais {name} dans le jeu
+  seen_now: Maintenant {name} dans le jeu
   seen_same: Même nom dans le jeu
   seen_missing: Plus trouvé dans le jeu
-  diff_with_id: avec leur ID de joueur
-  diff_id: Ajouter l'ID de joueur de {name}
+  diff_with_id: avec leur ID joueur
+  diff_id: Ajouter l'ID joueur de {name}
   aid_placeholder: ID d'alliance (optionnel)
-  aid_hint: Le numéro de l'alliance dans le jeu. Laissé vide, le site la trouve par son tag sur notre serveur. Dans tous les cas, elle est suivie quotidiennement, ainsi un nouveau tag ne les cachera pas. L'ID reste privé.
-  aid_invalid: Un ID d'alliance doit comporter entre 3 et 10 chiffres.
+  aid_hint: Le numéro de l'alliance dans le jeu. Laissé vide, le site la trouve via son tag sur notre serveur. Dans les deux cas, elle est suivie quotidiennement pour qu'un nouveau tag ne permette pas de les dissimuler. L'ID reste privé.
+  aid_invalid: Un ID d'alliance doit contenir entre 3 et 10 chiffres.
   aid_title: Ajouter leur ID d'alliance
   aid_change: Changer leur ID d'alliance
   aid_ask: 'Comment le site doit-il trouver {tag} dans le jeu ? Son ID reste privé : la proposition montre l''alliance, pas le numéro.'
   aid_by_tag: Trouver {tag} par son tag sur notre serveur
-  aid_type: Saisir son ID d'alliance…
-  aid_added: 'L''ID d''alliance pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer aux dirigeants pour approbation.'
+  aid_type: Entrez son ID d'alliance...
+  aid_added: 'L''ID d''alliance pour {name} a été ajouté à votre plan. Il n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer à la direction pour approbation.'
   aid_by_tag_pending: Trouvé par son tag lors de l'envoi
-  seen_alliance_now: Désormais {tag} dans le jeu
+  seen_alliance_now: Maintenant {tag} dans le jeu
   seen_alliance_same: "{name} · {members} membres"
   diff_with_aid: avec leur ID d'alliance
   diff_aid: Ajouter l'ID d'alliance de {name}
   diff_aid_tag: Trouver {name} dans le jeu par son tag
+  st_online: En ligne maintenant
+  st_last_seen: Vu pour la dernière fois {when}
+  st_show: Montrer {name} sur la carte du territoire NAP
+  st_other_server: 'Serveur {server} : pas sur notre carte'
+  st_refresh: Actualiser
+  st_refreshing: Interrogation du jeu...
+  st_refresh_left: "{left} actualisations restantes sur {max} aujourd'hui"
+  st_refresh_wait: Prochaine actualisation dans {minutes} min
+  st_note: 'Réservé aux intendants : position et dernière connexion, via le jeu.'
+  st_refreshed: Informations du jeu récupérées pour {n} joueurs et alliances.
+  st_nothing: 'Tout a été lu dans la dernière heure : rien à actualiser.'
+  st_failed: 'Impossible de charger les détails de l''intendant : {error}'
 map_planner:
   view: 'Vue :'
   zoom_in: Zoom avant
   zoom_out: Zoom arrière
-  zoom_reset: Afficher toute la carte
+  zoom_reset: Afficher la carte entière
   members_toggle: Mes membres
   members_search: Trouver un membre (nom ou ID)...
   members_loading: Chargement de vos membres...
@@ -958,93 +970,95 @@ map_planner:
   nap_loading: Chargement des joueurs NAP...
   nap_refreshing: Interrogation du jeu pour chaque alliance NAP...
   nap_count: "{n} joueurs dans {a} alliances NAP"
-  nap_empty: 'Aucune position enregistrée pour l''instant : actualisez pour les charger'
+  nap_empty: 'Aucune position enregistrée : actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
-  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de tracker par alliance)"
-  nap_refresh_wait: 'Actualisé il y a un instant : encore dans {minutes} min'
+  nap_refresh_left: "{left} actualisations restantes sur {max} aujourd'hui (une requête tracker par alliance)"
+  nap_refresh_wait: 'Actualisé il y a un instant : prochaine dans {minutes} min'
   server_loading: Chargement de la carte du serveur {server}...
   server_loading_unknown: Chargement de la carte de leur serveur...
   server_title: Serveur {server}
   server_title_unknown: Leur serveur
   server_player: "{name} en X {x} · Y {y}"
   server_members: "{n} membres de [{tag}] {name}"
-  server_alone: 'Seulement {name} : leur alliance n''est pas affichée'
+  server_alone: 'Seul {name} : leur alliance n''est pas affichée'
   server_as_of: au {time}
-  server_lookups: "{used} sur {max} recherches d'alliance utilisées aujourd'hui"
-  server_note_no_alliance: Ils ne sont pas dans une alliance.
+  server_lookups: "{used} consultations d'alliance sur {max} utilisées aujourd'hui"
+  server_note_no_alliance: Ils ne sont dans aucune alliance.
   server_note_alliance_not_found: Leur alliance n'a pas été trouvée sur ce serveur.
-  server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
-  server_note_lookups_used: 'Les recherches d''alliance du jour sont épuisées : réessayez demain.'
+  server_note_no_tracker: Les alliances ne peuvent pas être consultées pour le moment.
+  server_note_lookups_used: 'Les consultations d''alliance quotidiennes sont épuisées : réessayez demain.'
   server_note_alliance_unavailable: 'Le tracker n''a pas répondu : leur alliance n''est pas affichée.'
-  server_same_map: Qui détient quel territoire à cet endroit est inconnu, donc la carte affiche les niveaux.
+  server_same_map: Le contrôle des territoires y est inconnu, la carte affiche donc les niveaux.
   server_back: Retour à notre carte
+  spot_status: "{name} (liste noire) en {x}, {y}"
+  spot_hide: Masquer
   server_failed: 'La carte de leur serveur ne peut pas être affichée : {error}'
-  tag_ambiguous: "[{tag}] pourrait désigner plusieurs alliances ({options}). Tapez le tag exactement, avec ses majuscules."
+  tag_ambiguous: "[{tag}] peut désigner plusieurs alliances ({options}). Entrez le tag exactement, avec les majuscules."
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
-  buff_summary: Résumé des Buffs
-  toggle_buff_summary: Activer/Désactiver le résumé des buffs
-  close_buff_summary: Fermer le résumé des buffs
+  buff_summary: Résumé des bonus
+  toggle_buff_summary: Basculer le résumé des bonus
+  close_buff_summary: Fermer le résumé des bonus
   planner_mode: Mode Planificateur
   override_label: 'Changer pour :'
   override_placeholder: EX. WLO
-  override_help: Tapez un tag pour remplacer les attributions. Laissez vide pour faire défiler.
+  override_help: Entrez un tag pour écraser les attributions au clic. Laissez vide pour faire défiler.
   submit_plan: Soumettre le plan
-  compare_label: Comparer le plan avec la carte en direct
+  compare_label: Comparer le plan avec la carte en temps réel
   show_live: En direct
   show_plan: Mon plan
-  discard: Ignorer
-  discard_confirm: Ignorer vos changements planifiés ({n}) ? Cette action est irréversible.
-  discard_ok: Ignorer le plan
+  discard: Abandonner
+  discard_confirm: Abandonner vos changements prévus ({n}) ? Cette action est irréversible.
+  discard_ok: Abandonner le plan
   share_plan: Partager le plan
-  share_help: 'Un lien vers ce plan : il s''ouvre avec vos changements dans le mode Planificateur.'
+  share_help: 'Un lien vers ce plan : il s''ouvre avec vos changements en Mode Planificateur.'
   share_copied: 'Lien copié : collez-le sur Discord ou dans un message.'
-  share_copy_prompt: Copier le lien du plan
-  share_loaded_one: Plan partagé ouvert en mode Planificateur ({n} changement).
-  share_loaded_other: Plan partagé ouvert en mode Planificateur ({n} changements).
+  share_copy_prompt: Copier le lien vers le plan
+  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} changement).
+  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} changements).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
-  share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
+  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
-  view_locked: Désactivez le mode Planificateur pour changer la vue
-  plan_saved: Votre plan est enregistré ({n} changements). Activez le mode Planificateur pour continuer.
+  view_locked: Désactivez le Mode Planificateur pour modifier la vue
+  plan_saved: Votre plan est enregistré ({n} changements). Activez le Mode Planificateur pour continuer.
   fullscreen: Plein écran
-  toggle_fullscreen: Basculer en plein écran
+  toggle_fullscreen: Basculer le plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Solide : Collecte'
+  solid_gather: 'Plein : Récolte'
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
   hover: Survoler un territoire
   owner: 'Propriétaire :'
-  unclaimed: Non revendiqué
-  buff: 'Buff :'
+  unclaimed: Non réclamé
+  buff: 'Bonus :'
   none: Aucun
-  no_active_buff: Aucun buff actif
-  drawer_title: Distribution des Buffs d'Alliance
-  drawer_subtitle: Décompte dynamique basé sur la carte active / les attributions du planificateur
-  no_claims: Aucune alliance ne revendique actuellement de territoire.
-  no_buffs: Aucun buff actif attribué
+  no_active_buff: Aucun bonus actif
+  drawer_title: Distribution des bonus d'alliance
+  drawer_subtitle: Calcul dynamique basé sur la carte active / attributions du plan
+  no_claims: Aucune alliance ne réclame actuellement de territoire.
+  no_buffs: Aucun bonus actif attribué
   cities_one: "{n} Ville"
   cities_other: "{n} Villes"
   col_alliance: Alliance
   col_holdings: Possessions
-  col_buffs: Buffs actifs
-  buff_research_speed: Vitesse de Recherche
-  buff_troop_training_speed: Vitesse d'Entraînement des Troupes
-  buff_building_speed: Vitesse de Construction
-  buff_march_speed: Vitesse de Marche
-  buff_grain_gathering: Collecte de Grain
-  buff_grain_output: Production de Grain
-  buff_timber_gathering: Collecte de Bois
-  buff_timber_output: Production de Bois
-  buff_herb_gathering: Collecte d'Herbes
-  buff_herb_output: Production d'Herbes
+  col_buffs: Bonus actifs
+  buff_research_speed: Vitesse de recherche
+  buff_troop_training_speed: Vitesse d'entraînement
+  buff_building_speed: Vitesse de construction
+  buff_march_speed: Vitesse de marche
+  buff_grain_gathering: Récolte de grain
+  buff_grain_output: Production de grain
+  buff_timber_gathering: Récolte de bois
+  buff_timber_output: Production de bois
+  buff_herb_gathering: Récolte d'herbes
+  buff_herb_output: Production d'herbes
   no_changes: Aucun changement détecté dans votre brouillon de plan.
   proposal_title: Soumettre une proposition de territoire
 proposals:

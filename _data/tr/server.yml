@@ -88,6 +88,9 @@ api_sheets:
   list_no_names: '"{tab}" sekmesindeki bağlantılı hücrelerde hiç isim yok.'
   too_many: İttifakınızdan son bir dakika içinde çok fazla tablo isteği geldi. Biraz bekleyin ve tekrar deneyin.
   list_pick: 'Listenin tablonuzdaki yerini seçin: sekmesi, hücreleri ve isimlerin hangi sütunda olduğu.'
+api_blacklist:
+  no_store: Kara liste kimlikleri, bu dağıtımda bulunmayan sitenin özel dosya deposuna ihtiyaç duyar.
+  refresh_used: Kara liste bugün {count} yenileme hakkını kullandı. Günde bir kez kendiliğinden yenilenir.
 api_migration:
   no_store: Taşıma aracı, bu dağıtımda bulunmayan sitenin özel dosya deposuna ihtiyaç duyar.
   no_tracker: Last Asylum Tracker bu dağıtımda kurulu değil, bu yüzden oyuncular aranamaz.

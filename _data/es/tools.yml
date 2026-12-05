@@ -880,22 +880,22 @@ alliance_planner:
 blacklist_planner:
   players_title: Jugadores en Lista Negra
   alliances_title: Alianzas en Lista Negra
-  player_placeholder: IGN del Jugador
-  alliance_placeholder: TAG de la Alianza
+  player_placeholder: IGN del jugador
+  alliance_placeholder: TAG de la alianza
   add: "+ Añadir"
   edit: Editar Lista Negra
   stop_editing: Dejar de editar
   submit: Enviar Lista Negra
   loading: Cargando…
   failed: No se pudo cargar la lista negra.
-  no_players: No hay comandantes renegados en la lista negra.
+  no_players: No hay comandantes rebeldes en la lista negra.
   no_alliances: No hay alianzas hostiles en la lista negra.
-  added: "{name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} encima de la lista negra para enviarlo al liderazgo para su aprobación."
-  removed: "{name} eliminado de tu plan. Aún no se ha enviado: pulsa {submit} encima de la lista negra para enviarlo al liderazgo para su aprobación."
+  added: "{name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación."
+  removed: "{name} eliminado de tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación."
   duplicate: "{name} ya está en la lista negra."
   press_edit: Pulsa {edit} primero.
   add_failed: 'No se pudo añadir {name}: {error}'
-  no_changes: No hay cambios en la lista negra para enviar.
+  no_changes: No hay cambios en la lista negra que enviar.
   proposal_title: Enviar Propuesta de Lista Negra NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
@@ -903,8 +903,8 @@ blacklist_planner:
   remove_word: Eliminar
   what_alliance: alianza
   what_player: jugador
-  sent: Propuesta de lista negra enviada al liderazgo en Discord. Se aplicará una vez que un Steward la apruebe.
-  id_placeholder: ID de Jugador (opcional)
+  sent: Propuesta de lista negra enviada a los líderes en Discord. Se aplicará una vez que un Administrador la apruebe.
+  id_placeholder: ID del jugador (opcional)
   id_hint: 'Su ID de jugador en el juego. El sitio hará un seguimiento diario, por lo que un nombre nuevo no los ocultará. El ID permanece privado: Discord muestra quién es, no el número.'
   id_invalid: Un ID de jugador tiene de 5 a 15 dígitos.
   id_button: ID
@@ -912,35 +912,47 @@ blacklist_planner:
   id_change: Cambiar su ID de jugador
   id_ask: 'El ID de jugador en el juego de {name}. Permanece privado: la propuesta muestra a quién pertenece el ID, no el número.'
   id_ok: Añadir ID
-  id_added: 'ID de jugador para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} encima de la lista negra para enviarlo al liderazgo para su aprobación.'
+  id_added: 'ID de jugador para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación.'
   id_pending: 'ID añadido: enviado con tu propuesta'
   seen_now: Ahora {name} en el juego
   seen_same: Mismo nombre en el juego
   seen_missing: Ya no se encuentra en el juego
   diff_with_id: con su ID de jugador
   diff_id: Añadir el ID de jugador de {name}
-  aid_placeholder: ID de Alianza (opcional)
-  aid_hint: El número de la alianza en el juego. Si se deja vacío, el sitio la encuentra por su tag en nuestro servidor. De cualquier forma se sigue diariamente, por lo que un tag nuevo no los ocultará. El ID permanece privado.
+  aid_placeholder: ID de la alianza (opcional)
+  aid_hint: El número del juego para la alianza. Si se deja vacío, el sitio la encuentra por su etiqueta en nuestro servidor. De cualquier forma se hace seguimiento diario, así que una etiqueta nueva no los ocultará. El ID permanece privado.
   aid_invalid: Un ID de alianza tiene de 3 a 10 dígitos.
   aid_title: Añadir su ID de alianza
   aid_change: Cambiar su ID de alianza
   aid_ask: "¿Cómo debería el sitio encontrar {tag} en el juego? Su ID permanece privado: la propuesta muestra la alianza, no el número."
-  aid_by_tag: Encontrar {tag} por su tag en nuestro servidor
-  aid_type: Escribir su ID de alianza…
-  aid_added: 'ID de alianza para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} encima de la lista negra para enviarlo al liderazgo para su aprobación.'
-  aid_by_tag_pending: Encontrado por su tag al enviar
+  aid_by_tag: Encontrar {tag} por su etiqueta en nuestro servidor
+  aid_type: Escribe su ID de alianza…
+  aid_added: 'ID de alianza para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} sobre la lista negra para enviarlo a los líderes para su aprobación.'
+  aid_by_tag_pending: Se encontrará por su etiqueta al enviar
   seen_alliance_now: Ahora {tag} en el juego
   seen_alliance_same: "{name} · {members} miembros"
   diff_with_aid: con su ID de alianza
   diff_aid: Añadir el ID de alianza de {name}
-  diff_aid_tag: Encontrar {name} en el juego por su tag
+  diff_aid_tag: Encontrar {name} en el juego por su etiqueta
+  st_online: En línea ahora
+  st_last_seen: Visto por última vez {when}
+  st_show: Mostrar {name} en el mapa de Territorio NAP
+  st_other_server: 'Servidor {server}: no está en nuestro mapa'
+  st_refresh: Actualizar
+  st_refreshing: Consultando al juego…
+  st_refresh_left: "{left} de {max} actualizaciones restantes hoy"
+  st_refresh_wait: Próxima actualización en {minutes} min
+  st_note: 'Solo administradores: dónde están y cuándo estuvieron en línea por última vez, desde el juego.'
+  st_refreshed: Consultado al juego sobre {n} jugadores y alianzas.
+  st_nothing: 'Todos fueron leídos en la última hora: nada que actualizar.'
+  st_failed: 'No se pudieron cargar los detalles del administrador: {error}'
 map_planner:
   view: 'Vista:'
   zoom_in: Acercar
   zoom_out: Alejar
   zoom_reset: Mostrar todo el mapa
   members_toggle: Mis miembros
-  members_search: Buscar un miembro (nombre o ID)...
+  members_search: Encontrar un miembro (nombre o ID)...
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
   members_as_of: posiciones al {time}
@@ -954,11 +966,11 @@ map_planner:
   game_alliance: Alianza
   game_sanctuary: Santuario
   nap_toggle: Todos los jugadores NAP
-  nap_search: Buscar un jugador (nombre, ID o [TAG])...
+  nap_search: Encontrar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
-  nap_refreshing: Solicitando al juego todas las alianzas NAP...
+  nap_refreshing: Consultando al juego por cada alianza NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
-  nap_empty: 'Aún no hay posiciones guardadas: actualiza para cargarlas'
+  nap_empty: 'No hay posiciones guardadas: actualiza para cargarlas'
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
   nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
@@ -971,15 +983,17 @@ map_planner:
   server_members: "{n} miembros de [{tag}] {name}"
   server_alone: 'Solo {name}: su alianza no se muestra'
   server_as_of: al {time}
-  server_lookups: "{used} de {max} consultas de alianza usadas hoy"
-  server_note_no_alliance: No están en ninguna alianza.
-  server_note_alliance_not_found: Su alianza no fue encontrada en ese servidor.
-  server_note_no_tracker: Las alianzas no pueden ser consultadas ahora mismo.
-  server_note_lookups_used: 'Las consultas de alianza de hoy se han agotado: intenta de nuevo mañana.'
+  server_lookups: "{used} de {max} búsquedas de alianza usadas hoy"
+  server_note_no_alliance: No están en una alianza.
+  server_note_alliance_not_found: Su alianza no se encontró en ese servidor.
+  server_note_no_tracker: Las alianzas no se pueden buscar ahora mismo.
+  server_note_lookups_used: 'Las búsquedas de alianzas de hoy se agotaron: intenta mañana.'
   server_note_alliance_unavailable: 'El rastreador no respondió: su alianza no se muestra.'
-  server_same_map: No se sabe qué territorios tienen allí, por lo que el mapa muestra niveles.
+  server_same_map: No se sabe quién controla qué territorio allí, así que el mapa muestra niveles.
   server_back: Volver a nuestro mapa
-  server_failed: 'El mapa de su servidor no puede mostrarse: {error}'
+  spot_status: "{name} (lista negra) en {x}, {y}"
+  spot_hide: Ocultar
+  server_failed: 'El mapa de su servidor no se puede mostrar: {error}'
   tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
@@ -990,10 +1004,10 @@ map_planner:
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
   override_placeholder: EJ. WLO
-  override_help: Escribe una etiqueta para anular las asignaciones de clic. Déjalo en blanco para rotar.
-  submit_plan: Enviar plan
-  compare_label: Comparar el plan con el mapa en tiempo real
-  show_live: En tiempo real
+  override_help: Escribe una etiqueta para sobrescribir las asignaciones. Deja en blanco para ciclar.
+  submit_plan: Enviar Plan
+  compare_label: Comparar el plan con el mapa en vivo
+  show_live: En vivo
   show_plan: Mi plan
   discard: Descartar
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
@@ -1007,7 +1021,7 @@ map_planner:
   share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
   share_replace_ok: Abrir el plan compartido
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: Este enlace de plan no pudo leerse.
+  share_invalid: No se pudo leer este enlace de plan.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
   plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
@@ -1020,33 +1034,33 @@ map_planner:
   stripe_output: 'Franja: Producción'
   level_unknown: Nivel --
   level: Nivel {n}
-  hover: Pasa el ratón sobre un territorio
+  hover: Pasa el cursor sobre un territorio
   owner: 'Propietario:'
   unclaimed: Sin reclamar
   buff: 'Buff:'
   none: Ninguno
-  no_active_buff: Sin buff activo
+  no_active_buff: Ningún buff activo
   drawer_title: Distribución de Buffs de Alianza
-  drawer_subtitle: Recuento dinámico basado en las asignaciones de mapa / planificador activas
+  drawer_subtitle: Recuento dinámico basado en asignaciones activas de mapa / planificador
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin buffs activos asignados
+  no_buffs: No hay buffs activos asignados
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
   col_holdings: Propiedades
-  col_buffs: Buffs activos
-  buff_research_speed: Velocidad de investigación
-  buff_troop_training_speed: Velocidad de entrenamiento de tropas
-  buff_building_speed: Velocidad de construcción
-  buff_march_speed: Velocidad de marcha
-  buff_grain_gathering: Recolección de grano
-  buff_grain_output: Producción de grano
-  buff_timber_gathering: Recolección de madera
-  buff_timber_output: Producción de madera
-  buff_herb_gathering: Recolección de hierbas
-  buff_herb_output: Producción de hierbas
+  col_buffs: Buffs Activos
+  buff_research_speed: Velocidad de Investigación
+  buff_troop_training_speed: Velocidad de Entrenamiento de Tropas
+  buff_building_speed: Velocidad de Construcción
+  buff_march_speed: Velocidad de Marcha
+  buff_grain_gathering: Recolección de Grano
+  buff_grain_output: Producción de Grano
+  buff_timber_gathering: Recolección de Madera
+  buff_timber_output: Producción de Madera
+  buff_herb_gathering: Recolección de Hierbas
+  buff_herb_output: Producción de Hierbas
   no_changes: No se detectaron cambios en tu borrador de plan.
-  proposal_title: Enviar propuesta de territorio en el mapa
+  proposal_title: Enviar Propuesta de Territorio de Mapa
 proposals:
   title: Enviar propuesta
   close: Cerrar

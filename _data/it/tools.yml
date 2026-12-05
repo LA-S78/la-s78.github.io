@@ -878,21 +878,21 @@ alliance_planner:
   diff_modified: Modificato [{tag}]
   unknown: Sconosciuto
 blacklist_planner:
-  players_title: Giocatori nella Blacklist
-  alliances_title: Alleanze nella Blacklist
+  players_title: Giocatori in Blacklist
+  alliances_title: Alleanze in Blacklist
   player_placeholder: IGN Giocatore
   alliance_placeholder: TAG Alleanza
   add: "+ Aggiungi"
   edit: Modifica Blacklist
   stop_editing: Termina Modifica
   submit: Invia Blacklist
-  loading: Caricamento in corso…
+  loading: Caricamento...
   failed: Impossibile caricare la blacklist.
-  no_players: Nessun comandante canaglia nella blacklist.
-  no_alliances: Nessuna alleanza ostile nella blacklist.
-  added: "{name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l'approvazione."
-  removed: "{name} rimosso dal tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l'approvazione."
-  duplicate: "{name} è già nella blacklist."
+  no_players: Nessun comandante canaglia in blacklist.
+  no_alliances: Nessuna alleanza ostile in blacklist.
+  added: "{name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla dirigenza per l'approvazione."
+  removed: "{name} rimosso dal tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla dirigenza per l'approvazione."
+  duplicate: "{name} è già presente nella blacklist."
   press_edit: Premi prima {edit}.
   add_failed: 'Impossibile aggiungere {name}: {error}'
   no_changes: Nessuna modifica alla blacklist da inviare.
@@ -903,16 +903,16 @@ blacklist_planner:
   remove_word: Rimuovi
   what_alliance: alleanza
   what_player: giocatore
-  sent: Proposta di blacklist inviata alla leadership su Discord. Sarà applicata una volta approvata da uno Steward.
+  sent: Proposta di blacklist inviata alla dirigenza su Discord. Verrà applicata non appena uno Steward la approverà.
   id_placeholder: ID Giocatore (opzionale)
-  id_hint: 'Il loro ID giocatore in-game. Il sito lo seguirà quotidianamente, così un nuovo nome non li nasconderà. L''ID rimane privato: Discord mostra chi è, non il numero.'
-  id_invalid: Un ID giocatore deve avere da 5 a 15 cifre.
+  id_hint: 'Il loro ID giocatore in-game. Il sito li monitora quotidianamente, così un nuovo nome non li nasconderà. L''ID rimane privato: Discord mostra chi è, non il numero.'
+  id_invalid: Un ID giocatore è composto da 5 a 15 cifre.
   id_button: ID
   id_title: Aggiungi il loro ID giocatore
   id_change: Cambia il loro ID giocatore
   id_ask: 'L''ID giocatore in-game di {name}. Rimane privato: la proposta mostra a chi appartiene l''ID, non il numero.'
   id_ok: Aggiungi ID
-  id_added: 'ID giocatore per {name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l''approvazione.'
+  id_added: 'ID giocatore per {name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla dirigenza per l''approvazione.'
   id_pending: 'ID aggiunto: inviato con la tua proposta'
   seen_now: Ora {name} nel gioco
   seen_same: Stesso nome nel gioco
@@ -920,32 +920,44 @@ blacklist_planner:
   diff_with_id: con il loro ID giocatore
   diff_id: Aggiungi l'ID giocatore di {name}
   aid_placeholder: ID Alleanza (opzionale)
-  aid_hint: Il numero dell'alleanza nel gioco. Se lasciato vuoto, il sito la trova tramite il tag sul nostro server. In ogni caso viene seguita quotidianamente, così un nuovo tag non li nasconderà. L'ID rimane privato.
-  aid_invalid: Un ID alleanza deve avere da 3 a 10 cifre.
+  aid_hint: Il numero dell'alleanza nel gioco. Se lasciato vuoto, il sito la trova tramite il tag sul nostro server. In ogni caso viene monitorata quotidianamente, così un nuovo tag non li nasconderà. L'ID rimane privato.
+  aid_invalid: Un ID alleanza è composto da 3 a 10 cifre.
   aid_title: Aggiungi il loro ID alleanza
   aid_change: Cambia il loro ID alleanza
-  aid_ask: 'Come deve trovare il sito {tag} nel gioco? Il suo ID rimane privato: la proposta mostra l''alleanza, non il numero.'
+  aid_ask: 'Come dovrebbe trovare il sito {tag} nel gioco? Il suo ID rimane privato: la proposta mostra l''alleanza, non il numero.'
   aid_by_tag: Trova {tag} tramite il suo tag sul nostro server
-  aid_type: Digita il suo ID alleanza…
-  aid_added: 'ID alleanza per {name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l''approvazione.'
-  aid_by_tag_pending: Trovato tramite il suo tag al momento dell'invio
+  aid_type: Digita il suo ID alleanza...
+  aid_added: 'ID alleanza per {name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla dirigenza per l''approvazione.'
+  aid_by_tag_pending: Trovata tramite il suo tag all'invio
   seen_alliance_now: Ora {tag} nel gioco
   seen_alliance_same: "{name} · {members} membri"
   diff_with_aid: con il loro ID alleanza
   diff_aid: Aggiungi l'ID alleanza di {name}
   diff_aid_tag: Trova {name} nel gioco tramite il suo tag
+  st_online: Online ora
+  st_last_seen: Ultima volta visto {when}
+  st_show: Mostra {name} sulla mappa del territorio NAP
+  st_other_server: 'Server {server}: non sulla nostra mappa'
+  st_refresh: Aggiorna
+  st_refreshing: Interrogo il gioco...
+  st_refresh_left: "{left} di {max} aggiornamenti rimasti oggi"
+  st_refresh_wait: Prossimo aggiornamento tra {minutes} min
+  st_note: 'Solo per Steward: posizione e ultima attività online, dal gioco.'
+  st_refreshed: Richiesta completata per {n} giocatori e alleanze.
+  st_nothing: 'Tutti sono stati letti nell''ultima ora: nulla da aggiornare.'
+  st_failed: 'Impossibile caricare i dettagli dello Steward: {error}'
 map_planner:
-  view: 'Visualizza:'
+  view: 'Vista:'
   zoom_in: Ingrandisci
   zoom_out: Rimpicciolisci
   zoom_reset: Mostra l'intera mappa
   members_toggle: I miei membri
   members_search: Trova un membro (nome o ID)...
-  members_loading: Caricamento membri...
+  members_loading: Caricamento membri in corso...
   members_count: "{n} membri di [{tag}]"
   members_as_of: posizioni al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
-  members_none: Nessun membro trovato
+  members_none: Nessun membro corrisponde
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Chiudi
@@ -956,62 +968,64 @@ map_planner:
   nap_toggle: Tutti i giocatori NAP
   nap_search: Trova un giocatore (nome, ID o [TAG])...
   nap_loading: Caricamento giocatori NAP...
-  nap_refreshing: Richiesta al gioco per ogni alleanza NAP...
+  nap_refreshing: Interrogo il gioco per ogni alleanza NAP...
   nap_count: "{n} giocatori in {a} alleanze NAP"
   nap_empty: 'Nessuna posizione salvata: Aggiorna per caricarle'
-  nap_missing: 'Non caricati: {tags}'
+  nap_missing: 'Non caricato: {tags}'
   nap_refresh: Aggiorna
   nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta tracker per alleanza)"
-  nap_refresh_wait: 'Aggiornato un momento fa: di nuovo tra {minutes} min'
+  nap_refresh_wait: 'Aggiornato poco fa: ancora tra {minutes} min'
   server_loading: Caricamento della mappa del server {server}...
   server_loading_unknown: Caricamento della mappa del loro server...
   server_title: Server {server}
   server_title_unknown: Il loro server
-  server_player: "{name} a X {x} · Y {y}"
+  server_player: "{name} alle coordinate X {x} · Y {y}"
   server_members: "{n} membri di [{tag}] {name}"
   server_alone: 'Solo {name}: la loro alleanza non è mostrata'
   server_as_of: al {time}
   server_lookups: "{used} di {max} ricerche alleanza usate oggi"
-  server_note_no_alliance: Non fanno parte di un'alleanza.
+  server_note_no_alliance: Non appartengono a nessuna alleanza.
   server_note_alliance_not_found: La loro alleanza non è stata trovata su quel server.
-  server_note_no_tracker: Impossibile cercare le alleanze in questo momento.
-  server_note_lookups_used: 'Le ricerche alleanza di oggi sono esaurite: riprova domani.'
+  server_note_no_tracker: Le alleanze non possono essere cercate in questo momento.
+  server_note_lookups_used: 'Le ricerche alleanza odierne sono esaurite: riprova domani.'
   server_note_alliance_unavailable: 'Il tracker non ha risposto: la loro alleanza non è mostrata.'
   server_same_map: Chi detiene il territorio non è noto, quindi la mappa mostra i livelli.
   server_back: Torna alla nostra mappa
+  spot_status: "{name} (in blacklist) alle coordinate {x}, {y}"
+  spot_hide: Nascondi
   server_failed: 'Impossibile mostrare la mappa del loro server: {error}'
-  tag_ambiguous: "[{tag}] potrebbe indicare più di un'alleanza ({options}). Digita il tag esattamente, incluse le maiuscole."
+  tag_ambiguous: "[{tag}] potrebbe indicare più di un'alleanza ({options}). Digita il tag esattamente, con le maiuscole."
   levels: Livelli
   alliances: Alleanze
   resources: Risorse
   buff_summary: Riepilogo Buff
   toggle_buff_summary: Attiva/Disattiva Riepilogo Buff
   close_buff_summary: Chiudi Riepilogo Buff
-  planner_mode: Modalità Pianificatore
+  planner_mode: Modalità Planner
   override_label: 'Cambia in:'
   override_placeholder: ES. WLO
-  override_help: Digita un tag per sovrascrivere le assegnazioni del clic. Lascia vuoto per ciclare.
-  submit_plan: Invia piano
-  compare_label: Confronta il piano con la mappa in tempo reale
+  override_help: Digita un tag per sovrascrivere le assegnazioni. Lascia vuoto per ciclare.
+  submit_plan: Invia Piano
+  compare_label: Confronta il piano con la mappa live
   show_live: Live
   show_plan: Il mio piano
   discard: Scarta
-  discard_confirm: Scartare le modifiche pianificate ({n})? L'operazione non può essere annullata.
+  discard_confirm: Scartare le modifiche pianificate ({n})? Questa operazione non può essere annullata.
   discard_ok: Scarta piano
   share_plan: Condividi piano
-  share_help: 'Un link a questo piano: si apre con le tue modifiche in Modalità Pianificatore.'
+  share_help: 'Un link a questo piano: si aprirà con le tue modifiche in Modalità Planner.'
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
   share_copy_prompt: Copia il link al piano
-  share_loaded_one: Piano condiviso aperto in Modalità Pianificatore ({n} modifica).
-  share_loaded_other: Piano condiviso aperto in Modalità Pianificatore ({n} modifiche).
-  share_replace: Aprire questo piano condiviso al posto del tuo? Il tuo piano su questo dispositivo verrà sostituito.
+  share_loaded_one: Piano condiviso aperto in Modalità Planner ({n} modifica).
+  share_loaded_other: Piano condiviso aperto in Modalità Planner ({n} modifiche).
+  share_replace: Aprire questo piano condiviso invece del tuo? Il piano corrente su questo dispositivo verrà sostituito.
   share_replace_ok: Apri il piano condiviso
-  share_nothing: Questo link al piano non modifica nulla sulla mappa corrente.
+  share_nothing: Questo link al piano non apporta modifiche alla mappa corrente.
   share_invalid: Impossibile leggere questo link al piano.
-  view_locked: Disattiva la Modalità Pianificatore per cambiare vista
-  plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificatore per continuare.
+  view_locked: Disattiva la Modalità Planner per cambiare vista
+  plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Planner per continuare.
   fullscreen: Schermo intero
-  toggle_fullscreen: Attiva/Disattiva schermo intero
+  toggle_fullscreen: Attiva/Disattiva Schermo intero
   exit: Esci
   grain: Grano
   timber: Legname
@@ -1020,25 +1034,25 @@ map_planner:
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa sopra un territorio
+  hover: Passa il mouse su un territorio
   owner: 'Proprietario:'
   unclaimed: Non reclamato
   buff: 'Buff:'
   none: Nessuno
   no_active_buff: Nessun buff attivo
   drawer_title: Distribuzione Buff Alleanza
-  drawer_subtitle: Conteggio dinamico basato sulla mappa attiva / assegnazioni pianificatore
-  no_claims: Nessuna alleanza rivendica territorio al momento.
+  drawer_subtitle: Conteggio dinamico basato sulla mappa attiva / assegnazioni planner
+  no_claims: Nessuna alleanza detiene attualmente territori.
   no_buffs: Nessun buff attivo assegnato
   cities_one: "{n} Città"
   cities_other: "{n} Città"
   col_alliance: Alleanza
-  col_holdings: Proprietà
+  col_holdings: Possedimenti
   col_buffs: Buff Attivi
-  buff_research_speed: Velocità di Ricerca
+  buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
-  buff_building_speed: Velocità di Costruzione
-  buff_march_speed: Velocità di Marcia
+  buff_building_speed: Velocità Costruzione
+  buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
   buff_grain_output: Produzione Grano
   buff_timber_gathering: Raccolta Legname
@@ -1046,7 +1060,7 @@ map_planner:
   buff_herb_gathering: Raccolta Erbe
   buff_herb_output: Produzione Erbe
   no_changes: Nessuna modifica rilevata nella tua bozza di piano.
-  proposal_title: Invia proposta territorio mappa
+  proposal_title: Invia Proposta Territorio Mappa
 proposals:
   title: Invia proposta
   close: Chiudi

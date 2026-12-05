@@ -88,6 +88,9 @@ api_sheets:
   list_no_names: No hay nombres en las celdas vinculadas en "{tab}".
   too_many: Demasiadas solicitudes de hojas por parte de tu alianza en el último minuto. Espera un momento e inténtalo de nuevo.
   list_pick: 'Elige dónde está la lista en tu hoja: su pestaña, sus celdas y qué columna tiene los nombres.'
+api_blacklist:
+  no_store: Los IDs de la lista negra necesitan el almacenamiento de archivos privado del sitio, el cual este despliegue no tiene.
+  refresh_used: La lista negra ha agotado sus {count} actualizaciones hoy. Se actualiza por sí misma una vez al día.
 api_migration:
   no_store: La herramienta de migración necesita el almacenamiento de archivos privado del sitio, el cual este despliegue no tiene.
   no_tracker: Last Asylum Tracker no está configurado en este despliegue, por lo que no se pueden buscar jugadores.

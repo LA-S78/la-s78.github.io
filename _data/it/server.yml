@@ -88,6 +88,9 @@ api_sheets:
   list_no_names: Non ci sono nomi nelle celle collegate in "{tab}".
   too_many: Troppe richieste di fogli dalla tua alleanza nell'ultimo minuto. Attendi un momento, poi riprova.
   list_pick: 'Scegli dove si trova la lista nel tuo foglio: la sua scheda, le sue celle e quale colonna contiene i nomi.'
+api_blacklist:
+  no_store: Gli ID della blacklist necessitano dell'archivio file privato del sito, che questa distribuzione non possiede.
+  refresh_used: La blacklist ha esaurito i {count} aggiornamenti previsti per oggi. Si aggiorna automaticamente una volta al giorno.
 api_migration:
   no_store: Lo strumento di migrazione richiede l'archivio file privato del sito, che questa distribuzione non possiede.
   no_tracker: Last Asylum Tracker non è configurato su questa distribuzione, quindi non è possibile cercare i giocatori.

@@ -880,18 +880,18 @@ alliance_planner:
 blacklist_planner:
   players_title: Kara Listeye Alınan Oyuncular
   alliances_title: Kara Listeye Alınan İttifaklar
-  player_placeholder: Oyuncu IGN
+  player_placeholder: Oyuncu Adı
   alliance_placeholder: İttifak ETİKETİ
   add: "+ Ekle"
   edit: Kara Listeyi Düzenle
-  stop_editing: Düzenlemeyi Durdur
+  stop_editing: Düzenlemeyi Bitir
   submit: Kara Listeyi Gönder
-  loading: Yükleniyor…
+  loading: Yükleniyor...
   failed: Kara liste yüklenemedi.
-  no_players: Kara listede asi komutan yok.
-  no_alliances: Kara listede düşman ittifak yok.
-  added: "{name} planınıza eklendi. Henüz gönderilmedi: liderlik onayına sunmak için kara listenin üzerindeki {submit} düğmesine basın."
-  removed: "{name} planınızdan çıkarıldı. Henüz gönderilmedi: liderlik onayına sunmak için kara listenin üzerindeki {submit} düğmesine basın."
+  no_players: Kara listeye alınmış haydut komutan yok.
+  no_alliances: Kara listeye alınmış düşman ittifak yok.
+  added: "{name} planınıza eklendi. Henüz gönderilmedi: onay için yönetime iletmek üzere kara listenin üzerindeki {submit} düğmesine basın."
+  removed: "{name} planınızdan kaldırıldı. Henüz gönderilmedi: onay için yönetime iletmek üzere kara listenin üzerindeki {submit} düğmesine basın."
   duplicate: "{name} zaten kara listede."
   press_edit: Önce {edit} düğmesine basın.
   add_failed: "{name} eklenemedi: {error}"
@@ -900,87 +900,101 @@ blacklist_planner:
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Ekle
-  remove_word: Çıkar
+  remove_word: Kaldır
   what_alliance: ittifak
   what_player: oyuncu
-  sent: Kara liste önerisi Discord üzerinden liderliğe gönderildi. Bir Steward onayladığında yürürlüğe girer.
+  sent: Kara liste önerisi Discord üzerinden yönetime gönderildi. Bir yönetici onayladığında geçerli olur.
   id_placeholder: Oyuncu Kimliği (isteğe bağlı)
-  id_hint: 'Oyun içi oyuncu kimliği. Site onları günlük takip eder, böylece yeni bir isim onları saklayamaz. Kimlik gizli tutulur: Discord kimin olduğunu gösterir, numarayı değil.'
-  id_invalid: Oyuncu kimliği 5 ila 15 hanelidir.
+  id_hint: 'Oyun içi oyuncu kimliği. Site bu sayede onları günlük olarak takip eder, böylece isim değişikliği onları gizleyemez. Kimlik gizli kalır: Discord numarayı değil, kimin olduğunu gösterir.'
+  id_invalid: Oyuncu kimliği 5 ila 15 haneli olmalıdır.
   id_button: Kimlik
-  id_title: Oyuncu kimliklerini ekle
-  id_change: Oyuncu kimliklerini değiştir
-  id_ask: "{name} için oyun içi oyuncu kimliği. Gizli tutulur: öneri kimliğin kime ait olduğunu gösterir, numarayı değil."
-  id_ok: Kimliği Ekle
-  id_added: "{name} için oyuncu kimliği planınıza eklendi. Henüz gönderilmedi: liderlik onayına sunmak için kara listenin üzerindeki {submit} düğmesine basın."
+  id_title: Oyuncu kimliğini ekle
+  id_change: Oyuncu kimliğini değiştir
+  id_ask: "{name} için oyun içi oyuncu kimliği. Gizli kalır: öneri numarayı değil, kimliğin kime ait olduğunu gösterir."
+  id_ok: Kimlik Ekle
+  id_added: "{name} için oyuncu kimliği planınıza eklendi. Henüz gönderilmedi: onay için yönetime iletmek üzere kara listenin üzerindeki {submit} düğmesine basın."
   id_pending: 'Kimlik eklendi: önerinizle birlikte gönderilecek'
-  seen_now: Şu an oyundaki {name}
+  seen_now: Şu an oyunda {name}
   seen_same: Oyunda aynı isim
   seen_missing: Artık oyunda bulunamadı
   diff_with_id: oyuncu kimliği ile
-  diff_id: "{name} oyuncusunun kimliğini ekle"
+  diff_id: "{name} için oyuncu kimliğini ekle"
   aid_placeholder: İttifak Kimliği (isteğe bağlı)
-  aid_hint: Oyunun ittifak için verdiği numara. Boş bırakılırsa, site onu sunucumuzdaki etiketiyle bulur. Her iki durumda da günlük takip edilir, böylece yeni bir etiket onları saklayamaz. Kimlik gizli tutulur.
-  aid_invalid: İttifak kimliği 3 ila 10 hanelidir.
-  aid_title: İttifak kimliklerini ekle
-  aid_change: İttifak kimliklerini değiştir
-  aid_ask: 'Site {tag} ittifakını oyunda nasıl bulmalı? Kimliği gizli tutulur: öneri ittifakı gösterir, numarayı değil.'
+  aid_hint: İttifakın oyun içindeki numarası. Boş bırakılırsa, site onu sunucumuzdaki etiketiyle bulur. Her iki durumda da günlük takip edilir, böylece etiket değişikliği onları gizleyemez. Kimlik gizli kalır.
+  aid_invalid: İttifak kimliği 3 ila 10 haneli olmalıdır.
+  aid_title: İttifak kimliğini ekle
+  aid_change: İttifak kimliğini değiştir
+  aid_ask: 'Site {tag} ittifakını oyunda nasıl bulmalı? Kimliği gizli kalır: öneri numarayı değil, ittifakı gösterir.'
   aid_by_tag: "{tag} ittifakını sunucumuzdaki etiketiyle bul"
-  aid_type: İttifak kimliğini yazın…
-  aid_added: "{name} için ittifak kimliği planınıza eklendi. Henüz gönderilmedi: liderlik onayına sunmak için kara listenin üzerindeki {submit} düğmesine basın."
+  aid_type: İttifak kimliğini yazın...
+  aid_added: "{name} için ittifak kimliği planınıza eklendi. Henüz gönderilmedi: onay için yönetime iletmek üzere kara listenin üzerindeki {submit} düğmesine basın."
   aid_by_tag_pending: Gönderildiğinde etiketiyle bulunacak
-  seen_alliance_now: Şu an oyundaki {tag}
+  seen_alliance_now: Şu an oyunda {tag}
   seen_alliance_same: "{name} · {members} üye"
   diff_with_aid: ittifak kimliği ile
-  diff_aid: "{name} ittifakının kimliğini ekle"
-  diff_aid_tag: "{name} ittifakını oyunda etiketiyle bul"
+  diff_aid: "{name} için ittifak kimliğini ekle"
+  diff_aid_tag: "{name} ittifakını oyun içinde etiketiyle bul"
+  st_online: Şu an çevrimiçi
+  st_last_seen: Son görülme {when}
+  st_show: "{name} kişisini NAP Bölge haritasında göster"
+  st_other_server: 'Sunucu {server}: haritamızda değil'
+  st_refresh: Yenile
+  st_refreshing: Oyuna soruluyor...
+  st_refresh_left: 'Bugün kalan yenileme hakkı: {left}/{max}'
+  st_refresh_wait: Sonraki yenileme {minutes} dakika içinde
+  st_note: 'Sadece yöneticiler için: oyundan alınan konum ve son görülme bilgileri.'
+  st_refreshed: "{n} oyuncu ve ittifakın durumu güncellendi."
+  st_nothing: 'Herkes son bir saat içinde okundu: yenilenecek bir şey yok.'
+  st_failed: 'Yönetici detayları yüklenemedi: {error}'
 map_planner:
   view: 'Görünüm:'
   zoom_in: Yakınlaştır
   zoom_out: Uzaklaştır
   zoom_reset: Tüm haritayı göster
   members_toggle: Üyelerim
-  members_search: Bir üye bul (isim veya ID)...
+  members_search: Üye bul (isim veya kimlik)...
   members_loading: Üyeleriniz yükleniyor...
-  members_count: "[{tag}] üyesi {n} kişi"
-  members_as_of: "{time} itibarıyla konumlar"
+  members_count: "[{tag}] ittifakından {n} üye"
+  members_as_of: konumlar {time} itibarıyla
   members_failed: 'Üyeler gösterilemiyor: {error}'
   members_none: Eşleşen üye yok
   member_coords: X {x} · Y {y}
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Lejyon Leşi
+  game_kills: Öldürme
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
-  nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
+  nap_search: Oyuncu bul (isim, kimlik veya [ETİKET])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
-  nap_count: "{a} NAP ittifakındaki {n} oyuncu"
-  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
-  nap_missing: 'Yüklenemedi: {tags}'
+  nap_refreshing: Tüm NAP ittifakları için oyuna soruluyor...
+  nap_count: "{a} NAP ittifakında {n} oyuncu"
+  nap_empty: 'Henüz konum kaydedilmedi: Yüklemek için Yenile''ye basın'
+  nap_missing: 'Yüklenmedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (her ittifak için bir takipçi isteği)
-  nap_refresh_wait: 'Az önce yenilendi: {minutes} dakika sonra tekrar deneyin'
+  nap_refresh_left: 'Bugün kalan yenileme hakkı: {left}/{max} (ittifak başına bir takip isteği)'
+  nap_refresh_wait: 'Bir an önce yenilendi: tekrar denemek için {minutes} dakika bekleyin'
   server_loading: "{server} sunucusunun haritası yükleniyor..."
-  server_loading_unknown: İlgili sunucunun haritası yükleniyor...
+  server_loading_unknown: Sunucularının haritası yükleniyor...
   server_title: Sunucu {server}
-  server_title_unknown: İlgili sunucu
+  server_title_unknown: Sunucuları
   server_player: "{name}, X {x} · Y {y} konumunda"
-  server_members: "[{tag}] {name} üyesi {n} kişi"
-  server_alone: 'Sadece {name}: ittifakı gösterilmiyor'
+  server_members: "[{tag}] {name} ittifakından {n} üye"
+  server_alone: 'Sadece {name}: ittifakları gösterilmiyor'
   server_as_of: "{time} itibarıyla"
-  server_lookups: Bugün kullanılan {max} ittifak aramasından {used} tanesi
+  server_lookups: 'Bugün kullanılan ittifak sorgusu: {used}/{max}'
   server_note_no_alliance: Bir ittifakta değiller.
   server_note_alliance_not_found: İttifakları bu sunucuda bulunamadı.
-  server_note_no_tracker: İttifaklar şu anda aranamıyor.
-  server_note_lookups_used: 'Bugünkü ittifak arama hakkınız tükendi: yarın tekrar deneyin.'
+  server_note_no_tracker: İttifaklar şu anda sorgulanamıyor.
+  server_note_lookups_used: 'Günlük ittifak sorgu hakkı doldu: yarın tekrar deneyin.'
   server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
-  server_same_map: Orada hangi bölgeyi kimin tuttuğu bilinmediği için harita seviyeleri gösteriyor.
+  server_same_map: Orada hangi bölgeyi kimin tuttuğu bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
   server_back: Haritamıza dön
-  server_failed: 'İlgili sunucunun haritası gösterilemiyor: {error}'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harf duyarlı olacak şekilde tam olarak yazın."
+  spot_status: "{name} (kara listeli), {x}, {y} konumunda"
+  spot_hide: Gizle
+  server_failed: 'Sunucu haritası gösterilemiyor: {error}'
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük harflere dikkat ederek tam olarak yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
@@ -988,34 +1002,34 @@ map_planner:
   toggle_buff_summary: Takviye Özetini Aç/Kapat
   close_buff_summary: Takviye Özetini Kapat
   planner_mode: Planlayıcı Modu
-  override_label: 'Şununla değiştir:'
-  override_placeholder: ÖRN. WLO
-  override_help: Tıklama atamalarını geçersiz kılmak için bir etiket yazın. Döngüye almak için boş bırakın.
+  override_label: 'Değiştir:'
+  override_placeholder: 'ÖRN: WLO'
+  override_help: Atamaları değiştirmek için bir etiket girin. Döngü için boş bırakın.
   submit_plan: Planı Gönder
-  compare_label: Planı canlı harita ile karşılaştır
+  compare_label: Planı canlı haritayla karşılaştır
   show_live: Canlı
   show_plan: Planım
   discard: İptal Et
-  discard_confirm: Planladığınız değişiklikleri ({n}) iptal etmek istiyor musunuz? Bu işlem geri alınamaz.
+  discard_confirm: Planlanan değişiklikler ({n}) iptal edilsin mi? Bu işlem geri alınamaz.
   discard_ok: Planı iptal et
   share_plan: Planı paylaş
-  share_help: 'Bu plana giden bağlantı: Planlayıcı Modu''nda değişikliklerinizle birlikte açılır.'
+  share_help: 'Bu plana giden bağlantı: Planlayıcı Modunda değişikliklerinizle açılır.'
   share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
-  share_copy_prompt: Planın bağlantısını kopyala
-  share_loaded_one: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
-  share_loaded_other: Paylaşılan plan Planlayıcı Modu'nda açıldı ({n} değişiklik).
-  share_replace: Bu paylaşılan planı sizinkinin yerine açmak istiyor musunuz? Bu cihazdaki kendi planınız değiştirilecek.
+  share_copy_prompt: Plan bağlantısını kopyala
+  share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
+  share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
+  share_replace: Bu paylaşılan plan senin planının yerine açılsın mı? Bu cihazdaki planın silinecek.
   share_replace_ok: Paylaşılan planı aç
   share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
   share_invalid: Bu plan bağlantısı okunamadı.
-  view_locked: Görünümü değiştirmek için Planlayıcı Modu'nu kapatın
-  plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modu'nu açın.
-  fullscreen: Tam ekran
-  toggle_fullscreen: Tam ekran yap
+  view_locked: Görünümü değiştirmek için Planlayıcı Modunu kapatın
+  plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modunu açın.
+  fullscreen: Tam Ekran
+  toggle_fullscreen: Tam Ekranı Aç/Kapat
   exit: Çıkış
   grain: Tahıl
-  timber: Kereste
-  herbs: Ot
+  timber: Odun
+  herbs: Bitki
   solid_gather: 'Düz: Toplama'
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
@@ -1026,8 +1040,8 @@ map_planner:
   buff: 'Takviye:'
   none: Yok
   no_active_buff: Aktif takviye yok
-  drawer_title: İttifak Takviyesi Dağıtımı
-  drawer_subtitle: Aktif harita/planlayıcı atamalarına dayalı dinamik liste
+  drawer_title: İttifak Takviye Dağılımı
+  drawer_subtitle: Aktif harita / planlayıcı atamalarına göre dinamik döküm
   no_claims: Şu anda bölge talep eden ittifak yok.
   no_buffs: Atanmış aktif takviye yok
   cities_one: "{n} Şehir"
@@ -1041,12 +1055,12 @@ map_planner:
   buff_march_speed: Yürüyüş Hızı
   buff_grain_gathering: Tahıl Toplama
   buff_grain_output: Tahıl Üretimi
-  buff_timber_gathering: Kereste Toplama
-  buff_timber_output: Kereste Üretimi
-  buff_herb_gathering: Ot Toplama
-  buff_herb_output: Ot Üretimi
+  buff_timber_gathering: Odun Toplama
+  buff_timber_output: Odun Üretimi
+  buff_herb_gathering: Bitki Toplama
+  buff_herb_output: Bitki Üretimi
   no_changes: Taslak planınızda değişiklik algılanmadı.
-  proposal_title: Harita Bölgesi Teklifi Gönder
+  proposal_title: Harita Bölge Önerisi Gönder
 proposals:
   title: Öneri Gönder
   close: Kapat

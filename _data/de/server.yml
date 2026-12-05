@@ -88,6 +88,9 @@ api_sheets:
   list_no_names: In den verknüpften Zellen auf "{tab}" sind keine Namen vorhanden.
   too_many: In der letzten Minute gab es zu viele Anfragen für Tabellenblätter von deiner Allianz. Warte kurz und versuche es erneut.
   list_pick: 'Wähle aus, wo sich die Liste in deinem Tabellenblatt befindet: Reiter, Zellen und welche Spalte die Namen enthält.'
+api_blacklist:
+  no_store: Die IDs der Blacklist benötigen den privaten Dateispeicher der Seite, über den diese Bereitstellung nicht verfügt.
+  refresh_used: Die Blacklist hat heute ihre {count} Aktualisierungen aufgebraucht. Sie aktualisiert sich einmal täglich von selbst.
 api_migration:
   no_store: Das Migrationstool benötigt den privaten Dateispeicher der Website, über den diese Bereitstellung nicht verfügt.
   no_tracker: Der Last Asylum Tracker ist in dieser Bereitstellung nicht eingerichtet, daher können keine Spieler gesucht werden.
