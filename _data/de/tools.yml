@@ -887,12 +887,12 @@ blacklist_planner:
   stop_editing: Bearbeitung beenden
   submit: Blacklist einreichen
   loading: Lädt…
-  failed: Konnte die Blacklist nicht laden.
+  failed: Blacklist konnte nicht geladen werden.
   no_players: Keine abtrünnigen Kommandeure auf der Blacklist.
   no_alliances: Keine feindlichen Allianzen auf der Blacklist.
-  added: "{name} wurde deinem Plan hinzugefügt. Er wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung zu senden."
-  removed: "{name} wurde aus deinem Plan entfernt. Er wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung zu senden."
-  duplicate: "{name} steht bereits auf der Blacklist."
+  added: "{name} wurde deinem Plan hinzugefügt. Es wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um es zur Genehmigung an die Führung zu senden."
+  removed: "{name} wurde aus deinem Plan entfernt. Es wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um es zur Genehmigung an die Führung zu senden."
+  duplicate: "{name} ist bereits auf der Blacklist."
   press_edit: Drücke zuerst {edit}.
   add_failed: 'Konnte {name} nicht hinzufügen: {error}'
   no_changes: Keine Blacklist-Änderungen zum Senden.
@@ -903,22 +903,37 @@ blacklist_planner:
   remove_word: Entfernen
   what_alliance: Allianz
   what_player: Spieler
-  sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er gilt, sobald ein Steward ihn genehmigt.
+  sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er tritt in Kraft, sobald ein Steward ihn genehmigt.
   id_placeholder: Spieler-ID (optional)
-  id_hint: 'Ihre In-Game-Spieler-ID. Die Website verfolgt sie dann täglich, damit ein neuer Name sie nicht verbirgt. Die ID bleibt privat: Discord zeigt an, wer es ist, nicht die Nummer.'
+  id_hint: 'Ihre In-Game-Spieler-ID. Die Seite folgt ihnen täglich, sodass ein neuer Name sie nicht verbirgt. Die ID bleibt privat: Discord zeigt, wer es ist, nicht die Nummer.'
   id_invalid: Eine Spieler-ID besteht aus 5 bis 15 Ziffern.
   id_button: ID
   id_title: Spieler-ID hinzufügen
   id_change: Spieler-ID ändern
-  id_ask: 'Die In-Game-Spieler-ID von {name}. Sie bleibt privat: Der Vorschlag zeigt, wem die ID gehört, nicht die Nummer.'
+  id_ask: 'Die In-Game-Spieler-ID von {name}. Sie bleibt privat: Der Vorschlag zeigt, wem die ID gehört, nicht die Nummer selbst.'
   id_ok: ID hinzufügen
-  id_added: 'Spieler-ID für {name} deinem Plan hinzugefügt. Sie wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um sie der Führung zur Genehmigung zu senden.'
-  id_pending: 'ID hinzugefügt: mit deinem Vorschlag gesendet'
+  id_added: 'Spieler-ID für {name} wurde deinem Plan hinzugefügt. Sie wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um sie zur Genehmigung an die Führung zu senden.'
+  id_pending: 'ID hinzugefügt: wird mit deinem Vorschlag gesendet'
   seen_now: Jetzt {name} im Spiel
   seen_same: Gleicher Name im Spiel
   seen_missing: Nicht mehr im Spiel gefunden
   diff_with_id: mit ihrer Spieler-ID
-  diff_id: Spieler-ID von {name} hinzufügen
+  diff_id: Füge die Spieler-ID von {name} hinzu
+  aid_placeholder: Allianz-ID (optional)
+  aid_hint: Die Spielernummer für die Allianz. Wenn sie leer bleibt, findet die Seite sie anhand ihres Tags auf unserem Server. In jedem Fall wird sie täglich verfolgt, sodass ein neues Tag sie nicht verbirgt. Die ID bleibt privat.
+  aid_invalid: Eine Allianz-ID besteht aus 3 bis 10 Ziffern.
+  aid_title: Allianz-ID hinzufügen
+  aid_change: Allianz-ID ändern
+  aid_ask: 'Wie soll die Seite {tag} im Spiel finden? Ihre ID bleibt privat: Der Vorschlag zeigt die Allianz, nicht die Nummer.'
+  aid_by_tag: "{tag} anhand des Tags auf unserem Server finden"
+  aid_type: Allianz-ID eingeben…
+  aid_added: 'Allianz-ID für {name} wurde deinem Plan hinzugefügt. Sie wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um sie zur Genehmigung an die Führung zu senden.'
+  aid_by_tag_pending: Wird beim Senden anhand des Tags gefunden
+  seen_alliance_now: Jetzt {tag} im Spiel
+  seen_alliance_same: "{name} · {members} Mitglieder"
+  diff_with_aid: mit ihrer Allianz-ID
+  diff_aid: Füge die Allianz-ID von {name} hinzu
+  diff_aid_tag: "{name} im Spiel anhand des Tags finden"
 map_planner:
   view: 'Ansicht:'
   zoom_in: Vergrößern

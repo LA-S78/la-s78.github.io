@@ -880,22 +880,22 @@ alliance_planner:
 blacklist_planner:
   players_title: Joueurs sur liste noire
   alliances_title: Alliances sur liste noire
-  player_placeholder: Nom du joueur
-  alliance_placeholder: TAG de l'alliance
+  player_placeholder: Nom du joueur (IGN)
+  alliance_placeholder: TAG d'alliance
   add: "+ Ajouter"
   edit: Modifier la liste noire
   stop_editing: Arrêter la modification
   submit: Soumettre la liste noire
-  loading: Chargement...
+  loading: Chargement…
   failed: Impossible de charger la liste noire.
-  no_players: Aucun commandant renégat sur liste noire.
+  no_players: Aucun commandant rebelle sur liste noire.
   no_alliances: Aucune alliance hostile sur liste noire.
-  added: "{name} ajouté à votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
-  removed: "{name} retiré de votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
+  added: "{name} ajouté à votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer aux dirigeants pour approbation."
+  removed: "{name} retiré de votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer aux dirigeants pour approbation."
   duplicate: "{name} est déjà sur la liste noire."
   press_edit: Appuyez d'abord sur {edit}.
   add_failed: 'Impossible d''ajouter {name} : {error}'
-  no_changes: Aucune modification de liste noire à envoyer.
+  no_changes: Aucun changement de liste noire à envoyer.
   proposal_title: Soumettre une proposition de liste noire NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
@@ -903,22 +903,37 @@ blacklist_planner:
   remove_word: Retirer
   what_alliance: l'alliance
   what_player: le joueur
-  sent: Proposition de liste noire envoyée à la direction sur Discord. Elle sera appliquée une fois approuvée par un intendant.
+  sent: Proposition de liste noire envoyée aux dirigeants sur Discord. Elle s'appliquera une fois approuvée par un intendant.
   id_placeholder: ID du joueur (optionnel)
-  id_hint: 'Leur ID de joueur en jeu. Le site les suivra quotidiennement, pour qu''un changement de nom ne les dissimule pas. L''ID reste privé : Discord montre qui c''est, pas le numéro.'
-  id_invalid: Un ID de joueur comporte de 5 à 15 chiffres.
+  id_hint: 'Leur ID de joueur en jeu. Le site les suivra quotidiennement, ainsi un nouveau nom ne les cachera pas. L''ID reste privé : Discord montre qui c''est, pas le numéro.'
+  id_invalid: Un ID de joueur doit comporter entre 5 et 15 chiffres.
   id_button: ID
   id_title: Ajouter leur ID de joueur
   id_change: Changer leur ID de joueur
   id_ask: 'L''ID de joueur en jeu de {name}. Il reste privé : la proposition montre à qui appartient l''ID, pas le numéro.'
   id_ok: Ajouter l'ID
-  id_added: 'L''ID de joueur pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer à la direction pour approbation.'
+  id_added: 'L''ID de joueur pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer aux dirigeants pour approbation.'
   id_pending: 'ID ajouté : envoyé avec votre proposition'
-  seen_now: "{name} actuellement en jeu"
-  seen_same: Même nom en jeu
-  seen_missing: Plus trouvé en jeu
+  seen_now: Désormais {name} dans le jeu
+  seen_same: Même nom dans le jeu
+  seen_missing: Plus trouvé dans le jeu
   diff_with_id: avec leur ID de joueur
   diff_id: Ajouter l'ID de joueur de {name}
+  aid_placeholder: ID d'alliance (optionnel)
+  aid_hint: Le numéro de l'alliance dans le jeu. Laissé vide, le site la trouve par son tag sur notre serveur. Dans tous les cas, elle est suivie quotidiennement, ainsi un nouveau tag ne les cachera pas. L'ID reste privé.
+  aid_invalid: Un ID d'alliance doit comporter entre 3 et 10 chiffres.
+  aid_title: Ajouter leur ID d'alliance
+  aid_change: Changer leur ID d'alliance
+  aid_ask: 'Comment le site doit-il trouver {tag} dans le jeu ? Son ID reste privé : la proposition montre l''alliance, pas le numéro.'
+  aid_by_tag: Trouver {tag} par son tag sur notre serveur
+  aid_type: Saisir son ID d'alliance…
+  aid_added: 'L''ID d''alliance pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer aux dirigeants pour approbation.'
+  aid_by_tag_pending: Trouvé par son tag lors de l'envoi
+  seen_alliance_now: Désormais {tag} dans le jeu
+  seen_alliance_same: "{name} · {members} membres"
+  diff_with_aid: avec leur ID d'alliance
+  diff_aid: Ajouter l'ID d'alliance de {name}
+  diff_aid_tag: Trouver {name} dans le jeu par son tag
 map_planner:
   view: 'Vue :'
   zoom_in: Zoom avant

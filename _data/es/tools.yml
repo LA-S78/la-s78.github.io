@@ -880,8 +880,8 @@ alliance_planner:
 blacklist_planner:
   players_title: Jugadores en Lista Negra
   alliances_title: Alianzas en Lista Negra
-  player_placeholder: Nombre del jugador
-  alliance_placeholder: Etiqueta de Alianza
+  player_placeholder: IGN del Jugador
+  alliance_placeholder: TAG de la Alianza
   add: "+ Añadir"
   edit: Editar Lista Negra
   stop_editing: Dejar de editar
@@ -895,18 +895,18 @@ blacklist_planner:
   duplicate: "{name} ya está en la lista negra."
   press_edit: Pulsa {edit} primero.
   add_failed: 'No se pudo añadir {name}: {error}'
-  no_changes: No hay cambios en la lista negra que enviar.
-  proposal_title: Enviar propuesta de Lista Negra NAP
+  no_changes: No hay cambios en la lista negra para enviar.
+  proposal_title: Enviar Propuesta de Lista Negra NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Añadir
   remove_word: Eliminar
   what_alliance: alianza
   what_player: jugador
-  sent: Propuesta de lista negra enviada al liderazgo en Discord. Se aplicará una vez que un Administrador la apruebe.
-  id_placeholder: ID de jugador (opcional)
-  id_hint: 'Su ID de jugador en el juego. El sitio hará un seguimiento diario, por lo que un cambio de nombre no los ocultará. El ID permanece privado: Discord muestra quién es, no el número.'
-  id_invalid: Un ID de jugador debe tener entre 5 y 15 dígitos.
+  sent: Propuesta de lista negra enviada al liderazgo en Discord. Se aplicará una vez que un Steward la apruebe.
+  id_placeholder: ID de Jugador (opcional)
+  id_hint: 'Su ID de jugador en el juego. El sitio hará un seguimiento diario, por lo que un nombre nuevo no los ocultará. El ID permanece privado: Discord muestra quién es, no el número.'
+  id_invalid: Un ID de jugador tiene de 5 a 15 dígitos.
   id_button: ID
   id_title: Añadir su ID de jugador
   id_change: Cambiar su ID de jugador
@@ -919,6 +919,21 @@ blacklist_planner:
   seen_missing: Ya no se encuentra en el juego
   diff_with_id: con su ID de jugador
   diff_id: Añadir el ID de jugador de {name}
+  aid_placeholder: ID de Alianza (opcional)
+  aid_hint: El número de la alianza en el juego. Si se deja vacío, el sitio la encuentra por su tag en nuestro servidor. De cualquier forma se sigue diariamente, por lo que un tag nuevo no los ocultará. El ID permanece privado.
+  aid_invalid: Un ID de alianza tiene de 3 a 10 dígitos.
+  aid_title: Añadir su ID de alianza
+  aid_change: Cambiar su ID de alianza
+  aid_ask: "¿Cómo debería el sitio encontrar {tag} en el juego? Su ID permanece privado: la propuesta muestra la alianza, no el número."
+  aid_by_tag: Encontrar {tag} por su tag en nuestro servidor
+  aid_type: Escribir su ID de alianza…
+  aid_added: 'ID de alianza para {name} añadido a tu plan. Aún no se ha enviado: pulsa {submit} encima de la lista negra para enviarlo al liderazgo para su aprobación.'
+  aid_by_tag_pending: Encontrado por su tag al enviar
+  seen_alliance_now: Ahora {tag} en el juego
+  seen_alliance_same: "{name} · {members} miembros"
+  diff_with_aid: con su ID de alianza
+  diff_aid: Añadir el ID de alianza de {name}
+  diff_aid_tag: Encontrar {name} en el juego por su tag
 map_planner:
   view: 'Vista:'
   zoom_in: Acercar
