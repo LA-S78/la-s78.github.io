@@ -57,6 +57,7 @@ const POINTS = [
   [999.5, 468.5, 2115, 918.25], // Springhead | Mossy Crag
   [999.5, 350.5, 2115, 1138.25], // Mossy Crag | Redbrick House
   [999.5, 215.5, 2115, 1379.75], // Redbrick House | Pinecone Market
+  [999.5, 126.5, 2115, 1515.25], // Pinecone Market | Howling Vale
   // Bottom edge, left to right
   [155.5, 0.5, 369.5, 1728], // Haystack | Frostleaf Market
   [296.5, 0.5, 672.25, 1728], // Frostleaf Market | Coal Pit
