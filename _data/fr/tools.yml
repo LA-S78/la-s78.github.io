@@ -880,30 +880,45 @@ alliance_planner:
 blacklist_planner:
   players_title: Joueurs sur liste noire
   alliances_title: Alliances sur liste noire
-  player_placeholder: IGN du joueur
+  player_placeholder: Nom du joueur
   alliance_placeholder: TAG de l'alliance
   add: "+ Ajouter"
   edit: Modifier la liste noire
   stop_editing: Arrêter la modification
   submit: Soumettre la liste noire
-  loading: Chargement…
+  loading: Chargement...
   failed: Impossible de charger la liste noire.
   no_players: Aucun commandant renégat sur liste noire.
   no_alliances: Aucune alliance hostile sur liste noire.
-  added: "{name} ajouté à votre plan. Il n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
-  removed: "{name} retiré de votre plan. Il n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
+  added: "{name} ajouté à votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
+  removed: "{name} retiré de votre plan. Ce n'est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l'envoyer à la direction pour approbation."
   duplicate: "{name} est déjà sur la liste noire."
   press_edit: Appuyez d'abord sur {edit}.
   add_failed: 'Impossible d''ajouter {name} : {error}'
-  no_changes: Aucun changement de liste noire à envoyer.
+  no_changes: Aucune modification de liste noire à envoyer.
   proposal_title: Soumettre une proposition de liste noire NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Ajouter
   remove_word: Retirer
-  what_alliance: alliance
-  what_player: joueur
-  sent: Proposition de liste noire envoyée à la direction sur Discord. Elle s'applique dès qu'un Intendant l'approuve.
+  what_alliance: l'alliance
+  what_player: le joueur
+  sent: Proposition de liste noire envoyée à la direction sur Discord. Elle sera appliquée une fois approuvée par un intendant.
+  id_placeholder: ID du joueur (optionnel)
+  id_hint: 'Leur ID de joueur en jeu. Le site les suivra quotidiennement, pour qu''un changement de nom ne les dissimule pas. L''ID reste privé : Discord montre qui c''est, pas le numéro.'
+  id_invalid: Un ID de joueur comporte de 5 à 15 chiffres.
+  id_button: ID
+  id_title: Ajouter leur ID de joueur
+  id_change: Changer leur ID de joueur
+  id_ask: 'L''ID de joueur en jeu de {name}. Il reste privé : la proposition montre à qui appartient l''ID, pas le numéro.'
+  id_ok: Ajouter l'ID
+  id_added: 'L''ID de joueur pour {name} a été ajouté à votre plan. Ce n''est pas encore envoyé : appuyez sur {submit} au-dessus de la liste noire pour l''envoyer à la direction pour approbation.'
+  id_pending: 'ID ajouté : envoyé avec votre proposition'
+  seen_now: "{name} actuellement en jeu"
+  seen_same: Même nom en jeu
+  seen_missing: Plus trouvé en jeu
+  diff_with_id: avec leur ID de joueur
+  diff_id: Ajouter l'ID de joueur de {name}
 map_planner:
   view: 'Vue :'
   zoom_in: Zoom avant

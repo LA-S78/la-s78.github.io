@@ -880,21 +880,21 @@ alliance_planner:
 blacklist_planner:
   players_title: Blacklist-Spieler
   alliances_title: Blacklist-Allianzen
-  player_placeholder: Spieler-Name
+  player_placeholder: Spieler-IGN
   alliance_placeholder: Allianz-TAG
   add: "+ Hinzufügen"
   edit: Blacklist bearbeiten
   stop_editing: Bearbeitung beenden
   submit: Blacklist einreichen
-  loading: Wird geladen...
-  failed: Blacklist konnte nicht geladen werden.
-  no_players: Keine abtrünnigen Kommandanten auf der Blacklist.
+  loading: Lädt…
+  failed: Konnte die Blacklist nicht laden.
+  no_players: Keine abtrünnigen Kommandeure auf der Blacklist.
   no_alliances: Keine feindlichen Allianzen auf der Blacklist.
-  added: "{name} zu deinem Plan hinzugefügt. Er ist noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
-  removed: "{name} aus deinem Plan entfernt. Er ist noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
+  added: "{name} wurde deinem Plan hinzugefügt. Er wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung zu senden."
+  removed: "{name} wurde aus deinem Plan entfernt. Er wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung zu senden."
   duplicate: "{name} steht bereits auf der Blacklist."
   press_edit: Drücke zuerst {edit}.
-  add_failed: "{name} konnte nicht hinzugefügt werden: {error}"
+  add_failed: 'Konnte {name} nicht hinzufügen: {error}'
   no_changes: Keine Blacklist-Änderungen zum Senden.
   proposal_title: NAP-Blacklist-Vorschlag einreichen
   diff_add: "{add} {what} {name}"
@@ -903,7 +903,22 @@ blacklist_planner:
   remove_word: Entfernen
   what_alliance: Allianz
   what_player: Spieler
-  sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er tritt in Kraft, sobald ein Steward ihn genehmigt.
+  sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er gilt, sobald ein Steward ihn genehmigt.
+  id_placeholder: Spieler-ID (optional)
+  id_hint: 'Ihre In-Game-Spieler-ID. Die Website verfolgt sie dann täglich, damit ein neuer Name sie nicht verbirgt. Die ID bleibt privat: Discord zeigt an, wer es ist, nicht die Nummer.'
+  id_invalid: Eine Spieler-ID besteht aus 5 bis 15 Ziffern.
+  id_button: ID
+  id_title: Spieler-ID hinzufügen
+  id_change: Spieler-ID ändern
+  id_ask: 'Die In-Game-Spieler-ID von {name}. Sie bleibt privat: Der Vorschlag zeigt, wem die ID gehört, nicht die Nummer.'
+  id_ok: ID hinzufügen
+  id_added: 'Spieler-ID für {name} deinem Plan hinzugefügt. Sie wurde noch nicht gesendet: Drücke {submit} über der Blacklist, um sie der Führung zur Genehmigung zu senden.'
+  id_pending: 'ID hinzugefügt: mit deinem Vorschlag gesendet'
+  seen_now: Jetzt {name} im Spiel
+  seen_same: Gleicher Name im Spiel
+  seen_missing: Nicht mehr im Spiel gefunden
+  diff_with_id: mit ihrer Spieler-ID
+  diff_id: Spieler-ID von {name} hinzufügen
 map_planner:
   view: 'Ansicht:'
   zoom_in: Vergrößern

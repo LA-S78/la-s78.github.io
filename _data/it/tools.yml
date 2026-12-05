@@ -878,25 +878,25 @@ alliance_planner:
   diff_modified: Modificato [{tag}]
   unknown: Sconosciuto
 blacklist_planner:
-  players_title: Giocatori in Blacklist
-  alliances_title: Alleanze in Blacklist
+  players_title: Giocatori nella Blacklist
+  alliances_title: Alleanze nella Blacklist
   player_placeholder: IGN Giocatore
   alliance_placeholder: TAG Alleanza
   add: "+ Aggiungi"
   edit: Modifica Blacklist
   stop_editing: Termina modifica
   submit: Invia Blacklist
-  loading: Caricamento…
+  loading: Caricamento...
   failed: Impossibile caricare la blacklist.
-  no_players: Nessun comandante canaglia in blacklist.
-  no_alliances: Nessuna alleanza ostile in blacklist.
-  added: "{name} aggiunto al tuo piano. Non è ancora inviato: premi {submit} sopra la blacklist per sottoporlo all'approvazione della leadership."
-  removed: "{name} rimosso dal tuo piano. Non è ancora inviato: premi {submit} sopra la blacklist per sottoporlo all'approvazione della leadership."
-  duplicate: "{name} è già nella blacklist."
+  no_players: Nessun comandante canaglia nella blacklist.
+  no_alliances: Nessuna alleanza ostile nella blacklist.
+  added: "{name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l'approvazione."
+  removed: "{name} rimosso dal tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l'approvazione."
+  duplicate: "{name} è già presente nella blacklist."
   press_edit: Premi prima {edit}.
   add_failed: 'Impossibile aggiungere {name}: {error}'
   no_changes: Nessuna modifica alla blacklist da inviare.
-  proposal_title: Invia proposta Blacklist NAP
+  proposal_title: Invia proposta di Blacklist NAP
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Aggiungi
@@ -904,6 +904,21 @@ blacklist_planner:
   what_alliance: alleanza
   what_player: giocatore
   sent: Proposta di blacklist inviata alla leadership su Discord. Sarà applicata una volta approvata da uno Steward.
+  id_placeholder: ID Giocatore (opzionale)
+  id_hint: 'Il loro ID giocatore in-game. Il sito li seguirà giornalmente, così un nuovo nome non potrà nasconderli. L''ID rimane privato: Discord mostrerà a chi appartiene, non il numero.'
+  id_invalid: Un ID giocatore è composto da 5 a 15 cifre.
+  id_button: ID
+  id_title: Aggiungi il loro ID giocatore
+  id_change: Cambia il loro ID giocatore
+  id_ask: 'L''ID giocatore in-game di {name}. Rimane privato: la proposta mostra a chi appartiene l''ID, non il numero.'
+  id_ok: Aggiungi ID
+  id_added: 'ID giocatore per {name} aggiunto al tuo piano. Non è ancora stato inviato: premi {submit} sopra la blacklist per inviarlo alla leadership per l''approvazione.'
+  id_pending: 'ID aggiunto: inviato con la tua proposta'
+  seen_now: Ora {name} nel gioco
+  seen_same: Stesso nome nel gioco
+  seen_missing: Non più trovato nel gioco
+  diff_with_id: con il loro ID giocatore
+  diff_id: Aggiungi l'ID giocatore di {name}
 map_planner:
   view: 'Visualizza:'
   zoom_in: Ingrandisci

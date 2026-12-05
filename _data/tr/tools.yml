@@ -880,30 +880,45 @@ alliance_planner:
 blacklist_planner:
   players_title: Kara Listeye Alınan Oyuncular
   alliances_title: Kara Listeye Alınan İttifaklar
-  player_placeholder: Oyuncu IGN
+  player_placeholder: Oyuncu Adı (IGN)
   alliance_placeholder: İttifak ETİKETİ
   add: "+ Ekle"
   edit: Kara Listeyi Düzenle
-  stop_editing: Düzenlemeyi Durdur
+  stop_editing: Düzenlemeyi Bitir
   submit: Kara Listeyi Gönder
   loading: Yükleniyor…
   failed: Kara liste yüklenemedi.
   no_players: Kara listede asi komutan yok.
   no_alliances: Kara listede düşman ittifak yok.
-  added: "{name} planınıza eklendi. Henüz gönderilmedi: onay için liderliğe göndermek üzere kara listenin üzerindeki {submit} butonuna basın."
-  removed: "{name} planınızdan çıkarıldı. Henüz gönderilmedi: onay için liderliğe göndermek üzere kara listenin üzerindeki {submit} butonuna basın."
+  added: "{name} planınıza eklendi. Henüz gönderilmedi: liderliğin onayına sunmak için kara listenin üzerindeki {submit} butonuna basın."
+  removed: "{name} planınızdan kaldırıldı. Henüz gönderilmedi: liderliğin onayına sunmak için kara listenin üzerindeki {submit} butonuna basın."
   duplicate: "{name} zaten kara listede."
   press_edit: Önce {edit} butonuna basın.
   add_failed: "{name} eklenemedi: {error}"
-  no_changes: Gönderilecek kara liste değişikliği yok.
-  proposal_title: NAP Kara Liste Teklifi Sun
+  no_changes: Gönderilecek bir kara liste değişikliği yok.
+  proposal_title: NAP Kara Liste Teklifi Gönder
   diff_add: "{add} {what} {name}"
   diff_remove: "{remove} {what} {name}"
   add_word: Ekle
   remove_word: Kaldır
   what_alliance: ittifak
   what_player: oyuncu
-  sent: Kara liste teklifi Discord'da liderliğe gönderildi. Bir Kâhya onayladığında geçerli olur.
+  sent: Kara liste teklifi Discord üzerinden liderliğe gönderildi. Bir Yönetici onayladığında geçerli olacaktır.
+  id_placeholder: Oyuncu Kimliği (isteğe bağlı)
+  id_hint: 'Oyun içi oyuncu kimliği. Site, oyuncuyu günlük olarak takip eder, böylece isim değişikliği onları gizleyemez. Kimlik gizli kalır: Discord numarayı değil, kime ait olduğunu gösterir.'
+  id_invalid: Oyuncu kimliği 5 ila 15 rakamdan oluşmalıdır.
+  id_button: Kimlik
+  id_title: Oyuncu kimliğini ekle
+  id_change: Oyuncu kimliğini değiştir
+  id_ask: "{name} için oyun içi oyuncu kimliği. Gizli kalır: teklif numarayı değil, kimliğin kime ait olduğunu gösterir."
+  id_ok: Kimliği Ekle
+  id_added: "{name} için oyuncu kimliği planınıza eklendi. Henüz gönderilmedi: liderliğin onayına sunmak için kara listenin üzerindeki {submit} butonuna basın."
+  id_pending: 'Kimlik eklendi: teklifinizle birlikte gönderilecek'
+  seen_now: 'Şu an oyunda: {name}'
+  seen_same: Oyunda aynı isim
+  seen_missing: Artık oyunda bulunamadı
+  diff_with_id: oyuncu kimliği ile
+  diff_id: "{name} oyuncusunun kimliğini ekle"
 map_planner:
   view: 'Görünüm:'
   zoom_in: Yakınlaştır
