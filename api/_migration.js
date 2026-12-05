@@ -384,6 +384,8 @@ export async function lookUpRows(
     now = Date.now(),
     fetchOne = fetchPlayer,
     use = 'migration',
+    // What's kept of an answer (the blacklist's alliances keep an alliance)
+    pick = (f) => (f?.player ? keptPlayer(f.player) : null),
   } = {},
 ) {
   const started = Date.now();
@@ -407,8 +409,9 @@ export async function lookUpRows(
       if (q && Number.isFinite(Number(q.limit)) && Number.isFinite(Number(q.used))) {
         spare = Math.min(spare, Number(q.limit) - Number(q.used));
       }
-      if (f?.player) {
-        r.p = keptPlayer(f.player);
+      const got = pick(f);
+      if (got) {
+        r.p = got;
         r.err = null;
         r.at = at;
       } else if (f?.error === 'not_found') {

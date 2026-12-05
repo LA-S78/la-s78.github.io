@@ -312,6 +312,37 @@ export async function fetchAllianceById(
 }
 
 /**
+ * An alliance by the game's number for it, telling "not in the game" from "couldn't ask"
+ * (the blacklist's alliance IDs, api/_blacklist.js): { alliance, quota } or { error }
+ * ('not_found' | 'unavailable'). Not kept here.
+ */
+export async function lookUpAllianceById(
+  aid,
+  { fresh = true, use = 'blacklist', env = process.env, fetchImpl = fetch } = {},
+) {
+  const key = trackerKey(env);
+  const id = Number(aid);
+  if (!key) return { error: 'unavailable' };
+  if (!Number.isInteger(id) || id <= 0) return { error: 'not_found' };
+  try {
+    const res = await trackerGet(`/alliances/${id}${fresh ? '?fresh=1' : ''}`, {
+      key,
+      use,
+      timeoutMs: 8000,
+      fetchImpl,
+    });
+    if (res.status === 404) return { error: 'not_found', quota: res.data?.quota || null };
+    if (!res.ok || !res.data) return { error: 'unavailable', status: res.status };
+    const alliance = slim(res.data);
+    if (!alliance.tag) return { error: 'not_found', quota: res.data.quota || null };
+    return { alliance, quota: res.data.quota || null };
+  } catch (err) {
+    console.warn(`Tracker: alliance #${id} failed:`, err.message);
+    return { error: 'unavailable' };
+  }
+}
+
+/**
  * Members' pictures by name, for pages that show players by the name a leader typed (Caravan
  * Rotor, nomination list, King's console): { name: { avatar, frame } }. Members with neither
  * are left out; the page shows their initial. `frameSetting`: the alliance's own avatar frame

@@ -122,6 +122,7 @@ nav_id: "blacklist"
     </div>
     <div id="planner-add-blacklist-alliance-box" class="planner-blacklist-add hidden">
       <input type="text" id="input-new-blacklist-alliance" placeholder="{{ "blacklist_planner.alliance_placeholder" | t }}" maxlength="6" />
+      <input type="text" id="input-new-blacklist-alliance-id" class="blacklist-id-input" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="{{ "blacklist_planner.aid_placeholder" | t }}" aria-label="{{ "blacklist_planner.aid_placeholder" | t }}" title="{{ "blacklist_planner.aid_hint" | t }}" />
       <button id="btn-add-blacklist-alliance" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>
   </div>

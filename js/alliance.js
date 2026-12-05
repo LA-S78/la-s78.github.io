@@ -65,6 +65,13 @@ const idKey = (name) =>
     .trim()
     .toLowerCase();
 const ID_RE = /^\d{5,15}$/;
+/** Listed alliances' current tag, name and emblem, from the game's number for them:
+ *  { <listed tag, lower case>: { tag, name, badge, members, at, missing } }. */
+let blacklistSeenAlliances = {};
+/** Alliance IDs given in this edit: { <tag, lower case>: id, or BY_TAG to find it by its tag }. */
+let draftAllianceIds = {};
+const AID_RE = /^\d{3,10}$/;
+const BY_TAG = 'tag';
 export let liveDiscordColors = {};
 /** 'loading' | 'ok' | 'failed': whether the live standings and blacklist have arrived. */
 let liveState = 'loading';
@@ -200,7 +207,10 @@ function saveDraftToStorage() {
 function saveBlacklistDraft() {
   if (!isBlacklistEditing) return;
   try {
-    localStorage.setItem(BLACKLIST_DRAFT_KEY, JSON.stringify({ ...draftBlacklist, ids: draftIds }));
+    localStorage.setItem(
+      BLACKLIST_DRAFT_KEY,
+      JSON.stringify({ ...draftBlacklist, ids: draftIds, allianceIds: draftAllianceIds }),
+    );
   } catch (e) {}
 }
 
@@ -229,6 +239,11 @@ function restoreBlacklistDraft(oldBundleBlacklist) {
   draftBlacklist = normaliseBlacklist(saved, originalBlacklist);
   draftIds = Object.fromEntries(
     Object.entries(saved.ids || {}).filter(([, id]) => ID_RE.test(String(id))),
+  );
+  draftAllianceIds = Object.fromEntries(
+    Object.entries(saved.allianceIds || {}).filter(
+      ([, id]) => id === BY_TAG || AID_RE.test(String(id)),
+    ),
   );
   if (fromOldDraft && calculateBlacklistDiff().length === 0) {
     draftBlacklist = previous; // the old draft had no blacklist changes: nothing to reopen
@@ -329,6 +344,10 @@ function applyAllianceData(data) {
     originalBlacklist = normaliseBlacklist(data.blacklist);
     blacklistSeen =
       data.blacklist.seen && typeof data.blacklist.seen === 'object' ? data.blacklist.seen : {};
+    blacklistSeenAlliances =
+      data.blacklist.seenAlliances && typeof data.blacklist.seenAlliances === 'object'
+        ? data.blacklist.seenAlliances
+        : {};
   }
 
   if (!isAlliancePlannerActive) {
@@ -643,7 +662,7 @@ export function removeContender(tag) {
 // 4. BLACKLIST MUTATIONS
 // ============================================================================
 
-/** Adds a name to the draft blacklist, a player with their in-game ID if given. Returns
+/** Adds a name to the draft blacklist, with its in-game ID if given. Returns
  *  'added', 'duplicate', 'empty' or 'inactive'. */
 export function addBlacklistEntry(type, target, id = '') {
   if (!isBlacklistEditing) return 'inactive';
@@ -661,6 +680,7 @@ export function addBlacklistEntry(type, target, id = '') {
 
   list.push(clean);
   if (type === 'players' && id) draftIds[idKey(clean)] = id;
+  if (type === 'alliances' && id) draftAllianceIds[idKey(clean)] = id;
   saveBlacklistDraft();
   renderBlacklist();
   updateAllianceProposalUI();
@@ -688,11 +708,14 @@ function addFromInput(type, inputId) {
   if (!input || !input.value.trim()) return;
   const label =
     type === 'players' ? input.value.trim() : `[${input.value.trim().replace(/[[\]]/g, '')}]`;
-  // A player's in-game ID (optional): looked up when the proposal is sent, kept private
-  const idInput = type === 'players' ? document.getElementById('input-new-player-id') : null;
+  // The in-game ID (optional): looked up when the proposal is sent, kept private. An
+  // alliance without one is looked up by its tag.
+  const idInput = document.getElementById(
+    type === 'players' ? 'input-new-player-id' : 'input-new-blacklist-alliance-id',
+  );
   const id = (idInput?.value || '').trim();
-  if (id && !ID_RE.test(id)) {
-    showBlacklistStatus(esc(tb('id_invalid')), 'warning');
+  if (id && !(type === 'players' ? ID_RE : AID_RE).test(id)) {
+    showBlacklistStatus(esc(tb(type === 'players' ? 'id_invalid' : 'aid_invalid')), 'warning');
     idInput.focus();
     return;
   }
@@ -741,6 +764,36 @@ async function askPlayerId(index) {
   showBlacklistStatus(tbh('id_added', { name: bold(name), submit: bold(tb('submit')) }), 'success');
 }
 
+/** Gives a listed alliance its ID (typed), or asks for it to be found by its tag. */
+async function askAllianceId(index) {
+  if (!isBlacklistEditing) return;
+  const tag = draftBlacklist.alliances[index];
+  if (!tag) return;
+  const typed = await window.siteDialog.ask(tb('aid_ask', { tag: `[${tag}]` }), {
+    title: tb('aid_title'),
+    icon: 'id',
+    choices: [{ value: BY_TAG, label: tb('aid_by_tag', { tag: `[${tag}]` }) }],
+    other: tb('aid_type'),
+    placeholder: tb('aid_placeholder'),
+    maxLength: 10,
+    ok: tb('id_ok'),
+  });
+  if (typed === null || typed === undefined) return;
+  const id = String(typed).trim();
+  if (id !== BY_TAG && !AID_RE.test(id)) {
+    showBlacklistStatus(esc(tb('aid_invalid')), 'warning');
+    return;
+  }
+  draftAllianceIds[idKey(tag)] = id;
+  saveBlacklistDraft();
+  renderBlacklist();
+  updateAllianceProposalUI();
+  showBlacklistStatus(
+    tbh('aid_added', { name: bold(`[${tag}]`), submit: bold(tb('submit')) }),
+    'success',
+  );
+}
+
 export function removeBlacklistEntry(type, index) {
   if (!isBlacklistEditing) return;
   draftBlacklist = normaliseBlacklist(draftBlacklist, originalBlacklist);
@@ -748,6 +801,7 @@ export function removeBlacklistEntry(type, index) {
   if (index >= 0 && index < list.length) {
     const [removed] = list.splice(index, 1);
     if (type === 'players') delete draftIds[idKey(removed)];
+    else delete draftAllianceIds[idKey(removed)];
     saveBlacklistDraft();
     renderBlacklist();
     updateAllianceProposalUI();
@@ -1004,7 +1058,7 @@ export function renderBlacklist() {
           else if (seen?.name) sub = tag ? `${esc(tb('seen_same'))}${tag}` : esc(tb('seen_same'));
           if (pending) sub = esc(tb('id_pending'));
           const idBtn = isBlacklistEditing
-            ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-index="${idx}" title="${esc(tb(seen ? 'id_change' : 'id_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
+            ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-type="players" data-index="${idx}" title="${esc(tb(seen ? 'id_change' : 'id_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
             : '';
           return `
         <div class="blacklist-item${seen ? ' has-seen' : ''}${renamed ? ' is-renamed' : ''}">
@@ -1026,15 +1080,43 @@ export function renderBlacklist() {
     if (activeBlacklist.alliances.length === 0) {
       alliancesContainer.innerHTML = `<div class="blacklist-empty">${esc(tb('no_alliances'))}</div>`;
     } else {
+      const origAllies = originalBlacklist.alliances || [];
       alliancesContainer.innerHTML = activeBlacklist.alliances
-        .map(
-          (ally, idx) => `
-        <div class="blacklist-item">
-          <span class="blacklist-ign">[${esc(ally)}]</span>
+        .map((ally, idx) => {
+          // With the game's number for it: its emblem, and its current tag and name
+          const seen = blacklistSeenAlliances[idKey(ally)];
+          const pending = isBlacklistEditing && draftAllianceIds[idKey(ally)];
+          const isNew = isBlacklistEditing && !origAllies.includes(ally);
+          const pic = seen?.badge
+            ? `<img class="blacklist-avatar is-badge" src="${esc(seen.badge)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+            : '';
+          const renamed = seen?.tag && seen.tag.toLowerCase() !== ally.toLowerCase();
+          const name = seen?.name ? ` ${esc(seen.name)}` : '';
+          let sub = '';
+          if (seen?.missing) sub = esc(tb('seen_missing'));
+          else if (renamed)
+            sub = tbh('seen_alliance_now', { tag: `<strong>[${esc(seen.tag)}]</strong>${name}` });
+          else if (seen?.tag)
+            sub = esc(
+              tb('seen_alliance_same', { name: seen.name || '', members: seen.members || 0 }),
+            );
+          if (pending) sub = esc(tb(pending === BY_TAG ? 'aid_by_tag_pending' : 'id_pending'));
+          else if (isNew && !seen) sub = esc(tb('aid_by_tag_pending'));
+          const idBtn = isBlacklistEditing
+            ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-type="alliances" data-index="${idx}" title="${esc(tb(seen ? 'aid_change' : 'aid_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
+            : '';
+          return `
+        <div class="blacklist-item${seen ? ' has-seen' : ''}${renamed ? ' is-renamed' : ''}">
+          ${pic}
+          <span class="blacklist-who">
+            <span class="blacklist-ign">[${esc(ally)}]</span>
+            ${sub ? `<small class="blacklist-seen">${sub}</small>` : ''}
+          </span>
+          ${idBtn}
           ${isBlacklistEditing ? `<button type="button" class="btn-blacklist-del" data-action="del-blacklist" data-type="alliances" data-index="${idx}">&times;</button>` : ''}
         </div>
-      `,
-        )
+      `;
+        })
         .join('');
     }
   }
@@ -1106,8 +1188,25 @@ export function calculateBlacklistDiff() {
   const origAllies = originalBlacklist.alliances || [];
   const draftAllies = draftBlacklist.alliances || [];
   draftAllies.forEach((a) => {
+    // An alliance without an ID is looked up by its tag when sent (BY_TAG sends no ID)
+    const given = draftAllianceIds[idKey(a)];
+    const id = given && given !== BY_TAG ? given : null;
     if (!origAllies.includes(a))
-      diff.push({ type: 'blacklist', action: 'add', target: a, category: 'alliances' });
+      diff.push({
+        type: 'blacklist',
+        action: 'add',
+        target: a,
+        category: 'alliances',
+        ...(id ? { id } : {}),
+      });
+    else if (given)
+      diff.push({
+        type: 'blacklist',
+        action: 'id',
+        target: a,
+        category: 'alliances',
+        ...(id ? { id } : {}),
+      });
   });
   origAllies.forEach((a) => {
     if (!draftAllies.includes(a))
@@ -1225,6 +1324,7 @@ export function toggleBlacklistEditing(active) {
     } catch (e) {}
     draftBlacklist = JSON.parse(JSON.stringify(originalBlacklist));
     draftIds = {};
+    draftAllianceIds = {};
   } else {
     saveBlacklistDraft();
   }
@@ -1300,8 +1400,14 @@ export async function submitBlacklistProposal() {
       const label = bold(d.category === 'alliances' ? `[${d.target}]` : d.target);
       const what = tb(d.category === 'alliances' ? 'what_alliance' : 'what_player');
       // The ID itself isn't repeated here: it's checked and kept private when sent
-      const withId = d.id ? ` <small>(${esc(tb('diff_with_id'))})</small>` : '';
-      if (d.action === 'id') return `<div>${ic('id')}${tbh('diff_id', { name: label })}</div>`;
+      const ally = d.category === 'alliances';
+      const withId = d.id
+        ? ` <small>(${esc(tb(ally ? 'diff_with_aid' : 'diff_with_id'))})</small>`
+        : '';
+      if (d.action === 'id') {
+        const key = ally ? (d.id ? 'diff_aid' : 'diff_aid_tag') : 'diff_id';
+        return `<div>${ic('id')}${tbh(key, { name: label })}</div>`;
+      }
       return d.action === 'add'
         ? `<div>${ic('ban', 'bad')}${tbh('diff_add', { add: bold(tb('add_word')), name: label }, { what })}${withId}</div>`
         : `<div>${ic('check', 'ok')}${tbh('diff_remove', { remove: bold(tb('remove_word')), name: label }, { what })}</div>`;
@@ -1467,6 +1573,7 @@ export function bindAllianceControls() {
     ['input-new-player', 'players'],
     ['input-new-player-id', 'players', 'input-new-player'],
     ['input-new-blacklist-alliance', 'alliances'],
+    ['input-new-blacklist-alliance-id', 'alliances', 'input-new-blacklist-alliance'],
   ]) {
     const input = document.getElementById(inputId);
     if (input && !input.dataset.bound) {
@@ -1487,7 +1594,9 @@ export function bindAllianceControls() {
       if (!isBlacklistEditing) return;
       const idBtn = e.target.closest('[data-action="id-blacklist"]');
       if (idBtn) {
-        askPlayerId(parseInt(idBtn.dataset.index, 10));
+        const index = parseInt(idBtn.dataset.index, 10);
+        if (idBtn.dataset.type === 'alliances') askAllianceId(index);
+        else askPlayerId(index);
         return;
       }
       const delBtn = e.target.closest('[data-action="del-blacklist"]');

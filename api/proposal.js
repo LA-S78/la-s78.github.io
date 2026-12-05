@@ -18,7 +18,7 @@ import {
 } from './_gist.js';
 import { isImageRequest, handleImageRequest } from './_alliance_images.js';
 import { serveGameArt } from './_game_art.js';
-import { ID_PATTERN, MAX_IDS, canSeal, knownAsText, resolveProposalIds } from './_blacklist.js';
+import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -238,15 +238,16 @@ export function validateProposal(payload) {
       ) {
         return bad('blacklist change');
       }
-      // A player's in-game ID (optional; 'id' gives one to a player already listed)
-      if (c.id !== undefined && (c.category !== 'players' || !ID_PATTERN.test(String(c.id)))) {
-        return bad('player ID');
+      // An in-game ID (optional; 'id' gives one to a player or alliance already listed; an
+      // alliance's 'id' without one asks for it to be found by its tag)
+      if (c.id !== undefined && !idPatternFor(c.category).test(String(c.id))) {
+        return bad('ID');
       }
-      if (c.action === 'id' && (c.category !== 'players' || c.id === undefined)) {
+      if (c.action === 'id' && c.category === 'players' && c.id === undefined) {
         return bad('player ID');
       }
     }
-    if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('player IDs');
+    if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('IDs');
   } else if (type === 'override') {
     if (!smallInt(Number(payload.targetWeek), 1, 4) || !shortText(payload.threatName, 64)) {
       return bad('defense override');
@@ -619,17 +620,27 @@ export async function dispatchProposal(payload, botToken, submitter) {
           ? payload.diff
           : payload.diff.filter((d) => d.action !== 'id').map(({ id, ...d }) => d);
         const { diff, notes: known } = await resolveProposalIds(withIds);
-        const lines = withIds.map((d, i) => {
-          const target = d.category === 'alliances' ? `[${d.target}]` : d.target;
-          const what = d.category === 'alliances' ? 'alliance' : 'player';
-          const as = knownAsText(known[i]);
-          if (d.action === 'id') return `• 🔎 **ID for** ${what} \`${target}\`${as}`;
-          return d.action === 'add'
-            ? `• ⚠️ **Add** ${what} \`${target}\`${as}`
-            : `• ✅ **Remove** ${what} \`${target}\``;
-        });
+        const lines = withIds
+          .map((d, i) => {
+            const target = d.category === 'alliances' ? `[${d.target}]` : d.target;
+            const what = d.category === 'alliances' ? 'alliance' : 'player';
+            const as = knownAsText(known[i], d.category);
+            if (d.action === 'id') {
+              // An ID that couldn't be used is left out of the proposal
+              if (!['found', 'unchecked'].includes(known[i]?.state)) return null;
+              return `• 🔎 **ID for** ${what} \`${target}\`${as}`;
+            }
+            return d.action === 'add'
+              ? `• ⚠️ **Add** ${what} \`${target}\`${as}`
+              : `• ✅ **Remove** ${what} \`${target}\``;
+          })
+          .filter(Boolean);
         if (diff.length === 0) {
-          return result(400, { error: 'The player ID given isn’t in the game.' });
+          return result(400, {
+            error: withIds.some((d) => d.category === 'alliances' && !d.id)
+              ? 'That alliance wasn’t found in the game by its tag.'
+              : 'The ID given isn’t in the game.',
+          });
         }
         let changes = lines.slice(0, 20).join('\n');
         if (lines.length > 20) changes += `\n*...and ${lines.length - 20} more changes*`;
