@@ -1692,9 +1692,11 @@ activity:
   sub_steward: Steward Portalı
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
+  connecting: Discord'a bağlanılıyor…
+  no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar açın.
   signing_in: Discord ile giriş yapılıyor…
-  sign_in_failed: Discord girişi başarısız oldu. Aktiviteyi kapatıp tekrar açın.
-  outside_discord: Bu, Discord'daki LA-S78 Aktivitesi için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilmektedir.
+  sign_in_failed: Discord girişi başarısız oldu. Etkinliği kapatıp tekrar açın.
+  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilir.
   sec_steward: Steward
   sec_steward_note: Sunucu yönetimi
   sec_officer: Subay
@@ -1716,16 +1718,16 @@ activity:
       sub: Üyeler, grafikler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
-      sub: Bu haftanın ödülleri için oyuncuları aday gösterin
+      sub: Bu haftanın ödülleri için oyuncu aday gösterin
     distribute:
       title: Kral konsolu
-      sub: Kral ödüllerini dağıtın
+      sub: Kral'ın ödüllerini dağıtın
     calendar:
       title: Takvim
       sub: Etkinlikler, Capitol ve Krallık Savaşı
     territory:
       title: Bölge haritası
-      sub: İttifaklar, sıralamalar ve NAP sınırları
+      sub: İttifaklar, durumlar ve NAP sınırları
     rules:
       title: Sunucu kuralları
       sub: NAP, Capitol, göç ve daha fazlası

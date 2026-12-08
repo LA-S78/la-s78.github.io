@@ -1692,9 +1692,11 @@ activity:
   sub_steward: Portale Steward
   sub_officer: Portale Ufficiali
   sub_player: Portale Giocatori
+  connecting: Connessione a Discord in corso...
+  no_answer: Discord non ha risposto. Chiudi l'attività e riaprila.
   signing_in: Accesso con Discord in corso...
-  sign_in_failed: Accesso con Discord non riuscito. Chiudi l'Attività e riaprila.
-  outside_discord: Questo è il menu per l'Attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedresti con il tuo accesso attuale.
+  sign_in_failed: L'accesso a Discord non ha funzionato. Chiudi l'attività e riaprila.
+  outside_discord: Questo è il menu per l'attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedrebbe il tuo attuale accesso.
   sec_steward: Steward
   sec_steward_note: Leadership del server
   sec_officer: Ufficiale
@@ -1713,19 +1715,19 @@ activity:
       sub: Posizioni, ultimo avvistamento e aggiornamento
     dashboard:
       title: Dashboard Alleanza
-      sub: Membri, grafici e rotatore carovane
+      sub: Membri, grafici e rotazione carovana
     nominate:
-      title: Nomine ricompense
-      sub: Nomina i giocatori per le ricompense di questa settimana
+      title: Candidature ricompense
+      sub: Candidare i giocatori per le ricompense di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuisci le ricompense del Re
+      sub: Distribuire le ricompense del Re
     calendar:
       title: Calendario
       sub: Eventi, Campidoglio e Guerra tra Regni
     territory:
-      title: Mappa territorio
-      sub: Alleanze, posizioni e confini NAP
+      title: Mappa del territorio
+      sub: Alleanze, classifiche e confini NAP
     rules:
       title: Regole del server
       sub: NAP, Campidoglio, migrazione e altro
@@ -1733,5 +1735,5 @@ activity:
       title: Guide di gioco
       sub: Meccaniche, strategie e build
     user:
-      title: Impostazioni personali
-      sub: Aspetto e account
+      title: Le mie impostazioni
+      sub: Aspetto e il tuo account

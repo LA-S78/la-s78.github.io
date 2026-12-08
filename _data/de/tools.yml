@@ -1692,34 +1692,36 @@ activity:
   sub_steward: Steward-Portal
   sub_officer: Offiziers-Portal
   sub_player: Spieler-Portal
-  signing_in: Anmeldung über Discord…
+  connecting: Verbindung zu Discord wird hergestellt...
+  no_answer: Discord antwortet nicht. Schließe die Aktivität und öffne sie erneut.
+  signing_in: Anmeldung bei Discord läuft...
   sign_in_failed: Discord-Anmeldung fehlgeschlagen. Schließe die Aktivität und öffne sie erneut.
-  outside_discord: Dies ist das Menü für die LA-S78 Aktivität in Discord. Öffne es aus Discord; hier wird angezeigt, was du bei einer aktuellen Anmeldung sehen würdest.
+  outside_discord: Dies ist das Menü für die LA-S78-Aktivität in Discord. Öffne es über Discord; hier siehst du, was bei deiner aktuellen Anmeldung angezeigt würde.
   sec_steward: Steward
-  sec_steward_note: Server-Führung
+  sec_steward_note: Server-Leitung
   sec_officer: Offizier
   sec_officer_note: R4 und R5
   sec_player: Spieler
-  sec_player_note: Alle
+  sec_player_note: Jeder
   back: Portal
   open_site: Benötigst du die vollständige Seite?
   open_site_link: la-s78.app öffnen
   tools:
     steward_tools:
       title: Steward-Tools
-      sub: Genehmigungen, Bilder, Migration und Nachschlagewerke
+      sub: Genehmigungen, Bilder, Migration und Nachschlagefunktionen
     blacklist:
       title: Blacklist
-      sub: Positionen, zuletzt gesehen und Aktualisierung
+      sub: Positionen, zuletzt gesehen und aktualisieren
     dashboard:
       title: Allianz-Dashboard
       sub: Mitglieder, Diagramme und der Karawanen-Rotor
     nominate:
-      title: Belohnungsnominierungen
-      sub: Nominiere Spieler für die Belohnungen dieser Woche
+      title: Belohnungs-Nominierungen
+      sub: Spieler für die Belohnungen dieser Woche nominieren
     distribute:
       title: Königskonsole
-      sub: Verteile die Belohnungen des Königs
+      sub: Königs-Belohnungen verteilen
     calendar:
       title: Kalender
       sub: Events, das Kapitol und der Königreichskrieg
@@ -1730,7 +1732,7 @@ activity:
       title: Server-Regeln
       sub: NAP, das Kapitol, Migration und mehr
     guides:
-      title: Spiel-Guides
+      title: Game-Guides
       sub: Mechaniken, Strategien und Builds
     user:
       title: Meine Einstellungen
