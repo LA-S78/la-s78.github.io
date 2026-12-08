@@ -138,9 +138,29 @@ async function startInDiscord() {
   } catch {
     // no session storage: only a fresh launch works
   }
+  say(t('activity.connecting'));
+  // Discord's SDK says hello to the page that opened this one (document.referrer), or to
+  // anyone if there was none. Here that page is our own (the site's root sending Discord's
+  // launch on, or a tool page's Portal button), so the hello never reached Discord: the
+  // Activity sat unsigned-in with no error (owner report, 2026-12-08). Our own address
+  // doesn't count as the opener.
+  try {
+    if (document.referrer && new URL(document.referrer).origin === location.origin)
+      Object.defineProperty(document, 'referrer', { value: '', configurable: true });
+  } catch {
+    // an unreadable referrer: left as it is
+  }
   const { DiscordSDK } = await import('/js/discord-sdk.js');
   const sdk = new DiscordSDK(CLIENT_ID);
-  await sdk.ready();
+  // The account pill's Sign in / Refresh: through Discord, never the website's login page
+  // (which can't open inside Discord)
+  window.triggerDiscordLogin = () => signIn(sdk);
+  const answered = await Promise.race([
+    sdk.ready().then(() => true),
+    new Promise((done) => setTimeout(() => done(false), 15000)),
+  ]);
+  if (!answered) return say(t('activity.no_answer'));
+  say('');
 
   // Links to other sites go through Discord (it asks the person first)
   document.addEventListener(
@@ -155,12 +175,9 @@ async function startInDiscord() {
     },
     true,
   );
-  // The account card's "Refresh": sign in again through Discord, not the website's login page
-  window.triggerDiscordLogin = () => signIn(sdk);
   if (!signedIn()) await signIn(sdk);
 }
 
-document.body.classList.add('is-activity');
 render();
 window.addEventListener('storage', (e) => {
   if (e.key && e.key.startsWith('auth-')) render();

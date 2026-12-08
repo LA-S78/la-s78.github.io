@@ -1773,6 +1773,8 @@ activity:
   sub_steward: "Steward Portal"
   sub_officer: "Officer Portal"
   sub_player: "Player Portal"
+  connecting: "Connecting to Discord…"
+  no_answer: "Discord didn't answer. Close the Activity and open it again."
   signing_in: "Signing in with Discord…"
   sign_in_failed: "Discord sign-in didn't work. Close the Activity and open it again."
   outside_discord: "This is the menu for the LA-S78 Activity in Discord. Open it from Discord; here it shows what your current sign-in would see."

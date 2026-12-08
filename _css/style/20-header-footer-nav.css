@@ -619,11 +619,53 @@ html.kb-open footer {
   opacity: 0.75;
 }
 
-/* Inside the Discord Activity: the way back to its menu from a tool page (js/main.js) */
+/* Inside the Discord Activity (html.in-discord, js/theme-init.js; owner report, 2026-12-08) */
+/* Discord gives the language and has its own way between pages: no language button or bottom bar */
+html.in-discord .lang-dropdown,
+html.in-discord footer {
+  display: none !important;
+}
+/* The account pill sits in the header by itself */
+html.in-discord .header-tools {
+  top: 0;
+  left: 0;
+}
+html.in-discord .id-pill-wrap {
+  position: static;
+}
+/* Discord signs people in and out, and keeps no offline copy to update */
+html.in-discord .id-pop [data-id-action="sign-out"],
+html.in-discord .id-pop [data-id-action="force-update"] {
+  display: none;
+}
+/* Phones: Discord's buttons (minimise, Leave) float over the top of the page; a band in the
+   header's colour keeps them off the header */
+html.in-discord-mobile {
+  --discord-band: 48px;
+}
+html.in-discord-mobile #mobile-container {
+  box-sizing: border-box;
+  padding-top: var(--discord-band);
+}
+html.in-discord-mobile .lantern-header {
+  top: var(--discord-band);
+}
+html.in-discord-mobile #mobile-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--discord-band);
+  background: var(--nav-bg);
+  z-index: 201;
+}
+
+/* The way back to the Activity's menu from a tool page (js/main.js) */
 .act-back {
   position: fixed;
   left: max(12px, env(safe-area-inset-left));
-  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
   z-index: 9998;
   display: inline-flex;
   align-items: center;
