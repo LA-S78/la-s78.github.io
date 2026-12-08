@@ -5,14 +5,14 @@
 // - Discord's SDK (js/discord-sdk.js, @discord/embedded-app-sdk bundled as it is) says hello
 //   to Discord, then signs the person in: Discord gives a code, /api/verify swaps it for the
 //   site's own login pass (as the website's Discord login does), kept the same way.
-// - The menu shows the sections the person can use, highest first; with more than one, each
-//   folds away (the top one open), remembered per access level.
+// - The menu shows the sections the person can use, highest first, as tiles. Typing in the
+//   search box narrows them to the matching tools (as a list, with what each is for) and lists
+//   matching sections of the guides and rules below (js/main.js initSearchEngine).
 // - Links to other sites open through Discord (an Activity can't open them itself).
 // Outside Discord the page shows what the site's own sign-in would see.
 
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
 const LAUNCH_KEY = 'activity-launch'; // Discord's launch values, for coming back from a tool
-const OPEN_KEY = 'activity-open'; // which sections are open, per access level
 const LEVELS = { player: 1, officer: 2, steward: 3 };
 
 const t = (key, vars) => (window.t ? window.t(key, vars) : key);
@@ -50,48 +50,32 @@ function level() {
   return role === 'R4' || role === 'R5' ? LEVELS.officer : LEVELS.player;
 }
 
-function readOpen() {
-  try {
-    return JSON.parse(localStorage.getItem(OPEN_KEY) || '{}') || {};
-  } catch {
-    return {};
-  }
-}
+const fold = (text) => String(text).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const search = document.getElementById('searchInput');
 
 function render() {
   const mine = level();
-  const sections = [...document.querySelectorAll('.act-sec')];
-  const shown = sections.filter((s) => LEVELS[s.dataset.sec] <= mine);
-  const fold = shown.length > 1;
-  const open = readOpen()[mine] || {};
-  sections.forEach((s) => {
-    s.hidden = !shown.includes(s);
-    const isOpen = !fold || (s.dataset.sec in open ? open[s.dataset.sec] : s === shown[0]);
-    s.classList.toggle('is-shut', !isOpen);
-    s.classList.toggle('can-fold', fold);
-    const btn = s.querySelector('.act-fold');
-    btn.setAttribute('aria-expanded', String(isOpen));
-    btn.disabled = !fold;
+  const words = fold(search?.value || '')
+    .split(/\s+/)
+    .filter(Boolean);
+  document.getElementById('act-menu').classList.toggle('is-searching', words.length > 0);
+  document.querySelectorAll('.act-sec').forEach((s) => {
+    let any = false;
+    s.querySelectorAll('.act-tool').forEach((tool) => {
+      const text = fold(tool.textContent);
+      const hit = words.every((w) => text.includes(w));
+      tool.hidden = !hit;
+      any ||= hit;
+    });
+    s.hidden = LEVELS[s.dataset.sec] > mine || !any;
   });
+  // Guides and rules: from two letters (the site search's own rule)
+  document.getElementById('act-found').hidden = (search?.value || '').trim().length < 2;
   const sub = document.getElementById('ui-subtitle');
   const top = Object.keys(LEVELS).find((k) => LEVELS[k] === mine);
   if (sub) sub.textContent = t(`activity.sub_${top}`);
 }
-
-document.getElementById('act-menu').addEventListener('click', (e) => {
-  const btn = e.target.closest('.act-fold');
-  if (!btn || btn.disabled) return;
-  const sec = btn.closest('.act-sec').dataset.sec;
-  const all = readOpen();
-  const mine = level();
-  all[mine] = { ...(all[mine] || {}), [sec]: btn.getAttribute('aria-expanded') !== 'true' };
-  try {
-    localStorage.setItem(OPEN_KEY, JSON.stringify(all));
-  } catch {
-    // not kept: the menu still works
-  }
-  render();
-});
+search?.addEventListener('input', render);
 
 function say(text) {
   status.textContent = text || '';

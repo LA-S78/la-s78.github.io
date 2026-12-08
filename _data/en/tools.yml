@@ -1785,6 +1785,8 @@ activity:
   sec_player: "Player"
   sec_player_note: "Everyone"
   back: "Portal"
+  search: "Search tools, guides and rules"
+  found_reading: "Guides and rules"
   open_site: "Need the full page?"
   open_site_link: "Open la-s78.app"
   tools:
