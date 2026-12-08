@@ -150,7 +150,8 @@ self.addEventListener('activate', (event) => {
  *  added (as /en/ or /en/rules), ignoring utm_ tracking parameters. Other query strings are
  *  not in the shell (a page that reads them is fetched from the network). */
 function shellUrlFor(url) {
-  const params = [...url.searchParams.keys()].filter((k) => !k.startsWith('utm_'));
+  // ?v= is a file's fingerprint (_scripts/asset_stamp.rb): the saved copy is that version
+  const params = [...url.searchParams.keys()].filter((k) => !k.startsWith('utm_') && k !== 'v');
   if (params.length) return null;
   const path = url.pathname;
   for (const candidate of [path, path.endsWith('/') ? `${path}index.html` : `${path}.html`]) {
