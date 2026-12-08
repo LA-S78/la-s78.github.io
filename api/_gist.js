@@ -394,7 +394,7 @@ export async function updateGist(
 }
 
 /** Files the test copy leaves out (history, not needed to rehearse anything). */
-const NOT_COPIED = new Set(['proposal-log.json', 'last-save.json']);
+const NOT_COPIED = new Set(['proposal-log.json', 'last-save.json', 'daily-jobs-done.json']);
 /** Discord IDs in an alliance's record (from /registerbot), blanked in the test copy. */
 const DISCORD_FIELDS = [
   'guild_id',
