@@ -1409,18 +1409,19 @@ sheet_list:
   change: Где находится список в вашей таблице
   linked: "{tab}, ячейки {range}"
 user_dashboard:
-  link_fills: Одинаковая заливка везде
-  appearance_about: 'Две части, обе сохраняются на этом устройстве. Тема сайта окрашивает каждую страницу и меняется мгновенно. Стили кнопок и переключателей меняют вид самих элементов управления: их цвет и анимацию заливки при включении; нажмите «Сохранить», чтобы применить изменения.'
+  link_fills: Одинаковая заливка для всех
+  appearance_about: 'Две части, обе хранятся на этом устройстве. Тема сайта окрашивает каждую страницу и меняется сразу же. Стили кнопок и переключателей меняют вид самих элементов управления: их цвет и движущуюся заливку, которая видна во включенном состоянии; нажмите «Сохранить», чтобы применить изменения.'
+  appearance_about_account: 'Две части, обе сохраняются в вашей учетной записи, поэтому они будут доступны на других ваших устройствах и в Discord Activity. Тема сайта окрашивает каждую страницу и меняется сразу же. Стили кнопок и переключателей меняют вид самих элементов управления: их цвет и движущуюся заливку, которая видна во включенном состоянии; нажмите «Сохранить», чтобы применить изменения.'
   group_theme: Тема сайта
   group_style: Кнопки и переключатели
-  style_note: Как выглядят переключатели, тумблеры, кнопки и вкладки во включенном состоянии. Цвет применяется ко всем элементам; разблокируйте заливку, чтобы настроить каждый отдельно.
+  style_note: Внешний вид переключателей, тумблеров, кнопок и вкладок в активном состоянии. Цвет применяется ко всем элементам; разблокируйте заливку, чтобы настроить каждый из них отдельно.
   seasonal_short: Декорации и темы для Рождества, Хэллоуина и других сезонов.
-  season_preview_short: Показывает сезон только на этой вкладке. Нажмите «Стоп», чтобы завершить.
-  paint_match_theme: Как в теме
+  season_preview_short: Предпросмотр сезона только на этой вкладке. Нажмите «Стоп», чтобы завершить.
+  paint_match_theme: Соответствие теме
   paint_match_note: Использует цвета вашей темы. Выключите, чтобы выбрать другие.
-  page_title: Панель пользователя
+  page_title: Панель управления
   intro: Ваши настройки для сайта, сохраненные на этом устройстве.
-  sign_in_needed: Войдите через Discord, чтобы увидеть свою панель.
+  sign_in_needed: Войдите через Discord, чтобы увидеть панель управления.
   sign_in: Войти через Discord
   appearance: Внешний вид
   fold_show: Показать
@@ -1431,49 +1432,49 @@ user_dashboard:
   season_preview_badge: 'Предпросмотр сезона: {season}'
   season_preview_stop: Стоп
   season_christmas: Рождество
-  season_newyear: Канун Нового года
+  season_newyear: Новогодняя ночь
   season_halloween: Хэллоуин
   season_anniversary: Годовщина сервера
-  season_lunar: Лунный Новый год
+  season_lunar: Китайский Новый год
   season_easter: Пасха
   try_it: Попробовать
   fill: Заливка
   colour: Цвет
   theme: Тема
-  theme_note: Цвета сайта. Меняются мгновенно на этом устройстве.
+  theme_note: Цвета сайта. Меняются сразу же на этом устройстве.
   theme_seasonal: Сезонная
-  theme_seasonal_none: 'Сезон не активен: до следующего сезона используется ваша повседневная тема.'
+  theme_seasonal_none: 'Сезон не идет: до следующего сезона используется ваша повседневная тема.'
   theme_custom: Пользовательская
-  theme_custom_none: 'Вы еще не создали палитру: пока вы этого не сделаете, используется ваша повседневная тема.'
+  theme_custom_none: 'Вы еще не создали палитру: пока вы этого не сделаете, будет использоваться ваша повседневная тема.'
   pal_new: Новая палитра
-  pal_edit_named: Редактировать {name}
+  pal_edit_named: Изменить {name}
   pal_editor_new: Новая палитра
-  pal_editor_edit: Редактировать палитру
-  pal_preview_note: Во время редактирования вся страница отображается в вашей палитре. Сохраняйте до 3 штук.
-  pal_preview_note_paint: Во время редактирования переключатели, кнопка «Попробовать» и заливки отображаются в вашей палитре. Сохраняйте до 3 штук.
-  pal_for_theme: После сохранения палитра станет вашей темой.
-  pal_for_paint: После сохранения палитра станет цветом ваших переключателей; затем нажмите «Сохранить» внизу, чтобы применить.
-  pal_for_edit: Сохранение палитры обновит ее везде, где вы ее используете.
-  pal_name: Имя
+  pal_editor_edit: Изменить палитру
+  pal_preview_note: Вся страница отображает вашу палитру во время редактирования. Можно хранить до 3 штук.
+  pal_preview_note_paint: Переключатели, «Попробовать» и заливки отображают вашу палитру во время редактирования. Можно хранить до 3 штук.
+  pal_for_theme: При сохранении палитра становится вашей темой.
+  pal_for_paint: При сохранении палитра становится цветом ваших переключателей; затем нажмите «Сохранить» внизу, чтобы применить изменения.
+  pal_for_edit: Сохранение палитры обновляет её везде, где вы её используете.
+  pal_name: Название
   pal_name_default: Моя палитра {n}
   pal_start: Начать с
   pal_start_pick: Выберите тему…
   pal_main: Основной
   pal_main_hint: Кнопки, ссылки и свечение
   pal_bg: Фон
-  pal_bg_hint: Фон всей страницы
+  pal_bg_hint: Фон страницы
   pal_card: Карточка
   pal_card_hint: Карточки и панели; «Авто» следует за фоном
   pal_card_auto: Авто
-  pal_card_auto_hint: Следовать за фоном
+  pal_card_auto_hint: Следует за фоном
   pal_hi: Акцент
   pal_hi_hint: Акценты переключателей и заголовки, если цвет яркий
   pal_trim: Окантовка
   pal_trim_hint: Окантовка переключателей, линии и границы страницы
-  pal_bg_dark: 'Фоны остаются темными, чтобы текст было легко читать: этот цвет отображается как {hex}.'
-  pal_card_dark: 'Карточки тоже остаются темными: этот цвет отображается как {hex}.'
+  pal_bg_dark: 'Фоны остаются темными, чтобы текст было легко читать: текущий цвет {hex}.'
+  pal_card_dark: 'Карточки тоже остаются темными: текущий цвет {hex}.'
   pal_tones: Порядок тонов
-  pal_tones_note: 'Какой цвет где используется в заливке переключателей. В «Подарках»: 1 — коробка, 2 — бант, 3 — лента. Градиент идет от 2 сверху до 1 снизу.'
+  pal_tones_note: 'Какой цвет где находится в заливке переключателей. В «Подарках»: 1 — коробка, 2 — бант, 3 — лента. Градиент идет от 2 сверху до 1 снизу.'
   pal_slot_1: Коробка
   pal_slot_2: Бант
   pal_slot_3: Лента
@@ -1483,19 +1484,19 @@ user_dashboard:
   pal_cancel: Отмена
   pal_delete: Удалить
   pal_delete_confirm: Удалить навсегда?
-  theme_default: Plague
+  theme_default: Чумная
   theme_sanctuary: Убежище
-  theme_miasma: Миазма
+  theme_miasma: Миазм
   theme_frost: Мороз
-  theme_holly: Падуб
+  theme_holly: Остролист
   theme_candy: Леденец
   theme_champagne: Шампанское
   theme_midnight: Полночь
   theme_silver: Серебро
   theme_halloween: Тыква
-  theme_toxic: Токсик
+  theme_toxic: Токсичный
   theme_void: Пустота
-  theme_lunar: Красно-золотой
+  theme_lunar: Красно-золотая
   theme_jade: Нефрит
   theme_lantern: Фонарь
   theme_easter: Рассветный луг
@@ -1504,78 +1505,78 @@ user_dashboard:
   default: По умолчанию
   reset: По умолчанию
   saved: Сохранено на этом устройстве.
-  not_saved: Браузер не позволил сайту сохранить настройки.
-  fx_still: Статичный
-  fx_bubbles: Пузырьки
+  not_saved: Браузер не разрешил сайту сохранить настройки.
+  fx_still: Статично
+  fx_bubbles: Пузыри
   fx_heartbeat: Сердцебиение
   fx_settle: Оседание
   fx_filament: Нить фонаря
   fx_arc: Живая дуга
   fx_waves: Волны
   fx_tide: Прилив
-  fx_calm: Спокойная гладь
-  fx_ripple: Рябь света
+  fx_calm: Спокойная поверхность
+  fx_ripple: Рябь
   fx_deep: Глубокая вода
   fx_caustic: Каустика
   fx_sweep: Световой блик
   fx_seasonal: Сезонный
-  fx_flame_flow: Огонь под давлением
-  fx_smoke_flow: Дым под давлением
+  fx_flame_flow: Напор огня
+  fx_smoke_flow: Напор дыма
   fx_ember_swirl: Вихрь углей
-  fx_flurry: Легкий снегопад
+  fx_flurry: Легкий буран
   fx_blizzard: Метель
   fx_crystal: Кристалл мороза
-  fx_drift: Снежный нанос
-  fx_radar: Радар
-  fx_spores: Споры Plague
+  fx_drift: Снежный занос
+  fx_radar: Сигнал радара
+  fx_spores: Споры чумы
   fx_static: Радиопомехи
   fx_molten: Расплав
   fx_ashfall: Пеплопад
   group_fire: Огонь и дым
-  group_tactical: Тактика и Plague
+  group_tactical: Тактика и чума
   group_energy: Энергия и пульс
   group_snow: Снег и зима
   group_water: Основы и вода
-  paint_seasonal: Сезонный
-  paint_custom: Пользовательский
-  paint_custom_none: 'Вы еще не создали палитру: создайте ее, чтобы раскрасить переключатели.'
-  paint_match: По странице
-  paint_plague: Plague
+  paint_seasonal: Сезонная
+  paint_custom: Пользовательская
+  paint_custom_none: 'Вы еще не создали палитру: создайте её, чтобы окрасить переключатели.'
+  paint_match: Соответствие странице
+  paint_plague: Чумная
   paint_sanctuary: Убежище
-  paint_miasma: Миазма
+  paint_miasma: Миазм
   paint_switch_only: Только переключатели
-  seasonal_none: Сезон не активен. До следующего сезона «Сезонный» показывает обычный вид.
+  seasonal_none: Сезон не идет. До следующего сезона «Сезонное» отображается в простом виде.
   fx_presents: Подарки
   fx_xmas_crystal: Кристалл мороза
-  fx_xmas_flurry: Легкий снегопад
-  fx_fairy_lights: Гирлянда
-  fx_snowdrift: Сугроб
+  fx_xmas_flurry: Легкий буран
+  fx_fairy_lights: Гирлянды
+  fx_snowdrift: Снежный занос
   fx_baubles: Елочные шары
-  fx_ny_bubbles: Пузырьки
+  fx_ny_bubbles: Пузыри
   fx_confetti: Конфетти
   fx_glitter: Блестки
   fx_streamers: Серпантин
   fx_stars: Звезды
-  fx_candy: Полоски леденца
+  fx_candy: Леденцовые полосы
   fx_fireworks: Фейерверк
   fx_bats: Летучие мыши
   fx_pumpkins: Тыквы
   fx_webs: Паутина
   fx_lanterns: Фонари
-  fx_hanging_lanterns: Висячие фонари
+  fx_hanging_lanterns: Подвесные фонари
   fx_firecrackers: Петарды
   fx_red_envelopes: Красные конверты
   fx_gold_coins: Золотые монеты
-  fx_plum_blossom: Цветение сливы
+  fx_plum_blossom: Цветы сливы
   fx_dragon_dance: Танец дракона
   fx_eggs: Яйца
-  fx_petals: Лепестки
-  paint_season_holly: Падуб
+  fx_petals: Цветение
+  paint_season_holly: Остролист
   paint_season_candy: Леденец
   paint_season_newyear: Шампанское
   paint_season_midnight: Полночь
-  paint_season_halloween: Ночь тыкв
-  paint_season_lunar: Красно-золотой
+  paint_season_halloween: Тыквенная ночь
+  paint_season_lunar: Красно-золотая
   paint_season_jade: Нефрит
   paint_season_easter: Рассветный луг
   paint_season_spring: Весна
@@ -1586,13 +1587,13 @@ user_dashboard:
   paint_white: Белый
   paint_blue: Синяя дуга
   paint_blood: Кроваво-красный
-  paint_ember: Оранжевый уголек
+  paint_ember: Угольно-оранжевый
   paint_smoke: Пепел и дым
   paint_frost_blue: Морозно-синий
   paint_silver: Ледяное серебро
   paint_toxic: Токсичный
-  paint_lantern: Золотой фонарь
-  paint_phosphor: Фосфор
+  paint_lantern: Золото фонаря
+  paint_phosphor: Люминофор
   paint_void: Фиолетовая пустота
   element_label: Элемент
   el_switch: Переключатели
@@ -1602,10 +1603,10 @@ user_dashboard:
   el_pill: Таблетка аккаунта
   save: Сохранить
   unsaved: Несохраненные изменения
-  update_default: Обновить стандарт
-  updating_default: Обновление стандарта…
-  default_updated: Стандарт сайта обновлен.
-  default_update_failed: Не удалось обновить стандарт сайта.
+  update_default: Обновить значение по умолчанию
+  updating_default: Обновление…
+  default_updated: Настройки по умолчанию обновлены.
+  default_update_failed: Не удалось обновить настройки по умолчанию.
 migration:
   title: Миграция сервера
   intro: Игроки, подающие заявки на переезд на наш сервер, и нежелательные лица. Каждая таблица считывает вашу Google Таблицу и добавляет игровые данные каждого игрока из Last Asylum Tracker. Обновляется автоматически раз в день.
