@@ -31,7 +31,8 @@
         </div>
 
         <div class="header-tools">
-            {% include structure/language-switcher.html %}
+            {% comment %} Not in the Discord Activity: Discord gives the person's language {% endcomment %}
+            {% unless page.activity %}{% include structure/language-switcher.html %}{% endunless %}
             {% include structure/identity-pill.html %}
         </div>
 

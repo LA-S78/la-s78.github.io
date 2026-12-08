@@ -321,6 +321,27 @@ or Claude) before merging. The pieces:
 
 ---
 
+## Set up the Discord Activity (once)
+
+The site's menu can open inside Discord as an **Activity** (`portal/activity.html`). It
+uses the site's existing Discord app (the one the website's sign-in uses), so there's
+nothing new to pay for or host. In the [Discord Developer Portal](https://discord.com/developers/applications),
+open the app, then:
+
+1. **Activities → Settings:** turn on **Enable Activities**. Discord adds a **Launch**
+   command for the app (it shows in the app launcher, the rocket button by the message box).
+2. **Activities → URL Mappings:** a root mapping, prefix `/`, target `la-s78.app`. Discord
+   loads the site through its own address (`<app id>.discordsays.com`); the site's root
+   page sends Discord's launch on to the menu, in the person's language.
+3. **OAuth2 → Redirects:** add `https://127.0.0.1` if no redirect is listed (Discord asks for
+   one, though an Activity's sign-in never goes to it); the website's own redirects stay.
+4. **Activities → Settings → Supported platforms:** tick Web, iOS and Android.
+
+Then open it from the app launcher in a server where the bot is. Discord signs the person in
+(they're asked once to allow it), and the menu shows the tools for their role, Stewards
+first. Tools open inside the Activity with a **Portal** button to come back. `/menu` (the
+next step) will open it straight from a command.
+
 ## The Last Asylum Tracker key
 
 The name checks (and, later, the Top 4 Might snapshots) read alliances from the Last

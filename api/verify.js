@@ -15,8 +15,12 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method Not Allowed' });
 
-  const { code, redirectUri } = req.body;
-  if (!code || !redirectUri) return res.status(400).json({ error: 'Missing OAuth parameters' });
+  // The site's login sends the page it came back to (redirectUri); the Discord Activity
+  // (js/activity.js) has no page to come back to: its code is swapped without one, and the
+  // Discord token goes back to it, as the Activity hands it to Discord in turn.
+  const { code, redirectUri, activity } = req.body || {};
+  if (!code || (!redirectUri && !activity))
+    return res.status(400).json({ error: 'Missing OAuth parameters' });
 
   const findEnvVar = (suffix, fallbackValue) => {
     const matchedKey = Object.keys(process.env).find((key) => key.endsWith(suffix));
@@ -53,7 +57,7 @@ export default async function handler(req, res) {
       client_secret: CLIENT_SECRET,
       grant_type: 'authorization_code',
       code: code,
-      redirect_uri: redirectUri,
+      ...(activity ? {} : { redirect_uri: redirectUri }),
     });
 
     const tokenReq = await fetch('https://discord.com/api/v10/oauth2/token', {
@@ -89,6 +93,7 @@ export default async function handler(req, res) {
 
     if (guildReq.status === 404) {
       return res.status(200).json({
+        ...(activity ? { access_token: tokenData.access_token } : {}),
         role: 'public',
         username,
         avatar: avatarFor(userData.avatar),
@@ -204,6 +209,7 @@ export default async function handler(req, res) {
         : null;
 
     return res.status(200).json({
+      ...(activity ? { access_token: tokenData.access_token } : {}),
       role: accessLevel,
       username: displayName,
       avatar: avatarUrl,

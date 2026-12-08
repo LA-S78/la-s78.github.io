@@ -49,6 +49,8 @@
       updating: "{{ site.data[site.active_lang].ui.pwa.updating | default: 'Decrypting...' }}",
       updatedMsg: "{{ site.data[site.active_lang].ui.pwa.updated_msg | default: 'App updated to the latest version.' }}"
     };
+    // Inside the Discord Activity: the link back to its menu (js/main.js)
+    window.activityBackText = "{{ site.data[site.active_lang].ui.header.activity_back | default: site.data.en.ui.header.activity_back | default: 'Portal' }}";
     // The picture viewer's buttons (js/main.js)
     window.imageViewerText = {
       close: "{{ site.data[site.active_lang].ui.image_viewer.close | default: 'Close' }}",

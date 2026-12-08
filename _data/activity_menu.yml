@@ -1,0 +1,21 @@
+# The Discord Activity's menu (portal/activity.html, js/activity.js), highest access first.
+# Each section shows to people with at least its access: steward (a Steward), officer (R4, R5
+# or a Steward), player (everyone). Each tool: its text (activity.tools.<id> in
+# _data/<lang>/tools.yml), its icon (_data/ui_icons.yml) and its page; `lang: true` pages are
+# in the person's language (/<lang>/...).
+- id: steward
+  tools:
+    - { id: steward_tools, icon: crown, href: /steward.html }
+    - { id: blacklist, icon: ban, href: alliance.html#blacklist, lang: true }
+- id: officer
+  tools:
+    - { id: dashboard, icon: castle, href: /dashboard.html }
+    - { id: nominate, icon: trophy, href: /nominate.html }
+    - { id: distribute, icon: gift, href: /distribute.html }
+- id: player
+  tools:
+    - { id: calendar, icon: calendar, href: calendar.html, lang: true }
+    - { id: territory, icon: map, href: alliance.html#nap-territory, lang: true }
+    - { id: rules, icon: scroll, href: rules.html, lang: true }
+    - { id: guides, icon: academy, href: guides/index.html, lang: true }
+    - { id: user, icon: user, href: /user.html }

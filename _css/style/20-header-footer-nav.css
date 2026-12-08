@@ -618,3 +618,28 @@ html.kb-open footer {
   font-size: 0.7rem;
   opacity: 0.75;
 }
+
+/* Inside the Discord Activity: the way back to its menu from a tool page (js/main.js) */
+.act-back {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nav-bg) 92%, transparent);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+.act-back .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-color);
+}

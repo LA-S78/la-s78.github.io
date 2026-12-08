@@ -2,6 +2,8 @@
 header:
   title: "LAST ASYLUM"
   subtitle: "Survival Compendium"
+  # Inside the Discord Activity: the link back to its menu (js/main.js)
+  activity_back: "Portal"
 
 #footer icon names
 footer:
