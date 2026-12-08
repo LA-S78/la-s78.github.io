@@ -8,14 +8,20 @@
 //
 // Kept in the Gist as user-appearance.json: { <key>: { s, at } }, where the key is a keyed
 // hash of the person's Discord ID (never the ID itself). Entries not saved for a year are
-// dropped at the next save. Guests have no login pass, so nothing is kept for them.
+// dropped at the next save (saved, not seen: a device whose entry is gone saves it again on
+// its next visit). Guests have no login pass, so nothing is kept for them.
 
 import crypto from 'crypto';
 import { gistJson, updateGist } from './_gist.js';
+import { say } from './_messages.js';
 
 const FILE = 'user-appearance.json';
 const YEAR_MS = 365 * 24 * 3600 * 1000;
-const MAX_TOTAL = 12000; // characters for one person's settings, palettes included
+const MAX_TOTAL = 4000; // characters for one person's settings, palettes included (several palettes)
+// The whole file stays well under GitHub's 1 MB, past which a Gist read cuts a file short:
+// a save that would go over drops the entries saved longest ago first (their devices save
+// them again on their next visit, js/appearance-sync.js)
+const MAX_FILE = 800000;
 
 // The settings (localStorage keys, as js/appearance-sync.js sends them)
 const ELEMENTS = ['switch', 'toggle', 'primary', 'nav', 'pill'];
@@ -61,9 +67,28 @@ export function cleanSettings(raw) {
   return JSON.stringify(out).length <= MAX_TOTAL ? out : null;
 }
 
+/** Drops the entries saved longest ago (never `keep`) until the file fits MAX_FILE. */
+export function trimToSize(all, keep) {
+  let size = JSON.stringify(all).length;
+  if (size <= MAX_FILE) return;
+  const oldest = Object.entries(all)
+    .filter(([k]) => k !== keep)
+    .sort((a, b) => (a[1]?.at || 0) - (b[1]?.at || 0));
+  for (const [k, v] of oldest) {
+    if (size <= MAX_FILE) break;
+    size -= JSON.stringify({ [k]: v }).length - 1;
+    delete all[k];
+  }
+}
+
 /** Answers ?me=appearance and 'save-my-appearance'; anything else returns false. */
 export async function myAppearance(req, res, { gist, session, secret }) {
   const key = appearanceKey(session.uid, secret);
+  // Cut short by GitHub (over 1 MB): not readable, and never saved over (MAX_FILE keeps it
+  // from happening)
+  if (gist?.files?.[FILE]?.truncated) {
+    return res.status(503).json({ error: 'Saved appearances are unavailable.' });
+  }
   if (req.method === 'GET' && req.query?.me === 'appearance') {
     const saved = gistJson(gist, FILE, {})[key] || null;
     return res.status(200).json({ appearance: saved && { s: saved.s || {}, at: saved.at || 0 } });
@@ -72,15 +97,24 @@ export async function myAppearance(req, res, { gist, session, secret }) {
     const s = cleanSettings(req.body.s);
     if (!s) return res.status(413).json({ error: 'Too big to save.' });
     const at = Date.now();
-    await updateGist(
-      (fresh) => {
-        const all = gistJson(fresh, FILE, {});
-        for (const [k, v] of Object.entries(all)) if (!v?.at || at - v.at > YEAR_MS) delete all[k];
-        all[key] = { s, at };
-        return { files: { [FILE]: all }, description: 'Save a person’s appearance' };
-      },
-      { gist },
-    );
+    try {
+      await updateGist(
+        (fresh) => {
+          if (fresh?.files?.[FILE]?.truncated) throw new Error(`${FILE} is too large to read.`);
+          const all = gistJson(fresh, FILE, {});
+          for (const [k, v] of Object.entries(all))
+            if (!v?.at || at - v.at > YEAR_MS) delete all[k];
+          all[key] = { s, at };
+          trimToSize(all, key);
+          return { files: { [FILE]: all }, description: 'Save a person’s appearance' };
+        },
+        { gist },
+      );
+    } catch (err) {
+      // Logged without the settings or whose they are; the device keeps the look and tries later
+      console.error('Appearance not saved:', err.message);
+      return res.status(503).json({ error: say('api_dashboard.appearance_save_failed') });
+    }
     return res.status(200).json({ ok: true, at });
   }
   return false;

@@ -51,6 +51,9 @@
     };
     // Inside the Discord Activity: the link back to its menu (js/main.js)
     window.activityBackText = "{{ site.data[site.active_lang].ui.header.activity_back | default: site.data.en.ui.header.activity_back | default: 'Portal' }}";
+    // When saving the Appearance to the account fails (js/appearance-sync.js); English for any
+    // line not translated yet
+    window.appearanceSyncText = { lang: {{ site.data[site.active_lang].ui.appearance_sync | jsonify }}, en: {{ site.data.en.ui.appearance_sync | jsonify }} };
     // The picture viewer's buttons (js/main.js)
     window.imageViewerText = {
       close: "{{ site.data[site.active_lang].ui.image_viewer.close | default: 'Close' }}",

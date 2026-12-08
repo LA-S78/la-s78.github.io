@@ -9,6 +9,13 @@
 // loaded: if it was saved since this device last synced and this device has nothing unsaved,
 // it replaces the device's and the page reloads once to show it. A device with unsaved
 // changes keeps them and saves them instead. Server side: api/_appearance.js.
+//
+// Never a loop (owner, 2026-12-08): a failed save waits longer each time (30 s up to 10 min;
+// at once again when the look changes), a pass the server refuses stops saving until the next
+// sign-in, and the page reloads for a loaded look only once it's checked to be on the device
+// (a browser that refuses to store it would otherwise reload for ever). A save that fails is
+// explained once a visit: on the Appearance page in its own line, elsewhere in a small notice;
+// never for being offline.
 
 const ELEMENTS = ['switch', 'toggle', 'primary', 'nav', 'pill'];
 export const KEYS = [
@@ -27,7 +34,22 @@ export const KEYS = [
 ];
 const SYNCED = 'appearance-synced'; // { u: whose pass, d: the settings as text, at: saved at }
 const PULLED = 'appearance-pulled'; // sessionStorage: loaded once this visit
+const RETRY = 'appearance-retry'; // sessionStorage: { d, n: failures, next: when to try again }
+const REFUSED = 'appearance-refused'; // the signature of a pass the server refused
+const NOTICED = 'appearance-noticed'; // sessionStorage: a failure already explained this visit
 const CHECK_MS = 4000;
+const WAITS = [30, 60, 120, 300, 600].map((s) => s * 1000);
+
+function session(key, value) {
+  try {
+    if (value === undefined) return JSON.parse(sessionStorage.getItem(key) || 'null');
+    if (value === null) sessionStorage.removeItem(key);
+    else sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // no session storage: retries and notices start afresh with each page
+  }
+  return null;
+}
 
 function get(key) {
   try {
@@ -44,6 +66,8 @@ function myPass() {
   try {
     const data = JSON.parse(atob(pass.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
     if (!data.uid || Number(data.exp) <= Date.now()) return null;
+    // Refused by the server: no more tries until a new sign-in brings a new pass
+    if (get(REFUSED) === pass.split('.')[1]) return null;
     return { pass, uid: String(data.uid) };
   } catch {
     return null;
@@ -85,29 +109,93 @@ function apply(s) {
       else localStorage.removeItem(k);
     }
   } catch {
-    // storage refused: the device keeps its look
+    // storage refused: checked below
   }
 }
 
-/** Saves the device's look if it changed since the last sync. */
-export async function push({ leaving = false } = {}) {
+/** The text for a failure, in the page's language (_includes/structure/head.html: window.appearanceSyncText). */
+function text(key) {
+  const all = window.appearanceSyncText || {};
+  return all.lang?.[key] || all.en?.[key] || '';
+}
+
+/**
+ * Explains a failed save once a visit: on the Appearance page (#ud-sync-status) every time
+ * it changes, elsewhere in a small notice. Offline isn't a failure.
+ */
+function explain(key) {
+  const line = document.getElementById('ud-sync-status');
+  if (line) {
+    line.textContent = key ? text(key) : '';
+    line.hidden = !key;
+    return;
+  }
+  if (!key || session(NOTICED) || document.getElementById('appearance-sync-toast')) return;
+  session(NOTICED, true);
+  const toast = document.createElement('div');
+  toast.id = 'appearance-sync-toast';
+  toast.setAttribute('role', 'status');
+  const msg = document.createElement('span');
+  msg.textContent = text(key);
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.textContent = text('dismiss') || 'OK';
+  ok.addEventListener('click', () => toast.remove());
+  toast.append(msg, ok);
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 12000);
+}
+
+/** A failed save: try again later, each time later (at once if the look changes). */
+function failed(d, key) {
+  const was = session(RETRY);
+  const n = was && was.d === d ? was.n + 1 : 1;
+  session(RETRY, { d, n, next: Date.now() + WAITS[Math.min(n, WAITS.length) - 1] });
+  if (key) explain(key);
+}
+
+/** Saves the device's look if it changed since the last sync (or always, with `force`). */
+export async function push({ leaving = false, force = false } = {}) {
   const me = myPass();
   if (!me) return;
   const { s, d } = snapshot();
-  if (synced(me.uid)?.d === d) return;
+  if (!force && synced(me.uid)?.d === d) return;
+  // Failed before with this same look: wait as long as the last failure said
+  const retry = session(RETRY);
+  if (retry && retry.d === d && Date.now() < retry.next) return;
+  let res;
   try {
-    const res = await fetch('/api/dashboard', {
+    res = await fetch('/api/dashboard', {
       method: 'POST',
       keepalive: leaving,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${me.pass}` },
       body: JSON.stringify({ action: 'save-my-appearance', s }),
     });
-    if (!res.ok) return;
-    const data = await res.json();
-    remember(me.uid, d, data.at || Date.now());
   } catch {
-    // offline: tried again at the next change or visit
+    // No answer: offline (said nothing; tried again later) or the site unreachable
+    return failed(d, navigator.onLine === false ? null : 'failed');
   }
+  if (res.status === 401) return refused(me.pass);
+  // Refused as too big: not sent again until the look changes (the device keeps it)
+  if (res.status === 413) {
+    remember(me.uid, d, synced(me.uid)?.at || 0);
+    return explain('too_big');
+  }
+  if (!res.ok) return failed(d, 'failed');
+  const data = await res.json().catch(() => ({}));
+  remember(me.uid, d, data.at || Date.now());
+  session(RETRY, null);
+  explain(null);
+}
+
+/** The server refused the pass: no more tries until the next sign-in, said once. */
+function refused(pass) {
+  try {
+    localStorage.setItem(REFUSED, pass.split('.')[1]);
+  } catch {
+    // not kept: the next page tries once more
+  }
+  explain('signed_out');
 }
 
 /**
@@ -122,6 +210,10 @@ export async function pull() {
     const res = await fetch('/api/dashboard?me=appearance', {
       headers: { Authorization: `Bearer ${me.pass}` },
     });
+    if (res.status === 401) {
+      refused(me.pass);
+      return false;
+    }
     if (!res.ok) return false;
     saved = (await res.json()).appearance;
   } catch {
@@ -129,9 +221,10 @@ export async function pull() {
   }
   const local = snapshot();
   const rec = synced(me.uid);
-  // Nothing saved yet: this device's look becomes the account's
+  // Nothing saved (yet, or no longer: unsaved for a year, or trimmed to keep the file small):
+  // this device's look becomes the account's, even if this device thinks it synced it
   if (!saved) {
-    await push();
+    await push({ force: true });
     return false;
   }
   const savedD = JSON.stringify(
@@ -149,7 +242,10 @@ export async function pull() {
   // Saved elsewhere since (or never synced on this device): the account's look
   if (!rec || saved.at > (rec.at || 0)) {
     apply(saved.s);
-    remember(me.uid, snapshot().d, saved.at);
+    // Reload only if it's really on the device: a browser refusing to store it would
+    // otherwise reload for ever
+    if (snapshot().d !== savedD) return false;
+    remember(me.uid, savedD, saved.at);
     return true;
   }
   return false;
