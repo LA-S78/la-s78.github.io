@@ -1,4 +1,21 @@
 (function () {
+  // Inside the Discord Activity (js/activity.js; its pages come through *.discordsays.com):
+  // html.in-discord hides what Discord does instead (the bottom bar, the language button), and
+  // on phones html.in-discord-mobile keeps a band clear at the top for Discord's own buttons,
+  // which float over the page. Set here, before the page draws.
+  try {
+    if (/\.discordsays\.com$/.test(location.hostname)) {
+      const root = document.documentElement;
+      root.classList.add('in-discord');
+      let platform = new URLSearchParams(location.search).get('platform');
+      if (platform) sessionStorage.setItem('activity-platform', platform);
+      else platform = sessionStorage.getItem('activity-platform');
+      if (platform === 'mobile') root.classList.add('in-discord-mobile');
+    }
+  } catch (e) {
+    // no session storage: the band follows only the launch address
+  }
+
   // Seasons (_css/style/99-seasonal.css). Each season has its dates, its own site themes and,
   // for some, a theme switch. The season's art (html[data-season~="…"]) shows whatever the
   // theme; the season's themes are offered (the theme picker's "Seasonal") only while it runs.

@@ -841,7 +841,13 @@
       if (saved() > 0) restoreScroll(scrollContainer, saved());
     } else {
       const navType = performance.getEntriesByType('navigation')[0]?.type;
-      if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
+      // Opened in full at a section (a link from another site, or the Discord Activity's menu,
+      // whose links load pages in full): the page scrolls inside <main>, so the browser's own
+      // jump to the section doesn't happen
+      const hashed = decodeURIComponent(window.location.hash.slice(1));
+      const section = navType === 'navigate' && hashed && document.getElementById(hashed);
+      if (section) requestAnimationFrame(() => scrollWhenShown(section));
+      else if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
     }
     if (!firstTime(scrollContainer, 'scroll-memory')) return;
     let scrollTimeout;

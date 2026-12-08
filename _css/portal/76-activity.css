@@ -1,20 +1,8 @@
 /* The Discord Activity's menu (portal/activity.html, js/activity.js) */
 
-/* No language button in the Activity (Discord gives the language): the account pill sits in
-   the header by itself */
-.is-activity .header-tools {
-  top: 0;
-  left: 0;
+.act-menu {
+  padding-top: 16px;
 }
-.is-activity .id-pill-wrap {
-  position: static;
-}
-/* Discord signs people in and out, and keeps no offline copy to update */
-.is-activity .id-pop [data-id-action="sign-out"],
-.is-activity .id-pop [data-id-action="force-update"] {
-  display: none;
-}
-
 .act-status {
   margin: 0 0 12px;
   padding: 10px 12px;
