@@ -5,6 +5,11 @@ header:
   title: LAST ASYLUM
   subtitle: Hayatta Kalma Külliyatı
   activity_back: Portal
+appearance_sync:
+  failed: Görünüşünüz şu anda hesabınıza kaydedilemedi. Bu cihazda tutulmaktadır ve daha sonra kaydedilecektir.
+  too_big: Görünüşünüz hesabınıza kaydedilmek için çok büyük. Bu cihazda tutulmaktadır.
+  signed_out: Oturumunuz sona erdiğinden görünüşünüz hesabınıza kaydedilmiyor. Kaydetmek için tekrar giriş yapın.
+  dismiss: Tamam
 footer:
   nav_home: Ana Sayfa
   nav_rules: Kurallar

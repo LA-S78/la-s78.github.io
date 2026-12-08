@@ -5,6 +5,11 @@ header:
   title: LAST ASYLUM
   subtitle: Compendio di Sopravvivenza
   activity_back: Portale
+appearance_sync:
+  failed: Il tuo aspetto non può essere salvato sul tuo account in questo momento. È mantenuto su questo dispositivo e verrà salvato in seguito.
+  too_big: Il tuo aspetto è troppo grande per essere salvato sul tuo account. È mantenuto su questo dispositivo.
+  signed_out: La tua sessione è scaduta, quindi il tuo aspetto non viene salvato sul tuo account. Accedi di nuovo per salvarlo.
+  dismiss: OK
 footer:
   nav_home: Home
   nav_rules: Regole

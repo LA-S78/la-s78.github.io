@@ -5,6 +5,11 @@ header:
   title: LAST ASYLUM
   subtitle: Überlebens-Kompendium
   activity_back: Portal
+appearance_sync:
+  failed: Dein Aussehen konnte momentan nicht in deinem Account gespeichert werden. Es bleibt auf diesem Gerät und wird später gespeichert.
+  too_big: Dein Aussehen ist zu groß, um es in deinem Account zu speichern. Es bleibt auf diesem Gerät.
+  signed_out: Deine Anmeldung ist abgelaufen, daher wird dein Aussehen nicht in deinem Account gespeichert. Melde dich erneut an, um es zu speichern.
+  dismiss: OK
 footer:
   nav_home: Startseite
   nav_rules: Regeln

@@ -5,6 +5,11 @@ header:
   title: LAST ASYLUM
   subtitle: Compendium de Survie
   activity_back: Portail
+appearance_sync:
+  failed: Votre apparence n'a pas pu être enregistrée sur votre compte pour le moment. Elle est conservée sur cet appareil et sera enregistrée ultérieurement.
+  too_big: Votre apparence est trop volumineuse pour être enregistrée sur votre compte. Elle est conservée sur cet appareil.
+  signed_out: Votre session a expiré, votre apparence n'est donc pas enregistrée sur votre compte. Connectez-vous à nouveau pour l'enregistrer.
+  dismiss: OK
 footer:
   nav_home: Accueil
   nav_rules: Règles

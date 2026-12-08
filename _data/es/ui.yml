@@ -5,6 +5,11 @@ header:
   title: LAST ASYLUM
   subtitle: Compendio de Supervivencia
   activity_back: Portal
+appearance_sync:
+  failed: Tu aspecto no se ha podido guardar en tu cuenta ahora mismo. Se ha guardado en este dispositivo y se guardará más tarde.
+  too_big: Tu aspecto es demasiado grande para guardarse en tu cuenta. Se mantendrá en este dispositivo.
+  signed_out: Tu sesión ha caducado, por lo que tu aspecto no se está guardando en tu cuenta. Inicia sesión de nuevo para guardarlo.
+  dismiss: OK
 footer:
   nav_home: Inicio
   nav_rules: Reglas
