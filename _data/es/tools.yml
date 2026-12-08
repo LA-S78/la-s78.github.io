@@ -1689,45 +1689,47 @@ migration:
   map_ok: Abrir el mapa
 activity:
   page_title: Portal de Discord
-  sub_steward: Portal del Administrador
-  sub_officer: Portal del Oficial
-  sub_player: Portal del Jugador
+  sub_steward: Portal de Steward
+  sub_officer: Portal de Oficial
+  sub_player: Portal de Jugador
   connecting: Conectando con Discord…
-  no_answer: Discord no respondió. Cierra la Actividad y ábrela de nuevo.
+  no_answer: Discord no respondió. Cierra la Activity y ábrela de nuevo.
   signing_in: Iniciando sesión con Discord…
-  sign_in_failed: El inicio de sesión de Discord no funcionó. Cierra la Actividad y ábrela de nuevo.
-  outside_discord: Este es el menú para la Actividad de LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que vería tu inicio de sesión actual.
-  sec_steward: Administrador
+  sign_in_failed: El inicio de sesión de Discord no funcionó. Cierra la Activity y ábrela de nuevo.
+  outside_discord: Este es el menú para la Activity de LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que verías con tu inicio de sesión actual.
+  sec_steward: Steward
   sec_steward_note: Liderazgo del servidor
   sec_officer: Oficial
   sec_officer_note: R4 y R5
   sec_player: Jugador
   sec_player_note: Todos
   back: Portal
+  search: Buscar herramientas, guías y reglas
+  found_reading: Guías y reglas
   open_site: "¿Necesitas la página completa?"
   open_site_link: Abrir la-s78.app
   tools:
     steward_tools:
-      title: Herramientas del Administrador
+      title: Herramientas de Steward
       sub: Aprobaciones, imágenes, migración y búsquedas
     blacklist:
       title: Lista negra
-      sub: Posiciones, última vez visto y actualizar
+      sub: Posiciones, última vista y actualizar
     dashboard:
       title: Panel de la Alianza
-      sub: Miembros, gráficos y el sistema de caravanas
+      sub: Miembros, gráficos y rotación de caravanas
     nominate:
       title: Nominaciones a recompensas
       sub: Nomina jugadores para las recompensas de esta semana
     distribute:
       title: Consola del Rey
-      sub: Distribuye las recompensas del Rey
+      sub: Entrega las recompensas del Rey
     calendar:
       title: Calendario
       sub: Eventos, el Capitolio y la Guerra de Reinos
     territory:
-      title: Mapa del territorio
-      sub: Alianzas, posiciones y fronteras NAP
+      title: Mapa de territorio
+      sub: Alianzas, clasificaciones y fronteras NAP
     rules:
       title: Reglas del servidor
       sub: NAP, el Capitolio, migración y más

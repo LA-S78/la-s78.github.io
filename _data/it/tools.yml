@@ -1692,11 +1692,11 @@ activity:
   sub_steward: Portale Steward
   sub_officer: Portale Ufficiali
   sub_player: Portale Giocatori
-  connecting: Connessione a Discord in corso...
+  connecting: Connessione a Discord in corso…
   no_answer: Discord non ha risposto. Chiudi l'attività e riaprila.
-  signing_in: Accesso con Discord in corso...
-  sign_in_failed: L'accesso a Discord non ha funzionato. Chiudi l'attività e riaprila.
-  outside_discord: Questo è il menu per l'attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedrebbe il tuo attuale accesso.
+  signing_in: Accesso con Discord in corso…
+  sign_in_failed: Accesso a Discord fallito. Chiudi l'attività e riaprila.
+  outside_discord: Questo è il menu per l'attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedresti con il tuo accesso attuale.
   sec_steward: Steward
   sec_steward_note: Leadership del server
   sec_officer: Ufficiale
@@ -1704,6 +1704,8 @@ activity:
   sec_player: Giocatore
   sec_player_note: Tutti
   back: Portale
+  search: Cerca strumenti, guide e regole
+  found_reading: Guide e regole
   open_site: Ti serve la pagina completa?
   open_site_link: Apri la-s78.app
   tools:
@@ -1715,13 +1717,13 @@ activity:
       sub: Posizioni, ultimo avvistamento e aggiornamento
     dashboard:
       title: Dashboard Alleanza
-      sub: Membri, grafici e rotazione carovana
+      sub: Membri, grafici e rotatore carovane
     nominate:
-      title: Candidature ricompense
-      sub: Candidare i giocatori per le ricompense di questa settimana
+      title: Nomine ricompense
+      sub: Nomina i giocatori per le ricompense di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuire le ricompense del Re
+      sub: Distribuisci le ricompense del Re
     calendar:
       title: Calendario
       sub: Eventi, Campidoglio e Guerra tra Regni
@@ -1733,7 +1735,7 @@ activity:
       sub: NAP, Campidoglio, migrazione e altro
     guides:
       title: Guide di gioco
-      sub: Meccaniche, strategie e build
+      sub: Meccaniche, strategie ed Eroi & Build
     user:
       title: Le mie impostazioni
-      sub: Aspetto e il tuo account
+      sub: Aspetto e account

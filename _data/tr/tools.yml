@@ -1689,26 +1689,28 @@ migration:
   map_ok: Haritayı aç
 activity:
   page_title: Discord Portalı
-  sub_steward: Steward Portalı
+  sub_steward: Yönetici Portalı
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
   connecting: Discord'a bağlanılıyor…
   no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar açın.
   signing_in: Discord ile giriş yapılıyor…
   sign_in_failed: Discord girişi başarısız oldu. Etkinliği kapatıp tekrar açın.
-  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilir.
-  sec_steward: Steward
-  sec_steward_note: Sunucu yönetimi
+  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilmektedir.
+  sec_steward: Yönetici
+  sec_steward_note: Sunucu liderliği
   sec_officer: Subay
   sec_officer_note: R4 ve R5
   sec_player: Oyuncu
   sec_player_note: Herkes
   back: Portal
+  search: Araçları, rehberleri ve kuralları arayın
+  found_reading: Rehberler ve kurallar
   open_site: Tam sayfaya mı ihtiyacınız var?
-  open_site_link: la-s78.app sitesini aç
+  open_site_link: la-s78.app'i aç
   tools:
     steward_tools:
-      title: Steward araçları
+      title: Yönetici araçları
       sub: Onaylar, görseller, göç ve aramalar
     blacklist:
       title: Kara liste
@@ -1718,7 +1720,7 @@ activity:
       sub: Üyeler, grafikler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
-      sub: Bu haftanın ödülleri için oyuncu aday gösterin
+      sub: Bu haftanın ödülleri için oyuncuları aday gösterin
     distribute:
       title: Kral konsolu
       sub: Kral'ın ödüllerini dağıtın
@@ -1727,7 +1729,7 @@ activity:
       sub: Etkinlikler, Capitol ve Krallık Savaşı
     territory:
       title: Bölge haritası
-      sub: İttifaklar, durumlar ve NAP sınırları
+      sub: İttifaklar, sıralamalar ve NAP sınırları
     rules:
       title: Sunucu kuralları
       sub: NAP, Capitol, göç ve daha fazlası
