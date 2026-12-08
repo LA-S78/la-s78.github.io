@@ -8,6 +8,8 @@
 // - The menu shows the sections the person can use, highest first, as tiles. Typing in the
 //   search box narrows them to the matching tools (as a list, with what each is for) and lists
 //   matching sections of the guides and rules below (js/main.js initSearchEngine).
+// - The Capitol card says who holds the Capitol and who takes it next (tap to switch), from
+//   /api/calendar's rotation, in the calendar's own words.
 // - Links to other sites open through Discord (an Activity can't open them itself).
 // Outside Discord the page shows what the site's own sign-in would see.
 
@@ -76,6 +78,88 @@ function render() {
   if (sub) sub.textContent = t(`activity.sub_${top}`);
 }
 search?.addEventListener('input', render);
+
+// ---------- The Capitol card ----------
+// Two views, from the cycle's four weeks (/api/calendar status.rotation, one Capitol seat a
+// week, captured on Friday): who holds the Capitol now (this week's alliance once Friday's
+// capture is done, else last week's) and who takes it next (this week's before Friday, else
+// next week's). A view whose alliance isn't known is left out: last cycle's last week (in
+// week 1, before Friday) isn't sent, and next cycle's first is decided at its reset.
+const cap = document.getElementById('act-cap');
+let capViews = [];
+let capShown = 0;
+
+function drawCap() {
+  const v = capViews[capShown];
+  if (!v) return;
+  document.getElementById('act-cap-label').textContent = t(v.label);
+  const who = document.getElementById('act-cap-who');
+  who.textContent = v.seat.tag ? `[${v.seat.tag}]` : t('calendar.rank', { rank: v.seat.seat });
+  who.classList.toggle('ally-text', Boolean(v.seat.color));
+  who.style.setProperty('--ally', v.seat.color || '');
+  document.getElementById('act-cap-when').textContent = t(v.when);
+  document.getElementById('act-cap-dots').innerHTML =
+    capViews.length > 1
+      ? capViews.map((_, i) => `<i${i === capShown ? ' class="on"' : ''}></i>`).join('')
+      : '';
+  cap.disabled = capViews.length < 2;
+  const other = capViews[1 - capShown];
+  cap.setAttribute(
+    'aria-label',
+    `${t(v.label)}: ${who.textContent}. ${t(v.when)}.` + (other ? ` ${t(other.show)}` : ''),
+  );
+  // The holder's banner, for this week's alliance (the one the calendar's card shows)
+  import('/js/ally-pics.js')
+    .then(({ showAllyPic }) => showAllyPic(cap, v.isThisWeek ? v.image : null))
+    .catch(() => {});
+}
+
+async function loadCapitol() {
+  try {
+    const res = await fetch('/api/calendar');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const status = data.status || {};
+    const weeks = status.rotation || [];
+    const week = (n) => weeks.find((r) => r.week === n);
+    const now = Number(status.currentWeekNumber);
+    const captured = Boolean(status.capitolCaptured);
+    const holder = captured ? week(now) : week(now - 1);
+    const next = captured ? week(now + 1) : week(now);
+    capViews = [];
+    if (holder)
+      capViews.push({
+        seat: holder,
+        label: 'calendar.current_holder',
+        when: 'calendar.captured_friday',
+        show: 'activity.cap_show_current',
+      });
+    if (next)
+      capViews.push({
+        seat: next,
+        label: 'calendar.next_holder',
+        show: 'activity.cap_show_next',
+        when:
+          !captured && status.isCaptureDay ? 'calendar.captures_today' : 'calendar.captures_friday',
+      });
+    capViews.forEach((v) => {
+      v.isThisWeek = v.seat.week === now;
+      v.image = data.capitolHolderImage || null;
+    });
+    capShown = 0;
+    cap.hidden = capViews.length === 0;
+    drawCap();
+  } catch (err) {
+    console.warn('Capitol card:', err.message);
+    cap.hidden = true;
+  }
+}
+
+cap.addEventListener('click', () => {
+  if (capViews.length < 2) return;
+  capShown = 1 - capShown;
+  drawCap();
+});
 
 function say(text) {
   status.textContent = text || '';
@@ -163,6 +247,7 @@ async function startInDiscord() {
 }
 
 render();
+loadCapitol();
 window.addEventListener('storage', (e) => {
   if (e.key && e.key.startsWith('auth-')) render();
 });

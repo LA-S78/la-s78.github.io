@@ -5,15 +5,16 @@ title: Discord Portal
 title_key: "activity.page_title"
 permalink: /activity.html
 lang: "en"
-strings: [activity]
+strings: [activity, calendar]
 ---
 
 {% comment %}
   The Discord Activity's menu (owner, 2026-12-08): the site's tools for the person who opened
   it, highest access first (Steward, Officer, Player), as square tiles (owner, 2026-12-08:
-  everything on about one screen, nothing to fold). The search box finds tools (shown as a
-  list, with what each is for) and sections of the guides and rules (the site search's index,
-  js/main.js initSearchEngine). Discord signs people in (js/activity.js); outside Discord it
+  everything on about one screen, nothing to fold). Above them, the Capitol card: who holds
+  the Capitol and who takes it next, tap to switch (js/activity.js, from /api/calendar). The
+  search box finds tools (shown as a list, with what each is for) and sections of the guides
+  and rules (the site search's index, js/main.js initSearchEngine). Discord signs people in (js/activity.js); outside Discord it
   shows what the site's own sign-in would see. The sections and tools: _data/activity_menu.yml.
 {% endcomment %}
 {% assign search_ui = site.data[site.active_lang].ui.search %}
@@ -27,6 +28,13 @@ strings: [activity]
            enterkeyhint="search" aria-controls="searchResults"
            aria-label="{{ 'activity.search' | t }}" placeholder="{{ 'activity.search' | t }}">
   </div>
+
+  <button type="button" class="act-cap" id="act-cap" hidden>
+    <span class="act-cap-label" id="act-cap-label"></span>
+    <span class="act-cap-who" id="act-cap-who"></span>
+    <span class="act-cap-when" id="act-cap-when"></span>
+    <span class="act-cap-dots" id="act-cap-dots" aria-hidden="true"></span>
+  </button>
 
   {% for section in site.data.activity_menu %}
   {% capture title_key %}activity.sec_{{ section.id }}{% endcapture %}

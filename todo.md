@@ -56,7 +56,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 - [ ] **Discord Activity portal** (owner, 2026-12-08): the site's tools as a Discord Activity, highest access first.
   - [x] **Step 1:** the menu page, Discord sign-in, role sections, Portal button on tool pages (setup: `docs/HOWTO.md`); fixes after the first test on a phone.
-  - [ ] **Step 2:** the menu as tiles with search over tools, guides and rules (done); the Capitol card (current / next, tap to switch); `/menu` opens it (LAUNCH_ACTIVITY).
+  - [ ] **Step 2:** the menu as tiles with search over tools, guides and rules, and the Capitol card (current / next, tap to switch) (done); `/menu` opens it (LAUNCH_ACTIVITY).
   - [ ] **Step 3:** tool pages fitted to the Activity (no bottom bar or language button, links and pictures from other sites through Discord's URL mappings).
   - [ ] Later: appearance saved to the account so it follows people into the Activity; shared Activities (map planner, King's console).
 
