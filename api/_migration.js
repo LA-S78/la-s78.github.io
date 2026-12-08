@@ -38,6 +38,7 @@ import { fetchAllianceOn, fetchPlayer, trackerConfigured } from './_tracker.js';
 import { fetchSourceTable, fetchSheetTabs, fetchSheetGrid } from './_google_source.js';
 import { sameHeading, sheetCallAllowed } from './_sheet_list.js';
 import { say } from './_messages.js';
+import { doneToday, fingerprint, markDone } from './_daily_done.js';
 
 export const MIGRATION_FILE = 'migration.json';
 export const TABLES = ['applications', 'blacklist'];
@@ -922,13 +923,20 @@ export async function checkMigration({
   store = migrationStore,
   fetchTable,
   fetchOne,
+  save = updateGist,
 } = {}) {
   if (!migrationDue(now)) return { due: false };
   if (!trackerConfigured()) return { due: true, error: 'LAT_API_KEY is not set' };
   if (!store.ready()) return { due: true, error: 'No Blob store on this deployment' };
   const cfg = readMigration(gist);
+  // Done for today (api/_daily_done.js): no Blob reads until tomorrow, or until a Steward
+  // links or changes a table
+  const day = gameDay(now);
+  const key = fingerprint(TABLES.map((t) => cfg.tables[t].link));
+  if (doneToday(gist, 'migration', day, key)) return { due: true, note: 'done for today' };
   const report = { due: true, tables: {} };
   let room = PER_RUN;
+  let didSomething = false;
   for (const t of TABLES) {
     const link = cfg.tables[t].link;
     if (!link) continue;
@@ -936,10 +944,13 @@ export async function checkMigration({
     // Not read (Blob unavailable): nothing is written over
     if (!file) {
       report.tables[t] = { error: 'rows not read' };
+      didSomething = true; // not done: tried again on the next check
       continue;
     }
     const today = gameDay(now);
+    let changed = false;
     if (file.auto?.day !== today) {
+      changed = true;
       try {
         const read = await readMigrationSheet(link, { fetchTable });
         file.rows = mergeSheetRows(file.rows, read.rows);
@@ -959,8 +970,19 @@ export async function checkMigration({
     const asked =
       room > 0 ? await lookUpRows(file.rows, want, { limit: room, store, now, fetchOne }) : 0;
     room -= asked;
-    await store.write(rowsPath(t), file);
+    // Saved only when something changed (it was saved on every check, about 180 Blob writes
+    // a day, most of the free plan's advanced operations)
+    if (changed || asked) await store.write(rowsPath(t), file);
+    didSomething ||= changed || asked > 0;
     report.tables[t] = { asked, left: left - asked };
+  }
+  // Nothing it could do (all read today, the day's allowance used, or no table linked): the
+  // rest of today's checks skip it
+  if (!dryRun && !didSomething) {
+    await markDone(gist, 'migration', day, key, { save }).catch((err) =>
+      console.warn('Migration: done-for-today note not saved:', err.message),
+    );
+    report.note = 'done for today';
   }
   return report;
 }

@@ -48,6 +48,7 @@ import {
 import { isSteward } from './_stewards.js';
 import { SERVER_NUMBER } from './_server.js';
 import { say } from './_messages.js';
+import { doneToday, fingerprint, markDone } from './_daily_done.js';
 
 export const LIVE_FILE = 'blacklist-live.json';
 export const MAX_IDS = 10;
@@ -350,14 +351,29 @@ export async function checkBlacklist({
   if (!migrationDue(now)) return { due: false };
   if (!trackerConfigured()) return { due: true, error: 'LAT_API_KEY is not set' };
   if (!store.ready()) return { due: true, error: 'No Blob store on this deployment' };
+  // Done for today (api/_daily_done.js): no Blob reads until tomorrow, or until the blacklist
+  // changes (a new entry or ID)
+  const today = gameDay(now);
+  const key = fingerprint(gistJson(gist, 'map-state.json').blacklist || {});
+  if (doneToday(gist, 'blacklist', today, key)) return { due: true, note: 'done for today' };
+  const done = async (out) => {
+    if (!dryRun) {
+      await markDone(gist, 'blacklist', today, key, { save }).catch((err) =>
+        console.warn('Blacklist: done-for-today note not saved:', err.message),
+      );
+    }
+    return out;
+  };
   const files = {};
   for (const c of CATEGORIES) files[c] = await store.read(ROWS_PATH(c));
-  if (!CATEGORIES.some((c) => files[c]?.rows?.length)) return { due: true, rows: 0 };
-  const today = gameDay(now);
+  // Nothing read at all may be Blob being unavailable: tried again on the next check
+  if (!CATEGORIES.some((c) => files[c])) return { due: true, rows: 0 };
+  if (!CATEGORIES.some((c) => files[c]?.rows?.length)) return done({ due: true, rows: 0 });
   const want = (r) => !(r.at && gameDay(Date.parse(r.at)) === today);
   const leftOf = (c) => (files[c]?.rows || []).filter((r) => r.id && want(r)).length;
   const left = CATEGORIES.reduce((n, c) => n + leftOf(c), 0);
-  if (dryRun || !left) return { due: true, left, ...(dryRun ? { note: 'dry run' } : {}) };
+  if (dryRun) return { due: true, left, note: 'dry run' };
+  if (!left) return done({ due: true, left });
   // lookUpRows counts against the migration tool's daily cap (its usage file)
   const deadline = Date.now() + 12000; // the 5-minute check has other work after this
   let asked = 0;
@@ -379,6 +395,8 @@ export async function checkBlacklist({
     asked += n;
   }
   const saved = await publishLive({ gist, files, save, now });
+  // None could be asked (the day's allowance used): nothing more today
+  if (!asked) return done({ due: true, asked, left, saved });
   return { due: true, asked, left: left - asked, saved };
 }
 

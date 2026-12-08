@@ -104,11 +104,17 @@ export default async function handler(req, res) {
       // The alliance register (docs/ALLIANCE-IDS-PLAN.md, step 0): every alliance on the map
       // gets the site's own permanent ID, once, with the tracker numbers measured. Nothing
       // reads it yet; it only adds, and saves only when something changed.
+      // The tracker numbers come from Blob, so once an hour (they change once a day, with the
+      // Stats snapshot) or straight away when the map has alliances the register hasn't got
+      // (every check read them: 288 of the free plan's Blob reads a day)
       try {
-        const { ids } = await readAllianceIds();
-        report.register = await updateRegister(await readGist({ timeoutMs: 4000 }), ids, {
-          dryRun,
-        });
+        const gistNow = await readGist({ timeoutMs: 4000 });
+        const hourly = new Date().getUTCMinutes() < 5;
+        const preview = await updateRegister(gistNow, {}, { dryRun: true });
+        if (hourly || preview.added || preview.parked) {
+          const { ids } = await readAllianceIds();
+          report.register = await updateRegister(gistNow, ids, { dryRun });
+        } else report.register = { note: 'checked hourly' };
       } catch (err) {
         console.error('Alliance register not updated:', err);
         report.register = { error: err.message };
