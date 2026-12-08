@@ -1469,6 +1469,7 @@ sheet_list:
 user_dashboard:
   link_fills: "Same fill on all"
   appearance_about: "Two parts, both kept on this device. Site theme colours every page and changes straight away. Buttons & switches styles the controls themselves: their colour and the moving fill they show when on; press Save to keep it."
+  appearance_about_account: "Two parts, both saved to your account, so they follow you to your other devices and into the Discord Activity. Site theme colours every page and changes straight away. Buttons & switches styles the controls themselves: their colour and the moving fill they show when on; press Save to keep it."
   group_theme: "Site theme"
   group_style: "Buttons & switches"
   style_note: "How switches, toggles, buttons and tabs look when they're on. The colour applies to all of them; unlock the fill to give each its own."

@@ -34,6 +34,7 @@ import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
 import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
 import { blacklistSteward } from './_blacklist.js';
+import { myAppearance } from './_appearance.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -99,6 +100,14 @@ async function respond(req, res) {
     return res
       .status(503)
       .json({ error: say('api_dashboard.load_failed', { reason: err.message }) });
+  }
+  // The person's own Appearance, saved to their account (api/_appearance.js): anyone signed
+  // in, whatever their alliance
+  if (
+    (req.method === 'GET' && req.query?.me === 'appearance') ||
+    (req.method === 'POST' && req.body?.action === 'save-my-appearance')
+  ) {
+    return myAppearance(req, res, { gist, session, secret: botToken });
   }
   // The member's alliance as it is now (its ID in the register; plan step 1)
   session = withCurrentAlliance(session, gist);

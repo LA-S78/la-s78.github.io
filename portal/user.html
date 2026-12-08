@@ -27,7 +27,8 @@ strings: [user_dashboard]
         <button type="button" class="dash-icon-btn dash-roster-toggle dash-fold" id="ud-appearance-fold" aria-controls="ud-appearance-body" aria-expanded="true">{% include ui-icon.html name="chevron" %}</button>
       </div>
       <div class="ud-card-body" id="ud-appearance-body">
-        <p class="ud-note">{{ "user_dashboard.appearance_about" | t }}</p>
+        <!-- Saved to the account with a login pass (js/appearance-sync.js); a guest's stays on the device -->
+        <p class="ud-note" id="ud-appearance-about" data-device="{{ "user_dashboard.appearance_about" | t }}">{{ "user_dashboard.appearance_about_account" | t }}</p>
 
         <!-- Two parts, each folding on its own (owner, 2026-12-04): the site's theme, which
              applies at once, and the buttons' and switches' style, kept with Save -->
@@ -1862,6 +1863,11 @@ strings: [user_dashboard]
       });
     }
 
+    // A guest (no login pass) keeps their look on this device only
+    if (!localStorage.getItem('auth-session')) {
+      const about = document.getElementById('ud-appearance-about');
+      if (about) about.textContent = about.dataset.device;
+    }
     drawAll();
     drawTheme();
     // A visitor who hasn't chosen their own look sees the newest site default: checked once,
