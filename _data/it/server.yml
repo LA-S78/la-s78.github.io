@@ -402,51 +402,52 @@ bot_register:
   open_portal: Apri Portale di Registrazione
   busy: "⚠️ Servizio occupato: {reason}. Riprova tra poco."
 bot_commands:
-  calendar: Vedi il Capitol e gli eventi di oggi
-  calendar_view: 'Cosa mostrare (vuoto: la scheda Capitol)'
-  calendar_view_capitol: "👑 Capitol: detentore, reset giornaliero e cosa succede dopo"
-  calendar_view_alliance: "🛡️ Alleanza: eventi della tua alleanza oggi"
-  calendar_view_kingdom: "🏰 Regno: eventi dell'intero server oggi"
+  calendar: Vedi il Campidoglio e gli eventi di oggi
+  calendar_view: 'Cosa mostrare (vuoto: la scheda del Campidoglio)'
+  calendar_view_capitol: "👑 Campidoglio: detentore, reset giornaliero e prossimi eventi"
+  calendar_view_alliance: "🛡️ Alleanza: gli eventi della tua alleanza oggi"
+  calendar_view_kingdom: "🏰 Regno: eventi a livello di server oggi"
   calendar_share: 'Chi vede la risposta (vuoto: solo tu)'
   calendar_share_private: "🔒 Solo io"
   calendar_share_public: "📢 Tutti in questo canale"
-  nominate: Richiedi un link al portale per inviare le nomine settimanali dei forzieri
-  nominate_authenticated: Richiedi un link al portale autenticato per inviare le nomine settimanali dei forzieri
-  nominate_show: Lascia vuoto per il link di nomina
-  nominate_show_link: "🔗 Ottieni il link di nomina"
+  nominate: Richiedi un link al portale per inviare le candidature per i forzieri settimanali
+  nominate_authenticated: Richiedi un link al portale autenticato per inviare le candidature per i forzieri settimanali
+  nominate_show: Lascia vuoto per il link di candidatura
+  nominate_show_link: "🔗 Ottieni il link di candidatura"
   nominate_show_list: "📋 Mostra la nostra lista attuale"
   nominate_alliance: 'Steward: agisci per un''altra alleanza (un link di prova quando le ricompense sono chiuse)'
-  caravan: 'Rotazione Carovane della tua alleanza: vedi o seleziona un giocatore (leader)'
+  caravan: 'Carovana della tua alleanza: visualizzala o scegli un giocatore (leader)'
   caravan_action: Lascia vuoto per vedere la rotazione
   caravan_show: "👀 Mostra la rotazione"
-  caravan_pick: "✅ Seleziona un giocatore"
-  caravan_unpick: "↩️ Annulla una selezione"
-  caravan_player: Nome di gioco del giocatore (per selezionare o annullare)
+  caravan_pick: "✅ Scegli un giocatore"
+  caravan_unpick: "↩️ Annulla una scelta"
+  caravan_player: Nome in gioco del giocatore (per scegliere o annullare)
   caravan_alliance: 'Steward: tag di un''altra alleanza'
   rewards: 'Ricompense di questa settimana: stato e risultato della Guerra tra Regni (Steward)'
   rewards_action: Lascia vuoto per vedere lo stato delle ricompense di questa settimana
   rewards_won: 'Registra Guerra tra Regni: Vinta (Steward)'
   rewards_lost: 'Registra Guerra tra Regni: Persa (Steward)'
-  rewards_reset: Cancella le nomine di questa settimana (Steward)
-  rewards_reset_overrides: Resetta gli override e i buyout del Capitol (Steward)
-  rank: Visualizza o gestisci le posizioni NAP dell'alleanza
-  rank_set: Aggiorna la posizione NAP di un'alleanza (solo Admin)
+  rewards_reset: Cancella le candidature di questa settimana (Steward)
+  rewards_reset_overrides: Resetta gli override e i buyout del Campidoglio (Steward)
+  rank: Visualizza o gestisci le classifiche NAP dell'alleanza
+  rank_set: Aggiorna il grado NAP di un'alleanza (solo Admin)
   rank_tag: Tag dell'alleanza (es. ABC)
-  rank_position: Nuova posizione (es. da 1 a 10)
-  rank_list: Mostra le posizioni e la classifica NAP attuali
+  rank_position: Nuova posizione in classifica (es. da 1 a 10)
+  rank_list: Mostra le classifiche e le posizioni NAP attuali
   sb: Mostra il programma della Battaglia di Sopravvivenza
   sb_long: Mostra il programma della corsa agli armamenti della Battaglia di Sopravvivenza ed eventi attivi
   sb_day: Giorno del ciclo (1-7)
   rules: Mostra le regole del server e del Regno NAP
-  rules_rule: Numero della regola specifica da visualizzare
+  rules_rule: Numero specifico della regola da visualizzare
   map: Visualizza la mappa del territorio in tempo reale
-  map_long: Visualizza la mappa del territorio di Last Asylum in tempo reale
-  devupdate: Copia i dati live nei dati del sito di test (solo Steward; solo tu vedi la risposta)
+  map_long: Visualizza la mappa del territorio in tempo reale di Last Asylum
+  menu: Apri il portale LA-S78 qui su Discord
+  devupdate: Copia i dati dal vivo nei dati del sito di test (solo Steward; solo tu vedrai la risposta)
   registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
-  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link al portale di registrazione)
+  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link del portale di registrazione)
   registerbot_sync: Sincronizza tutti i server registrati (solo Admin)
-  suggest: Invia una proposta di regola, segnala un problema dell'alleanza o controlla lo stato del tuo ticket
-  suggest_type: Seleziona la categoria del ticket o controlla le tue proposte attive
-  suggest_nap: "👑 Proposta Regno / NAP (Regola per l'intero server o idea per un evento)"
+  suggest: Invia una proposta di regola, segnala un problema di alleanza o controlla lo stato del tuo ticket
+  suggest_type: Seleziona la categoria del ticket o controlla le tue richieste attive
+  suggest_nap: "👑 Proposta Regno / NAP (Regola a livello di server o idea evento)"
   suggest_alliance: "🛡️ Problema interno all'alleanza (gestito privatamente dai tuoi R4/R5)"
-  suggest_status: "📋 Visualizza lo stato del mio ticket (attivo e cronologia recente)"
+  suggest_status: "📋 Visualizza lo stato del mio ticket (Attivo e cronologia recente)"

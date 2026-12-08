@@ -402,51 +402,52 @@ bot_register:
   open_portal: Registrierungsportal öffnen
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
-  calendar: Zeige das Kapitol und die Events von heute an
-  calendar_view: 'Was soll angezeigt werden (leer: die Kapitol-Karte)'
-  calendar_view_capitol: "👑 Kapitol: Halter, täglicher Reset und nächstes Event"
-  calendar_view_alliance: "🛡️ Allianz: Events deiner Allianz heute"
-  calendar_view_kingdom: "🏰 Königreich: Serverweite Events heute"
+  calendar: Das Capitol und die heutigen Events anzeigen
+  calendar_view: 'Was soll angezeigt werden (leer: die Capitol-Karte)'
+  calendar_view_capitol: "👑 Capitol: Inhaber, täglicher Reset und was als Nächstes kommt"
+  calendar_view_alliance: "🛡️ Allianz: Die heutigen Events deiner Allianz"
+  calendar_view_kingdom: "🏰 Königreich: Die heutigen Events des gesamten Servers"
   calendar_share: 'Wer sieht die Antwort (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
-  calendar_share_public: "📢 Alle in diesem Kanal"
-  nominate: Fordere einen Portal-Link an, um wöchentliche Truhen-Nominierungen einzureichen
-  nominate_authenticated: Fordere einen authentifizierten Portal-Link an, um wöchentliche Truhen-Nominierungen einzureichen
-  nominate_show: Leer lassen für den Nominierungs-Link
-  nominate_show_link: "🔗 Nominierungs-Link abrufen"
+  calendar_share_public: "📢 Jeder in diesem Kanal"
+  nominate: Portal-Link für die Einreichung der wöchentlichen Truhen-Nominierungen anfordern
+  nominate_authenticated: Authentifizierten Portal-Link für die Einreichung der wöchentlichen Truhen-Nominierungen anfordern
+  nominate_show: Leer lassen für den Nominierungslink
+  nominate_show_link: "🔗 Nominierungslink abrufen"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder einen Spieler wählen (Anführer)'
+  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (ein Test-Link, wenn Belohnungen geschlossen sind)'
+  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder einen Spieler auswählen (Anführer)'
   caravan_action: Leer lassen, um den Rotor zu sehen
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Der Spielname des Spielers (zum Auswählen oder Rückgängigmachen)
-  caravan_alliance: 'Stewards: Das Tag einer anderen Allianz'
-  rewards: 'Belohnungen dieser Woche: Status und das Königreichskrieg-Ergebnis (Stewards)'
+  caravan_player: Der Spielname des Spielers (für Auswahl oder Rückgängig)
+  caravan_alliance: 'Stewards: Das Kürzel einer anderen Allianz'
+  rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
   rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg aufzeichnen: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg aufzeichnen: Verloren (Steward)'
+  rewards_won: 'Königreichskrieg protokollieren: Gewonnen (Steward)'
+  rewards_lost: 'Königreichskrieg protokollieren: Verloren (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Kapitol-Overrides und -Aufkäufe zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz anzeigen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur für Admins)
-  rank_tag: Allianz-Tag (z. B. ABC)
-  rank_position: Neue Rangposition (z. B. 1 bis 10)
-  rank_list: Aktuelle NAP-Rankings und Tabellen anzeigen
-  sb: Überlebenskampf-Zeitplan anzeigen
-  sb_long: Überlebenskampf-Wettrüsten-Zeitplan und aktive Events anzeigen
+  rewards_reset_overrides: Capitol-Overrides und Buyouts zurücksetzen (Steward)
+  rank: NAP-Rankings der Allianz ansehen oder verwalten
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admin)
+  rank_tag: Allianz-Kürzel (z.B. ABC)
+  rank_position: Neue Rangposition (z.B. 1 bis 10)
+  rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
+  sb: Zeitplan für den Überlebenskampf anzeigen
+  sb_long: Zeitplan für das Wettrüsten im Überlebenskampf und aktive Events anzeigen
   sb_day: Tag des Zyklus (1-7)
-  rules: Server- und Königreich-NAP-Regeln anzeigen
+  rules: NAP-Regeln für Server und Königreich anzeigen
   rules_rule: Spezifische Regelnummer zum Ansehen
   map: Live-Gebietskarte ansehen
   map_long: Live-Gebietskarte von Last Asylum ansehen
-  devupdate: Live-Daten in die Daten der Test-Website kopieren (nur Stewards; nur du siehst die Antwort)
-  registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
-  registerbot_action: Auszuführende Aktion (leer lassen für Registrierungs-Portal-Link)
-  registerbot_sync: Alle registrierten Server synchronisieren (nur für Admins)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticketstatus prüfen
-  suggest_type: Ticket-Kategorie auswählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Königreich / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat von deinen R4/R5 bearbeitet)"
-  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & Verlauf)"
+  menu: LA-S78-Portal hier in Discord öffnen
+  devupdate: Live-Daten in die Daten der Test-Seite kopieren (nur Stewards; nur du siehst die Antwort)
+  registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
+  registerbot_action: Auszuführende Aktion (leer lassen, um Portal-Link zur Registrierung zu erhalten)
+  registerbot_sync: Alle registrierten Server synchronisieren (nur Admin)
+  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticket-Status prüfen
+  suggest_type: Ticket-Kategorie wählen oder aktive Einreichungen prüfen
+  suggest_nap: "👑 Königreich- / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianz-Problem (wird vertraulich von deinen R4/R5 behandelt)"
+  suggest_status: "📋 Meinen Ticket-Status ansehen (aktiv & letzter Verlauf)"

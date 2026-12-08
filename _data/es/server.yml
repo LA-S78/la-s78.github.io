@@ -406,47 +406,48 @@ bot_commands:
   calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
   calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y qué sigue"
   calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
-  calendar_view_kingdom: "🏰 Reino: eventos de todo el servidor hoy"
+  calendar_view_kingdom: "🏰 Reino: eventos del servidor hoy"
   calendar_share: 'Quién ve la respuesta (vacío: solo tú)'
   calendar_share_private: "🔒 Solo yo"
   calendar_share_public: "📢 Todos en este canal"
-  nominate: Solicitar un enlace de portal para enviar nominaciones semanales de cofres
-  nominate_authenticated: Solicitar un enlace de portal autenticado para enviar nominaciones semanales de cofres
-  nominate_show: Dejar en blanco para el enlace de nominación
-  nominate_show_link: "🔗 Obtener enlace de nominación"
+  nominate: Solicitar un enlace al portal para enviar nominaciones semanales de cofres
+  nominate_authenticated: Solicitar un enlace autenticado al portal para enviar nominaciones semanales de cofres
+  nominate_show: Dejar vacío para el enlace de nominación
+  nominate_show_link: "🔗 Obtener el enlace de nominación"
   nominate_show_list: "📋 Mostrar nuestra lista actual"
-  nominate_alliance: 'Stewards: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
-  caravan: 'Rotor de Caravana de tu alianza: verlo o elegir un jugador (líderes)'
-  caravan_action: Dejar en blanco para ver el rotor
+  nominate_alliance: 'Administradores: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
+  caravan: 'El Rotor de Caravana de tu alianza: verlo, o elegir un jugador (líderes)'
+  caravan_action: Dejar vacío para ver el rotor
   caravan_show: "👀 Mostrar el rotor"
   caravan_pick: "✅ Elegir un jugador"
   caravan_unpick: "↩️ Deshacer una elección"
-  caravan_player: Nombre del jugador en el juego (para elegir o deshacer)
-  caravan_alliance: 'Stewards: etiqueta de otra alianza'
-  rewards: 'Recompensas de esta semana: estado y resultado de Guerra de Reinos (Stewards)'
-  rewards_action: Dejar en blanco para ver el estado de recompensas de esta semana
-  rewards_won: 'Registrar Guerra de Reinos: Ganada (Steward)'
-  rewards_lost: 'Registrar Guerra de Reinos: Perdida (Steward)'
-  rewards_reset: Borrar nominaciones de esta semana (Steward)
-  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Steward)
-  rank: Ver o gestionar clasificaciones NAP de la alianza
-  rank_set: Actualizar el rango NAP de una alianza (solo administradores)
-  rank_tag: Etiqueta de la alianza (ej. ABC)
-  rank_position: Nueva posición de rango (ej. 1 a 10)
-  rank_list: Mostrar clasificaciones NAP actuales y posiciones
+  caravan_player: El nombre del jugador en el juego (para elegir o deshacer)
+  caravan_alliance: 'Administradores: etiqueta de otra alianza'
+  rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (Administradores)'
+  rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
+  rewards_won: 'Registrar Guerra de Reinos: Ganada (Administrador)'
+  rewards_lost: 'Registrar Guerra de Reinos: Perdida (Administrador)'
+  rewards_reset: Limpiar las nominaciones de esta semana (Administrador)
+  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Administrador)
+  rank: Ver o gestionar las clasificaciones de NAP de la alianza
+  rank_set: Actualizar el rango NAP de una alianza (Solo administradores)
+  rank_tag: Etiqueta de alianza (ej., ABC)
+  rank_position: Nueva posición de rango (ej., 1 a 10)
+  rank_list: Mostrar clasificaciones y posiciones NAP actuales
   sb: Mostrar el calendario de Batalla de Supervivencia
-  sb_long: Mostrar el calendario de la carrera armamentista de Batalla de Supervivencia y eventos activos
+  sb_long: Mostrar el calendario de la carrera armamentista de la Batalla de Supervivencia y los eventos activos
   sb_day: Día del ciclo (1-7)
   rules: Mostrar las reglas del servidor y del Reino NAP
-  rules_rule: Número de regla específico para ver
+  rules_rule: Número de regla específica para ver
   map: Ver el mapa de territorio en vivo
   map_long: Ver el mapa de territorio en vivo de Last Asylum
-  devupdate: Copiar los datos en vivo en el sitio de prueba (solo Stewards; solo tú ves la respuesta)
+  menu: Abrir el portal de LA-S78 aquí en Discord
+  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo administradores; solo tú ves la respuesta)
   registerbot: Registrar el servidor de la alianza o sincronizar comandos de barra
-  registerbot_action: Acción a realizar (dejar en blanco para obtener el enlace del portal de registro)
-  registerbot_sync: Sincronizar todos los servidores registrados (solo administradores)
-  suggest: Enviar una propuesta de regla, informar un problema de la alianza o verificar el estado de tu ticket
+  registerbot_action: Acción a realizar (dejar vacío para obtener el enlace del portal de registro)
+  registerbot_sync: Sincronizar todos los servidores registrados (Solo administradores)
+  suggest: Enviar una propuesta de regla, informar un problema de alianza o verificar el estado de tu ticket
   suggest_type: Seleccionar categoría de ticket o verificar tus envíos activos
-  suggest_nap: "👑 Propuesta de Reino / NAP (Regla de todo el servidor o idea de evento)"
-  suggest_alliance: "🛡️ Problema interno de la alianza (manejado de forma privada por tus R4/R5)"
-  suggest_status: "📋 Ver el estado de mi ticket (historial activo y reciente)"
+  suggest_nap: "👑 Propuesta de Reino / NAP (Regla para todo el servidor o idea de evento)"
+  suggest_alliance: "🛡️ Problema interno de la alianza (Manejado privadamente por tus R4/R5)"
+  suggest_status: "📋 Ver el estado de mi ticket (Activo e historial reciente)"
