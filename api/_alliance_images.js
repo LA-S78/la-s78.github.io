@@ -13,7 +13,7 @@
 import { currentSession } from './_alliance_register.js';
 import { sendMessage } from './_discord_send.js';
 import crypto from 'crypto';
-import { put, get, copy, del } from '@vercel/blob';
+import { put, get, copy, del } from './_blob.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { say, utcTime } from './_messages.js';

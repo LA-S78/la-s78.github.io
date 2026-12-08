@@ -1,5 +1,6 @@
 // api/_gist_log.js
-// A record of failed Gist reads and saves (owner, 2026-12-08), so trouble with the site's
+// A record of failed Gist reads and saves (owner, 2026-12-08), and of failed Vercel Blob
+// requests (api/_blob.js, owner, 2026-12-08), so trouble with the site's
 // storage is noticed rather than only felt. Two places:
 //   - a line in the Vercel log for every failure;
 //   - a short message in the "web-log" channel of the owner's server (DISCORD_GUILD_ID_OWNER),
@@ -26,6 +27,11 @@ const KINDS = {
   revision: 'Gist older version read failed',
   conflict: 'Gist saves overlapped and may not all be kept',
   truncated: 'Gist file too large to read',
+  // Vercel Blob, the store for pictures and the larger data files (api/_blob.js)
+  'blob-read': 'Storage (Blob) read failed',
+  'blob-write': 'Storage (Blob) save failed',
+  'blob-delete': 'Storage (Blob) delete failed',
+  'blob-list': 'Storage (Blob) listing failed',
 };
 
 /**
@@ -141,7 +147,8 @@ async function post(entry, token) {
 /**
  * Records a failed Gist read or save. Never throws, and never holds up the request: the
  * Discord message is sent after the response where Vercel allows it.
- * @param {'read'|'write'|'revision'|'conflict'|'truncated'} kind
+ * @param {'read'|'write'|'revision'|'conflict'|'truncated'|'blob-read'|'blob-write'|
+ *   'blob-delete'|'blob-list'} kind
  * @param {{status?: number|string, files?: string[], ms?: number, attempt?: number,
  *   rateLimited?: boolean}} [info]
  * @returns {Promise<void>|undefined} the Discord message being sent, if one is (for tests)
@@ -149,7 +156,8 @@ async function post(entry, token) {
 export function reportGistFailure(kind, info = {}) {
   try {
     const entry = entryFor(kind, info);
-    console.error('Gist problem:', JSON.stringify(entry));
+    const store = entry.kind.startsWith('blob-') ? 'Storage' : 'Gist';
+    console.error(`${store} problem:`, JSON.stringify(entry));
 
     const now = Date.now();
     if (now - (lastPosted.get(entry.kind) || 0) < POST_EVERY_MS) {

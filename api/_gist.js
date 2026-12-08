@@ -62,8 +62,9 @@ function headers(token, extra = {}) {
  * @param {'read'|'write'|'revision'} kind what is being done, for the log
  * @param {string[]} [files] the files a save writes (names only)
  * @param {string} message the error's message, followed by the status
+ * @param {number[]} [quiet] statuses the caller retries and reports itself if it gives up
  */
-async function gistRequest(kind, url, init, { files, message, id } = {}) {
+async function gistRequest(kind, url, init, { files, message, id, quiet = [] } = {}) {
   const started = Date.now();
   let res;
   try {
@@ -74,7 +75,7 @@ async function gistRequest(kind, url, init, { files, message, id } = {}) {
     throw err;
   }
   if (!res.ok) {
-    if (id) {
+    if (id && !quiet.includes(res.status)) {
       reportGistFailure(kind, {
         status: res.status,
         files,
@@ -173,9 +174,10 @@ export const fileText = (name, data) =>
  * @param {object} [options]
  * @param {string} [options.description] Gist description, shown in its revision history
  * @param {number} [options.timeoutMs]
+ * @param {number[]} [options.quiet] statuses not logged here (the caller retries them)
  * @throws {Error} "GitHub Gist update failed (<status>)" (with `.status` set) when GitHub rejects the update
  */
-export async function writeGist(files, { description, timeoutMs } = {}) {
+export async function writeGist(files, { description, timeoutMs, quiet } = {}) {
   const { id, token } = gistConfig();
   const body = { files: {} };
   if (description) body.description = description;
@@ -193,7 +195,7 @@ export async function writeGist(files, { description, timeoutMs } = {}) {
       body: JSON.stringify(body),
       ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
     },
-    { message: 'GitHub Gist update failed', files: Object.keys(files), id },
+    { message: 'GitHub Gist update failed', files: Object.keys(files), id, quiet },
   );
   return res.json().catch(() => ({}));
 }
@@ -333,13 +335,33 @@ export async function updateGist(
 
   const mine = new Set(); // our own revisions
   for (let round = 1; ; round++) {
-    const saved = await writeGist(
-      {
-        ...out.files,
-        [SAVE_INFO_FILE]: { based_on: fromVersion || null, files: Object.keys(out.files) },
-      },
-      { description: out.description, timeoutMs },
-    );
+    let saved;
+    // GitHub answers 409 when another save to the Gist is being made at that moment; nothing
+    // of ours was written, so after a short random pause the same save is sent again (and
+    // anything that landed meanwhile is merged below, as for any overlapping save).
+    for (let tries = 1; ; tries++) {
+      try {
+        saved = await writeGist(
+          {
+            ...out.files,
+            [SAVE_INFO_FILE]: { based_on: fromVersion || null, files: Object.keys(out.files) },
+          },
+          { description: out.description, timeoutMs, quiet: [409] },
+        );
+        break;
+      } catch (err) {
+        if (err?.status !== 409) throw err;
+        if (tries >= 5 || Date.now() >= deadline) {
+          reportGistFailure('write', {
+            status: 409,
+            files: Object.keys(out.files),
+            attempt: tries,
+          });
+          throw err;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 150 + Math.random() * 400 * tries));
+      }
+    }
     const history = (saved?.history || []).map((h) => h.version);
     if (history[0]) mine.add(history[0]);
     if (!fromVersion || !history[1] || history[1] === fromVersion) return out;

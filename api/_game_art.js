@@ -10,7 +10,7 @@
 // meaning, so browsers and Vercel keep them for a long time. Players' own pictures are not
 // copied: pages show them from the game's image server (api/_tracker.js pictureUrl).
 
-import { get, put } from '@vercel/blob';
+import { get, put } from './_blob.js';
 
 const SOURCE = 'https://lastasylumtracker.com/static/';
 // Sanctuary skins too (the territory map's game view, 2026-11-20): hq/skin_1001.png

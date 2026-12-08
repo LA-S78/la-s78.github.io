@@ -30,7 +30,7 @@
 // day, PER_RUN per 5-minute check, before the nightly skin collection starts; and the tool as
 // a whole stops at DAILY_MAX requests a day.
 
-import { put, get } from '@vercel/blob';
+import { put, get } from './_blob.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import { isSteward } from './_stewards.js';
 import { onMap, readRegister } from './_alliance_register.js';

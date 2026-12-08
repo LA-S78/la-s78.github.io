@@ -27,7 +27,7 @@
 // migration tool's daily cap and its spare-requests rule (lookUpRows).
 
 import crypto from 'node:crypto';
-import { put, get } from '@vercel/blob';
+import { put, get } from './_blob.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
 import {
   fetchAlliance,

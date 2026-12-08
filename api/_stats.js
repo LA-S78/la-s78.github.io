@@ -26,7 +26,7 @@
 //     Each player is kept once; every alliance has its own lists, so the filter shows them.
 // Research donations and help are not kept (owner: they stay off the public stats).
 
-import { get, put, list, del } from '@vercel/blob';
+import { get, put, list, del } from './_blob.js';
 import { createHmac } from 'node:crypto';
 import { gistJson, isTestDeployment } from './_gist.js';
 import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';

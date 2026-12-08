@@ -101,6 +101,35 @@ function remember(uid, d, at) {
   }
 }
 
+const MAX_PALETTES = 3; // as js/palette.js
+
+/**
+ * Custom palettes ('site-palettes' text) from the account and from this device, as one list:
+ * the account's first, then this device's that aren't among them (same colours and order),
+ * given a free id if theirs is taken, up to three.
+ */
+export function mergePalettes(accountText, localText) {
+  const list = (t) => {
+    try {
+      const l = JSON.parse(t || '[]');
+      return Array.isArray(l) ? l.filter((p) => p && /^c[1-9]$/.test(p.id)) : [];
+    } catch {
+      return [];
+    }
+  };
+  const same = (a, b) =>
+    ['main', 'bg', 'card', 'hi', 'trim', 'order'].every((k) => (a[k] ?? null) === (b[k] ?? null));
+  const out = list(accountText).slice(0, MAX_PALETTES);
+  for (const p of list(localText)) {
+    if (out.length >= MAX_PALETTES) break;
+    if (out.some((q) => same(p, q))) continue;
+    let id = p.id;
+    for (let i = 1; out.some((q) => q.id === id) && i <= 9; i++) id = `c${i}`;
+    out.push({ ...p, id });
+  }
+  return out;
+}
+
 /** Puts a saved look on the device (every setting replaced, missing ones cleared). */
 function apply(s) {
   try {
@@ -239,13 +268,30 @@ export async function pull() {
     await push();
     return false;
   }
-  // Saved elsewhere since (or never synced on this device): the account's look
+  // Never synced here, and the account holds no choices at all (saved from a device with the
+  // site's default look, e.g. the Discord Activity, which has storage of its own): this
+  // device's look is kept and becomes the account's
+  if (!rec && Object.keys(saved.s).length === 0) {
+    await push({ force: true });
+    return false;
+  }
+  // Saved elsewhere since (or never synced on this device): the account's look. A device
+  // syncing for the first time keeps its own custom palettes alongside the account's.
   if (!rec || saved.at > (rec.at || 0)) {
-    apply(saved.s);
+    const look = { ...saved.s };
+    if (!rec) {
+      const both = mergePalettes(saved.s['site-palettes'], local.s['site-palettes']);
+      if (both.length) look['site-palettes'] = JSON.stringify(both);
+    }
+    const lookD = JSON.stringify(
+      Object.fromEntries(KEYS.filter((k) => k in look).map((k) => [k, look[k]])),
+    );
+    apply(look);
     // Reload only if it's really on the device: a browser refusing to store it would
     // otherwise reload for ever
-    if (snapshot().d !== savedD) return false;
-    remember(me.uid, savedD, saved.at);
+    if (snapshot().d !== lookD) return false;
+    if (lookD === savedD) remember(me.uid, savedD, saved.at);
+    else await push({ force: true }); // the palettes added here, saved to the account too
     return true;
   }
   return false;
