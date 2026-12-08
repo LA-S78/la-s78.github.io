@@ -543,7 +543,7 @@
   // the top meanwhile. Scrolling by hand first cancels it.
   function scrollWhenShown(section) {
     const main = document.querySelector('main');
-    if (section.getClientRects().length) return scrollToSection(section, 'auto');
+    if (section.getClientRects().length) return keepInView(section);
     if (main) main.scrollTop = 0;
     const until = Date.now() + 8000;
     let cancelled = false;
@@ -553,10 +553,63 @@
     );
     const check = () => {
       if (cancelled || !section.isConnected || Date.now() > until) return;
-      if (section.getClientRects().length) return scrollToSection(section, 'auto');
+      if (section.getClientRects().length) return keepInView(section);
       requestAnimationFrame(check);
     };
     requestAnimationFrame(check);
+  }
+
+  // Scrolled to a section while the page still loads: what loads above it (the alliance list,
+  // pictures) would push it down, out of view (owner report, 2026-12-08: the Activity's
+  // Territory opened at the alliance list). Kept in place for 5 seconds, until the reader
+  // scrolls or taps.
+  function keepInView(section) {
+    scrollToSection(section, 'auto');
+    let last = section.getBoundingClientRect().top;
+    const until = Date.now() + 5000;
+    let cancelled = false;
+    const cancel = () => (cancelled = true);
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((t) =>
+      window.addEventListener(t, cancel, { once: true, passive: true }),
+    );
+    const step = () => {
+      if (cancelled || !section.isConnected || Date.now() > until) return;
+      const top = section.getBoundingClientRect().top;
+      if (Math.abs(top - last) > 2) {
+        scrollToSection(section, 'auto');
+        last = section.getBoundingClientRect().top;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Inside the Discord Activity, a page opened at one of its sections (the menu's Territory
+  // and Blacklist: alliance.html#nap-territory) shows that section only (owner, 2026-12-08),
+  // so nothing above it can push it away and the tool fills the Activity. The page's section
+  // links, a new #section and the Blacklist's "show on the map" switch to that section.
+  const ACT_HOST = /\.discordsays\.com$/;
+  function showActivityPane(id) {
+    if (!ACT_HOST.test(location.hostname) || !id) return false;
+    const panes = [...document.querySelectorAll('main section.content-pane[id]')];
+    const pane = panes.find((p) => p.id === id);
+    if (!pane) return false;
+    panes.forEach((p) => p.classList.toggle('act-other-pane', p !== pane));
+    document.documentElement.classList.add('act-one-pane');
+    return true;
+  }
+  if (ACT_HOST.test(location.hostname)) {
+    window.addEventListener('hashchange', () =>
+      showActivityPane(decodeURIComponent(location.hash.slice(1))),
+    );
+    document.addEventListener('anchor-nav:go', (e) => showActivityPane(e.detail));
+    window.addEventListener('map:show-player', () => {
+      if (document.documentElement.classList.contains('act-one-pane'))
+        showActivityPane('nap-territory');
+    });
+    document.addEventListener('turbo:before-render', () =>
+      document.documentElement.classList.remove('act-one-pane'),
+    );
   }
 
   function initAnchorScrolling() {
@@ -919,6 +972,7 @@
     highlightActiveFooterNav();
     initThemeToggle();
     syncHeaderSubtitle();
+    showActivityPane(decodeURIComponent(window.location.hash.slice(1)));
     initScrollMemory();
     setTimeout(() => scrollActiveNavIntoView(), 100);
     initMapInteraction();
