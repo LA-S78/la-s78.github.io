@@ -13,6 +13,7 @@
 
 import crypto from 'crypto';
 import { gistJson, updateGist } from './_gist.js';
+import { reportGistFailure } from './_gist_log.js';
 import { say } from './_messages.js';
 
 const FILE = 'user-appearance.json';
@@ -87,6 +88,7 @@ export async function myAppearance(req, res, { gist, session, secret }) {
   // Cut short by GitHub (over 1 MB): not readable, and never saved over (MAX_FILE keeps it
   // from happening)
   if (gist?.files?.[FILE]?.truncated) {
+    reportGistFailure('truncated', { files: [FILE] });
     return res.status(503).json({ error: 'Saved appearances are unavailable.' });
   }
   if (req.method === 'GET' && req.query?.me === 'appearance') {
@@ -100,7 +102,10 @@ export async function myAppearance(req, res, { gist, session, secret }) {
     try {
       await updateGist(
         (fresh) => {
-          if (fresh?.files?.[FILE]?.truncated) throw new Error(`${FILE} is too large to read.`);
+          if (fresh?.files?.[FILE]?.truncated) {
+            reportGistFailure('truncated', { files: [FILE] });
+            throw new Error(`${FILE} is too large to read.`);
+          }
           const all = gistJson(fresh, FILE, {});
           for (const [k, v] of Object.entries(all))
             if (!v?.at || at - v.at > YEAR_MS) delete all[k];
