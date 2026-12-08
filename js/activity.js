@@ -14,7 +14,7 @@
 //   shared with the tool pages.
 // Outside Discord the page shows what the site's own sign-in would see.
 
-import { connect, launchQuery } from '/js/activity-frame.js';
+import { connect, hasToken, launchQuery, useToken } from '/js/activity-frame.js';
 
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
 const LEVELS = { player: 1, officer: 2, steward: 3 };
@@ -169,15 +169,16 @@ function say(text) {
 }
 
 /** Discord's sign-in: a code from Discord, swapped by /api/verify for the site's login pass. */
-async function signIn(sdk) {
-  say(t('activity.signing_in'));
+async function signIn(sdk, { quiet = false } = {}) {
+  if (!quiet) say(t('activity.signing_in'));
   try {
     const { code } = await sdk.commands.authorize({
       client_id: CLIENT_ID,
       response_type: 'code',
       state: '',
       prompt: 'none',
-      scope: ['identify'],
+      // rpc.activities.write: the status under people's names (js/activity-frame.js)
+      scope: ['identify', 'rpc.activities.write'],
     });
     const res = await fetch('/api/verify', {
       method: 'POST',
@@ -190,12 +191,11 @@ async function signIn(sdk) {
     say('');
     window.renderIdentityPill?.();
     render();
-    // Tells Discord who this is, for what the Activity asks of it later (not needed for the menu)
-    if (data.access_token)
-      await sdk.commands.authenticate({ access_token: data.access_token }).catch(() => {});
+    // Tells Discord who this is, and sets the status (js/activity-frame.js)
+    if (data.access_token) await useToken(sdk, data.access_token);
   } catch (err) {
     console.error('Activity sign-in:', err);
-    say(t('activity.sign_in_failed'));
+    if (!quiet) say(t('activity.sign_in_failed'));
   }
 }
 
@@ -212,6 +212,9 @@ async function startInDiscord() {
   if (!sdk) return say(t('activity.no_answer'));
   say('');
   if (!signedIn()) await signIn(sdk);
+  // Signed in on the website before: once per Activity, quietly, for Discord's token (the
+  // status; the pass gets the latest roles too)
+  else if (!hasToken()) await signIn(sdk, { quiet: true });
 }
 
 render();
