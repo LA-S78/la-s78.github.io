@@ -13,33 +13,31 @@
   font-size: 0.9rem;
 }
 
-/* The section's heading keeps the panes' line under it (.content-pane h2:first-child); a
-   folded section drops it, leaving just the heading row */
-.act-sec .act-sec-head {
+/* The search box: the site's search bar with a magnifier inside it */
+.act-search {
+  position: relative;
   margin-bottom: 14px;
 }
-.act-sec.is-shut .act-sec-head {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: none !important;
+.act-search .ui-ic {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
 }
-.act-fold {
-  all: unset;
-  box-sizing: border-box;
+.act-search .search-bar {
+  margin-top: 0;
+  padding: 12px 14px 12px 40px;
+}
+
+.act-sec .act-sec-head {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  width: 100%;
-  min-height: 32px;
-  cursor: pointer;
-}
-.act-fold:disabled {
-  cursor: default;
-}
-.act-fold:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 3px;
-  border-radius: 4px;
+  margin-bottom: 12px;
 }
 .act-sec-name {
   flex: 1;
@@ -56,27 +54,98 @@
   text-transform: none;
   letter-spacing: 0;
 }
-.act-fold .ui-ic {
-  align-self: center;
-  width: 18px;
-  height: 18px;
-  color: var(--accent-color);
-  transition: transform 0.15s;
+
+/* The tools: square tiles, three to a row (four broke long names mid-word on a phone); what
+   each is for shows on hover and in search results */
+.act-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
-.act-sec:not(.can-fold) .act-fold .ui-ic {
+.act-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 1.15;
+  padding: 6px 4px;
+  border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  color: var(--text-main);
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.act-tool[hidden] {
   display: none;
 }
-.act-sec.is-shut .act-fold .ui-ic {
-  transform: rotate(-90deg);
+.act-tool:hover,
+.act-tool:focus-visible {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-card));
+  outline: none;
 }
-.act-sec.is-shut .act-rows {
+.act-tool .ui-ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent-text, var(--accent-color));
+}
+.act-tool-sub {
   display: none;
 }
-.act-tool .dir-title .ui-ic {
-  width: 18px;
-  height: 18px;
-  color: var(--accent-color);
+
+/* Searching: the matching tools as a list, with what each is for */
+.is-searching .act-tiles {
+  grid-template-columns: 1fr;
+  gap: 6px;
 }
+.is-searching .act-tool {
+  flex-direction: row;
+  justify-content: flex-start;
+  aspect-ratio: auto;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.is-searching .act-tool .ui-ic {
+  width: 20px;
+  height: 20px;
+}
+.is-searching .act-tool-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.is-searching .act-tool-sub {
+  display: block;
+  font-weight: normal;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Guides and rules found by the search: the results list sits in the pane, without a second
+   frame */
+.act-found .search-results {
+  margin: 0;
+  border: none;
+  background: none;
+}
+.act-found .search-result {
+  padding: 0.6rem 0.2rem;
+}
+
 .act-foot {
   margin: 4px 0 0;
   text-align: center;
@@ -87,7 +156,7 @@
   color: var(--accent-text, var(--accent-color));
 }
 @media (prefers-reduced-motion: reduce) {
-  .act-fold .ui-ic {
+  .act-tool {
     transition: none;
   }
 }

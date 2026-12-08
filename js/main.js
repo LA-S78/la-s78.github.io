@@ -673,9 +673,10 @@
   function initSearchEngine() {
     const searchInput = document.getElementById('searchInput');
     if (!searchInput || !firstTime(searchInput, 'search')) return;
-    // The home page's box also searches every guide and page; the guides page's box only
-    // filters its own guides (data-search-type, _includes/structure/search.html)
-    const fullSearch = searchInput.dataset.searchType === 'home';
+    // The home page's box (and the Discord Activity's menu, portal/activity.html) also searches
+    // every guide and page; the guides page's box only filters its own guides
+    // (data-search-type, _includes/structure/search.html)
+    const fullSearch = ['home', 'activity'].includes(searchInput.dataset.searchType);
     const results = fullSearch ? document.getElementById('searchResults') : null;
     const lang = document.documentElement.lang || 'en';
     let latest = 0;
