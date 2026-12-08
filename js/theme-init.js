@@ -459,6 +459,14 @@
   // theme; now it is the colour of the header's top edge in the active theme. Turbo swaps the
   // page's <head> on every visit (bringing back the fixed colour), so it is set again after
   // each visit as well as on a theme change (js/main.js, applyTheme).
+  const STATUS_KEY = 'status-bar-colour';
+  let statusHex = null;
+  try {
+    const saved = localStorage.getItem(STATUS_KEY);
+    if (/^#[0-9a-f]{6}$/i.test(saved || '')) statusHex = saved;
+  } catch (e) {
+    // storage off: the fixed colour until the page has drawn
+  }
   const toHex = (cssColour) => {
     const ctx = document.createElement('canvas').getContext('2d');
     ctx.fillStyle = cssColour;
@@ -476,11 +484,33 @@
     const colour = getComputedStyle(probe).backgroundColor;
     probe.remove();
     if (!colour || colour === 'rgba(0, 0, 0, 0)') return; // styles not loaded yet
-    const hex = toHex(colour);
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-      if (meta.content !== hex) meta.content = hex;
+    statusHex = toHex(colour);
+    try {
+      localStorage.setItem(STATUS_KEY, statusHex);
+    } catch (e) {
+      // not kept: the next page starts from the fixed colour, as before
     }
+    keepStatusColour();
   };
+  // Every page's <head> has the fixed colour, and Turbo puts it back on each visit, which
+  // showed as a green flash in the status bar until the page had drawn (owner report,
+  // 2026-12-08, Android app). So the last colour set is kept (and remembered for the next full
+  // load), and put back on the tag the moment it comes back, before anything is drawn.
+  function keepStatusColour() {
+    if (!statusHex) return;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+      if (meta.content !== statusHex) meta.content = statusHex;
+    }
+  }
+  keepStatusColour();
+  if (window.MutationObserver && document.head) {
+    new MutationObserver(keepStatusColour).observe(document.head, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['content'],
+    });
+  }
   for (const ev of ['DOMContentLoaded', 'load', 'turbo:render', 'turbo:load']) {
     (ev === 'load' ? window : document).addEventListener(ev, window.syncThemeColour);
   }
