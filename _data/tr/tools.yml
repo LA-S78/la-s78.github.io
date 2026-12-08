@@ -1693,10 +1693,10 @@ activity:
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
   connecting: Discord'a bağlanılıyor…
-  no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar açın.
+  no_answer: Discord yanıt vermedi. Aktiviteyi kapatıp tekrar açın.
   signing_in: Discord ile giriş yapılıyor…
-  sign_in_failed: Discord girişi başarısız oldu. Etkinliği kapatıp tekrar açın.
-  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilmektedir.
+  sign_in_failed: Discord girişi başarısız oldu. Aktiviteyi kapatıp tekrar açın.
+  outside_discord: Bu, Discord'daki LA-S78 Aktivitesi için olan menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilmektedir.
   sec_steward: Yönetici
   sec_steward_note: Sunucu liderliği
   sec_officer: Subay
@@ -1704,14 +1704,16 @@ activity:
   sec_player: Oyuncu
   sec_player_note: Herkes
   back: Portal
-  search: Araçları, rehberleri ve kuralları arayın
+  search: Araçları, rehberleri ve kuralları ara
   found_reading: Rehberler ve kurallar
+  cap_show_current: Capitol'ü şu an kimin tuttuğunu görmek için dokunun
+  cap_show_next: Capitol'ü bir sonraki kimin alacağını görmek için dokunun
   open_site: Tam sayfaya mı ihtiyacınız var?
-  open_site_link: la-s78.app'i aç
+  open_site_link: la-s78.app sitesini aç
   tools:
     steward_tools:
       title: Yönetici araçları
-      sub: Onaylar, görseller, göç ve aramalar
+      sub: Onaylar, görseller, göç ve sorgulamalar
     blacklist:
       title: Kara liste
       sub: Konumlar, son görülme ve yenileme
@@ -1720,10 +1722,10 @@ activity:
       sub: Üyeler, grafikler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
-      sub: Bu haftanın ödülleri için oyuncuları aday gösterin
+      sub: Bu haftaki ödüller için oyuncuları aday gösterin
     distribute:
       title: Kral konsolu
-      sub: Kral'ın ödüllerini dağıtın
+      sub: Kral ödüllerini dağıtın
     calendar:
       title: Takvim
       sub: Etkinlikler, Capitol ve Krallık Savaşı

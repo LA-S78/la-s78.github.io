@@ -1693,46 +1693,48 @@ activity:
   sub_officer: Offiziers-Portal
   sub_player: Spieler-Portal
   connecting: Verbindung zu Discord wird hergestellt…
-  no_answer: Discord hat nicht geantwortet. Schließe die Aktivität und öffne sie erneut.
+  no_answer: Discord antwortet nicht. Schließe die Aktivität und öffne sie erneut.
   signing_in: Anmeldung bei Discord läuft…
   sign_in_failed: Die Discord-Anmeldung hat nicht funktioniert. Schließe die Aktivität und öffne sie erneut.
-  outside_discord: Dies ist das Menü für die LA-S78 Aktivität in Discord. Öffne sie von Discord aus; hier wird angezeigt, was bei deiner aktuellen Anmeldung sichtbar wäre.
+  outside_discord: Dies ist das Menü für die LA-S78 Aktivität in Discord. Öffne es über Discord; hier siehst du, was bei deiner aktuellen Anmeldung angezeigt würde.
   sec_steward: Steward
   sec_steward_note: Server-Leitung
   sec_officer: Offizier
   sec_officer_note: R4 und R5
   sec_player: Spieler
-  sec_player_note: Jeder
+  sec_player_note: Alle
   back: Portal
-  search: Tools, Guides und Regeln durchsuchen
+  search: Tools, Guides und Regeln suchen
   found_reading: Guides und Regeln
-  open_site: Benötigst du die vollständige Seite?
+  cap_show_current: Tippen, um den aktuellen Capitol-Halter anzuzeigen
+  cap_show_next: Tippen, um den nächsten Capitol-Halter anzuzeigen
+  open_site: Vollständige Seite benötigt?
   open_site_link: la-s78.app öffnen
   tools:
     steward_tools:
       title: Steward-Tools
-      sub: Genehmigungen, Bilder, Migration und Suchen
+      sub: Genehmigungen, Bilder, Migration und Nachschlagewerke
     blacklist:
       title: Blacklist
       sub: Positionen, zuletzt gesehen und aktualisieren
     dashboard:
       title: Allianz-Dashboard
-      sub: Mitglieder, Diagramme und Karawanen-Planer
+      sub: Mitglieder, Diagramme und Karawanen-Rotor
     nominate:
       title: Belohnungs-Nominierungen
       sub: Spieler für die Belohnungen dieser Woche nominieren
     distribute:
-      title: Königskonsole
+      title: Königs-Konsole
       sub: Belohnungen des Königs verteilen
     calendar:
       title: Kalender
-      sub: Events, das Kapitol und der Königreichskrieg
+      sub: Events, das Capitol und der Königreichskrieg
     territory:
       title: Gebietskarte
       sub: Allianzen, Ranglisten und NAP-Grenzen
     rules:
-      title: Serverregeln
-      sub: NAP, das Kapitol, Migration und mehr
+      title: Server-Regeln
+      sub: NAP, Capitol, Migration und mehr
     guides:
       title: Spiel-Guides
       sub: Mechaniken, Strategien und Builds

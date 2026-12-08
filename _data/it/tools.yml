@@ -1690,13 +1690,13 @@ migration:
 activity:
   page_title: Portale Discord
   sub_steward: Portale Steward
-  sub_officer: Portale Ufficiali
-  sub_player: Portale Giocatori
-  connecting: Connessione a Discord in corso…
+  sub_officer: Portale Ufficiale
+  sub_player: Portale Giocatore
+  connecting: Connessione a Discord in corso...
   no_answer: Discord non ha risposto. Chiudi l'attività e riaprila.
-  signing_in: Accesso con Discord in corso…
-  sign_in_failed: Accesso a Discord fallito. Chiudi l'attività e riaprila.
-  outside_discord: Questo è il menu per l'attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedresti con il tuo accesso attuale.
+  signing_in: Accesso con Discord in corso...
+  sign_in_failed: L'accesso a Discord non ha funzionato. Chiudi l'attività e riaprila.
+  outside_discord: Questo è il menu per l'attività LA-S78 in Discord. Aprilo da Discord; qui viene mostrato ciò che vedrebbe il tuo attuale accesso.
   sec_steward: Steward
   sec_steward_note: Leadership del server
   sec_officer: Ufficiale
@@ -1706,6 +1706,8 @@ activity:
   back: Portale
   search: Cerca strumenti, guide e regole
   found_reading: Guide e regole
+  cap_show_current: Tocca per mostrare chi detiene il Campidoglio ora
+  cap_show_next: Tocca per mostrare chi prenderà il Campidoglio dopo
   open_site: Ti serve la pagina completa?
   open_site_link: Apri la-s78.app
   tools:
@@ -1713,29 +1715,29 @@ activity:
       title: Strumenti Steward
       sub: Approvazioni, immagini, migrazione e ricerche
     blacklist:
-      title: Blacklist
+      title: Lista nera
       sub: Posizioni, ultimo avvistamento e aggiornamento
     dashboard:
       title: Dashboard Alleanza
       sub: Membri, grafici e rotatore carovane
     nominate:
-      title: Nomine ricompense
-      sub: Nomina i giocatori per le ricompense di questa settimana
+      title: Candidature premi
+      sub: Candidare i giocatori per i premi di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuisci le ricompense del Re
+      sub: Distribuisci i premi del Re
     calendar:
       title: Calendario
-      sub: Eventi, Campidoglio e Guerra tra Regni
+      sub: Eventi, il Campidoglio e la Guerra tra Regni
     territory:
       title: Mappa del territorio
-      sub: Alleanze, classifiche e confini NAP
+      sub: Alleanze, posizioni e confini NAP
     rules:
       title: Regole del server
-      sub: NAP, Campidoglio, migrazione e altro
+      sub: NAP, il Campidoglio, migrazione e altro
     guides:
       title: Guide di gioco
-      sub: Meccaniche, strategie ed Eroi & Build
+      sub: Meccaniche, strategie e Eroi & Build
     user:
       title: Le mie impostazioni
-      sub: Aspetto e account
+      sub: Aspetto e il tuo account

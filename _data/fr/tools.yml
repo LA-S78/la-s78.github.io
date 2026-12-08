@@ -1693,10 +1693,10 @@ activity:
   sub_officer: Portail des Officiers
   sub_player: Portail des Joueurs
   connecting: Connexion à Discord en cours…
-  no_answer: Discord n'a pas répondu. Fermez l'Activité et rouvrez-la.
-  signing_in: Connexion via Discord…
-  sign_in_failed: La connexion à Discord a échoué. Fermez l'Activité et rouvrez-la.
-  outside_discord: Ceci est le menu pour l'Activité LA-S78 sur Discord. Ouvrez-la depuis Discord ; ici, cela montre ce que votre connexion actuelle verrait.
+  no_answer: Discord n'a pas répondu. Fermez l'activité et rouvrez-la.
+  signing_in: Connexion via Discord en cours…
+  sign_in_failed: La connexion Discord a échoué. Fermez l'activité et rouvrez-la.
+  outside_discord: Ceci est le menu pour l'activité LA-S78 dans Discord. Ouvrez-le depuis Discord ; ici, vous voyez ce que votre session actuelle afficherait.
   sec_steward: Intendant
   sec_steward_note: Direction du serveur
   sec_officer: Officier
@@ -1706,35 +1706,37 @@ activity:
   back: Portail
   search: Rechercher des outils, guides et règles
   found_reading: Guides et règles
+  cap_show_current: Appuyez pour voir qui détient le Capitole actuellement
+  cap_show_next: Appuyez pour voir qui prendra le Capitole ensuite
   open_site: Besoin de la page complète ?
   open_site_link: Ouvrir la-s78.app
   tools:
     steward_tools:
-      title: Outils d'Intendant
+      title: Outils d'intendant
       sub: Approbations, images, migration et recherches
     blacklist:
       title: Liste noire
       sub: Positions, dernière vue et actualisation
     dashboard:
-      title: Tableau de bord d'Alliance
+      title: Tableau de bord d'alliance
       sub: Membres, graphiques et le rotor de caravane
     nominate:
       title: Nominations aux récompenses
-      sub: Nominer des joueurs pour les récompenses de la semaine
+      sub: Nommer des joueurs pour les récompenses de la semaine
     distribute:
       title: Console du Roi
       sub: Distribuer les récompenses du Roi
     calendar:
       title: Calendrier
-      sub: Événements, le Capitole et la Guerre des Royaumes
+      sub: Événements, Capitole et Guerre des Royaumes
     territory:
       title: Carte du territoire
       sub: Alliances, classements et frontières NAP
     rules:
       title: Règles du serveur
-      sub: NAP, le Capitole, migration et plus
+      sub: NAP, Capitole, migration et plus
     guides:
-      title: Guides de jeu
+      title: Guides du jeu
       sub: Mécaniques, stratégies et Héros & Builds
     user:
       title: Mes paramètres

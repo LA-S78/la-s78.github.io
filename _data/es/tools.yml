@@ -1689,15 +1689,15 @@ migration:
   map_ok: Abrir el mapa
 activity:
   page_title: Portal de Discord
-  sub_steward: Portal de Steward
+  sub_steward: Portal de Administrador
   sub_officer: Portal de Oficial
   sub_player: Portal de Jugador
-  connecting: Conectando con Discord…
-  no_answer: Discord no respondió. Cierra la Activity y ábrela de nuevo.
-  signing_in: Iniciando sesión con Discord…
-  sign_in_failed: El inicio de sesión de Discord no funcionó. Cierra la Activity y ábrela de nuevo.
-  outside_discord: Este es el menú para la Activity de LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que verías con tu inicio de sesión actual.
-  sec_steward: Steward
+  connecting: Conectando con Discord...
+  no_answer: Discord no respondió. Cierra la Actividad y ábrela de nuevo.
+  signing_in: Iniciando sesión con Discord...
+  sign_in_failed: El inicio de sesión en Discord no funcionó. Cierra la Actividad y ábrela de nuevo.
+  outside_discord: Este es el menú para la Actividad de LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que vería tu inicio de sesión actual.
+  sec_steward: Administrador
   sec_steward_note: Liderazgo del servidor
   sec_officer: Oficial
   sec_officer_note: R4 y R5
@@ -1706,35 +1706,37 @@ activity:
   back: Portal
   search: Buscar herramientas, guías y reglas
   found_reading: Guías y reglas
+  cap_show_current: Toca para mostrar quién posee el Capitolio ahora
+  cap_show_next: Toca para mostrar quién toma el Capitolio a continuación
   open_site: "¿Necesitas la página completa?"
   open_site_link: Abrir la-s78.app
   tools:
     steward_tools:
-      title: Herramientas de Steward
+      title: Herramientas de administrador
       sub: Aprobaciones, imágenes, migración y búsquedas
     blacklist:
       title: Lista negra
-      sub: Posiciones, última vista y actualizar
+      sub: Posiciones, última vez visto y actualizar
     dashboard:
-      title: Panel de la Alianza
-      sub: Miembros, gráficos y rotación de caravanas
+      title: Panel de alianza
+      sub: Miembros, gráficos y el sistema de rotación de caravanas
     nominate:
-      title: Nominaciones a recompensas
+      title: Nominaciones de recompensas
       sub: Nomina jugadores para las recompensas de esta semana
     distribute:
       title: Consola del Rey
-      sub: Entrega las recompensas del Rey
+      sub: Reparte las recompensas del Rey
     calendar:
       title: Calendario
       sub: Eventos, el Capitolio y la Guerra de Reinos
     territory:
       title: Mapa de territorio
-      sub: Alianzas, clasificaciones y fronteras NAP
+      sub: Alianzas, posiciones y fronteras de NAP
     rules:
       title: Reglas del servidor
       sub: NAP, el Capitolio, migración y más
     guides:
-      title: Guías del juego
+      title: Guías de juego
       sub: Mecánicas, estrategias y builds
     user:
       title: Mis ajustes
