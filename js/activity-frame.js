@@ -9,6 +9,9 @@
 // - Links to other sites open through Discord, which asks the person first (an Activity can't
 //   open them itself; clicked as they are, they'd do nothing).
 // - connect() says hello to Discord once per page and gives the SDK for sign-in.
+// - The status under people's names says "Watching" rather than Discord's usual "Playing"
+//   (owner, 2026-12-08: the site isn't a game); set on every page, as each page's link to
+//   Discord is its own (useToken).
 
 /** Discord's URL mappings for other sites (the root mapping, /, is the site itself). */
 export const MAPPINGS = [
@@ -18,6 +21,7 @@ export const MAPPINGS = [
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
 const LAUNCH_KEY = 'activity-launch'; // Discord's launch values, kept by the menu for the tab
 const WAIT_MS = 15000;
+const TOKEN_KEY = 'activity-token'; // Discord's token for this tab, from the sign-in
 
 /** Discord's launch values: in the address on the menu, else as kept for this tab. */
 export function launchQuery() {
@@ -28,6 +32,42 @@ export function launchQuery() {
   } catch {
     return here.has('frame_id') ? location.search : '';
   }
+}
+
+/** Whether this tab has Discord's token from a sign-in (else the menu asks for one). */
+export function hasToken() {
+  try {
+    return Boolean(sessionStorage.getItem(TOKEN_KEY));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Tells Discord who this is (its token from the sign-in, kept for the tab when given) and
+ * sets the status: "Watching" (type 3). Discord's wording around it is its own.
+ */
+export async function useToken(sdk, token) {
+  try {
+    if (token) sessionStorage.setItem(TOKEN_KEY, token);
+    else token = sessionStorage.getItem(TOKEN_KEY);
+  } catch {
+    // storage refused: this page only
+  }
+  if (!sdk || !token) return;
+  try {
+    await sdk.commands.authenticate({ access_token: token });
+  } catch {
+    try {
+      sessionStorage.removeItem(TOKEN_KEY); // expired: the menu signs in again next time
+    } catch {
+      // nothing kept
+    }
+    return;
+  }
+  await sdk.commands.setActivity({ activity: { type: 3 } }).catch((err) => {
+    console.warn('Activity status:', err?.message || err);
+  });
 }
 
 let sdkPromise = null;
@@ -88,5 +128,6 @@ async function start() {
     new Promise((done) => setTimeout(() => done(false), WAIT_MS)),
   ]);
   if (!answered) return null;
+  useToken(sdk); // a token from an earlier page of this Activity: the status again
   return sdk;
 }

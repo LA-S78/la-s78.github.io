@@ -1117,6 +1117,45 @@
   // Not inside the Discord Activity (its pages come through Discord's own address, which
   // keeps nothing offline; js/activity.js): no offline copy or update toast there.
   const inDiscordActivity = /\.discordsays\.com$/.test(location.hostname);
+  // Inside the Activity, Discord can keep showing an old copy of a page after an update
+  // (owner, 2026-12-08). Each page carries a fingerprint of itself (_scripts/asset_stamp.rb)
+  // and /version.json, never kept by any cache, lists the current ones. An old page reloads
+  // under a new address (?v=), which no cache has seen, at most once per page and version
+  // in this tab, so it can never loop. Checked on opening, on each page and on coming back
+  // to the Activity, at most once a minute.
+  if (inDiscordActivity) {
+    let lastCheck = 0;
+    const checkPageVersion = async () => {
+      const mine = document.querySelector('meta[name="page-version"]')?.content;
+      if (!mine || Date.now() - lastCheck < 60000) return;
+      lastCheck = Date.now();
+      try {
+        const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const { pages = {} } = await res.json();
+        let path = location.pathname;
+        if (path.endsWith('/')) path += 'index.html';
+        const latest = pages[path] || pages[`${path}.html`];
+        if (!latest || latest === mine) return;
+        const key = `page-refreshed:${path}`;
+        if (sessionStorage.getItem(key) === latest) return; // tried once: never a loop
+        sessionStorage.setItem(key, latest);
+        const url = new URL(location.href);
+        url.searchParams.set('v', latest);
+        location.replace(url.href);
+      } catch {
+        // Offline, or storage refused (then no reload either): the page stays as it is
+      }
+    };
+    checkPageVersion();
+    document.addEventListener('turbo:load', () => {
+      lastCheck = 0;
+      checkPageVersion();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkPageVersion();
+    });
+  }
   // A tool opened from the Activity's menu: a way back to it (Discord has no Back button)
   const addActivityBack = () => {
     if (!inDiscordActivity || /\/activity\.html$/.test(location.pathname)) return;

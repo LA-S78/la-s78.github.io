@@ -190,6 +190,12 @@ if options[:lang] && !File.exist?(File.join(SITE, 'sw.js'))
   FileUtils.cp(File.join(SITE, options[:lang], 'sw.js'), SITE)
 end
 
+# Fingerprints on script and stylesheet addresses, and /version.json (_scripts/asset_stamp.rb).
+# Before the precache list, which must see the pages as they are served.
+step 'Fingerprinting scripts and stylesheets'
+require_relative 'asset_stamp'
+AssetStamp.run(SITE)
+
 # Before the precache list, so each language's index is saved for offline use
 step 'Writing the site search indexes (/<lang>/search-index.json)'
 require_relative 'search_index'
