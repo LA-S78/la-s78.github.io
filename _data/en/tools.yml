@@ -1787,6 +1787,8 @@ activity:
   back: "Portal"
   search: "Search tools, guides and rules"
   found_reading: "Guides and rules"
+  cap_show_current: "Tap to show who holds the Capitol now"
+  cap_show_next: "Tap to show who takes the Capitol next"
   open_site: "Need the full page?"
   open_site_link: "Open la-s78.app"
   tools:

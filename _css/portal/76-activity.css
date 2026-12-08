@@ -33,6 +33,83 @@
   padding: 12px 14px 12px 40px;
 }
 
+/* The Capitol card (js/activity.js): who holds the Capitol and who takes it next, tap to
+   switch; the holder's banner behind it, as on the calendar (js/ally-pics.js). Hidden while
+   searching. */
+.act-cap {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-dark) 65%, transparent);
+  cursor: pointer;
+}
+.act-cap[hidden],
+.is-searching .act-cap {
+  display: none;
+}
+.act-cap:disabled {
+  cursor: default;
+}
+.act-cap:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.act-cap.has-ally-pic {
+  --pic-fade: var(--surface-dark);
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--pic-fade) 85%, transparent) 0%,
+      color-mix(in srgb, var(--pic-fade) 55%, transparent) 65%,
+      color-mix(in srgb, var(--pic-fade) 35%, transparent) 100%
+    ),
+    var(--ally-pic) center / cover no-repeat,
+    var(--pic-fade);
+}
+.act-cap.has-ally-pic > span {
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--pic-fade) 95%, transparent);
+}
+.act-cap-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text, var(--accent-color));
+}
+.act-cap-who {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: rgb(var(--active-theme-vivid, 254, 240, 138));
+}
+.act-cap-when {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.act-cap-dots {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 5px;
+}
+.act-cap-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+.act-cap-dots i.on {
+  background: var(--accent-color);
+}
+
 .act-sec .act-sec-head {
   display: flex;
   align-items: baseline;
