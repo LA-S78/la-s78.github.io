@@ -6,6 +6,7 @@
 
 import { STORES, storeForFile } from './_id_stores.js';
 import { readRegister, REGISTER_FILE } from './_alliance_register.js';
+import { reportGistFailure, failureStatus } from './_gist_log.js';
 
 const GIST_API = 'https://api.github.com/gists';
 const USER_AGENT = 'LA-S78-Compendium';
@@ -56,6 +57,39 @@ function headers(token, extra = {}) {
 }
 
 /**
+ * A request to the Gist API that records a failure (api/_gist_log.js: a log line, and now
+ * and then a message in the owner's #web-log) before passing it on as before.
+ * @param {'read'|'write'|'revision'} kind what is being done, for the log
+ * @param {string[]} [files] the files a save writes (names only)
+ * @param {string} message the error's message, followed by the status
+ */
+async function gistRequest(kind, url, init, { files, message, id } = {}) {
+  const started = Date.now();
+  let res;
+  try {
+    res = await fetch(url, init);
+  } catch (err) {
+    if (id)
+      reportGistFailure(kind, { status: failureStatus(err), files, ms: Date.now() - started });
+    throw err;
+  }
+  if (!res.ok) {
+    if (id) {
+      reportGistFailure(kind, {
+        status: res.status,
+        files,
+        ms: Date.now() - started,
+        rateLimited: res.headers?.get?.('x-ratelimit-remaining') === '0',
+      });
+    }
+    const err = new Error(`${message} (${res.status})`);
+    err.status = res.status; // lets callers tell a GitHub error from a network failure
+    throw err;
+  }
+  return res;
+}
+
+/**
  * Downloads the whole Gist (all files) in one request.
  * @param {object} [options]
  * @param {number} [options.timeoutMs] abort after this many ms (Discord replies must finish within 3 s)
@@ -64,16 +98,16 @@ function headers(token, extra = {}) {
  */
 export async function readGist({ timeoutMs } = {}) {
   const { id, token } = gistConfig();
-  const res = await fetch(`${GIST_API}/${id}`, {
-    headers: headers(token),
-    cache: 'no-store',
-    ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
-  });
-  if (!res.ok) {
-    const err = new Error(`GitHub Gist error (${res.status})`);
-    err.status = res.status; // lets callers tell a GitHub error from a network failure
-    throw err;
-  }
+  const res = await gistRequest(
+    'read',
+    `${GIST_API}/${id}`,
+    {
+      headers: headers(token),
+      cache: 'no-store',
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+    },
+    { message: 'GitHub Gist error', id },
+  );
   return res.json();
 }
 
@@ -82,6 +116,8 @@ export async function readGist({ timeoutMs } = {}) {
  * Returns `fallback` when the file is missing or empty.
  */
 export function gistJson(gist, filename, fallback = {}) {
+  // Over 1 MB GitHub sends only the start of a file: recorded, then read as before (it fails)
+  if (gist?.files?.[filename]?.truncated) reportGistFailure('truncated', { files: [filename] });
   const content = gist?.files?.[filename]?.content;
   if (!content) return fallback;
   const data = JSON.parse(content);
@@ -148,17 +184,17 @@ export async function writeGist(files, { description, timeoutMs } = {}) {
     body.files[name] = data === null ? null : { content: fileText(name, data) };
   }
 
-  const res = await fetch(`${GIST_API}/${id}`, {
-    method: 'PATCH',
-    headers: headers(token, { 'Content-Type': 'application/json' }),
-    body: JSON.stringify(body),
-    ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
-  });
-  if (!res.ok) {
-    const err = new Error(`GitHub Gist update failed (${res.status})`);
-    err.status = res.status;
-    throw err;
-  }
+  const res = await gistRequest(
+    'write',
+    `${GIST_API}/${id}`,
+    {
+      method: 'PATCH',
+      headers: headers(token, { 'Content-Type': 'application/json' }),
+      body: JSON.stringify(body),
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+    },
+    { message: 'GitHub Gist update failed', files: Object.keys(files), id },
+  );
   return res.json().catch(() => ({}));
 }
 
@@ -168,16 +204,16 @@ export async function writeGist(files, { description, timeoutMs } = {}) {
  */
 export async function readGistRevision(version, { timeoutMs } = {}) {
   const { id, token } = gistConfig();
-  const res = await fetch(`${GIST_API}/${id}/${version}`, {
-    headers: headers(token),
-    cache: 'no-store',
-    ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
-  });
-  if (!res.ok) {
-    const err = new Error(`GitHub Gist error (${res.status})`);
-    err.status = res.status;
-    throw err;
-  }
+  const res = await gistRequest(
+    'revision',
+    `${GIST_API}/${id}/${version}`,
+    {
+      headers: headers(token),
+      cache: 'no-store',
+      ...(timeoutMs ? { signal: AbortSignal.timeout(timeoutMs) } : {}),
+    },
+    { message: 'GitHub Gist error', id },
+  );
   return res.json();
 }
 
@@ -312,6 +348,7 @@ export async function updateGist(
       console.warn(
         `Gist: other saves landed during "${out.description || 'a save'}" and may not all be kept.`,
       );
+      reportGistFailure('conflict', { files: Object.keys(out.files), attempt: round });
       return out;
     }
 
