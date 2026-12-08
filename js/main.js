@@ -117,24 +117,7 @@
       if (!response.ok) throw new Error('Authentication handshake rejected.');
 
       const data = await response.json();
-
-      // Missing values are removed, not stored as the text "undefined".
-      const keep = (key, value) =>
-        value ? localStorage.setItem(key, value) : localStorage.removeItem(key);
-      keep('auth-role', data.role);
-      keep('auth-username', data.username);
-      keep('auth-avatar', data.avatar);
-      keep('auth-alliance', data.alliance);
-      // The alliance's permanent ID (plan step 1); the tag above stays for display
-      keep('auth-alliance-id', data.alliance_id);
-      // Officer role from the alliance's own server (counts as R4; see api/_officer_roles.js).
-      keep('auth-officer', data.officer);
-      // How the alliance was found (shown to Stewards in the header pill)
-      keep('auth-alliance-source', data.alliance_source);
-      // Signed login pass for sending proposals (only given to members of the Discord server).
-      if (data.session) localStorage.setItem('auth-session', data.session);
-      else localStorage.removeItem('auth-session');
-      localStorage.setItem('auth-steward', data.steward ? 'true' : 'false');
+      storeSignIn(data);
 
       applyAuthUIState(data.role, data.username, data.avatar, data.alliance);
       returnAfterLogin();
@@ -145,6 +128,29 @@
       window.renderIdentityPill?.({ error: true });
     }
   }
+
+  /** Keeps what /api/verify answered (the login pass and what the header shows). Also used by
+   *  the Discord Activity's sign-in (js/activity.js). */
+  function storeSignIn(data) {
+    // Missing values are removed, not stored as the text "undefined".
+    const keep = (key, value) =>
+      value ? localStorage.setItem(key, value) : localStorage.removeItem(key);
+    keep('auth-role', data.role);
+    keep('auth-username', data.username);
+    keep('auth-avatar', data.avatar);
+    keep('auth-alliance', data.alliance);
+    // The alliance's permanent ID (plan step 1); the tag above stays for display
+    keep('auth-alliance-id', data.alliance_id);
+    // Officer role from the alliance's own server (counts as R4; see api/_officer_roles.js).
+    keep('auth-officer', data.officer);
+    // How the alliance was found (shown to Stewards in the header pill)
+    keep('auth-alliance-source', data.alliance_source);
+    // Signed login pass for sending proposals (only given to members of the Discord server).
+    if (data.session) localStorage.setItem('auth-session', data.session);
+    else localStorage.removeItem('auth-session');
+    localStorage.setItem('auth-steward', data.steward ? 'true' : 'false');
+  }
+  window.storeSignIn = storeSignIn;
 
   /** Goes back to the page the visitor was on before the Discord login. */
   function returnAfterLogin() {
@@ -361,7 +367,9 @@
     // The words come from the dashboard that started it, in its language: most pages don't
     // carry the dashboard's strings
     let text = {};
-    try { text = JSON.parse(sessionStorage.getItem('season-preview-text') || '{}'); } catch (e) {}
+    try {
+      text = JSON.parse(sessionStorage.getItem('season-preview-text') || '{}');
+    } catch (e) {}
     if (!badge) {
       badge = document.createElement('div');
       badge.id = 'season-preview-badge';
@@ -969,7 +977,9 @@
       // on (while a season with themes runs), the visitor's own with "Custom", else the everyday ones
       const list = (window.siteSeasons && window.siteSeasons.themes) || [];
       const mode = window.themeChoice ? window.themeChoice().mode : '';
-      const mine = window.SitePalette ? window.SitePalette.customList().map((p) => `custom-${p.id}`) : [];
+      const mine = window.SitePalette
+        ? window.SitePalette.customList().map((p) => `custom-${p.id}`)
+        : [];
       const seasonal = mode.startsWith('seasonal') && list.length > 0;
       const custom = mode.startsWith('custom') && mine.length > 0;
       const pool = seasonal ? list : custom ? mine : EVERYDAY_THEMES;
@@ -1095,7 +1105,27 @@
     setTimeout(() => toast.remove(), 4000);
   }
 
-  if ('serviceWorker' in navigator) {
+  // Not inside the Discord Activity (its pages come through Discord's own address, which
+  // keeps nothing offline; js/activity.js): no offline copy or update toast there.
+  const inDiscordActivity = /\.discordsays\.com$/.test(location.hostname);
+  // A tool opened from the Activity's menu: a way back to it (Discord has no Back button)
+  const addActivityBack = () => {
+    if (!inDiscordActivity || /\/activity\.html$/.test(location.pathname)) return;
+    if (document.querySelector('.act-back')) return;
+    const back = document.createElement('a');
+    back.className = 'act-back';
+    back.href = `/${document.documentElement.lang || 'en'}/activity.html`;
+    back.setAttribute('data-turbo', 'false');
+    back.innerHTML =
+      (window.uiIcon ? window.uiIcon('back') : '') +
+      window.escapeHtml(window.activityBackText || 'Portal');
+    document.body.append(back);
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', addActivityBack);
+  else addActivityBack();
+  document.addEventListener('turbo:load', addActivityBack);
+  if ('serviceWorker' in navigator && !inDiscordActivity) {
     // A new version (sw.js) asks open pages whether they can show the update toast. Pages
     // too old to answer are updated automatically after 2 s; this one answers, and shows
     // the toast when the new version is ready (watchForUpdates).

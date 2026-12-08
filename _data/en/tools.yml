@@ -1765,3 +1765,54 @@ migration:
   map_confirm_unknown: "Open the map of {name}'s server and show them at {x}, {y}?"
   map_confirm_note: "Their alliance's members are shown too. Looking an alliance up uses one of the day's shared lookups, unless someone already did today."
   map_ok: "Open the map"
+
+# The Discord Activity's menu (portal/activity.html, js/activity.js): the site's tools for each
+# person, highest access first (owner, 2026-12-08)
+activity:
+  page_title: "Discord Portal"
+  sub_steward: "Steward Portal"
+  sub_officer: "Officer Portal"
+  sub_player: "Player Portal"
+  signing_in: "Signing in with Discord…"
+  sign_in_failed: "Discord sign-in didn't work. Close the Activity and open it again."
+  outside_discord: "This is the menu for the LA-S78 Activity in Discord. Open it from Discord; here it shows what your current sign-in would see."
+  sec_steward: "Steward"
+  sec_steward_note: "Server leadership"
+  sec_officer: "Officer"
+  sec_officer_note: "R4 and R5"
+  sec_player: "Player"
+  sec_player_note: "Everyone"
+  back: "Portal"
+  open_site: "Need the full page?"
+  open_site_link: "Open la-s78.app"
+  tools:
+    steward_tools:
+      title: "Steward tools"
+      sub: "Approvals, images, migration and look-ups"
+    blacklist:
+      title: "Blacklist"
+      sub: "Positions, last seen and refresh"
+    dashboard:
+      title: "Alliance dashboard"
+      sub: "Members, charts and the caravan rotor"
+    nominate:
+      title: "Reward nominations"
+      sub: "Nominate players for this week's rewards"
+    distribute:
+      title: "King's console"
+      sub: "Hand out the King's rewards"
+    calendar:
+      title: "Calendar"
+      sub: "Events, the Capitol and the Kingdom War"
+    territory:
+      title: "Territory map"
+      sub: "Alliances, standings and NAP borders"
+    rules:
+      title: "Server rules"
+      sub: "NAP, the Capitol, migration and more"
+    guides:
+      title: "Game guides"
+      sub: "Mechanics, strategies and builds"
+    user:
+      title: "My settings"
+      sub: "Appearance and your account"

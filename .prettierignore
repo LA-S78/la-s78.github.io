@@ -1,6 +1,7 @@
 # Third-party libraries (minified / vendored as-is)
 js/turbo.js
 js/mermaid.min.js
+js/discord-sdk.js
 
 # Jekyll template with front matter (not plain JavaScript)
 sw.js

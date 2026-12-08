@@ -21,7 +21,7 @@ Each endpoint's own header comment lists what it hosts too.
 | `/api/map-image` (GET) | The territory map as a picture (`?view`, `?mode`) for `/map` in Discord | `?card=`: **the calendar cards** drawn for `/calendar` and reminders |
 | `/api/interactions` | The Discord bot: checks Discord's signature, then hands each command or button to its `api/_bot_*.js` file | — |
 | `/api/register-alliance` (POST) | `/registerbot`'s portal: links an alliance's Discord server | `lookup`: the server's channels and roles for the form |
-| `/api/verify` (POST) | Sign-in with Discord: the 30-day login pass | — |
+| `/api/verify` (POST) | Sign-in with Discord: the 30-day login pass (also the Discord Activity's, `activity: true`, which gets Discord's token back for its SDK) | — |
 
 ## Features, and where their code is
 

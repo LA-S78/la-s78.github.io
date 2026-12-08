@@ -54,6 +54,12 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
   - [x] Google Sheets / Docs sync (Google hosts only, Sync Now). (#80)
   - [x] Caravan Rotor (R4-managed pick list, Undo, New Week, game time + local time, copy status). (#81)
 
+- [ ] **Discord Activity portal** (owner, 2026-12-08): the site's tools as a Discord Activity, highest access first.
+  - [x] **Step 1:** the menu page, Discord sign-in, collapsible role sections, Portal button on tool pages (setup: `docs/HOWTO.md`).
+  - [ ] **Step 2:** `/menu` opens it (LAUNCH_ACTIVITY), the Capitol card (current / next, tap to switch), search over tools, guides and rules.
+  - [ ] **Step 3:** tool pages fitted to the Activity (no bottom bar or language button, links and pictures from other sites through Discord's URL mappings).
+  - [ ] Later: appearance saved to the account so it follows people into the Activity; shared Activities (map planner, King's console).
+
 - [ ] **GDPR & Gist Security Hardening**
   - Field-level AES-256 encryption for author IDs and sensitive admin notes.
   - Self-service nomination withdrawal.

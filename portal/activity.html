@@ -1,0 +1,50 @@
+---
+layout: portal
+activity: true
+title: Discord Portal
+title_key: "activity.page_title"
+permalink: /activity.html
+lang: "en"
+strings: [activity]
+---
+
+{% comment %}
+  The Discord Activity's menu (owner, 2026-12-08): the site's tools for the person who opened
+  it, highest access first (Steward, Officer, Player), each section folding away when there is
+  more than one. Discord signs them in (js/activity.js); outside Discord it shows what the
+  site's own sign-in would see. The sections and tools: _data/activity_menu.yml.
+{% endcomment %}
+<div class="act-menu" id="act-menu">
+  <p class="act-status" id="act-status" role="status" hidden></p>
+
+  {% for section in site.data.activity_menu %}
+  {% capture title_key %}activity.sec_{{ section.id }}{% endcapture %}
+  {% capture note_key %}activity.sec_{{ section.id }}_note{% endcapture %}
+  <section class="content-pane act-sec" data-sec="{{ section.id }}" hidden>
+    <h2 class="act-sec-head">
+      <button type="button" class="act-fold" aria-expanded="true" aria-controls="act-rows-{{ section.id }}">
+        <span class="act-sec-name">{{ title_key | t }}</span>
+        <span class="act-sec-note">{{ note_key | t }}</span>
+        {% include ui-icon.html name="chevron" %}
+      </button>
+    </h2>
+    <div class="directories act-rows" id="act-rows-{{ section.id }}">
+      {% for tool in section.tools %}
+      {% capture tool_title %}activity.tools.{{ tool.id }}.title{% endcapture %}
+      {% capture tool_sub %}activity.tools.{{ tool.id }}.sub{% endcapture %}
+      <a class="dir-card act-tool" data-turbo="false" href="{% if tool.lang %}/{{ site.active_lang }}/{% endif %}{{ tool.href }}">
+        <div class="dir-content">
+          <span class="dir-title">{% include ui-icon.html name=tool.icon %}{{ tool_title | t }}</span>
+          <span class="dir-sub">{{ tool_sub | t }}</span>
+        </div>
+        <div class="dir-arrow" aria-hidden="true">&gt;</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <p class="act-foot">{{ "activity.open_site" | t }} <a href="https://la-s78.app/" target="_blank" rel="noopener">{{ "activity.open_site_link" | t }}</a></p>
+</div>
+
+<script type="module" src="/js/activity.js"></script>

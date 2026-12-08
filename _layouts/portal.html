@@ -3,7 +3,7 @@
 
 {% include structure/head.html %}
 <link rel="stylesheet" href="/css/portal.css">
-<body data-turbo="false" class="portal-body {% if page.hide_header %}has-no-header{% else %}has-header{% endif %}{% if page.footer %} has-footer{% endif %}">
+<body data-turbo="false" class="portal-body {% if page.hide_header %}has-no-header{% else %}has-header{% endif %}{% if page.footer %} has-footer{% endif %}{% if page.activity %} is-activity{% endif %}">
 
 <!-- Dedicated Fixed Background Canvas -->
 <div class="portal-backdrop" aria-hidden="true"></div>

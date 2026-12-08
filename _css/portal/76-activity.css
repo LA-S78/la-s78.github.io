@@ -1,0 +1,105 @@
+/* The Discord Activity's menu (portal/activity.html, js/activity.js) */
+
+/* No language button in the Activity (Discord gives the language): the account pill sits in
+   the header by itself */
+.is-activity .header-tools {
+  top: 0;
+  left: 0;
+}
+.is-activity .id-pill-wrap {
+  position: static;
+}
+/* Discord signs people in and out, and keeps no offline copy to update */
+.is-activity .id-pop [data-id-action="sign-out"],
+.is-activity .id-pop [data-id-action="force-update"] {
+  display: none;
+}
+
+.act-status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* The section's heading keeps the panes' line under it (.content-pane h2:first-child); a
+   folded section drops it, leaving just the heading row */
+.act-sec .act-sec-head {
+  margin-bottom: 14px;
+}
+.act-sec.is-shut .act-sec-head {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none !important;
+}
+.act-fold {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  cursor: pointer;
+}
+.act-fold:disabled {
+  cursor: default;
+}
+.act-fold:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.act-sec-name {
+  flex: 1;
+  font-family: var(--font-headers);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-text, var(--accent-color));
+}
+.act-sec-note {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.act-fold .ui-ic {
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  color: var(--accent-color);
+  transition: transform 0.15s;
+}
+.act-sec:not(.can-fold) .act-fold .ui-ic {
+  display: none;
+}
+.act-sec.is-shut .act-fold .ui-ic {
+  transform: rotate(-90deg);
+}
+.act-sec.is-shut .act-rows {
+  display: none;
+}
+.act-tool .dir-title .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-color);
+}
+.act-foot {
+  margin: 4px 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+.act-foot a {
+  color: var(--accent-text, var(--accent-color));
+}
+@media (prefers-reduced-motion: reduce) {
+  .act-fold .ui-ic {
+    transition: none;
+  }
+}
