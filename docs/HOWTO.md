@@ -333,6 +333,13 @@ open the app, then:
 2. **Activities → URL Mappings:** a root mapping, prefix `/`, target `la-s78.app`. Discord
    loads the site through its own address (`<app id>.discordsays.com`); the site's root
    page sends Discord's launch on to the menu, in the person's language.
+   Add two more, for pictures from other sites (an Activity may only load from its own
+   address; `js/activity-frame.js` sends them through these):
+
+   | Prefix | Target |
+   | --- | --- |
+   | `/discord-cdn` | `cdn.discordapp.com` (Discord profile pictures) |
+   | `/game-images` | `phs-image.globallap.com` (players' pictures from the game) |
 3. **OAuth2 → Redirects:** add `https://127.0.0.1` if no redirect is listed (Discord asks for
    one, though an Activity's sign-in never goes to it); the website's own redirects stay.
 4. **Activities → Settings → Supported platforms:** tick Web, iOS and Android.

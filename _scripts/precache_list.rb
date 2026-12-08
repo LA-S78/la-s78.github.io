@@ -21,6 +21,7 @@ module PrecacheList
     '/js/mermaid.min.js',    # 3.3 MB, only used by the internal test page
     '/js/discord-sdk.js',    # Discord's SDK: only the Discord Activity uses it, which keeps no offline copy
     '/js/activity.js',       # the Discord Activity's menu (as above)
+    '/js/activity-frame.js', # the Activity's link to Discord (as above)
     '/images/compendium-desk.webp', # only on /reset, which empties the saved copy anyway
     '/images/chart-bg-',     # the architecture page's chart backgrounds (internal page)
     '/images/screenshot-',   # only the browser's "Install app" screen uses them (site.webmanifest)

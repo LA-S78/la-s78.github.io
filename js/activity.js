@@ -10,11 +10,13 @@
 //   matching sections of the guides and rules below (js/main.js initSearchEngine).
 // - The Capitol card says who holds the Capitol and who takes it next (tap to switch), from
 //   /api/calendar's rotation, in the calendar's own words.
-// - Links to other sites open through Discord (an Activity can't open them itself).
+// - Discord's hello, pictures from other sites and links to them: js/activity-frame.js,
+//   shared with the tool pages.
 // Outside Discord the page shows what the site's own sign-in would see.
 
+import { connect, launchQuery } from '/js/activity-frame.js';
+
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
-const LAUNCH_KEY = 'activity-launch'; // Discord's launch values, for coming back from a tool
 const LEVELS = { player: 1, officer: 2, steward: 3 };
 
 const t = (key, vars) => (window.t ? window.t(key, vars) : key);
@@ -198,51 +200,17 @@ async function signIn(sdk) {
 }
 
 async function startInDiscord() {
-  // Back from a tool page: the address no longer has Discord's launch values; put them back.
-  try {
-    if (params.has('frame_id')) sessionStorage.setItem(LAUNCH_KEY, location.search);
-    else if (sessionStorage.getItem(LAUNCH_KEY))
-      history.replaceState(null, '', location.pathname + sessionStorage.getItem(LAUNCH_KEY));
-  } catch {
-    // no session storage: only a fresh launch works
-  }
+  // Back from a tool page: the address no longer has Discord's launch values; put them back
+  const query = launchQuery();
+  if (!params.has('frame_id') && query) history.replaceState(null, '', location.pathname + query);
   say(t('activity.connecting'));
-  // Discord's SDK says hello to the page that opened this one (document.referrer), or to
-  // anyone if there was none. Here that page is our own (the site's root sending Discord's
-  // launch on, or a tool page's Portal button), so the hello never reached Discord: the
-  // Activity sat unsigned-in with no error (owner report, 2026-12-08). Our own address
-  // doesn't count as the opener.
-  try {
-    if (document.referrer && new URL(document.referrer).origin === location.origin)
-      Object.defineProperty(document, 'referrer', { value: '', configurable: true });
-  } catch {
-    // an unreadable referrer: left as it is
-  }
-  const { DiscordSDK } = await import('/js/discord-sdk.js');
-  const sdk = new DiscordSDK(CLIENT_ID);
   // The account pill's Sign in / Refresh: through Discord, never the website's login page
   // (which can't open inside Discord)
-  window.triggerDiscordLogin = () => signIn(sdk);
-  const answered = await Promise.race([
-    sdk.ready().then(() => true),
-    new Promise((done) => setTimeout(() => done(false), 15000)),
-  ]);
-  if (!answered) return say(t('activity.no_answer'));
+  window.triggerDiscordLogin = () => connect().then((sdk) => sdk && signIn(sdk));
+  // Discord's hello, pictures and links to other sites: js/activity-frame.js
+  const sdk = await connect();
+  if (!sdk) return say(t('activity.no_answer'));
   say('');
-
-  // Links to other sites go through Discord (it asks the person first)
-  document.addEventListener(
-    'click',
-    (e) => {
-      const a = e.target.closest('a[href]');
-      if (!a) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin === location.origin || !/^https?:$/.test(url.protocol)) return;
-      e.preventDefault();
-      sdk.commands.openExternalLink({ url: url.href }).catch(() => {});
-    },
-    true,
-  );
   if (!signedIn()) await signIn(sdk);
 }
 

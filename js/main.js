@@ -1132,6 +1132,16 @@
     document.addEventListener('DOMContentLoaded', addActivityBack);
   else addActivityBack();
   document.addEventListener('turbo:load', addActivityBack);
+  // A tool page inside the Activity: pictures from other sites through Discord's proxy, links
+  // to other sites through Discord (js/activity-frame.js); Sign in goes back to the menu,
+  // which signs in through Discord (the website's login page can't open inside Discord)
+  if (inDiscordActivity && !/\/activity\.html$/.test(location.pathname)) {
+    import('/js/activity-frame.js')
+      .then((frame) => frame.connect())
+      .catch((err) => console.warn('Activity:', err));
+    window.triggerDiscordLogin = () =>
+      window.location.assign(`/${document.documentElement.lang || 'en'}/activity.html`);
+  }
   if ('serviceWorker' in navigator && !inDiscordActivity) {
     // A new version (sw.js) asks open pages whether they can show the update toast. Pages
     // too old to answer are updated automatically after 2 s; this one answers, and shows
