@@ -149,6 +149,8 @@
     if (data.session) localStorage.setItem('auth-session', data.session);
     else localStorage.removeItem('auth-session');
     localStorage.setItem('auth-steward', data.steward ? 'true' : 'false');
+    // Their Appearance from their account (js/appearance-sync.js)
+    if (data.session) window.syncAppearance?.(true);
   }
   window.storeSignIn = storeSignIn;
 
@@ -1132,6 +1134,13 @@
     document.addEventListener('DOMContentLoaded', addActivityBack);
   else addActivityBack();
   document.addEventListener('turbo:load', addActivityBack);
+  // The Appearance saved to the person's account (js/appearance-sync.js): loaded once a visit
+  // and after signing in, changes saved as they're made. Guests (no pass): the device only.
+  window.syncAppearance = (afterSignIn = false) =>
+    import('/js/appearance-sync.js')
+      .then((sync) => sync.start({ afterSignIn }))
+      .catch((err) => console.warn('Appearance sync:', err));
+  if (localStorage.getItem('auth-session')) window.syncAppearance();
   // A tool page inside the Activity: pictures from other sites through Discord's proxy, links
   // to other sites through Discord (js/activity-frame.js); Sign in goes back to the menu,
   // which signs in through Discord (the website's login page can't open inside Discord)
