@@ -1707,3 +1707,51 @@ migration:
   map_confirm_unknown: Открыть карту сервера {name} и показать их на {x}, {y}?
   map_confirm_note: Участники их альянса также будут показаны. Поиск альянса использует один из дневных общих лимитов, если кто-то другой его еще не использовал сегодня.
   map_ok: Открыть карту
+activity:
+  page_title: Discord-портал
+  sub_steward: Портал стюарда
+  sub_officer: Портал офицера
+  sub_player: Портал игрока
+  signing_in: Вход через Discord…
+  sign_in_failed: Не удалось войти через Discord. Закройте приложение и откройте его снова.
+  outside_discord: Это меню для LA-S78 в Discord. Откройте его через Discord; здесь показано то, что вы видите при текущем входе.
+  sec_steward: Стюард
+  sec_steward_note: Руководство сервера
+  sec_officer: Офицер
+  sec_officer_note: R4 и R5
+  sec_player: Игрок
+  sec_player_note: Все
+  back: Портал
+  open_site: Нужна полная версия сайта?
+  open_site_link: Открыть la-s78.app
+  tools:
+    steward_tools:
+      title: Инструменты стюарда
+      sub: Одобрения, изображения, миграция и поиск
+    blacklist:
+      title: Черный список
+      sub: Позиции, время последнего входа и обновление
+    dashboard:
+      title: Панель альянса
+      sub: Участники, графики и ротация караванов
+    nominate:
+      title: Номинации на награды
+      sub: Номинируйте игроков на награды этой недели
+    distribute:
+      title: Консоль короля
+      sub: Раздача наград короля
+    calendar:
+      title: Календарь
+      sub: События, Капитолий и Война Королевств
+    territory:
+      title: Карта территории
+      sub: Альянсы, рейтинг и границы NAP
+    rules:
+      title: Правила сервера
+      sub: NAP, Капитолий, миграция и многое другое
+    guides:
+      title: Гайды по игре
+      sub: Механики, стратегии и билды
+    user:
+      title: Мои настройки
+      sub: Внешний вид и ваш аккаунт

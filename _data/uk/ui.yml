@@ -3,7 +3,8 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Довідник із виживання
+  subtitle: Довідник з виживання
+  activity_back: Портал
 footer:
   nav_home: Головна
   nav_rules: Правила

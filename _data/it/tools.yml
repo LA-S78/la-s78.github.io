@@ -1687,3 +1687,51 @@ migration:
   map_confirm_unknown: Aprire la mappa del server di {name} e mostrarli a {x}, {y}?
   map_confirm_note: Anche i membri della loro alleanza verranno mostrati. Cercare un'alleanza utilizza una delle ricerche condivise del giorno, a meno che qualcuno non l'abbia già fatto oggi.
   map_ok: Apri la mappa
+activity:
+  page_title: Portale Discord
+  sub_steward: Portale Steward
+  sub_officer: Portale Ufficiali
+  sub_player: Portale Giocatori
+  signing_in: Accesso con Discord in corso...
+  sign_in_failed: Accesso con Discord non riuscito. Chiudi l'Attività e riaprila.
+  outside_discord: Questo è il menu per l'Attività LA-S78 su Discord. Aprilo da Discord; qui viene mostrato ciò che vedresti con il tuo accesso attuale.
+  sec_steward: Steward
+  sec_steward_note: Leadership del server
+  sec_officer: Ufficiale
+  sec_officer_note: R4 e R5
+  sec_player: Giocatore
+  sec_player_note: Tutti
+  back: Portale
+  open_site: Ti serve la pagina completa?
+  open_site_link: Apri la-s78.app
+  tools:
+    steward_tools:
+      title: Strumenti Steward
+      sub: Approvazioni, immagini, migrazione e ricerche
+    blacklist:
+      title: Blacklist
+      sub: Posizioni, ultimo avvistamento e aggiornamento
+    dashboard:
+      title: Dashboard Alleanza
+      sub: Membri, grafici e rotatore carovane
+    nominate:
+      title: Nomine ricompense
+      sub: Nomina i giocatori per le ricompense di questa settimana
+    distribute:
+      title: Console del Re
+      sub: Distribuisci le ricompense del Re
+    calendar:
+      title: Calendario
+      sub: Eventi, Campidoglio e Guerra tra Regni
+    territory:
+      title: Mappa territorio
+      sub: Alleanze, posizioni e confini NAP
+    rules:
+      title: Regole del server
+      sub: NAP, Campidoglio, migrazione e altro
+    guides:
+      title: Guide di gioco
+      sub: Meccaniche, strategie e build
+    user:
+      title: Impostazioni personali
+      sub: Aspetto e account

@@ -3,7 +3,8 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Hayatta Kalma Rehberi
+  subtitle: Hayatta Kalma Külliyatı
+  activity_back: Portal
 footer:
   nav_home: Ana Sayfa
   nav_rules: Kurallar

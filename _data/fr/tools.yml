@@ -1687,3 +1687,51 @@ migration:
   map_confirm_unknown: Ouvrir la carte du serveur de {name} et les afficher en {x}, {y} ?
   map_confirm_note: Les membres de leur alliance sont également affichés. La recherche d'une alliance utilise l'une des recherches partagées du jour, sauf si quelqu'un l'a déjà fait.
   map_ok: Ouvrir la carte
+activity:
+  page_title: Portail Discord
+  sub_steward: Portail du Steward
+  sub_officer: Portail de l'Officier
+  sub_player: Portail du Joueur
+  signing_in: Connexion à Discord en cours...
+  sign_in_failed: La connexion à Discord a échoué. Fermez l'activité et rouvrez-la.
+  outside_discord: Ceci est le menu pour l'activité LA-S78 dans Discord. Ouvrez-le depuis Discord ; ici, il montre ce que votre connexion actuelle verrait.
+  sec_steward: Steward
+  sec_steward_note: Leadership du serveur
+  sec_officer: Officier
+  sec_officer_note: R4 et R5
+  sec_player: Joueur
+  sec_player_note: Tout le monde
+  back: Portail
+  open_site: Besoin de la page complète ?
+  open_site_link: Ouvrir la-s78.app
+  tools:
+    steward_tools:
+      title: Outils du Steward
+      sub: Approbations, images, migration et recherches
+    blacklist:
+      title: Liste noire
+      sub: Positions, dernière vue et actualisation
+    dashboard:
+      title: Tableau de bord de l'Alliance
+      sub: Membres, graphiques et le rotor de la caravane
+    nominate:
+      title: Nominations aux récompenses
+      sub: Nommer des joueurs pour les récompenses de cette semaine
+    distribute:
+      title: Console du Roi
+      sub: Distribuer les récompenses du Roi
+    calendar:
+      title: Calendrier
+      sub: Événements, le Capitole et la Guerre des Royaumes
+    territory:
+      title: Carte du territoire
+      sub: Alliances, classements et frontières NAP
+    rules:
+      title: Règles du serveur
+      sub: NAP, le Capitole, migration et plus
+    guides:
+      title: Guides de jeu
+      sub: Mécaniques, stratégies et builds
+    user:
+      title: Mes paramètres
+      sub: Apparence et votre compte
