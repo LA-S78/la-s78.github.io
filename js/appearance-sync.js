@@ -89,12 +89,12 @@ function apply(s) {
   }
 }
 
-/** Saves the device's look if it changed since the last sync. */
-export async function push({ leaving = false } = {}) {
+/** Saves the device's look if it changed since the last sync (or always, with `force`). */
+export async function push({ leaving = false, force = false } = {}) {
   const me = myPass();
   if (!me) return;
   const { s, d } = snapshot();
-  if (synced(me.uid)?.d === d) return;
+  if (!force && synced(me.uid)?.d === d) return;
   try {
     const res = await fetch('/api/dashboard', {
       method: 'POST',
@@ -102,6 +102,8 @@ export async function push({ leaving = false } = {}) {
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${me.pass}` },
       body: JSON.stringify({ action: 'save-my-appearance', s }),
     });
+    // Refused as too big: not sent again until the look changes (the device keeps it)
+    if (res.status === 413) return remember(me.uid, d, synced(me.uid)?.at || 0);
     if (!res.ok) return;
     const data = await res.json();
     remember(me.uid, d, data.at || Date.now());
@@ -129,9 +131,10 @@ export async function pull() {
   }
   const local = snapshot();
   const rec = synced(me.uid);
-  // Nothing saved yet: this device's look becomes the account's
+  // Nothing saved (yet, or no longer: unsaved for a year, or trimmed to keep the file small):
+  // this device's look becomes the account's, even if this device thinks it synced it
   if (!saved) {
-    await push();
+    await push({ force: true });
     return false;
   }
   const savedD = JSON.stringify(
