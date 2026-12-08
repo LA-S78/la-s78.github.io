@@ -9,6 +9,7 @@ import { handleDevUpdateCommand } from './_bot_devupdate.js';
 import { NOT_HANDLED, getBotStrings, resolveUserId, resolveUserLocale } from './_bot_common.js';
 import { handleRulesCommand, handleSbCommand } from './_bot_info.js';
 import { handleMapCommand, handleMapViewButton } from './_bot_map.js';
+import { handleMenuCommand } from './_bot_menu.js';
 import { handleProposalButton } from './_bot_proposals.js';
 import { handleRankCommand } from './_bot_rank.js';
 import { handleRegisterBotCommand } from './_bot_register.js';
@@ -30,6 +31,7 @@ const COMMANDS = {
   sb: handleSbCommand,
   rules: handleRulesCommand,
   map: handleMapCommand,
+  menu: handleMenuCommand,
   registerbot: handleRegisterBotCommand,
   nominate: handleNominateCommand,
   caravan: handleCaravanCommand,

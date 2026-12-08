@@ -454,6 +454,7 @@ bot_commands:
   rules_rule: "Specific rule number to view"
   map: "View the live territory map"
   map_long: "View live Last Asylum territory map"
+  menu: "Open the LA-S78 portal here in Discord"
   devupdate: "Copy the live data into the test site's data (Stewards only; only you see the reply)"
   registerbot: "Register alliance server or sync slash commands"
   registerbot_action: "Action to perform (leave blank to get registration portal link)"

@@ -212,6 +212,11 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "menu",
+      "description": "Open the LA-S78 portal here in Discord",
+      "type": 1
     }
   ],
   "nap": [
@@ -441,6 +446,11 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "menu",
+      "description": "Open the LA-S78 portal here in Discord",
+      "type": 1
     }
   ],
   "wlo": [
@@ -619,6 +629,11 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "menu",
+      "description": "Open the LA-S78 portal here in Discord",
+      "type": 1
     }
   ]
 }

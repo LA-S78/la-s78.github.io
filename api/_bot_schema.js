@@ -181,6 +181,11 @@ const ALLIANCE_COMMANDS = [
     description: 'View live Last Asylum territory map',
     type: 1,
   },
+  {
+    name: 'menu',
+    description: 'Open the LA-S78 portal here in Discord',
+    type: 1,
+  },
 ];
 
 /**

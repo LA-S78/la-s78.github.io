@@ -339,8 +339,10 @@ open the app, then:
 
 Then open it from the app launcher in a server where the bot is. Discord signs the person in
 (they're asked once to allow it), and the menu shows the tools for their role, Stewards
-first. Tools open inside the Activity with a **Portal** button to come back. `/menu` (the
-next step) will open it straight from a command.
+first. Tools open inside the Activity with a **Portal** button to come back. `/menu` opens it
+straight from a command: the main servers get it when this change reaches `main` (the
+Discord commands workflow), alliance servers when a Steward runs `/registerbot` → Sync All
+Registered Servers. Without step 1, Discord answers `/menu` with "This interaction failed".
 
 ## The Last Asylum Tracker key
 
