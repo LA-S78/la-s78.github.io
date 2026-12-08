@@ -41,3 +41,15 @@ export async function markDone(gist, job, day, key = '', { save = updateGist } =
     { gist },
   );
 }
+
+/**
+ * The Gist file without `job`'s note, for a save that gives the job new work (an approved
+ * blacklist proposal with an ID): the next check runs it the same day. Null when there's no
+ * note to remove (nothing to save).
+ */
+export function withoutDone(gist, job) {
+  const all = gistJson(gist, DONE_FILE, {}) || {};
+  if (!all[job]) return null;
+  const { [job]: _gone, ...rest } = all;
+  return rest;
+}

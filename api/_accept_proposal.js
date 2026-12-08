@@ -21,6 +21,7 @@ import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
 import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
+import { DONE_FILE, withoutDone } from './_daily_done.js';
 
 const jsonResult = (status, json) => ({ status, json });
 
@@ -262,11 +263,16 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           currentState.updatedBy = submittedBy || 'Discord Admin';
           listedAfter = blacklist;
 
+          // A new ID to look up: the blacklist's "done for today" goes (api/_daily_done.js), so
+          // the next 5-minute check looks it up the same day (a name already listed doesn't
+          // change the blacklist itself, which the note's fingerprint follows)
+          const doneNote = diff.some((d) => d?.sid) ? withoutDone(gist, 'blacklist') : null;
           return {
             files: {
               'map-state.json': currentState,
               // Current names and pictures (api/_blacklist.js), no IDs
               [LIVE_FILE]: liveAfter(diff, blacklist, gistJson(gist, LIVE_FILE, {})),
+              ...(doneNote ? { [DONE_FILE]: doneNote } : {}),
             },
             description: `Blacklist updated by ${submittedBy || 'Admin'} at ${new Date().toISOString()}`,
           };
