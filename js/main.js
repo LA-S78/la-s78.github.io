@@ -559,6 +559,35 @@
     requestAnimationFrame(check);
   }
 
+  // Inside the Discord Activity, a page opened at one of its sections (the menu's Territory
+  // and Blacklist: alliance.html#nap-territory) shows that section only (owner, 2026-12-08):
+  // Territory opened at the alliance list on a phone when the menu was scrolled to the top,
+  // and with nothing above it, the section is always where the page starts. The page's section
+  // links, a new #section and the Blacklist's "show on the map" switch to that section.
+  const ACT_HOST = /\.discordsays\.com$/;
+  function showActivityPane(id) {
+    if (!ACT_HOST.test(location.hostname) || !id) return false;
+    const panes = [...document.querySelectorAll('main section.content-pane[id]')];
+    const pane = panes.find((p) => p.id === id);
+    if (!pane) return false;
+    panes.forEach((p) => p.classList.toggle('act-other-pane', p !== pane));
+    document.documentElement.classList.add('act-one-pane');
+    return true;
+  }
+  if (ACT_HOST.test(location.hostname)) {
+    window.addEventListener('hashchange', () =>
+      showActivityPane(decodeURIComponent(location.hash.slice(1))),
+    );
+    document.addEventListener('anchor-nav:go', (e) => showActivityPane(e.detail));
+    window.addEventListener('map:show-player', () => {
+      if (document.documentElement.classList.contains('act-one-pane'))
+        showActivityPane('nap-territory');
+    });
+    document.addEventListener('turbo:before-render', () =>
+      document.documentElement.classList.remove('act-one-pane'),
+    );
+  }
+
   function initAnchorScrolling() {
     const navLinks = document.querySelectorAll('.anchor-link');
     navLinks.forEach((link) => {
@@ -919,6 +948,7 @@
     highlightActiveFooterNav();
     initThemeToggle();
     syncHeaderSubtitle();
+    showActivityPane(decodeURIComponent(window.location.hash.slice(1)));
     initScrollMemory();
     setTimeout(() => scrollActiveNavIntoView(), 100);
     initMapInteraction();

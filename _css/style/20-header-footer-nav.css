@@ -680,6 +680,14 @@ html.in-discord-mobile #mobile-container::before {
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
 }
+/* Room under a tool page's content, so the Portal button never covers its last controls */
+body:has(> .act-back) main {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 72px);
+}
+/* Opened at one section (js/main.js showActivityPane): only that section */
+.act-one-pane main section.content-pane.act-other-pane {
+  display: none;
+}
 .act-back .ui-ic {
   width: 18px;
   height: 18px;
