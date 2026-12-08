@@ -5,6 +5,14 @@ header:
   # Inside the Discord Activity: the link back to its menu (js/main.js)
   activity_back: "Portal"
 
+# When saving the Appearance to the account fails (js/appearance-sync.js): a small notice, or a
+# line on the Appearance page
+appearance_sync:
+  failed: "Your look couldn't be saved to your account just now. It's kept on this device and will be saved later."
+  too_big: "Your look is too big to save to your account. It's kept on this device."
+  signed_out: "Your sign-in has run out, so your look isn't being saved to your account. Sign in again to save it."
+  dismiss: "OK"
+
 #footer icon names
 footer:
   nav_home: "Home"

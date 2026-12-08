@@ -29,6 +29,8 @@ strings: [user_dashboard]
       <div class="ud-card-body" id="ud-appearance-body">
         <!-- Saved to the account with a login pass (js/appearance-sync.js); a guest's stays on the device -->
         <p class="ud-note" id="ud-appearance-about" data-device="{{ "user_dashboard.appearance_about" | t }}">{{ "user_dashboard.appearance_about_account" | t }}</p>
+        <!-- Saving to the account failed (js/appearance-sync.js fills it) -->
+        <p class="status-banner warning ud-sync-status" id="ud-sync-status" role="status" hidden></p>
 
         <!-- Two parts, each folding on its own (owner, 2026-12-04): the site's theme, which
              applies at once, and the buttons' and switches' style, kept with Save -->

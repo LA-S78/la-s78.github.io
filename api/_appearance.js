@@ -13,6 +13,7 @@
 
 import crypto from 'crypto';
 import { gistJson, updateGist } from './_gist.js';
+import { say } from './_messages.js';
 
 const FILE = 'user-appearance.json';
 const YEAR_MS = 365 * 24 * 3600 * 1000;
@@ -96,17 +97,24 @@ export async function myAppearance(req, res, { gist, session, secret }) {
     const s = cleanSettings(req.body.s);
     if (!s) return res.status(413).json({ error: 'Too big to save.' });
     const at = Date.now();
-    await updateGist(
-      (fresh) => {
-        if (fresh?.files?.[FILE]?.truncated) throw new Error(`${FILE} is too large to read.`);
-        const all = gistJson(fresh, FILE, {});
-        for (const [k, v] of Object.entries(all)) if (!v?.at || at - v.at > YEAR_MS) delete all[k];
-        all[key] = { s, at };
-        trimToSize(all, key);
-        return { files: { [FILE]: all }, description: 'Save a person’s appearance' };
-      },
-      { gist },
-    );
+    try {
+      await updateGist(
+        (fresh) => {
+          if (fresh?.files?.[FILE]?.truncated) throw new Error(`${FILE} is too large to read.`);
+          const all = gistJson(fresh, FILE, {});
+          for (const [k, v] of Object.entries(all))
+            if (!v?.at || at - v.at > YEAR_MS) delete all[k];
+          all[key] = { s, at };
+          trimToSize(all, key);
+          return { files: { [FILE]: all }, description: 'Save a person’s appearance' };
+        },
+        { gist },
+      );
+    } catch (err) {
+      // Logged without the settings or whose they are; the device keeps the look and tries later
+      console.error('Appearance not saved:', err.message);
+      return res.status(503).json({ error: say('api_dashboard.appearance_save_failed') });
+    }
     return res.status(200).json({ ok: true, at });
   }
   return false;
