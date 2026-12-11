@@ -15,7 +15,7 @@ export const DEFAULT_CALENDAR_CONFIG = {
   // hour), how long it runs, how many alliances garrison in turn, and the capturer's last
   // window, long enough to reach 100% and end it; the others share the rest equally
   // (owner, 2026-12-11: four slots over 6 hours)
-  garrison: { slots: 4, event_hours: 6, capture_hours: 2, start_hour_gt: 14 },
+  garrison: { slots: 4, event_hours: 6, capture_hours: 2, start_hour_gt: 12 },
   capitol_rotation: [
     { week: 1, is_kw: true, phase: 'Kingdom War Week 1', capitol_rank: 3 },
     { week: 2, is_kw: true, phase: 'Kingdom War Week 2', capitol_rank: 2 },

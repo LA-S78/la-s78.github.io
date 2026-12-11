@@ -70,7 +70,7 @@ export function describeGarrison(status, config = {}, alliances = {}, now = Date
     slots: 4,
     event_hours: 6,
     capture_hours: 2,
-    start_hour_gt: 14,
+    start_hour_gt: 12,
     ...(config.garrison || {}),
   };
   // The event on the capture day (captureTimestamp is that day's 00:00 GT)
