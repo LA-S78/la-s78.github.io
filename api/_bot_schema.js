@@ -23,6 +23,7 @@ const ALLIANCE_COMMANDS = [
           { name: "👑 Capitol: holder, daily reset and what's next", value: 'capitol' },
           { name: "🛡️ Alliance: your alliance's events today", value: 'alliance' },
           { name: '🏰 Kingdom: server-wide events today', value: 'kingdom' },
+          { name: "⚔️ Garrison: the Capitol event's order and times", value: 'garrison' },
         ],
       },
       {

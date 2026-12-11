@@ -21,6 +21,7 @@ import {
   handleRewardsCommand,
 } from './_bot_rewards.js';
 import { handleAscensionButton } from './_bot_ascension.js';
+import { handleGarrisonButton } from './_bot_garrison.js';
 import { handleCaravanCommand } from './_bot_caravan.js';
 
 export const config = { api: { bodyParser: false } };
@@ -46,6 +47,7 @@ const BUTTONS = [
   ['kw_result:', handleKingdomWarResultButton],
   ['confirm_kvk_reset:', handleOldOutcomeButton],
   ['ascension:', handleAscensionButton],
+  ['garrison:', handleGarrisonButton],
 ];
 
 async function getRawBody(req) {
