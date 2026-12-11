@@ -92,10 +92,10 @@ rewards_card:
   officers: Ufficiali
   open: Aperto
   closed: Chiuso
-  time_left: "{time} al termine"
+  time_left: "{time} rimanente"
   opens_in: apre tra {time}
   closes_at: Chiude {when}
-  opens_at: Apre {when}, dopo l'evento del Campidoglio di venerdì
+  opens_at: Apre {when}, dopo l'evento del Campidoglio del venerdì
   off_week: Settimana di pausa
   kw_won: KW vinta
   kw_lost: KW persa
@@ -104,17 +104,18 @@ rewards_card:
   set_two: Ricompensa Re della Battaglia
   set_two_if_won: Ricompensa Re della Battaglia, se la guerra è vinta
   if_won: se vinta
-  no_rank: 'Nessun rango in classifica: niente casse'
+  no_rank: 'Nessun rango in classifica: niente scrigni'
   list_sent: Lista inviata · {count}
-  sent_at: Inviata {when}
+  sent_at: Inviato {when}
   empty_slots: "{n} vuoti"
   list_not_sent: Lista non inviata
   no_list_closed: Nessuna lista mentre è chiuso
   edit_list: Modifica
   send_list: Invia lista
   ask_r5: R5 o /nominate
-  ask_r5_help: Il tuo R5 può aprire la pagina di nomina da qui, oppure digitare /nominate su Discord.
+  ask_r5_help: Il tuo R5 può aprire la pagina delle nomine da qui o eseguire /nominate su Discord.
   buyout_bonus: 'Riscatto: {amount} {chest} in ogni set vinto'
+  buyout_bonus_help_defender: 'Finanziato dall''alleanza #1, che ha vinto la settimana'
   buyout_threat: 'minaccia: {threat}'
   buyout_cost: 'Riscatto: {amount} {chest} in ogni set'
   buyout_cost_help: Finanziamento dell'alleanza sfollata questa settimana
@@ -439,41 +440,43 @@ nominate:
   saved: Salvato. Puoi modificarlo fino al {when}.
   save_failed: 'Impossibile salvare: {error}'
 kings_console:
-  page_title: Console Distribuzione del Re
-  title: Console Distribuzione del Re
-  loading: Caricamento candidature...
+  page_title: Console di Distribuzione del Re
+  title: Console di Distribuzione del Re
+  loading: Caricamento nomine...
   by_chest: Per Scrigno
   by_alliance: Per Alleanza
-  can_tick: Tocca un giocatore una volta che il suo scrigno è stato consegnato nel gioco. Le spunte vengono salvate per tutti e uno scrigno spuntato rimane al giocatore se gli elenchi vengono riordinati.
+  can_tick: Tocca un giocatore una volta che il suo scrigno è stato consegnato nel gioco. I segni di spunta sono salvati per tutti e uno scrigno spuntato rimane con quel giocatore se le liste vengono riordinate.
   view_only_signed_out: 'Solo visualizzazione. La lista di controllo del Re può essere spuntata dagli R4/R5 e dagli Steward di {king}: accedi con Discord (in alto a destra).'
   view_only: 'Solo visualizzazione: la lista di controllo viene spuntata dagli R4/R5 e dagli Steward di {king}.'
   kings_alliance: l'alleanza del Re
-  load_failed: 'Caricamento candidature fallito: {error}'
-  closed: Le ricompense sono chiuse. Gli elenchi sottostanti provengono dall'ultima settimana; le prossime ricompense apriranno venerdì verso le 20:00 GT.
+  load_failed: 'Caricamento nomine non riuscito: {error}'
+  closed: Le ricompense sono chiuse. Le liste sottostanti risalgono all'ultima settimana; le prossime ricompense aprono venerdì verso le 20:00 GT.
   hold_title: 'Trattieni gli scrigni:'
-  hold: "{title} attendono il risultato della battaglia di sabato prima della distribuzione. Se la guerra è vinta, gli scrigni Ricompensa Re della Battaglia si aprono e ogni elenco viene riordinato. Le ricompense chiudono il {when}."
+  hold: "{title} attendi il risultato della battaglia di sabato prima di consegnare. Se la guerra viene vinta, gli scrigni Ricompensa Re della Battaglia si aprono e ogni lista viene riordinata. Le ricompense chiudono {when}."
   won_title: 'Guerra tra Regni vinta:'
-  won: "{title} distribuiscono entrambi i set. Le ricompense chiudono il {when} (mercoledì 00:00 GT)."
+  won: "{title} consegna entrambi i set. Le ricompense chiudono {when} (mercoledì 00:00 GT)."
   week_title: 'Ricompense {week}:'
-  week: "{title} distribuiscono l'Encomio del Re. Le ricompense chiudono il {when} (mercoledì 00:00 GT)."
+  week: "{title} consegna l'Encomio del Re. Le ricompense chiudono {when} (mercoledì 00:00 GT)."
   buyout_title: 'Restituzione in tempo di guerra attiva:'
-  no_nominations: Nessuna candidatura inviata ancora.
-  no_entries: 0 Destinatari inseriti
-  progress: 'Progresso: {sent} / {total} Distribuiti'
+  buyout_one_defender: "{title} {tags} include slot bonus Volontà del Comandante finanziati dalla quota dell'alleanza #1."
+  buyout_other_defender: "{title} {tags} includono slot bonus Volontà del Comandante finanziati dalla quota dell'alleanza #1."
+  no_nominations: Nessuna nomina inviata ancora.
+  no_entries: 0 Voci destinatarie
+  progress: 'Avanzamento: {sent} / {total} Distribuito'
   alliance_heading: "[{tag}] • Rango {rank} ({n})"
   was_named: elencato come {name}
   left_alliance: Non più in [{tag}]
   ticked_by: Consegnato (bloccato) · spuntato da {name} · {when}
-  buyout_badge: BUYOUT
+  buyout_badge: RISCATTO
   pool_reg: REG
   pool_kw: KW
   copy_prompt: Copia il nome del destinatario
-  not_on_list: "{name} non è più nell'elenco di [{tag}] (l'alleanza l'ha modificato)."
-  now_reserve: "{name} non ha più uno scrigno nell'elenco di [{tag}]."
-  now_other_chest: "{name} ora riceve {chest}, non {shown}."
-  stop_warning: 'Stop: non inviare quel {chest}. {why} Gli elenchi sono stati aggiornati: copia di nuovo il nome dall''elenco sottostante.'
-  stop_alert: Non inviare!
-  lists_refreshed: Gli elenchi sono stati aggiornati.
+  not_on_list: "{name} non è più nella lista di [{tag}] (l'alleanza l'ha cambiato)."
+  now_reserve: "{name} non ha più uno scrigno nella lista di [{tag}]."
+  now_other_chest: "{name} ora ottiene {chest}, non {shown}."
+  stop_warning: 'Stop: non inviare quel {chest}. {why} Le liste sono state aggiornate: copia di nuovo il nome dalla lista sottostante.'
+  stop_alert: Non inviarlo!
+  lists_refreshed: Le liste sono state aggiornate.
   stop_ok: Non lo invierò
 register:
   page_title: Registrazione Server Alleanza
@@ -737,18 +740,18 @@ calendar_events:
   removed: Operazione rimossa.
 kings_scheduler:
   title: Rotazione Campidoglio
-  subtitle: Programma automatizzato di difesa dagli scontri e restituzione
-  overrides: 'Sovrascritture: {n}/2'
+  subtitle: Programma automatizzato di Difesa degli Abbinamenti e Restituzione
+  overrides: 'Override: {n}/2'
   loading: Caricamento programma in tempo reale...
-  off_week: Settimana di riposo
+  off_week: Settimana di pausa
   week_fri: Settimana {n} Ven
   boss_window: Finestra Boss {n}
   kvk_finale: Finale KvK
-  loot_one: "{n} Forziere del Re"
-  loot_other: "{n} Forzieri del Re"
-  loot_border: 2 Forzieri del Re + Bordo
+  loot_one: "{n} Scrigno del Re"
+  loot_other: "{n} Scrigni del Re"
+  loot_border: 2 Scrigni del Re + Bordo
   active: ATTIVO
-  buyouts_title: Restituzione riscatto in tempo di guerra attiva
+  buyouts_title: Restituzione Riscatto in tempo di guerra attivo
   buyouts_count: "{n} Attivi"
   installment: 'Pagamento Settimana {week}:'
   payout: "{reg} & {kw}"
@@ -760,37 +763,43 @@ kings_scheduler:
   threat: "(Minaccia: {threat})"
   red_list: Lista Rossa
   wartime_buyout: Riscatto in tempo di guerra
-  override_title: Dichiara sovrascrittura programma
-  override_help: Esplorato un server pericoloso? Inserisci l'ID del server avversario
-  target_week: Settimana KvK target
-  week1_option: Venerdì Settimana 1 (Scontro Boss 2)
-  week2_option: Venerdì Settimana 2 (Scontro Boss 3)
+  override_title: Dichiara Override Programma
+  override_help: Hai esplorato un server pericoloso? Inserisci l'ID server dell'avversario
+  target_week: Settimana KvK Target
+  week1_option: Settimana 1 venerdì (Abbinamento Boss 2)
+  week2_option: Settimana 2 venerdì (Abbinamento Boss 3)
   opponent: Avversario esplorato (Server)
   opponent_example: es. S94, S77
-  disclaimer: "*Le sovrascritture inviano una proposta al senato alla leadership di Discord per la verifica."
-  dispatch: Revisiona e invia sovrascrittura
-  already_scheduled: "{who} Nessuna sovrascrittura di difesa richiesta."
-  step1: 'Passaggio 1: Scambio calendario (Costo 0 forzieri)'
+  disclaimer: "*Gli override inviano una proposta al senato alla leadership di Discord per la verifica."
+  dispatch: Revisiona e Invia Override
+  already_scheduled: "{who} Nessun override di difesa richiesto."
+  defender_scheduled_who: "{ally} è già programmato per la Settimana {n}."
+  step1: 'Passaggio 1: Scambio Calendario (Costo 0 Scrigni)'
+  defender_step1_text: "{ally} (l'alleanza #1) prenderà {week} per la difesa del regno contro {threat}."
   week_label: Settimana {n}
   opponent_placeholder: "[Avversario]"
   week3_finale: 'Finale Settimana 3:'
-  lose_nothing: "{ally} perde 0 forzieri. {wlo} perde 0 forzieri."
-  step2: 'Passaggio 2: Riscatto in tempo di guerra (Restituzione a 2 rate)'
-  step2_text: 'Questa è la {second} in questo ciclo. La Settimana 3 è già stata scambiata, quindi {ally} resta fuori e riceve un riscatto con forzieri:'
-  second_override: seconda sovrascrittura di difesa
+  lose_nothing: "{ally} perde 0 scrigni. {wlo} perde 0 scrigni."
+  step2: 'Passaggio 2: Riscatto in tempo di guerra (Restituzione in 2 rate)'
+  step2_text: 'Questa è la {second} in questo ciclo. La Settimana 3 era già stata scambiata, quindi {ally} si siede fuori e riceve un riscatto con scrigni:'
+  second_override: secondo override di difesa
   distribution: 'Distribuzione Settimana {n}:'
   plus_gold: "+1 Oro Regolare & +1 Oro KW a [{tag}]"
-  buyout_perks: "{ally} perde 2 forzieri del Re, guadagna 4 forzieri d'oro. {wlo} guadagna 2 forzieri del Re, perde 4 forzieri d'oro."
-  proposal_buyout: Dichiara riscatto in tempo di guerra
-  proposal_swap: Dichiara scambio di difesa
+  buyout_perks: "{ally} perde 2 scrigni del Re, guadagna 4 scrigni d'oro. {wlo} guadagna 2 scrigni del Re, perde 4 scrigni d'oro."
+  proposal_buyout: Dichiara Riscatto in tempo di guerra
+  proposal_swap: Dichiara Scambio Difesa
+  defender_sum_second: 2° Override Difesa di {ally}
+  defender_sum_first: 1° Override Difesa di {ally}
   sum_vs: Settimana {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Riscatto in tempo di guerra emesso"
-  sum_four_gold: 4 Forzieri d'oro totali
-  sum_installment: 'Rata {i} (W{week}):'
+  sum_buyout_issued: Riscatto in tempo di guerra [{tag}] emesso
+  sum_four_gold: 4 Scrigni d'oro totali
+  sum_installment: 'Rata {i} (S{week}):'
   sum_installment_chests: 1 Oro Reg + 1 Oro KW
-  sum_swap: Scambio calendario
-  sum_promoted: "[{tag}] Promosso alla finale della Settimana 3"
-  sum_promoted_text: "(2 Forzieri del Re + Oggetto buff)"
+  sum_swap: Scambio Calendario
+  defender_sum_swap_text: "{ally} prende S{n} venerdì"
+  sum_promoted: "[{tag}] Promosso alla Finale della Settimana 3"
+  sum_promoted_text: "(2 Scrigni del Re + Oggetto Buff)"
+  defender_sum_cost: 'Costo Scrigni Alleanza {ally}: 0'
 rewards_planner:
   host_week: Settimana di Hosting Attiva
   planner_mode: Modalità Pianificatore

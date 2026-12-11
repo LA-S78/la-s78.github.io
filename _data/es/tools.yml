@@ -88,35 +88,36 @@ dashboard:
   confirm_delete_ok: Eliminar gráfica
   this_chart: esta gráfica
 rewards_card:
-  title: Recompensas Semanales
+  title: Recompensas semanales
   officers: Oficiales
   open: Abierto
   closed: Cerrado
-  time_left: Quedan {time}
+  time_left: "{time} restantes"
   opens_in: abre en {time}
   closes_at: Cierra el {when}
-  opens_at: Abre el {when}, después del evento de capitolio del viernes
+  opens_at: Abre el {when}, después del evento del capitolio del viernes
   off_week: Semana de descanso
   kw_won: KW ganada
   kw_lost: KW perdida
   kw_pending: KW pendiente
-  set_one: Encomienda del Rey
+  set_one: Mención del Rey
   set_two: Recompensa del Rey de la Batalla
   set_two_if_won: Recompensa del Rey de la Batalla, si se gana la guerra
   if_won: si se gana
   no_rank: 'Sin rango en la clasificación: sin cofres'
   list_sent: Lista enviada · {count}
   sent_at: Enviado el {when}
-  empty_slots: "{n} vacíos"
+  empty_slots: "{n} vacío"
   list_not_sent: Lista no enviada
   no_list_closed: No hay lista mientras está cerrado
   edit_list: Editar
   send_list: Enviar lista
   ask_r5: R5 o /nominate
   ask_r5_help: Tu R5 puede abrir la página de nominación desde aquí, o ejecutar /nominate en Discord.
-  buyout_bonus: 'Compra: {amount} {chest} en cada set ganado'
+  buyout_bonus: 'Rescate: {amount} {chest} en cada set ganado'
+  buyout_bonus_help_defender: 'Financiado por la alianza #1, que tomó la semana'
   buyout_threat: 'amenaza: {threat}'
-  buyout_cost: 'Compra: {amount} {chest} en cada set'
+  buyout_cost: 'Rescate: {amount} {chest} en cada set'
   buyout_cost_help: Financiando a la alianza desplazada esta semana
 roster:
   title: Lista de la Alianza
@@ -444,36 +445,38 @@ kings_console:
   loading: Cargando nominaciones...
   by_chest: Por cofre
   by_alliance: Por alianza
-  can_tick: Marca a un jugador una vez que su cofre se entregue en el juego. Las marcas se guardan para todos, y un cofre marcado permanece con ese jugador si las listas se reordenan.
-  view_only_signed_out: 'Solo lectura. La lista de verificación del Rey puede ser marcada por los R4/R5 y Administradores de {king}: inicia sesión con Discord (arriba a la derecha).'
-  view_only: 'Solo lectura: la lista de verificación es marcada por los R4/R5 y Administradores de {king}.'
+  can_tick: Toca a un jugador una vez que su cofre sea entregado en el juego. Las marcas se guardan para todos, y un cofre marcado permanece con ese jugador si las listas se reordenan.
+  view_only_signed_out: 'Solo lectura. La lista de verificación del Rey puede ser marcada por R4/R5 y Administradores de {king}: inicia sesión con Discord (arriba a la derecha).'
+  view_only: 'Solo lectura: la lista de verificación es marcada por R4/R5 y Administradores de {king}.'
   kings_alliance: la alianza del Rey
-  load_failed: 'No se pudieron cargar las nominaciones: {error}'
-  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas se abren el viernes alrededor de las 20:00 GT.
+  load_failed: 'Error al cargar las nominaciones: {error}'
+  closed: Las recompensas están cerradas. Las listas de abajo son de la última semana; las próximas recompensas abren el viernes a las 20:00 GT aproximadamente.
   hold_title: 'Retener los cofres:'
-  hold: "{title} esperar al resultado de la batalla del sábado antes de repartir. Si se gana la guerra, los cofres de Recompensa del Rey de la Batalla se abren y cada lista se reordena. Las recompensas cierran {when}."
+  hold: "{title} espera el resultado de la batalla del sábado antes de repartir. Si se gana la guerra, los cofres de Recompensa del Rey de la Batalla se abren y todas las listas se reordenan. Las recompensas cierran el {when}."
   won_title: 'Guerra de Reinos ganada:'
-  won: "{title} repartir ambos sets. Las recompensas cierran {when} (miércoles 00:00 GT)."
-  week_title: 'Recompensas de {week}:'
-  week: "{title} repartir el Encomio del Rey. Las recompensas cierran {when} (miércoles 00:00 GT)."
-  buyout_title: 'Restitución de Guerra activa:'
-  no_nominations: No hay nominaciones enviadas todavía.
+  won: "{title} reparte ambos sets. Las recompensas cierran el {when} (miércoles 00:00 GT)."
+  week_title: 'Recompensas de la {week}:'
+  week: "{title} reparte la Mención del Rey. Las recompensas cierran el {when} (miércoles 00:00 GT)."
+  buyout_title: 'Restitución de tiempos de guerra activa:'
+  buyout_one_defender: "{title} {tags} incluye espacios de bonificación de Voluntad del Comandante financiados por la asignación de la alianza #1."
+  buyout_other_defender: "{title} {tags} incluyen espacios de bonificación de Voluntad del Comandante financiados por la asignación de la alianza #1."
+  no_nominations: Aún no hay nominaciones enviadas.
   no_entries: 0 Entradas de destinatarios
   progress: 'Progreso: {sent} / {total} distribuidos'
   alliance_heading: "[{tag}] • Rango {rank} ({n})"
   was_named: listado como {name}
   left_alliance: Ya no está en [{tag}]
   ticked_by: Entregado (bloqueado) · marcado por {name} · {when}
-  buyout_badge: COMPRA
+  buyout_badge: RESCATE
   pool_reg: REG
   pool_kw: KW
   copy_prompt: Copiar el nombre del destinatario
-  not_on_list: "{name} ya no está en la lista de [{tag}] (la alianza lo cambió)."
+  not_on_list: "{name} ya no está en la lista de [{tag}] (la alianza la cambió)."
   now_reserve: "{name} ya no tiene un cofre en la lista de [{tag}]."
   now_other_chest: "{name} ahora recibe {chest}, no {shown}."
-  stop_warning: 'Detente: no envíes ese {chest}. {why} Las listas se han actualizado: copia el nombre de nuevo de la lista de abajo.'
+  stop_warning: 'Alto: no envíes ese {chest}. {why} Las listas han sido actualizadas: vuelve a copiar el nombre de la lista de abajo.'
   stop_alert: "¡No lo envíes!"
-  lists_refreshed: Las listas se han actualizado.
+  lists_refreshed: Las listas han sido actualizadas.
   stop_ok: No lo enviaré
 register:
   page_title: Registro del Servidor de la Alianza
@@ -737,19 +740,19 @@ calendar_events:
   removed: Operación eliminada.
 kings_scheduler:
   title: Rotación del Capitolio
-  subtitle: Horario automatizado de defensa y restitución de emparejamientos
+  subtitle: Programa automatizado de defensa de emparejamientos y restitución
   overrides: 'Anulaciones: {n}/2'
   loading: Cargando horario en vivo...
   off_week: Semana de descanso
-  week_fri: Viernes de semana {n}
-  boss_window: Ventana de jefe {n}
+  week_fri: Semana {n} Vie
+  boss_window: Ventana del Jefe {n}
   kvk_finale: Final de KvK
-  loot_one: "{n} cofre del Rey"
-  loot_other: "{n} cofres del Rey"
-  loot_border: 2 cofres del Rey + Borde
+  loot_one: "{n} Cofre del Rey"
+  loot_other: "{n} Cofres del Rey"
+  loot_border: 2 Cofres del Rey + Borde
   active: ACTIVO
-  buyouts_title: Restitución de compra en tiempo de guerra activa
-  buyouts_count: "{n} activo"
+  buyouts_title: Restitución activa por rescate de tiempos de guerra
+  buyouts_count: "{n} Activos"
   installment: 'Pago de la semana {week}:'
   payout: "{reg} y {kw}"
   reg_gold: "+{n} Oro Reg"
@@ -759,38 +762,44 @@ kings_scheduler:
   beneficiary: 'Beneficiario:'
   threat: "(Amenaza: {threat})"
   red_list: Lista roja
-  wartime_buyout: Compra en tiempo de guerra
+  wartime_buyout: Rescate de tiempos de guerra
   override_title: Declarar anulación de horario
-  override_help: "¿Has explorado un servidor peligroso? Introduce el ID del servidor oponente"
-  target_week: Semana de KvK objetivo
-  week1_option: Viernes de la semana 1 (Emparejamiento jefe 2)
-  week2_option: Viernes de la semana 2 (Emparejamiento jefe 3)
+  override_help: "¿Has explorado un servidor peligroso? Ingresa el ID del servidor oponente"
+  target_week: Semana objetivo de KvK
+  week1_option: Semana 1 Viernes (Emparejamiento Jefe 2)
+  week2_option: Semana 2 Viernes (Emparejamiento Jefe 3)
   opponent: Oponente explorado (Servidor)
   opponent_example: ej. S94, S77
   disclaimer: "*Las anulaciones envían una propuesta del senado al liderazgo de Discord para su verificación."
   dispatch: Revisar y enviar anulación
   already_scheduled: "{who} No se requiere anulación de defensa."
-  step1: 'Paso 1: Intercambio de calendario (Costo de 0 cofres)'
+  defender_scheduled_who: "{ally} ya está programado para la Semana {n}."
+  step1: 'Paso 1: Intercambio de calendario (Costo 0 cofres)'
+  defender_step1_text: "{ally} (la alianza #1) tomará la {week} para la defensa del reino contra {threat}."
   week_label: Semana {n}
   opponent_placeholder: "[Oponente]"
-  week3_finale: 'Final de la semana 3:'
+  week3_finale: 'Final de la Semana 3:'
   lose_nothing: "{ally} pierde 0 cofres. {wlo} pierde 0 cofres."
-  step2: 'Paso 2: Compra en tiempo de guerra (Restitución en 2 plazos)'
-  step2_text: 'Esta es la {second} en este ciclo. La semana 3 ya fue intercambiada, por lo que {ally} no participa y recibe una compra con cofres:'
+  step2: 'Paso 2: Rescate de tiempos de guerra (Restitución en 2 plazos)'
+  step2_text: 'Este es el {second} en este ciclo. La semana 3 ya fue intercambiada, así que {ally} se retira y recibe un rescate con cofres:'
   second_override: segunda anulación de defensa
   distribution: 'Distribución de la semana {n}:'
-  plus_gold: "+1 Oro regular y +1 Oro KW para [{tag}]"
+  plus_gold: "+1 Oro Regular y +1 Oro KW para [{tag}]"
   buyout_perks: "{ally} pierde 2 cofres del Rey, gana 4 cofres de oro. {wlo} gana 2 cofres del Rey, pierde 4 cofres de oro."
-  proposal_buyout: Declarar compra en tiempo de guerra
+  proposal_buyout: Declarar rescate de tiempos de guerra
   proposal_swap: Declarar intercambio de defensa
+  defender_sum_second: 2ª Anulación de defensa de {ally}
+  defender_sum_first: 1ª Anulación de defensa de {ally}
   sum_vs: Semana {n} vs {threat}
-  sum_buyout_issued: Compra en tiempo de guerra para [{tag}] emitida
+  sum_buyout_issued: Rescate de tiempos de guerra de [{tag}] emitido
   sum_four_gold: 4 cofres de oro en total
   sum_installment: 'Plazo {i} (S{week}):'
-  sum_installment_chests: 1 Oro reg + 1 Oro KW
+  sum_installment_chests: 1 Oro Reg + 1 Oro KW
   sum_swap: Intercambio de calendario
-  sum_promoted: "[{tag}] Ascendido a la final de la semana 3"
-  sum_promoted_text: "(2 cofres del Rey + Objeto de mejora)"
+  defender_sum_swap_text: "{ally} toma S{n} viernes"
+  sum_promoted: "[{tag}] Promovido a la Final de la Semana 3"
+  sum_promoted_text: "(2 Cofres del Rey + Objeto de Mejora)"
+  defender_sum_cost: 'Costo de cofres de alianza de {ally}: 0'
 rewards_planner:
   host_week: Semana de Alojamiento Activa
   planner_mode: Modo Planificador

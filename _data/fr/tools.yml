@@ -88,36 +88,37 @@ dashboard:
   confirm_delete_ok: Supprimer le graphique
   this_chart: ce graphique
 rewards_card:
-  title: Récompenses Hebdomadaires
+  title: Récompenses hebdomadaires
   officers: Officiers
   open: Ouvert
   closed: Fermé
   time_left: "{time} restant"
   opens_in: ouverture dans {time}
-  closes_at: Ferme le {when}
-  opens_at: Ouverture le {when}, après l'événement du Capitole du vendredi
+  closes_at: Fermeture le {when}
+  opens_at: Ouverture le {when}, après l'événement du capitole du vendredi
   off_week: Semaine de pause
-  kw_won: GR gagnée
-  kw_lost: GR perdue
-  kw_pending: GR en attente
-  set_one: Mention du Roi
-  set_two: Récompense Roi du Combat
-  set_two_if_won: Récompense Roi du Combat, si la guerre est gagnée
+  kw_won: Guerre des Royaumes gagnée
+  kw_lost: Guerre des Royaumes perdue
+  kw_pending: Guerre des Royaumes en attente
+  set_one: Commendation du Roi
+  set_two: Récompense du Roi de la Bataille
+  set_two_if_won: Récompense du Roi de la Bataille, si la guerre est gagnée
   if_won: si gagnée
-  no_rank: 'Pas de classement : pas de coffres'
+  no_rank: 'Aucun rang dans le classement : pas de coffres'
   list_sent: Liste envoyée · {count}
   sent_at: Envoyé le {when}
   empty_slots: "{n} vide(s)"
   list_not_sent: Liste non envoyée
-  no_list_closed: Pas de liste quand fermé
+  no_list_closed: Aucune liste quand fermé
   edit_list: Modifier
   send_list: Envoyer la liste
   ask_r5: R5 ou /nominate
-  ask_r5_help: Votre R5 peut ouvrir la page de nomination ici, ou exécuter /nominate sur Discord.
-  buyout_bonus: 'Rachat : {amount} {chest} dans chaque lot gagné'
+  ask_r5_help: Votre R5 peut ouvrir la page de nomination à partir d'ici, ou taper /nominate dans Discord.
+  buyout_bonus: 'Rachat : {amount} {chest} dans chaque ensemble gagné'
+  buyout_bonus_help_defender: Financé par l'alliance n°1, qui a pris la semaine
   buyout_threat: 'menace : {threat}'
-  buyout_cost: 'Rachat : {amount} {chest} dans chaque lot'
-  buyout_cost_help: Finance l'alliance déplacée cette semaine
+  buyout_cost: 'Rachat : {amount} {chest} dans chaque ensemble'
+  buyout_cost_help: Financement de l'alliance déplacée cette semaine
 roster:
   title: Liste de l'alliance
   summary: "{n} membres · {might} Puissance"
@@ -439,40 +440,42 @@ nominate:
   saved: Enregistré. Vous pouvez le modifier jusqu'au {when}.
   save_failed: 'Impossible d''enregistrer : {error}'
 kings_console:
-  page_title: Console de Distribution du Roi
-  title: Console de Distribution du Roi
+  page_title: Console de distribution du Roi
+  title: Console de distribution du Roi
   loading: Chargement des nominations...
-  by_chest: Par Coffre
-  by_alliance: Par Alliance
-  can_tick: Cochez un joueur une fois son coffre remis en jeu. Les coches sont enregistrées pour tout le monde, et un coffre coché reste avec ce joueur si les listes sont retriées.
-  view_only_signed_out: 'Lecture seule. La liste de vérification du Roi peut être cochée par les R4/R5 et Intendants de {king} : connectez-vous avec Discord (en haut à droite).'
-  view_only: 'Lecture seule : la liste de vérification est cochée par les R4/R5 et Intendants de {king}.'
+  by_chest: Par coffre
+  by_alliance: Par alliance
+  can_tick: Appuyez sur un joueur une fois que son coffre a été distribué dans le jeu. Les coches sont enregistrées pour tout le monde, et un coffre coché reste avec ce joueur si les listes sont retriées.
+  view_only_signed_out: 'Lecture seule. La liste de vérification du Roi peut être cochée par les R4/R5 et intendants de {king} : connectez-vous avec Discord (en haut à droite).'
+  view_only: 'Lecture seule : la liste de vérification est cochée par les R4/R5 et intendants de {king}.'
   kings_alliance: l'alliance du Roi
   load_failed: 'Échec du chargement des nominations : {error}'
   closed: Les récompenses sont fermées. Les listes ci-dessous datent de la semaine dernière ; les prochaines récompenses ouvrent vendredi vers 20:00 GT.
-  hold_title: 'Maintenir les coffres :'
-  hold: "{title} attendent le résultat de la bataille de samedi avant d'être distribués. Si la guerre est gagnée, les coffres Récompense du Roi de la Bataille s'ouvrent et chaque liste est retriée. Les récompenses ferment {when}."
+  hold_title: 'Retenir les coffres :'
+  hold: "{title} attendez le résultat de la bataille de samedi avant de distribuer. Si la guerre est gagnée, les coffres de Récompense du Roi de la Bataille s'ouvrent et chaque liste est retriée. Les récompenses ferment le {when}."
   won_title: 'Guerre des Royaumes gagnée :'
-  won: "{title} distribuent les deux ensembles. Les récompenses ferment {when} (mercredi 00:00 GT)."
+  won: "{title} distribuez les deux ensembles. Les récompenses ferment le {when} (mercredi 00:00 GT)."
   week_title: 'Récompenses {week} :'
-  week: "{title} distribuent la Mention du Roi. Les récompenses ferment {when} (mercredi 00:00 GT)."
-  buyout_title: 'Restitution de Temps de Guerre Active :'
+  week: "{title} distribuez la Commendation du Roi. Les récompenses ferment le {when} (mercredi 00:00 GT)."
+  buyout_title: 'Restitution en temps de guerre active :'
+  buyout_one_defender: "{title} {tags} inclut des emplacements bonus de Volonté du Commandant financés par la part de l'alliance n°1."
+  buyout_other_defender: "{title} {tags} incluent des emplacements bonus de Volonté du Commandant financés par la part de l'alliance n°1."
   no_nominations: Aucune nomination soumise pour l'instant.
   no_entries: 0 Entrée de destinataire
-  progress: 'Progression : {sent} / {total} Distribués'
+  progress: 'Progression : {sent} / {total} distribué'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
-  was_named: listé sous le nom de {name}
+  was_named: listé en tant que {name}
   left_alliance: Plus dans [{tag}]
-  ticked_by: Remis (verrouillé) · coché par {name} · {when}
+  ticked_by: Distribué (verrouillé) · coché par {name} · {when}
   buyout_badge: RACHAT
-  pool_reg: STD
+  pool_reg: REG
   pool_kw: GR
   copy_prompt: Copier le nom du destinataire
   not_on_list: "{name} n'est plus sur la liste de [{tag}] (l'alliance a modifié la liste)."
   now_reserve: "{name} n'a plus de coffre sur la liste de [{tag}]."
   now_other_chest: "{name} reçoit maintenant {chest}, pas {shown}."
-  stop_warning: 'Arrêt : ne pas envoyer ce {chest}. {why} Les listes ont été actualisées : copiez à nouveau le nom depuis la liste ci-dessous.'
-  stop_alert: Ne pas envoyer !
+  stop_warning: 'Arrêt : n''envoyez pas ce {chest}. {why} Les listes ont été actualisées : copiez à nouveau le nom depuis la liste ci-dessous.'
+  stop_alert: Ne l'envoyez pas !
   lists_refreshed: Les listes ont été actualisées.
   stop_ok: Je ne l'enverrai pas
 register:
@@ -737,60 +740,66 @@ calendar_events:
   removed: Opération supprimée.
 kings_scheduler:
   title: Rotation du Capitole
-  subtitle: Calendrier automatisé de défense des matchups et restitution
-  overrides: 'Remplacements : {n}/2'
-  loading: Chargement du programme en direct...
-  off_week: Semaine off
+  subtitle: Défense de match automatisée & calendrier de restitution
+  overrides: 'Priorités : {n}/2'
+  loading: Chargement du calendrier en direct...
+  off_week: Semaine de pause
   week_fri: Semaine {n} Ven
   boss_window: Fenêtre Boss {n}
-  kvk_finale: Finale KvK
+  kvk_finale: Finale de la Guerre des Royaumes
   loot_one: "{n} Coffre du Roi"
   loot_other: "{n} Coffres du Roi"
   loot_border: 2 Coffres du Roi + Bordure
   active: ACTIF
-  buyouts_title: Restitution active des rachats de guerre
-  buyouts_count: "{n} Actif"
+  buyouts_title: Restitution de rachat en temps de guerre active
+  buyouts_count: "{n} Actif(s)"
   installment: 'Paiement semaine {week} :'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Or Rétro"
-  kw_gold: "+{n} Or KW"
+  reg_gold: "+{n} Or Reg"
+  kw_gold: "+{n} Or GR"
   paid: PAYÉ
   pending: EN ATTENTE
   beneficiary: 'Bénéficiaire :'
   threat: "(Menace : {threat})"
   red_list: Liste rouge
-  wartime_buyout: Rachat de guerre
-  override_title: Déclarer un remplacement de calendrier
-  override_help: Vous avez scouté un serveur dangereux ? Entrez l'ID du serveur adverse
-  target_week: Semaine KvK cible
-  week1_option: Semaine 1 Vendredi (Matchup Boss 2)
-  week2_option: Semaine 2 Vendredi (Matchup Boss 3)
-  opponent: Adversaire scouté (Serveur)
-  opponent_example: 'ex: S94, S77'
-  disclaimer: "*Les remplacements envoient une proposition au sénat sur Discord pour vérification par la direction."
-  dispatch: Vérifier et envoyer le remplacement
-  already_scheduled: "{who} Aucun remplacement de défense nécessaire."
+  wartime_buyout: Rachat en temps de guerre
+  override_title: Déclarer une priorité de calendrier
+  override_help: Repéré un serveur dangereux ? Entrez l'ID du serveur adverse
+  target_week: Semaine cible de Guerre des Royaumes
+  week1_option: Semaine 1 Vendredi (Match Boss 2)
+  week2_option: Semaine 2 Vendredi (Match Boss 3)
+  opponent: Adversaire repéré (Serveur)
+  opponent_example: ex. S94, S77
+  disclaimer: "*Les priorités envoient une proposition de sénat au leadership Discord pour vérification."
+  dispatch: Réviser & envoyer la priorité
+  already_scheduled: "{who} Aucune priorité de défense requise."
+  defender_scheduled_who: "{ally} est déjà programmé pour la Semaine {n}."
   step1: 'Étape 1 : Échange de calendrier (Coût 0 coffre)'
+  defender_step1_text: "{ally} (l'alliance n°1) prendra la {week} pour la défense du royaume contre {threat}."
   week_label: Semaine {n}
   opponent_placeholder: "[Adversaire]"
-  week3_finale: 'Finale Semaine 3 :'
+  week3_finale: 'Finale de la Semaine 3 :'
   lose_nothing: "{ally} perd 0 coffre. {wlo} perd 0 coffre."
-  step2: 'Étape 2 : Rachat de guerre (Restitution en 2 fois)'
-  step2_text: 'Ceci est le {second} de ce cycle. La Semaine 3 a déjà été échangée, donc {ally} se désiste et reçoit un rachat avec des coffres :'
-  second_override: deuxième remplacement de défense
-  distribution: 'Distribution semaine {n} :'
-  plus_gold: "+1 Or Rétro & +1 Or KW pour [{tag}]"
-  buyout_perks: "{ally} perd 2 coffres du Roi, gagne 4 coffres en or. {wlo} gagne 2 coffres du Roi, perd 4 coffres en or."
-  proposal_buyout: Déclarer un Rachat de guerre
-  proposal_swap: Déclarer un Échange de défense
+  step2: 'Étape 2 : Rachat en temps de guerre (Restitution en 2 versements)'
+  step2_text: 'Ceci est le {second} de ce cycle. La semaine 3 a déjà été échangée, donc {ally} se retire et reçoit un rachat avec des coffres :'
+  second_override: deuxième priorité de défense
+  distribution: 'Distribution Semaine {n} :'
+  plus_gold: "+1 Or Régulier & +1 Or GR à [{tag}]"
+  buyout_perks: "{ally} perd 2 coffres du Roi, gagne 4 coffres d'or. {wlo} gagne 2 coffres du Roi, perd 4 coffres d'or."
+  proposal_buyout: Déclarer un rachat en temps de guerre
+  proposal_swap: Déclarer un échange de défense
+  defender_sum_second: "{ally} 2e Priorité de défense"
+  defender_sum_first: "{ally} 1e Priorité de défense"
   sum_vs: Semaine {n} vs {threat}
-  sum_buyout_issued: Rachat de guerre [{tag}] émis
-  sum_four_gold: 4 coffres en or au total
+  sum_buyout_issued: "[{tag}] Rachat en temps de guerre émis"
+  sum_four_gold: 4 Coffres d'or au total
   sum_installment: 'Versement {i} (S{week}) :'
-  sum_installment_chests: 1 Or Rétro + 1 Or KW
+  sum_installment_chests: 1 Or Reg + 1 Or GR
   sum_swap: Échange de calendrier
-  sum_promoted: "[{tag}] Promu à la finale Semaine 3"
-  sum_promoted_text: "(2 Coffres du Roi + Objet bonus)"
+  defender_sum_swap_text: "{ally} prend S{n} Vendredi"
+  sum_promoted: "[{tag}] Promu à la finale de la Semaine 3"
+  sum_promoted_text: "(2 Coffres du Roi + Objet de buff)"
+  defender_sum_cost: "{ally} Coût en coffres d'alliance : 0"
 rewards_planner:
   host_week: Semaine d'accueil active
   planner_mode: Mode planificateur

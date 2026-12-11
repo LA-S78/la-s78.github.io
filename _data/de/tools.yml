@@ -92,32 +92,33 @@ rewards_card:
   officers: Offiziere
   open: Offen
   closed: Geschlossen
-  time_left: "{time} verbleibend"
+  time_left: "{time} übrig"
   opens_in: öffnet in {time}
-  closes_at: Schließt {when}
-  opens_at: Öffnet {when}, nach dem Kapitols-Event am Freitag
-  off_week: Zwischenwoche
+  closes_at: Schließt am {when}
+  opens_at: Öffnet am {when}, nach dem Kapitol-Event am Freitag
+  off_week: Off-Woche
   kw_won: KW gewonnen
   kw_lost: KW verloren
   kw_pending: KW ausstehend
-  set_one: Belobigung des Königs
-  set_two: Belohnung des Schlachtkönigs
-  set_two_if_won: Belohnung des Schlachtkönigs, wenn der Krieg gewonnen wurde
-  if_won: wenn gewonnen
+  set_one: Königliche Belobigung
+  set_two: König der Schlacht-Belohnung
+  set_two_if_won: König der Schlacht-Belohnung, falls der Krieg gewonnen wird
+  if_won: falls gewonnen
   no_rank: 'Kein Rang in der Wertung: keine Truhen'
   list_sent: Liste gesendet · {count}
-  sent_at: Gesendet {when}
+  sent_at: Gesendet am {when}
   empty_slots: "{n} leer"
   list_not_sent: Liste nicht gesendet
-  no_list_closed: Keine Liste während der Schließung
+  no_list_closed: Keine Liste, während geschlossen
   edit_list: Bearbeiten
   send_list: Liste senden
   ask_r5: R5 oder /nominate
   ask_r5_help: Dein R5 kann die Nominierungsseite von hier aus öffnen oder /nominate in Discord ausführen.
-  buyout_bonus: 'Auszahlung: {amount} {chest} in jedem gewonnenen Set'
+  buyout_bonus: 'Abfindung: {amount} {chest} in jedem gewonnenen Set'
+  buyout_bonus_help_defender: Finanziert durch die Allianz auf Platz 1, die die Woche übernommen hat
   buyout_threat: 'Bedrohung: {threat}'
-  buyout_cost: 'Auszahlung: {amount} {chest} in jedem Set'
-  buyout_cost_help: Finanzierung der verdrängten Allianz diese Woche
+  buyout_cost: 'Abfindung: {amount} {chest} in jedem Set'
+  buyout_cost_help: Finanzierung für die verdrängte Allianz diese Woche
 roster:
   title: Allianz-Liste
   summary: "{n} Mitglieder · {might} Macht"
@@ -439,39 +440,41 @@ nominate:
   saved: Gespeichert. Du kannst es bis {when} ändern.
   save_failed: 'Konnte nicht speichern: {error}'
 kings_console:
-  page_title: Königliche Verteilungs-Konsole
-  title: Königliche Verteilungs-Konsole
-  loading: Lade Nominierungen…
+  page_title: Königliche Verteilungskonsole
+  title: Königliche Verteilungskonsole
+  loading: Lade Nominierungen...
   by_chest: Nach Truhe
   by_alliance: Nach Allianz
-  can_tick: Markiere einen Spieler, sobald die Truhe im Spiel übergeben wurde. Häkchen werden für alle gespeichert, und eine abgehakte Truhe bleibt beim Spieler, selbst wenn die Liste neu sortiert wird.
-  view_only_signed_out: 'Nur Lesezugriff. Die Checkliste des Königs kann von {king} R4/R5 und Verwaltern abgehakt werden: Mit Discord anmelden (oben rechts).'
-  view_only: 'Nur Lesezugriff: Die Checkliste wird von {king} R4/R5 und Verwaltern abgehakt.'
+  can_tick: Tippe einen Spieler an, sobald seine Truhe im Spiel übergeben wurde. Häkchen werden für alle gespeichert und eine abgehakte Truhe bleibt beim Spieler, falls die Listen neu sortiert werden.
+  view_only_signed_out: 'Nur Leseansicht. Die Checkliste des Königs kann von {king} R4/R5 und Stewards abgehakt werden: Melde dich mit Discord an (oben rechts).'
+  view_only: 'Nur Leseansicht: Die Checkliste wird von {king} R4/R5 und Stewards abgehakt.'
   kings_alliance: die Allianz des Königs
-  load_failed: 'Nominierungen konnten nicht geladen werden: {error}'
-  closed: Belohnungen sind geschlossen. Die untenstehenden Listen sind von der letzten Woche; die nächsten Belohnungen öffnen Freitag gegen 20:00 GT.
+  load_failed: 'Laden der Nominierungen fehlgeschlagen: {error}'
+  closed: Belohnungen sind geschlossen. Die Listen unten stammen aus der letzten Woche; die nächsten Belohnungen öffnen am Freitag gegen 20:00 GT.
   hold_title: 'Truhen zurückhalten:'
-  hold: "{title} warte auf das Ergebnis der Schlacht am Samstag, bevor du sie austeilst. Wenn der Krieg gewonnen wurde, öffnen sich die „König des Kampfes“-Belohnungstruhen und jede Liste wird neu sortiert. Belohnungen schließen {when}."
+  hold: "{title} warte auf das Ergebnis der Schlacht am Samstag, bevor du sie verteilst. Wenn der Krieg gewonnen wird, öffnen sich die „König der Schlacht“-Truhen und jede Liste wird neu sortiert. Belohnungen schließen am {when}."
   won_title: 'Königreichskrieg gewonnen:'
-  won: "{title} teile beide Sets aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  won: "{title} verteile beide Sets. Belohnungen schließen am {when} (Mittwoch 00:00 GT)."
   week_title: "{week} Belohnungen:"
-  week: "{title} teile die „Belobigung des Königs“ aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
-  buyout_title: 'Kriegsentschädigung aktiv:'
+  week: "{title} verteile die Königliche Belobigung. Belohnungen schließen am {when} (Mittwoch 00:00 GT)."
+  buyout_title: 'Kriegszeit-Restitution aktiv:'
+  buyout_one_defender: "{title} {tags} enthält Bonus-Slots für den Willen des Kommandanten, finanziert aus dem Kontingent der Allianz auf Platz 1."
+  buyout_other_defender: "{title} {tags} enthalten Bonus-Slots für den Willen des Kommandanten, finanziert aus dem Kontingent der Allianz auf Platz 1."
   no_nominations: Noch keine Nominierungen eingereicht.
   no_entries: 0 Empfängereinträge
   progress: 'Fortschritt: {sent} / {total} verteilt'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
   was_named: gelistet als {name}
   left_alliance: Nicht mehr in [{tag}]
-  ticked_by: Ausgeteilt (gesperrt) · abgehakt von {name} · {when}
-  buyout_badge: BUYOUT
+  ticked_by: Übergeben (gesperrt) · abgehakt von {name} · {when}
+  buyout_badge: ABFINDUNG
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: Namen des Empfängers kopieren
+  copy_prompt: Kopiere den Namen des Empfängers
   not_on_list: "{name} steht nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
   now_reserve: "{name} hat keine Truhe mehr auf der Liste von [{tag}]."
   now_other_chest: "{name} erhält jetzt {chest}, nicht {shown}."
-  stop_warning: 'Stopp: Sende nicht diese {chest}. {why} Die Listen wurden aktualisiert: Kopiere den Namen erneut aus der Liste unten.'
+  stop_warning: 'Stopp: Sende diese {chest} nicht. {why} Die Listen wurden aktualisiert: Kopiere den Namen erneut aus der Liste unten.'
   stop_alert: Nicht senden!
   lists_refreshed: Die Listen wurden aktualisiert.
   stop_ok: Ich werde es nicht senden
@@ -737,60 +740,66 @@ calendar_events:
   removed: Operation entfernt.
 kings_scheduler:
   title: Kapitol-Rotation
-  subtitle: Automatisierter Matchup-Verteidigungs- & Rückzahlungsplan
+  subtitle: Automatisierter Matchup-Verteidigungs- und Restitutionsplan
   overrides: 'Überschreibungen: {n}/2'
   loading: Lade Live-Zeitplan...
-  off_week: Woche frei
+  off_week: Off-Woche
   week_fri: Woche {n} Fr
-  boss_window: Boss {n} Fenster
+  boss_window: Boss {n}-Fenster
   kvk_finale: KvK-Finale
   loot_one: "{n} Königstruhe"
   loot_other: "{n} Königstruhen"
   loot_border: 2 Königstruhen + Rahmen
   active: AKTIV
-  buyouts_title: Aktive Rückzahlung für Kriegsausfälle
+  buyouts_title: Aktive Kriegszeit-Abfindungs-Restitution
   buyouts_count: "{n} Aktiv"
-  installment: 'Auszahlung Woche {week}:'
+  installment: 'Woche {week} Auszahlung:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Reg.-Gold"
+  reg_gold: "+{n} Reg-Gold"
   kw_gold: "+{n} KW-Gold"
   paid: BEZAHLT
   pending: AUSSTEHEND
   beneficiary: 'Begünstigter:'
   threat: "(Bedrohung: {threat})"
   red_list: Rote Liste
-  wartime_buyout: Kriegsausfall-Abfindung
+  wartime_buyout: Kriegszeit-Abfindung
   override_title: Zeitplan-Überschreibung deklarieren
-  override_help: Gefährlichen Server gescoutet? Gib die Server-ID des Gegners ein
+  override_help: Einen gefährlichen Server ausgekundschaftet? Gib die Server-ID des Gegners ein
   target_week: Ziel-KvK-Woche
   week1_option: Woche 1 Freitag (Boss 2 Matchup)
   week2_option: Woche 2 Freitag (Boss 3 Matchup)
-  opponent: Gescouteter Gegner (Server)
+  opponent: Ausgekundschafteter Gegner (Server)
   opponent_example: z.B. S94, S77
-  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Überprüfung an die Discord-Führung."
-  dispatch: Überschreibung prüfen & senden
+  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Verifizierung an die Discord-Führung."
+  dispatch: Überschreibung prüfen & absenden
   already_scheduled: "{who} Keine Verteidigungs-Überschreibung erforderlich."
-  step1: 'Schritt 1: Kalendertausch (0 Truhen Kosten)'
+  defender_scheduled_who: "{ally} ist bereits für Woche {n} geplant."
+  step1: 'Schritt 1: Kalendertausch (0 Truhen-Kosten)'
+  defender_step1_text: "{ally} (die Allianz auf Platz 1) übernimmt {week} zur Königreichsverteidigung gegen {threat}."
   week_label: Woche {n}
   opponent_placeholder: "[Gegner]"
   week3_finale: 'Woche 3 Finale:'
   lose_nothing: "{ally} verliert 0 Truhen. {wlo} verliert 0 Truhen."
-  step2: 'Schritt 2: Kriegsausfall-Abfindung (Rückzahlung in 2 Raten)'
-  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits getauscht, daher setzt {ally} aus und erhält eine Abfindung mit Truhen:'
+  step2: 'Schritt 2: Kriegszeit-Abfindung (2-Raten-Restitution)'
+  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits getauscht, also setzt {ally} aus und erhält eine Abfindung mit Truhen:'
   second_override: zweite Verteidigungs-Überschreibung
-  distribution: 'Verteilung Woche {n}:'
-  plus_gold: "+1 Reg.-Gold & +1 KW-Gold an [{tag}]"
+  distribution: 'Woche {n} Verteilung:'
+  plus_gold: "+1 Reguläres Gold & +1 KW-Gold an [{tag}]"
   buyout_perks: "{ally} verliert 2 Königstruhen, gewinnt 4 Goldtruhen. {wlo} gewinnt 2 Königstruhen, verliert 4 Goldtruhen."
-  proposal_buyout: Kriegsausfall-Abfindung deklarieren
+  proposal_buyout: Kriegszeit-Abfindung deklarieren
   proposal_swap: Verteidigungstausch deklarieren
+  defender_sum_second: "{ally} 2. Verteidigungs-Überschreibung"
+  defender_sum_first: "{ally} 1. Verteidigungs-Überschreibung"
   sum_vs: Woche {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Kriegsausfall-Abfindung ausgegeben"
+  sum_buyout_issued: "[{tag}] Kriegszeit-Abfindung ausgestellt"
   sum_four_gold: 4 Goldtruhen insgesamt
   sum_installment: 'Rate {i} (W{week}):'
-  sum_installment_chests: 1 Reg.-Gold + 1 KW-Gold
+  sum_installment_chests: 1 Reg-Gold + 1 KW-Gold
   sum_swap: Kalendertausch
+  defender_sum_swap_text: "{ally} übernimmt W{n} Freitag"
   sum_promoted: "[{tag}] Befördert zum Woche 3 Finale"
-  sum_promoted_text: "(2 Königstruhen + Buff-Item)"
+  sum_promoted_text: "(2 Königstruhen + Buff-Gegenstand)"
+  defender_sum_cost: "{ally} Allianztruhen-Kosten: 0"
 rewards_planner:
   host_week: Aktive Hosting-Woche
   planner_mode: Planer-Modus

@@ -89,32 +89,33 @@ dashboard:
   this_chart: bu grafik
 rewards_card:
   title: Haftalık Ödüller
-  officers: Yetkililer
+  officers: Subaylar
   open: Açık
   closed: Kapalı
   time_left: "{time} kaldı"
-  opens_in: "{time} içinde açılıyor"
-  closes_at: Kapanış {when}
-  opens_at: "{when} tarihinde, Cuma günkü başkent etkinliğinden sonra açılır"
-  off_week: Ödül Dışı Hafta
+  opens_in: "{time} içinde açılır"
+  closes_at: "{when} kapanıyor"
+  opens_at: "{when}, Cuma günkü capitol etkinliğinden sonra açılır"
+  off_week: Boş Hafta
   kw_won: KW kazanıldı
   kw_lost: KW kaybedildi
   kw_pending: KW bekleniyor
-  set_one: Kralın Takdirnamesi
+  set_one: Kralın Takdiri
   set_two: Savaş Kralı Ödülü
-  set_two_if_won: Savaş Kralı Ödülü, savaş kazanılırsa
+  set_two_if_won: Savaş kazanılırsa Savaş Kralı Ödülü
   if_won: kazanılırsa
-  no_rank: 'Sıralamada derece yok: sandık yok'
+  no_rank: 'Sıralamada yer yok: sandık yok'
   list_sent: Liste gönderildi · {count}
-  sent_at: Gönderildi {when}
+  sent_at: "{when} gönderildi"
   empty_slots: "{n} boş"
   list_not_sent: Liste gönderilmedi
   no_list_closed: Kapalıyken liste yok
   edit_list: Düzenle
   send_list: Listeyi gönder
   ask_r5: R5 veya /nominate
-  ask_r5_help: R5'iniz buradan aday gösterme sayfasını açabilir veya Discord'da /nominate komutunu çalıştırabilir.
+  ask_r5_help: R5'iniz aday gösterme sayfasını buradan açabilir veya Discord'da /nominate komutunu çalıştırabilir.
   buyout_bonus: 'Satın Alma: Her kazanılan sette {amount} {chest}'
+  buyout_bonus_help_defender: Haftayı alan 1 numaralı ittifak tarafından finanse edilir
   buyout_threat: 'tehdit: {threat}'
   buyout_cost: 'Satın Alma: Her sette {amount} {chest}'
   buyout_cost_help: Bu hafta yerinden edilen ittifakı finanse ediyor
@@ -439,39 +440,41 @@ nominate:
   saved: Kaydedildi. {when} tarihine kadar değiştirebilirsiniz.
   save_failed: 'Kaydedilemedi: {error}'
 kings_console:
-  page_title: Kraliyet Dağıtım Konsolu
-  title: Kraliyet Dağıtım Konsolu
+  page_title: Kral Dağıtım Konsolu
+  title: Kral Dağıtım Konsolu
   loading: Adaylıklar yükleniyor...
   by_chest: Sandığa Göre
   by_alliance: İttifaka Göre
   can_tick: Sandığı oyunda dağıtıldıktan sonra bir oyuncuya dokunun. İşaretler herkes için kaydedilir ve listeler yeniden sıralanırsa işaretli sandık o oyuncuda kalır.
-  view_only_signed_out: 'Sadece görüntüleme. Kraliyet kontrol listesi {king} R4/R5 ve Yöneticileri tarafından işaretlenebilir: Discord ile giriş yapın (sağ üst).'
-  view_only: 'Sadece görüntüleme: kontrol listesi {king} R4/R5 ve Yöneticileri tarafından işaretlenir.'
+  view_only_signed_out: 'Sadece görüntüleme. Kral kontrol listesi {king} R4/R5 ve Yetkililer tarafından işaretlenebilir: Discord ile giriş yapın (sağ üst).'
+  view_only: 'Sadece görüntüleme: kontrol listesi {king} R4/R5 ve Yetkililer tarafından işaretlenir.'
   kings_alliance: Kralın ittifakı
   load_failed: 'Adaylıklar yüklenemedi: {error}'
-  closed: Ödüller kapandı. Aşağıdaki listeler geçen haftaya aittir; bir sonraki ödüller Cuma yaklaşık 20:00 GT'de açılır.
+  closed: Ödüller kapalı. Aşağıdaki listeler geçen haftaya aittir; bir sonraki ödüller Cuma günü yaklaşık 20:00 GT'de açılır.
   hold_title: 'Sandıkları tutun:'
-  hold: "{title}, dağıtmadan önce Cumartesi savaş sonucunu bekler. Savaş kazanılırsa, Savaş Kralı Ödülü sandıkları açılır ve her liste yeniden sıralanır. Ödüller {when} tarihinde kapanır."
+  hold: "{title} dağıtmadan önce Cumartesi günkü savaş sonucunu bekleyin. Savaş kazanılırsa, Savaş Kralı Ödülü sandıkları açılır ve her liste yeniden sıralanır. Ödüller {when} kapanır."
   won_title: 'Krallık Savaşı kazanıldı:'
-  won: "{title} her iki seti de dağıtır. Ödüller {when} tarihinde (Çarşamba 00:00 GT) kapanır."
+  won: "{title} her iki seti de dağıtın. Ödüller {when} (Çarşamba 00:00 GT) kapanır."
   week_title: "{week} ödülleri:"
-  week: "{title} Kralın Övgüsü'nü dağıtır. Ödüller {when} tarihinde (Çarşamba 00:00 GT) kapanır."
-  buyout_title: 'Savaş Zamanı Tazminatı Etkin:'
-  no_nominations: Henüz adaylık gönderilmedi.
+  week: "{title} Kralın Takdiri'ni dağıtın. Ödüller {when} (Çarşamba 00:00 GT) kapanır."
+  buyout_title: 'Savaş Zamanı Tazminatı Aktif:'
+  buyout_one_defender: "{title} {tags}, 1 numaralı ittifakın payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
+  buyout_other_defender: "{title} {tags}, 1 numaralı ittifakın payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
+  no_nominations: Henüz aday gösterilmedi.
   no_entries: 0 Alıcı Girişi
   progress: 'İlerleme: {sent} / {total} Dağıtıldı'
   alliance_heading: "[{tag}] • Sıra {rank} ({n})"
   was_named: "{name} olarak listelendi"
   left_alliance: Artık [{tag}] içinde değil
   ticked_by: Dağıtıldı (kilitli) · {name} tarafından işaretlendi · {when}
-  buyout_badge: Tazminat
-  pool_reg: Normal
-  pool_kw: KS
-  copy_prompt: Alıcının ismini kopyala
+  buyout_badge: SATIN ALMA
+  pool_reg: REG
+  pool_kw: KW
+  copy_prompt: Alıcının adını kopyala
   not_on_list: "{name} artık [{tag}] listesinde değil (ittifak değiştirdi)."
   now_reserve: "{name} artık [{tag}] listesinde bir sandığa sahip değil."
-  now_other_chest: "{name} artık {shown} değil, {chest} alıyor."
-  stop_warning: 'Dur: o {chest} sandığını gönderme. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyalayın.'
+  now_other_chest: "{name} artık gösterilen {shown} yerine {chest} alıyor."
+  stop_warning: 'Dur: o {chest} gönderme. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyala.'
   stop_alert: Gönderme!
   lists_refreshed: Listeler yenilendi.
   stop_ok: Göndermeyeceğim
@@ -736,13 +739,13 @@ calendar_events:
   delete_failed: Etkinlik silinemedi
   removed: Operasyon kaldırıldı.
 kings_scheduler:
-  title: Başkent Rotasyonu
-  subtitle: Otomatik Eşleşme Savunma & Tazminat Programı
+  title: Capitol Rotasyonu
+  subtitle: Otomatik Eşleşme Savunması ve Tazminat Programı
   overrides: 'Geçersiz Kılmalar: {n}/2'
   loading: Canlı program yükleniyor...
-  off_week: Kapalı Hafta
-  week_fri: "{n}. Hafta Cum"
-  boss_window: Patron {n} Penceresi
+  off_week: Boş Hafta
+  week_fri: Hafta {n} Cum
+  boss_window: Boss {n} Penceresi
   kvk_finale: KvK Finali
   loot_one: "{n} Kral Sandığı"
   loot_other: "{n} Kral Sandığı"
@@ -750,47 +753,53 @@ kings_scheduler:
   active: AKTİF
   buyouts_title: Aktif Savaş Zamanı Satın Alma Tazminatı
   buyouts_count: "{n} Aktif"
-  installment: "{week}. Hafta Ödemesi:"
+  installment: 'Hafta {week} Ödemesi:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Standart Altın"
-  kw_gold: "+{n} KW Altın"
+  reg_gold: "+{n} Reg Altını"
+  kw_gold: "+{n} KW Altını"
   paid: ÖDENDİ
   pending: BEKLİYOR
   beneficiary: 'Lehtar:'
   threat: "(Tehdit: {threat})"
   red_list: Kırmızı Liste
   wartime_buyout: Savaş Zamanı Satın Alma
-  override_title: Program Geçersiz Kılma Bildir
-  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakibin sunucu kimliğini girin
+  override_title: Programı Geçersiz Kılmayı Bildir
+  override_help: Tehlikeli bir sunucu mu keşfettin? Rakibin sunucu kimliğini gir
   target_week: Hedef KvK Haftası
-  week1_option: 1. Hafta Cuması (Patron 2 Eşleşmesi)
-  week2_option: 2. Hafta Cuması (Patron 3 Eşleşmesi)
+  week1_option: 1. Hafta Cuma (Boss 2 Eşleşmesi)
+  week2_option: 2. Hafta Cuma (Boss 3 Eşleşmesi)
   opponent: Keşfedilen Rakip (Sunucu)
   opponent_example: ör. S94, S77
-  disclaimer: "*Geçersiz kılmalar, doğrulama için Discord liderliğine bir senato önerisi gönderir."
-  dispatch: Geçersiz Kılmayı Gözden Geçir & Gönder
-  already_scheduled: "{who} Savunma geçersiz kılma gerekmiyor."
+  disclaimer: "*Geçersiz kılmalar, doğrulama için Discord liderliğine bir senato teklifi gönderir."
+  dispatch: Geçersiz Kılmayı İncele ve Gönder
+  already_scheduled: "{who} Savunma geçersiz kılmaya gerek yok."
+  defender_scheduled_who: "{ally}, {n}. Hafta için zaten planlanmış."
   step1: '1. Adım: Takvim Değişimi (0 Sandık Maliyeti)'
+  defender_step1_text: "{ally} (1 numaralı ittifak), {threat} tehdidine karşı krallık savunması için {week} tarihini alacak."
   week_label: "{n}. Hafta"
   opponent_placeholder: "[Rakip]"
   week3_finale: '3. Hafta Finali:'
   lose_nothing: "{ally} 0 sandık kaybeder. {wlo} 0 sandık kaybeder."
   step2: '2. Adım: Savaş Zamanı Satın Alma (2 Taksitli Tazminat)'
-  step2_text: 'Bu döngüdeki {second}. 3. Hafta zaten takas edildiği için {ally} dışarıda kalır ve sandıklarla bir satın alma bedeli alır:'
+  step2_text: 'Bu, bu döngüdeki {second}. 3. hafta zaten takas edildiği için {ally} kenara çekilir ve sandıklarla bir satın alma alır:'
   second_override: ikinci savunma geçersiz kılma
   distribution: "{n}. Hafta Dağıtımı:"
-  plus_gold: "+1 Standart Altın & +1 KW Altın [{tag}] birimine"
+  plus_gold: "[{tag}]'a +1 Normal Altın & +1 KW Altını"
   buyout_perks: "{ally} 2 Kral sandığı kaybeder, 4 altın sandık kazanır. {wlo} 2 Kral sandığı kazanır, 4 altın sandık kaybeder."
-  proposal_buyout: Savaş Zamanı Satın Alma Bildir
-  proposal_swap: Savunma Takası Bildir
+  proposal_buyout: Savaş Zamanı Satın Almayı Bildir
+  proposal_swap: Savunma Değişimini Bildir
+  defender_sum_second: "{ally} 2. Savunma Geçersiz Kılma"
+  defender_sum_first: "{ally} 1. Savunma Geçersiz Kılma"
   sum_vs: "{n}. Hafta vs {threat}"
-  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alma Düzenlendi"
+  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alma Yayınlandı"
   sum_four_gold: Toplam 4 Altın Sandık
   sum_installment: 'Taksit {i} (H{week}):'
-  sum_installment_chests: 1 Standart Altın + 1 KW Altın
-  sum_swap: Takvim Takası
+  sum_installment_chests: 1 Reg Altın + 1 KW Altın
+  sum_swap: Takvim Değişimi
+  defender_sum_swap_text: "{ally} {n}. Hafta Cumayı alır"
   sum_promoted: "[{tag}] 3. Hafta Finaline Yükseltildi"
-  sum_promoted_text: "(2 Kral Sandığı + Güçlendirme Öğesi)"
+  sum_promoted_text: "(2 Kral Sandığı + Buff Eşyası)"
+  defender_sum_cost: "{ally} İttifak Sandığı Maliyeti: 0"
 rewards_planner:
   host_week: Aktif Ev Sahipliği Haftası
   planner_mode: Planlayıcı Modu
