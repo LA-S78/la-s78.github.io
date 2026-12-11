@@ -405,8 +405,10 @@
   .cal-hero-header {
     flex-direction: column;
   }
+  .cal-capitol-col {
+    width: 100%;
+  }
   .cal-capitol-card {
-    text-align: left;
     width: 100%;
   }
   .form-grid {

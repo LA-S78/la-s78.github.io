@@ -290,19 +290,20 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.9rem 1.4rem;
-  text-align: right;
+  text-align: left; /* as on phones (owner, 2026-12-11: one layout, not two) */
   min-width: 180px;
 }
 
 /* The Capitol holder's banner in the holder box (api/calendar.js capitolHolderImage; owner,
    2026-11-17, chosen over the whole top card: more of the picture shows, beside the tag it
    belongs to, and it suits the phone layout, where the top card has no frame). Darker on
-   the side the text is on (the right on desktop); fades in once loaded (js/ally-pics.js). */
+   the side the text is on (the left, on every screen size since 2026-12-11); fades in once
+   loaded (js/ally-pics.js). */
 .cal-capitol-card.has-ally-pic {
   --pic-fade: var(--surface-dark);
   background:
     linear-gradient(
-      270deg,
+      90deg,
       color-mix(in srgb, var(--pic-fade) 80%, transparent) 0%,
       color-mix(in srgb, var(--pic-fade) 55%, transparent) 60%,
       color-mix(in srgb, var(--pic-fade) 35%, transparent) 100%
@@ -328,6 +329,142 @@
   /* No halo of its own (owner, 2026-11-16): a glow on a tag means "your alliance" across the
      site (js/my-alliance.js, .is-my-ally), so the holder glows only for its own members. Its
      size, weight and the alliance's colour (js/calendar.js) make it stand out already. */
+}
+
+/* The garrison plan for the Capitol event (js/calendar.js renderGarrison; owner,
+   2026-12-11): under the holder card, the same width, left-aligned like it. A bar of the
+   windows (the one under way filling up as it goes) and a row per alliance, in its colour;
+   past windows faded, yours outlined (js/my-alliance.js). */
+.cal-capitol-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* the card as wide as the plan under it */
+  gap: 0.6rem;
+  width: min(100%, 360px);
+}
+
+.cal-garrison[hidden] {
+  display: none;
+}
+
+.cal-garrison {
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.cal-garrison-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.cal-garrison-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.cal-garrison-span {
+  color: var(--text-muted, inherit);
+}
+
+.cal-garrison-status {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted, inherit);
+  white-space: nowrap;
+}
+
+.cal-garrison-status.is-live {
+  color: var(--status-danger-hover, #f87171);
+}
+
+.cal-garrison-status.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+}
+
+.cal-garrison-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-bottom: 0.45rem;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cal-garrison-seg {
+  position: relative;
+  flex-basis: 0;
+  background: color-mix(in srgb, var(--ally, var(--accent-color)) 40%, transparent);
+}
+
+.cal-garrison-seg > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--ally, var(--accent-color));
+}
+
+.cal-garrison-seg.is-done {
+  background: var(--ally, var(--accent-color));
+  opacity: 0.35;
+}
+
+.cal-garrison-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.cal-garrison-row {
+  display: grid;
+  grid-template-columns: minmax(3.2rem, auto) 1fr auto;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.25rem 0.5rem;
+  border-left: 3px solid color-mix(in srgb, var(--ally, var(--accent-color)) 70%, transparent);
+  border-radius: 4px;
+}
+
+.cal-garrison-row.is-done {
+  opacity: 0.5;
+}
+
+.cal-garrison-row.is-now {
+  background: color-mix(in srgb, var(--ally, var(--accent-color)) 16%, transparent);
+  border-left-color: var(--ally, var(--accent-color));
+}
+
+.cal-garrison-tag {
+  font-weight: 700;
+}
+
+.cal-garrison-when {
+  color: var(--text-muted, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-garrison-state {
+  font-size: 0.72rem;
+  color: var(--text-muted, inherit);
+  white-space: nowrap;
+}
+
+.cal-garrison-row.is-now .cal-garrison-state {
+  font-weight: 700;
+  color: inherit;
 }
 
 .cal-capitol-rank {
