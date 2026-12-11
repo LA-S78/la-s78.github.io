@@ -1,11 +1,11 @@
 /**
  * js/kvk-scheduler.js - Capitol Defense & Automated Rotation Controller
  * Implements Model 1:
- *  - 1st Threat Override: Calendar Swap with Week 3 (0 chest cost to WLO).
+ *  - 1st Threat Override: Calendar Swap with Week 3 (0 chest cost to the #1 alliance, who defends).
  *  - 2nd Threat Override: 2-Installment Wartime Buyout (2 Reg + 2 KW Gold chests).
  */
 
-import { ALLIANCE_COLORS, startingSchedule } from './alliance-defaults.js';
+import { ALLIANCE_COLORS, STARTING_ROTATION, startingSchedule } from './alliance-defaults.js';
 import { submitProposalWithAuth } from './auth-modal.js';
 import { sameTag } from './tags.js';
 import { allyPicMarkup, revealAllyPics } from './ally-pics.js';
@@ -232,11 +232,13 @@ export function updateOverridePreview() {
   const overrideCount = cycleState.override_count || 0;
 
   submitBtn.disabled = !threatName;
+  const defender = defendingAlliance();
+  const defTag = tag(defender, getAllianceColor(defender));
 
-  if (currentScheduledAlly === 'WLO') {
+  if (sameTag(currentScheduledAlly, defender)) {
     previewBox.innerHTML = `
       <div class="preview-notice warning">
-        ${ic('warning', 'warn')}${th('already_scheduled', { who: `<strong>${esc(t('already_scheduled_who', { n: targetWeek }))}</strong>` })}
+        ${ic('warning', 'warn')}${th('already_scheduled', { who: `<strong>${esc(t('defender_scheduled_who', { ally: defender, n: targetWeek }))}</strong>` })}
       </div>
     `;
     submitBtn.disabled = true;
@@ -249,15 +251,15 @@ export function updateOverridePreview() {
       <div class="preview-stepped-swap">
         <div class="preview-type-badge">${esc(t('step1'))}</div>
         <p>
-          ${th('step1_text', { week: `<strong>${esc(t('week_label', { n: targetWeek }))}</strong>`, threat: `<strong>${esc(threatName || t('opponent_placeholder'))}</strong>` })}
+          ${th('defender_step1_text', { ally: defTag, week: `<strong>${esc(t('week_label', { n: targetWeek }))}</strong>`, threat: `<strong>${esc(threatName || t('opponent_placeholder'))}</strong>` })}
         </p>
         <div class="preview-swap-row">
-          <span>${esc(t('week_label', { n: targetWeek }))}: ${tag('WLO', getAllianceColor('WLO'))}</span>
+          <span>${esc(t('week_label', { n: targetWeek }))}: ${defTag}</span>
           <span class="swap-arrow">⇄</span>
           <span>${esc(t('week3_finale'))} ${tag(currentScheduledAlly, allyColor)}</span>
         </div>
         <div class="preview-perks">
-          ${ic('gift')}${th('lose_nothing', { ally: tag(currentScheduledAlly, allyColor), wlo: tag('WLO', getAllianceColor('WLO')) })}
+          ${ic('gift')}${th('lose_nothing', { ally: tag(currentScheduledAlly, allyColor), wlo: defTag })}
         </div>
       </div>
     `;
@@ -274,11 +276,20 @@ export function updateOverridePreview() {
           <div class="p-item">• <strong>${esc(t('distribution', { n: 3 }))}</strong> ${esc(t('plus_gold', { tag: currentScheduledAlly }))}</div>
         </div>
         <div class="preview-perks">
-          ${ic('gift')}${th('buyout_perks', { ally: tag(currentScheduledAlly, allyColor), wlo: tag('WLO', getAllianceColor('WLO')) })}
+          ${ic('gift')}${th('buyout_perks', { ally: tag(currentScheduledAlly, allyColor), wlo: defTag })}
         </div>
       </div>
     `;
   }
+}
+
+/**
+ * The alliance that defends in an override: the server's #1 (it was always WLO, written into
+ * the code). Rank #1 on the map, else the starting rotation's #1 (api/_rotation_schedule.js).
+ */
+function defendingAlliance() {
+  const first = Object.entries(alliancesData || {}).find(([, a]) => parseInt(a?.rank, 10) === 1);
+  return first?.[0] || STARTING_ROTATION.rank_one;
 }
 
 /**
@@ -308,22 +319,23 @@ export async function submitOverrideProposal() {
     timestamp: new Date().toISOString(),
   };
 
+  const defender = defendingAlliance();
   const b = (key, vars) => `<strong>${esc(t(key, vars))}</strong>`;
   const vs = th('sum_vs', { threat: `<code>${esc(threatName)}</code>` }, { n: targetWeek });
   const installment = (i, week) =>
     `<div>${ic('package')}<em>${esc(t('sum_installment', { i, week }))}</em> ${esc(t('sum_installment_chests'))}</div>`;
   const diffSummaryHtml = isBuyout
     ? `
-      <div>${ic('siren')}${b('sum_second')}: ${vs}</div>
+      <div>${ic('siren')}${b('defender_sum_second', { ally: defender })}: ${vs}</div>
       <div>${ic('shield')}${b('sum_buyout_issued', { tag: displacedAlly })}: ${esc(t('sum_four_gold'))}</div>
       ${installment(1, targetWeek)}
       ${installment(2, 3)}
     `
     : `
-      <div>${ic('swords')}${b('sum_first')}: ${vs}</div>
-      <div>${ic('swap')}${b('sum_swap')}: ${esc(t('sum_swap_text', { n: targetWeek }))}</div>
+      <div>${ic('swords')}${b('defender_sum_first', { ally: defender })}: ${vs}</div>
+      <div>${ic('swap')}${b('sum_swap')}: ${esc(t('defender_sum_swap_text', { ally: defender, n: targetWeek }))}</div>
       <div>${ic('crown')}${b('sum_promoted', { tag: displacedAlly })} ${esc(t('sum_promoted_text'))}</div>
-      <div>${ic('coins')}${b('sum_cost')}</div>
+      <div>${ic('coins')}${b('defender_sum_cost', { ally: defender })}</div>
     `;
 
   submitProposalWithAuth({

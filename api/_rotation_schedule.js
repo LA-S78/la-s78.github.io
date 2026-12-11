@@ -3,7 +3,7 @@
 // the starting rotation, Steward overrides, moving to the next week or cycle, and resetting
 // overrides. Helpers, not an endpoint.
 
-import { STARTING_ROTATION } from './_alliances.js';
+import { STARTING_ROTATION, sameTag } from './_alliances.js';
 
 /** The rotation wheel: who holds each week in cycles 1-3, from seats A, B, C and rank #1. */
 function wheel([seatA, seatB, seatC], rankOneTag) {
@@ -60,23 +60,39 @@ export function resolveCohortSchedule(macroCycle = 1, previousCohort = null, map
 }
 
 /**
+ * The alliance that defends in a Capitol defense override: the server's #1 (owner,
+ * 2026-12-11; it was always WLO, written into the code). Rank #1 on the map, or the starting
+ * rotation's #1 when no ranks are known.
+ * @param {object|null} mapState map-state.json ({ alliances: { TAG: { rank } } })
+ */
+export function defendingAlliance(mapState = null) {
+  const first = Object.entries(mapState?.alliances || {}).find(
+    ([, a]) => parseInt(a?.rank, 10) === 1,
+  );
+  return (first?.[0] || STARTING_ROTATION.rank_one || '').trim();
+}
+
+/**
  * Evaluates an override request under Model 1:
  * - 1st Override in cycle: Calendar Swap with Week 3 (Cost: 0 chests)
  * - 2nd Override in cycle: 2-Installment Buyout (Cost: 1 Reg+1 KW in W2, 1 Reg+1 KW in W3)
+ * The defender (the #1 alliance, defendingAlliance()) takes the week; a buyout records it,
+ * since it pays for the buyout (api/_reward_quota.js).
  */
-export function calculateOverrideAction(cycleState = {}, targetWeek, threatName) {
+export function calculateOverrideAction(cycleState = {}, targetWeek, threatName, defender) {
+  if (!defender) throw new Error('No #1 alliance known to defend.');
   const currentCount = Number(cycleState.override_count) || 0;
   const currentSchedule = { ...(cycleState.active_schedule || {}) };
   const targetWeekKey = `week_${targetWeek}`;
   const scheduledAlliance = currentSchedule[targetWeekKey];
   const macroCycle = Number(cycleState.macro_cycle) || 1;
 
-  if (scheduledAlliance === 'WLO') {
-    throw new Error(`WLO is already scheduled for Week ${targetWeek}. No override needed.`);
+  if (sameTag(scheduledAlliance, defender)) {
+    throw new Error(`${defender} is already scheduled for Week ${targetWeek}. No override needed.`);
   }
 
   if (currentCount === 0) {
-    currentSchedule[targetWeekKey] = 'WLO';
+    currentSchedule[targetWeekKey] = defender;
     currentSchedule.week_3 = scheduledAlliance;
 
     return {
@@ -84,18 +100,20 @@ export function calculateOverrideAction(cycleState = {}, targetWeek, threatName)
       nextOverrideCount: 1,
       targetWeek: Number(targetWeek),
       threatName,
-      defender: 'WLO',
+      defender,
       displacedAlliance: scheduledAlliance,
       newSchedule: currentSchedule,
-      summary: `WLO swaps into Week ${targetWeek} for server defense against ${threatName}. [${scheduledAlliance}] takes Week 3 Finale (receives 2 King chests & Buff Item). Cost to WLO: 0 chests.`,
+      summary: `${defender} swaps into Week ${targetWeek} for server defense against ${threatName}. [${scheduledAlliance}] takes Week 3 Finale (receives 2 King chests & Buff Item). Cost to ${defender}: 0 chests.`,
     };
   } else {
-    currentSchedule[targetWeekKey] = 'WLO';
+    currentSchedule[targetWeekKey] = defender;
 
     const buyoutTicket = {
       id: `buyout_c${macroCycle}_w${targetWeek}_${Date.now().toString(36)}`,
       cycle: macroCycle,
       beneficiary: scheduledAlliance,
+      // Who took the week and pays the installments (older buyouts have none: WLO)
+      defender,
       threat: threatName,
       total_owed: { regular: 2, kw: 2 },
       installments: [
@@ -121,11 +139,11 @@ export function calculateOverrideAction(cycleState = {}, targetWeek, threatName)
       nextOverrideCount: 2,
       targetWeek: Number(targetWeek),
       threatName,
-      defender: 'WLO',
+      defender,
       displacedAlliance: scheduledAlliance,
       newSchedule: currentSchedule,
       buyoutTicket,
-      summary: `WLO takes Week ${targetWeek} as 2nd defense override against ${threatName}. [${scheduledAlliance}] sits out and receives a Wartime Buyout: 2 Regular Gold + 2 KW Gold chests, split as 1 Reg + 1 KW in Week ${targetWeek} and 1 Reg + 1 KW in Week 3.`,
+      summary: `${defender} takes Week ${targetWeek} as 2nd defense override against ${threatName}. [${scheduledAlliance}] sits out and receives a Wartime Buyout: 2 Regular Gold + 2 KW Gold chests, split as 1 Reg + 1 KW in Week ${targetWeek} and 1 Reg + 1 KW in Week 3.`,
     };
   }
 }

@@ -5,7 +5,7 @@
 // public endpoint /api/accept-proposal, which took the bot token as a password; it is now an
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
-import { calculateOverrideAction } from './_rotation_schedule.js';
+import { calculateOverrideAction, defendingAlliance } from './_rotation_schedule.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -322,7 +322,14 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             cycleState.override_count = 1;
           }
 
-          const result = calculateOverrideAction(cycleState, Number(targetWeek), threatName);
+          // The #1 alliance defends (it was always WLO, written into the code)
+          const defender = defendingAlliance(gistJson(gist, 'map-state.json', {}));
+          const result = calculateOverrideAction(
+            cycleState,
+            Number(targetWeek),
+            threatName,
+            defender,
+          );
 
           // Apply state updates
           rewardsState.cycle_state = {

@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 o /nominate
   ask_r5_help: Il tuo R5 può aprire la pagina di nomina da qui, oppure digitare /nominate su Discord.
   buyout_bonus: 'Riscatto: {amount} {chest} in ogni set vinto'
-  buyout_bonus_help: Finanziato da WLO
   buyout_threat: 'minaccia: {threat}'
   buyout_cost: 'Riscatto: {amount} {chest} in ogni set'
   buyout_cost_help: Finanziamento dell'alleanza sfollata questa settimana
@@ -458,8 +457,6 @@ kings_console:
   week_title: 'Ricompense {week}:'
   week: "{title} distribuiscono l'Encomio del Re. Le ricompense chiudono il {when} (mercoledì 00:00 GT)."
   buyout_title: 'Restituzione in tempo di guerra attiva:'
-  buyout_one: "{title} {tags} include slot bonus per la Volontà del Comandante finanziati dall'assegnazione di Rango #1 di WLO."
-  buyout_other: "{title} {tags} includono slot bonus per la Volontà del Comandante finanziati dall'assegnazione di Rango #1 di WLO."
   no_nominations: Nessuna candidatura inviata ancora.
   no_entries: 0 Destinatari inseriti
   progress: 'Progresso: {sent} / {total} Distribuiti'
@@ -773,9 +770,7 @@ kings_scheduler:
   disclaimer: "*Le sovrascritture inviano una proposta al senato alla leadership di Discord per la verifica."
   dispatch: Revisiona e invia sovrascrittura
   already_scheduled: "{who} Nessuna sovrascrittura di difesa richiesta."
-  already_scheduled_who: WLO è già programmato per la Settimana {n}.
   step1: 'Passaggio 1: Scambio calendario (Costo 0 forzieri)'
-  step1_text: WLO prenderà la {week} per la difesa del regno contro {threat}.
   week_label: Settimana {n}
   opponent_placeholder: "[Avversario]"
   week3_finale: 'Finale Settimana 3:'
@@ -788,18 +783,14 @@ kings_scheduler:
   buyout_perks: "{ally} perde 2 forzieri del Re, guadagna 4 forzieri d'oro. {wlo} guadagna 2 forzieri del Re, perde 4 forzieri d'oro."
   proposal_buyout: Dichiara riscatto in tempo di guerra
   proposal_swap: Dichiara scambio di difesa
-  sum_second: 2ª Sovrascrittura Difesa WLO
-  sum_first: 1ª Sovrascrittura Difesa WLO
   sum_vs: Settimana {n} vs {threat}
   sum_buyout_issued: "[{tag}] Riscatto in tempo di guerra emesso"
   sum_four_gold: 4 Forzieri d'oro totali
   sum_installment: 'Rata {i} (W{week}):'
   sum_installment_chests: 1 Oro Reg + 1 Oro KW
   sum_swap: Scambio calendario
-  sum_swap_text: WLO prende W{n} venerdì
   sum_promoted: "[{tag}] Promosso alla finale della Settimana 3"
   sum_promoted_text: "(2 Forzieri del Re + Oggetto buff)"
-  sum_cost: 'Costo forzieri Alleanza WLO: 0'
 rewards_planner:
   host_week: Settimana di Hosting Attiva
   planner_mode: Modalità Pianificatore

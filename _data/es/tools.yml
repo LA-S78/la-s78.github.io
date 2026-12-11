@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 o /nominate
   ask_r5_help: Tu R5 puede abrir la página de nominación desde aquí, o ejecutar /nominate en Discord.
   buyout_bonus: 'Compra: {amount} {chest} en cada set ganado'
-  buyout_bonus_help: Financiado por WLO
   buyout_threat: 'amenaza: {threat}'
   buyout_cost: 'Compra: {amount} {chest} en cada set'
   buyout_cost_help: Financiando a la alianza desplazada esta semana
@@ -458,8 +457,6 @@ kings_console:
   week_title: 'Recompensas de {week}:'
   week: "{title} repartir el Encomio del Rey. Las recompensas cierran {when} (miércoles 00:00 GT)."
   buyout_title: 'Restitución de Guerra activa:'
-  buyout_one: "{title} {tags} incluye espacios de Voluntad del Comandante extra financiados por la asignación de Rango #1 de WLO."
-  buyout_other: "{title} {tags} incluyen espacios de Voluntad del Comandante extra financiados por la asignación de Rango #1 de WLO."
   no_nominations: No hay nominaciones enviadas todavía.
   no_entries: 0 Entradas de destinatarios
   progress: 'Progreso: {sent} / {total} distribuidos'
@@ -773,9 +770,7 @@ kings_scheduler:
   disclaimer: "*Las anulaciones envían una propuesta del senado al liderazgo de Discord para su verificación."
   dispatch: Revisar y enviar anulación
   already_scheduled: "{who} No se requiere anulación de defensa."
-  already_scheduled_who: WLO ya está programado para la semana {n}.
   step1: 'Paso 1: Intercambio de calendario (Costo de 0 cofres)'
-  step1_text: WLO tomará la semana {week} para la defensa del reino contra {threat}.
   week_label: Semana {n}
   opponent_placeholder: "[Oponente]"
   week3_finale: 'Final de la semana 3:'
@@ -788,18 +783,14 @@ kings_scheduler:
   buyout_perks: "{ally} pierde 2 cofres del Rey, gana 4 cofres de oro. {wlo} gana 2 cofres del Rey, pierde 4 cofres de oro."
   proposal_buyout: Declarar compra en tiempo de guerra
   proposal_swap: Declarar intercambio de defensa
-  sum_second: 2ª anulación de defensa de WLO
-  sum_first: 1ª anulación de defensa de WLO
   sum_vs: Semana {n} vs {threat}
   sum_buyout_issued: Compra en tiempo de guerra para [{tag}] emitida
   sum_four_gold: 4 cofres de oro en total
   sum_installment: 'Plazo {i} (S{week}):'
   sum_installment_chests: 1 Oro reg + 1 Oro KW
   sum_swap: Intercambio de calendario
-  sum_swap_text: WLO toma el viernes de la S{n}
   sum_promoted: "[{tag}] Ascendido a la final de la semana 3"
   sum_promoted_text: "(2 cofres del Rey + Objeto de mejora)"
-  sum_cost: 'Costo de cofres de la alianza WLO: 0'
 rewards_planner:
   host_week: Semana de Alojamiento Activa
   planner_mode: Modo Planificador

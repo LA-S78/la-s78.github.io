@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 veya /nominate
   ask_r5_help: R5'iniz buradan aday gösterme sayfasını açabilir veya Discord'da /nominate komutunu çalıştırabilir.
   buyout_bonus: 'Satın Alma: Her kazanılan sette {amount} {chest}'
-  buyout_bonus_help: WLO tarafından finanse edilmiştir
   buyout_threat: 'tehdit: {threat}'
   buyout_cost: 'Satın Alma: Her sette {amount} {chest}'
   buyout_cost_help: Bu hafta yerinden edilen ittifakı finanse ediyor
@@ -458,8 +457,6 @@ kings_console:
   week_title: "{week} ödülleri:"
   week: "{title} Kralın Övgüsü'nü dağıtır. Ödüller {when} tarihinde (Çarşamba 00:00 GT) kapanır."
   buyout_title: 'Savaş Zamanı Tazminatı Etkin:'
-  buyout_one: "{title} {tags}, WLO'nun 1. Sıra payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
-  buyout_other: "{title} {tags}, WLO'nun 1. Sıra payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
   no_nominations: Henüz adaylık gönderilmedi.
   no_entries: 0 Alıcı Girişi
   progress: 'İlerleme: {sent} / {total} Dağıtıldı'
@@ -773,9 +770,7 @@ kings_scheduler:
   disclaimer: "*Geçersiz kılmalar, doğrulama için Discord liderliğine bir senato önerisi gönderir."
   dispatch: Geçersiz Kılmayı Gözden Geçir & Gönder
   already_scheduled: "{who} Savunma geçersiz kılma gerekmiyor."
-  already_scheduled_who: WLO, {n}. Hafta için zaten planlandı.
   step1: '1. Adım: Takvim Değişimi (0 Sandık Maliyeti)'
-  step1_text: WLO, {threat} karşı krallık savunması için {week} alacak.
   week_label: "{n}. Hafta"
   opponent_placeholder: "[Rakip]"
   week3_finale: '3. Hafta Finali:'
@@ -788,18 +783,14 @@ kings_scheduler:
   buyout_perks: "{ally} 2 Kral sandığı kaybeder, 4 altın sandık kazanır. {wlo} 2 Kral sandığı kazanır, 4 altın sandık kaybeder."
   proposal_buyout: Savaş Zamanı Satın Alma Bildir
   proposal_swap: Savunma Takası Bildir
-  sum_second: WLO 2. Savunma Geçersiz Kılma
-  sum_first: WLO 1. Savunma Geçersiz Kılma
   sum_vs: "{n}. Hafta vs {threat}"
   sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alma Düzenlendi"
   sum_four_gold: Toplam 4 Altın Sandık
   sum_installment: 'Taksit {i} (H{week}):'
   sum_installment_chests: 1 Standart Altın + 1 KW Altın
   sum_swap: Takvim Takası
-  sum_swap_text: WLO H{n} Cumasını alır
   sum_promoted: "[{tag}] 3. Hafta Finaline Yükseltildi"
   sum_promoted_text: "(2 Kral Sandığı + Güçlendirme Öğesi)"
-  sum_cost: 'WLO İttifak Sandık Maliyeti: 0'
 rewards_planner:
   host_week: Aktif Ev Sahipliği Haftası
   planner_mode: Planlayıcı Modu

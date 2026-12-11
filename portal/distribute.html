@@ -157,7 +157,7 @@ strings: [kings_console]
         elBuyoutBanner.innerHTML = `
           <span>${ic('shield', 'solo')}</span>
           <div>
-            ${th(buyoutAlliances.length === 1 ? 'kings_console.buyout_one' : 'kings_console.buyout_other', { title: `<strong>${escapeHtml(t('kings_console.buyout_title'))}</strong>`, tags })}
+            ${th(buyoutAlliances.length === 1 ? 'kings_console.buyout_one_defender' : 'kings_console.buyout_other_defender', { title: `<strong>${escapeHtml(t('kings_console.buyout_title'))}</strong>`, tags })}
           </div>
         `;
         elBuyoutBanner.style.display = 'flex';
