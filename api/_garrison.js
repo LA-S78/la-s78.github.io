@@ -12,6 +12,9 @@
 // which case #3 does (the highest-ranked of the others is kept).
 // Helpers, not an endpoint.
 
+import { DEFAULT_CALENDAR_CONFIG, describeRotation, getCycleState } from './_cycle_clock.js';
+import { resolveCohortSchedule } from './_rotation_schedule.js';
+
 /**
  * @param {object} p
  * @param {string|null} p.holder the alliance holding the Capitol before the capture
@@ -112,4 +115,45 @@ export function describeGarrison(status, config = {}, alliances = {}, now = Date
     };
   });
   return { start, end, captureMinutes, windows };
+}
+
+/**
+ * The garrison plan from the stored state, as the calendar works it out (api/calendar.js):
+ * for the Discord bot (api/_bot_garrison.js).
+ * @param {object} p
+ * @param {object} p.calConfig the calendar settings (defaults merged in here)
+ * @param {object} p.mapState map-state.json
+ * @param {object} p.rewardsState rewards-data.json (its cycle_state: the schedule)
+ * @param {object} p.coloured sanitizeAlliances() of the map state's alliances (colours)
+ * @param {number} [p.now] Unix ms
+ * @returns {{plan: ReturnType<typeof describeGarrison>, status: object, nextStart: number}}
+ *   nextStart: when the next event starts, for "no event now" (Unix ms)
+ */
+export function garrisonFromState({
+  calConfig,
+  mapState,
+  rewardsState,
+  coloured,
+  now = Date.now(),
+}) {
+  const config = { ...DEFAULT_CALENDAR_CONFIG, ...calConfig };
+  const status = getCycleState(new Date(now), config);
+  const cycleState = rewardsState?.cycle_state || {};
+  const plain = resolveCohortSchedule(
+    Number(cycleState.macro_cycle) || 1,
+    cycleState.cohort_seats,
+    mapState,
+  ).schedule;
+  status.rotation = describeRotation(
+    status,
+    config,
+    coloured,
+    cycleState.active_schedule || null,
+    plain,
+  );
+  const plan = describeGarrison(status, config, coloured, now);
+  const startHour = Number({ start_hour_gt: 12, ...(config.garrison || {}) }.start_hour_gt);
+  let nextStart = status.captureTimestamp * 1000 + startHour * 3600000;
+  if (!plan && nextStart <= now) nextStart += 7 * 86400000;
+  return { plan, status, nextStart };
 }

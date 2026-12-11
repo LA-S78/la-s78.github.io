@@ -1,6 +1,6 @@
 // api/_bot_calendar.js
-// /calendar (owner request, 2026-11-28): view: the Capitol card (blank), or today's alliance
-// or kingdom events as cards; share: only you (blank) or everyone in the channel. Managing
+// /calendar (owner request, 2026-11-28): view: the Capitol card (blank), today's alliance
+// or kingdom events as cards, or the Capitol event's garrison plan (api/_bot_garrison.js); share: only you (blank) or everyone in the channel. Managing
 // events is on the website now (signed in with Discord: api/manage-event.js), so the old
 // "manage" options are gone; a server whose commands haven't been synced yet still sends
 // them, and gets a pointer to the website.
@@ -18,6 +18,7 @@ import { gistJson, isGistConfigured } from './_gist.js';
 import { findTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
+import { garrisonReply } from './_bot_garrison.js';
 
 const DAY_MS = 86400000;
 const MAX_CARDS = 5; // event cards in one picture (more: "+N more on the calendar")
@@ -68,6 +69,16 @@ export async function handleCalendarCommand(ctx) {
   const now = new Date();
   const state = getCycleState(now, calConfig);
   const capitol = capitolInfo(state, calConfig, alliances, rewardsState);
+
+  // The Capitol event's garrison plan (api/_bot_garrison.js); "(you)" only in a private reply
+  if (view === 'garrison') {
+    return garrisonReply({
+      reply,
+      lang: language(),
+      you: isPublic ? null : detectedTag,
+      resolvedHost,
+    });
+  }
 
   if (view === 'alliance' || view === 'kingdom') {
     if (view === 'alliance' && !detectedTag) {

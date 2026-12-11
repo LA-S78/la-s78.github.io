@@ -234,6 +234,20 @@ bot_common:
   leaders_denied: "⛔ **Access Denied:** Only members holding **@R5** or leadership roles ({roles}) can manage events for **[{tag}]**."
   steward_only_kw: "⛔ **Access Denied:** Only designated Kingdom Stewards can record the Kingdom War result."
 
+bot_garrison:
+  title: "⚔️ Capitol garrison"
+  live: "🔴 **Live now**"
+  starts: "Starts {when}"
+  you: " (you)"
+  captures: " · 👑 captures"
+  now: " · **now ~{pct}%**, ends {when}"
+  leave_at: "leave at {pct}%"
+  to_full: "hold to 100%"
+  updated: "_Updated {when} · times in your time zone_"
+  refresh: "Refresh"
+  open_calendar: "Open the calendar"
+  none: "No Capitol event under way. The next one starts {when} ({rel})."
+  unknown: "The garrison order isn't known yet: the Top 4 ranks are missing. Try again later."
 bot_calendar:
   no_alliance: "⚠️ Could not detect your alliance. Run this command inside your registered alliance server, or ensure you have your alliance role in the NAP server."
   manage_moved: "Managing events has moved to the website: sign in with Discord on the calendar page, then use **Add event**. R4 and R5 manage their alliance's events; Stewards also server-wide ones."
@@ -421,6 +435,7 @@ bot_commands:
   calendar_view_capitol: "👑 Capitol: holder, daily reset and what's next"
   calendar_view_alliance: "🛡️ Alliance: your alliance's events today"
   calendar_view_kingdom: "🏰 Kingdom: server-wide events today"
+  calendar_view_garrison: "⚔️ Garrison: the Capitol event's order and times"
   calendar_share: "Who sees the reply (blank: only you)"
   calendar_share_private: "🔒 Only me"
   calendar_share_public: "📢 Everyone in this channel"

@@ -22,6 +22,10 @@
             {
               "name": "🏰 Kingdom: server-wide events today",
               "value": "kingdom"
+            },
+            {
+              "name": "⚔️ Garrison: the Capitol event's order and times",
+              "value": "garrison"
             }
           ]
         },
@@ -242,6 +246,10 @@
             {
               "name": "🏰 Kingdom: server-wide events today",
               "value": "kingdom"
+            },
+            {
+              "name": "⚔️ Garrison: the Capitol event's order and times",
+              "value": "garrison"
             }
           ]
         },
@@ -476,6 +484,10 @@
             {
               "name": "🏰 Kingdom: server-wide events today",
               "value": "kingdom"
+            },
+            {
+              "name": "⚔️ Garrison: the Capitol event's order and times",
+              "value": "garrison"
             }
           ]
         },
