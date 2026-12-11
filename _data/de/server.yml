@@ -215,6 +215,20 @@ bot_common:
   busy: "⚠️ Verbindung ausgelastet: {reason}. Bitte versuche es in wenigen Sekunden erneut."
   leaders_denied: "⛔ **Zugriff verweigert:** Nur Mitglieder mit **@R5** oder Führungsrollen ({roles}) können Events für **[{tag}]** verwalten."
   steward_only_kw: "⛔ **Zugriff verweigert:** Nur designierte Königreichsverwalter können das Ergebnis vom Königreichskrieg erfassen."
+bot_garrison:
+  title: "⚔️ Kapitol-Garnison"
+  live: "🔴 **Läuft jetzt**"
+  starts: Startet {when}
+  you: " (du)"
+  captures: " · 👑 erobert"
+  now: " · **jetzt ~{pct}%**, endet {when}"
+  leave_at: bei {pct}% verlassen
+  to_full: halten bis 100%
+  updated: _Aktualisiert {when} · Zeiten in deiner Zeitzone_
+  refresh: Aktualisieren
+  open_calendar: Kalender öffnen
+  none: Derzeit kein Kapitol-Event. Das nächste startet {when} ({rel}).
+  unknown: 'Die Garnisonsreihenfolge ist noch nicht bekannt: Die Top 4 Ränge fehlen. Versuche es später erneut.'
 bot_calendar:
   no_alliance: "⚠️ Deine Allianz konnte nicht erkannt werden. Führe diesen Befehl in deinem registrierten Allianz-Server aus oder stelle sicher, dass du deine Allianz-Rolle im NAP-Server hast."
   manage_moved: 'Die Verwaltung von Events erfolgt jetzt über die Website: Melde dich auf der Kalender-Seite mit Discord an und verwende dann **Event hinzufügen**. R4 und R5 verwalten die Events ihrer Allianz; Stewards auch serverweite Events.'
@@ -403,52 +417,53 @@ bot_register:
   open_portal: Registrierungsportal öffnen
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
-  calendar: Das Capitol und die heutigen Events anzeigen
-  calendar_view: 'Was soll angezeigt werden (leer: die Capitol-Karte)'
-  calendar_view_capitol: "👑 Capitol: Inhaber, täglicher Reset und was als Nächstes kommt"
-  calendar_view_alliance: "🛡️ Allianz: Die heutigen Events deiner Allianz"
-  calendar_view_kingdom: "🏰 Königreich: Die heutigen Events des gesamten Servers"
+  calendar: Kapitol und heutige Events ansehen
+  calendar_view: 'Was soll angezeigt werden (leer: Kapitol-Karte)'
+  calendar_view_capitol: "👑 Kapitol: Inhaber, täglicher Reset und was als Nächstes kommt"
+  calendar_view_alliance: "🛡️ Allianz: Die Events deiner Allianz heute"
+  calendar_view_kingdom: "🏰 Königreich: Serverweite Events heute"
+  calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Kapitol-Events"
   calendar_share: 'Wer sieht die Antwort (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Portal-Link für die Einreichung der wöchentlichen Truhen-Nominierungen anfordern
-  nominate_authenticated: Authentifizierten Portal-Link für die Einreichung der wöchentlichen Truhen-Nominierungen anfordern
-  nominate_show: Leer lassen für den Nominierungslink
+  nominate: Portallink für wöchentliche Truhen-Nominierungen anfordern
+  nominate_authenticated: Authentifizierten Portallink für wöchentliche Truhen-Nominierungen anfordern
+  nominate_show: Für den Nominierungslink leer lassen
   nominate_show_link: "🔗 Nominierungslink abrufen"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (ein Test-Link, wenn Belohnungen geschlossen sind)'
-  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder einen Spieler auswählen (Anführer)'
+  nominate_alliance: 'Stewards: für eine andere Allianz agieren (ein Testlink, wenn Belohnungen geschlossen sind)'
+  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler auswählen (Anführer)'
   caravan_action: Leer lassen, um den Rotor zu sehen
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Der Spielname des Spielers (für Auswahl oder Rückgängig)
-  caravan_alliance: 'Stewards: Das Kürzel einer anderen Allianz'
-  rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
+  caravan_player: Der In-Game-Name des Spielers (zum Auswählen oder Rückgängigmachen)
+  caravan_alliance: 'Stewards: Tag einer anderen Allianz'
+  rewards: 'Belohnungen dieser Woche: Status und das Ergebnis des Königreichskrieg (Stewards)'
   rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg protokollieren: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg protokollieren: Verloren (Steward)'
+  rewards_won: 'Königreichskrieg aufzeichnen: Gewonnen (Steward)'
+  rewards_lost: 'Königreichskrieg aufzeichnen: Verloren (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Capitol-Overrides und Buyouts zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz ansehen oder verwalten
+  rewards_reset_overrides: Kapitol-Überschreibungen und Buyouts zurücksetzen (Steward)
+  rank: NAP-Rankings der Allianz anzeigen oder verwalten
   rank_set: NAP-Rang einer Allianz aktualisieren (nur Admin)
-  rank_tag: Allianz-Kürzel (z.B. ABC)
-  rank_position: Neue Rangposition (z.B. 1 bis 10)
+  rank_tag: Allianz-Tag (z. B. ABC)
+  rank_position: Neue Rangposition (z. B. 1 bis 10)
   rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
   sb: Zeitplan für den Überlebenskampf anzeigen
-  sb_long: Zeitplan für das Wettrüsten im Überlebenskampf und aktive Events anzeigen
+  sb_long: Zeitplan und aktive Events für den Überlebenskampf anzeigen
   sb_day: Tag des Zyklus (1-7)
-  rules: NAP-Regeln für Server und Königreich anzeigen
-  rules_rule: Spezifische Regelnummer zum Ansehen
+  rules: Server- und Königreich-NAP-Regeln anzeigen
+  rules_rule: Spezifische Regelnummer zur Ansicht
   map: Live-Gebietskarte ansehen
   map_long: Live-Gebietskarte von Last Asylum ansehen
   menu: LA-S78-Portal hier in Discord öffnen
-  devupdate: Live-Daten in die Daten der Test-Seite kopieren (nur Stewards; nur du siehst die Antwort)
+  devupdate: Live-Daten in die Daten der Testseite kopieren (nur Stewards; nur du siehst die Antwort)
   registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
-  registerbot_action: Auszuführende Aktion (leer lassen, um Portal-Link zur Registrierung zu erhalten)
+  registerbot_action: Auszuführende Aktion (leer lassen, um Registrierungs-Portallink zu erhalten)
   registerbot_sync: Alle registrierten Server synchronisieren (nur Admin)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticket-Status prüfen
-  suggest_type: Ticket-Kategorie wählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Königreich- / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird vertraulich von deinen R4/R5 behandelt)"
-  suggest_status: "📋 Meinen Ticket-Status ansehen (aktiv & letzter Verlauf)"
+  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticketstatus prüfen
+  suggest_type: Ticketkategorie auswählen oder aktive Einreichungen prüfen
+  suggest_nap: "👑 Königreich / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat von deinen R4/R5s bearbeitet)"
+  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & kürzlicher Verlauf)"

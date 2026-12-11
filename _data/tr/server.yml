@@ -215,6 +215,20 @@ bot_common:
   busy: "⚠️ Bağlantı meşgul: {reason}. Lütfen birkaç saniye içinde tekrar deneyin."
   leaders_denied: "⛔ **Erişim Engellendi:** Sadece **@R5** sahibi üyeler veya liderlik rolleri ({roles}) **[{tag}]** için etkinlikleri yönetebilir."
   steward_only_kw: "⛔ **Erişim Engellendi:** Sadece görevli Krallık Yöneticileri Krallık Savaşı sonucunu kaydedebilir."
+bot_garrison:
+  title: "⚔️ Capitol garnizonu"
+  live: "🔴 **Şu an yayında**"
+  starts: "{when} başlayacak"
+  you: " (siz)"
+  captures: " · 👑 ele geçirir"
+  now: " · **şu an ~{pct}%**, {when} sona eriyor"
+  leave_at: "{pct}% seviyesinde bırak"
+  to_full: "%100'e kadar tut"
+  updated: '_Güncellendi: {when} · zaman diliminizde_'
+  refresh: Yenile
+  open_calendar: Takvimi aç
+  none: Şu an devam eden bir Capitol etkinliği yok. Bir sonraki {when} ({rel}) başlayacak.
+  unknown: 'Garnizon sırası henüz bilinmiyor: İlk 4 sıra eksik. Lütfen daha sonra tekrar deneyin.'
 bot_calendar:
   no_alliance: "⚠️ İttifakınız tespit edilemedi. Bu komutu kayıtlı ittifak sunucunuzda çalıştırın veya NAP sunucusunda ittifak rolüne sahip olduğunuzdan emin olun."
   manage_moved: 'Etkinlik yönetimi web sitesine taşındı: takvim sayfasında Discord ile giriş yapın, ardından **Etkinlik ekle** özelliğini kullanın. R4 ve R5''ler kendi ittifaklarının etkinliklerini; Yöneticiler ise sunucu genelindekileri yönetir.'
@@ -403,38 +417,39 @@ bot_register:
   open_portal: Kayıt Portalı'nı Aç
   busy: "⚠️ Hizmet meşgul: {reason}. Lütfen kısa süre içinde tekrar deneyin."
 bot_commands:
-  calendar: Capitol ve bugünün etkinliklerini gör
-  calendar_view: 'Ne gösterilecek (boş bırakılırsa: Capitol kartı)'
-  calendar_view_capitol: "👑 Capitol: sahip, günlük sıfırlama ve sıradaki etkinlik"
+  calendar: Capitol ve bugünün etkinliklerini görüntüle
+  calendar_view: 'Ne gösterilecek (boş: Capitol kartı)'
+  calendar_view_capitol: "👑 Capitol: sahibi, günlük sıfırlama ve bir sonraki etkinlik"
   calendar_view_alliance: "🛡️ İttifak: ittifakınızın bugünkü etkinlikleri"
   calendar_view_kingdom: "🏰 Krallık: sunucu genelindeki bugünkü etkinlikler"
-  calendar_share: 'Yanıtı kim görecek (boş bırakılırsa: sadece siz)'
+  calendar_view_garrison: "⚔️ Garnizon: Capitol etkinliğinin sırası ve zamanları"
+  calendar_share: 'Yanıtı kimler görebilir (boş: sadece siz)'
   calendar_share_private: "🔒 Sadece ben"
   calendar_share_public: "📢 Bu kanaldaki herkes"
-  nominate: Haftalık sandık adaylıklarını göndermek için portal bağlantısı isteyin
-  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış bir portal bağlantısı isteyin
+  nominate: Haftalık sandık adaylıklarını göndermek için portal bağlantısı iste
+  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için kimlik doğrulamalı bir portal bağlantısı iste
   nominate_show: Adaylık bağlantısı için boş bırakın
   nominate_show_link: "🔗 Adaylık bağlantısını al"
   nominate_show_list: "📋 Mevcut listemizi göster"
-  nominate_alliance: 'Yetkililer: başka bir ittifak adına işlem yapın (ödüller kapalıyken test bağlantısı)'
+  nominate_alliance: 'Yöneticiler: başka bir ittifak adına işlem yapın (ödüller kapalıyken test bağlantısı)'
   caravan: 'İttifakınızın Kervan Rotoru: görüntüleyin veya bir oyuncu seçin (liderler)'
   caravan_action: Rotoru görmek için boş bırakın
   caravan_show: "👀 Rotoru göster"
-  caravan_pick: "✅ Bir oyuncu seç"
+  caravan_pick: "✅ Oyuncu seç"
   caravan_unpick: "↩️ Seçimi geri al"
   caravan_player: Oyuncunun oyun içi adı (seçim yapmak veya geri almak için)
-  caravan_alliance: 'Yetkililer: başka bir ittifakın etiketi'
-  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Yetkililer)'
+  caravan_alliance: 'Yöneticiler: başka bir ittifakın etiketi'
+  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Yöneticiler)'
   rewards_action: Bu haftanın ödül durumunu görmek için boş bırakın
-  rewards_won: 'Krallık Savaşı''nı kaydet: Kazanıldı (Yetkili)'
-  rewards_lost: 'Krallık Savaşı''nı kaydet: Kaybedildi (Yetkili)'
-  rewards_reset: Bu haftaki adaylıkları temizle (Yetkili)
-  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın alımları sıfırla (Yetkili)
-  rank: İttifak NAP sıralamalarını görüntüleyin veya yönetin
-  rank_set: Bir ittifakın NAP sıralamasını güncelleyin (Sadece yönetici)
-  rank_tag: 'İttifak etiketi (örneğin: ABC)'
-  rank_position: 'Yeni sıralama konumu (örneğin: 1 ile 10 arası)'
-  rank_list: Mevcut NAP sıralamalarını ve durumunu görüntüle
+  rewards_won: 'Krallık Savaşı''nı kaydet: Kazanıldı (Yönetici)'
+  rewards_lost: 'Krallık Savaşı''nı kaydet: Kaybedildi (Yönetici)'
+  rewards_reset: Bu haftanın adaylıklarını temizle (Yönetici)
+  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın alımları sıfırla (Yönetici)
+  rank: İttifak NAP sıralamalarını görüntüle veya yönet
+  rank_set: Bir ittifakın NAP sırasını güncelle (Sadece Yetkili)
+  rank_tag: İttifak etiketi (ör. ABC)
+  rank_position: Yeni sıra konumu (ör. 1 ile 10 arası)
+  rank_list: Mevcut NAP sıralamalarını ve durumlarını görüntüle
   sb: Hayatta Kalma Savaşı programını görüntüle
   sb_long: Hayatta Kalma Savaşı silahlanma yarışı programını ve aktif etkinlikleri görüntüle
   sb_day: Döngünün günü (1-7)
@@ -442,13 +457,13 @@ bot_commands:
   rules_rule: Görüntülenecek özel kural numarası
   map: Canlı bölge haritasını görüntüle
   map_long: Canlı Last Asylum bölge haritasını görüntüle
-  menu: LA-S78 portalını burada Discord'da aç
-  devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece yetkililer; yanıtı sadece siz görürsünüz)
-  registerbot: İttifak sunucusunu kaydedin veya eğik çizgi komutlarını eşitleyin
-  registerbot_action: Gerçekleştirilecek işlem (kayıt portalı bağlantısını almak için boş bırakın)
-  registerbot_sync: Tüm Kayıtlı Sunucuları Eşitle (Sadece yönetici)
-  suggest: Kural önerisi gönderin, bir ittifak sorununu bildirin veya bilet durumunuzu kontrol edin
-  suggest_type: Bilet kategorisi seçin veya aktif gönderilerinizi kontrol edin
+  menu: Discord'da LA-S78 portalını aç
+  devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece Yöneticiler; yanıtı sadece siz görürsünüz)
+  registerbot: İttifak sunucusunu kaydet veya eğik komutları senkronize et
+  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısını almak için boş bırakın)
+  registerbot_sync: Tüm Kayıtlı Sunucuları Senkronize Et (Sadece Yetkili)
+  suggest: Bir kural önerisi gönder, bir ittifak sorununu bildir veya talep durumunu kontrol et
+  suggest_type: Talep kategorisini seçin veya aktif başvurularınızı kontrol edin
   suggest_nap: "👑 Krallık / NAP Önerisi (Sunucu Geneli Kural veya Etkinlik Fikri)"
-  suggest_alliance: "🛡️ İttifak İçi Sorun (R4/R5'leriniz Tarafından Gizlice Ele Alınır)"
-  suggest_status: "📋 Bilet Durumumu Görüntüle (Aktif ve Yakın Geçmiş)"
+  suggest_alliance: "🛡️ Dahili İttifak Sorunu (R4/R5'leriniz Tarafından Gizlice Ele Alınır)"
+  suggest_status: "📋 Talep Durumumu Görüntüle (Aktif ve Geçmiş Kayıtlar)"
