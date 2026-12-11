@@ -230,36 +230,105 @@ async function initCalendar() {
     }
   }
 
-  // The order the Top 4 garrison the Capitol in during the week's event, and how long each
-  // holds it (api/_garrison.js); none once the capture is done
+  // The garrison plan for the week's Capitol event (api/_garrison.js): who holds the Capitol
+  // when, as a bar and a list, the window under way picked out from the clock (checked every
+  // 15 s), your alliance's row outlined (js/my-alliance.js). Gone once the event is over.
+  const GT_MS = 2 * 3600000; // GT is UTC-2
+  const gtTime = (ms) => new Date(ms - GT_MS).toISOString().slice(11, 16);
+  const localTime = (ms) =>
+    new Date(ms).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const duration = (ms) => {
+    const m = Math.max(1, Math.round(ms / 60000));
+    const h = Math.floor(m / 60);
+    if (!h) return t('calendar.dur_m', { m });
+    return m % 60 ? t('calendar.dur_hm', { h, m: m % 60 }) : t('calendar.dur_h', { h });
+  };
   function renderGarrison(garrison) {
     const el = document.getElementById('hero-capitol-garrison');
+    clearInterval(window.__calendarGarrisonClock);
     if (!el) return;
-    const order = Array.isArray(garrison?.order) ? garrison.order : [];
-    el.hidden = order.length < 2;
-    if (el.hidden) {
+    const windows = Array.isArray(garrison?.windows) ? garrison.windows : [];
+    if (windows.length < 2 || Date.now() >= garrison.end) {
+      el.hidden = true;
       el.textContent = '';
       return;
     }
-    const m = Number(garrison.minutes) || 0;
-    const h = Math.floor(m / 60);
-    const time =
-      h && m % 60
-        ? t('calendar.dur_hm', { h, m: m % 60 })
-        : h
-          ? t('calendar.dur_h', { h })
-          : t('calendar.dur_m', { m });
-    const tags = order
-      .map(({ tag, color }) => {
-        const style = color ? ` style="--ally:${esc(color)}"` : '';
-        return `<span class="cal-garrison-tag${color ? ' ally-text' : ''}"${style}>${esc(tag)}</span>`;
-      })
-      .join('<span class="cal-garrison-arrow" aria-hidden="true"> → </span>');
+    const tagHtml = ({ tag, color }) =>
+      `<span class="cal-garrison-tag${color ? ' ally-text' : ''}"${
+        color ? ` style="--ally:${esc(color)}"` : ''
+      }>${esc(tag)}</span>`;
+    const ally = (w) => (w.color ? ` style="--ally:${esc(w.color)}"` : '');
+    const last = windows.length - 1;
     el.innerHTML =
-      `<span class="cal-garrison-label">${esc(t('calendar.garrison_order'))}</span> ${tags}` +
-      (m
-        ? ` <span class="cal-garrison-time">${esc(t('calendar.garrison_each', { time }))}</span>`
-        : '');
+      `<div class="cal-garrison-head">` +
+      `<span class="cal-garrison-title">${esc(t('calendar.garrison_title'))}</span>` +
+      `<span class="cal-garrison-span" title="${esc(
+        t('calendar.local_time', {
+          time: `${localTime(garrison.start)}–${localTime(garrison.end)}`,
+        }),
+      )}">${esc(t('calendar.garrison_times_gt', { from: gtTime(garrison.start), to: gtTime(garrison.end) }))}</span>` +
+      `<span class="cal-garrison-status" data-garrison-status></span></div>` +
+      `<div class="cal-garrison-bar" aria-hidden="true">${windows
+        .map(
+          (w) =>
+            `<span class="cal-garrison-seg" style="flex-grow:${w.end - w.start}${
+              w.color ? `;--ally:${esc(w.color)}` : ''
+            }"><i></i></span>`,
+        )
+        .join('')}</div>` +
+      `<ol class="cal-garrison-rows">${windows
+        .map(
+          (w, i) =>
+            `<li class="cal-garrison-row"${ally(w)} title="${esc(
+              t('calendar.local_time', { time: `${localTime(w.start)}–${localTime(w.end)}` }),
+            )}">${tagHtml(w)}<span class="cal-garrison-when">${esc(
+              t('calendar.garrison_times_gt', { from: gtTime(w.start), to: gtTime(w.end) }),
+            )}</span><span class="cal-garrison-state" data-default="${esc(
+              i === last
+                ? t('calendar.garrison_capture', { time: duration(w.end - w.start) })
+                : duration(w.end - w.start),
+            )}"></span></li>`,
+        )
+        .join('')}</ol>`;
+    el.hidden = false;
+
+    const segs = [...el.querySelectorAll('.cal-garrison-seg')];
+    const rows = [...el.querySelectorAll('.cal-garrison-row')];
+    const statusEl = el.querySelector('[data-garrison-status]');
+    const tick = () => {
+      const now = Date.now();
+      if (!el.isConnected || now >= garrison.end) {
+        clearInterval(window.__calendarGarrisonClock);
+        if (el.isConnected) renderGarrison(null);
+        return;
+      }
+      const live = now >= garrison.start;
+      statusEl.className = `cal-garrison-status${live ? ' is-live' : ''}`;
+      statusEl.textContent = live
+        ? t('calendar.garrison_live')
+        : t('calendar.garrison_starts_in', { time: duration(garrison.start - now) });
+      windows.forEach((w, i) => {
+        const state = now >= w.end ? 'done' : now >= w.start ? 'now' : 'next';
+        for (const node of [segs[i], rows[i]]) {
+          node.classList.toggle('is-done', state === 'done');
+          node.classList.toggle('is-now', state === 'now');
+        }
+        if (state === 'now') rows[i].setAttribute('aria-current', 'time');
+        else rows[i].removeAttribute('aria-current');
+        const fill = state === 'now' ? ((now - w.start) / (w.end - w.start)) * 100 : 0;
+        segs[i].firstChild.style.width = `${fill.toFixed(1)}%`;
+        const stateEl = rows[i].querySelector('.cal-garrison-state');
+        stateEl.textContent =
+          state === 'done'
+            ? t('calendar.garrison_done')
+            : state === 'now'
+              ? t('calendar.garrison_now_left', { time: duration(w.end - now) })
+              : stateEl.dataset.default;
+      });
+    };
+    tick();
+    window.__calendarGarrisonClock = setInterval(tick, 15000);
+    window.MyAlliance?.refresh();
   }
 
   // 3. Render Hero & Reset Clock

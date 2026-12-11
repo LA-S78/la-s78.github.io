@@ -212,8 +212,8 @@ export default async function handler(req, res) {
     plainSchedule,
   );
 
-  // The garrison order for this week's Capitol event (api/_garrison.js), until it's captured
-  const garrison = describeGarrison(currentStatus, calConfig, coloured);
+  // The garrison plan for this week's Capitol event (api/_garrison.js), until it's over
+  const garrison = describeGarrison(currentStatus, calConfig, coloured, now.getTime());
 
   // 1. Generate System Milestones (Capitol Captures & War Battle Days)
   const cycleMilestones = [];
