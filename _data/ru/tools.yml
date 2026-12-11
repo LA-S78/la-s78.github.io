@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 или /nominate
   ask_r5_help: Ваш R5 может открыть страницу номинаций отсюда или использовать /nominate в Discord.
   buyout_bonus: 'Выкуп: {amount} {chest} в каждом выигранном наборе'
-  buyout_bonus_help: Финансируется WLO
   buyout_threat: 'угроза: {threat}'
   buyout_cost: 'Выкуп: {amount} {chest} в каждом наборе'
   buyout_cost_help: Финансирование перемещенного альянса на этой неделе
@@ -467,8 +466,6 @@ kings_console:
   week_title: 'Награды {week}:'
   week: "{title} выдайте «Комендацию короля». Выдача наград закрывается {when} (среда, 00:00 GT)."
   buyout_title: 'Действует возмещение военного времени:'
-  buyout_one: "{title} {tags} включает бонусные слоты «Воля командира», профинансированные из доли Ранга №1 WLO."
-  buyout_other: "{title} {tags} включают бонусные слоты «Воля командира», профинансированные из доли Ранга №1 WLO."
   buyout_few: "{title} {tags} включают бонусные слоты «Воля командира», профинансированные из доли Ранга №1 WLO."
   no_nominations: Номинации еще не поданы.
   no_entries: 0 записей получателей
@@ -785,9 +782,7 @@ kings_scheduler:
   disclaimer: "*Замены отправляют предложение сената руководству Discord для проверки."
   dispatch: Проверить и отправить замену
   already_scheduled: "{who} Замена защиты не требуется."
-  already_scheduled_who: WLO уже запланировано на неделю {n}.
   step1: 'Шаг 1: Обмен календаря (Стоимость 0 сундуков)'
-  step1_text: WLO возьмет {week} для защиты королевства от {threat}.
   week_label: Неделя {n}
   opponent_placeholder: "[Противник]"
   week3_finale: 'Финал недели 3:'
@@ -800,18 +795,14 @@ kings_scheduler:
   buyout_perks: "{ally} теряют 2 сундука Короля, получают 4 золотых сундука. {wlo} получают 2 сундука Короля, теряют 4 золотых сундука."
   proposal_buyout: Заявить о военной компенсации
   proposal_swap: Заявить об обмене защиты
-  sum_second: 2-я замена защиты WLO
-  sum_first: 1-я замена защиты WLO
   sum_vs: Неделя {n} против {threat}
   sum_buyout_issued: Выдана военная компенсация [{tag}]
   sum_four_gold: Всего 4 золотых сундука
   sum_installment: 'Этап {i} (Нед{week}):'
   sum_installment_chests: 1 Обычное золото + 1 Золото ВК
   sum_swap: Обмен календаря
-  sum_swap_text: WLO берет пятницу Нед{n}
   sum_promoted: "[{tag}] переведены в финал недели 3"
   sum_promoted_text: "(2 сундука Короля + Предмет усиления)"
-  sum_cost: 'Стоимость сундуков альянса WLO: 0'
 rewards_planner:
   host_week: Активная неделя хостинга
   planner_mode: Режим планировщика

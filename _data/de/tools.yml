@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 oder /nominate
   ask_r5_help: Dein R5 kann die Nominierungsseite von hier aus öffnen oder /nominate in Discord ausführen.
   buyout_bonus: 'Auszahlung: {amount} {chest} in jedem gewonnenen Set'
-  buyout_bonus_help: Finanziert durch WLO
   buyout_threat: 'Bedrohung: {threat}'
   buyout_cost: 'Auszahlung: {amount} {chest} in jedem Set'
   buyout_cost_help: Finanzierung der verdrängten Allianz diese Woche
@@ -458,8 +457,6 @@ kings_console:
   week_title: "{week} Belohnungen:"
   week: "{title} teile die „Belobigung des Königs“ aus. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
   buyout_title: 'Kriegsentschädigung aktiv:'
-  buyout_one: "{title} {tags} beinhaltet Bonus-Plätze für „Wille des Kommandanten“, finanziert aus dem Kontingent von WLO für Rang #1."
-  buyout_other: "{title} {tags} beinhalten Bonus-Plätze für „Wille des Kommandanten“, finanziert aus dem Kontingent von WLO für Rang #1."
   no_nominations: Noch keine Nominierungen eingereicht.
   no_entries: 0 Empfängereinträge
   progress: 'Fortschritt: {sent} / {total} verteilt'
@@ -773,9 +770,7 @@ kings_scheduler:
   disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Überprüfung an die Discord-Führung."
   dispatch: Überschreibung prüfen & senden
   already_scheduled: "{who} Keine Verteidigungs-Überschreibung erforderlich."
-  already_scheduled_who: WLO ist bereits für Woche {n} geplant.
   step1: 'Schritt 1: Kalendertausch (0 Truhen Kosten)'
-  step1_text: WLO übernimmt {week} für die Königreichsverteidigung gegen {threat}.
   week_label: Woche {n}
   opponent_placeholder: "[Gegner]"
   week3_finale: 'Woche 3 Finale:'
@@ -788,18 +783,14 @@ kings_scheduler:
   buyout_perks: "{ally} verliert 2 Königstruhen, gewinnt 4 Goldtruhen. {wlo} gewinnt 2 Königstruhen, verliert 4 Goldtruhen."
   proposal_buyout: Kriegsausfall-Abfindung deklarieren
   proposal_swap: Verteidigungstausch deklarieren
-  sum_second: WLO 2. Verteidigungs-Überschreibung
-  sum_first: WLO 1. Verteidigungs-Überschreibung
   sum_vs: Woche {n} vs {threat}
   sum_buyout_issued: "[{tag}] Kriegsausfall-Abfindung ausgegeben"
   sum_four_gold: 4 Goldtruhen insgesamt
   sum_installment: 'Rate {i} (W{week}):'
   sum_installment_chests: 1 Reg.-Gold + 1 KW-Gold
   sum_swap: Kalendertausch
-  sum_swap_text: WLO übernimmt W{n} Freitag
   sum_promoted: "[{tag}] Befördert zum Woche 3 Finale"
   sum_promoted_text: "(2 Königstruhen + Buff-Item)"
-  sum_cost: 'WLO Allianz-Truhen-Kosten: 0'
 rewards_planner:
   host_week: Aktive Hosting-Woche
   planner_mode: Planer-Modus

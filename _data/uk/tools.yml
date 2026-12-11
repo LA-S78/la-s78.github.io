@@ -115,7 +115,6 @@ rewards_card:
   ask_r5: R5 або /nominate
   ask_r5_help: Ваш R5 може відкрити сторінку номінацій звідси або ввести /nominate в Discord.
   buyout_bonus: 'Викуп: {amount} {chest} у кожному виграному комплекті'
-  buyout_bonus_help: Фінансується WLO
   buyout_threat: 'загроза: {threat}'
   buyout_cost: 'Викуп: {amount} {chest} у кожному комплекті'
   buyout_cost_help: Фінансування переміщеного альянсу цього тижня
@@ -467,8 +466,6 @@ kings_console:
   week_title: 'Нагороди {week}:'
   week: "{title} видають Королівську подяку. Нагороди закриваються {when} (середа 00:00 GT)."
   buyout_title: 'Діє військова реституція:'
-  buyout_one: "{title} {tags} включає бонусні слоти Волі командира, профінансовані з частки Рангу №1 WLO."
-  buyout_other: "{title} {tags} включають бонусні слоти Волі командира, профінансовані з частки Рангу №1 WLO."
   no_nominations: Номінацій ще не подано.
   no_entries: 0 Отримувачів
   progress: 'Прогрес: {sent} / {total} Розподілено'
@@ -784,9 +781,7 @@ kings_scheduler:
   disclaimer: "*Заміни надсилають пропозицію сенату для керівництва Discord для перевірки."
   dispatch: Переглянути та надіслати заміну
   already_scheduled: "{who} Заміна захисту не потрібна."
-  already_scheduled_who: WLO вже заплановано на тиждень {n}.
   step1: 'Крок 1: Обмін календаря (Вартість 0 скринь)'
-  step1_text: WLO візьме {week} для захисту королівства проти {threat}.
   week_label: Тиждень {n}
   opponent_placeholder: "[Суперник]"
   week3_finale: 'Фінал 3-го тижня:'
@@ -799,18 +794,14 @@ kings_scheduler:
   buyout_perks: "{ally} втрачають 2 скрині Короля, отримують 4 золоті скрині. {wlo} отримують 2 скрині Короля, втрачають 4 золоті скрині."
   proposal_buyout: Оголосити військовий викуп
   proposal_swap: Оголосити обмін захисту
-  sum_second: 2-га заміна захисту WLO
-  sum_first: 1-ша заміна захисту WLO
   sum_vs: Тиждень {n} проти {threat}
   sum_buyout_issued: Видано військовий викуп [{tag}]
   sum_four_gold: Всього 4 золоті скрині
   sum_installment: 'Етап {i} (Т{week}):'
   sum_installment_chests: 1 Золото Рег. + 1 Золото ВК
   sum_swap: Обмін календаря
-  sum_swap_text: WLO бере п'ятницю Т{n}
   sum_promoted: Підвищено до фіналу 3-го тижня [{tag}]
   sum_promoted_text: "(2 Скрині Короля + Предмет баффа)"
-  sum_cost: 'Вартість скринь альянсу WLO: 0'
 rewards_planner:
   host_week: Активний тиждень хостингу
   planner_mode: Режим планувальника
