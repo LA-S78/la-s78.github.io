@@ -562,10 +562,10 @@ calendar:
   badge_awaiting: En attente du résultat de la Guerre des Royaumes
   badge_open: Récompenses ouvertes
   set2_off_week: Recommandation du Roi uniquement (pas de Guerre des Royaumes).
-  set2_won: 'Guerre des Royaumes gagnée : Récompense du Roi de la Bataille également ouverte.'
+  set2_won: 'Guerre des Royaumes gagnée : récompense Roi de la Bataille également ouverte.'
   set2_lost: 'Guerre des Royaumes perdue : Recommandation du Roi uniquement.'
-  set2_pending: Récompense du Roi de la Bataille si la guerre de samedi est gagnée ; le Roi distribue après le résultat.
-  rewards_open_until: Récompenses de {week} ouvertes jusqu'au mardi 23:59 GT. {set2}
+  set2_pending: Récompense Roi de la Bataille si la guerre de samedi est gagnée ; le Roi distribue après le résultat.
+  rewards_open_until: Récompenses {week} ouvertes jusqu'au mardi 23:59 GT. {set2}
   rewards_closed: Les récompenses sont fermées. Prochaine ouverture vendredi vers 20:00 GT, après l'événement du Capitole.
   capitol_holder: DÉTENTEUR DU CAPITOLE
   current_holder: DÉTENTEUR ACTUEL DU CAPITOLE
@@ -579,15 +579,18 @@ calendar:
   garrison_title: Garnison
   garrison_times_gt: "{from}–{to} GT"
   garrison_live: En direct
-  garrison_starts_in: Commence dans {time}
-  garrison_now_left: Maintenant · {time} restant
+  garrison_starts_in: Débute dans {time}
+  garrison_now_pct: Maintenant · ~{pct}% · {time} restant
   garrison_done: Terminé
-  garrison_capture: "{time} · à 100%"
+  garrison_you: Vous
+  garrison_captures: Captures
+  garrison_leave_at: Quitter à {pct}%
+  garrison_to_full: Maintenir jusqu'à 100%
   cycle_progress: PROGRESSION DU CYCLE
   day_of_28: Jour {day} sur 28 ({week})
   week_n: Semaine {n}
   next_reset: PROCHAINE RÉINITIALISATION (00:00 GT)
-  next_kw: PROCHAINE BATAILLE DE LA GUERRE DES ROYAUMES
+  next_kw: PROCHAINE BATAILLE DE GUERRE DES ROYAUMES
   saturday: Samedi
   today: AUJOURD'HUI
   none_this_week: Aucun cette semaine
@@ -612,7 +615,7 @@ calendar:
   next_week_aria: Semaine suivante
   this_cycle: Ce cycle
   kvk_short: KvK {n}
-  off_short: 'Off'
+  off_short: Repos
   king_unknown: Décidé à la réinitialisation
   day_today: Aujourd'hui
   day_tomorrow: Demain
@@ -621,7 +624,7 @@ calendar:
   events_count_other: "{n} événements"
   nothing_planned: Rien de prévu
   now_line: Maintenant · {time} GT
-  local_time: "{time} locale"
+  local_time: "{time} local"
   until: jusqu'à {when} GT
   happening_now: En cours · se termine dans {time}
   next_up: Suivant · dans {time}
@@ -643,12 +646,12 @@ calendar:
   ev_capture_title: Capture du Capitole — {who}
   ev_capture_desc: "{who} ({rank}) capture le Capitole vendredi."
   ev_kw_title: Bataille de la Guerre des Royaumes
-  ev_kw_desc: Commence à 12:00 GT, se termine généralement vers 14:00 GT. Une victoire ouvre les coffres de récompense du Roi de la Bataille en plus de la Recommandation du Roi.
+  ev_kw_desc: Débute à 12:00 GT, se termine généralement vers 14:00 GT. Une victoire ouvre les coffres de récompense Roi de la Bataille en plus de la Recommandation du Roi.
   ev_open_title: Récompenses ouvertes — {week}
-  ev_open_desc_kw: La Recommandation du Roi s'ouvre après l'événement du Capitole. La récompense du Roi de la Bataille suit si la Guerre des Royaumes de samedi est gagnée ; le Roi distribue après le résultat.
-  ev_open_desc: La Recommandation du Roi s'ouvre après l'événement du Capitole (pas de Guerre des Royaumes cette semaine).
+  ev_open_desc_kw: La Recommandation du Roi ouvre après l'événement du Capitole. La récompense Roi de la Bataille suit si la Guerre des Royaumes de samedi est gagnée ; le Roi distribue après le résultat.
+  ev_open_desc: La Recommandation du Roi ouvre après l'événement du Capitole (pas de Guerre des Royaumes cette semaine).
   ev_close_title: Récompenses fermées — {week}
-  ev_close_desc: 'Les coffres expirent mercredi à 00:00 GT : distribuez tout avant cette échéance.'
+  ev_close_desc: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant cette échéance.'
 calendar_events:
   public_note: 'Les événements ne sont pas privés : quiconque ouvre le calendrier de votre alliance peut les lire. N''y inscrivez pas de mots de passe, codes ou liens privés.'
   reminder_hint: Publié dans le canal d'alerte de votre alliance.
