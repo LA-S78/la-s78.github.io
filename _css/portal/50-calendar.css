@@ -331,12 +331,27 @@
 }
 
 /* The garrison order for the Capitol event (js/calendar.js renderGarrison): a small line
-   under the capture day, the alliances in their own colours (owner, 2026-12-11) */
+   under the holder card, outside it so it doesn't run over the holder's banner, lined up
+   with the card's text (right on desktop, left on phones), the alliances in their own
+   colours (owner, 2026-12-11) */
+.cal-capitol-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* the card as wide as the line under it */
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
 .cal-capitol-garrison {
-  margin-top: 0.35rem;
+  padding: 0 0.2rem;
   font-size: 0.78rem;
   line-height: 1.4;
+  text-align: right;
   color: var(--text-muted, inherit);
+}
+
+.cal-capitol-garrison[hidden] {
+  display: none;
 }
 
 .cal-garrison-label {
@@ -354,6 +369,7 @@
 }
 
 .cal-garrison-time {
+  display: block;
   white-space: nowrap;
 }
 

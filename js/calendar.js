@@ -258,7 +258,7 @@ async function initCalendar() {
     el.innerHTML =
       `<span class="cal-garrison-label">${esc(t('calendar.garrison_order'))}</span> ${tags}` +
       (m
-        ? ` <span class="cal-garrison-time">· ${esc(t('calendar.garrison_each', { time }))}</span>`
+        ? ` <span class="cal-garrison-time">${esc(t('calendar.garrison_each', { time }))}</span>`
         : '');
   }
 

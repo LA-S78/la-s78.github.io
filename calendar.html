@@ -219,11 +219,14 @@ strings: [calendar, calendar_events, event_presets, kings_scheduler, proposals, 
             </div>
             <p class="cal-hero-subtitle" id="hero-phase-subtitle">{{ "calendar.loading_cycle" | t }}</p>
           </div>
-          <div class="cal-capitol-card">
-            <div class="cal-capitol-label" id="hero-capitol-label">{{ "calendar.capitol_holder" | t }}</div>
-            <div class="cal-capitol-holder" id="hero-capitol-holder">--</div>
-            <div class="cal-capitol-rank" id="hero-capitol-rank">&nbsp;</div>
-            <!-- The garrison order for the Capitol event, until it's captured (api/_garrison.js) -->
+          <div class="cal-capitol-col">
+            <div class="cal-capitol-card">
+              <div class="cal-capitol-label" id="hero-capitol-label">{{ "calendar.capitol_holder" | t }}</div>
+              <div class="cal-capitol-holder" id="hero-capitol-holder">--</div>
+              <div class="cal-capitol-rank" id="hero-capitol-rank">&nbsp;</div>
+            </div>
+            <!-- The garrison order for the Capitol event, until it's captured (api/_garrison.js):
+                 under the card, not in it, clear of the holder's banner -->
             <div class="cal-capitol-garrison" id="hero-capitol-garrison" hidden></div>
           </div>
         </div>
