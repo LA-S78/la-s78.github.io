@@ -59,8 +59,9 @@ export function garrisonMinutes(count, eventHours = 6, captureHours = 2) {
  * @param {object} config the calendar settings
  * @param {object} alliances map-state alliances with their display colours
  * @param {number} [now] Unix ms
- * @returns {{start: number, end: number, windows: {tag: string, color: string|null,
- *   start: number, end: number}[]}|null}
+ * @returns {{start: number, end: number, captureMinutes: number, windows: {tag: string,
+ *   color: string|null, start: number, end: number, leaveAt?: number, captures?: true}[]}|null}
+ *   leaveAt: the capture percentage to leave at (all but the capturer, which has captures)
  */
 export function describeGarrison(status, config = {}, alliances = {}, now = Date.now()) {
   if (!status) return null;
@@ -91,11 +92,24 @@ export function describeGarrison(status, config = {}, alliances = {}, now = Date
   // rather than a short order with the wrong times
   if (order.length < slots) return null;
   const minutes = garrisonMinutes(order.length, settings.event_hours, settings.capture_hours);
+  // A capture fills at a steady rate, from 0 for each alliance, to 100% in capture_hours
+  // (owner, 2026-12-11): the percentage an alliance reaches at the end of its window is when
+  // it should leave. Never 100% (that would capture the Capitol): at most 99.
+  const captureMinutes = Math.round((Number(settings.capture_hours) || 2) * 60);
   let at = start;
+  const last = order.length - 1;
   const windows = order.map((tag, i) => {
     const from = at;
-    at = i === order.length - 1 ? end : at + minutes[i] * 60000;
-    return { tag, color: alliances[tag]?.color || null, start: from, end: at };
+    at = i === last ? end : at + minutes[i] * 60000;
+    const leaveAt =
+      i === last ? null : Math.min(99, Math.floor(((at - from) / 60000 / captureMinutes) * 100));
+    return {
+      tag,
+      color: alliances[tag]?.color || null,
+      start: from,
+      end: at,
+      ...(i === last ? { captures: true } : { leaveAt }),
+    };
   });
-  return { start, end, windows };
+  return { start, end, captureMinutes, windows };
 }

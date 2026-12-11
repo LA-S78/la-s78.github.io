@@ -232,7 +232,9 @@ async function initCalendar() {
 
   // The garrison plan for the week's Capitol event (api/_garrison.js): who holds the Capitol
   // when, as a bar and a list, the window under way picked out from the clock (checked every
-  // 15 s), your alliance's row outlined (js/my-alliance.js). Gone once the event is over.
+  // 15 s) with its capture percentage so far, the percentage each alliance leaves at, the
+  // capturer labelled, your alliance's row outlined and labelled (js/my-alliance.js). Gone
+  // once the event is over.
   const GT_MS = 2 * 3600000; // GT is UTC-2
   const gtTime = (ms) => new Date(ms - GT_MS).toISOString().slice(11, 16);
   const localTime = (ms) =>
@@ -258,7 +260,6 @@ async function initCalendar() {
         color ? ` style="--ally:${esc(color)}"` : ''
       }>${esc(tag)}</span>`;
     const ally = (w) => (w.color ? ` style="--ally:${esc(w.color)}"` : '');
-    const last = windows.length - 1;
     el.innerHTML =
       `<div class="cal-garrison-head">` +
       `<span class="cal-garrison-title">${esc(t('calendar.garrison_title'))}</span>` +
@@ -278,16 +279,23 @@ async function initCalendar() {
         .join('')}</div>` +
       `<ol class="cal-garrison-rows">${windows
         .map(
-          (w, i) =>
+          (w) =>
             `<li class="cal-garrison-row"${ally(w)} title="${esc(
               t('calendar.local_time', { time: `${localTime(w.start)}–${localTime(w.end)}` }),
-            )}">${tagHtml(w)}<span class="cal-garrison-when">${esc(
+            )}"><div class="cal-garrison-line">${tagHtml(w)}` +
+            // "You" shows when js/my-alliance.js marks the row as your alliance's (CSS)
+            `<span class="cal-garrison-chip is-you">${esc(t('calendar.garrison_you'))}</span>` +
+            (w.captures
+              ? `<span class="cal-garrison-chip is-capture">${esc(t('calendar.garrison_captures'))}</span>`
+              : '') +
+            `<span class="cal-garrison-when">${esc(
               t('calendar.garrison_times_gt', { from: gtTime(w.start), to: gtTime(w.end) }),
-            )}</span><span class="cal-garrison-state" data-default="${esc(
-              i === last
-                ? t('calendar.garrison_capture', { time: duration(w.end - w.start) })
-                : duration(w.end - w.start),
-            )}"></span></li>`,
+            )}</span></div><div class="cal-garrison-line"><span class="cal-garrison-state"></span>` +
+            `<span class="cal-garrison-target">${esc(
+              w.captures
+                ? t('calendar.garrison_to_full')
+                : t('calendar.garrison_leave_at', { pct: w.leaveAt }),
+            )}</span></div></li>`,
         )
         .join('')}</ol>`;
     el.hidden = false;
@@ -317,13 +325,14 @@ async function initCalendar() {
         else rows[i].removeAttribute('aria-current');
         const fill = state === 'now' ? ((now - w.start) / (w.end - w.start)) * 100 : 0;
         segs[i].firstChild.style.width = `${fill.toFixed(1)}%`;
-        const stateEl = rows[i].querySelector('.cal-garrison-state');
-        stateEl.textContent =
+        // The capture percentage now (steady from 0, 100% after captureMinutes)
+        const pct = Math.floor((now - w.start) / 600 / (garrison.captureMinutes || 120));
+        rows[i].querySelector('.cal-garrison-state').textContent =
           state === 'done'
             ? t('calendar.garrison_done')
             : state === 'now'
-              ? t('calendar.garrison_now_left', { time: duration(w.end - now) })
-              : stateEl.dataset.default;
+              ? t('calendar.garrison_now_pct', { pct, time: duration(w.end - now) })
+              : duration(w.end - w.start);
       });
     };
     tick();
