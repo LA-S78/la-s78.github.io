@@ -330,6 +330,33 @@
      size, weight and the alliance's colour (js/calendar.js) make it stand out already. */
 }
 
+/* The garrison order for the Capitol event (js/calendar.js renderGarrison): a small line
+   under the capture day, the alliances in their own colours (owner, 2026-12-11) */
+.cal-capitol-garrison {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--text-muted, inherit);
+}
+
+.cal-garrison-label {
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.cal-garrison-tag {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cal-garrison-arrow {
+  opacity: 0.7;
+}
+
+.cal-garrison-time {
+  white-space: nowrap;
+}
+
 .cal-capitol-rank {
   font-size: 0.75rem;
   color: var(--text-muted);

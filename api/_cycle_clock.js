@@ -11,6 +11,9 @@ export const DEFAULT_CALENDAR_CONFIG = {
   // Friday (1 = Monday ... 5 = Friday). Before that day the tag shown is the alliance that
   // *will* capture it; from the day after, the one that holds it.
   capture_day_of_week: 5,
+  // The Capitol event's garrison (api/_garrison.js): how many alliances garrison, in turn,
+  // and the event's length, shared equally (owner, 2026-12-11: four slots over 6 hours)
+  garrison: { slots: 4, event_hours: 6 },
   capitol_rotation: [
     { week: 1, is_kw: true, phase: 'Kingdom War Week 1', capitol_rank: 3 },
     { week: 2, is_kw: true, phase: 'Kingdom War Week 2', capitol_rank: 2 },

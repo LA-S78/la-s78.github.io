@@ -7,6 +7,7 @@ import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
 import { resolveCohortSchedule } from './_rotation_schedule.js';
+import { describeGarrison } from './_garrison.js';
 import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
@@ -211,6 +212,9 @@ export default async function handler(req, res) {
     plainSchedule,
   );
 
+  // The garrison order for this week's Capitol event (api/_garrison.js), until it's captured
+  const garrison = describeGarrison(currentStatus, calConfig, coloured);
+
   // 1. Generate System Milestones (Capitol Captures & War Battle Days)
   const cycleMilestones = [];
 
@@ -377,6 +381,7 @@ export default async function handler(req, res) {
     capitolHolder: capitolHolderTag,
     capitolHolderColor,
     capitolHolderImage,
+    garrison,
     // The Top 4 race's latest results (api/_ascension.js): the Rules page shows them
     ascension: gist ? latestRace(gist) : null,
     events: allEvents,

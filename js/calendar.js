@@ -186,7 +186,13 @@ async function initCalendar() {
     allEvents = data.events || [];
     reminderChannels = data.reminderChannels || null;
     updateReminderHint();
-    renderHero(data.status, data.capitolHolder, data.capitolHolderColor, data.capitolHolderImage);
+    renderHero(
+      data.status,
+      data.capitolHolder,
+      data.capitolHolderColor,
+      data.capitolHolderImage,
+      data.garrison,
+    );
     renderEvents(data.status);
   };
   async function loadCalendar({ useSaved = true } = {}) {
@@ -224,8 +230,40 @@ async function initCalendar() {
     }
   }
 
+  // The order the Top 4 garrison the Capitol in during the week's event, and how long each
+  // holds it (api/_garrison.js); none once the capture is done
+  function renderGarrison(garrison) {
+    const el = document.getElementById('hero-capitol-garrison');
+    if (!el) return;
+    const order = Array.isArray(garrison?.order) ? garrison.order : [];
+    el.hidden = order.length < 2;
+    if (el.hidden) {
+      el.textContent = '';
+      return;
+    }
+    const m = Number(garrison.minutes) || 0;
+    const h = Math.floor(m / 60);
+    const time =
+      h && m % 60
+        ? t('calendar.dur_hm', { h, m: m % 60 })
+        : h
+          ? t('calendar.dur_h', { h })
+          : t('calendar.dur_m', { m });
+    const tags = order
+      .map(({ tag, color }) => {
+        const style = color ? ` style="--ally:${esc(color)}"` : '';
+        return `<span class="cal-garrison-tag${color ? ' ally-text' : ''}"${style}>${esc(tag)}</span>`;
+      })
+      .join('<span class="cal-garrison-arrow" aria-hidden="true"> → </span>');
+    el.innerHTML =
+      `<span class="cal-garrison-label">${esc(t('calendar.garrison_order'))}</span> ${tags}` +
+      (m
+        ? ` <span class="cal-garrison-time">· ${esc(t('calendar.garrison_each', { time }))}</span>`
+        : '');
+  }
+
   // 3. Render Hero & Reset Clock
-  function renderHero(status, capitolHolder, capitolHolderColor, capitolHolderImage) {
+  function renderHero(status, capitolHolder, capitolHolderColor, capitolHolderImage, garrison) {
     if (elLoading) elLoading.style.display = 'none';
     if (elContent) elContent.style.display = 'block';
 
@@ -317,6 +355,7 @@ async function initCalendar() {
             : 'calendar.captures_friday',
       );
     }
+    renderGarrison(garrison);
     if (cycleProgressEl) {
       const weekLabel =
         status.clockWeek === 0
