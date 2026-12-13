@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -51,6 +51,9 @@ strings: [steward, alliance_images, migration, sheet_list]
       <div id="st-player"></div>
     </section>
 
+    <!-- Season pauses (js/season-pauses.js): KvK on hold and the King frozen between seasons -->
+    <section class="st-card st-pauses" id="st-pauses"></section>
+
     <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
     <section class="st-card st-migration" id="st-migration"></section>
 
@@ -82,6 +85,7 @@ strings: [steward, alliance_images, migration, sheet_list]
 <script src="/js/alliance-images.js"></script>
 <script src="/js/sheet-list.js"></script>
 <script src="/js/migration.js"></script>
+<script src="/js/season-pauses.js"></script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -670,6 +674,8 @@ strings: [steward, alliance_images, migration, sheet_list]
       mismatched(data.mismatched || []);
       newTags(data.newTags || []);
       tidyBox(data.tidy);
+      // The season pauses card loads its own data too
+      if (!pauses) pauses = window.SeasonPauses.mount($('st-pauses'), { ask });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
@@ -693,6 +699,7 @@ strings: [steward, alliance_images, migration, sheet_list]
       }
     }
     let migration = null;
+    let pauses = null;
     load().catch((err) => show(err.message, 'error'));
   })();
 </script>

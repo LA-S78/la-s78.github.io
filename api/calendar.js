@@ -8,6 +8,7 @@ import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
 import { resolveCohortSchedule } from './_rotation_schedule.js';
 import { describeGarrison } from './_garrison.js';
+import { currentPauses, gtDayMs } from './_season_pause.js';
 import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
@@ -195,6 +196,16 @@ export default async function handler(req, res) {
       capitolHolderTag = `[${holderEntry[0]}]`;
     }
   }
+  // The Capitol frozen (season pauses, api/_season_pause.js): the King holds it, or nobody
+  // ("No King yet", at a server's start)
+  const frozenNow = currentStatus.pause?.capitol || null;
+  if (frozenNow) {
+    holderTag = frozenNow.king
+      ? findTag(Object.keys(alliances), frozenNow.king) || frozenNow.king
+      : null;
+    capitolHolderTag = holderTag ? `[${holderTag}]` : null;
+    currentStatus.isOverrideWeek = false;
+  }
   // Same colour the rest of the site shows for this alliance (/api/state's resolution).
   const coloured = sanitizeAlliances(alliances, await getRoleColors());
   const capitolHolderColor = holderTag ? coloured[holderTag]?.color || null : null;
@@ -246,25 +257,27 @@ export default async function handler(req, res) {
         ? `Rank #${seat.rank} • Override Schedule`
         : `Rank #${seat.rank}`
       : null;
-    cycleMilestones.push({
-      id: `sys-capture-${new Date(week.captureTimestamp * 1000).toISOString()}`,
-      scope: 'global',
-      title: who ? `👑 Capitol Capture — ${who}` : '👑 Capitol Capture',
-      description: who
-        ? `${who}${rankLabel ? ` (${rankLabel})` : ''} captures the Capitol on Friday.`
-        : "This cycle's seats are decided at its reset.",
-      // The site's own milestones carry a key and values, so each page can word them in its
-      // language (js/calendar.js); title/description stay in English for anything else.
-      i18n: {
-        key: 'capture',
-        vars: { who, rank: seat?.rank ?? null, override: Boolean(seat?.override) },
-      },
-      start: new Date(week.captureTimestamp * 1000).toISOString(),
-      end: new Date((week.captureTimestamp + 86400) * 1000).toISOString(),
-      type: 'rotation',
-      event_type: 'capitol_capture',
-      allDay: true,
-    });
+    // No capture while the Capitol is frozen (season pauses)
+    if (!week.captureFrozen)
+      cycleMilestones.push({
+        id: `sys-capture-${new Date(week.captureTimestamp * 1000).toISOString()}`,
+        scope: 'global',
+        title: who ? `👑 Capitol Capture — ${who}` : '👑 Capitol Capture',
+        description: who
+          ? `${who}${rankLabel ? ` (${rankLabel})` : ''} captures the Capitol on Friday.`
+          : "This cycle's seats are decided at its reset.",
+        // The site's own milestones carry a key and values, so each page can word them in its
+        // language (js/calendar.js); title/description stay in English for anything else.
+        i18n: {
+          key: 'capture',
+          vars: { who, rank: seat?.rank ?? null, override: Boolean(seat?.override) },
+        },
+        start: new Date(week.captureTimestamp * 1000).toISOString(),
+        end: new Date((week.captureTimestamp + 86400) * 1000).toISOString(),
+        type: 'rotation',
+        event_type: 'capitol_capture',
+        allDay: true,
+      });
 
     // Kingdom War battle: Saturday from 12:00 GT, usually over by about 14:00 GT. Stewards
     // edit its description and reminder (api/_kw_battle.js); its timing follows the rotation.
@@ -295,6 +308,7 @@ export default async function handler(req, res) {
   for (let k = -6; k <= 6; k++) {
     const p = getRewardPeriod(rewardPeriod.opensAt + k * WEEK_MS, calConfig);
     if (p.closesAt < rangeStartMs || p.opensAt >= rangeEndMs) continue;
+    if (p.noKing) continue; // no King: no chests (season pauses)
     cycleMilestones.push({
       id: `sys-rewards-open-${p.id}`,
       scope: 'global',
@@ -382,6 +396,27 @@ export default async function handler(req, res) {
     capitolHolderColor,
     capitolHolderImage,
     garrison,
+    // Season pauses under way or to come (api/_season_pause.js), with their times for the
+    // page's week and cycle views (ms; null: until further notice) and the King's colour
+    pauses: currentPauses(calConfig, now.getTime()).map((p) => {
+      const ms = (d) => (d ? gtDayMs(d, calConfig) : null);
+      const king = p.capitol?.king
+        ? findTag(Object.keys(alliances), p.capitol.king) || p.capitol.king
+        : null;
+      return {
+        ...p,
+        startMs: ms(p.start),
+        kvk: p.kvk ? { ...p.kvk, endMs: ms(p.kvk.end) } : null,
+        capitol: p.capitol
+          ? {
+              ...p.capitol,
+              king,
+              color: (king && coloured[king]?.color) || null,
+              endMs: ms(p.capitol.end),
+            }
+          : null,
+      };
+    }),
     // The Top 4 race's latest results (api/_ascension.js): the Rules page shows them
     ascension: gist ? latestRace(gist) : null,
     events: allEvents,

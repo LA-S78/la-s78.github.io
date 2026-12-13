@@ -161,7 +161,9 @@ export function advanceCycleState(cycleState = {}, mapState = null, targetClockW
   const nextWeek =
     targetClockWeek !== null ? Number(targetClockWeek) : currentWeek >= 3 ? 0 : currentWeek + 1;
 
-  if (nextWeek === 0 || currentWeek >= 3) {
+  // The clock can jump (a Kingdom War hold that resumes as Week 1, season pauses): going back
+  // to an earlier week, or past Week 3, goes through a new round of the rotation first.
+  if (nextWeek === 0 || currentWeek >= 3 || nextWeek < currentWeek) {
     // Advance to next 4-week cycle Downtime (Week 0) with Seat Inheritance
     macroCycle = macroCycle >= 3 ? 1 : macroCycle + 1;
     const { cohort, schedule } = resolveCohortSchedule(
@@ -172,7 +174,7 @@ export function advanceCycleState(cycleState = {}, mapState = null, targetClockW
 
     return {
       macro_cycle: macroCycle,
-      current_week: 0,
+      current_week: nextWeek,
       override_count: 0,
       cohort_seats: cohort,
       active_schedule: schedule,

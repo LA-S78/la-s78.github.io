@@ -12,6 +12,7 @@ import { inLocale, say } from './_messages.js';
 import { loadCalendar, roleColoursQuickly, siteOrigin } from './_bot_calendar.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { garrisonFromState } from './_garrison.js';
+import { gtDayMs } from './_season_pause.js';
 
 const KINGDOM_COLOR = 0xb8975a;
 const PREFIX = 'garrison:';
@@ -31,7 +32,16 @@ const same = (a, b) => String(a || '').toUpperCase() === String(b || '').toUpper
  * @param {string} p.lang the language, kept on the Refresh button
  * @param {string} p.calendarUrl the calendar page
  */
-export function garrisonMessage({ plan, nextStart, underWay, you, lang, calendarUrl, now }) {
+export function garrisonMessage({
+  plan,
+  nextStart,
+  underWay,
+  frozen,
+  you,
+  lang,
+  calendarUrl,
+  now,
+}) {
   const buttons = {
     type: 1,
     components: [
@@ -50,9 +60,11 @@ export function garrisonMessage({ plan, nextStart, underWay, you, lang, calendar
       embeds: [
         {
           title: say('bot_garrison.title'),
-          description: underWay
-            ? say('bot_garrison.unknown')
-            : say('bot_garrison.none', { when: ts(nextStart, 'F'), rel: ts(nextStart, 'R') }),
+          description: frozen
+            ? frozenLine(frozen, ts)
+            : underWay
+              ? say('bot_garrison.unknown')
+              : say('bot_garrison.none', { when: ts(nextStart, 'F'), rel: ts(nextStart, 'R') }),
           color: KINGDOM_COLOR,
         },
       ],
@@ -96,6 +108,19 @@ export function garrisonMessage({ plan, nextStart, underWay, you, lang, calendar
   };
 }
 
+/** The Capitol frozen (season pauses): no event until the freeze ends. */
+function frozenLine(frozen, ts) {
+  const king = frozen.king ? `**[${frozen.king}]**` : null;
+  if (!frozen.endMs) {
+    return king ? say('bot_garrison.frozen_open', { king }) : say('bot_garrison.no_king_open');
+  }
+  const when = ts(frozen.endMs, 'F');
+  const rel = ts(frozen.endMs, 'R');
+  return king
+    ? say('bot_garrison.frozen', { king, when, rel })
+    : say('bot_garrison.no_king', { when, rel });
+}
+
 /** The plan from the stored state, now. */
 async function currentPlan(now = Date.now()) {
   const { calConfig, alliances, rewardsState } = await loadCalendar(getGistData);
@@ -111,15 +136,20 @@ async function currentPlan(now = Date.now()) {
   const g = { start_hour_gt: 12, event_hours: 6, ...(calConfig.garrison || {}) };
   const thisEnd =
     status.captureTimestamp * 1000 + (Number(g.start_hour_gt) + Number(g.event_hours)) * 3600000;
-  return { plan, nextStart, underWay: !plan && now < thisEnd };
+  // The Capitol frozen now, or for this week's event (season pauses)
+  const ice = status.pause?.capitol || (!plan && now < thisEnd ? status.captureFrozen : null);
+  const frozen = ice
+    ? { king: ice.king || null, endMs: ice.end ? gtDayMs(ice.end, calConfig) : null }
+    : null;
+  return { plan, nextStart, underWay: !plan && now < thisEnd, frozen };
 }
 
 /** /calendar view:garrison, from api/_bot_calendar.js (reply: its public/private reply). */
 export async function garrisonReply({ reply, lang, you, resolvedHost }) {
   const now = Date.now();
-  const { plan, nextStart, underWay } = await currentPlan(now);
+  const { plan, nextStart, underWay, frozen } = await currentPlan(now);
   const calendarUrl = `${siteOrigin(resolvedHost)}/calendar.html`;
-  return reply(garrisonMessage({ plan, nextStart, underWay, you, lang, calendarUrl, now }));
+  return reply(garrisonMessage({ plan, nextStart, underWay, frozen, you, lang, calendarUrl, now }));
 }
 
 /** The Refresh button: the same message, redrawn for now, in the language it was asked in. */
@@ -129,11 +159,11 @@ export async function handleGarrisonButton(ctx) {
   const you = tag && tag !== '-' ? tag : null;
   return inLocale(lang || ctx.lang, async () => {
     const now = Date.now();
-    const { plan, nextStart, underWay } = await currentPlan(now);
+    const { plan, nextStart, underWay, frozen } = await currentPlan(now);
     const calendarUrl = `${siteOrigin(resolvedHost)}/calendar.html`;
     return res.status(200).json({
       type: InteractionResponseType.UPDATE_MESSAGE,
-      data: garrisonMessage({ plan, nextStart, underWay, you, lang, calendarUrl, now }),
+      data: garrisonMessage({ plan, nextStart, underWay, frozen, you, lang, calendarUrl, now }),
     });
   });
 }

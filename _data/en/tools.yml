@@ -1777,6 +1777,48 @@ migration:
   map_confirm_note: "Their alliance's members are shown too. Looking an alliance up uses one of the day's shared lookups, unless someone already did today."
   map_ok: "Open the map"
 
+# Season pauses (js/season-pauses.js on the Steward tools page): between seasons Kingdom War
+# can be on hold and the King frozen (owner, 2026-12-13)
+season_pauses:
+  title: "Season pauses"
+  help: "Between seasons, Kingdom War can be on hold and the King frozen in place. Schedule it here and the calendar, reminders and Discord follow it."
+  none: "No pauses scheduled."
+  new: "Schedule a pause"
+  starts: "Starts"
+  name: "Name"
+  name_placeholder: "e.g. Season 3 break"
+  kvk: "Kingdom War on hold"
+  kvk_help: "No battles, reminders, result buttons or King of Battle reward. No defense overrides or new buyouts; buyouts already agreed keep paying."
+  capitol: "Capitol frozen"
+  capitol_help: "The King keeps the Capitol: no capture and no garrison. Reward chests only go out if there's a King."
+  ends: "Ends"
+  ends_monday: "Ends (a Monday)"
+  open: "Until further notice"
+  resumes: "Comes back as"
+  resume_off: "Off-Week"
+  resume_w1: "Week 1"
+  king: "King"
+  king_current: "[{tag}] (holds it now)"
+  no_king: "No King yet"
+  save: "Save"
+  cancel: "Cancel"
+  edit: "Edit"
+  end_now: "End now"
+  remove: "Remove"
+  end_confirm: "End \"{name}\" now? The Capitol freeze ends today and Kingdom War comes back on {monday}."
+  remove_confirm: "Remove \"{name}\"? It hasn't started yet."
+  saved: "Pause saved."
+  ended: "Pause ended."
+  removed: "Pause removed."
+  row_under_way: "under way"
+  row_starts: "starts {date}"
+  row_kvk: "KvK on hold until {date}"
+  row_kvk_open: "KvK on hold until further notice"
+  back_as_off: "back as the Off-Week"
+  back_as_w1: "back as Week 1"
+  row_capitol: "Capitol frozen until {date}"
+  row_capitol_open: "Capitol frozen until further notice"
+
 # The Discord Activity's menu (portal/activity.html, js/activity.js): the site's tools for each
 # person, highest access first (owner, 2026-12-08)
 activity:
