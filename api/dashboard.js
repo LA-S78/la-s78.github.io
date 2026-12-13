@@ -32,6 +32,7 @@ import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
+import { testSteward } from './_test_steward.js';
 import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
 import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
@@ -84,6 +85,19 @@ async function respond(req, res) {
 
   const pass = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
   let session = verifySessionToken(pass, botToken);
+  // The test Steward (api/_test_steward.js): the test site only, a few Steward tools actions
+  // only, straight to them and nowhere else
+  if (!session && testSteward(req)) {
+    let gist;
+    try {
+      gist = await readGist({ timeoutMs: 5000 });
+    } catch (err) {
+      return res
+        .status(503)
+        .json({ error: say('api_dashboard.load_failed', { reason: err.message }) });
+    }
+    return stewardTools(req, res, { gist, session: testSteward(req) });
+  }
   if (!session) {
     return res.status(401).json({
       error: say('api_dashboard.signed_out'),
@@ -142,14 +156,52 @@ async function respond(req, res) {
       return res.status(403).json({ error: say('api_dashboard.stewards_only') });
     }
     const ALLOWED_FX = new Set([
-      'random', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
-      'caustic', 'sweep', 'heartbeat', 'filament', 'arc', 'flame-flow', 'smoke-flow',
-      'ember-swirl', 'flurry', 'blizzard', 'crystal', 'drift', 'radar', 'spores', 'static',
-      'molten', 'ashfall',
+      'random',
+      'still',
+      'bubbles',
+      'settle',
+      'waves',
+      'tide',
+      'calm',
+      'ripple',
+      'deep',
+      'caustic',
+      'sweep',
+      'heartbeat',
+      'filament',
+      'arc',
+      'flame-flow',
+      'smoke-flow',
+      'ember-swirl',
+      'flurry',
+      'blizzard',
+      'crystal',
+      'drift',
+      'radar',
+      'spores',
+      'static',
+      'molten',
+      'ashfall',
     ]);
     const ALLOWED_PAINTS = new Set([
-      'random', 'match', 'grad', 'light', 'dark', 'white', 'plague', 'sanctuary', 'miasma',
-      'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor',
+      'random',
+      'match',
+      'grad',
+      'light',
+      'dark',
+      'white',
+      'plague',
+      'sanctuary',
+      'miasma',
+      'blue',
+      'blood',
+      'ember',
+      'smoke',
+      'frost-blue',
+      'silver',
+      'toxic',
+      'lantern',
+      'phosphor',
       'void',
     ]);
     // "Seasonal" (js/theme-init.js): 'seasonal', 'seasonal-random' or 'seasonal:<choice>'
