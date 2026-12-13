@@ -552,27 +552,27 @@ register:
   r_commands: 'Commandes slash déployées :'
   r_leaders: 'Direction autorisée :'
 calendar:
-  loading: Chargement du programme du royaume...
+  loading: Chargement du programme du Royaume...
   load_failed: 'Échec du chargement du calendrier : {error}'
   phase: Phase
   schedule_title: Programme de la Guerre des Royaumes
   loading_cycle: Chargement des détails du cycle...
   badge_closed: Récompenses fermées
-  badge_kob_open: Roi de la Bataille ouvert
+  badge_kob_open: Mêlée Royale ouverte
   badge_awaiting: En attente du résultat de la Guerre des Royaumes
   badge_open: Récompenses ouvertes
-  set2_off_week: Recommandation du Roi uniquement (pas de Guerre des Royaumes).
-  set2_won: 'Guerre des Royaumes gagnée : Récompense Roi de la Bataille également ouverte.'
-  set2_lost: 'Guerre des Royaumes perdue : Recommandation du Roi uniquement.'
-  set2_pending: Récompense Roi de la Bataille si la guerre de samedi est gagnée ; le Roi distribue après le résultat.
-  rewards_open_until: Récompenses de la {week} ouvertes jusqu'au mardi 23:59 GT. {set2}
-  rewards_closed: Les récompenses sont fermées. Prochaine ouverture vendredi vers 20:00 GT, après l'événement du capitole.
+  set2_off_week: Commendation du Roi uniquement (pas de Guerre des Royaumes).
+  set2_won: 'Guerre des Royaumes gagnée : Récompense de Mêlée Royale également ouverte.'
+  set2_lost: 'Guerre des Royaumes perdue : Commendation du Roi uniquement.'
+  set2_pending: Récompense de Mêlée Royale si la guerre de samedi est gagnée ; le Roi distribue après le résultat.
+  rewards_open_until: Récompenses {week} ouvertes jusqu'au mardi 23:59 GT. {set2}
+  rewards_closed: Les récompenses sont fermées. La prochaine ouverture aura lieu vendredi vers 20:00 GT, après l'événement du Capitole.
   capitol_holder: DÉTENTEUR DU CAPITOLE
   current_holder: DÉTENTEUR ACTUEL DU CAPITOLE
   next_holder: PROCHAIN DÉTENTEUR DU CAPITOLE
   rank: 'Rang #{rank}'
-  rank_override: 'Rang #{rank} (Remplacement)'
-  rank_override_schedule: 'Rang #{rank} • Remplacement du programme'
+  rank_override: 'Rang #{rank} (Priorité)'
+  rank_override_schedule: 'Rang #{rank} • Priorité au programme'
   captured_friday: Capturé vendredi
   captures_today: Captures aujourd'hui
   captures_friday: Captures vendredi
@@ -595,7 +595,7 @@ calendar:
   today: AUJOURD'HUI
   none_this_week: Aucun cette semaine
   upcoming: Événements à venir
-  times_shown: Heures affichées en {gt} & votre heure locale
+  times_shown: Horaires affichés en {gt} & votre heure locale
   gt_label: Game Time (UTC-2)
   view_label: Vue calendrier
   type_label: Type d'événement
@@ -604,7 +604,7 @@ calendar:
   read_guide: Guide
   view_week: Semaine
   view_cycle: Cycle
-  show_label: Afficher les types d'événements
+  show_label: Afficher les types d'événement
   kind_kingdom: Royaume
   kind_alliance: Alliance
   kind_capitol: Capitole
@@ -616,40 +616,41 @@ calendar:
   this_cycle: Ce cycle
   kvk_short: KvK {n}
   off_short: 'Off'
-  king_unknown: Décidé lors de la réinitialisation
-  badge_hold: KvK en pause
+  king_unknown: Décidé à la réinitialisation
+  badge_hold: KvK en attente
   badge_frozen: Capitole gelé
   badge_no_king: Pas encore de Roi
-  pause_sub_kvk_off: "{name}. La Guerre des Royaumes revient le {date} avec la semaine Off."
-  pause_sub_kvk_w1: "{name}. La Guerre des Royaumes revient le {date} avec la Semaine 1."
-  pause_sub_kvk_open: "{name}. La Guerre des Royaumes est en pause jusqu'à nouvel ordre."
+  pause_sub_kvk_off: "{name}. La Guerre des Royaumes reprend le {date} avec la semaine Off."
+  pause_sub_kvk_w1: "{name}. La Guerre des Royaumes reprend le {date} avec la Semaine 1."
+  pause_sub_kvk_open: "{name}. La Guerre des Royaumes est en attente jusqu'à nouvel ordre."
   pause_sub_frozen: "{name}. Le Capitole est gelé jusqu'au {date}."
   pause_sub_frozen_open: "{name}. Le Capitole est gelé jusqu'à nouvel ordre."
-  pause_sub_no_king: Le premier événement du Capitole s'ouvre le {date}.
+  pause_sub_no_king: Le premier événement du Capitole ouvre le {date}.
   pause_sub_no_king_open: Pas de Roi jusqu'à nouvel ordre.
   king_until: Roi jusqu'au {date}
   king_label: Roi
   capitol_label: Capitole
   no_capture: Aucune capture
   first_capture: Première capture le {date}
-  kw_on_hold_until: En pause jusqu'au {date}
-  kw_on_hold: En pause
-  pause_kvk_title: KvK en pause · {name}
-  pause_kvk_desc: Aucune bataille de Guerre des Royaumes ou récompense Roi de la Bataille. Le Capitole change de mains comme d'habitude.
-  pause_kvk_desc_frozen: Aucune bataille de Guerre des Royaumes ou récompense Roi de la Bataille.
+  kw_on_hold_until: En attente jusqu'au {date}
+  kw_on_hold: En attente
+  pause_kvk_title: KvK en attente · {name}
+  pause_kvk_desc: Pas de bataille de Guerre des Royaumes ni de récompense de Mêlée Royale. Le Capitole change de main comme d'habitude.
+  pause_kvk_desc_frozen: Pas de bataille de Guerre des Royaumes ni de récompense de Mêlée Royale.
   pause_frozen_title: Capitole gelé · {who} reste Roi
-  pause_frozen_desc: Aucune capture ou garnison. Le Roi peut toujours distribuer des coffres.
-  pause_no_king_desc: Aucune capture, et aucun coffre tant qu'il n'y a pas de Roi.
+  pause_frozen_desc: Pas de capture ni de garnison. Le Roi peut toujours distribuer des coffres.
+  pause_no_king_desc: Pas de capture, et pas de coffres tant qu'il n'y a pas de Roi.
   pause_until: Jusqu'au {date}
   pause_ongoing: En cours
-  pause_holds: tient, aucune capture
+  pause_holds: détient, pas de capture
+  king_corrected: 'Corrigé par un intendant : {reason}'
   pause_until_notice: Jusqu'à nouvel ordre
   pause_stays_king: "{who} reste Roi"
   pause_keeps_rotating: le Capitole continue de tourner
   pause_cycle_until: "{name} · jusqu'au {date}"
   pause_cycle_open: "{name} · jusqu'à nouvel ordre"
   pause_next: Suivant
-  on_hold_short: En pause
+  on_hold_short: En attente
   day_today: Aujourd'hui
   day_tomorrow: Demain
   day_yesterday: Hier
@@ -657,16 +658,16 @@ calendar:
   events_count_other: "{n} événements"
   nothing_planned: Rien de prévu
   now_line: Maintenant · {time} GT
-  local_time: "{time} heure locale"
+  local_time: "{time} locale"
   until: jusqu'au {when} GT
   happening_now: En cours · se termine dans {time}
-  next_up: À suivre · dans {time}
+  next_up: Suivant · dans {time}
   dur_m: "{m}m"
   dur_h: "{h}h"
   dur_hm: "{h}h {m}m"
-  dur_dh: "{d}j {h}h"
+  dur_dh: "{d}d {h}h"
   ev_capture_title_open: Capture du Capitole
-  ev_capture_desc_open: Les sièges de ce cycle sont décidés lors de sa réinitialisation.
+  ev_capture_desc_open: Les sièges de ce cycle sont décidés à sa réinitialisation.
   all_day: Toute la journée
   every_2_days: Tous les 2 jours
   weekly: Hebdomadaire
@@ -674,17 +675,17 @@ calendar:
   edit: Modifier
   delete: Supprimer
   edit_events: Modifier les événements
-  edit_done: "✓ Terminé"
+  edit_done: "✓ Modification terminée"
   add_event: Ajouter un événement
   ev_capture_title: Capture du Capitole — {who}
   ev_capture_desc: "{who} ({rank}) capture le Capitole vendredi."
   ev_kw_title: Bataille de la Guerre des Royaumes
-  ev_kw_desc: Commence à 12:00 GT, généralement terminée vers 14:00 GT. Une victoire ouvre les coffres de récompense Roi de la Bataille en plus de la Recommandation du Roi.
+  ev_kw_desc: Commence à 12:00 GT, se termine généralement vers 14:00 GT. Une victoire ouvre les coffres de récompense de Mêlée Royale en plus de la Commendation du Roi.
   ev_open_title: Récompenses ouvertes — {week}
-  ev_open_desc_kw: La Recommandation du Roi s'ouvre après l'événement du capitole. La récompense Roi de la Bataille suit si la Guerre des Royaumes de samedi est gagnée ; le Roi distribue après le résultat.
-  ev_open_desc: La Recommandation du Roi s'ouvre après l'événement du capitole (pas de Guerre des Royaumes cette semaine).
+  ev_open_desc_kw: La Commendation du Roi ouvre après l'événement du Capitole. La récompense de Mêlée Royale suit si la Guerre des Royaumes de samedi est gagnée ; le Roi distribue après le résultat.
+  ev_open_desc: La Commendation du Roi ouvre après l'événement du Capitole (pas de Guerre des Royaumes cette semaine).
   ev_close_title: Récompenses fermées — {week}
-  ev_close_desc: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant.'
+  ev_close_desc: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant cette échéance.'
 calendar_events:
   public_note: 'Les événements ne sont pas privés : quiconque ouvre le calendrier de votre alliance peut les lire. N''y inscrivez pas de mots de passe, codes ou liens privés.'
   reminder_hint: Publié dans le canal d'alerte de votre alliance.
@@ -773,73 +774,75 @@ calendar_events:
   removed: Opération supprimée.
 kings_scheduler:
   title: Rotation du Capitole
-  subtitle: Programme automatisé de défense et de restitution des matchs
-  overrides: 'Remplacements : {n}/2'
+  subtitle: Programme automatisé de défense des matchs et de restitution
+  overrides: 'Priorités : {n}/2'
   loading: Chargement du programme en direct...
   off_week: Semaine Off
-  week_fri: Semaine {n} Ven
+  week_fri: Semaine {n} ven
   boss_window: Fenêtre Boss {n}
   kvk_finale: Finale KvK
-  loot_one: "{n} Coffre de Roi"
-  loot_other: "{n} Coffres de Roi"
-  loot_border: 2 Coffres de Roi + Bordure
+  loot_one: "{n} Coffre du Roi"
+  loot_other: "{n} Coffres du Roi"
+  loot_border: 2 Coffres du Roi + Bordure
   active: ACTIF
-  overrides_off: 'Remplacements : désactivés'
-  loot_no_kob: Pas de récompense Roi de la Bataille
-  loot_frozen: Maintien · aucune capture
+  overrides_off: 'Priorités : désactivées'
+  loot_no_kob: Pas de récompense de Mêlée Royale
+  loot_frozen: Détient · pas de capture
   no_king: Pas de Roi
-  overrides_held: Les remplacements sont désactivés pendant que la Guerre des Royaumes est en pause.
-  overrides_held_note: Les rachats en temps de guerre déjà en cours continuent d'être payés.
-  week_held: 'La Guerre des Royaumes est en pause cette semaine : aucun remplacement.'
-  buyouts_title: Restitution des rachats en temps de guerre actifs
-  buyouts_count: "{n} Actif(s)"
-  installment: 'Paiement semaine {week} :'
+  overrides_held: Les priorités sont désactivées pendant que la Guerre des Royaumes est en attente.
+  overrides_held_note: Les rachats de temps de guerre en cours continuent d'être payés.
+  week_held: 'La Guerre des Royaumes est en attente cette semaine : pas de priorité.'
+  week_corrected: Un intendant a corrigé qui détient la Semaine {n}, et une priorité changerait cette semaine. Annulez la correction sur les Outils d'Intendant d'abord.
+  corrected_title: 'Corrigé par un intendant : {reason}'
+  buyouts_title: Restitution active de rachat de temps de guerre
+  buyouts_count: "{n} Actif"
+  installment: 'Paiement de la semaine {week} :'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Or Régulier"
-  kw_gold: "+{n} Or GR"
+  reg_gold: "+{n} Or Reg"
+  kw_gold: "+{n} Or KW"
   paid: PAYÉ
   pending: EN ATTENTE
   beneficiary: 'Bénéficiaire :'
   threat: "(Menace : {threat})"
   red_list: Liste rouge
-  wartime_buyout: Rachat en temps de guerre
-  override_title: Déclarer un remplacement du programme
-  override_help: Un serveur dangereux repéré ? Entrez l'ID du serveur adverse
+  wartime_buyout: Rachat de temps de guerre
+  override_title: Déclarer une priorité au programme
+  override_help: Vous avez repéré un serveur dangereux ? Entrez l'ID du serveur adverse
   target_week: Semaine KvK cible
-  week1_option: Vendredi semaine 1 (Matchup Boss 2)
-  week2_option: Vendredi semaine 2 (Matchup Boss 3)
+  week1_option: Semaine 1 vendredi (Matchup Boss 2)
+  week2_option: Semaine 2 vendredi (Matchup Boss 3)
   opponent: Adversaire repéré (Serveur)
   opponent_example: ex. S94, S77
-  disclaimer: "*Les remplacements envoient une proposition au sénat sur Discord pour vérification par la direction."
-  dispatch: Examiner & Envoyer le remplacement
-  already_scheduled: "{who} Aucun remplacement de défense requis."
+  disclaimer: "*Les priorités envoient une proposition au sénat sur le Discord de la direction pour vérification."
+  dispatch: Vérifier & Envoyer la priorité
+  already_scheduled: "{who} Aucune priorité de défense requise."
   defender_scheduled_who: "{ally} est déjà programmé pour la Semaine {n}."
-  step1: 'Étape 1 : Échange de calendrier (Coût 0 coffre)'
-  defender_step1_text: "{ally} (l'alliance n°1) prendra la {week} pour la défense du royaume contre {threat}."
+  step1: 'Étape 1 : Échange de calendrier (Coût : 0 coffre)'
+  defender_step1_text: "{ally} (l'alliance #1) prendra la {week} pour la défense du royaume contre {threat}."
   week_label: Semaine {n}
   opponent_placeholder: "[Adversaire]"
-  week3_finale: 'Finale Semaine 3 :'
+  week3_finale: 'Finale semaine 3 :'
   lose_nothing: "{ally} perd 0 coffre. {wlo} perd 0 coffre."
-  step2: 'Étape 2 : Rachat en temps de guerre (Restitution en 2 fois)'
+  step2: 'Étape 2 : Rachat de temps de guerre (Restitution en 2 fois)'
   step2_text: 'Ceci est le {second} de ce cycle. La semaine 3 a déjà été échangée, donc {ally} ne participe pas et reçoit un rachat avec des coffres :'
-  second_override: deuxième remplacement de défense
+  second_override: deuxième priorité de défense
   distribution: 'Distribution semaine {n} :'
-  plus_gold: "+1 Or Régulier & +1 Or GR pour [{tag}]"
-  buyout_perks: "{ally} perd 2 coffres de Roi, gagne 4 coffres dorés. {wlo} gagne 2 coffres de Roi, perd 4 coffres dorés."
-  proposal_buyout: Déclarer le rachat en temps de guerre
-  proposal_swap: Déclarer l'échange de défense
-  defender_sum_second: 2e remplacement de défense pour {ally}
-  defender_sum_first: 1er remplacement de défense pour {ally}
+  plus_gold: "+1 Or Régulier & +1 Or KW pour [{tag}]"
+  buyout_perks: "{ally} perd 2 coffres du Roi, gagne 4 coffres en or. {wlo} gagne 2 coffres du Roi, perd 4 coffres en or."
+  proposal_buyout: Déclarer un rachat de temps de guerre
+  proposal_swap: Déclarer un échange de défense
+  defender_sum_second: "{ally} 2e priorité de défense"
+  defender_sum_first: "{ally} 1e priorité de défense"
   sum_vs: Semaine {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Rachat en temps de guerre émis"
-  sum_four_gold: 4 Coffres dorés au total
+  sum_buyout_issued: "[{tag}] Rachat de temps de guerre émis"
+  sum_four_gold: 4 coffres en or au total
   sum_installment: 'Versement {i} (S{week}) :'
-  sum_installment_chests: 1 Or Régulier + 1 Or GR
+  sum_installment_chests: 1 Or Reg + 1 Or KW
   sum_swap: Échange de calendrier
-  defender_sum_swap_text: "{ally} prend le vendredi de la S{n}"
-  sum_promoted: "[{tag}] Promu à la finale de la semaine 3"
-  sum_promoted_text: "(2 Coffres de Roi + Objet de buff)"
-  defender_sum_cost: 'Coût des coffres d''alliance {ally} : 0'
+  defender_sum_swap_text: "{ally} prend S{n} vendredi"
+  sum_promoted: "[{tag}] Promu à la finale semaine 3"
+  sum_promoted_text: "(2 coffres du Roi + Objet de buff)"
+  defender_sum_cost: 'Coût en coffres d''alliance {ally} : 0'
 rewards_planner:
   host_week: Semaine d'accueil active
   planner_mode: Mode planificateur
@@ -1740,18 +1743,18 @@ migration:
   map_ok: Ouvrir la carte
 season_pauses:
   title: Pauses de saison
-  help: Entre les saisons, la Guerre des Royaumes peut être en pause et le Roi figé sur place. Programmez-le ici et le calendrier, les rappels et Discord suivront.
-  none: Aucune pause prévue.
+  help: Entre deux saisons, la Guerre des Royaumes peut être en attente et le Roi gelé. Programmez-le ici et le calendrier, les rappels et Discord suivront.
+  none: Aucune pause programmée.
   new: Programmer une pause
-  starts: Commence
+  starts: Débute
   name: Nom
   name_placeholder: ex. Pause saison 3
-  kvk: Guerre des Royaumes en pause
-  kvk_help: Pas de batailles, de rappels, de boutons de résultat ou de récompense Roi de la Bataille. Pas de remplacements de défense ou de nouveaux rachats ; les rachats déjà convenus continuent d'être payés.
+  kvk: Guerre des Royaumes en attente
+  kvk_help: Pas de batailles, de rappels, de boutons de résultat ou de récompense de Mêlée Royale. Pas de priorités de défense ni de nouveaux rachats ; les rachats déjà convenus continuent d'être payés.
   capitol: Capitole gelé
-  capitol_help: 'Le Roi conserve le Capitole : aucune capture et aucune garnison. Les coffres de récompense ne sont distribués que s''il y a un Roi.'
-  ends: Se termine
-  ends_monday: Se termine (un lundi)
+  capitol_help: 'Le Roi conserve le Capitole : pas de capture et pas de garnison. Les coffres de récompense ne sont distribués que s''il y a un Roi.'
+  ends: Prend fin
+  ends_monday: Prend fin (un lundi)
   open: Jusqu'à nouvel ordre
   resumes: Reprend comme
   resume_off: Semaine Off
@@ -1770,13 +1773,47 @@ season_pauses:
   ended: Pause terminée.
   removed: Pause supprimée.
   row_under_way: en cours
-  row_starts: commence le {date}
-  row_kvk: KvK en pause jusqu'au {date}
-  row_kvk_open: KvK en pause jusqu'à nouvel ordre
-  back_as_off: revient comme semaine Off
-  back_as_w1: revient comme semaine 1
+  row_starts: débute le {date}
+  row_kvk: KvK en attente jusqu'au {date}
+  row_kvk_open: KvK en attente jusqu'à nouvel ordre
+  back_as_off: revient en semaine Off
+  back_as_w1: revient en Semaine 1
   row_capitol: Capitole gelé jusqu'au {date}
   row_capitol_open: Capitole gelé jusqu'à nouvel ordre
+  preview_title: Aperçu de la rotation
+  preview_loading: Calcul des semaines…
+  preview_open: 'Pas de date de fin : les semaines suivantes s''afficheront une fois qu''une date sera définie.'
+  preview_fix_after: Une fois la pause enregistrée, corrigez la rotation dans la carte de rotation du Capitole.
+  week_off: Semaine Off
+  week_n: Semaine {n}
+  date_range: "{from} – {to}"
+  frozen_king: "{tag} reste Roi"
+  frozen_no_king: Pas de Roi · pas de coffres
+  row_fixed: corrigé
+  w_after_freeze: "{tag} capture juste après avoir tenu pendant le gel ({date})."
+  w_in_a_row: "{tag} capture deux semaines d'affilée ({date})."
+  w_twice: "{tag} obtient un deuxième tour dans ce cycle ({date})."
+  w_skip: "{tag} n'obtient aucun tour dans ce cycle : sa {week} est perdue."
+  no_warnings: Aucun doublon ni saut.
+  rotation_title: Rotation du Capitole
+  rotation_help: 'Les semaines à venir telles que le site les affichera. Si une pause donne à une alliance deux tours d''affilée ou aucun dans un cycle, corrigez-le ici. Une correction ne change que qui détient le Capitole cette semaine : aucun coffre ne change de main.'
+  fixes_title: Corrections
+  fix_new: Corriger la rotation
+  fix_swap: Échanger deux semaines
+  fix_set: Définir le détenteur
+  fix_week: Semaine
+  fix_with: Échanger avec
+  fix_holder: Nouveau détenteur
+  fix_reason: Raison
+  fix_reason_placeholder: ex. BOTS a tenu pendant le gel
+  fix_before_after: Avant → après
+  fix_save: Enregistrer la correction
+  fix_saved: Correction enregistrée.
+  fix_undo: Annuler
+  fix_undone: Correction annulée.
+  fix_undo_confirm: Annuler cette correction ? Ces semaines reviendront aux alliances de la rotation.
+  fix_by: par {name}
+  fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 activity:
   page_title: Portail Discord
   sub_steward: Portail des Intendants
