@@ -958,5 +958,10 @@ if (typeof window !== 'undefined') {
   else start();
   document.addEventListener('turbo:load', start);
   document.addEventListener('turbo:frame-render', start);
-  document.addEventListener('map:restart', start); // the other season's map (js/map.js)
+  // The other season's map, drawn afresh in the same box (js/map.js switchSeason)
+  document.addEventListener('map:restart', () => {
+    const container = document.getElementById('map-container');
+    if (container) started.delete(container);
+    start();
+  });
 }

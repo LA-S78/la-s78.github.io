@@ -1858,9 +1858,13 @@ function noticeAnchor(root) {
   return document.getElementById('map-container') || root;
 }
 
+// Counts the maps drawn in the box (switchSeason): a load for a map no longer shown changes nothing
+let mapGeneration = 0;
+
 export async function loadLiveMapState(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
   const container = noticeAnchor(root);
+  const generation = mapGeneration;
   let savedAt = null;
   let moveTo = null; // our server's map, when it isn't the one shown (followServerSeason)
 
@@ -1914,8 +1918,7 @@ export async function loadLiveMapState(svgRoot = null) {
     }
     if (isBuffDrawerOpen) renderBuffSummaryDrawer();
     // Our server is on the other map: show that one (set up afresh, loads its own data)
-    if (moveTo && document.getElementById('map-container') === container)
-      switchSeason(moveTo, { remember: false });
+    if (moveTo && generation === mapGeneration) switchSeason(moveTo, { remember: false });
   }
 }
 
@@ -2001,13 +2004,12 @@ export function switchSeason(season, { remember = true } = {}) {
       history.replaceState(history.state, '', url);
     }
   }
-  if (document.fullscreenElement === old) document.exitFullscreen?.().catch(() => {});
-  document.body.classList.remove('map-fullscreen-active');
-  const fresh = old.cloneNode(false);
-  fresh.classList.remove('is-fullscreen');
-  fresh.innerHTML = window.MAP_PRISTINE;
-  window.pickMapSeason(fresh, want);
-  old.replaceWith(fresh);
+  // The map's box stays and only what's in it is drawn afresh: the box may be in fullscreen,
+  // which a new box would leave (owner, 2026-12-13)
+  mapGeneration += 1;
+  old.innerHTML = window.MAP_PRISTINE;
+  window.pickMapSeason(old, want);
+  startedMaps.delete(old);
   // Planner Mode belongs to the map that was shown (its "on" mark stays on the device)
   isPlannerActive = false;
   showingLive = false;
@@ -2016,6 +2018,7 @@ export function switchSeason(season, { remember = true } = {}) {
   viewBeforePlanner = null;
   if (isBuffDrawerOpen) isBuffDrawerOpen = false;
   initMap();
+  if (old.classList.contains('is-fullscreen')) syncFullscreenUI(true);
   document.dispatchEvent(new CustomEvent('map:restart'));
 }
 
