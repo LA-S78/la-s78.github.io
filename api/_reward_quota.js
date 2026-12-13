@@ -53,9 +53,13 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
   let activeBuyoutTicket = null;
   let activeInstallmentIndex = -1;
 
+  // Only this round's buyouts: one made during the Off-Week belongs to the coming round, and
+  // pays in that round's weeks, not in the open period of the round that is ending
+  const thisRound = (buyout) => sameRound(buyout, rewardsState.cycle_state);
+
   // Case A: Displaced Beneficiary Alliance receives bonus slots
   buyouts.forEach((buyout) => {
-    if (buyout.status === 'active' && buyout.beneficiary === cleanTag) {
+    if (buyout.status === 'active' && buyout.beneficiary === cleanTag && thisRound(buyout)) {
       const instIdx = (buyout.installments || []).findIndex(
         (i) =>
           Number(i.week) === Number(currentWeek) &&
@@ -75,7 +79,11 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
   // the payout. Buyouts made before it was recorded were WLO's.
   let wloDeduction = { regular: 0, kw: 0 };
   buyouts.forEach((buyout) => {
-    if (buyout.status === 'active' && sameTag(buyout.defender || 'WLO', cleanTag)) {
+    if (
+      buyout.status === 'active' &&
+      sameTag(buyout.defender || 'WLO', cleanTag) &&
+      thisRound(buyout)
+    ) {
       const inst = (buyout.installments || []).find(
         (i) =>
           Number(i.week) === Number(currentWeek) &&
