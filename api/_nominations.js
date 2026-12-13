@@ -23,9 +23,11 @@ export function handedOutKey(alliance, pool, chest, name) {
 
 /**
  * The alliance whose leader is King this period: the one scheduled to hold the Capitol in
- * the period's week (with any swap or buyout applied). Null when unknown.
+ * the period's week (with any swap or buyout applied), or, while the Capitol is frozen (a
+ * season pause, api/_season_pause.js), the King holding it. Null when unknown.
  */
 export function kingAlliance(rewardsData, period) {
+  if (period?.frozenKing) return period.frozenKing;
   return rewardsData?.cycle_state?.active_schedule?.[period?.slotKey] || null;
 }
 
