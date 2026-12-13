@@ -493,9 +493,13 @@
         const who = seat.tag
           ? `<span class="ally-text"${seat.color ? ` style="--ally: ${esc(seat.color)}"` : ''}>[${esc(seat.tag)}]</span>`
           : esc(t('calendar.rank', { rank: seat.seat }));
-        if (compact) return `<span class="cal-king">${crown}${who}</span>`;
+        // A Steward's correction of that week (api/_rotation_fix.js): ✎, with the reason
+        const fixed = seat.fixed
+          ? `<span class="cal-fixed" title="${esc(t('calendar.king_corrected', { reason: seat.fixed.reason }))}">${ic('pencil')}</span>`
+          : '';
+        if (compact) return `<span class="cal-king">${crown}${who}${fixed}</span>`;
         const when = seat.captured ? t('calendar.captured_friday') : t('calendar.captures_friday');
-        return `<span class="cal-king">${crown}${who} · ${esc(when)}</span>`;
+        return `<span class="cal-king">${crown}${who}${fixed} · ${esc(when)}</span>`;
       };
       const dots = (list) =>
         [...new Set(list.map((e) => e.kind))]

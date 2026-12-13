@@ -510,3 +510,76 @@
   gap: 6px;
   margin: 0.4rem 0;
 }
+
+/* The rotation preview (js/season-pauses.js): a week a line, ⚠️ on one with a warning */
+.rp h4 {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.9rem;
+}
+
+.rp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-row {
+  display: grid;
+  grid-template-columns: 7.5em 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 0.88rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.rp-row span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.rp-row.is-warn {
+  background: color-mix(in srgb, var(--warning, #d97706) 12%, transparent);
+}
+
+.rp-row.is-frozen {
+  opacity: 0.85;
+}
+
+.rp-date {
+  color: var(--text-muted);
+}
+
+.rp-notes {
+  margin: 0.4rem 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.rp-notes li,
+.rp-ok {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0.25rem 0;
+  font-size: 0.88rem;
+}
+
+.rp-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.5rem 0;
+}
+
+.rp-kinds [aria-pressed='true'] {
+  border-color: var(--accent-gold, #b8975a);
+  background: color-mix(in srgb, var(--accent-gold, #b8975a) 18%, transparent);
+}
+
+.rp-form {
+  margin-top: 0.6rem;
+}

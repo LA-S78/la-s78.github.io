@@ -38,6 +38,12 @@ const rowFor = (key) =>
   (liveClock().rotation || []).find(
     (r) => (r.clockWeek === 0 ? 'downtime' : `week_${r.clockWeek}`) === key,
   ) || null;
+/**
+ * A week an override for `week` (1..3) would change that a Steward corrected (the target
+ * week, or Week 3 for a swap), still to come: its row, or null (api/_rotation_fix.js).
+ */
+const correctedFor = (week) =>
+  [`week_${week}`, 'week_3'].map(rowFor).find((r) => r?.fixed && !r.captured) || null;
 /** Kingdom War on hold now, or at the battle of a week (1..3) of this cycle. */
 const heldFor = (week) => Boolean(livePauseNow()?.kvk || rowFor(`week_${week}`)?.held);
 let alliancesData = {};
@@ -146,12 +152,14 @@ function renderScheduleGrid() {
       const row = rowFor(w.key);
       const frozen = row?.frozen || null;
       const held = Boolean(row?.held);
-      const seat = frozen ? frozen.king : w.seat;
+      // A Steward's correction of that week's holder (api/_rotation_fix.js): its alliance, ✎
+      const fixed = !frozen && row?.fixed ? row.fixed : null;
+      const seat = frozen ? frozen.king : fixed ? row.tag : w.seat;
       const color = getAllianceColor(seat);
       const pic = seat ? cardPic(seat) : { cls: '', attrs: '' };
       const loot = frozen ? t('loot_frozen') : held ? t('loot_no_kob') : w.loot;
       const tagHtml = seat
-        ? `<span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(seat)}]</span>`
+        ? `<span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(seat)}]</span>${fixed ? `<span class="cal-fixed" title="${esc(t('corrected_title', { reason: fixed.reason }))}">${ic('pencil')}</span>` : ''}`
         : `<span class="ops-week-tag is-none">${esc(t('no_king'))}</span>`;
 
       // Three rows (week, tag + ACTIVE, loot), lined up across the cards
@@ -260,6 +268,17 @@ export function updateOverridePreview() {
     previewBox.innerHTML = `
       <div class="preview-notice warning">
         ${ic('pause', 'warn')}${esc(t('week_held'))}
+      </div>
+    `;
+    submitBtn.disabled = true;
+    return;
+  }
+
+  const corrected = correctedFor(targetWeek);
+  if (corrected) {
+    previewBox.innerHTML = `
+      <div class="preview-notice warning">
+        ${ic('pencil', 'warn')}${esc(t('week_corrected', { n: corrected.clockWeek }))}
       </div>
     `;
     submitBtn.disabled = true;

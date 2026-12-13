@@ -61,6 +61,13 @@ import { tidyList, tidyUp } from './_tidy_up.js';
 import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
+import {
+  currentFixes,
+  previewDraft,
+  previewRotation,
+  saveFix,
+  undoFix,
+} from './_rotation_preview.js';
 
 export const LOOKUPS_PER_DAY = 30;
 const FILE = 'steward-tools.json';
@@ -287,13 +294,22 @@ async function pausesView(gist) {
   const thisRound = roundFor(stored, { alliances: map }, status.clockWeek).active_schedule || {};
   const order = ['week_1', 'week_2', 'week_3', 'downtime'];
   const prev = order[(order.indexOf(slot) + 3) % 4];
+  // (A Steward's correction of either week's holder comes first: api/_rotation_fix.js)
+  const lastWeek = getCycleState(new Date(now - 7 * 86400000), config);
   const holder = status.pause?.capitol
     ? status.pause.capitol.king
-    : (status.capitolCaptured ? thisRound[slot] : stored.active_schedule?.[prev]) || null;
+    : (status.capitolCaptured
+        ? status.fixed?.tag || thisRound[slot]
+        : lastWeek.fixed?.tag || stored.active_schedule?.[prev]) || null;
   const coloured = sanitizeAlliances(map, await getRoleColors().catch(() => ({})));
+  // The coming weeks as the site will show them, with ⚠️ doubles and skips, and the
+  // corrections to come (api/_rotation_preview.js)
+  const preview = previewRotation({ config, cycleState: stored, map: { alliances: map }, now });
   return {
     today: gtDate(now, config),
     pauses: currentPauses(config, now),
+    rotation: preview,
+    fixes: currentFixes(config, preview.rows, now),
     holder,
     alliances: Object.entries(coloured)
       .map(([tag, a]) => ({ tag, rank: parseInt(a?.rank, 10) || null, color: a?.color || null }))
@@ -485,6 +501,65 @@ export async function stewardTools(req, res, { gist, session }) {
         return {
           files: { 'calendar-state.json': state },
           description: `Season pause ${what === 'pause-save' ? 'saved' : 'ended'} by ${by}`,
+        };
+      },
+      { gist },
+    );
+    if (out?.error) return res.status(409).json({ error: say(`api_dashboard.${out.error}`) });
+    return res.status(200).json({ ok: true, ...(out || {}) });
+  }
+
+  // The rotation preview with a draft pause or correction, not saved:
+  // ?steward=rotation-preview&data={"pause":{…}} | {"fix":{…}}
+  if (what === 'rotation-preview') {
+    let input = null;
+    try {
+      input = JSON.parse(String(req.query.data || ''));
+    } catch {
+      return res.status(400).json({ error: say('api_dashboard.fix_date') });
+    }
+    const state = gistJson(gist, 'calendar-state.json', {});
+    const out = previewDraft({
+      config: { ...DEFAULT_CALENDAR_CONFIG, ...state },
+      cycleState: gistJson(gist, 'rewards-data.json', {}).cycle_state || {},
+      map: gistJson(gist, 'map-state.json', { alliances: {} }),
+      pause: input?.pause || null,
+      fix: input?.fix || null,
+    });
+    if (out.error) return res.status(409).json({ error: say(`api_dashboard.${out.error}`) });
+    return res.status(200).json(out);
+  }
+
+  // Rotation corrections (api/_rotation_fix.js): a save, or an undo of one (both weeks of a
+  // swap). ?steward=fix-save&data=<JSON> | ?steward=fix-undo&group=fix_…
+  if (what === 'fix-save' || what === 'fix-undo') {
+    let input = null;
+    if (what === 'fix-save') {
+      try {
+        input = JSON.parse(String(req.query.data || ''));
+      } catch {
+        return res.status(400).json({ error: say('api_dashboard.fix_date') });
+      }
+    }
+    const by = session.name || 'a Steward';
+    let out = null;
+    await updateGist(
+      (fresh) => {
+        const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+        const config = { ...DEFAULT_CALENDAR_CONFIG, ...state };
+        out =
+          what === 'fix-save'
+            ? saveFix(config, input, {
+                cycleState: gistJson(fresh, 'rewards-data.json', {}).cycle_state || {},
+                map: gistJson(fresh, 'map-state.json', { alliances: {} }),
+                by,
+              })
+            : undoFix(config, String(req.query.group || ''));
+        if (out.error) return null;
+        state.rotation_fixes = config.rotation_fixes;
+        return {
+          files: { 'calendar-state.json': state },
+          description: `Rotation correction ${what === 'fix-save' ? 'saved' : 'undone'} by ${by}`,
         };
       },
       { gist },

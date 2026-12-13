@@ -53,6 +53,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
 
     <!-- Season pauses (js/season-pauses.js): KvK on hold and the King frozen between seasons -->
     <section class="st-card st-pauses" id="st-pauses"></section>
+    <!-- The Capitol rotation's coming weeks and corrections (js/season-pauses.js) -->
+    <section class="st-card st-pauses" id="st-rotation"></section>
 
     <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
     <section class="st-card st-migration" id="st-migration"></section>
@@ -675,7 +677,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
       newTags(data.newTags || []);
       tidyBox(data.tidy);
       // The season pauses card loads its own data too
-      if (!pauses) pauses = window.SeasonPauses.mount($('st-pauses'), { ask });
+      if (!pauses)
+        pauses = window.SeasonPauses.mount($('st-pauses'), { ask, rotationEl: $('st-rotation') });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
