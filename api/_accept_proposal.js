@@ -6,7 +6,12 @@
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
 import { calculateOverrideAction, defendingAlliance, roundFor } from './_rotation_schedule.js';
-import { DEFAULT_CALENDAR_CONFIG, getCycleState, overridesOnHold } from './_cycle_clock.js';
+import {
+  DEFAULT_CALENDAR_CONFIG,
+  getCycleState,
+  overrideCorrected,
+  overridesOnHold,
+} from './_cycle_clock.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -312,6 +317,12 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           if (overridesOnHold(calendar, Number(targetWeek))) {
             throw new Error(
               'Kingdom War is on hold (season pause): no defense overrides until it is back.',
+            );
+          }
+          // Nor for a week a Steward corrected: the correction would hide it (api/_rotation_fix.js)
+          if (overrideCorrected(calendar, Number(targetWeek))) {
+            throw new Error(
+              'A Steward corrected who holds that week (or Week 3): undo the correction on Steward Tools first.',
             );
           }
 

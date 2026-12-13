@@ -18,7 +18,7 @@ import {
 } from './_gist.js';
 import { isImageRequest, handleImageRequest } from './_alliance_images.js';
 import { serveGameArt } from './_game_art.js';
-import { overridesOnHold } from './_cycle_clock.js';
+import { overrideCorrected, overridesOnHold } from './_cycle_clock.js';
 import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 
@@ -729,6 +729,21 @@ export async function dispatchProposal(payload, botToken, submitter) {
           const gist = await readGist({ timeoutMs: 4000 });
           if (overridesOnHold(gistJson(gist, 'calendar-state.json', {}), Number(targetWeek))) {
             return result(409, { error: say('api_proposals.kvk_on_hold') });
+          }
+          // Nor for a week a Steward corrected (api/_rotation_fix.js): the correction would hide it
+          const corrected = overrideCorrected(
+            gistJson(gist, 'calendar-state.json', {}),
+            Number(targetWeek),
+          );
+          if (corrected) {
+            return result(409, {
+              error: say('api_proposals.week_corrected', {
+                week:
+                  corrected.clockWeek === 0
+                    ? say('api_proposals.off_week_name')
+                    : say('api_proposals.week_name', { n: corrected.clockWeek }),
+              }),
+            });
           }
           defender = defendingAlliance(gistJson(gist, 'map-state.json', {})) || defender;
         } catch (err) {

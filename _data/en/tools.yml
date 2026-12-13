@@ -832,6 +832,8 @@ kings_scheduler:
   overrides_held: "Overrides are off while Kingdom War is on hold."
   overrides_held_note: "Wartime buyouts already running keep paying out."
   week_held: "Kingdom War is on hold that week: no override."
+  week_corrected: "A Steward has corrected who holds Week {n}, and an override would change that week. Undo the correction on Steward Tools first."
+  corrected_title: "Corrected by a Steward: {reason}"
   buyouts_title: "Active Wartime Buyout Restitution"
   buyouts_count: "{n} Active"
   installment: "Week {week} Payout:"

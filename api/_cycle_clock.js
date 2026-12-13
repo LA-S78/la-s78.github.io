@@ -354,3 +354,21 @@ export function overridesOnHold(customConfig = {}, clockWeek, now = Date.now()) 
   const row = describeRotation(status, config).find((r) => r.clockWeek === Number(clockWeek));
   return Boolean(row?.held);
 }
+
+/**
+ * A week a defense override would change that a Steward has corrected (api/_rotation_fix.js),
+ * or null: an override moves the target week's alliance and, as a swap, Week 3's, so either
+ * one corrected and still to come blocks it (the correction would hide the override). Returns
+ * the row ({ clockWeek, captureAt, ... }, describeRotation) of the first such week.
+ * @param {number} clockWeek the schedule week (1..3) the override is for
+ */
+export function overrideCorrected(customConfig = {}, clockWeek, now = Date.now()) {
+  const config = { ...DEFAULT_CALENDAR_CONFIG, ...customConfig };
+  const status = getCycleState(new Date(now), config);
+  const weeks = [Number(clockWeek), 3];
+  return (
+    describeRotation(status, config).find(
+      (r) => weeks.includes(r.clockWeek) && r.fixed && !r.captured,
+    ) || null
+  );
+}

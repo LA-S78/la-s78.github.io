@@ -205,6 +205,9 @@ api_proposals:
   no_changes: "No changes provided."
   week_and_threat: "Target week and threat server are required."
   kvk_on_hold: "Kingdom War is on hold for a season pause: no defense overrides until it's back."
+  week_corrected: "A Steward has corrected who holds {week}, and an override would change that week. Undo the correction on Steward Tools first."
+  week_name: "Week {n}"
+  off_week_name: "the Off-Week"
 
 api_events:
   optin_global: "Opting in is for an alliance's own channel: switch to your alliance's events first."
