@@ -2,6 +2,8 @@
 // Leaders' proposals from the web planners -> the war-room Discord channel, for a Steward
 // to approve. Requires a login pass (api/_tokens.js), checks size and shape, and limits
 // R4/R5 to a few proposals per day.
+// Also hosts: alliance pictures (api/_alliance_images.js; /alliance-images/* via vercel.json)
+// and the game's frames and portraits (/game-art/*, api/_game_art.js). See docs/API-MAP.md.
 import { sendForm } from './_discord_send.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
@@ -16,6 +18,9 @@ import {
 } from './_gist.js';
 import { isImageRequest, handleImageRequest } from './_alliance_images.js';
 import { serveGameArt } from './_game_art.js';
+import { overrideCorrected, overridesOnHold } from './_cycle_clock.js';
+import { defendingAlliance } from './_rotation_schedule.js';
+import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -161,7 +166,7 @@ const smallInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
  * Rejects proposals that are too big or the wrong shape. Limits are generous: they stop
  * spam and malformed data, not normal use. Returns { status, error } or null.
  */
-function validateProposal(payload) {
+export function validateProposal(payload) {
   if (!isObj(payload)) return { status: 400, error: 'Invalid proposal.' };
   if (Buffer.byteLength(JSON.stringify(payload)) > 3.5 * 1024 * 1024) {
     return { status: 413, error: say('api_proposals.too_large') };
@@ -227,7 +232,7 @@ function validateProposal(payload) {
     for (const c of d) {
       if (
         !isObj(c) ||
-        !['add', 'remove'].includes(c.action) ||
+        !['add', 'remove', 'id'].includes(c.action) ||
         !['players', 'alliances'].includes(c.category) ||
         typeof c.target !== 'string' ||
         !c.target.trim() ||
@@ -235,7 +240,16 @@ function validateProposal(payload) {
       ) {
         return bad('blacklist change');
       }
+      // An in-game ID (optional; 'id' gives one to a player or alliance already listed; an
+      // alliance's 'id' without one asks for it to be found by its tag)
+      if (c.id !== undefined && !idPatternFor(c.category).test(String(c.id))) {
+        return bad('ID');
+      }
+      if (c.action === 'id' && c.category === 'players' && c.id === undefined) {
+        return bad('player ID');
+      }
     }
+    if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('IDs');
   } else if (type === 'override') {
     if (!smallInt(Number(payload.targetWeek), 1, 4) || !shortText(payload.threatName, 64)) {
       return bad('defense override');
@@ -279,7 +293,7 @@ function proposalChannel(liveChannelId) {
  */
 const result = (status, json) => ({ status, json });
 
-async function dispatchProposal(payload, botToken, submitter) {
+export async function dispatchProposal(payload, botToken, submitter) {
   const nowUnix = Math.floor(Date.now() / 1000);
   const submitterValue = `\`${submitter.name}\` (<@${submitter.uid}>)`;
 
@@ -601,14 +615,35 @@ async function dispatchProposal(payload, botToken, submitter) {
       // 3B. NAP BLACKLIST PROPOSAL (add/remove players and alliances)
       // ======================================================================
       case 'blacklist': {
-        const { notes, diff } = payload;
-        const lines = diff.map((d) => {
-          const target = d.category === 'alliances' ? `[${d.target}]` : d.target;
-          const what = d.category === 'alliances' ? 'alliance' : 'player';
-          return d.action === 'add'
-            ? `• ⚠️ **Add** ${what} \`${target}\``
-            : `• ✅ **Remove** ${what} \`${target}\``;
-        });
+        const { notes } = payload;
+        // Player IDs are looked up first, so Discord shows who they are, never the ID
+        // (api/_blacklist.js); without a key to seal them with, they're left out
+        const withIds = canSeal()
+          ? payload.diff
+          : payload.diff.filter((d) => d.action !== 'id').map(({ id, ...d }) => d);
+        const { diff, notes: known } = await resolveProposalIds(withIds);
+        const lines = withIds
+          .map((d, i) => {
+            const target = d.category === 'alliances' ? `[${d.target}]` : d.target;
+            const what = d.category === 'alliances' ? 'alliance' : 'player';
+            const as = knownAsText(known[i], d.category);
+            if (d.action === 'id') {
+              // An ID that couldn't be used is left out of the proposal
+              if (!['found', 'unchecked'].includes(known[i]?.state)) return null;
+              return `• 🔎 **ID for** ${what} \`${target}\`${as}`;
+            }
+            return d.action === 'add'
+              ? `• ⚠️ **Add** ${what} \`${target}\`${as}`
+              : `• ✅ **Remove** ${what} \`${target}\``;
+          })
+          .filter(Boolean);
+        if (diff.length === 0) {
+          return result(400, {
+            error: withIds.some((d) => d.category === 'alliances' && !d.id)
+              ? 'That alliance wasn’t found in the game by its tag.'
+              : 'The ID given isn’t in the game.',
+          });
+        }
         let changes = lines.slice(0, 20).join('\n');
         if (lines.length > 20) changes += `\n*...and ${lines.length - 20} more changes*`;
 
@@ -651,8 +686,15 @@ async function dispatchProposal(payload, botToken, submitter) {
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify({ embeds: [markTest(embed)], components }));
         // Only the changes: on approval they are applied to the blacklist as it is then.
+        // Player IDs only sealed (api/_blacklist.js): anyone in the channel can open this file
         const blueprintData = {
-          diff: diff.map(({ action, category, target }) => ({ action, category, target })),
+          diff: diff.map(({ action, category, target, sid, seen }) => ({
+            action,
+            category,
+            target,
+            ...(sid ? { sid } : {}),
+            ...(seen ? { seen } : {}),
+          })),
         };
         formData.append(
           'files[0]',
@@ -680,6 +722,33 @@ async function dispatchProposal(payload, botToken, submitter) {
         if (!targetWeek || !threatName) {
           return result(400, { error: say('api_proposals.week_and_threat') });
         }
+        // No overrides while Kingdom War is on hold (season pauses); and the #1 alliance
+        // defends (it was always WLO, written into the code)
+        let defender = 'WLO';
+        try {
+          const gist = await readGist({ timeoutMs: 4000 });
+          if (overridesOnHold(gistJson(gist, 'calendar-state.json', {}), Number(targetWeek))) {
+            return result(409, { error: say('api_proposals.kvk_on_hold') });
+          }
+          // Nor for a week a Steward corrected (api/_rotation_fix.js): the correction would hide it
+          const corrected = overrideCorrected(
+            gistJson(gist, 'calendar-state.json', {}),
+            Number(targetWeek),
+          );
+          if (corrected) {
+            return result(409, {
+              error: say('api_proposals.week_corrected', {
+                week:
+                  corrected.clockWeek === 0
+                    ? say('api_proposals.off_week_name')
+                    : say('api_proposals.week_name', { n: corrected.clockWeek }),
+              }),
+            });
+          }
+          defender = defendingAlliance(gistJson(gist, 'map-state.json', {})) || defender;
+        } catch (err) {
+          console.warn('Override check skipped:', err.message);
+        }
 
         const isBuyout = action === 'buyout';
         const title = isBuyout
@@ -687,8 +756,8 @@ async function dispatchProposal(payload, botToken, submitter) {
           : '⚔️ Matchup Threat Override Declaration';
 
         const descriptionText = isBuyout
-          ? `**Second Threat Override this cycle.** WLO will defend Week ${targetWeek} against **${threatName}**.\n**[${displacedAlly}]** receives a material buyout of **2 Regular Gold + 2 KW Gold** chests across 2 installments.`
-          : `WLO will step into **Week ${targetWeek}** for kingdom defense against **${threatName}**.\n**[${displacedAlly}]** is promoted to **Week 3 (Finale Week)** (2 King chests + Buff Item). WLO chest cost: 0.`;
+          ? `**Second Threat Override this cycle.** [${defender}] will defend Week ${targetWeek} against **${threatName}**.\n**[${displacedAlly}]** receives a material buyout of **2 Regular Gold + 2 KW Gold** chests across 2 installments.`
+          : `[${defender}] will step into **Week ${targetWeek}** for kingdom defense against **${threatName}**.\n**[${displacedAlly}]** is promoted to **Week 3 (Finale Week)** (2 King chests + Buff Item). [${defender}] chest cost: 0.`;
 
         const embed = {
           title,

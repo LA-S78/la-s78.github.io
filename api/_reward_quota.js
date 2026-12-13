@@ -1,11 +1,14 @@
-// api/_rewards_helper.js
-// Centralized Quota & Safe Reset Helper
+// api/_reward_quota.js
+// How many chests an alliance may nominate this week (was _rewards_helper.js): wartime
+// buyouts and the defending alliance's deductions included, the quota if the Kingdom War is won, and the safe
+// weekly reset of the rewards state. Helpers, not an endpoint.
 
-import { advanceCycleState } from './_cycle_helper.js';
+import { advanceCycleState, sameRound } from './_rotation_schedule.js';
+import { sameTag } from './_alliances.js';
 
 /**
  * Calculates the exact chest nomination quota for an alliance for the active week.
- * Automatically intercepts active Wartime Buyout installments and WLO deductions.
+ * Automatically intercepts active Wartime Buyout installments and the defender's deductions.
  */
 export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapState = {}) {
   const cleanTag = String(allianceTag || '').trim();
@@ -50,9 +53,13 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
   let activeBuyoutTicket = null;
   let activeInstallmentIndex = -1;
 
+  // Only this round's buyouts: one made during the Off-Week belongs to the coming round, and
+  // pays in that round's weeks, not in the open period of the round that is ending
+  const thisRound = (buyout) => sameRound(buyout, rewardsState.cycle_state);
+
   // Case A: Displaced Beneficiary Alliance receives bonus slots
   buyouts.forEach((buyout) => {
-    if (buyout.status === 'active' && buyout.beneficiary === cleanTag) {
+    if (buyout.status === 'active' && buyout.beneficiary === cleanTag && thisRound(buyout)) {
       const instIdx = (buyout.installments || []).findIndex(
         (i) =>
           Number(i.week) === Number(currentWeek) &&
@@ -68,23 +75,26 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
     }
   });
 
-  // Case B: WLO surrenders gold chests to fund the payout
+  // Case B: the defending alliance (the #1 that took the week) surrenders gold chests to fund
+  // the payout. Buyouts made before it was recorded were WLO's.
   let wloDeduction = { regular: 0, kw: 0 };
-  if (cleanTag === 'WLO') {
-    buyouts.forEach((buyout) => {
-      if (buyout.status === 'active') {
-        const inst = (buyout.installments || []).find(
-          (i) =>
-            Number(i.week) === Number(currentWeek) &&
-            (i.status === 'pending' || i.status === 'nominated'),
-        );
-        if (inst) {
-          wloDeduction.regular += Number(inst.payout?.regular || 0);
-          wloDeduction.kw += Number(inst.payout?.kw || 0);
-        }
+  buyouts.forEach((buyout) => {
+    if (
+      buyout.status === 'active' &&
+      sameTag(buyout.defender || 'WLO', cleanTag) &&
+      thisRound(buyout)
+    ) {
+      const inst = (buyout.installments || []).find(
+        (i) =>
+          Number(i.week) === Number(currentWeek) &&
+          (i.status === 'pending' || i.status === 'nominated'),
+      );
+      if (inst) {
+        wloDeduction.regular += Number(inst.payout?.regular || 0);
+        wloDeduction.kw += Number(inst.payout?.kw || 0);
       }
-    });
-  }
+    }
+  });
 
   const effectiveGoldReg = Math.max(
     0,
@@ -101,6 +111,7 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
     currentWeek,
     isKW,
     hasBuyoutBonus: buyoutBonus.regular > 0 || buyoutBonus.kw > 0,
+    // (Named when only WLO could defend: true for whichever alliance is funding a buyout.)
     isWloDeducted: wloDeduction.regular > 0 || wloDeduction.kw > 0,
     buyoutDetails: activeBuyoutTicket
       ? {
@@ -145,7 +156,10 @@ export function applySafeCycleReset(
   let preservedCount = 0;
 
   rewardsState.wartime_buyouts.forEach((buyout) => {
-    const inst = (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek));
+    // A buyout of the upcoming round (made during the Off-Week) waits for its own weeks
+    const inst = sameRound(buyout, rewardsState.cycle_state)
+      ? (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek))
+      : null;
     // Mark fulfilled if the alliance nominated their recipients for this week
     if (inst && inst.status === 'nominated') {
       inst.status = 'fulfilled';

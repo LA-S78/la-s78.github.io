@@ -31,7 +31,7 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ page.image | default: '/images/default-social-banner.jpg' | absolute_url }}">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#22301c">
+  <meta name="theme-color" content="#1a1513">
   <meta name="turbo-refresh-method" content="morph">
   <meta name="turbo-refresh-scroll" content="preserve">
 
@@ -49,6 +49,11 @@
       updating: "{{ site.data[site.active_lang].ui.pwa.updating | default: 'Decrypting...' }}",
       updatedMsg: "{{ site.data[site.active_lang].ui.pwa.updated_msg | default: 'App updated to the latest version.' }}"
     };
+    // Inside the Discord Activity: the link back to its menu (js/main.js)
+    window.activityBackText = "{{ site.data[site.active_lang].ui.header.activity_back | default: site.data.en.ui.header.activity_back | default: 'Portal' }}";
+    // When saving the Appearance to the account fails (js/appearance-sync.js); English for any
+    // line not translated yet
+    window.appearanceSyncText = { lang: {{ site.data[site.active_lang].ui.appearance_sync | jsonify }}, en: {{ site.data.en.ui.appearance_sync | jsonify }} };
     // The picture viewer's buttons (js/main.js)
     window.imageViewerText = {
       close: "{{ site.data[site.active_lang].ui.image_viewer.close | default: 'Close' }}",
@@ -60,9 +65,13 @@
   <script src="/js/escape-html.js"></script>
   <!-- The site's dropdown: upgrades <select data-site-select> (icons, hints, themed) -->
   <script src="/js/site-select.js" defer></script>
+  <!-- The site's pop-up: siteDialog.confirm / notice / copy / ask, and siteCopy() -->
+  <script src="/js/site-dialog.js" defer></script>
   <script src="/js/my-alliance.js" defer></script>
   <script src="/js/i18n.js"></script>
   <!-- The interface icons (uiIcon(name), from _data/ui_icons.yml) -->
   <script src="/js/ui-icons.js"></script>
+  <!-- Palettes: the formulas behind every theme and colouring, and the visitor's own (Custom) -->
+  <script src="/js/palette.js"></script>
   <script src="/js/theme-init.js"></script>
 </head>

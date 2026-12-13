@@ -37,7 +37,13 @@
         const shortcut = shortcutPages[new URLSearchParams(window.location.search).get("to")] || "";
         // After /reset (or Force Update): /?updated=1 shows a short "App updated" note
         const updated = new URLSearchParams(window.location.search).get("updated") === "1" ? "?updated=1" : "";
-        window.location.href = directPath + shortcut + updated;
+        // The Discord Activity opens the site here, with Discord's launch values (frame_id, ...)
+        // in the address: on to its menu (portal/activity.html), keeping them for Discord's SDK
+        if (/[?&]frame_id=/.test(window.location.search)) {
+            window.location.replace(directPath + "activity.html" + window.location.search);
+        } else {
+            window.location.href = directPath + shortcut + updated;
+        }
     </script>
 </head>
 <body style="font-family: sans-serif; background-color: #110d0b; color: #e6dfd5; text-align: center; padding-top: 20%;">

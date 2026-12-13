@@ -14,7 +14,7 @@
 // accents don't: RâvN and RÂVN stay two); two alliances trade tags only with the swap, in one
 // save; the tool refuses while any store is still kept by tag (the Steward page's moves).
 
-import { readRegister, REGISTER_FILE, onMap, GAME, SERVER } from './_register.js';
+import { readRegister, REGISTER_FILE, onMap, GAME, SERVER } from './_alliance_register.js';
 import { sameTag } from './_alliances.js';
 
 export const FORMERLY_DAYS = 30;

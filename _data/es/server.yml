@@ -2,95 +2,136 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
+  appearance_save_failed: Tu aspecto no se pudo guardar en tu cuenta ahora mismo. Inténtalo de nuevo en un minuto.
+  caravan_key_r5: Solo el R5 de la alianza (o un Steward) puede crear o revocar la clave de sincronización de la hoja.
+  sheet_link_needed: Pega primero el enlace de la Hoja de Google de tu alianza.
   alliance_changed: Tu alianza ha cambiado en el sitio desde que iniciaste sesión. Inicia sesión con Discord de nuevo para continuar.
   rename_unknown: Esa alianza ya no está en el mapa. Recarga la página.
   rename_bad_tag: 'Escribe la nueva etiqueta tal como está en el juego: hasta 12 caracteres, sin espacios, dos puntos, corchetes o barras.'
   rename_same: Esa es la etiqueta que ya tiene.
-  rename_taken: "[{tag}] ya tiene esa etiqueta. Para intercambiar etiquetas entre dos alianzas, utiliza el intercambio."
-  rename_fixed: "[{tag}] no puede ser renombrada aquí todavía: su etiqueta es parte del código del sitio. Solicita un cambio de código primero."
-  rename_not_moved: 'El cambio de nombre requiere que todas las tiendas se muevan primero a los IDs de alianza (todavía por etiqueta: {stores}).'
-  retire_on_map: Solo una alianza eliminada del mapa (en el planificador de alianzas) puede ser retirada.
-  tidy_not_moved: 'La limpieza requiere que todas las tiendas se muevan primero a los IDs de alianza (todavía por etiqueta: {stores}).'
-  pending_gone: Esa alianza ya ha sido contestada.
+  rename_taken: "[{tag}] ya tiene esa etiqueta. Para intercambiar etiquetas entre dos alianzas, usa el intercambio."
+  rename_fixed: "[{tag}] no se puede renombrar aquí todavía: su etiqueta es parte del código del sitio. Solicita primero un cambio de código."
+  rename_not_moved: 'Renombrar requiere que cada tienda se mueva primero a IDs de alianza (aún por etiqueta: {stores}).'
+  retire_on_map: Solo se puede retirar una alianza que haya sido eliminada del mapa (en el planificador de Alianzas).
+  tidy_not_moved: 'La limpieza requiere que cada tienda se mueva primero a IDs de alianza (aún por etiqueta: {stores}).'
+  pending_gone: Esa alianza ya ha sido respondida.
   stewards_only: Solo los Stewards pueden usar las herramientas de Steward.
-  lookups_used: Las búsquedas de jugadores de hoy se han agotado. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  pause_name: Dale un nombre a la pausa.
+  pause_parts: Elige Guerra de Reinos en espera, Capitolio congelado, o ambos.
+  pause_dates: 'Verifica las fechas: cada fin debe ser después del inicio y no estar en el pasado.'
+  pause_start: Una pausa no puede comenzar en el pasado, y una que esté en curso mantiene su fecha de inicio.
+  pause_monday: 'Guerra de Reinos regresa un lunes: elige un lunes como su final.'
+  pause_king: Ese Rey no es una alianza en el mapa.
+  pause_overlap: Otra pausa cubre algunas de esas fechas. Solo una pausa a la vez.
+  pause_gone: Esa pausa ya no existe. Recarga la página.
+  pause_over: Esa pausa ha terminado, por lo que no puede ser cambiada.
+  fix_reason: 'Indica por qué: la razón se mostrará con la corrección.'
+  fix_date: Elige uno de los próximos viernes de la lista.
+  fix_past: La captura de ese viernes ha comenzado, por lo que no puede ser cambiada.
+  fix_frozen: 'El Capitolio está congelado ese viernes: el Rey lo mantiene.'
+  fix_taken: Ese viernes ya tiene una corrección. Deshazla primero.
+  fix_same: 'Eso no cambia nada: elige una alianza o semana diferente.'
+  fix_tag: Esa alianza no está en el mapa.
+  fix_gone: Esa corrección ya no está ahí. Recarga la página.
+  lookups_used: Las búsquedas de jugadores de hoy se han agotado. Se reinician en el reinicio diario (00:00 GT).
   player_not_found: Ningún jugador tiene ese ID.
   player_unavailable: No se pudo contactar con el juego. Inténtalo de nuevo en unos minutos.
-  positions_leaders_only: Solo los R4 y R5 (y Stewards) de tu alianza pueden ver a los miembros en el mapa.
+  positions_leaders_only: Solo los R4 y R5 de tu alianza (y los Stewards) pueden ver a los miembros en el mapa.
   positions_unavailable: Las posiciones de los miembros no se pueden cargar en este momento. Inténtalo de nuevo en unos minutos.
-  links_used: Los enlaces de alianza de hoy se han agotado. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  links_used: Los enlaces de alianza de hoy se han agotado. Se reinician en el reinicio diario (00:00 GT).
   relink_none: Ya no hay nada que volver a vincular para esa alianza.
-  link_bad: Elige una alianza y escribe la etiqueta que usa en el juego ahora.
-  link_same: Esa es la etiqueta que el sitio ya usa.
+  link_bad: Elige una alianza y escribe la etiqueta que usa en el juego actualmente.
+  link_same: Esa es la etiqueta que el sitio ya utiliza.
   link_taken: "{tag} ya es otra alianza en el sitio."
-  link_not_found: El juego no tiene ninguna alianza etiquetada como {tag} (distingue entre mayúsculas y minúsculas).
-  positions_used: Las actualizaciones del mapa de hoy se han agotado. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  link_not_found: El juego no tiene ninguna alianza etiquetada como {tag} (la capitalización importa).
+  positions_used: Las actualizaciones del mapa de hoy se han agotado. Se reinician en el reinicio diario (00:00 GT).
   positions_wait: El mapa se actualizó hace un momento. Inténtalo de nuevo en {minutes} min.
-  refresh_limit: No quedan actualizaciones de lista hoy. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  refresh_limit: No quedan actualizaciones de lista hoy. Se reinician en el reinicio diario (00:00 GT).
   refresh_wait: La lista se actualizó hace un momento. Inténtalo de nuevo en {n} min.
   refresh_failed: No se pudo contactar con el juego. Inténtalo de nuevo en unos minutos.
-  signed_out: Inicia sesión con Discord (arriba a la derecha) para ver el tablero de tu alianza.
-  load_failed: 'No se pudo cargar el tablero: {reason}'
-  no_alliance: No pudimos determinar en qué alianza estás. El sitio la encuentra a partir de tu rol de alianza en el servidor NAP Discord. Pide el rol a los líderes de tu alianza o a un Steward, luego usa Refresh Access en tu tarjeta de cuenta (arriba a la derecha).
-  alliance_unknown: Esa alianza ya no está en el mapa. Recarga la página y selecciónala de nuevo.
+  signed_out: Inicia sesión con Discord (arriba a la derecha) para ver el panel de tu alianza.
+  load_failed: 'No se pudo cargar el panel: {reason}'
+  no_alliance: No pudimos determinar en qué alianza estás. El sitio la encuentra a partir de tu rol de alianza en el servidor NAP Discord. Pide el rol a los líderes de tu alianza o a un Steward, luego usa Actualizar Acceso en la tarjeta de tu cuenta (arriba a la derecha).
+  alliance_unknown: Esa alianza ya no está en el mapa. Recarga la página y elígela de nuevo.
   name_bad: Escribe primero el nombre de la alianza.
-  leaders_only: Solo los R4 y R5 de tu alianza pueden cambiar el tablero.
+  leaders_only: Solo los R4 y R5 de tu alianza pueden cambiar el panel.
   chart_removed: Ese gráfico fue eliminado.
   chart_already_removed: Ese gráfico ya fue eliminado.
-  not_linked: Este gráfico no está vinculado a una hoja o documento de Google.
+  not_linked: Este gráfico no está vinculado a una Hoja o Documento de Google.
   unknown_change: Cambio desconocido.
   save_failed: 'No se pudo guardar: {reason}'
   r5_only_nominate: Solo tu R5 puede abrir la página de nominación aquí. Ejecuta /nominate en Discord.
-  rewards_closed: Las recompensas están cerradas hasta el {when}.
+  rewards_closed: Las recompensas están cerradas hasta {when}.
   no_rank: "[{tag}] no tiene rango en la clasificación."
   choose_type: Elige un tipo de gráfico o tabla.
   title_needed: Dale un título al gráfico o a la tabla.
-  too_many_columns: Como máximo {max} columnas (esta tabla tiene {count}).
-  too_many_rows: Como máximo {max} filas (esta tabla tiene {count}).
+  too_many_columns: Máximo {max} columnas (esta tabla tiene {count}).
+  too_many_rows: Máximo {max} filas (esta tabla tiene {count}).
   column_name: Columna {n}
   paste_first: Pega una tabla primero (una fila de encabezado, luego los datos).
-  no_data_rows: La tabla no tiene filas de datos bajo su encabezado.
+  no_data_rows: La tabla no tiene filas de datos debajo de su encabezado.
   needs_numbers: Un gráfico necesita una columna de números para mostrarse.
   needs_target: 'Un gráfico de progreso necesita un objetivo: un número o una columna de objetivos.'
-  too_many_widgets: Como máximo {max} gráficos y tablas por alianza.
-  sheet_unusable: 'Los datos de la hoja no se pueden utilizar: {reason}'
-  too_big: Eso haría que este tablero fuera demasiado grande ({size} KB de {max} KB). Usa menos filas o elimina una tabla.
+  too_many_widgets: Máximo {max} gráficos y tablas por alianza.
+  sheet_unusable: 'Los datos de la hoja no se pueden usar: {reason}'
+  too_big: Eso haría que este panel fuera demasiado grande ({size} KB de {max} KB). Usa menos filas o elimina una tabla.
   player_name_needed: Introduce un nombre de jugador.
-  time_format: Los tiempos son Game Time como 18:00 (o déjalos vacíos).
-  start_time_needed: Indica también la hora de inicio (o deja ambos vacíos).
-  rotor_full: Como máximo {max} jugadores en el rotor.
+  time_format: Los tiempos son Tiempo del Juego como 18:00 (o déjalos vacíos).
+  start_time_needed: Indica también la hora de inicio (o déjalos ambos vacíos).
+  rotor_full: Máximo {max} jugadores en el rotor.
   already_in_rotor: "{name} ya está en el rotor."
   player_removed: Ese jugador fue eliminado.
 api_sheets:
-  no_tabs: No se encontraron pestañas en esa hoja. Verifica que el enlace abra la hoja de cálculo.
-  tabs_too_few: Menos de 2 pestañas coinciden con ese patrón. Compáralo con los nombres de las pestañas (# es cualquier número, * es cualquier cosa).
-  full_link: Pega el enlace completo (comenzando con https://docs.google.com/…).
+  no_tabs: No se encontraron pestañas en esa hoja. Comprueba que el enlace abra la hoja de cálculo directamente.
+  tabs_too_few: Menos de 2 pestañas coinciden con ese patrón. Compruébalo con los nombres de las pestañas (# es cualquier número, * es cualquier cosa).
+  full_link: Pega el enlace completo (empezando por https://docs.google.com/…).
   google_only: Solo se pueden usar enlaces de Google Sheets y Google Docs (docs.google.com).
-  range_format: El rango debe tener un formato como A1:D20 (o déjalo vacío).
-  not_sheet_or_doc: Ese enlace no es un Google Sheet ni un Google Doc.
+  range_format: El rango debe tener el formato A1:D20 (o déjalo vacío).
+  not_sheet_or_doc: Ese enlace no es una hoja de Google Sheets ni un documento de Google Docs.
   unexpected_redirect: Google envió la descarga a un lugar inesperado, por lo que no se pudo obtener.
-  too_many_redirects: Demasiadas redirecciones desde Google.
-  too_slow: Google tardó demasiado en responder. Inténtalo de nuevo en un momento.
-  unreachable: No se pudo acceder a Google ({reason}).
+  too_many_redirects: Demasiadas redirecciones de Google.
+  too_slow: Google ha tardado demasiado en responder. Inténtalo de nuevo en un momento.
+  unreachable: No se pudo contactar con Google ({reason}).
   doc_not_shared: 'Google dijo que no: publica el documento (Archivo → Compartir → Publicar en la web) y usa ese enlace.'
-  sheet_not_shared: 'Google dijo que no: comparte la hoja como "Cualquier persona con el enlace puede ver" o usa Archivo → Compartir → Publicar en la web.'
-  google_error: Google respondió con un error ({status}). Verifica el enlace.
+  sheet_not_shared: 'Google dijo que no: comparte la hoja como "Cualquier persona con el enlace puede leer", o usa Archivo → Compartir → Publicar en la web.'
+  google_error: Google respondió con un error ({status}). Comprueba el enlace.
   too_large: Esa hoja es demasiado grande para leer (más de 2 MB).
   empty: Esa hoja (o rango) está vacía.
-  no_such_table_one: Ese documento tiene {count} tabla; no existe la tabla {table}.
-  no_such_table_other: Ese documento tiene {count} tablas; no existe la tabla {table}.
+  no_such_table_one: Ese documento tiene {count} tabla; no hay ninguna tabla {table}.
+  no_such_table_other: Ese documento tiene {count} tablas; no hay ninguna tabla {table}.
   no_table: Ese documento no contiene ninguna tabla.
+  list_range: 'Selecciona las celdas de nuevo: hasta 26 columnas, empezando por una fila de encabezados.'
+  list_name_needed: Elige qué columna tiene los nombres de los jugadores.
+  list_changed: La hoja ha cambiado desde que se vinculó su lista (la columna "{heading}" no está donde estaba en "{tab}"). Vincula la lista de nuevo.
+  list_no_names: No hay nombres en las celdas vinculadas en "{tab}".
+  too_many: Demasiadas solicitudes de hojas por parte de tu alianza en el último minuto. Espera un momento e inténtalo de nuevo.
+  list_pick: 'Elige dónde está la lista en tu hoja: su pestaña, sus celdas y qué columna tiene los nombres.'
+api_blacklist:
+  no_store: Los IDs de la lista negra necesitan el almacenamiento de archivos privado del sitio, el cual este despliegue no tiene.
+  refresh_used: La lista negra ha agotado sus {count} actualizaciones hoy. Se actualiza por sí misma una vez al día.
+api_migration:
+  no_store: La herramienta de migración necesita el almacenamiento de archivos privado del sitio, el cual este despliegue no tiene.
+  no_tracker: Last Asylum Tracker no está configurado en este despliegue, por lo que no se pueden buscar jugadores.
+  no_table: Elige Aplicaciones o Lista negra.
+  link_first: Vincula primero una hoja a esta tabla.
+  id_needed: 'Elige qué columna contiene los ID de jugador: los jugadores se buscan por ID.'
+  too_many_extras: Como máximo {max} columnas adicionales de la hoja.
+  refresh_used: Esta tabla ha agotado sus {count} actualizaciones de hoy. Se actualiza sola una vez al día.
+  refresh_wait: 'Actualizado recientemente: intenta de nuevo en {minutes} min.'
+  map_not_allowed: Las posiciones de esta tabla no están compartidas contigo.
+  map_no_position: 'La posición de este jugador aún no se conoce: la tabla busca jugadores una vez al día.'
 api_nominate:
-  sheet_link_needed: Pega primero el enlace de la hoja de Google de tu alianza.
-  sheet_no_names: La pestaña "{tab}" de la hoja no tiene nombres. Publica una semana en la hoja (Duel Tools) primero.
+  test_no_save: 'Este es un enlace de prueba de Administrador: las listas no se guardan desde él.'
+  sheet_link_needed: Pega primero el enlace de la Hoja de Google de tu alianza.
+  sheet_no_names: La pestaña "{tab}" de la hoja no tiene nombres. Empuja una semana en la hoja (Duelo de Alianzas) primero.
   link_invalid: Este enlace no es válido o ha caducado.
   token_invalid: El token no es válido o ha caducado. Ejecuta /nominate de nuevo.
-  signed_out: Inicia sesión con Discord (arriba a la derecha) para marcar los cofres.
+  signed_out: Inicia sesión con Discord (arriba a la derecha) para marcar cofres.
   invalid_chest: Cofre no válido.
-  no_period: No hay ningún período de recompensa abierto en este momento.
-  king_only: Solo la alianza del Rey (R4/R5) y los Stewards pueden marcar los cofres.
-  king_only_tag: Solo la alianza del Rey [{king}] (R4/R5) y los Stewards pueden marcar los cofres.
-  not_listed: "{name} ya no está en la lista de [{alliance}]. Recarga la página."
+  no_period: No hay ningún periodo de recompensas abierto en este momento.
+  king_only: Solo la alianza del Rey (R4/R5) y los Administradores pueden marcar cofres.
+  king_only_tag: Solo la alianza del Rey [{king}] (R4/R5) y los Administradores pueden marcar cofres.
+  not_listed: "{name} ya no está en la lista de [{alliance}]. Actualiza la página."
   id_not_found: Ningún miembro de [{alliance}] tiene el ID de jugador {id}. Comprueba el número o escribe el nombre.
   ids_unavailable: Los IDs de jugador no se pueden consultar ahora mismo ({id}). Escribe el nombre en su lugar.
   listed_twice: "{name} está en la lista dos veces."
@@ -118,8 +159,8 @@ api_register:
   alert_role_missing: El rol de alerta predeterminado ({id}) no es un rol en "{server}". Copia su ID de nuevo, o déjalo vacío para @everyone.
   role_not_found: Todavía ningún rol en "{server}" coincide con "{role}"; funcionará cuando exista uno.
 api_alliance_images:
-  frame_png: Un marco de avatar debe ser un PNG con fondo transparente (un JPEG cubriría las fotos de tus miembros).
-  not_set_up: Las imágenes de alianza aún no están configuradas en el servidor.
+  frame_png: El marco del avatar debe ser un PNG con fondo transparente (un JPEG cubriría las fotos de tus miembros).
+  not_set_up: Las imágenes de la alianza aún no están configuradas en el servidor.
   failed: Algo salió mal con la imagen de la alianza. Por favor, inténtalo de nuevo.
   bad_image: Ese archivo no es una imagen que el sitio pueda usar. Por favor, utiliza el formulario de carga.
   too_big: La imagen es demasiado grande (más de {kb} KB). Por favor, utiliza el formulario de carga, que la reduce.
@@ -131,43 +172,62 @@ api_alliance_images:
   daily_limit: 'Límite diario alcanzado: {max} imágenes por alianza cada 24 horas. Puedes enviar la siguiente después de {when}.'
   post_failed: No se pudo enviar la imagen a los Stewards en Discord. Por favor, inténtalo de nuevo más tarde.
   sent: Enviado a los Stewards para su revisión. Aparecerá una vez aprobado.
-  saved_live: 'Guardado: la imagen ya está activa.'
-  stewards_only: Solo los Stewards pueden revisar las imágenes de alianza.
-  not_found: Esa imagen no se encontró. Puede haber caducado.
+  saved_live: 'Guardado: la imagen está activa ahora.'
+  stewards_only: Solo los Stewards pueden revisar las imágenes de la alianza.
+  not_found: Esa imagen no fue encontrada. Puede haber caducado.
   already_decided: Esa imagen ya ha sido revisada (o reemplazada por una más reciente).
-  approved: 'Aprobado: la imagen ya está activa.'
+  approved: 'Aprobado: la imagen está ahora activa.'
   rejected: 'Rechazado: la imagen fue eliminada.'
   remove_not_allowed: Solo el R5 de la alianza o un Steward puede eliminar sus imágenes.
-  nothing_to_remove: No hay ninguna imagen allí para eliminar.
+  nothing_to_remove: No hay ninguna imagen ahí para eliminar.
   removed: Imagen eliminada.
 api_proposals:
   login_required: Por favor, inicia sesión con Discord de nuevo para enviar propuestas.
   leaders_only: Solo los líderes R4 y R5 pueden enviar propuestas.
-  limit_check_failed: No se pudo verificar el límite diario de propuestas en este momento. Inténtalo de nuevo en un minuto.
-  daily_limit: 'Límite diario alcanzado: {max} propuestas cada 24 horas. Puedes enviar la siguiente después de las {when}.'
+  limit_check_failed: No se pudo comprobar el límite diario de propuestas ahora mismo. Por favor, inténtalo de nuevo en un minuto.
+  daily_limit: 'Límite diario alcanzado: {max} propuestas cada 24 horas. Puedes enviar la siguiente después de {when}.'
   too_large: La propuesta es demasiado grande.
   notes_limit: Las notas están limitadas a 500 caracteres.
   image_too_large: La imagen del mapa es demasiado grande.
-  pool_limits: 'Límites del fondo excedidos: Oro {gold}/{gold_max}, Morado {purple}/{purple_max}, Azul {blue}/{blue_max}'
-  no_changes: No se han proporcionado cambios.
-  week_and_threat: La semana objetivo y el servidor de amenaza son obligatorios.
+  pool_limits: 'Límites de reserva excedidos: Oro {gold}/{gold_max}, Morado {purple}/{purple_max}, Azul {blue}/{blue_max}'
+  no_changes: No se proporcionaron cambios.
+  week_and_threat: La semana objetivo y el servidor de amenazas son obligatorios.
+  kvk_on_hold: 'Guerra de Reinos está en espera por una pausa de temporada: no hay anulaciones de defensa hasta que regrese.'
+  week_corrected: Un Steward ha corregido quién mantiene {week}, y una anulación cambiaría esa semana. Deshaz primero la corrección en las Herramientas de Steward.
+  week_name: Semana {n}
+  off_week_name: la Semana de descanso
 api_events:
+  optin_global: 'La inscripción es para el propio canal de una alianza: cámbiate primero al canal de tu alianza.'
+  optin_no_alliance: Tu alianza aún no está en el mapa, así que no tiene dónde recibir recordatorios.
+  optin_no_channel: "[{tag}] aún no tiene un canal de alertas: ejecuta primero /registerbot en tu Discord."
+  optin_closed: El recordatorio de este evento no está disponible para las alianzas.
+  optin_on: "[{tag}] recibirá el recordatorio de este evento."
+  optin_off: "[{tag}] no recibirá el recordatorio de este evento."
+  kw_stewards_only: Solo los Stewards pueden editar la batalla de Guerra de Reinos.
+  kw_no_delete: 'La batalla de Guerra de Reinos sigue la rotación: se puede editar, pero no eliminar.'
+  kw_saved: 'Batalla de Guerra de Reinos guardada: se utiliza en la batalla de cada semana de Guerra de Reinos.'
   session_invalid: Tu inicio de sesión o enlace de calendario ha caducado. Inicia sesión con Discord de nuevo o vuelve a ejecutar /calendar en Discord.
-  not_leader: Solo R4 y R5 pueden gestionar los eventos de su alianza (y los administradores los de todo el servidor).
-  required_fields: Título, Fecha y Game Time son obligatorios.
-  date_format: La fecha debe tener el formato YYYY-MM-DD.
-  time_format: Game Time debe tener el formato HH:MM (00:00 a 23:59).
-  time_step: Game Time debe ser en incrementos de 5 minutos (:00, :05, :10, :15, etc.).
+  not_leader: Solo R4 y R5 pueden gestionar los eventos de su alianza (y los Stewards, los de todo el servidor).
+  required_fields: El Título, la Fecha y la Game Time son obligatorios.
+  date_format: La fecha debe tener el formato AAAA-MM-DD.
+  time_format: La Game Time debe tener el formato HH:MM (00:00 a 23:59).
+  time_step: La Game Time debe estar en incrementos de 5 minutos (:00, :05, :10, :15, etc.).
   role_id_needed: Target Specific Role requiere un ID de rol de Discord válido de 17-20 dígitos.
+  role_not_in_server: Ese rol no está en el servidor de Discord al que va este recordatorio (o es el rol de un bot). Elige uno de la lista.
   published: Operación "{title}" publicada con éxito.
   not_found: Evento no encontrado o ya eliminado.
-  out_of_scope: 'Acceso denegado: No puedes modificar o eliminar eventos fuera de tu alcance asignado.'
+  out_of_scope: 'Acceso denegado: No puedes modificar ni eliminar eventos fuera de tu ámbito asignado.'
   deleted: 'Operación eliminada: {title}'
   updated: Operación "{title}" actualizada.
 reminders:
   title: "⏰ Empieza pronto: {title}"
   title_now: "🔔 Empieza ahora: {title}"
-  starts: Empezar
+  starts: Comienza
+  line: "⏰ **{title}** comienza {when}"
+  line_now: "🔔 **{title}** comienza ahora"
+  card_soon: Empieza en {minutes} min
+  card_hour: Empieza en 1 hora
+  card_now: Empieza ahora
 bot_common:
   off_week: Semana de Descanso
   kw_week: Semana de Guerra de Reinos {n}
@@ -176,41 +236,71 @@ bot_common:
   busy: "⚠️ Conexión ocupada: {reason}. Por favor, inténtalo de nuevo en unos segundos."
   leaders_denied: "⛔ **Acceso denegado:** Solo los miembros con **@R5** o roles de liderazgo ({roles}) pueden gestionar eventos para **[{tag}]**."
   steward_only_kw: "⛔ **Acceso denegado:** Solo los Administradores de Reino designados pueden registrar el resultado de la Guerra de Reinos."
+bot_garrison:
+  title: "⚔️ Guarnición del Capitolio"
+  live: "🔴 **En vivo ahora**"
+  starts: Comienza {when}
+  you: " (tú)"
+  captures: " · 👑 captura"
+  now: " · **ahora ~{pct}%**, termina {when}"
+  leave_at: salir al {pct}%
+  to_full: mantener al 100%
+  updated: _Actualizado {when} · horarios en tu zona horaria_
+  refresh: Actualizar
+  open_calendar: Abrir el calendario
+  none: No hay evento de Capitolio en curso. El próximo comienza {when} ({rel}).
+  unknown: 'La orden de guarnición aún no se conoce: faltan los 4 primeros rangos. Inténtalo de nuevo más tarde.'
+  frozen: "❄️ El Capitolio está congelado: {king} sigue siendo Rey hasta {when} ({rel}). No hay evento de Capitolio hasta entonces."
+  frozen_open: "❄️ El Capitolio está congelado: {king} sigue siendo Rey hasta nuevo aviso. No hay evento de Capitolio hasta entonces."
+  no_king: "👑 Aún no hay Rey. El primer evento de Capitolio ocurre después de {when} ({rel})."
+  no_king_open: "👑 Aún no hay Rey. La fecha del primer evento de Capitolio aún no se conoce."
 bot_calendar:
-  global_denied: "⛔ **Acceso denegado:** Solo los Administradores de Reino designados pueden gestionar eventos de todo el reino."
-  global_title: "👑 Portal de Gestión de Eventos del Reino"
-  global_text: |-
-    Haz clic abajo para abrir el calendario en **Modo de Gestión Global**.
-
-    Puedes programar anuncios para todo el reino, alertas de tregua o borrar entradas.
-  global_button: Abrir Portal de Gestión Global
-  no_alliance: "⚠️ No se ha podido detectar tu alianza. Ejecuta este comando dentro del servidor de tu alianza registrada o asegúrate de tener tu rol de alianza en el servidor NAP."
-  alliance_title: "🛡️ Gestión de Eventos de Alianza — [{tag}]"
-  alliance_text: |-
-    Haz clic abajo para abrir el calendario en **Modo de Gestión de Alianza** para **[{tag}]**.
-
-    Puedes programar incursiones internas, movimientos de colmena y sesiones de entrenamiento.
-  alliance_button: Abrir Portal de Gestión de [{tag}]
+  no_alliance: "⚠️ No se pudo detectar tu alianza. Ejecuta este comando dentro del servidor de tu alianza registrada, o asegúrate de tener tu rol de alianza en el servidor NAP."
+  manage_moved: 'La gestión de eventos se ha trasladado al sitio web: inicia sesión con Discord en la página del calendario, luego usa **Añadir evento**. Los R4 y R5 gestionan los eventos de su alianza; los Stewards también los de todo el servidor.'
+  manage_button: Abrir el calendario
+  alliance_today: "🛡️ Eventos de [{tag}] hoy"
+  kingdom_today: "🏰 Eventos del Reino hoy"
+  today_none: No hay nada para hoy.
+  today_count: "{count} hoy, de {from} a {to} (día de Game Time)."
+  next_up: 'Siguiente: **{title}** {when}'
+  nothing_soon: Nada programado para las próximas dos semanas.
+  more_events: "+{count} más en el calendario"
+  all_day: Todo el día
+  starts_in: "{time}, {relative}"
+  started: "{time} (comenzó {relative})"
+  ends: hasta {time}
+  card_current: ACTUAL POSEEDOR DEL CAPITOLIO
+  card_this_week: POSEEDOR DEL CAPITOLIO ESTA SEMANA
+  card_next: PRÓXIMO POSEEDOR DEL CAPITOLIO
+  card_captured: Capturado el viernes
+  card_captures_today: Captura el Capitolio hoy
+  card_captures: Captura el viernes, {date}
+  card_next_line: "{week} · captura el viernes {date}"
+  card_king: REY
+  card_capitol: CAPITOLIO
+  card_frozen_until: Congelado hasta {date}
+  card_frozen_open: Congelado hasta nuevo aviso
+  no_king: Aún no hay Rey
+  decided_at_reset: Decidido en el reinicio
+  week_on_hold: KvK en espera
+  pause_frozen: "❄️ **Capitolio congelado{name}**: {king} sigue siendo Rey hasta {when} ({rel})."
+  pause_frozen_open: "❄️ **Capitolio congelado{name}**: {king} sigue siendo Rey hasta nuevo aviso."
+  pause_no_king: "👑 **Aún no hay Rey{name}**: el primer evento de Capitolio ocurre después de {when} ({rel})."
+  pause_no_king_open: "👑 **Aún no hay Rey{name}**: la fecha del primer evento de Capitolio aún no se conoce."
+  pause_kvk_off: "⏸️ **KvK en espera{name}**: regresa {when} ({rel}) con la Semana de Descanso."
+  pause_kvk_w1: "⏸️ **KvK en espera{name}**: regresa {when} ({rel}) con la Semana 1."
+  pause_kvk_open: "⏸️ **KvK en espera{name}** hasta nuevo aviso."
+  sys_capture: "👑 Captura del Capitolio — {who}"
+  sys_capture_text: "{who} captura el Capitolio hoy."
+  sys_kw: "⚔️ Batalla de Guerra de Reinos"
+  sys_kw_text: Comienza 12:00 GT, generalmente termina alrededor de las 14:00 GT.
+  sys_rewards_open: "🎁 Recompensas abiertas"
+  sys_rewards_open_text: La Recomendación del Rey se abre después del evento del capitolio.
+  sys_rewards_close: "⌛ Recompensas cierran"
+  sys_rewards_close_text: 'Los cofres expiran el miércoles a las 00:00 GT: entrega todo antes de esa hora.'
   rank: 'Rango #{rank}'
-  captured_friday: capturado el viernes
-  captures_today: capturas hoy
-  captures_friday: capturas el viernes, {when}
-  current_holder: "👑 Poseedor actual del Capitolio"
-  next_holder: "👑 Próximo poseedor del Capitolio"
-  holder_line: "**{tag}** *(Rango #{rank})* — {note}"
-  next_reset: "⏰ Próximo reinicio diario (00:00 GT)"
-  reset_line: "**{time}** (en {hours}h {minutes}m)"
-  kw_today: "⚔️ Batalla de Guerra de Reinos (HOY)"
-  kw_next: "⚔️ Próxima Batalla de Guerra de Reinos"
-  kw_active: "🔥 **Ventana de guerra activa:** ¡Defiende y conquista el Capitolio!"
-  kw_scheduled: Programado para el **sábado** ({relative} / {date})
-  next_phase: "⏭️ Próxima fase de rotación"
-  next_phase_line: |-
-    **{week}** comienza el {when}.
-    **{tag}** *(Rango #{rank})* captura el Capitolio ese viernes.
   open_alliance: Abrir Calendario ([{tag}])
   open_full: Abrir Calendario Completo
-  title: "📅 Calendario de Guerra de Reinos"
 bot_map:
   failed: "⚠️ No se ha podido generar la vista previa del mapa."
   level_title: "🏰 Last Asylum: Niveles de Territorio"
@@ -223,69 +313,89 @@ bot_map:
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
+bot_caravan:
+  server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
+  alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."
+  player_needed: Escribe el nombre del jugador en **player** para elegir o deshacer.
+  unknown_alliance: "⚠️ No hay ninguna alianza con la etiqueta **{tag}** en el mapa."
+  no_alliance: "⚠️ No pudimos determinar tu alianza: asegúrate de tener el rol de tu alianza."
+  leaders_only: "⛔ Solo los líderes de tu alianza (roles R4, R5 y oficiales) pueden usar el Rotor de Caravana aquí."
+  not_in_rotor: "**{name}** no está en el rotor."
+  already_picked: "**{name}** ya ha sido elegido esta semana."
+  not_picked: "**{name}** no ha sido elegido esta semana."
+  added: "➕ **{name}** no estaba en el rotor, así que fue añadido."
+  picked_done: "✅ **{name}** elegido."
+  unpicked_done: "↩️ **{name}** está disponible de nuevo."
+  failed: "⚠️ El rotor no se pudo leer ni guardar en este momento. Por favor, inténtalo de nuevo en un momento."
+  title: "🐪 [{tag}] Rotor de Caravana: {picked}/{total} elegidos"
+  picked: 'Elegidos esta semana:'
+  available: 'Disponible:'
+  footer: El Rotor de Caravana del panel muestra la misma lista (y las sugerencias de la hoja).
 bot_nominate:
-  server_only: "⚠️ Este comando debe ejecutarse dentro del servidor de Discord de tu alianza o en el servidor NAP."
-  owner_server: "⛔ **Acceso denegado:** Las nominaciones de recompensas no pueden enviarse desde este servidor. Los líderes deben enviarlas a través del servidor NAP o el servidor de su alianza."
-  dedicated_denied: "⛔ **Acceso denegado:** Solo los miembros con **@R5** o roles de liderazgo autorizados ({roles}) pueden enviar nominaciones para **[{tag}]**."
-  r5_only: "⛔ **Acceso denegado:** Solo los Líderes de Alianza que poseen el rol **@R5** pueden enviar nominaciones de recompensa."
-  no_tag_role: "⚠️ No se ha podido detectar tu rol de etiqueta de alianza. Asegúrate de tener asignado tu rol de alianza (p. ej., `@{example}`)."
-  closed: "🔒 **Las recompensas están cerradas.** Las recompensas de la {week} caducaron el {closed}.\nLas próximas recompensas abren el {opens}, después del evento del Capitolio del viernes."
-  period_busy: "⚠️ Servicio ocupado: no se ha podido abrir el nuevo periodo de recompensas. Por favor, intenta /nominate de nuevo en unos segundos."
-  no_rank: "⚠️ **[{tag}]** no tiene un rango activo asignado en la clasificación."
-  no_chests: "⚠️ **[{tag}]** tiene 0 cofres asignados bajo la distribución actual."
-  no_kw: No hay Guerra de Reinos esta semana.
-  won: "⚔️ **Ganada.** Vanguardia de Honor ×{gold} · Héroe Intrépido ×{purple} · Apoyo Logístico ×{blue}"
-  lost: 'No esta semana: la Guerra de Reinos se perdió.'
-  waiting: "⏳ **Esperando el resultado de la batalla** (aprox. {time}). Si se gana: Vanguardia de Honor ×{gold} · Héroe Intrépido ×{purple} · Apoyo Logístico ×{blue}"
-  commendation: "👑 Condecoración del Rey"
-  commendation_line: Voluntad del Comandante ×{gold} · Servidor Leal ×{purple} · Corazón de Seguidor ×{blue}
-  battle_reward: "⚔️ Recompensa Rey de la Batalla"
-  buyout_title: "🛡️ Restitución por Compra en Tiempo de Guerra activa"
-  buyout_text: 'Incluye **+1 Voluntad del Comandante** (y **+1 Vanguardia de Honor** si se gana la guerra), financiado por WLO para la anulación de defensa de esta semana (Amenaza: `{threat}`).'
-  buyout_default_threat: Lista Roja
-  funds_title: "⚖️ Restitución por Compra en Tiempo de Guerra financiada"
-  funds_text: 'WLO rinde **1 Voluntad del Comandante** (y **1 Vanguardia de Honor** si se gana la guerra) de la asignación del Rango #1 de esta semana para financiar la restitución de la alianza desplazada.'
-  how_title: "📝 Cómo funciona"
-  how_text: Enumera a tus jugadores **empezando por el mejor**. Los cofres se reparten bajando por la lista en orden de valor en ambos conjuntos; los nombres extra se mantienen como reserva y suben si se abren más cofres.
-  how_waiting: "⏳ El Rey entrega las recompensas después del resultado de la batalla, por lo que el cofre de nadie cambia."
-  title: "🎁 Recompensas {week} — [{tag}]"
-  summary: 'Rango #{rank} · abierto hasta el {until} ({relative}).'
+  alliance_stewards_only: "⛔ Solo los administradores pueden elegir una alianza. Ejecuta /nominate sin ella para la tuya propia."
+  unknown_alliance: "⚠️ No hay ninguna alianza con la etiqueta **{tag}** en el mapa."
+  list_title: "📋 Lista de nominaciones [{tag}]"
+  list_none: Aún no hay ninguna lista guardada para **[{tag}]** en este periodo. Ejecuta /nominate para obtener el enlace.
+  list_saved: Guardado {when}.
+  list_reserves: "**Sin cofre:** {names}"
+  list_unfilled: "⚠️ {n} cofre(s) aún necesitan un nombre."
+  test_title: "🧪 Enlace de prueba — [{tag}]"
+  test_text: "{why} Aquí tienes un enlace de prueba: la página funciona como de costumbre, pero no se guarda nada desde ella. Válido durante 24 horas."
+  test_why_closed: Las recompensas están cerradas en este momento.
+  test_why_no_rank: Esta alianza no tiene rango en la clasificación.
+  test_why_no_chests: Esta alianza no tiene cofres en este periodo.
+  server_only: "⚠️ Usa /nominate en el servidor de tu alianza o en el servidor NAP."
+  owner_server: "⛔ Nomina desde el servidor NAP o desde el servidor de tu alianza."
+  dedicated_denied: "⛔ Solo @R5 y los roles de liderazgo ({roles}) pueden nominar para **[{tag}]**."
+  r5_only: "⛔ Solo @R5 puede nominar."
+  no_tag_role: "⚠️ No se encontró ningún rol de alianza en ti (por ejemplo, `@{example}`)."
+  closed: "🔒 Las recompensas están cerradas. La próxima apertura es {opens}."
+  period_busy: "⚠️ Ocupado abriendo el nuevo periodo de recompensas: inténtalo de nuevo en unos segundos."
+  no_rank: "⚠️ **[{tag}]** no tiene rango en la clasificación."
+  no_chests: "⚠️ **[{tag}]** no tiene cofres en este periodo."
+  chests: "🟨 {gold}  🟪 {purple}  🟦 {blue}"
+  commendation: "👑 Mención: {chests}"
+  battle_pending: "⚔️ Batalla: {chests} si se gana (resultado sobre las {time})"
+  battle_won: "⚔️ Batalla (ganada): {chests}"
+  battle_lost: "⚔️ Batalla: perdida esta semana"
+  buyout: "🛡️ Compra: +1 Voluntad del Comandante (+1 Vanguardia de Honor si se gana)"
+  funds_buyout: "⚖️ Financiar una compra: −1 Voluntad del Comandante (−1 Vanguardia de Honor si se gana)"
+  title: "🎁 [{tag}] · recompensas de {week}"
+  summary: 'Rango #{rank} · cierra {relative}'
   open_page: Abrir página de nominación
 bot_rewards:
-  reset_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino designados pueden borrar las nominaciones."
-  nothing_to_clear: "🔒 No hay un periodo de recompensas abierto, por lo que no hay nada que borrar."
+  reset_denied: "⛔ **Acceso denegado:** Solo los administradores del Reino designados pueden borrar las nominaciones."
+  nothing_to_clear: "🔒 No hay ningún periodo de recompensas abierto, por lo que no hay nada que borrar."
   cleared_title: "🔄 Nominaciones borradas — {week}"
   cleared_text: |-
     Las listas de todas las alianzas de esta semana fueron borradas por **{name}**.
 
     • Los líderes pueden enviar nuevas listas con `/nominate`.
     • Las recompensas cierran {closes}.
-    • Recuérdale al Rey que presione **Reset Checklist** en la consola.
-  none_eligible: "⚠️ Ninguna alianza es elegible bajo el plan de recompensas activo actualmente."
+    • Recuerda al Rey que presione **Reset Checklist** en la consola.
+  none_eligible: "⚠️ Ninguna alianza cumple los requisitos actualmente según el plan de recompensas activo."
   tag_buyout: " 🛡️ [Compra]"
   tag_funds: " ⚖️ [Compra de fondos]"
   awaiting: "⏳ **[{tag}]** (Rango #{rank}){buyout} — **Esperando lista** ({total} cofres)"
-  reserves_one: " · {count} reserva"
-  reserves_other: " · {count} reservas"
-  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nombrados{reserves} ({when})"
+  sent: "✅ **[{tag}]** (Rango #{rank}){buyout} — **{named}/{total}** nombrados ({when})"
   closed: "🔒 **Cerrado.** Las próximas recompensas abren {opens}."
-  open: "🎁 **Recompensas de {week}** · abiertas hasta {closes}"
-  battle_no_kw: "⚔️ Recompensa Rey de Batalla: no hay Guerra de Reinos esta semana."
-  battle_won: "⚔️ Recompensa Rey de Batalla: **ganada**, abierta."
-  battle_lost: "⚔️ Recompensa Rey de Batalla: perdida, no esta semana."
-  battle_waiting: "⚔️ Recompensa Rey de Batalla: ⏳ **esperando el resultado de la batalla** (aprox. {time}). El Rey las reparte después."
-  open_console: Abrir Consola del Rey
-  title: "📋 Estado de las recompensas de la alianza — {week}"
+  open: "🎁 **Recompensas de {week}** · abierto hasta {closes}"
+  battle_no_kw: "⚔️ Recompensa Rey de la Batalla: no hay Guerra de Reinos esta semana."
+  battle_won: "⚔️ Recompensa Rey de la Batalla: **ganada**, abierto."
+  battle_lost: "⚔️ Recompensa Rey de la Batalla: perdida, no esta semana."
+  battle_waiting: "⚔️ Recompensa Rey de la Batalla: ⏳ **esperando el resultado de la batalla** (alrededor de {time}). El Rey las reparte después."
+  open_console: Abrir consola del Rey
+  title: "📋 Estado de recompensas de alianza — {week}"
   count_line: "**{sent} de {total} alianzas han enviado una lista**"
   footer: Administración del Capitolio de Last Asylum
-  old_button: 'ℹ️ Este botón ya no se utiliza: las recompensas se abren automáticamente todos los viernes a las 20:00 GT. Registra el resultado de la Guerra de Reinos con `/rewards` (Won o Lost) después de la batalla del sábado.'
-  overrides_denied: "⛔ **Acceso denegado:** Solo los Administradores del Reino designados pueden restablecer los reemplazos del Capitolio."
+  old_button: 'ℹ️ Este botón ya no se usa: las recompensas se abren automáticamente cada viernes a las 20:00 GT. Registra el resultado de la Guerra de Reinos con `/rewards` (Ganada o Perdida) después de la batalla del sábado.'
+  overrides_denied: "⛔ **Acceso denegado:** Solo los administradores del Reino designados pueden restablecer los reemplazos del Capitolio."
   overrides_nothing: |-
-    ℹ️ Nada que restablecer: no hay reemplazos ni compras, y la rotación ya sigue el cronograma estándar.
+    ℹ️ Nada que restablecer: no hay reemplazos ni compras, y la rotación ya es el horario normal.
     {schedule}
   overrides_title: "🧹 Restablecer reemplazos del Capitolio"
   overrides_text: |-
-    Restablecido por **{name}**. La rotación ha vuelto al cronograma estándar:
+    Restablecido por **{name}**. La rotación vuelve al horario normal:
     {after}
 
     Antes: {before}
@@ -346,37 +456,53 @@ bot_register:
   open_portal: Abrir portal de registro
   busy: "⚠️ Servicio ocupado: {reason}. Por favor, inténtalo de nuevo en unos momentos."
 bot_commands:
-  calendar: Ver o gestionar el Calendario de Eventos
-  calendar_kingdom: Ver o gestionar el Calendario de Eventos del Reino
-  calendar_action: Acción a realizar (dejar en blanco para ver el calendario)
-  calendar_manage_alliance: Gestionar Eventos de la Alianza (R5 por defecto)
-  calendar_manage_global: Gestionar Eventos Globales (Solo Administradores)
-  nominate: Solicitar un enlace al portal para enviar nominaciones semanales de cofres
-  nominate_authenticated: Solicitar un enlace al portal autenticado para enviar nominaciones semanales de cofres
+  calendar: Ver el Capitolio y los eventos de hoy
+  calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
+  calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y qué sigue"
+  calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
+  calendar_view_kingdom: "🏰 Reino: eventos en todo el servidor hoy"
+  calendar_view_garrison: "⚔️ Guarnición: orden y horarios del evento del Capitolio"
+  calendar_share: 'Quién ve la respuesta (vacío: solo tú)'
+  calendar_share_private: "🔒 Solo yo"
+  calendar_share_public: "📢 Todos en este canal"
+  nominate: Solicitar un enlace al portal para enviar nominaciones de cofres semanales
+  nominate_authenticated: Solicitar un enlace al portal autenticado para enviar nominaciones de cofres semanales
+  nominate_show: Dejar vacío para el enlace de nominación
+  nominate_show_link: "🔗 Obtener el enlace de nominación"
+  nominate_show_list: "📋 Mostrar nuestra lista actual"
+  nominate_alliance: 'Administradores: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
+  caravan: 'Rotador de la Caravana de tu alianza: verlo o elegir a un jugador (líderes)'
+  caravan_action: Dejar vacío para ver el rotador
+  caravan_show: "👀 Mostrar el rotador"
+  caravan_pick: "✅ Elegir a un jugador"
+  caravan_unpick: "↩️ Deshacer una elección"
+  caravan_player: Nombre del jugador en el juego (para elegir o deshacer)
+  caravan_alliance: 'Administradores: etiqueta de otra alianza'
   rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (Administradores)'
-  rewards_action: Dejar en blanco para ver el estado de las recompensas de esta semana
-  rewards_won: 'Registrar Guerra de Reinos: Ganada (Administrador)'
-  rewards_lost: 'Registrar Guerra de Reinos: Perdida (Administrador)'
-  rewards_reset: Borrar las nominaciones de esta semana (Administrador)
-  rewards_reset_overrides: Restablecer reemplazos y compras del Capitolio (Administrador)
-  rank: Ver o gestionar rangos NAP de la alianza
-  rank_set: Actualizar el rango NAP de una alianza (Solo Administradores)
-  rank_tag: Etiqueta de la alianza (ej. ABC)
+  rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
+  rewards_won: 'Registrar Guerra de Reinos: Victoria (Administrador)'
+  rewards_lost: 'Registrar Guerra de Reinos: Derrota (Administrador)'
+  rewards_reset: Borrar nominaciones de esta semana (Administrador)
+  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Administrador)
+  rank: Ver o gestionar clasificaciones NAP de alianzas
+  rank_set: Actualizar el rango NAP de una alianza (solo administradores)
+  rank_tag: Etiqueta de alianza (ej. ABC)
   rank_position: Nueva posición de rango (ej. 1 al 10)
-  rank_list: Mostrar rangos y posiciones NAP actuales
-  sb: Mostrar el cronograma de Batalla de Supervivencia
-  sb_long: Mostrar el cronograma de carrera armamentista de Batalla de Supervivencia y eventos activos
+  rank_list: Mostrar las clasificaciones y posiciones NAP actuales
+  sb: Mostrar el calendario de la Batalla de Supervivencia
+  sb_long: Mostrar el calendario de la carrera armamentista de la Batalla de Supervivencia y los eventos activos
   sb_day: Día del ciclo (1-7)
-  rules: Mostrar las reglas del servidor y las reglas NAP del Reino
+  rules: Mostrar las reglas NAP del servidor y del Reino
   rules_rule: Número de regla específica para ver
-  map: Ver el mapa de territorio en tiempo real
-  map_long: Ver el mapa de territorio de Last Asylum en tiempo real
-  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo Administradores; solo tú ves la respuesta)
-  registerbot: Registrar el servidor de la alianza o sincronizar comandos slash
-  registerbot_action: Acción a realizar (dejar en blanco para obtener el enlace del portal de registro)
-  registerbot_sync: Sincronizar todos los servidores registrados (Solo Administradores)
-  suggest: Enviar una propuesta de regla, informar un problema de la alianza o verificar el estado de tu ticket
+  map: Ver el mapa de territorio en vivo
+  map_long: Ver el mapa de territorio de Last Asylum en vivo
+  menu: Abrir el portal LA-S78 aquí en Discord
+  devupdate: Copiar los datos en vivo en los datos del sitio de prueba (solo administradores; solo tú ves la respuesta)
+  registerbot: Registrar el servidor de la alianza o sincronizar comandos de barra
+  registerbot_action: Acción a realizar (dejar vacío para obtener el enlace al portal de registro)
+  registerbot_sync: Sincronizar todos los servidores registrados (solo administradores)
+  suggest: Enviar una propuesta de regla, informar un problema de alianza o verificar el estado de tu ticket
   suggest_type: Seleccionar categoría de ticket o verificar tus envíos activos
-  suggest_nap: "👑 Propuesta de Reino / NAP (Regla para todo el servidor o idea de evento)"
-  suggest_alliance: "🛡️ Problema interno de la alianza (Gestionado de forma privada por tus R4/R5s)"
-  suggest_status: "📋 Ver el estado de mi ticket (Activo y historial reciente)"
+  suggest_nap: "👑 Propuesta de Reino / NAP (regla para todo el servidor o idea de evento)"
+  suggest_alliance: "🛡️ Problema interno de la alianza (manejado de forma privada por tus R4/R5)"
+  suggest_status: "📋 Ver el estado de mi ticket (historial activo y reciente)"

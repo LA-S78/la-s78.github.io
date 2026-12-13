@@ -1,0 +1,47 @@
+name: Unpack Uploaded Zip
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - '_incoming/*.zip'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Extract and remove zip archives
+        run: |
+          shopt -s nullglob
+          for z in _incoming/*.zip; do
+            echo "Unpacking $z..."
+            unzip -o "$z" -x '__MACOSX/*' '*/.DS_Store' '.DS_Store' -d .
+            rm -f "$z"
+          done
+          rmdir --ignore-fail-on-non-empty _incoming 2>/dev/null || true
+
+      - name: Commit extracted files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Unpack uploaded file bundle"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push
+
+      - name: Trigger site build & translations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run workflow.yml --ref "${{ github.ref_name }}"

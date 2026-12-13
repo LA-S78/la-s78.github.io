@@ -16,7 +16,7 @@
 // in the stored form. Only alliances in the register become IDs; anything else stays as
 // written, both ways.
 
-import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_register.js';
+import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_alliance_register.js';
 
 export const REWARDS_FILE = 'rewards-data.json';
 export const NOMINATIONS_FILE = 'rewards-nominations.json';
@@ -49,12 +49,17 @@ const mapValues = (obj, fn) =>
 /** rewards-data.json with every alliance reference passed through `ref`. */
 function convertRewards(state, ref) {
   const out = { ...state };
-  if (out.cycle_state && typeof out.cycle_state === 'object') {
-    const cs = { ...out.cycle_state };
+  const cycle = (c) => {
+    const cs = { ...c };
     if (cs.active_schedule) cs.active_schedule = mapValues(cs.active_schedule, ref);
     if (Array.isArray(cs.cohort_seats)) cs.cohort_seats = cs.cohort_seats.map(ref);
     else if (cs.cohort_seats) cs.cohort_seats = mapValues(cs.cohort_seats, ref);
-    out.cycle_state = cs;
+    // The upcoming round a Steward already changed (api/_rotation_schedule.js roundFor)
+    if (cs.next_round && typeof cs.next_round === 'object') cs.next_round = cycle(cs.next_round);
+    return cs;
+  };
+  if (out.cycle_state && typeof out.cycle_state === 'object') {
+    out.cycle_state = cycle(out.cycle_state);
   }
   if (Array.isArray(out.wartime_buyouts)) {
     out.wartime_buyouts = out.wartime_buyouts.map((b) =>

@@ -2,13 +2,13 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  disclaimer: 'LA-S78 ist ein von Fans erstelltes Community-Projekt für das Spiel Last Asylum: Plague. Es ist keine offizielle Webseite von 37Games und steht nicht in Verbindung mit Last Asylum: Plague. Spielnamen und Grafiken gehören ihren jeweiligen Eigentümern. Live-Spieldaten vom {tracker}.'
+  disclaimer: 'LA-S78 ist ein von der Community erstelltes Fan-Projekt für das Spiel Last Asylum: Plague. Es ist keine offizielle Website von 37Games und steht in keiner Verbindung zu Last Asylum: Plague. Spielnamen und Grafiken gehören ihren jeweiligen Eigentümern. Live-Spieldaten vom {tracker}.'
   sign_in_discord: Mit Discord anmelden
   sign_in_again: Erneut anmelden
   not_saved: 'Nicht gespeichert: {error}'
   cancel: Abbrechen
   save: Speichern
-  saving: Speichere…
+  saving: Speichere...
   edit: Bearbeiten
   delete: Löschen
   remove: Entfernen
@@ -20,36 +20,53 @@ common:
   duration_hours: "{h}Std {m}Min"
   duration_minutes: "{m}Min"
   game_time: "{time} GT"
-  your_time: "{time} deine Zeit"
+  your_time: "{time} deiner Zeit"
   off_week: Ruhewoche
   kw_week: Königreichskrieg Woche {n}
   copy: Kopieren
-  set_one: Belobigung des Königs
-  set_two: Belohnung für den König des Kampfes
+  ok: OK
+  close: Schließen
+  copy_title: Dies kopieren
+  copy_hint: 'Kopieren ist hier nicht erlaubt: Wähle den Text aus und kopiere ihn selbst.'
+  fill_in: Hier ausfüllen.
+  pick_one: Wähle einen aus.
+  set_one: Empfehlung des Königs
+  set_two: Belohnung des Schlachtkönigs
   chests:
     commanders_will: Wille des Kommandanten
-    loyal_servant: Loyaler Diener
-    followers_heart: Herz des Gefolgsmanns
-    honor_vanguard: Ehren-Vorhut
+    loyal_servant: Treuer Diener
+    followers_heart: Herz des Anhängers
+    honor_vanguard: Ehrenvorhut
     fearless_hero: Furchtloser Held
     logistics_support: Logistikunterstützung
 dashboard:
   title: Allianz-Dashboard
-  loading: Allianz-Dashboard wird geladen…
-  view_as: Anzeigen als
+  fold_show: Einblenden
+  fold_hide: Ausblenden
+  fullscreen: Vollbild
+  fullscreen_exit: Vollbild beenden
+  new_chart: Neu
+  arrange_mine: Meine Ansicht sortieren
+  arrange_done: Fertig
+  arrange_reset: Auf Allianz-Layout zurücksetzen
+  arrange_reset_confirm: Karten wieder in die Reihenfolge deiner Allianz bringen? (Eingeklappte Karten bleiben eingeklappt.)
+  arrange_reset_ok: Reihenfolge zurücksetzen
+  arrange_help: Verschiebe Karten mit ▲▼. Gilt nur für dich auf diesem Gerät; Tools bleiben über den Diagrammen, neue Diagramme erscheinen ganz oben.
+  loading: Lade dein Allianz-Dashboard…
+  view_as: Ansicht als
   page_title: "[{tag}] Allianz-Dashboard"
   subtitle: Allianz-Dashboard · {view}
   subtitle_rank: 'Allianz-Dashboard · Rang #{rank} · {view}'
   not_in_nap: Nicht im NAP
-  view_steward: Steward-Ansicht
+  view_steward: Verwalter-Ansicht
   view_leader: Führungs-Ansicht
   view_member: Mitglieder-Ansicht
   sign_in_title: Melde dich an, um dein Allianz-Dashboard zu sehen.
   sign_in_help: Nutze {sign_in} oben rechts (Discord). Deine Allianz wird über deine NAP-Serverrolle gefunden.
   sign_in_button: Anmelden
-  load_failed: Dashboard konnte nicht geladen werden. Überprüfe deine Verbindung und lade neu. ({error})
+  load_failed: Das Dashboard konnte nicht geladen werden. Prüfe deine Verbindung und aktualisiere die Seite. ({error})
   edit_dashboard: Dashboard bearbeiten
-  done_editing: "✓ Bearbeitung abgeschlossen"
+  done_editing: "✓ Bearbeitung beendet"
   add_chart: Diagramm oder Tabelle hinzufügen
   editor_label: Diagramm- oder Tabellen-Editor
   charts_label: Allianz-Diagramme und -Tabellen
@@ -65,44 +82,43 @@ dashboard:
   sync_now: Jetzt synchronisieren
   syncing: Synchronisiere…
   syncing_tabs: Synchronisiere {n} Reiter…
-  tabs_skipped: 'Beim letzten Synchronisieren konnten diese Reiter nicht gelesen werden (Google war langsam oder der Reiter war nicht verfügbar); „Jetzt synchronisieren“ versucht es erneut: {names}'
+  tabs_skipped: 'Beim letzten Sync konnten diese Reiter nicht gelesen werden (Google war langsam oder der Reiter war nicht verfügbar); „Jetzt synchronisieren“ versucht es erneut: {names}'
   sync_help: Die neuesten Zahlen aus der Tabelle abrufen
-  confirm_delete: '"{title}" löschen? Dies kann nicht rückgängig gemacht werden.'
+  confirm_delete: '"{title}" löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.'
+  confirm_delete_ok: Diagramm löschen
   this_chart: dieses Diagramm
 rewards_card:
   title: Wöchentliche Belohnungen
   officers: Offiziere
   open: Offen
   closed: Geschlossen
-  time_left: "{time} verbleibend"
+  time_left: "{time} übrig"
   opens_in: öffnet in {time}
-  closes_at: Schließt {when}
-  opens_at: Öffnet {when}, nach dem Event am Freitag
-  off_week: Off-Week
+  closes_at: Schließt am {when}
+  opens_at: Öffnet am {when}, nach dem Kapitol-Event am Freitag
+  off_week: Off-Woche
   kw_won: KW gewonnen
   kw_lost: KW verloren
   kw_pending: KW ausstehend
-  set_one: Belobigung des Königs
-  set_two: Belohnung des Schlachtkönigs
-  set_two_if_won: Belohnung des Schlachtkönigs, wenn der Krieg gewonnen wurde
-  if_won: wenn gewonnen
-  no_rank: 'Kein Rang in der Rangliste: keine Truhen'
+  set_one: Königliche Belobigung
+  set_two: König der Schlacht-Belohnung
+  set_two_if_won: König der Schlacht-Belohnung, falls der Krieg gewonnen wird
+  if_won: falls gewonnen
+  no_rank: 'Kein Rang in der Wertung: keine Truhen'
   list_sent: Liste gesendet · {count}
-  sent_at: Gesendet {when}
-  reserves_one: "({n} Reserve)"
-  reserves_other: "({n} Reserven)"
-  empty_slots: "{n} frei"
+  sent_at: Gesendet am {when}
+  empty_slots: "{n} leer"
   list_not_sent: Liste nicht gesendet
-  no_list_closed: Keine Liste bei geschlossenem Event
+  no_list_closed: Keine Liste, während geschlossen
   edit_list: Bearbeiten
   send_list: Liste senden
   ask_r5: R5 oder /nominate
-  ask_r5_help: Dein R5 kann hier die Nominierungsseite öffnen oder /nominate in Discord ausführen.
-  buyout_bonus: 'Ablöse: {amount} {chest} in jedem gewonnenen Set'
-  buyout_bonus_help: Finanziert durch WLO
+  ask_r5_help: Dein R5 kann die Nominierungsseite von hier aus öffnen oder /nominate in Discord ausführen.
+  buyout_bonus: 'Abfindung: {amount} {chest} in jedem gewonnenen Set'
+  buyout_bonus_help_defender: Finanziert durch die Allianz auf Platz 1, die die Woche übernommen hat
   buyout_threat: 'Bedrohung: {threat}'
-  buyout_cost: 'Ablöse: {amount} {chest} in jedem Set'
-  buyout_cost_help: Finanzierung der verdrängten Allianz diese Woche
+  buyout_cost: 'Abfindung: {amount} {chest} in jedem Set'
+  buyout_cost_help: Finanzierung für die verdrängte Allianz diese Woche
 roster:
   title: Allianz-Liste
   summary: "{n} Mitglieder · {might} Macht"
@@ -133,24 +149,47 @@ roster:
   daily_old: 'Forschung und Hilfe von vor dem heutigen Reset: letzter Stand {time}'
   daily_unknown: 'Forschung und Hilfe: Zeitpunkt der Ablesung unbekannt'
 caravan:
+  show: Rotor anzeigen
+  hide: Rotor ausblenden
+  sheet_title: Vorschlag aus der Allianz-Tabelle
+  sheet_help: Wenn deine Allianz-Google-Tabelle berechnet, wer eine Karawane erhalten sollte, lade die Liste hier und wähle aus. Zeige einmal den Ort, an dem die Liste steht (unten); eine „Duel Tools“-Tabelle wird automatisch gefunden.
+  sheet_load: Vorschläge laden
+  sheet_none: Die Tabelle schlägt diese Woche niemanden vor (niemand hat genug Punkte).
+  sheet_points: "{n} Punkte"
+  sheet_add: Zum Rotor hinzufügen
+  sheet_picked: ausgewählt
+  key_title: Tabellen-Sync-Schlüssel
+  key_help: Erlaubt dem Skript deiner Allianz-Tabelle, die Auswahl des Rotors zu lesen (Duel Tools → Set website sync key). Nur der R5 oder ein Verwalter kann diesen erstellen oder widerrufen.
+  key_none: 'Noch kein Schlüssel: Die Tabelle kann die Auswahl nicht lesen.'
+  key_active: Ein Schlüssel, der auf …{end} endet, ist aktiv (erstellt {when} von {by}).
+  key_create: Schlüssel erstellen
+  key_replace: Schlüssel ersetzen
+  key_revoke: Widerrufen
+  key_once: 'Kopiere diesen Schlüssel jetzt in die Tabelle: Er wird nicht erneut angezeigt.'
+  key_create_confirm: Sync-Schlüssel für deine Allianz-Tabelle erstellen?
+  key_replace_confirm: Schlüssel ersetzen? Die Tabelle synchronisiert nicht mehr, bis du ihr den neuen Schlüssel gibst.
+  key_revoke_confirm: Schlüssel widerrufen? Die Tabelle kann die Auswahl nicht mehr lesen.
+  key_create_ok: Schlüssel erstellen
+  key_replace_ok: Schlüssel ersetzen
+  key_revoke_ok: Schlüssel widerrufen
   title: Karawanen-Rotor
   name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: 'Im Spiel steht es so geschrieben:'
+  name_spelling: 'Im Spiel geschrieben als:'
   name_unknown: Nicht in der Mitgliederliste von [{tag}].
   name_did_you_mean: 'Meintest du:'
-  name_flag_spelling: 'Im Spiel steht es so geschrieben: {name}'
+  name_flag_spelling: Im Spiel geschrieben als {name}
   picked_count: "{picked}/{total} ausgewählt"
-  members_can_view: Mitglieder können dies ansehen
+  members_can_view: Mitglieder können dies sehen
   copy_status: Status kopieren
   new_week: Neue Woche
-  member_note: Wird von deinen R4s ausgewählt, sobald eine Karawane bereit ist.
+  member_note: Wird von deinen R4s ausgewählt, wenn eine Karawane bereit ist.
   search: Namen suchen…
-  around_now: Gerade jetzt
-  around_now_help: Nur Spieler, die gerade verfügbar sind
+  around_now: Etwa jetzt
+  around_now_help: Nur Spieler, die etwa jetzt verfügbar sind
   available: Verfügbar diese Woche ({n})
   picked: Diese Woche ausgewählt ({n})
-  nobody_matches: Keine Übereinstimmung.
-  everyone_picked: Jeder hatte diese Woche bereits eine Karawane.
+  nobody_matches: Niemand gefunden.
+  everyone_picked: Jeder hat diese Woche bereits eine Karawane erhalten.
   add_players: Spieler unten hinzufügen.
   no_players: Noch keine Spieler.
   flexible: flexibel
@@ -165,16 +204,17 @@ caravan:
   add_from_label: Verfügbar ab (Game Time, optional)
   add_to_label: Verfügbar bis (Game Time, optional)
   add: Hinzufügen
-  times_help: Die Zeiten basieren auf Game Time (UTC-2) und sind optional; für flexible Spieler leer lassen.
+  times_help: Die Zeiten basieren auf Game Time (UTC-2) und sind optional; lass sie leer für flexible Spieler.
   status_title: "🐪 [{tag}] Karawanen-Rotor: {picked}/{total} ausgewählt"
   status_available: 'Verfügbar: {names}'
   status_picked: 'Ausgewählt: {names}'
   nobody: niemand
   nobody_yet: noch niemand
-  copy_prompt: 'Rotor-Status kopieren:'
+  copy_prompt: Den Rotor-Status kopieren
   confirm_remove: "{name} aus dem Rotor entfernen?"
   this_player: diesen Spieler
-  confirm_new_week: Neue Woche starten? Alle werden wieder auf verfügbar gesetzt (die Namen und Zeiten bleiben erhalten).
+  confirm_new_week: Eine neue Woche starten? Alle kehren zu „Verfügbar“ zurück (Namen und Zeiten bleiben erhalten).
+  new_week_ok: Neue Woche starten
 chart_editor:
   edit_title: Diagramm oder Tabelle bearbeiten
   new_title: Neues Diagramm oder neue Tabelle
@@ -185,16 +225,16 @@ chart_editor:
   type_progress: Fortschritt
   type_table: Tabelle
   title: Titel
-  title_example: z. B. Allianz-Duell Punktzahlen
+  title_example: z. B. Allianz-Duell-Ergebnisse
   note: Erklärung
-  note_example: z. B. Mindestens 15M Duell-Punkte bis zum Freitag-Reset erforderlich
+  note_example: z. B. Mindestens 15M Duell-Punkte bis zum Reset am Freitag erforderlich
   who_sees: Wer kann dies sehen
   officers_only: Nur Offiziere (R4/R5)
   all_members: Alle Allianzmitglieder
   data: Daten
-  data_source: Woher die Daten stammen
+  data_source: Datenquelle
   paste: Tabelle einfügen
-  link: Google Sheet / Doc-Link
+  link: Link zu Google Sheet / Doc
   paste_help: Kopiere die Zellen aus Google Sheets oder Excel (zuerst die Kopfzeile) und füge sie hier ein.
   tab_name: Tab-Name (optional)
   tab: Tab
@@ -202,36 +242,36 @@ chart_editor:
   order_sheet: Wie im Sheet
   order_desc: Höchste zuerst
   order_asc: Niedrigste zuerst
-  order_asc_help: Niedrigste zuerst lässt Zeilen ohne Werte in den gezeigten Spalten weg (jene, die nicht teilgenommen haben).
+  order_asc_help: "„Niedrigste zuerst“ lässt Zeilen ohne Werte in den angezeigten Spalten weg (diejenigen, die nicht teilgenommen haben)."
   limit: Anzeigen
   limit_all: Alle
   tabs_on: Gleicher Bereich aus mehreren Tabs (z. B. ein Tab pro Woche)
   tabs_pattern: Tab-Namen wie
   tabs_count: Neueste Tabs zum Lesen
-  tabs_match: "{n} Tabs stimmen überein: {names}."
+  tabs_match: "{n} Tabs passen: {names}."
   tabs_reads: Liest die neuesten {n}, von {oldest} bis {newest}.
-  tabs_none: 'Keine Tabs stimmen überein. # ist eine beliebige Zahl, * ist alles: "#/# *" entspricht "06/14 Duell".'
+  tabs_none: 'Kein Tab passt. # ist eine beliebige Zahl, * ist alles: „#/# *“ passt auf „06/14 Duell“.'
   tabs_read: "{n} Tabs gelesen; der neueste ist {newest}."
-  finding_tabs: Tabs des Sheets werden gesucht...
-  reading_tabs: "{n} Tabs aus Google werden gelesen... dies kann bis zu 20 Sekunden dauern."
-  tabs_skipped: 'Konnte nicht lesen: {names}.'
-  view_start: Betrachter beginnen bei
-  view_help: Betrachter können oberhalb des Diagramms zwischen den Ansichten wechseln.
-  compare: 'Betrachter vergleichen lassen: zwei Namen oder einen Namen mit den Top oder Bottom 5'
-  compare_pie: Betrachter zwei Namen (oder die Top/Bottom 5) als eigenes Kreisdiagramm vergleichen lassen
-  compare_line: Betrachter die Linien von zwei Namen vergleichen lassen (oder einen Namen mit den Top/Bottom 5 jeder Woche)
-  grid_help: 'Ziehe über die Tabelle, um sie auszuwählen (auf einem Handy: tippe eine Ecke an, dann die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Beschriftung festzulegen, oder auf eine Zahlenspalte.'
+  finding_tabs: Suche Tabs des Sheets…
+  reading_tabs: "{n} Tabs von Google lesen… dies kann bis zu 20 Sekunden dauern."
+  tabs_skipped: 'Konnte nicht gelesen werden: {names}.'
+  view_start: Betrachter starten bei
+  view_help: Betrachter können über dem Diagramm zwischen den Ansichten wechseln.
+  compare: 'Betrachter vergleichen lassen: zwei Namen oder einen Namen mit den Top/Bottom 5 oder dem Durchschnitt'
+  compare_pie: Betrachter zwei Namen (oder die Top/Bottom 5 oder den Durchschnitt) als eigenes Kreisdiagramm vergleichen lassen
+  compare_line: Betrachter die Linien zweier Namen vergleichen lassen (oder einen Namen mit den wöchentlichen Top/Bottom 5 oder dem Durchschnitt)
+  grid_help: 'Ziehe über die Tabelle, um sie auszuwählen (am Handy: eine Ecke antippen, dann die gegenüberliegende). Die erste Zeile ist die Kopfzeile. Tippe dann auf einen Spaltenbuchstaben, um ihn als Label zu verwenden, oder auf eine Zahlenspalte.'
   grid_tap_second: Tippe jetzt auf die gegenüberliegende Ecke der Tabelle.
-  grid_mode: Ein Klick auf einen Spaltenbuchstaben setzt
-  grid_labels: Beschriftungen
+  grid_mode: Klick auf einen Spaltenbuchstaben setzt
+  grid_labels: Labels
   grid_numbers: Zahlen
-  grid_more: Hier werden nur die ersten 200 Zeilen und 60 Spalten angezeigt; ein Bereich kann weiter gehen.
+  grid_more: Nur die ersten 200 Zeilen und 60 Spalten werden hier angezeigt; ein Bereich kann größer sein.
   range: Bereich, z. B. A1:D20 (optional)
-  doc_table: Welche Tabelle im Doc (1, 2...)
+  doc_table: Welche Tabelle im Doc (1, 2…)
   load: "⤓ Von Google laden"
-  loading: "⤓ Wird geladen..."
-  link_help: 'Sheets: Freigeben → "Jeder mit dem Link kann die Ansicht öffnen" (oder Datei → Freigeben → Im Web veröffentlichen). Docs: Datei → Freigeben → Im Web veröffentlichen. "Jetzt synchronisieren" auf der Karte ruft die neuesten Zahlen später ab.'
-  load_first: Lade zuerst das Sheet (⤓ Von Google laden).
+  loading: "⤓ Lade…"
+  link_help: 'Sheets: Teilen → „Jeder mit dem Link kann ansehen“ (oder Datei → Teilen → Im Web veröffentlichen). Docs: Datei → Teilen → Im Web veröffentlichen. „Jetzt synchronisieren“ auf der Karte holt später die neuesten Zahlen.'
+  load_first: Zuerst das Sheet laden (⤓ Von Google laden).
   preview: Vorschau
   preview_empty: Füge oben eine Tabelle ein, um das Diagramm zu sehen.
   size: "{rows} × {columns}"
@@ -240,194 +280,232 @@ chart_editor:
   columns_one: "{n} Spalte"
   columns_other: "{n} Spalten"
   at_most_500: "(maximal 500)"
-  labels: Namen (Beschriftungen)
+  labels: Namen (Labels)
   numbers_to_show: Anzuzeigende Zahlen
-  labels_swapped: Namen (jeweils eine Linie oder ein Balken)
+  labels_swapped: Namen (eine Linie oder ein Balken pro Name)
   swap_line: "⇄ Zeilen und Spalten tauschen: eine Linie pro Zeile, die Spalten entlang der Unterseite"
   swap_bar: "⇄ Zeilen und Spalten tauschen: die Spalten als Balken, eine Farbe pro Zeile"
-  swap_help: 'Für Sheets mit einer Zeile pro Spieler und einer Spalte pro Woche: aktiviere dies, um Spieler über die Wochen hinweg zu verfolgen.'
+  swap_help: 'Für Sheets mit einer Zeile pro Spieler und einer Spalte pro Woche: schalte dies ein, um Spieler über die Wochen hinweg zu verfolgen.'
   rows_to_draw: Zu zeichnende Zeilen (bis zu 6)
-  rows_filter: Name suchen...
+  rows_filter: Name finden…
   rows_count: "{n} von 6 gewählt"
   columns_along: Spalten entlang der Unterseite (in Reihenfolge des Sheets)
   numbers: Zahlen
   several_columns: Mehrere Zahlenspalten
   side_by_side: Nebeneinander
   stacked_totals: 'Gestapelt: Summen'
-  stacked_percent: 'Gestapelt: jeder Balken auf 100%'
+  stacked_percent: 'Gestapelt: jeder Balken bis 100%'
   vertical: Vertikale Balken
-  vertical_leaderboard: Vertikale Balken (statt Bestenliste)
+  vertical_leaderboard: Vertikale Balken (statt einer Rangliste)
   traffic_columns: 'Rot → Gelb → Grün (niedrig → hoch): erste Spalte rot, letzte grün'
-  traffic_size: 'Rot → Gelb → Grün (niedrig → hoch): nach Rang, Top grün'
+  traffic_size: 'Rot → Gelb → Grün (niedrig → hoch): nach Rang, Top ist grün'
   traffic_reverse: 'Umgekehrt: niedrig ist gut (grün), hoch ist schlecht (rot)'
-  traffic_target: Rot → Gelb → Grün, je nachdem, wie nah jeder am Ziel ist
-  traffic_target_reverse: 'Umgekehrt: je weiter unter dem Ziel, desto besser'
+  traffic_target: Rot → Gelb → Grün danach, wie nah jeder am Ziel ist
+  traffic_target_reverse: 'Umgekehrt: weiter unter dem Ziel ist besser'
   donut: Donut (Ring)
-  target: Ziel für alle
+  target: Ziel für jeden
   target_example: z. B. 15M oder 15000000
-  target_column: "...oder eine Spalte mit Zielen"
+  target_column: "…oder eine Spalte mit Zielen"
   use_number_above: "(die Zahl oben verwenden)"
-  highlight_where: Zeilen hervorheben, in denen
+  label_kind: Diese Spalte enthält
+  label_kind_table: Spieler- oder Allianz-IDs
+  label_kind_text: Namen
+  label_kind_none: "(keine)"
+  label_kind_player: Spieler-IDs
+  label_kind_alliance: Allianz-IDs
+  label_kind_help: 'IDs werden als Namen mit Bild angezeigt: das Porträt eines Spielers im Rahmen, das Logo einer Allianz und die ID beim Antippen. Bekannt: deine Mitglieder, Spieler und Allianzen im NAP. Andere bleiben Zahlen.'
+  id_column: IDs-Spalte
+  highlight_where: Zeilen hervorheben, wo
   no_highlight: "(keine Hervorhebung)"
   at_least: mindestens beträgt
   at_least_example: z. B. 300M
 charts:
   column: Spalte {n}
-  no_numbers: Keine Zahlen zur Darstellung in der gewählten Spalte vorhanden.
+  no_numbers: Keine Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
+  no_numbers_shown: Noch keine Zahlen für die unten gewählte Option. Tippe auf einen Namen, um ihn wieder anzuzeigen, oder auf einen anderen, um ihn hinzuzufügen.
   line_two_rows: Eine Linie benötigt mindestens zwei Zeilen.
-  line_two_columns: Eine Linie benötigt mindestens zwei Spalten am unteren Rand.
-  no_positive: Keine positiven Zahlen zur Darstellung in der gewählten Spalte vorhanden.
-  no_targets: Keine Zahlen (oder Ziele) zum Vergleich vorhanden.
+  line_two_columns: Eine Linie benötigt mindestens zwei Spalten entlang der Unterseite.
+  no_positive: Keine positiven Zahlen in der gewählten Spalte zum Diagramm hinzufügen.
+  no_targets: Keine Zahlen (oder Ziele) zum Vergleichen.
   no_table: Noch keine Tabelle.
   unknown_type: Unbekannter Diagrammtyp.
   draw_failed: Dieses Diagramm konnte nicht gezeichnet werden ({error}).
-  other: Sonstiges
+  id_value: ID {id}
+  other: Andere
   value: Wert
   total: Gesamt
   total_value: 'Gesamt: {value}'
   share_of_all: "{value} · {share} von allen"
   value_of_target: "{value} von {target}"
-  to_go: 'Noch offen: {value}'
+  to_go: 'Fehlend: {value}'
   target_reached: Ziel erreicht ✓
   done: "✓ Erledigt"
   reached_target: "{done} von {total} haben das Ziel erreicht"
-  search: Suchen…
+  search: Suche…
   search_label: Diese Tabelle durchsuchen
-  matching: "{n} Übereinstimmungen"
+  matching: "{n} Treffer"
   show_all: Alle {n} anzeigen
   show_all_rows: Alle {n} Zeilen anzeigen
   show_fewer: Weniger anzeigen
   first_rows: Zeige die ersten {shown} von {n} Zeilen.
-  hint_bar: Balken antippen oder darüberfahren
-  hint_bar_key: Balken antippen oder darüberfahren. Einen Namen in der Legende antippen, um nur diesen anzuzeigen.
+  hint_bar: Tippe auf einen Balken oder bewege den Mauszeiger darüber
+  hint_bar_key: Tippe auf einen Balken oder bewege den Mauszeiger darüber. Tippe auf einen Namen im Schlüssel, um nur diesen anzuzeigen.
   views: Ansichten
   view_latest: Neuester Tab
-  view_weeks: Gesamtsummen pro Tab
+  view_weeks: Summen pro Tab
   view_player: Ein Name pro Tab
-  view_pick: Anzuzeigender Name
+  view_pick: Name anzeigen
   view_average: Durchschnitt von {n} Tabs
-  view_total: Gesamtsumme von {n} Tabs
+  view_total: Summe von {n} Tabs
   view_chart: Diagramm
   view_compare: Vergleichen
   search_names: Namen eingeben…
-  no_match: Keine passenden Namen gefunden.
-  view_tab: Anzuzeigender Tab
+  no_match: Keine Namen passen.
+  view_tab: Tab anzeigen
   compare_first: Erster Name
   compare_second: Zweiter Name
   compare_top: Top {n} (Durchschnitt)
-  compare_bottom: Flop {n} (Durchschnitt)
+  compare_bottom: Bottom {n} (Durchschnitt)
+  compare_average: Durchschnitt (alle)
   pair_left: 'Links: {name}'
   share_of_column: "{name}: {share} der Gesamtsumme"
-  pair_right: 'Rechts (abgeblendet): {name}'
+  pair_right: 'Rechts (verblasst): {name}'
   flip_to_asc: "⇅ Niedrigste zuerst"
   flip_to_desc: "⇅ Höchste zuerst"
-  hint_line: Woche antippen oder darüberfahren
-  hint_pie: Segment antippen oder darüberfahren
-  hint_progress: Zeile antippen oder darüberfahren
+  hint_line: Tippe auf eine Woche oder bewege den Mauszeiger darüber
+  hint_pie: Tippe auf ein Segment oder bewege den Mauszeiger darüber
+  hint_progress: Tippe auf eine Zeile oder bewege den Mauszeiger darüber
 nominate:
   page_title: Belohnungsnominierungen
-  name_ok: In der Mitgliederliste von [{tag}]
-  name_spelling: Im Spiel wird es als {name} geschrieben
-  name_unknown: Nicht in der Mitgliederliste von [{tag}]
-  names_spelling_one: '1 Name wird im Spiel anders geschrieben:'
-  names_spelling_other: "{n} Namen werden im Spiel anders geschrieben:"
-  use_game_spellings: Spielschreibweisen verwenden
-  names_unknown_one: '1 Name ist nicht in der Mitgliederliste von [{tag}]. Er wird trotzdem gespeichert; bitte überprüfen:'
-  names_unknown_other: "{n} Namen sind nicht in der Mitgliederliste von [{tag}]. Sie werden trotzdem gespeichert; bitte überprüfen:"
-  did_you_mean: meintest du
-  loading: Lade Nominierungsseite…
+  name_spelling: Im Spiel geschrieben als {name}
+  loading: Nominierungsseite wird geladen...
+  add_placeholder: 'Spieler hinzufügen: Name oder ID'
+  add_full: Jede Truhe braucht einen Namen
+  paste_list: Liste einfügen
+  paste_add: Diese hinzufügen
+  already_listed: 'Bereits in der Liste: {name}.'
+  not_added_one: '1 weggelassen: nicht genug Truhen.'
+  not_added_other: "{n} weggelassen: nicht genug Truhen."
+  needs_names_one: Noch 1 Truhe benötigt einen Namen
+  needs_names_other: Noch {n} Truhen benötigen einen Namen
+  handed_out: 'Vom König vergeben: bleibt bestehen'
+  beyond_chests: 'Keine Truhe mehr für diesen Namen übrig: Entferne ihn oder jemanden weiter oben.'
+  use_name: "{name} verwenden"
+  name_unknown_saved: Nicht in der Mitgliederliste von [{tag}] (dennoch gespeichert)
+  to_check_one: 1 zu prüfen
+  to_check_other: "{n} zu prüfen"
   players_label: Deine Spieler, die besten zuerst
-  players_help: Ein Name oder eine Spieler-ID pro Zeile (oder durch Kommas getrennt), dein bester Spieler zuerst. Truhen werden in der Reihenfolge des Wertes über beide Sets verteilt; Namen hinter den Truhen werden als Reserve gehalten und rücken nach, falls mehr Truhen geöffnet werden.
-  players_placeholder: Exakte Spielernamen oder Spieler-IDs, die besten zuerst…
+  players_placeholder: Namen oder Spieler-IDs, die besten zuerst...
   id_found: Eingegeben als Spieler-ID {id}
   id_unknown: Kein Mitglied von [{tag}] hat die ID {id}
-  who_gets_what: Wer bekommt was
   save: Liste speichern
-  sheet_fill: Aus Tabelle ausfüllen
-  sheet_link: Google Sheet-Link
-  sheet_help: Das Sheet deiner Allianz mit dem „Capitol Ranking“-Tab der Duel Tools, freigegeben als „Jeder mit dem Link kann die Seite ansehen“. Der Link wird für das nächste Mal gespeichert.
-  sheet_loading: Lese Tabelle…
-  sheet_filled: "{n} Namen aus der Tabelle gefüllt. Überprüfen und dann speichern."
-  sheet_filled_week: "{n} Namen aus der Tabelle ({week}) gefüllt. Überprüfen und dann speichern."
-  saving: Speichere…
-  link_incomplete: Dieser Link ist unvollständig. Führe /nominate auf Discord für einen neuen aus.
+  sheet_fill: Aus Tabelle füllen
+  sheet_link: Tabelle hinzufügen
+  sheet_change: Tabelle bearbeiten
+  sheet_fill_off: Füge zuerst eine Tabelle hinzu
+  test_banner: 'Test-Link: nichts wurde gespeichert.'
+  test_no_save: 'Test-Link: nicht gespeichert'
+  sheet_loading: Tabelle wird gelesen...
+  sheet_undo: Rückgängig
+  list_undone: Zurück zur vorherigen Liste.
+  pasted_one: 1 Namen aus deiner Liste hinzugefügt.
+  pasted_other: "{n} Namen aus deiner Liste hinzugefügt."
+  skipped_listed_one: 1 war bereits enthalten.
+  skipped_listed_other: "{n} waren bereits enthalten."
+  notice_close: Schließen
+  sheet_filled: "{n} Namen aus der Tabelle eingetragen."
+  sheet_filled_week: "{n} Namen aus der Tabelle eingetragen ({week})."
+  saving: Wird gespeichert...
+  link_incomplete: Dieser Link ist unvollständig. Führe /nominate auf Discord aus, um einen neuen zu erhalten.
   load_failed: "{error} Führe /nominate auf Discord für einen neuen Link aus."
-  closed: Belohnungen sind geschlossen. Die nächsten öffnen {when}, nach dem Capitol-Event am Freitag.
+  closed: Belohnungen sind geschlossen. Die nächste Öffnung {when}.
   header: Rang {rank} · {week} Belohnungen · offen bis {when}
-  banner_off_week: Diese Woche nur Belobigung des Königs (kein Königreichskrieg).
-  banner_won: 'Königreichskrieg gewonnen: Belohnungstruhen des Schlachtkönigs sind auch offen.'
-  banner_lost: 'Königreichskrieg verloren: Diese Woche nur Belobigung des Königs.'
-  banner_pending: Warte auf das Ergebnis der Schlacht vom Samstag (gegen {when}). Wenn gewonnen, öffnen auch die Belohnungstruhen des Schlachtkönigs und deine Liste wird neu sortiert. Der König verteilt nach dem Ergebnis, daher ändert sich an den Truhen niemandem etwas.
-  handed_out_title: "✓ Bereits vom König verteilt ({n})"
-  handed_out_help: Diese Truhen sind im Spiel bereits vergeben, sie bleiben bei diesen Spielern, egal was deine Liste sagt. Die Liste unten verteilt den Rest.
-  reserve: Reserve
-  col_player: Spieler
-  col_chest: Truhe
-  col_now: Jetzt
-  col_if_won: Falls gewonnen
-  chests_now: "{n} Truhen jetzt"
+  banner_off_week: 'Diese Woche kein Königreichskrieg: nur König-Belobigungen.'
+  banner_won: 'Königreichskrieg gewonnen: auch König der Schlacht-Truhen.'
+  banner_lost: 'Königreichskrieg verloren: nur König-Belobigungen.'
+  banner_pending: Ergebnis des Kampfes wird gegen {when} erwartet. Falls gewonnen, werden König der Schlacht-Truhen hinzugefügt.
+  if_won: Falls gewonnen
+  no_chest: Keine Truhe
+  col_now: Aktuell
+  chests_now: "{n} Truhen aktuell"
   chests_if_won: "{n} falls gewonnen"
   named: "{n} benannt"
   still_need_name: "{n} benötigen noch einen Namen"
-  reserves_one: "{n} Reserve"
-  reserves_other: "{n} Reserven"
-  listed_twice: "{name} ist doppelt aufgeführt"
-  saved: Gespeichert. Der König sieht deine Liste. Du kannst sie bis {when} ändern.
-  save_failed: 'Speichern fehlgeschlagen: {error}'
+  too_many_one: 1 Name zu viel
+  too_many_other: "{n} Namen zu viel"
+  remove_names_one: '1 Namen entfernen: es sind nicht genug Truhen vorhanden'
+  remove_names_other: "{n} Namen entfernen: es sind nicht genug Truhen vorhanden"
+  chest_view: Welche Truhen anzeigen
+  view_if_won: Falls Königreichskrieg gewonnen
+  saved: Gespeichert. Du kannst es bis {when} ändern.
+  save_failed: 'Konnte nicht speichern: {error}'
 kings_console:
-  page_title: Verteilungskonsole des Königs
-  title: Verteilungskonsole des Königs
-  loading: Nominierungen werden geladen...
+  page_title: Königliche Verteilungskonsole
+  title: Königliche Verteilungskonsole
+  loading: Lade Nominierungen...
   by_chest: Nach Truhe
   by_alliance: Nach Allianz
-  can_tick: Markiere einen Spieler, sobald seine Truhe im Spiel vergeben wurde. Haken werden für alle gespeichert, und eine markierte Truhe bleibt bei diesem Spieler, auch wenn Listen neu sortiert werden.
-  view_only_signed_out: 'Nur Ansicht. Die Checkliste des Königs kann von {king} R4/R5 und Verwaltern markiert werden: Melde dich mit Discord an (oben rechts).'
-  view_only: 'Nur Ansicht: Die Checkliste wird von {king} R4/R5 und Verwaltern markiert.'
+  can_tick: Tippe einen Spieler an, sobald seine Truhe im Spiel übergeben wurde. Häkchen werden für alle gespeichert und eine abgehakte Truhe bleibt beim Spieler, falls die Listen neu sortiert werden.
+  view_only_signed_out: 'Nur Leseansicht. Die Checkliste des Königs kann von {king} R4/R5 und Stewards abgehakt werden: Melde dich mit Discord an (oben rechts).'
+  view_only: 'Nur Leseansicht: Die Checkliste wird von {king} R4/R5 und Stewards abgehakt.'
   kings_alliance: die Allianz des Königs
   load_failed: 'Laden der Nominierungen fehlgeschlagen: {error}'
-  closed: Belohnungen sind geschlossen. Die folgenden Listen stammen aus der letzten Woche; die nächste Runde öffnet Freitag gegen 20:00 GT.
+  closed: Belohnungen sind geschlossen. Die Listen unten stammen aus der letzten Woche; die nächsten Belohnungen öffnen am Freitag gegen 20:00 GT.
   hold_title: 'Truhen zurückhalten:'
-  hold: "{title} warte auf das Kampfergebnis vom Samstag vor der Vergabe. Falls der Krieg gewonnen wurde, öffnen sich die „König der Schlacht“-Truhen und jede Liste wird neu sortiert. Belohnungen schließen {when}."
+  hold: "{title} warte auf das Ergebnis der Schlacht am Samstag, bevor du sie verteilst. Wenn der Krieg gewonnen wird, öffnen sich die „König der Schlacht“-Truhen und jede Liste wird neu sortiert. Belohnungen schließen am {when}."
   won_title: 'Königreichskrieg gewonnen:'
-  won: "{title} verteile beide Sets. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
+  won: "{title} verteile beide Sets. Belohnungen schließen am {when} (Mittwoch 00:00 GT)."
   week_title: "{week} Belohnungen:"
-  week: "{title} verteile die Belobigung des Königs. Belohnungen schließen {when} (Mittwoch 00:00 GT)."
-  buyout_title: 'Kriegszeit-Entschädigung aktiv:'
-  buyout_one: "{title} {tags} enthält zusätzliche Plätze für den Willen des Kommandanten, finanziert aus der Zuteilung von Rang Nr. 1 von WLO."
-  buyout_other: "{title} {tags} enthalten zusätzliche Plätze für den Willen des Kommandanten, finanziert aus der Zuteilung von Rang Nr. 1 von WLO."
+  week: "{title} verteile die Königliche Belobigung. Belohnungen schließen am {when} (Mittwoch 00:00 GT)."
+  buyout_title: 'Kriegszeit-Restitution aktiv:'
+  buyout_one_defender: "{title} {tags} enthält Bonus-Slots für den Willen des Kommandanten, finanziert aus dem Kontingent der Allianz auf Platz 1."
+  buyout_other_defender: "{title} {tags} enthalten Bonus-Slots für den Willen des Kommandanten, finanziert aus dem Kontingent der Allianz auf Platz 1."
   no_nominations: Noch keine Nominierungen eingereicht.
   no_entries: 0 Empfängereinträge
   progress: 'Fortschritt: {sent} / {total} verteilt'
   alliance_heading: "[{tag}] • Rang {rank} ({n})"
   was_named: gelistet als {name}
   left_alliance: Nicht mehr in [{tag}]
-  ticked_by: Vergeben (gesperrt) · markiert von {name} · {when}
-  buyout_badge: AUSKAUF
+  ticked_by: Übergeben (gesperrt) · abgehakt von {name} · {when}
+  buyout_badge: ABFINDUNG
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: 'Empfängername kopieren:'
-  not_on_list: "{name} ist nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
-  now_reserve: "{name} ist jetzt Reserve auf der Liste von [{tag}]: keine Truhe."
+  copy_prompt: Kopiere den Namen des Empfängers
+  not_on_list: "{name} steht nicht mehr auf der Liste von [{tag}] (die Allianz hat sie geändert)."
+  now_reserve: "{name} hat keine Truhe mehr auf der Liste von [{tag}]."
   now_other_chest: "{name} erhält jetzt {chest}, nicht {shown}."
   stop_warning: 'Stopp: Sende diese {chest} nicht. {why} Die Listen wurden aktualisiert: Kopiere den Namen erneut aus der Liste unten.'
   stop_alert: Nicht senden!
   lists_refreshed: Die Listen wurden aktualisiert.
+  stop_ok: Ich werde es nicht senden
 register:
   page_title: Allianz-Server-Registrierung
   loading: Registrierungsportal wird geladen...
   subtitle: Allianz-Server-Integrationsportal
   step_invite: 1. Bot auf deinen Server einladen
   invite_help: Du musst den Bot zu deinem Allianz-Discord hinzufügen, bevor du die Registrierung abschließt.
-  authorize: Klicken, um den Bot zu autorisieren
+  authorize: Zum Autorisieren des Bots klicken
   step_credentials: 2. Server- & Rollen-Anmeldedaten
-  guild_id: Discord-Server-ID (Guild ID)
-  example: z.B. {id}
-  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Serversymbol → {copy}. Du musst der Inhaber dieses Servers sein oder über {admin} oder {manage} Rechte verfügen. Die Kanäle und Rollen unten werden dagegen geprüft.'
+  guild_id: Discord-Server-ID (Guild-ID)
+  example: z. B. {id}
+  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Server-Icon → {copy}. Du musst der Server-Besitzer sein oder {admin} oder {manage} Rechte haben. Der Kanal und die Rolle unten werden damit überprüft.'
   copy_server_id: Server-ID kopieren
+  lookup_waiting: Server-ID eingeben, um Kanäle und Rollen aus einer Liste auszuwählen.
+  lookup_loading: Kanäle und Rollen des Servers werden gesucht...
+  lookup_found: "{server}: {channels} Kanäle, {roles} Rollen. Einen neuen in Discord erstellt? Drücke Aktualisieren."
+  lookup_failed: Konnte Kanäle und Rollen des Servers nicht auflisten ({error}). Du kannst die IDs weiterhin manuell eingeben.
+  refresh: Aktualisieren
+  type_ids: Stattdessen IDs eingeben
+  search: Suchen...
+  search_none: Keine Übereinstimmung
+  pick_channel: Wähle einen Kanal...
+  everyone_default: "@everyone (Standard)"
+  not_in_server: "{id} (nicht auf diesem Server)"
+  role_missing: "@{role} (Rolle existiert noch nicht)"
   administrator: Administrator
   manage_server: Server verwalten
   routing_heading: Operationen & Ticket-Routing
-  routing_help: Konfiguriere, wo der Bot öffentliche Operationsalarme postet und private Vorschläge/Tickets von Mitgliedern weiterleitet.
+  routing_help: Konfiguriere, wo der Bot öffentliche Operations-Warnungen postet und private Vorschläge/Tickets von Mitgliedern weiterleitet.
   alert_channel: Operations-Alarmkanal ID
   channel_id_title: Muss eine gültige 17-20-stellige Discord-Kanal-ID sein
   role_id_title: Muss eine gültige 17-20-stellige Discord-Rollen-ID sein
@@ -437,72 +515,85 @@ register:
   optional: "(Optional)"
   alert_role_placeholder: Leer lassen für Standard @everyone
   alert_role_help: Rechtsklick auf deine Ping-Rolle (z. B. {example}) → {copy}. Standard ist {everyone}, falls leer.
-  server_alerts: Serverweite Event-Erinnerungen hier ebenfalls posten
+  server_alerts: Hier auch serverweite Event-Erinnerungen posten
   server_alerts_help: Erinnerungen an NAP-weite Events, die von den Stewards gesetzt wurden, gehen an den NAP-Discord; aktiviere dies, um sie auch in diesem Alarmkanal zu erhalten.
   copy_role_id: Rollen-ID kopieren
-  officer_channel: Offiziers-Ticket-Kanal ID
-  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Mitgliedervorschläge und Allianz-Tickets von {suggest} werden zur Überprüfung durch die Führung hierher weitergeleitet.
-  private_channel: privater R4/R5 Ticket-Kanal
+  officer_channel: Officer-Ticket-Eingangskanal ID
+  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Mitgliedervorschläge und Allianz-Tickets von {suggest} werden zur Führungskräfte-Prüfung hierher weitergeleitet.
+  private_channel: privater R4/R5-Ticket-Kanal
+  not_in_use: Noch nicht in Gebrauch
+  officer_channel_off: Derzeit nicht benötigt
   delegated_roles: Delegierte Führungsrollen
-  delegated_roles_help: Durch Kommas getrennte Rollennamen, die Tickets triagieren, Events verwalten und Truhennominierungen einreichen können ({r5} ist immer autorisiert).
+  delegated_roles_help: Rollen, die Tickets sichten, Events verwalten und Truhen-Nominierungen einreichen können ({r5} ist immer autorisiert).
   color: Allianz-Identitätsfarbe
   preview: 'Vorschau:'
-  color_help: Wird auf deinen Operationskalender, interne Ticketkarten und unterstützte NAP-Ratsvorschläge angewendet.
+  color_help: Wird auf deinen Operations-Kalender, interne Ticket-Karten und unterstützte NAP-Ratsvorschläge angewendet.
   submit: Server registrieren & Befehle bereitstellen
-  submitting: Server wird verifiziert & registriert...
-  bad_token: Ungültiges oder fehlendes Registrierungstoken. Nutze /registerbot im NAP-Server.
-  malformed_token: Fehlerhaftes Token. Bitte fordere einen neuen Link über Discord an.
-  expired: Dieser Registrierungslink ist abgelaufen (24h-Limit). Nutze /registerbot erneut.
-  bad_guild: Ungültiges Format der Discord-Server-ID. Muss eine 17-20-stellige Zahl sein.
-  bad_alert_channel: Ungültiges Format der Operations-Alarmkanal-ID. Muss eine 17-20-stellige Zahl sein.
-  bad_alert_role: Ungültiges Format der Alarm-Rollen-ID. Muss eine 17-20-stellige Zahl sein (oder für @everyone leer bleiben).
-  bad_officer_channel: Ungültiges Format der Offiziers-Ticket-Kanal-ID. Muss eine 17-20-stellige Zahl sein.
+  submitting: Server verifizieren & registrieren…
+  bad_token: Ungültiger oder fehlender Registrierungs-Token. Führe /registerbot im NAP-Server aus.
+  malformed_token: Fehlerhaftes Token. Bitte fordere einen neuen Link von Discord an.
+  expired: Dieser Registrierungslink ist abgelaufen (24h-Limit). Führe /registerbot erneut aus.
+  bad_guild: Eine Server-ID ist eine Zahl mit 17 bis 20 Stellen.
+  bad_alert_channel: Eine Kanal-ID ist eine Zahl mit 17 bis 20 Stellen.
+  pick_alert_channel: Wähle den Kanal für Alarme.
+  bad_alert_role: Eine Rollen-ID ist eine Zahl mit 17 bis 20 Stellen. Leer lassen für @everyone.
+  bad_officer_channel: Ungültiges Format für die Officer-Ticket-Kanal-ID. Muss eine 17-20-stellige Nummer sein.
   failed: Registrierung fehlgeschlagen
-  error: 'Registrierungsfehler: {error}'
+  error: 'Nicht registriert: {error}'
   success: Registrierung erfolgreich!
-  linked: "{server} ist jetzt mit {tag} verknüpft."
+  linked: "{server} ist nun mit {tag} verknüpft."
   server_id: Server-ID {id}
   r_alert_channel: 'Operations-Alarmkanal:'
   r_target: 'Benachrichtigungsziel:'
   r_role: Rolle {id}
   r_default: "(Standard)"
-  r_officer_channel: 'Offiziers-Ticket-Kanal:'
+  r_officer_channel: 'Officer-Ticket-Kanal:'
   r_color: 'Identitätsfarbe:'
   r_commands: 'Slash-Befehle bereitgestellt:'
   r_leaders: 'Autorisierte Führung:'
 calendar:
-  loading: Lade Königreich-Zeitplan...
+  loading: Königreich-Zeitplan wird geladen...
   load_failed: 'Laden des Kalenders fehlgeschlagen: {error}'
   phase: Phase
-  schedule_title: Zeitplan Königreichskrieg
-  loading_cycle: Lade Zyklusdetails...
+  schedule_title: Zeitplan für Königreichskrieg
+  loading_cycle: Zyklusdetails werden geladen...
   badge_closed: Belohnungen geschlossen
   badge_kob_open: König des Kampfes offen
-  badge_awaiting: Warte auf Ergebnis des Königreichskriegs
+  badge_awaiting: Warten auf KW-Ergebnis
   badge_open: Belohnungen offen
-  set2_off_week: Nur Königsempfehlung (kein Königreichskrieg).
+  set2_off_week: Nur Königs-Belobigung (kein Königreichskrieg).
   set2_won: 'Königreichskrieg gewonnen: Belohnung „König des Kampfes“ ebenfalls offen.'
-  set2_lost: 'Königreichskrieg verloren: Nur Königsempfehlung.'
-  set2_pending: Belohnung „König des Kampfes“ bei Sieg im Krieg am Samstag; der König verteilt sie nach dem Ergebnis.
+  set2_lost: 'Königreichskrieg verloren: Nur Königs-Belobigung.'
+  set2_pending: Belohnung „König des Kampfes“, wenn der Krieg am Samstag gewonnen wird; der König verteilt sie nach dem Ergebnis.
   rewards_open_until: Belohnungen für {week} offen bis Dienstag 23:59 GT. {set2}
   rewards_closed: Belohnungen sind geschlossen. Die nächste Öffnung ist am Freitag gegen 20:00 GT, nach dem Kapitol-Event.
   capitol_holder: KAPITOL-HALTER
-  current_holder: AKTUELLER KAPITOL-HALTER
+  current_holder: AKTUELLER KAPIOL-HALTER
   next_holder: NÄCHSTER KAPITOL-HALTER
   rank: 'Rang #{rank}'
   rank_override: 'Rang #{rank} (Überschrieben)'
-  rank_override_schedule: 'Rang #{rank} • Überschriebener Zeitplan'
+  rank_override_schedule: 'Rang #{rank} • Zeitplan überschrieben'
   captured_friday: Eingenommen am Freitag
   captures_today: Einnahmen heute
   captures_friday: Einnahmen am Freitag
+  garrison_title: Garnison
+  garrison_times_gt: "{from}–{to} GT"
+  garrison_live: Live
+  garrison_starts_in: Beginnt in {time}
+  garrison_now_pct: Jetzt · ~{pct}% · {time} übrig
+  garrison_done: Fertig
+  garrison_you: Du
+  garrison_captures: Einnahmen
+  garrison_leave_at: Verlassen bei {pct}%
+  garrison_to_full: Halten bis 100%
   cycle_progress: ZYKLUSFORTSCHRITT
   day_of_28: Tag {day} von 28 ({week})
   week_n: Woche {n}
   next_reset: NÄCHSTER RESET (00:00 GT)
-  next_kw: NÄCHSTE SCHLACHT (Königreichskrieg)
+  next_kw: NÄCHSTER KW-KAMPF
   saturday: Samstag
   today: HEUTE
-  none_this_week: Diese Woche keine
+  none_this_week: Nichts diese Woche
   upcoming: Bevorstehende Events
   times_shown: Zeiten werden in {gt} & deiner Ortszeit angezeigt
   gt_label: Game Time (UTC-2)
@@ -514,19 +605,52 @@ calendar:
   view_week: Woche
   view_cycle: Zyklus
   show_label: Event-Typen anzeigen
-  kind_server: Server
+  kind_kingdom: Königreich
   kind_alliance: Allianz
-  kind_war: Königreichskrieg
   kind_capitol: Kapitol
   this_week: Diese Woche
   last_week: Letzte Woche
   next_week: Nächste Woche
   prev_week: Vorherige Woche
-  next_week_aria: Folgewoche
+  next_week_aria: Folgende Woche
   this_cycle: Dieser Zyklus
   kvk_short: KvK {n}
   off_short: Aus
-  king_unknown: Wird beim Reset entschieden
+  king_unknown: Entscheidung beim Reset
+  badge_hold: KvK pausiert
+  badge_frozen: Kapitol eingefroren
+  badge_no_king: Noch kein König
+  pause_sub_kvk_off: "{name}. Der Königreichskrieg kehrt am {date} mit der Off-Week zurück."
+  pause_sub_kvk_w1: "{name}. Der Königreichskrieg kehrt am {date} mit Woche 1 zurück."
+  pause_sub_kvk_open: "{name}. Der Königreichskrieg ist bis auf Weiteres pausiert."
+  pause_sub_frozen: "{name}. Das Kapitol ist eingefroren bis {date}."
+  pause_sub_frozen_open: "{name}. Das Kapitol ist bis auf Weiteres eingefroren."
+  pause_sub_no_king: Das erste Kapitol-Event findet am {date} statt.
+  pause_sub_no_king_open: Kein König bis auf Weiteres.
+  king_until: König bis {date}
+  king_label: König
+  capitol_label: Kapitol
+  no_capture: Keine Einnahme
+  first_capture: Erste Einnahme {date}
+  kw_on_hold_until: Pausiert bis {date}
+  kw_on_hold: Pausiert
+  pause_kvk_title: KvK pausiert · {name}
+  pause_kvk_desc: Keine Königreichskrieg-Kämpfe oder Belohnung „König des Kampfes“. Das Kapitol wechselt wie üblich den Besitzer.
+  pause_kvk_desc_frozen: Keine Königreichskrieg-Kämpfe oder Belohnung „König des Kampfes“.
+  pause_frozen_title: Kapitol eingefroren · {who} bleibt König
+  pause_frozen_desc: Keine Einnahme oder Garnison. Der König kann weiterhin Truhen verteilen.
+  pause_no_king_desc: Keine Einnahme und keine Truhen, bis es einen König gibt.
+  pause_until: Bis {date}
+  pause_ongoing: Laufend
+  pause_holds: hält, keine Einnahme
+  king_corrected: 'Korrigiert durch einen Steward: {reason}'
+  pause_until_notice: Bis auf Weiteres
+  pause_stays_king: "{who} bleibt König"
+  pause_keeps_rotating: das Kapitol rotiert weiter
+  pause_cycle_until: "{name} · bis {date}"
+  pause_cycle_open: "{name} · bis auf Weiteres"
+  pause_next: Nächste
+  on_hold_short: Pausiert
   day_today: Heute
   day_tomorrow: Morgen
   day_yesterday: Gestern
@@ -536,14 +660,14 @@ calendar:
   now_line: Jetzt · {time} GT
   local_time: "{time} Ortszeit"
   until: bis {when} GT
-  happening_now: Findet jetzt statt · endet in {time}
+  happening_now: Gerade laufend · endet in {time}
   next_up: Als Nächstes · in {time}
   dur_m: "{m} Min."
   dur_h: "{h} Std."
   dur_hm: "{h} Std. {m} Min."
   dur_dh: "{d} T. {h} Std."
   ev_capture_title_open: Kapitol-Einnahme
-  ev_capture_desc_open: Die Plätze dieses Zyklus werden beim Reset entschieden.
+  ev_capture_desc_open: Die Sitze dieses Zyklus werden bei dessen Reset festgelegt.
   all_day: Ganztägig
   every_2_days: Alle 2 Tage
   weekly: Wöchentlich
@@ -551,24 +675,25 @@ calendar:
   edit: Bearbeiten
   delete: Löschen
   edit_events: Events bearbeiten
-  edit_done: "✓ Bearbeitung abgeschlossen"
+  edit_done: "✓ Bearbeitung beendet"
   add_event: Event hinzufügen
   ev_capture_title: Kapitol-Einnahme — {who}
-  ev_capture_desc: "{who} ({rank}) nimmt am Freitag das Kapitol ein."
-  ev_kw_title: Königreichskrieg-Schlacht
-  ev_kw_desc: Startet um 12:00 GT, endet meist gegen 14:00 GT. Ein Sieg öffnet zusätzlich zur Königsempfehlung die Belohnungstruhen für „König des Kampfes“.
+  ev_capture_desc: "{who} ({rank}) nimmt das Kapitol am Freitag ein."
+  ev_kw_title: Königreichskrieg-Kampf
+  ev_kw_desc: Beginnt um 12:00 GT, endet normalerweise gegen 14:00 GT. Ein Sieg schaltet neben der Königs-Belobigung auch die Truhen der Belohnung „König des Kampfes“ frei.
   ev_open_title: Belohnungen offen — {week}
-  ev_open_desc_kw: Königsempfehlung öffnet nach dem Kapitol-Event. Belohnung „König des Kampfes“ folgt bei Sieg im Königreichskrieg am Samstag; der König verteilt sie nach dem Ergebnis.
-  ev_open_desc: Königsempfehlung öffnet nach dem Kapitol-Event (diese Woche kein Königreichskrieg).
-  ev_close_title: Belohnungen schließen — {week}
-  ev_close_desc: 'Truhen laufen Mittwoch um 00:00 GT ab: Vorher alles verteilen.'
+  ev_open_desc_kw: Die Königs-Belobigung wird nach dem Kapitol-Event geöffnet. Die Belohnung „König des Kampfes“ folgt bei einem Sieg im Königreichskrieg am Samstag; der König verteilt sie nach dem Ergebnis.
+  ev_open_desc: Die Königs-Belobigung wird nach dem Kapitol-Event geöffnet (diese Woche kein Königreichskrieg).
+  ev_close_title: Belohnungen geschlossen — {week}
+  ev_close_desc: 'Truhen laufen am Mittwoch um 00:00 GT ab: verteile alles davor.'
 calendar_events:
-  reminder_hint: Im Alarm-Kanal deiner Allianz gepostet.
-  reminder_hint_server: Im Alarm-Kanal des NAP Discord gepostet, sowie in Allianzen, die zugestimmt haben.
-  reminder_no_channel: 'Deine Allianz hat noch keinen Alarm-Kanal: Nutze /registerbot in deinem Discord, damit Erinnerungen gepostet werden können.'
-  reminder_no_server_channel: Der NAP-Alarm-Kanal ist noch nicht eingerichtet (NAP_ALERT_CHANNEL_ID), daher können keine Server-Erinnerungen gepostet werden.
+  public_note: 'Events sind nicht privat: Jeder, der den Kalender für deine Allianz öffnet, kann sie lesen. Füge keine Passwörter, Codes oder privaten Links hinzu.'
+  reminder_hint: Im Alert-Kanal deiner Allianz gepostet.
+  reminder_hint_server: Im Alert-Kanal des NAP Discord und in Allianzen, die sich angemeldet haben, gepostet.
+  reminder_no_channel: 'Deine Allianz hat noch keinen Alert-Kanal: Führe /registerbot in deinem Discord aus, damit Erinnerungen gepostet werden können.'
+  reminder_no_server_channel: Der NAP Alert-Kanal ist noch nicht eingerichtet (NAP_ALERT_CHANNEL_ID), daher können keine Server-Erinnerungen gepostet werden.
   edit_heading: Event bearbeiten
-  scope_label: Wessen Events sollen verwaltet werden
+  scope_label: Dessen Events verwaltet werden sollen
   scope_server: Serverweite Events
   scope_alliance: "[{tag}] Events"
   save_changes: Änderungen speichern
@@ -577,7 +702,7 @@ calendar_events:
   create_operation: Operation erstellen
   kingdom_admin: KÖNIGREICH-ADMIN
   kingdom_desc: Server-Events verwalten
-  kingdom_heading: Königreich-Operation erstellen ([GLOBAL])
+  kingdom_heading: Königreichs-Operation erstellen ([GLOBAL])
   leadership: "[{tag}] FÜHRUNG"
   leadership_desc: "[{tag}] Events verwalten"
   alliance_heading: "[{tag}] Operation erstellen"
@@ -586,69 +711,102 @@ calendar_events:
   type_custom_hint: Leeres Formular
   duration_h: "{n}h"
   title: Event-Titel
-  title_example: z. B. Bienenstock-Verteidigungstraining oder Außenpostenangriff
+  title_example: z. B. Hive-Verteidigungsübung oder Außenposten-Angriff
   date: Startdatum (JJJJ-MM-TT)
   time: Game Time (HH:MM UTC-2)
-  time_hint: Server Game Time (wird auf 5-Minuten-Intervalle gerundet)
+  time_hint: Server Game Time (wird auf 5-Minuten-Schritte gerundet)
   duration: Dauer (Stunden)
   frequency: Häufigkeit
   once: Einmaliges Event (Wiederholt sich nicht)
   every_2_days: Wiederholt sich alle 2 Tage
-  weekly: Wiederholt sich wöchentlich (Gleicher Tag & Uhrzeit)
+  weekly: Wiederholt sich wöchentlich (Gleicher Tag & Zeit)
   alert_level: Discord-Erinnerung
-  remind_when: Wann soll es gepostet werden
-  remind_at_start: Wenn es beginnt
+  remind_when: Wann es gepostet werden soll
+  remind_at_start: Bei Start
   remind_minutes: "{n} Minuten vorher"
   remind_hour: 1 Stunde vorher
-  remind_when_hint: Erinnerungen werden alle 5 Minuten überprüft, daher kann sie ein paar Minuten früher eintreffen.
+  remind_when_hint: Erinnerungen werden alle 5 Minuten überprüft, daher kann sie ein paar Minuten früher ankommen.
   notify_off: Keine Erinnerung
-  notify_role: Allianz-Alarmrolle benachrichtigen
-  notify_custom: Bestimmte Rolle benachrichtigen
-  notify_everyone: "@everyone benachrichtigen"
-  notify_none: Posten ohne Benachrichtigung
-  role_id: Spezifische Rollen-ID
-  role_id_hint: "(nur für „Bestimmte Rolle benachrichtigen“)"
+  notify_role: Alert-Rolle der Allianz pingen
+  notify_custom: Bestimmte Rolle pingen
+  notify_everyone: "@everyone pingen"
+  notify_none: Posten ohne Ping
+  role_id: Bestimmte Rollen-ID
+  allow_optin: Allianzen erlauben, diese Erinnerung in ihrem eigenen Discord zu erhalten
+  allow_optin_hint: R4/R5 jeder Allianz entscheiden bei dem Event, ob es in ihrem Alert-Kanal gepostet wird und wen es pingt.
+  optin_button_off: Anmelden
+  optin_button_on: Angemeldet
+  optin_heading: Erinnerung in [{tag}]'s Discord
+  optin_intro: 'Poste die Erinnerung für dieses Event in [{tag}]''s Alert-Kanal und pinge:'
+  optin_ping_role: Unsere Alert-Rolle
+  optin_ping_custom: Eine bestimmte Rolle
+  optin_ping_everyone: "@everyone"
+  optin_ping_none: Niemanden (nur posten)
+  optin_from_register: "[{tag}] erhält die Erinnerung für jedes Server-Event (gewählt bei Registrierung mit /registerbot). Hier für dieses Event ändern."
+  optin_no_channel: "[{tag}] hat noch keinen Alert-Kanal: Führe zuerst /registerbot in deinem Discord aus."
+  optin_save_on: Diese Erinnerung erhalten
+  optin_save: Speichern
+  optin_stop: Diese Erinnerung stoppen
+  optin_failed: Konnte nicht gespeichert werden. Versuche es gleich nochmal.
+  kw_every_week: Jede Königreichskrieg-Woche
+  kw_locked_note: 'Der Königreichskrieg-Kampf folgt der Rotation: Tag, Zeit und Dauer sind fest und können nicht gelöscht werden. Ändere seine Beschreibung und Discord-Erinnerung; jeder Kampf der Königreichskrieg-Woche übernimmt diese.'
+  role_pick: Zu pingende Rolle
+  role_pick_choose: Wähle eine Rolle…
+  role_pick_loading: Lade die Server-Rollen…
+  role_pick_unavailable: Die Server-Rollen konnten nicht gelesen werden (ist der Bot auf dem Server?). Füge stattdessen die Rollen-ID ein.
+  role_pick_unknown: Eine Rolle, die nicht mehr auf dem Server ist ({id})
+  role_pick_needed: Wähle die zu pingende Rolle.
+  role_id_hint: "(nur für „Eine bestimmte Rolle pingen“)"
   role_id_title: Muss eine gültige 17-20-stellige Discord-Rollen-ID sein
   details: Anweisungen / Sammelpunkt
-  details_example: z. B. Versammlung bei Hive Alpha. R4s führen Rallies an. Voice-Chat aktiv.
+  details_example: z. B. Versammlung bei Hive Alpha. R4s führen Rallies. Voice-Chat aktiv.
   publish: Im Kalender veröffentlichen
   publishing: Wird veröffentlicht...
-  bad_time: Die Game Time muss in 5-Minuten-Intervallen angegeben werden (:00, :05, :10, etc.)
-  bad_role: Bitte gib eine gültige 17-20-stellige Discord-Rollen-ID für das benutzerdefinierte Alarmziel ein.
+  bad_time: Game Time muss in 5-Minuten-Schritten festgelegt werden (:00, :05, :10, etc.)
+  bad_role: Bitte gib eine gültige 17-20-stellige Discord-Rollen-ID für das benutzerdefinierte Alert-Ziel ein.
   save_failed: Speichern des Events fehlgeschlagen
   published: Operation erfolgreich veröffentlicht!
   delete_heading: Dieses Event löschen?
-  delete_repeats: 'Es wiederholt sich ({repeat}): Jede Wiederholung wird gelöscht, nicht nur diese eine.'
-  delete_final: Dies kann nicht rückgängig gemacht werden.
+  delete_repeats: 'Es wiederholt sich ({repeat}): Jede Wiederholung wird entfernt, nicht nur diese.'
+  delete_final: Das kann nicht rückgängig gemacht werden.
   delete_confirm: Löschen
   delete_failed: Löschen des Events fehlgeschlagen
   removed: Operation entfernt.
 kings_scheduler:
   title: Kapitol-Rotation
-  subtitle: Automatisierter Matchup-Verteidigungs- & Rückzahlungsplan
+  subtitle: Automatisierter Matchup-Verteidigungs- & Erstattungszeitplan
   overrides: 'Überschreibungen: {n}/2'
-  loading: Lade Live-Zeitplan...
-  off_week: Woche frei
+  loading: Live-Zeitplan wird geladen...
+  off_week: Off-Week
   week_fri: Woche {n} Fr
-  boss_window: Boss {n} Fenster
+  boss_window: Boss {n}-Fenster
   kvk_finale: KvK-Finale
   loot_one: "{n} Königstruhe"
   loot_other: "{n} Königstruhen"
   loot_border: 2 Königstruhen + Rahmen
   active: AKTIV
-  buyouts_title: Aktive Rückzahlung für Kriegsausfälle
+  overrides_off: 'Überschreibungen: aus'
+  loot_no_kob: Keine Belohnung „König des Kampfes“
+  loot_frozen: Hält · keine Einnahme
+  no_king: Kein König
+  overrides_held: Überschreibungen sind deaktiviert, während der Königreichskrieg pausiert ist.
+  overrides_held_note: Laufende Kriegskauf-Erstattungen werden weiterhin ausgezahlt.
+  week_held: 'Der Königreichskrieg ist in dieser Woche pausiert: keine Überschreibung möglich.'
+  week_corrected: Ein Steward hat festgelegt, wer Woche {n} hält; eine Überschreibung würde diese Woche ändern. Mache die Korrektur zuerst in den Steward-Tools rückgängig.
+  corrected_title: 'Korrigiert durch einen Steward: {reason}'
+  buyouts_title: Aktive Kriegskauf-Erstattung
   buyouts_count: "{n} Aktiv"
   installment: 'Auszahlung Woche {week}:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Reg.-Gold"
+  reg_gold: "+{n} Reg-Gold"
   kw_gold: "+{n} KW-Gold"
   paid: BEZAHLT
   pending: AUSSTEHEND
   beneficiary: 'Begünstigter:'
   threat: "(Bedrohung: {threat})"
   red_list: Rote Liste
-  wartime_buyout: Kriegsausfall-Abfindung
-  override_title: Zeitplan-Überschreibung deklarieren
+  wartime_buyout: Kriegskauf
+  override_title: Zeitplan-Überschreibung erklären
   override_help: Gefährlichen Server gescoutet? Gib die Server-ID des Gegners ein
   target_week: Ziel-KvK-Woche
   week1_option: Woche 1 Freitag (Boss 2 Matchup)
@@ -656,35 +814,35 @@ kings_scheduler:
   opponent: Gescouteter Gegner (Server)
   opponent_example: z.B. S94, S77
   disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Überprüfung an die Discord-Führung."
-  dispatch: Überschreibung prüfen & senden
+  dispatch: Überschreibung überprüfen & absenden
   already_scheduled: "{who} Keine Verteidigungs-Überschreibung erforderlich."
-  already_scheduled_who: WLO ist bereits für Woche {n} geplant.
-  step1: 'Schritt 1: Kalendertausch (0 Truhen Kosten)'
-  step1_text: WLO übernimmt {week} für die Königreichsverteidigung gegen {threat}.
+  defender_scheduled_who: "{ally} ist bereits für Woche {n} geplant."
+  step1: 'Schritt 1: Kalender-Tausch (0 Truhen-Kosten)'
+  defender_step1_text: "{ally} (die #1 Allianz) übernimmt {week} für die Königreichsverteidigung gegen {threat}."
   week_label: Woche {n}
   opponent_placeholder: "[Gegner]"
   week3_finale: 'Woche 3 Finale:'
   lose_nothing: "{ally} verliert 0 Truhen. {wlo} verliert 0 Truhen."
-  step2: 'Schritt 2: Kriegsausfall-Abfindung (Rückzahlung in 2 Raten)'
-  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits getauscht, daher setzt {ally} aus und erhält eine Abfindung mit Truhen:'
+  step2: 'Schritt 2: Kriegskauf (Erstattung in 2 Raten)'
+  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits gehandelt, daher setzt {ally} aus und erhält einen Kriegskauf mit Truhen:'
   second_override: zweite Verteidigungs-Überschreibung
   distribution: 'Verteilung Woche {n}:'
-  plus_gold: "+1 Reg.-Gold & +1 KW-Gold an [{tag}]"
+  plus_gold: "+1 Reguläres Gold & +1 KW-Gold an [{tag}]"
   buyout_perks: "{ally} verliert 2 Königstruhen, gewinnt 4 Goldtruhen. {wlo} gewinnt 2 Königstruhen, verliert 4 Goldtruhen."
-  proposal_buyout: Kriegsausfall-Abfindung deklarieren
-  proposal_swap: Verteidigungstausch deklarieren
-  sum_second: WLO 2. Verteidigungs-Überschreibung
-  sum_first: WLO 1. Verteidigungs-Überschreibung
+  proposal_buyout: Kriegskauf erklären
+  proposal_swap: Verteidigungs-Tausch erklären
+  defender_sum_second: "{ally} 2. Verteidigungs-Überschreibung"
+  defender_sum_first: "{ally} 1. Verteidigungs-Überschreibung"
   sum_vs: Woche {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Kriegsausfall-Abfindung ausgegeben"
+  sum_buyout_issued: "[{tag}] Kriegskauf ausgestellt"
   sum_four_gold: 4 Goldtruhen insgesamt
   sum_installment: 'Rate {i} (W{week}):'
-  sum_installment_chests: 1 Reg.-Gold + 1 KW-Gold
-  sum_swap: Kalendertausch
-  sum_swap_text: WLO übernimmt W{n} Freitag
-  sum_promoted: "[{tag}] Befördert zum Woche 3 Finale"
-  sum_promoted_text: "(2 Königstruhen + Buff-Item)"
-  sum_cost: 'WLO Allianz-Truhen-Kosten: 0'
+  sum_installment_chests: 1 Reg-Gold + 1 KW-Gold
+  sum_swap: Kalender-Tausch
+  defender_sum_swap_text: "{ally} übernimmt W{n} Freitag"
+  sum_promoted: "[{tag}] Aufgestiegen zum Woche 3 Finale"
+  sum_promoted_text: "(2 Königstruhen + Buff-Gegenstand)"
+  defender_sum_cost: "{ally} Allianz-Truhenkosten: 0"
 rewards_planner:
   host_week: Aktive Hosting-Woche
   planner_mode: Planer-Modus
@@ -720,73 +878,76 @@ event_presets:
   cheese_trap_title: Cheese-Falle
   cheese_trap_desc: Hilf dabei, den Käsedieb abzuwehren
 alliance_planner:
-  roster: 'NAP-Liste:'
+  roster: 'NAP-Mitgliederliste:'
   roster_loading: "-- Allianzen"
   nap_alliances: "{n} NAP-Allianzen"
   planner_mode: Planungsmodus
   submit_plan: Plan einreichen
-  tag_placeholder: TAG (z.B. WLO)
+  tag_placeholder: TAG (z. B. WLO)
   name_placeholder: Vollständiger Allianzname
-  add_contender: "+ Anwärter hinzufügen"
-  loading_standings: Lade Tabellenstand…
-  standings_failed: Tabellenstand konnte nicht geladen werden.
+  add_contender: "+ Kandidaten hinzufügen"
+  loading_standings: Lade Rangliste…
+  standings_failed: Die Rangliste konnte nicht geladen werden.
   protected_academy: Geschützte Akademie
   change_color: "[{tag}] Farbe ändern"
   academy_of: Akademie von [{tag}]
   formerly: ehemals [{tag}]
   link_academy: "+ Akademie verknüpfen"
-  nap_protected: NAP-geschützt
+  nap_protected: NAP geschützt
   show_details: Details anzeigen
   hide_details: Details ausblenden
-  stat_might: Stärke
+  stat_might: Macht
   stat_members: Mitglieder
   stat_level: Level {n}
   leaders: Anführer
   leader_overseer: Göttin
-  leader_militarist: Kriegsgott
+  leader_militarist: Gott des Krieges
   leader_diplomat: Diplomat
-  leader_recruiter: Anwerber
+  leader_recruiter: Rekrutierer
   tracker_credit_before: Abzeichen und Zahlen vom
   external: Extern
-  revoke_nap: NAP entziehen
+  revoke_nap: NAP widerrufen
   grant_nap: NAP gewähren
   remove_alliance: Allianz entfernen
-  academy_prompt: 'Exakten Allianz-Tag eingeben, um als Akademie unter [{tag}] zu verknüpfen (Groß-/Kleinschreibung beachten, z.B. RâvN oder râvn):'
-  academy_available: 'Verfügbar: {tags}'
-  academy_new: 'Oder neuen Akademie-Tag eingeben, um ihn zu erstellen:'
-  already_exists: Allianz [{tag}] existiert bereits unter exakt dieser Schreibweise.
-  no_changes: Keine Änderungen im aktuellen Stand erkannt.
-  proposal_title: NAP-Stand und Diplomatievorschlag einreichen
+  academy_prompt: Wähle die Allianz aus, die als Akademie unter [{tag}] verknüpft werden soll.
+  academy_title: Eine Akademie verknüpfen
+  academy_new: Gib das Kürzel der neuen Akademie genau so ein, wie es im Spiel geschrieben wird (z. B. RâvN oder râvn).
+  academy_other: Eine neue Akademie…
+  academy_placeholder: Tag, z. B. RâvN
+  academy_ok: Akademie verknüpfen
+  already_exists: Die Allianz [{tag}] existiert bereits mit dieser exakten Schreibweise.
+  no_changes: Keine Änderungen in der aktuellen Rangliste festgestellt.
+  proposal_title: NAP-Rangliste & Diplomatie-Vorschlag einreichen
   diff_rank: "{tag}: Rang {from} ➔ {to}"
-  diff_academy: "{tag}: Als Akademie von {parent} zugewiesen"
+  diff_academy: "{tag}: Zugewiesen als Akademie von {parent}"
   diff_nap: "{tag}: NAP-Status {status}"
   nap_status_protected: Geschützt
-  nap_status_revoked: Entzogen
-  diff_color: "{tag}: Farbe auf {color} aktualisiert"
+  nap_status_revoked: Widerrufen
+  diff_color: "{tag}: Farbe aktualisiert zu {color}"
   diff_added: "{added}: Rang #{rank} ({name})"
   added_tag: "[{tag}] hinzugefügt"
-  diff_removed: "{removed} aus dem Stand entfernt"
+  diff_removed: "{removed} aus der Rangliste"
   removed_tag: "[{tag}] entfernt"
-  diff_modified: "[{tag}] geändert"
+  diff_modified: "[{tag}] modifiziert"
   unknown: Unbekannt
 blacklist_planner:
-  players_title: Blacklist-Spieler
-  alliances_title: Blacklist-Allianzen
-  player_placeholder: Spieler-Name
+  players_title: Blackgelistete Spieler
+  alliances_title: Blackgelistete Allianzen
+  player_placeholder: Spieler-IGN
   alliance_placeholder: Allianz-TAG
   add: "+ Hinzufügen"
   edit: Blacklist bearbeiten
   stop_editing: Bearbeitung beenden
-  submit: Blacklist einreichen
-  loading: Wird geladen...
-  failed: Blacklist konnte nicht geladen werden.
+  submit: Blacklist übermitteln
+  loading: Wird geladen…
+  failed: Konnte die Blacklist nicht laden.
   no_players: Keine abtrünnigen Kommandanten auf der Blacklist.
   no_alliances: Keine feindlichen Allianzen auf der Blacklist.
-  added: "{name} zu deinem Plan hinzugefügt. Er ist noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
-  removed: "{name} aus deinem Plan entfernt. Er ist noch nicht gesendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
+  added: "{name} wurde deinem Plan hinzugefügt. Er ist noch nicht versendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
+  removed: "{name} wurde aus deinem Plan entfernt. Er ist noch nicht versendet: Drücke {submit} über der Blacklist, um ihn der Führung zur Genehmigung vorzulegen."
   duplicate: "{name} steht bereits auf der Blacklist."
   press_edit: Drücke zuerst {edit}.
-  add_failed: "{name} konnte nicht hinzugefügt werden: {error}"
+  add_failed: 'Konnte {name} nicht hinzufügen: {error}'
   no_changes: Keine Blacklist-Änderungen zum Senden.
   proposal_title: NAP-Blacklist-Vorschlag einreichen
   diff_add: "{add} {what} {name}"
@@ -796,14 +957,56 @@ blacklist_planner:
   what_alliance: Allianz
   what_player: Spieler
   sent: Blacklist-Vorschlag wurde auf Discord an die Führung gesendet. Er tritt in Kraft, sobald ein Steward ihn genehmigt.
+  id_placeholder: Spieler-ID (optional)
+  id_hint: 'Ihre In-Game-Spieler-ID. Die Seite folgt ihnen dann täglich, sodass ein neuer Name sie nicht versteckt. Die ID bleibt privat: Discord zeigt, wer es ist, nicht die Nummer.'
+  id_invalid: Eine Spieler-ID besteht aus 5 bis 15 Ziffern.
+  id_button: ID
+  id_title: Spieler-ID hinzufügen
+  id_change: Spieler-ID ändern
+  id_ask: 'Die In-Game-Spieler-ID von {name}. Sie bleibt privat: Der Vorschlag zeigt, wem die ID gehört, nicht die Nummer.'
+  id_ok: ID hinzufügen
+  id_added: 'Spieler-ID für {name} wurde deinem Plan hinzugefügt. Sie ist noch nicht versendet: Drücke {submit} über der Blacklist, um sie der Führung zur Genehmigung vorzulegen.'
+  id_pending: 'ID hinzugefügt: Mit deinem Vorschlag versendet'
+  seen_now: Jetzt {name} im Spiel
+  seen_same: Gleicher Name im Spiel
+  seen_missing: Nicht mehr im Spiel gefunden
+  diff_with_id: mit ihrer Spieler-ID
+  diff_id: Spieler-ID von {name} hinzufügen
+  aid_placeholder: Allianz-ID (optional)
+  aid_hint: Die Nummer der Allianz im Spiel. Wenn sie leer gelassen wird, findet die Seite sie über ihr Tag auf unserem Server. In beiden Fällen wird sie täglich verfolgt, sodass ein neues Tag sie nicht versteckt. Die ID bleibt privat.
+  aid_invalid: Eine Allianz-ID besteht aus 3 bis 10 Ziffern.
+  aid_title: Allianz-ID hinzufügen
+  aid_change: Allianz-ID ändern
+  aid_ask: 'Wie soll die Seite {tag} im Spiel finden? Ihre ID bleibt privat: Der Vorschlag zeigt die Allianz, nicht die Nummer.'
+  aid_by_tag: "{tag} über das Tag auf unserem Server finden"
+  aid_type: Allianz-ID eingeben…
+  aid_added: 'Allianz-ID für {name} wurde deinem Plan hinzugefügt. Sie ist noch nicht versendet: Drücke {submit} über der Blacklist, um sie der Führung zur Genehmigung vorzulegen.'
+  aid_by_tag_pending: Wird beim Senden über das Tag gefunden
+  seen_alliance_now: Jetzt {tag} im Spiel
+  seen_alliance_same: "{name} · {members} Mitglieder"
+  diff_with_aid: mit ihrer Allianz-ID
+  diff_aid: Allianz-ID von {name} hinzufügen
+  diff_aid_tag: "{name} im Spiel über das Tag finden"
+  st_online: Jetzt online
+  st_last_seen: Zuletzt gesehen {when}
+  st_show: "{name} auf der NAP-Gebietskarte anzeigen"
+  st_other_server: 'Server {server}: nicht auf unserer Karte'
+  st_refresh: Aktualisieren
+  st_refreshing: Frage das Spiel ab…
+  st_refresh_left: "{left} von {max} Aktualisierungen heute übrig"
+  st_refresh_wait: Nächste Aktualisierung in {minutes} Min
+  st_note: 'Nur Stewards: wo sie sind und wann sie zuletzt online waren, aus dem Spiel.'
+  st_refreshed: Habe das Spiel bezüglich {n} Spielern und Allianzen abgefragt.
+  st_nothing: 'Alle wurden in der letzten Stunde gelesen: nichts zu aktualisieren.'
+  st_failed: 'Konnte die Steward-Details nicht laden: {error}'
 map_planner:
   view: 'Ansicht:'
-  zoom_in: Vergrößern
-  zoom_out: Verkleinern
-  zoom_reset: Ganze Karte anzeigen
+  zoom_in: Heranzoomen
+  zoom_out: Herauszoomen
+  zoom_reset: Gesamte Karte zeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied finden (Name oder ID)...
-  members_loading: Mitglieder werden geladen...
+  members_loading: Lade deine Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen von {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
@@ -811,22 +1014,41 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Stärke
+  game_might: Macht
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
   nap_search: Spieler finden (Name, ID oder [TAG])...
-  nap_loading: NAP-Spieler werden geladen...
-  nap_refreshing: Frage das Spiel nach jeder NAP-Allianz ab...
+  nap_loading: Lade NAP-Spieler...
+  nap_refreshing: Frage das Spiel für jede NAP-Allianz ab...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren, um sie zu laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Zum Laden aktualisieren'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
-  nap_refresh_wait: 'Vor kurzem aktualisiert: erneut in {minutes} Min'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, einschließlich Großschreibung."
-  levels: Level
+  nap_refresh_wait: 'Vor einem Moment aktualisiert: wieder in {minutes} Min'
+  server_loading: Lade die Karte von Server {server}...
+  server_loading_unknown: Lade die Karte ihres Servers...
+  server_title: Server {server}
+  server_title_unknown: Ihr Server
+  server_player: "{name} bei X {x} · Y {y}"
+  server_members: "{n} Mitglieder von [{tag}] {name}"
+  server_alone: 'Nur {name}: ihre Allianz wird nicht angezeigt'
+  server_as_of: von {time}
+  server_lookups: "{used} von {max} Allianz-Abfragen heute verbraucht"
+  server_note_no_alliance: Sie sind in keiner Allianz.
+  server_note_alliance_not_found: Ihre Allianz wurde auf diesem Server nicht gefunden.
+  server_note_no_tracker: Allianzen können momentan nicht abgefragt werden.
+  server_note_lookups_used: 'Die heutigen Allianz-Abfragen sind aufgebraucht: versuche es morgen wieder.'
+  server_note_alliance_unavailable: 'Der Tracker hat nicht geantwortet: ihre Allianz wird nicht angezeigt.'
+  server_same_map: Wer dort welches Gebiet hält, ist nicht bekannt, daher zeigt die Karte Stufen an.
+  server_back: Zurück zu unserer Karte
+  spot_status: "{name} (blackgelistet) bei {x}, {y}"
+  spot_hide: Ausblenden
+  server_failed: 'Die Karte ihres Servers kann nicht angezeigt werden: {error}'
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag genau ein, inklusive Großbuchstaben."
+  levels: Stufen
   alliances: Allianzen
   resources: Ressourcen
   buff_summary: Buff-Zusammenfassung
@@ -834,53 +1056,64 @@ map_planner:
   close_buff_summary: Buff-Zusammenfassung schließen
   planner_mode: Planungsmodus
   override_label: 'Ändern zu:'
-  override_placeholder: Z. B. WLO
-  override_help: Gib ein Tag ein, um die Klick-Zuweisungen zu überschreiben. Leer lassen, um durchzuwechseln.
-  submit_plan: Plan absenden
+  override_placeholder: Z.B. WLO
+  override_help: Gib ein Tag ein, um Klick-Zuweisungen zu überschreiben. Leer lassen, um durchzuwechseln.
+  submit_plan: Plan übermitteln
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
   discard: Verwerfen
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
-  view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
-  plan_saved: Dein Plan wurde gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
+  discard_ok: Plan verwerfen
+  share_plan: Plan teilen
+  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planungsmodus.'
+  share_copied: 'Link kopiert: füge ihn in Discord oder eine Nachricht ein.'
+  share_copy_prompt: Link zum Plan kopieren
+  share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
+  share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
+  share_replace_ok: Geteilten Plan öffnen
+  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
+  share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
+  view_locked: Schalte den Planungsmodus aus, um die Ansicht zu ändern
+  plan_saved: Dein Plan wurde gespeichert ({n} Änderungen). Schalte den Planungsmodus ein, um fortzufahren.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
   grain: Getreide
   timber: Holz
   herbs: Kräuter
-  solid_gather: 'Durchgezogen: Sammeln'
-  stripe_output: 'Gestreift: Produktion'
-  level_unknown: Level --
-  level: Level {n}
+  solid_gather: 'Durchgehend: Sammeln'
+  stripe_output: 'Gestreift: Ertrag'
+  level_unknown: Stufe --
+  level: Stufe {n}
   hover: Fahre über ein Gebiet
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
   buff: 'Buff:'
-  none: Keine
+  none: Keiner
   no_active_buff: Kein aktiver Buff
   drawer_title: Allianz-Buff-Verteilung
-  drawer_subtitle: Dynamische Zählung basierend auf aktiven Karten-/Planungszuweisungen
+  drawer_subtitle: Dynamische Aufstellung basierend auf aktiver Karte / Plan-Zuweisungen
   no_claims: Keine Allianzen beanspruchen derzeit Gebiete.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
   col_alliance: Allianz
-  col_holdings: Besitzungen
+  col_holdings: Besitztümer
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
-  buff_grain_gathering: Getreide sammeln
-  buff_grain_output: Getreideproduktion
-  buff_timber_gathering: Holz sammeln
-  buff_timber_output: Holzproduktion
-  buff_herb_gathering: Kräuter sammeln
-  buff_herb_output: Kräuterproduktion
-  no_changes: Keine Änderungen in deinem Entwurf erkannt.
-  proposal_title: Kartengebietsvorschlag absenden
+  buff_grain_gathering: Getreidesammeln
+  buff_grain_output: Getreideertrag
+  buff_timber_gathering: Holzsammeln
+  buff_timber_output: Holzertrag
+  buff_herb_gathering: Kräutersammeln
+  buff_herb_output: Kräuterertrag
+  no_changes: Keine Änderungen in deinem Planentwurf erkannt.
+  proposal_title: Gebiets-Vorschlag für Karte einreichen
 proposals:
   title: Vorschlag einreichen
   close: Schließen
@@ -944,76 +1177,77 @@ image_review:
   done_approved: Genehmigt. Das Bild ist jetzt live und der Discord-Post wurde aktualisiert.
   done_rejected: Abgelehnt. Das Bild wurde gelöscht und der Discord-Post wurde aktualisiert.
 alliance_images:
-  title: Allianzbilder
+  title: Allianz-Bilder
   edit: Bilder bearbeiten
-  done: "✓ Bearbeitung abgeschlossen"
-  help: Füge ein Bild hinter die Capitol-Rotationskarte deiner Allianz und die NAP-Rangzeile sowie einen Rahmen für die Bilder deiner Mitglieder ein. Ein Steward prüft jedes einzelne, bevor es jemand anderes sieht.
-  rules: 'Verwende eigene Kunst deiner Allianz oder Kunst aus dem Spiel: keine Marken anderer Allianzen, nichts Anstößiges, keine persönlichen Informationen.'
-  left_today: "{left} von {max} Bildern heute noch für deine Allianz übrig."
+  done: "✓ Bearbeitung beendet"
+  help: Füge ein Bild hinter die Capitol-Rotationskarte deiner Allianz und die Zeile der NAP-Ränge ein, sowie einen Rahmen für die Bilder deiner Mitglieder. Ein Verwalter prüft jedes Bild, bevor es jemand anderes sieht.
+  rules: 'Nutze die eigenen Grafiken deiner Allianz oder In-Game-Grafiken: Kein Branding anderer Allianzen, nichts Anstößiges, keine persönlichen Informationen.'
+  left_today: "{left} von {max} Bildern heute für deine Allianz übrig."
   not_ready: Bild-Uploads sind noch nicht aktiviert.
   card: Capitol-Rotationskarte
-  wide: NAP-Ränge-Banner
+  wide: NAP-Rang-Banner
   frame: Allianz-Avatarrahmen
-  frame_spec: 'Ein Rahmen, der um die Bilder deiner Mitglieder auf dieser Seite gezeichnet wird. Erstelle ein quadratisches PNG mit transparentem Hintergrund, 380×380 Pixel (mindestens 190×190): Lass das mittlere Quadrat transparent (von 72 bis 308 Pixel, wie die eigenen Rahmen des Spiels) und dekoriere darum bis zu den Rändern. Ein bisschen Dekoration über der Mitte (z.B. eine Girlande) ist in Ordnung.'
+  frame_spec: 'Ein Rahmen um die Bilder deiner Mitglieder auf dieser Website. Erstelle ein quadratisches PNG mit transparentem Hintergrund, 380×380 Pixel (mindestens 190×190): Lass das mittlere Quadrat durchsichtig (von 72 bis 308 Pixeln, wie die Rahmen des Spiels) und verziere den Rand. Eine kleine Verzierung über der Mitte (z. B. eine Girlande) ist in Ordnung.'
   use_frame: Für unsere Mitglieder verwenden
-  use_frame_on: Wird überall auf der Seite um die Bilder der Mitglieder angezeigt, anstelle des einfachen Rahmens des Spiels. Mitglieder mit einem speziellen In-Game-Rahmen behalten ihren.
-  use_frame_all: Wird überall auf der Seite um jedes Bild der Mitglieder angezeigt, anstelle jedes In-Game-Rahmens, auch spezieller.
+  use_frame_on: Wird überall auf der Website um die Mitgliederbilder herum angezeigt, anstelle des einfachen Rahmens des Spiels. Mitglieder mit einem speziellen In-Game-Rahmen behalten ihren.
+  use_frame_all: Wird überall auf der Website um jedes Mitgliederbild herum angezeigt, anstelle jedes In-Game-Rahmens, auch spezieller.
   frame_all: Auch über speziellen Rahmen
-  use_frame_off: 'Aus: Mitglieder behalten ihre In-Game-Rahmen auf der Seite.'
-  frame_title: Avatarrahmen überprüfen
-  frame_check_ok: 'Sieht gut aus: die Mitte ist transparent. So wird er um die Bilder deiner Mitglieder aussehen.'
+  use_frame_off: 'Aus: Mitglieder behalten ihre In-Game-Rahmen auf der Website.'
+  frame_title: Avatarrahmen prüfen
+  frame_check_ok: 'Sieht richtig aus: Die Mitte ist durchsichtig. So wird es um die Bilder deiner Mitglieder aussehen.'
   frame_big: Groß
-  frame_roster: Kader
+  frame_roster: Mitgliederliste
   frame_lists: Listen
   frame_not_square: Ein Rahmen muss quadratisch sein; dieses Bild ist {width}×{height}.
   frame_too_small: Dieses Bild ist nur {width}×{height}. Ein Rahmen benötigt mindestens 190×190 Pixel (380×380 ist am besten).
-  frame_covers: 'Dieser Rahmen verdeckt etwa {percent}% der Mitte, wo die Bilder der Mitglieder angezeigt werden. Das ist in Ordnung, wenn es beabsichtigt ist (z.B. eine Girlande): Überprüfe die Vorschau unten, bevor du es sendest.'
-  frame_covers_most: 'Dieser Rahmen verdeckt etwa {percent}% der Mitte, sodass der Großteil des Bildes jedes Mitglieds verdeckt wäre. Überprüfe die Vorschau unten: sende es nur, wenn das so gewollt ist.'
-  frame_not_png: Ein Avatarrahmen muss ein PNG (oder WebP) mit transparentem Hintergrund sein. JPEG-Bilder können nicht transparent sein, daher würden sie die Bilder deiner Mitglieder verdecken.
-  frame_no_transparency: Dieses Bild hat keine transparenten Teile, daher würde es als festes Quadrat über den Bildern deiner Mitglieder erscheinen. Speichere es als PNG mit transparentem Hintergrund.
-  frame_empty: 'Dieses Bild ist fast vollständig transparent: es gibt keinen Rahmen anzuzeigen.'
-  frame_too_big: Dieser Rahmen ist {kb} KB groß, nachdem er gespeichert wurde; das Maximum sind 500 KB. Versuche es mit weniger Farben oder weniger feinen Details.
+  frame_covers: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, wo die Mitgliederbilder erscheinen. Das ist in Ordnung, wenn es so beabsichtigt ist (z. B. eine Girlande): Prüfe die Vorschau unten, bevor du es sendest.'
+  frame_covers_most: 'Dieser Rahmen bedeckt etwa {percent}% der Mitte, sodass ein Großteil des Mitgliederbildes verborgen wäre. Prüfe die Vorschau unten: Sende es nur, wenn das so gewollt ist.'
+  frame_not_png: Ein Avatarrahmen muss ein PNG (oder WebP) mit transparentem Hintergrund sein. JPEG-Bilder können nicht transparent sein und würden die Bilder der Mitglieder verdecken.
+  frame_no_transparency: Dieses Bild hat keine transparenten Teile, daher würde es als einfarbiges Quadrat über den Bildern der Mitglieder erscheinen. Speichere es als PNG mit transparentem Hintergrund.
+  frame_empty: 'Dieses Bild ist fast vollständig durchsichtig: Es gibt keinen Rahmen zu sehen.'
+  frame_too_big: Dieser Rahmen ist nach dem Speichern {kb} KB groß; das Maximum sind 500 KB. Versuche es mit weniger Farben oder weniger feinen Details.
   none: Noch kein Bild
   live: Live seit {when}
-  pending: Wartet seit {when} auf einen Steward
-  rejected: Abgelehnt am {when}
-  rejected_reason: 'Abgelehnt am {when}: „{reason}“'
+  pending: Wartet seit {when} auf einen Verwalter
+  rejected: Abgelehnt {when}
+  rejected_reason: 'Abgelehnt {when}: „{reason}“'
   expired: Nicht rechtzeitig geprüft ({when}). Sende es erneut.
   choose: Bild auswählen
   replace: Neues Bild auswählen
   remove: Entfernen
-  confirm_remove: "{slot} entfernen? Es verschwindet sofort für alle."
-  crop_title: "{slot} positionieren"
-  crop_help: Zum Bewegen ziehen. Zoomen durch Pinchen, Scrollen oder den Schieberegler. Nur das, was sich innerhalb des Rahmens befindet, wird gesendet.
+  confirm_remove: Den {slot} entfernen? Er verschwindet sofort für alle.
+  confirm_remove_ok: Entfernen
+  crop_title: Positioniere den {slot}
+  crop_help: Ziehen zum Bewegen. Zoomen mit Gesten, Scrollen oder Schieberegler. Nur der Inhalt innerhalb des Rahmens wird gesendet.
   zoom: Zoom
-  preview_title: Wie es aussehen wird
-  preview_phone: Handy
+  preview_title: So wird es aussehen
+  preview_phone: Telefon
   preview_desktop: Desktop
   preview_week: Woche 1 Fr
   preview_loot: 2 Königstruhen
-  preview_status: NAP-geschützt
+  preview_status: NAP geschützt
   send: Zur Prüfung senden
   save_live: Speichern (jetzt live)
   sending: Sende…
   cancel: Abbrechen
-  sent: Gesendet. Ein Steward wird es prüfen; es erscheint nach der Genehmigung.
+  sent: Gesendet. Ein Verwalter wird es prüfen; es erscheint nach der Genehmigung.
   not_image: Diese Datei ist kein Bild, das dieser Browser öffnen kann. Versuche ein JPEG oder PNG.
-  too_small: Dieses Bild ist ziemlich klein ({width}×{height}); es könnte unscharf wirken. Du kannst es trotzdem senden.
+  too_small: Das Bild ist ziemlich klein ({width}×{height}); es könnte unscharf aussehen. Du kannst es trotzdem senden.
   load_failed: Das Bild konnte nicht geöffnet werden.
 stats:
   title: NAP-Statistiken
   views_label: Was anzeigen
   view_growth: NAP-Wachstum
-  chart_hint: Tippe oder bewege die Maus über einen Tag, um ihn zu lesen
+  chart_hint: Tippe auf einen Tag oder bewege den Mauszeiger darüber, um ihn zu lesen
   view_players: Top-Spieler
   view_achievements: Erfolge
-  view_lookup: Spieler-Suche
+  view_lookup: Spielersuche
   growth_title: Allianz-Wachstum
   growth_members: "{n} Mitglieder"
-  growth_more: Mehr auf dem
+  growth_more: Mehr unter dem
   growth_link: Statistik-Tab
   lookup_search: Spielername...
-  lookup_hint: Nur NAP-Spieler aus dem täglichen Snapshot. Gib mindestens 2 Buchstaben des Namens ein.
+  lookup_hint: Nur NAP-Spieler, basierend auf dem täglichen Snapshot. Gib mindestens 2 Buchstaben ihres Namens ein.
   lookup_none: Kein NAP-Spieler gefunden.
   lookup_place: "#{place} von {of} NAP-Spielern nach Macht"
   lookup_kills: Kills
@@ -1021,15 +1255,15 @@ stats:
   lookup_week: Diese Woche
   lookup_month: Letzte 30 Tage
   lookup_kills_week: Kills diese Woche
-  lookup_history: Machtentwicklung im letzten Monat
+  lookup_history: Macht im letzten Monat
   ach_strongest: Mächtigste
   ach_gain_week: Größter Zuwachs diese Woche
-  ach_kills: Meiste Kills
-  ach_kills_week: Meiste Kills diese Woche
+  ach_kills: Die meisten Kills
+  ach_kills_week: Die meisten Kills diese Woche
   ach_climb_month: Größter Sanktuarium-Aufstieg diesen Monat
   ach_away: Abseits des Hives
-  ach_away_help: Meiste Tage diesen Monat mehr als 50 Kacheln vom Allianz-Hive entfernt (wo die meisten Mitglieder sind).
-  ach_none: Noch nicht genügend Tage gesammelt.
+  ach_away_help: An den meisten Tagen diesen Monat mehr als 50 Kacheln vom Hive der Allianz entfernt (wo sich die meisten Mitglieder aufhalten).
+  ach_none: Noch nicht genug Tage erfasst.
   value_kills: "{n} Kills"
   value_levels_one: "+1 Level"
   value_levels_other: "+{n} Level"
@@ -1041,11 +1275,13 @@ stats:
   list_month: Zuwachs diesen Monat
   filter_label: Allianz
   filter_all: Alle NAP-Allianzen
-  players_none: Noch keine Spieler zum Anzeigen vorhanden.
-  players_wait_week: Die wöchentlichen Zuwächse werden angezeigt, sobald ein Snapshot von vor diesem Montag gesammelt wurde.
-  players_wait_month: Die monatlichen Zuwächse werden angezeigt, sobald Daten für einen ganzen Monat gesammelt wurden.
-  players_as_of: Stand des Snapshots vor dem {date} Reset.
-  week_note: Wochen laufen von Montag bis Sonntag (Game Time); die wöchentlichen Rekorde beginnen jeden Montag von vorn.
+  filter_search: Allianz finden
+  filter_none: Keine Allianz gefunden
+  players_none: Noch keine Spieler zum Anzeigen.
+  players_wait_week: Die Zuwächse dieser Woche werden angezeigt, sobald ein Snapshot von vor diesem Montag erfasst wurde.
+  players_wait_month: Zuwächse über einen Monat werden angezeigt, sobald ein ganzer Monat an Daten gesammelt wurde.
+  players_as_of: Stand des Snapshots vor dem Reset am {date}.
+  week_note: Wochen laufen von Montag bis Sonntag (Game Time); die wöchentlichen Rekorde beginnen jeden Montag neu.
   col_player: Spieler
   col_gain: Zuwachs
   show_more: Alle {n} anzeigen
@@ -1053,125 +1289,582 @@ stats:
   range_week: 1 Woche
   range_month: 1 Monat
   range_all: Alle
-  loading: Statistiken laden...
+  loading: Statistiken werden geladen...
   failed: Statistiken können derzeit nicht geladen werden.
   collecting: Statistiken werden einmal täglich kurz vor dem täglichen Reset (00:00 GT) gesammelt. Die Diagramme füllen sich Tag für Tag.
-  since: Täglich gesammelt seit {date}.
-  one_day: 'Bisher nur ein Tag gesammelt: Das Diagramm beginnt, sobald zwei Tage vorliegen.'
+  since: Täglich erfasst seit {date}.
+  one_day: 'Bisher erst ein Tag erfasst: Das Diagramm beginnt, sobald zwei vorliegen.'
   col_alliance: Allianz
   col_might: Macht
   col_week: 7 Tage
   col_month: 30 Tage
   no_number: "—"
-  show_hide: Tippe auf eine Allianz, um ihre Linie anzuzeigen oder auszublenden.
-  credit_before: Zahlen von
+  show_hide: Tippe auf eine Allianz, um ihre Linie ein- oder auszublenden.
+  credit_before: Zahlen vom
 steward:
+  skins_title: Sanktuarium-Skins
+  skins_line: "{players} NAP-Spieler · {with_skin} mit Skin · {never} nie geprüft · {last_day} am letzten Tag geprüft · ältester Check vor {days} Tagen"
+  skins_night: 'Letzte Nacht ({day}): {used} von {budget} Lookups verbraucht.'
+  skins_no_night: Noch keine nächtliche Erfassung gelaufen.
   tidy_title: 'Allianz-IDs: Aufräumen'
-  tidy_help: 'Alles wird jetzt nach Allianz-ID gespeichert. Die Verschiebungen hinterließen {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien im Gist. Lösche sie, wenn du zufrieden bist: Der Gist behält seine früheren Revisionen. Die {stats} Stats-Backup-Dateien werden behalten (der Blob-Speicher hat keine Revisionen).'
+  tidy_help: 'Alles wird jetzt nach Allianz-ID gespeichert. Die Verschiebungen hinterlassen {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien im Gist. Lösche sie, sobald du zufrieden bist: Das Gist behält seine früheren Revisionen bei. Die {stats} Stats-Backup-Dateien bleiben erhalten (der Blob-Speicher hat keine Revisionen).'
   tidy_button: Backups löschen
-  tidy_confirm: Backups der Allianz-ID-Verschiebungen löschen?
-  tidy_done: 'Gelöscht: {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien. Die Stats-Backups wurden behalten.'
+  tidy_confirm: Die Backups der Allianz-ID-Verschiebungen löschen?
+  tidy_done: 'Gelöscht: {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien. Die Stats-Backups bleiben erhalten.'
   roster_title: Allianz-Einstellungen
-  roster_pick: Wähle eine Allianz zum Bearbeiten…
+  roster_pick: Allianz zum Bearbeiten wählen…
   roster_search: Allianz finden
   roster_off_map: von der Karte entfernt
   roster_retired: im Ruhestand
-  rename_help: Umbenennen ändert das Tag überall auf einmal (Historie, Events, Bilder, Dashboards und Stats bleiben erhalten). Öffentliche Seiten zeigen 30 Tage lang „ehemals [ALT]“ an.
+  rename_help: Das Umbenennen ändert das Tag überall gleichzeitig (Verlauf, Events, Bilder, Dashboards und Stats bleiben erhalten). Öffentliche Seiten zeigen 30 Tage lang "ehemals [ALT]" an.
   roster_was: war bis {until} [{tag}]
   rename_placeholder: Neues Tag
   tag_label: Tag
   name_label: Name
-  name_button: Name speichern
+  name_button: Namen speichern
   name_saved: Name gespeichert.
   images_title: Bilder
-  images_help: Deine Uploads hier gehen sofort live, ohne nachträgliche Prüfung. Eigene Uploads der Anführer kommen weiterhin zur Prüfung zu dir.
+  images_help: Deine Uploads hier gehen sofort live, ohne Überprüfung. Eigene Uploads der Anführer landen weiterhin zur Überprüfung bei dir.
   rename_button: Umbenennen
-  rename_confirm: "[{from}] in [{to}] umbenennen? Jede Seite zeigt sofort das neue Tag an."
-  rename_one_click: "[{old}] in [{now}] umbenennen"
+  rename_confirm: Umbenennen von [{from}] zu [{to}]? Jede Seite zeigt das neue Tag sofort an.
+  rename_one_click: Umbenennen von [{old}] zu [{now}]
   swap_title: 'Tags tauschen mit:'
   swap_button: Tags tauschen
   swap_confirm: Die Tags von [{a}] und [{b}] tauschen?
-  off_map_title: 'Von der Karte entfernt (im Allianzplaner):'
-  retire_button: In den Ruhestand
-  retire_confirm: "[{tag}] in den Ruhestand schicken? Es bleibt mit seiner Historie erhalten (Allianzen im Ruhestand, unten) und kann zurückgeholt werden."
+  off_map_title: 'Von der Karte entfernt (im Allianz-Planer):'
+  retire_button: In den Ruhestand versetzen
+  retire_confirm: "[{tag}] in den Ruhestand versetzen? Die Allianz bleibt mit ihrem Verlauf erhalten (Allianzen im Ruhestand, siehe unten) und kann zurückgeholt werden."
   retired_title: Allianzen im Ruhestand ({n})
   unretire_button: Zurückholen
   roster_saved: Gespeichert.
-  newtag: "{tag} ist neu auf der Karte. Ist es eine Allianz, die die Seite bereits kannte, umbenannt wurde oder zurück auf der Karte ist? Bis du antwortest, startet sie ohne deren Daten, und Mitglieder der alten Allianz werden gebeten, sich erneut anzumelden."
+  newtag: "{tag} ist neu auf der Karte. Handelt es sich um eine Allianz, die die Seite bereits kannte, die umbenannt wurde oder wieder auf der Karte ist? Bis du antwortest, startet sie ohne Daten, und Mitglieder der alten Allianz werden aufgefordert, sich erneut anzumelden."
   newtag_same: 'Gleiche Allianz wie:'
   newtag_new: Es ist eine neue Allianz
   newtag_link: Verknüpfen
   page_title: Steward-Tools
-  intro: 'Tools für Königreich-Stewards: Was auf dich wartet und eine Live-Spielersuche.'
+  intro: 'Tools für Königreich-Stewards: was auf dich wartet und eine Live-Spielersuche.'
   loading: Lade…
   sign_in: Mit Discord anmelden
   sign_in_needed: Melde dich mit Discord an, um die Steward-Tools zu öffnen.
   stewards_only: Nur Königreich-Stewards können die Steward-Tools öffnen.
   lookup_title: Spielersuche
-  lookup_help: 'Jeder Spieler, live aus dem Spiel: Allianz, Zahlen sowie frühere Namen und Allianzen. Gib eine Spieler-ID oder einen Namen ein, um die ID eines NAP-Spielers zu finden.'
-  lookup_placeholder: Spieler-ID oder der Name eines NAP-Spielers
+  lookup_help: 'Jeder Spieler, live aus dem Spiel: Allianz, Werte sowie frühere Namen und Allianzen. Gib eine Spieler-ID ein oder einen Namen, um die ID eines NAP-Spielers zu finden.'
+  lookup_placeholder: Spieler-ID oder ein Name eines NAP-Spielers
   lookup_go: Suchen
-  lookup_id_needed: Gib eine Spieler-ID ein (die Nummer auf dem Profil) oder wähle einen NAP-Spieler aus den gefundenen Namen.
-  lookups_left: "{left} von {max} Live-Suchen heute noch übrig (geteilt von allen Stewards)."
-  looking: Frage das Spiel…
-  name_none: Kein NAP-Spieler mit diesem Namen. Für andere verwende bitte deren Spieler-ID.
+  lookup_id_needed: Gib eine Spieler-ID ein (die Nummer im Profil) oder wähle einen NAP-Spieler aus den gefundenen Namen.
+  lookups_left: "{left} von {max} Live-Lookups heute übrig (geteilt von allen Stewards)."
+  looking: Frage das Spiel ab…
+  name_none: Kein NAP-Spieler mit diesem Namen. Für alle anderen benutze die Spieler-ID.
   no_alliance: Keine Allianz
   server: Server {n}
   online: Jetzt online
   last_seen: Zuletzt gesehen {when}
   shielded: Schild aktiv
-  might: Stärke
+  might: Macht
   kills: Kills
   sanctuary: Sanktuarium
   vip: VIP
   position: Position (X, Y)
   language: Sprache
-  ranks: 'Königreich-Ränge: #{might} Stärke · #{kills} Kills · #{heroes} Helden'
+  ranks: 'Königreich-Ränge: #{might} Macht · #{kills} Kills · #{heroes} Helden'
   history_title: Namen und Allianzen
-  history_none: Keine früheren Namen oder Allianzen gesehen.
+  history_none: Keine früheren Namen oder Allianzen gefunden.
   seen_from: seit {when}
-  first_seen: Vom Tracker erstmals gesehen am {when}.
-  renamed: "{old} heißt jetzt {now} im Spiel. Es wird weiterhin (durch Stats und das Top-4-Rennen) anhand der Spielernummer gemessen, aber die Seite nennt es weiterhin {old}."
-  renamed_fix: Im Allianzplaner umbenennen
-  test_copy: "🧪 Testseite: Die Daten wurden am {when} von der Live-Seite kopiert (/devupdate auf Discord erstellt eine frische Kopie)."
-  test_copy_none: "🧪 Testseite: Die Daten wurden noch nicht von der Live-Seite kopiert. Führe /devupdate auf Discord für eine frische Kopie aus."
-  mismatch: "{tag} antwortet im Spiel jetzt mit einer anderen Allianz: {got}. Die Seite misst die als {tag} bekannte Allianz ({known}) weiterhin anhand der internen Spielernummer und zählt die neue nicht als diese."
-  mismatch_relink: 'Es ist dieselbe Allianz: neu verknüpfen'
-  mismatch_relink_help: Nur wenn {got} wirklich die Allianz ist, die die Seite meint (die erste Verknüpfung war falsch oder das Spiel hat sie neu nummeriert). In den Ruhestand schicken oder Umbenennen erfordern spätere Schritte.
-  unfound: "{tag} wurde im Spiel nicht gefunden und wird daher nicht gemessen (Stats und Top-4-Rennen). Wenn das Tag im Spiel geändert wurde, gib das neue ein und die Seite wird es verfolgen."
+  first_seen: Vom Tracker erstmals gesehen {when}.
+  renamed: "{old} heißt jetzt {now} im Spiel. Die Allianz wird weiterhin (für Stats und das Top-4-Rennen) über die Spielnummer gemessen, aber die Seite nennt sie weiterhin {old}."
+  renamed_fix: Im Allianz-Planer umbenennen
+  test_copy: "🧪 Test-Seite: ihre Daten wurden am {when} von der Live-Seite kopiert (/devupdate in Discord erstellt eine neue Kopie)."
+  test_copy_none: "🧪 Test-Seite: ihre Daten wurden noch nicht von der Live-Seite kopiert. Führe /devupdate in Discord für eine neue Kopie aus."
+  mismatch: "{tag} antwortet im Spiel jetzt mit einer anderen Allianz: {got}. Die Seite misst die als {tag} bekannte Allianz ({known}) weiterhin über ihre Spielnummer und zählt die neue nicht als diese."
+  mismatch_relink: 'Es ist die gleiche Allianz: neu verknüpfen'
+  mismatch_relink_help: Nur wenn {got} wirklich die Allianz ist, die die Seite meint (die erste Verknüpfung war falsch oder das Spiel hat die Nummer geändert). Ruhestand oder Umbenennung erfordern spätere Schritte.
+  unfound: "{tag} wurde im Spiel nicht gefunden und wird daher nicht gemessen (Stats und Top-4-Rennen). Wenn sie ihr Tag im Spiel geändert hat, gib das neue ein und die Seite wird ihr folgen."
   unfound_now: Ihr Tag im Spiel jetzt
-  unfound_placeholder: z.B. Arch
+  unfound_placeholder: z. B. Arch
   unfound_link: Verknüpfen
-  unfound_checking: Prüfe mit dem Spiel…
-  unfound_left: "{left} von {max} Verknüpfungen heute noch übrig (jede fragt das Spiel einmal ab)"
-  pending_title: Wartet auf Prüfung
-  pending_none: Keine Allianzbilder warten auf Prüfung.
+  unfound_checking: Prüfe mit dem Spiel...
+  unfound_left: "{left} von {max} Verknüpfungen heute übrig (jede fragt das Spiel einmal ab)"
+  pending_title: Wartet auf Überprüfung
+  pending_none: Keine Allianz-Bilder warten.
   sent_by: Gesendet von {name}, {when}
   race_title: Top-4-Rennen
   race_none: Noch kein Rennen gemessen.
   race_progress: "{n} von 3 Duell-Tagen bisher gemessen."
-  race_finished: 'Alle 3 Tage gemessen: Die Ergebnisse sind in der NAP-Führung.'
+  race_finished: 'Alle 3 Tage gemessen: Ergebnisse sind in der NAP-Führung.'
   race_missing: 'Nicht gemessen: {tags}'
   race_more: Vollständige Tabelle auf der Regelseite
   quota_title: Tracker-Anfragen
-  quota_help: Der Last Asylum Tracker erlaubt 1.000 Anfragen pro Tag, beginnend um 00:00 UTC. Die Zahl unten ist die aktuellste, die der Tracker der Seite gegeben hat, daher kostet die Anzeige nichts; eine Prüfung jetzt kostet eine Anfrage.
+  quota_help: Der Last Asylum Tracker erlaubt 1.000 Anfragen pro Tag, beginnend um 00:00 UTC. Die Zahl unten ist der letzte Stand des Trackers für die Seite; das Anzeigen kostet nichts; ein Check jetzt kostet eine Anfrage.
   quota_check: Jetzt prüfen
-  quota_used: heute verbraucht
+  quota_used: heute verwendet
   quota_failed: Der Tracker konnte nicht erreicht werden.
   quota_as_of: Stand {when}
-  quota_none: Die Seite hat den Tracker heute noch nichts gefragt.
+  quota_none: Die Seite hat heute noch keine Anfragen an den Tracker gestellt.
   quota_resets: Startet erneut in {time}
   usage_title: Was sie verbraucht hat
   usage_automation: Automatisierung
   usage_automation_help: Täglicher Stats-Snapshot und Top-4-Rennen
   usage_alliance: Allianz-Tools
-  usage_alliance_help: Dashboards, Kader, Nominierungen
+  usage_alliance_help: Dashboards, Roster, Nominierungen
   usage_public: Öffentliche Seiten
-  usage_public_help: Stand-Karten auf der Allianz-Seite
+  usage_public_help: Standings-Cards auf der Allianz-Seite
   usage_steward: Steward-Tools
-  usage_steward_help: Spielersuche, Karten-Aktualisierungen und Nutzungsprüfungen
+  usage_steward_help: Spielersuche, Karten-Aktualisierungen und Nutzungs-Checks
+  usage_migration: Migrations-Tool
+  usage_migration_help: Bewerbungen und Blacklist-Lookups
   usage_other: Sonstiges
-  usage_other_help: Alles ohne Beschriftung
-  usage_unrecorded: Nicht aufgezeichnet
-  usage_unrecorded_help: Vom Tracker gezählt, hier noch nicht gespeichert (jeder Server speichert alle paar Minuten)
+  usage_other_help: Alles ohne Label
+  usage_unrecorded: Nicht erfasst
+  usage_unrecorded_help: Vom Tracker gezählt, aber noch nicht hier gespeichert (jeder Server speichert alle paar Minuten)
   usage_none: Heute noch keine Anfragen notiert.
+sheet_list:
+  intro: Zeige der Seite, wo die Liste in deinem Google Sheet (freigegeben als "Jeder mit dem Link kann ansehen") liegt. Sie wird für das nächste Mal gespeichert.
+  link_label: Google Sheet-Link
+  open: Sheet öffnen
+  not_sheet: Füge den Link zu einem Google Sheet ein (https://docs.google.com/spreadsheets/…).
+  finding_tabs: Suche die Tabs des Sheets…
+  loading: Lade…
+  tab: Tab
+  grid_help: Ziehe über die Liste, inklusive der Kopfzeile. Auf dem Handy tippe auf die erste Zelle, dann auf die letzte.
+  tap_second: Tippe jetzt auf die gegenüberliegende Ecke der Liste.
+  grid_more: Nur die ersten 200 Zeilen und 60 Spalten werden hier angezeigt.
+  duel_tools: 'Habe Duell-Tools-Tab "{tab}" gefunden: er ist für dich ausgewählt. Drücke "Diese Liste verwenden", wenn er richtig aussieht.'
+  range: 'Zellen: {range}'
+  to_bottom: Weiter bis zum Ende des Sheets lesen (für eine wachsende Liste)
+  role_name: Namen
+  role_id: Spieler-IDs
+  role_score: Ergebnisse
+  role_points: Punkte
+  none: "— keine —"
+  preview: 'Die ersten Spieler darin:'
+  no_rows: Noch keine Namen unter den Überschriften.
+  use: Diese Liste verwenden
+  saving: Prüfe die Liste mit Google…
+  pick_first: Ziehe zuerst über die Liste im Raster.
+  extras: 'Andere anzuzeigende Spalten (bis zu {max}):'
+  extras_full: Höchstens {max} weitere Spalten.
+  change: Wo die Liste in deinem Sheet ist
+  linked: "{tab}, Zellen {range}"
+user_dashboard:
+  link_fills: Gleiche Füllung für alle
+  appearance_about: 'Zweiteilig, beides wird auf diesem Gerät gespeichert. Das Website-Design färbt jede Seite ein und ändert sich sofort. Tasten & Schalter bestimmt das Aussehen der Steuerelemente selbst: ihre Farbe und die animierte Füllung, wenn sie eingeschaltet sind; drücke Speichern, um es zu behalten.'
+  appearance_about_account: 'Zweiteilig, beides wird in deinem Konto gespeichert, damit es dich auf anderen Geräten und in der Discord Activity begleitet. Das Website-Design färbt jede Seite ein und ändert sich sofort. Tasten & Schalter bestimmt das Aussehen der Steuerelemente selbst: ihre Farbe und die animierte Füllung, wenn sie eingeschaltet sind; drücke Speichern, um es zu behalten.'
+  group_theme: Website-Design
+  group_style: Tasten & Schalter
+  style_note: Wie Schalter, Umschalter, Tasten und Reiter aussehen, wenn sie eingeschaltet sind. Die Farbe gilt für alle; entsperre die Füllung, um jedem eine eigene zu geben.
+  seasonal_short: Dekorationen und Themen für Weihnachten, Halloween und andere Saisons.
+  season_preview_short: Zeigt eine Saison nur in diesem Reiter. Drücke Stopp, um sie zu beenden.
+  paint_match_theme: Design anpassen
+  paint_match_note: Verwendet die Farben deines Designs. Ausschalten, um ein anderes zu wählen.
+  page_title: Benutzer-Dashboard
+  intro: Deine eigenen Einstellungen für die Website, gespeichert auf diesem Gerät.
+  sign_in_needed: Melde dich mit Discord an, um dein Dashboard zu sehen.
+  sign_in: Mit Discord anmelden
+  appearance: Erscheinungsbild
+  fold_show: Anzeigen
+  fold_hide: Ausblenden
+  seasonal_themes: Saisonale Themen
+  season_preview: Saisonvorschau
+  season_preview_off: Keine
+  season_preview_badge: 'Saisonvorschau: {season}'
+  season_preview_stop: Stopp
+  season_christmas: Weihnachten
+  season_newyear: Silvester
+  season_halloween: Halloween
+  season_anniversary: Server-Jubiläum
+  season_lunar: Mond-Neujahr
+  season_easter: Ostern
+  try_it: Ausprobieren
+  fill: Füllung
+  colour: Farbe
+  theme: Design
+  theme_note: Die Farben der Website. Änderungen treten sofort auf diesem Gerät in Kraft.
+  theme_seasonal: Saisonal
+  theme_seasonal_none: 'Keine Saison aktiv: Bis zur nächsten wird dein alltägliches Design verwendet.'
+  theme_custom: Benutzerdefiniert
+  theme_custom_none: 'Du hast noch keine Palette erstellt: Bis dahin wird dein alltägliches Design verwendet.'
+  pal_new: Neue Palette
+  pal_edit_named: "{name} bearbeiten"
+  pal_editor_new: Neue Palette
+  pal_editor_edit: Palette bearbeiten
+  pal_preview_note: Die ganze Seite zeigt deine Palette während der Bearbeitung. Behalte bis zu 3.
+  pal_preview_note_paint: Die Schalter, Ausprobieren und die Füllungen zeigen deine Palette während der Bearbeitung. Behalte bis zu 3.
+  pal_for_theme: Palette speichern macht sie zu deinem Design.
+  pal_for_paint: Palette speichern macht sie zur Farbe deiner Schalter; drücke danach unten auf Speichern, um sie zu behalten.
+  pal_for_edit: Palette speichern aktualisiert sie überall, wo du sie verwendest.
+  pal_name: Name
+  pal_name_default: Meine Palette {n}
+  pal_start: Starten mit
+  pal_start_pick: Wähle ein Design…
+  pal_main: Haupt
+  pal_main_hint: Tasten, Links und Leuchten
+  pal_bg: Hintergrund
+  pal_bg_hint: Die Seite hinter allem
+  pal_card: Karte
+  pal_card_hint: Karten und Panels; Auto folgt dem Hintergrund
+  pal_card_auto: Auto
+  pal_card_auto_hint: Folge dem Hintergrund
+  pal_hi: Hervorhebung
+  pal_hi_hint: Schalter-Hervorhebungen und Überschriften bei starker Farbe
+  pal_trim: Rahmen
+  pal_trim_hint: Schalter-Rahmen sowie Linien und Ränder der Seite
+  pal_bg_dark: 'Hintergründe bleiben dunkel, damit der Text gut lesbar bleibt: dieser wird als {hex} angezeigt.'
+  pal_card_dark: 'Karten bleiben ebenfalls dunkel: diese wird als {hex} angezeigt.'
+  pal_tones: Tonfolge
+  pal_tones_note: 'Welche Farbe wo in den Schalter-Füllungen landet. Bei Geschenken: 1 ist die Box, 2 die Schleife, 3 das Band. Der Verlauf verläuft von 2 oben zu 1 unten.'
+  pal_slot_1: Box
+  pal_slot_2: Schleife
+  pal_slot_3: Band
+  pal_swap: "{a} und {b} tauschen"
+  pal_gradient: Verlauf
+  pal_save: Palette speichern
+  pal_cancel: Abbrechen
+  pal_delete: Löschen
+  pal_delete_confirm: Endgültig löschen?
+  theme_default: Plague
+  theme_sanctuary: Sanktuarium
+  theme_miasma: Miasma
+  theme_frost: Frost
+  theme_holly: Stechpalme
+  theme_candy: Zuckerstange
+  theme_champagne: Champagner
+  theme_midnight: Mitternacht
+  theme_silver: Silber
+  theme_halloween: Kürbis
+  theme_toxic: Toxisch
+  theme_void: Leere
+  theme_lunar: Rot & Gold
+  theme_jade: Jade
+  theme_lantern: Laterne
+  theme_easter: Morgendämmerung
+  theme_spring: Frühling
+  theme_blossom: Blüte
+  default: Standard
+  reset: Standard
+  saved: Auf diesem Gerät gespeichert.
+  not_saved: Dieser Browser hat das Speichern nicht erlaubt.
+  fx_still: Still
+  fx_bubbles: Blasen
+  fx_heartbeat: Herzschlag
+  fx_settle: Absetzend
+  fx_filament: Laternenfaden
+  fx_arc: Live-Bogen
+  fx_waves: Wellen
+  fx_tide: Gezeiten
+  fx_calm: Ruhige Oberfläche
+  fx_ripple: Welliges Licht
+  fx_deep: Tiefes Wasser
+  fx_caustic: Kaustiken
+  fx_sweep: Lichtschwenk
+  fx_seasonal: Saisonal
+  fx_flame_flow: Druckfeuer
+  fx_smoke_flow: Druckrauch
+  fx_ember_swirl: Wirbelnde Glut
+  fx_flurry: Sanftes Gestöber
+  fx_blizzard: Schneesturm
+  fx_crystal: Frostkristall
+  fx_drift: Pulverschnee
+  fx_radar: Radar-Ping
+  fx_spores: Pestsporen
+  fx_static: Radiostatisches Rauschen
+  fx_molten: Geschmolzen
+  fx_ashfall: Ascheregen
+  group_fire: Feuer & Rauch
+  group_tactical: Taktik & Pest
+  group_energy: Energie & Puls
+  group_snow: Schnee & Winter
+  group_water: Grundlagen & Wasser
+  paint_seasonal: Saisonal
+  paint_custom: Benutzerdefiniert
+  paint_custom_none: 'Du hast noch keine Palette erstellt: erstelle eine, um die Schalter damit einzufärben.'
+  paint_match: Seitenanpassung
+  paint_plague: Pest
+  paint_sanctuary: Sanktuarium
+  paint_miasma: Miasma
+  paint_switch_only: Nur Schalter
+  seasonal_none: Keine Saison aktiv. Bis zur nächsten zeigt Saisonal den schlichten Look.
+  fx_presents: Geschenke
+  fx_xmas_crystal: Frostkristall
+  fx_xmas_flurry: Sanftes Gestöber
+  fx_fairy_lights: Lichterkette
+  fx_snowdrift: Schneewehe
+  fx_baubles: Weihnachtskugeln
+  fx_ny_bubbles: Blasen
+  fx_confetti: Konfetti
+  fx_glitter: Glitzer
+  fx_streamers: Luftschlangen
+  fx_stars: Sterne
+  fx_candy: Zuckerstreifen
+  fx_fireworks: Feuerwerk
+  fx_bats: Fledermäuse
+  fx_pumpkins: Kürbisse
+  fx_webs: Spinnweben
+  fx_lanterns: Laternen
+  fx_hanging_lanterns: Hängende Laternen
+  fx_firecrackers: Feuerwerkskörper
+  fx_red_envelopes: Rote Umschläge
+  fx_gold_coins: Goldmünzen
+  fx_plum_blossom: Pflaumenblüte
+  fx_dragon_dance: Drachentanz
+  fx_eggs: Eier
+  fx_petals: Blüte
+  paint_season_holly: Stechpalme
+  paint_season_candy: Zuckerstange
+  paint_season_newyear: Champagner
+  paint_season_midnight: Mitternacht
+  paint_season_halloween: Kürbisnacht
+  paint_season_lunar: Rot & Gold
+  paint_season_jade: Jade
+  paint_season_easter: Morgendämmerung
+  paint_season_spring: Frühling
+  paint_season_blossom: Blüte
+  paint_grad: Verlauf
+  paint_light: Design hell
+  paint_dark: Design dunkel
+  paint_white: Weiß
+  paint_blue: Bogen-Blau
+  paint_blood: Blutrot
+  paint_ember: Glut-Orange
+  paint_smoke: Asche & Rauch
+  paint_frost_blue: Frostblau
+  paint_silver: Eissilber
+  paint_toxic: Toxisch
+  paint_lantern: Laternen-Gold
+  paint_phosphor: Phosphor
+  paint_void: Leeren-Violett
+  element_label: Element
+  el_switch: Schalter
+  el_toggle: Toolbar-Umschalter
+  el_primary: Primäre Tasten
+  el_nav: Untere Navigation
+  el_pill: Konto-Pille
+  save: Speichern
+  unsaved: Nicht gespeicherte Änderungen
+  update_default: Standard aktualisieren
+  updating_default: Aktualisiere Standard…
+  default_updated: Website-Standard aktualisiert.
+  default_update_failed: Website-Standard konnte nicht aktualisiert werden.
+migration:
+  title: Servermigration
+  intro: Spieler, die sich für unseren Server bewerben, und Spieler, die nicht willkommen sind. Jede Tabelle liest ein Google Sheet von dir und ergänzt jedes Spielerdetail vom Last Asylum Tracker. Es aktualisiert sich täglich von selbst.
+  usage: 'Tracker-Anfragen durch dieses Tool heute: {used} von {max}.'
+  no_tracker: Der Last Asylum Tracker ist hier nicht eingerichtet, daher können Spieler nicht gesucht werden.
+  loading: Lade…
+  table_applications: Bewerbungen
+  table_blacklist: Blacklist
+  players_one: "{count} Spieler"
+  players_other: "{count} Spieler"
+  not_linked: noch kein Sheet
+  link_intro: 'Verknüpfe das Sheet, aus dem diese Tabelle stammt: Wähle den Reiter und die Zellen, die Namensspalte und die Spieler-ID-Spalte (Spieler werden per ID gesucht), dann wähle weitere Spalten zum Anzeigen, wie Notizen oder akzeptiert/abgelehnt. Bis zu {max} Spieler.'
+  search: Namen, IDs, Notizen durchsuchen…
+  refresh: Aktualisieren
+  settings: Sheet & Spalten
+  status: Sheet "{tab}" {range} · gelesen {sheet} · Spieler gesucht {players}
+  refresh_left_one: "{count} Aktualisierung heute übrig"
+  refresh_left_other: "{count} Aktualisierungen heute übrig"
+  refresh_none_left: keine Aktualisierungen heute übrig
+  refresh_at: nächste Aktualisierung ab {time}
+  refresh_running: aktualisiere…
+  sheet_error: 'Das Sheet konnte nicht gelesen werden, daher wird die letzte Kopie angezeigt: {error}'
+  looking_up: Lese Sheet und suche Spieler…
+  looking_up_left_one: Suche Spieler… {count} übrig.
+  looking_up_left_other: Suche Spieler… {count} übrig.
+  looking_up_stopped_one: 'Gestoppt: {count} Spieler nicht gesucht (das tägliche Limit des Trackers ist erreicht oder er ist ausgelastet). Die tägliche Aktualisierung holt sie nach.'
+  looking_up_stopped_other: 'Gestoppt: {count} Spieler nicht gesucht (das tägliche Limit des Trackers ist erreicht oder er ist ausgelastet). Die tägliche Aktualisierung holt sie nach.'
+  looked_up: Auf dem neuesten Stand.
+  player: Spieler
+  warn_no_id: Keine ID im Sheet
+  warn_not_found: ID im Spiel nicht gefunden
+  not_read: Noch nicht gesucht
+  no_alliance: Keine Allianz
+  online: Online
+  none_match: Keine Spieler passen.
+  no_rows: Noch keine Spieler im Sheet.
+  sheet_title: Sheet
+  sheet_now: '"{tab}", Zellen {range} · verknüpft von {by}, {when}'
+  sheet_change: Sheet oder Spalten ändern
+  sheet_unlink: Verknüpfung aufheben
+  unlink_confirm: Verknüpfung zum {table}-Sheet aufheben? Die Tabelle wird geleert und nicht mehr geteilt; das Sheet selbst wird nicht berührt.
+  columns_title: Spalten
+  columns_help: Sortiere die Spalten der Tabelle. Wenn 'Offiziere' ausgewählt ist, wird eine Spalte für Offiziere der geteilten Allianzen angezeigt; der Rest bleibt für Stewards.
+  always_first: immer zuerst
+  from_sheet: Sheet
+  officers: Offiziere
+  officers_help: Zeige diese Spalte Offizieren, wenn die Tabelle geteilt wird
+  move_up: Nach oben
+  move_down: Nach unten
+  remove: Spalte entfernen
+  add_column: Spalte hinzufügen
+  add_pick: Wählen…
+  save_columns: Spalten speichern
+  undo_columns: Änderungen rückgängig
+  columns_saved: Spalten gespeichert.
+  f_id: Spieler-ID
+  f_sheetName: Name im Sheet
+  f_alliance: Allianz
+  f_server: Server
+  f_power: Kampfkraft
+  f_kills: Kills
+  f_level: Sanktuarium
+  f_mightRank: Kampfkraft-Rang
+  f_killsRank: Kills-Rang
+  f_heroesRank: Helden-Rang
+  f_history: Frühere Namen
+  f_firstSeen: Zuerst gesehen
+  f_vip: VIP
+  f_online: Online
+  f_lastSeen: Zuletzt gesehen
+  f_position: Position
+  f_shield: Schild
+  f_language: Sprache
+  shared_none: Mit keiner Allianz geteilt
+  shared_one: Geteilt mit Offizieren von {alliance}
+  shared_all: Geteilt mit Offizieren jeder Allianz
+  share_title: Freigabe
+  share_help: Offiziere (R4 und R5) der von dir gewählten Allianzen sehen diese Tabelle auf ihrem Dashboard (nur Lesezugriff) mit nur den Spalten, die für Offiziere freigegeben wurden.
+  share_none: Keine Allianz
+  share_one: 'Eine Allianz:'
+  share_all: Alle Allianzen
+  share_pick: Allianz wählen
+  share_save: Freigabe speichern
+  share_saved: Freigabe gespeichert.
+  card_title: Servermigration
+  card_tag: Nur Lesezugriff
+  card_read: Geteilt von den Stewards, aus ihrem Sheet, gelesen {when}.
+  fullscreen: Vollbild
+  fullscreen_exit: Vollbild verlassen
+  mark_close: Fast der Name im Spiel
+  mark_other: Nicht der Name im Spiel
+  map_open: Auf der Karte ihres Servers zeigen
+  map_title: Auf Karte zeigen
+  map_confirm: Karte von Server {server} öffnen und {name} bei {x}, {y} zeigen?
+  map_confirm_unknown: Karte von {name}s Server öffnen und sie bei {x}, {y} zeigen?
+  map_confirm_note: Die Mitglieder ihrer Allianz werden ebenfalls angezeigt. Das Suchen einer Allianz verbraucht eine der täglichen freigegebenen Suchanfragen, es sei denn, jemand anderes hat es heute bereits getan.
+  map_ok: Karte öffnen
+season_pauses:
+  title: Saisonpausen
+  help: Zwischen Saisons kann der Königreichskrieg pausiert und der König eingefroren werden. Plane dies hier, damit Kalender, Erinnerungen und Discord folgen.
+  none: Keine Pausen geplant.
+  new: Pause planen
+  starts: Beginnt
+  name: Name
+  name_placeholder: z.B. Pause Saison 3
+  kvk: Königreichskrieg pausiert
+  kvk_help: Keine Kämpfe, Erinnerungen, Ergebnis-Buttons oder Belohnung „König des Kampfes“. Keine Verteidigungs-Überschreibungen oder neue Kriegskäufe; vereinbarte Kriegskäufe werden weiter ausgezahlt.
+  capitol: Kapitol eingefroren
+  capitol_help: 'Der König behält das Kapitol: keine Einnahme und keine Garnison. Belohnungstruhen werden nur verteilt, wenn es einen König gibt.'
+  ends: Endet
+  ends_monday: Endet (ein Montag)
+  open: Bis auf Weiteres
+  resumes: Kehrt zurück als
+  resume_off: Off-Week
+  resume_w1: Woche 1
+  king: König
+  king_current: "[{tag}] (hält es aktuell)"
+  no_king: Noch kein König
+  save: Speichern
+  cancel: Abbrechen
+  edit: Bearbeiten
+  end_now: Jetzt beenden
+  remove: Entfernen
+  end_confirm: "„{name}“ jetzt beenden? Die Kapitol-Einfrierung endet heute und der Königreichskrieg kehrt am {monday} zurück."
+  remove_confirm: "„{name}“ entfernen? Hat noch nicht begonnen."
+  saved: Pause gespeichert.
+  ended: Pause beendet.
+  removed: Pause entfernt.
+  row_under_way: läuft
+  row_starts: beginnt am {date}
+  row_kvk: KvK pausiert bis {date}
+  row_kvk_open: KvK pausiert bis auf Weiteres
+  back_as_off: zurück als Off-Week
+  back_as_w1: zurück als Woche 1
+  row_capitol: Kapitol eingefroren bis {date}
+  row_capitol_open: Kapitol eingefroren bis auf Weiteres
+  preview_title: Rotationsvorschau
+  preview_loading: Wochen werden berechnet…
+  preview_open: 'Kein Enddatum: die darauffolgenden Wochen werden angezeigt, sobald eines gesetzt ist.'
+  preview_fix_after: Sobald die Pause gespeichert ist, korrigiere die Rotation in der Kapitol-Rotationskarte.
+  week_off: Off-Week
+  week_n: Woche {n}
+  date_range: "{from} – {to}"
+  frozen_king: "{tag} bleibt König"
+  frozen_no_king: Kein König · keine Truhen
+  row_fixed: korrigiert
+  w_after_freeze: "{tag} nimmt direkt nach dem Halten während der Einfrierung ein ({date})."
+  w_in_a_row: "{tag} nimmt zwei Wochen hintereinander ein ({date})."
+  w_twice: "{tag} erhält einen zweiten Turn in dieser Runde ({date})."
+  w_skip: "{tag} erhält keinen Turn in dieser Runde: Woche {week} geht verloren."
+  no_warnings: Keine Dopplungen oder Übersprünge.
+  rotation_title: Kapitol-Rotation
+  rotation_help: 'Die kommenden Wochen, wie die Seite sie anzeigen wird. Wenn eine Pause einer Allianz zwei Turns hintereinander oder keinen in einer Runde gibt, korrigiere es hier. Eine Korrektur ändert nur, wer das Kapitol in der Woche hält: keine Truhen wechseln den Besitzer.'
+  fixes_title: Korrekturen
+  fix_new: Rotation korrigieren
+  fix_swap: Zwei Wochen tauschen
+  fix_set: Halter festlegen
+  fix_week: Woche
+  fix_with: Tauschen mit
+  fix_holder: Neuer Halter
+  fix_reason: Grund
+  fix_reason_placeholder: z.B. BOTS hielten während der Einfrierung
+  fix_before_after: Vorher → nachher
+  fix_save: Korrektur speichern
+  fix_saved: Korrektur gespeichert.
+  fix_undo: Rückgängig
+  fix_undone: Korrektur rückgängig gemacht.
+  fix_undo_confirm: Diese Korrektur rückgängig machen? Die Wochen gehen an die Allianzen der Rotation zurück.
+  fix_by: von {name}
+  fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
+activity:
+  page_title: Discord-Portal
+  sub_steward: Steward-Portal
+  sub_officer: Offiziers-Portal
+  sub_player: Spieler-Portal
+  connecting: Verbindung zu Discord wird hergestellt…
+  no_answer: Discord antwortet nicht. Schließe die Aktivität und öffne sie erneut.
+  signing_in: Anmeldung bei Discord läuft…
+  sign_in_failed: Die Discord-Anmeldung hat nicht funktioniert. Schließe die Aktivität und öffne sie erneut.
+  outside_discord: Dies ist das Menü für die LA-S78 Aktivität in Discord. Öffne es über Discord; hier siehst du, was bei deiner aktuellen Anmeldung angezeigt würde.
+  sec_steward: Steward
+  sec_steward_note: Server-Leitung
+  sec_officer: Offizier
+  sec_officer_note: R4 und R5
+  sec_player: Spieler
+  sec_player_note: Alle
+  back: Portal
+  search: Tools, Guides und Regeln suchen
+  found_reading: Guides und Regeln
+  cap_show_current: Tippen, um den aktuellen Capitol-Halter anzuzeigen
+  cap_show_next: Tippen, um den nächsten Capitol-Halter anzuzeigen
+  open_site: Vollständige Seite benötigt?
+  open_site_link: la-s78.app öffnen
+  tools:
+    steward_tools:
+      title: Steward-Tools
+      sub: Genehmigungen, Bilder, Migration und Nachschlagewerke
+    blacklist:
+      title: Blacklist
+      sub: Positionen, zuletzt gesehen und aktualisieren
+    dashboard:
+      title: Allianz-Dashboard
+      sub: Mitglieder, Diagramme und Karawanen-Rotor
+    nominate:
+      title: Belohnungs-Nominierungen
+      sub: Spieler für die Belohnungen dieser Woche nominieren
+    distribute:
+      title: Königs-Konsole
+      sub: Belohnungen des Königs verteilen
+    calendar:
+      title: Kalender
+      sub: Events, das Capitol und der Königreichskrieg
+    territory:
+      title: Gebietskarte
+      sub: Allianzen, Ranglisten und NAP-Grenzen
+    rules:
+      title: Server-Regeln
+      sub: NAP, Capitol, Migration und mehr
+    guides:
+      title: Spiel-Guides
+      sub: Mechaniken, Strategien und Builds
+    user:
+      title: Meine Einstellungen
+      sub: Erscheinungsbild und dein Account

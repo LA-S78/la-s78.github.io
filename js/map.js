@@ -649,6 +649,143 @@ function savedPlan() {
   }
 }
 
+// ==========================================================================
+// SHARING A PLAN AS A LINK (owner, 2026-11-29)
+// ==========================================================================
+// "Share plan" copies a link with the plan's changes in its address (?plan=City:TAG,…; "-"
+// for Unclaimed); nothing is saved on the server. Opening it turns Planner Mode on with that
+// plan, after asking if it would replace a different plan already on the device. Tags are
+// kept as written in the plan (a link is for planning now, not for keeping).
+
+/** The plan's changes: [[cityId, owner]] where the plan differs from the live map. */
+function planChanges() {
+  const plan = draftState ? draftState.territory_ownership || {} : savedPlan();
+  const out = [];
+  for (const city of cities) {
+    const entry = plan[city.id];
+    if (!entry) continue;
+    const owner = typeof entry === 'string' ? entry : entry.owner || 'Unclaimed';
+    if (owner !== (city.owner || 'Unclaimed')) out.push([city.id, owner]);
+  }
+  return out;
+}
+
+/** The link to the plan: this page, the plan in the address, and the map's section. */
+export function planLink() {
+  const code = planChanges()
+    .map(
+      ([id, owner]) =>
+        `${encodeURIComponent(id)}:${owner === 'Unclaimed' ? '-' : encodeURIComponent(owner)}`,
+    )
+    .join(',');
+  const url = new URL(window.location.href);
+  url.search = '';
+  const section = document.getElementById('map-container')?.closest('section[id]');
+  url.hash = section ? section.id : '';
+  return `${url.origin}${url.pathname}?plan=${code}${url.hash}`;
+}
+
+let shareStatusTimer = null;
+function showShareStatus(text) {
+  const el = document.getElementById('plan-share-status');
+  if (!el) return;
+  el.textContent = text;
+  clearTimeout(shareStatusTimer);
+  shareStatusTimer = setTimeout(() => (el.textContent = ''), 8000);
+}
+
+/** Share plan: the phone's share sheet (Discord and the rest), else copied to the clipboard. */
+export async function sharePlan() {
+  if (!planChanges().length) return;
+  const link = planLink();
+  try {
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      await navigator.share({ title: document.title, url: link });
+      return;
+    }
+    if (await window.siteCopy(link, null, { title: tm('share_copy_prompt') })) {
+      showShareStatus(tm('share_copied'));
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // the share sheet closed
+    window.siteDialog.copy(link, { title: tm('share_copy_prompt') });
+  }
+}
+
+/**
+ * A plan link opened on this page: its changes become this device's plan and Planner Mode is
+ * turned on (checkAndRestoreMapDraft then shows it). The link's part of the address is
+ * removed either way, so reloading doesn't ask again.
+ */
+function takeSharedPlan(root) {
+  const match = window.location.search.match(/[?&]plan=([^&#]*)/);
+  if (!match) return;
+  const params = new URLSearchParams(window.location.search);
+  params.delete('plan');
+  const rest = params.toString();
+  history.replaceState(
+    history.state,
+    '',
+    `${window.location.pathname}${rest ? `?${rest}` : ''}${window.location.hash}`,
+  );
+
+  // A plan can change each territory once, so a link far longer than that is no plan of ours
+  // (Gemini's review, 2026-11-29): not read at all, rather than parsed piece by piece
+  if (match[1].length > cities.length * 60 + 100) {
+    showShareStatus(tm('share_invalid'));
+    return;
+  }
+  const ids = new Set(cities.map((c) => c.id));
+  const live = new Map(cities.map((c) => [c.id, c.owner || 'Unclaimed']));
+  const plan = {};
+  let unreadable = false;
+  for (const part of match[1].split(',')) {
+    if (!part) continue;
+    const [rawId, rawOwner] = part.split(':');
+    let id;
+    let owner;
+    try {
+      id = decodeURIComponent(rawId || '');
+      owner = rawOwner === '-' ? 'Unclaimed' : decodeURIComponent(rawOwner || '').trim();
+    } catch (e) {
+      unreadable = true;
+      continue;
+    }
+    // A territory this map has, and something that looks like a tag
+    if (!ids.has(id) || !owner || owner.length > 12 || /[\u0000-\u001f<>"'`]/.test(owner)) {
+      unreadable = true;
+      continue;
+    }
+    plan[id] = { owner };
+  }
+  const changes = Object.entries(plan).filter(([id, e]) => e.owner !== live.get(id)).length;
+  if (!changes) {
+    showShareStatus(tm(unreadable ? 'share_invalid' : 'share_nothing'));
+    return;
+  }
+  // A different plan already on this device: ask before replacing it
+  const mine = planChanges();
+  const same = mine.length === changes && mine.every(([id, owner]) => plan[id]?.owner === owner);
+  const take = () => {
+    try {
+      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
+      localStorage.setItem(PLANNER_ON_KEY, '1');
+    } catch (e) {}
+    showShareStatus(window.tn('map_planner.share_loaded', changes));
+    document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
+  };
+  if (!mine.length || same) return take();
+  // The site's pop-up doesn't stop the page as confirm() did: the map loads with this
+  // device's own plan meanwhile, and the shared one replaces it (drawn again) if accepted.
+  window.siteDialog
+    .confirm(tm('share_replace'), { ok: tm('share_replace_ok'), danger: true })
+    .then((yes) => {
+      if (!yes) return;
+      take();
+      checkAndRestoreMapDraft(root);
+    });
+}
+
 /** How many territories the plan changes (compared with the live map). */
 function planChangeCount() {
   const plan = draftState ? draftState.territory_ownership || {} : savedPlan();
@@ -716,10 +853,12 @@ export function showLiveMap(live, svgRoot = null) {
 }
 
 /** Throws the plan away (after asking), staying in Planner Mode. */
-export function discardPlan(svgRoot = null) {
+export async function discardPlan(svgRoot = null) {
   const count = planChangeCount();
   if (!count) return;
-  if (!confirm(tm('discard_confirm', { n: count }))) return;
+  if (!(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), { ok: tm('discard_ok'), danger: true }))) {
+    return;
+  }
   try {
     localStorage.removeItem(DRAFT_STORAGE_KEY);
   } catch (e) {}
@@ -782,6 +921,8 @@ export function syncPlannerControls() {
   }
   const discard = document.getElementById('btn-discard-plan');
   if (discard) discard.disabled = !isPlannerActive || count === 0;
+  const share = document.getElementById('btn-share-plan');
+  if (share) share.disabled = !isPlannerActive || count === 0;
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput) overrideInput.disabled = !isPlannerActive || showingLive;
 }
@@ -832,7 +973,9 @@ export function promptTerritoryAssignment(cityId, svgRoot = null) {
     // could mean two alliances (ravn: RâvN or RÂVN) assigns nothing: type it exactly.
     const unsure = ambiguousTags(Object.keys(alliances), customOwner);
     if (unsure.length) {
-      alert(
+      // Under the box it was typed in
+      window.siteFieldError(
+        overrideInput,
         tm('tag_ambiguous', { tag: customOwner, options: unsure.map((t) => `[${t}]`).join(', ') }),
       );
       return;
@@ -883,7 +1026,7 @@ export async function submitStrategyProposal() {
 
   const payload = generateProposalPayload();
   if (!payload || payload.totalChanges === 0) {
-    alert(tm('no_changes'));
+    window.siteDialog.notice(tm('no_changes'), { tone: 'info' });
     return;
   }
 
@@ -1024,6 +1167,14 @@ export function bindMapControls(svgRoot = null) {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       showLiveMap(live, svgRoot || getSvgRoot());
+    });
+  }
+  const btnShare = document.getElementById('btn-share-plan');
+  if (btnShare && !btnShare.dataset.bound) {
+    btnShare.dataset.bound = 'true';
+    btnShare.addEventListener('click', (e) => {
+      e.preventDefault();
+      sharePlan();
     });
   }
   if (btnDiscard && !btnDiscard.dataset.bound) {
@@ -1526,6 +1677,7 @@ export function enableMapHighlighting(svgRoot = null) {
  */
 export function checkAndRestoreMapDraft(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
+  takeSharedPlan(root);
   let on = null;
   try {
     on = localStorage.getItem(PLANNER_ON_KEY);
@@ -1606,7 +1758,7 @@ export async function loadLiveMapState(svgRoot = null) {
   try {
     const fresh = Promise.all([
       fetch(`/api/state?scope=map&t=${Date.now()}`),
-      fetch('/api/colors'),
+      fetch('/api/state?scope=colors'),
     ]);
     // Meanwhile, this device's last copy of the map, dimmed with "Updating…"
     savedAt = await showSavedWhileLoading('/api/state?scope=map', fresh, container, async (res) => {

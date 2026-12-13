@@ -222,26 +222,28 @@
   --dw: var(--text-muted);
 }
 
-/* Four or more series (2026-11-23): six clearly different colours, the same in every theme
-   (the theme's colours are mixes of two, which run together at that many). Checked for
-   colour-blind readers against the dark panels: every pair of neighbours stays apart. */
+/* Four or more series (2026-11-23): six clearly different colours (the theme's colours are
+   mixes of two, which run together at that many). Checked for colour-blind readers against
+   the dark panels: every pair of neighbours stays apart. Tinted a little (18%) towards the
+   theme's colour, so they follow the theme too (owner report, 2026-12-01: they didn't change
+   with it) while staying apart. */
 .dw-d0 {
-  --dw: #3987e5;
+  --dw: color-mix(in srgb, #3987e5 82%, var(--accent-color));
 }
 .dw-d1 {
-  --dw: #d95926;
+  --dw: color-mix(in srgb, #d95926 82%, var(--accent-color));
 }
 .dw-d2 {
-  --dw: #199e70;
+  --dw: color-mix(in srgb, #199e70 82%, var(--accent-color));
 }
 .dw-d3 {
-  --dw: #c98500;
+  --dw: color-mix(in srgb, #c98500 82%, var(--accent-color));
 }
 .dw-d4 {
-  --dw: #d55181;
+  --dw: color-mix(in srgb, #d55181 82%, var(--accent-color));
 }
 .dw-d5 {
-  --dw: #0ca30c;
+  --dw: color-mix(in srgb, #0ca30c 82%, var(--accent-color));
 }
 
 /* Sanctuary's accent is itself orange-gold, so gold would be nearly the same colour:
@@ -341,13 +343,19 @@ html[data-theme='sanctuary'] .dw-s4 {
   display: none;
 }
 
-/* Edit Dashboard and Add chart, centred (owner decision, 2026-11-13) */
+/* Edit Dashboard and Arrange my view, centred; below them, only while one is on, what it
+   needs (Add a chart, or Reset and the help line) (owner, 2026-11-27) */
 .dash-edit-bar {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.dash-edit-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 8px;
-  margin-bottom: 1rem;
 }
 
 .dw-empty,
@@ -860,6 +868,7 @@ html[data-theme='sanctuary'] .dw-s4 {
 
 .dash-cv-filters input,
 .dash-cv-add input,
+.dash-cv-sheet-bar input,
 .dash-cv-row.is-editing input {
   min-width: 0;
   padding: 5px 8px;
@@ -1132,6 +1141,69 @@ li.dw-sel > .dw-bar-track {
   background: var(--hl-glow);
 }
 
+/* Charts of player or alliance IDs (2026-12-01): a small picture before the name where a
+   row has room (bar and progress rows, the pie's key, a table's IDs column), and a bigger
+   one with the rank and ID in the card under the chart. Fitting comes first: the picture is
+   about a line high, and the name still shortens with "…". */
+.dw-has-pic {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dw-has-pic > .dw-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* The pie's key: its name cell is itself the flex row */
+.dw-pie-legend span.dw-has-pic {
+  display: flex;
+}
+
+/* A table's IDs column: the name wraps under itself rather than shortening */
+.dw-cell-pic {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+main .dw-badge,
+.dw-badge {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+main .dw-badge.dw-badge-sm,
+.dw-badge.dw-badge-sm {
+  width: 32px;
+  height: 32px;
+}
+
+.dw-info .info-header.dw-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dw-info .dw-who h3 {
+  margin: 0;
+}
+
+.dw-info .dw-who small {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
 /* An option that belongs to the one above it (e.g. Reverse under the traffic-light colours). */
 .dash-check.dash-sub {
   margin-left: 1.6rem;
@@ -1152,7 +1224,7 @@ li.dw-sel > .dw-bar-track {
   }
   /* Full width: tables, the page's own cards, the "no charts yet" card, and a chart left alone
      in its row (arrange() in portal/dashboard.html) */
-  .dash-widgets > .dash-widget[data-type="table"],
+  .dash-widgets > .dash-widget[data-type='table'],
   .dash-widgets > .dash-slot,
   .dash-widgets > .dash-empty,
   .dash-widgets > .dash-alone {
@@ -1573,4 +1645,276 @@ li.dw-sel > .dw-bar-track {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0 10px;
+}
+
+/* Caravan Rotor: the alliance sheet's suggestions and the sync key (2026-11-27) */
+.dash-cv-sheet {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--overlay-5, rgba(255, 255, 255, 0.08));
+}
+.dash-cv-sheet > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.dash-cv-sheet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.dash-cv-sheet-bar input {
+  flex: 1 1 14em;
+  min-width: 0;
+}
+
+/* The sheet picker for a list of players (js/sheet-list.js): nomination page and caravans */
+.sheet-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+}
+.sheet-list [hidden] {
+  display: none !important;
+}
+.sheet-list p {
+  margin: 0;
+}
+.sheet-list-bar {
+  display: flex;
+  gap: 6px;
+}
+.sheet-list-bar input {
+  flex: 1;
+  min-width: 0;
+}
+.sheet-list .sl-tab-row,
+.sheet-list .sl-roles label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.sheet-list .sl-grid-box,
+.sheet-list .sl-cols {
+  display: grid;
+  gap: 6px;
+}
+.sheet-list .sl-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.sheet-list .sl-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-main);
+}
+.sheet-list .sl-preview {
+  margin: 0;
+  padding-left: 1.6em;
+  font-size: 0.85rem;
+}
+.sheet-list .sl-use {
+  justify-self: start;
+}
+.sheet-list .sl-error:empty,
+.sheet-list .sl-status:empty {
+  display: none;
+}
+.dash-cv-sheet-bar {
+  align-items: center;
+}
+.dash-cv-where {
+  margin-top: 8px;
+}
+.dash-cv-where > summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* The Caravan Rotor's top line: title, picked count and Show/Hide on one row (owner, 2026-11-27) */
+.dash-cv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 0.6rem;
+}
+.dash-cv-top .dash-card-title {
+  margin: 0;
+  flex: 1 1 auto;
+}
+.dash-cv-top .dash-tag {
+  margin-left: 0;
+}
+#caravan-body[hidden] {
+  display: none;
+}
+
+/* Each viewer's own view (2026-11-27): any card folds to its title line; "New" charts */
+.dash-card.is-folded > :not(.dash-widget-head):not(.dash-card-title):not(.dash-slot-tools) {
+  display: none !important;
+}
+.dash-card.is-folded > .dash-card-title,
+.dash-card.is-folded > .dash-widget-head {
+  margin-bottom: 0;
+}
+.dash-card.is-folded > .dash-widget-head .dash-card-title {
+  margin-bottom: 0;
+}
+.dash-fold[hidden] {
+  display: none;
+}
+.dash-new {
+  margin-left: 6px;
+  color: var(--gold);
+  border-color: color-mix(in srgb, var(--gold) 60%, transparent);
+}
+.dash-edit-bar [hidden] {
+  display: none !important;
+}
+.dash-arrange-help {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+/* A closed rotor or roster: no space under its top line */
+.dash-cv-top:last-child,
+.dash-cv-top:has(+ #caravan-body[hidden]) {
+  margin-bottom: 0;
+}
+
+/* Show/Hide on every card (2026-11-27): one square arrow button in the same place at the right
+   of the title line, the same size open or closed, so nothing beside it moves; its name is in
+   the tooltip. Tags (OFFICERS, picked count) sit just left of it. */
+.dash-fold,
+.dash-head-btn,
+.dash-cv-top .dash-roster-toggle {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+}
+.dash-fold svg,
+.dash-head-btn svg,
+.dash-cv-top .dash-roster-toggle svg {
+  margin: 0;
+}
+.dash-card-title > .dash-fold,
+.dash-widget-head > .dash-fold {
+  margin-left: auto;
+}
+/* A chart's buttons in its title row: Sync next to Show/Hide */
+.dash-widget-head {
+  align-items: center;
+}
+.dash-widget-head > .dash-head-btn + .dash-fold {
+  margin-left: 0;
+}
+.dash-head-btn.is-busy svg {
+  animation: dash-spin 0.9s linear infinite;
+}
+@keyframes dash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dash-card-title > .dash-tag + .dash-fold {
+  margin-left: 8px;
+}
+.dash-cv-top .dash-tag {
+  margin-left: auto;
+}
+.dash-cv-top .dash-card-title {
+  flex: 0 1 auto;
+}
+.dash-cv-top > .dash-roster-toggle {
+  margin-left: auto;
+}
+.dash-cv-top > .dash-tag + .dash-roster-toggle {
+  margin-left: 0;
+}
+
+/* Fullscreen for a chart or table (owner, 2026-11-29; portal/dashboard.html showFull): the
+   card fills the screen on a solid background and is drawn again at that size. */
+body.dash-full-open {
+  overflow: hidden;
+}
+.dash-full[hidden] {
+  display: none;
+}
+.dash-widget-head > .dash-full + .dash-fold {
+  margin-left: 0;
+}
+.dash-card.is-full {
+  position: fixed;
+  inset: 0;
+  z-index: 10000; /* over the header and the phone's bottom bar */
+  width: auto;
+  max-width: none;
+  height: 100dvh;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-dark);
+  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+.dash-card.is-full:fullscreen {
+  background: var(--surface-dark);
+}
+/* Column and line charts keep their 3:1 shape, as wide as fits the screen's height */
+.dash-card.is-full .dw-chart,
+.dash-card.is-full .dw-xaxis {
+  max-width: max(320px, calc((100dvh - 185px) * 3));
+  margin-inline: auto;
+}
+/* Tables: as tall as the screen allows, scrolling inside so the header row stays on top */
+.dash-card.is-full .dw-table-wrap {
+  max-height: calc(100dvh - 170px);
+}
+/* Pies: bigger */
+.dash-card.is-full .dw-pie svg {
+  width: min(70vw, 55dvh, 420px);
+  height: min(70vw, 55dvh, 420px);
+}
+/* Every bar in fullscreen (there's room): no "Show all"; and no Hide while it fills the screen */
+.dash-card.is-full .dw-bars li.dw-extra {
+  display: grid;
+}
+.dash-card.is-full .dw-more[data-show-all],
+.dash-card.is-full .dash-fold {
+  display: none;
+}
+/* The info box stays in view at the foot of the screen (owner, 2026-11-29): picking a bar
+   near the top of a long list no longer means scrolling down to read it */
+.dash-card.is-full .dw-info {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--surface-dark);
+  /* a shade above it, and the page's colour under it, over the screen's bottom margin */
+  box-shadow:
+    0 -10px 16px -6px rgba(0, 0, 0, 0.55),
+    0 24px 0 0 var(--surface-dark);
+}
+/* The panel around a fullscreen card: its blur, transform and will-change would make the
+   card's "fixed" relative to the panel instead of the window (iPhones, which fill the window
+   rather than going fullscreen, showed it 110px down under the header) */
+body.dash-full-open .content-pane:has(.dash-card.is-full) {
+  transform: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+  filter: none !important;
+  animation: none !important;
 }

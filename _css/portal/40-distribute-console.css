@@ -139,6 +139,10 @@
   transition: all 0.15s ease;
 }
 
+.distribute-item .copy-btn {
+  background: var(--surface-raised, var(--card-bg-solid)); /* raised off the nav-coloured row */
+}
+
 .copy-btn:hover {
   background: var(--accent-color);
   color: var(--nav-bg);

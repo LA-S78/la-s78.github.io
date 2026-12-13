@@ -54,6 +54,9 @@
         <button id="btn-plan-mine" class="toggle-btn" type="button" aria-pressed="false" disabled>{{ "map_planner.show_plan" | t }}</button>
       </div>
       <button id="btn-discard-plan" class="draft-btn discard-plan-btn" type="button" disabled>{{ "map_planner.discard" | t }}</button>
+      <!-- A link to the plan (owner, 2026-11-29): opens it in Planner Mode on another device -->
+      <button id="btn-share-plan" class="draft-btn share-plan-btn" type="button" title="{{ "map_planner.share_help" | t }}" disabled>{% include ui-icon.html name="link" %}{{ "map_planner.share_plan" | t }}</button>
+      <span id="plan-share-status" class="plan-share-status" role="status" aria-live="polite"></span>
     </div>
   </div>
 

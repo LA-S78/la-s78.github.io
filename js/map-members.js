@@ -18,7 +18,16 @@
 // points read in the game (five cities, 2026-11-19, and the Capitol area's corners,
 // 2026-11-20), so members near the Capitol land on the right side of its edge.
 
-import { getAllianceColor, getCityById, getSvgRoot } from './map.js';
+import {
+  currentColorMode,
+  getAllianceColor,
+  getCityById,
+  getSvgRoot,
+  isPlannerActive,
+  setMapColorMode,
+  syncPlannerControls,
+  togglePlannerMode,
+} from './map.js';
 import { toMap } from './map-coords.js';
 import { building, ground, popupHtml } from './map-game.js';
 
@@ -52,6 +61,8 @@ function isSteward() {
 
 /** A shared marker with members of several alliances: a neutral colour. */
 const MIXED = '#d8d2c4';
+/** A blacklisted player's marker. */
+const SPOT = '#ef4444';
 
 function loginPass() {
   try {
@@ -321,7 +332,8 @@ function start() {
         });
     }
     updateMaxZoom();
-    const colorOf = (m) => getAllianceColor(m.tag || state.tag);
+    // A blacklisted player shown from the Blacklist (Stewards): the blacklist's red
+    const colorOf = (m) => (state.mode === 'spot' ? SPOT : getAllianceColor(m.tag || state.tag));
     const perPx = unitsPerPx();
     groups = groupsOnScreen(perPx);
     const vb = svg.viewBox?.baseVal;
@@ -712,12 +724,210 @@ function start() {
     clear();
   }
 
+  // ---- Another server's map (owner request, 2026-12-04) ----
+  // A migration table's coordinates (js/migration.js) open this page with ?mig=<table> and
+  // the player (&id=, or &row= for officers who aren't shown IDs). The map waits in a
+  // loading state, then shows the player and their alliance's members on that server
+  // (api/_migration.js migrationMap: the alliance is looked up once a day for everyone, within
+  // a shared daily limit). Who holds which territory there isn't known (the tracker has no
+  // territories), so the map shows levels; our own alliances' views and the planner are put
+  // away until "Back to our map". Every server has the Season 1 map for now (see
+  // docs/DECISIONS.md: Season 2's map comes to servers at different times).
+  let banner = null;
+  let loading = null;
+  let viewBefore = null;
+
+  /** The map drawn and its zoom ready (js/map.js, js/map-zoom.js), or false after a while. */
+  async function mapReady() {
+    for (let i = 0; i < 100; i++) {
+      if (root()?.classList.contains('map-loaded') && window.MapZoom) return true;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    return Boolean(root());
+  }
+
+  function serverBanner(html) {
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.className = 'map-server-banner';
+      banner.setAttribute('role', 'status');
+      banner.addEventListener('click', (e) => {
+        if (e.target.closest('.map-server-back')) leaveServer();
+      });
+      anchor.after(banner);
+    }
+    banner.innerHTML = html;
+  }
+  const backButton = () =>
+    `<button type="button" class="draft-btn map-server-back">${ic('back')}<span>${esc(tm('server_back'))}</span></button>`;
+
+  async function showServer(params) {
+    const table = params.get('mig');
+    const ref = params.get('id')
+      ? `id=${encodeURIComponent(params.get('id'))}`
+      : `row=${encodeURIComponent(params.get('row') ?? '')}`;
+    if (state.on) turnOff();
+    container.classList.add('is-other-server', 'is-server-loading');
+    const box = container.querySelector('.game-map');
+    loading = document.createElement('div');
+    loading.className = 'map-server-loading';
+    // The server as the table showed it (only for the words while loading)
+    const asShown = Number(params.get('server')) || null;
+    loading.innerHTML = `<span class="map-server-spinner" aria-hidden="true"></span><span>${esc(asShown ? tm('server_loading', { server: asShown }) : tm('server_loading_unknown'))}</span>`;
+    box?.appendChild(loading);
+    serverBanner(
+      `<div class="map-server-head">${ic('map')}<strong>${esc(asShown ? tm('server_title', { server: asShown }) : tm('server_title_unknown'))}</strong>${backButton()}</div>`,
+    );
+
+    const asked = fetch(
+      `/api/dashboard?migration-map=1&table=${encodeURIComponent(table)}&${ref}`,
+      { headers: { Authorization: `Bearer ${loginPass()}` }, cache: 'no-store' },
+    )
+      .then(async (res) => {
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+        return body;
+      })
+      .catch((err) => ({ failed: err.message }));
+    await mapReady();
+    if (!container.classList.contains('is-other-server')) return; // left meanwhile
+    // Levels: our planner and alliance colours don't belong on another server
+    if (isPlannerActive) togglePlannerMode(false);
+    viewBefore = currentColorMode;
+    setMapColorMode(currentColorMode === 'resource' ? 'resource' : 'level');
+    syncPlannerControls();
+    const body = await asked;
+    if (!container.classList.contains('is-other-server')) return;
+    container.classList.remove('is-server-loading');
+    loading?.remove();
+    loading = null;
+    if (body.failed) {
+      serverBanner(
+        `<div class="map-server-head">${ic('map')}<strong>${esc(tm('server_title_unknown'))}</strong>${backButton()}</div>
+        <p class="map-server-meta"><span class="map-members-none">${esc(tm('server_failed', { error: body.failed }))}</span></p>`,
+      );
+      return;
+    }
+
+    const p = body.player;
+    const a = body.alliance;
+    const own = a?.members.find((m) => m.uid === p.uid);
+    const player = {
+      ...own,
+      ...Object.fromEntries(Object.entries(p).filter(([, v]) => v != null)),
+    };
+    player.rank = own?.rank || '';
+    state.mode = 'server';
+    state.members = [player, ...(a?.members || []).filter((m) => m.uid !== player.uid)];
+    smallest = null;
+    footprints.clear();
+    state.tag = player.tag || '';
+    state.takenAt = a?.at || null;
+    state.on = true;
+    root()?.classList.add('members-on');
+    search.placeholder = tm('members_search');
+    search.setAttribute('aria-label', search.placeholder);
+    search.hidden = state.members.length < 2;
+
+    const title = body.server
+      ? tm('server_title', { server: body.server })
+      : tm('server_title_unknown');
+    const meta = [];
+    if (a) {
+      meta.push(
+        esc(
+          tm('server_members', { n: state.members.length, tag: a.tag, name: a.name || '' }).trim(),
+        ),
+      );
+      if (a.at) meta.push(esc(tm('server_as_of', { time: when(a.at) })));
+    } else meta.push(esc(tm('server_alone', { name: player.name })));
+    if (body.note)
+      meta.push(`<span class="map-members-none">${esc(tm(`server_note_${body.note}`))}</span>`);
+    if (body.lookups) meta.push(esc(tm('server_lookups', body.lookups)));
+    serverBanner(
+      `<div class="map-server-head">${ic('map')}<strong>${esc(title)}</strong><span>${esc(tm('server_player', { name: player.name, x: player.x, y: player.y }))}</span>${backButton()}</div>
+      <p class="map-server-meta">${meta.join(' · ')} · ${tracker}</p>
+      <p class="map-server-meta"><small>${esc(tm('server_same_map'))}</small></p>`,
+    );
+    draw();
+    pick(player.uid);
+  }
+
+  /** Back to our server's map, as it was before. */
+  function leaveServer() {
+    turnOff();
+    container.classList.remove('is-other-server', 'is-server-loading');
+    loading?.remove();
+    loading = null;
+    banner?.remove();
+    banner = null;
+    state.mode = 'mine';
+    state.members = [];
+    if (viewBefore) setMapColorMode(viewBefore);
+    viewBefore = null;
+    syncPlannerControls();
+    container.querySelector('[data-zoom="reset"]')?.click();
+    try {
+      const u = new URL(window.location.href);
+      ['mig', 'id', 'row', 'server'].forEach((k) => u.searchParams.delete(k));
+      history.replaceState(history.state, '', u);
+    } catch {}
+  }
+
+  // ---- One blacklisted player (owner request, 2026-12-05) ----
+  // A Steward's coordinates on the Alliance page's Blacklist (js/alliance.js) send the player
+  // here ('map:show-player'), with what the Steward view already has: no request of its own.
+  // Our own server's map, territories as they are; Hide (or any other view) puts it away.
+  async function showPlayer(p) {
+    if (!Number.isFinite(Number(p.x)) || !Number.isFinite(Number(p.y))) return;
+    if (container.classList.contains('is-other-server')) leaveServer();
+    if (state.on) turnOff();
+    await mapReady();
+    const uid = `bl:${p.listed || p.name}`;
+    state.mode = 'spot';
+    state.members = [
+      {
+        uid,
+        name: p.name || p.listed || '',
+        tag: p.tag || '',
+        x: Number(p.x),
+        y: Number(p.y),
+        avatar: p.avatar || null,
+        frame: p.frame || null,
+        power: Number(p.power) || NaN,
+        level: p.level || null,
+        kills: p.kills ?? null,
+        skin: p.skin || null,
+        rank: '',
+      },
+    ];
+    smallest = null;
+    footprints.clear();
+    state.tag = p.tag || '';
+    state.takenAt = p.at || null;
+    state.on = true;
+    root()?.classList.add('members-on');
+    search.hidden = true;
+    status.innerHTML = `<span class="map-spot-status">${ic('ban', 'bad')}${esc(tm('spot_status', { name: p.name || p.listed, x: p.x, y: p.y }))}</span> <button type="button" class="draft-btn" id="btn-map-spot-hide">${ic('cross')}<span>${esc(tm('spot_hide'))}</span></button>`;
+    status.querySelector('#btn-map-spot-hide')?.addEventListener('click', () => turnOff());
+    draw();
+    pick(uid);
+    search.value = '';
+  }
+  // One listener: the map of the page shown now (a page swap starts this again)
+  if (window.mapShowPlayer) window.removeEventListener('map:show-player', window.mapShowPlayer);
+  window.mapShowPlayer = (e) => showPlayer(e.detail || {});
+  window.addEventListener('map:show-player', window.mapShowPlayer);
+
   btn.addEventListener('click', () =>
     state.on && state.mode === 'mine' ? turnOff() : turnOn('mine'),
   );
   btnNap?.addEventListener('click', () =>
     state.on && state.mode === 'nap' ? turnOff() : turnOn('nap'),
   );
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mig')) showServer(params);
 }
 
 if (typeof window !== 'undefined') {

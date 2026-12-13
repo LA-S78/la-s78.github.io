@@ -1,8 +1,10 @@
 /* ==========================================================================
-   PWA "NEW VERSION AVAILABLE" TOAST (#pwa-update-toast, created by js/main.js)
+   PWA "NEW VERSION AVAILABLE" TOAST (#pwa-update-toast, created by js/main.js), and the same
+   look for "your Appearance couldn't be saved" (#appearance-sync-toast, js/appearance-sync.js)
    ========================================================================== */
 
-#pwa-update-toast {
+#pwa-update-toast,
+#appearance-sync-toast {
   position: fixed;
   bottom: calc(80px + env(safe-area-inset-bottom));
   left: 50%;
@@ -27,13 +29,15 @@
   backdrop-filter: blur(5px);
 }
 
-#pwa-update-toast span {
+#pwa-update-toast span,
+#appearance-sync-toast span {
   color: var(--text-main);
   font-size: 0.85rem;
   font-weight: bold;
 }
 
-#pwa-update-toast button {
+#pwa-update-toast button,
+#appearance-sync-toast button {
   background-color: var(--accent-color);
   color: var(--bg-color);
   border: none;

@@ -5,7 +5,7 @@ title: Alliance Dashboard
 title_key: "dashboard.title"
 permalink: /dashboard.html
 lang: "en"
-strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_data, alliance_images, stats]
+strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_data, alliance_images, stats, sheet_list, migration]
 ---
 
 <div class="content-pane portal-pane-lg" id="dashboard-app">
@@ -24,8 +24,17 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
   <!-- Leaders: edit mode (add, edit, move, delete charts and tables), at the top of the page
        (owner, 2026-11-23); the chart editor opens under it -->
   <div class="dash-edit-bar" id="dash-edit-bar" hidden>
-    <button type="button" class="dash-btn dash-two-labels" id="dash-edit-toggle" aria-pressed="false"><span class="when-off">{% include ui-icon.html name="pencil" %}{{ "dashboard.edit_dashboard" | t }}</span><span class="when-on">{{ "dashboard.done_editing" | t }}</span></button>
-    <button type="button" class="dash-btn" id="dash-add" disabled>{% include ui-icon.html name="plus" %}{{ "dashboard.add_chart" | t }}</button>
+    <!-- One row: Edit (leaders) and Arrange my view (everyone, 2026-11-27); what each needs
+         (Add a chart, Reset, the help line) shows in the row below only while it's on -->
+    <div class="dash-edit-row">
+      <button type="button" class="dash-btn dash-two-labels" id="dash-edit-toggle" aria-pressed="false"><span class="when-off">{% include ui-icon.html name="pencil" %}{{ "dashboard.edit_dashboard" | t }}</span><span class="when-on">{{ "dashboard.done_editing" | t }}</span></button>
+      <button type="button" class="dash-btn dash-two-labels" id="dash-arrange" aria-pressed="false"><span class="when-off">{% include ui-icon.html name="updown" %}{{ "dashboard.arrange_mine" | t }}</span><span class="when-on">{{ "dashboard.arrange_done" | t }}</span></button>
+    </div>
+    <div class="dash-edit-row" id="dash-edit-more" hidden>
+      <button type="button" class="dash-btn" id="dash-add" hidden>{% include ui-icon.html name="plus" %}{{ "dashboard.add_chart" | t }}</button>
+      <button type="button" class="dash-btn" id="dash-arrange-reset" hidden>{% include ui-icon.html name="refresh" %}{{ "dashboard.arrange_reset" | t }}</button>
+      <p class="dash-muted dash-small dash-arrange-help" id="dash-arrange-help" hidden>{{ "dashboard.arrange_help" | t }}</p>
+    </div>
   </div>
   <section class="dash-card dash-editor" id="dash-editor" hidden aria-label="{{ "dashboard.editor_label" | t }}"></section>
 
@@ -48,6 +57,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     <div class="dash-slot" data-key="roster">
       <section class="dash-card dash-roster" id="dash-roster" hidden aria-labelledby="dash-roster-title"></section>
     </div>
+    <!-- The server migration tool's tables a Steward shared with this alliance (owner request,
+         2026-12-04): officers only, read only; movable with the tools, never deleted -->
+    <div class="dash-slot" data-key="migration">
+      <section class="dash-card dash-migration" id="dash-migration" hidden aria-labelledby="dash-migration-title">
+        <h3 class="dash-card-title" id="dash-migration-title">{% include ui-icon.html name="lock" %}{{ "migration.card_title" | t }} <span class="dash-tag">{{ "migration.card_tag" | t }}</span></h3>
+        <div id="dash-migration-body"></div>
+      </section>
+    </div>
     <!-- The alliance's Might and members over time, from the Stats tab's daily snapshot -->
     <div class="dash-slot" data-key="growth">
       <section class="dash-card dash-growth" id="dash-growth" hidden aria-labelledby="dash-growth-title"></section>
@@ -64,6 +81,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
 <script type="module" src="/js/line-chart.js"></script>
 <script src="/js/dashboard-widgets.js"></script>
 <script src="/js/alliance-images.js"></script>
+<script src="/js/sheet-list.js"></script>
+<script src="/js/migration.js"></script>
 <script>
   (function () {
     // escapeHtml() is the shared helper from /js/escape-html.js (loaded in <head>).
@@ -155,7 +174,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     // Takes away a dashboard drawn from a saved copy (after the server refused)
     function hideDashboard() {
       data = null;
-      ['dash-rewards', 'dash-caravan', 'dash-edit-bar', 'dash-editor', 'dash-images', 'dash-widgets', 'dash-switcher'].forEach((id) => ($(id).hidden = true));
+      ['dash-rewards', 'dash-caravan', 'dash-migration', 'dash-edit-bar', 'dash-editor', 'dash-images', 'dash-widgets', 'dash-switcher'].forEach((id) => ($(id).hidden = true));
       window.AllianceImages?.close($('dash-images'));
       const badge = $('dash-alliance');
       badge.textContent = t('dashboard.title');
@@ -190,6 +209,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         data = saved.data;
         readOnly = true;
         editing = false;
+        noteNewCharts();
         render();
         setUpdating(true);
       }
@@ -215,6 +235,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         data = body;
         readOnly = false;
         $('dash-message').hidden = true;
+        noteNewCharts();
         render();
         remember();
       } catch (err) {
@@ -258,8 +279,58 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       renderRewards();
       renderCaravan();
       renderRoster();
+      renderMigration();
       renderGrowth();
+      allianceColours();
+      // Charts of player or alliance IDs (2026-12-01): names and pictures from the server,
+      // and alliances' badges
+      if (data.ids) W.setIds(data.ids);
+      if ((data.dashboard?.widgets || []).some((x) => x.options?.labelKind === 'alliance')) allianceBadges();
       renderWidgets();
+    }
+
+    /**
+     * Alliances' badges for charts of alliance IDs: from the site's public alliance stats
+     * (/api/state?scope=tracker, the same answer the Alliance page reads, kept 2 hours), once.
+     */
+    let badgesAsked = false;
+    function allianceBadges() {
+      if (badgesAsked) return;
+      badgesAsked = true;
+      fetch('/api/state?scope=tracker')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((body) => {
+          const map = {};
+          for (const [tag, a] of Object.entries(body?.stats || {})) if (a?.badge) map[tag] = a.badge;
+          if (!Object.keys(map).length) return;
+          W.setBadges(map);
+          renderWidgets();
+          $('ed-preview')?.dispatchEvent(new Event('dw-redraw'));
+        })
+        .catch(() => {});
+    }
+
+    /**
+     * Alliances' colours for names written as [TAG] on the charts (owner, 2026-12-01): this
+     * alliance's (and a Steward's list) at once, then everyone's from the site's alliance list
+     * (fetched once, in the background), and the charts drawn again if a chart uses one.
+     */
+    let allianceList = null;
+    function allianceColours() {
+      const map = { ...(allianceList || {}) };
+      for (const a of [data.alliance, ...(data.alliances || [])]) if (a?.tag && a.color) map[a.tag] ??= a.color;
+      W.setAllianceColours(map);
+      if (allianceList) return;
+      allianceList = {};
+      fetch('/api/state?scope=alliances')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((body) => {
+          for (const [tag, a] of Object.entries(body?.alliances || {})) if (a?.color) allianceList[tag] = a.color;
+          W.setAllianceColours({ ...allianceList, ...Object.fromEntries([data.alliance, ...(data.alliances || [])].filter((a) => a?.tag && a.color).map((a) => [a.tag, a.color])) });
+          // Only redraw if a chart names an alliance as [TAG]
+          if (JSON.stringify(data.dashboard?.widgets || []).match(/"\s*\[[^\[\]"]{1,16}\]/)) renderWidgets();
+        })
+        .catch(() => {});
     }
 
     /**
@@ -312,6 +383,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         <p class="dash-growth-now"><strong>${escapeHtml(might(power[last]))}</strong> ${escapeHtml(t('stats.col_might'))}${Number.isFinite(week) ? ` · <span class="${week >= 0 ? 'name-ok' : 'name-warn'}">${week >= 0 ? '+' : '−'}${escapeHtml(might(Math.abs(week)))}</span> ${escapeHtml(t('stats.col_week'))}` : ''}${memberLine.length ? ` · ${escapeHtml(t('stats.growth_members', { n: memberLine[memberLine.length - 1] }))}` : ''}</p>
         ${chart}
         <p class="tracker-credit">${ic('users')}${escapeHtml(t('stats.growth_more'))} <a href="/${document.documentElement.lang || 'en'}/alliance.html#nap-stats">${escapeHtml(t('stats.growth_link'))}</a></p>`;
+      applyFolds();
     }
 
     /** Chests as coloured icons with counts (names in the tooltip): gold, purple, blue. */
@@ -323,7 +395,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ['loyal_servant', 'purple'],
         ['followers_heart', 'blue'],
       ]
-        .map(([k, glyph]) => `<span class="dash-chest"><span class="chest-glyph ${glyph}"></span>${Number(c[k] || 0)}</span>`)
+        .map(([k, glyph]) => `<span class="dash-chest"><span class="chest-glyph ${glyph}${pool === 'kingdom_war' ? ' kw' : ''}"></span>${Number(c[k] || 0)}</span>`)
         .join('')}</span>`;
     }
 
@@ -342,6 +414,15 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const h = Math.floor((ms % 864e5) / 36e5);
       const m = Math.floor((ms % 36e5) / 6e4);
       return d ? t('common.duration_days', { d, h }) : h ? t('common.duration_hours', { h, m }) : t('common.duration_minutes', { m });
+    }
+
+    // The server migration tool's shared tables (js/migration.js; the server sends them only
+    // to the officers of an alliance a Steward shared a table with)
+    function renderMigration() {
+      const list = data.migration;
+      const show = Array.isArray(list) && list.length > 0 && Boolean(window.MigrationTool);
+      $('dash-migration').hidden = !show;
+      if (show) window.MigrationTool.card($('dash-migration-body'), list);
     }
 
     function renderRewards() {
@@ -374,7 +455,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
 
       // 3. The list
       const list = n.submitted
-        ? `<span title="${n.submittedAt ? escapeHtml(t('rewards_card.sent_at', { when: when(n.submittedAt) })) : ''}">${ic('check', 'ok')}${escapeHtml(t('rewards_card.list_sent', { count: n.ranked }))}${n.reserves ? ` <span class="dash-muted">${escapeHtml(tn('rewards_card.reserves', n.reserves))}</span>` : ''}${n.unfilled ? ` · <span class="dash-warn">${escapeHtml(t('rewards_card.empty_slots', { n: n.unfilled }))}</span>` : ''}</span>`
+        ? `<span title="${n.submittedAt ? escapeHtml(t('rewards_card.sent_at', { when: when(n.submittedAt) })) : ''}">${ic('check', 'ok')}${escapeHtml(t('rewards_card.list_sent', { count: n.ranked }))}${n.unfilled ? ` · <span class="dash-warn">${escapeHtml(t('rewards_card.empty_slots', { n: n.unfilled }))}</span>` : ''}</span>`
         : p.open
           ? `<span class="dash-warn">${ic('warning', 'warn')}${escapeHtml(t('rewards_card.list_not_sent'))}</span>`
           : `<span class="dash-muted">${escapeHtml(t('rewards_card.no_list_closed'))}</span>`;
@@ -388,7 +469,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       // 4. Buyout, only when it applies
       const gold = '<span class="chest-glyph gold"></span>';
       const buyout = r.hasBuyoutBonus
-        ? `<div class="dash-line dash-small" title="${escapeHtml(t('rewards_card.buyout_bonus_help') + (r.buyoutThreat ? ` · ${t('rewards_card.buyout_threat', { threat: r.buyoutThreat })}` : ''))}"><span>${ic('shield')}${th('rewards_card.buyout_bonus', { amount: '<strong>+1</strong>', chest: gold })}</span></div>`
+        ? `<div class="dash-line dash-small" title="${escapeHtml(t('rewards_card.buyout_bonus_help_defender') + (r.buyoutThreat ? ` · ${t('rewards_card.buyout_threat', { threat: r.buyoutThreat })}` : ''))}"><span>${ic('shield')}${th('rewards_card.buyout_bonus', { amount: '<strong>+1</strong>', chest: gold })}</span></div>`
         : r.isWloDeducted
           ? `<div class="dash-line dash-small" title="${escapeHtml(t('rewards_card.buyout_cost_help'))}"><span>${ic('scale')}${th('rewards_card.buyout_cost', { amount: '<strong>−1</strong>', chest: gold })}</span></div>`
           : '';
@@ -431,6 +512,13 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     // Times are Game Time (UTC-2) and shown with the reader's own time beside them.
     let caravanFilter = { text: '', now: false };
     let caravanEditing = null; // id of the row being edited
+    // The alliance sheet's suggestions (its "Caravan Bank" tab) and a just-made sync key
+    let cvSuggest = null; // { names: [{ name, balance }], link, url } or { error }
+    // The sheet picker (js/sheet-list.js) for where the caravan list is: made once and moved
+    // into each new drawing of the rotor, so a half-made choice survives a pick or a refresh
+    let cvPicker = null;
+    let cvWhereOpen = false;
+    let cvNewKey = '';
 
     const gtToLocal = (hhmm) => {
       const [h, m] = hhmm.split(':').map(Number);
@@ -503,6 +591,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const leader = isLeader();
       el.hidden = !c;
       if (!c) return;
+      caravanOpen = !isFolded('caravan');
       const all = c.roster || [];
       const picked = all.filter((p) => p.picked);
       const q = caravanFilter.text.trim().toLowerCase();
@@ -547,9 +636,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       };
 
       el.innerHTML = `
-        <h3 class="dash-card-title" id="dash-caravan-title">${ic('caravan')}${escapeHtml(t('caravan.title'))} <span class="dash-tag">${escapeHtml(t('caravan.picked_count', { picked: picked.length, total: all.length }))}</span></h3>
+        <div class="dash-cv-top">
+          <h3 class="dash-card-title" id="dash-caravan-title">${ic('caravan')}${escapeHtml(t('caravan.title'))}</h3>
+          <span class="dash-tag">${escapeHtml(t('caravan.picked_count', { picked: picked.length, total: all.length }))}</span>
+          <button type="button" class="dash-icon-btn dash-roster-toggle" id="caravan-toggle" aria-expanded="${caravanOpen}" aria-controls="caravan-body" aria-label="${escapeHtml(t(caravanOpen ? 'caravan.hide' : 'caravan.show'))}" title="${escapeHtml(t(caravanOpen ? 'caravan.hide' : 'caravan.show'))}">${ic('chevron')}</button>
+        </div>
+        <div id="caravan-body"${caravanOpen ? '' : ' hidden'}>
         ${leader ? `<div class="dash-cv-bar">
-          <label class="dash-check"><input type="checkbox" id="cv-members"${c.membersCanView ? ' checked' : ''}> ${ic('users')}${escapeHtml(t('caravan.members_can_view'))}</label>
+          <label class="dash-check site-switch"><input type="checkbox" role="switch" id="cv-members"${c.membersCanView ? ' checked' : ''}> ${ic('users')}${escapeHtml(t('caravan.members_can_view'))}</label>
           <span class="dash-cv-actions">
             <button type="button" class="dash-icon-btn" data-cv="copy">${ic('clipboard')}${escapeHtml(t('caravan.copy_status'))}</button>
             <button type="button" class="dash-icon-btn" data-cv="new-week">${ic('refresh')}${escapeHtml(t('caravan.new_week'))}</button>
@@ -571,9 +665,21 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         <div class="dash-cv-hint dash-small" id="cv-add-hint" aria-live="polite"></div>
         ${Array.isArray(data.members) || data.pictures ? trackerCredit() : ''}
         <div class="dash-muted dash-small">${escapeHtml(t('caravan.times_help'))}</div>
+        ${sheetPanel(all)}
+        ${data.viewer.canNominate ? keyPanel() : ''}
         <div class="dash-error" id="cv-error"></div>
-        ${Array.isArray(data.members) ? `<datalist id="cv-member-names">${data.members.map((n) => `<option value="${escapeHtml(n)}"></option>`).join('')}</datalist>` : ''}` : ''}`;
+        ${Array.isArray(data.members) ? `<datalist id="cv-member-names">${data.members.map((n) => `<option value="${escapeHtml(n)}"></option>`).join('')}</datalist>` : ''}` : ''}
+        </div>`;
+      // Shown or hidden like the member list (owner request, 2026-11-27)
+      $('caravan-toggle').addEventListener('click', () => {
+        keepInPlace(() => $('dash-caravan'), () => {
+          setFolded('caravan', caravanOpen);
+          renderCaravan();
+        });
+        $('caravan-toggle')?.focus();
+      });
       if (leader) wireNameHints(el);
+      if (leader) placeSheetPicker();
       const search = $('cv-search');
       search.addEventListener('input', () => {
         caravanFilter.text = search.value;
@@ -589,6 +695,114 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         const ok = await caravanChange({ action: 'caravan-add', name: $('cv-add-name').value, from: $('cv-add-from').value, to: $('cv-add-to').value });
         if (ok) $('cv-add-name')?.focus();
       });
+    }
+
+    /**
+     * The alliance sheet's suggested players (owner request, 2026-11-27): its Duel Tools
+     * "Caravan Bank" tab lists who has the points for a caravan this week. Pick them here
+     * (or add them to the rotor first); the sheet takes the picks back with its sync key.
+     */
+    function sheetPanel(all) {
+      const set = data.dashboard.settings || {};
+      const link = (cvSuggest && cvSuggest.link) || set.caravanLink;
+      const byName = new Map(all.map((p) => [p.name.toLowerCase(), p]));
+      let body = '';
+      if (cvSuggest && cvSuggest.error) body = `<p class="dash-error">${escapeHtml(cvSuggest.error)}</p>`;
+      else if (cvSuggest) {
+        body = cvSuggest.names.length
+          ? `<ul class="dash-cv-list">${cvSuggest.names
+              .map((s) => {
+                const p = byName.get(s.name.toLowerCase());
+                const act = !p
+                  ? `<button type="button" class="dash-icon-btn" data-cv="sheet-add" data-name="${escapeHtml(s.name)}">${ic('plus')}${escapeHtml(t('caravan.sheet_add'))}</button>`
+                  : p.picked
+                    ? `<span class="dash-muted">✓ ${escapeHtml(t('caravan.sheet_picked'))}</span>`
+                    : `<button type="button" class="dash-btn" data-cv="sheet-pick" data-id="${escapeHtml(p.id)}">${escapeHtml(t('caravan.pick'))}</button>`;
+                return `<li class="dash-cv-row"><span class="dash-cv-name">${escapeHtml(s.name)}</span><span class="dash-cv-when dash-muted">${s.balance !== null ? escapeHtml(t('caravan.sheet_points', { n: s.balance.toLocaleString() })) : ''}</span><span class="dash-cv-tools">${act}</span></li>`;
+              })
+              .join('')}</ul>`
+          : `<p class="dash-muted dash-small">${escapeHtml(t('caravan.sheet_none'))}</p>`;
+      }
+      return `<details class="dash-cv-sheet"${cvSuggest || cvWhereOpen ? ' open' : ''}>
+        <summary>${ic('table')}${escapeHtml(t('caravan.sheet_title'))}</summary>
+        <p class="dash-muted dash-small">${escapeHtml(t('caravan.sheet_help'))}</p>
+        <div class="dash-cv-sheet-bar">
+          <button type="button" class="dash-icon-btn" data-cv="sheet-load">${ic('refresh')}${escapeHtml(t('caravan.sheet_load'))}</button>
+          ${link ? `<span class="dash-muted dash-small">${escapeHtml(t('sheet_list.linked', { tab: link.tab, range: link.range }))}</span>` : ''}
+        </div>
+        ${body}
+        <details class="dash-cv-where" id="cv-where"${cvWhereOpen ? ' open' : ''}>
+          <summary>${escapeHtml(t('sheet_list.change'))}</summary>
+          <div id="cv-sheet-picker"></div>
+        </details>
+      </details>`;
+    }
+
+    /** After each drawing: the picker back in its place (made the first time it's opened). */
+    function placeSheetPicker() {
+      const where = $('cv-where');
+      if (!where) return;
+      where.addEventListener('toggle', () => {
+        cvWhereOpen = where.open;
+        if (where.open) placeSheetPicker.mountNow();
+      });
+      if (cvPicker) where.querySelector('#cv-sheet-picker').replaceWith(cvPicker.el);
+      else if (cvWhereOpen) placeSheetPicker.mountNow();
+    }
+    placeSheetPicker.mountNow = () => {
+      if (cvPicker || !window.SheetList) return;
+      const el = $('cv-sheet-picker');
+      const set = data.dashboard.settings || {};
+      const ask = (action, extra) => {
+        if (action === 'sheet-tabs' || action === 'sheet-grid') {
+          return dashAsk({ action, source: { kind: 'sheet', url: extra.url, gid: extra.gid } });
+        }
+        return dashAsk({ action: 'caravan-link', link: extra.link });
+      };
+      cvPicker = SheetList.mount(el, {
+        roles: ['name', 'points'],
+        // Duel Tools v4.8's place (older scripts: I1:J30, which the server also reads)
+        preset: { tab: 'Caravan Bank', range: 'K1:L30', cols: { name: 0, points: 1 } },
+        url: (set.caravanLink && set.caravanLink.url) || set.sheetUrl || set.capitolSheet || '',
+        link: set.caravanLink || null,
+        ask,
+        onLinked: (out) => {
+          cvSuggest = out;
+          data.dashboard.settings = { ...set, caravanLink: out.link, sheetUrl: set.sheetUrl || out.url };
+          cvWhereOpen = false;
+          renderCaravan();
+        },
+      });
+      cvPicker.el = el;
+    };
+
+    /** The sheet sync key (R5s and Stewards): the sheet's script reads the picks with it. */
+    function keyPanel() {
+      const k = data.dashboard.settings && data.dashboard.settings.caravanKey;
+      const when = (v) => new Date(v).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+      return `<details class="dash-cv-sheet"${cvNewKey ? ' open' : ''}>
+        <summary>${ic('lock')}${escapeHtml(t('caravan.key_title'))}</summary>
+        <p class="dash-muted dash-small">${escapeHtml(t('caravan.key_help'))}</p>
+        ${cvNewKey ? `<p class="dash-small">${ic('warning', 'warn')}${escapeHtml(t('caravan.key_once'))}</p>
+          <div class="dash-cv-sheet-bar"><input type="text" id="cv-key" readonly value="${escapeHtml(cvNewKey)}" aria-label="${escapeHtml(t('caravan.key_title'))}"><button type="button" class="dash-icon-btn" data-cv="key-copy">${ic('clipboard')}${escapeHtml(t('common.copy'))}</button></div>` : ''}
+        <p class="dash-small">${k ? escapeHtml(t('caravan.key_active', { end: k.end || '', when: when(k.at), by: k.by || '—' })) : escapeHtml(t('caravan.key_none'))}</p>
+        <div class="dash-cv-sheet-bar">
+          <button type="button" class="dash-icon-btn" data-cv="key-create">${ic('plus')}${escapeHtml(t(k ? 'caravan.key_replace' : 'caravan.key_create'))}</button>
+          ${k ? `<button type="button" class="dash-icon-btn" data-cv="key-revoke">${ic('trash')}${escapeHtml(t('caravan.key_revoke'))}</button>` : ''}
+        </div>
+      </details>`;
+    }
+
+    /** A dashboard request that isn't a saved edit (sheet suggestions, the sync key). */
+    async function dashAsk(body) {
+      const res = await fetch('/api/dashboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${loginPass()}` },
+        body: JSON.stringify({ alliance: data.alliance.tag, ...body }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw Object.assign(new Error(out.error || `HTTP ${res.status}`), { code: out.code });
+      return out;
     }
 
     /** "Player data from the Last Asylum Tracker" (owner request: wherever its data shows). */
@@ -614,6 +828,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     // open: the member list is shown (owner, 2026-11-23: it starts closed, so phones can scroll
     // past it; "Show members" opens it for this visit)
     let rosterView = { text: '', sort: 'power', open: false };
+    let caravanOpen = false; // the Caravan Rotor's list, shown or hidden: isFolded('caravan')
     const ROSTER_SORTS = {
       power: (a, b) => b.power - a.power,
       name: (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),
@@ -677,8 +892,9 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         renderRoster();
         renderCaravan();
       } catch (err) {
-        alert(err.message);
         renderRoster();
+        // Under the roster card's top line, where Refresh was pressed
+        siteNote($('dash-roster').querySelector('.dash-cv-top'), err.message, { place: 'after' });
       }
     }
 
@@ -687,6 +903,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const r = data.roster;
       el.hidden = !r;
       if (!r) return;
+      rosterView.open = !isFolded('roster');
       const leader = isLeader();
       const all = r.members || [];
       // Today's research donations and help: leaders only (the server sends them only to them)
@@ -715,11 +932,15 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         .map((k) => `<button type="button" class="dash-icon-btn" data-roster-sort="${k}" aria-pressed="${rosterView.sort === k}">${escapeHtml(t(`roster.sort_${k}`))}</button>`)
         .join('');
       el.innerHTML = `
-        <div class="dash-roster-head">
+        <!-- One top line: the title and Show/Hide members; the totals and Refresh only once it's
+             open (owner request, 2026-11-27: saves the space when closed, like the rotor) -->
+        <div class="dash-cv-top">
           <h3 class="dash-card-title" id="dash-roster-title">${ic('users')}${escapeHtml(t('roster.title'))}</h3>
-          ${refreshButton(r.refresh)}
+          ${r.members
+            ? `<button type="button" class="dash-icon-btn dash-roster-toggle" id="roster-toggle" aria-expanded="${rosterView.open}" aria-controls="roster-body" aria-label="${escapeHtml(t(rosterView.open ? 'roster.hide' : 'roster.show'))}" title="${escapeHtml(t(rosterView.open ? 'roster.hide' : 'roster.show'))}">${ic('chevron')}</button>`
+            : refreshButton(r.refresh)}
         </div>
-        ${r.members ? `<p class="dash-roster-summary"><span class="dash-tag">${escapeHtml(t('roster.summary', { n: all.length, might: might(r.power) }))}</span><button type="button" class="dash-icon-btn dash-roster-toggle" id="roster-toggle" aria-expanded="${rosterView.open}" aria-controls="roster-body">${ic('chevron')}${escapeHtml(t(rosterView.open ? 'roster.hide' : 'roster.show'))}</button></p>` : ''}
+        ${r.members && rosterView.open ? `<div class="dash-roster-summary"><span class="dash-tag">${escapeHtml(t('roster.summary', { n: all.length, might: might(r.power) }))}</span>${refreshButton(r.refresh)}</div>` : ''}
         ${r.members && !rosterView.open
           ? ''
           : r.members
@@ -732,8 +953,10 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
             ${trackerCredit()}</div>`
           : `<p class="dash-muted">${escapeHtml(t('roster.unavailable'))}</p>${trackerCredit()}`}`;
       $('roster-toggle')?.addEventListener('click', () => {
-        rosterView.open = !rosterView.open;
-        renderRoster();
+        keepInPlace(() => $('dash-roster'), () => {
+          setFolded('roster', rosterView.open);
+          renderRoster();
+        });
         $('roster-toggle')?.focus();
       });
       const search = $('roster-search');
@@ -754,12 +977,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       el.querySelectorAll('[data-roster-id]').forEach((b) =>
         b.addEventListener('click', async () => {
           try {
-            await navigator.clipboard.writeText(b.dataset.rosterId);
-            b.textContent = t('roster.copied');
-            setTimeout(() => (b.textContent = `ID ${b.dataset.rosterId}`), 1200);
-          } catch {
-            // No clipboard (an old browser): the ID stays visible to copy by hand
-          }
+            await window.siteCopy(b.dataset.rosterId, b, { copied: t('roster.copied') });
+          } catch {}
         }),
       );
       $('roster-refresh')?.addEventListener('click', refreshRoster);
@@ -770,7 +989,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       if (error) {
         const box = $('cv-error');
         if (box) box.textContent = error;
-        else alert(t('common.not_saved', { error }));
+        else window.siteDialog.notice(t('common.not_saved', { error }), { tone: 'bad' });
         return false;
       }
       return true;
@@ -791,6 +1010,54 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     $('dash-caravan').addEventListener('click', async (e) => {
       const b = e.target.closest('[data-cv]');
       if (!b) return;
+      // The sheet's suggestions and the sync key (2026-11-27)
+      if (b.dataset.cv === 'sheet-load') {
+        b.disabled = true;
+        try {
+          cvSuggest = await dashAsk({ action: 'caravan-suggest' });
+        } catch (err) {
+          cvSuggest = { error: err.message };
+          // Not linked yet (or the sheet changed): show where to pick the list
+          if (err.code === 'no_link' || err.code === 'changed') cvWhereOpen = true;
+        }
+        return renderCaravan();
+      }
+      if (b.dataset.cv === 'sheet-pick') {
+        b.disabled = true;
+        await caravanChange({ action: 'caravan-pick', id: b.dataset.id });
+        return;
+      }
+      if (b.dataset.cv === 'sheet-add') {
+        b.disabled = true;
+        await caravanChange({ action: 'caravan-add', name: b.dataset.name, from: '', to: '' });
+        return;
+      }
+      if (b.dataset.cv === 'key-create' || b.dataset.cv === 'key-revoke') {
+        const create = b.dataset.cv === 'key-create';
+        const which = create ? (data.dashboard.settings?.caravanKey ? 'key_replace' : 'key_create') : 'key_revoke';
+        if (!(await window.siteDialog.confirm(t(`caravan.${which}_confirm`), { ok: t(`caravan.${which}_ok`), danger: which !== 'key_create' }))) return;
+        b.disabled = true;
+        try {
+          const out = await dashAsk({ action: create ? 'caravan-key-create' : 'caravan-key-revoke' });
+          const settings = { ...(data.dashboard.settings || {}) };
+          if (create) settings.caravanKey = out.record;
+          else delete settings.caravanKey;
+          data.dashboard.settings = settings;
+          cvNewKey = create ? out.key : '';
+        } catch (err) {
+          renderCaravan();
+          // In the rotor's own message line, under the key buttons
+          const box = $('cv-error');
+          if (box) box.textContent = t('common.not_saved', { error: err.message });
+          else window.siteDialog.notice(t('common.not_saved', { error: err.message }), { tone: 'bad' });
+          return;
+        }
+        return renderCaravan();
+      }
+      if (b.dataset.cv === 'key-copy') {
+        if (!(await window.siteCopy(cvNewKey, b, { title: t('common.copy_title') }))) $('cv-key')?.select();
+        return;
+      }
       const act = b.dataset.cv;
       const id = b.closest('[data-id]')?.dataset.id;
       if (act === 'now') {
@@ -799,13 +1066,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (act === 'copy') {
         const text = caravanStatusText();
-        try {
-          await navigator.clipboard.writeText(text);
-          b.textContent = t('common.copied');
-          setTimeout(() => renderCaravan(), 1200);
-        } catch (err) {
-          prompt(t('caravan.copy_prompt'), text);
-        }
+        await window.siteCopy(text, b, { title: t('caravan.copy_prompt') });
         return;
       }
       if (act === 'edit') {
@@ -827,11 +1088,11 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       }
       if (act === 'remove') {
         const p = data.dashboard.caravan.roster.find((x) => x.id === id);
-        if (!confirm(t('caravan.confirm_remove', { name: p ? p.name : t('caravan.this_player') }))) return;
+        if (!(await window.siteDialog.confirm(t('caravan.confirm_remove', { name: p ? p.name : t('caravan.this_player') }), { ok: t('common.remove'), danger: true }))) return;
         return caravanChange({ action: 'caravan-remove', id });
       }
       if (act === 'new-week') {
-        if (!confirm(t('caravan.confirm_new_week'))) return;
+        if (!(await window.siteDialog.confirm(t('caravan.confirm_new_week'), { ok: t('caravan.new_week_ok') }))) return;
         return caravanChange({ action: 'caravan-new-week' });
       }
       b.disabled = true;
@@ -860,7 +1121,12 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         : w.updatedAt
           ? t('dashboard.updated', { when: new Date(w.updatedAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) })
           : '';
-      const sync = linked && isLeader() ? `<button type="button" class="dash-sync" data-act="sync" title="${escapeHtml(t('dashboard.sync_help'))}">${ic('refresh')}${escapeHtml(t('dashboard.sync_now'))}</button>` : '';
+      // Sync: a square button in the title row, left of Show/Hide (owner, 2026-11-27), so the
+      // line under the title keeps its place; it spins while the sheet is read
+      const sync = linked && isLeader() ? `<button type="button" class="dash-icon-btn dash-head-btn" data-act="sync" title="${escapeHtml(`${t('dashboard.sync_now')}: ${t('dashboard.sync_help')}`)}" aria-label="${escapeHtml(t('dashboard.sync_now'))}">${ic('refresh')}</button>` : '';
+      // Fullscreen (owner, 2026-11-29): left of Show/Hide; hidden while the card is folded
+      // and while editing (applyFolds)
+      const full = editing ? '' : `<button type="button" class="dash-icon-btn dash-head-btn dash-full" data-act="full" title="${escapeHtml(t('dashboard.fullscreen'))}" aria-label="${escapeHtml(t('dashboard.fullscreen'))}" aria-pressed="false">${ic('maximize')}</button>`;
       const tool = (act, label, glyph, off) =>
         `<button type="button" class="dash-icon-btn" data-act="${act}" ${off ? 'disabled' : ''} title="${escapeHtml(t(label))}" aria-label="${escapeHtml(t(label))}">${glyph}</button>`;
       // ▲▼ are set for the card's place on the page by arrange() (charts and the page's own cards)
@@ -868,8 +1134,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ? `<div class="dash-widget-tools">${tool('up', 'common.move_up', '▲')}${tool('down', 'common.move_down', '▼')}${tool('edit', 'common.edit', ic('pencil', 'solo'))}${tool('delete', 'common.delete', ic('trash', 'solo'))}</div>`
         : '';
       return `<article class="dash-card dash-widget" data-key="${escapeHtml(w.id)}" data-id="${escapeHtml(w.id)}" data-type="${escapeHtml(w.type || '')}">
-        <div class="dash-widget-head"><h3 class="dash-card-title">${escapeHtml(w.title)}</h3>${tools}</div>
-        <div class="dash-widget-meta">${isLeader() ? `<span>${visIcon}${escapeHtml(vis)}</span>` : ''}${updated ? `<span>${linked ? ic('link') : ''}${escapeHtml(updated)}</span>` : ''}${sync}</div>
+        <div class="dash-widget-head"><h3 class="dash-card-title">${escapeHtml(w.title)}${newCharts.has(w.id) && !editing ? ` <span class="dash-tag dash-new">${escapeHtml(t('dashboard.new_chart'))}</span>` : ''}</h3>${tools}${sync}${full}</div>
+        <div class="dash-widget-meta">${isLeader() ? `<span>${visIcon}${escapeHtml(vis)}</span>` : ''}${updated ? `<span>${linked ? ic('link') : ''}${escapeHtml(updated)}</span>` : ''}</div>
         ${w.note ? `<p class="dash-widget-note">${escapeHtml(w.note)}</p>` : ''}
         ${isLeader() && w.data?.skipped?.length ? `<p class="dash-muted dash-small dash-skipped">${ic('warning', 'warn')}${escapeHtml(t('dashboard.tabs_skipped', { names: w.data.skipped.join(', ') }))}</p>` : ''}
         <div class="dash-widget-body">${W.render(w)}</div>
@@ -880,10 +1146,14 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
       const list = (data.dashboard && data.dashboard.widgets) || [];
       const el = $('dash-widgets');
       el.hidden = false;
-      $('dash-edit-bar').hidden = !isLeader();
+      $('dash-edit-bar').hidden = false;
+      $('dash-edit-toggle').hidden = !isLeader();
+      $('dash-add').hidden = !(editing && isLeader());
+      $('dash-edit-more').hidden = !((editing && isLeader()) || arranging);
       $('dash-edit-toggle').setAttribute('aria-pressed', String(editing));
-      // Always beside Edit Dashboard (greyed out until editing), so Edit doesn't shift
-      $('dash-add').disabled = !editing;
+      $('dash-arrange').setAttribute('aria-pressed', String(arranging));
+      $('dash-arrange-reset').hidden = !arranging;
+      $('dash-arrange-help').hidden = !arranging;
       renderImages();
       // The charts are drawn afresh; the page's own cards (in their .dash-slot) stay
       el.querySelectorAll(':scope > .dash-widget, :scope > .dash-empty').forEach((n) => n.remove());
@@ -901,19 +1171,229 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         W.mount(card.querySelector('.dash-widget-body'), w);
       });
       arrange();
+      markSeen(list.map((w) => w.id));
+      // A chart open in fullscreen stays open when the charts are drawn again (a sync)
+      if (fullKey) {
+        const card = el.querySelector(`:scope > .dash-widget[data-key="${CSS.escape(fullKey)}"]`);
+        if (card && !editing) showFull(card, true);
+        else leaveFull();
+      }
     }
+
+    // ── Fullscreen for a chart or table (owner, 2026-11-29) ──────────────────────────────
+    // The card fills the screen (the browser's own fullscreen where it allows a part of the
+    // page; iPhones don't, so there it fills the window) and is drawn again at that size.
+    // Leaving: the same button, Escape, or Back (a history step is added on the way in).
+    let fullKey = null;
+    function redrawCard(card) {
+      const w = (data.dashboard?.widgets || []).find((x) => x.id === card.dataset.key);
+      const body = card.querySelector('.dash-widget-body');
+      if (w && body) {
+        body.innerHTML = W.render(w);
+        W.mount(body, w);
+      }
+    }
+    function fullButton(card, on) {
+      const b = card.querySelector('.dash-full');
+      if (!b) return;
+      const label = t(on ? 'dashboard.fullscreen_exit' : 'dashboard.fullscreen');
+      b.innerHTML = ic(on ? 'minimize' : 'maximize');
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', label);
+      b.title = label;
+    }
+    /** Opens `card` fullscreen; `again`: it already was (drawn afresh), so no new history step. */
+    function showFull(card, again = false) {
+      fullKey = card.dataset.key;
+      fullAtWidth = window.innerWidth;
+      card.classList.add('is-full');
+      document.body.classList.add('dash-full-open');
+      fullButton(card, true);
+      if (!again) {
+        history.pushState({ ...(history.state || {}), dashFull: fullKey }, '');
+        if (card.requestFullscreen && !document.fullscreenElement) card.requestFullscreen().catch(() => {});
+      }
+      redrawCard(card);
+      if (!again) card.querySelector('.dash-full')?.focus();
+    }
+    /** Closes fullscreen; `fromBack`: Back did it (the history step is already gone). */
+    function leaveFull(fromBack = false) {
+      const key = fullKey;
+      if (!key) return;
+      fullKey = null;
+      document.body.classList.remove('dash-full-open');
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      if (!fromBack && history.state?.dashFull) history.back();
+      const card = $('dash-widgets').querySelector(`:scope > [data-key="${CSS.escape(key)}"]`);
+      if (!card) return;
+      card.classList.remove('is-full');
+      fullButton(card, false);
+      redrawCard(card);
+      card.scrollIntoView({ block: 'nearest' });
+      card.querySelector('.dash-full')?.focus();
+    }
+    window.addEventListener('popstate', () => leaveFull(true));
+    // The browser's own fullscreen left with its own keys or gestures
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && fullKey) leaveFull();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && fullKey) leaveFull();
+    });
+    // Turning the phone: drawn again for the new shape. Only when the width changes: the
+    // on-screen keyboard (a dropdown's search box) changes just the height, and drawing again
+    // then closed the dropdown and the keyboard with it (owner report, 2026-11-30)
+    let fullResize = null;
+    let fullAtWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (!fullKey || window.innerWidth === fullAtWidth) return;
+      fullAtWidth = window.innerWidth;
+      clearTimeout(fullResize);
+      fullResize = setTimeout(() => {
+        const card = fullKey && $('dash-widgets').querySelector(`:scope > [data-key="${CSS.escape(fullKey)}"]`);
+        if (card) redrawCard(card);
+      }, 150);
+    });
 
     // ---------- The page's order (owner request, 2026-11-23) ----------
     // Leaders move the page's own cards (Weekly Rewards, Caravan Rotor, the roster, Alliance
     // growth) among the charts with the same ▲▼, in edit mode. The order is saved for the
     // alliance (dashboard.layout; api/_dashboard.js layoutOrder, move-item).
-    const BUILT_INS = ['rewards', 'caravan', 'roster', 'growth'];
-    const BUILT_IN_NAMES = { rewards: 'rewards_card.title', caravan: 'caravan.title', roster: 'roster.title', growth: 'stats.growth_title' };
-    /** As api/_dashboard.js layoutOrder(): the saved order, the page's own cards first if unnamed, new charts last. */
+    const BUILT_INS = ['rewards', 'caravan', 'roster', 'migration', 'growth'];
+    const BUILT_IN_NAMES = { rewards: 'rewards_card.title', caravan: 'caravan.title', roster: 'roster.title', migration: 'migration.card_title', growth: 'stats.growth_title' };
+    // Two groups (owner request, 2026-11-27): the tools always above the charts (Alliance
+    // growth and the alliance's own); cards move only within their group.
+    const TOOLS = ['rewards', 'caravan', 'roster', 'migration'];
+    const groupOf = (key) => (TOOLS.includes(key) ? 'tools' : 'charts');
+    /** As api/_dashboard.js layoutOrder(): tools then charts, each in the saved order; unnamed ones (a new chart) first in their group. */
     function layoutOrder(layout, ids) {
       const known = new Set([...BUILT_INS, ...ids]);
       const named = [...new Set((layout || []).filter((k) => known.has(k)))];
-      return [...BUILT_INS.filter((k) => !named.includes(k)), ...named, ...ids.filter((id) => !named.includes(id))];
+      const charts = ['growth', ...ids];
+      return [
+        ...TOOLS.filter((k) => !named.includes(k)),
+        ...named.filter((k) => groupOf(k) === 'tools'),
+        ...charts.filter((k) => !named.includes(k)),
+        ...named.filter((k) => groupOf(k) === 'charts'),
+      ];
+    }
+
+    // ---------- Each viewer's own view (owner request, 2026-11-27) ----------
+    // Kept in this browser, for each alliance: which cards are folded, the viewer's own order
+    // within the tools and within the charts ("Arrange my view"), and the charts already seen
+    // (one added since is tagged "New" for that visit). Leaders' Edit dashboard still sets the
+    // alliance's order, which a viewer without an order of their own follows.
+    const FOLDED_FIRST = { caravan: true, roster: true }; // closed until opened
+    let view = null;
+    let viewFor = null;
+    let newCharts = new Set();
+    let newFor = null;
+    let arranging = false;
+    function myView() {
+      const tag = data && data.alliance ? data.alliance.tag : '';
+      if (!view || viewFor !== tag) {
+        viewFor = tag;
+        view = { folded: {}, order: { tools: [], charts: [] }, seen: null };
+        try {
+          const v = JSON.parse(localStorage.getItem(`dash-view:${tag}`) || 'null');
+          if (v && typeof v === 'object') {
+            view.folded = v.folded && typeof v.folded === 'object' ? v.folded : {};
+            view.order = { tools: [], charts: [], ...(v.order || {}) };
+            view.seen = Array.isArray(v.seen) ? v.seen : null;
+          }
+        } catch (e) {
+          // No storage (private window): the alliance's view, nothing remembered
+        }
+      }
+      return view;
+    }
+    function saveView() {
+      try {
+        localStorage.setItem(`dash-view:${viewFor}`, JSON.stringify(view));
+      } catch (e) {
+        // Not kept; the page still works
+      }
+    }
+    const isFolded = (key) => {
+      const f = myView().folded[key];
+      return f === undefined ? Boolean(FOLDED_FIRST[key]) : Boolean(f);
+    };
+    function setFolded(key, folded) {
+      myView().folded[key] = folded;
+      saveView();
+    }
+    /**
+     * Opening or closing a card keeps it where it is on screen (owner report, 2026-11-27: the
+     * page jumped, so the card ended up far from the finger). `card()` finds it again after the
+     * change, which may draw it afresh.
+     */
+    function keepInPlace(card, change) {
+      const before = card()?.getBoundingClientRect().top;
+      change();
+      const after = card()?.getBoundingClientRect().top;
+      if (Number.isFinite(before) && Number.isFinite(after) && Math.abs(after - before) > 1) window.scrollBy(0, after - before);
+    }
+
+    /** After a load: the charts not seen before on this device are "New" for this visit. */
+    function noteNewCharts() {
+      if (!data || !data.dashboard) return;
+      const v = myView();
+      if (newFor !== viewFor) {
+        newFor = viewFor;
+        newCharts = new Set();
+      }
+      const ids = (data.dashboard.widgets || []).map((w) => w.id);
+      if (!Array.isArray(v.seen)) {
+        // A first visit: nothing is new
+        v.seen = ids;
+        return saveView();
+      }
+      ids.filter((id) => !v.seen.includes(id)).forEach((id) => newCharts.add(id));
+    }
+    function markSeen(ids) {
+      const v = myView();
+      if (!Array.isArray(v.seen) || ids.some((id) => !v.seen.includes(id)) || v.seen.length !== ids.length) {
+        v.seen = ids;
+        saveView();
+      }
+    }
+    /** The order for this viewer: the alliance's while editing, else their own within each group (cards they haven't placed, like a new chart, first). */
+    function pageOrder() {
+      const ids = (data.dashboard.widgets || []).map((w) => w.id);
+      const base = layoutOrder(data.dashboard.layout, ids);
+      if (editing) return base;
+      const mine = myView().order;
+      return ['tools', 'charts'].flatMap((g) => {
+        const list = base.filter((k) => groupOf(k) === g);
+        const own = (mine[g] || []).filter((k) => list.includes(k));
+        return own.length ? [...list.filter((k) => !own.includes(k)), ...own] : list;
+      });
+    }
+
+    /** Each card's Show/Hide (the rotor and the roster have their own), and folded cards closed. */
+    function applyFolds() {
+      const el = $('dash-widgets');
+      el.querySelectorAll(':scope > .dash-slot > .dash-card, :scope > .dash-widget').forEach((card) => {
+        const key = card.closest('[data-key]')?.dataset.key;
+        if (!key || key === 'caravan' || key === 'roster') return;
+        const head = card.querySelector(':scope > .dash-widget-head') || card.querySelector(':scope > h3.dash-card-title');
+        if (!head) return;
+        let btn = head.querySelector(':scope > .dash-fold');
+        if (!btn) {
+          head.insertAdjacentHTML('beforeend', `<button type="button" class="dash-icon-btn dash-roster-toggle dash-fold">${ic('chevron')}</button>`);
+          btn = head.querySelector(':scope > .dash-fold');
+        }
+        // While editing, every card is open, so nothing is missed
+        const folded = !editing && isFolded(key);
+        btn.hidden = editing;
+        const fullBtn = head.querySelector(':scope > .dash-full');
+        if (fullBtn) fullBtn.hidden = folded || editing;
+        card.classList.toggle('is-folded', folded);
+        const label = t(folded ? 'dashboard.fold_show' : 'dashboard.fold_hide');
+        btn.setAttribute('aria-expanded', String(!folded));
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      });
     }
     /** A card the viewer sees (a page card whose section is hidden isn't). */
     const shownCard = (n) => !n.hidden && !(n.classList.contains('dash-slot') && n.querySelector(':scope > section')?.hidden);
@@ -923,22 +1403,34 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
     function arrange() {
       const el = $('dash-widgets');
       if (!data || !data.dashboard) return;
-      const ids = (data.dashboard.widgets || []).map((w) => w.id);
-      for (const key of layoutOrder(data.dashboard.layout, ids)) {
-        const node = el.querySelector(`:scope > [data-key="${CSS.escape(key)}"]`);
-        if (node) el.appendChild(node);
-      }
+      // Cards are moved only when the order changed: moving them all every time made the
+      // browser lose its place on the page, so it jumped
+      const want = pageOrder().map((key) => el.querySelector(`:scope > [data-key="${CSS.escape(key)}"]`)).filter(Boolean);
+      const have = [...el.children].filter((n) => n.dataset.key);
+      if (want.some((n, i) => have[i] !== n)) want.forEach((n) => el.appendChild(n));
       const empty = el.querySelector(':scope > .dash-empty');
       if (empty) el.appendChild(empty);
       const tool = (act, label, glyph) =>
         `<button type="button" class="dash-icon-btn" data-act="${act}" title="${escapeHtml(t(label))}" aria-label="${escapeHtml(t(label))}">${glyph}</button>`;
       el.querySelectorAll(':scope > .dash-slot').forEach((slot) => {
-        let bar = slot.querySelector(':scope > .dash-slot-tools');
+        // The leaders' bar, not the viewer's own "Arrange my view" one (same look, also here)
+        let bar = slot.querySelector(':scope > .dash-slot-tools:not(.dash-my-tools)');
         if (!bar) {
           slot.insertAdjacentHTML('afterbegin', `<div class="dash-slot-tools"><span>${escapeHtml(t(BUILT_IN_NAMES[slot.dataset.key]))}</span>${tool('up', 'common.move_up', '▲')}${tool('down', 'common.move_down', '▼')}</div>`);
-          bar = slot.querySelector(':scope > .dash-slot-tools');
+          bar = slot.querySelector(':scope > .dash-slot-tools:not(.dash-my-tools)');
         }
         bar.hidden = !(editing && isLeader());
+      });
+      // "Arrange my view": ▲▼ on every card the viewer sees (their own order)
+      el.querySelectorAll(':scope > [data-key]').forEach((n) => {
+        let mine = n.querySelector(':scope > .dash-my-tools');
+        if (!mine) {
+          // A chart shows its title just below; the page's own cards are named here
+          const name = n.classList.contains('dash-slot') ? t(BUILT_IN_NAMES[n.dataset.key]) : '';
+          n.insertAdjacentHTML('afterbegin', `<div class="dash-slot-tools dash-my-tools"><span>${escapeHtml(name)}</span>${tool('my-up', 'common.move_up', '▲')}${tool('my-down', 'common.move_down', '▼')}</div>`);
+          mine = n.querySelector(':scope > .dash-my-tools');
+        }
+        mine.hidden = !arranging;
       });
       const items = [...el.children].filter((n) => n.dataset.key && shownCard(n));
       let col = 0;
@@ -951,12 +1443,15 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           if (!next || fullWidth(next)) n.classList.add('dash-alone');
           col = 1;
         } else col = 0;
-        const tools = n.querySelector(':scope > .dash-slot-tools, :scope > .dash-widget-head > .dash-widget-tools');
-        const up = tools?.querySelector('[data-act="up"]');
-        const down = tools?.querySelector('[data-act="down"]');
-        if (up) up.disabled = i === 0;
-        if (down) down.disabled = i === items.length - 1;
+        // ▲▼ stop at the end of the card's group (tools stay above charts)
+        const first = i === 0 || groupOf(items[i - 1].dataset.key) !== groupOf(n.dataset.key);
+        const last = i === items.length - 1 || groupOf(items[i + 1].dataset.key) !== groupOf(n.dataset.key);
+        n.querySelectorAll(':scope > .dash-slot-tools, :scope > .dash-widget-head > .dash-widget-tools').forEach((tools) => {
+          tools.querySelectorAll('[data-act="up"], [data-act="my-up"]').forEach((b) => (b.disabled = first));
+          tools.querySelectorAll('[data-act="down"], [data-act="my-down"]').forEach((b) => (b.disabled = last));
+        });
       });
+      applyFolds();
     }
 
     // The alliance's card pictures: their own section and Edit button, after the charts
@@ -991,39 +1486,95 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
 
     $('dash-edit-toggle').addEventListener('click', () => {
       editing = !editing;
+      if (editing) arranging = false;
       if (!editing) closeEditor();
+      renderWidgets();
+    });
+    $('dash-arrange').addEventListener('click', () => {
+      arranging = !arranging;
+      if (arranging && editing) {
+        editing = false;
+        closeEditor();
+      }
+      renderWidgets();
+    });
+    $('dash-arrange-reset').addEventListener('click', async () => {
+      if (!(await window.siteDialog.confirm(t('dashboard.arrange_reset_confirm'), { ok: t('dashboard.arrange_reset_ok') }))) return;
+      myView().order = { tools: [], charts: [] };
+      saveView();
       renderWidgets();
     });
     $('dash-add').addEventListener('click', () => openEditor(null));
     $('dash-widgets').addEventListener('click', async (e) => {
       // Only the cards' own tools (the page's cards have buttons of their own inside)
-      const b = e.target.closest('.dash-widget-tools [data-act], .dash-slot-tools [data-act], .dash-widget-meta [data-act]');
+      // A card's Show/Hide (remembered on this device)
+      const fold = e.target.closest('.dash-fold');
+      if (fold) {
+        const card = fold.closest('[data-key]');
+        const key = card.dataset.key;
+        keepInPlace(() => card, () => {
+          setFolded(key, !isFolded(key));
+          applyFolds();
+          if (isFolded(key)) return;
+          // Drawn again now it has room (a chart drawn while folded has no size)
+          if (key === 'growth') renderGrowth();
+          else {
+            const w = (data.dashboard.widgets || []).find((x) => x.id === key);
+            const body = card.querySelector('.dash-widget-body');
+            if (w && body) {
+              body.innerHTML = W.render(w);
+              W.mount(body, w);
+            }
+          }
+        });
+        return;
+      }
+      const b = e.target.closest('.dash-widget-tools [data-act], .dash-slot-tools [data-act], .dash-widget-head > [data-act]');
       if (!b) return;
       const card = b.closest('[data-key]');
       const id = card.dataset.key;
       const act = b.dataset.act;
-      if (act === 'up' || act === 'down') {
+      if (act === 'full') return fullKey === id ? leaveFull() : showFull(card);
+      const neighbour = (dir) => {
         const items = [...$('dash-widgets').children].filter((n) => n.dataset.key && shownCard(n));
-        const next = items[items.indexOf(card) + (act === 'up' ? -1 : 1)];
+        const next = items[items.indexOf(card) + dir];
+        return next && groupOf(next.dataset.key) === groupOf(id) ? next : null;
+      };
+      if (act === 'up' || act === 'down') {
+        const next = neighbour(act === 'up' ? -1 : 1);
         if (!next) return;
         return save({ action: 'move-item', key: id, to: next.dataset.key });
+      }
+      if (act === 'my-up' || act === 'my-down') {
+        const next = neighbour(act === 'my-up' ? -1 : 1);
+        if (!next) return;
+        const g = groupOf(id);
+        const list = pageOrder().filter((k) => groupOf(k) === g);
+        const a = list.indexOf(id);
+        const z = list.indexOf(next.dataset.key);
+        [list[a], list[z]] = [list[z], list[a]];
+        myView().order[g] = list;
+        saveView();
+        return arrange();
       }
       if (act === 'edit') return openEditor(data.dashboard.widgets.find((w) => w.id === id));
       if (act === 'sync') {
         b.disabled = true;
         const synced = data.dashboard.widgets.find((x) => x.id === id);
         const tabs = synced?.source?.tabs ? synced.source.tabs.count : 0;
-        b.innerHTML = ic('refresh') + escapeHtml(tabs > 1 ? t('dashboard.syncing_tabs', { n: tabs }) : t('dashboard.syncing'));
+        b.classList.add('is-busy');
+        b.title = tabs > 1 ? t('dashboard.syncing_tabs', { n: tabs }) : t('dashboard.syncing');
         const error = await save({ action: 'sync-widget', id });
         if (error && document.body.contains(b)) {
           b.disabled = false;
-          b.innerHTML = ic('refresh') + escapeHtml(t('dashboard.sync_now'));
+          b.classList.remove('is-busy');
+          b.title = `${t('dashboard.sync_now')}: ${t('dashboard.sync_help')}`;
         }
         return;
       }
       if (act === 'delete') {
         const w = data.dashboard.widgets.find((x) => x.id === id);
-        if (!confirm(t('dashboard.confirm_delete', { title: w ? w.title : t('dashboard.this_chart') }))) return;
+        if (!(await window.siteDialog.confirm(t('dashboard.confirm_delete', { title: w ? w.title : t('dashboard.this_chart') }), { ok: t('dashboard.confirm_delete_ok'), danger: true }))) return;
         return save({ action: 'delete-widget', id });
       }
     });
@@ -1045,7 +1596,16 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         remember();
         return '';
       } catch (err) {
-        if (!change.widget && !quiet) alert(t('common.not_saved', { error: err.message }));
+        if (!change.widget && !quiet) {
+          // On the card that was moved, synced or deleted, under its title
+          const key = change.id || change.key;
+          const card = key ? [...document.querySelectorAll('#dash-widgets [data-key]')].find((c) => c.dataset.key === key) : null;
+          const head = card?.querySelector(':scope > .dash-widget-head, :scope > .dash-cv-top');
+          const text = t('common.not_saved', { error: err.message });
+          if (head) siteNote(head, text, { place: 'after' });
+          else if (card) siteNote(card, text, { place: 'prepend' });
+          else window.siteDialog.notice(text, { tone: 'bad' });
+        }
         return err.message;
       }
     }
@@ -1098,7 +1658,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           </div>
           <div class="dash-muted dash-small" id="ed-sheet-status" aria-live="polite"></div>
           <div class="dash-tabs-box" id="ed-tabs-box" hidden>
-            <label class="dash-check"><input type="checkbox" id="ed-tabs-on"${w.source && w.source.tabs ? ' checked' : ''}> ${e('tabs_on')}</label>
+            <label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-tabs-on"${w.source && w.source.tabs ? ' checked' : ''}> ${e('tabs_on')}</label>
             <div class="dash-two" id="ed-tabs-opts"${w.source && w.source.tabs ? '' : ' hidden'}>
               <div><label for="ed-tabs-pattern">${e('tabs_pattern')}</label>
                 <input type="text" id="ed-tabs-pattern" maxlength="40" value="${escapeHtml((w.source && w.source.tabs && w.source.tabs.pattern) || '')}"></div>
@@ -1155,6 +1715,22 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         ...new Set(w.data.rows.map((r) => String(r[w.options.labelCol] ?? '').trim()).filter(Boolean)),
       ];
 
+      /**
+       * What the names column holds (owner request, 2026-12-01): names, or the game's player
+       * or alliance IDs, drawn as names and pictures (js/dashboard-widgets.js named()).
+       */
+      function idKindSelect(o, table = false) {
+        const kinds = [
+          ['', e(table ? 'label_kind_none' : 'label_kind_text')],
+          ['player', e('label_kind_player')],
+          ['alliance', e('label_kind_alliance')],
+        ];
+        return `<label for="ed-idkind">${e(table ? 'label_kind_table' : 'label_kind')}</label>
+          <select id="ed-idkind" data-site-select>${kinds
+            .map(([v, name]) => `<option value="${v}"${(o.labelKind || '') === v ? ' selected' : ''}>${name}</option>`)
+            .join('')}</select>${o.labelKind ? `<p class="dash-help">${e('label_kind_help')}</p>` : ''}`;
+      }
+
       function drawOptions() {
         const o = w.options;
         const cols = w.data.columns;
@@ -1176,8 +1752,9 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           const multi = w.type === 'bar' || w.type === 'line';
           const swap = multi && Boolean(o.swap);
           html += `<label for="ed-label">${e(swap ? 'labels_swapped' : 'labels')}</label>${colSelect('ed-label', o.labelCol)}`;
+          html += idKindSelect(o);
           if (multi) {
-            html += `<label class="dash-check"><input type="checkbox" id="ed-swap"${swap ? ' checked' : ''}> ${e(w.type === 'line' ? 'swap_line' : 'swap_bar')}</label>`;
+            html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-swap"${swap ? ' checked' : ''}> ${e(w.type === 'line' ? 'swap_line' : 'swap_bar')}</label>`;
             html += `<p class="dash-help">${e('swap_help')}</p>`;
           }
           if (swap) {
@@ -1223,23 +1800,26 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
                 .join('')}</select></div></div>`;
             if (o.order === 'asc') html += `<p class="dash-help">${e('order_asc_help')}</p>`;
             // Compare for viewers (owner, 2026-11-23: useful for some charts, not all)
-            html += `<label class="dash-check"><input type="checkbox" id="ed-compare"${o.compare ? ' checked' : ''}> ${e('compare')}</label>`;
+            html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-compare"${o.compare ? ' checked' : ''}> ${e('compare')}</label>`;
           }
-          html += `<label class="dash-check"><input type="checkbox" id="ed-vertical"${o.vertical ? ' checked' : ''}> ${e(o.stacked ? 'vertical' : 'vertical_leaderboard')}</label>`;
-          html += `<label class="dash-check"><input type="checkbox" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e((o.valueCols || []).length > 1 ? 'traffic_columns' : 'traffic_size')}</label>`;
-          if (o.scale) html += `<label class="dash-check dash-sub"><input type="checkbox" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_reverse')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-vertical"${o.vertical ? ' checked' : ''}> ${e(o.stacked ? 'vertical' : 'vertical_leaderboard')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e((o.valueCols || []).length > 1 ? 'traffic_columns' : 'traffic_size')}</label>`;
+          if (o.scale) html += `<label class="dash-check dash-sub site-switch"><input type="checkbox" role="switch" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_reverse')}</label>`;
         }
-        if (w.type === 'pie') html += `<label class="dash-check"><input type="checkbox" id="ed-donut"${o.donut !== false ? ' checked' : ''}> ${e('donut')}</label>`;
+        if (w.type === 'pie') html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-donut"${o.donut !== false ? ' checked' : ''}> ${e('donut')}</label>`;
         // Compare on a pie, or a line chart with a row per name (swapped) (owner, 2026-11-23)
         if (w.type === 'pie' || (w.type === 'line' && o.swap))
-          html += `<label class="dash-check"><input type="checkbox" id="ed-compare"${o.compare ? ' checked' : ''}> ${e(w.type === 'pie' ? 'compare_pie' : 'compare_line')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-compare"${o.compare ? ' checked' : ''}> ${e(w.type === 'pie' ? 'compare_pie' : 'compare_line')}</label>`;
         if (w.type === 'progress') {
           html += `<label for="ed-target">${e('target')}</label><input type="text" inputmode="decimal" id="ed-target" value="${o.target ?? ''}" placeholder="${e('target_example')}">`;
           html += `<label for="ed-targetcol">${e('target_column')}</label>${colSelect('ed-targetcol', o.targetCol ?? '', { none: e('use_number_above') })}`;
-          html += `<label class="dash-check"><input type="checkbox" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e('traffic_target')}</label>`;
-          if (o.scale) html += `<label class="dash-check dash-sub"><input type="checkbox" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_target_reverse')}</label>`;
+          html += `<label class="dash-check site-switch"><input type="checkbox" role="switch" id="ed-scale"${o.scale ? ' checked' : ''}> ${ic('traffic')}${e('traffic_target')}</label>`;
+          if (o.scale) html += `<label class="dash-check dash-sub site-switch"><input type="checkbox" role="switch" id="ed-reverse"${o.reverse ? ' checked' : ''}> ${ic('updown')}${e('traffic_target_reverse')}</label>`;
         }
         if (w.type === 'table') {
+          // A table's IDs column (2026-12-01): its names column, chosen once IDs are picked
+          html += idKindSelect(o, true);
+          if (o.labelKind) html += `<label for="ed-label">${e('id_column')}</label>${colSelect('ed-label', o.labelCol)}`;
           html += `<label for="ed-hlcol">${e('highlight_where')}</label>${colSelect('ed-hlcol', o.highlightCol ?? '', { none: e('no_highlight') })}`;
           html += `<label for="ed-hlmin">${e('at_least')}</label><input type="text" inputmode="decimal" id="ed-hlmin" value="${o.highlightMin ?? ''}" placeholder="${e('at_least_example')}">`;
         }
@@ -1296,6 +1876,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           );
           o.rowNames = [...new Set([...checkedNow, ...hiddenKept])].slice(0, 6);
         }
+        if ($('ed-idkind')) o.labelKind = $('ed-idkind').value || undefined;
         if ($('ed-vertical')) o.vertical = $('ed-vertical').checked;
         if ($('ed-stacked')) o.stacked = $('ed-stacked').value || undefined;
         if ($('ed-order')) o.order = $('ed-order').value || undefined;
@@ -1340,6 +1921,41 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         box.innerHTML = W.render(w);
         W.mount(box, w);
         highlightGrid();
+        lookUpIds();
+      }
+
+      // The editor's chart of IDs: names and pictures for IDs not seen yet (one request per
+      // change, nothing asked of the tracker: api/dashboard.js resolve-ids)
+      const idsAsked = { player: new Set(), alliance: new Set() };
+      async function lookUpIds() {
+        const kind = w.options.labelKind;
+        if (kind !== 'player' && kind !== 'alliance') return;
+        const label = w.options.labelCol ?? 0;
+        const fresh = [
+          ...new Set(
+            [...w.data.rows.map((r) => r[label]), ...(w.options.rowNames || [])]
+              .map((c) => W.idOf(c, kind))
+              .filter((id) => id && !idsAsked[kind].has(id)),
+          ),
+        ].slice(0, 2000);
+        if (!fresh.length) return;
+        fresh.forEach((id) => idsAsked[kind].add(id));
+        if (kind === 'alliance') allianceBadges();
+        try {
+          const res = await fetch('/api/dashboard', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${loginPass()}` },
+            body: JSON.stringify({ action: 'resolve-ids', kind, ids: fresh, alliance: data.alliance.tag }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok || !body.ids) return;
+          W.setIds(body.ids);
+          if (Object.keys(body.ids.players || {}).length || Object.keys(body.ids.alliances || {}).length) {
+            if ($('ed-preview')) preview();
+          }
+        } catch {
+          // The numbers stay
+        }
       }
 
       // The sheet preview (owner request, 2026-11-23): the sheet's tabs in a list, and the
@@ -1747,6 +2363,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         preview();
       });
       $('ed-cancel').addEventListener('click', closeEditor);
+      // Alliances' badges arrived (allianceBadges): the preview again
+      $('ed-preview').addEventListener('dw-redraw', preview);
       $('ed-save').addEventListener('click', async () => {
         readOptions();
         preview();

@@ -5,7 +5,13 @@
 // public endpoint /api/accept-proposal, which took the bot token as a password; it is now an
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
-import { calculateOverrideAction } from './_cycle_helper.js';
+import { calculateOverrideAction, defendingAlliance, roundFor } from './_rotation_schedule.js';
+import {
+  DEFAULT_CALENDAR_CONFIG,
+  getCycleState,
+  overrideCorrected,
+  overridesOnHold,
+} from './_cycle_clock.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -17,9 +23,11 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
  * save at the same moment (a nomination, another approval) don't wipe each other out.
  */
 import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
-import { BASELINE_SCHEDULES } from './_cycle_helper.js';
-import { readRegister } from './_register.js';
+import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
+import { readRegister } from './_alliance_register.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
+import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
+import { DONE_FILE, withoutDone } from './_daily_done.js';
 
 const jsonResult = (status, json) => ({ status, json });
 
@@ -225,6 +233,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
         }
 
         const revision = Date.now().toString(36);
+        let listedAfter = { players: [], alliances: [] };
         await updateGist((gist) => {
           const currentState = gistJson(gist, 'map-state.json', {
             alliances: {},
@@ -258,14 +267,38 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           currentState.revision = revision;
           currentState.lastUpdated = new Date().toISOString();
           currentState.updatedBy = submittedBy || 'Discord Admin';
+          listedAfter = blacklist;
 
+          // A new ID to look up: the blacklist's "done for today" goes (api/_daily_done.js), so
+          // the next 5-minute check looks it up the same day (a name already listed doesn't
+          // change the blacklist itself, which the note's fingerprint follows)
+          const doneNote = diff.some((d) => d?.sid) ? withoutDone(gist, 'blacklist') : null;
           return {
-            files: { 'map-state.json': currentState },
+            files: {
+              'map-state.json': currentState,
+              // Current names and pictures (api/_blacklist.js), no IDs
+              [LIVE_FILE]: liveAfter(diff, blacklist, gistJson(gist, LIVE_FILE, {})),
+              ...(doneNote ? { [DONE_FILE]: doneNote } : {}),
+            },
             description: `Blacklist updated by ${submittedBy || 'Admin'} at ${new Date().toISOString()}`,
           };
         });
 
-        return jsonResult(200, { success: true, revision, message: 'Blacklist updated in Gist!' });
+        // The players' IDs, kept privately (after the save: the change above may run twice)
+        let idsNote = '';
+        try {
+          if (!(await saveApprovedIds(diff, listedAfter)))
+            idsNote = ' IDs not kept: no Blob store.';
+        } catch (err) {
+          console.error('Blacklist IDs not saved:', err);
+          idsNote = ' IDs not kept (storage error).';
+        }
+
+        return jsonResult(200, {
+          success: true,
+          revision,
+          message: `Blacklist updated in Gist!${idsNote}`,
+        });
       }
 
       // ======================================================================
@@ -279,13 +312,38 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
 
         const { result } = await updateGist((gist) => {
           const rewardsState = gistJson(gist, 'rewards-data.json', {});
+          // No overrides while Kingdom War is on hold (season pauses)
+          const calendar = gistJson(gist, 'calendar-state.json', {});
+          if (overridesOnHold(calendar, Number(targetWeek))) {
+            throw new Error(
+              'Kingdom War is on hold (season pause): no defense overrides until it is back.',
+            );
+          }
+          // Nor for a week a Steward corrected: the correction would hide it (api/_rotation_fix.js)
+          if (overrideCorrected(calendar, Number(targetWeek))) {
+            throw new Error(
+              'A Steward corrected who holds that week (or Week 3): undo the correction on Steward Tools first.',
+            );
+          }
 
-          const cycleState = rewardsState.cycle_state || {
+          const mapForRound = gistJson(gist, 'map-state.json', {});
+          // The round this week belongs to: during the Off-Week, before Friday's reward period
+          // saves it, the upcoming round (roundFor). An override there is kept as that round
+          // (next_round), adopted when it's saved; the saved round stays for last week's period.
+          const stored = rewardsState.cycle_state || {
             macro_cycle: 1,
             current_week: 1,
             override_count: 0,
             active_schedule: { ...BASELINE_SCHEDULES[1] },
           };
+          const clockWeek = getCycleState(new Date(), {
+            ...DEFAULT_CALENDAR_CONFIG,
+            ...calendar,
+          }).clockWeek;
+          const round = rewardsState.cycle_state
+            ? roundFor(stored, mapForRound, clockWeek)
+            : stored;
+          const { upcoming, ...cycleState } = round;
 
           // Force override_count to at least 1 if the UI explicitly declared a buyout
           if (
@@ -295,14 +353,22 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             cycleState.override_count = 1;
           }
 
-          const result = calculateOverrideAction(cycleState, Number(targetWeek), threatName);
+          // The #1 alliance defends (it was always WLO, written into the code)
+          const defender = defendingAlliance(mapForRound);
+          const result = calculateOverrideAction(
+            cycleState,
+            Number(targetWeek),
+            threatName,
+            defender,
+          );
 
           // Apply state updates
-          rewardsState.cycle_state = {
+          const changed = {
             ...cycleState,
             override_count: result.nextOverrideCount,
             active_schedule: result.newSchedule,
           };
+          rewardsState.cycle_state = upcoming ? { ...stored, next_round: changed } : changed;
 
           if (result.action === 'buyout' && result.buyoutTicket) {
             if (!rewardsState.wartime_buyouts) rewardsState.wartime_buyouts = [];

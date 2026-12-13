@@ -1,7 +1,9 @@
 // api/manage-event.js
+// Also hosts: roles (a server's roles to ping) and optin (an alliance's choice for a
+// server-wide event's reminder). Map of every endpoint: docs/API-MAP.md.
 
 // Handles creating, editing and deleting calendar events
-import { currentSession } from './_register.js';
+import { currentSession } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifyToken, verifySessionToken } from './_tokens.js';
 // The event types the form offers (generated from _data/event_types.yml by _scripts/build.rb)
@@ -10,7 +12,10 @@ import EVENT_TYPES from './_event_types.js';
 const PRESET_TYPES = EVENT_TYPES.filter((t) => t.preset).map((t) => t.id);
 import { isSteward } from './_stewards.js';
 import { inLanguage, say } from './_messages.js';
-import { sameScope } from './_alliances.js'; // RâvN's events aren't RÂVN's
+import { findTag, sameScope } from './_alliances.js'; // RâvN's events aren't RÂVN's
+import { listGuildRoles, roleServerFor } from './_guild_roles.js';
+import { isKwBattleId } from './_kw_battle.js';
+import { OPTIN_PINGS } from './_event_optins.js';
 
 export default function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
@@ -61,11 +66,29 @@ async function respond(req, res) {
     let calendarState = gistJson(gist, 'calendar-state.json', { custom_events: [] });
     calendarState.custom_events = calendarState.custom_events || [];
 
+    // --- ACTION: THE ROLES A REMINDER CAN PING (owner, 2026-11-28) ---
+    // For the form's "a specific role": the alliance's own server for its events, the NAP
+    // server for server-wide ones. Only the caller's own scope (decided above).
+    if (action === 'roles') {
+      const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+      const guildId = roleServerFor(callerScope, alliances);
+      if (!guildId) return res.status(200).json({ roles: [], reason: 'no_server' });
+      try {
+        return res.status(200).json({ roles: await listGuildRoles(guildId, { token: botSecret }) });
+      } catch (err) {
+        console.warn('Roles not read:', err.message);
+        return res.status(200).json({ roles: [], reason: 'unreachable' });
+      }
+    }
+
     // --- ACTION: CREATE EVENT ---
     if (action === 'create') {
       const checked = cleanEventFields(eventData, isGlobalAdmin);
       if (checked.error) return res.status(400).json({ error: checked.error });
       const f = checked.fields;
+      if ((await roleInServer(callerScope, f.custom_role_id, gist, botSecret)) === false) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
 
       const uniqueId = `evt-${callerScope.toLowerCase().replace(/[^a-z0-9]/g, '')}-${Date.now().toString(36)}`;
 
@@ -96,6 +119,8 @@ async function respond(req, res) {
         color: f.color,
         event_type: f.event_type,
         allDay: false,
+        // Server-wide events: whether alliances may opt in to the reminder (api/_event_optins.js)
+        ...(isGlobalAdmin ? { allow_optin: eventData?.allow_optin !== false } : {}),
         createdAt: new Date().toISOString(),
       };
 
@@ -121,6 +146,99 @@ async function respond(req, res) {
     // --- ACTION: EDIT EVENT ---
     // Same checks as creating; same scope rule as deleting (an alliance edits only its own
     // events, Stewards only server-wide ones). The id, scope and creation time stay.
+    // --- ACTION: AN ALLIANCE'S CHOICE FOR A SERVER-WIDE EVENT'S REMINDER (owner, 2026-11-28) ---
+    // R4/R5 (their own alliance, decided above): post it in their alert channel or not, and
+    // who it pings (api/_event_optins.js). The event must let alliances opt in.
+    if (action === 'optin') {
+      if (isGlobalAdmin) return res.status(403).json({ error: say('api_events.optin_global') });
+      const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+      const tag = findTag(Object.keys(alliances), callerScope);
+      if (!tag) return res.status(404).json({ error: say('api_events.optin_no_alliance') });
+      const asked = req.body?.optin || {};
+      const on = asked.on === true;
+      const ping = OPTIN_PINGS.includes(asked.ping) ? asked.ping : 'role';
+      let roleId = null;
+      if (on && ping === 'custom_role') {
+        roleId = String(asked.role_id || '').trim();
+        if (!/^\d{17,20}$/.test(roleId))
+          return res.status(400).json({ error: say('api_events.role_id_needed') });
+        if ((await roleInServer(tag, roleId, gist, botSecret)) === false) {
+          return res.status(400).json({ error: say('api_events.role_not_in_server') });
+        }
+      }
+      if (on && !alliances[tag]?.alert_channel_id) {
+        return res.status(400).json({ error: say('api_events.optin_no_channel', { tag }) });
+      }
+      const kw = isKwBattleId(eventId);
+      const target = kw
+        ? calendarState.kw_battle || {}
+        : calendarState.custom_events.find((e) => e.id === eventId);
+      if (!target || (!kw && !sameScope(target.scope, 'global'))) {
+        return res.status(404).json({ error: say('api_events.not_found') });
+      }
+      if (target.allow_optin === false) {
+        return res.status(403).json({ error: say('api_events.optin_closed') });
+      }
+      const choice = { on, ping, role_id: roleId, at: new Date().toISOString() };
+      let found = false;
+      await updateGist(
+        (fresh) => {
+          const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+          const evt = kw
+            ? (state.kw_battle = state.kw_battle || {})
+            : (state.custom_events || []).find((e) => e.id === eventId);
+          if (!evt) return null; // deleted meanwhile
+          found = true;
+          evt.optins = { ...(evt.optins || {}), [tag]: choice };
+          return {
+            files: { 'calendar-state.json': state },
+            description: `[${tag}] reminders ${on ? 'on' : 'off'} for ${kw ? 'the Kingdom War battle' : eventId}`,
+          };
+        },
+        { gist },
+      );
+      if (!found) return res.status(404).json({ error: say('api_events.not_found') });
+      return res.status(200).json({
+        success: true,
+        message: say(on ? 'api_events.optin_on' : 'api_events.optin_off', { tag }),
+      });
+    }
+
+    // The Kingdom War battle (api/_kw_battle.js; owner, 2026-11-28): Stewards change its
+    // description and reminder; its day, time and length follow the rotation
+    if (action === 'edit' && isKwBattleId(eventId)) {
+      if (!isGlobalAdmin)
+        return res.status(403).json({ error: say('api_events.kw_stewards_only') });
+      const checked = cleanReminderFields(eventData || {});
+      if (checked.error) return res.status(400).json({ error: checked.error });
+      if (
+        (await roleInServer('global', checked.fields?.custom_role_id, gist, botSecret)) === false
+      ) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
+      const description = String(eventData?.description || '')
+        .trim()
+        .slice(0, 1000);
+      await updateGist(
+        (fresh) => {
+          const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+          state.kw_battle = {
+            ...(state.kw_battle || {}),
+            ...checked.fields,
+            description: description || null,
+            allow_optin: eventData?.allow_optin !== false,
+            updatedAt: new Date().toISOString(),
+          };
+          return {
+            files: { 'calendar-state.json': state },
+            description: 'Kingdom War battle edited',
+          };
+        },
+        { gist },
+      );
+      return res.status(200).json({ success: true, message: say('api_events.kw_saved') });
+    }
+
     if (action === 'edit') {
       if (!eventId) return res.status(400).json({ error: 'Missing eventId to edit.' });
       const existing = calendarState.custom_events.find((e) => e.id === eventId);
@@ -131,6 +249,9 @@ async function respond(req, res) {
       const checked = cleanEventFields(eventData, isGlobalAdmin);
       if (checked.error) return res.status(400).json({ error: checked.error });
       const f = checked.fields;
+      if ((await roleInServer(callerScope, f.custom_role_id, gist, botSecret)) === false) {
+        return res.status(400).json({ error: say('api_events.role_not_in_server') });
+      }
 
       const changes = {
         title: isGlobalAdmin ? `[GLOBAL] ${f.title}` : `[${existing.scope}] ${f.title}`,
@@ -146,6 +267,7 @@ async function respond(req, res) {
         reminder_minutes: f.reminder_minutes,
         color: f.color,
         event_type: f.event_type,
+        ...(isGlobalAdmin ? { allow_optin: eventData?.allow_optin !== false } : {}),
         updatedAt: new Date().toISOString(),
       };
 
@@ -185,6 +307,10 @@ async function respond(req, res) {
     if (action === 'delete') {
       if (!eventId) {
         return res.status(400).json({ error: 'Missing eventId to delete.' });
+      }
+      // The Kingdom War battle comes from the rotation: it can be edited, not deleted
+      if (isKwBattleId(eventId)) {
+        return res.status(403).json({ error: say('api_events.kw_no_delete') });
       }
 
       const targetIndex = calendarState.custom_events.findIndex((e) => e.id === eventId);
@@ -229,6 +355,59 @@ async function respond(req, res) {
  * Checks and cleans the fields of an event being created or edited. Returns { error } (a
  * message in the reader's language) or { fields }.
  */
+/**
+ * The Discord reminder's fields, checked: who it pings (a specific role needs its ID), on
+ * ('1h') or 'off', and how long before the start (0 to 60 minutes, in tens;
+ * api/_reminders.js). Shared by events and the Kingdom War battle.
+ */
+/**
+ * Is a role picked or typed for a reminder in the server that reminder pings (Gemini's review,
+ * 2026-11-29)? The alliance's registered server, or the NAP server for server-wide events.
+ * true / false, or null when it can't be told (no server known, Discord unreachable): then
+ * the role is saved as before, rather than refusing because Discord was slow.
+ */
+async function roleInServer(scope, roleId, gist, token) {
+  if (!roleId) return null;
+  const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+  const guildId = roleServerFor(scope, alliances);
+  if (!guildId) return null;
+  try {
+    // Only roles a reminder may ping: not @everyone (a choice of its own), not a bot's
+    return (await listGuildRoles(guildId, { token })).some((r) => r.id === roleId);
+  } catch (err) {
+    console.warn('Role not checked:', err.message);
+    return null;
+  }
+}
+
+function cleanReminderFields({
+  notify_target = 'role',
+  custom_role_id = null,
+  reminder = 'off',
+  reminder_minutes = 60,
+} = {}) {
+  const allowedTargets = ['role', 'custom_role', 'everyone', 'none'];
+  const target = allowedTargets.includes(notify_target) ? notify_target : 'role';
+  let roleId = null;
+  if (target === 'custom_role') {
+    const rawRole = String(custom_role_id || '').trim();
+    if (!/^\d{17,20}$/.test(rawRole)) return { error: say('api_events.role_id_needed') };
+    roleId = rawRole;
+  }
+  const minutes = Number(reminder_minutes);
+  return {
+    fields: {
+      notify_target: target,
+      custom_role_id: roleId,
+      reminder: ['1h', 'off'].includes(reminder) ? reminder : 'off',
+      reminder_minutes:
+        Number.isInteger(minutes) && minutes >= 0 && minutes <= 60 && minutes % 10 === 0
+          ? minutes
+          : 60,
+    },
+  };
+}
+
 function cleanEventFields(eventData, isGlobalAdmin) {
   const {
     title,
@@ -260,22 +439,19 @@ function cleanEventFields(eventData, isGlobalAdmin) {
   const allowedRecurrences = ['none', '2days', 'weekly'];
   const cleanRecurrence = allowedRecurrences.includes(recurrence) ? recurrence : 'none';
 
-  // Alert Level & Role Validation
-  const allowedTargets = ['role', 'custom_role', 'everyone', 'none'];
-  const cleanNotifyTarget = allowedTargets.includes(notify_target) ? notify_target : 'role';
-  let cleanCustomRoleId = null;
-  if (cleanNotifyTarget === 'custom_role') {
-    const rawRole = String(custom_role_id || '').trim();
-    if (!/^\d{17,20}$/.test(rawRole)) return { error: say('api_events.role_id_needed') };
-    cleanCustomRoleId = rawRole;
-  }
-
-  // Discord reminder: '1h' (on) or 'off', and how long before the start: 0 (when it starts)
-  // to 60 minutes, in tens (api/_reminders.js)
-  const cleanReminder = ['1h', 'off'].includes(reminder) ? reminder : 'off';
-  const minutes = Number(reminder_minutes);
-  const cleanReminderMinutes =
-    Number.isInteger(minutes) && minutes >= 0 && minutes <= 60 && minutes % 10 === 0 ? minutes : 60;
+  const reminderFields = cleanReminderFields({
+    notify_target,
+    custom_role_id,
+    reminder,
+    reminder_minutes,
+  });
+  if (reminderFields.error) return reminderFields;
+  const {
+    notify_target: cleanNotifyTarget,
+    custom_role_id: cleanCustomRoleId,
+    reminder: cleanReminder,
+    reminder_minutes: cleanReminderMinutes,
+  } = reminderFields.fields;
 
   // Sanitize Accent Color Hex
   let cleanColor = isGlobalAdmin ? '#10b981' : '#3b82f6';

@@ -187,7 +187,7 @@ function playersView(box, top, nap, list, tag, expanded) {
         ${lists.map(([k, label]) => `<button type="button" class="toggle-btn${k === list ? ' active' : ''}" data-stats-list="${k}" aria-pressed="${k === list}">${esc(label)}</button>`).join('')}
       </div>
       <label class="stats-filter"><span>${esc(t('filter_label'))}</span>
-        <select data-stats-filter>
+        <select data-stats-filter data-site-select data-search="${esc(t('filter_search'))}" data-search-none="${esc(t('filter_none'))}">
           <option value="">${esc(t('filter_all'))}</option>
           ${tags.map((a) => `<option value="${esc(a.tag)}"${a.tag === tag ? ' selected' : ''}>[${esc(a.tag)}]</option>`).join('')}
         </select>
@@ -246,7 +246,7 @@ function achievementsView(box, top, nap, tag) {
   box.innerHTML = `
     <div class="stats-bar stats-subbar">
       <label class="stats-filter"><span>${esc(t('filter_label'))}</span>
-        <select data-stats-filter>
+        <select data-stats-filter data-site-select data-search="${esc(t('filter_search'))}" data-search-none="${esc(t('filter_none'))}">
           <option value="">${esc(t('filter_all'))}</option>
           ${tags.map((a) => `<option value="${esc(a.tag)}"${a.tag === tag ? ' selected' : ''}>[${esc(a.tag)}]</option>`).join('')}
         </select>

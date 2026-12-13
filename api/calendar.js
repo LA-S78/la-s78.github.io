@@ -1,17 +1,27 @@
 // api/calendar.js
-import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+// GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
+// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances).
+// Map of every endpoint: docs/API-MAP.md.
+import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
-import { findTag, sameScope, sameTag, sanitizeAlliances } from './_alliances.js';
+import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
-import { resolveCohortSchedule } from './_cycle_helper.js';
+import { resolveCohortSchedule, roundFor } from './_rotation_schedule.js';
+import { describeGarrison } from './_garrison.js';
+import { currentPauses, gtDayMs } from './_season_pause.js';
 import { getRoleColors } from './_role_colors.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 import { checkReminders } from './_reminders.js';
+import { projectEvents, visibleEvents } from './_calendar_events.js';
+import { kwBattleFields, kwBattleSettings } from './_kw_battle.js';
+import { optinAllowed, optinFor } from './_event_optins.js';
 import { checkAscension, latestRace } from './_ascension.js';
 import { checkStatsSnapshot } from './_stats.js';
 import { flushTrackerUsage } from './_tracker.js';
 import { checkSkins } from './_skins.js';
-import { updateRegister } from './_register.js';
+import { checkMigration } from './_migration.js';
+import { checkBlacklist } from './_blacklist.js';
+import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
 
@@ -64,6 +74,27 @@ export default async function handler(req, res) {
         console.error('Stats snapshot failed:', err);
         report.stats = { error: err.message };
       }
+      // The Stewards' migration tables (api/_migration.js): once a day, before the skins
+      try {
+        report.migration = await checkMigration({
+          gist: await readGist({ timeoutMs: 4000 }),
+          dryRun,
+        });
+      } catch (err) {
+        console.error('Migration refresh failed:', err);
+        report.migration = { error: err.message };
+      }
+      // Blacklisted players and alliances with an ID (api/_blacklist.js): once a day, after the migration
+      // tables (the same daily cap)
+      try {
+        report.blacklist = await checkBlacklist({
+          gist: await readGist({ timeoutMs: 4000 }),
+          dryRun,
+        });
+      } catch (err) {
+        console.error('Blacklist lookups failed:', err);
+        report.blacklist = { error: err.message };
+      }
       // Sanctuary skins for the map's game view (api/_skins.js): before the tracker's day
       // ends, with half of its spare requests
       try {
@@ -75,11 +106,17 @@ export default async function handler(req, res) {
       // The alliance register (docs/ALLIANCE-IDS-PLAN.md, step 0): every alliance on the map
       // gets the site's own permanent ID, once, with the tracker numbers measured. Nothing
       // reads it yet; it only adds, and saves only when something changed.
+      // The tracker numbers come from Blob, so once an hour (they change once a day, with the
+      // Stats snapshot) or straight away when the map has alliances the register hasn't got
+      // (every check read them: 288 of the free plan's Blob reads a day)
       try {
-        const { ids } = await readAllianceIds();
-        report.register = await updateRegister(await readGist({ timeoutMs: 4000 }), ids, {
-          dryRun,
-        });
+        const gistNow = await readGist({ timeoutMs: 4000 });
+        const hourly = new Date().getUTCMinutes() < 5;
+        const preview = await updateRegister(gistNow, {}, { dryRun: true });
+        if (hourly || preview.added || preview.parked) {
+          const { ids } = await readAllianceIds();
+          report.register = await updateRegister(gistNow, ids, { dryRun });
+        } else report.register = { note: 'checked hourly' };
       } catch (err) {
         console.error('Alliance register not updated:', err);
         report.register = { error: err.message };
@@ -123,11 +160,13 @@ export default async function handler(req, res) {
   // (see getScheduleSlot): the hero card and the 4-week console both follow them.
 
   const alliances = mapState.alliances || {};
-  const activeSchedule = rewardsState.cycle_state?.active_schedule || null;
-  // The plain rotation for this cycle (the 3-cycle wheel of seats; api/_cycle_helper.js). A
+  // The round this week belongs to: a new one starts with its Off-Week, on Monday, though it's
+  // saved only when its reward period opens on Friday (api/_rotation_schedule.js roundFor)
+  const cycleState = roundFor(rewardsState.cycle_state || {}, mapState, currentStatus.clockWeek);
+  const activeSchedule = rewardsState.cycle_state ? cycleState.active_schedule || null : null;
+  // The plain rotation for this cycle (the 3-cycle wheel of seats; api/_rotation_schedule.js). A
   // week is an override only when the schedule names someone else than this: the wheel moves
   // seats around, so the holder's rank is not expected to match the week's starting rank.
-  const cycleState = rewardsState.cycle_state || {};
   const plainSchedule = resolveCohortSchedule(
     Number(cycleState.macro_cycle) || 1,
     cycleState.cohort_seats,
@@ -138,7 +177,11 @@ export default async function handler(req, res) {
 
   // Resolve current Capitol Holder from active_schedule first, falling back to static rank
   const currentSlotKey = currentStatus.scheduleSlot;
-  const scheduledHolderTag = activeSchedule?.[currentSlotKey]?.trim();
+  // A Steward's correction of this week's holder (api/_rotation_fix.js) comes first
+  const fixedNow = currentStatus.fixed
+    ? findTag(Object.keys(alliances), currentStatus.fixed.tag) || currentStatus.fixed.tag
+    : null;
+  const scheduledHolderTag = fixedNow || activeSchedule?.[currentSlotKey]?.trim();
 
   let capitolHolderTag = `Rank #${currentStatus.capitolRank}`;
   let holderTag = null; // the alliance holding the Capitol, if known (for its colour)
@@ -147,7 +190,7 @@ export default async function handler(req, res) {
     capitolHolderTag = `[${scheduledHolderTag}]`;
     const actualRank = alliances[scheduledHolderTag]?.rank;
     if (actualRank) {
-      currentStatus.isOverrideWeek = isOverride(currentSlotKey, scheduledHolderTag);
+      currentStatus.isOverrideWeek = !fixedNow && isOverride(currentSlotKey, scheduledHolderTag);
       currentStatus.holderActualRank = parseInt(actualRank, 10);
     }
   } else {
@@ -158,6 +201,16 @@ export default async function handler(req, res) {
       holderTag = holderEntry[0];
       capitolHolderTag = `[${holderEntry[0]}]`;
     }
+  }
+  // The Capitol frozen (season pauses, api/_season_pause.js): the King holds it, or nobody
+  // ("No King yet", at a server's start)
+  const frozenNow = currentStatus.pause?.capitol || null;
+  if (frozenNow) {
+    holderTag = frozenNow.king
+      ? findTag(Object.keys(alliances), frozenNow.king) || frozenNow.king
+      : null;
+    capitolHolderTag = holderTag ? `[${holderTag}]` : null;
+    currentStatus.isOverrideWeek = false;
   }
   // Same colour the rest of the site shows for this alliance (/api/state's resolution).
   const coloured = sanitizeAlliances(alliances, await getRoleColors());
@@ -176,6 +229,9 @@ export default async function handler(req, res) {
     plainSchedule,
   );
 
+  // The garrison plan for this week's Capitol event (api/_garrison.js), until it's over
+  const garrison = describeGarrison(currentStatus, calConfig, coloured, now.getTime());
+
   // 1. Generate System Milestones (Capitol Captures & War Battle Days)
   const cycleMilestones = [];
 
@@ -189,54 +245,82 @@ export default async function handler(req, res) {
   const WEEK_MS = 7 * DAY_MS;
   const anchorMs = new Date(calConfig.cycle_anchor).getTime();
   const cycleMs = (Number(calConfig.cycle_length_days) || 28) * DAY_MS;
-  const cycleOf = (ms) => Math.floor((ms - anchorMs) / cycleMs);
   const todayStartMs = anchorMs + Math.floor((now.getTime() - anchorMs) / DAY_MS) * DAY_MS;
   const thisWeekStartMs = todayStartMs - (currentStatus.dayOfWeekNumber - 1) * DAY_MS;
   const thisCycleStartMs = todayStartMs - (currentStatus.cycleDay - 1) * DAY_MS;
   const rangeStartMs = Math.min(thisWeekStartMs - WEEK_MS, thisCycleStartMs);
   const rangeEndMs = Math.max(thisWeekStartMs + 2 * WEEK_MS, thisCycleStartMs + cycleMs);
   const seatOf = Object.fromEntries((currentStatus.rotation || []).map((r) => [r.week, r]));
+  // Each week as it really is (or was): a KvK hold that ends moves the clock (season pauses,
+  // api/_season_pause.js), so a week can differ from its place in this cycle. The page names
+  // weeks from this list. A week has a seat (its rotation row) only in this cycle and where
+  // it's the week its place says: after the clock moves, the seats are decided at the reset.
+  currentStatus.weeks = [];
 
   for (let weekStart = rangeStartMs; weekStart < rangeEndMs; weekStart += WEEK_MS) {
     const week = getCycleState(new Date(weekStart + 3600000), calConfig);
+    const place = Math.round((weekStart - thisCycleStartMs) / WEEK_MS);
     const seat =
-      cycleOf(weekStart) === cycleOf(now.getTime()) ? seatOf[week.currentWeekNumber] : null;
-    const who = seat ? (seat.tag ? `[${seat.tag}]` : `Rank #${seat.seat}`) : null;
+      place >= 0 && place * WEEK_MS < cycleMs && week.currentWeekNumber === place + 1
+        ? seatOf[week.currentWeekNumber]
+        : null;
+    currentStatus.weeks.push({
+      start: weekStart,
+      clockWeek: week.clockWeek,
+      isKW: Boolean(week.isKW),
+      held: Boolean(week.kvkHeld),
+      row: seat ? seat.week : null,
+    });
+    // A week outside this cycle names its alliance only when a Steward corrected it
+    const who = seat
+      ? seat.tag
+        ? `[${seat.tag}]`
+        : `Rank #${seat.seat}`
+      : week.fixed
+        ? `[${findTag(Object.keys(alliances), week.fixed.tag) || week.fixed.tag}]`
+        : null;
     const rankLabel = seat?.rank
       ? seat.override
         ? `Rank #${seat.rank} • Override Schedule`
         : `Rank #${seat.rank}`
       : null;
-    cycleMilestones.push({
-      id: `sys-capture-${new Date(week.captureTimestamp * 1000).toISOString()}`,
-      scope: 'global',
-      title: who ? `👑 Capitol Capture — ${who}` : '👑 Capitol Capture',
-      description: who
-        ? `${who}${rankLabel ? ` (${rankLabel})` : ''} captures the Capitol on Friday.`
-        : "This cycle's seats are decided at its reset.",
-      // The site's own milestones carry a key and values, so each page can word them in its
-      // language (js/calendar.js); title/description stay in English for anything else.
-      i18n: {
-        key: 'capture',
-        vars: { who, rank: seat?.rank ?? null, override: Boolean(seat?.override) },
-      },
-      start: new Date(week.captureTimestamp * 1000).toISOString(),
-      end: new Date((week.captureTimestamp + 86400) * 1000).toISOString(),
-      type: 'rotation',
-      event_type: 'capitol_capture',
-      allDay: true,
-    });
+    // No capture while the Capitol is frozen (season pauses)
+    if (!week.captureFrozen)
+      cycleMilestones.push({
+        id: `sys-capture-${new Date(week.captureTimestamp * 1000).toISOString()}`,
+        scope: 'global',
+        title: who ? `👑 Capitol Capture — ${who}` : '👑 Capitol Capture',
+        description: who
+          ? `${who}${rankLabel ? ` (${rankLabel})` : ''} captures the Capitol on Friday.`
+          : "This cycle's seats are decided at its reset.",
+        // The site's own milestones carry a key and values, so each page can word them in its
+        // language (js/calendar.js); title/description stay in English for anything else.
+        i18n: {
+          key: 'capture',
+          vars: { who, rank: seat?.rank ?? null, override: Boolean(seat?.override) },
+        },
+        start: new Date(week.captureTimestamp * 1000).toISOString(),
+        end: new Date((week.captureTimestamp + 86400) * 1000).toISOString(),
+        type: 'rotation',
+        event_type: 'capitol_capture',
+        allDay: true,
+      });
 
-    // Kingdom War battle: Saturday from 12:00 GT, usually over by about 14:00 GT
+    // Kingdom War battle: Saturday from 12:00 GT, usually over by about 14:00 GT. Stewards
+    // edit its description and reminder (api/_kw_battle.js); its timing follows the rotation.
     if (week.isKW) {
       const battleStart = week.kwBattleTimestamp * 1000 + 12 * 3600000;
+      const kw = kwBattleSettings(calConfig);
       cycleMilestones.push({
         id: `sys-kw-battle-${new Date(battleStart).toISOString()}`,
         scope: 'global',
         title: '⚔️ Kingdom War Battle',
         description:
+          kw.description ||
           "Starts 12:00 GT, usually over by about 14:00 GT. A win opens the King of Battle Reward chests on top of the King's Commendation.",
-        i18n: { key: 'kw_battle', vars: {} },
+        // The page words it in its language, unless a Steward wrote the description
+        i18n: { key: 'kw_battle', vars: { description: kw.description || null } },
+        ...kwBattleFields(kw),
         start: new Date(battleStart).toISOString(),
         end: new Date(battleStart + 2 * 3600000).toISOString(),
         type: 'war',
@@ -251,6 +335,7 @@ export default async function handler(req, res) {
   for (let k = -6; k <= 6; k++) {
     const p = getRewardPeriod(rewardPeriod.opensAt + k * WEEK_MS, calConfig);
     if (p.closesAt < rangeStartMs || p.opensAt >= rangeEndMs) continue;
+    if (p.noKing) continue; // no King: no chests (season pauses)
     cycleMilestones.push({
       id: `sys-rewards-open-${p.id}`,
       scope: 'global',
@@ -284,67 +369,41 @@ export default async function handler(req, res) {
   const requestedAlliance = req.query?.alliance?.trim() || null;
   const customEvents = calConfig.custom_events || [];
 
-  const sanitizedCustomEvents = customEvents.filter((evt) => {
-    if (sameScope(evt.scope, 'global')) return true;
-    return Boolean(requestedAlliance) && sameScope(evt.scope, requestedAlliance);
-  });
+  const sanitizedCustomEvents = visibleEvents(customEvents, { alliance: requestedAlliance });
 
   // 3. Project Recurring Events Forward Across the 28-Day Cycle Horizon
   // The same weeks as the milestones above (last week and the whole cycle, for the week and
-  // cycle views), and at least four weeks ahead
-  const windowStartMs = rangeStartMs;
-  const windowEndMs = Math.max(rangeEndMs, now.getTime() + 28 * 86400 * 1000);
+  // cycle views), and at least four weeks ahead (api/_calendar_events.js, shared with /calendar)
+  const projectedEvents = projectEvents(sanitizedCustomEvents, {
+    startMs: rangeStartMs,
+    endMs: Math.max(rangeEndMs, now.getTime() + 28 * 86400 * 1000),
+  });
 
-  const projectedEvents = [];
-
-  for (const evt of sanitizedCustomEvents) {
-    const recurrence = evt.recurrence || 'none';
-
-    if (recurrence === 'none') {
-      const evtEndMs = new Date(evt.end || evt.start).getTime();
-      if (evtEndMs >= windowStartMs) {
-        projectedEvents.push(evt);
+  // 4. Combine and Sort Chronologically. Server-wide events say whether alliances can opt
+  // in to their reminder and, for the alliance asked about, its choice (api/_event_optins.js);
+  // other alliances' choices stay here.
+  const optinTag = requestedAlliance ? findTag(Object.keys(alliances), requestedAlliance) : null;
+  const kwOptins = kwBattleSettings(calConfig).optins || {};
+  const allEvents = [...cycleMilestones, ...projectedEvents]
+    .map((evt) => {
+      const isServer = String(evt.scope || 'global').toLowerCase() === 'global';
+      const optins = evt.editable === 'kw_battle' ? kwOptins : evt.optins;
+      // The site's own milestones (the Capitol, rewards) have no reminder; the battle has one
+      const milestone =
+        (evt.type === 'rotation' || evt.type === 'war') && evt.editable !== 'kw_battle';
+      if (!isServer || milestone) {
+        if (!('optins' in evt)) return evt;
+        const { optins: _hidden, ...rest } = evt;
+        return rest;
       }
-      continue;
-    }
-
-    const stepMs = recurrence === '2days' ? 2 * 86400 * 1000 : 7 * 86400 * 1000;
-
-    const baseStartMs = new Date(evt.start).getTime();
-    if (isNaN(baseStartMs)) {
-      projectedEvents.push(evt);
-      continue;
-    }
-
-    const durationMs = evt.duration_hours
-      ? parseFloat(evt.duration_hours) * 3600 * 1000
-      : Math.max(1800000, new Date(evt.end).getTime() - baseStartMs || 3600000);
-
-    let curStartMs = baseStartMs;
-    if (curStartMs < windowStartMs) {
-      const skipSteps = Math.floor((windowStartMs - curStartMs) / stepMs);
-      curStartMs += skipSteps * stepMs;
-    }
-
-    let count = 0;
-    while (curStartMs <= windowEndMs && count < 30) {
-      const curEndMs = curStartMs + durationMs;
-      if (curEndMs >= windowStartMs) {
-        projectedEvents.push({
-          ...evt,
-          start: new Date(curStartMs).toISOString(),
-          end: new Date(curEndMs).toISOString(),
-        });
-      }
-      curStartMs += stepMs;
-      count++;
-    }
-  }
-
-  // 4. Combine and Sort Chronologically
-  const allEvents = [...cycleMilestones, ...projectedEvents].sort(
-    (a, b) => new Date(a.start) - new Date(b.start),
-  );
+      const { optins: _hidden, ...rest } = evt;
+      return {
+        ...rest,
+        allow_optin: optinAllowed(evt),
+        ...(optinTag ? { optin: optinFor({ optins }, optinTag, alliances[optinTag]) } : {}),
+      };
+    })
+    .sort((a, b) => new Date(a.start) - new Date(b.start));
 
   // Whether event reminders have somewhere to go (the event form says so when they don't):
   // an alliance's registered alert channel, and the NAP Discord's channel for server events.
@@ -363,6 +422,28 @@ export default async function handler(req, res) {
     capitolHolder: capitolHolderTag,
     capitolHolderColor,
     capitolHolderImage,
+    garrison,
+    // Season pauses under way or to come (api/_season_pause.js), with their times for the
+    // page's week and cycle views (ms; null: until further notice) and the King's colour
+    pauses: currentPauses(calConfig, now.getTime()).map((p) => {
+      const ms = (d) => (d ? gtDayMs(d, calConfig) : null);
+      const king = p.capitol?.king
+        ? findTag(Object.keys(alliances), p.capitol.king) || p.capitol.king
+        : null;
+      return {
+        ...p,
+        startMs: ms(p.start),
+        kvk: p.kvk ? { ...p.kvk, endMs: ms(p.kvk.end) } : null,
+        capitol: p.capitol
+          ? {
+              ...p.capitol,
+              king,
+              color: (king && coloured[king]?.color) || null,
+              endMs: ms(p.capitol.end),
+            }
+          : null,
+      };
+    }),
     // The Top 4 race's latest results (api/_ascension.js): the Rules page shows them
     ascension: gist ? latestRace(gist) : null,
     events: allEvents,

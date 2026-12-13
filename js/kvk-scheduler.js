@@ -1,11 +1,11 @@
 /**
  * js/kvk-scheduler.js - Capitol Defense & Automated Rotation Controller
  * Implements Model 1:
- *  - 1st Threat Override: Calendar Swap with Week 3 (0 chest cost to WLO).
+ *  - 1st Threat Override: Calendar Swap with Week 3 (0 chest cost to the #1 alliance, who defends).
  *  - 2nd Threat Override: 2-Installment Wartime Buyout (2 Reg + 2 KW Gold chests).
  */
 
-import { ALLIANCE_COLORS, startingSchedule } from './alliance-defaults.js';
+import { ALLIANCE_COLORS, STARTING_ROTATION, startingSchedule } from './alliance-defaults.js';
 import { submitProposalWithAuth } from './auth-modal.js';
 import { sameTag } from './tags.js';
 import { allyPicMarkup, revealAllyPics } from './ally-pics.js';
@@ -29,6 +29,23 @@ let cycleState = {
 };
 
 let activeBuyouts = [];
+// The cycle's four weeks from /api/calendar (the calendar page's clock, js/calendar.js): which
+// are on hold or frozen by a season pause (api/_season_pause.js), and the pause now
+const liveClock = () => (typeof window !== 'undefined' && window.__LIVE_CLOCK__) || {};
+const livePauseNow = () => liveClock().pause || null;
+/** This cycle's row for a schedule slot (downtime, week_1..3), from the calendar's clock. */
+const rowFor = (key) =>
+  (liveClock().rotation || []).find(
+    (r) => (r.clockWeek === 0 ? 'downtime' : `week_${r.clockWeek}`) === key,
+  ) || null;
+/**
+ * A week an override for `week` (1..3) would change that a Steward corrected (the target
+ * week, or Week 3 for a swap), still to come: its row, or null (api/_rotation_fix.js).
+ */
+const correctedFor = (week) =>
+  [`week_${week}`, 'week_3'].map(rowFor).find((r) => r?.fixed && !r.captured) || null;
+/** Kingdom War on hold now, or at the battle of a week (1..3) of this cycle. */
+const heldFor = (week) => Boolean(livePauseNow()?.kvk || rowFor(`week_${week}`)?.held);
 let alliancesData = {};
 let allianceImages = {};
 
@@ -130,22 +147,34 @@ function renderScheduleGrid() {
     .map((w) => {
       const isCurrent =
         (w.key === 'downtime' && currentWeek === 0) || w.key === `week_${currentWeek}`;
-      const color = getAllianceColor(w.seat);
-      const pic = cardPic(w.seat);
+      // A season pause: the week on hold (no King of Battle reward), or the Capitol frozen
+      // (the King holds it, or nobody yet)
+      const row = rowFor(w.key);
+      const frozen = row?.frozen || null;
+      const held = Boolean(row?.held);
+      // A Steward's correction of that week's holder (api/_rotation_fix.js): its alliance, ✎
+      const fixed = !frozen && row?.fixed ? row.fixed : null;
+      const seat = frozen ? frozen.king : fixed ? row.tag : w.seat;
+      const color = getAllianceColor(seat);
+      const pic = seat ? cardPic(seat) : { cls: '', attrs: '' };
+      const loot = frozen ? t('loot_frozen') : held ? t('loot_no_kob') : w.loot;
+      const tagHtml = seat
+        ? `<span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(seat)}]</span>${fixed ? `<span class="cal-fixed" title="${esc(t('corrected_title', { reason: fixed.reason }))}">${ic('pencil')}</span>` : ''}`
+        : `<span class="ops-week-tag is-none">${esc(t('no_king'))}</span>`;
 
       // Three rows (week, tag + ACTIVE, loot), lined up across the cards
       // (CSS subgrid): every card the same height, the tags on one line
       return `
-      <div class="ops-week-card ${isCurrent ? 'is-active-week' : ''}${pic.cls}"${pic.attrs}>
+      <div class="ops-week-card ${isCurrent ? 'is-active-week' : ''}${held || frozen ? ' is-paused' : ''}${frozen ? ' is-frozen' : ''}${pic.cls}"${pic.attrs}>
         <div class="ops-week-header">
-          <span class="ops-week-num">${esc(w.label)}</span>
+          <span class="ops-week-num">${held ? ic('pause') : ''}${frozen ? ic('snowflake') : ''}${esc(w.label)}</span>
         </div>
         <div class="ops-week-tag-row">
-          <span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(w.seat)}]</span>
+          ${tagHtml}
           ${isCurrent ? `<span class="badge">${esc(t('active'))}</span>` : ''}
         </div>
         <div class="ops-week-loot">
-          <small>${esc(w.loot)}</small>
+          <small>${esc(loot)}</small>
         </div>
       </div>
     `;
@@ -232,11 +261,34 @@ export function updateOverridePreview() {
   const overrideCount = cycleState.override_count || 0;
 
   submitBtn.disabled = !threatName;
+  const defender = defendingAlliance();
+  const defTag = tag(defender, getAllianceColor(defender));
 
-  if (currentScheduledAlly === 'WLO') {
+  if (heldFor(targetWeek)) {
     previewBox.innerHTML = `
       <div class="preview-notice warning">
-        ${ic('warning', 'warn')}${th('already_scheduled', { who: `<strong>${esc(t('already_scheduled_who', { n: targetWeek }))}</strong>` })}
+        ${ic('pause', 'warn')}${esc(t('week_held'))}
+      </div>
+    `;
+    submitBtn.disabled = true;
+    return;
+  }
+
+  const corrected = correctedFor(targetWeek);
+  if (corrected) {
+    previewBox.innerHTML = `
+      <div class="preview-notice warning">
+        ${ic('pencil', 'warn')}${esc(t('week_corrected', { n: corrected.clockWeek }))}
+      </div>
+    `;
+    submitBtn.disabled = true;
+    return;
+  }
+
+  if (sameTag(currentScheduledAlly, defender)) {
+    previewBox.innerHTML = `
+      <div class="preview-notice warning">
+        ${ic('warning', 'warn')}${th('already_scheduled', { who: `<strong>${esc(t('defender_scheduled_who', { ally: defender, n: targetWeek }))}</strong>` })}
       </div>
     `;
     submitBtn.disabled = true;
@@ -249,15 +301,15 @@ export function updateOverridePreview() {
       <div class="preview-stepped-swap">
         <div class="preview-type-badge">${esc(t('step1'))}</div>
         <p>
-          ${th('step1_text', { week: `<strong>${esc(t('week_label', { n: targetWeek }))}</strong>`, threat: `<strong>${esc(threatName || t('opponent_placeholder'))}</strong>` })}
+          ${th('defender_step1_text', { ally: defTag, week: `<strong>${esc(t('week_label', { n: targetWeek }))}</strong>`, threat: `<strong>${esc(threatName || t('opponent_placeholder'))}</strong>` })}
         </p>
         <div class="preview-swap-row">
-          <span>${esc(t('week_label', { n: targetWeek }))}: ${tag('WLO', getAllianceColor('WLO'))}</span>
+          <span>${esc(t('week_label', { n: targetWeek }))}: ${defTag}</span>
           <span class="swap-arrow">⇄</span>
           <span>${esc(t('week3_finale'))} ${tag(currentScheduledAlly, allyColor)}</span>
         </div>
         <div class="preview-perks">
-          ${ic('gift')}${th('lose_nothing', { ally: tag(currentScheduledAlly, allyColor), wlo: tag('WLO', getAllianceColor('WLO')) })}
+          ${ic('gift')}${th('lose_nothing', { ally: tag(currentScheduledAlly, allyColor), wlo: defTag })}
         </div>
       </div>
     `;
@@ -274,11 +326,20 @@ export function updateOverridePreview() {
           <div class="p-item">• <strong>${esc(t('distribution', { n: 3 }))}</strong> ${esc(t('plus_gold', { tag: currentScheduledAlly }))}</div>
         </div>
         <div class="preview-perks">
-          ${ic('gift')}${th('buyout_perks', { ally: tag(currentScheduledAlly, allyColor), wlo: tag('WLO', getAllianceColor('WLO')) })}
+          ${ic('gift')}${th('buyout_perks', { ally: tag(currentScheduledAlly, allyColor), wlo: defTag })}
         </div>
       </div>
     `;
   }
+}
+
+/**
+ * The alliance that defends in an override: the server's #1 (it was always WLO, written into
+ * the code). Rank #1 on the map, else the starting rotation's #1 (api/_rotation_schedule.js).
+ */
+function defendingAlliance() {
+  const first = Object.entries(alliancesData || {}).find(([, a]) => parseInt(a?.rank, 10) === 1);
+  return first?.[0] || STARTING_ROTATION.rank_one;
 }
 
 /**
@@ -308,22 +369,23 @@ export async function submitOverrideProposal() {
     timestamp: new Date().toISOString(),
   };
 
+  const defender = defendingAlliance();
   const b = (key, vars) => `<strong>${esc(t(key, vars))}</strong>`;
   const vs = th('sum_vs', { threat: `<code>${esc(threatName)}</code>` }, { n: targetWeek });
   const installment = (i, week) =>
     `<div>${ic('package')}<em>${esc(t('sum_installment', { i, week }))}</em> ${esc(t('sum_installment_chests'))}</div>`;
   const diffSummaryHtml = isBuyout
     ? `
-      <div>${ic('siren')}${b('sum_second')}: ${vs}</div>
+      <div>${ic('siren')}${b('defender_sum_second', { ally: defender })}: ${vs}</div>
       <div>${ic('shield')}${b('sum_buyout_issued', { tag: displacedAlly })}: ${esc(t('sum_four_gold'))}</div>
       ${installment(1, targetWeek)}
       ${installment(2, 3)}
     `
     : `
-      <div>${ic('swords')}${b('sum_first')}: ${vs}</div>
-      <div>${ic('swap')}${b('sum_swap')}: ${esc(t('sum_swap_text', { n: targetWeek }))}</div>
+      <div>${ic('swords')}${b('defender_sum_first', { ally: defender })}: ${vs}</div>
+      <div>${ic('swap')}${b('sum_swap')}: ${esc(t('defender_sum_swap_text', { ally: defender, n: targetWeek }))}</div>
       <div>${ic('crown')}${b('sum_promoted', { tag: displacedAlly })} ${esc(t('sum_promoted_text'))}</div>
-      <div>${ic('coins')}${b('sum_cost')}</div>
+      <div>${ic('coins')}${b('defender_sum_cost', { ally: defender })}</div>
     `;
 
   submitProposalWithAuth({
@@ -344,11 +406,32 @@ export async function submitOverrideProposal() {
  */
 export function renderOperationsUI() {
   const counterBadge = document.getElementById('ops-override-counter-badge');
+  const livePause = livePauseNow();
 
   if (counterBadge) {
     const count = cycleState.override_count || 0;
-    counterBadge.textContent = t('overrides', { n: count });
-    counterBadge.className = count === 0 ? 'badge' : count === 1 ? 'badge-warning' : 'badge-danger';
+    counterBadge.textContent = livePause?.kvk ? t('overrides_off') : t('overrides', { n: count });
+    counterBadge.className = livePause?.kvk
+      ? 'badge badge-sub'
+      : count === 0
+        ? 'badge'
+        : count === 1
+          ? 'badge-warning'
+          : 'badge-danger';
+  }
+  // Kingdom War on hold: no overrides (the server refuses them too), only a note saying so
+  const box = document.querySelector('.ops-override-box');
+  if (box) {
+    let note = document.getElementById('ops-held-note');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'ops-held-note';
+      note.className = 'preview-notice ops-held-note';
+      box.before(note);
+    }
+    note.innerHTML = `<strong>${ic('pause')}${esc(t('overrides_held'))}</strong><br><span class="sub-text">${esc(t('overrides_held_note'))}</span>`;
+    note.hidden = !livePause?.kvk;
+    box.hidden = Boolean(livePause?.kvk);
   }
 
   renderScheduleGrid();
@@ -377,9 +460,7 @@ export function bindOperationsControls() {
 
   if (typeof window !== 'undefined' && !window.__KVK_CLOCK_LISTENER__) {
     window.__KVK_CLOCK_LISTENER__ = true;
-    window.addEventListener('calendar:clock-synced', () => {
-      renderScheduleGrid();
-    });
+    window.addEventListener('calendar:clock-synced', () => renderOperationsUI());
   }
 
   fetchOperationsState();

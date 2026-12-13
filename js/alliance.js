@@ -55,6 +55,27 @@ export let originalAlliances = {};
 export let originalBlacklist = { players: [], alliances: [] };
 export let draftAlliances = {};
 export let draftBlacklist = { players: [], alliances: [] };
+/** Listed players' current names and pictures, from their player IDs (api/_blacklist.js):
+ *  { <listed name, lower case>: { name, tag, avatar, frame, at, missing } }. */
+let blacklistSeen = {};
+/** Player IDs given in this edit, sent with the proposal: { <name, lower case>: id }. */
+let draftIds = {};
+const idKey = (name) =>
+  String(name || '')
+    .trim()
+    .toLowerCase();
+const ID_RE = /^\d{5,15}$/;
+/** Listed alliances' current tag, name and emblem, from the game's number for them:
+ *  { <listed tag, lower case>: { tag, name, badge, members, at, missing } }. */
+let blacklistSeenAlliances = {};
+/** Alliance IDs given in this edit: { <tag, lower case>: id, or BY_TAG to find it by its tag }. */
+let draftAllianceIds = {};
+const AID_RE = /^\d{3,10}$/;
+const BY_TAG = 'tag';
+/** Stewards only (api/_blacklist.js blacklistSteward): where listed players are and when they
+ *  were last online, and the Refresh's allowance. null until loaded (or not a Steward). */
+let stewardBl = null;
+let stewardBusy = false;
 export let liveDiscordColors = {};
 /** 'loading' | 'ok' | 'failed': whether the live standings and blacklist have arrived. */
 let liveState = 'loading';
@@ -190,7 +211,10 @@ function saveDraftToStorage() {
 function saveBlacklistDraft() {
   if (!isBlacklistEditing) return;
   try {
-    localStorage.setItem(BLACKLIST_DRAFT_KEY, JSON.stringify(draftBlacklist));
+    localStorage.setItem(
+      BLACKLIST_DRAFT_KEY,
+      JSON.stringify({ ...draftBlacklist, ids: draftIds, allianceIds: draftAllianceIds }),
+    );
   } catch (e) {}
 }
 
@@ -217,6 +241,14 @@ function restoreBlacklistDraft(oldBundleBlacklist) {
 
   const previous = draftBlacklist;
   draftBlacklist = normaliseBlacklist(saved, originalBlacklist);
+  draftIds = Object.fromEntries(
+    Object.entries(saved.ids || {}).filter(([, id]) => ID_RE.test(String(id))),
+  );
+  draftAllianceIds = Object.fromEntries(
+    Object.entries(saved.allianceIds || {}).filter(
+      ([, id]) => id === BY_TAG || AID_RE.test(String(id)),
+    ),
+  );
   if (fromOldDraft && calculateBlacklistDiff().length === 0) {
     draftBlacklist = previous; // the old draft had no blacklist changes: nothing to reopen
     return false;
@@ -314,6 +346,12 @@ function applyAllianceData(data) {
     (Array.isArray(data.blacklist.players) || Array.isArray(data.blacklist.alliances))
   ) {
     originalBlacklist = normaliseBlacklist(data.blacklist);
+    blacklistSeen =
+      data.blacklist.seen && typeof data.blacklist.seen === 'object' ? data.blacklist.seen : {};
+    blacklistSeenAlliances =
+      data.blacklist.seenAlliances && typeof data.blacklist.seenAlliances === 'object'
+        ? data.blacklist.seenAlliances
+        : {};
   }
 
   if (!isAlliancePlannerActive) {
@@ -332,7 +370,7 @@ export async function fetchLiveAllianceState() {
   try {
     const fresh = Promise.all([
       fetch(`/api/state?scope=alliances&t=${Date.now()}`),
-      fetch('/api/colors', { cache: 'no-store' }),
+      fetch('/api/state?scope=colors', { cache: 'no-store' }),
     ]);
     // Meanwhile, this device's last copy, dimmed with "Updating…". 'saved' draws the lists
     // but keeps planning off until the fresh data is in.
@@ -383,6 +421,56 @@ export async function fetchLiveAllianceState() {
 // ============================================================================
 // 3. LADDER REORDERING & MUTATION LOGIC
 // ============================================================================
+
+// ----------------------------------------------------------------------------
+// The NAP Roster bar's stripes (owner request, 2026-11-27): one diagonal stripe per NAP
+// alliance, in rank order, in its colour (plain colours, owner's choice). Kept in the browser
+// (localStorage), so the bar is drawn at once on the next visit, and drawn again only when an
+// alliance, its colour or its rank changes.
+// ----------------------------------------------------------------------------
+const STRIPES_KEY = 'nap-stripes';
+let stripesShown = null;
+
+function drawNapStripes(colors) {
+  const el = document.getElementById('nap-stripes');
+  if (!el || !Array.isArray(colors)) return;
+  const sig = JSON.stringify(colors);
+  if (sig === stripesShown) return;
+  stripesShown = sig;
+  el.innerHTML = `<div class="nap-stripes-row">${colors
+    .map(
+      (c) =>
+        `<span class="nap-stripe" style="--c:${/^#[0-9a-f]{6}$/i.test(c) ? c : '#556b4f'}"></span>`,
+    )
+    .join('')}</div>`;
+  el.classList.toggle('is-shown', colors.length > 0);
+}
+
+/** From the live standings: draw them, and keep them for the next visit. */
+function updateNapStripes() {
+  const colors = getSortedLadder(originalAlliances)
+    .filter((a) => a.is_nap)
+    .map((a) => resolveAllianceColor(a.tag, a.color, a.rank));
+  drawNapStripes(colors);
+  try {
+    localStorage.setItem(STRIPES_KEY, JSON.stringify(colors));
+  } catch {
+    // Not kept: drawn again from the live standings next time
+  }
+}
+
+/** The last visit's stripes, while the live standings load. */
+function cachedNapStripes() {
+  try {
+    const kept = JSON.parse(localStorage.getItem(STRIPES_KEY) || 'null');
+    // Kept before plain colours: [{ color, pic }]
+    drawNapStripes(
+      Array.isArray(kept) ? kept.map((x) => (typeof x === 'string' ? x : x?.color)) : null,
+    );
+  } catch {
+    // Nothing kept yet
+  }
+}
 
 function getSortedLadder(alliancesObj) {
   return Object.values(alliancesObj).sort((a, b) => {
@@ -454,20 +542,29 @@ export function unlinkAcademy(parentTag, academyTag) {
   updateAllianceProposalUI();
 }
 
-export function linkAcademyPrompt(parentTag) {
+export async function linkAcademyPrompt(parentTag) {
   if (!isAlliancePlannerActive) return;
 
+  // Alliances free to link (not this one, not already someone's academy), or a new tag
   const availableAcademies = Object.values(draftAlliances).filter(
     (a) => a.tag !== parentTag && !a.parent_tag,
   );
-
-  const promptOptions = availableAcademies.map((a) => `[${a.tag}]`).join(', ');
-  const selectedInput = prompt(
-    `${ta('academy_prompt', { tag: parentTag })}\n${
-      promptOptions ? ta('academy_available', { tags: promptOptions }) : ta('academy_new')
-    }`,
+  const selectedInput = await window.siteDialog.ask(
+    availableAcademies.length ? ta('academy_prompt', { tag: parentTag }) : ta('academy_new'),
+    {
+      title: ta('academy_title'),
+      icon: 'academy',
+      ok: ta('academy_ok'),
+      choices: availableAcademies.map((a) => ({
+        value: a.tag,
+        label: a.name && a.name !== a.tag ? `[${a.tag}] ${a.name}` : `[${a.tag}]`,
+      })),
+      other: ta('academy_other'),
+      placeholder: ta('academy_placeholder'),
+      maxLength: 12,
+    },
   );
-  if (!selectedInput) return;
+  if (!selectedInput || !isAlliancePlannerActive) return;
 
   // Preserve exact case (only strip brackets/@)
   const cleanTag = selectedInput.trim().replace(/[@\[\]]/g, '');
@@ -507,12 +604,15 @@ export function addContender(tag, name) {
   const cleanTag = tag.trim().replace(/[@\[\]]/g, '');
   const cleanName = name.trim() || cleanTag;
 
-  if (!cleanTag) return;
+  if (!cleanTag) return false;
 
-  // Exact case-sensitive check ONLY so RÂVN and RâvN never conflict
+  // Exact case-sensitive check ONLY so RÂVN and RâvN never conflict. Shown under the tag box,
+  // which keeps what was typed so it can be corrected.
   if (draftAlliances[cleanTag]) {
-    alert(ta('already_exists', { tag: cleanTag }));
-    return;
+    const box = document.getElementById('input-new-tag');
+    if (box) window.siteFieldError(box, ta('already_exists', { tag: cleanTag }));
+    else window.siteDialog.notice(ta('already_exists', { tag: cleanTag }), { tone: 'warn' });
+    return false;
   }
 
   const ladder = getSortedLadder(draftAlliances).filter((a) => a.rank !== null);
@@ -566,8 +666,9 @@ export function removeContender(tag) {
 // 4. BLACKLIST MUTATIONS
 // ============================================================================
 
-/** Adds a name to the draft blacklist. Returns 'added', 'duplicate', 'empty' or 'inactive'. */
-export function addBlacklistEntry(type, target) {
+/** Adds a name to the draft blacklist, with its in-game ID if given. Returns
+ *  'added', 'duplicate', 'empty' or 'inactive'. */
+export function addBlacklistEntry(type, target, id = '') {
   if (!isBlacklistEditing) return 'inactive';
   const clean = String(target)
     .trim()
@@ -582,6 +683,8 @@ export function addBlacklistEntry(type, target) {
   if (list.some(dup)) return 'duplicate';
 
   list.push(clean);
+  if (type === 'players' && id) draftIds[idKey(clean)] = id;
+  if (type === 'alliances' && id) draftAllianceIds[idKey(clean)] = id;
   saveBlacklistDraft();
   renderBlacklist();
   updateAllianceProposalUI();
@@ -609,10 +712,22 @@ function addFromInput(type, inputId) {
   if (!input || !input.value.trim()) return;
   const label =
     type === 'players' ? input.value.trim() : `[${input.value.trim().replace(/[[\]]/g, '')}]`;
+  // The in-game ID (optional): looked up when the proposal is sent, kept private. An
+  // alliance without one is looked up by its tag.
+  const idInput = document.getElementById(
+    type === 'players' ? 'input-new-player-id' : 'input-new-blacklist-alliance-id',
+  );
+  const id = (idInput?.value || '').trim();
+  if (id && !(type === 'players' ? ID_RE : AID_RE).test(id)) {
+    showBlacklistStatus(esc(tb(type === 'players' ? 'id_invalid' : 'aid_invalid')), 'warning');
+    idInput.focus();
+    return;
+  }
   try {
-    const result = addBlacklistEntry(type, input.value);
+    const result = addBlacklistEntry(type, input.value, id);
     if (result === 'added') {
       input.value = '';
+      if (idInput) idInput.value = '';
       showBlacklistStatus(
         tbh('added', { name: bold(label), submit: bold(tb('submit')) }),
         'success',
@@ -628,12 +743,69 @@ function addFromInput(type, inputId) {
   }
 }
 
+/** Gives a listed player an in-game ID (asked in a pop-up), sent with the proposal. */
+async function askPlayerId(index) {
+  if (!isBlacklistEditing) return;
+  const name = draftBlacklist.players[index];
+  if (!name) return;
+  const typed = await window.siteDialog.ask(tb('id_ask', { name }), {
+    title: tb('id_title'),
+    icon: 'id',
+    placeholder: tb('id_placeholder'),
+    maxLength: 15,
+    ok: tb('id_ok'),
+  });
+  if (typed === null || typed === undefined) return;
+  const id = String(typed).trim();
+  if (!ID_RE.test(id)) {
+    showBlacklistStatus(esc(tb('id_invalid')), 'warning');
+    return;
+  }
+  draftIds[idKey(name)] = id;
+  saveBlacklistDraft();
+  renderBlacklist();
+  updateAllianceProposalUI();
+  showBlacklistStatus(tbh('id_added', { name: bold(name), submit: bold(tb('submit')) }), 'success');
+}
+
+/** Gives a listed alliance its ID (typed), or asks for it to be found by its tag. */
+async function askAllianceId(index) {
+  if (!isBlacklistEditing) return;
+  const tag = draftBlacklist.alliances[index];
+  if (!tag) return;
+  const typed = await window.siteDialog.ask(tb('aid_ask', { tag: `[${tag}]` }), {
+    title: tb('aid_title'),
+    icon: 'id',
+    choices: [{ value: BY_TAG, label: tb('aid_by_tag', { tag: `[${tag}]` }) }],
+    other: tb('aid_type'),
+    placeholder: tb('aid_placeholder'),
+    maxLength: 10,
+    ok: tb('id_ok'),
+  });
+  if (typed === null || typed === undefined) return;
+  const id = String(typed).trim();
+  if (id !== BY_TAG && !AID_RE.test(id)) {
+    showBlacklistStatus(esc(tb('aid_invalid')), 'warning');
+    return;
+  }
+  draftAllianceIds[idKey(tag)] = id;
+  saveBlacklistDraft();
+  renderBlacklist();
+  updateAllianceProposalUI();
+  showBlacklistStatus(
+    tbh('aid_added', { name: bold(`[${tag}]`), submit: bold(tb('submit')) }),
+    'success',
+  );
+}
+
 export function removeBlacklistEntry(type, index) {
   if (!isBlacklistEditing) return;
   draftBlacklist = normaliseBlacklist(draftBlacklist, originalBlacklist);
   const list = type === 'players' ? draftBlacklist.players : draftBlacklist.alliances;
   if (index >= 0 && index < list.length) {
     const [removed] = list.splice(index, 1);
+    if (type === 'players') delete draftIds[idKey(removed)];
+    else delete draftAllianceIds[idKey(removed)];
     saveBlacklistDraft();
     renderBlacklist();
     updateAllianceProposalUI();
@@ -654,6 +826,8 @@ export function renderStandingsHierarchy() {
   if (!container) return;
 
   const countBadge = document.getElementById('alliance-total-count');
+  if (liveState === 'ok' || liveState === 'saved') updateNapStripes();
+  else cachedNapStripes();
   if (liveState !== 'ok' && liveState !== 'saved') {
     container.innerHTML = `<div class="blacklist-empty">${esc(ta(liveState === 'failed' ? 'standings_failed' : 'loading_standings'))}</div>`;
     if (countBadge) countBadge.textContent = '…';
@@ -845,6 +1019,158 @@ function leadersHtml(stats) {
     .join('')}</ul>`;
 }
 
+// ---- Stewards: position, last online, Refresh (owner request, 2026-12-05) ----
+
+function isStewardUser() {
+  try {
+    return (
+      Boolean(localStorage.getItem('auth-session')) &&
+      localStorage.getItem('auth-steward') === 'true'
+    );
+  } catch {
+    return false;
+  }
+}
+
+/** "3 hours ago", in the page's language. */
+function ago(iso) {
+  const t = Date.parse(iso || '');
+  if (!Number.isFinite(t)) return '';
+  const s = (t - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', {
+    numeric: 'auto',
+  });
+  for (const [unit, size] of [
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]) {
+    if (Math.abs(s) >= size || unit === 'minute') return rtf.format(Math.round(s / size), unit);
+  }
+  return '';
+}
+
+/** A Steward's line on a listed player's card: coordinates (to the map) and online. */
+function stewardLine(player, idx) {
+  const st = stewardBl?.players?.[idKey(player)];
+  if (!st || st.missing) return '';
+  const parts = [];
+  if (st.x !== null && st.y !== null) {
+    const elsewhere = st.server && stewardBl.server && st.server !== stewardBl.server;
+    const name = blacklistSeen[idKey(player)]?.name || player;
+    parts.push(
+      elsewhere
+        ? `<span class="blacklist-pos is-elsewhere" title="${esc(tb('st_other_server', { server: st.server }))}">${ic('map')}${esc(`S${st.server} · ${st.x}, ${st.y}`)}</span>`
+        : `<button type="button" class="blacklist-pos" data-action="show-on-map" data-index="${idx}" title="${esc(tb('st_show', { name }))}">${ic('map')}<span>${esc(`${st.x}, ${st.y}`)}</span></button>`,
+    );
+  }
+  if (st.online)
+    parts.push(
+      `<span class="blacklist-online is-on">${ic('dot', 'ok')}${esc(tb('st_online'))}</span>`,
+    );
+  else if (st.lastSeen)
+    parts.push(
+      `<span class="blacklist-online">${esc(tb('st_last_seen', { when: ago(st.lastSeen) }))}</span>`,
+    );
+  return parts.length ? `<small class="blacklist-steward-line">${parts.join('')}</small>` : '';
+}
+
+/** The Steward bar under the players: the note and the Refresh button. */
+function renderStewardBar() {
+  const box = document.getElementById('planner-add-player-box');
+  let bar = document.getElementById('blacklist-steward-bar');
+  if (!stewardBl || !stewardBl.ids) {
+    bar?.remove();
+    return;
+  }
+  if (!bar && box) {
+    bar = document.createElement('div');
+    bar.id = 'blacklist-steward-bar';
+    bar.className = 'blacklist-steward-bar';
+    bar.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-blacklist-refresh')) loadStewardBlacklist(true);
+    });
+    box.after(bar);
+  }
+  if (!bar) return;
+  const r = stewardBl.refresh || {};
+  const wait = r.nextAt ? Math.ceil((Date.parse(r.nextAt) - Date.now()) / 60000) : 0;
+  const note =
+    wait > 0
+      ? tb('st_refresh_wait', { minutes: wait })
+      : tb('st_refresh_left', { left: r.left ?? 0, max: stewardBl.max ?? 3 });
+  bar.innerHTML = `
+    <span class="blacklist-steward-note">${ic('shield')}${esc(tb('st_note'))}</span>
+    <span class="blacklist-steward-refresh">
+      <button type="button" class="draft-btn" id="btn-blacklist-refresh" ${stewardBusy || !r.left || wait > 0 ? 'disabled' : ''}>${ic('refresh')}<span>${esc(tb(stewardBusy ? 'st_refreshing' : 'st_refresh'))}</span></button>
+      <small>${esc(note)}</small>
+    </span>`;
+}
+
+/** Loads the Steward view (or runs a Refresh), then draws the blacklist again. */
+async function loadStewardBlacklist(refresh = false) {
+  if (!isStewardUser() || stewardBusy) return;
+  stewardBusy = refresh;
+  if (refresh) renderStewardBar();
+  try {
+    const pass = localStorage.getItem('auth-session') || '';
+    const res = await fetch(
+      refresh ? '/api/dashboard' : '/api/dashboard?steward=blacklist',
+      refresh
+        ? {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${pass}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'blacklist-refresh' }),
+          }
+        : { headers: { Authorization: `Bearer ${pass}` }, cache: 'no-store' },
+    );
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
+    stewardBl = body;
+    if (refresh) {
+      showBlacklistStatus(
+        esc(body.asked ? tb('st_refreshed', { n: body.asked }) : tb('st_nothing')),
+        body.asked ? 'success' : 'info',
+      );
+      // The public names and pictures may have changed too
+      if (body.asked) fetchLiveAllianceState();
+    }
+  } catch (err) {
+    if (refresh || !stewardBl)
+      showBlacklistStatus(esc(tb('st_failed', { error: err.message })), 'warning');
+  } finally {
+    stewardBusy = false;
+    renderBlacklist();
+  }
+}
+
+/** A Steward's coordinates: the NAP Territory map, showing the player (js/map-members.js). */
+function showOnMap(index) {
+  const player = (isBlacklistEditing ? draftBlacklist : originalBlacklist).players[index];
+  const st = stewardBl?.players?.[idKey(player)];
+  if (!player || !st || st.x === null) return;
+  const seen = blacklistSeen[idKey(player)] || {};
+  document.getElementById('nap-territory')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  window.dispatchEvent(
+    new CustomEvent('map:show-player', {
+      detail: {
+        listed: player,
+        name: seen.name || player,
+        tag: seen.tag || '',
+        avatar: seen.avatar || null,
+        frame: seen.frame || null,
+        x: st.x,
+        y: st.y,
+        power: st.power,
+        level: st.level,
+        kills: st.kills,
+        skin: st.skin,
+        at: st.at,
+      },
+    }),
+  );
+}
+
 export function renderBlacklist() {
   const playersContainer = document.getElementById('blacklist-players-container');
   const alliancesContainer = document.getElementById('blacklist-alliances-container');
@@ -867,19 +1193,45 @@ export function renderBlacklist() {
     return;
   }
 
+  renderStewardBar();
+
   if (playersContainer) {
     if (activeBlacklist.players.length === 0) {
       playersContainer.innerHTML = `<div class="blacklist-empty">${esc(tb('no_players'))}</div>`;
     } else {
       playersContainer.innerHTML = activeBlacklist.players
-        .map(
-          (player, idx) => `
-        <div class="blacklist-item">
-          <span class="blacklist-ign">${esc(player)}</span>
+        .map((player, idx) => {
+          // With an ID: their picture, and their current name and alliance in the game
+          const seen = blacklistSeen[idKey(player)];
+          const pending = isBlacklistEditing && draftIds[idKey(player)];
+          const pic = seen?.avatar
+            ? `<img class="blacklist-avatar" src="${esc(seen.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+            : '';
+          const renamed = seen?.name && seen.name.toLowerCase() !== player.toLowerCase();
+          const tag = seen?.tag ? ` [${esc(seen.tag)}]` : '';
+          let sub = '';
+          if (seen?.missing) sub = esc(tb('seen_missing'));
+          else if (renamed)
+            sub = tbh('seen_now', { name: `<strong>${esc(seen.name)}</strong>${tag}` });
+          else if (seen?.name) sub = tag ? `${esc(tb('seen_same'))}${tag}` : esc(tb('seen_same'));
+          if (pending) sub = esc(tb('id_pending'));
+          const idBtn = isBlacklistEditing
+            ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-type="players" data-index="${idx}" title="${esc(tb(seen ? 'id_change' : 'id_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
+            : '';
+          const st = stewardLine(player, idx);
+          return `
+        <div class="blacklist-item${seen ? ' has-seen' : ''}${renamed ? ' is-renamed' : ''}">
+          ${pic}
+          <span class="blacklist-who">
+            <span class="blacklist-ign">${esc(player)}</span>
+            ${sub ? `<small class="blacklist-seen">${sub}</small>` : ''}
+            ${st}
+          </span>
+          ${idBtn}
           ${isBlacklistEditing ? `<button type="button" class="btn-blacklist-del" data-action="del-blacklist" data-type="players" data-index="${idx}">&times;</button>` : ''}
         </div>
-      `,
-        )
+      `;
+        })
         .join('');
     }
   }
@@ -888,15 +1240,43 @@ export function renderBlacklist() {
     if (activeBlacklist.alliances.length === 0) {
       alliancesContainer.innerHTML = `<div class="blacklist-empty">${esc(tb('no_alliances'))}</div>`;
     } else {
+      const origAllies = originalBlacklist.alliances || [];
       alliancesContainer.innerHTML = activeBlacklist.alliances
-        .map(
-          (ally, idx) => `
-        <div class="blacklist-item">
-          <span class="blacklist-ign">[${esc(ally)}]</span>
+        .map((ally, idx) => {
+          // With the game's number for it: its emblem, and its current tag and name
+          const seen = blacklistSeenAlliances[idKey(ally)];
+          const pending = isBlacklistEditing && draftAllianceIds[idKey(ally)];
+          const isNew = isBlacklistEditing && !origAllies.includes(ally);
+          const pic = seen?.badge
+            ? `<img class="blacklist-avatar is-badge" src="${esc(seen.badge)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+            : '';
+          const renamed = seen?.tag && seen.tag.toLowerCase() !== ally.toLowerCase();
+          const name = seen?.name ? ` ${esc(seen.name)}` : '';
+          let sub = '';
+          if (seen?.missing) sub = esc(tb('seen_missing'));
+          else if (renamed)
+            sub = tbh('seen_alliance_now', { tag: `<strong>[${esc(seen.tag)}]</strong>${name}` });
+          else if (seen?.tag)
+            sub = esc(
+              tb('seen_alliance_same', { name: seen.name || '', members: seen.members || 0 }),
+            );
+          if (pending) sub = esc(tb(pending === BY_TAG ? 'aid_by_tag_pending' : 'id_pending'));
+          else if (isNew && !seen) sub = esc(tb('aid_by_tag_pending'));
+          const idBtn = isBlacklistEditing
+            ? `<button type="button" class="btn-blacklist-id" data-action="id-blacklist" data-type="alliances" data-index="${idx}" title="${esc(tb(seen ? 'aid_change' : 'aid_title'))}">${ic('id')}<span>${esc(tb('id_button'))}</span></button>`
+            : '';
+          return `
+        <div class="blacklist-item${seen ? ' has-seen' : ''}${renamed ? ' is-renamed' : ''}">
+          ${pic}
+          <span class="blacklist-who">
+            <span class="blacklist-ign">[${esc(ally)}]</span>
+            ${sub ? `<small class="blacklist-seen">${sub}</small>` : ''}
+          </span>
+          ${idBtn}
           ${isBlacklistEditing ? `<button type="button" class="btn-blacklist-del" data-action="del-blacklist" data-type="alliances" data-index="${idx}">&times;</button>` : ''}
         </div>
-      `,
-        )
+      `;
+        })
         .join('');
     }
   }
@@ -949,8 +1329,16 @@ export function calculateBlacklistDiff() {
   const origPlayers = originalBlacklist.players || [];
   const draftPlayers = draftBlacklist.players || [];
   draftPlayers.forEach((p) => {
+    const id = draftIds[idKey(p)];
     if (!origPlayers.includes(p))
-      diff.push({ type: 'blacklist', action: 'add', target: p, category: 'players' });
+      diff.push({
+        type: 'blacklist',
+        action: 'add',
+        target: p,
+        category: 'players',
+        ...(id ? { id } : {}),
+      });
+    else if (id) diff.push({ type: 'blacklist', action: 'id', target: p, category: 'players', id });
   });
   origPlayers.forEach((p) => {
     if (!draftPlayers.includes(p))
@@ -960,8 +1348,25 @@ export function calculateBlacklistDiff() {
   const origAllies = originalBlacklist.alliances || [];
   const draftAllies = draftBlacklist.alliances || [];
   draftAllies.forEach((a) => {
+    // An alliance without an ID is looked up by its tag when sent (BY_TAG sends no ID)
+    const given = draftAllianceIds[idKey(a)];
+    const id = given && given !== BY_TAG ? given : null;
     if (!origAllies.includes(a))
-      diff.push({ type: 'blacklist', action: 'add', target: a, category: 'alliances' });
+      diff.push({
+        type: 'blacklist',
+        action: 'add',
+        target: a,
+        category: 'alliances',
+        ...(id ? { id } : {}),
+      });
+    else if (given)
+      diff.push({
+        type: 'blacklist',
+        action: 'id',
+        target: a,
+        category: 'alliances',
+        ...(id ? { id } : {}),
+      });
   });
   origAllies.forEach((a) => {
     if (!draftAllies.includes(a))
@@ -1078,6 +1483,8 @@ export function toggleBlacklistEditing(active) {
       localStorage.removeItem(BLACKLIST_DRAFT_KEY);
     } catch (e) {}
     draftBlacklist = JSON.parse(JSON.stringify(originalBlacklist));
+    draftIds = {};
+    draftAllianceIds = {};
   } else {
     saveBlacklistDraft();
   }
@@ -1090,7 +1497,7 @@ export async function submitAllianceProposal() {
 
   const diff = calculateStandingsDiff();
   if (diff.length === 0) {
-    alert(ta('no_changes'));
+    window.siteDialog.notice(ta('no_changes'), { tone: 'info' });
     return;
   }
 
@@ -1152,8 +1559,17 @@ export async function submitBlacklistProposal() {
     .map((d) => {
       const label = bold(d.category === 'alliances' ? `[${d.target}]` : d.target);
       const what = tb(d.category === 'alliances' ? 'what_alliance' : 'what_player');
+      // The ID itself isn't repeated here: it's checked and kept private when sent
+      const ally = d.category === 'alliances';
+      const withId = d.id
+        ? ` <small>(${esc(tb(ally ? 'diff_with_aid' : 'diff_with_id'))})</small>`
+        : '';
+      if (d.action === 'id') {
+        const key = ally ? (d.id ? 'diff_aid' : 'diff_aid_tag') : 'diff_id';
+        return `<div>${ic('id')}${tbh(key, { name: label })}</div>`;
+      }
       return d.action === 'add'
-        ? `<div>${ic('ban', 'bad')}${tbh('diff_add', { add: bold(tb('add_word')), name: label }, { what })}</div>`
+        ? `<div>${ic('ban', 'bad')}${tbh('diff_add', { add: bold(tb('add_word')), name: label }, { what })}${withId}</div>`
         : `<div>${ic('check', 'ok')}${tbh('diff_remove', { remove: bold(tb('remove_word')), name: label }, { what })}</div>`;
     })
     .join('');
@@ -1224,7 +1640,17 @@ export function bindAllianceControls() {
         const tag = expandBtn.dataset.tag;
         if (openRows.has(tag)) openRows.delete(tag);
         else openRows.add(tag);
+        // The list is drawn afresh: the card tapped stays where it was on screen, rather than
+        // the page jumping (owner report, 2026-11-27)
+        const card = () =>
+          [...hierarchyList.querySelectorAll('[data-action="expand"]')].find(
+            (b) => b.dataset.tag === tag,
+          );
+        const before = expandBtn.getBoundingClientRect().top;
         renderStandingsHierarchy();
+        const after = card()?.getBoundingClientRect().top;
+        if (Number.isFinite(after) && Math.abs(after - before) > 1)
+          window.scrollBy(0, after - before);
         return;
       }
       if (!isAlliancePlannerActive) return;
@@ -1281,8 +1707,7 @@ export function bindAllianceControls() {
     btnAddAlliance.addEventListener('click', () => {
       const tagInput = document.getElementById('input-new-tag');
       const nameInput = document.getElementById('input-new-name');
-      if (tagInput && nameInput) {
-        addContender(tagInput.value, nameInput.value);
+      if (tagInput && nameInput && addContender(tagInput.value, nameInput.value) !== false) {
         tagInput.value = '';
         nameInput.value = '';
       }
@@ -1304,9 +1729,11 @@ export function bindAllianceControls() {
   }
 
   // Enter (or "Go" on a phone keyboard) in a blacklist box adds the entry, like "+ Add".
-  for (const [inputId, type] of [
+  for (const [inputId, type, from] of [
     ['input-new-player', 'players'],
+    ['input-new-player-id', 'players', 'input-new-player'],
     ['input-new-blacklist-alliance', 'alliances'],
+    ['input-new-blacklist-alliance-id', 'alliances', 'input-new-blacklist-alliance'],
   ]) {
     const input = document.getElementById(inputId);
     if (input && !input.dataset.bound) {
@@ -1314,7 +1741,7 @@ export function bindAllianceControls() {
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          addFromInput(type, inputId);
+          addFromInput(type, from || inputId);
         }
       });
     }
@@ -1324,7 +1751,19 @@ export function bindAllianceControls() {
     if (list.dataset.bound) return;
     list.dataset.bound = 'true';
     list.addEventListener('click', (e) => {
+      const mapBtn = e.target.closest('[data-action="show-on-map"]');
+      if (mapBtn) {
+        showOnMap(parseInt(mapBtn.dataset.index, 10));
+        return;
+      }
       if (!isBlacklistEditing) return;
+      const idBtn = e.target.closest('[data-action="id-blacklist"]');
+      if (idBtn) {
+        const index = parseInt(idBtn.dataset.index, 10);
+        if (idBtn.dataset.type === 'alliances') askAllianceId(index);
+        else askPlayerId(index);
+        return;
+      }
       const delBtn = e.target.closest('[data-action="del-blacklist"]');
       if (delBtn) {
         removeBlacklistEntry(delBtn.dataset.type, parseInt(delBtn.dataset.index, 10));
@@ -1336,6 +1775,7 @@ export function bindAllianceControls() {
   renderBlacklist();
 
   fetchLiveAllianceState().then(() => {
+    if (liveState === 'ok') loadStewardBlacklist();
     // A saved plan only makes sense next to the live data it was made from.
     if (liveState === 'ok') checkAndRestoreAllianceDraft();
   });

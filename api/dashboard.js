@@ -10,21 +10,39 @@
 // POST { action: 'load-source', source } reads a Google Sheet / Doc for the editor's preview;
 //      { action: 'sync-widget', id } refreshes a saved chart from its sheet
 //      (api/_google_source.js: Google hosts only).
+// POST { action: 'resolve-ids', kind: 'player'|'alliance', ids } (leaders): names and pictures
+//      for a chart of IDs in the editor's preview (api/_chart_labels.js; the GET adds `ids`).
 //
 // Rules and storage: api/_dashboard.js and docs/DECISIONS.md ("Alliance Dashboard").
+// Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
+// (?positions), the Caravan Rotor (caravan-*), nominate-link. See docs/API-MAP.md.
 
-import { ID_PATTERN, allianceById, onMap, readRegister, withCurrentAlliance } from './_register.js';
+import {
+  ID_PATTERN,
+  allianceById,
+  allianceByTag,
+  onMap,
+  readRegister,
+  withCurrentAlliance,
+} from './_alliance_register.js';
+import { newCaravanKey } from './_caravan_export.js';
 import { gistJson, isGistConfigured, readGist, updateGist } from './_gist.js';
 import { createToken, verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
-import { fetchAlliance, memberPictures } from './_tracker.js';
+import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
 import { stewardTools } from './_steward_tools.js';
-import { readSkinMap } from './_stats.js';
-import { allianceFrame, imageStatus, frameFor } from './_alliance_images.js';
+import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
+import { blacklistSteward } from './_blacklist.js';
+import { myAppearance } from './_appearance.js';
+import { readPlayerIndex, readSkinMap } from './_stats.js';
+import { readAllianceIds } from './_alliance_ids.js';
+import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
+import { allianceFrame, allianceFrames, imageStatus, frameFor } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { getRewardPeriod } from './_reward_period.js';
+import { linkList, readSavedList, sheetCallAllowed } from './_sheet_list.js';
 import {
   fetchSourceTable,
   fetchSourceTabs,
@@ -41,6 +59,7 @@ import {
   rewardStatus,
   viewerAccess,
   visibleDashboard,
+  publicKeyRecord,
 } from './_dashboard.js';
 import { inLanguage, say, utcTime } from './_messages.js';
 
@@ -82,6 +101,14 @@ async function respond(req, res) {
       .status(503)
       .json({ error: say('api_dashboard.load_failed', { reason: err.message }) });
   }
+  // The person's own Appearance, saved to their account (api/_appearance.js): anyone signed
+  // in, whatever their alliance
+  if (
+    (req.method === 'GET' && req.query?.me === 'appearance') ||
+    (req.method === 'POST' && req.body?.action === 'save-my-appearance')
+  ) {
+    return myAppearance(req, res, { gist, session, secret: botToken });
+  }
   // The member's alliance as it is now (its ID in the register; plan step 1)
   session = withCurrentAlliance(session, gist);
   // The register can't vouch for the pass's alliance any more (renamed, or its tag taken by
@@ -92,8 +119,73 @@ async function respond(req, res) {
   const mapState = gistJson(gist, 'map-state.json');
   const alliances = mapState.alliances || {};
 
+  // The server migration tool (api/_migration.js): Stewards only, checked in there
+  if (
+    (req.method === 'GET' && req.query?.steward === 'migration') ||
+    (req.method === 'POST' && String(req.body?.action || '').startsWith('migration-'))
+  ) {
+    return migrationSteward(req, res, { gist, session });
+  }
+  // The blacklist's Steward extras (api/_blacklist.js): Stewards only, checked in there
+  if (
+    (req.method === 'GET' && req.query?.steward === 'blacklist') ||
+    (req.method === 'POST' && req.body?.action === 'blacklist-refresh')
+  ) {
+    return blacklistSteward(req, res, { gist, session });
+  }
   // The Steward tools page (portal/steward.html): Stewards only, checked in there
   if (req.method === 'GET' && req.query?.steward) return stewardTools(req, res, { gist, session });
+
+  // Site-wide default switch/UI appearance (portal/user.html): Stewards only
+  if (req.method === 'POST' && req.body?.action === 'save-site-appearance') {
+    if (!steward) {
+      return res.status(403).json({ error: say('api_dashboard.stewards_only') });
+    }
+    const ALLOWED_FX = new Set([
+      'random', 'still', 'bubbles', 'settle', 'waves', 'tide', 'calm', 'ripple', 'deep',
+      'caustic', 'sweep', 'heartbeat', 'filament', 'arc', 'flame-flow', 'smoke-flow',
+      'ember-swirl', 'flurry', 'blizzard', 'crystal', 'drift', 'radar', 'spores', 'static',
+      'molten', 'ashfall',
+    ]);
+    const ALLOWED_PAINTS = new Set([
+      'random', 'match', 'grad', 'light', 'dark', 'white', 'plague', 'sanctuary', 'miasma',
+      'blue', 'blood', 'ember', 'smoke', 'frost-blue', 'silver', 'toxic', 'lantern', 'phosphor',
+      'void',
+    ]);
+    // "Seasonal" (js/theme-init.js): 'seasonal', 'seasonal-random' or 'seasonal:<choice>'
+    const SEASONAL = /^seasonal(?:-random|:[a-z][a-z-]{0,30})?$/;
+    const okFx = (v) => ALLOWED_FX.has(v) || (typeof v === 'string' && SEASONAL.test(v));
+    const okPaint = (v) => ALLOWED_PAINTS.has(v) || (typeof v === 'string' && SEASONAL.test(v));
+    const SLOTS = ['toggle', 'primary', 'nav', 'pill'];
+    const scope = req.body.scope === 'individual' ? 'individual' : 'linked';
+    const fx = okFx(req.body.fx) ? req.body.fx : 'still';
+    const paint = okPaint(req.body.paint) ? req.body.paint : 'match';
+    const rawSlots = req.body.slots && typeof req.body.slots === 'object' ? req.body.slots : {};
+    const slots = {};
+    for (const s of SLOTS) {
+      const pair = rawSlots[s] && typeof rawSlots[s] === 'object' ? rawSlots[s] : {};
+      slots[s] = {
+        fx: scope === 'individual' && okFx(pair.fx) ? pair.fx : fx,
+        paint: scope === 'individual' && okPaint(pair.paint) ? pair.paint : paint,
+      };
+    }
+    const payload = {
+      scope,
+      fx,
+      paint,
+      slots,
+      updatedAt: Date.now(),
+      updatedBy: session.name || String(session.uid || ''),
+    };
+    await updateGist(
+      () => ({
+        files: { 'site-appearance.json': payload },
+        description: `Update site appearance default (${payload.updatedBy || 'Steward'})`,
+      }),
+      { gist },
+    );
+    return res.status(200).json({ ok: true, appearance: payload });
+  }
 
   // Whose dashboard: your own; Stewards may pick any alliance.
   // A link may name the alliance by its ID (?id=al_…, plan step 1) or by its tag (?alliance=).
@@ -130,6 +222,17 @@ async function respond(req, res) {
   // alliance asked for); from the roster's lookup, so no extra tracker requests.
   if (req.query?.positions) return memberPositions(res, { gist, tag, alliances, access });
 
+  // The migration tool's coordinates (owner request, 2026-12-04): where a table's player is on
+  // their server, and their alliance there, for the map page (api/_migration.js)
+  if (req.query?.['migration-map']) {
+    return migrationMap(req, res, {
+      gist,
+      steward,
+      leader: access.leader,
+      allianceId: allianceByTag(readRegister(gist), tag)?.id,
+    });
+  }
+
   const body = {
     viewer: { name: session.name || '', tier: access.tier, canNominate: access.canNominate },
     alliance: {
@@ -152,10 +255,11 @@ async function respond(req, res) {
   const saved = readDashboard(gistJson(gist, dashboardFile(tag, alliances, gist), {}), tag);
   // The Caravan Rotor shows players' pictures too (step 2), for whoever can see it
   const caravanShown = Boolean(body.dashboard.caravan);
+  let live = null;
   if (access.leader || caravanShown) {
     // After a leader's refresh, a copy older than it isn't used (the tracker has the new one)
     const refreshedAt = Date.parse(saved.settings.rosterRefresh?.lastAt || '') || 0;
-    const live = await fetchAlliance(tag, {
+    live = await fetchAlliance(tag, {
       timeoutMs: 2500,
       newerThan: refreshedAt,
       use: 'alliance',
@@ -171,6 +275,13 @@ async function respond(req, res) {
     if (caravanShown) body.pictures = memberPictures(live, frame);
   }
 
+  // Charts of player or alliance IDs (2026-12-01): their names and pictures, from what the
+  // site keeps (api/_chart_labels.js); the roster only if fetched above or already held here
+  const want = wantedIds(body.dashboard.widgets);
+  if (want.player.size || want.alliance.size) {
+    body.ids = await chartIds(want, { gist, tag, alliances, roster: live || cachedAlliance(tag) });
+  }
+
   if (access.leader) {
     // The alliance's card pictures (api/_alliance_images.js): R4/R5 send, the R5 or a
     // Steward may take a live one down.
@@ -179,6 +290,13 @@ async function respond(req, res) {
       canRemove:
         steward || (session.role === 'R5' && findAllianceKey(alliances, session.alliance) === tag),
     };
+    // The server migration tool's tables a Steward shared with this alliance (read only,
+    // only the columns ticked for officers; api/_migration.js). Left out when none is.
+    const allianceId = allianceByTag(readRegister(gist), tag)?.id;
+    const migration = allianceId
+      ? await migrationForAlliance(gist, allianceId).catch(() => [])
+      : [];
+    if (migration.length) body.migration = migration;
     body.rewards = rewardStatus({
       tag,
       rewardsData: gistJson(gist, 'rewards-data.json'),
@@ -227,6 +345,19 @@ async function memberPositions(res, { gist, tag, alliances, access }) {
         frame: frameFor(frame, allianceFrameSetting),
         skin: skins[String(uid)]?.[0] || null,
       })),
+  });
+}
+
+/** Names and pictures for chart IDs (api/_chart_labels.js), from what the site already keeps. */
+function chartIds(want, { gist, tag, alliances, roster }) {
+  return resolveIds(want, {
+    roster,
+    tag,
+    ownFrame: allianceFrame(gist, tag),
+    readIndex: () => readPlayerIndex(),
+    readAids: () => readAllianceIds(),
+    alliances,
+    frames: allianceFrames(gist),
   });
 }
 
@@ -305,6 +436,32 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
     return refreshRoster(res, { gist, tag, alliances, session });
   }
 
+  // The editor's preview of a chart of IDs (2026-12-01): names and pictures for the IDs typed
+  // or loaded, before it's saved. Nothing is asked of the tracker.
+  if (body.action === 'resolve-ids') {
+    const kind = body.kind === 'alliance' ? 'alliance' : 'player';
+    const want = { player: new Set(), alliance: new Set() };
+    for (const cell of (Array.isArray(body.ids) ? body.ids : []).slice(0, 2000)) {
+      const id = idOf(cell, kind);
+      if (id) want[kind].add(id);
+    }
+    const ids = await chartIds(want, { gist, tag, alliances, roster: cachedAlliance(tag) });
+    return res.status(200).json({ ids });
+  }
+
+  // Sheet requests, a light limit per alliance (Gemini's review, 2026-11-27)
+  const SHEET_ACTIONS = [
+    'sheet-tabs',
+    'sheet-grid',
+    'caravan-suggest',
+    'caravan-link',
+    'load-source',
+    'sync-widget',
+  ];
+  if (SHEET_ACTIONS.includes(body.action) && !sheetCallAllowed(`dashboard:${tag}`)) {
+    return res.status(429).json({ error: say('api_sheets.too_many') });
+  }
+
   // The sheet preview (2026-11-23): a sheet's tabs, and one tab's grid (nothing is saved)
   if (body.action === 'sheet-tabs' || body.action === 'sheet-grid') {
     try {
@@ -316,6 +473,23 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
     } catch (err) {
       return res.status(400).json({ error: err.message });
     }
+  }
+
+  // The sheet sync key (R5s and Stewards): made once, shown once, stored as a hash
+  if (body.action === 'caravan-key-create' || body.action === 'caravan-key-revoke') {
+    return caravanKey(res, {
+      gist,
+      tag,
+      access,
+      session,
+      file,
+      create: body.action === 'caravan-key-create',
+    });
+  }
+  // The alliance sheet's suggested caravan players (its "Caravan Bank" tab, Duel Tools)
+  if (body.action === 'caravan-suggest' || body.action === 'caravan-link') {
+    const link = body.action === 'caravan-link' ? body.link || {} : null;
+    return caravanSuggest(res, { gist, tag, file, session, link });
   }
 
   // Read a Google Sheet / Doc for the editor's preview (nothing is saved).
@@ -424,4 +598,73 @@ function allianceList(alliances) {
 
 function firstByRank(alliances) {
   return allianceList(alliances)[0]?.tag || null;
+}
+
+// ---------------------------------------------------------------------------------------
+// The Caravan Rotor and the alliance's Google Sheet (owner request, 2026-11-27)
+// ---------------------------------------------------------------------------------------
+
+/** Keeps a setting in the alliance's dashboard file (no-op when it's already so). */
+async function saveSetting(file, tag, key, value, who) {
+  return updateGist((g) => {
+    const raw = gistJson(g, file, {});
+    if (JSON.stringify(raw.settings?.[key] ?? null) === JSON.stringify(value ?? null)) return {};
+    const settings = { ...(raw.settings || {}) };
+    if (value === null) delete settings[key];
+    else settings[key] = value;
+    return {
+      files: { [file]: { ...raw, settings } },
+      description: `Dashboard [${tag}]: ${key} by ${who || 'a leader'}`,
+    };
+  });
+}
+
+async function caravanKey(res, { gist, tag, access, session, file, create }) {
+  if (!access.canNominate) {
+    return res.status(403).json({ error: say('api_dashboard.caravan_key_r5') });
+  }
+  if (!create) {
+    await saveSetting(file, tag, 'caravanKey', null, session.name);
+    return res.status(200).json({ revoked: true });
+  }
+  const entry = allianceByTag(readRegister(gist), tag);
+  if (!entry) return res.status(409).json({ error: say('api_dashboard.no_alliance') });
+  const { key, record } = newCaravanKey(entry.id, session.name);
+  await saveSetting(file, tag, 'caravanKey', record, session.name);
+  return res.status(200).json({ key, record: publicKeyRecord(record) });
+}
+
+/**
+ * The alliance sheet's caravan suggestions: from the list linked with the sheet picker
+ * (settings.caravanLink, api/_sheet_list.js), else a Duel Tools sheet's "Caravan Bank".
+ * POST { action: 'caravan-link', link } links the list (read once to check it) and answers
+ * like 'caravan-suggest'.
+ */
+async function caravanSuggest(res, { gist, tag, file, session, link }) {
+  const settings = readDashboard(gistJson(gist, file, {}), tag).settings || {};
+  let read;
+  try {
+    read = link
+      ? await linkList(link, 'caravan', session.name)
+      : await readSavedList(settings, 'caravan');
+  } catch (err) {
+    return res.status(400).json({ error: err.message, code: err.code || undefined });
+  }
+  if (link) {
+    await updateGist((g) => {
+      const raw = gistJson(g, file, {});
+      const next = { ...(raw.settings || {}), caravanLink: read.link };
+      if (!next.sheetUrl) next.sheetUrl = read.link.url;
+      return {
+        files: { [file]: { ...raw, settings: next } },
+        description: `Dashboard [${tag}]: caravan sheet list linked by ${session.name || 'a leader'}`,
+      };
+    });
+  }
+  const saved = link ? read.link : settings.caravanLink;
+  return res.status(200).json({
+    names: read.rows.slice(0, 20).map((r) => ({ name: r.name, balance: r.points ?? null })),
+    link: saved ? { tab: saved.tab, gid: saved.gid, range: saved.range, cols: saved.cols } : null,
+    url: saved?.url || settings.sheetUrl || '',
+  });
 }

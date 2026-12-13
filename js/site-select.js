@@ -88,9 +88,12 @@
       button.setAttribute('aria-labelledby', `${nameId} ${button.id}`);
       list.setAttribute('aria-labelledby', nameId);
       label.addEventListener('click', (e) => {
-        if (wrap.contains(e.target)) return; // a click on the dropdown itself
+        // A click inside the dropdown (an option in its open list) would otherwise also
+        // "click the label", which passes the click on to the hidden <select>: on phones its
+        // own picker opened on top of ours, so each choice took two taps (owner report,
+        // 2026-12-04). The dropdown's own handlers have already run by now.
         e.preventDefault();
-        button.focus();
+        if (!wrap.contains(e.target)) button.focus();
       });
     } else if (select.getAttribute('aria-label')) {
       button.setAttribute('aria-label', select.getAttribute('aria-label'));
@@ -184,7 +187,12 @@
       items.forEach((li, n) => li.classList.toggle('is-active', n === active));
       list.setAttribute('aria-activedescendant', items[active].id);
       search?.setAttribute('aria-activedescendant', items[active].id);
-      items[active].scrollIntoView({ block: 'nearest' });
+      // Into view within the list only: scrollIntoView would move the page too, and stop the
+      // page's own soft scroll that makes room for the list
+      const li = items[active].getBoundingClientRect();
+      const box = list.getBoundingClientRect();
+      if (li.top < box.top) list.scrollTop -= box.top - li.top;
+      else if (li.bottom > box.bottom) list.scrollTop += li.bottom - box.bottom;
     }
     /** Moves the highlight `by` options among those shown (the search hides some). */
     function move(by) {
@@ -202,33 +210,212 @@
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
       wrap.classList.add('is-open');
-      // Open upwards when there isn't room below
-      const r = button.getBoundingClientRect();
-      const below = window.innerHeight - r.bottom;
-      wrap.classList.toggle(
-        'opens-up',
-        below < Math.min(list.scrollHeight, 320) + 12 && r.top > below,
-      );
+      chooseSide();
       highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
       if (search) {
         search.value = '';
         filter();
         highlight(Math.max(0, options().indexOf(select.options[select.selectedIndex])));
+        watchKeyboard(true);
         search.focus({ preventScroll: true });
       } else list.focus({ preventScroll: true });
-      document.addEventListener('pointerdown', outside, true);
+      document.addEventListener('pointerdown', outsideDown, true);
+      document.addEventListener('pointerup', outsideUp, true);
+      window.visualViewport?.addEventListener('resize', keyboardMoved);
+      window.visualViewport?.addEventListener('scroll', fit);
+      window.addEventListener('scroll', fit, true);
     }
     function close(focusButton = true) {
       if (list.hidden) return;
       list.hidden = true;
       button.setAttribute('aria-expanded', 'false');
       wrap.classList.remove('is-open', 'opens-up');
+      list.style.maxHeight = '';
       list.removeAttribute('aria-activedescendant');
-      document.removeEventListener('pointerdown', outside, true);
+      document.removeEventListener('pointerdown', outsideDown, true);
+      document.removeEventListener('pointerup', outsideUp, true);
+      window.visualViewport?.removeEventListener('resize', keyboardMoved);
+      window.visualViewport?.removeEventListener('scroll', fit);
+      window.removeEventListener('scroll', fit, true);
+      watchKeyboard(false);
       if (focusButton) button.focus({ preventScroll: true });
     }
-    function outside(e) {
-      if (!wrap.contains(e.target)) close(false);
+
+    // Where the on-screen keyboard is. Usually the visible part of the page shrinks for it
+    // (visualViewport), but in true fullscreen on Android it covers the page without shrinking
+    // it (owner report, 2026-11-30: the list's last options were behind it). Chrome's
+    // VirtualKeyboard API says where it is, once the page is told it handles the keyboard
+    // itself (overlaysContent) - only in fullscreen, while a dropdown with a search box is open.
+    const vk = typeof navigator !== 'undefined' ? navigator.virtualKeyboard : null;
+    let vkWas = null;
+    function watchKeyboard(on) {
+      if (!vk) return;
+      // Only in true fullscreen: elsewhere the page shrinks for the keyboard as usual
+      if (on && vkWas === null && document.fullscreenElement) {
+        vkWas = Boolean(vk.overlaysContent);
+        vk.overlaysContent = true;
+        vk.addEventListener('geometrychange', keyboardMoved);
+      } else if (!on && vkWas !== null) {
+        vk.removeEventListener('geometrychange', keyboardMoved);
+        vk.overlaysContent = vkWas;
+        vkWas = null;
+      }
+    }
+    /**
+     * The top of what can be seen: the visible part of the page, under anything pinned to the
+     * top of the screen over it (the site's header; owner report, 2026-11-30: a list opening
+     * upwards slid under it). A pinned box the dropdown is inside (a fullscreen card) doesn't
+     * count.
+     */
+    function visibleTop() {
+      const vv = window.visualViewport;
+      let top = vv ? vv.offsetTop : 0;
+      const x = button.getBoundingClientRect().left + 8;
+      for (const el of document.elementsFromPoint(x, top + 1)) {
+        if (wrap.contains(el)) continue;
+        for (let a = el; a && a !== document.body; a = a.parentElement) {
+          if (a.contains(wrap)) break;
+          const pos = getComputedStyle(a).position;
+          if (pos === 'fixed' || pos === 'sticky') {
+            // A bar along the top (a header), not a layer over the whole screen (a background)
+            const r = a.getBoundingClientRect();
+            if (r.height < window.innerHeight / 2) top = Math.max(top, r.bottom);
+            break;
+          }
+        }
+      }
+      return top;
+    }
+    /**
+     * The edges of the boxes around the dropdown that cut off what overflows them (owner
+     * report, 2026-11-30: on the Stats tab, its section hides overflow, so a list opening
+     * upwards lost its top, search box and all). The list can't be seen past them, so they
+     * count as the top and bottom too. Only for the list's side and height.
+     */
+    function clipEdges() {
+      let top = -Infinity;
+      let bottom = Infinity;
+      let fixedBottom = Infinity; // of boxes that don't scroll: scrolling can't show more of them
+      for (let a = wrap.parentElement; a && a !== document.body; a = a.parentElement) {
+        const cs = getComputedStyle(a);
+        if (cs.overflowY === 'visible' && cs.overflowX === 'visible') continue;
+        const r = a.getBoundingClientRect();
+        top = Math.max(top, r.top);
+        bottom = Math.min(bottom, r.bottom);
+        if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll') fixedBottom = Math.min(fixedBottom, r.bottom);
+      }
+      return { top, bottom, fixedBottom };
+    }
+    /** The bottom of what can be seen: the visible part of the page, above the keyboard. */
+    function visibleBottom() {
+      const vv = window.visualViewport;
+      let bottom = (vv ? vv.offsetTop : 0) + (vv ? vv.height : window.innerHeight);
+      const kb = vk && vk.overlaysContent ? vk.boundingRect : null;
+      if (kb && kb.height > 0) bottom = Math.min(bottom, kb.top);
+      return bottom;
+    }
+
+    /**
+     * The list fits the part of the screen that's visible (owner report, 2026-11-30: on a
+     * phone, with the keyboard up, most of it was hidden): below the box, or above it when
+     * there's more room there, as tall as that room allows (320px at most, 120px at least).
+     */
+    /**
+     * Which side the list opens on is decided once, when it opens (owner report, 2026-11-30:
+     * deciding again on every scroll made it flip between above and below near the middle,
+     * including during its own smooth scroll). On a phone with a search box the keyboard is
+     * about to come up, so the choice already allows for it (about 45% of the screen).
+     */
+    let side = 'down';
+    const MIN = 120; // the list's least height
+    function chooseSide() {
+      const screenTop = visibleTop();
+      let bottom = visibleBottom();
+      const vv = window.visualViewport;
+      const keyboardUp = vv && vv.height < window.innerHeight * 0.8;
+      if (search && !keyboardUp && window.matchMedia?.('(pointer: coarse)').matches) {
+        bottom = Math.min(bottom, screenTop + (bottom - screenTop) * 0.55);
+      }
+      const clip = clipEdges();
+      const top = Math.max(screenTop, clip.top);
+      bottom = Math.min(bottom, clip.bottom);
+      const r = button.getBoundingClientRect();
+      const below = bottom - r.bottom - 12;
+      const above = r.top - top - 12;
+      const want = Math.min(list.scrollHeight, 320);
+      // Upwards only into real room (owner, 2026-11-30: a box just under the top of a section
+      // that hides its overflow opened up into nothing, as the keyboard's share made the room
+      // below look even smaller). Otherwise down, with the page scrolled softly to make room.
+      side = below < want && above > below && above >= Math.min(want, MIN) ? 'up' : 'down';
+      wrap.classList.toggle('opens-up', side === 'up');
+      fit();
+      // Short of room below because of the screen's edge (not a box's): scroll just enough,
+      // smoothly, never taking the box under the header. Scrolling can't make a box taller.
+      const need = Math.min(want, ROOM);
+      if (side === 'down' && below < need && clip.fixedBottom > r.bottom + 12 + need) {
+        const by = Math.min(need - below, r.top - screenTop - 8);
+        if (by > 0) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
+      }
+    }
+    /** The room on the chosen side. An upward list ends at the box, so only the part of the
+     * box above the keyboard counts. Never changes the side. */
+    function room() {
+      const clip = clipEdges();
+      const top = Math.max(visibleTop(), clip.top);
+      const bottom = Math.min(visibleBottom(), clip.bottom);
+      const r = button.getBoundingClientRect();
+      return side === 'up' ? Math.min(r.top, bottom) - top - 12 : bottom - r.bottom - 12;
+    }
+    function fit() {
+      if (list.hidden) return;
+      list.style.maxHeight = `${Math.max(MIN, Math.min(320, room()))}px`;
+    }
+    /**
+     * The keyboard came up or went. The page stays still when the list fits on its side;
+     * otherwise it scrolls smoothly and just far enough (owner report, 2026-11-30: snapping
+     * the box to the top was jarring). An upward list whose box is behind the keyboard has
+     * its box lifted above the keyboard, so the list's lower edge shows.
+     */
+    const ROOM = 200;
+    function keyboardMoved() {
+      if (list.hidden) return;
+      const top = visibleTop();
+      const bottom = visibleBottom();
+      const r = button.getBoundingClientRect();
+      const want = Math.min(list.scrollHeight, ROOM);
+      let by = 0;
+      if (side === 'down') {
+        const below = bottom - r.bottom - 12;
+        if (below < want) by = Math.min(want - below, r.top - top - 8);
+      } else if (r.bottom > bottom - 8) {
+        by = Math.min(r.bottom - (bottom - 8), r.top - top - 8);
+      } else {
+        const above = r.top - top - 12;
+        if (above < want) by = -Math.min(want - above, bottom - 8 - r.bottom);
+      }
+      if (Math.abs(by) >= 1) scrollerOf(wrap).scrollBy({ top: by, behavior: 'smooth' });
+      fit();
+    }
+    /** The nearest box that scrolls (a fullscreen card), else the page. */
+    function scrollerOf(el) {
+      for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+        const y = getComputedStyle(a).overflowY;
+        if ((y === 'auto' || y === 'scroll') && a.scrollHeight > a.clientHeight) return a;
+      }
+      return window;
+    }
+
+    // Closed by a tap outside, not by a finger that starts there to scroll the page (owner
+    // report, 2026-11-30: scrolling to see the list closed it)
+    let downAt = null;
+    function outsideDown(e) {
+      downAt = wrap.contains(e.target) ? null : { x: e.clientX, y: e.clientY };
+    }
+    function outsideUp(e) {
+      if (!downAt || wrap.contains(e.target)) return;
+      const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+      downAt = null;
+      if (moved < 10) close(false);
     }
     function choose(i) {
       const o = options()[i];

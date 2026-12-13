@@ -229,7 +229,7 @@ export async function submitProposalWithAuth({
       if (typeof window.triggerDiscordLogin === 'function') {
         window.triggerDiscordLogin();
       } else {
-        alert(t('oauth_unreachable'));
+        window.siteDialog.notice(t('oauth_unreachable'), { tone: 'bad' });
       }
     };
   }
@@ -286,7 +286,7 @@ export async function submitProposalWithAuth({
       clearStashedProposal();
       localStorage.removeItem('la_map_planner_draft'); // Clean up map draft
       closeModal();
-      alert(t('transmitted'));
+      window.siteDialog.notice(t('transmitted'), { tone: 'good' });
       onSuccess(resData);
     } catch (err) {
       console.error('Proposal dispatch error:', err);

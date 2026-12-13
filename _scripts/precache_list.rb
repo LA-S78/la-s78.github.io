@@ -19,9 +19,14 @@ module PrecacheList
   EXCLUDED_PREFIXES = [
     '/api/',                 # Vercel serverless sources, not static assets
     '/js/mermaid.min.js',    # 3.3 MB, only used by the internal test page
+    '/js/discord-sdk.js',    # Discord's SDK: only the Discord Activity uses it, which keeps no offline copy
+    '/js/activity.js',       # the Discord Activity's menu (as above)
+    '/js/activity-frame.js', # the Activity's link to Discord (as above)
     '/images/compendium-desk.webp', # only on /reset, which empties the saved copy anyway
+    '/images/chart-bg-',     # the architecture page's chart backgrounds (internal page)
     '/images/screenshot-',   # only the browser's "Install app" screen uses them (site.webmanifest)
     '/images/events/',       # the calendar's event pictures: downloaded when the calendar shows them
+    '/images/seasonal/',     # season art (_css/style/99-seasonal.css): only downloaded while its season runs
     '/reset.html'            # must always come from the network (it clears the saved copy)
   ].freeze
 
@@ -29,7 +34,9 @@ module PrecacheList
   EXCLUDED_PATTERNS = [
     %r{\A/[a-z]{2}/sw\.js\z},
     # The Steward image review page (every language's copy): it only works online anyway.
-    %r{\A(?:/[a-z]{2})?/review-image\.html\z}
+    %r{\A(?:/[a-z]{2})?/review-image\.html\z},
+    # The Discord Activity's menu (every language's copy): only opened inside Discord
+    %r{\A(?:/[a-z]{2})?/activity\.html\z}
   ].freeze
 
   def self.run(dest_path)

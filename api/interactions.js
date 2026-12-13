@@ -1,6 +1,7 @@
 // api/interactions.js
 // The Discord bot's endpoint: checks Discord's signature, then hands each slash command and
 // button to its module (api/_bot_*.js). The modules hold the code that used to live here.
+// Map of every endpoint: docs/API-MAP.md.
 
 import { InteractionResponseType, InteractionType, verifyKey } from 'discord-interactions';
 import { handleCalendarCommand } from './_bot_calendar.js';
@@ -8,6 +9,7 @@ import { handleDevUpdateCommand } from './_bot_devupdate.js';
 import { NOT_HANDLED, getBotStrings, resolveUserId, resolveUserLocale } from './_bot_common.js';
 import { handleRulesCommand, handleSbCommand } from './_bot_info.js';
 import { handleMapCommand, handleMapViewButton } from './_bot_map.js';
+import { handleMenuCommand } from './_bot_menu.js';
 import { handleProposalButton } from './_bot_proposals.js';
 import { handleRankCommand } from './_bot_rank.js';
 import { handleRegisterBotCommand } from './_bot_register.js';
@@ -19,6 +21,8 @@ import {
   handleRewardsCommand,
 } from './_bot_rewards.js';
 import { handleAscensionButton } from './_bot_ascension.js';
+import { handleGarrisonButton } from './_bot_garrison.js';
+import { handleCaravanCommand } from './_bot_caravan.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -28,8 +32,10 @@ const COMMANDS = {
   sb: handleSbCommand,
   rules: handleRulesCommand,
   map: handleMapCommand,
+  menu: handleMenuCommand,
   registerbot: handleRegisterBotCommand,
   nominate: handleNominateCommand,
+  caravan: handleCaravanCommand,
   rewards: handleRewardsCommand,
   rank: handleRankCommand,
   devupdate: handleDevUpdateCommand,
@@ -41,6 +47,7 @@ const BUTTONS = [
   ['kw_result:', handleKingdomWarResultButton],
   ['confirm_kvk_reset:', handleOldOutcomeButton],
   ['ascension:', handleAscensionButton],
+  ['garrison:', handleGarrisonButton],
 ];
 
 async function getRawBody(req) {

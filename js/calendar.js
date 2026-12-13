@@ -39,6 +39,63 @@ async function initCalendar() {
     const m = /^Rank #(\d+)$/.exec(String(s || ''));
     return m ? t('calendar.rank', { rank: m[1] }) : s;
   };
+  /** A GT date (YYYY-MM-DD, or ms at 00:00 GT) in the page's language. */
+  const gtDay = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => {
+    const ms =
+      typeof d === 'number'
+        ? d + 2 * 3600000
+        : Date.UTC(
+            ...String(d)
+              .split('-')
+              .map((x, i) => Number(x) - (i === 1 ? 1 : 0)),
+          );
+    return new Date(ms).toLocaleDateString(document.documentElement.lang || undefined, {
+      ...o,
+      timeZone: 'UTC',
+    });
+  };
+  /** The first capture (ms, 00:00 GT of that day) on or after a GT date: Fridays, as status says. */
+  const firstCapture = (status, end) => {
+    const endMs =
+      Date.UTC(
+        ...String(end)
+          .split('-')
+          .map((x, i) => Number(x) - (i === 1 ? 1 : 0)),
+      ) -
+      2 * 3600000;
+    let at = Number(status.captureTimestamp) * 1000;
+    if (!Number.isFinite(at)) return null;
+    at -= (((at + 2 * 3600000) % 86400000) + 86400000) % 86400000; // that day's 00:00 GT
+    while (at < endMs) at += 7 * 86400000;
+    return at;
+  };
+  /** The hero's line under a season pause: when Kingdom War comes back, or the Capitol thaws. */
+  const pauseLine = (pause, status) => {
+    const name = pause.name || t('calendar.badge_hold');
+    const long = (d) => gtDay(d);
+    if (pause.capitol && !pause.capitol.king) {
+      const first = pause.capitol.end ? firstCapture(status, pause.capitol.end) : null;
+      return first
+        ? t('calendar.pause_sub_no_king', { date: `${gtDay(first)}, 12:00 GT` })
+        : t('calendar.pause_sub_no_king_open');
+    }
+    if (pause.kvk) {
+      return pause.kvk.end
+        ? t(
+            pause.kvk.resumeAs === 'week_1'
+              ? 'calendar.pause_sub_kvk_w1'
+              : 'calendar.pause_sub_kvk_off',
+            {
+              name,
+              date: long(pause.kvk.end),
+            },
+          )
+        : t('calendar.pause_sub_kvk_open', { name });
+    }
+    return pause.capitol.end
+      ? t('calendar.pause_sub_frozen', { name, date: long(pause.capitol.end) })
+      : t('calendar.pause_sub_frozen_open', { name });
+  };
   // The site's own milestones (api/calendar.js sends a key and its values): in the page's language.
   const MILESTONES = {
     capture: (v) => {
@@ -53,7 +110,8 @@ async function initCalendar() {
         t('calendar.ev_capture_desc', { who, rank }),
       ];
     },
-    kw_battle: () => [t('calendar.ev_kw_title'), t('calendar.ev_kw_desc')],
+    // A description a Steward wrote stays as written (api/_kw_battle.js)
+    kw_battle: (v) => [t('calendar.ev_kw_title'), v.description || t('calendar.ev_kw_desc')],
     rewards_open: (v) => [
       t('calendar.ev_open_title', { week: weekName(v.week) }),
       t(v.kw ? 'calendar.ev_open_desc_kw' : 'calendar.ev_open_desc'),
@@ -130,6 +188,15 @@ async function initCalendar() {
   const activeAlliance =
     !isGlobalAdmin && sessionScope ? sessionScope.trim() : allianceParam || null;
 
+  // The alliance whose R4/R5 choose server-wide events' reminders for it: a leader signed in
+  // (their alliance), or a /calendar link for an alliance
+  const optinAlliance =
+    signedInLeader && signedInAlliance && !viaLink && !isGlobalAdmin
+      ? signedInAlliance
+      : viaLink && !isGlobalAdmin
+        ? sessionScope
+        : null;
+
   let allEvents = [];
   // Whether reminders have somewhere to go: { alliance, server } (api/calendar.js)
   let reminderChannels = null;
@@ -174,9 +241,18 @@ async function initCalendar() {
   let liveData = null; // js/live-data-notice.js, loaded once
   const apply = (data) => {
     allEvents = data.events || [];
+    // Season pauses under way or to come (api/_season_pause.js): the week and cycle views
+    // read them with the status
+    if (data.status) data.status.pauses = data.pauses || [];
     reminderChannels = data.reminderChannels || null;
     updateReminderHint();
-    renderHero(data.status, data.capitolHolder, data.capitolHolderColor, data.capitolHolderImage);
+    renderHero(
+      data.status,
+      data.capitolHolder,
+      data.capitolHolderColor,
+      data.capitolHolderImage,
+      data.garrison,
+    );
     renderEvents(data.status);
   };
   async function loadCalendar({ useSaved = true } = {}) {
@@ -214,8 +290,118 @@ async function initCalendar() {
     }
   }
 
+  // The garrison plan for the week's Capitol event (api/_garrison.js): who holds the Capitol
+  // when, as a bar and a list, the window under way picked out from the clock (checked every
+  // 15 s) with its capture percentage so far, the percentage each alliance leaves at, the
+  // capturer labelled, your alliance's row outlined and labelled (js/my-alliance.js). Gone
+  // once the event is over.
+  const GT_MS = 2 * 3600000; // GT is UTC-2
+  const gtTime = (ms) => new Date(ms - GT_MS).toISOString().slice(11, 16);
+  const localTime = (ms) =>
+    new Date(ms).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  const duration = (ms) => {
+    const m = Math.max(1, Math.round(ms / 60000));
+    const h = Math.floor(m / 60);
+    if (!h) return t('calendar.dur_m', { m });
+    return m % 60 ? t('calendar.dur_hm', { h, m: m % 60 }) : t('calendar.dur_h', { h });
+  };
+  function renderGarrison(garrison) {
+    const el = document.getElementById('hero-capitol-garrison');
+    clearInterval(window.__calendarGarrisonClock);
+    if (!el) return;
+    const windows = Array.isArray(garrison?.windows) ? garrison.windows : [];
+    if (windows.length < 2 || Date.now() >= garrison.end) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    const tagHtml = ({ tag, color }) =>
+      `<span class="cal-garrison-tag${color ? ' ally-text' : ''}"${
+        color ? ` style="--ally:${esc(color)}"` : ''
+      }>${esc(tag)}</span>`;
+    const ally = (w) => (w.color ? ` style="--ally:${esc(w.color)}"` : '');
+    el.innerHTML =
+      `<div class="cal-garrison-head">` +
+      `<span class="cal-garrison-title">${esc(t('calendar.garrison_title'))}</span>` +
+      `<span class="cal-garrison-span" title="${esc(
+        t('calendar.local_time', {
+          time: `${localTime(garrison.start)}–${localTime(garrison.end)}`,
+        }),
+      )}">${esc(t('calendar.garrison_times_gt', { from: gtTime(garrison.start), to: gtTime(garrison.end) }))}</span>` +
+      `<span class="cal-garrison-status" data-garrison-status></span></div>` +
+      `<div class="cal-garrison-bar" aria-hidden="true">${windows
+        .map(
+          (w) =>
+            `<span class="cal-garrison-seg" style="flex-grow:${w.end - w.start}${
+              w.color ? `;--ally:${esc(w.color)}` : ''
+            }"><i></i></span>`,
+        )
+        .join('')}</div>` +
+      `<ol class="cal-garrison-rows">${windows
+        .map(
+          (w) =>
+            `<li class="cal-garrison-row"${ally(w)} title="${esc(
+              t('calendar.local_time', { time: `${localTime(w.start)}–${localTime(w.end)}` }),
+            )}"><div class="cal-garrison-line">${tagHtml(w)}` +
+            // "You" shows when js/my-alliance.js marks the row as your alliance's (CSS)
+            `<span class="cal-garrison-chip is-you">${esc(t('calendar.garrison_you'))}</span>` +
+            (w.captures
+              ? `<span class="cal-garrison-chip is-capture">${esc(t('calendar.garrison_captures'))}</span>`
+              : '') +
+            `<span class="cal-garrison-when">${esc(
+              t('calendar.garrison_times_gt', { from: gtTime(w.start), to: gtTime(w.end) }),
+            )}</span></div><div class="cal-garrison-line"><span class="cal-garrison-state"></span>` +
+            `<span class="cal-garrison-target">${esc(
+              w.captures
+                ? t('calendar.garrison_to_full')
+                : t('calendar.garrison_leave_at', { pct: w.leaveAt }),
+            )}</span></div></li>`,
+        )
+        .join('')}</ol>`;
+    el.hidden = false;
+
+    const segs = [...el.querySelectorAll('.cal-garrison-seg')];
+    const rows = [...el.querySelectorAll('.cal-garrison-row')];
+    const statusEl = el.querySelector('[data-garrison-status]');
+    const tick = () => {
+      const now = Date.now();
+      if (!el.isConnected || now >= garrison.end) {
+        clearInterval(window.__calendarGarrisonClock);
+        if (el.isConnected) renderGarrison(null);
+        return;
+      }
+      const live = now >= garrison.start;
+      statusEl.className = `cal-garrison-status${live ? ' is-live' : ''}`;
+      statusEl.textContent = live
+        ? t('calendar.garrison_live')
+        : t('calendar.garrison_starts_in', { time: duration(garrison.start - now) });
+      windows.forEach((w, i) => {
+        const state = now >= w.end ? 'done' : now >= w.start ? 'now' : 'next';
+        for (const node of [segs[i], rows[i]]) {
+          node.classList.toggle('is-done', state === 'done');
+          node.classList.toggle('is-now', state === 'now');
+        }
+        if (state === 'now') rows[i].setAttribute('aria-current', 'time');
+        else rows[i].removeAttribute('aria-current');
+        const fill = state === 'now' ? ((now - w.start) / (w.end - w.start)) * 100 : 0;
+        segs[i].firstChild.style.width = `${fill.toFixed(1)}%`;
+        // The capture percentage now (steady from 0, 100% after captureMinutes)
+        const pct = Math.floor((now - w.start) / 600 / (garrison.captureMinutes || 120));
+        rows[i].querySelector('.cal-garrison-state').textContent =
+          state === 'done'
+            ? t('calendar.garrison_done')
+            : state === 'now'
+              ? t('calendar.garrison_now_pct', { pct, time: duration(w.end - now) })
+              : duration(w.end - w.start);
+      });
+    };
+    tick();
+    window.__calendarGarrisonClock = setInterval(tick, 15000);
+    window.MyAlliance?.refresh();
+  }
+
   // 3. Render Hero & Reset Clock
-  function renderHero(status, capitolHolder, capitolHolderColor, capitolHolderImage) {
+  function renderHero(status, capitolHolder, capitolHolderColor, capitolHolderImage, garrison) {
     if (elLoading) elLoading.style.display = 'none';
     if (elContent) elContent.style.display = 'block';
 
@@ -223,7 +409,20 @@ async function initCalendar() {
     // named after the week it belongs to (on Monday/Tuesday, the week before).
     const rewards = status.rewards || null;
     const heroBadge = document.getElementById('hero-phase-badge');
-    if (heroBadge && rewards) {
+    // A season pause (api/_season_pause.js) says so instead: the King frozen (or no King
+    // yet), else Kingdom War on hold
+    const pause = status.pause || null;
+    const frozen = pause?.capitol || null;
+    if (heroBadge && pause) {
+      const [key, icon, cls] = frozen
+        ? frozen.king
+          ? ['calendar.badge_frozen', 'snowflake', 'badge-ice']
+          : ['calendar.badge_no_king', 'crown', 'badge-ice']
+        : ['calendar.badge_hold', 'pause', 'badge-hold'];
+      heroBadge.innerHTML = ic(icon) + esc(t(key));
+      heroBadge.className = `cal-badge ${cls}`;
+      heroBadge.hidden = false;
+    } else if (heroBadge && rewards) {
       // The title names the week; the badge beside it shows the rewards (hidden until known).
       const badge = !rewards.open
         ? ['calendar.badge_closed', 'badge-off']
@@ -257,8 +456,10 @@ async function initCalendar() {
           ? t('common.off_week')
           : t('calendar.week_n', { n: status.clockWeek });
     // No reward period in the answer: no line, rather than "Loading…" left showing
-    if (subEl) subEl.hidden = !rewards;
-    if (subEl && rewards) {
+    if (subEl) subEl.hidden = !rewards && !pause;
+    if (subEl && pause) {
+      subEl.textContent = pauseLine(pause, status);
+    } else if (subEl && rewards) {
       const set2 = t(
         !rewards.kwWeek
           ? 'calendar.set2_off_week'
@@ -283,7 +484,9 @@ async function initCalendar() {
     }
 
     if (capHolderEl) {
-      capHolderEl.textContent = holderName(capitolHolder);
+      capHolderEl.textContent =
+        frozen && !frozen.king ? t('calendar.badge_no_king') : holderName(capitolHolder);
+      capHolderEl.classList.toggle('is-muted', Boolean(frozen && !frozen.king));
       // The holder's own alliance colour; without one, the CSS (theme colour) applies.
       capHolderEl.classList.toggle('ally-text', Boolean(capitolHolderColor));
       capHolderEl.style.setProperty('--ally', capitolHolderColor || '');
@@ -292,13 +495,26 @@ async function initCalendar() {
     // is due to capture it, afterwards who holds it.
     const capLabelEl = document.getElementById('hero-capitol-label');
     if (capLabelEl) {
-      capLabelEl.textContent = t(
-        status.capitolCaptured ? 'calendar.current_holder' : 'calendar.next_holder',
-      );
+      capLabelEl.textContent = frozen
+        ? frozen.king
+          ? frozen.end
+            ? t('calendar.king_until', {
+                date: gtDay(frozen.end, { weekday: 'short', day: 'numeric', month: 'short' }),
+              })
+            : t('calendar.king_label')
+          : t('calendar.capitol_label')
+        : t(status.capitolCaptured ? 'calendar.current_holder' : 'calendar.next_holder');
     }
     // When the holder captures (or captured) the Capitol; no rank: the order changes every
     // Kingdom War, so a rank here was more confusing than useful (owner, 2026-11-16)
-    if (capRankEl) {
+    if (capRankEl && frozen) {
+      const first = frozen.king || !frozen.end ? null : firstCapture(status, frozen.end);
+      capRankEl.textContent = first
+        ? t('calendar.first_capture', {
+            date: gtDay(first, { weekday: 'short', day: 'numeric', month: 'short' }),
+          })
+        : t('calendar.no_capture');
+    } else if (capRankEl) {
       capRankEl.textContent = t(
         status.capitolCaptured
           ? 'calendar.captured_friday'
@@ -307,6 +523,7 @@ async function initCalendar() {
             : 'calendar.captures_friday',
       );
     }
+    renderGarrison(garrison);
     if (cycleProgressEl) {
       const weekLabel =
         status.clockWeek === 0
@@ -320,14 +537,29 @@ async function initCalendar() {
 
     // Broadcast live clock week so kvk-scheduler.js stays 100% synced
     window.__LIVE_CLOCK_WEEK__ = status.clockWeek;
+    // The cycle's weeks and a season pause too (the console may load after this event: it
+    // reads them from here then)
+    window.__LIVE_CLOCK__ = {
+      clockWeek: status.clockWeek,
+      rotation: status.rotation || [],
+      pause: status.pause || null,
+    };
     window.dispatchEvent(
-      new CustomEvent('calendar:clock-synced', { detail: { clockWeek: status.clockWeek } }),
+      new CustomEvent('calendar:clock-synced', { detail: window.__LIVE_CLOCK__ }),
     );
 
     const kwBox = document.getElementById('metric-kw-box');
     const kwCountdown = document.getElementById('metric-kw-countdown');
     if (kwBox && kwCountdown) {
-      if (status.isKW) {
+      kwBox.classList.toggle('is-held', Boolean(pause?.kvk));
+      if (pause?.kvk) {
+        kwBox.style.opacity = '1';
+        kwCountdown.textContent = pause.kvk.end
+          ? t('calendar.kw_on_hold_until', {
+              date: gtDay(pause.kvk.end, { day: 'numeric', month: 'short' }),
+            })
+          : t('calendar.kw_on_hold');
+      } else if (status.isKW) {
         kwBox.style.opacity = '1';
         const kwDate = new Date(status.kwBattleTimestamp * 1000);
         kwCountdown.innerHTML = status.isKWBattleDay
@@ -397,7 +629,10 @@ async function initCalendar() {
           canEdit: (evt) =>
             isManagementSession &&
             evt.id &&
-            evt.id.startsWith('evt-') &&
+            // The Kingdom War battle: Stewards edit it (not delete it; api/_kw_battle.js)
+            (evt.editable === 'kw_battle'
+              ? sessionScope?.toLowerCase() === 'global'
+              : evt.id.startsWith('evt-')) &&
             sessionScope &&
             evt.scope &&
             (evt.scope.toLowerCase() === 'global'
@@ -411,6 +646,16 @@ async function initCalendar() {
           onAdd: (date) => openAddForm?.(date),
           onStopEditing: () => closeEventForm?.(),
           onDelete: (id, info) => handleDeleteEvent(id, info),
+          // An alliance's R4/R5: the opt-in under a server-wide event's time (api/_event_optins.js)
+          optinFor: (e) =>
+            optinAlliance &&
+            e.optin &&
+            e.allow_optin &&
+            e.reminder === '1h' &&
+            (e.e || e.s) > Date.now()
+              ? e.optin
+              : null,
+          onOptIn: (id) => openOptinDialog(id),
         })
       : null;
 
@@ -488,9 +733,70 @@ async function initCalendar() {
     }
 
     const formEl = document.getElementById('form-create-event');
+    // Only Stewards (server-wide events) choose whether alliances can opt in
+    const optinGroup = document.getElementById('group-allow-optin');
+    if (optinGroup) optinGroup.hidden = !isGlobalAdmin;
     const btnCancel = document.getElementById('btn-cancel-event-form');
     const notifySelect = document.getElementById('evt-input-notify');
     const customRoleInput = document.getElementById('evt-input-role-id');
+    // "Ping a specific role": a dropdown of the server's roles (owner, 2026-11-28), the ID
+    // box only when those can't be read. The roles are asked for once, the first time.
+    const rolePick = document.getElementById('evt-input-role-pick');
+    const roleHint = document.getElementById('evt-role-pick-hint');
+    let rolesAsked = null;
+    const loadRoles = () =>
+      (rolesAsked ||= manageEvents({ action: 'roles' })
+        .then((r) => (r.ok ? r.json() : { roles: [] }))
+        .then((d) => (Array.isArray(d.roles) ? d.roles : []))
+        .catch(() => []));
+    /** Shows the picker (or the ID box) for the current choice; `chosen`: the role to select. */
+    async function showRolePicker(chosen = customRoleInput.value.trim()) {
+      const isCustom = notifySelect.value === 'custom_role';
+      const lockBox = (locked) => {
+        customRoleInput.disabled = locked;
+        customRoleInput.classList.toggle('input-locked', locked);
+      };
+      if (!isCustom || !rolePick) {
+        if (rolePick) rolePick.hidden = true;
+        if (roleHint) roleHint.hidden = true;
+        customRoleInput.hidden = false;
+        lockBox(!isCustom);
+        if (!isCustom) customRoleInput.value = '';
+        return;
+      }
+      if (roleHint) {
+        roleHint.textContent = t('calendar_events.role_pick_loading');
+        roleHint.hidden = false;
+      }
+      const roles = await loadRoles();
+      if (notifySelect.value !== 'custom_role') return; // changed while loading
+      if (!roles.length) {
+        // The fallback: paste the ID, as before
+        rolePick.hidden = true;
+        customRoleInput.hidden = false;
+        lockBox(false);
+        customRoleInput.value = chosen || '';
+        if (roleHint) roleHint.textContent = t('calendar_events.role_pick_unavailable');
+        return;
+      }
+      const options = [`<option value="">${esc(t('calendar_events.role_pick_choose'))}</option>`];
+      if (chosen && !roles.some((r) => r.id === chosen)) {
+        options.push(
+          `<option value="${esc(chosen)}">${esc(t('calendar_events.role_pick_unknown', { id: chosen }))}</option>`,
+        );
+      }
+      for (const r of roles) options.push(`<option value="${esc(r.id)}">@${esc(r.name)}</option>`);
+      rolePick.innerHTML = options.join('');
+      rolePick.value = chosen || '';
+      customRoleInput.value = rolePick.value;
+      customRoleInput.hidden = true;
+      rolePick.hidden = false;
+      if (roleHint) roleHint.hidden = true;
+      window.SiteSelect?.sync(rolePick);
+    }
+    rolePick?.addEventListener('change', () => {
+      customRoleInput.value = rolePick.value;
+    });
     // The event type (the site's dropdown, js/site-select.js): read and set the one picked
     const presetSelect = document.getElementById('evt-input-preset');
     const presetValue = () => presetSelect?.value || 'custom';
@@ -533,13 +839,52 @@ async function initCalendar() {
     let editingNotifyTarget = null;
     const createHeading = formHeading ? formHeading.textContent : '';
 
+    // The Kingdom War battle (api/_kw_battle.js; owner, 2026-11-28): its type, title, day,
+    // time, length and repeat follow the rotation, so they're locked while it's edited
+    const KW_LOCKED = [
+      'evt-input-preset',
+      'evt-input-title',
+      'evt-input-date',
+      'evt-input-time',
+      'evt-input-duration',
+      'evt-input-recurrence',
+    ];
+    function lockForKwBattle(on) {
+      const note = document.getElementById('evt-kw-note');
+      if (note) note.hidden = !on;
+      const repeat = document.getElementById('evt-input-recurrence');
+      repeat?.querySelector('option[value="kw_weeks"]')?.remove();
+      if (on && repeat) {
+        repeat.insertAdjacentHTML(
+          'beforeend',
+          `<option value="kw_weeks">${esc(t('calendar_events.kw_every_week'))}</option>`,
+        );
+        repeat.value = 'kw_weeks';
+      }
+      for (const id of KW_LOCKED) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.disabled = on;
+        // The site's dropdowns draw their own locked look
+        if (el.tagName === 'SELECT') window.SiteSelect?.sync(el);
+        else el.classList.toggle('input-locked', on);
+      }
+      // Its type is the Kingdom War: the type box has nothing to offer, so it's hidden
+      const typeGroup = document.getElementById('evt-input-preset')?.closest('.form-group');
+      if (typeGroup) typeGroup.hidden = on;
+    }
+
     // Back to "create": heading, button and reminder default as for a new event
     function leaveEditMode() {
+      lockForKwBattle(false);
+      const allowOptin = document.getElementById('evt-input-allow-optin');
+      if (allowOptin) allowOptin.checked = true;
       editingEventId = null;
       if (formHeading) formHeading.textContent = createHeading;
       if (submitBtn) submitBtn.textContent = t('calendar_events.publish');
       editingNotifyTarget = null;
       window.SiteSelect?.sync(notifySelect);
+      showRolePicker('');
       const remindTime = document.getElementById('evt-input-remind-time');
       if (remindTime) {
         remindTime.value = '60';
@@ -582,10 +927,18 @@ async function initCalendar() {
         window.SiteSelect?.sync(remindTime);
       }
       updateReminderHint();
-      const isCustom = notifySelect.value === 'custom_role';
-      customRoleInput.disabled = !isCustom;
-      customRoleInput.classList.toggle('input-locked', !isCustom);
-      customRoleInput.value = isCustom ? evt.custom_role_id || '' : '';
+      showRolePicker(notifySelect.value === 'custom_role' ? evt.custom_role_id || '' : '');
+      if (evt.editable === 'kw_battle') {
+        // Its title in the page's language, its 2 hours, and the week clicked (all locked).
+        // The description box holds only what a Steward wrote: left empty, the site's own
+        // description stays, in each reader's language.
+        document.getElementById('evt-input-title').value = t('calendar.ev_kw_title');
+        document.getElementById('evt-input-duration').value = 2;
+        document.getElementById('evt-input-details').value = evt.i18n?.vars?.description || '';
+      }
+      lockForKwBattle(evt.editable === 'kw_battle');
+      const allowOptin = document.getElementById('evt-input-allow-optin');
+      if (allowOptin) allowOptin.checked = evt.allow_optin !== false;
       if (formHeading) formHeading.textContent = t('calendar_events.edit_heading');
       if (submitBtn) submitBtn.innerHTML = ic('save') + esc(t('calendar_events.save_changes'));
       formEl.style.display = 'block';
@@ -629,12 +982,8 @@ async function initCalendar() {
 
     if (notifySelect && customRoleInput) {
       notifySelect.addEventListener('change', () => {
-        const isCustom = notifySelect.value === 'custom_role';
         updateReminderHint();
-        customRoleInput.disabled = !isCustom;
-        customRoleInput.classList.toggle('input-locked', !isCustom);
-        if (isCustom) customRoleInput.focus();
-        else customRoleInput.value = '';
+        showRolePicker('');
       });
     }
 
@@ -708,8 +1057,12 @@ async function initCalendar() {
         const customRoleId = customRoleInput.value.trim();
 
         if (notifyTarget === 'custom_role' && !/^\d{17,20}$/.test(customRoleId)) {
-          showNotification(t('calendar_events.bad_role'), 'error');
-          customRoleInput.focus();
+          const picking = rolePick && !rolePick.hidden;
+          showNotification(
+            t(picking ? 'calendar_events.role_pick_needed' : 'calendar_events.bad_role'),
+            'error',
+          );
+          (picking ? rolePick : customRoleInput).focus();
           return;
         }
 
@@ -734,6 +1087,8 @@ async function initCalendar() {
             description: document.getElementById('evt-input-details').value,
             reminder: remind ? '1h' : 'off',
             reminder_minutes: Number(document.getElementById('evt-input-remind-time')?.value ?? 60),
+            // Server-wide events: whether alliances may opt in (Stewards; api/_event_optins.js)
+            allow_optin: document.getElementById('evt-input-allow-optin')?.checked !== false,
           },
         };
 
@@ -745,8 +1100,7 @@ async function initCalendar() {
           showNotification(result.message || t('calendar_events.published'), 'success');
           formEl.reset();
           resetPanelTheme();
-          customRoleInput.disabled = true;
-          customRoleInput.classList.add('input-locked');
+          showRolePicker('');
           formEl.style.display = 'none';
           leaveEditMode();
           await loadCalendar({ useSaved: false });
@@ -766,6 +1120,147 @@ async function initCalendar() {
   // The confirmation before deleting, in the site's style (it was the browser's own box,
   // which named no event): the event, its day and time, a warning when it repeats (every
   // repeat goes), Cancel first, Delete in red. Resolves true for Delete.
+  // An alliance's choice for a server-wide event's reminder (owner, 2026-11-28): posted in its
+  // alert channel or not, and who it pings, with the alliance's own roles to pick from
+  // (api/manage-event.js actions "optin" and "roles")
+  let optinRoles = null;
+  async function openOptinDialog(eventId) {
+    const evt = allEvents.find((e) => e.id === eventId);
+    if (!evt || !optinAlliance) return;
+    const tag = optinAlliance;
+    const now = evt.optin || { on: false, ping: 'role', role_id: null, chosen: false };
+    const noChannel = reminderChannels?.alliance === false;
+    let dialog = document.getElementById('cal-optin-dialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'cal-optin-dialog';
+      dialog.className = 'auth-modal cal-confirm cal-optin';
+      dialog.setAttribute('aria-labelledby', 'cal-optin-heading');
+      document.body.appendChild(dialog);
+    }
+    const start = new Date(evt.start);
+    const when = `${start.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })} · ${new Date(start.getTime() - 2 * 3600000).toISOString().slice(11, 16)} GT`;
+    const pings = ['role', 'custom_role', 'everyone', 'none'];
+    const label = {
+      role: 'optin_ping_role',
+      custom_role: 'optin_ping_custom',
+      everyone: 'optin_ping_everyone',
+      none: 'optin_ping_none',
+    };
+    dialog.innerHTML = `
+      <div class="auth-modal-frame">
+        <div class="auth-modal-header">
+          <div class="auth-modal-title-wrap">
+            <span class="auth-modal-icon" aria-hidden="true">${ic('bell', 'solo')}</span>
+            <h3 id="cal-optin-heading" class="auth-modal-title">${esc(t('calendar_events.optin_heading', { tag }))}</h3>
+          </div>
+        </div>
+        <div class="auth-modal-body">
+          <p class="cal-confirm-what"><strong>${esc(String(evt.title || '').replace(/^\[GLOBAL\]\s*/i, ''))}</strong><br><span>${esc(when)}</span></p>
+          ${noChannel ? `<p class="cal-confirm-warn">${ic('warning', 'warn')}${esc(t('calendar_events.optin_no_channel', { tag }))}</p>` : ''}
+          ${!now.chosen && now.on ? `<p class="cal-confirm-final">${esc(t('calendar_events.optin_from_register', { tag }))}</p>` : ''}
+          <p class="cal-optin-intro">${esc(t('calendar_events.optin_intro', { tag }))}</p>
+          <div class="cal-optin-pings" role="radiogroup">
+            ${pings
+              .map(
+                (p) =>
+                  `<label><input type="radio" name="cal-optin-ping" value="${p}"${now.ping === p ? ' checked' : ''}> ${esc(t(`calendar_events.${label[p]}`))}</label>`,
+              )
+              .join('')}
+          </div>
+          <div class="cal-optin-role" hidden>
+            <select id="cal-optin-role" class="cal-form-select" data-site-select aria-label="${esc(t('calendar_events.role_pick'))}"></select>
+            <input type="text" id="cal-optin-role-id" class="cal-optin-role-id" placeholder="e.g. 1198765432109876543" hidden />
+            <small class="form-hint" id="cal-optin-role-hint" hidden></small>
+          </div>
+        </div>
+        <div class="auth-modal-footer">
+          <button type="button" class="btn-modal-cancel" data-answer="cancel">${esc(t('common.cancel'))}</button>
+          ${now.on ? `<button type="button" class="btn-modal-cancel" data-answer="off">${esc(t('calendar_events.optin_stop'))}</button>` : ''}
+          <button type="button" class="btn-modal-action" data-answer="on"${noChannel ? ' disabled' : ''}>${esc(t(now.on ? 'calendar_events.optin_save' : 'calendar_events.optin_save_on'))}</button>
+        </div>
+      </div>`;
+    const roleBox = dialog.querySelector('.cal-optin-role');
+    const roleSelect = dialog.querySelector('#cal-optin-role');
+    const roleId = dialog.querySelector('#cal-optin-role-id');
+    const roleHint = dialog.querySelector('#cal-optin-role-hint');
+    const picked = () =>
+      dialog.querySelector('input[name="cal-optin-ping"]:checked')?.value || 'role';
+    // "A specific role": the alliance's roles (the ID box if they can't be read)
+    async function showRoles() {
+      roleBox.hidden = picked() !== 'custom_role';
+      if (roleBox.hidden) return;
+      roleHint.textContent = t('calendar_events.role_pick_loading');
+      roleHint.hidden = false;
+      optinRoles ||= manageEvents({ action: 'roles', scope: tag })
+        .then((r) => (r.ok ? r.json() : { roles: [] }))
+        .then((d) => (Array.isArray(d.roles) ? d.roles : []))
+        .catch(() => []);
+      const roles = await optinRoles;
+      if (!roles.length) {
+        roleSelect.hidden = true;
+        roleId.hidden = false;
+        roleId.value = now.role_id || '';
+        roleHint.textContent = t('calendar_events.role_pick_unavailable');
+        return;
+      }
+      const chosen = now.role_id || '';
+      roleSelect.innerHTML = [
+        `<option value="">${esc(t('calendar_events.role_pick_choose'))}</option>`,
+        ...(chosen && !roles.some((r) => r.id === chosen)
+          ? [
+              `<option value="${esc(chosen)}">${esc(t('calendar_events.role_pick_unknown', { id: chosen }))}</option>`,
+            ]
+          : []),
+        ...roles.map((r) => `<option value="${esc(r.id)}">@${esc(r.name)}</option>`),
+      ].join('');
+      roleSelect.value = chosen;
+      roleSelect.hidden = false;
+      roleId.hidden = true;
+      roleHint.hidden = true;
+      window.SiteSelect?.sync(roleSelect);
+    }
+    dialog.querySelector('.cal-optin-pings').addEventListener('change', showRoles);
+    showRoles();
+    dialog.showModal();
+    const answer = await new Promise((resolve) => {
+      const onClick = (e) => {
+        const b = e.target.closest('[data-answer]');
+        if (b) resolve(b.dataset.answer);
+        else if (e.target === dialog) resolve('cancel');
+      };
+      const onCancel = (e) => {
+        e.preventDefault();
+        resolve('cancel');
+      };
+      dialog.addEventListener('click', onClick);
+      dialog.addEventListener('cancel', onCancel, { once: true });
+    });
+    const ping = picked();
+    const role = roleSelect.hidden ? roleId.value.trim() : roleSelect.value;
+    if (answer === 'on' && ping === 'custom_role' && !/^\d{17,20}$/.test(role)) {
+      showNotification(t('calendar_events.role_pick_needed'), 'error');
+      dialog.close();
+      return openOptinDialog(eventId);
+    }
+    dialog.close();
+    if (answer === 'cancel') return;
+    try {
+      const res = await manageEvents({
+        action: 'optin',
+        scope: tag,
+        eventId,
+        optin: { on: answer === 'on', ping, role_id: ping === 'custom_role' ? role : null },
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(out.error || t('calendar_events.optin_failed'));
+      showNotification(out.message || t('calendar_events.published'), 'success');
+      await loadCalendar({ useSaved: false });
+    } catch (err) {
+      showNotification(err.message || t('calendar_events.optin_failed'), 'error');
+    }
+  }
+
   function confirmDelete({ title = '', when = '', repeat = '' } = {}) {
     let dialog = document.getElementById('cal-delete-dialog');
     if (!dialog) {

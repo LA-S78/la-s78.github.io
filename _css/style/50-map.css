@@ -176,7 +176,7 @@ svg #layer1 path:hover {
   padding: 0;
   font-size: 0.88rem;
   font-family: var(--font-headers);
-  color: #f3f0e8;
+  color: var(--text-main);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -254,8 +254,9 @@ svg #layer1 path:hover {
   min-height: 42px;
   box-sizing: border-box;
   background: var(--nav-bg);
-  border: 1px solid var(--overlay-8);
-  border-bottom: 1px solid var(--border-color);
+  /* The same edge all round, as the site's other panels (owner, 2026-11-27: only the
+     bottom was lit in the theme colour) */
+  border: 1px solid var(--border-color);
   border-radius: 6px;
   margin-bottom: 0.6rem;
   box-shadow: inset 0 1px 3px var(--shade-80);
@@ -284,13 +285,18 @@ svg #layer1 path:hover {
   border-radius: 4px;
   padding: 2px;
 }
+/* The toolbar is drawn in the nav colour, so its switches go raised rather than nav on nav
+   (owner, 2026-12-04: they lost their edges, worst in full screen) */
+.map-controls .segmented-control {
+  background: var(--surface-raised, var(--card-bg-solid));
+}
 
 .toggle-btn {
   padding: 0.25rem 0.65rem;
   font-size: 0.78rem;
   border: 1px solid transparent;
   background: transparent;
-  color: #8c827a;
+  color: var(--text-muted);
   cursor: pointer;
   border-radius: 3px;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -298,7 +304,7 @@ svg #layer1 path:hover {
 }
 
 .toggle-btn:hover {
-  color: #e2d7c9;
+  color: var(--text-main);
 }
 
 .toggle-btn.active {
@@ -320,10 +326,18 @@ svg #layer1 path:hover {
   box-sizing: border-box;
   background: var(--surface-card);
   border: 1px solid var(--overlay-12);
-  color: #c4b8aa;
+  color: color-mix(in srgb, var(--text-main) 60%, var(--text-muted));
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+/* in a pane it's inset; on the planners' dark toolbar it stays as it was */
+.content-pane .draft-btn {
+  background: var(--surface-inset, var(--surface-card));
+}
+.content-pane .map-controls .draft-btn {
+  background: var(--surface-card);
 }
 
 .draft-btn:hover {
@@ -335,7 +349,7 @@ svg #layer1 path:hover {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #52473e;
+  background-color: var(--border-color);
   transition: all 0.2s ease;
 }
 
@@ -371,6 +385,24 @@ svg #layer1 path:hover {
 .segmented-control .toggle-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+.share-plan-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.share-plan-btn svg {
+  width: 14px;
+  height: 14px;
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+/* "Link copied" / "Shared plan opened", for a few seconds */
+.plan-share-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.plan-share-status:empty {
+  display: none;
 }
 .discard-plan-btn:not(:disabled):hover {
   border-color: var(--status-danger);
@@ -895,4 +927,104 @@ svg #layer1 path:hover {
 
 .game-map svg.members-on #layer1 path {
   cursor: default;
+}
+
+/* ==========================================================================
+   Another server's map (owner request, 2026-12-04; js/map-members.js showServer): opened from
+   a migration table's coordinates. A banner says which server and player; the map waits in
+   a loading state; our own alliances' views, labels and the planner are put away.
+   ========================================================================== */
+
+.map-server-banner {
+  margin: 0 0 0.6rem;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  background: var(--overlay-5);
+}
+
+.map-server-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.map-server-head > .ui-ic {
+  color: var(--accent-text);
+}
+
+.map-server-head > span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.map-server-back {
+  margin-left: auto;
+}
+
+.map-server-meta {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.map-server-meta a {
+  color: inherit;
+}
+
+/* Our server's things don't belong on another server's map */
+#map-container.is-other-server #btn-mode-alliance,
+#map-container.is-other-server #btn-toggle-buffs,
+#map-container.is-other-server .control-group.right,
+#map-container.is-other-server #planner-override-container,
+#map-container.is-other-server #btn-map-members,
+#map-container.is-other-server #btn-map-nap,
+#map-container.is-other-server .map-members-status,
+#map-container.is-other-server #territory-labels,
+#map-container.is-other-server .live-data-notice,
+#map-container.is-other-server #territory-info-card {
+  display: none !important;
+}
+
+/* Waiting for the player and their alliance */
+.map-server-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: color-mix(in srgb, var(--bg-color, #000) 55%, transparent);
+  backdrop-filter: blur(2px);
+}
+
+.map-server-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--overlay-10, rgba(255, 255, 255, 0.15));
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: map-server-spin 0.9s linear infinite;
+}
+
+@keyframes map-server-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-server-spinner {
+    animation-duration: 3s;
+  }
+}
+
+#map-container.is-server-loading .game-map {
+  position: relative;
+  min-height: 220px;
 }

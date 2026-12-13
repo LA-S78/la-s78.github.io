@@ -6,13 +6,14 @@
 // "Alliance Dashboard"): small files keep every page's Gist read fast, stay well under
 // GitHub's 1 MB per-file limit, and two alliances editing at once never touch the same file.
 
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
 import { chestCounts } from './_nomination_assign.js';
 import { describeRewardPeriod } from './_reward_period.js';
 import { sourceRequest, MAX_TABS } from './_google_source.js';
 import { say } from './_messages.js';
 import { findTag, tagSlug } from './_alliances.js';
 import { dashboardsById } from './_dashboard_ids.js';
+import { LABEL_KINDS } from './_chart_labels.js';
 
 /** Most bytes one alliance's dashboard file may hold (thousands of table rows). */
 // 150 KB at first; 250 KB from 2026-11-23 (owner), for charts across tabs. Every Gist read
@@ -99,6 +100,9 @@ export function readDashboard(gistFileJson, tag) {
  * members; leaders (R4/R5/officers) and Stewards get everything. Enforced here, on the
  * server, so hidden parts never reach a member's browser.
  */
+/** The caravan sync key as the page sees it: no hash. */
+export const publicKeyRecord = (k) => ({ at: k.at, by: k.by, end: k.end });
+
 export function visibleDashboard(dashboard, leader) {
   const widgets = dashboard.widgets.filter((w) => leader || w?.visibility === 'members');
   const out = {
@@ -107,12 +111,20 @@ export function visibleDashboard(dashboard, leader) {
     layout: dashboard.layout || [],
     updatedAt: dashboard.updatedAt,
   };
-  if (leader) out.settings = dashboard.settings;
+  if (leader) {
+    // The caravan sync key's hash stays on the server (Gemini's review, 2026-11-27): the page
+    // shows only when it was made, by whom, and its last characters
+    const { caravanKey, ...settings } = dashboard.settings || {};
+    out.settings = caravanKey ? { ...settings, caravanKey: publicKeyRecord(caravanKey) } : settings;
+  }
   // The Caravan Rotor: leaders always; members only when leaders let them (read-only, and
   // without which officer ticked each name).
   const c = dashboard.caravan;
-  if (leader) out.caravan = c;
-  else if (c.membersCanView) {
+  if (leader) {
+    // The log (for the sheet's sync) stays on the server: the page doesn't need it
+    const { log: _log, ...rest } = c;
+    out.caravan = rest;
+  } else if (c.membersCanView) {
     out.caravan = {
       membersCanView: true,
       weekStartedAt: c.weekStartedAt,
@@ -362,6 +374,9 @@ export function cleanWidget(input, { actor = '', now = new Date().toISOString() 
     if (o.reverse) options.reverse = true;
   }
   if (w.type === 'pie') options.donut = o.donut !== false;
+  // The names column holds the game's player or alliance IDs (2026-12-01): drawn as their
+  // names and pictures (api/_dashboard_ids.js). A table's is its labelCol too.
+  if (LABEL_KINDS.includes(o.labelKind)) options.labelKind = o.labelKind;
   // Compare for pies and swapped line charts too (owner, 2026-11-23)
   if (o.compare && (w.type === 'pie' || (w.type === 'line' && swap))) options.compare = true;
   if (w.type === 'progress') {
@@ -439,23 +454,30 @@ export function cleanWidget(input, { actor = '', now = new Date().toISOString() 
 }
 
 /**
- * The dashboard's own cards (owner request, 2026-11-23): leaders move them among the charts
- * like a chart. In the page's default order, before the charts.
+ * The dashboard's own cards (owner request, 2026-11-23). Two groups since 2026-11-27 (owner
+ * request): the tools always come first, then the charts (Alliance growth and the alliance's
+ * own charts); cards move only within their group.
  */
-export const BUILT_INS = Object.freeze(['rewards', 'caravan', 'roster', 'growth']);
+export const BUILT_INS = Object.freeze(['rewards', 'caravan', 'roster', 'migration', 'growth']);
+// 'migration': the server migration tool's tables shared with the alliance (officers only)
+export const TOOL_KEYS = Object.freeze(['rewards', 'caravan', 'roster', 'migration']);
+export const groupOf = (key) => (TOOL_KEYS.includes(key) ? 'tools' : 'charts');
 
 /**
- * The order of the page's cards: the saved `layout` (built-in keys and chart ids), keeping
- * only those that exist; a built-in card it doesn't name goes first (in the default order),
- * a chart it doesn't name (a new one) last. js copy: portal/dashboard.html layoutOrder().
+ * The order of the page's cards: the tools, then the charts, each in the saved `layout`'s
+ * order (built-in keys and chart ids), keeping only those that exist. A tool it doesn't name
+ * goes first (in the default order); so does a chart it doesn't name (a new one), at the top
+ * of the charts where it's seen. js copy: portal/dashboard.html layoutOrder().
  */
 export function layoutOrder(layout, widgetIds) {
   const known = new Set([...BUILT_INS, ...widgetIds]);
   const named = [...new Set((layout || []).filter((k) => known.has(k)))];
+  const charts = ['growth', ...widgetIds];
   return [
-    ...BUILT_INS.filter((k) => !named.includes(k)),
-    ...named,
-    ...widgetIds.filter((id) => !named.includes(id)),
+    ...TOOL_KEYS.filter((k) => !named.includes(k)),
+    ...named.filter((k) => groupOf(k) === 'tools'),
+    ...charts.filter((k) => !named.includes(k)),
+    ...named.filter((k) => groupOf(k) === 'charts'),
   ];
 }
 
@@ -516,7 +538,9 @@ export function applyDashboardEdit(stored, edit, { actor = '', now } = {}) {
     if (at < 0) return { error: say('api_dashboard.chart_removed'), status: 404 };
     const to =
       edit.action === 'move-item' ? order.indexOf(edit.to) : at + (Number(edit.by) < 0 ? -1 : 1);
-    if (to >= 0 && to < order.length && to !== at) [order[at], order[to]] = [order[to], order[at]];
+    // Tools stay above charts: a card only trades places within its own group
+    const sameGroup = to >= 0 && to < order.length && groupOf(order[to]) === groupOf(key);
+    if (sameGroup && to !== at) [order[at], order[to]] = [order[to], order[at]];
     d.layout = order;
   } else {
     return { error: say('api_dashboard.unknown_change'), status: 400 };
@@ -539,10 +563,14 @@ export function applyDashboardEdit(stored, edit, { actor = '', now } = {}) {
 
 // ---------------------------------------------------------------------------------------
 // Caravan Rotor: R4s pick who gets each caravan, by who is available, not a fixed queue.
-// { membersCanView, weekStartedAt, roster: [{ id, name, from, to, picked: { at, by } | null }] }
+// { membersCanView, weekStartedAt, roster: [{ id, name, from, to, picked: { at, by } | null }],
+//   log: [{ name, at, by, week }] }
+// log (2026-11-27): every pick, kept through "New week" (newest last, CARAVAN_LIMITS.log at
+// most), so the alliance's sheet can take the picks (api/_caravan_export.js) even after
+// the rotor moved on. An undo takes its pick back out of the log.
 // from/to: an optional Game Time (UTC-2) window, "HH:MM"; to may be empty (a single time).
 
-export const CARAVAN_LIMITS = Object.freeze({ roster: 100, nameChars: 40 });
+export const CARAVAN_LIMITS = Object.freeze({ roster: 100, nameChars: 40, log: 400 });
 
 const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -552,6 +580,7 @@ function readCaravan(c) {
     membersCanView: Boolean(v.membersCanView),
     weekStartedAt: v.weekStartedAt || null,
     roster: (Array.isArray(v.roster) ? v.roster : []).filter((p) => p && p.id && p.name),
+    log: (Array.isArray(v.log) ? v.log : []).filter((e) => e && e.name && e.at),
   };
 }
 
@@ -623,8 +652,23 @@ export function applyCaravanEdit(
       // Picking someone already picked keeps the first pick (two officers tapping at once).
       if (edit.action === 'caravan-pick' && !roster[at].picked) {
         roster[at].picked = { at: now, by: clip(actor, 60) };
+        c.log = [
+          ...c.log,
+          { name: roster[at].name, at: now, by: clip(actor, 60), week: c.weekStartedAt },
+        ].slice(-CARAVAN_LIMITS.log);
       }
-      if (edit.action === 'caravan-unpick') roster[at].picked = null;
+      if (edit.action === 'caravan-unpick' && roster[at].picked) {
+        // The log's entry for this pick goes too (the latest for this name this week)
+        const pickedAt = roster[at].picked.at;
+        const name = roster[at].name.toLowerCase();
+        let drop = -1;
+        c.log.forEach((e, i) => {
+          if (e.name.toLowerCase() === name && (e.at === pickedAt || e.week === c.weekStartedAt))
+            drop = i;
+        });
+        if (drop >= 0) c.log = c.log.filter((_, i) => i !== drop);
+        roster[at].picked = null;
+      }
       break;
     }
     case 'caravan-new-week':

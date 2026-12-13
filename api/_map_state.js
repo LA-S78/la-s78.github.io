@@ -20,7 +20,14 @@
 // A reference that isn't an alliance on the list (a territory "Unclaimed", a typo, an alliance
 // removed later) is kept as the text it was, both ways.
 
-import { ID_PATTERN, followMerged, onMap, syncRegister, GAME, SERVER } from './_register.js';
+import {
+  ID_PATTERN,
+  followMerged,
+  onMap,
+  syncRegister,
+  GAME,
+  SERVER,
+} from './_alliance_register.js';
 
 export const MAP_FILE = 'map-state.json';
 export const isById = (stored) => Boolean(stored && stored.version === 2);

@@ -37,14 +37,15 @@
   };
 
   // --- THE THEME DICTATOR ---
-  const themeColors = {
-    default: 'rgb(35, 120, 45)',
-    sanctuary: 'rgb(230, 160, 80)',
-    miasma: 'rgb(140, 50, 180)',
-  };
+  // The theme is worked out from the visitor's choice in js/theme-init.js (resolveTheme):
+  // an everyday theme, Random, or the running season's themes ("Seasonal"). Anything else
+  // that sets data-theme is put back.
+  const EVERYDAY_THEMES = window.siteEverydayThemes || ['default', 'sanctuary', 'miasma', 'frost'];
+  const resolvedTheme = () => (window.resolveTheme ? window.resolveTheme() : 'default');
 
   function enforceThemeState() {
-    const savedTheme = localStorage.getItem('site-theme') || 'default';
+    // A Steward's season preview shows the season's theme without saving it (js/theme-init.js)
+    const savedTheme = resolvedTheme();
     const root = document.documentElement;
 
     if (root.getAttribute('data-theme') !== savedTheme) {
@@ -116,38 +117,42 @@
       if (!response.ok) throw new Error('Authentication handshake rejected.');
 
       const data = await response.json();
-
-      // Missing values are removed, not stored as the text "undefined".
-      const keep = (key, value) =>
-        value ? localStorage.setItem(key, value) : localStorage.removeItem(key);
-      keep('auth-role', data.role);
-      keep('auth-username', data.username);
-      keep('auth-avatar', data.avatar);
-      keep('auth-alliance', data.alliance);
-      // The alliance's permanent ID (plan step 1); the tag above stays for display
-      keep('auth-alliance-id', data.alliance_id);
-      // Officer role from the alliance's own server (counts as R4; see api/_officer_roles.js).
-      keep('auth-officer', data.officer);
-      // How the alliance was found (shown to Stewards in the header pill)
-      keep('auth-alliance-source', data.alliance_source);
-      // Signed login pass for sending proposals (only given to members of the Discord server).
-      if (data.session) localStorage.setItem('auth-session', data.session);
-      else localStorage.removeItem('auth-session');
-      localStorage.setItem('auth-steward', data.steward ? 'true' : 'false');
+      storeSignIn(data);
 
       applyAuthUIState(data.role, data.username, data.avatar, data.alliance);
       returnAfterLogin();
     } catch (error) {
+      // The identity pill says sign-in failed (its error state)
       console.error('Auth Error:', error);
-      const errorBanner = document.getElementById('gate-error');
-      if (errorBanner) {
-        errorBanner.textContent = 'Decryption Failed. Check your connection or alliance status.';
-        errorBanner.style.display = 'block';
-      }
       if (loginBtn) loginBtn.textContent = 'Log In via Discord';
       window.renderIdentityPill?.({ error: true });
     }
   }
+
+  /** Keeps what /api/verify answered (the login pass and what the header shows). Also used by
+   *  the Discord Activity's sign-in (js/activity.js). */
+  function storeSignIn(data) {
+    // Missing values are removed, not stored as the text "undefined".
+    const keep = (key, value) =>
+      value ? localStorage.setItem(key, value) : localStorage.removeItem(key);
+    keep('auth-role', data.role);
+    keep('auth-username', data.username);
+    keep('auth-avatar', data.avatar);
+    keep('auth-alliance', data.alliance);
+    // The alliance's permanent ID (plan step 1); the tag above stays for display
+    keep('auth-alliance-id', data.alliance_id);
+    // Officer role from the alliance's own server (counts as R4; see api/_officer_roles.js).
+    keep('auth-officer', data.officer);
+    // How the alliance was found (shown to Stewards in the header pill)
+    keep('auth-alliance-source', data.alliance_source);
+    // Signed login pass for sending proposals (only given to members of the Discord server).
+    if (data.session) localStorage.setItem('auth-session', data.session);
+    else localStorage.removeItem('auth-session');
+    localStorage.setItem('auth-steward', data.steward ? 'true' : 'false');
+    // Their Appearance from their account (js/appearance-sync.js)
+    if (data.session) window.syncAppearance?.(true);
+  }
+  window.storeSignIn = storeSignIn;
 
   /** Goes back to the page the visitor was on before the Discord login. */
   function returnAfterLogin() {
@@ -318,15 +323,88 @@
     if (!viewer.open) viewer.showModal();
   });
 
-  function applyTheme(themeName) {
-    document.documentElement.setAttribute('data-theme', themeName);
-    localStorage.setItem('site-theme', themeName);
+  function showTheme() {
+    document.documentElement.setAttribute('data-theme', resolvedTheme());
     window.syncThemeColour?.(); // the phone's status bar follows the theme (js/theme-init.js)
   }
 
+  // The visitor chooses a theme (the header lantern, Appearance): `mode` '' (an everyday
+  // theme), 'seasonal' (one of the season's) or 'custom' (one of their own palettes, by its id:
+  // 'c1')
+  window.chooseTheme = function (theme, mode) {
+    const seasons = window.siteSeasons || {};
+    try {
+      if (seasons.preview) {
+        // In a season preview this leaves the season's theme; the real season records stay
+        seasons.previewTheme = null;
+        sessionStorage.removeItem('season-preview-theme');
+      } else {
+        // The visitor chose a theme: a season that switched it no longer puts it back
+        localStorage.removeItem('season-switched');
+      }
+      if (mode) localStorage.setItem('theme-mode', mode);
+      else localStorage.removeItem('theme-mode');
+      if (mode === 'seasonal') localStorage.setItem('theme-seasonal', theme);
+      else if (mode === 'custom') localStorage.setItem('theme-custom', theme);
+      else localStorage.setItem('site-theme', theme);
+    } catch (e) {}
+    showTheme();
+    window.dispatchEvent(new CustomEvent('site-theme-changed'));
+  };
+
   function initThemeToggle() {
-    applyTheme(localStorage.getItem('site-theme') || 'default');
+    showTheme();
+    updateSeasonPreviewBadge();
   }
+
+  // A Steward's season preview (portal/user.html, js/theme-init.js): a small badge on every
+  // page of the tab says which season is showing, with a button to end it
+  function updateSeasonPreviewBadge() {
+    const id = window.siteSeasons && window.siteSeasons.preview;
+    let badge = document.getElementById('season-preview-badge');
+    if (!id) {
+      badge?.remove();
+      return;
+    }
+    // The words come from the dashboard that started it, in its language: most pages don't
+    // carry the dashboard's strings
+    let text = {};
+    try {
+      text = JSON.parse(sessionStorage.getItem('season-preview-text') || '{}');
+    } catch (e) {}
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'season-preview-badge';
+      badge.className = 'season-preview-badge';
+      badge.setAttribute('role', 'status');
+      badge.innerHTML = '<span></span><button type="button"></button>';
+      badge.querySelector('button').addEventListener('click', () => window.stopSeasonPreview());
+      document.body.appendChild(badge);
+    }
+    badge.querySelector('span').textContent = text.label || `Season preview: ${id}`;
+    badge.querySelector('button').textContent = text.stop || 'Stop';
+  }
+
+  // Start (id, with the badge's words { label, stop }) or end (null) a season preview in this tab
+  window.setSeasonPreview = function (id, text) {
+    try {
+      if (id) {
+        sessionStorage.setItem('season-preview', id);
+        sessionStorage.setItem('season-preview-theme', '1');
+        sessionStorage.setItem('season-preview-text', JSON.stringify(text || {}));
+      } else {
+        sessionStorage.removeItem('season-preview');
+        sessionStorage.removeItem('season-preview-theme');
+        sessionStorage.removeItem('season-preview-text');
+      }
+    } catch (e) {}
+    window.applySeasons?.();
+    window.applySwitchPrefs?.();
+    showTheme();
+    updateSeasonPreviewBadge();
+    window.dispatchEvent(new CustomEvent('season-preview-changed', { detail: id || null }));
+  };
+  window.stopSeasonPreview = () => window.setSeasonPreview(null);
 
   function highlightCurrentSurvivalBattle() {
     const table = document.querySelector('.schedule-table');
@@ -481,6 +559,35 @@
     requestAnimationFrame(check);
   }
 
+  // Inside the Discord Activity, a page opened at one of its sections (the menu's Territory
+  // and Blacklist: alliance.html#nap-territory) shows that section only (owner, 2026-12-08):
+  // Territory opened at the alliance list on a phone when the menu was scrolled to the top,
+  // and with nothing above it, the section is always where the page starts. The page's section
+  // links, a new #section and the Blacklist's "show on the map" switch to that section.
+  const ACT_HOST = /\.discordsays\.com$/;
+  function showActivityPane(id) {
+    if (!ACT_HOST.test(location.hostname) || !id) return false;
+    const panes = [...document.querySelectorAll('main section.content-pane[id]')];
+    const pane = panes.find((p) => p.id === id);
+    if (!pane) return false;
+    panes.forEach((p) => p.classList.toggle('act-other-pane', p !== pane));
+    document.documentElement.classList.add('act-one-pane');
+    return true;
+  }
+  if (ACT_HOST.test(location.hostname)) {
+    window.addEventListener('hashchange', () =>
+      showActivityPane(decodeURIComponent(location.hash.slice(1))),
+    );
+    document.addEventListener('anchor-nav:go', (e) => showActivityPane(e.detail));
+    window.addEventListener('map:show-player', () => {
+      if (document.documentElement.classList.contains('act-one-pane'))
+        showActivityPane('nap-territory');
+    });
+    document.addEventListener('turbo:before-render', () =>
+      document.documentElement.classList.remove('act-one-pane'),
+    );
+  }
+
   function initAnchorScrolling() {
     const navLinks = document.querySelectorAll('.anchor-link');
     navLinks.forEach((link) => {
@@ -597,9 +704,10 @@
   function initSearchEngine() {
     const searchInput = document.getElementById('searchInput');
     if (!searchInput || !firstTime(searchInput, 'search')) return;
-    // The home page's box also searches every guide and page; the guides page's box only
-    // filters its own guides (data-search-type, _includes/structure/search.html)
-    const fullSearch = searchInput.dataset.searchType === 'home';
+    // The home page's box (and the Discord Activity's menu, portal/activity.html) also searches
+    // every guide and page; the guides page's box only filters its own guides
+    // (data-search-type, _includes/structure/search.html)
+    const fullSearch = ['home', 'activity'].includes(searchInput.dataset.searchType);
     const results = fullSearch ? document.getElementById('searchResults') : null;
     const lang = document.documentElement.lang || 'en';
     let latest = 0;
@@ -765,7 +873,13 @@
       if (saved() > 0) restoreScroll(scrollContainer, saved());
     } else {
       const navType = performance.getEntriesByType('navigation')[0]?.type;
-      if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
+      // Opened in full at a section (a link from another site, or the Discord Activity's menu,
+      // whose links load pages in full): the page scrolls inside <main>, so the browser's own
+      // jump to the section doesn't happen
+      const hashed = decodeURIComponent(window.location.hash.slice(1));
+      const section = navType === 'navigate' && hashed && document.getElementById(hashed);
+      if (section) requestAnimationFrame(() => scrollWhenShown(section));
+      else if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
     }
     if (!firstTime(scrollContainer, 'scroll-memory')) return;
     let scrollTimeout;
@@ -805,7 +919,7 @@
           MapModule.enableMapHighlighting(mapSvg);
 
           try {
-            const response = await fetch('/api/colors');
+            const response = await fetch('/api/state?scope=colors');
             if (response.ok) {
               const allianceColors = await response.json();
               if (MapModule.setAllianceColors) {
@@ -834,6 +948,7 @@
     highlightActiveFooterNav();
     initThemeToggle();
     syncHeaderSubtitle();
+    showActivityPane(decodeURIComponent(window.location.hash.slice(1)));
     initScrollMemory();
     setTimeout(() => scrollActiveNavIntoView(), 100);
     initMapInteraction();
@@ -897,10 +1012,20 @@
   document.addEventListener('click', (e) => {
     const toggleBtn = e.target.closest('#theme-toggle');
     if (toggleBtn) {
-      const themes = ['default', 'sanctuary', 'miasma'];
+      // The lantern steps through the themes the picker offers: the season's with "Seasonal"
+      // on (while a season with themes runs), the visitor's own with "Custom", else the everyday ones
+      const list = (window.siteSeasons && window.siteSeasons.themes) || [];
+      const mode = window.themeChoice ? window.themeChoice().mode : '';
+      const mine = window.SitePalette
+        ? window.SitePalette.customList().map((p) => `custom-${p.id}`)
+        : [];
+      const seasonal = mode.startsWith('seasonal') && list.length > 0;
+      const custom = mode.startsWith('custom') && mine.length > 0;
+      const pool = seasonal ? list : custom ? mine : EVERYDAY_THEMES;
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'default';
-      let nextIndex = (themes.indexOf(currentTheme) + 1) % themes.length;
-      applyTheme(themes[nextIndex]);
+      const next = pool[(pool.indexOf(currentTheme) + 1) % pool.length];
+      if (custom) window.chooseTheme(next.slice(7), 'custom');
+      else window.chooseTheme(next, seasonal ? 'seasonal' : '');
       return;
     }
     const logoutBtn = e.target.closest('#discord-logout-btn');
@@ -1019,7 +1144,83 @@
     setTimeout(() => toast.remove(), 4000);
   }
 
-  if ('serviceWorker' in navigator) {
+  // Not inside the Discord Activity (its pages come through Discord's own address, which
+  // keeps nothing offline; js/activity.js): no offline copy or update toast there.
+  const inDiscordActivity = /\.discordsays\.com$/.test(location.hostname);
+  // Inside the Activity, Discord can keep showing an old copy of a page after an update
+  // (owner, 2026-12-08). Each page carries a fingerprint of itself (_scripts/asset_stamp.rb)
+  // and /version.json, never kept by any cache, lists the current ones. An old page reloads
+  // under a new address (?v=), which no cache has seen, at most once per page and version
+  // in this tab, so it can never loop. Checked on opening, on each page and on coming back
+  // to the Activity, at most once a minute.
+  if (inDiscordActivity) {
+    let lastCheck = 0;
+    const checkPageVersion = async () => {
+      const mine = document.querySelector('meta[name="page-version"]')?.content;
+      if (!mine || Date.now() - lastCheck < 60000) return;
+      lastCheck = Date.now();
+      try {
+        const res = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const { pages = {} } = await res.json();
+        let path = location.pathname;
+        if (path.endsWith('/')) path += 'index.html';
+        const latest = pages[path] || pages[`${path}.html`];
+        if (!latest || latest === mine) return;
+        const key = `page-refreshed:${path}`;
+        if (sessionStorage.getItem(key) === latest) return; // tried once: never a loop
+        sessionStorage.setItem(key, latest);
+        const url = new URL(location.href);
+        url.searchParams.set('v', latest);
+        location.replace(url.href);
+      } catch {
+        // Offline, or storage refused (then no reload either): the page stays as it is
+      }
+    };
+    checkPageVersion();
+    document.addEventListener('turbo:load', () => {
+      lastCheck = 0;
+      checkPageVersion();
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkPageVersion();
+    });
+  }
+  // A tool opened from the Activity's menu: a way back to it (Discord has no Back button)
+  const addActivityBack = () => {
+    if (!inDiscordActivity || /\/activity\.html$/.test(location.pathname)) return;
+    if (document.querySelector('.act-back')) return;
+    const back = document.createElement('a');
+    back.className = 'act-back';
+    back.href = `/${document.documentElement.lang || 'en'}/activity.html`;
+    back.setAttribute('data-turbo', 'false');
+    back.innerHTML =
+      (window.uiIcon ? window.uiIcon('back') : '') +
+      window.escapeHtml(window.activityBackText || 'Portal');
+    document.body.append(back);
+  };
+  if (document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', addActivityBack);
+  else addActivityBack();
+  document.addEventListener('turbo:load', addActivityBack);
+  // The Appearance saved to the person's account (js/appearance-sync.js): loaded once a visit
+  // and after signing in, changes saved as they're made. Guests (no pass): the device only.
+  window.syncAppearance = (afterSignIn = false) =>
+    import('/js/appearance-sync.js')
+      .then((sync) => sync.start({ afterSignIn }))
+      .catch((err) => console.warn('Appearance sync:', err));
+  if (localStorage.getItem('auth-session')) window.syncAppearance();
+  // A tool page inside the Activity: pictures from other sites through Discord's proxy, links
+  // to other sites through Discord (js/activity-frame.js); Sign in goes back to the menu,
+  // which signs in through Discord (the website's login page can't open inside Discord)
+  if (inDiscordActivity && !/\/activity\.html$/.test(location.pathname)) {
+    import('/js/activity-frame.js')
+      .then((frame) => frame.connect())
+      .catch((err) => console.warn('Activity:', err));
+    window.triggerDiscordLogin = () =>
+      window.location.assign(`/${document.documentElement.lang || 'en'}/activity.html`);
+  }
+  if ('serviceWorker' in navigator && !inDiscordActivity) {
     // A new version (sw.js) asks open pages whether they can show the update toast. Pages
     // too old to answer are updated automatically after 2 s; this one answers, and shows
     // the toast when the new version is ready (watchForUpdates).
