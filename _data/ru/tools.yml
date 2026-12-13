@@ -1020,8 +1020,8 @@ map_planner:
   members_loading: Загрузка участников...
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
-  members_failed: 'Не удалось показать участников: {error}'
-  members_none: Участники не найдены
+  members_failed: 'Участники не могут быть отображены: {error}'
+  members_none: Нет совпадений
   member_coords: X {x} · Y {y}
   member_in: в {place}
   member_close: Закрыть
@@ -1032,107 +1032,108 @@ map_planner:
   nap_toggle: Все игроки NAP
   nap_search: Найти игрока (имя, ID или [TAG])...
   nap_loading: Загрузка игроков NAP...
-  nap_refreshing: Запрос данных о всех альянсах NAP...
+  nap_refreshing: Запрос ко всем альянсам NAP в игре...
   nap_count: "{n} игроков в {a} альянсах NAP"
-  nap_empty: 'Позиции еще не сохранены: нажмите «Обновить»'
+  nap_empty: 'Позиции еще не сохранены: обновите, чтобы загрузить их'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
-  nap_refresh_left: 'Осталось обновлений на сегодня: {left} из {max} (один запрос к трекеру на альянс)'
-  nap_refresh_wait: 'Обновлено недавно: повтор через {minutes} мин'
+  nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос трекера на альянс)
+  nap_refresh_wait: 'Обновлено только что: снова через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
-  server_loading_unknown: Загрузка карты их сервера...
+  server_loading_unknown: Загрузка их карты сервера...
   server_title: Сервер {server}
   server_title_unknown: Их сервер
   server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} участников [{tag}] {name}"
   server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
-  server_lookups: 'Использовано запросов к альянсам сегодня: {used} из {max}'
+  server_lookups: Использовано {used} из {max} поисков альянсов сегодня
   server_note_no_alliance: Они не состоят в альянсе.
-  server_note_alliance_not_found: Их альянс не был найден на этом сервере.
-  server_note_no_tracker: Сейчас нельзя посмотреть данные альянсов.
-  server_note_lookups_used: 'Лимит запросов к альянсам исчерпан: попробуйте завтра.'
-  server_note_alliance_unavailable: 'Трекер не ответил: альянс не отображается.'
-  server_same_map: Кто удерживает территорию, неизвестно, поэтому карта показывает уровни.
+  server_note_alliance_not_found: Их альянс не найден на этом сервере.
+  server_note_no_tracker: Поиск альянсов сейчас недоступен.
+  server_note_lookups_used: 'Лимит поисков альянсов на сегодня исчерпан: попробуйте завтра.'
+  server_note_alliance_unavailable: 'Трекер не ответил: их альянс не отображается.'
+  server_same_map: Кто удерживает территорию неизвестно, поэтому карта показывает уровни.
   server_back: Назад к нашей карте
   spot_status: "{name} (в черном списке) на {x}, {y}"
   spot_hide: Скрыть
-  server_failed: 'Не удалось показать карту их сервера: {error}'
-  tag_ambiguous: "[{tag}] может относиться к нескольким альянсам ({options}). Введите тег точно, включая заглавные буквы."
+  server_failed: 'Карта их сервера не может быть отображена: {error}'
+  tag_ambiguous: "[{tag}] может означать несколько альянсов ({options}). Введите тег точно, с учетом регистра."
   levels: Уровни
   alliances: Альянсы
   resources: Ресурсы
-  buff_summary: Сводка бонусов
-  toggle_buff_summary: Переключить сводку бонусов
-  close_buff_summary: Закрыть сводку бонусов
+  buff_summary: Сводка баффов
+  toggle_buff_summary: Переключить сводку баффов
+  close_buff_summary: Закрыть сводку баффов
   planner_mode: Режим планировщика
-  override_label: 'Заменить на:'
+  override_label: 'Изменить на:'
   override_placeholder: 'НАПРИМЕР: WLO'
-  override_help: Введите тег, чтобы заменить назначения. Оставьте пустым для перебора.
+  override_help: Введите тег, чтобы переопределить назначение кликов. Оставьте пустым для смены.
   submit_plan: Отправить план
   compare_label: Сравнить план с текущей картой
-  show_live: Живая карта
+  show_live: Онлайн
   show_plan: Мой план
-  discard: Отменить
-  discard_confirm: Отменить запланированные изменения ({n})? Это действие нельзя отменить.
-  discard_ok: Отменить план
+  discard: Удалить
+  discard_confirm: Удалить запланированные изменения ({n})? Это действие нельзя отменить.
+  discard_ok: Удалить план
   share_plan: Поделиться планом
-  share_help: 'Ссылка на этот план: открывается с вашими изменениями в режиме планировщика.'
+  share_help: 'Ссылка на этот план: открывается с вашими изменениями в Режиме планировщика.'
   share_copied: 'Ссылка скопирована: вставьте ее в Discord или сообщение.'
   share_copy_prompt: Скопировать ссылку на план
-  share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
-  share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
-  share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
-  share_replace: Открыть этот общий план вместо вашего? Ваш текущий план на этом устройстве будет заменен.
+  share_loaded_one: Общий план открыт в Режиме планировщика ({n} изменение).
+  share_loaded_few: Общий план открыт в Режиме планировщика ({n} изменения).
+  share_loaded_other: Общий план открыт в Режиме планировщика ({n} изменений).
+  share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
-  share_nothing: Эта ссылка на план не вносит изменений на текущую карту.
+  share_nothing: Эта ссылка на план ничего не меняет на текущей карте.
   share_invalid: Не удалось прочитать ссылку на план.
-  view_locked: Выключите режим планировщика, чтобы изменить вид
-  plan_saved: План сохранен ({n} изменений). Включите режим планировщика, чтобы продолжить.
-  fullscreen: На весь экран
-  toggle_fullscreen: Переключить полноэкранный режим
+  view_locked: Выключите Режим планировщика, чтобы изменить вид
+  plan_saved: Ваш план сохранен ({n} изменений). Включите Режим планировщика, чтобы продолжить.
+  fullscreen: Полноэкранный режим
+  toggle_fullscreen: Включить/выключить полноэкранный режим
   exit: Выход
   grain: Зерно
-  timber: Дерево
+  timber: Древесина
   herbs: Травы
-  solid_gather: 'Сплошная: Сбор'
-  stripe_output: 'Полоса: Выработка'
+  solid_gather: 'Сплошной: Сбор'
+  stripe_output: 'Полоса: Выход'
   level_unknown: Уровень --
   level: Уровень {n}
   hover: Наведите на территорию
   owner: 'Владелец:'
-  unclaimed: Ничейная
-  buff: 'Бонус:'
+  unclaimed: Ничья
+  buff: 'Бафф:'
   none: Нет
-  no_active_buff: Нет активных бонусов
-  drawer_title: Распределение бонусов альянса
-  drawer_subtitle: Динамический подсчет на основе активных назначений на карте / в планировщике
-  no_claims: Ни один альянс сейчас не удерживает территорию.
-  no_buffs: Нет назначенных активных бонусов
+  no_active_buff: Нет активных баффов
+  drawer_title: Распределение баффов альянса
+  drawer_subtitle: Динамический подсчет на основе активной карты / назначений в планировщике
+  no_claims: Ни один альянс в данный момент не претендует на территорию.
+  no_buffs: Нет назначенных активных баффов
   cities_one: "{n} город"
   cities_few: "{n} города"
   cities_other: "{n} городов"
   col_alliance: Альянс
   col_holdings: Владения
-  col_buffs: Активные бонусы
+  col_buffs: Активные баффы
   buff_research_speed: Скорость исследований
   buff_troop_training_speed: Скорость обучения войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Выработка зерна
-  buff_timber_gathering: Сбор дерева
-  buff_timber_output: Выработка дерева
+  buff_grain_output: Выход зерна
+  buff_timber_gathering: Сбор древесины
+  buff_timber_output: Выход древесины
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Выработка трав
+  buff_herb_output: Выход трав
   buff_healing_speed: Скорость лечения
   buff_gathering_speed: Скорость сбора
   all_resources: Все ресурсы
   season_label: 'Карта:'
   season_1: Сезон 1
   season_2: Сезон 2
-  no_changes: В черновике плана нет изменений.
+  no_changes: В вашем черновике плана не обнаружено изменений.
   proposal_title: Отправить предложение по территории карты
+  proposal_title_s2: Отправить предложение по карте Сезона 2
 proposals:
   title: Отправить предложение
   close: Закрыть

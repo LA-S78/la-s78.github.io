@@ -303,17 +303,19 @@ bot_calendar:
   open_alliance: Abrir Calendario ([{tag}])
   open_full: Abrir Calendario Completo
 bot_map:
-  failed: "⚠️ No se ha podido generar la vista previa del mapa."
+  failed: "⚠️ No se pudo generar la vista previa del mapa."
   level_title: "🏰 Last Asylum: Niveles de Territorio"
   level_text: Territorios categorizados por nivel (Niv. 1 a Niv. 8).
   alliance_title: "🗺️ Last Asylum: Territorios de Alianza"
   alliance_text: Territorios coloreados según la alianza propietaria.
-  resource_title: "🌾 Last Asylum: Recursos y Buffs Regionales"
-  resource_text: Territorios coloreados por rendimiento de recursos y buffs regionales.
-  footer: Haz clic en los botones de abajo para cambiar la perspectiva
+  resource_title: "🌾 Last Asylum: Recursos y Bonos Regionales"
+  resource_text: Territorios coloreados según la producción de recursos y bonos regionales.
+  footer: Haz clic en los botones de abajo para cambiar de perspectiva
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
+  season_1: Temporada 1
+  season_2: Temporada 2
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."

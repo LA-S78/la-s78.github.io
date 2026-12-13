@@ -303,17 +303,19 @@ bot_calendar:
   open_alliance: Kalender öffnen ([{tag}])
   open_full: Vollständigen Kalender öffnen
 bot_map:
-  failed: "⚠️ Karten-Vorschau konnte nicht generiert werden."
+  failed: "⚠️ Karten-Vorschau konnte nicht erstellt werden."
   level_title: "🏰 Last Asylum: Gebietslevel"
-  level_text: Gebiete kategorisiert nach Stufe (Lv. 1 bis Lv. 8).
-  alliance_title: "🗺️ Last Asylum: Allianzgebiete"
-  alliance_text: Gebiete farblich markiert nach Allianzbesitz.
+  level_text: Gebiete nach Stufe sortiert (Stufe 1 bis Stufe 8).
+  alliance_title: "🗺️ Last Asylum: Allianz-Gebiete"
+  alliance_text: Gebiete nach Allianz-Zugehörigkeit eingefärbt.
   resource_title: "🌾 Last Asylum: Ressourcen & Regional-Buffs"
-  resource_text: Gebiete farblich markiert nach Ressourcenertrag und Regional-Buffs.
-  footer: Klicke unten auf die Buttons, um die Perspektiven zu wechseln
+  resource_text: Gebiete nach Ressourcenertrag und Regional-Buffs eingefärbt.
+  footer: Klicke auf die Buttons unten, um die Ansicht zu wechseln
   levels: Level
   alliances: Allianzen
   resources: Ressourcen
+  season_1: Saison 1
+  season_2: Saison 2
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."

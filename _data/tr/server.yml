@@ -305,15 +305,17 @@ bot_calendar:
 bot_map:
   failed: "⚠️ Harita önizlemesi oluşturulamadı."
   level_title: "🏰 Last Asylum: Bölge Seviyeleri"
-  level_text: Seviyelerine (Sv. 1'den Sv. 8'e kadar) göre kategorize edilmiş bölgeler.
+  level_text: Seviyelerine (Lv. 1 - Lv. 8) göre kategorize edilmiş bölgeler.
   alliance_title: "🗺️ Last Asylum: İttifak Bölgeleri"
   alliance_text: İttifak sahipliğine göre renklendirilmiş bölgeler.
   resource_title: "🌾 Last Asylum: Kaynaklar & Bölgesel Takviyeler"
   resource_text: Kaynak verimine ve bölgesel takviyelere göre renklendirilmiş bölgeler.
-  footer: Bakış açısını değiştirmek için aşağıdaki düğmelere tıklayın
+  footer: Bakış açılarını değiştirmek için aşağıdaki butonlara tıklayın
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
+  season_1: 1. Sezon
+  season_2: 2. Sezon
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
   alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."

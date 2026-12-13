@@ -1000,15 +1000,15 @@ blacklist_planner:
   st_nothing: 'Tutti sono stati letti nell''ultima ora: nulla da aggiornare.'
   st_failed: 'Impossibile caricare i dettagli dello Steward: {error}'
 map_planner:
-  view: 'Vista:'
+  view: 'Visualizza:'
   zoom_in: Ingrandisci
-  zoom_out: Rimpicciolisci
+  zoom_out: Riduci
   zoom_reset: Mostra l'intera mappa
   members_toggle: Miei membri
   members_search: Trova un membro (nome o ID)...
-  members_loading: Caricamento membri in corso...
+  members_loading: Caricamento membri...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni aggiornate alle {time}
+  members_as_of: posizioni aggiornate al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
   members_none: Nessun membro corrisponde
   member_coords: X {x} · Y {y}
@@ -1020,14 +1020,14 @@ map_planner:
   game_sanctuary: Santuario
   nap_toggle: Tutti i giocatori NAP
   nap_search: Trova un giocatore (nome, ID o [TAG])...
-  nap_loading: Caricamento giocatori NAP in corso...
-  nap_refreshing: Richiesta al gioco per ogni alleanza NAP...
+  nap_loading: Caricamento giocatori NAP...
+  nap_refreshing: Richiesta di tutte le alleanze NAP al gioco...
   nap_count: "{n} giocatori in {a} alleanze NAP"
-  nap_empty: 'Ancora nessuna posizione salvata: Aggiorna per caricarle'
-  nap_missing: 'Non caricati: {tags}'
+  nap_empty: 'Nessuna posizione salvata: Aggiorna per caricarle'
+  nap_missing: 'Non caricate: {tags}'
   nap_refresh: Aggiorna
   nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta tracker per alleanza)"
-  nap_refresh_wait: 'Aggiornato poco fa: di nuovo tra {minutes} min'
+  nap_refresh_wait: 'Aggiornato un attimo fa: di nuovo tra {minutes} min'
   server_loading: Caricamento mappa del server {server}...
   server_loading_unknown: Caricamento mappa del loro server...
   server_title: Server {server}
@@ -1035,50 +1035,50 @@ map_planner:
   server_player: "{name} a X {x} · Y {y}"
   server_members: "{n} membri di [{tag}] {name}"
   server_alone: 'Solo {name}: la loro alleanza non è mostrata'
-  server_as_of: aggiornato alle {time}
+  server_as_of: aggiornato al {time}
   server_lookups: "{used} di {max} ricerche alleanza usate oggi"
-  server_note_no_alliance: Non appartengono a nessuna alleanza.
+  server_note_no_alliance: Non fanno parte di un'alleanza.
   server_note_alliance_not_found: La loro alleanza non è stata trovata su quel server.
   server_note_no_tracker: Le alleanze non possono essere ricercate al momento.
-  server_note_lookups_used: 'Le ricerche alleanza di oggi sono esaurite: riprova domani.'
+  server_note_lookups_used: 'Le ricerche alleanza odierne sono esaurite: riprova domani.'
   server_note_alliance_unavailable: 'Il tracker non ha risposto: la loro alleanza non è mostrata.'
-  server_same_map: Non si sa chi detiene quale territorio lì, quindi la mappa mostra i livelli.
+  server_same_map: Chi detiene il territorio non è noto, quindi la mappa mostra i livelli.
   server_back: Torna alla nostra mappa
   spot_status: "{name} (in lista nera) a {x}, {y}"
   spot_hide: Nascondi
   server_failed: 'Impossibile mostrare la mappa del loro server: {error}'
-  tag_ambiguous: "[{tag}] potrebbe riferirsi a più di un'alleanza ({options}). Digita il tag esattamente, rispettando le maiuscole."
+  tag_ambiguous: "[{tag}] potrebbe riferirsi a più di un'alleanza ({options}). Digita il tag esattamente, con le maiuscole."
   levels: Livelli
   alliances: Alleanze
   resources: Risorse
   buff_summary: Riepilogo Buff
-  toggle_buff_summary: Attiva/Disattiva Riepilogo Buff
+  toggle_buff_summary: Attiva/disattiva Riepilogo Buff
   close_buff_summary: Chiudi Riepilogo Buff
-  planner_mode: Modalità Pianificazione
+  planner_mode: Modalità Pianificatore
   override_label: 'Cambia in:'
   override_placeholder: ES. WLO
   override_help: Digita un tag per sovrascrivere le assegnazioni. Lascia vuoto per scorrere.
   submit_plan: Invia Piano
   compare_label: Confronta il piano con la mappa dal vivo
   show_live: Dal vivo
-  show_plan: Il mio piano
+  show_plan: Mio piano
   discard: Elimina
-  discard_confirm: Eliminare le modifiche pianificate ({n})? Questa operazione non può essere annullata.
+  discard_confirm: Eliminare le modifiche pianificate ({n})? L'azione è irreversibile.
   discard_ok: Elimina piano
   share_plan: Condividi piano
-  share_help: 'Un link a questo piano: si apre con le tue modifiche in Modalità Pianificazione.'
+  share_help: 'Un link a questo piano: si apre con le tue modifiche in Modalità Pianificatore.'
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
   share_copy_prompt: Copia il link al piano
-  share_loaded_one: Piano condiviso aperto in Modalità Pianificazione ({n} modifica).
-  share_loaded_other: Piano condiviso aperto in Modalità Pianificazione ({n} modifiche).
-  share_replace: Aprire questo piano condiviso invece del tuo? Il tuo piano corrente su questo dispositivo verrà sostituito.
-  share_replace_ok: Apri il piano condiviso
-  share_nothing: Questo link al piano non apporta modifiche alla mappa corrente.
-  share_invalid: Impossibile leggere il link del piano.
-  view_locked: Disattiva la Modalità Pianificazione per cambiare vista
-  plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificazione per continuare.
+  share_loaded_one: Piano condiviso aperto in Modalità Pianificatore ({n} modifica).
+  share_loaded_other: Piano condiviso aperto in Modalità Pianificatore ({n} modifiche).
+  share_replace: Aprire questo piano condiviso al posto del tuo? Il tuo piano attuale su questo dispositivo verrà sostituito.
+  share_replace_ok: Apri piano condiviso
+  share_nothing: Questo link al piano non apporta modifiche alla mappa attuale.
+  share_invalid: Impossibile leggere questo link al piano.
+  view_locked: Disattiva Modalità Pianificatore per cambiare vista
+  plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificatore per continuare.
   fullscreen: Schermo intero
-  toggle_fullscreen: Attiva/Disattiva Schermo intero
+  toggle_fullscreen: Attiva/disattiva Schermo intero
   exit: Esci
   grain: Grano
   timber: Legname
@@ -1087,21 +1087,21 @@ map_planner:
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa il mouse su un territorio
+  hover: Passa il mouse sopra un territorio
   owner: 'Proprietario:'
   unclaimed: Non reclamato
   buff: 'Buff:'
   none: Nessuno
   no_active_buff: Nessun buff attivo
   drawer_title: Distribuzione Buff Alleanza
-  drawer_subtitle: Conteggio dinamico basato sulle assegnazioni attive su mappa / pianificatore
-  no_claims: Nessuna alleanza reclama territori attualmente.
+  drawer_subtitle: Conteggio dinamico basato sulla mappa attiva / assegnazioni pianificatore
+  no_claims: Nessuna alleanza reclama territorio al momento.
   no_buffs: Nessun buff attivo assegnato
   cities_one: "{n} Città"
   cities_other: "{n} Città"
   col_alliance: Alleanza
   col_holdings: Possedimenti
-  col_buffs: Buff attivi
+  col_buffs: Buff Attivi
   buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
   buff_building_speed: Velocità Costruzione
@@ -1118,8 +1118,9 @@ map_planner:
   season_label: 'Mappa:'
   season_1: Stagione 1
   season_2: Stagione 2
-  no_changes: Nessuna modifica rilevata nella tua bozza di piano.
+  no_changes: Nessuna modifica rilevata nel tuo piano bozza.
   proposal_title: Invia Proposta Territorio Mappa
+  proposal_title_s2: Invia Proposta Mappa Stagione 2
 proposals:
   title: Invia proposta
   close: Chiudi
