@@ -239,18 +239,32 @@ export default async function handler(req, res) {
   const WEEK_MS = 7 * DAY_MS;
   const anchorMs = new Date(calConfig.cycle_anchor).getTime();
   const cycleMs = (Number(calConfig.cycle_length_days) || 28) * DAY_MS;
-  const cycleOf = (ms) => Math.floor((ms - anchorMs) / cycleMs);
   const todayStartMs = anchorMs + Math.floor((now.getTime() - anchorMs) / DAY_MS) * DAY_MS;
   const thisWeekStartMs = todayStartMs - (currentStatus.dayOfWeekNumber - 1) * DAY_MS;
   const thisCycleStartMs = todayStartMs - (currentStatus.cycleDay - 1) * DAY_MS;
   const rangeStartMs = Math.min(thisWeekStartMs - WEEK_MS, thisCycleStartMs);
   const rangeEndMs = Math.max(thisWeekStartMs + 2 * WEEK_MS, thisCycleStartMs + cycleMs);
   const seatOf = Object.fromEntries((currentStatus.rotation || []).map((r) => [r.week, r]));
+  // Each week as it really is (or was): a KvK hold that ends moves the clock (season pauses,
+  // api/_season_pause.js), so a week can differ from its place in this cycle. The page names
+  // weeks from this list. A week has a seat (its rotation row) only in this cycle and where
+  // it's the week its place says: after the clock moves, the seats are decided at the reset.
+  currentStatus.weeks = [];
 
   for (let weekStart = rangeStartMs; weekStart < rangeEndMs; weekStart += WEEK_MS) {
     const week = getCycleState(new Date(weekStart + 3600000), calConfig);
+    const place = Math.round((weekStart - thisCycleStartMs) / WEEK_MS);
     const seat =
-      cycleOf(weekStart) === cycleOf(now.getTime()) ? seatOf[week.currentWeekNumber] : null;
+      place >= 0 && place * WEEK_MS < cycleMs && week.currentWeekNumber === place + 1
+        ? seatOf[week.currentWeekNumber]
+        : null;
+    currentStatus.weeks.push({
+      start: weekStart,
+      clockWeek: week.clockWeek,
+      isKW: Boolean(week.isKW),
+      held: Boolean(week.kvkHeld),
+      row: seat ? seat.week : null,
+    });
     const who = seat ? (seat.tag ? `[${seat.tag}]` : `Rank #${seat.seat}`) : null;
     const rankLabel = seat?.rank
       ? seat.override

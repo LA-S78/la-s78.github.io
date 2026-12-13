@@ -298,21 +298,32 @@ export function capitolInfo(state, calConfig, alliances, rewardsState) {
   const nextWeekResetTs = state.nextResetTimestamp + (daysUntilNextWeek - 1) * 86400;
   const nextWeekNum = (state.currentWeekNumber % 4) + 1;
   const nextWeekConfig = calConfig.capitol_rotation.find((w) => w.week === nextWeekNum);
-  const nextSlot = getScheduleSlot(nextWeekNum, calConfig);
-  const nextScheduledTag = activeSchedule[nextSlot.slotKey]?.trim();
+  // Next week as it really is: a KvK hold that ends moves the clock (season pauses), and then
+  // next week isn't the one after this, and its alliance is decided at the reset
+  const nextState = getCycleState(new Date((nextWeekResetTs + 3600) * 1000), calConfig);
+  const jumps = nextState.currentWeekNumber !== nextWeekNum;
+  const nextSlot = {
+    ...getScheduleSlot(nextState.currentWeekNumber, calConfig),
+    held: Boolean(nextState.kvkHeld),
+  };
+  const nextScheduledTag = jumps ? null : activeSchedule[nextSlot.slotKey]?.trim();
   const nextHolderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === nextWeekConfig?.capitol_rank,
   );
-  const nextHolderTag = nextScheduledTag
-    ? `[${nextScheduledTag}]`
-    : nextHolderEntry
-      ? `[${nextHolderEntry[0]}]`
-      : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
-  const nextRank = nextScheduledTag
-    ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
-    : nextWeekConfig?.capitol_rank;
+  const nextHolderTag = jumps
+    ? say('bot_calendar.decided_at_reset')
+    : nextScheduledTag
+      ? `[${nextScheduledTag}]`
+      : nextHolderEntry
+        ? `[${nextHolderEntry[0]}]`
+        : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
+  const nextRank = jumps
+    ? null
+    : nextScheduledTag
+      ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
+      : nextWeekConfig?.capitol_rank;
   const holderKey = scheduledTag || holderEntry?.[0] || null;
-  const nextKey = nextScheduledTag || nextHolderEntry?.[0] || null;
+  const nextKey = jumps ? null : nextScheduledTag || nextHolderEntry?.[0] || null;
   // The Capitol frozen (season pauses): the King holds it, or nobody ("No King yet")
   const ice = state.pause?.capitol || null;
   if (ice) {
@@ -392,7 +403,7 @@ export function capitolCardData(state, c, { alliances, coloured, banners, origin
       c.nextHolderTag,
       say('bot_calendar.card_next'),
       say('bot_calendar.card_next_line', {
-        week: weekName(c.nextSlot.clockWeek),
+        week: c.nextSlot.held ? say('bot_calendar.week_on_hold') : weekName(c.nextSlot.clockWeek),
         date: gtDate(captureMs + 7 * DAY_MS),
       }),
     ),

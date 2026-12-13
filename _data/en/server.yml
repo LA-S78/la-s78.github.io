@@ -290,6 +290,8 @@ bot_calendar:
   card_frozen_until: "Frozen until {date}"
   card_frozen_open: "Frozen until further notice"
   no_king: "No King yet"
+  decided_at_reset: "Decided at the reset"
+  week_on_hold: "KvK on hold"
   pause_frozen: "❄️ **Capitol frozen{name}**: {king} stays King until {when} ({rel})."
   pause_frozen_open: "❄️ **Capitol frozen{name}**: {king} stays King until further notice."
   pause_no_king: "👑 **No King yet{name}**: the first Capitol event comes after {when} ({rel})."

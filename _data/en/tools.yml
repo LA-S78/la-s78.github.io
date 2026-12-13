@@ -685,6 +685,7 @@ calendar:
   pause_cycle_until: "{name} · until {date}"
   pause_cycle_open: "{name} · until further notice"
   pause_next: "Next"
+  on_hold_short: "On hold"
   day_today: "Today"
   day_tomorrow: "Tomorrow"
   day_yesterday: "Yesterday"

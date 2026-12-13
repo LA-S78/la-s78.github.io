@@ -430,25 +430,43 @@
         const i = Math.round((w0 - cycle0) / WEEK);
         return { i, seat: i >= 0 && i < 4 ? rotation[i] : null, wrapped: ((i % 4) + 4) % 4 };
       };
+      // Each week as it really is or was (status.weeks, api/calendar.js): a KvK hold that
+      // ends moves the clock, so a week's name can differ from its place in the cycle, and
+      // its seat (the rotation row) is only known where they agree
+      const info = (w0) =>
+        (status.weeks || []).find((w) => Math.abs(w.start - w0) < 3 * 3600000) || null;
+      const seatFor = (w0) => {
+        const w = info(w0);
+        if (!w) return slot(w0).seat;
+        return w.row ? rotation.find((r) => r.week === w.row) || null : null;
+      };
       // A week's Kingdom War on hold (its Saturday battle) and its Capitol frozen (its Friday
-      // capture): the cycle's own weeks say so in status.rotation, others from the pauses
+      // capture): from the week's own state, else from the pauses
       const heldWeek = (w0) => {
-        const { seat } = slot(w0);
-        return seat ? Boolean(seat.held) : Boolean(pausedOn(w0 + 5 * DAY).kvk);
+        const w = info(w0);
+        if (w) return w.held;
+        return Boolean(pausedOn(w0 + 5 * DAY).kvk);
       };
       const frozenWeek = (w0) => {
-        const { seat } = slot(w0);
+        const seat = seatFor(w0);
         if (seat) return seat.frozen ? { king: seat.frozen.king, color: seat.color } : null;
         const p = pausedOn(w0 + 4 * DAY).capitol;
         return p ? { king: p.capitol.king, color: p.capitol.color } : null;
       };
       const heldIc = (w0) => (heldWeek(w0) ? ic('pause') : '');
       const weekName = (w0) => {
+        const w = info(w0);
+        if (w?.held) return t('calendar.badge_hold');
+        if (w) return w.isKW ? t('common.kw_week', { n: w.clockWeek }) : t('common.off_week');
         const r = rotation[slot(w0).wrapped];
         if (!r) return '';
         return r.isKW ? t('common.kw_week', { n: r.clockWeek }) : t('common.off_week');
       };
       const shortName = (w0) => {
+        const w = info(w0);
+        if (w?.held) return t('calendar.on_hold_short');
+        if (w)
+          return w.isKW ? t('calendar.kvk_short', { n: w.clockWeek }) : t('calendar.off_short');
         const r = rotation[slot(w0).wrapped];
         if (!r) return '';
         return r.isKW ? t('calendar.kvk_short', { n: r.clockWeek }) : t('calendar.off_short');
@@ -456,7 +474,7 @@
       const { icons, byId } = eventTypes();
       const crown = svgIcon(icons.crown, 'cal-ic is-crown');
       const kingHtml = (w0, compact) => {
-        const { seat } = slot(w0);
+        const seat = seatFor(w0);
         const frozen = frozenWeek(w0);
         if (frozen) {
           const who = frozen.king
@@ -467,8 +485,9 @@
           return `<span class="cal-king is-frozen">${ic('snowflake')}${who} · ${esc(t('calendar.pause_holds'))}</span>`;
         }
         // Another cycle: a past week's seat isn't sent; a coming one is decided at its reset
+        // No seat: a past week shows none; a coming one is decided at its reset
         if (!seat) {
-          if (w0 < cycle0) return '';
+          if (w0 < thisWeek0) return '';
           return `<span class="cal-king is-unknown">${crown}${esc(t('calendar.king_unknown'))}</span>`;
         }
         const who = seat.tag
