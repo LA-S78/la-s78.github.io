@@ -2,50 +2,59 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Il tuo aspetto non è stato salvato sul tuo account. Riprova tra un minuto.
-  caravan_key_r5: Solo l'R5 dell'alleanza (o uno Steward) può creare o revocare la chiave di sincronizzazione del foglio.
+  appearance_save_failed: Il tuo aspetto non può essere salvato sul tuo account in questo momento. Riprova tra un minuto.
+  caravan_key_r5: Solo l'R5 dell'alleanza (o un Amministratore) può creare o revocare la chiave di sincronizzazione del foglio.
   sheet_link_needed: Incolla prima il link del Google Sheet della tua alleanza.
-  alliance_changed: La tua alleanza sul sito è cambiata da quando hai effettuato l'accesso. Accedi di nuovo con Discord per continuare.
+  alliance_changed: La tua alleanza è cambiata sul sito da quando hai effettuato l'accesso. Accedi di nuovo con Discord per continuare.
   rename_unknown: Quell'alleanza non è più sulla mappa. Ricarica la pagina.
-  rename_bad_tag: 'Inserisci il nuovo tag esattamente come appare nel gioco: massimo 12 caratteri, senza spazi, due punti, parentesi o barre.'
-  rename_same: È già il tag attuale.
+  rename_bad_tag: 'Digita il nuovo tag esattamente come nel gioco: fino a 12 caratteri, senza spazi, due punti, parentesi o barre.'
+  rename_same: È il tag che ha già.
   rename_taken: "[{tag}] ha già quel tag. Per scambiare i tag tra due alleanze, usa lo scambio."
-  rename_fixed: "[{tag}] non può ancora essere rinominato qui: il suo tag è parte del codice del sito. Chiedi prima una modifica del codice."
-  rename_not_moved: 'La ridenominazione richiede che ogni negozio venga prima spostato agli ID alleanza (attualmente per tag: {stores}).'
+  rename_fixed: "[{tag}] non può ancora essere rinominata qui: il suo tag è parte del codice del sito. Richiedi prima una modifica al codice."
+  rename_not_moved: 'La rinomina richiede che ogni negozio sia prima spostato agli ID dell''alleanza (ancora tramite tag: {stores}).'
   retire_on_map: Solo un'alleanza rimossa dalla mappa (nel pianificatore Alleanze) può essere ritirata.
-  tidy_not_moved: 'Il riordino richiede che ogni negozio venga prima spostato agli ID alleanza (attualmente per tag: {stores}).'
-  pending_gone: Quell'alleanza ha già ricevuto una risposta.
-  stewards_only: Solo gli Steward possono utilizzare gli strumenti Steward.
-  lookups_used: Le ricerche giocatori di oggi sono esaurite. Si azzereranno al ripristino giornaliero (00:00 GT).
-  player_not_found: Nessun giocatore corrisponde a quell'ID.
-  player_unavailable: Impossibile raggiungere il gioco. Riprova tra qualche minuto.
-  positions_leaders_only: Solo gli R4 e R5 (e gli Steward) della tua alleanza possono vedere i membri sulla mappa.
+  tidy_not_moved: 'Il riordino richiede che ogni negozio sia prima spostato agli ID dell''alleanza (ancora tramite tag: {stores}).'
+  pending_gone: A quell'alleanza è già stata data una risposta.
+  stewards_only: Solo gli Amministratori possono usare gli strumenti per Amministratori.
+  pause_name: Dai un nome alla pausa.
+  pause_parts: Scegli tra KvK in pausa, Campidoglio congelato o entrambi.
+  pause_dates: 'Controlla le date: ogni fine deve venire dopo l''inizio e non deve essere nel passato.'
+  pause_start: Una pausa non può iniziare nel passato e una in corso mantiene la sua data di inizio.
+  pause_monday: 'La Guerra tra Regni torna di lunedì: scegli un lunedì come fine.'
+  pause_king: Quel Re non è un'alleanza sulla mappa.
+  pause_overlap: Un'altra pausa copre alcune di quelle date. Solo una pausa alla volta.
+  pause_gone: Quella pausa non c'è più. Ricarica la pagina.
+  pause_over: Quella pausa è terminata, quindi non può essere modificata.
+  lookups_used: Le ricerche giocatore di oggi sono esaurite. Riniziano al reset giornaliero (00:00 GT).
+  player_not_found: Nessun giocatore ha quell'ID.
+  player_unavailable: Il gioco non è raggiungibile. Riprova tra qualche minuto.
+  positions_leaders_only: Solo gli R4 e gli R5 della tua alleanza (e gli Amministratori) possono vedere i membri sulla mappa.
   positions_unavailable: Le posizioni dei membri non possono essere caricate al momento. Riprova tra qualche minuto.
-  links_used: I link alleanza di oggi sono esauriti. Si azzereranno al ripristino giornaliero (00:00 GT).
+  links_used: I link alleanza di oggi sono esauriti. Riniziano al reset giornaliero (00:00 GT).
   relink_none: Non c'è più nulla da ricollegare per quell'alleanza.
-  link_bad: Scegli un'alleanza e digita il tag che usa attualmente nel gioco.
-  link_same: È già il tag usato dal sito.
+  link_bad: Scegli un'alleanza e digita il tag che usa nel gioco ora.
+  link_same: È il tag che il sito usa già.
   link_taken: "{tag} è già un'altra alleanza sul sito."
-  link_not_found: Il gioco non ha alcuna alleanza con tag {tag} (la distinzione tra maiuscole e minuscole conta).
-  positions_used: Gli aggiornamenti della mappa di oggi sono esauriti. Si azzereranno al ripristino giornaliero (00:00 GT).
+  link_not_found: Il gioco non ha alcuna alleanza con tag {tag} (le maiuscole contano).
+  positions_used: Gli aggiornamenti mappa di oggi sono esauriti. Riniziano al reset giornaliero (00:00 GT).
   positions_wait: La mappa è stata aggiornata poco fa. Riprova tra {minutes} min.
-  refresh_limit: Nessun aggiornamento lista rimanente oggi. Si azzereranno al ripristino giornaliero (00:00 GT).
+  refresh_limit: Nessun aggiornamento lista rimasto per oggi. Riniziano al reset giornaliero (00:00 GT).
   refresh_wait: La lista è stata aggiornata poco fa. Riprova tra {n} min.
-  refresh_failed: Impossibile raggiungere il gioco. Riprova tra qualche minuto.
+  refresh_failed: Il gioco non è raggiungibile. Riprova tra qualche minuto.
   signed_out: Accedi con Discord (in alto a destra) per vedere la dashboard della tua alleanza.
   load_failed: 'Impossibile caricare la dashboard: {reason}'
-  no_alliance: Non siamo riusciti a identificare la tua alleanza. Il sito la individua tramite il tuo ruolo alleanza nel server NAP Discord. Chiedi il ruolo ai leader della tua alleanza o a uno Steward, quindi usa Aggiorna Accesso nella scheda del tuo account (in alto a destra).
-  alliance_unknown: Quell'alleanza non è più sulla mappa. Ricarica la pagina e selezionala di nuovo.
-  name_bad: Inserisci prima il nome dell'alleanza.
-  leaders_only: Solo gli R4 e R5 della tua alleanza possono modificare la dashboard.
+  no_alliance: Non siamo riusciti a identificare la tua alleanza. Il sito la trova dal tuo ruolo alleanza nel server Discord NAP. Chiedi ai leader della tua alleanza o a un Amministratore il ruolo, quindi usa Aggiorna Accesso nella scheda del tuo account (in alto a destra).
+  alliance_unknown: Quell'alleanza non è più sulla mappa. Ricarica la pagina e sceglila di nuovo.
+  name_bad: Digita prima il nome dell'alleanza.
+  leaders_only: Solo gli R4 e gli R5 della tua alleanza possono modificare la dashboard.
   chart_removed: Quel grafico è stato rimosso.
   chart_already_removed: Quel grafico era già stato rimosso.
-  not_linked: Questo grafico non è collegato a un foglio o documento Google.
+  not_linked: Questo grafico non è collegato a un Google Sheet o Doc.
   unknown_change: Modifica sconosciuta.
   save_failed: 'Impossibile salvare: {reason}'
-  r5_only_nominate: Solo il tuo R5 può aprire la pagina delle nomine qui. Esegui /nominate su Discord.
+  r5_only_nominate: Solo il tuo R5 può aprire la pagina di nomina qui. Esegui /nominate in Discord.
   rewards_closed: Le ricompense sono chiuse fino a {when}.
-  no_rank: "[{tag}] non ha un rango in classifica."
+  no_rank: "[{tag}] non ha un rango nella classifica."
   choose_type: Scegli un tipo di grafico o tabella.
   title_needed: Dai un titolo al grafico o alla tabella.
   too_many_columns: Massimo {max} colonne (questa tabella ne ha {count}).
@@ -53,14 +62,14 @@ api_dashboard:
   column_name: Colonna {n}
   paste_first: Incolla prima una tabella (una riga di intestazione, poi i dati).
   no_data_rows: La tabella non ha righe di dati sotto l'intestazione.
-  needs_numbers: Un grafico necessita di una colonna di numeri per essere visualizzato.
-  needs_target: 'Un grafico di progresso necessita di un obiettivo: un numero o una colonna di obiettivi.'
+  needs_numbers: Un grafico ha bisogno di una colonna di numeri per essere mostrato.
+  needs_target: 'Un grafico di progresso ha bisogno di un obiettivo: un numero o una colonna di obiettivi.'
   too_many_widgets: Massimo {max} grafici e tabelle per alleanza.
   sheet_unusable: 'I dati del foglio non possono essere usati: {reason}'
-  too_big: Ciò renderebbe questa dashboard troppo grande ({size} KB di {max} KB). Usa meno righe o rimuovi una tabella.
-  player_name_needed: Inserisci il nome di un giocatore.
-  time_format: Gli orari sono in Game Time, come 18:00 (o lasciali vuoti).
-  start_time_needed: Inserisci anche l'orario di inizio (o lascia entrambi vuoti).
+  too_big: Questo renderebbe la dashboard troppo grande ({size} KB di {max} KB). Usa meno righe o rimuovi una tabella.
+  player_name_needed: Inserisci un nome giocatore.
+  time_format: Gli orari seguono il Game Time come 18:00 (o lasciali vuoti).
+  start_time_needed: Inserisci anche l'orario di inizio (o lasciali entrambi vuoti).
   rotor_full: Massimo {max} giocatori nel rotore.
   already_in_rotor: "{name} è già nel rotore."
   player_removed: Quel giocatore è stato rimosso.
@@ -168,13 +177,14 @@ api_proposals:
   login_required: Per favore accedi di nuovo con Discord per inviare proposte.
   leaders_only: Solo i leader R4 e R5 possono inviare proposte.
   limit_check_failed: Impossibile verificare il limite giornaliero di proposte al momento. Per favore riprova tra un minuto.
-  daily_limit: 'Limite giornaliero raggiunto: {max} proposte ogni 24 ore. Puoi inviarne un''altra dopo le {when}.'
+  daily_limit: 'Limite giornaliero raggiunto: {max} proposte ogni 24 ore. Puoi inviarne un''altra dopo {when}.'
   too_large: La proposta è troppo grande.
   notes_limit: Le note sono limitate a 500 caratteri.
   image_too_large: L'immagine della mappa è troppo grande.
   pool_limits: 'Limiti del pool superati: Oro {gold}/{gold_max}, Viola {purple}/{purple_max}, Blu {blue}/{blue_max}'
   no_changes: Nessuna modifica fornita.
-  week_and_threat: La settimana di riferimento e il server minaccia sono obbligatori.
+  week_and_threat: La settimana obiettivo e il server minaccia sono richiesti.
+  kvk_on_hold: 'La Guerra tra Regni è in pausa stagionale: nessuna difesa prioritaria finché non torna.'
 api_events:
   optin_global: 'L''adesione è riservata al canale dell''alleanza: passa prima al canale della tua alleanza.'
   optin_no_alliance: La tua alleanza non è ancora sulla mappa, quindi non ha un posto dove ricevere promemoria.
@@ -216,11 +226,11 @@ bot_common:
   leaders_denied: "⛔ **Accesso Negato:** Solo i membri con il ruolo **@R5** o ruoli di leadership ({roles}) possono gestire gli eventi per **[{tag}]**."
   steward_only_kw: "⛔ **Accesso Negato:** Solo gli Steward del Regno designati possono registrare il risultato della Guerra tra Regni."
 bot_garrison:
-  title: "⚔️ Guarnigione Campidoglio"
-  live: "🔴 **In diretta ora**"
+  title: "⚔️ Presidio Campidoglio"
+  live: "🔴 **In diretta**"
   starts: Inizia {when}
   you: " (tu)"
-  captures: " · 👑 catture"
+  captures: " · 👑 cattura"
   now: " · **ora ~{pct}%**, termina {when}"
   leave_at: lascia al {pct}%
   to_full: mantieni al 100%
@@ -228,40 +238,58 @@ bot_garrison:
   refresh: Aggiorna
   open_calendar: Apri il calendario
   none: Nessun evento Campidoglio in corso. Il prossimo inizia {when} ({rel}).
-  unknown: 'L''ordine della guarnigione non è ancora noto: mancano i Top 4 ranghi. Riprova più tardi.'
+  unknown: 'L''ordine di presidio non è ancora noto: mancano i primi 4 ranghi. Riprova più tardi.'
+  frozen: "❄️ Il Campidoglio è congelato: {king} rimane Re fino a {when} ({rel}). Nessun evento Campidoglio fino ad allora."
+  frozen_open: "❄️ Il Campidoglio è congelato: {king} rimane Re fino a nuovo avviso. Nessun evento Campidoglio fino ad allora."
+  no_king: "👑 Ancora nessun Re. Il primo evento Campidoglio arriva dopo {when} ({rel})."
+  no_king_open: "👑 Ancora nessun Re. La data del primo evento Campidoglio non è ancora nota."
 bot_calendar:
-  no_alliance: "⚠️ Non è stato possibile rilevare la tua alleanza. Esegui questo comando all'interno del server della tua alleanza registrata o assicurati di avere il ruolo della tua alleanza nel server NAP."
-  manage_moved: 'La gestione degli eventi si è spostata sul sito web: accedi con Discord sulla pagina del calendario, quindi usa **Aggiungi evento**. R4 e R5 gestiscono gli eventi della propria alleanza; gli Steward anche quelli dell''intero server.'
+  no_alliance: "⚠️ Impossibile rilevare la tua alleanza. Esegui questo comando all'interno del server della tua alleanza registrata o assicurati di avere il ruolo alleanza nel server NAP."
+  manage_moved: 'La gestione degli eventi è stata spostata sul sito: accedi con Discord sulla pagina del calendario, quindi usa **Aggiungi evento**. Gli R4 e gli R5 gestiscono gli eventi della propria alleanza; gli Amministratori gestiscono anche quelli a livello di server.'
   manage_button: Apri il calendario
-  alliance_today: "🛡️ Eventi [{tag}] di oggi"
-  kingdom_today: "🏰 Eventi del regno di oggi"
-  today_none: Nessun evento in programma oggi.
-  today_count: "{count} oggi, da {from} a {to} (Game Time)."
+  alliance_today: "🛡️ [{tag}] eventi oggi"
+  kingdom_today: "🏰 Eventi del Regno oggi"
+  today_none: Nessun evento oggi.
+  today_count: "{count} oggi, da {from} a {to} (giorno Game Time)."
   next_up: 'Prossimo: **{title}** {when}'
-  nothing_soon: Nessun evento programmato nelle prossime due settimane.
+  nothing_soon: Nulla in programma nelle prossime due settimane.
   more_events: "+{count} altri sul calendario"
   all_day: Tutto il giorno
   starts_in: "{time}, {relative}"
   started: "{time} (iniziato {relative})"
   ends: fino alle {time}
-  card_current: ATTUALE DETENTORE DEL CAPITOL
-  card_this_week: DETENTORE DEL CAPITOL DI QUESTA SETTIMANA
-  card_next: PROSSIMO DETENTORE DEL CAPITOL
+  card_current: ATTUALE DETENTORE CAMPIDOGLIO
+  card_this_week: DETENTORE CAMPIDOGLIO DI QUESTA SETTIMANA
+  card_next: PROSSIMO DETENTORE CAMPIDOGLIO
   card_captured: Catturato venerdì
-  card_captures_today: Cattura il Capitol oggi
+  card_captures_today: Cattura il Campidoglio oggi
   card_captures: Cattura venerdì, {date}
   card_next_line: "{week} · cattura venerdì {date}"
-  sys_capture: "👑 Cattura del Capitol — {who}"
-  sys_capture_text: "{who} cattura il Capitol oggi."
+  card_king: RE
+  card_capitol: CAMPIDOGLIO
+  card_frozen_until: Congelato fino al {date}
+  card_frozen_open: Congelato fino a nuovo avviso
+  no_king: Ancora nessun Re
+  decided_at_reset: Deciso al reset
+  week_on_hold: KvK in pausa
+  pause_frozen: "❄️ **Campidoglio congelato{name}**: {king} rimane Re fino a {when} ({rel})."
+  pause_frozen_open: "❄️ **Campidoglio congelato{name}**: {king} rimane Re fino a nuovo avviso."
+  pause_no_king: "👑 **Ancora nessun Re{name}**: il primo evento Campidoglio arriva dopo {when} ({rel})."
+  pause_no_king_open: "👑 **Ancora nessun Re{name}**: la data del primo evento Campidoglio non è ancora nota."
+  pause_kvk_off: "⏸️ **KvK in pausa{name}**: torna {when} ({rel}) con la Settimana Off."
+  pause_kvk_w1: "⏸️ **KvK in pausa{name}**: torna {when} ({rel}) con la Settimana 1."
+  pause_kvk_open: "⏸️ **KvK in pausa{name}** fino a nuovo avviso."
+  sys_capture: "👑 Cattura Campidoglio — {who}"
+  sys_capture_text: "{who} cattura il Campidoglio oggi."
   sys_kw: "⚔️ Battaglia Guerra tra Regni"
-  sys_kw_text: Inizia alle 12:00 GT, di solito termina verso le 14:00 GT.
+  sys_kw_text: Inizia alle 12:00 GT, solitamente finisce verso le 14:00 GT.
   sys_rewards_open: "🎁 Ricompense aperte"
-  sys_rewards_open_text: Il Riconoscimento del Re si apre dopo l'evento del Capitol.
-  sys_rewards_close: "⌛ Ricompense chiuse"
-  sys_rewards_close_text: 'I forzieri scadono mercoledì alle 00:00 GT: distribuisci tutto prima di allora.'
-  rank: 'Posizione #{rank}'
-  open_alliance: Apri calendario ([{tag}])
-  open_full: Apri calendario completo
+  sys_rewards_open_text: La Commenda del Re apre dopo l'evento del Campidoglio.
+  sys_rewards_close: "⌛ Ricompense in chiusura"
+  sys_rewards_close_text: 'Gli scrigni scadono mercoledì alle 00:00 GT: distribuisci tutto prima di allora.'
+  rank: 'Rango #{rank}'
+  open_alliance: Apri Calendario ([{tag}])
+  open_full: Apri Calendario Completo
 bot_map:
   failed: "⚠️ Non è stato possibile generare l'anteprima della mappa."
   level_title: "🏰 Last Asylum: Livelli Territorio"

@@ -3,64 +3,73 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Votre apparence n'a pas pu être enregistrée sur votre compte pour le moment. Réessayez dans une minute.
-  caravan_key_r5: Seul le R5 de l'alliance (ou un intendant) peut créer ou révoquer la clé de synchronisation de la feuille.
+  caravan_key_r5: Seuls le R5 (ou un intendant) de l'alliance peut créer ou révoquer la clé de synchronisation de la feuille.
   sheet_link_needed: Collez d'abord le lien Google Sheet de votre alliance.
-  alliance_changed: Votre alliance a changé sur le site depuis votre connexion. Connectez-vous à nouveau avec Discord pour continuer.
+  alliance_changed: Votre alliance a changé sur le site depuis votre dernière connexion. Connectez-vous à nouveau avec Discord pour continuer.
   rename_unknown: Cette alliance n'est plus sur la carte. Rechargez la page.
-  rename_bad_tag: 'Saisissez le nouveau tag tel qu''il apparaît dans le jeu : jusqu''à 12 caractères, sans espaces, deux-points, crochets ou barres obliques.'
-  rename_same: C'est déjà le tag actuel.
+  rename_bad_tag: 'Tapez le nouveau tag tel qu''il apparaît en jeu : jusqu''à 12 caractères, sans espaces, deux-points, crochets ou barres obliques.'
+  rename_same: C'est déjà le tag utilisé.
   rename_taken: "[{tag}] possède déjà ce tag. Pour échanger des tags entre deux alliances, utilisez l'échange."
-  rename_fixed: "[{tag}] ne peut pas encore être renommé ici : son tag fait partie du code du site. Demandez d'abord un changement de code."
-  rename_not_moved: 'Le changement de nom nécessite d''abord le transfert de tous les magasins vers les identifiants d''alliance (toujours par tag : {stores}).'
-  retire_on_map: Seule une alliance retirée de la carte (dans le planificateur d'alliance) peut être mise à la retraite.
-  tidy_not_moved: 'Le nettoyage nécessite d''abord le transfert de tous les magasins vers les identifiants d''alliance (toujours par tag : {stores}).'
+  rename_fixed: "[{tag}] ne peut pas être renommé ici pour l'instant : son tag fait partie du code du site. Demandez d'abord un changement de code."
+  rename_not_moved: 'Le renommage nécessite d''abord que tous les magasins soient déplacés vers les ID d''alliance (toujours par tag : {stores}).'
+  retire_on_map: Seule une alliance supprimée de la carte (dans le planificateur d'alliance) peut être retirée.
+  tidy_not_moved: 'Le nettoyage nécessite d''abord que tous les magasins soient déplacés vers les ID d''alliance (toujours par tag : {stores}).'
   pending_gone: Cette alliance a déjà reçu une réponse.
   stewards_only: Seuls les intendants peuvent utiliser les outils d'intendant.
+  pause_name: Donnez un nom à la pause.
+  pause_parts: Choisissez KvK en attente, Capitole gelé, ou les deux.
+  pause_dates: 'Vérifiez les dates : chaque fin doit arriver après le début et ne pas être dans le passé.'
+  pause_start: Une pause ne peut pas commencer dans le passé, et une pause en cours conserve sa date de début.
+  pause_monday: 'La Guerre des Royaumes revient un lundi : choisissez un lundi comme fin.'
+  pause_king: Ce Roi n'est pas une alliance sur la carte.
+  pause_overlap: Une autre pause couvre une partie de ces dates. Une seule pause à la fois.
+  pause_gone: Cette pause n'existe plus. Rechargez la page.
+  pause_over: Cette pause est terminée, elle ne peut donc pas être modifiée.
   lookups_used: Les recherches de joueurs d'aujourd'hui sont épuisées. Elles recommencent à la réinitialisation quotidienne (00:00 GT).
-  player_not_found: Aucun joueur n'a cet identifiant.
+  player_not_found: Aucun joueur ne possède cet ID.
   player_unavailable: Le jeu n'a pas pu être atteint. Réessayez dans quelques minutes.
-  positions_leaders_only: Seuls les R4 et R5 de votre alliance (et les intendants) peuvent voir les membres sur la carte.
+  positions_leaders_only: Seuls les R4 et R5 (et intendants) de votre alliance peuvent voir les membres sur la carte.
   positions_unavailable: Les positions des membres ne peuvent pas être chargées pour le moment. Réessayez dans quelques minutes.
   links_used: Les liens d'alliance d'aujourd'hui sont épuisés. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
   relink_none: Il n'y a plus rien à relier pour cette alliance.
-  link_bad: Choisissez une alliance et saisissez le tag qu'elle utilise actuellement dans le jeu.
-  link_same: C'est le tag que le site utilise déjà.
+  link_bad: Choisissez une alliance et tapez le tag qu'elle utilise actuellement en jeu.
+  link_same: C'est le tag déjà utilisé par le site.
   link_taken: "{tag} est déjà une autre alliance sur le site."
-  link_not_found: Le jeu n'a aucune alliance portant le tag {tag} (la casse des lettres compte).
+  link_not_found: Le jeu ne contient aucune alliance portant le tag {tag} (la casse des lettres compte).
   positions_used: Les rafraîchissements de carte d'aujourd'hui sont épuisés. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
   positions_wait: La carte a été rafraîchie il y a un instant. Réessayez dans {minutes} min.
-  refresh_limit: Aucun rafraîchissement de liste n'est disponible aujourd'hui. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
+  refresh_limit: Plus de rafraîchissements de liste aujourd'hui. Ils recommencent à la réinitialisation quotidienne (00:00 GT).
   refresh_wait: La liste a été rafraîchie il y a un instant. Réessayez dans {n} min.
   refresh_failed: Le jeu n'a pas pu être atteint. Réessayez dans quelques minutes.
   signed_out: Connectez-vous avec Discord (en haut à droite) pour voir votre tableau de bord d'alliance.
   load_failed: 'Impossible de charger le tableau de bord : {reason}'
-  no_alliance: Nous n'avons pas pu déterminer votre alliance. Le site l'identifie à partir de votre rôle d'alliance sur le serveur Discord NAP. Demandez le rôle aux chefs de votre alliance ou à un intendant, puis utilisez Rafraîchir l'accès dans votre carte de compte (en haut à droite).
+  no_alliance: Nous n'avons pas pu déterminer votre alliance. Le site la trouve via votre rôle d'alliance sur le serveur Discord NAP. Demandez le rôle aux chefs de votre alliance ou à un intendant, puis utilisez Rafraîchir l'accès dans votre carte de compte (en haut à droite).
   alliance_unknown: Cette alliance n'est plus sur la carte. Rechargez la page et sélectionnez-la à nouveau.
-  name_bad: Saisissez d'abord le nom de l'alliance.
+  name_bad: Tapez d'abord le nom de l'alliance.
   leaders_only: Seuls les R4 et R5 de votre alliance peuvent modifier le tableau de bord.
   chart_removed: Ce graphique a été supprimé.
   chart_already_removed: Ce graphique avait déjà été supprimé.
   not_linked: Ce graphique n'est pas lié à une feuille ou un document Google.
   unknown_change: Changement inconnu.
   save_failed: 'Impossible d''enregistrer : {reason}'
-  r5_only_nominate: Seul votre R5 peut ouvrir la page de nomination ici. Exécutez /nominate sur Discord.
-  rewards_closed: Les récompenses sont fermées jusqu'à {when}.
-  no_rank: "[{tag}] n'a aucun rang dans le classement."
+  r5_only_nominate: Seul votre R5 peut ouvrir la page de nomination ici. Utilisez /nominate dans Discord.
+  rewards_closed: Les récompenses sont fermées jusqu'au {when}.
+  no_rank: "[{tag}] n'a pas de rang dans le classement."
   choose_type: Choisissez un type de graphique ou de tableau.
   title_needed: Donnez un titre au graphique ou au tableau.
-  too_many_columns: Au maximum {max} colonnes (ce tableau en contient {count}).
-  too_many_rows: Au maximum {max} lignes (ce tableau en contient {count}).
+  too_many_columns: Au maximum {max} colonnes (ce tableau en a {count}).
+  too_many_rows: Au maximum {max} lignes (ce tableau en a {count}).
   column_name: Colonne {n}
   paste_first: Collez d'abord un tableau (une ligne d'en-tête, puis les données).
-  no_data_rows: Le tableau ne contient aucune ligne de données sous son en-tête.
-  needs_numbers: Un graphique a besoin d'une colonne de nombres pour s'afficher.
-  needs_target: 'Un graphique de progression a besoin d''une cible : un nombre ou une colonne de cibles.'
+  no_data_rows: Le tableau n'a aucune ligne de données sous son en-tête.
+  needs_numbers: Un graphique nécessite une colonne de chiffres pour s'afficher.
+  needs_target: 'Un graphique de progression nécessite une cible : un nombre ou une colonne de cibles.'
   too_many_widgets: Au maximum {max} graphiques et tableaux par alliance.
   sheet_unusable: 'Les données de la feuille ne peuvent pas être utilisées : {reason}'
   too_big: Cela rendrait ce tableau de bord trop volumineux ({size} Ko sur {max} Ko). Utilisez moins de lignes ou supprimez un tableau.
-  player_name_needed: Saisissez un nom de joueur.
-  time_format: Les heures sont à l'heure du jeu (GT) comme 18:00 (ou laissez vide).
-  start_time_needed: Indiquez également l'heure de début (ou laissez les deux vides).
+  player_name_needed: Entrez le nom d'un joueur.
+  time_format: Les heures sont à l'heure du jeu (Game Time) comme 18:00 (ou laissez-les vides).
+  start_time_needed: Donnez aussi l'heure de début (ou laissez les deux vides).
   rotor_full: Au maximum {max} joueurs dans le rotor.
   already_in_rotor: "{name} est déjà dans le rotor."
   player_removed: Ce joueur a été supprimé.
@@ -166,15 +175,16 @@ api_alliance_images:
   removed: Image supprimée.
 api_proposals:
   login_required: Veuillez vous reconnecter avec Discord pour envoyer des propositions.
-  leaders_only: Seuls les leaders R4 et R5 peuvent envoyer des propositions.
+  leaders_only: Seuls les chefs R4 et R5 peuvent envoyer des propositions.
   limit_check_failed: Impossible de vérifier la limite quotidienne de propositions pour le moment. Veuillez réessayer dans une minute.
-  daily_limit: 'Limite quotidienne atteinte : {max} propositions par 24 heures. Vous pouvez en envoyer une autre après {when}.'
+  daily_limit: 'Limite quotidienne atteinte : {max} propositions par 24 heures. Vous pouvez en envoyer une nouvelle après {when}.'
   too_large: La proposition est trop volumineuse.
   notes_limit: Les notes sont limitées à 500 caractères.
   image_too_large: L'image de la carte est trop volumineuse.
-  pool_limits: 'Limites de pool dépassées : Or {gold}/{gold_max}, Violet {purple}/{purple_max}, Bleu {blue}/{blue_max}'
+  pool_limits: 'Limites de réserve dépassées : Or {gold}/{gold_max}, Violet {purple}/{purple_max}, Bleu {blue}/{blue_max}'
   no_changes: Aucun changement fourni.
   week_and_threat: La semaine cible et le serveur de menace sont requis.
+  kvk_on_hold: 'La Guerre des Royaumes est en pause pour une saison : aucun remplacement de défense jusqu''à son retour.'
 api_events:
   optin_global: 'L''activation concerne le canal de votre alliance : basculez d''abord sur les événements de votre alliance.'
   optin_no_alliance: Votre alliance n'est pas encore sur la carte, elle n'a donc nulle part où recevoir de rappels.
@@ -218,31 +228,35 @@ bot_common:
 bot_garrison:
   title: "⚔️ Garnison du Capitole"
   live: "🔴 **En direct**"
-  starts: Débute à {when}
+  starts: Commence {when}
   you: " (vous)"
   captures: " · 👑 captures"
-  now: " · **actuellement ~{pct}%**, se termine à {when}"
-  leave_at: quitter à {pct}%
-  to_full: maintenir à 100%
-  updated: _Mis à jour le {when} · horaires dans votre fuseau horaire_
-  refresh: Actualiser
+  now: " · **maintenant ~{pct}%**, se termine {when}"
+  leave_at: laisser à {pct}%
+  to_full: maintenir jusqu'à 100%
+  updated: _Mis à jour {when} · heures dans votre fuseau horaire_
+  refresh: Rafraîchir
   open_calendar: Ouvrir le calendrier
-  none: Aucun événement du Capitole en cours. Le prochain débute à {when} ({rel}).
-  unknown: 'L''ordre de garnison est encore inconnu : les 4 meilleurs rangs manquent. Réessayez plus tard.'
+  none: Aucun événement de Capitole en cours. Le prochain commence {when} ({rel}).
+  unknown: 'L''ordre de garnison n''est pas encore connu : les 4 meilleurs rangs sont manquants. Réessayez plus tard.'
+  frozen: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'au {when} ({rel}). Aucun événement de Capitole d'ici là."
+  frozen_open: "❄️ Le Capitole est gelé : {king} reste Roi jusqu'à nouvel ordre. Aucun événement de Capitole d'ici là."
+  no_king: "👑 Pas encore de Roi. Le premier événement de Capitole aura lieu après {when} ({rel})."
+  no_king_open: "👑 Pas encore de Roi. La date du premier événement de Capitole n'est pas encore connue."
 bot_calendar:
-  no_alliance: "⚠️ Impossible de détecter votre alliance. Exécutez cette commande sur le serveur de votre alliance enregistrée, ou assurez-vous de disposer du rôle d'alliance sur le serveur NAP."
-  manage_moved: 'La gestion des événements a été déplacée sur le site web : connectez-vous avec Discord sur la page du calendrier, puis utilisez **Ajouter un événement**. Les R4 et R5 gèrent les événements de leur alliance ; les Stewards gèrent également ceux à l''échelle du serveur.'
+  no_alliance: "⚠️ Impossible de détecter votre alliance. Exécutez cette commande sur le serveur de votre alliance enregistrée ou assurez-vous d'avoir votre rôle d'alliance sur le serveur NAP."
+  manage_moved: 'La gestion des événements a été déplacée sur le site : connectez-vous avec Discord sur la page du calendrier, puis utilisez **Ajouter un événement**. Les R4 et R5 gèrent les événements de leur alliance ; les intendants gèrent également ceux à l''échelle du serveur.'
   manage_button: Ouvrir le calendrier
   alliance_today: "🛡️ Événements de [{tag}] aujourd'hui"
   kingdom_today: "🏰 Événements du Royaume aujourd'hui"
   today_none: Rien de prévu aujourd'hui.
-  today_count: "{count} aujourd'hui, de {from} à {to} (Game Time)."
+  today_count: "{count} aujourd'hui, de {from} à {to} (heure du jeu)."
   next_up: 'Suivant : **{title}** {when}'
   nothing_soon: Rien de prévu dans les deux prochaines semaines.
   more_events: "+{count} de plus sur le calendrier"
   all_day: Toute la journée
   starts_in: "{time}, {relative}"
-  started: "{time} (commencé {relative})"
+  started: "{time} (a commencé {relative})"
   ends: jusqu'à {time}
   card_current: DÉTENTEUR ACTUEL DU CAPITOLE
   card_this_week: DÉTENTEUR DU CAPITOLE CETTE SEMAINE
@@ -251,14 +265,28 @@ bot_calendar:
   card_captures_today: Capture le Capitole aujourd'hui
   card_captures: Capture le vendredi {date}
   card_next_line: "{week} · capture le vendredi {date}"
+  card_king: ROI
+  card_capitol: CAPITOLE
+  card_frozen_until: Gelé jusqu'au {date}
+  card_frozen_open: Gelé jusqu'à nouvel ordre
+  no_king: Pas encore de Roi
+  decided_at_reset: Décidé à la réinitialisation
+  week_on_hold: KvK en pause
+  pause_frozen: "❄️ **Capitole gelé{name}** : {king} reste Roi jusqu'au {when} ({rel})."
+  pause_frozen_open: "❄️ **Capitole gelé{name}** : {king} reste Roi jusqu'à nouvel ordre."
+  pause_no_king: "👑 **Pas encore de Roi{name}** : le premier événement de Capitole arrive après {when} ({rel})."
+  pause_no_king_open: "👑 **Pas encore de Roi{name}** : la date du premier événement de Capitole n'est pas encore connue."
+  pause_kvk_off: "⏸️ **KvK en pause{name}** : retour {when} ({rel}) avec la semaine Off."
+  pause_kvk_w1: "⏸️ **KvK en pause{name}** : retour {when} ({rel}) avec la semaine 1."
+  pause_kvk_open: "⏸️ **KvK en pause{name}** jusqu'à nouvel ordre."
   sys_capture: "👑 Capture du Capitole — {who}"
   sys_capture_text: "{who} capture le Capitole aujourd'hui."
-  sys_kw: "⚔️ Bataille de Guerre des Royaumes"
-  sys_kw_text: Début à 12:00 GT, se termine généralement vers 14:00 GT.
+  sys_kw: "⚔️ Bataille de la Guerre des Royaumes"
+  sys_kw_text: Début 12:00 GT, généralement terminé vers 14:00 GT.
   sys_rewards_open: "🎁 Récompenses ouvertes"
-  sys_rewards_open_text: La Commémoration du Roi ouvre après l'événement du Capitole.
-  sys_rewards_close: "⌛ Fermeture des récompenses"
-  sys_rewards_close_text: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant cette heure.'
+  sys_rewards_open_text: La Mention du Roi s'ouvre après l'événement du Capitole.
+  sys_rewards_close: "⌛ Récompenses fermées"
+  sys_rewards_close_text: 'Les coffres expirent le mercredi à 00:00 GT : distribuez tout avant cette échéance.'
   rank: Rang n°{rank}
   open_alliance: Ouvrir le calendrier ([{tag}])
   open_full: Ouvrir le calendrier complet

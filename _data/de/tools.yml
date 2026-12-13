@@ -555,24 +555,24 @@ calendar:
   loading: Lade Königreich-Zeitplan...
   load_failed: 'Laden des Kalenders fehlgeschlagen: {error}'
   phase: Phase
-  schedule_title: Königreichskrieg-Zeitplan
+  schedule_title: Zeitplan Königreichskrieg
   loading_cycle: Lade Zyklus-Details...
   badge_closed: Belohnungen geschlossen
   badge_kob_open: König des Kampfes offen
-  badge_awaiting: Warte auf KW-Ergebnis
+  badge_awaiting: Warte auf Ergebnis des Königreichskriegs
   badge_open: Belohnungen offen
-  set2_off_week: Nur Königsbelobigung (kein Königreichskrieg).
+  set2_off_week: Nur Königliche Belobigung (kein Königreichskrieg).
   set2_won: 'Königreichskrieg gewonnen: Belohnung „König des Kampfes“ ebenfalls offen.'
-  set2_lost: 'Königreichskrieg verloren: Nur Königsbelobigung.'
-  set2_pending: Belohnung „König des Kampfes“ bei Sieg im Krieg am Samstag; der König verteilt diese nach dem Ergebnis.
-  rewards_open_until: Belohnungen für {week} offen bis Dienstag 23:59 GT. {set2}
-  rewards_closed: Belohnungen sind geschlossen. Die nächsten öffnen am Freitag gegen 20:00 GT, nach dem Capitol-Event.
-  capitol_holder: CAPITOL-HALTER
-  current_holder: AKTUELLER CAPITOL-HALTER
-  next_holder: NÄCHSTER CAPITOL-HALTER
+  set2_lost: 'Königreichskrieg verloren: Nur Königliche Belobigung.'
+  set2_pending: Belohnung „König des Kampfes“, wenn der Krieg am Samstag gewonnen wird; der König verteilt diese nach dem Ergebnis.
+  rewards_open_until: "{week} Belohnungen offen bis Dienstag 23:59 GT. {set2}"
+  rewards_closed: Belohnungen sind geschlossen. Das nächste Mal offen Freitag gegen 20:00 GT, nach dem Kapitol-Event.
+  capitol_holder: KAPITOL-HALTER
+  current_holder: AKTUELLER KAPIOL-HALTER
+  next_holder: NÄCHSTER KAPITOL-HALTER
   rank: 'Rang #{rank}'
-  rank_override: 'Rang #{rank} (Überschrieben)'
-  rank_override_schedule: 'Rang #{rank} • Überschriebener Zeitplan'
+  rank_override: 'Rang #{rank} (Überschreiben)'
+  rank_override_schedule: 'Rang #{rank} • Überschreibungs-Zeitplan'
   captured_friday: Eingenommen am Freitag
   captures_today: Einnahmen heute
   captures_friday: Einnahmen am Freitag
@@ -586,16 +586,16 @@ calendar:
   garrison_captures: Einnahmen
   garrison_leave_at: Verlassen bei {pct}%
   garrison_to_full: Halten bis 100%
-  cycle_progress: ZYKLUSFORTSCHRITT
+  cycle_progress: ZYKLUS-FORTSCHRITT
   day_of_28: Tag {day} von 28 ({week})
   week_n: Woche {n}
   next_reset: NÄCHSTER RESET (00:00 GT)
-  next_kw: NÄCHSTE KW-SCHLACHT
+  next_kw: NÄCHSTER KÖNIGREIKSKRIEG
   saturday: Samstag
   today: HEUTE
   none_this_week: Keine diese Woche
   upcoming: Bevorstehende Events
-  times_shown: Zeiten werden in {gt} & deiner Ortszeit angezeigt
+  times_shown: Zeiten angezeigt in {gt} & deiner Ortszeit
   gt_label: Game Time (UTC-2)
   view_label: Kalenderansicht
   type_label: Event-Typ
@@ -607,7 +607,7 @@ calendar:
   show_label: Event-Typen anzeigen
   kind_kingdom: Königreich
   kind_alliance: Allianz
-  kind_capitol: Capitol
+  kind_capitol: Kapitol
   this_week: Diese Woche
   last_week: Letzte Woche
   next_week: Nächste Woche
@@ -616,7 +616,40 @@ calendar:
   this_cycle: Dieser Zyklus
   kvk_short: KvK {n}
   off_short: Aus
-  king_unknown: Wird beim Reset entschieden
+  king_unknown: Entscheidung beim Reset
+  badge_hold: KvK pausiert
+  badge_frozen: Kapitol eingefroren
+  badge_no_king: Noch kein König
+  pause_sub_kvk_off: "{name}. Der Königreichskrieg kehrt am {date} mit der Off-Woche zurück."
+  pause_sub_kvk_w1: "{name}. Der Königreichskrieg kehrt am {date} mit Woche 1 zurück."
+  pause_sub_kvk_open: "{name}. Der Königreichskrieg ist bis auf Weiteres pausiert."
+  pause_sub_frozen: "{name}. Das Kapitol ist bis {date} eingefroren."
+  pause_sub_frozen_open: "{name}. Das Kapitol ist bis auf Weiteres eingefroren."
+  pause_sub_no_king: Das erste Kapitol-Event öffnet am {date}.
+  pause_sub_no_king_open: Kein König bis auf Weiteres.
+  king_until: König bis {date}
+  king_label: König
+  capitol_label: Kapitol
+  no_capture: Keine Einnahme
+  first_capture: Erste Einnahme am {date}
+  kw_on_hold_until: Pausiert bis {date}
+  kw_on_hold: Pausiert
+  pause_kvk_title: KvK pausiert · {name}
+  pause_kvk_desc: Keine Kämpfe im Königreichskrieg oder Belohnung „König des Kampfes“. Das Kapitol wechselt wie gewohnt die Besitzer.
+  pause_kvk_desc_frozen: Keine Kämpfe im Königreichskrieg oder Belohnung „König des Kampfes“.
+  pause_frozen_title: Kapitol eingefroren · {who} bleibt König
+  pause_frozen_desc: Keine Einnahme oder Garnison. Der König kann weiterhin Truhen verteilen.
+  pause_no_king_desc: Keine Einnahme und keine Truhen, bis ein König feststeht.
+  pause_until: Bis {date}
+  pause_ongoing: Laufend
+  pause_holds: hält, keine Einnahme
+  pause_until_notice: Bis auf Weiteres
+  pause_stays_king: "{who} bleibt König"
+  pause_keeps_rotating: das Kapitol rotiert weiter
+  pause_cycle_until: "{name} · bis {date}"
+  pause_cycle_open: "{name} · bis auf Weiteres"
+  pause_next: Nächster
+  on_hold_short: Pausiert
   day_today: Heute
   day_tomorrow: Morgen
   day_yesterday: Gestern
@@ -626,14 +659,14 @@ calendar:
   now_line: Jetzt · {time} GT
   local_time: "{time} lokal"
   until: bis {when} GT
-  happening_now: Passiert gerade · endet in {time}
+  happening_now: Findet jetzt statt · endet in {time}
   next_up: Als Nächstes · in {time}
-  dur_m: "{m}m"
-  dur_h: "{h}h"
-  dur_hm: "{h}h {m}m"
-  dur_dh: "{d}d {h}h"
-  ev_capture_title_open: Capitol-Einnahme
-  ev_capture_desc_open: Die Sitze dieses Zyklus werden bei dessen Reset entschieden.
+  dur_m: "{m} Min."
+  dur_h: "{h} Std."
+  dur_hm: "{h} Std. {m} Min."
+  dur_dh: "{d} T. {h} Std."
+  ev_capture_title_open: Kapitol-Einnahme
+  ev_capture_desc_open: Die Sitze dieses Zyklus werden beim Reset entschieden.
   all_day: Ganztägig
   every_2_days: Alle 2 Tage
   weekly: Wöchentlich
@@ -641,17 +674,17 @@ calendar:
   edit: Bearbeiten
   delete: Löschen
   edit_events: Events bearbeiten
-  edit_done: "✓ Bearbeitung beendet"
+  edit_done: "✓ Bearbeiten abgeschlossen"
   add_event: Event hinzufügen
-  ev_capture_title: Capitol-Einnahme — {who}
-  ev_capture_desc: "{who} ({rank}) nimmt das Capitol am Freitag ein."
-  ev_kw_title: Königreichskrieg
-  ev_kw_desc: Startet um 12:00 GT, normalerweise vorbei gegen 14:00 GT. Ein Sieg öffnet die Belohnungstruhen „König des Kampfes“ zusätzlich zur Königsbelobigung.
+  ev_capture_title: Kapitol-Einnahme — {who}
+  ev_capture_desc: "{who} ({rank}) nimmt das Kapitol am Freitag ein."
+  ev_kw_title: Königreichskrieg-Schlacht
+  ev_kw_desc: Startet 12:00 GT, normalerweise gegen 14:00 GT beendet. Ein Sieg öffnet die „König des Kampfes“-Belohnungstruhen zusätzlich zur Königlichen Belobigung.
   ev_open_title: Belohnungen offen — {week}
-  ev_open_desc_kw: Königsbelobigung öffnet nach dem Capitol-Event. Belohnung „König des Kampfes“ folgt bei Sieg im Königreichskrieg am Samstag; der König verteilt diese nach dem Ergebnis.
-  ev_open_desc: Königsbelobigung öffnet nach dem Capitol-Event (kein Königreichskrieg diese Woche).
+  ev_open_desc_kw: Königliche Belobigung öffnet nach dem Kapitol-Event. „König des Kampfes“-Belohnung folgt, wenn der Königreichskrieg am Samstag gewonnen wird; der König verteilt diese nach dem Ergebnis.
+  ev_open_desc: Königliche Belobigung öffnet nach dem Kapitol-Event (kein Königreichskrieg diese Woche).
   ev_close_title: Belohnungen schließen — {week}
-  ev_close_desc: 'Truhen laufen am Mittwoch um 00:00 GT ab: Verteile alles vor diesem Zeitpunkt.'
+  ev_close_desc: 'Truhen verfallen am Mittwoch um 00:00 GT: Verteile alles vorher.'
 calendar_events:
   public_note: 'Events sind nicht privat: Jeder, der den Kalender für deine Allianz öffnet, kann sie lesen. Füge keine Passwörter, Codes oder privaten Links hinzu.'
   reminder_hint: Im Alert-Kanal deiner Allianz gepostet.
@@ -740,66 +773,73 @@ calendar_events:
   removed: Operation entfernt.
 kings_scheduler:
   title: Kapitol-Rotation
-  subtitle: Automatisierter Matchup-Verteidigungs- und Restitutionsplan
+  subtitle: Automatisierter Zeitplan für Matchup-Verteidigung & Rückerstattung
   overrides: 'Überschreibungen: {n}/2'
   loading: Lade Live-Zeitplan...
   off_week: Off-Woche
-  week_fri: Woche {n} Fr
-  boss_window: Boss {n}-Fenster
+  week_fri: Woche {n} Fr.
+  boss_window: Boss {n} Zeitfenster
   kvk_finale: KvK-Finale
   loot_one: "{n} Königstruhe"
   loot_other: "{n} Königstruhen"
   loot_border: 2 Königstruhen + Rahmen
   active: AKTIV
-  buyouts_title: Aktive Kriegszeit-Abfindungs-Restitution
+  overrides_off: 'Überschreibungen: aus'
+  loot_no_kob: Keine „König des Kampfes“-Belohnung
+  loot_frozen: Hält · keine Einnahme
+  no_king: Kein König
+  overrides_held: Überschreibungen sind deaktiviert, während der Königreichskrieg pausiert ist.
+  overrides_held_note: Laufende Kriegsausgleichszahlungen werden weiter ausgezahlt.
+  week_held: 'Der Königreichskrieg pausiert in dieser Woche: keine Überschreibung.'
+  buyouts_title: Aktive Kriegsausgleichszahlung
   buyouts_count: "{n} Aktiv"
   installment: 'Woche {week} Auszahlung:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Reg-Gold"
-  kw_gold: "+{n} KW-Gold"
+  reg_gold: "+{n} Reg. Gold"
+  kw_gold: "+{n} KW Gold"
   paid: BEZAHLT
   pending: AUSSTEHEND
   beneficiary: 'Begünstigter:'
   threat: "(Bedrohung: {threat})"
   red_list: Rote Liste
-  wartime_buyout: Kriegszeit-Abfindung
-  override_title: Zeitplan-Überschreibung deklarieren
-  override_help: Einen gefährlichen Server ausgekundschaftet? Gib die Server-ID des Gegners ein
-  target_week: Ziel-KvK-Woche
+  wartime_buyout: Kriegsausgleich
+  override_title: Zeitplan-Überschreibung erklären
+  override_help: Gefährlichen Server gescoutet? Gib die Server-ID des Gegners ein
+  target_week: Ziel KvK-Woche
   week1_option: Woche 1 Freitag (Boss 2 Matchup)
   week2_option: Woche 2 Freitag (Boss 3 Matchup)
-  opponent: Ausgekundschafteter Gegner (Server)
-  opponent_example: z.B. S94, S77
-  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Verifizierung an die Discord-Führung."
-  dispatch: Überschreibung prüfen & absenden
+  opponent: Gescouteter Gegner (Server)
+  opponent_example: z. B. S94, S77
+  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Überprüfung an die Discord-Führung."
+  dispatch: Überschreibung prüfen & versenden
   already_scheduled: "{who} Keine Verteidigungs-Überschreibung erforderlich."
   defender_scheduled_who: "{ally} ist bereits für Woche {n} geplant."
-  step1: 'Schritt 1: Kalendertausch (0 Truhen-Kosten)'
-  defender_step1_text: "{ally} (die Allianz auf Platz 1) übernimmt {week} zur Königreichsverteidigung gegen {threat}."
+  step1: 'Schritt 1: Kalender-Tausch (0 Truhen-Kosten)'
+  defender_step1_text: "{ally} (die #1 Allianz) übernimmt {week} für die Königreichsverteidigung gegen {threat}."
   week_label: Woche {n}
   opponent_placeholder: "[Gegner]"
   week3_finale: 'Woche 3 Finale:'
   lose_nothing: "{ally} verliert 0 Truhen. {wlo} verliert 0 Truhen."
-  step2: 'Schritt 2: Kriegszeit-Abfindung (2-Raten-Restitution)'
-  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits getauscht, also setzt {ally} aus und erhält eine Abfindung mit Truhen:'
+  step2: 'Schritt 2: Kriegsausgleich (Rückerstattung in 2 Raten)'
+  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits getauscht, daher setzt {ally} aus und erhält einen Ausgleich mit Truhen:'
   second_override: zweite Verteidigungs-Überschreibung
   distribution: 'Woche {n} Verteilung:'
-  plus_gold: "+1 Reguläres Gold & +1 KW-Gold an [{tag}]"
+  plus_gold: "+1 Reg. Gold & +1 KW Gold an [{tag}]"
   buyout_perks: "{ally} verliert 2 Königstruhen, gewinnt 4 Goldtruhen. {wlo} gewinnt 2 Königstruhen, verliert 4 Goldtruhen."
-  proposal_buyout: Kriegszeit-Abfindung deklarieren
-  proposal_swap: Verteidigungstausch deklarieren
+  proposal_buyout: Kriegsausgleich erklären
+  proposal_swap: Verteidigungstausch erklären
   defender_sum_second: "{ally} 2. Verteidigungs-Überschreibung"
   defender_sum_first: "{ally} 1. Verteidigungs-Überschreibung"
   sum_vs: Woche {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Kriegszeit-Abfindung ausgestellt"
+  sum_buyout_issued: "[{tag}] Kriegsausgleich ausgegeben"
   sum_four_gold: 4 Goldtruhen insgesamt
   sum_installment: 'Rate {i} (W{week}):'
-  sum_installment_chests: 1 Reg-Gold + 1 KW-Gold
-  sum_swap: Kalendertausch
+  sum_installment_chests: 1 Reg. Gold + 1 KW Gold
+  sum_swap: Kalender-Tausch
   defender_sum_swap_text: "{ally} übernimmt W{n} Freitag"
-  sum_promoted: "[{tag}] Befördert zum Woche 3 Finale"
-  sum_promoted_text: "(2 Königstruhen + Buff-Gegenstand)"
-  defender_sum_cost: "{ally} Allianztruhen-Kosten: 0"
+  sum_promoted: "[{tag}] Zum Woche 3 Finale befördert"
+  sum_promoted_text: "(2 Königstruhen + Buff-Item)"
+  defender_sum_cost: "{ally} Allianz-Truhen-Kosten: 0"
 rewards_planner:
   host_week: Aktive Hosting-Woche
   planner_mode: Planer-Modus
@@ -1698,6 +1738,45 @@ migration:
   map_confirm_unknown: Karte von {name}s Server öffnen und sie bei {x}, {y} zeigen?
   map_confirm_note: Die Mitglieder ihrer Allianz werden ebenfalls angezeigt. Das Suchen einer Allianz verbraucht eine der täglichen freigegebenen Suchanfragen, es sei denn, jemand anderes hat es heute bereits getan.
   map_ok: Karte öffnen
+season_pauses:
+  title: Saisonpausen
+  help: Zwischen Saisons kann der Königreichskrieg pausiert und der König eingefroren werden. Plane es hier und der Kalender, Erinnerungen sowie Discord folgen.
+  none: Keine Pausen geplant.
+  new: Pause planen
+  starts: Startet
+  name: Name
+  name_placeholder: z. B. Saison 3 Pause
+  kvk: Königreichskrieg pausiert
+  kvk_help: Keine Schlachten, Erinnerungen, Ergebnis-Buttons oder „König des Kampfes“-Belohnung. Keine Verteidigungs-Überschreibungen oder neue Ausgleiche; bereits vereinbarte Ausgleiche werden weiter gezahlt.
+  capitol: Kapitol eingefroren
+  capitol_help: 'Der König behält das Kapitol: keine Einnahme und keine Garnison. Belohnungstruhen gibt es nur, wenn ein König existiert.'
+  ends: Endet
+  ends_monday: Endet (ein Montag)
+  open: Bis auf Weiteres
+  resumes: Kehrt zurück als
+  resume_off: Off-Woche
+  resume_w1: Woche 1
+  king: König
+  king_current: "[{tag}] (hält es aktuell)"
+  no_king: Noch kein König
+  save: Speichern
+  cancel: Abbrechen
+  edit: Bearbeiten
+  end_now: Jetzt beenden
+  remove: Entfernen
+  end_confirm: "„{name}“ jetzt beenden? Das Kapitol-Einfrieren endet heute und der Königreichskrieg kehrt am {monday} zurück."
+  remove_confirm: "„{name}“ entfernen? Es hat noch nicht begonnen."
+  saved: Pause gespeichert.
+  ended: Pause beendet.
+  removed: Pause entfernt.
+  row_under_way: läuft
+  row_starts: startet {date}
+  row_kvk: KvK pausiert bis {date}
+  row_kvk_open: KvK pausiert bis auf Weiteres
+  back_as_off: kehrt als Off-Woche zurück
+  back_as_w1: kehrt als Woche 1 zurück
+  row_capitol: Kapitol eingefroren bis {date}
+  row_capitol_open: Kapitol eingefroren bis auf Weiteres
 activity:
   page_title: Discord-Portal
   sub_steward: Steward-Portal

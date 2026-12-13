@@ -165,16 +165,17 @@ api_alliance_images:
   nothing_to_remove: Kaldırılacak bir görsel yok.
   removed: Görsel kaldırıldı.
 api_proposals:
-  login_required: Öneri göndermek için lütfen tekrar Discord ile giriş yapın.
-  leaders_only: Önerileri yalnızca R4 ve R5 liderleri gönderebilir.
-  limit_check_failed: Günlük öneri limiti şu anda kontrol edilemedi. Lütfen bir dakika sonra tekrar deneyin.
-  daily_limit: 'Günlük limite ulaşıldı: 24 saat içinde {max} öneri. Bir sonrakini {when} sonrasında gönderebilirsiniz.'
-  too_large: Öneri çok uzun.
-  notes_limit: Notlar 500 karakter ile sınırlıdır.
+  login_required: Teklif göndermek için lütfen Discord ile tekrar giriş yapın.
+  leaders_only: Teklifleri yalnızca R4 ve R5 liderleri gönderebilir.
+  limit_check_failed: Günlük teklif limiti şu anda kontrol edilemedi. Lütfen bir dakika sonra tekrar deneyin.
+  daily_limit: 'Günlük limit aşıldı: 24 saatte {max} teklif. Bir sonrakini {when} tarihinden sonra gönderebilirsiniz.'
+  too_large: Teklif çok büyük.
+  notes_limit: Notlar 500 karakterle sınırlıdır.
   image_too_large: Harita görseli çok büyük.
   pool_limits: 'Havuz limitleri aşıldı: Altın {gold}/{gold_max}, Mor {purple}/{purple_max}, Mavi {blue}/{blue_max}'
-  no_changes: Herhangi bir değişiklik belirtilmedi.
+  no_changes: Herhangi bir değişiklik girilmedi.
   week_and_threat: Hedef hafta ve tehdit sunucusu gereklidir.
+  kvk_on_hold: 'Krallık Savaşı sezon molası nedeniyle beklemede: geri dönene kadar savunma değişiklikleri yapılamaz.'
 api_events:
   optin_global: 'Katılım bir ittifakın kendi kanalı içindir: önce ittifakınızın etkinliklerine geçiş yapın.'
   optin_no_alliance: İttifakınız henüz haritada değil, bu yüzden hatırlatıcı alacak bir yeri yok.
@@ -217,51 +218,69 @@ bot_common:
   steward_only_kw: "⛔ **Erişim Engellendi:** Sadece görevli Krallık Yöneticileri Krallık Savaşı sonucunu kaydedebilir."
 bot_garrison:
   title: "⚔️ Capitol garnizonu"
-  live: "🔴 **Şu an yayında**"
-  starts: "{when} başlayacak"
+  live: "🔴 **Şu an aktif**"
+  starts: "{when} tarihinde başlar"
   you: " (siz)"
   captures: " · 👑 ele geçirir"
-  now: " · **şu an ~{pct}%**, {when} sona eriyor"
-  leave_at: "{pct}% seviyesinde bırak"
+  now: " · **şu an ~{pct}%**, {when} tarihinde biter"
+  leave_at: "{pct}% seviyesinde ayrıl"
   to_full: "%100'e kadar tut"
-  updated: '_Güncellendi: {when} · zaman diliminizde_'
+  updated: _Güncellendi {when} · zaman diliminizdeki saat_
   refresh: Yenile
   open_calendar: Takvimi aç
-  none: Şu an devam eden bir Capitol etkinliği yok. Bir sonraki {when} ({rel}) başlayacak.
-  unknown: 'Garnizon sırası henüz bilinmiyor: İlk 4 sıra eksik. Lütfen daha sonra tekrar deneyin.'
+  none: Şu an devam eden bir Capitol etkinliği yok. Bir sonraki {when} ({rel}) tarihinde başlayacak.
+  unknown: 'Garnizon sırası henüz belli değil: ilk 4 sıralama eksik. Daha sonra tekrar deneyin.'
+  frozen: "❄️ Capitol donduruldu: {king} {when} ({rel}) tarihine kadar Kral olarak kalacak. O tarihe kadar Capitol etkinliği yok."
+  frozen_open: "❄️ Capitol donduruldu: {king} bir sonraki bildirime kadar Kral olarak kalacak. O zamana kadar Capitol etkinliği yok."
+  no_king: "👑 Henüz Kral yok. İlk Capitol etkinliği {when} ({rel}) tarihinden sonra gerçekleşecek."
+  no_king_open: "👑 Henüz Kral yok. İlk Capitol etkinliğinin tarihi henüz belli değil."
 bot_calendar:
   no_alliance: "⚠️ İttifakınız tespit edilemedi. Bu komutu kayıtlı ittifak sunucunuzda çalıştırın veya NAP sunucusunda ittifak rolüne sahip olduğunuzdan emin olun."
-  manage_moved: 'Etkinlik yönetimi web sitesine taşındı: takvim sayfasında Discord ile giriş yapın, ardından **Etkinlik ekle** özelliğini kullanın. R4 ve R5''ler kendi ittifaklarının etkinliklerini; Yöneticiler ise sunucu genelindekileri yönetir.'
+  manage_moved: 'Etkinlik yönetimi web sitesine taşındı: takvim sayfasında Discord ile giriş yapın ve **Etkinlik ekle** özelliğini kullanın. R4 ve R5 kendi ittifaklarının etkinliklerini; Görevliler ise tüm sunucudaki etkinlikleri yönetebilir.'
   manage_button: Takvimi aç
-  alliance_today: "🛡️ [{tag}] bugün gerçekleşecek etkinlikler"
-  kingdom_today: "🏰 Krallık bugün gerçekleşecek etkinlikler"
-  today_none: Bugün bir etkinlik yok.
-  today_count: Bugün {count} etkinlik, {from} ile {to} arasında (Game Time günü).
+  alliance_today: "🛡️ [{tag}] bugünkü etkinlikler"
+  kingdom_today: "🏰 Bugünkü krallık etkinlikleri"
+  today_none: Bugün planlanan bir etkinlik yok.
+  today_count: Bugün {count} etkinlik, {from} ile {to} arasında (Oyun Zamanı günü).
   next_up: 'Sırada: **{title}** {when}'
-  nothing_soon: Önümüzdeki iki hafta içinde hiçbir etkinlik planlanmamış.
+  nothing_soon: Önümüzdeki iki hafta içinde planlanan bir etkinlik yok.
   more_events: Takvimde {count} etkinlik daha var
   all_day: Tüm gün
   starts_in: "{time}, {relative}"
-  started: "{time} ({relative} önce başladı)"
+  started: "{time} (başladı {relative})"
   ends: "{time} saatine kadar"
-  card_current: MEVCUT BAŞKENT SAHİBİ
-  card_this_week: BU HAFTAKİ BAŞKENT SAHİBİ
-  card_next: SIRADAKİ BAŞKENT SAHİBİ
+  card_current: MEVCUT CAPITOL HAKİMİ
+  card_this_week: BU HAFTAKİ CAPITOL HAKİMİ
+  card_next: SIRADAKİ CAPITOL HAKİMİ
   card_captured: Cuma günü ele geçirildi
-  card_captures_today: Başkenti bugün ele geçiriyor
-  card_captures: Cuma günü ele geçiriyor, {date}
-  card_next_line: "{week} · Cuma günü ele geçiriyor {date}"
-  sys_capture: "👑 Başkent Ele Geçirme — {who}"
-  sys_capture_text: "{who} bugün başkenti ele geçiriyor."
+  card_captures_today: Bugün Capitol'ü ele geçiriyor
+  card_captures: Cuma günü ele geçirir, {date}
+  card_next_line: "{week} · Cuma günü ele geçirir {date}"
+  card_king: KRAL
+  card_capitol: CAPITOL
+  card_frozen_until: "{date} tarihine kadar donduruldu"
+  card_frozen_open: Bildirime kadar donduruldu
+  no_king: Henüz Kral yok
+  decided_at_reset: Sıfırlamada belirlenir
+  week_on_hold: KvK beklemede
+  pause_frozen: "❄️ **Capitol donduruldu{name}**: {king} {when} ({rel}) tarihine kadar Kral olarak kalacak."
+  pause_frozen_open: "❄️ **Capitol donduruldu{name}**: {king} bir sonraki bildirime kadar Kral olarak kalacak."
+  pause_no_king: "👑 **Henüz Kral yok{name}**: ilk Capitol etkinliği {when} ({rel}) tarihinden sonra gerçekleşecek."
+  pause_no_king_open: "👑 **Henüz Kral yok{name}**: ilk Capitol etkinliğinin tarihi henüz belli değil."
+  pause_kvk_off: "⏸️ **KvK beklemede{name}**: {when} ({rel}) tarihinde Off-Week ile geri dönüyor."
+  pause_kvk_w1: "⏸️ **KvK beklemede{name}**: {when} ({rel}) tarihinde 1. Hafta ile geri dönüyor."
+  pause_kvk_open: "⏸️ **KvK beklemede{name}** bir sonraki bildirime kadar."
+  sys_capture: "👑 Capitol Ele Geçirme — {who}"
+  sys_capture_text: "{who} bugün Capitol'ü ele geçiriyor."
   sys_kw: "⚔️ Krallık Savaşı"
   sys_kw_text: 12:00 GT'de başlar, genellikle 14:00 GT civarında biter.
   sys_rewards_open: "🎁 Ödüller açıldı"
-  sys_rewards_open_text: Kral'ın Takdir Belgesi başkent etkinliğinden sonra açılır.
+  sys_rewards_open_text: Kralın Takdiri ödülleri Capitol etkinliğinden sonra açılır.
   sys_rewards_close: "⌛ Ödüller kapanıyor"
-  sys_rewards_close_text: 'Sandıkların süresi Çarşamba 00:00 GT''de dolar: o zamandan önce hepsini dağıtın.'
+  sys_rewards_close_text: 'Sandıkların süresi Çarşamba 00:00 GT''de dolar: her şeyi o zamandan önce dağıtın.'
   rank: 'Sıra #{rank}'
   open_alliance: Takvimi Aç ([{tag}])
-  open_full: Tam Takvimi Aç
+  open_full: Tüm Takvimi Aç
 bot_map:
   failed: "⚠️ Harita önizlemesi oluşturulamadı."
   level_title: "🏰 Last Asylum: Bölge Seviyeleri"

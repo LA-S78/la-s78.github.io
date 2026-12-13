@@ -2,64 +2,73 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Dein Aussehen konnte gerade nicht in deinem Konto gespeichert werden. Versuche es in einer Minute noch einmal.
-  caravan_key_r5: Nur der R5 der Allianz (oder ein Steward) kann den Synchronisierungsschlüssel erstellen oder widerrufen.
-  sheet_link_needed: Füge zuerst den Google-Tabellen-Link deiner Allianz ein.
-  alliance_changed: Deine Allianz hat sich auf der Seite geändert, seit du dich angemeldet hast. Melde dich erneut mit Discord an, um fortzufahren.
+  appearance_save_failed: Dein Aussehen konnte gerade nicht in deinem Account gespeichert werden. Versuche es in einer Minute noch einmal.
+  caravan_key_r5: Nur der R5 der Allianz (oder ein Steward) kann den Sync-Key für das Sheet erstellen oder widerrufen.
+  sheet_link_needed: Füge zuerst den Link zum Google Sheet deiner Allianz ein.
+  alliance_changed: Deine Allianz auf der Seite hat sich seit deinem letzten Login geändert. Melde dich erneut mit Discord an, um fortzufahren.
   rename_unknown: Diese Allianz ist nicht mehr auf der Karte. Lade die Seite neu.
-  rename_bad_tag: 'Gib das neue Tag so ein, wie es im Spiel ist: bis zu 12 Zeichen, keine Leerzeichen, Doppelpunkte, Klammern oder Schrägstriche.'
+  rename_bad_tag: 'Gib das neue Tag genau so ein, wie es im Spiel erscheint: bis zu 12 Zeichen, keine Leerzeichen, Doppelpunkte, Klammern oder Schrägstriche.'
   rename_same: Das ist bereits das aktuelle Tag.
-  rename_taken: "[{tag}] hat bereits dieses Tag. Um Tags zwischen zwei Allianzen zu tauschen, verwende die Tauschfunktion."
-  rename_fixed: "[{tag}] kann hier noch nicht umbenannt werden: Das Tag ist Teil des Website-Codes. Bitte zuerst um eine Code-Änderung."
-  rename_not_moved: 'Für das Umbenennen müssen zuerst alle Lager auf Allianz-IDs verschoben werden (derzeit noch nach Tag: {stores}).'
+  rename_taken: "[{tag}] hat bereits dieses Tag. Um Tags zwischen zwei Allianzen zu tauschen, verwende den Tausch-Befehl."
+  rename_fixed: "[{tag}] kann hier noch nicht umbenannt werden: das Tag ist Teil des Website-Codes. Bitte zuerst um eine Code-Änderung."
+  rename_not_moved: 'Für die Umbenennung müssen zuerst alle Lager auf Allianz-IDs verschoben werden (derzeit noch nach Tag: {stores}).'
   retire_on_map: Nur eine Allianz, die von der Karte entfernt wurde (im Allianz-Planer), kann in den Ruhestand versetzt werden.
-  tidy_not_moved: 'Für das Aufräumen müssen zuerst alle Lager auf Allianz-IDs verschoben werden (derzeit noch nach Tag: {stores}).'
-  pending_gone: Diese Allianz wurde bereits beantwortet.
+  tidy_not_moved: 'Das Aufräumen erfordert, dass zuerst alle Lager auf Allianz-IDs verschoben wurden (derzeit noch nach Tag: {stores}).'
+  pending_gone: Diese Allianz wurde bereits bearbeitet.
   stewards_only: Nur Stewards können die Steward-Tools verwenden.
-  lookups_used: Die heutigen Spielerabfragen sind aufgebraucht. Sie werden beim täglichen Reset (00:00 GT) zurückgesetzt.
+  pause_name: Gib der Pause einen Namen.
+  pause_parts: Wähle KvK pausiert, Capitol eingefroren oder beides.
+  pause_dates: 'Überprüfe die Daten: Jedes Ende muss nach dem Start liegen und darf nicht in der Vergangenheit liegen.'
+  pause_start: Eine Pause kann nicht in der Vergangenheit beginnen, und eine laufende Pause behält ihr Startdatum.
+  pause_monday: 'Der Königreichskrieg kehrt an einem Montag zurück: Wähle einen Montag als Ende.'
+  pause_king: Dieser König ist keine Allianz auf der Karte.
+  pause_overlap: Eine andere Pause überschneidet sich mit diesen Daten. Immer nur eine Pause gleichzeitig.
+  pause_gone: Diese Pause existiert nicht mehr. Lade die Seite neu.
+  pause_over: Diese Pause ist vorbei und kann daher nicht mehr geändert werden.
+  lookups_used: Die heutigen Spieler-Abfragen sind aufgebraucht. Sie beginnen wieder beim täglichen Reset (00:00 GT).
   player_not_found: Kein Spieler hat diese ID.
-  player_unavailable: Das Spiel konnte nicht erreicht werden. Versuche es in ein paar Minuten erneut.
-  positions_leaders_only: Nur die R4s und R5s (sowie Stewards) deiner Allianz können Mitglieder auf der Karte sehen.
-  positions_unavailable: Mitgliederpositionen können derzeit nicht geladen werden. Versuche es in ein paar Minuten erneut.
-  links_used: Die heutigen Allianz-Links sind aufgebraucht. Sie werden beim täglichen Reset (00:00 GT) zurückgesetzt.
-  relink_none: Für diese Allianz gibt es nichts mehr neu zu verknüpfen.
-  link_bad: Wähle eine Allianz und gib das Tag ein, das sie aktuell im Spiel verwendet.
-  link_same: Das ist das Tag, das die Seite bereits verwendet.
-  link_taken: "{tag} gehört bereits zu einer anderen Allianz auf der Seite."
+  player_unavailable: Das Spiel konnte nicht erreicht werden. Versuche es in wenigen Minuten noch einmal.
+  positions_leaders_only: Nur R4s und R5s (und Stewards) deiner Allianz können die Mitglieder auf der Karte sehen.
+  positions_unavailable: Die Positionen der Mitglieder können gerade nicht geladen werden. Versuche es in wenigen Minuten noch einmal.
+  links_used: Die heutigen Allianz-Links sind aufgebraucht. Sie beginnen wieder beim täglichen Reset (00:00 GT).
+  relink_none: Es gibt für diese Allianz nichts mehr neu zu verknüpfen.
+  link_bad: Wähle eine Allianz aus und gib das Tag ein, das sie aktuell im Spiel verwendet.
+  link_same: Das ist bereits das auf der Seite verwendete Tag.
+  link_taken: "{tag} gehört bereits einer anderen Allianz auf der Seite."
   link_not_found: Das Spiel hat keine Allianz mit dem Tag {tag} (Groß-/Kleinschreibung beachten).
-  positions_used: Die heutigen Kartenaktualisierungen sind aufgebraucht. Sie werden beim täglichen Reset (00:00 GT) zurückgesetzt.
-  positions_wait: Die Karte wurde gerade erst aktualisiert. Versuche es in {minutes} Min. erneut.
-  refresh_limit: Keine Roster-Aktualisierungen mehr für heute. Sie werden beim täglichen Reset (00:00 GT) zurückgesetzt.
-  refresh_wait: Das Roster wurde gerade erst aktualisiert. Versuche es in {n} Min. erneut.
-  refresh_failed: Das Spiel konnte nicht erreicht werden. Versuche es in ein paar Minuten erneut.
-  signed_out: Melde dich mit Discord an (oben rechts), um dein Allianz-Dashboard zu sehen.
+  positions_used: Die heutigen Karten-Aktualisierungen sind aufgebraucht. Sie beginnen wieder beim täglichen Reset (00:00 GT).
+  positions_wait: Die Karte wurde vor Kurzem aktualisiert. Versuche es in {minutes} Min. erneut.
+  refresh_limit: Keine Kader-Aktualisierungen mehr für heute. Sie beginnen wieder beim täglichen Reset (00:00 GT).
+  refresh_wait: Der Kader wurde vor Kurzem aktualisiert. Versuche es in {n} Min. erneut.
+  refresh_failed: Das Spiel konnte nicht erreicht werden. Versuche es in wenigen Minuten noch einmal.
+  signed_out: Melde dich mit Discord (oben rechts) an, um dein Allianz-Dashboard zu sehen.
   load_failed: 'Dashboard konnte nicht geladen werden: {reason}'
-  no_alliance: Wir konnten nicht feststellen, in welcher Allianz du bist. Die Seite ermittelt dies über deine Allianz-Rolle im NAP Discord-Server. Bitte die Führung deiner Allianz oder einen Steward um die Rolle und verwende dann „Zugriff aktualisieren“ in deiner Kontokarte (oben rechts).
+  no_alliance: Wir konnten deine Allianz nicht ermitteln. Die Seite erkennt sie anhand deiner Allianz-Rolle im NAP Discord-Server. Bitte die Führung deiner Allianz oder einen Steward um die Rolle und verwende dann „Zugriff aktualisieren“ in deiner Account-Karte (oben rechts).
   alliance_unknown: Diese Allianz ist nicht mehr auf der Karte. Lade die Seite neu und wähle sie erneut aus.
   name_bad: Gib zuerst den Namen der Allianz ein.
-  leaders_only: Nur die R4s und R5s deiner Allianz können das Dashboard ändern.
+  leaders_only: Nur R4s und R5s deiner Allianz können das Dashboard ändern.
   chart_removed: Dieses Diagramm wurde entfernt.
   chart_already_removed: Dieses Diagramm wurde bereits entfernt.
-  not_linked: Dieses Diagramm ist nicht mit einer Google-Tabelle oder einem Dokument verknüpft.
+  not_linked: Dieses Diagramm ist nicht mit einem Google Sheet oder Doc verknüpft.
   unknown_change: Unbekannte Änderung.
   save_failed: 'Speichern fehlgeschlagen: {reason}'
-  r5_only_nominate: Nur dein R5 kann hier die Nominierungsseite öffnen. Nutze /nominate in Discord.
-  rewards_closed: Belohnungen sind bis {when} geschlossen.
-  no_rank: "[{tag}] hat keinen Rang in der Rangliste."
+  r5_only_nominate: Nur dein R5 kann hier die Nominierungsseite öffnen. Führe /nominate in Discord aus.
+  rewards_closed: Belohnungen sind geschlossen bis {when}.
+  no_rank: "[{tag}] hat keinen Rang in der Bestenliste."
   choose_type: Wähle einen Diagramm- oder Tabellentyp.
   title_needed: Gib dem Diagramm oder der Tabelle einen Titel.
   too_many_columns: Maximal {max} Spalten (diese Tabelle hat {count}).
   too_many_rows: Maximal {max} Zeilen (diese Tabelle hat {count}).
   column_name: Spalte {n}
   paste_first: Füge zuerst eine Tabelle ein (eine Kopfzeile, dann die Daten).
-  no_data_rows: Die Tabelle hat unter ihrer Kopfzeile keine Datenzeilen.
-  needs_numbers: Ein Diagramm benötigt eine Spalte mit Zahlen zur Anzeige.
-  needs_target: 'Ein Fortschrittsdiagramm benötigt ein Ziel: eine Zahl oder eine Spalte mit Zielwerten.'
+  no_data_rows: Die Tabelle hat unter der Kopfzeile keine Datenzeilen.
+  needs_numbers: Ein Diagramm benötigt eine Spalte mit Zahlen zur Darstellung.
+  needs_target: 'Ein Fortschrittsdiagramm benötigt ein Ziel: eine Zahl oder eine Spalte mit Zielen.'
   too_many_widgets: Maximal {max} Diagramme und Tabellen pro Allianz.
-  sheet_unusable: 'Die Daten der Tabelle können nicht verwendet werden: {reason}'
-  too_big: Das würde dieses Dashboard zu groß machen ({size} KB von {max} KB). Verwende weniger Zeilen oder entferne eine Tabelle.
+  sheet_unusable: 'Die Daten des Sheets können nicht verwendet werden: {reason}'
+  too_big: Das würde das Dashboard zu groß machen ({size} KB von {max} KB). Verwende weniger Zeilen oder entferne eine Tabelle.
   player_name_needed: Gib einen Spielernamen ein.
-  time_format: Zeiten werden in Game Time angegeben, z. B. 18:00 (oder lass sie leer).
+  time_format: Zeiten folgen der Game Time wie 18:00 (oder lass sie leer).
   start_time_needed: Gib auch die Startzeit an (oder lass beide leer).
   rotor_full: Maximal {max} Spieler im Rotor.
   already_in_rotor: "{name} ist bereits im Rotor."
@@ -167,14 +176,15 @@ api_alliance_images:
 api_proposals:
   login_required: Bitte melde dich erneut mit Discord an, um Vorschläge zu senden.
   leaders_only: Nur R4- und R5-Anführer können Vorschläge senden.
-  limit_check_failed: Das tägliche Vorschlagslimit konnte nicht überprüft werden. Bitte versuche es in einer Minute erneut.
+  limit_check_failed: Das tägliche Vorschlagslimit konnte gerade nicht geprüft werden. Bitte versuche es in einer Minute erneut.
   daily_limit: 'Tägliches Limit erreicht: {max} Vorschläge pro 24 Stunden. Du kannst den nächsten nach {when} senden.'
-  too_large: Der Vorschlag ist zu groß.
+  too_large: Vorschlag ist zu groß.
   notes_limit: Notizen sind auf 500 Zeichen begrenzt.
   image_too_large: Kartenbild ist zu groß.
   pool_limits: 'Pool-Limits überschritten: Gold {gold}/{gold_max}, Lila {purple}/{purple_max}, Blau {blue}/{blue_max}'
   no_changes: Keine Änderungen angegeben.
   week_and_threat: Zielwoche und Bedrohungsserver sind erforderlich.
+  kvk_on_hold: 'Der Königreichskrieg pausiert wegen einer Saisonpause: keine Verteidigungs-Überschreibungen bis er zurück ist.'
 api_events:
   optin_global: 'Die Teilnahme gilt für den eigenen Kanal der Allianz: Wechsle zuerst zu den Events deiner Allianz.'
   optin_no_alliance: Deine Allianz ist noch nicht auf der Karte, daher gibt es keinen Ort für Erinnerungen.
@@ -216,52 +226,70 @@ bot_common:
   leaders_denied: "⛔ **Zugriff verweigert:** Nur Mitglieder mit **@R5** oder Führungsrollen ({roles}) können Events für **[{tag}]** verwalten."
   steward_only_kw: "⛔ **Zugriff verweigert:** Nur designierte Königreichsverwalter können das Ergebnis vom Königreichskrieg erfassen."
 bot_garrison:
-  title: "⚔️ Kapitol-Garnison"
-  live: "🔴 **Läuft jetzt**"
+  title: "⚔️ Capitol-Garnison"
+  live: "🔴 **Jetzt live**"
   starts: Startet {when}
   you: " (du)"
-  captures: " · 👑 erobert"
+  captures: " · 👑 Eroberungen"
   now: " · **jetzt ~{pct}%**, endet {when}"
-  leave_at: bei {pct}% verlassen
+  leave_at: verlassen bei {pct}%
   to_full: halten bis 100%
   updated: _Aktualisiert {when} · Zeiten in deiner Zeitzone_
   refresh: Aktualisieren
   open_calendar: Kalender öffnen
-  none: Derzeit kein Kapitol-Event. Das nächste startet {when} ({rel}).
-  unknown: 'Die Garnisonsreihenfolge ist noch nicht bekannt: Die Top 4 Ränge fehlen. Versuche es später erneut.'
+  none: Kein aktuelles Capitol-Event. Das nächste beginnt {when} ({rel}).
+  unknown: 'Der Garnisonsbefehl ist noch unbekannt: Die Top-4-Ränge fehlen. Versuche es später erneut.'
+  frozen: "❄️ Das Capitol ist eingefroren: {king} bleibt König bis {when} ({rel}). Bis dahin kein Capitol-Event."
+  frozen_open: "❄️ Das Capitol ist eingefroren: {king} bleibt König bis auf Weiteres. Bis dahin kein Capitol-Event."
+  no_king: "👑 Noch kein König. Das erste Capitol-Event findet nach {when} ({rel}) statt."
+  no_king_open: "👑 Noch kein König. Das Datum für das erste Capitol-Event ist noch nicht bekannt."
 bot_calendar:
-  no_alliance: "⚠️ Deine Allianz konnte nicht erkannt werden. Führe diesen Befehl in deinem registrierten Allianz-Server aus oder stelle sicher, dass du deine Allianz-Rolle im NAP-Server hast."
-  manage_moved: 'Die Verwaltung von Events erfolgt jetzt über die Website: Melde dich auf der Kalender-Seite mit Discord an und verwende dann **Event hinzufügen**. R4 und R5 verwalten die Events ihrer Allianz; Stewards auch serverweite Events.'
+  no_alliance: "⚠️ Allianz konnte nicht erkannt werden. Führe diesen Befehl auf dem Server deiner registrierten Allianz aus oder stelle sicher, dass du die Allianz-Rolle im NAP-Server hast."
+  manage_moved: 'Die Eventverwaltung wurde auf die Website verschoben: Melde dich auf der Kalenderseite mit Discord an und verwende dann **Event hinzufügen**. R4 und R5 verwalten die Events ihrer Allianz; Stewards auch serverweite Events.'
   manage_button: Kalender öffnen
   alliance_today: "🛡️ [{tag}] Events heute"
   kingdom_today: "🏰 Königreich-Events heute"
-  today_none: Heute ist nichts geplant.
+  today_none: Heute liegt nichts an.
   today_count: "{count} heute, von {from} bis {to} (Game Time Tag)."
   next_up: 'Nächstes: **{title}** {when}'
-  nothing_soon: Für die nächsten zwei Wochen ist nichts geplant.
+  nothing_soon: In den nächsten zwei Wochen ist nichts geplant.
   more_events: "+{count} weitere im Kalender"
   all_day: Ganztägig
   starts_in: "{time}, {relative}"
   started: "{time} (begann {relative})"
   ends: bis {time}
-  card_current: AKTUELLER KAPITOL-HALTER
-  card_this_week: KAPITOL-HALTER DIESER WOCHE
-  card_next: NÄCHSTER KAPITOL-HALTER
-  card_captured: Eingenommen am Freitag
-  card_captures_today: Nimmt heute das Kapitol ein
-  card_captures: Nimmt es am Freitag, {date} ein
-  card_next_line: "{week} · nimmt es am Freitag, {date} ein"
-  sys_capture: "👑 Kapitol-Einnahme — {who}"
-  sys_capture_text: "{who} nimmt heute das Kapitol ein."
-  sys_kw: "⚔️ Königreichskrieg-Schlacht"
-  sys_kw_text: Beginnt um 12:00 GT, normalerweise gegen 14:00 GT beendet.
-  sys_rewards_open: "🎁 Belohnungen verfügbar"
-  sys_rewards_open_text: Die Königliche Empfehlung öffnet nach dem Kapitol-Event.
+  card_current: AKTUELLER CAPITOL-HALTER
+  card_this_week: CAPITOL-HALTER DIESER WOCHE
+  card_next: NÄCHSTER CAPITOL-HALTER
+  card_captured: Erobert am Freitag
+  card_captures_today: Erobert heute das Capitol
+  card_captures: Erobert am Freitag, {date}
+  card_next_line: "{week} · erobert Freitag {date}"
+  card_king: KÖNIG
+  card_capitol: CAPITOL
+  card_frozen_until: Eingefroren bis {date}
+  card_frozen_open: Eingefroren bis auf Weiteres
+  no_king: Noch kein König
+  decided_at_reset: Entscheidung beim Reset
+  week_on_hold: KvK pausiert
+  pause_frozen: "❄️ **Capitol eingefroren{name}**: {king} bleibt König bis {when} ({rel})."
+  pause_frozen_open: "❄️ **Capitol eingefroren{name}**: {king} bleibt König bis auf Weiteres."
+  pause_no_king: "👑 **Noch kein König{name}**: das erste Capitol-Event findet nach {when} ({rel}) statt."
+  pause_no_king_open: "👑 **Noch kein König{name}**: das Datum für das erste Capitol-Event ist noch nicht bekannt."
+  pause_kvk_off: "⏸️ **KvK pausiert{name}**: zurück {when} ({rel}) mit der Off-Week."
+  pause_kvk_w1: "⏸️ **KvK pausiert{name}**: zurück {when} ({rel}) mit Woche 1."
+  pause_kvk_open: "⏸️ **KvK pausiert{name}** bis auf Weiteres."
+  sys_capture: "👑 Capitol-Eroberung — {who}"
+  sys_capture_text: "{who} erobert heute das Capitol."
+  sys_kw: "⚔️ Schlacht: Königreichskrieg"
+  sys_kw_text: Start 12:00 GT, normalerweise gegen 14:00 GT beendet.
+  sys_rewards_open: "🎁 Belohnungen offen"
+  sys_rewards_open_text: Die Königliche Belobigung öffnet nach dem Capitol-Event.
   sys_rewards_close: "⌛ Belohnungen schließen"
-  sys_rewards_close_text: 'Truhen laufen am Mittwoch um 00:00 GT ab: Verteile vorher alles.'
+  sys_rewards_close_text: 'Truhen verfallen am Mittwoch um 00:00 GT: verteile alles davor.'
   rank: 'Rang #{rank}'
   open_alliance: Kalender öffnen ([{tag}])
-  open_full: Vollen Kalender öffnen
+  open_full: Vollständigen Kalender öffnen
 bot_map:
   failed: "⚠️ Karten-Vorschau konnte nicht generiert werden."
   level_title: "🏰 Last Asylum: Gebietslevel"

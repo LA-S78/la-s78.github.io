@@ -561,15 +561,15 @@ calendar:
   badge_kob_open: Savaş Kralı açık
   badge_awaiting: KS sonucu bekleniyor
   badge_open: Ödüller açık
-  set2_off_week: Sadece Kralın Övgüsü (Krallık Savaşı yok).
+  set2_off_week: Sadece Kral Takdirnamesi (Krallık Savaşı yok).
   set2_won: 'Krallık Savaşı kazanıldı: Savaş Kralı Ödülü de açık.'
-  set2_lost: 'Krallık Savaşı kaybedildi: Sadece Kralın Övgüsü.'
-  set2_pending: Cumartesi günkü savaş kazanılırsa Savaş Kralı Ödülü açılır; sonuçtan sonra Kral tarafından dağıtılır.
+  set2_lost: 'Krallık Savaşı kaybedildi: Sadece Kral Takdirnamesi.'
+  set2_pending: Cumartesi günü savaşı kazanılırsa Savaş Kralı Ödülü; Kral, sonuçtan sonra dağıtır.
   rewards_open_until: "{week} ödülleri Salı 23:59 GT'ye kadar açık. {set2}"
-  rewards_closed: Ödüller kapalı. Bir sonraki açılış, başkent etkinliğinden sonra, Cuma günü yaklaşık 20:00 GT'de gerçekleşir.
+  rewards_closed: Ödüller kapalı. Bir sonraki cuma günü saat 20:00 GT civarında, başkent etkinliğinden sonra açılır.
   capitol_holder: BAŞKENT SAHİBİ
   current_holder: MEVCUT BAŞKENT SAHİBİ
-  next_holder: GELECEK BAŞKENT SAHİBİ
+  next_holder: SONRAKİ BAŞKENT SAHİBİ
   rank: 'Sıra #{rank}'
   rank_override: 'Sıra #{rank} (Geçersiz Kılma)'
   rank_override_schedule: 'Sıra #{rank} • Geçersiz Kılma Programı'
@@ -579,24 +579,24 @@ calendar:
   garrison_title: Garnizon
   garrison_times_gt: "{from}–{to} GT"
   garrison_live: Canlı
-  garrison_starts_in: "{time} içinde başlayacak"
+  garrison_starts_in: "{time} içinde başlar"
   garrison_now_pct: Şimdi · ~{pct}% · {time} kaldı
   garrison_done: Tamamlandı
-  garrison_you: Sen
+  garrison_you: Siz
   garrison_captures: Ele geçirmeler
   garrison_leave_at: "{pct}%'de ayrıl"
-  garrison_to_full: 100%'e kadar tut
+  garrison_to_full: "%100'e kadar tut"
   cycle_progress: DÖNGÜ İLERLEMESİ
-  day_of_28: 28 günün {day}. günü ({week})
+  day_of_28: 28'in {day}. günü ({week})
   week_n: "{n}. Hafta"
   next_reset: SONRAKİ SIFIRLAMA (00:00 GT)
-  next_kw: SONRAKİ KRALLIK SAVAŞI
+  next_kw: SONRAKİ KS SAVAŞI
   saturday: Cumartesi
   today: BUGÜN
   none_this_week: Bu hafta yok
   upcoming: Yaklaşan Etkinlikler
-  times_shown: Zamanlar {gt} ve Yerel Saatinize göre gösterilir
-  gt_label: Oyun Saati (UTC-2)
+  times_shown: Zamanlar {gt} & Yerel Saatinizde görüntülenir
+  gt_label: Game Time (UTC-2)
   view_label: Takvim görünümü
   type_label: Etkinlik türü
   type_all: Tüm etkinlikler
@@ -612,46 +612,79 @@ calendar:
   last_week: Geçen hafta
   next_week: Gelecek hafta
   prev_week: Önceki hafta
-  next_week_aria: Takip eden hafta
+  next_week_aria: Sonraki hafta
   this_cycle: Bu döngü
   kvk_short: KvK {n}
   off_short: Kapalı
-  king_unknown: Sıfırlamada belirlenir
+  king_unknown: Sıfırlamada belirlenecek
+  badge_hold: KvK beklemede
+  badge_frozen: Başkent donduruldu
+  badge_no_king: Henüz Kral yok
+  pause_sub_kvk_off: "{name}. Krallık Savaşı {date} tarihinde Off-Week (Kapalı Hafta) ile geri dönecek."
+  pause_sub_kvk_w1: "{name}. Krallık Savaşı {date} tarihinde 1. Hafta ile geri dönecek."
+  pause_sub_kvk_open: "{name}. Krallık Savaşı ikinci bir duyuruya kadar beklemede."
+  pause_sub_frozen: "{name}. Başkent {date} tarihine kadar donduruldu."
+  pause_sub_frozen_open: "{name}. Başkent ikinci bir duyuruya kadar donduruldu."
+  pause_sub_no_king: İlk Başkent etkinliği {date} tarihinde açılıyor.
+  pause_sub_no_king_open: İkinci bir duyuruya kadar Kral yok.
+  king_until: "{date} tarihine kadar Kral"
+  king_label: Kral
+  capitol_label: Başkent
+  no_capture: Ele geçirme yok
+  first_capture: İlk ele geçirme {date}
+  kw_on_hold_until: "{date} tarihine kadar beklemede"
+  kw_on_hold: Beklemede
+  pause_kvk_title: KvK beklemede · {name}
+  pause_kvk_desc: Krallık Savaşı muharebesi veya Savaş Kralı ödülü yok. Başkent her zamanki gibi el değiştirebilir.
+  pause_kvk_desc_frozen: Krallık Savaşı muharebesi veya Savaş Kralı ödülü yok.
+  pause_frozen_title: Başkent donduruldu · {who} Kral kalıyor
+  pause_frozen_desc: Ele geçirme veya garnizon yok. Kral hala sandık dağıtabilir.
+  pause_no_king_desc: Ele geçirme yok ve bir Kral olana kadar sandık yok.
+  pause_until: "{date} tarihine kadar"
+  pause_ongoing: Devam ediyor
+  pause_holds: tutar, ele geçirme yok
+  pause_until_notice: İkinci bir duyuruya kadar
+  pause_stays_king: "{who} Kral kalıyor"
+  pause_keeps_rotating: başkent dönmeye devam ediyor
+  pause_cycle_until: "{name} · {date} tarihine kadar"
+  pause_cycle_open: "{name} · ikinci bir duyuruya kadar"
+  pause_next: Sıradaki
+  on_hold_short: Beklemede
   day_today: Bugün
   day_tomorrow: Yarın
   day_yesterday: Dün
   events_count_one: "{n} etkinlik"
   events_count_other: "{n} etkinlik"
-  nothing_planned: Planlanmış bir şey yok
+  nothing_planned: Planlanan bir şey yok
   now_line: Şimdi · {time} GT
   local_time: "{time} yerel"
-  until: "{when} GT'ye kadar"
-  happening_now: Şu an devam ediyor · {time} içinde biter
+  until: "{when} GT tarihine kadar"
+  happening_now: Şu an gerçekleşiyor · {time} içinde biter
   next_up: Sırada · {time} içinde
   dur_m: "{m}dk"
-  dur_h: "{h}sa"
-  dur_hm: "{h}sa {m}dk"
-  dur_dh: "{d}g {h}sa"
-  ev_capture_title_open: Başkent İşgali
-  ev_capture_desc_open: Bu döngünün koltukları sıfırlama anında belirlenir.
+  dur_h: "{h}s"
+  dur_hm: "{h}s {m}dk"
+  dur_dh: "{d}g {h}s"
+  ev_capture_title_open: Başkent Ele Geçirme
+  ev_capture_desc_open: Bu döngünün koltukları sıfırlanma anında belirlenir.
   all_day: Tüm Gün
-  every_2_days: 2 Günde Bir
+  every_2_days: Her 2 Günde Bir
   weekly: Haftalık
   mandatory: Zorunlu
   edit: Düzenle
   delete: Sil
   edit_events: Etkinlikleri düzenle
-  edit_done: "✓ Düzenleme tamamlandı"
+  edit_done: "✓ Düzenleme bitti"
   add_event: Etkinlik ekle
-  ev_capture_title: Başkent İşgali — {who}
-  ev_capture_desc: "{who} ({rank}), Cuma günü Başkenti ele geçiriyor."
-  ev_kw_title: Krallık Savaşı
-  ev_kw_desc: 12:00 GT'de başlar, genellikle 14:00 GT civarı biter. Kazanılması durumunda Kralın Övgüsüne ek olarak Savaş Kralı Ödül sandıkları açılır.
+  ev_capture_title: Başkent Ele Geçirme — {who}
+  ev_capture_desc: "{who} ({rank}) Cuma günü Başkenti ele geçiriyor."
+  ev_kw_title: Krallık Savaşı Muharebesi
+  ev_kw_desc: 12:00 GT'de başlar, genellikle 14:00 GT civarında biter. Kazanmak, Kral Takdirnamesine ek olarak Savaş Kralı Ödül sandıklarını açar.
   ev_open_title: Ödüller Açık — {week}
-  ev_open_desc_kw: Kralın Övgüsü, başkent etkinliğinden sonra açılır. Cumartesi günkü Krallık Savaşı kazanılırsa Savaş Kralı Ödülü takip eder; sonuçtan sonra Kral tarafından dağıtılır.
-  ev_open_desc: Kralın Övgüsü, başkent etkinliğinden sonra açılır (bu hafta Krallık Savaşı yok).
-  ev_close_title: Ödüller Kapanıyor — {week}
-  ev_close_desc: 'Sandıkların süresi Çarşamba 00:00 GT''de dolar: öncesinde her şeyi dağıtın.'
+  ev_open_desc_kw: Kral Takdirnamesi başkent etkinliğinden sonra açılır. Cumartesi günü Krallık Savaşı kazanılırsa Savaş Kralı Ödülü takip eder; Kral sonuçtan sonra dağıtır.
+  ev_open_desc: Kral Takdirnamesi başkent etkinliğinden sonra açılır (bu hafta Krallık Savaşı yok).
+  ev_close_title: Ödüller Kapalı — {week}
+  ev_close_desc: 'Sandıklar Çarşamba 00:00 GT''de sona erer: o zamandan önce her şeyi dağıtın.'
 calendar_events:
   public_note: 'Etkinlikler özel değildir: İttifak takviminizi açan herkes onları okuyabilir. İçlerine şifreler, kodlar veya özel bağlantılar koymayın.'
   reminder_hint: İttifakınızın uyarı kanalında yayınlandı.
@@ -739,66 +772,73 @@ calendar_events:
   delete_failed: Etkinlik silinemedi
   removed: Operasyon kaldırıldı.
 kings_scheduler:
-  title: Capitol Rotasyonu
-  subtitle: Otomatik Eşleşme Savunması ve Tazminat Programı
+  title: Başkent Rotasyonu
+  subtitle: Otomatik Eşleşme Savunması & Tazminat Programı
   overrides: 'Geçersiz Kılmalar: {n}/2'
   loading: Canlı program yükleniyor...
-  off_week: Boş Hafta
-  week_fri: Hafta {n} Cum
+  off_week: Off-Week
+  week_fri: "{n}. Hafta Cum"
   boss_window: Boss {n} Penceresi
   kvk_finale: KvK Finali
   loot_one: "{n} Kral Sandığı"
   loot_other: "{n} Kral Sandığı"
   loot_border: 2 Kral Sandığı + Çerçeve
   active: AKTİF
-  buyouts_title: Aktif Savaş Zamanı Satın Alma Tazminatı
+  overrides_off: 'Geçersiz Kılmalar: kapalı'
+  loot_no_kob: Savaş Kralı ödülü yok
+  loot_frozen: Tutar · ele geçirme yok
+  no_king: Kral yok
+  overrides_held: Krallık Savaşı beklemedeyken geçersiz kılmalar kapalıdır.
+  overrides_held_note: Zaten devam eden savaş zamanı satın alımları ödenmeye devam eder.
+  week_held: 'Krallık Savaşı o hafta beklemededir: geçersiz kılma yok.'
+  buyouts_title: Aktif Savaş Zamanı Satın Alım Tazminatı
   buyouts_count: "{n} Aktif"
-  installment: 'Hafta {week} Ödemesi:'
+  installment: "{week}. Hafta Ödemesi:"
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Reg Altını"
-  kw_gold: "+{n} KW Altını"
+  reg_gold: "+{n} Normal Altın"
+  kw_gold: "+{n} KS Altın"
   paid: ÖDENDİ
   pending: BEKLİYOR
-  beneficiary: 'Lehtar:'
+  beneficiary: 'Hak sahibi:'
   threat: "(Tehdit: {threat})"
   red_list: Kırmızı Liste
-  wartime_buyout: Savaş Zamanı Satın Alma
-  override_title: Programı Geçersiz Kılmayı Bildir
-  override_help: Tehlikeli bir sunucu mu keşfettin? Rakibin sunucu kimliğini gir
+  wartime_buyout: Savaş Zamanı Satın Alımı
+  override_title: Program Geçersiz Kılma Bildirimi
+  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakip sunucu ID'sini girin
   target_week: Hedef KvK Haftası
   week1_option: 1. Hafta Cuma (Boss 2 Eşleşmesi)
   week2_option: 2. Hafta Cuma (Boss 3 Eşleşmesi)
   opponent: Keşfedilen Rakip (Sunucu)
   opponent_example: ör. S94, S77
-  disclaimer: "*Geçersiz kılmalar, doğrulama için Discord liderliğine bir senato teklifi gönderir."
-  dispatch: Geçersiz Kılmayı İncele ve Gönder
-  already_scheduled: "{who} Savunma geçersiz kılmaya gerek yok."
-  defender_scheduled_who: "{ally}, {n}. Hafta için zaten planlanmış."
-  step1: '1. Adım: Takvim Değişimi (0 Sandık Maliyeti)'
-  defender_step1_text: "{ally} (1 numaralı ittifak), {threat} tehdidine karşı krallık savunması için {week} tarihini alacak."
+  disclaimer: "*Geçersiz kılmalar, doğrulama için Discord yönetimine bir senato teklifi gönderir."
+  dispatch: Geçersiz Kılmayı İncele & Gönder
+  already_scheduled: "{who} Savunma geçersiz kılma gerekmiyor."
+  defender_scheduled_who: "{ally} zaten {n}. Hafta için planlanmış."
+  step1: 'Adım 1: Takvim Takası (0 Sandık Maliyeti)'
+  defender_step1_text: "{ally} (1 numaralı ittifak), {threat} karşı krallık savunması için {week} haftasını alacak."
   week_label: "{n}. Hafta"
   opponent_placeholder: "[Rakip]"
   week3_finale: '3. Hafta Finali:'
   lose_nothing: "{ally} 0 sandık kaybeder. {wlo} 0 sandık kaybeder."
-  step2: '2. Adım: Savaş Zamanı Satın Alma (2 Taksitli Tazminat)'
-  step2_text: 'Bu, bu döngüdeki {second}. 3. hafta zaten takas edildiği için {ally} kenara çekilir ve sandıklarla bir satın alma alır:'
+  step2: 'Adım 2: Savaş Zamanı Satın Alımı (2 Taksitli Tazminat)'
+  step2_text: 'Bu döngüdeki {second}. 3. hafta zaten takas edildiğinden, {ally} kenara çekilir ve sandıklarla bir satın alma bedeli alır:'
   second_override: ikinci savunma geçersiz kılma
-  distribution: "{n}. Hafta Dağıtımı:"
-  plus_gold: "[{tag}]'a +1 Normal Altın & +1 KW Altını"
+  distribution: "{n}. Hafta Dağılımı:"
+  plus_gold: "+1 Normal Altın & +1 KS Altın [{tag}] ittifakına"
   buyout_perks: "{ally} 2 Kral sandığı kaybeder, 4 altın sandık kazanır. {wlo} 2 Kral sandığı kazanır, 4 altın sandık kaybeder."
-  proposal_buyout: Savaş Zamanı Satın Almayı Bildir
-  proposal_swap: Savunma Değişimini Bildir
+  proposal_buyout: Savaş Zamanı Satın Alımını Bildir
+  proposal_swap: Savunma Takasını Bildir
   defender_sum_second: "{ally} 2. Savunma Geçersiz Kılma"
   defender_sum_first: "{ally} 1. Savunma Geçersiz Kılma"
   sum_vs: "{n}. Hafta vs {threat}"
-  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alma Yayınlandı"
+  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alımı Yayınlandı"
   sum_four_gold: Toplam 4 Altın Sandık
-  sum_installment: 'Taksit {i} (H{week}):'
-  sum_installment_chests: 1 Reg Altın + 1 KW Altın
-  sum_swap: Takvim Değişimi
-  defender_sum_swap_text: "{ally} {n}. Hafta Cumayı alır"
-  sum_promoted: "[{tag}] 3. Hafta Finaline Yükseltildi"
-  sum_promoted_text: "(2 Kral Sandığı + Buff Eşyası)"
+  sum_installment: 'Taksit {i} ({week}. Hafta):'
+  sum_installment_chests: 1 Normal Altın + 1 KS Altın
+  sum_swap: Takvim Takası
+  defender_sum_swap_text: "{ally} {n}. Hafta Cuma'yı alır"
+  sum_promoted: "[{tag}] 3. Hafta Finaline Terfi Etti"
+  sum_promoted_text: "(2 Kral Sandığı + Buff Öğesi)"
   defender_sum_cost: "{ally} İttifak Sandığı Maliyeti: 0"
 rewards_planner:
   host_week: Aktif Ev Sahipliği Haftası
@@ -1698,6 +1738,45 @@ migration:
   map_confirm_unknown: "{name} oyuncusunun sunucusunun haritasını açıp onları {x}, {y} konumunda göstermek ister misiniz?"
   map_confirm_note: İttifak üyeleri de gösterilecektir. Bir ittifakı aramak, eğer bugün başka biri tarafından yapılmadıysa, günlük paylaşılan arama haklarından birini kullanır.
   map_ok: Haritayı aç
+season_pauses:
+  title: Sezon duraklamaları
+  help: Sezonlar arasında Krallık Savaşı beklemede olabilir ve Kral dondurulabilir. Buradan planlayın; takvim, hatırlatıcılar ve Discord buna göre güncellenir.
+  none: Planlanmış duraklama yok.
+  new: Bir duraklama planla
+  starts: Başlangıç
+  name: İsim
+  name_placeholder: ör. 3. Sezon arası
+  kvk: Krallık Savaşı beklemede
+  kvk_help: Muharebe, hatırlatıcı, sonuç düğmeleri veya Savaş Kralı ödülü yok. Savunma geçersiz kılma veya yeni satın alım yok; üzerinde anlaşılan satın alımlar ödenmeye devam eder.
+  capitol: Başkent donduruldu
+  capitol_help: 'Kral Başkenti elinde tutar: ele geçirme ve garnizon yok. Ödül sandıkları sadece bir Kral varsa dağıtılır.'
+  ends: Bitiş
+  ends_monday: Bitiş (bir Pazartesi)
+  open: İkinci bir duyuruya kadar
+  resumes: Şu şekilde devam eder
+  resume_off: Off-Week
+  resume_w1: 1. Hafta
+  king: Kral
+  king_current: "[{tag}] (şu an tutuyor)"
+  no_king: Henüz Kral yok
+  save: Kaydet
+  cancel: İptal
+  edit: Düzenle
+  end_now: Şimdi bitir
+  remove: Kaldır
+  end_confirm: '"{name}" şimdi bitirilsin mi? Başkent dondurma bugün sona erer ve Krallık Savaşı {monday} günü geri döner.'
+  remove_confirm: '"{name}" kaldırılsın mı? Henüz başlamadı.'
+  saved: Duraklama kaydedildi.
+  ended: Duraklama bitirildi.
+  removed: Duraklama kaldırıldı.
+  row_under_way: devam ediyor
+  row_starts: "{date} tarihinde başlar"
+  row_kvk: KvK {date} tarihine kadar beklemede
+  row_kvk_open: KvK ikinci bir duyuruya kadar beklemede
+  back_as_off: Off-Week olarak geri döner
+  back_as_w1: 1. Hafta olarak geri döner
+  row_capitol: Başkent {date} tarihine kadar donduruldu
+  row_capitol_open: Başkent ikinci bir duyuruya kadar donduruldu
 activity:
   page_title: Discord Portalı
   sub_steward: Yönetici Portalı
