@@ -2,82 +2,83 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Görünümünüz şu an hesabınıza kaydedilemedi. Bir dakika içinde tekrar deneyin.
-  caravan_key_r5: Kervan eşitleme anahtarını yalnızca ittifakın R5'i (veya bir Görevli) oluşturabilir veya iptal edebilir.
-  sheet_link_needed: Öncelikle ittifakınızın Google E-Tablo bağlantısını yapıştırın.
-  alliance_changed: Giriş yaptığınızdan beri sitedeki ittifakınız değişti. Devam etmek için Discord ile tekrar giriş yapın.
+  appearance_save_failed: Görünüşünüz şu anda hesabınıza kaydedilemedi. Bir dakika sonra tekrar deneyin.
+  caravan_key_r5: Sadece ittifakın R5'i (veya bir Görevli) sayfa senkronizasyon anahtarını oluşturabilir veya iptal edebilir.
+  sheet_link_needed: Önce ittifakınızın Google E-tablo bağlantısını yapıştırın.
+  alliance_changed: Siteye giriş yaptığınızdan beri ittifakınız değişti. Devam etmek için Discord ile tekrar giriş yapın.
   rename_unknown: O ittifak artık haritada değil. Sayfayı yenileyin.
-  rename_bad_tag: 'Yeni etiketi oyundaki haliyle yazın: en fazla 12 karakter; boşluk, iki nokta, parantez veya eğik çizgi içermemeli.'
-  rename_same: Bu, halihazırda sahip olduğu etiket.
-  rename_taken: "[{tag}] bu etiketi zaten kullanıyor. İki ittifak arasında etiket takas etmek için takas özelliğini kullanın."
-  rename_fixed: "[{tag}] burada henüz yeniden adlandırılamaz: etiketi site kodunun bir parçası. Önce kod değişikliği talep edin."
-  rename_not_moved: 'Yeniden adlandırma için önce tüm depoların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
-  retire_on_map: Yalnızca haritadan kaldırılmış bir ittifak (İttifak planlayıcısında) emekliye ayrılabilir.
-  tidy_not_moved: 'Düzenleme için önce tüm depoların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
-  pending_gone: O ittifak talebi zaten yanıtlanmış.
-  stewards_only: Yalnızca Görevliler, Görevli araçlarını kullanabilir.
+  rename_bad_tag: 'Yeni etiketi oyundaki gibi yazın: en fazla 12 karakter, boşluk, iki nokta, parantez veya eğik çizgi yok.'
+  rename_same: Bu etiket zaten mevcut.
+  rename_taken: "[{tag}] etiketi zaten kullanımda. İki ittifak arasında etiket takası yapmak için takas özelliğini kullanın."
+  rename_fixed: "[{tag}] henüz buradan yeniden adlandırılamaz: etiketi sitenin kodunun bir parçasıdır. Önce kod değişikliği talebinde bulunun."
+  rename_not_moved: 'Yeniden adlandırma işlemi için önce tüm mağazaların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
+  retire_on_map: Sadece haritadan kaldırılmış (İttifak planlayıcısında) bir ittifak emekli edilebilir.
+  tidy_not_moved: 'Düzenleme işlemi için önce tüm mağazaların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
+  pending_gone: O ittifakın talebi zaten yanıtlanmış.
+  stewards_only: Sadece Görevliler, Görevli araçlarını kullanabilir.
   pause_name: Duraklatmaya bir isim verin.
-  pause_parts: Krallık Savaşı'nın duraklatılacağını, Başkent'in dondurulacağını veya her ikisini de seçin.
-  pause_dates: 'Tarihleri kontrol edin: her bitiş tarihi başlangıçtan sonra olmalı ve geçmişte kalmamalıdır.'
-  pause_start: Bir duraklatma geçmişte başlayamaz ve devam eden bir duraklatmanın başlangıç tarihi korunur.
-  pause_monday: 'Krallık Savaşı Pazartesi günü geri döner: bitiş olarak bir Pazartesi günü seçin.'
-  pause_king: O Kral, haritadaki bir ittifak değil.
-  pause_overlap: Başka bir duraklatma o tarihlerin bir kısmını kapsıyor. Aynı anda tek bir duraklatma olabilir.
-  pause_gone: O duraklatma artık mevcut değil. Sayfayı yenileyin.
-  pause_over: O duraklatma sona erdi, bu yüzden değiştirilemez.
-  fix_reason: 'Nedenini belirtin: neden, düzeltme ile birlikte görünür.'
+  pause_parts: KvK'yı duraklatmayı, Başkenti dondurmayı veya her ikisini birden seçin.
+  season2_server: Bir sunucu numarası girin (sadece rakamlar) veya henüz 2. Sezonda olan bir sunucu yoksa boş bırakın.
+  pause_dates: 'Tarihleri kontrol edin: her bitiş tarihi başlangıçtan sonra olmalı ve geçmişte olmamalıdır.'
+  pause_start: Bir duraklatma geçmişte başlayamaz ve devam eden bir duraklatma kendi başlangıç tarihini korur.
+  pause_monday: 'Krallık Savaşı pazartesi günü geri döner: bitişi olarak bir pazartesi seçin.'
+  pause_king: O Kral haritada bir ittifak değil.
+  pause_overlap: Başka bir duraklatma bu tarihlerden bazılarını kapsıyor. Aynı anda sadece bir duraklatma olabilir.
+  pause_gone: O duraklatma artık orada değil. Sayfayı yenileyin.
+  pause_over: O duraklatma bittiği için değiştirilemez.
+  fix_reason: 'Nedenini belirtin: neden düzeltme ile birlikte görünür.'
   fix_date: Listedeki gelecek Cuma günlerinden birini seçin.
-  fix_past: O Cuma gününün ele geçirilme süreci başladı, bu yüzden değiştirilemez.
-  fix_frozen: 'O Cuma günü Başkent dondurulmuş durumda: Kral kontrolü elinde tutuyor.'
+  fix_past: O Cuma gününün fethi başladı, bu yüzden değiştirilemez.
+  fix_frozen: 'O Cuma günü Başkent dondurulmuş durumda: Kral onu elinde tutuyor.'
   fix_taken: O Cuma günü için zaten bir düzeltme var. Önce onu geri alın.
-  fix_same: 'Bu hiçbir şeyi değiştirmiyor: farklı bir ittifak veya hafta seçin.'
+  fix_same: 'Bu hiçbir şeyi değiştirmez: farklı bir ittifak veya hafta seçin.'
   fix_tag: O ittifak haritada değil.
-  fix_gone: O düzeltme artık mevcut değil. Sayfayı yenileyin.
-  lookups_used: Bugünkü oyuncu sorgulama hakkınız bitti. Günlük sıfırlamada (00:00 GT) tekrar başlar.
-  player_not_found: Bu kimliğe sahip hiçbir oyuncu yok.
-  player_unavailable: Oyuna ulaşılamadı. Birkaç dakika içinde tekrar deneyin.
-  positions_leaders_only: Üyelerin haritadaki konumlarını yalnızca ittifakınızın R4 ve R5'leri (ve Görevliler) görebilir.
-  positions_unavailable: Üyelerin konumları şu an yüklenemiyor. Birkaç dakika içinde tekrar deneyin.
-  links_used: Bugünkü ittifak bağlantısı hakkınız bitti. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  fix_gone: O düzeltme artık orada değil. Sayfayı yenileyin.
+  lookups_used: Bugünkü oyuncu aramalarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  player_not_found: O ID'ye sahip bir oyuncu yok.
+  player_unavailable: Oyuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
+  positions_leaders_only: Sadece ittifakınızın R4 ve R5'leri (ve Görevlileri) üyeleri haritada görebilir.
+  positions_unavailable: Üye konumları şu anda yüklenemiyor. Birkaç dakika sonra tekrar deneyin.
+  links_used: Bugünkü ittifak bağlantı haklarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
   relink_none: O ittifak için yeniden bağlanacak bir şey kalmadı.
-  link_bad: Bir ittifak seçin ve şu an oyunda kullandığı etiketi yazın.
-  link_same: Bu, sitenin halihazırda kullandığı etiket.
-  link_taken: "{tag} sitede zaten başka bir ittifak."
+  link_bad: Bir ittifak seçin ve şu anda oyunda kullandığı etiketi yazın.
+  link_same: Bu, sitenin zaten kullandığı etikettir.
+  link_taken: "{tag} sitede zaten başka bir ittifak tarafından kullanılıyor."
   link_not_found: Oyunda {tag} etiketli bir ittifak yok (büyük/küçük harf duyarlıdır).
-  positions_used: Bugünkü harita yenileme hakkınız bitti. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  positions_used: Bugünkü harita yenileme haklarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
   positions_wait: Harita kısa süre önce yenilendi. {minutes} dakika sonra tekrar deneyin.
-  refresh_limit: Bugün başka kadro yenileme hakkı kalmadı. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  refresh_limit: Bugün kalan kadro yenileme hakkınız kalmadı. Günlük sıfırlamada (00:00 GT) tekrar başlar.
   refresh_wait: Kadro kısa süre önce yenilendi. {n} dakika sonra tekrar deneyin.
-  refresh_failed: Oyuna ulaşılamadı. Birkaç dakika içinde tekrar deneyin.
-  signed_out: İttifak gösterge panelinizi görmek için Discord ile giriş yapın (sağ üst).
-  load_failed: 'Gösterge paneli yüklenemedi: {reason}'
-  no_alliance: Hangi ittifakta olduğunuzu anlayamadık. Site bunu NAP Discord sunucusundaki ittifak rolünüzden bulur. İttifak liderlerinizden veya bir Görevliden rolü isteyin, ardından hesap kartınızdaki (sağ üst) Erişimi Yenile butonunu kullanın.
+  refresh_failed: Oyuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
+  signed_out: İttifak panelinizi görmek için Discord ile (sağ üstte) giriş yapın.
+  load_failed: 'Panel yüklenemedi: {reason}'
+  no_alliance: Hangi ittifakta olduğunuzu anlayamadık. Site bunu NAP Discord sunucusundaki ittifak rolünüzden bulur. İttifak liderlerinizden veya bir Görevliden rolü isteyin, ardından hesap kartınızdaki (sağ üstte) Erişim Yenileme'yi kullanın.
   alliance_unknown: O ittifak artık haritada değil. Sayfayı yenileyin ve tekrar seçin.
-  name_bad: Öncelikle ittifakın adını girin.
-  leaders_only: Gösterge panelini yalnızca ittifakınızın R4 ve R5'leri değiştirebilir.
+  name_bad: Önce ittifakın adını yazın.
+  leaders_only: Sadece ittifakınızın R4 ve R5'leri paneli değiştirebilir.
   chart_removed: O grafik kaldırıldı.
   chart_already_removed: O grafik zaten kaldırılmıştı.
-  not_linked: Bu grafik bir Google E-Tablo veya Dokümanına bağlı değil.
+  not_linked: Bu grafik bir Google E-tablo veya Dokümanına bağlı değil.
   unknown_change: Bilinmeyen değişiklik.
   save_failed: 'Kaydedilemedi: {reason}'
-  r5_only_nominate: Aday gösterme sayfasını burada yalnızca R5'iniz açabilir. Discord'da /nominate komutunu çalıştırın.
+  r5_only_nominate: Aday gösterme sayfasını burada sadece R5'iniz açabilir. Discord'da /nominate komutunu çalıştırın.
   rewards_closed: Ödüller {when} tarihine kadar kapalıdır.
   no_rank: "[{tag}] sıralamada yer almıyor."
   choose_type: Bir grafik veya tablo türü seçin.
-  title_needed: Grafiğe veya tabloya bir başlık verin.
+  title_needed: Grafik veya tabloya bir başlık verin.
   too_many_columns: En fazla {max} sütun (bu tabloda {count} adet var).
   too_many_rows: En fazla {max} satır (bu tabloda {count} adet var).
   column_name: Sütun {n}
-  paste_first: Önce bir tablo yapıştırın (bir başlık satırı ve ardından veriler).
-  no_data_rows: Tablonun başlık satırının altında veri satırı yok.
-  needs_numbers: Bir grafiğin gösterilmesi için sayısal bir sütuna ihtiyacı vardır.
-  needs_target: 'Bir ilerleme grafiği için bir hedefe ihtiyaç vardır: bir sayı veya bir hedef sütunu.'
-  too_many_widgets: İttifak başına en fazla {max} grafik ve tablo olabilir.
-  sheet_unusable: 'E-tablo verileri kullanılamıyor: {reason}'
-  too_big: Bu işlem gösterge panelini çok büyük hale getirir ({size} KB, sınır {max} KB). Daha az satır kullanın veya bir tabloyu kaldırın.
-  player_name_needed: Bir oyuncu ismi girin.
-  time_format: Zamanlar 18:00 gibi Oyun Zamanı formatında olmalıdır (veya boş bırakın).
-  start_time_needed: Başlangıç zamanını da girin (veya her ikisini boş bırakın).
+  paste_first: Önce bir tablo yapıştırın (bir başlık satırı, ardından veriler).
+  no_data_rows: Tablonun başlığının altında veri satırı yok.
+  needs_numbers: Bir grafiğin gösterilmesi için sayı sütununa ihtiyacı vardır.
+  needs_target: 'Bir ilerleme grafiğinin bir hedefe ihtiyacı vardır: bir sayı veya bir hedef sütunu.'
+  too_many_widgets: İttifak başına en fazla {max} grafik ve tablo.
+  sheet_unusable: 'Sayfanın verileri kullanılamıyor: {reason}'
+  too_big: Bu işlem paneli çok büyük yapar ({size} KB / {max} KB). Daha az satır kullanın veya bir tabloyu kaldırın.
+  player_name_needed: Bir oyuncu adı girin.
+  time_format: Zamanlar 18:00 gibi Oyun Zamanıdır (veya boş bırakın).
+  start_time_needed: Başlangıç zamanını da verin (veya ikisini birden boş bırakın).
   rotor_full: Rotasyonda en fazla {max} oyuncu olabilir.
   already_in_rotor: "{name} zaten rotasyonda."
   player_removed: O oyuncu kaldırıldı.

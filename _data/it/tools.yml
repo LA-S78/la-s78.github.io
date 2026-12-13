@@ -1748,6 +1748,22 @@ migration:
   map_confirm_unknown: Aprire la mappa del server di {name} e mostrarli a {x}, {y}?
   map_confirm_note: Anche i membri della loro alleanza verranno mostrati. Cercare un'alleanza utilizza una delle ricerche condivise del giorno, a meno che qualcuno non l'abbia già fatto oggi.
   map_ok: Apri la mappa
+map_seasons:
+  title: Mappa Stagione 2
+  loading: Caricamento...
+  help: 'La Stagione 2 arriva sui server partendo dai più vecchi. Inserisci il server più recente che la possiede: quel server e tutti i precedenti (con numero inferiore) verranno mostrati sulla mappa della Stagione 2, qui e sulla mappa dello strumento di migrazione.'
+  now_none: Nessun server è ancora alla Stagione 2.
+  now_one: Il server 1 è alla Stagione 2.
+  now_range: I server 1–{n} sono alla Stagione 2.
+  ours_s1: 'Il nostro server ({server}): Mappa Stagione 1.'
+  ours_s2: 'Il nostro server ({server}): Mappa Stagione 2.'
+  set_by: Impostato da {name}, {when}
+  newest: Server più recente alla Stagione 2
+  newest_placeholder: es. 85
+  newest_help: Lascia vuoto se nessun server è ancora passato alla fase successiva.
+  save: Salva
+  confirm_s2: 'Questo sposterà il nostro server ({server}) sulla mappa della Stagione 2: la pagina della mappa si aprirà sulla Stagione 2 per tutti. Salvare?'
+  confirm_s1: Questo riporterà il nostro server ({server}) sulla mappa della Stagione 1 per tutti. Salvare?
 season_pauses:
   title: Pause di stagione
   help: Tra le stagioni, la Guerra tra Regni può essere in pausa e il Re congelato. Pianificalo qui e il calendario, i promemoria e Discord lo seguiranno.

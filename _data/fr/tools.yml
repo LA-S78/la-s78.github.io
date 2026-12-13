@@ -1748,6 +1748,22 @@ migration:
   map_confirm_unknown: Ouvrir la carte du serveur de {name} et les afficher en {x}, {y} ?
   map_confirm_note: Les membres de leur alliance sont également affichés. La recherche d'une alliance utilise l'une des recherches partagées du jour, sauf si quelqu'un l'a déjà fait.
   map_ok: Ouvrir la carte
+map_seasons:
+  title: Carte de la Saison 2
+  loading: Chargement...
+  help: 'La Saison 2 arrive sur les serveurs, en commençant par les plus anciens. Saisissez le serveur le plus récent qui y participe : ce serveur ainsi que tous les plus anciens (numéro inférieur) seront affichés sur la carte de la Saison 2, ici et sur la carte de l''outil de migration.'
+  now_none: Aucun serveur n'est encore à la Saison 2.
+  now_one: Le serveur 1 est à la Saison 2.
+  now_range: Les serveurs 1 à {n} sont à la Saison 2.
+  ours_s1: 'Notre serveur ({server}) : Carte de la Saison 1.'
+  ours_s2: 'Notre serveur ({server}) : Carte de la Saison 2.'
+  set_by: Défini par {name}, le {when}
+  newest: Serveur le plus récent à la Saison 2
+  newest_placeholder: ex. 85
+  newest_help: Laissez vide si aucun serveur n'a encore migré.
+  save: Enregistrer
+  confirm_s2: 'Ceci déplace notre serveur ({server}) vers la carte de la Saison 2 : la page de la carte s''ouvrira sur la Saison 2 pour tout le monde. Enregistrer ?'
+  confirm_s1: Ceci remet notre serveur ({server}) sur la carte de la Saison 1 pour tout le monde. Enregistrer ?
 season_pauses:
   title: Pauses de saison
   help: Entre deux saisons, la Guerre des Royaumes peut être en attente et le Roi gelé. Programmez-le ici et le calendrier, les rappels et Discord suivront.

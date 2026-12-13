@@ -1748,6 +1748,22 @@ migration:
   map_confirm_unknown: Karte von {name}s Server öffnen und sie bei {x}, {y} zeigen?
   map_confirm_note: Die Mitglieder ihrer Allianz werden ebenfalls angezeigt. Das Suchen einer Allianz verbraucht eine der täglichen freigegebenen Suchanfragen, es sei denn, jemand anderes hat es heute bereits getan.
   map_ok: Karte öffnen
+map_seasons:
+  title: Saison 2 Karte
+  loading: Lädt...
+  help: 'Saison 2 kommt zuerst auf die ältesten Server. Gib den neuesten Server darauf ein: Dieser Server und alle älteren (mit einer niedrigeren Nummer) werden auf der Karte für Saison 2 angezeigt, hier und auf der Karte des Migrations-Tools.'
+  now_none: Kein Server ist bisher in Saison 2.
+  now_one: Server 1 ist in Saison 2.
+  now_range: Server 1–{n} sind in Saison 2.
+  ours_s1: 'Unser Server ({server}): Saison 1 Karte.'
+  ours_s2: 'Unser Server ({server}): Saison 2 Karte.'
+  set_by: Festgelegt von {name}, {when}
+  newest: Neuester Server in Saison 2
+  newest_placeholder: z. B. 85
+  newest_help: Leer lassen, falls noch kein Server gewechselt hat.
+  save: Speichern
+  confirm_s2: 'Dies verschiebt unseren Server ({server}) auf die Karte der Saison 2: Die Kartenseite öffnet sich für alle in Saison 2. Speichern?'
+  confirm_s1: Dies setzt unseren Server ({server}) für alle zurück auf die Karte der Saison 1. Speichern?
 season_pauses:
   title: Saisonpausen
   help: Zwischen Saisons kann der Königreichskrieg pausiert und der König eingefroren werden. Plane dies hier, damit Kalender, Erinnerungen und Discord folgen.

@@ -1748,6 +1748,22 @@ migration:
   map_confirm_unknown: "{name} oyuncusunun sunucusunun haritasını açıp onları {x}, {y} konumunda göstermek ister misiniz?"
   map_confirm_note: İttifak üyeleri de gösterilecektir. Bir ittifakı aramak, eğer bugün başka biri tarafından yapılmadıysa, günlük paylaşılan arama haklarından birini kullanır.
   map_ok: Haritayı aç
+map_seasons:
+  title: 2. Sezon haritası
+  loading: Yükleniyor…
+  help: '2. Sezon, en eskiden en yeniye doğru sunuculara gelir. Üzerinde olduğu en yeni sunucuyu girin: o sunucu ve ondan önceki tüm sunucular (daha düşük numara), burada ve göç aracının haritasında 2. Sezon haritasında gösterilir.'
+  now_none: Henüz hiçbir sunucu 2. Sezonda değil.
+  now_one: 1. sunucu 2. Sezonda.
+  now_range: 1–{n}. sunucular 2. Sezonda.
+  ours_s1: 'Sunucumuz ({server}): 1. Sezon haritası.'
+  ours_s2: 'Sunucumuz ({server}): 2. Sezon haritası.'
+  set_by: "{name} tarafından ayarlandı, {when}"
+  newest: 2. Sezondaki en yeni sunucu
+  newest_placeholder: örn. 85
+  newest_help: Henüz hiçbir sunucu geçiş yapmadıysa boş bırakın.
+  save: Kaydet
+  confirm_s2: 'Bu, sunucumuzu ({server}) 2. Sezon haritasına taşır: harita sayfası herkes için 2. Sezonda açılır. Kaydedilsin mi?'
+  confirm_s1: Bu, sunucumuzu ({server}) herkes için tekrar 1. Sezon haritasına alır. Kaydedilsin mi?
 season_pauses:
   title: Sezon duraklamaları
   help: Sezonlar arasında Krallık Savaşı beklemede olabilir ve Kral yerinde dondurulabilir. Buradan programladığınızda takvim, hatırlatıcılar ve Discord bunu takip eder.
