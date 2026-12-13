@@ -15,6 +15,7 @@
 
 import { DEFAULT_CALENDAR_CONFIG, getCycleState, weekLabel } from './_cycle_clock.js';
 import { applySafeCycleReset } from './_reward_quota.js';
+import { pauseAt } from './_season_pause.js';
 
 const HOUR = 3600 * 1000;
 const DAY = 24 * HOUR;
@@ -31,7 +32,7 @@ const CLOSES_AFTER_OPEN = 4 * DAY + 4 * HOUR;
  * @returns {{
  *   id: string, week: number, slotKey: string, weekName: string, kwWeek: boolean,
  *   opensAt: number, battleEndsAt: number, closesAt: number, nextOpensAt: number,
- *   open: boolean, battleOver: boolean
+ *   open: boolean, noKing: boolean, battleOver: boolean
  * }} times are Unix milliseconds; `week` is the schedule week (0 = off-week, 1..3)
  */
 export function getRewardPeriod(now = Date.now(), calendarConfig = {}) {
@@ -48,6 +49,10 @@ export function getRewardPeriod(now = Date.now(), calendarConfig = {}) {
 
   const week = getCycleState(new Date(opensAt), config);
   const closesAt = opensAt + CLOSES_AFTER_OPEN;
+  // A Capitol frozen with no King (a server's start; season pauses): nobody hands out chests,
+  // so no period opens. kwWeek is already false while Kingdom War is on hold (getCycleState).
+  const frozen = pauseAt(config, opensAt)?.capitol;
+  const noKing = Boolean(frozen && !frozen.king);
   return {
     id: new Date(opensAt).toISOString(),
     week: week.clockWeek,
@@ -58,7 +63,8 @@ export function getRewardPeriod(now = Date.now(), calendarConfig = {}) {
     battleEndsAt: opensAt + BATTLE_ENDS_AFTER_OPEN,
     closesAt,
     nextOpensAt: opensAt + 7 * DAY,
-    open: t < closesAt,
+    open: t < closesAt && !noKing,
+    noKing,
     battleOver: t >= opensAt + BATTLE_ENDS_AFTER_OPEN,
   };
 }
@@ -158,6 +164,7 @@ export function describeRewardPeriod(period, rewardsData = {}) {
     weekName: period.weekName,
     kwWeek: period.kwWeek,
     open: period.open,
+    noKing: Boolean(period.noKing),
     opensAt: new Date(period.opensAt).toISOString(),
     battleEndsAt: new Date(period.battleEndsAt).toISOString(),
     closesAt: new Date(period.closesAt).toISOString(),

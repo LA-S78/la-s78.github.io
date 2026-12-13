@@ -19,6 +19,7 @@ import { findTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
 import { garrisonReply } from './_bot_garrison.js';
+import { gtDayMs } from './_season_pause.js';
 
 const DAY_MS = 86400000;
 const MAX_CARDS = 5; // event cards in one picture (more: "+N more on the calendar")
@@ -106,6 +107,8 @@ export async function handleCalendarCommand(ctx) {
           : say('bot_calendar.nothing_soon'),
       );
     }
+    const paused = view === 'kingdom' ? pauseLines(state, calConfig, capitol) : '';
+    if (paused) lines.unshift(paused, '');
     const extra = listing.today.length - MAX_CARDS;
     if (extra > 0) lines.push(say('bot_calendar.more_events', { count: extra }));
     const header = {
@@ -143,15 +146,61 @@ export async function handleCalendarCommand(ctx) {
     banners: gist ? liveImages(gist, alliances) : {},
     origin,
   });
+  const paused = pauseLines(state, calConfig, capitol);
   return reply({
     embeds: [
       {
+        ...(paused ? { description: paused } : {}),
         color: colorNumber(cards[0].color) ?? KINGDOM_COLOR,
         image: { url: cardUrl(origin, { card: 'capitol' }, cards) },
       },
     ],
     components: [button(label, calendarUrl(detectedTag))],
   });
+}
+
+/**
+ * A season pause under way (api/_season_pause.js), in a line or two: Kingdom War on hold
+ * (back on which date, as which week) and the Capitol frozen (who is King, until when).
+ * Dates are Discord timestamps (each reader's own time zone and date style). '' when none.
+ */
+export function pauseLines(state, calConfig, capitol) {
+  const p = state.pause;
+  if (!p) return '';
+  const ts = (ms, f) => `<t:${Math.floor(ms / 1000)}:${f}>`;
+  const name = p.name ? ` · ${p.name}` : '';
+  const lines = [];
+  if (p.capitol) {
+    const king = capitol?.frozen?.king ? `**[${capitol.frozen.king}]**` : null;
+    const end = p.capitol.end ? gtDayMs(p.capitol.end, calConfig) : null;
+    lines.push(
+      king
+        ? end
+          ? say('bot_calendar.pause_frozen', { name, king, when: ts(end, 'F'), rel: ts(end, 'R') })
+          : say('bot_calendar.pause_frozen_open', { name, king })
+        : end
+          ? say('bot_calendar.pause_no_king', { name, when: ts(end, 'F'), rel: ts(end, 'R') })
+          : say('bot_calendar.pause_no_king_open', { name }),
+    );
+  }
+  if (p.kvk) {
+    const end = p.kvk.end ? gtDayMs(p.kvk.end, calConfig) : null;
+    lines.push(
+      end
+        ? say(
+            p.kvk.resumeAs === 'week_1'
+              ? 'bot_calendar.pause_kvk_w1'
+              : 'bot_calendar.pause_kvk_off',
+            {
+              name: p.capitol ? '' : name,
+              when: ts(end, 'F'),
+              rel: ts(end, 'R'),
+            },
+          )
+        : say('bot_calendar.pause_kvk_open', { name: p.capitol ? '' : name }),
+    );
+  }
+  return lines.join('\n');
 }
 
 /** Loads the calendar's settings, the alliances and the reward schedule (defaults without a Gist). */
@@ -249,21 +298,48 @@ export function capitolInfo(state, calConfig, alliances, rewardsState) {
   const nextWeekResetTs = state.nextResetTimestamp + (daysUntilNextWeek - 1) * 86400;
   const nextWeekNum = (state.currentWeekNumber % 4) + 1;
   const nextWeekConfig = calConfig.capitol_rotation.find((w) => w.week === nextWeekNum);
-  const nextSlot = getScheduleSlot(nextWeekNum, calConfig);
-  const nextScheduledTag = activeSchedule[nextSlot.slotKey]?.trim();
+  // Next week as it really is: a KvK hold that ends moves the clock (season pauses), and then
+  // next week isn't the one after this, and its alliance is decided at the reset
+  const nextState = getCycleState(new Date((nextWeekResetTs + 3600) * 1000), calConfig);
+  const jumps = nextState.currentWeekNumber !== nextWeekNum;
+  const nextSlot = {
+    ...getScheduleSlot(nextState.currentWeekNumber, calConfig),
+    held: Boolean(nextState.kvkHeld),
+  };
+  const nextScheduledTag = jumps ? null : activeSchedule[nextSlot.slotKey]?.trim();
   const nextHolderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === nextWeekConfig?.capitol_rank,
   );
-  const nextHolderTag = nextScheduledTag
-    ? `[${nextScheduledTag}]`
-    : nextHolderEntry
-      ? `[${nextHolderEntry[0]}]`
-      : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
-  const nextRank = nextScheduledTag
-    ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
-    : nextWeekConfig?.capitol_rank;
+  const nextHolderTag = jumps
+    ? say('bot_calendar.decided_at_reset')
+    : nextScheduledTag
+      ? `[${nextScheduledTag}]`
+      : nextHolderEntry
+        ? `[${nextHolderEntry[0]}]`
+        : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
+  const nextRank = jumps
+    ? null
+    : nextScheduledTag
+      ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
+      : nextWeekConfig?.capitol_rank;
   const holderKey = scheduledTag || holderEntry?.[0] || null;
-  const nextKey = nextScheduledTag || nextHolderEntry?.[0] || null;
+  const nextKey = jumps ? null : nextScheduledTag || nextHolderEntry?.[0] || null;
+  // The Capitol frozen (season pauses): the King holds it, or nobody ("No King yet")
+  const ice = state.pause?.capitol || null;
+  if (ice) {
+    const king = ice.king ? findTag(Object.keys(alliances), ice.king) || ice.king : null;
+    return {
+      holderTag: king ? `[${king}]` : say('bot_calendar.no_king'),
+      holderRank: king ? alliances[king]?.rank || null : null,
+      nextHolderTag,
+      nextRank,
+      nextSlot,
+      nextWeekResetTs,
+      holderKey: king,
+      nextKey,
+      frozen: { king, endMs: ice.end ? gtDayMs(ice.end, calConfig) : null },
+    };
+  }
   return {
     holderTag,
     holderRank,
@@ -297,6 +373,20 @@ export function capitolCardData(state, c, { alliances, coloured, banners, origin
     };
   };
   const captureMs = state.captureTimestamp * 1000;
+  // The Capitol frozen: one card, the King (or "No King yet") and until when
+  if (c.frozen) {
+    const until = c.frozen.endMs
+      ? say('bot_calendar.card_frozen_until', { date: gtDate(c.frozen.endMs) })
+      : say('bot_calendar.card_frozen_open');
+    return [
+      card(
+        c.holderKey,
+        c.holderTag,
+        say(c.frozen.king ? 'bot_calendar.card_king' : 'bot_calendar.card_capitol'),
+        until,
+      ),
+    ];
+  }
   return [
     card(
       c.holderKey,
@@ -313,7 +403,7 @@ export function capitolCardData(state, c, { alliances, coloured, banners, origin
       c.nextHolderTag,
       say('bot_calendar.card_next'),
       say('bot_calendar.card_next_line', {
-        week: weekName(c.nextSlot.clockWeek),
+        week: c.nextSlot.held ? say('bot_calendar.week_on_hold') : weekName(c.nextSlot.clockWeek),
         date: gtDate(captureMs + 7 * DAY_MS),
       }),
     ),
@@ -449,7 +539,7 @@ export function todaysEvents({ view, tag, now, state, calConfig, capitol }) {
 function milestones({ state, calConfig, capitol, dayStart, dayEnd }) {
   const out = [];
   const within = (ms) => ms >= dayStart && ms < dayEnd;
-  if (within(state.captureTimestamp * 1000)) {
+  if (within(state.captureTimestamp * 1000) && !state.captureFrozen) {
     out.push({
       title: say('bot_calendar.sys_capture', { who: capitol.holderTag }),
       description: say('bot_calendar.sys_capture_text', { who: capitol.holderTag }),
@@ -476,6 +566,7 @@ function milestones({ state, calConfig, capitol, dayStart, dayEnd }) {
   // The reward periods around today: one opening Friday evening, one closing at Wednesday 00:00
   for (const k of [-1, 0, 1]) {
     const p = getRewardPeriod(dayStart + k * 7 * DAY_MS, calConfig);
+    if (p.noKing) continue; // no King: no chests (season pauses)
     if (within(p.opensAt)) {
       out.push({
         title: say('bot_calendar.sys_rewards_open'),

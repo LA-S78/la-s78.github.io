@@ -67,7 +67,8 @@ export function garrisonMinutes(count, eventHours = 6, captureHours = 2) {
  *   leaveAt: the capture percentage to leave at (all but the capturer, which has captures)
  */
 export function describeGarrison(status, config = {}, alliances = {}, now = Date.now()) {
-  if (!status) return null;
+  // No event while the Capitol is frozen (season pauses: the King holds it)
+  if (!status || status.captureFrozen) return null;
   const rotation = Array.isArray(status.rotation) ? status.rotation : [];
   if (!rotation.length) return null;
   const settings = {

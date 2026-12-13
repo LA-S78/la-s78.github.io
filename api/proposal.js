@@ -18,6 +18,8 @@ import {
 } from './_gist.js';
 import { isImageRequest, handleImageRequest } from './_alliance_images.js';
 import { serveGameArt } from './_game_art.js';
+import { overridesOnHold } from './_cycle_clock.js';
+import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 
 const POOL_LIMITS = {
@@ -720,6 +722,18 @@ export async function dispatchProposal(payload, botToken, submitter) {
         if (!targetWeek || !threatName) {
           return result(400, { error: say('api_proposals.week_and_threat') });
         }
+        // No overrides while Kingdom War is on hold (season pauses); and the #1 alliance
+        // defends (it was always WLO, written into the code)
+        let defender = 'WLO';
+        try {
+          const gist = await readGist({ timeoutMs: 4000 });
+          if (overridesOnHold(gistJson(gist, 'calendar-state.json', {}), Number(targetWeek))) {
+            return result(409, { error: say('api_proposals.kvk_on_hold') });
+          }
+          defender = defendingAlliance(gistJson(gist, 'map-state.json', {})) || defender;
+        } catch (err) {
+          console.warn('Override check skipped:', err.message);
+        }
 
         const isBuyout = action === 'buyout';
         const title = isBuyout
@@ -727,8 +741,8 @@ export async function dispatchProposal(payload, botToken, submitter) {
           : '⚔️ Matchup Threat Override Declaration';
 
         const descriptionText = isBuyout
-          ? `**Second Threat Override this cycle.** WLO will defend Week ${targetWeek} against **${threatName}**.\n**[${displacedAlly}]** receives a material buyout of **2 Regular Gold + 2 KW Gold** chests across 2 installments.`
-          : `WLO will step into **Week ${targetWeek}** for kingdom defense against **${threatName}**.\n**[${displacedAlly}]** is promoted to **Week 3 (Finale Week)** (2 King chests + Buff Item). WLO chest cost: 0.`;
+          ? `**Second Threat Override this cycle.** [${defender}] will defend Week ${targetWeek} against **${threatName}**.\n**[${displacedAlly}]** receives a material buyout of **2 Regular Gold + 2 KW Gold** chests across 2 installments.`
+          : `[${defender}] will step into **Week ${targetWeek}** for kingdom defense against **${threatName}**.\n**[${displacedAlly}]** is promoted to **Week 3 (Finale Week)** (2 King chests + Buff Item). [${defender}] chest cost: 0.`;
 
         const embed = {
           title,

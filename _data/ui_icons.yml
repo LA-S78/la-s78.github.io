@@ -92,3 +92,6 @@ calendar: '<path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><
 # The Activity menu's search box
 search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'
 scroll: '<path d="M15 21H6a2 2 0 0 1-2-2v-1h11v1a2 2 0 0 0 4 0V5a2 2 0 0 1 2-2H8a2 2 0 0 0-2 2v13"/><path d="M21 3a2 2 0 0 1 0 4h-2"/><path d="M9.5 8h6"/><path d="M9.5 12h6"/>'
+# Season pauses (js/season-pauses.js, the calendar): KvK on hold, and the King frozen
+pause: '<circle cx="12" cy="12" r="10"/><path d="M10 9v6"/><path d="M14 9v6"/>'
+snowflake: '<path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.9 4.9 14.2 14.2"/><path d="m19.1 4.9-14.2 14.2"/><path d="m9 4 3 2 3-2"/><path d="m9 20 3-2 3 2"/><path d="m4 9 2 3-2 3"/><path d="m20 9-2 3 2 3"/>'

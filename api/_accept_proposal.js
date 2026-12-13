@@ -6,6 +6,7 @@
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
 import { calculateOverrideAction, defendingAlliance } from './_rotation_schedule.js';
+import { overridesOnHold } from './_cycle_clock.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -306,6 +307,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
 
         const { result } = await updateGist((gist) => {
           const rewardsState = gistJson(gist, 'rewards-data.json', {});
+          // No overrides while Kingdom War is on hold (season pauses)
+          const calendar = gistJson(gist, 'calendar-state.json', {});
+          if (overridesOnHold(calendar, Number(targetWeek))) {
+            throw new Error(
+              'Kingdom War is on hold (season pause): no defense overrides until it is back.',
+            );
+          }
 
           const cycleState = rewardsState.cycle_state || {
             macro_cycle: 1,

@@ -58,6 +58,8 @@ import {
   saveRegisterChange,
 } from './_rename.js';
 import { tidyList, tidyUp } from './_tidy_up.js';
+import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 
 export const LOOKUPS_PER_DAY = 30;
 const FILE = 'steward-tools.json';
@@ -264,6 +266,37 @@ async function linkRenamed(req, res, { gist, session }) {
 /** The longest alliance name kept (the game's are shorter). */
 const NAME_MAX = 40;
 
+/**
+ * The Steward page's season pauses card: the pauses under way or to come, today's GT date,
+ * the alliances a King can be (by rank, with colours) and who holds the Capitol now.
+ */
+async function pausesView(gist) {
+  const state = gistJson(gist, 'calendar-state.json', {});
+  const config = { ...DEFAULT_CALENDAR_CONFIG, ...state };
+  const map = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+  const rewards = gistJson(gist, 'rewards-data.json', {});
+  const now = Date.now();
+  const status = getCycleState(new Date(now), config);
+  const slot = status.scheduleSlot;
+  // The holder now: the King while frozen, else this week's scheduled alliance once it has
+  // captured, else last week's (the one holding it until Friday)
+  const schedule = rewards.cycle_state?.active_schedule || {};
+  const order = ['week_1', 'week_2', 'week_3', 'downtime'];
+  const prev = order[(order.indexOf(slot) + 3) % 4];
+  const holder = status.pause?.capitol
+    ? status.pause.capitol.king
+    : (status.capitolCaptured ? schedule[slot] : schedule[prev]) || null;
+  const coloured = sanitizeAlliances(map, await getRoleColors().catch(() => ({})));
+  return {
+    today: gtDate(now, config),
+    pauses: currentPauses(config, now),
+    holder,
+    alliances: Object.entries(coloured)
+      .map(([tag, a]) => ({ tag, rank: parseInt(a?.rank, 10) || null, color: a?.color || null }))
+      .sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99)),
+  };
+}
+
 export async function stewardTools(req, res, { gist, session }) {
   if (!isSteward(session.uid)) {
     return res.status(403).json({ error: say('api_dashboard.stewards_only') });
@@ -418,6 +451,42 @@ export async function stewardTools(req, res, { gist, session }) {
     return done
       ? res.status(200).json({ relinked: tag })
       : res.status(409).json({ error: say('api_dashboard.relink_none') });
+  }
+
+  // Season pauses (api/_season_pause.js; owner, 2026-12-13): the list, and a save or an end.
+  // ?steward=pauses | ?steward=pause-save&data=<JSON> | ?steward=pause-end&id=pause_…
+  if (what === 'pauses') return res.status(200).json(await pausesView(gist));
+  if (what === 'pause-save' || what === 'pause-end') {
+    let input = null;
+    if (what === 'pause-save') {
+      try {
+        input = JSON.parse(String(req.query.data || ''));
+      } catch {
+        return res.status(400).json({ error: say('api_dashboard.pause_parts') });
+      }
+    }
+    const by = session.name || 'a Steward';
+    let out = null;
+    await updateGist(
+      (fresh) => {
+        const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+        const config = { ...DEFAULT_CALENDAR_CONFIG, ...state };
+        const alliances = gistJson(fresh, 'map-state.json', { alliances: {} }).alliances || {};
+        out =
+          what === 'pause-save'
+            ? savePause(config, input, { alliances, by })
+            : endPause(config, String(req.query.id || ''), { by });
+        if (out.error) return null;
+        state.season_pauses = config.season_pauses;
+        return {
+          files: { 'calendar-state.json': state },
+          description: `Season pause ${what === 'pause-save' ? 'saved' : 'ended'} by ${by}`,
+        };
+      },
+      { gist },
+    );
+    if (out?.error) return res.status(409).json({ error: say(`api_dashboard.${out.error}`) });
+    return res.status(200).json({ ok: true, ...(out || {}) });
   }
 
   if (what === 'quota') {
