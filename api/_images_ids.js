@@ -8,7 +8,7 @@
 // As for the other stores (api/_id_stores.js), readers get the slug form and saves keep the
 // stored form; a slug that isn't an alliance on the map stays as written.
 
-import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_register.js';
+import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_alliance_register.js';
 import { tagSlug } from './_alliances.js';
 
 export const IMAGES_FILE = 'alliance-images.json';

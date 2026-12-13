@@ -21,6 +21,12 @@
   height: 32px;
 }
 
+/* A name on a chart (the Alliance Dashboard's charts of player IDs): about a line high */
+.player-portrait.pf-xs {
+  width: 20px;
+  height: 20px;
+}
+
 /* A card's picture (the Stats lookup, the Steward lookup). Not pf-lg: that's the 120px
    frame preview on the alliance pictures page. */
 .player-portrait.pf-card {

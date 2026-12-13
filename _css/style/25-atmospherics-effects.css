@@ -28,7 +28,7 @@
   background: radial-gradient(
     circle 400px at center 40%,
     rgba(var(--active-theme), 0.4) 0%,
-    rgba(var(--active-theme), 0.15) 50%,
+    rgba(var(--glow-second, var(--active-theme)), 0.15) 50%,
     transparent 100%
   );
   animation:
@@ -122,6 +122,9 @@
   transform: translate(-50%, -50%);
 }
 .mote:nth-child(3n) {
+  /* the palette's second colour (87-palettes.css) */
+  background: var(--mote-second, var(--accent-color));
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--mote-second, var(--accent-color)) 60%, transparent);
   animation-duration: 8s;
   width: 2px;
   height: 2px;

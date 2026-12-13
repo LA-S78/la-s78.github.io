@@ -3,7 +3,13 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Сборник по выживанию
+  subtitle: Справочник выживания
+  activity_back: Портал
+appearance_sync:
+  failed: Ваш внешний вид не удалось сохранить в аккаунте прямо сейчас. Он сохранен на этом устройстве и будет загружен позже.
+  too_big: Ваш внешний вид слишком велик для сохранения в аккаунте. Он сохранен на этом устройстве.
+  signed_out: Срок действия входа истек, поэтому ваш внешний вид не сохраняется в аккаунте. Войдите снова, чтобы сохранить его.
+  dismiss: ОК
 footer:
   nav_home: Главная
   nav_rules: Правила
@@ -186,35 +192,37 @@ identity:
   account: Ваш аккаунт
   sign_in: Войти
   signing_in: Вход…
-  sign_in_failed: Не удалось войти, попробуйте снова
+  sign_in_failed: Ошибка входа, повторите попытку
   sign_in_again: Войти снова
   refresh: Обновить доступ
   sign_out: Выйти
   force_update: Обновить приложение
   force_updating: Обновление…
-  dashboard: Панель альянса
-  steward_tools: Инструменты Steward
-  role_steward: Steward
+  dashboard: Панель управления альянсом
+  steward_tools: Инструменты стюарда
+  user_dashboard: Панель пользователя
+  close: Закрыть
+  role_steward: Стюард
   role_r5: R5
   role_r4: R4
   role_officer: Офицер
   role_member: Участник
   role_guest: Гость
-  role_expired: Истёк
+  role_expired: Истек
   alliance_label: Альянс
   alliance_none: нет
   access_title: Ваш доступ
-  access_view: Просмотр карты, расписаний и рейтингов
-  access_draft: Черновики планов в режиме планировщика
-  access_join: Вступите в Discord-сервер NAP, чтобы получить больше доступа
-  access_ask_leader: Попросите своего R4 или R5 отправить ваши планы как предложения
-  access_send: Отправка предложений по карте, рейтингу, чёрному списку и наградам (5 в день)
-  access_send_unlimited: Отправка предложений без дневного лимита
-  access_approve: Одобрение и отклонение предложений в Discord
-  access_expired: Срок входа истёк. Войдите снова, чтобы отправлять предложения.
-  expires_days: Вход истекает через {n} дн.
-  expires_one: Вход истекает через 1 день
-  expires_today: Вход истекает сегодня
-  found_role_id: найден по ID роли
-  found_role_name: найден по названию роли
-  found_nickname: найден по нику
+  access_view: Просматривайте живую карту, расписания и турнирные таблицы
+  access_draft: Создавайте планы в режиме Планировщика
+  access_join: Присоединяйтесь к NAP Discord серверу для получения дополнительного доступа
+  access_ask_leader: Попросите вашего R4 или R5 отправить ваши планы в качестве предложений
+  access_send: Отправляйте предложения по карте, таблицам, черному списку и наградам (5 в день)
+  access_send_unlimited: Отправляйте предложения без дневного лимита
+  access_approve: Утверждайте или отклоняйте предложения в Discord
+  access_expired: Срок вашего входа истек. Войдите снова, чтобы отправить предложения.
+  expires_days: До истечения входа {n} дней
+  expires_one: До истечения входа 1 день
+  expires_today: Срок входа истекает сегодня
+  found_role_id: найдено по ID роли
+  found_role_name: найдено по имени роли
+  found_nickname: найдено по никнейму

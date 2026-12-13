@@ -26,10 +26,10 @@
 //     Each player is kept once; every alliance has its own lists, so the filter shows them.
 // Research donations and help are not kept (owner: they stay off the public stats).
 
-import { get, put, list, del } from '@vercel/blob';
+import { get, put, list, del } from './_blob.js';
 import { createHmac } from 'node:crypto';
 import { gistJson, isTestDeployment } from './_gist.js';
-import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { foldName, trackerConfigured } from './_tracker.js';
 import { measureAlliances } from './_alliance_ids.js';
 import { ASCENSION_FILE, napTags } from './_ascension.js';
@@ -186,6 +186,13 @@ async function lookupFiles(store) {
   const files = { index, series, at: Date.now() };
   if (store === blobStore) lookupCache = files;
   return files;
+}
+
+/** The daily NAP player index ({ day, players: { uid: [...] } }) or null; the dashboard's
+ * player IDs (api/_dashboard_ids.js) read it, never the tracker. */
+export async function readPlayerIndex(store = blobStore) {
+  if (store === blobStore && !blobToken()) return null;
+  return (await lookupFiles(store)).index || null;
 }
 
 /**

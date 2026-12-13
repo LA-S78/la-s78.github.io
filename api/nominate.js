@@ -2,14 +2,15 @@
 // Nominations for the open reward period (api/_reward_period.js). An alliance saves a ranked
 // list of players; the chests are worked out from it (api/_nomination_assign.js), here and
 // again whenever the Kingdom War result changes what's available.
+// Also hosts: handout (the King's console) and Fill from sheet (sheet-*). See docs/API-MAP.md.
 
-import { withCurrentAlliance } from './_register.js';
+import { withCurrentAlliance } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifySessionToken, verifyToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod, syncRewardPeriod } from './_reward_period.js';
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
 import {
   CHEST_TYPES,
   chestCounts,
@@ -28,11 +29,15 @@ import { inLanguage, say } from './_messages.js';
 import { sameTag } from './_alliances.js'; // RâvN ≠ RÂVN; RAVN = RÂVN
 import { fetchAlliance, findMember, looksLikeId, memberPictures } from './_tracker.js';
 import { allianceFrame } from './_alliance_images.js';
-import { fetchSourceTable } from './_google_source.js';
+import { fetchSheetGrid, fetchSheetTabs } from './_google_source.js';
+import {
+  linkFromPage,
+  linkList,
+  readList,
+  readSavedList,
+  sheetCallAllowed,
+} from './_sheet_list.js';
 import { dashboardFile, findAllianceKey, readDashboard } from './_dashboard.js';
-
-/** The tab the alliance's sheet keeps its capitol list in (Duel Tools script, v4.0). */
-export const CAPITOL_TAB = 'Capitol Ranking';
 
 export default function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
@@ -127,9 +132,15 @@ async function respond(req, res) {
           // so officers can type an ID and see who it is
           ids: nominations[tag]?.ids || {},
           players: tracker ? Object.fromEntries(tracker.members.map((m) => [m.uid, m.name])) : null,
-          // The alliance's Google Sheet, for "Fill from sheet" (kept from the last fill)
-          sheetUrl: savedSheetUrl(gist, mapState, tag),
+          // The alliance's Google Sheet and where its list is, for "Fill from sheet"
+          ...sheetInfo(gist, tag),
         };
+        // A Steward's test link (/nominate alliance:): the page opens even when rewards are
+        // closed; saving is refused below
+        if (payload.test) {
+          body.test = true;
+          body.period = { ...body.period, open: true };
+        }
       }
       return res.status(200).json(body);
     } catch (err) {
@@ -143,7 +154,9 @@ async function respond(req, res) {
   }
 
   if (req.body?.action === 'handout') return handleHandout(req, res);
-  if (req.body?.action === 'sheet-fill') return sheetFill(req, res);
+  if (['sheet-tabs', 'sheet-grid', 'sheet-link', 'sheet-fill'].includes(req.body?.action)) {
+    return sheetAction(req, res);
+  }
 
   const { token } = req.body || {};
   const botToken = process.env.DISCORD_BOT_TOKEN;
@@ -158,6 +171,7 @@ async function respond(req, res) {
     return res.status(403).json({ error: say('api_nominate.token_invalid') });
   }
   const tag = String(payload.alliance || '').trim();
+  if (payload.test) return res.status(409).json({ error: say('api_nominate.test_no_save') });
 
   // The ranked list, best first. An old page still open may send filled slots instead.
   const raw = Array.isArray(req.body.ranked)
@@ -366,70 +380,94 @@ function calendarConfig(gist) {
 
 // ---------------------------------------------------------------------------------------
 // "Fill from sheet" (owner request, 2026-11-27): the nomination list from the alliance's own
-// Google Sheet, its "Capitol Ranking" tab (the Duel Tools script writes it: the newest
-// week's top scores, players marked Excluded or Left skipped). Only fills the page's list;
-// the leader checks it and saves as usual. The sheet's link is kept in the alliance's
-// dashboard settings (`capitolSheet`), so next time it's one tap.
+// Google Sheet. Where the list is (tab, cells, the name / player ID / score columns) is
+// picked once with the sheet picker (js/sheet-list.js) and kept in the alliance's dashboard
+// settings as capitolLink (api/_sheet_list.js); a Duel Tools sheet ("Capitol Ranking" tab)
+// works without picking. Only fills the page's list: the leader checks it and saves as usual.
 // ---------------------------------------------------------------------------------------
 
-function savedSheetUrl(gist, mapState, tag) {
-  const alliances = mapState?.alliances || {};
-  const file = dashboardFile(findAllianceKey(alliances, tag) || tag, alliances, gist);
-  const url = readDashboard(gistJson(gist, file, {}), tag).settings?.capitolSheet;
-  return typeof url === 'string' ? url : '';
+/** The alliance's dashboard file and settings. */
+function allianceSettings(gist, tag) {
+  const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
+  const key = findAllianceKey(alliances, tag);
+  const file = dashboardFile(key || tag, alliances, gist);
+  return { key, file, settings: readDashboard(gistJson(gist, file, {}), tag).settings || {} };
 }
 
-/** POST { action: 'sheet-fill', token, url } → { names, week, url } (nothing saved but the link). */
-async function sheetFill(req, res) {
+/** What the page needs to show the sheet picker: the sheet's address and the saved link. */
+function sheetInfo(gist, tag) {
+  const { settings } = allianceSettings(gist, tag);
+  const url = settings.capitolLink?.url || settings.sheetUrl || settings.capitolSheet;
+  const link = settings.capitolLink;
+  return {
+    sheetUrl: typeof url === 'string' ? url : '',
+    sheetLink: link ? { tab: link.tab, gid: link.gid, range: link.range, cols: link.cols } : null,
+  };
+}
+
+/** The fill as the page shows it: names (an ID when there is one) and the sheet's scores. */
+function fillResult(read) {
+  return {
+    names: read.rows.map((r) => (r.id && looksLikeId(r.id) ? r.id : r.name)),
+    scores: read.rows.map((r) => ({ name: r.name, score: r.score ?? null })),
+    week: read.week || '',
+  };
+}
+
+/**
+ * POST { action: 'sheet-tabs' | 'sheet-grid' | 'sheet-link' | 'sheet-fill', token, … }:
+ * the sheet picker's tabs and grid, linking the list, and filling from it.
+ */
+async function sheetAction(req, res) {
   const payload = verifyToken(String(req.body?.token || ''), process.env.DISCORD_BOT_TOKEN, {
     action: 'nominate',
   });
   if (!payload) return res.status(403).json({ error: say('api_nominate.token_invalid') });
   const tag = String(payload.alliance || '').trim();
-  const url = String(req.body?.url || '')
-    .trim()
-    .slice(0, 500);
-  if (!url) return res.status(400).json({ error: say('api_nominate.sheet_link_needed') });
-
-  let data;
+  const body = req.body || {};
+  if (!sheetCallAllowed(`nominate:${tag}`)) {
+    return res.status(429).json({ error: say('api_sheets.too_many') });
+  }
   try {
-    data = await fetchSourceTable({ kind: 'sheet', url, sheet: CAPITOL_TAB, headerRows: 1 });
+    if (body.action === 'sheet-tabs') {
+      return res.status(200).json({ tabs: await fetchSheetTabs({ url: body.url }) });
+    }
+    if (body.action === 'sheet-grid') {
+      return res.status(200).json({ grid: await fetchSheetGrid({ url: body.url, gid: body.gid }) });
+    }
+    if (body.action === 'sheet-link') {
+      const read = await linkList(body.link, 'capitol', `[${tag}] nomination link`);
+      const { tab, gid, range, cols } = read.link;
+      // A Steward's test link changes nothing stored (Gemini's review, 2026-11-27: a test is a
+      // sandbox): the page keeps the link for this visit and sends it back with each fill
+      if (payload.test) {
+        return res
+          .status(200)
+          .json({ ...fillResult(read), link: { tab, gid, range, cols }, testLink: read.link });
+      }
+      await updateGist((gist) => {
+        const { key, file } = allianceSettings(gist, tag);
+        if (!key) return {};
+        const raw = gistJson(gist, file, {});
+        const settings = { ...(raw.settings || {}), capitolLink: read.link };
+        if (!settings.sheetUrl) settings.sheetUrl = read.link.url;
+        return {
+          files: { [file]: { ...raw, settings } },
+          description: `Capitol sheet list linked for [${key}]`,
+        };
+      });
+      return res.status(200).json({ ...fillResult(read), link: { tab, gid, range, cols } });
+    }
+    // sheet-fill: from the saved link (or a Duel Tools sheet); a test link's own, from the page
+    if (payload.test && body.link) {
+      const { link, error } = linkFromPage(body.link, 'capitol');
+      if (error) return res.status(400).json({ error });
+      return res.status(200).json(fillResult(await readList(link, 'capitol')));
+    }
+    const gist = await readGist();
+    const read = await readSavedList(allianceSettings(gist, tag).settings, 'capitol');
+    return res.status(200).json(fillResult(read));
   } catch (err) {
-    return res.status(400).json({ error: err.message });
+    return res.status(400).json({ error: err.message, code: err.code || undefined });
   }
-  // The "Player" column (else the first), in the tab's order; "Week" from its first row
-  const col = Math.max(
-    0,
-    data.columns.findIndex((c) => /^player/i.test(c)),
-  );
-  const weekCol = data.columns.findIndex((c) => /^week/i.test(c));
-  const names = data.rows
-    .map((r) => String(r[col] || '').trim())
-    .filter(Boolean)
-    .slice(0, 50);
-  if (!names.length) {
-    return res
-      .status(400)
-      .json({ error: say('api_nominate.sheet_no_names', { tab: CAPITOL_TAB }) });
-  }
-  const week = weekCol >= 0 ? String(data.rows[0]?.[weekCol] || '') : '';
-
-  // Remember the link for next time (in the alliance's dashboard settings)
-  try {
-    await updateGist((gist) => {
-      const alliances = gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
-      const key = findAllianceKey(alliances, tag);
-      if (!key) return {};
-      const file = dashboardFile(key, alliances, gist);
-      const raw = gistJson(gist, file, {});
-      if (raw.settings?.capitolSheet === url) return {};
-      return {
-        files: { [file]: { ...raw, settings: { ...(raw.settings || {}), capitolSheet: url } } },
-        description: `Capitol sheet link for [${key}]`,
-      };
-    });
-  } catch (err) {
-    console.warn('Capitol sheet link not kept:', err.message);
-  }
-  return res.status(200).json({ names, week, url });
 }

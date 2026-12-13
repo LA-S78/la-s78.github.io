@@ -2,7 +2,7 @@
  * Your own alliance, picked out across the site.
  *
  * Signed in with an alliance (localStorage "auth-alliance", set at sign-in), its tag glows
- * wherever an alliance tag is shown: the calendar (Capitol card, the week's king, the cycle
+ * wherever an alliance tag is shown: the calendar (Capitol card, its garrison plan, the week's king, the cycle
  * grid, the Capitol Rotation cards), the alliance standings, the rewards tiers and the map's
  * buff summary. The card holding it (a Capitol Rotation week, a standings row, a buff
  * summary row) is picked out too, in the alliance's colour. Both are still: a pulse was
@@ -15,9 +15,10 @@
  */
 (function () {
   // Where a tag is shown (each holds just the tag, e.g. "[WLO]")
-  const TAGS = '.ally-text, .ladder-tag, .alliance-badge, .buff-row-tag, #hero-capitol-holder';
+  const TAGS =
+    '.ally-text, .ladder-tag, .alliance-badge, .buff-row-tag, #hero-capitol-holder, .cal-garrison-tag';
   // The card around a tag that glows with it
-  const CARDS = '.alliance-ladder-row, .ops-week-card, .buff-row';
+  const CARDS = '.alliance-ladder-row, .ops-week-card, .buff-row, .cal-garrison-row';
 
   const norm = (s) =>
     String(s || '')

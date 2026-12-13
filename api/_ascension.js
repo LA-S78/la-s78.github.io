@@ -13,11 +13,11 @@
 
 import { sendMessage } from './_discord_send.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
-import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { trackerConfigured } from './_tracker.js';
 import { measureAlliances } from './_alliance_ids.js';
 import { ascensionButtons } from './_bot_ascension.js';
-import { readRegister } from './_register.js';
+import { readRegister } from './_alliance_register.js';
 import { currentTagFor } from './_rename.js';
 
 export const ASCENSION_FILE = 'ascension.json';

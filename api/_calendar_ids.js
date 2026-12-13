@@ -8,7 +8,7 @@
 // rest of the code doesn't change. A scope that isn't an alliance in the register stays as
 // written. Events' own titles ("[WLO] Muster") are text people see and stay as written.
 
-import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_register.js';
+import { ID_PATTERN, followMerged, onMap, GAME, SERVER } from './_alliance_register.js';
 
 export const CALENDAR_FILE = 'calendar-state.json';
 export const isById = (stored) => Boolean(stored && stored.version === 2);

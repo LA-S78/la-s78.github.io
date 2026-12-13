@@ -1,4 +1,12 @@
-// api/_calendar_helper.js
+// api/_cycle_clock.js
+// The 28-day cycle's clock (was _calendar_helper.js): the calendar settings' defaults, which
+// week of the cycle a date falls in (getCycleState), the cycle's milestones as events and the
+// Capitol rotation board's weeks (describeRotation). Helpers, not an endpoint.
+// Season pauses (api/_season_pause.js) are in the settings: the clock follows them.
+
+import { clockAnchor, pauseAt } from './_season_pause.js';
+import { findTag } from './_alliances.js';
+import { fixAt } from './_rotation_fix.js';
 
 export const DEFAULT_CALENDAR_CONFIG = {
   cycle_anchor: '2026-09-21T02:00:00Z', // Monday 00:00 GT (UTC-2)
@@ -8,6 +16,11 @@ export const DEFAULT_CALENDAR_CONFIG = {
   // Friday (1 = Monday ... 5 = Friday). Before that day the tag shown is the alliance that
   // *will* capture it; from the day after, the one that holds it.
   capture_day_of_week: 5,
+  // The Capitol event's garrison (api/_garrison.js), on the capture day: when it starts (GT
+  // hour), how long it runs, how many alliances garrison in turn, and the capturer's last
+  // window, long enough to reach 100% and end it; the others share the rest equally
+  // (owner, 2026-12-11: four slots over 6 hours)
+  garrison: { slots: 4, event_hours: 6, capture_hours: 2, start_hour_gt: 12 },
   capitol_rotation: [
     { week: 1, is_kw: true, phase: 'Kingdom War Week 1', capitol_rank: 3 },
     { week: 2, is_kw: true, phase: 'Kingdom War Week 2', capitol_rank: 2 },
@@ -48,8 +61,9 @@ export function weekLabel(clockWeek) {
  */
 export function getCycleState(targetDate = new Date(), customConfig = {}) {
   const config = { ...DEFAULT_CALENDAR_CONFIG, ...customConfig };
-  const anchorTime = new Date(config.cycle_anchor).getTime();
   const targetTime = new Date(targetDate).getTime();
+  // A Kingdom War hold that ended moved the clock (season pauses)
+  const anchorTime = clockAnchor(config, targetTime);
 
   const elapsedMs = targetTime - anchorTime;
   const elapsedDays = Math.floor(elapsedMs / MS_PER_DAY);
@@ -85,6 +99,13 @@ export function getCycleState(targetDate = new Date(), customConfig = {}) {
     anchorTime + (daysSinceAnchor + captureDayOfWeek - dayOfWeekNumber) * MS_PER_DAY,
   );
 
+  // Season pauses (api/_season_pause.js): this week's battle on hold (Saturday 12:00 GT), and
+  // this week's capture frozen (the capture day's event, 12:00 GT)
+  const battleAt = kwBattleTime.getTime() + 12 * 3600000;
+  const kvkHeld = Boolean(weekConfig.is_kw && pauseAt(config, battleAt)?.kvk);
+  const frozenAtCapture = pauseAt(config, captureTime.getTime() + 12 * 3600000)?.capitol || null;
+  const isKW = Boolean(weekConfig.is_kw) && !kvkHeld;
+
   return {
     cycleDay, // 1 to 28
     currentWeekNumber, // 1 to 4 (calendar order; use clockWeek/scheduleSlot for the schedule)
@@ -92,13 +113,24 @@ export function getCycleState(targetDate = new Date(), customConfig = {}) {
     scheduleSlot: slotKey, // 'downtime' | 'week_1' | 'week_2' | 'week_3'
     weekName: weekLabel(clockWeek), // 'Off-Week' | 'Kingdom War Week 1..3': the name to show
     dayOfWeekNumber, // 1 to 7 (1 = Mon, 7 = Sun)
-    isKW: weekConfig.is_kw,
+    // A Kingdom War battle this week: a Kingdom War week whose battle isn't on hold. The week
+    // keeps its name (clockWeek) while on hold; kwWeekType is the week's kind either way.
+    isKW,
+    kwWeekType: Boolean(weekConfig.is_kw),
+    kvkHeld,
+    // What is paused right now ({ id, name, kvk, capitol } or null), and this week's capture
+    // frozen ({ end, king }: the King holds; no capture, no garrison)
+    pause: pauseAt(config, targetTime),
+    captureFrozen: frozenAtCapture,
+    // A Steward's correction of who captures this week (api/_rotation_fix.js): it names the
+    // holder in place of the rotation's alliance. None while the Capitol is frozen.
+    fixed: frozenAtCapture ? null : fixAt(config, captureTime.getTime()),
     phaseName: weekConfig.phase,
     capitolRank: weekConfig.capitol_rank,
     nextResetUtc: nextResetTime.toISOString(),
     nextResetTimestamp: Math.floor(nextResetTime.getTime() / 1000),
     kwBattleTimestamp: Math.floor(kwBattleTime.getTime() / 1000),
-    isKWBattleDay: weekConfig.is_kw && dayOfWeekNumber === 6,
+    isKWBattleDay: isKW && dayOfWeekNumber === 6,
     captureDayOfWeek, // 5 = Friday
     captureTimestamp: Math.floor(captureTime.getTime() / 1000),
     isCaptureDay: dayOfWeekNumber === captureDayOfWeek,
@@ -193,6 +225,11 @@ export function generateCycleEvents(startDate, endDate, customConfig = {}) {
  * - captureAt: that week's Friday capture (unix seconds) in the current cycle.
  * - state: 'done' (an earlier week of this cycle), 'current' (this week) or 'upcoming';
  *   captured: this week's Friday capture has happened.
+ * - held: Kingdom War is on hold that week (season pauses); frozen: { end, king } when the
+ *   Capitol is frozen at that week's capture: then tag is the King (null: no King yet) and
+ *   nobody captures.
+ * - fixed: { was, reason } when a Steward corrected that Friday's holder (api/_rotation_fix.js):
+ *   then tag is the alliance named, and was the schedule's.
  *
  * @param {object} status getCycleState() for now
  * @param {object} config the calendar settings
@@ -220,12 +257,66 @@ export function describeRotation(
       const rank =
         tag && Number.isFinite(Number(alliances[tag]?.rank)) ? Number(alliances[tag].rank) : null;
       const weekNumber = Number(w.week);
+      const captureAt =
+        status.captureTimestamp + (weekNumber - status.currentWeekNumber) * 7 * 86400;
+      // That week's capture event (12:00 GT on the capture day)
+      const paused = pauseAt(cfg, captureAt * 1000 + 12 * 3600000);
+      const frozen = paused?.capitol || null;
+      const king = frozen?.king
+        ? findTag(Object.keys(alliances), frozen.king) || frozen.king
+        : null;
       const state =
         weekNumber < status.currentWeekNumber
           ? 'done'
           : weekNumber === status.currentWeekNumber
             ? 'current'
             : 'upcoming';
+      if (frozen) {
+        return {
+          week: weekNumber,
+          clockWeek,
+          isKW: Boolean(w.is_kw),
+          seat,
+          tag: king,
+          rank:
+            king && Number.isFinite(Number(alliances[king]?.rank))
+              ? Number(alliances[king].rank)
+              : null,
+          override: false,
+          replaced: null,
+          color: (king && alliances[king]?.color) || null,
+          captureAt,
+          state,
+          captured: false,
+          held: Boolean(w.is_kw && paused?.kvk),
+          frozen: { end: frozen.end, king },
+        };
+      }
+      // A Steward's correction of that Friday's holder (api/_rotation_fix.js) names the
+      // alliance in place of the schedule's; `fixed` says what it replaced and why
+      const fix = fixAt(cfg, captureAt * 1000);
+      if (fix) {
+        const fixTag = findTag(Object.keys(alliances), fix.tag) || fix.tag;
+        return {
+          week: weekNumber,
+          clockWeek,
+          isKW: Boolean(w.is_kw),
+          seat,
+          tag: fixTag,
+          rank: Number.isFinite(Number(alliances[fixTag]?.rank))
+            ? Number(alliances[fixTag].rank)
+            : null,
+          override: false,
+          replaced: null,
+          color: alliances[fixTag]?.color || null,
+          captureAt,
+          state,
+          captured: state === 'done' || (state === 'current' && Boolean(status.capitolCaptured)),
+          held: Boolean(w.is_kw && paused?.kvk),
+          frozen: null,
+          fixed: { was: tag, reason: fix.reason || '' },
+        };
+      }
       return {
         week: weekNumber,
         clockWeek,
@@ -241,9 +332,43 @@ export function describeRotation(
             ? plainSchedule[slotKey]
             : null,
         color: (tag && alliances[tag]?.color) || null,
-        captureAt: status.captureTimestamp + (weekNumber - status.currentWeekNumber) * 7 * 86400,
+        captureAt,
         state,
         captured: state === 'done' || (state === 'current' && Boolean(status.capitolCaptured)),
+        held: Boolean(w.is_kw && paused?.kvk),
+        frozen: null,
+        fixed: null,
       };
     });
+}
+
+/**
+ * Whether a defense override for a week of the current cycle can't be made because Kingdom
+ * War is on hold (season pauses, api/_season_pause.js): now, or at that week's battle.
+ * @param {number} clockWeek the schedule week (1..3)
+ */
+export function overridesOnHold(customConfig = {}, clockWeek, now = Date.now()) {
+  const config = { ...DEFAULT_CALENDAR_CONFIG, ...customConfig };
+  const status = getCycleState(new Date(now), config);
+  if (status.pause?.kvk) return true;
+  const row = describeRotation(status, config).find((r) => r.clockWeek === Number(clockWeek));
+  return Boolean(row?.held);
+}
+
+/**
+ * A week a defense override would change that a Steward has corrected (api/_rotation_fix.js),
+ * or null: an override moves the target week's alliance and, as a swap, Week 3's, so either
+ * one corrected and still to come blocks it (the correction would hide the override). Returns
+ * the row ({ clockWeek, captureAt, ... }, describeRotation) of the first such week.
+ * @param {number} clockWeek the schedule week (1..3) the override is for
+ */
+export function overrideCorrected(customConfig = {}, clockWeek, now = Date.now()) {
+  const config = { ...DEFAULT_CALENDAR_CONFIG, ...customConfig };
+  const status = getCycleState(new Date(now), config);
+  const weeks = [Number(clockWeek), 3];
+  return (
+    describeRotation(status, config).find(
+      (r) => weeks.includes(r.clockWeek) && r.fixed && !r.captured,
+    ) || null
+  );
 }

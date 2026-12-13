@@ -290,19 +290,20 @@
   border: 1px solid var(--border-color);
   border-radius: 8px;
   padding: 0.9rem 1.4rem;
-  text-align: right;
+  text-align: left; /* as on phones (owner, 2026-12-11: one layout, not two) */
   min-width: 180px;
 }
 
 /* The Capitol holder's banner in the holder box (api/calendar.js capitolHolderImage; owner,
    2026-11-17, chosen over the whole top card: more of the picture shows, beside the tag it
    belongs to, and it suits the phone layout, where the top card has no frame). Darker on
-   the side the text is on (the right on desktop); fades in once loaded (js/ally-pics.js). */
+   the side the text is on (the left, on every screen size since 2026-12-11); fades in once
+   loaded (js/ally-pics.js). */
 .cal-capitol-card.has-ally-pic {
   --pic-fade: var(--surface-dark);
   background:
     linear-gradient(
-      270deg,
+      90deg,
       color-mix(in srgb, var(--pic-fade) 80%, transparent) 0%,
       color-mix(in srgb, var(--pic-fade) 55%, transparent) 60%,
       color-mix(in srgb, var(--pic-fade) 35%, transparent) 100%
@@ -328,6 +329,185 @@
   /* No halo of its own (owner, 2026-11-16): a glow on a tag means "your alliance" across the
      site (js/my-alliance.js, .is-my-ally), so the holder glows only for its own members. Its
      size, weight and the alliance's colour (js/calendar.js) make it stand out already. */
+}
+
+/* The garrison plan for the Capitol event (js/calendar.js renderGarrison; owner,
+   2026-12-11): under the holder card, the same width, left-aligned like it. A bar of the
+   windows (the one under way filling up as it goes) and a row per alliance, in its colour;
+   past windows faded, yours outlined (js/my-alliance.js). */
+.cal-capitol-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* the card as wide as the plan under it */
+  gap: 0.6rem;
+  width: min(100%, 360px);
+}
+
+.cal-garrison[hidden] {
+  display: none;
+}
+
+.cal-garrison {
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.cal-garrison-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.cal-garrison-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.cal-garrison-span {
+  color: var(--text-muted, inherit);
+}
+
+.cal-garrison-status {
+  margin-left: auto;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted, inherit);
+  white-space: nowrap;
+}
+
+.cal-garrison-status.is-live {
+  color: var(--status-danger-hover, #f87171);
+}
+
+.cal-garrison-status.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 0.05em;
+}
+
+.cal-garrison-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  margin-bottom: 0.45rem;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cal-garrison-seg {
+  position: relative;
+  flex-basis: 0;
+  background: color-mix(in srgb, var(--ally, var(--accent-color)) 40%, transparent);
+}
+
+.cal-garrison-seg > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: var(--ally, var(--accent-color));
+}
+
+.cal-garrison-seg.is-done {
+  background: var(--ally, var(--accent-color));
+  opacity: 0.35;
+}
+
+.cal-garrison-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.cal-garrison-row {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem 0.55rem;
+  border-left: 3px solid color-mix(in srgb, var(--ally, var(--accent-color)) 70%, transparent);
+  border-radius: 4px;
+}
+
+.cal-garrison-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.cal-garrison-row.is-done {
+  opacity: 0.5;
+}
+
+.cal-garrison-row.is-now {
+  background: color-mix(in srgb, var(--ally, var(--accent-color)) 16%, transparent);
+  border-left-color: var(--ally, var(--accent-color));
+}
+
+.cal-garrison-tag {
+  font-weight: 700;
+}
+
+/* "You" and "Captures": small labels after the tag */
+.cal-garrison-chip {
+  padding: 0.05rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.cal-garrison-chip.is-you {
+  display: none;
+  background: color-mix(in srgb, var(--ally, var(--accent-color)) 30%, transparent);
+  color: inherit;
+}
+
+.cal-garrison-row.is-my-ally-card .cal-garrison-chip.is-you {
+  display: inline;
+}
+
+.cal-garrison-chip.is-capture {
+  border: 1px solid currentColor;
+  color: var(--accent-text);
+}
+
+.cal-garrison-when {
+  margin-left: auto;
+  color: var(--text-muted, inherit);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cal-garrison-state {
+  font-size: 0.72rem;
+  color: var(--text-muted, inherit);
+}
+
+.cal-garrison-row.is-now .cal-garrison-state {
+  font-weight: 700;
+  color: inherit;
+}
+
+/* When to leave (or hold to 100%): the instruction, so it stands out */
+.cal-garrison-target {
+  margin-left: auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cal-garrison-row.is-done .cal-garrison-target {
+  visibility: hidden;
 }
 
 .cal-capitol-rank {
@@ -645,7 +825,7 @@
   flex: 0 0 auto;
   border-radius: 50%;
   border: 1px solid var(--border-color);
-  background: var(--card-bg);
+  background: var(--surface-inset, var(--card-bg));
   color: var(--text-main);
   font-size: 1.4rem;
   line-height: 1;
@@ -681,6 +861,18 @@
   font-weight: 700;
   color: var(--text-main);
 }
+/* A week a Steward corrected (api/_rotation_fix.js): a small pencil, the reason on hover */
+.cal-fixed {
+  display: inline-flex;
+  margin-left: 3px;
+  opacity: 0.75;
+}
+
+.cal-fixed .ui-ic {
+  width: 0.9em;
+  height: 0.9em;
+}
+
 .cal-king.is-unknown {
   font-weight: 500;
   color: var(--text-muted);
@@ -701,7 +893,7 @@
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  background: var(--card-bg);
+  background: var(--surface-inset, var(--card-bg));
   border: 1px solid var(--border-color);
   color: var(--text-main);
   font-family: var(--font-body);
@@ -883,13 +1075,17 @@
   opacity: 0.55;
 }
 .ag-event {
+  /* Closer to the cards /calendar draws in Discord (owner, 2026-11-28: the page's looked
+     washed out beside them): a darker card, so pictures keep their colour and the text
+     stands out; the event's colour as a thicker edge and in its time */
+  --ag-base: color-mix(in srgb, rgb(var(--active-theme)) 5%, #0f0d0b);
   display: grid;
   grid-template-columns: 4.6rem minmax(0, 1fr);
   gap: 0.75rem;
-  padding: 0.65rem 0.8rem;
-  background: var(--card-bg);
+  padding: 0.7rem 0.85rem;
+  background: color-mix(in srgb, var(--ag-base) 94%, transparent);
   border: 1px solid var(--border-color);
-  border-left: 4px solid var(--k);
+  border-left: 6px solid var(--k);
   border-radius: 8px;
 }
 .ag-time {
@@ -898,8 +1094,9 @@
   line-height: 1.15;
 }
 .ag-time b {
-  font-size: 1.05rem;
-  color: var(--text-main);
+  font-size: 1.2rem;
+  /* The event's colour, lightened so dark ones (Elixir Scramble's green) stay readable */
+  color: color-mix(in srgb, var(--k) 60%, #fff);
 }
 .ag-time small {
   font-size: 0.6rem;
@@ -916,9 +1113,9 @@
   min-width: 0;
 }
 .ag-title {
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-main);
-  font-size: 0.92rem;
+  font-size: 1.1rem;
   overflow-wrap: anywhere;
 }
 .ag-meta {
@@ -930,7 +1127,7 @@
   color: var(--text-muted);
 }
 .ag-kind {
-  color: var(--k);
+  color: color-mix(in srgb, var(--k) 75%, #fff);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -959,7 +1156,7 @@
   opacity: 0.45;
 }
 .ag-event.is-live {
-  background: color-mix(in srgb, var(--k) 14%, var(--card-bg));
+  background: color-mix(in srgb, var(--k) 14%, var(--ag-base));
   border-color: var(--k);
   box-shadow: 0 0 14px color-mix(in srgb, var(--k) 25%, transparent);
 }
@@ -1145,15 +1342,17 @@
    the right, never leaving a gap) so its subject, about two-thirds across every picture,
    stays in frame. Wider cards show the picture's full width, so they don't change. */
 .ag-event.has-pic {
-  --pic-fade: var(--card-bg-solid, #1b1714);
+  /* Faded into the dark card only where the text starts (owner: bolder), so most of the
+     scene shows; the text keeps a strong shadow over it (below) */
+  --pic-fade: var(--ag-base);
   background:
     linear-gradient(
       90deg,
       var(--pic-fade) 0%,
-      var(--pic-fade) 22%,
-      color-mix(in srgb, var(--pic-fade) 82%, transparent) 45%,
-      color-mix(in srgb, var(--pic-fade) 55%, transparent) 75%,
-      color-mix(in srgb, var(--pic-fade) 40%, transparent) 100%
+      color-mix(in srgb, var(--pic-fade) 90%, transparent) 12%,
+      color-mix(in srgb, var(--pic-fade) 62%, transparent) 36%,
+      color-mix(in srgb, var(--pic-fade) 30%, transparent) 66%,
+      color-mix(in srgb, var(--pic-fade) 10%, transparent) 100%
     ),
     var(--pic) 55% center / cover no-repeat,
     var(--pic-fade);
@@ -1164,18 +1363,25 @@
     linear-gradient(
       90deg,
       color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 0%,
-      color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 22%,
-      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 82%, transparent) 45%,
-      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 55%, transparent) 75%,
-      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 40%, transparent) 100%
+      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 90%, transparent) 12%,
+      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 62%, transparent) 36%,
+      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 30%, transparent) 66%,
+      color-mix(in srgb, color-mix(in srgb, var(--k) 14%, var(--pic-fade)) 10%, transparent) 100%
     ),
     var(--pic) 55% center / cover no-repeat,
     var(--pic-fade);
 }
 
+.ag-event.has-pic .ag-time,
+.ag-event.has-pic .ag-title,
 .ag-event.has-pic .ag-desc,
 .ag-event.has-pic .ag-meta {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  text-shadow:
+    0 1px 2px #000,
+    0 0 10px rgba(0, 0, 0, 0.75);
+}
+.ag-event.has-pic .ag-desc {
+  color: color-mix(in srgb, var(--text-muted) 70%, #fff);
 }
 
 /* Leaders: "Edit events" (showing Edit / Delete on their events while on) and "Add an event",
@@ -1225,4 +1431,152 @@ dialog.cal-confirm {
   background: color-mix(in srgb, var(--status-danger) 85%, black) !important;
   border-color: color-mix(in srgb, var(--status-danger) 85%, black) !important;
   box-shadow: 0 6px 18px color-mix(in srgb, var(--status-danger) 45%, transparent) !important;
+}
+
+/* An alliance's opt-in to a server-wide event's reminder (js/calendar.js openOptinDialog;
+   owner, 2026-11-28): a small button under the event's time for its R4/R5 */
+.ag-optin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 2px 8px;
+  width: max-content;
+  max-width: 100%;
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--ag-base, #0f0d0b) 80%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ag-optin .ui-ic {
+  width: 12px;
+  height: 12px;
+}
+.ag-optin:hover {
+  color: var(--text-main);
+  border-color: var(--accent-color);
+}
+.ag-optin.is-on {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent-color) 70%, transparent);
+}
+/* Its pop-up: who to ping */
+.cal-optin-intro {
+  margin: 0 0 8px;
+}
+.cal-optin-pings {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.cal-optin-pings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.cal-optin-role input[type='text'] {
+  width: 100%;
+}
+/* The form's "let alliances opt in" (Stewards) */
+.cal-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Season pauses (api/_season_pause.js; owner, 2026-12-13): Kingdom War on hold
+   (amber) and the Capitol frozen (ice blue), in the hero, the week and cycle views
+   ========================================================================== */
+:root {
+  --pause-hold: var(--status-warning);
+  --pause-ice: #7cc4e8;
+}
+.badge-hold {
+  background: color-mix(in srgb, var(--pause-hold) 18%, transparent);
+  border: 1px solid var(--pause-hold);
+  color: var(--pause-hold);
+}
+.badge-ice {
+  background: color-mix(in srgb, var(--pause-ice) 16%, transparent);
+  border: 1px solid var(--pause-ice);
+  color: var(--pause-ice);
+}
+.cal-badge .ui-ic {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+#metric-kw-box.is-held .metric-val {
+  color: var(--pause-hold);
+}
+#hero-capitol-holder.is-muted {
+  color: var(--text-muted);
+}
+.cal-king.is-frozen {
+  color: var(--pause-ice);
+}
+.cal-king.is-frozen .ui-ic,
+.wk-label .ui-ic,
+.cy-week b .ui-ic {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.wk-label .ui-ic,
+.cy-week b .ui-ic {
+  color: var(--pause-hold);
+}
+.wk-day.is-paused:not(.is-today),
+.cy-day.is-paused:not(.is-today) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--pause-hold) 55%, var(--border-color));
+}
+.cal-range {
+  flex-wrap: wrap;
+}
+.cal-range-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--pause-hold);
+}
+.cy-until-row {
+  align-items: center;
+}
+.cy-until {
+  padding: 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--pause-hold) 55%, var(--border-color));
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pause-hold);
+}
+.cy-until span {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+#events-timeline-container .ag-event.ag-pause.is-hold {
+  --k: var(--pause-hold);
+}
+#events-timeline-container .ag-event.ag-pause.is-ice {
+  --k: var(--pause-ice);
+}
+.ag-pause .ag-time b {
+  color: var(--k);
+  font-size: 0.78rem;
+}
+.ag-pause .ag-ic {
+  color: var(--k);
+}
+.wk-label .cal-king.is-frozen .ui-ic,
+.cy-week .cal-king.is-frozen .ui-ic {
+  color: var(--pause-ice);
 }

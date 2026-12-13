@@ -1,4 +1,6 @@
-// api/_rank_helper.js
+// api/_standings.js
+// The NAP standings for /rank (was _rank_helper.js): list the alliances by rank and move one
+// to a new rank. Helpers, not an endpoint.
 import { readGist, gistJson, updateGist } from './_gist.js';
 import { ambiguousTags, findTag } from './_alliances.js';
 import { say } from './_messages.js';

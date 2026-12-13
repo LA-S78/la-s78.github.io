@@ -5,7 +5,7 @@
 import { InteractionResponseType } from 'discord-interactions';
 import { NOT_HANDLED, resolveActorName, sendEphemeralMessage } from './_bot_common.js';
 import { say } from './_messages.js';
-import { listAllianceRanks, setAllianceRank } from './_rank_helper.js';
+import { listAllianceRanks, setAllianceRank } from './_standings.js';
 import { isSteward } from './_stewards.js';
 
 /** --- /rank COMMAND --- */

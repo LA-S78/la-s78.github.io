@@ -220,7 +220,8 @@ dialog .dialog-controls {
   width: 100%;
   margin-top: 5px;
 }
-dialog button,
+/* Not the site's dropdown inside a pop-up (js/site-dialog.js): it looks as it does on the page */
+dialog button:not(.site-select-btn),
 dialog a.dialog-btn {
   background-color: color-mix(in srgb, var(--surface-card) 80%, transparent);
   color: var(--text-main);
@@ -237,7 +238,7 @@ dialog a.dialog-btn {
   justify-content: center;
   transition: all 0.2s ease;
 }
-dialog button:hover,
+dialog button:not(.site-select-btn):hover,
 dialog a.dialog-btn:hover {
   background-color: var(--accent-color);
   color: var(--bg-color);

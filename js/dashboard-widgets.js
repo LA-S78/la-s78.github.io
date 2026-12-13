@@ -195,16 +195,161 @@
   }
 
   /**
+   * Alliances' colours (owner, 2026-12-01): a name written with its tag in square brackets,
+   * "[WLO]" or "[WLO] Wolves", takes that alliance's colour on any chart; a bare "WLO" doesn't,
+   * so it only happens when meant. The tag must match exactly, or (ignoring capitals) only one
+   * alliance. The page fills the colours in (setAllianceColours) from the site's alliance list.
+   */
+  let allyColours = {};
+  function allyColour(name) {
+    const m = /^\s*\[([^[\]]{1,16})\]/.exec(String(name ?? ''));
+    if (!m) return '';
+    const tag = m[1].trim();
+    let c = allyColours[tag];
+    if (!c) {
+      const lower = tag.toLowerCase();
+      const hits = Object.keys(allyColours).filter((t) => t.toLowerCase() === lower);
+      if (hits.length === 1) c = allyColours[hits[0]];
+    }
+    return c && /^#[0-9a-f]{6}$/i.test(c) ? c : '';
+  }
+  /** style="--dw: …" for an alliance's colour, or nothing. */
+  const allyStyle = (name) => {
+    const c = allyColour(name);
+    return c ? ` style="--dw: ${c}"` : '';
+  };
+
+  /**
+   * Player and alliance IDs (owner request, 2026-12-01): a chart whose names column holds the
+   * game's IDs (options.labelKind 'player' | 'alliance') is drawn with each one's name in
+   * place of the number, everywhere a name shows (axes, legends, readouts, lists to pick
+   * from), and with their picture where there's room: a player's portrait in their frame, an
+   * alliance's badge. The page gives the names and pictures (setIds, from /api/dashboard,
+   * api/_chart_labels.js; setBadges); an ID it doesn't know stays a number.
+   */
+  const idInfo = { player: {}, alliance: {} };
+  let badges = {};
+  let idVersion = 0;
+  /** A cell as an ID ('' if it isn't one): as api/_chart_labels.js idOf. */
+  function idOf(cell, kind) {
+    const digits = String(cell ?? '')
+      .trim()
+      .replace(/[\s,.'’_]/g, '');
+    if (kind === 'player') return /^\d{5,15}$/.test(digits) ? digits : '';
+    if (kind === 'alliance') return /^\d{1,9}$/.test(digits) ? digits : '';
+    return '';
+  }
+  const VIEWER_STATE = ['_off', '_flip', '_view', '_pick', '_tab', '_cmp'];
+  /**
+   * The widget as drawn: for a chart of IDs, a copy with names in the names column (kept on
+   * the widget, so a viewer's taps stay with it), and `_idents`: { shown name: who }.
+   */
+  function named(w) {
+    const kind = w?.options?.labelKind;
+    if (!w || w._isNamed || (kind !== 'player' && kind !== 'alliance')) return w;
+    // Redrawn when the names are filled in, or the editor changes the data or options
+    const opts = JSON.stringify(w.options);
+    const last = w._named;
+    if (last && last._v === idVersion && last._src === w.data && last._opts === opts) return last;
+    const label = w.options.labelCol ?? 0;
+    const idents = {};
+    const taken = new Map();
+    const show = (cell) => {
+      const id = idOf(cell, kind);
+      const who = id && idInfo[kind][id];
+      if (!who) return cell;
+      let text =
+        kind === 'player'
+          ? who.name
+          : `[${who.tag}]${who.name && who.name !== who.tag ? ` ${who.name}` : ''}`;
+      if (!text) return cell;
+      // Two IDs with the same name (rare) stay told apart
+      if (taken.has(text) && taken.get(text) !== id) text = `${text} (${id})`;
+      taken.set(text, id);
+      idents[text] = { kind, id, ...who, badge: kind === 'alliance' ? badges[who.tag] || '' : '' };
+      return text;
+    };
+    const data = w.data || {};
+    const copy = {
+      ...w,
+      data: {
+        ...data,
+        rows: (data.rows || []).map((r) => r.map((c, i) => (i === label ? show(c) : c))),
+        ...(Array.isArray(data.older)
+          ? {
+              older: data.older.map((t) => {
+                const at = Array.isArray(t.cols) ? t.cols.indexOf(label) : -1;
+                if (at < 0 || typeof t.text !== 'string') return t;
+                const text = t.text
+                  .split('\n')
+                  .map((line) => {
+                    const cells = line.split('\t');
+                    if (at < cells.length) cells[at] = show(cells[at]);
+                    return cells.join('\t');
+                  })
+                  .join('\n');
+                return { ...t, text };
+              }),
+            }
+          : {}),
+      },
+      options: {
+        ...w.options,
+        ...(w.options.rowNames ? { rowNames: w.options.rowNames.map(show) } : {}),
+      },
+      _isNamed: true,
+      _idents: idents,
+      _v: idVersion,
+    };
+    copy._src = w.data;
+    copy._opts = opts;
+    // A viewer's choices on the last drawing carry over (names picked by the ID's old text
+    // simply fall back to the default)
+    if (last) for (const k of VIEWER_STATE) if (k in last) copy[k] = last[k];
+    // Not enumerable: a widget saved from the editor doesn't carry its drawn copy
+    Object.defineProperty(w, '_named', { value: copy, configurable: true, writable: true });
+    return copy;
+  }
+  /** Who a shown name is on a chart of IDs, or null. */
+  const whoIs = (w, name) => (w?._idents && w._idents[name]) || null;
+  /** A small picture for a name on a chart of IDs ('' when none): portrait or badge. */
+  function picOf(w, name, size = 'xs') {
+    const who = whoIs(w, name);
+    if (!who) return '';
+    if (who.kind === 'player')
+      return window.PlayerPortrait
+        ? window.PlayerPortrait.portrait(
+            { name: who.name, avatar: who.avatar, frame: who.frame },
+            size,
+          )
+        : '';
+    return who.badge
+      ? `<img class="dw-badge dw-badge-${size}" src="${esc(who.badge)}" alt="" loading="lazy" decoding="async">`
+      : '';
+  }
+  /** A name with its picture before it, for list rows (escaped). */
+  const nameWithPic = (w, name) => {
+    const pic = picOf(w, name);
+    return pic ? `${pic}<span class="dw-name">${esc(name)}</span>` : esc(name);
+  };
+
+  /**
    * A series' colour: the theme palette (.dw-s0…), or with options.scale traffic-light
    * colours: across the columns (first red, last green) or, given `frac`, from 0 = red to
    * 1 = green (a single column's rank, a progress bar's share of its target). Returns the attributes: class="…" and, if needed, style="…".
    */
-  function paint(w, k, n, extra = '', css = '', frac) {
+  function paint(w, k, n, extra = '', css = '', frac, name) {
     const styles = [];
     let cls = extra;
     const f = frac ?? (n > 1 ? k / (n - 1) : undefined);
+    const ally = allyColour(name);
     if (w.options?.scale && f !== undefined)
       styles.push(`--dw: ${ramp(w.options.reverse ? 1 - f : f)}`);
+    // An alliance named as [TAG]: its own colour (the class stays, for anything else it sets)
+    else if (ally) {
+      cls = `${extra ? `${extra} ` : ''}dw-s${k % SERIES}`;
+      styles.push(`--dw: ${ally}`);
+    }
     // Four or more series: six clearly different colours (the theme's mixes of two colours
     // run together at that many; checked for colour-blind readers, 2026-11-23)
     // and the two names compared (Compare), told apart at a glance
@@ -226,12 +371,15 @@
       return `<div class="dw-legend dw-legend-toggle">${names
         .map(
           (n, i) =>
-            `<button type="button" data-series="${i}" aria-pressed="${!off.has(i)}"><i ${paint(w, i, names.length)}></i>${esc(n)}</button>`,
+            `<button type="button" data-series="${i}" aria-pressed="${!off.has(i)}"><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</button>`,
         )
         .join('')}</div>`;
     }
     return `<div class="dw-legend">${names
-      .map((n, i) => `<span><i ${paint(w, i, names.length)}></i>${esc(n)}</span>`)
+      .map(
+        (n, i) =>
+          `<span><i ${paint(w, i, names.length, '', '', undefined, n)}></i>${esc(n)}</span>`,
+      )
       .join('')}</div>`;
   }
 
@@ -274,6 +422,9 @@
       rows = [...rows].sort((a, b) => (order === 'asc' ? size(a) - size(b) : size(b) - size(a)));
     }
     if (o.limit > 0) rows = rows.slice(0, o.limit);
+    // Nothing in the series a viewer picked in the legend (owner report, 2026-11-27: a series
+    // with no numbers yet left no legend to tap back): say so, and keep the legend
+    if (!rows.length && off.size) return empty(say('no_numbers_shown')) + legend(s.names, w);
     if (!rows.length) return empty(say('no_numbers'));
     // Rows listed before "Show all": 10 (owner, 2026-11-23: 25 felt too long), unless the
     // chart was set to show a number of rows
@@ -367,12 +518,12 @@
           const segs = r.values
             .map((v, k) =>
               Number.isFinite(v) && (!stacked || v > 0)
-                ? `<span ${paint(w, k, n, 'dw-bar', `width:${Math.max(0, (v / scale) * 100).toFixed(2)}%`, bySize(r))} title="${esc(tip(r, k))}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}></span>`
+                ? `<span ${paint(w, k, n, 'dw-bar', `width:${Math.max(0, (v / scale) * 100).toFixed(2)}%`, bySize(r), n > 1 ? s.names[k] : r.label)} title="${esc(tip(r, k))}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}></span>`
                 : '',
             )
             .join('');
           const value = stacked === 'percent' ? '' : short(stacked ? total(r) : r.values[0]);
-          return `<li class="${i >= cap ? 'dw-extra' : ''}" ${pick(r.label, ro.lines, -1, '', ro.rowBadge)}><span class="dw-bar-label" title="${esc(r.label)}">${esc(r.label)}</span><span class="dw-bar-track${stacked ? ' dw-stack' : ''}">${segs}</span><span class="dw-bar-value">${value}</span></li>`;
+          return `<li class="${i >= cap ? 'dw-extra' : ''}" ${pick(r.label, ro.lines, -1, '', ro.rowBadge)}><span class="dw-bar-label${whoIs(w, r.label) ? ' dw-has-pic' : ''}" title="${esc(r.label)}">${nameWithPic(w, r.label)}</span><span class="dw-bar-track${stacked ? ' dw-stack' : ''}">${segs}</span><span class="dw-bar-value">${value}</span></li>`;
         })
         .join('');
       return `<ol class="dw-bars${stacked === 'percent' ? ' dw-no-value' : ''}">${items}</ol>${legend(s.names, w)}${list.length > cap ? showAll(list.length) : ''}`;
@@ -414,7 +565,7 @@
                 : i * groupW + groupW * 0.1 + k * barW;
             const y = stacked ? base - h : 190 - h;
             if (stacked) base -= h;
-            return `<rect ${paint(w, k, n, w._pairs && i % 2 ? 'dw-pair-b' : '', '', bySize(r))} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}><title>${esc(tip(r, k))}</title></rect>`;
+            return `<rect ${paint(w, k, n, w._pairs && i % 2 ? 'dw-pair-b' : '', '', bySize(r), n > 1 ? s.names[k] : r.label)} x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" ${pick(r.label, ro.lines, ro.on(k), '', ro.badge(k))}><title>${esc(tip(r, k))}</title></rect>`;
           })
           .join('');
       })
@@ -500,11 +651,13 @@
             ? pts
                 .map(
                   ([px, py, r]) =>
-                    `<circle class="dw-dot ${tone(w, k)}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"><title>${esc(r.label)} · ${esc(s.names[k])}: ${short(r.values[k])}</title></circle>`,
+                    `<circle ${paint(w, k, s.names.length, 'dw-dot', '', undefined, s.names[k])} cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="6"><title>${esc(r.label)} · ${esc(s.names[k])}: ${short(r.values[k])}</title></circle>`,
                 )
                 .join('')
             : '';
-        return `<path class="dw-line ${tone(w, k)}" d="${d}"/>${dots}`;
+        // the same colour rule as the legend: theme colours, from four lines the distinct six
+        // (owner report, 2026-12-01: the legend switched at four and the lines didn't)
+        return `<path ${paint(w, k, s.names.length, 'dw-line', '', undefined, s.names[k])} d="${d}"/>${dots}`;
       })
       .join('');
     // One tall tap area per row (the dots are too small to tap on a phone): its readout lists
@@ -586,7 +739,7 @@
       .map((p, i) => {
         const a0 = at;
         at += (p.v / total) * Math.PI * 2;
-        return `<path class="dw-slice ${tone(w, i)}" ${pieTip(p, i)} d="${arcPath(a0, at)}"><title>${esc(p.label)}: ${short(p.v)} (${Math.round((p.v / total) * 100)}%)</title></path>`;
+        return `<path class="dw-slice ${tone(w, i)}"${allyStyle(p.label)} ${pieTip(p, i)} d="${arcPath(a0, at)}"><title>${esc(p.label)}: ${short(p.v)} (${Math.round((p.v / total) * 100)}%)</title></path>`;
       })
       .join('');
     const middle = donut
@@ -595,7 +748,7 @@
     return `<div class="dw-pie"><svg viewBox="0 0 160 160" role="img" aria-label="${esc(w.title)}">${rings}${middle}</svg><ul class="dw-pie-legend">${parts
       .map(
         (p, i) =>
-          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"></i><span>${esc(p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
+          `<li ${pieTip(p, i)}><i class="${tone(w, i)}"${allyStyle(p.label)}></i><span${whoIs(w, p.label) ? ' class="dw-has-pic"' : ''}>${nameWithPic(w, p.label)}</span><b>${Math.round((p.v / total) * 100)}%</b><small>${short(p.v)}</small></li>`,
       )
       .join('')}</ul></div>`;
   }
@@ -619,7 +772,7 @@
       `<ol class="dw-bars dw-progress">${rows
         .map(
           (r, i) =>
-            `<li class="${r.pct >= 1 ? 'is-done' : ''}${i >= 25 ? ' dw-extra' : ''}" ${pick(r.label, [`${s.names[0] || say('value')}: ${say('value_of_target', { value: exact(r.v), target: exact(r.target) })}`, r.pct >= 1 ? say('target_reached') : say('to_go', { value: exact(r.target - r.v) })], -1, '', r.pct >= 1 ? say('done') : `${Math.round(r.pct * 100)}%`)}><span class="dw-bar-label" title="${esc(r.label)}">${esc(r.label)}</span><span class="dw-bar-track"><span ${o.scale ? paint(w, 0, 1, 'dw-bar', `width:${Math.min(100, r.pct * 100).toFixed(1)}%`, r.pct) : `class="dw-bar ${r.pct >= 1 ? 'dw-s0' : 'dw-s1'}" style="width:${Math.min(100, r.pct * 100).toFixed(1)}%"`} title="${esc(say('value_of_target', { value: short(r.v), target: short(r.target) }))}"></span></span><span class="dw-bar-value">${r.pct >= 1 ? '✓ ' : ''}${Math.round(r.pct * 100)}%</span></li>`,
+            `<li class="${r.pct >= 1 ? 'is-done' : ''}${i >= 25 ? ' dw-extra' : ''}" ${pick(r.label, [`${s.names[0] || say('value')}: ${say('value_of_target', { value: exact(r.v), target: exact(r.target) })}`, r.pct >= 1 ? say('target_reached') : say('to_go', { value: exact(r.target - r.v) })], -1, '', r.pct >= 1 ? say('done') : `${Math.round(r.pct * 100)}%`)}><span class="dw-bar-label${whoIs(w, r.label) ? ' dw-has-pic' : ''}" title="${esc(r.label)}">${nameWithPic(w, r.label)}</span><span class="dw-bar-track"><span ${o.scale ? paint(w, 0, 1, 'dw-bar', `width:${Math.min(100, r.pct * 100).toFixed(1)}%`, r.pct) : `class="dw-bar ${r.pct >= 1 ? 'dw-s0' : 'dw-s1'}" style="width:${Math.min(100, r.pct * 100).toFixed(1)}%"`} title="${esc(say('value_of_target', { value: short(r.v), target: short(r.target) }))}"></span></span><span class="dw-bar-value">${r.pct >= 1 ? '✓ ' : ''}${Math.round(r.pct * 100)}%</span></li>`,
         )
         .join('')}</ol>` +
       (rows.length > 25 ? showAll(rows.length) : '')
@@ -665,7 +818,11 @@
         .map((r) => {
           const hit = o.highlightCol !== undefined && number(r[o.highlightCol]) >= o.highlightMin;
           return `<tr class="${hit ? 'is-hit' : ''}">${r
-            .map((c, i) => `<td>${hit && i === o.highlightCol ? '✓ ' : ''}${esc(c)}</td>`)
+            .map((c, i) =>
+              i === (o.labelCol ?? 0) && whoIs(w, c)
+                ? `<td><span class="dw-cell-pic">${hit && i === o.highlightCol ? '✓ ' : ''}${picOf(w, c)}<span>${esc(c)}</span></span></td>`
+                : `<td>${hit && i === o.highlightCol ? '✓ ' : ''}${esc(c)}</td>`,
+            )
             .join('')}</tr>`;
         })
         .join('');
@@ -903,15 +1060,19 @@
   /** The two names compared (w._cmp, else the first two). */
   // Groups a name can be compared with (owner request, 2026-11-23): the average of the top 5
   // and of the bottom 5 (by the total of the columns shown; the bottom leaves out those with
-  // nothing, as "lowest first" does), worked out for each tab on its own.
-  const GROUPS = ['@top', '@bottom'];
+  // nothing, as "lowest first" does), worked out for each tab on its own. And the average of
+  // everyone (owner request, 2026-11-29: e.g. a player's score against the alliance's usual),
+  // likewise leaving out those with nothing (players who left or didn't take part).
+  const GROUPS = ['@top', '@avg', '@bottom'];
   const GROUP_SIZE = 5;
   const whoName = (who) =>
     who === '@top'
       ? say('compare_top', { n: GROUP_SIZE })
       : who === '@bottom'
         ? say('compare_bottom', { n: GROUP_SIZE })
-        : who;
+        : who === '@avg'
+          ? say('compare_average')
+          : who;
 
   /** The two compared (w._cmp, else the first name and the top 5): names or groups. */
   function comparedNames(w, tabs) {
@@ -935,7 +1096,7 @@
           .filter((r) => key(r[label]) && number(r[c]) > 0)
           .sort((x, y) => number(y[c]) - number(x[c]));
         if (who === '@bottom') list = list.reverse();
-        list = list.slice(0, GROUP_SIZE);
+        if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
         return list.length
           ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length))
           : '';
@@ -943,7 +1104,7 @@
     const tot = (r) => sum(vals.filter((_, k) => !off.has(k)).map((c) => number(r[c])));
     let list = rows.filter((r) => key(r[label]) && tot(r) > 0).sort((x, y) => tot(y) - tot(x));
     if (who === '@bottom') list = list.reverse();
-    list = list.slice(0, GROUP_SIZE);
+    if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
     // The group's average: a blank cell counts as 0 (no points that day)
     return vals.map((c) =>
       list.length ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length)) : '',
@@ -1154,6 +1315,7 @@
 
   /** The chart or table for a widget, as HTML (call mount() after inserting it). */
   function render(w) {
+    w = named(w);
     try {
       if (w.type === 'bar' || comparable(w) || tabsOf(w)) {
         const shown = viewed(w);
@@ -1264,7 +1426,19 @@
       }
       const name = document.createElement('h3');
       name.textContent = part.dataset.tip;
-      head.append(name);
+      // A player or alliance on a chart of IDs: their picture, and rank and ID under the name
+      const who = whoIs(el.dwWidget, part.dataset.tip);
+      if (who) {
+        head.classList.add('dw-who');
+        head.insertAdjacentHTML('beforeend', picOf(el.dwWidget, part.dataset.tip, 'sm'));
+        const text = document.createElement('div');
+        const sub = document.createElement('small');
+        // The rank for this alliance's own members; another alliance's player shows its tag
+        const where = who.rank || (who.kind === 'player' && who.tag ? `[${who.tag}]` : '');
+        sub.textContent = [where, say('id_value', { id: who.id })].filter(Boolean).join(' · ');
+        text.append(name, sub);
+        head.append(text);
+      } else head.append(name);
       const details = document.createElement('div');
       details.className = 'info-details';
       const on = Number(part.dataset.on);
@@ -1347,6 +1521,7 @@
 
   /** Makes a rendered widget interactive (table sorting/search, "Show all", tap to read). */
   function mount(el, w) {
+    w = named(w);
     // A table across tabs is filled from the view shown (a tab, the total, the average)
     if (w.type === 'table') fillTable(el, viewed(w));
     // Legend taps (bar charts): redraw this chart with the series shown or hidden. Only for
@@ -1419,5 +1594,33 @@
       selectable(el, say(el.querySelector('[data-series]') ? 'hint_bar_key' : `hint_${w.type}`));
   }
 
-  window.DashboardWidgets = { parseTable, toText, number, short, render, mount };
+  /** Alliances' colours, { TAG: '#rrggbb' }, for names written as [TAG]. */
+  const setAllianceColours = (map) => {
+    allyColours = map && typeof map === 'object' ? { ...map } : {};
+  };
+  /**
+   * Names and pictures for chart IDs: { players: { uid: {…} }, alliances: { aid: {…} } }
+   * (added to what's known), and alliances' badges by tag. Charts drawn after use them.
+   */
+  const setIds = (ids) => {
+    Object.assign(idInfo.player, ids?.players || {});
+    Object.assign(idInfo.alliance, ids?.alliances || {});
+    idVersion++;
+  };
+  const setBadges = (map) => {
+    badges = map && typeof map === 'object' ? { ...map } : {};
+    idVersion++;
+  };
+  window.DashboardWidgets = {
+    parseTable,
+    toText,
+    number,
+    short,
+    render,
+    mount,
+    setAllianceColours,
+    setIds,
+    setBadges,
+    idOf,
+  };
 })();

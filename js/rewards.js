@@ -176,7 +176,7 @@ export async function fetchLiveMapState() {
   try {
     const [stateRes, colorsRes] = await Promise.all([
       fetch(`/api/state?scope=alliances&t=${Date.now()}`),
-      fetch('/api/colors', { cache: 'no-store' }),
+      fetch('/api/state?scope=colors', { cache: 'no-store' }),
     ]);
 
     let hasUpdate = false;

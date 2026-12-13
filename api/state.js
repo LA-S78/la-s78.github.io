@@ -1,17 +1,21 @@
 // api/state.js
+// The site's public data (?scope=all|alliances|map|rewards|version). Also hosts: alliance
+// colours (colors), the Stats tab (stats, stats-players, stats-player), tracker lookups
+// (tracker) and the caravan export (caravan-export). Map of every endpoint: docs/API-MAP.md.
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { allianceFrames, applyAllianceFrames } from './_alliance_images.js';
+import { caravanExport } from './_caravan_export.js';
 import { allianceLeaders } from './_tracker.js';
 import { sanitizeAlliances } from './_alliances.js';
-import { readRegister } from './_register.js';
+import { readRegister } from './_alliance_register.js';
 import { formerlyTags } from './_rename.js';
 import { liveImages } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 // Unified Read-Only State Proxy for Map, Rewards, and Alliance Hierarchy
 
-import { BASELINE_SCHEDULES } from './_cycle_helper.js';
+import { BASELINE_SCHEDULES, roundFor } from './_rotation_schedule.js';
 import { fetchAlliance, knownMissing } from './_tracker.js';
 import {
   lookupPlayer,
@@ -50,6 +54,26 @@ function resolveCycleState(raw = {}) {
     override_count: Number(raw?.override_count) || 0,
     active_schedule: hasValidSchedule ? raw.active_schedule : { ...baseline },
     history: Array.isArray(raw?.history) ? raw.history : [],
+    // A round not saved yet (it's saved at its first reward period, on Friday)
+    ...(raw?.upcoming ? { upcoming: true } : {}),
+  };
+}
+
+/** The site default as visitors see it: the looks and when it changed, never who changed it. */
+function publicAppearance(saved) {
+  if (!saved || typeof saved !== 'object') return null;
+  const word = (v) => (typeof v === 'string' && /^[a-z-]{1,24}$/.test(v) ? v : undefined);
+  const slots = {};
+  for (const s of ['toggle', 'primary', 'nav', 'pill']) {
+    const pair = saved.slots?.[s];
+    if (pair && typeof pair === 'object') slots[s] = { fx: word(pair.fx), paint: word(pair.paint) };
+  }
+  return {
+    scope: saved.scope === 'individual' ? 'individual' : 'linked',
+    fx: word(saved.fx),
+    paint: word(saved.paint),
+    slots,
+    updatedAt: Number(saved.updatedAt) || 0,
   };
 }
 
@@ -58,11 +82,34 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  const scope = String(req.query.scope || 'all').toLowerCase();
+
+  // Each alliance's Discord role colour (was /api/colors, folded in 2026-11-29 to free a
+  // function): the map, Alliance page and rewards tool. Needs no Gist, so answered first.
+  if (scope === 'colors') {
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).json(await getRoleColors());
+  }
+
   if (!isGistConfigured()) {
     return res.status(500).json({ error: 'Server Gist configuration missing' });
   }
 
-  const scope = String(req.query.scope || 'all').toLowerCase();
+  if (scope === 'appearance') {
+    try {
+      const gist = await readGist();
+      const saved = gistJson(gist, 'site-appearance.json', null);
+      // Every visitor's browser asks for this (js/theme-init.js, at most once a session), so
+      // the CDN answers it: one Gist read per 5 minutes however busy the site is. A Steward's
+      // change shows for them at once (portal/user.html keeps it locally) and for everyone
+      // else within 5 minutes.
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+      return res.status(200).json({ appearance: publicAppearance(saved) });
+    } catch (error) {
+      console.error('Error loading site-appearance.json:', error);
+      return res.status(500).json({ error: 'Failed to load site appearance defaults' });
+    }
+  }
 
   try {
     const [gist, roleColors] = await Promise.all([readGist(), getRoleColors()]);
@@ -87,18 +134,30 @@ export default async function handler(req, res) {
     for (const [tag, was] of Object.entries(formerlyTags(readRegister(gist)))) {
       if (cleanAlliances[tag]) cleanAlliances[tag].formerly = was;
     }
-    const blacklist = mapState.blacklist || { players: [], alliances: [] };
+    // Listed players' and alliances' current names and pictures, from their IDs
+    // (api/_blacklist.js LIVE_FILE)
+    const blacklistLive = gistJson(gist, 'blacklist-live.json', {});
+    const blacklist = {
+      ...(mapState.blacklist || { players: [], alliances: [] }),
+      seen: blacklistLive.players || {},
+      seenAlliances: blacklistLive.alliances || {},
+    };
     // Approved card pictures (api/_alliance_images.js): { TAG: { card, wide } }
     const allianceImages = liveImages(gist, mapState.alliances || {});
-    const resolvedCycleState = resolveCycleState(rewardsState.cycle_state);
-    // This week's reward period, from the clock (api/_reward_period.js)
-    const rewardPeriod = describeRewardPeriod(
-      getRewardPeriod(Date.now(), {
-        ...DEFAULT_CALENDAR_CONFIG,
-        ...gistJson(gist, 'calendar-state.json', {}),
-      }),
-      rewardsState,
+    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...gistJson(gist, 'calendar-state.json', {}) };
+    // The round this week belongs to: a new one starts with its Off-Week, on Monday, though
+    // it's saved only at Friday's reward period (api/_rotation_schedule.js roundFor)
+    const resolvedCycleState = resolveCycleState(
+      rewardsState.cycle_state
+        ? roundFor(
+            rewardsState.cycle_state,
+            mapState,
+            getCycleState(new Date(), calConfig).clockWeek,
+          )
+        : rewardsState.cycle_state,
     );
+    // This week's reward period, from the clock (api/_reward_period.js)
+    const rewardPeriod = describeRewardPeriod(getRewardPeriod(Date.now(), calConfig), rewardsState);
 
     // Short edge cache with stale-while-revalidate
     res.setHeader('Cache-Control', 's-maxage=15, stale-while-revalidate=30');
@@ -140,6 +199,19 @@ export default async function handler(req, res) {
       // alliance's Might, members, level and in-game badge from the Last Asylum Tracker. Loaded
       // after the standings, so a slow tracker never holds them up. Kept 2 hours by Vercel (and
       // an hour on each server), so the tracker is asked at most about 10 times every 2 hours.
+      // The Caravan Rotor's picks for the alliance's sheet (api/_caravan_export.js): only
+      // with the alliance's key, never cached
+      case 'caravan-export': {
+        // The key only in the Authorization header (Gemini's review, 2026-11-27: a key in the
+        // address can end up in logs); the answer depends on it, so caches are told so
+        const auth = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
+        const out = caravanExport(gist, auth);
+        res.setHeader('Cache-Control', 'private, no-store');
+        res.setHeader('Vary', 'Authorization');
+        if (!out) return res.status(403).json({ error: 'Unknown or revoked key.' });
+        return res.status(200).json(out);
+      }
+
       case 'tracker': {
         const tags = Object.entries(mapState.alliances || {})
           .filter(([, a]) => a && a.is_nap !== false)

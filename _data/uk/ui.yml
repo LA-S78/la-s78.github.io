@@ -3,7 +3,13 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
-  subtitle: Довідник із виживання
+  subtitle: Довідник з виживання
+  activity_back: Портал
+appearance_sync:
+  failed: Наразі ваш зовнішній вигляд не вдалося зберегти в обліковому записі. Його збережено на цьому пристрої, а синхронізацію буде виконано пізніше.
+  too_big: Ваш зовнішній вигляд занадто великий для збереження в обліковому записі. Його збережено на цьому пристрої.
+  signed_out: Сеанс входу завершився, тому ваш зовнішній вигляд не зберігається в обліковому записі. Увійдіть знову, щоб зберегти його.
+  dismiss: ОК
 footer:
   nav_home: Головна
   nav_rules: Правила
@@ -186,35 +192,37 @@ identity:
   account: Ваш акаунт
   sign_in: Увійти
   signing_in: Вхід…
-  sign_in_failed: Не вдалося увійти, спробуйте ще раз
+  sign_in_failed: Помилка входу, спробуйте ще раз
   sign_in_again: Увійти знову
   refresh: Оновити доступ
   sign_out: Вийти
-  force_update: Оновити застосунок
+  force_update: Оновити додаток
   force_updating: Оновлення…
-  dashboard: Панель альянсу
-  steward_tools: Інструменти Steward
-  role_steward: Steward
+  dashboard: Панель Альянсу
+  steward_tools: Інструменти Стюарда
+  user_dashboard: Панель користувача
+  close: Закрити
+  role_steward: Стюард
   role_r5: R5
   role_r4: R4
   role_officer: Офіцер
   role_member: Учасник
   role_guest: Гість
-  role_expired: Минув
+  role_expired: Термін дії вичерпано
   alliance_label: Альянс
   alliance_none: немає
   access_title: Ваш доступ
-  access_view: Перегляд карти, розкладів і рейтингів
-  access_draft: Чернетки планів у режимі планувальника
-  access_join: Приєднайтеся до Discord-сервера NAP, щоб отримати більше доступу
+  access_view: Перегляд карти в реальному часі, розкладів та рейтингів
+  access_draft: Створення планів у режимі Планувальника
+  access_join: Приєднайтеся до Discord-сервера NAP для отримання більшого доступу
   access_ask_leader: Попросіть свого R4 або R5 надіслати ваші плани як пропозиції
-  access_send: Надсилання пропозицій щодо карти, рейтингу, чорного списку та нагород (5 на день)
-  access_send_unlimited: Надсилання пропозицій без денного ліміту
-  access_approve: Схвалення та відхилення пропозицій у Discord
-  access_expired: Термін входу минув. Увійдіть знову, щоб надсилати пропозиції.
-  expires_days: Вхід спливає через {n} дн.
-  expires_one: Вхід спливає через 1 день
-  expires_today: Вхід спливає сьогодні
+  access_send: Надсилання пропозицій для карти, рейтингів, чорного списку та нагород (5 на день)
+  access_send_unlimited: Надсилання пропозицій без щоденного ліміту
+  access_approve: Схвалення або відхилення пропозицій у Discord
+  access_expired: Ваш сеанс завершився. Увійдіть знову, щоб надсилати пропозиції.
+  expires_days: Термін дії входу закінчується через {n} днів
+  expires_one: Термін дії входу закінчується через 1 день
+  expires_today: Термін дії входу закінчується сьогодні
   found_role_id: знайдено за ID ролі
   found_role_name: знайдено за назвою ролі
-  found_nickname: знайдено за ніком
+  found_nickname: знайдено за нікнеймом

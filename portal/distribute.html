@@ -157,7 +157,7 @@ strings: [kings_console]
         elBuyoutBanner.innerHTML = `
           <span>${ic('shield', 'solo')}</span>
           <div>
-            ${th(buyoutAlliances.length === 1 ? 'kings_console.buyout_one' : 'kings_console.buyout_other', { title: `<strong>${escapeHtml(t('kings_console.buyout_title'))}</strong>`, tags })}
+            ${th(buyoutAlliances.length === 1 ? 'kings_console.buyout_one_defender' : 'kings_console.buyout_other_defender', { title: `<strong>${escapeHtml(t('kings_console.buyout_title'))}</strong>`, tags })}
           </div>
         `;
         elBuyoutBanner.style.display = 'flex';
@@ -252,7 +252,7 @@ strings: [kings_console]
             html += `<div class="distribute-set-heading">${ic(SET_ICONS[tier.pool])}${escapeHtml(SET_NAMES[tier.pool])} (${setCount})</div>`;
           }
           // The chest's own colour mark (as in the rows), where the 🟡🟣🔵 emojis were
-          html += `<div class="slot-group-title distribute-group-heading"><span class="chest-glyph ${tier.glyph}"></span> ${escapeHtml(tier.title)} (${matched.length})</div>`;
+          html += `<div class="slot-group-title distribute-group-heading"><span class="chest-glyph ${tier.glyph}${tier.pool === 'KW' ? ' kw' : ''}"></span> ${escapeHtml(tier.title)} (${matched.length})</div>`;
           matched.forEach(item => {
             html += renderRow(item, tier.glyph);
           });
@@ -335,7 +335,11 @@ strings: [kings_console]
       king = fresh.king || king;
       render();
       showCopyWarning(t('kings_console.stop_warning', { chest: shown, why }));
-      alert(`${t('kings_console.stop_alert')}\n\n${why}\n\n${t('kings_console.lists_refreshed')}`);
+      window.siteDialog.notice(`${why}\n\n${t('kings_console.lists_refreshed')}`, {
+        title: t('kings_console.stop_alert'),
+        tone: 'bad',
+        cancel: t('kings_console.stop_ok'),
+      });
     }
 
     function showCopyWarning(text) {
@@ -413,7 +417,7 @@ strings: [kings_console]
         <div class="distribute-item ${tick ? 'sent' : ''} ${item.isBuyout ? 'is-buyout' : ''}" data-key="${escapeHtml(key)}"
           data-alliance="${escapeHtml(item.alliance)}" data-pool="${POOL[item.pool]}" data-chest="${item.type}" data-name="${escapeHtml(item.ign)}"
           ${title ? `title="${escapeHtml(title)}"` : ''}>
-          <span class="chest-glyph ${glyph}"></span>
+          <span class="chest-glyph ${glyph}${isKW ? ' kw' : ''}"></span>
           <span class="badge badge-alliance-sm">${escapeHtml(item.alliance)}</span>
           <span class="badge ${isKW ? 'badge-pool-kw' : 'badge-pool-reg'}">
             ${escapeHtml(t(isKW ? 'kings_console.pool_kw' : 'kings_console.pool_reg'))}
@@ -456,11 +460,13 @@ strings: [kings_console]
             const body = await res.json().catch(() => ({}));
             if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
             handedOut = body.handed_out || {};
+            siteNote.clear(elRoster); // an earlier "Not saved" no longer applies
             render();
           } catch (err) {
             el.classList.toggle('sent', !done);
             el.classList.remove('saving');
-            alert(t('common.not_saved', { error: err.message }));
+            // Above the list (it's drawn again as the lists reload), closable
+            siteNote(elRoster, t('common.not_saved', { error: err.message }));
             loadNominations(); // the lists may have changed
           }
         });
@@ -470,17 +476,8 @@ strings: [kings_console]
         btn.addEventListener('click', async (e) => {
           e.stopPropagation();
           const text = btn.getAttribute('data-copy');
-          try {
-            await navigator.clipboard.writeText(text);
-            btn.textContent = t('common.copied');
-            btn.classList.add('copied');
-            setTimeout(() => {
-              btn.textContent = t('common.copy');
-              btn.classList.remove('copied');
-            }, 1200);
-          } catch (err) {
-            prompt(t('kings_console.copy_prompt'), text);
-          }
+          // Where copying isn't allowed, the name opens in a pop-up to copy by hand
+          await window.siteCopy(text, btn, { title: t('kings_console.copy_prompt') });
           // Copied at once (phones only allow it straight after a tap), then checked against
           // the latest lists: an alliance may have corrected or removed this name since the
           // page loaded. A chest sent in the game can't be taken back, so warn before it is.

@@ -3,8 +3,9 @@
 // list and the chests worked out from it (api/_nomination_assign.js). The chests are worked
 // out again whenever what's available changes (a Kingdom War result is recorded or changed).
 
-import { getAllianceNominationQuota } from './_rewards_helper.js';
+import { getAllianceNominationQuota } from './_reward_quota.js';
 import { assignChests, chestCounts, rankedFromSlots } from './_nomination_assign.js';
+import { sameRound } from './_rotation_schedule.js';
 
 /**
  * Chests the King has ticked as handed out this period (rewards-data.json
@@ -23,9 +24,13 @@ export function handedOutKey(alliance, pool, chest, name) {
 
 /**
  * The alliance whose leader is King this period: the one scheduled to hold the Capitol in
- * the period's week (with any swap or buyout applied). Null when unknown.
+ * the period's week (with any swap or buyout applied), or, while the Capitol is frozen (a
+ * season pause, api/_season_pause.js), the King holding it, or, for a week a Steward corrected
+ * (api/_rotation_fix.js), the alliance they named. Null when unknown.
  */
 export function kingAlliance(rewardsData, period) {
+  if (period?.frozenKing) return period.frozenKing;
+  if (period?.fixedKing) return period.fixedKing;
   return rewardsData?.cycle_state?.active_schedule?.[period?.slotKey] || null;
 }
 
@@ -112,6 +117,8 @@ export function buildNomination(tag, names, rewardsData, mapState, submittedAt, 
 export function recordBuyoutNominees(rewardsData, entry) {
   if (!entry.buyoutTicketId || !Array.isArray(rewardsData.wartime_buyouts)) return;
   const ticket = rewardsData.wartime_buyouts.find((b) => b.id === entry.buyoutTicketId);
+  // A buyout of the upcoming round (made during the Off-Week) waits for its own weeks
+  if (!sameRound(ticket, rewardsData.cycle_state)) return;
   const week = rewardsData.cycle_state?.current_week;
   const inst = ticket?.installments?.find((i) => Number(i.week) === Number(week));
   if (!inst) return;

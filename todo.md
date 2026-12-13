@@ -2,14 +2,21 @@
 
 # 📋 Roadmap
 
-_Last tidied: 20 November 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
+_Last tidied: 5 December 2026. Decisions behind finished work are in `docs/DECISIONS.md`; what changed since the maintainer's last review (#71–#87) is summed up in `docs/REVIEW_BRIEF.md`._
 
 ## ⭐ Top priorities
 
-- [ ] **Map: 4 corner landmarks** (maintainer review, 2026-11-20). The coordinate warp (`js/map-coords.js`) is pinned to five cities and the Capitol's corners; outside them it extrapolates, so markers near the map's edges and corners may drift. **Owner:** read the in-game X/Y of 4 recognisable spots near the NW, NE, SW and SE corners (a territory's corner or a landmark), and where each is on our map. Then they're added as anchor points, and edge positions are clamped onto the map.
+- [ ] **Dropdowns inside a short box that hides its overflow** (owner, 2026-11-30; #380). A site dropdown (`js/site-select.js`) inside a box that cuts off what overflows it, and that's too short to hold any list (tested: 70px), can't show its list: scrolling can't make the box taller. The fix is to draw the open list outside the box (on top of the page, placed against the button), and to keep the keyboard, scrolling and tap-outside behaviour the same. The site has no such dropdown today (its clipping boxes are whole sections), so it's a guard for later ones.
+- [x] **Map: edge anchors** (maintainer review, 2026-11-20; done 2026-12-05, #421). Instead of 4 corner landmarks, the owner read where every territory border meets the map's edge (28 borders), plus the corners and the top row's lower corners; the warp (`js/map-coords.js`) now passes through all of them. Test players either side of each border land in the right territory 70 of 70 times (22 before). Clamping wasn't needed: the edge tiles now land inside the map.
+- [ ] **Map: middle-ring anchors** (owner, optional). The rings between the edge and the Capitol are still guided only by the five cities and the Capitol's corners (probably a few tiles off in places). **Owner:** read a corner where three territories meet, about one per territory group, and they're added the same way.
+- [ ] **Map drawn to scale** (later, with Season 2's map). Our map isn't to scale (a tile is 1.1–2.8 map units wide depending on where), which is why it needs the warp. Drawn from every territory's corners in game tiles, the conversion becomes a plain multiply, exact everywhere. Best done when Season 2's map is drawn anyway (see the Season 2 note in `docs/DECISIONS.md`).
+- [x] **Blacklist player IDs, step 2: Steward extras** (owner, 2026-12-05; step 1 #422, alliances #423, step 2 #424). Stewards only: a Refresh button for the listed players (capped), their coordinates opening them on the Alliance page's map, and when they were last online.
 - [x] **Disclaimer** (maintainer review, 2026-11-20; done 2026-11-22, #288): a short, unobtrusive note (footer or About) that the site is an unofficial community project, that the game's artwork belongs to its rights holders, and crediting the Last Asylum Tracker for game data. **Owner:** where it goes and what it says.
 
 ## 🚧 Active (next up)
+
+- [x] **Map plans as a link** (2026-11-29): Share plan in Planner Mode; the link opens the plan in Planner Mode on another device, with no saving on the server.
+- [x] **Code layout review** (owner question, 2026-11-29): `docs/API-MAP.md`, `/api/colors` folded into `/api/state` (10 of 12 functions), clearer helper names (#358, #359).
 
 Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 1,000 requests a day; today the site uses about one per alliance per hour, only when a page is opened.
 
@@ -29,7 +36,10 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 ## 🙋 Owner to-dos
 
-- [ ] **HMDA** — now tagged "Arch" in the game (owner, 2026-11-19; maybe temporary). If it sticks, change the tag in the Alliance planner so the tracker's numbers and badge show for it.
+- [ ] **HMDA** — now tagged "Arch" in the game (owner, 2026-11-19; maybe temporary). The site now follows renames by the game's alliance number (#253), and Stewards can rename an alliance on the Steward tools page (#279); check it shows as Arch, else rename it there.
+- [ ] **Run `/registerbot sync`** (Steward) so alliance servers get the new `/calendar` (view and share, #349).
+- [ ] **Try the registration lists with a real server** (#356): channels and roles should appear once the server ID is in; "Type IDs instead" is the fallback.
+- [ ] **Duel Tools v4.8** (the alliance sheet's Apps Script; replaces v4.7.1): install it, run "Set up / repair tabs" then "Recalculate everything", and test the one-way sheet sync. v4.8 adds a Player ID column to every tab (for the dashboard's charts of player IDs).
 - [ ] **Delete the branch `claude/calendar-capitol-box-picture`** (on GitHub): a comparison branch, no longer needed (#210 took its style).
 - [ ] **Undead Siege and Hunt Battle** — how long they last and whether they repeat (both default to 1 hour, no repeat), and whether Hunt Battle gets a guide.
 - [ ] **Pictures still to come (waiting on Gemini image limits)** — guide cards for Survival Battle, Royal Scramble, Canyon Conquest, Thief Hunt, Dwarven Pickaxe, Honor Shop, Campaign Shop, Premium Shop. Survival Battle is also a calendar event, so its picture would show there too.
@@ -43,6 +53,13 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
   - [x] Widgets: edit mode, paste-in tables, 5 themed chart types, visibility per widget, size limits. (#79)
   - [x] Google Sheets / Docs sync (Google hosts only, Sync Now). (#80)
   - [x] Caravan Rotor (R4-managed pick list, Undo, New Week, game time + local time, copy status). (#81)
+
+- [ ] **Discord Activity portal** (owner, 2026-12-08): the site's tools as a Discord Activity, highest access first.
+  - [x] **Step 1:** the menu page, Discord sign-in, role sections, Portal button on tool pages (setup: `docs/HOWTO.md`); fixes after the first test on a phone.
+  - [x] **Step 2:** the menu as tiles with search over tools, guides and rules; the Capitol card (current / next, tap to switch); `/menu` opens it (LAUNCH_ACTIVITY).
+  - [x] **Step 3:** tool pages fitted to the Activity (no bottom bar or language button, links and pictures from other sites through Discord's URL mappings, added by the owner).
+  - [x] Appearance saved to the account, so it follows people to their other devices and into the Activity.
+  - [ ] Later: shared Activities (map planner, King's console).
 
 - [ ] **GDPR & Gist Security Hardening**
   - Field-level AES-256 encryption for author IDs and sensitive admin notes.
@@ -78,7 +95,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
   - [x] Discord command picker descriptions (`bot_commands`; alliance servers update on `/registerbot` sync)
   - [x] `/registerbot`, `/rank`, `/devupdate` and the proposal-review buttons' private replies (the shared war-room post stays English)
   - [x] Guides: section titles, subtitles and picture descriptions are checked after translation and filled if left in English; a guide whose sections don't match the English is rebuilt from it; **Actions → Fill missing translations** fixes older guides and opens a checked pull request (#190–#192, #198)
-  - [ ] `/suggest` (later, once most other work is done): it's in the alliance servers' command list but the bot has no handler for it yet
+  - [ ] `/suggest` (later, once most other work is done): it's in the alliance servers' command list but the bot has no handler for it yet. The registration form's Officer Ticket Intake Channel is greyed out ("Not in use yet") until it exists (#356).
   - [ ] **To consider: faster re-translation** (2026-11-23). Today a change to one line re-translates its whole section in all 7 languages (one Gemini call per language, 8 s apart), on purpose, so the wording stays consistent; big sections like `charts` and `chart_editor` take minutes. Idea: still send the whole section as context, but ask Gemini to return only the new or changed lines, so replies are short and a small change takes seconds. Trade-off: slightly less chance of the rest of the section being reworded to match. (Already fixed the same day, outside the code: putting a branch on the test site no longer throws away the test site's translations, which had made the same sections translate again on every test-site update.)
 
 - [ ] **To consider: chart data in the Blob store** (Gemini's review, 2026-11-23). The dashboards' files live in the Gist, and every Gist read (every page) downloads every file. Today that's small (few alliances use charts across tabs; dashboard files are saved without spaces). **Move when** the Gist passes about 1 MB in total, or 4–5 alliances use charts across tabs: then keep each alliance's whole dashboard file (or all of a chart's data, `rows` and `older` together, never split) in the private Blob store, read with `useCache: false` as the Stats files are.
@@ -87,8 +104,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 - [x] **Your alliance highlighted across the site (owner idea, 2026-11-15)** — the signed-in reader's alliance glows in the calendar's rotation, the Alliance standings, the rewards tool and the map's buff summary (#160, #161, #171).
 - [x] **Alliance pictures** — R4/R5 send a card picture and a banner from the dashboard (crop with drag and zoom, 3 a day); a Steward approves them privately from Discord; approved pictures show on the Capitol Rotation cards, the NAP Ranks rows and the calendar's Capitol holder box, fading in once loaded (#178–#180, #207, #209, #210). Stored privately in Vercel Blob.
 - [x] **Telling alliances apart** — letter case counts, accents don't: RâvN and RÂVN are two alliances everywhere (pictures, dashboards, calendar scopes, reminders, sign-in, `/rank`, map, blacklist), while RAVN is still RÂVN (#199).
-- [ ] **Map Plan Import / Export**
-  - Share map marker drawings as a link (`map.html#plan=...`), with no database writes.
+- [x] **Map Plan Import / Export** — Share plan in Planner Mode gives a link (`alliance.html?plan=…#nap-territory`), with no database writes.
 
 - [x] **Own service worker (`sw.js`)** (owner decision, 2026-11-13): replaced Workbox 4.3.1, which every visitor's browser downloaded from Google's servers unchecked, with the site's own plain worker (no outside script; a build check keeps it that way). Same jobs: offline app shell (only changed files re-downloaded on an update; Workbox's saved copy reused on the switch, so phones don't download the site again), image store, live data, offline Home fallback, update toast. Pages are saved under their plain address, so `?__WB_REVISION__=…` no longer appears in the address bar. A phone saves only its reader's language plus the pages it opens (first visit 10.9 → 5.1 MB); an update refreshes every saved page, including visited pages in other languages.
 - [ ] **Retire the old-page rescue in `sw.js`** (section 6, about 40 lines) a few weeks after November 2026, once no phone runs pages from before the update toast.
@@ -152,5 +168,12 @@ _From a measured audit of every page, all three themes, phone and desktop (Novem
 - [x] **Line icons instead of emojis** — one SVG icon set (`_data/ui_icons.yml`) across dropdowns, the dashboard, the calendar and every other tool (#181–#184); new footer and guide icons, Pinned Pages and an Event Calendar directory on the home page (#186).
 - [x] **Installed app look** — neutral theme and bottom-bar colours, install screenshots taken from the live site by a hand-run workflow (#164–#167).
 - [x] **Stewards' dashboard switcher** — every alliance, academies included, in the Alliance page's standings order; alliances outside the NAP last (#201).
+- [x] **Territory map game view** — Sanctuaries as 3x3 squares, the game's own view at the deepest zoom, frames on players' pictures, smoother pinch and drag (#245–#252, #342).
+- [x] **Alliances by permanent ID** — every store kept by the site's alliance ID instead of the tag; renames followed by the game's number; Stewards rename, swap and retire alliances; the test site fenced off from live Discord (#253–#287; plan in `docs/ALLIANCE-IDS-PLAN.md`).
+- [x] **Dashboard charts, second round** — sheet preview and drag-to-pick ranges, charts across a sheet's tabs (newest N by pattern), distinct colours and tap-to-isolate keys, compare views, fold and arrange cards, tools above the charts (#290–#345, #348).
+- [x] **Sheets feed the tools** — Fill from sheet for nominations (by player ID when there is one), a sheet picker for any layout, caravan suggestions and export, `/caravan`, leaders' R4 titles and frames on the standings cards (#326–#338).
+- [x] **Calendar in Discord** — `/calendar view` (Capitol holder cards, today's alliance or kingdom events) and `share`, drawn as cards like the site's; reminders posted as a drawn card (#349–#352).
+- [x] **Calendar reminders, more control** — pick the role to ping from the server's roles (#353); Stewards edit the Kingdom War battle's description and reminder, its timing locked and not deletable (#354); alliances opt in to server-wide events' reminders and choose who is pinged (#355).
+- [x] **Registration picks from the server** — channels and roles from lists with Refresh instead of pasted IDs; the unused ticket channel switched off (#356).
 
 </div>

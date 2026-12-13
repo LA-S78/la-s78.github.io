@@ -15,11 +15,11 @@ import {
 } from './_bot_common.js';
 import { inLocale, say, sayCount } from './_messages.js';
 import { resolveMemberAllianceContext } from './_bot_roles.js';
-import { DEFAULT_CALENDAR_CONFIG, weekLabel } from './_calendar_helper.js';
+import { DEFAULT_CALENDAR_CONFIG, weekLabel } from './_cycle_clock.js';
 import { updateGist, gistJson } from './_gist.js';
 import { getWaitUntil } from './_after_response.js';
 import { chestCounts } from './_nomination_assign.js';
-import { resetOverrides } from './_cycle_helper.js';
+import { resetOverrides } from './_rotation_schedule.js';
 import { reassignAllNominations } from './_nominations.js';
 import {
   describeRewardPeriod,
@@ -27,14 +27,99 @@ import {
   recordKingdomWarResult,
   syncRewardPeriod,
 } from './_reward_period.js';
-import { getAllianceNominationQuota, quotaIfWon } from './_rewards_helper.js';
+import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
+import { findAllianceKey } from './_dashboard.js';
 import { isSteward } from './_stewards.js';
 import { createToken } from './_tokens.js';
+
+/** The in-game chest names, best first, for the list reply (as the nomination page shows them). */
+const CHEST_LINES = [
+  ['standard', 'commanders_will', "Commander's Will"],
+  ['standard', 'loyal_servant', 'Loyal Servant'],
+  ['standard', 'followers_heart', "Follower's Heart"],
+  ['kingdom_war', 'commanders_will', 'Honor Vanguard'],
+  ['kingdom_war', 'loyal_servant', 'Fearless Hero'],
+  ['kingdom_war', 'followers_heart', 'Logistics Support'],
+];
+
+/** "/nominate show: list": the alliance's saved list this period, with who gets what. */
+function nominationList(res, gistData, tag) {
+  const entry = gistJson(gistData, 'rewards-nominations.json', {})[tag];
+  if (!entry || !Array.isArray(entry.ranked) || !entry.ranked.length) {
+    return sendEphemeralMessage(res, say('bot_nominate.list_none', { tag }));
+  }
+  const lines = [];
+  for (const [pool, chest, label] of CHEST_LINES) {
+    const names = entry.recipients?.[pool]?.[chest] || [];
+    if (names.length) lines.push(`**${label}:** ${names.join(', ')}`);
+  }
+  if (entry.reserves?.length)
+    lines.push(say('bot_nominate.list_reserves', { names: entry.reserves.join(', ') }));
+  if (entry.unfilled) lines.push(say('bot_nominate.list_unfilled', { n: entry.unfilled }));
+  const when = entry.submittedAt ? `<t:${unix(Date.parse(entry.submittedAt))}:R>` : '—';
+  return res.status(200).json({
+    type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+    data: {
+      embeds: [
+        {
+          title: say('bot_nominate.list_title', { tag }),
+          color: 0xb8975a,
+          description: `${say('bot_nominate.list_saved', { when })}\n\n${lines.join('\n').slice(0, 3800)}`,
+        },
+      ],
+      flags: 64,
+    },
+  });
+}
+
+/**
+ * A Steward's test link (owner request, 2026-11-27): the nomination page for any alliance
+ * even when rewards are closed or it has no chests. Everything works but saving (the API
+ * refuses test links), so features can be tried without touching real lists.
+ */
+function stewardTestLink(res, { tag, period, why, botToken, resolvedHost }) {
+  const token = createToken(
+    {
+      action: 'nominate',
+      alliance: tag,
+      test: true,
+      period: period.id,
+      exp: Date.now() + 24 * 60 * 60 * 1000,
+    },
+    botToken,
+  );
+  const url = `https://${resolvedHost}/nominate.html?token=${token}`;
+  return res.status(200).json({
+    type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+    data: {
+      embeds: [
+        {
+          title: say('bot_nominate.test_title', { tag }),
+          color: 0x6b7280,
+          description: say('bot_nominate.test_text', { why: say(`bot_nominate.test_why_${why}`) }),
+        },
+      ],
+      components: [
+        { type: 1, components: [{ type: 2, style: 5, label: say('bot_nominate.open_page'), url }] },
+      ],
+      flags: 64,
+    },
+  });
+}
 
 /** --- /nominate COMMAND (DYNAMIC QUOTA & BUYOUT INTERCEPTOR) --- */
 export async function handleNominateCommand(ctx) {
   const { res, name, resolvedHost, t, guildId, member, userId, botToken } = ctx;
   const ownerGuildId = (process.env.DISCORD_GUILD_ID_OWNER || '').trim();
+  // Options (owner request, 2026-11-27): show = link (default) or list; alliance = Stewards
+  // acting for another alliance, with a test link when the real one would be refused
+  const option = (n) => ctx.options?.find((o) => o.name === n)?.value;
+  const show = option('show') === 'list' ? 'list' : 'link';
+  const askedAlliance = String(option('alliance') || '').trim();
+  const steward = isSteward(userId);
+  if (askedAlliance && !steward) {
+    return sendEphemeralMessage(res, say('bot_nominate.alliance_stewards_only'));
+  }
 
   if (!guildId || !member) {
     return sendEphemeralMessage(res, say('bot_nominate.server_only'));
@@ -50,18 +135,30 @@ export async function handleNominateCommand(ctx) {
     const alliances = mapState.alliances || {};
     const knownAlliances = Object.keys(alliances);
 
+    // A Steward naming an alliance acts for it (no role checks); everyone else: their own
+    const forAlliance = askedAlliance ? findAllianceKey(alliances, askedAlliance) : null;
+    if (askedAlliance && !forAlliance) {
+      return sendEphemeralMessage(
+        res,
+        say('bot_nominate.unknown_alliance', { tag: askedAlliance }),
+      );
+    }
+    const context = forAlliance
+      ? {
+          detectedTag: forAlliance,
+          isDedicatedServer: false,
+          isR5: true,
+          allowedRoles: [],
+          hasDelegatedLeadership: true,
+        }
+      : await resolveMemberAllianceContext({ guildId, member, alliances, botToken });
     const {
       detectedTag: matchedAllianceTag,
       isDedicatedServer,
       isR5,
       allowedRoles,
       hasDelegatedLeadership,
-    } = await resolveMemberAllianceContext({
-      guildId,
-      member,
-      alliances,
-      botToken,
-    });
+    } = context;
 
     // Authorization Check: Dedicated Server vs. Shared NAP Server
     if (isDedicatedServer) {
@@ -91,8 +188,15 @@ export async function handleNominateCommand(ctx) {
       ...gistJson(gistData, 'calendar-state.json', {}),
     };
 
+    // "Show our current list": the saved list and who gets what (read only)
+    if (show === 'list') return nominationList(res, gistData, matchedAllianceTag);
+
     // 0. The reward period (api/_reward_period.js): Friday 20:00 GT to Wednesday 00:00 GT
     const period = getRewardPeriod(Date.now(), calConfig);
+    // A Steward acting for an alliance gets a test link instead of a refusal
+    const testLink = (why) =>
+      stewardTestLink(res, { tag: matchedAllianceTag, period, why, botToken, resolvedHost });
+    if (!period.open && forAlliance) return testLink('closed');
     if (!period.open) {
       return sendEphemeralMessage(
         res,
@@ -148,12 +252,14 @@ export async function handleNominateCommand(ctx) {
     const quotaData = getAllianceNominationQuota(matchedAllianceTag, rewardsData, mapState);
     const rank = quotaData.rank;
 
+    if ((isNaN(rank) || rank > 50) && forAlliance) return testLink('no_rank');
     if (isNaN(rank) || rank > 50) {
       return sendEphemeralMessage(res, say('bot_nominate.no_rank', { tag: matchedAllianceTag }));
     }
 
     const chestsNow = chestCounts(quotaData, quotaData.isKW);
     const chestsIfWon = chestCounts(quotaIfWon(matchedAllianceTag, rewardsData, mapState), true);
+    if (countChests(chestsNow) === 0 && forAlliance) return testLink('no_chests');
     if (countChests(chestsNow) === 0) {
       return sendEphemeralMessage(res, say('bot_nominate.no_chests', { tag: matchedAllianceTag }));
     }
@@ -172,62 +278,35 @@ export async function handleNominateCommand(ctx) {
     );
     const nominateUrl = `https://${resolvedHost}/nominate.html?token=${token}`;
 
-    // 3. The message
+    // 3. The message (owner, 2026-11-29: short; the page explains the rest). The chest counts
+    // as the game's colours: gold, purple, blue.
     const set1 = chestsNow.standard;
     const set2 = chestsIfWon.kingdom_war;
     const result = rewardsData.period?.result;
-    const set2Counts = {
-      gold: set2.commanders_will,
-      purple: set2.loyal_servant,
-      blue: set2.followers_heart,
-    };
-    const set2Text = !period.kwWeek
-      ? say('bot_nominate.no_kw')
-      : result === 'won'
-        ? say('bot_nominate.won', set2Counts)
-        : result === 'lost'
-          ? say('bot_nominate.lost')
-          : say('bot_nominate.waiting', {
-              ...set2Counts,
-              time: `<t:${unix(period.battleEndsAt)}:t>`,
-            });
-
-    const fields = [
-      {
-        name: say('bot_nominate.commendation'),
-        value: say('bot_nominate.commendation_line', {
-          gold: set1.commanders_will,
-          purple: set1.loyal_servant,
-          blue: set1.followers_heart,
-        }),
-        inline: false,
-      },
-      { name: say('bot_nominate.battle_reward'), value: set2Text, inline: false },
+    const chests = (c) =>
+      say('bot_nominate.chests', {
+        gold: c.commanders_will,
+        purple: c.loyal_servant,
+        blue: c.followers_heart,
+      });
+    const lines = [
+      say('bot_nominate.summary', { rank, relative: `<t:${unix(period.closesAt)}:R>` }),
+      say('bot_nominate.commendation', { chests: chests(set1) }),
     ];
-
-    if (quotaData.hasBuyoutBonus) {
-      fields.push({
-        name: say('bot_nominate.buyout_title'),
-        value: say('bot_nominate.buyout_text', {
-          threat: quotaData.buyoutDetails?.threat || say('bot_nominate.buyout_default_threat'),
-        }),
-        inline: false,
-      });
-    } else if (quotaData.isWloDeducted) {
-      fields.push({
-        name: say('bot_nominate.funds_title'),
-        value: say('bot_nominate.funds_text'),
-        inline: false,
-      });
+    if (period.kwWeek) {
+      lines.push(
+        result === 'won'
+          ? say('bot_nominate.battle_won', { chests: chests(set2) })
+          : result === 'lost'
+            ? say('bot_nominate.battle_lost')
+            : say('bot_nominate.battle_pending', {
+                chests: chests(set2),
+                time: `<t:${unix(period.battleEndsAt)}:t>`,
+              }),
+      );
     }
-
-    fields.push({
-      name: say('bot_nominate.how_title'),
-      value:
-        say('bot_nominate.how_text') +
-        (period.kwWeek && result === 'pending' ? `\n${say('bot_nominate.how_waiting')}` : ''),
-      inline: false,
-    });
+    if (quotaData.hasBuyoutBonus) lines.push(say('bot_nominate.buyout'));
+    else if (quotaData.isWloDeducted) lines.push(say('bot_nominate.funds_buyout'));
 
     return res.status(200).json({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
@@ -239,13 +318,7 @@ export async function handleNominateCommand(ctx) {
               tag: matchedAllianceTag,
             }),
             color: quotaData.hasBuyoutBonus ? 0xef4444 : result === 'won' ? 0x8f0000 : 0xb8975a,
-            description: say('bot_nominate.summary', {
-              rank,
-              until: `<t:${unix(period.closesAt)}:F>`,
-              relative: `<t:${unix(period.closesAt)}:R>`,
-            }),
-            fields,
-            footer: { text: say('bot_common.link_expires_24h') },
+            description: lines.join('\n'),
           },
         ],
         components: [
@@ -332,7 +405,7 @@ export async function handleRewardsCommand(ctx) {
     }
 
     // Stewards: wipe this cycle's Capitol overrides and wartime buyouts (resetOverrides in
-    // api/_cycle_helper.js), then re-sort every alliance's list for the corrected chests.
+    // api/_rotation_schedule.js), then re-sort every alliance's list for the corrected chests.
     if (action === 'reset_overrides') {
       if (!isSteward(userId)) {
         return sendEphemeralMessage(res, say('bot_rewards.overrides_denied'));
@@ -422,9 +495,6 @@ export async function handleRewardsCommand(ctx) {
       }
       submittedCount++;
       const named = item.total - Number(entry.unfilled || 0);
-      const reserves = entry.reserves?.length
-        ? sayCount('bot_rewards.reserves', entry.reserves.length)
-        : '';
       const submitUnix = Math.floor(new Date(entry.submittedAt).getTime() / 1000);
       return say('bot_rewards.sent', {
         tag: item.tag,
@@ -432,7 +502,6 @@ export async function handleRewardsCommand(ctx) {
         buyout: buyoutTag,
         named,
         total: item.total,
-        reserves,
         when: `<t:${submitUnix}:R>`,
       });
     });

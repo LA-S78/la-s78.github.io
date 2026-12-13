@@ -11,23 +11,29 @@ import { SERVER_DATA } from './_generated_translations.js';
 const ALLIANCE_COMMANDS = [
   {
     name: 'calendar',
-    description: 'View or manage the Kingdom Event Calendar',
+    description: "See the Capitol and today's events",
     type: 1,
     options: [
       {
         type: 3,
-        name: 'action',
-        description: 'Action to perform (leave blank to view calendar)',
+        name: 'view',
+        description: 'What to show (blank: the Capitol card)',
         required: false,
         choices: [
-          {
-            name: 'Manage Alliance Events (R5 by default)',
-            value: 'manage_alliance',
-          },
-          {
-            name: 'Manage Global Events (Admin Only)',
-            value: 'manage_global',
-          },
+          { name: "👑 Capitol: holder, daily reset and what's next", value: 'capitol' },
+          { name: "🛡️ Alliance: your alliance's events today", value: 'alliance' },
+          { name: '🏰 Kingdom: server-wide events today', value: 'kingdom' },
+          { name: "⚔️ Garrison: the Capitol event's order and times", value: 'garrison' },
+        ],
+      },
+      {
+        type: 3,
+        name: 'share',
+        description: 'Who sees the reply (blank: only you)',
+        required: false,
+        choices: [
+          { name: '🔒 Only me', value: 'private' },
+          { name: '📢 Everyone in this channel', value: 'public' },
         ],
       },
     ],
@@ -63,6 +69,65 @@ const ALLIANCE_COMMANDS = [
     name: 'nominate',
     description: 'Request an authenticated portal link to submit weekly chest nominations',
     type: 1,
+    // Optional, so plain /nominate works as before (owner request, 2026-11-27)
+    options: [
+      {
+        type: 3,
+        name: 'show',
+        description: 'Leave blank for the nomination link',
+        required: false,
+        choices: [
+          { name: '🔗 Get the nomination link', value: 'link' },
+          { name: '📋 Show our current list', value: 'list' },
+        ],
+      },
+      {
+        type: 3,
+        name: 'alliance',
+        description: 'Stewards: act for another alliance (a test link when rewards are closed)',
+        required: false,
+      },
+    ],
+  },
+  // /caravan (owner request, 2026-11-27): api/_bot_caravan.js
+  {
+    name: 'caravan',
+    description: "Your alliance's Caravan Rotor: see it, or pick a player (leaders)",
+    type: 1,
+    options: [
+      {
+        type: 3,
+        name: 'action',
+        description: 'Leave blank to see the rotor',
+        required: false,
+        choices: [
+          {
+            name: '👀 Show the rotor',
+            value: 'show',
+          },
+          {
+            name: '✅ Pick a player',
+            value: 'pick',
+          },
+          {
+            name: '↩️ Undo a pick',
+            value: 'unpick',
+          },
+        ],
+      },
+      {
+        type: 3,
+        name: 'player',
+        description: "The player's in-game name (for pick or undo)",
+        required: false,
+      },
+      {
+        type: 3,
+        name: 'alliance',
+        description: "Stewards: another alliance's tag",
+        required: false,
+      },
+    ],
   },
   {
     name: 'rewards',
@@ -115,6 +180,11 @@ const ALLIANCE_COMMANDS = [
   {
     name: 'map',
     description: 'View live Last Asylum territory map',
+    type: 1,
+  },
+  {
+    name: 'menu',
+    description: 'Open the LA-S78 portal here in Discord',
     type: 1,
   },
 ];

@@ -10,7 +10,7 @@
   width: 100%;
   height: calc(90px + env(safe-area-inset-top)) !important;
   min-height: calc(90px + env(safe-area-inset-top)) !important;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--trim-soft, var(--border-color));
   background-color: var(--nav-bg);
   z-index: 200;
   background-image: radial-gradient(
@@ -143,10 +143,10 @@ footer {
   border-top: 1px solid var(--border-color);
   background-color: var(--nav-bg);
   display: flex;
-  justify-content: space-around;
+  justify-content: space-evenly;
   align-items: center;
-  padding-top: 10px;
-  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  gap: 6px;
+  padding: 6px 8px max(6px, env(safe-area-inset-bottom));
 }
 /* While a phone's keyboard is up (html.kb-open, js/main.js), the bottom navigation steps
    aside: some phone browsers (seen in Brave on Android, owner 2026-11-23) left it stuck in
@@ -157,21 +157,40 @@ html.kb-open footer {
 }
 
 .nav-item {
+  flex: 1 1 0;
+  max-width: 72px;
+  min-width: 0;
+  height: 46px;
+  padding: 4px 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: var(--text-muted);
-  font-size: 0.75rem; /* 12px: was 11px, hard to read */
+  background-color: color-mix(in srgb, var(--surface-card) 70%, var(--nav-bg));
+  border: 1px solid color-mix(in srgb, var(--border-color) 65%, transparent);
+  border-radius: 10px;
+  font-size: 0.69rem;
+  line-height: 1.1;
   text-decoration: none;
-  gap: 3px;
+  gap: 2px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+.nav-item span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .nav-item.active {
-  color: var(--accent-text);
+  color: var(--heading-color, var(--accent-text));
+  border-color: var(--trim-soft, color-mix(in srgb, var(--accent-color) 55%, var(--border-color)));
+  background-color: color-mix(in srgb, var(--accent-color) 16%, var(--surface-card));
 }
 .nav-icon-svg {
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
+  flex: none;
   stroke: var(--accent-color);
   transition: all 0.3s ease;
 }
@@ -397,6 +416,69 @@ html.kb-open footer {
   gap: 6px;
   margin-top: 10px;
 }
+/* The close button, in the card's top corner */
+.id-pop-head {
+  position: relative;
+  padding-right: 28px;
+}
+.id-pop-close {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  cursor: pointer;
+}
+.id-pop-close:hover {
+  color: var(--text-main);
+  background: var(--overlay-5);
+  transform: none;
+}
+.id-pop-close:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 1px;
+}
+/* "Your access": folded, opened with a tap on its title */
+.id-pop-access-box {
+  margin-top: 12px;
+}
+.id-pop-access-box > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+  cursor: pointer;
+  list-style: none;
+}
+.id-pop-access-box > summary::-webkit-details-marker {
+  display: none;
+}
+.id-pop-access-box > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+.id-pop-access-box[open] > summary::after {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.id-pop-access-box > summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 .id-pop-title {
   margin-top: 12px;
   font-size: 0.7rem;
@@ -535,4 +617,79 @@ html.kb-open footer {
 .id-pop-source {
   font-size: 0.7rem;
   opacity: 0.75;
+}
+
+/* Inside the Discord Activity (html.in-discord, js/theme-init.js; owner report, 2026-12-08) */
+/* Discord gives the language and has its own way between pages: no language button or bottom bar */
+html.in-discord .lang-dropdown,
+html.in-discord footer {
+  display: none !important;
+}
+/* The account pill sits in the header by itself */
+html.in-discord .header-tools {
+  top: 0;
+  left: 0;
+}
+html.in-discord .id-pill-wrap {
+  position: static;
+}
+/* Discord signs people in and out, and keeps no offline copy to update */
+html.in-discord .id-pop [data-id-action="sign-out"],
+html.in-discord .id-pop [data-id-action="force-update"] {
+  display: none;
+}
+/* Phones: Discord's buttons (minimise, Leave) float over the top of the page; a band in the
+   header's colour keeps them off the header */
+html.in-discord-mobile {
+  --discord-band: 48px;
+}
+html.in-discord-mobile #mobile-container {
+  box-sizing: border-box;
+  padding-top: var(--discord-band);
+}
+html.in-discord-mobile .lantern-header {
+  top: var(--discord-band);
+}
+html.in-discord-mobile #mobile-container::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--discord-band);
+  background: var(--nav-bg);
+  z-index: 201;
+}
+
+/* The way back to the Activity's menu from a tool page (js/main.js) */
+.act-back {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  z-index: 9998;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nav-bg) 92%, transparent);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.35);
+}
+/* Room under a tool page's content, so the Portal button never covers its last controls */
+body:has(> .act-back) main {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 72px);
+}
+/* Opened at one section (js/main.js showActivityPane): only that section */
+.act-one-pane main section.content-pane.act-other-pane {
+  display: none;
+}
+.act-back .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-color);
 }

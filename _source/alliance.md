@@ -32,7 +32,9 @@ nav_id: "nap-ranks"
 
 <div id="alliance-container" class="alliance-wrapper">
   <!-- Controls Bar -->
-  <div class="map-controls">
+  <div class="map-controls nap-controls">
+    <!-- The NAP alliances' colours as diagonal stripes (js/alliance.js drawNapStripes) -->
+    <div class="nap-stripes" id="nap-stripes" aria-hidden="true"></div>
     <div class="control-group left">
       <span class="control-label">{{ "alliance_planner.roster" | t }}</span>
       <span id="alliance-total-count" class="badge">{{ "alliance_planner.roster_loading" | t }}</span>
@@ -103,6 +105,7 @@ nav_id: "blacklist"
     </div>
     <div id="planner-add-player-box" class="planner-blacklist-add hidden">
       <input type="text" id="input-new-player" placeholder="{{ "blacklist_planner.player_placeholder" | t }}" />
+      <input type="text" id="input-new-player-id" class="blacklist-id-input" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="{{ "blacklist_planner.id_placeholder" | t }}" aria-label="{{ "blacklist_planner.id_placeholder" | t }}" title="{{ "blacklist_planner.id_hint" | t }}" />
       <button id="btn-add-blacklist-player" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>
   </div>
@@ -119,6 +122,7 @@ nav_id: "blacklist"
     </div>
     <div id="planner-add-blacklist-alliance-box" class="planner-blacklist-add hidden">
       <input type="text" id="input-new-blacklist-alliance" placeholder="{{ "blacklist_planner.alliance_placeholder" | t }}" maxlength="6" />
+      <input type="text" id="input-new-blacklist-alliance-id" class="blacklist-id-input" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="{{ "blacklist_planner.aid_placeholder" | t }}" aria-label="{{ "blacklist_planner.aid_placeholder" | t }}" title="{{ "blacklist_planner.aid_hint" | t }}" />
       <button id="btn-add-blacklist-alliance" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>
   </div>

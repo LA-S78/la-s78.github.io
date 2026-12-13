@@ -68,11 +68,13 @@ leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-
 
 # More (step 3: King's console, planners, sign-in menu, map)
 user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>'
+id: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 10h5"/><path d="M13 14h4"/>'
 castle: '<path d="M3 21h18"/><path d="M5 21V8l3-2 3 2v13"/><path d="M13 21V8l3-2 3 2v13"/><path d="M5 4v2"/><path d="M8 3v3"/><path d="M11 4v2"/><path d="M13 4v2"/><path d="M16 3v3"/><path d="M19 4v2"/><path d="M8 13h.01"/><path d="M16 13h.01"/>'
 minus: '<path d="M5 12h14"/>'
 palette: '<path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>'
 academy: '<path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>'
 maximize: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>'
+minimize: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>'
 gem: '<path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>'
 ticket: '<path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>'
 # Alliance research donations (dashboard roster)
@@ -81,3 +83,15 @@ flask: '<path d="M9 3h6"/><path d="M10 3v6.5L4.6 18.6A1.6 1.6 0 0 0 6 21h12a1.6 
 helping: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 12 5.5 5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/><path d="M12 9.5v6"/><path d="M9 12.5h6"/>'
 # Open / close a card's details (Alliance standings)
 chevron: '<path d="m6 9 6 6 6-6"/>'
+# A reminder (an alliance's opt-in to a server-wide event's reminder, calendar)
+bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>'
+# Back to where you were (another server's map: back to ours)
+back: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>'
+# The Discord Activity's menu (portal/activity.html): the bottom bar's Calendar and Rules
+calendar: '<path d="M21 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M16 2v4M8 2v4M3 10h6"/><circle cx="16.5" cy="16.5" r="5.5"/><path d="M16.5 14.5v2l1.3 1.3"/>'
+# The Activity menu's search box
+search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>'
+scroll: '<path d="M15 21H6a2 2 0 0 1-2-2v-1h11v1a2 2 0 0 0 4 0V5a2 2 0 0 1 2-2H8a2 2 0 0 0-2 2v13"/><path d="M21 3a2 2 0 0 1 0 4h-2"/><path d="M9.5 8h6"/><path d="M9.5 12h6"/>'
+# Season pauses (js/season-pauses.js, the calendar): KvK on hold, and the King frozen
+pause: '<circle cx="12" cy="12" r="10"/><path d="M10 9v6"/><path d="M14 9v6"/>'
+snowflake: '<path d="M12 2v20"/><path d="M2 12h20"/><path d="m4.9 4.9 14.2 14.2"/><path d="m19.1 4.9-14.2 14.2"/><path d="m9 4 3 2 3-2"/><path d="m9 20 3-2 3 2"/><path d="m4 9 2 3-2 3"/><path d="m20 9-2 3 2 3"/>'
