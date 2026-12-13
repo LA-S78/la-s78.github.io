@@ -61,6 +61,7 @@ import { tidyList, tidyUp } from './_tidy_up.js';
 import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
+import { testSteward } from './_test_steward.js';
 import {
   currentFixes,
   previewDraft,
@@ -318,10 +319,34 @@ async function pausesView(gist) {
 }
 
 export async function stewardTools(req, res, { gist, session }) {
-  if (!isSteward(session.uid)) {
+  // The test Steward (api/_test_steward.js) is checked on the request itself, not trusted from
+  // the session: the test site, its key, and an allowlisted action
+  const test = Boolean(testSteward(req));
+  if (!isSteward(session.uid) && !test) {
     return res.status(403).json({ error: say('api_dashboard.stewards_only') });
   }
   const what = String(req.query.steward);
+
+  // The test Steward's page: the test Gist's own records only, nothing fetched from Discord,
+  // the game tracker or the picture store, and no tools that would reach them
+  if (what === 'overview' && test) {
+    return res.status(200).json({
+      testSteward: true,
+      pending: [],
+      race: null,
+      lookups: lookupsLeft(gist),
+      usage: trackerUsage(gist),
+      skins: null,
+      renamed: [],
+      unfound: [],
+      links: linksLeft(gist),
+      mismatched: [],
+      newTags: [],
+      roster: [],
+      tidy: null,
+      testCopy: gistJson(gist, TEST_COPY_FILE, null)?.copiedAt || '',
+    });
+  }
 
   if (what === 'overview') {
     const images = readImages(gist);
