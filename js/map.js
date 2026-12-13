@@ -484,12 +484,14 @@ export function calculateAllianceBuffSummary() {
           unit: parsed.unit,
           count: 0,
           cities: [],
+          places: [], // { city, val }: for the list under a tapped buff (buffPlaceGroups)
         };
       }
 
       buffMap[parsed.key].total += parsed.val;
       buffMap[parsed.key].count += 1;
       buffMap[parsed.key].cities.push(city.name || city.id.replace(/_/g, ' '));
+      buffMap[parsed.key].places.push({ city, val: parsed.val });
     });
 
     const aggList = Object.values(buffMap).map((b) => ({
@@ -531,24 +533,37 @@ export function renderBuffSummaryDrawer() {
   const activeOverride = document.getElementById('alliance-override')?.value.trim();
 
   const rows = sortedTags
-    .map((tag) => {
+    .map((tag, index) => {
       const data = summary[tag];
       const allianceColor = getAllianceColor(tag);
       const isEditing = activeOverride && findTag(sortedTags, activeOverride) === tag;
 
+      const open =
+        openBuff?.tag === tag && data.aggregatedBuffs.find((b) => b.key === openBuff.key);
+      const detailId = `buff-detail-${index}`;
       const buffBadges =
         data.aggregatedBuffs && data.aggregatedBuffs.length > 0
           ? data.aggregatedBuffs
               .map(
                 (b) => `
-          <span class="buff-badge" title="${esc(window.tn('map_planner.cities', b.count))}: ${esc(b.cities.join(', '))}">
+          <button type="button" class="buff-badge" data-buff-tag="${esc(tag)}" data-buff-key="${esc(b.key)}" aria-expanded="${open === b}" aria-controls="${detailId}">
             ${esc(buffName(b))} <strong>+${esc(b.total)}${esc(b.unit)}</strong>
             ${b.count > 1 ? `<span class="buff-badge-count">×${b.count}</span>` : ''}
-          </span>
+          </button>
         `,
               )
               .join('')
           : `<span class="buff-none">${esc(tm('no_buffs'))}</span>`;
+      const detail = open
+        ? `<div class="buff-detail" id="${detailId}"><div class="buff-detail-title">${esc(buffName(open))}</div>${buffPlaceGroups(
+            open,
+          )
+            .map(
+              (g) =>
+                `<div class="buff-detail-line"><strong>${esc(g.label)}</strong>${g.n > 1 ? ` ×${g.n}` : ''} <span class="buff-detail-total">(+${esc(g.total)}${esc(open.unit)})</span>${g.squares.length ? `: ${esc(g.squares.join(', '))}` : ''}</div>`,
+            )
+            .join('')}</div>`
+        : '';
 
       // One card per alliance: its tag (in its colour) and number of cities, then its buffs
       // (they wrap, so long names in any language fit the panel; the old three-column table
@@ -561,12 +576,61 @@ export function renderBuffSummaryDrawer() {
           <span class="city-count-pill">${esc(window.tn('map_planner.cities', data.count))}</span>
         </div>
         <div class="buff-badges-wrap">${buffBadges}</div>
+        ${detail}
       </li>
     `;
     })
     .join('');
 
   contentEl.innerHTML = `<ul class="buff-list">${rows}</ul>`;
+  if (!contentEl.dataset.buffTaps) {
+    contentEl.dataset.buffTaps = '1';
+    // A buff opens the list of what gives it under its alliance; tapped again, it closes
+    contentEl.addEventListener('click', (e) => {
+      const badge = e.target.closest('.buff-badge[data-buff-key]');
+      if (!badge) return;
+      const { buffTag: tag, buffKey: key } = badge.dataset;
+      openBuff = openBuff?.tag === tag && openBuff.key === key ? null : { tag, key };
+      renderBuffSummaryDrawer();
+      contentEl
+        .querySelector(
+          `.buff-badge[data-buff-tag="${CSS.escape(tag)}"][data-buff-key="${CSS.escape(key)}"]`,
+        )
+        ?.focus();
+    });
+  }
+}
+
+// The buff whose list is open in the buff summary ({ tag, key }), kept while it redraws
+let openBuff = null;
+
+/**
+ * What gives one alliance's buff, grouped: on Season 2 by building, with its squares (the
+ * names repeat: "Excavate Stronghold A1", "… B2"); on Season 1 each territory on its own line
+ * (its name is its own). Largest share first. [{ label, n, total, squares }]
+ */
+export function buffPlaceGroups(buff) {
+  const groups = new Map();
+  for (const { city, val } of buff.places || []) {
+    const square =
+      city.type && city.name.startsWith(`${city.type} `)
+        ? city.name.slice(city.type.length + 1)
+        : '';
+    const label = square ? city.type : city.name;
+    const g = groups.get(label) || { label, n: 0, total: 0, squares: [] };
+    g.n += 1;
+    g.total += val;
+    if (square) g.squares.push(square);
+    groups.set(label, g);
+  }
+  const bySquare = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+  return [...groups.values()]
+    .map((g) => ({
+      ...g,
+      total: Math.round(g.total * 100) / 100,
+      squares: g.squares.sort(bySquare),
+    }))
+    .sort((a, b) => b.total - a.total || b.n - a.n || a.label.localeCompare(b.label));
 }
 
 export function toggleBuffSummaryDrawer(forceState = null) {
@@ -1421,6 +1485,7 @@ export function extractCitiesFromSvg(svgRoot) {
         extractedCities.push({
           id: uniqueId,
           name: cityName,
+          type: catalogEntry.type || '', // Season 2: the building (its name is the building and square)
           level: cityLevel,
           group: cityGroup,
           buff: cityBuff,
@@ -1466,6 +1531,7 @@ export function extractCitiesFromSvg(svgRoot) {
       extractedCities.push({
         id: id,
         name: catalogEntry.name || el.getAttribute('inkscape:label') || id.replace(/_/g, ' '),
+        type: catalogEntry.type || '', // Season 2: the building (its name is the building and square)
         level:
           catalogEntry.level !== undefined ? catalogEntry.level : COLOR_TO_LEVEL_MAP[group] || 1,
         group: catalogEntry.group || group,
@@ -2017,6 +2083,7 @@ export function switchSeason(season, { remember = true } = {}) {
   if (viewBeforePlanner) currentColorMode = viewBeforePlanner;
   viewBeforePlanner = null;
   if (isBuffDrawerOpen) isBuffDrawerOpen = false;
+  openBuff = null;
   initMap();
   if (old.classList.contains('is-fullscreen')) syncFullscreenUI(true);
   document.dispatchEvent(new CustomEvent('map:restart'));
