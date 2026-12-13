@@ -6,6 +6,7 @@
 
 import { clockAnchor, pauseAt } from './_season_pause.js';
 import { findTag } from './_alliances.js';
+import { fixAt } from './_rotation_fix.js';
 
 export const DEFAULT_CALENDAR_CONFIG = {
   cycle_anchor: '2026-09-21T02:00:00Z', // Monday 00:00 GT (UTC-2)
@@ -121,6 +122,9 @@ export function getCycleState(targetDate = new Date(), customConfig = {}) {
     // frozen ({ end, king }: the King holds; no capture, no garrison)
     pause: pauseAt(config, targetTime),
     captureFrozen: frozenAtCapture,
+    // A Steward's correction of who captures this week (api/_rotation_fix.js): it names the
+    // holder in place of the rotation's alliance. None while the Capitol is frozen.
+    fixed: frozenAtCapture ? null : fixAt(config, captureTime.getTime()),
     phaseName: weekConfig.phase,
     capitolRank: weekConfig.capitol_rank,
     nextResetUtc: nextResetTime.toISOString(),
@@ -224,6 +228,8 @@ export function generateCycleEvents(startDate, endDate, customConfig = {}) {
  * - held: Kingdom War is on hold that week (season pauses); frozen: { end, king } when the
  *   Capitol is frozen at that week's capture: then tag is the King (null: no King yet) and
  *   nobody captures.
+ * - fixed: { was, reason } when a Steward corrected that Friday's holder (api/_rotation_fix.js):
+ *   then tag is the alliance named, and was the schedule's.
  *
  * @param {object} status getCycleState() for now
  * @param {object} config the calendar settings
@@ -286,6 +292,31 @@ export function describeRotation(
           frozen: { end: frozen.end, king },
         };
       }
+      // A Steward's correction of that Friday's holder (api/_rotation_fix.js) names the
+      // alliance in place of the schedule's; `fixed` says what it replaced and why
+      const fix = fixAt(cfg, captureAt * 1000);
+      if (fix) {
+        const fixTag = findTag(Object.keys(alliances), fix.tag) || fix.tag;
+        return {
+          week: weekNumber,
+          clockWeek,
+          isKW: Boolean(w.is_kw),
+          seat,
+          tag: fixTag,
+          rank: Number.isFinite(Number(alliances[fixTag]?.rank))
+            ? Number(alliances[fixTag].rank)
+            : null,
+          override: false,
+          replaced: null,
+          color: alliances[fixTag]?.color || null,
+          captureAt,
+          state,
+          captured: state === 'done' || (state === 'current' && Boolean(status.capitolCaptured)),
+          held: Boolean(w.is_kw && paused?.kvk),
+          frozen: null,
+          fixed: { was: tag, reason: fix.reason || '' },
+        };
+      }
       return {
         week: weekNumber,
         clockWeek,
@@ -306,6 +337,7 @@ export function describeRotation(
         captured: state === 'done' || (state === 'current' && Boolean(status.capitolCaptured)),
         held: Boolean(w.is_kw && paused?.kvk),
         frozen: null,
+        fixed: null,
       };
     });
 }

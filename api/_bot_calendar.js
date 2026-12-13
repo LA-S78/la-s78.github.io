@@ -287,7 +287,10 @@ export function capitolInfo(state, calConfig, alliances, rewardsState) {
   const roundOf = (clockWeek) =>
     roundFor(cycleState, { alliances }, clockWeek).active_schedule || {};
   const activeSchedule = roundOf(state.clockWeek);
-  const scheduledTag = activeSchedule[state.scheduleSlot]?.trim();
+  // A Steward's correction of a week's holder (api/_rotation_fix.js) comes first
+  const fixedTag = (st) =>
+    st.fixed ? findTag(Object.keys(alliances), st.fixed.tag) || st.fixed.tag : null;
+  const scheduledTag = fixedTag(state) || activeSchedule[state.scheduleSlot]?.trim();
   const holderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === state.capitolRank,
   );
@@ -312,22 +315,26 @@ export function capitolInfo(state, calConfig, alliances, rewardsState) {
     ...getScheduleSlot(nextState.currentWeekNumber, calConfig),
     held: Boolean(nextState.kvkHeld),
   };
-  const nextScheduledTag = jumps ? null : roundOf(nextState.clockWeek)[nextSlot.slotKey]?.trim();
+  const nextFixed = fixedTag(nextState);
+  const nextScheduledTag =
+    nextFixed || (jumps ? null : roundOf(nextState.clockWeek)[nextSlot.slotKey]?.trim());
   const nextHolderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === nextWeekConfig?.capitol_rank,
   );
-  const nextHolderTag = jumps
-    ? say('bot_calendar.decided_at_reset')
-    : nextScheduledTag
-      ? `[${nextScheduledTag}]`
-      : nextHolderEntry
-        ? `[${nextHolderEntry[0]}]`
-        : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
-  const nextRank = jumps
-    ? null
-    : nextScheduledTag
-      ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
-      : nextWeekConfig?.capitol_rank;
+  const nextHolderTag =
+    jumps && !nextFixed
+      ? say('bot_calendar.decided_at_reset')
+      : nextScheduledTag
+        ? `[${nextScheduledTag}]`
+        : nextHolderEntry
+          ? `[${nextHolderEntry[0]}]`
+          : say('bot_calendar.rank', { rank: nextWeekConfig?.capitol_rank });
+  const nextRank =
+    jumps && !nextFixed
+      ? null
+      : nextScheduledTag
+        ? alliances[nextScheduledTag]?.rank || nextWeekConfig?.capitol_rank
+        : nextWeekConfig?.capitol_rank;
   const holderKey = scheduledTag || holderEntry?.[0] || null;
   const nextKey = jumps ? null : nextScheduledTag || nextHolderEntry?.[0] || null;
   // The Capitol frozen (season pauses): the King holds it, or nobody ("No King yet")

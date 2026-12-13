@@ -177,7 +177,11 @@ export default async function handler(req, res) {
 
   // Resolve current Capitol Holder from active_schedule first, falling back to static rank
   const currentSlotKey = currentStatus.scheduleSlot;
-  const scheduledHolderTag = activeSchedule?.[currentSlotKey]?.trim();
+  // A Steward's correction of this week's holder (api/_rotation_fix.js) comes first
+  const fixedNow = currentStatus.fixed
+    ? findTag(Object.keys(alliances), currentStatus.fixed.tag) || currentStatus.fixed.tag
+    : null;
+  const scheduledHolderTag = fixedNow || activeSchedule?.[currentSlotKey]?.trim();
 
   let capitolHolderTag = `Rank #${currentStatus.capitolRank}`;
   let holderTag = null; // the alliance holding the Capitol, if known (for its colour)
@@ -186,7 +190,7 @@ export default async function handler(req, res) {
     capitolHolderTag = `[${scheduledHolderTag}]`;
     const actualRank = alliances[scheduledHolderTag]?.rank;
     if (actualRank) {
-      currentStatus.isOverrideWeek = isOverride(currentSlotKey, scheduledHolderTag);
+      currentStatus.isOverrideWeek = !fixedNow && isOverride(currentSlotKey, scheduledHolderTag);
       currentStatus.holderActualRank = parseInt(actualRank, 10);
     }
   } else {
@@ -267,7 +271,14 @@ export default async function handler(req, res) {
       held: Boolean(week.kvkHeld),
       row: seat ? seat.week : null,
     });
-    const who = seat ? (seat.tag ? `[${seat.tag}]` : `Rank #${seat.seat}`) : null;
+    // A week outside this cycle names its alliance only when a Steward corrected it
+    const who = seat
+      ? seat.tag
+        ? `[${seat.tag}]`
+        : `Rank #${seat.seat}`
+      : week.fixed
+        ? `[${findTag(Object.keys(alliances), week.fixed.tag) || week.fixed.tag}]`
+        : null;
     const rankLabel = seat?.rank
       ? seat.override
         ? `Rank #${seat.rank} • Override Schedule`

@@ -861,6 +861,18 @@
   font-weight: 700;
   color: var(--text-main);
 }
+/* A week a Steward corrected (api/_rotation_fix.js): a small pencil, the reason on hover */
+.cal-fixed {
+  display: inline-flex;
+  margin-left: 3px;
+  opacity: 0.75;
+}
+
+.cal-fixed .ui-ic {
+  width: 0.9em;
+  height: 0.9em;
+}
+
 .cal-king.is-unknown {
   font-weight: 500;
   color: var(--text-muted);

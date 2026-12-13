@@ -32,7 +32,8 @@ const CLOSES_AFTER_OPEN = 4 * DAY + 4 * HOUR;
  * @returns {{
  *   id: string, week: number, slotKey: string, weekName: string, kwWeek: boolean,
  *   opensAt: number, battleEndsAt: number, closesAt: number, nextOpensAt: number,
- *   open: boolean, noKing: boolean, frozenKing: string|null, battleOver: boolean
+ *   open: boolean, noKing: boolean, frozenKing: string|null, fixedKing: string|null,
+ *   battleOver: boolean
  * }} times are Unix milliseconds; `week` is the schedule week (0 = off-week, 1..3)
  */
 export function getRewardPeriod(now = Date.now(), calendarConfig = {}) {
@@ -67,6 +68,8 @@ export function getRewardPeriod(now = Date.now(), calendarConfig = {}) {
     noKing,
     // The King holding a frozen Capitol: they hand out this period's chests (api/_nominations.js)
     frozenKing: (frozen && frozen.king) || null,
+    // A Steward's correction of that week's holder (api/_rotation_fix.js): they are King
+    fixedKing: week.fixed?.tag || null,
     battleOver: t >= opensAt + BATTLE_ENDS_AFTER_OPEN,
   };
 }
