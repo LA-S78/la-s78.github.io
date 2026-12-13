@@ -60,6 +60,7 @@ import {
 import { tidyList, tidyUp } from './_tidy_up.js';
 import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
+import { roundFor } from './_rotation_schedule.js';
 
 export const LOOKUPS_PER_DAY = 30;
 const FILE = 'steward-tools.json';
@@ -279,13 +280,16 @@ async function pausesView(gist) {
   const status = getCycleState(new Date(now), config);
   const slot = status.scheduleSlot;
   // The holder now: the King while frozen, else this week's scheduled alliance once it has
-  // captured, else last week's (the one holding it until Friday)
-  const schedule = rewards.cycle_state?.active_schedule || {};
+  // captured, else last week's (the one holding it until Friday). This week's alliance comes
+  // from the round the week belongs to (a new one starts on the Off-Week's Monday, roundFor);
+  // last week's from the saved round, which moves on only at Friday's reward period.
+  const stored = rewards.cycle_state || {};
+  const thisRound = roundFor(stored, { alliances: map }, status.clockWeek).active_schedule || {};
   const order = ['week_1', 'week_2', 'week_3', 'downtime'];
   const prev = order[(order.indexOf(slot) + 3) % 4];
   const holder = status.pause?.capitol
     ? status.pause.capitol.king
-    : (status.capitolCaptured ? schedule[slot] : schedule[prev]) || null;
+    : (status.capitolCaptured ? thisRound[slot] : stored.active_schedule?.[prev]) || null;
   const coloured = sanitizeAlliances(map, await getRoleColors().catch(() => ({})));
   return {
     today: gtDate(now, config),

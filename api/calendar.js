@@ -6,7 +6,7 @@ import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cyc
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
 import { findTag, sameTag, sanitizeAlliances } from './_alliances.js';
 import { liveImages } from './_alliance_images.js';
-import { resolveCohortSchedule } from './_rotation_schedule.js';
+import { resolveCohortSchedule, roundFor } from './_rotation_schedule.js';
 import { describeGarrison } from './_garrison.js';
 import { currentPauses, gtDayMs } from './_season_pause.js';
 import { getRoleColors } from './_role_colors.js';
@@ -160,11 +160,13 @@ export default async function handler(req, res) {
   // (see getScheduleSlot): the hero card and the 4-week console both follow them.
 
   const alliances = mapState.alliances || {};
-  const activeSchedule = rewardsState.cycle_state?.active_schedule || null;
+  // The round this week belongs to: a new one starts with its Off-Week, on Monday, though it's
+  // saved only when its reward period opens on Friday (api/_rotation_schedule.js roundFor)
+  const cycleState = roundFor(rewardsState.cycle_state || {}, mapState, currentStatus.clockWeek);
+  const activeSchedule = rewardsState.cycle_state ? cycleState.active_schedule || null : null;
   // The plain rotation for this cycle (the 3-cycle wheel of seats; api/_rotation_schedule.js). A
   // week is an override only when the schedule names someone else than this: the wheel moves
   // seats around, so the holder's rank is not expected to match the week's starting rank.
-  const cycleState = rewardsState.cycle_state || {};
   const plainSchedule = resolveCohortSchedule(
     Number(cycleState.macro_cycle) || 1,
     cycleState.cohort_seats,

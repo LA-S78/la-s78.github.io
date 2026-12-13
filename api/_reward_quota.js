@@ -3,7 +3,7 @@
 // buyouts and the defending alliance's deductions included, the quota if the Kingdom War is won, and the safe
 // weekly reset of the rewards state. Helpers, not an endpoint.
 
-import { advanceCycleState } from './_rotation_schedule.js';
+import { advanceCycleState, sameRound } from './_rotation_schedule.js';
 import { sameTag } from './_alliances.js';
 
 /**
@@ -53,9 +53,13 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
   let activeBuyoutTicket = null;
   let activeInstallmentIndex = -1;
 
+  // Only this round's buyouts: one made during the Off-Week belongs to the coming round, and
+  // pays in that round's weeks, not in the open period of the round that is ending
+  const thisRound = (buyout) => sameRound(buyout, rewardsState.cycle_state);
+
   // Case A: Displaced Beneficiary Alliance receives bonus slots
   buyouts.forEach((buyout) => {
-    if (buyout.status === 'active' && buyout.beneficiary === cleanTag) {
+    if (buyout.status === 'active' && buyout.beneficiary === cleanTag && thisRound(buyout)) {
       const instIdx = (buyout.installments || []).findIndex(
         (i) =>
           Number(i.week) === Number(currentWeek) &&
@@ -75,7 +79,11 @@ export function getAllianceNominationQuota(allianceTag, rewardsState = {}, mapSt
   // the payout. Buyouts made before it was recorded were WLO's.
   let wloDeduction = { regular: 0, kw: 0 };
   buyouts.forEach((buyout) => {
-    if (buyout.status === 'active' && sameTag(buyout.defender || 'WLO', cleanTag)) {
+    if (
+      buyout.status === 'active' &&
+      sameTag(buyout.defender || 'WLO', cleanTag) &&
+      thisRound(buyout)
+    ) {
       const inst = (buyout.installments || []).find(
         (i) =>
           Number(i.week) === Number(currentWeek) &&
@@ -148,7 +156,10 @@ export function applySafeCycleReset(
   let preservedCount = 0;
 
   rewardsState.wartime_buyouts.forEach((buyout) => {
-    const inst = (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek));
+    // A buyout of the upcoming round (made during the Off-Week) waits for its own weeks
+    const inst = sameRound(buyout, rewardsState.cycle_state)
+      ? (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek))
+      : null;
     // Mark fulfilled if the alliance nominated their recipients for this week
     if (inst && inst.status === 'nominated') {
       inst.status = 'fulfilled';

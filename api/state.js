@@ -11,11 +11,11 @@ import { readRegister } from './_alliance_register.js';
 import { formerlyTags } from './_rename.js';
 import { liveImages } from './_alliance_images.js';
 import { getRoleColors } from './_role_colors.js';
-import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod } from './_reward_period.js';
 // Unified Read-Only State Proxy for Map, Rewards, and Alliance Hierarchy
 
-import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
+import { BASELINE_SCHEDULES, roundFor } from './_rotation_schedule.js';
 import { fetchAlliance, knownMissing } from './_tracker.js';
 import {
   lookupPlayer,
@@ -54,6 +54,8 @@ function resolveCycleState(raw = {}) {
     override_count: Number(raw?.override_count) || 0,
     active_schedule: hasValidSchedule ? raw.active_schedule : { ...baseline },
     history: Array.isArray(raw?.history) ? raw.history : [],
+    // A round not saved yet (it's saved at its first reward period, on Friday)
+    ...(raw?.upcoming ? { upcoming: true } : {}),
   };
 }
 
@@ -142,15 +144,20 @@ export default async function handler(req, res) {
     };
     // Approved card pictures (api/_alliance_images.js): { TAG: { card, wide } }
     const allianceImages = liveImages(gist, mapState.alliances || {});
-    const resolvedCycleState = resolveCycleState(rewardsState.cycle_state);
-    // This week's reward period, from the clock (api/_reward_period.js)
-    const rewardPeriod = describeRewardPeriod(
-      getRewardPeriod(Date.now(), {
-        ...DEFAULT_CALENDAR_CONFIG,
-        ...gistJson(gist, 'calendar-state.json', {}),
-      }),
-      rewardsState,
+    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...gistJson(gist, 'calendar-state.json', {}) };
+    // The round this week belongs to: a new one starts with its Off-Week, on Monday, though
+    // it's saved only at Friday's reward period (api/_rotation_schedule.js roundFor)
+    const resolvedCycleState = resolveCycleState(
+      rewardsState.cycle_state
+        ? roundFor(
+            rewardsState.cycle_state,
+            mapState,
+            getCycleState(new Date(), calConfig).clockWeek,
+          )
+        : rewardsState.cycle_state,
     );
+    // This week's reward period, from the clock (api/_reward_period.js)
+    const rewardPeriod = describeRewardPeriod(getRewardPeriod(Date.now(), calConfig), rewardsState);
 
     // Short edge cache with stale-while-revalidate
     res.setHeader('Cache-Control', 's-maxage=15, stale-while-revalidate=30');

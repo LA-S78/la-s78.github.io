@@ -5,8 +5,8 @@
 // public endpoint /api/accept-proposal, which took the bot token as a password; it is now an
 // internal helper (files starting with "_" are not endpoints), so no token leaves the server.
 
-import { calculateOverrideAction, defendingAlliance } from './_rotation_schedule.js';
-import { overridesOnHold } from './_cycle_clock.js';
+import { calculateOverrideAction, defendingAlliance, roundFor } from './_rotation_schedule.js';
+import { DEFAULT_CALENDAR_CONFIG, getCycleState, overridesOnHold } from './_cycle_clock.js';
 import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 
 /**
@@ -315,12 +315,24 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             );
           }
 
-          const cycleState = rewardsState.cycle_state || {
+          const mapForRound = gistJson(gist, 'map-state.json', {});
+          // The round this week belongs to: during the Off-Week, before Friday's reward period
+          // saves it, the upcoming round (roundFor). An override there is kept as that round
+          // (next_round), adopted when it's saved; the saved round stays for last week's period.
+          const stored = rewardsState.cycle_state || {
             macro_cycle: 1,
             current_week: 1,
             override_count: 0,
             active_schedule: { ...BASELINE_SCHEDULES[1] },
           };
+          const clockWeek = getCycleState(new Date(), {
+            ...DEFAULT_CALENDAR_CONFIG,
+            ...calendar,
+          }).clockWeek;
+          const round = rewardsState.cycle_state
+            ? roundFor(stored, mapForRound, clockWeek)
+            : stored;
+          const { upcoming, ...cycleState } = round;
 
           // Force override_count to at least 1 if the UI explicitly declared a buyout
           if (
@@ -331,7 +343,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           }
 
           // The #1 alliance defends (it was always WLO, written into the code)
-          const defender = defendingAlliance(gistJson(gist, 'map-state.json', {}));
+          const defender = defendingAlliance(mapForRound);
           const result = calculateOverrideAction(
             cycleState,
             Number(targetWeek),
@@ -340,11 +352,12 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           );
 
           // Apply state updates
-          rewardsState.cycle_state = {
+          const changed = {
             ...cycleState,
             override_count: result.nextOverrideCount,
             active_schedule: result.newSchedule,
           };
+          rewardsState.cycle_state = upcoming ? { ...stored, next_round: changed } : changed;
 
           if (result.action === 'buyout' && result.buyoutTicket) {
             if (!rewardsState.wartime_buyouts) rewardsState.wartime_buyouts = [];
