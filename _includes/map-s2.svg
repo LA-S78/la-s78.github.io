@@ -4,16 +4,16 @@
    version="1.1"
    id="svg-s2"
    data-season="2"
-   width="1300"
-   height="1300"
-   viewBox="0 0 1300 1300"
+   width="999"
+   height="999"
+   viewBox="0 0 999 999"
    xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <pattern id="normal-pattern" patternUnits="userSpaceOnUse" width="1300" height="1300">
-      <image href="/images/rust.jpg" width="1300" height="1300" preserveAspectRatio="xMidYMid slice" />
+    <pattern id="normal-pattern" patternUnits="userSpaceOnUse" width="999" height="999">
+      <image href="/images/rust.jpg" width="999" height="999" preserveAspectRatio="xMidYMid slice" />
     </pattern>
     <filter id="territory-vignette" filterUnits="objectBoundingBox">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="16" result="blur" />
+      <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur" />
       <feComponentTransfer in="blur" result="invertedBlur">
         <feFuncA type="linear" slope="-1" intercept="1" />
       </feComponentTransfer>
@@ -25,194 +25,194 @@
   </defs>
   <g id="layer1">
     <g id="green" data-label="green">
-      <path id="S2_A1" d="M 0 1200 h 100 v 100 h -100 z" />
-      <path id="S2_B1" d="M 100 1200 h 100 v 100 h -100 z" />
-      <path id="S2_C1" d="M 200 1200 h 100 v 100 h -100 z" />
-      <path id="S2_D1" d="M 300 1200 h 100 v 100 h -100 z" />
-      <path id="S2_E1" d="M 400 1200 h 100 v 100 h -100 z" />
-      <path id="S2_F1" d="M 500 1200 h 100 v 100 h -100 z" />
-      <path id="S2_G1" d="M 600 1200 h 100 v 100 h -100 z" />
-      <path id="S2_H1" d="M 700 1200 h 100 v 100 h -100 z" />
-      <path id="S2_I1" d="M 800 1200 h 100 v 100 h -100 z" />
-      <path id="S2_J1" d="M 900 1200 h 100 v 100 h -100 z" />
-      <path id="S2_K1" d="M 1000 1200 h 100 v 100 h -100 z" />
-      <path id="S2_L1" d="M 1100 1200 h 100 v 100 h -100 z" />
-      <path id="S2_M1" d="M 1200 1200 h 100 v 100 h -100 z" />
-      <path id="S2_A2" d="M 0 1100 h 100 v 100 h -100 z" />
-      <path id="S2_M2" d="M 1200 1100 h 100 v 100 h -100 z" />
-      <path id="S2_A3" d="M 0 1000 h 100 v 100 h -100 z" />
-      <path id="S2_M3" d="M 1200 1000 h 100 v 100 h -100 z" />
-      <path id="S2_A4" d="M 0 900 h 100 v 100 h -100 z" />
-      <path id="S2_M4" d="M 1200 900 h 100 v 100 h -100 z" />
-      <path id="S2_A5" d="M 0 800 h 100 v 100 h -100 z" />
-      <path id="S2_M5" d="M 1200 800 h 100 v 100 h -100 z" />
-      <path id="S2_A6" d="M 0 700 h 100 v 100 h -100 z" />
-      <path id="S2_M6" d="M 1200 700 h 100 v 100 h -100 z" />
-      <path id="S2_A7" d="M 0 600 h 100 v 100 h -100 z" />
-      <path id="S2_M7" d="M 1200 600 h 100 v 100 h -100 z" />
-      <path id="S2_A8" d="M 0 500 h 100 v 100 h -100 z" />
-      <path id="S2_M8" d="M 1200 500 h 100 v 100 h -100 z" />
-      <path id="S2_A9" d="M 0 400 h 100 v 100 h -100 z" />
-      <path id="S2_M9" d="M 1200 400 h 100 v 100 h -100 z" />
-      <path id="S2_A10" d="M 0 300 h 100 v 100 h -100 z" />
-      <path id="S2_M10" d="M 1200 300 h 100 v 100 h -100 z" />
-      <path id="S2_A11" d="M 0 200 h 100 v 100 h -100 z" />
-      <path id="S2_M11" d="M 1200 200 h 100 v 100 h -100 z" />
-      <path id="S2_A12" d="M 0 100 h 100 v 100 h -100 z" />
-      <path id="S2_M12" d="M 1200 100 h 100 v 100 h -100 z" />
-      <path id="S2_A13" d="M 0 0 h 100 v 100 h -100 z" />
-      <path id="S2_B13" d="M 100 0 h 100 v 100 h -100 z" />
-      <path id="S2_C13" d="M 200 0 h 100 v 100 h -100 z" />
-      <path id="S2_D13" d="M 300 0 h 100 v 100 h -100 z" />
-      <path id="S2_E13" d="M 400 0 h 100 v 100 h -100 z" />
-      <path id="S2_F13" d="M 500 0 h 100 v 100 h -100 z" />
-      <path id="S2_G13" d="M 600 0 h 100 v 100 h -100 z" />
-      <path id="S2_H13" d="M 700 0 h 100 v 100 h -100 z" />
-      <path id="S2_I13" d="M 800 0 h 100 v 100 h -100 z" />
-      <path id="S2_J13" d="M 900 0 h 100 v 100 h -100 z" />
-      <path id="S2_K13" d="M 1000 0 h 100 v 100 h -100 z" />
-      <path id="S2_L13" d="M 1100 0 h 100 v 100 h -100 z" />
-      <path id="S2_M13" d="M 1200 0 h 100 v 100 h -100 z" />
+      <path id="S2_A1" d="M 0 924 h 75 v 75 h -75 z" />
+      <path id="S2_B1" d="M 75 924 h 75 v 75 h -75 z" />
+      <path id="S2_C1" d="M 150 924 h 75 v 75 h -75 z" />
+      <path id="S2_D1" d="M 225 924 h 75 v 75 h -75 z" />
+      <path id="S2_E1" d="M 300 924 h 75 v 75 h -75 z" />
+      <path id="S2_F1" d="M 375 924 h 75 v 75 h -75 z" />
+      <path id="S2_G1" d="M 450 924 h 100 v 75 h -100 z" />
+      <path id="S2_H1" d="M 550 924 h 75 v 75 h -75 z" />
+      <path id="S2_I1" d="M 625 924 h 75 v 75 h -75 z" />
+      <path id="S2_J1" d="M 700 924 h 75 v 75 h -75 z" />
+      <path id="S2_K1" d="M 775 924 h 75 v 75 h -75 z" />
+      <path id="S2_L1" d="M 850 924 h 75 v 75 h -75 z" />
+      <path id="S2_M1" d="M 925 924 h 74 v 75 h -74 z" />
+      <path id="S2_A2" d="M 0 849 h 75 v 75 h -75 z" />
+      <path id="S2_M2" d="M 925 849 h 74 v 75 h -74 z" />
+      <path id="S2_A3" d="M 0 774 h 75 v 75 h -75 z" />
+      <path id="S2_M3" d="M 925 774 h 74 v 75 h -74 z" />
+      <path id="S2_A4" d="M 0 699 h 75 v 75 h -75 z" />
+      <path id="S2_M4" d="M 925 699 h 74 v 75 h -74 z" />
+      <path id="S2_A5" d="M 0 624 h 75 v 75 h -75 z" />
+      <path id="S2_M5" d="M 925 624 h 74 v 75 h -74 z" />
+      <path id="S2_A6" d="M 0 549 h 75 v 75 h -75 z" />
+      <path id="S2_M6" d="M 925 549 h 74 v 75 h -74 z" />
+      <path id="S2_A7" d="M 0 449 h 75 v 100 h -75 z" />
+      <path id="S2_M7" d="M 925 449 h 74 v 100 h -74 z" />
+      <path id="S2_A8" d="M 0 374 h 75 v 75 h -75 z" />
+      <path id="S2_M8" d="M 925 374 h 74 v 75 h -74 z" />
+      <path id="S2_A9" d="M 0 299 h 75 v 75 h -75 z" />
+      <path id="S2_M9" d="M 925 299 h 74 v 75 h -74 z" />
+      <path id="S2_A10" d="M 0 224 h 75 v 75 h -75 z" />
+      <path id="S2_M10" d="M 925 224 h 74 v 75 h -74 z" />
+      <path id="S2_A11" d="M 0 149 h 75 v 75 h -75 z" />
+      <path id="S2_M11" d="M 925 149 h 74 v 75 h -74 z" />
+      <path id="S2_A12" d="M 0 74 h 75 v 75 h -75 z" />
+      <path id="S2_M12" d="M 925 74 h 74 v 75 h -74 z" />
+      <path id="S2_A13" d="M 0 0 h 75 v 74 h -75 z" />
+      <path id="S2_B13" d="M 75 0 h 75 v 74 h -75 z" />
+      <path id="S2_C13" d="M 150 0 h 75 v 74 h -75 z" />
+      <path id="S2_D13" d="M 225 0 h 75 v 74 h -75 z" />
+      <path id="S2_E13" d="M 300 0 h 75 v 74 h -75 z" />
+      <path id="S2_F13" d="M 375 0 h 75 v 74 h -75 z" />
+      <path id="S2_G13" d="M 450 0 h 100 v 74 h -100 z" />
+      <path id="S2_H13" d="M 550 0 h 75 v 74 h -75 z" />
+      <path id="S2_I13" d="M 625 0 h 75 v 74 h -75 z" />
+      <path id="S2_J13" d="M 700 0 h 75 v 74 h -75 z" />
+      <path id="S2_K13" d="M 775 0 h 75 v 74 h -75 z" />
+      <path id="S2_L13" d="M 850 0 h 75 v 74 h -75 z" />
+      <path id="S2_M13" d="M 925 0 h 74 v 74 h -74 z" />
     </g>
     <g id="yellow" data-label="yellow">
-      <path id="S2_B2" d="M 100 1100 h 100 v 100 h -100 z" />
-      <path id="S2_C2" d="M 200 1100 h 100 v 100 h -100 z" />
-      <path id="S2_D2" d="M 300 1100 h 100 v 100 h -100 z" />
-      <path id="S2_E2" d="M 400 1100 h 100 v 100 h -100 z" />
-      <path id="S2_F2" d="M 500 1100 h 100 v 100 h -100 z" />
-      <path id="S2_G2" d="M 600 1100 h 100 v 100 h -100 z" />
-      <path id="S2_H2" d="M 700 1100 h 100 v 100 h -100 z" />
-      <path id="S2_I2" d="M 800 1100 h 100 v 100 h -100 z" />
-      <path id="S2_J2" d="M 900 1100 h 100 v 100 h -100 z" />
-      <path id="S2_K2" d="M 1000 1100 h 100 v 100 h -100 z" />
-      <path id="S2_L2" d="M 1100 1100 h 100 v 100 h -100 z" />
-      <path id="S2_B3" d="M 100 1000 h 100 v 100 h -100 z" />
-      <path id="S2_L3" d="M 1100 1000 h 100 v 100 h -100 z" />
-      <path id="S2_B4" d="M 100 900 h 100 v 100 h -100 z" />
-      <path id="S2_L4" d="M 1100 900 h 100 v 100 h -100 z" />
-      <path id="S2_B5" d="M 100 800 h 100 v 100 h -100 z" />
-      <path id="S2_L5" d="M 1100 800 h 100 v 100 h -100 z" />
-      <path id="S2_B6" d="M 100 700 h 100 v 100 h -100 z" />
-      <path id="S2_L6" d="M 1100 700 h 100 v 100 h -100 z" />
-      <path id="S2_B7" d="M 100 600 h 100 v 100 h -100 z" />
-      <path id="S2_L7" d="M 1100 600 h 100 v 100 h -100 z" />
-      <path id="S2_B8" d="M 100 500 h 100 v 100 h -100 z" />
-      <path id="S2_L8" d="M 1100 500 h 100 v 100 h -100 z" />
-      <path id="S2_B9" d="M 100 400 h 100 v 100 h -100 z" />
-      <path id="S2_L9" d="M 1100 400 h 100 v 100 h -100 z" />
-      <path id="S2_B10" d="M 100 300 h 100 v 100 h -100 z" />
-      <path id="S2_L10" d="M 1100 300 h 100 v 100 h -100 z" />
-      <path id="S2_B11" d="M 100 200 h 100 v 100 h -100 z" />
-      <path id="S2_L11" d="M 1100 200 h 100 v 100 h -100 z" />
-      <path id="S2_B12" d="M 100 100 h 100 v 100 h -100 z" />
-      <path id="S2_C12" d="M 200 100 h 100 v 100 h -100 z" />
-      <path id="S2_D12" d="M 300 100 h 100 v 100 h -100 z" />
-      <path id="S2_E12" d="M 400 100 h 100 v 100 h -100 z" />
-      <path id="S2_F12" d="M 500 100 h 100 v 100 h -100 z" />
-      <path id="S2_G12" d="M 600 100 h 100 v 100 h -100 z" />
-      <path id="S2_H12" d="M 700 100 h 100 v 100 h -100 z" />
-      <path id="S2_I12" d="M 800 100 h 100 v 100 h -100 z" />
-      <path id="S2_J12" d="M 900 100 h 100 v 100 h -100 z" />
-      <path id="S2_K12" d="M 1000 100 h 100 v 100 h -100 z" />
-      <path id="S2_L12" d="M 1100 100 h 100 v 100 h -100 z" />
+      <path id="S2_B2" d="M 75 849 h 75 v 75 h -75 z" />
+      <path id="S2_C2" d="M 150 849 h 75 v 75 h -75 z" />
+      <path id="S2_D2" d="M 225 849 h 75 v 75 h -75 z" />
+      <path id="S2_E2" d="M 300 849 h 75 v 75 h -75 z" />
+      <path id="S2_F2" d="M 375 849 h 75 v 75 h -75 z" />
+      <path id="S2_G2" d="M 450 849 h 100 v 75 h -100 z" />
+      <path id="S2_H2" d="M 550 849 h 75 v 75 h -75 z" />
+      <path id="S2_I2" d="M 625 849 h 75 v 75 h -75 z" />
+      <path id="S2_J2" d="M 700 849 h 75 v 75 h -75 z" />
+      <path id="S2_K2" d="M 775 849 h 75 v 75 h -75 z" />
+      <path id="S2_L2" d="M 850 849 h 75 v 75 h -75 z" />
+      <path id="S2_B3" d="M 75 774 h 75 v 75 h -75 z" />
+      <path id="S2_L3" d="M 850 774 h 75 v 75 h -75 z" />
+      <path id="S2_B4" d="M 75 699 h 75 v 75 h -75 z" />
+      <path id="S2_L4" d="M 850 699 h 75 v 75 h -75 z" />
+      <path id="S2_B5" d="M 75 624 h 75 v 75 h -75 z" />
+      <path id="S2_L5" d="M 850 624 h 75 v 75 h -75 z" />
+      <path id="S2_B6" d="M 75 549 h 75 v 75 h -75 z" />
+      <path id="S2_L6" d="M 850 549 h 75 v 75 h -75 z" />
+      <path id="S2_B7" d="M 75 449 h 75 v 100 h -75 z" />
+      <path id="S2_L7" d="M 850 449 h 75 v 100 h -75 z" />
+      <path id="S2_B8" d="M 75 374 h 75 v 75 h -75 z" />
+      <path id="S2_L8" d="M 850 374 h 75 v 75 h -75 z" />
+      <path id="S2_B9" d="M 75 299 h 75 v 75 h -75 z" />
+      <path id="S2_L9" d="M 850 299 h 75 v 75 h -75 z" />
+      <path id="S2_B10" d="M 75 224 h 75 v 75 h -75 z" />
+      <path id="S2_L10" d="M 850 224 h 75 v 75 h -75 z" />
+      <path id="S2_B11" d="M 75 149 h 75 v 75 h -75 z" />
+      <path id="S2_L11" d="M 850 149 h 75 v 75 h -75 z" />
+      <path id="S2_B12" d="M 75 74 h 75 v 75 h -75 z" />
+      <path id="S2_C12" d="M 150 74 h 75 v 75 h -75 z" />
+      <path id="S2_D12" d="M 225 74 h 75 v 75 h -75 z" />
+      <path id="S2_E12" d="M 300 74 h 75 v 75 h -75 z" />
+      <path id="S2_F12" d="M 375 74 h 75 v 75 h -75 z" />
+      <path id="S2_G12" d="M 450 74 h 100 v 75 h -100 z" />
+      <path id="S2_H12" d="M 550 74 h 75 v 75 h -75 z" />
+      <path id="S2_I12" d="M 625 74 h 75 v 75 h -75 z" />
+      <path id="S2_J12" d="M 700 74 h 75 v 75 h -75 z" />
+      <path id="S2_K12" d="M 775 74 h 75 v 75 h -75 z" />
+      <path id="S2_L12" d="M 850 74 h 75 v 75 h -75 z" />
     </g>
     <g id="orange" data-label="orange">
-      <path id="S2_C3" d="M 200 1000 h 100 v 100 h -100 z" />
-      <path id="S2_D3" d="M 300 1000 h 100 v 100 h -100 z" />
-      <path id="S2_E3" d="M 400 1000 h 100 v 100 h -100 z" />
-      <path id="S2_F3" d="M 500 1000 h 100 v 100 h -100 z" />
-      <path id="S2_G3" d="M 600 1000 h 100 v 100 h -100 z" />
-      <path id="S2_H3" d="M 700 1000 h 100 v 100 h -100 z" />
-      <path id="S2_I3" d="M 800 1000 h 100 v 100 h -100 z" />
-      <path id="S2_J3" d="M 900 1000 h 100 v 100 h -100 z" />
-      <path id="S2_K3" d="M 1000 1000 h 100 v 100 h -100 z" />
-      <path id="S2_C4" d="M 200 900 h 100 v 100 h -100 z" />
-      <path id="S2_K4" d="M 1000 900 h 100 v 100 h -100 z" />
-      <path id="S2_C5" d="M 200 800 h 100 v 100 h -100 z" />
-      <path id="S2_K5" d="M 1000 800 h 100 v 100 h -100 z" />
-      <path id="S2_C6" d="M 200 700 h 100 v 100 h -100 z" />
-      <path id="S2_K6" d="M 1000 700 h 100 v 100 h -100 z" />
-      <path id="S2_C7" d="M 200 600 h 100 v 100 h -100 z" />
-      <path id="S2_K7" d="M 1000 600 h 100 v 100 h -100 z" />
-      <path id="S2_C8" d="M 200 500 h 100 v 100 h -100 z" />
-      <path id="S2_K8" d="M 1000 500 h 100 v 100 h -100 z" />
-      <path id="S2_C9" d="M 200 400 h 100 v 100 h -100 z" />
-      <path id="S2_K9" d="M 1000 400 h 100 v 100 h -100 z" />
-      <path id="S2_C10" d="M 200 300 h 100 v 100 h -100 z" />
-      <path id="S2_K10" d="M 1000 300 h 100 v 100 h -100 z" />
-      <path id="S2_C11" d="M 200 200 h 100 v 100 h -100 z" />
-      <path id="S2_D11" d="M 300 200 h 100 v 100 h -100 z" />
-      <path id="S2_E11" d="M 400 200 h 100 v 100 h -100 z" />
-      <path id="S2_F11" d="M 500 200 h 100 v 100 h -100 z" />
-      <path id="S2_G11" d="M 600 200 h 100 v 100 h -100 z" />
-      <path id="S2_H11" d="M 700 200 h 100 v 100 h -100 z" />
-      <path id="S2_I11" d="M 800 200 h 100 v 100 h -100 z" />
-      <path id="S2_J11" d="M 900 200 h 100 v 100 h -100 z" />
-      <path id="S2_K11" d="M 1000 200 h 100 v 100 h -100 z" />
+      <path id="S2_C3" d="M 150 774 h 75 v 75 h -75 z" />
+      <path id="S2_D3" d="M 225 774 h 75 v 75 h -75 z" />
+      <path id="S2_E3" d="M 300 774 h 75 v 75 h -75 z" />
+      <path id="S2_F3" d="M 375 774 h 75 v 75 h -75 z" />
+      <path id="S2_G3" d="M 450 774 h 100 v 75 h -100 z" />
+      <path id="S2_H3" d="M 550 774 h 75 v 75 h -75 z" />
+      <path id="S2_I3" d="M 625 774 h 75 v 75 h -75 z" />
+      <path id="S2_J3" d="M 700 774 h 75 v 75 h -75 z" />
+      <path id="S2_K3" d="M 775 774 h 75 v 75 h -75 z" />
+      <path id="S2_C4" d="M 150 699 h 75 v 75 h -75 z" />
+      <path id="S2_K4" d="M 775 699 h 75 v 75 h -75 z" />
+      <path id="S2_C5" d="M 150 624 h 75 v 75 h -75 z" />
+      <path id="S2_K5" d="M 775 624 h 75 v 75 h -75 z" />
+      <path id="S2_C6" d="M 150 549 h 75 v 75 h -75 z" />
+      <path id="S2_K6" d="M 775 549 h 75 v 75 h -75 z" />
+      <path id="S2_C7" d="M 150 449 h 75 v 100 h -75 z" />
+      <path id="S2_K7" d="M 775 449 h 75 v 100 h -75 z" />
+      <path id="S2_C8" d="M 150 374 h 75 v 75 h -75 z" />
+      <path id="S2_K8" d="M 775 374 h 75 v 75 h -75 z" />
+      <path id="S2_C9" d="M 150 299 h 75 v 75 h -75 z" />
+      <path id="S2_K9" d="M 775 299 h 75 v 75 h -75 z" />
+      <path id="S2_C10" d="M 150 224 h 75 v 75 h -75 z" />
+      <path id="S2_K10" d="M 775 224 h 75 v 75 h -75 z" />
+      <path id="S2_C11" d="M 150 149 h 75 v 75 h -75 z" />
+      <path id="S2_D11" d="M 225 149 h 75 v 75 h -75 z" />
+      <path id="S2_E11" d="M 300 149 h 75 v 75 h -75 z" />
+      <path id="S2_F11" d="M 375 149 h 75 v 75 h -75 z" />
+      <path id="S2_G11" d="M 450 149 h 100 v 75 h -100 z" />
+      <path id="S2_H11" d="M 550 149 h 75 v 75 h -75 z" />
+      <path id="S2_I11" d="M 625 149 h 75 v 75 h -75 z" />
+      <path id="S2_J11" d="M 700 149 h 75 v 75 h -75 z" />
+      <path id="S2_K11" d="M 775 149 h 75 v 75 h -75 z" />
     </g>
     <g id="purple" data-label="purple">
-      <path id="S2_D4" d="M 300 900 h 100 v 100 h -100 z" />
-      <path id="S2_E4" d="M 400 900 h 100 v 100 h -100 z" />
-      <path id="S2_F4" d="M 500 900 h 100 v 100 h -100 z" />
-      <path id="S2_G4" d="M 600 900 h 100 v 100 h -100 z" />
-      <path id="S2_H4" d="M 700 900 h 100 v 100 h -100 z" />
-      <path id="S2_I4" d="M 800 900 h 100 v 100 h -100 z" />
-      <path id="S2_J4" d="M 900 900 h 100 v 100 h -100 z" />
-      <path id="S2_D5" d="M 300 800 h 100 v 100 h -100 z" />
-      <path id="S2_J5" d="M 900 800 h 100 v 100 h -100 z" />
-      <path id="S2_D6" d="M 300 700 h 100 v 100 h -100 z" />
-      <path id="S2_J6" d="M 900 700 h 100 v 100 h -100 z" />
-      <path id="S2_D7" d="M 300 600 h 100 v 100 h -100 z" />
-      <path id="S2_J7" d="M 900 600 h 100 v 100 h -100 z" />
-      <path id="S2_D8" d="M 300 500 h 100 v 100 h -100 z" />
-      <path id="S2_J8" d="M 900 500 h 100 v 100 h -100 z" />
-      <path id="S2_D9" d="M 300 400 h 100 v 100 h -100 z" />
-      <path id="S2_J9" d="M 900 400 h 100 v 100 h -100 z" />
-      <path id="S2_D10" d="M 300 300 h 100 v 100 h -100 z" />
-      <path id="S2_E10" d="M 400 300 h 100 v 100 h -100 z" />
-      <path id="S2_F10" d="M 500 300 h 100 v 100 h -100 z" />
-      <path id="S2_G10" d="M 600 300 h 100 v 100 h -100 z" />
-      <path id="S2_H10" d="M 700 300 h 100 v 100 h -100 z" />
-      <path id="S2_I10" d="M 800 300 h 100 v 100 h -100 z" />
-      <path id="S2_J10" d="M 900 300 h 100 v 100 h -100 z" />
+      <path id="S2_D4" d="M 225 699 h 75 v 75 h -75 z" />
+      <path id="S2_E4" d="M 300 699 h 75 v 75 h -75 z" />
+      <path id="S2_F4" d="M 375 699 h 75 v 75 h -75 z" />
+      <path id="S2_G4" d="M 450 699 h 100 v 75 h -100 z" />
+      <path id="S2_H4" d="M 550 699 h 75 v 75 h -75 z" />
+      <path id="S2_I4" d="M 625 699 h 75 v 75 h -75 z" />
+      <path id="S2_J4" d="M 700 699 h 75 v 75 h -75 z" />
+      <path id="S2_D5" d="M 225 624 h 75 v 75 h -75 z" />
+      <path id="S2_J5" d="M 700 624 h 75 v 75 h -75 z" />
+      <path id="S2_D6" d="M 225 549 h 75 v 75 h -75 z" />
+      <path id="S2_J6" d="M 700 549 h 75 v 75 h -75 z" />
+      <path id="S2_D7" d="M 225 449 h 75 v 100 h -75 z" />
+      <path id="S2_J7" d="M 700 449 h 75 v 100 h -75 z" />
+      <path id="S2_D8" d="M 225 374 h 75 v 75 h -75 z" />
+      <path id="S2_J8" d="M 700 374 h 75 v 75 h -75 z" />
+      <path id="S2_D9" d="M 225 299 h 75 v 75 h -75 z" />
+      <path id="S2_J9" d="M 700 299 h 75 v 75 h -75 z" />
+      <path id="S2_D10" d="M 225 224 h 75 v 75 h -75 z" />
+      <path id="S2_E10" d="M 300 224 h 75 v 75 h -75 z" />
+      <path id="S2_F10" d="M 375 224 h 75 v 75 h -75 z" />
+      <path id="S2_G10" d="M 450 224 h 100 v 75 h -100 z" />
+      <path id="S2_H10" d="M 550 224 h 75 v 75 h -75 z" />
+      <path id="S2_I10" d="M 625 224 h 75 v 75 h -75 z" />
+      <path id="S2_J10" d="M 700 224 h 75 v 75 h -75 z" />
     </g>
     <g id="blue" data-label="blue">
-      <path id="S2_E5" d="M 400 800 h 100 v 100 h -100 z" />
-      <path id="S2_F5" d="M 500 800 h 100 v 100 h -100 z" />
-      <path id="S2_G5" d="M 600 800 h 100 v 100 h -100 z" />
-      <path id="S2_H5" d="M 700 800 h 100 v 100 h -100 z" />
-      <path id="S2_I5" d="M 800 800 h 100 v 100 h -100 z" />
-      <path id="S2_E6" d="M 400 700 h 100 v 100 h -100 z" />
-      <path id="S2_I6" d="M 800 700 h 100 v 100 h -100 z" />
-      <path id="S2_E7" d="M 400 600 h 100 v 100 h -100 z" />
-      <path id="S2_I7" d="M 800 600 h 100 v 100 h -100 z" />
-      <path id="S2_E8" d="M 400 500 h 100 v 100 h -100 z" />
-      <path id="S2_I8" d="M 800 500 h 100 v 100 h -100 z" />
-      <path id="S2_E9" d="M 400 400 h 100 v 100 h -100 z" />
-      <path id="S2_F9" d="M 500 400 h 100 v 100 h -100 z" />
-      <path id="S2_G9" d="M 600 400 h 100 v 100 h -100 z" />
-      <path id="S2_H9" d="M 700 400 h 100 v 100 h -100 z" />
-      <path id="S2_I9" d="M 800 400 h 100 v 100 h -100 z" />
+      <path id="S2_E5" d="M 300 624 h 75 v 75 h -75 z" />
+      <path id="S2_F5" d="M 375 624 h 75 v 75 h -75 z" />
+      <path id="S2_G5" d="M 450 624 h 100 v 75 h -100 z" />
+      <path id="S2_H5" d="M 550 624 h 75 v 75 h -75 z" />
+      <path id="S2_I5" d="M 625 624 h 75 v 75 h -75 z" />
+      <path id="S2_E6" d="M 300 549 h 75 v 75 h -75 z" />
+      <path id="S2_I6" d="M 625 549 h 75 v 75 h -75 z" />
+      <path id="S2_E7" d="M 300 449 h 75 v 100 h -75 z" />
+      <path id="S2_I7" d="M 625 449 h 75 v 100 h -75 z" />
+      <path id="S2_E8" d="M 300 374 h 75 v 75 h -75 z" />
+      <path id="S2_I8" d="M 625 374 h 75 v 75 h -75 z" />
+      <path id="S2_E9" d="M 300 299 h 75 v 75 h -75 z" />
+      <path id="S2_F9" d="M 375 299 h 75 v 75 h -75 z" />
+      <path id="S2_G9" d="M 450 299 h 100 v 75 h -100 z" />
+      <path id="S2_H9" d="M 550 299 h 75 v 75 h -75 z" />
+      <path id="S2_I9" d="M 625 299 h 75 v 75 h -75 z" />
     </g>
     <g id="red" data-label="red">
-      <path id="S2_F6" d="M 500 700 h 100 v 100 h -100 z" />
-      <path id="S2_G6" d="M 600 700 h 100 v 100 h -100 z" />
-      <path id="S2_H6" d="M 700 700 h 100 v 100 h -100 z" />
-      <path id="S2_F7" d="M 500 600 h 100 v 100 h -100 z" />
-      <path id="S2_H7" d="M 700 600 h 100 v 100 h -100 z" />
-      <path id="S2_F8" d="M 500 500 h 100 v 100 h -100 z" />
-      <path id="S2_G8" d="M 600 500 h 100 v 100 h -100 z" />
-      <path id="S2_H8" d="M 700 500 h 100 v 100 h -100 z" />
+      <path id="S2_F6" d="M 375 549 h 75 v 75 h -75 z" />
+      <path id="S2_G6" d="M 450 549 h 100 v 75 h -100 z" />
+      <path id="S2_H6" d="M 550 549 h 75 v 75 h -75 z" />
+      <path id="S2_F7" d="M 375 449 h 75 v 100 h -75 z" />
+      <path id="S2_H7" d="M 550 449 h 75 v 100 h -75 z" />
+      <path id="S2_F8" d="M 375 374 h 75 v 75 h -75 z" />
+      <path id="S2_G8" d="M 450 374 h 100 v 75 h -100 z" />
+      <path id="S2_H8" d="M 550 374 h 75 v 75 h -75 z" />
     </g>
     <g id="gold" data-label="gold">
-      <path id="S2_G7" d="M 600 600 h 100 v 100 h -100 z" />
+      <path id="S2_G7" d="M 450 449 h 100 v 100 h -100 z" />
     </g>
   </g>
-  <rect x="0" y="0" width="1300" height="1300" fill="url(#normal-pattern)" class="normal-texture-overlay" />
+  <rect x="0" y="0" width="999" height="999" fill="url(#normal-pattern)" class="normal-texture-overlay" />
   <g id="map-strokes" style="fill:none; pointer-events:none;">
-    <path class="s2-grid" d="M 100 0 V 1300 M 0 100 H 1300 M 200 0 V 1300 M 0 200 H 1300 M 300 0 V 1300 M 0 300 H 1300 M 400 0 V 1300 M 0 400 H 1300 M 500 0 V 1300 M 0 500 H 1300 M 600 0 V 1300 M 0 600 H 1300 M 700 0 V 1300 M 0 700 H 1300 M 800 0 V 1300 M 0 800 H 1300 M 900 0 V 1300 M 0 900 H 1300 M 1000 0 V 1300 M 0 1000 H 1300 M 1100 0 V 1300 M 0 1100 H 1300 M 1200 0 V 1300 M 0 1200 H 1300" style="stroke:#000; stroke-opacity:0.45; stroke-width:2;" />
-    <path class="s2-strongholds" d="M 14 1214 h 72 v 72 h -72 z M 214 1214 h 72 v 72 h -72 z M 414 1214 h 72 v 72 h -72 z M 614 1214 h 72 v 72 h -72 z M 814 1214 h 72 v 72 h -72 z M 1014 1214 h 72 v 72 h -72 z M 1214 1214 h 72 v 72 h -72 z M 114 1114 h 72 v 72 h -72 z M 314 1114 h 72 v 72 h -72 z M 514 1114 h 72 v 72 h -72 z M 714 1114 h 72 v 72 h -72 z M 914 1114 h 72 v 72 h -72 z M 1114 1114 h 72 v 72 h -72 z M 14 1014 h 72 v 72 h -72 z M 214 1014 h 72 v 72 h -72 z M 414 1014 h 72 v 72 h -72 z M 614 1014 h 72 v 72 h -72 z M 814 1014 h 72 v 72 h -72 z M 1014 1014 h 72 v 72 h -72 z M 1214 1014 h 72 v 72 h -72 z M 114 914 h 72 v 72 h -72 z M 314 914 h 72 v 72 h -72 z M 514 914 h 72 v 72 h -72 z M 714 914 h 72 v 72 h -72 z M 914 914 h 72 v 72 h -72 z M 1114 914 h 72 v 72 h -72 z M 14 814 h 72 v 72 h -72 z M 214 814 h 72 v 72 h -72 z M 414 814 h 72 v 72 h -72 z M 614 814 h 72 v 72 h -72 z M 814 814 h 72 v 72 h -72 z M 1014 814 h 72 v 72 h -72 z M 1214 814 h 72 v 72 h -72 z M 114 714 h 72 v 72 h -72 z M 314 714 h 72 v 72 h -72 z M 514 714 h 72 v 72 h -72 z M 714 714 h 72 v 72 h -72 z M 914 714 h 72 v 72 h -72 z M 1114 714 h 72 v 72 h -72 z M 14 614 h 72 v 72 h -72 z M 214 614 h 72 v 72 h -72 z M 414 614 h 72 v 72 h -72 z M 814 614 h 72 v 72 h -72 z M 1014 614 h 72 v 72 h -72 z M 1214 614 h 72 v 72 h -72 z M 114 514 h 72 v 72 h -72 z M 314 514 h 72 v 72 h -72 z M 514 514 h 72 v 72 h -72 z M 714 514 h 72 v 72 h -72 z M 914 514 h 72 v 72 h -72 z M 1114 514 h 72 v 72 h -72 z M 14 414 h 72 v 72 h -72 z M 214 414 h 72 v 72 h -72 z M 414 414 h 72 v 72 h -72 z M 614 414 h 72 v 72 h -72 z M 814 414 h 72 v 72 h -72 z M 1014 414 h 72 v 72 h -72 z M 1214 414 h 72 v 72 h -72 z M 114 314 h 72 v 72 h -72 z M 314 314 h 72 v 72 h -72 z M 514 314 h 72 v 72 h -72 z M 714 314 h 72 v 72 h -72 z M 914 314 h 72 v 72 h -72 z M 1114 314 h 72 v 72 h -72 z M 14 214 h 72 v 72 h -72 z M 214 214 h 72 v 72 h -72 z M 414 214 h 72 v 72 h -72 z M 614 214 h 72 v 72 h -72 z M 814 214 h 72 v 72 h -72 z M 1014 214 h 72 v 72 h -72 z M 1214 214 h 72 v 72 h -72 z M 114 114 h 72 v 72 h -72 z M 314 114 h 72 v 72 h -72 z M 514 114 h 72 v 72 h -72 z M 714 114 h 72 v 72 h -72 z M 914 114 h 72 v 72 h -72 z M 1114 114 h 72 v 72 h -72 z M 14 14 h 72 v 72 h -72 z M 214 14 h 72 v 72 h -72 z M 414 14 h 72 v 72 h -72 z M 614 14 h 72 v 72 h -72 z M 814 14 h 72 v 72 h -72 z M 1014 14 h 72 v 72 h -72 z M 1214 14 h 72 v 72 h -72 z" style="stroke:#000; stroke-opacity:0.4; stroke-width:4; stroke-dasharray:10 7;" />
-    <path class="s2-rings" d="M 100 100 h 1100 v 1100 h -1100 z M 200 200 h 900 v 900 h -900 z M 300 300 h 700 v 700 h -700 z M 400 400 h 500 v 500 h -500 z M 500 500 h 300 v 300 h -300 z M 600 600 h 100 v 100 h -100 z" style="stroke:#000; stroke-opacity:0.75; stroke-width:5;" />
-    <rect x="0" y="0" width="1300" height="1300" style="stroke:#000; stroke-opacity:0.75; stroke-width:8;" />
+    <path class="s2-grid" d="M 75 0 V 999 M 0 924 H 999 M 150 0 V 999 M 0 849 H 999 M 225 0 V 999 M 0 774 H 999 M 300 0 V 999 M 0 699 H 999 M 375 0 V 999 M 0 624 H 999 M 450 0 V 999 M 0 549 H 999 M 550 0 V 999 M 0 449 H 999 M 625 0 V 999 M 0 374 H 999 M 700 0 V 999 M 0 299 H 999 M 775 0 V 999 M 0 224 H 999 M 850 0 V 999 M 0 149 H 999 M 925 0 V 999 M 0 74 H 999" style="stroke:#000; stroke-opacity:0.45; stroke-width:1.5;" />
+    <path class="s2-strongholds" d="M 11 935 h 53 v 53 h -53 z M 161 935 h 53 v 53 h -53 z M 311 935 h 53 v 53 h -53 z M 461 935 h 78 v 53 h -78 z M 636 935 h 53 v 53 h -53 z M 786 935 h 53 v 53 h -53 z M 936 935 h 52 v 53 h -52 z M 86 860 h 53 v 53 h -53 z M 236 860 h 53 v 53 h -53 z M 386 860 h 53 v 53 h -53 z M 561 860 h 53 v 53 h -53 z M 711 860 h 53 v 53 h -53 z M 861 860 h 53 v 53 h -53 z M 11 785 h 53 v 53 h -53 z M 161 785 h 53 v 53 h -53 z M 311 785 h 53 v 53 h -53 z M 461 785 h 78 v 53 h -78 z M 636 785 h 53 v 53 h -53 z M 786 785 h 53 v 53 h -53 z M 936 785 h 52 v 53 h -52 z M 86 710 h 53 v 53 h -53 z M 236 710 h 53 v 53 h -53 z M 386 710 h 53 v 53 h -53 z M 561 710 h 53 v 53 h -53 z M 711 710 h 53 v 53 h -53 z M 861 710 h 53 v 53 h -53 z M 11 635 h 53 v 53 h -53 z M 161 635 h 53 v 53 h -53 z M 311 635 h 53 v 53 h -53 z M 461 635 h 78 v 53 h -78 z M 636 635 h 53 v 53 h -53 z M 786 635 h 53 v 53 h -53 z M 936 635 h 52 v 53 h -52 z M 86 560 h 53 v 53 h -53 z M 236 560 h 53 v 53 h -53 z M 386 560 h 53 v 53 h -53 z M 561 560 h 53 v 53 h -53 z M 711 560 h 53 v 53 h -53 z M 861 560 h 53 v 53 h -53 z M 11 460 h 53 v 78 h -53 z M 161 460 h 53 v 78 h -53 z M 311 460 h 53 v 78 h -53 z M 636 460 h 53 v 78 h -53 z M 786 460 h 53 v 78 h -53 z M 936 460 h 52 v 78 h -52 z M 86 385 h 53 v 53 h -53 z M 236 385 h 53 v 53 h -53 z M 386 385 h 53 v 53 h -53 z M 561 385 h 53 v 53 h -53 z M 711 385 h 53 v 53 h -53 z M 861 385 h 53 v 53 h -53 z M 11 310 h 53 v 53 h -53 z M 161 310 h 53 v 53 h -53 z M 311 310 h 53 v 53 h -53 z M 461 310 h 78 v 53 h -78 z M 636 310 h 53 v 53 h -53 z M 786 310 h 53 v 53 h -53 z M 936 310 h 52 v 53 h -52 z M 86 235 h 53 v 53 h -53 z M 236 235 h 53 v 53 h -53 z M 386 235 h 53 v 53 h -53 z M 561 235 h 53 v 53 h -53 z M 711 235 h 53 v 53 h -53 z M 861 235 h 53 v 53 h -53 z M 11 160 h 53 v 53 h -53 z M 161 160 h 53 v 53 h -53 z M 311 160 h 53 v 53 h -53 z M 461 160 h 78 v 53 h -78 z M 636 160 h 53 v 53 h -53 z M 786 160 h 53 v 53 h -53 z M 936 160 h 52 v 53 h -52 z M 86 85 h 53 v 53 h -53 z M 236 85 h 53 v 53 h -53 z M 386 85 h 53 v 53 h -53 z M 561 85 h 53 v 53 h -53 z M 711 85 h 53 v 53 h -53 z M 861 85 h 53 v 53 h -53 z M 11 11 h 53 v 52 h -53 z M 161 11 h 53 v 52 h -53 z M 311 11 h 53 v 52 h -53 z M 461 11 h 78 v 52 h -78 z M 636 11 h 53 v 52 h -53 z M 786 11 h 53 v 52 h -53 z M 936 11 h 52 v 52 h -52 z" style="stroke:#000; stroke-opacity:0.4; stroke-width:3; stroke-dasharray:8 5;" />
+    <path class="s2-rings" d="M 75 74 H 925 V 924 H 75 z M 150 149 H 850 V 849 H 150 z M 225 224 H 775 V 774 H 225 z M 300 299 H 700 V 699 H 300 z M 375 374 H 625 V 624 H 375 z M 450 449 H 550 V 549 H 450 z" style="stroke:#000; stroke-opacity:0.75; stroke-width:4;" />
+    <rect x="0" y="0" width="999" height="999" style="stroke:#000; stroke-opacity:0.75; stroke-width:6;" />
   </g>
 </svg>

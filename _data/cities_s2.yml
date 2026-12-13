@@ -3,6 +3,8 @@
 # One entry per square, keyed S2_<column><row>: columns A-M (col 1-13) left to right,
 # rows 1-13 bottom to top (as the game's Y runs). The squares are drawn from this list
 # (tools/season2-map/draw.mjs writes _includes/map-s2.svg); run it again after a change.
+# In game tiles (owner, 2026-12-13): 1-999 both ways; squares are 75 across, the Royal City's
+# column and row 100 (451-550), and column M and row 13 are 74 (926-999).
 #   type: the building; name: what the map shows (the building and its square);
 #   buff_type: production (resource output), gathering (resource "" = every resource),
 #   march, building, training, research, healing.
