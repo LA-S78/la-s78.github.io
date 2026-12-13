@@ -1118,7 +1118,6 @@ map_planner:
   season_label: 'Harita:'
   season_1: 1. Sezon
   season_2: 2. Sezon
-  s2_no_planner: 2. Sezon haritasında planlama yakında geliyor
   no_changes: Taslak planınızda hiçbir değişiklik algılanmadı.
   proposal_title: Harita Bölge Önerisi Gönder
 proposals:

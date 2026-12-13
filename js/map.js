@@ -33,11 +33,22 @@ const BUFF_KEYS = new Set([
 ]);
 const buffName = (b) => (BUFF_KEYS.has(b.key) ? tm(`buff_${b.key}`) : b.name);
 
+// Each season's map has its own plan on the device (Season 2's keys end in _s2): draftKey()
 const DRAFT_STORAGE_KEY = 'la_map_planner_draft';
 // '1' while Planner Mode is on, '0' once turned off, so a reload comes back to how it was (a
 // saved plan alone doesn't say: turning the planner off keeps the plan, owner decision
 // 2026-11-15)
 const PLANNER_ON_KEY = 'la_map_planner_on';
+/** The plan's key for the map shown. */
+const draftKey = () => (mapSeason() === 2 ? `${DRAFT_STORAGE_KEY}_s2` : DRAFT_STORAGE_KEY);
+/** Planner Mode's on/off key for the map shown. */
+const plannerOnKey = () => (mapSeason() === 2 ? `${PLANNER_ON_KEY}_s2` : PLANNER_ON_KEY);
+/**
+ * Who holds what on the map shown: Season 1's territories (territory_ownership) or Season 2's
+ * (season2_ownership: the shared Season 2 plan, which is our map once our server moves).
+ */
+const liveOwnership = (state) =>
+  (mapSeason() === 2 ? state?.season2_ownership : state?.territory_ownership) || {};
 // The season whose map is shown, '1' or '2' (owner, 2026-12-13; chosen with the switch above
 // the map, read by the page itself before the map is drawn: _includes/map.html)
 const SEASON_KEY = 'la_map_season';
@@ -721,7 +732,7 @@ export async function captureMapImage(svgRoot = null) {
 /** The plan's changes saved on this device: { cityId: { owner } }, or {} */
 function savedPlan() {
   try {
-    const plan = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || '{}');
+    const plan = JSON.parse(localStorage.getItem(draftKey()) || '{}');
     return plan && typeof plan === 'object' ? plan : {};
   } catch (e) {
     return {};
@@ -847,8 +858,8 @@ function takeSharedPlan(root) {
   const same = mine.length === changes && mine.every(([id, owner]) => plan[id]?.owner === owner);
   const take = () => {
     try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
-      localStorage.setItem(PLANNER_ON_KEY, '1');
+      localStorage.setItem(draftKey(), JSON.stringify(plan));
+      localStorage.setItem(plannerOnKey(), '1');
     } catch (e) {}
     showShareStatus(window.tn('map_planner.share_loaded', changes));
     document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
@@ -886,8 +897,6 @@ function planChangeCount() {
  *   - Live / My plan compares the plan with the live map without leaving the planner.
  */
 export function togglePlannerMode(active, svgRoot = null) {
-  // Season 2's map has no planner yet (its shared plan is the next step)
-  if (active && mapSeason() === 2) return;
   const root = svgRoot || getSvgRoot();
   if (active && !isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = active;
@@ -903,9 +912,10 @@ export function togglePlannerMode(active, svgRoot = null) {
 
   if (isPlannerActive) {
     // The plan: the live map with this device's saved changes on top
+    // (draftState.territory_ownership is the plan of the map shown, whichever season)
     draftState = JSON.parse(JSON.stringify(mapState));
     draftState.territory_ownership = {
-      ...(draftState.territory_ownership || {}),
+      ...liveOwnership(mapState),
       ...savedPlan(),
     };
     currentColorMode = 'alliance';
@@ -916,7 +926,7 @@ export function togglePlannerMode(active, svgRoot = null) {
   }
   try {
     // '0', not removed: no mark at all means a plan saved by the old version (see below)
-    localStorage.setItem(PLANNER_ON_KEY, active ? '1' : '0');
+    localStorage.setItem(plannerOnKey(), active ? '1' : '0');
   } catch (e) {}
 
   if (root) setMapColorMode(currentColorMode, root);
@@ -946,11 +956,11 @@ export async function discardPlan(svgRoot = null) {
     return;
   }
   try {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    localStorage.removeItem(draftKey());
   } catch (e) {}
   if (isPlannerActive) {
     draftState = JSON.parse(JSON.stringify(mapState));
-    if (!draftState.territory_ownership) draftState.territory_ownership = {};
+    draftState.territory_ownership = { ...liveOwnership(mapState) };
   }
   showingLive = false;
   const root = svgRoot || getSvgRoot();
@@ -993,9 +1003,6 @@ export function syncPlannerControls() {
     btnDraft.classList.toggle('has-plan', !isPlannerActive && count > 0);
     if (!isPlannerActive && count > 0) btnDraft.title = tm('plan_saved', { n: count });
     else btnDraft.removeAttribute('title');
-    // Season 2's map: no planner yet
-    btnDraft.disabled = mapSeason() === 2;
-    if (btnDraft.disabled) btnDraft.title = tm('s2_no_planner');
   }
   syncSeasonButtons();
   const live = document.getElementById('btn-plan-live');
@@ -1042,7 +1049,7 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
   draftState.territory_ownership[cityId] = { owner: newOwnerTag || 'Unclaimed' };
 
   try {
-    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftState.territory_ownership));
+    localStorage.setItem(draftKey(), JSON.stringify(draftState.territory_ownership));
   } catch (e) {}
 
   if (root) {
@@ -1140,20 +1147,20 @@ export async function submitStrategyProposal() {
   const diffItems = Object.entries(payload.changes)
     .map(
       ([cityId, shift]) => `
-    <div><strong>${esc(cityId.replace(/_/g, ' '))}</strong>: <code>${esc(shift.from)}</code> ➔ <code>${esc(shift.to)}</code></div>
+    <div><strong>${esc(getCityById(cityId)?.name || cityId.replace(/_/g, ' '))}</strong>: <code>${esc(shift.from)}</code> ➔ <code>${esc(shift.to)}</code></div>
   `,
     )
     .join('');
 
   submitProposalWithAuth({
     type: 'map',
-    title: tm('proposal_title'),
+    title: tm(mapSeason() === 2 ? 'proposal_title_s2' : 'proposal_title'),
     icon: 'map',
     payload: payload,
     diffSummaryHtml: `<div class="diff-list">${diffItems}</div>`,
     onSuccess: () => {
       try {
-        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        localStorage.removeItem(draftKey());
       } catch (e) {}
       togglePlannerMode(false);
     },
@@ -1777,15 +1784,10 @@ export function enableMapHighlighting(svgRoot = null) {
  */
 export function checkAndRestoreMapDraft(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
-  // The plan on this device is for Season 1's map; it comes back when that map is shown
-  if (mapSeason() === 2) {
-    syncPlannerControls();
-    return false;
-  }
   takeSharedPlan(root);
   let on = null;
   try {
-    on = localStorage.getItem(PLANNER_ON_KEY);
+    on = localStorage.getItem(plannerOnKey());
   } catch (e) {}
   const hasPlan = Object.keys(savedPlan()).length > 0;
   if (on === '1' || (on === null && hasPlan)) {
@@ -1823,8 +1825,9 @@ export function applyMapState(state, svgRoot = null, autoRender = true) {
     city.status = null;
   });
 
-  if (state.territory_ownership) {
-    Object.entries(state.territory_ownership).forEach(([cityId, data]) => {
+  const ownership = liveOwnership(state);
+  if (ownership) {
+    Object.entries(ownership).forEach(([cityId, data]) => {
       const city = getCityById(cityId);
       if (city) {
         if (typeof data === 'string') {

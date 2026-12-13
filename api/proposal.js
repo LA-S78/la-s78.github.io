@@ -21,6 +21,8 @@ import { serveGameArt } from './_game_art.js';
 import { overrideCorrected, overridesOnHold } from './_cycle_clock.js';
 import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
+import s2Squares from './_cities_s2_data.js';
+import { SEASON2_SQUARE } from './_map_seasons.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -434,15 +436,18 @@ export async function dispatchProposal(payload, botToken, submitter) {
           return result(400, { error: say('api_proposals.no_changes') });
         }
 
+        // Season 2's squares (S2_C4) by their name ("Village C4"): a plan on Season 2's map
+        const season2 = Object.keys(changes).some((id) => SEASON2_SQUARE.test(id));
+        const placeName = (id) =>
+          SEASON2_SQUARE.test(id) ? s2Squares[id]?.name || id : id.replace(/_/g, ' ');
         const changeList = Object.entries(changes)
           .map(
-            ([cityId, shift]) =>
-              `• **${cityId.replace(/_/g, ' ')}**: \`${shift.from}\` ➔ \`${shift.to}\``,
+            ([cityId, shift]) => `• **${placeName(cityId)}**: \`${shift.from}\` ➔ \`${shift.to}\``,
           )
           .join('\n');
 
         const embed = {
-          title: '⚔️ New Map Strategy Proposal',
+          title: season2 ? '⚔️ New Season 2 Map Proposal' : '⚔️ New Map Strategy Proposal',
           color: 0x3b82f6,
           description: notes ? `*"${notes}"*` : '*No additional notes provided.*',
           fields: [

@@ -336,6 +336,8 @@ bot_map:
   levels: "Levels"
   alliances: "Alliances"
   resources: "Resources"
+  season_1: "Season 1"
+  season_2: "Season 2"
 
 bot_caravan:
   server_only: "⚠️ Use /caravan inside your alliance's Discord server or the NAP server."

@@ -35,6 +35,8 @@ repomix-output.xml
 /api/_generated_translations.js
 /api/_map_svg.js
 /api/_cities_data.js
+/api/_map_s2_svg.js
+/api/_cities_s2_data.js
 /api/_alliances_data.js
 /api/_event_types.js
 /js/alliance-defaults.js

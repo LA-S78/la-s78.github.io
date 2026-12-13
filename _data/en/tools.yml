@@ -1170,9 +1170,9 @@ map_planner:
   season_label: "Map:"
   season_1: "Season 1"
   season_2: "Season 2"
-  s2_no_planner: "Planning on the Season 2 map is coming soon"
   no_changes: "No changes detected in your draft plan."
   proposal_title: "Submit Map Territory Proposal"
+  proposal_title_s2: "Submit Season 2 Map Proposal"
 
 proposals:
   title: "Submit Proposal"

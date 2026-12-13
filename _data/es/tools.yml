@@ -1118,7 +1118,6 @@ map_planner:
   season_label: 'Mapa:'
   season_1: Temporada 1
   season_2: Temporada 2
-  s2_no_planner: La planificación en el mapa de la Temporada 2 estará disponible pronto
   no_changes: No se detectaron cambios en tu borrador de plan.
   proposal_title: Enviar propuesta de territorio
 proposals:
