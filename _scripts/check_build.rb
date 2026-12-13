@@ -69,6 +69,17 @@ end
 #    servers, which a browser cannot check; replaced by the site's own worker, November 2026).
 fail!('sw.js loads an outside script (importScripts)') if sw.include?('importScripts')
 
+# 7. Season 2's map picture is drawn from its list of squares (tools/season2-map/draw.mjs):
+#    every square on the list has its shape in the picture, and nothing else does.
+require 'yaml'
+s2_squares = (YAML.load_file('_data/cities_s2.yml') || {}).keys.sort
+s2_shapes = File.read('_includes/map-s2.svg').scan(/<path id="(S2_[A-M]\d+)"/).flatten.sort
+unless s2_squares == s2_shapes
+  fail!('_includes/map-s2.svg is out of date: run node tools/season2-map/draw.mjs',
+        (s2_squares - s2_shapes).map { |id| "not drawn: #{id}" } +
+        (s2_shapes - s2_squares).map { |id| "not on the list: #{id}" })
+end
+
 if @failures.zero?
   puts 'All build checks passed.'
 else

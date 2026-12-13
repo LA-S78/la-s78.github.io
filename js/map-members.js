@@ -83,6 +83,9 @@ const started = new WeakSet();
 function start() {
   const container = document.getElementById('map-container');
   if (!container || started.has(container) || !isLeader()) return;
+  // Members are placed with Season 1's map's reference points (js/map-coords.js); Season 2's
+  // map doesn't have them yet
+  if (container.dataset.season === '2') return;
   started.add(container);
 
   // mode: 'mine' (My members) or 'nap' (All NAP players, Stewards)
@@ -935,4 +938,5 @@ if (typeof window !== 'undefined') {
   else start();
   document.addEventListener('turbo:load', start);
   document.addEventListener('turbo:frame-render', start);
+  document.addEventListener('map:restart', start); // the other season's map (js/map.js)
 }

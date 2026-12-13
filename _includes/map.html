@@ -1,4 +1,15 @@
 <div id="map-container">
+  <!-- Which season's map (owner, 2026-12-13): Season 1's hand-drawn map or Season 2's grid.
+       The page picks one before the map is drawn (pickMapSeason, below); the buttons switch
+       in place (js/map.js switchSeason). -->
+  <div class="map-season-bar">
+    <span class="control-label">{{ "map_planner.season_label" | t }}</span>
+    <div class="segmented-control" role="group" aria-label="{{ "map_planner.season_label" | t }}">
+      <button class="toggle-btn" type="button" data-season-pick="1" aria-pressed="false">{{ "map_planner.season_1" | t }}</button>
+      <button class="toggle-btn" type="button" data-season-pick="2" aria-pressed="false">{{ "map_planner.season_2" | t }}</button>
+    </div>
+  </div>
+
   <!-- Map Bar Controls -->
   <div class="map-controls">
     <!-- Left: how the map is shown (Levels, Alliances, Resources; buff summary; fullscreen) -->
@@ -87,6 +98,7 @@
       <span class="legend-chip"><span class="chip-color chip-grain"></span> {{ "map_planner.grain" | t }}</span>
       <span class="legend-chip"><span class="chip-color chip-timber"></span> {{ "map_planner.timber" | t }}</span>
       <span class="legend-chip"><span class="chip-color chip-herbs"></span> {{ "map_planner.herbs" | t }}</span>
+      <span class="legend-chip s2-only"><span class="chip-color chip-gathering"></span> {{ "map_planner.all_resources" | t }}</span>
     </div>
     <div class="legend-divider">|</div>
     <div class="legend-group">
@@ -116,10 +128,54 @@
 <script id="city-data" type="application/json">
   {{ site.data.cities | jsonify }}
 </script>
+<script id="city-data-s2" type="application/json">
+  {{ site.data.cities_s2 | jsonify }}
+</script>
+<!-- Season 2's map (tools/season2-map/draw.mjs), put in the map's place when it is chosen -->
+<template id="map-s2-template">
+  {% include map-s2.svg %}
+</template>
 <script>
   // No top-level const/let here: Turbo runs this again on every visit to the page, and a
   // second declaration of the same name would throw.
-  window.CITY_CATALOG = JSON.parse(document.getElementById('city-data').textContent || '{}');
+  //
+  // The season's map: ?season=1|2 in the address, else the one last chosen on this device
+  // (la_map_season), else Season 1. A shared plan (?plan=) and another server's map (?mig=)
+  // are Season 1's. The map's box as written in the page is kept (MAP_PRISTINE) so the switch
+  // can draw it afresh for the other season.
+  window.pickMapSeason = function (box, season) {
+    var data = document.getElementById(season === '2' ? 'city-data-s2' : 'city-data');
+    window.CITY_CATALOG = JSON.parse((data && data.textContent) || '{}');
+    box.dataset.season = season;
+    if (season === '2') {
+      var tpl = document.getElementById('map-s2-template');
+      var holder = box.querySelector('.game-map');
+      if (tpl && holder) holder.replaceChildren(tpl.content.cloneNode(true));
+    }
+    box.querySelectorAll('[data-season-pick]').forEach(function (btn) {
+      var on = btn.dataset.seasonPick === season;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+  (function () {
+    var box = document.getElementById('map-container');
+    if (!box) return;
+    var params = new URLSearchParams(location.search);
+    var season = params.get('season');
+    if (season !== '1' && season !== '2') {
+      try {
+        season = localStorage.getItem('la_map_season');
+      } catch (e) {}
+    }
+    if (params.has('plan') || params.has('mig')) season = '1';
+    season = season === '2' ? '2' : '1';
+    // Turbo's copy of the page (the back button) has the map as it was left: start from the
+    // page as written only the first time
+    if (!box.dataset.season) window.MAP_PRISTINE = box.innerHTML;
+    else if (box.dataset.season !== season && window.MAP_PRISTINE) box.innerHTML = window.MAP_PRISTINE;
+    window.pickMapSeason(box, season);
+  })();
 </script>
 <script type="module" src="/js/map.js" defer></script>
 <!-- Zooming the map: pinch, the mouse wheel, and + / − / reset buttons -->
