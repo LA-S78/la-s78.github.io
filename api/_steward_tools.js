@@ -62,6 +62,7 @@ import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
 import { testSteward } from './_test_steward.js';
+import { SEASONS_FILE, saveNewest, seasonsView } from './_map_seasons.js';
 import {
   currentFixes,
   previewDraft,
@@ -496,6 +497,29 @@ export async function stewardTools(req, res, { gist, session }) {
     return done
       ? res.status(200).json({ relinked: tag })
       : res.status(409).json({ error: say('api_dashboard.relink_none') });
+  }
+
+  // Which servers are on Season 2's map (api/_map_seasons.js; owner, 2026-12-13):
+  // ?steward=map-seasons | ?steward=map-seasons-save&newest=<server number, or empty>
+  if (what === 'map-seasons') {
+    const saved = gistJson(gist, SEASONS_FILE, {});
+    return res
+      .status(200)
+      .json({ ...seasonsView(saved), by: saved.by || null, at: saved.at || null });
+  }
+  if (what === 'map-seasons-save') {
+    const out = saveNewest(req.query.newest, { by: session.name || 'a Steward' });
+    if (out.error) return res.status(400).json({ error: say(`api_dashboard.${out.error}`) });
+    await updateGist(
+      () => ({
+        files: { [SEASONS_FILE]: out.saved },
+        description: `Season 2 map: newest server set to ${out.saved.season2_newest ?? 'none'} by ${out.saved.by}`,
+      }),
+      { gist },
+    );
+    return res
+      .status(200)
+      .json({ ok: true, ...seasonsView(out.saved), by: out.saved.by, at: out.saved.at });
   }
 
   // Season pauses (api/_season_pause.js; owner, 2026-12-13): the list, and a save or an end.

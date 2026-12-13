@@ -41,6 +41,47 @@ const PLANNER_ON_KEY = 'la_map_planner_on';
 // The season whose map is shown, '1' or '2' (owner, 2026-12-13; chosen with the switch above
 // the map, read by the page itself before the map is drawn: _includes/map.html)
 const SEASON_KEY = 'la_map_season';
+// Our server's map when the choice was made: a choice lasts until our server changes maps
+const SEASON_BASE_KEY = 'la_map_season_base';
+// Our server's map, from the live data (api/_map_seasons.js), for the next visit's first draw
+const SERVER_SEASON_KEY = 'la_map_server_season';
+
+/** Our server's map as last told by the live data: '1' or '2'. */
+export function ourSeason() {
+  try {
+    return localStorage.getItem(SERVER_SEASON_KEY) === '2' ? '2' : '1';
+  } catch (e) {
+    return '1';
+  }
+}
+
+/** The map this device chose, while our server is on the map it was on then; else null. */
+function chosenSeason() {
+  try {
+    if (localStorage.getItem(SEASON_BASE_KEY) !== ourSeason()) return null;
+    const pick = localStorage.getItem(SEASON_KEY);
+    return pick === '1' || pick === '2' ? pick : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * The live data says which map our server is on: kept for the next visit, and the map moves
+ * to it now unless this device chose the other one (or the address chose: ?season=, ?plan=,
+ * ?mig=). Returns the season to switch to, or null.
+ */
+function followServerSeason(season) {
+  const ours = season?.ours === 2 ? '2' : season?.ours === 1 ? '1' : null;
+  if (!ours) return null;
+  try {
+    localStorage.setItem(SERVER_SEASON_KEY, ours);
+  } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  if (['season', 'plan', 'mig'].some((k) => params.has(k))) return null;
+  const want = chosenSeason() || ours;
+  return want !== String(mapSeason()) ? want : null;
+}
 
 /** The map being shown: 1 (Season 1's hand-drawn map) or 2 (Season 2's grid). */
 export function mapSeason() {
@@ -1818,6 +1859,7 @@ export async function loadLiveMapState(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
   const container = noticeAnchor(root);
   let savedAt = null;
+  let moveTo = null; // our server's map, when it isn't the one shown (followServerSeason)
 
   try {
     const fresh = Promise.all([
@@ -1836,6 +1878,7 @@ export async function loadLiveMapState(svgRoot = null) {
 
     if (stateRes.ok) {
       const liveState = await stateRes.json();
+      moveTo = followServerSeason(liveState.season);
       // Kept for next time (shown while the page loads), unless this is already an offline copy
       if (!offlineCopySavedAt(stateRes)) rememberLiveData('/api/state?scope=map', liveState);
       applyMapState(liveState, root, false);
@@ -1867,6 +1910,9 @@ export async function loadLiveMapState(svgRoot = null) {
       });
     }
     if (isBuffDrawerOpen) renderBuffSummaryDrawer();
+    // Our server is on the other map: show that one (set up afresh, loads its own data)
+    if (moveTo && document.getElementById('map-container') === container)
+      switchSeason(moveTo, { remember: false });
   }
 }
 
@@ -1936,18 +1982,21 @@ function syncSeasonButtons() {
  * (_includes/map.html: window.MAP_PRISTINE, pickMapSeason) and set up again; the zoom and
  * "My members" set themselves up on 'map:restart'. The choice is remembered on the device.
  */
-export function switchSeason(season) {
+export function switchSeason(season, { remember = true } = {}) {
   const want = season === '2' || season === 2 ? '2' : '1';
   const old = document.getElementById('map-container');
   if (!old || !window.MAP_PRISTINE || !window.pickMapSeason || String(mapSeason()) === want) return;
-  try {
-    localStorage.setItem(SEASON_KEY, want);
-  } catch (e) {}
-  // An address's ?season= only chooses on arrival
-  const url = new URL(location.href);
-  if (url.searchParams.has('season')) {
-    url.searchParams.delete('season');
-    history.replaceState(history.state, '', url);
+  if (remember) {
+    try {
+      localStorage.setItem(SEASON_KEY, want);
+      localStorage.setItem(SEASON_BASE_KEY, ourSeason());
+    } catch (e) {}
+    // An address's ?season= only chooses on arrival
+    const url = new URL(location.href);
+    if (url.searchParams.has('season')) {
+      url.searchParams.delete('season');
+      history.replaceState(history.state, '', url);
+    }
   }
   if (document.fullscreenElement === old) document.exitFullscreen?.().catch(() => {});
   document.body.classList.remove('map-fullscreen-active');

@@ -1037,3 +1037,8 @@ svg #layer1 path:hover {
   position: relative;
   min-height: 220px;
 }
+
+/* Another server's map (js/map-members.js showServer) is drawn on that server's season */
+#map-container.is-other-server .map-season-bar {
+  display: none;
+}

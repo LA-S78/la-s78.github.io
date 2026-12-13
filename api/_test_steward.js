@@ -27,6 +27,8 @@ export const TEST_STEWARD_ACTIONS = new Set([
   'rotation-preview',
   'fix-save',
   'fix-undo',
+  'map-seasons', // which servers are on Season 2's map: map-seasons.json in this Gist only
+  'map-seasons-save',
 ]);
 
 const HEADER = 'x-test-steward-key';
