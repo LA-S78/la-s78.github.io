@@ -282,7 +282,7 @@ export function describeRotation(
           captureAt,
           state,
           captured: false,
-          held: Boolean(paused?.kvk),
+          held: Boolean(w.is_kw && paused?.kvk),
           frozen: { end: frozen.end, king },
         };
       }
@@ -304,7 +304,7 @@ export function describeRotation(
         captureAt,
         state,
         captured: state === 'done' || (state === 'current' && Boolean(status.capitolCaptured)),
-        held: Boolean(paused?.kvk),
+        held: Boolean(w.is_kw && paused?.kvk),
         frozen: null,
       };
     });

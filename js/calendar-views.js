@@ -400,6 +400,16 @@
       const cycle0 = today0 - (Number(status.cycleDay) - 1) * DAY;
       const thisWeek0 = today0 - (Number(status.dayOfWeekNumber) - 1) * DAY;
       const rotation = status.rotation || [];
+      // Season pauses (api/_season_pause.js): Kingdom War on hold, the King frozen. A part
+      // covers its days from the pause's start to its end (null: until further notice).
+      const pauses = status.pauses || [];
+      const covering = (part, d0) =>
+        pauses.find(
+          (p) => p[part] && p.startMs <= d0 && (p[part].endMs == null || d0 < p[part].endMs),
+        ) || null;
+      const pausedOn = (d0) => ({ kvk: covering('kvk', d0), capitol: covering('capitol', d0) });
+      const allyTag = (tag, color) =>
+        `<span class="ally-text"${color ? ` style="--ally: ${esc(color)}"` : ''}>[${esc(tag)}]</span>`;
       const events = state.events.filter(visible);
       const onDay = (d0) => events.filter((e) => dayStart(e.s) === d0);
       const live = events.filter((e) => !e.allDay && e.s <= now && e.e > now);
@@ -420,6 +430,19 @@
         const i = Math.round((w0 - cycle0) / WEEK);
         return { i, seat: i >= 0 && i < 4 ? rotation[i] : null, wrapped: ((i % 4) + 4) % 4 };
       };
+      // A week's Kingdom War on hold (its Saturday battle) and its Capitol frozen (its Friday
+      // capture): the cycle's own weeks say so in status.rotation, others from the pauses
+      const heldWeek = (w0) => {
+        const { seat } = slot(w0);
+        return seat ? Boolean(seat.held) : Boolean(pausedOn(w0 + 5 * DAY).kvk);
+      };
+      const frozenWeek = (w0) => {
+        const { seat } = slot(w0);
+        if (seat) return seat.frozen ? { king: seat.frozen.king, color: seat.color } : null;
+        const p = pausedOn(w0 + 4 * DAY).capitol;
+        return p ? { king: p.capitol.king, color: p.capitol.color } : null;
+      };
+      const heldIc = (w0) => (heldWeek(w0) ? ic('pause') : '');
       const weekName = (w0) => {
         const r = rotation[slot(w0).wrapped];
         if (!r) return '';
@@ -434,6 +457,15 @@
       const crown = svgIcon(icons.crown, 'cal-ic is-crown');
       const kingHtml = (w0, compact) => {
         const { seat } = slot(w0);
+        const frozen = frozenWeek(w0);
+        if (frozen) {
+          const who = frozen.king
+            ? allyTag(frozen.king, frozen.color)
+            : esc(t('calendar.badge_no_king'));
+          if (compact || !frozen.king)
+            return `<span class="cal-king is-frozen">${ic('snowflake')}${who}</span>`;
+          return `<span class="cal-king is-frozen">${ic('snowflake')}${who} · ${esc(t('calendar.pause_holds'))}</span>`;
+        }
         // Another cycle: a past week's seat isn't sent; a coming one is decided at its reset
         if (!seat) {
           if (w0 < cycle0) return '';
@@ -524,10 +556,50 @@
         }[diff];
         return word ? `<b>${esc(t(word))}</b> · ${esc(date)}` : `<b>${esc(date)}</b>`;
       };
+      // A paused day lists the pause first: the Capitol frozen, then Kingdom War on hold
+      const pauseItem = (kind, cls, icon, endMs, title, desc) =>
+        `<li class="ag-event ag-pause k-${kind} ${cls}">
+          <div class="ag-time"><b>${esc(endMs == null ? t('calendar.pause_ongoing') : t('calendar.pause_until', { date: dateText(endMs, { day: 'numeric', month: 'short' }) }))}</b></div>
+          <div class="ag-body"><div class="ag-title"><span class="ag-ic">${ic(icon)}</span><span>${title}</span></div>
+            <div class="ag-meta"><span class="ag-kind">${esc(KIND_LABEL[kind])}</span></div>
+            <div class="ag-desc">${esc(desc)}</div></div></li>`;
+      const pauseItems = (d0) => {
+        const { kvk, capitol } = pausedOn(d0);
+        const out = [];
+        if (capitol) {
+          const c = capitol.capitol;
+          out.push(
+            pauseItem(
+              'rotation',
+              'is-ice',
+              'snowflake',
+              c.endMs,
+              c.king
+                ? window.th('calendar.pause_frozen_title', { who: allyTag(c.king, c.color) })
+                : esc(t('calendar.badge_no_king')),
+              t(c.king ? 'calendar.pause_frozen_desc' : 'calendar.pause_no_king_desc'),
+            ),
+          );
+        }
+        if (kvk) {
+          out.push(
+            pauseItem(
+              'war',
+              'is-hold',
+              'pause',
+              kvk.kvk.endMs,
+              esc(t('calendar.pause_kvk_title', { name: kvk.name })),
+              t(capitol ? 'calendar.pause_kvk_desc_frozen' : 'calendar.pause_kvk_desc'),
+            ),
+          );
+        }
+        return out;
+      };
       const dayBlock = (d0) => {
         const list = onDay(d0);
         const isToday = d0 === today0;
         const items = list.map(row);
+        const paused = pauseItems(d0);
         if (isToday) {
           const at = list.findIndex((e) => !e.allDay && e.e > now);
           items.splice(
@@ -539,7 +611,7 @@
         const count = list.length ? esc(tn('calendar.events_count', list.length)) : '';
         return `<section class="ag-day${isToday ? ' is-today' : ''}${d0 < today0 ? ' is-pastday' : ''}" data-day="${d0}">
           <h3 class="ag-day-title"><span>${dayTitle(d0)}</span><span class="ag-count">${count}</span></h3>
-          ${list.length ? `<ol class="ag-list">${items.join('')}</ol>` : `<p class="ag-empty">${esc(t('calendar.nothing_planned'))}</p>`}
+          ${list.length || paused.length ? `<ol class="ag-list">${paused.join('')}${items.join('')}</ol>` : `<p class="ag-empty">${esc(t('calendar.nothing_planned'))}</p>`}
         </section>`;
       };
       const dayCell = (d0, cls) => {
@@ -550,6 +622,7 @@
           d0 === today0 && 'is-today',
           d0 < today0 && 'is-past',
           war && 'has-war',
+          (pausedOn(d0).kvk || pausedOn(d0).capitol) && 'is-paused',
           d0 === state.day && 'is-selected',
         ]
           .filter(Boolean)
@@ -577,13 +650,52 @@
               })
               .join('');
             const current = thisWeek0 === w0;
-            return `<div class="cy-row${current ? ' is-current' : ''}">
-              <div class="cy-week"><b>${esc(shortName(w0))}</b>${kingHtml(w0, true)}</div>
+            const pausedRow = heldWeek(w0) || frozenWeek(w0);
+            return `<div class="cy-row${current ? ' is-current' : ''}${pausedRow ? ' is-paused' : ''}">
+              <div class="cy-week"><b>${heldIc(w0)}${esc(shortName(w0))}</b>${kingHtml(w0, true)}</div>
               <div class="cy-cells">${cells}</div></div>`;
           })
           .join('');
-        html = `<div class="cal-range"><b>${esc(t('calendar.this_cycle'))}</b><span>${esc(dateText(cycle0, { day: 'numeric', month: 'short' }))} – ${esc(dateText(cycle0 + 27 * DAY, { day: 'numeric', month: 'short' }))}</span></div>
-          <div class="cy-grid"><div class="cy-head"><span></span><div class="cy-cells">${head}</div></div>${rows}</div>
+        // A pause in this cycle: named beside the dates; one with no end date gets a row
+        // after the cycle saying it goes on (owner, 2026-12-13)
+        const cycleEnd = cycle0 + 4 * WEEK;
+        const inCycle = pauses.find((p) => {
+          const ends = [p.kvk?.endMs, p.capitol?.endMs].filter((x) => x !== undefined);
+          const end = ends.includes(null) ? Infinity : Math.max(...ends);
+          return p.startMs < cycleEnd && end > cycle0;
+        });
+        let pauseNote = '';
+        let untilRow = '';
+        if (inCycle) {
+          const ends = [inCycle.kvk?.endMs, inCycle.capitol?.endMs].filter((x) => x !== undefined);
+          const open = ends.includes(null);
+          pauseNote = `<span class="cal-range-pause">${ic('pause')}${esc(
+            open
+              ? t('calendar.pause_cycle_open', { name: inCycle.name })
+              : t('calendar.pause_cycle_until', {
+                  name: inCycle.name,
+                  date: dateText(Math.max(...ends), {
+                    weekday: 'short',
+                    day: 'numeric',
+                    month: 'short',
+                  }),
+                }),
+          )}</span>`;
+          const goesOn = pausedOn(cycleEnd);
+          if (goesOn.kvk?.kvk.endMs === null || goesOn.capitol?.capitol.endMs === null) {
+            const c = goesOn.capitol?.capitol;
+            const after = c
+              ? c.king
+                ? window.th('calendar.pause_stays_king', { who: allyTag(c.king, c.color) })
+                : esc(t('calendar.badge_no_king'))
+              : esc(t('calendar.pause_keeps_rotating'));
+            untilRow = `<div class="cy-row is-paused cy-until-row">
+              <div class="cy-week"><b>${goesOn.kvk ? ic('pause') : ''}${esc(t('calendar.pause_next'))}</b></div>
+              <div class="cy-until">… ${esc(t('calendar.pause_until_notice'))} <span>· ${after}</span></div></div>`;
+          }
+        }
+        html = `<div class="cal-range"><b>${esc(t('calendar.this_cycle'))}</b><span>${esc(dateText(cycle0, { day: 'numeric', month: 'short' }))} – ${esc(dateText(cycle0 + 27 * DAY, { day: 'numeric', month: 'short' }))}</span>${pauseNote}</div>
+          <div class="cy-grid"><div class="cy-head"><span></span><div class="cy-cells">${head}</div></div>${rows}${untilRow}</div>
           ${SPLIT}<div class="ag">${dayBlock(state.day)}</div>`;
       } else {
         // Just switched from the cycle view: the week of the day picked there, if it's one the
@@ -621,7 +733,7 @@
         html = `<div class="wk-nav">
             <button type="button" class="wk-arrow" data-week-step="-1" ${state.week <= -1 ? 'disabled' : ''} aria-label="${esc(t('calendar.prev_week'))}">‹</button>
             <div class="wk-label"><b>${esc(label)}</b>
-              <span>${esc(weekName(w0))} · ${esc(dateText(w0, { day: 'numeric', month: 'short' }))} – ${esc(dateText(w0 + 6 * DAY, { day: 'numeric', month: 'short' }))}</span>
+              <span>${heldIc(w0)}${esc(weekName(w0))} · ${esc(dateText(w0, { day: 'numeric', month: 'short' }))} – ${esc(dateText(w0 + 6 * DAY, { day: 'numeric', month: 'short' }))}</span>
               ${kingHtml(w0, false)}</div>
             <button type="button" class="wk-arrow" data-week-step="1" ${state.week >= 1 ? 'disabled' : ''} aria-label="${esc(t('calendar.next_week_aria'))}">›</button>
           </div>

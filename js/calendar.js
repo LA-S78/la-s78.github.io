@@ -39,6 +39,63 @@ async function initCalendar() {
     const m = /^Rank #(\d+)$/.exec(String(s || ''));
     return m ? t('calendar.rank', { rank: m[1] }) : s;
   };
+  /** A GT date (YYYY-MM-DD, or ms at 00:00 GT) in the page's language. */
+  const gtDay = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => {
+    const ms =
+      typeof d === 'number'
+        ? d + 2 * 3600000
+        : Date.UTC(
+            ...String(d)
+              .split('-')
+              .map((x, i) => Number(x) - (i === 1 ? 1 : 0)),
+          );
+    return new Date(ms).toLocaleDateString(document.documentElement.lang || undefined, {
+      ...o,
+      timeZone: 'UTC',
+    });
+  };
+  /** The first capture (ms, 00:00 GT of that day) on or after a GT date: Fridays, as status says. */
+  const firstCapture = (status, end) => {
+    const endMs =
+      Date.UTC(
+        ...String(end)
+          .split('-')
+          .map((x, i) => Number(x) - (i === 1 ? 1 : 0)),
+      ) -
+      2 * 3600000;
+    let at = Number(status.captureTimestamp) * 1000;
+    if (!Number.isFinite(at)) return null;
+    at -= (((at + 2 * 3600000) % 86400000) + 86400000) % 86400000; // that day's 00:00 GT
+    while (at < endMs) at += 7 * 86400000;
+    return at;
+  };
+  /** The hero's line under a season pause: when Kingdom War comes back, or the Capitol thaws. */
+  const pauseLine = (pause, status) => {
+    const name = pause.name || t('calendar.badge_hold');
+    const long = (d) => gtDay(d);
+    if (pause.capitol && !pause.capitol.king) {
+      const first = pause.capitol.end ? firstCapture(status, pause.capitol.end) : null;
+      return first
+        ? t('calendar.pause_sub_no_king', { date: `${gtDay(first)}, 12:00 GT` })
+        : t('calendar.pause_sub_no_king_open');
+    }
+    if (pause.kvk) {
+      return pause.kvk.end
+        ? t(
+            pause.kvk.resumeAs === 'week_1'
+              ? 'calendar.pause_sub_kvk_w1'
+              : 'calendar.pause_sub_kvk_off',
+            {
+              name,
+              date: long(pause.kvk.end),
+            },
+          )
+        : t('calendar.pause_sub_kvk_open', { name });
+    }
+    return pause.capitol.end
+      ? t('calendar.pause_sub_frozen', { name, date: long(pause.capitol.end) })
+      : t('calendar.pause_sub_frozen_open', { name });
+  };
   // The site's own milestones (api/calendar.js sends a key and its values): in the page's language.
   const MILESTONES = {
     capture: (v) => {
@@ -184,6 +241,9 @@ async function initCalendar() {
   let liveData = null; // js/live-data-notice.js, loaded once
   const apply = (data) => {
     allEvents = data.events || [];
+    // Season pauses under way or to come (api/_season_pause.js): the week and cycle views
+    // read them with the status
+    if (data.status) data.status.pauses = data.pauses || [];
     reminderChannels = data.reminderChannels || null;
     updateReminderHint();
     renderHero(
@@ -349,7 +409,20 @@ async function initCalendar() {
     // named after the week it belongs to (on Monday/Tuesday, the week before).
     const rewards = status.rewards || null;
     const heroBadge = document.getElementById('hero-phase-badge');
-    if (heroBadge && rewards) {
+    // A season pause (api/_season_pause.js) says so instead: the King frozen (or no King
+    // yet), else Kingdom War on hold
+    const pause = status.pause || null;
+    const frozen = pause?.capitol || null;
+    if (heroBadge && pause) {
+      const [key, icon, cls] = frozen
+        ? frozen.king
+          ? ['calendar.badge_frozen', 'snowflake', 'badge-ice']
+          : ['calendar.badge_no_king', 'crown', 'badge-ice']
+        : ['calendar.badge_hold', 'pause', 'badge-hold'];
+      heroBadge.innerHTML = ic(icon) + esc(t(key));
+      heroBadge.className = `cal-badge ${cls}`;
+      heroBadge.hidden = false;
+    } else if (heroBadge && rewards) {
       // The title names the week; the badge beside it shows the rewards (hidden until known).
       const badge = !rewards.open
         ? ['calendar.badge_closed', 'badge-off']
@@ -383,8 +456,10 @@ async function initCalendar() {
           ? t('common.off_week')
           : t('calendar.week_n', { n: status.clockWeek });
     // No reward period in the answer: no line, rather than "Loading…" left showing
-    if (subEl) subEl.hidden = !rewards;
-    if (subEl && rewards) {
+    if (subEl) subEl.hidden = !rewards && !pause;
+    if (subEl && pause) {
+      subEl.textContent = pauseLine(pause, status);
+    } else if (subEl && rewards) {
       const set2 = t(
         !rewards.kwWeek
           ? 'calendar.set2_off_week'
@@ -409,7 +484,9 @@ async function initCalendar() {
     }
 
     if (capHolderEl) {
-      capHolderEl.textContent = holderName(capitolHolder);
+      capHolderEl.textContent =
+        frozen && !frozen.king ? t('calendar.badge_no_king') : holderName(capitolHolder);
+      capHolderEl.classList.toggle('is-muted', Boolean(frozen && !frozen.king));
       // The holder's own alliance colour; without one, the CSS (theme colour) applies.
       capHolderEl.classList.toggle('ally-text', Boolean(capitolHolderColor));
       capHolderEl.style.setProperty('--ally', capitolHolderColor || '');
@@ -418,13 +495,26 @@ async function initCalendar() {
     // is due to capture it, afterwards who holds it.
     const capLabelEl = document.getElementById('hero-capitol-label');
     if (capLabelEl) {
-      capLabelEl.textContent = t(
-        status.capitolCaptured ? 'calendar.current_holder' : 'calendar.next_holder',
-      );
+      capLabelEl.textContent = frozen
+        ? frozen.king
+          ? frozen.end
+            ? t('calendar.king_until', {
+                date: gtDay(frozen.end, { weekday: 'short', day: 'numeric', month: 'short' }),
+              })
+            : t('calendar.king_label')
+          : t('calendar.capitol_label')
+        : t(status.capitolCaptured ? 'calendar.current_holder' : 'calendar.next_holder');
     }
     // When the holder captures (or captured) the Capitol; no rank: the order changes every
     // Kingdom War, so a rank here was more confusing than useful (owner, 2026-11-16)
-    if (capRankEl) {
+    if (capRankEl && frozen) {
+      const first = frozen.king || !frozen.end ? null : firstCapture(status, frozen.end);
+      capRankEl.textContent = first
+        ? t('calendar.first_capture', {
+            date: gtDay(first, { weekday: 'short', day: 'numeric', month: 'short' }),
+          })
+        : t('calendar.no_capture');
+    } else if (capRankEl) {
       capRankEl.textContent = t(
         status.capitolCaptured
           ? 'calendar.captured_friday'
@@ -447,14 +537,29 @@ async function initCalendar() {
 
     // Broadcast live clock week so kvk-scheduler.js stays 100% synced
     window.__LIVE_CLOCK_WEEK__ = status.clockWeek;
+    // The cycle's weeks and a season pause too (the console may load after this event: it
+    // reads them from here then)
+    window.__LIVE_CLOCK__ = {
+      clockWeek: status.clockWeek,
+      rotation: status.rotation || [],
+      pause: status.pause || null,
+    };
     window.dispatchEvent(
-      new CustomEvent('calendar:clock-synced', { detail: { clockWeek: status.clockWeek } }),
+      new CustomEvent('calendar:clock-synced', { detail: window.__LIVE_CLOCK__ }),
     );
 
     const kwBox = document.getElementById('metric-kw-box');
     const kwCountdown = document.getElementById('metric-kw-countdown');
     if (kwBox && kwCountdown) {
-      if (status.isKW) {
+      kwBox.classList.toggle('is-held', Boolean(pause?.kvk));
+      if (pause?.kvk) {
+        kwBox.style.opacity = '1';
+        kwCountdown.textContent = pause.kvk.end
+          ? t('calendar.kw_on_hold_until', {
+              date: gtDay(pause.kvk.end, { day: 'numeric', month: 'short' }),
+            })
+          : t('calendar.kw_on_hold');
+      } else if (status.isKW) {
         kwBox.style.opacity = '1';
         const kwDate = new Date(status.kwBattleTimestamp * 1000);
         kwCountdown.innerHTML = status.isKWBattleDay

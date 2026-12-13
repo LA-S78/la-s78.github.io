@@ -96,7 +96,11 @@ function drawCap() {
   if (!v) return;
   document.getElementById('act-cap-label').textContent = t(v.label);
   const who = document.getElementById('act-cap-who');
-  who.textContent = v.seat.tag ? `[${v.seat.tag}]` : t('calendar.rank', { rank: v.seat.seat });
+  who.textContent = v.seat.tag
+    ? `[${v.seat.tag}]`
+    : v.noKing
+      ? t('calendar.badge_no_king')
+      : t('calendar.rank', { rank: v.seat.seat });
   who.classList.toggle('ally-text', Boolean(v.seat.color));
   who.style.setProperty('--ally', v.seat.color || '');
   document.getElementById('act-cap-when').textContent = t(v.when);
@@ -144,6 +148,27 @@ async function loadCapitol() {
         when:
           !captured && status.isCaptureDay ? 'calendar.captures_today' : 'calendar.captures_friday',
       });
+    // The Capitol frozen (a season pause, api/_season_pause.js): one view, the King (or no
+    // King yet), and no capture
+    const frozen = status.pause?.capitol;
+    if (frozen) {
+      capViews = [
+        {
+          seat: {
+            // The King as the server spells it ([BOTS] from capitolHolder)
+            tag: frozen.king
+              ? String(data.capitolHolder || '').replace(/^\[|\]$/g, '') || frozen.king
+              : null,
+            color: data.capitolHolderColor || null,
+            week: now,
+          },
+          noKing: !frozen.king,
+          label: frozen.king ? 'calendar.king_label' : 'calendar.capitol_label',
+          when: 'calendar.no_capture',
+          show: 'activity.cap_show_current',
+        },
+      ];
+    }
     capViews.forEach((v) => {
       v.isThisWeek = v.seat.week === now;
       v.image = data.capitolHolderImage || null;

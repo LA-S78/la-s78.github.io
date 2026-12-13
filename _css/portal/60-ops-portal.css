@@ -430,3 +430,30 @@
     text-align: left;
   }
 }
+/* Season pauses (api/_season_pause.js): weeks on hold or frozen, and no overrides while
+   Kingdom War is on hold */
+.ops-week-card.is-paused {
+  border-style: dashed;
+}
+.ops-week-num .ui-ic {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 4px;
+  vertical-align: -1px;
+  color: var(--status-warning);
+}
+.ops-week-card.is-frozen .ops-week-num .ui-ic {
+  color: var(--pause-ice, #7cc4e8);
+}
+.ops-week-tag.is-none {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.ops-held-note {
+  margin-top: 0.8rem;
+  border-color: var(--status-warning);
+}
+.ops-held-note[hidden],
+.ops-override-box[hidden] {
+  display: none;
+}

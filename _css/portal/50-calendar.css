@@ -1477,3 +1477,94 @@ dialog.cal-confirm {
   gap: 8px;
   cursor: pointer;
 }
+
+/* ==========================================================================
+   Season pauses (api/_season_pause.js; owner, 2026-12-13): Kingdom War on hold
+   (amber) and the Capitol frozen (ice blue), in the hero, the week and cycle views
+   ========================================================================== */
+:root {
+  --pause-hold: var(--status-warning);
+  --pause-ice: #7cc4e8;
+}
+.badge-hold {
+  background: color-mix(in srgb, var(--pause-hold) 18%, transparent);
+  border: 1px solid var(--pause-hold);
+  color: var(--pause-hold);
+}
+.badge-ice {
+  background: color-mix(in srgb, var(--pause-ice) 16%, transparent);
+  border: 1px solid var(--pause-ice);
+  color: var(--pause-ice);
+}
+.cal-badge .ui-ic {
+  margin-right: 4px;
+  vertical-align: -2px;
+}
+#metric-kw-box.is-held .metric-val {
+  color: var(--pause-hold);
+}
+#hero-capitol-holder.is-muted {
+  color: var(--text-muted);
+}
+.cal-king.is-frozen {
+  color: var(--pause-ice);
+}
+.cal-king.is-frozen .ui-ic,
+.wk-label .ui-ic,
+.cy-week b .ui-ic {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.wk-label .ui-ic,
+.cy-week b .ui-ic {
+  color: var(--pause-hold);
+}
+.wk-day.is-paused:not(.is-today),
+.cy-day.is-paused:not(.is-today) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--pause-hold) 55%, var(--border-color));
+}
+.cal-range {
+  flex-wrap: wrap;
+}
+.cal-range-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--pause-hold);
+}
+.cy-until-row {
+  align-items: center;
+}
+.cy-until {
+  padding: 8px 10px;
+  border: 1px dashed color-mix(in srgb, var(--pause-hold) 55%, var(--border-color));
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--pause-hold);
+}
+.cy-until span {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+#events-timeline-container .ag-event.ag-pause.is-hold {
+  --k: var(--pause-hold);
+}
+#events-timeline-container .ag-event.ag-pause.is-ice {
+  --k: var(--pause-ice);
+}
+.ag-pause .ag-time b {
+  color: var(--k);
+  font-size: 0.78rem;
+}
+.ag-pause .ag-ic {
+  color: var(--k);
+}
+.wk-label .cal-king.is-frozen .ui-ic,
+.cy-week .cal-king.is-frozen .ui-ic {
+  color: var(--pause-ice);
+}

@@ -29,6 +29,17 @@ let cycleState = {
 };
 
 let activeBuyouts = [];
+// The cycle's four weeks from /api/calendar (the calendar page's clock, js/calendar.js): which
+// are on hold or frozen by a season pause (api/_season_pause.js), and the pause now
+const liveClock = () => (typeof window !== 'undefined' && window.__LIVE_CLOCK__) || {};
+const livePauseNow = () => liveClock().pause || null;
+/** This cycle's row for a schedule slot (downtime, week_1..3), from the calendar's clock. */
+const rowFor = (key) =>
+  (liveClock().rotation || []).find(
+    (r) => (r.clockWeek === 0 ? 'downtime' : `week_${r.clockWeek}`) === key,
+  ) || null;
+/** Kingdom War on hold now, or at the battle of a week (1..3) of this cycle. */
+const heldFor = (week) => Boolean(livePauseNow()?.kvk || rowFor(`week_${week}`)?.held);
 let alliancesData = {};
 let allianceImages = {};
 
@@ -130,22 +141,32 @@ function renderScheduleGrid() {
     .map((w) => {
       const isCurrent =
         (w.key === 'downtime' && currentWeek === 0) || w.key === `week_${currentWeek}`;
-      const color = getAllianceColor(w.seat);
-      const pic = cardPic(w.seat);
+      // A season pause: the week on hold (no King of Battle reward), or the Capitol frozen
+      // (the King holds it, or nobody yet)
+      const row = rowFor(w.key);
+      const frozen = row?.frozen || null;
+      const held = Boolean(row?.held);
+      const seat = frozen ? frozen.king : w.seat;
+      const color = getAllianceColor(seat);
+      const pic = seat ? cardPic(seat) : { cls: '', attrs: '' };
+      const loot = frozen ? t('loot_frozen') : held ? t('loot_no_kob') : w.loot;
+      const tagHtml = seat
+        ? `<span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(seat)}]</span>`
+        : `<span class="ops-week-tag is-none">${esc(t('no_king'))}</span>`;
 
       // Three rows (week, tag + ACTIVE, loot), lined up across the cards
       // (CSS subgrid): every card the same height, the tags on one line
       return `
-      <div class="ops-week-card ${isCurrent ? 'is-active-week' : ''}${pic.cls}"${pic.attrs}>
+      <div class="ops-week-card ${isCurrent ? 'is-active-week' : ''}${held || frozen ? ' is-paused' : ''}${frozen ? ' is-frozen' : ''}${pic.cls}"${pic.attrs}>
         <div class="ops-week-header">
-          <span class="ops-week-num">${esc(w.label)}</span>
+          <span class="ops-week-num">${held ? ic('pause') : ''}${frozen ? ic('snowflake') : ''}${esc(w.label)}</span>
         </div>
         <div class="ops-week-tag-row">
-          <span class="ops-week-tag ally-text" style="--ally: ${esc(color)}">[${esc(w.seat)}]</span>
+          ${tagHtml}
           ${isCurrent ? `<span class="badge">${esc(t('active'))}</span>` : ''}
         </div>
         <div class="ops-week-loot">
-          <small>${esc(w.loot)}</small>
+          <small>${esc(loot)}</small>
         </div>
       </div>
     `;
@@ -234,6 +255,16 @@ export function updateOverridePreview() {
   submitBtn.disabled = !threatName;
   const defender = defendingAlliance();
   const defTag = tag(defender, getAllianceColor(defender));
+
+  if (heldFor(targetWeek)) {
+    previewBox.innerHTML = `
+      <div class="preview-notice warning">
+        ${ic('pause', 'warn')}${esc(t('week_held'))}
+      </div>
+    `;
+    submitBtn.disabled = true;
+    return;
+  }
 
   if (sameTag(currentScheduledAlly, defender)) {
     previewBox.innerHTML = `
@@ -356,11 +387,32 @@ export async function submitOverrideProposal() {
  */
 export function renderOperationsUI() {
   const counterBadge = document.getElementById('ops-override-counter-badge');
+  const livePause = livePauseNow();
 
   if (counterBadge) {
     const count = cycleState.override_count || 0;
-    counterBadge.textContent = t('overrides', { n: count });
-    counterBadge.className = count === 0 ? 'badge' : count === 1 ? 'badge-warning' : 'badge-danger';
+    counterBadge.textContent = livePause?.kvk ? t('overrides_off') : t('overrides', { n: count });
+    counterBadge.className = livePause?.kvk
+      ? 'badge badge-sub'
+      : count === 0
+        ? 'badge'
+        : count === 1
+          ? 'badge-warning'
+          : 'badge-danger';
+  }
+  // Kingdom War on hold: no overrides (the server refuses them too), only a note saying so
+  const box = document.querySelector('.ops-override-box');
+  if (box) {
+    let note = document.getElementById('ops-held-note');
+    if (!note) {
+      note = document.createElement('div');
+      note.id = 'ops-held-note';
+      note.className = 'preview-notice ops-held-note';
+      box.before(note);
+    }
+    note.innerHTML = `<strong>${ic('pause')}${esc(t('overrides_held'))}</strong><br><span class="sub-text">${esc(t('overrides_held_note'))}</span>`;
+    note.hidden = !livePause?.kvk;
+    box.hidden = Boolean(livePause?.kvk);
   }
 
   renderScheduleGrid();
@@ -389,9 +441,7 @@ export function bindOperationsControls() {
 
   if (typeof window !== 'undefined' && !window.__KVK_CLOCK_LISTENER__) {
     window.__KVK_CLOCK_LISTENER__ = true;
-    window.addEventListener('calendar:clock-synced', () => {
-      renderScheduleGrid();
-    });
+    window.addEventListener('calendar:clock-synced', () => renderOperationsUI());
   }
 
   fetchOperationsState();

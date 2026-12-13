@@ -185,15 +185,18 @@ export function pauseLines(state, calConfig, capitol) {
   }
   if (p.kvk) {
     const end = p.kvk.end ? gtDayMs(p.kvk.end, calConfig) : null;
-    const as = weekName(p.kvk.resumeAs === 'week_1' ? 1 : 0);
     lines.push(
       end
-        ? say('bot_calendar.pause_kvk', {
-            name: p.capitol ? '' : name,
-            when: ts(end, 'F'),
-            rel: ts(end, 'R'),
-            week: as,
-          })
+        ? say(
+            p.kvk.resumeAs === 'week_1'
+              ? 'bot_calendar.pause_kvk_w1'
+              : 'bot_calendar.pause_kvk_off',
+            {
+              name: p.capitol ? '' : name,
+              when: ts(end, 'F'),
+              rel: ts(end, 'R'),
+            },
+          )
         : say('bot_calendar.pause_kvk_open', { name: p.capitol ? '' : name }),
     );
   }
