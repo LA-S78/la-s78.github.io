@@ -1005,84 +1005,84 @@ map_planner:
   zoom_out: Uzaklaştır
   zoom_reset: Tüm haritayı göster
   members_toggle: Üyelerim
-  members_search: Üye bul (isim veya kimlik)...
-  members_loading: Üyeleriniz yükleniyor...
-  members_count: "[{tag}] ittifakından {n} üye"
-  members_as_of: konumlar {time} itibarıyla
+  members_search: Bir üye bul (isim veya ID)...
+  members_loading: Üyelerin yükleniyor...
+  members_count: "[{tag}] üyesi {n} kişi"
+  members_as_of: 'konumlar: {time}'
   members_failed: 'Üyeler gösterilemiyor: {error}'
   members_none: Eşleşen üye yok
   member_coords: X {x} · Y {y}
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Öldürme
+  game_kills: Leş
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
-  nap_search: Oyuncu bul (isim, kimlik veya [ETİKET])...
+  nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Tüm NAP ittifakları için oyuna soruluyor...
+  nap_refreshing: Oyundan tüm NAP ittifakları isteniyor...
   nap_count: "{a} NAP ittifakında {n} oyuncu"
-  nap_empty: 'Henüz konum kaydedilmedi: Yüklemek için Yenile''ye basın'
-  nap_missing: 'Yüklenmedi: {tags}'
+  nap_empty: 'Henüz kayıtlı konum yok: Yüklemek için yenile'
+  nap_missing: 'Yüklenemedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: 'Bugün kalan yenileme hakkı: {left}/{max} (ittifak başına bir takip isteği)'
-  nap_refresh_wait: 'Bir an önce yenilendi: tekrar denemek için {minutes} dakika bekleyin'
+  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi kaldı (ittifak başına bir takip isteği)
+  nap_refresh_wait: 'Az önce yenilendi: tekrar {minutes} dk içinde'
   server_loading: "{server} sunucusunun haritası yükleniyor..."
   server_loading_unknown: Sunucularının haritası yükleniyor...
   server_title: Sunucu {server}
   server_title_unknown: Sunucuları
   server_player: "{name}, X {x} · Y {y} konumunda"
-  server_members: "[{tag}] {name} ittifakından {n} üye"
+  server_members: "[{tag}] {name} üyesi {n} kişi"
   server_alone: 'Sadece {name}: ittifakları gösterilmiyor'
-  server_as_of: "{time} itibarıyla"
-  server_lookups: 'Bugün kullanılan ittifak sorgusu: {used}/{max}'
+  server_as_of: 'zaman: {time}'
+  server_lookups: Bugün kullanılan {max} ittifak sorgusundan {used} tanesi kullanıldı
   server_note_no_alliance: Bir ittifakta değiller.
   server_note_alliance_not_found: İttifakları bu sunucuda bulunamadı.
   server_note_no_tracker: İttifaklar şu anda sorgulanamıyor.
-  server_note_lookups_used: 'Günlük ittifak sorgu hakkı doldu: yarın tekrar deneyin.'
-  server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
-  server_same_map: Orada hangi bölgeyi kimin tuttuğu bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
+  server_note_lookups_used: 'Bugünkü ittifak sorguları tükendi: yarın tekrar deneyin.'
+  server_note_alliance_unavailable: 'Takipçiden yanıt gelmedi: ittifakları gösterilmiyor.'
+  server_same_map: Hangi bölgeye kimin sahip olduğu bilinmediğinden harita seviyeleri gösterir.
   server_back: Haritamıza dön
-  spot_status: "{name} (kara listeli), {x}, {y} konumunda"
+  spot_status: "{name} (kara listede), {x}, {y} konumunda"
   spot_hide: Gizle
-  server_failed: 'Sunucu haritası gösterilemiyor: {error}'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük harflere dikkat ederek tam olarak yazın."
+  server_failed: 'Sunucularının haritası gösterilemiyor: {error}'
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük harfleri dahil olacak şekilde tam yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
-  buff_summary: Takviye Özeti
-  toggle_buff_summary: Takviye Özetini Aç/Kapat
-  close_buff_summary: Takviye Özetini Kapat
+  buff_summary: Güçlendirme Özeti
+  toggle_buff_summary: Güçlendirme Özetini Aç/Kapat
+  close_buff_summary: Güçlendirme Özetini Kapat
   planner_mode: Planlayıcı Modu
-  override_label: 'Değiştir:'
-  override_placeholder: 'ÖRN: WLO'
-  override_help: Atamaları değiştirmek için bir etiket girin. Döngü için boş bırakın.
+  override_label: 'Şununla değiştir:'
+  override_placeholder: 'Örn: WLO'
+  override_help: Atamaları geçersiz kılmak için bir etiket yazın. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
-  compare_label: Planı canlı haritayla karşılaştır
+  compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
-  discard: İptal Et
-  discard_confirm: Planlanan değişiklikler ({n}) iptal edilsin mi? Bu işlem geri alınamaz.
-  discard_ok: Planı iptal et
+  discard: İptal
+  discard_confirm: Planlanan değişikliklerinizi ({n}) iptal edilsin mi? Bu işlem geri alınamaz.
+  discard_ok: Planı İptal Et
   share_plan: Planı paylaş
   share_help: 'Bu plana giden bağlantı: Planlayıcı Modunda değişikliklerinizle açılır.'
   share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
-  share_copy_prompt: Plan bağlantısını kopyala
+  share_copy_prompt: Plana giden bağlantıyı kopyala
   share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
   share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
-  share_replace: Bu paylaşılan plan senin planının yerine açılsın mı? Bu cihazdaki planın silinecek.
+  share_replace: Bu paylaşılan planı sizinkinin yerine açmak ister misiniz? Bu cihazdaki kendi planınız değiştirilecek.
   share_replace_ok: Paylaşılan planı aç
   share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
   share_invalid: Bu plan bağlantısı okunamadı.
   view_locked: Görünümü değiştirmek için Planlayıcı Modunu kapatın
   plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modunu açın.
-  fullscreen: Tam Ekran
-  toggle_fullscreen: Tam Ekranı Aç/Kapat
+  fullscreen: Tam ekran
+  toggle_fullscreen: Tam ekranı aç/kapat
   exit: Çıkış
   grain: Tahıl
-  timber: Odun
-  herbs: Bitki
+  timber: Kereste
+  herbs: Ot
   solid_gather: 'Düz: Toplama'
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
@@ -1090,29 +1090,36 @@ map_planner:
   hover: Bir bölgenin üzerine gelin
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
-  buff: 'Takviye:'
+  buff: 'Güçlendirme:'
   none: Yok
-  no_active_buff: Aktif takviye yok
-  drawer_title: İttifak Takviye Dağılımı
-  drawer_subtitle: Aktif harita / planlayıcı atamalarına göre dinamik döküm
-  no_claims: Şu anda bölge talep eden ittifak yok.
-  no_buffs: Atanmış aktif takviye yok
+  no_active_buff: Aktif güçlendirme yok
+  drawer_title: İttifak Güçlendirme Dağılımı
+  drawer_subtitle: Aktif harita / planlayıcı atamalarına dayalı dinamik döküm
+  no_claims: Şu anda hiçbir ittifak bölge talep etmiyor.
+  no_buffs: Atanmış aktif güçlendirme yok
   cities_one: "{n} Şehir"
   cities_other: "{n} Şehir"
   col_alliance: İttifak
   col_holdings: Mülkler
-  col_buffs: Aktif Takviyeler
+  col_buffs: Aktif Güçlendirmeler
   buff_research_speed: Araştırma Hızı
   buff_troop_training_speed: Birlik Eğitim Hızı
   buff_building_speed: İnşaat Hızı
   buff_march_speed: Yürüyüş Hızı
   buff_grain_gathering: Tahıl Toplama
   buff_grain_output: Tahıl Üretimi
-  buff_timber_gathering: Odun Toplama
-  buff_timber_output: Odun Üretimi
-  buff_herb_gathering: Bitki Toplama
-  buff_herb_output: Bitki Üretimi
-  no_changes: Taslak planınızda değişiklik algılanmadı.
+  buff_timber_gathering: Kereste Toplama
+  buff_timber_output: Kereste Üretimi
+  buff_herb_gathering: Ot Toplama
+  buff_herb_output: Ot Üretimi
+  buff_healing_speed: İyileştirme Hızı
+  buff_gathering_speed: Toplama Hızı
+  all_resources: Tüm kaynaklar
+  season_label: 'Harita:'
+  season_1: 1. Sezon
+  season_2: 2. Sezon
+  s2_no_planner: 2. Sezon haritasında planlama yakında geliyor
+  no_changes: Taslak planınızda hiçbir değişiklik algılanmadı.
   proposal_title: Harita Bölge Önerisi Gönder
 proposals:
   title: Öneri Gönder

@@ -1021,44 +1021,44 @@ map_planner:
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
   members_failed: 'Не удалось показать участников: {error}'
-  members_none: Участник не найден
+  members_none: Участники не найдены
   member_coords: X {x} · Y {y}
   member_in: в {place}
   member_close: Закрыть
-  game_might: Мощь
+  game_might: Сила
   game_kills: Убийства
   game_alliance: Альянс
   game_sanctuary: Убежище
   nap_toggle: Все игроки NAP
   nap_search: Найти игрока (имя, ID или [TAG])...
   nap_loading: Загрузка игроков NAP...
-  nap_refreshing: Запрос ко всем альянсам NAP...
+  nap_refreshing: Запрос данных о всех альянсах NAP...
   nap_count: "{n} игроков в {a} альянсах NAP"
   nap_empty: 'Позиции еще не сохранены: нажмите «Обновить»'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
-  nap_refresh_left: Осталось {left} из {max} обновлений (один запрос к трекеру на альянс)
-  nap_refresh_wait: 'Обновлено только что: следующее через {minutes} мин'
+  nap_refresh_left: 'Осталось обновлений на сегодня: {left} из {max} (один запрос к трекеру на альянс)'
+  nap_refresh_wait: 'Обновлено недавно: повтор через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
-  server_loading_unknown: Загрузка их сервера...
+  server_loading_unknown: Загрузка карты их сервера...
   server_title: Сервер {server}
   server_title_unknown: Их сервер
-  server_player: "{name} в X {x} · Y {y}"
+  server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} участников [{tag}] {name}"
-  server_alone: 'Только {name}: альянс не отображается'
+  server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
-  server_lookups: Использовано {used} из {max} запросов альянсов сегодня
-  server_note_no_alliance: Не состоят в альянсе.
-  server_note_alliance_not_found: Альянс не найден на этом сервере.
-  server_note_no_tracker: Альянсы сейчас недоступны для поиска.
-  server_note_lookups_used: 'Лимит запросов исчерпан: попробуйте завтра.'
+  server_lookups: 'Использовано запросов к альянсам сегодня: {used} из {max}'
+  server_note_no_alliance: Они не состоят в альянсе.
+  server_note_alliance_not_found: Их альянс не был найден на этом сервере.
+  server_note_no_tracker: Сейчас нельзя посмотреть данные альянсов.
+  server_note_lookups_used: 'Лимит запросов к альянсам исчерпан: попробуйте завтра.'
   server_note_alliance_unavailable: 'Трекер не ответил: альянс не отображается.'
-  server_same_map: Территории неизвестны, на карте показаны уровни.
+  server_same_map: Кто удерживает территорию, неизвестно, поэтому карта показывает уровни.
   server_back: Назад к нашей карте
-  spot_status: "{name} (в ЧС) в {x}, {y}"
+  spot_status: "{name} (в черном списке) на {x}, {y}"
   spot_hide: Скрыть
-  server_failed: 'Не удалось показать карту: {error}'
-  tag_ambiguous: "[{tag}] может означать несколько альянсов ({options}). Введите точный тег с учетом регистра."
+  server_failed: 'Не удалось показать карту их сервера: {error}'
+  tag_ambiguous: "[{tag}] может относиться к нескольким альянсам ({options}). Введите тег точно, включая заглавные буквы."
   levels: Уровни
   alliances: Альянсы
   resources: Ресурсы
@@ -1066,37 +1066,37 @@ map_planner:
   toggle_buff_summary: Переключить сводку бонусов
   close_buff_summary: Закрыть сводку бонусов
   planner_mode: Режим планировщика
-  override_label: 'Изменить на:'
-  override_placeholder: Напр. WLO
-  override_help: Введите тег, чтобы переопределить назначение. Оставьте пустым для сброса.
+  override_label: 'Заменить на:'
+  override_placeholder: 'НАПРИМЕР: WLO'
+  override_help: Введите тег, чтобы заменить назначения. Оставьте пустым для перебора.
   submit_plan: Отправить план
-  compare_label: Сравнить план с картой
-  show_live: Актуально
+  compare_label: Сравнить план с текущей картой
+  show_live: Живая карта
   show_plan: Мой план
-  discard: Отмена
-  discard_confirm: Удалить внесенные изменения ({n})? Это действие нельзя отменить.
-  discard_ok: Удалить план
+  discard: Отменить
+  discard_confirm: Отменить запланированные изменения ({n})? Это действие нельзя отменить.
+  discard_ok: Отменить план
   share_plan: Поделиться планом
-  share_help: 'Ссылка на план: откроется с вашими изменениями в режиме планировщика.'
-  share_copied: 'Ссылка скопирована: отправьте ее в Discord или сообщением.'
+  share_help: 'Ссылка на этот план: открывается с вашими изменениями в режиме планировщика.'
+  share_copied: 'Ссылка скопирована: вставьте ее в Discord или сообщение.'
   share_copy_prompt: Скопировать ссылку на план
-  share_loaded_one: План открыт в режиме планировщика ({n} изменение).
-  share_loaded_few: План открыт в режиме планировщика ({n} изменения).
-  share_loaded_other: План открыт в режиме планировщика ({n} изменений).
-  share_replace: Открыть этот план вместо вашего? Текущий план на этом устройстве будет заменен.
-  share_replace_ok: Открыть план
-  share_nothing: Эта ссылка не вносит изменений в текущую карту.
-  share_invalid: Не удалось прочитать ссылку.
+  share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
+  share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
+  share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
+  share_replace: Открыть этот общий план вместо вашего? Ваш текущий план на этом устройстве будет заменен.
+  share_replace_ok: Открыть общий план
+  share_nothing: Эта ссылка на план не вносит изменений на текущую карту.
+  share_invalid: Не удалось прочитать ссылку на план.
   view_locked: Выключите режим планировщика, чтобы изменить вид
-  plan_saved: План сохранен ({n} изм.). Включите режим планировщика, чтобы продолжить.
+  plan_saved: План сохранен ({n} изменений). Включите режим планировщика, чтобы продолжить.
   fullscreen: На весь экран
-  toggle_fullscreen: Полноэкранный режим
+  toggle_fullscreen: Переключить полноэкранный режим
   exit: Выход
   grain: Зерно
-  timber: Древесина
+  timber: Дерево
   herbs: Травы
-  solid_gather: 'Сплошной: Сбор'
-  stripe_output: 'Полоса: Выход'
+  solid_gather: 'Сплошная: Сбор'
+  stripe_output: 'Полоса: Выработка'
   level_unknown: Уровень --
   level: Уровень {n}
   hover: Наведите на территорию
@@ -1106,9 +1106,9 @@ map_planner:
   none: Нет
   no_active_buff: Нет активных бонусов
   drawer_title: Распределение бонусов альянса
-  drawer_subtitle: Динамический расчет на основе текущей карты / планировщика
-  no_claims: Ни один альянс не удерживает территорию.
-  no_buffs: Нет назначенных бонусов
+  drawer_subtitle: Динамический подсчет на основе активных назначений на карте / в планировщике
+  no_claims: Ни один альянс сейчас не удерживает территорию.
+  no_buffs: Нет назначенных активных бонусов
   cities_one: "{n} город"
   cities_few: "{n} города"
   cities_other: "{n} городов"
@@ -1116,17 +1116,24 @@ map_planner:
   col_holdings: Владения
   col_buffs: Активные бонусы
   buff_research_speed: Скорость исследований
-  buff_troop_training_speed: Скорость тренировки войск
+  buff_troop_training_speed: Скорость обучения войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Производство зерна
-  buff_timber_gathering: Сбор древесины
-  buff_timber_output: Производство древесины
+  buff_grain_output: Выработка зерна
+  buff_timber_gathering: Сбор дерева
+  buff_timber_output: Выработка дерева
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Производство трав
-  no_changes: Изменений в плане не обнаружено.
-  proposal_title: Отправить предложение по территории
+  buff_herb_output: Выработка трав
+  buff_healing_speed: Скорость лечения
+  buff_gathering_speed: Скорость сбора
+  all_resources: Все ресурсы
+  season_label: 'Карта:'
+  season_1: Сезон 1
+  season_2: Сезон 2
+  s2_no_planner: Планирование для карты 2-го сезона появится скоро
+  no_changes: В черновике плана нет изменений.
+  proposal_title: Отправить предложение по территории карты
 proposals:
   title: Отправить предложение
   close: Закрыть
