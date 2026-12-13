@@ -149,7 +149,47 @@ export function calculateOverrideAction(cycleState = {}, targetWeek, threatName,
 }
 
 /**
+ * Whether a buyout belongs to the saved round (its `cycle`; older buyouts have none). One made
+ * during the Off-Week, for the round that starts then, isn't until that round is saved.
+ */
+export function sameRound(ticket, cycleState) {
+  if (!ticket || ticket.cycle === undefined || ticket.cycle === null) return true;
+  return Number(ticket.cycle) === (Number(cycleState?.macro_cycle) || 1);
+}
+
+/** Whether moving from one schedule week to another (0 = Off-Week, 1..3) starts a new round. */
+export function startsNewRound(currentWeek, nextWeek) {
+  const cur = Number(currentWeek);
+  const next = Number(nextWeek);
+  if (cur === next) return false;
+  return next === 0 || cur >= 3 || next < cur;
+}
+
+/**
+ * The rotation round a week belongs to (owner, 2026-12-13). A round runs Off-Week, Week 1, 2,
+ * 3; it is saved when its first reward period opens (Friday 20:00 GT, syncRewardPeriod), but
+ * it starts with its week, on Monday: until it's saved, this is the round it will be (the
+ * upcoming round a Steward already changed, `next_round`, else the next one on the wheel), with
+ * `upcoming: true`. The stored state stays as it is until then: last week's reward period is
+ * still open (until Wednesday) and its King, buyout nominees and settlement read it.
+ * @param {object} cycleState rewards-data.json `cycle_state`
+ * @param {number} clockWeek the week's schedule week (getCycleState().clockWeek)
+ */
+export function roundFor(cycleState = {}, mapState = null, clockWeek = null) {
+  const cur =
+    cycleState.current_week !== undefined && cycleState.current_week !== null
+      ? Number(cycleState.current_week)
+      : 1;
+  if (clockWeek === null || clockWeek === undefined || !startsNewRound(cur, clockWeek)) {
+    return cycleState;
+  }
+  return { ...advanceCycleState(cycleState, mapState, clockWeek), upcoming: true };
+}
+
+/**
  * Rolls the cycle state forward to the next week or next 4-week macro cycle.
+ * A new round is the one already planned (`next_round`, a change made before it was saved),
+ * else the next one on the wheel.
  */
 export function advanceCycleState(cycleState = {}, mapState = null, targetClockWeek = null) {
   let macroCycle = Number(cycleState.macro_cycle) || 1;
@@ -164,6 +204,11 @@ export function advanceCycleState(cycleState = {}, mapState = null, targetClockW
   // The clock can jump (a Kingdom War hold that resumes as Week 1, season pauses): going back
   // to an earlier week, or past Week 3, goes through a new round of the rotation first.
   if (nextWeek === 0 || currentWeek >= 3 || nextWeek < currentWeek) {
+    const history = Array.isArray(cycleState.history) ? cycleState.history : [];
+    if (cycleState.next_round && typeof cycleState.next_round === 'object') {
+      const { upcoming, next_round, ...planned } = cycleState.next_round;
+      return { ...planned, current_week: nextWeek, history };
+    }
     // Advance to next 4-week cycle Downtime (Week 0) with Seat Inheritance
     macroCycle = macroCycle >= 3 ? 1 : macroCycle + 1;
     const { cohort, schedule } = resolveCohortSchedule(
@@ -178,7 +223,7 @@ export function advanceCycleState(cycleState = {}, mapState = null, targetClockW
       override_count: 0,
       cohort_seats: cohort,
       active_schedule: schedule,
-      history: Array.isArray(cycleState.history) ? cycleState.history : [],
+      history,
     };
   } else {
     return {
@@ -206,7 +251,7 @@ export function resetOverrides(rewardsState, mapState = null, actor = '', now = 
   const overrides = Number(cycleState.override_count) || 0;
   const buyouts = Array.isArray(rewardsState.wartime_buyouts) ? rewardsState.wartime_buyouts : [];
   const same = ['downtime', 'week_1', 'week_2', 'week_3'].every((k) => before[k] === schedule[k]);
-  if (same && overrides === 0 && buyouts.length === 0) {
+  if (same && overrides === 0 && buyouts.length === 0 && !cycleState.next_round) {
     return { changed: false, before, after: schedule, overrides: 0, cancelled: 0 };
   }
 
@@ -221,8 +266,10 @@ export function resetOverrides(rewardsState, mapState = null, actor = '', now = 
     });
   }
   rewardsState.wartime_buyouts = [];
+  // An upcoming round's overrides go too: it becomes the wheel's plain next round again
+  const { next_round, ...rest } = cycleState;
   rewardsState.cycle_state = {
-    ...cycleState,
+    ...rest,
     macro_cycle: macroCycle,
     override_count: 0,
     cohort_seats: cohort,

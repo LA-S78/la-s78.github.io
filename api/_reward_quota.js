@@ -3,7 +3,7 @@
 // buyouts and the defending alliance's deductions included, the quota if the Kingdom War is won, and the safe
 // weekly reset of the rewards state. Helpers, not an endpoint.
 
-import { advanceCycleState } from './_rotation_schedule.js';
+import { advanceCycleState, sameRound } from './_rotation_schedule.js';
 import { sameTag } from './_alliances.js';
 
 /**
@@ -148,7 +148,10 @@ export function applySafeCycleReset(
   let preservedCount = 0;
 
   rewardsState.wartime_buyouts.forEach((buyout) => {
-    const inst = (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek));
+    // A buyout of the upcoming round (made during the Off-Week) waits for its own weeks
+    const inst = sameRound(buyout, rewardsState.cycle_state)
+      ? (buyout.installments || []).find((i) => Number(i.week) === Number(currentWeek))
+      : null;
     // Mark fulfilled if the alliance nominated their recipients for this week
     if (inst && inst.status === 'nominated') {
       inst.status = 'fulfilled';

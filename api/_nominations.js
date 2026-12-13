@@ -5,6 +5,7 @@
 
 import { getAllianceNominationQuota } from './_reward_quota.js';
 import { assignChests, chestCounts, rankedFromSlots } from './_nomination_assign.js';
+import { sameRound } from './_rotation_schedule.js';
 
 /**
  * Chests the King has ticked as handed out this period (rewards-data.json
@@ -114,6 +115,8 @@ export function buildNomination(tag, names, rewardsData, mapState, submittedAt, 
 export function recordBuyoutNominees(rewardsData, entry) {
   if (!entry.buyoutTicketId || !Array.isArray(rewardsData.wartime_buyouts)) return;
   const ticket = rewardsData.wartime_buyouts.find((b) => b.id === entry.buyoutTicketId);
+  // A buyout of the upcoming round (made during the Off-Week) waits for its own weeks
+  if (!sameRound(ticket, rewardsData.cycle_state)) return;
   const week = rewardsData.cycle_state?.current_week;
   const inst = ticket?.installments?.find((i) => Number(i.week) === Number(week));
   if (!inst) return;

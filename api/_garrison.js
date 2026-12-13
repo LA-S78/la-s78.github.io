@@ -13,7 +13,7 @@
 // Helpers, not an endpoint.
 
 import { DEFAULT_CALENDAR_CONFIG, describeRotation, getCycleState } from './_cycle_clock.js';
-import { resolveCohortSchedule } from './_rotation_schedule.js';
+import { resolveCohortSchedule, roundFor } from './_rotation_schedule.js';
 
 /**
  * @param {object} p
@@ -139,7 +139,8 @@ export function garrisonFromState({
 }) {
   const config = { ...DEFAULT_CALENDAR_CONFIG, ...calConfig };
   const status = getCycleState(new Date(now), config);
-  const cycleState = rewardsState?.cycle_state || {};
+  // The round this week belongs to (it starts on the Off-Week's Monday; roundFor)
+  const cycleState = roundFor(rewardsState?.cycle_state || {}, mapState, status.clockWeek);
   const plain = resolveCohortSchedule(
     Number(cycleState.macro_cycle) || 1,
     cycleState.cohort_seats,

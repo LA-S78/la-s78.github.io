@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { language, say } from './_messages.js';
 import { resolveMemberAllianceContext } from './_bot_roles.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState, getScheduleSlot } from './_cycle_clock.js';
+import { roundFor } from './_rotation_schedule.js';
 import { projectEvents, shownTitle, visibleEvents } from './_calendar_events.js';
 import EVENT_TYPES from './_event_types.js';
 import { getRewardPeriod } from './_reward_period.js';
@@ -280,7 +281,12 @@ export function cardUrl(origin, params, shown) {
  * the map's ranks), and the next rotation week.
  */
 export function capitolInfo(state, calConfig, alliances, rewardsState) {
-  const activeSchedule = rewardsState.cycle_state?.active_schedule || {};
+  // The round each week belongs to: a new one starts with its Off-Week, on Monday
+  // (api/_rotation_schedule.js roundFor)
+  const cycleState = rewardsState.cycle_state || {};
+  const roundOf = (clockWeek) =>
+    roundFor(cycleState, { alliances }, clockWeek).active_schedule || {};
+  const activeSchedule = roundOf(state.clockWeek);
   const scheduledTag = activeSchedule[state.scheduleSlot]?.trim();
   const holderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === state.capitolRank,
@@ -306,7 +312,7 @@ export function capitolInfo(state, calConfig, alliances, rewardsState) {
     ...getScheduleSlot(nextState.currentWeekNumber, calConfig),
     held: Boolean(nextState.kvkHeld),
   };
-  const nextScheduledTag = jumps ? null : activeSchedule[nextSlot.slotKey]?.trim();
+  const nextScheduledTag = jumps ? null : roundOf(nextState.clockWeek)[nextSlot.slotKey]?.trim();
   const nextHolderEntry = Object.entries(alliances).find(
     ([, data]) => parseInt(data.rank, 10) === nextWeekConfig?.capitol_rank,
   );
