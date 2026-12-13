@@ -125,7 +125,7 @@ api_nominate:
   sheet_link_needed: Incolla prima il link del foglio Google della tua alleanza.
   sheet_no_names: La scheda "{tab}" del foglio non ha nomi. Inserisci una settimana nel foglio (Strumenti Duello) per prima.
   link_invalid: Questo link non è valido o è scaduto.
-  token_invalid: Il token non è valido o è scaduto. Esegui /nominate di nuovo.
+  token_invalid: Il token non è valido o è scaduto. Esegui di nuovo /nominate.
   signed_out: Accedi con Discord (in alto a destra) per spuntare i forzieri.
   invalid_chest: Forziere non valido.
   no_period: Nessun periodo di ricompensa è aperto al momento.

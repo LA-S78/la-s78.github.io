@@ -66,7 +66,7 @@ dashboard:
   sign_in_button: Anmelden
   load_failed: Das Dashboard konnte nicht geladen werden. Prüfe deine Verbindung und aktualisiere die Seite. ({error})
   edit_dashboard: Dashboard bearbeiten
-  done_editing: "✓ Bearbeitung abgeschlossen"
+  done_editing: "✓ Bearbeitung beendet"
   add_chart: Diagramm oder Tabelle hinzufügen
   editor_label: Diagramm- oder Tabellen-Editor
   charts_label: Allianz-Diagramme und -Tabellen
@@ -225,14 +225,14 @@ chart_editor:
   type_progress: Fortschritt
   type_table: Tabelle
   title: Titel
-  title_example: z. B. Allianz-Duell Punktzahlen
+  title_example: z. B. Allianz-Duell-Ergebnisse
   note: Erklärung
   note_example: z. B. Mindestens 15M Duell-Punkte bis zum Reset am Freitag erforderlich
   who_sees: Wer kann dies sehen
   officers_only: Nur Offiziere (R4/R5)
   all_members: Alle Allianzmitglieder
   data: Daten
-  data_source: Woher die Daten stammen
+  data_source: Datenquelle
   paste: Tabelle einfügen
   link: Link zu Google Sheet / Doc
   paste_help: Kopiere die Zellen aus Google Sheets oder Excel (zuerst die Kopfzeile) und füge sie hier ein.
@@ -341,7 +341,7 @@ charts:
   target_reached: Ziel erreicht ✓
   done: "✓ Erledigt"
   reached_target: "{done} von {total} haben das Ziel erreicht"
-  search: Suchen…
+  search: Suche…
   search_label: Diese Tabelle durchsuchen
   matching: "{n} Treffer"
   show_all: Alle {n} anzeigen
@@ -883,7 +883,7 @@ alliance_planner:
   nap_alliances: "{n} NAP-Allianzen"
   planner_mode: Planungsmodus
   submit_plan: Plan einreichen
-  tag_placeholder: TAG (z.B. WLO)
+  tag_placeholder: TAG (z. B. WLO)
   name_placeholder: Vollständiger Allianzname
   add_contender: "+ Kandidaten hinzufügen"
   loading_standings: Lade Rangliste…
@@ -906,7 +906,7 @@ alliance_planner:
   leader_recruiter: Rekrutierer
   tracker_credit_before: Abzeichen und Zahlen vom
   external: Extern
-  revoke_nap: NAP entziehen
+  revoke_nap: NAP widerrufen
   grant_nap: NAP gewähren
   remove_alliance: Allianz entfernen
   academy_prompt: Wähle die Allianz aus, die als Akademie unter [{tag}] verknüpft werden soll.
@@ -1177,7 +1177,7 @@ image_review:
   done_approved: Genehmigt. Das Bild ist jetzt live und der Discord-Post wurde aktualisiert.
   done_rejected: Abgelehnt. Das Bild wurde gelöscht und der Discord-Post wurde aktualisiert.
 alliance_images:
-  title: Allianzbilder
+  title: Allianz-Bilder
   edit: Bilder bearbeiten
   done: "✓ Bearbeitung beendet"
   help: Füge ein Bild hinter die Capitol-Rotationskarte deiner Allianz und die Zeile der NAP-Ränge ein, sowie einen Rahmen für die Bilder deiner Mitglieder. Ein Verwalter prüft jedes Bild, bevor es jemand anderes sieht.
@@ -1220,8 +1220,8 @@ alliance_images:
   crop_title: Positioniere den {slot}
   crop_help: Ziehen zum Bewegen. Zoomen mit Gesten, Scrollen oder Schieberegler. Nur der Inhalt innerhalb des Rahmens wird gesendet.
   zoom: Zoom
-  preview_title: Wie es aussehen wird
-  preview_phone: Handy
+  preview_title: So wird es aussehen
+  preview_phone: Telefon
   preview_desktop: Desktop
   preview_week: Woche 1 Fr
   preview_loot: 2 Königstruhen
@@ -1360,13 +1360,13 @@ steward:
   online: Jetzt online
   last_seen: Zuletzt gesehen {when}
   shielded: Schild aktiv
-  might: Stärke
+  might: Macht
   kills: Kills
   sanctuary: Sanktuarium
   vip: VIP
   position: Position (X, Y)
   language: Sprache
-  ranks: 'Königreich-Ränge: #{might} Stärke · #{kills} Kills · #{heroes} Helden'
+  ranks: 'Königreich-Ränge: #{might} Macht · #{kills} Kills · #{heroes} Helden'
   history_title: Namen und Allianzen
   history_none: Keine früheren Namen oder Allianzen gefunden.
   seen_from: seit {when}
@@ -1380,7 +1380,7 @@ steward:
   mismatch_relink_help: Nur wenn {got} wirklich die Allianz ist, die die Seite meint (die erste Verknüpfung war falsch oder das Spiel hat die Nummer geändert). Ruhestand oder Umbenennung erfordern spätere Schritte.
   unfound: "{tag} wurde im Spiel nicht gefunden und wird daher nicht gemessen (Stats und Top-4-Rennen). Wenn sie ihr Tag im Spiel geändert hat, gib das neue ein und die Seite wird ihr folgen."
   unfound_now: Ihr Tag im Spiel jetzt
-  unfound_placeholder: z.B. Arch
+  unfound_placeholder: z. B. Arch
   unfound_link: Verknüpfen
   unfound_checking: Prüfe mit dem Spiel...
   unfound_left: "{left} von {max} Verknüpfungen heute übrig (jede fragt das Spiel einmal ab)"
@@ -1399,13 +1399,13 @@ steward:
   quota_used: heute verwendet
   quota_failed: Der Tracker konnte nicht erreicht werden.
   quota_as_of: Stand {when}
-  quota_none: Die Seite hat den Tracker heute noch nichts gefragt.
+  quota_none: Die Seite hat heute noch keine Anfragen an den Tracker gestellt.
   quota_resets: Startet erneut in {time}
   usage_title: Was sie verbraucht hat
   usage_automation: Automatisierung
   usage_automation_help: Täglicher Stats-Snapshot und Top-4-Rennen
   usage_alliance: Allianz-Tools
-  usage_alliance_help: Dashboards, Kader, Nominierungen
+  usage_alliance_help: Dashboards, Roster, Nominierungen
   usage_public: Öffentliche Seiten
   usage_public_help: Standings-Cards auf der Allianz-Seite
   usage_steward: Steward-Tools

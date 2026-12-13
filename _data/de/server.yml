@@ -133,7 +133,7 @@ api_nominate:
   king_only_tag: Nur die Allianz des Königs [{king}] (R4/R5) und Stewards können Truhen markieren.
   not_listed: "{name} steht nicht mehr auf der Liste von [{alliance}]. Aktualisiere die Seite."
   id_not_found: Kein Mitglied von [{alliance}] hat die Spieler-ID {id}. Überprüfe die Nummer oder gib den Namen ein.
-  ids_unavailable: Spieler-IDs können momentan nicht abgerufen werden ({id}). Gib stattdessen den Namen ein.
+  ids_unavailable: Spieler-IDs können derzeit nicht abgerufen werden ({id}). Gib stattdessen den Namen ein.
   listed_twice: "{name} steht doppelt auf der Liste."
   save_failed: 'Speichern fehlgeschlagen: {reason}'
 api_register:
@@ -161,25 +161,25 @@ api_register:
 api_alliance_images:
   frame_png: Ein Avatar-Rahmen muss ein PNG mit transparentem Hintergrund sein (ein JPEG würde die Bilder deiner Mitglieder verdecken).
   not_set_up: Allianz-Bilder sind auf dem Server noch nicht eingerichtet.
-  failed: Beim Allianz-Bild ist etwas schiefgelaufen. Bitte versuche es erneut.
+  failed: Etwas ist mit dem Allianz-Bild schiefgelaufen. Bitte versuche es erneut.
   bad_image: Diese Datei ist kein Bild, das die Seite verwenden kann. Bitte verwende das Upload-Formular.
   too_big: Das Bild ist zu groß (über {kb} KB). Bitte verwende das Upload-Formular, das es verkleinert.
   wrong_size: Das Bild muss exakt {width}×{height} Pixel groß sein. Bitte verwende das Upload-Formular.
-  has_metadata: Das Bild enthält noch versteckte Daten (wie Aufnahmeort). Bitte verwende das Upload-Formular, das diese entfernt.
+  has_metadata: Das Bild enthält noch versteckte Daten (z. B. wo ein Foto aufgenommen wurde). Bitte verwende das Upload-Formular, das diese entfernt.
   leaders_only: Nur R4- und R5-Anführer können Allianz-Bilder senden.
   own_alliance_only: Du kannst nur Bilder für deine eigene Allianz senden.
   unknown_alliance: Diese Allianz ist nicht im NAP.
-  daily_limit: 'Tägliches Limit erreicht: {max} Bilder pro Allianz pro 24 Stunden. Du kannst das nächste nach {when} senden.'
+  daily_limit: 'Tageslimit erreicht: {max} Bilder pro Allianz alle 24 Stunden. Du kannst das nächste nach {when} senden.'
   post_failed: Das Bild konnte nicht an die Stewards auf Discord gesendet werden. Bitte versuche es später erneut.
-  sent: Zur Überprüfung an die Stewards gesendet. Es erscheint, sobald es freigegeben wurde.
-  saved_live: 'Gespeichert: Das Bild ist jetzt live.'
+  sent: An die Stewards zur Überprüfung gesendet. Es erscheint, sobald es genehmigt wurde.
+  saved_live: 'Gespeichert: das Bild ist jetzt live.'
   stewards_only: Nur Stewards können Allianz-Bilder überprüfen.
-  not_found: Dieses Bild wurde nicht gefunden. Es könnte abgelaufen sein.
+  not_found: Dieses Bild wurde nicht gefunden. Es ist möglicherweise abgelaufen.
   already_decided: Dieses Bild wurde bereits überprüft (oder durch ein neueres ersetzt).
-  approved: 'Freigegeben: Das Bild ist jetzt live.'
-  rejected: 'Abgelehnt: Das Bild wurde gelöscht.'
-  remove_not_allowed: Nur der R5 der Allianz oder ein Steward kann Bilder entfernen.
-  nothing_to_remove: Es gibt dort kein Bild zum Entfernen.
+  approved: 'Genehmigt: das Bild ist jetzt live.'
+  rejected: 'Abgelehnt: das Bild wurde gelöscht.'
+  remove_not_allowed: Nur der R5 der Allianz oder ein Steward kann dessen Bilder entfernen.
+  nothing_to_remove: Da ist kein Bild zum Entfernen.
   removed: Bild entfernt.
 api_proposals:
   login_required: Bitte logge dich erneut mit Discord ein, um Vorschläge zu senden.

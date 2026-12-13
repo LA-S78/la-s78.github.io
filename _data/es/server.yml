@@ -38,7 +38,7 @@ api_dashboard:
   player_unavailable: No se pudo contactar con el juego. Inténtalo de nuevo en unos minutos.
   positions_leaders_only: Solo los R4 y R5 de tu alianza (y los Stewards) pueden ver a los miembros en el mapa.
   positions_unavailable: Las posiciones de los miembros no se pueden cargar en este momento. Inténtalo de nuevo en unos minutos.
-  links_used: Los enlaces de alianza de hoy se han agotado. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  links_used: Los enlaces de alianza de hoy se han agotado. Se reinician en el reinicio diario (00:00 GT).
   relink_none: Ya no hay nada que volver a vincular para esa alianza.
   link_bad: Elige una alianza y escribe la etiqueta que usa en el juego actualmente.
   link_same: Esa es la etiqueta que el sitio ya utiliza.
@@ -46,7 +46,7 @@ api_dashboard:
   link_not_found: El juego no tiene ninguna alianza etiquetada como {tag} (la capitalización importa).
   positions_used: Las actualizaciones del mapa de hoy se han agotado. Se reinician en el reinicio diario (00:00 GT).
   positions_wait: El mapa se actualizó hace un momento. Inténtalo de nuevo en {minutes} min.
-  refresh_limit: No quedan actualizaciones de lista hoy. Comienzan de nuevo en el reinicio diario (00:00 GT).
+  refresh_limit: No quedan actualizaciones de lista hoy. Se reinician en el reinicio diario (00:00 GT).
   refresh_wait: La lista se actualizó hace un momento. Inténtalo de nuevo en {n} min.
   refresh_failed: No se pudo contactar con el juego. Inténtalo de nuevo en unos minutos.
   signed_out: Inicia sesión con Discord (arriba a la derecha) para ver el panel de tu alianza.
@@ -126,7 +126,7 @@ api_nominate:
   sheet_no_names: La pestaña "{tab}" de la hoja no tiene nombres. Empuja una semana en la hoja (Duelo de Alianzas) primero.
   link_invalid: Este enlace no es válido o ha caducado.
   token_invalid: El token no es válido o ha caducado. Ejecuta /nominate de nuevo.
-  signed_out: Inicia sesión con Discord (arriba a la derecha) para marcar los cofres.
+  signed_out: Inicia sesión con Discord (arriba a la derecha) para marcar cofres.
   invalid_chest: Cofre no válido.
   no_period: No hay ningún periodo de recompensas abierto en este momento.
   king_only: Solo la alianza del Rey (R4/R5) y los Administradores pueden marcar cofres.
@@ -159,8 +159,8 @@ api_register:
   alert_role_missing: El rol de alerta predeterminado ({id}) no es un rol en "{server}". Copia su ID de nuevo, o déjalo vacío para @everyone.
   role_not_found: Todavía ningún rol en "{server}" coincide con "{role}"; funcionará cuando exista uno.
 api_alliance_images:
-  frame_png: Un marco de avatar debe ser un PNG con fondo transparente (un JPEG cubriría las fotos de tus miembros).
-  not_set_up: Las imágenes de alianza aún no están configuradas en el servidor.
+  frame_png: El marco del avatar debe ser un PNG con fondo transparente (un JPEG cubriría las fotos de tus miembros).
+  not_set_up: Las imágenes de la alianza aún no están configuradas en el servidor.
   failed: Algo salió mal con la imagen de la alianza. Por favor, inténtalo de nuevo.
   bad_image: Ese archivo no es una imagen que el sitio pueda usar. Por favor, utiliza el formulario de carga.
   too_big: La imagen es demasiado grande (más de {kb} KB). Por favor, utiliza el formulario de carga, que la reduce.
@@ -172,14 +172,14 @@ api_alliance_images:
   daily_limit: 'Límite diario alcanzado: {max} imágenes por alianza cada 24 horas. Puedes enviar la siguiente después de {when}.'
   post_failed: No se pudo enviar la imagen a los Stewards en Discord. Por favor, inténtalo de nuevo más tarde.
   sent: Enviado a los Stewards para su revisión. Aparecerá una vez aprobado.
-  saved_live: 'Guardado: la imagen ya está activa.'
-  stewards_only: Solo los Stewards pueden revisar las imágenes de alianza.
-  not_found: Esa imagen no se encontró. Puede haber caducado.
+  saved_live: 'Guardado: la imagen está activa ahora.'
+  stewards_only: Solo los Stewards pueden revisar las imágenes de la alianza.
+  not_found: Esa imagen no fue encontrada. Puede haber caducado.
   already_decided: Esa imagen ya ha sido revisada (o reemplazada por una más reciente).
-  approved: 'Aprobado: la imagen ya está activa.'
+  approved: 'Aprobado: la imagen está ahora activa.'
   rejected: 'Rechazado: la imagen fue eliminada.'
   remove_not_allowed: Solo el R5 de la alianza o un Steward puede eliminar sus imágenes.
-  nothing_to_remove: No hay ninguna imagen allí para eliminar.
+  nothing_to_remove: No hay ninguna imagen ahí para eliminar.
   removed: Imagen eliminada.
 api_proposals:
   login_required: Por favor, inicia sesión con Discord de nuevo para enviar propuestas.

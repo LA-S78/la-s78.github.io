@@ -64,7 +64,7 @@ dashboard:
   sign_in_title: Accedi per visualizzare la dashboard della tua alleanza.
   sign_in_help: Usa {sign_in} in alto a destra (Discord). La tua alleanza viene trovata tramite il tuo ruolo NAP sul server.
   sign_in_button: Accedi
-  load_failed: Impossibile caricare il dashboard. Controlla la connessione e aggiorna. ({error})
+  load_failed: Impossibile caricare la dashboard. Controlla la connessione e aggiorna. ({error})
   edit_dashboard: Modifica Dashboard
   done_editing: "✓ Modifica completata"
   add_chart: Aggiungi un grafico o una tabella
@@ -235,7 +235,7 @@ chart_editor:
   data_source: Origine dei dati
   paste: Incolla una tabella
   link: Link Google Sheet / Doc
-  paste_help: Copia le celle da Google Sheets o Excel (prima la riga dell'intestazione) e incollale qui.
+  paste_help: Copia le celle da Google Sheets o Excel (prima la riga di intestazione) e incollale qui.
   tab_name: Nome scheda (opzionale)
   tab: Scheda
   order: Ordine
@@ -262,7 +262,7 @@ chart_editor:
   compare_line: Consenti ai visualizzatori di confrontare le linee di due nomi (o un nome con i primi/ultimi 5 di ogni settimana, o la sua media)
   grid_help: 'Trascina sulla tabella per selezionarla (su telefono: tocca un angolo, poi quello opposto). La prima riga è l''intestazione. Poi tocca la lettera di una colonna per impostarla come etichette, o una colonna numerica.'
   grid_tap_second: Ora tocca l'angolo opposto della tabella.
-  grid_mode: Cliccare sulla lettera di una colonna imposta
+  grid_mode: Cliccare una lettera di colonna imposta
   grid_labels: Etichette
   grid_numbers: Numeri
   grid_more: Qui vengono mostrate solo le prime 200 righe e 60 colonne; un intervallo può estendersi oltre.
@@ -279,7 +279,7 @@ chart_editor:
   rows_other: "{n} righe"
   columns_one: "{n} colonna"
   columns_other: "{n} colonne"
-  at_most_500: "(al massimo 500)"
+  at_most_500: "(massimo 500)"
   labels: Nomi (etichette)
   numbers_to_show: Numeri da mostrare
   labels_swapped: Nomi (una linea o barra ciascuno)
@@ -336,7 +336,7 @@ charts:
   total: Totale
   total_value: 'Totale: {value}'
   share_of_all: "{value} · {share} del totale"
-  value_of_target: "{value} su {target}"
+  value_of_target: "{value} di {target}"
   to_go: 'Mancano: {value}'
   target_reached: Obiettivo raggiunto ✓
   done: "✓ Fatto"
@@ -881,8 +881,8 @@ alliance_planner:
   roster: 'Elenco NAP:'
   roster_loading: "-- Alleanze"
   nap_alliances: "{n} Alleanze NAP"
-  planner_mode: Modalità pianificatore
-  submit_plan: Invia piano
+  planner_mode: Modalità Pianificatore
+  submit_plan: Invia Piano
   tag_placeholder: TAG (es. WLO)
   name_placeholder: Nome completo alleanza
   add_contender: "+ Aggiungi contendente"
@@ -921,10 +921,10 @@ alliance_planner:
   diff_rank: "{tag}: Rango {from} ➔ {to}"
   diff_academy: "{tag}: Assegnata come Accademia di {parent}"
   diff_nap: "{tag}: Stato NAP {status}"
-  nap_status_protected: Protetto
+  nap_status_protected: Protetta
   nap_status_revoked: Revocato
   diff_color: "{tag}: Colore aggiornato a {color}"
-  diff_added: "{added}: Grado #{rank} ({name})"
+  diff_added: "{added}: Rango #{rank} ({name})"
   added_tag: Aggiunto [{tag}]
   diff_removed: "{removed} dalle posizioni"
   removed_tag: Rimosso [{tag}]
@@ -1335,7 +1335,7 @@ steward:
   retire_button: Ritira
   retire_confirm: Ritirare [{tag}]? Viene conservata con la sua cronologia (alleanze ritirate, sotto) e può essere ripristinata.
   retired_title: Alleanze ritirate ({n})
-  unretire_button: Riporta
+  unretire_button: Ripristina
   roster_saved: Salvato.
   newtag: "{tag} è nuovo sulla mappa. È un'alleanza che il sito conosceva già, rinominata o tornata sulla mappa? Finché non rispondi, inizierà senza alcuno dei suoi dati e ai membri della vecchia alleanza verrà chiesto di accedere nuovamente."
   newtag_same: 'Stessa alleanza di:'
@@ -1358,7 +1358,7 @@ steward:
   no_alliance: Nessuna alleanza
   server: Server {n}
   online: Online ora
-  last_seen: Ultima vista {when}
+  last_seen: Visto l'ultima volta {when}
   shielded: Scudo attivo
   might: Potenza
   kills: Uccisioni

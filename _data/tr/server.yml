@@ -65,8 +65,8 @@ api_dashboard:
   no_rank: "[{tag}] sıralamada yer almıyor."
   choose_type: Bir grafik veya tablo türü seçin.
   title_needed: Grafiğe veya tabloya bir başlık verin.
-  too_many_columns: En fazla {max} sütun olabilir (bu tabloda {count} adet var).
-  too_many_rows: En fazla {max} satır olabilir (bu tabloda {count} adet var).
+  too_many_columns: En fazla {max} sütun (bu tabloda {count} adet var).
+  too_many_rows: En fazla {max} satır (bu tabloda {count} adet var).
   column_name: Sütun {n}
   paste_first: Önce bir tablo yapıştırın (bir başlık satırı ve ardından veriler).
   no_data_rows: Tablonun başlık satırının altında veri satırı yok.

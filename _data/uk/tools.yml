@@ -232,10 +232,10 @@ chart_editor:
   officers_only: Тільки офіцери (R4/R5)
   all_members: Усі члени альянсу
   data: Дані
-  data_source: Звідки беруться дані
+  data_source: Звідки надходять дані
   paste: Вставити таблицю
-  link: Посилання на Google Sheet / Doc
-  paste_help: Скопіюйте комірки з Google Sheets або Excel (спочатку рядок заголовків) і вставте їх сюди.
+  link: Посилання на Google Таблицю / Документ
+  paste_help: Скопіюйте клітинки з Google Таблиць або Excel (спочатку рядок заголовка) і вставте їх сюди.
   tab_name: Назва вкладки (необов'язково)
   tab: Вкладка
   order: Порядок
@@ -293,7 +293,7 @@ chart_editor:
   rows_count: Обрано {n} з 6
   columns_along: Стовпці вздовж низу (у порядку таблиці)
   numbers: Числа
-  several_columns: Кілька стовпців із числами
+  several_columns: Кілька стовпців з числами
   side_by_side: Поруч
   stacked_totals: 'З накопиченням: загальні значення'
   stacked_percent: 'З накопиченням: кожен стовпчик до 100%'
@@ -337,7 +337,7 @@ charts:
   value: Значення
   total: Разом
   total_value: 'Разом: {value}'
-  share_of_all: "{value} · {share} від загальної кількості"
+  share_of_all: "{value} · {share} від усього"
   value_of_target: "{value} з {target}"
   to_go: 'Залишилось: {value}'
   target_reached: Ціль досягнуто ✓
@@ -891,15 +891,15 @@ event_presets:
 alliance_planner:
   roster: 'Склад NAP:'
   roster_loading: "-- Альянси"
-  nap_alliances: "{n} Альянсів у NAP"
+  nap_alliances: "{n} альянсів NAP"
   planner_mode: Режим планувальника
   submit_plan: Надіслати план
   tag_placeholder: ТЕГ (наприклад, WLO)
   name_placeholder: Повна назва альянсу
   add_contender: "+ Додати претендента"
-  loading_standings: Завантаження турнірної таблиці...
+  loading_standings: Завантаження турнірної таблиці…
   standings_failed: Не вдалося завантажити турнірну таблицю.
-  protected_academy: Академія під захистом
+  protected_academy: Захищена академія
   change_color: Змінити колір [{tag}]
   academy_of: Академія [{tag}]
   formerly: раніше [{tag}]
@@ -1241,7 +1241,7 @@ alliance_images:
   preview_status: Під захистом NAP
   send: Надіслати на перевірку
   save_live: Зберегти (активувати)
-  sending: Надсилання...
+  sending: Надсилання…
   cancel: Скасувати
   sent: Надіслано. Розпорядник перевірить його; воно з'явиться після схвалення.
   not_image: Це не зображення, яке браузер може відкрити. Спробуйте JPEG або PNG.
@@ -1383,7 +1383,7 @@ steward:
   language: Мова
   ranks: 'Ранги Королівства: #{might} Могутність · #{kills} Вбивства · #{heroes} Герої'
   history_title: Імена та альянси
-  history_none: Раніше не бачили інших імен чи альянсів.
+  history_none: Попередніх імен чи альянсів не знайдено.
   seen_from: з {when}
   first_seen: Вперше помічено трекером {when}.
   renamed: "{old} тепер називається {now} у грі. Його все ще вимірюють (Статистика та гонка Top 4) за номером у грі, але сайт досі називає його {old}."
@@ -1422,7 +1422,7 @@ steward:
   usage_alliance: Інструменти альянсу
   usage_alliance_help: Панелі керування, список учасників, номінації
   usage_public: Публічні сторінки
-  usage_public_help: Картки позицій на сторінці Альянсу
+  usage_public_help: Картки турнірної таблиці на сторінці Альянсу
   usage_steward: Інструменти Стюарда
   usage_steward_help: Пошук гравців, оновлення карти та перевірка використання
   usage_migration: Інструмент міграції

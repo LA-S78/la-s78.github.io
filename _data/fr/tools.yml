@@ -318,7 +318,7 @@ chart_editor:
   highlight_where: Surligner les lignes où
   no_highlight: "(aucun surlignage)"
   at_least: est au moins
-  at_least_example: 'ex. : 300M'
+  at_least_example: ex. 300M
 charts:
   column: Colonne {n}
   no_numbers: Aucun chiffre à représenter dans la colonne choisie.
@@ -338,9 +338,9 @@ charts:
   share_of_all: "{value} · {share} du total"
   value_of_target: "{value} sur {target}"
   to_go: 'Restant : {value}'
-  target_reached: Cible atteinte ✓
+  target_reached: Objectif atteint ✓
   done: "✓ Fait"
-  reached_target: "{done} sur {total} ont atteint la cible"
+  reached_target: "{done} sur {total} ont atteint l'objectif"
   search: Rechercher…
   search_label: Rechercher dans ce tableau
   matching: "{n} correspondances"
@@ -892,7 +892,7 @@ alliance_planner:
   change_color: Changer la couleur de [{tag}]
   academy_of: Académie de [{tag}]
   formerly: anciennement [{tag}]
-  link_academy: "+ Lier une Académie"
+  link_academy: "+ Lier une académie"
   nap_protected: NAP Protégé
   show_details: Afficher les détails
   hide_details: Masquer les détails
@@ -1401,7 +1401,7 @@ steward:
   quota_as_of: Au {when}
   quota_none: Le site n'a encore rien demandé au tracker aujourd'hui.
   quota_resets: Réinitialisation dans {time}
-  usage_title: Utilisation des ressources
+  usage_title: Utilisation
   usage_automation: Automatisation
   usage_automation_help: Instantané quotidien des Stats et course au Top 4
   usage_alliance: Outils d'alliance
@@ -1413,7 +1413,7 @@ steward:
   usage_migration: Outil de migration
   usage_migration_help: Candidatures et recherches de liste noire
   usage_other: Autre
-  usage_other_help: Tout élément non étiqueté
+  usage_other_help: Tout ce qui n'est pas étiqueté
   usage_unrecorded: Non enregistré
   usage_unrecorded_help: Compté par le tracker, pas encore sauvegardé ici (chaque serveur enregistre toutes les quelques minutes)
   usage_none: Aucune requête notée pour aujourd'hui.

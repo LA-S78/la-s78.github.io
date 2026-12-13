@@ -62,7 +62,7 @@ dashboard:
   view_leader: Vista de Liderazgo
   view_member: Vista de miembro
   sign_in_title: Inicia sesión para ver el panel de tu alianza.
-  sign_in_help: Usa {sign_in} en la parte superior derecha (Discord). Tu alianza se encuentra mediante tu rol de servidor NAP.
+  sign_in_help: Usa {sign_in} en la parte superior derecha (Discord). Tu alianza se encuentra a partir de tu rol de servidor NAP.
   sign_in_button: Iniciar sesión
   load_failed: No se pudo cargar el panel. Comprueba tu conexión y actualiza. ({error})
   edit_dashboard: Editar panel
@@ -232,7 +232,7 @@ chart_editor:
   officers_only: Solo oficiales (R4/R5)
   all_members: Todos los miembros de la alianza
   data: Datos
-  data_source: Origen de los datos
+  data_source: De dónde provienen los datos
   paste: Pegar una tabla
   link: Enlace de Google Sheet / Doc
   paste_help: Copia las celdas de Google Sheets o Excel (primero la fila de encabezado) y pégalas aquí.
@@ -246,7 +246,7 @@ chart_editor:
   limit: Mostrar
   limit_all: Todos
   tabs_on: Mismo rango de varias pestañas (una pestaña por semana, por ejemplo)
-  tabs_pattern: Nombres de pestaña como
+  tabs_pattern: Nombres de pestañas como
   tabs_count: Pestañas más recientes a leer
   tabs_match: "{n} pestañas coinciden: {names}."
   tabs_reads: Lee las {n} más recientes, desde {oldest} hasta {newest}.
@@ -268,7 +268,7 @@ chart_editor:
   grid_more: Aquí solo se muestran las primeras 200 filas y 60 columnas; un rango puede ser mayor.
   range: Rango, p. ej. A1:D20 (opcional)
   doc_table: Qué tabla en el Doc (1, 2…)
-  load: "⤓ Cargar de Google"
+  load: "⤓ Cargar desde Google"
   loading: "⤓ Cargando…"
   link_help: 'Sheets: Compartir → “Cualquier persona con el enlace puede ver” (o Archivo → Compartir → Publicar en la web). Docs: Archivo → Compartir → Publicar en la web. “Sincronizar ahora” en la tarjeta recupera los números más recientes más tarde.'
   load_first: Carga la hoja primero (⤓ Cargar desde Google).
@@ -283,7 +283,7 @@ chart_editor:
   labels: Nombres (etiquetas)
   numbers_to_show: Números a mostrar
   labels_swapped: Nombres (una línea o barra cada uno)
-  swap_line: "⇄ Intercambiar filas y columnas: una línea por fila, las columnas en la parte inferior"
+  swap_line: "⇄ Intercambiar filas y columnas: una línea por fila, las columnas a lo largo de la parte inferior"
   swap_bar: "⇄ Intercambiar filas y columnas: las columnas como barras, un color por fila"
   swap_help: 'Para hojas con una fila por jugador y una columna por semana: activa esto para seguir a los jugadores a lo largo de las semanas.'
   rows_to_draw: Filas a dibujar (hasta 6)
@@ -293,10 +293,10 @@ chart_editor:
   numbers: Números
   several_columns: Varias columnas numéricas
   side_by_side: Lado a lado
-  stacked_totals: 'Apiladas: totales'
-  stacked_percent: 'Apiladas: cada barra al 100%'
+  stacked_totals: 'Apilado: totales'
+  stacked_percent: 'Apilado: cada barra al 100%'
   vertical: Barras verticales
-  vertical_leaderboard: Barras verticales (en lugar de una clasificación)
+  vertical_leaderboard: Barras verticales (en lugar de una tabla de clasificación)
   traffic_columns: 'Rojo → amarillo → verde (bajo → alto): primera columna roja, última verde'
   traffic_size: 'Rojo → amarillo → verde (bajo → alto): por rango, el mejor en verde'
   traffic_reverse: 'Invertir: bajo es bueno (verde), alto es malo (rojo)'
@@ -341,7 +341,7 @@ charts:
   target_reached: Objetivo alcanzado ✓
   done: "✓ Hecho"
   reached_target: "{done} de {total} alcanzaron el objetivo"
-  search: Buscar...
+  search: Buscar…
   search_label: Buscar en esta tabla
   matching: "{n} coincidente"
   show_all: Mostrar todos los {n}
@@ -359,7 +359,7 @@ charts:
   view_total: Total de {n} pestañas
   view_chart: Gráfico
   view_compare: Comparar
-  search_names: Escribe un nombre...
+  search_names: Escribe un nombre…
   no_match: No hay nombres que coincidan.
   view_tab: Pestaña a mostrar
   compare_first: Primer nombre
@@ -882,14 +882,14 @@ alliance_planner:
   roster_loading: "-- Alianzas"
   nap_alliances: "{n} Alianzas NAP"
   planner_mode: Modo Planificador
-  submit_plan: Enviar Plan
+  submit_plan: Enviar plan
   tag_placeholder: TAG (ej. WLO)
   name_placeholder: Nombre completo de la alianza
   add_contender: "+ Añadir contendiente"
   loading_standings: Cargando la clasificación…
   standings_failed: No se pudo cargar la clasificación.
-  protected_academy: Academia Protegida
-  change_color: Cambiar Color de [{tag}]
+  protected_academy: Academia protegida
+  change_color: Cambiar color de [{tag}]
   academy_of: Academia de [{tag}]
   formerly: anteriormente [{tag}]
   link_academy: "+ Vincular academia"
@@ -921,8 +921,8 @@ alliance_planner:
   diff_rank: "{tag}: Rango {from} ➔ {to}"
   diff_academy: "{tag}: Asignada como Academia de {parent}"
   diff_nap: "{tag}: Estado NAP {status}"
-  nap_status_protected: Protegida
-  nap_status_revoked: Revocada
+  nap_status_protected: Protegido
+  nap_status_revoked: Revocado
   diff_color: "{tag}: Color actualizado a {color}"
   diff_added: "{added}: Rango #{rank} ({name})"
   added_tag: Añadido [{tag}]
@@ -1177,7 +1177,7 @@ image_review:
   done_approved: Aprobado. La imagen ya está activa y la publicación de Discord ha sido actualizada.
   done_rejected: Rechazado. La imagen fue eliminada y la publicación de Discord ha sido actualizada.
 alliance_images:
-  title: Imágenes de la Alianza
+  title: Imágenes de la alianza
   edit: Editar imágenes
   done: "✓ Edición terminada"
   help: Añade una imagen detrás de la tarjeta de Rotación del Capitolio de tu alianza y la fila de Rangos NAP, y un marco para las fotos de tus miembros. Un Administrador revisa cada una antes de que alguien más la vea.
@@ -1223,7 +1223,7 @@ alliance_images:
   preview_title: Cómo se verá
   preview_phone: Teléfono
   preview_desktop: Escritorio
-  preview_week: Viernes de Semana 1
+  preview_week: Semana 1 Vie
   preview_loot: 2 Cofres del Rey
   preview_status: NAP Protegido
   send: Enviar para revisión
@@ -1318,8 +1318,8 @@ steward:
   roster_retired: retirado
   rename_help: Cambiar el nombre actualiza la etiqueta en todas partes (su historial, eventos, imágenes, paneles y Stats se mantienen). Las páginas públicas muestran "anteriormente [OLD]" durante 30 días.
   roster_was: era [{tag}] hasta el {until}
-  rename_placeholder: Nuevo tag
-  tag_label: Tag
+  rename_placeholder: Nueva etiqueta
+  tag_label: Etiqueta
   name_label: Nombre
   name_button: Guardar nombre
   name_saved: Nombre guardado.
@@ -1335,7 +1335,7 @@ steward:
   retire_button: Retirar
   retire_confirm: "¿Retirar [{tag}]? Se mantiene con su historial (alianzas retiradas, abajo) y se puede recuperar."
   retired_title: Alianzas retiradas ({n})
-  unretire_button: Traer de vuelta
+  unretire_button: Recuperar
   roster_saved: Guardado.
   newtag: "{tag} es nueva en el mapa. ¿Es una alianza que el sitio ya conocía, renombrada o de vuelta en el mapa? Hasta que no respondas, no tendrá ninguno de sus datos y se pedirá a los miembros de la antigua alianza que vuelvan a iniciar sesión."
   newtag_same: 'Misma alianza que:'
@@ -1366,7 +1366,7 @@ steward:
   vip: VIP
   position: Posición (X, Y)
   language: Idioma
-  ranks: 'Rangos del reino: #{might} Poder · #{kills} bajas · #{heroes} héroes'
+  ranks: 'Rangos del Reino: #{might} Poder · #{kills} bajas · #{heroes} héroes'
   history_title: Nombres y alianzas
   history_none: No se han visto nombres o alianzas anteriores.
   seen_from: desde {when}
