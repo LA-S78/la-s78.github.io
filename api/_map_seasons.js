@@ -10,6 +10,8 @@
 import { SERVER } from './_server.js';
 
 export const SEASONS_FILE = 'map-seasons.json';
+/** A Season 2 square's ID (_data/cities_s2.yml): its changes are the Season 2 plan's. */
+export const SEASON2_SQUARE = /^S2_[A-M](?:[1-9]|1[0-3])$/;
 /** The highest server number accepted (the game's servers are numbered from 1). */
 const MAX_SERVER = 99999;
 

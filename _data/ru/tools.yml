@@ -1131,7 +1131,6 @@ map_planner:
   season_label: 'Карта:'
   season_1: Сезон 1
   season_2: Сезон 2
-  s2_no_planner: Планирование для карты 2-го сезона появится скоро
   no_changes: В черновике плана нет изменений.
   proposal_title: Отправить предложение по территории карты
 proposals:

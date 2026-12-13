@@ -185,6 +185,7 @@ export default async function handler(req, res) {
           season: seasonsView(gistJson(gist, SEASONS_FILE, {})),
           alliances: cleanAlliances,
           territory_ownership: mapState.territory_ownership || {},
+          season2_ownership: mapState.season2_ownership || {},
           revision: mapState.revision || 'initial',
           lastUpdated: mapState.lastUpdated || null,
         });
@@ -331,6 +332,7 @@ export default async function handler(req, res) {
             alliances: cleanAlliances,
             alliance_images: allianceImages,
             territory_ownership: mapState.territory_ownership || {},
+            season2_ownership: mapState.season2_ownership || {},
             blacklist,
             revision: mapState.revision || 'initial',
             lastUpdated: mapState.lastUpdated || null,

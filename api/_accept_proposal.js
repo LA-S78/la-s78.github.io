@@ -25,6 +25,7 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
 import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
+import { SEASON2_SQUARE } from './_map_seasons.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
 import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
 import { DONE_FILE, withoutDone } from './_daily_done.js';
@@ -101,10 +102,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             currentState.territory_ownership = {};
           }
 
-          // A change made before a rename names the old tag: the alliance's tag now (step 7)
+          // A change made before a rename names the old tag: the alliance's tag now (step 7).
+          // Season 2's squares (S2_A1 … S2_M13) are the shared Season 2 plan's.
           const register = readRegister(gist);
           Object.entries(changes).forEach(([cityId, change]) => {
-            currentState.territory_ownership[cityId] = {
+            const key = SEASON2_SQUARE.test(cityId) ? 'season2_ownership' : 'territory_ownership';
+            if (!currentState[key] || typeof currentState[key] !== 'object') currentState[key] = {};
+            currentState[key][cityId] = {
               owner: currentTagFor(register, change.to),
               updatedAt: new Date().toISOString(),
             };
@@ -124,10 +128,12 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           };
         });
 
-        // Pre-warm Edge CDN for all 3 perspectives (capped to 1.8s timeout)
+        // Pre-warm Edge CDN for all 3 perspectives (capped to 1.8s timeout), of the map the
+        // changes were on (/map asks for its season: api/_bot_map.js)
+        const season = Object.keys(changes).some((id) => SEASON2_SQUARE.test(id)) ? 2 : 1;
         await Promise.allSettled(
           ['level', 'alliance', 'resource'].map((view) =>
-            fetch(`${baseUrl}/api/map-image?view=${view}&v=${revision}&ext=.png`, {
+            fetch(`${baseUrl}/api/map-image?view=${view}&season=${season}&v=${revision}&ext=.png`, {
               headers: { 'User-Agent': 'WarRoom-Prewarmer' },
               signal: AbortSignal.timeout(1800),
             }),

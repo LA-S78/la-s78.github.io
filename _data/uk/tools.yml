@@ -1131,7 +1131,6 @@ map_planner:
   season_label: 'Карта:'
   season_1: Сезон 1
   season_2: Сезон 2
-  s2_no_planner: Планування на карті Сезону 2 незабаром
   no_changes: У вашому чернетковому плані не виявлено змін.
   proposal_title: Надіслати пропозицію щодо території на карті
 proposals:

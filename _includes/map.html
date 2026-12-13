@@ -142,7 +142,7 @@
   // The season's map: ?season=1|2 in the address; else the one last chosen on this device
   // (la_map_season), while our server is still on the map it was on then (la_map_season_base);
   // else our server's map (la_map_server_season, kept by js/map.js from the live data; Season 1
-  // until it knows). A shared plan (?plan=) is Season 1's; another server's map (?mig=) is
+  // until it knows). A shared plan (?plan=) is for its squares' map; another server's map (?mig=) is
   // Season 1's until js/map-members.js knows that server's (it then adds ?season=). The map's
   // box as written in the page is kept (MAP_PRISTINE) so the switch can draw it afresh.
   window.pickMapSeason = function (box, season) {
@@ -172,7 +172,8 @@
       if (localStorage.getItem('la_map_season_base') === ours) pick = localStorage.getItem('la_map_season');
     } catch (e) {}
     var season = asked === '1' || asked === '2' ? asked : pick || ours;
-    if (params.has('plan')) season = '1';
+    // A shared plan is for the map its squares are on
+    if (params.has('plan')) season = /(^|,)S2_/.test(params.get('plan') || '') ? '2' : '1';
     else if (params.has('mig') && asked !== '2') season = '1';
     season = season === '2' ? '2' : '1';
     // Turbo's copy of the page (the back button) has the map as it was left: start from the

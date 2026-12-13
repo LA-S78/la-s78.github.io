@@ -7,7 +7,21 @@ import rawSvg from './_map_svg.js';
 import centroids from './_centroids.js';
 import fontBase64 from './_font_data.js';
 import rawCitiesData from './_cities_data.js';
+import rawS2Svg from './_map_s2_svg.js';
+import s2Squares from './_cities_s2_data.js';
 import { readGist, gistJson } from './_gist.js';
+import { SEASONS_FILE, seasonOf } from './_map_seasons.js';
+import { SERVER } from './_server.js';
+
+// Season 2's map (owner, 2026-12-13): ?season=2, or our server's map when not asked. Its
+// squares' middles come from the picture itself (tools/season2-map/draw.mjs draws each as
+// "M x y h w v h …"), so they never go out of step with it.
+const S2_CENTERS = {};
+for (const [, id, x, y, w, h] of String(rawS2Svg || '').matchAll(
+  /<path id="(S2_[A-M]\d+)" d="M ([\d.]+) ([\d.]+) h ([\d.]+) v ([\d.]+)/g,
+)) {
+  S2_CENTERS[id] = { x: +x + +w / 2, y: +y + +h / 2, width: +w, height: +h };
+}
 
 export const LABEL_OVERRIDES = {
   Sky_Fortress: { rotate: 270, offsetX: -52 },
@@ -78,6 +92,8 @@ const RESOURCE_PALETTE = {
   training: '#dc2626',
   research: '#7c3aed',
   building: '#ea580c',
+  healing: '#ec4899', // Season 2
+  gathering: '#0ea5e9', // Season 2: gathering speed for every resource
 };
 
 // Normalize city lookup catalog
@@ -140,11 +156,15 @@ function getCityResourceFill(cityId, city = {}) {
   const buff = String(city.buff || '').toLowerCase();
   const buffType = String(city.buff_type || '').toLowerCase();
   const res = String(city.resource || '').toLowerCase();
+  // Buffs that aren't one resource's, by their type (as js/map.js getCityResourceProfile)
+  if (['march', 'training', 'research', 'building', 'healing'].includes(buffType))
+    return RESOURCE_PALETTE[buffType];
+  if (buffType === 'gathering' && !res) return RESOURCE_PALETTE.gathering;
   const combined = `${buff} ${buffType} ${res}`;
 
-  // Level 6 / Special Hubs
-  if (city.level === 6 || combined.includes('research') || combined.includes('tech'))
-    return RESOURCE_PALETTE.research;
+  // Special hubs without a buff type (Season 1's level 6 have theirs: above; Season 2's level
+  // 6 Excavate Strongholds are resource output, so level alone no longer says it)
+  if (combined.includes('research') || combined.includes('tech')) return RESOURCE_PALETTE.research;
   if (combined.includes('train')) return RESOURCE_PALETTE.training;
   if (combined.includes('construct') || combined.includes('build'))
     return RESOURCE_PALETTE.building;
@@ -278,14 +298,18 @@ function applyFillToTerritory(svg, cityId, fillColor) {
   return svg;
 }
 
+/** The map's owners and which map our server is on (both empty when the Gist can't be read). */
 async function getLiveMapState() {
-  if (!process.env.GIST_ID) return null;
+  if (!process.env.GIST_ID) return { mapState: null, seasons: {} };
 
   try {
     const gist = await readGist({ timeoutMs: 2000 });
-    return gistJson(gist, 'map-state.json');
+    return {
+      mapState: gistJson(gist, 'map-state.json'),
+      seasons: gistJson(gist, SEASONS_FILE, {}),
+    };
   } catch (err) {
-    return null; // render with defaults rather than fail the image
+    return { mapState: null, seasons: {} }; // render with defaults rather than fail the image
   }
 }
 
@@ -311,26 +335,32 @@ export default async function handler(req, res) {
     return inLanguage(req, () => serveCalendarCard(req, res));
   }
   try {
-    let svg = rawSvg;
-    if (!svg || typeof svg !== 'string') {
-      return res.status(500).json({ error: 'map_svg module failed to load.' });
-    }
-
     const rawView = String(req.query.view || req.query.mode || 'level').toLowerCase();
     let view = 'level';
     if (rawView.startsWith('alliance')) view = 'alliance';
     if (rawView.startsWith('resource')) view = 'resource';
 
-    const mapState = await getLiveMapState();
-    const ownership = mapState?.territory_ownership || {};
+    const { mapState, seasons } = await getLiveMapState();
+    const asked = String(req.query.season || '');
+    const season = asked === '2' ? 2 : asked === '1' ? 1 : seasonOf(SERVER, seasons);
+    const svg = season === 2 ? rawS2Svg : rawSvg;
+    if (!svg || typeof svg !== 'string') {
+      return res.status(500).json({ error: 'map_svg module failed to load.' });
+    }
+    const centers = season === 2 ? S2_CENTERS : centroids;
+    const ownership =
+      (season === 2 ? mapState?.season2_ownership : mapState?.territory_ownership) || {};
     const alliances = mapState?.alliances || {};
 
     let labelElements = '';
     let modifiedSvg = svg;
 
     // 1. Recolor each territory directly on the SVG markup
-    Object.keys(centroids).forEach((cityId) => {
-      const city = CITIES_MAP[cityId] || CITIES_MAP[cityId.replace(/_/g, ' ')] || {};
+    Object.keys(centers).forEach((cityId) => {
+      const city =
+        season === 2
+          ? s2Squares[cityId] || {}
+          : CITIES_MAP[cityId] || CITIES_MAP[cityId.replace(/_/g, ' ')] || {};
       const ownerData = ownership[cityId];
       const owner = typeof ownerData === 'string' ? ownerData : ownerData?.owner || 'Unclaimed';
       const isOwned = owner && owner !== 'Unclaimed';
@@ -347,8 +377,8 @@ export default async function handler(req, res) {
       modifiedSvg = applyFillToTerritory(modifiedSvg, cityId, targetFill);
 
       // 2. Render Text Labels (Alliance Names ONLY on claimed territories across ALL views)
-      if (isOwned && centroids[cityId]) {
-        const center = centroids[cityId];
+      if (isOwned && centers[cityId]) {
+        const center = centers[cityId];
         const override = LABEL_OVERRIDES[cityId] || {};
         const finalX = center.x + (override.offsetX || 0);
         const finalY = center.y + (override.offsetY || 0);
