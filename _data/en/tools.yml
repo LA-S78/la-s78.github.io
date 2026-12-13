@@ -1831,6 +1831,23 @@ migration:
 
 # Season pauses (js/season-pauses.js on the Steward tools page): between seasons Kingdom War
 # can be on hold and the King frozen (owner, 2026-12-13)
+map_seasons:
+  title: "Season 2 map"
+  loading: "Loading…"
+  help: "Season 2 comes to servers oldest first. Enter the newest server on it: that server and every older one (a lower number) are drawn on the Season 2 map, here and on the migration tool's map."
+  now_none: "No server is on Season 2 yet."
+  now_one: "Server 1 is on Season 2."
+  now_range: "Servers 1–{n} are on Season 2."
+  ours_s1: "Our server ({server}): Season 1 map."
+  ours_s2: "Our server ({server}): Season 2 map."
+  set_by: "Set by {name}, {when}"
+  newest: "Newest server on Season 2"
+  newest_placeholder: "e.g. 85"
+  newest_help: "Leave it empty if no server has moved yet."
+  save: "Save"
+  confirm_s2: "This moves our server ({server}) to the Season 2 map: the map page opens on Season 2 for everyone. Save?"
+  confirm_s1: "This puts our server ({server}) back on the Season 1 map for everyone. Save?"
+
 season_pauses:
   title: "Season pauses"
   help: "Between seasons, Kingdom War can be on hold and the King frozen in place. Schedule it here and the calendar, reminders and Discord follow it."

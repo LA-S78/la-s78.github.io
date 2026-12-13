@@ -24,7 +24,9 @@ import {
   getCityById,
   getSvgRoot,
   isPlannerActive,
+  ourSeason,
   setMapColorMode,
+  switchSeason,
   syncPlannerControls,
   togglePlannerMode,
 } from './map.js';
@@ -83,9 +85,11 @@ const started = new WeakSet();
 function start() {
   const container = document.getElementById('map-container');
   if (!container || started.has(container) || !isLeader()) return;
-  // Members are placed with Season 1's map's reference points (js/map-coords.js); Season 2's
-  // map doesn't have them yet
-  if (container.dataset.season === '2') return;
+  // Members are where they are on our server's map: on the other season's map their
+  // positions mean nothing, so the members tools only come with our server's map. Another
+  // server's map (?mig=) is drawn on that server's map (showServer).
+  const migParams = new URLSearchParams(window.location.search);
+  if (!migParams.get('mig') && (container.dataset.season || '1') !== ourSeason()) return;
   started.add(container);
 
   // mode: 'mine' (My members) or 'nap' (All NAP players, Stewards)
@@ -801,6 +805,19 @@ function start() {
     syncPlannerControls();
     const body = await asked;
     if (!container.classList.contains('is-other-server')) return;
+    // That server is on the other season's map: draw that one (?season= in the address picks
+    // it, js/map.js). The new map asks again; the alliance is the server's kept copy, so it
+    // costs no new lookup.
+    const theirs = body.season === 2 ? '2' : '1';
+    if (!body.failed && theirs !== (container.dataset.season || '1')) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('season', theirs);
+        history.replaceState(history.state, '', u);
+      } catch {}
+      switchSeason(theirs, { remember: false });
+      return;
+    }
     container.classList.remove('is-server-loading');
     loading?.remove();
     loading = null;
@@ -872,9 +889,12 @@ function start() {
     container.querySelector('[data-zoom="reset"]')?.click();
     try {
       const u = new URL(window.location.href);
-      ['mig', 'id', 'row', 'server'].forEach((k) => u.searchParams.delete(k));
+      ['mig', 'id', 'row', 'server', 'season'].forEach((k) => u.searchParams.delete(k));
       history.replaceState(history.state, '', u);
     } catch {}
+    // Back on our server's map (the other server's may have been the other season's)
+    if ((container.dataset.season || '1') !== ourSeason())
+      switchSeason(ourSeason(), { remember: false });
   }
 
   // ---- One blacklisted player (owner request, 2026-12-05) ----

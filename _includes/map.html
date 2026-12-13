@@ -139,10 +139,12 @@
   // No top-level const/let here: Turbo runs this again on every visit to the page, and a
   // second declaration of the same name would throw.
   //
-  // The season's map: ?season=1|2 in the address, else the one last chosen on this device
-  // (la_map_season), else Season 1. A shared plan (?plan=) and another server's map (?mig=)
-  // are Season 1's. The map's box as written in the page is kept (MAP_PRISTINE) so the switch
-  // can draw it afresh for the other season.
+  // The season's map: ?season=1|2 in the address; else the one last chosen on this device
+  // (la_map_season), while our server is still on the map it was on then (la_map_season_base);
+  // else our server's map (la_map_server_season, kept by js/map.js from the live data; Season 1
+  // until it knows). A shared plan (?plan=) is Season 1's; another server's map (?mig=) is
+  // Season 1's until js/map-members.js knows that server's (it then adds ?season=). The map's
+  // box as written in the page is kept (MAP_PRISTINE) so the switch can draw it afresh.
   window.pickMapSeason = function (box, season) {
     var data = document.getElementById(season === '2' ? 'city-data-s2' : 'city-data');
     window.CITY_CATALOG = JSON.parse((data && data.textContent) || '{}');
@@ -162,13 +164,16 @@
     var box = document.getElementById('map-container');
     if (!box) return;
     var params = new URLSearchParams(location.search);
-    var season = params.get('season');
-    if (season !== '1' && season !== '2') {
-      try {
-        season = localStorage.getItem('la_map_season');
-      } catch (e) {}
-    }
-    if (params.has('plan') || params.has('mig')) season = '1';
+    var asked = params.get('season');
+    var ours = '1';
+    var pick = null;
+    try {
+      ours = localStorage.getItem('la_map_server_season') === '2' ? '2' : '1';
+      if (localStorage.getItem('la_map_season_base') === ours) pick = localStorage.getItem('la_map_season');
+    } catch (e) {}
+    var season = asked === '1' || asked === '2' ? asked : pick || ours;
+    if (params.has('plan')) season = '1';
+    else if (params.has('mig') && asked !== '2') season = '1';
     season = season === '2' ? '2' : '1';
     // Turbo's copy of the page (the back button) has the map as it was left: start from the
     // page as written only the first time

@@ -22,6 +22,7 @@ api_dashboard:
   # Season pauses (Steward tools page, api/_season_pause.js)
   pause_name: "Give the pause a name."
   pause_parts: "Choose KvK on hold, Capitol frozen, or both."
+  season2_server: "Enter a server number (digits only), or leave it empty if no server is on Season 2 yet."
   pause_dates: "Check the dates: each end must come after the start, and not be in the past."
   pause_start: "A pause can't start in the past, and one under way keeps its start date."
   pause_monday: "Kingdom War comes back on a Monday: pick a Monday as its end."
