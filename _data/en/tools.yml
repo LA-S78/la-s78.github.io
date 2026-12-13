@@ -1164,6 +1164,13 @@ map_planner:
   buff_timber_output: "Timber Output"
   buff_herb_gathering: "Herb Gathering"
   buff_herb_output: "Herb Output"
+  buff_healing_speed: "Healing Speed"
+  buff_gathering_speed: "Gathering Speed"
+  all_resources: "All resources"
+  season_label: "Map:"
+  season_1: "Season 1"
+  season_2: "Season 2"
+  s2_no_planner: "Planning on the Season 2 map is coming soon"
   no_changes: "No changes detected in your draft plan."
   proposal_title: "Submit Map Territory Proposal"
 

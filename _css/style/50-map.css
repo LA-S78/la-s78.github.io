@@ -263,6 +263,14 @@ svg #layer1 path:hover {
   flex-wrap: wrap;
 }
 
+/* Season 1 / Season 2 (owner, 2026-12-13): above the toolbar, on its own line */
+.map-season-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
 .control-group {
   display: flex;
   align-items: center;
@@ -386,7 +394,8 @@ svg #layer1 path:hover {
   opacity: 0.45;
   cursor: not-allowed;
 }
-.share-plan-btn:disabled {
+.share-plan-btn:disabled,
+#btn-toggle-draft:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }

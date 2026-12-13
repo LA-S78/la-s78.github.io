@@ -28,6 +28,8 @@ const BUFF_KEYS = new Set([
   'timber_output',
   'herb_gathering',
   'herb_output',
+  'healing_speed', // Season 2
+  'gathering_speed', // Season 2: every resource
 ]);
 const buffName = (b) => (BUFF_KEYS.has(b.key) ? tm(`buff_${b.key}`) : b.name);
 
@@ -36,6 +38,14 @@ const DRAFT_STORAGE_KEY = 'la_map_planner_draft';
 // saved plan alone doesn't say: turning the planner off keeps the plan, owner decision
 // 2026-11-15)
 const PLANNER_ON_KEY = 'la_map_planner_on';
+// The season whose map is shown, '1' or '2' (owner, 2026-12-13; chosen with the switch above
+// the map, read by the page itself before the map is drawn: _includes/map.html)
+const SEASON_KEY = 'la_map_season';
+
+/** The map being shown: 1 (Season 1's hand-drawn map) or 2 (Season 2's grid). */
+export function mapSeason() {
+  return document.getElementById('map-container')?.dataset.season === '2' ? 2 : 1;
+}
 
 export const LABEL_OVERRIDES = {
   Sky_Fortress: { rotate: 270, offsetX: -52 },
@@ -98,6 +108,8 @@ export const RESOURCE_PALETTE = {
   herbs: '#059669',
   march: '#facc15',
   training: '#dc2626',
+  healing: '#ec4899', // Season 2
+  gathering: '#0ea5e9', // Season 2: gathering speed for every resource
   research: '#7c3aed',
   building: '#ea580c',
 };
@@ -215,7 +227,26 @@ export function injectResourcePatterns(svgRoot) {
   defs.insertAdjacentHTML('beforeend', patternMarkup);
 }
 
+// Buffs that aren't one resource's, by the catalog's buff_type (Season 2 names them all)
+const SPECIAL_BUFFS = {
+  march: 'March Speed',
+  training: 'Troop Training Speed',
+  research: 'Research Speed',
+  building: 'Building Speed',
+  healing: 'Healing Speed',
+  gathering: 'Gathering Speed (all resources)',
+};
+
 export function getCityResourceProfile(city) {
+  const special = SPECIAL_BUFFS[city.buff_type];
+  if (special && !(city.buff_type === 'gathering' && city.resource)) {
+    return {
+      type: 'special',
+      category: city.buff_type,
+      fill: RESOURCE_PALETTE[city.buff_type],
+      label: special,
+    };
+  }
   if (city.level === 'Capitol' || city.id === 'Royal_Castle') {
     return {
       type: 'special',
@@ -327,6 +358,9 @@ export function parseCityBuff(city) {
   if (lower.includes('research') || lower.includes('tech')) {
     name = 'Research Speed';
     if (!val) val = 10;
+  } else if (lower.includes('heal')) {
+    name = 'Healing Speed';
+    if (!val) val = 10;
   } else if (lower.includes('train')) {
     name = 'Troop Training Speed';
     if (!val) val = 10;
@@ -344,6 +378,10 @@ export function parseCityBuff(city) {
     if (!val) val = 5;
   } else if (lower.includes('herb') || lower.includes('medicine')) {
     name = lower.includes('gather') ? 'Herb Gathering' : 'Herb Output';
+    if (!val) val = 5;
+  } else if (lower.includes('gather')) {
+    // Season 2's Windmill Manors: gathering speed for every resource
+    name = 'Gathering Speed';
     if (!val) val = 5;
   }
 
@@ -807,6 +845,8 @@ function planChangeCount() {
  *   - Live / My plan compares the plan with the live map without leaving the planner.
  */
 export function togglePlannerMode(active, svgRoot = null) {
+  // Season 2's map has no planner yet (its shared plan is the next step)
+  if (active && mapSeason() === 2) return;
   const root = svgRoot || getSvgRoot();
   if (active && !isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = active;
@@ -856,7 +896,12 @@ export function showLiveMap(live, svgRoot = null) {
 export async function discardPlan(svgRoot = null) {
   const count = planChangeCount();
   if (!count) return;
-  if (!(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), { ok: tm('discard_ok'), danger: true }))) {
+  if (
+    !(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), {
+      ok: tm('discard_ok'),
+      danger: true,
+    }))
+  ) {
     return;
   }
   try {
@@ -907,7 +952,11 @@ export function syncPlannerControls() {
     btnDraft.classList.toggle('has-plan', !isPlannerActive && count > 0);
     if (!isPlannerActive && count > 0) btnDraft.title = tm('plan_saved', { n: count });
     else btnDraft.removeAttribute('title');
+    // Season 2's map: no planner yet
+    btnDraft.disabled = mapSeason() === 2;
+    if (btnDraft.disabled) btnDraft.title = tm('s2_no_planner');
   }
+  syncSeasonButtons();
   const live = document.getElementById('btn-plan-live');
   const mine = document.getElementById('btn-plan-mine');
   for (const [btn, on] of [
@@ -1223,6 +1272,16 @@ export function bindMapControls(svgRoot = null) {
       if (isBuffDrawerOpen) renderBuffSummaryDrawer();
     });
   }
+
+  // Season 1 / Season 2 (owner, 2026-12-13)
+  document.querySelectorAll('#map-container [data-season-pick]').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchSeason(btn.dataset.seasonPick);
+    });
+  });
 
   if (btnFullscreen && mapContainer && !btnFullscreen.dataset.bound) {
     btnFullscreen.dataset.bound = 'true';
@@ -1677,6 +1736,11 @@ export function enableMapHighlighting(svgRoot = null) {
  */
 export function checkAndRestoreMapDraft(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
+  // The plan on this device is for Season 1's map; it comes back when that map is shown
+  if (mapSeason() === 2) {
+    syncPlannerControls();
+    return false;
+  }
   takeSharedPlan(root);
   let on = null;
   try {
@@ -1854,6 +1918,53 @@ function watchMapToolbar(container) {
   });
   toolbarWatcher.observe(bar);
   document.fonts?.ready.then(() => fitMapToolbar(bar));
+}
+
+/** The season switch shows the map being shown. */
+function syncSeasonButtons() {
+  const season = String(mapSeason());
+  document.querySelectorAll('#map-container [data-season-pick]').forEach((btn) => {
+    const on = btn.dataset.seasonPick === season;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/**
+ * Shows the other season's map, in place (no page load, so the Alliance page keeps its
+ * scroll). The map's box is drawn afresh from the copy the page kept before anything ran
+ * (_includes/map.html: window.MAP_PRISTINE, pickMapSeason) and set up again; the zoom and
+ * "My members" set themselves up on 'map:restart'. The choice is remembered on the device.
+ */
+export function switchSeason(season) {
+  const want = season === '2' || season === 2 ? '2' : '1';
+  const old = document.getElementById('map-container');
+  if (!old || !window.MAP_PRISTINE || !window.pickMapSeason || String(mapSeason()) === want) return;
+  try {
+    localStorage.setItem(SEASON_KEY, want);
+  } catch (e) {}
+  // An address's ?season= only chooses on arrival
+  const url = new URL(location.href);
+  if (url.searchParams.has('season')) {
+    url.searchParams.delete('season');
+    history.replaceState(history.state, '', url);
+  }
+  if (document.fullscreenElement === old) document.exitFullscreen?.().catch(() => {});
+  document.body.classList.remove('map-fullscreen-active');
+  const fresh = old.cloneNode(false);
+  fresh.classList.remove('is-fullscreen');
+  fresh.innerHTML = window.MAP_PRISTINE;
+  window.pickMapSeason(fresh, want);
+  old.replaceWith(fresh);
+  // Planner Mode belongs to the map that was shown (its "on" mark stays on the device)
+  isPlannerActive = false;
+  showingLive = false;
+  draftState = null;
+  if (viewBeforePlanner) currentColorMode = viewBeforePlanner;
+  viewBeforePlanner = null;
+  if (isBuffDrawerOpen) isBuffDrawerOpen = false;
+  initMap();
+  document.dispatchEvent(new CustomEvent('map:restart'));
 }
 
 // initMap runs on every page's turbo:load. It sets up the map only where there is one, once

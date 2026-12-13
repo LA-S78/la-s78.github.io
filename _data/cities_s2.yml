@@ -1,0 +1,1868 @@
+# Season 2's map (owner's spreadsheet "Season 2 Map", 2026-12-13): a 13 x 13 grid of
+# territories, ring by ring from the edge (level 1) to the Royal City in the middle (level 7).
+# One entry per square, keyed S2_<column><row>: columns A-M (col 1-13) left to right,
+# rows 1-13 bottom to top (as the game's Y runs). The squares are drawn from this list
+# (tools/season2-map/draw.mjs writes _includes/map-s2.svg); run it again after a change.
+#   type: the building; name: what the map shows (the building and its square);
+#   buff_type: production (resource output), gathering (resource "" = every resource),
+#   march, building, training, research, healing.
+
+S2_A1:
+  name: "Excavate Stronghold A1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_B1:
+  name: "Village B1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 2
+  row: 1
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_C1:
+  name: "Excavate Stronghold C1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 3
+  row: 1
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_D1:
+  name: "Village D1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 4
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_E1:
+  name: "Excavate Stronghold E1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 5
+  row: 1
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_F1:
+  name: "Village F1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 6
+  row: 1
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_G1:
+  name: "Excavate Stronghold G1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 7
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_H1:
+  name: "Village H1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 8
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_I1:
+  name: "Excavate Stronghold I1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 9
+  row: 1
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_J1:
+  name: "Village J1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 10
+  row: 1
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_K1:
+  name: "Excavate Stronghold K1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 11
+  row: 1
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_L1:
+  name: "Village L1"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 12
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_M1:
+  name: "Excavate Stronghold M1"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 1
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_A2:
+  name: "Village A2"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 2
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B2:
+  name: "Excavate Stronghold B2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 2
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_C2:
+  name: "Windmill Manor C2"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 3
+  row: 2
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_D2:
+  name: "Excavate Stronghold D2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 4
+  row: 2
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_E2:
+  name: "Windmill Manor E2"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 5
+  row: 2
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_F2:
+  name: "Excavate Stronghold F2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 6
+  row: 2
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_G2:
+  name: "Windmill Manor G2"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 7
+  row: 2
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_H2:
+  name: "Excavate Stronghold H2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 8
+  row: 2
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_I2:
+  name: "Windmill Manor I2"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 9
+  row: 2
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_J2:
+  name: "Excavate Stronghold J2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 10
+  row: 2
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_K2:
+  name: "Windmill Manor K2"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 11
+  row: 2
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_L2:
+  name: "Excavate Stronghold L2"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 2
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_M2:
+  name: "Village M2"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 2
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A3:
+  name: "Excavate Stronghold A3"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 3
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_B3:
+  name: "Windmill Manor B3"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 3
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_C3:
+  name: "Excavate Stronghold C3"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 3
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_D3:
+  name: "Garrison Barracks D3"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 4
+  row: 3
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_E3:
+  name: "Excavate Stronghold E3"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 5
+  row: 3
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 4
+  buff: "+4% Timber Output"
+S2_F3:
+  name: "Garrison Barracks F3"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 6
+  row: 3
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_G3:
+  name: "Excavate Stronghold G3"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 7
+  row: 3
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 4
+  buff: "+4% Herb Output"
+S2_H3:
+  name: "Garrison Barracks H3"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 8
+  row: 3
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_I3:
+  name: "Excavate Stronghold I3"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 9
+  row: 3
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_J3:
+  name: "Garrison Barracks J3"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 10
+  row: 3
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_K3:
+  name: "Excavate Stronghold K3"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 3
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 4
+  buff: "+4% Timber Output"
+S2_L3:
+  name: "Windmill Manor L3"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 3
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_M3:
+  name: "Excavate Stronghold M3"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 3
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_A4:
+  name: "Village A4"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 4
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B4:
+  name: "Excavate Stronghold B4"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 4
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_C4:
+  name: "Garrison Barracks C4"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 4
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_D4:
+  name: "Excavate Stronghold D4"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 4
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 6
+  buff: "+6% Grain Output"
+S2_E4:
+  name: "City Bastion E4"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 5
+  row: 4
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 15
+  buff: "+15% Grain Output"
+S2_F4:
+  name: "Excavate Stronghold F4"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 6
+  row: 4
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 6
+  buff: "+6% Timber Output"
+S2_G4:
+  name: "City Bastion G4"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 7
+  row: 4
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 15
+  buff: "+15% Gathering Speed"
+S2_H4:
+  name: "Excavate Stronghold H4"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 8
+  row: 4
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 6
+  buff: "+6% Herb Output"
+S2_I4:
+  name: "City Bastion I4"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 9
+  row: 4
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 15
+  buff: "+15% Gathering Speed"
+S2_J4:
+  name: "Excavate Stronghold J4"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 4
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 6
+  buff: "+6% Grain Output"
+S2_K4:
+  name: "Garrison Barracks K4"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 4
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_L4:
+  name: "Excavate Stronghold L4"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 4
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_M4:
+  name: "Village M4"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 4
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A5:
+  name: "Excavate Stronghold A5"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 5
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_B5:
+  name: "Windmill Manor B5"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 5
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_C5:
+  name: "Excavate Stronghold C5"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 5
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 4
+  buff: "+4% Herb Output"
+S2_D5:
+  name: "City Bastion D5"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 5
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 15
+  buff: "+15% Timber Output"
+S2_E5:
+  name: "Excavate Stronghold E5"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 5
+  row: 5
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 8
+  buff: "+8% Grain Output"
+S2_F5:
+  name: "Council Hall F5"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 6
+  row: 5
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 20
+  buff: "+20% Timber Output"
+S2_G5:
+  name: "Excavate Stronghold G5"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 7
+  row: 5
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 8
+  buff: "+8% Timber Output"
+S2_H5:
+  name: "Council Hall H5"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 8
+  row: 5
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 20
+  buff: "+20% Grain Output"
+S2_I5:
+  name: "Excavate Stronghold I5"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 9
+  row: 5
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 8
+  buff: "+8% Herb Output"
+S2_J5:
+  name: "City Bastion J5"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 5
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 15
+  buff: "+15% Herb Output"
+S2_K5:
+  name: "Excavate Stronghold K5"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 5
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_L5:
+  name: "Windmill Manor L5"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 5
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_M5:
+  name: "Excavate Stronghold M5"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 5
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_A6:
+  name: "Village A6"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 6
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B6:
+  name: "Excavate Stronghold B6"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 6
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_C6:
+  name: "Garrison Barracks C6"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 6
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_D6:
+  name: "Excavate Stronghold D6"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 6
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 6
+  buff: "+6% Timber Output"
+S2_E6:
+  name: "Council Hall E6"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 5
+  row: 6
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 20
+  buff: "+20% Herb Output"
+S2_F6:
+  name: "Excavate Stronghold F6"
+  type: "Excavate Stronghold"
+  level: 6
+  group: "red"
+  col: 6
+  row: 6
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_G6:
+  name: "Royal Citadel G6"
+  type: "Royal Citadel"
+  level: 6
+  group: "red"
+  col: 7
+  row: 6
+  buff_type: "research"
+  resource: ""
+  buff_val: 20
+  buff: "+20% Research Speed"
+S2_H6:
+  name: "Excavate Stronghold H6"
+  type: "Excavate Stronghold"
+  level: 6
+  group: "red"
+  col: 8
+  row: 6
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_I6:
+  name: "Council Hall I6"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 9
+  row: 6
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 20
+  buff: "+20% Gathering Speed"
+S2_J6:
+  name: "Excavate Stronghold J6"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 6
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 6
+  buff: "+6% Herb Output"
+S2_K6:
+  name: "Garrison Barracks K6"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 6
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_L6:
+  name: "Excavate Stronghold L6"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 6
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_M6:
+  name: "Village M6"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 6
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A7:
+  name: "Excavate Stronghold A7"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 7
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_B7:
+  name: "Windmill Manor B7"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 7
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_C7:
+  name: "Excavate Stronghold C7"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 7
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 4
+  buff: "+4% Timber Output"
+S2_D7:
+  name: "City Bastion D7"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 7
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 15
+  buff: "+15% Grain Output"
+S2_E7:
+  name: "Excavate Stronghold E7"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 5
+  row: 7
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 8
+  buff: "+8% Grain Output"
+S2_F7:
+  name: "Royal Citadel F7"
+  type: "Royal Citadel"
+  level: 6
+  group: "red"
+  col: 6
+  row: 7
+  buff_type: "building"
+  resource: ""
+  buff_val: 20
+  buff: "+20% Building Construction Speed"
+S2_G7:
+  name: "Royal City"
+  type: "Royal City"
+  level: 7
+  group: "gold"
+  col: 7
+  row: 7
+  buff_type: "march"
+  resource: ""
+  buff_val: 10
+  buff: "+10% Overall March Speed"
+S2_H7:
+  name: "Royal Citadel H7"
+  type: "Royal Citadel"
+  level: 6
+  group: "red"
+  col: 8
+  row: 7
+  buff_type: "training"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Training Speed"
+S2_I7:
+  name: "Excavate Stronghold I7"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 9
+  row: 7
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 8
+  buff: "+8% Timber Output"
+S2_J7:
+  name: "City Bastion J7"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 7
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 15
+  buff: "+15% Timber Output"
+S2_K7:
+  name: "Excavate Stronghold K7"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 7
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 4
+  buff: "+4% Herb Output"
+S2_L7:
+  name: "Windmill Manor L7"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 7
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_M7:
+  name: "Excavate Stronghold M7"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 7
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_A8:
+  name: "Village A8"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 8
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B8:
+  name: "Excavate Stronghold B8"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 8
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_C8:
+  name: "Garrison Barracks C8"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 8
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_D8:
+  name: "Excavate Stronghold D8"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 8
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 6
+  buff: "+6% Grain Output"
+S2_E8:
+  name: "Council Hall E8"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 5
+  row: 8
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 20
+  buff: "+20% Timber Output"
+S2_F8:
+  name: "Excavate Stronghold F8"
+  type: "Excavate Stronghold"
+  level: 6
+  group: "red"
+  col: 6
+  row: 8
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_G8:
+  name: "Royal Citadel G8"
+  type: "Royal Citadel"
+  level: 6
+  group: "red"
+  col: 7
+  row: 8
+  buff_type: "healing"
+  resource: ""
+  buff_val: 10
+  buff: "+10% Healing Speed"
+S2_H8:
+  name: "Excavate Stronghold H8"
+  type: "Excavate Stronghold"
+  level: 6
+  group: "red"
+  col: 8
+  row: 8
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_I8:
+  name: "Council Hall I8"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 9
+  row: 8
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 20
+  buff: "+20% Grain Output"
+S2_J8:
+  name: "Excavate Stronghold J8"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 8
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 6
+  buff: "+6% Timber Output"
+S2_K8:
+  name: "Garrison Barracks K8"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 8
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_L8:
+  name: "Excavate Stronghold L8"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 8
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_M8:
+  name: "Village M8"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 8
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A9:
+  name: "Excavate Stronghold A9"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 9
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_B9:
+  name: "Windmill Manor B9"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 9
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_C9:
+  name: "Excavate Stronghold C9"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 9
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_D9:
+  name: "City Bastion D9"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 9
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 15
+  buff: "+15% Herb Output"
+S2_E9:
+  name: "Excavate Stronghold E9"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 5
+  row: 9
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 8
+  buff: "+8% Herb Output"
+S2_F9:
+  name: "Council Hall F9"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 6
+  row: 9
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 20
+  buff: "+20% Herb Output"
+S2_G9:
+  name: "Excavate Stronghold G9"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 7
+  row: 9
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 8
+  buff: "+8% Grain Output"
+S2_H9:
+  name: "Council Hall H9"
+  type: "Council Hall"
+  level: 5
+  group: "blue"
+  col: 8
+  row: 9
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 20
+  buff: "+20% Gathering Speed"
+S2_I9:
+  name: "Excavate Stronghold I9"
+  type: "Excavate Stronghold"
+  level: 5
+  group: "blue"
+  col: 9
+  row: 9
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 8
+  buff: "+8% Timber Output"
+S2_J9:
+  name: "City Bastion J9"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 9
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 15
+  buff: "+15% Grain Output"
+S2_K9:
+  name: "Excavate Stronghold K9"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 9
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 4
+  buff: "+4% Timber Output"
+S2_L9:
+  name: "Windmill Manor L9"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 9
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_M9:
+  name: "Excavate Stronghold M9"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 9
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_A10:
+  name: "Village A10"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 10
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B10:
+  name: "Excavate Stronghold B10"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 10
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_C10:
+  name: "Garrison Barracks C10"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 10
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_D10:
+  name: "Excavate Stronghold D10"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 4
+  row: 10
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 6
+  buff: "+6% Herb Output"
+S2_E10:
+  name: "City Bastion E10"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 5
+  row: 10
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 15
+  buff: "+15% Gathering Speed"
+S2_F10:
+  name: "Excavate Stronghold F10"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 6
+  row: 10
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 6
+  buff: "+6% Grain Output"
+S2_G10:
+  name: "City Bastion G10"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 7
+  row: 10
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 15
+  buff: "+15% Timber Output"
+S2_H10:
+  name: "Excavate Stronghold H10"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 8
+  row: 10
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 6
+  buff: "+6% Timber Output"
+S2_I10:
+  name: "City Bastion I10"
+  type: "City Bastion"
+  level: 4
+  group: "purple"
+  col: 9
+  row: 10
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 15
+  buff: "+15% Herb Output"
+S2_J10:
+  name: "Excavate Stronghold J10"
+  type: "Excavate Stronghold"
+  level: 4
+  group: "purple"
+  col: 10
+  row: 10
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 6
+  buff: "+6% Herb Output"
+S2_K10:
+  name: "Garrison Barracks K10"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 10
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_L10:
+  name: "Excavate Stronghold L10"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 10
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_M10:
+  name: "Village M10"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 10
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A11:
+  name: "Excavate Stronghold A11"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 11
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_B11:
+  name: "Windmill Manor B11"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 11
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_C11:
+  name: "Excavate Stronghold C11"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 3
+  row: 11
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 4
+  buff: "+4% Herb Output"
+S2_D11:
+  name: "Garrison Barracks D11"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 4
+  row: 11
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_E11:
+  name: "Excavate Stronghold E11"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 5
+  row: 11
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_F11:
+  name: "Garrison Barracks F11"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 6
+  row: 11
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 10
+  buff: "+10% Timber Output"
+S2_G11:
+  name: "Excavate Stronghold G11"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 7
+  row: 11
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 4
+  buff: "+4% Timber Output"
+S2_H11:
+  name: "Garrison Barracks H11"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 8
+  row: 11
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 10
+  buff: "+10% Herb Output"
+S2_I11:
+  name: "Excavate Stronghold I11"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 9
+  row: 11
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 4
+  buff: "+4% Herb Output"
+S2_J11:
+  name: "Garrison Barracks J11"
+  type: "Garrison Barracks"
+  level: 3
+  group: "orange"
+  col: 10
+  row: 11
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 10
+  buff: "+10% Grain Output"
+S2_K11:
+  name: "Excavate Stronghold K11"
+  type: "Excavate Stronghold"
+  level: 3
+  group: "orange"
+  col: 11
+  row: 11
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 4
+  buff: "+4% Grain Output"
+S2_L11:
+  name: "Windmill Manor L11"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 11
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_M11:
+  name: "Excavate Stronghold M11"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 11
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_A12:
+  name: "Village A12"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 1
+  row: 12
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_B12:
+  name: "Excavate Stronghold B12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 2
+  row: 12
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_C12:
+  name: "Windmill Manor C12"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 3
+  row: 12
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_D12:
+  name: "Excavate Stronghold D12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 4
+  row: 12
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_E12:
+  name: "Windmill Manor E12"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 5
+  row: 12
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_F12:
+  name: "Excavate Stronghold F12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 6
+  row: 12
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_G12:
+  name: "Windmill Manor G12"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 7
+  row: 12
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_H12:
+  name: "Excavate Stronghold H12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 8
+  row: 12
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 3
+  buff: "+3% Herb Output"
+S2_I12:
+  name: "Windmill Manor I12"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 9
+  row: 12
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 5
+  buff: "+5% Herb Output"
+S2_J12:
+  name: "Excavate Stronghold J12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 10
+  row: 12
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 3
+  buff: "+3% Grain Output"
+S2_K12:
+  name: "Windmill Manor K12"
+  type: "Windmill Manor"
+  level: 2
+  group: "yellow"
+  col: 11
+  row: 12
+  buff_type: "gathering"
+  resource: ""
+  buff_val: 5
+  buff: "+5% Gathering Speed"
+S2_L12:
+  name: "Excavate Stronghold L12"
+  type: "Excavate Stronghold"
+  level: 2
+  group: "yellow"
+  col: 12
+  row: 12
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 3
+  buff: "+3% Timber Output"
+S2_M12:
+  name: "Village M12"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 13
+  row: 12
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_A13:
+  name: "Excavate Stronghold A13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 1
+  row: 13
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_B13:
+  name: "Village B13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 2
+  row: 13
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_C13:
+  name: "Excavate Stronghold C13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 3
+  row: 13
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_D13:
+  name: "Village D13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 4
+  row: 13
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_E13:
+  name: "Excavate Stronghold E13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 5
+  row: 13
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_F13:
+  name: "Village F13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 6
+  row: 13
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_G13:
+  name: "Excavate Stronghold G13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 7
+  row: 13
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"
+S2_H13:
+  name: "Village H13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 8
+  row: 13
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_I13:
+  name: "Excavate Stronghold I13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 9
+  row: 13
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 2
+  buff: "+2% Grain Output"
+S2_J13:
+  name: "Village J13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 10
+  row: 13
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 5
+  buff: "+5% Timber Output"
+S2_K13:
+  name: "Excavate Stronghold K13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 11
+  row: 13
+  buff_type: "production"
+  resource: "timber"
+  buff_val: 2
+  buff: "+2% Timber Output"
+S2_L13:
+  name: "Village L13"
+  type: "Village"
+  level: 1
+  group: "green"
+  col: 12
+  row: 13
+  buff_type: "production"
+  resource: "grain"
+  buff_val: 5
+  buff: "+5% Grain Output"
+S2_M13:
+  name: "Excavate Stronghold M13"
+  type: "Excavate Stronghold"
+  level: 1
+  group: "green"
+  col: 13
+  row: 13
+  buff_type: "production"
+  resource: "herbs"
+  buff_val: 2
+  buff: "+2% Herb Output"

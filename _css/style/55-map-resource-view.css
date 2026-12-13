@@ -231,3 +231,8 @@
   margin: 0;
 }
 
+
+/* Season 2's Windmill Manors: gathering speed for every resource (js/map.js RESOURCE_PALETTE) */
+.chip-gathering { background-color: #0ea5e9; }
+/* Only on Season 2's map */
+#map-container:not([data-season="2"]) .s2-only { display: none; }
