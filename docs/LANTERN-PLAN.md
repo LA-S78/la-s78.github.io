@@ -24,7 +24,9 @@ claiming earn **XP** towards a level.
 - **Where:** a message in Discord with Stoke, Claim and Album buttons; the album in the
   Activity too; the website as well where there's a good place for it.
 - **Sticker XP** scales with rarity (owner, 2026-12-14).
-- **The burn rate** starts very quick and slows as the beacon levels up (owner, 2026-12-14).
+- **The cooldown** between stokes starts very short and grows with the beacon's level; the burn
+  rate follows it, so the beacon is easy to keep lit but still needs attention, and 100% is
+  reachable with moderate effort, never round the clock (owner, 2026-12-14).
 - **The channel:** WLO's "🗨️・general" (owner, 2026-12-14).
 - **The pictures:** the brazier's four animated pictures and the five avatars are taken from the
   mock-up itself (they were written into it).
@@ -36,17 +38,40 @@ claiming earn **XP** towards a level.
 
 | | Proposal | Why |
 |---|---|---|
-| Oil burns down | 1% a minute at beacon level 1 (full to cold in 100 minutes), slower in proportion to the beacon's level: level *n* takes *n* × 100 minutes | Quick at first, so early stokes matter; WLO's effort makes it last longer (owner) |
-| Beacon level | goes up with stokes from anyone in WLO: level *n* → *n*+1 takes 10 × *n* stokes | About level 6 after a busy first day (10 hours full to cold), level 19 after a busy fortnight (32 hours) |
 | A stoke | +8% oil; from cold, a relight gives +35% | As in the mock-up |
-| Stoke cooldown | once every 4 hours per player | A few chances a day for everyone, so a handful of people can't do it all |
-| Drop chance | 28% a stoke | As in the mock-up: roughly one drop every 3–4 stokes |
+| Stoke cooldown | 1 minute at beacon level 1, ×1.5 each level, at most 4 hours (reached at level 15) | Starts quick and lively; becomes a few times a day once the beacon is established (owner) |
+| Oil burns down | full to cold in 15 cooldowns: 15 minutes at level 1, about 10 hours at level 10, 60 hours from level 15 | Tied to the cooldown, so the effort needed is the same at every level (below) |
+| Beacon level | goes up with stokes from anyone in WLO: level *n* → *n*+1 takes 10 × *n* stokes | The first levels come in the first hour or so; level 15 after about 1,000 stokes |
+| Drop chance | 28% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 2% | Otherwise the quick early levels would shower stickers and the set would be complete in an hour |
 | Waiting drops | one at a time; it waits until someone claims it | First to grab wins. A stoke while one is waiting adds oil but drops nothing new |
 | Rarity | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% | As in the mock-up |
 | Shiny | 5%, or 10% while the oil is 90% or more | As in the mock-up: a reason to keep it roaring |
-| XP for stoking | 10; relight from cold 25 | Stoking always pays |
+| XP for stoking | 10 at the 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 1; relight from cold 25 | Same reason: XP from stoking every minute early on would dwarf everything after |
 | XP for stickers | in proportion to rarity: Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | The rarer the sticker, the more it's worth (owner). Each rarity adds the same to the average (about 25 XP a sticker) |
 | Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly, later ones slower |
+
+**How much effort it takes.** Each stoke adds 8%, and the beacon loses about 6.7% per cooldown
+(100% over 15 cooldowns). So at any level:
+
+- **One player** stoking whenever they can just about holds it steady (creeping up slowly).
+- **Two or three players** stoking whenever they can bring it up to 100% within a few cooldowns,
+  and the Roaring bonus (90% and over, double Shiny odds) with them.
+- **Nobody** for 15 cooldowns: it goes cold, and the next stoke relights it at 35%.
+
+Once established (level 15), that's everyone in WLO stoking a few times a day between them,
+spread over their time zones; the beacon lasts two and a half days on a full tank.
+
+| Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
+|---|---|---|---|---|---|
+| 1 | 1 min | 15 min | 0 | 2% | 1 |
+| 5 | 5 min | 1.3 h | 100 | 2% | 1 |
+| 8 | 17 min | 4.3 h | 280 | 2% | 1 |
+| 10 | 38 min | 9.6 h | 450 | 4.5% | 2 |
+| 12 | 1.4 h | 21.6 h | 660 | 10% | 4 |
+| 14 | 3.2 h | 48.7 h | 910 | 23% | 8 |
+| 15 and up | 4 h | 60 h | 1,050 | 28% | 10 |
+
+Levels after 15 change nothing but the number: a record of WLO's effort.
 
 The beacon doesn't lose levels when it goes cold (friendlier); losing one could be added later
 for more tension.
