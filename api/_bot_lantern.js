@@ -40,6 +40,7 @@ import {
   stokesFor,
   stoke,
   wipe,
+  dailyCopy,
 } from './_lantern.js';
 
 const API = 'https://discord.com/api/v10';
@@ -96,7 +97,7 @@ function beaconEmbed(b, now, site) {
     const sticker = STICKERS.find((s) => s.id === b.drop.sticker);
     lines.push(
       '',
-      say(b.drop.shiny ? 'bot_lantern.drop_waiting_shiny' : 'bot_lantern.drop_waiting', {
+      say(b.drop.shiny ? 'bot_lantern.drop_fell_shiny' : 'bot_lantern.drop_fell', {
         rarity: rarityName(sticker?.rarity || 'common'),
       }),
     );
@@ -211,6 +212,7 @@ export async function handleLanternButton(ctx) {
   const site = origin(ctx);
   const action = custom_id.split(':')[1];
   try {
+    await dailyCopy(); // today's copy of the albums in the Gist, by the first to play
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
     if (action === 'wipe') return await doWipe(ctx, { uid, site });

@@ -1963,51 +1963,49 @@ season_pauses:
   fix_by: от {name}
   fix_no_weeks: Сейчас нельзя исправить предстоящие недели.
 lantern:
-  page_title: Поддерживать свет маяка
+  page_title: Поддерживайте огонь в фонаре
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: "«Поддерживать свет маяка» — это игра WLO. Войдите как участник WLO, чтобы играть."
-  loading: Разжигание маяка…
-  load_failed: Не удалось связаться с маяком. Повторная попытка через мгновение.
+  wlo_only: Keep the Lantern Lit — игра альянса WLO. Войдите как участник WLO, чтобы играть.
+  loading: Зажигаем фонарь…
+  load_failed: Не удалось связаться с маяком. Попробуем снова через мгновение.
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс блестящего ×2
+  roaring_bonus: Шанс редкой находки ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит уже {time}
-  cold_for: Остыл {time}
-  never_lit: Никогда не зажигался
+  cold_for: Остывает {time}
+  never_lit: Еще не зажигали
   stoke: Подбросить (+8%)
-  relight: Зажечь снова (+35%)
-  stoke_wait: Следующая заправка {when}
-  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
-  hint: Подбрасывайте каждые {every} · {chance}% шанс выпадения при заправке
+  relight: Зажечь заново (+35%)
+  stoke_wait: Следующая подпитка {when}
+  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить топлива.'
+  hint: Подпитывайте каждые {every} · {chance}% шанс выпадения при подпитке
   fact_next: Следующий уровень
-  fact_next_value_one: через {n} подбрасывание
-  fact_next_value_few: через {n} подбрасывания
-  fact_next_value_other: через {n} подбрасываний
+  fact_next_value_one: через {n} подпитку
+  fact_next_value_few: через {n} подпитки
+  fact_next_value_other: через {n} подпиток
   fact_cold: Остывает
-  fact_last: Последний подбросил
+  fact_last: Последний подпитал
   fact_last_value: "{name}, {when}"
-  drop_title: "{rarity} наклейка!"
-  drop_title_shiny: Блестящая {rarity} наклейка!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: С маяка упала наклейка. Кто первым заберет, тот её и получит.
+  drop_announce: С маяка упала наклейка. Кто первым заберет, того она и будет.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
-  you_relit: Вы снова зажгли маяк. +{xp} ОП
+  you_relit: Вы зажгли маяк заново. +{xp} ОП
   beacon_up: Маяк достиг {level} уровня!
-  you_dropped: 'Выпала наклейка: заберите её, пока это не сделал кто-то другой!'
-  on_cooldown: Вы недавно подбрасывали масло. Следующая заправка {when}.
+  you_dropped: 'Выпала наклейка: забирайте, пока ее не забрал кто-то другой!'
+  on_cooldown: Вы недавно подпитывали маяк. Следующая подпитка {when}.
   claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
   shiny_word: Блестящая
-  too_late: 'Слишком поздно: {name} забрал её.'
-  too_late_nobody: 'Слишком поздно: кто-то оказался быстрее.'
+  too_late: 'Уже поздно: {name} забрал(а) её.'
+  too_late_nobody: 'Уже поздно: кто-то был быстрее.'
   level_up: Вы достигли {level} уровня!
-  failed: Не удалось. Пожалуйста, попробуйте еще раз.
+  failed: Что-то пошло не так. Пожалуйста, попробуйте снова.
   my_level: Ваш уровень
   my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
@@ -2028,16 +2026,16 @@ lantern:
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
 activity:
-  page_title: Портал Discord
-  sub_steward: Портал Стюарда
-  sub_officer: Портал Офицера
-  sub_player: Портал Игрока
+  page_title: Discord Портал
+  sub_steward: Портал управляющего
+  sub_officer: Портал офицера
+  sub_player: Портал игрока
   connecting: Подключение к Discord…
-  no_answer: Discord не ответил. Закройте Активность и откройте снова.
+  no_answer: Discord не отвечает. Закройте Activity и откройте снова.
   signing_in: Вход через Discord…
-  sign_in_failed: Не удалось войти через Discord. Закройте Активность и откройте снова.
-  outside_discord: Это меню Активности LA-S78 в Discord. Откройте его из Discord; здесь отображается то, что доступно при текущем входе.
-  sec_steward: Стюард
+  sign_in_failed: Не удалось войти через Discord. Закройте Activity и откройте снова.
+  outside_discord: Это меню Activity для LA-S78 в Discord. Откройте его из Discord; здесь отображается то, что доступно при текущем входе.
+  sec_steward: Управляющий
   sec_steward_note: Руководство сервера
   sec_officer: Офицер
   sec_officer_note: R4 и R5
@@ -2046,9 +2044,9 @@ activity:
   back: Портал
   search: Поиск инструментов, гайдов и правил
   found_reading: Гайды и правила
-  cap_show_current: Нажмите, чтобы показать, кто сейчас удерживает Капитолий
-  cap_show_next: Нажмите, чтобы показать, кто захватит Капитолий следующим
-  open_site: Нужна полная версия?
+  cap_show_current: Нажмите, чтобы узнать, кто удерживает Капитолий сейчас
+  cap_show_next: Нажмите, чтобы узнать, кто захватит Капитолий следующим
+  open_site: Нужна полная версия страницы?
   open_site_link: Открыть la-s78.app
   tools:
     steward_tools:
@@ -2056,9 +2054,9 @@ activity:
       sub: Одобрения, изображения, миграция и поиск
     blacklist:
       title: Черный список
-      sub: Позиции, время последнего появления и обновление
+      sub: Позиции, последнее появление и обновление
     dashboard:
-      title: Панель управления альянсом
+      title: Панель альянса
       sub: Участники, графики и ротация караванов
     nominate:
       title: Номинации на награды
@@ -2080,7 +2078,7 @@ activity:
       sub: Механики, стратегии и билды
     user:
       title: Мои настройки
-      sub: Оформление и ваш аккаунт
+      sub: Внешний вид и ваш аккаунт
     lantern:
-      title: Поддерживать свет маяка
-      sub: Маяк WLO и альбом наклеек
+      title: Поддерживайте огонь в фонаре
+      sub: Маяк WLO и альбом с наклейками

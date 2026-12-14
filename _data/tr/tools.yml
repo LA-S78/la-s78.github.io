@@ -1948,47 +1948,45 @@ lantern:
   ribbon: "[{tag}] {set} · Fener seviyesi {level}"
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
-  wlo_only: Feneri Yanık Tut, WLO'nun bir oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
   loading: Fener yakılıyor…
   load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen kıvılcımlar
   state_cold: Soğuk kül
-  roaring_bonus: Parlak şansı ×2
+  roaring_bonus: Parlaklık şansı ×2
   oil: "{n}% yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
-  never_lit: Hiç yakılmadı
-  stoke: Körüklü (+8%)
+  never_lit: Hiç yanmadı
+  stoke: Besle (+8%)
   relight: Yeniden yak (+35%)
-  stoke_wait: Sıradaki körükleme {when}
-  brazier_label: 'Mangal: {state}, {n}% yağ. Körüklemek için dokun.'
-  hint: Her {every} sürede bir körükle · Körükleme başına {chance}% düşme şansı
+  stoke_wait: Sonraki besleme {when}
+  brazier_label: 'Mangal: {state}, {n}% yağ. Beslemek için dokunun.'
+  hint: Her {every} sürede bir besleyin · Her beslemede {chance}% düşme şansı
   fact_next: Sonraki seviye
-  fact_next_value_one: "{n} körükleme içinde"
-  fact_next_value_other: "{n} körükleme içinde"
-  fact_cold: Söner
-  fact_last: Son körükleyen
+  fact_next_value_one: "{n} beslemede"
+  fact_next_value_other: "{n} beslemede"
+  fact_cold: Soğur
+  fact_last: Son besleme
   fact_last_value: "{name}, {when}"
-  drop_title: Bir {rarity} çıkartma!
-  drop_title_shiny: Bir Parlak {rarity} çıkartma!
-  drop_claim: Almak için dokun
-  drop_announce: Fenerden bir çıkartma düştü. İlk alan ona sahip olur.
-  you_stoked: "{n}% yağ ekledin. +{xp} XP"
-  you_relit: Feneri yeniden yaktın. +{xp} XP
+  drop_claim: Almak için dokunun
+  drop_announce: Fenerden bir çıkartma düştü. İlk alan kapar.
+  you_stoked: "{n}% yağ eklediniz. +{xp} XP"
+  you_relit: Feneri yeniden yaktınız. +{xp} XP
   beacon_up: Fener {level} seviyesine ulaştı!
-  you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce al!'
-  on_cooldown: Yakın zamanda körükledin. Bir sonraki körükleme {when}.
-  claimed_new: "{name} ({rarity}) aldın! Albümünde yeni. +{xp} XP"
-  claimed_dupe: "{name} ({rarity}) tekrar aldın. +{xp} XP"
+  you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce alın!'
+  on_cooldown: Yakın zamanda besleme yaptınız. Sonraki besleme {when}.
+  claimed_new: "{name} ({rarity}) aldınız! Albümünüzde yeni. +{xp} XP"
+  claimed_dupe: "{name} ({rarity}) tekrar aldınız. +{xp} XP"
   shiny_word: Parlak
   too_late: 'Çok geç: {name} kaptı.'
-  too_late_nobody: 'Çok geç: biri daha hızlı davrandı.'
-  level_up: "{level} seviyesine ulaştın!"
-  failed: Bu işe yaramadı. Lütfen tekrar dene.
-  my_level: Seviyen
+  too_late_nobody: 'Çok geç: bir başkası daha hızlı davrandı.'
+  level_up: "{level} seviyesine ulaştınız!"
+  failed: İşe yaramadı. Lütfen tekrar deneyin.
+  my_level: Seviyeniz
   my_xp: "{next} seviyesi için {into}/{need} XP"
   journal_title: "[{tag}] Saha günlüğü · {set}"
   collected: "{have}/{all} çıkartma toplandı · {shiny} Parlak"
@@ -1999,12 +1997,12 @@ lantern:
   rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Yadigâr
+  rarity_relic: Kalıntı
   owned_count: "×{n}"
   shiny_count: "{n} Parlak"
   inspect_close: Kapat
-  inspect_have_one: "{n} kopyan var"
-  inspect_have_other: "{n} kopyan var"
+  inspect_have_one: "{n} adet var"
+  inspect_have_other: "{n} adet var"
   rank_r5: İttifak lideri (R5)
 activity:
   page_title: Discord Portalı
@@ -2012,27 +2010,27 @@ activity:
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
   connecting: Discord'a bağlanılıyor…
-  no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar aç.
+  no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar açın.
   signing_in: Discord ile giriş yapılıyor…
-  sign_in_failed: Discord girişi başarısız oldu. Etkinliği kapatıp tekrar aç.
-  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord'dan aç; burası mevcut girişinin ne göreceğini gösterir.
-  sec_steward: Kâhya
-  sec_steward_note: Sunucu yönetimi
+  sign_in_failed: Discord girişi çalışmadı. Etkinliği kapatıp tekrar açın.
+  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilir.
+  sec_steward: Yönetici
+  sec_steward_note: Sunucu liderliği
   sec_officer: Subay
   sec_officer_note: R4 ve R5
   sec_player: Oyuncu
   sec_player_note: Herkes
   back: Portal
-  search: Araçları, rehberleri ve kuralları ara
+  search: Araçları, rehberleri ve kuralları arayın
   found_reading: Rehberler ve kurallar
-  cap_show_current: Capitol'ü şu an kimin tuttuğunu görmek için dokun
-  cap_show_next: Capitol'ü bir sonraki kimin alacağını görmek için dokun
-  open_site: Tam sayfaya mı ihtiyacın var?
+  cap_show_current: Şu an Kongre Binasını kimin tuttuğunu görmek için dokunun
+  cap_show_next: Bir sonraki Kongre Binasını kimin alacağını görmek için dokunun
+  open_site: Tam sayfaya mı ihtiyacınız var?
   open_site_link: la-s78.app sitesini aç
   tools:
     steward_tools:
-      title: Kâhya araçları
-      sub: Onaylar, resimler, göç ve aramalar
+      title: Yönetici araçları
+      sub: Onaylar, görseller, göç ve aramalar
     blacklist:
       title: Kara liste
       sub: Konumlar, son görülme ve yenileme
@@ -2041,25 +2039,25 @@ activity:
       sub: Üyeler, çizelgeler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
-      sub: Bu haftanın ödülleri için oyuncuları aday göster
+      sub: Bu haftanın ödülleri için oyuncu aday gösterin
     distribute:
       title: Kral konsolu
       sub: Kralın ödüllerini dağıt
     calendar:
       title: Takvim
-      sub: Etkinlikler, Capitol ve Krallık Savaşı
+      sub: Etkinlikler, Kongre Binası ve Krallık Savaşı
     territory:
       title: Bölge haritası
       sub: İttifaklar, sıralamalar ve NAP sınırları
     rules:
       title: Sunucu kuralları
-      sub: NAP, Capitol, göç ve daha fazlası
+      sub: NAP, Kongre Binası, göç ve daha fazlası
     guides:
       title: Oyun rehberleri
       sub: Mekanikler, stratejiler ve dizilimler
     user:
       title: Ayarlarım
-      sub: Görünüm ve hesabın
+      sub: Görünüm ve hesabınız
     lantern:
       title: Feneri Yanık Tut
       sub: WLO'nun feneri ve çıkartma albümü

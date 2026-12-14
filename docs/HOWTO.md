@@ -493,6 +493,11 @@ The same game is on the page `/lantern.html`: the Lantern tile in the Discord Ac
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
 journal" under the game's message.
 
+To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
+Stewards, a **Test panel** (drop stickers, end your cooldown, set the oil and level, wipe). The
+full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
+(`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
+
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
 

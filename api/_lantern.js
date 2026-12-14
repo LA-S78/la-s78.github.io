@@ -23,9 +23,14 @@
 //   cd:<uid>   a player's cooldown, expiring by itself
 //   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny)
 //   post       JSON { channel, message }: the game's message in Discord
+//   copied     set for a day once today's copy of the albums is in the Gist (step L3)
+//
+// The albums are copied to the Gist once a day (lantern-albums.json: the latest copy and the
+// one before it), by whoever plays first that day, so players' collections survive the store.
 
 import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
+import { getWaitUntil } from './_after_response.js';
 
 const MIN = 60 * 1000;
 export const MAX_COOLDOWN = 4 * 60 * MIN;
@@ -357,6 +362,128 @@ export async function wipe({ env = process.env } = {}) {
     if (doomed.length) await store([['DEL', ...doomed]], { env });
   } while (cursor !== '0');
   return players;
+}
+
+// --- The daily copy in the Gist (step L3) ---
+
+export const ALBUMS_FILE = 'lantern-albums.json';
+const DAY_S = 24 * 3600;
+
+/** Every player's XP and stickers, and the beacon: { at, beacon, players: { uid: … } }. */
+export async function readAll({ env = process.env, now = Date.now() } = {}) {
+  const p = lanternPrefix(env);
+  const uids = [];
+  let cursor = '0';
+  do {
+    const [[next, found]] = await store([['SCAN', cursor, 'MATCH', `${p}p:*`, 'COUNT', 500]], {
+      env,
+    });
+    cursor = String(next);
+    for (const key of found || []) uids.push(key.slice(`${p}p:`.length));
+  } while (cursor !== '0');
+  const flats = uids.length
+    ? await store(
+        uids.map((uid) => ['HGETALL', `${p}p:${uid}`]),
+        { env },
+      )
+    : [];
+  const players = {};
+  uids.forEach((uid, i) => {
+    const flat = flats[i] || [];
+    const row = { name: '', xp: 0, c: {}, s: {} };
+    for (let j = 0; j + 1 < flat.length; j += 2) {
+      const [f, v] = [flat[j], flat[j + 1]];
+      if (f === 'xp') row.xp = Number(v) || 0;
+      else if (f === 'name') row.name = v;
+      else if (f.startsWith('c:')) row.c[f.slice(2)] = Number(v) || 0;
+      else if (f.startsWith('s:')) row.s[f.slice(2)] = Number(v) || 0;
+    }
+    players[uid] = row;
+  });
+  const { beacon } = await readBeacon({ env });
+  return { at: now, beacon, players };
+}
+
+/**
+ * Today's copy, if nobody has made it yet: true when this call took the job (run `copy` then,
+ * after the answer). The job is taken in the store first, so only one request a day makes it.
+ */
+export async function dailyCopyDue({ env = process.env } = {}) {
+  const [took] = await store([['SET', `${lanternPrefix(env)}copied`, '1', 'NX', 'EX', DAY_S]], {
+    env,
+  });
+  return took === 'OK';
+}
+
+/** Makes the copy (latest, and the one before it kept as `previous`). Errors: tried in an hour. */
+export async function copyAlbums({ env = process.env, save } = {}) {
+  try {
+    const copy = await readAll({ env });
+    if (save) await save(copy);
+    else {
+      const { gistJson, updateGist } = await import('./_gist.js');
+      await updateGist((gist) => {
+        const file = gistJson(gist, ALBUMS_FILE, {});
+        return {
+          files: { [ALBUMS_FILE]: { latest: copy, previous: file.latest || null } },
+          description: 'Keep the Lantern Lit: albums copied',
+        };
+      });
+    }
+    return copy;
+  } catch (err) {
+    console.error('Lantern copy:', err.message);
+    await store([['SET', `${lanternPrefix(env)}copied`, '1', 'EX', 3600]], { env }).catch(() => {});
+    return null;
+  }
+}
+
+/** Today's copy of the albums, if nobody has made it yet: after the answer where Vercel allows. */
+export async function dailyCopy({ env = process.env } = {}) {
+  try {
+    if (!(await dailyCopyDue({ env }))) return;
+    const job = copyAlbums({ env });
+    const waitUntil = getWaitUntil();
+    if (waitUntil) waitUntil(job);
+    else await job;
+  } catch (err) {
+    console.error('Lantern copy:', err.message);
+  }
+}
+
+// --- The test panel (step L3): the test site only, Stewards only ---
+
+/** Whether test changes are allowed here: never on the live site. */
+export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:live:';
+
+/**
+ * A test change: 'drop' / 'drop-shiny' (a sticker waits), 'cooldown' (the player's own ends),
+ * 'oil' (set to `value`%, 0 = cold), 'level-up' / 'level-down', 'wipe'. Plain saves: testing.
+ */
+export async function testChange(what, { uid, value, env = process.env, now = Date.now() }) {
+  if (!testAllowed(env)) throw new Error('Not on the live site');
+  const k = keys(env, uid);
+  if (what === 'wipe') return { players: await wipe({ env }) };
+  if (what === 'cooldown') {
+    await store([['DEL', k.cd]], { env });
+    return {};
+  }
+  const { beacon } = await readBeacon({ env });
+  const b = { ...beacon, fuel: fuelAt(beacon, now), at: now };
+  if (what === 'drop' || what === 'drop-shiny') {
+    const sticker = rollSticker();
+    b.drop = { sticker: sticker.id, shiny: what === 'drop-shiny', at: now };
+  } else if (what === 'oil') {
+    const fuel = Math.max(0, Math.min(100, Number(value) || 0));
+    if (fuel > 0 && b.fuel <= 0) b.litSince = now;
+    b.fuel = fuel;
+  } else if (what === 'level-up' || what === 'level-down') {
+    const level = Math.max(1, Math.min(30, b.level + (what === 'level-up' ? 1 : -1)));
+    b.level = level;
+    b.stokes = stokesFor(level);
+  } else throw new Error(`Unknown test: ${what}`);
+  await store([['SET', k.beacon, JSON.stringify(b)]], { env });
+  return {};
 }
 
 /** Whether the game can run here (the store is set up). */
