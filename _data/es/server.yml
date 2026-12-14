@@ -370,8 +370,6 @@ bot_lantern:
   cold_since: Se enfrió {when}. La siguiente carga la reenciende.
   burning_since: Ardiendo desde {when}
   last: Última carga por **{name}** {when}
-  next_open: La siguiente carga se abre {when}
-  next_ready: Listo para la siguiente carga
   roaring_bonus: 'Rugiente: ¡probabilidades dobles de brillante!'
   drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
   drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."

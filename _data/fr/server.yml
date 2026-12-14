@@ -370,8 +370,6 @@ bot_lantern:
   cold_since: Éteint depuis {when}. La prochaine alimentation la rallumera.
   burning_since: Allumée depuis {when}
   last: Dernière alimentation par **{name}** {when}
-  next_open: Prochaine alimentation possible {when}
-  next_ready: Prête pour la prochaine alimentation
   roaring_bonus: 'Rugissant : chances de Brillant doublées !'
   drop_fell: "✨ Un autocollant est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
   drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
