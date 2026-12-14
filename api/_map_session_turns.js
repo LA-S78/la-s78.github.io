@@ -46,6 +46,8 @@ export function cleanSettings(input = {}) {
     perTurn: int(input.perTurn, 1, 10, 1),
     max: int(input.max, 0, 169, 0),
     timer: Number(input.timer) > 0 ? int(input.timer, 30, MAX_TIMER, 120) : 0,
+    // Ping each alliance in the NAP server's planning channel when its turn starts (step 6c)
+    ping: input.ping !== false && input.ping !== 'false',
   };
 }
 
@@ -72,8 +74,10 @@ export function canTake(tag, state, facts) {
   return facts.unclaimed > 0 && (!state.max || facts.holdings(tag) < state.max);
 }
 
+// started: when this turn began, which tells a new turn from the same one (a ping per turn)
 const newTurn = (tag, state, now) => ({
   tag,
+  started: now,
   left: state.perTurn,
   deadline: state.timer ? now + state.timer * 1000 : null,
 });
@@ -142,6 +146,19 @@ export function runOut(state, order, facts, now) {
     s = advance(s, order, facts, s.turn.deadline);
   }
   return { state: s, ran };
+}
+
+/**
+ * The turn to tell an alliance about (step 6c: a ping in Discord), or null: a turn that has
+ * just started, in Rounds or Steward's call, not paused (Resume tells the turn it starts again).
+ */
+export function turnToPing(before, after, { resumed = false } = {}) {
+  const t = after?.turn;
+  if (!t || after.paused || after.done || after.mode === 'free' || after.ping === false)
+    return null;
+  if (!resumed && before?.turn && before.turn.started === t.started && before.turn.tag === t.tag)
+    return null;
+  return t;
 }
 
 /** New limits mid-session: the same mode keeps its place; another mode starts afresh. */
