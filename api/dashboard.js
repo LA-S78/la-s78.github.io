@@ -15,7 +15,8 @@
 //
 // Rules and storage: api/_dashboard.js and docs/DECISIONS.md ("Alliance Dashboard").
 // Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
-// (?positions), the Caravan Rotor (caravan-*), nominate-link. See docs/API-MAP.md.
+// (?positions), the Caravan Rotor (caravan-*), nominate-link, planning the map together in the
+// Discord Activity (?map-session, map-session-*: api/_map_session.js). See docs/API-MAP.md.
 
 import {
   ID_PATTERN,
@@ -36,6 +37,7 @@ import { testSteward } from './_test_steward.js';
 import { migrationForAlliance, migrationMap, migrationSteward } from './_migration.js';
 import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
+import { isMapSessionRequest, mapSession } from './_map_session.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -106,6 +108,9 @@ async function respond(req, res) {
   }
   const steward = isSteward(session.uid);
   const access = viewerAccess(session, steward);
+  // Planning the map together in the Discord Activity (api/_map_session.js): before the Gist
+  // is read, as the map checks the session every few seconds
+  if (isMapSessionRequest(req)) return mapSession(req, res, { session, steward });
 
   let gist;
   try {

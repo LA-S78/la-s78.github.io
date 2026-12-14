@@ -39,6 +39,7 @@ import { fetchSourceTable, fetchSheetTabs, fetchSheetGrid } from './_google_sour
 import { sameHeading, sheetCallAllowed } from './_sheet_list.js';
 import { say } from './_messages.js';
 import { doneToday, fingerprint, markDone } from './_daily_done.js';
+import { SEASONS_FILE, seasonOf } from './_map_seasons.js';
 
 export const MIGRATION_FILE = 'migration.json';
 export const TABLES = ['applications', 'blacklist'];
@@ -609,7 +610,8 @@ const mapMember = (m, tag) => ({
  * day, SERVER_ALLIANCES_PER_DAY a day between everyone). Stewards; or the officers of an
  * alliance the table is shared with, when the Position column is shown to officers (then the
  * card has only the columns ticked for them).
- * Answers { server, player, alliance: { tag, name, at, members } | null, note, lookups }.
+ * Answers { server, season, player, alliance: { tag, name, at, members } | null, note, lookups }:
+ * `season` is the map that server is on (api/_map_seasons.js), 1 or 2.
  */
 export async function migrationMap(
   req,
@@ -732,6 +734,9 @@ export async function migrationMap(
   return res.status(200).json({
     // The server number as the table shows it (officers: when its column is shown to them)
     server: steward || p.server != null ? server : null,
+    // Which map to draw them on: also sent when the number isn't (it only says "on or
+    // before the newest server on Season 2")
+    season: seasonOf(server, gistJson(gist, SEASONS_FILE, {})),
     player,
     alliance: alliance
       ? {

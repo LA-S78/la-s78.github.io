@@ -30,6 +30,13 @@ import {
 } from './_alliance_register.js';
 
 export const MAP_FILE = 'map-state.json';
+// Who holds which territory: Season 1's map, and Season 2's (the shared Season 2 plan, owner
+// 2026-12-13; its squares are S2_<column><row>, _data/cities_s2.yml). Both by ID when stored.
+export const OWNERSHIP_KEYS = ['territory_ownership', 'season2_ownership'];
+const ownersBoth = (state, ref) =>
+  Object.fromEntries(
+    OWNERSHIP_KEYS.filter((k) => k in (state || {})).map((k) => [k, mapOwners(state[k], ref)]),
+  );
 export const isById = (stored) => Boolean(stored && stored.version === 2);
 
 /** The tag-keyed view of the stored file (unchanged when it's stored by tag). */
@@ -59,6 +66,7 @@ export function mapView(stored, register) {
     ...state,
     alliances,
     territory_ownership: mapOwners(stored.territory_ownership, ref),
+    ...ownersBoth(stored, ref),
   };
 }
 
@@ -103,6 +111,7 @@ export function byIdForm(view, register, now = new Date()) {
     ...state,
     alliances,
     territory_ownership: mapOwners(view.territory_ownership, ref),
+    ...ownersBoth(view, ref),
   };
   const changed = synced.added || synced.parked || synced.linked;
   return { stored, register: changed ? reg : null, added: synced.added, parked: synced.parked };
@@ -131,7 +140,8 @@ export function countRefs(view) {
   }
   let owned = 0;
   let other = 0;
-  for (const o of Object.values(view?.territory_ownership || {})) {
+  const owners = OWNERSHIP_KEYS.flatMap((k) => Object.values(view?.[k] || {}));
+  for (const o of owners) {
     if (!o?.owner) continue;
     if (list[o.owner]) owned += 1;
     else other += 1;

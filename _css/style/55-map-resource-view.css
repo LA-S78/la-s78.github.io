@@ -170,6 +170,47 @@
   max-width: 100%;
 }
 
+/* A buff is a button: tapped, the list of what gives it opens under its alliance */
+button.buff-badge {
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.buff-badge:hover {
+  border-color: rgba(var(--active-theme-bright), 0.8);
+}
+
+button.buff-badge[aria-expanded='true'] {
+  border-color: var(--text-main);
+  box-shadow: 0 0 0 1px var(--text-main);
+}
+
+button.buff-badge:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.buff-detail {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--overlay-8);
+  border-radius: 4px;
+  background: var(--overlay-3);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.buff-detail-title,
+.buff-detail-total {
+  color: var(--text-muted);
+}
+
+.buff-detail-line strong {
+  color: var(--white);
+}
+
 .buff-badge strong {
   white-space: nowrap;
   color: var(--white);
@@ -231,3 +272,8 @@
   margin: 0;
 }
 
+
+/* Season 2's Windmill Manors: gathering speed for every resource (js/map.js RESOURCE_PALETTE) */
+.chip-gathering { background-color: #0ea5e9; }
+/* Only on Season 2's map */
+#map-container:not([data-season="2"]) .s2-only { display: none; }

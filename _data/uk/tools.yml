@@ -1012,121 +1012,128 @@ blacklist_planner:
   st_failed: 'Не вдалося завантажити дані стюарда: {error}'
 map_planner:
   view: 'Вигляд:'
-  zoom_in: Наблизити
-  zoom_out: Віддалити
+  zoom_in: Збільшити
+  zoom_out: Зменшити
   zoom_reset: Показати всю карту
   members_toggle: Мої учасники
   members_search: Знайти учасника (ім'я або ID)...
-  members_loading: Завантаження учасників...
+  members_loading: Завантаження ваших учасників...
   members_count: "{n} учасників [{tag}]"
   members_as_of: позиції станом на {time}
-  members_failed: 'Не вдалося показати учасників: {error}'
-  members_none: Учасників не знайдено
+  members_failed: 'Учасників не вдалося відобразити: {error}'
+  members_none: Жоден учасник не знайдений
   member_coords: X {x} · Y {y}
-  member_in: в {place}
+  member_in: у {place}
   member_close: Закрити
-  game_might: Сила
+  game_might: Міць
   game_kills: Вбивства
   game_alliance: Альянс
   game_sanctuary: Сховище
-  nap_toggle: Всі гравці NAP
+  nap_toggle: Всі NAP гравці
   nap_search: Знайти гравця (ім'я, ID або [TAG])...
-  nap_loading: Завантаження гравців NAP...
-  nap_refreshing: Надсилання запиту до гри щодо кожного альянсу NAP...
-  nap_count: "{n} гравців у {a} альянсах NAP"
-  nap_empty: 'Позиції ще не збережено: натисніть Оновити для завантаження'
+  nap_loading: Завантаження NAP гравців...
+  nap_refreshing: Оновлення кожного NAP альянсу через гру...
+  nap_count: "{n} гравців у {a} NAP альянсах"
+  nap_empty: 'Позиції ще не збережені: оновіть, щоб завантажити їх'
   nap_missing: 'Не завантажено: {tags}'
   nap_refresh: Оновити
   nap_refresh_left: Залишилося {left} з {max} оновлень сьогодні (один запит трекера на альянс)
-  nap_refresh_wait: 'Оновлено щойно: повторіть через {minutes} хв'
+  nap_refresh_wait: 'Оновлено щойно: наступне через {minutes} хв'
   server_loading: Завантаження карти сервера {server}...
   server_loading_unknown: Завантаження карти їхнього сервера...
   server_title: Сервер {server}
   server_title_unknown: Їхній сервер
-  server_player: "{name} на X {x} · Y {y}"
+  server_player: "{name} за координатами X {x} · Y {y}"
   server_members: "{n} учасників [{tag}] {name}"
   server_alone: 'Тільки {name}: їхній альянс не відображається'
   server_as_of: станом на {time}
-  server_lookups: Використано {used} з {max} переглядів альянсів сьогодні
+  server_lookups: Використано {used} з {max} пошуків альянсів сьогодні
   server_note_no_alliance: Вони не в альянсі.
   server_note_alliance_not_found: Їхній альянс не знайдено на цьому сервері.
-  server_note_no_tracker: Наразі неможливо отримати інформацію про альянси.
-  server_note_lookups_used: 'Ліміт переглядів альянсів на сьогодні вичерпано: спробуйте завтра.'
-  server_note_alliance_unavailable: 'Трекер не відповів: альянс не відображається.'
-  server_same_map: Хто утримує територію там — невідомо, тому карта показує рівні.
+  server_note_no_tracker: Пошук альянсів зараз недоступний.
+  server_note_lookups_used: 'Ліміт пошуку альянсів вичерпано: спробуйте завтра.'
+  server_note_alliance_unavailable: 'Трекер не відповів: їхній альянс не відображається.'
+  server_same_map: Хто володіє територією там — невідомо, тому карта показує рівні.
   server_back: Назад до нашої карти
-  spot_status: "{name} (чорний список) на {x}, {y}"
+  spot_status: "{name} (у чорному списку) за координатами {x}, {y}"
   spot_hide: Приховати
-  server_failed: 'Не вдалося показати карту їхнього сервера: {error}'
-  tag_ambiguous: "[{tag}] може означати кілька альянсів ({options}). Введіть тег точно, враховуючи великі літери."
+  server_failed: 'Карту їхнього сервера неможливо відобразити: {error}'
+  tag_ambiguous: "[{tag}] може означати більше ніж один альянс ({options}). Введіть тег точно, враховуючи великі літери."
   levels: Рівні
   alliances: Альянси
   resources: Ресурси
-  buff_summary: Підсумок баффів
-  toggle_buff_summary: Перемкнути підсумок баффів
-  close_buff_summary: Закрити підсумок баффів
+  buff_summary: Зведення бафів
+  toggle_buff_summary: Перемкнути зведення бафів
+  close_buff_summary: Закрити зведення бафів
   planner_mode: Режим планування
   override_label: 'Змінити на:'
-  override_placeholder: Наприклад, WLO
-  override_help: Введіть тег, щоб замінити призначення. Залиште порожнім для циклічного вибору.
-  submit_plan: Надіслати план
+  override_placeholder: 'НАПРИКЛАД: WLO'
+  override_help: Введіть тег, щоб змінити призначення за кліком. Залиште порожнім, щоб перемикати по колу.
+  submit_plan: Відправити план
   compare_label: Порівняти план з актуальною картою
   show_live: Наживо
   show_plan: Мій план
   discard: Відхилити
-  discard_confirm: Відхилити заплановані зміни ({n})? Цю дію неможливо скасувати.
+  discard_confirm: Відхилити ваші заплановані зміни ({n})? Цю дію не можна скасувати.
   discard_ok: Відхилити план
   share_plan: Поділитися планом
-  share_help: 'Посилання на цей план: воно відкривається з вашими змінами у Режимі планування.'
+  share_help: 'Посилання на цей план: воно відкривається з вашими змінами в режимі планування.'
   share_copied: 'Посилання скопійовано: вставте його у Discord або повідомлення.'
-  share_copy_prompt: Копіювати посилання на план
-  share_loaded_one: Спільний план відкрито в Режимі планування ({n} зміна).
-  share_loaded_few: Спільний план відкрито в Режимі планування ({n} зміни).
-  share_loaded_other: Спільний план відкрито в Режимі планування ({n} змін).
-  share_replace: Відкрити цей спільний план замість власного? Ваш поточний план на цьому пристрої буде замінено.
+  share_copy_prompt: Скопіювати посилання на план
+  share_loaded_one: Спільний план відкрито в режимі планування ({n} зміна).
+  share_loaded_few: Спільний план відкрито в режимі планування ({n} зміни).
+  share_loaded_other: Спільний план відкрито в режимі планування ({n} змін).
+  share_replace: Відкрити цей спільний план замість вашого? Ваш поточний план на цьому пристрої буде замінено.
   share_replace_ok: Відкрити спільний план
-  share_nothing: Це посилання на план не вносить змін до поточної карти.
-  share_invalid: Не вдалося зчитати посилання на план.
-  view_locked: Вимкніть Режим планування, щоб змінити вигляд
-  plan_saved: Ваш план збережено ({n} змін). Увімкніть Режим планування, щоб продовжити.
-  fullscreen: Повний екран
-  toggle_fullscreen: Перемкнути повний екран
+  share_nothing: Це посилання на план нічого не змінює на поточній карті.
+  share_invalid: Це посилання на план неможливо прочитати.
+  view_locked: Вимкніть режим планування, щоб змінити вигляд
+  plan_saved: Ваш план збережено ({n} змін). Увімкніть режим планування, щоб продовжити.
+  fullscreen: На весь екран
+  toggle_fullscreen: Перемкнути повноекранний режим
   exit: Вихід
   grain: Зерно
   timber: Деревина
   herbs: Трави
   solid_gather: 'Суцільний: Збір'
-  stripe_output: 'Смугастий: Виробництво'
+  stripe_output: 'Смуга: Видобуток'
   level_unknown: Рівень --
   level: Рівень {n}
   hover: Наведіть на територію
   owner: 'Власник:'
   unclaimed: Нічийна
-  buff: 'Бафф:'
+  buff: 'Баф:'
   none: Відсутній
-  no_active_buff: Немає активних баффів
-  drawer_title: Розподіл баффів альянсу
-  drawer_subtitle: Динамічний підрахунок на основі активної карти / призначення в планувальнику
+  no_active_buff: Немає активних бафів
+  drawer_title: Розподіл бафів альянсу
+  drawer_subtitle: Динамічний підрахунок на основі активної карти / призначень планувальника
   no_claims: Жоден альянс наразі не претендує на територію.
-  no_buffs: Немає призначених активних баффів
-  cities_one: "{n} Місто"
-  cities_few: "{n} Міста"
-  cities_other: "{n} Міст"
+  no_buffs: Активні бафи не призначені
+  cities_one: "{n} місто"
+  cities_few: "{n} міста"
+  cities_other: "{n} міст"
   col_alliance: Альянс
   col_holdings: Володіння
-  col_buffs: Активні баффи
+  col_buffs: Активні бафи
   buff_research_speed: Швидкість досліджень
   buff_troop_training_speed: Швидкість тренування військ
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
   buff_grain_gathering: Збір зерна
-  buff_grain_output: Виробництво зерна
+  buff_grain_output: Видобуток зерна
   buff_timber_gathering: Збір деревини
-  buff_timber_output: Виробництво деревини
+  buff_timber_output: Видобуток деревини
   buff_herb_gathering: Збір трав
-  buff_herb_output: Виробництво трав
-  no_changes: У вашому чернетковому плані не знайдено змін.
-  proposal_title: Надіслати пропозицію щодо території на карті
+  buff_herb_output: Видобуток трав
+  buff_healing_speed: Швидкість лікування
+  buff_gathering_speed: Швидкість збору
+  all_resources: Всі ресурси
+  season_label: 'Карта:'
+  season_1: Сезон 1
+  season_2: Сезон 2
+  no_changes: Змін у вашому чорновому плані не виявлено.
+  proposal_title: Відправити пропозицію щодо території карти
+  proposal_title_s2: Відправити пропозицію щодо карти 2 сезону
 proposals:
   title: Надіслати пропозицію
   close: Закрити
@@ -1760,6 +1767,22 @@ migration:
   map_confirm_unknown: Відкрити карту сервера {name} і показати їх на {x}, {y}?
   map_confirm_note: Учасники їхнього альянсу також будуть показані. Пошук альянсу використовує один з щоденних спільних запитів, якщо хтось ще не робив цього сьогодні.
   map_ok: Відкрити карту
+map_seasons:
+  title: Карта 2 сезону
+  loading: Завантаження...
+  help: '2 сезон приходить на сервери від найстаріших до новіших. Введіть номер найновішого сервера, що бере участь: цей сервер і всі старіші (з меншим номером) будуть відображені на карті 2 сезону тут і в інструменті міграції.'
+  now_none: Ще жоден сервер не перейшов до 2 сезону.
+  now_one: Сервер 1 у 2 сезоні.
+  now_range: Сервери 1–{n} у 2 сезоні.
+  ours_s1: 'Наш сервер ({server}): карта 1 сезону.'
+  ours_s2: 'Наш сервер ({server}): карта 2 сезону.'
+  set_by: Встановлено {name}, {when}
+  newest: Найновіший сервер у 2 сезоні
+  newest_placeholder: напр. 85
+  newest_help: Залиште порожнім, якщо жоден сервер ще не перейшов.
+  save: Зберегти
+  confirm_s2: 'Це переведе наш сервер ({server}) на карту 2 сезону: сторінка карти відкриватиметься у 2 сезоні для всіх. Зберегти?'
+  confirm_s1: Це поверне наш сервер ({server}) на карту 1 сезону для всіх. Зберегти?
 season_pauses:
   title: Сезонні паузи
   help: Між сезонами Війна Королівств може бути призупинена, а Король заморожений. Встановіть це тут, і календар, нагадування та Discord оновляться.

@@ -241,6 +241,8 @@ function start() {
   );
   // This map gone (another page): its page-wide listeners go too
   document.addEventListener('turbo:before-render', () => ends.abort(), { once: true });
+  // Or the other season's map in its place (js/map.js switchSeason)
+  document.addEventListener('map:restart', () => ends.abort(), { once: true });
   svg.addEventListener('pointerleave', (e) => {
     if (e.pointerType === 'mouse') lift(e);
   });
@@ -292,4 +294,5 @@ if (typeof window !== 'undefined') {
   else whenReady();
   document.addEventListener('turbo:load', () => whenReady());
   document.addEventListener('turbo:frame-render', () => whenReady());
+  document.addEventListener('map:restart', () => whenReady());
 }

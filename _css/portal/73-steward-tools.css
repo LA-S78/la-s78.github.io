@@ -583,3 +583,30 @@
 .rp-form {
   margin-top: 0.6rem;
 }
+
+/* Season 2 map (js/map-seasons.js) */
+.ms-now {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+.ms-form label {
+  display: block;
+  font-size: 0.85rem;
+  margin: 0.5rem 0 0.25rem;
+}
+.ms-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.ms-row input {
+  width: 8rem;
+  max-width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text-main);
+  color-scheme: dark;
+  background: var(--overlay-5);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}

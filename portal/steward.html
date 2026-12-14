@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -56,6 +56,9 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
     <!-- The Capitol rotation's coming weeks and corrections (js/season-pauses.js) -->
     <section class="st-card st-pauses" id="st-rotation"></section>
 
+    <!-- Which servers are on Season 2's map (js/map-seasons.js) -->
+    <section class="st-card st-map-seasons" id="st-map-seasons"></section>
+
     <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
     <section class="st-card st-migration" id="st-migration"></section>
 
@@ -88,6 +91,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
 <script src="/js/sheet-list.js"></script>
 <script src="/js/migration.js"></script>
 <script src="/js/season-pauses.js"></script>
+<script src="/js/map-seasons.js"></script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -679,6 +683,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
       // The season pauses card loads its own data too
       if (!pauses)
         pauses = window.SeasonPauses.mount($('st-pauses'), { ask, rotationEl: $('st-rotation') });
+      // So does the Season 2 map card
+      if (!mapSeasons) mapSeasons = window.MapSeasons.mount($('st-map-seasons'), { ask });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
@@ -703,6 +709,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses]
     }
     let migration = null;
     let pauses = null;
+    let mapSeasons = null;
     load().catch((err) => show(err.message, 'error'));
   })();
 </script>

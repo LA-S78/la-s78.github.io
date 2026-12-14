@@ -263,6 +263,14 @@ svg #layer1 path:hover {
   flex-wrap: wrap;
 }
 
+/* Season 1 / Season 2 (owner, 2026-12-13): above the toolbar, on its own line */
+.map-season-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
 .control-group {
   display: flex;
   align-items: center;
@@ -386,7 +394,8 @@ svg #layer1 path:hover {
   opacity: 0.45;
   cursor: not-allowed;
 }
-.share-plan-btn:disabled {
+.share-plan-btn:disabled,
+#btn-toggle-draft:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
@@ -514,6 +523,96 @@ svg #layer1 path:hover {
   padding: 8px 12px;
 }
 
+
+/* ==========================================================================
+   Planning together (Discord Activity, js/map-session.js): a Steward's session for everyone
+   in the Activity; the bar above the map's toolbar says who started it and who's here.
+   ========================================================================== */
+
+.map-session {
+  margin: 0 0 0.6rem;
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--control-radius);
+  background: var(--overlay-3);
+  font-size: 0.8rem;
+}
+
+.map-session.is-open {
+  border-color: var(--accent-color);
+}
+
+.map-session-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+}
+
+.map-session-row + .map-session-row {
+  margin-top: 6px;
+}
+
+.map-session-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-session-by,
+.map-session-hint,
+.map-session-note {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.map-session.is-failing .map-session-note {
+  color: var(--accent-text);
+}
+
+.map-session-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-session-face,
+.map-session-more {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-8);
+  border: 2px solid transparent;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.map-session-face.is-steward {
+  border-color: var(--accent-color);
+}
+
+.map-session-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-session-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* ==========================================================================
    "My members" (leaders only, owner request 2026-11-19; js/map-members.js): a dot for each
@@ -1027,4 +1126,9 @@ svg #layer1 path:hover {
 #map-container.is-server-loading .game-map {
   position: relative;
   min-height: 220px;
+}
+
+/* Another server's map (js/map-members.js showServer) is drawn on that server's season */
+#map-container.is-other-server .map-season-bar {
+  display: none;
 }
