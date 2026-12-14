@@ -1044,7 +1044,7 @@ map_planner:
   server_note_alliance_unavailable: 'Il tracker non ha risposto: la loro alleanza non è mostrata.'
   server_same_map: Chi detiene quale territorio lì non è noto, quindi la mappa mostra i livelli.
   server_back: Torna alla nostra mappa
-  spot_status: "{name} (lista nera) a {x}, {y}"
+  spot_status: "{name} (nella lista nera) a {x}, {y}"
   spot_hide: Nascondi
   server_failed: 'Impossibile mostrare la mappa del loro server: {error}'
   tag_ambiguous: "[{tag}] potrebbe riferirsi a più di un'alleanza ({options}). Digita il tag esattamente, con le maiuscole."
@@ -1076,8 +1076,8 @@ map_planner:
   alliance_plan_save: Salva per {tag}
   alliance_plan_save_short: Salva
   alliance_plan_undo: Annulla modifiche
-  alliance_plan_undo_confirm: Eliminare le modifiche non salvate e tornare al piano salvato dell'alleanza?
-  alliance_plan_failed: 'Operazione fallita: {error}'
+  alliance_plan_undo_confirm: Scartare le modifiche non salvate e tornare al piano salvato dell'alleanza?
+  alliance_plan_failed: 'Impossibile eseguire l''operazione: {error}'
   alliance_plan_offline: nessuna connessione
   alliance_plan_newer: "{name} ha salvato il piano di {tag} il {when}, dopo che lo hai aperto. Sovrascrivere?"
   alliance_plan_newer_note: "{name} ha salvato un piano più recente il {when}: Annulla le modifiche per vederlo."

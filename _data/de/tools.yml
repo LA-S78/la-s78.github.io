@@ -1014,7 +1014,7 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Stärke
+  game_might: Macht
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
@@ -1087,7 +1087,7 @@ map_planner:
   share_copy_prompt: Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstatt deines öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
   share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
@@ -1116,7 +1116,7 @@ map_planner:
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
   col_alliance: Allianz
-  col_holdings: Besitztümer
+  col_holdings: Besitzungen
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
@@ -1171,7 +1171,7 @@ map_planner:
   session_minutes: "{n} Min"
   session_apply: Regeln speichern
   session_cancel: Abbrechen
-  session_rules_hint: Neue Regeln gelten ab der nächsten Runde. Bereits gewählte Felder bleiben.
+  session_rules_hint: Neue Regeln gelten ab dem nächsten Zug. Bereits gewählte Felder bleiben.
   session_rules: Regeln
   session_over: Jede Allianz hat die Auswahl beendet.
   session_free_line: R4 und R5 jeder Allianz können jetzt wählen.
@@ -1190,7 +1190,7 @@ map_planner:
   session_hold_off_help: Wahlen starten wieder mit der verbleibenden Zeit
   session_on_hold_line: Vom Steward pausiert.
   session_on_hold_pick: Der Steward hat die Wahl pausiert.
-  session_log: Verlauf ({n})
+  session_log: Was passiert ist ({n})
   session_log_pick: "{by} wählte {square} für {tag}."
   session_log_set: "{by} setzte {square} auf {tag}."
   session_log_timeout: "{tag} hatte keine Zeit mehr."

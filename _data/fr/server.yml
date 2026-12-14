@@ -91,7 +91,7 @@ map_session:
   board_already: Un tableau de planification est déjà ouvert pour cette carte.
   board_month_full: Les tableaux de planification ont atteint la limite gratuite de ce mois. Ils seront de nouveau disponibles le mois prochain.
   board_none: Aucun tableau de planification n'est ouvert pour cette carte.
-  board_failed: Le tableau de planification n'a pas pu être atteint pour le moment. Réessayez plus tard.
+  board_failed: Le tableau de planification n'a pas pu être atteint pour le moment. Réessayez dans un instant.
   board_not_listed: Votre alliance ne figure pas dans l'ordre des alliances de ce tableau.
   board_max_reached: Votre alliance possède le nombre maximum de cases autorisé sur ce tableau.
   board_no_copy: Il n'y a aucun tableau enregistré à transférer.

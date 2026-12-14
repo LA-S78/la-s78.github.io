@@ -104,7 +104,7 @@ map_session:
   board_ping_bad_channel: Scegli uno dei canali testuali del server NAP.
   board_ping_no_post: Il bot non è riuscito a pubblicare nel canale. Concedi i permessi Visualizza canale, Invia messaggi e Menziona tutti i ruoli, quindi riprova.
   bad: La richiesta di pianificazione non è stata compresa.
-  no_store: La pianificazione condivisa non è ancora impostata su questo sito.
+  no_store: La pianificazione condivisa non è ancora configurata su questo sito.
   stewards_only: Solo uno Steward può farlo in una sessione di pianificazione.
   changed: Qualcun altro ha scelto nello stesso momento. Dai un'occhiata e riprova.
   officers_only: Solo l'R4 o l'R5 della tua alleanza possono scegliere le caselle.
@@ -113,7 +113,7 @@ map_session:
   nothing_to_undo: Non c'è nulla da annullare.
   not_your_turn: È il turno di {tag}.
   waiting: Attendi che lo Steward dia il turno alla tua alleanza.
-  done: 'Scelte terminate: nessuno può più scegliere riquadri.'
+  done: 'La selezione è terminata: nessuno può più scegliere altre caselle.'
 api_sheets:
   no_tabs: Nessuna scheda trovata nel foglio. Controlla che il link apra direttamente il foglio di calcolo.
   tabs_too_few: Meno di 2 schede corrispondono a quel pattern. Controllalo rispetto ai nomi delle schede (# è un numero qualsiasi, * è qualsiasi cosa).

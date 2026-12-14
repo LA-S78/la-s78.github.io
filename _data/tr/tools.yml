@@ -1030,7 +1030,7 @@ map_planner:
   nap_refresh_wait: 'Az önce yenilendi: {minutes} dakika sonra tekrar deneyin'
   server_loading: "{server} sunucusunun haritası yükleniyor..."
   server_loading_unknown: Sunucularının haritası yükleniyor...
-  server_title: "{server} Sunucusu"
+  server_title: Sunucu {server}
   server_title_unknown: Sunucuları
   server_player: "{name} · X {x} · Y {y}"
   server_members: "[{tag}] {name} üyesi {n} kişi"
@@ -1084,7 +1084,7 @@ map_planner:
   alliance_plan_save_over: Üzerine kaydet
   alliance_plan_done: "{tag} için kaydedildi."
   share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
-  share_copy_prompt: Planın bağlantısını kopyala
+  share_copy_prompt: Plan bağlantısını kopyala
   share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
   share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
   share_replace: Kendi planınız yerine bu paylaşılan planı mı açmak istiyorsunuz? Bu cihazdaki kendi planınız değiştirilecektir.
@@ -1181,7 +1181,7 @@ map_planner:
   session_turn: Sıra {tag} ittifakında, {n} hak kaldı.
   session_order: Sıra düzeni
   session_give: Sırayı {tag} ittifakına ver
-  session_skip: Turu atla
+  session_skip: Sırayı atla
   session_undo: Geri al
   session_undo_help: En son seçimi veya değişikliği geri al (bir öncesi için tekrarla)
   session_hold: Duraklat

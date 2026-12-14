@@ -1027,7 +1027,7 @@ map_planner:
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
   nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
-  nap_refresh_wait: 'Refrescado hace un momento: de nuevo en {minutes} min'
+  nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
   server_loading: Cargando el mapa del servidor {server}...
   server_loading_unknown: Cargando el mapa de su servidor...
   server_title: Servidor {server}
@@ -1076,7 +1076,7 @@ map_planner:
   alliance_plan_save: Guardar para {tag}
   alliance_plan_save_short: Guardar
   alliance_plan_undo: Deshacer cambios
-  alliance_plan_undo_confirm: "¿Descartar los cambios que aún no se han guardado y volver al plan guardado de la alianza?"
+  alliance_plan_undo_confirm: "¿Descartar los cambios no guardados y volver al plan guardado de la alianza?"
   alliance_plan_failed: 'No se pudo hacer eso: {error}'
   alliance_plan_offline: sin conexión
   alliance_plan_newer: "{name} guardó el plan de {tag} {when}, después de que lo abriste. ¿Sobrescribirlo?"
@@ -1094,7 +1094,7 @@ map_planner:
   view_locked: Desactiva el Modo Planificador para cambiar la vista
   plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
-  toggle_fullscreen: Alternar Pantalla completa
+  toggle_fullscreen: Alternar pantalla completa
   exit: Salir
   grain: Grano
   timber: Madera
@@ -1192,7 +1192,7 @@ map_planner:
   session_on_hold_pick: El Administrador ha pausado las elecciones.
   session_log: Lo que sucedió ({n})
   session_log_pick: "{by} eligió {square} para {tag}."
-  session_log_set: "{by} asignó {square} a {tag}."
+  session_log_set: "{by} estableció {square} para {tag}."
   session_log_timeout: "{tag} se quedó sin tiempo."
   session_log_skip: "{by} saltó el turno de {tag}."
   session_log_undo: "{by} retiró a {tag} de {square}."

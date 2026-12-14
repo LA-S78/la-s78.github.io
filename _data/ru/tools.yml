@@ -1021,7 +1021,7 @@ map_planner:
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
   members_failed: 'Не удалось показать участников: {error}'
-  members_none: Нет подходящих участников
+  members_none: Участник не найден
   member_coords: X {x} · Y {y}
   member_in: в {place}
   member_close: Закрыть
@@ -1071,14 +1071,14 @@ map_planner:
   override_help: Введите тег, чтобы переопределить назначение. Оставьте пустым, чтобы сбросить.
   submit_plan: Отправить план
   compare_label: Сравнить план с текущей картой
-  show_live: Живая
+  show_live: Живая карта
   show_plan: Мой план
   show_session: Сессия
   discard: Отменить
   discard_confirm: Удалить запланированные изменения ({n})? Это действие нельзя отменить.
   discard_ok: Удалить план
   share_plan: Поделиться планом
-  share_help: 'Ссылка на этот план: открывается с вашими изменениями в Режиме планировщика.'
+  share_help: 'Ссылка на этот план: открывается с вашими изменениями в режиме планировщика.'
   alliance_plan: План альянса
   alliance_plan_help: 'План вашего альянса: его видят только R4 и R5'
   alliance_plan_none: Для {tag} еще ничего не сохранено.
@@ -1089,16 +1089,16 @@ map_planner:
   alliance_plan_undo: Отменить изменения
   alliance_plan_undo_confirm: Удалить несохраненные изменения и вернуться к сохраненному плану альянса?
   alliance_plan_failed: 'Не удалось выполнить: {error}'
-  alliance_plan_offline: нет подключения
+  alliance_plan_offline: нет соединения
   alliance_plan_newer: "{name} сохранил(а) план {tag} {when}, после того как вы его открыли. Перезаписать?"
   alliance_plan_newer_note: "{name} сохранил(а) более новый план {when}: отмените изменения, чтобы увидеть его."
   alliance_plan_save_over: Перезаписать
   alliance_plan_done: Сохранено для {tag}.
   share_copied: 'Ссылка скопирована: вставьте её в Discord или в сообщение.'
   share_copy_prompt: Скопировать ссылку на план
-  share_loaded_one: Общий план открыт в Режиме планировщика ({n} изменение).
-  share_loaded_few: Общий план открыт в Режиме планировщика ({n} изменения).
-  share_loaded_other: Общий план открыт в Режиме планировщика ({n} изменений).
+  share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
+  share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
+  share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
   share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
   share_nothing: Эта ссылка на план не вносит изменений в текущую карту.
@@ -1109,13 +1109,13 @@ map_planner:
   toggle_fullscreen: Переключить полноэкранный режим
   exit: Выйти
   grain: Зерно
-  timber: Дерево
+  timber: Древесина
   herbs: Травы
-  solid_gather: 'Сплошная: Сбор'
-  stripe_output: 'Полоса: Выход'
+  solid_gather: 'Сплошной: Сбор'
+  stripe_output: 'Полоса: Выработка'
   level_unknown: Уровень --
   level: Уровень {n}
-  hover: Наведите курсор на территорию
+  hover: Наведите на территорию
   owner: 'Владелец:'
   unclaimed: Ничейная
   buff: 'Бафф:'
@@ -1131,16 +1131,16 @@ map_planner:
   col_alliance: Альянс
   col_holdings: Владения
   col_buffs: Активные баффы
-  buff_research_speed: Скорость исследования
+  buff_research_speed: Скорость исследований
   buff_troop_training_speed: Скорость тренировки войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Производство зерна
-  buff_timber_gathering: Сбор дерева
-  buff_timber_output: Производство дерева
+  buff_grain_output: Выработка зерна
+  buff_timber_gathering: Сбор древесины
+  buff_timber_output: Выработка древесины
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Производство трав
+  buff_herb_output: Выработка трав
   buff_healing_speed: Скорость лечения
   buff_gathering_speed: Скорость сбора
   all_resources: Все ресурсы
@@ -1162,7 +1162,7 @@ map_planner:
   board_from_copy: Последняя закрытая доска
   board_ping: Уведомлять о каждом ходе в Discord
   board_proposal_note: С доски планирования.
-  board_live_on: 'Живая: изменения видны сразу.'
+  board_live_on: 'Живая карта: изменения видны сразу.'
   session_hours: "{n} ч"
   session_log_copy: "{by} продолжил(а) с последней закрытой доски ({n} клеток)."
   session_start: Планировать вместе
@@ -1211,8 +1211,8 @@ map_planner:
   session_log_undo: "{by} отменил(а) {tag} на {square}."
   session_log_pause: "{by} приостановил(а) выбор."
   session_log_resume: "{by} возобновил(а) выбор."
-  session_log_sent: "{by} отправил(а) доску стюардам как предложение. Изменений: {n}."
-  session_log_give: "{by} передал(а) очередь {tag}."
+  session_log_sent: "{by} отправил(а) доску распорядителям как предложение. Изменений: {n}."
+  session_log_give: "{by} передал(а) ход {tag}."
   session_log_settings: "{by} изменил(а) правила ({mode})."
   session_pick_for: Выбрать для {tag}
   session_picked: Выбрано для {tag}.

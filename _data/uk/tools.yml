@@ -1040,7 +1040,7 @@ map_planner:
   nap_refresh_left: 'Залишилося оновлень на сьогодні: {left} з {max} (один запит трекера на альянс)'
   nap_refresh_wait: 'Оновлено щойно: наступне через {minutes} хв'
   server_loading: Завантаження карти сервера {server}...
-  server_loading_unknown: Завантаження їхньої карти сервера...
+  server_loading_unknown: Завантаження карти їхнього сервера...
   server_title: Сервер {server}
   server_title_unknown: Їхній сервер
   server_player: "{name} на X {x} · Y {y}"
@@ -1053,7 +1053,7 @@ map_planner:
   server_note_no_tracker: Пошук альянсів зараз недоступний.
   server_note_lookups_used: 'Ліміт пошуку альянсів на сьогодні вичерпано: спробуйте завтра.'
   server_note_alliance_unavailable: 'Трекер не відповів: їхній альянс не відображається.'
-  server_same_map: Хто утримує територію там невідомо, тому карта показує рівні.
+  server_same_map: Хто володіє територією там невідомо, тому карта показує рівні.
   server_back: Назад до нашої карти
   spot_status: "{name} (у чорному списку) на {x}, {y}"
   spot_hide: Приховати
@@ -1090,8 +1090,8 @@ map_planner:
   alliance_plan_undo_confirm: Видалити незбережені зміни та повернутися до збереженого плану альянсу?
   alliance_plan_failed: 'Не вдалося виконати: {error}'
   alliance_plan_offline: немає з'єднання
-  alliance_plan_newer: "{name} зберіг план {tag} о {when}, після того, як ви його відкрили. Перезаписати?"
-  alliance_plan_newer_note: "{name} зберіг новіший план о {when}: скасуйте зміни, щоб побачити його."
+  alliance_plan_newer: "{name} зберіг план {tag} {when}, після того як ви його відкрили. Перезаписати?"
+  alliance_plan_newer_note: "{name} зберіг новіший план {when}: скасуйте зміни, щоб побачити його."
   alliance_plan_save_over: Перезаписати
   alliance_plan_done: Збережено для {tag}.
   share_copied: 'Посилання скопійовано: вставте його в Discord або повідомлення.'
@@ -1111,7 +1111,7 @@ map_planner:
   grain: Зерно
   timber: Деревина
   herbs: Трави
-  solid_gather: 'Суцільне: Збір'
+  solid_gather: 'Суцільний: Збір'
   stripe_output: 'Смуга: Виробництво'
   level_unknown: Рівень --
   level: Рівень {n}
@@ -1202,15 +1202,15 @@ map_planner:
   session_hold_off: Відновити
   session_hold_off_help: Вибори відновлюються з часом, що залишився у ході
   session_on_hold_line: Призупинено Стюардом.
-  session_on_hold_pick: Стюард призупинив вибори.
-  session_log: Історія дій ({n})
+  session_on_hold_pick: Стюард призупинив вибір.
+  session_log: Що сталося ({n})
   session_log_pick: "{by} обрав {square} для {tag}."
   session_log_set: "{by} встановив {square} на {tag}."
   session_log_timeout: "{tag} вичерпав час."
   session_log_skip: "{by} пропустив хід {tag}."
   session_log_undo: "{by} скасував {tag} на {square}."
-  session_log_pause: "{by} призупинив вибори."
-  session_log_resume: "{by} відновив вибори."
+  session_log_pause: "{by} призупинив вибір."
+  session_log_resume: "{by} відновив вибір."
   session_log_sent: "{by} надіслав дошку Стюардам як пропозицію. Змін: {n}."
   session_log_give: "{by} передав хід {tag}."
   session_log_settings: "{by} змінив правила ({mode})."
