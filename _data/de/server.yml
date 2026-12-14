@@ -357,23 +357,26 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Keep the Lantern Lit · [{tag}]
-  state_roaring: Brüllende Flamme
-  state_steady: Stetige Flamme
-  state_smoldering: Glimmende Asche
+  title: Halte die Laterne an · [{tag}]
+  state_roaring: Rauschende Flamme
+  state_steady: Gleichmäßige Flamme
+  state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  next_level: "{n} weitere Anheizvorgänge bis Stufe {level}"
+  level_line_shared: Feuerlevel {level} · ein Schüren alle {every}, gemeinsam für alle
+  next_level: "{n} weitere Schürvorgänge bis Level {level}"
   cold_at: Wird kalt {when}
-  cold_since: Seit {when} kalt. Das nächste Anheizen entzündet es wieder.
+  cold_since: Wurde kalt {when}. Das nächste Schüren entfacht es neu.
   burning_since: Brennt seit {when}
-  last: Zuletzt angeheizt von **{name}** {when}
-  roaring_bonus: 'Brüllend: doppelte Shiny-Wahrscheinlichkeit!'
-  drop_fell: "✨ Ein Aufkleber flatterte aus der Asche: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  drop_fell_shiny: "🌟 Ein **Shiny**-Aufkleber flatterte aus der Asche: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  footer: Heize es ab und zu an, um es brennen zu lassen. Aufkleber fallen aus der Asche.
-  btn_stoke: Anheizen
-  btn_claim: Beanspruchen
+  last: Zuletzt geschürt von **{name}** {when}
+  next_open: Nächstes Schüren möglich {when}
+  next_ready: Bereit zum nächsten Schüren
+  roaring_bonus: 'Rauschend: doppelte Chance auf Shiny!'
+  drop_fell: "✨ Ein Sticker flatterte aus der Glut: **{rarity}**! Wer zuerst claimt, behält ihn."
+  drop_fell_shiny: "🌟 Ein **Shiny** Sticker flatterte aus der Glut: **{rarity}**! Wer zuerst claimt, behält ihn."
+  footer: Schüre es ab und zu, um es am Brennen zu halten. Sticker fallen aus der Glut.
+  btn_stoke: Schüren
+  btn_claim: Claimen
   btn_album: Mein Album
   btn_page: Journal öffnen
   rarity_common: Gewöhnlich
@@ -385,31 +388,35 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Signalfeuer angeheizt: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast das Signalfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
-  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
-  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
+  stoked: "🔥 Du hast das Feuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Feuer neu entfacht: {fuel}% Öl. +{xp} XP."
+  beacon_up_shared: "🎉 Das Feuer hat Level {level} erreicht: das nächste Schüren ist nach {every} möglich und es brennt länger."
+  you_dropped: "✨ Ein Sticker ist herausgefallen! Claim ihn, bevor es jemand anderes tut."
+  next_stoke_shared: 'Das nächste Schüren ist {when} möglich, für jemand anderen: gib die Fackel weiter!'
+  wait_cooldown: "⏳ Das Feuer wurde kürzlich geschürt. Das nächste Schüren ist {when} möglich."
+  wait_twice: "⏳ Du hast zuletzt geschürt: das nächste Schüren muss jemand anderes übernehmen. Du kannst danach wieder schüren oder wenn es kalt wird."
+  claimed_new: "{icon} Du hast **{name}** ({rarity}) geclaimt! Neu in deinem Album. +{xp} XP."
+  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut geclaimt: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
-  nothing_to_claim: Aktuell wartet kein Aufkleber. Heize das Signalfeuer an, dann könnte einer herausfallen.
+  too_late: 'Zu spät: **{name}** hat ihn {when} geclaimt.'
+  nothing_to_claim: Es wartet gerade kein Sticker. Schüre das Feuer und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldjournal · [{tag}] {set}"
+  album_title: "{name}s Feldbuch · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    Gesammelt **{have}/{total}** Aufkleber · **{shiny}** Shiny
+    Gesammelt **{have}/{total}** Sticker · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Noch keine Aufkleber: Heize das Signalfeuer an und beanspruche, was herausfällt.'
-  wlo_only: Keep the Lantern Lit wird auf dem Discord-Server von WLO gespielt.
+  album_empty: 'Noch keine Sticker: schüre das Feuer und claime, was herausfällt.'
+  wlo_only: Halte die Laterne an wird auf dem Discord-Server von WLO gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Etwas ist mit dem Signalfeuer schiefgelaufen. Versuche es in einem Moment erneut.
-  posted: Die Spielnachricht ist jetzt in diesem Kanal{pinned}. Alte Nachrichten wurden entfernt.
+  failed: Etwas ist mit dem Feuer schiefgelaufen. Versuche es in einem Moment erneut.
+  posted: Die Nachricht des Spiels befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  btn_wipe: Alles löschen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Signalfeuer startet wieder bei kalt.
-  post_failed: Der Bot konnte hier nicht posten. Er benötigt Berechtigungen für Kanäle ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzupinnen).
+  btn_wipe: Alles zurücksetzen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Feuer startet wieder von Kalt.
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt Kanäle anzeigen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."

@@ -357,59 +357,66 @@ bot_map:
   season_1: Temporada 1
   season_2: Temporada 2
 bot_lantern:
-  title: Keep the Lantern Lit · [{tag}]
+  title: Mantén la linterna encendida · [{tag}]
   state_roaring: Llama rugiente
   state_steady: Llama estable
-  state_smoldering: Brasas ardientes
+  state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   oil: 'Aceite: {bar} {n}%'
+  level_line_shared: Nivel de baliza {level} · una carga cada {every}, compartido por todos
   next_level: "{n} cargas más para el nivel {level}"
   cold_at: Se enfría {when}
-  cold_since: Se enfrió {when}. La próxima carga la reenciende.
+  cold_since: Se enfrió {when}. La siguiente carga la reavivará.
   burning_since: Ardiendo desde {when}
   last: Última carga por **{name}** {when}
-  roaring_bonus: 'Rugiente: ¡doble probabilidad de Brillante!'
+  next_open: Siguiente carga disponible {when}
+  next_ready: Listo para la siguiente carga
+  roaring_bonus: 'Rugiente: ¡probabilidades de brillante doble!'
   drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
-  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  drop_fell_shiny: "🌟 Una pegatina **brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
   footer: Cárgala de vez en cuando para mantenerla encendida. Las pegatinas salen de las brasas.
   btn_stoke: Cargar
   btn_claim: Reclamar
   btn_album: Mi álbum
-  btn_page: Abrir diario
+  btn_page: Abrir el diario
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Rara
-  rarity_epic: Épica
+  rarity_rare: Raro
+  rarity_epic: Épico
   rarity_relic: Reliquia
   minutes_one: "{count} minuto"
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
   stoked: "🔥 Has cargado la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Has reencendido la baliza: {fuel}% aceite. +{xp} XP."
-  you_dropped: "✨ ¡Una pegatina salió! Reclámala antes de que alguien más lo haga."
+  relit: "🔥 Has reavivado la baliza: {fuel}% aceite. +{xp} XP."
+  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente carga se abre después de {every}, y arde durante más tiempo."
+  you_dropped: "✨ ¡Una pegatina ha caído! Reclámala antes de que alguien más lo haga."
+  next_stoke_shared: 'La siguiente carga se abre {when}, para alguien más: ¡pasa la antorcha!'
+  wait_cooldown: "⏳ La baliza fue cargada recientemente. La siguiente carga se abre {when}."
+  wait_twice: "⏳ Tú la cargaste la última vez: la siguiente carga debe ser de alguien más. Puedes cargar de nuevo después de ellos, o si se enfría."
   claimed_new: "{icon} ¡Has reclamado **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
   claimed_dupe: "{icon} Has reclamado **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
-  nothing_to_claim: No hay pegatinas esperando ahora mismo. Carga la baliza y puede que alguna salga.
+  nothing_to_claim: No hay ninguna pegatina esperando ahora mismo. Carga la baliza y puede que caiga alguna.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Has alcanzado el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Has coleccionado **{have}/{total}** pegatinas · **{shiny}** Brillantes
+    Has recolectado **{have}/{total}** pegatinas · **{shiny}** Brillantes
   album_missing: "???"
-  album_empty: 'Aún no hay pegatinas: carga la baliza y reclama lo que salga.'
-  wlo_only: Keep the Lantern Lit se juega en el servidor de Discord de WLO.
-  not_ready: La Linterna aún no está configurada en este sitio.
-  failed: Algo salió mal con la baliza. Intenta de nuevo en un momento.
-  posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier mensaje antiguo fue eliminado.
+  album_empty: 'Aún no hay pegatinas: carga la baliza y reclama lo que caiga.'
+  wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
+  not_ready: La linterna aún no está configurada en este sitio.
+  failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
+  posted: El mensaje del juego ya está en este canal{pinned}. Se eliminó cualquier mensaje antiguo.
   posted_pinned: ", fijado"
-  wipe_denied: Solo los Administradores pueden reiniciar el juego.
-  btn_wipe: Reiniciar todo
-  wiped: Reiniciado. Los álbumes de {players} jugadores fueron limpiados y la baliza comienza de nuevo desde cero.
-  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Insertar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
+  wipe_denied: Solo los administradores pueden borrar el juego.
+  btn_wipe: Borrar todo
+  wiped: Borrado. Se borraron los álbumes de {players} jugadores y la baliza vuelve a empezar desde fría.
+  post_failed: 'El bot no pudo publicar aquí. Necesita los permisos: Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).'
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."

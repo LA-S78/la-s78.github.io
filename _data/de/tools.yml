@@ -1944,16 +1944,16 @@ season_pauses:
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:
-  page_title: Halte die Laterne am Brennen
+  page_title: Halte die Laterne brennend
   ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
   sign_in_needed: Melde dich mit Discord an, um zu spielen.
   sign_in: Mit Discord anmelden
-  wlo_only: "„Halte die Laterne am Brennen“ ist ein WLO-Spiel. Melde dich als WLO-Mitglied an, um zu spielen."
-  loading: Laterne anzünden…
-  load_failed: Das Leuchtfeuer ist nicht erreichbar. Wir versuchen es in Kürze erneut.
-  state_roaring: Lodernde Flamme
-  state_steady: Stetige Flamme
-  state_smoldering: Glimmende Glut
+  wlo_only: "„Halte die Laterne brennend“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
+  loading: Zünde die Laterne an…
+  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Versuche es gleich nochmal.
+  state_roaring: Tosende Flamme
+  state_steady: Gleichmäßige Flamme
+  state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
   roaring_bonus: Shiny-Chance ×2
   oil: "{n}% Öl"
@@ -1961,27 +1961,33 @@ lantern:
   burning_for: Brennt seit {time}
   cold_for: Kalt seit {time}
   never_lit: Noch nie angezündet
-  stoke_wait: Nächstes Nachlegen {when}
-  brazier_label: 'Das Becken: {state}, {n}% Öl. Tippen zum Nachlegen.'
-  fact_next: Nächster Level
-  fact_next_value_one: in {n} Nachlegen
-  fact_next_value_other: in {n} Nachlegen
+  stoke_now: Anheizen (+{n}%)
+  relight_now: Neu anzünden (+{n}%)
+  stoke_others: Jemand anderes ist dran
+  stoke_wait: Nächstes Anheizen {when}
+  brazier_label: 'Das Becken: {state}, {n}% Öl. Tippen zum Anheizen.'
+  hint_shared: Einmal Anheizen alle {every}, geteilt von allen · {chance}% Drop-Chance pro Anheizen
+  fact_next: Nächstes Level
+  fact_next_value_one: in {n} Anheizen
+  fact_next_value_other: in {n} Anheizen
   fact_cold: Wird kalt
-  fact_last: Zuletzt nachgelegt
+  fact_last: Zuletzt angeheizt
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} Sticker!"
-  drop_heading_shiny: Shiny {rarity} Sticker!
-  drop_claim: Zum Abholen tippen
-  drop_announce: Ein Sticker ist aus dem Leuchtfeuer gefallen. Wer zuerst kommt, mahlt zuerst.
+  drop_heading: "{rarity}-Sticker!"
+  drop_heading_shiny: Shiny {rarity}-Sticker!
+  drop_claim: Zum Beanspruchen tippen
+  drop_announce: Ein Sticker ist aus dem Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, behält ihn.
   you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
-  you_relit: Du hast das Leuchtfeuer neu angezündet. +{xp} XP
+  you_relit: Du hast das Leuchtfeuer neu entzündet. +{xp} XP
   beacon_up: Das Leuchtfeuer hat Level {level} erreicht!
-  you_dropped: 'Ein Sticker ist herausgefallen: Hol ihn dir, bevor es jemand anderes tut!'
+  you_dropped: 'Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!'
+  wait_cooldown: Das Leuchtfeuer wurde kürzlich angeheizt. Nächstes Anheizen {when}.
+  wait_twice: 'Du hast es zuletzt angeheizt: Das nächste Anheizen muss jemand anderes übernehmen (oder jeder, sobald es kalt ist).'
   claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP
   claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} XP
   shiny_word: Shiny
-  too_late: 'Zu spät: {name} hat ihn bereits beansprucht.'
-  too_late_nobody: 'Zu spät: Jemand war schneller.'
+  too_late: 'Zu spät: {name} hat ihn beansprucht.'
+  too_late_nobody: 'Zu spät: Jemand anderes war schneller.'
   level_up: Du hast Level {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Dein Level
@@ -1999,18 +2005,22 @@ lantern:
   owned_count: "×{n}"
   shiny_count: "{n} Shiny"
   inspect_close: Schließen
-  inspect_have_one: Du hast {n} Kopie
-  inspect_have_other: Du hast {n} Kopien
+  inspect_have_one: Du hast {n} Exemplar
+  inspect_have_other: Du hast {n} Exemplare
   rank_r5: Allianz-Anführer (R5)
   test_title: Test-Panel
-  test_note: 'Nur für Stewards auf der Testseite: Ändert das Testspiel für alle darauf. Niemals auf der Live-Seite.'
+  test_note: 'Nur für Stewards auf der Testseite: Ändert das Test-Spiel für alle darauf. Niemals auf der Live-Seite.'
   test_drop: Sticker fallen lassen
   test_drop_shiny: Shiny fallen lassen
+  test_end_cooldown: Cooldown beenden
+  test_rarity: Seltenheiten jetzt berechnen
+  test_rarity_done: Seltenheiten aus der Stärke von {n} Spielern berechnet.
+  test_rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten sind unverändert.'
   test_oil: Öl {n}%
   test_level_down: Leuchtfeuer-Level −1
   test_level_up: Leuchtfeuer-Level +1
-  test_wipe: Testspiel zurücksetzen
-  test_done: Teständerung durchgeführt.
+  test_wipe: Test-Spiel zurücksetzen
+  test_done: Test-Änderung vorgenommen.
 activity:
   page_title: Discord-Portal
   sub_steward: Steward-Portal

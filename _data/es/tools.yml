@@ -1945,29 +1945,33 @@ season_pauses:
   fix_no_weeks: No se puede corregir ninguna semana próxima en este momento.
 lantern:
   page_title: Mantén la linterna encendida
-  ribbon: "[{tag}] {set} · Nivel de baliza {level}"
+  ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
   sign_in_needed: Inicia sesión con Discord para jugar.
   sign_in: Iniciar sesión con Discord
   wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
-  load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
+  load_failed: No se pudo contactar con la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
-  state_steady: Llama estable
-  state_smoldering: Brasas ardientes
+  state_steady: Llama constante
+  state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
-  roaring_bonus: Probabilidades de brillante ×2
-  oil: "{n}% aceite"
+  roaring_bonus: Probabilidad de brillante ×2
+  oil: "{n}% de aceite"
   oil_label: Aceite
-  burning_for: Ardiendo durante {time}
-  cold_for: Frío durante {time}
-  never_lit: Nunca encendido
-  stoke_wait: Siguiente atizado {when}
-  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para atizar.'
+  burning_for: Encendida durante {time}
+  cold_for: Fría durante {time}
+  never_lit: Nunca encendida
+  stoke_now: Avivar (+{n}%)
+  relight_now: Reencender (+{n}%)
+  stoke_others: Es el turno de alguien más
+  stoke_wait: Siguiente avivado {when}
+  brazier_label: 'El brasero: {state}, {n}% de aceite. Toca para avivar.'
+  hint_shared: Un avivado cada {every}, compartido por todos · {chance}% de probabilidad de hallazgo por avivado
   fact_next: Siguiente nivel
-  fact_next_value_one: en {n} atizado
-  fact_next_value_other: en {n} atizados
+  fact_next_value_one: en {n} avivado
+  fact_next_value_other: en {n} avivados
   fact_cold: Se enfría
-  fact_last: Último atizado
+  fact_last: Último avivado
   fact_last_value: "{name}, {when}"
   drop_heading: "¡Pegatina {rarity}!"
   drop_heading_shiny: "¡Pegatina {rarity} brillante!"
@@ -1977,17 +1981,19 @@ lantern:
   you_relit: Reencendiste la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
   you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
+  wait_cooldown: La baliza fue avivada recientemente. Siguiente avivado {when}.
+  wait_twice: 'Tú la avivaste por última vez: el siguiente avivado debe ser de alguien más (o de cualquiera una vez que se enfríe).'
   claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
   too_late: 'Muy tarde: {name} la reclamó.'
   too_late_nobody: 'Muy tarde: alguien fue más rápido.'
   level_up: "¡Alcanzaste el nivel {level}!"
-  failed: Eso no funcionó. Por favor, inténtalo de nuevo.
+  failed: Eso no funcionó. Por favor, intenta de nuevo.
   my_level: Tu nivel
-  my_xp: "{into}/{need} XP para el nivel {next}"
+  my_xp: "{into}/{need} XP para nivel {next}"
   journal_title: "[{tag}] Diario de campo · {set}"
-  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillantes
+  collected: Recogidas {have}/{all} pegatinas · {shiny} Brillantes
   page_one: Página I · Oficiales
   page_two: Página II · Miembros
   missing: "???"
@@ -2003,13 +2009,17 @@ lantern:
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
   test_title: Panel de prueba
-  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos en él. Nunca en el sitio real.'
+  test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio real.'
   test_drop: Soltar una pegatina
-  test_drop_shiny: Soltar una Brillante
+  test_drop_shiny: Soltar una brillante
+  test_end_cooldown: Finalizar el enfriamiento
+  test_rarity: Calcular rarezas ahora
+  test_rarity_done: Rarezas calculadas a partir del poder de {n} jugadores.
+  test_rarity_none: 'El rastreador no respondió: las rarezas no han cambiado.'
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1
-  test_wipe: Borrar el juego de prueba
+  test_wipe: Limpiar el juego de prueba
   test_done: Cambio de prueba realizado.
 activity:
   page_title: Portal de Discord
