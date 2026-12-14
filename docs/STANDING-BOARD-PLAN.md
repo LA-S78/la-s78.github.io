@@ -1,6 +1,6 @@
 # Plan: a standing planning board for each server
 
-Status: **agreed (owner, 2026-12-14); 6a and 6b done (Ably to be set up by the owner), 6c (turn pings) next.** Step 6 of Season 2's map, after planning
+Status: **agreed (owner, 2026-12-14); 6a and 6b done (Ably set up by the owner), 6c (turn pings) built, 6d (the website) next.** Step 6 of Season 2's map, after planning
 sessions (step 5, `docs/DECISIONS.md`). The owner's answers are under "Decisions" at the end.
 
 ## Why
@@ -99,7 +99,9 @@ UTC)" with a link that opens the board, in **one planning channel on the NAP Dis
 role (the NAP server's roles are a tag role plus R4/R5, so there's no "MIA R4" role to mention).
 Discord only notifies people who can see the channel, so the channel should be visible to R4s,
 R5s and Stewards only: then only MIA's officers are pinged. One message per turn; none for Free
-pick. A reminder an hour before the turn runs out: to be decided at 6c.
+pick. A reminder an hour before the turn runs out: not in 6c (it would need a timed job; the
+ping already says when the turn ends, counting down in each reader's own time), to add later if
+wanted.
 
 ### Who sees it
 

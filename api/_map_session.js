@@ -57,6 +57,7 @@ import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
 import { gistJson, readGist, updateGist } from './_gist.js';
 import { getWaitUntil } from './_after_response.js';
+import { cleanChannel, pingTurn } from './_board_pings.js';
 import { boardChannel, boardToken, publishBoard, pushClientId, pushConfig } from './_board_push.js';
 import {
   advance,
@@ -73,6 +74,7 @@ import {
   runOut,
   turnBack,
   turnKey,
+  turnToPing,
 } from './_map_session_turns.js';
 
 const DAY = 24 * 3600;
@@ -259,8 +261,11 @@ export async function readMapForSession(season) {
     const tag = typeof o === 'string' ? o : o?.owner;
     if (tag && tag !== 'Unclaimed') live[square] = tag;
   }
-  const copy = gistJson(gist, BOARDS_FILE, {}).boards?.[`s${season}`] || null;
-  return { order, live, copy };
+  const file = gistJson(gist, BOARDS_FILE, {});
+  const copy = file.boards?.[`s${season}`] || null;
+  // The planning channel for turn pings (step 6c), copied to the store when a board opens
+  const pingChannel = cleanChannel(file.pings?.channel);
+  return { order, live, copy, pingChannel };
 }
 
 /** Saves a board's copy in the Gist (map-boards.json, by board), leaving the others as they are. */
@@ -285,7 +290,9 @@ export async function mapSession(req, res, opts) {
   const deps = opts.deps || {};
   const env = deps.env || process.env;
   const cfg = pushConfig(env);
-  const track = { status: 200, changed: false, push: null };
+  // changed: turns ran out on a check; turns: { before, after, resumed } when a turn may have
+  // started (a ping, step 6c); push/ping: what to do after the answer
+  const track = { status: 200, changed: false, push: null, turns: null, ping: null };
   const out = {
     status(code) {
       track.status = code;
@@ -299,8 +306,15 @@ export async function mapSession(req, res, opts) {
   };
   await boardRequest(req, out, { ...opts, deps, track });
   const changed = track.changed || (req.method === 'POST' && track.status === 200);
-  if (!cfg || !changed || !track.push) return;
-  const job = track.push().catch((err) => console.error('Planning board push:', err.message));
+  const jobs = [];
+  if (cfg && changed && track.push) jobs.push(track.push());
+  // A turn that has just started: the alliance is pinged in the planning channel (step 6c)
+  const turn = track.turns && turnToPing(track.turns.before, track.turns.after, track.turns);
+  if (turn && track.ping) jobs.push(track.ping(track.turns.after, turn));
+  if (!jobs.length) return;
+  const job = Promise.all(
+    jobs.map((j) => j.catch((err) => console.error('Planning board:', err.message))),
+  );
   const waitUntil = deps.waitUntil !== undefined ? deps.waitUntil : getWaitUntil();
   if (waitUntil) waitUntil(job);
   else await job;
@@ -333,12 +347,22 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     undo: `${p}x:${id}`,
     here: `${p}h:${id}`,
     copied: `${p}k:${id}`,
+    ping: `${p}ping`, // the planning channel for turn pings (api/_board_pings.js)
     use: `${p}u:${month(new Date(now))}`,
   };
   const run = (cmds) => store(cmds, { env });
   const cfg = pushConfig(env);
   const channel = boardChannel(env, id);
   // After a change: the board as a page's check would get it, sent to everyone listening
+  // A turn that has just started: its alliance pinged, if a planning channel is chosen
+  track.ping = async (after, turn) => {
+    const [channel] = await run([['GET', k.ping]]);
+    if (!channel) return;
+    await pingTurn(
+      { channel, tag: turn.tag, season, turn, round: after.round, mode: after.mode },
+      { env, ...(deps.pings || {}) },
+    );
+  };
   track.push = async () => {
     const r = await run([
       ['GET', k.rev],
@@ -458,6 +482,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           rev = r;
           turnRaw = JSON.stringify(next);
           track.changed = true; // everyone listening hears of it
+          track.turns = { before: t0, after: next };
         } else {
           [revRaw, turnRaw] = await run([['MGET', k.rev, k.turn]]).then((x) => x[0]);
           rev = Number(revRaw) || 0;
@@ -563,7 +588,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           .json({ error: say('map_session.board_month_full'), code: 'month_full' });
       }
       // The alliances' order and the live owners, read once (the checks never read the Gist)
-      const { order, live, copy } = await readMap(season);
+      const { order, live, copy, pingChannel = '' } = await readMap(season);
       // Carrying on from the last closed board: its squares, on today's order and live map
       const fromCopy = input.from === 'copy';
       if (fromCopy && !copy?.changes) {
@@ -586,8 +611,10 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         ...(fields.length ? [['HSET', k.changes, ...fields]] : []),
         ...touch,
         ...(log.length ? [['LPUSH', k.log, ...log]] : []),
+        pingChannel ? ['SET', k.ping, pingChannel] : ['DEL', k.ping],
       ]);
       const revAt = 4 + (fields.length ? 1 : 0);
+      track.turns = { before: null, after: turn };
       return res.status(200).json({
         rev: Number(r[revAt]),
         board: boardOf(meta, changes, turn, log.map(parse)),
@@ -615,6 +642,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       if (r < 0) {
         return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
       }
+      track.turns = { before: state, after: next, resumed: action === 'map-session-resume' };
       return res.status(200).json({ rev: r, turn: next });
     };
 

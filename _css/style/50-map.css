@@ -851,6 +851,20 @@ svg #layer1 path:hover {
   width: 7rem;
 }
 
+/* Turn pings (step 6c): a checkbox on one line, at the height of the other fields */
+.map-session-rules .map-session-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-height: 2rem;
+}
+
+.map-session-rules .map-session-check input {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
 .map-session-rules-buttons {
   display: flex;
   gap: 6px;

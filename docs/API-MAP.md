@@ -46,7 +46,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Alliance pictures | `/api/proposal` | `_alliance_images.js`, `_images_ids.js` |
 | Players' frames and portraits | `/api/proposal` (`/game-art/…`) | `_game_art.js`, `_frames.js` |
 | Proposals and their review | `/api/proposal`, buttons in Discord | `_bot_proposals.js`, `_accept_proposal.js` |
-| The planning board (Discord Activity) | `/api/dashboard?map-session`, `map-session-*` | `_map_session.js` (Upstash Redis, copies in the Gist's `map-boards.json`; live updates through Ably: `_board_push.js`, `?map-session=token`; browser: `js/map-session.js`, `js/ably.js`) |
+| The planning board (Discord Activity) | `/api/dashboard?map-session`, `map-session-*` | `_map_session.js` (Upstash Redis, copies in the Gist's `map-boards.json`; live updates through Ably: `_board_push.js`, `?map-session=token`; turn pings: `_board_pings.js`, channel chosen at `?steward=board-pings` / `board-pings-save` in `_steward_tools.js`, card `js/board-pings.js`; browser: `js/map-session.js`, `js/ably.js`) |
 | Alliance plans (private to each alliance's R4s and R5s) | `/api/dashboard?alliance-plan=2`, `alliance-plan-save` | `_alliance_plans.js` (Gist `alliance-plans.json`; browser: `js/map-alliance-plan.js`) |
 | Territory map picture | `/api/map-image` | `_map_svg.js`, `_centroids.js`, `_cities_data.js`, `_font_data.js` (built) |
 | Sanctuary skins (map game view) | timed job, `/api/dashboard` | `_skins.js` |
