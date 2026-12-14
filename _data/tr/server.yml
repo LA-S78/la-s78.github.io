@@ -385,7 +385,7 @@ bot_lantern:
   rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Yadigâr
+  rarity_relic: Kalıntı
   minutes_one: "{count} dakika"
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"

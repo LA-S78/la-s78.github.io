@@ -363,7 +363,7 @@ bot_lantern:
   status_out: Il fuoco è spento! Chiunque può riaccenderlo.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci ardenti
+  state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
   level_line_shared: Livello faro {level} · un rifornimento ogni {every}, condiviso da tutti
