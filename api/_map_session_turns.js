@@ -9,8 +9,10 @@
 // Limits (owner): picks per turn, a most squares per alliance (0: none), a turn timer in
 // seconds (0: none; the turn passes on when it runs out). Only unclaimed squares can be picked.
 //
-// The turn's state: { mode, perTurn, max, timer, idx, round, turn: { tag, left, deadline } | null,
-// done } — idx is the turn's place in the order (rounds), done when no alliance can pick.
+// The turn's state: { mode, perTurn, max, timer, idx, round, turn: { tag, left, deadline, rest }
+// | null, done, paused } — idx is the turn's place in the order (rounds), done when no alliance
+// can pick. Paused (a Steward, 2026-12-14): no picks, and the turn's timer stops (`rest`: the
+// milliseconds it had left, given back on Resume).
 
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
@@ -133,11 +135,12 @@ export function changeSettings(state, settings, order, facts, now) {
 
 /**
  * Whether this alliance may pick this square now: null, or why not
- * ('not_listed' | 'taken' | 'not_your_turn' | 'waiting' | 'max_reached' | 'done').
+ * ('not_listed' | 'taken' | 'paused' | 'not_your_turn' | 'waiting' | 'max_reached' | 'done').
  */
 export function pickProblem(state, tag, square, { order, live, changes, facts }) {
   if (!order.includes(tag)) return 'not_listed';
   if (ownerOf(square, live, changes) !== 'Unclaimed') return 'taken';
+  if (state.paused) return 'paused';
   if (state.done) return 'done';
   if (state.mode !== 'free') {
     if (!state.turn) return 'waiting';
@@ -153,4 +156,62 @@ export function afterPick(state, tag, order, facts, now) {
   const left = state.turn.left - 1;
   if (left > 0 && canTake(tag, state, facts)) return { ...state, turn: { ...state.turn, left } };
   return advance({ ...state, turn: { ...state.turn, left: 0 } }, order, facts, now);
+}
+
+/** Paused: no picks, and the turn's timer stops with what it had left. */
+export function pauseTurn(state, now) {
+  if (state.paused) return state;
+  const turn = state.turn
+    ? {
+        ...state.turn,
+        deadline: null,
+        rest: state.turn.deadline ? Math.max(0, state.turn.deadline - now) : null,
+      }
+    : null;
+  return { ...state, paused: true, turn };
+}
+
+/** Resumed: picks again, the turn's timer going on from where it stopped. */
+export function resumeTurn(state, now) {
+  if (!state.paused) return state;
+  const { paused: _p, ...rest } = state;
+  if (!state.turn) return { ...rest, turn: null };
+  const { rest: left, ...turn } = state.turn;
+  return {
+    ...rest,
+    turn: { ...turn, deadline: left !== null && left !== undefined ? now + left : null },
+  };
+}
+
+/** A turn change made while paused (Skip, give, Rules) stays paused, its timer full. */
+export const keepPause = (before, next, now) =>
+  before.paused ? pauseTurn({ ...next, paused: false }, now) : next;
+
+/**
+ * Where the turns stand, without the timer or the pause: undoing a pick gives the turn back
+ * only if this hasn't changed since (api/_map_session.js, Undo).
+ */
+export function turnKey(state) {
+  const t = state?.turn;
+  return JSON.stringify([
+    state?.mode,
+    state?.perTurn,
+    state?.max,
+    state?.timer,
+    state?.idx,
+    state?.round,
+    Boolean(state?.done),
+    t ? t.tag : null,
+    t ? t.left : null,
+  ]);
+}
+
+/** The turn before an undone pick, with a fresh timer (and paused if the session is). */
+export function turnBack(before, current, now) {
+  const turn = before.turn
+    ? { ...before.turn, deadline: before.timer ? now + before.timer * 1000 : null }
+    : null;
+  if (turn) delete turn.rest;
+  const { paused: _p, ...state } = before;
+  return keepPause(current, { ...state, turn }, now);
 }

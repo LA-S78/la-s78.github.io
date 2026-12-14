@@ -593,6 +593,37 @@ svg #layer1 path:hover {
   gap: 4px;
 }
 
+/* Undo, Pause / Resume (and End session): an icon and a word; on phones the icon only (its
+   title says), so the Steward's buttons keep to one line */
+.map-session-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.map-session-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+.map-session-icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.map-session-icon-btn.is-on {
+  border-color: var(--status-warning);
+  color: var(--status-warning);
+}
+@media (max-width: 639px) {
+  .map-session-icon-btn span,
+  .map-session-end span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 .map-session-turn .draft-btn,
 .map-session-meta .draft-btn {
   min-height: 0;
