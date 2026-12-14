@@ -87,33 +87,35 @@ alliance_plan:
   officers_only: Nur die R4 und R5 deiner Allianz können den Plan sehen und speichern.
   newer: "{name} hat den Allianz-Plan gespeichert, seit du ihn geöffnet hast."
 map_session:
-  board_officers: Nur R4, R5 und Stewards können das Planungsboard sehen.
+  board_officers: Nur R4s, R5s und Stewards können das Planungsboard sehen.
   board_already: Für diese Karte ist bereits ein Planungsboard geöffnet.
-  board_month_full: Die Planungsboards haben das kostenlose Kontingent für diesen Monat aufgebraucht. Sie sind nächsten Monat wieder verfügbar.
+  board_month_full: Planungsboards haben das kostenlose Kontingent für diesen Monat ausgeschöpft. Sie öffnen nächsten Monat wieder.
   board_none: Für diese Karte ist kein Planungsboard geöffnet.
-  board_failed: Das Planungsboard konnte gerade nicht erreicht werden. Versuche es gleich noch einmal.
-  board_not_listed: Deine Allianz steht nicht in der Allianz-Reihenfolge dieses Boards.
-  board_max_reached: Deine Allianz hat bereits die maximale Anzahl an Feldern für dieses Board erreicht.
-  board_no_copy: Es gibt kein gespeichertes Board, das fortgesetzt werden könnte.
-  board_copy_failed: Das Board konnte nicht in den Gist kopiert werden und ist daher noch geöffnet. Versuche das Schließen gleich noch einmal.
-  ping_turn_round: "{who}, du bist an der Reihe beim Planungsboard für Saison {season} (Runde {round}): {n} zu wählen."
-  ping_turn: "{who}, du bist an der Reihe beim Planungsboard für Saison {season}: {n} zu wählen."
+  board_failed: Das Planungsboard konnte gerade nicht erreicht werden. Versuche es in einem Moment erneut.
+  board_not_listed: Deine Allianz steht nicht in der Allianzen-Reihenfolge dieses Boards.
+  board_max_reached: Deine Allianz hat die maximal erlaubte Anzahl an Feldern auf diesem Board erreicht.
+  board_no_copy: Es gibt kein gespeichertes Board, von dem aus fortgefahren werden kann.
+  board_copy_failed: Das Board konnte nicht in den Gist kopiert werden und ist daher noch offen. Versuche in einem Moment erneut, es zu schließen.
+  ping_turn_round: "{who}, du bist an der Reihe beim Planungsboard für Saison {season} (Runde {round}): {n} zur Auswahl."
+  ping_turn: "{who}, du bist an der Reihe beim Planungsboard für Saison {season}: {n} zur Auswahl."
   ping_until: Dein Zug endet {when} ({left}).
   ping_no_limit: Dein Zug hat kein Zeitlimit.
+  ping_open_activity: In Discord öffnen
+  ping_open_site: Auf der Website öffnen
   board_ping_here: Zug-Benachrichtigungen für das Planungsboard werden hier gepostet.
   board_ping_bad_channel: Wähle einen der Textkanäle des NAP-Servers.
-  board_ping_no_post: Der Bot konnte in diesem Kanal nicht posten. Gib ihm die Berechtigungen „Kanal anzeigen“, „Nachrichten senden“ und „Alle Rollen erwähnen“ und versuche es dann erneut.
+  board_ping_no_post: Der Bot konnte in diesem Kanal nichts posten. Erteile ihm dort die Berechtigungen für Kanäle anzeigen, Nachrichten senden und @everyone/all roles erwähnen und versuche es erneut.
   bad: Diese Planungsanfrage wurde nicht verstanden.
-  no_store: Gemeinsames Planen ist auf dieser Seite noch nicht eingerichtet.
+  no_store: Gemeinsames Planen ist auf dieser Website noch nicht eingerichtet.
   stewards_only: Nur ein Steward kann das in einer Planungssitzung tun.
-  changed: Jemand anderes hat im selben Moment gewählt. Schau noch einmal nach und versuche es erneut.
-  officers_only: Nur R4 oder R5 deiner Allianz können Felder wählen.
+  changed: Jemand anderes hat im selben Moment gewählt. Schau erneut nach und versuche es noch einmal.
+  officers_only: Nur der R4 oder R5 deiner Allianz kann Felder auswählen.
   taken: Dieses Feld ist bereits belegt. Wähle ein freies Feld.
-  paused: Der Steward hat die Wahl pausiert. Warte, bis sie fortgesetzt wird.
-  nothing_to_undo: Es gibt nichts mehr zum Rückgängigmachen.
-  not_your_turn: Es ist {tag} an der Reihe.
-  waiting: Warte darauf, dass der Steward deiner Allianz den Zug erteilt.
-  done: 'Die Wahl ist beendet: Niemand kann mehr Felder wählen.'
+  paused: Der Steward hat die Auswahl pausiert. Warte, bis er sie fortsetzt.
+  nothing_to_undo: Es gibt nichts mehr rückgängig zu machen.
+  not_your_turn: "{tag} ist an der Reihe."
+  waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
+  done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).
