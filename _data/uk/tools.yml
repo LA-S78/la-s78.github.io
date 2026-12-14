@@ -1967,80 +1967,88 @@ lantern:
   ribbon: "[{tag}] {set} · Рівень маяка {level}"
   sign_in_needed: Увійдіть через Discord, щоб грати.
   sign_in: Увійти через Discord
-  wlo_only: "«Підтримуйте вогонь» — це гра WLO. Увійдіть як учасник WLO, щоб грати."
+  wlo_only: "«Keep the Lantern Lit» — це гра WLO. Увійдіть як учасник WLO, щоб грати."
   loading: Запалюємо ліхтар…
-  load_failed: Не вдалося з'єднатися з маяком. Спробуємо ще раз найближчим часом.
+  load_failed: Не вдалося з'єднатися з маяком. Спробуємо ще раз за мить.
   state_roaring: Яскраве полум'я
   state_steady: Рівне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
-  roaring_bonus: Шанс на блискучий ×2
+  roaring_bonus: Шанс блиску ×2
   oil: "{n}% оливи"
   oil_label: Олива
   burning_for: Горить протягом {time}
   cold_for: Холодний протягом {time}
   never_lit: Ще не запалювали
-  stoke_now: Підкинути ({n}%)
-  relight_now: Запалити знову ({n}%)
-  stoke_others: Черга іншого гравця
+  stoke_now: Підкинути (+{n}%)
+  relight_now: Запалити знову (+{n}%)
+  stoke_others: Черга когось іншого
   stoke_wait: Наступне підкидання {when}
-  brazier_label: 'Жаровня: {state}, {n}% оливи. Торкніться, щоб підкинути.'
-  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадіння за підкидання
+  brazier_label: 'Жаровня: {state}, {n}% оливи. Натисніть, щоб підкинути.'
+  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадіння при підкиданні
   fact_next: Наступний рівень
+  fact_next_top: Найвищий рівень
   fact_next_value_one: через {n} підкидання
   fact_next_value_few: через {n} підкидання
   fact_next_value_other: через {n} підкидань
   fact_cold: Остигає
   fact_last: Останнє підкидання
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} наклейка!"
-  drop_heading_shiny: Блискуча {rarity} наклейка!
-  drop_claim: Торкніться, щоб забрати
-  drop_announce: З маяка впала наклейка. Хто перший її забере, той і отримає.
+  drop_heading: Наклейка {rarity}!
+  drop_heading_shiny: Блискуча наклейка {rarity}!
+  drop_claim: Натисніть, щоб забрати
+  drop_announce: З маяка впала наклейка. Хто перший забере, той її отримає.
   you_stoked: Ви додали {n}% оливи. +{xp} XP
-  you_relit: Ви знову запалили маяк. +{xp} XP
-  beacon_up: Маяк досяг {level} рівня!
-  you_dropped: 'Випала наклейка: заберіть її швидше за інших!'
+  you_relit: Ви запалили маяк знову. +{xp} XP
+  beacon_up: Маяк досяг рівня {level}!
+  you_dropped: 'Випала наклейка: заберіть її, поки це не зробив хтось інший!'
   wait_cooldown: Маяк нещодавно підживлювали. Наступне підкидання {when}.
-  wait_twice: 'Ви були останнім, хто підкинув: наступним має бути інший гравець (або будь-хто після того, як він згасне).'
+  wait_twice: 'Ви підкинули останнім: наступне підкидання має зробити хтось інший (або будь-хто, коли він охолоне).'
   claimed_new: Ви забрали {name} ({rarity})! Новинка у вашому альбомі. +{xp} XP
   claimed_dupe: Ви знову забрали {name} ({rarity}). +{xp} XP
   shiny_word: Блискуча
-  too_late: 'Запізно: {name} забрав(ла) її.'
-  too_late_nobody: 'Запізно: хтось виявився швидшим.'
-  level_up: Ви досягли {level} рівня!
-  failed: Щось пішло не так. Будь ласка, спробуйте ще раз.
+  too_late: 'Запізно: {name} забрав це.'
+  too_late_nobody: 'Запізно: хтось виявився спритнішим.'
+  level_up: Ви досягли рівня {level}!
+  failed: Не вдалося. Будь ласка, спробуйте ще раз.
   my_level: Ваш рівень
-  my_xp: "{into}/{need} XP до {next} рівня"
+  my_xp: "{into}/{need} XP до рівня {next}"
   journal_title: "[{tag}] Польовий журнал · {set}"
-  collected: Зібрано {have}/{all} наклейок · {shiny} Блискучих
+  collected: 'Зібрано наклейок: {have}/{all} · {shiny} Блискучих'
   page_one: Сторінка I · Офіцери
   page_two: Сторінка II · Учасники
   missing: "???"
   rarity_common: Звичайна
-  rarity_uncommon: Нетипова
+  rarity_uncommon: Незвичайна
   rarity_rare: Рідкісна
   rarity_epic: Епічна
-  rarity_relic: Реліквія
+  rarity_relic: Реліктова
   owned_count: "×{n}"
   shiny_count: "{n} Блискучих"
   inspect_close: Закрити
-  inspect_have_one: У вас {n} копія
-  inspect_have_few: У вас {n} копії
-  inspect_have_other: У вас {n} копій
+  inspect_have_one: У вас є {n} копія
+  inspect_have_few: У вас є {n} копії
+  inspect_have_other: У вас є {n} копій
   rank_r5: Лідер альянсу (R5)
-  test_title: Тестова панель
-  test_note: 'Тільки для адміністраторів на тестовому майданчику: зміни стосуються всіх гравців у цій тестовій грі. Ніколи не застосовується на основному сайті.'
+  test_title: Панель тестування
+  test_note: 'Тільки для адміністраторів на тестовому сайті: змінює тестову гру для всіх користувачів на ній. Ніколи не застосовується на основному сайті.'
   test_drop: Викинути наклейку
   test_drop_shiny: Викинути Блискучу
   test_end_cooldown: Завершити час очікування
-  test_rarity: Розрахувати рідкість зараз
-  test_rarity_done: Рідкість розраховано на основі сили {n} гравців.
+  test_rarity: Визначити рідкість зараз
+  test_rarity_done: Рідкість визначено на основі могутності {n} гравців.
   test_rarity_none: 'Трекер не відповів: рідкість не змінено.'
   test_oil: Олива {n}%
   test_level_down: Рівень маяка −1
   test_level_up: Рівень маяка +1
   test_wipe: Очистити тестову гру
+  test_wipe_beacon: Очистити маяк
+  test_wipe_xp: Очистити рівні та XP
+  test_wipe_stickers: Очистити наклейки
+  test_wipe_all_confirm: Видалити дані тестової гри для всіх? Усі альбоми, рівні та XP на тестовому сайті будуть стерті, а маяк повернеться до 1 рівня.
+  test_wipe_beacon_confirm: Скинути тестовий маяк? Він повернеться до 1 рівня та стану «холодний». Гравці збережуть свої рівні, XP та наклейки.
+  test_wipe_xp_confirm: Скинути рівень та XP усіх тестових гравців? Їхні наклейки та маяк залишаться.
+  test_wipe_stickers_confirm: Видалити наклейки всіх тестових гравців? Їхні рівні, XP та маяк залишаться.
   test_done: Тестові зміни внесено.
 activity:
   page_title: Портал Discord
