@@ -1967,54 +1967,54 @@ lantern:
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: "«Keep the Lantern Lit» — игра для участников WLO. Войдите как участник WLO, чтобы играть."
+  wlo_only: Поддержка огня — это игра WLO. Войдите как участник WLO, чтобы играть.
   loading: Зажигаем фонарь…
-  load_failed: Не удалось связаться с маяком. Повторная попытка через мгновение.
-  state_roaring: Яркое пламя
+  load_failed: Не удалось связаться с маяком. Повторим попытку в ближайшее время.
+  state_roaring: Ревущее пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс блестящего ×2
+  roaring_bonus: Шанс блестящего предмета ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит {time}
-  cold_for: Остывает {time}
-  never_lit: Ни разу не зажигали
+  cold_for: Остыл {time}
+  never_lit: Никогда не зажигался
   stoke_now: Подбросить (+{n}%)
-  relight_now: Зажечь (+{n}%)
+  relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь другого игрока
-  stoke_wait: Следующая подброска {when}
+  stoke_wait: Следующая подпитка {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
-  hint_shared: Одна подброска каждые {every}, общая для всех · {chance}% шанс выпадения при подброске
+  hint_shared: Одна подпитка каждые {every}, доступна всем · {chance}% шанс выпадения за подпитку
   fact_next: Следующий уровень
-  fact_next_top: Высший уровень
-  fact_next_value_one: через {n} подброску
-  fact_next_value_few: через {n} подброски
-  fact_next_value_other: через {n} подбросок
-  fact_cold: Остывает
-  fact_last: Последняя подброска
+  fact_next_top: Максимальный уровень
+  fact_next_value_one: через {n} подпитку
+  fact_next_value_few: через {n} подпитки
+  fact_next_value_other: через {n} подпиток
+  fact_cold: Становится холодным
+  fact_last: Последняя подпитка
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} наклейка!"
-  drop_heading_shiny: Блестящая {rarity} наклейка!
+  drop_heading: Наклейка {rarity}!
+  drop_heading_shiny: Блестящая наклейка {rarity}!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: С маяка упала наклейка. Кто первый заберет, того она и будет.
+  drop_announce: С маяка упала наклейка. Кто первый заберет, тот ее и получит.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
-  you_relit: Вы зажгли маяк. +{xp} ОП
-  beacon_up: Маяк достиг {level} уровня!
-  you_dropped: 'Выпала наклейка: заберите её, пока это не сделал кто-то другой!'
-  wait_cooldown: Маяк недавно подпитывали. Следующая подброска {when}.
-  wait_twice: 'Вы подпитывали его последним: следующая подброска должна быть от другого игрока (или любого, как только он остынет).'
-  claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
+  you_relit: Вы снова зажгли маяк. +{xp} ОП
+  beacon_up: Маяк достиг уровня {level}!
+  you_dropped: 'Выпала наклейка: заберите ее, пока это не сделал кто-то другой!'
+  wait_cooldown: Маяк недавно подпитывали. Следующая подпитка {when}.
+  wait_twice: 'Вы были последним: теперь подпитать должен кто-то другой (или любой игрок, когда маяк остынет).'
+  claimed_new: Вы забрали {name} ({rarity})! Новинка в вашем альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
-  shiny_word: Блестящая
-  too_late: 'Слишком поздно: {name} забрал её.'
+  shiny_word: Блестящий
+  too_late: 'Слишком поздно: {name} забрал это.'
   too_late_nobody: 'Слишком поздно: кто-то оказался быстрее.'
-  level_up: Вы достигли {level} уровня!
-  failed: Что-то пошло не так. Попробуйте еще раз.
+  level_up: Вы достигли уровня {level}!
+  failed: Что-то пошло не так. Пожалуйста, попробуйте еще раз.
   my_level: Ваш уровень
-  my_xp: "{into}/{need} ОП до {next} уровня"
+  my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
-  collected: Собрано {have}/{all} наклеек · {shiny} блестящих
+  collected: Собрано {have}/{all} наклеек · {shiny} Блестящих
   page_one: Страница I · Офицеры
   page_two: Страница II · Участники
   missing: "???"
@@ -2024,20 +2024,20 @@ lantern:
   rarity_epic: Эпическая
   rarity_relic: Реликвия
   owned_count: "×{n}"
-  shiny_count: "{n} блестящих"
+  shiny_count: "{n} Блестящих"
   inspect_close: Закрыть
   inspect_have_one: У вас {n} копия
   inspect_have_few: У вас {n} копии
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
   test_title: Тестовая панель
-  test_note: 'Только для смотрителей на тестовом сайте: изменяет тестовую игру для всех. Никогда не влияет на основной сайт.'
-  test_drop: Выронить наклейку
-  test_drop_shiny: Выронить блестящую
+  test_note: 'Только для смотрителей на тестовом сайте: изменяет тестовую игру для всех пользователей на нем. Никогда не влияет на основной сайт.'
+  test_drop: Выбросить наклейку
+  test_drop_shiny: Выбросить блестящую
   test_end_cooldown: Завершить перезарядку
   test_rarity: Рассчитать редкость сейчас
   test_rarity_done: Редкость рассчитана на основе мощи {n} игроков.
-  test_rarity_none: 'Трекер не ответил: редкость не изменилась.'
+  test_rarity_none: 'Трекер не ответил: редкость осталась прежней.'
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1

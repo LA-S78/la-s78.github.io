@@ -360,22 +360,20 @@ bot_lantern:
   title: Gardez la lanterne allumée · [{tag}]
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Braises fumantes
+  state_smoldering: Tisons fumants
   state_cold: Cendres froides
   oil: 'Huile : {bar} {n}%'
-  level_line_shared: Niveau du fanal {level} · une alimentation toutes les {every}, partagé par tous
+  level_line_shared: Niveau de la balise {level} · une alimentation toutes les {every}, partagé par tous
   next_level: "{n} alimentations de plus pour le niveau {level}"
-  top_level: 'Niveau maximum : chaque alimentation compte désormais pour le record de WLO'
+  top_level: 'Niveau max : chaque alimentation compte désormais pour le record de WLO'
   cold_at: S'éteint {when}
-  cold_since: S'est éteint {when}. La prochaine alimentation le rallumera.
-  burning_since: Allumé depuis {when}
+  cold_since: Éteint depuis {when}. La prochaine alimentation la rallumera.
+  burning_since: Allumée depuis {when}
   last: Dernière alimentation par **{name}** {when}
-  next_open: Prochaine alimentation ouverte {when}
-  next_ready: Prêt pour la prochaine alimentation
   roaring_bonus: 'Rugissant : chances de Brillant doublées !'
-  drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier qui le réclame le garde."
-  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des braises : **{rarity}** ! Le premier qui le réclame le garde."
-  footer: Alimentez-le de temps en temps pour qu'il reste allumé. Des autocollants tombent des braises.
+  drop_fell: "✨ Un autocollant est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
+  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
+  footer: Alimentez-la de temps en temps pour la garder allumée. Des autocollants tombent des cendres.
   btn_stoke: Alimenter
   btn_claim: Réclamer
   btn_album: Mon album
@@ -389,47 +387,47 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté le fanal : {fuel}% d'huile (+{added}%). +{xp} XP."
-  relit: "🔥 Vous avez rallumé le fanal : {fuel}% d'huile. +{xp} XP."
-  beacon_up_shared: "🎉 Le fanal a atteint le niveau {level} : la prochaine alimentation ouvre après {every}, et il brûle plus longtemps."
+  stoked: "🔥 Vous avez alimenté la balise : {fuel}% huile (+{added}%). +{xp} XP."
+  relit: "🔥 Vous avez rallumé la balise : {fuel}% huile. +{xp} XP."
+  beacon_up_shared: "🎉 La balise a atteint le niveau {level} : la prochaine alimentation ouvre après {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
   next_stoke_shared: 'La prochaine alimentation ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown: "⏳ Le fanal a été alimenté récemment. La prochaine alimentation ouvre {when}."
-  wait_twice: "⏳ Vous l'avez alimenté en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou s'il s'éteint."
+  wait_cooldown: "⏳ La balise a été alimentée récemment. La prochaine alimentation ouvre {when}."
+  wait_twice: "⏳ Vous l'avez alimentée en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou si elle s'éteint."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Il n'y a aucun autocollant en attente pour le moment. Alimentez le fanal et un pourrait tomber.
+  nothing_to_claim: Il n'y a pas d'autocollant à réclamer pour le moment. Alimentez la balise et un pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
   album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    Collectionné **{have}/{total}** autocollants · **{shiny}** Brillant
+    Autocollants collectés **{have}/{total}** · **{shiny}** Brillant
   album_missing: "???"
-  album_empty: 'Aucun autocollant pour le moment : alimentez le fanal et réclamez ce qui tombe.'
+  album_empty: 'Aucun autocollant pour l''instant : alimentez la balise, et réclamez ce qui en tombe.'
   wlo_only: Gardez la lanterne allumée se joue sur le serveur Discord de WLO.
-  not_ready: La lanterne n'est pas encore configurée sur ce site.
-  failed: Un problème est survenu avec le fanal. Réessayez dans un instant.
-  post_first_denied: 'Le jeu n''a pas encore commencé : un R5 ou un intendant le lance avec /lantern dans son canal.'
+  not_ready: La Lanterne n'est pas encore configurée sur ce site.
+  failed: Un problème est survenu avec la balise. Réessayez dans un instant.
+  post_first_denied: 'Le jeu n''a pas encore commencé : un R5 ou un Intendant le démarre avec /lantern dans son canal.'
   use_channel: 'Gardez la lanterne allumée se joue dans {channel} : utilisez /lantern là-bas.'
   post_recent: 'Le jeu vient d''être publié : {link}'
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
   posted_pinned: ", épinglé"
-  wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
-  wipe_ask_all: Réinitialiser Gardez la lanterne allumée pour tout le monde ? Le fanal revient au niveau 1 et froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
-  wipe_ask_beacon: Réinitialiser le fanal ? Il revient au niveau 1 et froid. Les joueurs gardent leurs niveaux, XP et autocollants. Cette action est irréversible.
-  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et le fanal restent. Cette action est irréversible.
-  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Tous les albums sont vidés. Leurs niveaux, XP et le fanal restent. Cette action est irréversible.
-  btn_wipe: Réinitialiser tout
-  btn_wipe_beacon: Réinitialiser le fanal
+  wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
+  wipe_ask_all: Réinitialiser Gardez la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
+  wipe_ask_beacon: Réinitialiser la balise ? Elle revient au niveau 1 et à l'état froid. Les joueurs conservent leurs niveaux, XP et autocollants. Cette action est irréversible.
+  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et la balise restent. Cette action est irréversible.
+  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, XP et la balise restent. Cette action est irréversible.
+  btn_wipe: Tout réinitialiser
+  btn_wipe_beacon: Réinitialiser la balise
   btn_wipe_xp: Réinitialiser niveaux et XP
-  btn_wipe_stickers: Réinitialiser les autocollants
-  wiped: Réinitialisé. Les albums de {players} joueurs ont été vidés, et le fanal redémarre à froid.
-  wiped_beacon: 'Le fanal a été réinitialisé : retour au niveau 1 et froid. Les joueurs gardent leurs niveaux, XP et autocollants.'
-  wiped_xp: Niveaux et XP de {players} joueurs réinitialisés. Leurs autocollants et le fanal restent.
-  wiped_stickers: Autocollants de {players} joueurs réinitialisés. Leurs niveaux, XP et le fanal restent.
+  btn_wipe_stickers: Réinitialiser autocollants
+  wiped: Réinitialisé. Les albums de {players} joueurs ont été vidés, et la balise recommence à partir de l'état froid.
+  wiped_beacon: 'La balise a été réinitialisée : retour au niveau 1 et à l''état froid. Les joueurs conservent leurs niveaux, XP et autocollants.'
+  wiped_xp: "{players} niveaux et XP de joueurs réinitialisés. Leurs autocollants et la balise restent."
+  wiped_stickers: "{players} autocollants de joueurs réinitialisés. Leurs niveaux, XP et la balise restent."
   post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
@@ -575,7 +573,7 @@ bot_register:
   busy: "⚠️ Service occupé : {reason}. Veuillez réessayer dans quelques instants."
 bot_commands:
   calendar: Voir le Capitole et les événements du jour
-  calendar_view: 'Quoi afficher (vide : la carte du Capitole)'
+  calendar_view: 'Ce qu''il faut afficher (vide : la carte du Capitole)'
   calendar_view_capitol: "👑 Capitole : détenteur, réinitialisation quotidienne et ce qui suit"
   calendar_view_alliance: "🛡️ Alliance : les événements de votre alliance aujourd'hui"
   calendar_view_kingdom: "🏰 Royaume : événements du serveur aujourd'hui"
@@ -594,40 +592,40 @@ bot_commands:
   caravan_show: "👀 Voir le rotor"
   caravan_pick: "✅ Choisir un joueur"
   caravan_unpick: "↩️ Annuler un choix"
-  caravan_player: Le nom du joueur en jeu (pour choisir ou annuler)
+  caravan_player: Le nom en jeu du joueur (pour choisir ou annuler)
   caravan_alliance: 'Intendants : tag d''une autre alliance'
   rewards: 'Récompenses de cette semaine : statut, et résultat de la Guerre des Royaumes (Intendants)'
-  rewards_action: Laisser vide pour voir le statut des récompenses de la semaine
-  rewards_won: 'Résultat Guerre des Royaumes : Victoire (Intendant)'
-  rewards_lost: 'Résultat Guerre des Royaumes : Défaite (Intendant)'
+  rewards_action: Laisser vide pour voir le statut des récompenses de cette semaine
+  rewards_won: 'Record Guerre des Royaumes : Victoire (Intendant)'
+  rewards_lost: 'Record Guerre des Royaumes : Défaite (Intendant)'
   rewards_reset: Effacer les nominations de cette semaine (Intendant)
   rewards_reset_overrides: Réinitialiser les priorités et rachats du Capitole (Intendant)
   rank: Voir ou gérer les classements NAP de l'alliance
-  rank_set: Mettre à jour le rang NAP d'une alliance (Administrateur uniquement)
-  rank_tag: 'Tag d''alliance (ex: ABC)'
-  rank_position: 'Nouvelle position de rang (ex: 1 à 10)'
+  rank_set: Mettre à jour le rang NAP d'une alliance (Admin seulement)
+  rank_tag: 'Tag de l''alliance (ex : ABC)'
+  rank_position: 'Nouvelle position de rang (ex : 1 à 10)'
   rank_list: Afficher les classements et positions NAP actuels
-  sb: Afficher le calendrier de la Bataille de Survie
-  sb_long: Afficher le calendrier de la course aux armements de la Bataille de Survie et les événements actifs
+  sb: Afficher le programme de la Bataille de Survie
+  sb_long: Afficher le programme de la course à l'armement de la Bataille de Survie et les événements actifs
   sb_day: Jour du cycle (1-7)
   rules: Afficher les règles du serveur et du NAP du Royaume
-  rules_rule: Numéro de règle spécifique à voir
+  rules_rule: Numéro de règle spécifique à consulter
   map: Voir la carte du territoire en direct
-  map_long: Voir la carte du territoire Last Asylum en direct
+  map_long: Voir la carte du territoire de Last Asylum en direct
   menu: Ouvrir le portail LA-S78 ici sur Discord
-  lantern: 'Gardez la lanterne allumée : alimentez le fanal de WLO et collectez des autocollants'
+  lantern: 'Gardez la lanterne allumée : alimentez la balise de WLO et collectionnez des autocollants'
   lantern_action_post: Laisser vide pour publier le jeu dans ce canal
   lantern_album: "📖 Mon album"
-  lantern_wipe_beacon: "🧹 Réinitialiser le fanal : retour au niveau 1 (Intendants)"
+  lantern_wipe_beacon: "🧹 Réinitialiser la balise : retour au niveau 1 (Intendants)"
   lantern_wipe_xp: "🧹 Réinitialiser les niveaux et XP de tout le monde (Intendants)"
   lantern_wipe_stickers: "🧹 Réinitialiser les autocollants de tout le monde (Intendants)"
   lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (Intendants)"
-  devupdate: Copier les données réelles dans les données du site de test (Intendants uniquement ; vous seul voyez la réponse)
-  registerbot: Enregistrer le serveur d'alliance ou synchroniser les commandes slash
+  devupdate: Copier les données en direct dans les données du site de test (Intendants seulement ; vous seul voyez la réponse)
+  registerbot: Enregistrer un serveur d'alliance ou synchroniser les commandes slash
   registerbot_action: Action à effectuer (laisser vide pour obtenir le lien du portail d'enregistrement)
-  registerbot_sync: Synchroniser tous les serveurs enregistrés (Administrateur uniquement)
-  suggest: Soumettre une proposition de règle, signaler un problème d'alliance, ou vérifier le statut de votre ticket
-  suggest_type: Sélectionner la catégorie du ticket ou vérifier vos soumissions actives
-  suggest_nap: "👑 Royaume / Proposition NAP (Règle serveur ou idée d'événement)"
+  registerbot_sync: Synchroniser tous les serveurs enregistrés (Admin seulement)
+  suggest: Soumettre une proposition de règle, signaler un problème d'alliance ou vérifier le statut de votre ticket
+  suggest_type: Sélectionner la catégorie de ticket ou vérifier vos soumissions actives
+  suggest_nap: "👑 Proposition Royaume / NAP (Règle serveur ou idée d'événement)"
   suggest_alliance: "🛡️ Problème d'alliance interne (Géré en privé par vos R4/R5s)"
-  suggest_status: "📋 Voir le statut de mon ticket (Actif et historique récent)"
+  suggest_status: "📋 Voir le statut de mon ticket (Actif & Historique récent)"

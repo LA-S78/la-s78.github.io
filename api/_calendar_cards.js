@@ -24,7 +24,7 @@ const MUTED = '#a8a19b'; // --text-muted
 const TEXT = '#ece6df';
 
 // Inter, written to /tmp once per server (resvg reads fonts from files)
-const FONT_FILES = [];
+export const FONT_FILES = []; // (also used by api/_lantern_book.js)
 for (const [weight, data] of Object.entries(cardFonts || {})) {
   const file = `/tmp/Inter-${weight}.otf`;
   try {

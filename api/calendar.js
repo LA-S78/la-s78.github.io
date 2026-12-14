@@ -1,6 +1,6 @@
 // api/calendar.js
 // GET: the calendar page's data. Also hosts: POST check-reminders, the 5-minute timed job
-// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances).
+// (reminders, Top 4 race, Stats snapshot, Sanctuary skins, renamed alliances, Lantern colour).
 // Map of every endpoint: docs/API-MAP.md.
 import { describeRotation, getCycleState, DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { isGistConfigured, readGist, gistJson } from './_gist.js';
@@ -120,6 +120,16 @@ export default async function handler(req, res) {
       } catch (err) {
         console.error('Alliance register not updated:', err);
         report.register = { error: err.message };
+      }
+      // Keep the Lantern Lit: the game's message recoloured when its cooldown ends or its fire
+      // goes out (green ready, orange cooldown, charcoal out); a few store reads, no Gist
+      try {
+        const { checkLanternPost } = await import('./_bot_lantern.js');
+        const { siteOrigin } = await import('./_bot_calendar.js');
+        report.lantern = await checkLanternPost({ site: siteOrigin(req.headers?.host), dryRun });
+      } catch (err) {
+        console.error('Lantern check failed:', err);
+        report.lantern = { error: err.message };
       }
       // The requests those made, saved for the Steward tools page before this server stops
       if (!dryRun) await flushTrackerUsage().catch((err) => console.warn(err.message));

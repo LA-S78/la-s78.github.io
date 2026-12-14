@@ -254,6 +254,7 @@ const keys = (env, uid = '') => {
     beacon: `${p}beacon`,
     player: `${p}p:${uid}`,
     post: `${p}post`,
+    shown: `${p}shown`,
     rarity: `${p}rarity`,
   };
 };
@@ -383,6 +384,25 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
   throw new Error('The beacon was too busy: try again.');
 }
 
+/**
+ * The beacon at a glance (owner, 2026-12-14, as the tree bot's colours): 'out' (cold ash,
+ * anyone may relight it), 'busy' (the shared cooldown is running) or 'ready' (stoke now).
+ */
+export function readiness(b, now) {
+  if (fuelAt(b, now) <= 0) return 'out';
+  return b.next > now ? 'busy' : 'ready';
+}
+
+/** What the game's message last showed (a readiness), so the 5-minute check edits it on a change. */
+export async function readShown({ env = process.env } = {}) {
+  const [raw] = await store([['GET', keys(env).shown]], { env });
+  return raw || null;
+}
+
+export async function saveShown(shown, { env = process.env } = {}) {
+  await store([['SET', keys(env).shown, shown]], { env });
+}
+
 /** Where the game's message is in Discord ({ channel, message }), or null. */
 export async function readPost({ env = process.env } = {}) {
   const [raw] = await store([['GET', keys(env).post]], { env });
@@ -436,7 +456,8 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
           { env },
         );
     } else {
-      const doomed = keys.filter((key) => key !== `${p}post`);
+      // The message's place and what it shows are kept
+      const doomed = keys.filter((key) => key !== `${p}post` && key !== `${p}shown`);
       if (doomed.length) await store([['DEL', ...doomed]], { env });
     }
   } while (cursor !== '0');
