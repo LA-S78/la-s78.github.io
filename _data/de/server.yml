@@ -87,17 +87,26 @@ alliance_plan:
   officers_only: Nur die R4 und R5 deiner Allianz können den Plan sehen und speichern.
   newer: "{name} hat den Allianz-Plan gespeichert, seit du ihn geöffnet hast."
 map_session:
+  board_officers: Nur R4, R5 und Stewards können die Planungstafel sehen.
+  board_already: Für diese Karte ist bereits eine Planungstafel geöffnet.
+  board_month_full: Das monatliche Kontingent für kostenlose Planungstafeln ist aufgebraucht. Sie sind nächsten Monat wieder verfügbar.
+  board_none: Für diese Karte ist keine Planungstafel geöffnet.
+  board_failed: Die Planungstafel konnte gerade nicht erreicht werden. Versuche es gleich noch einmal.
+  board_not_listed: Deine Allianz ist nicht in der Reihenfolge der Allianzen auf dieser Tafel enthalten.
+  board_max_reached: Deine Allianz hat die maximal zulässige Anzahl an Feldern auf dieser Tafel erreicht.
+  board_no_copy: Es gibt keine gespeicherte Tafel, von der aus fortgefahren werden kann.
+  board_copy_failed: Die Tafel konnte nicht in den Gist kopiert werden und ist daher noch offen. Versuche in einem Moment erneut, sie zu schließen.
   bad: Diese Planungsanfrage wurde nicht verstanden.
-  no_store: Die gemeinsame Planung ist auf dieser Seite noch nicht eingerichtet.
+  no_store: Gemeinsames Planen ist auf dieser Seite noch nicht eingerichtet.
   stewards_only: Nur ein Steward kann das in einer Planungssitzung tun.
-  changed: Jemand anderes hat im selben Moment gewählt. Schau nochmal nach und versuche es erneut.
-  officers_only: Nur deine Allianz-R4 oder R5 kann Felder wählen.
-  taken: Dieses Feld ist bereits belegt. Wähle ein freies.
-  paused: Der Steward hat die Wahl pausiert. Warte darauf, dass sie fortgesetzt wird.
+  changed: Jemand anderes hat im selben Moment gewählt. Schau erneut nach und versuche es wieder.
+  officers_only: Nur der R4 oder R5 deiner Allianz kann Felder auswählen.
+  taken: Dieses Feld ist bereits belegt. Wähle ein freies Feld.
+  paused: Der Steward hat die Auswahl pausiert. Warte, bis es weitergeht.
   nothing_to_undo: Es gibt nichts mehr zum Rückgängigmachen.
-  not_your_turn: Es ist {tag} an der Reihe.
-  waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
-  done: 'Die Wahl ist beendet: Niemand kann weitere Felder wählen.'
+  not_your_turn: Es ist an {tag} die Reihe.
+  waiting: Warte, bis der Steward deiner Allianz die Reihe gibt.
+  done: 'Die Auswahl ist beendet: Niemand kann mehr Felder wählen.'
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).

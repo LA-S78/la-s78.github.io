@@ -388,8 +388,36 @@ Gist (`map-boards.json`, made once a day too while it's open), so a Steward can 
 channel's (none by default, at most 99 when one is set). Ours is the store's month: an open
 page checks often while things happen (roughly 1,400 commands an hour) and slows to once a
 minute when nothing changes (about 200 an hour, with who's here every 2 minutes), so a board left open costs little while it's
-quiet. Busy live planning with 25 people for an hour is about 35,000. Step 6b (push) will cut
-this much further.
+quiet. Busy live planning with 25 people for an hour is about 35,000. With live updates (below)
+an open page checks only every 5 minutes, so the store is hardly used.
+
+### Live updates through Ably (once, step 6b)
+
+With Ably (a realtime service, free plan) the server sends every change to the open boards at
+once, instead of each page asking every few seconds. Without it, everything still works: the
+pages just keep checking. A small green dot by the season's name in the board's bar means live
+updates are on.
+
+1. Sign up at ably.com (the free plan), with whichever login you will keep: your own email or
+   Google, or the website's GitHub account if you keep that one long-term. Turn on two-factor
+   sign-in, and invite a second trusted Steward as an admin if you can.
+2. Create two **apps**: one for the live site (for example "LA-S78 live") and one for
+   dev.la-s78.app ("LA-S78 dev"), so test boards never reach live pages.
+3. In each app → **API Keys** → **Create a new API key**, named "planning board", with the
+   capabilities **Publish**, **Subscribe** and **Presence**, limited to channels `board:*` if
+   offered. Copy the whole key (it looks like `xxxxxx.yyyyyy:zzzzzzzz`).
+4. Vercel → the project → **Settings** → **Environment Variables**: add `ABLY_API_KEY`,
+   **Sensitive**, with the live app's key for **Production** and the dev app's key for
+   **Preview**. The keys reach the sites on their next deployment.
+5. Discord Developer Portal → the app → **Activities** → **URL Mappings** → add a mapping:
+   prefix `/ably`, target `main.realtime.ably.net`. Without it, live updates can't connect inside
+   the Activity (the board keeps checking instead).
+6. Check: open the Territory map in the Activity as a Steward, open a board, and look for the
+   green dot by the season's name. Ably's dashboard (the app → **Stats**) shows the messages and
+   connections.
+
+The free plan allows 6 million messages a month and 200 connections at once; a change sent to
+10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.
 
 ### Try the planning board with people (step 6a)
 
@@ -409,6 +437,8 @@ board: close it at the end, and a test proposal is simply rejected.
    Discord's buttons at the top, and every button should be easy to tap.
 5. Look at **Live**, **My plan** and (R4/R5) **Alliance plan**, then back to **Session**.
 6. Everyone leaves the Activity. A while later, an R4 opens it again: the board is still there.
+   With live updates set up, everyone should see the green dot, and each pick should show on the
+   other screens straight away.
 7. Steward: **Rules** → a 1-hour timer. Leave it for a few hours: the log should show the turns
    that ran out, one an hour, and the right alliance's turn now.
 8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Close

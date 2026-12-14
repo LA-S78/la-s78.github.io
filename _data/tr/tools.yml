@@ -1006,7 +1006,7 @@ map_planner:
   zoom_reset: Tüm haritayı göster
   members_toggle: Üyelerim
   members_search: Bir üye bul (isim veya ID)...
-  members_loading: Üyeleriniz yükleniyor...
+  members_loading: Üyelerin yükleniyor...
   members_count: "[{tag}] üyesi {n} kişi"
   members_as_of: "{time} itibarıyla konumlar"
   members_failed: 'Üyeler gösterilemiyor: {error}'
@@ -1019,35 +1019,35 @@ map_planner:
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
-  nap_search: Bir oyuncu bul (isim, ID veya [ETİKET])...
+  nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Oyundan tüm NAP ittifakları isteniyor...
+  nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
   nap_count: "{a} NAP ittifakındaki {n} oyuncu"
-  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
+  nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenile'
   nap_missing: 'Yüklenmedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün {max} yenileme hakkından {left} tane kaldı (ittifak başına bir takipçi isteği)
-  nap_refresh_wait: 'Az önce yenilendi: tekrar denemek için {minutes} dk'
+  nap_refresh_left: Bugün kalan {left}/{max} yenileme hakkı (ittifak başına bir takipçi isteği)
+  nap_refresh_wait: 'Bir an önce yenilendi: {minutes} dakika sonra tekrar dene'
   server_loading: "{server} sunucusunun haritası yükleniyor..."
   server_loading_unknown: Sunucularının haritası yükleniyor...
   server_title: Sunucu {server}
   server_title_unknown: Sunucuları
   server_player: "{name}, X {x} · Y {y} konumunda"
   server_members: "[{tag}] {name} üyesi {n} kişi"
-  server_alone: 'Sadece {name}: ittifakı gösterilmiyor'
+  server_alone: 'Sadece {name}: ittifakları gösterilmiyor'
   server_as_of: "{time} itibarıyla"
-  server_lookups: 'Bugün kullanılan ittifak sorgusu: {used}/{max}'
+  server_lookups: Bugün kullanılan {used}/{max} ittifak sorgusu
   server_note_no_alliance: Bir ittifakta değiller.
-  server_note_alliance_not_found: İttifakları o sunucuda bulunamadı.
-  server_note_no_tracker: İttifaklar şu an sorgulanamıyor.
-  server_note_lookups_used: 'Bugünkü ittifak sorgu hakları doldu: yarın tekrar deneyin.'
+  server_note_alliance_not_found: İttifakları bu sunucuda bulunamadı.
+  server_note_no_tracker: İttifaklar şu anda sorgulanamıyor.
+  server_note_lookups_used: 'Bugünkü ittifak sorguları tükendi: yarın tekrar deneyin.'
   server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
-  server_same_map: Orada hangi bölgeyi kimin tuttuğu bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
+  server_same_map: Orada hangi bölgenin kime ait olduğu bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
   server_back: Haritamıza dön
   spot_status: "{name} (kara listede), {x}, {y} konumunda"
   spot_hide: Gizle
   server_failed: 'Sunucularının haritası gösterilemiyor: {error}'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harf duyarlılığına dikkat ederek tam yazın."
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük harfleriyle tam olarak yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
@@ -1055,32 +1055,32 @@ map_planner:
   toggle_buff_summary: Güçlendirme Özetini Aç/Kapat
   close_buff_summary: Güçlendirme Özetini Kapat
   planner_mode: Planlayıcı Modu
-  override_label: 'Değiştir:'
-  override_placeholder: 'ÖRN: WLO'
-  override_help: Tık atamalarını geçersiz kılmak için bir etiket yazın. Döngü için boş bırakın.
+  override_label: 'Şununla değiştir:'
+  override_placeholder: 'Örn: WLO'
+  override_help: Tıklama atamalarını geçersiz kılmak için bir etiket yazın. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
   compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
   show_session: Oturum
-  discard: Vazgeç
-  discard_confirm: Planlanmış değişiklikleri ({n}) silmek istiyor musunuz? Bu işlem geri alınamaz.
-  discard_ok: Planı sil
+  discard: İptal
+  discard_confirm: Planlanmış değişiklikleri ({n}) iptal etmek istiyor musunuz? Bu geri alınamaz.
+  discard_ok: Planı iptal et
   share_plan: Planı paylaş
-  share_help: 'Bu planın bağlantısı: Planlayıcı Modu''nda değişikliklerinizle açılır.'
+  share_help: 'Bu plana giden bağlantı: Planlayıcı Modu''nda sizin değişikliklerinizle açılır.'
   alliance_plan: İttifak planı
-  alliance_plan_help: 'İttifakınızın kendi planı: sadece R4 ve R5 üyeleri görebilir'
-  alliance_plan_none: "{tag} için henüz bir şey kaydedilmedi."
-  alliance_plan_saved: "{name} tarafından kaydedildi, {when}."
+  alliance_plan_help: 'İttifakınızın kendi planı: Sadece R4 ve R5 yetkilileri görebilir'
+  alliance_plan_none: "{tag} için henüz hiçbir şey kaydedilmedi."
+  alliance_plan_saved: "{name} tarafından {when} tarihinde kaydedildi."
   alliance_plan_unsaved: Değişiklikler henüz kaydedilmedi.
   alliance_plan_save: "{tag} için kaydet"
   alliance_plan_save_short: Kaydet
   alliance_plan_undo: Değişiklikleri geri al
-  alliance_plan_undo_confirm: Henüz kaydedilmemiş değişiklikleri atıp ittifakın kayıtlı planına dönmek istiyor musunuz?
-  alliance_plan_failed: 'İşlem yapılamadı: {error}'
+  alliance_plan_undo_confirm: Henüz kaydedilmemiş değişiklikleri atıp, ittifakın kayıtlı planına dönmek istiyor musunuz?
+  alliance_plan_failed: 'Bu işlem gerçekleştirilemedi: {error}'
   alliance_plan_offline: bağlantı yok
   alliance_plan_newer: "{name}, {tag} planını siz açtıktan sonra {when} tarihinde kaydetti. Üzerine kaydetmek istiyor musunuz?"
-  alliance_plan_newer_note: "{name} daha yeni bir plan kaydetti {when}: Görmek için değişiklikleri geri alın."
+  alliance_plan_newer_note: "{name} {when} tarihinde daha yeni bir plan kaydetti: Görmek için değişiklikleri geri alın."
   alliance_plan_save_over: Üzerine kaydet
   alliance_plan_done: "{tag} için kaydedildi."
   share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
@@ -1093,24 +1093,24 @@ map_planner:
   share_invalid: Bu plan bağlantısı okunamadı.
   view_locked: Görünümü değiştirmek için Planlayıcı Modu'nu kapatın
   plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modu'nu açın.
-  fullscreen: Tam Ekran
-  toggle_fullscreen: Tam Ekranı Aç/Kapat
+  fullscreen: Tam ekran
+  toggle_fullscreen: Tam ekran yap
   exit: Çıkış
   grain: Tahıl
-  timber: Kereste
-  herbs: Ot
+  timber: Odun
+  herbs: Bitki
   solid_gather: 'Katı: Toplama'
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
   level: Seviye {n}
-  hover: Bir bölgenin üzerine gel
+  hover: Bir bölgenin üzerine gelin
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
   buff: 'Güçlendirme:'
   none: Yok
   no_active_buff: Aktif güçlendirme yok
   drawer_title: İttifak Güçlendirme Dağılımı
-  drawer_subtitle: Aktif harita / planlayıcı atamalarına göre dinamik çetele
+  drawer_subtitle: Aktif harita/planlayıcı atamalarına dayalı dinamik döküm
   no_claims: Şu anda hiçbir ittifak bölge talep etmiyor.
   no_buffs: Atanmış aktif güçlendirme yok
   cities_one: "{n} Şehir"
@@ -1124,10 +1124,10 @@ map_planner:
   buff_march_speed: Yürüyüş Hızı
   buff_grain_gathering: Tahıl Toplama
   buff_grain_output: Tahıl Üretimi
-  buff_timber_gathering: Kereste Toplama
-  buff_timber_output: Kereste Üretimi
-  buff_herb_gathering: Ot Toplama
-  buff_herb_output: Ot Üretimi
+  buff_timber_gathering: Odun Toplama
+  buff_timber_output: Odun Üretimi
+  buff_herb_gathering: Bitki Toplama
+  buff_herb_output: Bitki Üretimi
   buff_healing_speed: İyileştirme Hızı
   buff_gathering_speed: Toplama Hızı
   all_resources: Tüm kaynaklar
@@ -1135,66 +1135,81 @@ map_planner:
   season_1: 1. Sezon
   season_2: 2. Sezon
   session_region: Birlikte planlama
-  session_start: Birlikte planlayın
+  board_open_hint: Bu harita için bir planlama panosu açın. R4, R5 ve görevliler, bir görevli kapatana kadar bunu görür.
+  board_by: "{name} tarafından açıldı"
+  board_close: Panoyu kapat
+  board_close_confirm: Planlama panosunu herkes için kapatmak istiyor musunuz? Bir kopyası tutulur, böylece bir görevli daha sonra kaldığı yerden devam edebilir.
+  board_failed: Panoya ulaşılamıyor. Tekrar deneniyor...
+  board_opened: Bir planlama panosu açıldı.
+  board_closed: Planlama panosu kapatıldı.
+  board_open_now: Panoyu aç
+  board_rules_open_hint: R4, R5 ve görevliler, bir görevli kapatana kadar {season} panosunu görür. Turlar NAP sıralamasına göre yapılır ve her tur aynıdır; görevli çağrısında sıranın kimde olacağını seçersiniz. Süresi dolan bir tur, kimse bakmasa bile pas geçilir.
+  board_from: Şuradan başla
+  board_from_live: Canlı harita
+  board_from_copy: Son kapatılan pano
+  board_proposal_note: Planlama panosundan.
+  session_hours: "{n} s"
+  session_log_copy: "{by}, son kapatılan panodan devam etti ({n} kare)."
+  session_start: Birlikte planla
   session_title: Birlikte planlama · {season}
   session_paused: Siz yokken duraklatıldı.
   session_resume: Devam et
-  session_taken: O kare zaten tutulmuş. Sahipsiz bir tane seçin.
+  session_taken: O kare zaten alınmış. Sahipsiz bir tane seçin.
   session_not_your_turn: Sıra {tag} ittifakında.
-  session_mode: İttifak seçimi nasıl yapılır
+  session_mode: İttifakların seçim şekli
   session_mode_rounds: Turlar
   session_mode_free: Serbest seçim
-  session_mode_steward: Kâhya seçimi
+  session_mode_steward: Görevli çağrısı
   session_per_turn: Tur başına seçim
   session_max: İttifak başına en fazla kare
   session_no_limit: Limit yok
-  session_timer: Tur zamanlayıcısı
-  session_timer_off: Zamanlayıcı yok
+  session_timer: Tur sayacı
+  session_timer_off: Sayaç yok
   session_seconds: "{n} saniye"
   session_minutes: "{n} dk"
   session_apply: Kuralları kaydet
   session_cancel: İptal
-  session_rules_hint: Yeni kurallar bir sonraki turdan itibaren geçerli olur. Hali hazırda seçilmiş kareler kalır.
+  session_rules_hint: Yeni kurallar bir sonraki turdan itibaren geçerli olur. Zaten seçilmiş kareler kalır.
   session_rules: Kurallar
-  session_over: Her ittifak seçimini tamamladı.
-  session_free_line: Herhangi bir ittifakın R4 ve R5'i şimdi seçim yapabilir.
-  session_waiting_line: Sırayı verecek bir Kâhya bekleniyor.
-  session_your_turn: 'Sıra ittifakınızda: Seçim için {n} hak kaldı.'
-  session_turn_round: "{round}. Tur: Sıra {tag} ittifakında, {n} seçim hakkı kaldı."
-  session_turn: Sıra {tag} ittifakında, {n} seçim hakkı kaldı.
-  session_order: Sıra düzeni
+  session_over: Tüm ittifaklar seçimini tamamladı.
+  session_free_line: Herhangi bir ittifakın R4 ve R5 yetkilileri artık seçim yapabilir.
+  session_waiting_line: Sırayı vermesi için bir görevli bekleniyor.
+  session_your_turn: 'İttifakınızın sırası: Seçim için {n} hak kaldı.'
+  session_turn_round: "{round}. Tur: {tag} ittifakının sırası, {n} seçim hakkı kaldı."
+  session_turn: "{tag} ittifakının sırası, {n} seçim hakkı kaldı."
+  session_order: Tur sırası
   session_give: Sırayı {tag} ittifakına ver
-  session_skip: Sırayı geç
+  session_skip: Turu geç
   session_undo: Geri al
-  session_undo_help: Son seçimi veya değişikliği geri al (önceki için tekrarla)
+  session_undo_help: Son seçimi veya değişikliği geri al (bir öncesi için tekrarla)
   session_hold: Duraklat
-  session_hold_help: Siz devam edene kadar seçimleri ve tur zamanlayıcısını durdur
-  session_hold_off: Devam ettir
-  session_hold_off_help: Seçimler, turun kalan süresiyle kaldığı yerden devam eder
-  session_on_hold_line: Kâhya tarafından duraklatıldı.
-  session_on_hold_pick: Kâhya seçimleri duraklattı.
-  session_log: Neler oldu ({n})
+  session_hold_help: Siz devam edene kadar seçimleri ve tur sayacını durdur
+  session_hold_off: Devam et
+  session_hold_off_help: Seçimler, turda kalan süreyle yeniden başlar
+  session_on_hold_line: Görevli tarafından duraklatıldı.
+  session_on_hold_pick: Görevli seçimleri duraklattı.
+  session_log: Olanlar ({n})
   session_log_pick: "{by}, {tag} için {square} karesini seçti."
-  session_log_set: "{by}, {square} karesini {tag} için ayarladı."
-  session_log_timeout: "{tag} için süre doldu."
-  session_log_skip: "{by}, {tag} ittifakının sırasını geçti."
-  session_log_undo: "{by}, {tag} ittifakının {square} üzerindeki seçimini geri aldı."
+  session_log_set: "{by}, {square} karesini {tag} olarak ayarladı."
+  session_log_timeout: "{tag} ittifakının süresi doldu."
+  session_log_skip: "{by}, {tag} ittifakının turunu geçti."
+  session_log_undo: "{by}, {square} üzerindeki {tag} seçimini geri aldı."
   session_log_pause: "{by}, seçimleri duraklattı."
   session_log_resume: "{by}, seçimleri devam ettirdi."
-  session_log_sent: "{by}, tahtayı Kâhyalara teklif olarak gönderdi. Değişiklikler: {n}."
+  session_log_sent: "{by}, panoyu görevlilere teklif olarak gönderdi. Değişiklikler: {n}."
   session_log_give: "{by}, sırayı {tag} ittifakına verdi."
   session_log_settings: "{by}, kuralları değiştirdi ({mode})."
   session_pick_for: "{tag} için seç"
   session_picked: "{tag} için seçildi."
   session_at_most: "{tag} en fazla kare sayısına ulaştı ({n})."
   session_look_pick: Seçim yapmak için Oturum'a geçin.
-  session_here_count: Burada {n} kişi
-  session_steward: Kâhya
-  session_month_use: 'Bu ay: Birlikte planlama için ücretsiz kullanımın {n}%''i kullanıldı.'
-  session_month_full: Bu aylık ücretsiz birlikte planlama hakkı doldu. Ayın 1'inde sıfırlanır.
-  no_changes: Taslak planınızda değişiklik algılanmadı.
-  proposal_title: Harita Bölgesi Teklifi Gönder
-  proposal_title_s2: 2. Sezon Harita Teklifi Gönder
+  session_here_count: "{n} kişi burada"
+  session_steward: Görevli
+  session_month_use: 'Bu ay: Birlikte planlama için ücretsiz kontenjanın %{n} kadarı kullanıldı.'
+  session_month_full: Bu ayın birlikte planlama için ücretsiz kontenjanı doldu. Ayın 1'inde tekrar yenilenecek.
+  no_changes: Taslak planınızda hiçbir değişiklik algılanmadı.
+  proposal_title: Harita Bölge Teklifini Gönder
+  proposal_title_s2: 2. Sezon Harita Teklifini Gönder
 proposals:
   title: Öneri Gönder
   close: Kapat
