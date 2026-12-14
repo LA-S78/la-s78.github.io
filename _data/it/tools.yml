@@ -1008,9 +1008,9 @@ map_planner:
   members_search: Trova un membro (nome o ID)...
   members_loading: Caricamento membri in corso...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni aggiornate alle {time}
+  members_as_of: posizioni al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
-  members_none: Nessun membro corrisponde
+  members_none: Nessun membro trovato
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Chiudi
@@ -1021,10 +1021,10 @@ map_planner:
   nap_toggle: Tutti i giocatori NAP
   nap_search: Trova un giocatore (nome, ID o [TAG])...
   nap_loading: Caricamento giocatori NAP in corso...
-  nap_refreshing: Richiesta allo gioco per ogni alleanza NAP...
+  nap_refreshing: Richiesta al gioco per ogni alleanza NAP...
   nap_count: "{n} giocatori in {a} alleanze NAP"
   nap_empty: 'Nessuna posizione salvata: aggiorna per caricarle'
-  nap_missing: 'Non caricato: {tags}'
+  nap_missing: 'Non caricati: {tags}'
   nap_refresh: Aggiorna
   nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta tracker per alleanza)"
   nap_refresh_wait: 'Aggiornato poco fa: riprova tra {minutes} min'
@@ -1035,7 +1035,7 @@ map_planner:
   server_player: "{name} a X {x} · Y {y}"
   server_members: "{n} membri di [{tag}] {name}"
   server_alone: 'Solo {name}: la loro alleanza non è mostrata'
-  server_as_of: aggiornato alle {time}
+  server_as_of: al {time}
   server_lookups: "{used} di {max} ricerche alleanza usate oggi"
   server_note_no_alliance: Non fanno parte di un'alleanza.
   server_note_alliance_not_found: La loro alleanza non è stata trovata su quel server.
@@ -1084,7 +1084,7 @@ map_planner:
   alliance_plan_save_over: Sovrascrivi
   alliance_plan_done: Salvato per {tag}.
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
-  share_copy_prompt: Copia il link al piano
+  share_copy_prompt: Copia il link del piano
   share_loaded_one: Piano condiviso aperto in Modalità Pianificatore ({n} modifica).
   share_loaded_other: Piano condiviso aperto in Modalità Pianificatore ({n} modifiche).
   share_replace: Aprire questo piano condiviso al posto del tuo? Il tuo piano attuale su questo dispositivo verrà sostituito.
@@ -1117,10 +1117,10 @@ map_planner:
   cities_other: "{n} Città"
   col_alliance: Alleanza
   col_holdings: Possedimenti
-  col_buffs: Buff attivi
+  col_buffs: Buff Attivi
   buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
-  buff_building_speed: Velocità Costruzione
+  buff_building_speed: Velocità Edifici
   buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
   buff_grain_output: Produzione Grano
@@ -1128,7 +1128,7 @@ map_planner:
   buff_timber_output: Produzione Legname
   buff_herb_gathering: Raccolta Erbe
   buff_herb_output: Produzione Erbe
-  buff_healing_speed: Velocità Cura
+  buff_healing_speed: Velocità Guarigione
   buff_gathering_speed: Velocità Raccolta
   all_resources: Tutte le risorse
   season_label: 'Mappa:'
@@ -1151,7 +1151,7 @@ map_planner:
   session_mode: Modalità di scelta delle alleanze
   session_mode_rounds: Round
   session_mode_free: Scelta libera
-  session_mode_steward: Chiamata dello Steward
+  session_mode_steward: Decisione dello Steward
   session_per_turn: Scelte per turno
   session_max: Numero massimo di spazi per alleanza
   session_no_limit: Nessun limite

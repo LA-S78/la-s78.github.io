@@ -1087,7 +1087,7 @@ map_planner:
   share_copy_prompt: Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein Plan auf diesem Gerät wird ersetzt.
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
   share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.

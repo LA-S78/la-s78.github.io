@@ -1051,9 +1051,9 @@ map_planner:
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
-  buff_summary: Resumen de buffs
-  toggle_buff_summary: Alternar resumen de buffs
-  close_buff_summary: Cerrar resumen de buffs
+  buff_summary: Resumen de Buffs
+  toggle_buff_summary: Alternar Resumen de Buffs
+  close_buff_summary: Cerrar Resumen de Buffs
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
   override_placeholder: P. EJ. WLO
@@ -1092,7 +1092,7 @@ map_planner:
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
   share_invalid: Este enlace de plan no pudo ser leído.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
-  plan_saved: Tu plan ha sido guardado ({n} cambios). Activa el Modo Planificador para continuar.
+  plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
   toggle_fullscreen: Alternar Pantalla completa
   exit: Salir
@@ -1183,7 +1183,7 @@ map_planner:
   session_log_settings: "{by} cambió las reglas ({mode})."
   session_pick_for: Elegir para {tag}
   session_picked: Elegido para {tag}.
-  session_at_most: "{tag} tiene su máximo de cuadrados ({n})."
+  session_at_most: "{tag} tiene su máximo de casillas ({n})."
   session_look_pick: Cambia a Sesión para elegir.
   session_here_count: "{n} aquí"
   session_steward: Administrador

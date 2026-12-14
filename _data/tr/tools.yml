@@ -1019,7 +1019,7 @@ map_planner:
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
-  nap_search: Bir oyuncu bul (ad, ID veya [ETİKET])...
+  nap_search: Bir oyuncu bul (isim, ID veya [TAG])...
   nap_loading: NAP oyuncuları yükleniyor...
   nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
   nap_count: "{a} NAP ittifakındaki {n} oyuncu"
@@ -1059,7 +1059,7 @@ map_planner:
   override_placeholder: 'ÖRN: WLO'
   override_help: Tıklama atamalarını geçersiz kılmak için bir etiket girin. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
-  compare_label: Planı canlı haritayla karşılaştır
+  compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
   show_session: Oturum
@@ -1103,7 +1103,7 @@ map_planner:
   stripe_output: 'Çizgili: Üretim'
   level_unknown: Seviye --
   level: Seviye {n}
-  hover: Bir bölgenin üzerine gel
+  hover: Bir bölgenin üzerine gelin
   owner: 'Sahibi:'
   unclaimed: Sahipsiz
   buff: 'Güçlendirme:'
@@ -1136,17 +1136,17 @@ map_planner:
   season_2: 2. Sezon
   session_region: Birlikte planlama
   session_start: Birlikte planla
-  session_start_hint: Bu Etkinlikteki herkesin görebileceği bir planlama oturumu başlat.
+  session_start_hint: Bu Etkinlikteki herkesin görebileceği bir planlama oturumu başlatın.
   session_title: Birlikte planlama · {season}
   session_by: "{name} tarafından başlatıldı"
   session_end: Oturumu bitir
   session_end_confirm: Planlama oturumu herkes için sonlandırılsın mı? Tahta silinecektir.
   session_failed: Oturuma ulaşılamıyor. Tekrar deneniyor...
-  session_paused: Sen yokken duraklatıldı.
+  session_paused: Siz yokken duraklatıldı.
   session_resume: Devam et
-  session_started: Bir planlama oturumu başladı.
+  session_started: Bir planlama oturumu başlatıldı.
   session_ended: Planlama oturumu sona erdi.
-  session_taken: O kare zaten alınmış. Sahipsiz bir tane seç.
+  session_taken: Bu kare zaten alınmış. Sahipsiz bir tane seçin.
   session_not_your_turn: Sıra {tag} ittifakında.
   session_mode: İttifakların seçim yöntemi
   session_mode_rounds: Tur usulü
@@ -1173,14 +1173,14 @@ map_planner:
   session_turn: "{tag} sırası, {n} hak kaldı."
   session_order: Sıra düzeni
   session_give: Sırayı {tag} ittifakına ver
-  session_skip: Sırayı geç
-  session_log: Olanlar ({n})
+  session_skip: Sırayı atla
+  session_log: Neler oldu ({n})
   session_log_pick: "{by}, {tag} için {square} karesini seçti."
   session_log_set: "{by}, {square} karesini {tag} için atadı."
   session_log_timeout: "{tag} için süre doldu."
   session_log_skip: "{by}, {tag} ittifakının sırasını atladı."
   session_log_give: "{by}, sırayı {tag} ittifakına verdi."
-  session_log_settings: "{by} kuralları değiştirdi ({mode})."
+  session_log_settings: "{by}, kuralları değiştirdi ({mode})."
   session_pick_for: "{tag} için seç"
   session_picked: "{tag} için seçildi."
   session_at_most: "{tag} maksimum kare sayısına ({n}) ulaştı."

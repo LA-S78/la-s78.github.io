@@ -1085,22 +1085,22 @@ map_planner:
   alliance_plan_done: Enregistré pour {tag}.
   share_copied: 'Lien copié : collez-le dans Discord ou dans un message.'
   share_copy_prompt: Copier le lien vers le plan
-  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} modification).
-  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} modifications).
+  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} changement).
+  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} changements).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
-  share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
+  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
-  view_locked: Désactivez le Mode Planificateur pour changer de vue
-  plan_saved: Votre plan est enregistré ({n} modifications). Activez le Mode Planificateur pour continuer.
+  view_locked: Désactivez le Mode Planificateur pour changer la vue
+  plan_saved: Votre plan est enregistré ({n} changements). Activez le Mode Planificateur pour continuer.
   fullscreen: Plein écran
   toggle_fullscreen: Basculer en plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Solide : Collecter'
-  stripe_output: 'Bande : Production'
+  solid_gather: 'Solide : Récolte'
+  stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
   hover: Survolez un territoire
@@ -1122,14 +1122,14 @@ map_planner:
   buff_troop_training_speed: Vitesse d'entraînement des troupes
   buff_building_speed: Vitesse de construction
   buff_march_speed: Vitesse de marche
-  buff_grain_gathering: Collecte de grain
+  buff_grain_gathering: Récolte de grain
   buff_grain_output: Production de grain
-  buff_timber_gathering: Collecte de bois
+  buff_timber_gathering: Récolte de bois
   buff_timber_output: Production de bois
-  buff_herb_gathering: Collecte d'herbes
+  buff_herb_gathering: Récolte d'herbes
   buff_herb_output: Production d'herbes
   buff_healing_speed: Vitesse de soin
-  buff_gathering_speed: Vitesse de collecte
+  buff_gathering_speed: Vitesse de récolte
   all_resources: Toutes les ressources
   season_label: 'Carte :'
   season_1: Saison 1

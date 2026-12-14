@@ -1032,7 +1032,7 @@ map_planner:
   nap_toggle: Все игроки NAP
   nap_search: Найти игрока (имя, ID или [TAG])...
   nap_loading: Загрузка игроков NAP...
-  nap_refreshing: Запрос данных для всех альянсов NAP...
+  nap_refreshing: Запрос данных по всем альянсам NAP...
   nap_count: "{n} игроков в {a} альянсах NAP"
   nap_empty: 'Позиции еще не сохранены: обновите для загрузки'
   nap_missing: 'Не загружено: {tags}'
@@ -1132,7 +1132,7 @@ map_planner:
   col_holdings: Владения
   col_buffs: Активные баффы
   buff_research_speed: Скорость исследований
-  buff_troop_training_speed: Скорость обучения войск
+  buff_troop_training_speed: Скорость тренировки войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
@@ -1142,7 +1142,7 @@ map_planner:
   buff_herb_gathering: Сбор трав
   buff_herb_output: Производство трав
   buff_healing_speed: Скорость лечения
-  buff_gathering_speed: Скорость сбора ресурсов
+  buff_gathering_speed: Скорость сбора
   all_resources: Все ресурсы
   season_label: 'Карта:'
   season_1: Сезон 1
@@ -1180,14 +1180,14 @@ map_planner:
   session_rules: Правила
   session_over: Все альянсы закончили выбор.
   session_free_line: R4 и R5 любого альянса могут выбирать сейчас.
-  session_waiting_line: Ожидание стюарда для передачи хода.
-  session_your_turn: 'Очередь вашего альянса: осталось выбрать {n}.'
+  session_waiting_line: Ожидание стюарда для передачи очереди.
+  session_your_turn: 'Очередь вашего альянса: осталось {n} выборов.'
   session_turn_round: 'Раунд {round}: очередь {tag}, осталось {n}.'
   session_turn: Очередь {tag}, осталось {n}.
   session_order: Очередность
   session_give: Передать ход {tag}
   session_skip: Пропустить ход
-  session_log: Что произошло ({n})
+  session_log: История ({n})
   session_log_pick: "{by} выбрал {square} для {tag}."
   session_log_set: "{by} назначил {square} для {tag}."
   session_log_timeout: Время {tag} истекло.

@@ -1021,9 +1021,9 @@ map_planner:
   members_count: "{n} учасників [{tag}]"
   members_as_of: позиції станом на {time}
   members_failed: 'Не вдалося показати учасників: {error}'
-  members_none: Немає збігів серед учасників
+  members_none: Учасників не знайдено
   member_coords: X {x} · Y {y}
-  member_in: в {place}
+  member_in: у {place}
   member_close: Закрити
   game_might: Могутність
   game_kills: Вбивства
@@ -1045,7 +1045,7 @@ map_planner:
   server_title_unknown: Їхній сервер
   server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} учасників [{tag}] {name}"
-  server_alone: 'Лише {name}: їхній альянс не відображається'
+  server_alone: 'Тільки {name}: їхній альянс не відображається'
   server_as_of: станом на {time}
   server_lookups: 'Використано пошуків альянсів сьогодні: {used} з {max}'
   server_note_no_alliance: Вони не в альянсі.
@@ -1075,7 +1075,7 @@ map_planner:
   show_plan: Мій план
   show_session: Сесія
   discard: Відхилити
-  discard_confirm: Відхилити заплановані зміни ({n})? Цю дію не можна скасувати.
+  discard_confirm: Відхилити заплановані зміни ({n})? Цю дію неможливо скасувати.
   discard_ok: Відхилити план
   share_plan: Поділитися планом
   share_help: 'Посилання на цей план: воно відкриється з вашими змінами в режимі планувальника.'
@@ -1136,11 +1136,11 @@ map_planner:
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
   buff_grain_gathering: Збір зерна
-  buff_grain_output: Вихід зерна
+  buff_grain_output: Виробництво зерна
   buff_timber_gathering: Збір деревини
-  buff_timber_output: Вихід деревини
+  buff_timber_output: Виробництво деревини
   buff_herb_gathering: Збір трав
-  buff_herb_output: Вихід трав
+  buff_herb_output: Виробництво трав
   buff_healing_speed: Швидкість лікування
   buff_gathering_speed: Швидкість збору
   all_resources: Всі ресурси
@@ -1157,14 +1157,14 @@ map_planner:
   session_failed: Не вдається підключитися до сесії. Спроба знову…
   session_paused: Призупинено, поки ви були відсутні.
   session_resume: Продовжити
-  session_started: Сесія планування розпочата.
-  session_ended: Сесія планування завершена.
+  session_started: Сесію планування розпочато.
+  session_ended: Сесію планування завершено.
   session_taken: Ця клітинка вже зайнята. Оберіть вільну.
   session_not_your_turn: Зараз черга {tag}.
   session_mode: Як альянси обирають
   session_mode_rounds: Раунди
   session_mode_free: Вільний вибір
-  session_mode_steward: Вибір стюарда
+  session_mode_steward: Вибір розпорядника
   session_per_turn: Виборів за хід
   session_max: Макс. клітинок на альянс
   session_no_limit: Без обмежень
