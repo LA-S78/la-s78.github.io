@@ -1945,17 +1945,17 @@ season_pauses:
   fix_no_weeks: Şu anda düzeltilebilecek gelecek hafta yok.
 lantern:
   page_title: Feneri Yanık Tut
-  ribbon: "[{tag}] {set} · İşaret seviyesi {level}"
+  ribbon: "[{tag}] {set} · Fener seviyesi {level}"
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
-  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için bir WLO üyesi olarak giriş yapın.
   loading: Fener yakılıyor…
-  load_failed: İşarete ulaşılamadı. Kısa süre içinde tekrar deneniyor.
-  state_roaring: Gürleyen alev
+  load_failed: Fenere ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  state_roaring: Kükreyen alev
   state_steady: Sabit alev
-  state_smoldering: Korlaşan közler
-  state_cold: Soğuk kül
-  roaring_bonus: Parlak olma ihtimali ×2
+  state_smoldering: Kor halindeki közler
+  state_cold: Soğuk küller
+  roaring_bonus: Parlak olma şansı ×2
   oil: "%{n} yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
@@ -1964,26 +1964,26 @@ lantern:
   stoke_now: Körükle (+%{n})
   relight_now: Yeniden yak (+%{n})
   stoke_others: Sıra başkasında
-  stoke_wait: Bir sonraki körükleme {when}
-  brazier_label: 'Mangal: {state}, %{n} yağ. Körüklemek için dokunun.'
-  hint_shared: Her {every} dakikada bir körükleme, herkes tarafından paylaşılır · Körükleme başına %{chance} düşme ihtimali
+  stoke_wait: Bir sonraki besleme {when}
+  brazier_label: 'Mangal: {state}, %{n} yağ. Beslemek için dokunun.'
+  hint_shared: Her {every} sürede bir besleme, herkes tarafından paylaşılır · Besleme başına %{chance} düşme şansı
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
-  fact_next_value_one: "{n} körüklemede"
-  fact_next_value_other: "{n} körüklemede"
-  fact_cold: Soğur
-  fact_last: Son körükleyen
+  fact_next_value_one: "{n} beslemede"
+  fact_next_value_other: "{n} beslemede"
+  fact_cold: Soğumaya başlar
+  fact_last: Son besleyen
   fact_last_value: "{name}, {when}"
   drop_heading: "{rarity} etiket!"
   drop_heading_shiny: Parlak {rarity} etiket!
   drop_claim: Almak için dokunun
-  drop_announce: İşaretten bir etiket düştü. İlk alan ona sahip olur.
+  drop_announce: Fenerden bir etiket düştü. İlk alan ona sahip olur.
   you_stoked: "%{n} yağ eklediniz. +{xp} XP"
-  you_relit: İşareti yeniden yaktınız. +{xp} XP
-  beacon_up: İşaret {level} seviyesine ulaştı!
+  you_relit: Feneri yeniden yaktınız. +{xp} XP
+  beacon_up: Fener {level} seviyesine ulaştı!
   you_dropped: 'Bir etiket düştü: başkası kapmadan alın!'
-  wait_cooldown: İşaret yakın zamanda körüklendi. Bir sonraki körükleme {when}.
-  wait_twice: 'En son siz körüklediniz: bir sonraki körükleme başkasının (veya soğuduğunda herhangi birinin) olmalı.'
+  wait_cooldown: Fener yakın zamanda beslendi. Bir sonraki besleme {when}.
+  wait_twice: 'En son siz beslediniz: bir sonraki besleme başkasına ait olmalı (veya soğuduğunda herhangi biri olabilir).'
   claimed_new: "{name} ({rarity}) aldınız! Albümünüzde yeni. +{xp} XP"
   claimed_dupe: "{name} ({rarity}) tekrar aldınız. +{xp} XP"
   shiny_word: Parlak
@@ -1999,35 +1999,35 @@ lantern:
   page_two: Sayfa II · Üyeler
   missing: "???"
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Yadigâr
+  rarity_relic: Kalıt
   owned_count: "×{n}"
   shiny_count: "{n} Parlak"
   inspect_close: Kapat
-  inspect_have_one: "{n} kopyanız var"
-  inspect_have_other: "{n} kopyanız var"
+  inspect_have_one: "{n} adet kopyanız var"
+  inspect_have_other: "{n} adet kopyanız var"
   rank_r5: İttifak lideri (R5)
   test_title: Test paneli
-  test_note: 'Sadece test sitesindeki görevliler için: herkes için test oyununu değiştirir. Asla canlı sitede uygulanmaz.'
-  test_drop: Bir etiket düşür
-  test_drop_shiny: Bir Parlak düşür
+  test_note: 'Sadece test sitesindeki görevliler içindir: herkes için test oyununu değiştirir. Canlı sitede asla uygulanmaz.'
+  test_drop: Etiket düşür
+  test_drop_shiny: Parlak bir etiket düşür
   test_end_cooldown: Bekleme süresini bitir
   test_rarity: Nadirleri şimdi belirle
   test_rarity_done: Nadirler {n} oyuncunun gücüne göre belirlendi.
   test_rarity_none: 'Takipçi yanıt vermedi: nadirler değişmedi.'
   test_oil: Yağ %{n}
-  test_level_down: İşaret seviyesi −1
-  test_level_up: İşaret seviyesi +1
-  test_wipe: Test oyununu sıfırla
-  test_wipe_beacon: İşareti sıfırla
-  test_wipe_xp: Seviyeleri ve XP'yi sıfırla
-  test_wipe_stickers: Etiketleri sıfırla
-  test_wipe_all_confirm: Test oyunu herkes için sıfırlansın mı? Test sitesindeki tüm albümler, seviyeler ve XP silinir ve işaret 1. seviyeye döner.
-  test_wipe_beacon_confirm: Test işareti sıfırlansın mı? 1. seviyeye döner ve soğur. Oyuncular kendi seviyelerini, XP'lerini ve etiketlerini korur.
-  test_wipe_xp_confirm: Her test oyuncusunun seviyesi ve XP'si silinsin mi? Etiketleri ve işaret kalır.
-  test_wipe_stickers_confirm: Her test oyuncusunun etiketleri silinsin mi? Seviyeleri, XP'leri ve işaret kalır.
+  test_level_down: Fener seviyesi −1
+  test_level_up: Fener seviyesi +1
+  test_wipe: Test oyununu temizle
+  test_wipe_beacon: Feneri temizle
+  test_wipe_xp: Seviyeleri ve XP'yi temizle
+  test_wipe_stickers: Etiketleri temizle
+  test_wipe_all_confirm: Test oyununu herkes için temizle? Test sitesindeki tüm albümler, seviyeler ve XP silinir ve fener 1. seviyeye döner.
+  test_wipe_beacon_confirm: Test fenerini temizle? 1. seviyeye ve soğuk duruma döner. Oyuncular seviyelerini, XP'lerini ve etiketlerini korur.
+  test_wipe_xp_confirm: Tüm test oyuncularının seviye ve XP'sini temizle? Etiketleri ve fener kalır.
+  test_wipe_stickers_confirm: Tüm test oyuncularının etiketlerini temizle? Seviyeleri, XP'leri ve fener kalır.
   test_done: Test değişikliği yapıldı.
 activity:
   page_title: Discord Portalı
