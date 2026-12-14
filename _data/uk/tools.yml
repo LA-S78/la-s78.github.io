@@ -1139,7 +1139,6 @@ map_planner:
   session_by: Розпочато {name}
   session_end: Завершити сесію
   session_end_confirm: Завершити сесію планування для всіх? Її дошку буде видалено.
-  session_here: 'Зараз тут: {n}'
   session_watching: 'Спостерігають: Стюард вносить зміни.'
   session_steward_note: Торкніться квадратів, щоб змінити їх для всіх.
   session_failed: Не вдалося підключитися до сесії. Спроба ще раз…

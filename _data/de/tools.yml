@@ -1126,7 +1126,6 @@ map_planner:
   session_by: Gestartet von {name}
   session_end: Sitzung beenden
   session_end_confirm: Die Planungssitzung für alle beenden? Das Brett wird verworfen.
-  session_here: 'Jetzt hier: {n}'
   session_watching: 'Zuschauen: Ein Steward nimmt die Änderungen vor.'
   session_steward_note: Tippe auf Felder, um sie für alle zu ändern.
   session_failed: Sitzung nicht erreichbar. Versuche es erneut...

@@ -1126,7 +1126,6 @@ map_planner:
   session_by: Iniciado por {name}
   session_end: Finalizar sesión
   session_end_confirm: "¿Finalizar la sesión de planificación para todos? Su tablero será eliminado."
-  session_here: 'Aquí ahora: {n}'
   session_watching: 'Observando: un administrador realiza los cambios.'
   session_steward_note: Toca los cuadrados para cambiarlos para todos.
   session_failed: No se puede contactar con la sesión. Intentando de nuevo...

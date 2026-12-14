@@ -1126,7 +1126,6 @@ map_planner:
   session_by: Avviata da {name}
   session_end: Termina sessione
   session_end_confirm: Terminare la sessione per tutti? La bacheca verrà eliminata.
-  session_here: 'Presenti: {n}'
   session_watching: 'In osservazione: un responsabile sta effettuando le modifiche.'
   session_steward_note: Tocca i riquadri per modificarli per tutti.
   session_failed: Impossibile connettersi alla sessione. Riprovo…

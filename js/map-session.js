@@ -86,6 +86,7 @@ const state = {
   failing: false,
   busy: false,
   setup: false, // the Steward's rules form is open (before starting, or to change them)
+  orderTurn: '', // the turn the order was last scrolled to
   tickedFor: 0, // the deadline this page already said was up
   picking: false, // a pick on its way to the server
   used: null, // this month's use of the store (Stewards, in the start form)
@@ -330,6 +331,30 @@ function showUse() {
   });
 }
 
+/**
+ * The turn order is one line that scrolls sideways (owner: ten alliances took three rows on a
+ * phone): back where it was, unless the turn moved on, when the alliance whose turn it is
+ * comes into view. A fade at an edge says there's more.
+ */
+function scrollOrder(bar, scrolled) {
+  const ol = bar.querySelector('.map-session-order');
+  if (!ol) return;
+  const turnTag = turnState()?.turn?.tag || '';
+  const on = ol.querySelector('.is-turn');
+  if (on && turnTag !== state.orderTurn) {
+    ol.scrollLeft = on.offsetLeft - (ol.clientWidth - on.offsetWidth) / 2;
+  } else {
+    ol.scrollLeft = scrolled;
+  }
+  state.orderTurn = turnTag;
+  const edges = () => {
+    ol.classList.toggle('more-left', ol.scrollLeft > 2);
+    ol.classList.toggle('more-right', ol.scrollLeft + ol.clientWidth < ol.scrollWidth - 2);
+  };
+  edges();
+  ol.addEventListener('scroll', edges, { passive: true });
+}
+
 /** Whether this page should check often: Stewards, and officers whose alliance may pick now. */
 function busy() {
   const t = turnState();
@@ -402,12 +427,12 @@ async function end() {
   schedule(0);
 }
 
-function face(p) {
-  const title = `${p.name}${p.tag ? ` [${p.tag}]` : ''}`;
-  const inner = p.avatar
+/** One person in "N here": picture (or initial), name, alliance, and Steward. */
+function person(p) {
+  const pic = p.avatar
     ? `<img src="${esc(p.avatar)}" alt="" loading="lazy" decoding="async">`
     : `<span aria-hidden="true">${esc([...(p.name || '?')][0].toUpperCase())}</span>`;
-  return `<li class="map-session-face${p.steward ? ' is-steward' : ''}" title="${esc(title)}">${inner}<span class="map-session-sr">${esc(title)}</span></li>`;
+  return `<li class="map-session-person"><span class="map-session-face${p.steward ? ' is-steward' : ''}">${pic}</span><span>${esc(p.name)}${p.tag ? ` <span class="map-session-held">[${esc(p.tag)}]</span>` : ''}</span>${p.steward ? `<span class="map-session-badge">${esc(tm('session_steward'))}</span>` : ''}</li>`;
 }
 
 const timerLabel = (sec) =>
@@ -502,6 +527,17 @@ function render(force = false) {
     box.insertBefore(bar, anchor);
     bar.addEventListener('click', onClick);
     bar.addEventListener('submit', onSubmit);
+    // What happened and who's here open in the same place: one at a time
+    bar.addEventListener(
+      'toggle',
+      (e) => {
+        if (!e.target.open || !e.target.matches?.('details[data-keep]')) return;
+        for (const d of bar.querySelectorAll('details[data-keep][open]')) {
+          if (d !== e.target) d.open = false;
+        }
+      },
+      true,
+    );
   }
   if (!force && state.setup && bar.querySelector('form')) return;
   const b = state.board;
@@ -514,9 +550,10 @@ function render(force = false) {
       ? rulesForm(null, { starting: true })
       : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('session_start_hint'))}</span></div>`;
   } else {
-    const faces = state.here.slice(0, 8).map(face).join('');
-    const more =
-      state.here.length > 8 ? `<li class="map-session-more">+${state.here.length - 8}</li>` : '';
+    // Who's here: a count that opens the list (owner: the faces' initials said nothing)
+    const people = state.here.length
+      ? `<details class="map-session-log map-session-people" data-keep="people"><summary>${ic('users')}<span>${esc(tm('session_here_count', { n: state.here.length }))}</span></summary><ul>${state.here.map(person).join('')}</ul></details>`
+      : '';
     const held = holdings();
     // Every alliance with its squares (2/3); in Rounds and Steward's call, whose turn it is
     // (a Steward taps one to give it the turn)
@@ -535,7 +572,7 @@ function render(force = false) {
       : '';
     // What happened: opens over the map, so the map doesn't move
     const log = (b.log || []).length
-      ? `<details class="map-session-log"><summary>${esc(tm('session_log', { n: b.log.length }))}</summary><ol>${b.log
+      ? `<details class="map-session-log" data-keep="log"><summary>${esc(tm('session_log', { n: b.log.length }))}</summary><ol>${b.log
           .map((e) => `<li>${esc(logLine(e))}</li>`)
           .join('')}</ol></details>`
       : '';
@@ -572,15 +609,21 @@ function render(force = false) {
     ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
     <div class="map-session-row map-session-meta">
       ${order}
-      <ul class="map-session-faces" aria-label="${esc(tm('session_here', { n: state.here.length }))}">${faces}${more}</ul>
-      ${note ? `<span class="map-session-note">${esc(note)}</span>` : ''}
-      ${state.paused ? `<button type="button" class="draft-btn" data-session="resume">${esc(tm('session_resume'))}</button>` : ''}
-      ${log}
+      <span class="map-session-more-row">
+        ${note ? `<span class="map-session-note">${esc(note)}</span>` : ''}
+        ${state.paused ? `<button type="button" class="draft-btn" data-session="resume">${esc(tm('session_resume'))}</button>` : ''}
+        ${people}
+        ${log}
+      </span>
     </div>`;
   }
-  const openLog = bar.querySelector('.map-session-log')?.open;
+  // Kept across redraws: an open list, and where the order was scrolled to
+  const open = [...bar.querySelectorAll('details[data-keep][open]')].map((d) => d.dataset.keep);
+  const scrolled = bar.querySelector('.map-session-order')?.scrollLeft || 0;
   bar.innerHTML = `${html}<span class="map-session-live map-session-sr" aria-live="polite"></span>`;
-  if (openLog) bar.querySelector('.map-session-log')?.setAttribute('open', '');
+  for (const keep of open)
+    bar.querySelector(`details[data-keep="${keep}"]`)?.setAttribute('open', '');
+  scrollOrder(bar, scrolled);
   bar.classList.toggle('is-open', Boolean(b));
   cardAction();
   bar.classList.toggle('is-failing', state.failing);

@@ -1126,7 +1126,6 @@ map_planner:
   session_by: Démarrée par {name}
   session_end: Terminer la session
   session_end_confirm: Terminer la session de planification pour tout le monde ? Le tableau sera supprimé.
-  session_here: 'Présents maintenant : {n}'
   session_watching: 'En observation : un Intendant effectue les changements.'
   session_steward_note: Appuyez sur les cases pour les modifier pour tout le monde.
   session_failed: Impossible d'atteindre la session. Nouvelle tentative…

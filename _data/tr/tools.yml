@@ -1126,7 +1126,6 @@ map_planner:
   session_by: "{name} tarafından başlatıldı"
   session_end: Oturumu bitir
   session_end_confirm: Planlama oturumunu herkes için bitirmek istiyor musunuz? Panosu silinecek.
-  session_here: 'Şu an burada olanlar: {n}'
   session_watching: 'İzleniyor: bir görevli değişiklikleri yapıyor.'
   session_steward_note: Herkes için değiştirmek üzere karelere dokun.
   session_failed: Oturuma ulaşılamıyor. Tekrar deneniyor…
