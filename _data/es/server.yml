@@ -359,21 +359,22 @@ bot_map:
 bot_lantern:
   title: Mantén la linterna encendida · [{tag}]
   state_roaring: Llama rugiente
-  state_steady: Llama estable
-  state_smoldering: Brasas humeantes
-  state_cold: Ceniza fría
+  state_steady: Llama constante
+  state_smoldering: Brasas ardientes
+  state_cold: Cenizas frías
   oil: 'Aceite: {bar} {n}%'
   level_line_shared: Nivel de baliza {level} · una carga cada {every}, compartido por todos
   next_level: "{n} cargas más para el nivel {level}"
-  cold_at: Se enfría {when}
-  cold_since: Se enfrió {when}. La siguiente carga la reavivará.
-  burning_since: Ardiendo desde {when}
+  top_level: 'Nivel máximo: cada carga cuenta ahora para el récord de WLO'
+  cold_at: Se apaga {when}
+  cold_since: Se apagó {when}. La próxima carga la volverá a encender.
+  burning_since: Encendida desde {when}
   last: Última carga por **{name}** {when}
-  next_open: Siguiente carga disponible {when}
-  next_ready: Listo para la siguiente carga
-  roaring_bonus: 'Rugiente: ¡probabilidades de brillante doble!'
+  next_open: La próxima carga abre {when}
+  next_ready: Lista para la próxima carga
+  roaring_bonus: 'Rugiente: ¡probabilidades dobles de que sea brillante!'
   drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
-  drop_fell_shiny: "🌟 Una pegatina **brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
   footer: Cárgala de vez en cuando para mantenerla encendida. Las pegatinas salen de las brasas.
   btn_stoke: Cargar
   btn_claim: Reclamar
@@ -381,42 +382,55 @@ bot_lantern:
   btn_page: Abrir el diario
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Raro
-  rarity_epic: Épico
+  rarity_rare: Rara
+  rarity_epic: Épica
   rarity_relic: Reliquia
   minutes_one: "{count} minuto"
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
-  stoked: "🔥 Has cargado la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Has reavivado la baliza: {fuel}% aceite. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente carga se abre después de {every}, y arde durante más tiempo."
-  you_dropped: "✨ ¡Una pegatina ha caído! Reclámala antes de que alguien más lo haga."
-  next_stoke_shared: 'La siguiente carga se abre {when}, para alguien más: ¡pasa la antorcha!'
-  wait_cooldown: "⏳ La baliza fue cargada recientemente. La siguiente carga se abre {when}."
-  wait_twice: "⏳ Tú la cargaste la última vez: la siguiente carga debe ser de alguien más. Puedes cargar de nuevo después de ellos, o si se enfría."
-  claimed_new: "{icon} ¡Has reclamado **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
-  claimed_dupe: "{icon} Has reclamado **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
+  stoked: "🔥 Cargaste la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
+  relit: "🔥 Volviste a encender la baliza: {fuel}% aceite. +{xp} XP."
+  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente carga abre después de {every}, y arde por más tiempo."
+  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
+  next_stoke_shared: 'La próxima carga abre {when}, para alguien más: ¡pasa la antorcha!'
+  wait_cooldown: "⏳ La baliza fue cargada recientemente. La próxima carga abre {when}."
+  wait_twice: "⏳ Fue tu última carga: la siguiente debe ser de alguien más. Puedes cargar de nuevo después de ellos, o si se apaga."
+  claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
+  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) otra vez: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"
-  too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
-  nothing_to_claim: No hay ninguna pegatina esperando ahora mismo. Carga la baliza y puede que caiga alguna.
+  too_late: 'Muy tarde: **{name}** la reclamó {when}.'
+  nothing_to_claim: No hay pegatinas esperando ahora mismo. Carga la baliza y puede que alguna caiga.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
-  level_up: "⭐ ¡Has alcanzado el nivel {level}!"
+  level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Has recolectado **{have}/{total}** pegatinas · **{shiny}** Brillantes
+    Pegatinas coleccionadas **{have}/{total}** · **{shiny}** Brillante
   album_missing: "???"
   album_empty: 'Aún no hay pegatinas: carga la baliza y reclama lo que caiga.'
-  wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
+  wlo_only: Keep the Lantern Lit se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
-  failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  posted: El mensaje del juego ya está en este canal{pinned}. Se eliminó cualquier mensaje antiguo.
+  failed: Algo salió mal con la baliza. Inténtalo en un momento.
+  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward lo inicia con /lantern en su canal.'
+  use_channel: 'Keep the Lantern Lit se juega en {channel}: usa /lantern allí.'
+  post_recent: 'El juego acaba de publicarse: {link}'
+  posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier anterior fue eliminado.
   posted_pinned: ", fijado"
-  wipe_denied: Solo los administradores pueden borrar el juego.
+  wipe_denied: Solo los Stewards pueden borrar el juego.
+  wipe_ask_all: "¿Borrar Keep the Lantern Lit para todos? La baliza vuelve al nivel 1 y se apaga, y el nivel, XP y pegatinas de cada jugador se limpian. Esto no se puede deshacer. El mensaje del juego permanece donde está."
+  wipe_ask_beacon: "¿Borrar la baliza? Vuelve al nivel 1 y se apaga. Los jugadores conservan sus niveles, XP y pegatinas. Esto no se puede deshacer."
+  wipe_ask_xp: "¿Borrar el nivel y XP de cada jugador? Todos vuelven al nivel 1. Sus pegatinas y la baliza permanecen. Esto no se puede deshacer."
+  wipe_ask_stickers: "¿Borrar las pegatinas de cada jugador? Cada álbum se vacía. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
   btn_wipe: Borrar todo
-  wiped: Borrado. Se borraron los álbumes de {players} jugadores y la baliza vuelve a empezar desde fría.
-  post_failed: 'El bot no pudo publicar aquí. Necesita los permisos: Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).'
+  btn_wipe_beacon: Borrar la baliza
+  btn_wipe_xp: Borrar niveles y XP
+  btn_wipe_stickers: Borrar pegatinas
+  wiped: Borrado. Se limpiaron los álbumes de {players} jugadores, y la baliza comienza de nuevo desde cero.
+  wiped_beacon: 'La baliza fue borrada: vuelve al nivel 1 y apagada. Los jugadores conservan sus niveles, XP y pegatinas.'
+  wiped_xp: Se borraron los niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
+  wiped_stickers: Se borraron las pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
+  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Incrustar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."
@@ -564,52 +578,56 @@ bot_commands:
   calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
   calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y qué sigue"
   calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
-  calendar_view_kingdom: "🏰 Reino: eventos de todo el servidor hoy"
-  calendar_view_garrison: "⚔️ Guarnición: orden y horarios del evento del Capitolio"
+  calendar_view_kingdom: "🏰 Reino: eventos del servidor hoy"
+  calendar_view_garrison: "⚔️ Guarnición: orden y tiempos del evento del Capitolio"
   calendar_share: 'Quién ve la respuesta (vacío: solo tú)'
   calendar_share_private: "🔒 Solo yo"
   calendar_share_public: "📢 Todos en este canal"
-  nominate: Solicitar un enlace al portal para enviar nominaciones de cofres semanales
-  nominate_authenticated: Solicitar un enlace al portal autenticado para enviar nominaciones de cofres semanales
+  nominate: Solicitar enlace al portal para enviar nominaciones de cofres semanales
+  nominate_authenticated: Solicitar enlace al portal autenticado para enviar nominaciones de cofres semanales
   nominate_show: Dejar vacío para el enlace de nominación
   nominate_show_link: "🔗 Obtener el enlace de nominación"
   nominate_show_list: "📋 Mostrar nuestra lista actual"
-  nominate_alliance: 'Administradores: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
-  caravan: 'Rotor de caravanas de tu alianza: verlo o elegir a un jugador (líderes)'
+  nominate_alliance: 'Stewards: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
+  caravan: 'Rotor de Caravana de tu alianza: verlo, o elegir un jugador (líderes)'
   caravan_action: Dejar vacío para ver el rotor
   caravan_show: "👀 Mostrar el rotor"
   caravan_pick: "✅ Elegir un jugador"
   caravan_unpick: "↩️ Deshacer una elección"
-  caravan_player: Nombre en el juego del jugador (para elegir o deshacer)
-  caravan_alliance: 'Administradores: etiqueta de otra alianza'
-  rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (administradores)'
-  rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
-  rewards_won: 'Registrar Guerra de Reinos: Victoria (Administrador)'
-  rewards_lost: 'Registrar Guerra de Reinos: Derrota (Administrador)'
-  rewards_reset: Borrar nominaciones de esta semana (Administrador)
-  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Administrador)
-  rank: Ver o gestionar clasificaciones de NAP de la alianza
-  rank_set: Actualizar el rango NAP de una alianza (solo administradores)
-  rank_tag: Etiqueta de la alianza (ej. ABC)
+  caravan_player: Nombre del jugador en el juego (para elegir o deshacer)
+  caravan_alliance: 'Stewards: etiqueta de otra alianza'
+  rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (Stewards)'
+  rewards_action: Dejar vacío para ver el estado de recompensas de esta semana
+  rewards_won: 'Registro Guerra de Reinos: Ganada (Steward)'
+  rewards_lost: 'Registro Guerra de Reinos: Perdida (Steward)'
+  rewards_reset: Limpiar nominaciones de esta semana (Steward)
+  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Steward)
+  rank: Ver o gestionar clasificaciones NAP de alianzas
+  rank_set: Actualizar el rango NAP de una alianza (Solo administradores)
+  rank_tag: Etiqueta de alianza (ej. ABC)
   rank_position: Nueva posición de rango (ej. 1 al 10)
   rank_list: Mostrar clasificaciones y posiciones NAP actuales
-  sb: Mostrar el cronograma de la Batalla de Supervivencia
-  sb_long: Mostrar el cronograma de la carrera armamentista de Batalla de Supervivencia y eventos activos
+  sb: Mostrar el calendario de Batalla de Supervivencia
+  sb_long: Mostrar calendario de carrera armamentista de Batalla de Supervivencia y eventos activos
   sb_day: Día del ciclo (1-7)
-  rules: Mostrar las reglas del servidor y del Reino NAP
+  rules: Mostrar reglas del servidor y del Reino NAP
   rules_rule: Número de regla específica para ver
   map: Ver el mapa de territorio en vivo
   map_long: Ver el mapa de territorio en vivo de Last Asylum
   menu: Abrir el portal de LA-S78 aquí en Discord
-  lantern: 'Keep the Lantern Lit: cargar la baliza de WLO y coleccionar pegatinas'
+  lantern: 'Keep the Lantern Lit: carga la baliza de WLO y colecciona pegatinas'
+  lantern_action_post: Dejar vacío para publicar el juego en este canal
   lantern_album: "📖 Mi álbum"
-  lantern_wipe: "🧹 Reiniciar el juego y empezar de nuevo (administradores)"
-  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (solo administradores; solo tú ves la respuesta)
-  registerbot: Registrar el servidor de la alianza o sincronizar comandos de barra
-  registerbot_action: Acción a realizar (dejar vacío para obtener el enlace del portal de registro)
-  registerbot_sync: Sincronizar todos los servidores registrados (solo administradores)
-  suggest: Enviar una propuesta de regla, informar un problema de alianza o verificar el estado de tu ticket
-  suggest_type: Seleccionar categoría de ticket o verificar tus envíos activos
-  suggest_nap: "👑 Propuesta de Reino / NAP (regla de todo el servidor o idea de evento)"
-  suggest_alliance: "🛡️ Problema interno de la alianza (manejado de forma privada por tus R4/R5s)"
-  suggest_status: "📋 Ver el estado de mi ticket (activo y historial reciente)"
+  lantern_wipe_beacon: "🧹 Borrar la baliza: volver al nivel 1 (Stewards)"
+  lantern_wipe_xp: "🧹 Borrar niveles y XP de todos (Stewards)"
+  lantern_wipe_stickers: "🧹 Borrar pegatinas de todos (Stewards)"
+  lantern_wipe: "🧹 Borrar el juego y empezar de nuevo (Stewards)"
+  devupdate: Copiar datos en vivo a los datos del sitio de prueba (Solo Stewards; solo tú ves la respuesta)
+  registerbot: Registrar servidor de alianza o sincronizar comandos de barra
+  registerbot_action: Acción a realizar (dejar vacío para obtener enlace al portal de registro)
+  registerbot_sync: Sincronizar todos los servidores registrados (Solo administradores)
+  suggest: Enviar propuesta de regla, reportar un problema de alianza o verificar estado de ticket
+  suggest_type: Seleccionar categoría de ticket o revisar envíos activos
+  suggest_nap: "👑 Propuesta para el Reino / NAP (Regla para todo el servidor o idea de evento)"
+  suggest_alliance: "🛡️ Problema interno de la alianza (Manejado privadamente por tus R4/R5)"
+  suggest_status: "📋 Ver estado de mi ticket (Activo e historial reciente)"
