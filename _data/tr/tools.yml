@@ -1136,16 +1136,9 @@ map_planner:
   season_2: 2. Sezon
   session_region: Birlikte planlama
   session_start: Birlikte planlayın
-  session_start_hint: Bu Etkinlikteki herkesin görebileceği bir planlama oturumu başlatın.
   session_title: Birlikte planlama · {season}
-  session_by: "{name} tarafından başlatıldı"
-  session_end: Oturumu bitir
-  session_end_confirm: Planlama oturumunu herkes için bitirmek istiyor musunuz? Tahta atılacaktır.
-  session_failed: Oturuma ulaşılamıyor. Tekrar deneniyor…
   session_paused: Siz yokken duraklatıldı.
   session_resume: Devam et
-  session_started: Bir planlama oturumu başladı.
-  session_ended: Planlama oturumu sona erdi.
   session_taken: O kare zaten tutulmuş. Sahipsiz bir tane seçin.
   session_not_your_turn: Sıra {tag} ittifakında.
   session_mode: İttifak seçimi nasıl yapılır
@@ -1159,10 +1152,8 @@ map_planner:
   session_timer_off: Zamanlayıcı yok
   session_seconds: "{n} saniye"
   session_minutes: "{n} dk"
-  session_start_now: Oturumu başlat
   session_apply: Kuralları kaydet
   session_cancel: İptal
-  session_rules_start_hint: Bu Etkinlikteki herkes {season} tahtasını görür. Turlar NAP sıralamasına göre her tur aynı şekilde ilerler; Kâhya seçiminde kimin sırası olduğuna siz karar verirsiniz.
   session_rules_hint: Yeni kurallar bir sonraki turdan itibaren geçerli olur. Hali hazırda seçilmiş kareler kalır.
   session_rules: Kurallar
   session_over: Her ittifak seçimini tamamladı.
@@ -1201,11 +1192,9 @@ map_planner:
   session_steward: Kâhya
   session_month_use: 'Bu ay: Birlikte planlama için ücretsiz kullanımın {n}%''i kullanıldı.'
   session_month_full: Bu aylık ücretsiz birlikte planlama hakkı doldu. Ayın 1'inde sıfırlanır.
-  session_too_long: Bu oturum 3 saattir çalıştığı için durduruldu. Bir Kâhya oturumu bitirip yenisini başlatabilir.
   no_changes: Taslak planınızda değişiklik algılanmadı.
   proposal_title: Harita Bölgesi Teklifi Gönder
   proposal_title_s2: 2. Sezon Harita Teklifi Gönder
-  session_proposal_note: Discord Etkinliğindeki bir planlama oturumundan.
 proposals:
   title: Öneri Gönder
   close: Kapat

@@ -1136,16 +1136,9 @@ map_planner:
   season_2: Saison 2
   session_region: Planification commune
   session_start: Planifier ensemble
-  session_start_hint: Démarrer une session de planification que tout le monde dans cette Activité peut voir.
   session_title: Planification commune · {season}
-  session_by: Lancé par {name}
-  session_end: Terminer la session
-  session_end_confirm: Terminer la session de planification pour tout le monde ? Son tableau sera supprimé.
-  session_failed: Impossible de joindre la session. Nouvelle tentative…
   session_paused: En pause pendant votre absence.
   session_resume: Continuer
-  session_started: Une session de planification a démarré.
-  session_ended: La session de planification a pris fin.
   session_taken: Cette case est déjà occupée. Choisissez-en une non réclamée.
   session_not_your_turn: C'est au tour de {tag}.
   session_mode: Mode de sélection des alliances
@@ -1159,10 +1152,8 @@ map_planner:
   session_timer_off: Pas de chronomètre
   session_seconds: "{n} secondes"
   session_minutes: "{n} min"
-  session_start_now: Démarrer la session
   session_apply: Enregistrer les règles
   session_cancel: Annuler
-  session_rules_start_hint: Tout le monde dans cette Activité voit le tableau {season}. Les tours suivent l'ordre de rang NAP, identique à chaque tour ; avec la décision de l'Intendant, vous choisissez à qui c'est le tour.
   session_rules_hint: Les nouvelles règles s'appliquent à partir du tour suivant. Les cases déjà choisies restent.
   session_rules: Règles
   session_over: Toutes les alliances ont fini de choisir.
@@ -1201,11 +1192,9 @@ map_planner:
   session_steward: Intendant
   session_month_use: 'Ce mois-ci : {n}% de la limite gratuite de planification commune utilisée.'
   session_month_full: La limite gratuite de planification commune de ce mois est atteinte. Elle sera réinitialisée le 1er.
-  session_too_long: Cette session dure depuis 3 heures, elle a donc été arrêtée. Un Intendant peut la terminer et en lancer une nouvelle.
   no_changes: Aucune modification détectée dans votre projet de plan.
   proposal_title: Soumettre une proposition de territoire
   proposal_title_s2: Soumettre une proposition de carte pour la Saison 2
-  session_proposal_note: Depuis une session de planification dans l'Activité Discord.
 proposals:
   title: Soumettre une proposition
   close: Fermer

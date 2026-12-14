@@ -1136,16 +1136,9 @@ map_planner:
   season_2: Saison 2
   session_region: Gemeinsam planen
   session_start: Gemeinsam planen
-  session_start_hint: Starte eine Planungssitzung, die jeder in dieser Aktivität sieht.
   session_title: Gemeinsam planen · {season}
-  session_by: Gestartet von {name}
-  session_end: Sitzung beenden
-  session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird gelöscht.
-  session_failed: Sitzung nicht erreichbar. Versuche es erneut...
   session_paused: Pausiert, während du weg warst.
   session_resume: Fortsetzen
-  session_started: Eine Planungssitzung wurde gestartet.
-  session_ended: Die Planungssitzung wurde beendet.
   session_taken: Dieses Feld ist bereits besetzt. Wähle ein unbeanspruchtes.
   session_not_your_turn: Es ist {tag} an der Reihe.
   session_mode: Wahlmodus der Allianzen
@@ -1159,10 +1152,8 @@ map_planner:
   session_timer_off: Kein Timer
   session_seconds: "{n} Sekunden"
   session_minutes: "{n} Min"
-  session_start_now: Sitzung starten
   session_apply: Regeln speichern
   session_cancel: Abbrechen
-  session_rules_start_hint: Jeder in dieser Aktivität sieht das {season}-Board. Runden erfolgen in NAP-Rangfolge, immer gleich; bei Steward-Auswahl legst du fest, wer dran ist.
   session_rules_hint: Neue Regeln gelten ab dem nächsten Zug. Bereits gewählte Felder bleiben.
   session_rules: Regeln
   session_over: Jede Allianz hat die Wahl abgeschlossen.
@@ -1201,11 +1192,9 @@ map_planner:
   session_steward: Steward
   session_month_use: 'Diesen Monat: {n}% des kostenlosen Kontingents für gemeinsames Planen verbraucht.'
   session_month_full: Das kostenlose Kontingent für diesen Monat ist aufgebraucht. Es wird am 1. zurückgesetzt.
-  session_too_long: Diese Sitzung lief 3 Stunden und wurde beendet. Ein Steward kann sie schließen und eine neue starten.
   no_changes: Keine Änderungen in deinem Entwurf gefunden.
   proposal_title: Gebietsvorschlag für Karte einreichen
   proposal_title_s2: Vorschlag für Saison 2 Karte einreichen
-  session_proposal_note: Aus einer Planungssitzung in der Discord-Aktivität.
 proposals:
   title: Vorschlag einreichen
   close: Schließen

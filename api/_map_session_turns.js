@@ -7,7 +7,8 @@
 //   free     any alliance's officers pick at any time
 //   steward  the Steward gives the turn to an alliance, as often as they like
 // Limits (owner): picks per turn, a most squares per alliance (0: none), a turn timer in
-// seconds (0: none; the turn passes on when it runs out). Only unclaimed squares can be picked.
+// seconds (0: none; the turn passes on when it runs out): minutes when people plan together,
+// up to a day on the standing board (step 6a). Only unclaimed squares can be picked.
 //
 // The turn's state: { mode, perTurn, max, timer, idx, round, turn: { tag, left, deadline, rest }
 // | null, done, paused } — idx is the turn's place in the order (rounds), done when no alliance
@@ -18,6 +19,10 @@ import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 
 export const MODES = ['rounds', 'free', 'steward'];
+/** The longest turn: a day (the standing board, step 6a: alliances in other time zones). */
+export const MAX_TIMER = 24 * 3600;
+/** Turns run out in one go at most this many at a time (the next touch carries on). */
+const RUN_OUT_MAX = 200;
 
 const COLS = 'ABCDEFGHIJKLM';
 const S2_SQUARES = [...COLS].flatMap((c) =>
@@ -40,7 +45,7 @@ export function cleanSettings(input = {}) {
     mode: MODES.includes(input.mode) ? input.mode : 'rounds',
     perTurn: int(input.perTurn, 1, 10, 1),
     max: int(input.max, 0, 169, 0),
-    timer: Number(input.timer) > 0 ? int(input.timer, 30, 1800, 120) : 0,
+    timer: Number(input.timer) > 0 ? int(input.timer, 30, MAX_TIMER, 120) : 0,
   };
 }
 
@@ -116,6 +121,27 @@ export function giveTurn(state, tag, order, now) {
     turn: newTurn(tag, state, now),
     done: false,
   };
+}
+
+/**
+ * Turns whose time ran out since the board was last touched (step 6a: nobody needs to be
+ * watching; whoever touches it next moves it on). Each ran-out turn ends at its deadline and
+ * the next one starts there, so a 6-hour turn that nobody took still ends on time. Returns
+ * { state, ran: [{ tag, at }] } (ran: empty when nothing ran out).
+ */
+export function runOut(state, order, facts, now) {
+  let s = state;
+  const ran = [];
+  while (!s.paused && s.turn?.deadline && now >= s.turn.deadline) {
+    if (ran.length >= RUN_OUT_MAX) {
+      // Away for very long: the turn starts afresh now
+      s = { ...s, turn: { ...s.turn, deadline: now + s.timer * 1000 } };
+      break;
+    }
+    ran.push({ tag: s.turn.tag, at: s.turn.deadline });
+    s = advance(s, order, facts, s.turn.deadline);
+  }
+  return { state: s, ran };
 }
 
 /** New limits mid-session: the same mode keeps its place; another mode starts afresh. */
