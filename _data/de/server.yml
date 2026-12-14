@@ -350,6 +350,65 @@ bot_map:
   resources: Ressourcen
   season_1: Saison 1
   season_2: Saison 2
+bot_lantern:
+  title: Halte die Laterne brennend · [{tag}]
+  state_roaring: Brausende Flamme
+  state_steady: Gleichmäßige Flamme
+  state_smoldering: Glimmende Glut
+  state_cold: Kalte Asche
+  oil: 'Öl: {bar} {n}%'
+  level_line: Beacon-Level {level} · ein Schüren alle {every}
+  next_level: "{n} weitere Schürvorgänge bis Level {level}"
+  cold_at: Erkaltet {when}
+  cold_since: Erkaltet seit {when}. Das nächste Schüren entfacht sie wieder.
+  burning_since: Brennt seit {when}
+  last: Zuletzt geschürt von **{name}** {when}
+  roaring_bonus: 'Brausend: doppelte Chancen auf glänzende Aufkleber!'
+  drop_waiting: "✨ Ein **{rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
+  drop_waiting_shiny: "🌟 Ein **Glänzender {rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
+  footer: Schüre sie ab und zu, damit sie brennt. Aufkleber fallen aus der Glut.
+  btn_stoke: Schüren
+  btn_claim: Beanspruchen
+  btn_album: Mein Album
+  rarity_common: Gewöhnlich
+  rarity_uncommon: Ungewöhnlich
+  rarity_rare: Selten
+  rarity_epic: Episch
+  rarity_relic: Relikt
+  minutes_one: "{count} Minute"
+  minutes_other: "{count} Minuten"
+  hours_one: "{count} Stunde"
+  hours_other: "{count} Stunden"
+  stoked: "🔥 Du hast den Beacon geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast den Beacon neu entfacht: {fuel}% Öl. +{xp} XP."
+  beacon_level_up: "🎉 Der Beacon hat Level {level} erreicht: Jeder kann jetzt alle {every} schüren und sie brennt länger."
+  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
+  next_stoke: 'Dein nächstes Schüren: {when}.'
+  cooldown: "⏳ Du hast vor Kurzem geschürt. Dein nächstes Schüren: {when}."
+  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
+  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
+  shiny_word: ", Glänzend"
+  too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
+  nothing_to_claim: Momentan wartet kein Aufkleber. Schüre den Beacon und vielleicht fällt einer heraus.
+  your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
+  level_up: "⭐ Du hast Level {level} erreicht!"
+  album_title: "{name}s Feldjournal · [{tag}] {set}"
+  album_summary: |-
+    Level **{level}** · {into}/{need} XP
+    **{have}/{total}** Aufkleber gesammelt · **{shiny}** Glänzend
+  album_missing: "???"
+  album_empty: 'Noch keine Aufkleber: Schüre den Beacon und beanspruche, was herausfällt.'
+  wlo_only: "„Halte die Laterne brennend“ wird auf dem Discord-Server von WLO gespielt."
+  not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
+  failed: Etwas ist mit dem Beacon schiefgelaufen. Versuche es gleich noch einmal.
+  post_denied: Nur R5s und Stewards können die Spielnachricht posten.
+  posted: Die Spielnachricht befindet sich jetzt in diesem Kanal{pinned}. Eventuell vorhandene alte Nachrichten wurden entfernt.
+  posted_pinned: ", angepinnt"
+  wipe_denied: Nur Stewards können das Spiel zurücksetzen.
+  wipe_ask: "„Halte die Laterne brennend“ für alle zurücksetzen? Der Beacon geht zurück auf Level 1 und kalt, und die XP, Aufkleber sowie Abklingzeiten aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt an ihrem Ort."
+  btn_wipe: Alles zurücksetzen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und der Beacon startet wieder als kalt.
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt die Berechtigungen „Kanäle ansehen“, „Nachrichten senden“, „Links einbetten“ und „Nachrichtenverlauf lesen“ (sowie „Nachrichten verwalten“, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."
@@ -493,53 +552,58 @@ bot_register:
   open_portal: Registrierungsportal öffnen
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
-  calendar: Kapitol und heutige Events ansehen
-  calendar_view: 'Was soll angezeigt werden (leer: Kapitol-Karte)'
+  calendar: Kapitol- und Tagesevents anzeigen
+  calendar_view: 'Was soll angezeigt werden (leer lassen: die Kapitol-Karte)'
   calendar_view_capitol: "👑 Kapitol: Inhaber, täglicher Reset und was als Nächstes kommt"
-  calendar_view_alliance: "🛡️ Allianz: Die Events deiner Allianz heute"
+  calendar_view_alliance: "🛡️ Allianz: Events deiner Allianz heute"
   calendar_view_kingdom: "🏰 Königreich: Serverweite Events heute"
-  calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Kapitol-Events"
-  calendar_share: 'Wer sieht die Antwort (leer: nur du)'
+  calendar_view_garrison: "⚔️ Garnison: Ablauf und Zeiten des Kapitol-Events"
+  calendar_share: 'Wer sieht die Antwort (leer lassen: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Portallink für wöchentliche Truhen-Nominierungen anfordern
-  nominate_authenticated: Authentifizierten Portallink für wöchentliche Truhen-Nominierungen anfordern
-  nominate_show: Für den Nominierungslink leer lassen
-  nominate_show_link: "🔗 Nominierungslink abrufen"
+  nominate: Portal-Link für Nominierungen der wöchentlichen Truhen anfordern
+  nominate_authenticated: Authentifizierten Portal-Link für Nominierungen der wöchentlichen Truhen anfordern
+  nominate_show: Leer lassen für den Nominierungs-Link
+  nominate_show_link: "🔗 Nominierungs-Link abrufen"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: für eine andere Allianz agieren (ein Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler auswählen (Anführer)'
+  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (ein Test-Link, wenn Belohnungen geschlossen sind)'
+  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder (für Leiter) einen Spieler auswählen'
   caravan_action: Leer lassen, um den Rotor zu sehen
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Der In-Game-Name des Spielers (zum Auswählen oder Rückgängigmachen)
+  caravan_player: Der Spielname des Spielers (zum Auswählen oder Rückgängigmachen)
   caravan_alliance: 'Stewards: Tag einer anderen Allianz'
-  rewards: 'Belohnungen dieser Woche: Status und das Ergebnis des Königreichskrieg (Stewards)'
-  rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg aufzeichnen: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg aufzeichnen: Verloren (Steward)'
+  rewards: 'Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
+  rewards_action: Leer lassen, um den Status der wöchentlichen Belohnungen zu sehen
+  rewards_won: Königreichskrieg als gewonnen markieren (Steward)
+  rewards_lost: Königreichskrieg als verloren markieren (Steward)
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Kapitol-Überschreibungen und Buyouts zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz anzeigen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admin)
+  rewards_reset_overrides: Kapitol-Overrides und -Aufkäufe zurücksetzen (Steward)
+  rank: NAP-Ranglisten der Allianz ansehen oder verwalten
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur für Admins)
   rank_tag: Allianz-Tag (z. B. ABC)
   rank_position: Neue Rangposition (z. B. 1 bis 10)
-  rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
-  sb: Zeitplan für den Überlebenskampf anzeigen
-  sb_long: Zeitplan und aktive Events für den Überlebenskampf anzeigen
+  rank_list: Aktuelle NAP-Ranglisten und Platzierungen anzeigen
+  sb: Zeitplan für Überlebenskampf anzeigen
+  sb_long: Zeitplan für das Überlebenskampf-Wettrüsten und aktive Events anzeigen
   sb_day: Tag des Zyklus (1-7)
-  rules: Server- und Königreich-NAP-Regeln anzeigen
-  rules_rule: Spezifische Regelnummer zur Ansicht
+  rules: Server- und Königreichs-NAP-Regeln anzeigen
+  rules_rule: Spezifische Regelnummer zur Anzeige
   map: Live-Gebietskarte ansehen
   map_long: Live-Gebietskarte von Last Asylum ansehen
   menu: LA-S78-Portal hier in Discord öffnen
-  devupdate: Live-Daten in die Daten der Testseite kopieren (nur Stewards; nur du siehst die Antwort)
-  registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
-  registerbot_action: Auszuführende Aktion (leer lassen, um Registrierungs-Portallink zu erhalten)
-  registerbot_sync: Alle registrierten Server synchronisieren (nur Admin)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticketstatus prüfen
-  suggest_type: Ticketkategorie auswählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Königreich / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat von deinen R4/R5s bearbeitet)"
-  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & kürzlicher Verlauf)"
+  lantern: 'Halte die Laterne brennend: WLOs Beacon schüren und Aufkleber sammeln'
+  lantern_action: Leer lassen, um den Beacon zu sehen
+  lantern_album: "📖 Mein Album"
+  lantern_post: "📌 Spiel in diesem Kanal posten (R5s und Stewards)"
+  lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
+  devupdate: Livedaten in die Daten der Testumgebung kopieren (nur Stewards; nur du siehst die Antwort)
+  registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
+  registerbot_action: Aktion ausführen (leer lassen, um Portal-Link zur Registrierung zu erhalten)
+  registerbot_sync: Alle registrierten Server synchronisieren (nur für Admins)
+  suggest: Regelvorschlag einreichen, Allianzproblem melden oder Ticket-Status prüfen
+  suggest_type: Ticket-Kategorie wählen oder aktive Einreichungen prüfen
+  suggest_nap: "👑 Königreich- / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianzproblem (wird privat von deinen R4/R5s bearbeitet)"
+  suggest_status: "📋 Meinen Ticket-Status anzeigen (aktiv & kürzlicher Verlauf)"
