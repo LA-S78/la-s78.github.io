@@ -13,7 +13,8 @@
 //     (api/_lantern_book.js), with ◀ ▶ to turn the pages; as text where it can't be drawn.
 //   - /lantern on its own posts the game's message (owner, 2026-12-14): anyone may, in the
 //     game's channel (it brings a buried message back down); starting it or moving it to
-//     another channel is for R5s and Stewards. action:album: the album (in the game's channel).
+//     another channel is for R5s and Stewards. action:album: the album, action:profile: the
+//     profile card (in the game's channel).
 //   - action:wipe… (Stewards): after a confirm button, wipes the beacon, everyone's levels and
 //     XP, everyone's stickers, or everything, so the numbers can be tried live and changed
 //     without losing everything at once.
@@ -46,6 +47,8 @@ import {
   readPlayer,
   readPost,
   readShown,
+  xpPlace,
+  titleFor,
   readiness,
   saveShown,
   savePost,
@@ -237,7 +240,8 @@ function refusal(ctx) {
   return null;
 }
 
-// --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> ---
+// --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
+// lantern:profile[:turn] ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -256,6 +260,11 @@ export async function handleLanternButton(ctx) {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, turn: true });
+    }
+    if (action === 'profile') {
+      // From the album: the same private message; elsewhere a new one
+      const turn = custom_id.split(':')[2] === 'turn';
+      return await showProfile(ctx, { uid, name, site }, { turn });
     }
     return await showAlbum(ctx, { uid, name, site });
   } catch (err) {
@@ -370,8 +379,16 @@ function albumText(p, stickers, embed) {
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
 }
 
-/** ◀ ▶ under the book: the spread before and after (greyed at the ends). */
+/** ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile. */
 function bookButtons(spread, total) {
+  const profile = {
+    type: 2,
+    style: 2,
+    custom_id: 'lantern:profile:turn',
+    emoji: { name: '👤' },
+    label: say('bot_lantern.btn_profile'),
+  };
+  if (total <= 1) return [{ type: 1, components: [profile] }];
   return [
     {
       type: 1,
@@ -392,26 +409,21 @@ function bookButtons(spread, total) {
           label: say('bot_lantern.btn_book_next'),
           disabled: spread >= total - 1,
         },
+        profile,
       ],
     },
   ];
 }
 
 /**
- * The album (step R2): the field journal as a picture of an open book, two pages and eight
- * stickers to a spread, rarest first, with the missing ones as silhouettes, and ◀ ▶ to turn.
- * Drawing it takes a moment, so Discord is told "thinking…" at once (privately) and the
- * book follows by editing that answer. Without Vercel's waitUntil (running locally), or if
- * the drawing fails, the album comes as text, as before.
+ * A picture answer (the album and the profile card, step R2). Drawing takes a moment, so
+ * Discord is told "thinking…" at once (privately; for a button in such an answer, an
+ * in-place edit) and `draw()` follows by editing that answer: it returns { payload, webp,
+ * filename }. Without Vercel's waitUntil (running locally), or if the drawing fails, `text()`
+ * is sent instead.
  */
-async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } = {}) {
+async function pictureAnswer(ctx, { turn, text, draw, what }) {
   const { res, interaction } = ctx;
-  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
-  const have = Object.keys(p.stickers).length;
-  const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
-  const embed = albumEmbed(p, name, have, shiny);
-  const text = () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] });
-
   const waitUntil = interaction?.application_id && interaction?.token ? getWaitUntil() : null;
   if (!waitUntil) {
     if (turn) {
@@ -422,46 +434,17 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
   const webhook = `${API}/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`;
   waitUntil(
     (async () => {
-      let message;
+      let message = null;
       try {
-        // Loaded only here: the drawing tools are large (as the calendar cards)
-        const { bookImage } = await import('./_lantern_book.js');
-        const out = await bookImage({
-          stickers,
-          owned: p.stickers,
-          spread,
-          site,
-          rarityName,
-          title: say('bot_lantern.book_heading', {
-            tag: LANTERN_SET.alliance,
-            set: LANTERN_SET.name,
-          }),
-          subtitle: say('bot_lantern.book_subheading', {
-            name,
-            have,
-            total: STICKERS.length,
-            shiny,
-          }),
-        });
-        const payload = {
-          embeds: [
-            {
-              ...embed,
-              image: { url: 'attachment://album.webp' },
-              footer: {
-                text: say('bot_lantern.book_spread', { n: out.spread + 1, total: out.total }),
-              },
-            },
-          ],
-          components: out.total > 1 ? bookButtons(out.spread, out.total) : [],
-          attachments: [{ id: 0, filename: 'album.webp' }],
-        };
+        const { payload, webp, filename } = await draw();
         message = new FormData();
-        message.append('payload_json', JSON.stringify(payload));
-        message.append('files[0]', new Blob([out.webp], { type: 'image/webp' }), 'album.webp');
+        message.append(
+          'payload_json',
+          JSON.stringify({ ...payload, attachments: [{ id: 0, filename }] }),
+        );
+        message.append('files[0]', new Blob([webp], { type: 'image/webp' }), filename);
       } catch (err) {
-        console.error('Lantern book not drawn:', err);
-        message = null;
+        console.error(`Lantern ${what} not drawn:`, err);
       }
       try {
         const r = message
@@ -473,11 +456,10 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
             });
         if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
       } catch (err) {
-        console.error('Lantern album: Discord could not be answered:', err.message);
+        console.error(`Lantern ${what}: Discord could not be answered:`, err.message);
       }
     })(),
   );
-  // A page turn edits the album in place; a new album is a private "thinking…" answer
   return res.status(200).json(
     turn
       ? { type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE }
@@ -486,6 +468,146 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
           data: { flags: 64 },
         },
   );
+}
+
+/**
+ * The album (step R2): the field journal as a picture of an open book, two pages and eight
+ * stickers to a spread, rarest first, with the missing ones as silhouettes, ◀ ▶ to turn and
+ * Profile to see the player's card. As text where it can't be drawn.
+ */
+async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } = {}) {
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  const have = Object.keys(p.stickers).length;
+  const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
+  const embed = albumEmbed(p, name, have, shiny);
+  return pictureAnswer(ctx, {
+    turn,
+    what: 'book',
+    text: () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] }),
+    draw: async () => {
+      // Loaded only here: the drawing tools are large (as the calendar cards)
+      const { bookImage } = await import('./_lantern_book.js');
+      const out = await bookImage({
+        stickers,
+        owned: p.stickers,
+        spread,
+        site,
+        rarityName,
+        title: say('bot_lantern.book_heading', {
+          tag: LANTERN_SET.alliance,
+          set: LANTERN_SET.name,
+        }),
+        subtitle: say('bot_lantern.book_subheading', {
+          name,
+          have,
+          total: STICKERS.length,
+          shiny,
+        }),
+      });
+      return {
+        filename: 'album.webp',
+        webp: out.webp,
+        payload: {
+          embeds: [
+            {
+              ...embed,
+              image: { url: 'attachment://album.webp' },
+              footer: {
+                text: say('bot_lantern.book_spread', { n: out.spread + 1, total: out.total }),
+              },
+            },
+          ],
+          components: bookButtons(out.spread, out.total),
+        },
+      };
+    },
+  });
+}
+
+/** The player's Discord picture: their server one, else their own, else Discord's default. */
+export function avatarUrl(interaction) {
+  const member = interaction?.member || {};
+  const user = member.user || interaction?.user || {};
+  const id = String(user.id || '');
+  const ok = (h) => typeof h === 'string' && /^(a_)?[0-9a-f]{16,64}$/.test(h);
+  if (!/^\d{1,25}$/.test(id)) return null;
+  if (ok(member.avatar) && /^\d{1,25}$/.test(String(interaction.guild_id || ''))) {
+    return `https://cdn.discordapp.com/guilds/${interaction.guild_id}/users/${id}/avatars/${member.avatar}.png?size=256`;
+  }
+  if (ok(user.avatar))
+    return `https://cdn.discordapp.com/avatars/${id}/${user.avatar}.png?size=256`;
+  return `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`;
+}
+
+/**
+ * The profile card (step R2, after the tree bot's): the banner, level and XP bar, the
+ * player's Discord picture, name and title, their stokes, relights, stickers and Shiny, and
+ * their place in WLO by XP. Album goes back to the book. As text where it can't be drawn.
+ */
+async function showProfile(ctx, { uid, name, site }, { turn = false } = {}) {
+  const [p, place] = await Promise.all([readPlayer(uid), xpPlace(uid)]);
+  const have = Object.keys(p.stickers).length;
+  const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
+  const player = { ...p, have, total: STICKERS.length, shiny };
+  const heading = say('bot_lantern.profile_heading', { name, tag: LANTERN_SET.alliance });
+  const buttonsRow = [
+    {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 2,
+          custom_id: 'lantern:book:0',
+          emoji: { name: '📖' },
+          label: say('bot_lantern.btn_album_short'),
+        },
+      ],
+    },
+  ];
+  return pictureAnswer(ctx, {
+    turn,
+    what: 'profile',
+    text: () => {
+      return {
+        embeds: [
+          {
+            title: heading,
+            color: GOLD,
+            description: [
+              `**${say(`bot_lantern.profile_title_${titleFor(p.level)}`)}**`,
+              `${say('bot_lantern.profile_level', { level: p.level })} · ${say('bot_lantern.profile_xp', { into: p.into, need: p.need })}`,
+              `${say('bot_lantern.profile_stokes')}: **${p.stokes}** · ${say('bot_lantern.profile_relights')}: **${p.relights}**`,
+              `${say('bot_lantern.profile_stickers')}: **${have}/${STICKERS.length}** · ${say('bot_lantern.profile_shiny')}: **${shiny}**`,
+              place.place
+                ? say('bot_lantern.profile_place', place)
+                : say('bot_lantern.profile_unplaced'),
+            ].join('\n'),
+          },
+        ],
+        components: buttonsRow,
+        attachments: [],
+      };
+    },
+    draw: async () => {
+      const { profileImage } = await import('./_lantern_profile.js');
+      const out = await profileImage({
+        player,
+        name,
+        avatarUrl: avatarUrl(ctx.interaction),
+        place,
+        site,
+        say,
+      });
+      return {
+        filename: 'profile.webp',
+        webp: out.webp,
+        payload: {
+          embeds: [{ title: heading, color: GOLD, image: { url: 'attachment://profile.webp' } }],
+          components: buttonsRow,
+        },
+      };
+    },
+  });
 }
 
 // --- /lantern [action: album | wipe…] ---
@@ -506,7 +628,7 @@ const messageLink = (guild, post) =>
  * /lantern on its own posts the game's message here (moving it down the channel, as it gets
  * buried), for anyone in the game's channel (owner, 2026-12-14). Starting it, or moving it to
  * another channel, is for R5s and Stewards; elsewhere, players are pointed to its channel.
- * action:album shows the player's album; action:wipe… (Stewards) asks before wiping a part.
+ * action:album shows the player's album, action:profile their card; action:wipe… (Stewards) asks before wiping a part.
  */
 export async function handleLanternCommand(ctx) {
   const { res, interaction, options, member, botToken } = ctx;
@@ -547,8 +669,9 @@ export async function handleLanternCommand(ctx) {
     const elsewhere = Boolean(post?.channel) && post.channel !== here;
     const pointThere = () =>
       sendEphemeralMessage(res, say('bot_lantern.use_channel', { channel: `<#${post.channel}>` }));
-    if (action === 'album') {
+    if (action === 'album' || action === 'profile') {
       if (elsewhere && !steward) return pointThere();
+      if (action === 'profile') return await showProfile(ctx, { uid, name, site });
       return await showAlbum(ctx, { uid, name, site });
     }
     // Posting: anyone in the game's channel; starting it, or moving it: R5s and Stewards
