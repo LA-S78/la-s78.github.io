@@ -9,6 +9,8 @@
 //   - Each press answers privately (only the presser sees it, in their language): what the
 //     stoke did and the XP, the sticker claimed, or the album. The message is then edited in
 //     place for everyone (after the answer where Vercel allows it).
+//   - The album (step R2) is a picture of the field journal, eight stickers to a spread
+//     (api/_lantern_book.js), with ◀ ▶ to turn the pages; as text where it can't be drawn.
 //   - /lantern on its own posts the game's message (owner, 2026-12-14): anyone may, in the
 //     game's channel (it brings a buried message back down); starting it or moving it to
 //     another channel is for R5s and Stewards. action:album: the album (in the game's channel).
@@ -210,7 +212,7 @@ function refusal(ctx) {
   return null;
 }
 
-// --- Buttons: lantern:stoke | lantern:claim | lantern:album ---
+// --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -225,6 +227,11 @@ export async function handleLanternButton(ctx) {
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
+    if (action === 'book') {
+      // ◀ ▶ in the album: the same private message, turned to another spread
+      const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
+      return await showAlbum(ctx, { uid, name, site }, { spread, turn: true });
+    }
     return await showAlbum(ctx, { uid, name, site });
   } catch (err) {
     console.error('Lantern:', err);
@@ -299,11 +306,31 @@ async function doClaim(ctx, { uid, name, site }) {
   });
 }
 
+/** The album's heading: level, XP, stickers held and Shiny. */
+function albumEmbed(p, name, have, shiny) {
+  return {
+    title: say('bot_lantern.album_title', {
+      name,
+      tag: LANTERN_SET.alliance,
+      set: LANTERN_SET.name,
+    }),
+    color: GOLD,
+    description: [
+      say('bot_lantern.album_summary', {
+        level: p.level,
+        into: p.into,
+        need: p.need,
+        have,
+        total: STICKERS.length,
+        shiny,
+      }),
+      ...(have ? [] : ['', say('bot_lantern.album_empty')]),
+    ].join('\n'),
+  };
+}
+
 /** The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest. */
-async function showAlbum(ctx, { uid, name }) {
-  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
-  const have = Object.keys(p.stickers).length;
-  const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
+function albumText(p, stickers, embed) {
   const rows = [...RARITIES].reverse().flatMap((r) => {
     const set = stickers.filter((s) => s.rarity === r);
     if (!set.length) return [];
@@ -314,31 +341,126 @@ async function showAlbum(ctx, { uid, name }) {
     });
     return [`${RARITY_ICON[r]} ${rarityName(r)}: ${names.join(', ')}`];
   });
-  return privately(ctx.res, {
-    embeds: [
-      {
-        title: say('bot_lantern.album_title', {
-          name,
-          tag: LANTERN_SET.alliance,
-          set: LANTERN_SET.name,
-        }),
-        color: GOLD,
-        description: [
-          say('bot_lantern.album_summary', {
-            level: p.level,
-            into: p.into,
-            need: p.need,
+  const [summary, ...empty] = embed.description.split('\n');
+  return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
+}
+
+/** ◀ ▶ under the book: the spread before and after (greyed at the ends). */
+function bookButtons(spread, total) {
+  return [
+    {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 2,
+          custom_id: `lantern:book:${spread - 1}`,
+          emoji: { name: '◀️' },
+          label: say('bot_lantern.btn_book_prev'),
+          disabled: spread <= 0,
+        },
+        {
+          type: 2,
+          style: 2,
+          custom_id: `lantern:book:${spread + 1}`,
+          emoji: { name: '▶️' },
+          label: say('bot_lantern.btn_book_next'),
+          disabled: spread >= total - 1,
+        },
+      ],
+    },
+  ];
+}
+
+/**
+ * The album (step R2): the field journal as a picture of an open book, two pages and eight
+ * stickers to a spread, rarest first, with the missing ones as silhouettes, and ◀ ▶ to turn.
+ * Drawing it takes a moment, so Discord is told "thinking…" at once (privately) and the
+ * book follows by editing that answer. Without Vercel's waitUntil (running locally), or if
+ * the drawing fails, the album comes as text, as before.
+ */
+async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } = {}) {
+  const { res, interaction } = ctx;
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  const have = Object.keys(p.stickers).length;
+  const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
+  const embed = albumEmbed(p, name, have, shiny);
+  const text = () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] });
+
+  const waitUntil = interaction?.application_id && interaction?.token ? getWaitUntil() : null;
+  if (!waitUntil) {
+    if (turn) {
+      return res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data: text() });
+    }
+    return privately(res, text());
+  }
+  const webhook = `${API}/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`;
+  waitUntil(
+    (async () => {
+      let message;
+      try {
+        // Loaded only here: the drawing tools are large (as the calendar cards)
+        const { bookImage } = await import('./_lantern_book.js');
+        const out = await bookImage({
+          stickers,
+          owned: p.stickers,
+          spread,
+          site,
+          rarityName,
+          title: say('bot_lantern.book_heading', {
+            tag: LANTERN_SET.alliance,
+            set: LANTERN_SET.name,
+          }),
+          subtitle: say('bot_lantern.book_subheading', {
+            name,
             have,
             total: STICKERS.length,
             shiny,
           }),
-          '',
-          ...rows,
-          ...(have ? [] : ['', say('bot_lantern.album_empty')]),
-        ].join('\n'),
-      },
-    ],
-  });
+        });
+        const payload = {
+          embeds: [
+            {
+              ...embed,
+              image: { url: 'attachment://album.webp' },
+              footer: {
+                text: say('bot_lantern.book_spread', { n: out.spread + 1, total: out.total }),
+              },
+            },
+          ],
+          components: out.total > 1 ? bookButtons(out.spread, out.total) : [],
+          attachments: [{ id: 0, filename: 'album.webp' }],
+        };
+        message = new FormData();
+        message.append('payload_json', JSON.stringify(payload));
+        message.append('files[0]', new Blob([out.webp], { type: 'image/webp' }), 'album.webp');
+      } catch (err) {
+        console.error('Lantern book not drawn:', err);
+        message = null;
+      }
+      try {
+        const r = message
+          ? await fetch(webhook, { method: 'PATCH', body: message })
+          : await fetch(webhook, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(text()),
+            });
+        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+      } catch (err) {
+        console.error('Lantern album: Discord could not be answered:', err.message);
+      }
+    })(),
+  );
+  // A page turn edits the album in place; a new album is a private "thinking…" answer
+  return res.status(200).json(
+    turn
+      ? { type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE }
+      : {
+          type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE,
+          data: { flags: 64 },
+        },
+  );
 }
 
 // --- /lantern [action: album | wipe…] ---

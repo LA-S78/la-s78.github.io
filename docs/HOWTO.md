@@ -487,7 +487,8 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    in another channel moves the game there. (Discord's own setting, Server Settings →
    Integrations → the bot → `/lantern`, can also limit which channels show the command.)
 3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
-   stickers, privately.
+   stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
+   picture can't be drawn, the album comes as a list instead.)
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),

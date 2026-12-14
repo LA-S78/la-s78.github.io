@@ -57,7 +57,9 @@ Pick 3 to 5 players, ideally in different time zones.
       else), but can relight it if it has gone cold.
 - [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
-- [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers.
+- [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers,
+      as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
+      (three spreads); the missing stickers are silhouettes. Check it on a phone too.
 - [ ] Over a day or two: is the cooldown about right? Does the beacon go cold too fast or too
       slowly? Are drops too rare or too common? Tell Claude what to change (the numbers are
       in `api/_lantern.js`), then wipe.
