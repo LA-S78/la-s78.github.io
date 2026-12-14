@@ -363,17 +363,16 @@ bot_lantern:
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line: Livello beacon {level} · una rinfocolata ogni {every}
-  next_level: "{n} rinfocolate per il livello {level}"
+  next_level: "{n} altre ravvivate per il livello {level}"
   cold_at: Si spegne {when}
-  cold_since: Si è spento {when}. La prossima rinfocolata lo riaccenderà.
-  burning_since: Acceso dal {when}
-  last: Ultima rinfocolata di **{name}** {when}
-  roaring_bonus: 'Ruggente: probabilità doppie di adesivi Shiny!'
-  drop_fell: "✨ Un adesivo è uscito dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
-  drop_fell_shiny: "🌟 Un adesivo **Shiny** è uscito dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
-  footer: Rinfocolalo di tanto in tanto per tenerlo acceso. Gli adesivi cadono dalle braci.
-  btn_stoke: Rinfocola
+  cold_since: Si è spento {when}. La prossima ravvivata lo riaccende.
+  burning_since: Acceso da {when}
+  last: Ultima ravvivata di **{name}** {when}
+  roaring_bonus: 'Ruggente: doppie probabilità di Shiny!'
+  drop_fell: "✨ Un adesivo è volato fuori dalle braci: **{rarity}**! Chi lo reclama per primo lo tiene."
+  drop_fell_shiny: "🌟 Un adesivo **Shiny** è volato fuori dalle braci: **{rarity}**! Chi lo reclama per primo lo tiene."
+  footer: Ravvivalo ogni tanto per tenerlo acceso. Gli adesivi escono dalle braci.
+  btn_stoke: Ravviva
   btn_claim: Reclama
   btn_album: Il mio album
   btn_page: Apri il diario
@@ -386,36 +385,33 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
-  stoked: "🔥 Hai rinfocolato il beacon: {fuel}% olio (+{added}%). +{xp} XP."
+  stoked: "🔥 Hai ravvivato il beacon: {fuel}% olio (+{added}%). +{xp} XP."
   relit: "🔥 Hai riacceso il beacon: {fuel}% olio. +{xp} XP."
-  beacon_level_up: "🎉 Il beacon ha raggiunto il livello {level}: ora tutti possono rinfocolare ogni {every} e brucia più a lungo."
-  you_dropped: "✨ È caduto un adesivo! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke: 'Prossima rinfocolata: {when}.'
-  cooldown: "⏳ Hai rinfocolato di recente. Prossima rinfocolata: {when}."
+  you_dropped: "✨ Un adesivo è uscito fuori! Reclamalo prima che lo faccia qualcun altro."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: è un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
-  nothing_to_claim: Non ci sono adesivi in attesa al momento. Rinfocola il beacon e qualcuno potrebbe uscire.
-  your_level: 'Tuo livello: **{level}** ({into}/{need} XP)'
+  nothing_to_claim: Non ci sono adesivi in attesa al momento. Ravviva il beacon e potrebbe uscirne uno.
+  your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
     Adesivi raccolti **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Nessun adesivo ancora: rinfocola il beacon e reclama quello che cade.'
+  album_empty: 'Nessun adesivo ancora: ravviva il beacon e reclama ciò che esce.'
   wlo_only: Keep the Lantern Lit si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora configurata su questo sito.
-  failed: Qualcosa non ha funzionato con il beacon. Riprova tra un momento.
-  post_denied: Solo gli R5 e gli Steward possono pubblicare il messaggio del gioco.
-  posted: Il messaggio del gioco ora è in questo canale{pinned}. Quelli precedenti sono stati rimossi.
-  posted_pinned: ", fissato in alto"
+  failed: Qualcosa è andato storto con il beacon. Riprova tra un momento.
+  post_denied: Solo R5 e Steward possono pubblicare il messaggio del gioco.
+  posted: Il messaggio del gioco è ora in questo canale{pinned}. Eventuali messaggi precedenti sono stati rimossi.
+  posted_pinned: ", fissato"
   wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il beacon tornerà al livello 1 e si spegnerà, e i XP, gli adesivi e il tempo di attesa di ogni giocatore verranno eliminati. Questa operazione è irreversibile. Il messaggio del gioco rimarrà dove si trova.
+  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il beacon torna al livello 1 e spento, e XP, adesivi e cooldown di ogni giocatore vengono cancellati. Questa operazione non può essere annullata. Il messaggio del gioco rimane dove si trova.
   btn_wipe: Resetta tutto
-  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il beacon ricomincia da spento.
-  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza canale, Invia messaggi, Incorpora link e Leggi cronologia messaggi (e Gestisci messaggi per fissarlo).
+  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il beacon riparte da spento.
+  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi la Cronologia dei Messaggi (e Gestisci Messaggi per fissarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."

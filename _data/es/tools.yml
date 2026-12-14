@@ -1944,11 +1944,11 @@ season_pauses:
   fix_by: por {name}
   fix_no_weeks: No se puede corregir ninguna semana próxima en este momento.
 lantern:
-  page_title: Mantener la linterna encendida
-  ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
+  page_title: Mantén la linterna encendida
+  ribbon: "[{tag}] {set} · Nivel de baliza {level}"
   sign_in_needed: Inicia sesión con Discord para jugar.
   sign_in: Iniciar sesión con Discord
-  wlo_only: Mantener la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
+  wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
   load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
@@ -1959,18 +1959,15 @@ lantern:
   oil: "{n}% aceite"
   oil_label: Aceite
   burning_for: Ardiendo durante {time}
-  cold_for: Fría durante {time}
-  never_lit: Nunca encendida
-  stoke: Alimentar (+8%)
-  relight: Reencender (+35%)
-  stoke_wait: Siguiente alimentación {when}
-  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para alimentar.'
-  hint: Alimenta cada {every} · {chance}% probabilidad de caída por alimentación
+  cold_for: Frío durante {time}
+  never_lit: Nunca encendido
+  stoke_wait: Siguiente atizado {when}
+  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para atizar.'
   fact_next: Siguiente nivel
-  fact_next_value_one: en {n} alimentación
-  fact_next_value_other: en {n} alimentaciones
+  fact_next_value_one: en {n} atizado
+  fact_next_value_other: en {n} atizados
   fact_cold: Se enfría
-  fact_last: Última alimentación
+  fact_last: Último atizado
   fact_last_value: "{name}, {when}"
   drop_heading: "¡Pegatina {rarity}!"
   drop_heading_shiny: "¡Pegatina {rarity} brillante!"
@@ -1980,7 +1977,6 @@ lantern:
   you_relit: Reencendiste la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
   you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
-  on_cooldown: Alimentaste recientemente. Siguiente alimentación {when}.
   claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
@@ -2001,16 +1997,15 @@ lantern:
   rarity_epic: Épica
   rarity_relic: Reliquia
   owned_count: "×{n}"
-  shiny_count: "{n} Brillante"
+  shiny_count: "{n} Brillantes"
   inspect_close: Cerrar
   inspect_have_one: Tienes {n} copia
   inspect_have_other: Tienes {n} copias
-  rank_r5: Líder de la alianza (R5)
+  rank_r5: Líder de alianza (R5)
   test_title: Panel de prueba
-  test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que estén en él. Nunca en el sitio en vivo.'
+  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos en él. Nunca en el sitio real.'
   test_drop: Soltar una pegatina
-  test_drop_shiny: Soltar una brillante
-  test_cooldown: Finalizar mi enfriamiento
+  test_drop_shiny: Soltar una Brillante
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1

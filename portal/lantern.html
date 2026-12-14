@@ -12,7 +12,7 @@ strings: [lantern]
   Keep the Lantern Lit (docs/LANTERN-PLAN.md, step L2): WLO's beacon and sticker album, the
   same page in the Discord Activity (the Lantern tile) and on the website (the account card's
   link), for WLO members and Stewards. The game is the one in Discord: one beacon, and each
-  person's cooldown, XP and album, through /api/dashboard?lantern (api/_lantern_page.js).
+  person's XP and album (the cooldown is shared), through /api/dashboard?lantern (api/_lantern_page.js).
   The script: js/lantern.js; the look: _css/portal/77-lantern.css.
 {% endcomment %}
 <div class="content-pane portal-pane-md ln-app" id="ln-app">
@@ -82,7 +82,8 @@ strings: [lantern]
         <div class="ln-test-row">
           <button type="button" class="btn" data-test="drop">{{ "lantern.test_drop" | t }}</button>
           <button type="button" class="btn" data-test="drop-shiny">{{ "lantern.test_drop_shiny" | t }}</button>
-          <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_cooldown" | t }}</button>
+          <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_end_cooldown" | t }}</button>
+          <button type="button" class="btn" data-test="rarity">{{ "lantern.test_rarity" | t }}</button>
         </div>
         <div class="ln-test-row">
           <button type="button" class="btn" data-test="oil" data-value="0"></button>
