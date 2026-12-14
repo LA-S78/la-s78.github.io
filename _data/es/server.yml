@@ -83,12 +83,12 @@ api_dashboard:
   already_in_rotor: "{name} ya está en el rotor."
   player_removed: Ese jugador fue eliminado.
 map_session:
-  bad: Esa solicitud de planificación no se entendió.
+  bad: No se entendió esa solicitud de planificación.
   no_store: La planificación conjunta aún no está configurada en este sitio.
   not_in_activity: Abre el mapa desde la Actividad de Discord para unirte a su sesión de planificación.
   stewards_only: Solo un Steward puede hacer eso en una sesión de planificación.
   already: Ya hay una sesión de planificación ejecutándose en esta Actividad.
-  month_full: Las sesiones de planificación han agotado el cupo gratuito de este mes. Se reiniciarán el próximo mes.
+  month_full: Las sesiones de planificación han agotado el límite gratuito de este mes. Comenzarán de nuevo el próximo mes.
   none: No hay ninguna sesión de planificación ejecutándose en esta Actividad.
   failed: No se pudo acceder a la sesión de planificación en este momento. Inténtalo de nuevo en un momento.
 api_sheets:
