@@ -646,6 +646,33 @@
       "name": "menu",
       "description": "Open the LA-S78 portal here in Discord",
       "type": 1
+    },
+    {
+      "name": "lantern",
+      "description": "Keep the Lantern Lit: stoke WLO's beacon and collect stickers",
+      "type": 1,
+      "options": [
+        {
+          "type": 3,
+          "name": "action",
+          "description": "Leave blank to see the beacon",
+          "required": false,
+          "choices": [
+            {
+              "name": "📖 My album",
+              "value": "album"
+            },
+            {
+              "name": "📌 Post the game in this channel (R5s and Stewards)",
+              "value": "post"
+            },
+            {
+              "name": "🧹 Wipe the game and start again (Stewards)",
+              "value": "wipe"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
