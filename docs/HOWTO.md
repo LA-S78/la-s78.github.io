@@ -376,7 +376,8 @@ how alliances pick (Rounds, Free pick or Steward's call) and the limits, and pre
 session**. The alliances' R4s and R5s then tap an unclaimed square on their turn and press
 **Pick** in the card below the map. A mistake? **Undo** takes back the latest pick or change
 (press again for the one before); **Pause** stops picks and the turn timer while you sort
-something out, and **Resume** carries on.
+something out, and **Resume** carries on. When the board is ready, **Submit Plan** sends it as a
+Season 2 map proposal in Discord, approved like any other.
 
 ## The Last Asylum Tracker key
 
