@@ -1002,15 +1002,15 @@ blacklist_planner:
 map_planner:
   view: 'Visualizza:'
   zoom_in: Ingrandisci
-  zoom_out: Rimpicciolisci
+  zoom_out: Riduci
   zoom_reset: Mostra tutta la mappa
   members_toggle: I miei membri
   members_search: Trova un membro (nome o ID)...
   members_loading: Caricamento membri in corso...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni al {time}
+  members_as_of: posizioni aggiornate alle {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
-  members_none: Nessun membro trovato
+  members_none: Nessun membro corrisponde
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Chiudi
@@ -1021,12 +1021,12 @@ map_planner:
   nap_toggle: Tutti i giocatori NAP
   nap_search: Trova un giocatore (nome, ID o [TAG])...
   nap_loading: Caricamento giocatori NAP in corso...
-  nap_refreshing: Richiesta al gioco per ogni alleanza NAP...
+  nap_refreshing: Richiesta allo gioco per ogni alleanza NAP...
   nap_count: "{n} giocatori in {a} alleanze NAP"
   nap_empty: 'Nessuna posizione salvata: aggiorna per caricarle'
-  nap_missing: 'Non caricati: {tags}'
+  nap_missing: 'Non caricato: {tags}'
   nap_refresh: Aggiorna
-  nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta al tracker per alleanza)"
+  nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta tracker per alleanza)"
   nap_refresh_wait: 'Aggiornato poco fa: di nuovo tra {minutes} min'
   server_loading: Caricamento mappa del server {server}...
   server_loading_unknown: Caricamento mappa del loro server...
@@ -1035,19 +1035,19 @@ map_planner:
   server_player: "{name} a X {x} · Y {y}"
   server_members: "{n} membri di [{tag}] {name}"
   server_alone: 'Solo {name}: la loro alleanza non è mostrata'
-  server_as_of: al {time}
+  server_as_of: aggiornato alle {time}
   server_lookups: "{used} di {max} ricerche alleanza usate oggi"
-  server_note_no_alliance: Non appartengono a nessuna alleanza.
+  server_note_no_alliance: Non fanno parte di un'alleanza.
   server_note_alliance_not_found: La loro alleanza non è stata trovata su quel server.
-  server_note_no_tracker: Al momento non è possibile cercare alleanze.
-  server_note_lookups_used: 'Le ricerche alleanza odierne sono esaurite: riprova domani.'
+  server_note_no_tracker: Le alleanze non possono essere ricercate in questo momento.
+  server_note_lookups_used: 'Ricerche alleanza odierne esaurite: riprova domani.'
   server_note_alliance_unavailable: 'Il tracker non ha risposto: la loro alleanza non è mostrata.'
-  server_same_map: Non si sa chi detenga il territorio lì, quindi la mappa mostra i livelli.
+  server_same_map: Non si sa chi detenga quale territorio, quindi la mappa mostra i livelli.
   server_back: Torna alla nostra mappa
   spot_status: "{name} (in lista nera) a {x}, {y}"
   spot_hide: Nascondi
   server_failed: 'Impossibile mostrare la mappa del loro server: {error}'
-  tag_ambiguous: "[{tag}] potrebbe riferirsi a più di un'alleanza ({options}). Inserisci il tag esattamente, con le maiuscole."
+  tag_ambiguous: "[{tag}] potrebbe significare più di un'alleanza ({options}). Digita il tag esattamente, con le maiuscole."
   levels: Livelli
   alliances: Alleanze
   resources: Risorse
@@ -1057,26 +1057,41 @@ map_planner:
   planner_mode: Modalità Pianificatore
   override_label: 'Cambia in:'
   override_placeholder: ES. WLO
-  override_help: Inserisci un tag per sovrascrivere le assegnazioni. Lascia vuoto per cambiare.
+  override_help: Digita un tag per sovrascrivere le assegnazioni cliccate. Lascia vuoto per ciclare.
   submit_plan: Invia piano
-  compare_label: Confronta il piano con la mappa live
-  show_live: Live
-  show_plan: Mio piano
+  compare_label: Confronta il piano con la mappa dal vivo
+  show_live: Dal vivo
+  show_plan: Il mio piano
   show_session: Sessione
   discard: Scarta
   discard_confirm: Scartare le modifiche pianificate ({n})? Questa operazione non può essere annullata.
   discard_ok: Scarta piano
   share_plan: Condividi piano
   share_help: 'Un link a questo piano: si apre con le tue modifiche in Modalità Pianificatore.'
+  alliance_plan: Piano alleanza
+  alliance_plan_help: 'Il piano della tua alleanza: solo R4 e R5 possono vederlo'
+  alliance_plan_none: Niente ancora salvato per {tag}.
+  alliance_plan_saved: Salvato da {name}, {when}.
+  alliance_plan_unsaved: Modifiche non ancora salvate.
+  alliance_plan_save: Salva per {tag}
+  alliance_plan_save_short: Salva
+  alliance_plan_undo: Annulla modifiche
+  alliance_plan_undo_confirm: Eliminare le modifiche non salvate e tornare al piano salvato dell'alleanza?
+  alliance_plan_failed: 'Operazione fallita: {error}'
+  alliance_plan_offline: nessuna connessione
+  alliance_plan_newer: "{name} ha salvato il piano di {tag} il {when}, dopo che lo hai aperto. Sovrascrivere?"
+  alliance_plan_newer_note: "{name} ha salvato un piano più recente il {when}: annulla le modifiche per vederlo."
+  alliance_plan_save_over: Sovrascrivi
+  alliance_plan_done: Salvato per {tag}.
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
-  share_copy_prompt: Copia il link del piano
+  share_copy_prompt: Copia il link al piano
   share_loaded_one: Piano condiviso aperto in Modalità Pianificatore ({n} modifica).
   share_loaded_other: Piano condiviso aperto in Modalità Pianificatore ({n} modifiche).
-  share_replace: Aprire questo piano condiviso al posto del tuo? Il tuo piano attuale su questo dispositivo verrà sostituito.
+  share_replace: Aprire questo piano condiviso al posto del tuo? Il tuo piano su questo dispositivo verrà sostituito.
   share_replace_ok: Apri il piano condiviso
-  share_nothing: Questo link al piano non apporta modifiche alla mappa attuale.
-  share_invalid: Impossibile leggere il link del piano.
-  view_locked: Disattiva Modalità Pianificatore per cambiare visualizzazione
+  share_nothing: Questo link al piano non cambia nulla sulla mappa corrente.
+  share_invalid: Impossibile leggere questo link al piano.
+  view_locked: Disattiva la Modalità Pianificatore per cambiare vista
   plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificatore per continuare.
   fullscreen: Schermo intero
   toggle_fullscreen: Attiva/Disattiva schermo intero
@@ -1095,17 +1110,17 @@ map_planner:
   none: Nessuno
   no_active_buff: Nessun buff attivo
   drawer_title: Distribuzione Buff Alleanza
-  drawer_subtitle: Conteggio dinamico basato sulle assegnazioni attive su mappa / pianificatore
+  drawer_subtitle: Conteggio dinamico basato sulle assegnazioni attive di mappa/pianificatore
   no_claims: Nessuna alleanza reclama territori al momento.
   no_buffs: Nessun buff attivo assegnato
   cities_one: "{n} Città"
   cities_other: "{n} Città"
   col_alliance: Alleanza
   col_holdings: Possedimenti
-  col_buffs: Buff Attivi
+  col_buffs: Buff attivi
   buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
-  buff_building_speed: Velocità Edifici
+  buff_building_speed: Velocità Costruzione
   buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
   buff_grain_output: Produzione Grano
@@ -1113,7 +1128,7 @@ map_planner:
   buff_timber_output: Produzione Legname
   buff_herb_gathering: Raccolta Erbe
   buff_herb_output: Produzione Erbe
-  buff_healing_speed: Velocità Guarigione
+  buff_healing_speed: Velocità Cura
   buff_gathering_speed: Velocità Raccolta
   all_resources: Tutte le risorse
   season_label: 'Mappa:'
@@ -1121,22 +1136,22 @@ map_planner:
   season_2: Stagione 2
   session_region: Pianificazione di gruppo
   session_start: Pianifica insieme
-  session_start_hint: Avvia una sessione di pianificazione che tutti in questa Attività vedranno.
+  session_start_hint: Avvia una sessione di pianificazione che tutti i membri in questa Attività vedono.
   session_title: Pianificazione di gruppo · {season}
   session_by: Avviata da {name}
   session_end: Termina sessione
-  session_end_confirm: Terminare la sessione di pianificazione per tutti? La board verrà eliminata.
-  session_failed: Impossibile raggiungere la sessione. Riprovo...
-  session_paused: In pausa durante la tua assenza.
-  session_resume: Continua
-  session_started: La sessione di pianificazione è iniziata.
+  session_end_confirm: Terminare la sessione di pianificazione per tutti? La bacheca verrà eliminata.
+  session_failed: Impossibile raggiungere la sessione. Riprovo…
+  session_paused: In pausa mentre eri via.
+  session_resume: Riprendi
+  session_started: Una sessione di pianificazione è iniziata.
   session_ended: La sessione di pianificazione è terminata.
   session_taken: Quella casella è già occupata. Scegline una non reclamata.
   session_not_your_turn: È il turno di {tag}.
   session_mode: Come scelgono le alleanze
   session_mode_rounds: Round
   session_mode_free: Scelta libera
-  session_mode_steward: Decisione dello Steward
+  session_mode_steward: Chiamata dello Steward
   session_per_turn: Scelte per turno
   session_max: Massimo caselle per alleanza
   session_no_limit: Nessun limite
@@ -1147,34 +1162,34 @@ map_planner:
   session_start_now: Avvia sessione
   session_apply: Salva regole
   session_cancel: Annulla
-  session_rules_start_hint: Tutti in questa Attività vedono la board {season}. I round seguono l'ordine di rango NAP, uguale in ogni round; nella decisione dello Steward, scegli tu a chi spetta il turno.
-  session_rules_hint: Le nuove regole si applicheranno dal prossimo turno. Le caselle già scelte rimangono.
+  session_rules_start_hint: Tutti in questa Attività vedono la bacheca di {season}. I round seguono l'ordine di rango NAP, lo stesso ogni round; nella Chiamata dello Steward, scegli tu di chi è il turno.
+  session_rules_hint: Le nuove regole si applicano dal turno successivo. Le caselle già scelte restano.
   session_rules: Regole
-  session_over: Ogni alleanza ha terminato le scelte.
+  session_over: Ogni alleanza ha finito di scegliere.
   session_free_line: R4 e R5 di qualsiasi alleanza possono scegliere ora.
   session_waiting_line: In attesa che uno Steward assegni il turno.
-  session_your_turn: 'È il turno della tua alleanza: {n} scelte rimaste.'
-  session_turn_round: 'Round {round}: è il turno di {tag}, {n} rimaste.'
-  session_turn: È il turno di {tag}, {n} rimaste.
-  session_order: Ordine turno
+  session_your_turn: 'Turno della tua alleanza: {n} rimasti per scegliere.'
+  session_turn_round: 'Round {round}: turno di {tag}, {n} rimasti.'
+  session_turn: Turno di {tag}, {n} rimasti.
+  session_order: Ordine di turno
   session_give: Passa il turno a {tag}
   session_skip: Salta turno
   session_log: Cosa è successo ({n})
   session_log_pick: "{by} ha scelto {square} per {tag}."
-  session_log_set: "{by} ha assegnato {square} a {tag}."
+  session_log_set: "{by} ha impostato {square} a {tag}."
   session_log_timeout: "{tag} ha esaurito il tempo."
   session_log_skip: "{by} ha saltato il turno di {tag}."
   session_log_give: "{by} ha passato il turno a {tag}."
   session_log_settings: "{by} ha cambiato le regole ({mode})."
   session_pick_for: Scegli per {tag}
   session_picked: Scelto per {tag}.
-  session_at_most: "{tag} ha raggiunto il massimo delle caselle ({n})."
+  session_at_most: "{tag} ha raggiunto il massimo di caselle ({n})."
   session_look_pick: Passa alla Sessione per scegliere.
   session_here_count: "{n} qui"
   session_steward: Steward
-  session_month_use: 'Questo mese: {n}% dell''uso gratuito per la pianificazione di gruppo consumato.'
-  session_month_full: L'uso gratuito per la pianificazione di gruppo di questo mese è esaurito. Si azzera il 1°.
-  session_too_long: Questa sessione è durata 3 ore ed è terminata. Uno Steward può chiuderla e avviarne una nuova.
+  session_month_use: 'Questo mese: {n}% dell''assegnazione gratuita per la pianificazione di gruppo usata.'
+  session_month_full: L'assegnazione gratuita mensile per la pianificazione di gruppo è esaurita. Si ripristina il giorno 1.
+  session_too_long: Questa sessione dura da 3 ore, quindi è stata interrotta. Uno Steward può terminarla e avviarne una nuova.
   no_changes: Nessuna modifica rilevata nella tua bozza di piano.
   proposal_title: Invia Proposta Territorio Mappa
   proposal_title_s2: Invia Proposta Mappa Stagione 2

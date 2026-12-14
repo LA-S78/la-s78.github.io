@@ -82,6 +82,10 @@ api_dashboard:
   rotor_full: Rotasyonda en fazla {max} oyuncu olabilir.
   already_in_rotor: "{name} zaten rotasyonda."
   player_removed: O oyuncu kaldırıldı.
+alliance_plan:
+  bad: İttifak planı anlaşılamadı.
+  officers_only: Sadece ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
+  newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
   bad: Bu planlama isteği anlaşılamadı.
   no_store: Bu sitede henüz birlikte planlama özelliği ayarlanmadı.
