@@ -82,6 +82,10 @@ api_dashboard:
   rotor_full: Maximal {max} Spieler im Rotor.
   already_in_rotor: "{name} ist bereits im Rotor."
   player_removed: Dieser Spieler wurde entfernt.
+alliance_plan:
+  bad: Dieser Allianz-Plan wurde nicht verstanden.
+  officers_only: Nur die R4 und R5 deiner Allianz können den Plan sehen und speichern.
+  newer: "{name} hat den Allianz-Plan gespeichert, seit du ihn geöffnet hast."
 map_session:
   bad: Diese Planungsanfrage wurde nicht verstanden.
   no_store: Die gemeinsame Planung ist auf dieser Seite noch nicht eingerichtet.
