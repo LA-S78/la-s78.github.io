@@ -1003,14 +1003,14 @@ map_planner:
   view: 'Vue :'
   zoom_in: Zoom avant
   zoom_out: Zoom arrière
-  zoom_reset: Voir toute la carte
+  zoom_reset: Afficher toute la carte
   members_toggle: Mes membres
   members_search: Trouver un membre (nom ou ID)...
   members_loading: Chargement de vos membres...
   members_count: "{n} membres de [{tag}]"
   members_as_of: positions au {time}
   members_failed: 'Les membres ne peuvent pas être affichés : {error}'
-  members_none: Aucun membre trouvé
+  members_none: Aucun membre ne correspond
   member_coords: X {x} · Y {y}
   member_in: dans {place}
   member_close: Fermer
@@ -1094,7 +1094,7 @@ map_planner:
   view_locked: Désactivez le mode Planificateur pour changer la vue
   plan_saved: Votre plan est enregistré ({n} modifications). Activez le mode Planificateur pour continuer.
   fullscreen: Plein écran
-  toggle_fullscreen: Basculer le plein écran
+  toggle_fullscreen: Basculer en plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
@@ -1151,7 +1151,7 @@ map_planner:
   session_hours: "{n} h"
   session_log_copy: "{by} a continué depuis le dernier tableau fermé ({n} cases)."
   session_start: Planifier ensemble
-  session_title: Planifier ensemble · {season}
+  session_title: Planification commune · {season}
   session_paused: En pause pendant votre absence.
   session_resume: Continuer
   session_taken: Cette case est déjà occupée. Choisissez-en une non réclamée.

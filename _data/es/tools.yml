@@ -1021,7 +1021,7 @@ map_planner:
   nap_toggle: Todos los jugadores NAP
   nap_search: Buscar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
-  nap_refreshing: Solicitando al juego todas las alianzas NAP...
+  nap_refreshing: Solicitando al juego cada alianza NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
   nap_empty: 'Aún no hay posiciones guardadas: Refresca para cargarlas'
   nap_missing: 'No cargado: {tags}'
@@ -1036,7 +1036,7 @@ map_planner:
   server_members: "{n} miembros de [{tag}] {name}"
   server_alone: 'Solo {name}: su alianza no se muestra'
   server_as_of: a las {time}
-  server_lookups: "{used} de {max} consultas de alianza usadas hoy"
+  server_lookups: "{used} de {max} búsquedas de alianza usadas hoy"
   server_note_no_alliance: No están en una alianza.
   server_note_alliance_not_found: Su alianza no se encontró en ese servidor.
   server_note_no_tracker: Las alianzas no pueden ser buscadas en este momento.
@@ -1064,7 +1064,7 @@ map_planner:
   show_plan: Mi plan
   show_session: Sesión
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
   share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
@@ -1090,9 +1090,9 @@ map_planner:
   share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
   share_replace_ok: Abrir el plan compartido
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: No se pudo leer este enlace de plan.
+  share_invalid: Este enlace de plan no pudo ser leído.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
-  plan_saved: Tu plan se ha guardado ({n} cambios). Activa el Modo Planificador para continuar.
+  plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
   toggle_fullscreen: Alternar pantalla completa
   exit: Salir
@@ -1117,7 +1117,7 @@ map_planner:
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
   col_holdings: Propiedades
-  col_buffs: Buffs activos
+  col_buffs: Buffs Activos
   buff_research_speed: Velocidad de Investigación
   buff_troop_training_speed: Velocidad de Entrenamiento de Tropas
   buff_building_speed: Velocidad de Construcción
@@ -1152,7 +1152,7 @@ map_planner:
   session_log_copy: "{by} continuó desde el último panel cerrado ({n} cuadros)."
   session_start: Planificar juntos
   session_title: Planificando juntos · {season}
-  session_paused: En pausa mientras no estabas.
+  session_paused: Pausado mientras no estabas.
   session_resume: Continuar
   session_taken: Ese cuadro ya está ocupado. Elige uno sin reclamar.
   session_not_your_turn: Es el turno de {tag}.

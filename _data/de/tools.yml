@@ -1010,11 +1010,11 @@ map_planner:
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen vom {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
-  members_none: Kein passendes Mitglied
+  members_none: Kein Mitglied gefunden
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Macht
+  game_might: Stärke
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
@@ -1116,7 +1116,7 @@ map_planner:
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
   col_alliance: Allianz
-  col_holdings: Besitztümer
+  col_holdings: Besitz
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit

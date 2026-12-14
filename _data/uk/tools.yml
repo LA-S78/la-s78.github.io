@@ -1020,8 +1020,8 @@ map_planner:
   members_loading: Завантаження ваших учасників...
   members_count: "{n} учасників [{tag}]"
   members_as_of: позиції станом на {time}
-  members_failed: 'Учасників не вдалося показати: {error}'
-  members_none: Немає відповідних учасників
+  members_failed: 'Учасників не вдалося відобразити: {error}'
+  members_none: Учасників не знайдено
   member_coords: X {x} · Y {y}
   member_in: у {place}
   member_close: Закрити
@@ -1070,8 +1070,8 @@ map_planner:
   override_placeholder: НАПР. WLO
   override_help: Введіть тег, щоб змінити призначення за кліком. Залиште порожнім для циклічного вибору.
   submit_plan: Надіслати план
-  compare_label: Порівняти план з живою картою
-  show_live: Жива карта
+  compare_label: Порівняти план з поточною картою
+  show_live: Наживо
   show_plan: Мій план
   show_session: Сесія
   discard: Скасувати
@@ -1111,7 +1111,7 @@ map_planner:
   grain: Зерно
   timber: Деревина
   herbs: Трави
-  solid_gather: 'Суцільна: Збір'
+  solid_gather: 'Суцільний: Збір'
   stripe_output: 'Смуга: Виробництво'
   level_unknown: Рівень --
   level: Рівень {n}
@@ -1131,7 +1131,7 @@ map_planner:
   col_alliance: Альянс
   col_holdings: Володіння
   col_buffs: Активні бафи
-  buff_research_speed: Швидкість дослідження
+  buff_research_speed: Швидкість досліджень
   buff_troop_training_speed: Швидкість тренування військ
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
@@ -1165,7 +1165,7 @@ map_planner:
   session_log_copy: "{by} продовжив з останньої закритої дошки ({n} клітинок)."
   session_start: Планувати разом
   session_title: Спільне планування · {season}
-  session_paused: Призупинено, поки вас не було.
+  session_paused: Призупинено, поки ви були відсутні.
   session_resume: Продовжити
   session_taken: Ця клітинка вже зайнята. Оберіть вільну.
   session_not_your_turn: Черга {tag}.

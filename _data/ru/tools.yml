@@ -1088,7 +1088,7 @@ map_planner:
   alliance_plan_save_short: Сохранить
   alliance_plan_undo: Отменить изменения
   alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к сохраненному плану альянса?
-  alliance_plan_failed: 'Не удалось выполнить действие: {error}'
+  alliance_plan_failed: 'Не удалось выполнить: {error}'
   alliance_plan_offline: нет соединения
   alliance_plan_newer: "{name} сохранил(а) план {tag} {when}, после того как вы его открыли. Перезаписать?"
   alliance_plan_newer_note: "{name} сохранил(а) более новый план {when}: отмените изменения, чтобы увидеть его."

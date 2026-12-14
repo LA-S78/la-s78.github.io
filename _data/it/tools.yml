@@ -1002,13 +1002,13 @@ blacklist_planner:
 map_planner:
   view: 'Visualizza:'
   zoom_in: Ingrandisci
-  zoom_out: Riduci
+  zoom_out: Rimpicciolisci
   zoom_reset: Mostra l'intera mappa
   members_toggle: I miei membri
   members_search: Trova un membro (nome o ID)...
   members_loading: Caricamento membri in corso...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni aggiornate al {time}
+  members_as_of: posizioni al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
   members_none: Nessun membro trovato
   member_coords: X {x} · Y {y}
@@ -1044,7 +1044,7 @@ map_planner:
   server_note_alliance_unavailable: 'Il tracker non ha risposto: la loro alleanza non è mostrata.'
   server_same_map: Chi detiene quale territorio lì non è noto, quindi la mappa mostra i livelli.
   server_back: Torna alla nostra mappa
-  spot_status: "{name} (in lista nera) a {x}, {y}"
+  spot_status: "{name} (lista nera) a {x}, {y}"
   spot_hide: Nascondi
   server_failed: 'Impossibile mostrare la mappa del loro server: {error}'
   tag_ambiguous: "[{tag}] potrebbe riferirsi a più di un'alleanza ({options}). Digita il tag esattamente, con le maiuscole."
@@ -1052,7 +1052,7 @@ map_planner:
   alliances: Alleanze
   resources: Risorse
   buff_summary: Riepilogo Buff
-  toggle_buff_summary: Attiva/disattiva Riepilogo Buff
+  toggle_buff_summary: Attiva/Disattiva Riepilogo Buff
   close_buff_summary: Chiudi Riepilogo Buff
   planner_mode: Modalità Pianificatore
   override_label: 'Cambia in:'
@@ -1099,11 +1099,11 @@ map_planner:
   grain: Grano
   timber: Legname
   herbs: Erbe
-  solid_gather: 'Solido: Raccogli'
-  stripe_output: 'Striscia: Output'
+  solid_gather: 'Solido: Raccolta'
+  stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa il mouse su un territorio
+  hover: Passa il mouse sopra un territorio
   owner: 'Proprietario:'
   unclaimed: Non rivendicato
   buff: 'Buff:'
@@ -1117,17 +1117,17 @@ map_planner:
   cities_other: "{n} Città"
   col_alliance: Alleanza
   col_holdings: Possedimenti
-  col_buffs: Buff attivi
+  col_buffs: Buff Attivi
   buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
   buff_building_speed: Velocità Costruzione
   buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
-  buff_grain_output: Output Grano
+  buff_grain_output: Produzione Grano
   buff_timber_gathering: Raccolta Legname
-  buff_timber_output: Output Legname
+  buff_timber_output: Produzione Legname
   buff_herb_gathering: Raccolta Erbe
-  buff_herb_output: Output Erbe
+  buff_herb_output: Produzione Erbe
   buff_healing_speed: Velocità Guarigione
   buff_gathering_speed: Velocità Raccolta
   all_resources: Tutte le risorse
@@ -1193,7 +1193,7 @@ map_planner:
   session_log_set: "{by} ha impostato {square} a {tag}."
   session_log_timeout: Tempo scaduto per {tag}.
   session_log_skip: "{by} ha saltato il turno di {tag}."
-  session_log_undo: "{by} ha rimosso {tag} da {square}."
+  session_log_undo: "{by} ha annullato {tag} su {square}."
   session_log_pause: "{by} ha messo in pausa le scelte."
   session_log_resume: "{by} ha ripreso le scelte."
   session_log_sent: "{by} ha inviato la bacheca agli Steward come proposta. Modifiche: {n}."
