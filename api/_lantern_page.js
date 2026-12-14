@@ -2,7 +2,8 @@
 // Keep the Lantern Lit on the site (docs/LANTERN-PLAN.md, step L2): the page /lantern.html, in
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
-//   GET  ?lantern=1                      the beacon, the set and the player's own album
+//   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
+//                                        numbers (place=1: also their place in WLO by XP)
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
@@ -37,6 +38,8 @@ import {
   testAllowed,
   testChange,
   ROARING,
+  titleFor,
+  xpPlace,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
 import { getWaitUntil } from './_after_response.js';
@@ -93,11 +96,14 @@ function beaconView(b, uid, now) {
   };
 }
 
-async function view(uid, { test = false } = {}, now = Date.now()) {
-  const [{ beacon }, me, stickers] = await Promise.all([
+async function view(uid, { test = false, place = false, name = '' } = {}, now = Date.now()) {
+  // The place in WLO reads every player, so only when asked (the page's first look, and
+  // after the player's own stokes and claims), not on its 30-second checks
+  const [{ beacon }, me, stickers, standing] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
     currentStickers(),
+    place ? xpPlace(uid) : null,
   ]);
   return {
     now,
@@ -111,7 +117,8 @@ async function view(uid, { test = false } = {}, now = Date.now()) {
       image: image !== false,
     })),
     beacon: beaconView(beacon, uid, now),
-    me,
+    // The profile card (step R3): their name, the title their level earns, and their numbers
+    me: { ...me, name, title: titleFor(me.level), ...(standing ? { place: standing } : {}) },
     ...(test ? { test: true } : {}),
   };
 }
@@ -135,18 +142,18 @@ export async function lanternPage(req, res, { session, steward }) {
   const uid = session.uid;
   const name = String(session.name || '').slice(0, 60) || 'Someone';
   const test = Boolean(steward) && testAllowed();
-  const answer = async (extra = {}) =>
-    res.status(200).json({ ...extra, ...(await view(uid, { test })) });
+  const answer = async (extra = {}, place = false) =>
+    res.status(200).json({ ...extra, ...(await view(uid, { test, place, name })) });
   try {
     await dailyCopy();
-    if (req.method === 'GET') return answer();
+    if (req.method === 'GET') return answer({}, Boolean(req.query?.place));
     const action = String(req.body?.action || '');
     if (action === 'lantern-stoke') {
       const out = await stoke({ uid, name });
       if (out.wait) return answer({ result: { wait: out.wait, until: out.until } });
       await refreshDiscord(req);
       const { beacon: _b, ...result } = out;
-      return answer({ result });
+      return answer({ result }, true);
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name });
@@ -154,14 +161,14 @@ export async function lanternPage(req, res, { session, steward }) {
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
-      return answer({ result });
+      return answer({ result }, !out.gone);
     }
     if (action === 'lantern-test') {
       if (!test) return res.status(403).json({ error: say('api_lantern.test_denied') });
       const what = String(req.body?.what || '');
       const out = await testChange(what, { value: req.body?.value });
       await refreshDiscord(req);
-      return answer({ result: { test: what, ...out } });
+      return answer({ result: { test: what, ...out } }, true);
     }
     return res.status(400).json({ error: say('api_lantern.unknown') });
   } catch (err) {
