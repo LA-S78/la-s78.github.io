@@ -84,12 +84,12 @@ api_dashboard:
   player_removed: Dieser Spieler wurde entfernt.
 map_session:
   bad: Diese Planungsanfrage wurde nicht verstanden.
-  no_store: Gemeinsame Planung ist auf dieser Seite noch nicht eingerichtet.
-  not_in_activity: Öffne die Karte über die Discord-Aktivität, um der Planungssitzung beizutreten.
+  no_store: Gemeinsames Planen ist auf dieser Seite noch nicht eingerichtet.
+  not_in_activity: Öffne die Karte über die Discord Activity, um der Planungssitzung beizutreten.
   stewards_only: Nur ein Steward kann das in einer Planungssitzung tun.
-  already: In dieser Aktivität läuft bereits eine Planungssitzung.
-  month_full: Planungssitzungen haben das kostenlose Kontingent für diesen Monat ausgeschöpft. Sie beginnen nächsten Monat wieder.
-  none: In dieser Aktivität läuft keine Planungssitzung.
+  already: In dieser Activity läuft bereits eine Planungssitzung.
+  month_full: Das kostenlose Kontingent für Planungssitzungen für diesen Monat ist aufgebraucht. Sie beginnen nächsten Monat wieder.
+  none: In dieser Activity läuft aktuell keine Planungssitzung.
   failed: Die Planungssitzung konnte gerade nicht erreicht werden. Versuche es in einem Moment erneut.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.

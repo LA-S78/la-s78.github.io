@@ -11,8 +11,24 @@
 //     free allowances.
 // The board is shown through js/map.js (showBoard / hideBoard), in Planner Mode's colours; this
 // device's own plan is left as it was and comes back when the session ends.
+//
+// Picking (step 5b, owner): the alliances' R4/R5 tap unclaimed squares for their alliance, by
+// the session's rules (api/_map_session_turns.js): Rounds (NAP rank order, the same every
+// round), Free pick, or Steward's call; with picks per turn, a most squares per alliance and a
+// turn timer. Stewards set the rules, give or skip turns, and can change any square.
 
-import { showBoard, hideBoard, boardShown, mapSeason } from './map.js';
+import {
+  showBoard,
+  hideBoard,
+  boardShown,
+  mapSeason,
+  getCityById,
+  getCityOwner,
+  getAllianceColor,
+  cities,
+  holdSquare,
+  heldTerritory,
+} from './map.js';
 import { launchQuery } from './activity-frame.js';
 
 const tm = (key, vars) => window.t(`map_planner.${key}`, vars);
@@ -28,6 +44,7 @@ const QUIET_MS = 10000;
 const HERE_MS = 20000;
 const IDLE_MS = 30 * 60 * 1000;
 const API = '/api/dashboard';
+const TIMERS = [0, 30, 60, 120, 180, 300, 600];
 
 const pass = () => {
   try {
@@ -51,9 +68,11 @@ const instance = (() => {
 
 const state = {
   rev: 0,
-  board: null, // as the server sent it: { season, by, at, changes: { square: { to, by, at } } }
+  board: null, // as the server sent it: { season, by, at, order, changes, turn, log }
   here: [],
   steward: false,
+  me: { tag: '', officer: false },
+  clock: 0, // server time minus this device's, for the countdown
   pending: {}, // squares sent and not yet in a board from the server: { square: tag }
   pollsSinceHere: 0,
   lastHere: 0,
@@ -63,6 +82,9 @@ const state = {
   paused: false, // away for 30 minutes
   failing: false,
   busy: false,
+  setup: false, // the Steward's rules form is open (before starting, or to change them)
+  tickedFor: 0, // the deadline this page already said was up
+  picking: false, // a pick on its way to the server
 };
 
 function container() {
@@ -84,7 +106,10 @@ async function api(method, body) {
   return { ok: res.ok, status: res.status, json };
 }
 
-/** The board as js/map.js shows it: { season, changes: { square: tag }, canEdit, assign }. */
+const squareName = (id) => getCityById(id)?.name || id;
+const turnState = () => state.board?.turn || null;
+
+/** The board as js/map.js shows it: { season, changes, canEdit, assign, tap }. */
 function applyBoard() {
   if (!state.board) {
     if (boardShown()) hideBoard();
@@ -93,19 +118,102 @@ function applyBoard() {
   const changes = {};
   for (const [square, c] of Object.entries(state.board.changes || {})) changes[square] = c.to;
   Object.assign(changes, state.pending);
-  showBoard({ season: state.board.season, changes, canEdit: state.steward, assign });
+  showBoard({ season: state.board.season, changes, canEdit: state.steward, assign, tap });
+  // The chosen square again, in its new colour and owner
+  const held = heldTerritory();
+  if (held) holdSquare(held);
 }
 
+/** A Steward's change (the Change to box, or tapping through the alliances). */
 async function assign(square, tag) {
   state.pending[square] = tag;
   const r = await api('POST', { action: 'map-session-set', square, to: tag }).catch(() => null);
-  if (!r?.ok) {
-    delete state.pending[square];
-    state.rev = -1; // the board again on the next check
-    window.siteDialog?.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
-    applyBoard();
-  }
+  if (!r?.ok) failed(square, r);
   schedule(300); // everyone's copy, ours included, comes from the next check
+}
+
+function failed(square, r) {
+  if (square) delete state.pending[square];
+  state.rev = -1; // the board again on the next check
+  window.siteDialog?.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+  applyBoard();
+}
+
+/**
+ * A tap on a square during a session (true: handled here). Not for Stewards (false: their
+ * change, through the planner's own tap). Everyone else's tap chooses the square: it stays in
+ * the card below the map, where an R4/R5 picks it with the Pick button (owner: a button in the
+ * card, not a pop-up, so a mis-tap on a phone picks nothing).
+ */
+function tap(square) {
+  if (state.steward) return false;
+  holdSquare(square);
+  cardAction();
+  return true;
+}
+
+/** Why this square can't be picked now (null: it can), as the page sees it. */
+function pickProblem(square) {
+  const t = turnState();
+  if (getCityOwner(square) !== 'Unclaimed') return tm('session_taken');
+  if (t.done) return tm('session_over');
+  if (t.mode !== 'free' && !t.turn) return tm('session_waiting_line');
+  if (t.mode !== 'free' && t.turn.tag !== state.me.tag)
+    return tm('session_not_your_turn', { tag: t.turn.tag });
+  if (t.max && (holdings()[state.me.tag] || 0) >= t.max)
+    return tm('session_at_most', { tag: state.me.tag, n: t.max });
+  return null;
+}
+
+/** The card's Pick button, or why not, for the chosen square (officers only). */
+function cardAction() {
+  const card = document.getElementById('territory-info-card');
+  if (!card) return;
+  let box = card.querySelector('.info-action');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'info-action';
+    card.append(box);
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-pick]');
+      if (btn && !btn.disabled) pick(btn.dataset.pick);
+    });
+  }
+  const square = heldTerritory();
+  const t = turnState();
+  let html = '';
+  if (square && state.board && t && !state.steward && state.me.officer) {
+    const mine =
+      getCityOwner(square) === state.me.tag &&
+      (state.pending[square] || state.board.changes?.[square]?.to === state.me.tag);
+    const problem = mine ? tm('session_picked', { tag: state.me.tag }) : pickProblem(square);
+    html = problem
+      ? `<span class="info-action-note${mine ? ' is-done' : ''}">${esc(problem)}</span>`
+      : `<button type="button" class="draft-btn info-pick" data-pick="${esc(square)}"${state.picking ? ' disabled' : ''}>${esc(tm('session_pick_for', { tag: state.me.tag }))}</button>`;
+  }
+  if (box.innerHTML !== html) box.innerHTML = html;
+}
+
+async function pick(square) {
+  state.picking = true;
+  state.pending[square] = state.me.tag;
+  applyBoard();
+  cardAction();
+  const r = await api('POST', { action: 'map-session-pick', square }).catch(() => null);
+  state.picking = false;
+  if (!r?.ok) failed(square, r);
+  cardAction();
+  schedule(200);
+}
+
+async function stewardAction(action, body = {}) {
+  const r = await api('POST', { action, ...body }).catch(() => null);
+  if (!r?.ok && action !== 'map-session-tick') {
+    window.siteDialog.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+    state.rev = -1;
+  }
+  schedule(0);
+  return r;
 }
 
 async function poll() {
@@ -141,6 +249,8 @@ async function poll() {
   if (r?.ok) {
     const j = r.json;
     state.steward = Boolean(j.steward);
+    state.me = j.me || state.me;
+    if (j.now) state.clock = j.now - Date.now();
     if (hereDue) {
       state.lastHere = Date.now();
       state.pollsSinceHere = 0;
@@ -158,6 +268,7 @@ async function poll() {
       if (had !== Boolean(j.board)) {
         announce(tm(j.board ? 'session_started' : 'session_ended'));
         if (j.board) state.lastHere = 0; // who's here at once
+        state.setup = false;
       }
       applyBoard();
     } else {
@@ -179,16 +290,23 @@ function announce(text) {
   if (live) live.textContent = text;
 }
 
-async function start() {
+/** The rules form's values. */
+function formSettings(form) {
+  const v = (name) => form.querySelector(`[name="ms-${name}"]`)?.value;
+  return {
+    mode: v('mode'),
+    perTurn: Number(v('per-turn')) || 1,
+    max: Number(v('max')) || 0,
+    timer: Number(v('timer')) || 0,
+  };
+}
+
+async function start(form) {
   const season = mapSeason();
-  const ok = await window.siteDialog.confirm(
-    tm('session_start_confirm', { season: tm(`season_${season}`) }),
-    { ok: tm('session_start') },
-  );
-  if (!ok) return;
+  const settings = formSettings(form);
   state.busy = true;
-  render();
-  const r = await api('POST', { action: 'map-session-start', season }).catch(() => null);
+  render(true);
+  const r = await api('POST', { action: 'map-session-start', season, settings }).catch(() => null);
   state.busy = false;
   if (!r?.ok) {
     window.siteDialog.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
@@ -197,9 +315,10 @@ async function start() {
     state.board = r.json.board;
     state.rev = r.json.rev;
     state.lastHere = 0;
+    state.setup = false;
     applyBoard();
   }
-  render();
+  render(true);
   schedule(0);
 }
 
@@ -218,7 +337,7 @@ async function end() {
     state.rev = r.json.rev;
     applyBoard();
   }
-  render();
+  render(true);
   schedule(0);
 }
 
@@ -230,14 +349,86 @@ function face(p) {
   return `<li class="map-session-face${p.steward ? ' is-steward' : ''}" title="${esc(title)}">${inner}<span class="map-session-sr">${esc(title)}</span></li>`;
 }
 
-/** The bar above the map's toolbar: start (Stewards), or the session, who's here and End. */
-function render() {
+const timerLabel = (sec) =>
+  !sec
+    ? tm('session_timer_off')
+    : sec < 60
+      ? tm('session_seconds', { n: sec })
+      : tm('session_minutes', { n: sec / 60 });
+
+/** The rules form: mode, picks per turn, most squares, turn timer. */
+function rulesForm(t, { starting }) {
+  const s = t || { mode: 'rounds', perTurn: 1, max: 0, timer: 120 };
+  const opt = (value, label, on) =>
+    `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
+  return `<form class="map-session-rules" data-session-form="${starting ? 'start' : 'settings'}">
+    <label><span>${esc(tm('session_mode'))}</span>
+      <select name="ms-mode">
+        ${opt('rounds', tm('session_mode_rounds'), s.mode === 'rounds')}
+        ${opt('free', tm('session_mode_free'), s.mode === 'free')}
+        ${opt('steward', tm('session_mode_steward'), s.mode === 'steward')}
+      </select></label>
+    <label><span>${esc(tm('session_per_turn'))}</span>
+      <input name="ms-per-turn" type="number" min="1" max="10" value="${esc(s.perTurn)}" inputmode="numeric"></label>
+    <label><span>${esc(tm('session_max'))}</span>
+      <input name="ms-max" type="number" min="0" max="169" value="${esc(s.max || '')}" placeholder="${esc(tm('session_no_limit'))}" inputmode="numeric"></label>
+    <label><span>${esc(tm('session_timer'))}</span>
+      <select name="ms-timer">${TIMERS.map((sec) => opt(sec, timerLabel(sec), sec === s.timer)).join('')}</select></label>
+    <div class="map-session-rules-buttons">
+      <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'session_start_now' : 'session_apply'))}</button>
+      <button type="button" class="draft-btn" data-session="cancel">${esc(tm('session_cancel'))}</button>
+    </div>
+    <p class="map-session-hint">${esc(tm(starting ? 'session_rules_start_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
+  </form>`;
+}
+
+/** Squares each alliance holds on the board (for "at its most" in the order). */
+function holdings() {
+  const held = {};
+  for (const c of cities) {
+    const owner = getCityOwner(c.id);
+    if (owner && owner !== 'Unclaimed') held[owner] = (held[owner] || 0) + 1;
+  }
+  return held;
+}
+
+function countdown(t) {
+  const deadline = t?.turn?.deadline;
+  if (!deadline) return '';
+  const left = Math.max(0, Math.ceil((deadline - (Date.now() + state.clock)) / 1000));
+  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+}
+
+/** Whose turn it is, in words. */
+function turnLine(t) {
+  if (!t) return '';
+  if (t.done) return tm('session_over');
+  if (t.mode === 'free') return tm('session_free_line');
+  if (!t.turn) return tm('session_waiting_line');
+  const vars = { tag: t.turn.tag, n: t.turn.left, round: t.round };
+  if (!state.steward && t.turn.tag === state.me.tag && state.me.officer)
+    return tm('session_your_turn', vars);
+  return tm(t.mode === 'rounds' ? 'session_turn_round' : 'session_turn', vars);
+}
+
+function logLine(e) {
+  const vars = { tag: e.tag || '', by: e.by || '', square: e.square ? squareName(e.square) : '' };
+  if (e.kind === 'settings') vars.mode = tm(`session_mode_${e.mode}`);
+  return tm(`session_log_${e.kind}`, vars);
+}
+
+/**
+ * The bar above the map's toolbar: start (Stewards), or the session and its turns. Not redrawn
+ * while the Steward is filling in the rules form (unless `force`).
+ */
+function render(force = false) {
   const box = container();
   if (!box) return;
   let bar = box.querySelector('.map-session');
   const show = !state.stopped && (state.board || state.steward);
   if (!show) {
     bar?.remove();
+    cardAction();
     return;
   }
   if (!bar) {
@@ -247,41 +438,127 @@ function render() {
     bar.setAttribute('aria-label', tm('session_region'));
     const anchor = box.querySelector('.map-controls') || box.firstElementChild;
     box.insertBefore(bar, anchor);
-    bar.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-session]');
-      if (!btn || btn.disabled) return;
-      if (btn.dataset.session === 'start') start();
-      else if (btn.dataset.session === 'end') end();
-      else if (btn.dataset.session === 'resume') {
-        state.paused = false;
-        state.lastInput = Date.now();
-        render();
-        schedule(0);
-      }
-    });
+    bar.addEventListener('click', onClick);
+    bar.addEventListener('submit', onSubmit);
   }
+  if (!force && state.setup && bar.querySelector('form')) return;
   const b = state.board;
+  const t = b?.turn;
   let html;
   if (!b) {
-    html = `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('session_start_hint'))}</span></div>`;
+    html = state.setup
+      ? rulesForm(null, { starting: true })
+      : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('session_start_hint'))}</span></div>`;
   } else {
     const faces = state.here.slice(0, 8).map(face).join('');
     const more =
       state.here.length > 8 ? `<li class="map-session-more">+${state.here.length - 8}</li>` : '';
-    html = `<div class="map-session-row">
-      <span class="map-session-title">${ic('users')}<strong>${esc(tm('session_title', { season: tm(`season_${b.season}`) }))}</strong></span>
-      <span class="map-session-by">${esc(tm('session_by', { name: b.by?.name || '' }))}</span>
-      ${state.steward ? `<button type="button" class="draft-btn map-session-end" data-session="end">${ic('cross')}<span>${esc(tm('session_end'))}</span></button>` : ''}
+    const held = holdings();
+    // Every alliance with its squares (2/3); in Rounds and Steward's call, whose turn it is
+    // (a Steward taps one to give it the turn)
+    const order = t
+      ? `<ol class="map-session-order" aria-label="${esc(tm('session_order'))}">${(b.order || [])
+          .map((tag) => {
+            const on = t.mode !== 'free' && t.turn?.tag === tag;
+            const full = t.max && (held[tag] || 0) >= t.max;
+            const chip = `<span class="map-session-dot" style="background:${esc(getAllianceColor(tag))}"></span>${esc(tag)}<span class="map-session-held">${held[tag] || 0}${t.max ? `/${t.max}` : ''}</span>`;
+            const cls = `map-session-chip${on ? ' is-turn' : ''}${full ? ' is-full' : ''}`;
+            return state.steward && t.mode !== 'free'
+              ? `<li><button type="button" class="${cls}" data-session="give" data-tag="${esc(tag)}" title="${esc(tm('session_give', { tag }))}"${on ? ' aria-current="true"' : ''}>${chip}</button></li>`
+              : `<li class="${cls}"${on ? ' aria-current="true"' : ''}>${chip}</li>`;
+          })
+          .join('')}</ol>`
+      : '';
+    // What happened: opens over the map, so the map doesn't move
+    const log = (b.log || []).length
+      ? `<details class="map-session-log"><summary>${esc(tm('session_log', { n: b.log.length }))}</summary><ol>${b.log
+          .map((e) => `<li>${esc(logLine(e))}</li>`)
+          .join('')}</ol></details>`
+      : '';
+    const mineNow =
+      t &&
+      !t.done &&
+      !state.steward &&
+      state.me.officer &&
+      (t.mode === 'free' || t.turn?.tag === state.me.tag);
+    const season = tm(`season_${b.season}`);
+    const about = `${tm('session_title', { season })} · ${tm('session_by', { name: b.by?.name || '' })}`;
+    const note = state.paused ? tm('session_paused') : state.failing ? tm('session_failed') : '';
+    // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
+    // buttons; then the alliances, who's here and what happened
+    html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
+      <span class="map-session-title" title="${esc(about)}">${ic('users')}<strong>${esc(season)}</strong><span class="map-session-sr">${esc(about)}</span></span>
+      <strong class="map-session-mode">${esc(tm(`session_mode_${t?.mode || 'rounds'}`))}</strong>
+      <span class="map-session-turn-text">${esc(turnLine(t))}</span>
+      <span class="map-session-timer">${esc(countdown(t))}</span>
+      ${
+        state.steward
+          ? `<span class="map-session-buttons">${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end">${ic('cross')}<span>${esc(tm('session_end'))}</span></button></span>`
+          : ''
+      }
     </div>
-    <div class="map-session-row">
+    ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
+    <div class="map-session-row map-session-meta">
+      ${order}
       <ul class="map-session-faces" aria-label="${esc(tm('session_here', { n: state.here.length }))}">${faces}${more}</ul>
-      <span class="map-session-note">${esc(state.paused ? tm('session_paused') : state.failing ? tm('session_failed') : state.steward ? tm('session_steward_note') : tm('session_watching'))}</span>
+      ${note ? `<span class="map-session-note">${esc(note)}</span>` : ''}
       ${state.paused ? `<button type="button" class="draft-btn" data-session="resume">${esc(tm('session_resume'))}</button>` : ''}
+      ${log}
     </div>`;
   }
+  const openLog = bar.querySelector('.map-session-log')?.open;
   bar.innerHTML = `${html}<span class="map-session-live map-session-sr" aria-live="polite"></span>`;
+  if (openLog) bar.querySelector('.map-session-log')?.setAttribute('open', '');
   bar.classList.toggle('is-open', Boolean(b));
+  cardAction();
   bar.classList.toggle('is-failing', state.failing);
+}
+
+function onClick(e) {
+  const btn = e.target.closest('button[data-session]');
+  if (!btn || btn.disabled) return;
+  const what = btn.dataset.session;
+  if (what === 'start' || what === 'rules') {
+    state.setup = what === 'start' ? true : !state.setup;
+    render(true);
+    if (state.setup) container()?.querySelector('.map-session select')?.focus();
+  } else if (what === 'cancel') {
+    state.setup = false;
+    render(true);
+  } else if (what === 'end') end();
+  else if (what === 'skip') stewardAction('map-session-skip');
+  else if (what === 'give') stewardAction('map-session-give', { tag: btn.dataset.tag });
+  else if (what === 'resume') {
+    state.paused = false;
+    state.lastInput = Date.now();
+    render(true);
+    schedule(0);
+  }
+}
+
+async function onSubmit(e) {
+  const form = e.target.closest('form[data-session-form]');
+  if (!form) return;
+  e.preventDefault();
+  if (form.dataset.sessionForm === 'start') return start(form);
+  const settings = formSettings(form);
+  state.setup = false;
+  render(true);
+  await stewardAction('map-session-settings', { settings });
+}
+
+/** Every second: the countdown, and a turn whose time is up passed on (once per deadline). */
+function tick() {
+  const t = turnState();
+  const el = container()?.querySelector('.map-session-timer');
+  if (el) el.textContent = countdown(t);
+  const deadline = t?.turn?.deadline;
+  if (!deadline || state.tickedFor === deadline || state.stopped || document.hidden) return;
+  if (Date.now() + state.clock > deadline + 500) {
+    state.tickedFor = deadline;
+    // Spread out a little: the first page to say so passes the turn on, the rest change nothing
+    setTimeout(() => stewardAction('map-session-tick'), Math.random() * 1500);
+  }
 }
 
 function init() {
@@ -296,7 +573,8 @@ function init() {
     if (!document.hidden && !state.timer) schedule(0);
   });
   // The other season's map, drawn afresh in the same box: the bar goes back in
-  document.addEventListener('map:restart', () => render());
+  document.addEventListener('map:restart', () => render(true));
+  setInterval(tick, 1000);
   schedule(0);
 }
 

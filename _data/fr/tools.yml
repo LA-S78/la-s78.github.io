@@ -1003,7 +1003,7 @@ map_planner:
   view: 'Voir :'
   zoom_in: Zoom avant
   zoom_out: Zoom arrière
-  zoom_reset: Afficher la carte entière
+  zoom_reset: Afficher toute la carte
   members_toggle: Mes membres
   members_search: Trouver un membre (nom ou ID)...
   members_loading: Chargement de vos membres...
@@ -1026,8 +1026,8 @@ map_planner:
   nap_empty: 'Aucune position enregistrée : actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
-  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de suivi par alliance)"
-  nap_refresh_wait: 'Actualisé il y a un instant : prochaine dans {minutes} min'
+  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête tracker par alliance)"
+  nap_refresh_wait: 'Actualisé il y a un instant : de nouveau dans {minutes} min'
   server_loading: Chargement de la carte du serveur {server}...
   server_loading_unknown: Chargement de la carte de leur serveur...
   server_title: Serveur {server}
@@ -1042,22 +1042,22 @@ map_planner:
   server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
   server_note_lookups_used: 'Les recherches d''alliance du jour sont épuisées : réessayez demain.'
   server_note_alliance_unavailable: 'Le tracker n''a pas répondu : leur alliance n''est pas affichée.'
-  server_same_map: Qui détient quel territoire est inconnu, la carte affiche donc les niveaux.
+  server_same_map: La propriété des territoires n'est pas connue, donc la carte affiche les niveaux.
   server_back: Retour à notre carte
   spot_status: "{name} (sur liste noire) en {x}, {y}"
   spot_hide: Masquer
   server_failed: 'La carte de leur serveur ne peut pas être affichée : {error}'
-  tag_ambiguous: "[{tag}] peut correspondre à plusieurs alliances ({options}). Tapez le tag exactement, avec ses majuscules."
+  tag_ambiguous: "[{tag}] pourrait désigner plusieurs alliances ({options}). Tapez le tag exactement, avec ses majuscules."
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
-  buff_summary: Résumé des buffs
-  toggle_buff_summary: Basculer le résumé des buffs
-  close_buff_summary: Fermer le résumé des buffs
+  buff_summary: Résumé des bonus
+  toggle_buff_summary: Activer/Désactiver le résumé des bonus
+  close_buff_summary: Fermer le résumé des bonus
   planner_mode: Mode Planificateur
   override_label: 'Changer pour :'
   override_placeholder: 'EX: WLO'
-  override_help: Saisissez un tag pour remplacer les attributions de clic. Laissez vide pour faire défiler.
+  override_help: Tapez un tag pour remplacer les attributions de clic. Laissez vide pour faire défiler.
   submit_plan: Soumettre le plan
   compare_label: Comparer le plan avec la carte en direct
   show_live: En direct
@@ -1073,30 +1073,30 @@ map_planner:
   share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} changements).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
-  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
+  share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
   view_locked: Désactivez le Mode Planificateur pour changer la vue
   plan_saved: Votre plan est enregistré ({n} changements). Activez le Mode Planificateur pour continuer.
   fullscreen: Plein écran
-  toggle_fullscreen: Basculer le plein écran
+  toggle_fullscreen: Activer/Désactiver le plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Plein : Récolte'
-  stripe_output: 'Rayé : Production'
+  solid_gather: 'Solide : Collecte'
+  stripe_output: 'Rayures : Production'
   level_unknown: Niveau --
   level: Niveau {n}
   hover: Survolez un territoire
   owner: 'Propriétaire :'
   unclaimed: Non réclamé
-  buff: 'Buff :'
+  buff: 'Bonus :'
   none: Aucun
-  no_active_buff: Aucun buff actif
-  drawer_title: Distribution des buffs d'alliance
-  drawer_subtitle: Calcul dynamique basé sur les attributions de la carte / planificateur active
+  no_active_buff: Aucun bonus actif
+  drawer_title: Répartition des bonus d'alliance
+  drawer_subtitle: Calcul dynamique basé sur les attributions actives de la carte / du planificateur
   no_claims: Aucune alliance ne revendique de territoire actuellement.
-  no_buffs: Aucun buff actif attribué
+  no_buffs: Aucun bonus actif attribué
   cities_one: "{n} Ville"
   cities_other: "{n} Villes"
   col_alliance: Alliance
@@ -1106,30 +1106,30 @@ map_planner:
   buff_troop_training_speed: Vitesse d'entraînement des troupes
   buff_building_speed: Vitesse de construction
   buff_march_speed: Vitesse de marche
-  buff_grain_gathering: Récolte de grain
+  buff_grain_gathering: Collecte de grain
   buff_grain_output: Production de grain
-  buff_timber_gathering: Récolte de bois
+  buff_timber_gathering: Collecte de bois
   buff_timber_output: Production de bois
-  buff_herb_gathering: Récolte d'herbes
+  buff_herb_gathering: Collecte d'herbes
   buff_herb_output: Production d'herbes
-  buff_healing_speed: Vitesse de soins
-  buff_gathering_speed: Vitesse de récolte
+  buff_healing_speed: Vitesse de soin
+  buff_gathering_speed: Vitesse de collecte
   all_resources: Toutes les ressources
   season_label: 'Carte :'
   season_1: Saison 1
   season_2: Saison 2
   session_region: Planification commune
   session_start: Planifier ensemble
-  session_start_hint: Démarrer une session de planification que tous les membres de cette activité voient.
-  session_start_confirm: Démarrer la planification ensemble sur {season} ? Tout le monde dans cette activité verra le tableau changer en temps réel.
+  session_start_hint: Démarrer une session de planification que tous les membres de cette Activité voient.
+  session_start_confirm: Démarrer une planification commune sur {season} ? Tous les membres de cette Activité verront le tableau changer en temps réel.
   session_title: Planification commune · {season}
-  session_by: Démarré par {name}
+  session_by: Démarrée par {name}
   session_end: Terminer la session
   session_end_confirm: Terminer la session de planification pour tout le monde ? Le tableau sera supprimé.
-  session_here: 'Présents : {n}'
+  session_here: 'Présents maintenant : {n}'
   session_watching: 'En observation : un Intendant effectue les changements.'
   session_steward_note: Appuyez sur les cases pour les modifier pour tout le monde.
-  session_failed: Impossible de rejoindre la session. Nouvelle tentative…
+  session_failed: Impossible d'atteindre la session. Nouvelle tentative…
   session_paused: En pause pendant votre absence.
   session_resume: Continuer
   session_started: Une session de planification a démarré.

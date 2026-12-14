@@ -530,8 +530,9 @@ svg #layer1 path:hover {
    ========================================================================== */
 
 .map-session {
-  margin: 0 0 0.6rem;
-  padding: 6px 10px;
+  position: relative; /* "What happened" opens over the map, under the bar */
+  margin: 0 0 0.4rem;
+  padding: 4px 8px;
   border: 1px solid var(--border-color);
   border-radius: var(--control-radius);
   background: var(--overlay-3);
@@ -550,8 +551,59 @@ svg #layer1 path:hover {
   gap: 6px 10px;
 }
 
-.map-session-row + .map-session-row {
-  margin-top: 6px;
+.map-session-row + .map-session-row,
+.map-session-rules + .map-session-row {
+  margin-top: 4px;
+}
+
+/* The bar's buttons, smaller than the toolbar's: the bar is two rows (owner: room for the map) */
+.map-session .map-session-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.map-session-turn .draft-btn,
+.map-session-meta .draft-btn {
+  min-height: 0;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+}
+
+/* During a session (js/map.js showBoard): the season, the views and the planner's own buttons
+   are locked, so they're hidden; a Steward keeps the "Change to" box */
+#map-container.in-session .map-season-bar,
+#map-container.in-session .control-group.left > .control-label,
+#map-container.in-session .control-group.left > .segmented-control,
+#map-container.in-session .control-group.right,
+#map-container.in-session .planner-compare,
+#map-container.in-session #btn-discard-plan,
+#map-container.in-session #btn-share-plan,
+#map-container.in-session #plan-share-status,
+#map-container.in-session:not(.session-edit) #planner-override-container {
+  display: none !important;
+}
+
+/* What's left (the buff summary, fullscreen, and a Steward's "Change to") on one line */
+#map-container.in-session #planner-override-container {
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+#map-container.in-session .map-controls {
+  flex-wrap: nowrap;
+}
+
+/* Phones: the season's name is in the tooltip and the map's own switch, so the turn and its
+   countdown share one line */
+@media (max-width: 639px) {
+  .map-session-title strong {
+    display: none;
+  }
+
+  .map-session-turn {
+    gap: 4px 8px;
+  }
 }
 
 .map-session-title {
@@ -582,8 +634,8 @@ svg #layer1 path:hover {
 
 .map-session-face,
 .map-session-more {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   overflow: hidden;
   display: inline-flex;
@@ -612,6 +664,198 @@ svg #layer1 path:hover {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Turns (step 5b): the Steward's rules form, whose turn it is, the order and the log */
+.map-session-rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+
+.map-session-rules label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.map-session-rules input,
+.map-session-rules select {
+  min-width: 7rem;
+}
+
+.map-session-rules input {
+  width: 7rem;
+}
+
+.map-session-rules-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.map-session-rules .map-session-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.map-session-turn {
+  padding: 2px 6px;
+  border-radius: var(--control-radius);
+}
+
+.map-session-turn.is-mine {
+  background: var(--overlay-8);
+  outline: 2px solid var(--accent-color);
+}
+
+.map-session-mode {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+
+.map-session-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.map-session-timer:empty {
+  display: none;
+}
+
+.map-session-rules-line {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.map-session-order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+button.map-session-chip {
+  cursor: pointer;
+}
+
+.map-session-chip.is-turn {
+  border-color: var(--accent-color);
+  background: var(--overlay-8);
+  font-weight: bold;
+}
+
+.map-session-chip.is-full {
+  opacity: 0.55;
+}
+
+.map-session-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.map-session-held {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* The card below the map during a session: the chosen square's Pick button (or why not),
+   shown only while the card shows that square (js/map.js: .is-held) */
+.info-card .info-action {
+  display: none;
+}
+
+.info-card.is-held .info-action:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.info-pick {
+  border-color: var(--accent-color);
+  color: var(--accent-text);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.info-action-note {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.info-action-note.is-done {
+  color: var(--accent-text);
+}
+
+@media (max-width: 639px) {
+  .info-card.is-held .info-action:not(:empty) {
+    justify-content: stretch;
+    margin-top: 0.25rem;
+  }
+
+  .info-pick {
+    flex: 1;
+  }
+}
+
+.map-session-log {
+  font-size: 0.75rem;
+}
+
+.map-session-log[open] summary {
+  color: var(--accent-text);
+}
+
+.map-session-log ol {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 8px;
+  right: 8px;
+  z-index: 30;
+  background: var(--surface-dark);
+  border: 1px solid var(--accent-color);
+  border-radius: var(--control-radius);
+  box-shadow: 0 6px 18px var(--shade-70);
+  padding: 6px 10px 6px 1.8rem;
+  text-align: left;
+}
+
+.map-session-log summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.map-session-log ol {
+  max-height: 12rem;
+  overflow-y: auto;
+  margin: 0;
 }
 
 /* ==========================================================================
