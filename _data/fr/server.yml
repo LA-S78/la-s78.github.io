@@ -89,31 +89,33 @@ alliance_plan:
 map_session:
   board_officers: Seuls les R4, R5 et intendants peuvent voir le tableau de planification.
   board_already: Un tableau de planification est déjà ouvert pour cette carte.
-  board_month_full: Les tableaux de planification ont atteint la limite gratuite de ce mois. Ils seront de nouveau disponibles le mois prochain.
+  board_month_full: Les tableaux de planification ont épuisé leur quota gratuit de ce mois-ci. Ils seront à nouveau disponibles le mois prochain.
   board_none: Aucun tableau de planification n'est ouvert pour cette carte.
-  board_failed: Le tableau de planification n'a pas pu être atteint pour le moment. Réessayez dans un instant.
+  board_failed: Le tableau de planification n'a pas pu être atteint pour le moment. Réessayez plus tard.
   board_not_listed: Votre alliance ne figure pas dans l'ordre des alliances de ce tableau.
-  board_max_reached: Votre alliance possède le nombre maximum de cases autorisé sur ce tableau.
-  board_no_copy: Il n'y a aucun tableau enregistré à transférer.
-  board_copy_failed: Le tableau n'a pas pu être copié vers le Gist, il reste donc ouvert. Réessayez de le fermer dans un instant.
-  ping_turn_round: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} (tour {round}) : {n} choix restants."
-  ping_turn: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} : {n} choix restants."
+  board_max_reached: Votre alliance a atteint le nombre maximum de cases autorisées sur ce tableau.
+  board_no_copy: Il n'y a aucun tableau enregistré pour poursuivre.
+  board_copy_failed: Le tableau n'a pas pu être copié vers le Gist, il reste donc ouvert. Essayez de le fermer à nouveau dans un instant.
+  ping_turn_round: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} (tour {round}) : {n} choix restant(s)."
+  ping_turn: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} : {n} choix restant(s)."
   ping_until: Votre tour se termine {when} ({left}).
   ping_no_limit: Votre tour n'a pas de limite de temps.
+  ping_open_activity: Ouvrir sur Discord
+  ping_open_site: Ouvrir sur le site
   board_ping_here: Les notifications de tour pour le tableau de planification seront publiées ici.
   board_ping_bad_channel: Choisissez l'un des salons textuels du serveur NAP.
-  board_ping_no_post: Le bot n'a pas pu publier dans ce salon. Accordez-lui les permissions Voir le salon, Envoyer des messages et Mentionner tout le monde, puis réessayez.
+  board_ping_no_post: Le bot n'a pas pu publier de message dans ce salon. Donnez-lui les permissions de voir le salon, envoyer des messages et mentionner tous les rôles, puis réessayez.
   bad: Cette demande de planification n'a pas été comprise.
   no_store: La planification collaborative n'est pas encore configurée sur ce site.
-  stewards_only: Seul un intendant peut effectuer cette action au cours d'une session de planification.
-  changed: Quelqu'un d'autre a choisi au même moment. Vérifiez à nouveau et réessayez.
+  stewards_only: Seul un intendant peut effectuer cette action lors d'une session de planification.
+  changed: Quelqu'un d'autre a choisi en même temps. Vérifiez et réessayez.
   officers_only: Seuls les R4 ou R5 de votre alliance peuvent choisir des cases.
   taken: Cette case est déjà prise. Choisissez-en une non réclamée.
-  paused: L'intendant a mis les choix en pause. Attendez qu'il reprenne.
+  paused: L'intendant a mis le choix en pause. Attendez qu'il reprenne.
   nothing_to_undo: Il n'y a rien à annuler.
   not_your_turn: C'est au tour de {tag}.
   waiting: Attendez que l'intendant donne la main à votre alliance.
-  done: 'Les choix sont terminés : personne ne peut plus sélectionner de cases.'
+  done: 'La sélection est terminée : plus personne ne peut choisir de cases.'
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
   tabs_too_few: Moins de 2 onglets correspondent à ce modèle. Vérifiez-le par rapport aux noms des onglets (# est un nombre quelconque, * est n'importe quoi).
