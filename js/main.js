@@ -488,12 +488,16 @@
       const box = mainContainer.getBoundingClientRect();
       const nav = document.querySelector('.anchor-nav');
       const top = nav ? nav.getBoundingClientRect().bottom : box.top;
+      // Inside the Activity a page can show one section only (showActivityPane): the hidden
+      // ones measure at the top, so the last of them (Stats) was lit up over the map
+      const shown = sections.filter((s) => !s.classList.contains('act-other-pane'));
+      if (!shown.length) return;
       const atBottom =
         mainContainer.scrollTop + mainContainer.clientHeight >= mainContainer.scrollHeight - 4;
-      if (atBottom) return setActive(sections[sections.length - 1].id);
+      if (atBottom) return setActive(shown[shown.length - 1].id);
       const line = top + (box.bottom - top) / 3;
-      let found = sections[0];
-      for (const section of sections) {
+      let found = shown[0];
+      for (const section of shown) {
         if (section.getBoundingClientRect().top <= line) found = section;
       }
       setActive(found.id);
@@ -586,6 +590,52 @@
     document.addEventListener('turbo:before-render', () =>
       document.documentElement.classList.remove('act-one-pane'),
     );
+  }
+
+  // The Territory map alone in the Activity on a computer (owner report, 2026-12-14: the map ran
+  // off the bottom of Discord's window): the site's header, the section's title, a session's
+  // bar and the toolbar always sit above it there, so its usual cap (55% of the window) left
+  // the map's bottom and its card below the edge. --act-map-h is the height left for it, from
+  // where it starts down to the window's bottom less what's under it in the section (the card).
+  // Phones keep the usual cap: the map is as wide as the screen there anyway.
+  function fitActivityMap() {
+    const root = document.documentElement;
+    const main = document.querySelector('main');
+    const pane = document.getElementById('nap-territory');
+    const svg = pane?.querySelector('#map-container:not(.is-fullscreen) .game-map svg');
+    const box = svg?.getBoundingClientRect();
+    if (!root.classList.contains('act-one-pane') || innerWidth < 600 || !main || !box?.width) {
+      root.style.removeProperty('--act-map-h');
+      return;
+    }
+    const top = box.top - main.getBoundingClientRect().top + main.scrollTop;
+    const below = pane.getBoundingClientRect().bottom - box.bottom + 12;
+    const h = Math.max(320, Math.floor(main.clientHeight - top - below));
+    if (root.style.getPropertyValue('--act-map-h') !== `${h}px`)
+      root.style.setProperty('--act-map-h', `${h}px`);
+  }
+  if (ACT_HOST.test(location.hostname)) {
+    let fitQueued = false;
+    const queueFit = () => {
+      if (fitQueued) return;
+      fitQueued = true;
+      requestAnimationFrame(() => {
+        fitQueued = false;
+        fitActivityMap();
+      });
+    };
+    window.addEventListener('resize', queueFit);
+    // The session's bar coming and going, the toolbar wrapping, the map being drawn
+    const watch = new ResizeObserver(queueFit);
+    const watchPane = () => {
+      const pane = document.getElementById('nap-territory');
+      if (pane && firstTime(pane, 'act-map-fit')) watch.observe(pane);
+      queueFit();
+    };
+    document.addEventListener('turbo:load', watchPane);
+    window.addEventListener('hashchange', queueFit);
+    if (document.readyState !== 'loading') watchPane();
+    else document.addEventListener('DOMContentLoaded', watchPane);
   }
 
   function initAnchorScrolling() {

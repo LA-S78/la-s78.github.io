@@ -1513,6 +1513,13 @@ export function toggleFullscreen(mapContainer = document.getElementById('map-con
     if (document.fullscreenElement && document.exitFullscreen)
       document.exitFullscreen().catch(() => {});
   }
+  // A planning session remembers someone leaving fullscreen (js/map-session.js)
+  document.dispatchEvent(new CustomEvent('map:fullscreen', { detail: { on: willBeActive } }));
+}
+
+/** Whether the map is in fullscreen (the browser's, or the page's own when that's refused). */
+export function mapFullscreen() {
+  return Boolean(document.getElementById('map-container')?.classList.contains('is-fullscreen'));
 }
 
 export function syncFullscreenUI(isActive, btn = null) {
@@ -1665,6 +1672,9 @@ export function bindMapControls(svgRoot = null) {
           document.body.classList.remove('map-fullscreen-active');
         }
         syncFullscreenUI(isNativeActive);
+        document.dispatchEvent(
+          new CustomEvent('map:fullscreen', { detail: { on: isNativeActive } }),
+        );
       });
       // A page kept for the back button is never kept in fullscreen
       document.addEventListener('turbo:before-cache', () => {

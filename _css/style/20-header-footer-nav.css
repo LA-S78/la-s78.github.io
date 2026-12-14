@@ -693,6 +693,11 @@ body:has(> .act-back) main {
 .act-one-pane main section.content-pane.act-other-pane {
   display: none;
 }
+/* …and without its title, which the lit tab above already says (owner report, 2026-12-14: on
+   a computer the Territory map ran off the bottom of Discord's window) */
+.act-one-pane main section.content-pane:not(.act-other-pane) > h2:first-child {
+  display: none;
+}
 .act-back .ui-ic {
   width: 18px;
   height: 18px;

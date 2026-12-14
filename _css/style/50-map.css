@@ -50,6 +50,12 @@ svg g[inkscape\:label] path {
   transition: opacity 0.4s ease-in;
 }
 
+/* The Territory map alone in the Activity on a computer: the height left under the bar and
+   toolbar (js/main.js, fitActivityMap) instead of 55% of the window */
+html.act-one-pane #map-container:not(.is-fullscreen) .game-map svg {
+  max-height: var(--act-map-h, 55vh);
+}
+
 .game-map svg.map-loaded, #game-map.map-loaded {
   opacity: 1;
 }
