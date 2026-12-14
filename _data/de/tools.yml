@@ -1003,10 +1003,10 @@ map_planner:
   view: 'Ansicht:'
   zoom_in: Hineinzoomen
   zoom_out: Herauszoomen
-  zoom_reset: Die gesamte Karte anzeigen
+  zoom_reset: Die gesamte Karte zeigen
   members_toggle: Meine Mitglieder
-  members_search: Mitglied suchen (Name oder ID)...
-  members_loading: Deine Mitglieder werden geladen...
+  members_search: Mitglied finden (Name oder ID)...
+  members_loading: Lade deine Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen von {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
@@ -1014,51 +1014,51 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Stärke
+  game_might: Macht
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
-  nap_search: Spieler suchen (Name, ID oder [TAG])...
-  nap_loading: NAP-Spieler werden geladen...
-  nap_refreshing: Frage das Spiel nach allen NAP-Allianzen...
+  nap_search: Spieler finden (Name, ID oder [TAG])...
+  nap_loading: Lade NAP-Spieler...
+  nap_refreshing: Frage das Spiel nach jeder NAP-Allianz...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren zum Laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren, um sie zu laden'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
   nap_refresh_wait: 'Vor kurzem aktualisiert: wieder in {minutes} Min'
-  server_loading: Karte von Server {server} wird geladen...
-  server_loading_unknown: Karte ihres Servers wird geladen...
+  server_loading: Lade Karte von Server {server}...
+  server_loading_unknown: Lade Karte ihres Servers...
   server_title: Server {server}
   server_title_unknown: Ihr Server
   server_player: "{name} bei X {x} · Y {y}"
   server_members: "{n} Mitglieder von [{tag}] {name}"
   server_alone: 'Nur {name}: ihre Allianz wird nicht angezeigt'
   server_as_of: Stand {time}
-  server_lookups: "{used} von {max} Allianz-Abfragen heute verbraucht"
+  server_lookups: "{used} von {max} Allianz-Suchen heute verwendet"
   server_note_no_alliance: Sie sind in keiner Allianz.
   server_note_alliance_not_found: Ihre Allianz wurde auf diesem Server nicht gefunden.
-  server_note_no_tracker: Allianzen können aktuell nicht abgefragt werden.
-  server_note_lookups_used: 'Die heutigen Allianz-Abfragen sind aufgebraucht: versuche es morgen wieder.'
-  server_note_alliance_unavailable: 'Der Tracker hat nicht geantwortet: ihre Allianz wird nicht angezeigt.'
-  server_same_map: Es ist nicht bekannt, wer dort welches Gebiet hält, daher zeigt die Karte Level an.
+  server_note_no_tracker: Allianzen können aktuell nicht gesucht werden.
+  server_note_lookups_used: 'Die heutigen Allianz-Suchen sind aufgebraucht: versuche es morgen erneut.'
+  server_note_alliance_unavailable: 'Der Tracker antwortete nicht: ihre Allianz wird nicht angezeigt.'
+  server_same_map: Wer dort welches Gebiet hält, ist nicht bekannt, daher zeigt die Karte Stufen.
   server_back: Zurück zu unserer Karte
-  spot_status: "{name} (schwarze Liste) bei {x}, {y}"
+  spot_status: "{name} (auf der schwarzen Liste) bei {x}, {y}"
   spot_hide: Ausblenden
   server_failed: 'Die Karte ihres Servers kann nicht angezeigt werden: {error}'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib den Tag exakt ein, inklusive Großschreibung."
-  levels: Level
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib den Tag exakt ein, unter Beachtung der Großschreibung."
+  levels: Stufen
   alliances: Allianzen
   resources: Ressourcen
   buff_summary: Buff-Zusammenfassung
   toggle_buff_summary: Buff-Zusammenfassung umschalten
   close_buff_summary: Buff-Zusammenfassung schließen
   planner_mode: Planungsmodus
-  override_label: 'Ändern in:'
-  override_placeholder: Z.B. WLO
-  override_help: Gib einen Tag ein, um Klick-Zuweisungen zu überschreiben. Leer lassen zum Durchwechseln.
-  submit_plan: Plan absenden
+  override_label: 'Ändern zu:'
+  override_placeholder: Z. B. WLO
+  override_help: Gib einen Tag ein, um Klick-Zuweisungen zu überschreiben. Leer lassen, um durchzuwechseln.
+  submit_plan: Plan einreichen
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
@@ -1075,21 +1075,21 @@ map_planner:
   alliance_plan_unsaved: Änderungen noch nicht gespeichert.
   alliance_plan_save: Für {tag} speichern
   alliance_plan_save_short: Speichern
-  alliance_plan_undo: Änderungen rückgängig machen
-  alliance_plan_undo_confirm: Die noch nicht gespeicherten Änderungen verwerfen und zum gespeicherten Plan der Allianz zurückkehren?
-  alliance_plan_failed: 'Das hat nicht funktioniert: {error}'
+  alliance_plan_undo: Änderungen rückgängig
+  alliance_plan_undo_confirm: Die noch nicht gespeicherten Änderungen verwerfen und zum gespeicherten Allianz-Plan zurückkehren?
+  alliance_plan_failed: 'Das konnte nicht ausgeführt werden: {error}'
   alliance_plan_offline: keine Verbindung
-  alliance_plan_newer: "{name} hat den Plan von {tag} um {when} gespeichert, nachdem du ihn geöffnet hast. Überschreiben?"
-  alliance_plan_newer_note: "{name} hat um {when} einen neueren Plan gespeichert: mache Änderungen rückgängig, um ihn zu sehen."
+  alliance_plan_newer: "{name} hat den Plan von {tag} {when} gespeichert, nachdem du ihn geöffnet hast. Überschreiben?"
+  alliance_plan_newer_note: "{name} hat {when} einen neueren Plan gespeichert: Änderungen rückgängig machen, um ihn zu sehen."
   alliance_plan_save_over: Überschreiben
   alliance_plan_done: Für {tag} gespeichert.
   share_copied: 'Link kopiert: füge ihn in Discord oder eine Nachricht ein.'
-  share_copy_prompt: Link zum Plan kopieren
+  share_copy_prompt: Den Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstelle deines öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
-  share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
+  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
   view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
   plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
@@ -1100,18 +1100,18 @@ map_planner:
   timber: Holz
   herbs: Kräuter
   solid_gather: 'Solid: Sammeln'
-  stripe_output: 'Stripe: Output'
-  level_unknown: Level --
-  level: Level {n}
-  hover: Fahre mit der Maus über ein Gebiet
+  stripe_output: 'Streifen: Ertrag'
+  level_unknown: Stufe --
+  level: Stufe {n}
+  hover: Fahre über ein Gebiet
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
   buff: 'Buff:'
   none: Keiner
   no_active_buff: Kein aktiver Buff
   drawer_title: Allianz-Buff-Verteilung
-  drawer_subtitle: Dynamische Aufstellung basierend auf aktiven Karten-/Planer-Zuweisungen
-  no_claims: Keine Allianzen beanspruchen derzeit Gebiete.
+  drawer_subtitle: Dynamische Aufstellung basierend auf aktiver Karte / Planungszuweisungen
+  no_claims: Keine Allianz beansprucht aktuell ein Gebiet.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
@@ -1123,87 +1123,87 @@ map_planner:
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
   buff_grain_gathering: Getreidesammeln
-  buff_grain_output: Getreide-Output
+  buff_grain_output: Getreideertrag
   buff_timber_gathering: Holzsammeln
-  buff_timber_output: Holz-Output
+  buff_timber_output: Holzertrag
   buff_herb_gathering: Kräutersammeln
-  buff_herb_output: Kräuter-Output
+  buff_herb_output: Kräuterertrag
   buff_healing_speed: Heilungsgeschwindigkeit
   buff_gathering_speed: Sammelgeschwindigkeit
   all_resources: Alle Ressourcen
   season_label: 'Karte:'
-  season_1: Staffel 1
-  season_2: Staffel 2
+  season_1: Saison 1
+  season_2: Saison 2
   session_region: Gemeinsam planen
   session_start: Gemeinsam planen
   session_start_hint: Starte eine Planungssitzung, die jeder in dieser Aktivität sieht.
   session_title: Gemeinsam planen · {season}
   session_by: Gestartet von {name}
   session_end: Sitzung beenden
-  session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird gelöscht.
+  session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird verworfen.
   session_failed: Sitzung nicht erreichbar. Versuche es erneut...
   session_paused: Pausiert, während du weg warst.
-  session_resume: Fortsetzen
+  session_resume: Fortfahren
   session_started: Eine Planungssitzung wurde gestartet.
   session_ended: Die Planungssitzung wurde beendet.
-  session_taken: Dieses Feld ist bereits besetzt. Wähle ein nicht beanspruchtes.
-  session_not_your_turn: Es ist {tag}s Zug.
+  session_taken: Dieses Feld ist bereits belegt. Wähle ein freies aus.
+  session_not_your_turn: Es ist {tag} an der Reihe.
   session_mode: Wie Allianzen wählen
   session_mode_rounds: Runden
   session_mode_free: Freie Wahl
-  session_mode_steward: Entscheidung des Verwalters
-  session_per_turn: Wahlen pro Zug
+  session_mode_steward: Entscheidung des Stewards
+  session_per_turn: Wahlen pro Runde
   session_max: Maximale Felder pro Allianz
   session_no_limit: Kein Limit
-  session_timer: Zug-Timer
+  session_timer: Runden-Timer
   session_timer_off: Kein Timer
   session_seconds: "{n} Sekunden"
   session_minutes: "{n} Min"
   session_start_now: Sitzung starten
   session_apply: Regeln speichern
   session_cancel: Abbrechen
-  session_rules_start_hint: Jeder in dieser Aktivität sieht das {season}-Board. Runden erfolgen in der Reihenfolge des NAP-Rangs, jede Runde gleich; bei der Entscheidung des Verwalters wählst du, wer am Zug ist.
-  session_rules_hint: Neue Regeln gelten ab dem nächsten Zug. Bereits gewählte Felder bleiben.
+  session_rules_start_hint: Jeder in dieser Aktivität sieht das {season}-Board. Runden erfolgen in der NAP-Rangfolge, jede Runde gleich; bei Entscheidung des Stewards wählst du, wer an der Reihe ist.
+  session_rules_hint: Neue Regeln gelten ab der nächsten Runde. Bereits gewählte Felder bleiben.
   session_rules: Regeln
-  session_over: Jede Allianz ist fertig mit Wählen.
-  session_free_line: R4s und R5s jeder Allianz können jetzt wählen.
-  session_waiting_line: Warte auf einen Verwalter, um den Zug zu übergeben.
-  session_your_turn: 'Zug deiner Allianz: noch {n} Wahlen übrig.'
-  session_turn_round: 'Runde {round}: {tag} ist am Zug, noch {n} übrig.'
-  session_turn: "{tag} ist am Zug, noch {n} übrig."
-  session_order: Zugreihenfolge
-  session_give: Zug an {tag} übergeben
-  session_skip: Zug überspringen
+  session_over: Jede Allianz hat die Wahl beendet.
+  session_free_line: Die R4s und R5s jeder Allianz können jetzt wählen.
+  session_waiting_line: Warte auf einen Steward, um die Reihe zu vergeben.
+  session_your_turn: 'Deine Allianz ist an der Reihe: {n} Wahlen verbleiben.'
+  session_turn_round: 'Runde {round}: {tag} ist dran, {n} verbleiben.'
+  session_turn: "{tag} ist dran, {n} verbleiben."
+  session_order: Reihenfolge
+  session_give: Gib das Zugrecht an {tag}
+  session_skip: Runde überspringen
   session_undo: Rückgängig
-  session_undo_help: Die letzte Wahl oder Änderung rückgängig machen (nochmal für die davor)
+  session_undo_help: Die letzte Wahl oder Änderung zurücknehmen (erneut drücken für die vorherige)
   session_hold: Pause
-  session_hold_help: Wahlen und Zug-Timer stoppen, bis du fortsetzt
-  session_hold_off: Fortsetzen
-  session_hold_off_help: Wahlen starten wieder, mit der verbleibenden Zeit des Zuges
-  session_on_hold_line: Pausiert durch den Verwalter.
-  session_on_hold_pick: Der Verwalter hat die Wahlen pausiert.
+  session_hold_help: Wahlen und Runden-Timer stoppen, bis du fortfährst
+  session_hold_off: Fortfahren
+  session_hold_off_help: Wahlen beginnen erneut mit der verbleibenden Zeit
+  session_on_hold_line: Pausiert durch den Steward.
+  session_on_hold_pick: Der Steward hat die Wahl pausiert.
   session_log: Was passiert ist ({n})
-  session_log_pick: "{by} hat {square} für {tag} gewählt."
-  session_log_set: "{by} hat {square} auf {tag} gesetzt."
-  session_log_timeout: "{tag} ist die Zeit abgelaufen."
-  session_log_skip: "{by} hat den Zug von {tag} übersprungen."
-  session_log_undo: "{by} hat {tag} auf {square} rückgängig gemacht."
-  session_log_pause: "{by} hat die Wahlen pausiert."
-  session_log_resume: "{by} hat die Wahlen fortgesetzt."
-  session_log_give: "{by} hat den Zug an {tag} übergeben."
+  session_log_pick: "{by} wählte {square} für {tag}."
+  session_log_set: "{by} setzte {square} auf {tag}."
+  session_log_timeout: "{tag} hatte keine Zeit mehr."
+  session_log_skip: "{by} hat {tag} übersprungen."
+  session_log_undo: "{by} nahm {tag} von {square} zurück."
+  session_log_pause: "{by} pausierte die Wahl."
+  session_log_resume: "{by} setzte die Wahl fort."
+  session_log_give: "{by} gab das Zugrecht an {tag}."
   session_log_settings: "{by} hat die Regeln geändert ({mode})."
-  session_pick_for: Für {tag} wählen
-  session_picked: Für {tag} gewählt.
-  session_at_most: "{tag} hat die maximale Anzahl an Feldern ({n})."
+  session_pick_for: Wählen für {tag}
+  session_picked: Gewählt für {tag}.
+  session_at_most: "{tag} hat die maximale Anzahl Felder ({n})."
   session_look_pick: Wechsle zur Sitzung, um zu wählen.
   session_here_count: "{n} hier"
-  session_steward: Verwalter
-  session_month_use: 'Diesen Monat: {n}% des kostenlosen Kontingents für gemeinsames Planen verbraucht.'
-  session_month_full: Das kostenlose Kontingent für diesen Monat für gemeinsames Planen ist aufgebraucht. Es wird am 1. zurückgesetzt.
-  session_too_long: Diese Sitzung läuft seit 3 Stunden und wurde daher gestoppt. Ein Verwalter kann sie beenden und eine neue starten.
-  no_changes: Keine Änderungen in deinem Entwurf gefunden.
+  session_steward: Steward
+  session_month_use: 'Diesen Monat: {n}% des Freikontingents für gemeinsames Planen genutzt.'
+  session_month_full: Das monatliche Freikontingent für gemeinsames Planen ist aufgebraucht. Es wird am 1. zurückgesetzt.
+  session_too_long: Diese Sitzung lief 3 Stunden und wurde daher gestoppt. Ein Steward kann sie beenden und eine neue starten.
+  no_changes: Keine Änderungen in deinem Entwurf festgestellt.
   proposal_title: Gebietsvorschlag für die Karte einreichen
-  proposal_title_s2: Gebietsvorschlag für Staffel 2 einreichen
+  proposal_title_s2: Gebietsvorschlag für Saison 2 einreichen
 proposals:
   title: Vorschlag einreichen
   close: Schließen

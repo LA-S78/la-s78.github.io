@@ -126,7 +126,9 @@ function applyBoard() {
   const changes = {};
   for (const [square, c] of Object.entries(state.board.changes || {})) changes[square] = c.to;
   Object.assign(changes, state.pending);
-  showBoard({ season: state.board.season, changes, canEdit: state.steward, assign, tap });
+  // sent: the Steward sent the board as a proposal (js/map.js Submit Plan): in the log for all
+  const sent = (n) => stewardAction('map-session-sent', { n });
+  showBoard({ season: state.board.season, changes, canEdit: state.steward, assign, tap, sent });
   // The chosen square again, in its new colour and owner
   const held = heldTerritory();
   if (held) holdSquare(held);
@@ -504,6 +506,7 @@ function turnLine(t) {
 function logLine(e) {
   const vars = { tag: e.tag || '', by: e.by || '', square: e.square ? squareName(e.square) : '' };
   if (e.kind === 'settings') vars.mode = tm(`session_mode_${e.mode}`);
+  if (e.n !== undefined) vars.n = e.n;
   return tm(`session_log_${e.kind}`, vars);
 }
 

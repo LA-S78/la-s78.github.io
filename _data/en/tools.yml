@@ -1242,6 +1242,7 @@ map_planner:
   session_log_undo: "{by} took back {tag} on {square}."
   session_log_pause: "{by} paused picking."
   session_log_resume: "{by} resumed picking."
+  session_log_sent: "{by} sent the board to the Stewards as a proposal. Changes: {n}."
   session_log_give: "{by} gave the turn to {tag}."
   session_log_settings: "{by} changed the rules ({mode})."
   session_pick_for: "Pick for {tag}"
@@ -1256,6 +1257,7 @@ map_planner:
   no_changes: "No changes detected in your draft plan."
   proposal_title: "Submit Map Territory Proposal"
   proposal_title_s2: "Submit Season 2 Map Proposal"
+  session_proposal_note: "From a planning session in the Discord Activity."
 
 proposals:
   title: "Submit Proposal"

@@ -87,24 +87,24 @@ alliance_plan:
   officers_only: Solo los R4 y R5 de tu alianza pueden ver y guardar su plan.
   newer: "{name} guardó el plan de la alianza desde que lo abriste."
 map_session:
-  bad: Esa solicitud de planificación no se ha entendido.
+  bad: No se ha entendido esa solicitud de planificación.
   no_store: La planificación conjunta aún no está configurada en este sitio.
   not_in_activity: Abre el mapa desde la Actividad de Discord para unirte a su sesión de planificación.
   stewards_only: Solo un Steward puede hacer eso en una sesión de planificación.
-  already: Ya hay una sesión de planificación ejecutándose en esta Actividad.
+  already: Ya hay una sesión de planificación en curso en esta Actividad.
   month_full: Las sesiones de planificación han agotado el límite gratuito de este mes. Se reinician el próximo mes.
-  none: No hay ninguna sesión de planificación ejecutándose en esta Actividad.
+  none: No hay ninguna sesión de planificación activa en esta Actividad.
   failed: No se pudo acceder a la sesión de planificación en este momento. Inténtalo de nuevo en un momento.
   changed: Alguien más eligió al mismo tiempo. Echa otro vistazo e inténtalo de nuevo.
-  officers_only: Solo los R4 o R5 de tu alianza pueden elegir casillas.
+  officers_only: Solo el R4 o R5 de tu alianza puede elegir casillas.
   not_listed: Tu alianza no está en el orden de alianzas de esta sesión.
   taken: Esa casilla ya está ocupada. Elige una que no esté reclamada.
-  paused: El Steward ha pausado la selección. Espera a que reanude.
+  paused: El Steward ha pausado la elección. Espera a que continúe.
   nothing_to_undo: No queda nada que deshacer.
   not_your_turn: Es el turno de {tag}.
   waiting: Espera a que el Steward le dé el turno a tu alianza.
-  max_reached: Tu alianza tiene el máximo de casillas permitidas en esta sesión.
-  done: 'La selección ha terminado: nadie puede elegir más casillas.'
+  max_reached: Tu alianza ha alcanzado el máximo de casillas permitidas en esta sesión.
+  done: 'La elección ha terminado: nadie puede elegir más casillas.'
 api_sheets:
   no_tabs: No se encontraron pestañas en esa hoja. Comprueba que el enlace abra la hoja de cálculo directamente.
   tabs_too_few: Menos de 2 pestañas coinciden con ese patrón. Compruébalo con los nombres de las pestañas (# es cualquier número, * es cualquier cosa).
