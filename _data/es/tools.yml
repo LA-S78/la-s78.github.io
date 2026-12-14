@@ -1943,16 +1943,77 @@ season_pauses:
   fix_undo_confirm: "¿Deshacer esta corrección? Esas semanas volverán a las alianzas de la rotación."
   fix_by: por {name}
   fix_no_weeks: No se puede corregir ninguna semana próxima en este momento.
+lantern:
+  page_title: Mantener encendida la linterna
+  ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
+  sign_in_needed: Inicia sesión con Discord para jugar.
+  sign_in: Iniciar sesión con Discord
+  wlo_only: Mantener encendida la linterna es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
+  loading: Encendiendo la linterna…
+  load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
+  state_roaring: Llama rugiente
+  state_steady: Llama constante
+  state_smoldering: Brasas humeantes
+  state_cold: Cenizas frías
+  roaring_bonus: Probabilidades de brillante ×2
+  oil: "{n}% aceite"
+  oil_label: Aceite
+  burning_for: Ardiendo por {time}
+  cold_for: Fría por {time}
+  never_lit: Nunca encendida
+  stoke: Alimentar (+8%)
+  relight: Reencender (+35%)
+  stoke_wait: Siguiente alimentación {when}
+  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para alimentar.'
+  hint: Alimentar cada {every} · {chance}% probabilidad de entrega por alimentación
+  fact_next: Siguiente nivel
+  fact_next_value_one: en {n} alimentación
+  fact_next_value_other: en {n} alimentaciones
+  fact_cold: Se enfría
+  fact_last: Última alimentación
+  fact_last_value: "{name}, {when}"
+  drop_claim: Toca para reclamar
+  drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
+  you_stoked: Has añadido {n}% de aceite. +{xp} XP
+  you_relit: Has reencendido la baliza. +{xp} XP
+  beacon_up: "¡La baliza alcanzó el nivel {level}!"
+  you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
+  on_cooldown: Has alimentado recientemente. Siguiente alimentación {when}.
+  claimed_new: "¡Has reclamado {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
+  claimed_dupe: Has reclamado {name} ({rarity}) otra vez. +{xp} XP
+  shiny_word: Brillante
+  too_late: 'Demasiado tarde: {name} la reclamó.'
+  too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
+  level_up: "¡Has alcanzado el nivel {level}!"
+  failed: Eso no funcionó. Por favor, inténtalo de nuevo.
+  my_level: Tu nivel
+  my_xp: "{into}/{need} XP para el nivel {next}"
+  journal_title: "[{tag}] Diario de campo · {set}"
+  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillante
+  page_one: Página I · Oficiales
+  page_two: Página II · Miembros
+  missing: "???"
+  rarity_common: Común
+  rarity_uncommon: Poco común
+  rarity_rare: Rara
+  rarity_epic: Épica
+  rarity_relic: Reliquia
+  owned_count: "×{n}"
+  shiny_count: "{n} Brillante"
+  inspect_close: Cerrar
+  inspect_have_one: Tienes {n} copia
+  inspect_have_other: Tienes {n} copias
+  rank_r5: Líder de alianza (R5)
 activity:
   page_title: Portal de Discord
-  sub_steward: Portal de Administrador
-  sub_officer: Portal de Oficial
-  sub_player: Portal de Jugador
-  connecting: Conectando con Discord...
-  no_answer: Discord no respondió. Cierra la Actividad y ábrela de nuevo.
-  signing_in: Iniciando sesión con Discord...
-  sign_in_failed: El inicio de sesión en Discord no funcionó. Cierra la Actividad y ábrela de nuevo.
-  outside_discord: Este es el menú para la Actividad de LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que vería tu inicio de sesión actual.
+  sub_steward: Portal del Administrador
+  sub_officer: Portal del Oficial
+  sub_player: Portal del Jugador
+  connecting: Conectando a Discord…
+  no_answer: Discord no respondió. Cierra la actividad y ábrela de nuevo.
+  signing_in: Iniciando sesión con Discord…
+  sign_in_failed: El inicio de sesión con Discord no funcionó. Cierra la actividad y ábrela de nuevo.
+  outside_discord: Este es el menú para la actividad LA-S78 en Discord. Ábrelo desde Discord; aquí se muestra lo que vería tu inicio de sesión actual.
   sec_steward: Administrador
   sec_steward_note: Liderazgo del servidor
   sec_officer: Oficial
@@ -1962,7 +2023,7 @@ activity:
   back: Portal
   search: Buscar herramientas, guías y reglas
   found_reading: Guías y reglas
-  cap_show_current: Toca para mostrar quién posee el Capitolio ahora
+  cap_show_current: Toca para mostrar quién sostiene el Capitolio ahora
   cap_show_next: Toca para mostrar quién toma el Capitolio a continuación
   open_site: "¿Necesitas la página completa?"
   open_site_link: Abrir la-s78.app
@@ -1972,28 +2033,31 @@ activity:
       sub: Aprobaciones, imágenes, migración y búsquedas
     blacklist:
       title: Lista negra
-      sub: Posiciones, última vez visto y actualizar
+      sub: Posiciones, última vista y actualizar
     dashboard:
       title: Panel de alianza
-      sub: Miembros, gráficos y el sistema de rotación de caravanas
+      sub: Miembros, gráficos y rotación de caravanas
     nominate:
-      title: Nominaciones de recompensas
+      title: Nominaciones de recompensa
       sub: Nomina jugadores para las recompensas de esta semana
     distribute:
       title: Consola del Rey
-      sub: Reparte las recompensas del Rey
+      sub: Entrega las recompensas del Rey
     calendar:
       title: Calendario
       sub: Eventos, el Capitolio y la Guerra de Reinos
     territory:
       title: Mapa de territorio
-      sub: Alianzas, posiciones y fronteras de NAP
+      sub: Alianzas, clasificaciones y fronteras NAP
     rules:
       title: Reglas del servidor
       sub: NAP, el Capitolio, migración y más
     guides:
-      title: Guías de juego
+      title: Guías del juego
       sub: Mecánicas, estrategias y builds
     user:
       title: Mis ajustes
       sub: Apariencia y tu cuenta
+    lantern:
+      title: Mantener encendida la linterna
+      sub: Baliza de WLO y álbum de pegatinas

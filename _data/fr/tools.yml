@@ -1943,16 +1943,77 @@ season_pauses:
   fix_undo_confirm: Annuler cette correction ? Ces semaines reviendront aux alliances de la rotation.
   fix_by: par {name}
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
+lantern:
+  page_title: Garder la lanterne allumée
+  ribbon: "[{tag}] {set} · Niveau de balise {level}"
+  sign_in_needed: Connectez-vous avec Discord pour jouer.
+  sign_in: Se connecter avec Discord
+  wlo_only: "« Garder la lanterne allumée » est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer."
+  loading: Allumage de la lanterne…
+  load_failed: La balise n'a pas pu être atteinte. Nouvelle tentative sous peu.
+  state_roaring: Flamme rugissante
+  state_steady: Flamme stable
+  state_smoldering: Braises fumantes
+  state_cold: Cendres froides
+  roaring_bonus: Chances de brillant ×2
+  oil: "{n}% huile"
+  oil_label: Huile
+  burning_for: Brûle depuis {time}
+  cold_for: Éteint depuis {time}
+  never_lit: Jamais allumé
+  stoke: Alimenter (+8%)
+  relight: Rallumer (+35%)
+  stoke_wait: Prochaine alimentation {when}
+  brazier_label: 'Le brasier : {state}, {n}% huile. Appuyez pour alimenter.'
+  hint: Alimenter toutes les {every} · {chance}% chance de trouver par alimentation
+  fact_next: Niveau suivant
+  fact_next_value_one: dans {n} alimentation
+  fact_next_value_other: dans {n} alimentations
+  fact_cold: Devient froid
+  fact_last: Dernière alimentation
+  fact_last_value: "{name}, {when}"
+  drop_claim: Appuyez pour réclamer
+  drop_announce: Un autocollant est tombé de la balise. Le premier à le réclamer le garde.
+  you_stoked: Vous avez ajouté {n}% d'huile. +{xp} XP
+  you_relit: Vous avez rallumé la balise. +{xp} XP
+  beacon_up: La balise a atteint le niveau {level} !
+  you_dropped: 'Un autocollant est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
+  on_cooldown: Vous avez alimenté récemment. Prochaine alimentation {when}.
+  claimed_new: Vous avez réclamé {name} ({rarity}) ! Nouveau dans votre album. +{xp} XP
+  claimed_dupe: Vous avez de nouveau réclamé {name} ({rarity}). +{xp} XP
+  shiny_word: Brillant
+  too_late: 'Trop tard : {name} l''a réclamé.'
+  too_late_nobody: 'Trop tard : quelqu''un a été plus rapide.'
+  level_up: Vous avez atteint le niveau {level} !
+  failed: Une erreur est survenue. Veuillez réessayer.
+  my_level: Votre niveau
+  my_xp: "{into}/{need} XP pour le niveau {next}"
+  journal_title: "[{tag}] Journal de terrain · {set}"
+  collected: Autocollants collectés {have}/{all} · {shiny} Brillant
+  page_one: Page I · Officiers
+  page_two: Page II · Membres
+  missing: "???"
+  rarity_common: Commun
+  rarity_uncommon: Peu commun
+  rarity_rare: Rare
+  rarity_epic: Épique
+  rarity_relic: Relique
+  owned_count: "×{n}"
+  shiny_count: "{n} Brillant"
+  inspect_close: Fermer
+  inspect_have_one: Vous avez {n} exemplaire
+  inspect_have_other: Vous avez {n} exemplaires
+  rank_r5: Chef d'alliance (R5)
 activity:
   page_title: Portail Discord
-  sub_steward: Portail des Intendants
-  sub_officer: Portail des Officiers
-  sub_player: Portail des Joueurs
-  connecting: Connexion à Discord en cours…
-  no_answer: Discord n'a pas répondu. Fermez l'activité et rouvrez-la.
-  signing_in: Connexion via Discord en cours…
-  sign_in_failed: La connexion Discord a échoué. Fermez l'activité et rouvrez-la.
-  outside_discord: Ceci est le menu pour l'activité LA-S78 dans Discord. Ouvrez-le depuis Discord ; ici, vous voyez ce que votre session actuelle afficherait.
+  sub_steward: Portail Intendant
+  sub_officer: Portail Officier
+  sub_player: Portail Joueur
+  connecting: Connexion à Discord…
+  no_answer: Discord n'a pas répondu. Fermez l'Activité et ouvrez-la à nouveau.
+  signing_in: Connexion avec Discord…
+  sign_in_failed: La connexion Discord a échoué. Fermez l'Activité et ouvrez-la à nouveau.
+  outside_discord: Ceci est le menu pour l'Activité LA-S78 dans Discord. Ouvrez-le depuis Discord ; ici, cela montre ce que votre connexion actuelle verrait.
   sec_steward: Intendant
   sec_steward_note: Direction du serveur
   sec_officer: Officier
@@ -1972,13 +2033,13 @@ activity:
       sub: Approbations, images, migration et recherches
     blacklist:
       title: Liste noire
-      sub: Positions, dernière vue et actualisation
+      sub: Positions, dernière connexion et rafraîchissement
     dashboard:
       title: Tableau de bord d'alliance
-      sub: Membres, graphiques et le rotor de caravane
+      sub: Membres, graphiques et rotation des caravanes
     nominate:
       title: Nominations aux récompenses
-      sub: Nommer des joueurs pour les récompenses de la semaine
+      sub: Nominez des joueurs pour les récompenses de cette semaine
     distribute:
       title: Console du Roi
       sub: Distribuer les récompenses du Roi
@@ -1992,8 +2053,11 @@ activity:
       title: Règles du serveur
       sub: NAP, Capitole, migration et plus
     guides:
-      title: Guides du jeu
+      title: Guides de jeu
       sub: Mécaniques, stratégies et Héros & Builds
     user:
       title: Mes paramètres
       sub: Apparence et votre compte
+    lantern:
+      title: Garder la lanterne allumée
+      sub: La balise WLO et l'album d'autocollants
