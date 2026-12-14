@@ -480,28 +480,34 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 
 1. In WLO's server, give the bot these permissions in "🗨️・general": View Channel, Send
    Messages, Embed Links, Read Message History and Manage Messages (to pin the message).
-2. In that channel, an R5 or a Steward types `/lantern action:📌 Post the game in this channel`.
-   The bot posts the beacon with Stoke, Claim and My album, and pins it. Posting again moves
-   it (the old message is deleted).
-3. Anyone can type `/lantern` (or press My album) to see their own stickers, privately.
-4. To start again (after live tests, or when the numbers change), a Steward types
-   `/lantern action:🧹 Wipe the game and start again` and presses **Wipe everything**. The
-   beacon goes back to cold at level 1, and every player's XP and stickers are
-   cleared. The message stays where it is. It can't be undone.
+2. In that channel, an R5 or a Steward types `/lantern`. The bot posts the beacon with Stoke,
+   Claim and My album, and pins it. That channel is now the game's: anyone there can type
+   `/lantern` to bring the message back to the bottom when it's buried (the old one is
+   deleted). Elsewhere, `/lantern` tells players where the game is; an R5 or Steward typing it
+   in another channel moves the game there. (Discord's own setting, Server Settings →
+   Integrations → the bot → `/lantern`, can also limit which channels show the command.)
+3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
+   stickers, privately.
+4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
+   with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
+   level 1; players keep everything), **everyone's levels and XP** (stickers stay),
+   **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
+   None of these can be undone.
 
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
 journal" under the game's message.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** (drop stickers, end the cooldown, set the oil and level, work out rarities, wipe). The
+Stewards, a **Test panel** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 
 The cooldown is shared: after a stoke, nobody stokes until it ends, and then it must be someone
 else (anyone can relight a cold beacon). Stickers' rarity follows each player's might, worked
-out once a day from the tracker; to change a sticker's type (rank), edit
-`api/_lantern_stickers.js`.
+out once a day from the tracker, as is their type (in-game rank). Each sticker names its
+player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
+fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).

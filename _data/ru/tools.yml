@@ -1967,9 +1967,9 @@ lantern:
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: "«Поддерживайте огонь в фонаре» — игра WLO. Войдите как участник WLO, чтобы играть."
+  wlo_only: "«Поддерживайте огонь в фонаре» — это игра WLO. Войдите как участник WLO, чтобы играть."
   loading: Зажигаем фонарь…
-  load_failed: Не удалось достучаться до маяка. Попробуем снова через мгновение.
+  load_failed: Не удалось связаться с маяком. Повторная попытка через мгновение.
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
@@ -1977,15 +1977,15 @@ lantern:
   roaring_bonus: Шанс редкой находки ×2
   oil: "{n}% масла"
   oil_label: Масло
-  burning_for: Горит {time}
-  cold_for: Остывает {time}
+  burning_for: Горит уже {time}
+  cold_for: Остыл уже {time}
   never_lit: Ни разу не зажигали
   stoke_now: Подбросить (+{n}%)
   relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь другого игрока
   stoke_wait: Следующая подпитка {when}
-  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить топлива.'
-  hint_shared: Одна подпитка каждые {every}, общая для всех · шанс выпадения {chance}% за подпитку
+  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
+  hint_shared: Одна подпитка каждые {every}, общая для всех · Шанс выпадения {chance}% за подпитку
   fact_next: Следующий уровень
   fact_next_value_one: через {n} подпитку
   fact_next_value_few: через {n} подпитки
@@ -1993,55 +1993,54 @@ lantern:
   fact_cold: Остывает
   fact_last: Последняя подпитка
   fact_last_value: "{name}, {when}"
-  drop_heading: Наклейка {rarity}!
-  drop_heading_shiny: Блестящая наклейка {rarity}!
+  drop_heading: "{rarity} стикер!"
+  drop_heading_shiny: Блестящий {rarity} стикер!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: Из маяка выпала наклейка. Кто первый заберет, тот и владелец.
+  drop_announce: С маяка упал стикер. Кто первый заберет, того и стикер.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
   you_relit: Вы снова зажгли маяк. +{xp} ОП
   beacon_up: Маяк достиг уровня {level}!
-  you_dropped: 'Выпала наклейка: успейте забрать, пока не забрал кто-то другой!'
+  you_dropped: 'Выпал стикер: заберите его, пока это не сделал кто-то другой!'
   wait_cooldown: Маяк недавно подпитывали. Следующая подпитка {when}.
-  wait_twice: 'Вы подпитывали его последним: следующую подпитку должен сделать кто-то другой (или кто угодно, когда он остынет).'
+  wait_twice: 'Вы последним подпитывали маяк: следующую подпитку должен сделать кто-то другой (или любой игрок, когда он остынет).'
   claimed_new: Вы забрали {name} ({rarity})! Новинка в вашем альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
-  shiny_word: Блестящая
-  too_late: 'Слишком поздно: {name} уже забрал(а) её.'
+  shiny_word: Блестящий
+  too_late: 'Слишком поздно: {name} уже забрал его.'
   too_late_nobody: 'Слишком поздно: кто-то оказался быстрее.'
   level_up: Вы достигли уровня {level}!
   failed: Не удалось. Попробуйте еще раз.
   my_level: Ваш уровень
   my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
-  collected: Собрано {have}/{all} наклеек · {shiny} Блестящие
+  collected: Собрано {have}/{all} стикеров · {shiny} Блестящих
   page_one: Страница I · Офицеры
   page_two: Страница II · Участники
   missing: "???"
-  rarity_common: Обычная
-  rarity_uncommon: Необычная
-  rarity_rare: Редкая
-  rarity_epic: Эпическая
+  rarity_common: Обычный
+  rarity_uncommon: Необычный
+  rarity_rare: Редкий
+  rarity_epic: Эпический
   rarity_relic: Реликвия
   owned_count: "×{n}"
-  shiny_count: "{n} Блестящие"
+  shiny_count: "{n} Блестящий"
   inspect_close: Закрыть
   inspect_have_one: У вас {n} копия
   inspect_have_few: У вас {n} копии
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
   test_title: Тестовая панель
-  test_note: 'Только для администраторов тестового сайта: изменяет тестовую игру для всех пользователей. Не применяется к основной версии.'
-  test_drop: Выронить наклейку
-  test_drop_shiny: Выронить Блестящую
-  test_end_cooldown: Завершить ожидание
+  test_note: 'Только для распорядителей на тестовом сайте: меняет тестовую игру для всех пользователей на нем. Никогда не применяется на основном сайте.'
+  test_drop: Выбросить стикер
+  test_drop_shiny: Выбросить Блестящий
+  test_end_cooldown: Завершить перезарядку
   test_rarity: Рассчитать редкость сейчас
   test_rarity_done: Редкость рассчитана на основе мощи {n} игроков.
-  test_rarity_none: 'Tracker не ответил: редкость осталась прежней.'
+  test_rarity_none: 'Трекер не ответил: редкость осталась прежней.'
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1
   test_wipe: Сбросить тестовую игру
-  test_wipe_confirm: Сбросить тестовую игру для всех? Все альбомы, ОП и таймеры на тестовом сайте будут очищены.
   test_done: Тестовое изменение внесено.
 activity:
   page_title: Discord Портал

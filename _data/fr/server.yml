@@ -357,24 +357,24 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Gardez la lanterne allumée · [{tag}]
+  title: Maintenez la lanterne allumée · [{tag}]
   state_roaring: Flamme rugissante
-  state_steady: Flamme constante
+  state_steady: Flamme stable
   state_smoldering: Braises fumantes
-  state_cold: Cendres froides
+  state_cold: Cendre froide
   oil: 'Huile : {bar} {n}%'
-  level_line_shared: Niveau du fanal {level} · une alimentation toutes les {every}, partagé par tous
-  next_level: "{n} alimentations de plus pour atteindre le niveau {level}"
-  cold_at: Devient froid {when}
-  cold_since: Refroidi {when}. La prochaine alimentation le rallumera.
-  burning_since: Allumé depuis {when}
+  level_line_shared: Niveau de la balise {level} · une alimentation toutes les {every}, partagée par tout le monde
+  next_level: "{n} alimentations supplémentaires pour le niveau {level}"
+  cold_at: S'éteint {when}
+  cold_since: Éteinte {when}. La prochaine alimentation la rallumera.
+  burning_since: Allumée depuis {when}
   last: Dernière alimentation par **{name}** {when}
-  next_open: Prochaine alimentation disponible {when}
-  next_ready: Prêt pour la prochaine alimentation
-  roaring_bonus: 'Rugissant : chances de Shiny doublées !'
-  drop_fell: "✨ Un autocollant a jailli des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  drop_fell_shiny: "🌟 Un autocollant **Shiny** a jailli des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  footer: Alimentez-le de temps en temps pour le garder allumé. Des autocollants tombent des braises.
+  next_open: Prochaine alimentation ouverte {when}
+  next_ready: Prête pour la prochaine alimentation
+  roaring_bonus: 'Rugissante : chances de Shiny doublées !'
+  drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  drop_fell_shiny: "🌟 Un autocollant **Shiny** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  footer: Alimentez-la de temps en temps pour la garder allumée. Des autocollants tombent des braises.
   btn_stoke: Alimenter
   btn_claim: Réclamer
   btn_album: Mon album
@@ -388,18 +388,18 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté le fanal : {fuel}% d'huile (+{added}%). +{xp} XP."
-  relit: "🔥 Vous avez rallumé le fanal : {fuel}% d'huile. +{xp} XP."
-  beacon_up_shared: "🎉 Le fanal a atteint le niveau {level} : la prochaine alimentation ouvre après {every}, et il brûle plus longtemps."
-  you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant quelqu'un d'autre."
-  next_stoke_shared: 'La prochaine alimentation ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown: "⏳ Le fanal a été alimenté récemment. La prochaine alimentation ouvre {when}."
-  wait_twice: "⏳ Vous l'avez alimenté en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou s'il s'éteint."
+  stoked: "🔥 Vous avez alimenté la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
+  relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
+  beacon_up_shared: "🎉 La balise a atteint le niveau {level} : la prochaine alimentation s'ouvre après {every}, et elle brûle plus longtemps."
+  you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
+  next_stoke_shared: 'La prochaine alimentation s''ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
+  wait_cooldown: "⏳ La balise a été alimentée récemment. La prochaine alimentation s'ouvre {when}."
+  wait_twice: "⏳ Vous l'avez alimentée en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pouvez alimenter à nouveau après eux, ou si elle s'éteint."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez le fanal et l'un d'eux pourrait tomber.
+  nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez la balise et un pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
   album_title: Journal de terrain de {name} · [{tag}] {set}
@@ -407,18 +407,16 @@ bot_lantern:
     Niveau **{level}** · {into}/{need} XP
     Collectés **{have}/{total}** autocollants · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Pas encore d''autocollant : alimentez le fanal et réclamez ce qui tombe.'
-  wlo_only: Gardez la lanterne allumée se joue sur le serveur Discord de WLO.
+  album_empty: 'Pas encore d''autocollants : alimentez la balise et réclamez ce qui en tombe.'
+  wlo_only: Maintenez la lanterne allumée se joue sur le serveur Discord de WLO.
   not_ready: La lanterne n'est pas encore configurée sur ce site.
-  failed: Un problème est survenu avec le fanal. Réessayez dans un instant.
-  post_denied: Seuls les R5 et les Stewards peuvent publier le message du jeu.
+  failed: Quelque chose a mal tourné avec la balise. Réessayez dans un instant.
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
   posted_pinned: ", épinglé"
   wipe_denied: Seuls les Stewards peuvent réinitialiser le jeu.
-  wipe_ask: Réinitialiser Gardez la lanterne allumée pour tout le monde ? Le fanal revient au niveau 1 et à l'état froid, et l'XP, les autocollants et le temps de recharge de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
-  btn_wipe: Tout réinitialiser
-  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et le fanal redémarre à froid.
-  post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
+  btn_wipe: Tout effacer
+  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise recommence à partir de l'état froid.
+  post_failed: 'Le bot n''a pas pu publier ici. Il a besoin des permissions : Voir le canal, Envoyer des messages, Intégrer des liens et Lire l''historique des messages (et Gérer les messages pour l''épingler).'
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
   alliance_stewards_only: "⛔ Seuls les Stewards peuvent choisir une alliance. Exécutez /caravan sans argument pour la vôtre."
@@ -604,9 +602,7 @@ bot_commands:
   map_long: Voir la carte du territoire Last Asylum en direct
   menu: Ouvrir le portail LA-S78 ici sur Discord
   lantern: 'Keep the Lantern Lit : ravitailler le phare de WLO et collecter des autocollants'
-  lantern_action: Laisser vide pour voir le phare
   lantern_album: "📖 Mon album"
-  lantern_post: "📌 Publier le jeu dans ce canal (R5 et Intendants)"
   lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (Intendants)"
   devupdate: Copier les données réelles dans les données du site de test (Intendants seulement ; vous seul voyez la réponse)
   registerbot: Enregistrer le serveur d'alliance ou synchroniser les commandes slash

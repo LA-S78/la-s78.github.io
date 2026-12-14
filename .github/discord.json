@@ -655,7 +655,7 @@
         {
           "type": 3,
           "name": "action",
-          "description": "Leave blank to see the beacon",
+          "description": "Leave blank to post the game in this channel",
           "required": false,
           "choices": [
             {
@@ -663,8 +663,16 @@
               "value": "album"
             },
             {
-              "name": "📌 Post the game in this channel (R5s and Stewards)",
-              "value": "post"
+              "name": "🧹 Wipe the beacon: back to level 1 (Stewards)",
+              "value": "wipe-beacon"
+            },
+            {
+              "name": "🧹 Wipe everyone's levels and XP (Stewards)",
+              "value": "wipe-xp"
+            },
+            {
+              "name": "🧹 Wipe everyone's stickers (Stewards)",
+              "value": "wipe-stickers"
             },
             {
               "name": "🧹 Wipe the game and start again (Stewards)",

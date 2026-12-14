@@ -167,7 +167,9 @@ function draw() {
     set: d.set.name,
     level: b.level,
   });
-  $('ln-next').textContent = tn('fact_next_value', b.nextAt - b.stokes);
+  // At the top level (30) there's no next one
+  $('ln-next').textContent =
+    b.nextAt == null ? t('fact_next_top') : tn('fact_next_value', b.nextAt - b.stokes);
   $('ln-last').textContent = b.last
     ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
     : '—';
@@ -228,7 +230,7 @@ function drawAlbum() {
       <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
         <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}</span>
         <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
-        <span class="ln-name">${name}</span>
+        <span class="ln-name${s.name.length > 12 ? ' is-long' : ''}">${name}</span>
         <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
       </button>
     </li>`;
@@ -333,7 +335,10 @@ async function test(btn) {
   const what = btn.dataset.test;
   if (
     what === 'wipe' &&
-    !(await window.siteDialog.confirm(t('test_wipe_confirm'), { ok: t('test_wipe'), danger: true }))
+    !(await window.siteDialog.confirm(t(`test_wipe_${btn.dataset.value}_confirm`), {
+      ok: btn.textContent.trim(),
+      danger: true,
+    }))
   )
     return;
   btn.disabled = true;

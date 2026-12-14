@@ -11,7 +11,8 @@ There are two places to test:
   don't reach the test site, so test the page here.
 - **The live site and WLO's Discord.** The real game. Use it for what only Discord shows
   (the message, the buttons, the private replies), then wipe it before the start:
-  `/lantern action:🧹 Wipe the game and start again` (Stewards).
+  `/lantern action:🧹 Wipe the game and start again` (Stewards). To keep players' albums
+  between tries, wipe only the beacon, or only the levels and XP.
 
 ## 1. The page, on the test site (you, as a Steward)
 
@@ -30,7 +31,8 @@ There are two places to test:
       glowing, XP added.
 - [ ] Tap the sticker in the album: it opens larger.
 - [ ] **Beacon level +1** a few times: the cooldown and the drop chance under the button grow.
-- [ ] **Wipe the test game**: asked first; after it, everything is back to the start.
+- [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
+      and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
 ## 2. Phones and the Activity
 
@@ -44,8 +46,9 @@ There are two places to test:
 
 Pick 3 to 5 players, ideally in different time zones.
 
-- [ ] An R5 or you posts the game in "🗨️・general": `/lantern action:📌 Post the game in this channel`.
-      It's pinned.
+- [ ] An R5 or you posts the game in "🗨️・general": `/lantern`. It's pinned.
+- [ ] A player types `/lantern` there: the message moves to the bottom. In another channel,
+      they're told where the game is.
 - [ ] Does the brazier move in the Discord message, or is it a still picture? (Discord shows
       animated WebP in some places, not all.) Note it for L4.
 - [ ] Each player presses **Stoke**: only they see the reply; the message updates for everyone.
@@ -54,14 +57,14 @@ Pick 3 to 5 players, ideally in different time zones.
       else), but can relight it if it has gone cold.
 - [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
-- [ ] **My album** and `/lantern` show each player their own stickers.
+- [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers.
 - [ ] Over a day or two: is the cooldown about right? Does the beacon go cold too fast or too
       slowly? Are drops too rare or too common? Tell Claude what to change (the numbers are
       in `api/_lantern.js`), then wipe.
 
 ## 4. Before the start (L4)
 
-- [ ] Ranks agreed (`api/_lantern_stickers.js`), and JJosh's picture added. (Rarities now
-      follow might; the file's are only used for a player the tracker doesn't list.)
+- [ ] Each sticker's `player` (its in-game name, in `api/_lantern_stickers.js`) is still right:
+      if someone renames, update it, or they keep their last rarity and rank. JJosh's picture added.
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).
