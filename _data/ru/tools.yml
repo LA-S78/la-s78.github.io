@@ -1973,8 +1973,8 @@ lantern:
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
-  state_cold: Холодный пепел
-  roaring_bonus: Шанс редкой находки ×2
+  state_cold: Холодная зола
+  roaring_bonus: Шанс блестящего ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит уже {time}
@@ -2009,7 +2009,7 @@ lantern:
   too_late: 'Слишком поздно: {name} уже забрал его.'
   too_late_nobody: 'Слишком поздно: кто-то оказался быстрее.'
   level_up: Вы достигли уровня {level}!
-  failed: Не удалось. Попробуйте еще раз.
+  failed: Что-то пошло не так. Пожалуйста, попробуйте снова.
   my_level: Ваш уровень
   my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"

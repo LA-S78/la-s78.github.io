@@ -360,7 +360,7 @@ bot_lantern:
   title: Mantieni accesa la lanterna · [{tag}]
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci fumanti
+  state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
   level_line_shared: Livello faro {level} · un'alimentazione ogni {every}, condiviso da tutti
@@ -405,7 +405,7 @@ bot_lantern:
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Collezionati **{have}/{total}** adesivi · **{shiny}** Shiny
+    Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
   album_empty: 'Nessun adesivo ancora: alimenta il faro e reclama ciò che cade.'
   wlo_only: Mantieni accesa la lanterna si gioca sul server Discord di WLO.

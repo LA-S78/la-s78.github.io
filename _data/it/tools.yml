@@ -1973,8 +1973,8 @@ lantern:
   fact_cold: Si spegne
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"
-  drop_heading: Sticker {rarity}!
-  drop_heading_shiny: Sticker {rarity} Shiny!
+  drop_heading: Adesivo {rarity}!
+  drop_heading_shiny: Adesivo {rarity} Shiny!
   drop_claim: Tocca per riscattare
   drop_announce: Un adesivo è caduto dal faro. Il primo che lo riscatta se lo tiene.
   you_stoked: Hai aggiunto {n}% di olio. +{xp} XP
@@ -1986,10 +1986,10 @@ lantern:
   claimed_new: Hai riscattato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
   claimed_dupe: Hai riscattato {name} ({rarity}) di nuovo. +{xp} XP
   shiny_word: Shiny
-  too_late: 'Troppo tardi: {name} lo ha riscattato.'
+  too_late: 'Troppo tardi: {name} l''ha riscattato.'
   too_late_nobody: 'Troppo tardi: qualcuno è stato più veloce.'
   level_up: Hai raggiunto il livello {level}!
-  failed: Qualcosa è andato storto. Riprova.
+  failed: Non ha funzionato. Riprova.
   my_level: Il tuo livello
   my_xp: "{into}/{need} XP al livello {next}"
   journal_title: "[{tag}] Diario di campo · {set}"

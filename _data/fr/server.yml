@@ -405,7 +405,7 @@ bot_lantern:
   album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    Collectés **{have}/{total}** autocollants · **{shiny}** Shiny
+    Autocollants collectés **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
   album_empty: 'Pas encore d''autocollants : alimentez la balise et réclamez ce qui en tombe.'
   wlo_only: Maintenez la lanterne allumée se joue sur le serveur Discord de WLO.

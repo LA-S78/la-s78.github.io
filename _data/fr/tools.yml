@@ -1953,7 +1953,7 @@ lantern:
   load_failed: La balise est injoignable. Nouvelle tentative sous peu.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Tisons fumants
+  state_smoldering: Braises ardentes
   state_cold: Cendres froides
   roaring_bonus: Chances de brillant ×2
   oil: "{n}% d'huile"
@@ -2003,7 +2003,7 @@ lantern:
   rarity_epic: Épique
   rarity_relic: Relique
   owned_count: "×{n}"
-  shiny_count: "{n} Brillants"
+  shiny_count: "{n} Brillant"
   inspect_close: Fermer
   inspect_have_one: Vous avez {n} exemplaire
   inspect_have_other: Vous avez {n} exemplaires

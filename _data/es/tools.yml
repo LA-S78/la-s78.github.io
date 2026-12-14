@@ -1948,7 +1948,7 @@ lantern:
   ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
   sign_in_needed: Inicia sesión con Discord para jugar.
   sign_in: Iniciar sesión con Discord
-  wlo_only: Mantener la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
+  wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
   load_failed: No se pudo contactar con la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
@@ -1986,8 +1986,8 @@ lantern:
   claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
-  too_late: 'Demasiado tarde: {name} la reclamó.'
-  too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
+  too_late: 'Muy tarde: {name} la reclamó.'
+  too_late_nobody: 'Muy tarde: alguien fue más rápido.'
   level_up: "¡Alcanzaste el nivel {level}!"
   failed: Eso no funcionó. Por favor, intenta de nuevo.
   my_level: Tu nivel
@@ -2003,7 +2003,7 @@ lantern:
   rarity_epic: Épica
   rarity_relic: Reliquia
   owned_count: "×{n}"
-  shiny_count: "{n} Brillante"
+  shiny_count: "{n} Brillantes"
   inspect_close: Cerrar
   inspect_have_one: Tienes {n} copia
   inspect_have_other: Tienes {n} copias

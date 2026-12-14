@@ -378,7 +378,7 @@ bot_lantern:
   btn_stoke: Schüren
   btn_claim: Claimen
   btn_album: Mein Album
-  btn_page: Tagebuch öffnen
+  btn_page: Journal öffnen
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
