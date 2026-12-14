@@ -641,7 +641,12 @@ html.in-discord .id-pop [data-id-action="force-update"] {
 /* Phones: Discord's buttons (minimise, Leave) float over the top of the page; a band in the
    header's colour keeps them off the header */
 html.in-discord-mobile {
-  --discord-band: 48px;
+  /* Discord's safe area (its own variables, else the phone's; Discord's docs, "Mobile Safe
+     Areas"): the band is at least 48px, more on a phone whose notch Discord reports */
+  --discord-band: max(48px, var(--discord-safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+html.in-discord {
+  --discord-safe-bottom: var(--discord-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
 html.in-discord-mobile #mobile-container {
   box-sizing: border-box;
@@ -664,8 +669,8 @@ html.in-discord-mobile #mobile-container::before {
 /* The way back to the Activity's menu from a tool page (js/main.js) */
 .act-back {
   position: fixed;
-  left: max(12px, env(safe-area-inset-left));
-  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  left: max(12px, var(--discord-safe-area-inset-left, env(safe-area-inset-left, 0px)));
+  bottom: calc(var(--discord-safe-bottom, env(safe-area-inset-bottom, 0px)) + 16px);
   z-index: 9998;
   display: inline-flex;
   align-items: center;
