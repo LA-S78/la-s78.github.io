@@ -60,6 +60,16 @@ body.map-fullscreen-active .content-pane:has(#map-container.is-fullscreen) {
   flex: 0 0 auto;
 }
 
+/* A planning session's bar (js/map-session.js) as wide as the toolbar: sized by its content
+   it was wider than a phone, centred, with its start and its buttons off the screen */
+#map-container.is-fullscreen .map-session {
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  max-width: 100%;
+  margin: 0;
+  flex: 0 0 auto;
+}
+
 #map-container.is-fullscreen .game-map {
   flex: 0 1 auto !important;
   align-self: stretch;
@@ -110,5 +120,64 @@ body.map-fullscreen-active .content-pane:has(#map-container.is-fullscreen) {
 
   body.map-fullscreen-active #map-container.is-fullscreen .info-card {
     margin-top: 6px !important;
+  }
+}
+
+/* Inside the Discord Activity on a phone: Discord's own buttons float over the top of the
+   page (html.in-discord-mobile, 20-header-footer-nav.css), so fullscreen starts under them,
+   and keeps clear of the bottom edge Discord reports (its safe area, step 5d) */
+html.in-discord-mobile body.map-fullscreen-active #map-container.is-fullscreen {
+  padding-top: var(--discord-band) !important;
+  padding-bottom: max(12px, var(--discord-safe-bottom)) !important;
+}
+
+/* A phone held sideways during a planning session (step 5d): the session's bar and the
+   toolbar took most of the 390px, leaving the map about 120px. Each keeps to one line: the
+   season's name (in the map's own switch) and the toolbar's words left out, its buttons as
+   their icons, Session / Live / My plan / Alliance plan side by side */
+@media (max-height: 520px) {
+  #map-container.is-fullscreen.in-session .map-session {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  /* The turn and the order on one line when they fit (a Steward's buttons can push the
+     order under it) */
+  #map-container.is-fullscreen.in-session .map-session.is-open {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+  }
+
+  #map-container.is-fullscreen.in-session .map-session.is-open > .map-session-row {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #map-container.is-fullscreen.in-session .map-session.is-open > .map-session-meta {
+    flex-basis: 320px;
+  }
+
+  #map-container.is-fullscreen.in-session .map-session-title strong,
+  #map-container.is-fullscreen.in-session .control-group.left > .control-label,
+  #map-container.is-fullscreen.in-session .buffs-label,
+  #map-container.is-fullscreen.in-session .fullscreen-label {
+    display: none;
+  }
+
+  #map-container.is-fullscreen.in-session .map-controls {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  #map-container.is-fullscreen.in-session .planner-compare {
+    flex-wrap: nowrap;
+  }
+
+  #map-container.is-fullscreen.in-session .planner-compare .toggle-btn {
+    white-space: nowrap;
+    padding-left: 8px;
+    padding-right: 8px;
   }
 }

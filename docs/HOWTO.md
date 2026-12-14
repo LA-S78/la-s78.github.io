@@ -379,6 +379,30 @@ session**. The alliances' R4s and R5s then tap an unclaimed square on their turn
 something out, and **Resume** carries on. When the board is ready, **Submit Plan** sends it as a
 Season 2 map proposal in Discord, approved like any other.
 
+**How many people:** Discord sets no limit on an Activity; the only limit is the voice
+channel's (none by default, at most 99 when one is set). Ours is the store's month: each
+person costs roughly 1,400 commands an hour, so with the 420,000 a month, about 12 hours of
+sessions with 25 people, 6 with 50, 3 with 99. A Steward sees the month's use before starting.
+
+### Try a session with people (step 5d)
+
+The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real
+session: its board is thrown away at the end, and a test proposal is simply rejected.
+
+1. In a voice channel, a Steward starts the Activity and opens **Territory map**; two or three
+   R4s/R5s from different alliances and one member join it, at least one on a phone and one
+   on a computer.
+2. Steward: **Plan together** → Rounds, 1 pick a turn, a 2-minute timer → **Start session**.
+   Everyone should see the bar within a few seconds, and "N here" should count them all.
+3. Each alliance picks a square on its turn; a member and other alliances can't. Try **Skip
+   turn**, give a turn by tapping an alliance in the order, **Undo** and **Pause** / **Resume**.
+4. On a phone: turn it sideways, and try fullscreen both ways. Nothing should be hidden under
+   Discord's buttons at the top, and every button should be easy to tap.
+5. Look at **Live**, **My plan** and (R4/R5) **Alliance plan**, then back to **Session**.
+6. Steward: **Submit Plan**, then reject the proposal in Discord. **End session**.
+
+Note what looked wrong and on which device, with a screenshot if you can, for the next fixes.
+
 ## The Last Asylum Tracker key
 
 The name checks (and, later, the Top 4 Might snapshots) read alliances from the Last

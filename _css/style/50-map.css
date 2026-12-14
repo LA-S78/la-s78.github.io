@@ -658,12 +658,16 @@ svg #layer1 path:hover {
 }
 
 /* A Steward's toolbar has Submit Plan too (the board, as a proposal): the planner's own two
-   lines, Submit at the end of the first and "Change to" with the switch under it */
-#map-container.in-session.session-edit .map-controls {
-  flex-wrap: wrap;
-}
-#map-container.in-session.session-edit #planner-override-container {
-  flex: 1 1 100%;
+   lines, Submit at the end of the first and "Change to" with the switch under it. Not on
+   phones, where the bar is a column (88-toolbars.css): there 100% would mean the bar's
+   height, and in fullscreen "Change to" went into a second column, off the screen */
+@media (min-width: 600px) {
+  #map-container.in-session.session-edit .map-controls {
+    flex-wrap: wrap;
+  }
+  #map-container.in-session.session-edit #planner-override-container {
+    flex: 1 1 100%;
+  }
 }
 #map-container.in-session #btn-submit-proposal {
   white-space: nowrap;
@@ -1048,6 +1052,27 @@ button.map-session-chip {
 
   .map-session-meta .map-session-order {
     flex: 1 1 100%;
+  }
+}
+
+/* Phones and touch screens (step 5d): the bar's buttons, the order's chips (a Steward's way to
+   give a turn), "3 here" and "What happened" at least the site's standard control height, so
+   a finger can hit them (they were 19-25px) */
+@media (max-width: 639px), (pointer: coarse) {
+  .map-session-turn .draft-btn,
+  .map-session-meta .draft-btn,
+  .map-session-log summary {
+    min-height: var(--control-standard);
+  }
+
+  .map-session-meta .map-session-chip {
+    min-height: 30px;
+  }
+
+  .map-session-log summary {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 6px;
   }
 }
 
