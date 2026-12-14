@@ -570,17 +570,17 @@ svg #layer1 path:hover {
   font-size: 0.75rem;
 }
 
-/* During a session (js/map.js showBoard): the season, the views and the planner's own buttons
-   are locked, so they're hidden; a Steward keeps the "Change to" box */
+/* During a session (js/map.js showBoard): the season and the planner's own buttons are locked,
+   so they're hidden; the views stay, and Session / Live / My plan compares the board with the
+   live map and this device's plan; a Steward keeps the "Change to" box */
 #map-container.in-session .map-season-bar,
-#map-container.in-session .control-group.left > .control-label,
-#map-container.in-session .control-group.left > .segmented-control,
 #map-container.in-session .control-group.right,
-#map-container.in-session .planner-compare,
 #map-container.in-session #btn-discard-plan,
 #map-container.in-session #btn-share-plan,
 #map-container.in-session #plan-share-status,
-#map-container.in-session:not(.session-edit) #planner-override-container {
+#map-container.in-session:not(.session-edit) .override-label,
+#map-container.in-session:not(.session-edit) #alliance-override,
+#btn-plan-board[hidden] {
   display: none !important;
 }
 
@@ -599,6 +599,38 @@ svg #layer1 path:hover {
 @media (max-width: 639px) {
   .map-session-title strong {
     display: none;
+  }
+
+  /* Session / Live / My plan across the width, as for Stewards (under "Change to") */
+  #map-container.in-session #planner-override-container {
+    margin-left: 0; /* the bar is a column here (88-toolbars.css): no push to the right */
+    align-self: stretch;
+  }
+
+  #map-container.in-session .planner-compare {
+    flex: 1 1 100%;
+    display: flex;
+  }
+
+  #map-container.in-session .planner-compare .toggle-btn {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  /* Ten alliances in three rows at most */
+  .map-session-chip {
+    gap: 3px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+  }
+
+  .map-session-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .map-session-held {
+    font-size: 0.65rem;
   }
 
   .map-session-turn {

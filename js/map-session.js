@@ -28,6 +28,7 @@ import {
   cities,
   holdSquare,
   heldTerritory,
+  boardLooking,
 } from './map.js';
 import { launchQuery } from './activity-frame.js';
 
@@ -39,7 +40,9 @@ const esc = (s) =>
   );
 const ic = (name) => (window.uiIcon ? window.uiIcon(name, 'solo') : '');
 
-const OPEN_MS = 2500;
+const OPEN_MS = 2500; // Stewards, and officers whose alliance may pick now
+const SLOW_MS = 5000; // everyone else while a session runs (owner: half the checks)
+const MAX_SESSION_MS = 3 * 60 * 60 * 1000; // a session stops after 3 hours (owner: the limits)
 const QUIET_MS = 10000;
 const HERE_MS = 20000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -85,6 +88,10 @@ const state = {
   setup: false, // the Steward's rules form is open (before starting, or to change them)
   tickedFor: 0, // the deadline this page already said was up
   picking: false, // a pick on its way to the server
+  used: null, // this month's use of the store (Stewards, in the start form)
+  cap: 0,
+  full: false, // this month's allowance is used up: nothing more is asked
+  expired: false, // the session has run for 3 hours
 };
 
 function container() {
@@ -183,6 +190,12 @@ function cardAction() {
   const t = turnState();
   let html = '';
   if (square && state.board && t && !state.steward && state.me.officer) {
+    const look = boardLooking();
+    if (look && look !== 'board') {
+      html = `<span class="info-action-note">${esc(tm('session_look_pick'))}</span>`;
+      if (box.innerHTML !== html) box.innerHTML = html;
+      return;
+    }
     const mine =
       getCityOwner(square) === state.me.tag &&
       (state.pending[square] || state.board.changes?.[square]?.to === state.me.tag);
@@ -218,13 +231,24 @@ async function stewardAction(action, body = {}) {
 
 async function poll() {
   state.timer = null;
-  if (state.stopped || state.paused || document.hidden || !pass()) return;
+  if (state.stopped || state.paused || state.full || state.expired) return;
+  if (document.hidden || !pass()) return;
   if (Date.now() - state.lastInput > IDLE_MS && state.board) {
     state.paused = true;
     render();
     return;
   }
+  // A session stops after 3 hours (owner: limits); a Steward can still end it
+  if (state.board && Date.now() + state.clock - (state.board.at || Infinity) > MAX_SESSION_MS) {
+    state.expired = true;
+    render(true);
+    return;
+  }
   const query = { 'map-session': 'poll', instance, rev: String(state.rev) };
+  if (state.wantUsage) {
+    query.usage = '1';
+    state.wantUsage = false;
+  }
   state.pollsSinceHere += 1;
   const hereDue = state.board && Date.now() - state.lastHere >= HERE_MS;
   if (hereDue) {
@@ -251,6 +275,18 @@ async function poll() {
     state.steward = Boolean(j.steward);
     state.me = j.me || state.me;
     if (j.now) state.clock = j.now - Date.now();
+    if (j.used !== undefined) {
+      state.used = j.used;
+      state.cap = j.cap || 0;
+      showUse();
+      if (j.full) {
+        // This month's allowance is used up: nothing more is asked until the page is opened
+        // again next month
+        state.full = true;
+        render(true);
+        return;
+      }
+    }
     if (hereDue) {
       state.lastHere = Date.now();
       state.pollsSinceHere = 0;
@@ -279,10 +315,34 @@ async function poll() {
   schedule();
 }
 
+/** The month's use, in the start form if it's open (without redrawing what's being filled in). */
+function showUse() {
+  const form = container()?.querySelector('form[data-session-form="start"]');
+  if (!form || state.used === null || !state.cap) return;
+  let line = form.querySelector('.map-session-use');
+  if (!line) {
+    line = document.createElement('p');
+    line.className = 'map-session-hint map-session-use';
+    form.append(line);
+  }
+  line.textContent = tm('session_month_use', {
+    n: Math.min(100, Math.round((state.used / state.cap) * 100)),
+  });
+}
+
+/** Whether this page should check often: Stewards, and officers whose alliance may pick now. */
+function busy() {
+  const t = turnState();
+  if (state.steward) return true;
+  if (!t || t.done || !state.me.officer) return false;
+  return t.mode === 'free' || t.turn?.tag === state.me.tag;
+}
+
 function schedule(ms) {
   clearTimeout(state.timer);
-  if (state.stopped || state.paused) return;
-  state.timer = setTimeout(poll, ms ?? (state.board ? (state.lastHere ? OPEN_MS : 0) : QUIET_MS));
+  if (state.stopped || state.paused || state.full || state.expired) return;
+  const every = !state.board ? QUIET_MS : !state.lastHere ? 0 : busy() ? OPEN_MS : SLOW_MS;
+  state.timer = setTimeout(poll, ms ?? every);
 }
 
 function announce(text) {
@@ -335,6 +395,7 @@ async function end() {
     state.board = null;
     state.pending = {};
     state.rev = r.json.rev;
+    state.expired = false;
     applyBoard();
   }
   render(true);
@@ -379,6 +440,7 @@ function rulesForm(t, { starting }) {
       <button type="button" class="draft-btn" data-session="cancel">${esc(tm('session_cancel'))}</button>
     </div>
     <p class="map-session-hint">${esc(tm(starting ? 'session_rules_start_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
+    ${starting && state.used !== null && state.cap ? `<p class="map-session-hint map-session-use">${esc(tm('session_month_use', { n: Math.min(100, Math.round((state.used / state.cap) * 100)) }))}</p>` : ''}
   </form>`;
 }
 
@@ -445,7 +507,9 @@ function render(force = false) {
   const b = state.board;
   const t = b?.turn;
   let html;
-  if (!b) {
+  if (!b && state.full) {
+    html = `<div class="map-session-row"><span class="map-session-note">${esc(tm('session_month_full'))}</span></div>`;
+  } else if (!b) {
     html = state.setup
       ? rulesForm(null, { starting: true })
       : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('session_start_hint'))}</span></div>`;
@@ -483,7 +547,15 @@ function render(force = false) {
       (t.mode === 'free' || t.turn?.tag === state.me.tag);
     const season = tm(`season_${b.season}`);
     const about = `${tm('session_title', { season })} · ${tm('session_by', { name: b.by?.name || '' })}`;
-    const note = state.paused ? tm('session_paused') : state.failing ? tm('session_failed') : '';
+    const note = state.full
+      ? tm('session_month_full')
+      : state.expired
+        ? tm('session_too_long')
+        : state.paused
+          ? tm('session_paused')
+          : state.failing
+            ? tm('session_failed')
+            : '';
     // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
     // buttons; then the alliances, who's here and what happened
     html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
@@ -520,6 +592,11 @@ function onClick(e) {
   const what = btn.dataset.session;
   if (what === 'start' || what === 'rules') {
     state.setup = what === 'start' ? true : !state.setup;
+    if (what === 'start') {
+      // How much of the month is used, for the form (on the next check, at once)
+      state.wantUsage = true;
+      schedule(0);
+    }
     render(true);
     if (state.setup) container()?.querySelector('.map-session select')?.focus();
   } else if (what === 'cancel') {
@@ -574,6 +651,8 @@ function init() {
   });
   // The other season's map, drawn afresh in the same box: the bar goes back in
   document.addEventListener('map:restart', () => render(true));
+  // Session / Live / My plan (js/map.js): the card's Pick button only on the session's board
+  document.addEventListener('map:board-look', () => cardAction());
   setInterval(tick, 1000);
   schedule(0);
 }
