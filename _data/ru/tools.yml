@@ -1020,8 +1020,8 @@ map_planner:
   members_loading: Загрузка участников...
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
-  members_failed: 'Участники не могут быть отображены: {error}'
-  members_none: Нет совпадений
+  members_failed: 'Не удалось показать участников: {error}'
+  members_none: Участники не найдены
   member_coords: X {x} · Y {y}
   member_in: в {place}
   member_close: Закрыть
@@ -1034,11 +1034,11 @@ map_planner:
   nap_loading: Загрузка игроков NAP...
   nap_refreshing: Запрос данных по всем альянсам NAP...
   nap_count: "{n} игроков в {a} альянсах NAP"
-  nap_empty: 'Позиции еще не сохранены: нажмите «Обновить»'
+  nap_empty: 'Позиции еще не сохранены: обновите, чтобы загрузить их'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
-  nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос трекера на альянс)
-  nap_refresh_wait: 'Обновлено только что: снова через {minutes} мин'
+  nap_refresh_left: 'Осталось обновлений на сегодня: {left} из {max} (один запрос к трекеру на альянс)'
+  nap_refresh_wait: 'Обновлено только что: повтор через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
   server_loading_unknown: Загрузка карты их сервера...
   server_title: Сервер {server}
@@ -1047,17 +1047,17 @@ map_planner:
   server_members: "{n} участников [{tag}] {name}"
   server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
-  server_lookups: Использовано {used} из {max} запросов по альянсам сегодня
+  server_lookups: 'Использовано запросов к альянсам сегодня: {used} из {max}'
   server_note_no_alliance: Игрок не состоит в альянсе.
   server_note_alliance_not_found: Их альянс не найден на этом сервере.
-  server_note_no_tracker: Поиск альянсов сейчас недоступен.
-  server_note_lookups_used: 'Лимит запросов по альянсам на сегодня исчерпан: попробуйте завтра.'
+  server_note_no_tracker: Сейчас невозможно посмотреть данные альянсов.
+  server_note_lookups_used: 'Лимит запросов к альянсам на сегодня исчерпан: попробуйте завтра.'
   server_note_alliance_unavailable: 'Трекер не ответил: их альянс не отображается.'
-  server_same_map: Кто владеет территорией — неизвестно, поэтому карта показывает уровни.
+  server_same_map: Кто удерживает территорию, неизвестно, поэтому на карте показаны уровни.
   server_back: Назад к нашей карте
   spot_status: "{name} (в черном списке) на {x}, {y}"
   spot_hide: Скрыть
-  server_failed: 'Карта их сервера не может быть отображена: {error}'
+  server_failed: 'Не удалось показать карту их сервера: {error}'
   tag_ambiguous: "[{tag}] может относиться к нескольким альянсам ({options}). Введите тег точно, учитывая регистр."
   levels: Уровни
   alliances: Альянсы
@@ -1067,8 +1067,8 @@ map_planner:
   close_buff_summary: Закрыть сводку баффов
   planner_mode: Режим планировщика
   override_label: 'Изменить на:'
-  override_placeholder: НАПР. WLO
-  override_help: Введите тег для переопределения назначений. Оставьте пустым для цикличного выбора.
+  override_placeholder: Напр. WLO
+  override_help: Введите тег, чтобы переназначить владение. Оставьте пустым для смены.
   submit_plan: Отправить план
   compare_label: Сравнить план с текущей картой
   show_live: Живая карта
@@ -1078,36 +1078,36 @@ map_planner:
   discard_confirm: Отменить внесенные изменения ({n})? Это действие нельзя отменить.
   discard_ok: Отменить план
   share_plan: Поделиться планом
-  share_help: 'Ссылка на этот план: откроется с вашими изменениями в режиме планировщика.'
+  share_help: 'Ссылка на этот план: открывается с вашими изменениями в режиме планировщика.'
   alliance_plan: План альянса
-  alliance_plan_help: 'Собственный план вашего альянса: видят только R4 и R5'
+  alliance_plan_help: 'План вашего альянса: доступен только R4 и R5'
   alliance_plan_none: Для {tag} еще ничего не сохранено.
-  alliance_plan_saved: Сохранено {name}, {when}.
+  alliance_plan_saved: 'Сохранено: {name}, {when}.'
   alliance_plan_unsaved: Изменения еще не сохранены.
   alliance_plan_save: Сохранить для {tag}
   alliance_plan_save_short: Сохранить
   alliance_plan_undo: Отменить изменения
-  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к плану, сохраненному альянсом?
-  alliance_plan_failed: 'Не удалось выполнить: {error}'
-  alliance_plan_offline: нет подключения
-  alliance_plan_newer: "{name} сохранил план {tag} {when}, после того как вы его открыли. Перезаписать?"
-  alliance_plan_newer_note: "{name} сохранил более новый план {when}: отмените изменения, чтобы увидеть его."
+  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к сохраненному плану альянса?
+  alliance_plan_failed: 'Не удалось выполнить действие: {error}'
+  alliance_plan_offline: нет соединения
+  alliance_plan_newer: "{name} сохранил план {tag} в {when}, после того как вы его открыли. Перезаписать?"
+  alliance_plan_newer_note: "{name} сохранил более новый план в {when}: отмените изменения, чтобы увидеть его."
   alliance_plan_save_over: Перезаписать
   alliance_plan_done: Сохранено для {tag}.
-  share_copied: 'Ссылка скопирована: вставьте её в Discord или сообщение.'
+  share_copied: 'Ссылка скопирована: вставьте ее в Discord или в сообщение.'
   share_copy_prompt: Скопировать ссылку на план
   share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
   share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
   share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
-  share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
+  share_replace: Открыть этот общий план вместо вашего? Ваш план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
   share_nothing: Эта ссылка на план не вносит изменений в текущую карту.
   share_invalid: Не удалось прочитать ссылку на план.
   view_locked: Выключите режим планировщика, чтобы изменить вид
   plan_saved: Ваш план сохранен ({n} изменений). Включите режим планировщика, чтобы продолжить.
-  fullscreen: На весь экран
+  fullscreen: Полноэкранный режим
   toggle_fullscreen: Переключить полноэкранный режим
-  exit: Выход
+  exit: Выйти
   grain: Зерно
   timber: Древесина
   herbs: Травы
@@ -1117,14 +1117,14 @@ map_planner:
   level: Уровень {n}
   hover: Наведите курсор на территорию
   owner: 'Владелец:'
-  unclaimed: Ничья
+  unclaimed: Ничейная
   buff: 'Бафф:'
   none: Нет
   no_active_buff: Нет активных баффов
   drawer_title: Распределение баффов альянса
-  drawer_subtitle: Динамический подсчет на основе активной карты / назначений планировщика
-  no_claims: Ни один альянс сейчас не владеет территорией.
-  no_buffs: Активных баффов нет
+  drawer_subtitle: Динамический подсчет на основе карты / назначений планировщика
+  no_claims: Ни один альянс сейчас не удерживает территорию.
+  no_buffs: Нет назначенных активных баффов
   cities_one: "{n} город"
   cities_few: "{n} города"
   cities_other: "{n} городов"
@@ -1132,15 +1132,15 @@ map_planner:
   col_holdings: Владения
   col_buffs: Активные баффы
   buff_research_speed: Скорость исследований
-  buff_troop_training_speed: Скорость обучения войск
+  buff_troop_training_speed: Скорость подготовки войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Добыча зерна
+  buff_grain_output: Производство зерна
   buff_timber_gathering: Сбор древесины
-  buff_timber_output: Добыча древесины
+  buff_timber_output: Производство древесины
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Добыча трав
+  buff_herb_output: Производство трав
   buff_healing_speed: Скорость лечения
   buff_gathering_speed: Скорость сбора
   all_resources: Все ресурсы
@@ -1149,74 +1149,76 @@ map_planner:
   season_2: Сезон 2
   session_region: Совместное планирование
   session_start: Планировать вместе
-  session_start_hint: Запустить сессию планирования, которую увидит каждый в этой активности.
+  session_start_hint: Запустите сессию планирования, которую увидит каждый в этой активности.
   session_title: Совместное планирование · {season}
-  session_by: Начато {name}
+  session_by: 'Запущено: {name}'
   session_end: Завершить сессию
-  session_end_confirm: Завершить сессию планирования для всех? Доска будет удалена.
-  session_failed: Нет доступа к сессии. Повторная попытка…
+  session_end_confirm: Завершить сессию для всех? Доска планирования будет удалена.
+  session_failed: Не удалось связаться с сессией. Повторная попытка...
   session_paused: Приостановлено, пока вас не было.
   session_resume: Продолжить
   session_started: Сессия планирования запущена.
   session_ended: Сессия планирования завершена.
   session_taken: Клетка уже занята. Выберите свободную.
-  session_not_your_turn: Сейчас ход {tag}.
-  session_mode: Метод выбора альянсов
+  session_not_your_turn: Очередь {tag}.
+  session_mode: Как выбирают альянсы
   session_mode_rounds: Раунды
   session_mode_free: Свободный выбор
-  session_mode_steward: Решение управляющего
+  session_mode_steward: Решение стюарда
   session_per_turn: Выборов за ход
   session_max: Макс. клеток на альянс
-  session_no_limit: Без ограничений
+  session_no_limit: Без лимита
   session_timer: Таймер хода
   session_timer_off: Без таймера
-  session_seconds: "{n} секунд"
+  session_seconds: "{n} сек"
   session_minutes: "{n} мин"
   session_start_now: Начать сессию
   session_apply: Сохранить правила
   session_cancel: Отмена
-  session_rules_start_hint: Все участники видят доску {season}. Раунды идут в порядке ранга NAP; при выборе управляющего вы решаете, чей ход.
-  session_rules_hint: Новые правила вступят в силу со следующего хода. Уже выбранные клетки сохраняются.
+  session_rules_start_hint: Все участники этой активности видят доску {season}. Раунды проходят согласно рангу NAP, одинаково в каждом раунде; при выборе стюардом — вы сами решаете, чья очередь.
+  session_rules_hint: Новые правила вступают в силу со следующего хода. Уже выбранные клетки остаются.
   session_rules: Правила
   session_over: Все альянсы завершили выбор.
-  session_free_line: R4 и R5 любого альянса могут выбирать сейчас.
-  session_waiting_line: Ожидание управляющего для передачи хода.
-  session_your_turn: 'Ход вашего альянса: осталось выбрать {n}.'
-  session_turn_round: 'Раунд {round}: ход {tag}, осталось {n}.'
-  session_turn: Ход {tag}, осталось {n}.
-  session_order: Порядок хода
+  session_free_line: R4 и R5 любого альянса могут выбирать.
+  session_waiting_line: Ожидание стюарда для передачи хода.
+  session_your_turn: 'Очередь вашего альянса: осталось {n} выборов.'
+  session_turn_round: 'Раунд {round}: очередь {tag}, осталось {n}.'
+  session_turn: Очередь {tag}, осталось {n}.
+  session_order: Очередность хода
   session_give: Передать ход {tag}
   session_skip: Пропустить ход
   session_undo: Отменить
-  session_undo_help: Отменить последний выбор или изменение (повторите для предыдущего)
+  session_undo_help: Вернуть назад последний выбор или изменение
   session_hold: Пауза
   session_hold_help: Остановить выбор и таймер до возобновления
   session_hold_off: Возобновить
-  session_hold_off_help: Выбор возобновится с оставшимся временем
-  session_on_hold_line: Приостановлено управляющим.
-  session_on_hold_pick: Управляющий приостановил выбор.
-  session_log: Журнал событий ({n})
+  session_hold_off_help: Выбор продолжится, таймер продолжит отсчет
+  session_on_hold_line: Приостановлено стюардом.
+  session_on_hold_pick: Стюард приостановил выбор.
+  session_log: Что произошло ({n})
   session_log_pick: "{by} выбрал {square} для {tag}."
-  session_log_set: "{by} установил {square} для {tag}."
-  session_log_timeout: Время {tag} истекло.
+  session_log_set: "{by} назначил {square} для {tag}."
+  session_log_timeout: У {tag} закончилось время.
   session_log_skip: "{by} пропустил ход {tag}."
   session_log_undo: "{by} отменил выбор {tag} на {square}."
   session_log_pause: "{by} приостановил выбор."
   session_log_resume: "{by} возобновил выбор."
+  session_log_sent: "{by} отправил доску стюардам как предложение. Изменений: {n}."
   session_log_give: "{by} передал ход {tag}."
   session_log_settings: "{by} изменил правила ({mode})."
   session_pick_for: Выбрать для {tag}
   session_picked: Выбрано для {tag}.
-  session_at_most: У {tag} достигнут лимит клеток ({n}).
-  session_look_pick: Переключитесь на «Сессию», чтобы сделать выбор.
+  session_at_most: У {tag} достигнут максимум клеток ({n}).
+  session_look_pick: Переключитесь на Сессию, чтобы выбрать.
   session_here_count: "{n} здесь"
-  session_steward: Управляющий
-  session_month_use: 'В этом месяце: {n}% лимита бесплатного совместного планирования использовано.'
-  session_month_full: Лимит бесплатного совместного планирования на этот месяц исчерпан. Обновится 1-го числа.
-  session_too_long: Сессия длится более 3 часов и была остановлена. Управляющий может завершить её и начать новую.
-  no_changes: Изменения в черновике плана не обнаружены.
+  session_steward: Стюард
+  session_month_use: 'В этом месяце использовано: {n}% от бесплатного лимита на совместное планирование.'
+  session_month_full: Бесплатный лимит на совместное планирование в этом месяце исчерпан. Он обновится 1-го числа.
+  session_too_long: Сессия длилась 3 часа и была остановлена. Стюард может завершить ее и начать новую.
+  no_changes: Изменений в черновике плана не обнаружено.
   proposal_title: Отправить предложение по территории карты
-  proposal_title_s2: Отправить предложение по карте 2-го сезона
+  proposal_title_s2: Отправить предложение по карте 2 сезона
+  session_proposal_note: Из сессии планирования в активности Discord.
 proposals:
   title: Отправить предложение
   close: Закрыть
