@@ -1944,78 +1944,73 @@ season_pauses:
   fix_by: "{name} tarafından"
   fix_no_weeks: Şu anda düzeltilebilecek gelecek hafta yok.
 lantern:
-  page_title: Meşaleyi Yakılı Tut
-  ribbon: "[{tag}] {set} · İşaret fişeği seviyesi {level}"
+  page_title: Feneri Yanık Tut
+  ribbon: "[{tag}] {set} · Fener seviyesi {level}"
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
-  wlo_only: Meşaleyi Yakılı Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
-  loading: Meşale yakılıyor…
-  load_failed: İşaret fişeğine ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  loading: Fener yakılıyor…
+  load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen kıvılcımlar
   state_cold: Soğuk kül
-  roaring_bonus: Parlak şans ×2
+  roaring_bonus: Parlak eşya ihtimali ×2
   oil: "{n}% yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
   never_lit: Hiç yakılmadı
-  stoke: Körükle (+8%)
-  relight: Yeniden yak (+35%)
-  stoke_wait: Sıradaki körükleme {when}
-  brazier_label: 'Mangal: {state}, {n}% yağ. Körüklemek için dokunun.'
-  hint: Her {every} sürede bir körükle · Körükleme başına {chance}% düşme şansı
+  stoke_wait: Sıradaki besleme {when}
+  brazier_label: 'Mangal: {state}, {n}% yağ. Beslemek için dokun.'
   fact_next: Sonraki seviye
-  fact_next_value_one: "{n} körükleme içinde"
-  fact_next_value_other: "{n} körükleme içinde"
+  fact_next_value_one: "{n} beslemede"
+  fact_next_value_other: "{n} beslemede"
   fact_cold: Soğuyor
-  fact_last: Son körükleme
+  fact_last: Son besleme
   fact_last_value: "{name}, {when}"
   drop_heading: "{rarity} çıkartma!"
   drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Almak için dokun
-  drop_announce: İşaret fişeğinden bir çıkartma düştü. İlk alan ona sahip olur.
-  you_stoked: "{n}% yağ eklediniz. +{xp} XP"
-  you_relit: İşaret fişeğini yeniden yaktınız. +{xp} XP
-  beacon_up: İşaret fişeği {level}. seviyeye ulaştı!
-  you_dropped: 'Bir çıkartma düştü: başkası almadan önce siz alın!'
-  on_cooldown: Yakın zamanda körüklediniz. Sıradaki körükleme {when}.
-  claimed_new: "{name} ({rarity}) aldınız! Albümünüzde yeni. +{xp} XP"
-  claimed_dupe: "{name} ({rarity}) tekrar aldınız. +{xp} XP"
+  drop_announce: Fenerden bir çıkartma düştü. İlk alan ona sahip olur.
+  you_stoked: "{n}% yağ ekledin. +{xp} XP"
+  you_relit: Feneri yeniden yaktın. +{xp} XP
+  beacon_up: Fener {level} seviyesine ulaştı!
+  you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce al!'
+  claimed_new: "{name} ({rarity}) aldın! Albümünde yeni. +{xp} XP"
+  claimed_dupe: "{name} ({rarity}) tekrar aldın. +{xp} XP"
   shiny_word: Parlak
-  too_late: 'Çok geç: {name} aldı.'
-  too_late_nobody: 'Çok geç: bir başkası daha hızlıydı.'
-  level_up: "{level}. seviyeye ulaştınız!"
+  too_late: 'Çok geç: {name} kaptı.'
+  too_late_nobody: 'Çok geç: biri daha hızlıydı.'
+  level_up: "{level} seviyesine ulaştın!"
   failed: Bu işe yaramadı. Lütfen tekrar deneyin.
-  my_level: Seviyeniz
-  my_xp: "{next}. seviye için {into}/{need} XP"
+  my_level: Seviyen
+  my_xp: "{next} seviyesi için {into}/{need} XP"
   journal_title: "[{tag}] Saha günlüğü · {set}"
   collected: "{have}/{all} çıkartma toplandı · {shiny} Parlak"
   page_one: Sayfa I · Subaylar
   page_two: Sayfa II · Üyeler
   missing: "???"
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
   owned_count: "×{n}"
   shiny_count: "{n} Parlak"
   inspect_close: Kapat
-  inspect_have_one: "{n} kopyanız var"
-  inspect_have_other: "{n} kopyanız var"
+  inspect_have_one: "{n} kopyan var"
+  inspect_have_other: "{n} kopyan var"
   rank_r5: İttifak lideri (R5)
   test_title: Test paneli
-  test_note: 'Sadece test sitesindeki görevliler içindir: herkes için test oyununu değiştirir. Asla canlı sitede değildir.'
+  test_note: 'Yalnızca test sitesindeki yöneticiler: herkes için test oyununu değiştirir. Asla canlı sitede kullanılmaz.'
   test_drop: Çıkartma düşür
   test_drop_shiny: Parlak çıkartma düşür
-  test_cooldown: Bekleme süremi bitir
   test_oil: Yağ {n}%
-  test_level_down: İşaret fişeği seviyesi −1
-  test_level_up: İşaret fişeği seviyesi +1
+  test_level_down: Fener seviyesi −1
+  test_level_up: Fener seviyesi +1
   test_wipe: Test oyununu sıfırla
-  test_wipe_confirm: Test oyununu herkes için sıfırlansın mı? Test sitesindeki tüm albümler, XP ve bekleme süreleri silinecektir.
+  test_wipe_confirm: Test oyunu herkes için sıfırlansın mı? Test sitesindeki tüm albümler, XP ve bekleme süreleri silinecektir.
   test_done: Test değişikliği yapıldı.
 activity:
   page_title: Discord Portalı

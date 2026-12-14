@@ -2,7 +2,7 @@
 // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md, step L2): WLO's beacon and
 // sticker album, in the Discord Activity and on the website. The game is the one in Discord
 // (api/_lantern_page.js through /api/dashboard): the same beacon, and the player's own
-// cooldown, XP and album.
+// XP and album (the cooldown is shared by everyone).
 //
 // - The beacon is checked every 30 seconds while the page is in view (not while it's hidden),
 //   and after every stoke or claim. Between checks the oil burns down here, from the server's
@@ -133,16 +133,22 @@ function tick() {
   } else $('ln-burn').textContent = fuel > 0 ? '' : t('never_lit');
   $('ln-cold').textContent = fuel > 0 ? relative(serverNow() + fuel / b.burn) : t(`state_cold`);
   $('ln-brazier').setAttribute('aria-label', t('brazier_label', { state: t(`state_${now}`), n }));
-  // The button: stoke, or when the player can again
-  const wait = d.me.cooldownUntil && d.me.cooldownUntil > serverNow();
+  // The button: stoke, or when the next stoke opens (one cooldown for everyone, and never the
+  // same player twice in a row, unless the beacon has gone cold)
+  const lit = fuel > 0;
+  const until = lit && b.next > serverNow() ? b.next : 0;
+  const twice = lit && Boolean(b.last?.mine);
+  const wait = Boolean(until) || twice;
   const stokeBtn = $('ln-stoke');
   stokeBtn.disabled = Boolean(wait) || state.busy;
   $('ln-brazier').disabled = Boolean(wait) || state.busy;
-  $('ln-stoke-text').textContent = wait
-    ? t('stoke_wait', { when: relative(d.me.cooldownUntil) })
-    : fuel > 0
-      ? t('stoke')
-      : t('relight');
+  $('ln-stoke-text').textContent = until
+    ? t('stoke_wait', { when: relative(until) })
+    : twice
+      ? t('stoke_others')
+      : lit
+        ? t('stoke_now', { n: b.stokeFuel })
+        : t('relight_now', { n: b.relightFuel });
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
       name: b.last.name,
@@ -165,7 +171,7 @@ function draw() {
   $('ln-last').textContent = b.last
     ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
     : '—';
-  $('ln-hint').textContent = t('hint', {
+  $('ln-hint').textContent = t('hint_shared', {
     every: length(b.cooldown),
     chance: Math.round(b.dropChance * 1000) / 10,
   });
@@ -281,7 +287,8 @@ async function act(action) {
     take(json);
     const r = json.result || {};
     if (action === 'stoke') {
-      if (r.onCooldown) say([t('on_cooldown', { when: relative(json.me.cooldownUntil) })]);
+      if (r.wait === 'twice') say([t('wait_twice')]);
+      else if (r.wait) say([t('wait_cooldown', { when: relative(r.until) })]);
       else {
         flare();
         say(
@@ -298,7 +305,7 @@ async function act(action) {
       say([r.lastClaim ? t('too_late', { name: r.lastClaim.name }) : t('too_late_nobody')]);
     } else {
       const s = json.stickers.find((x) => x.id === r.sticker);
-      const rarity = `${rarityName(s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
+      const rarity = `${rarityName(r.rarity || s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
       say(
         [
           t(r.duplicate ? 'claimed_dupe' : 'claimed_new', {
@@ -338,7 +345,14 @@ async function test(btn) {
     });
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     take(json);
-    say([t('test_done')], 'ok');
+    const r = json.result || {};
+    if (what === 'rarity') {
+      const n = Object.keys(r.rarity?.might || {}).length;
+      say(
+        [r.rarity ? t('test_rarity_done', { n }) : t('test_rarity_none')],
+        r.rarity ? 'ok' : 'bad',
+      );
+    } else say([t('test_done')], 'ok');
   } catch {
     say([t('failed')], 'bad');
   } finally {

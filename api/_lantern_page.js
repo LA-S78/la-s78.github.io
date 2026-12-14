@@ -12,7 +12,7 @@
 //
 // Who may play: WLO members signed in (the alliance in their login pass, read before the Gist
 // so the page's checks stay cheap) and Stewards. The player is their Discord account, so the
-// page and Discord share one cooldown, one album and one XP. After a stoke or claim, the
+// page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
 import {
@@ -20,6 +20,8 @@ import {
   burnPerMs,
   claim,
   coldAt,
+  currentStickers,
+  dropRarity,
   dailyCopy,
   cooldownMs,
   dropChance,
@@ -28,16 +30,16 @@ import {
   readBeacon,
   readPlayer,
   stoke,
-  lanternPrefix,
   stokesFor,
+  RELIGHT_FUEL,
+  STOKE_FUEL,
   testAllowed,
   testChange,
   ROARING,
 } from './_lantern.js';
-import { LANTERN_SET, STICKERS } from './_lantern_stickers.js';
+import { LANTERN_SET } from './_lantern_stickers.js';
 import { getWaitUntil } from './_after_response.js';
 import { refreshPost } from './_bot_lantern.js';
-import { store } from './_map_session.js';
 import { say } from './_messages.js';
 
 export function isLanternRequest(req) {
@@ -52,9 +54,8 @@ export const mayPlay = (session, steward) =>
   steward || String(session?.alliance || '').toUpperCase() === LANTERN_SET.alliance;
 
 /** The beacon as the page gets it (the page burns the oil down itself between checks). */
-function beaconView(b, now) {
+function beaconView(b, uid, now) {
   const fuel = fuelAt(b, now);
-  const sticker = b.drop ? STICKERS.find((s) => s.id === b.drop.sticker) : null;
   return {
     fuel,
     burn: fuel > 0 ? burnPerMs(b.level) : 0,
@@ -68,10 +69,18 @@ function beaconView(b, now) {
     coldAt: coldAt(b, now),
     coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnPerMs(b.level),
     litSince: fuel > 0 ? b.litSince : null,
-    last: b.last,
+    // The shared cooldown: nobody stokes before `next`, and the last stoker waits for someone
+    // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.
+    next: b.next || 0,
+    last: b.last
+      ? { name: b.last.name, at: b.last.at, mine: Boolean(uid) && b.last.uid === uid }
+      : null,
+    stokeFuel: STOKE_FUEL,
+    relightFuel: RELIGHT_FUEL,
     roaring: ROARING,
     // A waiting drop shows its rarity, not who it is (as in Discord)
-    drop: b.drop ? { rarity: sticker?.rarity || 'common', shiny: Boolean(b.drop.shiny) } : null,
+    // (the rarity it fell with: rarities follow might and can change from day to day)
+    drop: b.drop ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
     lastClaim: b.lastClaim
       ? {
           name: b.lastClaim.name,
@@ -83,30 +92,25 @@ function beaconView(b, now) {
   };
 }
 
-/** The player's cooldown: when it ends (ms), or 0. */
-async function cooldownUntil(uid, now) {
-  const [ttl] = await store([['PTTL', `${lanternPrefix()}cd:${uid}`]]);
-  return Number(ttl) > 0 ? now + Number(ttl) : 0;
-}
-
 async function view(uid, { test = false } = {}, now = Date.now()) {
-  const [{ beacon }, me, until] = await Promise.all([
+  const [{ beacon }, me, stickers] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
-    cooldownUntil(uid, now),
+    currentStickers(),
   ]);
   return {
     now,
     set: LANTERN_SET,
-    stickers: STICKERS.map(({ id, name, rank, rarity, image }) => ({
+    // Rank is the sticker's type; rarity is today's, from might (api/_lantern_rarity.js)
+    stickers: stickers.map(({ id, name, rank, rarity, image }) => ({
       id,
       name,
       rank,
       rarity,
       image: image !== false,
     })),
-    beacon: beaconView(beacon, now),
-    me: { ...me, cooldownUntil: until },
+    beacon: beaconView(beacon, uid, now),
+    me,
     ...(test ? { test: true } : {}),
   };
 }
@@ -138,9 +142,7 @@ export async function lanternPage(req, res, { session, steward }) {
     const action = String(req.body?.action || '');
     if (action === 'lantern-stoke') {
       const out = await stoke({ uid, name });
-      if (!out.beacon) {
-        return answer({ result: { onCooldown: true } });
-      }
+      if (out.wait) return answer({ result: { wait: out.wait, until: out.until } });
       await refreshDiscord(req);
       const { beacon: _b, ...result } = out;
       return answer({ result });
@@ -156,7 +158,7 @@ export async function lanternPage(req, res, { session, steward }) {
     if (action === 'lantern-test') {
       if (!test) return res.status(403).json({ error: say('api_lantern.test_denied') });
       const what = String(req.body?.what || '');
-      const out = await testChange(what, { uid, value: req.body?.value });
+      const out = await testChange(what, { value: req.body?.value });
       await refreshDiscord(req);
       return answer({ result: { test: what, ...out } });
     }

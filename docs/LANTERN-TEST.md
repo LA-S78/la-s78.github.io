@@ -6,8 +6,8 @@ A checklist for trying the game with a few WLO players before it's announced (st
 There are two places to test:
 
 - **The test site, dev.la-s78.app/lantern.html.** Its own game, apart from the live one, with
-  the **Test panel** for Stewards (under the beacon): drop a sticker or a Shiny, end your
-  cooldown, set the oil, change the beacon's level, wipe the test game. Discord's buttons
+  the **Test panel** for Stewards (under the beacon): drop a sticker or a Shiny, end the
+  cooldown, set the oil, change the beacon's level, work out rarities, wipe the test game. Discord's buttons
   don't reach the test site, so test the page here.
 - **The live site and WLO's Discord.** The real game. Use it for what only Discord shows
   (the message, the buttons, the private replies), then wipe it before the start:
@@ -17,8 +17,13 @@ There are two places to test:
 
 - [ ] Open dev.la-s78.app, sign in, open **Keep the Lantern Lit** from the account card.
 - [ ] The beacon is cold. Tap the brazier: "You relit the beacon. +25 XP", then a countdown on
-      the button.
-- [ ] Test panel: **End my cooldown**, stoke again: "+8%".
+      the button (the cooldown is shared: everyone waits).
+- [ ] Test panel: **End the cooldown**, stoke again: "+12%". (The panel's button also lets the
+      last stoker go again; for players, the next stoke must be someone else's.)
+- [ ] Without the panel, once the countdown ends: the button says "Someone else's turn".
+- [ ] **Work out rarities now**: on the test site it says the tracker didn't answer (the test
+      site doesn't use the tracker unless `TRACKER_ON_TEST` is on in Vercel's Preview
+      settings). On the live site it happens by itself once a day.
 - [ ] **Oil 95%**: Roaring flame, the "Shiny odds ×2" pill, embers rising.
 - [ ] **Oil 30%**, then **Oil 0%**: Smoldering, then Cold ash, with the right brazier picture.
 - [ ] **Drop a Shiny**: the sticker floats by the brazier. Tap it: claimed, the album shows it
@@ -44,8 +49,10 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] Does the brazier move in the Discord message, or is it a still picture? (Discord shows
       animated WebP in some places, not all.) Note it for L4.
 - [ ] Each player presses **Stoke**: only they see the reply; the message updates for everyone.
-- [ ] One stokes on the page (Activity or website) and another in Discord: same beacon, and
-      each one's cooldown counts for both.
+- [ ] One stokes on the page (Activity or website) and another in Discord: same beacon, same
+      shared cooldown. The same player can't stoke twice in a row (told to wait for someone
+      else), but can relight it if it has gone cold.
+- [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
 - [ ] **My album** and `/lantern` show each player their own stickers.
 - [ ] Over a day or two: is the cooldown about right? Does the beacon go cold too fast or too
@@ -54,6 +61,7 @@ Pick 3 to 5 players, ideally in different time zones.
 
 ## 4. Before the start (L4)
 
-- [ ] Rarities and ranks agreed (`api/_lantern_stickers.js`), and JJosh's picture added.
+- [ ] Ranks agreed (`api/_lantern_stickers.js`), and JJosh's picture added. (Rarities now
+      follow might; the file's are only used for a player the tracker doesn't list.)
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).

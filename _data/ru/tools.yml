@@ -1963,51 +1963,47 @@ season_pauses:
   fix_by: от {name}
   fix_no_weeks: Сейчас нельзя исправить предстоящие недели.
 lantern:
-  page_title: Поддерживайте огонь
+  page_title: Поддерживать пламя маяка
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: Поддерживайте огонь — игра WLO. Войдите как участник WLO, чтобы играть.
-  loading: Разжигаем огонь…
+  wlo_only: "«Поддерживать пламя маяка» — игра для участников WLO. Войдите как участник WLO, чтобы играть."
+  loading: Зажигаем маяк…
   load_failed: Не удалось связаться с маяком. Повторная попытка через мгновение.
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс на блестящий ×2
+  roaring_bonus: Шанс блестящего ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит уже {time}
   cold_for: Остыл {time} назад
-  never_lit: Никогда не горел
-  stoke: Подбросить (+8%)
-  relight: Зажечь (+35%)
+  never_lit: Ни разу не зажигался
   stoke_wait: Следующая подпитка {when}
-  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
-  hint: Подпитывайте каждые {every} · {chance}% шанс выпадения при подпитке
+  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить масла.'
   fact_next: Следующий уровень
   fact_next_value_one: через {n} подпитку
   fact_next_value_few: через {n} подпитки
   fact_next_value_other: через {n} подпиток
-  fact_cold: Остывает через
+  fact_cold: Остывает
   fact_last: Последняя подпитка
   fact_last_value: "{name}, {when}"
-  drop_heading: Наклейка {rarity}!
-  drop_heading_shiny: Блестящая наклейка {rarity}!
+  drop_heading: "{rarity} наклейка!"
+  drop_heading_shiny: Блестящая {rarity} наклейка!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: Из маяка выпала наклейка. Кто первый забрал — тот и получил.
+  drop_announce: Из маяка выпала наклейка. Кто первый забрал, тот и получил.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
   you_relit: Вы зажгли маяк. +{xp} ОП
   beacon_up: Маяк достиг уровня {level}!
-  you_dropped: 'Выпала наклейка: успейте забрать, пока это не сделал кто-то другой!'
-  on_cooldown: Вы недавно подпитывали маяк. Следующая подпитка {when}.
+  you_dropped: 'Выпала наклейка: заберите её, пока это не сделал кто-то другой!'
   claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
-  shiny_word: Блестящий
-  too_late: 'Поздно: {name} уже забрал её.'
+  shiny_word: Блестящая
+  too_late: 'Поздно: {name} забрал её.'
   too_late_nobody: 'Поздно: кто-то оказался быстрее.'
   level_up: Вы достигли уровня {level}!
-  failed: Что-то пошло не так. Попробуйте ещё раз.
+  failed: Что-то пошло не так. Пожалуйста, попробуйте снова.
   my_level: Ваш уровень
   my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
@@ -2028,16 +2024,15 @@ lantern:
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
   test_title: Тестовая панель
-  test_note: 'Только для смотрителей на тестовом сайте: изменения применяются ко всей тестовой игре. Никогда не на основном сайте.'
+  test_note: 'Только для администраторов тестовой площадки: изменения применяются ко всей тестовой игре. Не влияет на основной сайт.'
   test_drop: Выбросить наклейку
   test_drop_shiny: Выбросить Блестящую
-  test_cooldown: Сбросить кулдаун
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1
-  test_wipe: Стереть тестовую игру
-  test_wipe_confirm: Стереть тестовую игру для всех? Все альбомы, ОП и кулдауны на тестовом сайте будут удалены.
-  test_done: Тестовое изменение внесено.
+  test_wipe: Очистить тестовую игру
+  test_wipe_confirm: Очистить тестовую игру для всех? Все альбомы, ОП и откаты на тестовом сайте будут удалены.
+  test_done: Изменения внесены.
 activity:
   page_title: Discord Портал
   sub_steward: Портал управляющего

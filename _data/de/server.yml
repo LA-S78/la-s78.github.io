@@ -117,10 +117,10 @@ map_session:
   waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit ist das Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
+  wlo_only: 'Keep the Lantern Lit ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
   not_ready: Das Spiel ist auf dieser Seite noch nicht eingerichtet.
   unknown: Unbekannte Aktion.
-  failed: Das Leuchtfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
+  failed: Das Signalfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
   test_denied: Das Test-Panel ist nur für Stewards auf der Testseite verfügbar.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
@@ -358,25 +358,24 @@ bot_map:
   season_2: Saison 2
 bot_lantern:
   title: Keep the Lantern Lit · [{tag}]
-  state_roaring: Tosende Flamme
+  state_roaring: Brüllende Flamme
   state_steady: Stetige Flamme
-  state_smoldering: Glimmende Glut
+  state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line: Leuchtfeuer-Stufe {level} · stochern alle {every}
-  next_level: "{n} weitere Stocherversuche bis Stufe {level}"
-  cold_at: Erlischt {when}
-  cold_since: Erloschen {when}. Das nächste Stochern entfacht es neu.
+  next_level: "{n} weitere Anheizvorgänge bis Stufe {level}"
+  cold_at: Wird kalt {when}
+  cold_since: Seit {when} kalt. Das nächste Anheizen entzündet es wieder.
   burning_since: Brennt seit {when}
-  last: Zuletzt gestochert von **{name}** {when}
-  roaring_bonus: 'Tosend: doppelte Shiny-Wahrscheinlichkeit!'
-  drop_fell: "✨ Ein Sticker flatterte aus der Glut: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
-  drop_fell_shiny: "🌟 Ein **Shiny**-Sticker flatterte aus der Glut: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
-  footer: Stochere ab und zu darin, um es am Brennen zu halten. Sticker fallen aus der Glut.
-  btn_stoke: Stochern
+  last: Zuletzt angeheizt von **{name}** {when}
+  roaring_bonus: 'Brüllend: doppelte Shiny-Wahrscheinlichkeit!'
+  drop_fell: "✨ Ein Aufkleber flatterte aus der Asche: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  drop_fell_shiny: "🌟 Ein **Shiny**-Aufkleber flatterte aus der Asche: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  footer: Heize es ab und zu an, um es brennen zu lassen. Aufkleber fallen aus der Asche.
+  btn_stoke: Anheizen
   btn_claim: Beanspruchen
   btn_album: Mein Album
-  btn_page: Tagebuch öffnen
+  btn_page: Journal öffnen
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -386,36 +385,33 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Leuchtfeuer gestochert: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast das Leuchtfeuer neu entfacht: {fuel}% Öl. +{xp} XP."
-  beacon_level_up: "🎉 Das Leuchtfeuer hat Stufe {level} erreicht: Jeder kann jetzt alle {every} stochern und es brennt länger."
-  you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke: 'Dein nächstes Stochern: {when}.'
-  cooldown: "⏳ Du hast vor Kurzem gestochert. Dein nächstes Stochern: {when}."
+  stoked: "🔥 Du hast das Signalfeuer angeheizt: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Signalfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
+  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
-  nothing_to_claim: Es wartet gerade kein Sticker. Stochere im Leuchtfeuer und vielleicht fällt einer heraus.
+  nothing_to_claim: Aktuell wartet kein Aufkleber. Heize das Signalfeuer an, dann könnte einer herausfallen.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldtagebuch · [{tag}] {set}"
+  album_title: "{name}s Feldjournal · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    Gesammelt **{have}/{total}** Sticker · **{shiny}** Shiny
+    Gesammelt **{have}/{total}** Aufkleber · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Noch keine Sticker: Stochere im Leuchtfeuer und beanspruche, was herausfällt.'
+  album_empty: 'Noch keine Aufkleber: Heize das Signalfeuer an und beanspruche, was herausfällt.'
   wlo_only: Keep the Lantern Lit wird auf dem Discord-Server von WLO gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Etwas ist beim Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
+  failed: Etwas ist mit dem Signalfeuer schiefgelaufen. Versuche es in einem Moment erneut.
   post_denied: Nur R5s und Stewards können die Spielnachricht posten.
-  posted: Die Spielnachricht ist jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
-  posted_pinned: ", angeheftet"
+  posted: Die Spielnachricht ist jetzt in diesem Kanal{pinned}. Alte Nachrichten wurden entfernt.
+  posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  wipe_ask: Keep the Lantern Lit für alle zurücksetzen? Das Leuchtfeuer kehrt auf Stufe 1 zurück und erlischt; alle XP, Sticker und Abklingzeiten jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt, wo sie ist.
-  btn_wipe: Alles zurücksetzen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden geleert und das Leuchtfeuer startet wieder von Kalt.
-  post_failed: 'Der Bot konnte hier nicht posten. Er benötigt die Berechtigungen: Kanal ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzuheften).'
+  wipe_ask: Keep the Lantern Lit für alle zurücksetzen? Das Signalfeuer kehrt auf Stufe 1 zurück und wird kalt. Die XP, Aufkleber und Abklingzeiten aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist.
+  btn_wipe: Alles löschen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Signalfeuer startet wieder bei kalt.
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt Berechtigungen für Kanäle ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."
