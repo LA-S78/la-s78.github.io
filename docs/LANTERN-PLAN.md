@@ -1,0 +1,186 @@
+# Keep the Lantern Lit: plan
+
+Status: **draft, for the owner to agree (2026-12-14).** A small game for WLO, first
+mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
+turns it into a real, shared game on the site's own stack, in small steps like the planning
+board's.
+
+## The game
+
+WLO keeps a beacon lit together. Its oil burns down slowly; anyone in WLO can **stoke** it now
+and then to top it up. A stoke sometimes shakes loose a **sticker** of a WLO player, which
+anyone can **claim**: the first to press Claim gets it (owner, 2026-12-14: no countdown, no
+fake rivals). Stickers fill each player's **album** (the field journal), and stoking and
+claiming earn **XP** towards a level.
+
+### Decided by the owner (2026-12-14)
+
+- **WLO only** to start. Other alliances later, if they agree and send their own stickers.
+- **Sticker pictures** come from in-game avatars: nothing private.
+- **Drops:** first to grab wins. No 8-second race, no rivals snatching.
+- **Private replies:** whoever stokes or claims is told, privately, what they got: the
+  sticker, or the XP for stoking.
+- **XP and levels:** added (they weren't in the mock-up).
+- **Where:** a message in Discord with Stoke, Claim and Album buttons; the album in the
+  Activity too; the website as well where there's a good place for it.
+- **Sticker XP** scales with rarity (owner, 2026-12-14).
+- **The cooldown** between stokes starts very short and grows with the beacon's level; the burn
+  rate follows it, so the beacon is easy to keep lit but still needs attention, and 100% is
+  reachable with moderate effort, never round the clock (owner, 2026-12-14).
+- **The channel:** WLO's "🗨️・general" (owner, 2026-12-14).
+- **The pictures:** the brazier's four animated pictures and the five avatars are taken from the
+  mock-up itself (they were written into it).
+- **The look:** the site's own style first. Keep what fits from the mock-up, change what
+  doesn't (below).
+- The mock-up's placeholder sticker ("Everyone's…") never goes live.
+
+## Proposed rules (numbers to agree)
+
+| | Proposal | Why |
+|---|---|---|
+| A stoke | +8% oil; from cold, a relight gives +35% | As in the mock-up |
+| Stoke cooldown | 1 minute at beacon level 1, ×1.5 each level, at most 4 hours (reached at level 15) | Starts quick and lively; becomes a few times a day once the beacon is established (owner) |
+| Oil burns down | full to cold in 15 cooldowns: 15 minutes at level 1, about 10 hours at level 10, 60 hours from level 15 | Tied to the cooldown, so the effort needed is the same at every level (below) |
+| Beacon level | goes up with stokes from anyone in WLO: level *n* → *n*+1 takes 10 × *n* stokes | The first levels come in the first hour or so; level 15 after about 1,000 stokes |
+| Drop chance | 28% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 2% | Otherwise the quick early levels would shower stickers and the set would be complete in an hour |
+| Waiting drops | one at a time; it waits until someone claims it | First to grab wins. A stoke while one is waiting adds oil but drops nothing new |
+| Rarity | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% | As in the mock-up |
+| Shiny | 5%, or 10% while the oil is 90% or more | As in the mock-up: a reason to keep it roaring |
+| XP for stoking | 10 at the 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 1; relight from cold 25 | Same reason: XP from stoking every minute early on would dwarf everything after |
+| XP for stickers | in proportion to rarity: Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | The rarer the sticker, the more it's worth (owner). Each rarity adds the same to the average (about 25 XP a sticker) |
+| Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly, later ones slower |
+
+**How much effort it takes.** Each stoke adds 8%, and the beacon loses about 6.7% per cooldown
+(100% over 15 cooldowns). So at any level:
+
+- **One player** stoking whenever they can just about holds it steady (creeping up slowly).
+- **Two or three players** stoking whenever they can bring it up to 100% within a few cooldowns,
+  and the Roaring bonus (90% and over, double Shiny odds) with them.
+- **Nobody** for 15 cooldowns: it goes cold, and the next stoke relights it at 35%.
+
+Once established (level 15), that's everyone in WLO stoking a few times a day between them,
+spread over their time zones; the beacon lasts two and a half days on a full tank.
+
+| Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
+|---|---|---|---|---|---|
+| 1 | 1 min | 15 min | 0 | 2% | 1 |
+| 5 | 5 min | 1.3 h | 100 | 2% | 1 |
+| 8 | 17 min | 4.3 h | 280 | 2% | 1 |
+| 10 | 38 min | 9.6 h | 450 | 4.5% | 2 |
+| 12 | 1.4 h | 21.6 h | 660 | 10% | 4 |
+| 14 | 3.2 h | 48.7 h | 910 | 23% | 8 |
+| 15 and up | 4 h | 60 h | 1,050 | 28% | 10 |
+
+Levels after 15 change nothing but the number: a record of WLO's effort.
+
+The beacon doesn't lose levels when it goes cold (friendlier); losing one could be added later
+for more tension.
+
+The oil isn't burned by a timer running somewhere: like the planning board's turns, it's worked
+out from the time of the last stoke whenever someone looks. No scheduled job is needed.
+
+**Duplicates** ("Ember Dust" in the mock-up) give XP only, for now. Something to spend dust on
+can come later if wanted.
+
+## Where it shows
+
+- **Discord, WLO's server:** one bot message in "🗨️・general" (owner), pinned. It's posted
+  by an R5 or Steward running `/lantern post` in the channel, so no channel ID is written in the
+  code, and moving it later is the same command elsewhere. A busy channel buries it, so
+  `/lantern` anywhere also gives the Stoke, Claim and Album buttons privately, and `/lantern
+  post` again moves the message to the bottom (removing the old one). It shows
+  the beacon (its picture for the current state: roaring, steady, smoldering, cold), the oil, who
+  stoked last and how long it has burned. Buttons:
+  - **Stoke**
+  - **Claim**, only while a drop is waiting
+  - **My album**
+  - **Open in Discord** (the Activity)
+
+  Each press edits the message in place, so the channel doesn't fill up. The replies only the
+  presser sees ("You claimed Scotty, Epic! +30 XP, level 4") are Discord's private
+  ("ephemeral") replies in the channel. They're not DMs, which fail for anyone with DMs
+  closed, and they keep the channel clean.
+- **`/lantern`:** your album and level, privately. For R5s and Stewards, also a way to post the
+  game's message in a channel.
+- **The Activity:** a **Lantern** tile for WLO members, with the beacon (tap to stoke, tap a drop
+  to claim) and the album as the open book.
+- **The website:** the same page, opened from the WLO alliance page, for WLO members signed in.
+  The Activity and the website share pages already (as the planning board does), so this is
+  one page shown in both.
+
+Who can play: WLO members only. In Discord, by being on WLO's server; on the site, by the
+signed-in alliance being WLO.
+
+## The look: what to keep, what to change
+
+**Keep**
+
+- The brazier art and its four states, with the embers rising over it (and none for people
+  who ask their device for less motion, as the mock-up already does).
+- The album as an open field journal, two pages, with the silhouettes of stickers not yet found.
+- The oil bar, the state badge, the R5 crown and the rarity pills.
+
+**Change**
+
+- **Colours and type:** the site's own (its themes, header font and buttons) instead of the
+  mock-up's copied set, so the game follows the site's theme switch. The mock-up's own theme
+  buttons go.
+- **The "Discord message" panel:** goes from the page. The real message is in Discord.
+- **The test buttons** (Force Drop, Force Shiny, Reset Cooldown, ± Embers): gone for players.
+  On dev.la-s78.app, a small Steward-only test panel instead.
+- **Emojis in the page** (🔥 ✨ 🌟): the site's line icons. Discord messages keep their emojis,
+  as everywhere else on the site.
+- **Pictures:** separate files the browser keeps (already extracted from the mock-up: the four
+  braziers 330×391, animated, 130–270 KB each; the avatars 13–30 KB), instead of being written into the page (they
+  are 1.25 MB of the mock-up's 1.3 MB, downloaded again on every visit). Smaller sizes for
+  phones.
+- **Wording:** "Burn time" becomes real (how long since the beacon was last cold).
+- **Accessibility:** the page lets people zoom (the mock-up blocks it). The buttons are real
+  buttons with labels, and the drop is announced to screen readers.
+
+## How it's built
+
+- **Game state** on the server, in the same Redis store as the planning board:
+  - the beacon (oil, last stoke, who);
+  - each player's cooldown (expiring by itself);
+  - the waiting drop;
+  - each player's album and XP.
+
+  Claiming is a single "take it if nobody has" step in the store, so two people pressing at
+  once can't both get it. Albums are copied to the Gist daily, so players' collections are
+  never lost.
+- **No new Vercel function** (the plan allows 12, 10 are used): Discord's buttons go through the
+  bot's endpoint (`api/interactions.js`, a new `_bot_lantern.js`), and the pages through
+  `/api/dashboard?lantern=…`.
+- **Stickers** listed in one data file (name, rank, rarity, picture), so adding a player is one
+  line and a picture. Pictures in `images/lantern/`.
+- **Text** in English, translated by the bot into the site's languages like everything else.
+- **Cost:** a stoke or claim is a few store commands and one message edit. WLO playing a lot (a
+  few hundred actions a day) is a small share of the free store allowance the board also
+  uses. The monthly use shown to Stewards covers both.
+
+## The steps
+
+Each step is its own pull request, tested with Playwright and node tests, as before.
+
+1. **L1. The game on the server and in Discord.** The rules above, the bot's message with
+   Stoke, Claim and My album, the private replies, XP and levels, and `/lantern`. Album as
+   text at first.
+2. **L2. The page.** The beacon and the album as the open book, in the site's style, in the
+   Activity (a Lantern tile) and on the website (from the WLO alliance page).
+3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album
+   copy, and a test with a few WLO players on dev.
+   Whether Discord animates the brazier in its message (it shows animated WebP in some places,
+   not all) is checked in L1; if not, the message uses a still frame, and the Activity and the
+   website keep the animation.
+4. **L4. Live.** The message posted in WLO's channel.
+
+## What the owner provides
+
+- **The bot's permissions in "🗨️・general":** View Channel, Send Messages, Embed Links, Read
+  Message History, and Manage Messages (to pin the game's message and move it).
+- **The roster:** for each sticker, the player's name, rank (R5/R4/member), rarity, and
+  picture. The five avatars in the mock-up are already extracted and can be used as they are. Rarity could follow the
+  ranks (R5 Relic, R4s Epic or Rare, members Common or Uncommon), as in the mock-up, or be
+  chosen.
+- **A yes on the rules table** above, or changes to it.
