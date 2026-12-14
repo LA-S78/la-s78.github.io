@@ -87,17 +87,26 @@ alliance_plan:
   officers_only: Solo gli R4 e gli R5 della tua alleanza possono vedere e salvare il piano.
   newer: "{name} ha salvato il piano dell'alleanza dopo che lo hai aperto."
 map_session:
+  board_officers: Solo R4, R5 e Steward possono vedere la bacheca di pianificazione.
+  board_already: Una bacheca di pianificazione è già aperta per questa mappa.
+  board_month_full: Le bacheche di pianificazione hanno esaurito la disponibilità gratuita di questo mese. Si riapriranno il prossimo mese.
+  board_none: Nessuna bacheca di pianificazione è aperta per questa mappa.
+  board_failed: Impossibile raggiungere la bacheca di pianificazione al momento. Riprova tra poco.
+  board_not_listed: La tua alleanza non è presente nell'elenco delle alleanze di questa bacheca.
+  board_max_reached: La tua alleanza ha raggiunto il numero massimo di quadrati consentiti su questa bacheca.
+  board_no_copy: Non c'è una bacheca salvata da cui proseguire.
+  board_copy_failed: Impossibile copiare la bacheca nel Gist, quindi è ancora aperta. Riprova a chiuderla tra poco.
   bad: La richiesta di pianificazione non è stata compresa.
   no_store: La pianificazione condivisa non è ancora configurata su questo sito.
-  stewards_only: Solo un amministratore può farlo in una sessione di pianificazione.
+  stewards_only: Solo uno Steward può farlo durante una sessione di pianificazione.
   changed: Qualcun altro ha scelto nello stesso momento. Dai un'occhiata e riprova.
-  officers_only: Solo i membri R4 o R5 della tua alleanza possono scegliere le caselle.
-  taken: Quella casella è già occupata. Scegline una non ancora reclamata.
-  paused: L'amministratore ha messo in pausa la selezione. Attendi che riprenda.
+  officers_only: Solo l'R4 o l'R5 della tua alleanza possono scegliere i quadrati.
+  taken: Quel quadrato è già occupato. Scegline uno non reclamato.
+  paused: Lo Steward ha messo in pausa la selezione. Attendi che riprenda.
   nothing_to_undo: Non c'è nulla da annullare.
   not_your_turn: È il turno di {tag}.
-  waiting: Attendi che l'amministratore assegni il turno alla tua alleanza.
-  done: 'La selezione è terminata: nessuno può più scegliere caselle.'
+  waiting: Attendi che lo Steward assegni il turno alla tua alleanza.
+  done: 'La selezione è terminata: nessuno può più scegliere altri quadrati.'
 api_sheets:
   no_tabs: Nessuna scheda trovata nel foglio. Controlla che il link apra direttamente il foglio di calcolo.
   tabs_too_few: Meno di 2 schede corrispondono a quel pattern. Controllalo rispetto ai nomi delle schede (# è un numero qualsiasi, * è qualsiasi cosa).

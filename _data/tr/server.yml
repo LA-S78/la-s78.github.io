@@ -87,17 +87,26 @@ alliance_plan:
   officers_only: Yalnızca ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
   newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
+  board_officers: Sadece R4, R5 ve Kâhyalar planlama tahtasını görebilir.
+  board_already: Bu harita için hâlihazırda bir planlama tahtası açık.
+  board_month_full: Planlama tahtaları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar açılacaklar.
+  board_none: Bu harita için açık bir planlama tahtası yok.
+  board_failed: Planlama tahtasına şu an ulaşılamıyor. Birazdan tekrar deneyin.
+  board_not_listed: İttifakınız bu tahtanın ittifak listesinde değil.
+  board_max_reached: İttifakınız bu tahtada izin verilen maksimum kare sayısına ulaştı.
+  board_no_copy: Devam ettirilebilecek kayıtlı bir tahta yok.
+  board_copy_failed: Tahta Gist'e kopyalanamadı, bu yüzden hâlâ açık. Birazdan tekrar kapatmayı deneyin.
   bad: Bu planlama isteği anlaşılamadı.
-  no_store: Bu sitede henüz ortak planlama özelliği ayarlanmadı.
-  stewards_only: Bir planlama oturumunda bunu sadece bir Yönetici yapabilir.
-  changed: Başka biri aynı anda seçim yaptı. Lütfen tekrar kontrol edip deneyin.
-  officers_only: Sadece ittifakınızın R4 veya R5 yetkilileri kare seçebilir.
-  taken: Bu kare zaten alınmış. Alınmamış bir tane seçin.
-  paused: Yönetici seçimi duraklattı. Devam etmesini bekleyin.
+  no_store: Birlikte planlama özelliği bu sitede henüz ayarlanmadı.
+  stewards_only: Bir planlama oturumunda bunu sadece bir Kâhya yapabilir.
+  changed: Başka biri aynı anda seçim yaptı. Tekrar kontrol edin ve yeniden deneyin.
+  officers_only: Kareleri sadece ittifakınızın R4 veya R5'i seçebilir.
+  taken: O kare zaten alınmış. Alınmamış bir kare seçin.
+  paused: Kâhya seçimi duraklattı. Devam ettirmesini bekleyin.
   nothing_to_undo: Geri alınacak bir şey kalmadı.
   not_your_turn: Sıra {tag} ittifakında.
-  waiting: Yöneticinin ittifakınıza sıra vermesini bekleyin.
-  done: 'Seçim sona erdi: Artık kimse yeni kare seçemez.'
+  waiting: Kâhyanın ittifakınıza sıra vermesini bekleyin.
+  done: 'Seçim sona erdi: Artık kimse kare seçemez.'
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).
