@@ -423,8 +423,9 @@ The free plan allows 6 million messages a month and 200 connections at once; a c
 
 When an alliance's turn starts on the planning board (Rounds or Steward's call; not Free pick,
 not while paused), the bot posts in one channel of the NAP Discord server: "@MIA, it's your pick
-on the Season 2 planning board", when the turn ends (in each reader's own time) and an **Open the
-board** button that starts the Activity on the board. The Steward can turn pings off for a board
+on the Season 2 planning board", when the turn ends (in each reader's own time) and two buttons:
+**Open in Discord** starts the Activity on the board, **Open on the website** opens it on
+la-s78.app's Territory map. The Steward can turn pings off for a board
 in its rules ("Ping each turn in Discord").
 
 1. On the NAP Discord server, make (or choose) a text channel that **only R4s, R5s and Stewards
