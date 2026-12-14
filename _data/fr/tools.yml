@@ -1021,7 +1021,7 @@ map_planner:
   nap_toggle: Tous les joueurs NAP
   nap_search: Trouver un joueur (nom, ID ou [TAG])...
   nap_loading: Chargement des joueurs NAP...
-  nap_refreshing: Demande au jeu pour chaque alliance NAP...
+  nap_refreshing: Demande de chaque alliance NAP au jeu...
   nap_count: "{n} joueurs dans {a} alliances NAP"
   nap_empty: 'Aucune position enregistrée pour l''instant : Actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
@@ -1040,7 +1040,7 @@ map_planner:
   server_note_no_alliance: Ils ne sont dans aucune alliance.
   server_note_alliance_not_found: Leur alliance n'a pas été trouvée sur ce serveur.
   server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
-  server_note_lookups_used: 'Les recherches d''alliance d''aujourd''hui sont épuisées : réessayez demain.'
+  server_note_lookups_used: 'Les recherches d''alliance du jour sont épuisées : réessayez demain.'
   server_note_alliance_unavailable: 'Le traqueur n''a pas répondu : leur alliance n''est pas affichée.'
   server_same_map: Qui détient quel territoire là-bas n'est pas connu, la carte affiche donc les niveaux.
   server_back: Retour à notre carte
@@ -1051,35 +1051,35 @@ map_planner:
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
-  buff_summary: Résumé des Buffs
-  toggle_buff_summary: Basculer le résumé des Buffs
-  close_buff_summary: Fermer le résumé des Buffs
+  buff_summary: Résumé des buffs
+  toggle_buff_summary: Basculer le résumé des buffs
+  close_buff_summary: Fermer le résumé des buffs
   planner_mode: Mode Planificateur
-  override_label: 'Changer en :'
-  override_placeholder: 'EX: WLO'
-  override_help: Tapez un tag pour remplacer les affectations de clic. Laissez vide pour faire défiler.
+  override_label: 'Changer pour :'
+  override_placeholder: 'EX : WLO'
+  override_help: Tapez un tag pour remplacer les affectations par clic. Laissez vide pour faire défiler.
   submit_plan: Soumettre le plan
-  compare_label: Comparer le plan avec la carte en direct
+  compare_label: Comparer le plan avec la carte en temps réel
   show_live: En direct
   show_plan: Mon plan
   show_session: Session
   discard: Ignorer
-  discard_confirm: Ignorer vos modifications prévues ({n}) ? Cette action est irréversible.
+  discard_confirm: Ignorer vos changements prévus ({n}) ? Cette action est irréversible.
   discard_ok: Ignorer le plan
   share_plan: Partager le plan
-  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en Mode Planificateur.'
-  share_copied: 'Lien copié : collez-le sur Discord ou dans un message.'
+  share_help: 'Un lien vers ce plan : il s''ouvre avec vos changements en Mode Planificateur.'
+  share_copied: 'Lien copié : collez-le dans Discord ou dans un message.'
   share_copy_prompt: Copier le lien vers le plan
-  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} modification).
-  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} modifications).
+  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} changement).
+  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} changements).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
   share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
   view_locked: Désactivez le Mode Planificateur pour changer la vue
-  plan_saved: Votre plan est enregistré ({n} modifications). Activez le Mode Planificateur pour continuer.
+  plan_saved: Votre plan est enregistré ({n} changements). Activez le Mode Planificateur pour continuer.
   fullscreen: Plein écran
-  toggle_fullscreen: Basculer le plein écran
+  toggle_fullscreen: Basculer en plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
@@ -1090,13 +1090,13 @@ map_planner:
   level: Niveau {n}
   hover: Survolez un territoire
   owner: 'Propriétaire :'
-  unclaimed: Non réclamé
+  unclaimed: Non revendiqué
   buff: 'Buff :'
   none: Aucun
   no_active_buff: Aucun buff actif
   drawer_title: Distribution des Buffs d'Alliance
-  drawer_subtitle: Décompte dynamique basé sur les affectations actives de la carte / du planificateur
-  no_claims: Aucune alliance ne réclame de territoire pour le moment.
+  drawer_subtitle: Calcul dynamique basé sur la carte active / les affectations du planificateur
+  no_claims: Aucune alliance ne revendique actuellement de territoire.
   no_buffs: Aucun buff actif assigné
   cities_one: "{n} Ville"
   cities_other: "{n} Villes"
@@ -1113,7 +1113,7 @@ map_planner:
   buff_timber_output: Production de bois
   buff_herb_gathering: Récolte d'herbes
   buff_herb_output: Production d'herbes
-  buff_healing_speed: Vitesse de soins
+  buff_healing_speed: Vitesse de soin
   buff_gathering_speed: Vitesse de récolte
   all_resources: Toutes les ressources
   season_label: 'Carte :'
@@ -1121,25 +1121,25 @@ map_planner:
   season_2: Saison 2
   session_region: Planification commune
   session_start: Planifier ensemble
-  session_start_hint: Démarrer une session de planification que tous les membres de cette activité peuvent voir.
+  session_start_hint: Lancer une session de planification que tous les membres de cette activité peuvent voir.
   session_title: Planification commune · {season}
-  session_by: Démarré par {name}
+  session_by: Lancé par {name}
   session_end: Terminer la session
-  session_end_confirm: Terminer la session de planification pour tout le monde ? Son tableau sera supprimé.
-  session_failed: Impossible d'accéder à la session. Nouvelle tentative...
+  session_end_confirm: Terminer la session de planification pour tout le monde ? Le tableau sera supprimé.
+  session_failed: Impossible d'accéder à la session. Nouvelle tentative…
   session_paused: En pause pendant votre absence.
   session_resume: Continuer
-  session_started: Une session de planification a démarré.
+  session_started: Une session de planification a commencé.
   session_ended: La session de planification est terminée.
-  session_taken: Cette case est déjà occupée. Choisissez-en une non réclamée.
+  session_taken: Cette case est déjà occupée. Choisissez-en une non revendiquée.
   session_not_your_turn: C'est au tour de {tag}.
   session_mode: Mode de sélection des alliances
   session_mode_rounds: Tours
   session_mode_free: Sélection libre
   session_mode_steward: Décision de l'intendant
   session_per_turn: Sélections par tour
-  session_max: Nombre maximum de cases par alliance
-  session_no_limit: Aucune limite
+  session_max: Maximum de cases par alliance
+  session_no_limit: Pas de limite
   session_timer: Minuteur de tour
   session_timer_off: Pas de minuteur
   session_seconds: "{n} secondes"
@@ -1147,19 +1147,19 @@ map_planner:
   session_start_now: Démarrer la session
   session_apply: Enregistrer les règles
   session_cancel: Annuler
-  session_rules_start_hint: Tout le monde dans cette activité peut voir le tableau {season}. Les tours se déroulent selon le rang NAP, toujours dans le même ordre ; en mode Décision de l'intendant, vous choisissez à qui est le tour.
-  session_rules_hint: Les nouvelles règles s'appliquent à partir du tour suivant. Les cases déjà sélectionnées restent.
+  session_rules_start_hint: Tous les membres de cette activité voient le tableau {season}. Les tours suivent l'ordre de classement NAP, identique à chaque tour ; avec la décision de l'intendant, vous choisissez à qui est le tour.
+  session_rules_hint: Les nouvelles règles s'appliquent à partir du tour suivant. Les cases déjà choisies restent.
   session_rules: Règles
   session_over: Chaque alliance a terminé ses sélections.
   session_free_line: Les R4 et R5 de n'importe quelle alliance peuvent choisir maintenant.
   session_waiting_line: En attente qu'un intendant donne le tour.
-  session_your_turn: 'Tour de votre alliance : {n} choix restants.'
-  session_turn_round: 'Tour {round} : au tour de {tag}, {n} restants.'
-  session_turn: Au tour de {tag}, {n} restants.
+  session_your_turn: 'C''est le tour de votre alliance : {n} sélections restantes.'
+  session_turn_round: 'Tour {round} : tour de {tag}, {n} restantes.'
+  session_turn: Tour de {tag}, {n} restantes.
   session_order: Ordre des tours
   session_give: Donner le tour à {tag}
   session_skip: Passer le tour
-  session_log: Historique ({n})
+  session_log: Ce qui s'est passé ({n})
   session_log_pick: "{by} a choisi {square} pour {tag}."
   session_log_set: "{by} a défini {square} sur {tag}."
   session_log_timeout: "{tag} a manqué de temps."
@@ -1169,15 +1169,15 @@ map_planner:
   session_pick_for: Choisir pour {tag}
   session_picked: Choisi pour {tag}.
   session_at_most: "{tag} a atteint son maximum de cases ({n})."
-  session_look_pick: Passez en session pour choisir.
+  session_look_pick: Passez en mode Session pour choisir.
   session_here_count: "{n} ici"
   session_steward: Intendant
-  session_month_use: 'Ce mois-ci : {n}% de la franchise gratuite pour la planification commune utilisés.'
-  session_month_full: La franchise gratuite de ce mois-ci pour la planification commune est épuisée. Elle sera réinitialisée le 1er.
-  session_too_long: Cette session dure depuis 3 heures et a donc été interrompue. Un intendant peut la terminer et en démarrer une nouvelle.
-  no_changes: Aucune modification détectée dans votre projet de plan.
-  proposal_title: Soumettre une proposition de territoire de carte
-  proposal_title_s2: Soumettre une proposition de carte Saison 2
+  session_month_use: 'Ce mois-ci : {n}% de la réserve gratuite pour la planification commune utilisée.'
+  session_month_full: La réserve gratuite de planification commune de ce mois est épuisée. Elle sera renouvelée le 1er.
+  session_too_long: Cette session a duré 3 heures et a donc été interrompue. Un intendant peut la terminer et en lancer une nouvelle.
+  no_changes: Aucun changement détecté dans votre brouillon de plan.
+  proposal_title: Soumettre une proposition de territoire sur la carte
+  proposal_title_s2: Soumettre une proposition de carte pour la Saison 2
 proposals:
   title: Soumettre une proposition
   close: Fermer

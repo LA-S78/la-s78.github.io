@@ -416,7 +416,13 @@ export async function updateGist(
 }
 
 /** Files the test copy leaves out (history, not needed to rehearse anything). */
-const NOT_COPIED = new Set(['proposal-log.json', 'last-save.json', 'daily-jobs-done.json']);
+// alliance-plans.json: private to each alliance's R4s and R5s (api/_alliance_plans.js)
+const NOT_COPIED = new Set([
+  'proposal-log.json',
+  'last-save.json',
+  'daily-jobs-done.json',
+  'alliance-plans.json',
+]);
 /** Discord IDs in an alliance's record (from /registerbot), blanked in the test copy. */
 const DISCORD_FIELDS = [
   'guild_id',
@@ -445,7 +451,8 @@ export function scrubMapState(text) {
  * /devupdate. Only reads the live Gist and only writes the test one. Runs on the live site,
  * which can see the real values (Vercel never hands out values marked Sensitive to anything
  * else), so no token leaves Vercel. The copy (plan for alliance IDs, 2026-11-20):
- *   - leaves out the proposal log and the last-save note (history, not needed);
+ *   - leaves out the proposal log and the last-save note (history, not needed), and the
+ *     alliances' private plans;
  *   - blanks every alliance's Discord server, channel and role IDs (scrubMapState);
  *   - removes files the test Gist has that the live one doesn't (a clean copy);
  *   - is stamped with when it was made (test-copy.json).
