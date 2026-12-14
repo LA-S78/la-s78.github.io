@@ -1008,7 +1008,7 @@ map_planner:
   members_search: Buscar un miembro (nombre o ID)...
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
-  members_as_of: posiciones a fecha de {time}
+  members_as_of: posiciones a las {time}
   members_failed: 'No se pueden mostrar los miembros: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
@@ -1044,10 +1044,10 @@ map_planner:
   server_note_alliance_unavailable: 'El rastreador no respondió: su alianza no se muestra.'
   server_same_map: No se sabe quién posee qué territorio allí, por lo que el mapa muestra niveles.
   server_back: Volver a nuestro mapa
-  spot_status: "{name} (lista negra) en {x}, {y}"
+  spot_status: "{name} (en lista negra) en {x}, {y}"
   spot_hide: Ocultar
   server_failed: 'El mapa de su servidor no se puede mostrar: {error}'
-  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, respetando las mayúsculas."
+  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
@@ -1066,7 +1066,7 @@ map_planner:
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
-  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
+  share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
   share_copy_prompt: Copiar el enlace al plan
   share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
@@ -1088,15 +1088,15 @@ map_planner:
   level_unknown: Nivel --
   level: Nivel {n}
   hover: Pasa el ratón sobre un territorio
-  owner: 'Dueño:'
+  owner: 'Propietario:'
   unclaimed: Sin reclamar
-  buff: 'Mejora:'
+  buff: 'Buff:'
   none: Ninguno
   no_active_buff: Sin buff activo
   drawer_title: Distribución de buffs de alianza
   drawer_subtitle: Conteo dinámico basado en el mapa activo / asignaciones del planificador
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin mejoras activas asignadas
+  no_buffs: Sin buffs activos asignados
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza

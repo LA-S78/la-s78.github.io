@@ -1017,7 +1017,7 @@ map_planner:
   zoom_reset: Показать всю карту
   members_toggle: Мои участники
   members_search: Найти участника (имя или ID)...
-  members_loading: Загрузка ваших участников...
+  members_loading: Загрузка участников...
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
   members_failed: 'Не удалось показать участников: {error}'
@@ -1101,7 +1101,7 @@ map_planner:
   level: Уровень {n}
   hover: Наведите на территорию
   owner: 'Владелец:'
-  unclaimed: Ничейная
+  unclaimed: Ничья
   buff: 'Бафф:'
   none: Нет
   no_active_buff: Нет активных баффов

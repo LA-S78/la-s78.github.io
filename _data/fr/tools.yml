@@ -1000,7 +1000,7 @@ blacklist_planner:
   st_nothing: 'Tout a été lu dans la dernière heure : rien à actualiser.'
   st_failed: 'Impossible de charger les détails de l''intendant : {error}'
 map_planner:
-  view: 'Voir :'
+  view: 'Vue :'
   zoom_in: Zoom avant
   zoom_out: Zoom arrière
   zoom_reset: Afficher toute la carte
@@ -1036,8 +1036,8 @@ map_planner:
   server_members: "{n} membres de [{tag}] {name}"
   server_alone: 'Seul {name} : leur alliance n''est pas affichée'
   server_as_of: au {time}
-  server_lookups: "{used} sur {max} recherches d'alliance effectuées aujourd'hui"
-  server_note_no_alliance: Ils ne sont pas dans une alliance.
+  server_lookups: "{used} sur {max} recherches d'alliance utilisées aujourd'hui"
+  server_note_no_alliance: Ils ne font pas partie d'une alliance.
   server_note_alliance_not_found: Leur alliance n'a pas été trouvée sur ce serveur.
   server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
   server_note_lookups_used: 'Les recherches d''alliance du jour sont épuisées : réessayez demain.'
@@ -1066,17 +1066,17 @@ map_planner:
   discard_confirm: Ignorer vos changements planifiés ({n}) ? Cette action est irréversible.
   discard_ok: Ignorer le plan
   share_plan: Partager le plan
-  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en Mode Planificateur.'
-  share_copied: 'Lien copié : collez-le sur Discord ou dans un message.'
+  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en mode Planificateur.'
+  share_copied: 'Lien copié : collez-le dans Discord ou dans un message.'
   share_copy_prompt: Copier le lien vers le plan
-  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} changement).
-  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} changements).
+  share_loaded_one: Plan partagé ouvert en mode Planificateur ({n} modification).
+  share_loaded_other: Plan partagé ouvert en mode Planificateur ({n} modifications).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
   share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
-  view_locked: Désactivez le Mode Planificateur pour changer la vue
-  plan_saved: Votre plan est enregistré ({n} changements). Activez le Mode Planificateur pour continuer.
+  view_locked: Désactivez le mode Planificateur pour changer la vue
+  plan_saved: Votre plan est enregistré ({n} modifications). Activez le mode Planificateur pour continuer.
   fullscreen: Plein écran
   toggle_fullscreen: Activer/Désactiver le plein écran
   exit: Quitter
@@ -1101,7 +1101,7 @@ map_planner:
   cities_other: "{n} Villes"
   col_alliance: Alliance
   col_holdings: Possessions
-  col_buffs: Buffs actifs
+  col_buffs: Bonus actifs
   buff_research_speed: Vitesse de recherche
   buff_troop_training_speed: Vitesse d'entraînement des troupes
   buff_building_speed: Vitesse de construction

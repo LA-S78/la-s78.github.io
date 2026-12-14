@@ -1014,7 +1014,7 @@ map_planner:
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Schließen
-  game_might: Stärke
+  game_might: Macht
   game_kills: Kills
   game_alliance: Allianz
   game_sanctuary: Sanktuarium
@@ -1063,7 +1063,7 @@ map_planner:
   show_live: Live
   show_plan: Mein Plan
   discard: Verwerfen
-  discard_confirm: Geplante Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
+  discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
   share_plan: Plan teilen
   share_help: 'Ein Link zu diesem Plan: Er öffnet sich mit deinen Änderungen im Planungsmodus.'
@@ -1100,7 +1100,7 @@ map_planner:
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
   col_alliance: Allianz
-  col_holdings: Besitz
+  col_holdings: Besitztümer
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit

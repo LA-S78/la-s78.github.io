@@ -1000,7 +1000,7 @@ blacklist_planner:
   st_nothing: 'Herkes son bir saat içinde okundu: yenilenecek bir şey yok.'
   st_failed: 'Yönetici detayları yüklenemedi: {error}'
 map_planner:
-  view: 'Görüntü:'
+  view: 'Görünüm:'
   zoom_in: Yakınlaştır
   zoom_out: Uzaklaştır
   zoom_reset: Tüm haritayı göster
@@ -1015,7 +1015,7 @@ map_planner:
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Öldürme
+  game_kills: Leş
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları

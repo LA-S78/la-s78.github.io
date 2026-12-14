@@ -1057,8 +1057,8 @@ map_planner:
   planner_mode: Modalità Pianificatore
   override_label: 'Cambia in:'
   override_placeholder: ES. WLO
-  override_help: Digita un tag per sovrascrivere le assegnazioni dei clic. Lascia vuoto per ciclare.
-  submit_plan: Invia piano
+  override_help: Digita un tag per sovrascrivere le assegnazioni. Lascia vuoto per scorrere.
+  submit_plan: Invia Piano
   compare_label: Confronta il piano con la mappa dal vivo
   show_live: Dal vivo
   show_plan: Il mio piano
@@ -1083,7 +1083,7 @@ map_planner:
   grain: Grano
   timber: Legname
   herbs: Erbe
-  solid_gather: 'Solido: Raccolta'
+  solid_gather: 'Pieno: Raccolta'
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
@@ -1102,10 +1102,10 @@ map_planner:
   col_alliance: Alleanza
   col_holdings: Possedimenti
   col_buffs: Buff Attivi
-  buff_research_speed: Velocità di Ricerca
+  buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
-  buff_building_speed: Velocità di Costruzione
-  buff_march_speed: Velocità di Marcia
+  buff_building_speed: Velocità Costruzione
+  buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
   buff_grain_output: Produzione Grano
   buff_timber_gathering: Raccolta Legname
