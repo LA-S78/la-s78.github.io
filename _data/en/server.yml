@@ -88,6 +88,15 @@ api_dashboard:
   already_in_rotor: "{name} is already in the rotor."
   player_removed: "That player was removed."
 
+map_session:
+  bad: "That planning request wasn't understood."
+  no_store: "Planning together isn't set up on this site yet."
+  not_in_activity: "Open the map from the Discord Activity to join its planning session."
+  stewards_only: "Only a Steward can do that in a planning session."
+  already: "A planning session is already running in this Activity."
+  month_full: "Planning sessions have used this month's free allowance. They start again next month."
+  none: "No planning session is running in this Activity."
+  failed: "The planning session couldn't be reached just now. Try again in a moment."
 api_sheets:
   no_tabs: "No tabs were found in that sheet. Check the link opens the spreadsheet itself."
   tabs_too_few: "Fewer than 2 tabs match that pattern. Check it against the tab names (# is any number, * is anything)."

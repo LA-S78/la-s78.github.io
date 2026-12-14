@@ -850,7 +850,7 @@ function showShareStatus(text) {
 
 /** Share plan: the phone's share sheet (Discord and the rest), else copied to the clipboard. */
 export async function sharePlan() {
-  if (!planChanges().length) return;
+  if (board || !planChanges().length) return;
   const link = planLink();
   try {
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
@@ -940,6 +940,55 @@ function takeSharedPlan(root) {
     });
 }
 
+// Planning together in the Discord Activity (js/map-session.js): a Steward's session shows a
+// shared board in place of this device's own plan, which is kept as it was and comes back after
+let board = null; // { season, changes: { cityId: tag }, canEdit, assign(cityId, tag) }
+
+/** Whether a planning session's board is shown. */
+export const boardShown = () => Boolean(board);
+
+/**
+ * Shows a planning session's board (live owners with its changes on top) on its season's map,
+ * moving to that map first if another is shown (the board comes back once it has loaded).
+ * Called again with each new copy of the board.
+ */
+export function showBoard(next) {
+  board = next;
+  if (String(mapSeason()) !== String(board.season)) {
+    switchSeason(board.season, { remember: false });
+    return;
+  }
+  if (!isPlannerActive) viewBeforePlanner = currentColorMode;
+  isPlannerActive = true;
+  showingLive = false;
+  draftState = JSON.parse(JSON.stringify(mapState));
+  const owners = { ...liveOwnership(mapState) };
+  for (const [cityId, tag] of Object.entries(board.changes || {})) owners[cityId] = { owner: tag };
+  draftState.territory_ownership = owners;
+  currentColorMode = 'alliance';
+  const overrideInput = document.getElementById('alliance-override');
+  if (overrideInput) overrideInput.disabled = !board.canEdit;
+  const root = getSvgRoot();
+  if (root) setMapColorMode(currentColorMode, root);
+  syncPlannerControls();
+  updateProposalUI();
+}
+
+/** The session is over (or left): this device's own plan and view come back. */
+export function hideBoard() {
+  if (!board) return;
+  board = null;
+  isPlannerActive = false;
+  showingLive = false;
+  draftState = null;
+  currentColorMode = viewBeforePlanner || 'level';
+  viewBeforePlanner = null;
+  const root = getSvgRoot();
+  if (!checkAndRestoreMapDraft(root) && root) setMapColorMode(currentColorMode, root);
+  syncPlannerControls();
+  updateProposalUI();
+}
+
 /** How many territories the plan changes (compared with the live map). */
 function planChangeCount() {
   const plan = draftState ? draftState.territory_ownership || {} : savedPlan();
@@ -961,6 +1010,7 @@ function planChangeCount() {
  *   - Live / My plan compares the plan with the live map without leaving the planner.
  */
 export function togglePlannerMode(active, svgRoot = null) {
+  if (board) return; // the session's board is shown (hideBoard brings the plan back)
   const root = svgRoot || getSvgRoot();
   if (active && !isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = active;
@@ -1009,6 +1059,7 @@ export function showLiveMap(live, svgRoot = null) {
 
 /** Throws the plan away (after asking), staying in Planner Mode. */
 export async function discardPlan(svgRoot = null) {
+  if (board) return;
   const count = planChangeCount();
   if (!count) return;
   if (
@@ -1081,11 +1132,17 @@ export function syncPlannerControls() {
     btn.setAttribute('aria-pressed', isPlannerActive && on ? 'true' : 'false');
   }
   const discard = document.getElementById('btn-discard-plan');
-  if (discard) discard.disabled = !isPlannerActive || count === 0;
+  if (discard) discard.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const share = document.getElementById('btn-share-plan');
-  if (share) share.disabled = !isPlannerActive || count === 0;
+  if (share) share.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const overrideInput = document.getElementById('alliance-override');
-  if (overrideInput) overrideInput.disabled = !isPlannerActive || showingLive;
+  if (overrideInput)
+    overrideInput.disabled = !isPlannerActive || showingLive || (board && !board.canEdit);
+  // A session's board takes the planner's place: its own button and the season stay put
+  if (btnDraft) btnDraft.disabled = Boolean(board);
+  document
+    .querySelectorAll('#map-container [data-season-pick]')
+    .forEach((btn) => (btn.disabled = Boolean(board)));
 }
 
 /** The owner in the plan (the live owner where the plan changes nothing). */
@@ -1106,6 +1163,17 @@ export function getCityOwner(cityId) {
 export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
   if (!isPlannerActive || showingLive) return;
   const root = svgRoot || getSvgRoot();
+  if (board) {
+    // The session's board: shown at once, sent to everyone (js/map-session.js)
+    if (!board.canEdit) return;
+    const tag = newOwnerTag || 'Unclaimed';
+    board.changes = { ...board.changes, [cityId]: tag };
+    draftState.territory_ownership[cityId] = { owner: tag };
+    board.assign(cityId, tag);
+    if (root) setMapColorMode(currentColorMode, root);
+    syncPlannerControls();
+    return;
+  }
 
   if (!draftState) draftState = JSON.parse(JSON.stringify(mapState));
   if (!draftState.territory_ownership) draftState.territory_ownership = {};
@@ -1124,6 +1192,7 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
 }
 
 export function promptTerritoryAssignment(cityId, svgRoot = null) {
+  if (board && !board.canEdit) return; // watching the session
   const root = svgRoot || getSvgRoot();
 
   const overrideInput = document.getElementById('alliance-override');
@@ -1183,7 +1252,7 @@ export function generateProposalPayload(authorName = 'Anonymous User') {
 }
 
 export async function submitStrategyProposal() {
-  if (!isPlannerActive || !draftState) return;
+  if (board || !isPlannerActive || !draftState) return;
 
   const payload = generateProposalPayload();
   if (!payload || payload.totalChanges === 0) {
@@ -1249,7 +1318,7 @@ export function updateProposalUI(btnSubmit = null, badge = null) {
     count = payload ? payload.totalChanges : 0;
   }
   if (badgeEl) badgeEl.textContent = String(count);
-  if (submitBtn) submitBtn.disabled = count === 0;
+  if (submitBtn) submitBtn.disabled = count === 0 || Boolean(board); // a session: step 5c
 
   if (isBuffDrawerOpen) renderBuffSummaryDrawer();
 }
@@ -1974,7 +2043,8 @@ export async function loadLiveMapState(svgRoot = null) {
   } finally {
     markUpdating(container, false);
     if (root) {
-      const restored = checkAndRestoreMapDraft(root);
+      // A session's board, else this device's plan, over the fresh live map
+      const restored = board ? (showBoard(board), true) : checkAndRestoreMapDraft(root);
       if (!restored) {
         setMapColorMode(currentColorMode, root);
       }
@@ -1984,7 +2054,7 @@ export async function loadLiveMapState(svgRoot = null) {
     }
     if (isBuffDrawerOpen) renderBuffSummaryDrawer();
     // Our server is on the other map: show that one (set up afresh, loads its own data)
-    if (moveTo && generation === mapGeneration) switchSeason(moveTo, { remember: false });
+    if (moveTo && !board && generation === mapGeneration) switchSeason(moveTo, { remember: false });
   }
 }
 
