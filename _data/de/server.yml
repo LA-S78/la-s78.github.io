@@ -364,8 +364,6 @@ bot_lantern:
   burning_since: Brennt seit {when}
   last: Zuletzt geschürt von **{name}** {when}
   roaring_bonus: 'Brausend: doppelte Chancen auf glänzende Aufkleber!'
-  drop_waiting: "✨ Ein **{rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
-  drop_waiting_shiny: "🌟 Ein **Glänzender {rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
   footer: Schüre sie ab und zu, damit sie brennt. Aufkleber fallen aus der Glut.
   btn_stoke: Schüren
   btn_claim: Beanspruchen

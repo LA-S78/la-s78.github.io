@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **L1 live and L2 built (2026-12-14): the game in Discord, and its page.** L3–L4 to come. A small game for WLO, first
+Status: **L1 and L2 live, L3 built (2026-12-14).** Next: the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -182,6 +182,11 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    and Stewards. Officers (R4/R5) fill the journal's first page, members the second.
 3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album
    copy, and a test with a few WLO players on dev.
+   *Built.* The Test panel on the page (Stewards, and never on the live site): drop a sticker or
+   a Shiny, end your cooldown, set the oil, beacon level ±1, wipe. The albums are copied to the
+   Gist once a day (`lantern-albums.json`, the latest copy and the one before it; the test site
+   copies to its test Gist). Phones checked down to 320 px wide and in landscape. The checklist
+   for the test with players: `docs/LANTERN-TEST.md`.
    Whether Discord animates the brazier in its message (it shows animated WebP in some places,
    not all) is checked in L1; if not, the message uses a still frame, and the Activity and the
    website keep the animation.

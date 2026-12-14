@@ -364,8 +364,6 @@ bot_lantern:
   burning_since: "{when} tarihinden beri yanıyor"
   last: 'Son körükleyen: **{name}** {when}'
   roaring_bonus: 'Kükreyen: Parlak etiket ihtimali iki katı!'
-  drop_waiting: "✨ **{rarity}** bir etiket közlerin arasından süzüldü! İlk kapan sahibi olur."
-  drop_waiting_shiny: "🌟 **Parlak {rarity}** bir etiket közlerin arasından süzüldü! İlk kapan sahibi olur."
   footer: Yanık tutmak için arada bir körükle. Közlerin arasından etiketler düşer.
   btn_stoke: Körükle
   btn_claim: Al

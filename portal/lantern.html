@@ -74,6 +74,28 @@ strings: [lantern]
         <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
         <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
       </dl>
+
+      <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->
+      <details class="ln-test" id="ln-test" hidden>
+        <summary>{% include ui-icon.html name="flask" %}{{ "lantern.test_title" | t }}</summary>
+        <p class="ln-test-note">{{ "lantern.test_note" | t }}</p>
+        <div class="ln-test-row">
+          <button type="button" class="btn" data-test="drop">{{ "lantern.test_drop" | t }}</button>
+          <button type="button" class="btn" data-test="drop-shiny">{{ "lantern.test_drop_shiny" | t }}</button>
+          <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_cooldown" | t }}</button>
+        </div>
+        <div class="ln-test-row">
+          <button type="button" class="btn" data-test="oil" data-value="0"></button>
+          <button type="button" class="btn" data-test="oil" data-value="30"></button>
+          <button type="button" class="btn" data-test="oil" data-value="60"></button>
+          <button type="button" class="btn" data-test="oil" data-value="95"></button>
+        </div>
+        <div class="ln-test-row">
+          <button type="button" class="btn" data-test="level-down">{{ "lantern.test_level_down" | t }}</button>
+          <button type="button" class="btn" data-test="level-up">{{ "lantern.test_level_up" | t }}</button>
+          <button type="button" class="btn ln-test-wipe" data-test="wipe">{{ "lantern.test_wipe" | t }}</button>
+        </div>
+      </details>
     </section>
 
     <section class="ln-me" aria-labelledby="ln-me-title">
