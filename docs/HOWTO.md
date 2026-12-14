@@ -489,6 +489,10 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    beacon goes back to cold at level 1, and every player's XP, stickers and cooldown are
    cleared. The message stays where it is. It can't be undone.
 
+The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
+the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
+journal" under the game's message.
+
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
 

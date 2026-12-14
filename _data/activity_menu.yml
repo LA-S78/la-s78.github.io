@@ -2,7 +2,8 @@
 # Each section shows to people with at least its access: steward (a Steward), officer (R4, R5
 # or a Steward), player (everyone). Each tool: its text (activity.tools.<id> in
 # _data/<lang>/tools.yml), its icon (_data/ui_icons.yml) and its page; `lang: true` pages are
-# in the person's language (/<lang>/...).
+# in the person's language (/<lang>/...); `alliance: TAG`: only for that alliance's members (and
+# Stewards).
 - id: steward
   tools:
     - { id: steward_tools, icon: crown, href: /steward.html }
@@ -18,4 +19,5 @@
     - { id: territory, icon: map, href: alliance.html#nap-territory, lang: true }
     - { id: rules, icon: scroll, href: rules.html, lang: true }
     - { id: guides, icon: academy, href: guides/index.html, lang: true }
+    - { id: lantern, icon: flame, href: /lantern.html, alliance: WLO }
     - { id: user, icon: user, href: /user.html }

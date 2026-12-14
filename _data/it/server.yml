@@ -357,15 +357,15 @@ bot_lantern:
   state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line: Livello faro {level} · un'alimentata ogni {every}
-  next_level: "{n} alimentate in più per il livello {level}"
-  cold_at: Si spegnerà {when}
-  cold_since: Si è spenta {when}. La prossima alimentata la riaccenderà.
+  level_line: Livello faro {level} · un'alimentazione ogni {every}
+  next_level: "{n} altre alimentazioni per il livello {level}"
+  cold_at: Si raffredda {when}
+  cold_since: Si è raffreddata {when}. La prossima alimentazione la riaccenderà.
   burning_since: Accesa dal {when}
-  last: Ultima alimentata da **{name}** {when}
-  roaring_bonus: 'Ruggente: probabilità doppie di ottenere adesivi Brillanti!'
-  drop_waiting: "✨ Un adesivo **{rarity}** è uscito dalle braci! Il primo che lo reclama se lo tiene."
-  drop_waiting_shiny: "🌟 Un adesivo **{rarity} Brillante** è uscito dalle braci! Il primo che lo reclama se lo tiene."
+  last: Ultima alimentazione di **{name}** {when}
+  roaring_bonus: 'Ruggente: probabilità di adesivi Shiny raddoppiate!'
+  drop_waiting: "✨ Un adesivo **{rarity}** è uscito dalle braci! Il primo a reclamarlo lo tiene."
+  drop_waiting_shiny: "🌟 Un adesivo **{rarity} Shiny** è uscito dalle braci! Il primo a reclamarlo lo tiene."
   footer: Alimentala di tanto in tanto per tenerla accesa. Gli adesivi cadono dalle braci.
   btn_stoke: Alimenta
   btn_claim: Reclama
@@ -383,32 +383,32 @@ bot_lantern:
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
   beacon_level_up: "🎉 Il faro ha raggiunto il livello {level}: ora tutti possono alimentare ogni {every}, e brucia più a lungo."
   you_dropped: "✨ È caduto un adesivo! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke: 'La tua prossima alimentata: {when}.'
-  cooldown: "⏳ Hai alimentato di recente. La tua prossima alimentata: {when}."
+  next_stoke: 'La tua prossima alimentazione: {when}.'
+  cooldown: "⏳ Hai alimentato di recente. La tua prossima alimentazione: {when}."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
-  shiny_word: ", Brillante"
+  shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** l''ha reclamato {when}.'
-  nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e potresti trovarne uno.
+  nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e qualcuno potrebbe cadere fuori.
   your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Raccolti **{have}/{total}** adesivi · **{shiny}** Brillanti
+    Raccolti **{have}/{total}** adesivi · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Nessun adesivo ancora: alimenta il faro e reclama ciò che cade.'
+  album_empty: 'Ancora nessun adesivo: alimenta il faro e reclama ciò che cade.'
   wlo_only: Mantieni la Lanterna accesa si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora configurata su questo sito.
   failed: Qualcosa è andato storto con il faro. Riprova tra un momento.
   post_denied: Solo R5 e Steward possono pubblicare il messaggio di gioco.
-  posted: Il messaggio di gioco è ora in questo canale{pinned}. Quelli vecchi sono stati rimossi.
-  posted_pinned: ", fissato"
+  posted: Il messaggio di gioco è ora in questo canale{pinned}. Quelli precedenti sono stati rimossi.
+  posted_pinned: ", appuntato"
   wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask: Resettare Mantieni la Lanterna accesa per tutti? Il faro tornerà al livello 1 e sarà spento; XP, adesivi e cooldown di ogni giocatore verranno eliminati. Questa operazione non può essere annullata. Il messaggio di gioco resterà dove si trova.
-  btn_wipe: Reset totale
-  wiped: Reset completato. Gli album di {players} giocatori sono stati svuotati e il faro riparte da spento.
-  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza canale, Invia messaggi, Incorpora link e Leggi cronologia messaggi (e Gestisci messaggi per fissarlo).
+  wipe_ask: Resettare Mantieni la Lanterna accesa per tutti? Il faro tornerà al livello 1 e freddo, e XP, adesivi e cooldown di ogni giocatore verranno eliminati. Questa operazione non può essere annullata. Il messaggio di gioco rimarrà dove si trova.
+  btn_wipe: Resetta tutto
+  wiped: Resettato. Gli album di {players} giocatori sono stati eliminati e il faro riparte da freddo.
+  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi Cronologia Messaggi (e Gestisci Messaggi per appuntarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."
@@ -552,13 +552,13 @@ bot_register:
   open_portal: Apri Portale di Registrazione
   busy: "⚠️ Servizio occupato: {reason}. Riprova tra poco."
 bot_commands:
-  calendar: Visualizza il Campidoglio e gli eventi di oggi
-  calendar_view: 'Cosa mostrare (lascia vuoto: la scheda del Campidoglio)'
-  calendar_view_capitol: "👑 Campidoglio: detentore, reset giornaliero e prossimi eventi"
+  calendar: Vedi il Campidoglio e gli eventi di oggi
+  calendar_view: 'Cosa mostrare (vuoto: la scheda Campidoglio)'
+  calendar_view_capitol: "👑 Campidoglio: detentore, reset giornaliero e cosa segue"
   calendar_view_alliance: "🛡️ Alleanza: gli eventi della tua alleanza oggi"
-  calendar_view_kingdom: "🏰 Regno: eventi a livello di server oggi"
+  calendar_view_kingdom: "🏰 Regno: eventi di tutto il server oggi"
   calendar_view_garrison: "⚔️ Presidio: ordine e orari dell'evento Campidoglio"
-  calendar_share: 'Chi vede la risposta (lascia vuoto: solo tu)'
+  calendar_share: 'Chi vede la risposta (vuoto: solo tu)'
   calendar_share_private: "🔒 Solo io"
   calendar_share_public: "📢 Tutti in questo canale"
   nominate: Richiedi un link al portale per inviare le candidature per il forziere settimanale
@@ -567,43 +567,43 @@ bot_commands:
   nominate_show_link: "🔗 Ottieni il link di candidatura"
   nominate_show_list: "📋 Mostra la nostra lista attuale"
   nominate_alliance: 'Steward: agisci per un''altra alleanza (un link di test quando le ricompense sono chiuse)'
-  caravan: 'Rotore Carovane della tua alleanza: visualizzalo o seleziona un giocatore (leader)'
+  caravan: 'Rotore Carovana della tua alleanza: vedi o scegli un giocatore (leader)'
   caravan_action: Lascia vuoto per vedere il rotore
   caravan_show: "👀 Mostra il rotore"
-  caravan_pick: "✅ Seleziona un giocatore"
-  caravan_unpick: "↩️ Annulla una selezione"
-  caravan_player: Nome in gioco del giocatore (per selezionare o annullare)
+  caravan_pick: "✅ Scegli un giocatore"
+  caravan_unpick: "↩️ Annulla una scelta"
+  caravan_player: Nome in gioco del giocatore (per scegliere o annullare)
   caravan_alliance: 'Steward: tag di un''altra alleanza'
   rewards: 'Ricompense di questa settimana: stato e risultato della Guerra tra Regni (Steward)'
   rewards_action: Lascia vuoto per vedere lo stato delle ricompense di questa settimana
   rewards_won: 'Registra Guerra tra Regni: Vinta (Steward)'
   rewards_lost: 'Registra Guerra tra Regni: Persa (Steward)'
-  rewards_reset: Cancella le candidature di questa settimana (Steward)
-  rewards_reset_overrides: Resetta sovrascritture e acquisizioni del Campidoglio (Steward)
+  rewards_reset: Pulisci le candidature di questa settimana (Steward)
+  rewards_reset_overrides: Resetta override e acquisti del Campidoglio (Steward)
   rank: Visualizza o gestisci le classifiche NAP dell'alleanza
-  rank_set: Aggiorna la posizione NAP di un'alleanza (solo Admin)
+  rank_set: Aggiorna il rango NAP di un'alleanza (Solo Admin)
   rank_tag: Tag alleanza (es. ABC)
-  rank_position: Nuova posizione in classifica (es. da 1 a 10)
-  rank_list: Mostra le classifiche NAP e le posizioni attuali
-  sb: Visualizza il programma della Battaglia di Sopravvivenza
-  sb_long: Visualizza il programma della corsa agli armamenti della Battaglia di Sopravvivenza e gli eventi attivi
+  rank_position: Nuova posizione di rango (es. da 1 a 10)
+  rank_list: Mostra le classifiche e le posizioni NAP attuali
+  sb: Mostra il programma della Battaglia di Sopravvivenza
+  sb_long: Mostra il programma della corsa agli armamenti di Battaglia di Sopravvivenza ed eventi attivi
   sb_day: Giorno del ciclo (1-7)
-  rules: Visualizza le regole del server e del Regno NAP
+  rules: Mostra le regole del server e del Regno NAP
   rules_rule: Numero specifico della regola da visualizzare
   map: Visualizza la mappa del territorio in tempo reale
-  map_long: Visualizza la mappa del territorio di Last Asylum in tempo reale
-  menu: Apri il portale di LA-S78 qui su Discord
+  map_long: Visualizza la mappa del territorio Last Asylum in tempo reale
+  menu: Apri il portale LA-S78 qui su Discord
   lantern: 'Mantieni la Lanterna accesa: alimenta il faro di WLO e colleziona adesivi'
   lantern_action: Lascia vuoto per vedere il faro
   lantern_album: "📖 Il mio album"
   lantern_post: "📌 Pubblica il gioco in questo canale (R5 e Steward)"
   lantern_wipe: "🧹 Resetta il gioco e ricomincia (Steward)"
-  devupdate: Copia i dati dal vivo nei dati del sito di test (solo Steward; solo tu vedi la risposta)
+  devupdate: Copia i dati live nei dati del sito di test (Solo Steward; solo tu vedi la risposta)
   registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
-  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link del portale di registrazione)
-  registerbot_sync: Sincronizza tutti i server registrati (solo Admin)
-  suggest: Invia una proposta di regola, segnala un problema dell'alleanza o controlla lo stato del tuo ticket
+  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link al portale di registrazione)
+  registerbot_sync: Sincronizza tutti i server registrati (Solo Admin)
+  suggest: Invia una proposta di regola, segnala un problema di alleanza o controlla lo stato del tuo ticket
   suggest_type: Seleziona la categoria del ticket o controlla le tue richieste attive
-  suggest_nap: "👑 Proposta Regno / NAP (Regola per tutto il server o idea per evento)"
-  suggest_alliance: "🛡️ Problema interno all'alleanza (gestito privatamente dai tuoi R4/R5)"
+  suggest_nap: "👑 Proposta Regno / NAP (Regola Server-Wide o Idea Evento)"
+  suggest_alliance: "🛡️ Problema interno all'alleanza (Gestito privatamente dai tuoi R4/R5)"
   suggest_status: "📋 Visualizza lo stato del mio ticket (Attivo e cronologia recente)"

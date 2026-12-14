@@ -201,7 +201,8 @@
     const summary = el('summary', 'id-pop-title', t.access_title);
     const list = el('ul', 'id-pop-access');
     const keys = ACCESS[id.steward ? 'steward' : id.tier];
-    for (const key of keys) list.append(el('li', key === 'access_expired' ? 'is-warning' : '', t[key]));
+    for (const key of keys)
+      list.append(el('li', key === 'access_expired' ? 'is-warning' : '', t[key]));
     access.open = keys.includes('access_expired');
     access.append(summary, list);
     pop.append(access);
@@ -223,6 +224,17 @@
     mine.href = '/user.html';
     mine.setAttribute('data-turbo', 'false'); // a portal page, loaded in full like the others
     pop.append(mine);
+
+    // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md): WLO's game, for its
+    // members and Stewards
+    const wlo = String(id.alliance || '').toUpperCase() === 'WLO';
+    if ((wlo || id.steward) && id.tier !== 'guest' && id.tier !== 'expired') {
+      const game = el('a', 'id-pop-link');
+      game.innerHTML = withIcon('flame', t.lantern || 'Keep the Lantern Lit');
+      game.href = '/lantern.html';
+      game.setAttribute('data-turbo', 'false');
+      pop.append(game);
+    }
 
     // The Stewards' own page (portal/steward.html; owner request, 2026-11-20)
     if (id.steward && id.tier !== 'guest' && id.tier !== 'expired') {
