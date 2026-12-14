@@ -357,23 +357,26 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Gardez la lanterne allumée · [{tag}]
+  title: Maintenir la Lanterne allumée · [{tag}]
+  status_ready: Prêt à être alimenté !
+  status_busy: 'Brûle : le prochain aliment s''ouvre à {when}.'
+  status_out: Le feu est éteint ! N'importe qui peut le rallumer.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Tisons fumants
-  state_cold: Cendres froides
+  state_smoldering: Braises fumantes
+  state_cold: Cendre froide
   oil: 'Huile : {bar} {n}%'
-  level_line_shared: Niveau de la balise {level} · une alimentation toutes les {every}, partagé par tous
-  next_level: "{n} alimentations de plus pour le niveau {level}"
-  top_level: 'Niveau max : chaque alimentation compte désormais pour le record de WLO'
-  cold_at: S'éteint {when}
-  cold_since: Éteint depuis {when}. La prochaine alimentation la rallumera.
-  burning_since: Allumée depuis {when}
-  last: Dernière alimentation par **{name}** {when}
+  level_line_shared: Niveau du phare {level} · un aliment toutes les {every}, partagé par tous
+  next_level: "{n} aliments supplémentaires pour le niveau {level}"
+  top_level: 'Niveau max : chaque aliment compte maintenant pour le record de WLO'
+  cold_at: Devient froid à {when}
+  cold_since: Est devenu froid à {when}. Le prochain aliment le rallumera.
+  burning_since: Brûle depuis {when}
+  last: Dernier aliment par **{name}** {when}
   roaring_bonus: 'Rugissant : chances de Brillant doublées !'
-  drop_fell: "✨ Un autocollant est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
-  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des cendres : **{rarity}** ! Le premier à le réclamer le garde."
-  footer: Alimentez-la de temps en temps pour la garder allumée. Des autocollants tombent des cendres.
+  drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  footer: Alimentez-le de temps en temps pour le garder allumé. Des autocollants tombent des braises.
   btn_stoke: Alimenter
   btn_claim: Réclamer
   btn_album: Mon album
@@ -387,18 +390,18 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté la balise : {fuel}% huile (+{added}%). +{xp} XP."
-  relit: "🔥 Vous avez rallumé la balise : {fuel}% huile. +{xp} XP."
-  beacon_up_shared: "🎉 La balise a atteint le niveau {level} : la prochaine alimentation ouvre après {every}, et elle brûle plus longtemps."
+  stoked: "🔥 Vous avez alimenté le phare : {fuel}% d'huile (+{added}%). +{xp} XP."
+  relit: "🔥 Vous avez rallumé le phare : {fuel}% d'huile. +{xp} XP."
+  beacon_up_shared: "🎉 Le phare a atteint le niveau {level} : le prochain aliment s'ouvre après {every}, et il brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
-  next_stoke_shared: 'La prochaine alimentation ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown: "⏳ La balise a été alimentée récemment. La prochaine alimentation ouvre {when}."
-  wait_twice: "⏳ Vous l'avez alimentée en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou si elle s'éteint."
+  next_stoke_shared: 'Le prochain aliment s''ouvre à {when}, pour quelqu''un d''autre : passez le flambeau !'
+  wait_cooldown: "⏳ Le phare a été alimenté récemment. Le prochain aliment s'ouvre à {when}."
+  wait_twice: "⏳ Vous l'avez alimenté en dernier : le prochain aliment doit être celui de quelqu'un d'autre. Vous pouvez alimenter à nouveau après eux, ou s'il devient froid."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Il n'y a pas d'autocollant à réclamer pour le moment. Alimentez la balise et un pourrait tomber.
+  nothing_to_claim: Il n'y a aucun autocollant en attente pour le moment. Alimentez le phare et un pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
   album_title: Journal de terrain de {name} · [{tag}] {set}
@@ -406,28 +409,33 @@ bot_lantern:
     Niveau **{level}** · {into}/{need} XP
     Autocollants collectés **{have}/{total}** · **{shiny}** Brillant
   album_missing: "???"
-  album_empty: 'Aucun autocollant pour l''instant : alimentez la balise, et réclamez ce qui en tombe.'
-  wlo_only: Gardez la lanterne allumée se joue sur le serveur Discord de WLO.
+  album_empty: 'Aucun autocollant pour l''instant : alimentez le phare et réclamez ce qui tombe.'
+  book_heading: "[{tag}] Journal de terrain · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Brillant"
+  book_spread: Page {n} sur {total}
+  btn_book_prev: Retour
+  btn_book_next: Suivant
+  wlo_only: Maintenir la Lanterne allumée se joue sur le serveur Discord de WLO.
   not_ready: La Lanterne n'est pas encore configurée sur ce site.
-  failed: Un problème est survenu avec la balise. Réessayez dans un instant.
-  post_first_denied: 'Le jeu n''a pas encore commencé : un R5 ou un Intendant le démarre avec /lantern dans son canal.'
-  use_channel: 'Gardez la lanterne allumée se joue dans {channel} : utilisez /lantern là-bas.'
-  post_recent: 'Le jeu vient d''être publié : {link}'
-  posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
+  failed: Un problème est survenu avec le phare. Réessayez dans un instant.
+  post_first_denied: 'Le jeu n''a pas encore commencé : un R5 ou un intendant le lance avec /lantern dans son canal.'
+  use_channel: 'Maintenir la Lanterne allumée se joue dans {channel} : utilisez /lantern là-bas.'
+  post_recent: 'Le jeu vient juste d''être publié : {link}'
+  posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout message plus ancien a été supprimé.
   posted_pinned: ", épinglé"
-  wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
-  wipe_ask_all: Réinitialiser Gardez la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
-  wipe_ask_beacon: Réinitialiser la balise ? Elle revient au niveau 1 et à l'état froid. Les joueurs conservent leurs niveaux, XP et autocollants. Cette action est irréversible.
-  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et la balise restent. Cette action est irréversible.
-  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, XP et la balise restent. Cette action est irréversible.
+  wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
+  wipe_ask_all: Réinitialiser Maintenir la Lanterne allumée pour tout le monde ? Le phare revient au niveau 1 et froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
+  wipe_ask_beacon: Réinitialiser le phare ? Il revient au niveau 1 et froid. Les joueurs conservent leurs niveaux, leur XP et leurs autocollants. Cette action est irréversible.
+  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et le phare restent. Cette action est irréversible.
+  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, leur XP et le phare restent. Cette action est irréversible.
   btn_wipe: Tout réinitialiser
-  btn_wipe_beacon: Réinitialiser la balise
-  btn_wipe_xp: Réinitialiser niveaux et XP
-  btn_wipe_stickers: Réinitialiser autocollants
-  wiped: Réinitialisé. Les albums de {players} joueurs ont été vidés, et la balise recommence à partir de l'état froid.
-  wiped_beacon: 'La balise a été réinitialisée : retour au niveau 1 et à l''état froid. Les joueurs conservent leurs niveaux, XP et autocollants.'
-  wiped_xp: "{players} niveaux et XP de joueurs réinitialisés. Leurs autocollants et la balise restent."
-  wiped_stickers: "{players} autocollants de joueurs réinitialisés. Leurs niveaux, XP et la balise restent."
+  btn_wipe_beacon: Réinitialiser le phare
+  btn_wipe_xp: Réinitialiser les niveaux et l'XP
+  btn_wipe_stickers: Réinitialiser les autocollants
+  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et le phare repart depuis froid.
+  wiped_beacon: 'Le phare a été réinitialisé : retour au niveau 1 et froid. Les joueurs conservent leurs niveaux, leur XP et leurs autocollants.'
+  wiped_xp: Niveaux et XP de {players} joueurs réinitialisés. Leurs autocollants et le phare restent.
+  wiped_stickers: Autocollants de {players} joueurs réinitialisés. Leurs niveaux, leur XP et le phare restent.
   post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."

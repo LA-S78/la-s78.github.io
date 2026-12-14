@@ -357,27 +357,30 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Halte die Laterne brennend · [{tag}]
-  state_roaring: Brausende Flamme
-  state_steady: Gleichmäßige Flamme
+  title: Die Laterne am Brennen halten · [{tag}]
+  status_ready: Bereit zum Nachlegen!
+  status_busy: 'Brennt: das nächste Nachlegen ist möglich um {when}.'
+  status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
+  state_roaring: Lodernde Flamme
+  state_steady: Stetige Flamme
   state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line_shared: Leuchtfeuer-Stufe {level} · ein Schüren alle {every}, geteilt von allen
-  next_level: "{n} weitere Male schüren bis Stufe {level}"
-  top_level: 'Höchste Stufe: Jeder Schürvorgang zählt jetzt zum Rekord von WLO'
-  cold_at: Erlischt {when}
-  cold_since: Erloschen {when}. Das nächste Schüren entzündet es wieder.
+  level_line_shared: Signalfeuer-Stufe {level} · ein Nachlegen alle {every}, wird von allen geteilt
+  next_level: "{n} weitere Male nachlegen bis Stufe {level}"
+  top_level: 'Höchste Stufe: jedes Nachlegen zählt jetzt für den Rekord der WLO'
+  cold_at: Erlischt um {when}
+  cold_since: Erloschen um {when}. Das nächste Nachlegen zündet es wieder an.
   burning_since: Brennt seit {when}
-  last: Zuletzt geschürt von **{name}** {when}
-  roaring_bonus: 'Brausend: doppelte Shiny-Wahrscheinlichkeit!'
-  drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  drop_fell_shiny: "🌟 Ein **Shiny**-Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  footer: Schüre hin und wieder, damit es brennt. Sticker fallen aus der Glut.
-  btn_stoke: Schüren
+  last: Zuletzt angefacht von **{name}** {when}
+  roaring_bonus: 'Lodernd: doppelte Shiny-Wahrscheinlichkeit!'
+  drop_fell: "✨ Ein Aufkleber ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  drop_fell_shiny: "🌟 Ein **Shiny**-Aufkleber ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  footer: Fache es ab und zu an, um es am Brennen zu halten. Aufkleber fallen aus der Glut.
+  btn_stoke: Anfachen
   btn_claim: Beanspruchen
   btn_album: Mein Album
-  btn_page: Journal öffnen
+  btn_page: Tagebuch öffnen
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -387,48 +390,53 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} EP."
-  relit: "🔥 Du hast das Leuchtfeuer neu entzündet: {fuel}% Öl. +{xp} EP."
-  beacon_up_shared: "🎉 Das Leuchtfeuer hat Stufe {level} erreicht: das nächste Schüren ist nach {every} möglich und es brennt länger."
-  you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Das nächste Schüren öffnet {when} für jemand anderen: gib die Fackel weiter!'
-  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich geschürt. Das nächste Schüren ist {when}."
-  wait_twice: "⏳ Du hast zuletzt geschürt: Das nächste Schüren muss jemand anderes übernehmen. Du kannst wieder nach ihnen schüren oder wenn es erlischt."
-  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} EP."
-  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} EP."
+  stoked: "🔥 Du hast das Signalfeuer angefacht: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Signalfeuer wieder angezündet: {fuel}% Öl. +{xp} XP."
+  beacon_up_shared: "🎉 Das Signalfeuer hat Stufe {level} erreicht: das nächste Nachlegen ist nach {every} möglich und es brennt länger."
+  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
+  next_stoke_shared: 'Das nächste Nachlegen ist um {when} für jemand anderen möglich: gib die Fackel weiter!'
+  wait_cooldown: "⏳ Das Signalfeuer wurde vor Kurzem angefacht. Das nächste Nachlegen ist möglich um {when}."
+  wait_twice: "⏳ Du hast es zuletzt angefacht: das nächste Nachlegen muss jemand anderes übernehmen. Du kannst nach ihnen wieder nachlegen oder wenn es erlischt."
+  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
+  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
-  nothing_to_claim: Es wartet gerade kein Sticker. Schüre das Leuchtfeuer und vielleicht fällt einer heraus.
-  your_level: 'Dein Level: **{level}** ({into}/{need} EP)'
-  level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldjournal · [{tag}] {set}"
+  too_late: 'Zu spät: **{name}** hat ihn um {when} beansprucht.'
+  nothing_to_claim: Aktuell wartet kein Aufkleber. Fache das Signalfeuer an und vielleicht fällt einer heraus.
+  your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
+  level_up: "⭐ Du hast Stufe {level} erreicht!"
+  album_title: "{name}s Feldtagebuch · [{tag}] {set}"
   album_summary: |-
-    Level **{level}** · {into}/{need} EP
-    Gesammelt **{have}/{total}** Sticker · **{shiny}** Shiny
+    Stufe **{level}** · {into}/{need} XP
+    Gesammelt **{have}/{total}** Aufkleber · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Noch keine Sticker: Schüre das Leuchtfeuer und beanspruche, was herausfällt.'
-  wlo_only: "„Halte die Laterne brennend“ wird auf dem Discord-Server von WLO gespielt."
+  album_empty: 'Noch keine Aufkleber: fache das Signalfeuer an und beanspruche, was herausfällt.'
+  book_heading: "[{tag}] Feldtagebuch · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_spread: Seite {n} von {total}
+  btn_book_prev: Zurück
+  btn_book_next: Weiter
+  wlo_only: "„Die Laterne am Brennen halten“ wird auf dem Discord-Server der WLO gespielt."
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Etwas ist mit dem Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
-  post_first_denied: 'Das Spiel wurde noch nicht gestartet: Ein R5 oder ein Steward startet es mit /lantern im entsprechenden Kanal.'
-  use_channel: "„Halte die Laterne brennend“ wird in {channel} gespielt: Nutze dort /lantern."
-  post_recent: 'Das Spiel wurde gerade gepostet: {link}'
-  posted: Die Spielnachricht ist jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
+  failed: Beim Signalfeuer ist etwas schiefgelaufen. Versuche es in einem Moment erneut.
+  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder Steward startet es mit /lantern im entsprechenden Kanal.'
+  use_channel: "„Die Laterne am Brennen halten“ wird in {channel} gespielt: benutze /lantern dort."
+  post_recent: 'Die Spielnachricht wurde gerade erst gepostet: {link}'
+  posted: Die Spielnachricht befindet sich jetzt in diesem Kanal{pinned}. Eventuell ältere Nachrichten wurden entfernt.
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  wipe_ask_all: "„Halte die Laterne brennend“ für alle zurücksetzen? Das Leuchtfeuer geht zurück auf Stufe 1 und erlischt, und das Level, die EP und die Sticker aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist."
-  wipe_ask_beacon: Leuchtfeuer zurücksetzen? Es geht zurück auf Stufe 1 und erlischt. Spieler behalten ihre Level, EP und Sticker. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_xp: Level und EP aller Spieler zurücksetzen? Jeder wird wieder Level 1. Ihre Sticker und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_stickers: Sticker aller Spieler zurücksetzen? Jedes Album wird geleert. Ihre Level, EP und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_all: "„Die Laterne am Brennen halten“ für alle zurücksetzen? Das Signalfeuer geht zurück auf Stufe 1 und wird kalt, und alle Level, XP und Aufkleber der Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist."
+  wipe_ask_beacon: Signalfeuer zurücksetzen? Es geht zurück auf Stufe 1 und wird kalt. Spieler behalten ihre Level, XP und Aufkleber. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_xp: Level und XP aller Spieler zurücksetzen? Jeder geht zurück auf Stufe 1. Ihre Aufkleber und das Signalfeuer bleiben. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_stickers: Alle Aufkleber der Spieler löschen? Jedes Album wird geleert. Ihre Level, XP und das Signalfeuer bleiben. Dies kann nicht rückgängig gemacht werden.
   btn_wipe: Alles zurücksetzen
-  btn_wipe_beacon: Leuchtfeuer zurücksetzen
-  btn_wipe_xp: Level und EP zurücksetzen
-  btn_wipe_stickers: Sticker zurücksetzen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden geleert und das Leuchtfeuer startet erneut im Zustand „kalt“.
-  wiped_beacon: 'Das Leuchtfeuer wurde zurückgesetzt: Zurück auf Stufe 1 und kalt. Spieler behalten ihre Level, EP und Sticker.'
-  wiped_xp: Level und EP von {players} Spielern zurückgesetzt. Ihre Sticker und das Leuchtfeuer bleiben erhalten.
-  wiped_stickers: Sticker von {players} Spielern zurückgesetzt. Ihre Level, EP und das Leuchtfeuer bleiben erhalten.
-  post_failed: Der Bot konnte hier nichts posten. Er benötigt „Kanal anzeigen“, „Nachrichten senden“, „Links einbetten“ und „Nachrichtenverlauf lesen“ (sowie „Nachrichten verwalten“ zum Anpinnen).
+  btn_wipe_beacon: Signalfeuer zurücksetzen
+  btn_wipe_xp: Level und XP zurücksetzen
+  btn_wipe_stickers: Aufkleber löschen
+  wiped: Zurückgesetzt. {players} Alben wurden geleert und das Signalfeuer startet wieder kalt.
+  wiped_beacon: 'Das Signalfeuer wurde zurückgesetzt: zurück auf Stufe 1 und kalt. Spieler behalten ihre Level, XP und Aufkleber.'
+  wiped_xp: Level und XP von {players} Spielern wurden zurückgesetzt. Ihre Aufkleber und das Signalfeuer bleiben.
+  wiped_stickers: Aufkleber von {players} Spielern wurden gelöscht. Ihre Level, XP und das Signalfeuer bleiben.
+  post_failed: Der Bot konnte hier nichts posten. Er benötigt Berechtigungen für „Kanal ansehen“, „Nachrichten senden“, „Links einbetten“ und „Nachrichtenverlauf lesen“ (sowie „Nachrichten verwalten“, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."

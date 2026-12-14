@@ -358,23 +358,26 @@ bot_map:
   season_2: Temporada 2
 bot_lantern:
   title: Mantén la linterna encendida · [{tag}]
+  status_ready: "¡Listo para avivar!"
+  status_busy: 'Ardiendo: el siguiente avivamiento abre en {when}.'
+  status_out: "¡El fuego se apagó! Cualquiera puede volver a encenderlo."
   state_roaring: Llama rugiente
   state_steady: Llama constante
   state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   oil: 'Aceite: {bar} {n}%'
-  level_line_shared: Nivel de baliza {level} · una carga cada {every}, compartido por todos
-  next_level: "{n} cargas más para el nivel {level}"
-  top_level: 'Nivel máximo: cada carga ahora cuenta para el récord de WLO'
-  cold_at: Se enfría {when}
-  cold_since: Se enfrió {when}. La siguiente carga la reenciende.
+  level_line_shared: Nivel de baliza {level} · un avivamiento cada {every}, compartido por todos
+  next_level: "{n} avivamientos más para el nivel {level}"
+  top_level: 'Nivel máximo: cada avivamiento ahora cuenta para el récord de WLO'
+  cold_at: Se enfría en {when}
+  cold_since: Se enfrió {when}. El siguiente avivamiento lo vuelve a encender.
   burning_since: Ardiendo desde {when}
-  last: Última carga por **{name}** {when}
-  roaring_bonus: 'Rugiente: ¡probabilidades dobles de brillante!'
-  drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
-  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
-  footer: Cárgala de vez en cuando para mantenerla encendida. Las pegatinas caen de las brasas.
-  btn_stoke: Cargar
+  last: Último avivamiento por **{name}** {when}
+  roaring_bonus: 'Rugiente: ¡doble probabilidad de Shiny!'
+  drop_fell: "✨ Un adhesivo salió volando de las brasas: **{rarity}**! El primero en reclamarlo se lo queda."
+  drop_fell_shiny: "🌟 Un adhesivo **Shiny** salió volando de las brasas: **{rarity}**! El primero en reclamarlo se lo queda."
+  footer: Avívalo de vez en cuando para mantenerlo encendido. Los adhesivos salen de las brasas.
+  btn_stoke: Avivar
   btn_claim: Reclamar
   btn_album: Mi álbum
   btn_page: Abrir el diario
@@ -387,48 +390,53 @@ bot_lantern:
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
-  stoked: "🔥 Cargaste la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Reencendiste la baliza: {fuel}% aceite. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente carga se abre tras {every}, y arde durante más tiempo."
-  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
-  next_stoke_shared: 'La siguiente carga se abre {when}, para alguien más: ¡pasa la antorcha!'
-  wait_cooldown: "⏳ La baliza fue cargada recientemente. La siguiente carga se abre {when}."
-  wait_twice: "⏳ Tú fuiste el último en cargarla: la siguiente carga debe ser de alguien más. Puedes cargar de nuevo después de ellos, o si se enfría."
+  stoked: "🔥 Avivaste la baliza: {fuel}% de aceite (+{added}%). +{xp} XP."
+  relit: "🔥 Volviste a encender la baliza: {fuel}% de aceite. +{xp} XP."
+  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: el siguiente avivamiento abre después de {every}, y arde más tiempo."
+  you_dropped: "✨ ¡Un adhesivo salió disparado! Reclámalo antes de que alguien más lo haga."
+  next_stoke_shared: 'El siguiente avivamiento abre en {when}, para alguien más: ¡pasa la antorcha!'
+  wait_cooldown: "⏳ La baliza fue avivada recientemente. El siguiente avivamiento abre en {when}."
+  wait_twice: "⏳ Fuiste el último en avivarla: el siguiente avivamiento debe ser de otra persona. Puedes volver a avivar después de ellos, o si se enfría."
   claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nuevo en tu álbum. +{xp} XP."
   claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
-  shiny_word: ", Brillante"
-  too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
-  nothing_to_claim: No hay ninguna pegatina esperando ahora mismo. Carga la baliza y puede que caiga una.
+  shiny_word: ", Shiny"
+  too_late: 'Muy tarde: **{name}** lo reclamó {when}.'
+  nothing_to_claim: No hay ningún adhesivo esperando ahora mismo. Aviva la baliza y puede que alguno salga.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Pegatinas recolectadas **{have}/{total}** · **{shiny}** Brillantes
+    Adhesivos coleccionados **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Aún no hay pegatinas: carga la baliza y reclama lo que caiga.'
+  album_empty: 'Aún no hay adhesivos: aviva la baliza y reclama lo que salga.'
+  book_heading: "[{tag}] Diario de campo · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_spread: Página {n} de {total}
+  btn_book_prev: Atrás
+  btn_book_next: Siguiente
   wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward lo inicia con /lantern en su canal.'
+  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Administrador lo inicia con /lantern en su canal.'
   use_channel: 'Mantén la linterna encendida se juega en {channel}: usa /lantern allí.'
-  post_recent: 'El juego acaba de publicarse: {link}'
-  posted: El mensaje del juego está ahora en este canal{pinned}. Cualquier anterior fue eliminado.
+  post_recent: 'El juego acaba de ser publicado: {link}'
+  posted: El mensaje del juego está en este canal ahora{pinned}. Se eliminó cualquier mensaje anterior.
   posted_pinned: ", fijado"
-  wipe_denied: Solo los Stewards pueden reiniciar el juego.
-  wipe_ask_all: "¿Reiniciar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y fría, y el nivel, XP y pegatinas de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego permanece donde está."
-  wipe_ask_beacon: "¿Reiniciar la baliza? Vuelve al nivel 1 y fría. Los jugadores mantienen sus niveles, XP y pegatinas. Esto no se puede deshacer."
-  wipe_ask_xp: "¿Reiniciar el nivel y XP de cada jugador? Todos vuelven al nivel 1. Sus pegatinas y la baliza permanecen. Esto no se puede deshacer."
-  wipe_ask_stickers: "¿Reiniciar las pegatinas de cada jugador? Se vacía cada álbum. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
+  wipe_denied: Solo los administradores pueden reiniciar el juego.
+  wipe_ask_all: "¿Reiniciar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y queda fría, y el nivel, la XP y los adhesivos de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego permanece donde está."
+  wipe_ask_beacon: "¿Reiniciar la baliza? Vuelve al nivel 1 y queda fría. Los jugadores conservan sus niveles, XP y adhesivos. Esto no se puede deshacer."
+  wipe_ask_xp: "¿Reiniciar el nivel y la XP de cada jugador? Todos vuelven al nivel 1. Sus adhesivos y la baliza permanecen. Esto no se puede deshacer."
+  wipe_ask_stickers: "¿Reiniciar los adhesivos de cada jugador? Todos los álbumes se vacían. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
   btn_wipe: Reiniciar todo
-  btn_wipe_beacon: Reiniciar baliza
+  btn_wipe_beacon: Reiniciar la baliza
   btn_wipe_xp: Reiniciar niveles y XP
-  btn_wipe_stickers: Reiniciar pegatinas
-  wiped: Reiniciado. Se borraron los álbumes de {players} jugadores, y la baliza comienza de nuevo desde fría.
-  wiped_beacon: 'La baliza se reinició: vuelve al nivel 1 y fría. Los jugadores mantienen sus niveles, XP y pegatinas.'
-  wiped_xp: Se reiniciaron los niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
-  wiped_stickers: Se reiniciaron las pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
-  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Insertar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
+  btn_wipe_stickers: Reiniciar adhesivos
+  wiped: Reiniciado. Los álbumes de {players} jugadores fueron borrados y la baliza comienza de nuevo desde cero.
+  wiped_beacon: 'La baliza fue reiniciada: vuelve al nivel 1 y fría. Los jugadores conservan sus niveles, XP y adhesivos.'
+  wiped_xp: Se reiniciaron los niveles y XP de {players} jugadores. Sus adhesivos y la baliza permanecen.
+  wiped_stickers: Se reiniciaron los adhesivos de {players} jugadores. Sus niveles, XP y la baliza permanecen.
+  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Incrustar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."
