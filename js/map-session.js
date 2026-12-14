@@ -38,7 +38,7 @@ import {
   toggleFullscreen,
   mapFullscreen,
 } from './map.js';
-import { launchQuery } from './activity-frame.js';
+import { launchQuery, connect } from './activity-frame.js';
 
 const tm = (key, vars) => window.t(`map_planner.${key}`, vars);
 const esc = (s) =>
@@ -54,6 +54,9 @@ const QUIET_MS = 10000; // no board open
 const MAX_MS = 60000; // slowest: once a minute while nothing changes (step 6a)
 const SLOWER = 1.5; // each check that finds nothing new waits this much longer
 const HERE_MS = 120000;
+// With live updates (step 6b, Ably): a check now and then, as a safety net only
+const PUSH_MS = 5 * 60 * 1000;
+const PUSH_RETRY_MS = 60 * 1000; // a token that couldn't be fetched: tried again after this
 const IDLE_MS = 30 * 60 * 1000;
 const API = '/api/dashboard';
 // Minutes when planning together, hours when alliances take their turns across time zones
@@ -62,6 +65,13 @@ const TIMERS = [0, 30, 60, 120, 180, 300, 600, 3600, 10800, 21600, 43200, 86400]
 const pass = () => {
   try {
     return localStorage.getItem('auth-session') || '';
+  } catch {
+    return '';
+  }
+};
+const userName = () => {
+  try {
+    return localStorage.getItem('auth-username') || '';
   } catch {
     return '';
   }
@@ -107,6 +117,10 @@ const state = {
   cap: 0,
   full: false, // this month's allowance is used up: nothing more is asked
   draft: null, // the open form's choices, kept when opening fails
+  live: null, // live updates (Ably): { realtime, channel, closed } while connecting or connected
+  pushed: false, // connected: changes arrive by themselves, checks are rare
+  noPush: false, // the site has no live updates set up: checks only
+  pushAfter: 0, // when to try live updates again after a failure
 };
 
 function container() {
@@ -191,7 +205,7 @@ async function assign(square, tag) {
   state.pending[square] = tag;
   const r = await api('POST', { action: 'map-session-set', square, to: tag }).catch(() => null);
   if (!r?.ok) failed(square, r);
-  schedule(300); // everyone's copy, ours included, comes from the next check
+  soon(300); // everyone's copy, ours included, comes from the next check (or live update)
 }
 
 function failed(square, r) {
@@ -272,7 +286,7 @@ async function pick(square) {
   state.picking = false;
   if (!r?.ok) failed(square, r);
   cardAction();
-  schedule(200);
+  soon(200);
 }
 
 async function stewardAction(action, body = {}) {
@@ -281,8 +295,17 @@ async function stewardAction(action, body = {}) {
     window.siteDialog.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
     state.rev = -1;
   }
-  schedule(0);
+  soon(0);
   return r;
+}
+
+/**
+ * After this page's own change: the board again soon, from a check, unless live updates are
+ * connected (the server sends it to everyone, us included). A failure always checks.
+ */
+function soon(ms) {
+  if (state.pushed && state.rev >= 0) return;
+  schedule(ms);
 }
 
 async function poll() {
@@ -291,6 +314,7 @@ async function poll() {
   if (document.hidden || !pass()) return;
   if (Date.now() - state.lastInput > IDLE_MS && state.board) {
     state.paused = true;
+    stopPush(); // the connection closes too; Carry on opens it again
     render();
     return;
   }
@@ -342,30 +366,174 @@ async function poll() {
     if (hereDue) {
       state.lastHere = Date.now();
       state.pollsSinceHere = 0;
-      state.here = j.here || [];
+      if (!state.pushed) state.here = j.here || []; // with live updates: Ably's presence
     }
     if ('board' in j || j.rev !== state.rev) state.every = 0; // something happened: quick again
-    if ('board' in j) {
-      const had = Boolean(state.board);
-      state.board = j.board;
-      // Our own squares are in the server's copy now
-      for (const square of Object.keys(state.pending)) {
-        if (j.board?.changes?.[square]?.to === state.pending[square]) delete state.pending[square];
-      }
-      if (!j.board) state.pending = {};
-      state.rev = j.rev;
-      if (had !== Boolean(j.board)) {
-        announce(tm(j.board ? 'board_opened' : 'board_closed'));
-        if (j.board) state.lastHere = 0; // who's here at once
-        state.setup = false;
-      }
-      applyBoard();
-    } else {
-      state.rev = j.rev;
-    }
+    if ('board' in j) takeBoard(j);
+    else state.rev = j.rev;
+    if (!state.live && !state.noPush && Date.now() >= state.pushAfter) startPush();
   }
   if (r?.ok || wasFailing !== state.failing) render();
   schedule();
+}
+
+/** The board from the server (a check, or a live update): shown, with our own picks settled. */
+function takeBoard(j) {
+  const had = Boolean(state.board);
+  state.board = j.board;
+  // Our own squares are in the server's copy now
+  for (const square of Object.keys(state.pending)) {
+    if (j.board?.changes?.[square]?.to === state.pending[square]) delete state.pending[square];
+  }
+  if (!j.board) state.pending = {};
+  state.rev = j.rev;
+  if (had !== Boolean(j.board)) {
+    announce(tm(j.board ? 'board_opened' : 'board_closed'));
+    if (j.board && !state.pushed) state.lastHere = 0; // who's here at once
+    state.setup = false;
+  }
+  applyBoard();
+}
+
+/** A token for the board's live updates, or null when the site has none set up. */
+async function pushToken(season) {
+  const r = await api('GET', { 'map-session': 'token', season: String(season) });
+  if (r.status === 503 && r.json?.code === 'no_push') return null;
+  if (!r.ok || !r.json?.token) throw new Error(r.json?.error || `token ${r.status}`);
+  return r.json;
+}
+
+/** Who's here, from Ably's presence: each person once, Stewards first, then by name. */
+function hereFrom(members) {
+  const seen = new Map();
+  for (const m of members || []) {
+    const d = m.data && typeof m.data === 'object' ? m.data : {};
+    const name = String(d.name || '').slice(0, 64);
+    if (!name || seen.has(m.clientId)) continue;
+    const pic = String(d.avatar || '');
+    seen.set(m.clientId, {
+      uid: m.clientId,
+      name,
+      // Only a Discord profile picture (others' pages say what theirs is)
+      avatar:
+        /^https:\/\/cdn\.discordapp\.com\/(avatars\/\d+\/\w+|embed\/avatars\/\d)\.(png|webp|gif)(\?size=\d{2,4})?$/.test(
+          pic,
+        )
+          ? pic
+          : '',
+      tag: String(d.tag || '').slice(0, 12),
+      steward: d.steward === true,
+    });
+  }
+  return [...seen.values()].sort(
+    (a, b) => Number(b.steward) - Number(a.steward) || a.name.localeCompare(b.name),
+  );
+}
+
+/**
+ * Live updates (step 6b): the board's channel on Ably, which the server publishes every change
+ * to (api/_board_push.js). While connected, changes arrive by themselves and the page checks
+ * only every 5 minutes; who's here is Ably's presence. If it can't connect (not set up, Ably
+ * down, or the Activity's URL mapping missing), the page keeps checking as before.
+ */
+async function startPush() {
+  if (state.live || state.noPush || state.stopped || state.paused || state.full) return;
+  const live = { closed: false, season: state.season };
+  state.live = live;
+  const retry = () => {
+    if (state.live === live) state.live = null;
+    state.pushAfter = Date.now() + PUSH_RETRY_MS;
+  };
+  let first;
+  let lib;
+  try {
+    first = await pushToken(live.season);
+    if (!first) {
+      state.noPush = true;
+      state.live = null;
+      return;
+    }
+    // Inside Discord the connection goes through the Activity's URL mapping
+    // (js/activity-frame.js), set up with Discord's SDK first
+    if (document.documentElement.classList.contains('in-discord')) await connect();
+    lib = await import('/js/ably.js');
+  } catch {
+    retry();
+    return;
+  }
+  if (live.closed || state.live !== live) return;
+  const { BaseRealtime, WebSocketTransport, FetchRequest, RealtimePresence } = lib;
+  let token = first.token;
+  const realtime = new BaseRealtime({
+    plugins: { WebSocketTransport, FetchRequest, RealtimePresence },
+    clientId: first.clientId,
+    // The first token is the one fetched above; later ones (an hour on) from /api again
+    authCallback: (_params, done) => {
+      if (token) {
+        done(null, token);
+        token = '';
+        return;
+      }
+      pushToken(live.season).then(
+        (t) => done(null, t?.token || null),
+        (err) => done(err?.message || 'token', null),
+      );
+    },
+    echoMessages: false,
+    // Inside Discord only the mapped address can be reached
+    ...(document.documentElement.classList.contains('in-discord') ? { fallbackHosts: [] } : {}),
+  });
+  live.realtime = realtime;
+  realtime.connection.on((change) => {
+    if (state.live !== live) return;
+    const on = change.current === 'connected';
+    if (on === state.pushed) return;
+    state.pushed = on;
+    // Connected: checks become rare. Lost: checking again at once, as before
+    schedule(on ? undefined : 0);
+    render();
+  });
+  const channel = realtime.channels.get(first.channel);
+  live.channel = channel;
+  channel.subscribe('board', (msg) => {
+    const d = msg.data;
+    if (state.live !== live || !d || typeof d.rev !== 'number' || d.rev <= state.rev) return;
+    state.every = 0;
+    takeBoard(d);
+    render();
+  });
+  // Attached afresh (not resumed): messages may have been missed, so a check catches up
+  channel.on('attached', (change) => {
+    if (state.live === live && !change.resumed) schedule(0);
+  });
+  const refreshHere = () =>
+    channel.presence
+      .get()
+      .then((members) => {
+        if (state.live !== live) return;
+        state.here = hereFrom(members);
+        render();
+      })
+      .catch(() => {});
+  channel.presence.subscribe(refreshHere).catch(() => {});
+  channel.presence
+    .enter({ name: userName(), avatar: avatar(), tag: state.me.tag, steward: state.steward })
+    .then(refreshHere)
+    .catch(() => {});
+}
+
+/** Live updates off (away, another season's map): checks take over. */
+function stopPush() {
+  const live = state.live;
+  state.live = null;
+  state.pushed = false;
+  if (!live) return;
+  live.closed = true;
+  try {
+    live.realtime?.close();
+  } catch {
+    // already closed
+  }
 }
 
 /** The month's use, in the start form if it's open (without redrawing what's being filled in). */
@@ -422,7 +590,9 @@ function busy() {
 function schedule(ms) {
   clearTimeout(state.timer);
   if (state.stopped || state.paused || state.full) return;
-  if (ms === undefined) {
+  if (ms === undefined && state.pushed) {
+    ms = PUSH_MS;
+  } else if (ms === undefined) {
     const base = !state.board ? QUIET_MS : busy() ? OPEN_MS : SLOW_MS;
     state.every = state.every ? Math.min(MAX_MS, state.every * SLOWER) : base;
     ms = state.board && !state.lastHere ? 0 : state.every;
@@ -674,7 +844,7 @@ function render(force = false) {
     // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
     // buttons; then the alliances, who's here and what happened
     html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
-      <span class="map-session-title" title="${esc(about)}">${ic('users')}<strong>${esc(season)}</strong><span class="map-session-sr">${esc(about)}</span></span>
+      <span class="map-session-title" title="${esc(about)}">${ic('users')}<strong>${esc(season)}</strong>${state.pushed ? `<span class="map-session-live-dot" title="${esc(tm('board_live_on'))}"><span class="map-session-sr">${esc(tm('board_live_on'))}</span></span>` : ''}<span class="map-session-sr">${esc(about)}</span></span>
       <strong class="map-session-mode">${esc(tm(`session_mode_${t?.mode || 'rounds'}`))}</strong>
       <span class="map-session-turn-text">${esc(turnLine(t))}</span>
       <span class="map-session-timer">${esc(countdown(t))}</span>
@@ -784,6 +954,7 @@ function followSeason() {
   state.setup = false;
   state.lastHere = 0;
   state.here = [];
+  stopPush(); // the other board's channel, on the next check
   applyBoard();
   schedule(0);
 }
@@ -794,7 +965,7 @@ function followSeason() {
  */
 function awake() {
   state.lastInput = Date.now();
-  if (state.timer && state.every > SLOW_MS * 2) schedule(SLOW_MS);
+  if (state.timer && !state.pushed && state.every > SLOW_MS * 2) schedule(SLOW_MS);
 }
 
 function init() {
