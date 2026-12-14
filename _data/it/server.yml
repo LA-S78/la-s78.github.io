@@ -357,22 +357,25 @@ bot_map:
   season_1: Stagione 1
   season_2: Stagione 2
 bot_lantern:
-  title: Keep the Lantern Lit · [{tag}]
+  title: Mantieni la Lanterna accesa · [{tag}]
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci ardenti
+  state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  next_level: "{n} altre ravvivate per il livello {level}"
+  level_line_shared: Livello faro {level} · un'alimentata ogni {every}, condivisa da tutti
+  next_level: "{n} alimentate per il livello {level}"
   cold_at: Si spegne {when}
-  cold_since: Si è spento {when}. La prossima ravvivata lo riaccende.
-  burning_since: Acceso da {when}
-  last: Ultima ravvivata di **{name}** {when}
-  roaring_bonus: 'Ruggente: doppie probabilità di Shiny!'
-  drop_fell: "✨ Un adesivo è volato fuori dalle braci: **{rarity}**! Chi lo reclama per primo lo tiene."
-  drop_fell_shiny: "🌟 Un adesivo **Shiny** è volato fuori dalle braci: **{rarity}**! Chi lo reclama per primo lo tiene."
-  footer: Ravvivalo ogni tanto per tenerlo acceso. Gli adesivi escono dalle braci.
-  btn_stoke: Ravviva
+  cold_since: Si è spenta {when}. La prossima alimentata la riaccenderà.
+  burning_since: Accesa da {when}
+  last: Ultima alimentata di **{name}** {when}
+  next_open: Prossima alimentata disponibile {when}
+  next_ready: Pronta per la prossima alimentata
+  roaring_bonus: 'Ruggente: probabilità doppie di ottenere un adesivo Shiny!'
+  drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Il primo a reclamarlo se lo tiene."
+  drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Il primo a reclamarlo se lo tiene."
+  footer: Alimentala di tanto in tanto per tenerla accesa. Gli adesivi cadono dalle braci.
+  btn_stoke: Alimenta
   btn_claim: Reclama
   btn_album: Il mio album
   btn_page: Apri il diario
@@ -385,33 +388,37 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
-  stoked: "🔥 Hai ravvivato il beacon: {fuel}% olio (+{added}%). +{xp} XP."
-  relit: "🔥 Hai riacceso il beacon: {fuel}% olio. +{xp} XP."
-  you_dropped: "✨ Un adesivo è uscito fuori! Reclamalo prima che lo faccia qualcun altro."
+  stoked: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). +{xp} XP."
+  relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
+  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima alimentata si aprirà tra {every} e brucerà più a lungo."
+  you_dropped: "✨ Un adesivo è caduto! Reclamalo prima che lo faccia qualcun altro."
+  next_stoke_shared: 'La prossima alimentata si apre {when}, per qualcun altro: passa la torcia!'
+  wait_cooldown: "⏳ Il faro è stato alimentato di recente. La prossima alimentata si apre {when}."
+  wait_twice: "⏳ Lo hai alimentato per ultimo: la prossima alimentata deve essere di qualcun altro. Puoi alimentare di nuovo dopo di loro, o se si spegne."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
-  nothing_to_claim: Non ci sono adesivi in attesa al momento. Ravviva il beacon e potrebbe uscirne uno.
+  nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e potrebbe cadere.
   your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny
+    Collezionati **{have}/{total}** adesivi · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Nessun adesivo ancora: ravviva il beacon e reclama ciò che esce.'
+  album_empty: 'Nessun adesivo ancora: alimenta il faro e reclama ciò che cade.'
   wlo_only: Keep the Lantern Lit si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora configurata su questo sito.
-  failed: Qualcosa è andato storto con il beacon. Riprova tra un momento.
-  post_denied: Solo R5 e Steward possono pubblicare il messaggio del gioco.
-  posted: Il messaggio del gioco è ora in questo canale{pinned}. Eventuali messaggi precedenti sono stati rimossi.
-  posted_pinned: ", fissato"
+  failed: Qualcosa è andato storto con il faro. Riprova tra un momento.
+  post_denied: Solo gli R5 e gli Steward possono pubblicare il messaggio del gioco.
+  posted: Il messaggio del gioco è ora in questo canale{pinned}. Quelli vecchi sono stati rimossi.
+  posted_pinned: ", fissato in alto"
   wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il beacon torna al livello 1 e spento, e XP, adesivi e cooldown di ogni giocatore vengono cancellati. Questa operazione non può essere annullata. Il messaggio del gioco rimane dove si trova.
+  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il faro torna al livello 1 e si spegne; XP, adesivi e cooldown di ogni giocatore verranno cancellati. Questa azione è irreversibile. Il messaggio del gioco rimane dove si trova.
   btn_wipe: Resetta tutto
-  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il beacon riparte da spento.
-  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi la Cronologia dei Messaggi (e Gestisci Messaggi per fissarlo).
+  wiped: Resettato. Gli album di {players} giocatori sono stati cancellati e il faro ricomincia da spento.
+  post_failed: 'Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi: Visualizza canale, Invia messaggi, Incorpora link e Leggi cronologia messaggi (e Gestisci messaggi per fissarlo in alto).'
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."
