@@ -91,9 +91,9 @@ map_session:
   no_store: La planificación conjunta aún no está configurada en este sitio.
   not_in_activity: Abre el mapa desde la Actividad de Discord para unirte a su sesión de planificación.
   stewards_only: Solo un Steward puede hacer eso en una sesión de planificación.
-  already: Ya hay una sesión de planificación ejecutándose en esta Actividad.
+  already: Ya hay una sesión de planificación en curso en esta Actividad.
   month_full: Las sesiones de planificación han agotado el límite gratuito de este mes. Se reinician el próximo mes.
-  none: No hay ninguna sesión de planificación ejecutándose en esta Actividad.
+  none: No hay ninguna sesión de planificación activa en esta Actividad.
   failed: No se pudo acceder a la sesión de planificación en este momento. Inténtalo de nuevo en un momento.
   changed: Alguien más eligió al mismo tiempo. Echa otro vistazo e inténtalo de nuevo.
   officers_only: Solo el R4 o R5 de tu alianza puede elegir casillas.

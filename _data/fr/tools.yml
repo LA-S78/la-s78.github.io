@@ -1023,7 +1023,7 @@ map_planner:
   nap_loading: Chargement des joueurs NAP...
   nap_refreshing: Interrogation du jeu pour chaque alliance NAP...
   nap_count: "{n} joueurs dans {a} alliances NAP"
-  nap_empty: 'Aucune position enregistrée pour l''instant : Actualisez pour les charger'
+  nap_empty: 'Aucune position enregistrée : actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
   nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de traqueur par alliance)"
@@ -1032,19 +1032,19 @@ map_planner:
   server_loading_unknown: Chargement de la carte de leur serveur...
   server_title: Serveur {server}
   server_title_unknown: Leur serveur
-  server_player: "{name} à X {x} · Y {y}"
+  server_player: "{name} en X {x} · Y {y}"
   server_members: "{n} membres de [{tag}] {name}"
-  server_alone: 'Seulement {name} : leur alliance n''est pas affichée'
+  server_alone: 'Seul {name} : leur alliance n''est pas affichée'
   server_as_of: au {time}
   server_lookups: "{used} sur {max} recherches d'alliance utilisées aujourd'hui"
-  server_note_no_alliance: Ils ne sont pas dans une alliance.
+  server_note_no_alliance: Ils ne font partie d'aucune alliance.
   server_note_alliance_not_found: Leur alliance n'a pas été trouvée sur ce serveur.
   server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
   server_note_lookups_used: 'Les recherches d''alliance d''aujourd''hui sont épuisées : réessayez demain.'
   server_note_alliance_unavailable: 'Le traqueur n''a pas répondu : leur alliance n''est pas affichée.'
   server_same_map: Qui détient quel territoire est inconnu, la carte affiche donc les niveaux.
   server_back: Retour à notre carte
-  spot_status: "{name} (liste noire) à {x}, {y}"
+  spot_status: "{name} (sur liste noire) en {x}, {y}"
   spot_hide: Masquer
   server_failed: 'La carte de leur serveur ne peut pas être affichée : {error}'
   tag_ambiguous: "[{tag}] pourrait désigner plusieurs alliances ({options}). Tapez le tag exactement, avec les majuscules."
@@ -1136,7 +1136,7 @@ map_planner:
   season_2: Saison 2
   session_region: Planification commune
   session_start: Planifier ensemble
-  session_start_hint: Démarrer une session de planification que tous les membres de cette Activité verront.
+  session_start_hint: Démarrer une session de planification que tous les membres de cette activité peuvent voir.
   session_title: Planification commune · {season}
   session_by: Lancé par {name}
   session_end: Terminer la session
@@ -1144,7 +1144,7 @@ map_planner:
   session_failed: Impossible d'atteindre la session. Nouvelle tentative...
   session_paused: En pause pendant votre absence.
   session_resume: Continuer
-  session_started: Une session de planification a commencé.
+  session_started: Une session de planification a démarré.
   session_ended: La session de planification est terminée.
   session_taken: Cette case est déjà occupée. Choisissez-en une non réclamée.
   session_not_your_turn: C'est au tour de {tag}.

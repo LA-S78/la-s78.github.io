@@ -1080,7 +1080,7 @@ map_planner:
   alliance_plan_failed: 'Operazione fallita: {error}'
   alliance_plan_offline: nessuna connessione
   alliance_plan_newer: "{name} ha salvato il piano di {tag} {when}, dopo che lo hai aperto. Sovrascrivere?"
-  alliance_plan_newer_note: "{name} ha salvato un piano più recente {when}: Annulla le modifiche per vederlo."
+  alliance_plan_newer_note: "{name} ha salvato un piano più recente {when}: annulla le modifiche per vederlo."
   alliance_plan_save_over: Sovrascrivi
   alliance_plan_done: Salvato per {tag}.
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
@@ -1120,7 +1120,7 @@ map_planner:
   col_buffs: Buff Attivi
   buff_research_speed: Velocità Ricerca
   buff_troop_training_speed: Velocità Addestramento Truppe
-  buff_building_speed: Velocità Costruzione
+  buff_building_speed: Velocità Edifici
   buff_march_speed: Velocità Marcia
   buff_grain_gathering: Raccolta Grano
   buff_grain_output: Produzione Grano

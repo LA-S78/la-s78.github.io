@@ -1005,8 +1005,8 @@ map_planner:
   zoom_out: Herauszoomen
   zoom_reset: Die gesamte Karte zeigen
   members_toggle: Meine Mitglieder
-  members_search: Mitglied suchen (Name oder ID)...
-  members_loading: Deine Mitglieder werden geladen...
+  members_search: Mitglied finden (Name oder ID)...
+  members_loading: Lade deine Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
   members_as_of: Positionen von {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
@@ -1087,7 +1087,7 @@ map_planner:
   share_copy_prompt: Den Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
-  share_replace: Diesen geteilten Plan anstelle deines öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
+  share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
   share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
@@ -1132,8 +1132,8 @@ map_planner:
   buff_gathering_speed: Sammelgeschwindigkeit
   all_resources: Alle Ressourcen
   season_label: 'Karte:'
-  season_1: Staffel 1
-  season_2: Staffel 2
+  season_1: Saison 1
+  season_2: Saison 2
   session_region: Gemeinsam planen
   session_start: Gemeinsam planen
   session_start_hint: Starte eine Planungssitzung, die jeder in dieser Aktivität sieht.

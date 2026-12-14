@@ -1020,19 +1020,19 @@ map_planner:
   members_loading: Завантаження учасників...
   members_count: "{n} учасників [{tag}]"
   members_as_of: позиції станом на {time}
-  members_failed: 'Учасників не вдалося відобразити: {error}'
-  members_none: Немає відповідних учасників
+  members_failed: 'Не вдалося показати учасників: {error}'
+  members_none: Учасників не знайдено
   member_coords: X {x} · Y {y}
   member_in: у {place}
   member_close: Закрити
-  game_might: Сила
+  game_might: Могутність
   game_kills: Вбивства
   game_alliance: Альянс
   game_sanctuary: Сховище
   nap_toggle: Усі гравці NAP
   nap_search: Знайти гравця (ім'я, ID або [TAG])...
   nap_loading: Завантаження гравців NAP...
-  nap_refreshing: Опитування кожного альянсу NAP...
+  nap_refreshing: Опитування гри щодо кожного альянсу NAP...
   nap_count: "{n} гравців у {a} альянсах NAP"
   nap_empty: 'Позиції ще не збережені: натисніть «Оновити» для завантаження'
   nap_missing: 'Не завантажено: {tags}'
@@ -1080,7 +1080,7 @@ map_planner:
   share_plan: Поділитися планом
   share_help: 'Посилання на цей план: воно відкривається з вашими змінами в Режимі планувальника.'
   alliance_plan: План альянсу
-  alliance_plan_help: 'Власний план вашого альянсу: його бачать тільки R4 та R5'
+  alliance_plan_help: 'Власний план вашого альянсу: його бачать лише R4 та R5'
   alliance_plan_none: Для {tag} ще нічого не збережено.
   alliance_plan_saved: Збережено {name}, {when}.
   alliance_plan_unsaved: Зміни ще не збережені.
@@ -1151,7 +1151,7 @@ map_planner:
   session_start: Планувати разом
   session_start_hint: Почати сесію планування, яку бачать усі в цій Активності.
   session_title: Спільне планування · {season}
-  session_by: Започатковано {name}
+  session_by: Розпочато {name}
   session_end: Завершити сесію
   session_end_confirm: Завершити сесію планування для всіх? Її дошку буде видалено.
   session_failed: Не вдалося підключитися до сесії. Спроба знову…
@@ -1167,10 +1167,10 @@ map_planner:
   session_mode_steward: Вибір розпорядника
   session_per_turn: Виборів за хід
   session_max: Макс. клітинок на альянс
-  session_no_limit: Без ліміту
+  session_no_limit: Без обмежень
   session_timer: Таймер ходу
   session_timer_off: Без таймера
-  session_seconds: "{n} сек"
+  session_seconds: "{n} секунд"
   session_minutes: "{n} хв"
   session_start_now: Почати сесію
   session_apply: Зберегти правила

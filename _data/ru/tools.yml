@@ -1018,7 +1018,7 @@ map_planner:
   members_toggle: Мои участники
   members_search: Найти участника (имя или ID)...
   members_loading: Загрузка участников...
-  members_count: "{n} участник(а/ов) из [{tag}]"
+  members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
   members_failed: 'Участники не могут быть отображены: {error}'
   members_none: Нет совпадений
@@ -1047,8 +1047,8 @@ map_planner:
   server_members: "{n} участников [{tag}] {name}"
   server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
-  server_lookups: Использовано {used} из {max} поисков альянсов сегодня
-  server_note_no_alliance: Они не состоят в альянсе.
+  server_lookups: Использовано {used} из {max} запросов по альянсам сегодня
+  server_note_no_alliance: Игрок не состоит в альянсе.
   server_note_alliance_not_found: Их альянс не найден на этом сервере.
   server_note_no_tracker: Поиск альянсов сейчас недоступен.
   server_note_lookups_used: 'Лимит запросов по альянсам на сегодня исчерпан: попробуйте завтра.'
@@ -1075,7 +1075,7 @@ map_planner:
   show_plan: Мой план
   show_session: Сессия
   discard: Отменить
-  discard_confirm: Отменить ваши запланированные изменения ({n})? Это действие нельзя будет отменить.
+  discard_confirm: Отменить внесенные изменения ({n})? Это действие нельзя отменить.
   discard_ok: Отменить план
   share_plan: Поделиться планом
   share_help: 'Ссылка на этот план: откроется с вашими изменениями в режиме планировщика.'
@@ -1087,7 +1087,7 @@ map_planner:
   alliance_plan_save: Сохранить для {tag}
   alliance_plan_save_short: Сохранить
   alliance_plan_undo: Отменить изменения
-  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к сохраненному плану альянса?
+  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к плану, сохраненному альянсом?
   alliance_plan_failed: 'Не удалось выполнить: {error}'
   alliance_plan_offline: нет подключения
   alliance_plan_newer: "{name} сохранил план {tag} {when}, после того как вы его открыли. Перезаписать?"
@@ -1099,9 +1099,9 @@ map_planner:
   share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
   share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
   share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
-  share_replace: Открыть этот общий план вместо вашего? Ваш личный план на этом устройстве будет заменен.
+  share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
-  share_nothing: Эта ссылка на план не вносит изменений на текущую карту.
+  share_nothing: Эта ссылка на план не вносит изменений в текущую карту.
   share_invalid: Не удалось прочитать ссылку на план.
   view_locked: Выключите режим планировщика, чтобы изменить вид
   plan_saved: Ваш план сохранен ({n} изменений). Включите режим планировщика, чтобы продолжить.
@@ -1170,8 +1170,8 @@ map_planner:
   session_no_limit: Без ограничений
   session_timer: Таймер хода
   session_timer_off: Без таймера
-  session_seconds: "{n} сек."
-  session_minutes: "{n} мин."
+  session_seconds: "{n} секунд"
+  session_minutes: "{n} мин"
   session_start_now: Начать сессию
   session_apply: Сохранить правила
   session_cancel: Отмена
