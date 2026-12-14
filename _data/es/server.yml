@@ -100,7 +100,6 @@ map_session:
   ping_turn: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season}: {n} por elegir."
   ping_until: Tu turno termina {when} ({left}).
   ping_no_limit: Tu turno no tiene límite de tiempo.
-  ping_open: Abrir tablero
   board_ping_here: Los avisos de turno para el tablero de planificación se publicarán aquí.
   board_ping_bad_channel: Elige uno de los canales de texto del servidor NAP.
   board_ping_no_post: El bot no pudo publicar en ese canal. Dale permisos de Ver canal, Enviar mensajes y Mencionar a todos los roles allí, luego inténtalo de nuevo.

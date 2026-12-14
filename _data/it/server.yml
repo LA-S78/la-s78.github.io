@@ -100,7 +100,6 @@ map_session:
   ping_turn: "{who}, tocca a te sulla bacheca di pianificazione della Stagione {season}: {n} da scegliere."
   ping_until: Il tuo turno termina {when} ({left}).
   ping_no_limit: Il tuo turno non ha limiti di tempo.
-  ping_open: Apri bacheca
   board_ping_here: Le notifiche del turno per la bacheca di pianificazione verranno pubblicate qui.
   board_ping_bad_channel: Scegli uno dei canali testuali del server NAP.
   board_ping_no_post: Il bot non è riuscito a pubblicare nel canale. Concedi i permessi Visualizza canale, Invia messaggi e Menziona tutti i ruoli, quindi riprova.

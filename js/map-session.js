@@ -2,9 +2,9 @@
 // docs/STANDING-BOARD-PLAN.md).
 //
 // One board per season's map for the whole server (step 6a), open until a Steward closes it:
-// alliances in other time zones drop in, take their turn and leave. Shown in the Discord
-// Activity's Territory map, to R4s, R5s and Stewards only (the server refuses everyone else,
-// who see the regular maps). The board lives on the server (api/_map_session.js); this page
+// alliances in other time zones drop in, take their turn and leave. Shown on the Territory map,
+// in the Discord Activity and on the website (step 6d), to R4s, R5s and Stewards only (the
+// server refuses everyone else, who see the regular maps; their pages don't even ask). The board lives on the server (api/_map_session.js); this page
 // asks for it every few seconds (Vercel can't keep a live connection open):
 //   - every 2.5 s (5 s when it isn't this alliance's turn) while things happen, slowing step by
 //     step to once a minute while nothing changes;
@@ -84,11 +84,25 @@ const avatar = () => {
   }
 };
 
-// The Activity only, for now (step 6d brings the board to the website)
+// Inside the Discord Activity: the board opens the map fullscreen there (on the website it
+// stays where it is on the page)
 const inActivity = (() => {
   if (!document.documentElement.classList.contains('in-discord')) return false;
   return Boolean(new URLSearchParams(launchQuery()).get('instance_id'));
 })();
+
+/**
+ * Whether this sign-in may see the board: R4s, R5s and Stewards (the server checks it again).
+ * Members' pages never ask, so the website's many visitors cost nothing (step 6d).
+ */
+function mayPlan() {
+  try {
+    if (localStorage.getItem('auth-steward') === 'true') return true;
+    return ['R4', 'R5'].includes(localStorage.getItem('auth-role'));
+  } catch {
+    return false;
+  }
+}
 
 const state = {
   fullFor: null, // the board this page opened fullscreen for (openFullscreen)
@@ -161,7 +175,7 @@ function leftFullscreen() {
 }
 function openFullscreen() {
   const id = sessionId();
-  if (!id || state.fullFor === id) return;
+  if (!inActivity || !id || state.fullFor === id) return;
   state.fullFor = id;
   if (!leftFullscreen() && !mapFullscreen()) toggleFullscreen();
 }
@@ -971,7 +985,7 @@ function awake() {
 }
 
 function init() {
-  if (!inActivity || !container() || !pass()) return;
+  if (!container() || !pass() || !mayPlan()) return;
   state.season = mapSeason() === 2 ? 2 : 1;
   for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
     document.addEventListener(type, awake, { passive: true, capture: true });

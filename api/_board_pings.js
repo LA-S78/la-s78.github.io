@@ -5,7 +5,7 @@
 // server, mentioning the alliance's tag role (the NAP server's roles are a tag role plus R4/R5,
 // so there is no "MIA R4" role): "@MIA, it's your pick on the Season 2 board", with the
 // turn's end in each reader's own time (Discord's timestamps) and a button that opens the
-// board in the Activity. Discord only notifies people who can see the channel, so it should
+// board in the Activity (or on the website, step 6d). Discord only notifies people who can see the channel, so it should
 // be visible to R4s, R5s and Stewards only (docs/HOWTO.md).
 //
 // The channel: chosen by a Steward on the Steward tools page (?steward=board-pings), kept in the
@@ -15,12 +15,15 @@
 
 import { ALLIANCE_ROLE_SETTINGS, findTag } from './_alliances.js';
 import { sendMessage } from './_discord_send.js';
+import { isTestDeployment } from './_gist.js';
 import { say } from './_messages.js';
 
 const API = 'https://discord.com/api/v10';
 /** The site's Discord app, whose Activity the button opens (as in js/activity-frame.js). */
 export const ACTIVITY_APP_ID = '1524254079235391558';
 const SNOWFLAKE = /^\d{15,22}$/;
+/** The website the second button opens (step 6d): the test site's own board on the test site. */
+const siteOrigin = () => (isTestDeployment() ? 'https://dev.la-s78.app' : 'https://la-s78.app');
 
 /** The NAP Discord server, where the planning channel and the alliances' tag roles are. */
 export const napGuild = (env = process.env) =>
@@ -97,12 +100,19 @@ export function pingMessage({ tag, roleId, season, turn, round, mode }) {
     components: [
       {
         type: 1,
+        // The board in the Activity, or on the website (step 6d)
         components: [
           {
             type: 2,
             style: 5,
-            label: say('map_session.ping_open'),
+            label: say('map_session.ping_open_activity'),
             url: `https://discord.com/activities/${ACTIVITY_APP_ID}?custom_id=board-s${season}`,
+          },
+          {
+            type: 2,
+            style: 5,
+            label: say('map_session.ping_open_site'),
+            url: `${siteOrigin()}/alliance.html?season=${season}#nap-territory`,
           },
         ],
       },

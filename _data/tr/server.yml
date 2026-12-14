@@ -100,7 +100,6 @@ map_session:
   ping_turn: "{who}, {season}. Sezon planlama tahtasında sıra sizde: {n} seçim yapacak."
   ping_until: Sıranız {when} tarihinde sona eriyor ({left}).
   ping_no_limit: Sıranızın süre sınırı yok.
-  ping_open: Tahtayı aç
   board_ping_here: Planlama tahtası için tur bildirimleri burada paylaşılacak.
   board_ping_bad_channel: NAP sunucusunun metin kanallarından birini seçin.
   board_ping_no_post: Bot bu kanala gönderi yapamadı. Bot'a Kanalı Görüntüle, Mesaj Gönder ve Tüm Rollerden Bahset izinlerini verip tekrar deneyin.

@@ -1,6 +1,6 @@
 # Plan: a standing planning board for each server
 
-Status: **agreed (owner, 2026-12-14); 6a and 6b done (Ably set up by the owner), 6c (turn pings) built, 6d (the website) next.** Step 6 of Season 2's map, after planning
+Status: **agreed (owner, 2026-12-14); 6a and 6b done (Ably set up by the owner), 6c (turn pings) done, 6d (the website) built; then a real test with alliances in different time zones.** Step 6 of Season 2's map, after planning
 sessions (step 5, `docs/DECISIONS.md`). The owner's answers are under "Decisions" at the end.
 
 ## Why
