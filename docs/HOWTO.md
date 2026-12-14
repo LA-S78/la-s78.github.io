@@ -484,6 +484,10 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    The bot posts the beacon with Stoke, Claim and My album, and pins it. Posting again moves
    it (the old message is deleted).
 3. Anyone can type `/lantern` (or press My album) to see their own stickers, privately.
+4. To start again (after live tests, or when the numbers change), a Steward types
+   `/lantern action:🧹 Wipe the game and start again` and presses **Wipe everything**. The
+   beacon goes back to cold at level 1, and every player's XP, stickers and cooldown are
+   cleared. The message stays where it is. It can't be undone.
 
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).

@@ -665,6 +665,10 @@
             {
               "name": "📌 Post the game in this channel (R5s and Stewards)",
               "value": "post"
+            },
+            {
+              "name": "🧹 Wipe the game and start again (Stewards)",
+              "value": "wipe"
             }
           ]
         }

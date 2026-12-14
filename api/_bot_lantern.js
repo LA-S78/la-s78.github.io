@@ -11,6 +11,8 @@
 //     place for everyone (after the answer where Vercel allows it).
 //   - /lantern on its own: the beacon privately, with the same buttons (the message may be
 //     far up a busy channel); action:album: the album.
+//   - action:wipe (Stewards): after a confirm button, a fresh start for everyone (beacon,
+//     XP, stickers, cooldowns), so the numbers can be tried live and changed.
 
 import { InteractionResponseType } from 'discord-interactions';
 import { resolveActorName, resolveUserId, sendEphemeralMessage } from './_bot_common.js';
@@ -37,6 +39,7 @@ import {
   savePost,
   stokesFor,
   stoke,
+  wipe,
 } from './_lantern.js';
 
 const API = 'https://discord.com/api/v10';
@@ -200,6 +203,7 @@ export async function handleLanternButton(ctx) {
   try {
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
+    if (action === 'wipe') return await doWipe(ctx, { uid, site });
     return await showAlbum(ctx, { uid, name, site });
   } catch (err) {
     console.error('Lantern:', err);
@@ -340,6 +344,26 @@ export async function handleLanternCommand(ctx) {
       }
       return await postHere(ctx, site);
     }
+    if (action === 'wipe') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
+      return privately(res, {
+        content: say('bot_lantern.wipe_ask'),
+        components: [
+          {
+            type: 1,
+            components: [
+              {
+                type: 2,
+                style: 4,
+                custom_id: 'lantern:wipe',
+                label: say('bot_lantern.btn_wipe'),
+                emoji: { name: '🧹' },
+              },
+            ],
+          },
+        ],
+      });
+    }
     // The beacon privately, with the buttons, and the player's level
     const [{ beacon }, p] = await Promise.all([readBeacon(), readPlayer(uid)]);
     const now = Date.now();
@@ -352,6 +376,19 @@ export async function handleLanternCommand(ctx) {
     console.error('Lantern:', err);
     return sendEphemeralMessage(res, say('bot_lantern.failed'));
   }
+}
+
+/** A Steward confirmed the wipe: everything goes, the message shows a new beacon. */
+async function doWipe(ctx, { uid, site }) {
+  if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.wipe_denied'));
+  const players = await wipe();
+  console.log(`Lantern: wiped by a Steward (${players} players cleared)`);
+  await afterAnswer(() => refreshPost(site));
+  // The question is replaced by the answer, so the button can't be pressed twice
+  return ctx.res.status(200).json({
+    type: InteractionResponseType.UPDATE_MESSAGE,
+    data: { content: say('bot_lantern.wiped', { players }), components: [] },
+  });
 }
 
 /** Posts the game's message in this channel, removes the old one, pins the new one. */

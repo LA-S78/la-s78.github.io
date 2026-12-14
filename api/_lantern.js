@@ -338,5 +338,26 @@ export async function savePost(post, { env = process.env } = {}) {
   await store([['SET', keys(env).post, JSON.stringify(post)]], { env });
 }
 
+/**
+ * Wipes the game for a fresh start (tests on the live server, then tuning the numbers): the
+ * beacon, every player's XP and stickers, and the cooldowns. The message's place is kept, so
+ * the same message just shows a new beacon. Returns how many players were cleared.
+ */
+export async function wipe({ env = process.env } = {}) {
+  const p = lanternPrefix(env);
+  let cursor = '0';
+  let players = 0;
+  do {
+    const [[next, found]] = await store([['SCAN', cursor, 'MATCH', `${p}*`, 'COUNT', 500]], {
+      env,
+    });
+    cursor = String(next);
+    const doomed = (found || []).filter((key) => key !== `${p}post`);
+    players += doomed.filter((key) => key.startsWith(`${p}p:`)).length;
+    if (doomed.length) await store([['DEL', ...doomed]], { env });
+  } while (cursor !== '0');
+  return players;
+}
+
 /** Whether the game can run here (the store is set up). */
 export { storeConfig as lanternReady } from './_map_session.js';

@@ -171,7 +171,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    zaGoburin, Beerakless, Cha0s, Elka (R3, Uncommon). The rarities of the six new stickers and
    Rin's rank are assumed, for the owner to confirm. With no Common stickers, the rarity roll is
    renormalised over the rarities the set has. Discord sends buttons to the live site only, so
-   the game is played there; tests ran against a local copy of the store.
+   the game is played there; tests ran against a local copy of the store. Stewards can wipe
+   the game (`/lantern action:wipe`) to test it live, change the numbers and start again.
 2. **L2. The page.** The beacon and the album as the open book, in the site's style, in the
    Activity (a Lantern tile) and on the website (from the WLO alliance page).
 3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album

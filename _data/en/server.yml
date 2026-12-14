@@ -427,6 +427,10 @@ bot_lantern:
   post_denied: "Only R5s and Stewards can post the game's message."
   posted: "The game's message is in this channel now{pinned}. Any older one was removed."
   posted_pinned: ", pinned"
+  wipe_denied: "Only Stewards can wipe the game."
+  wipe_ask: "Wipe Keep the Lantern Lit for everyone? The beacon goes back to level 1 and cold, and every player's XP, stickers and cooldown are cleared. This can't be undone. The game's message stays where it is."
+  btn_wipe: "Wipe everything"
+  wiped: "Wiped. {players} players' albums were cleared, and the beacon starts again from cold."
   post_failed: "The bot couldn't post here. It needs View Channel, Send Messages, Embed Links and Read Message History (and Manage Messages to pin it)."
 
 bot_caravan:
@@ -609,6 +613,7 @@ bot_commands:
   lantern_action: "Leave blank to see the beacon"
   lantern_album: "📖 My album"
   lantern_post: "📌 Post the game in this channel (R5s and Stewards)"
+  lantern_wipe: "🧹 Wipe the game and start again (Stewards)"
   devupdate: "Copy the live data into the test site's data (Stewards only; only you see the reply)"
   registerbot: "Register alliance server or sync slash commands"
   registerbot_action: "Action to perform (leave blank to get registration portal link)"
