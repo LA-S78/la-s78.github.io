@@ -1,0 +1,164 @@
+// api/_lantern_profile.js
+// Keep the Lantern Lit (docs/LANTERN-PLAN.md, step R2): a player's profile card in Discord,
+// as the owner asked after the tree bot's: the banner (the owner's night city with its
+// lantern tower, images/lantern/banner.webp), the level and XP bar, the player's Discord
+// picture and name with a title for their level, and their numbers (stokes, relights,
+// stickers, Shiny) and place in WLO. Drawn like the sticker book (SVG → PNG with resvg, then
+// WebP) and attached to the player's private reply. Helpers, not an endpoint.
+
+import { Resvg } from '@resvg/resvg-js';
+import sharp from 'sharp';
+import { FONT_FILES } from './_calendar_cards.js';
+import { picture } from './_lantern_book.js';
+import { titleFor } from './_lantern.js';
+
+const W = 1000;
+const H = 640;
+const INK = '#2b1a0c';
+const BROWN = '#6b4e2e';
+
+const esc = (s) =>
+  String(s ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+
+/** Without emoji (no font here draws them; they'd be empty boxes). */
+const plain = (s) =>
+  String(s ?? '')
+    .replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+/** Shortened to about `width` units at `size` (bold Inter capitals: about 0.68 em a letter). */
+const fit = (text, size, width, em = 0.68) => {
+  const s = String(text ?? '');
+  const max = Math.max(4, Math.floor(width / (size * em)));
+  return s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s;
+};
+
+/** The place line under the stats: one line, or two (other languages run longer). */
+function lines(text, top) {
+  const t = plain(text);
+  if (t.length <= 34) {
+    return `<text x="514" y="${top + 50}" font-size="24" fill="${INK}">${esc(t)}</text>`;
+  }
+  const words = t.split(' ');
+  let first = '';
+  while (words.length && (first + ' ' + words[0]).trim().length <= Math.ceil(t.length / 2) + 4) {
+    first = `${first} ${words.shift()}`.trim();
+  }
+  const second = fit(words.join(' '), 22, 460, 0.52);
+  return `<text x="514" y="${top + 36}" font-size="22" fill="${INK}">${esc(first)}</text>
+  <text x="514" y="${top + 64}" font-size="22" fill="${INK}">${esc(second)}</text>`;
+}
+
+/**
+ * The player's Discord picture: only from Discord's own picture server (a made-up address
+ * can't make the server fetch from elsewhere), as a round-ready PNG data URL; null if none.
+ */
+async function avatar(url) {
+  if (!/^https:\/\/cdn\.discordapp\.com\/(avatars|guilds|embed\/avatars)\//.test(url || '')) {
+    return null;
+  }
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return null;
+    const png = await sharp(Buffer.from(await res.arrayBuffer()))
+      .resize(256, 256, { fit: 'cover' })
+      .png()
+      .toBuffer();
+    return `data:image/png;base64,${png.toString('base64')}`;
+  } catch (err) {
+    console.warn('Lantern profile: the Discord picture was not read:', err.message);
+    return null;
+  }
+}
+
+// The stats' small icons, drawn (emoji can't be): flame, a fresh flame on embers, a sticker,
+// a sparkle
+const ICONS = {
+  stokes: `<path d="M0 -14 C7 -6 10 0 8 6 C6 12 -6 12 -8 6 C-10 0 -6 -4 -3 -8 C-2 -3 1 -2 2 -4 C3 -7 1 -11 0 -14 Z" fill="#ea7a1c"/><path d="M0 -2 C3 2 4 5 2 8 C0 10 -3 9 -3 6 C-3 3 -1 1 0 -2 Z" fill="#fcd34d"/>`,
+  relights: `<path d="M0 -13 C6 -6 8 -1 6 4 C4 8 -4 8 -6 4 C-8 -1 -5 -5 -2 -8 C-1 -4 1 -4 1 -6 C1 -8 0 -11 0 -13 Z" fill="#f59e0b"/><rect x="-11" y="7" width="22" height="5" rx="2.5" fill="#57534e"/>`,
+  stickers: `<rect x="-10" y="-12" width="20" height="24" rx="4" fill="#fff8e7" stroke="#8a6939" stroke-width="2.5"/><circle cx="0" cy="-2" r="4.5" fill="#8a6939"/><path d="M-6 8 C-5 3 5 3 6 8 Z" fill="#8a6939"/>`,
+  shiny: `<path d="M0 -14 L3.5 -3.5 L14 0 L3.5 3.5 L0 14 L-3.5 3.5 L-14 0 L-3.5 -3.5 Z" fill="#d97706"/>`,
+};
+
+/**
+ * The card as WebP. `player`: { level, into, need, stokes, relights, have, total, shiny },
+ * `name`: the player's name, `avatarUrl`: their Discord picture (or none), `place`:
+ * { place, of }, `site`: where the banner is, `say`: (key, vars) → text in their language
+ * (keys under bot_lantern.profile_*).
+ */
+export async function profileImage({ player, name, avatarUrl, place, site, say }) {
+  const [banner, face] = await Promise.all([
+    picture(site, '/images/lantern/banner.webp', 1600),
+    avatar(avatarUrl),
+  ]);
+  const p = player;
+  const share = p.need ? Math.min(1, Math.max(0, p.into / p.need)) : 0;
+  const bar = { x: 24, y: 282, w: 952, h: 46 };
+  const fill = share > 0 ? Math.max(bar.h, Math.round(bar.w * share)) : 0;
+  const who = plain(name) || '?';
+  const initial = [...who][0].toUpperCase();
+  const title = say(`bot_lantern.profile_title_${titleFor(p.level)}`);
+
+  const rows = [
+    ['stokes', say('bot_lantern.profile_stokes'), String(p.stokes)],
+    ['relights', say('bot_lantern.profile_relights'), String(p.relights)],
+    ['stickers', say('bot_lantern.profile_stickers'), `${p.have} / ${p.total}`],
+    ['shiny', say('bot_lantern.profile_shiny'), String(p.shiny)],
+  ];
+  const rowH = 50;
+  const rowsTop = 352;
+  const stats = rows
+    .map(([icon, label, value], i) => {
+      const y = rowsTop + i * rowH;
+      return `<g transform="translate(528 ${y + 25})">${ICONS[icon]}</g>
+      <text x="556" y="${y + 34}" font-size="26" font-weight="700" fill="${INK}" letter-spacing="1">${esc(fit(plain(label).toUpperCase(), 26, 280))}</text>
+      <text x="966" y="${y + 34}" font-size="26" font-weight="700" fill="${INK}" text-anchor="end">${esc(value)}</text>
+      <line x1="510" x2="976" y1="${y + rowH}" y2="${y + rowH}" stroke="${BROWN}" stroke-opacity="0.3" stroke-width="1.5"/>`;
+    })
+    .join('');
+  const standing = place?.place
+    ? say('bot_lantern.profile_place', { place: place.place, of: place.of })
+    : say('bot_lantern.profile_unplaced');
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
+    <clipPath id="faceClip"><circle cx="242" cy="440" r="76"/></clipPath>
+    <linearGradient id="ember" x1="0" x2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#e2711d"/></linearGradient>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="30" fill="#f4e8cc" stroke="#5c3e1e" stroke-width="6"/>
+  <g clip-path="url(#bannerClip)">
+    ${banner ? `<image href="${banner}" x="24" y="24" width="952" height="238" preserveAspectRatio="xMidYMid slice"/>` : '<rect x="24" y="24" width="952" height="238" fill="#1e2233"/>'}
+    <rect x="24" y="24" width="952" height="238" fill="url(#fade)"/>
+  </g>
+  <rect x="24" y="24" width="952" height="238" rx="18" fill="none" stroke="#5c3e1e" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="${bar.x}" y="${bar.y}" width="${bar.w}" height="${bar.h}" rx="${bar.h / 2}" fill="#dccaa1"/>
+  <rect x="${bar.x}" y="${bar.y}" width="${fill}" height="${bar.h}" rx="${bar.h / 2}" fill="url(#ember)"/>
+  <text x="${bar.x + 26}" y="${bar.y + 32}" font-size="26" font-weight="700" fill="${INK}">${esc(say('bot_lantern.profile_level', { level: p.level }))}</text>
+  <text x="${bar.x + bar.w - 26}" y="${bar.y + 32}" font-size="24" font-weight="700" fill="${INK}" text-anchor="end">${esc(say('bot_lantern.profile_xp', { into: p.into, need: p.need }))}</text>
+  <circle cx="242" cy="440" r="82" fill="#b8975a"/>
+  ${
+    face
+      ? `<image href="${face}" x="166" y="364" width="152" height="152" clip-path="url(#faceClip)"/>`
+      : `<circle cx="242" cy="440" r="76" fill="#6b4e2e"/><text x="242" y="466" font-size="72" font-weight="700" fill="#f4e8cc" text-anchor="middle">${esc(initial)}</text>`
+  }
+  <text x="242" y="568" font-size="34" font-weight="700" fill="${INK}" text-anchor="middle" letter-spacing="1">${esc(fit(who.toUpperCase(), 34, 420))}</text>
+  <text x="242" y="606" font-size="24" font-weight="700" fill="#8a6939" text-anchor="middle" letter-spacing="2">${esc(fit(plain(title).toUpperCase(), 24, 420))}</text>
+  <line x1="484" x2="484" y1="356" y2="612" stroke="${BROWN}" stroke-opacity="0.35" stroke-width="2"/>
+  ${stats}
+  ${lines(standing, rowsTop + rows.length * rowH)}
+</svg>`;
+  const drawn = new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1100 },
+    background: 'rgba(0,0,0,0)',
+    font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
+  })
+    .render()
+    .asPng();
+  return { webp: await sharp(drawn).webp({ quality: 88 }).toBuffer() };
+}

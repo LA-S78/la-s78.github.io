@@ -62,7 +62,7 @@ export const spreadCount = (stickers) => Math.max(1, Math.ceil(stickers.length /
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
-const PICTURE = /^\/images\/lantern\/(stickers\/[a-z0-9-]+|book)\.webp$/;
+const PICTURE = /^\/images\/lantern\/(stickers\/[a-z0-9-]+|book|banner)\.webp$/;
 
 const LIVE = 'https://la-s78.app';
 
@@ -83,7 +83,7 @@ async function fetchPicture(site, path) {
 }
 
 /** One of the game's own pictures (the site's), at most `width` wide; null if unreadable. */
-async function picture(site, path, width) {
+export async function picture(site, path, width) {
   const key = `${site}${path}@${width}`;
   if (pictures.has(key)) return pictures.get(key);
   if (!PICTURE.test(path)) return null;
