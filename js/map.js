@@ -1192,7 +1192,11 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
 }
 
 export function promptTerritoryAssignment(cityId, svgRoot = null) {
-  if (board && !board.canEdit) return; // watching the session
+  if (board) {
+    // An alliance's pick (js/map-session.js), else the Steward's change below; others watch
+    if (board.tap?.(cityId)) return;
+    if (!board.canEdit) return;
+  }
   const root = svgRoot || getSvgRoot();
 
   const overrideInput = document.getElementById('alliance-override');

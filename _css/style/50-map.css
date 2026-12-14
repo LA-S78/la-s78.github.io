@@ -614,6 +614,141 @@ svg #layer1 path:hover {
   white-space: nowrap;
 }
 
+/* Turns (step 5b): the Steward's rules form, whose turn it is, the order and the log */
+.map-session-rules {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 6px;
+}
+
+.map-session-rules label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.map-session-rules input,
+.map-session-rules select {
+  min-width: 7rem;
+}
+
+.map-session-rules input {
+  width: 7rem;
+}
+
+.map-session-rules-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.map-session-rules .map-session-hint {
+  flex-basis: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.map-session-turn {
+  padding: 4px 8px;
+  border-radius: var(--control-radius);
+}
+
+.map-session-turn.is-mine {
+  background: var(--overlay-8);
+  outline: 2px solid var(--accent-color);
+}
+
+.map-session-mode {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+}
+
+.map-session-timer {
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+
+.map-session-timer:empty {
+  display: none;
+}
+
+.map-session-rules-line {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.map-session-order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-session-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+button.map-session-chip {
+  cursor: pointer;
+}
+
+.map-session-chip.is-turn {
+  border-color: var(--accent-color);
+  background: var(--overlay-8);
+  font-weight: bold;
+}
+
+.map-session-chip.is-full {
+  opacity: 0.55;
+}
+
+.map-session-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.map-session-held {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.map-session-log {
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+
+.map-session-log summary {
+  cursor: pointer;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.map-session-log ol {
+  max-height: 9rem;
+  overflow-y: auto;
+  margin: 4px 0 0;
+  padding-left: 1.4rem;
+}
+
 /* ==========================================================================
    "My members" (leaders only, owner request 2026-11-19; js/map-members.js): a dot for each
    member of the leader's own alliance, a search box and a card for the chosen member.
