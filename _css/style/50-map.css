@@ -731,6 +731,47 @@ button.map-session-chip {
   font-size: 0.7rem;
 }
 
+/* The card below the map during a session: the chosen square's Pick button (or why not),
+   shown only while the card shows that square (js/map.js: .is-held) */
+.info-card .info-action {
+  display: none;
+}
+
+.info-card.is-held .info-action:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.info-pick {
+  border-color: var(--accent-color);
+  color: var(--accent-text);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.info-action-note {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.info-action-note.is-done {
+  color: var(--accent-text);
+}
+
+@media (max-width: 639px) {
+  .info-card.is-held .info-action:not(:empty) {
+    justify-content: stretch;
+    margin-top: 0.25rem;
+  }
+
+  .info-pick {
+    flex: 1;
+  }
+}
+
 .map-session-log {
   margin-top: 6px;
   font-size: 0.75rem;

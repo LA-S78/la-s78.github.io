@@ -942,7 +942,22 @@ function takeSharedPlan(root) {
 
 // Planning together in the Discord Activity (js/map-session.js): a Steward's session shows a
 // shared board in place of this device's own plan, which is kept as it was and comes back after
-let board = null; // { season, changes: { cityId: tag }, canEdit, assign(cityId, tag) }
+let board = null; // { season, changes: { cityId: tag }, canEdit, assign(cityId, tag), tap }
+// During a session, the square an officer chose (js/map-session.js): it stays highlighted and in
+// the card below the map, whose Pick button picks it, while hovering elsewhere only previews
+let heldSquare = null;
+let showCard = null; // the card's painter, from enableMapHighlighting
+
+/** Keep this square in the card below the map (null: none), and show it there now. */
+export function holdSquare(cityId) {
+  heldSquare = cityId && getCityById(cityId) ? cityId : null;
+  if (heldSquare) setHighlightedTerritory(heldSquare);
+  showCard?.(heldSquare ? getCityById(heldSquare) : null);
+}
+
+export function heldTerritory() {
+  return heldSquare;
+}
 
 /** Whether a planning session's board is shown. */
 export const boardShown = () => Boolean(board);
@@ -978,6 +993,7 @@ export function showBoard(next) {
 export function hideBoard() {
   if (!board) return;
   board = null;
+  holdSquare(null);
   isPlannerActive = false;
   showingLive = false;
   draftState = null;
@@ -1820,6 +1836,7 @@ export function enableMapHighlighting(svgRoot = null) {
     if (!card) return;
     if (!cityData) {
       card.classList.add('idle');
+      card.classList.remove('is-held');
       if (cityNameEl) cityNameEl.textContent = tm('hover');
       if (cityLevelEl) cityLevelEl.textContent = tm('level_unknown');
       if (cityOwnerEl) cityOwnerEl.textContent = tm('unclaimed');
@@ -1843,7 +1860,12 @@ export function enableMapHighlighting(svgRoot = null) {
           : tm('no_active_buff');
       cityBuffEl.textContent = buffVal;
     }
+    card.classList.toggle('is-held', cityData.id === heldSquare);
   }
+  showCard = (cityData) => {
+    if (!cityData) card?.classList.remove('is-held');
+    updateInfoCard(cityData);
+  };
 
   const elements = root.querySelectorAll('path, rect, circle, polygon');
   elements.forEach((el) => {
@@ -1892,8 +1914,10 @@ export function enableMapHighlighting(svgRoot = null) {
     });
 
     el.addEventListener('mouseleave', () => {
-      setHighlightedTerritory(null, root);
-      updateInfoCard(null);
+      // Back to the chosen square during a session, else nothing
+      const held = heldSquare ? getCityById(heldSquare) : null;
+      setHighlightedTerritory(held ? heldSquare : null, root);
+      updateInfoCard(held);
     });
 
     el.addEventListener('click', (e) => {
@@ -1905,8 +1929,10 @@ export function enableMapHighlighting(svgRoot = null) {
 
       if (isPlannerActive && !showingLive && cityId) {
         promptTerritoryAssignment(cityId, root);
-        setHighlightedTerritory(cityId, root);
-        updateInfoCard(getCityById(cityId));
+        if (cityId !== heldSquare) {
+          setHighlightedTerritory(cityId, root);
+          updateInfoCard(getCityById(cityId));
+        }
       }
     });
   });

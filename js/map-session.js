@@ -26,6 +26,8 @@ import {
   getCityOwner,
   getAllianceColor,
   cities,
+  holdSquare,
+  heldTerritory,
 } from './map.js';
 import { launchQuery } from './activity-frame.js';
 
@@ -82,6 +84,7 @@ const state = {
   busy: false,
   setup: false, // the Steward's rules form is open (before starting, or to change them)
   tickedFor: 0, // the deadline this page already said was up
+  picking: false, // a pick on its way to the server
 };
 
 function container() {
@@ -116,6 +119,9 @@ function applyBoard() {
   for (const [square, c] of Object.entries(state.board.changes || {})) changes[square] = c.to;
   Object.assign(changes, state.pending);
   showBoard({ season: state.board.season, changes, canEdit: state.steward, assign, tap });
+  // The chosen square again, in its new colour and owner
+  const held = heldTerritory();
+  if (held) holdSquare(held);
 }
 
 /** A Steward's change (the Change to box, or tapping through the alliances). */
@@ -134,32 +140,69 @@ function failed(square, r) {
 }
 
 /**
- * A tap on a square during a session: an officer's pick for their alliance (true: handled),
- * or false for a Steward (their change, through the planner's own tap).
+ * A tap on a square during a session (true: handled here). Not for Stewards (false: their
+ * change, through the planner's own tap). Everyone else's tap chooses the square: it stays in
+ * the card below the map, where an R4/R5 picks it with the Pick button (owner: a button in the
+ * card, not a pop-up, so a mis-tap on a phone picks nothing).
  */
 function tap(square) {
   if (state.steward) return false;
-  const t = turnState();
-  if (!state.me.officer || !t) return true; // watching
-  let problem = null;
-  if (getCityOwner(square) !== 'Unclaimed') problem = tm('session_taken');
-  else if (t.done) problem = tm('session_over');
-  else if (t.mode !== 'free' && !t.turn) problem = tm('session_waiting_line');
-  else if (t.mode !== 'free' && t.turn.tag !== state.me.tag)
-    problem = tm('session_not_your_turn', { tag: t.turn.tag });
-  if (problem) {
-    window.siteDialog?.notice(problem, { tone: 'info' });
-    return true;
-  }
-  pick(square);
+  holdSquare(square);
+  cardAction();
   return true;
 }
 
+/** Why this square can't be picked now (null: it can), as the page sees it. */
+function pickProblem(square) {
+  const t = turnState();
+  if (getCityOwner(square) !== 'Unclaimed') return tm('session_taken');
+  if (t.done) return tm('session_over');
+  if (t.mode !== 'free' && !t.turn) return tm('session_waiting_line');
+  if (t.mode !== 'free' && t.turn.tag !== state.me.tag)
+    return tm('session_not_your_turn', { tag: t.turn.tag });
+  if (t.max && (holdings()[state.me.tag] || 0) >= t.max)
+    return tm('session_at_most', { tag: state.me.tag, n: t.max });
+  return null;
+}
+
+/** The card's Pick button, or why not, for the chosen square (officers only). */
+function cardAction() {
+  const card = document.getElementById('territory-info-card');
+  if (!card) return;
+  let box = card.querySelector('.info-action');
+  if (!box) {
+    box = document.createElement('div');
+    box.className = 'info-action';
+    card.append(box);
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-pick]');
+      if (btn && !btn.disabled) pick(btn.dataset.pick);
+    });
+  }
+  const square = heldTerritory();
+  const t = turnState();
+  let html = '';
+  if (square && state.board && t && !state.steward && state.me.officer) {
+    const mine =
+      getCityOwner(square) === state.me.tag &&
+      (state.pending[square] || state.board.changes?.[square]?.to === state.me.tag);
+    const problem = mine ? tm('session_picked', { tag: state.me.tag }) : pickProblem(square);
+    html = problem
+      ? `<span class="info-action-note${mine ? ' is-done' : ''}">${esc(problem)}</span>`
+      : `<button type="button" class="draft-btn info-pick" data-pick="${esc(square)}"${state.picking ? ' disabled' : ''}>${esc(tm('session_pick_for', { tag: state.me.tag }))}</button>`;
+  }
+  if (box.innerHTML !== html) box.innerHTML = html;
+}
+
 async function pick(square) {
+  state.picking = true;
   state.pending[square] = state.me.tag;
   applyBoard();
+  cardAction();
   const r = await api('POST', { action: 'map-session-pick', square }).catch(() => null);
+  state.picking = false;
   if (!r?.ok) failed(square, r);
+  cardAction();
   schedule(200);
 }
 
@@ -385,6 +428,7 @@ function render(force = false) {
   const show = !state.stopped && (state.board || state.steward);
   if (!show) {
     bar?.remove();
+    cardAction();
     return;
   }
   if (!bar) {
@@ -469,6 +513,7 @@ function render(force = false) {
   bar.innerHTML = `${html}<span class="map-session-live map-session-sr" aria-live="polite"></span>`;
   if (openLog) bar.querySelector('.map-session-log')?.setAttribute('open', '');
   bar.classList.toggle('is-open', Boolean(b));
+  cardAction();
   bar.classList.toggle('is-failing', state.failing);
 }
 
