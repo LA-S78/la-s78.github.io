@@ -561,8 +561,8 @@ bot_commands:
   calendar_share: 'Chi vede la risposta (vuoto: solo tu)'
   calendar_share_private: "🔒 Solo io"
   calendar_share_public: "📢 Tutti in questo canale"
-  nominate: Richiedi un link al portale per inviare le candidature per il forziere settimanale
-  nominate_authenticated: Richiedi un link autenticato al portale per inviare le candidature per il forziere settimanale
+  nominate: Richiedi un link al portale per inviare le candidature per i forzieri settimanali
+  nominate_authenticated: Richiedi un link autenticato al portale per inviare le candidature per i forzieri settimanali
   nominate_show: Lascia vuoto per il link di candidatura
   nominate_show_link: "🔗 Ottieni il link di candidatura"
   nominate_show_list: "📋 Mostra la nostra lista attuale"

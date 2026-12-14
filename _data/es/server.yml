@@ -553,8 +553,8 @@ bot_register:
   busy: "⚠️ Servicio ocupado: {reason}. Por favor, inténtalo de nuevo en unos momentos."
 bot_commands:
   calendar: Ver el Capitolio y los eventos de hoy
-  calendar_view: 'Qué mostrar (vacío: tarjeta del Capitolio)'
-  calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y lo próximo"
+  calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
+  calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y qué sigue"
   calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
   calendar_view_kingdom: "🏰 Reino: eventos de todo el servidor hoy"
   calendar_view_garrison: "⚔️ Guarnición: orden y horarios del evento del Capitolio"
@@ -562,7 +562,7 @@ bot_commands:
   calendar_share_private: "🔒 Solo yo"
   calendar_share_public: "📢 Todos en este canal"
   nominate: Solicitar un enlace al portal para enviar nominaciones de cofres semanales
-  nominate_authenticated: Solicitar un enlace autenticado al portal para enviar nominaciones de cofres semanales
+  nominate_authenticated: Solicitar un enlace al portal autenticado para enviar nominaciones de cofres semanales
   nominate_show: Dejar vacío para el enlace de nominación
   nominate_show_link: "🔗 Obtener el enlace de nominación"
   nominate_show_list: "📋 Mostrar nuestra lista actual"
@@ -576,8 +576,8 @@ bot_commands:
   caravan_alliance: 'Administradores: etiqueta de otra alianza'
   rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (administradores)'
   rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
-  rewards_won: 'Registrar Guerra de Reinos: Ganada (Administrador)'
-  rewards_lost: 'Registrar Guerra de Reinos: Perdida (Administrador)'
+  rewards_won: 'Registrar Guerra de Reinos: Victoria (Administrador)'
+  rewards_lost: 'Registrar Guerra de Reinos: Derrota (Administrador)'
   rewards_reset: Borrar nominaciones de esta semana (Administrador)
   rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Administrador)
   rank: Ver o gestionar clasificaciones de NAP de la alianza

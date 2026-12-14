@@ -569,7 +569,7 @@ bot_commands:
   nominate_alliance: 'Intendants : agir pour une autre alliance (lien de test quand les récompenses sont fermées)'
   caravan: 'Le rotor de caravane de votre alliance : le voir, ou choisir un joueur (leaders)'
   caravan_action: Laisser vide pour voir le rotor
-  caravan_show: "👀 Voir le rotor"
+  caravan_show: "👀 Afficher le rotor"
   caravan_pick: "✅ Choisir un joueur"
   caravan_unpick: "↩️ Annuler un choix"
   caravan_player: Le nom en jeu du joueur (pour choisir ou annuler)
