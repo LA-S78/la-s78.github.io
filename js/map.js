@@ -946,11 +946,6 @@ let board = null; // { season, changes: { cityId: tag }, canEdit, assign(cityId,
 // During a session, the square an officer chose (js/map-session.js): it stays highlighted and in
 // the card below the map, whose Pick button picks it, while hovering elsewhere only previews
 let heldSquare = null;
-// During a session, what the map shows (owner, 2026-12-14): the session's board, the live map,
-// or this device's own plan, to compare before picking. Picks and changes only on the board.
-let boardLook = 'board';
-let lookOwners = null; // 'mine': the live map with this device's plan on top
-let boardView = null; // the view chosen during the session (Levels, Alliances, Resources)
 let showCard = null; // the card's painter, from enableMapHighlighting
 
 /** Keep this square in the card below the map (null: none), and show it there now. */
@@ -985,14 +980,12 @@ export function showBoard(next) {
   }
   if (!isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = true;
-  showingLive = boardLook === 'live';
+  showingLive = false;
   draftState = JSON.parse(JSON.stringify(mapState));
   const owners = { ...liveOwnership(mapState) };
   for (const [cityId, tag] of Object.entries(board.changes || {})) owners[cityId] = { owner: tag };
   draftState.territory_ownership = owners;
-  // Alliances to begin with; then whichever view was chosen (the views stay free in a session)
-  currentColorMode = boardView || 'alliance';
-  boardView = currentColorMode;
+  currentColorMode = 'alliance';
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput) overrideInput.disabled = !board.canEdit;
   const root = getSvgRoot();
@@ -1005,9 +998,6 @@ export function showBoard(next) {
 export function hideBoard() {
   if (!board) return;
   board = null;
-  boardLook = 'board';
-  lookOwners = null;
-  boardView = null;
   holdSquare(null);
   document.getElementById('map-container')?.classList.remove('in-session', 'session-edit');
   isPlannerActive = false;
@@ -1089,21 +1079,6 @@ export function showLiveMap(live, svgRoot = null) {
   syncPlannerControls();
 }
 
-/** During a session: the board, the live map or this device's plan (look only). */
-export function setBoardLook(look, svgRoot = null) {
-  if (!board || !['board', 'live', 'mine'].includes(look)) return;
-  boardLook = look;
-  showingLive = look === 'live';
-  lookOwners = look === 'mine' ? { ...liveOwnership(mapState), ...savedPlan() } : null;
-  const root = svgRoot || getSvgRoot();
-  if (root) setMapColorMode(currentColorMode, root);
-  syncPlannerControls();
-  if (heldSquare) holdSquare(heldSquare);
-  document.dispatchEvent(new CustomEvent('map:board-look', { detail: { look } }));
-}
-
-export const boardLooking = () => (board ? boardLook : null);
-
 /** Throws the plan away (after asking), staying in Planner Mode. */
 export async function discardPlan(svgRoot = null) {
   if (board) return;
@@ -1143,8 +1118,7 @@ export function syncPlannerControls() {
     if (!btn) continue;
     btn.classList.toggle('active', currentColorMode === mode);
     btn.setAttribute('aria-pressed', currentColorMode === mode ? 'true' : 'false');
-    // Planner Mode shows alliance colours only; a session's board can be seen in any view
-    const locked = isPlannerActive && !board && mode !== 'alliance';
+    const locked = isPlannerActive && mode !== 'alliance';
     btn.disabled = locked;
     if (locked) btn.title = tm('view_locked');
     else btn.removeAttribute('title');
@@ -1170,18 +1144,10 @@ export function syncPlannerControls() {
   syncSeasonButtons();
   const live = document.getElementById('btn-plan-live');
   const mine = document.getElementById('btn-plan-mine');
-  const sessionBtn = document.getElementById('btn-plan-board');
-  if (sessionBtn) sessionBtn.hidden = !board;
-  for (const [btn, on] of board
-    ? [
-        [sessionBtn, boardLook === 'board'],
-        [live, boardLook === 'live'],
-        [mine, boardLook === 'mine'],
-      ]
-    : [
-        [live, showingLive],
-        [mine, !showingLive],
-      ]) {
+  for (const [btn, on] of [
+    [live, showingLive],
+    [mine, !showingLive],
+  ]) {
     if (!btn) continue;
     btn.disabled = !isPlannerActive;
     btn.classList.toggle('active', isPlannerActive && on);
@@ -1193,8 +1159,7 @@ export function syncPlannerControls() {
   if (share) share.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput)
-    overrideInput.disabled =
-      !isPlannerActive || showingLive || (board && (!board.canEdit || boardLook !== 'board'));
+    overrideInput.disabled = !isPlannerActive || showingLive || (board && !board.canEdit);
   // A session's board takes the planner's place: its own button and the season stay put
   if (btnDraft) btnDraft.disabled = Boolean(board);
   document
@@ -1204,8 +1169,7 @@ export function syncPlannerControls() {
 
 /** The owner in the plan (the live owner where the plan changes nothing). */
 function plannedOwner(cityId) {
-  const plan = board && boardLook === 'mine' ? lookOwners : draftState?.territory_ownership;
-  const draftData = plan?.[cityId];
+  const draftData = draftState?.territory_ownership?.[cityId];
   if (draftData) return typeof draftData === 'string' ? draftData : draftData.owner || 'Unclaimed';
   const city = getCityById(cityId);
   return city ? city.owner || 'Unclaimed' : 'Unclaimed';
@@ -1223,7 +1187,7 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
   const root = svgRoot || getSvgRoot();
   if (board) {
     // The session's board: shown at once, sent to everyone (js/map-session.js)
-    if (!board.canEdit || boardLook !== 'board') return;
+    if (!board.canEdit) return;
     const tag = newOwnerTag || 'Unclaimed';
     board.changes = { ...board.changes, [cityId]: tag };
     draftState.territory_ownership[cityId] = { owner: tag };
@@ -1253,7 +1217,7 @@ export function promptTerritoryAssignment(cityId, svgRoot = null) {
   if (board) {
     // An alliance's pick (js/map-session.js), else the Steward's change below; others watch
     if (board.tap?.(cityId)) return;
-    if (!board.canEdit || boardLook !== 'board') return;
+    if (!board.canEdit) return;
   }
   const root = svgRoot || getSvgRoot();
 
@@ -1443,7 +1407,6 @@ export function bindMapControls(svgRoot = null) {
     btn.addEventListener('click', () => {
       if (btn.disabled) return;
       setMapColorMode(mode, svgRoot || getSvgRoot());
-      if (board) boardView = mode;
       syncPlannerControls();
     });
   }
@@ -1459,16 +1422,7 @@ export function bindMapControls(svgRoot = null) {
     btn.dataset.bound = 'true';
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (board) setBoardLook(live ? 'live' : 'mine', svgRoot || getSvgRoot());
-      else showLiveMap(live, svgRoot || getSvgRoot());
-    });
-  }
-  const btnBoard = document.getElementById('btn-plan-board');
-  if (btnBoard && !btnBoard.dataset.bound) {
-    btnBoard.dataset.bound = 'true';
-    btnBoard.addEventListener('click', (e) => {
-      e.preventDefault();
-      setBoardLook('board', svgRoot || getSvgRoot());
+      showLiveMap(live, svgRoot || getSvgRoot());
     });
   }
   const btnShare = document.getElementById('btn-share-plan');
@@ -1979,8 +1933,7 @@ export function enableMapHighlighting(svgRoot = null) {
       const city = getTargetCity(e);
       const cityId = city ? city.id : el.id || e.target.id;
 
-      // (in a session, a tap in any look shows the square in the card)
-      if (((isPlannerActive && !showingLive) || board) && cityId) {
+      if (isPlannerActive && !showingLive && cityId) {
         promptTerritoryAssignment(cityId, root);
         if (cityId !== heldSquare) {
           setHighlightedTerritory(cityId, root);

@@ -61,8 +61,6 @@
       <!-- Planner Mode only (greyed out otherwise): compare the plan with the live map, and
            throw the plan away. Turning the planner off keeps the plan. -->
       <div class="segmented-control planner-compare" role="group" aria-label="{{ "map_planner.compare_label" | t }}">
-        <!-- During a planning session (js/map-session.js): the session's board, before Live / My plan -->
-        <button id="btn-plan-board" class="toggle-btn" type="button" aria-pressed="false" hidden>{{ "map_planner.show_session" | t }}</button>
         <button id="btn-plan-live" class="toggle-btn" type="button" aria-pressed="false" disabled>{{ "map_planner.show_live" | t }}</button>
         <button id="btn-plan-mine" class="toggle-btn" type="button" aria-pressed="false" disabled>{{ "map_planner.show_plan" | t }}</button>
       </div>

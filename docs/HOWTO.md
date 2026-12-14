@@ -368,8 +368,6 @@ One database serves both sites: every key starts with `ms:live:` or `ms:dev:`, s
 deployment itself. The free plan has 500,000 commands a month (testing on dev counts too);
 new sessions stop at 420,000 (`MONTHLY_CAP` in `api/_map_session.js`). Use the store for map
 sessions only: the free plan allows one database.
-Running sessions stop at 470,000 (`HARD_CAP`), and a session stops after 3 hours. A
-Steward sees the month's use when starting one.
 
 To use it: open the Territory map in the Activity as a Steward, press **Plan together**, choose
 how alliances pick (Rounds, Free pick or Steward's call) and the limits, and press **Start

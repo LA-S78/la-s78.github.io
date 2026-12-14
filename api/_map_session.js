@@ -5,7 +5,7 @@
 //
 // Reached through /api/dashboard (no function of its own: 12-function limit), before it reads the
 // Gist, so a check costs one store command and no Gist read:
-//   GET  ?map-session=poll&instance=…&rev=…[&here=1&polls=n&avatar=…][&usage=1 (Stewards)]
+//   GET  ?map-session=poll&instance=…&rev=…[&here=1&polls=n&avatar=…]
 //   POST { action: 'map-session-start', instance, season, settings }  Stewards
 //   POST { action: 'map-session-pick', instance, square }   the R4/R5 of the alliance whose turn
 //   POST { action: 'map-session-set', instance, square, to }  Stewards: any square, any time
@@ -55,9 +55,6 @@ const MEMBER_SECONDS = 30 * 60;
 const HERE_FRESH_MS = 45 * 1000; // not heard from for longer: gone
 /** The month's use (store commands, roughly) past which no session starts. */
 export const MONTHLY_CAP = 420000;
-// …and running sessions stop at this, before the free plan's 500,000 (the pages stop asking;
-// a check is about one command, so this also keeps sessions well inside Vercel's monthly calls)
-export const HARD_CAP = 470000;
 const INSTANCE = /^[\w.:-]{1,100}$/;
 
 /** The store's address and key (Vercel's Upstash integration), or null when not set up. */
@@ -297,30 +294,20 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
           ['LRANGE', k.log, 0, 19],
         );
       }
-      // A Steward about to start: how much of the month is used (shown in the start form)
-      const usage = input.usage === '1' && steward;
-      if (usage) cmds.push(['GET', k.use]);
       if (cmds.length) {
         const r = await run(cmds);
-        let at = 0;
         if (input.here === '1') {
           out.used = Number(r[2]) || 0;
           out.here = hereList(hashOf(r[4]), now);
-          at = 5;
         }
         if (changed) {
+          const at = input.here === '1' ? 5 : 0;
           out.board = boardOf(
             parse(r[at]),
             hashOf(r[at + 1]),
             parse(r[at + 2]),
             (r[at + 3] || []).map(parse).filter(Boolean),
           );
-          at += 4;
-        }
-        if (usage) out.used = Number(r[at]) || 0;
-        if (out.used !== undefined) {
-          out.cap = MONTHLY_CAP;
-          out.full = out.used >= HARD_CAP; // the pages stop asking until next month
         }
       }
       return res.status(200).json(out);
