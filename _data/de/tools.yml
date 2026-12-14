@@ -1059,7 +1059,7 @@ map_planner:
   override_placeholder: Z. B. WLO
   override_help: Gib einen Tag ein, um die Klick-Zuweisungen zu überschreiben. Leer lassen zum Durchwechseln.
   submit_plan: Plan einreichen
-  compare_label: Vergleiche den Plan mit der Live-Karte
+  compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
   show_session: Sitzung
@@ -1067,8 +1067,8 @@ map_planner:
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
   share_plan: Plan teilen
-  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planungsmodus.'
-  share_copied: 'Link kopiert: füge ihn in Discord oder eine Nachricht ein.'
+  share_help: 'Ein Link zu diesem Plan: Er öffnet sich mit deinen Änderungen im Planungsmodus.'
+  share_copied: 'Link kopiert: Füge ihn in Discord oder eine Nachricht ein.'
   share_copy_prompt: Link zum Plan kopieren
   share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
@@ -1119,14 +1119,14 @@ map_planner:
   season_label: 'Karte:'
   season_1: Saison 1
   season_2: Saison 2
-  session_region: Gemeinsame Planung
+  session_region: Gemeinsam planen
   session_start: Gemeinsam planen
   session_start_hint: Starte eine Planungssitzung, die jeder in dieser Aktivität sieht.
-  session_title: Gemeinsame Planung · {season}
+  session_title: Gemeinsam planen · {season}
   session_by: Gestartet von {name}
   session_end: Sitzung beenden
   session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird verworfen.
-  session_failed: Kann die Sitzung nicht erreichen. Versuche es erneut…
+  session_failed: Sitzung nicht erreichbar. Versuche es erneut...
   session_paused: Pausiert, während du weg warst.
   session_resume: Fortfahren
   session_started: Eine Planungssitzung wurde gestartet.

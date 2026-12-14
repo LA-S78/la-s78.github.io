@@ -1034,18 +1034,18 @@ map_planner:
   nap_loading: Загрузка игроков NAP...
   nap_refreshing: Запрос данных по всем альянсам NAP...
   nap_count: "{n} игроков в {a} альянсах NAP"
-  nap_empty: 'Позиции еще не сохранены: обновите, чтобы загрузить их'
+  nap_empty: 'Позиции еще не сохранены: нажмите «Обновить»'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
   nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос трекера на альянс)
   nap_refresh_wait: 'Данные только что обновлены: повторите через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
-  server_loading_unknown: Загрузка их карты сервера...
+  server_loading_unknown: Загрузка карты их сервера...
   server_title: Сервер {server}
   server_title_unknown: Их сервер
   server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} участников [{tag}] {name}"
-  server_alone: 'Только {name}: их альянс не показан'
+  server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
   server_lookups: Использовано {used} из {max} запросов по альянсам сегодня
   server_note_no_alliance: Они не состоят в альянсе.
@@ -1117,7 +1117,7 @@ map_planner:
   col_holdings: Владения
   col_buffs: Активные баффы
   buff_research_speed: Скорость исследований
-  buff_troop_training_speed: Скорость обучения войск
+  buff_troop_training_speed: Скорость тренировки войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна

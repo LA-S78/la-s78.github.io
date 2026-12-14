@@ -1084,11 +1084,11 @@ map_planner:
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Plein : Récolte'
+  solid_gather: 'Solide : Récolte'
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
-  hover: Survolez un territoire
+  hover: Survoler un territoire
   owner: 'Propriétaire :'
   unclaimed: Non revendiqué
   buff: 'Buff :'
@@ -1161,8 +1161,8 @@ map_planner:
   session_skip: Passer le tour
   session_log: Ce qui s'est passé ({n})
   session_log_pick: "{by} a choisi {square} pour {tag}."
-  session_log_set: "{by} a défini {square} sur {tag}."
-  session_log_timeout: "{tag} a manqué de temps."
+  session_log_set: "{by} a attribué {square} à {tag}."
+  session_log_timeout: "{tag} a épuisé son temps."
   session_log_skip: "{by} a passé le tour de {tag}."
   session_log_give: "{by} a donné le tour à {tag}."
   session_log_settings: "{by} a modifié les règles ({mode})."

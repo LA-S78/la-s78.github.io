@@ -1023,7 +1023,7 @@ map_planner:
   members_failed: 'Не вдалося показати учасників: {error}'
   members_none: Учасників не знайдено
   member_coords: X {x} · Y {y}
-  member_in: в {place}
+  member_in: у {place}
   member_close: Закрити
   game_might: Могутність
   game_kills: Вбивства
@@ -1046,8 +1046,8 @@ map_planner:
   server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} учасників [{tag}] {name}"
   server_alone: 'Тільки {name}: їхній альянс не відображається'
-  server_as_of: на {time}
-  server_lookups: "{used} з {max} перевірок альянсів використано сьогодні"
+  server_as_of: станом на {time}
+  server_lookups: Використано {used} з {max} пошуків альянсів сьогодні
   server_note_no_alliance: Вони не в альянсі.
   server_note_alliance_not_found: Їхній альянс не знайдено на тому сервері.
   server_note_no_tracker: Пошук альянсів зараз недоступний.
@@ -1091,8 +1091,8 @@ map_planner:
   view_locked: Вимкніть режим планувальника, щоб змінити перегляд
   plan_saved: Ваш план збережено ({n} змін). Увімкніть режим планувальника, щоб продовжити.
   fullscreen: На весь екран
-  toggle_fullscreen: Перемкнути на весь екран
-  exit: Вийти
+  toggle_fullscreen: Перемкнути повноекранний режим
+  exit: Вихід
   grain: Зерно
   timber: Деревина
   herbs: Трави
@@ -1100,7 +1100,7 @@ map_planner:
   stripe_output: 'Смуга: Виробництво'
   level_unknown: Рівень --
   level: Рівень {n}
-  hover: Наведіть курсор на територію
+  hover: Наведіть на територію
   owner: 'Власник:'
   unclaimed: Нічийна
   buff: 'Бафф:'
@@ -1136,7 +1136,7 @@ map_planner:
   session_start: Планувати разом
   session_start_hint: Розпочніть сесію планування, яку бачать усі учасники цієї активності.
   session_title: Спільне планування · {season}
-  session_by: Започатковано {name}
+  session_by: Розпочато {name}
   session_end: Завершити сесію
   session_end_confirm: Завершити сесію планування для всіх? Дошку буде видалено.
   session_failed: Не вдалося з'єднатися з сесією. Спроба знову...
@@ -1149,7 +1149,7 @@ map_planner:
   session_mode: Спосіб вибору альянсами
   session_mode_rounds: Раунди
   session_mode_free: Вільний вибір
-  session_mode_steward: Вибір стюарда
+  session_mode_steward: Вибір розпорядника
   session_per_turn: Виборів за хід
   session_max: Максимум клітинок на альянс
   session_no_limit: Без обмежень
@@ -1157,7 +1157,7 @@ map_planner:
   session_timer_off: Без таймера
   session_seconds: "{n} секунд"
   session_minutes: "{n} хв"
-  session_start_now: Почати сесію
+  session_start_now: Розпочати сесію
   session_apply: Зберегти правила
   session_cancel: Скасувати
   session_rules_start_hint: Усі в цій активності бачать дошку {season}. Раунди йдуть у порядку рангу NAP, однаково кожен раунд; при виборі розпорядника ви вирішуєте, чия черга.

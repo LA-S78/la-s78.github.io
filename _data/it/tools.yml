@@ -1010,7 +1010,7 @@ map_planner:
   members_count: "{n} membri di [{tag}]"
   members_as_of: posizioni al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
-  members_none: Nessun membro corrisponde
+  members_none: Nessun membro trovato
   member_coords: X {x} · Y {y}
   member_in: in {place}
   member_close: Chiudi
@@ -1064,7 +1064,7 @@ map_planner:
   show_plan: Mio piano
   show_session: Sessione
   discard: Scarta
-  discard_confirm: Scartare le modifiche pianificate ({n})? L'operazione è irreversibile.
+  discard_confirm: Scartare le modifiche pianificate ({n})? Questa operazione non può essere annullata.
   discard_ok: Scarta piano
   share_plan: Condividi piano
   share_help: 'Un link a questo piano: si apre con le tue modifiche in Modalità Pianificatore.'
@@ -1079,7 +1079,7 @@ map_planner:
   view_locked: Disattiva Modalità Pianificatore per cambiare visualizzazione
   plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificatore per continuare.
   fullscreen: Schermo intero
-  toggle_fullscreen: Attiva/Disattiva Schermo intero
+  toggle_fullscreen: Attiva/Disattiva schermo intero
   exit: Esci
   grain: Grano
   timber: Legname
@@ -1113,7 +1113,7 @@ map_planner:
   buff_timber_output: Produzione Legname
   buff_herb_gathering: Raccolta Erbe
   buff_herb_output: Produzione Erbe
-  buff_healing_speed: Velocità Cura
+  buff_healing_speed: Velocità Guarigione
   buff_gathering_speed: Velocità Raccolta
   all_resources: Tutte le risorse
   season_label: 'Mappa:'
@@ -1138,7 +1138,7 @@ map_planner:
   session_mode_free: Scelta libera
   session_mode_steward: Decisione dello Steward
   session_per_turn: Scelte per turno
-  session_max: Massimo spazi per alleanza
+  session_max: Massimo caselle per alleanza
   session_no_limit: Nessun limite
   session_timer: Timer turno
   session_timer_off: Nessun timer
@@ -1161,7 +1161,7 @@ map_planner:
   session_skip: Salta turno
   session_log: Cosa è successo ({n})
   session_log_pick: "{by} ha scelto {square} per {tag}."
-  session_log_set: "{by} ha impostato {square} per {tag}."
+  session_log_set: "{by} ha assegnato {square} a {tag}."
   session_log_timeout: "{tag} ha esaurito il tempo."
   session_log_skip: "{by} ha saltato il turno di {tag}."
   session_log_give: "{by} ha passato il turno a {tag}."
