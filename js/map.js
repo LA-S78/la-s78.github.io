@@ -1004,7 +1004,9 @@ let heldSquare = null;
 // During a session, what the map shows (owner, 2026-12-14): the session's board, the live map,
 // or this device's own plan, to compare before picking. Picks and changes only on the board.
 let boardLook = 'board';
-let lookOwners = null; // 'mine': the live map with this device's plan on top
+// 'mine': the live map with this device's plan on top; 'ours': with the alliance's saved plan
+// (an R4/R5's Alliance plan, js/map-alliance-plan.js)
+let lookOwners = null;
 let boardView = null; // the view chosen during the session (Levels, Alliances, Resources)
 let showCard = null; // the card's painter, from enableMapHighlighting
 
@@ -1152,12 +1154,21 @@ export function showLiveMap(live, svgRoot = null) {
   updateProposalUI();
 }
 
-/** During a session: the board, the live map or this device's plan (look only). */
-export function setBoardLook(look, svgRoot = null) {
-  if (!board || !['board', 'live', 'mine'].includes(look)) return;
+/**
+ * During a session: the board, the live map, this device's plan or the alliance's (look only;
+ * `ours` is the alliance plan's changes, { cityId: owner }).
+ */
+export function setBoardLook(look, svgRoot = null, ours = null) {
+  if (!board || !['board', 'live', 'mine', 'ours'].includes(look)) return;
+  if (look === 'ours' && !ours) return;
   boardLook = look;
   showingLive = look === 'live';
-  lookOwners = look === 'mine' ? { ...liveOwnership(mapState), ...savedPlan() } : null;
+  if (look === 'mine') lookOwners = { ...liveOwnership(mapState), ...savedPlan() };
+  else if (look === 'ours') {
+    const plan = {};
+    for (const [id, owner] of Object.entries(ours)) if (getCityById(id)) plan[id] = { owner };
+    lookOwners = { ...liveOwnership(mapState), ...plan };
+  } else lookOwners = null;
   const root = svgRoot || getSvgRoot();
   if (root) setMapColorMode(currentColorMode, root);
   syncPlannerControls();
@@ -1237,15 +1248,17 @@ export function syncPlannerControls() {
   if (sessionBtn) sessionBtn.hidden = !board;
   // The alliance's own plan (js/map-alliance-plan.js): Season 2, an R4/R5, outside a session
   const allianceBtn = document.getElementById('btn-plan-alliance');
-  const allianceShown = mapSeason() === 2 && !board && isAllianceOfficer();
+  // (in a session too: the alliance's saved plan, to compare before picking)
+  const allianceShown = mapSeason() === 2 && isAllianceOfficer();
   if (allianceBtn) allianceBtn.hidden = !allianceShown;
   if (!allianceShown) allianceLook = false;
-  const inAlliance = isPlannerActive && allianceLook;
+  const inAlliance = isPlannerActive && allianceLook && !board;
   for (const [btn, on] of board
     ? [
         [sessionBtn, boardLook === 'board'],
         [live, boardLook === 'live'],
         [mine, boardLook === 'mine'],
+        [allianceBtn, boardLook === 'ours'],
       ]
     : [
         [live, showingLive],
@@ -1285,7 +1298,7 @@ export function syncPlannerControls() {
 
 /** The owner in the plan (the live owner where the plan changes nothing). */
 function plannedOwner(cityId) {
-  const plan = board && boardLook === 'mine' ? lookOwners : draftState?.territory_ownership;
+  const plan = board && lookOwners ? lookOwners : draftState?.territory_ownership;
   const draftData = plan?.[cityId];
   if (draftData) return typeof draftData === 'string' ? draftData : draftData.owner || 'Unclaimed';
   const city = getCityById(cityId);

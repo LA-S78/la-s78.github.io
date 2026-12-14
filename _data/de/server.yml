@@ -84,7 +84,7 @@ api_dashboard:
   player_removed: Dieser Spieler wurde entfernt.
 alliance_plan:
   bad: Dieser Allianz-Plan wurde nicht verstanden.
-  officers_only: Nur die R4s und R5s deiner Allianz können den Plan sehen und speichern.
+  officers_only: Nur die R4 und R5 deiner Allianz können den Plan sehen und speichern.
   newer: "{name} hat den Allianz-Plan gespeichert, seit du ihn geöffnet hast."
 map_session:
   bad: Diese Planungsanfrage wurde nicht verstanden.
