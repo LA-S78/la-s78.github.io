@@ -1125,7 +1125,6 @@ map_planner:
   session_by: Iniciado por {name}
   session_end: Finalizar sesión
   session_end_confirm: "¿Finalizar la sesión de planificación para todos? Su tablero será eliminado."
-  session_here: 'Aquí ahora: {n}'
   session_failed: No se puede contactar con la sesión. Intentando de nuevo...
   session_paused: Pausado mientras estabas fuera.
   session_resume: Continuar

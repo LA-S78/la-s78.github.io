@@ -1125,7 +1125,6 @@ map_planner:
   session_by: Démarré par {name}
   session_end: Terminer la session
   session_end_confirm: Terminer la session de planification pour tout le monde ? Le tableau sera supprimé.
-  session_here: 'Présents : {n}'
   session_failed: Impossible de joindre la session. Nouvelle tentative...
   session_paused: En pause pendant votre absence.
   session_resume: Continuer

@@ -1125,7 +1125,6 @@ map_planner:
   session_by: Avviata da {name}
   session_end: Termina sessione
   session_end_confirm: Terminare la sessione di pianificazione per tutti? La bacheca verrà eliminata.
-  session_here: 'Presenti ora: {n}'
   session_failed: Impossibile raggiungere la sessione. Riprovo…
   session_paused: In pausa durante la tua assenza.
   session_resume: Continua
