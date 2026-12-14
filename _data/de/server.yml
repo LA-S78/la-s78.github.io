@@ -88,21 +88,23 @@ alliance_plan:
   newer: "{name} hat den Allianz-Plan gespeichert, seit du ihn geöffnet hast."
 map_session:
   bad: Diese Planungsanfrage wurde nicht verstanden.
-  no_store: Die gemeinsame Planung ist auf dieser Seite noch nicht eingerichtet.
-  not_in_activity: Öffne die Karte über die Discord-Aktivität, um der Planungssitzung beizutreten.
-  stewards_only: Nur ein Verwalter kann dies in einer Planungssitzung tun.
-  already: In dieser Aktivität läuft bereits eine Planungssitzung.
-  month_full: Die Planungssitzungen haben das Freikontingent für diesen Monat ausgeschöpft. Sie beginnen nächsten Monat wieder.
-  none: In dieser Aktivität läuft keine Planungssitzung.
-  failed: Die Planungssitzung konnte gerade nicht erreicht werden. Versuche es in einem Moment erneut.
-  changed: Jemand anderes hat im gleichen Moment gewählt. Schaue noch einmal nach und versuche es erneut.
-  officers_only: Nur deine R4 oder R5 der Allianz können Felder auswählen.
-  not_listed: Deine Allianz ist nicht in der Reihenfolge der Allianzen dieser Sitzung aufgeführt.
-  taken: Dieses Feld ist bereits belegt. Wähle ein freies aus.
-  not_your_turn: Es ist an {tag} die Reihe.
-  waiting: Warte darauf, dass der Verwalter deiner Allianz die Reihe gibt.
+  no_store: Gemeinsames Planen ist auf dieser Seite noch nicht eingerichtet.
+  not_in_activity: Öffne die Karte über die Discord Activity, um der Planungssitzung beizutreten.
+  stewards_only: Nur ein Steward kann das in einer Planungssitzung tun.
+  already: In dieser Activity läuft bereits eine Planungssitzung.
+  month_full: Die Planungssitzungen haben das kostenlose Kontingent für diesen Monat ausgeschöpft. Sie beginnen nächsten Monat wieder.
+  none: In dieser Activity läuft keine Planungssitzung.
+  failed: Die Planungssitzung konnte gerade nicht erreicht werden. Versuche es gleich noch einmal.
+  changed: Jemand anderes hat im selben Moment gewählt. Schau nochmal nach und versuche es erneut.
+  officers_only: Nur der R4 oder R5 deiner Allianz kann Felder auswählen.
+  not_listed: Deine Allianz steht nicht in der Reihenfolge der Allianzen für diese Sitzung.
+  taken: Dieses Feld ist bereits besetzt. Wähle ein freies aus.
+  paused: Der Steward hat die Wahl pausiert. Warte, bis sie fortgesetzt wird.
+  nothing_to_undo: Es gibt nichts mehr zum Rückgängigmachen.
+  not_your_turn: Es ist {tag} an der Reihe.
+  waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   max_reached: Deine Allianz hat die maximal erlaubte Anzahl an Feldern in dieser Sitzung erreicht.
-  done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
+  done: 'Die Wahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).
