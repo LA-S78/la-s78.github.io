@@ -88,21 +88,23 @@ alliance_plan:
   newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
   bad: Bu planlama isteği anlaşılamadı.
-  no_store: Bu sitede henüz birlikte planlama özelliği ayarlanmadı.
-  not_in_activity: Planlama oturumuna katılmak için haritayı Discord Aktivitesi üzerinden açın.
+  no_store: Bu sitede henüz ortak planlama özelliği ayarlanmadı.
+  not_in_activity: Planlama oturumuna katılmak için haritayı Discord Aktivitesi içinden açın.
   stewards_only: Bir planlama oturumunda bunu sadece bir Yönetici yapabilir.
-  already: Bu Aktivitede halihazırda bir planlama oturumu çalışıyor.
-  month_full: Planlama oturumları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar başlayacak.
+  already: Bu Aktivitede zaten devam eden bir planlama oturumu var.
+  month_full: Planlama oturumları bu aylık ücretsiz kotayı doldurdu. Gelecek ay tekrar başlayacaklar.
   none: Bu Aktivitede çalışan bir planlama oturumu yok.
-  failed: Planlama oturumuna şu anda ulaşılamadı. Birazdan tekrar deneyin.
+  failed: Planlama oturumuna şu an ulaşılamıyor. Birazdan tekrar deneyin.
   changed: Başka biri aynı anda seçim yaptı. Lütfen tekrar kontrol edip deneyin.
-  officers_only: Sadece ittifakınızın R4 veya R5'i kare seçebilir.
+  officers_only: Sadece ittifakınızın R4 veya R5 yetkilileri kare seçebilir.
   not_listed: İttifakınız bu oturumun ittifak sıralamasında yer almıyor.
-  taken: Bu kare zaten alınmış. Alınmamış bir kare seçin.
+  taken: Bu kare zaten alınmış. Alınmamış bir tane seçin.
+  paused: Yönetici seçimi duraklattı. Devam etmesini bekleyin.
+  nothing_to_undo: Geri alınacak bir şey kalmadı.
   not_your_turn: Sıra {tag} ittifakında.
   waiting: Yöneticinin ittifakınıza sıra vermesini bekleyin.
   max_reached: İttifakınız bu oturumda izin verilen maksimum kare sayısına ulaştı.
-  done: 'Seçim sona erdi: artık kimse kare seçemez.'
+  done: 'Seçim sona erdi: Artık kimse yeni kare seçemez.'
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).
