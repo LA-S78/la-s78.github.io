@@ -1017,7 +1017,7 @@ map_planner:
   zoom_reset: Показать всю карту
   members_toggle: Мои участники
   members_search: Найти участника (имя или ID)...
-  members_loading: Загрузка ваших участников...
+  members_loading: Загрузка участников...
   members_count: "{n} участников [{tag}]"
   members_as_of: позиции на {time}
   members_failed: 'Не удалось показать участников: {error}'
@@ -1043,7 +1043,7 @@ map_planner:
   server_loading_unknown: Загрузка карты их сервера...
   server_title: Сервер {server}
   server_title_unknown: Их сервер
-  server_player: "{name} на X {x} · Y {y}"
+  server_player: "{name} в X {x} · Y {y}"
   server_members: "{n} участников [{tag}] {name}"
   server_alone: 'Только {name}: их альянс не отображается'
   server_as_of: на {time}
@@ -1055,7 +1055,7 @@ map_planner:
   server_note_alliance_unavailable: 'Трекер не ответил: альянс не отображается.'
   server_same_map: Кто удерживает территории там — неизвестно, поэтому карта отображает уровни.
   server_back: Назад к нашей карте
-  spot_status: "{name} (в черном списке) на {x}, {y}"
+  spot_status: "{name} (в черном списке) в {x}, {y}"
   spot_hide: Скрыть
   server_failed: 'Не удалось показать карту их сервера: {error}'
   tag_ambiguous: "[{tag}] может относиться к нескольким альянсам ({options}). Введите тег в точности, учитывая заглавные буквы."
@@ -1115,8 +1115,8 @@ map_planner:
   col_alliance: Альянс
   col_holdings: Владения
   col_buffs: Активные баффы
-  buff_research_speed: Скорость исследования
-  buff_troop_training_speed: Скорость обучения войск
+  buff_research_speed: Скорость исследований
+  buff_troop_training_speed: Скорость тренировки войск
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна

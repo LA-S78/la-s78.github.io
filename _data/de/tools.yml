@@ -1003,12 +1003,12 @@ map_planner:
   view: 'Ansicht:'
   zoom_in: Vergrößern
   zoom_out: Verkleinern
-  zoom_reset: Gesamte Karte zeigen
+  zoom_reset: Gesamte Karte anzeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied finden (Name oder ID)...
   members_loading: Lade deine Mitglieder...
   members_count: "{n} Mitglieder von [{tag}]"
-  members_as_of: Positionen vom {time}
+  members_as_of: Positionen von {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
   members_none: Kein Mitglied gefunden
   member_coords: X {x} · Y {y}
@@ -1073,10 +1073,10 @@ map_planner:
   share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
   share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
-  share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
+  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
-  view_locked: Schalte den Planungsmodus aus, um die Ansicht zu ändern
-  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Schalte den Planungsmodus ein, um weiterzumachen.
+  view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
+  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
@@ -1127,7 +1127,7 @@ map_planner:
   session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird verworfen.
   session_failed: Sitzung nicht erreichbar. Versuche es erneut...
   session_paused: Pausiert, während du weg warst.
-  session_resume: Fortfahren
+  session_resume: Fortsetzen
   session_started: Eine Planungssitzung wurde gestartet.
   session_ended: Die Planungssitzung wurde beendet.
   session_taken: Dieses Feld ist bereits besetzt. Wähle ein unbesetztes.

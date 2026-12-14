@@ -86,9 +86,9 @@ map_session:
   bad: La demande de planification n'a pas été comprise.
   no_store: La planification conjointe n'est pas encore configurée sur ce site.
   not_in_activity: Ouvrez la carte depuis l'activité Discord pour rejoindre sa session de planification.
-  stewards_only: Seul un intendant peut faire cela dans une session de planification.
+  stewards_only: Seul un intendant peut effectuer cette action dans une session de planification.
   already: Une session de planification est déjà en cours dans cette activité.
-  month_full: Les sessions de planification ont utilisé le quota gratuit de ce mois-ci. Elles recommenceront le mois prochain.
+  month_full: Les sessions de planification ont atteint la limite gratuite de ce mois. Elles reprendront le mois prochain.
   none: Aucune session de planification n'est en cours dans cette activité.
   failed: La session de planification est inaccessible pour le moment. Réessayez dans un instant.
   changed: Quelqu'un d'autre a choisi au même moment. Vérifiez à nouveau et réessayez.

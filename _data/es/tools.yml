@@ -1000,15 +1000,15 @@ blacklist_planner:
   st_nothing: 'Todos fueron leídos en la última hora: nada que actualizar.'
   st_failed: 'No se pudieron cargar los detalles del administrador: {error}'
 map_planner:
-  view: 'Vista:'
+  view: 'Ver:'
   zoom_in: Acercar
   zoom_out: Alejar
   zoom_reset: Mostrar todo el mapa
   members_toggle: Mis miembros
-  members_search: Buscar miembro (nombre o ID)...
+  members_search: Buscar un miembro (nombre o ID)...
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
-  members_as_of: posiciones al {time}
+  members_as_of: posiciones a las {time}
   members_failed: 'No se pueden mostrar los miembros: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
@@ -1019,14 +1019,14 @@ map_planner:
   game_alliance: Alianza
   game_sanctuary: Santuario
   nap_toggle: Todos los jugadores NAP
-  nap_search: Buscar jugador (nombre, ID o [TAG])...
+  nap_search: Buscar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
   nap_refreshing: Consultando al juego por cada alianza NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
   nap_empty: 'Aún no hay posiciones guardadas: Actualiza para cargarlas'
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
-  nap_refresh_left: "{left} de {max} actualizaciones disponibles hoy (una solicitud por alianza)"
+  nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
   nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
   server_loading: Cargando el mapa del servidor {server}...
   server_loading_unknown: Cargando el mapa de su servidor...
@@ -1046,8 +1046,8 @@ map_planner:
   server_back: Volver a nuestro mapa
   spot_status: "{name} (en lista negra) en {x}, {y}"
   spot_hide: Ocultar
-  server_failed: 'No se puede mostrar el mapa de su servidor: {error}'
-  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con mayúsculas."
+  server_failed: 'El mapa de su servidor no se puede mostrar: {error}'
+  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
@@ -1063,7 +1063,7 @@ map_planner:
   show_live: En vivo
   show_plan: Mi plan
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
   share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
@@ -1072,11 +1072,11 @@ map_planner:
   share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
   share_loaded_other: Plan compartido abierto en Modo Planificador ({n} cambios).
   share_replace: "¿Abrir este plan compartido en lugar del tuyo? Tu propio plan en este dispositivo será reemplazado."
-  share_replace_ok: Abrir plan compartido
+  share_replace_ok: Abrir el plan compartido
   share_nothing: Este enlace de plan no cambia nada en el mapa actual.
-  share_invalid: No se pudo leer este enlace de plan.
+  share_invalid: Este enlace de plan no pudo ser leído.
   view_locked: Desactiva el Modo Planificador para cambiar la vista
-  plan_saved: Tu plan ha sido guardado ({n} cambios). Activa el Modo Planificador para continuar.
+  plan_saved: Tu plan está guardado ({n} cambios). Activa el Modo Planificador para continuar.
   fullscreen: Pantalla completa
   toggle_fullscreen: Alternar pantalla completa
   exit: Salir

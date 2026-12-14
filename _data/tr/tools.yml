@@ -1077,8 +1077,8 @@ map_planner:
   share_invalid: Bu plan bağlantısı okunamadı.
   view_locked: Görünümü değiştirmek için Planlayıcı Modunu kapatın
   plan_saved: Planınız kaydedildi ({n} değişiklik). Devam etmek için Planlayıcı Modunu açın.
-  fullscreen: Tam ekran
-  toggle_fullscreen: Tam ekranı aç/kapat
+  fullscreen: Tam Ekran
+  toggle_fullscreen: Tam Ekranı Aç/Kapat
   exit: Çıkış
   grain: Tahıl
   timber: Kereste
@@ -1110,8 +1110,8 @@ map_planner:
   buff_grain_output: Tahıl Üretimi
   buff_timber_gathering: Kereste Toplama
   buff_timber_output: Kereste Üretimi
-  buff_herb_gathering: Bitki Toplama
-  buff_herb_output: Bitki Üretimi
+  buff_herb_gathering: Ot Toplama
+  buff_herb_output: Ot Üretimi
   buff_healing_speed: İyileştirme Hızı
   buff_gathering_speed: Toplama Hızı
   all_resources: Tüm kaynaklar

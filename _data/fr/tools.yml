@@ -1003,7 +1003,7 @@ map_planner:
   view: 'Vue :'
   zoom_in: Zoom avant
   zoom_out: Zoom arrière
-  zoom_reset: Afficher la carte entière
+  zoom_reset: Afficher toute la carte
   members_toggle: Mes membres
   members_search: Trouver un membre (nom ou ID)...
   members_loading: Chargement de vos membres...
@@ -1026,7 +1026,7 @@ map_planner:
   nap_empty: 'Aucune position enregistrée : actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
-  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de traqueur par alliance)"
+  nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête tracker par alliance)"
   nap_refresh_wait: 'Actualisé il y a un instant : de nouveau dans {minutes} min'
   server_loading: Chargement de la carte du serveur {server}...
   server_loading_unknown: Chargement de la carte de leur serveur...
@@ -1034,7 +1034,7 @@ map_planner:
   server_title_unknown: Leur serveur
   server_player: "{name} en X {x} · Y {y}"
   server_members: "{n} membres de [{tag}] {name}"
-  server_alone: 'Seulement {name} : leur alliance n''est pas affichée'
+  server_alone: 'Seul {name} : leur alliance n''est pas affichée'
   server_as_of: au {time}
   server_lookups: "{used} sur {max} recherches d'alliance utilisées aujourd'hui"
   server_note_no_alliance: Ils ne sont dans aucune alliance.
@@ -1044,7 +1044,7 @@ map_planner:
   server_note_alliance_unavailable: 'Le tracker n''a pas répondu : leur alliance n''est pas affichée.'
   server_same_map: Qui détient quel territoire est inconnu, la carte affiche donc les niveaux.
   server_back: Retour à notre carte
-  spot_status: "{name} (liste noire) en {x}, {y}"
+  spot_status: "{name} (sur liste noire) en {x}, {y}"
   spot_hide: Masquer
   server_failed: 'La carte de leur serveur ne peut pas être affichée : {error}'
   tag_ambiguous: "[{tag}] peut désigner plus d'une alliance ({options}). Tapez le tag exactement, avec ses majuscules."
@@ -1073,7 +1073,7 @@ map_planner:
   share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} modifications).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre plan actuel sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
-  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
+  share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
   view_locked: Désactivez le Mode Planificateur pour changer la vue
   plan_saved: Votre plan est enregistré ({n} modifications). Activez le Mode Planificateur pour continuer.
@@ -1118,7 +1118,7 @@ map_planner:
   season_label: 'Carte :'
   season_1: Saison 1
   season_2: Saison 2
-  session_region: Planification ensemble
+  session_region: Planification commune
   session_start: Planifier ensemble
   session_start_hint: Démarrer une session de planification que tous les membres de cette Activité voient.
   session_title: Planification commune · {season}

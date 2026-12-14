@@ -1008,7 +1008,7 @@ map_planner:
   members_search: Trova un membro (nome o ID)...
   members_loading: Caricamento membri...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni al {time}
+  members_as_of: posizioni aggiornate alle {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
   members_none: Nessun membro trovato
   member_coords: X {x} · Y {y}
@@ -1035,7 +1035,7 @@ map_planner:
   server_player: "{name} a X {x} · Y {y}"
   server_members: "{n} membri di [{tag}] {name}"
   server_alone: 'Solo {name}: la loro alleanza non è mostrata'
-  server_as_of: al {time}
+  server_as_of: aggiornato alle {time}
   server_lookups: "{used} di {max} ricerche alleanza usate oggi"
   server_note_no_alliance: Non fanno parte di alcuna alleanza.
   server_note_alliance_not_found: La loro alleanza non è stata trovata su quel server.
@@ -1083,7 +1083,7 @@ map_planner:
   grain: Grano
   timber: Legname
   herbs: Erbe
-  solid_gather: 'Solido: Raccolta'
+  solid_gather: 'Pieno: Raccolta'
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
