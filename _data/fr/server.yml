@@ -100,7 +100,6 @@ map_session:
   ping_turn: "{who}, c'est à votre tour de choisir sur le tableau de planification de la Saison {season} : {n} choix restants."
   ping_until: Votre tour se termine {when} ({left}).
   ping_no_limit: Votre tour n'a pas de limite de temps.
-  ping_open: Ouvrir le tableau
   board_ping_here: Les notifications de tour pour le tableau de planification seront publiées ici.
   board_ping_bad_channel: Choisissez l'un des salons textuels du serveur NAP.
   board_ping_no_post: Le bot n'a pas pu publier dans ce salon. Accordez-lui les permissions Voir le salon, Envoyer des messages et Mentionner tout le monde, puis réessayez.

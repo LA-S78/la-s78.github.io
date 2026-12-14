@@ -100,7 +100,6 @@ map_session:
   ping_turn: "{who}, du bist an der Reihe beim Planungsboard für Saison {season}: {n} zu wählen."
   ping_until: Dein Zug endet {when} ({left}).
   ping_no_limit: Dein Zug hat kein Zeitlimit.
-  ping_open: Board öffnen
   board_ping_here: Zug-Benachrichtigungen für das Planungsboard werden hier gepostet.
   board_ping_bad_channel: Wähle einen der Textkanäle des NAP-Servers.
   board_ping_no_post: Der Bot konnte in diesem Kanal nicht posten. Gib ihm die Berechtigungen „Kanal anzeigen“, „Nachrichten senden“ und „Alle Rollen erwähnen“ und versuche es dann erneut.
