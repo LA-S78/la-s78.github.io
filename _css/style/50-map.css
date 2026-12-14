@@ -669,6 +669,44 @@ svg #layer1 path:hover {
     flex: 1 1 100%;
   }
 }
+
+/* On phones (owner, 2026-12-14: "save us a line"): Submit Plan at the end of the "Change to"
+   line, with the session's switch under them. The two groups give up their boxes (display:
+   contents), so their buttons share the bar's rows */
+@media (max-width: 599px) {
+  #map-container.in-session.session-edit .map-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  #map-container.in-session.session-edit .control-group.right,
+  #map-container.in-session.session-edit #planner-override-container {
+    display: contents;
+  }
+  #map-container.in-session.session-edit .control-group.left {
+    flex: 1 1 100%;
+  }
+  #map-container.in-session.session-edit .override-label {
+    order: 1;
+  }
+  #map-container.in-session.session-edit #alliance-override {
+    order: 2;
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+  #map-container.in-session.session-edit #btn-submit-proposal {
+    order: 3;
+    flex: 0 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #map-container.in-session.session-edit .planner-compare,
+  #map-container.in-session.session-edit .alliance-plan-tools,
+  #map-container.in-session.session-edit .alliance-plan-status {
+    order: 4;
+  }
+}
 #map-container.in-session #btn-submit-proposal {
   white-space: nowrap;
 }
