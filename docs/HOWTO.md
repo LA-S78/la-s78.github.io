@@ -445,6 +445,9 @@ On dev.la-s78.app the pings go to the test channel and mention nobody, as every 
 
 ### Try the planning board with people (step 6a)
 
+For the longer test across time zones (a board open for a day or two, with pings and live
+updates), work through the checklist in `docs/BOARD-TIME-ZONE-TEST.md`.
+
 The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real
 board: close it at the end, and a test proposal is simply rejected.
 
