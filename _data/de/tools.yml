@@ -1943,57 +1943,123 @@ season_pauses:
   fix_undo_confirm: Diese Korrektur rückgängig machen? Die Wochen gehen an die Allianzen der Rotation zurück.
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
+lantern:
+  page_title: Halte die Laterne an
+  ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
+  sign_in_needed: Melde dich bei Discord an, um zu spielen.
+  sign_in: Bei Discord anmelden
+  wlo_only: "„Halte die Laterne an“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
+  loading: Laterne anzünden…
+  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Wir versuchen es in Kürze erneut.
+  state_roaring: Lodernde Flamme
+  state_steady: Stetige Flamme
+  state_smoldering: Glimmende Glut
+  state_cold: Kalte Asche
+  roaring_bonus: Shiny-Chancen ×2
+  oil: "{n}% Öl"
+  oil_label: Öl
+  burning_for: Brennt seit {time}
+  cold_for: Kalt seit {time}
+  never_lit: Nie angezündet
+  stoke: Anheizen (+8%)
+  relight: Wieder anzünden (+35%)
+  stoke_wait: Nächstes Anheizen {when}
+  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippe zum Anheizen.'
+  hint: Alle {every} anheizen · {chance}% Drop-Chance pro Anheizen
+  fact_next: Nächstes Level
+  fact_next_value_one: in {n} Anheizen
+  fact_next_value_other: in {n} Anheizen
+  fact_cold: Erlischt
+  fact_last: Zuletzt angeheizt
+  fact_last_value: "{name}, {when}"
+  drop_title: Ein {rarity}-Sticker!
+  drop_title_shiny: Ein Shiny {rarity}-Sticker!
+  drop_claim: Tippe zum Beanspruchen
+  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
+  you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
+  you_relit: Du hast das Leuchtfeuer wieder angezündet. +{xp} XP
+  beacon_up: Das Leuchtfeuer hat Level {level} erreicht!
+  you_dropped: 'Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!'
+  on_cooldown: Du hast kürzlich angeheizt. Nächstes Anheizen {when}.
+  claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP
+  claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} XP
+  shiny_word: Shiny
+  too_late: 'Zu spät: {name} hat ihn beansprucht.'
+  too_late_nobody: 'Zu spät: Jemand anderes war schneller.'
+  level_up: Du hast Level {level} erreicht!
+  failed: Das hat nicht funktioniert. Bitte versuche es erneut.
+  my_level: Dein Level
+  my_xp: "{into}/{need} XP bis Level {next}"
+  journal_title: "[{tag}] Feldtagebuch · {set}"
+  collected: Gesammelt {have}/{all} Sticker · {shiny} Shiny
+  page_one: Seite I · Offiziere
+  page_two: Seite II · Mitglieder
+  missing: "???"
+  rarity_common: Gewöhnlich
+  rarity_uncommon: Ungewöhnlich
+  rarity_rare: Selten
+  rarity_epic: Episch
+  rarity_relic: Relikt
+  owned_count: "×{n}"
+  shiny_count: "{n} Shiny"
+  inspect_close: Schließen
+  inspect_have_one: Du besitzt {n} Exemplar
+  inspect_have_other: Du besitzt {n} Exemplare
+  rank_r5: Allianzführer (R5)
 activity:
   page_title: Discord-Portal
   sub_steward: Steward-Portal
   sub_officer: Offiziers-Portal
   sub_player: Spieler-Portal
   connecting: Verbindung zu Discord wird hergestellt…
-  no_answer: Discord antwortet nicht. Schließe die Aktivität und öffne sie erneut.
-  signing_in: Anmeldung bei Discord läuft…
+  no_answer: Discord hat nicht geantwortet. Schließe die Aktivität und öffne sie erneut.
+  signing_in: Anmeldung bei Discord…
   sign_in_failed: Die Discord-Anmeldung hat nicht funktioniert. Schließe die Aktivität und öffne sie erneut.
-  outside_discord: Dies ist das Menü für die LA-S78 Aktivität in Discord. Öffne es über Discord; hier siehst du, was bei deiner aktuellen Anmeldung angezeigt würde.
+  outside_discord: Dies ist das Menü für die LA-S78-Aktivität in Discord. Öffne es über Discord; hier siehst du, was deine aktuelle Anmeldung anzeigen würde.
   sec_steward: Steward
-  sec_steward_note: Server-Leitung
+  sec_steward_note: Server-Führung
   sec_officer: Offizier
   sec_officer_note: R4 und R5
   sec_player: Spieler
-  sec_player_note: Alle
+  sec_player_note: Jeder
   back: Portal
   search: Tools, Guides und Regeln suchen
   found_reading: Guides und Regeln
-  cap_show_current: Tippen, um den aktuellen Capitol-Halter anzuzeigen
-  cap_show_next: Tippen, um den nächsten Capitol-Halter anzuzeigen
-  open_site: Vollständige Seite benötigt?
+  cap_show_current: Tippe, um zu sehen, wer das Kapitol derzeit hält
+  cap_show_next: Tippe, um zu sehen, wer als Nächstes das Kapitol einnimmt
+  open_site: Benötigst du die vollständige Seite?
   open_site_link: la-s78.app öffnen
   tools:
     steward_tools:
       title: Steward-Tools
-      sub: Genehmigungen, Bilder, Migration und Nachschlagewerke
+      sub: Genehmigungen, Bilder, Migration und Suchen
     blacklist:
       title: Blacklist
-      sub: Positionen, zuletzt gesehen und aktualisieren
+      sub: Positionen, zuletzt gesehen und Aktualisierung
     dashboard:
       title: Allianz-Dashboard
       sub: Mitglieder, Diagramme und Karawanen-Rotor
     nominate:
       title: Belohnungs-Nominierungen
-      sub: Spieler für die Belohnungen dieser Woche nominieren
+      sub: Nominiere Spieler für die Belohnungen dieser Woche
     distribute:
       title: Königs-Konsole
-      sub: Belohnungen des Königs verteilen
+      sub: Verteile die Belohnungen des Königs
     calendar:
       title: Kalender
-      sub: Events, das Capitol und der Königreichskrieg
+      sub: Events, das Kapitol und der Königreichskrieg
     territory:
       title: Gebietskarte
-      sub: Allianzen, Ranglisten und NAP-Grenzen
+      sub: Allianzen, Platzierungen und NAP-Grenzen
     rules:
       title: Server-Regeln
-      sub: NAP, Capitol, Migration und mehr
+      sub: NAP, das Kapitol, Migration und mehr
     guides:
       title: Spiel-Guides
       sub: Mechaniken, Strategien und Builds
     user:
       title: Meine Einstellungen
-      sub: Erscheinungsbild und dein Account
+      sub: Erscheinungsbild und dein Konto
+    lantern:
+      title: Halte die Laterne an
+      sub: WLOs Leuchtfeuer und Sticker-Album

@@ -191,18 +191,19 @@ pwa:
 identity:
   account: Votre compte
   sign_in: Se connecter
-  signing_in: Connexion…
-  sign_in_failed: Échec de la connexion, réessayez
+  signing_in: Connexion en cours…
+  sign_in_failed: Échec de la connexion, veuillez réessayer
   sign_in_again: Se reconnecter
   refresh: Actualiser l'accès
   sign_out: Se déconnecter
   force_update: Mettre à jour l'application
-  force_updating: Mise à jour…
-  dashboard: Tableau de bord de l'Alliance
-  steward_tools: Outils de l'Intendant
+  force_updating: Mise à jour en cours…
+  dashboard: Tableau de bord d'alliance
+  steward_tools: Outils de gestion
   user_dashboard: Tableau de bord utilisateur
+  lantern: Maintenir la lanterne allumée
   close: Fermer
-  role_steward: Intendant
+  role_steward: Gestionnaire
   role_r5: R5
   role_r4: R4
   role_officer: Officier
@@ -220,8 +221,8 @@ identity:
   access_send_unlimited: Envoyer des propositions sans limite quotidienne
   access_approve: Approuver ou rejeter les propositions sur Discord
   access_expired: Votre connexion a expiré. Connectez-vous à nouveau pour envoyer des propositions.
-  expires_days: La connexion expire dans {n} jours
-  expires_one: La connexion expire dans 1 jour
+  expires_days: Connexion expire dans {n} jours
+  expires_one: Connexion expire dans 1 jour
   expires_today: La connexion expire aujourd'hui
   found_role_id: trouvé par ID de rôle
   found_role_name: trouvé par nom de rôle

@@ -201,6 +201,7 @@ identity:
   dashboard: İttifak Paneli
   steward_tools: Kâhya Araçları
   user_dashboard: Kullanıcı Paneli
+  lantern: Feneri Yak Tut
   close: Kapat
   role_steward: Kâhya
   role_r5: R5
@@ -208,21 +209,21 @@ identity:
   role_officer: Subay
   role_member: Üye
   role_guest: Misafir
-  role_expired: Süresi Dolmuş
+  role_expired: Süresi Doldu
   alliance_label: İttifak
   alliance_none: yok
   access_title: Erişiminiz
   access_view: Canlı haritayı, programları ve sıralamaları görüntüleyin
-  access_draft: Planlayıcı Modunda taslak planlar oluşturun
+  access_draft: Planlayıcı Modunda taslak planlar hazırlayın
   access_join: Daha fazla erişim için NAP Discord sunucusuna katılın
-  access_ask_leader: Planlarınızı teklif olarak göndermeleri için R4 veya R5'inizden isteyin
+  access_ask_leader: Planlarınızı teklif olarak göndermeleri için R4 veya R5 liderinizden isteyin
   access_send: Harita, sıralamalar, kara liste ve ödüller için teklifler gönderin (günde 5 adet)
-  access_send_unlimited: Günlük limit olmaksızın teklif gönderin
+  access_send_unlimited: Günlük limit olmadan teklifler gönderin
   access_approve: Discord'daki teklifleri onaylayın veya reddedin
   access_expired: Giriş süreniz doldu. Teklif göndermek için tekrar giriş yapın.
-  expires_days: Giriş süresi {n} gün içinde doluyor
-  expires_one: Giriş süresi 1 gün içinde doluyor
-  expires_today: Giriş süresi bugün doluyor
+  expires_days: Girişin sona ermesine {n} gün kaldı
+  expires_one: Girişin sona ermesine 1 gün kaldı
+  expires_today: Girişin süresi bugün doluyor
   found_role_id: rol kimliği ile bulundu
-  found_role_name: rol ismi ile bulundu
-  found_nickname: takma isim ile bulundu
+  found_role_name: rol adı ile bulundu
+  found_nickname: takma ad ile bulundu
