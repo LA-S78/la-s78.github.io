@@ -6,9 +6,13 @@
 // Reached through /api/dashboard (no function of its own: 12-function limit), before it reads the
 // Gist, so a check costs one store command and no Gist read:
 //   GET  ?map-session=poll&instance=…&rev=…[&here=1&polls=n&avatar=…]
-//   POST { action: 'map-session-start', instance, season }   Stewards
-//   POST { action: 'map-session-set', instance, square, to }  Stewards (5a; alliances in 5b)
-//   POST { action: 'map-session-end', instance }              Stewards
+//   POST { action: 'map-session-start', instance, season, settings }  Stewards
+//   POST { action: 'map-session-pick', instance, square }   the R4/R5 of the alliance whose turn
+//   POST { action: 'map-session-set', instance, square, to }  Stewards: any square, any time
+//   POST { action: 'map-session-settings' | 'map-session-give' | 'map-session-skip', … } Stewards
+//   POST { action: 'map-session-tick', instance }   anyone: a turn whose time is up passes on
+//   POST { action: 'map-session-end', instance }    Stewards
+// Whose turn it is: api/_map_session_turns.js.
 //
 // The store is Upstash Redis (Vercel's Marketplace; KV_REST_API_URL and KV_REST_API_TOKEN),
 // spoken to over its REST API with fetch (no package). Its free plan has 500,000 commands a
@@ -18,7 +22,12 @@
 // deployment (`ms:live:`, `ms:dev:`), set here, never by the page.
 //
 // Keys, per Activity instance (all expire a day after the last change):
-//   b:<instance>   the session: { season, by, at } (JSON)
+//   b:<instance>   the session: { season, by, at, order, live } (JSON): the alliances in NAP
+//                  rank order and the live map's owners, as they were when it started
+//   t:<instance>   whose turn it is (JSON, api/_map_session_turns.js); a pick or a turn change
+//                  saves it only if nobody changed it meanwhile (TURN_SCRIPT), so two picks at
+//                  once can't both win
+//   l:<instance>   what happened, newest first (the last 50)
 //   c:<instance>   its changes, one field per square: { to, by, at } (JSON), so two people
 //                  changing different squares at once can't overwrite each other
 //   r:<instance>   the revision, raised by every change
@@ -29,6 +38,17 @@
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
+import { gistJson, readGist } from './_gist.js';
+import {
+  advance,
+  afterPick,
+  boardFacts,
+  changeSettings,
+  cleanSettings,
+  firstTurn,
+  giveTurn,
+  pickProblem,
+} from './_map_session_turns.js';
 
 const DAY = 24 * 3600;
 const MEMBER_SECONDS = 30 * 60;
@@ -134,9 +154,11 @@ export function isMapSessionRequest(req) {
   );
 }
 
-/** The session as the page gets it: { season, by, at, changes: { square: { to, by, at } } }. */
-function boardOf(meta, changes) {
-  return meta ? { ...meta, changes } : null;
+/** The session as the page gets it: its start, changes, whose turn and what happened. */
+function boardOf(meta, changes, turn, log) {
+  if (!meta) return null;
+  const { live: _live, ...rest } = meta; // the page has the live map itself
+  return { ...rest, changes, turn: turn || null, log: log || [] };
 }
 
 /** Who's here now (heard from in the last 45 seconds), Stewards first, then by name. */
@@ -154,13 +176,55 @@ function hereList(here, now = Date.now()) {
 }
 
 /**
- * The handler. `deps` is for tests: { env, now, inInstance }.
+ * Saves the turn only if it is still as read (`expect`), with the change and the log entry, in
+ * one step: returns the new revision, or -1 when someone else changed the turn meanwhile.
+ * KEYS: turn, changes, rev, log. ARGV: expect, turn, square ('' none), change, log entry, ttl.
+ */
+const TURN_SCRIPT = `
+if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[6])
+if ARGV[3] ~= '' then
+  redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
+  redis.call('EXPIRE', KEYS[2], ARGV[6])
+end
+if ARGV[5] ~= '' then
+  redis.call('LPUSH', KEYS[4], ARGV[5])
+  redis.call('LTRIM', KEYS[4], 0, 49)
+  redis.call('EXPIRE', KEYS[4], ARGV[6])
+end
+local rev = redis.call('INCR', KEYS[3])
+redis.call('EXPIRE', KEYS[3], ARGV[6])
+return rev`;
+
+/** Officers who pick for their alliance: R4 and R5 (the alliances' own officer roles are R4). */
+const isOfficer = (session) => ['R4', 'R5'].includes(session.role);
+
+/** The alliances in NAP rank order, and the live map's owners (by tag) for that season. */
+export async function readMapForSession(season) {
+  const gist = await readGist({ timeoutMs: 5000 });
+  const state = gistJson(gist, 'map-state.json', {});
+  const order = Object.entries(state.alliances || {})
+    .filter(([, a]) => a && a.rank !== undefined && a.rank !== null && a.rank !== '')
+    .sort(([, a], [, b]) => Number(a.rank) - Number(b.rank))
+    .map(([tag]) => tag);
+  const owners = (season === 2 ? state.season2_ownership : state.territory_ownership) || {};
+  const live = {};
+  for (const [square, o] of Object.entries(owners)) {
+    const tag = typeof o === 'string' ? o : o?.owner;
+    if (tag && tag !== 'Unclaimed') live[square] = tag;
+  }
+  return { order, live };
+}
+
+/**
+ * The handler. `deps` is for tests: { env, now, inInstance, readMap }.
  * @param {{ uid: string, name: string, alliance?: string, role?: string }} session the login pass
  */
 export async function mapSession(req, res, { session, steward, deps = {} }) {
   const env = deps.env || process.env;
   const now = deps.now || Date.now();
   const checkMember = deps.inInstance || ((i, u) => inInstance(i, u, { env }));
+  const readMap = deps.readMap || readMapForSession;
   const isGet = req.method === 'GET';
   const input = isGet ? req.query || {} : req.body || {};
   const instance = String(input.instance || '');
@@ -173,11 +237,18 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     board: `${p}b:${instance}`,
     changes: `${p}c:${instance}`,
     rev: `${p}r:${instance}`,
+    turn: `${p}t:${instance}`,
+    log: `${p}l:${instance}`,
     here: `${p}h:${instance}`,
     member: `${p}m:${instance}:${session.uid}`,
     use: `${p}u:${month(new Date(now))}`,
   };
   const run = (cmds) => store(cmds, { env });
+  const me = {
+    tag: String(session.alliance || '').slice(0, 12),
+    officer: isOfficer(session),
+  };
+  const entry = (kind, extra = {}) => JSON.stringify({ kind, by: session.name, at: now, ...extra });
 
   try {
     // One command: the revision, and whether Discord already said this person is here
@@ -193,13 +264,13 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     const rev = Number(revRaw) || 0;
 
     if (isGet) {
-      const out = { rev, steward };
+      const out = { rev, steward, me, now }; // now: the page's countdown follows the server's clock
       const cmds = [];
       if (input.here === '1') {
-        const me = {
+        const person = {
           name: String(session.name || '').slice(0, 64) || 'Someone',
           avatar: cleanAvatar(input.avatar),
-          tag: String(session.alliance || '').slice(0, 12),
+          tag: me.tag,
           steward,
           seen: now,
         };
@@ -207,7 +278,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         // as the month's use; then who's here
         const polls = Math.min(30, Math.max(1, Number(input.polls) || 1));
         cmds.push(
-          ['HSET', k.here, session.uid, JSON.stringify(me)],
+          ['HSET', k.here, session.uid, JSON.stringify(person)],
           ['EXPIRE', k.here, DAY],
           ['INCRBY', k.use, polls + 4],
           ['EXPIRE', k.use, 40 * DAY],
@@ -215,7 +286,14 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         );
       }
       const changed = Number(input.rev) !== rev;
-      if (changed) cmds.push(['GET', k.board], ['HGETALL', k.changes]);
+      if (changed) {
+        cmds.push(
+          ['GET', k.board],
+          ['HGETALL', k.changes],
+          ['GET', k.turn],
+          ['LRANGE', k.log, 0, 19],
+        );
+      }
       if (cmds.length) {
         const r = await run(cmds);
         if (input.here === '1') {
@@ -224,23 +302,29 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         }
         if (changed) {
           const at = input.here === '1' ? 5 : 0;
-          out.board = boardOf(parse(r[at]), hashOf(r[at + 1]));
+          out.board = boardOf(
+            parse(r[at]),
+            hashOf(r[at + 1]),
+            parse(r[at + 2]),
+            (r[at + 3] || []).map(parse).filter(Boolean),
+          );
         }
       }
       return res.status(200).json(out);
     }
 
-    // Changes: Stewards only (the alliances' picks come with step 5b)
-    if (!steward) return res.status(403).json({ error: say('map_session.stewards_only') });
     const action = String(input.action);
     const touch = [
       ['INCR', k.rev],
       ['EXPIRE', k.rev, DAY],
       ['EXPIRE', k.board, DAY],
       ['EXPIRE', k.changes, DAY],
+      ['EXPIRE', k.turn, DAY],
     ];
+    const stewardOnly = () => res.status(403).json({ error: say('map_session.stewards_only') });
 
     if (action === 'map-session-start') {
+      if (!steward) return stewardOnly();
       const season = Number(input.season) === 2 ? 2 : 1;
       const [existing, used] = await run([
         ['GET', k.board],
@@ -252,13 +336,98 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
       if ((Number(used) || 0) >= MONTHLY_CAP) {
         return res.status(429).json({ error: say('map_session.month_full'), code: 'month_full' });
       }
-      const meta = { season, by: { uid: session.uid, name: session.name }, at: now };
-      const r = await run([['DEL', k.changes], ['SET', k.board, JSON.stringify(meta)], ...touch]);
-      return res.status(200).json({ rev: Number(r[2]), board: boardOf(meta, {}) });
+      // The alliances' order and the live owners, read once (the checks never read the Gist)
+      const { order, live } = await readMap(season);
+      const meta = { season, by: { uid: session.uid, name: session.name }, at: now, order, live };
+      const turn = firstTurn(cleanSettings(input.settings), order, boardFacts(season, live), now);
+      const r = await run([
+        ['DEL', k.changes, k.log],
+        ['SET', k.board, JSON.stringify(meta)],
+        ['SET', k.turn, JSON.stringify(turn)],
+        ...touch,
+      ]);
+      return res.status(200).json({ rev: Number(r[3]), board: boardOf(meta, {}, turn, []) });
     }
 
-    const meta = parse((await run([['GET', k.board]]))[0]);
+    // Everything else works on the running session: its start, changes and turn, read together
+    const [metaRaw, changesRaw, turnRaw] = await run([
+      ['GET', k.board],
+      ['HGETALL', k.changes],
+      ['GET', k.turn],
+    ]);
+    const meta = parse(metaRaw);
     if (!meta) return res.status(404).json({ error: say('map_session.none'), code: 'none' });
+    const changes = hashOf(changesRaw);
+    const state =
+      parse(turnRaw) || firstTurn({}, meta.order, boardFacts(meta.season, meta.live, changes), now);
+    const order = meta.order || [];
+    const facts = boardFacts(meta.season, meta.live, changes);
+    /** Saves a new turn (and a change and a log line) if nobody got there first. */
+    const saveTurn = async (next, { square = '', change = '', log = '' } = {}) => {
+      const [r] = await run([
+        [
+          'EVAL',
+          TURN_SCRIPT,
+          4,
+          k.turn,
+          k.changes,
+          k.rev,
+          k.log,
+          turnRaw || '',
+          JSON.stringify(next),
+          square,
+          change,
+          log,
+          DAY,
+        ],
+      ]);
+      if (Number(r) < 0) {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
+      return res.status(200).json({ rev: Number(r), turn: next });
+    };
+
+    if (action === 'map-session-pick') {
+      const square = String(input.square || '');
+      if (!validSquare(meta.season, square)) {
+        return res.status(400).json({ error: say('map_session.bad') });
+      }
+      if (!me.officer) {
+        return res.status(403).json({ error: say('map_session.officers_only'), code: 'officers' });
+      }
+      const problem = pickProblem(state, me.tag, square, {
+        order,
+        live: meta.live,
+        changes,
+        facts,
+      });
+      if (problem) {
+        return res.status(409).json({
+          error: say(`map_session.${problem}`, { tag: state.turn?.tag || '' }),
+          code: problem,
+        });
+      }
+      const change = { to: me.tag, by: session.name, at: now };
+      const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
+      const next = afterPick(state, me.tag, order, after, now);
+      return saveTurn(next, {
+        square,
+        change: JSON.stringify(change),
+        log: entry('pick', { tag: me.tag, square }),
+      });
+    }
+
+    if (action === 'map-session-tick') {
+      // A turn whose time is up passes on (any page may say so; only the first counts)
+      if (!state.turn?.deadline || now < state.turn.deadline) {
+        return res.status(200).json({ rev, turn: state });
+      }
+      return saveTurn(advance(state, order, facts, now), {
+        log: entry('timeout', { tag: state.turn.tag }),
+      });
+    }
+
+    if (!steward) return stewardOnly();
 
     if (action === 'map-session-set') {
       const square = String(input.square || '');
@@ -267,13 +436,37 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         return res.status(400).json({ error: say('map_session.bad') });
       }
       const change = { to, by: session.name, at: now };
-      const r = await run([['HSET', k.changes, square, JSON.stringify(change)], ...touch]);
-      return res.status(200).json({ rev: Number(r[1]) });
+      const r = await run([
+        ['HSET', k.changes, square, JSON.stringify(change)],
+        ['LPUSH', k.log, entry('set', { tag: to, square })],
+        ['LTRIM', k.log, 0, 49],
+        ['EXPIRE', k.log, DAY],
+        ...touch,
+      ]);
+      return res.status(200).json({ rev: Number(r[4]) });
+    }
+
+    if (action === 'map-session-settings') {
+      const next = changeSettings(state, input.settings, order, facts, now);
+      return saveTurn(next, { log: entry('settings', { mode: next.mode }) });
+    }
+
+    if (action === 'map-session-give') {
+      const next = giveTurn(state, String(input.tag || ''), order, now);
+      if (!next) return res.status(400).json({ error: say('map_session.bad') });
+      return saveTurn(next, { log: entry('give', { tag: next.turn.tag }) });
+    }
+
+    if (action === 'map-session-skip') {
+      if (!state.turn) return res.status(200).json({ rev, turn: state });
+      return saveTurn(advance(state, order, facts, now), {
+        log: entry('skip', { tag: state.turn.tag }),
+      });
     }
 
     if (action === 'map-session-end') {
       const r = await run([
-        ['DEL', k.board, k.changes],
+        ['DEL', k.board, k.changes, k.turn, k.log],
         ['INCR', k.rev],
         ['EXPIRE', k.rev, DAY],
       ]);

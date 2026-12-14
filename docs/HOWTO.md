@@ -369,7 +369,10 @@ deployment itself. The free plan has 500,000 commands a month (testing on dev co
 new sessions stop at 420,000 (`MONTHLY_CAP` in `api/_map_session.js`). Use the store for map
 sessions only: the free plan allows one database.
 
-To use it: open the Territory map in the Activity as a Steward and press **Plan together**.
+To use it: open the Territory map in the Activity as a Steward, press **Plan together**, choose
+how alliances pick (Rounds, Free pick or Steward's call) and the limits, and press **Start
+session**. The alliances' R4s and R5s then tap an unclaimed square on their turn and press
+**Pick** in the card below the map.
 
 ## The Last Asylum Tracker key
 
