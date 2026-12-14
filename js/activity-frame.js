@@ -17,6 +17,8 @@
 export const MAPPINGS = [
   { prefix: '/discord-cdn', target: 'cdn.discordapp.com' },
   { prefix: '/game-images', target: 'phs-image.globallap.com' },
+  // Ably, the planning board's live updates (js/map-session.js, step 6b): its connection
+  { prefix: '/ably', target: 'main.realtime.ably.net' },
 ];
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
 const LAUNCH_KEY = 'activity-launch'; // Discord's launch values, kept by the menu for the tab
@@ -108,11 +110,11 @@ async function start() {
     true,
   );
   const { DiscordSDK, patchUrlMappings } = await import('/js/discord-sdk.js');
-  // Pictures: every src on the page, now and as scripts add them (fetch, XHR and sockets stay:
-  // the pages only call the site's own /api)
+  // Pictures: every src on the page, now and as scripts add them; and sockets, for the planning
+  // board's live updates (Ably). Fetch and XHR stay: the pages only call the site's own /api
   patchUrlMappings(MAPPINGS, {
     patchFetch: false,
-    patchWebSocket: false,
+    patchWebSocket: true,
     patchXhr: false,
     patchSrcAttributes: true,
   });

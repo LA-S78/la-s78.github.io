@@ -2,6 +2,7 @@
 js/turbo.js
 js/mermaid.min.js
 js/discord-sdk.js
+js/ably.js
 
 # Jekyll template with front matter (not plain JavaScript)
 sw.js
