@@ -1408,7 +1408,11 @@ export function generateProposalPayload(authorName = 'Anonymous User') {
 }
 
 export async function submitStrategyProposal() {
-  if (board || !isPlannerActive || !draftState) return;
+  // During a session, a Steward sends the session's board (step 5c): the board itself, not a
+  // look at the live map or a plan
+  if ((board && !board.canEdit) || !isPlannerActive || !draftState) return;
+  const fromBoard = Boolean(board);
+  if (fromBoard && boardLook !== 'board') setBoardLook('board');
 
   const payload = generateProposalPayload();
   if (!payload || payload.totalChanges === 0) {
@@ -1441,6 +1445,7 @@ export async function submitStrategyProposal() {
     )
     .join('');
 
+  if (fromBoard) payload.notes = tm('session_proposal_note');
   submitProposalWithAuth({
     type: 'map',
     title: tm(mapSeason() === 2 ? 'proposal_title_s2' : 'proposal_title'),
@@ -1448,6 +1453,11 @@ export async function submitStrategyProposal() {
     payload: payload,
     diffSummaryHtml: `<div class="diff-list">${diffItems}</div>`,
     onSuccess: () => {
+      // The session goes on; everyone in it sees that the board was sent (js/map-session.js)
+      if (fromBoard) {
+        board?.sent?.(payload.totalChanges);
+        return;
+      }
       try {
         localStorage.removeItem(draftKey());
       } catch (e) {}
@@ -1474,7 +1484,8 @@ export function updateProposalUI(btnSubmit = null, badge = null) {
     count = payload ? payload.totalChanges : 0;
   }
   if (badgeEl) badgeEl.textContent = String(count);
-  if (submitBtn) submitBtn.disabled = count === 0 || Boolean(board); // a session: step 5c
+  // In a session only a Steward sends (the board, as a proposal: step 5c)
+  if (submitBtn) submitBtn.disabled = count === 0 || Boolean(board && !board.canEdit);
 
   if (isBuffDrawerOpen) renderBuffSummaryDrawer();
 }

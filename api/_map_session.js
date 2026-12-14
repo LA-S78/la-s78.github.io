@@ -10,6 +10,7 @@
 //   POST { action: 'map-session-pick', instance, square }   the R4/R5 of the alliance whose turn
 //   POST { action: 'map-session-set', instance, square, to }  Stewards: any square, any time
 //   POST { action: 'map-session-settings' | 'map-session-give' | 'map-session-skip', … } Stewards
+//   POST { action: 'map-session-sent', instance, n }  Stewards: the board was sent as a proposal
 //   POST { action: 'map-session-undo' | 'map-session-pause' | 'map-session-resume', instance }
 //        Stewards: take back the latest change (again for the one before); stop and restart
 //        picks and the turn timer
@@ -529,6 +530,19 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
       return saveTurn(keepPause(state, advance(state, order, facts, now), now), {
         log: entry('skip', { tag: state.turn.tag }),
       });
+    }
+
+    if (action === 'map-session-sent') {
+      // The Steward sent the board as a proposal (through /api/proposal, as any plan): noted
+      // in the log for everyone in the session
+      const n = Math.max(0, Math.min(1000, Math.round(Number(input.n) || 0)));
+      const r = await run([
+        ['LPUSH', k.log, entry('sent', { n })],
+        ['LTRIM', k.log, 0, 49],
+        ['EXPIRE', k.log, DAY],
+        ...touch,
+      ]);
+      return res.status(200).json({ rev: Number(r[3]) });
     }
 
     if (action === 'map-session-pause' || action === 'map-session-resume') {

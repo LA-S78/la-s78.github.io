@@ -284,7 +284,8 @@ export async function submitProposalWithAuth({
       }
 
       clearStashedProposal();
-      localStorage.removeItem('la_map_planner_draft'); // Clean up map draft
+      // (a map plan is cleared by its own onSuccess: the right season's, and not a session's
+      // board, which isn't saved on the device)
       closeModal();
       window.siteDialog.notice(t('transmitted'), { tone: 'good' });
       onSuccess(resData);
