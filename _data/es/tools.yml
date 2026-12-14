@@ -1136,16 +1136,9 @@ map_planner:
   season_2: Temporada 2
   session_region: Planificando juntos
   session_start: Planificar juntos
-  session_start_hint: Inicia una sesión de planificación que todos en esta actividad ven.
   session_title: Planificando juntos · {season}
-  session_by: Iniciado por {name}
-  session_end: Finalizar sesión
-  session_end_confirm: "¿Finalizar la sesión de planificación para todos? Su tablero será desechado."
-  session_failed: No se puede acceder a la sesión. Intentando de nuevo…
   session_paused: Pausado mientras no estabas.
   session_resume: Continuar
-  session_started: Se ha iniciado una sesión de planificación.
-  session_ended: La sesión de planificación ha finalizado.
   session_taken: Esa casilla ya está ocupada. Elige una sin reclamar.
   session_not_your_turn: Es el turno de {tag}.
   session_mode: Cómo eligen las alianzas
@@ -1159,10 +1152,8 @@ map_planner:
   session_timer_off: Sin temporizador
   session_seconds: "{n} segundos"
   session_minutes: "{n} min"
-  session_start_now: Iniciar sesión
   session_apply: Guardar reglas
   session_cancel: Cancelar
-  session_rules_start_hint: Todos en esta actividad ven el tablero de {season}. Las rondas siguen el orden de rango NAP, igual en cada ronda; en la llamada del Administrador, eliges de quién es el turno.
   session_rules_hint: Las nuevas reglas se aplican a partir del siguiente turno. Las casillas ya elegidas se mantienen.
   session_rules: Reglas
   session_over: Todas las alianzas han terminado de elegir.
@@ -1201,11 +1192,9 @@ map_planner:
   session_steward: Administrador
   session_month_use: 'Este mes: {n}% de la asignación gratuita para planificar juntos utilizada.'
   session_month_full: La asignación gratuita de este mes para planificar juntos se ha agotado. Regresa el día 1.
-  session_too_long: Esta sesión ha durado 3 horas, por lo que se ha detenido. Un Administrador puede finalizarla e iniciar una nueva.
   no_changes: No se detectaron cambios en tu plan borrador.
   proposal_title: Enviar Propuesta de Territorio de Mapa
   proposal_title_s2: Enviar Propuesta de Mapa de Temporada 2
-  session_proposal_note: De una sesión de planificación en la actividad de Discord.
 proposals:
   title: Enviar propuesta
   close: Cerrar

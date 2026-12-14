@@ -1445,7 +1445,7 @@ export async function submitStrategyProposal() {
     )
     .join('');
 
-  if (fromBoard) payload.notes = tm('session_proposal_note');
+  if (fromBoard) payload.notes = tm('board_proposal_note');
   submitProposalWithAuth({
     type: 'map',
     title: tm(mapSeason() === 2 ? 'proposal_title_s2' : 'proposal_title'),

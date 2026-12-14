@@ -1136,16 +1136,9 @@ map_planner:
   season_2: Stagione 2
   session_region: Pianificazione di gruppo
   session_start: Pianifica insieme
-  session_start_hint: Avvia una sessione di pianificazione che tutti in questa Attività vedono.
   session_title: Pianificazione di gruppo · {season}
-  session_by: Avviata da {name}
-  session_end: Termina sessione
-  session_end_confirm: Terminare la sessione di pianificazione per tutti? La bacheca verrà eliminata.
-  session_failed: Impossibile raggiungere la sessione. Riprovo…
   session_paused: In pausa durante la tua assenza.
   session_resume: Riprendi
-  session_started: Una sessione di pianificazione è iniziata.
-  session_ended: La sessione di pianificazione è terminata.
   session_taken: Quella casella è già occupata. Scegline una non reclamata.
   session_not_your_turn: È il turno di {tag}.
   session_mode: Come scelgono le alleanze
@@ -1159,10 +1152,8 @@ map_planner:
   session_timer_off: Nessun timer
   session_seconds: "{n} secondi"
   session_minutes: "{n} min"
-  session_start_now: Avvia sessione
   session_apply: Salva regole
   session_cancel: Annulla
-  session_rules_start_hint: Tutti in questa Attività vedono la bacheca {season}. I round seguono l'ordine di rango NAP, sempre uguale a ogni round; nella decisione dello Steward, scegli tu a chi tocca.
   session_rules_hint: Le nuove regole si applicano dal turno successivo. Le caselle già scelte rimangono.
   session_rules: Regole
   session_over: Ogni alleanza ha terminato la scelta.
@@ -1201,11 +1192,9 @@ map_planner:
   session_steward: Steward
   session_month_use: 'Questo mese: utilizzato {n}% della franchigia per la pianificazione di gruppo.'
   session_month_full: La franchigia mensile per la pianificazione di gruppo è esaurita. Si resetta il 1° del mese.
-  session_too_long: Questa sessione è durata 3 ore, quindi si è interrotta. Uno Steward può terminarla e avviarne una nuova.
   no_changes: Nessuna modifica rilevata nel tuo piano bozza.
   proposal_title: Invia Proposta Territorio Mappa
   proposal_title_s2: Invia Proposta Mappa Stagione 2
-  session_proposal_note: Da una sessione di pianificazione nell'Attività Discord.
 proposals:
   title: Invia proposta
   close: Chiudi

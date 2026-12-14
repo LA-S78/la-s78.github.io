@@ -353,12 +353,12 @@ Registered Servers. Without step 1, Discord answers `/menu` with "This interacti
 
 ## Set up planning together (once)
 
-Planning the map together in the Discord Activity keeps its sessions in a small store,
+The planning board (planning the map together in the Discord Activity) lives in a small store,
 **Upstash Redis**, added through Vercel (set up 2026-12-14):
 
 1. Vercel → the project → **Storage** → Marketplace → **Upstash for Redis** → plan **Free**,
-   region **Washington, D.C. (East)**, **Eviction off** (sessions expire by themselves; with
-   eviction on, a full store could wipe a session mid-way).
+   region **Washington, D.C. (East)**, **Eviction off** (boards expire by themselves; with
+   eviction on, a full store could wipe a board mid-way).
 2. **Connect** it to the project for **Production** and **Preview** (Preview is dev.la-s78.app),
    with **Sensitive** on and the Connection Name **empty**, so the settings are
    `KV_REST_API_URL` and `KV_REST_API_TOKEN` (`UPSTASH_REDIS_REST_URL` / `_TOKEN` work too).
@@ -366,41 +366,54 @@ Planning the map together in the Discord Activity keeps its sessions in a small 
 
 One database serves both sites: every key starts with `ms:live:` or `ms:dev:`, set by the
 deployment itself. The free plan has 500,000 commands a month (testing on dev counts too);
-new sessions stop at 420,000 (`MONTHLY_CAP` in `api/_map_session.js`). Use the store for map
-sessions only: the free plan allows one database.
-Running sessions stop at 470,000 (`HARD_CAP`), and a session stops after 3 hours. A
-Steward sees the month's use when starting one.
+no new board opens past 420,000 (`MONTHLY_CAP` in `api/_map_session.js`), and open boards stop
+at 470,000 (`HARD_CAP`). Use the store for the planning board only: the free plan allows one
+database. A Steward sees the month's use when opening one.
 
-To use it: open the Territory map in the Activity as a Steward, press **Plan together**, choose
-how alliances pick (Rounds, Free pick or Steward's call) and the limits, and press **Start
-session**. The alliances' R4s and R5s then tap an unclaimed square on their turn and press
-**Pick** in the card below the map. A mistake? **Undo** takes back the latest pick or change
-(press again for the one before); **Pause** stops picks and the turn timer while you sort
-something out, and **Resume** carries on. When the board is ready, **Submit Plan** sends it as a
-Season 2 map proposal in Discord, approved like any other.
+To use it (step 6a, docs/STANDING-BOARD-PLAN.md): open the Territory map in the Activity as a
+Steward, press **Plan together**, choose where to start from (the live map, or the last closed
+board), how alliances pick (Rounds, Free pick or Steward's call) and the limits, and press
+**Open board**. There is one board for each season's map, for the whole server, and it **stays
+open until a Steward closes it**: R4s and R5s drop in on their alliance's turn, tap an unclaimed
+square and press **Pick** in the card below the map. Members don't see it: they get the regular
+maps. Turns can last minutes (planning together live) or 1 to 24 hours (alliances in other time
+zones); a turn whose time runs out passes on even when nobody is looking. A mistake? **Undo**
+takes back the latest pick or change (press again for the one before); **Pause** stops picks
+and the turn timer while you sort something out, and **Resume** carries on. When the board is
+ready, **Submit Plan** sends it as a Season 2 map proposal in Discord, approved like any other;
+the board stays open, so a rejected proposal loses nothing. **Close board** keeps a copy in the
+Gist (`map-boards.json`, made once a day too while it's open), so a Steward can carry on from it.
 
 **How many people:** Discord sets no limit on an Activity; the only limit is the voice
-channel's (none by default, at most 99 when one is set). Ours is the store's month: each
-person costs roughly 1,400 commands an hour, so with the 420,000 a month, about 12 hours of
-sessions with 25 people, 6 with 50, 3 with 99. A Steward sees the month's use before starting.
+channel's (none by default, at most 99 when one is set). Ours is the store's month: an open
+page checks often while things happen (roughly 1,400 commands an hour) and slows to once a
+minute when nothing changes (about 200 an hour, with who's here every 2 minutes), so a board left open costs little while it's
+quiet. Busy live planning with 25 people for an hour is about 35,000. Step 6b (push) will cut
+this much further.
 
-### Try a session with people (step 5d)
+### Try the planning board with people (step 6a)
 
 The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real
-session: its board is thrown away at the end, and a test proposal is simply rejected.
+board: close it at the end, and a test proposal is simply rejected.
 
 1. In a voice channel, a Steward starts the Activity and opens **Territory map**; two or three
    R4s/R5s from different alliances and one member join it, at least one on a phone and one
    on a computer.
-2. Steward: **Plan together** → Rounds, 1 pick a turn, a 2-minute timer → **Start session**.
-   Everyone should see the bar within a few seconds, with the map in fullscreen, and "N here"
-   should count them all. Someone who presses Exit should stay out of fullscreen.
-3. Each alliance picks a square on its turn; a member and other alliances can't. Try **Skip
-   turn**, give a turn by tapping an alliance in the order, **Undo** and **Pause** / **Resume**.
+2. Steward: **Plan together** → the live map, Rounds, 1 pick a turn, a 2-minute timer → **Open
+   board**. The R4s and R5s should see the bar within a few seconds, with the map in
+   fullscreen, and "N here" should count them; the member should see only the regular map.
+   Someone who presses Exit should stay out of fullscreen.
+3. Each alliance picks a square on its turn; other alliances can't. Try **Skip turn**, give a
+   turn by tapping an alliance in the order, **Undo** and **Pause** / **Resume**.
 4. On a phone: turn it sideways, and try fullscreen both ways. Nothing should be hidden under
    Discord's buttons at the top, and every button should be easy to tap.
 5. Look at **Live**, **My plan** and (R4/R5) **Alliance plan**, then back to **Session**.
-6. Steward: **Submit Plan**, then reject the proposal in Discord. **End session**.
+6. Everyone leaves the Activity. A while later, an R4 opens it again: the board is still there.
+7. Steward: **Rules** → a 1-hour timer. Leave it for a few hours: the log should show the turns
+   that ran out, one an hour, and the right alliance's turn now.
+8. Steward: **Submit Plan**, then reject the proposal in Discord: the board stays. **Close
+   board**, then **Plan together** → the last closed board → **Open board**: the squares are back.
+   Close it again.
 
 Note what looked wrong and on which device, with a screenshot if you can, for the next fixes.
 

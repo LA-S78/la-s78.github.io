@@ -422,6 +422,7 @@ const NOT_COPIED = new Set([
   'last-save.json',
   'daily-jobs-done.json',
   'alliance-plans.json',
+  'map-boards.json', // the planning boards' copies (api/_map_session.js): R4s, R5s and Stewards only
 ]);
 /** Discord IDs in an alliance's record (from /registerbot), blanked in the test copy. */
 const DISCORD_FIELDS = [
