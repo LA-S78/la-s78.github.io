@@ -2020,7 +2020,6 @@ lantern:
   test_level_down: Niveau de balise −1
   test_level_up: Niveau de balise +1
   test_wipe: Réinitialiser le jeu de test
-  test_wipe_confirm: Réinitialiser le jeu de test pour tout le monde ? Tous les albums, XP et temps de recharge sur le site de test seront effacés.
   test_done: Modifications de test effectuées.
 activity:
   page_title: Portail Discord

@@ -2041,7 +2041,6 @@ lantern:
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1
   test_wipe: Сбросить тестовую игру
-  test_wipe_confirm: Сбросить тестовую игру для всех? Все альбомы, ОП и перезарядки на тестовом сайте будут удалены.
   test_done: Тестовое изменение внесено.
 activity:
   page_title: Discord Портал

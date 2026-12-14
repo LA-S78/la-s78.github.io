@@ -411,11 +411,9 @@ bot_lantern:
   wlo_only: Maintenez la lanterne allumée se joue sur le serveur Discord de WLO.
   not_ready: La lanterne n'est pas encore configurée sur ce site.
   failed: Quelque chose a mal tourné avec la balise. Réessayez dans un instant.
-  post_denied: Seuls les R5 et les Stewards peuvent publier le message du jeu.
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
   posted_pinned: ", épinglé"
   wipe_denied: Seuls les Stewards peuvent réinitialiser le jeu.
-  wipe_ask: Réinitialiser Maintenez la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et l'XP, les autocollants et le temps de recharge de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste là où il est.
   btn_wipe: Tout effacer
   wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise recommence à partir de l'état froid.
   post_failed: 'Le bot n''a pas pu publier ici. Il a besoin des permissions : Voir le canal, Envoyer des messages, Intégrer des liens et Lire l''historique des messages (et Gérer les messages pour l''épingler).'
@@ -604,9 +602,7 @@ bot_commands:
   map_long: Voir la carte du territoire Last Asylum en direct
   menu: Ouvrir le portail LA-S78 ici sur Discord
   lantern: 'Keep the Lantern Lit : ravitailler le phare de WLO et collecter des autocollants'
-  lantern_action: Laisser vide pour voir le phare
   lantern_album: "📖 Mon album"
-  lantern_post: "📌 Publier le jeu dans ce canal (R5 et Intendants)"
   lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (Intendants)"
   devupdate: Copier les données réelles dans les données du site de test (Intendants seulement ; vous seul voyez la réponse)
   registerbot: Enregistrer le serveur d'alliance ou synchroniser les commandes slash

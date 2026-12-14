@@ -411,11 +411,9 @@ bot_lantern:
   wlo_only: Feneri Yanık Tut oyunu WLO Discord sunucusunda oynanır.
   not_ready: Fener henüz bu sunucuda kurulmamış.
   failed: Fener ile ilgili bir sorun oluştu. Birazdan tekrar deneyin.
-  post_denied: Sadece R5'ler ve Görevliler oyun mesajını gönderebilir.
   posted: Oyunun mesajı artık bu kanalda{pinned}. Eski mesajlar kaldırıldı.
   posted_pinned: ", sabitlendi"
   wipe_denied: Sadece Görevliler oyunu sıfırlayabilir.
-  wipe_ask: Feneri Yanık Tut oyununu herkes için sıfırlamak istiyor musunuz? Fener 1. seviyeye döner ve söner; ayrıca tüm oyuncuların XP'leri, etiketleri ve bekleme süreleri silinir. Bu işlem geri alınamaz. Oyunun mesajı yerinde kalır.
   btn_wipe: Her şeyi sıfırla
   wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener yeniden soğuk şekilde başladı.
   post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
@@ -604,9 +602,7 @@ bot_commands:
   map_long: Canlı Last Asylum bölge haritasını görüntüle
   menu: LA-S78 portalını burada, Discord'da aç
   lantern: 'Feneri Yanık Tut: WLO''nun fenerini körükle ve etiket topla'
-  lantern_action: Feneri görmek için boş bırak
   lantern_album: "📖 Albümüm"
-  lantern_post: "📌 Oyunu bu kanalda paylaş (R5'ler ve Kâhyalar)"
   lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başla (Kâhyalar)"
   devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece Kâhyalar; yanıtı sadece sen görürsün)
   registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını eşitle

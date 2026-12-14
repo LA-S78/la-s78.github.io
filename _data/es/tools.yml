@@ -2020,7 +2020,6 @@ lantern:
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1
   test_wipe: Limpiar el juego de prueba
-  test_wipe_confirm: "¿Limpiar el juego de prueba para todos? Se borrarán todos los álbumes, XP y enfriamientos en el sitio de prueba."
   test_done: Cambio de prueba realizado.
 activity:
   page_title: Portal de Discord

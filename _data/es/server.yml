@@ -411,11 +411,9 @@ bot_lantern:
   wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  post_denied: Solo los R5 y los administradores pueden publicar el mensaje del juego.
   posted: El mensaje del juego ya está en este canal{pinned}. Se eliminó cualquier mensaje antiguo.
   posted_pinned: ", fijado"
   wipe_denied: Solo los administradores pueden borrar el juego.
-  wipe_ask: "¿Borrar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y se enfría, y se borran la XP, las pegatinas y el tiempo de espera de cada jugador. Esto no se puede deshacer. El mensaje del juego permanece donde está."
   btn_wipe: Borrar todo
   wiped: Borrado. Se borraron los álbumes de {players} jugadores y la baliza vuelve a empezar desde fría.
   post_failed: 'El bot no pudo publicar aquí. Necesita los permisos: Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).'
@@ -604,9 +602,7 @@ bot_commands:
   map_long: Ver el mapa de territorio en vivo de Last Asylum
   menu: Abrir el portal de LA-S78 aquí en Discord
   lantern: 'Keep the Lantern Lit: cargar la baliza de WLO y coleccionar pegatinas'
-  lantern_action: Dejar vacío para ver la baliza
   lantern_album: "📖 Mi álbum"
-  lantern_post: "📌 Publicar el juego en este canal (R5s y administradores)"
   lantern_wipe: "🧹 Reiniciar el juego y empezar de nuevo (administradores)"
   devupdate: Copiar los datos en vivo a los datos del sitio de prueba (solo administradores; solo tú ves la respuesta)
   registerbot: Registrar el servidor de la alianza o sincronizar comandos de barra
