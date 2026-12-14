@@ -153,6 +153,20 @@
   #planner-override-container .discard-plan-btn {
     flex: 0 0 auto;
   }
+  /* With Alliance plan (an alliance's R4s and R5s), the three take the line; Discard and
+     Share, or Save and Undo, go under them */
+  #planner-override-container .planner-compare:has(#btn-plan-alliance:not([hidden])) {
+    flex: 1 1 100%;
+  }
+  #planner-override-container .alliance-plan-tools {
+    flex: 1 1 100%;
+  }
+  #planner-override-container .alliance-plan-tools .draft-btn {
+    flex: 1 1 auto;
+  }
+  #planner-override-container .alliance-plan-status {
+    flex: 1 1 100%;
+  }
 }
 
 /* "Change to:" before the map's tag box (greyed out with it until Planner Mode is on) */

@@ -39,8 +39,11 @@ const DRAFT_STORAGE_KEY = 'la_map_planner_draft';
 // saved plan alone doesn't say: turning the planner off keeps the plan, owner decision
 // 2026-11-15)
 const PLANNER_ON_KEY = 'la_map_planner_on';
-/** The plan's key for the map shown. */
-const draftKey = () => (mapSeason() === 2 ? `${DRAFT_STORAGE_KEY}_s2` : DRAFT_STORAGE_KEY);
+/** The plan's key for the map shown (the alliance plan's while it's shown: allianceLook). */
+const draftKey = () =>
+  mapSeason() === 2
+    ? `${DRAFT_STORAGE_KEY}_s2${allianceLook ? '_alliance' : ''}`
+    : DRAFT_STORAGE_KEY;
 /** Planner Mode's on/off key for the map shown. */
 const plannerOnKey = () => (mapSeason() === 2 ? `${PLANNER_ON_KEY}_s2` : PLANNER_ON_KEY);
 /**
@@ -202,6 +205,10 @@ export let draftState = null;
 let viewBeforePlanner = null;
 // In Planner Mode: showing the live map instead of the plan, to compare (editing paused)
 let showingLive = false;
+// In Planner Mode on Season 2: the alliance's own plan is shown and edited in place of this
+// device's (Live / My plan / Alliance plan; js/map-alliance-plan.js loads and saves it). Its
+// edits are kept on the device (draftKey) until saved.
+let allianceLook = false;
 export let DRAFT_ALLIANCE_TAGS = [];
 
 export const COLOR_FALLBACKS = { unclaimed: '#2d3748', noAllianceColor: '#718096' };
@@ -839,32 +846,38 @@ function planChanges() {
 /** The plan's changes as { cityId: owner } (js/map-alliance-plan.js saves them). */
 export const planChangesMap = () => Object.fromEntries(planChanges());
 
-/**
- * This device's plan becomes `changes` ({ cityId: owner }): an alliance plan opened
- * (js/map-alliance-plan.js). Planner Mode is turned on to show it.
- */
-export function replacePlan(changes, svgRoot = null) {
-  if (board) return;
-  const plan = Object.fromEntries(
-    Object.entries(changes || {})
-      .filter(([id]) => getCityById(id))
-      .map(([id, owner]) => [id, { owner }]),
-  );
-  try {
-    localStorage.setItem(draftKey(), JSON.stringify(plan));
-  } catch (e) {}
-  const root = svgRoot || getSvgRoot();
-  if (!isPlannerActive) {
-    togglePlannerMode(true, root);
-    return;
-  }
+/** The plan shown, from the live map and the saved changes (this device's or the alliance's). */
+function planFromSaved() {
   draftState = JSON.parse(JSON.stringify(mapState));
-  draftState.territory_ownership = { ...liveOwnership(mapState), ...plan };
+  draftState.territory_ownership = { ...liveOwnership(mapState), ...savedPlan() };
+}
+
+/**
+ * Show the alliance's plan (js/map-alliance-plan.js): `changes` ({ cityId: owner }) replace
+ * the alliance plan kept on this device, or null to keep it (changes not saved yet).
+ */
+export function showAlliancePlan(changes, svgRoot = null) {
+  if (board || !isPlannerActive || mapSeason() !== 2) return;
+  allianceLook = true;
   showingLive = false;
+  if (changes) {
+    const plan = Object.fromEntries(
+      Object.entries(changes)
+        .filter(([id]) => getCityById(id))
+        .map(([id, owner]) => [id, { owner }]),
+    );
+    try {
+      localStorage.setItem(draftKey(), JSON.stringify(plan));
+    } catch (e) {}
+  }
+  planFromSaved();
+  const root = svgRoot || getSvgRoot();
   if (root) setMapColorMode(currentColorMode, root);
   syncPlannerControls();
   updateProposalUI();
 }
+
+export const allianceLooking = () => isPlannerActive && allianceLook;
 
 /** The link to the plan: this page, the plan in the address, and the map's section. */
 export function planLink() {
@@ -1027,6 +1040,7 @@ export function showBoard(next) {
   }
   if (!isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = true;
+  allianceLook = false;
   showingLive = boardLook === 'live';
   draftState = JSON.parse(JSON.stringify(mapState));
   const owners = { ...liveOwnership(mapState) };
@@ -1089,6 +1103,7 @@ export function togglePlannerMode(active, svgRoot = null) {
   if (active && !isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = active;
   showingLive = false;
+  allianceLook = false;
 
   // The tag box stays in the bar (greyed out until Planner Mode is on), so turning the
   // planner on or off doesn't shift the buttons around it
@@ -1126,9 +1141,15 @@ export function togglePlannerMode(active, svgRoot = null) {
 export function showLiveMap(live, svgRoot = null) {
   if (!isPlannerActive) return;
   showingLive = Boolean(live);
+  // Leaving the alliance plan: this device's plan again
+  if (allianceLook) {
+    allianceLook = false;
+    planFromSaved();
+  }
   const root = svgRoot || getSvgRoot();
   if (root) setMapColorMode(currentColorMode, root);
   syncPlannerControls();
+  updateProposalUI();
 }
 
 /** During a session: the board, the live map or this device's plan (look only). */
@@ -1214,6 +1235,12 @@ export function syncPlannerControls() {
   const mine = document.getElementById('btn-plan-mine');
   const sessionBtn = document.getElementById('btn-plan-board');
   if (sessionBtn) sessionBtn.hidden = !board;
+  // The alliance's own plan (js/map-alliance-plan.js): Season 2, an R4/R5, outside a session
+  const allianceBtn = document.getElementById('btn-plan-alliance');
+  const allianceShown = mapSeason() === 2 && !board && isAllianceOfficer();
+  if (allianceBtn) allianceBtn.hidden = !allianceShown;
+  if (!allianceShown) allianceLook = false;
+  const inAlliance = isPlannerActive && allianceLook;
   for (const [btn, on] of board
     ? [
         [sessionBtn, boardLook === 'board'],
@@ -1222,23 +1249,27 @@ export function syncPlannerControls() {
       ]
     : [
         [live, showingLive],
-        [mine, !showingLive],
+        [mine, !showingLive && !allianceLook],
+        [allianceBtn, !showingLive && allianceLook],
       ]) {
     if (!btn) continue;
     btn.disabled = !isPlannerActive;
     btn.classList.toggle('active', isPlannerActive && on);
     btn.setAttribute('aria-pressed', isPlannerActive && on ? 'true' : 'false');
   }
+  // Discard and Share are this device's plan's; the alliance plan has Save (and Undo) instead
   const discard = document.getElementById('btn-discard-plan');
-  if (discard) discard.disabled = Boolean(board) || !isPlannerActive || count === 0;
-  const share = document.getElementById('btn-share-plan');
-  if (share) share.disabled = Boolean(board) || !isPlannerActive || count === 0;
-  // The alliance's own plan (js/map-alliance-plan.js): Season 2, an R4/R5, outside a session
-  const alliancePlan = document.getElementById('btn-alliance-plan');
-  if (alliancePlan) {
-    alliancePlan.hidden = mapSeason() !== 2 || Boolean(board) || !isAllianceOfficer();
-    alliancePlan.disabled = !isPlannerActive;
+  if (discard) {
+    discard.hidden = inAlliance;
+    discard.disabled = Boolean(board) || !isPlannerActive || count === 0;
   }
+  const share = document.getElementById('btn-share-plan');
+  if (share) {
+    share.hidden = inAlliance;
+    share.disabled = Boolean(board) || !isPlannerActive || count === 0;
+  }
+  const allianceTools = document.getElementById('alliance-plan-tools');
+  if (allianceTools) allianceTools.hidden = !inAlliance;
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput)
     overrideInput.disabled =
@@ -1248,6 +1279,8 @@ export function syncPlannerControls() {
   document
     .querySelectorAll('#map-container [data-season-pick]')
     .forEach((btn) => (btn.disabled = Boolean(board)));
+  // js/map-alliance-plan.js keeps its Save / Undo and its line in step
+  document.dispatchEvent(new CustomEvent('map:planner-sync'));
 }
 
 /** The owner in the plan (the live owner where the plan changes nothing). */
@@ -2061,8 +2094,10 @@ export function checkAndRestoreMapDraft(svgRoot = null) {
       // Already on (this visit): just lay the plan over the fresh live map
       isPlannerActive = false;
       const keep = viewBeforePlanner;
+      const keepAlliance = allianceLook;
       togglePlannerMode(true, root);
       viewBeforePlanner = keep;
+      if (keepAlliance) showAlliancePlan(null, root); // the alliance plan stays shown
     } else {
       togglePlannerMode(true, root);
       viewBeforePlanner = 'level';
@@ -2280,6 +2315,7 @@ export function switchSeason(season, { remember = true } = {}) {
   // Planner Mode belongs to the map that was shown (its "on" mark stays on the device)
   isPlannerActive = false;
   showingLive = false;
+  allianceLook = false;
   draftState = null;
   if (viewBeforePlanner) currentColorMode = viewBeforePlanner;
   viewBeforePlanner = null;

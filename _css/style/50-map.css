@@ -413,67 +413,35 @@ svg #layer1 path:hover {
 .plan-share-status:empty {
   display: none;
 }
-/* The alliance's own plan (js/map-alliance-plan.js): a button on the planner's line, and a
-   small panel under it, over the map */
-.alliance-plan-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.alliance-plan-btn[hidden] {
+/* The alliance's own plan (js/map-alliance-plan.js): Alliance plan beside Live / My plan, and
+   Save / Undo with a short line in Discard and Share's place */
+#btn-plan-alliance[hidden],
+#btn-discard-plan[hidden],
+#btn-share-plan[hidden],
+#btn-alliance-undo[hidden],
+.alliance-plan-tools[hidden] {
   display: none;
 }
-.alliance-plan-btn svg {
-  width: 14px;
-  height: 14px;
-  margin-right: 4px;
-  vertical-align: -2px;
+#btn-plan-alliance.is-busy {
+  opacity: 0.6;
+  cursor: progress;
 }
-#planner-override-container {
-  position: relative;
-}
-.alliance-plan-panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  z-index: 30;
-  width: min(360px, 100%);
-  padding: 10px 12px;
-  background: var(--surface-dark);
-  border: 1px solid var(--accent-color);
-  border-radius: var(--control-radius);
-  box-shadow: 0 6px 18px var(--shade-70);
-  font-size: 0.85rem;
-  text-align: left;
-}
-.alliance-plan-panel[hidden] {
-  display: none;
-}
-.alliance-plan-panel p {
-  margin: 0 0 8px;
-}
-.alliance-plan-actions {
-  display: flex;
+.alliance-plan-tools {
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 8px;
+  align-items: center;
+  gap: 0.5rem;
 }
-.alliance-plan-actions .draft-btn {
-  flex: 1 1 auto;
-}
-.alliance-plan-actions .draft-btn:disabled {
+.alliance-save-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
-.alliance-plan-note {
-  color: var(--accent-text);
-}
-.alliance-plan-error {
-  color: var(--status-danger);
-}
-.alliance-plan-panel .alliance-plan-private {
-  margin: 0;
-  font-size: 0.75rem;
+.alliance-plan-status {
+  font-size: 0.78rem;
   color: var(--text-muted);
+}
+.alliance-plan-status:empty {
+  display: none;
 }
 .discard-plan-btn:not(:disabled):hover {
   border-color: var(--status-danger);

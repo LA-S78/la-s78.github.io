@@ -65,15 +65,20 @@
         <button id="btn-plan-board" class="toggle-btn" type="button" aria-pressed="false" hidden>{{ "map_planner.show_session" | t }}</button>
         <button id="btn-plan-live" class="toggle-btn" type="button" aria-pressed="false" disabled>{{ "map_planner.show_live" | t }}</button>
         <button id="btn-plan-mine" class="toggle-btn" type="button" aria-pressed="false" disabled>{{ "map_planner.show_plan" | t }}</button>
+        <!-- Season 2, an alliance's R4s and R5s (js/map-alliance-plan.js): its own, private plan -->
+        <button id="btn-plan-alliance" class="toggle-btn" type="button" aria-pressed="false" title="{{ "map_planner.alliance_plan_help" | t }}" hidden disabled>{{ "map_planner.alliance_plan" | t }}</button>
       </div>
       <button id="btn-discard-plan" class="draft-btn discard-plan-btn" type="button" disabled>{{ "map_planner.discard" | t }}</button>
       <!-- A link to the plan (owner, 2026-11-29): opens it in Planner Mode on another device -->
       <button id="btn-share-plan" class="draft-btn share-plan-btn" type="button" title="{{ "map_planner.share_help" | t }}" disabled>{% include ui-icon.html name="link" %}{{ "map_planner.share_plan" | t }}</button>
-      <!-- The alliance's own plan (owner, 2026-12-14): Season 2, its R4s and R5s only
-           (js/map-alliance-plan.js); the panel opens over the map -->
-      <button id="btn-alliance-plan" class="draft-btn alliance-plan-btn" type="button" title="{{ "map_planner.alliance_plan_help" | t }}" aria-expanded="false" aria-controls="alliance-plan-panel" hidden disabled>{% include ui-icon.html name="users" %}{{ "map_planner.alliance_plan" | t }}</button>
       <span id="plan-share-status" class="plan-share-status" role="status" aria-live="polite"></span>
-      <div id="alliance-plan-panel" class="alliance-plan-panel" hidden></div>
+      <!-- The alliance's own plan, shown with Alliance plan above (owner, 2026-12-14): its R4s
+           and R5s save it here; Discard and Share are hidden meanwhile (js/map-alliance-plan.js) -->
+      <span id="alliance-plan-tools" class="alliance-plan-tools" hidden>
+        <button id="btn-alliance-save" class="draft-btn alliance-save-btn" type="button" disabled>{{ "map_planner.alliance_plan_save_short" | t }}</button>
+        <button id="btn-alliance-undo" class="draft-btn discard-plan-btn" type="button" hidden>{{ "map_planner.alliance_plan_undo" | t }}</button>
+        <span id="alliance-plan-status" class="alliance-plan-status" role="status" aria-live="polite"></span>
+      </span>
     </div>
   </div>
 
