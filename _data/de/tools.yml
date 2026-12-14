@@ -1023,7 +1023,7 @@ map_planner:
   nap_loading: Lade NAP-Spieler...
   nap_refreshing: Frage Spiel nach allen NAP-Allianzen ab...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Keine Positionen gespeichert: Aktualisieren zum Laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Aktualisieren zum Laden'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
   nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
@@ -1051,9 +1051,9 @@ map_planner:
   levels: Level
   alliances: Allianzen
   resources: Ressourcen
-  buff_summary: Buff-Übersicht
-  toggle_buff_summary: Buff-Übersicht umschalten
-  close_buff_summary: Buff-Übersicht schließen
+  buff_summary: Buff-Zusammenfassung
+  toggle_buff_summary: Buff-Zusammenfassung umschalten
+  close_buff_summary: Buff-Zusammenfassung schließen
   planner_mode: Planungsmodus
   override_label: 'Ändern in:'
   override_placeholder: Z.B. WLO
@@ -1122,13 +1122,13 @@ map_planner:
   buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
-  buff_grain_gathering: Getreide-Sammelrate
-  buff_grain_output: Getreide-Ertrag
-  buff_timber_gathering: Holz-Sammelrate
-  buff_timber_output: Holz-Ertrag
-  buff_herb_gathering: Kräuter-Sammelrate
-  buff_herb_output: Kräuter-Ertrag
-  buff_healing_speed: Heilgeschwindigkeit
+  buff_grain_gathering: Getreidesammeln
+  buff_grain_output: Getreideertrag
+  buff_timber_gathering: Holzsammeln
+  buff_timber_output: Holzertrag
+  buff_herb_gathering: Kräutersammeln
+  buff_herb_output: Kräuterertrag
+  buff_healing_speed: Heilungsgeschwindigkeit
   buff_gathering_speed: Sammelgeschwindigkeit
   all_resources: Alle Ressourcen
   season_label: 'Karte:'
@@ -1157,7 +1157,7 @@ map_planner:
   session_resume: Fortfahren
   session_taken: Dieses Feld ist bereits besetzt. Wähle ein freies.
   session_not_your_turn: "{tag} ist an der Reihe."
-  session_mode: Wahlmodus der Allianzen
+  session_mode: Wie Allianzen wählen
   session_mode_rounds: Runden
   session_mode_free: Freie Wahl
   session_mode_steward: Ansage Steward
@@ -1170,7 +1170,7 @@ map_planner:
   session_minutes: "{n} Min"
   session_apply: Regeln speichern
   session_cancel: Abbrechen
-  session_rules_hint: Neue Regeln gelten ab dem nächsten Zug. Bereits gewählte Felder bleiben erhalten.
+  session_rules_hint: Neue Regeln gelten ab dem nächsten Zug. Bereits gewählte Felder bleiben.
   session_rules: Regeln
   session_over: Jede Allianz ist fertig mit Wählen.
   session_free_line: R4s und R5s jeder Allianz können jetzt wählen.
@@ -1179,7 +1179,7 @@ map_planner:
   session_turn_round: 'Runde {round}: {tag} ist an der Reihe, {n} übrig.'
   session_turn: "{tag} ist an der Reihe, {n} übrig."
   session_order: Reihenfolge
-  session_give: Übergib den Zug an {tag}
+  session_give: Zug an {tag} übergeben
   session_skip: Zug überspringen
   session_undo: Rückgängig
   session_undo_help: Letzte Wahl oder Änderung zurücknehmen (erneut für den davor)

@@ -1079,12 +1079,12 @@ map_planner:
   alliance_plan_undo_confirm: Scartare le modifiche non salvate e tornare al piano salvato dell'alleanza?
   alliance_plan_failed: 'Impossibile eseguire l''operazione: {error}'
   alliance_plan_offline: nessuna connessione
-  alliance_plan_newer: "{name} ha salvato il piano di {tag} alle {when}, dopo che lo hai aperto. Sovrascrivere?"
-  alliance_plan_newer_note: "{name} ha salvato un piano più recente alle {when}: annulla le modifiche per visualizzarlo."
+  alliance_plan_newer: "{name} ha salvato il piano di {tag} {when}, dopo che lo hai aperto. Sovrascrivere?"
+  alliance_plan_newer_note: "{name} ha salvato un piano più recente {when}: Annulla le modifiche per vederlo."
   alliance_plan_save_over: Sovrascrivi
   alliance_plan_done: Salvato per {tag}.
   share_copied: 'Link copiato: incollalo su Discord o in un messaggio.'
-  share_copy_prompt: Copia il link del piano
+  share_copy_prompt: Copia il link al piano
   share_loaded_one: Piano condiviso aperto in Modalità Pianificatore ({n} modifica).
   share_loaded_other: Piano condiviso aperto in Modalità Pianificatore ({n} modifiche).
   share_replace: Aprire questo piano condiviso invece del tuo? Il tuo piano su questo dispositivo verrà sostituito.
@@ -1094,7 +1094,7 @@ map_planner:
   view_locked: Disattiva la Modalità Pianificatore per cambiare vista
   plan_saved: Il tuo piano è salvato ({n} modifiche). Attiva la Modalità Pianificatore per continuare.
   fullscreen: Schermo intero
-  toggle_fullscreen: Attiva/Disattiva schermo intero
+  toggle_fullscreen: Attiva/Disattiva Schermo intero
   exit: Esci
   grain: Grano
   timber: Legname
@@ -1103,7 +1103,7 @@ map_planner:
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa sopra un territorio
+  hover: Passa il mouse sopra un territorio
   owner: 'Proprietario:'
   unclaimed: Non reclamato
   buff: 'Bonus:'
@@ -1134,8 +1134,8 @@ map_planner:
   season_label: 'Mappa:'
   season_1: Stagione 1
   season_2: Stagione 2
-  session_region: Pianificazione congiunta
-  board_open_hint: Apri una bacheca di pianificazione per questa mappa. R4, R5 e Steward la vedono finché uno Steward non la chiude.
+  session_region: Pianificazione di gruppo
+  board_open_hint: Apri una bacheca di pianificazione per questa mappa. R4, R5 e Steward possono vederla finché uno Steward non la chiude.
   board_by: Aperta da {name}
   board_close: Chiudi bacheca
   board_close_confirm: Chiudere la bacheca di pianificazione per tutti? Una copia verrà conservata, così uno Steward potrà riprenderla in seguito.
@@ -1157,7 +1157,7 @@ map_planner:
   session_resume: Continua
   session_taken: Quel quadrato è già occupato. Scegline uno non reclamato.
   session_not_your_turn: È il turno di {tag}.
-  session_mode: Metodo di scelta
+  session_mode: Come scelgono le alleanze
   session_mode_rounds: Round
   session_mode_free: Scelta libera
   session_mode_steward: Chiamata dello Steward
@@ -1170,7 +1170,7 @@ map_planner:
   session_minutes: "{n} min"
   session_apply: Salva regole
   session_cancel: Annulla
-  session_rules_hint: Le nuove regole si applicano dal turno successivo. I riquadri già scelti rimangono.
+  session_rules_hint: Le nuove regole si applicano dal turno successivo. I quadrati già scelti rimangono.
   session_rules: Regole
   session_over: Ogni alleanza ha terminato la selezione.
   session_free_line: Gli R4 e R5 di qualsiasi alleanza possono scegliere ora.
@@ -1189,12 +1189,12 @@ map_planner:
   session_hold_off_help: Le scelte ricominciano, con il tempo residuo del turno
   session_on_hold_line: In pausa dallo Steward.
   session_on_hold_pick: Lo Steward ha messo in pausa le scelte.
-  session_log: Cronologia ({n})
+  session_log: Cosa è successo ({n})
   session_log_pick: "{by} ha scelto {square} per {tag}."
   session_log_set: "{by} ha impostato {square} a {tag}."
   session_log_timeout: "{tag} ha esaurito il tempo."
   session_log_skip: "{by} ha saltato il turno di {tag}."
-  session_log_undo: "{by} ha annullato la scelta di {tag} su {square}."
+  session_log_undo: "{by} ha annullato {tag} su {square}."
   session_log_pause: "{by} ha messo in pausa le scelte."
   session_log_resume: "{by} ha ripreso le scelte."
   session_log_sent: "{by} ha inviato la bacheca agli Steward come proposta. Modifiche: {n}."
@@ -1202,14 +1202,14 @@ map_planner:
   session_log_settings: "{by} ha cambiato le regole ({mode})."
   session_pick_for: Scegli per {tag}
   session_picked: Scelto per {tag}.
-  session_at_most: "{tag} ha raggiunto il massimo di riquadri ({n})."
-  session_look_pick: Passa alla Sessione per scegliere.
+  session_at_most: "{tag} ha raggiunto il massimo dei suoi quadrati ({n})."
+  session_look_pick: Passa a Sessione per scegliere.
   session_here_count: "{n} qui"
   session_steward: Steward
   session_month_use: 'Questo mese: utilizzato {n}% dell''assegnazione gratuita per la pianificazione di gruppo.'
   session_month_full: L'assegnazione gratuita mensile per la pianificazione di gruppo è esaurita. Si ripristina il 1° del mese.
   no_changes: Nessuna modifica rilevata nella tua bozza di piano.
-  proposal_title: Invia Proposta Territori Mappa
+  proposal_title: Invia Proposta Territorio Mappa
   proposal_title_s2: Invia Proposta Mappa Stagione 2
 proposals:
   title: Invia proposta

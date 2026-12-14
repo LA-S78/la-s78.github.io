@@ -1037,8 +1037,8 @@ map_planner:
   nap_empty: 'Позиції ще не збережені: натисніть Оновити, щоб завантажити'
   nap_missing: 'Не завантажено: {tags}'
   nap_refresh: Оновити
-  nap_refresh_left: Залишилося {left} з {max} оновлень на сьогодні (один запит трекера на альянс)
-  nap_refresh_wait: 'Оновлено щойно: наступне через {minutes} хв'
+  nap_refresh_left: Залишилося {left} з {max} оновлень сьогодні (один запит трекера на альянс)
+  nap_refresh_wait: 'Оновлено щойно: повторіть через {minutes} хв'
   server_loading: Завантаження карти сервера {server}...
   server_loading_unknown: Завантаження карти їхнього сервера...
   server_title: Сервер {server}
@@ -1062,9 +1062,9 @@ map_planner:
   levels: Рівні
   alliances: Альянси
   resources: Ресурси
-  buff_summary: Підсумок бафів
-  toggle_buff_summary: Перемкнути підсумок бафів
-  close_buff_summary: Закрити підсумок бафів
+  buff_summary: Зведення бафів
+  toggle_buff_summary: Перемкнути зведення бафів
+  close_buff_summary: Закрити зведення бафів
   planner_mode: Режим планувальника
   override_label: 'Змінити на:'
   override_placeholder: НАПР. WLO
@@ -1112,7 +1112,7 @@ map_planner:
   timber: Деревина
   herbs: Трави
   solid_gather: 'Суцільний: Збір'
-  stripe_output: 'Смуга: Видобуток'
+  stripe_output: 'Смуга: Виробництво'
   level_unknown: Рівень --
   level: Рівень {n}
   hover: Наведіть на територію
@@ -1136,11 +1136,11 @@ map_planner:
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
   buff_grain_gathering: Збір зерна
-  buff_grain_output: Видобуток зерна
+  buff_grain_output: Виробництво зерна
   buff_timber_gathering: Збір деревини
-  buff_timber_output: Видобуток деревини
+  buff_timber_output: Виробництво деревини
   buff_herb_gathering: Збір трав
-  buff_herb_output: Видобуток трав
+  buff_herb_output: Виробництво трав
   buff_healing_speed: Швидкість лікування
   buff_gathering_speed: Швидкість збору
   all_resources: Всі ресурси
@@ -1148,7 +1148,7 @@ map_planner:
   season_1: Сезон 1
   season_2: Сезон 2
   session_region: Спільне планування
-  board_open_hint: Відкрити дошку планування для цієї карти. R4, R5 та Стюарди бачать її, поки Стюард не закриє дошку.
+  board_open_hint: Відкрити дошку планування для цієї карти. R4, R5 та Стюарди бачать її, поки Стюард не закриє.
   board_by: Відкрито {name}
   board_close: Закрити дошку
   board_close_confirm: Закрити дошку планування для всіх? Копія зберігається, тому Стюард зможе продовжити пізніше.
@@ -1163,7 +1163,7 @@ map_planner:
   board_proposal_note: З дошки планування.
   board_live_on: 'Жива карта: зміни відображаються миттєво.'
   session_hours: "{n} год"
-  session_log_copy: "{by} продовжив роботу з останньої закритої дошки ({n} клітинок)."
+  session_log_copy: "{by} продовжив з останньої закритої дошки ({n} клітинок)."
   session_start: Планувати разом
   session_title: Спільне планування · {season}
   session_paused: Призупинено, поки вас не було.

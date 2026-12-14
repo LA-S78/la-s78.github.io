@@ -1032,9 +1032,9 @@ map_planner:
   server_loading_unknown: Sunucularının haritası yükleniyor...
   server_title: Sunucu {server}
   server_title_unknown: Sunucuları
-  server_player: "{name} - X {x} · Y {y}"
+  server_player: "{name}, X {x} · Y {y} konumunda"
   server_members: "[{tag}] {name} üyesi {n} kişi"
-  server_alone: 'Sadece {name}: ittifakı görünmüyor'
+  server_alone: 'Sadece {name}: ittifakları gösterilmiyor'
   server_as_of: "{time} itibarıyla"
   server_lookups: Bugün kullanılan {used}/{max} ittifak sorgusu
   server_note_no_alliance: Bir ittifakta değiller.
@@ -1044,7 +1044,7 @@ map_planner:
   server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
   server_same_map: Orada hangi bölgeye kimin sahip olduğu bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
   server_back: Haritamıza dön
-  spot_status: "{name} (kara listede) {x}, {y} konumunda"
+  spot_status: "{name} (kara listede), {x}, {y} konumunda"
   spot_hide: Gizle
   server_failed: 'Sunucularının haritası gösterilemiyor: {error}'
   tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Tag'i tam olarak, büyük harflere dikkat ederek yazın."
@@ -1160,7 +1160,7 @@ map_planner:
   session_mode: İttifak seçim yöntemi
   session_mode_rounds: Turlar
   session_mode_free: Serbest seçim
-  session_mode_steward: Kâhya çağrısı
+  session_mode_steward: Görevli çağrısı
   session_per_turn: Tur başına seçim
   session_max: İttifak başına en fazla kare
   session_no_limit: Sınır yok

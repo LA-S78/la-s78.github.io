@@ -1089,7 +1089,7 @@ map_planner:
   share_loaded_other: Plan partagé ouvert en mode Planificateur ({n} changements).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
-  share_nothing: Ce lien de plan ne modifie rien sur la carte actuelle.
+  share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
   view_locked: Désactivez le mode Planificateur pour changer la vue
   plan_saved: Votre plan est enregistré ({n} changements). Activez le mode Planificateur pour continuer.
@@ -1099,7 +1099,7 @@ map_planner:
   grain: Grain
   timber: Bois
   herbs: Herbes
-  solid_gather: 'Solide : Collecte'
+  solid_gather: 'Solide : Récolte'
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
@@ -1122,20 +1122,20 @@ map_planner:
   buff_troop_training_speed: Vitesse d'entraînement des troupes
   buff_building_speed: Vitesse de construction
   buff_march_speed: Vitesse de marche
-  buff_grain_gathering: Collecte de grain
+  buff_grain_gathering: Récolte de grain
   buff_grain_output: Production de grain
-  buff_timber_gathering: Collecte de bois
+  buff_timber_gathering: Récolte de bois
   buff_timber_output: Production de bois
-  buff_herb_gathering: Collecte d'herbes
+  buff_herb_gathering: Récolte d'herbes
   buff_herb_output: Production d'herbes
   buff_healing_speed: Vitesse de soin
-  buff_gathering_speed: Vitesse de collecte
+  buff_gathering_speed: Vitesse de récolte
   all_resources: Toutes les ressources
   season_label: 'Carte :'
   season_1: Saison 1
   season_2: Saison 2
   session_region: Planification commune
-  board_open_hint: Ouvrir un tableau de planification pour cette carte. Les R4, R5 et intendants le voient jusqu'à ce qu'un intendant le ferme.
+  board_open_hint: Ouvrez un tableau de planification pour cette carte. Les R4, R5 et intendants le voient jusqu'à ce qu'un intendant le ferme.
   board_by: Ouvert par {name}
   board_close: Fermer le tableau
   board_close_confirm: Fermer le tableau de planification pour tout le monde ? Une copie est conservée afin qu'un intendant puisse reprendre plus tard.
@@ -1191,8 +1191,8 @@ map_planner:
   session_on_hold_pick: L'intendant a mis les sélections en pause.
   session_log: Historique ({n})
   session_log_pick: "{by} a choisi {square} pour {tag}."
-  session_log_set: "{by} a attribué {square} à {tag}."
-  session_log_timeout: "{tag} a épuisé son temps."
+  session_log_set: "{by} a défini {square} pour {tag}."
+  session_log_timeout: "{tag} a manqué de temps."
   session_log_skip: "{by} a passé le tour de {tag}."
   session_log_undo: "{by} a annulé {tag} sur {square}."
   session_log_pause: "{by} a mis les sélections en pause."

@@ -1040,7 +1040,7 @@ map_planner:
   nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос к трекеру на альянс)
   nap_refresh_wait: 'Обновлено только что: повторите через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
-  server_loading_unknown: Загрузка карты их сервера...
+  server_loading_unknown: Загрузка их карты сервера...
   server_title: Сервер {server}
   server_title_unknown: Их сервер
   server_player: "{name} в X {x} · Y {y}"
@@ -1080,21 +1080,21 @@ map_planner:
   share_plan: Поделиться планом
   share_help: 'Ссылка на этот план: открывается с вашими изменениями в режиме планировщика.'
   alliance_plan: План альянса
-  alliance_plan_help: 'План вашего альянса: его видят только R4 и R5'
+  alliance_plan_help: 'Собственный план вашего альянса: его видят только R4 и R5'
   alliance_plan_none: Для {tag} еще ничего не сохранено.
   alliance_plan_saved: Сохранено {name}, {when}.
   alliance_plan_unsaved: Изменения еще не сохранены.
   alliance_plan_save: Сохранить для {tag}
   alliance_plan_save_short: Сохранить
   alliance_plan_undo: Отменить изменения
-  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к плану альянса?
-  alliance_plan_failed: 'Ошибка: {error}'
+  alliance_plan_undo_confirm: Отбросить несохраненные изменения и вернуться к сохраненному плану альянса?
+  alliance_plan_failed: 'Не удалось выполнить: {error}'
   alliance_plan_offline: нет соединения
-  alliance_plan_newer: "{name} сохранил план {tag} {when}, после того как вы его открыли. Перезаписать?"
-  alliance_plan_newer_note: "{name} сохранил более новый план {when}: отмените изменения, чтобы увидеть его."
+  alliance_plan_newer: "{name} сохранил(а) план {tag} {when}, после того как вы его открыли. Перезаписать?"
+  alliance_plan_newer_note: "{name} сохранил(а) более новый план {when}: отмените изменения, чтобы увидеть его."
   alliance_plan_save_over: Перезаписать
   alliance_plan_done: Сохранено для {tag}.
-  share_copied: 'Ссылка скопирована: вставьте ее в Discord или сообщение.'
+  share_copied: 'Ссылка скопирована: вставьте её в Discord или сообщение.'
   share_copy_prompt: Скопировать ссылку на план
   share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
   share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
@@ -1112,12 +1112,12 @@ map_planner:
   timber: Древесина
   herbs: Травы
   solid_gather: 'Сплошной: Сбор'
-  stripe_output: 'Полоса: Выход'
+  stripe_output: 'Полоса: Выработка'
   level_unknown: Уровень --
   level: Уровень {n}
   hover: Наведите на территорию
   owner: 'Владелец:'
-  unclaimed: Ничья
+  unclaimed: Ничейная
   buff: 'Бафф:'
   none: Нет
   no_active_buff: Нет активных баффов
@@ -1136,11 +1136,11 @@ map_planner:
   buff_building_speed: Скорость строительства
   buff_march_speed: Скорость марша
   buff_grain_gathering: Сбор зерна
-  buff_grain_output: Производство зерна
+  buff_grain_output: Выработка зерна
   buff_timber_gathering: Сбор древесины
-  buff_timber_output: Производство древесины
+  buff_timber_output: Выработка древесины
   buff_herb_gathering: Сбор трав
-  buff_herb_output: Производство трав
+  buff_herb_output: Выработка трав
   buff_healing_speed: Скорость лечения
   buff_gathering_speed: Скорость сбора
   all_resources: Все ресурсы
@@ -1158,15 +1158,15 @@ map_planner:
   board_open_now: Открыть доску
   board_rules_open_hint: R4, R5 и распорядители видят доску {season}, пока распорядитель её не закроет. Раунды идут в порядке ранга NAP, одинаково каждый раунд; по вызову распорядителя вы выбираете, чья очередь. Ход, время которого истекло, передается дальше, даже если никто не смотрит.
   board_from: Начать с
-  board_from_live: Живой карты
-  board_from_copy: Последней закрытой доски
+  board_from_live: Живая карта
+  board_from_copy: Последняя закрытая доска
   board_proposal_note: С доски планирования.
   board_live_on: 'Живая карта: изменения видны сразу.'
   session_hours: "{n} ч"
   session_log_copy: "{by} продолжил работу с последней закрытой доски ({n} ячеек)."
   session_start: Планировать вместе
   session_title: Совместное планирование · {season}
-  session_paused: Приостановлено во время вашего отсутствия.
+  session_paused: Приостановлено, пока вас не было.
   session_resume: Продолжить
   session_taken: Эта ячейка уже занята. Выберите свободную.
   session_not_your_turn: Очередь {tag}.
@@ -1183,9 +1183,9 @@ map_planner:
   session_minutes: "{n} мин"
   session_apply: Сохранить правила
   session_cancel: Отмена
-  session_rules_hint: Новые правила вступают в силу со следующего хода. Уже выбранные квадраты остаются.
+  session_rules_hint: Новые правила вступают в силу со следующего хода. Уже выбранные ячейки остаются.
   session_rules: Правила
-  session_over: Все альянсы завершили выбор.
+  session_over: Все альянсы закончили выбор.
   session_free_line: R4 и R5 любого альянса могут выбирать сейчас.
   session_waiting_line: Ожидание распорядителя для передачи хода.
   session_your_turn: 'Ход вашего альянса: осталось выбрать {n}.'

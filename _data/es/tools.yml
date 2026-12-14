@@ -1019,7 +1019,7 @@ map_planner:
   game_alliance: Alianza
   game_sanctuary: Santuario
   nap_toggle: Todos los jugadores NAP
-  nap_search: Buscar un jugador (nombre, ID o [ETIQUETA])...
+  nap_search: Buscar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
   nap_refreshing: Solicitando al juego todas las alianzas NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
@@ -1064,7 +1064,7 @@ map_planner:
   show_plan: Mi plan
   show_session: Sesión
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
   share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
@@ -1103,7 +1103,7 @@ map_planner:
   stripe_output: 'Franja: Producción'
   level_unknown: Nivel --
   level: Nivel {n}
-  hover: Pasa el cursor sobre un territorio
+  hover: Pasa el ratón sobre un territorio
   owner: 'Propietario:'
   unclaimed: Sin reclamar
   buff: 'Buff:'
@@ -1153,7 +1153,7 @@ map_planner:
   session_log_copy: "{by} continuó desde el último tablero cerrado ({n} casillas)."
   session_start: Planificar juntos
   session_title: Planificando juntos · {season}
-  session_paused: En pausa mientras no estabas.
+  session_paused: Pausado mientras no estabas.
   session_resume: Continuar
   session_taken: Esa casilla ya está ocupada. Elige una sin reclamar.
   session_not_your_turn: Es el turno de {tag}.
