@@ -366,17 +366,17 @@ bot_lantern:
   state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   oil: 'Aceite: {bar} {n}%'
-  level_line_shared: Nivel de baliza {level} · un avivamiento cada {every}, compartido por todos
+  level_line_shared: Nivel de faro {level} · un avivamiento cada {every}, compartido por todos
   next_level: "{n} avivamientos más para el nivel {level}"
   top_level: 'Nivel máximo: cada avivamiento ahora cuenta para el récord de WLO'
   cold_at: Se enfría en {when}
-  cold_since: Se enfrió {when}. El siguiente avivamiento lo vuelve a encender.
+  cold_since: Se enfrió en {when}. El siguiente avivamiento lo vuelve a encender.
   burning_since: Ardiendo desde {when}
   last: Último avivamiento por **{name}** {when}
   roaring_bonus: 'Rugiente: ¡doble probabilidad de Shiny!'
-  drop_fell: "✨ Un adhesivo salió volando de las brasas: **{rarity}**! El primero en reclamarlo se lo queda."
-  drop_fell_shiny: "🌟 Un adhesivo **Shiny** salió volando de las brasas: **{rarity}**! El primero en reclamarlo se lo queda."
-  footer: Avívalo de vez en cuando para mantenerlo encendido. Los adhesivos salen de las brasas.
+  drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  drop_fell_shiny: "🌟 Una pegatina **Shiny** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  footer: Avívala de vez en cuando para mantenerla encendida. Las pegatinas caen de las brasas.
   btn_stoke: Avivar
   btn_claim: Reclamar
   btn_album: Mi álbum
@@ -390,53 +390,53 @@ bot_lantern:
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
-  stoked: "🔥 Avivaste la baliza: {fuel}% de aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Volviste a encender la baliza: {fuel}% de aceite. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: el siguiente avivamiento abre después de {every}, y arde más tiempo."
-  you_dropped: "✨ ¡Un adhesivo salió disparado! Reclámalo antes de que alguien más lo haga."
+  stoked: "🔥 Avivaste el faro: {fuel}% de aceite (+{added}%). +{xp} XP."
+  relit: "🔥 Volviste a encender el faro: {fuel}% de aceite. +{xp} XP."
+  beacon_up_shared: "🎉 El faro alcanzó el nivel {level}: el siguiente avivamiento abre después de {every}, y arde más tiempo."
+  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
   next_stoke_shared: 'El siguiente avivamiento abre en {when}, para alguien más: ¡pasa la antorcha!'
-  wait_cooldown: "⏳ La baliza fue avivada recientemente. El siguiente avivamiento abre en {when}."
-  wait_twice: "⏳ Fuiste el último en avivarla: el siguiente avivamiento debe ser de otra persona. Puedes volver a avivar después de ellos, o si se enfría."
+  wait_cooldown: "⏳ El faro fue avivado recientemente. El siguiente avivamiento abre en {when}."
+  wait_twice: "⏳ Lo avivaste la última vez: el siguiente avivamiento debe ser de alguien más. Puedes avivar de nuevo después de ellos, o si se enfría."
   claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nuevo en tu álbum. +{xp} XP."
-  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
+  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) otra vez: un duplicado. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Muy tarde: **{name}** lo reclamó {when}.'
-  nothing_to_claim: No hay ningún adhesivo esperando ahora mismo. Aviva la baliza y puede que alguno salga.
+  too_late: 'Muy tarde: **{name}** la reclamó {when}.'
+  nothing_to_claim: No hay pegatinas esperando ahora mismo. Aviva el faro y puede que caiga alguna.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Adhesivos coleccionados **{have}/{total}** · **{shiny}** Shiny
+    Coleccionadas **{have}/{total}** pegatinas · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Aún no hay adhesivos: aviva la baliza y reclama lo que salga.'
+  album_empty: 'Aún no hay pegatinas: aviva el faro y reclama lo que caiga.'
   book_heading: "[{tag}] Diario de campo · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
   book_spread: Página {n} de {total}
   btn_book_prev: Atrás
   btn_book_next: Siguiente
   wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
-  not_ready: La linterna aún no está configurada en este sitio.
-  failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Administrador lo inicia con /lantern en su canal.'
+  not_ready: La linterna no está configurada en este sitio todavía.
+  failed: Algo salió mal con el faro. Inténtalo de nuevo en un momento.
+  post_first_denied: 'El juego aún no ha empezado: un R5 o un Steward lo inicia con /lantern en su canal.'
   use_channel: 'Mantén la linterna encendida se juega en {channel}: usa /lantern allí.'
-  post_recent: 'El juego acaba de ser publicado: {link}'
-  posted: El mensaje del juego está en este canal ahora{pinned}. Se eliminó cualquier mensaje anterior.
+  post_recent: 'El juego se acaba de publicar: {link}'
+  posted: El mensaje del juego está en este canal ahora{pinned}. Se eliminó cualquier otro anterior.
   posted_pinned: ", fijado"
-  wipe_denied: Solo los administradores pueden reiniciar el juego.
-  wipe_ask_all: "¿Reiniciar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y queda fría, y el nivel, la XP y los adhesivos de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego permanece donde está."
-  wipe_ask_beacon: "¿Reiniciar la baliza? Vuelve al nivel 1 y queda fría. Los jugadores conservan sus niveles, XP y adhesivos. Esto no se puede deshacer."
-  wipe_ask_xp: "¿Reiniciar el nivel y la XP de cada jugador? Todos vuelven al nivel 1. Sus adhesivos y la baliza permanecen. Esto no se puede deshacer."
-  wipe_ask_stickers: "¿Reiniciar los adhesivos de cada jugador? Todos los álbumes se vacían. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
-  btn_wipe: Reiniciar todo
-  btn_wipe_beacon: Reiniciar la baliza
-  btn_wipe_xp: Reiniciar niveles y XP
-  btn_wipe_stickers: Reiniciar adhesivos
-  wiped: Reiniciado. Los álbumes de {players} jugadores fueron borrados y la baliza comienza de nuevo desde cero.
-  wiped_beacon: 'La baliza fue reiniciada: vuelve al nivel 1 y fría. Los jugadores conservan sus niveles, XP y adhesivos.'
-  wiped_xp: Se reiniciaron los niveles y XP de {players} jugadores. Sus adhesivos y la baliza permanecen.
-  wiped_stickers: Se reiniciaron los adhesivos de {players} jugadores. Sus niveles, XP y la baliza permanecen.
-  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Incrustar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
+  wipe_denied: Solo los Stewards pueden limpiar el juego.
+  wipe_ask_all: "¿Limpiar Mantén la linterna encendida para todos? El faro vuelve al nivel 1 y frío, y se borran el nivel, XP y pegatinas de cada jugador. Esto no se puede deshacer. El mensaje del juego permanece donde está."
+  wipe_ask_beacon: "¿Limpiar el faro? Vuelve al nivel 1 y frío. Los jugadores mantienen sus niveles, XP y pegatinas. Esto no se puede deshacer."
+  wipe_ask_xp: "¿Limpiar el nivel y XP de cada jugador? Todos vuelven al nivel 1. Sus pegatinas y el faro permanecen. Esto no se puede deshacer."
+  wipe_ask_stickers: "¿Limpiar las pegatinas de cada jugador? Se vacían todos los álbumes. Sus niveles, XP y el faro permanecen. Esto no se puede deshacer."
+  btn_wipe: Limpiar todo
+  btn_wipe_beacon: Limpiar el faro
+  btn_wipe_xp: Limpiar niveles y XP
+  btn_wipe_stickers: Limpiar pegatinas
+  wiped: Limpiado. Se borraron los álbumes de {players} jugadores, y el faro comienza de nuevo desde frío.
+  wiped_beacon: 'El faro fue limpiado: de vuelta al nivel 1 y frío. Los jugadores mantienen sus niveles, XP y pegatinas.'
+  wiped_xp: Se limpiaron los niveles y XP de {players} jugadores. Sus pegatinas y el faro permanecen.
+  wiped_stickers: Se limpiaron las pegatinas de {players} jugadores. Sus niveles, XP y el faro permanecen.
+  post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Insertar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."

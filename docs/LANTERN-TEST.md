@@ -59,6 +59,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] Two players race for a drop: one gets it, the other is told who did.
 - [ ] The message's colour: green when it can be stoked, orange right after a stoke, back to
       green within 5 minutes of the cooldown ending, charcoal when the fire is out.
+- [ ] **Profile** (under the book) and `/lantern action:👤 My profile`: your Discord picture,
+      name, level title, XP bar, stokes and relights (counted from this update on), stickers,
+      Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (three spreads); the missing stickers are silhouettes. Check it on a phone too.

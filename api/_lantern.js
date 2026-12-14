@@ -30,7 +30,8 @@
 //              Changed only through a compare-and-set script, so two stokes or claims at once
 //              can't both win
 //   rarity     JSON { at, rarity: { sticker: rarity }, might: { sticker: might } }: today's
-//   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny)
+//   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny),
+//              stokes, relights (how many of each, since 2026-12-14: the profile card)
 //   post       JSON { channel, message }: the game's message in Discord
 //   rarity-job set while the rarities are being worked out (an hour at most)
 //   copied     set for a day once today's copy of the albums is in the Gist (step L3)
@@ -297,6 +298,21 @@ export async function currentStickers({ env = process.env } = {}) {
   return withRarities(raw);
 }
 
+/**
+ * The title a player's level earns (owner's idea from the tree bot's "Arborist"; the profile
+ * card): its string key, bot_lantern.profile_title_<key>.
+ */
+export const TITLES = [
+  [1, 'kindling'],
+  [3, 'ember_tender'],
+  [6, 'torchbearer'],
+  [10, 'flamekeeper'],
+  [15, 'beacon_warden'],
+  [20, 'lantern_keeper'],
+];
+export const titleFor = (level) =>
+  TITLES.reduce((got, [from, key]) => (level >= from ? key : got), TITLES[0][1]);
+
 /** A player's XP, level and stickers: { xp, level, into, need, stickers: { id: { n, shiny } } }. */
 export async function readPlayer(uid, { env = process.env } = {}) {
   const [flat] = await store([['HGETALL', keys(env, uid).player]], { env });
@@ -308,7 +324,42 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     if (n) stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
   }
   const xp = Number(h.xp) || 0;
-  return { xp, ...playerLevel(xp), stickers };
+  return {
+    xp,
+    ...playerLevel(xp),
+    stickers,
+    stokes: Number(h.stokes) || 0,
+    relights: Number(h.relights) || 0,
+  };
+}
+
+/**
+ * Where a player stands in WLO by XP (the profile card): { place, of }. Ties share a place;
+ * players with no XP aren't counted. One scan of the players and one read each (WLO is ~100).
+ */
+export async function xpPlace(uid, { env = process.env } = {}) {
+  const p = lanternPrefix(env);
+  const found = [];
+  let cursor = '0';
+  do {
+    const [[next, keys]] = await store([['SCAN', cursor, 'MATCH', `${p}p:*`, 'COUNT', 500]], {
+      env,
+    });
+    cursor = String(next);
+    found.push(...(keys || []));
+  } while (cursor !== '0');
+  const xps = found.length
+    ? (
+        await store(
+          found.map((key) => ['HGET', key, 'xp']),
+          { env },
+        )
+      ).map((v) => Number(v) || 0)
+    : [];
+  const mine = xps[found.indexOf(`${p}p:${uid}`)] || 0;
+  const of = xps.filter((x) => x > 0).length;
+  if (!mine) return { place: null, of };
+  return { place: 1 + xps.filter((x) => x > mine).length, of };
 }
 
 /**
@@ -344,6 +395,7 @@ export async function stoke({
       [
         ['HINCRBY', k.player, 'xp', out.xp],
         ['HSET', k.player, 'name', String(name).slice(0, 60)],
+        ['HINCRBY', k.player, out.relit ? 'relights' : 'stokes', 1],
       ],
       { env },
     );
@@ -435,7 +487,7 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
   // The fields to clear from each player (all: the whole player)
   const fields =
     part === 'xp'
-      ? ['xp']
+      ? ['xp', 'stokes', 'relights']
       : part === 'stickers'
         ? STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`])
         : null;
@@ -494,6 +546,7 @@ export async function readAll({ env = process.env, now = Date.now() } = {}) {
     for (let j = 0; j + 1 < flat.length; j += 2) {
       const [f, v] = [flat[j], flat[j + 1]];
       if (f === 'xp') row.xp = Number(v) || 0;
+      else if (f === 'stokes' || f === 'relights') row[f] = Number(v) || 0;
       else if (f === 'name') row.name = v;
       else if (f.startsWith('c:')) row.c[f.slice(2)] = Number(v) || 0;
       else if (f.startsWith('s:')) row.s[f.slice(2)] = Number(v) || 0;

@@ -490,7 +490,9 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change).
 3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
-   picture can't be drawn, the album comes as a list instead.)
+   picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
+   `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
+   their place in WLO.
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
