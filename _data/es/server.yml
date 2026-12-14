@@ -93,19 +93,19 @@ map_session:
   board_none: No hay ningún tablero de planificación abierto para este mapa.
   board_failed: No se pudo acceder al tablero de planificación en este momento. Inténtalo de nuevo en un momento.
   board_not_listed: Tu alianza no está en el orden de alianzas de este tablero.
-  board_max_reached: Tu alianza tiene el máximo de casillas permitidas en este tablero.
-  board_no_copy: No hay ningún tablero guardado para continuar.
+  board_max_reached: Tu alianza tiene la mayor cantidad de casillas permitidas en este tablero.
+  board_no_copy: No hay un tablero guardado para continuar.
   board_copy_failed: No se pudo copiar el tablero al Gist, por lo que sigue abierto. Intenta cerrarlo de nuevo en un momento.
-  ping_turn_round: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season} (ronda {round}): {n} por elegir."
-  ping_turn: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season}: {n} por elegir."
+  ping_turn_round: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season} (ronda {round}): {n} para elegir."
+  ping_turn: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season}: {n} para elegir."
   ping_until: Tu turno termina {when} ({left}).
   ping_no_limit: Tu turno no tiene límite de tiempo.
   ping_open_activity: Abrir en Discord
   ping_open_site: Abrir en el sitio web
-  board_ping_here: Las notificaciones de turno para el tablero de planificación se publicarán aquí.
+  board_ping_here: Los avisos de turno para el tablero de planificación se publicarán aquí.
   board_ping_bad_channel: Elige uno de los canales de texto del servidor NAP.
-  board_ping_no_post: El bot no pudo publicar en ese canal. Concédele permisos para ver el canal, enviar mensajes y mencionar a todos los roles, luego inténtalo de nuevo.
-  bad: Esa solicitud de planificación no se ha entendido.
+  board_ping_no_post: El bot no pudo publicar en ese canal. Dale permisos de Ver canal, Enviar mensajes y Mencionar a todos los roles, luego inténtalo de nuevo.
+  bad: Esa solicitud de planificación no se entendió.
   no_store: La planificación conjunta aún no está configurada en este sitio.
   stewards_only: Solo un Steward puede hacer eso en una sesión de planificación.
   changed: Alguien más eligió al mismo tiempo. Echa otro vistazo e inténtalo de nuevo.

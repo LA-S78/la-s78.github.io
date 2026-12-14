@@ -87,35 +87,35 @@ alliance_plan:
   officers_only: Yalnızca ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
   newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
-  board_officers: Sadece R4, R5 ve Sorumlular planlama tahtasını görebilir.
-  board_already: Bu harita için zaten bir planlama tahtası açık.
-  board_month_full: Planlama tahtaları bu ayki ücretsiz kontenjanı doldurdu. Gelecek ay tekrar açılacaklar.
-  board_none: Bu harita için açık bir planlama tahtası yok.
-  board_failed: Planlama tahtasına şu an ulaşılamıyor. Birazdan tekrar deneyin.
-  board_not_listed: İttifakınız bu tahtanın ittifak listesinde değil.
-  board_max_reached: İttifakınız, bu tahtada izin verilen en fazla kare sayısına ulaştı.
-  board_no_copy: Devam ettirilecek kayıtlı bir tahta yok.
-  board_copy_failed: Tahta Gist'e kopyalanamadı, bu yüzden hala açık. Kapatmayı birazdan tekrar deneyin.
-  ping_turn_round: "{who}, {season}. Sezon planlama tahtasında sıra sizde ({round}. tur): Seçilecek {n} yer var."
-  ping_turn: "{who}, {season}. Sezon planlama tahtasında sıra sizde: Seçilecek {n} yer var."
+  board_officers: Sadece R4'ler, R5'ler ve Sorumlular planlama panosunu görebilir.
+  board_already: Bu harita için zaten bir planlama panosu açık.
+  board_month_full: Planlama panoları bu ayın ücretsiz kullanım hakkını doldurdu. Önümüzdeki ay tekrar açılacaklar.
+  board_none: Bu harita için açık bir planlama panosu yok.
+  board_failed: Planlama panosuna şu an ulaşılamıyor. Birazdan tekrar deneyin.
+  board_not_listed: İttifakınız bu panonun ittifak sıralamasında yer almıyor.
+  board_max_reached: İttifakınız bu panoda izin verilen maksimum kare sayısına ulaştı.
+  board_no_copy: Devam ettirilecek kayıtlı bir pano bulunmuyor.
+  board_copy_failed: Pano Gist'e kopyalanamadı, bu yüzden hala açık. Birazdan kapatmayı tekrar deneyin.
+  ping_turn_round: "{who}, Sezon {season} planlama panosunda sıra sizde (tur {round}): {n} seçim yapacak."
+  ping_turn: "{who}, Sezon {season} planlama panosunda sıra sizde: {n} seçim yapacak."
   ping_until: Sıranız {when} tarihinde sona eriyor ({left}).
-  ping_no_limit: Sıranızın bir süre sınırı yok.
+  ping_no_limit: Sıranız için bir süre sınırı yok.
   ping_open_activity: Discord'da aç
   ping_open_site: Web sitesinde aç
-  board_ping_here: Planlama tahtası için tur bildirimleri burada paylaşılacak.
+  board_ping_here: Planlama panosu için sıra bildirimleri burada paylaşılacak.
   board_ping_bad_channel: NAP sunucusunun metin kanallarından birini seçin.
-  board_ping_no_post: Bot bu kanala gönderi yapamadı. Kanala Kanalı Görüntüle, Mesaj Gönder ve Tüm Rollerden Bahset izinlerini verin ve tekrar deneyin.
+  board_ping_no_post: Bot o kanalda paylaşım yapamadı. Bot'a Kanalı Görüntüle, Mesaj Gönder ve Tüm Rollerden Bahset izinlerini verin ve tekrar deneyin.
   bad: Bu planlama isteği anlaşılamadı.
   no_store: Birlikte planlama özelliği bu sitede henüz ayarlanmadı.
-  stewards_only: Bir planlama oturumunda bunu sadece bir Sorumlu yapabilir.
-  changed: O esnada başka biri seçim yaptı. Lütfen tekrar kontrol edin ve yeniden deneyin.
-  officers_only: Kareleri sadece ittifakınızın R4 veya R5'i seçebilir.
+  stewards_only: Bunu bir planlama oturumunda sadece bir Sorumlu yapabilir.
+  changed: Başka biri aynı anda seçim yaptı. Tekrar kontrol edin ve yeniden deneyin.
+  officers_only: Sadece ittifakınızın R4 veya R5'i kare seçebilir.
   taken: Bu kare zaten alınmış. Alınmamış bir tane seçin.
-  paused: Sorumlu seçimi duraklattı. Devam ettirmesini bekleyin.
-  nothing_to_undo: Geri alınacak başka bir işlem yok.
+  paused: Sorumlu seçimi duraklattı. Devam etmesini bekleyin.
+  nothing_to_undo: Geri alınacak hiçbir işlem kalmadı.
   not_your_turn: Sıra {tag} ittifakında.
-  waiting: İttifakınıza sıra vermesi için Sorumluyu bekleyin.
-  done: 'Seçim sona erdi: Artık kimse kare seçemez.'
+  waiting: Sorumlunun ittifakınıza sıra vermesini bekleyin.
+  done: 'Seçim sona erdi: artık kimse kare seçemez.'
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).
