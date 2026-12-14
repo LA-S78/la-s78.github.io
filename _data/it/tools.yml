@@ -1949,47 +1949,49 @@ lantern:
   sign_in_needed: Accedi con Discord per giocare.
   sign_in: Accedi con Discord
   wlo_only: Mantieni accesa la Lanterna è il gioco di WLO. Accedi come membro WLO per giocare.
-  loading: Accensione della lanterna...
+  loading: Accensione lanterna…
   load_failed: Impossibile raggiungere il faro. Riprova tra poco.
-  state_roaring: Fiamma scoppiettante
-  state_steady: Fiamma costante
+  state_roaring: Fiamma ruggente
+  state_steady: Fiamma stabile
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   roaring_bonus: Probabilità Shiny ×2
   oil: "{n}% olio"
   oil_label: Olio
   burning_for: Accesa da {time}
-  cold_for: Fredda da {time}
+  cold_for: Spenta da {time}
   never_lit: Mai accesa
   stoke: Alimenta (+8%)
   relight: Riaccendi (+35%)
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint: Alimenta ogni {every} · {chance}% probabilità di drop per alimentazione
-  fact_next: Livello successivo
+  hint: Alimenta ogni {every} · {chance}% probabilità di rilascio a ogni alimentazione
+  fact_next: Prossimo livello
   fact_next_value_one: tra {n} alimentazione
   fact_next_value_other: tra {n} alimentazioni
   fact_cold: Si spegne
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"
-  drop_claim: Tocca per reclamare
-  drop_announce: Un adesivo è caduto dal faro. Il primo che lo reclama se lo tiene.
-  you_stoked: Hai aggiunto {n}% olio. +{xp} XP
+  drop_heading: Adesivo {rarity}!
+  drop_heading_shiny: Adesivo {rarity} Shiny!
+  drop_claim: Tocca per riscattare
+  drop_announce: Un adesivo è caduto dal faro. Chi prima lo riscatta, se lo tiene.
+  you_stoked: Hai aggiunto {n}% di olio. +{xp} XP
   you_relit: Hai riacceso il faro. +{xp} XP
   beacon_up: Il faro ha raggiunto il livello {level}!
-  you_dropped: 'È caduto un adesivo: reclamalo prima che lo faccia qualcun altro!'
+  you_dropped: 'È caduto un adesivo: riscattalo prima che lo faccia qualcun altro!'
   on_cooldown: Hai alimentato di recente. Prossima alimentazione {when}.
-  claimed_new: Hai reclamato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
-  claimed_dupe: Hai reclamato {name} ({rarity}) di nuovo. +{xp} XP
+  claimed_new: Hai riscattato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
+  claimed_dupe: Hai riscattato di nuovo {name} ({rarity}). +{xp} XP
   shiny_word: Shiny
-  too_late: 'Troppo tardi: {name} l''ha reclamato.'
+  too_late: 'Troppo tardi: {name} l''ha riscattato.'
   too_late_nobody: 'Troppo tardi: qualcuno è stato più veloce.'
   level_up: Hai raggiunto il livello {level}!
   failed: Non ha funzionato. Per favore riprova.
   my_level: Il tuo livello
   my_xp: "{into}/{need} XP al livello {next}"
   journal_title: "[{tag}] Diario di campo · {set}"
-  collected: Adesivi raccolti {have}/{all} · {shiny} Shiny
+  collected: Raccolti {have}/{all} adesivi · {shiny} Shiny
   page_one: Pagina I · Ufficiali
   page_two: Pagina II · Membri
   missing: "???"
@@ -2004,6 +2006,17 @@ lantern:
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
+  test_title: Pannello test
+  test_note: 'Solo per gli amministratori sul sito di test: modifica il gioco di prova per tutti gli utenti. Mai sul sito live.'
+  test_drop: Rilascia un adesivo
+  test_drop_shiny: Rilascia uno Shiny
+  test_cooldown: Termina il mio cooldown
+  test_oil: Olio {n}%
+  test_level_down: Livello faro −1
+  test_level_up: Livello faro +1
+  test_wipe: Resetta il gioco di prova
+  test_wipe_confirm: Resettare il gioco di prova per tutti? Ogni album, XP e cooldown sul sito di test verranno cancellati.
+  test_done: Modifica di test effettuata.
 activity:
   page_title: Portale Discord
   sub_steward: Portale Steward
