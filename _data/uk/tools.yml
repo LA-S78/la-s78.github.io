@@ -1971,7 +1971,7 @@ lantern:
   loading: Запалюємо ліхтар…
   load_failed: Не вдалося з'єднатися з маяком. Спробуємо ще раз за мить.
   state_roaring: Яскраве полум'я
-  state_steady: Стабільне полум'я
+  state_steady: Рівне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
   roaring_bonus: Шанс блиску ×2
@@ -2038,7 +2038,7 @@ lantern:
   test_rarity: Визначити рідкість зараз
   test_rarity_done: Рідкість визначено на основі могутності {n} гравців.
   test_rarity_none: 'Трекер не відповів: рідкість не змінено.'
-  test_oil: Мастило {n}%
+  test_oil: Олива {n}%
   test_level_down: Рівень маяка −1
   test_level_up: Рівень маяка +1
   test_wipe: Очистити тестову гру

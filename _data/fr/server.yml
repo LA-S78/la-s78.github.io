@@ -592,7 +592,7 @@ bot_commands:
   caravan_show: "👀 Voir le rotor"
   caravan_pick: "✅ Choisir un joueur"
   caravan_unpick: "↩️ Annuler un choix"
-  caravan_player: Le nom du joueur en jeu (pour choisir ou annuler)
+  caravan_player: Le nom en jeu du joueur (pour choisir ou annuler)
   caravan_alliance: 'Intendants : tag d''une autre alliance'
   rewards: 'Récompenses de cette semaine : statut, et résultat de la Guerre des Royaumes (Intendants)'
   rewards_action: Laisser vide pour voir le statut des récompenses de cette semaine
@@ -601,9 +601,9 @@ bot_commands:
   rewards_reset: Effacer les nominations de cette semaine (Intendant)
   rewards_reset_overrides: Réinitialiser les priorités et rachats du Capitole (Intendant)
   rank: Voir ou gérer les classements NAP de l'alliance
-  rank_set: Mettre à jour le rang NAP d'une alliance (Administrateur uniquement)
-  rank_tag: 'Tag d''alliance (ex: ABC)'
-  rank_position: 'Nouvelle position de rang (ex: 1 à 10)'
+  rank_set: Mettre à jour le rang NAP d'une alliance (Admin seulement)
+  rank_tag: 'Tag de l''alliance (ex : ABC)'
+  rank_position: 'Nouvelle position de rang (ex : 1 à 10)'
   rank_list: Afficher les classements et positions NAP actuels
   sb: Afficher le programme de la Bataille de Survie
   sb_long: Afficher le programme de la course à l'armement de la Bataille de Survie et les événements actifs

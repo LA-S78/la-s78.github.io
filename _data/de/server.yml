@@ -592,7 +592,7 @@ bot_commands:
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: In-Game-Name des Spielers (zum Auswählen oder Rückgängigmachen)
+  caravan_player: Der Spielname des Spielers (zum Auswählen oder Rückgängigmachen)
   caravan_alliance: 'Stewards: Tag einer anderen Allianz'
   rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
   rewards_action: Leer lassen, um den Status der Belohnungen dieser Woche zu sehen

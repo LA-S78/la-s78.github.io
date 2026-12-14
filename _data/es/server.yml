@@ -380,8 +380,8 @@ bot_lantern:
   btn_page: Abrir el diario
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Rara
-  rarity_epic: Épica
+  rarity_rare: Raro
+  rarity_epic: Épico
   rarity_relic: Reliquia
   minutes_one: "{count} minuto"
   minutes_other: "{count} minutos"
@@ -407,7 +407,7 @@ bot_lantern:
     Pegatinas recolectadas **{have}/{total}** · **{shiny}** Brillantes
   album_missing: "???"
   album_empty: 'Aún no hay pegatinas: carga la baliza y reclama lo que caiga.'
-  wlo_only: Keep the Lantern Lit se juega en el servidor de Discord de WLO.
+  wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
   post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward lo inicia con /lantern en su canal.'

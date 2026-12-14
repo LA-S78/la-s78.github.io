@@ -1956,7 +1956,7 @@ lantern:
   state_smoldering: Braises fumantes
   state_cold: Cendres froides
   roaring_bonus: Chances de brillant ×2
-  oil: "{n}% huile"
+  oil: "{n}% d'huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}
   cold_for: Froid depuis {time}

@@ -1981,9 +1981,9 @@ lantern:
   cold_for: Остыл {time}
   never_lit: Никогда не зажигался
   stoke_now: Подбросить (+{n}%)
-  relight_now: Зажечь (+{n}%)
+  relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь другого игрока
-  stoke_wait: Следующая подброска {when}
+  stoke_wait: Следующая подпитка {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
   hint_shared: Одна подпитка каждые {every}, доступна всем · {chance}% шанс выпадения за подпитку
   fact_next: Следующий уровень
@@ -2012,7 +2012,7 @@ lantern:
   level_up: Вы достигли уровня {level}!
   failed: Что-то пошло не так. Пожалуйста, попробуйте еще раз.
   my_level: Ваш уровень
-  my_xp: "{into}/{need} ОП до {next} уровня"
+  my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
   collected: Собрано {have}/{all} наклеек · {shiny} Блестящих
   page_one: Страница I · Офицеры
@@ -2037,7 +2037,7 @@ lantern:
   test_end_cooldown: Завершить перезарядку
   test_rarity: Рассчитать редкость сейчас
   test_rarity_done: Редкость рассчитана на основе мощи {n} игроков.
-  test_rarity_none: 'Трекер не ответил: редкость не изменилась.'
+  test_rarity_none: 'Трекер не ответил: редкость осталась прежней.'
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1

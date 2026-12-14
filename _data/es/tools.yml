@@ -1950,7 +1950,7 @@ lantern:
   sign_in: Iniciar sesión con Discord
   wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
-  load_failed: No se pudo contactar con la baliza. Intentándolo de nuevo en breve.
+  load_failed: No se pudo contactar con la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
   state_steady: Llama constante
   state_smoldering: Brasas humeantes
@@ -1987,8 +1987,8 @@ lantern:
   claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
-  too_late: 'Demasiado tarde: {name} la reclamó.'
-  too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
+  too_late: 'Muy tarde: {name} la reclamó.'
+  too_late_nobody: 'Muy tarde: alguien fue más rápido.'
   level_up: "¡Alcanzaste el nivel {level}!"
   failed: No funcionó. Por favor, intenta de nuevo.
   my_level: Tu nivel
@@ -2016,7 +2016,7 @@ lantern:
   test_end_cooldown: Finalizar tiempo de espera
   test_rarity: Calcular rarezas ahora
   test_rarity_done: Rarezas calculadas a partir del poder de {n} jugadores.
-  test_rarity_none: 'El rastreador no respondió: las rarezas permanecen sin cambios.'
+  test_rarity_none: 'El rastreador no respondió: las rarezas no han cambiado.'
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1

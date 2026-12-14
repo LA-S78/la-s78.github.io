@@ -608,7 +608,7 @@ bot_commands:
   sb: Mostra il programma della Battaglia di Sopravvivenza
   sb_long: Mostra il programma della corsa agli armamenti della Battaglia di Sopravvivenza ed eventi attivi
   sb_day: Giorno del ciclo (1-7)
-  rules: Visualizza le regole del server e del NAP del Regno
+  rules: Mostra le regole del server e del Regno NAP
   rules_rule: Numero specifico della regola da visualizzare
   map: Visualizza la mappa del territorio in tempo reale
   map_long: Visualizza la mappa del territorio di Last Asylum in tempo reale

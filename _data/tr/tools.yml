@@ -1961,7 +1961,7 @@ lantern:
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
   never_lit: Hiç yakılmadı
-  stoke_now: Körükle (+%{n})
+  stoke_now: Besle (+%{n})
   relight_now: Yeniden yak (+%{n})
   stoke_others: Sıra başkasında
   stoke_wait: Bir sonraki besleme {when}
@@ -1992,7 +1992,7 @@ lantern:
   level_up: "{level} seviyesine ulaştınız!"
   failed: Bu işe yaramadı. Lütfen tekrar deneyin.
   my_level: Seviyeniz
-  my_xp: "{next} seviyesi için {into}/{need} XP"
+  my_xp: "{next} seviyesine ulaşmak için {into}/{need} XP"
   journal_title: "[{tag}] Saha günlüğü · {set}"
   collected: "{have}/{all} etiket toplandı · {shiny} Parlak"
   page_one: Sayfa I · Subaylar

@@ -1963,7 +1963,7 @@ lantern:
   never_lit: Mai accesa
   stoke_now: Alimenta (+{n}%)
   relight_now: Riaccendi (+{n}%)
-  stoke_others: Tocca a qualcun altro
+  stoke_others: È il turno di qualcun altro
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
   hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio a ogni alimentazione
