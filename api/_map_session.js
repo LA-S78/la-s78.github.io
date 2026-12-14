@@ -10,6 +10,9 @@
 //   POST { action: 'map-session-pick', instance, square }   the R4/R5 of the alliance whose turn
 //   POST { action: 'map-session-set', instance, square, to }  Stewards: any square, any time
 //   POST { action: 'map-session-settings' | 'map-session-give' | 'map-session-skip', … } Stewards
+//   POST { action: 'map-session-undo' | 'map-session-pause' | 'map-session-resume', instance }
+//        Stewards: take back the latest change (again for the one before); stop and restart
+//        picks and the turn timer
 //   POST { action: 'map-session-tick', instance }   anyone: a turn whose time is up passes on
 //   POST { action: 'map-session-end', instance }    Stewards
 // Whose turn it is: api/_map_session_turns.js.
@@ -30,6 +33,9 @@
 //   l:<instance>   what happened, newest first (the last 50)
 //   c:<instance>   its changes, one field per square: { to, by, at } (JSON), so two people
 //                  changing different squares at once can't overwrite each other
+//   x:<instance>   what Undo can take back, newest first (the last 20 picks and changes):
+//                  { kind, square, tag, prev (the square's change before, or null), before
+//                  (the turn before a pick), after (turnKey after it) } (JSON)
 //   r:<instance>   the revision, raised by every change
 //   h:<instance>   who's here, one field per person: { name, avatar, tag, steward, seen }
 //   m:<instance>:<uid>  Discord said this person is in the Activity (30 minutes)
@@ -47,7 +53,12 @@ import {
   cleanSettings,
   firstTurn,
   giveTurn,
+  keepPause,
+  pauseTurn,
   pickProblem,
+  resumeTurn,
+  turnBack,
+  turnKey,
 } from './_map_session_turns.js';
 
 const DAY = 24 * 3600;
@@ -158,10 +169,11 @@ export function isMapSessionRequest(req) {
 }
 
 /** The session as the page gets it: its start, changes, whose turn and what happened. */
-function boardOf(meta, changes, turn, log) {
+function boardOf(meta, changes, turn, log, undo = 0) {
   if (!meta) return null;
   const { live: _live, ...rest } = meta; // the page has the live map itself
-  return { ...rest, changes, turn: turn || null, log: log || [] };
+  // undo: how many changes Undo can take back (a Steward's button)
+  return { ...rest, changes, turn: turn || null, log: log || [], undo };
 }
 
 /** Who's here now (heard from in the last 45 seconds), Stewards first, then by name. */
@@ -190,6 +202,11 @@ if ARGV[3] ~= '' then
   redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
   redis.call('EXPIRE', KEYS[2], ARGV[6])
 end
+if ARGV[7] ~= '' then
+  redis.call('LPUSH', KEYS[5], ARGV[7])
+  redis.call('LTRIM', KEYS[5], 0, 19)
+  redis.call('EXPIRE', KEYS[5], ARGV[6])
+end
 if ARGV[5] ~= '' then
   redis.call('LPUSH', KEYS[4], ARGV[5])
   redis.call('LTRIM', KEYS[4], 0, 49)
@@ -197,6 +214,28 @@ if ARGV[5] ~= '' then
 end
 local rev = redis.call('INCR', KEYS[3])
 redis.call('EXPIRE', KEYS[3], ARGV[6])
+return rev`;
+
+// Undo (Stewards): takes back the newest entry of x: if it's still the one read (UNDO_SCRIPT
+// refuses otherwise, so two undos at once take back one change each), puts the square back
+// as it was and, after a pick, the turn too when it's still where the pick left it.
+// KEYS: turn, changes, rev, log, undo list. ARGV: the turn as read, the turn to save ('' to
+// leave it), the entry as read, the square, its change before ('' for none), the log line, TTL.
+const UNDO_SCRIPT = `
+if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+if (redis.call('LINDEX', KEYS[5], 0) or '') ~= ARGV[3] then return -1 end
+redis.call('LPOP', KEYS[5])
+if ARGV[2] ~= '' then redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[7]) end
+if ARGV[5] ~= '' then
+  redis.call('HSET', KEYS[2], ARGV[4], ARGV[5])
+else
+  redis.call('HDEL', KEYS[2], ARGV[4])
+end
+redis.call('LPUSH', KEYS[4], ARGV[6])
+redis.call('LTRIM', KEYS[4], 0, 49)
+redis.call('EXPIRE', KEYS[4], ARGV[7])
+local rev = redis.call('INCR', KEYS[3])
+redis.call('EXPIRE', KEYS[3], ARGV[7])
 return rev`;
 
 /** Officers who pick for their alliance: R4 and R5 (the alliances' own officer roles are R4). */
@@ -242,6 +281,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     rev: `${p}r:${instance}`,
     turn: `${p}t:${instance}`,
     log: `${p}l:${instance}`,
+    undo: `${p}x:${instance}`,
     here: `${p}h:${instance}`,
     member: `${p}m:${instance}:${session.uid}`,
     use: `${p}u:${month(new Date(now))}`,
@@ -252,6 +292,10 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     officer: isOfficer(session),
   };
   const entry = (kind, extra = {}) => JSON.stringify({ kind, by: session.name, at: now, ...extra });
+  // What Undo needs to take a change back (the square's change before it, read below)
+  let changesNow = {};
+  const undoEntry = (kind, square, tag, extra = {}) =>
+    JSON.stringify({ kind, square, tag, prev: changesNow[square] || null, ...extra });
 
   try {
     // One command: the revision, and whether Discord already said this person is here
@@ -295,6 +339,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
           ['HGETALL', k.changes],
           ['GET', k.turn],
           ['LRANGE', k.log, 0, 19],
+          ['LLEN', k.undo],
         );
       }
       // A Steward about to start: how much of the month is used (shown in the start form)
@@ -314,8 +359,9 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
             hashOf(r[at + 1]),
             parse(r[at + 2]),
             (r[at + 3] || []).map(parse).filter(Boolean),
+            Number(r[at + 4]) || 0,
           );
-          at += 4;
+          at += 5;
         }
         if (usage) out.used = Number(r[at]) || 0;
         if (out.used !== undefined) {
@@ -354,7 +400,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
       const meta = { season, by: { uid: session.uid, name: session.name }, at: now, order, live };
       const turn = firstTurn(cleanSettings(input.settings), order, boardFacts(season, live), now);
       const r = await run([
-        ['DEL', k.changes, k.log],
+        ['DEL', k.changes, k.log, k.undo],
         ['SET', k.board, JSON.stringify(meta)],
         ['SET', k.turn, JSON.stringify(turn)],
         ...touch,
@@ -371,27 +417,30 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     const meta = parse(metaRaw);
     if (!meta) return res.status(404).json({ error: say('map_session.none'), code: 'none' });
     const changes = hashOf(changesRaw);
+    changesNow = changes;
     const state =
       parse(turnRaw) || firstTurn({}, meta.order, boardFacts(meta.season, meta.live, changes), now);
     const order = meta.order || [];
     const facts = boardFacts(meta.season, meta.live, changes);
     /** Saves a new turn (and a change and a log line) if nobody got there first. */
-    const saveTurn = async (next, { square = '', change = '', log = '' } = {}) => {
+    const saveTurn = async (next, { square = '', change = '', log = '', undo = '' } = {}) => {
       const [r] = await run([
         [
           'EVAL',
           TURN_SCRIPT,
-          4,
+          5,
           k.turn,
           k.changes,
           k.rev,
           k.log,
+          k.undo,
           turnRaw || '',
           JSON.stringify(next),
           square,
           change,
           log,
           DAY,
+          undo,
         ],
       ]);
       if (Number(r) < 0) {
@@ -427,6 +476,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         square,
         change: JSON.stringify(change),
         log: entry('pick', { tag: me.tag, square }),
+        undo: undoEntry('pick', square, me.tag, { before: state, after: turnKey(next) }),
       });
     }
 
@@ -454,32 +504,79 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         ['LPUSH', k.log, entry('set', { tag: to, square })],
         ['LTRIM', k.log, 0, 49],
         ['EXPIRE', k.log, DAY],
+        ['LPUSH', k.undo, undoEntry('set', square, to)],
+        ['LTRIM', k.undo, 0, 19],
+        ['EXPIRE', k.undo, DAY],
         ...touch,
       ]);
-      return res.status(200).json({ rev: Number(r[4]) });
+      return res.status(200).json({ rev: Number(r[7]) });
     }
 
     if (action === 'map-session-settings') {
-      const next = changeSettings(state, input.settings, order, facts, now);
+      const next = keepPause(state, changeSettings(state, input.settings, order, facts, now), now);
       return saveTurn(next, { log: entry('settings', { mode: next.mode }) });
     }
 
     if (action === 'map-session-give') {
-      const next = giveTurn(state, String(input.tag || ''), order, now);
-      if (!next) return res.status(400).json({ error: say('map_session.bad') });
+      const given = giveTurn(state, String(input.tag || ''), order, now);
+      if (!given) return res.status(400).json({ error: say('map_session.bad') });
+      const next = keepPause(state, given, now);
       return saveTurn(next, { log: entry('give', { tag: next.turn.tag }) });
     }
 
     if (action === 'map-session-skip') {
       if (!state.turn) return res.status(200).json({ rev, turn: state });
-      return saveTurn(advance(state, order, facts, now), {
+      return saveTurn(keepPause(state, advance(state, order, facts, now), now), {
         log: entry('skip', { tag: state.turn.tag }),
       });
     }
 
+    if (action === 'map-session-pause' || action === 'map-session-resume') {
+      const pause = action === 'map-session-pause';
+      if (Boolean(state.paused) === pause) return res.status(200).json({ rev, turn: state });
+      const next = pause ? pauseTurn(state, now) : resumeTurn(state, now);
+      return saveTurn(next, { log: entry(pause ? 'pause' : 'resume') });
+    }
+
+    if (action === 'map-session-undo') {
+      const [top] = await run([['LINDEX', k.undo, 0]]);
+      const undo = parse(top);
+      if (!undo) {
+        return res.status(409).json({ error: say('map_session.nothing_to_undo'), code: 'nothing' });
+      }
+      // After a pick: the turn comes back too, if it's still where that pick left it
+      const back =
+        undo.kind === 'pick' && undo.before && turnKey(state) === undo.after
+          ? JSON.stringify(turnBack(undo.before, state, now))
+          : '';
+      const [r] = await run([
+        [
+          'EVAL',
+          UNDO_SCRIPT,
+          5,
+          k.turn,
+          k.changes,
+          k.rev,
+          k.log,
+          k.undo,
+          turnRaw || '',
+          back,
+          top,
+          undo.square,
+          undo.prev ? JSON.stringify(undo.prev) : '',
+          entry('undo', { tag: undo.tag, square: undo.square, was: undo.kind }),
+          DAY,
+        ],
+      ]);
+      if (Number(r) < 0) {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
+      return res.status(200).json({ rev: Number(r) });
+    }
+
     if (action === 'map-session-end') {
       const r = await run([
-        ['DEL', k.board, k.changes, k.turn, k.log],
+        ['DEL', k.board, k.changes, k.turn, k.log, k.undo],
         ['INCR', k.rev],
         ['EXPIRE', k.rev, DAY],
       ]);

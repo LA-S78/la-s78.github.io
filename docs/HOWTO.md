@@ -374,7 +374,9 @@ Steward sees the month's use when starting one.
 To use it: open the Territory map in the Activity as a Steward, press **Plan together**, choose
 how alliances pick (Rounds, Free pick or Steward's call) and the limits, and press **Start
 session**. The alliances' R4s and R5s then tap an unclaimed square on their turn and press
-**Pick** in the card below the map.
+**Pick** in the card below the map. A mistake? **Undo** takes back the latest pick or change
+(press again for the one before); **Pause** stops picks and the turn timer while you sort
+something out, and **Resume** carries on.
 
 ## The Last Asylum Tracker key
 

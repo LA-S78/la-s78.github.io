@@ -164,6 +164,7 @@ function tap(square) {
 function pickProblem(square) {
   const t = turnState();
   if (getCityOwner(square) !== 'Unclaimed') return tm('session_taken');
+  if (t.paused) return tm('session_on_hold_pick');
   if (t.done) return tm('session_over');
   if (t.mode !== 'free' && !t.turn) return tm('session_waiting_line');
   if (t.mode !== 'free' && t.turn.tag !== state.me.tag)
@@ -480,6 +481,7 @@ function holdings() {
 }
 
 function countdown(t) {
+  if (t?.paused) return '';
   const deadline = t?.turn?.deadline;
   if (!deadline) return '';
   const left = Math.max(0, Math.ceil((deadline - (Date.now() + state.clock)) / 1000));
@@ -489,6 +491,7 @@ function countdown(t) {
 /** Whose turn it is, in words. */
 function turnLine(t) {
   if (!t) return '';
+  if (t.paused) return tm('session_on_hold_line');
   if (t.done) return tm('session_over');
   if (t.mode === 'free') return tm('session_free_line');
   if (!t.turn) return tm('session_waiting_line');
@@ -602,7 +605,11 @@ function render(force = false) {
       <span class="map-session-timer">${esc(countdown(t))}</span>
       ${
         state.steward
-          ? `<span class="map-session-buttons">${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end">${ic('cross')}<span>${esc(tm('session_end'))}</span></button></span>`
+          ? `<span class="map-session-buttons"><button type="button" class="draft-btn map-session-icon-btn" data-session="undo" title="${esc(tm('session_undo_help'))}"${state.board?.undo ? '' : ' disabled'}>${ic('undo')}<span>${esc(tm('session_undo'))}</span></button>${
+              t?.paused
+                ? `<button type="button" class="draft-btn map-session-icon-btn is-on" data-session="hold-off" title="${esc(tm('session_hold_off_help'))}">${ic('play')}<span>${esc(tm('session_hold_off'))}</span></button>`
+                : `<button type="button" class="draft-btn map-session-icon-btn" data-session="hold" title="${esc(tm('session_hold_help'))}">${ic('pause')}<span>${esc(tm('session_hold'))}</span></button>`
+            }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('session_end'))}">${ic('cross')}<span>${esc(tm('session_end'))}</span></button></span>`
           : ''
       }
     </div>
@@ -647,7 +654,13 @@ function onClick(e) {
     render(true);
   } else if (what === 'end') end();
   else if (what === 'skip') stewardAction('map-session-skip');
-  else if (what === 'give') stewardAction('map-session-give', { tag: btn.dataset.tag });
+  else if (what === 'undo' || what === 'hold' || what === 'hold-off') {
+    // Undo takes back the latest pick or change (pressed again: the one before); Pause stops
+    // picks and the timer until Resume. One at a time: the button waits for the answer.
+    btn.disabled = true;
+    const action = { undo: 'undo', hold: 'pause', 'hold-off': 'resume' }[what];
+    stewardAction(`map-session-${action}`);
+  } else if (what === 'give') stewardAction('map-session-give', { tag: btn.dataset.tag });
   else if (what === 'resume') {
     state.paused = false;
     state.lastInput = Date.now();
