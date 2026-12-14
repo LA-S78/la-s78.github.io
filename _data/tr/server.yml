@@ -358,65 +358,79 @@ bot_map:
   season_2: 2. Sezon
 bot_lantern:
   title: Feneri Yanık Tut · [{tag}]
-  state_roaring: Kükreyen alev
+  state_roaring: Gürleyen alev
   state_steady: Sabit alev
-  state_smoldering: Tüten közler
+  state_smoldering: Közlenen köz
   state_cold: Soğuk kül
   oil: 'Yağ: {bar} {n}%'
-  level_line_shared: Fener seviyesi {level} · her {every} bir besleme, herkes tarafından paylaşılır
-  next_level: "{level} seviyesine ulaşmak için {n} besleme daha gerekli"
-  cold_at: "{when} tarihinde sönecek"
-  cold_since: "{when} tarihinde söndü. Bir sonraki besleme onu yeniden yakar."
+  level_line_shared: Fener seviyesi {level} · her {every} sürede bir takviye, herkesle paylaşılır
+  next_level: "{level} seviyesine ulaşmak için {n} takviye daha"
+  top_level: 'En üst seviye: artık her takviye WLO''nun rekoruna işlenir'
+  cold_at: "{when} soğuyacak"
+  cold_since: "{when} soğudu. Bir sonraki takviye yeniden yakar."
   burning_since: "{when} tarihinden beri yanıyor"
-  last: Son olarak **{name}** tarafından {when} tarihinde beslendi
-  next_open: Bir sonraki besleme {when} tarihinde açılıyor
-  next_ready: Bir sonraki besleme için hazır
-  roaring_bonus: 'Kükreyen: Parlak etiket şansı iki katı!'
-  drop_fell: "✨ Közlerin arasından bir etiket düştü: **{rarity}**! İlk alan sahibi olur."
-  drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir etiket düştü: **{rarity}**! İlk alan sahibi olur."
-  footer: Yanık tutmak için arada bir besleyin. Közlerden etiketler düşer.
-  btn_stoke: Besle
+  last: Son takviye **{name}** tarafından {when} yapıldı
+  next_open: Bir sonraki takviye {when} açılır
+  next_ready: Bir sonraki takviye için hazır
+  roaring_bonus: 'Gürleyen: Parlak ihtimali iki katına çıkar!'
+  drop_fell: "✨ Közlerin arasından bir çıkartma düştü: **{rarity}**! İlk alan kapar."
+  drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir çıkartma düştü: **{rarity}**! İlk alan kapar."
+  footer: Yanık tutmak için ara sıra takviye yap. Közlerden çıkartmalar düşer.
+  btn_stoke: Takviye Yap
   btn_claim: Al
   btn_album: Albümüm
   btn_page: Günlüğü aç
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Yadigâr
+  rarity_relic: Kalıntı
   minutes_one: "{count} dakika"
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
-  stoked: "🔥 Feneri beslediniz: {fuel}% yağ (+{added}%). +{xp} XP."
-  relit: "🔥 Feneri yeniden yaktınız: {fuel}% yağ. +{xp} XP."
-  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki besleme {every} sonra açılacak ve daha uzun yanacak."
-  you_dropped: "✨ Bir etiket düştü! Başkası kapmadan önce hemen alın."
-  next_stoke_shared: 'Bir sonraki besleme {when} tarihinde, başka biri için açılıyor: meşaleyi devret!'
-  wait_cooldown: "⏳ Fener kısa süre önce beslendi. Bir sonraki besleme {when} tarihinde açılıyor."
-  wait_twice: "⏳ En son siz beslediniz: bir sonraki beslemeyi başkası yapmalı. Onlardan sonra veya fener sönerse tekrar besleyebilirsiniz."
-  claimed_new: "{icon} **{name}** ({rarity}) etiketini aldınız! Albümünüzde yeni. +{xp} XP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) etiketini tekrar aldınız: bir kopya. +{xp} XP."
+  stoked: "🔥 Feneri takviye ettin: {fuel}% yağ (+{added}%). +{xp} XP."
+  relit: "🔥 Feneri yeniden yaktın: {fuel}% yağ. +{xp} XP."
+  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki takviye {every} sonra açılacak ve daha uzun süre yanacak."
+  you_dropped: "✨ Bir çıkartma düştü! Başkası almadan önce kap."
+  next_stoke_shared: 'Bir sonraki takviye {when} açılıyor, başkası için: meşaleyi devret!'
+  wait_cooldown: "⏳ Fener yakın zamanda takviye edildi. Bir sonraki takviye {when} açılıyor."
+  wait_twice: "⏳ En son sen takviye ettin: bir sonraki takviyenin başkası tarafından yapılması gerekiyor. Onlardan sonra veya fener soğursa tekrar takviye yapabilirsin."
+  claimed_new: "{icon} **{name}** ({rarity}) aldın! Albümünde yeni. +{xp} XP."
+  claimed_dupe: "{icon} **{name}** ({rarity}) tekrar aldın: bir kopya. +{xp} XP."
   shiny_word: ", Parlak"
-  too_late: 'Çok geç: **{name}** onu {when} tarihinde aldı.'
-  nothing_to_claim: Şu an alınmayı bekleyen bir etiket yok. Feneri besleyin, belki bir tane düşebilir.
-  your_level: 'Seviyeniz: **{level}** ({into}/{need} XP)'
-  level_up: "⭐ {level} seviyesine ulaştınız!"
-  album_title: "{name} kişisinin saha günlüğü · [{tag}] {set}"
+  too_late: 'Çok geç: **{name}** bunu {when} aldı.'
+  nothing_to_claim: Şu anda bekleyen çıkartma yok. Feneri takviye et, belki bir tane düşer.
+  your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
+  level_up: "⭐ {level} seviyesine ulaştın!"
+  album_title: "{name}'in saha günlüğü · [{tag}] {set}"
   album_summary: |-
     Seviye **{level}** · {into}/{need} XP
-    Toplanan **{have}/{total}** etiket · **{shiny}** Parlak
+    Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak
   album_missing: "???"
-  album_empty: 'Henüz etiket yok: feneri besleyin ve düşenleri alın.'
-  wlo_only: Feneri Yanık Tut oyunu WLO Discord sunucusunda oynanır.
-  not_ready: Fener henüz bu sunucuda kurulmamış.
-  failed: Fener ile ilgili bir sorun oluştu. Birazdan tekrar deneyin.
-  posted: Oyunun mesajı artık bu kanalda{pinned}. Eski mesajlar kaldırıldı.
+  album_empty: 'Henüz çıkartma yok: feneri takviye et ve düşenleri al.'
+  wlo_only: Feneri Yanık Tut oyunu WLO'nun Discord sunucusunda oynanır.
+  not_ready: Fener bu sitede henüz kurulmadı.
+  failed: Fener ile ilgili bir şeyler ters gitti. Birazdan tekrar dene.
+  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya Görevli, kanalında /lantern komutu ile başlatır.'
+  use_channel: 'Feneri Yanık Tut oyunu {channel} kanalında oynanır: orada /lantern kullan.'
+  post_recent: 'Oyun az önce paylaşıldı: {link}'
+  posted: Oyunun mesajı artık bu kanalda{pinned}. Eski olanlar kaldırıldı.
   posted_pinned: ", sabitlendi"
   wipe_denied: Sadece Görevliler oyunu sıfırlayabilir.
+  wipe_ask_all: Feneri Yanık Tut oyununu herkes için sıfırlamak ister misin? Fener 1. seviyeye ve soğuk duruma döner, tüm oyuncuların seviyeleri, XP'leri ve çıkartmaları silinir. Bu geri alınamaz. Oyunun mesajı olduğu yerde kalır.
+  wipe_ask_beacon: Feneri sıfırlamak ister misin? 1. seviyeye ve soğuk duruma döner. Oyuncular kendi seviyelerini, XP'lerini ve çıkartmalarını korur. Bu geri alınamaz.
+  wipe_ask_xp: Tüm oyuncuların seviyelerini ve XP'lerini sıfırlamak ister misin? Herkes 1. seviyeye döner. Çıkartmaları ve fener kalır. Bu geri alınamaz.
+  wipe_ask_stickers: Tüm oyuncuların çıkartmalarını sıfırlamak ister misin? Her albüm boşaltılır. Seviyeleri, XP'leri ve fener kalır. Bu geri alınamaz.
   btn_wipe: Her şeyi sıfırla
-  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener yeniden soğuk şekilde başladı.
-  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
+  btn_wipe_beacon: Feneri sıfırla
+  btn_wipe_xp: Seviyeleri ve XP'yi sıfırla
+  btn_wipe_stickers: Çıkartmaları sıfırla
+  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener soğuk durumdan yeniden başlıyor.
+  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye ve soğuk duruma döndü. Oyuncular kendi seviyelerini, XP''lerini ve çıkartmalarını korur.'
+  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener kalır."
+  wiped_stickers: "{players} oyuncunun çıkartmaları sıfırlandı. Seviyeleri, XP'leri ve fener kalır."
+  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku izinlerine (ve sabitlemek için Mesajları Yönet iznine) ihtiyacı var.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
   alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."
@@ -560,56 +574,60 @@ bot_register:
   open_portal: Kayıt Portalı'nı Aç
   busy: "⚠️ Hizmet meşgul: {reason}. Lütfen kısa süre içinde tekrar deneyin."
 bot_commands:
-  calendar: Capitol ve bugünkü etkinlikleri gör
-  calendar_view: 'Ne gösterilecek (boş bırakılırsa: Capitol kartı)'
-  calendar_view_capitol: "👑 Capitol: sahibi, günlük sıfırlama ve sırada ne var"
-  calendar_view_alliance: "🛡️ İttifak: bugünkü ittifak etkinliklerin"
-  calendar_view_kingdom: "🏰 Krallık: sunucu genelindeki bugünkü etkinlikler"
-  calendar_view_garrison: "⚔️ Garnizon: Capitol etkinliğinin düzeni ve zamanları"
-  calendar_share: 'Yanıtı kimler görebilir (boş bırakılırsa: sadece sen)'
+  calendar: Başkent ve bugünkü etkinlikleri gör
+  calendar_view: 'Ne gösterilecek (boş bırakılırsa: Başkent kartı)'
+  calendar_view_capitol: "👑 Başkent: tutucu, günlük sıfırlama ve sıradakiler"
+  calendar_view_alliance: "🛡️ İttifak: bugün ittifakınızın etkinlikleri"
+  calendar_view_kingdom: "🏰 Krallık: bugün sunucu çapındaki etkinlikler"
+  calendar_view_garrison: "⚔️ Garnizon: Başkent etkinliğinin sırası ve zamanları"
+  calendar_share: 'Yanıtı kim görecek (boş bırakılırsa: sadece siz)'
   calendar_share_private: "🔒 Sadece ben"
-  calendar_share_public: "📢 Kanalda herkes"
-  nominate: Haftalık sandık adaylıklarını göndermek için portal bağlantısı iste
-  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış portal bağlantısı iste
+  calendar_share_public: "📢 Bu kanaldaki herkes"
+  nominate: Haftalık sandık adaylıklarını göndermek için portal bağlantısı talep et
+  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış portal bağlantısı talep et
   nominate_show: Adaylık bağlantısı için boş bırak
   nominate_show_link: "🔗 Adaylık bağlantısını al"
   nominate_show_list: "📋 Mevcut listemizi göster"
-  nominate_alliance: 'Kâhyalar: başka bir ittifak için hareket et (ödüller kapalıyken test bağlantısı)'
-  caravan: 'İttifakının Kervan Çarkı: gör veya bir oyuncu seç (liderler)'
-  caravan_action: Çarkı görmek için boş bırak
-  caravan_show: "👀 Çarkı göster"
+  nominate_alliance: 'Görevliler: başka bir ittifak adına hareket et (ödüller kapalıyken test bağlantısı)'
+  caravan: 'İttifakınızın Kervan Rotoru: gör veya bir oyuncu seç (liderler)'
+  caravan_action: Rotoru görmek için boş bırak
+  caravan_show: "👀 Rotoru göster"
   caravan_pick: "✅ Bir oyuncu seç"
   caravan_unpick: "↩️ Seçimi geri al"
   caravan_player: Oyuncunun oyun içi adı (seçmek veya geri almak için)
-  caravan_alliance: 'Kâhyalar: başka bir ittifakın etiketi'
-  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Kâhyalar)'
+  caravan_alliance: 'Görevliler: başka bir ittifakın etiketi'
+  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Görevliler)'
   rewards_action: Bu haftanın ödül durumunu görmek için boş bırak
-  rewards_won: 'Krallık Savaşı''nı Kaydet: Kazanıldı (Kâhya)'
-  rewards_lost: 'Krallık Savaşı''nı Kaydet: Kaybedildi (Kâhya)'
-  rewards_reset: Bu haftanın adaylıklarını temizle (Kâhya)
-  rewards_reset_overrides: Capitol geçersiz kılmalarını ve alımları sıfırla (Kâhya)
+  rewards_won: 'Krallık Savaşı kaydı: Kazanıldı (Görevli)'
+  rewards_lost: 'Krallık Savaşı kaydı: Kaybedildi (Görevli)'
+  rewards_reset: Bu haftanın adaylıklarını temizle (Görevli)
+  rewards_reset_overrides: Başkent geçersiz kılmalarını ve satın almalarını sıfırla (Görevli)
   rank: İttifak NAP sıralamalarını görüntüle veya yönet
-  rank_set: Bir ittifakın NAP sırasını güncelle (Sadece yönetici)
-  rank_tag: İttifak etiketi (örn. ABC)
-  rank_position: Yeni sıra konumu (örn. 1 ile 10 arası)
-  rank_list: Mevcut NAP sıralamalarını ve durumunu göster
-  sb: Hayatta Kalma Savaşı programını göster
-  sb_long: Hayatta Kalma Savaşı silahlanma yarışı programını ve aktif etkinlikleri göster
+  rank_set: Bir ittifakın NAP sıralamasını güncelle (Sadece Yönetici)
+  rank_tag: İttifak etiketi (ör. ABC)
+  rank_position: Yeni sıralama pozisyonu (ör. 1 ile 10 arası)
+  rank_list: Güncel NAP sıralamalarını ve durumlarını görüntüle
+  sb: Hayatta Kalma Savaşı programını görüntüle
+  sb_long: Hayatta Kalma Savaşı silahlanma yarışı programını ve aktif etkinlikleri görüntüle
   sb_day: Döngünün günü (1-7)
-  rules: Sunucu ve Krallık NAP kurallarını göster
+  rules: Sunucu ve Krallık NAP kurallarını görüntüle
   rules_rule: Görüntülenecek özel kural numarası
   map: Canlı bölge haritasını görüntüle
   map_long: Canlı Last Asylum bölge haritasını görüntüle
   menu: LA-S78 portalını burada, Discord'da aç
-  lantern: 'Feneri Yanık Tut: WLO''nun fenerini körükle ve etiket topla'
+  lantern: 'Feneri Yanık Tut: WLO''nun fenerini takviye et ve çıkartma topla'
+  lantern_action_post: Oyunu bu kanalda paylaşmak için boş bırak
   lantern_album: "📖 Albümüm"
-  lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başla (Kâhyalar)"
-  devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece Kâhyalar; yanıtı sadece sen görürsün)
-  registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını eşitle
-  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısı için boş bırak)
-  registerbot_sync: Tüm Kayıtlı Sunucuları Eşitle (Sadece yönetici)
-  suggest: Bir kural teklifi gönder, bir ittifak sorununu bildir veya bilet durumunu kontrol et
-  suggest_type: Bilet kategorisini seç veya aktif başvurularını kontrol et
-  suggest_nap: "👑 Krallık / NAP Teklifi (Sunucu Geneli Kural veya Etkinlik Fikri)"
-  suggest_alliance: "🛡️ İç İttifak Sorunu (R4/R5'leriniz Tarafından Özel Olarak Ele Alınır)"
-  suggest_status: "📋 Bilet Durumumu Görüntüle (Aktif ve Yakın Geçmiş)"
+  lantern_wipe_beacon: "🧹 Feneri sıfırla: 1. seviyeye dön (Görevliler)"
+  lantern_wipe_xp: "🧹 Herkesin seviyelerini ve XP'sini sıfırla (Görevliler)"
+  lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sıfırla (Görevliler)"
+  lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başla (Görevliler)"
+  devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece Görevliler; yanıtı sadece siz görürsünüz)
+  registerbot: İttifak sunucusunu kaydet veya slash komutlarını eşitle
+  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısını almak için boş bırak)
+  registerbot_sync: Tüm Kayıtlı Sunucuları Eşitle (Sadece Yönetici)
+  suggest: Bir kural önerisi gönder, ittifak sorununu bildir veya talep durumunu kontrol et
+  suggest_type: Talep kategorisi seç veya aktif başvurularını kontrol et
+  suggest_nap: "👑 Krallık / NAP Önerisi (Sunucu Çapında Kural veya Etkinlik Fikri)"
+  suggest_alliance: "🛡️ İttifak İçi Sorun (R4/R5'leriniz Tarafından Gizlice Ele Alınır)"
+  suggest_status: "📋 Talep Durumumu Görüntüle (Aktif ve Son Geçmiş)"
