@@ -500,8 +500,9 @@ full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 
 The cooldown is shared: after a stoke, nobody stokes until it ends, and then it must be someone
 else (anyone can relight a cold beacon). Stickers' rarity follows each player's might, worked
-out once a day from the tracker; to change a sticker's type (rank), edit
-`api/_lantern_stickers.js`.
+out once a day from the tracker, as is their type (in-game rank). Each sticker names its
+player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
+fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
