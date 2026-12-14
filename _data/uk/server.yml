@@ -364,7 +364,6 @@ bot_lantern:
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
   oil: 'Мастило: {bar} {n}%'
-  level_line: Рівень маяка {level} · підкидання кожні {every}
   next_level: Ще {n} підкидань до рівня {level}
   cold_at: Згасне {when}
   cold_since: Згасло {when}. Наступне підкидання запалить його знову.
@@ -391,10 +390,7 @@ bot_lantern:
   hours_other: "{count} годин"
   stoked: "🔥 Ви підкинули паливо в маяк: {fuel}% мастила (+{added}%). +{xp} XP."
   relit: "🔥 Ви запалили маяк знову: {fuel}% мастила. +{xp} XP."
-  beacon_level_up: "🎉 Маяк досяг рівня {level}: тепер кожен може підкидати кожні {every}, і він горить довше."
   you_dropped: "✨ Випала наклейка! Заберіть її, поки це не зробив хтось інший."
-  next_stoke: 'Ваше наступне підкидання: {when}.'
-  cooldown: "⏳ Ви нещодавно підкидали. Наступне підкидання: {when}."
   claimed_new: "{icon} Ви забрали **{name}** ({rarity})! Новинка у вашому альбомі. +{xp} XP."
   claimed_dupe: "{icon} Ви знову забрали **{name}** ({rarity}): дублікат. +{xp} XP."
   shiny_word: ", Блискуча"

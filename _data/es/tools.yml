@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Ardiendo durante {time}
   cold_for: Frío durante {time}
   never_lit: Nunca encendido
-  stoke: Atizar (+8%)
-  relight: Reencender (+35%)
   stoke_wait: Siguiente atizado {when}
   brazier_label: 'El brasero: {state}, {n}% aceite. Toca para atizar.'
-  hint: Atiza cada {every} · {chance}% probabilidad de caída por atizado
   fact_next: Siguiente nivel
   fact_next_value_one: en {n} atizado
   fact_next_value_other: en {n} atizados
@@ -1980,7 +1977,6 @@ lantern:
   you_relit: Reencendiste la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
   you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
-  on_cooldown: Atizaste recientemente. Siguiente atizado {when}.
   claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
@@ -2010,7 +2006,6 @@ lantern:
   test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos en él. Nunca en el sitio real.'
   test_drop: Soltar una pegatina
   test_drop_shiny: Soltar una Brillante
-  test_cooldown: Finalizar mi enfriamiento
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1

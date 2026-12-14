@@ -1961,11 +1961,8 @@ lantern:
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
   never_lit: Hiç yakılmadı
-  stoke: Besle (+8%)
-  relight: Yeniden yak (+35%)
   stoke_wait: Sıradaki besleme {when}
   brazier_label: 'Mangal: {state}, {n}% yağ. Beslemek için dokun.'
-  hint: Her {every} sürede bir besle · Besleme başına {chance}% düşürme şansı
   fact_next: Sonraki seviye
   fact_next_value_one: "{n} beslemede"
   fact_next_value_other: "{n} beslemede"
@@ -1980,7 +1977,6 @@ lantern:
   you_relit: Feneri yeniden yaktın. +{xp} XP
   beacon_up: Fener {level} seviyesine ulaştı!
   you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce al!'
-  on_cooldown: Yakın zamanda besledin. Sıradaki besleme {when}.
   claimed_new: "{name} ({rarity}) aldın! Albümünde yeni. +{xp} XP"
   claimed_dupe: "{name} ({rarity}) tekrar aldın. +{xp} XP"
   shiny_word: Parlak
@@ -2010,7 +2006,6 @@ lantern:
   test_note: 'Yalnızca test sitesindeki yöneticiler: herkes için test oyununu değiştirir. Asla canlı sitede kullanılmaz.'
   test_drop: Çıkartma düşür
   test_drop_shiny: Parlak çıkartma düşür
-  test_cooldown: Bekleme süremi bitir
   test_oil: Yağ {n}%
   test_level_down: Fener seviyesi −1
   test_level_up: Fener seviyesi +1

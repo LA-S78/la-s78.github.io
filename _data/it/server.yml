@@ -363,7 +363,6 @@ bot_lantern:
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line: Livello beacon {level} · una ravvivata ogni {every}
   next_level: "{n} altre ravvivate per il livello {level}"
   cold_at: Si spegne {when}
   cold_since: Si è spento {when}. La prossima ravvivata lo riaccende.
@@ -388,10 +387,7 @@ bot_lantern:
   hours_other: "{count} ore"
   stoked: "🔥 Hai ravvivato il beacon: {fuel}% olio (+{added}%). +{xp} XP."
   relit: "🔥 Hai riacceso il beacon: {fuel}% olio. +{xp} XP."
-  beacon_level_up: "🎉 Il beacon ha raggiunto il livello {level}: ora tutti possono ravvivare ogni {every} e brucia più a lungo."
   you_dropped: "✨ Un adesivo è uscito fuori! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke: 'La tua prossima ravvivata: {when}.'
-  cooldown: "⏳ Hai ravvivato di recente. La tua prossima ravvivata: {when}."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"

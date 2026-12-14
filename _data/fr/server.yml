@@ -363,7 +363,6 @@ bot_lantern:
   state_smoldering: Braises ardentes
   state_cold: Cendre froide
   oil: 'Huile : {bar} {n}%'
-  level_line: Niveau de la balise {level} · un ravitaillement toutes les {every}
   next_level: "{n} ravitaillements de plus pour atteindre le niveau {level}"
   cold_at: Devient froide {when}
   cold_since: Refroidie {when}. Le prochain ravitaillement la rallumera.
@@ -388,10 +387,7 @@ bot_lantern:
   hours_other: "{count} heures"
   stoked: "🔥 Vous avez ravitaillé la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
   relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
-  beacon_level_up: "🎉 La balise a atteint le niveau {level} : tout le monde peut maintenant ravitailler toutes les {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
-  next_stoke: 'Votre prochain ravitaillement : {when}.'
-  cooldown: "⏳ Vous avez ravitaillé récemment. Votre prochain ravitaillement : {when}."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Shiny"

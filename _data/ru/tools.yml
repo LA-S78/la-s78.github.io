@@ -1980,11 +1980,8 @@ lantern:
   burning_for: Горит уже {time}
   cold_for: Остыл {time} назад
   never_lit: Ни разу не зажигался
-  stoke: Подбросить (+8%)
-  relight: Зажечь (+35%)
   stoke_wait: Следующая подпитка {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить масла.'
-  hint: Подпитывайте каждые {every} · {chance}% шанс выпадения при подпитке
   fact_next: Следующий уровень
   fact_next_value_one: через {n} подпитку
   fact_next_value_few: через {n} подпитки
@@ -2000,7 +1997,6 @@ lantern:
   you_relit: Вы зажгли маяк. +{xp} ОП
   beacon_up: Маяк достиг уровня {level}!
   you_dropped: 'Выпала наклейка: заберите её, пока это не сделал кто-то другой!'
-  on_cooldown: Вы недавно подпитывали маяк. Следующая подпитка {when}.
   claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
   shiny_word: Блестящая
@@ -2031,7 +2027,6 @@ lantern:
   test_note: 'Только для администраторов тестовой площадки: изменения применяются ко всей тестовой игре. Не влияет на основной сайт.'
   test_drop: Выбросить наклейку
   test_drop_shiny: Выбросить Блестящую
-  test_cooldown: Сбросить откат
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1

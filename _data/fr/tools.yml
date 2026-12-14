@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Brûle depuis {time}
   cold_for: Froid depuis {time}
   never_lit: Jamais allumé
-  stoke: Alimenter (+8%)
-  relight: Rallumer (+35%)
   stoke_wait: Prochain ajout {when}
   brazier_label: 'Le brasero : {state}, {n}% d''huile. Appuyez pour alimenter.'
-  hint: Alimenter toutes les {every} · {chance}% de chance de drop par ajout
   fact_next: Niveau suivant
   fact_next_value_one: dans {n} ajout
   fact_next_value_other: dans {n} ajouts
@@ -1980,7 +1977,6 @@ lantern:
   you_relit: Vous avez rallumé le phare. +{xp} XP
   beacon_up: Le phare a atteint le niveau {level} !
   you_dropped: 'Un autocollant est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
-  on_cooldown: Vous avez alimenté récemment. Prochain ajout {when}.
   claimed_new: Vous avez réclamé {name} ({rarity}) ! Nouveau dans votre album. +{xp} XP
   claimed_dupe: Vous avez réclamé {name} ({rarity}) à nouveau. +{xp} XP
   shiny_word: Brillant
@@ -2010,7 +2006,6 @@ lantern:
   test_note: 'Réservé aux administrateurs du site de test : modifie le jeu de test pour tous les utilisateurs présents. Jamais sur le site en ligne.'
   test_drop: Déposer un autocollant
   test_drop_shiny: Déposer un brillant
-  test_cooldown: Terminer mon temps de recharge
   test_oil: Huile {n}%
   test_level_down: Niveau du phare −1
   test_level_up: Niveau du phare +1

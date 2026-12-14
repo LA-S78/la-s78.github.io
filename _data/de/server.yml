@@ -363,7 +363,6 @@ bot_lantern:
   state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line: Signalfeuer-Stufe {level} · alle {every} neu anheizen
   next_level: "{n} weitere Anheizvorgänge bis Stufe {level}"
   cold_at: Wird kalt {when}
   cold_since: Seit {when} kalt. Das nächste Anheizen entzündet es wieder.
@@ -388,10 +387,7 @@ bot_lantern:
   hours_other: "{count} Stunden"
   stoked: "🔥 Du hast das Signalfeuer angeheizt: {fuel}% Öl (+{added}%). +{xp} XP."
   relit: "🔥 Du hast das Signalfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
-  beacon_level_up: "🎉 Das Signalfeuer hat Stufe {level} erreicht: Jeder kann jetzt alle {every} anheizen und es brennt länger."
   you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke: 'Dein nächstes Anheizen: {when}.'
-  cooldown: "⏳ Du hast vor Kurzem angeheizt. Dein nächstes Anheizen: {when}."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"

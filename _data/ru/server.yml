@@ -364,7 +364,6 @@ bot_lantern:
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
   oil: 'Масло: {bar} {n}%'
-  level_line: Уровень маяка {level} · подпитка каждые {every}
   next_level: Еще {n} подпиток до {level} уровня
   cold_at: Остынет {when}
   cold_since: Остыл {when}. Следующая подпитка зажжет его снова.
@@ -391,10 +390,7 @@ bot_lantern:
   hours_other: "{count} часов"
   stoked: "🔥 Вы подпитали маяк: {fuel}% масла (+{added}%). +{xp} ОП."
   relit: "🔥 Вы зажгли маяк: {fuel}% масла. +{xp} ОП."
-  beacon_level_up: "🎉 Маяк достиг {level} уровня: теперь каждый может подпитывать его каждые {every}, и он горит дольше."
   you_dropped: "✨ Выпала наклейка! Заберите ее, пока это не сделал кто-то другой."
-  next_stoke: 'Ваша следующая подпитка: {when}.'
-  cooldown: "⏳ Вы недавно совершали подпитку. Следующая подпитка: {when}."
   claimed_new: "{icon} Вы забрали **{name}** ({rarity})! Новая в вашем альбоме. +{xp} ОП."
   claimed_dupe: "{icon} Вы снова забрали **{name}** ({rarity}): дубликат. +{xp} ОП."
   shiny_word: ", Блестящая"

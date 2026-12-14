@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Acceso da {time}
   cold_for: Freddo da {time}
   never_lit: Mai acceso
-  stoke: Alimenta (+8%)
-  relight: Riaccendi (+35%)
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint: Alimenta ogni {every} · {chance}% probabilità di ottenimento per alimentazione
   fact_next: Livello successivo
   fact_next_value_one: tra {n} alimentazione
   fact_next_value_other: tra {n} alimentazioni
@@ -1980,7 +1977,6 @@ lantern:
   you_relit: Hai riacceso il faro. +{xp} XP
   beacon_up: Il faro ha raggiunto il livello {level}!
   you_dropped: 'È caduto un adesivo: riscattalo prima che lo faccia qualcun altro!'
-  on_cooldown: Hai alimentato di recente. Prossima alimentazione {when}.
   claimed_new: Hai riscattato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
   claimed_dupe: Hai riscattato di nuovo {name} ({rarity}). +{xp} XP
   shiny_word: Shiny
@@ -2010,7 +2006,6 @@ lantern:
   test_note: 'Solo per gli steward nel sito di test: modifica il gioco di test per tutti i partecipanti. Mai sul sito live.'
   test_drop: Rilascia un adesivo
   test_drop_shiny: Rilascia uno Shiny
-  test_cooldown: Termina il mio cooldown
   test_oil: Olio {n}%
   test_level_down: Livello faro −1
   test_level_up: Livello faro +1
