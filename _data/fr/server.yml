@@ -357,26 +357,26 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Gardez la lanterne allumée · [{tag}]
+  title: Maintenir la lanterne allumée · [{tag}]
   status_ready: Prêt à être alimenté !
-  status_busy: 'Brûle : la prochaine alimentation ouvre {when}.'
+  status_busy: 'Brûle : le prochain ajout de combustible ouvre {when}.'
   status_out: Le feu est éteint ! N'importe qui peut le rallumer.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Braises fumantes
-  state_cold: Cendres froides
+  state_smoldering: Braises ardentes
+  state_cold: Cendre froide
   oil: 'Huile : {bar} {n}%'
-  level_line_shared: Niveau du phare {level} · une alimentation toutes les {every}, partagé par tout le monde
-  next_level: "{n} alimentations de plus pour le niveau {level}"
-  top_level: 'Niveau max : chaque alimentation compte désormais pour le record de WLO'
-  cold_at: Devient froid {when}
-  cold_since: Est devenu froid {when}. La prochaine alimentation le rallumera.
+  level_line_shared: Niveau de la balise {level} · un ajout toutes les {every}, partagé par tout le monde
+  next_level: "{n} ajouts de plus pour le niveau {level}"
+  top_level: 'Niveau maximum : chaque ajout compte désormais pour le record de WLO'
+  cold_at: S'éteindra {when}
+  cold_since: S'est éteint {when}. Le prochain ajout la rallumera.
   burning_since: Brûle depuis {when}
-  last: Dernière alimentation par **{name}** {when}
-  roaring_bonus: 'Rugissant : chances de Shiny doublées !'
+  last: Dernier ajout par **{name}** {when}
+  roaring_bonus: 'Rugissant : chances de Brillant doublées !'
   drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  drop_fell_shiny: "🌟 Un autocollant **Shiny** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  footer: Alimentez-le de temps en temps pour le garder allumé. Des autocollants tombent des braises.
+  drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  footer: Alimentez-la de temps en temps pour la maintenir allumée. Des autocollants tombent des braises.
   btn_stoke: Alimenter
   btn_claim: Réclamer
   btn_album: Mon album
@@ -390,53 +390,70 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté le phare : {fuel}% d'huile (+{added}%). +{xp} XP."
-  relit: "🔥 Vous avez rallumé le phare : {fuel}% d'huile. +{xp} XP."
-  beacon_up_shared: "🎉 Le phare a atteint le niveau {level} : la prochaine alimentation ouvre après {every}, et il brûle plus longtemps."
+  stoked: "🔥 Vous avez alimenté la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
+  relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
+  beacon_up_shared: "🎉 La balise a atteint le niveau {level} : le prochain ajout ouvre après {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
-  next_stoke_shared: 'La prochaine alimentation ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown: "⏳ Le phare a été alimenté récemment. La prochaine alimentation ouvre {when}."
-  wait_twice: "⏳ Vous l'avez alimenté en dernier : la prochaine alimentation doit être celle de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou s'il s'éteint."
+  next_stoke_shared: 'Le prochain ajout ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
+  wait_cooldown: "⏳ La balise a été alimentée récemment. Le prochain ajout ouvre {when}."
+  wait_twice: "⏳ Vous l'avez alimentée en dernier : le prochain ajout doit être celui de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou si elle s'éteint."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
-  shiny_word: ", Shiny"
+  shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Aucun autocollant en attente pour le moment. Alimentez le phare et il pourrait en tomber un.
+  nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez la balise et l'un d'eux pourrait tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
   album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    Autocollants collectés **{have}/{total}** · **{shiny}** Shiny
+    Collectionné **{have}/{total}** autocollants · **{shiny}** Brillant
   album_missing: "???"
-  album_empty: 'Pas encore d''autocollant : alimentez le phare et réclamez ce qui tombe.'
+  album_empty: 'Pas encore d''autocollants : alimentez la balise et réclamez ce qui tombe.'
   book_heading: "[{tag}] Journal de terrain · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_subheading: "{name} · {have}/{total} · {shiny} Brillant"
   book_spread: Page {n} sur {total}
-  btn_book_prev: Précédent
+  btn_book_prev: Retour
   btn_book_next: Suivant
-  wlo_only: Gardez la lanterne allumée se joue sur le serveur Discord de WLO.
+  btn_profile: Profil
+  btn_album_short: Album
+  profile_heading: Profil de lanterne de {name} · [{tag}]
+  profile_level: Niveau {level}
+  profile_xp: "{into} / {need} XP"
+  profile_stokes: Ajouts
+  profile_relights: Rallumages
+  profile_stickers: Autocollants
+  profile_shiny: Brillant
+  profile_place: 'Classé #{place} sur {of} dans WLO par XP'
+  profile_unplaced: Alimentez la balise pour rejoindre le classement WLO
+  profile_title_kindling: Petit bois
+  profile_title_ember_tender: Gardien de braises
+  profile_title_torchbearer: Porteur de flambeau
+  profile_title_flamekeeper: Gardien de flamme
+  profile_title_beacon_warden: Gardien de balise
+  profile_title_lantern_keeper: Gardien de lanterne
+  wlo_only: Maintenir la lanterne allumée se joue sur le serveur Discord de WLO.
   not_ready: La lanterne n'est pas encore configurée sur ce site.
-  failed: Un problème est survenu avec le phare. Réessayez dans un instant.
-  post_first_denied: 'Le jeu n''a pas encore commencé : un R5 ou un intendant le démarre avec /lantern dans son canal.'
-  use_channel: 'Gardez la lanterne allumée se joue dans {channel} : utilisez /lantern là-bas.'
-  post_recent: 'Le jeu vient d''être publié : {link}'
+  failed: Un problème est survenu avec la balise. Réessayez dans un instant.
+  post_first_denied: 'Le jeu n''a pas encore été lancé : un R5 ou un intendant le lance avec /lantern dans son canal.'
+  use_channel: 'Maintenir la lanterne allumée se joue dans {channel} : utilisez /lantern là-bas.'
+  post_recent: 'Le jeu vient juste d''être publié : {link}'
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
   posted_pinned: ", épinglé"
   wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
-  wipe_ask_all: Réinitialiser Gardez la lanterne allumée pour tout le monde ? Le phare revient au niveau 1 et froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Ceci est irréversible. Le message du jeu reste à sa place.
-  wipe_ask_beacon: Réinitialiser le phare ? Il revient au niveau 1 et froid. Les joueurs conservent leurs niveaux, XP et autocollants. Ceci est irréversible.
-  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et le phare restent. Ceci est irréversible.
-  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, XP et le phare restent. Ceci est irréversible.
+  wipe_ask_all: Réinitialiser Maintenir la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cela ne peut pas être annulé. Le message du jeu reste à sa place.
+  wipe_ask_beacon: Réinitialiser la balise ? Elle revient au niveau 1 et à froid. Les joueurs conservent leurs niveaux, XP et autocollants. Cela ne peut pas être annulé.
+  wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et la balise restent. Cela ne peut pas être annulé.
+  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, XP et la balise restent. Cela ne peut pas être annulé.
   btn_wipe: Tout réinitialiser
-  btn_wipe_beacon: Réinitialiser le phare
+  btn_wipe_beacon: Réinitialiser la balise
   btn_wipe_xp: Réinitialiser niveaux et XP
-  btn_wipe_stickers: Réinitialiser les autocollants
-  wiped: Réinitialisé. Les albums de {players} joueurs ont été vidés, et le phare repart à froid.
-  wiped_beacon: 'Le phare a été réinitialisé : retour au niveau 1 et froid. Les joueurs conservent leurs niveaux, XP et autocollants.'
-  wiped_xp: Niveaux et XP de {players} joueurs réinitialisés. Leurs autocollants et le phare restent.
-  wiped_stickers: Autocollants de {players} joueurs réinitialisés. Leurs niveaux, XP et le phare restent.
-  post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir les salons, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
+  btn_wipe_stickers: Réinitialiser autocollants
+  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise recommence à froid.
+  wiped_beacon: 'La balise a été réinitialisée : retour au niveau 1 et à froid. Les joueurs conservent leurs niveaux, XP et autocollants.'
+  wiped_xp: Réinitialisé les niveaux et XP de {players} joueurs. Leurs autocollants et la balise restent.
+  wiped_stickers: Réinitialisé les autocollants de {players} joueurs. Leurs niveaux, XP et la balise restent.
+  post_failed: Le bot n'a pas pu publier ici. Il a besoin des permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
   alliance_stewards_only: "⛔ Seuls les Stewards peuvent choisir une alliance. Exécutez /caravan sans argument pour la vôtre."
@@ -581,7 +598,7 @@ bot_register:
   busy: "⚠️ Service occupé : {reason}. Veuillez réessayer dans quelques instants."
 bot_commands:
   calendar: Voir le Capitole et les événements du jour
-  calendar_view: 'Ce qu''il faut afficher (vide : la carte du Capitole)'
+  calendar_view: 'Quoi montrer (vide : la carte du Capitole)'
   calendar_view_capitol: "👑 Capitole : détenteur, réinitialisation quotidienne et ce qui suit"
   calendar_view_alliance: "🛡️ Alliance : les événements de votre alliance aujourd'hui"
   calendar_view_kingdom: "🏰 Royaume : événements du serveur aujourd'hui"
@@ -595,7 +612,7 @@ bot_commands:
   nominate_show_link: "🔗 Obtenir le lien de nomination"
   nominate_show_list: "📋 Voir notre liste actuelle"
   nominate_alliance: 'Intendants : agir pour une autre alliance (un lien de test quand les récompenses sont fermées)'
-  caravan: 'Le Rotor de Caravane de votre alliance : le voir, ou choisir un joueur (chefs)'
+  caravan: 'Le rotor de caravane de votre alliance : le voir, ou choisir un joueur (leaders)'
   caravan_action: Laisser vide pour voir le rotor
   caravan_show: "👀 Voir le rotor"
   caravan_pick: "✅ Choisir un joueur"
@@ -604,26 +621,27 @@ bot_commands:
   caravan_alliance: 'Intendants : tag d''une autre alliance'
   rewards: 'Récompenses de cette semaine : statut, et résultat de la Guerre des Royaumes (Intendants)'
   rewards_action: Laisser vide pour voir le statut des récompenses de cette semaine
-  rewards_won: 'Record Guerre des Royaumes : Victoire (Intendant)'
-  rewards_lost: 'Record Guerre des Royaumes : Défaite (Intendant)'
+  rewards_won: 'Record Guerre des Royaumes : Gagné (Intendant)'
+  rewards_lost: 'Record Guerre des Royaumes : Perdu (Intendant)'
   rewards_reset: Effacer les nominations de cette semaine (Intendant)
   rewards_reset_overrides: Réinitialiser les priorités et rachats du Capitole (Intendant)
-  rank: Voir ou gérer les classements NAP de l'alliance
-  rank_set: Mettre à jour le rang NAP d'une alliance (Admin seulement)
-  rank_tag: 'Tag de l''alliance (ex : ABC)'
-  rank_position: 'Nouvelle position de rang (ex : 1 à 10)'
+  rank: Voir ou gérer les classements NAP des alliances
+  rank_set: Mettre à jour le rang NAP d'une alliance (Administrateur uniquement)
+  rank_tag: 'Tag d''alliance (ex: ABC)'
+  rank_position: 'Nouvelle position de rang (ex: 1 à 10)'
   rank_list: Afficher les classements et positions NAP actuels
-  sb: Afficher le programme de la Bataille de Survie
-  sb_long: Afficher le programme de la course à l'armement de la Bataille de Survie et les événements actifs
+  sb: Afficher le calendrier de la Bataille de Survie
+  sb_long: Afficher le calendrier de la course aux armements de la Bataille de Survie et les événements actifs
   sb_day: Jour du cycle (1-7)
-  rules: Afficher les règles du serveur et du NAP du Royaume
-  rules_rule: Numéro de règle spécifique à consulter
+  rules: Afficher les règles du serveur et les règles NAP du Royaume
+  rules_rule: Numéro de règle spécifique à voir
   map: Voir la carte du territoire en direct
   map_long: Voir la carte du territoire de Last Asylum en direct
   menu: Ouvrir le portail LA-S78 ici sur Discord
-  lantern: 'Gardez la lanterne allumée : alimentez la balise de WLO et collectionnez des autocollants'
+  lantern: 'Maintenir la lanterne allumée : alimenter la balise de WLO et collecter des autocollants'
   lantern_action_post: Laisser vide pour publier le jeu dans ce canal
   lantern_album: "📖 Mon album"
+  lantern_profile: "👤 Mon profil"
   lantern_wipe_beacon: "🧹 Réinitialiser la balise : retour au niveau 1 (Intendants)"
   lantern_wipe_xp: "🧹 Réinitialiser les niveaux et XP de tout le monde (Intendants)"
   lantern_wipe_stickers: "🧹 Réinitialiser les autocollants de tout le monde (Intendants)"
@@ -631,9 +649,9 @@ bot_commands:
   devupdate: Copier les données en direct dans les données du site de test (Intendants seulement ; vous seul voyez la réponse)
   registerbot: Enregistrer un serveur d'alliance ou synchroniser les commandes slash
   registerbot_action: Action à effectuer (laisser vide pour obtenir le lien du portail d'enregistrement)
-  registerbot_sync: Synchroniser tous les serveurs enregistrés (Admin seulement)
-  suggest: Soumettre une proposition de règle, signaler un problème d'alliance ou vérifier le statut de votre ticket
+  registerbot_sync: Synchroniser tous les serveurs enregistrés (Administrateur uniquement)
+  suggest: Soumettre une proposition de règle, signaler un problème d'alliance, ou vérifier le statut de votre ticket
   suggest_type: Sélectionner la catégorie de ticket ou vérifier vos soumissions actives
-  suggest_nap: "👑 Proposition Royaume / NAP (Règle serveur ou idée d'événement)"
-  suggest_alliance: "🛡️ Problème d'alliance interne (Géré en privé par vos R4/R5s)"
-  suggest_status: "📋 Voir le statut de mon ticket (Actif & Historique récent)"
+  suggest_nap: "👑 Proposition de Royaume / NAP (Règle à l'échelle du serveur ou idée d'événement)"
+  suggest_alliance: "🛡️ Problème d'alliance interne (géré en privé par vos R4/R5)"
+  suggest_status: "📋 Voir le statut de mon ticket (actif et historique récent)"
