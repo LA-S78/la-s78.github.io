@@ -1002,13 +1002,13 @@ blacklist_planner:
 map_planner:
   view: 'Visualizza:'
   zoom_in: Ingrandisci
-  zoom_out: Riduci
+  zoom_out: Rimpicciolisci
   zoom_reset: Mostra l'intera mappa
   members_toggle: I miei membri
   members_search: Trova un membro (nome o ID)...
   members_loading: Caricamento membri in corso...
   members_count: "{n} membri di [{tag}]"
-  members_as_of: posizioni aggiornate al {time}
+  members_as_of: posizioni al {time}
   members_failed: 'Impossibile mostrare i membri: {error}'
   members_none: Nessun membro trovato
   member_coords: X {x} · Y {y}
@@ -1029,7 +1029,7 @@ map_planner:
   nap_refresh_left: "{left} di {max} aggiornamenti rimasti oggi (una richiesta tracker per alleanza)"
   nap_refresh_wait: 'Aggiornato poco fa: ancora tra {minutes} min'
   server_loading: Caricamento mappa del server {server}...
-  server_loading_unknown: Caricamento della loro mappa server...
+  server_loading_unknown: Caricamento mappa del loro server...
   server_title: Server {server}
   server_title_unknown: Il loro server
   server_player: "{name} a X {x} · Y {y}"
@@ -1103,7 +1103,7 @@ map_planner:
   stripe_output: 'Striscia: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa il mouse su un territorio
+  hover: Passa il mouse sopra un territorio
   owner: 'Proprietario:'
   unclaimed: Non reclamato
   buff: 'Buff:'

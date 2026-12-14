@@ -1023,7 +1023,7 @@ map_planner:
   members_failed: 'Учасників не вдалося відобразити: {error}'
   members_none: Учасників не знайдено
   member_coords: X {x} · Y {y}
-  member_in: в {place}
+  member_in: у {place}
   member_close: Закрити
   game_might: Міць
   game_kills: Вбивства
@@ -1087,11 +1087,11 @@ map_planner:
   alliance_plan_save: Зберегти для {tag}
   alliance_plan_save_short: Зберегти
   alliance_plan_undo: Скасувати зміни
-  alliance_plan_undo_confirm: Видалити незбережені зміни та повернутися до збереженого плану альянсу?
+  alliance_plan_undo_confirm: Відкинути незбережені зміни та повернутися до збереженого плану альянсу?
   alliance_plan_failed: 'Не вдалося виконати: {error}'
   alliance_plan_offline: немає з'єднання
-  alliance_plan_newer: "{name} зберіг план {tag} о {when}, після того як ви його відкрили. Перезаписати?"
-  alliance_plan_newer_note: "{name} зберіг новіший план о {when}: скасуйте зміни, щоб побачити його."
+  alliance_plan_newer: "{name} зберіг план {tag} {when}, після того як ви його відкрили. Перезаписати?"
+  alliance_plan_newer_note: "{name} зберіг новіший план {when}: скасуйте зміни, щоб побачити його."
   alliance_plan_save_over: Перезаписати
   alliance_plan_done: Збережено для {tag}.
   share_copied: 'Посилання скопійовано: вставте його в Discord або повідомлення.'
@@ -1132,7 +1132,7 @@ map_planner:
   col_holdings: Володіння
   col_buffs: Активні бафи
   buff_research_speed: Швидкість досліджень
-  buff_troop_training_speed: Швидкість навчання військ
+  buff_troop_training_speed: Швидкість тренування військ
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
   buff_grain_gathering: Збір зерна

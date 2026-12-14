@@ -1079,8 +1079,8 @@ map_planner:
   alliance_plan_undo_confirm: Ungespeicherte Änderungen verwerfen und zum gespeicherten Plan der Allianz zurückkehren?
   alliance_plan_failed: 'Konnte nicht ausgeführt werden: {error}'
   alliance_plan_offline: keine Verbindung
-  alliance_plan_newer: "{name} hat den Plan für {tag} um {when} gespeichert, nachdem du ihn geöffnet hast. Überschreiben?"
-  alliance_plan_newer_note: "{name} hat um {when} einen neueren Plan gespeichert: Mache Änderungen rückgängig, um ihn zu sehen."
+  alliance_plan_newer: "{name} hat den Plan von {tag} {when} gespeichert, nachdem du ihn geöffnet hast. Überschreiben?"
+  alliance_plan_newer_note: "{name} hat {when} einen neueren Plan gespeichert: Änderungen rückgängig machen, um ihn zu sehen."
   alliance_plan_save_over: Überschreiben
   alliance_plan_done: Für {tag} gespeichert.
   share_copied: 'Link kopiert: Füge ihn in Discord oder eine Nachricht ein.'

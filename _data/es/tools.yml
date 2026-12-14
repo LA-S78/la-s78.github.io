@@ -1064,7 +1064,7 @@ map_planner:
   show_plan: Mi plan
   show_session: Sesión
   discard: Descartar
-  discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
+  discard_confirm: "¿Descartar tus cambios planeados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
   share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
@@ -1108,7 +1108,7 @@ map_planner:
   unclaimed: Sin reclamar
   buff: 'Buff:'
   none: Ninguno
-  no_active_buff: Ningún buff activo
+  no_active_buff: Sin buff activo
   drawer_title: Distribución de Buffs de Alianza
   drawer_subtitle: Recuento dinámico basado en el mapa activo / asignaciones del planificador
   no_claims: Ninguna alianza reclama territorio actualmente.
@@ -1182,7 +1182,7 @@ map_planner:
   session_hold_off_help: Las elecciones comienzan de nuevo, con el tiempo que le quedaba al turno
   session_on_hold_line: Pausado por el Administrador.
   session_on_hold_pick: El Administrador ha pausado las elecciones.
-  session_log: Qué sucedió ({n})
+  session_log: Lo que sucedió ({n})
   session_log_pick: "{by} eligió {square} para {tag}."
   session_log_set: "{by} estableció {square} para {tag}."
   session_log_timeout: "{tag} se quedó sin tiempo."

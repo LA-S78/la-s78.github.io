@@ -1037,8 +1037,8 @@ map_planner:
   nap_empty: 'Позиции еще не сохранены: обновите, чтобы загрузить их'
   nap_missing: 'Не загружено: {tags}'
   nap_refresh: Обновить
-  nap_refresh_left: 'Осталось обновлений на сегодня: {left} из {max} (один запрос к трекеру на альянс)'
-  nap_refresh_wait: 'Обновлено только что: повтор через {minutes} мин'
+  nap_refresh_left: Осталось {left} из {max} обновлений на сегодня (один запрос трекера на альянс)
+  nap_refresh_wait: 'Обновлено только что: снова через {minutes} мин'
   server_loading: Загрузка карты сервера {server}...
   server_loading_unknown: Загрузка карты их сервера...
   server_title: Сервер {server}
@@ -1094,18 +1094,18 @@ map_planner:
   alliance_plan_newer_note: "{name} сохранил(а) новый план {when}: отмените изменения, чтобы увидеть его."
   alliance_plan_save_over: Перезаписать
   alliance_plan_done: Сохранено для {tag}.
-  share_copied: 'Ссылка скопирована: вставьте ее в Discord или в сообщение.'
+  share_copied: 'Ссылка скопирована: вставьте её в Discord или сообщение.'
   share_copy_prompt: Скопировать ссылку на план
   share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
   share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
   share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
-  share_replace: Открыть этот общий план вместо вашего? Ваш план на этом устройстве будет заменен.
+  share_replace: Открыть этот общий план вместо вашего? Ваш собственный план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
   share_nothing: Эта ссылка на план не вносит изменений на текущую карту.
   share_invalid: Не удалось прочитать ссылку на план.
   view_locked: Выключите режим планировщика, чтобы изменить вид
   plan_saved: Ваш план сохранен ({n} изменений). Включите режим планировщика, чтобы продолжить.
-  fullscreen: Полноэкранный режим
+  fullscreen: На весь экран
   toggle_fullscreen: Переключить полноэкранный режим
   exit: Выйти
   grain: Зерно
@@ -1170,7 +1170,7 @@ map_planner:
   session_no_limit: Без ограничений
   session_timer: Таймер хода
   session_timer_off: Без таймера
-  session_seconds: "{n} сек"
+  session_seconds: "{n} секунд"
   session_minutes: "{n} мин"
   session_start_now: Начать сессию
   session_apply: Сохранить правила
