@@ -12,11 +12,13 @@
 
 import {
   allianceLooking,
+  boardLooking,
   getCityById,
   getSvgRoot,
   isAllianceOfficer,
   isPlannerActive,
   planChangesMap,
+  setBoardLook,
   showAlliancePlan,
 } from './map.js';
 
@@ -110,7 +112,11 @@ const unsaved = () => Boolean(base) && !same(planChangesMap(), savedChanges());
 const failed = (json) =>
   tm('alliance_plan_failed', { error: json.error || tm('alliance_plan_offline') });
 
-/** Alliance plan pressed: read the saved plan, then show it (or the edits kept from before). */
+/**
+ * Alliance plan pressed: read the saved plan, then show it (or the edits kept from before).
+ * During a planning session (js/map-session.js) it's only looked at, as the saved plan, to
+ * compare before picking (owner, 2026-12-14): picks happen on Session.
+ */
 async function show() {
   if (busy || !isPlannerActive || !isAllianceOfficer()) return;
   busy = true;
@@ -123,6 +129,15 @@ async function show() {
     return;
   }
   const plan = json.plan || null;
+  if (boardLooking()) {
+    sync();
+    if (!plan) {
+      window.siteDialog.notice(tm('alliance_plan_none', { tag: json.tag }), { tone: 'info' });
+      return;
+    }
+    setBoardLook('ours', getSvgRoot(), plan.changes);
+    return;
+  }
   note = '';
   // Edits kept on this device, for this alliance: shown as they were, and a save made since
   // is mentioned rather than loaded over them
@@ -219,7 +234,7 @@ function init() {
   button.dataset.bound = 'true';
   button.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!button.disabled && !allianceLooking()) show();
+    if (!button.disabled && !allianceLooking() && boardLooking() !== 'ours') show();
   });
   document.getElementById('btn-alliance-save')?.addEventListener('click', save);
   document.getElementById('btn-alliance-undo')?.addEventListener('click', undo);

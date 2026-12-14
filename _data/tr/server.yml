@@ -84,7 +84,7 @@ api_dashboard:
   player_removed: O oyuncu kaldırıldı.
 alliance_plan:
   bad: İttifak planı anlaşılamadı.
-  officers_only: Sadece ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
+  officers_only: Yalnızca ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
   newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
   bad: Bu planlama isteği anlaşılamadı.
