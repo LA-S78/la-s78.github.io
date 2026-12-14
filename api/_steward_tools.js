@@ -58,6 +58,9 @@ import {
   saveRegisterChange,
 } from './_rename.js';
 import { tidyList, tidyUp } from './_tidy_up.js';
+import { cleanChannel, napChannels } from './_board_pings.js';
+import { BOARDS_FILE, keyPrefix, store, storeConfig } from './_map_session.js';
+import { sendMessage } from './_discord_send.js';
 import { currentPauses, endPause, gtDate, savePause } from './_season_pause.js';
 import { DEFAULT_CALENDAR_CONFIG, getCycleState } from './_cycle_clock.js';
 import { roundFor } from './_rotation_schedule.js';
@@ -520,6 +523,65 @@ export async function stewardTools(req, res, { gist, session }) {
     return res
       .status(200)
       .json({ ok: true, ...seasonsView(out.saved), by: out.saved.by, at: out.saved.at });
+  }
+
+  // The planning board's turn pings (api/_board_pings.js; step 6c): the NAP server's planning
+  // channel. ?steward=board-pings | ?steward=board-pings-save&channel=<channel ID, or empty>
+  if (what === 'board-pings') {
+    const saved = gistJson(gist, BOARDS_FILE, {}).pings || {};
+    let channels = [];
+    let error = null;
+    try {
+      channels = await napChannels();
+    } catch (err) {
+      error = err.message;
+    }
+    return res.status(200).json({
+      channel: cleanChannel(saved.channel),
+      by: saved.by || null,
+      at: saved.at || null,
+      channels,
+      error,
+    });
+  }
+  if (what === 'board-pings-save') {
+    const channel = cleanChannel(req.query.channel);
+    if (req.query.channel && !channel) {
+      return res.status(400).json({ error: say('map_session.board_ping_bad_channel') });
+    }
+    if (channel) {
+      // A channel of the NAP server, where the bot can post: it says hello there first
+      const known = await napChannels().catch(() => []);
+      if (!known.some((c) => c.id === channel)) {
+        return res.status(400).json({ error: say('map_session.board_ping_bad_channel') });
+      }
+      const sent = await sendMessage(channel, {
+        content: say('map_session.board_ping_here'),
+        allowed_mentions: { parse: [] },
+      }).catch(() => null);
+      if (!sent?.ok) {
+        return res.status(409).json({ error: say('map_session.board_ping_no_post') });
+      }
+    }
+    const pings = { channel, by: session.name || 'a Steward', at: new Date().toISOString() };
+    await updateGist(
+      (fresh) => {
+        const file = gistJson(fresh, BOARDS_FILE, {});
+        return {
+          files: { [BOARDS_FILE]: { ...file, pings } },
+          description: `Planning board pings: channel ${channel ? 'chosen' : 'removed'} by ${pings.by}`,
+        };
+      },
+      { gist },
+    );
+    // The store's copy, which open boards read when a turn starts
+    if (storeConfig()) {
+      const key = `${keyPrefix()}ping`;
+      await store([channel ? ['SET', key, channel] : ['DEL', key]]).catch((err) =>
+        console.error('Planning board pings:', err.message),
+      );
+    }
+    return res.status(200).json({ ok: true, ...pings });
   }
 
   // Season pauses (api/_season_pause.js; owner, 2026-12-13): the list, and a save or an end.

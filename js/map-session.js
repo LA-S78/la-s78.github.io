@@ -616,6 +616,7 @@ function formSettings(form) {
     perTurn: Number(v('per-turn')) || 1,
     max: Number(v('max')) || 0,
     timer: Number(v('timer')) || 0,
+    ping: !!form.querySelector('[name="ms-ping"]')?.checked,
   };
 }
 
@@ -676,7 +677,7 @@ const timerLabel = (sec) =>
         ? tm('session_minutes', { n: sec / 60 })
         : tm('session_hours', { n: sec / 3600 });
 
-/** The rules form: mode, picks per turn, most squares, turn timer. */
+/** The rules form: mode, picks per turn, most squares, turn timer, turn pings in Discord. */
 function rulesForm(t, { starting }) {
   const s = t || state.draft || { mode: 'rounds', perTurn: 1, max: 0, timer: 120 };
   const opt = (value, label, on) =>
@@ -703,6 +704,7 @@ function rulesForm(t, { starting }) {
       <input name="ms-max" type="number" min="0" max="169" value="${esc(s.max || '')}" placeholder="${esc(tm('session_no_limit'))}" inputmode="numeric"></label>
     <label><span>${esc(tm('session_timer'))}</span>
       <select name="ms-timer">${TIMERS.map((sec) => opt(sec, timerLabel(sec), sec === s.timer)).join('')}</select></label>
+    <label class="map-session-check"><input name="ms-ping" type="checkbox"${s.ping !== false ? ' checked' : ''}><span>${esc(tm('board_ping'))}</span></label>
     <div class="map-session-rules-buttons">
       <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'board_open_now' : 'session_apply'))}</button>
       <button type="button" class="draft-btn" data-session="cancel">${esc(tm('session_cancel'))}</button>

@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -59,6 +59,9 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     <!-- Which servers are on Season 2's map (js/map-seasons.js) -->
     <section class="st-card st-map-seasons" id="st-map-seasons"></section>
 
+    <!-- The planning board's turn pings: the NAP server's planning channel (js/board-pings.js) -->
+    <section class="st-card st-map-seasons" id="st-board-pings"></section>
+
     <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
     <section class="st-card st-migration" id="st-migration"></section>
 
@@ -92,6 +95,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script src="/js/migration.js"></script>
 <script src="/js/season-pauses.js"></script>
 <script src="/js/map-seasons.js"></script>
+<script src="/js/board-pings.js"></script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -685,6 +689,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
         pauses = window.SeasonPauses.mount($('st-pauses'), { ask, rotationEl: $('st-rotation') });
       // So does the Season 2 map card
       if (!mapSeasons) mapSeasons = window.MapSeasons.mount($('st-map-seasons'), { ask });
+      // And the planning board's turn pings card
+      if (!boardPings) boardPings = window.BoardPings.mount($('st-board-pings'), { ask });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
@@ -710,6 +716,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     let migration = null;
     let pauses = null;
     let mapSeasons = null;
+    let boardPings = null;
     load().catch((err) => show(err.message, 'error'));
   })();
 </script>
