@@ -1972,8 +1972,6 @@ lantern:
   fact_cold: Se enfría
   fact_last: Última alimentación
   fact_last_value: "{name}, {when}"
-  drop_title: "¡Una pegatina {rarity}!"
-  drop_title_shiny: "¡Una pegatina {rarity} brillante!"
   drop_claim: Toca para reclamar
   drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
   you_stoked: Has añadido {n}% de aceite. +{xp} XP

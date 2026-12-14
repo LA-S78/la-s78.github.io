@@ -369,8 +369,6 @@ bot_lantern:
   burning_since: Brennt seit {when}
   last: Zuletzt nachgelegt von **{name}** {when}
   roaring_bonus: 'Rauschend: doppelte Shiny-Chance!'
-  drop_waiting: "✨ Ein **{rarity}**-Sticker ist aus der Glut gefallen! Wer ihn zuerst beansprucht, darf ihn behalten."
-  drop_waiting_shiny: "🌟 Ein **Shiny {rarity}**-Sticker ist aus der Glut gefallen! Wer ihn zuerst beansprucht, darf ihn behalten."
   footer: Lege ab und zu nach, damit es weiter brennt. Sticker fallen aus der Glut.
   btn_stoke: Nachlegen
   btn_claim: Beanspruchen

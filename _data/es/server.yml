@@ -369,8 +369,6 @@ bot_lantern:
   burning_since: Ardiendo desde {when}
   last: Última alimentación por **{name}** {when}
   roaring_bonus: 'Rugiente: ¡probabilidades dobles de brillante!'
-  drop_waiting: "✨ ¡Una pegatina **{rarity}** salió volando de las brasas! El primero en reclamarla se la queda."
-  drop_waiting_shiny: "🌟 ¡Una pegatina **{rarity} Brillante** salió volando de las brasas! El primero en reclamarla se la queda."
   footer: Aliméntala de vez en cuando para mantenerla encendida. Las pegatinas caen de las brasas.
   btn_stoke: Alimentar
   btn_claim: Reclamar

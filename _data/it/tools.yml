@@ -1972,8 +1972,6 @@ lantern:
   fact_cold: Si spegne
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"
-  drop_title: Un adesivo {rarity}!
-  drop_title_shiny: Un adesivo {rarity} Shiny!
   drop_claim: Tocca per reclamare
   drop_announce: Un adesivo è caduto dal faro. Il primo che lo reclama se lo tiene.
   you_stoked: Hai aggiunto {n}% olio. +{xp} XP

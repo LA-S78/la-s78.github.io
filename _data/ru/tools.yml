@@ -1992,8 +1992,6 @@ lantern:
   fact_cold: Остывает
   fact_last: Последний подпитал
   fact_last_value: "{name}, {when}"
-  drop_title: "{rarity} наклейка!"
-  drop_title_shiny: Блестящая {rarity} наклейка!
   drop_claim: Нажмите, чтобы забрать
   drop_announce: С маяка упала наклейка. Кто первым заберет, того она и будет.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП

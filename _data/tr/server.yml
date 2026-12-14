@@ -369,8 +369,6 @@ bot_lantern:
   burning_since: "{when} tarihinden beri yanıyor"
   last: 'Son körükleyen: **{name}**, {when}'
   roaring_bonus: 'Kükreyen: Parlak etiket şansını ikiye katlar!'
-  drop_waiting: "✨ Közlerin arasından bir **{rarity}** etiket düştü! İlk alan onu tutar."
-  drop_waiting_shiny: "🌟 Közlerin arasından bir **Parlak {rarity}** etiket düştü! İlk alan onu tutar."
   footer: Yanık kalmasını sağlamak için ara sıra körükleyin. Közlerden etiketler düşer.
   btn_stoke: Körükle
   btn_claim: Al

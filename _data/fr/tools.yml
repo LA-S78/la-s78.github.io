@@ -1972,8 +1972,6 @@ lantern:
   fact_cold: Devient froid
   fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"
-  drop_title: Un autocollant {rarity} !
-  drop_title_shiny: Un autocollant {rarity} brillant !
   drop_claim: Appuyez pour réclamer
   drop_announce: Un autocollant est tombé de la balise. Le premier à le réclamer le garde.
   you_stoked: Vous avez ajouté {n}% d'huile. +{xp} XP

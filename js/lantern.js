@@ -176,7 +176,7 @@ function draw() {
   if (b.drop) {
     drop.dataset.rarity = b.drop.rarity;
     drop.classList.toggle('is-shiny', b.drop.shiny);
-    $('ln-drop-title').textContent = t(b.drop.shiny ? 'drop_title_shiny' : 'drop_title', {
+    $('ln-drop-title').textContent = t(b.drop.shiny ? 'drop_heading_shiny' : 'drop_heading', {
       rarity: rarityName(b.drop.rarity),
     });
     if (!had) announce(t('drop_announce'));
@@ -187,6 +187,7 @@ function draw() {
   $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
   $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
   drawAlbum();
+  $('ln-test').hidden = !d.test;
   tick();
 }
 
@@ -317,6 +318,31 @@ async function act(action) {
   } finally {
     state.busy = false;
     tick();
+  }
+}
+
+/** The test panel (Stewards on the test site): a change, then the beacon as it is now. */
+async function test(btn) {
+  const what = btn.dataset.test;
+  if (
+    what === 'wipe' &&
+    !(await window.siteDialog.confirm(t('test_wipe_confirm'), { ok: t('test_wipe'), danger: true }))
+  )
+    return;
+  btn.disabled = true;
+  try {
+    const { ok, json } = await api('POST', {
+      action: 'lantern-test',
+      what,
+      value: btn.dataset.value,
+    });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    say([t('test_done')], 'ok');
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    btn.disabled = false;
   }
 }
 
@@ -455,6 +481,13 @@ function start() {
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  document.querySelectorAll('[data-test="oil"]').forEach((btn) => {
+    btn.textContent = t('test_oil', { n: btn.dataset.value });
+  });
+  $('ln-test').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-test]');
+    if (btn) test(btn);
+  });
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-slot-btn');
     if (btn && !btn.disabled) inspect(btn.dataset.id);

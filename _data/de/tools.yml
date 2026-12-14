@@ -1972,8 +1972,6 @@ lantern:
   fact_cold: Erlischt
   fact_last: Zuletzt angeheizt
   fact_last_value: "{name}, {when}"
-  drop_title: Ein {rarity}-Sticker!
-  drop_title_shiny: Ein Shiny {rarity}-Sticker!
   drop_claim: Tippe zum Beanspruchen
   drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
   you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP

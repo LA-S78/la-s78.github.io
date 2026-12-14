@@ -369,8 +369,6 @@ bot_lantern:
   burning_since: Brûle depuis {when}
   last: Dernier ravitaillement par **{name}** {when}
   roaring_bonus: 'Rugissant : chances de Shiny doublées !'
-  drop_waiting: "✨ Un autocollant **{rarity}** est tombé des braises ! Le premier à le réclamer le garde."
-  drop_waiting_shiny: "🌟 Un autocollant **Shiny {rarity}** est tombé des braises ! Le premier à le réclamer le garde."
   footer: Alimentez-la de temps en temps pour la maintenir allumée. Des autocollants tombent des braises.
   btn_stoke: Alimenter
   btn_claim: Réclamer

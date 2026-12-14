@@ -369,8 +369,6 @@ bot_lantern:
   burning_since: Acceso da {when}
   last: Ultima alimentazione di **{name}** {when}
   roaring_bonus: 'Ruggente: probabilità doppie di ottenere oggetti Shiny!'
-  drop_waiting: "✨ Un adesivo **{rarity}** è caduto dalle braci! Il primo che lo reclama se lo tiene."
-  drop_waiting_shiny: "🌟 Un adesivo **{rarity} Shiny** è caduto dalle braci! Il primo che lo reclama se lo tiene."
   footer: Alimentalo di tanto in tanto per mantenerlo acceso. Dalle braci cadono adesivi.
   btn_stoke: Alimenta
   btn_claim: Reclama

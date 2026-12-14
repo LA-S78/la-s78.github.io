@@ -1972,8 +1972,6 @@ lantern:
   fact_cold: Soğur
   fact_last: Son besleme
   fact_last_value: "{name}, {when}"
-  drop_title: Bir {rarity} çıkartma!
-  drop_title_shiny: Bir Parlak {rarity} çıkartma!
   drop_claim: Almak için dokunun
   drop_announce: Fenerden bir çıkartma düştü. İlk alan kapar.
   you_stoked: "{n}% yağ eklediniz. +{xp} XP"
