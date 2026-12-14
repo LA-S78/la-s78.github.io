@@ -16,7 +16,8 @@
 // Rules and storage: api/_dashboard.js and docs/DECISIONS.md ("Alliance Dashboard").
 // Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
 // (?positions), the Caravan Rotor (caravan-*), nominate-link, planning the map together in the
-// Discord Activity (?map-session, map-session-*: api/_map_session.js). See docs/API-MAP.md.
+// Discord Activity (?map-session, map-session-*: api/_map_session.js) and alliance plans
+// (?alliance-plan=, alliance-plan-save: api/_alliance_plans.js). See docs/API-MAP.md.
 
 import {
   ID_PATTERN,
@@ -29,6 +30,7 @@ import {
 import { newCaravanKey } from './_caravan_export.js';
 import { gistJson, isGistConfigured, readGist, updateGist } from './_gist.js';
 import { createToken, verifySessionToken } from './_tokens.js';
+import { alliancePlan, isAlliancePlanRequest } from './_alliance_plans.js';
 import { isSteward } from './_stewards.js';
 import { sanitizeAlliances } from './_alliances.js';
 import { cachedAlliance, fetchAlliance, memberPictures } from './_tracker.js';
@@ -135,6 +137,8 @@ async function respond(req, res) {
   if (session.allianceStale && !steward) {
     return res.status(401).json({ error: say('api_dashboard.alliance_changed'), code: 'login' });
   }
+  // The alliance's own Season 2 plan (api/_alliance_plans.js): its R4s and R5s only
+  if (isAlliancePlanRequest(req)) return alliancePlan(req, res, { gist, session });
   const mapState = gistJson(gist, 'map-state.json');
   const alliances = mapState.alliances || {};
 

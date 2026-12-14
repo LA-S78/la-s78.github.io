@@ -413,6 +413,36 @@ svg #layer1 path:hover {
 .plan-share-status:empty {
   display: none;
 }
+/* The alliance's own plan (js/map-alliance-plan.js): Alliance plan beside Live / My plan, and
+   Save / Undo with a short line in Discard and Share's place */
+#btn-plan-alliance[hidden],
+#btn-discard-plan[hidden],
+#btn-share-plan[hidden],
+#btn-alliance-undo[hidden],
+.alliance-plan-tools[hidden] {
+  display: none;
+}
+#btn-plan-alliance.is-busy {
+  opacity: 0.6;
+  cursor: progress;
+}
+.alliance-plan-tools {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.alliance-save-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.alliance-plan-status {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.alliance-plan-status:empty {
+  display: none;
+}
 .discard-plan-btn:not(:disabled):hover {
   border-color: var(--status-danger);
   color: var(--status-danger);

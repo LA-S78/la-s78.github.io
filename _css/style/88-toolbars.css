@@ -142,16 +142,33 @@
     min-width: 0;
   }
 
-  /* Live / My plan and Discard share the line under the tag box */
+  /* Live / My plan under the tag box */
   #planner-override-container .planner-compare {
-    flex: 1 1 auto;
     width: auto;
   }
   #planner-override-container .planner-compare .toggle-btn {
     flex: 1 1 0;
+    white-space: nowrap;
   }
-  #planner-override-container .discard-plan-btn {
-    flex: 0 0 auto;
+  /* Discard and Share share the line under Live / My plan (owner, 2026-12-14: across the
+     width, like Save and Undo) */
+  #planner-override-container > .discard-plan-btn,
+  #planner-override-container > .share-plan-btn {
+    flex: 1 1 auto;
+  }
+  /* Live / My plan (and Alliance plan for R4s and R5s) take their line; Discard and Share,
+     or Save and Undo, go under them */
+  #planner-override-container .planner-compare {
+    flex: 1 1 100%;
+  }
+  #planner-override-container .alliance-plan-tools {
+    flex: 1 1 100%;
+  }
+  #planner-override-container .alliance-plan-tools .draft-btn {
+    flex: 1 1 auto;
+  }
+  #planner-override-container .alliance-plan-status {
+    flex: 1 1 100%;
   }
 }
 
