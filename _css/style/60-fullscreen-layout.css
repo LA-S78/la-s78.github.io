@@ -128,7 +128,15 @@ body.map-fullscreen-active .content-pane:has(#map-container.is-fullscreen) {
    and keeps clear of the bottom edge Discord reports (its safe area, step 5d) */
 html.in-discord-mobile body.map-fullscreen-active #map-container.is-fullscreen {
   padding-top: var(--discord-band) !important;
-  padding-bottom: max(12px, var(--discord-safe-bottom)) !important;
+  padding-bottom: 8px !important;
+}
+
+/* …and the map takes whatever height is left, down to the card at the bottom (owner,
+   2026-12-14: Discord's bottom strip, about 50px kept for its swipe bar, was left empty
+   under the card). The card is only words for a Steward; an officer's Pick button sits a
+   card's padding above the edge, and a tap there isn't a swipe. */
+html.in-discord-mobile body.map-fullscreen-active #map-container.is-fullscreen .game-map {
+  flex: 1 1 auto !important;
 }
 
 /* A phone held sideways during a planning session (step 5d): the session's bar and the
