@@ -1138,7 +1138,6 @@ map_planner:
   session_by: Запущено {name}
   session_end: Завершить сессию
   session_end_confirm: Завершить сессию планирования для всех? Доска будет удалена.
-  session_here: 'Сейчас здесь: {n}'
   session_failed: Не удалось подключиться к сессии. Повторная попытка...
   session_paused: Приостановлено, пока вас не было.
   session_resume: Продолжить

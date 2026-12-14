@@ -1125,7 +1125,6 @@ map_planner:
   session_by: "{name} tarafından başlatıldı"
   session_end: Oturumu bitir
   session_end_confirm: Planlama oturumunu herkes için bitirmek istiyor musunuz? Tahta silinecektir.
-  session_here: 'Şu an burada olanlar: {n}'
   session_failed: Oturuma ulaşılamıyor. Tekrar deneniyor...
   session_paused: Siz yokken duraklatıldı.
   session_resume: Devam et

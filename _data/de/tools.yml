@@ -1125,7 +1125,6 @@ map_planner:
   session_by: Gestartet von {name}
   session_end: Sitzung beenden
   session_end_confirm: Die Planungssitzung für alle beenden? Das Board wird verworfen.
-  session_here: 'Jetzt hier: {n}'
   session_failed: Sitzung nicht erreichbar. Versuche es erneut...
   session_paused: Pausiert, während du weg warst.
   session_resume: Fortsetzen

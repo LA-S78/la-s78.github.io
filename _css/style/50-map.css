@@ -570,17 +570,17 @@ svg #layer1 path:hover {
   font-size: 0.75rem;
 }
 
-/* During a session (js/map.js showBoard): the season, the views and the planner's own buttons
-   are locked, so they're hidden; a Steward keeps the "Change to" box */
+/* During a session (js/map.js showBoard): the season and the planner's own buttons are locked,
+   so they're hidden; the views stay, and Session / Live / My plan compares the board with the
+   live map and this device's plan; a Steward keeps the "Change to" box */
 #map-container.in-session .map-season-bar,
-#map-container.in-session .control-group.left > .control-label,
-#map-container.in-session .control-group.left > .segmented-control,
 #map-container.in-session .control-group.right,
-#map-container.in-session .planner-compare,
 #map-container.in-session #btn-discard-plan,
 #map-container.in-session #btn-share-plan,
 #map-container.in-session #plan-share-status,
-#map-container.in-session:not(.session-edit) #planner-override-container {
+#map-container.in-session:not(.session-edit) .override-label,
+#map-container.in-session:not(.session-edit) #alliance-override,
+#btn-plan-board[hidden] {
   display: none !important;
 }
 
@@ -599,6 +599,38 @@ svg #layer1 path:hover {
 @media (max-width: 639px) {
   .map-session-title strong {
     display: none;
+  }
+
+  /* Session / Live / My plan across the width, as for Stewards (under "Change to") */
+  #map-container.in-session #planner-override-container {
+    margin-left: 0; /* the bar is a column here (88-toolbars.css): no push to the right */
+    align-self: stretch;
+  }
+
+  #map-container.in-session .planner-compare {
+    flex: 1 1 100%;
+    display: flex;
+  }
+
+  #map-container.in-session .planner-compare .toggle-btn {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  /* Smaller chips on phones: more of the order in view */
+  .map-session-chip {
+    gap: 3px;
+    padding: 1px 6px;
+    font-size: 0.7rem;
+  }
+
+  .map-session-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .map-session-held {
+    font-size: 0.65rem;
   }
 
   .map-session-turn {
@@ -623,17 +655,7 @@ svg #layer1 path:hover {
   color: var(--accent-text);
 }
 
-.map-session-faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.map-session-face,
-.map-session-more {
+.map-session-face {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -832,7 +854,8 @@ button.map-session-chip {
   color: var(--accent-text);
 }
 
-.map-session-log ol {
+.map-session-log ol,
+.map-session-log ul {
   position: absolute;
   top: calc(100% + 4px);
   left: 8px;
@@ -850,12 +873,104 @@ button.map-session-chip {
   cursor: pointer;
   text-align: center;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.map-session-log ol {
+.map-session-log ol,
+.map-session-log ul {
   max-height: 12rem;
   overflow-y: auto;
   margin: 0;
+}
+
+/* Who's here: "3 here", opening a list of names (owner: the faces' initials said nothing) */
+.map-session-people summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.map-session-log ul {
+  padding: 6px 10px;
+  list-style: none;
+}
+
+.map-session-person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.map-session-badge {
+  margin-left: auto;
+  padding: 0 6px;
+  border: 1px solid var(--accent-color);
+  border-radius: 999px;
+  color: var(--accent-text);
+  font-size: 0.65rem;
+}
+
+/* The second row: the turn order (one line, scrolling sideways), then who's here and what
+   happened */
+.map-session-meta {
+  flex-wrap: nowrap;
+}
+
+.map-session-meta .map-session-order {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: relative; /* offsetLeft of the chips, to bring the turn into view */
+  padding: 1px 0;
+}
+
+.map-session-meta .map-session-order::-webkit-scrollbar {
+  display: none;
+}
+
+.map-session-meta .map-session-chip {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.map-session-order.more-right {
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.map-session-order.more-left {
+  mask-image: linear-gradient(to left, #000 calc(100% - 28px), transparent);
+}
+
+.map-session-order.more-left.more-right {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 28px,
+    #000 calc(100% - 28px),
+    transparent
+  );
+}
+
+.map-session-more-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Phones: the order has its own line; who's here and what happened under it */
+@media (max-width: 639px) {
+  .map-session-meta {
+    flex-wrap: wrap;
+  }
+
+  .map-session-meta .map-session-order {
+    flex: 1 1 100%;
+  }
 }
 
 /* ==========================================================================
