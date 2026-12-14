@@ -454,20 +454,22 @@ function render(force = false) {
     const more =
       state.here.length > 8 ? `<li class="map-session-more">+${state.here.length - 8}</li>` : '';
     const held = holdings();
-    const order =
-      t && t.mode !== 'free'
-        ? `<ol class="map-session-order" aria-label="${esc(tm('session_order'))}">${(b.order || [])
-            .map((tag) => {
-              const on = t.turn?.tag === tag;
-              const full = t.max && (held[tag] || 0) >= t.max;
-              const chip = `<span class="map-session-dot" style="background:${esc(getAllianceColor(tag))}"></span>${esc(tag)}<span class="map-session-held">${held[tag] || 0}${t.max ? `/${t.max}` : ''}</span>`;
-              const cls = `map-session-chip${on ? ' is-turn' : ''}${full ? ' is-full' : ''}`;
-              return state.steward
-                ? `<li><button type="button" class="${cls}" data-session="give" data-tag="${esc(tag)}" title="${esc(tm('session_give', { tag }))}"${on ? ' aria-current="true"' : ''}>${chip}</button></li>`
-                : `<li class="${cls}"${on ? ' aria-current="true"' : ''}>${chip}</li>`;
-            })
-            .join('')}</ol>`
-        : '';
+    // Every alliance with its squares (2/3); in Rounds and Steward's call, whose turn it is
+    // (a Steward taps one to give it the turn)
+    const order = t
+      ? `<ol class="map-session-order" aria-label="${esc(tm('session_order'))}">${(b.order || [])
+          .map((tag) => {
+            const on = t.mode !== 'free' && t.turn?.tag === tag;
+            const full = t.max && (held[tag] || 0) >= t.max;
+            const chip = `<span class="map-session-dot" style="background:${esc(getAllianceColor(tag))}"></span>${esc(tag)}<span class="map-session-held">${held[tag] || 0}${t.max ? `/${t.max}` : ''}</span>`;
+            const cls = `map-session-chip${on ? ' is-turn' : ''}${full ? ' is-full' : ''}`;
+            return state.steward && t.mode !== 'free'
+              ? `<li><button type="button" class="${cls}" data-session="give" data-tag="${esc(tag)}" title="${esc(tm('session_give', { tag }))}"${on ? ' aria-current="true"' : ''}>${chip}</button></li>`
+              : `<li class="${cls}"${on ? ' aria-current="true"' : ''}>${chip}</li>`;
+          })
+          .join('')}</ol>`
+      : '';
+    // What happened: opens over the map, so the map doesn't move
     const log = (b.log || []).length
       ? `<details class="map-session-log"><summary>${esc(tm('session_log', { n: b.log.length }))}</summary><ol>${b.log
           .map((e) => `<li>${esc(logLine(e))}</li>`)
@@ -479,35 +481,30 @@ function render(force = false) {
       !state.steward &&
       state.me.officer &&
       (t.mode === 'free' || t.turn?.tag === state.me.tag);
-    const rules = t
-      ? [
-          t.mode === 'free' ? '' : tm('session_rule_picks', { n: t.perTurn }),
-          t.max ? tm('session_rule_max', { n: t.max }) : '',
-          t.timer && t.mode !== 'free' ? timerLabel(t.timer) : '',
-        ]
-          .filter(Boolean)
-          .join(' · ')
-      : '';
-    html = `<div class="map-session-row">
-      <span class="map-session-title">${ic('users')}<strong>${esc(tm('session_title', { season: tm(`season_${b.season}`) }))}</strong></span>
-      <span class="map-session-by">${esc(tm('session_by', { name: b.by?.name || '' }))}</span>
-      ${state.steward ? `<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end">${ic('cross')}<span>${esc(tm('session_end'))}</span></button>` : ''}
-    </div>
-    ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
-    <div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
+    const season = tm(`season_${b.season}`);
+    const about = `${tm('session_title', { season })} · ${tm('session_by', { name: b.by?.name || '' })}`;
+    const note = state.paused ? tm('session_paused') : state.failing ? tm('session_failed') : '';
+    // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
+    // buttons; then the alliances, who's here and what happened
+    html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
+      <span class="map-session-title" title="${esc(about)}">${ic('users')}<strong>${esc(season)}</strong><span class="map-session-sr">${esc(about)}</span></span>
       <strong class="map-session-mode">${esc(tm(`session_mode_${t?.mode || 'rounds'}`))}</strong>
       <span class="map-session-turn-text">${esc(turnLine(t))}</span>
       <span class="map-session-timer">${esc(countdown(t))}</span>
-      ${state.steward && t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}
+      ${
+        state.steward
+          ? `<span class="map-session-buttons">${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end">${ic('cross')}<span>${esc(tm('session_end'))}</span></button></span>`
+          : ''
+      }
     </div>
-    ${rules ? `<div class="map-session-row map-session-rules-line">${esc(rules)}</div>` : ''}
-    ${order ? `<div class="map-session-row">${order}</div>` : ''}
-    <div class="map-session-row">
+    ${state.setup && state.steward ? rulesForm(t, { starting: false }) : ''}
+    <div class="map-session-row map-session-meta">
+      ${order}
       <ul class="map-session-faces" aria-label="${esc(tm('session_here', { n: state.here.length }))}">${faces}${more}</ul>
-      <span class="map-session-note">${esc(state.paused ? tm('session_paused') : state.failing ? tm('session_failed') : state.steward ? tm('session_steward_note') : mineNow ? tm('session_pick_note') : tm('session_watch'))}</span>
+      ${note ? `<span class="map-session-note">${esc(note)}</span>` : ''}
       ${state.paused ? `<button type="button" class="draft-btn" data-session="resume">${esc(tm('session_resume'))}</button>` : ''}
-    </div>
-    ${log}`;
+      ${log}
+    </div>`;
   }
   const openLog = bar.querySelector('.map-session-log')?.open;
   bar.innerHTML = `${html}<span class="map-session-live map-session-sr" aria-live="polite"></span>`;

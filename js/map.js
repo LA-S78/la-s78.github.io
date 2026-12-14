@@ -969,6 +969,11 @@ export const boardShown = () => Boolean(board);
  */
 export function showBoard(next) {
   board = next;
+  // The planner's own controls wait during a session, so they're hidden (owner: room for the
+  // map); a Steward keeps the "Change to" box
+  const box = document.getElementById('map-container');
+  box?.classList.add('in-session');
+  box?.classList.toggle('session-edit', Boolean(board.canEdit));
   if (String(mapSeason()) !== String(board.season)) {
     switchSeason(board.season, { remember: false });
     return;
@@ -994,6 +999,7 @@ export function hideBoard() {
   if (!board) return;
   board = null;
   holdSquare(null);
+  document.getElementById('map-container')?.classList.remove('in-session', 'session-edit');
   isPlannerActive = false;
   showingLive = false;
   draftState = null;

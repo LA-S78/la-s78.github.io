@@ -530,8 +530,9 @@ svg #layer1 path:hover {
    ========================================================================== */
 
 .map-session {
-  margin: 0 0 0.6rem;
-  padding: 6px 10px;
+  position: relative; /* "What happened" opens over the map, under the bar */
+  margin: 0 0 0.4rem;
+  padding: 4px 8px;
   border: 1px solid var(--border-color);
   border-radius: var(--control-radius);
   background: var(--overlay-3);
@@ -550,8 +551,59 @@ svg #layer1 path:hover {
   gap: 6px 10px;
 }
 
-.map-session-row + .map-session-row {
-  margin-top: 6px;
+.map-session-row + .map-session-row,
+.map-session-rules + .map-session-row {
+  margin-top: 4px;
+}
+
+/* The bar's buttons, smaller than the toolbar's: the bar is two rows (owner: room for the map) */
+.map-session .map-session-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.map-session-turn .draft-btn,
+.map-session-meta .draft-btn {
+  min-height: 0;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+}
+
+/* During a session (js/map.js showBoard): the season, the views and the planner's own buttons
+   are locked, so they're hidden; a Steward keeps the "Change to" box */
+#map-container.in-session .map-season-bar,
+#map-container.in-session .control-group.left > .control-label,
+#map-container.in-session .control-group.left > .segmented-control,
+#map-container.in-session .control-group.right,
+#map-container.in-session .planner-compare,
+#map-container.in-session #btn-discard-plan,
+#map-container.in-session #btn-share-plan,
+#map-container.in-session #plan-share-status,
+#map-container.in-session:not(.session-edit) #planner-override-container {
+  display: none !important;
+}
+
+/* What's left (the buff summary, fullscreen, and a Steward's "Change to") on one line */
+#map-container.in-session #planner-override-container {
+  flex: 0 1 auto;
+  margin-left: auto;
+}
+
+#map-container.in-session .map-controls {
+  flex-wrap: nowrap;
+}
+
+/* Phones: the season's name is in the tooltip and the map's own switch, so the turn and its
+   countdown share one line */
+@media (max-width: 639px) {
+  .map-session-title strong {
+    display: none;
+  }
+
+  .map-session-turn {
+    gap: 4px 8px;
+  }
 }
 
 .map-session-title {
@@ -582,8 +634,8 @@ svg #layer1 path:hover {
 
 .map-session-face,
 .map-session-more {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   overflow: hidden;
   display: inline-flex;
@@ -653,7 +705,7 @@ svg #layer1 path:hover {
 }
 
 .map-session-turn {
-  padding: 4px 8px;
+  padding: 2px 6px;
   border-radius: var(--control-radius);
 }
 
@@ -773,8 +825,25 @@ button.map-session-chip {
 }
 
 .map-session-log {
-  margin-top: 6px;
   font-size: 0.75rem;
+}
+
+.map-session-log[open] summary {
+  color: var(--accent-text);
+}
+
+.map-session-log ol {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 8px;
+  right: 8px;
+  z-index: 30;
+  background: var(--surface-dark);
+  border: 1px solid var(--accent-color);
+  border-radius: var(--control-radius);
+  box-shadow: 0 6px 18px var(--shade-70);
+  padding: 6px 10px 6px 1.8rem;
+  text-align: left;
 }
 
 .map-session-log summary {
@@ -784,10 +853,9 @@ button.map-session-chip {
 }
 
 .map-session-log ol {
-  max-height: 9rem;
+  max-height: 12rem;
   overflow-y: auto;
-  margin: 4px 0 0;
-  padding-left: 1.4rem;
+  margin: 0;
 }
 
 /* ==========================================================================
