@@ -1003,12 +1003,12 @@ map_planner:
   view: 'Ansicht:'
   zoom_in: Vergrößern
   zoom_out: Verkleinern
-  zoom_reset: Ganze Karte anzeigen
+  zoom_reset: Gesamte Karte anzeigen
   members_toggle: Meine Mitglieder
   members_search: Mitglied suchen (Name oder ID)...
-  members_loading: Lade deine Mitglieder...
+  members_loading: Mitglieder werden geladen...
   members_count: "{n} Mitglieder von [{tag}]"
-  members_as_of: Positionen vom {time}
+  members_as_of: Positionen von {time}
   members_failed: 'Mitglieder können nicht angezeigt werden: {error}'
   members_none: Kein Mitglied gefunden
   member_coords: X {x} · Y {y}
@@ -1020,45 +1020,45 @@ map_planner:
   game_sanctuary: Sanktuarium
   nap_toggle: Alle NAP-Spieler
   nap_search: Spieler suchen (Name, ID oder [TAG])...
-  nap_loading: Lade NAP-Spieler...
+  nap_loading: NAP-Spieler werden geladen...
   nap_refreshing: Frage jede NAP-Allianz beim Spiel ab...
   nap_count: "{n} Spieler in {a} NAP-Allianzen"
-  nap_empty: 'Noch keine Positionen gespeichert: Aktualisiere, um sie zu laden'
+  nap_empty: 'Noch keine Positionen gespeichert: Zum Laden aktualisieren'
   nap_missing: 'Nicht geladen: {tags}'
   nap_refresh: Aktualisieren
-  nap_refresh_left: "{left} von {max} Aktualisierungen heute verfügbar (eine Tracker-Anfrage pro Allianz)"
+  nap_refresh_left: "{left} von {max} Aktualisierungen heute übrig (eine Tracker-Anfrage pro Allianz)"
   nap_refresh_wait: 'Vor kurzem aktualisiert: erneut in {minutes} Min'
-  server_loading: Lade Karte von Server {server}...
-  server_loading_unknown: Lade Karte ihres Servers...
+  server_loading: Karte von Server {server} wird geladen...
+  server_loading_unknown: Karte ihres Servers wird geladen...
   server_title: Server {server}
   server_title_unknown: Ihr Server
   server_player: "{name} bei X {x} · Y {y}"
   server_members: "{n} Mitglieder von [{tag}] {name}"
   server_alone: 'Nur {name}: ihre Allianz wird nicht angezeigt'
-  server_as_of: vom {time}
-  server_lookups: "{used} von {max} Allianz-Abfragen heute verbraucht"
+  server_as_of: Stand {time}
+  server_lookups: "{used} von {max} Allianz-Abfragen heute verwendet"
   server_note_no_alliance: Sie sind in keiner Allianz.
   server_note_alliance_not_found: Ihre Allianz wurde auf diesem Server nicht gefunden.
-  server_note_no_tracker: Allianzen können aktuell nicht abgefragt werden.
+  server_note_no_tracker: Allianzen können derzeit nicht abgefragt werden.
   server_note_lookups_used: 'Die heutigen Allianz-Abfragen sind aufgebraucht: Versuche es morgen erneut.'
-  server_note_alliance_unavailable: 'Der Tracker antwortete nicht: Ihre Allianz wird nicht angezeigt.'
-  server_same_map: Wer dort welches Gebiet hält ist nicht bekannt, daher zeigt die Karte Stufen an.
+  server_note_alliance_unavailable: 'Der Tracker hat nicht geantwortet: ihre Allianz wird nicht angezeigt.'
+  server_same_map: Wer dort welches Gebiet hält, ist nicht bekannt, daher zeigt die Karte Level.
   server_back: Zurück zu unserer Karte
-  spot_status: "{name} (schwarze Liste) bei {x}, {y}"
+  spot_status: "{name} (auf schwarzer Liste) bei {x}, {y}"
   spot_hide: Ausblenden
   server_failed: 'Die Karte ihres Servers kann nicht angezeigt werden: {error}'
-  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib das Tag exakt ein, inklusive Großschreibung."
-  levels: Stufen
+  tag_ambiguous: "[{tag}] könnte mehr als eine Allianz bedeuten ({options}). Gib den Tag exakt ein, inklusive Großschreibung."
+  levels: Level
   alliances: Allianzen
   resources: Ressourcen
   buff_summary: Buff-Zusammenfassung
   toggle_buff_summary: Buff-Zusammenfassung umschalten
   close_buff_summary: Buff-Zusammenfassung schließen
-  planner_mode: Planungs-Modus
+  planner_mode: Planungsmodus
   override_label: 'Ändern zu:'
-  override_placeholder: Z. B. WLO
-  override_help: Gib ein Tag ein, um die Klick-Zuweisung zu überschreiben. Leer lassen, um durchzuwechseln.
-  submit_plan: Plan einreichen
+  override_placeholder: Z.B. WLO
+  override_help: Gib einen Tag ein, um die Klick-Zuweisungen zu überschreiben. Leer lassen, um durchzuwechseln.
+  submit_plan: Plan absenden
   compare_label: Plan mit der Live-Karte vergleichen
   show_live: Live
   show_plan: Mein Plan
@@ -1066,17 +1066,17 @@ map_planner:
   discard_confirm: Deine geplanten Änderungen ({n}) verwerfen? Dies kann nicht rückgängig gemacht werden.
   discard_ok: Plan verwerfen
   share_plan: Plan teilen
-  share_help: 'Ein Link zu diesem Plan: er öffnet sich mit deinen Änderungen im Planungs-Modus.'
-  share_copied: 'Link kopiert: Füge ihn in Discord oder einer Nachricht ein.'
+  share_help: 'Ein Link zu diesem Plan: Er öffnet sich mit deinen Änderungen im Planungsmodus.'
+  share_copied: 'Link kopiert: Füge ihn in Discord oder eine Nachricht ein.'
   share_copy_prompt: Link zum Plan kopieren
-  share_loaded_one: Geteilter Plan im Planungs-Modus geöffnet ({n} Änderung).
-  share_loaded_other: Geteilter Plan im Planungs-Modus geöffnet ({n} Änderungen).
+  share_loaded_one: Geteilter Plan im Planungsmodus geöffnet ({n} Änderung).
+  share_loaded_other: Geteilter Plan im Planungsmodus geöffnet ({n} Änderungen).
   share_replace: Diesen geteilten Plan anstelle deines eigenen öffnen? Dein eigener Plan auf diesem Gerät wird ersetzt.
   share_replace_ok: Geteilten Plan öffnen
-  share_nothing: Dieser Plan-Link ändert nichts an der aktuellen Karte.
+  share_nothing: Dieser Plan-Link ändert nichts auf der aktuellen Karte.
   share_invalid: Dieser Plan-Link konnte nicht gelesen werden.
-  view_locked: Schalte den Planungs-Modus aus, um die Ansicht zu ändern
-  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Schalte den Planungs-Modus ein, um fortzufahren.
+  view_locked: Deaktiviere den Planungsmodus, um die Ansicht zu ändern
+  plan_saved: Dein Plan ist gespeichert ({n} Änderungen). Aktiviere den Planungsmodus, um fortzufahren.
   fullscreen: Vollbild
   toggle_fullscreen: Vollbild umschalten
   exit: Beenden
@@ -1084,9 +1084,9 @@ map_planner:
   timber: Holz
   herbs: Kräuter
   solid_gather: 'Solid: Sammeln'
-  stripe_output: 'Streifen: Produktion'
-  level_unknown: Stufe --
-  level: Stufe {n}
+  stripe_output: 'Stripe: Produktion'
+  level_unknown: Level --
+  level: Level {n}
   hover: Über ein Gebiet fahren
   owner: 'Besitzer:'
   unclaimed: Nicht beansprucht
@@ -1094,8 +1094,8 @@ map_planner:
   none: Keiner
   no_active_buff: Kein aktiver Buff
   drawer_title: Allianz-Buff-Verteilung
-  drawer_subtitle: Dynamische Berechnung basierend auf aktiven Karten-/Planungs-Zuweisungen
-  no_claims: Aktuell beansprucht keine Allianz ein Gebiet.
+  drawer_subtitle: Dynamische Übersicht basierend auf aktiven Karten-/Planungszuweisungen
+  no_claims: Keine Allianzen beanspruchen derzeit Gebiete.
   no_buffs: Keine aktiven Buffs zugewiesen
   cities_one: "{n} Stadt"
   cities_other: "{n} Städte"
@@ -1103,7 +1103,7 @@ map_planner:
   col_holdings: Besitztümer
   col_buffs: Aktive Buffs
   buff_research_speed: Forschungsgeschwindigkeit
-  buff_troop_training_speed: Truppen-Ausbildungsgeschwindigkeit
+  buff_troop_training_speed: Truppenausbildungsgeschwindigkeit
   buff_building_speed: Baugeschwindigkeit
   buff_march_speed: Marschgeschwindigkeit
   buff_grain_gathering: Getreidesammeln
@@ -1118,9 +1118,25 @@ map_planner:
   season_label: 'Karte:'
   season_1: Saison 1
   season_2: Saison 2
-  no_changes: Keine Änderungen in deinem Entwurfs-Plan erkannt.
+  session_region: Gemeinsam planen
+  session_start: Gemeinsam planen
+  session_start_hint: Starte eine Planungssitzung, die jeder in dieser Aktivität sieht.
+  session_start_confirm: Gemeinsame Planung für {season} starten? Jeder in dieser Aktivität sieht die Änderungen auf dem Brett in Echtzeit.
+  session_title: Gemeinsam planen · {season}
+  session_by: Gestartet von {name}
+  session_end: Sitzung beenden
+  session_end_confirm: Die Planungssitzung für alle beenden? Das Brett wird verworfen.
+  session_here: 'Jetzt hier: {n}'
+  session_watching: 'Zuschauen: Ein Steward nimmt die Änderungen vor.'
+  session_steward_note: Tippe auf Felder, um sie für alle zu ändern.
+  session_failed: Sitzung nicht erreichbar. Versuche es erneut...
+  session_paused: Pausiert, während du weg warst.
+  session_resume: Fortsetzen
+  session_started: Eine Planungssitzung wurde gestartet.
+  session_ended: Die Planungssitzung wurde beendet.
+  no_changes: Keine Änderungen in deinem Entwurf erkannt.
   proposal_title: Karten-Gebietsvorschlag einreichen
-  proposal_title_s2: Karten-Vorschlag für Saison 2 einreichen
+  proposal_title_s2: Saison 2 Kartenvorschlag einreichen
 proposals:
   title: Vorschlag einreichen
   close: Schließen

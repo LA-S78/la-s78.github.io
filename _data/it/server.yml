@@ -82,6 +82,15 @@ api_dashboard:
   rotor_full: Al massimo {max} giocatori nel rotore.
   already_in_rotor: "{name} è già nel rotore."
   player_removed: Quel giocatore è stato rimosso.
+map_session:
+  bad: La richiesta di pianificazione non è stata compresa.
+  no_store: La pianificazione condivisa non è ancora impostata su questo sito.
+  not_in_activity: Apri la mappa dall'Attività Discord per unirti alla sessione di pianificazione.
+  stewards_only: Solo uno Steward può farlo in una sessione di pianificazione.
+  already: Una sessione di pianificazione è già in corso in questa Attività.
+  month_full: Le sessioni di pianificazione hanno esaurito il limite mensile gratuito. Ricominceranno il prossimo mese.
+  none: Nessuna sessione di pianificazione è in corso in questa Attività.
+  failed: Non è stato possibile raggiungere la sessione di pianificazione in questo momento. Riprova tra un momento.
 api_sheets:
   no_tabs: Nessuna scheda trovata nel foglio. Controlla che il link apra direttamente il foglio di calcolo.
   tabs_too_few: Meno di 2 schede corrispondono a quel pattern. Controllalo rispetto ai nomi delle schede (# è un numero qualsiasi, * è qualsiasi cosa).
