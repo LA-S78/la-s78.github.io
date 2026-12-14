@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **L1–L3 live; R1 live (shared cooldown, rarity from might); R2 built: the sticker book in Discord (2026-12-14).** Next: the profile card, R3 (the page's sort and profile), the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
+Status: **L1–L3 live; R1 live (shared cooldown, rarity from might); R2 built: the sticker book and the profile card in Discord (2026-12-14).** Next: R3 (the page's sort and profile), the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -214,7 +214,11 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    spread, ◀ ▶) and a profile card, drawn by the site's card renderer. *The book is built*
    (`api/_lantern_book.js`): My album and `/lantern action:album` answer privately with the
    book, rarest first (R5 → R1 within a rarity), missing stickers as ink silhouettes, Shiny
-   glow and ✦, ×n, the R5's crown; ◀ ▶ turn the same message. The profile card is next.
+   glow and ✦, ×n, the R5's crown; ◀ ▶ turn the same message. *The profile card is built*
+   (`api/_lantern_profile.js`): `/lantern action:profile` or Profile under the book. The
+   owner's banner, level and XP bar, Discord picture, name and level title (Kindling 1,
+   Ember Tender 3, Torchbearer 6, Flamekeeper 10, Beacon Warden 15, Lantern Keeper 20),
+   stokes, relights, stickers, Shiny, and place in WLO by XP.
 6. **R3. The page:** sort the journal by type or by rarity, and the profile card.
 7. **L4. Live.** The message posted in WLO's channel.
 
