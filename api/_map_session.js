@@ -57,6 +57,7 @@ import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
 import { gistJson, readGist, updateGist } from './_gist.js';
 import { getWaitUntil } from './_after_response.js';
+import { boardChannel, boardToken, publishBoard, pushClientId, pushConfig } from './_board_push.js';
 import {
   advance,
   afterPick,
@@ -274,10 +275,38 @@ export async function saveBoardCopy(id, copy) {
 }
 
 /**
- * The handler. `deps` is for tests: { env, now, readMap, saveCopy, waitUntil }.
+ * The handler. `deps` is for tests: { env, now, readMap, saveCopy, waitUntil, publish }.
+ * After a change (any Steward's or officer's action that worked, or turns that ran out), the
+ * board is read once and sent to everyone listening (api/_board_push.js, step 6b), after the
+ * answer where Vercel allows it.
  * @param {{ uid: string, name: string, alliance?: string, role?: string }} session the login pass
  */
-export async function mapSession(req, res, { session, steward, deps = {} }) {
+export async function mapSession(req, res, opts) {
+  const deps = opts.deps || {};
+  const env = deps.env || process.env;
+  const cfg = pushConfig(env);
+  const track = { status: 200, changed: false, push: null };
+  const out = {
+    status(code) {
+      track.status = code;
+      res.status(code);
+      return out;
+    },
+    json(body) {
+      res.json(body);
+      return out;
+    },
+  };
+  await boardRequest(req, out, { ...opts, deps, track });
+  const changed = track.changed || (req.method === 'POST' && track.status === 200);
+  if (!cfg || !changed || !track.push) return;
+  const job = track.push().catch((err) => console.error('Planning board push:', err.message));
+  const waitUntil = deps.waitUntil !== undefined ? deps.waitUntil : getWaitUntil();
+  if (waitUntil) waitUntil(job);
+  else await job;
+}
+
+async function boardRequest(req, res, { session, steward, deps, track }) {
   const env = deps.env || process.env;
   const now = deps.now || Date.now();
   const readMap = deps.readMap || readMapForSession;
@@ -307,6 +336,35 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
     use: `${p}u:${month(new Date(now))}`,
   };
   const run = (cmds) => store(cmds, { env });
+  const cfg = pushConfig(env);
+  const channel = boardChannel(env, id);
+  // After a change: the board as a page's check would get it, sent to everyone listening
+  track.push = async () => {
+    const r = await run([
+      ['GET', k.rev],
+      ['GET', k.board],
+      ['HGETALL', k.changes],
+      ['GET', k.turn],
+      ['LRANGE', k.log, 0, 19],
+      ['LLEN', k.undo],
+    ]);
+    const board = boardOf(
+      parse(r[1]),
+      hashOf(r[2]),
+      parse(r[3]),
+      (r[4] || []).map(parse).filter(Boolean),
+      Number(r[5]) || 0,
+    );
+    await (deps.publish || publishBoard)(cfg, channel, { rev: Number(r[0]) || 0, board });
+  };
+  // A page's token for the board's channel (step 6b): listen and presence only
+  if (isGet && input['map-session'] === 'token') {
+    if (!cfg) return res.status(503).json({ code: 'no_push' });
+    const clientId = pushClientId(cfg, session.uid);
+    return res
+      .status(200)
+      .json({ ...boardToken(cfg, { channel, clientId, now }), channel, clientId });
+  }
   const me = {
     tag: String(session.alliance || '').slice(0, 12),
     officer: isOfficer(session),
@@ -399,6 +457,7 @@ export async function mapSession(req, res, { session, steward, deps = {} }) {
         if (r >= 0) {
           rev = r;
           turnRaw = JSON.stringify(next);
+          track.changed = true; // everyone listening hears of it
         } else {
           [revRaw, turnRaw] = await run([['MGET', k.rev, k.turn]]).then((x) => x[0]);
           rev = Number(revRaw) || 0;

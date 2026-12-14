@@ -1200,6 +1200,7 @@ map_planner:
   board_from_live: "The live map"
   board_from_copy: "The last closed board"
   board_proposal_note: "From the planning board."
+  board_live_on: "Live: changes show at once."
   session_hours: "{n} h"
   session_log_copy: "{by} carried on from the last closed board ({n} squares)."
   session_start: "Plan together"

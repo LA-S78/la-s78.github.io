@@ -770,6 +770,16 @@ svg #layer1 path:hover {
   gap: 6px;
 }
 
+/* Live updates connected (js/map-session.js, step 6b): a small green dot by the season */
+.map-session-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--status-success);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-success) 25%, transparent);
+}
+
 .map-session-by,
 .map-session-hint,
 .map-session-note {
