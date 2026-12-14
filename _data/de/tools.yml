@@ -1944,48 +1944,50 @@ season_pauses:
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:
-  page_title: Halte die Laterne an
+  page_title: Halte die Laterne am Brennen
   ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
-  sign_in_needed: Melde dich bei Discord an, um zu spielen.
-  sign_in: Bei Discord anmelden
-  wlo_only: "„Halte die Laterne an“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
+  sign_in_needed: Melde dich mit Discord an, um zu spielen.
+  sign_in: Mit Discord anmelden
+  wlo_only: "„Halte die Laterne am Brennen“ ist ein WLO-Spiel. Melde dich als WLO-Mitglied an, um zu spielen."
   loading: Laterne anzünden…
-  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Wir versuchen es in Kürze erneut.
+  load_failed: Das Leuchtfeuer ist nicht erreichbar. Wir versuchen es in Kürze erneut.
   state_roaring: Lodernde Flamme
   state_steady: Stetige Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
-  roaring_bonus: Shiny-Chancen ×2
+  roaring_bonus: Shiny-Chance ×2
   oil: "{n}% Öl"
   oil_label: Öl
   burning_for: Brennt seit {time}
   cold_for: Kalt seit {time}
-  never_lit: Nie angezündet
-  stoke_wait: Nächstes Anheizen {when}
-  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippe zum Anheizen.'
-  fact_next: Nächstes Level
-  fact_next_value_one: in {n} Anheizen
-  fact_next_value_other: in {n} Anheizen
-  fact_cold: Erlischt
-  fact_last: Zuletzt angeheizt
+  never_lit: Noch nie angezündet
+  stoke_wait: Nächstes Nachlegen {when}
+  brazier_label: 'Das Becken: {state}, {n}% Öl. Tippen zum Nachlegen.'
+  fact_next: Nächster Level
+  fact_next_value_one: in {n} Nachlegen
+  fact_next_value_other: in {n} Nachlegen
+  fact_cold: Wird kalt
+  fact_last: Zuletzt nachgelegt
   fact_last_value: "{name}, {when}"
-  drop_claim: Tippe zum Beanspruchen
-  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
+  drop_heading: "{rarity} Sticker!"
+  drop_heading_shiny: Shiny {rarity} Sticker!
+  drop_claim: Zum Abholen tippen
+  drop_announce: Ein Sticker ist aus dem Leuchtfeuer gefallen. Wer zuerst kommt, mahlt zuerst.
   you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
-  you_relit: Du hast das Leuchtfeuer wieder angezündet. +{xp} XP
+  you_relit: Du hast das Leuchtfeuer neu angezündet. +{xp} XP
   beacon_up: Das Leuchtfeuer hat Level {level} erreicht!
-  you_dropped: 'Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!'
+  you_dropped: 'Ein Sticker ist herausgefallen: Hol ihn dir, bevor es jemand anderes tut!'
   claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP
   claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} XP
   shiny_word: Shiny
-  too_late: 'Zu spät: {name} hat ihn beansprucht.'
-  too_late_nobody: 'Zu spät: Jemand anderes war schneller.'
+  too_late: 'Zu spät: {name} hat ihn bereits beansprucht.'
+  too_late_nobody: 'Zu spät: Jemand war schneller.'
   level_up: Du hast Level {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Dein Level
   my_xp: "{into}/{need} XP bis Level {next}"
-  journal_title: "[{tag}] Feldtagebuch · {set}"
-  collected: Gesammelt {have}/{all} Sticker · {shiny} Shiny
+  journal_title: "[{tag}] Feldbuch · {set}"
+  collected: "{have}/{all} Sticker gesammelt · {shiny} Shiny"
   page_one: Seite I · Offiziere
   page_two: Seite II · Mitglieder
   missing: "???"
@@ -1997,9 +1999,19 @@ lantern:
   owned_count: "×{n}"
   shiny_count: "{n} Shiny"
   inspect_close: Schließen
-  inspect_have_one: Du besitzt {n} Exemplar
-  inspect_have_other: Du besitzt {n} Exemplare
-  rank_r5: Allianzführer (R5)
+  inspect_have_one: Du hast {n} Kopie
+  inspect_have_other: Du hast {n} Kopien
+  rank_r5: Allianz-Anführer (R5)
+  test_title: Test-Panel
+  test_note: 'Nur für Stewards auf der Testseite: Ändert das Testspiel für alle darauf. Niemals auf der Live-Seite.'
+  test_drop: Sticker fallen lassen
+  test_drop_shiny: Shiny fallen lassen
+  test_oil: Öl {n}%
+  test_level_down: Leuchtfeuer-Level −1
+  test_level_up: Leuchtfeuer-Level +1
+  test_wipe: Testspiel zurücksetzen
+  test_wipe_confirm: Das Testspiel für alle zurücksetzen? Jedes Album, alle XP und Cooldowns auf der Testseite werden gelöscht.
+  test_done: Teständerung durchgeführt.
 activity:
   page_title: Discord-Portal
   sub_steward: Steward-Portal
