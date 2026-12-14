@@ -396,7 +396,7 @@ bot_lantern:
   nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e potresti trovarne uno.
   your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
-  album_title: Diario di {name} · [{tag}] {set}
+  album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
     Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny

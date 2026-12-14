@@ -2006,7 +2006,7 @@ lantern:
   rank_r5: İttifak lideri (R5)
 activity:
   page_title: Discord Portalı
-  sub_steward: Kâhya Portalı
+  sub_steward: Yönetici Portalı
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
   connecting: Discord'a bağlanılıyor…
@@ -2036,13 +2036,13 @@ activity:
       sub: Konumlar, son görülme ve yenileme
     dashboard:
       title: İttifak paneli
-      sub: Üyeler, çizelgeler ve kervan rotasyonu
+      sub: Üyeler, grafikler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
       sub: Bu haftanın ödülleri için oyuncu aday gösterin
     distribute:
       title: Kral konsolu
-      sub: Kralın ödüllerini dağıt
+      sub: Kral ödüllerini dağıtın
     calendar:
       title: Takvim
       sub: Etkinlikler, Kongre Binası ve Krallık Savaşı

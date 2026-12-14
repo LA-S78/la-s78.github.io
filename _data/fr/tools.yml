@@ -2021,7 +2021,7 @@ activity:
   sec_player: Joueur
   sec_player_note: Tout le monde
   back: Portail
-  search: Rechercher outils, guides et règles
+  search: Rechercher des outils, guides et règles
   found_reading: Guides et règles
   cap_show_current: Appuyez pour voir qui détient le Capitole actuellement
   cap_show_next: Appuyez pour voir qui prendra le Capitole ensuite
@@ -2029,7 +2029,7 @@ activity:
   open_site_link: Ouvrir la-s78.app
   tools:
     steward_tools:
-      title: Outils du Gouverneur
+      title: Outils d'intendant
       sub: Approbations, images, migration et recherches
     blacklist:
       title: Liste noire
@@ -2042,16 +2042,16 @@ activity:
       sub: Nominez des joueurs pour les récompenses de cette semaine
     distribute:
       title: Console du Roi
-      sub: Distribuez les récompenses du Roi
+      sub: Distribuer les récompenses du Roi
     calendar:
       title: Calendrier
-      sub: Événements, le Capitole et la Guerre des Royaumes
+      sub: Événements, Capitole et Guerre des Royaumes
     territory:
       title: Carte du territoire
       sub: Alliances, classements et frontières NAP
     rules:
       title: Règles du serveur
-      sub: NAP, le Capitole, migration et plus
+      sub: NAP, Capitole, migration et plus
     guides:
       title: Guides de jeu
       sub: Mécaniques, stratégies et Héros & Builds

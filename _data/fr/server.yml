@@ -399,7 +399,7 @@ bot_lantern:
   album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    Autocollants collectés **{have}/{total}** · **{shiny}** Shiny
+    **{have}/{total}** autocollants collectés · **{shiny}** Shiny
   album_missing: "???"
   album_empty: 'Pas encore d''autocollants : alimentez la balise et réclamez ce qui tombe.'
   wlo_only: Keep the Lantern Lit se joue sur le serveur Discord de WLO.

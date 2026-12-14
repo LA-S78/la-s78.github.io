@@ -395,7 +395,7 @@ bot_lantern:
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
   nothing_to_claim: No hay pegatinas esperando ahora mismo. Alimenta la baliza y puede que caiga una.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
-  level_up: "⭐ ¡Has alcanzado el nivel {level}!"
+  level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP

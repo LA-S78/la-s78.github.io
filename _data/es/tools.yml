@@ -2030,7 +2030,7 @@ activity:
   tools:
     steward_tools:
       title: Herramientas de administrador
-      sub: Aprobaciones, imágenes, migración y consultas
+      sub: Aprobaciones, imágenes, migración y búsquedas
     blacklist:
       title: Lista negra
       sub: Posiciones, última vista y actualizar

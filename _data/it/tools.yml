@@ -2042,7 +2042,7 @@ activity:
       sub: Nomina i giocatori per i premi di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuisci le ricompense del Re
+      sub: Distribuisci i premi del Re
     calendar:
       title: Calendario
       sub: Eventi, Campidoglio e Guerra tra Regni
@@ -2056,7 +2056,7 @@ activity:
       title: Guide di gioco
       sub: Meccaniche, strategie e build
     user:
-      title: Impostazioni
+      title: Le mie impostazioni
       sub: Aspetto e il tuo account
     lantern:
       title: Mantieni accesa la Lanterna
