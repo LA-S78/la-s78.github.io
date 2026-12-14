@@ -61,7 +61,7 @@ Pick 3 to 5 players, ideally in different time zones.
 
 ## 4. Before the start (L4)
 
-- [ ] Ranks agreed (`api/_lantern_stickers.js`), and JJosh's picture added. (Rarities now
-      follow might; the file's are only used for a player the tracker doesn't list.)
+- [ ] The sticker names match the game's spelling (`api/_lantern_stickers.js`), so the
+      tracker finds them: rarity and type (rank) then follow the game. JJosh's picture added.
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).

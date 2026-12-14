@@ -83,7 +83,7 @@ cooldown, it still creeps up. Nobody for 20 cooldowns: cold, and the next stoke 
   to the repository.
 - **Changing rarity is handled cleanly:** a drop keeps the rarity it fell with (shown, and its
   XP, by that); a sticker already claimed keeps the XP it gave; albums show today's rarity.
-- **Rank is the sticker's type** (R5, R4, R3…): the page's sort switch (by type or by rarity)
+- **Rank is the sticker's type** (R5, R4, R3…), taken from the game with the rarities each day (the set file's is the fallback): the page's sort switch (by type or by rarity)
   and the Discord book come in R2/R3.
 
 Levels after 15 change nothing but the number: a record of WLO's effort.

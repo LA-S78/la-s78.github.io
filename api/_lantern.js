@@ -263,12 +263,16 @@ export async function readBeacon({ env = process.env } = {}) {
   return { raw: raw || '', beacon: { ...newBeacon(), ...(parse(raw) || {}) } };
 }
 
-/** The stickers with today's rarities (and might, where known), from a stored `rarity` text. */
+/**
+ * The stickers with today's rarities and types (rank), and might where known, from a stored
+ * `rarity` text.
+ */
 export function withRarities(raw, stickers = STICKERS) {
   const today = parse(raw);
   return stickers.map((s) => ({
     ...s,
     rarity: today?.rarity?.[s.id] || s.rarity,
+    rank: today?.rank?.[s.id] || s.rank,
     ...(today?.might?.[s.id] ? { might: today.might[s.id] } : {}),
   }));
 }
