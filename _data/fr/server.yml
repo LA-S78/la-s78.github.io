@@ -121,6 +121,7 @@ api_lantern:
   not_ready: Le jeu n'est pas encore configuré sur ce site.
   unknown: Action inconnue.
   failed: La balise n'a pas pu être atteinte. Veuillez réessayer dans un instant.
+  test_denied: Le panneau de test est réservé aux Stewards sur le site de test uniquement.
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
   tabs_too_few: Moins de 2 onglets correspondent à ce modèle. Vérifiez-le par rapport aux noms des onglets (# est un nombre quelconque, * est n'importe quoi).
@@ -358,19 +359,21 @@ bot_map:
 bot_lantern:
   title: Keep the Lantern Lit · [{tag}]
   state_roaring: Flamme rugissante
-  state_steady: Flamme stable
+  state_steady: Flamme constante
   state_smoldering: Braises ardentes
   state_cold: Cendre froide
   oil: 'Huile : {bar} {n}%'
-  level_line: Niveau de balise {level} · un ravitaillement toutes les {every}
-  next_level: "{n} ravitaillements de plus pour le niveau {level}"
+  level_line: Niveau de la balise {level} · un ravitaillement toutes les {every}
+  next_level: "{n} ravitaillements de plus pour atteindre le niveau {level}"
   cold_at: Devient froide {when}
-  cold_since: Est devenue froide {when}. Le prochain ravitaillement la rallumera.
+  cold_since: Refroidie {when}. Le prochain ravitaillement la rallumera.
   burning_since: Brûle depuis {when}
   last: Dernier ravitaillement par **{name}** {when}
   roaring_bonus: 'Rugissant : chances de Shiny doublées !'
-  footer: Alimentez-la de temps en temps pour la maintenir allumée. Des autocollants tombent des braises.
-  btn_stoke: Alimenter
+  drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  drop_fell_shiny: "🌟 Un autocollant **Shiny** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
+  footer: Ravitaillez-la de temps en temps pour la maintenir allumée. Des autocollants tombent des braises.
+  btn_stoke: Ravitailler
   btn_claim: Réclamer
   btn_album: Mon album
   btn_page: Ouvrir le journal
@@ -383,36 +386,36 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
+  stoked: "🔥 Vous avez ravitaillé la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
   relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
-  beacon_level_up: "🎉 La balise a atteint le niveau {level} : tout le monde peut maintenant alimenter toutes les {every}, et elle brûle plus longtemps."
+  beacon_level_up: "🎉 La balise a atteint le niveau {level} : tout le monde peut maintenant ravitailler toutes les {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
   next_stoke: 'Votre prochain ravitaillement : {when}.'
-  cooldown: "⏳ Vous avez alimenté récemment. Votre prochain ravitaillement : {when}."
+  cooldown: "⏳ Vous avez ravitaillé récemment. Votre prochain ravitaillement : {when}."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Aucun autocollant n'attend pour le moment. Alimentez la balise et il pourrait en tomber un.
+  nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Ravitailler la balise peut en faire tomber un.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
   album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    **{have}/{total}** autocollants collectés · **{shiny}** Shiny
+    Autocollants collectés **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Pas encore d''autocollants : alimentez la balise et réclamez ce qui tombe.'
+  album_empty: 'Aucun autocollant pour l''instant : ravitailler la balise et réclamez ce qui tombe.'
   wlo_only: Keep the Lantern Lit se joue sur le serveur Discord de WLO.
-  not_ready: La lanterne n'est pas encore configurée sur ce site.
-  failed: Un problème est survenu avec la balise. Réessayez dans un instant.
-  post_denied: Seuls les R5 et les Intendants peuvent publier le message du jeu.
+  not_ready: La Lanterne n'est pas encore configurée sur ce site.
+  failed: Quelque chose a mal tourné avec la balise. Réessayez dans un instant.
+  post_denied: Seuls les R5 et les Stewards peuvent publier le message du jeu.
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
   posted_pinned: ", épinglé"
-  wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
+  wipe_denied: Seuls les Stewards peuvent réinitialiser le jeu.
   wipe_ask: Réinitialiser Keep the Lantern Lit pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et l'XP, les autocollants et le temps de recharge de chaque joueur sont effacés. Cette action est irréversible. Le message du jeu reste à sa place.
   btn_wipe: Tout réinitialiser
   wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise repart de l'état froid.
-  post_failed: Le bot n'a pas pu publier ici. Il nécessite les permissions Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (ainsi que Gérer les messages pour l'épingler).
+  post_failed: 'Le bot n''a pas pu publier ici. Il a besoin des permissions : Voir le canal, Envoyer des messages, Intégrer des liens et Lire l''historique des messages (et Gérer les messages pour l''épingler).'
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
   alliance_stewards_only: "⛔ Seuls les Stewards peuvent choisir une alliance. Exécutez /caravan sans argument pour la vôtre."

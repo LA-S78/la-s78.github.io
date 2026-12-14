@@ -1944,52 +1944,54 @@ season_pauses:
   fix_by: por {name}
   fix_no_weeks: No se puede corregir ninguna semana próxima en este momento.
 lantern:
-  page_title: Mantener encendida la linterna
-  ribbon: "[{tag}] {set} · Nivel de la baliza {level}"
+  page_title: Mantén la linterna encendida
+  ribbon: "[{tag}] {set} · Nivel de baliza {level}"
   sign_in_needed: Inicia sesión con Discord para jugar.
   sign_in: Iniciar sesión con Discord
-  wlo_only: Mantener encendida la linterna es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
+  wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
   load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
-  state_steady: Llama constante
-  state_smoldering: Brasas humeantes
-  state_cold: Cenizas frías
+  state_steady: Llama estable
+  state_smoldering: Brasas ardientes
+  state_cold: Ceniza fría
   roaring_bonus: Probabilidades de brillante ×2
   oil: "{n}% aceite"
   oil_label: Aceite
-  burning_for: Ardiendo por {time}
-  cold_for: Fría por {time}
-  never_lit: Nunca encendida
-  stoke: Alimentar (+8%)
+  burning_for: Ardiendo durante {time}
+  cold_for: Frío durante {time}
+  never_lit: Nunca encendido
+  stoke: Atizar (+8%)
   relight: Reencender (+35%)
-  stoke_wait: Siguiente alimentación {when}
-  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para alimentar.'
-  hint: Alimentar cada {every} · {chance}% probabilidad de entrega por alimentación
+  stoke_wait: Siguiente atizado {when}
+  brazier_label: 'El brasero: {state}, {n}% aceite. Toca para atizar.'
+  hint: Atiza cada {every} · {chance}% probabilidad de caída por atizado
   fact_next: Siguiente nivel
-  fact_next_value_one: en {n} alimentación
-  fact_next_value_other: en {n} alimentaciones
+  fact_next_value_one: en {n} atizado
+  fact_next_value_other: en {n} atizados
   fact_cold: Se enfría
-  fact_last: Última alimentación
+  fact_last: Último atizado
   fact_last_value: "{name}, {when}"
+  drop_heading: "¡Pegatina {rarity}!"
+  drop_heading_shiny: "¡Pegatina {rarity} brillante!"
   drop_claim: Toca para reclamar
   drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
-  you_stoked: Has añadido {n}% de aceite. +{xp} XP
-  you_relit: Has reencendido la baliza. +{xp} XP
+  you_stoked: Añadiste {n}% de aceite. +{xp} XP
+  you_relit: Reencendiste la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
   you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
-  on_cooldown: Has alimentado recientemente. Siguiente alimentación {when}.
-  claimed_new: "¡Has reclamado {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
-  claimed_dupe: Has reclamado {name} ({rarity}) otra vez. +{xp} XP
+  on_cooldown: Atizaste recientemente. Siguiente atizado {when}.
+  claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
+  claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
-  too_late: 'Demasiado tarde: {name} la reclamó.'
-  too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
-  level_up: "¡Has alcanzado el nivel {level}!"
+  too_late: 'Muy tarde: {name} la reclamó.'
+  too_late_nobody: 'Muy tarde: alguien fue más rápido.'
+  level_up: "¡Alcanzaste el nivel {level}!"
   failed: Eso no funcionó. Por favor, inténtalo de nuevo.
   my_level: Tu nivel
   my_xp: "{into}/{need} XP para el nivel {next}"
   journal_title: "[{tag}] Diario de campo · {set}"
-  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillante
+  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillantes
   page_one: Página I · Oficiales
   page_two: Página II · Miembros
   missing: "???"
@@ -1999,11 +2001,22 @@ lantern:
   rarity_epic: Épica
   rarity_relic: Reliquia
   owned_count: "×{n}"
-  shiny_count: "{n} Brillante"
+  shiny_count: "{n} Brillantes"
   inspect_close: Cerrar
   inspect_have_one: Tienes {n} copia
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
+  test_title: Panel de prueba
+  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos en él. Nunca en el sitio real.'
+  test_drop: Soltar una pegatina
+  test_drop_shiny: Soltar una Brillante
+  test_cooldown: Finalizar mi enfriamiento
+  test_oil: Aceite {n}%
+  test_level_down: Nivel de baliza −1
+  test_level_up: Nivel de baliza +1
+  test_wipe: Borrar el juego de prueba
+  test_wipe_confirm: "¿Borrar el juego de prueba para todos? Cada álbum, XP y enfriamiento en el sitio de prueba se eliminará."
+  test_done: Cambio de prueba realizado.
 activity:
   page_title: Portal de Discord
   sub_steward: Portal del Administrador
