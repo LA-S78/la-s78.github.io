@@ -87,26 +87,34 @@ alliance_plan:
   officers_only: Yalnızca ittifakınızın R4 ve R5 yetkilileri planı görebilir ve kaydedebilir.
   newer: "{name}, siz açtığınızdan beri ittifak planını güncelledi."
 map_session:
-  board_officers: Sadece R4, R5 ve Kâhyalar planlama tahtasını görebilir.
-  board_already: Bu harita için hâlihazırda açık bir planlama tahtası var.
-  board_month_full: Planlama tahtaları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar açılacaklar.
-  board_none: Bu harita için açık bir planlama tahtası yok.
-  board_failed: Planlama tahtasına şu an ulaşılamıyor. Birazdan tekrar deneyin.
-  board_not_listed: İttifakınız bu tahtanın ittifak sıralamasında yer almıyor.
-  board_max_reached: İttifakınız bu tahtada izin verilen maksimum kare sayısına ulaştı.
-  board_no_copy: Devam ettirilecek kayıtlı bir tahta yok.
-  board_copy_failed: Tahta Gist'e kopyalanamadı, bu yüzden hala açık. Bir an sonra kapatmayı tekrar deneyin.
-  bad: Planlama isteği anlaşılamadı.
-  no_store: Birlikte planlama bu sitede henüz ayarlanmadı.
-  stewards_only: Bir planlama oturumunda bunu sadece bir Kâhya yapabilir.
-  changed: Başka biri aynı anda seçim yaptı. Tekrar kontrol edin ve yeniden deneyin.
-  officers_only: Sadece ittifakınızın R4 veya R5'i kare seçebilir.
-  taken: Bu kare zaten alınmış. Alınmamış bir tane seçin.
-  paused: Kâhya seçimi duraklattı. Devam etmesini bekleyin.
-  nothing_to_undo: Geri alınacak bir şey kalmadı.
+  board_officers: Sadece R4, R5 ve Yetkililer planlama panosunu görebilir.
+  board_already: Bu harita için zaten bir planlama panosu açık.
+  board_month_full: Planlama panoları bu ayki ücretsiz kontenjanı doldurdu. Gelecek ay tekrar açılacaklar.
+  board_none: Bu harita için açık bir planlama panosu yok.
+  board_failed: Planlama panosuna şu an ulaşılamıyor. Birazdan tekrar deneyin.
+  board_not_listed: İttifakınız bu panonun ittifak listesinde bulunmuyor.
+  board_max_reached: İttifakınız bu panoda izin verilen maksimum kare sayısına ulaştı.
+  board_no_copy: Devam ettirilecek kayıtlı bir pano yok.
+  board_copy_failed: Pano Gist'e kopyalanamadı, bu yüzden hala açık. Kapatmayı birazdan tekrar deneyin.
+  ping_turn_round: "{who}, {season}. Sezon planlama panosunda sıra sizde (tur {round}): {n} seçim yapacak."
+  ping_turn: "{who}, {season}. Sezon planlama panosunda sıra sizde: {n} seçim yapacak."
+  ping_until: Sıranız {when} tarihinde sona eriyor ({left}).
+  ping_no_limit: Sıranız için bir zaman sınırı yok.
+  ping_open: Panoyu aç
+  board_ping_here: Planlama panosu için sıra bildirimleri burada paylaşılacaktır.
+  board_ping_bad_channel: NAP sunucusunun metin kanallarından birini seçin.
+  board_ping_no_post: Bot o kanala mesaj gönderemedi. Kanala Kanalı Görüntüle, Mesaj Gönder ve Tüm Rollerden Bahset izinlerini verin ve tekrar deneyin.
+  bad: Bu planlama isteği anlaşılamadı.
+  no_store: Birlikte planlama özelliği bu sitede henüz ayarlanmadı.
+  stewards_only: Bir planlama oturumunda bunu sadece bir Yetkili yapabilir.
+  changed: Tam o sırada başka biri seçim yaptı. Tekrar kontrol edin ve tekrar deneyin.
+  officers_only: Kareleri sadece ittifakınızın R4 veya R5'i seçebilir.
+  taken: O kare zaten alınmış. Alınmamış bir tane seçin.
+  paused: Yetkili seçimi duraklattı. Devam ettirmesini bekleyin.
+  nothing_to_undo: Geri alınacak başka bir işlem yok.
   not_your_turn: Sıra {tag} ittifakında.
-  waiting: Kâhyanın ittifakınıza sıra vermesini bekleyin.
-  done: 'Seçim sona erdi: artık kimse kare seçemez.'
+  waiting: İttifakınıza sıra vermesi için Yetkiliyi bekleyin.
+  done: 'Seçim bitti: artık kimse kare seçemez.'
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).

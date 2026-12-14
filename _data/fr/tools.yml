@@ -1005,11 +1005,11 @@ map_planner:
   zoom_out: Zoom arrière
   zoom_reset: Afficher la carte entière
   members_toggle: Mes membres
-  members_search: Trouver un membre (nom ou ID)...
+  members_search: Rechercher un membre (nom ou ID)...
   members_loading: Chargement de vos membres...
   members_count: "{n} membres de [{tag}]"
   members_as_of: positions au {time}
-  members_failed: 'Impossible d''afficher les membres : {error}'
+  members_failed: 'Les membres ne peuvent pas être affichés : {error}'
   members_none: Aucun membre ne correspond
   member_coords: X {x} · Y {y}
   member_in: dans {place}
@@ -1019,11 +1019,11 @@ map_planner:
   game_alliance: Alliance
   game_sanctuary: Sanctuaire
   nap_toggle: Tous les joueurs NAP
-  nap_search: Trouver un joueur (nom, ID ou [TAG])...
+  nap_search: Rechercher un joueur (nom, ID ou [TAG])...
   nap_loading: Chargement des joueurs NAP...
-  nap_refreshing: Demande au jeu de récupérer chaque alliance NAP...
+  nap_refreshing: Demande de chaque alliance NAP au jeu...
   nap_count: "{n} joueurs dans {a} alliances NAP"
-  nap_empty: 'Aucune position enregistrée pour l''instant : actualisez pour les charger'
+  nap_empty: 'Aucune position enregistrée pour l''instant : Actualisez pour les charger'
   nap_missing: 'Non chargé : {tags}'
   nap_refresh: Actualiser
   nap_refresh_left: "{left} sur {max} actualisations restantes aujourd'hui (une requête de tracker par alliance)"
@@ -1037,64 +1037,64 @@ map_planner:
   server_alone: 'Seul {name} : leur alliance n''est pas affichée'
   server_as_of: au {time}
   server_lookups: "{used} sur {max} recherches d'alliance utilisées aujourd'hui"
-  server_note_no_alliance: Ils ne font partie d'aucune alliance.
+  server_note_no_alliance: Ils ne sont pas dans une alliance.
   server_note_alliance_not_found: Leur alliance n'a pas été trouvée sur ce serveur.
   server_note_no_tracker: Les alliances ne peuvent pas être recherchées pour le moment.
   server_note_lookups_used: 'Les recherches d''alliance d''aujourd''hui sont épuisées : réessayez demain.'
   server_note_alliance_unavailable: 'Le tracker n''a pas répondu : leur alliance n''est pas affichée.'
-  server_same_map: Qui détient quel territoire là-bas est inconnu, donc la carte affiche les niveaux.
+  server_same_map: Qui détient quel territoire là-bas n'est pas connu, la carte affiche donc les niveaux.
   server_back: Retour à notre carte
   spot_status: "{name} (sur liste noire) en {x}, {y}"
   spot_hide: Masquer
-  server_failed: 'Impossible d''afficher la carte de leur serveur : {error}'
+  server_failed: 'La carte de leur serveur ne peut pas être affichée : {error}'
   tag_ambiguous: "[{tag}] pourrait désigner plus d'une alliance ({options}). Tapez le tag exactement, avec ses majuscules."
   levels: Niveaux
   alliances: Alliances
   resources: Ressources
-  buff_summary: Résumé des bonus
-  toggle_buff_summary: Afficher/Masquer le résumé des bonus
-  close_buff_summary: Fermer le résumé des bonus
+  buff_summary: Résumé des buffs
+  toggle_buff_summary: Basculer le résumé des buffs
+  close_buff_summary: Fermer le résumé des buffs
   planner_mode: Mode Planificateur
-  override_label: 'Changer en :'
+  override_label: 'Changer pour :'
   override_placeholder: EX. WLO
-  override_help: Tapez un tag pour remplacer les affectations de clic. Laissez vide pour faire défiler.
+  override_help: Tapez un tag pour remplacer les assignations au clic. Laissez vide pour faire défiler.
   submit_plan: Soumettre le plan
   compare_label: Comparer le plan avec la carte en direct
   show_live: En direct
   show_plan: Mon plan
   show_session: Session
   discard: Ignorer
-  discard_confirm: Ignorer vos changements prévus ({n}) ? Cette action est irréversible.
+  discard_confirm: Ignorer vos modifications planifiées ({n}) ? Cette action est irréversible.
   discard_ok: Ignorer le plan
   share_plan: Partager le plan
-  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en mode Planificateur.'
-  alliance_plan: Plan d'alliance
-  alliance_plan_help: 'Le propre plan de votre alliance : seuls ses R4 et R5 peuvent le voir'
+  share_help: 'Un lien vers ce plan : il s''ouvre avec vos modifications en Mode Planificateur.'
+  alliance_plan: Plan de l'alliance
+  alliance_plan_help: 'Le plan propre à votre alliance : seuls ses R4 et R5 peuvent le voir'
   alliance_plan_none: Rien d'enregistré pour {tag} pour l'instant.
-  alliance_plan_saved: Enregistré par {name}, le {when}.
+  alliance_plan_saved: Enregistré par {name}, {when}.
   alliance_plan_unsaved: Modifications non enregistrées pour l'instant.
   alliance_plan_save: Enregistrer pour {tag}
   alliance_plan_save_short: Enregistrer
   alliance_plan_undo: Annuler les modifications
   alliance_plan_undo_confirm: Abandonner les modifications non enregistrées et revenir au plan enregistré de l'alliance ?
-  alliance_plan_failed: 'Impossible d''effectuer cette action : {error}'
+  alliance_plan_failed: 'Impossible de faire cela : {error}'
   alliance_plan_offline: aucune connexion
-  alliance_plan_newer: "{name} a enregistré le plan de {tag} le {when}, après que vous l'ayez ouvert. Écraser ?"
-  alliance_plan_newer_note: "{name} a enregistré un plan plus récent le {when} : annulez vos modifications pour le voir."
+  alliance_plan_newer: "{name} a enregistré le plan de {tag} {when}, après que vous l'ayez ouvert. Écraser ?"
+  alliance_plan_newer_note: "{name} a enregistré un plan plus récent {when} : Annulez les modifications pour le voir."
   alliance_plan_save_over: Écraser
   alliance_plan_done: Enregistré pour {tag}.
-  share_copied: 'Lien copié : collez-le dans Discord ou un message.'
+  share_copied: 'Lien copié : collez-le sur Discord ou dans un message.'
   share_copy_prompt: Copier le lien vers le plan
-  share_loaded_one: Plan partagé ouvert en mode Planificateur ({n} changement).
-  share_loaded_other: Plan partagé ouvert en mode Planificateur ({n} changements).
+  share_loaded_one: Plan partagé ouvert en Mode Planificateur ({n} modification).
+  share_loaded_other: Plan partagé ouvert en Mode Planificateur ({n} modifications).
   share_replace: Ouvrir ce plan partagé à la place du vôtre ? Votre propre plan sur cet appareil sera remplacé.
   share_replace_ok: Ouvrir le plan partagé
   share_nothing: Ce lien de plan ne change rien sur la carte actuelle.
   share_invalid: Ce lien de plan n'a pas pu être lu.
-  view_locked: Désactivez le mode Planificateur pour changer la vue
-  plan_saved: Votre plan est enregistré ({n} changements). Activez le mode Planificateur pour continuer.
+  view_locked: Désactivez le Mode Planificateur pour changer la vue
+  plan_saved: Votre plan est enregistré ({n} modifications). Activez le Mode Planificateur pour continuer.
   fullscreen: Plein écran
-  toggle_fullscreen: Basculer en plein écran
+  toggle_fullscreen: Basculer le plein écran
   exit: Quitter
   grain: Grain
   timber: Bois
@@ -1103,21 +1103,21 @@ map_planner:
   stripe_output: 'Rayé : Production'
   level_unknown: Niveau --
   level: Niveau {n}
-  hover: Survolez un territoire
+  hover: Survoler un territoire
   owner: 'Propriétaire :'
   unclaimed: Non réclamé
-  buff: 'Bonus :'
+  buff: 'Buff :'
   none: Aucun
-  no_active_buff: Aucun bonus actif
-  drawer_title: Distribution des bonus d'alliance
-  drawer_subtitle: Décompte dynamique basé sur les affectations de carte/planificateur actives
-  no_claims: Aucune alliance ne réclame de territoire actuellement.
-  no_buffs: Aucun bonus actif affecté
-  cities_one: "{n} ville"
-  cities_other: "{n} villes"
+  no_active_buff: Aucun buff actif
+  drawer_title: Distribution des buffs d'alliance
+  drawer_subtitle: Décompte dynamique basé sur les assignations de la carte/du planificateur
+  no_claims: Aucune alliance ne revendique de territoire actuellement.
+  no_buffs: Aucun buff actif assigné
+  cities_one: "{n} Ville"
+  cities_other: "{n} Villes"
   col_alliance: Alliance
   col_holdings: Possessions
-  col_buffs: Bonus actifs
+  col_buffs: Buffs actifs
   buff_research_speed: Vitesse de recherche
   buff_troop_training_speed: Vitesse d'entraînement des troupes
   buff_building_speed: Vitesse de construction
@@ -1135,82 +1135,83 @@ map_planner:
   season_1: Saison 1
   season_2: Saison 2
   session_region: Planification commune
-  board_open_hint: Ouvrez un tableau de planification pour cette carte. Les R4, R5 et intendants le voient jusqu'à ce qu'un intendant le ferme.
+  board_open_hint: Ouvrir un tableau de planification pour cette carte. Les R4, R5 et intendants le voient jusqu'à ce qu'un intendant le ferme.
   board_by: Ouvert par {name}
   board_close: Fermer le tableau
   board_close_confirm: Fermer le tableau de planification pour tout le monde ? Une copie est conservée afin qu'un intendant puisse reprendre plus tard.
-  board_failed: Impossible d'atteindre le tableau. Nouvel essai…
+  board_failed: Impossible d'atteindre le tableau. Tentative de nouvelle connexion…
   board_opened: Un tableau de planification a été ouvert.
   board_closed: Le tableau de planification a été fermé.
   board_open_now: Ouvrir le tableau
-  board_rules_open_hint: Les R4, R5 et intendants voient le tableau de {season} jusqu'à ce qu'un intendant le ferme. Les tours suivent l'ordre de rang NAP, identique à chaque tour ; sur appel de l'intendant, vous choisissez à qui est le tour. Un tour dont le temps expire passe au suivant même si personne ne regarde.
-  board_from: Démarrer depuis
+  board_rules_open_hint: Les R4, R5 et intendants voient le tableau {season} jusqu'à ce qu'un intendant le ferme. Les tours se suivent dans l'ordre de classement NAP, identique à chaque tour ; sur décision de l'intendant, vous choisissez à qui est le tour. Un tour dont le temps expire passe au suivant, même si personne ne regarde.
+  board_from: Commencer à partir de
   board_from_live: La carte en direct
   board_from_copy: Le dernier tableau fermé
+  board_ping: Notifier chaque tour sur Discord
   board_proposal_note: Depuis le tableau de planification.
-  board_live_on: 'En direct : les changements apparaissent immédiatement.'
+  board_live_on: 'En direct : les modifications sont immédiates.'
   session_hours: "{n} h"
-  session_log_copy: "{by} a repris depuis le dernier tableau fermé ({n} carrés)."
+  session_log_copy: "{by} a repris à partir du dernier tableau fermé ({n} cases)."
   session_start: Planifier ensemble
   session_title: Planification commune · {season}
   session_paused: En pause pendant votre absence.
-  session_resume: Continuer
-  session_taken: Ce carré est déjà détenu. Choisissez-en un non réclamé.
+  session_resume: Reprendre
+  session_taken: Cette case est déjà occupée. Choisissez-en une non réclamée.
   session_not_your_turn: C'est le tour de {tag}.
   session_mode: Mode de sélection des alliances
   session_mode_rounds: Tours
-  session_mode_free: Libre
-  session_mode_steward: Appel de l'intendant
+  session_mode_free: Sélection libre
+  session_mode_steward: Décision de l'intendant
   session_per_turn: Sélections par tour
-  session_max: Maximum de carrés par alliance
-  session_no_limit: Sans limite
-  session_timer: Minuteur de tour
-  session_timer_off: Sans minuteur
+  session_max: Nombre maximum de cases par alliance
+  session_no_limit: Aucune limite
+  session_timer: Chronomètre de tour
+  session_timer_off: Pas de chronomètre
   session_seconds: "{n} secondes"
   session_minutes: "{n} min"
   session_apply: Enregistrer les règles
   session_cancel: Annuler
-  session_rules_hint: Les nouvelles règles s'appliquent au tour suivant. Les carrés déjà choisis restent.
+  session_rules_hint: Les nouvelles règles s'appliquent au tour suivant. Les cases déjà choisies sont conservées.
   session_rules: Règles
-  session_over: Chaque alliance a terminé sa sélection.
-  session_free_line: Les R4 et R5 de toute alliance peuvent choisir maintenant.
-  session_waiting_line: En attente d'un intendant pour donner le tour.
-  session_your_turn: 'C''est le tour de votre alliance : {n} restants à choisir.'
+  session_over: Chaque alliance a terminé ses sélections.
+  session_free_line: Les R4 et R5 de toute alliance peuvent sélectionner maintenant.
+  session_waiting_line: En attente d'un intendant pour attribuer le tour.
+  session_your_turn: 'C''est le tour de votre alliance : {n} restants à sélectionner.'
   session_turn_round: 'Tour {round} : tour de {tag}, {n} restants.'
   session_turn: Tour de {tag}, {n} restants.
   session_order: Ordre des tours
   session_give: Donner le tour à {tag}
   session_skip: Passer le tour
   session_undo: Annuler
-  session_undo_help: Annuler la dernière sélection ou modification (de nouveau pour la précédente)
-  session_hold: Mettre en pause
-  session_hold_help: Arrêter les sélections et le minuteur jusqu'à la reprise
+  session_undo_help: Annuler la dernière sélection ou modification (appuyer à nouveau pour l'avant-dernière)
+  session_hold: Pause
+  session_hold_help: Arrêter les sélections et le chronomètre jusqu'à la reprise
   session_hold_off: Reprendre
-  session_hold_off_help: Les sélections reprennent, avec le temps restant au tour
+  session_hold_off_help: Les sélections reprennent, avec le temps restant pour le tour
   session_on_hold_line: En pause par l'intendant.
   session_on_hold_pick: L'intendant a mis les sélections en pause.
   session_log: Historique ({n})
   session_log_pick: "{by} a choisi {square} pour {tag}."
-  session_log_set: "{by} a défini {square} pour {tag}."
+  session_log_set: "{by} a attribué {square} à {tag}."
   session_log_timeout: "{tag} a manqué de temps."
   session_log_skip: "{by} a passé le tour de {tag}."
   session_log_undo: "{by} a annulé {tag} sur {square}."
   session_log_pause: "{by} a mis les sélections en pause."
   session_log_resume: "{by} a repris les sélections."
-  session_log_sent: "{by} a envoyé le tableau aux intendants en tant que proposition. Changements : {n}."
+  session_log_sent: "{by} a envoyé le tableau aux intendants comme proposition. Modifications : {n}."
   session_log_give: "{by} a donné le tour à {tag}."
   session_log_settings: "{by} a changé les règles ({mode})."
   session_pick_for: Choisir pour {tag}
   session_picked: Choisi pour {tag}.
-  session_at_most: "{tag} a atteint son maximum de carrés ({n})."
-  session_look_pick: Passez en session pour choisir.
+  session_at_most: "{tag} a atteint son maximum de cases ({n})."
+  session_look_pick: Basculer vers Session pour choisir.
   session_here_count: "{n} ici"
   session_steward: Intendant
-  session_month_use: 'Ce mois-ci : {n}% de l''allocation gratuite pour la planification commune utilisée.'
-  session_month_full: L'allocation gratuite de planification commune de ce mois est épuisée. Elle sera renouvelée le 1er.
-  no_changes: Aucun changement détecté dans votre plan brouillon.
-  proposal_title: Soumettre la proposition de territoire de carte
-  proposal_title_s2: Soumettre la proposition de carte de la Saison 2
+  session_month_use: 'Ce mois-ci : {n}% de la franchise de planification commune utilisée.'
+  session_month_full: La franchise mensuelle de planification commune est épuisée. Elle sera renouvelée le 1er du mois.
+  no_changes: Aucune modification détectée dans votre projet de plan.
+  proposal_title: Soumettre une proposition de territoire
+  proposal_title_s2: Soumettre une proposition de carte pour la Saison 2
 proposals:
   title: Soumettre une proposition
   close: Fermer
@@ -1854,6 +1855,21 @@ map_seasons:
   save: Enregistrer
   confirm_s2: 'Ceci déplace notre serveur ({server}) vers la carte de la Saison 2 : la page de la carte s''ouvrira sur la Saison 2 pour tout le monde. Enregistrer ?'
   confirm_s1: Ceci remet notre serveur ({server}) sur la carte de la Saison 1 pour tout le monde. Enregistrer ?
+board_pings:
+  title: Notifications du tableau de planification
+  loading: Chargement…
+  help: 'Lorsque le tour d''une alliance commence sur le tableau de planification de la Saison 2, le bot notifie le rôle de l''alliance sur ce canal du serveur Discord NAP, avec l''heure de fin du tour et un bouton permettant d''ouvrir le tableau. Choisissez un canal que seuls les R4, R5 et intendants peuvent voir : Discord ne notifie que les personnes pouvant y accéder.'
+  now_none: 'Aucun canal : les tours ne sont pas notifiés.'
+  now_channel: Les tours sont notifiés dans {channel}.
+  unknown_channel: Un canal que le bot ne peut plus voir
+  set_by: Défini par {name}, {when}
+  channel: Canal
+  none: Aucune notification
+  channel_help: L'enregistrement envoie d'abord un petit message de salutation, donc un canal où le bot ne peut pas publier ne sera pas enregistré. Le bot doit avoir les permissions Voir le canal, Envoyer des messages et Mentionner tous les rôles sur ce canal.
+  no_channels: Les canaux du serveur NAP n'ont pas pu être listés. Vérifiez que le bot est bien sur ce serveur, puis rechargez.
+  save: Enregistrer
+  saved: Enregistré. Le bot a envoyé une salutation dans le canal.
+  saved_none: Enregistré. Les tours ne seront pas notifiés.
 season_pauses:
   title: Pauses de saison
   help: Entre deux saisons, la Guerre des Royaumes peut être en attente et le Roi gelé. Programmez-le ici et le calendrier, les rappels et Discord suivront.
