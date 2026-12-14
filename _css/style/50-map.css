@@ -642,9 +642,12 @@ svg #layer1 path:hover {
     display: flex;
   }
 
+  /* Up to four (Session / Live / My plan / Alliance plan): sized by their words, less padding */
   #map-container.in-session .planner-compare .toggle-btn {
-    flex: 1;
+    flex: 1 1 auto;
     white-space: nowrap;
+    padding-left: 6px;
+    padding-right: 6px;
   }
 
   /* Smaller chips on phones: more of the order in view */
