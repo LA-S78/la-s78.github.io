@@ -1149,16 +1149,9 @@ map_planner:
   season_2: Сезон 2
   session_region: Спільне планування
   session_start: Планувати разом
-  session_start_hint: Розпочати сесію, яку бачать усі в цій Активності.
   session_title: Спільне планування · {season}
-  session_by: Розпочато {name}
-  session_end: Завершити сесію
-  session_end_confirm: Завершити сесію для всіх? Дані сесії будуть видалені.
-  session_failed: Не вдалося з'єднатися. Спроба знову...
   session_paused: Призупинено, поки ви були відсутні.
   session_resume: Продовжити
-  session_started: Сесію планування розпочато.
-  session_ended: Сесію планування завершено.
   session_taken: Ця ділянка вже зайнята. Виберіть вільну.
   session_not_your_turn: Черга {tag}.
   session_mode: Спосіб вибору
@@ -1172,10 +1165,8 @@ map_planner:
   session_timer_off: Без таймера
   session_seconds: "{n} секунд"
   session_minutes: "{n} хв"
-  session_start_now: Розпочати сесію
   session_apply: Зберегти правила
   session_cancel: Скасувати
-  session_rules_start_hint: Усі в цій Активності бачать дошку {season}. Раунди йдуть за порядком NAP; у режимі стюарда ви обираєте, чия черга.
   session_rules_hint: Нові правила діють з наступного ходу. Вже вибрані ділянки залишаються.
   session_rules: Правила
   session_over: Усі альянси завершили вибір.
@@ -1214,11 +1205,9 @@ map_planner:
   session_steward: Стюард
   session_month_use: 'Цей місяць: використано {n}% безкоштовного ліміту спільного планування.'
   session_month_full: Безкоштовний ліміт спільного планування на цей місяць вичерпано. Оновиться 1-го числа.
-  session_too_long: Сесія тривала 3 години і була зупинена. Стюард може завершити її та розпочати нову.
   no_changes: Змін у вашому плані не виявлено.
   proposal_title: Надіслати пропозицію території
   proposal_title_s2: Надіслати пропозицію карти Сезону 2
-  session_proposal_note: З сесії планування в Discord Активності.
 proposals:
   title: Надіслати пропозицію
   close: Закрити

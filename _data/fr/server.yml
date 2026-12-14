@@ -89,21 +89,14 @@ alliance_plan:
 map_session:
   bad: Cette demande de planification n'a pas été comprise.
   no_store: La planification commune n'est pas encore configurée sur ce site.
-  not_in_activity: Ouvrez la carte depuis l'activité Discord pour rejoindre sa session de planification.
   stewards_only: Seul un intendant peut faire cela dans une session de planification.
-  already: Une session de planification est déjà en cours dans cette activité.
-  month_full: Les sessions de planification ont utilisé le quota gratuit de ce mois-ci. Elles reprendront le mois prochain.
-  none: Aucune session de planification n'est en cours dans cette activité.
-  failed: La session de planification n'a pas pu être atteinte pour le moment. Réessayez dans un instant.
   changed: Quelqu'un d'autre a choisi au même moment. Vérifiez à nouveau et réessayez.
   officers_only: Seuls les R4 ou R5 de votre alliance peuvent choisir des cases.
-  not_listed: Votre alliance ne figure pas dans l'ordre des alliances de cette session.
   taken: Cette case est déjà prise. Choisissez-en une non réclamée.
   paused: L'intendant a suspendu les choix. Attendez qu'il reprenne.
   nothing_to_undo: Il n'y a rien à annuler.
   not_your_turn: C'est au tour de {tag}.
   waiting: Attendez que l'intendant donne le tour à votre alliance.
-  max_reached: Votre alliance possède le nombre maximum de cases autorisées dans cette session.
   done: 'La sélection est terminée : personne ne peut plus choisir de cases.'
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
