@@ -87,7 +87,7 @@ alliance_plan:
   officers_only: Seuls les R4 et R5 de votre alliance peuvent voir et enregistrer son plan.
   newer: "{name} a enregistré le plan d'alliance depuis votre ouverture."
 map_session:
-  board_officers: Seuls les R4, R5 et Stewards peuvent voir le tableau de planification.
+  board_officers: Seuls les R4, R5 et intendants peuvent voir le tableau de planification.
   board_already: Un tableau de planification est déjà ouvert pour cette carte.
   board_month_full: Les tableaux de planification ont épuisé leur quota gratuit de ce mois-ci. Ils seront à nouveau disponibles le mois prochain.
   board_none: Aucun tableau de planification n'est ouvert pour cette carte.
