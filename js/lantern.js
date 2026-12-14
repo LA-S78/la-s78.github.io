@@ -1,0 +1,475 @@
+// js/lantern.js
+// Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md, step L2): WLO's beacon and
+// sticker album, in the Discord Activity and on the website. The game is the one in Discord
+// (api/_lantern_page.js through /api/dashboard): the same beacon, and the player's own
+// cooldown, XP and album.
+//
+// - The beacon is checked every 30 seconds while the page is in view (not while it's hidden),
+//   and after every stoke or claim. Between checks the oil burns down here, from the server's
+//   numbers, so the bar moves without asking.
+// - Tap the brazier or Stoke to stoke; a waiting sticker shows over the brazier, tap it to
+//   claim. What happened shows under the button (and is read out by screen readers).
+// - The album: the open field journal, officers on the first page, members on the second,
+//   with silhouettes for the stickers not found yet; tap a sticker to see it larger.
+// - Embers rise over the brazier, more as it burns brighter; none for people who ask their
+//   device for less motion.
+
+const API = '/api/dashboard';
+const CHECK_MS = 30 * 1000;
+const t = (key, vars) => window.t(`lantern.${key}`, vars);
+const tn = (key, n, vars) => window.tn(`lantern.${key}`, n, vars);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => window.escapeHtml?.(s) ?? String(s ?? '');
+const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
+const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
+const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+const state = {
+  data: null, // the last answer: { now, set, stickers, beacon, me }
+  skew: 0, // the server's clock minus this one's
+  got: 0, // when (here) the last answer came
+  busy: false,
+  timer: 0,
+  failed: 0,
+};
+
+function stored(key) {
+  try {
+    const v = localStorage.getItem(key);
+    return v && v !== 'undefined' && v !== 'null' ? v : '';
+  } catch {
+    return '';
+  }
+}
+
+async function api(method, body) {
+  const init = {
+    method,
+    headers: { Authorization: `Bearer ${stored('auth-session')}` },
+    cache: 'no-store',
+  };
+  let url = `${API}?lantern=1`;
+  if (method === 'POST') {
+    url = API;
+    init.headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(body);
+  }
+  const res = await fetch(url, init);
+  const json = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, json };
+}
+
+// --- Time in words ---
+
+const lang = () => document.documentElement.lang || 'en';
+const serverNow = () => Date.now() + state.skew;
+
+/** "in 3 minutes" / "5 minutes ago", in the page's language. */
+function relative(ms) {
+  const diff = ms - serverNow();
+  const abs = Math.abs(diff);
+  const rtf = new Intl.RelativeTimeFormat(lang(), { numeric: 'auto' });
+  if (abs < 45 * 1000) return rtf.format(Math.round(diff / 1000), 'second');
+  if (abs < 90 * 60 * 1000) return rtf.format(Math.round(diff / 60000), 'minute');
+  if (abs < 36 * 3600 * 1000) return rtf.format(Math.round(diff / 3600000), 'hour');
+  return rtf.format(Math.round(diff / 86400000), 'day');
+}
+
+/** A length of time: "38 minutes", "3 hours", "2 days". */
+function length(ms) {
+  const unit = (n, u) =>
+    new Intl.NumberFormat(lang(), { style: 'unit', unit: u, unitDisplay: 'long' }).format(n);
+  const min = Math.max(1, Math.round(ms / 60000));
+  if (min < 90) return unit(min, 'minute');
+  const h = Math.round(min / 60);
+  if (h < 48) return unit(h, 'hour');
+  return unit(Math.round(h / 24), 'day');
+}
+
+// --- The beacon ---
+
+const fuelNow = () => {
+  const b = state.data?.beacon;
+  if (!b) return 0;
+  return Math.max(0, b.fuel - (Date.now() - state.got) * b.burn);
+};
+const stateOf = (fuel) =>
+  fuel <= 0
+    ? 'cold'
+    : fuel < 40
+      ? 'smoldering'
+      : fuel < (state.data?.beacon.roaring || 90)
+        ? 'steady'
+        : 'roaring';
+const rarityName = (r) => t(`rarity_${r}`);
+
+/** The parts that change with time: oil, state, the button and the countdowns. */
+function tick() {
+  const d = state.data;
+  if (!d) return;
+  const b = d.beacon;
+  const fuel = fuelNow();
+  const now = stateOf(fuel);
+  const n = Math.round(fuel);
+  const frame = $('ln-app');
+  frame.dataset.state = now;
+  document.querySelectorAll('.ln-layer').forEach((img) => {
+    const on = img.dataset.state === now;
+    if (on && !img.getAttribute('src')) img.src = img.dataset.src;
+    img.classList.toggle('is-on', on);
+  });
+  $('ln-state').textContent = t(`state_${now}`);
+  $('ln-bonus').hidden = now !== 'roaring';
+  $('ln-oil').textContent = t('oil', { n });
+  const fill = $('ln-fill');
+  fill.style.width = `${Math.min(100, fuel)}%`;
+  fill.classList.toggle('is-low', fuel > 0 && fuel < 25);
+  $('ln-track').setAttribute('aria-valuenow', String(n));
+  $('ln-track').setAttribute('aria-valuetext', t('oil', { n }));
+  if (fuel > 0 && b.litSince) {
+    $('ln-burn').textContent = t('burning_for', { time: length(serverNow() - b.litSince) });
+  } else if (b.coldSince) {
+    $('ln-burn').textContent = t('cold_for', { time: length(serverNow() - b.coldSince) });
+  } else $('ln-burn').textContent = fuel > 0 ? '' : t('never_lit');
+  $('ln-cold').textContent = fuel > 0 ? relative(serverNow() + fuel / b.burn) : t(`state_cold`);
+  $('ln-brazier').setAttribute('aria-label', t('brazier_label', { state: t(`state_${now}`), n }));
+  // The button: stoke, or when the player can again
+  const wait = d.me.cooldownUntil && d.me.cooldownUntil > serverNow();
+  const stokeBtn = $('ln-stoke');
+  stokeBtn.disabled = Boolean(wait) || state.busy;
+  $('ln-brazier').disabled = Boolean(wait) || state.busy;
+  $('ln-stoke-text').textContent = wait
+    ? t('stoke_wait', { when: relative(d.me.cooldownUntil) })
+    : fuel > 0
+      ? t('stoke')
+      : t('relight');
+  if (b.last)
+    $('ln-last').textContent = t('fact_last_value', {
+      name: b.last.name,
+      when: relative(b.last.at),
+    });
+  embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
+  embers.start?.();
+}
+
+/** Everything else, after each answer from the server. */
+function draw() {
+  const d = state.data;
+  const b = d.beacon;
+  $('ln-ribbon').textContent = t('ribbon', {
+    tag: d.set.alliance,
+    set: d.set.name,
+    level: b.level,
+  });
+  $('ln-next').textContent = tn('fact_next_value', b.nextAt - b.stokes);
+  $('ln-last').textContent = b.last
+    ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
+    : '—';
+  $('ln-hint').textContent = t('hint', {
+    every: length(b.cooldown),
+    chance: Math.round(b.dropChance * 1000) / 10,
+  });
+  // A waiting sticker
+  const drop = $('ln-drop');
+  const had = !drop.hidden;
+  drop.hidden = !b.drop;
+  if (b.drop) {
+    drop.dataset.rarity = b.drop.rarity;
+    drop.classList.toggle('is-shiny', b.drop.shiny);
+    $('ln-drop-title').textContent = t(b.drop.shiny ? 'drop_title_shiny' : 'drop_title', {
+      rarity: rarityName(b.drop.rarity),
+    });
+    if (!had) announce(t('drop_announce'));
+  }
+  // The player's level
+  const me = d.me;
+  $('ln-me-level').textContent = String(me.level);
+  $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
+  $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawAlbum();
+  tick();
+}
+
+// --- The album ---
+
+const crown =
+  '<svg class="ln-crown" viewBox="0 0 24 16" aria-hidden="true"><path d="M2 14h20l-2-10-5 5-3-7-3 7-5-5z" fill="currentColor"/></svg>';
+const shield =
+  '<svg class="ln-shape" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 20v28c0 24-17 38-38 46C29 86 12 72 12 48V20z" fill="currentColor"/></svg>';
+
+function drawAlbum() {
+  const d = state.data;
+  const mine = d.me.stickers || {};
+  const list = [...d.stickers].sort((a, b) => RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity]);
+  const officers = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
+  const members = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
+  const have = list.filter((s) => mine[s.id]).length;
+  const shiny = list.filter((s) => mine[s.id]?.shiny).length;
+  $('ln-journal-title').textContent = t('journal_title', { tag: d.set.alliance, set: d.set.name });
+  $('ln-collected').textContent = t('collected', { have, all: list.length, shiny });
+  $('ln-tag-1').textContent = `[${d.set.alliance}]`;
+  const slot = (s) => {
+    const got = mine[s.id];
+    const pic = s.image
+      ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="" loading="lazy" decoding="async">`
+      : shield;
+    const name = got ? esc(s.name) : t('missing');
+    const label = got
+      ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
+      : `${t('missing')}, ${rarityName(s.rarity)}`;
+    return `<li class="ln-slot${got ? ' is-owned' : ''}${got?.shiny ? ' is-shiny' : ''}">
+      <button type="button" class="ln-slot-btn" data-id="${esc(s.id)}" aria-label="${esc(label)}"${got ? '' : ' disabled'}>
+        <span class="ln-art">${pic}${got?.n > 1 ? `<span class="ln-count">${esc(t('owned_count', { n: got.n }))}</span>` : ''}${got?.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}</span>
+        <span class="ln-crown-row">${s.rank === 'R5' ? crown : ''}</span>
+        <span class="ln-name">${name}</span>
+        <span class="ln-rarity ln-r-${esc(s.rarity)}">${esc(rarityName(s.rarity))}</span>
+      </button>
+    </li>`;
+  };
+  $('ln-grid-1').innerHTML = officers.map(slot).join('');
+  $('ln-grid-2').innerHTML = members.map(slot).join('');
+}
+
+function inspect(id) {
+  const d = state.data;
+  const s = d.stickers.find((x) => x.id === id);
+  const got = d.me.stickers?.[id];
+  if (!s || !got) return;
+  const dlg = $('ln-inspect');
+  dlg.classList.toggle('is-shiny', Boolean(got.shiny));
+  $('ln-inspect-art').innerHTML = s.image
+    ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="">`
+    : shield;
+  $('ln-inspect-name').textContent = s.name;
+  const parts = [
+    s.rank === 'R5' ? t('rank_r5') : s.rank,
+    rarityName(s.rarity),
+    tn('inspect_have', got.n),
+  ];
+  if (got.shiny) parts.push(t('shiny_count', { n: got.shiny }));
+  $('ln-inspect-meta').textContent = parts.join(' · ');
+  if (typeof dlg.showModal === 'function') dlg.showModal();
+}
+
+// --- Stoke and claim ---
+
+function say(lines, tone = '') {
+  const toast = $('ln-toast');
+  toast.textContent = lines.filter(Boolean).join(' ');
+  toast.dataset.tone = tone;
+}
+function announce(text) {
+  $('ln-announce').textContent = '';
+  setTimeout(() => ($('ln-announce').textContent = text), 50);
+}
+
+const levelUp = (before, after) =>
+  after && before && after.level > before.level ? t('level_up', { level: after.level }) : '';
+
+async function act(action) {
+  if (state.busy) return;
+  state.busy = true;
+  tick();
+  const before = state.data?.me;
+  try {
+    const { ok, json } = await api('POST', { action: `lantern-${action}` });
+    if (!ok || !json.beacon) {
+      say([json.error || t('failed')], 'bad');
+      return;
+    }
+    take(json);
+    const r = json.result || {};
+    if (action === 'stoke') {
+      if (r.onCooldown) say([t('on_cooldown', { when: relative(json.me.cooldownUntil) })]);
+      else {
+        flare();
+        say(
+          [
+            r.relit ? t('you_relit', { xp: r.xp }) : t('you_stoked', { n: r.added, xp: r.xp }),
+            r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',
+            r.dropped ? t('you_dropped') : '',
+            levelUp(before, json.me),
+          ],
+          'ok',
+        );
+      }
+    } else if (r.gone) {
+      say([r.lastClaim ? t('too_late', { name: r.lastClaim.name }) : t('too_late_nobody')]);
+    } else {
+      const s = json.stickers.find((x) => x.id === r.sticker);
+      const rarity = `${rarityName(s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
+      say(
+        [
+          t(r.duplicate ? 'claimed_dupe' : 'claimed_new', {
+            name: s?.name || r.sticker,
+            rarity,
+            xp: r.xp,
+          }),
+          levelUp(before, json.me),
+        ],
+        'ok',
+      );
+      const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(r.sticker)}"]`);
+      slot?.closest('.ln-slot')?.classList.add('is-new');
+    }
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    state.busy = false;
+    tick();
+  }
+}
+
+// --- Checking the beacon ---
+
+function take(json) {
+  state.data = json;
+  state.got = Date.now();
+  state.skew = json.now - state.got;
+  state.failed = 0;
+  $('ln-status').hidden = true;
+  draw();
+}
+
+async function check() {
+  clearTimeout(state.timer);
+  if (document.hidden) return;
+  try {
+    const { ok, status, json } = await api('GET');
+    if (status === 401) return gate('signed-out');
+    if (status === 403) return gate('not-wlo');
+    if (!ok || !json.beacon) throw new Error(json.error || String(status));
+    gate('');
+    take(json);
+  } catch (err) {
+    state.failed += 1;
+    const msg = $('ln-status');
+    msg.textContent = t('load_failed');
+    msg.hidden = false;
+    console.warn('Lantern:', err.message || err);
+  }
+  state.timer = setTimeout(check, CHECK_MS * Math.min(4, 1 + state.failed));
+}
+
+function gate(which) {
+  $('ln-signed-out').hidden = which !== 'signed-out';
+  $('ln-not-wlo').hidden = which !== 'not-wlo';
+  $('ln-body').hidden = which !== '';
+}
+
+// --- Embers over the brazier ---
+
+const embers = { level: 0, parts: [], raf: 0 };
+function runEmbers() {
+  const canvas = $('ln-embers');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const frame = () => {
+    embers.raf = 0;
+    if (document.hidden || calm() || (!embers.level && !embers.parts.length)) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(canvas.clientWidth * dpr);
+    const ch = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    const w = cw;
+    const h = ch;
+    const scale = w / 300;
+    if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
+      embers.parts.push({
+        x: w * (0.38 + Math.random() * 0.24),
+        y: h * 0.5,
+        vx: (Math.random() - 0.5) * 0.5 * scale,
+        vy: -(0.6 + Math.random() * 1.1) * scale,
+        life: 1,
+        r: (0.8 + Math.random() * 1.8) * scale,
+      });
+    }
+    ctx.clearRect(0, 0, w, h);
+    embers.parts = embers.parts.filter((p) => p.life > 0);
+    for (const p of embers.parts) {
+      p.x += p.vx + Math.sin(p.life * 9) * 0.3 * scale;
+      p.y += p.vy;
+      p.life -= 0.012;
+      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.fillStyle = p.life > 0.6 ? '#fde68a' : p.life > 0.3 ? '#fb923c' : '#b45309';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    embers.raf = requestAnimationFrame(frame);
+  };
+  embers.start = () => {
+    if (!embers.raf && !calm() && !document.hidden && (embers.level || embers.parts.length))
+      embers.raf = requestAnimationFrame(frame);
+  };
+  embers.start();
+}
+
+/** A short flare after a stoke: brighter flames and a burst of embers. */
+function flare() {
+  const stage = $('ln-brazier');
+  stage.classList.remove('is-flare');
+  void stage.offsetWidth;
+  stage.classList.add('is-flare');
+  setTimeout(() => stage.classList.remove('is-flare'), 700);
+  if (calm()) return;
+  const canvas = $('ln-embers');
+  if (!canvas.width) {
+    canvas.width = Math.round(canvas.clientWidth * (window.devicePixelRatio || 1));
+    canvas.height = Math.round(canvas.clientHeight * (window.devicePixelRatio || 1));
+  }
+  const w = canvas.width;
+  const h = canvas.height;
+  const scale = w / 300;
+  for (let i = 0; i < 24; i++) {
+    embers.parts.push({
+      x: w * (0.4 + Math.random() * 0.2),
+      y: h * 0.5,
+      vx: (Math.random() - 0.5) * 2.4 * scale,
+      vy: -(1.2 + Math.random() * 2.2) * scale,
+      life: 1,
+      r: (1 + Math.random() * 2) * scale,
+    });
+  }
+  embers.start?.();
+}
+
+// --- Start ---
+
+function start() {
+  if (!stored('auth-session')) {
+    gate('signed-out');
+  } else {
+    $('ln-status').textContent = t('loading');
+    $('ln-status').hidden = false;
+    check();
+  }
+  $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
+  $('ln-stoke').addEventListener('click', () => act('stoke'));
+  $('ln-brazier').addEventListener('click', () => act('stoke'));
+  $('ln-drop').addEventListener('click', () => act('claim'));
+  document.querySelector('.ln-journal').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-slot-btn');
+    if (btn && !btn.disabled) inspect(btn.dataset.id);
+  });
+  $('ln-inspect').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.close();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return clearTimeout(state.timer);
+    check();
+    embers.start?.();
+  });
+  setInterval(() => !document.hidden && tick(), 1000);
+  runEmbers();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+else start();

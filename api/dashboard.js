@@ -17,7 +17,8 @@
 // Also hosts: the Steward tools page (?steward=, api/_steward_tools.js), "My members"
 // (?positions), the Caravan Rotor (caravan-*), nominate-link, planning the map together in the
 // Discord Activity (?map-session, map-session-*: api/_map_session.js) and alliance plans
-// (?alliance-plan=, alliance-plan-save: api/_alliance_plans.js). See docs/API-MAP.md.
+// (?alliance-plan=, alliance-plan-save: api/_alliance_plans.js), and Keep the Lantern Lit
+// (?lantern, lantern-*: api/_lantern_page.js). See docs/API-MAP.md.
 
 import {
   ID_PATTERN,
@@ -40,6 +41,7 @@ import { migrationForAlliance, migrationMap, migrationSteward } from './_migrati
 import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
 import { isMapSessionRequest, mapSession } from './_map_session.js';
+import { isLanternRequest, lanternPage } from './_lantern_page.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { idOf, resolveIds, wantedIds } from './_chart_labels.js';
@@ -113,6 +115,8 @@ async function respond(req, res) {
   // Planning the map together in the Discord Activity (api/_map_session.js): before the Gist
   // is read, as the map checks the session every few seconds
   if (isMapSessionRequest(req)) return mapSession(req, res, { session, steward });
+  // Keep the Lantern Lit (api/_lantern_page.js): WLO's game, also before the Gist is read
+  if (isLanternRequest(req)) return lanternPage(req, res, { session, steward });
 
   let gist;
   try {
