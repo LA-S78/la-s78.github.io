@@ -84,21 +84,21 @@ api_dashboard:
   player_removed: Quel giocatore è stato rimosso.
 map_session:
   bad: La richiesta di pianificazione non è stata compresa.
-  no_store: La pianificazione condivisa non è ancora attiva su questo sito.
-  not_in_activity: Apri la mappa dall'attività Discord per unirti alla sessione di pianificazione.
+  no_store: La pianificazione condivisa non è ancora configurata su questo sito.
+  not_in_activity: Apri la mappa dall'Attività Discord per unirti alla sessione di pianificazione.
   stewards_only: Solo un Amministratore può farlo in una sessione di pianificazione.
-  already: Una sessione di pianificazione è già attiva in questa attività.
-  month_full: Le sessioni di pianificazione hanno esaurito il limite gratuito mensile. Ricominceranno il prossimo mese.
-  none: Nessuna sessione di pianificazione è attiva in questa attività.
-  failed: Impossibile raggiungere la sessione di pianificazione al momento. Riprova tra poco.
-  changed: Qualcun altro ha scelto nello stesso istante. Dai un'altra occhiata e riprova.
-  officers_only: Solo gli R4 o R5 della tua alleanza possono selezionare i quadrati.
+  already: Una sessione di pianificazione è già attiva in questa Attività.
+  month_full: Le sessioni di pianificazione hanno esaurito il limite mensile gratuito. Ripartiranno il mese prossimo.
+  none: Nessuna sessione di pianificazione è attiva in questa Attività.
+  failed: Impossibile raggiungere la sessione di pianificazione in questo momento. Riprova tra poco.
+  changed: Qualcun altro ha scelto nello stesso momento. Controlla di nuovo e riprova.
+  officers_only: Solo gli R4 o R5 della tua alleanza possono scegliere le caselle.
   not_listed: La tua alleanza non è presente nell'ordine delle alleanze di questa sessione.
-  taken: Quel quadrato è già occupato. Scegline uno libero.
+  taken: Questa casella è già stata presa. Scegline una libera.
   not_your_turn: È il turno di {tag}.
-  waiting: Attendi che l'Amministratore passi il turno alla tua alleanza.
-  max_reached: La tua alleanza ha raggiunto il numero massimo di quadrati consentiti in questa sessione.
-  done: 'Selezione terminata: nessuno può più scegliere altri quadrati.'
+  waiting: Attendi che l'Amministratore assegni il turno alla tua alleanza.
+  max_reached: La tua alleanza ha raggiunto il numero massimo di caselle consentite in questa sessione.
+  done: 'La selezione è terminata: nessuno può più scegliere altre caselle.'
 api_sheets:
   no_tabs: Nessuna scheda trovata nel foglio. Controlla che il link apra direttamente il foglio di calcolo.
   tabs_too_few: Meno di 2 schede corrispondono a quel pattern. Controllalo rispetto ai nomi delle schede (# è un numero qualsiasi, * è qualsiasi cosa).
