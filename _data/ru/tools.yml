@@ -1149,16 +1149,9 @@ map_planner:
   season_2: Сезон 2
   session_region: Совместное планирование
   session_start: Планировать вместе
-  session_start_hint: Запустите сессию планирования, которую видят все участники этого Activity.
   session_title: Совместное планирование · {season}
-  session_by: Начато игроком {name}
-  session_end: Завершить сессию
-  session_end_confirm: Завершить сессию планирования для всех? Доска будет удалена.
-  session_failed: Не удалось подключиться к сессии. Повторная попытка...
   session_paused: Приостановлено из-за вашего отсутствия.
   session_resume: Продолжить
-  session_started: Сессия планирования запущена.
-  session_ended: Сессия планирования завершена.
   session_taken: Этот сектор уже занят. Выберите свободный.
   session_not_your_turn: Сейчас очередь {tag}.
   session_mode: Способ выбора
@@ -1172,10 +1165,8 @@ map_planner:
   session_timer_off: Без таймера
   session_seconds: "{n} секунд"
   session_minutes: "{n} мин"
-  session_start_now: Начать сессию
   session_apply: Сохранить правила
   session_cancel: Отмена
-  session_rules_start_hint: Все участники Activity видят доску {season}. Раунды идут в порядке ранга NAP, одинаково каждый раунд; при выборе стюарда вы сами решаете, чья очередь.
   session_rules_hint: Новые правила вступают в силу со следующего хода. Уже выбранные сектора остаются.
   session_rules: Правила
   session_over: Все альянсы закончили выбор.
@@ -1214,11 +1205,9 @@ map_planner:
   session_steward: Стюард
   session_month_use: 'В этом месяце: использовано {n}% бесплатного лимита на совместное планирование.'
   session_month_full: Бесплатный лимит на совместное планирование в этом месяце исчерпан. Он обновится 1-го числа.
-  session_too_long: Сессия длится уже 3 часа и была остановлена. Стюард может завершить её и начать новую.
   no_changes: В вашем черновике плана нет изменений.
   proposal_title: Отправить предложение по территории
   proposal_title_s2: Отправить предложение по карте 2 сезона
-  session_proposal_note: Из сессии планирования в Activity Discord.
 proposals:
   title: Отправить предложение
   close: Закрыть

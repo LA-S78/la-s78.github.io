@@ -1,21 +1,27 @@
-// Planning the map together in the Discord Activity (owner, 2026-12-14; Season 2's map, step 5).
+// The planning board (owner, 2026-12-14; Season 2's map, steps 5 and 6,
+// docs/STANDING-BOARD-PLAN.md).
 //
-// Inside the Activity only: a Steward starts a session for everyone in that Activity, and
-// everyone's map shows the same board (the live map with the session's changes on top) until a
-// Steward ends it. The board lives on the server (api/_map_session.js); this page asks for it
-// every few seconds (Vercel can't keep a live connection open):
-//   - every 2.5 s while a session runs, every 10 s while none does;
-//   - who's here is sent and fetched every 20 s;
+// One board per season's map for the whole server (step 6a), open until a Steward closes it:
+// alliances in other time zones drop in, take their turn and leave. Shown in the Discord
+// Activity's Territory map, to R4s, R5s and Stewards only (the server refuses everyone else,
+// who see the regular maps). The board lives on the server (api/_map_session.js); this page
+// asks for it every few seconds (Vercel can't keep a live connection open):
+//   - every 2.5 s (5 s when it isn't this alliance's turn) while things happen, slowing step by
+//     step to once a minute while nothing changes;
+//   - who's here is sent and fetched every 2 minutes;
 //   - nothing while Discord is in the background, and nothing after 30 minutes without a tap
 //     or key (a "Carry on" button starts it again), so a forgotten Activity doesn't use up the
 //     free allowances.
-// The board is shown through js/map.js (showBoard / hideBoard), in Planner Mode's colours; this
-// device's own plan is left as it was and comes back when the session ends.
+// A turn whose time runs out moves on at the server when anyone next touches the board, so
+// nobody needs to be watching. The board is shown through js/map.js (showBoard / hideBoard),
+// in Planner Mode's colours; this device's own plan is left as it was and comes back when the
+// board closes.
 //
 // Picking (step 5b, owner): the alliances' R4/R5 tap unclaimed squares for their alliance, by
-// the session's rules (api/_map_session_turns.js): Rounds (NAP rank order, the same every
+// the board's rules (api/_map_session_turns.js): Rounds (NAP rank order, the same every
 // round), Free pick, or Steward's call; with picks per turn, a most squares per alliance and a
-// turn timer. Stewards set the rules, give or skip turns, and can change any square.
+// turn timer (minutes, or hours for alliances in other time zones). Stewards set the rules,
+// give or skip turns, and can change any square.
 
 import {
   showBoard,
@@ -43,13 +49,15 @@ const esc = (s) =>
 const ic = (name) => (window.uiIcon ? window.uiIcon(name, 'solo') : '');
 
 const OPEN_MS = 2500; // Stewards, and officers whose alliance may pick now
-const SLOW_MS = 5000; // everyone else while a session runs (owner: half the checks)
-const MAX_SESSION_MS = 3 * 60 * 60 * 1000; // a session stops after 3 hours (owner: the limits)
-const QUIET_MS = 10000;
-const HERE_MS = 20000;
+const SLOW_MS = 5000; // everyone else while a board is open (owner: half the checks)
+const QUIET_MS = 10000; // no board open
+const MAX_MS = 60000; // slowest: once a minute while nothing changes (step 6a)
+const SLOWER = 1.5; // each check that finds nothing new waits this much longer
+const HERE_MS = 120000;
 const IDLE_MS = 30 * 60 * 1000;
 const API = '/api/dashboard';
-const TIMERS = [0, 30, 60, 120, 180, 300, 600];
+// Minutes when planning together, hours when alliances take their turns across time zones
+const TIMERS = [0, 30, 60, 120, 180, 300, 600, 3600, 10800, 21600, 43200, 86400];
 
 const pass = () => {
   try {
@@ -66,13 +74,16 @@ const avatar = () => {
   }
 };
 
-const instance = (() => {
-  if (!document.documentElement.classList.contains('in-discord')) return '';
-  return new URLSearchParams(launchQuery()).get('instance_id') || '';
+// The Activity only, for now (step 6d brings the board to the website)
+const inActivity = (() => {
+  if (!document.documentElement.classList.contains('in-discord')) return false;
+  return Boolean(new URLSearchParams(launchQuery()).get('instance_id'));
 })();
 
 const state = {
-  fullFor: null, // the session this page opened fullscreen for (openFullscreen)
+  fullFor: null, // the board this page opened fullscreen for (openFullscreen)
+  season: 0, // the map the board is for (the page's season)
+  every: 0, // the wait before the next check (grows while nothing changes)
   rev: 0,
   board: null, // as the server sent it: { season, by, at, order, changes, turn, log }
   here: [],
@@ -84,7 +95,7 @@ const state = {
   lastHere: 0,
   lastInput: Date.now(),
   timer: null,
-  stopped: false, // not in this Activity, or no store: nothing more to ask
+  stopped: false, // not an R4, R5 or Steward, or no store: nothing more to ask
   paused: false, // away for 30 minutes
   failing: false,
   busy: false,
@@ -95,7 +106,7 @@ const state = {
   used: null, // this month's use of the store (Stewards, in the start form)
   cap: 0,
   full: false, // this month's allowance is used up: nothing more is asked
-  expired: false, // the session has run for 3 hours
+  draft: null, // the open form's choices, kept when opening fails
 };
 
 function container() {
@@ -110,7 +121,7 @@ async function api(method, body) {
     url += `?${new URLSearchParams(body)}`;
   } else {
     headers['Content-Type'] = 'application/json';
-    init.body = JSON.stringify({ ...body, instance });
+    init.body = JSON.stringify({ ...body, season: state.season });
   }
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
@@ -121,12 +132,12 @@ const squareName = (id) => getCityById(id)?.name || id;
 const turnState = () => state.board?.turn || null;
 
 /** The board as js/map.js shows it: { season, changes, canEdit, assign, tap }. */
-// A session opens in fullscreen (owner, 2026-12-14: an Activity is for the map, and the window's
-// size is anyone's guess), once per session and page, so the checks don't pull anyone back
-// into it. Someone who leaves fullscreen during a session stays out of it for that session,
-// on this tab (also after the Portal and back). Fullscreen opened here closes with the session.
+// A board opens in fullscreen (owner, 2026-12-14: an Activity is for the map, and the window's
+// size is anyone's guess), once per board and page, so the checks don't pull anyone back
+// into it. Someone who leaves fullscreen stays out of it for that board, on this tab (also
+// after the Portal and back). Fullscreen opened here closes with the board.
 const EXIT_KEY = 'map-session-left-fullscreen';
-const sessionId = () => (state.board ? `${instance}:${state.board.at}` : '');
+const sessionId = () => (state.board ? `s${state.board.season}:${state.board.at}` : '');
 function leftFullscreen() {
   try {
     return sessionStorage.getItem(EXIT_KEY) === sessionId();
@@ -186,7 +197,7 @@ async function assign(square, tag) {
 function failed(square, r) {
   if (square) delete state.pending[square];
   state.rev = -1; // the board again on the next check
-  window.siteDialog?.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+  window.siteDialog?.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
   applyBoard();
 }
 
@@ -266,8 +277,8 @@ async function pick(square) {
 
 async function stewardAction(action, body = {}) {
   const r = await api('POST', { action, ...body }).catch(() => null);
-  if (!r?.ok && action !== 'map-session-tick') {
-    window.siteDialog.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+  if (!r?.ok) {
+    window.siteDialog.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
     state.rev = -1;
   }
   schedule(0);
@@ -276,20 +287,15 @@ async function stewardAction(action, body = {}) {
 
 async function poll() {
   state.timer = null;
-  if (state.stopped || state.paused || state.full || state.expired) return;
+  if (state.stopped || state.paused || state.full) return;
   if (document.hidden || !pass()) return;
   if (Date.now() - state.lastInput > IDLE_MS && state.board) {
     state.paused = true;
     render();
     return;
   }
-  // A session stops after 3 hours (owner: limits); a Steward can still end it
-  if (state.board && Date.now() + state.clock - (state.board.at || Infinity) > MAX_SESSION_MS) {
-    state.expired = true;
-    render(true);
-    return;
-  }
-  const query = { 'map-session': 'poll', instance, rev: String(state.rev) };
+  const season = state.season;
+  const query = { 'map-session': 'poll', season: String(season), rev: String(state.rev) };
   if (state.wantUsage) {
     query.usage = '1';
     state.wantUsage = false;
@@ -305,8 +311,9 @@ async function poll() {
   } catch {
     r = null;
   }
+  if (season !== state.season) return; // the other season's map meanwhile: its own check
   if (r && (r.status === 401 || r.status === 403 || r.json?.code === 'no_store')) {
-    // Not signed in, not in this Activity (as Discord sees it), or not set up: nothing to show
+    // Not signed in, not an R4, R5 or Steward, or not set up: the regular maps only
     state.stopped = true;
     state.board = null;
     applyBoard();
@@ -337,6 +344,7 @@ async function poll() {
       state.pollsSinceHere = 0;
       state.here = j.here || [];
     }
+    if ('board' in j || j.rev !== state.rev) state.every = 0; // something happened: quick again
     if ('board' in j) {
       const had = Boolean(state.board);
       state.board = j.board;
@@ -347,7 +355,7 @@ async function poll() {
       if (!j.board) state.pending = {};
       state.rev = j.rev;
       if (had !== Boolean(j.board)) {
-        announce(tm(j.board ? 'session_started' : 'session_ended'));
+        announce(tm(j.board ? 'board_opened' : 'board_closed'));
         if (j.board) state.lastHere = 0; // who's here at once
         state.setup = false;
       }
@@ -407,11 +415,21 @@ function busy() {
   return t.mode === 'free' || t.turn?.tag === state.me.tag;
 }
 
+/**
+ * The next check: soon while things happen, each check that finds nothing new waiting longer,
+ * up to a minute (step 6a: a board left open for days costs next to nothing while it's quiet).
+ */
 function schedule(ms) {
   clearTimeout(state.timer);
-  if (state.stopped || state.paused || state.full || state.expired) return;
-  const every = !state.board ? QUIET_MS : !state.lastHere ? 0 : busy() ? OPEN_MS : SLOW_MS;
-  state.timer = setTimeout(poll, ms ?? every);
+  if (state.stopped || state.paused || state.full) return;
+  if (ms === undefined) {
+    const base = !state.board ? QUIET_MS : busy() ? OPEN_MS : SLOW_MS;
+    state.every = state.every ? Math.min(MAX_MS, state.every * SLOWER) : base;
+    ms = state.board && !state.lastHere ? 0 : state.every;
+  } else {
+    state.every = 0; // asked for now (a pick, a Steward's change): quick again after
+  }
+  state.timer = setTimeout(poll, ms);
 }
 
 function announce(text) {
@@ -424,6 +442,7 @@ function formSettings(form) {
   const v = (name) => form.querySelector(`[name="ms-${name}"]`)?.value;
   return {
     mode: v('mode'),
+    from: v('from'),
     perTurn: Number(v('per-turn')) || 1,
     max: Number(v('max')) || 0,
     timer: Number(v('timer')) || 0,
@@ -431,14 +450,14 @@ function formSettings(form) {
 }
 
 async function start(form) {
-  const season = mapSeason();
-  const settings = formSettings(form);
+  const { from, ...settings } = formSettings(form);
+  state.draft = { ...settings, from }; // kept if opening fails, so the form isn't reset
   state.busy = true;
   render(true);
-  const r = await api('POST', { action: 'map-session-start', season, settings }).catch(() => null);
+  const r = await api('POST', { action: 'map-session-start', settings, from }).catch(() => null);
   state.busy = false;
   if (!r?.ok) {
-    window.siteDialog.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+    window.siteDialog.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
     state.rev = -1;
   } else {
     state.board = r.json.board;
@@ -452,19 +471,18 @@ async function start(form) {
 }
 
 async function end() {
-  const ok = await window.siteDialog.confirm(tm('session_end_confirm'), {
-    ok: tm('session_end'),
+  const ok = await window.siteDialog.confirm(tm('board_close_confirm'), {
+    ok: tm('board_close'),
     danger: true,
   });
   if (!ok) return;
   const r = await api('POST', { action: 'map-session-end' }).catch(() => null);
   if (!r?.ok) {
-    window.siteDialog.notice(r?.json?.error || tm('session_failed'), { tone: 'error' });
+    window.siteDialog.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
   } else {
     state.board = null;
     state.pending = {};
     state.rev = r.json.rev;
-    state.expired = false;
     applyBoard();
   }
   render(true);
@@ -484,14 +502,25 @@ const timerLabel = (sec) =>
     ? tm('session_timer_off')
     : sec < 60
       ? tm('session_seconds', { n: sec })
-      : tm('session_minutes', { n: sec / 60 });
+      : sec < 3600
+        ? tm('session_minutes', { n: sec / 60 })
+        : tm('session_hours', { n: sec / 3600 });
 
 /** The rules form: mode, picks per turn, most squares, turn timer. */
 function rulesForm(t, { starting }) {
-  const s = t || { mode: 'rounds', perTurn: 1, max: 0, timer: 120 };
+  const s = t || state.draft || { mode: 'rounds', perTurn: 1, max: 0, timer: 120 };
   const opt = (value, label, on) =>
     `<option value="${value}"${on ? ' selected' : ''}>${esc(label)}</option>`;
+  // Opening: from the live map, or carrying on from the last closed board's copy
+  const from = starting
+    ? `<label><span>${esc(tm('board_from'))}</span>
+      <select name="ms-from">
+        ${opt('live', tm('board_from_live'), s.from !== 'copy')}
+        ${opt('copy', tm('board_from_copy'), s.from === 'copy')}
+      </select></label>`
+    : '';
   return `<form class="map-session-rules" data-session-form="${starting ? 'start' : 'settings'}">
+    ${from}
     <label><span>${esc(tm('session_mode'))}</span>
       <select name="ms-mode">
         ${opt('rounds', tm('session_mode_rounds'), s.mode === 'rounds')}
@@ -505,10 +534,10 @@ function rulesForm(t, { starting }) {
     <label><span>${esc(tm('session_timer'))}</span>
       <select name="ms-timer">${TIMERS.map((sec) => opt(sec, timerLabel(sec), sec === s.timer)).join('')}</select></label>
     <div class="map-session-rules-buttons">
-      <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'session_start_now' : 'session_apply'))}</button>
+      <button type="submit" class="draft-btn map-session-go"${state.busy ? ' disabled' : ''}>${esc(tm(starting ? 'board_open_now' : 'session_apply'))}</button>
       <button type="button" class="draft-btn" data-session="cancel">${esc(tm('session_cancel'))}</button>
     </div>
-    <p class="map-session-hint">${esc(tm(starting ? 'session_rules_start_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
+    <p class="map-session-hint">${esc(tm(starting ? 'board_rules_open_hint' : 'session_rules_hint', { season: tm(`season_${mapSeason()}`) }))}</p>
     ${starting && state.used !== null && state.cap ? `<p class="map-session-hint map-session-use">${esc(tm('session_month_use', { n: Math.min(100, Math.round((state.used / state.cap) * 100)) }))}</p>` : ''}
   </form>`;
 }
@@ -528,7 +557,11 @@ function countdown(t) {
   const deadline = t?.turn?.deadline;
   if (!deadline) return '';
   const left = Math.max(0, Math.ceil((deadline - (Date.now() + state.clock)) / 1000));
-  return `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+  const two = (n) => String(n).padStart(2, '0');
+  // Long turns: hours too (23:59:59)
+  if (left >= 3600)
+    return `${Math.floor(left / 3600)}:${two(Math.floor(left / 60) % 60)}:${two(left % 60)}`;
+  return `${Math.floor(left / 60)}:${two(left % 60)}`;
 }
 
 /** Whose turn it is, in words. */
@@ -595,7 +628,7 @@ function render(force = false) {
   } else if (!b) {
     html = state.setup
       ? rulesForm(null, { starting: true })
-      : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('session_start_hint'))}</span></div>`;
+      : `<div class="map-session-row"><button type="button" class="draft-btn map-session-start" data-session="start"${state.busy ? ' disabled' : ''}>${ic('users')}<span>${esc(tm('session_start'))}</span></button><span class="map-session-hint">${esc(tm('board_open_hint'))}</span></div>`;
   } else {
     // Who's here: a count that opens the list (owner: the faces' initials said nothing)
     const people = state.here.length
@@ -630,16 +663,14 @@ function render(force = false) {
       state.me.officer &&
       (t.mode === 'free' || t.turn?.tag === state.me.tag);
     const season = tm(`season_${b.season}`);
-    const about = `${tm('session_title', { season })} · ${tm('session_by', { name: b.by?.name || '' })}`;
+    const about = `${tm('session_title', { season })} · ${tm('board_by', { name: b.by?.name || '' })}`;
     const note = state.full
       ? tm('session_month_full')
-      : state.expired
-        ? tm('session_too_long')
-        : state.paused
-          ? tm('session_paused')
-          : state.failing
-            ? tm('session_failed')
-            : '';
+      : state.paused
+        ? tm('session_paused')
+        : state.failing
+          ? tm('board_failed')
+          : '';
     // Two rows (owner, 2026-12-14: room for the map): whose turn it is, with the Steward's
     // buttons; then the alliances, who's here and what happened
     html = `<div class="map-session-row map-session-turn${mineNow ? ' is-mine' : ''}">
@@ -653,7 +684,7 @@ function render(force = false) {
               t?.paused
                 ? `<button type="button" class="draft-btn map-session-icon-btn is-on" data-session="hold-off" title="${esc(tm('session_hold_off_help'))}">${ic('play')}<span>${esc(tm('session_hold_off'))}</span></button>`
                 : `<button type="button" class="draft-btn map-session-icon-btn" data-session="hold" title="${esc(tm('session_hold_help'))}">${ic('pause')}<span>${esc(tm('session_hold'))}</span></button>`
-            }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('session_end'))}">${ic('cross')}<span>${esc(tm('session_end'))}</span></button></span>`
+            }${t?.turn ? `<button type="button" class="draft-btn" data-session="skip">${esc(tm('session_skip'))}</button>` : ''}<button type="button" class="draft-btn" data-session="rules" aria-expanded="${state.setup}">${esc(tm('session_rules'))}</button><button type="button" class="draft-btn map-session-end" data-session="end" title="${esc(tm('board_close'))}">${ic('cross')}<span>${esc(tm('board_close'))}</span></button></span>`
           : ''
       }
     </div>
@@ -724,33 +755,62 @@ async function onSubmit(e) {
   await stewardAction('map-session-settings', { settings });
 }
 
-/** Every second: the countdown, and a turn whose time is up passed on (once per deadline). */
+/**
+ * Every second: the countdown, and a check soon after a turn's time is up (the server passes
+ * it on when touched; once per deadline).
+ */
 function tick() {
   const t = turnState();
   const el = container()?.querySelector('.map-session-timer');
   if (el) el.textContent = countdown(t);
   const deadline = t?.turn?.deadline;
-  if (!deadline || state.tickedFor === deadline || state.stopped || document.hidden) return;
+  if (!deadline || t.paused || state.tickedFor === deadline || state.stopped || document.hidden)
+    return;
   if (Date.now() + state.clock > deadline + 500) {
     state.tickedFor = deadline;
-    // Spread out a little: the first page to say so passes the turn on, the rest change nothing
-    setTimeout(() => stewardAction('map-session-tick'), Math.random() * 1500);
+    // Spread out a little: the first page's check passes the turn on, the rest read it
+    schedule(Math.random() * 1500);
   }
 }
 
+/** The page shows the other season's map: that season's board, if one is open. */
+function followSeason() {
+  const season = mapSeason() === 2 ? 2 : 1;
+  if (season === state.season) return;
+  state.season = season;
+  state.board = null;
+  state.pending = {};
+  state.rev = -1;
+  state.setup = false;
+  state.lastHere = 0;
+  state.here = [];
+  applyBoard();
+  schedule(0);
+}
+
+/**
+ * Someone tapped or typed: they're here, so checks are quick again (a board left alone slows
+ * to once a minute; whoever comes back to it sees changes within seconds).
+ */
+function awake() {
+  state.lastInput = Date.now();
+  if (state.timer && state.every > SLOW_MS * 2) schedule(SLOW_MS);
+}
+
 function init() {
-  if (!instance || !container() || !pass()) return;
+  if (!inActivity || !container() || !pass()) return;
+  state.season = mapSeason() === 2 ? 2 : 1;
   for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) {
-    document.addEventListener(type, () => (state.lastInput = Date.now()), {
-      passive: true,
-      capture: true,
-    });
+    document.addEventListener(type, awake, { passive: true, capture: true });
   }
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && !state.timer) schedule(0);
   });
   // The other season's map, drawn afresh in the same box: the bar goes back in
-  document.addEventListener('map:restart', () => render(true));
+  document.addEventListener('map:restart', () => {
+    followSeason();
+    render(true);
+  });
   // Session / Live / My plan (js/map.js): the card's Pick button only on the session's board
   document.addEventListener('map:board-look', () => cardAction());
   setInterval(tick, 1000);

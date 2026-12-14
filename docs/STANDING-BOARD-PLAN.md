@@ -1,6 +1,6 @@
 # Plan: a standing planning board for each server
 
-Status: **agreed (owner, 2026-12-14), not started.** Step 6 of Season 2's map, after planning
+Status: **agreed (owner, 2026-12-14); 6a done, 6b (Ably) next.** Step 6 of Season 2's map, after planning
 sessions (step 5, `docs/DECISIONS.md`). The owner's answers are under "Decisions" at the end.
 
 ## Why
@@ -165,7 +165,7 @@ more here than the library's size.
 
 1. **Replace sessions** with the standing board.
 2. **R4s, R5s and Stewards** see the board; members see only the regular maps.
-3. **The service:** Ably recommended (above), to be confirmed by the owner.
+3. **The service:** Ably (owner, 2026-12-14).
 4. **Turn pings** go to one channel on the NAP Discord server, mentioning the alliance.
 5. **The board stays open until a Steward closes it,** and stays after Submit Plan, so a rejected
    proposal doesn't wipe the work.
