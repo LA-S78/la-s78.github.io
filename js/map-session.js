@@ -29,6 +29,8 @@ import {
   holdSquare,
   heldTerritory,
   boardLooking,
+  toggleFullscreen,
+  mapFullscreen,
 } from './map.js';
 import { launchQuery } from './activity-frame.js';
 
@@ -70,6 +72,7 @@ const instance = (() => {
 })();
 
 const state = {
+  fullFor: null, // the session this page opened fullscreen for (openFullscreen)
   rev: 0,
   board: null, // as the server sent it: { season, by, at, order, changes, turn, log }
   here: [],
@@ -118,9 +121,46 @@ const squareName = (id) => getCityById(id)?.name || id;
 const turnState = () => state.board?.turn || null;
 
 /** The board as js/map.js shows it: { season, changes, canEdit, assign, tap }. */
+// A session opens in fullscreen (owner, 2026-12-14: an Activity is for the map, and the window's
+// size is anyone's guess), once per session and page, so the checks don't pull anyone back
+// into it. Someone who leaves fullscreen during a session stays out of it for that session,
+// on this tab (also after the Portal and back). Fullscreen opened here closes with the session.
+const EXIT_KEY = 'map-session-left-fullscreen';
+const sessionId = () => (state.board ? `${instance}:${state.board.at}` : '');
+function leftFullscreen() {
+  try {
+    return sessionStorage.getItem(EXIT_KEY) === sessionId();
+  } catch {
+    return false;
+  }
+}
+function openFullscreen() {
+  const id = sessionId();
+  if (!id || state.fullFor === id) return;
+  state.fullFor = id;
+  if (!leftFullscreen() && !mapFullscreen()) toggleFullscreen();
+}
+function closeOwnFullscreen() {
+  if (state.fullFor && mapFullscreen()) toggleFullscreen();
+  state.fullFor = null;
+}
+document.addEventListener('map:fullscreen', (e) => {
+  const id = sessionId();
+  if (!id || state.fullFor !== id) return;
+  try {
+    if (e.detail?.on) sessionStorage.removeItem(EXIT_KEY);
+    else sessionStorage.setItem(EXIT_KEY, id);
+  } catch {
+    // storage refused: this page only
+  }
+});
+
 function applyBoard() {
   if (!state.board) {
-    if (boardShown()) hideBoard();
+    if (boardShown()) {
+      hideBoard();
+      closeOwnFullscreen();
+    }
     return;
   }
   const changes = {};
@@ -129,6 +169,7 @@ function applyBoard() {
   // sent: the Steward sent the board as a proposal (js/map.js Submit Plan): in the log for all
   const sent = (n) => stewardAction('map-session-sent', { n });
   showBoard({ season: state.board.season, changes, canEdit: state.steward, assign, tap, sent });
+  openFullscreen();
   // The chosen square again, in its new colour and owner
   const held = heldTerritory();
   if (held) holdSquare(held);

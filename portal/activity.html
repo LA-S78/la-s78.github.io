@@ -29,10 +29,18 @@ strings: [activity, calendar]
            aria-label="{{ 'activity.search' | t }}" placeholder="{{ 'activity.search' | t }}">
   </div>
 
+  <!-- On a phone one view at a time (tap to switch); on a wider window both side by side -->
   <button type="button" class="act-cap" id="act-cap" hidden>
-    <span class="act-cap-label" id="act-cap-label"></span>
-    <span class="act-cap-who" id="act-cap-who"></span>
-    <span class="act-cap-when" id="act-cap-when"></span>
+    <span class="act-cap-view">
+      <span class="act-cap-label" id="act-cap-label"></span>
+      <span class="act-cap-who" id="act-cap-who"></span>
+      <span class="act-cap-when" id="act-cap-when"></span>
+    </span>
+    <span class="act-cap-view act-cap-other" id="act-cap-other" hidden>
+      <span class="act-cap-label" id="act-cap-label-2"></span>
+      <span class="act-cap-who" id="act-cap-who-2"></span>
+      <span class="act-cap-when" id="act-cap-when-2"></span>
+    </span>
     <span class="act-cap-dots" id="act-cap-dots" aria-hidden="true"></span>
   </button>
 

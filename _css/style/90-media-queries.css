@@ -125,10 +125,22 @@
     margin-bottom: 1.5rem !important; 
   }
 
+  /* A planning session's bar: the box has no gap here (the phones' 8px), so it sat on the
+     toolbar (owner, 2026-12-14); the same space as between the toolbar and the map's edge */
+  #map-container.is-fullscreen .map-session {
+    margin-bottom: 10px;
+    width: 100%; /* as wide as the toolbar under it */
+    max-width: 1200px;
+  }
+
   #map-container.is-fullscreen .game-map {
     flex: 1 1 auto !important;
     overflow: hidden !important;
     align-items: center !important;
+    /* Inside the fullscreen box's side padding: at the window's full width (100vw, the
+       phones' rule) it ran past the right edge, and the zoom buttons in its corner with it */
+    width: 100%;
+    max-width: 100%;
   }
 
   #map-container.is-fullscreen .game-map svg {

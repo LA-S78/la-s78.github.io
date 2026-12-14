@@ -144,9 +144,10 @@ html.in-discord-mobile body.map-fullscreen-active #map-container.is-fullscreen .
    season's name (in the map's own switch) and the toolbar's words left out, its buttons as
    their icons, Session / Live / My plan / Alliance plan side by side */
 @media (max-height: 520px) {
-  #map-container.is-fullscreen.in-session .map-session {
+  body.map-fullscreen-active #map-container.is-fullscreen.in-session .map-session {
     padding-top: 2px;
     padding-bottom: 2px;
+    margin-bottom: 4px; /* less than a computer's 10px (90-media-queries.css): height is short */
   }
 
   /* The turn and the order on one line when they fit (a Steward's buttons can push the

@@ -91,11 +91,14 @@ const cap = document.getElementById('act-cap');
 let capViews = [];
 let capShown = 0;
 
-function drawCap() {
-  const v = capViews[capShown];
-  if (!v) return;
-  document.getElementById('act-cap-label').textContent = t(v.label);
-  const who = document.getElementById('act-cap-who');
+// A window this wide shows both views side by side (owner report, 2026-12-14: on a computer
+// the card was one short line across the whole width), so there's nothing to tap
+const capWide = matchMedia('(min-width: 700px)');
+
+/** One view into the card's labels (suffix '' for the first, '-2' for the second); its words. */
+function fillCap(v, suffix) {
+  document.getElementById(`act-cap-label${suffix}`).textContent = t(v.label);
+  const who = document.getElementById(`act-cap-who${suffix}`);
   who.textContent = v.seat.tag
     ? `[${v.seat.tag}]`
     : v.noKing
@@ -103,17 +106,30 @@ function drawCap() {
       : t('calendar.rank', { rank: v.seat.seat });
   who.classList.toggle('ally-text', Boolean(v.seat.color));
   who.style.setProperty('--ally', v.seat.color || '');
-  document.getElementById('act-cap-when').textContent = t(v.when);
-  document.getElementById('act-cap-dots').innerHTML =
-    capViews.length > 1
-      ? capViews.map((_, i) => `<i${i === capShown ? ' class="on"' : ''}></i>`).join('')
-      : '';
-  cap.disabled = capViews.length < 2;
+  document.getElementById(`act-cap-when${suffix}`).textContent = t(v.when);
+  return `${t(v.label)}: ${who.textContent}. ${t(v.when)}.`;
+}
+
+function drawCap() {
+  const both = capWide.matches && capViews.length > 1;
+  if (both) capShown = 0;
+  const v = capViews[capShown];
+  if (!v) return;
+  const words = fillCap(v, '');
   const other = capViews[1 - capShown];
-  cap.setAttribute(
-    'aria-label',
-    `${t(v.label)}: ${who.textContent}. ${t(v.when)}.` + (other ? ` ${t(other.show)}` : ''),
-  );
+  document.getElementById('act-cap-other').hidden = !both;
+  if (both) {
+    cap.disabled = true;
+    document.getElementById('act-cap-dots').innerHTML = '';
+    cap.setAttribute('aria-label', `${words} ${fillCap(other, '-2')}`);
+  } else {
+    document.getElementById('act-cap-dots').innerHTML =
+      capViews.length > 1
+        ? capViews.map((_, i) => `<i${i === capShown ? ' class="on"' : ''}></i>`).join('')
+        : '';
+    cap.disabled = capViews.length < 2;
+    cap.setAttribute('aria-label', words + (other ? ` ${t(other.show)}` : ''));
+  }
   // The holder's banner, for this week's alliance (the one the calendar's card shows)
   import('/js/ally-pics.js')
     .then(({ showAllyPic }) => showAllyPic(cap, v.isThisWeek ? v.image : null))
@@ -181,6 +197,8 @@ async function loadCapitol() {
     cap.hidden = true;
   }
 }
+
+capWide.addEventListener('change', drawCap);
 
 cap.addEventListener('click', () => {
   if (capViews.length < 2) return;
