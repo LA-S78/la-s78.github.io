@@ -28,6 +28,7 @@ module PrecacheList
     '/images/screenshot-',   # only the browser's "Install app" screen uses them (site.webmanifest)
     '/images/events/',       # the calendar's event pictures: downloaded when the calendar shows them
     '/images/seasonal/',     # season art (_css/style/99-seasonal.css): only downloaded while its season runs
+    '/images/lantern/',      # Keep the Lantern Lit (WLO's game): the beacon and stickers, downloaded when shown
     '/reset.html'            # must always come from the network (it clears the saved copy)
   ].freeze
 

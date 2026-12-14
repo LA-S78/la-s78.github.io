@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **draft, for the owner to agree (2026-12-14).** A small game for WLO, first
+Status: **L1 built (2026-12-14): the game on the server and in Discord.** L2–L4 to come. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -166,6 +166,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
 1. **L1. The game on the server and in Discord.** The rules above, the bot's message with
    Stoke, Claim and My album, the private replies, XP and levels, and `/lantern`. Album as
    text at first.
+   *Built.* 11 stickers (`api/_lantern_stickers.js`): JJosh (R5, Relic, no picture yet: the
+   mock-up's was a placeholder), Rin, Scotty (R4, Epic), Kek, Aedan, Raph, Spartan (R4, Rare),
+   zaGoburin, Beerakless, Cha0s, Elka (R3, Uncommon). The rarities of the six new stickers and
+   Rin's rank are assumed, for the owner to confirm. With no Common stickers, the rarity roll is
+   renormalised over the rarities the set has. Discord sends buttons to the live site only, so
+   the game is played there; tests ran against a local copy of the store.
 2. **L2. The page.** The beacon and the album as the open book, in the site's style, in the
    Activity (a Lantern tile) and on the website (from the WLO alliance page).
 3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album

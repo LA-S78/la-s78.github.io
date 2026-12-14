@@ -1,0 +1,342 @@
+// api/_lantern.js
+// Keep the Lantern Lit (owner, 2026-12-14; docs/LANTERN-PLAN.md): WLO keeps a beacon lit
+// together. Its rules, and its state in the store (Upstash Redis, as the planning board).
+//
+// The rules, as agreed with the owner:
+//   - The beacon has a level, raised by everyone's stokes: level n → n+1 takes 10 × n stokes.
+//   - A player may stoke once per cooldown: 1 minute at level 1, ×1.5 a level, at most 4 hours.
+//   - Its oil goes from full to cold in 15 cooldowns, so the effort is the same at every level:
+//     one player stoking whenever they can about holds it; two or three bring it to 100%.
+//   - A stoke adds 8% (a relight from cold: 35%) and may shake loose a sticker: 28% at the
+//     4-hour cooldown, less while cooldowns are shorter (at least 2%). One drop waits at a
+//     time; the first to claim it keeps it.
+//   - Shiny: 5%, or 10% while the oil is at 90% or more.
+//   - XP: stoking 10 at the 4-hour cooldown, less while shorter (at least 1), a relight 25;
+//     stickers by rarity (Common 10 … Relic 165), Shiny ×2, a duplicate half.
+//   - Players' levels: level n → n+1 takes 100 + 50 × (n − 1) XP.
+// The oil isn't burned by a timer: it's worked out from when it was last measured, whenever
+// someone looks (as the board's turns).
+//
+// Store keys (ln:<live|dev|local>:…, apart from the board's ms:…):
+//   beacon     JSON { fuel, at, level, stokes, litSince, last, drop, lastClaim }; changed only
+//              through a compare-and-set script, so two stokes or claims at once can't both win
+//   cd:<uid>   a player's cooldown, expiring by itself
+//   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny)
+//   post       JSON { channel, message }: the game's message in Discord
+
+import { STICKERS } from './_lantern_stickers.js';
+import { store } from './_map_session.js';
+
+const MIN = 60 * 1000;
+export const MAX_COOLDOWN = 4 * 60 * MIN;
+export const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
+const RARITY_WEIGHT = { common: 50, uncommon: 25, rare: 15, epic: 7, relic: 3 };
+const RARITY_XP = { common: 10, uncommon: 20, rare: 35, epic: 70, relic: 165 };
+export const STOKE_FUEL = 8;
+export const RELIGHT_FUEL = 35;
+export const ROARING = 90;
+
+/** The cooldown between a player's stokes at a beacon level (ms). */
+export const cooldownMs = (level) =>
+  Math.min(MAX_COOLDOWN, Math.round(MIN * 1.5 ** (Math.max(1, level) - 1)));
+
+/** Oil lost per ms at a level: full to cold in 15 cooldowns. */
+export const burnPerMs = (level) => 100 / (15 * cooldownMs(level));
+
+/** The beacon's level after this many stokes in all (level n → n+1 takes 10 × n). */
+export function beaconLevel(stokes) {
+  let level = 1;
+  while (5 * (level + 1) * level <= stokes) level += 1;
+  return level;
+}
+
+/** Stokes needed in all to reach a level. */
+export const stokesFor = (level) => 5 * level * (level - 1);
+
+/** How much of the 4-hour cooldown this level's is (drops and stoke XP follow it). */
+const share = (level) => cooldownMs(level) / MAX_COOLDOWN;
+export const dropChance = (level) => Math.max(0.02, 0.28 * share(level));
+export const stokeXp = (level) => Math.max(1, Math.round(10 * share(level)));
+export const RELIGHT_XP = 25;
+
+/** XP for a sticker claimed: by rarity, Shiny ×2, a duplicate half. */
+export function stickerXp(rarity, { shiny = false, duplicate = false } = {}) {
+  let xp = RARITY_XP[rarity] || RARITY_XP.common;
+  if (shiny) xp *= 2;
+  if (duplicate) xp = Math.round(xp / 2);
+  return xp;
+}
+
+/** A player's level from their XP, and how far into it: { level, into, need }. */
+export function playerLevel(xp) {
+  let level = 1;
+  let rest = Math.max(0, Number(xp) || 0);
+  for (;;) {
+    const need = 100 + 50 * (level - 1);
+    if (rest < need) return { level, into: rest, need };
+    rest -= need;
+    level += 1;
+  }
+}
+
+/** A new beacon: cold, level 1. */
+export const newBeacon = () => ({
+  fuel: 0,
+  at: 0,
+  level: 1,
+  stokes: 0,
+  litSince: null,
+  last: null,
+  drop: null,
+  lastClaim: null,
+});
+
+/** The oil now (it burns down from when it was last measured). */
+export function fuelAt(b, now) {
+  if (!b || !b.fuel) return 0;
+  return Math.max(0, b.fuel - Math.max(0, now - b.at) * burnPerMs(b.level));
+}
+
+/** When the beacon goes cold, burning as it is (ms), or null if it's cold already. */
+export function coldAt(b, now) {
+  const fuel = fuelAt(b, now);
+  return fuel > 0 ? now + fuel / burnPerMs(b.level) : null;
+}
+
+/** roaring (90%+), steady (40%+), smoldering, or cold. */
+export function beaconState(fuel) {
+  if (fuel <= 0) return 'cold';
+  if (fuel < 40) return 'smoldering';
+  if (fuel < ROARING) return 'steady';
+  return 'roaring';
+}
+
+/** A sticker by rarity, among the rarities the set has (their odds kept in proportion). */
+export function rollSticker(rand = Math.random, stickers = STICKERS) {
+  const present = RARITIES.filter((r) => stickers.some((s) => s.rarity === r));
+  const total = present.reduce((n, r) => n + RARITY_WEIGHT[r], 0);
+  let roll = rand() * total;
+  let rarity = present[present.length - 1];
+  for (const r of present) {
+    roll -= RARITY_WEIGHT[r];
+    if (roll < 0) {
+      rarity = r;
+      break;
+    }
+  }
+  const pool = stickers.filter((s) => s.rarity === rarity);
+  return pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
+}
+
+/**
+ * A stoke (pure): the beacon after it, and what happened. `rand` gives numbers in [0, 1) for
+ * the drop, the sticker and Shiny, in that order.
+ */
+export function applyStoke(b0, { now, name, rand = Math.random }) {
+  const b = { ...newBeacon(), ...(b0 || {}) };
+  const before = fuelAt(b, now);
+  const relit = before <= 0;
+  const levelBefore = b.level;
+  const fuel = relit ? RELIGHT_FUEL : Math.min(100, before + STOKE_FUEL);
+  const stokes = b.stokes + 1;
+  const level = beaconLevel(stokes);
+  let drop = b.drop;
+  let dropped = null;
+  if (!drop && rand() < dropChance(levelBefore)) {
+    const sticker = rollSticker(rand);
+    const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05);
+    drop = { sticker: sticker.id, shiny, at: now };
+    dropped = drop;
+  }
+  return {
+    beacon: {
+      ...b,
+      fuel,
+      at: now,
+      level,
+      stokes,
+      litSince: relit ? now : b.litSince || now,
+      last: { name, at: now },
+      drop,
+    },
+    relit,
+    fuel,
+    added: Math.round(fuel - before),
+    levelUp: level > levelBefore ? level : 0,
+    cooldown: cooldownMs(levelBefore),
+    xp: relit ? RELIGHT_XP : stokeXp(levelBefore),
+    dropped,
+  };
+}
+
+/** A claim (pure): the beacon without its drop, or null when there's none to claim. */
+export function applyClaim(b0, { now, name }) {
+  const b = { ...newBeacon(), ...(b0 || {}) };
+  if (!b.drop) return null;
+  const drop = b.drop;
+  // The oil as it is now, so the beacon reads the same after (a claim isn't a stoke)
+  const fuel = fuelAt(b, now);
+  return {
+    beacon: {
+      ...b,
+      fuel,
+      at: now,
+      drop: null,
+      lastClaim: { name, sticker: drop.sticker, shiny: drop.shiny, at: now },
+    },
+    drop,
+  };
+}
+
+// --- The store ---
+
+/** The start of every key: the deployment, so the test site never touches live's game. */
+export function lanternPrefix(env = process.env) {
+  if (env.VERCEL_ENV === 'production') return 'ln:live:';
+  if (env.VERCEL_ENV === 'preview') return 'ln:dev:';
+  return 'ln:local:';
+}
+
+// Saves the beacon only if it's unchanged since it was read (KEYS[1], ARGV[1]: '' = none),
+// and, for a stoke, only if the player's cooldown (KEYS[2]) isn't running: it starts it
+// (ARGV[3] ms). 1: saved; 0: changed meanwhile (read again); -1: on cooldown.
+const SAVE_SCRIPT = `
+local cur = redis.call('GET', KEYS[1])
+if (cur or '') ~= ARGV[1] then return 0 end
+if ARGV[3] ~= '' then
+  if not redis.call('SET', KEYS[2], '1', 'NX', 'PX', ARGV[3]) then return -1 end
+end
+redis.call('SET', KEYS[1], ARGV[2])
+return 1`;
+
+// Saves that meet another one try again after a short random pause, for up to this long (well
+// within the 3 seconds Discord gives a button's answer)
+const BUSY_MS = 1500;
+const pause = () => new Promise((done) => setTimeout(done, 15 + Math.random() * 60));
+
+const keys = (env, uid = '') => {
+  const p = lanternPrefix(env);
+  return { beacon: `${p}beacon`, cd: `${p}cd:${uid}`, player: `${p}p:${uid}`, post: `${p}post` };
+};
+const parse = (raw) => {
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+
+/** The beacon as stored (or a new one), with the raw text for a compare-and-set. */
+export async function readBeacon({ env = process.env } = {}) {
+  const k = keys(env);
+  const [raw] = await store([['GET', k.beacon]], { env });
+  return { raw: raw || '', beacon: { ...newBeacon(), ...(parse(raw) || {}) } };
+}
+
+/** A player's XP, level and stickers: { xp, level, into, need, stickers: { id: { n, shiny } } }. */
+export async function readPlayer(uid, { env = process.env } = {}) {
+  const [flat] = await store([['HGETALL', keys(env, uid).player]], { env });
+  const h = {};
+  for (let i = 0; i + 1 < (flat || []).length; i += 2) h[flat[i]] = flat[i + 1];
+  const stickers = {};
+  for (const s of STICKERS) {
+    const n = Number(h[`c:${s.id}`]) || 0;
+    if (n) stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
+  }
+  const xp = Number(h.xp) || 0;
+  return { xp, ...playerLevel(xp), stickers };
+}
+
+/**
+ * A player stokes. Returns { cooldownUntil } while their cooldown runs, else the stoke's
+ * outcome (applyStoke) with the player's XP after it ({ xpTotal, player }).
+ */
+export async function stoke({
+  uid,
+  name,
+  now = Date.now(),
+  rand = Math.random,
+  env = process.env,
+}) {
+  const k = keys(env, uid);
+  for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
+    const [raw, ttl] = await store(
+      [
+        ['GET', k.beacon],
+        ['PTTL', k.cd],
+      ],
+      { env },
+    );
+    if (Number(ttl) > 0) return { cooldownUntil: now + Number(ttl) };
+    const out = applyStoke(parse(raw), { now, name, rand });
+    const [saved] = await store(
+      [
+        [
+          'EVAL',
+          SAVE_SCRIPT,
+          2,
+          k.beacon,
+          k.cd,
+          raw || '',
+          JSON.stringify(out.beacon),
+          String(out.cooldown),
+        ],
+      ],
+      { env },
+    );
+    if (Number(saved) === -1) return { cooldownUntil: now + out.cooldown };
+    if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
+    const [xpTotal] = await store(
+      [
+        ['HINCRBY', k.player, 'xp', out.xp],
+        ['HSET', k.player, 'name', String(name).slice(0, 60)],
+      ],
+      { env },
+    );
+    return { ...out, xpTotal: Number(xpTotal), cooldownUntil: now + out.cooldown };
+  }
+  throw new Error('The beacon was too busy: try again.');
+}
+
+/**
+ * A player claims the waiting sticker: first come, first served. Returns { gone, lastClaim }
+ * when there's none (someone was quicker), else { sticker, shiny, duplicate, xp, xpTotal }.
+ */
+export async function claim({ uid, name, now = Date.now(), env = process.env }) {
+  const k = keys(env, uid);
+  for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
+    const [raw] = await store([['GET', k.beacon]], { env });
+    const out = applyClaim(parse(raw), { now, name });
+    if (!out) return { gone: true, lastClaim: parse(raw)?.lastClaim || null };
+    const [saved] = await store(
+      [['EVAL', SAVE_SCRIPT, 2, k.beacon, k.cd, raw || '', JSON.stringify(out.beacon), '']],
+      { env },
+    );
+    if (Number(saved) !== 1) continue;
+    const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
+    const [count] = await store([['HINCRBY', k.player, `c:${sticker.id}`, 1]], { env });
+    const duplicate = Number(count) > 1;
+    const xp = stickerXp(sticker.rarity, { shiny: out.drop.shiny, duplicate });
+    const cmds = [
+      ['HINCRBY', k.player, 'xp', xp],
+      ['HSET', k.player, 'name', String(name).slice(0, 60)],
+    ];
+    if (out.drop.shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
+    const [xpTotal] = await store(cmds, { env });
+    return { sticker, shiny: out.drop.shiny, duplicate, xp, xpTotal: Number(xpTotal) };
+  }
+  throw new Error('The beacon was too busy: try again.');
+}
+
+/** Where the game's message is in Discord ({ channel, message }), or null. */
+export async function readPost({ env = process.env } = {}) {
+  const [raw] = await store([['GET', keys(env).post]], { env });
+  return parse(raw);
+}
+
+export async function savePost(post, { env = process.env } = {}) {
+  await store([['SET', keys(env).post, JSON.stringify(post)]], { env });
+}
+
+/** Whether the game can run here (the store is set up). */
+export { storeConfig as lanternReady } from './_map_session.js';

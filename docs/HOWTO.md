@@ -474,6 +474,20 @@ board: close it at the end, and a test proposal is simply rejected.
 
 Note what looked wrong and on which device, with a screenshot if you can, for the next fixes.
 
+## Post Keep the Lantern Lit (WLO, once)
+
+The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
+
+1. In WLO's server, give the bot these permissions in "🗨️・general": View Channel, Send
+   Messages, Embed Links, Read Message History and Manage Messages (to pin the message).
+2. In that channel, an R5 or a Steward types `/lantern action:📌 Post the game in this channel`.
+   The bot posts the beacon with Stoke, Claim and My album, and pins it. Posting again moves
+   it (the old message is deleted).
+3. Anyone can type `/lantern` (or press My album) to see their own stickers, privately.
+
+Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
+(WebP, transparent, up to 480 px).
+
 ## The Last Asylum Tracker key
 
 The name checks (and, later, the Top 4 Might snapshots) read alliances from the Last
