@@ -404,11 +404,9 @@ bot_lantern:
   wlo_only: Keep the Lantern Lit wird auf dem Discord-Server von WLO gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
   failed: Etwas ist mit dem Signalfeuer schiefgelaufen. Versuche es in einem Moment erneut.
-  post_denied: Nur R5s und Stewards können die Spielnachricht posten.
   posted: Die Spielnachricht ist jetzt in diesem Kanal{pinned}. Alte Nachrichten wurden entfernt.
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  wipe_ask: Keep the Lantern Lit für alle zurücksetzen? Das Signalfeuer kehrt auf Stufe 1 zurück und wird kalt. Die XP, Aufkleber und Abklingzeiten aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist.
   btn_wipe: Alles löschen
   wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Signalfeuer startet wieder bei kalt.
   post_failed: Der Bot konnte hier nicht posten. Er benötigt Berechtigungen für Kanäle ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzupinnen).
@@ -597,9 +595,7 @@ bot_commands:
   map_long: Live-Gebietskarte von Last Asylum ansehen
   menu: LA-S78-Portal hier in Discord öffnen
   lantern: 'Halte die Laterne brennend: WLOs Beacon schüren und Aufkleber sammeln'
-  lantern_action: Leer lassen, um den Beacon zu sehen
   lantern_album: "📖 Mein Album"
-  lantern_post: "📌 Spiel in diesem Kanal posten (R5s und Stewards)"
   lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
   devupdate: Livedaten in die Daten der Testumgebung kopieren (nur Stewards; nur du siehst die Antwort)
   registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren

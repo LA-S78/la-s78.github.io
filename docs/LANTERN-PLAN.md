@@ -45,10 +45,10 @@ it). The owner also chose **rarity from might** and **rank as the sticker's type
 | | Rule | Why |
 |---|---|---|
 | A stoke | +12% oil; from cold, a relight gives +40% | Fewer stokes now (one per cooldown for all of WLO), so each counts for more |
-| The cooldown (shared) | 1 minute at beacon level 1, ×1.5 each level, at most 4 hours (reached at level 15) | Starts quick and lively; a few stokes a day once established |
+| The cooldown (shared) | 1 minute at beacon level 1, ×1.21 each level, 4 hours at level 30 (the top level) | Starts quick and lively; a few stokes a day once established. Was ×1.5 to 4 hours at level 15: slowed and spread over 30 levels (owner) |
 | Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
-| Oil burns down | full to cold in 20 cooldowns: 20 minutes at level 1, about 13 hours at level 10, 80 hours from level 15 | Tied to the cooldown, so the effort is the same at every level |
-| Beacon level | level *n* → *n*+1 takes 2*n*+3 stokes (5, 7, 9…) | One stoke per cooldown now, so far fewer stokes in all; level 15 after 252 |
+| Oil burns down | full to cold in 20 cooldowns: 20 minutes at level 1, about 2 hours at level 10, 12 hours at level 20, 80 hours at level 30 | Tied to the cooldown, so the effort is the same at every level |
+| Beacon level | level *n* → *n*+1 takes 2*n*+3 stokes (5, 7, 9…), up to level 30 | Level 15 after 252 stokes, level 30 after 957; with a stoke every time the cooldown opens, about 1 day to level 15 and 41 days to level 30 (in practice longer) |
 | Drop chance | 50% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15% | Fewer stokes, so each is more likely to drop something |
 | Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
 | Rarity | from might, worked out once a day (below) | Owner |
@@ -66,12 +66,13 @@ cooldown, it still creeps up. Nobody for 20 cooldowns: cold, and the next stoke 
 | Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
 |---|---|---|---|---|---|
 | 1 | 1 min | 20 min | 0 | 15% | 5 |
-| 5 | 5 min | 1.7 h | 32 | 15% | 5 |
-| 8 | 17 min | 5.7 h | 77 | 15% | 5 |
-| 10 | 38 min | 12.8 h | 117 | 15% | 6 |
-| 12 | 1.4 h | 28.8 h | 165 | 18% | 14 |
-| 14 | 3.2 h | 65 h | 221 | 40% | 32 |
-| 15 and up | 4 h | 80 h | 252 | 50% | 40 |
+| 5 | 2 min | 42 min | 32 | 15% | 5 |
+| 10 | 5.5 min | 1.8 h | 117 | 15% | 5 |
+| 15 | 14 min | 4.7 h | 252 | 15% | 5 |
+| 20 | 36 min | 12 h | 437 | 15% | 6 |
+| 25 | 1.6 h | 31 h | 672 | 19% | 16 |
+| 28 | 2.7 h | 55 h | 837 | 34% | 27 |
+| 30 (top) | 4 h | 80 h | 957 | 50% | 40 |
 
 ### Rarity from might, rank as type
 
@@ -100,10 +101,11 @@ can come later if wanted.
 ## Where it shows
 
 - **Discord, WLO's server:** one bot message in "🗨️・general" (owner), pinned. It's posted
-  by an R5 or Steward running `/lantern post` in the channel, so no channel ID is written in the
-  code, and moving it later is the same command elsewhere. A busy channel buries it, so
-  `/lantern` anywhere also gives the Stoke, Claim and Album buttons privately, and `/lantern
-  post` again moves the message to the bottom (removing the old one). It shows
+  with `/lantern` in the channel, so no channel ID is written in the code. The first post, and
+  moving it to another channel, is for R5s and Stewards; after that anyone can type `/lantern`
+  in the game's channel to bring a buried message back to the bottom (the old one is removed;
+  not within 2 minutes of the last time). Elsewhere, `/lantern` points players to the game's
+  channel (owner, 2026-12-14). It shows
   the beacon (its picture for the current state: roaring, steady, smoldering, cold), the oil, who
   stoked last and how long it has burned. Buttons:
   - **Stoke**
@@ -115,8 +117,9 @@ can come later if wanted.
   presser sees ("You claimed Scotty, Epic! +30 XP, level 4") are Discord's private
   ("ephemeral") replies in the channel. They're not DMs, which fail for anyone with DMs
   closed, and they keep the channel clean.
-- **`/lantern`:** your album and level, privately. For R5s and Stewards, also a way to post the
-  game's message in a channel.
+- **`/lantern`:** posts the game's message (above); `action:album`, your album and level,
+  privately; and for Stewards, four wipes for testing: the beacon, everyone's levels and XP,
+  everyone's stickers, or everything.
 - **The Activity:** a **Lantern** tile for WLO members, with the beacon (tap to stoke, tap a drop
   to claim) and the album as the open book.
 - **The website:** the same page, opened from the WLO alliance page, for WLO members signed in.

@@ -2010,7 +2010,6 @@ lantern:
   test_level_down: Livello faro −1
   test_level_up: Livello faro +1
   test_wipe: Ripristina il gioco di test
-  test_wipe_confirm: Ripristinare il gioco di test per tutti? Ogni album, XP e cooldown sul sito di test verranno cancellati.
   test_done: Modifica di test effettuata.
 activity:
   page_title: Portale Discord

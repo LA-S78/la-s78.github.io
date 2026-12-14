@@ -404,11 +404,9 @@ bot_lantern:
   wlo_only: Keep the Lantern Lit, WLO'nun Discord sunucusunda oynanır.
   not_ready: Fener henüz bu sitede kurulmadı.
   failed: İşaret ile ilgili bir sorun oluştu. Kısa süre sonra tekrar deneyin.
-  post_denied: Sadece R5'ler ve Sorumlular oyunun mesajını gönderebilir.
   posted: Oyunun mesajı artık bu kanalda{pinned}. Eski mesajlar kaldırıldı.
   posted_pinned: ", sabitlendi"
   wipe_denied: Sadece Sorumlular oyunu sıfırlayabilir.
-  wipe_ask: Keep the Lantern Lit'i herkes için sıfırlamak istiyor musunuz? İşaret 1. seviyeye ve soğuk duruma döner; her oyuncunun XP'si, çıkartmaları ve bekleme süresi silinir. Bu işlem geri alınamaz. Oyunun mesajı olduğu yerde kalır.
   btn_wipe: Her şeyi sıfırla
   wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve işaret tekrar soğuk durumdan başlıyor.
   post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüleme, Mesaj Gönderme, Bağlantı Yerleştirme ve Mesaj Geçmişini Okuma (ve sabitlemek için Mesajları Yönetme) izinlerine ihtiyaç duyar.
@@ -597,9 +595,7 @@ bot_commands:
   map_long: Canlı Last Asylum bölge haritasını görüntüle
   menu: LA-S78 portalını burada, Discord'da aç
   lantern: 'Feneri Yanık Tut: WLO''nun fenerini körükle ve etiket topla'
-  lantern_action: Feneri görmek için boş bırak
   lantern_album: "📖 Albümüm"
-  lantern_post: "📌 Oyunu bu kanalda paylaş (R5'ler ve Kâhyalar)"
   lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başla (Kâhyalar)"
   devupdate: Canlı verileri test sitesinin verilerine kopyala (Sadece Kâhyalar; yanıtı sadece sen görürsün)
   registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını eşitle

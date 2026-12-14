@@ -404,11 +404,9 @@ bot_lantern:
   wlo_only: Keep the Lantern Lit se juega en el servidor de Discord de WLO.
   not_ready: La Linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Intenta de nuevo en un momento.
-  post_denied: Solo R5 y Administradores pueden publicar el mensaje del juego.
   posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier mensaje antiguo fue eliminado.
   posted_pinned: ", fijado"
   wipe_denied: Solo los Administradores pueden reiniciar el juego.
-  wipe_ask: "¿Reiniciar Keep the Lantern Lit para todos? La baliza volverá al nivel 1 y estará fría, y se borrarán el XP, las pegatinas y el tiempo de espera de cada jugador. Esto no se puede deshacer. El mensaje del juego permanecerá donde está."
   btn_wipe: Reiniciar todo
   wiped: Reiniciado. Los álbumes de {players} jugadores fueron limpiados y la baliza comienza de nuevo desde cero.
   post_failed: El bot no pudo publicar aquí. Necesita Ver Canal, Enviar Mensajes, Insertar Enlaces y Leer Historial de Mensajes (y Gestionar Mensajes para fijarlo).
@@ -597,9 +595,7 @@ bot_commands:
   map_long: Ver el mapa de territorio en vivo de Last Asylum
   menu: Abrir el portal de LA-S78 aquí en Discord
   lantern: 'Keep the Lantern Lit: cargar la baliza de WLO y coleccionar pegatinas'
-  lantern_action: Dejar vacío para ver la baliza
   lantern_album: "📖 Mi álbum"
-  lantern_post: "📌 Publicar el juego en este canal (R5s y administradores)"
   lantern_wipe: "🧹 Reiniciar el juego y empezar de nuevo (administradores)"
   devupdate: Copiar los datos en vivo a los datos del sitio de prueba (solo administradores; solo tú ves la respuesta)
   registerbot: Registrar el servidor de la alianza o sincronizar comandos de barra

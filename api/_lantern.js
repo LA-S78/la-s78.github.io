@@ -4,10 +4,11 @@
 //
 // The rules, as agreed with the owner (the shared cooldown: 2026-12-14, after L3):
 //   - One cooldown for everyone: after a stoke, nobody can stoke until it's over (1 minute at
-//     level 1, ×1.5 a level, at most 4 hours), and then the first to press gets it. Nobody
-//     stokes twice in a row: the next stoke must be someone else's. A cold beacon can be
+//     level 1, about ×1.21 a level, 4 hours at level 30, the top), and then the first to press
+//     gets it. Nobody stokes twice in a row: the next stoke must be someone else's. A cold
+//     beacon can be
 //     relit by anyone, at any time (else one player could leave it stuck).
-//   - The beacon has a level, raised by stokes: level n → n+1 takes 2n + 3 stokes.
+//   - The beacon has a level, raised by stokes: level n → n+1 takes 2n + 3 stokes, up to 30.
 //   - Its oil goes from full to cold in 20 cooldowns. A stoke adds 12% (a relight 40%), so a
 //     stoke every other cooldown still gains a little, and every cooldown fills it in ~9.
 //   - A stoke may shake loose a sticker: 15%, rising to 50% at the 4-hour cooldown. One drop
@@ -51,9 +52,17 @@ export const RELIGHT_FUEL = 40;
 const BURN_COOLDOWNS = 20;
 export const ROARING = 90;
 
-/** The cooldown between stokes (anyone's) at a beacon level (ms). */
+/** The beacon's top level (owner, 2026-12-14: was 15, where the cooldown stopped growing). */
+export const MAX_LEVEL = 30;
+
+/**
+ * The cooldown between stokes (anyone's) at a beacon level (ms): 1 minute at level 1, 4 hours
+ * at level 30 (the top), growing by the same factor (~1.21) each level between.
+ */
 export const cooldownMs = (level) =>
-  Math.min(MAX_COOLDOWN, Math.round(MIN * 1.5 ** (Math.max(1, level) - 1)));
+  Math.round(
+    MIN * (MAX_COOLDOWN / MIN) ** ((Math.min(MAX_LEVEL, Math.max(1, level)) - 1) / (MAX_LEVEL - 1)),
+  );
 
 /** Oil lost per ms at a level: full to cold in 20 cooldowns. */
 export const burnPerMs = (level) => 100 / (BURN_COOLDOWNS * cooldownMs(level));
@@ -64,7 +73,7 @@ export const stokesFor = (level) => (Math.max(1, level) - 1) * (Math.max(1, leve
 /** The beacon's level after this many stokes in all. */
 export function beaconLevel(stokes) {
   let level = 1;
-  while (stokesFor(level + 1) <= stokes) level += 1;
+  while (level < MAX_LEVEL && stokesFor(level + 1) <= stokes) level += 1;
   return level;
 }
 
@@ -389,8 +398,27 @@ export async function savePost(post, { env = process.env } = {}) {
  * beacon, every player's XP and stickers, and the cooldowns. The message's place is kept, so
  * the same message just shows a new beacon. Returns how many players were cleared.
  */
-export async function wipe({ env = process.env } = {}) {
+/**
+ * Wipes, for testing (Stewards): `part` 'all' (the default: everything but where the message
+ * is), 'beacon' (back to level 1 and cold; players keep their XP and stickers), 'xp' (every
+ * player's level and XP; their stickers stay) or 'stickers' (every player's stickers; their
+ * XP stays). Returns how many players were touched.
+ */
+export const WIPE_PARTS = ['all', 'beacon', 'xp', 'stickers'];
+export async function wipe({ env = process.env, part = 'all' } = {}) {
+  if (!WIPE_PARTS.includes(part)) throw new Error(`Unknown wipe: ${part}`);
   const p = lanternPrefix(env);
+  if (part === 'beacon') {
+    await store([['DEL', `${p}beacon`]], { env });
+    return 0;
+  }
+  // The fields to clear from each player (all: the whole player)
+  const fields =
+    part === 'xp'
+      ? ['xp']
+      : part === 'stickers'
+        ? STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`])
+        : null;
   let cursor = '0';
   let players = 0;
   do {
@@ -398,9 +426,19 @@ export async function wipe({ env = process.env } = {}) {
       env,
     });
     cursor = String(next);
-    const doomed = (found || []).filter((key) => key !== `${p}post`);
-    players += doomed.filter((key) => key.startsWith(`${p}p:`)).length;
-    if (doomed.length) await store([['DEL', ...doomed]], { env });
+    const keys = found || [];
+    const people = keys.filter((key) => key.startsWith(`${p}p:`));
+    players += people.length;
+    if (fields) {
+      if (people.length)
+        await store(
+          people.map((key) => ['HDEL', key, ...fields]),
+          { env },
+        );
+    } else {
+      const doomed = keys.filter((key) => key !== `${p}post`);
+      if (doomed.length) await store([['DEL', ...doomed]], { env });
+    }
   } while (cursor !== '0');
   return players;
 }
@@ -506,7 +544,8 @@ export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:liv
 /**
  * A test change: 'drop' / 'drop-shiny' (a sticker waits), 'cooldown' (the shared cooldown
  * ends, and anyone may stoke, the last stoker too), 'oil' (set to `value`%, 0 = cold),
- * 'level-up' / 'level-down', 'rarity' (today's rarities worked out again now), 'wipe'.
+ * 'level-up' / 'level-down', 'rarity' (today's rarities worked out again now), 'wipe' (`value`:
+ * which part, as wipe()).
  * Plain saves: testing.
  */
 export async function testChange(
@@ -515,7 +554,8 @@ export async function testChange(
 ) {
   if (!testAllowed(env)) throw new Error('Not on the live site');
   const k = keys(env);
-  if (what === 'wipe') return { players: await wipe({ env }) };
+  if (what === 'wipe')
+    return { players: await wipe({ env, part: value || 'all' }), part: value || 'all' };
   if (what === 'rarity') {
     const { refreshRarities } = await import('./_lantern_rarity.js');
     return { rarity: await refreshRarities({ env, now, force: true, fetchMembers }) };
@@ -533,7 +573,7 @@ export async function testChange(
     if (fuel > 0 && b.fuel <= 0) b.litSince = now;
     b.fuel = fuel;
   } else if (what === 'level-up' || what === 'level-down') {
-    const level = Math.max(1, Math.min(30, b.level + (what === 'level-up' ? 1 : -1)));
+    const level = Math.max(1, Math.min(MAX_LEVEL, b.level + (what === 'level-up' ? 1 : -1)));
     b.level = level;
     b.stokes = stokesFor(level);
   } else throw new Error(`Unknown test: ${what}`);

@@ -2031,7 +2031,6 @@ lantern:
   test_level_down: Рівень маяка −1
   test_level_up: Рівень маяка +1
   test_wipe: Скинути тестову гру
-  test_wipe_confirm: Скинути тестову гру для всіх? Усі альбоми, XP та час відновлення на тестовому сайті будуть видалені.
   test_done: Тестові зміни внесено.
 activity:
   page_title: Портал Discord

@@ -2010,7 +2010,6 @@ lantern:
   test_level_down: Leuchtfeuer-Level −1
   test_level_up: Leuchtfeuer-Level +1
   test_wipe: Testspiel zurücksetzen
-  test_wipe_confirm: Das Testspiel für alle zurücksetzen? Jedes Album, alle XP und Cooldowns auf der Testseite werden gelöscht.
   test_done: Teständerung durchgeführt.
 activity:
   page_title: Discord-Portal

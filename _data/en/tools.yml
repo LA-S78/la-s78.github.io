@@ -2058,6 +2058,7 @@ lantern:
   brazier_label: "The brazier: {state}, {n}% oil. Tap to stoke."
   hint_shared: "One stoke every {every}, shared by everyone · {chance}% drop chance a stoke"
   fact_next: "Next level"
+  fact_next_top: "Top level"
   fact_next_value_one: "in {n} stoke"
   fact_next_value_other: "in {n} stokes"
   fact_cold: "Goes cold"
@@ -2110,7 +2111,13 @@ lantern:
   test_level_down: "Beacon level −1"
   test_level_up: "Beacon level +1"
   test_wipe: "Wipe the test game"
-  test_wipe_confirm: "Wipe the test game for everyone? Every album, XP and cooldown on the test site is cleared."
+  test_wipe_beacon: "Wipe the beacon"
+  test_wipe_xp: "Wipe levels and XP"
+  test_wipe_stickers: "Wipe stickers"
+  test_wipe_all_confirm: "Wipe the test game for everyone? Every album, level and XP on the test site is cleared, and the beacon goes back to level 1."
+  test_wipe_beacon_confirm: "Wipe the test beacon? It goes back to level 1 and cold. Players keep their levels, XP and stickers."
+  test_wipe_xp_confirm: "Wipe every test player's level and XP? Their stickers and the beacon stay."
+  test_wipe_stickers_confirm: "Wipe every test player's stickers? Their levels, XP and the beacon stay."
   test_done: "Test change made."
 
 activity:

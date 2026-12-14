@@ -2010,7 +2010,6 @@ lantern:
   test_level_down: Fener seviyesi −1
   test_level_up: Fener seviyesi +1
   test_wipe: Test oyununu sıfırla
-  test_wipe_confirm: Test oyunu herkes için sıfırlansın mı? Test sitesindeki tüm albümler, XP ve bekleme süreleri silinecektir.
   test_done: Test değişikliği yapıldı.
 activity:
   page_title: Discord Portalı

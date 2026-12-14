@@ -404,11 +404,9 @@ bot_lantern:
   wlo_only: Keep the Lantern Lit si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora configurata su questo sito.
   failed: Qualcosa è andato storto con il beacon. Riprova tra un momento.
-  post_denied: Solo R5 e Steward possono pubblicare il messaggio del gioco.
   posted: Il messaggio del gioco è ora in questo canale{pinned}. Eventuali messaggi precedenti sono stati rimossi.
   posted_pinned: ", fissato"
   wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il beacon torna al livello 1 e spento, e XP, adesivi e cooldown di ogni giocatore vengono cancellati. Questa operazione non può essere annullata. Il messaggio del gioco rimane dove si trova.
   btn_wipe: Resetta tutto
   wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il beacon riparte da spento.
   post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi la Cronologia dei Messaggi (e Gestisci Messaggi per fissarlo).
@@ -597,9 +595,7 @@ bot_commands:
   map_long: Visualizza la mappa del territorio Last Asylum in tempo reale
   menu: Apri il portale LA-S78 qui su Discord
   lantern: 'Mantieni la Lanterna accesa: alimenta il faro di WLO e colleziona adesivi'
-  lantern_action: Lascia vuoto per vedere il faro
   lantern_album: "📖 Il mio album"
-  lantern_post: "📌 Pubblica il gioco in questo canale (R5 e Steward)"
   lantern_wipe: "🧹 Resetta il gioco e ricomincia (Steward)"
   devupdate: Copia i dati live nei dati del sito di test (Solo Steward; solo tu vedi la risposta)
   registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
