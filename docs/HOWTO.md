@@ -351,6 +351,26 @@ straight from a command: the main servers get it when this change reaches `main`
 Discord commands workflow), alliance servers when a Steward runs `/registerbot` → Sync All
 Registered Servers. Without step 1, Discord answers `/menu` with "This interaction failed".
 
+## Set up planning together (once)
+
+Planning the map together in the Discord Activity keeps its sessions in a small store,
+**Upstash Redis**, added through Vercel (set up 2026-12-14):
+
+1. Vercel → the project → **Storage** → Marketplace → **Upstash for Redis** → plan **Free**,
+   region **Washington, D.C. (East)**, **Eviction off** (sessions expire by themselves; with
+   eviction on, a full store could wipe a session mid-way).
+2. **Connect** it to the project for **Production** and **Preview** (Preview is dev.la-s78.app),
+   with **Sensitive** on and the Connection Name **empty**, so the settings are
+   `KV_REST_API_URL` and `KV_REST_API_TOKEN` (`UPSTASH_REDIS_REST_URL` / `_TOKEN` work too).
+3. They reach the site on its next deployment.
+
+One database serves both sites: every key starts with `ms:live:` or `ms:dev:`, set by the
+deployment itself. The free plan has 500,000 commands a month (testing on dev counts too);
+new sessions stop at 420,000 (`MONTHLY_CAP` in `api/_map_session.js`). Use the store for map
+sessions only: the free plan allows one database.
+
+To use it: open the Territory map in the Activity as a Steward and press **Plan together**.
+
 ## The Last Asylum Tracker key
 
 The name checks (and, later, the Top 4 Might snapshots) read alliances from the Last
