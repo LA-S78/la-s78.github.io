@@ -393,7 +393,8 @@ session: its board is thrown away at the end, and a test proposal is simply reje
    R4s/R5s from different alliances and one member join it, at least one on a phone and one
    on a computer.
 2. Steward: **Plan together** → Rounds, 1 pick a turn, a 2-minute timer → **Start session**.
-   Everyone should see the bar within a few seconds, and "N here" should count them all.
+   Everyone should see the bar within a few seconds, with the map in fullscreen, and "N here"
+   should count them all. Someone who presses Exit should stay out of fullscreen.
 3. Each alliance picks a square on its turn; a member and other alliances can't. Try **Skip
    turn**, give a turn by tapping an alliance in the order, **Undo** and **Pause** / **Resume**.
 4. On a phone: turn it sideways, and try fullscreen both ways. Nothing should be hidden under

@@ -74,7 +74,15 @@
     var(--ally-pic) center / cover no-repeat,
     var(--pic-fade);
 }
-.act-cap.has-ally-pic > span {
+.act-cap-view {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.act-cap-view[hidden] {
+  display: none;
+}
+.act-cap.has-ally-pic .act-cap-view > span {
   text-shadow: 0 1px 3px color-mix(in srgb, var(--pic-fade) 95%, transparent);
 }
 .act-cap-label {
@@ -232,6 +240,63 @@
 .act-foot a {
   color: var(--accent-text, var(--accent-color));
 }
+/* A computer's window (owner report, 2026-12-14: the tiles were huge squares with a small icon,
+   and the Capitol card a short line across the whole width): the menu keeps to a readable
+   width; the Capitol card shows who holds it and who takes it next side by side; the tools
+   are cards with their icon beside the name and what each is for, as many to a row as fit */
+@media (min-width: 700px) {
+  .act-menu {
+    max-width: 1040px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .act-cap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 24px;
+    padding: 16px 20px;
+  }
+  .act-cap-other {
+    padding-left: 24px;
+    border-left: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
+  }
+  .act-cap-who {
+    font-size: 1.5rem;
+  }
+  .act-tiles {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .act-tool {
+    flex-direction: row;
+    justify-content: flex-start;
+    aspect-ratio: auto;
+    gap: 14px;
+    min-height: 76px;
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.95rem;
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+  .act-tool .ui-ic {
+    width: 28px;
+    height: 28px;
+  }
+  .act-tool-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .act-tool-sub {
+    display: block;
+    font-weight: normal;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .act-tool {
     transition: none;
