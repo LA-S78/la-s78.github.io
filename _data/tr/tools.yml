@@ -1944,13 +1944,13 @@ season_pauses:
   fix_by: "{name} tarafından"
   fix_no_weeks: Şu anda düzeltilebilecek gelecek hafta yok.
 lantern:
-  page_title: Meşaleyi Yakılı Tut
-  ribbon: "[{tag}] {set} · İşaret fişeği seviyesi {level}"
+  page_title: Feneri Yanık Tut
+  ribbon: "[{tag}] {set} · Fener seviyesi {level}"
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
-  wlo_only: Meşaleyi Yakılı Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
-  loading: Meşale yakılıyor…
-  load_failed: İşaret fişeğine ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  loading: Fener yakılıyor…
+  load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen kıvılcımlar
@@ -1992,7 +1992,7 @@ lantern:
   page_two: Sayfa II · Üyeler
   missing: "???"
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr

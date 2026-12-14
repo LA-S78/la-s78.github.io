@@ -2019,9 +2019,9 @@ lantern:
   owned_count: "×{n}"
   shiny_count: "{n} Блискучих"
   inspect_close: Закрити
-  inspect_have_one: У вас {n} копія
-  inspect_have_few: У вас {n} копії
-  inspect_have_other: У вас {n} копій
+  inspect_have_one: У вас є {n} копія
+  inspect_have_few: У вас є {n} копії
+  inspect_have_other: У вас є {n} копій
   rank_r5: Лідер альянсу (R5)
   test_title: Панель тестування
   test_note: 'Тільки для стюардів на тестовому сайті: зміни застосовуються до тестової гри для всіх користувачів. Ніколи не впливає на основний сайт.'

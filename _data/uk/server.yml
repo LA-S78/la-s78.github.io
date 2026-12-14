@@ -401,7 +401,7 @@ bot_lantern:
   album_title: Польовий журнал {name} · [{tag}] {set}
   album_summary: |-
     Рівень **{level}** · {into}/{need} XP
-    Зібрано **{have}/{total}** наклейок · **{shiny}** Shiny
+    Зібрано **{have}/{total}** наклейок · **{shiny}** Блискучих
   album_missing: "???"
   album_empty: 'Наклейок ще немає: підкиньте паливо в маяк і заберіть те, що випаде.'
   wlo_only: Keep the Lantern Lit можна грати на Discord-сервері WLO.

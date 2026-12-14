@@ -375,7 +375,7 @@ bot_lantern:
   btn_stoke: Cargar
   btn_claim: Reclamar
   btn_album: Mi álbum
-  btn_page: Abrir el diario
+  btn_page: Abrir diario
   rarity_common: Común
   rarity_uncommon: Poco común
   rarity_rare: Rara

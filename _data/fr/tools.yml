@@ -1983,7 +1983,7 @@ lantern:
   too_late: 'Trop tard : {name} l''a réclamé.'
   too_late_nobody: 'Trop tard : quelqu''un a été plus rapide.'
   level_up: Vous avez atteint le niveau {level} !
-  failed: Cela n'a pas fonctionné. Veuillez réessayer.
+  failed: Une erreur est survenue. Veuillez réessayer.
   my_level: Votre niveau
   my_xp: "{into}/{need} XP pour le niveau {next}"
   journal_title: "[{tag}] Journal de terrain · {set}"

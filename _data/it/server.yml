@@ -389,7 +389,7 @@ bot_lantern:
   relit: "🔥 Hai riacceso il beacon: {fuel}% olio. +{xp} XP."
   you_dropped: "✨ Un adesivo è uscito fuori! Reclamalo prima che lo faccia qualcun altro."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
-  claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: è un duplicato. +{xp} XP."
+  claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
   nothing_to_claim: Non ci sono adesivi in attesa al momento. Ravviva il beacon e potrebbe uscirne uno.
@@ -398,7 +398,7 @@ bot_lantern:
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Adesivi raccolti **{have}/{total}** · **{shiny}** Shiny
+    Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
   album_empty: 'Nessun adesivo ancora: ravviva il beacon e reclama ciò che esce.'
   wlo_only: Keep the Lantern Lit si gioca sul server Discord di WLO.

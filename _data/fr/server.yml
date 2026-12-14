@@ -117,7 +117,7 @@ map_session:
   waiting: Attendez que l'intendant donne la main à votre alliance.
   done: 'La sélection est terminée : plus personne ne peut choisir de cases.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit est le jeu de WLO : connectez-vous en tant que membre de WLO pour jouer.'
+  wlo_only: 'Keep the Lantern Lit est le jeu de WLO : connectez-vous en tant que membre WLO pour jouer.'
   not_ready: Le jeu n'est pas encore configuré sur ce site.
   unknown: Action inconnue.
   failed: La balise n'a pas pu être atteinte. Veuillez réessayer dans un instant.

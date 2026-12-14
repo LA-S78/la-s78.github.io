@@ -1953,7 +1953,7 @@ lantern:
   load_failed: Das Leuchtfeuer ist nicht erreichbar. Wir versuchen es in Kürze erneut.
   state_roaring: Lodernde Flamme
   state_steady: Stetige Flamme
-  state_smoldering: Glimmende Asche
+  state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
   roaring_bonus: Shiny-Chance ×2
   oil: "{n}% Öl"

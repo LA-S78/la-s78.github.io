@@ -375,7 +375,7 @@ bot_lantern:
   btn_stoke: Anheizen
   btn_claim: Beanspruchen
   btn_album: Mein Album
-  btn_page: Tagebuch öffnen
+  btn_page: Journal öffnen
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -395,7 +395,7 @@ bot_lantern:
   nothing_to_claim: Aktuell wartet kein Aufkleber. Heize das Signalfeuer an, dann könnte einer herausfallen.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldtagebuch · [{tag}] {set}"
+  album_title: "{name}s Feldjournal · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
     Gesammelt **{have}/{total}** Aufkleber · **{shiny}** Shiny

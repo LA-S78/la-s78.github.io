@@ -359,10 +359,10 @@ bot_map:
   season_2: Сезон 2
 bot_lantern:
   title: Keep the Lantern Lit · [{tag}]
-  state_roaring: Ревущее пламя
+  state_roaring: Яростное пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
-  state_cold: Холодный пепел
+  state_cold: Холодная зола
   oil: 'Масло: {bar} {n}%'
   next_level: Еще {n} подпиток до {level} уровня
   cold_at: Остынет {when}
