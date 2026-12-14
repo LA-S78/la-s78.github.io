@@ -191,19 +191,19 @@ pwa:
 identity:
   account: Tu cuenta
   sign_in: Iniciar sesión
-  signing_in: Iniciando sesión…
+  signing_in: Iniciando sesión...
   sign_in_failed: Error al iniciar sesión, inténtalo de nuevo
   sign_in_again: Iniciar sesión de nuevo
   refresh: Actualizar acceso
   sign_out: Cerrar sesión
-  force_update: Actualizar app
-  force_updating: Actualizando…
-  dashboard: Panel de Alianza
-  steward_tools: Herramientas de Steward
+  force_update: Actualizar aplicación
+  force_updating: Actualizando...
+  dashboard: Panel de la Alianza
+  steward_tools: Herramientas de administrador
   user_dashboard: Panel de usuario
   lantern: Mantén la linterna encendida
   close: Cerrar
-  role_steward: Steward
+  role_steward: Administrador
   role_r5: R5
   role_r4: R4
   role_officer: Oficial
@@ -213,10 +213,10 @@ identity:
   alliance_label: Alianza
   alliance_none: ninguna
   access_title: Tu acceso
-  access_view: Ver el mapa en vivo, horarios y clasificaciones
+  access_view: Ver el mapa en directo, horarios y clasificaciones
   access_draft: Redactar planes en Modo Planificador
-  access_join: Únete al servidor Discord de NAP para más acceso
-  access_ask_leader: Pide a tu R4 o R5 que envíen tus planes como propuestas
+  access_join: Únete al servidor NAP Discord para obtener más acceso
+  access_ask_leader: Pide a tu R4 o R5 que envíe tus planes como propuestas
   access_send: Enviar propuestas para el mapa, clasificaciones, lista negra y recompensas (5 al día)
   access_send_unlimited: Enviar propuestas sin límite diario
   access_approve: Aprobar o rechazar propuestas en Discord

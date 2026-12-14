@@ -127,6 +127,7 @@ api_lantern:
   not_ready: "The game isn't set up on this site yet."
   unknown: "Unknown action."
   failed: "The beacon couldn't be reached. Please try again in a moment."
+  test_denied: "The test panel is for Stewards on the test site only."
 api_sheets:
   no_tabs: "No tabs were found in that sheet. Check the link opens the spreadsheet itself."
   tabs_too_few: "Fewer than 2 tabs match that pattern. Check it against the tab names (# is any number, * is anything)."
@@ -394,8 +395,8 @@ bot_lantern:
   burning_since: "Burning since {when}"
   last: "Last stoked by **{name}** {when}"
   roaring_bonus: "Roaring: double Shiny odds!"
-  drop_waiting: "✨ A **{rarity}** sticker fluttered out of the embers! The first to claim it keeps it."
-  drop_waiting_shiny: "🌟 A **Shiny {rarity}** sticker fluttered out of the embers! The first to claim it keeps it."
+  drop_fell: "✨ A sticker fluttered out of the embers: **{rarity}**! The first to claim it keeps it."
+  drop_fell_shiny: "🌟 A **Shiny** sticker fluttered out of the embers: **{rarity}**! The first to claim it keeps it."
   footer: "Stoke it now and then to keep it lit. Stickers fall out of the embers."
   btn_stoke: "Stoke"
   btn_claim: "Claim"

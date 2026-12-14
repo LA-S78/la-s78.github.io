@@ -341,6 +341,10 @@
   font-family: var(--font-headers);
   letter-spacing: 0.05em;
 }
+/* Big enough to tap on a phone, whatever the site's small-screen button size */
+#ln-app .ln-stoke {
+  min-height: 46px;
+}
 .ln-stoke .ui-ic {
   width: 18px;
   height: 18px;
@@ -379,6 +383,49 @@
   color: var(--text-main);
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+/* The test panel (Stewards on the test site) */
+.ln-test {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  text-align: start;
+}
+.ln-test[hidden] {
+  display: none;
+}
+.ln-test summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.ln-test summary .ui-ic {
+  width: 16px;
+  height: 16px;
+}
+.ln-test-note {
+  margin: 8px 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-test-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.ln-test-row .btn {
+  flex: 1 1 auto;
+  min-height: 36px;
+  font-size: 0.82rem;
+}
+.ln-test-wipe {
+  color: #f87171;
+  border-color: color-mix(in srgb, #f87171 50%, var(--border-color));
 }
 
 /* The player's level */
