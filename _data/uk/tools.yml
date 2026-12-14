@@ -1011,7 +1011,7 @@ blacklist_planner:
   st_nothing: 'Усі дані були отримані протягом останньої години: оновлення не потрібне.'
   st_failed: 'Не вдалося завантажити дані стюарда: {error}'
 map_planner:
-  view: 'Вигляд:'
+  view: 'Перегляд:'
   zoom_in: Збільшити
   zoom_out: Зменшити
   zoom_reset: Показати всю карту
@@ -1020,20 +1020,20 @@ map_planner:
   members_loading: Завантаження ваших учасників...
   members_count: "{n} учасників [{tag}]"
   members_as_of: позиції станом на {time}
-  members_failed: 'Учасників не вдалося відобразити: {error}'
-  members_none: Жоден учасник не знайдений
+  members_failed: 'Не вдалося відобразити учасників: {error}'
+  members_none: Немає збігів
   member_coords: X {x} · Y {y}
   member_in: у {place}
   member_close: Закрити
-  game_might: Міць
+  game_might: Могутність
   game_kills: Вбивства
   game_alliance: Альянс
   game_sanctuary: Сховище
-  nap_toggle: Всі NAP гравці
+  nap_toggle: Всі гравці NAP
   nap_search: Знайти гравця (ім'я, ID або [TAG])...
-  nap_loading: Завантаження NAP гравців...
-  nap_refreshing: Оновлення кожного NAP альянсу через гру...
-  nap_count: "{n} гравців у {a} NAP альянсах"
+  nap_loading: Завантаження гравців NAP...
+  nap_refreshing: Опитування гри щодо кожного альянсу NAP...
+  nap_count: "{n} гравців у {a} альянсах NAP"
   nap_empty: 'Позиції ще не збережені: оновіть, щоб завантажити їх'
   nap_missing: 'Не завантажено: {tags}'
   nap_refresh: Оновити
@@ -1043,72 +1043,72 @@ map_planner:
   server_loading_unknown: Завантаження карти їхнього сервера...
   server_title: Сервер {server}
   server_title_unknown: Їхній сервер
-  server_player: "{name} за координатами X {x} · Y {y}"
+  server_player: "{name} на X {x} · Y {y}"
   server_members: "{n} учасників [{tag}] {name}"
   server_alone: 'Тільки {name}: їхній альянс не відображається'
   server_as_of: станом на {time}
-  server_lookups: Використано {used} з {max} пошуків альянсів сьогодні
+  server_lookups: Використано {used} з {max} перевірок альянсів сьогодні
   server_note_no_alliance: Вони не в альянсі.
-  server_note_alliance_not_found: Їхній альянс не знайдено на цьому сервері.
-  server_note_no_tracker: Пошук альянсів зараз недоступний.
-  server_note_lookups_used: 'Ліміт пошуку альянсів вичерпано: спробуйте завтра.'
+  server_note_alliance_not_found: Їхній альянс не знайдено на тому сервері.
+  server_note_no_tracker: Зараз неможливо перевірити альянси.
+  server_note_lookups_used: 'Ліміт перевірок альянсів на сьогодні вичерпано: спробуйте завтра.'
   server_note_alliance_unavailable: 'Трекер не відповів: їхній альянс не відображається.'
-  server_same_map: Хто володіє територією там — невідомо, тому карта показує рівні.
+  server_same_map: Хто володіє територією там невідомо, тому карта відображає рівні.
   server_back: Назад до нашої карти
-  spot_status: "{name} (у чорному списку) за координатами {x}, {y}"
+  spot_status: "{name} (в чорному списку) на {x}, {y}"
   spot_hide: Приховати
   server_failed: 'Карту їхнього сервера неможливо відобразити: {error}'
-  tag_ambiguous: "[{tag}] може означати більше ніж один альянс ({options}). Введіть тег точно, враховуючи великі літери."
+  tag_ambiguous: "[{tag}] може означати більше одного альянсу ({options}). Введіть тег точно, враховуючи регістр."
   levels: Рівні
   alliances: Альянси
   resources: Ресурси
   buff_summary: Зведення бафів
   toggle_buff_summary: Перемкнути зведення бафів
   close_buff_summary: Закрити зведення бафів
-  planner_mode: Режим планування
+  planner_mode: Режим планувальника
   override_label: 'Змінити на:'
-  override_placeholder: 'НАПРИКЛАД: WLO'
-  override_help: Введіть тег, щоб змінити призначення за кліком. Залиште порожнім, щоб перемикати по колу.
+  override_placeholder: НАПР. WLO
+  override_help: Введіть тег, щоб змінити призначення за кліком. Залиште порожнім, щоб циклічно перемикати.
   submit_plan: Відправити план
-  compare_label: Порівняти план з актуальною картою
+  compare_label: Порівняти план з поточною картою
   show_live: Наживо
   show_plan: Мій план
-  discard: Відхилити
-  discard_confirm: Відхилити ваші заплановані зміни ({n})? Цю дію не можна скасувати.
-  discard_ok: Відхилити план
+  discard: Відкинути
+  discard_confirm: Відкинути ваші заплановані зміни ({n})? Цю дію не можна скасувати.
+  discard_ok: Відкинути план
   share_plan: Поділитися планом
-  share_help: 'Посилання на цей план: воно відкривається з вашими змінами в режимі планування.'
-  share_copied: 'Посилання скопійовано: вставте його у Discord або повідомлення.'
+  share_help: 'Посилання на цей план: відкривається з вашими змінами у Режимі планувальника.'
+  share_copied: 'Посилання скопійовано: вставте його в Discord або повідомлення.'
   share_copy_prompt: Скопіювати посилання на план
-  share_loaded_one: Спільний план відкрито в режимі планування ({n} зміна).
-  share_loaded_few: Спільний план відкрито в режимі планування ({n} зміни).
-  share_loaded_other: Спільний план відкрито в режимі планування ({n} змін).
-  share_replace: Відкрити цей спільний план замість вашого? Ваш поточний план на цьому пристрої буде замінено.
+  share_loaded_one: Спільний план відкрито в Режимі планувальника ({n} зміна).
+  share_loaded_few: Спільний план відкрито в Режимі планувальника ({n} зміни).
+  share_loaded_other: Спільний план відкрито в Режимі планувальника ({n} змін).
+  share_replace: Відкрити цей спільний план замість вашого? Ваш власний план на цьому пристрої буде замінено.
   share_replace_ok: Відкрити спільний план
   share_nothing: Це посилання на план нічого не змінює на поточній карті.
-  share_invalid: Це посилання на план неможливо прочитати.
-  view_locked: Вимкніть режим планування, щоб змінити вигляд
-  plan_saved: Ваш план збережено ({n} змін). Увімкніть режим планування, щоб продовжити.
+  share_invalid: Не вдалося прочитати це посилання на план.
+  view_locked: Вимкніть Режим планувальника, щоб змінити вигляд
+  plan_saved: Ваш план збережено ({n} змін). Увімкніть Режим планувальника, щоб продовжити.
   fullscreen: На весь екран
-  toggle_fullscreen: Перемкнути повноекранний режим
+  toggle_fullscreen: Перемкнути на весь екран
   exit: Вихід
   grain: Зерно
   timber: Деревина
   herbs: Трави
-  solid_gather: 'Суцільний: Збір'
-  stripe_output: 'Смуга: Видобуток'
+  solid_gather: 'Суцільне: Збір'
+  stripe_output: 'Смуга: Виробництво'
   level_unknown: Рівень --
   level: Рівень {n}
   hover: Наведіть на територію
   owner: 'Власник:'
   unclaimed: Нічийна
   buff: 'Баф:'
-  none: Відсутній
-  no_active_buff: Немає активних бафів
+  none: Немає
+  no_active_buff: Активних бафів немає
   drawer_title: Розподіл бафів альянсу
-  drawer_subtitle: Динамічний підрахунок на основі активної карти / призначень планувальника
-  no_claims: Жоден альянс наразі не претендує на територію.
-  no_buffs: Активні бафи не призначені
+  drawer_subtitle: Динамічний підрахунок на основі активних призначень на карті / в планувальнику
+  no_claims: Зараз жоден альянс не претендує на територію.
+  no_buffs: Активних бафів не призначено
   cities_one: "{n} місто"
   cities_few: "{n} міста"
   cities_other: "{n} міст"
@@ -1116,24 +1116,40 @@ map_planner:
   col_holdings: Володіння
   col_buffs: Активні бафи
   buff_research_speed: Швидкість досліджень
-  buff_troop_training_speed: Швидкість тренування військ
+  buff_troop_training_speed: Швидкість навчання військ
   buff_building_speed: Швидкість будівництва
   buff_march_speed: Швидкість маршу
   buff_grain_gathering: Збір зерна
-  buff_grain_output: Видобуток зерна
+  buff_grain_output: Виробництво зерна
   buff_timber_gathering: Збір деревини
-  buff_timber_output: Видобуток деревини
+  buff_timber_output: Виробництво деревини
   buff_herb_gathering: Збір трав
-  buff_herb_output: Видобуток трав
+  buff_herb_output: Виробництво трав
   buff_healing_speed: Швидкість лікування
   buff_gathering_speed: Швидкість збору
   all_resources: Всі ресурси
   season_label: 'Карта:'
   season_1: Сезон 1
   season_2: Сезон 2
+  session_region: Планування разом
+  session_start: Планувати разом
+  session_start_hint: Розпочніть сесію планування, яку бачать усі в цій Активності.
+  session_start_confirm: Розпочати спільне планування на {season}? Усі учасники цієї Активності бачитимуть зміни на дошці в реальному часі.
+  session_title: Планування разом · {season}
+  session_by: Розпочато користувачем {name}
+  session_end: Завершити сесію
+  session_end_confirm: Завершити сесію планування для всіх? Дошка буде скинута.
+  session_here: 'Зараз тут: {n}'
+  session_watching: 'Перегляд: керуючий вносить зміни.'
+  session_steward_note: Натискайте на квадрати, щоб змінити їх для всіх.
+  session_failed: Не вдалося з'єднатися з сесією. Спроба повторно...
+  session_paused: Призупинено, поки вас не було.
+  session_resume: Продовжити
+  session_started: Сесію планування розпочато.
+  session_ended: Сесію планування завершено.
   no_changes: Змін у вашому чорновому плані не виявлено.
   proposal_title: Відправити пропозицію щодо території карти
-  proposal_title_s2: Відправити пропозицію щодо карти 2 сезону
+  proposal_title_s2: Відправити пропозицію щодо карти Сезону 2
 proposals:
   title: Надіслати пропозицію
   close: Закрити

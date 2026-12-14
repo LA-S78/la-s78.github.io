@@ -82,6 +82,15 @@ api_dashboard:
   rotor_full: Rotasyonda en fazla {max} oyuncu olabilir.
   already_in_rotor: "{name} zaten rotasyonda."
   player_removed: O oyuncu kaldırıldı.
+map_session:
+  bad: Bu planlama isteği anlaşılamadı.
+  no_store: Birlikte planlama özelliği bu sitede henüz ayarlanmadı.
+  not_in_activity: Planlama oturumuna katılmak için haritayı Discord Aktivitesi üzerinden açın.
+  stewards_only: Bir planlama oturumunda bunu sadece bir Yönetici yapabilir.
+  already: Bu Aktivitede halihazırda bir planlama oturumu çalışıyor.
+  month_full: Planlama oturumları bu ayın ücretsiz kullanım hakkını doldurdu. Gelecek ay tekrar başlayacaklar.
+  none: Bu Aktivitede çalışan bir planlama oturumu yok.
+  failed: Planlama oturumuna şu anda ulaşılamadı. Birazdan tekrar deneyin.
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).

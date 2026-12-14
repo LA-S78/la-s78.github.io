@@ -1008,7 +1008,7 @@ map_planner:
   members_search: Buscar un miembro (nombre o ID)...
   members_loading: Cargando tus miembros...
   members_count: "{n} miembros de [{tag}]"
-  members_as_of: posiciones a las {time}
+  members_as_of: posiciones a fecha de {time}
   members_failed: 'No se pueden mostrar los miembros: {error}'
   members_none: Ningún miembro coincide
   member_coords: X {x} · Y {y}
@@ -1023,7 +1023,7 @@ map_planner:
   nap_loading: Cargando jugadores NAP...
   nap_refreshing: Solicitando al juego todas las alianzas NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
-  nap_empty: 'No hay posiciones guardadas todavía: Actualiza para cargarlas'
+  nap_empty: 'No hay posiciones guardadas aún: Actualiza para cargarlas'
   nap_missing: 'No cargado: {tags}'
   nap_refresh: Actualizar
   nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
@@ -1035,38 +1035,38 @@ map_planner:
   server_player: "{name} en X {x} · Y {y}"
   server_members: "{n} miembros de [{tag}] {name}"
   server_alone: 'Solo {name}: su alianza no se muestra'
-  server_as_of: a las {time}
-  server_lookups: "{used} de {max} búsquedas de alianza usadas hoy"
-  server_note_no_alliance: No están en ninguna alianza.
+  server_as_of: a fecha de {time}
+  server_lookups: "{used} de {max} consultas de alianza usadas hoy"
+  server_note_no_alliance: No están en una alianza.
   server_note_alliance_not_found: Su alianza no se encontró en ese servidor.
-  server_note_no_tracker: Las alianzas no pueden ser buscadas en este momento.
-  server_note_lookups_used: 'Las búsquedas de alianza de hoy se han agotado: intenta de nuevo mañana.'
+  server_note_no_tracker: Las alianzas no pueden ser consultadas en este momento.
+  server_note_lookups_used: 'Las consultas de alianza de hoy se han agotado: inténtalo de nuevo mañana.'
   server_note_alliance_unavailable: 'El rastreador no respondió: su alianza no se muestra.'
-  server_same_map: No se sabe quién tiene qué territorio allí, así que el mapa muestra los niveles.
+  server_same_map: No se sabe quién controla qué territorio allí, por lo que el mapa muestra niveles.
   server_back: Volver a nuestro mapa
-  spot_status: "{name} (en lista negra) en {x}, {y}"
+  spot_status: "{name} (lista negra) en {x}, {y}"
   spot_hide: Ocultar
   server_failed: 'El mapa de su servidor no se puede mostrar: {error}'
-  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, con sus mayúsculas."
+  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, respetando las mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
-  buff_summary: Resumen de Buffs
-  toggle_buff_summary: Alternar Resumen de Buffs
-  close_buff_summary: Cerrar Resumen de Buffs
+  buff_summary: Resumen de mejoras
+  toggle_buff_summary: Alternar resumen de mejoras
+  close_buff_summary: Cerrar resumen de mejoras
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
   override_placeholder: P. EJ. WLO
-  override_help: Escribe un tag para sobrescribir las asignaciones de clic. Déjalo en blanco para ciclar.
-  submit_plan: Enviar Plan
-  compare_label: Comparar el plan con el mapa en vivo
-  show_live: En vivo
+  override_help: Escribe un tag para anular las asignaciones de clic. Déjalo en blanco para ciclar.
+  submit_plan: Enviar plan
+  compare_label: Comparar el plan con el mapa en tiempo real
+  show_live: En directo
   show_plan: Mi plan
   discard: Descartar
   discard_confirm: "¿Descartar tus cambios planificados ({n})? Esto no se puede deshacer."
   discard_ok: Descartar plan
   share_plan: Compartir plan
-  share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
+  share_help: 'Un enlace a este plan: se abre con tus cambios en el Modo Planificador.'
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
   share_copy_prompt: Copiar el enlace al plan
   share_loaded_one: Plan compartido abierto en Modo Planificador ({n} cambio).
@@ -1088,20 +1088,20 @@ map_planner:
   level_unknown: Nivel --
   level: Nivel {n}
   hover: Pasa el ratón sobre un territorio
-  owner: 'Propietario:'
+  owner: 'Dueño:'
   unclaimed: Sin reclamar
-  buff: 'Buff:'
+  buff: 'Mejora:'
   none: Ninguno
-  no_active_buff: Sin buff activo
-  drawer_title: Distribución de Buffs de Alianza
-  drawer_subtitle: Conteo dinámico basado en el mapa activo / asignaciones del planificador
+  no_active_buff: Sin mejora activa
+  drawer_title: Distribución de mejoras de alianza
+  drawer_subtitle: Recuento dinámico basado en las asignaciones activas del mapa / planificador
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin buffs activos asignados
+  no_buffs: Sin mejoras activas asignadas
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
-  col_holdings: Propiedades
-  col_buffs: Buffs activos
+  col_holdings: Posesiones
+  col_buffs: Mejoras activas
   buff_research_speed: Velocidad de investigación
   buff_troop_training_speed: Velocidad de entrenamiento de tropas
   buff_building_speed: Velocidad de construcción
@@ -1118,8 +1118,24 @@ map_planner:
   season_label: 'Mapa:'
   season_1: Temporada 1
   season_2: Temporada 2
+  session_region: Planificando juntos
+  session_start: Planear juntos
+  session_start_hint: Inicia una sesión de planificación que todos en esta Actividad puedan ver.
+  session_start_confirm: "¿Empezar a planear juntos en {season}? Todos en esta Actividad verán el tablero cambiar a medida que avances."
+  session_title: Planificando juntos · {season}
+  session_by: Iniciado por {name}
+  session_end: Finalizar sesión
+  session_end_confirm: "¿Finalizar la sesión de planificación para todos? Su tablero será eliminado."
+  session_here: 'Aquí ahora: {n}'
+  session_watching: 'Observando: un administrador realiza los cambios.'
+  session_steward_note: Toca los cuadrados para cambiarlos para todos.
+  session_failed: No se puede acceder a la sesión. Intentando de nuevo...
+  session_paused: Pausado mientras estabas ausente.
+  session_resume: Continuar
+  session_started: Se ha iniciado una sesión de planificación.
+  session_ended: La sesión de planificación ha finalizado.
   no_changes: No se detectaron cambios en tu borrador de plan.
-  proposal_title: Enviar propuesta de territorio de mapa
+  proposal_title: Enviar propuesta de territorio del mapa
   proposal_title_s2: Enviar propuesta de mapa de la Temporada 2
 proposals:
   title: Enviar propuesta

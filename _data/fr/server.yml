@@ -82,6 +82,15 @@ api_dashboard:
   rotor_full: Maximum {max} joueurs dans le rotor.
   already_in_rotor: "{name} est déjà dans le rotor."
   player_removed: Ce joueur a été supprimé.
+map_session:
+  bad: Cette demande de planification n'a pas été comprise.
+  no_store: La planification conjointe n'est pas encore configurée sur ce site.
+  not_in_activity: Ouvrez la carte depuis l'activité Discord pour rejoindre sa session de planification.
+  stewards_only: Seul un Intendant peut effectuer cette action dans une session de planification.
+  already: Une session de planification est déjà en cours dans cette activité.
+  month_full: Les sessions de planification ont utilisé le quota gratuit de ce mois-ci. Elles reprendront le mois prochain.
+  none: Aucune session de planification n'est en cours dans cette activité.
+  failed: La session de planification n'a pas pu être atteinte pour le moment. Réessayez dans un instant.
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
   tabs_too_few: Moins de 2 onglets correspondent à ce modèle. Vérifiez-le par rapport aux noms des onglets (# est un nombre quelconque, * est n'importe quoi).

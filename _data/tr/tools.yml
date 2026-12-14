@@ -1000,12 +1000,12 @@ blacklist_planner:
   st_nothing: 'Herkes son bir saat içinde okundu: yenilenecek bir şey yok.'
   st_failed: 'Yönetici detayları yüklenemedi: {error}'
 map_planner:
-  view: 'Görünüm:'
+  view: 'Görüntü:'
   zoom_in: Yakınlaştır
   zoom_out: Uzaklaştır
   zoom_reset: Tüm haritayı göster
   members_toggle: Üyelerim
-  members_search: Bir üye bul (ad veya ID)...
+  members_search: Bir üye bul (isim veya ID)...
   members_loading: Üyeleriniz yükleniyor...
   members_count: "[{tag}] üyesi {n} kişi"
   members_as_of: "{time} itibarıyla konumlar"
@@ -1015,39 +1015,39 @@ map_planner:
   member_in: "{place} içinde"
   member_close: Kapat
   game_might: Güç
-  game_kills: Leş
+  game_kills: Öldürme
   game_alliance: İttifak
   game_sanctuary: Sığınak
   nap_toggle: Tüm NAP oyuncuları
-  nap_search: Bir oyuncu bul (ad, ID veya [TAG])...
+  nap_search: Bir oyuncu bul (isim, ID veya [ETİKET])...
   nap_loading: NAP oyuncuları yükleniyor...
-  nap_refreshing: Her NAP ittifakı için oyuna soruluyor...
+  nap_refreshing: Oyundan her NAP ittifakı için bilgi isteniyor...
   nap_count: "{a} NAP ittifakındaki {n} oyuncu"
   nap_empty: 'Henüz kaydedilmiş konum yok: Yüklemek için yenileyin'
   nap_missing: 'Yüklenmedi: {tags}'
   nap_refresh: Yenile
-  nap_refresh_left: Bugün kalan {max} yenilemeden {left} tanesi (her ittifak için bir takipçi isteği)
-  nap_refresh_wait: 'Az önce yenilendi: {minutes} dk içinde tekrar deneyin'
+  nap_refresh_left: 'Bugün kalan yenileme: {left} / {max} (her ittifak için bir takipçi isteği)'
+  nap_refresh_wait: 'Kısa süre önce yenilendi: {minutes} dk sonra tekrar deneyin'
   server_loading: "{server} sunucusunun haritası yükleniyor..."
   server_loading_unknown: Sunucularının haritası yükleniyor...
   server_title: Sunucu {server}
   server_title_unknown: Sunucuları
-  server_player: "{name} X {x} · Y {y} konumunda"
+  server_player: "{name}, X {x} · Y {y} noktasında"
   server_members: "[{tag}] {name} üyesi {n} kişi"
   server_alone: 'Sadece {name}: ittifakları gösterilmiyor'
   server_as_of: "{time} itibarıyla"
-  server_lookups: Bugün kullanılan {max} ittifak araması içinden {used} tanesi kullanıldı
+  server_lookups: 'Bugün kullanılan ittifak araması: {used} / {max}'
   server_note_no_alliance: Bir ittifakta değiller.
   server_note_alliance_not_found: İttifakları bu sunucuda bulunamadı.
   server_note_no_tracker: İttifaklar şu anda aranamıyor.
-  server_note_lookups_used: 'Bugünkü ittifak aramaları tükendi: yarın tekrar deneyin.'
-  server_note_alliance_unavailable: 'Takipçi yanıt vermedi: ittifakları gösterilmiyor.'
-  server_same_map: Hangi bölgeye kimin sahip olduğu orada bilinmiyor, bu yüzden harita seviyeleri gösteriyor.
+  server_note_lookups_used: 'Bugünkü ittifak arama hakkınız tükendi: yarın tekrar deneyin.'
+  server_note_alliance_unavailable: 'Takipçiden yanıt gelmedi: ittifakları gösterilmiyor.'
+  server_same_map: Hangi bölgenin kime ait olduğu bilinmediğinden harita seviyeleri gösterir.
   server_back: Haritamıza dön
-  spot_status: "{name} (kara listede) {x}, {y} konumunda"
+  spot_status: "{name} (kara listede), {x}, {y} noktasında"
   spot_hide: Gizle
   server_failed: 'Sunucularının haritası gösterilemiyor: {error}'
-  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harf duyarlı olacak şekilde tam yazın."
+  tag_ambiguous: "[{tag}] birden fazla ittifak anlamına gelebilir ({options}). Etiketi büyük/küçük harflere dikkat ederek tam yazın."
   levels: Seviyeler
   alliances: İttifaklar
   resources: Kaynaklar
@@ -1055,23 +1055,23 @@ map_planner:
   toggle_buff_summary: Güçlendirme Özetini Aç/Kapat
   close_buff_summary: Güçlendirme Özetini Kapat
   planner_mode: Planlayıcı Modu
-  override_label: 'Şununla değiştir:'
+  override_label: 'Değiştir:'
   override_placeholder: 'Örn: WLO'
-  override_help: Atamaları geçersiz kılmak için bir etiket yazın. Döngü için boş bırakın.
+  override_help: Tıklama atamalarını geçersiz kılmak için bir etiket yazın. Döngüye almak için boş bırakın.
   submit_plan: Planı Gönder
   compare_label: Planı canlı harita ile karşılaştır
   show_live: Canlı
   show_plan: Planım
-  discard: İptal Et
-  discard_confirm: Planlanan değişikliklerinizi ({n}) iptal etmek istiyor musunuz? Bu işlem geri alınamaz.
+  discard: Vazgeç
+  discard_confirm: Planlanmış değişikliklerinizden ({n}) vazgeçilsin mi? Bu işlem geri alınamaz.
   discard_ok: Planı iptal et
   share_plan: Planı paylaş
   share_help: 'Bu planın bağlantısı: Planlayıcı Modunda değişikliklerinizle açılır.'
   share_copied: 'Bağlantı kopyalandı: Discord''a veya bir mesaja yapıştırın.'
-  share_copy_prompt: Planın bağlantısını kopyala
+  share_copy_prompt: Plan bağlantısını kopyala
   share_loaded_one: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
   share_loaded_other: Paylaşılan plan Planlayıcı Modunda açıldı ({n} değişiklik).
-  share_replace: Bu paylaşılan planı sizinkinin yerine açmak istiyor musunuz? Bu cihazdaki kendi planınız değiştirilecek.
+  share_replace: Sizinkinin yerine bu paylaşılan plan mı açılsın? Cihazınızdaki mevcut planınız değiştirilecek.
   share_replace_ok: Paylaşılan planı aç
   share_nothing: Bu plan bağlantısı mevcut haritada hiçbir şeyi değiştirmiyor.
   share_invalid: Bu plan bağlantısı okunamadı.
@@ -1093,9 +1093,9 @@ map_planner:
   buff: 'Güçlendirme:'
   none: Yok
   no_active_buff: Aktif güçlendirme yok
-  drawer_title: İttifak Güçlendirmesi Dağılımı
-  drawer_subtitle: Aktif harita/planlayıcı atamalarına dayalı dinamik döküm
-  no_claims: Şu anda hiçbir ittifak bölge iddia etmiyor.
+  drawer_title: İttifak Güçlendirme Dağıtımı
+  drawer_subtitle: Aktif harita / planlayıcı atamalarına dayalı dinamik döküm
+  no_claims: Şu anda hiçbir ittifak bölge talep etmiyor.
   no_buffs: Atanmış aktif güçlendirme yok
   cities_one: "{n} Şehir"
   cities_other: "{n} Şehir"
@@ -1118,7 +1118,23 @@ map_planner:
   season_label: 'Harita:'
   season_1: 1. Sezon
   season_2: 2. Sezon
-  no_changes: Taslak planınızda değişiklik algılanmadı.
+  session_region: Birlikte planlama
+  session_start: Birlikte planla
+  session_start_hint: Bu Aktivitedeki herkesin görebileceği bir planlama oturumu başlatın.
+  session_start_confirm: "{season} üzerinde birlikte planlama başlatılsın mı? Bu Aktivitedeki herkes tahtadaki değişiklikleri anlık görecek."
+  session_title: Birlikte planlama · {season}
+  session_by: "{name} tarafından başlatıldı"
+  session_end: Oturumu sonlandır
+  session_end_confirm: Planlama oturumu herkes için sonlandırılsın mı? Tahta verileri silinecektir.
+  session_here: 'Şu an burada olanlar: {n}'
+  session_watching: 'İzleniyor: bir görevli değişiklikleri yapıyor.'
+  session_steward_note: Herkes için değiştirmek üzere karelere dokunun.
+  session_failed: Oturuma ulaşılamıyor. Tekrar deneniyor…
+  session_paused: Siz yokken duraklatıldı.
+  session_resume: Devam et
+  session_started: Bir planlama oturumu başladı.
+  session_ended: Planlama oturumu sona erdi.
+  no_changes: Taslak planınızda hiçbir değişiklik algılanmadı.
   proposal_title: Harita Bölge Önerisi Gönder
   proposal_title_s2: 2. Sezon Harita Önerisi Gönder
 proposals:
