@@ -486,6 +486,8 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    deleted). Elsewhere, `/lantern` tells players where the game is; an R5 or Steward typing it
    in another channel moves the game there. (Discord's own setting, Server Settings →
    Integrations → the bot → `/lantern`, can also limit which channels show the command.)
+   The message's colour says what to do: green, stoke it; orange, wait for the cooldown;
+   charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change).
 3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
    picture can't be drawn, the album comes as a list instead.)

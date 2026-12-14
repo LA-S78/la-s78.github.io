@@ -57,6 +57,8 @@ Pick 3 to 5 players, ideally in different time zones.
       else), but can relight it if it has gone cold.
 - [ ] The next day: are the rarities what you'd expect from everyone's might (strongest Relic)?
 - [ ] Two players race for a drop: one gets it, the other is told who did.
+- [ ] The message's colour: green when it can be stoked, orange right after a stoke, back to
+      green within 5 minutes of the cooldown ending, charcoal when the fire is out.
 - [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (three spreads); the missing stickers are silhouettes. Check it on a phone too.

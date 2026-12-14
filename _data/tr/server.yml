@@ -370,8 +370,6 @@ bot_lantern:
   cold_since: "{when} soğudu. Bir sonraki takviye yeniden yakar."
   burning_since: "{when} tarihinden beri yanıyor"
   last: Son takviye **{name}** tarafından {when} yapıldı
-  next_open: Bir sonraki takviye {when} açılır
-  next_ready: Bir sonraki takviye için hazır
   roaring_bonus: 'Gürleyen: Parlak ihtimali iki katına çıkar!'
   drop_fell: "✨ Közlerin arasından bir çıkartma düştü: **{rarity}**! İlk alan kapar."
   drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir çıkartma düştü: **{rarity}**! İlk alan kapar."

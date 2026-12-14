@@ -383,6 +383,9 @@ bot_map:
 # shared message is in English; the private answers in the player's language.
 bot_lantern:
   title: "Keep the Lantern Lit · [{tag}]"
+  status_ready: "Ready to be stoked!"
+  status_busy: "Burning: the next stoke opens {when}."
+  status_out: "The fire is out! Anyone can relight it."
   state_roaring: "Roaring flame"
   state_steady: "Steady flame"
   state_smoldering: "Smoldering embers"
@@ -395,8 +398,6 @@ bot_lantern:
   cold_since: "Went cold {when}. The next stoke relights it."
   burning_since: "Burning since {when}"
   last: "Last stoked by **{name}** {when}"
-  next_open: "Next stoke opens {when}"
-  next_ready: "Ready for the next stoke"
   roaring_bonus: "Roaring: double Shiny odds!"
   drop_fell: "✨ A sticker fluttered out of the embers: **{rarity}**! The first to claim it keeps it."
   drop_fell_shiny: "🌟 A **Shiny** sticker fluttered out of the embers: **{rarity}**! The first to claim it keeps it."

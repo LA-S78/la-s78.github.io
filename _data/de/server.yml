@@ -370,8 +370,6 @@ bot_lantern:
   cold_since: Erloschen {when}. Das nächste Schüren entzündet es wieder.
   burning_since: Brennt seit {when}
   last: Zuletzt geschürt von **{name}** {when}
-  next_open: Nächstes Schüren möglich {when}
-  next_ready: Bereit für das nächste Schüren
   roaring_bonus: 'Brausend: doppelte Shiny-Wahrscheinlichkeit!'
   drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
   drop_fell_shiny: "🌟 Ein **Shiny**-Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."

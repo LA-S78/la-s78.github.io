@@ -45,6 +45,9 @@ import {
   readBeacon,
   readPlayer,
   readPost,
+  readShown,
+  readiness,
+  saveShown,
   savePost,
   stokesFor,
   stoke,
@@ -55,7 +58,10 @@ import {
 const API = 'https://discord.com/api/v10';
 const GOLD = 0xb8975a;
 const RARITY_ICON = { common: '⬜', uncommon: '🟩', rare: '🟦', epic: '🟪', relic: '🟨' };
-const STATE_COLOR = { roaring: 0xf59e0b, steady: 0xd97706, smoldering: 0x9a3412, cold: 0x57534e };
+// The message's colour says whether to stoke (owner, 2026-12-14, as the tree bot): green
+// ready, orange during the shared cooldown, charcoal when the fire is out
+const READY_COLOR = { ready: 0x3ba55d, busy: 0xf0812a, out: 0x5d6168 };
+const READY_ICON = { ready: '🟢', busy: '🟠', out: '⚫' };
 
 /** WLO's Discord server: the only one the game runs on. */
 const wloGuild = (env = process.env) =>
@@ -82,7 +88,10 @@ function beaconEmbed(b, now, site) {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
+  const ready = readiness(b, now);
   const lines = [
+    `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready}`, { when: ts(b.next) })}**`,
+    '',
     `**${say(`bot_lantern.state_${state}`)}**`,
     say('bot_lantern.oil', { bar: bar(fuel), n: Math.round(fuel) }),
     say('bot_lantern.level_line_shared', {
@@ -100,9 +109,6 @@ function beaconEmbed(b, now, site) {
     lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnPerMs(b.level)) }));
   }
   if (b.last) lines.push(say('bot_lantern.last', { name: b.last.name, when: ts(b.last.at) }));
-  // The shared cooldown: when the next stoke opens (a cold beacon can be relit right away)
-  if (cold && b.next > now) lines.push(say('bot_lantern.next_open', { when: ts(b.next) }));
-  else if (cold) lines.push(say('bot_lantern.next_ready'));
   if (fuel >= ROARING) lines.push(say('bot_lantern.roaring_bonus'));
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
@@ -115,7 +121,7 @@ function beaconEmbed(b, now, site) {
   }
   return {
     title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
-    color: STATE_COLOR[state],
+    color: READY_COLOR[ready],
     description: lines.join('\n'),
     image: { url: `${site}/images/lantern/brazier-${state}.webp` },
     footer: { text: say('bot_lantern.footer') },
@@ -123,11 +129,12 @@ function beaconEmbed(b, now, site) {
 }
 
 /** Stoke, Claim (while a sticker waits) and My album. */
-function buttons(b) {
+function buttons(b, now = Date.now()) {
   const row = [
     {
       type: 2,
-      style: 1,
+      // Blue when it can be stoked (or relit), grey during the cooldown
+      style: readiness(b, now) === 'busy' ? 2 : 1,
       custom_id: 'lantern:stoke',
       label: say('bot_lantern.btn_stoke'),
       emoji: { name: '🔥' },
@@ -155,7 +162,7 @@ function buttons(b) {
 /** The game's message for everyone (English, as every shared post). */
 const gameMessage = (b, now, site) =>
   inLocale('en', () => {
-    const rows = buttons(b);
+    const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
     rows[0].components.push({
       type: 2,
@@ -172,13 +179,31 @@ export async function refreshPost(site, env = process.env) {
     const post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
     const { beacon } = await readBeacon({ env });
-    const res = await sendMessage(post.channel, gameMessage(beacon, Date.now(), site), {
+    const now = Date.now();
+    const res = await sendMessage(post.channel, gameMessage(beacon, now, site), {
       messageId: post.message,
     });
     if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
+    else await saveShown(readiness(beacon, now), { env });
   } catch (err) {
     console.error('Lantern: the message could not be edited:', err.message);
   }
+}
+
+/**
+ * The 5-minute check (POST /api/calendar, with the reminders): when the cooldown has ended or
+ * the fire has gone out since the message was last edited, it's edited so its colour and
+ * status line are right (nobody pressing anything doesn't change the message otherwise).
+ */
+export async function checkLanternPost({ site, dryRun = false, env = process.env } = {}) {
+  if (!lanternReady()) return { skipped: 'no store' };
+  const post = await readPost({ env });
+  if (!post?.channel || !post?.message) return { skipped: 'no message' };
+  const [{ beacon }, shown] = await Promise.all([readBeacon({ env }), readShown({ env })]);
+  const now = readiness(beacon, Date.now());
+  if (now === shown) return { shown };
+  if (!dryRun) await refreshPost(site, env);
+  return { shown: now, was: shown, edited: !dryRun };
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */
@@ -580,6 +605,7 @@ async function postHere(ctx, site) {
   const message = (await sent.json()).id;
   const old = await readPost();
   await savePost({ channel, message, at: Date.now() });
+  await saveShown(readiness(beacon, Date.now()));
   if (old?.channel && old?.message && old.message !== message) {
     await fetch(`${API}/channels/${old.channel}/messages/${old.message}`, {
       method: 'DELETE',

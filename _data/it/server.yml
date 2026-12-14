@@ -370,8 +370,6 @@ bot_lantern:
   cold_since: Si è spento {when}. La prossima ravvivata lo riaccenderà.
   burning_since: Acceso dal {when}
   last: Ultima ravvivata di **{name}** {when}
-  next_open: Prossima ravvivata disponibile {when}
-  next_ready: Pronto per la prossima ravvivata
   roaring_bonus: 'Ruggente: probabilità doppie di trovare adesivi Shiny!'
   drop_fell: "✨ Un adesivo è scivolato fuori dalle braci: **{rarity}**! Il primo a richiederlo lo terrà."
   drop_fell_shiny: "🌟 Un adesivo **Shiny** è scivolato fuori dalle braci: **{rarity}**! Il primo a richiederlo lo terrà."
