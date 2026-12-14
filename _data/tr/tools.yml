@@ -1943,18 +1943,81 @@ season_pauses:
   fix_undo_confirm: Bu düzeltme geri alınsın mı? O haftalar rotasyonun asıl ittifaklarına dönecek.
   fix_by: "{name} tarafından"
   fix_no_weeks: Şu anda düzeltilebilecek gelecek hafta yok.
+lantern:
+  page_title: Feneri Yanık Tut
+  ribbon: "[{tag}] {set} · Fener seviyesi {level}"
+  sign_in_needed: Oynamak için Discord ile giriş yapın.
+  sign_in: Discord ile giriş yap
+  wlo_only: Feneri Yanık Tut, WLO'nun bir oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
+  loading: Fener yakılıyor…
+  load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  state_roaring: Gürleyen alev
+  state_steady: Sabit alev
+  state_smoldering: Közlenen kıvılcımlar
+  state_cold: Soğuk kül
+  roaring_bonus: Parlak şansı ×2
+  oil: "{n}% yağ"
+  oil_label: Yağ
+  burning_for: "{time} süredir yanıyor"
+  cold_for: "{time} süredir soğuk"
+  never_lit: Hiç yakılmadı
+  stoke: Körüklü (+8%)
+  relight: Yeniden yak (+35%)
+  stoke_wait: Sıradaki körükleme {when}
+  brazier_label: 'Mangal: {state}, {n}% yağ. Körüklemek için dokun.'
+  hint: Her {every} sürede bir körükle · Körükleme başına {chance}% düşme şansı
+  fact_next: Sonraki seviye
+  fact_next_value_one: "{n} körükleme içinde"
+  fact_next_value_other: "{n} körükleme içinde"
+  fact_cold: Söner
+  fact_last: Son körükleyen
+  fact_last_value: "{name}, {when}"
+  drop_title: Bir {rarity} çıkartma!
+  drop_title_shiny: Bir Parlak {rarity} çıkartma!
+  drop_claim: Almak için dokun
+  drop_announce: Fenerden bir çıkartma düştü. İlk alan ona sahip olur.
+  you_stoked: "{n}% yağ ekledin. +{xp} XP"
+  you_relit: Feneri yeniden yaktın. +{xp} XP
+  beacon_up: Fener {level} seviyesine ulaştı!
+  you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce al!'
+  on_cooldown: Yakın zamanda körükledin. Bir sonraki körükleme {when}.
+  claimed_new: "{name} ({rarity}) aldın! Albümünde yeni. +{xp} XP"
+  claimed_dupe: "{name} ({rarity}) tekrar aldın. +{xp} XP"
+  shiny_word: Parlak
+  too_late: 'Çok geç: {name} kaptı.'
+  too_late_nobody: 'Çok geç: biri daha hızlı davrandı.'
+  level_up: "{level} seviyesine ulaştın!"
+  failed: Bu işe yaramadı. Lütfen tekrar dene.
+  my_level: Seviyen
+  my_xp: "{next} seviyesi için {into}/{need} XP"
+  journal_title: "[{tag}] Saha günlüğü · {set}"
+  collected: "{have}/{all} çıkartma toplandı · {shiny} Parlak"
+  page_one: Sayfa I · Subaylar
+  page_two: Sayfa II · Üyeler
+  missing: "???"
+  rarity_common: Yaygın
+  rarity_uncommon: Sıradışı
+  rarity_rare: Nadir
+  rarity_epic: Destansı
+  rarity_relic: Yadigâr
+  owned_count: "×{n}"
+  shiny_count: "{n} Parlak"
+  inspect_close: Kapat
+  inspect_have_one: "{n} kopyan var"
+  inspect_have_other: "{n} kopyan var"
+  rank_r5: İttifak lideri (R5)
 activity:
   page_title: Discord Portalı
-  sub_steward: Yönetici Portalı
+  sub_steward: Kâhya Portalı
   sub_officer: Subay Portalı
   sub_player: Oyuncu Portalı
   connecting: Discord'a bağlanılıyor…
-  no_answer: Discord yanıt vermedi. Aktiviteyi kapatıp tekrar açın.
+  no_answer: Discord yanıt vermedi. Etkinliği kapatıp tekrar aç.
   signing_in: Discord ile giriş yapılıyor…
-  sign_in_failed: Discord girişi başarısız oldu. Aktiviteyi kapatıp tekrar açın.
-  outside_discord: Bu, Discord'daki LA-S78 Aktivitesi için olan menüdür. Discord üzerinden açın; burada mevcut girişinizin ne göreceği gösterilmektedir.
-  sec_steward: Yönetici
-  sec_steward_note: Sunucu liderliği
+  sign_in_failed: Discord girişi başarısız oldu. Etkinliği kapatıp tekrar aç.
+  outside_discord: Bu, Discord'daki LA-S78 Etkinliği için menüdür. Discord'dan aç; burası mevcut girişinin ne göreceğini gösterir.
+  sec_steward: Kâhya
+  sec_steward_note: Sunucu yönetimi
   sec_officer: Subay
   sec_officer_note: R4 ve R5
   sec_player: Oyuncu
@@ -1962,26 +2025,26 @@ activity:
   back: Portal
   search: Araçları, rehberleri ve kuralları ara
   found_reading: Rehberler ve kurallar
-  cap_show_current: Capitol'ü şu an kimin tuttuğunu görmek için dokunun
-  cap_show_next: Capitol'ü bir sonraki kimin alacağını görmek için dokunun
-  open_site: Tam sayfaya mı ihtiyacınız var?
+  cap_show_current: Capitol'ü şu an kimin tuttuğunu görmek için dokun
+  cap_show_next: Capitol'ü bir sonraki kimin alacağını görmek için dokun
+  open_site: Tam sayfaya mı ihtiyacın var?
   open_site_link: la-s78.app sitesini aç
   tools:
     steward_tools:
-      title: Yönetici araçları
-      sub: Onaylar, görseller, göç ve sorgulamalar
+      title: Kâhya araçları
+      sub: Onaylar, resimler, göç ve aramalar
     blacklist:
       title: Kara liste
       sub: Konumlar, son görülme ve yenileme
     dashboard:
       title: İttifak paneli
-      sub: Üyeler, grafikler ve kervan rotasyonu
+      sub: Üyeler, çizelgeler ve kervan rotasyonu
     nominate:
       title: Ödül adaylıkları
-      sub: Bu haftaki ödüller için oyuncuları aday gösterin
+      sub: Bu haftanın ödülleri için oyuncuları aday göster
     distribute:
       title: Kral konsolu
-      sub: Kral ödüllerini dağıtın
+      sub: Kralın ödüllerini dağıt
     calendar:
       title: Takvim
       sub: Etkinlikler, Capitol ve Krallık Savaşı
@@ -1996,4 +2059,7 @@ activity:
       sub: Mekanikler, stratejiler ve dizilimler
     user:
       title: Ayarlarım
-      sub: Görünüm ve hesabınız
+      sub: Görünüm ve hesabın
+    lantern:
+      title: Feneri Yanık Tut
+      sub: WLO'nun feneri ve çıkartma albümü

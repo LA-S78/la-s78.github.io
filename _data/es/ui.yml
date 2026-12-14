@@ -201,6 +201,7 @@ identity:
   dashboard: Panel de Alianza
   steward_tools: Herramientas de Steward
   user_dashboard: Panel de usuario
+  lantern: Mantén la linterna encendida
   close: Cerrar
   role_steward: Steward
   role_r5: R5
@@ -208,21 +209,21 @@ identity:
   role_officer: Oficial
   role_member: Miembro
   role_guest: Invitado
-  role_expired: Caducado
+  role_expired: Expirado
   alliance_label: Alianza
   alliance_none: ninguna
   access_title: Tu acceso
   access_view: Ver el mapa en vivo, horarios y clasificaciones
-  access_draft: Redactar planes en modo Planificador
+  access_draft: Redactar planes en Modo Planificador
   access_join: Únete al servidor Discord de NAP para más acceso
   access_ask_leader: Pide a tu R4 o R5 que envíen tus planes como propuestas
   access_send: Enviar propuestas para el mapa, clasificaciones, lista negra y recompensas (5 al día)
   access_send_unlimited: Enviar propuestas sin límite diario
   access_approve: Aprobar o rechazar propuestas en Discord
-  access_expired: Tu inicio de sesión ha caducado. Inicia sesión de nuevo para enviar propuestas.
-  expires_days: El inicio de sesión caduca en {n} días
-  expires_one: El inicio de sesión caduca en 1 día
-  expires_today: El inicio de sesión caduca hoy
+  access_expired: Tu inicio de sesión ha expirado. Inicia sesión de nuevo para enviar propuestas.
+  expires_days: El inicio de sesión expira en {n} días
+  expires_one: El inicio de sesión expira en 1 día
+  expires_today: El inicio de sesión expira hoy
   found_role_id: encontrado por ID de rol
   found_role_name: encontrado por nombre de rol
   found_nickname: encontrado por apodo

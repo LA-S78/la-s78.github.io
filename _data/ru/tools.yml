@@ -1962,57 +1962,125 @@ season_pauses:
   fix_undo_confirm: Отменить это исправление? Недели вернутся к альянсам ротации.
   fix_by: от {name}
   fix_no_weeks: Сейчас нельзя исправить предстоящие недели.
+lantern:
+  page_title: Поддерживать свет маяка
+  ribbon: "[{tag}] {set} · Уровень маяка {level}"
+  sign_in_needed: Войдите через Discord, чтобы играть.
+  sign_in: Войти через Discord
+  wlo_only: "«Поддерживать свет маяка» — это игра WLO. Войдите как участник WLO, чтобы играть."
+  loading: Разжигание маяка…
+  load_failed: Не удалось связаться с маяком. Повторная попытка через мгновение.
+  state_roaring: Яркое пламя
+  state_steady: Ровное пламя
+  state_smoldering: Тлеющие угли
+  state_cold: Холодная зола
+  roaring_bonus: Шанс блестящего ×2
+  oil: "{n}% масла"
+  oil_label: Масло
+  burning_for: Горит уже {time}
+  cold_for: Остыл {time}
+  never_lit: Никогда не зажигался
+  stoke: Подбросить (+8%)
+  relight: Зажечь снова (+35%)
+  stoke_wait: Следующая заправка {when}
+  brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
+  hint: Подбрасывайте каждые {every} · {chance}% шанс выпадения при заправке
+  fact_next: Следующий уровень
+  fact_next_value_one: через {n} подбрасывание
+  fact_next_value_few: через {n} подбрасывания
+  fact_next_value_other: через {n} подбрасываний
+  fact_cold: Остывает
+  fact_last: Последний подбросил
+  fact_last_value: "{name}, {when}"
+  drop_title: "{rarity} наклейка!"
+  drop_title_shiny: Блестящая {rarity} наклейка!
+  drop_claim: Нажмите, чтобы забрать
+  drop_announce: С маяка упала наклейка. Кто первым заберет, тот её и получит.
+  you_stoked: Вы добавили {n}% масла. +{xp} ОП
+  you_relit: Вы снова зажгли маяк. +{xp} ОП
+  beacon_up: Маяк достиг {level} уровня!
+  you_dropped: 'Выпала наклейка: заберите её, пока это не сделал кто-то другой!'
+  on_cooldown: Вы недавно подбрасывали масло. Следующая заправка {when}.
+  claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
+  claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
+  shiny_word: Блестящая
+  too_late: 'Слишком поздно: {name} забрал её.'
+  too_late_nobody: 'Слишком поздно: кто-то оказался быстрее.'
+  level_up: Вы достигли {level} уровня!
+  failed: Не удалось. Пожалуйста, попробуйте еще раз.
+  my_level: Ваш уровень
+  my_xp: "{into}/{need} ОП до уровня {next}"
+  journal_title: "[{tag}] Полевой журнал · {set}"
+  collected: Собрано {have}/{all} наклеек · {shiny} Блестящих
+  page_one: Страница I · Офицеры
+  page_two: Страница II · Участники
+  missing: "???"
+  rarity_common: Обычная
+  rarity_uncommon: Необычная
+  rarity_rare: Редкая
+  rarity_epic: Эпическая
+  rarity_relic: Реликтовая
+  owned_count: "×{n}"
+  shiny_count: "{n} Блестящих"
+  inspect_close: Закрыть
+  inspect_have_one: У вас {n} копия
+  inspect_have_few: У вас {n} копии
+  inspect_have_other: У вас {n} копий
+  rank_r5: Лидер альянса (R5)
 activity:
   page_title: Портал Discord
-  sub_steward: Портал управляющего
-  sub_officer: Портал офицера
-  sub_player: Портал игрока
+  sub_steward: Портал Стюарда
+  sub_officer: Портал Офицера
+  sub_player: Портал Игрока
   connecting: Подключение к Discord…
-  no_answer: Discord не отвечает. Закройте активность и откройте её снова.
+  no_answer: Discord не ответил. Закройте Активность и откройте снова.
   signing_in: Вход через Discord…
-  sign_in_failed: Вход через Discord не удался. Закройте активность и откройте её снова.
-  outside_discord: Это меню для активности LA-S78 в Discord. Откройте её через Discord; здесь отображается то, что видит ваша текущая учетная запись.
-  sec_steward: Управляющий
+  sign_in_failed: Не удалось войти через Discord. Закройте Активность и откройте снова.
+  outside_discord: Это меню Активности LA-S78 в Discord. Откройте его из Discord; здесь отображается то, что доступно при текущем входе.
+  sec_steward: Стюард
   sec_steward_note: Руководство сервера
   sec_officer: Офицер
   sec_officer_note: R4 и R5
   sec_player: Игрок
-  sec_player_note: Все участники
+  sec_player_note: Все
   back: Портал
   search: Поиск инструментов, гайдов и правил
   found_reading: Гайды и правила
-  cap_show_current: Нажмите, чтобы увидеть текущего владельца Капитолия
-  cap_show_next: Нажмите, чтобы увидеть, кто займет Капитолий следующим
-  open_site: Нужна полная версия сайта?
+  cap_show_current: Нажмите, чтобы показать, кто сейчас удерживает Капитолий
+  cap_show_next: Нажмите, чтобы показать, кто захватит Капитолий следующим
+  open_site: Нужна полная версия?
   open_site_link: Открыть la-s78.app
   tools:
     steward_tools:
-      title: Инструменты управляющего
+      title: Инструменты Стюарда
       sub: Одобрения, изображения, миграция и поиск
     blacklist:
-      title: Чёрный список
-      sub: Позиции, последнее посещение и обновление
+      title: Черный список
+      sub: Позиции, время последнего появления и обновление
     dashboard:
       title: Панель управления альянсом
-      sub: Участники, графики и ротация каравана
+      sub: Участники, графики и ротация караванов
     nominate:
       title: Номинации на награды
       sub: Номинируйте игроков на награды этой недели
     distribute:
-      title: Консоль короля
-      sub: Раздача наград короля
+      title: Консоль Короля
+      sub: Раздача наград Короля
     calendar:
       title: Календарь
       sub: События, Капитолий и Война Королевств
     territory:
       title: Карта территории
-      sub: Альянсы, рейтинг и границы NAP
+      sub: Альянсы, позиции и границы NAP
     rules:
       title: Правила сервера
-      sub: NAP, Капитолий, миграция и другое
+      sub: NAP, Капитолий, миграция и прочее
     guides:
       title: Гайды по игре
       sub: Механики, стратегии и билды
     user:
       title: Мои настройки
-      sub: Внешний вид и ваш аккаунт
+      sub: Оформление и ваш аккаунт
+    lantern:
+      title: Поддерживать свет маяка
+      sub: Маяк WLO и альбом наклеек

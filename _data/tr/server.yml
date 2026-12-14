@@ -116,6 +116,11 @@ map_session:
   not_your_turn: Sıra {tag} ittifakında.
   waiting: Sorumlunun ittifakınıza sıra vermesini bekleyin.
   done: 'Seçim sona erdi: artık kimse kare seçemez.'
+api_lantern:
+  wlo_only: 'Keep the Lantern Lit, WLO''ya ait bir oyundur: oynamak için WLO üyesi olarak giriş yapın.'
+  not_ready: Oyun henüz bu sitede kurulmadı.
+  unknown: Bilinmeyen eylem.
+  failed: Fener'e ulaşılamadı. Lütfen kısa bir süre sonra tekrar deneyin.
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).
@@ -351,27 +356,28 @@ bot_map:
   season_1: 1. Sezon
   season_2: 2. Sezon
 bot_lantern:
-  title: Feneri Yanık Tut · [{tag}]
+  title: Keep the Lantern Lit · [{tag}]
   state_roaring: Kükreyen alev
   state_steady: Sabit alev
-  state_smoldering: Közlenen közler
-  state_cold: Soğuk küller
+  state_smoldering: Közlenen kıvılcımlar
+  state_cold: Soğuk kül
   oil: 'Yağ: {bar} {n}%'
   level_line: Fener seviyesi {level} · her {every} bir körükleme
-  next_level: "{level} seviyesine ulaşmak için {n} körükleme daha"
-  cold_at: "{when} soğuyacak"
-  cold_since: "{when} soğudu. Bir sonraki körükleme onu yeniden yakar."
+  next_level: "{level} seviyesine ulaşmak için {n} körükleme daha gerekiyor"
+  cold_at: "{when} tarihinde soğuyacak"
+  cold_since: "{when} tarihinden beri soğuk. Bir sonraki körükleme onu tekrar yakar."
   burning_since: "{when} tarihinden beri yanıyor"
-  last: 'Son körükleyen: **{name}** {when}'
-  roaring_bonus: 'Kükreyen: Parlak etiket ihtimali iki katı!'
-  drop_waiting: "✨ **{rarity}** bir etiket közlerin arasından süzüldü! İlk kapan sahibi olur."
-  drop_waiting_shiny: "🌟 **Parlak {rarity}** bir etiket közlerin arasından süzüldü! İlk kapan sahibi olur."
-  footer: Yanık tutmak için arada bir körükle. Közlerin arasından etiketler düşer.
+  last: 'Son körükleyen: **{name}**, {when}'
+  roaring_bonus: 'Kükreyen: Parlak etiket şansını ikiye katla!'
+  drop_waiting: "✨ Küllerin arasından bir **{rarity}** etiket düştü! İlk kapan onu alır."
+  drop_waiting_shiny: "🌟 Küllerin arasından bir **Parlak {rarity}** etiket düştü! İlk kapan onu alır."
+  footer: Yanmaya devam etmesi için arada bir körükleyin. Küllerden etiketler çıkar.
   btn_stoke: Körükle
   btn_claim: Al
   btn_album: Albümüm
+  btn_page: Günlüğü aç
   rarity_common: Yaygın
-  rarity_uncommon: Sıradışı
+  rarity_uncommon: Sıra dışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
@@ -380,16 +386,16 @@ bot_lantern:
   hours_one: "{count} saat"
   hours_other: "{count} saat"
   stoked: "🔥 Feneri körükledin: {fuel}% yağ (+{added}%). +{xp} XP."
-  relit: "🔥 Feneri yeniden yaktın: {fuel}% yağ. +{xp} XP."
-  beacon_level_up: "🎉 Fener {level} seviyesine ulaştı: artık herkes her {every} körükleyebilir ve daha uzun süre yanar."
-  you_dropped: "✨ Bir etiket düştü! Başkası kapmadan önce sen al."
+  relit: "🔥 Feneri tekrar yaktın: {fuel}% yağ. +{xp} XP."
+  beacon_level_up: "🎉 Fener {level} seviyesine ulaştı: artık herkes {every} bir körükleyebilir ve daha uzun süre yanar."
+  you_dropped: "✨ Bir etiket düştü! Başkası kapmadan önce hemen al."
   next_stoke: 'Bir sonraki körüklemen: {when}.'
   cooldown: "⏳ Yakın zamanda körükledin. Bir sonraki körüklemen: {when}."
-  claimed_new: "{icon} **{name}** ({rarity}) aldın! Albümünde yeni. +{xp} XP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) tekrar aldın: bir kopya. +{xp} XP."
+  claimed_new: "{icon} **{name}** ({rarity}) etiketini aldın! Albümünde yeni. +{xp} XP."
+  claimed_dupe: "{icon} **{name}** ({rarity}) etiketini tekrar aldın: bu bir kopya. +{xp} XP."
   shiny_word: ", Parlak"
-  too_late: 'Çok geç: **{name}** onu {when} kaptı.'
-  nothing_to_claim: Şu an bekleyen etiket yok. Feneri körükle ve bir tane düşebilir.
+  too_late: 'Çok geç: **{name}** {when} tarihinde aldı.'
+  nothing_to_claim: Şu an bekleyen bir etiket yok. Feneri körükle, belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
   level_up: "⭐ {level} seviyesine ulaştın!"
   album_title: "{name} adlı oyuncunun saha günlüğü · [{tag}] {set}"
@@ -397,18 +403,18 @@ bot_lantern:
     Seviye **{level}** · {into}/{need} XP
     Toplanan **{have}/{total}** etiket · **{shiny}** Parlak
   album_missing: "???"
-  album_empty: 'Henüz etiket yok: feneri körükle ve düşenleri al.'
-  wlo_only: Feneri Yanık Tut, WLO'nun Discord sunucusunda oynanır.
-  not_ready: Fener henüz bu sitede ayarlanmadı.
-  failed: Fener ile ilgili bir sorun oluştu. Kısa bir süre sonra tekrar dene.
-  post_denied: Sadece R5'ler ve Kâhyalar oyun mesajını paylaşabilir.
-  posted: Oyunun mesajı artık bu kanalda{pinned}. Eskisi kaldırıldı.
+  album_empty: 'Henüz etiket yok: feneri körükle ve düşenleri topla.'
+  wlo_only: Keep the Lantern Lit, WLO'nun Discord sunucusunda oynanır.
+  not_ready: Fener henüz bu sitede kurulmadı.
+  failed: Fener ile ilgili bir sorun oluştu. Lütfen kısa bir süre sonra tekrar deneyin.
+  post_denied: Sadece R5'ler ve Steward'lar oyun mesajını paylaşabilir.
+  posted: Oyun mesajı artık bu kanalda{pinned}. Eski mesajlar kaldırıldı.
   posted_pinned: ", sabitlendi"
-  wipe_denied: Sadece Kâhyalar oyunu sıfırlayabilir.
-  wipe_ask: Feneri Yanık Tut oyununu herkes için sıfırlamak istiyor musun? Fener 1. seviyeye döner ve soğur; tüm oyuncuların XP'leri, etiketleri ve bekleme süreleri silinir. Bu işlem geri alınamaz. Oyunun mesajı olduğu yerde kalır.
-  btn_wipe: Her şeyi sıfırla
-  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener tekrar soğuktan başlıyor.
-  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
+  wipe_denied: Sadece Steward'lar oyunu sıfırlayabilir.
+  wipe_ask: Keep the Lantern Lit oyununu herkes için sıfırlamak istiyor musunuz? Fener 1. seviyeye döner ve soğur; tüm oyuncuların XP'leri, etiketleri ve bekleme süreleri silinir. Bu işlem geri alınamaz. Oyun mesajı olduğu yerde kalır.
+  btn_wipe: Her şeyi sil
+  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener soğuk durumdan yeniden başlıyor.
+  post_failed: Bot buraya mesaj gönderemedi. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku izinlerine (ayrıca sabitlemek için Mesajları Yönet iznine) ihtiyacı var.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
   alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."

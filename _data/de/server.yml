@@ -116,6 +116,11 @@ map_session:
   not_your_turn: "{tag} ist an der Reihe."
   waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
+api_lantern:
+  wlo_only: 'Keep the Lantern Lit ist das Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
+  not_ready: Das Spiel ist auf dieser Seite noch nicht eingerichtet.
+  unknown: Unbekannte Aktion.
+  failed: Das Signalfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).
@@ -351,25 +356,26 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Halte die Laterne brennend · [{tag}]
-  state_roaring: Brausende Flamme
-  state_steady: Gleichmäßige Flamme
-  state_smoldering: Glimmende Glut
+  title: Keep the Lantern Lit · [{tag}]
+  state_roaring: Rauschende Flamme
+  state_steady: Stetige Flamme
+  state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line: Beacon-Level {level} · ein Schüren alle {every}
-  next_level: "{n} weitere Schürvorgänge bis Level {level}"
-  cold_at: Erkaltet {when}
-  cold_since: Erkaltet seit {when}. Das nächste Schüren entfacht sie wieder.
+  level_line: Signalfeuer-Stufe {level} · ein Schüren alle {every}
+  next_level: "{n} weitere Schürvorgänge bis Stufe {level}"
+  cold_at: Erlischt {when}
+  cold_since: Erloschen {when}. Das nächste Schüren entfacht es wieder.
   burning_since: Brennt seit {when}
   last: Zuletzt geschürt von **{name}** {when}
-  roaring_bonus: 'Brausend: doppelte Chancen auf glänzende Aufkleber!'
-  drop_waiting: "✨ Ein **{rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
-  drop_waiting_shiny: "🌟 Ein **Glänzender {rarity}** Aufkleber ist aus der Glut gefallen! Wer ihn zuerst beansprucht, behält ihn."
-  footer: Schüre sie ab und zu, damit sie brennt. Aufkleber fallen aus der Glut.
+  roaring_bonus: 'Rauschend: doppelte Chance auf Glänzend!'
+  drop_waiting: "✨ Ein **{rarity}**-Sticker ist aus der Glut gefallen! Der Erste, der ihn beansprucht, darf ihn behalten."
+  drop_waiting_shiny: "🌟 Ein **Glänzender {rarity}**-Sticker ist aus der Glut gefallen! Der Erste, der ihn beansprucht, darf ihn behalten."
+  footer: Schüre es hin und wieder, um es am Brennen zu halten. Sticker fallen aus der Glut.
   btn_stoke: Schüren
   btn_claim: Beanspruchen
   btn_album: Mein Album
+  btn_page: Journal öffnen
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -379,36 +385,36 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast den Beacon geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast den Beacon neu entfacht: {fuel}% Öl. +{xp} XP."
-  beacon_level_up: "🎉 Der Beacon hat Level {level} erreicht: Jeder kann jetzt alle {every} schüren und sie brennt länger."
-  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
+  stoked: "🔥 Du hast das Signalfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Signalfeuer wieder entfacht: {fuel}% Öl. +{xp} XP."
+  beacon_level_up: "🎉 Das Signalfeuer hat Stufe {level} erreicht: Jeder kann jetzt alle {every} schüren und es brennt länger."
+  you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
   next_stoke: 'Dein nächstes Schüren: {when}.'
   cooldown: "⏳ Du hast vor Kurzem geschürt. Dein nächstes Schüren: {when}."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Glänzend"
   too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
-  nothing_to_claim: Momentan wartet kein Aufkleber. Schüre den Beacon und vielleicht fällt einer heraus.
+  nothing_to_claim: Momentan liegt kein Sticker bereit. Schüre das Signalfeuer und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
   album_title: "{name}s Feldjournal · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    **{have}/{total}** Aufkleber gesammelt · **{shiny}** Glänzend
+    Gesammelt **{have}/{total}** Sticker · **{shiny}** Glänzend
   album_missing: "???"
-  album_empty: 'Noch keine Aufkleber: Schüre den Beacon und beanspruche, was herausfällt.'
-  wlo_only: "„Halte die Laterne brennend“ wird auf dem Discord-Server von WLO gespielt."
+  album_empty: 'Noch keine Sticker: Schüre das Signalfeuer und beanspruche, was herausfällt.'
+  wlo_only: Keep the Lantern Lit wird auf WLOs Discord-Server gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Etwas ist mit dem Beacon schiefgelaufen. Versuche es gleich noch einmal.
-  post_denied: Nur R5s und Stewards können die Spielnachricht posten.
-  posted: Die Spielnachricht befindet sich jetzt in diesem Kanal{pinned}. Eventuell vorhandene alte Nachrichten wurden entfernt.
-  posted_pinned: ", angepinnt"
+  failed: Beim Signalfeuer ist etwas schiefgelaufen. Versuche es in einem Moment erneut.
+  post_denied: Nur R5s und Stewards können die Nachricht des Spiels posten.
+  posted: Die Nachricht des Spiels befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
+  posted_pinned: ", angeheftet"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  wipe_ask: "„Halte die Laterne brennend“ für alle zurücksetzen? Der Beacon geht zurück auf Level 1 und kalt, und die XP, Aufkleber sowie Abklingzeiten aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt an ihrem Ort."
-  btn_wipe: Alles zurücksetzen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und der Beacon startet wieder als kalt.
-  post_failed: Der Bot konnte hier nicht posten. Er benötigt die Berechtigungen „Kanäle ansehen“, „Nachrichten senden“, „Links einbetten“ und „Nachrichtenverlauf lesen“ (sowie „Nachrichten verwalten“, um sie anzupinnen).
+  wipe_ask: Keep the Lantern Lit für alle zurücksetzen? Das Signalfeuer kehrt zu Stufe 1 und "kalt" zurück und die XP, Sticker und Abklingzeiten aller Spieler werden gelöscht. Das kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist.
+  btn_wipe: Alles löschen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Signalfeuer beginnt wieder bei "kalt".
+  post_failed: Der Bot konnte hier nichts posten. Er benötigt "Kanal anzeigen", "Nachrichten senden", "Links einbetten" und "Nachrichtenverlauf lesen" (und "Nachrichten verwalten", um es anzuheften).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."

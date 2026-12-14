@@ -191,16 +191,17 @@ pwa:
 identity:
   account: Dein Account
   sign_in: Anmelden
-  signing_in: Anmeldung läuft…
+  signing_in: Anmelden…
   sign_in_failed: Anmeldung fehlgeschlagen, versuche es erneut
   sign_in_again: Erneut anmelden
   refresh: Zugriff aktualisieren
   sign_out: Abmelden
   force_update: App aktualisieren
-  force_updating: Aktualisierung läuft…
+  force_updating: Aktualisieren…
   dashboard: Allianz-Dashboard
   steward_tools: Steward-Tools
   user_dashboard: Benutzer-Dashboard
+  lantern: Die Laterne brennen lassen
   close: Schließen
   role_steward: Steward
   role_r5: R5
@@ -212,9 +213,9 @@ identity:
   alliance_label: Allianz
   alliance_none: keine
   access_title: Dein Zugriff
-  access_view: Live-Karte, Zeitpläne und Ranglisten ansehen
+  access_view: Die Live-Karte, Zeitpläne und Ranglisten ansehen
   access_draft: Pläne im Planer-Modus entwerfen
-  access_join: Dem NAP Discord-Server beitreten für mehr Zugriff
+  access_join: Dem NAP Discord-Server beitreten, um mehr Zugriff zu erhalten
   access_ask_leader: Bitte deinen R4 oder R5, deine Pläne als Vorschläge zu senden
   access_send: Vorschläge für Karte, Ranglisten, Blacklist und Belohnungen senden (5 pro Tag)
   access_send_unlimited: Vorschläge ohne tägliches Limit senden
@@ -225,4 +226,4 @@ identity:
   expires_today: Anmeldung läuft heute ab
   found_role_id: gefunden über Rollen-ID
   found_role_name: gefunden über Rollenname
-  found_nickname: gefunden über Nickname
+  found_nickname: gefunden über Spitzname

@@ -191,16 +191,17 @@ pwa:
 identity:
   account: Votre compte
   sign_in: Se connecter
-  signing_in: Connexion…
-  sign_in_failed: Échec de la connexion, réessayez
+  signing_in: Connexion en cours…
+  sign_in_failed: Échec de la connexion, veuillez réessayer
   sign_in_again: Se reconnecter
   refresh: Actualiser l'accès
   sign_out: Se déconnecter
   force_update: Mettre à jour l'application
-  force_updating: Mise à jour…
+  force_updating: Mise à jour en cours…
   dashboard: Tableau de bord de l'Alliance
   steward_tools: Outils de l'Intendant
   user_dashboard: Tableau de bord utilisateur
+  lantern: Maintenir la Lanterne allumée
   close: Fermer
   role_steward: Intendant
   role_r5: R5

@@ -1943,16 +1943,79 @@ season_pauses:
   fix_undo_confirm: Annullare questa correzione? Quelle settimane tornano alle alleanze della rotazione.
   fix_by: da {name}
   fix_no_weeks: Nessuna settimana futura può essere corretta al momento.
+lantern:
+  page_title: Mantieni la Lanterna Accesa
+  ribbon: "[{tag}] {set} · Livello faro {level}"
+  sign_in_needed: Accedi con Discord per giocare.
+  sign_in: Accedi con Discord
+  wlo_only: Mantieni la Lanterna Accesa è un gioco WLO. Accedi come membro WLO per giocare.
+  loading: Accensione della lanterna…
+  load_failed: Impossibile raggiungere il faro. Riprovo a breve.
+  state_roaring: Fiamma ruggente
+  state_steady: Fiamma costante
+  state_smoldering: Braci ardenti
+  state_cold: Cenere fredda
+  roaring_bonus: Probabilità Lucente ×2
+  oil: "{n}% olio"
+  oil_label: Olio
+  burning_for: Acceso da {time}
+  cold_for: Freddo da {time}
+  never_lit: Mai acceso
+  stoke: Alimenta (+8%)
+  relight: Riaccendi (+35%)
+  stoke_wait: Prossima alimentazione {when}
+  brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
+  hint: Alimenta ogni {every} · {chance}% probabilità di rilascio a ogni alimentazione
+  fact_next: Prossimo livello
+  fact_next_value_one: tra {n} alimentazione
+  fact_next_value_other: tra {n} alimentazioni
+  fact_cold: Si spegne
+  fact_last: Ultima alimentazione
+  fact_last_value: "{name}, {when}"
+  drop_title: Un adesivo {rarity}!
+  drop_title_shiny: Un adesivo {rarity} Lucente!
+  drop_claim: Tocca per riscattare
+  drop_announce: Un adesivo è caduto dal faro. Il primo che lo riscatta se lo tiene.
+  you_stoked: Hai aggiunto {n}% olio. +{xp} XP
+  you_relit: Hai riacceso il faro. +{xp} XP
+  beacon_up: Il faro ha raggiunto il livello {level}!
+  you_dropped: 'È caduto un adesivo: riscattalo prima che lo faccia qualcun altro!'
+  on_cooldown: Hai alimentato di recente. Prossima alimentazione {when}.
+  claimed_new: Hai riscattato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
+  claimed_dupe: Hai riscattato {name} ({rarity}) di nuovo. +{xp} XP
+  shiny_word: Lucente
+  too_late: 'Troppo tardi: {name} l''ha riscattato.'
+  too_late_nobody: 'Troppo tardi: qualcuno è stato più veloce.'
+  level_up: Hai raggiunto il livello {level}!
+  failed: Non ha funzionato. Riprova.
+  my_level: Il tuo livello
+  my_xp: "{into}/{need} XP al livello {next}"
+  journal_title: "[{tag}] Diario di campo · {set}"
+  collected: Raccolti {have}/{all} adesivi · {shiny} Lucenti
+  page_one: Pagina I · Ufficiali
+  page_two: Pagina II · Membri
+  missing: "???"
+  rarity_common: Comune
+  rarity_uncommon: Non comune
+  rarity_rare: Raro
+  rarity_epic: Epico
+  rarity_relic: Reliquia
+  owned_count: "×{n}"
+  shiny_count: "{n} Lucenti"
+  inspect_close: Chiudi
+  inspect_have_one: Hai {n} copia
+  inspect_have_other: Hai {n} copie
+  rank_r5: Leader Alleanza (R5)
 activity:
   page_title: Portale Discord
   sub_steward: Portale Steward
   sub_officer: Portale Ufficiale
   sub_player: Portale Giocatore
-  connecting: Connessione a Discord in corso...
-  no_answer: Discord non ha risposto. Chiudi l'attività e riaprila.
-  signing_in: Accesso con Discord in corso...
-  sign_in_failed: L'accesso a Discord non ha funzionato. Chiudi l'attività e riaprila.
-  outside_discord: Questo è il menu per l'attività LA-S78 in Discord. Aprilo da Discord; qui viene mostrato ciò che vedrebbe il tuo attuale accesso.
+  connecting: Connessione a Discord…
+  no_answer: Discord non ha risposto. Chiudi l'Attività e riaprila.
+  signing_in: Accesso con Discord…
+  sign_in_failed: L'accesso con Discord non ha funzionato. Chiudi l'Attività e riaprila.
+  outside_discord: Questo è il menu per l'Attività LA-S78 su Discord. Aprilo da Discord; qui mostra ciò che il tuo attuale login vedrebbe.
   sec_steward: Steward
   sec_steward_note: Leadership del server
   sec_officer: Ufficiale
@@ -1975,13 +2038,13 @@ activity:
       sub: Posizioni, ultimo avvistamento e aggiornamento
     dashboard:
       title: Dashboard Alleanza
-      sub: Membri, grafici e rotatore carovane
+      sub: Membri, grafici e il giro carovane
     nominate:
-      title: Candidature premi
-      sub: Candidare i giocatori per i premi di questa settimana
+      title: Nomine ricompense
+      sub: Nomina i giocatori per le ricompense di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuisci i premi del Re
+      sub: Distribuisci le ricompense del Re
     calendar:
       title: Calendario
       sub: Eventi, il Campidoglio e la Guerra tra Regni
@@ -1990,10 +2053,13 @@ activity:
       sub: Alleanze, posizioni e confini NAP
     rules:
       title: Regole del server
-      sub: NAP, il Campidoglio, migrazione e altro
+      sub: NAP, Campidoglio, migrazione e altro
     guides:
       title: Guide di gioco
-      sub: Meccaniche, strategie e Eroi & Build
+      sub: Meccaniche, strategie ed Eroi & Build
     user:
-      title: Le mie impostazioni
+      title: Impostazioni
       sub: Aspetto e il tuo account
+    lantern:
+      title: Mantieni la Lanterna Accesa
+      sub: Faro e album adesivi WLO
