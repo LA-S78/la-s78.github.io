@@ -129,6 +129,10 @@
     flex: 1 1 auto !important;
     overflow: hidden !important;
     align-items: center !important;
+    /* Inside the fullscreen box's side padding: at the window's full width (100vw, the
+       phones' rule) it ran past the right edge, and the zoom buttons in its corner with it */
+    width: 100%;
+    max-width: 100%;
   }
 
   #map-container.is-fullscreen .game-map svg {
