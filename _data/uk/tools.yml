@@ -1980,11 +1980,8 @@ lantern:
   burning_for: Горить протягом {time}
   cold_for: Холодний протягом {time}
   never_lit: Ще не запалювався
-  stoke: Підкинути (+8%)
-  relight: Запалити знову (+35%)
   stoke_wait: Наступне підкидання {when}
   brazier_label: 'Жаровня: {state}, {n}% оливи. Натисніть, щоб підкинути.'
-  hint: Підкидайте кожні {every} · {chance}% шанс випадіння при підкиданні
   fact_next: Наступний рівень
   fact_next_value_one: через {n} підкидання
   fact_next_value_few: через {n} підкидання
@@ -1998,7 +1995,6 @@ lantern:
   you_relit: Ви запалили маяк знову. +{xp} XP
   beacon_up: Маяк досяг рівня {level}!
   you_dropped: 'Випала наклейка: заберіть її, поки це не зробив хтось інший!'
-  on_cooldown: Ви нещодавно підкидали. Наступне підкидання {when}.
   claimed_new: Ви забрали {name} ({rarity})! Нова у вашому альбомі. +{xp} XP
   claimed_dupe: Ви знову забрали {name} ({rarity}). +{xp} XP
   shiny_word: Блискуча

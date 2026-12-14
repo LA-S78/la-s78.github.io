@@ -362,7 +362,6 @@ bot_lantern:
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line: Leuchtfeuerstufe {level} · jeder kann alle {every} nachlegen
   next_level: "{n} weitere Male nachlegen bis Stufe {level}"
   cold_at: Wird kalt {when}
   cold_since: Wurde kalt {when}. Das nächste Nachlegen entzündet es wieder.
@@ -385,10 +384,7 @@ bot_lantern:
   hours_other: "{count} Stunden"
   stoked: "🔥 Du hast nachgelegt: {fuel}% Öl (+{added}%). +{xp} XP."
   relit: "🔥 Du hast das Leuchtfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
-  beacon_level_up: "🎉 Das Leuchtfeuer hat Stufe {level} erreicht: Jeder kann jetzt alle {every} nachlegen und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke: 'Dein nächstes Nachlegen: {when}.'
-  cooldown: "⏳ Du hast vor Kurzem nachgelegt. Dein nächstes Nachlegen: {when}."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"

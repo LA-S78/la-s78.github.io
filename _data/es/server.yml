@@ -362,7 +362,6 @@ bot_lantern:
   state_smoldering: Brasas ardientes
   state_cold: Cenizas frías
   oil: 'Aceite: {bar} {n}%'
-  level_line: Nivel de la baliza {level} · una alimentación cada {every}
   next_level: "{n} alimentaciones más para el nivel {level}"
   cold_at: Se enfría {when}
   cold_since: Se enfrió {when}. La próxima alimentación la reavivará.
@@ -385,10 +384,7 @@ bot_lantern:
   hours_other: "{count} horas"
   stoked: "🔥 Alimentaste la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
   relit: "🔥 Reavivaste la baliza: {fuel}% aceite. +{xp} XP."
-  beacon_level_up: "🎉 La baliza alcanzó el nivel {level}: ahora todos pueden alimentar cada {every}, y arde más tiempo."
   you_dropped: "✨ ¡Cayó una pegatina! Reclámala antes de que alguien más lo haga."
-  next_stoke: 'Tu próxima alimentación: {when}.'
-  cooldown: "⏳ Alimentaste recientemente. Tu próxima alimentación: {when}."
   claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
   claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"

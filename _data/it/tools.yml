@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Accesa da {time}
   cold_for: Fredda da {time}
   never_lit: Mai accesa
-  stoke: Alimenta (+8%)
-  relight: Riaccendi (+35%)
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint: Alimenta ogni {every} · {chance}% probabilità di drop per alimentazione
   fact_next: Livello successivo
   fact_next_value_one: tra {n} alimentazione
   fact_next_value_other: tra {n} alimentazioni
@@ -1978,7 +1975,6 @@ lantern:
   you_relit: Hai riacceso il faro. +{xp} XP
   beacon_up: Il faro ha raggiunto il livello {level}!
   you_dropped: 'È caduto un adesivo: reclamalo prima che lo faccia qualcun altro!'
-  on_cooldown: Hai alimentato di recente. Prossima alimentazione {when}.
   claimed_new: Hai reclamato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
   claimed_dupe: Hai reclamato {name} ({rarity}) di nuovo. +{xp} XP
   shiny_word: Shiny

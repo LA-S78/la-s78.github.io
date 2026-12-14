@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Brûle depuis {time}
   cold_for: Éteint depuis {time}
   never_lit: Jamais allumé
-  stoke: Alimenter (+8%)
-  relight: Rallumer (+35%)
   stoke_wait: Prochaine alimentation {when}
   brazier_label: 'Le brasier : {state}, {n}% huile. Appuyez pour alimenter.'
-  hint: Alimenter toutes les {every} · {chance}% chance de trouver par alimentation
   fact_next: Niveau suivant
   fact_next_value_one: dans {n} alimentation
   fact_next_value_other: dans {n} alimentations
@@ -1978,7 +1975,6 @@ lantern:
   you_relit: Vous avez rallumé la balise. +{xp} XP
   beacon_up: La balise a atteint le niveau {level} !
   you_dropped: 'Un autocollant est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
-  on_cooldown: Vous avez alimenté récemment. Prochaine alimentation {when}.
   claimed_new: Vous avez réclamé {name} ({rarity}) ! Nouveau dans votre album. +{xp} XP
   claimed_dupe: Vous avez de nouveau réclamé {name} ({rarity}). +{xp} XP
   shiny_word: Brillant

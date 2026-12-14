@@ -12,7 +12,9 @@
 //   - /lantern on its own: the beacon privately, with the same buttons (the message may be
 //     far up a busy channel); action:album: the album.
 //   - action:wipe (Stewards): after a confirm button, a fresh start for everyone (beacon,
-//     XP, stickers, cooldowns), so the numbers can be tried live and changed.
+//     XP, stickers), so the numbers can be tried live and changed.
+//   - One cooldown for everyone (owner, R1): after a stoke nobody stokes until it ends, and
+//     the next stoke must be someone else's (a cold beacon can be relit by anyone).
 
 import { InteractionResponseType } from 'discord-interactions';
 import { resolveActorName, resolveUserId, sendEphemeralMessage } from './_bot_common.js';
@@ -30,6 +32,8 @@ import {
   claim,
   coldAt,
   cooldownMs,
+  currentStickers,
+  dropRarity,
   fuelAt,
   lanternReady,
   playerLevel,
@@ -76,7 +80,7 @@ function beaconEmbed(b, now, site) {
   const lines = [
     `**${say(`bot_lantern.state_${state}`)}**`,
     say('bot_lantern.oil', { bar: bar(fuel), n: Math.round(fuel) }),
-    say('bot_lantern.level_line', {
+    say('bot_lantern.level_line_shared', {
       level: b.level,
       every: duration(cooldownMs(b.level)),
     }),
@@ -92,13 +96,16 @@ function beaconEmbed(b, now, site) {
     lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnPerMs(b.level)) }));
   }
   if (b.last) lines.push(say('bot_lantern.last', { name: b.last.name, when: ts(b.last.at) }));
+  // The shared cooldown: when the next stoke opens (a cold beacon can be relit right away)
+  if (cold && b.next > now) lines.push(say('bot_lantern.next_open', { when: ts(b.next) }));
+  else if (cold) lines.push(say('bot_lantern.next_ready'));
   if (fuel >= ROARING) lines.push(say('bot_lantern.roaring_bonus'));
   if (b.drop) {
-    const sticker = STICKERS.find((s) => s.id === b.drop.sticker);
+    // The rarity it fell with (rarities follow might and can change from day to day)
     lines.push(
       '',
       say(b.drop.shiny ? 'bot_lantern.drop_fell_shiny' : 'bot_lantern.drop_fell', {
-        rarity: rarityName(sticker?.rarity || 'common'),
+        rarity: rarityName(dropRarity(b.drop)),
       }),
     );
   }
@@ -225,11 +232,11 @@ export async function handleLanternButton(ctx) {
 
 async function doStoke(ctx, { uid, name, site }) {
   const out = await stoke({ uid, name });
-  if (!out.beacon) {
-    return sendEphemeralMessage(
-      ctx.res,
-      say('bot_lantern.cooldown', { when: ts(out.cooldownUntil) }),
-    );
+  if (out.wait === 'twice') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.wait_twice'));
+  }
+  if (out.wait) {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.wait_cooldown', { when: ts(out.until) }));
   }
   const lines = [
     say(out.relit ? 'bot_lantern.relit' : 'bot_lantern.stoked', {
@@ -240,14 +247,14 @@ async function doStoke(ctx, { uid, name, site }) {
   ];
   if (out.levelUp) {
     lines.push(
-      say('bot_lantern.beacon_level_up', {
+      say('bot_lantern.beacon_up_shared', {
         level: out.levelUp,
         every: duration(cooldownMs(out.levelUp)),
       }),
     );
   }
   if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
-  lines.push(say('bot_lantern.next_stoke', { when: ts(out.cooldownUntil) }));
+  lines.push(say('bot_lantern.next_stoke_shared', { when: ts(out.next) }));
   lines.push(levelLine(out.xpTotal, out.xp));
   await afterAnswer(() => refreshPost(site));
   return privately(ctx.res, {
@@ -268,11 +275,11 @@ async function doClaim(ctx, { uid, name, site }) {
         : say('bot_lantern.nothing_to_claim'),
     );
   }
-  const { sticker, shiny, duplicate, xp, xpTotal } = out;
+  const { sticker, rarity, shiny, duplicate, xp, xpTotal } = out;
   const text = say(duplicate ? 'bot_lantern.claimed_dupe' : 'bot_lantern.claimed_new', {
     icon: shiny ? '🌟' : '✨',
     name: sticker.name,
-    rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+    rarity: rarityName(rarity || sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
     xp,
   });
   await afterAnswer(() => refreshPost(site));
@@ -292,11 +299,11 @@ async function doClaim(ctx, { uid, name, site }) {
 
 /** The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest. */
 async function showAlbum(ctx, { uid, name }) {
-  const p = await readPlayer(uid);
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   const rows = [...RARITIES].reverse().flatMap((r) => {
-    const set = STICKERS.filter((s) => s.rarity === r);
+    const set = stickers.filter((s) => s.rarity === r);
     if (!set.length) return [];
     const names = set.map((s) => {
       const got = p.stickers[s.id];

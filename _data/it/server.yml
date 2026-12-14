@@ -362,7 +362,6 @@ bot_lantern:
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line: Livello faro {level} · un'alimentazione ogni {every}
   next_level: altre {n} alimentazioni per il livello {level}
   cold_at: Si raffredda {when}
   cold_since: Si è raffreddato {when}. La prossima alimentazione lo riaccenderà.
@@ -385,10 +384,7 @@ bot_lantern:
   hours_other: "{count} ore"
   stoked: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). +{xp} XP."
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
-  beacon_level_up: "🎉 Il faro ha raggiunto il livello {level}: ora tutti possono alimentarlo ogni {every} e la fiamma dura di più."
   you_dropped: "✨ È caduto un adesivo! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke: 'Prossima alimentazione: {when}.'
-  cooldown: "⏳ Hai alimentato di recente. Prossima alimentazione: {when}."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"

@@ -1961,11 +1961,8 @@ lantern:
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
   never_lit: Hiç yanmadı
-  stoke: Besle (+8%)
-  relight: Yeniden yak (+35%)
   stoke_wait: Sonraki besleme {when}
   brazier_label: 'Mangal: {state}, {n}% yağ. Beslemek için dokunun.'
-  hint: Her {every} sürede bir besleyin · Her beslemede {chance}% düşme şansı
   fact_next: Sonraki seviye
   fact_next_value_one: "{n} beslemede"
   fact_next_value_other: "{n} beslemede"
@@ -1978,7 +1975,6 @@ lantern:
   you_relit: Feneri yeniden yaktınız. +{xp} XP
   beacon_up: Fener {level} seviyesine ulaştı!
   you_dropped: 'Bir çıkartma düştü: başkası kapmadan önce alın!'
-  on_cooldown: Yakın zamanda besleme yaptınız. Sonraki besleme {when}.
   claimed_new: "{name} ({rarity}) aldınız! Albümünüzde yeni. +{xp} XP"
   claimed_dupe: "{name} ({rarity}) tekrar aldınız. +{xp} XP"
   shiny_word: Parlak

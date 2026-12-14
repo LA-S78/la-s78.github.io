@@ -1980,11 +1980,8 @@ lantern:
   burning_for: Горит уже {time}
   cold_for: Остывает {time}
   never_lit: Еще не зажигали
-  stoke: Подбросить (+8%)
-  relight: Зажечь заново (+35%)
   stoke_wait: Следующая подпитка {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить топлива.'
-  hint: Подпитывайте каждые {every} · {chance}% шанс выпадения при подпитке
   fact_next: Следующий уровень
   fact_next_value_one: через {n} подпитку
   fact_next_value_few: через {n} подпитки
@@ -1998,7 +1995,6 @@ lantern:
   you_relit: Вы зажгли маяк заново. +{xp} ОП
   beacon_up: Маяк достиг {level} уровня!
   you_dropped: 'Выпала наклейка: забирайте, пока ее не забрал кто-то другой!'
-  on_cooldown: Вы недавно подпитывали маяк. Следующая подпитка {when}.
   claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
   shiny_word: Блестящая

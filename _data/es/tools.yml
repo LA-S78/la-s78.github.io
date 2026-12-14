@@ -1961,11 +1961,8 @@ lantern:
   burning_for: Ardiendo por {time}
   cold_for: Fría por {time}
   never_lit: Nunca encendida
-  stoke: Alimentar (+8%)
-  relight: Reencender (+35%)
   stoke_wait: Siguiente alimentación {when}
   brazier_label: 'El brasero: {state}, {n}% aceite. Toca para alimentar.'
-  hint: Alimentar cada {every} · {chance}% probabilidad de entrega por alimentación
   fact_next: Siguiente nivel
   fact_next_value_one: en {n} alimentación
   fact_next_value_other: en {n} alimentaciones
@@ -1978,7 +1975,6 @@ lantern:
   you_relit: Has reencendido la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
   you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
-  on_cooldown: Has alimentado recientemente. Siguiente alimentación {when}.
   claimed_new: "¡Has reclamado {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
   claimed_dupe: Has reclamado {name} ({rarity}) otra vez. +{xp} XP
   shiny_word: Brillante

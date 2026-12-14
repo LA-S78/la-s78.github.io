@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **L1 and L2 live, L3 built (2026-12-14).** Next: the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
+Status: **L1–L3 live; R1 built (shared cooldown, rarity from might) (2026-12-14).** Next: R2 (pictures in Discord), R3 (the page's sort and profile), the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -34,42 +34,57 @@ claiming earn **XP** towards a level.
   doesn't (below).
 - The mock-up's placeholder sticker ("Everyone's…") never goes live.
 
-## Proposed rules (numbers to agree)
+## Rules (R1, owner, 2026-12-14)
 
-| | Proposal | Why |
+The first rules (L1) gave each player their own cooldown. After trying it, the owner chose **one
+cooldown for everyone**, and **never the same player twice in a row**: after a stoke, nobody
+stokes until the cooldown ends, and then it must be someone else. A cold beacon can be relit
+by anyone at any time, the last stoker too (otherwise one player alone could never restart
+it). The owner also chose **rarity from might** and **rank as the sticker's type** (below).
+
+| | Rule | Why |
 |---|---|---|
-| A stoke | +8% oil; from cold, a relight gives +35% | As in the mock-up |
-| Stoke cooldown | 1 minute at beacon level 1, ×1.5 each level, at most 4 hours (reached at level 15) | Starts quick and lively; becomes a few times a day once the beacon is established (owner) |
-| Oil burns down | full to cold in 15 cooldowns: 15 minutes at level 1, about 10 hours at level 10, 60 hours from level 15 | Tied to the cooldown, so the effort needed is the same at every level (below) |
-| Beacon level | goes up with stokes from anyone in WLO: level *n* → *n*+1 takes 10 × *n* stokes | The first levels come in the first hour or so; level 15 after about 1,000 stokes |
-| Drop chance | 28% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 2% | Otherwise the quick early levels would shower stickers and the set would be complete in an hour |
-| Waiting drops | one at a time; it waits until someone claims it | First to grab wins. A stoke while one is waiting adds oil but drops nothing new |
-| Rarity | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% | As in the mock-up |
-| Shiny | 5%, or 10% while the oil is 90% or more | As in the mock-up: a reason to keep it roaring |
-| XP for stoking | 10 at the 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 1; relight from cold 25 | Same reason: XP from stoking every minute early on would dwarf everything after |
-| XP for stickers | in proportion to rarity: Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | The rarer the sticker, the more it's worth (owner). Each rarity adds the same to the average (about 25 XP a sticker) |
-| Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly, later ones slower |
+| A stoke | +12% oil; from cold, a relight gives +40% | Fewer stokes now (one per cooldown for all of WLO), so each counts for more |
+| The cooldown (shared) | 1 minute at beacon level 1, ×1.5 each level, at most 4 hours (reached at level 15) | Starts quick and lively; a few stokes a day once established |
+| Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
+| Oil burns down | full to cold in 20 cooldowns: 20 minutes at level 1, about 13 hours at level 10, 80 hours from level 15 | Tied to the cooldown, so the effort is the same at every level |
+| Beacon level | level *n* → *n*+1 takes 2*n*+3 stokes (5, 7, 9…) | One stoke per cooldown now, so far fewer stokes in all; level 15 after 252 |
+| Drop chance | 50% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15% | Fewer stokes, so each is more likely to drop something |
+| Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
+| Rarity | from might, worked out once a day (below) | Owner |
+| Rarity odds | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% (over the rarities the set has) | As in the mock-up |
+| Shiny | 5%, or 10% while the oil is 90% or more | A reason to keep it roaring |
+| XP for stoking | 40 at the 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 5; relight from cold at least 25 | Fewer stokes, so each is worth more |
+| XP for stickers | Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | By the rarity the sticker fell with |
+| Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly |
 
-**How much effort it takes.** Each stoke adds 8%, and the beacon loses about 6.7% per cooldown
-(100% over 15 cooldowns). So at any level:
-
-- **One player** stoking whenever they can just about holds it steady (creeping up slowly).
-- **Two or three players** stoking whenever they can bring it up to 100% within a few cooldowns,
-  and the Roaring bonus (90% and over, double Shiny odds) with them.
-- **Nobody** for 15 cooldowns: it goes cold, and the next stoke relights it at 35%.
-
-Once established (level 15), that's everyone in WLO stoking a few times a day between them,
-spread over their time zones; the beacon lasts two and a half days on a full tank.
+**How much effort it takes.** A stoke adds 12% and the beacon loses 5% a cooldown. With
+someone stoking each time the cooldown opens, it climbs 7% a cooldown; with a stoke every other
+cooldown, it still creeps up. Nobody for 20 cooldowns: cold, and the next stoke relights it at
+40%. Since one player can't stoke twice in a row, at least two are needed to keep it going.
 
 | Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
 |---|---|---|---|---|---|
-| 1 | 1 min | 15 min | 0 | 2% | 1 |
-| 5 | 5 min | 1.3 h | 100 | 2% | 1 |
-| 8 | 17 min | 4.3 h | 280 | 2% | 1 |
-| 10 | 38 min | 9.6 h | 450 | 4.5% | 2 |
-| 12 | 1.4 h | 21.6 h | 660 | 10% | 4 |
-| 14 | 3.2 h | 48.7 h | 910 | 23% | 8 |
-| 15 and up | 4 h | 60 h | 1,050 | 28% | 10 |
+| 1 | 1 min | 20 min | 0 | 15% | 5 |
+| 5 | 5 min | 1.7 h | 32 | 15% | 5 |
+| 8 | 17 min | 5.7 h | 77 | 15% | 5 |
+| 10 | 38 min | 12.8 h | 117 | 15% | 6 |
+| 12 | 1.4 h | 28.8 h | 165 | 18% | 14 |
+| 14 | 3.2 h | 65 h | 221 | 40% | 32 |
+| 15 and up | 4 h | 80 h | 252 | 50% | 40 |
+
+### Rarity from might, rank as type
+
+- **Rarity follows might.** Once a day (whoever plays first, after the answer), WLO's members
+  are read from the tracker (one request) and matched to the stickers by in-game name. Ranked by
+  might, the top 10% are **Relic** (at least one), the next 15% **Epic**, then 25% **Rare**,
+  25% **Uncommon**, and the rest **Common**. A player the tracker doesn't list keeps the rarity
+  they had (or the set file's). Kept in the store (`rarity`); nothing about players is written
+  to the repository.
+- **Changing rarity is handled cleanly:** a drop keeps the rarity it fell with (shown, and its
+  XP, by that); a sticker already claimed keeps the XP it gave; albums show today's rarity.
+- **Rank is the sticker's type** (R5, R4, R3…): the page's sort switch (by type or by rarity)
+  and the Discord book come in R2/R3.
 
 Levels after 15 change nothing but the number: a record of WLO's effort.
 
@@ -141,9 +156,9 @@ signed-in alliance being WLO.
 ## How it's built
 
 - **Game state** on the server, in the same Redis store as the planning board:
-  - the beacon (oil, last stoke, who);
-  - each player's cooldown (expiring by itself);
-  - the waiting drop;
+  - the beacon (oil, last stoke, who, when the shared cooldown ends);
+  - the waiting drop (with the rarity it fell with);
+  - today's rarities (from might);
   - each player's album and XP.
 
   Claiming is a single "take it if nobody has" step in the store, so two people pressing at
@@ -183,14 +198,19 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
 3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album
    copy, and a test with a few WLO players on dev.
    *Built.* The Test panel on the page (Stewards, and never on the live site): drop a sticker or
-   a Shiny, end your cooldown, set the oil, beacon level ±1, wipe. The albums are copied to the
+   a Shiny, end the cooldown, set the oil, beacon level ±1, work out rarities, wipe. The albums are copied to the
    Gist once a day (`lantern-albums.json`, the latest copy and the one before it; the test site
    copies to its test Gist). Phones checked down to 320 px wide and in landscape. The checklist
    for the test with players: `docs/LANTERN-TEST.md`.
    Whether Discord animates the brazier in its message (it shows animated WebP in some places,
    not all) is checked in L1; if not, the message uses a still frame, and the Activity and the
    website keep the animation.
-4. **L4. Live.** The message posted in WLO's channel.
+4. **R1. Shared cooldown and rarity from might** (owner, after the first tries). The rules
+   above. *Built.*
+5. **R2. Pictures in Discord:** the sticker book (the owner's book picture, eight stickers a
+   spread, ◀ ▶) and a profile card, drawn by the site's card renderer.
+6. **R3. The page:** sort the journal by type or by rarity, and the profile card.
+7. **L4. Live.** The message posted in WLO's channel.
 
 ## What the owner provides
 

@@ -362,7 +362,6 @@ bot_lantern:
   state_smoldering: Kor halindeki közler
   state_cold: Soğuk kül
   oil: 'Yağ: {bar} {n}%'
-  level_line: İşaret seviyesi {level} · her {every} bir körükleme
   next_level: "{level} seviyesine ulaşmak için {n} körükleme daha gerekiyor"
   cold_at: "{when} tarihinde soğuyacak"
   cold_since: "{when} tarihinde soğudu. Bir sonraki körükleme onu yeniden yakar."
@@ -385,10 +384,7 @@ bot_lantern:
   hours_other: "{count} saat"
   stoked: "🔥 İşareti körükledin: {fuel}% yağ (+{added}%). +{xp} XP."
   relit: "🔥 İşareti yeniden yaktın: {fuel}% yağ. +{xp} XP."
-  beacon_level_up: "🎉 İşaret {level} seviyesine ulaştı: artık herkes {every} bir körükleyebilir ve daha uzun süre yanar."
   you_dropped: "✨ Bir etiket düştü! Başkası kapmadan önce al."
-  next_stoke: 'Bir sonraki körükleme zamanın: {when}.'
-  cooldown: "⏳ Yakın zamanda körükledin. Bir sonraki körükleme zamanın: {when}."
   claimed_new: "{icon} **{name}** ({rarity}) etiketini aldın! Albümünde yeni. +{xp} XP."
   claimed_dupe: "{icon} **{name}** ({rarity}) etiketini tekrar aldın: bu bir kopya. +{xp} XP."
   shiny_word: ", Parlak"
