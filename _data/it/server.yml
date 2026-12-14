@@ -358,24 +358,27 @@ bot_map:
   season_2: Stagione 2
 bot_lantern:
   title: Mantieni la Lanterna accesa · [{tag}]
+  status_ready: Pronto per essere alimentato!
+  status_busy: 'In fiamme: il prossimo rifornimento apre {when}.'
+  status_out: Il fuoco è spento! Chiunque può riaccenderlo.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
   state_smoldering: Braci fumanti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line_shared: Livello faro {level} · una ravvivata ogni {every}, condiviso da tutti
-  next_level: "{n} altre ravvivate al livello {level}"
-  top_level: 'Livello massimo: ogni ravvivata ora conta per il record della WLO'
+  level_line_shared: Livello faro {level} · un rifornimento ogni {every}, condiviso da tutti
+  next_level: "{n} rifornimenti in più per il livello {level}"
+  top_level: 'Livello massimo: ogni rifornimento ora conta per il record di WLO'
   cold_at: Si spegne {when}
-  cold_since: Si è spento {when}. La prossima ravvivata lo riaccenderà.
-  burning_since: Acceso dal {when}
-  last: Ultima ravvivata di **{name}** {when}
-  roaring_bonus: 'Ruggente: probabilità doppie di trovare adesivi Shiny!'
-  drop_fell: "✨ Un adesivo è scivolato fuori dalle braci: **{rarity}**! Il primo a richiederlo lo terrà."
-  drop_fell_shiny: "🌟 Un adesivo **Shiny** è scivolato fuori dalle braci: **{rarity}**! Il primo a richiederlo lo terrà."
-  footer: Ravvivalo di tanto in tanto per tenerlo acceso. Gli adesivi cadono dalle braci.
-  btn_stoke: Ravviva
-  btn_claim: Richiedi
+  cold_since: Spento {when}. Il prossimo rifornimento lo riaccenderà.
+  burning_since: Acceso da {when}
+  last: Ultimo rifornimento di **{name}** {when}
+  roaring_bonus: 'Ruggente: probabilità doppie di ottenere uno sticker Shiny!'
+  drop_fell: "✨ Uno sticker è caduto dalle braci: **{rarity}**! Il primo che lo reclama lo tiene."
+  drop_fell_shiny: "🌟 Uno sticker **Shiny** è caduto dalle braci: **{rarity}**! Il primo che lo reclama lo tiene."
+  footer: Alimentalo ogni tanto per tenerlo acceso. Gli sticker cadono dalle braci.
+  btn_stoke: Alimenta
+  btn_claim: Reclama
   btn_album: Il mio album
   btn_page: Apri il diario
   rarity_common: Comune
@@ -387,48 +390,53 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
-  stoked: "🔥 Hai ravvivato il faro: {fuel}% olio (+{added}%). +{xp} XP."
+  stoked: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). +{xp} XP."
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
-  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima ravvivata sarà disponibile dopo {every} e brucerà più a lungo."
-  you_dropped: "✨ Un adesivo è caduto! Richiedilo prima di qualcun altro."
-  next_stoke_shared: 'La prossima ravvivata sarà disponibile {when}, per qualcun altro: passa la torcia!'
-  wait_cooldown: "⏳ Il faro è stato ravvivato di recente. La prossima ravvivata sarà disponibile {when}."
-  wait_twice: "⏳ Lo hai ravvivato tu per ultimo: la prossima ravvivata deve essere di qualcun altro. Potrai ravvivarlo di nuovo dopo di loro, oppure se si spegne."
-  claimed_new: "{icon} Hai richiesto **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
-  claimed_dupe: "{icon} Hai richiesto **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
+  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: il prossimo rifornimento apre dopo {every} e brucerà più a lungo."
+  you_dropped: "✨ È caduto uno sticker! Reclamalo prima che lo faccia qualcun altro."
+  next_stoke_shared: 'Il prossimo rifornimento apre {when}, per qualcun altro: passa la torcia!'
+  wait_cooldown: "⏳ Il faro è stato alimentato di recente. Il prossimo rifornimento apre {when}."
+  wait_twice: "⏳ Lo hai alimentato tu l'ultima volta: il prossimo rifornimento deve farlo qualcun altro. Puoi alimentarlo di nuovo dopo di loro, o se si spegne."
+  claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
+  claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Troppo tardi: **{name}** lo ha richiesto {when}.'
-  nothing_to_claim: Non ci sono adesivi in attesa al momento. Ravviva il faro e forse ne uscirà uno.
-  your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
+  too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
+  nothing_to_claim: Non c'è nessuno sticker in attesa al momento. Alimenta il faro e qualcuno potrebbe cadere.
+  your_level: 'Tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Raccolti **{have}/{total}** adesivi · **{shiny}** Shiny
+    Sticker raccolti **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Ancora nessun adesivo: ravviva il faro e richiedi quello che cade.'
-  wlo_only: Mantieni la Lanterna accesa si gioca sul server Discord della WLO.
-  not_ready: La Lanterna non è ancora stata configurata su questo sito.
-  failed: Qualcosa è andato storto con il faro. Riprova tra un istante.
-  post_first_denied: 'Il gioco non è ancora iniziato: un R5 o uno Steward può avviarlo con /lantern nel canale dedicato.'
+  album_empty: 'Nessuno sticker ancora: alimenta il faro e reclama ciò che cade.'
+  book_heading: "[{tag}] Diario di campo · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_spread: Pagina {n} di {total}
+  btn_book_prev: Indietro
+  btn_book_next: Avanti
+  wlo_only: Mantieni la Lanterna accesa si gioca sul server Discord di WLO.
+  not_ready: La Lanterna non è ancora configurata su questo sito.
+  failed: Qualcosa è andato storto con il faro. Riprova tra poco.
+  post_first_denied: 'Il gioco non è ancora iniziato: un R5 o un Ufficiale può avviarlo con /lantern nel canale dedicato.'
   use_channel: 'Mantieni la Lanterna accesa si gioca in {channel}: usa /lantern lì.'
-  post_recent: 'Il gioco è stato appena pubblicato: {link}'
-  posted: Il messaggio di gioco è ora in questo canale{pinned}. Ogni altro precedente è stato rimosso.
+  post_recent: 'Il gioco è appena stato pubblicato: {link}'
+  posted: Il messaggio del gioco è ora in questo canale{pinned}. Eventuali messaggi precedenti sono stati rimossi.
   posted_pinned: ", fissato"
-  wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask_all: Resettare Mantieni la Lanterna accesa per tutti? Il faro tornerà al livello 1 e spento, e il livello, i PE e gli adesivi di ogni giocatore verranno eliminati. Questa operazione non può essere annullata. Il messaggio del gioco rimarrà dove si trova.
-  wipe_ask_beacon: Resettare il faro? Tornerà al livello 1 e spento. I giocatori conserveranno livelli, PE e adesivi. Questa operazione non può essere annullata.
-  wipe_ask_xp: Resettare il livello e i PE di ogni giocatore? Tutti torneranno al livello 1. Gli adesivi e il faro rimarranno. Questa operazione non può essere annullata.
-  wipe_ask_stickers: Resettare gli adesivi di ogni giocatore? Ogni album verrà svuotato. I livelli, i PE e il faro rimarranno. Questa operazione non può essere annullata.
+  wipe_denied: Solo gli Ufficiali possono resettare il gioco.
+  wipe_ask_all: Resettare Mantieni la Lanterna accesa per tutti? Il faro tornerà al livello 1 e spento, e il livello, i PE e gli sticker di ogni giocatore verranno cancellati. Questa azione è irreversibile. Il messaggio del gioco rimarrà dove si trova.
+  wipe_ask_beacon: Resettare il faro? Tornerà al livello 1 e spento. I giocatori conserveranno i loro livelli, i PE e gli sticker. Questa azione è irreversibile.
+  wipe_ask_xp: Resettare il livello e i PE di ogni giocatore? Tutti torneranno al livello 1. Gli sticker e il faro rimarranno. Questa azione è irreversibile.
+  wipe_ask_stickers: Resettare gli sticker di ogni giocatore? Ogni album verrà svuotato. I livelli, i PE e il faro rimarranno. Questa azione è irreversibile.
   btn_wipe: Resetta tutto
-  btn_wipe_beacon: Resetta il faro
+  btn_wipe_beacon: Resetta faro
   btn_wipe_xp: Resetta livelli e PE
-  btn_wipe_stickers: Resetta adesivi
-  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il faro ricomincia da spento.
-  wiped_beacon: 'Il faro è stato resettato: livello 1 e spento. I giocatori mantengono livelli, PE e adesivi.'
-  wiped_xp: Resettati livelli e PE di {players} giocatori. Gli adesivi e il faro rimangono.
-  wiped_stickers: Resettati gli adesivi di {players} giocatori. I livelli, i PE e il faro rimangono.
-  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi di Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi Cronologia Messaggi (e Gestisci Messaggi per fissarlo).
+  btn_wipe_stickers: Resetta sticker
+  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il faro riparte da spento.
+  wiped_beacon: 'Il faro è stato resettato: livello 1 e spento. I giocatori mantengono i loro livelli, PE e sticker.'
+  wiped_xp: Resettati i livelli e i PE di {players} giocatori. Gli sticker e il faro rimangono.
+  wiped_stickers: Resettati gli sticker di {players} giocatori. I livelli, i PE e il faro rimangono.
+  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi di Visualizzazione Canale, Invio Messaggi, Inserimento Link ed Elaborazione Cronologia Messaggi (e Gestione Messaggi per fissarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."
