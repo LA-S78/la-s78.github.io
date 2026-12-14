@@ -505,7 +505,9 @@
 .ln-spread {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* Two equal pages whatever is on them, so the spine stays in the middle (minmax(0, …):
+     a long name can't widen its page) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   border-radius: 8px;
   overflow: hidden;
   background: radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
@@ -530,8 +532,16 @@
   pointer-events: none;
 }
 .ln-page {
+  min-width: 0;
   padding: 16px 16px 18px;
   color: #3a2614;
+}
+/* Room either side of the spine, so no sticker sits in the fold */
+.ln-page:first-child {
+  padding-right: 30px;
+}
+.ln-page + .ln-page {
+  padding-left: 30px;
 }
 .ln-page-meta {
   display: flex;
@@ -548,7 +558,7 @@
 }
 .ln-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px 8px;
   margin: 0;
   padding: 0;
@@ -688,17 +698,22 @@
 }
 .ln-name {
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding: 2px 8px;
+  /* A long name wraps (at its hyphen, else anywhere) rather than pushing the page wider */
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 2px 5px;
   border-radius: 4px;
   font-family: var(--font-headers);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
+  letter-spacing: -0.01em;
   font-weight: 700;
   color: #2b1a0c;
   background: linear-gradient(180deg, #efe0be 0%, #d4ba88 100%);
   border: 1px solid #8a6939;
+}
+/* A long name (bunny-Попрыгайчик) a little smaller, so it breaks at its hyphen, not mid-word */
+.ln-name.is-long {
+  font-size: 0.62rem;
 }
 .ln-slot:not(.is-owned) .ln-name {
   background: rgba(92, 65, 36, 0.14);
@@ -783,13 +798,17 @@
   .ln-spread::after {
     display: none;
   }
+  .ln-page:first-child {
+    padding-right: 16px;
+  }
   .ln-page + .ln-page {
+    padding-left: 16px;
     border-top: 1px dashed rgba(92, 62, 30, 0.35);
   }
 }
 @media (max-width: 380px) {
   .ln-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ln-facts {
     grid-template-columns: 1fr;

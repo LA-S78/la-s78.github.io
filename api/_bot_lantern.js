@@ -3,16 +3,18 @@
 // WLO's server only. The rules and the store: api/_lantern.js.
 //
 //   - The game's message: the beacon (its picture, oil, level, who stoked last, when it goes
-//     cold) with Stoke, Claim (while a sticker waits) and My album. Posted by an R5 or Steward
-//     with /lantern action:post in the channel; posting again moves it (the old one is
-//     removed) and pins it. It's in English, as every shared post.
+//     cold) with Stoke, Claim (while a sticker waits) and My album. Posted with /lantern in
+//     its channel; posting again moves it down (the old one is removed) and pins it. It's in
+//     English, as every shared post.
 //   - Each press answers privately (only the presser sees it, in their language): what the
 //     stoke did and the XP, the sticker claimed, or the album. The message is then edited in
 //     place for everyone (after the answer where Vercel allows it).
-//   - /lantern on its own: the beacon privately, with the same buttons (the message may be
-//     far up a busy channel); action:album: the album.
-//   - action:wipe (Stewards): after a confirm button, a fresh start for everyone (beacon,
-//     XP, stickers), so the numbers can be tried live and changed.
+//   - /lantern on its own posts the game's message (owner, 2026-12-14): anyone may, in the
+//     game's channel (it brings a buried message back down); starting it or moving it to
+//     another channel is for R5s and Stewards. action:album: the album (in the game's channel).
+//   - action:wipe… (Stewards): after a confirm button, wipes the beacon, everyone's levels and
+//     XP, everyone's stickers, or everything, so the numbers can be tried live and changed
+//     without losing everything at once.
 //   - One cooldown for everyone (owner, R1): after a stoke nobody stokes until it ends, and
 //     the next stoke must be someone else's (a cold beacon can be relit by anyone).
 
@@ -25,6 +27,7 @@ import { inLocale, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { LANTERN_SET, STICKERS } from './_lantern_stickers.js';
 import {
+  MAX_LEVEL,
   RARITIES,
   ROARING,
   beaconState,
@@ -84,10 +87,9 @@ function beaconEmbed(b, now, site) {
       level: b.level,
       every: duration(cooldownMs(b.level)),
     }),
-    say('bot_lantern.next_level', {
-      n: stokesFor(b.level + 1) - b.stokes,
-      level: b.level + 1,
-    }),
+    b.level >= MAX_LEVEL
+      ? say('bot_lantern.top_level')
+      : say('bot_lantern.next_level', { n: stokesFor(b.level + 1) - b.stokes, level: b.level + 1 }),
   ];
   if (cold) {
     lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
@@ -222,7 +224,7 @@ export async function handleLanternButton(ctx) {
     await dailyCopy(); // today's copy of the albums in the Gist, by the first to play
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
-    if (action === 'wipe') return await doWipe(ctx, { uid, site });
+    if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     return await showAlbum(ctx, { uid, name, site });
   } catch (err) {
     console.error('Lantern:', err);
@@ -339,34 +341,42 @@ async function showAlbum(ctx, { uid, name }) {
   });
 }
 
-// --- /lantern [action: album | post] ---
+// --- /lantern [action: album | wipe…] ---
 
+/** What each wipe is called in the replies (api/_lantern.js wipe). */
+const WIPE_KEYS = {
+  all: { ask: 'wipe_ask_all', btn: 'btn_wipe', done: 'wiped' },
+  beacon: { ask: 'wipe_ask_beacon', btn: 'btn_wipe_beacon', done: 'wiped_beacon' },
+  xp: { ask: 'wipe_ask_xp', btn: 'btn_wipe_xp', done: 'wiped_xp' },
+  stickers: { ask: 'wipe_ask_stickers', btn: 'btn_wipe_stickers', done: 'wiped_stickers' },
+};
+const REPOST_MS = 2 * 60 * 1000; // the message can be brought down again after 2 minutes
+
+const messageLink = (guild, post) =>
+  `https://discord.com/channels/${guild}/${post.channel}/${post.message}`;
+
+/**
+ * /lantern on its own posts the game's message here (moving it down the channel, as it gets
+ * buried), for anyone in the game's channel (owner, 2026-12-14). Starting it, or moving it to
+ * another channel, is for R5s and Stewards; elsewhere, players are pointed to its channel.
+ * action:album shows the player's album; action:wipe… (Stewards) asks before wiping a part.
+ */
 export async function handleLanternCommand(ctx) {
   const { res, interaction, options, member, botToken } = ctx;
   const refused = refusal(ctx);
   if (refused) return sendEphemeralMessage(res, refused);
-  const action = options?.find((o) => o.name === 'action')?.value || 'show';
+  const action = options?.find((o) => o.name === 'action')?.value || 'post';
   const uid = resolveUserId(interaction);
   const name = resolveActorName(interaction, 'WLO');
   const site = origin(ctx);
   try {
-    if (action === 'album') return await showAlbum(ctx, { uid, name, site });
-    if (action === 'post') {
-      const c = await resolveMemberAllianceContext({
-        guildId: interaction.guild_id,
-        member,
-        alliances: {},
-        botToken,
-      });
-      if (!c.isR5 && !c.isGuildAdmin && !isSteward(uid)) {
-        return sendEphemeralMessage(res, say('bot_lantern.post_denied'));
-      }
-      return await postHere(ctx, site);
-    }
-    if (action === 'wipe') {
+    if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
+      const part = action === 'wipe' ? 'all' : action.slice('wipe-'.length);
+      const keys = WIPE_KEYS[part];
+      if (!keys) return sendEphemeralMessage(res, say('bot_lantern.failed'));
       return privately(res, {
-        content: say('bot_lantern.wipe_ask'),
+        content: say(`bot_lantern.${keys.ask}`),
         components: [
           {
             type: 1,
@@ -374,8 +384,8 @@ export async function handleLanternCommand(ctx) {
               {
                 type: 2,
                 style: 4,
-                custom_id: 'lantern:wipe',
-                label: say('bot_lantern.btn_wipe'),
+                custom_id: `lantern:wipe:${part}`,
+                label: say(`bot_lantern.${keys.btn}`),
                 emoji: { name: '🧹' },
               },
             ],
@@ -383,30 +393,57 @@ export async function handleLanternCommand(ctx) {
         ],
       });
     }
-    // The beacon privately, with the buttons, and the player's level
-    const [{ beacon }, p] = await Promise.all([readBeacon(), readPlayer(uid)]);
-    const now = Date.now();
-    return privately(res, {
-      content: say('bot_lantern.your_level', { level: p.level, into: p.into, need: p.need }),
-      embeds: [beaconEmbed(beacon, now, site)],
-      components: buttons(beacon),
-    });
+    // The game's channel: the one its message is in (Stewards may use /lantern anywhere)
+    const post = await readPost();
+    const here = interaction.channel_id;
+    const steward = isSteward(uid);
+    const elsewhere = Boolean(post?.channel) && post.channel !== here;
+    const pointThere = () =>
+      sendEphemeralMessage(res, say('bot_lantern.use_channel', { channel: `<#${post.channel}>` }));
+    if (action === 'album') {
+      if (elsewhere && !steward) return pointThere();
+      return await showAlbum(ctx, { uid, name, site });
+    }
+    // Posting: anyone in the game's channel; starting it, or moving it: R5s and Stewards
+    if (!post?.channel || elsewhere) {
+      const c = steward
+        ? { isR5: true }
+        : await resolveMemberAllianceContext({
+            guildId: interaction.guild_id,
+            member,
+            alliances: {},
+            botToken,
+          });
+      if (!c.isR5 && !c.isGuildAdmin) {
+        return elsewhere
+          ? pointThere()
+          : sendEphemeralMessage(res, say('bot_lantern.post_first_denied'));
+      }
+    } else if (post.at && Date.now() - post.at < REPOST_MS) {
+      // Just posted: point to it rather than move it again
+      return sendEphemeralMessage(
+        res,
+        say('bot_lantern.post_recent', { link: messageLink(interaction.guild_id, post) }),
+      );
+    }
+    return await postHere(ctx, site);
   } catch (err) {
     console.error('Lantern:', err);
     return sendEphemeralMessage(res, say('bot_lantern.failed'));
   }
 }
 
-/** A Steward confirmed the wipe: everything goes, the message shows a new beacon. */
-async function doWipe(ctx, { uid, site }) {
+/** A Steward confirmed a wipe (`part`: api/_lantern.js wipe); the message shows the beacon. */
+async function doWipe(ctx, { uid, site, part }) {
   if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.wipe_denied'));
-  const players = await wipe();
-  console.log(`Lantern: wiped by a Steward (${players} players cleared)`);
+  const known = WIPE_KEYS[part] ? part : 'all';
+  const players = await wipe({ part: known });
+  console.log(`Lantern: ${known} wiped by a Steward (${players} players)`);
   await afterAnswer(() => refreshPost(site));
   // The question is replaced by the answer, so the button can't be pressed twice
   return ctx.res.status(200).json({
     type: InteractionResponseType.UPDATE_MESSAGE,
-    data: { content: say('bot_lantern.wiped', { players }), components: [] },
+    data: { content: say(`bot_lantern.${WIPE_KEYS[known].done}`, { players }), components: [] },
   });
 }
 
@@ -420,7 +457,7 @@ async function postHere(ctx, site) {
   if (!sent.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
   const message = (await sent.json()).id;
   const old = await readPost();
-  await savePost({ channel, message });
+  await savePost({ channel, message, at: Date.now() });
   if (old?.channel && old?.message && old.message !== message) {
     await fetch(`${API}/channels/${old.channel}/messages/${old.message}`, {
       method: 'DELETE',

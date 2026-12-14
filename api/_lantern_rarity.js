@@ -4,7 +4,9 @@
 // Once a day, by whoever plays first, the set is ranked by might, read from the tracker's
 // WLO member list (one request, matched by in-game name: no player IDs are kept): the top 10%
 // are Relic, the next 15% Epic, then 25% Rare, 25% Uncommon, and the rest Common (at least one
-// Relic). A player the tracker doesn't list keeps the rarity they had (else the set file's).
+// Relic). Each sticker's type, its player's in-game rank (R1–R5), is kept up to date the
+// same way. A player the tracker doesn't list keeps the rarity and rank they had (else the
+// set file's).
 // Saved in the store (`rarity`); everything that shows or rolls a sticker reads it from there
 // (api/_lantern.js withRarities).
 //
@@ -26,14 +28,18 @@ const BANDS = [
 ];
 
 /**
- * Rarities by might (pure): { rarity: { id: rarity }, might: { id: might } } for the stickers
- * whose player is in `members` ([{ name, power }]); the others aren't in the result.
+ * Rarities by might (pure): { rarity: { id: rarity }, might: { id: might }, rank: { id: 'R4' } }
+ * for the stickers whose player is in `members` ([{ name, power, rank }]); the others aren't in
+ * the result. `rank` (the sticker's type) is the in-game rank, where the tracker gives one.
  */
 export function raritiesByMight(stickers, members, findMember) {
   const ranked = [];
+  const rank = {};
   for (const s of stickers) {
     const m = findMember(s.player || s.name, members);
     if (m && Number(m.power) > 0) ranked.push({ id: s.id, might: Number(m.power) });
+    const r = /\bR([1-5])\b/.exec(String(m?.rank || ''));
+    if (r) rank[s.id] = `R${r[1]}`;
   }
   ranked.sort((a, b) => b.might - a.might || a.id.localeCompare(b.id));
   const n = ranked.length;
@@ -52,12 +58,13 @@ export function raritiesByMight(stickers, members, findMember) {
     rarity[r.id] = band;
     might[r.id] = r.might;
   });
-  return { rarity, might };
+  return { rarity, might, rank };
 }
 
 /**
  * Today's rarities, worked out again if a day old (or `force`): one tracker request, taken by
- * one request at a time, at most once an hour. Returns the saved { at, rarity, might }, or null if nothing changed.
+ * one request at a time, at most once an hour. Returns the saved { at, rarity, might, rank },
+ * or null if nothing changed.
  * `fetchMembers` is for tests: () => [{ name, power }] or null.
  */
 export async function refreshRarities({
@@ -91,11 +98,13 @@ export async function refreshRarities({
   const kept = withRarities(raw);
   const rarity = {};
   const might = {};
+  const rank = {};
   for (const s of kept) {
     rarity[s.id] = found.rarity[s.id] || s.rarity;
     if (found.might[s.id] || s.might) might[s.id] = found.might[s.id] || s.might;
+    rank[s.id] = found.rank[s.id] || s.rank; // (the type: in-game rank, else yesterday's)
   }
-  const saved = { at: now, rarity, might };
+  const saved = { at: now, rarity, might, rank };
   await store([['SET', `${p}rarity`, JSON.stringify(saved)]], { env });
   return saved;
 }

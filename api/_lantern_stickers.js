@@ -4,25 +4,40 @@
 //
 //   id      the picture's name and the album's key (never change it once players hold it)
 //   name    as shown
-//   rank    R1–R5 (R5: the crown)
-//   rarity  common | uncommon | rare | epic | relic: how often it drops and what it's worth
+//   player  their name in the game, exactly (owner, 2026-12-14: names were matched by hand
+//           against the tracker's WLO list, as for migration): rarity and rank follow it
+//   rank    R1–R5 (R5: the crown): the sticker's type; kept up to date from the game daily
+//   rarity  common | uncommon | rare | epic | relic: how often it drops and what it's worth;
+//           follows might, daily (api/_lantern_rarity.js); this one is only the fallback
+//           (set from WLO's might on 2026-12-14)
 //   image   false while there's no picture yet (shown as a silhouette)
 //
-// Rarities: the first five as in the owner's mock-up, the rest by rank (to confirm).
-
 export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 
+// prettier-ignore
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
-  { id: 'jjosh', name: 'JJosh', rank: 'R5', rarity: 'relic', image: false },
-  { id: 'rin', name: 'Rin', rank: 'R4', rarity: 'epic', image: true },
-  { id: 'scotty', name: 'Scotty', rank: 'R4', rarity: 'epic', image: true },
-  { id: 'kek', name: 'Kek', rank: 'R4', rarity: 'rare', image: true },
-  { id: 'aedan', name: 'Aedan', rank: 'R4', rarity: 'rare', image: true },
-  { id: 'raph', name: 'Raph', rank: 'R4', rarity: 'rare', image: true },
-  { id: 'spartan', name: 'Spartan', rank: 'R4', rarity: 'rare', image: true },
-  { id: 'zagoburin', name: 'zaGoburin', rank: 'R3', rarity: 'uncommon', image: true },
-  { id: 'beerakless', name: 'Beerakless', rank: 'R3', rarity: 'uncommon', image: true },
-  { id: 'chaos', name: 'Cha0s', rank: 'R3', rarity: 'uncommon', image: true },
-  { id: 'elka', name: 'Elka', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: false },
+  { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true },
+  { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true },
+  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
+  { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
+  { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'zagoburin', name: 'zaGoburin', player: 'zaGoburin', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'beerakless', name: 'Beerakless', player: 'Beerakless', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'elka', name: 'Elka', player: 'ElkArch', rank: 'R3', rarity: 'common', image: true },
+  // Added 2026-12-14 (owner)
+  { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'mildchaos', name: 'Mild Chaos', player: 'MildChaos', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'rose', name: 'Rose Ritonya', player: 'ArchaicRose', rank: 'R3', rarity: 'common', image: true },
+  { id: 'complacency', name: 'Complacency', player: 'CompIacency', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'ehlikeyif', name: 'EhLikeyif', player: 'EhLikeyif-Arch', rank: 'R1', rarity: 'uncommon', image: true },
+  { id: 'bunny', name: 'bunny-Попрыгайчик', player: 'Bunny-Попрыгайчик', rank: 'R2', rarity: 'common', image: true },
+  { id: 'ramrod', name: 'RamRod', player: 'RamRod', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'barkiyo', name: 'Barkiyo', player: 'Barkiyo', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'setsumeii', name: 'Setsumeii', player: 'Setsumeii', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'papadoo', name: 'PapaDoo', player: 'DooDeezNutz', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'gadmed', name: 'GadMed', player: 'GadMedArch', rank: 'R3', rarity: 'common', image: true },
 ];

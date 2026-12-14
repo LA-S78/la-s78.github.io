@@ -357,24 +357,24 @@ bot_map:
   season_1: Stagione 1
   season_2: Stagione 2
 bot_lantern:
-  title: Mantieni la Lanterna accesa · [{tag}]
+  title: Mantieni accesa la lanterna · [{tag}]
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci fumanti
+  state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   oil: 'Olio: {bar} {n}%'
-  level_line_shared: Livello faro {level} · un'alimentata ogni {every}, condivisa da tutti
-  next_level: "{n} alimentate per il livello {level}"
+  level_line_shared: Livello faro {level} · un'alimentazione ogni {every}, condiviso da tutti
+  next_level: "{n} alimentazioni in più per il livello {level}"
   cold_at: Si spegne {when}
-  cold_since: Si è spenta {when}. La prossima alimentata la riaccenderà.
-  burning_since: Accesa da {when}
-  last: Ultima alimentata di **{name}** {when}
-  next_open: Prossima alimentata disponibile {when}
-  next_ready: Pronta per la prossima alimentata
-  roaring_bonus: 'Ruggente: probabilità doppie di ottenere un adesivo Shiny!'
-  drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Il primo a reclamarlo se lo tiene."
-  drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Il primo a reclamarlo se lo tiene."
-  footer: Alimentala di tanto in tanto per tenerla accesa. Gli adesivi cadono dalle braci.
+  cold_since: Si è spenta {when}. La prossima alimentazione la riaccende.
+  burning_since: Brucia da {when}
+  last: Ultima alimentazione di **{name}** {when}
+  next_open: Prossima alimentazione disponibile {when}
+  next_ready: Pronto per la prossima alimentazione
+  roaring_bonus: 'Ruggente: probabilità Shiny raddoppiate!'
+  drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Chi lo reclama per primo se lo tiene."
+  drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Chi lo reclama per primo se lo tiene."
+  footer: Alimentala di tanto in tanto per tenerla accesa. Dalle braci cadono adesivi.
   btn_stoke: Alimenta
   btn_claim: Reclama
   btn_album: Il mio album
@@ -390,35 +390,33 @@ bot_lantern:
   hours_other: "{count} ore"
   stoked: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). +{xp} XP."
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
-  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima alimentata si aprirà tra {every} e brucerà più a lungo."
-  you_dropped: "✨ Un adesivo è caduto! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke_shared: 'La prossima alimentata si apre {when}, per qualcun altro: passa la torcia!'
-  wait_cooldown: "⏳ Il faro è stato alimentato di recente. La prossima alimentata si apre {when}."
-  wait_twice: "⏳ Lo hai alimentato per ultimo: la prossima alimentata deve essere di qualcun altro. Puoi alimentare di nuovo dopo di loro, o se si spegne."
+  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima alimentazione apre dopo {every}, e brucia più a lungo."
+  you_dropped: "✨ È caduto un adesivo! Reclamalo prima che lo faccia qualcun altro."
+  next_stoke_shared: 'La prossima alimentazione apre {when}, per qualcun altro: passa la torcia!'
+  wait_cooldown: "⏳ Il faro è stato alimentato di recente. La prossima alimentazione apre {when}."
+  wait_twice: "⏳ L'hai alimentato tu l'ultima volta: la prossima deve essere di qualcun altro. Puoi alimentare di nuovo dopo di loro, o se si spegne."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
-  nothing_to_claim: Non ci sono adesivi in attesa al momento. Alimenta il faro e potrebbe cadere.
-  your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
+  too_late: 'Troppo tardi: **{name}** l''ha reclamato {when}.'
+  nothing_to_claim: Non c'è nessun adesivo in attesa al momento. Alimenta il faro e potrebbe cadere fuori.
+  your_level: 'Tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
   album_summary: |-
     Livello **{level}** · {into}/{need} XP
-    Collezionati **{have}/{total}** adesivi · **{shiny}** Shiny
+    Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
   album_empty: 'Nessun adesivo ancora: alimenta il faro e reclama ciò che cade.'
-  wlo_only: Keep the Lantern Lit si gioca sul server Discord di WLO.
+  wlo_only: Mantieni accesa la lanterna si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora configurata su questo sito.
   failed: Qualcosa è andato storto con il faro. Riprova tra un momento.
-  post_denied: Solo gli R5 e gli Steward possono pubblicare il messaggio del gioco.
-  posted: Il messaggio del gioco è ora in questo canale{pinned}. Quelli vecchi sono stati rimossi.
-  posted_pinned: ", fissato in alto"
+  posted: Il messaggio di gioco è ora in questo canale{pinned}. Quelli precedenti sono stati rimossi.
+  posted_pinned: ", fissato"
   wipe_denied: Solo gli Steward possono resettare il gioco.
-  wipe_ask: Resettare Keep the Lantern Lit per tutti? Il faro torna al livello 1 e si spegne; XP, adesivi e cooldown di ogni giocatore verranno cancellati. Questa azione è irreversibile. Il messaggio del gioco rimane dove si trova.
   btn_wipe: Resetta tutto
-  wiped: Resettato. Gli album di {players} giocatori sono stati cancellati e il faro ricomincia da spento.
-  post_failed: 'Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi: Visualizza canale, Invia messaggi, Incorpora link e Leggi cronologia messaggi (e Gestisci messaggi per fissarlo in alto).'
+  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati e il faro riparte da spento.
+  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza canale, Invia messaggi, Incorpora link e Leggi cronologia messaggi (e Gestisci messaggi per fissarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."
@@ -604,9 +602,7 @@ bot_commands:
   map_long: Visualizza la mappa del territorio Last Asylum in tempo reale
   menu: Apri il portale LA-S78 qui su Discord
   lantern: 'Mantieni la Lanterna accesa: alimenta il faro di WLO e colleziona adesivi'
-  lantern_action: Lascia vuoto per vedere il faro
   lantern_album: "📖 Il mio album"
-  lantern_post: "📌 Pubblica il gioco in questo canale (R5 e Steward)"
   lantern_wipe: "🧹 Resetta il gioco e ricomincia (Steward)"
   devupdate: Copia i dati live nei dati del sito di test (Solo Steward; solo tu vedi la risposta)
   registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
