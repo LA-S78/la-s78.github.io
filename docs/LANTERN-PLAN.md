@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **L1 built (2026-12-14): the game on the server and in Discord.** L2–L4 to come. A small game for WLO, first
+Status: **L1 live and L2 built (2026-12-14): the game in Discord, and its page.** L3–L4 to come. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -175,6 +175,11 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    the game (`/lantern action:wipe`) to test it live, change the numbers and start again.
 2. **L2. The page.** The beacon and the album as the open book, in the site's style, in the
    Activity (a Lantern tile) and on the website (from the WLO alliance page).
+   *Built.* `/lantern.html` (`portal/lantern.html`, `js/lantern.js`, `_css/portal/77-lantern.css`),
+   through `/api/dashboard?lantern` (`api/_lantern_page.js`). The site has no page per alliance,
+   so on the website it's opened from the account card (for WLO members and Stewards), and the
+   Discord message has an "Open the journal" link. In the Activity it's a tile for WLO members
+   and Stewards. Officers (R4/R5) fill the journal's first page, members the second.
 3. **L3. Polish and test.** Phones, the Steward test panel on dev.la-s78.app, the daily album
    copy, and a test with a few WLO players on dev.
    Whether Discord animates the brazier in its message (it shows animated WebP in some places,

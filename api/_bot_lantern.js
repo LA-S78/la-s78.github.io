@@ -142,10 +142,20 @@ function buttons(b) {
 
 /** The game's message for everyone (English, as every shared post). */
 const gameMessage = (b, now, site) =>
-  inLocale('en', () => ({ embeds: [beaconEmbed(b, now, site)], components: buttons(b) }));
+  inLocale('en', () => {
+    const rows = buttons(b);
+    // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
+    rows[0].components.push({
+      type: 2,
+      style: 5,
+      url: `${site}/lantern.html`,
+      label: say('bot_lantern.btn_page'),
+    });
+    return { embeds: [beaconEmbed(b, now, site)], components: rows };
+  });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
-async function refreshPost(site, env = process.env) {
+export async function refreshPost(site, env = process.env) {
   try {
     const post = await readPost({ env });
     if (!post?.channel || !post?.message) return;

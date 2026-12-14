@@ -54,6 +54,14 @@ function level() {
   return role === 'R4' || role === 'R5' ? LEVELS.officer : LEVELS.player;
 }
 
+/** A tool for one alliance (data-alliance): its members' and Stewards' only. */
+function forMyAlliance(tool) {
+  const only = tool.dataset.alliance;
+  if (!only || !signedIn()) return !only;
+  if (stored('auth-steward') === 'true' && stored('auth-session')) return true;
+  return stored('auth-alliance').toUpperCase() === only.toUpperCase();
+}
+
 const fold = (text) => String(text).toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 const search = document.getElementById('searchInput');
 
@@ -67,7 +75,7 @@ function render() {
     let any = false;
     s.querySelectorAll('.act-tool').forEach((tool) => {
       const text = fold(tool.textContent);
-      const hit = words.every((w) => text.includes(w));
+      const hit = words.every((w) => text.includes(w)) && forMyAlliance(tool);
       tool.hidden = !hit;
       any ||= hit;
     });

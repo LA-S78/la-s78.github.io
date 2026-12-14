@@ -56,7 +56,7 @@ strings: [activity, calendar]
       {% for tool in section.tools %}
       {% capture tool_title %}activity.tools.{{ tool.id }}.title{% endcapture %}
       {% capture tool_sub %}activity.tools.{{ tool.id }}.sub{% endcapture %}
-      <a class="act-tool" data-turbo="false" title="{{ tool_sub | t }}" href="{% if tool.lang %}/{{ site.active_lang }}/{% endif %}{{ tool.href }}">
+      <a class="act-tool" data-turbo="false"{% if tool.alliance %} data-alliance="{{ tool.alliance }}"{% endif %} title="{{ tool_sub | t }}" href="{% if tool.lang %}/{{ site.active_lang }}/{% endif %}{{ tool.href }}">
         {% include ui-icon.html name=tool.icon %}
         <span class="act-tool-text">
           <span class="act-tool-name">{{ tool_title | t }}</span>

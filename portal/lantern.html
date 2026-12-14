@@ -1,0 +1,115 @@
+---
+layout: portal
+footer: true
+title: Keep the Lantern Lit
+title_key: "lantern.page_title"
+permalink: /lantern.html
+lang: "en"
+strings: [lantern]
+---
+
+{% comment %}
+  Keep the Lantern Lit (docs/LANTERN-PLAN.md, step L2): WLO's beacon and sticker album, the
+  same page in the Discord Activity (the Lantern tile) and on the website (the account card's
+  link), for WLO members and Stewards. The game is the one in Discord: one beacon, and each
+  person's cooldown, XP and album, through /api/dashboard?lantern (api/_lantern_page.js).
+  The script: js/lantern.js; the look: _css/portal/77-lantern.css.
+{% endcomment %}
+<div class="content-pane portal-pane-md ln-app" id="ln-app">
+  <p class="status-banner" id="ln-status" role="status" hidden></p>
+
+  <div class="ln-gate" id="ln-signed-out" hidden>
+    <p class="status-banner">{{ "lantern.sign_in_needed" | t }}</p>
+    <button type="button" class="btn btn-primary" id="ln-sign-in">{{ "lantern.sign_in" | t }}</button>
+  </div>
+  <div class="ln-gate" id="ln-not-wlo" hidden>
+    <p class="status-banner">{{ "lantern.wlo_only" | t }}</p>
+  </div>
+
+  <div id="ln-body" hidden>
+    <section class="ln-frame" aria-labelledby="ln-title">
+      <header class="ln-head">
+        <h1 class="ln-title" id="ln-title">{{ "lantern.page_title" | t }}</h1>
+        <div class="ln-ribbon" id="ln-ribbon"></div>
+      </header>
+
+      <div class="ln-stage">
+        <button type="button" class="ln-brazier" id="ln-brazier">
+          <span class="ln-aura" aria-hidden="true"></span>
+          <!-- Each picture is fetched when the beacon first reaches that state (js/lantern.js) -->
+          <img class="ln-layer" data-state="roaring" data-src="/images/lantern/brazier-roaring.webp" alt="" width="330" height="391" decoding="async">
+          <img class="ln-layer" data-state="steady" data-src="/images/lantern/brazier-steady.webp" alt="" width="330" height="391" decoding="async">
+          <img class="ln-layer" data-state="smoldering" data-src="/images/lantern/brazier-smoldering.webp" alt="" width="330" height="391" decoding="async">
+          <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async">
+          <canvas class="ln-embers" id="ln-embers" aria-hidden="true"></canvas>
+        </button>
+        <button type="button" class="ln-drop" id="ln-drop" hidden>
+          {% include ui-icon.html name="sparkles" %}
+          <span class="ln-drop-title" id="ln-drop-title"></span>
+          <span class="ln-drop-sub">{{ "lantern.drop_claim" | t }}</span>
+        </button>
+      </div>
+
+      <div class="ln-state-row">
+        <span class="ln-badge" id="ln-state"></span>
+        <span class="ln-bonus" id="ln-bonus" hidden>{% include ui-icon.html name="sparkles" %}{{ "lantern.roaring_bonus" | t }}</span>
+      </div>
+      <div class="ln-fuel">
+        <div class="ln-fuel-meta">
+          <span class="ln-oil" id="ln-oil"></span>
+          <span class="ln-burn" id="ln-burn"></span>
+        </div>
+        <div class="ln-track" id="ln-track" role="progressbar" aria-label="{{ 'lantern.oil_label' | t }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="ln-fill" id="ln-fill"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
+      <p class="ln-hint" id="ln-hint"></p>
+      <p class="ln-toast" id="ln-toast" role="status" aria-live="polite"></p>
+      <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
+
+      <dl class="ln-facts">
+        <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
+        <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
+        <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
+      </dl>
+    </section>
+
+    <section class="ln-me" aria-labelledby="ln-me-title">
+      <div class="ln-me-head">
+        <h2 class="ln-me-title" id="ln-me-title">{{ "lantern.my_level" | t }} <strong id="ln-me-level"></strong></h2>
+        <span class="ln-me-xp" id="ln-me-xp"></span>
+      </div>
+      <div class="ln-xp-track"><div class="ln-xp-fill" id="ln-xp-fill"></div></div>
+    </section>
+
+    <section class="ln-journal" aria-labelledby="ln-journal-title">
+      <div class="ln-journal-head">
+        <h2 id="ln-journal-title"></h2>
+        <span class="ln-collected" id="ln-collected"></span>
+      </div>
+      <div class="ln-cover">
+        <div class="ln-spread">
+          <div class="ln-page">
+            <div class="ln-page-meta"><span>{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
+            <ul class="ln-grid" id="ln-grid-1"></ul>
+          </div>
+          <div class="ln-page">
+            <div class="ln-page-meta"><span>{{ "lantern.page_two" | t }}</span><span>S78</span></div>
+            <ul class="ln-grid" id="ln-grid-2"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="ln-inspect" id="ln-inspect" aria-labelledby="ln-inspect-name">
+    <div class="ln-inspect-art" id="ln-inspect-art"></div>
+    <h3 class="ln-inspect-name" id="ln-inspect-name"></h3>
+    <p class="ln-inspect-meta" id="ln-inspect-meta"></p>
+    <form method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
+  </dialog>
+</div>
+
+<script type="module" src="/js/lantern.js"></script>
