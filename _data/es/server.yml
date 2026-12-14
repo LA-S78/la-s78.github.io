@@ -87,25 +87,33 @@ alliance_plan:
   officers_only: Solo los R4 y R5 de tu alianza pueden ver y guardar su plan.
   newer: "{name} guardó el plan de la alianza desde que lo abriste."
 map_session:
-  board_officers: Solo los R4, R5 y los administradores pueden ver el tablero de planificación.
+  board_officers: Solo los R4, R5 y Stewards pueden ver el tablero de planificación.
   board_already: Ya hay un tablero de planificación abierto para este mapa.
-  board_month_full: Los tableros de planificación han superado el límite gratuito de este mes. Se abrirán de nuevo el próximo mes.
+  board_month_full: Los tableros de planificación han agotado el cupo gratuito de este mes. Se abrirán de nuevo el próximo mes.
   board_none: No hay ningún tablero de planificación abierto para este mapa.
   board_failed: No se pudo acceder al tablero de planificación en este momento. Inténtalo de nuevo en un momento.
   board_not_listed: Tu alianza no está en el orden de alianzas de este tablero.
   board_max_reached: Tu alianza tiene la mayor cantidad de casillas permitidas en este tablero.
-  board_no_copy: No hay ningún tablero guardado para continuar.
-  board_copy_failed: No se pudo copiar el tablero a Gist, por lo que sigue abierto. Intenta cerrarlo de nuevo en un momento.
-  bad: No se entendió esa solicitud de planificación.
+  board_no_copy: No hay un tablero guardado para continuar.
+  board_copy_failed: No se pudo copiar el tablero al Gist, así que sigue abierto. Intenta cerrarlo de nuevo en un momento.
+  ping_turn_round: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season} (ronda {round}): {n} por elegir."
+  ping_turn: "{who}, es tu turno de elegir en el tablero de planificación de la Temporada {season}: {n} por elegir."
+  ping_until: Tu turno termina {when} ({left}).
+  ping_no_limit: Tu turno no tiene límite de tiempo.
+  ping_open: Abrir tablero
+  board_ping_here: Los avisos de turno para el tablero de planificación se publicarán aquí.
+  board_ping_bad_channel: Elige uno de los canales de texto del servidor NAP.
+  board_ping_no_post: El bot no pudo publicar en ese canal. Dale permisos de Ver canal, Enviar mensajes y Mencionar a todos los roles allí, luego inténtalo de nuevo.
+  bad: Esa solicitud de planificación no se entendió.
   no_store: La planificación conjunta aún no está configurada en este sitio.
-  stewards_only: Solo un administrador puede hacer eso en una sesión de planificación.
+  stewards_only: Solo un Steward puede hacer eso en una sesión de planificación.
   changed: Alguien más eligió en el mismo momento. Echa otro vistazo e inténtalo de nuevo.
   officers_only: Solo el R4 o R5 de tu alianza puede elegir casillas.
-  taken: Esa casilla ya está ocupada. Elige una libre.
-  paused: El administrador ha pausado las elecciones. Espera a que continúen.
-  nothing_to_undo: No queda nada por deshacer.
+  taken: Esa casilla ya está ocupada. Elige una que no esté reclamada.
+  paused: El Steward ha pausado las elecciones. Espera a que reanude.
+  nothing_to_undo: Ya no queda nada por deshacer.
   not_your_turn: Es el turno de {tag}.
-  waiting: Espera a que el administrador le dé el turno a tu alianza.
+  waiting: Espera a que el Steward le dé el turno a tu alianza.
   done: 'La elección ha terminado: nadie puede elegir más casillas.'
 api_sheets:
   no_tabs: No se encontraron pestañas en esa hoja. Comprueba que el enlace abra la hoja de cálculo directamente.
