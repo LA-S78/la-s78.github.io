@@ -88,6 +88,10 @@ api_dashboard:
   already_in_rotor: "{name} is already in the rotor."
   player_removed: "That player was removed."
 
+alliance_plan:
+  bad: "That alliance plan wasn't understood."
+  officers_only: "Only your alliance's R4s and R5s can see and save its plan."
+  newer: "{name} saved the alliance plan since you opened it."
 map_session:
   bad: "That planning request wasn't understood."
   no_store: "Planning together isn't set up on this site yet."

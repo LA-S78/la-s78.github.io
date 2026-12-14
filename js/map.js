@@ -793,6 +793,18 @@ export async function captureMapImage(svgRoot = null) {
 // PLANNER MODE & DISPATCH
 // ==========================================================================
 
+/** Signed in as an alliance's R4 or R5 (the server checks again). */
+export function isAllianceOfficer() {
+  try {
+    return (
+      Boolean(localStorage.getItem('auth-session')) &&
+      ['R4', 'R5'].includes(localStorage.getItem('auth-role'))
+    );
+  } catch (e) {
+    return false;
+  }
+}
+
 /** The plan's changes saved on this device: { cityId: { owner } }, or {} */
 function savedPlan() {
   try {
@@ -822,6 +834,36 @@ function planChanges() {
     if (owner !== (city.owner || 'Unclaimed')) out.push([city.id, owner]);
   }
   return out;
+}
+
+/** The plan's changes as { cityId: owner } (js/map-alliance-plan.js saves them). */
+export const planChangesMap = () => Object.fromEntries(planChanges());
+
+/**
+ * This device's plan becomes `changes` ({ cityId: owner }): an alliance plan opened
+ * (js/map-alliance-plan.js). Planner Mode is turned on to show it.
+ */
+export function replacePlan(changes, svgRoot = null) {
+  if (board) return;
+  const plan = Object.fromEntries(
+    Object.entries(changes || {})
+      .filter(([id]) => getCityById(id))
+      .map(([id, owner]) => [id, { owner }]),
+  );
+  try {
+    localStorage.setItem(draftKey(), JSON.stringify(plan));
+  } catch (e) {}
+  const root = svgRoot || getSvgRoot();
+  if (!isPlannerActive) {
+    togglePlannerMode(true, root);
+    return;
+  }
+  draftState = JSON.parse(JSON.stringify(mapState));
+  draftState.territory_ownership = { ...liveOwnership(mapState), ...plan };
+  showingLive = false;
+  if (root) setMapColorMode(currentColorMode, root);
+  syncPlannerControls();
+  updateProposalUI();
 }
 
 /** The link to the plan: this page, the plan in the address, and the map's section. */
@@ -1191,6 +1233,12 @@ export function syncPlannerControls() {
   if (discard) discard.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const share = document.getElementById('btn-share-plan');
   if (share) share.disabled = Boolean(board) || !isPlannerActive || count === 0;
+  // The alliance's own plan (js/map-alliance-plan.js): Season 2, an R4/R5, outside a session
+  const alliancePlan = document.getElementById('btn-alliance-plan');
+  if (alliancePlan) {
+    alliancePlan.hidden = mapSeason() !== 2 || Boolean(board) || !isAllianceOfficer();
+    alliancePlan.disabled = !isPlannerActive;
+  }
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput)
     overrideInput.disabled =

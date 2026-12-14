@@ -69,7 +69,11 @@
       <button id="btn-discard-plan" class="draft-btn discard-plan-btn" type="button" disabled>{{ "map_planner.discard" | t }}</button>
       <!-- A link to the plan (owner, 2026-11-29): opens it in Planner Mode on another device -->
       <button id="btn-share-plan" class="draft-btn share-plan-btn" type="button" title="{{ "map_planner.share_help" | t }}" disabled>{% include ui-icon.html name="link" %}{{ "map_planner.share_plan" | t }}</button>
+      <!-- The alliance's own plan (owner, 2026-12-14): Season 2, its R4s and R5s only
+           (js/map-alliance-plan.js); the panel opens over the map -->
+      <button id="btn-alliance-plan" class="draft-btn alliance-plan-btn" type="button" title="{{ "map_planner.alliance_plan_help" | t }}" aria-expanded="false" aria-controls="alliance-plan-panel" hidden disabled>{% include ui-icon.html name="users" %}{{ "map_planner.alliance_plan" | t }}</button>
       <span id="plan-share-status" class="plan-share-status" role="status" aria-live="polite"></span>
+      <div id="alliance-plan-panel" class="alliance-plan-panel" hidden></div>
     </div>
   </div>
 
@@ -192,3 +196,4 @@
 <script type="module" src="/js/map-members.js" defer></script>
 <!-- Inside the Discord Activity: planning together, a Steward's session for everyone in it -->
 <script type="module" src="/js/map-session.js" defer></script>
+<script type="module" src="/js/map-alliance-plan.js" defer></script>
