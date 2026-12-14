@@ -105,6 +105,8 @@ map_session:
   officers_only: "Only your alliance's R4 or R5 can pick squares."
   not_listed: "Your alliance isn't in this session's order of alliances."
   taken: "That square is already taken. Pick an unclaimed one."
+  paused: "The Steward has paused picking. Wait for them to resume."
+  nothing_to_undo: "There's nothing left to undo."
   not_your_turn: "It's {tag}'s turn."
   waiting: "Wait for the Steward to give your alliance the turn."
   max_reached: "Your alliance has the most squares allowed in this session."
