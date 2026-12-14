@@ -22,6 +22,7 @@ api_dashboard:
   # Season pauses (Steward tools page, api/_season_pause.js)
   pause_name: "Give the pause a name."
   pause_parts: "Choose KvK on hold, Capitol frozen, or both."
+  season2_server: "Enter a server number (digits only), or leave it empty if no server is on Season 2 yet."
   pause_dates: "Check the dates: each end must come after the start, and not be in the past."
   pause_start: "A pause can't start in the past, and one under way keeps its start date."
   pause_monday: "Kingdom War comes back on a Monday: pick a Monday as its end."
@@ -87,6 +88,15 @@ api_dashboard:
   already_in_rotor: "{name} is already in the rotor."
   player_removed: "That player was removed."
 
+map_session:
+  bad: "That planning request wasn't understood."
+  no_store: "Planning together isn't set up on this site yet."
+  not_in_activity: "Open the map from the Discord Activity to join its planning session."
+  stewards_only: "Only a Steward can do that in a planning session."
+  already: "A planning session is already running in this Activity."
+  month_full: "Planning sessions have used this month's free allowance. They start again next month."
+  none: "No planning session is running in this Activity."
+  failed: "The planning session couldn't be reached just now. Try again in a moment."
 api_sheets:
   no_tabs: "No tabs were found in that sheet. Check the link opens the spreadsheet itself."
   tabs_too_few: "Fewer than 2 tabs match that pattern. Check it against the tab names (# is any number, * is anything)."
@@ -335,6 +345,8 @@ bot_map:
   levels: "Levels"
   alliances: "Alliances"
   resources: "Resources"
+  season_1: "Season 1"
+  season_2: "Season 2"
 
 bot_caravan:
   server_only: "⚠️ Use /caravan inside your alliance's Discord server or the NAP server."

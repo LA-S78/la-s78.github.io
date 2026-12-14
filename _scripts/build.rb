@@ -216,6 +216,13 @@ cities = (YAML.load_file('_data/cities.yml') rescue {}) || {}
 File.write('api/_cities_data.js', "export default #{JSON.generate(cities)};\n")
 puts "Generated api/_cities_data.js (#{cities.size} cities)"
 
+# Season 2's map (tools/season2-map/draw.mjs) and its squares, for the map picture and the
+# map proposals' Discord post
+File.write('api/_map_s2_svg.js', "export default #{JSON.generate(File.read('_includes/map-s2.svg'))};\n")
+cities_s2 = (YAML.load_file('_data/cities_s2.yml') rescue {}) || {}
+File.write('api/_cities_s2_data.js', "export default #{JSON.generate(cities_s2)};\n")
+puts "Generated api/_map_s2_svg.js and api/_cities_s2_data.js (#{cities_s2.size} squares)"
+
 # The event types' ids and whether the form offers them (api/manage-event.js checks a saved
 # event's type against them); their colour and picture for the event cards /calendar posts
 # in Discord (api/_bot_calendar.js)

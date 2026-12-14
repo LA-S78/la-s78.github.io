@@ -26,6 +26,7 @@ import {
 } from './_stats.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
+import { SEASONS_FILE, seasonsView } from './_map_seasons.js';
 
 /** Is this request from a signed-in Steward? (their pass in the Authorization header) */
 function stewardSession(req) {
@@ -180,8 +181,11 @@ export default async function handler(req, res) {
 
       case 'map':
         return res.status(200).json({
+          // Which season's map our server is on (api/_map_seasons.js)
+          season: seasonsView(gistJson(gist, SEASONS_FILE, {})),
           alliances: cleanAlliances,
           territory_ownership: mapState.territory_ownership || {},
+          season2_ownership: mapState.season2_ownership || {},
           revision: mapState.revision || 'initial',
           lastUpdated: mapState.lastUpdated || null,
         });
@@ -328,6 +332,7 @@ export default async function handler(req, res) {
             alliances: cleanAlliances,
             alliance_images: allianceImages,
             territory_ownership: mapState.territory_ownership || {},
+            season2_ownership: mapState.season2_ownership || {},
             blacklist,
             revision: mapState.revision || 'initial',
             lastUpdated: mapState.lastUpdated || null,

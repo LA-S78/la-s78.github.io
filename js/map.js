@@ -28,14 +28,76 @@ const BUFF_KEYS = new Set([
   'timber_output',
   'herb_gathering',
   'herb_output',
+  'healing_speed', // Season 2
+  'gathering_speed', // Season 2: every resource
 ]);
 const buffName = (b) => (BUFF_KEYS.has(b.key) ? tm(`buff_${b.key}`) : b.name);
 
+// Each season's map has its own plan on the device (Season 2's keys end in _s2): draftKey()
 const DRAFT_STORAGE_KEY = 'la_map_planner_draft';
 // '1' while Planner Mode is on, '0' once turned off, so a reload comes back to how it was (a
 // saved plan alone doesn't say: turning the planner off keeps the plan, owner decision
 // 2026-11-15)
 const PLANNER_ON_KEY = 'la_map_planner_on';
+/** The plan's key for the map shown. */
+const draftKey = () => (mapSeason() === 2 ? `${DRAFT_STORAGE_KEY}_s2` : DRAFT_STORAGE_KEY);
+/** Planner Mode's on/off key for the map shown. */
+const plannerOnKey = () => (mapSeason() === 2 ? `${PLANNER_ON_KEY}_s2` : PLANNER_ON_KEY);
+/**
+ * Who holds what on the map shown: Season 1's territories (territory_ownership) or Season 2's
+ * (season2_ownership: the shared Season 2 plan, which is our map once our server moves).
+ */
+const liveOwnership = (state) =>
+  (mapSeason() === 2 ? state?.season2_ownership : state?.territory_ownership) || {};
+// The season whose map is shown, '1' or '2' (owner, 2026-12-13; chosen with the switch above
+// the map, read by the page itself before the map is drawn: _includes/map.html)
+const SEASON_KEY = 'la_map_season';
+// Our server's map when the choice was made: a choice lasts until our server changes maps
+const SEASON_BASE_KEY = 'la_map_season_base';
+// Our server's map, from the live data (api/_map_seasons.js), for the next visit's first draw
+const SERVER_SEASON_KEY = 'la_map_server_season';
+
+/** Our server's map as last told by the live data: '1' or '2'. */
+export function ourSeason() {
+  try {
+    return localStorage.getItem(SERVER_SEASON_KEY) === '2' ? '2' : '1';
+  } catch (e) {
+    return '1';
+  }
+}
+
+/** The map this device chose, while our server is on the map it was on then; else null. */
+function chosenSeason() {
+  try {
+    if (localStorage.getItem(SEASON_BASE_KEY) !== ourSeason()) return null;
+    const pick = localStorage.getItem(SEASON_KEY);
+    return pick === '1' || pick === '2' ? pick : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * The live data says which map our server is on: kept for the next visit, and the map moves
+ * to it now unless this device chose the other one (or the address chose: ?season=, ?plan=,
+ * ?mig=). Returns the season to switch to, or null.
+ */
+function followServerSeason(season) {
+  const ours = season?.ours === 2 ? '2' : season?.ours === 1 ? '1' : null;
+  if (!ours) return null;
+  try {
+    localStorage.setItem(SERVER_SEASON_KEY, ours);
+  } catch (e) {}
+  const params = new URLSearchParams(location.search);
+  if (['season', 'plan', 'mig'].some((k) => params.has(k))) return null;
+  const want = chosenSeason() || ours;
+  return want !== String(mapSeason()) ? want : null;
+}
+
+/** The map being shown: 1 (Season 1's hand-drawn map) or 2 (Season 2's grid). */
+export function mapSeason() {
+  return document.getElementById('map-container')?.dataset.season === '2' ? 2 : 1;
+}
 
 export const LABEL_OVERRIDES = {
   Sky_Fortress: { rotate: 270, offsetX: -52 },
@@ -98,6 +160,8 @@ export const RESOURCE_PALETTE = {
   herbs: '#059669',
   march: '#facc15',
   training: '#dc2626',
+  healing: '#ec4899', // Season 2
+  gathering: '#0ea5e9', // Season 2: gathering speed for every resource
   research: '#7c3aed',
   building: '#ea580c',
 };
@@ -215,7 +279,26 @@ export function injectResourcePatterns(svgRoot) {
   defs.insertAdjacentHTML('beforeend', patternMarkup);
 }
 
+// Buffs that aren't one resource's, by the catalog's buff_type (Season 2 names them all)
+const SPECIAL_BUFFS = {
+  march: 'March Speed',
+  training: 'Troop Training Speed',
+  research: 'Research Speed',
+  building: 'Building Speed',
+  healing: 'Healing Speed',
+  gathering: 'Gathering Speed (all resources)',
+};
+
 export function getCityResourceProfile(city) {
+  const special = SPECIAL_BUFFS[city.buff_type];
+  if (special && !(city.buff_type === 'gathering' && city.resource)) {
+    return {
+      type: 'special',
+      category: city.buff_type,
+      fill: RESOURCE_PALETTE[city.buff_type],
+      label: special,
+    };
+  }
   if (city.level === 'Capitol' || city.id === 'Royal_Castle') {
     return {
       type: 'special',
@@ -327,6 +410,9 @@ export function parseCityBuff(city) {
   if (lower.includes('research') || lower.includes('tech')) {
     name = 'Research Speed';
     if (!val) val = 10;
+  } else if (lower.includes('heal')) {
+    name = 'Healing Speed';
+    if (!val) val = 10;
   } else if (lower.includes('train')) {
     name = 'Troop Training Speed';
     if (!val) val = 10;
@@ -344,6 +430,10 @@ export function parseCityBuff(city) {
     if (!val) val = 5;
   } else if (lower.includes('herb') || lower.includes('medicine')) {
     name = lower.includes('gather') ? 'Herb Gathering' : 'Herb Output';
+    if (!val) val = 5;
+  } else if (lower.includes('gather')) {
+    // Season 2's Windmill Manors: gathering speed for every resource
+    name = 'Gathering Speed';
     if (!val) val = 5;
   }
 
@@ -394,12 +484,14 @@ export function calculateAllianceBuffSummary() {
           unit: parsed.unit,
           count: 0,
           cities: [],
+          places: [], // { city, val }: for the list under a tapped buff (buffPlaceGroups)
         };
       }
 
       buffMap[parsed.key].total += parsed.val;
       buffMap[parsed.key].count += 1;
       buffMap[parsed.key].cities.push(city.name || city.id.replace(/_/g, ' '));
+      buffMap[parsed.key].places.push({ city, val: parsed.val });
     });
 
     const aggList = Object.values(buffMap).map((b) => ({
@@ -441,24 +533,37 @@ export function renderBuffSummaryDrawer() {
   const activeOverride = document.getElementById('alliance-override')?.value.trim();
 
   const rows = sortedTags
-    .map((tag) => {
+    .map((tag, index) => {
       const data = summary[tag];
       const allianceColor = getAllianceColor(tag);
       const isEditing = activeOverride && findTag(sortedTags, activeOverride) === tag;
 
+      const open =
+        openBuff?.tag === tag && data.aggregatedBuffs.find((b) => b.key === openBuff.key);
+      const detailId = `buff-detail-${index}`;
       const buffBadges =
         data.aggregatedBuffs && data.aggregatedBuffs.length > 0
           ? data.aggregatedBuffs
               .map(
                 (b) => `
-          <span class="buff-badge" title="${esc(window.tn('map_planner.cities', b.count))}: ${esc(b.cities.join(', '))}">
+          <button type="button" class="buff-badge" data-buff-tag="${esc(tag)}" data-buff-key="${esc(b.key)}" aria-expanded="${open === b}" aria-controls="${detailId}">
             ${esc(buffName(b))} <strong>+${esc(b.total)}${esc(b.unit)}</strong>
             ${b.count > 1 ? `<span class="buff-badge-count">×${b.count}</span>` : ''}
-          </span>
+          </button>
         `,
               )
               .join('')
           : `<span class="buff-none">${esc(tm('no_buffs'))}</span>`;
+      const detail = open
+        ? `<div class="buff-detail" id="${detailId}"><div class="buff-detail-title">${esc(buffName(open))}</div>${buffPlaceGroups(
+            open,
+          )
+            .map(
+              (g) =>
+                `<div class="buff-detail-line"><strong>${esc(g.label)}</strong>${g.n > 1 ? ` ×${g.n}` : ''} <span class="buff-detail-total">(+${esc(g.total)}${esc(open.unit)})</span>${g.squares.length ? `: ${esc(g.squares.join(', '))}` : ''}</div>`,
+            )
+            .join('')}</div>`
+        : '';
 
       // One card per alliance: its tag (in its colour) and number of cities, then its buffs
       // (they wrap, so long names in any language fit the panel; the old three-column table
@@ -471,12 +576,61 @@ export function renderBuffSummaryDrawer() {
           <span class="city-count-pill">${esc(window.tn('map_planner.cities', data.count))}</span>
         </div>
         <div class="buff-badges-wrap">${buffBadges}</div>
+        ${detail}
       </li>
     `;
     })
     .join('');
 
   contentEl.innerHTML = `<ul class="buff-list">${rows}</ul>`;
+  if (!contentEl.dataset.buffTaps) {
+    contentEl.dataset.buffTaps = '1';
+    // A buff opens the list of what gives it under its alliance; tapped again, it closes
+    contentEl.addEventListener('click', (e) => {
+      const badge = e.target.closest('.buff-badge[data-buff-key]');
+      if (!badge) return;
+      const { buffTag: tag, buffKey: key } = badge.dataset;
+      openBuff = openBuff?.tag === tag && openBuff.key === key ? null : { tag, key };
+      renderBuffSummaryDrawer();
+      contentEl
+        .querySelector(
+          `.buff-badge[data-buff-tag="${CSS.escape(tag)}"][data-buff-key="${CSS.escape(key)}"]`,
+        )
+        ?.focus();
+    });
+  }
+}
+
+// The buff whose list is open in the buff summary ({ tag, key }), kept while it redraws
+let openBuff = null;
+
+/**
+ * What gives one alliance's buff, grouped: on Season 2 by building, with its squares (the
+ * names repeat: "Excavate Stronghold A1", "… B2"); on Season 1 each territory on its own line
+ * (its name is its own). Largest share first. [{ label, n, total, squares }]
+ */
+export function buffPlaceGroups(buff) {
+  const groups = new Map();
+  for (const { city, val } of buff.places || []) {
+    const square =
+      city.type && city.name.startsWith(`${city.type} `)
+        ? city.name.slice(city.type.length + 1)
+        : '';
+    const label = square ? city.type : city.name;
+    const g = groups.get(label) || { label, n: 0, total: 0, squares: [] };
+    g.n += 1;
+    g.total += val;
+    if (square) g.squares.push(square);
+    groups.set(label, g);
+  }
+  const bySquare = (a, b) => a.localeCompare(b, undefined, { numeric: true });
+  return [...groups.values()]
+    .map((g) => ({
+      ...g,
+      total: Math.round(g.total * 100) / 100,
+      squares: g.squares.sort(bySquare),
+    }))
+    .sort((a, b) => b.total - a.total || b.n - a.n || a.label.localeCompare(b.label));
 }
 
 export function toggleBuffSummaryDrawer(forceState = null) {
@@ -642,7 +796,7 @@ export async function captureMapImage(svgRoot = null) {
 /** The plan's changes saved on this device: { cityId: { owner } }, or {} */
 function savedPlan() {
   try {
-    const plan = JSON.parse(localStorage.getItem(DRAFT_STORAGE_KEY) || '{}');
+    const plan = JSON.parse(localStorage.getItem(draftKey()) || '{}');
     return plan && typeof plan === 'object' ? plan : {};
   } catch (e) {
     return {};
@@ -696,7 +850,7 @@ function showShareStatus(text) {
 
 /** Share plan: the phone's share sheet (Discord and the rest), else copied to the clipboard. */
 export async function sharePlan() {
-  if (!planChanges().length) return;
+  if (board || !planChanges().length) return;
   const link = planLink();
   try {
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
@@ -768,8 +922,8 @@ function takeSharedPlan(root) {
   const same = mine.length === changes && mine.every(([id, owner]) => plan[id]?.owner === owner);
   const take = () => {
     try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(plan));
-      localStorage.setItem(PLANNER_ON_KEY, '1');
+      localStorage.setItem(draftKey(), JSON.stringify(plan));
+      localStorage.setItem(plannerOnKey(), '1');
     } catch (e) {}
     showShareStatus(window.tn('map_planner.share_loaded', changes));
     document.getElementById('map-container')?.scrollIntoView({ block: 'start' });
@@ -784,6 +938,55 @@ function takeSharedPlan(root) {
       take();
       checkAndRestoreMapDraft(root);
     });
+}
+
+// Planning together in the Discord Activity (js/map-session.js): a Steward's session shows a
+// shared board in place of this device's own plan, which is kept as it was and comes back after
+let board = null; // { season, changes: { cityId: tag }, canEdit, assign(cityId, tag) }
+
+/** Whether a planning session's board is shown. */
+export const boardShown = () => Boolean(board);
+
+/**
+ * Shows a planning session's board (live owners with its changes on top) on its season's map,
+ * moving to that map first if another is shown (the board comes back once it has loaded).
+ * Called again with each new copy of the board.
+ */
+export function showBoard(next) {
+  board = next;
+  if (String(mapSeason()) !== String(board.season)) {
+    switchSeason(board.season, { remember: false });
+    return;
+  }
+  if (!isPlannerActive) viewBeforePlanner = currentColorMode;
+  isPlannerActive = true;
+  showingLive = false;
+  draftState = JSON.parse(JSON.stringify(mapState));
+  const owners = { ...liveOwnership(mapState) };
+  for (const [cityId, tag] of Object.entries(board.changes || {})) owners[cityId] = { owner: tag };
+  draftState.territory_ownership = owners;
+  currentColorMode = 'alliance';
+  const overrideInput = document.getElementById('alliance-override');
+  if (overrideInput) overrideInput.disabled = !board.canEdit;
+  const root = getSvgRoot();
+  if (root) setMapColorMode(currentColorMode, root);
+  syncPlannerControls();
+  updateProposalUI();
+}
+
+/** The session is over (or left): this device's own plan and view come back. */
+export function hideBoard() {
+  if (!board) return;
+  board = null;
+  isPlannerActive = false;
+  showingLive = false;
+  draftState = null;
+  currentColorMode = viewBeforePlanner || 'level';
+  viewBeforePlanner = null;
+  const root = getSvgRoot();
+  if (!checkAndRestoreMapDraft(root) && root) setMapColorMode(currentColorMode, root);
+  syncPlannerControls();
+  updateProposalUI();
 }
 
 /** How many territories the plan changes (compared with the live map). */
@@ -807,6 +1010,7 @@ function planChangeCount() {
  *   - Live / My plan compares the plan with the live map without leaving the planner.
  */
 export function togglePlannerMode(active, svgRoot = null) {
+  if (board) return; // the session's board is shown (hideBoard brings the plan back)
   const root = svgRoot || getSvgRoot();
   if (active && !isPlannerActive) viewBeforePlanner = currentColorMode;
   isPlannerActive = active;
@@ -822,9 +1026,10 @@ export function togglePlannerMode(active, svgRoot = null) {
 
   if (isPlannerActive) {
     // The plan: the live map with this device's saved changes on top
+    // (draftState.territory_ownership is the plan of the map shown, whichever season)
     draftState = JSON.parse(JSON.stringify(mapState));
     draftState.territory_ownership = {
-      ...(draftState.territory_ownership || {}),
+      ...liveOwnership(mapState),
       ...savedPlan(),
     };
     currentColorMode = 'alliance';
@@ -835,7 +1040,7 @@ export function togglePlannerMode(active, svgRoot = null) {
   }
   try {
     // '0', not removed: no mark at all means a plan saved by the old version (see below)
-    localStorage.setItem(PLANNER_ON_KEY, active ? '1' : '0');
+    localStorage.setItem(plannerOnKey(), active ? '1' : '0');
   } catch (e) {}
 
   if (root) setMapColorMode(currentColorMode, root);
@@ -854,17 +1059,23 @@ export function showLiveMap(live, svgRoot = null) {
 
 /** Throws the plan away (after asking), staying in Planner Mode. */
 export async function discardPlan(svgRoot = null) {
+  if (board) return;
   const count = planChangeCount();
   if (!count) return;
-  if (!(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), { ok: tm('discard_ok'), danger: true }))) {
+  if (
+    !(await window.siteDialog.confirm(tm('discard_confirm', { n: count }), {
+      ok: tm('discard_ok'),
+      danger: true,
+    }))
+  ) {
     return;
   }
   try {
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    localStorage.removeItem(draftKey());
   } catch (e) {}
   if (isPlannerActive) {
     draftState = JSON.parse(JSON.stringify(mapState));
-    if (!draftState.territory_ownership) draftState.territory_ownership = {};
+    draftState.territory_ownership = { ...liveOwnership(mapState) };
   }
   showingLive = false;
   const root = svgRoot || getSvgRoot();
@@ -908,6 +1119,7 @@ export function syncPlannerControls() {
     if (!isPlannerActive && count > 0) btnDraft.title = tm('plan_saved', { n: count });
     else btnDraft.removeAttribute('title');
   }
+  syncSeasonButtons();
   const live = document.getElementById('btn-plan-live');
   const mine = document.getElementById('btn-plan-mine');
   for (const [btn, on] of [
@@ -920,11 +1132,17 @@ export function syncPlannerControls() {
     btn.setAttribute('aria-pressed', isPlannerActive && on ? 'true' : 'false');
   }
   const discard = document.getElementById('btn-discard-plan');
-  if (discard) discard.disabled = !isPlannerActive || count === 0;
+  if (discard) discard.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const share = document.getElementById('btn-share-plan');
-  if (share) share.disabled = !isPlannerActive || count === 0;
+  if (share) share.disabled = Boolean(board) || !isPlannerActive || count === 0;
   const overrideInput = document.getElementById('alliance-override');
-  if (overrideInput) overrideInput.disabled = !isPlannerActive || showingLive;
+  if (overrideInput)
+    overrideInput.disabled = !isPlannerActive || showingLive || (board && !board.canEdit);
+  // A session's board takes the planner's place: its own button and the season stay put
+  if (btnDraft) btnDraft.disabled = Boolean(board);
+  document
+    .querySelectorAll('#map-container [data-season-pick]')
+    .forEach((btn) => (btn.disabled = Boolean(board)));
 }
 
 /** The owner in the plan (the live owner where the plan changes nothing). */
@@ -945,6 +1163,17 @@ export function getCityOwner(cityId) {
 export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
   if (!isPlannerActive || showingLive) return;
   const root = svgRoot || getSvgRoot();
+  if (board) {
+    // The session's board: shown at once, sent to everyone (js/map-session.js)
+    if (!board.canEdit) return;
+    const tag = newOwnerTag || 'Unclaimed';
+    board.changes = { ...board.changes, [cityId]: tag };
+    draftState.territory_ownership[cityId] = { owner: tag };
+    board.assign(cityId, tag);
+    if (root) setMapColorMode(currentColorMode, root);
+    syncPlannerControls();
+    return;
+  }
 
   if (!draftState) draftState = JSON.parse(JSON.stringify(mapState));
   if (!draftState.territory_ownership) draftState.territory_ownership = {};
@@ -952,7 +1181,7 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
   draftState.territory_ownership[cityId] = { owner: newOwnerTag || 'Unclaimed' };
 
   try {
-    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draftState.territory_ownership));
+    localStorage.setItem(draftKey(), JSON.stringify(draftState.territory_ownership));
   } catch (e) {}
 
   if (root) {
@@ -963,6 +1192,7 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
 }
 
 export function promptTerritoryAssignment(cityId, svgRoot = null) {
+  if (board && !board.canEdit) return; // watching the session
   const root = svgRoot || getSvgRoot();
 
   const overrideInput = document.getElementById('alliance-override');
@@ -1022,7 +1252,7 @@ export function generateProposalPayload(authorName = 'Anonymous User') {
 }
 
 export async function submitStrategyProposal() {
-  if (!isPlannerActive || !draftState) return;
+  if (board || !isPlannerActive || !draftState) return;
 
   const payload = generateProposalPayload();
   if (!payload || payload.totalChanges === 0) {
@@ -1050,20 +1280,20 @@ export async function submitStrategyProposal() {
   const diffItems = Object.entries(payload.changes)
     .map(
       ([cityId, shift]) => `
-    <div><strong>${esc(cityId.replace(/_/g, ' '))}</strong>: <code>${esc(shift.from)}</code> ➔ <code>${esc(shift.to)}</code></div>
+    <div><strong>${esc(getCityById(cityId)?.name || cityId.replace(/_/g, ' '))}</strong>: <code>${esc(shift.from)}</code> ➔ <code>${esc(shift.to)}</code></div>
   `,
     )
     .join('');
 
   submitProposalWithAuth({
     type: 'map',
-    title: tm('proposal_title'),
+    title: tm(mapSeason() === 2 ? 'proposal_title_s2' : 'proposal_title'),
     icon: 'map',
     payload: payload,
     diffSummaryHtml: `<div class="diff-list">${diffItems}</div>`,
     onSuccess: () => {
       try {
-        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        localStorage.removeItem(draftKey());
       } catch (e) {}
       togglePlannerMode(false);
     },
@@ -1088,7 +1318,7 @@ export function updateProposalUI(btnSubmit = null, badge = null) {
     count = payload ? payload.totalChanges : 0;
   }
   if (badgeEl) badgeEl.textContent = String(count);
-  if (submitBtn) submitBtn.disabled = count === 0;
+  if (submitBtn) submitBtn.disabled = count === 0 || Boolean(board); // a session: step 5c
 
   if (isBuffDrawerOpen) renderBuffSummaryDrawer();
 }
@@ -1224,6 +1454,16 @@ export function bindMapControls(svgRoot = null) {
     });
   }
 
+  // Season 1 / Season 2 (owner, 2026-12-13)
+  document.querySelectorAll('#map-container [data-season-pick]').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchSeason(btn.dataset.seasonPick);
+    });
+  });
+
   if (btnFullscreen && mapContainer && !btnFullscreen.dataset.bound) {
     btnFullscreen.dataset.bound = 'true';
     btnFullscreen.addEventListener('click', (e) => {
@@ -1314,6 +1554,7 @@ export function extractCitiesFromSvg(svgRoot) {
         extractedCities.push({
           id: uniqueId,
           name: cityName,
+          type: catalogEntry.type || '', // Season 2: the building (its name is the building and square)
           level: cityLevel,
           group: cityGroup,
           buff: cityBuff,
@@ -1359,6 +1600,7 @@ export function extractCitiesFromSvg(svgRoot) {
       extractedCities.push({
         id: id,
         name: catalogEntry.name || el.getAttribute('inkscape:label') || id.replace(/_/g, ' '),
+        type: catalogEntry.type || '', // Season 2: the building (its name is the building and square)
         level:
           catalogEntry.level !== undefined ? catalogEntry.level : COLOR_TO_LEVEL_MAP[group] || 1,
         group: catalogEntry.group || group,
@@ -1680,7 +1922,7 @@ export function checkAndRestoreMapDraft(svgRoot = null) {
   takeSharedPlan(root);
   let on = null;
   try {
-    on = localStorage.getItem(PLANNER_ON_KEY);
+    on = localStorage.getItem(plannerOnKey());
   } catch (e) {}
   const hasPlan = Object.keys(savedPlan()).length > 0;
   if (on === '1' || (on === null && hasPlan)) {
@@ -1718,8 +1960,9 @@ export function applyMapState(state, svgRoot = null, autoRender = true) {
     city.status = null;
   });
 
-  if (state.territory_ownership) {
-    Object.entries(state.territory_ownership).forEach(([cityId, data]) => {
+  const ownership = liveOwnership(state);
+  if (ownership) {
+    Object.entries(ownership).forEach(([cityId, data]) => {
       const city = getCityById(cityId);
       if (city) {
         if (typeof data === 'string') {
@@ -1750,10 +1993,15 @@ function noticeAnchor(root) {
   return document.getElementById('map-container') || root;
 }
 
+// Counts the maps drawn in the box (switchSeason): a load for a map no longer shown changes nothing
+let mapGeneration = 0;
+
 export async function loadLiveMapState(svgRoot = null) {
   const root = svgRoot || getSvgRoot();
   const container = noticeAnchor(root);
+  const generation = mapGeneration;
   let savedAt = null;
+  let moveTo = null; // our server's map, when it isn't the one shown (followServerSeason)
 
   try {
     const fresh = Promise.all([
@@ -1772,6 +2020,7 @@ export async function loadLiveMapState(svgRoot = null) {
 
     if (stateRes.ok) {
       const liveState = await stateRes.json();
+      moveTo = followServerSeason(liveState.season);
       // Kept for next time (shown while the page loads), unless this is already an offline copy
       if (!offlineCopySavedAt(stateRes)) rememberLiveData('/api/state?scope=map', liveState);
       applyMapState(liveState, root, false);
@@ -1794,7 +2043,8 @@ export async function loadLiveMapState(svgRoot = null) {
   } finally {
     markUpdating(container, false);
     if (root) {
-      const restored = checkAndRestoreMapDraft(root);
+      // A session's board, else this device's plan, over the fresh live map
+      const restored = board ? (showBoard(board), true) : checkAndRestoreMapDraft(root);
       if (!restored) {
         setMapColorMode(currentColorMode, root);
       }
@@ -1803,6 +2053,8 @@ export async function loadLiveMapState(svgRoot = null) {
       });
     }
     if (isBuffDrawerOpen) renderBuffSummaryDrawer();
+    // Our server is on the other map: show that one (set up afresh, loads its own data)
+    if (moveTo && !board && generation === mapGeneration) switchSeason(moveTo, { remember: false });
   }
 }
 
@@ -1854,6 +2106,57 @@ function watchMapToolbar(container) {
   });
   toolbarWatcher.observe(bar);
   document.fonts?.ready.then(() => fitMapToolbar(bar));
+}
+
+/** The season switch shows the map being shown. */
+function syncSeasonButtons() {
+  const season = String(mapSeason());
+  document.querySelectorAll('#map-container [data-season-pick]').forEach((btn) => {
+    const on = btn.dataset.seasonPick === season;
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/**
+ * Shows the other season's map, in place (no page load, so the Alliance page keeps its
+ * scroll). The map's box is drawn afresh from the copy the page kept before anything ran
+ * (_includes/map.html: window.MAP_PRISTINE, pickMapSeason) and set up again; the zoom and
+ * "My members" set themselves up on 'map:restart'. The choice is remembered on the device.
+ */
+export function switchSeason(season, { remember = true } = {}) {
+  const want = season === '2' || season === 2 ? '2' : '1';
+  const old = document.getElementById('map-container');
+  if (!old || !window.MAP_PRISTINE || !window.pickMapSeason || String(mapSeason()) === want) return;
+  if (remember) {
+    try {
+      localStorage.setItem(SEASON_KEY, want);
+      localStorage.setItem(SEASON_BASE_KEY, ourSeason());
+    } catch (e) {}
+    // An address's ?season= only chooses on arrival
+    const url = new URL(location.href);
+    if (url.searchParams.has('season')) {
+      url.searchParams.delete('season');
+      history.replaceState(history.state, '', url);
+    }
+  }
+  // The map's box stays and only what's in it is drawn afresh: the box may be in fullscreen,
+  // which a new box would leave (owner, 2026-12-13)
+  mapGeneration += 1;
+  old.innerHTML = window.MAP_PRISTINE;
+  window.pickMapSeason(old, want);
+  startedMaps.delete(old);
+  // Planner Mode belongs to the map that was shown (its "on" mark stays on the device)
+  isPlannerActive = false;
+  showingLive = false;
+  draftState = null;
+  if (viewBeforePlanner) currentColorMode = viewBeforePlanner;
+  viewBeforePlanner = null;
+  if (isBuffDrawerOpen) isBuffDrawerOpen = false;
+  openBuff = null;
+  initMap();
+  if (old.classList.contains('is-fullscreen')) syncFullscreenUI(true);
+  document.dispatchEvent(new CustomEvent('map:restart'));
 }
 
 // initMap runs on every page's turbo:load. It sets up the map only where there is one, once

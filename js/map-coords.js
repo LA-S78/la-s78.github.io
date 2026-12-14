@@ -124,7 +124,14 @@ function apply(w, x, y) {
   return v;
 }
 
-/** Game X/Y → map coordinates ({ cx, cy }). */
+/**
+ * Game X/Y → map coordinates ({ cx, cy }), on the map being shown. Season 2's map is drawn
+ * to scale, one map unit per tile (tools/season2-map/draw.mjs): a plain shift, no warp.
+ */
 export function toMap(x, y) {
+  if (typeof document !== 'undefined') {
+    if (document.getElementById('map-container')?.dataset.season === '2')
+      return { cx: x - 0.5, cy: 999.5 - y };
+  }
   return { cx: apply(WX, x, y), cy: apply(WY, x, y) };
 }
