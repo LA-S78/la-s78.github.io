@@ -1199,6 +1199,7 @@ map_planner:
   board_from: "Start from"
   board_from_live: "The live map"
   board_from_copy: "The last closed board"
+  board_ping: "Ping each turn in Discord"
   board_proposal_note: "From the planning board."
   board_live_on: "Live: changes show at once."
   session_hours: "{n} h"
@@ -1937,6 +1938,22 @@ map_seasons:
   save: "Save"
   confirm_s2: "This moves our server ({server}) to the Season 2 map: the map page opens on Season 2 for everyone. Save?"
   confirm_s1: "This puts our server ({server}) back on the Season 1 map for everyone. Save?"
+
+board_pings:
+  title: "Planning board pings"
+  loading: "Loading…"
+  help: "When an alliance's turn starts on the Season 2 planning board, the bot pings the alliance's tag role in this channel of the NAP Discord server, with when the turn ends and a button that opens the board. Choose a channel only R4s, R5s and Stewards can see: Discord only notifies people who can see it."
+  now_none: "No channel: turns aren't pinged."
+  now_channel: "Turns are pinged in {channel}."
+  unknown_channel: "A channel the bot can't see any more"
+  set_by: "Set by {name}, {when}"
+  channel: "Channel"
+  none: "No pings"
+  channel_help: "Saving posts a short hello there first, so a channel the bot can't post in isn't saved. The bot needs View Channel, Send Messages and Mention All Roles there."
+  no_channels: "The NAP server's channels couldn't be listed. Check the bot is on that server, then reload."
+  save: "Save"
+  saved: "Saved. The bot said hello in the channel."
+  saved_none: "Saved. Turns won't be pinged."
 
 season_pauses:
   title: "Season pauses"

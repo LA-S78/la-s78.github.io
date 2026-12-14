@@ -419,6 +419,29 @@ updates are on.
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.
 
+### Turn pings in Discord (once, step 6c)
+
+When an alliance's turn starts on the planning board (Rounds or Steward's call; not Free pick,
+not while paused), the bot posts in one channel of the NAP Discord server: "@MIA, it's your pick
+on the Season 2 planning board", when the turn ends (in each reader's own time) and an **Open the
+board** button that starts the Activity on the board. The Steward can turn pings off for a board
+in its rules ("Ping each turn in Discord").
+
+1. On the NAP Discord server, make (or choose) a text channel that **only R4s, R5s and Stewards
+   can see**: Discord only notifies people who can see the channel, so members aren't pinged.
+2. In that channel's permissions, give the bot **View Channel**, **Send Messages** and **Mention
+   All Roles** (or make the alliances' tag roles mentionable).
+3. Each alliance's tag role on the NAP server is found from its Vercel setting (`DISCORD_MIA`
+   and so on, as the sign-in uses), or else by its name (`MIA` or `[MIA]`). An alliance with
+   neither is named in bold, without a ping.
+4. Steward tools page → **Planning board pings** → choose the channel → **Save**. The bot says
+   hello there first; if it can't, nothing is saved and the card says which permissions to give.
+   Choose **No pings** to stop them.
+5. Boards take the channel when they're opened: close and reopen an open board to start its
+   pings.
+
+On dev.la-s78.app the pings go to the test channel and mention nobody, as every test message.
+
 ### Try the planning board with people (step 6a)
 
 The Activity opens the live site (its URL mapping is `la-s78.app`), so a real test is a real

@@ -258,6 +258,27 @@ async function startInDiscord() {
   // Signed in on the website before: once per Activity, quietly, for Discord's token (the
   // status; the pass gets the latest roles too)
   else if (!hasToken()) await signIn(sdk, { quiet: true });
+  openFromButton(query);
+}
+
+/**
+ * Opened from a turn ping's button (api/_board_pings.js; step 6c): the launch carries
+ * custom_id=board-s<season>, so it goes straight to that season's planning board. Once per
+ * launch: back on the menu, the menu stays.
+ */
+function openFromButton(query) {
+  const launch = new URLSearchParams(query);
+  const season = /^board-s([12])$/.exec(launch.get('custom_id') || '')?.[1];
+  if (!season) return;
+  const key = `activity-opened:${launch.get('instance_id') || launch.get('frame_id') || ''}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    return; // no storage: no way to open it only once, so the menu stays
+  }
+  const lang = document.documentElement.lang || 'en';
+  location.href = `/${lang}/alliance.html?season=${season}#nap-territory`;
 }
 
 render();
