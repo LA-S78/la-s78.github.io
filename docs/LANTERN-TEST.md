@@ -30,6 +30,9 @@ There are two places to test:
 - [ ] **Drop a Shiny**: the sticker floats by the brazier. Tap it: claimed, the album shows it
       glowing, XP added.
 - [ ] Tap the sticker in the album: it opens larger.
+- [ ] A **Shiny Magtasil or Simba** (drop a Shiny until one comes, or ask Claude to give you
+      one): opened in the album, her roses / his spell move; a plain copy, and any other
+      Shiny, show the still picture.
 - [ ] **Beacon level +1** a few times: the cooldown and the drop chance under the button grow.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
@@ -87,6 +90,10 @@ Pick 3 to 5 players, ideally in different time zones.
       Give 10 🪙 to an upgrade: the shop comes back saying so (and when a level is reached,
       the game's message lists the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
       your booster"; the shop won't sell another until it ends.
+- [ ] **The shop on the page:** on `/lantern.html` (and in the Activity), the profile card
+      shows your coins; the shop under it lists the Hearth and the boosters. Give 10 to an
+      upgrade and buy a booster: the shop says so beneath it and the coins go down. Open a
+      sticker you have twice: **Reroll a copy** trades it and shows the new sticker.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages
@@ -103,7 +110,7 @@ Pick 3 to 5 players, ideally in different time zones.
 
 ## 4. Before the start (L4)
 
-- [ ] Each sticker's `player` (its in-game name, in `api/_lantern_stickers.js`) is still right:
-      if someone renames, update it, or they keep their last rarity and rank. JJosh's picture added.
+- [ ] Steward Tools → "Work out rarities now" on dev: no "Not found in the game yet" line (every
+      sticker is linked to a player ID; renames are then followed by ID). JJosh's picture added.
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).

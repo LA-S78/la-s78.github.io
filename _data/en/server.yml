@@ -436,6 +436,8 @@ bot_lantern:
   book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
   book_guests: "[{tag}] Guest stickers"
   album_guests: "🤝 **Guests from [{tag}]**"
+  book_afar: "Guests from afar"
+  album_afar: "🌍 **Guests from afar**"
   book_spread: "Spread {n} of {total}"
   btn_book_prev: "Back"
   btn_book_next: "Next"

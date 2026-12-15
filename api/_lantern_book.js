@@ -11,7 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { RARITIES } from './_lantern.js';
-import { isGuest, stickerAlliance } from './_lantern_stickers.js';
+import { afarLast, guestGroup, isGuest } from './_lantern_stickers.js';
 
 export const PER_SPREAD = 8;
 const WIDTH = 1200; // the PNG; the drawing is in the book picture's own units (894 × 579)
@@ -73,9 +73,12 @@ export function albumSpreads(stickers) {
   };
   const own = bookOrder(stickers.filter((s) => !isGuest(s)));
   const spreads = own.length ? chunk(own, null) : [{ guest: null, stickers: [] }];
-  const tags = [...new Set(stickers.filter(isGuest).map(stickerAlliance))].sort();
+  // Guest alliances in tag order, then the guests from other servers ('afar')
+  const tags = [...new Set(stickers.filter(isGuest).map(guestGroup))].sort(afarLast);
   for (const tag of tags) {
-    spreads.push(...chunk(bookOrder(stickers.filter((s) => stickerAlliance(s) === tag)), tag));
+    spreads.push(
+      ...chunk(bookOrder(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)), tag),
+    );
   }
   return spreads;
 }
@@ -216,15 +219,17 @@ export async function bookImage({
     const y = page.y + 34 + Math.floor(j / 2) * CELL.h;
     parts.push(slot(s, owned[s.id], arts[i], x, y, rarityName));
   });
-  // A guest alliance's spread: its own heading and ember rules, and a faint ember wash
-  const ink = guest ? '#a8431a' : '#6b4e2e';
+  // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night
+  // blue for the guests from afar, as on the page)
+  const afar = guest === 'afar';
+  const ink = afar ? '#1e3a8a' : guest ? '#a8431a' : '#6b4e2e';
   const heading = (page, text, anchor = 'start') =>
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
-     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
+     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
     ? PAGES.map(
         (p) =>
-          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="#f97316" fill-opacity="0.07"/>`,
+          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
       ).join('')
     : '';
   const folio = (page, n, anchor) =>

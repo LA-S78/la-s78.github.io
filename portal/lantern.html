@@ -138,6 +138,31 @@ strings: [lantern]
         <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-stat-shiny"></dd></div>
       </dl>
       <p class="ln-place" id="ln-place">{% include ui-icon.html name="trophy" %}<span id="ln-place-text"></span></p>
+      <!-- Coins (step S3) and a booster, if one is burning -->
+      <p class="ln-purse" id="ln-purse">{% include ui-icon.html name="coins" %}<span id="ln-purse-text"></span><span class="ln-purse-boost" id="ln-purse-boost" hidden></span></p>
+    </section>
+
+    <!-- The shop (steps S3b, S4a; as Discord's 🛒): the Hearth's shared upgrades and the Ember
+         Market's boosters, drawn by js/lantern.js from the server's numbers -->
+    <section class="ln-shop" aria-labelledby="ln-shop-title">
+      <div class="ln-shop-head">
+        <h2 id="ln-shop-title">{% include ui-icon.html name="coins" %}{{ "lantern.shop_title" | t }}</h2>
+        <span class="ln-shop-coins" id="ln-shop-coins"></span>
+      </div>
+      <div class="ln-shop-cols">
+        <div class="ln-shop-part">
+          <h3>{% include ui-icon.html name="flame" %}{{ "lantern.hearth_title" | t }}</h3>
+          <p class="ln-shop-note">{{ "lantern.hearth_note" | t }}</p>
+          <ul class="ln-hearth" id="ln-hearth"></ul>
+        </div>
+        <div class="ln-shop-part">
+          <h3>{% include ui-icon.html name="sparkles" %}{{ "lantern.market_title" | t }}</h3>
+          <p class="ln-shop-note">{{ "lantern.market_note" | t }}</p>
+          <p class="ln-boost-on" id="ln-boost-on" hidden></p>
+          <ul class="ln-market" id="ln-market"></ul>
+        </div>
+      </div>
+      <p class="ln-toast" id="ln-shop-toast" role="status" aria-live="polite"></p>
     </section>
 
     <section class="ln-journal" aria-labelledby="ln-journal-title">
@@ -171,6 +196,9 @@ strings: [lantern]
     <div class="ln-inspect-art" id="ln-inspect-art"></div>
     <h3 class="ln-inspect-name" id="ln-inspect-name"></h3>
     <p class="ln-inspect-meta" id="ln-inspect-meta"></p>
+    <!-- Rerolling a spare copy (steps S3a, S4a): for another sticker of the same rarity -->
+    <div class="ln-reroll" id="ln-reroll" hidden></div>
+    <p class="ln-toast" id="ln-inspect-toast" role="status" aria-live="polite"></p>
     <form method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
   </dialog>
 </div>
