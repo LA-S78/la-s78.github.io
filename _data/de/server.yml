@@ -445,7 +445,6 @@ bot_lantern:
   theme_denied: Nur Stewards können das Design ändern.
   round_title: "✨ Funken steigen vom Leuchtfeuer auf!"
   round_help: Drücke den Button einer Laternenfarbe, wenn ein Funke sie erreicht. Wer zuerst einen Funken fängt, behält ihn; wenn die Funken verglühen, siehst du, was du gefangen hast.
-  round_you_caught: "✨ Die Funken sind verglüht. Du hast {n} gefangen (+{xp} XP)."
   round_you_none: "✨ Die Funken sind verglüht. Du hast diesmal keinen gefangen."
   round_you_shiny: "🌟 Du hast einen glänzenden Sticker in der Glut gefunden: **{sticker}** ({rarity}, +{xp} XP)!"
   round_started: Eine Funkenrunde startet in der Spielnachricht.
