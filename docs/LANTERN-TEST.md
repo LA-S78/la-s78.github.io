@@ -82,6 +82,11 @@ Pick 3 to 5 players, ideally in different time zones.
       as its own choice; choosing one swaps it for another sticker of the same rarity (maybe
       one you have) and takes its cost. A Shiny copy gives a Shiny. With too few coins, it says
       how many the cheapest needs.
+- [ ] **The shop:** 🛒 **Shop** in the album (or `/lantern action:🛒 The shop`) shows your
+      coins, the Hearth's three upgrades with their levels and progress, and the boosters.
+      Give 10 🪙 to an upgrade: the shop comes back saying so (and when a level is reached,
+      the game's message lists the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
+      your booster"; the shop won't sell another until it ends.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

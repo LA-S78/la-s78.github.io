@@ -48,6 +48,14 @@ import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
 import { getWaitUntil } from './_after_response.js';
+import {
+  BELLOWS_STEP,
+  LUCKY_STEP,
+  RESERVE_STEP,
+  boostOf,
+  boosted,
+  hearthLevels,
+} from './_lantern_shop.js';
 
 const MIN = 60 * 1000;
 export const MAX_COOLDOWN = 4 * 60 * MIN;
@@ -79,6 +87,9 @@ export const cooldownMs = (level) =>
 
 /** Oil lost per ms at a level: full to cold in 20 cooldowns. */
 export const burnPerMs = (level) => 100 / (BURN_COOLDOWNS * cooldownMs(level));
+
+/** A beacon's burn (per ms): its level's, slowed by the Hearth's Oil Reserve as of its last stoke. */
+export const burnOf = (b) => burnPerMs(b.level) * (1 - RESERVE_STEP * (Number(b.reserve) || 0));
 
 /** Stokes needed in all to reach a level (level n → n+1 takes 2n + 3). */
 export const stokesFor = (level) => (Math.max(1, level) - 1) * (Math.max(1, level) + 3);
@@ -132,13 +143,13 @@ export const newBeacon = () => ({
 /** The oil now (it burns down from when it was last measured). */
 export function fuelAt(b, now) {
   if (!b || !b.fuel) return 0;
-  return Math.max(0, b.fuel - Math.max(0, now - b.at) * burnPerMs(b.level));
+  return Math.max(0, b.fuel - Math.max(0, now - b.at) * burnOf(b));
 }
 
 /** When the beacon goes cold, burning as it is (ms), or null if it's cold already. */
 export function coldAt(b, now) {
   const fuel = fuelAt(b, now);
-  return fuel > 0 ? now + fuel / burnPerMs(b.level) : null;
+  return fuel > 0 ? now + fuel / burnOf(b) : null;
 }
 
 /** roaring (90%+), steady (40%+), smoldering, or cold. */
@@ -182,19 +193,25 @@ export function mayStoke(b0, uid, now) {
  * A stoke (pure): the beacon after it, and what happened. `rand` gives numbers in [0, 1) for
  * the drop, the sticker and Shiny, in that order. `stickers`: with today's rarities.
  */
-export function applyStoke(b0, { now, uid = '', name, rand = Math.random, stickers = STICKERS }) {
+export function applyStoke(
+  b0,
+  { now, uid = '', name, rand = Math.random, stickers = STICKERS, hearth = {} },
+) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   const before = fuelAt(b, now);
   const relit = before <= 0;
   const levelBefore = b.level;
-  const fuel = relit ? RELIGHT_FUEL : Math.min(100, before + STOKE_FUEL);
+  // The Hearth's Bellows: a chance to flare, twice the oil (rolled only once they're built)
+  const flared = !relit && hearth.bellows > 0 && rand() < BELLOWS_STEP * hearth.bellows;
+  const fuel = relit ? RELIGHT_FUEL : Math.min(100, before + STOKE_FUEL * (flared ? 2 : 1));
   const stokes = b.stokes + 1;
   const level = beaconLevel(stokes);
   let drop = b.drop;
   let dropped = null;
   if (!drop && rand() < dropChance(levelBefore)) {
     const sticker = rollSticker(rand, stickers);
-    const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05);
+    const lucky = LUCKY_STEP * (hearth.lucky || 0);
+    const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05) + lucky;
     drop = { sticker: sticker.id, rarity: sticker.rarity, shiny, at: now };
     dropped = drop;
   }
@@ -209,8 +226,11 @@ export function applyStoke(b0, { now, uid = '', name, rand = Math.random, sticke
       litSince: relit ? now : b.litSince || now,
       last: { uid, name, at: now },
       drop,
+      // The Oil Reserve burns from now on at the Hearth's level
+      reserve: hearth.reserve || 0,
     },
     relit,
+    flared,
     fuel,
     added: Math.round(fuel - before),
     levelUp: level > levelBefore ? level : 0,
@@ -270,7 +290,13 @@ const keys = (env, uid = '') => {
     shown: `${p}shown`,
     theme: `${p}theme`,
     rarity: `${p}rarity`,
+    hearth: `${p}hearth`,
   };
+};
+const flatHash = (list) => {
+  const h = {};
+  for (let i = 0; i + 1 < (list || []).length; i += 2) h[list[i]] = list[i + 1];
+  return h;
 };
 const parse = (raw) => {
   try {
@@ -283,8 +309,19 @@ const parse = (raw) => {
 /** The beacon as stored (or a new one), with the raw text for a compare-and-set. */
 export async function readBeacon({ env = process.env } = {}) {
   const k = keys(env);
-  const [raw] = await store([['GET', k.beacon]], { env });
-  return { raw: raw || '', beacon: { ...newBeacon(), ...(parse(raw) || {}) } };
+  const [raw, hearth] = await store(
+    [
+      ['GET', k.beacon],
+      ['HGETALL', k.hearth],
+    ],
+    { env },
+  );
+  return {
+    raw: raw || '',
+    beacon: { ...newBeacon(), ...(parse(raw) || {}) },
+    // The Hearth's levels (step S3b), for showing
+    hearth: hearthLevels(flatHash(hearth)),
+  };
 }
 
 /**
@@ -416,9 +453,16 @@ export async function reroll({
   const sticker = rerollSticker(rand, stickers, traded);
   // A Shiny traded stays Shiny; a plain copy has a drop's chance
   const shiny = tradeShiny || rand() < REROLL_SHINY;
-  const [count] = await store([['HINCRBY', k.player, `c:${sticker.id}`, 1]], { env });
+  const [count, mine] = await store(
+    [
+      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
+      ['HMGET', k.player, 'boost', 'boostUntil'],
+    ],
+    { env },
+  );
   const duplicate = Number(count) > 1;
-  const xp = stickerXp(sticker.rarity, { shiny, duplicate });
+  const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] });
+  const xp = boosted(stickerXp(sticker.rarity, { shiny, duplicate }), boost);
   const cmds = [
     ['HINCRBY', k.player, 'xp', xp],
     ['HSET', k.player, 'name', String(name).slice(0, 60)],
@@ -481,22 +525,34 @@ export async function stoke({
 }) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
-    const [raw, rarity] = await store(
+    const [raw, rarity, hearth, mine] = await store(
       [
         ['GET', k.beacon],
         ['GET', k.rarity],
+        ['HGETALL', k.hearth],
+        ['HMGET', k.player, 'boost', 'boostUntil'],
       ],
       { env },
     );
     const blocked = mayStoke(parse(raw), uid, now);
     if (blocked) return blocked;
-    const out = applyStoke(parse(raw), { now, uid, name, rand, stickers: withRarities(rarity) });
+    const out = applyStoke(parse(raw), {
+      now,
+      uid,
+      name,
+      rand,
+      stickers: withRarities(rarity),
+      hearth: hearthLevels(flatHash(hearth)),
+    });
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
     const coins = out.relit ? COINS.relight : COINS.stoke;
+    // An Ember Market booster multiplies the XP
+    const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now);
+    out.xp = boosted(out.xp, boost);
     const [xpTotal, , , coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
@@ -508,6 +564,7 @@ export async function stoke({
     );
     return {
       ...out,
+      boost,
       xpTotal: Number(xpTotal),
       coins,
       coinsTotal: Number(coinsTotal),
@@ -534,17 +591,32 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
     );
     if (Number(saved) !== 1) continue;
     const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
-    const [count] = await store([['HINCRBY', k.player, `c:${sticker.id}`, 1]], { env });
+    const [count, mine] = await store(
+      [
+        ['HINCRBY', k.player, `c:${sticker.id}`, 1],
+        ['HMGET', k.player, 'boost', 'boostUntil'],
+      ],
+      { env },
+    );
     const duplicate = Number(count) > 1;
     const rarity = out.drop.rarity || sticker.rarity;
-    const xp = stickerXp(rarity, { shiny: out.drop.shiny, duplicate });
+    const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now);
+    const xp = boosted(stickerXp(rarity, { shiny: out.drop.shiny, duplicate }), boost);
     const cmds = [
       ['HINCRBY', k.player, 'xp', xp],
       ['HSET', k.player, 'name', String(name).slice(0, 60)],
     ];
     if (out.drop.shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
     const [xpTotal] = await store(cmds, { env });
-    return { sticker, rarity, shiny: out.drop.shiny, duplicate, xp, xpTotal: Number(xpTotal) };
+    return {
+      sticker,
+      rarity,
+      shiny: out.drop.shiny,
+      duplicate,
+      xp,
+      xpTotal: Number(xpTotal),
+      boost,
+    };
   }
   throw new Error('The beacon was too busy: try again.');
 }
@@ -650,7 +722,7 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
   // The fields to clear from each player (all: the whole player)
   const fields =
     part === 'xp'
-      ? ['xp', 'stokes', 'relights', 'coins']
+      ? ['xp', 'stokes', 'relights', 'coins', 'given', 'boost', 'boostUntil']
       : part === 'stickers'
         ? STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`])
         : null;

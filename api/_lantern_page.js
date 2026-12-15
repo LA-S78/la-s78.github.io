@@ -20,7 +20,7 @@
 
 import {
   beaconState,
-  burnPerMs,
+  burnOf,
   claim,
   coldAt,
   currentStickers,
@@ -67,7 +67,7 @@ function beaconView(b, uid, now) {
   const fuel = fuelAt(b, now);
   return {
     fuel,
-    burn: fuel > 0 ? burnPerMs(b.level) : 0,
+    burn: fuel > 0 ? burnOf(b) : 0,
     state: beaconState(fuel),
     level: b.level,
     stokes: b.stokes,
@@ -76,7 +76,7 @@ function beaconView(b, uid, now) {
     cooldown: cooldownMs(b.level),
     dropChance: dropChance(b.level),
     coldAt: coldAt(b, now),
-    coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnPerMs(b.level),
+    coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnOf(b),
     litSince: fuel > 0 ? b.litSince : null,
     // The shared cooldown: nobody stokes before `next`, and the last stoker waits for someone
     // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.

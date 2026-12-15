@@ -265,8 +265,21 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    gives a Shiny. A rarity with one sticker can't be rerolled. The cost and the copy
    are taken in one script, so two presses at once can't both spend the same spare. "Wipe
    everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
-   Next: S3b the shop (the Hearth's shared upgrades, the Ember Market's XP boosters), S4 the
-   page and Activity (coins and rerolls there; Ably for smooth sparks and live scores).
+   *S3b, the shop (built):* `api/_lantern_shop.js`; 🛒 **Shop** in the album and
+   `/lantern action:shop` open it privately, with two menus.
+   - **The Hearth** (shared, Redis hash `hearth`: coins given to each upgrade): 🪶 Bellows
+     (each stoke a 6% chance per level to flare: twice the oil), 🏺 Oil Reserve (5% slower
+     burn per level, stored on the beacon at each stoke so the oil's sums stay true), 🍀 Lucky
+     Embers (+1 point of Shiny chance on drops per level). Five levels each, goals 100, 200,
+     400, 700, 1,000 coins (2,400 in all); gifts of 10 or 50 (no more than the player has or
+     the top needs), taken in one script. A level reached is announced in the shop and the
+     game's message lists the Hearth's levels.
+   - **The Ember Market** (personal): ⚡ Kindle XP ×1.5 for 24 h (30), 🔥 Blaze ×2 for 24 h
+     (75), 🌙 Long Burn ×2 for 72 h (180); one at a time. Long times because the cooldown is
+     shared and can be hours. They multiply stoke, relight and sticker XP (claims, rerolls),
+     not a spark round's.
+   Next: S4 the page and Activity (coins, rerolls and the shop there; Ably for smooth sparks
+   and live scores).
 
 ## What the owner provides
 
