@@ -969,16 +969,18 @@
 }
 
 /* Themes (owner, 2026-12-15): Christmas and New Year put the brazier in a courtyard scene,
-   standing on its floor; Classic keeps the plain frame. The base of every brazier picture is
-   at 367/391 of its height, so `--ln-floor` (where the scene's floor is, from the bottom)
-   places them all the same way. */
+   on the middle of its round floor; Classic keeps the plain frame. Every brazier picture is
+   330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
+   46% of the stage's width that point is 10% of the stage's height above the picture's
+   bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
+   New Year 19.5% from the bottom) less 10%. */
 .ln-app[data-ln-theme='christmas'] {
   --ln-scene: url('/images/lantern/christmas/scene.webp');
-  --ln-floor: 15.5%;
+  --ln-floor: 9.8%;
 }
 .ln-app[data-ln-theme='newyear'] {
   --ln-scene: url('/images/lantern/newyear/scene.webp');
-  --ln-floor: 21.5%;
+  --ln-floor: 9.5%;
 }
 .ln-app[data-ln-theme='christmas'] .ln-stage,
 .ln-app[data-ln-theme='newyear'] .ln-stage {
