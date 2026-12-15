@@ -120,8 +120,9 @@ api_lantern:
   wlo_only: 'Keep the Lantern Lit es un juego de WLO: inicia sesión como miembro de WLO para jugar.'
   not_ready: El juego aún no está configurado en este sitio.
   unknown: Acción desconocida.
-  failed: No se pudo contactar con la baliza. Por favor, intenta de nuevo en un momento.
+  failed: No se pudo contactar con la baliza. Inténtalo de nuevo en un momento.
   test_denied: El panel de prueba es solo para Administradores en el sitio de prueba.
+  theme_denied: Solo los Administradores pueden cambiar el tema.
 api_sheets:
   no_tabs: No se encontraron pestañas en esa hoja. Comprueba que el enlace abra la hoja de cálculo directamente.
   tabs_too_few: Menos de 2 pestañas coinciden con ese patrón. Compruébalo con los nombres de las pestañas (# es cualquier número, * es cualquier cosa).
@@ -598,60 +599,61 @@ bot_register:
   busy: "⚠️ Servicio ocupado: {reason}. Por favor, inténtalo de nuevo en unos momentos."
 bot_commands:
   calendar: Ver el Capitolio y los eventos de hoy
-  calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
+  calendar_view: 'Qué mostrar (en blanco: la tarjeta del Capitolio)'
   calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y lo que sigue"
   calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
-  calendar_view_kingdom: "🏰 Reino: eventos de todo el servidor hoy"
+  calendar_view_kingdom: "🏰 Reino: eventos en todo el servidor hoy"
   calendar_view_garrison: "⚔️ Guarnición: orden y horarios del evento del Capitolio"
-  calendar_share: 'Quién ve la respuesta (vacío: solo tú)'
+  calendar_share: 'Quién ve la respuesta (en blanco: solo tú)'
   calendar_share_private: "🔒 Solo yo"
   calendar_share_public: "📢 Todos en este canal"
-  nominate: Solicitar un enlace de portal para enviar nominaciones semanales de cofres
-  nominate_authenticated: Solicitar un enlace de portal autenticado para enviar nominaciones semanales de cofres
-  nominate_show: Dejar vacío para el enlace de nominación
-  nominate_show_link: "🔗 Obtener enlace de nominación"
+  nominate: Solicitar un enlace de portal para enviar nominaciones de cofres semanales
+  nominate_authenticated: Solicitar un enlace de portal autenticado para enviar nominaciones de cofres semanales
+  nominate_show: Dejar en blanco para el enlace de nominación
+  nominate_show_link: "🔗 Obtener el enlace de nominación"
   nominate_show_list: "📋 Mostrar nuestra lista actual"
-  nominate_alliance: 'Administradores: actuar por otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
-  caravan: 'Rotor de caravanas de tu alianza: verlo, o elegir un jugador (líderes)'
-  caravan_action: Dejar vacío para ver el rotor
+  nominate_alliance: 'Administradores: actuar para otra alianza (un enlace de prueba cuando las recompensas están cerradas)'
+  caravan: 'Rotor de Caravana de tu alianza: verlo, o elegir un jugador (líderes)'
+  caravan_action: Dejar en blanco para ver el rotor
   caravan_show: "👀 Mostrar el rotor"
   caravan_pick: "✅ Elegir un jugador"
   caravan_unpick: "↩️ Deshacer una elección"
-  caravan_player: Nombre del jugador en el juego (para elegir o deshacer)
+  caravan_player: Nombre en el juego del jugador (para elegir o deshacer)
   caravan_alliance: 'Administradores: etiqueta de otra alianza'
-  rewards: 'Recompensas de esta semana: estado, y el resultado de Guerra de Reinos (Administradores)'
-  rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
-  rewards_won: 'Registro Guerra de Reinos: Ganada (Administrador)'
-  rewards_lost: 'Registro Guerra de Reinos: Perdida (Administrador)'
+  rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (Administradores)'
+  rewards_action: Dejar en blanco para ver el estado de las recompensas de esta semana
+  rewards_won: 'Grabar Guerra de Reinos: Ganada (Administrador)'
+  rewards_lost: 'Grabar Guerra de Reinos: Perdida (Administrador)'
   rewards_reset: Borrar las nominaciones de esta semana (Administrador)
   rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Administrador)
-  rank: Ver o gestionar rankings NAP de alianza
-  rank_set: Actualizar el rango NAP de una alianza (solo Administradores)
-  rank_tag: Etiqueta de alianza (ej. ABC)
-  rank_position: Nueva posición de rango (ej. 1 a 10)
+  rank: Ver o gestionar rankings de NAP de la alianza
+  rank_set: Actualizar el rango NAP de una alianza (Solo Administradores)
+  rank_tag: Etiqueta de la alianza (ej., ABC)
+  rank_position: Nueva posición de rango (ej., 1 a 10)
   rank_list: Mostrar rankings NAP actuales y posiciones
-  sb: Mostrar el horario de Batalla de Supervivencia
-  sb_long: Mostrar el horario de carrera armamentista de Batalla de Supervivencia y eventos activos
+  sb: Mostrar el calendario de Batalla de Supervivencia
+  sb_long: Mostrar el calendario de carrera armamentista de Batalla de Supervivencia y eventos activos
   sb_day: Día del ciclo (1-7)
   rules: Mostrar las reglas NAP del servidor y del Reino
   rules_rule: Número de regla específica a ver
   map: Ver el mapa de territorio en vivo
-  map_long: Ver el mapa de territorio de Last Asylum en vivo
-  menu: Abrir el portal de LA-S78 aquí en Discord
-  lantern: 'Mantén la linterna encendida: aviva la baliza de WLO y colecciona pegatinas'
-  lantern_action_post: Dejar vacío para publicar el juego en este canal
+  map_long: Ver el mapa de territorio en vivo de Last Asylum
+  menu: Abrir el portal LA-S78 aquí en Discord
+  lantern: 'Keep the Lantern Lit: avivar la baliza de WLO y coleccionar stickers'
+  lantern_action_post: Dejar en blanco para publicar el juego en este canal
   lantern_album: "📖 Mi álbum"
   lantern_profile: "👤 Mi perfil"
-  lantern_wipe_beacon: "🧹 Reiniciar la baliza: volver al nivel 1 (Administradores)"
-  lantern_wipe_xp: "🧹 Reiniciar niveles y XP de todos (Administradores)"
-  lantern_wipe_stickers: "🧹 Reiniciar pegatinas de todos (Administradores)"
-  lantern_wipe: "🧹 Reiniciar el juego y empezar de nuevo (Administradores)"
-  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (solo Administradores; solo tú ves la respuesta)
-  registerbot: Registrar servidor de alianza o sincronizar comandos de barra
-  registerbot_action: Acción a realizar (dejar vacío para obtener enlace de registro de portal)
-  registerbot_sync: Sincronizar todos los servidores registrados (solo Administradores)
-  suggest: Enviar una propuesta de regla, informar un problema de alianza, o comprobar el estado de tu ticket
-  suggest_type: Seleccionar categoría de ticket o comprobar tus envíos activos
-  suggest_nap: "👑 Reino / Propuesta NAP (Regla de servidor o idea de evento)"
-  suggest_alliance: "🛡️ Problema interno de alianza (Gestionado privadamente por tus R4/R5s)"
-  suggest_status: "📋 Ver estado de mi ticket (Activo e historial reciente)"
+  lantern_theme: "🎨 Cambiar el tema (Administradores)"
+  lantern_wipe_beacon: "🧹 Borrar la baliza: volver al nivel 1 (Administradores)"
+  lantern_wipe_xp: "🧹 Borrar niveles y XP de todos (Administradores)"
+  lantern_wipe_stickers: "🧹 Borrar stickers de todos (Administradores)"
+  lantern_wipe: "🧹 Borrar el juego y comenzar de nuevo (Administradores)"
+  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo Administradores; solo tú ves la respuesta)
+  registerbot: Registrar servidor de alianza o sincronizar comandos slash
+  registerbot_action: Acción a realizar (dejar en blanco para obtener el enlace del portal de registro)
+  registerbot_sync: Sincronizar todos los servidores registrados (Solo Administradores)
+  suggest: Enviar una propuesta de regla, informar un problema de alianza o verificar el estado de tu ticket
+  suggest_type: Seleccionar categoría de ticket o verificar tus envíos activos
+  suggest_nap: "👑 Propuesta de Reino / NAP (Regla para todo el servidor o idea de evento)"
+  suggest_alliance: "🛡️ Problema interno de la alianza (Manejado privadamente por tus R4/R5)"
+  suggest_status: "📋 Ver el estado de mi ticket (Activo e historial reciente)"

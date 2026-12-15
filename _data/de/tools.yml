@@ -1944,18 +1944,18 @@ season_pauses:
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:
-  page_title: Halte die Laterne an
+  page_title: Halte die Laterne am Brennen
   ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
   sign_in_needed: Melde dich mit Discord an, um zu spielen.
   sign_in: Mit Discord anmelden
-  wlo_only: "„Halte die Laterne an“ ist das Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
+  wlo_only: "„Halte die Laterne am Brennen“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
   loading: Laterne anzünden…
-  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Wir versuchen es in Kürze erneut.
-  state_roaring: Lodernde Flamme
-  state_steady: Stetige Flamme
-  state_smoldering: Glimmende Glut
+  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Versuche es in Kürze erneut.
+  state_roaring: Rauschende Flamme
+  state_steady: Gleichmäßige Flamme
+  state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
-  roaring_bonus: Shiny-Chancen ×2
+  roaring_bonus: Shiny-Chance ×2
   oil: "{n}% Öl"
   oil_label: Öl
   burning_for: Brennt seit {time}
@@ -1965,39 +1965,46 @@ lantern:
   relight_now: Neu anzünden (+{n}%)
   stoke_others: Jemand anderes ist dran
   stoke_wait: Nächstes Nachlegen {when}
-  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippen zum Nachlegen.'
-  hint_shared: Einmal nachlegen alle {every}, geteilt mit allen · {chance}% Drop-Chance pro Nachlegen
+  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippe zum Nachlegen.'
+  hint_shared: Alle {every} kann nachgelegt werden, geteilt durch alle · {chance}% Drop-Chance pro Nachlegen
   fact_next: Nächstes Level
   fact_next_top: Höchstes Level
-  fact_next_value_one: in {n} Mal nachlegen
-  fact_next_value_other: in {n} Mal nachlegen
+  fact_next_value_one: in {n} Nachlegen
+  fact_next_value_other: in {n} Nachlegen
   fact_cold: Wird kalt
   fact_last: Zuletzt nachgelegt
   fact_last_value: "{name}, {when}"
   drop_heading: "{rarity} Sticker!"
   drop_heading_shiny: Shiny {rarity} Sticker!
-  drop_claim: Tippen zum Beanspruchen
-  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
-  you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} EP
-  you_relit: Du hast das Leuchtfeuer neu entzündet. +{xp} EP
+  drop_claim: Tippe zum Sammeln
+  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Der Erste, der ihn einsammelt, behält ihn.
+  you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
+  you_relit: Du hast das Leuchtfeuer neu entzündet. +{xp} XP
   beacon_up: Das Leuchtfeuer hat Level {level} erreicht!
-  you_dropped: 'Ein Sticker ist herausgefallen: Schnapp ihn dir, bevor es jemand anderes tut!'
-  wait_cooldown: Das Leuchtfeuer wurde kürzlich befeuert. Nächstes Nachlegen {when}.
-  wait_twice: 'Du hast zuletzt nachgelegt: Das nächste Mal muss es jemand anderes sein (oder jeder, sobald es kalt wird).'
-  claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} EP
-  claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} EP
+  you_dropped: 'Ein Sticker ist herausgefallen: Sammle ihn ein, bevor es jemand anderes tut!'
+  wait_cooldown: Das Leuchtfeuer wurde kürzlich nachgelegt. Nächstes Nachlegen {when}.
+  wait_twice: 'Du hast zuletzt nachgelegt: Das nächste Nachlegen muss jemand anderes übernehmen (oder jeder, sobald es kalt ist).'
+  claimed_new: Du hast {name} ({rarity}) gesammelt! Neu in deinem Album. +{xp} XP
+  claimed_dupe: Du hast {name} ({rarity}) erneut gesammelt. +{xp} XP
   shiny_word: Shiny
-  too_late: 'Zu spät: {name} hat ihn beansprucht.'
+  too_late: 'Zu spät: {name} war schneller.'
   too_late_nobody: 'Zu spät: Jemand anderes war schneller.'
   level_up: Du hast Level {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Dein Level
-  my_xp: "{into}/{need} EP bis Level {next}"
-  journal_title: "[{tag}] Feldtagebuch · {set}"
+  my_xp: "{into}/{need} XP bis Level {next}"
+  journal_title: "[{tag}] Feldbuch · {set}"
   collected: Gesammelt {have}/{all} Sticker · {shiny} Shiny
   page_one: Seite I · Offiziere
   page_two: Seite II · Mitglieder
-  sort_label: Tagebuch sortieren
+  sort_label: Feldbuch sortieren
+  theme_label: Design
+  theme_auto: Automatisch (Website-Saisons)
+  theme_classic: Klassisch
+  theme_christmas: Weihnachten
+  theme_newyear: Neujahr
+  theme_steward_note: 'Stewards: Ändert die Seite und die Discord-Nachricht für alle.'
+  theme_saved: 'Design festgelegt: {theme}.'
   sort_type: Nach Rang
   sort_rarity: Nach Seltenheit
   page_rarity: Seite {n} · {rarities}
@@ -2007,13 +2014,13 @@ lantern:
   stat_stickers: Sticker
   stat_shiny: Shiny
   stat_of: "{n}/{all}"
-  place: 'Rang #{place} von {of} in WLO nach EP'
-  place_none: Lege nach, um in WLOs Rangliste zu erscheinen
-  title_kindling: Anzündholz
+  place: 'Rang #{place} von {of} in WLO nach XP'
+  place_none: Lege nach, um im WLO-Ranking zu erscheinen
+  title_kindling: Zunder
   title_ember_tender: Glutwärter
   title_torchbearer: Fackelträger
   title_flamekeeper: Flammenwächter
-  title_beacon_warden: Leuchtfeuer-Wärter
+  title_beacon_warden: Leuchtfeuerwächter
   title_lantern_keeper: Laternenwächter
   missing: "???"
   rarity_common: Gewöhnlich
@@ -2028,24 +2035,24 @@ lantern:
   inspect_have_other: Du hast {n} Kopien
   rank_r5: Allianz-Anführer (R5)
   test_title: Test-Panel
-  test_note: 'Nur für Stewards auf der Test-Seite: Ändert das Testspiel für alle dort. Niemals auf der Live-Seite.'
+  test_note: 'Nur für Stewards auf der Testseite: Ändert das Testspiel für alle. Niemals auf der Live-Seite.'
   test_drop: Sticker fallen lassen
   test_drop_shiny: Shiny fallen lassen
   test_end_cooldown: Cooldown beenden
   test_rarity: Seltenheiten jetzt berechnen
-  test_rarity_done: Seltenheiten wurden basierend auf der Stärke von {n} Spielern berechnet.
-  test_rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten wurden nicht geändert.'
+  test_rarity_done: Seltenheiten aus der Stärke von {n} Spielern berechnet.
+  test_rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten sind unverändert.'
   test_oil: Öl {n}%
   test_level_down: Leuchtfeuer-Level −1
   test_level_up: Leuchtfeuer-Level +1
   test_wipe: Testspiel zurücksetzen
   test_wipe_beacon: Leuchtfeuer zurücksetzen
-  test_wipe_xp: Level und EP löschen
-  test_wipe_stickers: Sticker löschen
-  test_wipe_all_confirm: Das Testspiel für alle zurücksetzen? Alle Alben, Level und EP auf der Test-Seite werden gelöscht und das Leuchtfeuer geht zurück auf Level 1.
-  test_wipe_beacon_confirm: Das Test-Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und wird kalt. Spieler behalten ihre Level, EP und Sticker.
-  test_wipe_xp_confirm: Level und EP aller Test-Spieler löschen? Ihre Sticker und das Leuchtfeuer bleiben erhalten.
-  test_wipe_stickers_confirm: Die Sticker aller Test-Spieler löschen? Ihre Level, EP und das Leuchtfeuer bleiben erhalten.
+  test_wipe_xp: Level und XP zurücksetzen
+  test_wipe_stickers: Sticker zurücksetzen
+  test_wipe_all_confirm: Das Testspiel für alle zurücksetzen? Jedes Album, Level und XP auf der Testseite wird gelöscht und das Leuchtfeuer geht zurück auf Level 1.
+  test_wipe_beacon_confirm: Das Test-Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und wird kalt. Spieler behalten ihre Level, XP und Sticker.
+  test_wipe_xp_confirm: Level und XP aller Test-Spieler zurücksetzen? Ihre Sticker und das Leuchtfeuer bleiben erhalten.
+  test_wipe_stickers_confirm: Alle Sticker der Test-Spieler zurücksetzen? Ihre Level, XP und das Leuchtfeuer bleiben erhalten.
   test_done: Test-Änderung vorgenommen.
 activity:
   page_title: Discord-Portal
