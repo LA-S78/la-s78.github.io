@@ -9,8 +9,12 @@
 //   numbers, so the bar moves without asking.
 // - Tap the brazier or Stoke to stoke; a waiting sticker shows over the brazier, tap it to
 //   claim. What happened shows under the button (and is read out by screen readers).
-// - The album: the open field journal, officers on the first page, members on the second,
+// - The album: the open field journal, sorted by rank (officers on the first page, members on
+//   the second) or by rarity (rarest first, step R3; the choice is remembered on this device),
 //   with silhouettes for the stickers not found yet; tap a sticker to see it larger.
+// - The profile card (step R3): the banner, the player's Discord picture (kept by the sign-in),
+//   name, title, level and XP, stokes, relights, stickers, Shiny and place in WLO by XP (the
+//   place is asked for on the first look and after the player's own stokes and claims only).
 // - Embers rise over the brazier, more as it burns brighter; none for people who ask their
 //   device for less motion.
 
@@ -22,6 +26,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => window.escapeHtml?.(s) ?? String(s ?? '');
 const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
+const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
+const SORT_KEY = 'lantern-sort';
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const state = {
@@ -31,6 +37,8 @@ const state = {
   busy: false,
   timer: 0,
   failed: 0,
+  place: null, // the player's place in WLO ({ place, of }), from the last answer that had it
+  sort: 'type',
 };
 
 function stored(key) {
@@ -42,13 +50,13 @@ function stored(key) {
   }
 }
 
-async function api(method, body) {
+async function api(method, body, { place = false } = {}) {
   const init = {
     method,
     headers: { Authorization: `Bearer ${stored('auth-session')}` },
     cache: 'no-store',
   };
-  let url = `${API}?lantern=1`;
+  let url = `${API}?lantern=1${place ? '&place=1' : ''}`;
   if (method === 'POST') {
     url = API;
     init.headers['Content-Type'] = 'application/json';
@@ -194,6 +202,7 @@ function draw() {
   $('ln-me-level').textContent = String(me.level);
   $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
   $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawProfile();
   drawAlbum();
   $('ln-test').hidden = !d.test;
   tick();
@@ -206,12 +215,47 @@ const crown =
 const shield =
   '<svg class="ln-shape" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 20v28c0 24-17 38-38 46C29 86 12 72 12 48V20z" fill="currentColor"/></svg>';
 
+/** The rarities on a page, as "Relic – Rare" (rarest first), or one name. */
+function rarityRange(list) {
+  if (!list.length) return '';
+  const first = rarityName(list[0].rarity);
+  const last = rarityName(list[list.length - 1].rarity);
+  return first === last ? first : t('rarity_range', { from: first, to: last });
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
-  const list = [...d.stickers].sort((a, b) => RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity]);
-  const officers = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
-  const members = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
+  const byRarity = (a, b) =>
+    RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
+    (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
+    a.name.localeCompare(b.name);
+  const byType = (a, b) =>
+    (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
+    RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
+    a.name.localeCompare(b.name);
+  let pageOne;
+  let pageTwo;
+  if (state.sort === 'rarity') {
+    // Rarest first, the book split in half
+    const list = [...d.stickers].sort(byRarity);
+    const half = Math.ceil(list.length / 2);
+    pageOne = list.slice(0, half);
+    pageTwo = list.slice(half);
+    $('ln-page-1').textContent = t('page_rarity', { n: 'I', rarities: rarityRange(pageOne) });
+    $('ln-page-2').textContent = t('page_rarity', { n: 'II', rarities: rarityRange(pageTwo) });
+  } else {
+    // Officers (R5, R4) on the first page, members on the second, by rank then rarity
+    const list = [...d.stickers].sort(byType);
+    pageOne = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
+    pageTwo = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
+    $('ln-page-1').textContent = t('page_one');
+    $('ln-page-2').textContent = t('page_two');
+  }
+  for (const btn of document.querySelectorAll('.ln-sort-btn')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.sort === state.sort));
+  }
+  const list = d.stickers;
   const have = list.filter((s) => mine[s.id]).length;
   const shiny = list.filter((s) => mine[s.id]?.shiny).length;
   $('ln-journal-title').textContent = t('journal_title', { tag: d.set.alliance, set: d.set.name });
@@ -235,8 +279,61 @@ function drawAlbum() {
       </button>
     </li>`;
   };
-  $('ln-grid-1').innerHTML = officers.map(slot).join('');
-  $('ln-grid-2').innerHTML = members.map(slot).join('');
+  $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
+  $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
+}
+
+/** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
+function avatar() {
+  const url = stored('auth-avatar');
+  return /^https:\/\/cdn\.discordapp\.com\//.test(url) ? url : '';
+}
+
+/** The profile card: who they are, their title, numbers and place in WLO. */
+function drawProfile() {
+  const d = state.data;
+  const me = d.me;
+  const name = me.name || stored('auth-username') || '?';
+  $('ln-me-name').textContent = name;
+  $('ln-me-rank').textContent = t(`title_${me.title || 'kindling'}`);
+  const img = $('ln-avatar');
+  const url = avatar();
+  if (url && img.getAttribute('src') !== url) {
+    img.onerror = () => {
+      img.hidden = true;
+      $('ln-initial').hidden = false;
+    };
+    img.src = url;
+  }
+  img.hidden = !url;
+  $('ln-initial').hidden = Boolean(url);
+  $('ln-initial').textContent = [...name][0]?.toUpperCase() || '?';
+  const mine = me.stickers || {};
+  const have = d.stickers.filter((s) => mine[s.id]).length;
+  const shiny = d.stickers.filter((s) => mine[s.id]?.shiny).length;
+  $('ln-stat-stokes').textContent = String(me.stokes || 0);
+  $('ln-stat-relights').textContent = String(me.relights || 0);
+  $('ln-stat-stickers').textContent = t('stat_of', { n: have, all: d.stickers.length });
+  $('ln-stat-shiny').textContent = String(shiny);
+  if (me.place) state.place = me.place;
+  const p = state.place;
+  $('ln-place').hidden = !p;
+  if (p) {
+    $('ln-place-text').textContent = p.place
+      ? t('place', { place: p.place, of: p.of })
+      : t('place_none');
+  }
+}
+
+/** By rank or by rarity: the choice is kept on this device. */
+function setSort(sort) {
+  state.sort = sort === 'rarity' ? 'rarity' : 'type';
+  try {
+    localStorage.setItem(SORT_KEY, state.sort);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  if (state.data) drawAlbum();
 }
 
 function inspect(id) {
@@ -380,7 +477,8 @@ async function check() {
   clearTimeout(state.timer);
   if (document.hidden) return;
   try {
-    const { ok, status, json } = await api('GET');
+    // The place in WLO only on the first look (then after the player's own stokes and claims)
+    const { ok, status, json } = await api('GET', null, { place: !state.place });
     if (status === 401) return gate('signed-out');
     if (status === 403) return gate('not-wlo');
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
@@ -506,6 +604,11 @@ function start() {
   $('ln-test').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-test]');
     if (btn) test(btn);
+  });
+  state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
+  document.querySelector('.ln-sort').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-sort-btn');
+    if (btn) setSort(btn.dataset.sort);
   });
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-slot-btn');

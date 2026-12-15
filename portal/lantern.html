@@ -102,12 +102,29 @@ strings: [lantern]
       </details>
     </section>
 
-    <section class="ln-me" aria-labelledby="ln-me-title">
+    <!-- The profile card (step R3; as Discord's, api/_lantern_profile.js): the banner, the
+         player's Discord picture, name and title, level and XP, their numbers and place -->
+    <section class="ln-me" aria-labelledby="ln-me-name">
+      <div class="ln-banner" aria-hidden="true"></div>
+      <div class="ln-who">
+        <span class="ln-avatar" aria-hidden="true"><img id="ln-avatar" alt="" hidden referrerpolicy="no-referrer"><span id="ln-initial"></span></span>
+        <div class="ln-who-text">
+          <h2 class="ln-me-name" id="ln-me-name"></h2>
+          <p class="ln-me-rank" id="ln-me-rank"></p>
+        </div>
+      </div>
       <div class="ln-me-head">
-        <h2 class="ln-me-title" id="ln-me-title">{{ "lantern.my_level" | t }} <strong id="ln-me-level"></strong></h2>
+        <h3 class="ln-me-title" id="ln-me-title">{{ "lantern.my_level" | t }} <strong id="ln-me-level"></strong></h3>
         <span class="ln-me-xp" id="ln-me-xp"></span>
       </div>
       <div class="ln-xp-track"><div class="ln-xp-fill" id="ln-xp-fill"></div></div>
+      <dl class="ln-stats">
+        <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-stat-stokes"></dd></div>
+        <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-stat-relights"></dd></div>
+        <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-stat-stickers"></dd></div>
+        <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-stat-shiny"></dd></div>
+      </dl>
+      <p class="ln-place" id="ln-place">{% include ui-icon.html name="trophy" %}<span id="ln-place-text"></span></p>
     </section>
 
     <section class="ln-journal" aria-labelledby="ln-journal-title">
@@ -115,14 +132,19 @@ strings: [lantern]
         <h2 id="ln-journal-title"></h2>
         <span class="ln-collected" id="ln-collected"></span>
       </div>
+      <!-- Sort (step R3, owner): by rank (officers, then members) or by rarity (rarest first) -->
+      <div class="ln-sort" role="group" aria-label="{{ 'lantern.sort_label' | t }}">
+        <button type="button" class="ln-sort-btn" data-sort="type" aria-pressed="true">{% include ui-icon.html name="crown" %}{{ "lantern.sort_type" | t }}</button>
+        <button type="button" class="ln-sort-btn" data-sort="rarity" aria-pressed="false">{% include ui-icon.html name="gem" %}{{ "lantern.sort_rarity" | t }}</button>
+      </div>
       <div class="ln-cover">
         <div class="ln-spread">
           <div class="ln-page">
-            <div class="ln-page-meta"><span>{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
+            <div class="ln-page-meta"><span id="ln-page-1">{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
             <ul class="ln-grid" id="ln-grid-1"></ul>
           </div>
           <div class="ln-page">
-            <div class="ln-page-meta"><span>{{ "lantern.page_two" | t }}</span><span>S78</span></div>
+            <div class="ln-page-meta"><span id="ln-page-2">{{ "lantern.page_two" | t }}</span><span>S78</span></div>
             <ul class="ln-grid" id="ln-grid-2"></ul>
           </div>
         </div>
