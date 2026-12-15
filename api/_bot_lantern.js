@@ -29,6 +29,7 @@ import { getWaitUntil } from './_after_response.js';
 import { inLocale, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { LANTERN_SET, STICKERS, isGuest, stickerAlliance } from './_lantern_stickers.js';
+import { STEPS, STEP_MS, VARIANTS, catchAt, sparkMessage } from './_lantern_sparks.js';
 import {
   MAX_LEVEL,
   RARITIES,
@@ -279,6 +280,8 @@ export async function handleLanternButton(ctx) {
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
     if (action === 'refresh') return await doRefresh(ctx, { site });
+    if (action === 'sparkgo') return await doSparkRun(ctx, { uid });
+    if (action === 'spark') return sparkCatch(ctx, custom_id);
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -701,6 +704,13 @@ export async function handleLanternCommand(ctx) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.theme_denied'));
       return privately(res, themeChoice(await readTheme()));
     }
+    if (action === 'sparktest') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
+      return res.status(200).json({
+        type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+        data: sparkTest(-1),
+      });
+    }
     if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
       const part = action === 'wipe' ? 'all' : action.slice('wipe-'.length);
@@ -817,6 +827,73 @@ async function doWipe(ctx, { uid, site, part }) {
     type: InteractionResponseType.UPDATE_MESSAGE,
     data: { content: say(`bot_lantern.${WIPE_KEYS[known].done}`, { players }), components: [] },
   });
+}
+
+// --- The spark round's layout test (api/_lantern_sparks.js) ---
+
+/** The test message at a step (-1 before a run, STEPS when over). */
+function sparkTest(step, seed = 0, start = 0) {
+  const header =
+    step < 0
+      ? say('bot_lantern.spark_test_header')
+      : step >= STEPS
+        ? say('bot_lantern.spark_test_over')
+        : say('bot_lantern.spark_test_running', { step: step + 1, steps: STEPS });
+  return sparkMessage({ seed, start, step, header, run: say('bot_lantern.spark_test_run') });
+}
+
+/**
+ * ▶ Run (Stewards): a new round shown at once, then edited every STEP_MS after the answer
+ * (Discord's own edit of the message pressed, through the press's token). Without Vercel's
+ * waitUntil (tests) only the first step is shown.
+ */
+async function doSparkRun(ctx, { uid }) {
+  if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.spark_test_denied'));
+  const { application_id: app, token } = ctx.interaction;
+  const seed = Math.floor(Math.random() * 2 ** 31);
+  const start = Date.now();
+  const waitUntil = getWaitUntil();
+  if (waitUntil && app && token) {
+    const url = `${API}/webhooks/${app}/${token}/messages/@original`;
+    const send = (body) =>
+      fetch(url, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(2500),
+      }).catch(() => null);
+    waitUntil(
+      (async () => {
+        for (let step = 1; step <= STEPS; step++) {
+          const wait = start + step * STEP_MS - Date.now();
+          if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+          let sent = await send(sparkTest(step, seed, start));
+          if (sent?.status === 429) {
+            // Discord asked to slow down: once more after the wait it names
+            const after = Number((await sent.json().catch(() => ({}))).retry_after) || 1;
+            await new Promise((r) => setTimeout(r, Math.min(after, 2) * 1000));
+            sent = await send(sparkTest(step, seed, start));
+          }
+          if (sent && !sent.ok) console.warn('Spark test edit:', step, sent.status);
+        }
+      })(),
+    );
+  }
+  return ctx.res.status(200).json({
+    type: InteractionResponseType.UPDATE_MESSAGE,
+    data: sparkTest(0, seed, start),
+  });
+}
+
+/** 🏮 lantern:spark:<variant>:<col>:<seed>:<start>: privately, caught or not. */
+function sparkCatch(ctx, customId) {
+  const [, , key, col, seed, start] = customId.split(':');
+  const result = catchAt(Number(seed), Number(start), Number(col), Date.now());
+  const variant = VARIANTS[key]?.name || '?';
+  return sendEphemeralMessage(
+    ctx.res,
+    say(`bot_lantern.spark_${result}`, { col: Number(col) + 1, variant }),
+  );
 }
 
 /** Posts the game's message in this channel, removes the old one, pins the new one. */

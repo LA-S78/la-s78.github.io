@@ -226,6 +226,22 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    *Themes (2026-12-15):* Classic, Christmas and New Year (scene and braziers), by the site's
    season dates (`js/theme-init.js`) or a Steward's choice, on the page and the message (the message shows the scene too, its sides cropped).
 7. **L4. Live.** The message posted in WLO's channel.
+8. **S. Spark round** (owner, 2026-12-15): a mini-game that can start after a stoke. Sparks
+   rise from the brazier towards 5 lantern buttons above them; players race to catch a spark
+   as it reaches the top. Prizes: coins (a new currency, for fire upgrades and XP boosters in
+   a small shop, the general idea taken from a rival bot's composter and booster shop, with
+   our own names, look and numbers) and a chance at a Shiny ("You found a shiny sticker among
+   the embers!"). Buttons can sit above the picture only in Discord's newer message layout
+   (Components V2), and a message can't go back from it, so each round is its own message
+   under the game's, ending as the results.
+   *S1, the layout test (built):* `/lantern action:sparktest` (Stewards, live, as Discord
+   sends presses there) posts three spacings of a 5×4 emoji grid, each under a row of 5 🏮;
+   ▶ Run makes sparks rise a row every 2 s for 12 steps (edited in place after the answer,
+   through the press's token; `api/interactions.js` may run 60 s for it), and a 🏮 says
+   privately whether a spark was in that column's top row then. Nothing is saved
+   (`api/_lantern_sparks.js`). The owner checks phones and computers and picks a spacing.
+   Next: S2 the round itself (start chance, one at a time, catches in Redis, prizes), S3
+   coins and the shop, S4 the page and Activity (Ably for smooth sparks and live scores).
 
 ## What the owner provides
 
