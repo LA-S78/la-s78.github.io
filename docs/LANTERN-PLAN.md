@@ -1,6 +1,6 @@
 # Keep the Lantern Lit: plan
 
-Status: **L1–L3 live; R1 live (shared cooldown, rarity from might); R2 live: the sticker book and the profile card in Discord; R3 built: the page's sort and profile card (2026-12-14).** Next: the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
+Status: **L1–L3 live; R1 live (shared cooldown, rarity from might); R2 live: the sticker book and the profile card in Discord; R3 live: the page's sort and profile card; themes built (2026-12-15).** Next: the test with WLO players (`docs/LANTERN-TEST.md`), then L4. A small game for WLO, first
 mocked up with Gemini (a single HTML file with placeholder art and test buttons). This plan
 turns it into a real, shared game on the site's own stack, in small steps like the planning
 board's.
@@ -223,6 +223,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    By rank (officers, then members) or By rarity (rarest first, the book split in half, each
    page headed with its rarities), remembered on the device; the profile card above the
    journal, as Discord's.
+   *Themes (2026-12-15):* Classic, Christmas and New Year (scene and braziers), by the site's
+   season dates (`js/theme-init.js`) or a Steward's choice, on the page and the message.
 7. **L4. Live.** The message posted in WLO's channel.
 
 ## What the owner provides

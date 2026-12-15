@@ -75,6 +75,19 @@ strings: [lantern]
         <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
       </dl>
 
+      <!-- The theme (Classic, Christmas, New Year): by the site's season dates; Stewards may
+           choose one for everyone (the page and the Discord message) -->
+      <div class="ln-theme-row" id="ln-theme-row" hidden>
+        <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
+        <select id="ln-theme">
+          <option value="auto">{{ "lantern.theme_auto" | t }}</option>
+          <option value="classic">{{ "lantern.theme_classic" | t }}</option>
+          <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
+          <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
+        </select>
+        <p class="ln-theme-note">{{ "lantern.theme_steward_note" | t }}</p>
+      </div>
+
       <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->
       <details class="ln-test" id="ln-test" hidden>
         <summary>{% include ui-icon.html name="flask" %}{{ "lantern.test_title" | t }}</summary>

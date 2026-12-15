@@ -237,6 +237,15 @@ end
 File.write('api/_event_types.js', "export default #{JSON.generate(event_types)};\n")
 puts "Generated api/_event_types.js (#{event_types.size} event types)"
 
+# The site's seasons with fixed dates (js/theme-init.js SEASONS, the one place they're kept),
+# for the server: the Lantern's theme follows Christmas and New Year (api/_lantern.js).
+# { id, from, to } as month*100+day; `to` may be early in the next year (Christmas: 1201-105)
+seasons = File.read('js/theme-init.js').scan(/\{ id: '([a-z]+)'[^\n]*?from: md\((\d+), (\d+)\), to: md\((\d+), (\d+)\)/)
+                                         .map { |id, fm, fd, tm, td| { 'id' => id, 'from' => fm.to_i * 100 + fd.to_i, 'to' => tm.to_i * 100 + td.to_i } }
+abort 'build: no Christmas season found in js/theme-init.js (the Lantern needs it)' unless seasons.any? { |x| x['id'] == 'christmas' }
+File.write('api/_seasons_data.js', "export default #{JSON.generate(seasons)};\n")
+puts "Generated api/_seasons_data.js (#{seasons.map { |x| x['id'] }.join(', ')})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"

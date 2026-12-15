@@ -39,6 +39,7 @@ repomix-output.xml
 /api/_cities_s2_data.js
 /api/_alliances_data.js
 /api/_event_types.js
+/api/_seasons_data.js
 /js/alliance-defaults.js
 /js/ui-icons.js
 /api/_font_data.js

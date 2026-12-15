@@ -39,6 +39,7 @@
 // The albums are copied to the Gist once a day (lantern-albums.json: the latest copy and the
 // one before it), by whoever plays first that day, so players' collections survive the store.
 
+import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
 import { getWaitUntil } from './_after_response.js';
@@ -256,6 +257,7 @@ const keys = (env, uid = '') => {
     player: `${p}p:${uid}`,
     post: `${p}post`,
     shown: `${p}shown`,
+    theme: `${p}theme`,
     rarity: `${p}rarity`,
   };
 };
@@ -445,6 +447,47 @@ export function readiness(b, now) {
   return b.next > now ? 'busy' : 'ready';
 }
 
+// --- Themes (owner, 2026-12-15): Classic, Christmas and New Year, with the owner's pictures ---
+
+/**
+ * The themes: the brazier's four pictures (and on the page, a scene behind it). Classic is
+ * the everyday one; Christmas and New Year follow the site's own season dates
+ * (js/theme-init.js, read by the build into api/_seasons_data.js), unless a Steward chose one.
+ */
+export const THEMES = ['classic', 'christmas', 'newyear'];
+export const THEME_MODES = ['auto', ...THEMES];
+
+/** The theme the date gives (UTC): New Year over Christmas, as the site layers them. */
+export function seasonTheme(now = Date.now()) {
+  const d = new Date(now);
+  const today = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+  const on = (s) =>
+    s.from <= s.to ? today >= s.from && today <= s.to : today >= s.from || today <= s.to;
+  for (const id of ['newyear', 'christmas']) {
+    const season = SEASONS.find((s) => s.id === id);
+    if (season && on(season)) return id;
+  }
+  return 'classic';
+}
+
+/** The theme now: { id, mode } (mode 'auto' follows the dates, else a Steward's choice). */
+export async function readTheme({ env = process.env, now = Date.now() } = {}) {
+  const [raw] = await store([['GET', keys(env).theme]], { env });
+  const mode = THEMES.includes(raw) ? raw : 'auto';
+  return { id: mode === 'auto' ? seasonTheme(now) : mode, mode };
+}
+
+/** A Steward's choice ('auto' goes back to the dates). */
+export async function saveTheme(mode, { env = process.env } = {}) {
+  if (!THEME_MODES.includes(mode)) throw new Error(`Unknown theme: ${mode}`);
+  const key = keys(env).theme;
+  await store([mode === 'auto' ? ['DEL', key] : ['SET', key, mode]], { env });
+}
+
+/** A brazier picture of a theme (Classic: the first ones, at the top of images/lantern/). */
+export const brazierPicture = (theme, state) =>
+  `/images/lantern/${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
+
 /** What the game's message last showed (a readiness), so the 5-minute check edits it on a change. */
 export async function readShown({ env = process.env } = {}) {
   const [raw] = await store([['GET', keys(env).shown]], { env });
@@ -508,8 +551,9 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
           { env },
         );
     } else {
-      // The message's place and what it shows are kept
-      const doomed = keys.filter((key) => key !== `${p}post` && key !== `${p}shown`);
+      // The message's place, what it shows and the theme are kept
+      const kept = [`${p}post`, `${p}shown`, `${p}theme`];
+      const doomed = keys.filter((key) => !kept.includes(key));
       if (doomed.length) await store([['DEL', ...doomed]], { env });
     }
   } while (cursor !== '0');
