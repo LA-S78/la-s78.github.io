@@ -45,4 +45,6 @@ export const STICKERS = [
   { id: 'maus', name: 'Maus', player: '•ArchaicMaus•', rank: 'R3', rarity: 'common', image: true },
   { id: 'daggeredwolf', name: 'DaggeredWolf', player: 'Daggeredwolf', rank: 'R2', rarity: 'common', image: true },
   { id: 'mizushine', name: 'Mizushine', player: 'Mizushine', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'capricorn', name: 'Capricorn', player: '~Capricorn', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'banina', name: 'Banina', player: 'Banina', rank: 'R3', rarity: 'common', image: true },
 ];
