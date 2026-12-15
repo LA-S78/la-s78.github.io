@@ -135,7 +135,10 @@ function beaconEmbed(b, now, site, theme = 'classic') {
   };
 }
 
-/** Stoke, Claim (while a sticker waits) and My album. */
+/**
+ * 🔥 Stoke, ✨ Claim (while a sticker waits) and 📖 My album: icons only (owner, 2026-12-15),
+ * so the game's row (with 🌐 the journal and 🔄 Refresh) stays on one line, phones too.
+ */
 function buttons(b, now = Date.now()) {
   const row = [
     {
@@ -143,7 +146,6 @@ function buttons(b, now = Date.now()) {
       // Blue when it can be stoked (or relit), grey during the cooldown
       style: readiness(b, now) === 'busy' ? 2 : 1,
       custom_id: 'lantern:stoke',
-      label: say('bot_lantern.btn_stoke'),
       emoji: { name: '🔥' },
     },
   ];
@@ -152,7 +154,6 @@ function buttons(b, now = Date.now()) {
       type: 2,
       style: 3,
       custom_id: 'lantern:claim',
-      label: say('bot_lantern.btn_claim'),
       emoji: { name: b.drop.shiny ? '🌟' : '✨' },
     });
   }
@@ -160,7 +161,6 @@ function buttons(b, now = Date.now()) {
     type: 2,
     style: 2,
     custom_id: 'lantern:album',
-    label: say('bot_lantern.btn_album'),
     emoji: { name: '📖' },
   });
   return [{ type: 1, components: row }];
@@ -175,7 +175,7 @@ const gameMessage = (b, now, site, theme) =>
       type: 2,
       style: 5,
       url: `${site}/lantern.html`,
-      label: say('bot_lantern.btn_page'),
+      emoji: { name: '🌐' }, // a website (Discord adds its ↗ link mark)
     });
     // Refresh (owner, 2026-12-15): anyone can bring the message up to date at once (its colour,
     // status line and picture), without waiting for the 5-minute check. Five buttons at most
@@ -185,7 +185,6 @@ const gameMessage = (b, now, site, theme) =>
       style: 2,
       custom_id: 'lantern:refresh',
       emoji: { name: '🔄' },
-      label: say('bot_lantern.btn_refresh'),
     });
     return { embeds: [beaconEmbed(b, now, site, theme)], components: rows };
   });

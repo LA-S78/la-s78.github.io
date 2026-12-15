@@ -378,11 +378,6 @@ bot_lantern:
   drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
   drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
   footer: Alimentala di tanto in tanto per tenerla accesa. Gli adesivi cadono dalle braci.
-  btn_stoke: Alimenta
-  btn_claim: Reclama
-  btn_album: Il mio album
-  btn_page: Apri il diario
-  btn_refresh: Aggiorna
   rarity_common: Comune
   rarity_uncommon: Non comune
   rarity_rare: Raro

@@ -62,6 +62,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **On the page:** the profile card (banner, your picture, name, title, level, the four
       numbers and your place in WLO) and the journal's **By rank / By rarity** switch; the
       choice is still there after a reload. Check on a phone too.
+- [ ] The message's buttons are icons only (🔥 ✨ 📖 🌐 🔄) and fit on one line, on a phone too.
 - [ ] **🔄 Refresh** under the message: right after a cooldown ends (before the 5-minute
       check), pressing it turns the message green at once.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
@@ -74,7 +75,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Profile** (under the book) and `/lantern action:👤 My profile`: your Discord picture,
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.
-- [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers,
+- [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.
 - [ ] Over a day or two: is the cooldown about right? Does the beacon go cold too fast or too

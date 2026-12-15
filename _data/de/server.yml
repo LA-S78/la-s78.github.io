@@ -378,11 +378,6 @@ bot_lantern:
   drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
   drop_fell_shiny: "🌟 Ein **Shiny**-Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
   footer: Lege ab und zu nach, damit sie brennt. Sticker fallen aus der Glut.
-  btn_stoke: Nachlegen
-  btn_claim: Beanspruchen
-  btn_album: Mein Album
-  btn_page: Journal öffnen
-  btn_refresh: Aktualisieren
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
