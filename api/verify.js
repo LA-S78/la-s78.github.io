@@ -196,6 +196,22 @@ export default async function handler(req, res) {
       }
     }
 
+    // In NAP with no alliance role: an alliance server's Member Role, as for people outside
+    // NAP (owner, 2026-12-15). A NAP alliance role, when there is one, always decides.
+    let viaMemberRole = false;
+    if (allianceName === 'Independent') {
+      const outside = await findMemberAlliance({
+        uid: discordUserId,
+        alliances: await loadAlliances(),
+        botToken: DISCORD_BOT_TOKEN,
+      });
+      if (outside) {
+        allianceName = outside.tag;
+        allianceSource = 'member-role';
+        viaMemberRole = true;
+      }
+    }
+
     // The alliance's permanent ID and current tag, from the register (plan step 1): found by
     // its Discord role's setting (which follows the alliance through a rename) or by its tag
     // among the alliances on the map. A Discord setting whose alliance isn't on the map (renamed
@@ -221,6 +237,7 @@ export default async function handler(req, res) {
     else if (R4_ROLE_ID && userRoles.includes(R4_ROLE_ID)) accessLevel = 'R4';
     else if (MEMBER_ROLE_ID && userRoles.includes(MEMBER_ROLE_ID)) accessLevel = 'member';
     else if (!MEMBER_ROLE_ID && userRoles.length > 0) accessLevel = 'member';
+    if (viaMemberRole && accessLevel === 'public') accessLevel = 'member'; // the alliance says so
 
     // Officers: an alliance can name its own officer roles with /registerbot (held in the
     // alliance's own Discord server). The bot treats them like R4, so the site does too.
