@@ -1970,47 +1970,47 @@ season_pauses:
   fix_by: користувачем {name}
   fix_no_weeks: Жоден майбутній тиждень зараз не може бути виправлений.
 lantern:
-  page_title: Підтримуйте вогонь
+  page_title: Тримайте ліхтар запаленим
   ribbon: "[{tag}] {set} · Рівень маяка {level}"
   sign_in_needed: Увійдіть через Discord, щоб грати.
   sign_in: Увійти через Discord
-  wlo_only: "«Підтримуйте вогонь» — це гра для WLO. Увійдіть як учасник WLO, щоб грати."
+  wlo_only: "«Тримайте ліхтар запаленим» — це гра WLO. Увійдіть як учасник WLO, щоб грати."
   loading: Запалюємо ліхтар…
   load_failed: Не вдалося зв'язатися з маяком. Спробуємо ще раз найближчим часом.
   state_roaring: Яскраве полум'я
-  state_steady: Рівне полум'я
+  state_steady: Стабільне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
-  roaring_bonus: Шанс блиску ×2
+  roaring_bonus: Шанс блискучого ×2
   oil: "{n}% олії"
   oil_label: Олія
   burning_for: Горить протягом {time}
   cold_for: Холодний протягом {time}
-  never_lit: Ще не запалювали
+  never_lit: Ніколи не запалювався
   stoke_now: Підкинути (+{n}%)
-  relight_now: Запалити повторно (+{n}%)
+  relight_now: Запалити заново (+{n}%)
   stoke_others: Черга когось іншого
   stoke_wait: Наступне підкидання {when}
-  brazier_label: 'Жаровня: {state}, {n}% олії. Натисніть, щоб підкинути.'
-  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадання за одне підкидання
+  brazier_label: 'Жаровня: {state}, {n}% олії. Торкніться, щоб підкинути.'
+  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадіння при підкиданні
   fact_next: Наступний рівень
   fact_next_top: Максимальний рівень
   fact_next_value_one: через {n} підкидання
   fact_next_value_few: через {n} підкидання
   fact_next_value_other: через {n} підкидань
   fact_cold: Остигає
-  fact_last: Останній підкинув
+  fact_last: Останнє підкидання
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} наліпка!"
-  drop_heading_shiny: Блискуча {rarity} наліпка!
-  drop_claim: Натисніть, щоб забрати
-  drop_announce: Наліпка випала з маяка. Перший, хто її забере, отримає її.
+  drop_heading: "{rarity} наклейка!"
+  drop_heading_shiny: Блискуча {rarity} наклейка!
+  drop_claim: Торкніться, щоб забрати
+  drop_announce: Наклейка впала з маяка. Перший, хто її забере, отримає її.
   you_stoked: Ви додали {n}% олії. +{xp} XP
-  you_relit: Ви запалили маяк повторно. +{xp} XP
+  you_relit: Ви запалили маяк заново. +{xp} XP
   beacon_up: Маяк досяг рівня {level}!
-  you_dropped: 'Випала наліпка: заберіть її, поки це не зробив хтось інший!'
-  wait_cooldown: Маяк нещодавно підживлювали. Наступне підкидання {when}.
-  wait_twice: 'Ви підкинули останнім: наступне підкидання має зробити хтось інший (або будь-хто, коли він охолоне).'
+  you_dropped: 'Випала наклейка: заберіть її, поки це не зробив хтось інший!'
+  wait_cooldown: Маяк нещодавно підкидали. Наступне підкидання {when}.
+  wait_twice: 'Ви підкинули останнім: наступне підкидання має зробити хтось інший (або будь-хто, як тільки він охолоне).'
   claimed_new: Ви забрали {name} ({rarity})! Нове у вашому альбомі. +{xp} XP
   claimed_dupe: Ви знову забрали {name} ({rarity}). +{xp} XP
   shiny_word: Блискучий
@@ -2021,7 +2021,7 @@ lantern:
   my_level: Ваш рівень
   my_xp: "{into}/{need} XP до рівня {next}"
   journal_title: "[{tag}] Польовий журнал · {set}"
-  collected: Зібрано {have}/{all} наліпок · {shiny} Блискучих
+  collected: Зібрано {have}/{all} наклейок · {shiny} Блискучих
   page_one: Сторінка I · Офіцери
   page_two: Сторінка II · Учасники
   sort_label: Сортувати журнал
@@ -2029,38 +2029,38 @@ lantern:
   theme_auto: Автоматично (сезони сайту)
   theme_classic: Класична
   theme_christmas: Різдвяна
-  theme_newyear: Новорічна
-  theme_steward_note: 'Керуючі: змінює сторінку та повідомлення Discord для всіх.'
-  theme_saved: 'Тему встановлено: {theme}.'
-  sort_type: За рангом
+  theme_newyear: Новий рік
+  theme_steward_note: 'Стюарди: змінює сторінку та повідомлення Discord для всіх.'
+  theme_saved: 'Тема встановлена: {theme}.'
+  sort_type: За званням
   sort_rarity: За рідкістю
   page_rarity: Сторінка {n} · {rarities}
-  guests_title: "[{tag}] Гостьові наліпки"
+  guests_title: "[{tag}] Гостьові наклейки"
   guests_count: "{have}/{all}"
-  guests_note: 'Друзі з {tag}: вони випадають з того ж вогню і зараховуються до вашого альбому.'
+  guests_note: 'Друзі з {tag}: вони падають з того ж вогню і зараховуються до вашого альбому.'
   guest_of: Гість з [{tag}]
   guests_afar_title: Гості здалеку
-  guests_afar_note: 'Друзі з віддалених місць: вони випадають з того ж вогню і зараховуються до вашого альбому.'
+  guests_afar_note: 'Друзі з далеких місць: вони падають з того ж вогню і зараховуються до вашого альбому.'
   guest_afar: Гість здалеку
   rarity_range: "{from} – {to}"
   stat_stokes: Підкидання
   stat_relights: Повторні запалювання
-  stat_stickers: Наліпки
+  stat_stickers: Наклейки
   stat_shiny: Блискучі
   stat_of: "{n}/{all}"
   place: 'Ранг #{place} з {of} у WLO за XP'
-  place_none: Підкиньте в маяк, щоб приєднатися до рейтингу WLO
+  place_none: Підкиньте маяк, щоб приєднатися до рейтингу WLO
   title_kindling: Розпал
   title_ember_tender: Доглядач вугілля
   title_torchbearer: Факелоносець
-  title_flamekeeper: Охоронець полум'я
-  title_beacon_warden: Вартовий маяка
-  title_lantern_keeper: Охоронець ліхтаря
+  title_flamekeeper: Хранитель полум'я
+  title_beacon_warden: Наглядач маяка
+  title_lantern_keeper: Хранитель ліхтаря
   missing: "???"
-  rarity_common: Звичайна
-  rarity_uncommon: Незвичайна
-  rarity_rare: Рідкісна
-  rarity_epic: Епічна
+  rarity_common: Звичайний
+  rarity_uncommon: Незвичайний
+  rarity_rare: Рідкісний
+  rarity_epic: Епічний
   rarity_relic: Реліквія
   owned_count: "×{n}"
   shiny_count: "{n} Блискучих"
@@ -2070,26 +2070,46 @@ lantern:
   inspect_have_other: У вас є {n} копій
   rank_r5: Лідер альянсу (R5)
   test_title: Тестова панель
-  test_note: 'Тільки для керуючих на тестовому сайті: змінює тестову гру для всіх на ній. Ніколи не на живому сайті.'
-  test_drop: Викинути наліпку
-  test_drop_shiny: Викинути Блискучу
+  test_note: 'Тільки для стюардів на тестовому сайті: змінює тестову гру для всіх на ньому. Ніколи на основному сайті.'
+  test_drop: Випустити наклейку
+  test_drop_shiny: Випустити Блискучу
   test_end_cooldown: Завершити відновлення
   test_rarity: Розрахувати рідкість зараз
   test_rarity_done: Рідкість розрахована на основі могутності {n} гравців.
-  test_rarity_none: 'Трекер не відповів: рідкість не змінено.'
-  test_rarity_unlinked: 'Ще не знайдено в грі (перейменовано або не в цих альянсах?): {names}'
+  test_rarity_none: 'Трекер не відповів: рідкість не змінилася.'
+  test_rarity_unlinked: 'Ще не знайдено в грі (перейменовано або відсутні в цих альянсах?): {names}'
   test_oil: Олія {n}%
   test_level_down: Рівень маяка −1
   test_level_up: Рівень маяка +1
-  test_wipe: Очистити тестову гру
-  test_wipe_beacon: Очистити маяк
-  test_wipe_xp: Очистити рівні та XP
-  test_wipe_stickers: Очистити наліпки
-  test_wipe_all_confirm: Очистити тестову гру для всіх? Усі альбоми, рівні та XP на тестовому сайті будуть видалені, а маяк повернеться до 1 рівня.
-  test_wipe_beacon_confirm: Очистити тестовий маяк? Він повернеться до 1 рівня і стане холодним. Гравці збережуть свої рівні, XP та наліпки.
-  test_wipe_xp_confirm: Очистити рівень та XP усіх тестових гравців? Їхні наліпки та маяк залишаться.
-  test_wipe_stickers_confirm: Очистити наліпки всіх тестових гравців? Їхні рівні, XP та маяк залишаться.
-  test_done: Тестові зміни внесені.
+  test_wipe: Скинути тестову гру
+  test_wipe_beacon: Скинути маяк
+  test_wipe_xp: Скинути рівні та XP
+  test_wipe_stickers: Скинути наклейки
+  test_wipe_all_confirm: Скинути тестову гру для всіх? Кожен альбом, рівень та XP на тестовому сайті буде очищено, а маяк повернеться на 1 рівень.
+  test_wipe_beacon_confirm: Скинути тестовий маяк? Він повернеться на 1 рівень і стане холодним. Гравці збережуть свої рівні, XP та наклейки.
+  test_wipe_xp_confirm: Скинути рівень та XP кожного тестового гравця? Їхні наклейки та маяк залишаться.
+  test_wipe_stickers_confirm: Скинути наклейки кожного тестового гравця? Їхні рівні, XP та маяк залишаться.
+  test_done: Тестові зміни внесено.
+  round_title: "✨ Від маяка піднімаються іскри!"
+  round_help: Торкніться ліхтаря (або натисніть 1–5), коли іскра досягне його. Перший, хто спіймає іскру, отримує її.
+  round_lanterns: 'Ліхтарі: спіймайте іскру'
+  round_lantern_0: Червоний ліхтар
+  round_lantern_1: Помаранчевий ліхтар
+  round_lantern_2: Жовтий ліхтар
+  round_lantern_3: Зелений ліхтар
+  round_lantern_4: Синій ліхтар
+  round_started: 'Раунд іскор розпочався: ловіть іскри, коли вони досягають ліхтарів!'
+  round_caught: Спіймано! +{xp} XP, +{coins} монет.
+  round_shiny: "🌟 Ви знайшли блискучу наклейку серед вугілля: {name} ({rarity}, +{xp} XP)!"
+  round_taken: Хтось був швидшим.
+  round_none: 'Там немає іскри: зачекайте хвилину.'
+  round_over_none: Іскри згасли. Цього разу ви нічого не спіймали.
+  round_over_some_one: Іскри згасли. Ви спіймали {n} іскру (+{xp} XP, +{coins} монет).
+  round_over_some_few: Іскри згасли. Ви спіймали {n} іскри (+{xp} XP, +{coins} монет).
+  round_over_some_other: Іскри згасли. Ви спіймали {n} іскор (+{xp} XP, +{coins} монет).
+  test_sparks: Почати раунд іскор
+  test_sparks_started: Раунд іскор розпочато.
+  test_sparks_busy: 'Раунд не розпочато: один вже триває.'
   coins_one: "{n} монета"
   coins_few: "{n} монети"
   coins_other: "{n} монет"
@@ -2097,44 +2117,44 @@ lantern:
   coins_gained_few: "+{n} монети."
   coins_gained_other: "+{n} монет."
   purse_boost: 'Підсилювач: XP ×{mult}, закінчується {when}'
-  flared: 'Хутра роздули полум''я: вдвічі більше олії!'
+  flared: 'Хутра заревли: вдвічі більше олії!'
   boosted: "(XP ×{mult} від вашого підсилювача.)"
   shop_title: Магазин
   hearth_title: Вогнище
-  hearth_note: 'Спільні покращення для маяка: монети кожного учасника допомагають їх будувати, і весь альянс отримує вигоду.'
+  hearth_note: 'Спільні покращення для маяка: монети кожного гравця сприяють їх розвитку, і весь альянс отримує вигоду.'
   hearth_bellows: Хутра
   hearth_reserve: Запас олії
   hearth_lucky: Щасливе вугілля
-  hearth_effect_bellows: 'Кожне підкидання має {n}% шанс роздути полум''я: вдвічі більше олії.'
+  hearth_effect_bellows: 'Кожне підкидання має {n}% шанс на спалах: вдвічі більше олії.'
   hearth_effect_reserve: Олія горить на {n}% повільніше.
-  hearth_effect_lucky: Наліпка, що випадає, має на {n}% більше шансів стати Блискучою.
+  hearth_effect_lucky: Наклейка, що випала, має на {n}% вищий шанс стати Блискучою.
   hearth_from_one: "(з рівня 1)"
   hearth_level: Рівень {level}/{max}
   hearth_next: "{into}/{need} до рівня {next}"
   hearth_top: На максимальному рівні
   give: Дати {n}
-  gave: Ви дали {n} монет гравцю {name}. Дякуємо!
+  gave: Ви дали {n} монет {name}. Дякуємо!
   hearth_up: "{name} досяг рівня {level}!"
   hearth_maxed: "{name} вже на максимальному рівні."
-  no_coins: У вас немає монет. Підкидайте в маяк і ловіть іскри, щоб заробити їх.
-  market_title: Ринок Вугілля
-  market_note: Підсилювач множить XP, які ви отримуєте за підкидання, запалювання та наліпки (забрані або перекинуті). Можна використовувати по одному.
+  no_coins: У вас немає монет, щоб дати. Підкидайте маяк та ловіть іскри, щоб заробити їх.
+  market_title: Ринок вугілля
+  market_note: Підсилювач множить XP, які ви отримуєте за підкидання, повторні запалювання та наклейки (забрані або замінені). Можна використовувати по одному.
   booster_kindle: Розпал
-  booster_blaze: Полум'я
+  booster_blaze: Спалах
   booster_longburn: Довге горіння
-  booster_line: XP ×{mult} протягом {time}
+  booster_line: XP ×{mult} на {time}
   buy: Купити · {cost}
   booster_on: 'Ваш підсилювач: XP ×{mult}, закінчується {when}.'
   bought: "{name} активовано: XP ×{mult}, закінчується {when}."
-  boost_active: Ваш підсилювач ще діє. Купуйте інший, коли цей закінчиться.
+  boost_active: Ваш підсилювач ще діє. Купіть інший, коли він закінчиться.
   too_poor: Це коштує {cost} монет, а у вас {coins}.
-  reroll_note: 'Обміняйте зайву копію на іншу {rarity} наліпку, вибрану випадково: можливо, ту, якої у вас немає, або ще одну дублікат. Блискуча копія стає Блискучою при обміні.'
-  reroll_lone: Сьогодні немає інших наліпок такої рідкості, тому її не можна обміняти.
-  reroll_btn: Обміняти копію · {cost}
-  reroll_shiny_btn: Обміняти Блискучу · {cost}
+  reroll_note: 'Обміняйте запасну копію на іншу {rarity} наклейку, обрану випадковим чином: можливо, ту, якої у вас немає, а можливо, ще одну копію. Блискуча копія перетворюється на Блискучу.'
+  reroll_lone: Сьогодні немає інших наклейок цієї рідкості, тому її не можна замінити.
+  reroll_btn: Замінити копію · {cost}
+  reroll_shiny_btn: Замінити Блискучу · {cost}
   rerolled: Ви обміняли {old} на {name} ({rarity})! +{xp} XP.
-  reroll_was_dupe: 'Ця наліпка у вас вже була: вона зараховується як дублікат.'
-  reroll_gone: У вас більше немає зайвої {name}.
+  reroll_was_dupe: 'У вас вже була ця наклейка: вона рахується як дублікат.'
+  reroll_gone: У вас більше немає запасної {name}.
   reroll_new: Нове
 activity:
   page_title: Портал Discord
