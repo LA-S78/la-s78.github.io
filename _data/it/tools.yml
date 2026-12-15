@@ -1950,24 +1950,24 @@ lantern:
   sign_in: Accedi con Discord
   wlo_only: Mantieni accesa la lanterna è un gioco di WLO. Accedi come membro WLO per giocare.
   loading: Accensione della lanterna...
-  load_failed: Impossibile raggiungere il faro. Riprova tra poco.
-  state_roaring: Fiamma ardente
+  load_failed: Impossibile raggiungere il faro. Riprovo a breve.
+  state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
   state_smoldering: Braci fumanti
-  state_cold: Cenere fredda
-  roaring_bonus: Probabilità di brillante ×2
+  state_cold: Ceneri fredde
+  roaring_bonus: Probabilità di lucenti ×2
   oil: "{n}% olio"
   oil_label: Olio
-  burning_for: Accesa da {time}
-  cold_for: Fredda da {time}
-  never_lit: Mai accesa
+  burning_for: Acceso da {time}
+  cold_for: Freddo da {time}
+  never_lit: Mai acceso
   stoke_now: Alimenta (+{n}%)
   relight_now: Riaccendi (+{n}%)
   stoke_others: È il turno di qualcun altro
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio a ogni alimentazione
-  fact_next: Prossimo livello
+  hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio ad alimentazione
+  fact_next: Livello successivo
   fact_next_top: Livello massimo
   fact_next_value_one: tra {n} alimentazione
   fact_next_value_other: tra {n} alimentazioni
@@ -1975,28 +1975,46 @@ lantern:
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"
   drop_heading: Adesivo {rarity}!
-  drop_heading_shiny: Adesivo {rarity} brillante!
+  drop_heading_shiny: Adesivo {rarity} lucente!
   drop_claim: Tocca per reclamare
-  drop_announce: Un adesivo è caduto dal faro. Chi lo reclama per primo se lo tiene.
-  you_stoked: Hai aggiunto {n}% di olio. +{xp} PE
-  you_relit: Hai riacceso il faro. +{xp} PE
+  drop_announce: Un adesivo è caduto dal faro. Il primo che lo reclama se lo tiene.
+  you_stoked: Hai aggiunto {n}% olio. +{xp} XP
+  you_relit: Hai riacceso il faro. +{xp} XP
   beacon_up: Il faro ha raggiunto il livello {level}!
-  you_dropped: 'È uscito un adesivo: reclamalo prima che lo faccia qualcun altro!'
+  you_dropped: 'È caduto un adesivo: reclamalo prima che lo faccia qualcun altro!'
   wait_cooldown: Il faro è stato alimentato di recente. Prossima alimentazione {when}.
-  wait_twice: 'Lo hai alimentato tu per ultimo: la prossima alimentazione deve essere fatta da qualcun altro (o da chiunque quando si raffredda).'
-  claimed_new: Hai reclamato {name} ({rarity})! Nuovo nel tuo album. +{xp} PE
-  claimed_dupe: Hai reclamato di nuovo {name} ({rarity}). +{xp} PE
-  shiny_word: Brillante
+  wait_twice: 'L''hai alimentato tu l''ultima volta: la prossima alimentazione deve essere di qualcun altro (o di chiunque una volta che diventa freddo).'
+  claimed_new: Hai reclamato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
+  claimed_dupe: Hai reclamato {name} ({rarity}) di nuovo. +{xp} XP
+  shiny_word: Lucente
   too_late: 'Troppo tardi: {name} l''ha reclamato.'
   too_late_nobody: 'Troppo tardi: qualcuno è stato più veloce.'
   level_up: Hai raggiunto il livello {level}!
   failed: Non ha funzionato. Riprova.
   my_level: Il tuo livello
-  my_xp: "{into}/{need} PE al livello {next}"
-  journal_title: "[{tag}] Diario di campo · {set}"
-  collected: Raccolti {have}/{all} adesivi · {shiny} Brillanti
+  my_xp: "{into}/{need} XP al livello {next}"
+  journal_title: "[{tag}] Diario da campo · {set}"
+  collected: Raccolti {have}/{all} adesivi · {shiny} Lucenti
   page_one: Pagina I · Ufficiali
   page_two: Pagina II · Membri
+  sort_label: Ordina il diario
+  sort_type: Per rango
+  sort_rarity: Per rarità
+  page_rarity: Pagina {n} · {rarities}
+  rarity_range: "{from} – {to}"
+  stat_stokes: Alimentazioni
+  stat_relights: Riaccensioni
+  stat_stickers: Adesivi
+  stat_shiny: Lucenti
+  stat_of: "{n}/{all}"
+  place: 'Rango #{place} di {of} in WLO per XP'
+  place_none: Alimenta il faro per unirti alla classifica WLO
+  title_kindling: Esca
+  title_ember_tender: Custode delle braci
+  title_torchbearer: Portatore di torcia
+  title_flamekeeper: Custode della fiamma
+  title_beacon_warden: Guardiano del faro
+  title_lantern_keeper: Custode della lanterna
   missing: "???"
   rarity_common: Comune
   rarity_uncommon: Non comune
@@ -2004,30 +2022,30 @@ lantern:
   rarity_epic: Epico
   rarity_relic: Reliquia
   owned_count: "×{n}"
-  shiny_count: "{n} Brillanti"
+  shiny_count: "{n} Lucenti"
   inspect_close: Chiudi
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
-  test_title: Pannello test
-  test_note: 'Solo per gli amministratori sul sito di test: modifica il gioco di test per tutti i presenti. Mai sul sito live.'
+  test_title: Pannello di test
+  test_note: 'Solo per amministratori sul sito di test: modifica il gioco di test per chiunque lo usi. Mai sul sito live.'
   test_drop: Rilascia un adesivo
-  test_drop_shiny: Rilascia un brillante
+  test_drop_shiny: Rilascia un Lucente
   test_end_cooldown: Termina il tempo di attesa
   test_rarity: Calcola le rarità ora
-  test_rarity_done: Rarità calcolate in base alla potenza di {n} giocatori.
+  test_rarity_done: Rarità calcolate dalla potenza di {n} giocatori.
   test_rarity_none: 'Il tracker non ha risposto: le rarità sono invariate.'
   test_oil: Olio {n}%
   test_level_down: Livello faro −1
   test_level_up: Livello faro +1
-  test_wipe: Reimposta il gioco di test
-  test_wipe_beacon: Reimposta il faro
-  test_wipe_xp: Reimposta livelli e PE
-  test_wipe_stickers: Reimposta adesivi
-  test_wipe_all_confirm: Reimpostare il gioco di test per tutti? Ogni album, livello e PE sul sito di test verranno cancellati e il faro tornerà al livello 1.
-  test_wipe_beacon_confirm: Reimpostare il faro di test? Tornerà al livello 1 e si spegnerà. I giocatori manterranno livelli, PE e adesivi.
-  test_wipe_xp_confirm: Reimpostare il livello e i PE di ogni giocatore di test? Gli adesivi e il faro rimarranno.
-  test_wipe_stickers_confirm: Reimpostare gli adesivi di ogni giocatore di test? Livelli, PE e faro rimarranno.
+  test_wipe: Resetta il gioco di test
+  test_wipe_beacon: Resetta il faro
+  test_wipe_xp: Resetta livelli e XP
+  test_wipe_stickers: Resetta adesivi
+  test_wipe_all_confirm: Resettare il gioco di test per tutti? Ogni album, livello e XP sul sito di test verrà cancellato e il faro tornerà al livello 1.
+  test_wipe_beacon_confirm: Resettare il faro di test? Tornerà al livello 1 e freddo. I giocatori manterranno i loro livelli, XP e adesivi.
+  test_wipe_xp_confirm: Resettare il livello e gli XP di ogni giocatore di test? I loro adesivi e il faro rimarranno.
+  test_wipe_stickers_confirm: Resettare gli adesivi di ogni giocatore di test? I loro livelli, XP e il faro rimarranno.
   test_done: Modifica di test effettuata.
 activity:
   page_title: Portale Discord
