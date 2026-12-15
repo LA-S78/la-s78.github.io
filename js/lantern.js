@@ -28,6 +28,11 @@ const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
+// Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
+// scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
+const THEMES = ['classic', 'christmas', 'newyear'];
+const brazierSrc = (theme, st) =>
+  `/images/lantern/${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const state = {
@@ -202,6 +207,7 @@ function draw() {
   $('ln-me-level').textContent = String(me.level);
   $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
   $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawTheme();
   drawProfile();
   drawAlbum();
   $('ln-test').hidden = !d.test;
@@ -322,6 +328,40 @@ function drawProfile() {
     $('ln-place-text').textContent = p.place
       ? t('place', { place: p.place, of: p.of })
       : t('place_none');
+  }
+}
+
+/**
+ * The theme: the brazier's pictures and the scene. A change of theme drops the pictures
+ * already loaded, so each is fetched again only when the beacon reaches that state.
+ */
+function drawTheme() {
+  const theme = state.data.theme || { id: 'classic', mode: 'auto' };
+  const id = THEMES.includes(theme.id) ? theme.id : 'classic';
+  const app = $('ln-app');
+  if (app.dataset.lnTheme !== id) {
+    app.dataset.lnTheme = id;
+    document.querySelectorAll('.ln-layer').forEach((img) => {
+      img.dataset.src = brazierSrc(id, img.dataset.state);
+      img.removeAttribute('src');
+    });
+  }
+  $('ln-theme-row').hidden = !theme.canSet;
+  if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+}
+
+/** A Steward picks the theme for everyone. */
+async function pickTheme(select) {
+  select.disabled = true;
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-theme', value: select.value });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    say([t('theme_saved', { theme: select.selectedOptions[0]?.textContent.trim() })], 'ok');
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    select.disabled = false;
   }
 }
 
@@ -606,6 +646,7 @@ function start() {
     if (btn) test(btn);
   });
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
+  $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);

@@ -62,6 +62,10 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **On the page:** the profile card (banner, your picture, name, title, level, the four
       numbers and your place in WLO) and the journal's **By rank / By rarity** switch; the
       choice is still there after a reload. Check on a phone too.
+- [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
+      (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
+      theme` and the page's Theme menu: each choice changes both within a moment (others' pages
+      at their next check); **Automatic** goes back to the date. Players see no Theme menu.
 - [ ] **Profile** (under the book) and `/lantern action:👤 My profile`: your Discord picture,
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.

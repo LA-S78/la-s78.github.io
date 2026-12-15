@@ -47,6 +47,10 @@ import {
   readPlayer,
   readPost,
   readShown,
+  readTheme,
+  saveTheme,
+  THEME_MODES,
+  brazierPicture,
   xpPlace,
   titleFor,
   readiness,
@@ -87,7 +91,7 @@ const bar = (fuel) => {
 };
 
 /** The beacon as an embed: picture, state, oil, level, who stoked last, when it goes cold. */
-function beaconEmbed(b, now, site) {
+function beaconEmbed(b, now, site, theme = 'classic') {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
@@ -126,7 +130,7 @@ function beaconEmbed(b, now, site) {
     title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
     color: READY_COLOR[ready],
     description: lines.join('\n'),
-    image: { url: `${site}/images/lantern/brazier-${state}.webp` },
+    image: { url: `${site}${brazierPicture(theme, state)}` },
     footer: { text: say('bot_lantern.footer') },
   };
 }
@@ -163,7 +167,7 @@ function buttons(b, now = Date.now()) {
 }
 
 /** The game's message for everyone (English, as every shared post). */
-const gameMessage = (b, now, site) =>
+const gameMessage = (b, now, site, theme) =>
   inLocale('en', () => {
     const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
@@ -173,7 +177,7 @@ const gameMessage = (b, now, site) =>
       url: `${site}/lantern.html`,
       label: say('bot_lantern.btn_page'),
     });
-    return { embeds: [beaconEmbed(b, now, site)], components: rows };
+    return { embeds: [beaconEmbed(b, now, site, theme)], components: rows };
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
@@ -181,17 +185,20 @@ export async function refreshPost(site, env = process.env) {
   try {
     const post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
-    const { beacon } = await readBeacon({ env });
     const now = Date.now();
-    const res = await sendMessage(post.channel, gameMessage(beacon, now, site), {
+    const [{ beacon }, theme] = await Promise.all([readBeacon({ env }), readTheme({ env, now })]);
+    const res = await sendMessage(post.channel, gameMessage(beacon, now, site, theme.id), {
       messageId: post.message,
     });
     if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
-    else await saveShown(readiness(beacon, now), { env });
+    else await saveShown(shownAs(beacon, now, theme.id), { env });
   } catch (err) {
     console.error('Lantern: the message could not be edited:', err.message);
   }
 }
+
+/** What the message shows, to compare: its readiness and theme ("busy:christmas"). */
+const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}`;
 
 /**
  * The 5-minute check (POST /api/calendar, with the reminders): when the cooldown has ended or
@@ -202,8 +209,13 @@ export async function checkLanternPost({ site, dryRun = false, env = process.env
   if (!lanternReady()) return { skipped: 'no store' };
   const post = await readPost({ env });
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
-  const [{ beacon }, shown] = await Promise.all([readBeacon({ env }), readShown({ env })]);
-  const now = readiness(beacon, Date.now());
+  const at = Date.now();
+  const [{ beacon }, shown, theme] = await Promise.all([
+    readBeacon({ env }),
+    readShown({ env }),
+    readTheme({ env, now: at }),
+  ]);
+  const now = shownAs(beacon, at, theme.id);
   if (now === shown) return { shown };
   if (!dryRun) await refreshPost(site, env);
   return { shown: now, was: shown, edited: !dryRun };
@@ -256,6 +268,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
+    if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -639,6 +652,10 @@ export async function handleLanternCommand(ctx) {
   const name = resolveActorName(interaction, 'WLO');
   const site = origin(ctx);
   try {
+    if (action === 'theme') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.theme_denied'));
+      return privately(res, themeChoice(await readTheme()));
+    }
     if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
       const part = action === 'wipe' ? 'all' : action.slice('wipe-'.length);
@@ -704,6 +721,46 @@ export async function handleLanternCommand(ctx) {
 }
 
 /** A Steward confirmed a wipe (`part`: api/_lantern.js wipe); the message shows the beacon. */
+/** The theme picker (Stewards): Automatic, Classic, Christmas, New Year; the current one green. */
+function themeChoice(theme, done = false) {
+  const named = say(`bot_lantern.theme_${theme.id}`);
+  return {
+    content: [
+      done
+        ? say('bot_lantern.theme_set', { theme: named })
+        : say('bot_lantern.theme_now', { theme: named }),
+      theme.mode === 'auto'
+        ? say('bot_lantern.theme_auto_note')
+        : say('bot_lantern.theme_fixed_note'),
+    ].join('\n'),
+    components: [
+      {
+        type: 1,
+        components: THEME_MODES.map((mode) => ({
+          type: 2,
+          style: mode === theme.mode ? 3 : 2,
+          custom_id: `lantern:theme:${mode}`,
+          label: say(`bot_lantern.theme_${mode}`),
+          emoji: { name: { auto: '📅', classic: '🔥', christmas: '🎄', newyear: '🎆' }[mode] },
+        })),
+      },
+    ],
+  };
+}
+
+/** A Steward picks the theme: saved, the game's message redrawn, the picker shows it. */
+async function doTheme(ctx, { uid, site, mode }) {
+  if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.theme_denied'));
+  if (!THEME_MODES.includes(mode)) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  await saveTheme(mode);
+  console.log(`Lantern: theme set to ${mode} by a Steward`);
+  await afterAnswer(() => refreshPost(site));
+  return ctx.res.status(200).json({
+    type: InteractionResponseType.UPDATE_MESSAGE,
+    data: themeChoice(await readTheme(), true),
+  });
+}
+
 async function doWipe(ctx, { uid, site, part }) {
   if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.wipe_denied'));
   const known = WIPE_KEYS[part] ? part : 'all';
@@ -722,13 +779,14 @@ async function postHere(ctx, site) {
   const channel = ctx.interaction.channel_id;
   const token = process.env.DISCORD_BOT_TOKEN;
   const auth = { Authorization: `Bot ${token}` };
-  const { beacon } = await readBeacon();
-  const sent = await sendMessage(channel, gameMessage(beacon, Date.now(), site));
+  const now = Date.now();
+  const [{ beacon }, theme] = await Promise.all([readBeacon(), readTheme({ now })]);
+  const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id));
   if (!sent.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
   const message = (await sent.json()).id;
   const old = await readPost();
   await savePost({ channel, message, at: Date.now() });
-  await saveShown(readiness(beacon, Date.now()));
+  await saveShown(shownAs(beacon, now, theme.id));
   if (old?.channel && old?.message && old.message !== message) {
     await fetch(`${API}/channels/${old.channel}/messages/${old.message}`, {
       method: 'DELETE',

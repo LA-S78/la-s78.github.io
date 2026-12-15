@@ -6,6 +6,8 @@
 //                                        numbers (place=1: also their place in WLO by XP)
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
+//   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
+//                                        newyear), for the page and the Discord message alike
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
 //                                        never on the live site (api/_lantern.js testChange)
 //
@@ -40,6 +42,9 @@ import {
   ROARING,
   titleFor,
   xpPlace,
+  readTheme,
+  saveTheme,
+  THEME_MODES,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
 import { getWaitUntil } from './_after_response.js';
@@ -96,14 +101,19 @@ function beaconView(b, uid, now) {
   };
 }
 
-async function view(uid, { test = false, place = false, name = '' } = {}, now = Date.now()) {
+async function view(
+  uid,
+  { test = false, place = false, name = '', steward = false } = {},
+  now = Date.now(),
+) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing] = await Promise.all([
+  const [{ beacon }, me, stickers, standing, theme] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
     currentStickers(),
     place ? xpPlace(uid) : null,
+    readTheme({ now }),
   ]);
   return {
     now,
@@ -117,6 +127,9 @@ async function view(uid, { test = false, place = false, name = '' } = {}, now = 
       image: image !== false,
     })),
     beacon: beaconView(beacon, uid, now),
+    // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
+    // chose one; Stewards get the picker
+    theme: { ...theme, ...(steward ? { canSet: true } : {}) },
     // The profile card (step R3): their name, the title their level earns, and their numbers
     me: { ...me, name, title: titleFor(me.level), ...(standing ? { place: standing } : {}) },
     ...(test ? { test: true } : {}),
@@ -143,7 +156,7 @@ export async function lanternPage(req, res, { session, steward }) {
   const name = String(session.name || '').slice(0, 60) || 'Someone';
   const test = Boolean(steward) && testAllowed();
   const answer = async (extra = {}, place = false) =>
-    res.status(200).json({ ...extra, ...(await view(uid, { test, place, name })) });
+    res.status(200).json({ ...extra, ...(await view(uid, { test, place, name, steward })) });
   try {
     await dailyCopy();
     if (req.method === 'GET') return answer({}, Boolean(req.query?.place));
@@ -162,6 +175,15 @@ export async function lanternPage(req, res, { session, steward }) {
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
       return answer({ result }, !out.gone);
+    }
+    if (action === 'lantern-theme') {
+      if (!steward) return res.status(403).json({ error: say('api_lantern.theme_denied') });
+      const mode = String(req.body?.value || '');
+      if (!THEME_MODES.includes(mode))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      await saveTheme(mode);
+      await refreshDiscord(req);
+      return answer({ result: { theme: mode } });
     }
     if (action === 'lantern-test') {
       if (!test) return res.status(403).json({ error: say('api_lantern.test_denied') });

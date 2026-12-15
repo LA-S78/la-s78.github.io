@@ -498,6 +498,12 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
    None of these can be undone.
+5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
+   December to 5 January, New Year on 31 December and 1 January (the same dates as the
+   site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
+   Classic the rest of the year. A Steward can pick one instead with `/lantern action:🎨 Change
+   the theme` or the Theme menu on `/lantern.html`; **Automatic** goes back to the dates.
+   Wiping doesn't change it.
 
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the

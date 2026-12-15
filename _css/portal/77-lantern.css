@@ -967,3 +967,79 @@
     animation: none;
   }
 }
+
+/* Themes (owner, 2026-12-15): Christmas and New Year put the brazier in a courtyard scene,
+   on the middle of its round floor; Classic keeps the plain frame. Every brazier picture is
+   330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
+   46% of the stage's width that point is 10% of the stage's height above the picture's
+   bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
+   New Year 19.5% from the bottom) less 10%. */
+.ln-app[data-ln-theme='christmas'] {
+  --ln-scene: url('/images/lantern/christmas/scene.webp');
+  --ln-floor: 9.8%;
+}
+.ln-app[data-ln-theme='newyear'] {
+  --ln-scene: url('/images/lantern/newyear/scene.webp');
+  --ln-floor: 9.5%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-stage,
+.ln-app[data-ln-theme='newyear'] .ln-stage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141a2a var(--ln-scene) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 35%, transparent);
+}
+.ln-app[data-ln-theme='christmas'] .ln-brazier,
+.ln-app[data-ln-theme='newyear'] .ln-brazier {
+  position: absolute;
+  left: 27%;
+  bottom: var(--ln-floor);
+  width: 46%;
+}
+/* A soft shadow under the brazier, on the scene's floor */
+.ln-app[data-ln-theme='christmas'] .ln-brazier::before,
+.ln-app[data-ln-theme='newyear'] .ln-brazier::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+}
+.ln-app[data-ln-theme='christmas'] .ln-drop,
+.ln-app[data-ln-theme='newyear'] .ln-drop {
+  right: 3%;
+}
+
+/* The theme picker (Stewards) */
+.ln-theme-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+}
+.ln-theme-row[hidden] {
+  display: none;
+}
+.ln-theme-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.ln-theme-row select {
+  min-height: 34px;
+}
+.ln-theme-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
