@@ -117,11 +117,12 @@ map_session:
   waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
+  wlo_only: "„Keep the Lantern Lit“ ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen."
   not_ready: Das Spiel ist auf dieser Seite noch nicht eingerichtet.
   unknown: Unbekannte Aktion.
   failed: Das Signalfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
   test_denied: Das Test-Panel ist nur für Stewards auf der Testseite verfügbar.
+  theme_denied: Nur Stewards können das Design ändern.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).
@@ -598,60 +599,61 @@ bot_register:
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
   calendar: Das Kapitol und heutige Events ansehen
-  calendar_view: 'Was soll angezeigt werden (leer: Kapitol-Karte)'
+  calendar_view: 'Was angezeigt werden soll (leer: die Kapitol-Karte)'
   calendar_view_capitol: "👑 Kapitol: Inhaber, täglicher Reset und was als Nächstes kommt"
-  calendar_view_alliance: "🛡️ Allianz: die Events deiner Allianz heute"
+  calendar_view_alliance: "🛡️ Allianz: Die Events deiner Allianz heute"
   calendar_view_kingdom: "🏰 Königreich: Serverweite Events heute"
-  calendar_view_garrison: "⚔️ Garnison: die Reihenfolge und Zeiten des Kapitol-Events"
-  calendar_share: 'Wer sieht die Antwort (leer: nur du)'
+  calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Kapitol-Events"
+  calendar_share: 'Wer die Antwort sieht (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Einen Portal-Link anfordern, um Nominierungen für wöchentliche Truhen einzureichen
-  nominate_authenticated: Einen authentifizierten Portal-Link anfordern, um Nominierungen für wöchentliche Truhen einzureichen
-  nominate_show: Leer lassen für den Nominierungslink
-  nominate_show_link: "🔗 Nominierungslink abrufen"
-  nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: für eine andere Allianz handeln (ein Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder einen Spieler auswählen (Anführer)'
+  nominate: Einen Portal-Link anfordern, um wöchentliche Truhen-Nominierungen einzureichen
+  nominate_authenticated: Einen authentifizierten Portal-Link anfordern, um wöchentliche Truhen-Nominierungen einzureichen
+  nominate_show: Leer lassen für den Nominierungs-Link
+  nominate_show_link: "🔗 Den Nominierungs-Link erhalten"
+  nominate_show_list: "📋 Unsere aktuelle Liste anzeigen"
+  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (ein Test-Link, wenn Belohnungen geschlossen sind)'
+  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder einen Spieler wählen (Anführer)'
   caravan_action: Leer lassen, um den Rotor zu sehen
   caravan_show: "👀 Rotor anzeigen"
-  caravan_pick: "✅ Einen Spieler auswählen"
-  caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Der Spielname (für Auswahl oder Rückgängig)
-  caravan_alliance: 'Stewards: das Tag einer anderen Allianz'
-  rewards: 'Belohnungen dieser Woche: Status und das Ergebnis des Königreichskrieges (Stewards)'
-  rewards_action: Leer lassen, um den Status der Belohnungen dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg-Ergebnis: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg-Ergebnis: Verloren (Steward)'
+  caravan_pick: "✅ Spieler wählen"
+  caravan_unpick: "↩️ Wahl rückgängig machen"
+  caravan_player: Der Spielname des Spielers (zum Wählen oder Rückgängigmachen)
+  caravan_alliance: 'Stewards: Das Tag einer anderen Allianz'
+  rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis des Königreichskrieges (Stewards)'
+  rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
+  rewards_won: 'Ergebnis Königreichskrieg: Gewonnen (Steward)'
+  rewards_lost: 'Ergebnis Königreichskrieg: Verloren (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
   rewards_reset_overrides: Kapitol-Overrides und -Aufkäufe zurücksetzen (Steward)
   rank: NAP-Rankings der Allianz ansehen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admins)
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admin)
   rank_tag: Allianz-Tag (z. B. ABC)
   rank_position: Neue Rangposition (z. B. 1 bis 10)
   rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
-  sb: Zeitplan für den Überlebenskampf anzeigen
-  sb_long: Rüstungswettlauf-Zeitplan für den Überlebenskampf und aktive Events anzeigen
+  sb: Zeitplan für Überlebenskampf anzeigen
+  sb_long: Zeitplan für Überlebenskampf-Rüstungswettlauf und aktive Events anzeigen
   sb_day: Tag des Zyklus (1-7)
-  rules: Server- und Königreich-NAP-Regeln anzeigen
-  rules_rule: Spezifische Regelnummer zum Ansehen
+  rules: Server- und Königreichs-NAP-Regeln anzeigen
+  rules_rule: Spezifische Regelnummer zum Anzeigen
   map: Live-Gebietskarte ansehen
-  map_long: Live-Gebietskarte für Last Asylum ansehen
-  menu: Das LA-S78-Portal hier auf Discord öffnen
-  lantern: 'Halte die Laterne an: WLO-Feuer schüren und Sticker sammeln'
+  map_long: Live-Gebietskarte von Last Asylum ansehen
+  menu: Das LA-S78-Portal hier in Discord öffnen
+  lantern: "„Keep the Lantern Lit“: WLOs Signalfeuer schüren und Sticker sammeln"
   lantern_action_post: Leer lassen, um das Spiel in diesem Kanal zu posten
   lantern_album: "📖 Mein Album"
   lantern_profile: "👤 Mein Profil"
-  lantern_wipe_beacon: "🧹 Feuer zurücksetzen: zurück auf Level 1 (Stewards)"
-  lantern_wipe_xp: "🧹 Aller Level und XP zurücksetzen (Stewards)"
-  lantern_wipe_stickers: "🧹 Aller Sticker zurücksetzen (Stewards)"
+  lantern_theme: "🎨 Design ändern (Stewards)"
+  lantern_wipe_beacon: "🧹 Signalfeuer zurücksetzen: Zurück zu Stufe 1 (Stewards)"
+  lantern_wipe_xp: "🧹 Alle Level und XP zurücksetzen (Stewards)"
+  lantern_wipe_stickers: "🧹 Alle Sticker löschen (Stewards)"
   lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
-  devupdate: Live-Daten in die Daten der Test-Seite kopieren (nur Stewards; nur du siehst die Antwort)
-  registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
-  registerbot_action: Aktion ausführen (leer lassen, um Registrierungs-Portal-Link zu erhalten)
+  devupdate: Live-Daten in die Daten der Testseite kopieren (nur Stewards; nur du siehst die Antwort)
+  registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
+  registerbot_action: Auszuführende Aktion (leer lassen, um Portal-Link zur Registrierung zu erhalten)
   registerbot_sync: Alle registrierten Server synchronisieren (nur Admin)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticket-Status prüfen
+  suggest: Regelvorschlag einreichen, ein Allianz-Problem melden oder Ticket-Status prüfen
   suggest_type: Ticket-Kategorie auswählen oder aktive Einreichungen prüfen
   suggest_nap: "👑 Königreich- / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat von deinen R4/R5 behandelt)"
-  suggest_status: "📋 Meinen Ticket-Status ansehen (Aktiv & kürzliche Historie)"
+  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat von R4/R5s behandelt)"
+  suggest_status: "📋 Meinen Ticket-Status ansehen (Aktiv & aktueller Verlauf)"

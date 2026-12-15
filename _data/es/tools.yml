@@ -1950,23 +1950,23 @@ lantern:
   sign_in: Iniciar sesión con Discord
   wlo_only: Mantén la linterna encendida es un juego de WLO. Inicia sesión como miembro de WLO para jugar.
   loading: Encendiendo la linterna…
-  load_failed: No se pudo contactar con la baliza. Intentando de nuevo en breve.
+  load_failed: No se pudo alcanzar la baliza. Intentando de nuevo en breve.
   state_roaring: Llama rugiente
   state_steady: Llama estable
   state_smoldering: Brasas humeantes
-  state_cold: Ceniza fría
-  roaring_bonus: Probabilidad de brillante ×2
+  state_cold: Cenizas frías
+  roaring_bonus: Probabilidades de brillante ×2
   oil: "{n}% de aceite"
   oil_label: Aceite
-  burning_for: Ardiendo desde hace {time}
-  cold_for: Fría desde hace {time}
+  burning_for: Ardiendo por {time}
+  cold_for: Fría por {time}
   never_lit: Nunca encendida
   stoke_now: Alimentar (+{n}%)
   relight_now: Reencender (+{n}%)
-  stoke_others: Es el turno de alguien más
+  stoke_others: Es el turno de otro
   stoke_wait: Siguiente alimentación {when}
   brazier_label: 'El brasero: {state}, {n}% de aceite. Toca para alimentar.'
-  hint_shared: Una alimentación cada {every}, compartida por todos · {chance}% de probabilidad de hallazgo por alimentación
+  hint_shared: Una alimentación cada {every}, compartida por todos · {chance}% probabilidad de obtención por alimentación
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
   fact_next_value_one: en {n} alimentación
@@ -1974,47 +1974,54 @@ lantern:
   fact_cold: Se enfría
   fact_last: Última alimentación
   fact_last_value: "{name}, {when}"
-  drop_heading: "¡Pegatina {rarity}!"
-  drop_heading_shiny: "¡Pegatina {rarity} brillante!"
+  drop_heading: "¡Adhesivo {rarity}!"
+  drop_heading_shiny: "¡Adhesivo {rarity} brillante!"
   drop_claim: Toca para reclamar
-  drop_announce: Una pegatina cayó de la baliza. El primero en reclamarla se la queda.
+  drop_announce: Un adhesivo cayó de la baliza. El primero en reclamarlo se lo queda.
   you_stoked: Añadiste {n}% de aceite. +{xp} XP
   you_relit: Reencendiste la baliza. +{xp} XP
   beacon_up: "¡La baliza alcanzó el nivel {level}!"
-  you_dropped: 'Cayó una pegatina: ¡reclámala antes de que alguien más lo haga!'
+  you_dropped: 'Un adhesivo ha caído: ¡reclámalo antes de que otro lo haga!'
   wait_cooldown: La baliza fue alimentada recientemente. Siguiente alimentación {when}.
-  wait_twice: 'Tú la alimentaste la última vez: la siguiente alimentación debe ser de otra persona (o de cualquiera una vez que se enfríe).'
-  claimed_new: "¡Reclamaste {name} ({rarity})! Nueva en tu álbum. +{xp} XP"
+  wait_twice: 'Tú la alimentaste la última vez: la siguiente alimentación debe ser de alguien más (o de cualquiera una vez que se enfríe).'
+  claimed_new: "¡Reclamaste {name} ({rarity})! Nuevo en tu álbum. +{xp} XP"
   claimed_dupe: Reclamaste {name} ({rarity}) de nuevo. +{xp} XP
   shiny_word: Brillante
-  too_late: 'Demasiado tarde: {name} la reclamó.'
+  too_late: 'Demasiado tarde: {name} lo reclamó.'
   too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
   level_up: "¡Alcanzaste el nivel {level}!"
-  failed: Eso no funcionó. Por favor, inténtalo de nuevo.
+  failed: Algo salió mal. Por favor intenta de nuevo.
   my_level: Tu nivel
   my_xp: "{into}/{need} XP para el nivel {next}"
   journal_title: "[{tag}] Diario de campo · {set}"
-  collected: Pegatinas recolectadas {have}/{all} · {shiny} Brillantes
+  collected: Adhesivos recolectados {have}/{all} · {shiny} Brillante
   page_one: Página I · Oficiales
   page_two: Página II · Miembros
   sort_label: Ordenar el diario
+  theme_label: Tema
+  theme_auto: Automático (temporadas del sitio)
+  theme_classic: Clásico
+  theme_christmas: Navidad
+  theme_newyear: Año Nuevo
+  theme_steward_note: 'Administradores: cambia la página y el mensaje de Discord para todos.'
+  theme_saved: 'Tema configurado: {theme}.'
   sort_type: Por rango
   sort_rarity: Por rareza
   page_rarity: Página {n} · {rarities}
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentaciones
   stat_relights: Reencendidos
-  stat_stickers: Pegatinas
-  stat_shiny: Brillantes
+  stat_stickers: Adhesivos
+  stat_shiny: Brillante
   stat_of: "{n}/{all}"
-  place: 'Clasificado en #{place} de {of} en WLO por XP'
+  place: 'Puesto #{place} de {of} en WLO por XP'
   place_none: Alimenta la baliza para unirte al ranking de WLO
   title_kindling: Yesca
   title_ember_tender: Cuidador de brasas
   title_torchbearer: Portador de antorcha
   title_flamekeeper: Guardián de la llama
-  title_beacon_warden: Celador de la baliza
-  title_lantern_keeper: Guardafaros
+  title_beacon_warden: Celador de baliza
+  title_lantern_keeper: Guardia de linterna
   missing: "???"
   rarity_common: Común
   rarity_uncommon: Poco común
@@ -2028,24 +2035,24 @@ lantern:
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
   test_title: Panel de prueba
-  test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que estén en él. Nunca en el sitio real.'
-  test_drop: Soltar una pegatina
-  test_drop_shiny: Soltar una Brillante
-  test_end_cooldown: Terminar el tiempo de enfriamiento
+  test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los usuarios en él. Nunca en el sitio principal.'
+  test_drop: Soltar adhesivo
+  test_drop_shiny: Soltar un brillante
+  test_end_cooldown: Terminar tiempo de espera
   test_rarity: Calcular rarezas ahora
   test_rarity_done: Rarezas calculadas a partir del poder de {n} jugadores.
-  test_rarity_none: 'El rastreador no respondió: las rarezas no cambiaron.'
+  test_rarity_none: 'El rastreador no respondió: las rarezas no han cambiado.'
   test_oil: Aceite {n}%
   test_level_down: Nivel de baliza −1
   test_level_up: Nivel de baliza +1
-  test_wipe: Borrar el juego de prueba
-  test_wipe_beacon: Borrar la baliza
-  test_wipe_xp: Borrar niveles y XP
-  test_wipe_stickers: Borrar pegatinas
-  test_wipe_all_confirm: "¿Borrar el juego de prueba para todos? Cada álbum, nivel y XP en el sitio de prueba se eliminarán y la baliza volverá al nivel 1."
-  test_wipe_beacon_confirm: "¿Borrar la baliza de prueba? Volverá al nivel 1 y fría. Los jugadores conservan sus niveles, XP y pegatinas."
-  test_wipe_xp_confirm: "¿Borrar el nivel y XP de cada jugador de prueba? Sus pegatinas y la baliza permanecen."
-  test_wipe_stickers_confirm: "¿Borrar las pegatinas de cada jugador de prueba? Sus niveles, XP y la baliza permanecen."
+  test_wipe: Limpiar juego de prueba
+  test_wipe_beacon: Limpiar baliza
+  test_wipe_xp: Limpiar niveles y XP
+  test_wipe_stickers: Limpiar adhesivos
+  test_wipe_all_confirm: "¿Limpiar el juego de prueba para todos? Todos los álbumes, niveles y XP en el sitio de prueba se borrarán, y la baliza volverá al nivel 1."
+  test_wipe_beacon_confirm: "¿Limpiar la baliza de prueba? Volverá al nivel 1 y estará fría. Los jugadores conservarán sus niveles, XP y adhesivos."
+  test_wipe_xp_confirm: "¿Limpiar el nivel y la XP de todos los jugadores de prueba? Sus adhesivos y la baliza permanecerán."
+  test_wipe_stickers_confirm: "¿Limpiar los adhesivos de todos los jugadores de prueba? Sus niveles, XP y la baliza permanecerán."
   test_done: Cambio de prueba realizado.
 activity:
   page_title: Portal de Discord

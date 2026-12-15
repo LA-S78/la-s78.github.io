@@ -1968,15 +1968,15 @@ lantern:
   sign_in_needed: Увійдіть через Discord, щоб грати.
   sign_in: Увійти через Discord
   wlo_only: "«Підтримуйте світло ліхтаря» — це гра WLO. Увійдіть як учасник WLO, щоб грати."
-  loading: Запалювання ліхтаря…
-  load_failed: Не вдалося зв'язатися з маяком. Спробуємо ще раз за мить.
+  loading: Запалюємо ліхтар…
+  load_failed: Не вдалося з'єднатися з маяком. Спробуємо ще раз найближчим часом.
   state_roaring: Яскраве полум'я
-  state_steady: Рівне полум'я
+  state_steady: Стабільне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
-  roaring_bonus: Шанс блиску ×2
-  oil: "{n}% олії"
-  oil_label: Олія
+  roaring_bonus: Шанс отримати блискучий предмет ×2
+  oil: "{n}% оливи"
+  oil_label: Олива
   burning_for: Горить протягом {time}
   cold_for: Холодний протягом {time}
   never_lit: Ще не запалювався
@@ -1984,56 +1984,63 @@ lantern:
   relight_now: Запалити знову (+{n}%)
   stoke_others: Черга когось іншого
   stoke_wait: Наступне підкидання {when}
-  brazier_label: 'Жаровня: {state}, {n}% олії. Торкніться, щоб підкинути.'
-  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадіння при підкиданні
+  brazier_label: 'Жаровня: {state}, {n}% оливи. Торкніться, щоб підкинути.'
+  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадання при підкиданні
   fact_next: Наступний рівень
-  fact_next_top: Найвищий рівень
+  fact_next_top: Максимальний рівень
   fact_next_value_one: через {n} підкидання
   fact_next_value_few: через {n} підкидання
   fact_next_value_other: через {n} підкидань
   fact_cold: Остигає
   fact_last: Востаннє підкинуто
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} наклейка!"
-  drop_heading_shiny: Блискуча {rarity} наклейка!
+  drop_heading: Наліпка {rarity}!
+  drop_heading_shiny: Блискуча наліпка {rarity}!
   drop_claim: Торкніться, щоб забрати
-  drop_announce: З маяка впала наклейка. Перший, хто забере її, отримує собі.
-  you_stoked: Ви додали {n}% олії. +{xp} XP
-  you_relit: Ви запалили маяк знову. +{xp} XP
+  drop_announce: З маяка впала наліпка. Хто перший її забере, той і отримає.
+  you_stoked: Ви додали {n}% оливи. +{xp} XP
+  you_relit: Ви знову запалили маяк. +{xp} XP
   beacon_up: Маяк досяг рівня {level}!
-  you_dropped: 'Випала наклейка: заберіть її, поки це не зробив хтось інший!'
+  you_dropped: 'Випала наліпка: встигніть забрати, поки не забрав хтось інший!'
   wait_cooldown: Маяк нещодавно підживлювали. Наступне підкидання {when}.
-  wait_twice: 'Ви підкинули останній раз: наступне підкидання має бути за кимось іншим (або будь-ким, як тільки він остигне).'
-  claimed_new: Ви забрали {name} ({rarity})! Нове у вашому альбомі. +{xp} XP
+  wait_twice: 'Ви підкинули останнім: наступне підкидання має зробити хтось інший (або будь-хто, як тільки він охолоне).'
+  claimed_new: Ви забрали {name} ({rarity})! Новинка у вашому альбомі. +{xp} XP
   claimed_dupe: Ви знову забрали {name} ({rarity}). +{xp} XP
   shiny_word: Блискучий
-  too_late: 'Запізно: {name} забрав(ла) це.'
+  too_late: 'Запізно: {name} уже забрав це.'
   too_late_nobody: 'Запізно: хтось виявився швидшим.'
   level_up: Ви досягли рівня {level}!
   failed: Не вдалося. Будь ласка, спробуйте ще раз.
   my_level: Ваш рівень
   my_xp: "{into}/{need} XP до рівня {next}"
-  journal_title: "[{tag}] Польовий журнал · {set}"
-  collected: Зібрано {have}/{all} наклейок · {shiny} Блискучих
+  journal_title: "[{tag}] Польовий щоденник · {set}"
+  collected: Зібрано {have}/{all} наліпок · {shiny} Блискучих
   page_one: Сторінка I · Офіцери
   page_two: Сторінка II · Учасники
-  sort_label: Відсортувати журнал
+  sort_label: Сортувати щоденник
+  theme_label: Тема
+  theme_auto: Автоматично (сезони сайту)
+  theme_classic: Класична
+  theme_christmas: Різдвяна
+  theme_newyear: Новорічна
+  theme_steward_note: 'Стюарди: змінює сторінку та повідомлення Discord для всіх.'
+  theme_saved: 'Тему встановлено: {theme}.'
   sort_type: За рангом
   sort_rarity: За рідкістю
   page_rarity: Сторінка {n} · {rarities}
   rarity_range: "{from} – {to}"
   stat_stokes: Підкидання
   stat_relights: Повторні запалювання
-  stat_stickers: Наклейки
+  stat_stickers: Наліпки
   stat_shiny: Блискучі
   stat_of: "{n}/{all}"
   place: 'Ранг #{place} з {of} у WLO за XP'
-  place_none: Підкиньте дров у маяк, щоб приєднатися до рейтингу WLO
-  title_kindling: Лучина
+  place_none: Підкиньте до маяка, щоб приєднатися до рейтингу WLO
+  title_kindling: Розпалювач
   title_ember_tender: Доглядач вугілля
   title_torchbearer: Факелоносець
-  title_flamekeeper: Берегиня полум'я
-  title_beacon_warden: Вартовий маяка
+  title_flamekeeper: Хранитель полум'я
+  title_beacon_warden: Наглядач маяка
   title_lantern_keeper: Хранитель ліхтаря
   missing: "???"
   rarity_common: Звичайна
@@ -2044,30 +2051,30 @@ lantern:
   owned_count: "×{n}"
   shiny_count: "{n} Блискучих"
   inspect_close: Закрити
-  inspect_have_one: У вас є {n} копія
-  inspect_have_few: У вас є {n} копії
-  inspect_have_other: У вас є {n} копій
+  inspect_have_one: У вас {n} копія
+  inspect_have_few: У вас {n} копії
+  inspect_have_other: У вас {n} копій
   rank_r5: Лідер альянсу (R5)
   test_title: Тестова панель
-  test_note: 'Тільки для стюардів на тестовому майданчику: змінює тестову гру для всіх учасників. Ніколи не застосовується до основної версії.'
-  test_drop: Викинути наклейку
-  test_drop_shiny: Викинути Блискучу
-  test_end_cooldown: Завершити відновлення
+  test_note: 'Тільки для стюардів на тестовому сайті: змінює тестову гру для всіх користувачів на ньому. Ніколи не діє на основному сайті.'
+  test_drop: Викинути наліпку
+  test_drop_shiny: Викинути Блискучу наліпку
+  test_end_cooldown: Завершити час відновлення
   test_rarity: Визначити рідкість зараз
   test_rarity_done: Рідкість визначено на основі потужності {n} гравців.
-  test_rarity_none: 'Трекер не відповів: рідкість залишилася незмінною.'
-  test_oil: Олія {n}%
+  test_rarity_none: 'Трекер не відповів: рідкість не змінено.'
+  test_oil: Олива {n}%
   test_level_down: Рівень маяка −1
   test_level_up: Рівень маяка +1
   test_wipe: Скинути тестову гру
   test_wipe_beacon: Скинути маяк
   test_wipe_xp: Скинути рівні та XP
-  test_wipe_stickers: Скинути наклейки
-  test_wipe_all_confirm: Скинути тестову гру для всіх? Усі альбоми, рівні та XP на тестовому майданчику будуть очищені, а маяк повернеться до 1 рівня.
-  test_wipe_beacon_confirm: Скинути тестовий маяк? Він повернеться до 1 рівня та стану холоду. Гравці збережуть свої рівні, XP та наклейки.
-  test_wipe_xp_confirm: Скинути рівень та XP кожного тестового гравця? Їхні наклейки та маяк залишаться.
-  test_wipe_stickers_confirm: Скинути наклейки кожного тестового гравця? Їхні рівні, XP та маяк залишаться.
-  test_done: Тестові зміни внесені.
+  test_wipe_stickers: Скинути наліпки
+  test_wipe_all_confirm: Скинути тестову гру для всіх? Усі альбоми, рівні та XP на тестовому сайті будуть видалені, а маяк повернеться до 1 рівня.
+  test_wipe_beacon_confirm: Скинути тестовий маяк? Він повернеться до 1 рівня та стану холоду. Гравці збережуть свої рівні, XP та наліпки.
+  test_wipe_xp_confirm: Скинути рівень і XP кожного тестового гравця? Їхні наліпки та маяк залишаться.
+  test_wipe_stickers_confirm: Скинути наліпки кожного тестового гравця? Їхні рівні, XP та маяк залишаться.
+  test_done: Тестові зміни застосовано.
 activity:
   page_title: Портал Discord
   sub_steward: Портал стюарда
