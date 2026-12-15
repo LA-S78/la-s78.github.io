@@ -64,6 +64,8 @@ export const STICKERS = [
   { id: 'spudrulez', name: 'Spudrulez', player: 'Spudrulez', rank: 'R3', rarity: 'rare', image: true },
   { id: 'elektron', name: 'Elektron', player: 'ELEKTRON4Arch', rank: 'R3', rarity: 'common', image: true },
   { id: 'zauldicht', name: 'Zauldicht', player: 'zauldichtArch', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'kleosia', name: 'Kleosia', player: 'KleoGoldenArch', rank: 'R2', rarity: 'common', image: true },
+  { id: 'medicus', name: 'Medicus', player: 'Medicus-III', rank: 'R1', rarity: 'common', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
