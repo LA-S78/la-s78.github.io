@@ -363,25 +363,25 @@ bot_lantern:
   title: Feneri Yanık Tut · [{tag}]
   status_ready: Beslenmeye hazır!
   status_busy: 'Yanıyor: bir sonraki besleme {when} açılıyor.'
-  status_out: Ateş söndü! İsteyen yeniden yakabilir.
-  state_roaring: Gürül gürül yanan ateş
-  state_steady: Sabit yanan ateş
-  state_smoldering: Korlaşmış köz
+  status_out: Ateş söndü! Herkes yeniden yakabilir.
+  state_roaring: Gürleyen alev
+  state_steady: Sabit alev
+  state_smoldering: Köz halinde yanıyor
   state_cold: Soğuk kül
   oil: 'Yağ: {bar} {n}%'
-  level_line_shared: Fener seviyesi {level} · her {every} bir besleme, herkes tarafından ortak
-  next_level: "{level} seviyesine ulaşmak için {n} besleme daha"
-  top_level: 'En üst seviye: artık her besleme WLO''nun rekoruna işleniyor'
+  level_line_shared: Fener seviyesi {level} · her {every} bir besleme, herkesle paylaşılır
+  next_level: "{level} seviyesine ulaşmak için {n} besleme daha gerekli"
+  top_level: 'En üst seviye: her besleme artık WLO rekoruna dahil ediliyor'
   cold_at: "{when} tarihinde soğuyacak"
-  cold_since: "{when} tarihinden beri soğuk. Bir sonraki besleme tekrar yakacaktır."
+  cold_since: "{when} tarihinden beri soğuk. Bir sonraki besleme onu yeniden yakar."
   burning_since: "{when} tarihinden beri yanıyor"
-  last: 'Son besleyen: **{name}**, {when}'
-  roaring_bonus: 'Gürül gürül: Parlak (Shiny) düşme şansı iki katı!'
-  drop_fell: "✨ Közlerin arasından bir çıkartma fırladı: **{rarity}**! İlk alan kapar."
-  drop_fell_shiny: "🌟 Közlerin arasından **Parlak (Shiny)** bir çıkartma fırladı: **{rarity}**! İlk alan kapar."
+  last: 'Son besleyen: **{name}** · {when}'
+  roaring_bonus: 'Gürleyen: Parlak çıkartma şansı iki katına çıktı!'
+  drop_fell: "✨ Közlerin arasından bir çıkartma düştü: **{rarity}**! İlk alan onu kazanır."
+  drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir çıkartma düştü: **{rarity}**! İlk alan onu kazanır."
   footer: Yanık tutmak için arada bir besleyin. Közlerden çıkartmalar düşer.
   rarity_common: Yaygın
-  rarity_uncommon: Sıra Dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
@@ -391,24 +391,24 @@ bot_lantern:
   hours_other: "{count} saat"
   stoked: "🔥 Feneri besledin: {fuel}% yağ (+{added}%). +{xp} XP."
   relit: "🔥 Feneri yeniden yaktın: {fuel}% yağ. +{xp} XP."
-  beacon_up_shared: "🎉 Fener {level}. seviyeye ulaştı: bir sonraki besleme {every} sonra açılıyor ve daha uzun süre yanacak."
-  you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan önce al."
-  next_stoke_shared: 'Bir sonraki besleme {when} sonra, başka biri için açılıyor: meşaleyi devret!'
-  wait_cooldown: "⏳ Fener kısa süre önce beslendi. Bir sonraki besleme {when} sonra."
-  wait_twice: "⏳ En son sen besledin: bir sonraki beslemeyi başkası yapmalı. Onlardan sonra veya fener söndüğünde tekrar besleyebilirsin."
-  claimed_new: "{icon} **{name}** ({rarity}) çıkartmasını aldın! Albümünde yeni. +{xp} XP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) çıkartmasını tekrar aldın: bir kopya. +{xp} XP."
+  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki besleme {every} sonra açılıyor ve daha uzun süre yanacak."
+  you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan onu al."
+  next_stoke_shared: 'Bir sonraki besleme {when} sonra bir başkasına açılıyor: meşaleyi devret!'
+  wait_cooldown: "⏳ Fener kısa süre önce beslendi. Bir sonraki besleme {when} açılıyor."
+  wait_twice: "⏳ En son sen besledin: bir sonraki besleme başkasına ait olmalı. Bir başkası besledikten sonra veya fener soğursa tekrar besleyebilirsin."
+  claimed_new: "{icon} **{name}** ({rarity}) kazandın! Albümünde yeni. +{xp} XP."
+  claimed_dupe: "{icon} **{name}** ({rarity}) tekrar kazandın: bir kopya. +{xp} XP."
   shiny_word: ", Parlak"
-  too_late: 'Çok geç: **{name}** {when} tarihinde kaptı.'
-  nothing_to_claim: Şu an bekleyen bir çıkartma yok. Feneri besle, belki bir tane düşer.
+  too_late: 'Çok geç: **{name}** {when} tarihinde aldı.'
+  nothing_to_claim: Şu anda bekleyen çıkartma yok. Feneri besle ve belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
-  level_up: "⭐ {level}. seviyeye ulaştın!"
-  album_title: "{name} kişisinin saha günlüğü · [{tag}] {set}"
+  level_up: "⭐ {level} seviyesine ulaştın!"
+  album_title: "{name}'in saha günlüğü · [{tag}] {set}"
   album_summary: |-
     Seviye **{level}** · {into}/{need} XP
-    **{have}/{total}** çıkartma toplandı · **{shiny}** Parlak
+    Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak
   album_missing: "???"
-  album_empty: 'Henüz çıkartma yok: feneri besle ve düşenleri kap.'
+  album_empty: 'Henüz çıkartma yok: feneri besle ve düşenleri topla.'
   book_heading: "[{tag}] Saha günlüğü · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Parlak"
   book_guests: "[{tag}] Misafir çıkartmaları"
@@ -418,60 +418,73 @@ bot_lantern:
   btn_book_next: İleri
   btn_profile: Profil
   btn_album_short: Albüm
-  profile_heading: "{name} kişisinin fener profili · [{tag}]"
+  profile_heading: "{name}'in fener profili · [{tag}]"
   profile_level: Seviye {level}
   profile_xp: "{into} / {need} XP"
   profile_stokes: Beslemeler
   profile_relights: Yeniden yakmalar
   profile_stickers: Çıkartmalar
   profile_shiny: Parlak
-  profile_place: 'XP bazında WLO sıralamasında {of} kişi içinde #{place}'
-  profile_unplaced: WLO sıralamasına girmek için feneri besle
+  profile_place: 'XP''ye göre WLO genelinde #{place} / {of} sırada'
+  profile_unplaced: WLO sıralamasına katılmak için feneri besle
   profile_title_kindling: Çıra
-  profile_title_ember_tender: Köz Bakıcısı
+  profile_title_ember_tender: Köz Bekçisi
   profile_title_torchbearer: Meşale Taşıyıcı
   profile_title_flamekeeper: Alev Muhafızı
-  profile_title_beacon_warden: Fener Gözcüsü
-  profile_title_lantern_keeper: Fener Bekçisi
-  wlo_only: Feneri Yanık Tut, WLO'nun Discord sunucusunda oynanır.
+  profile_title_beacon_warden: Fener Muhafızı
+  profile_title_lantern_keeper: Fener Sahibi
+  wlo_only: Feneri Yanık Tut oyunu, WLO Discord sunucusunda oynanır.
   not_ready: Fener henüz bu sitede kurulmamış.
   failed: Fener ile ilgili bir sorun oluştu. Birazdan tekrar dene.
-  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya yetkili, kanalda /lantern komutuyla başlatabilir.'
-  use_channel: 'Feneri Yanık Tut oyunu {channel} kanalında oynanır: orada /lantern kullan.'
-  post_recent: 'Oyun az önce gönderildi: {link}'
-  posted: Oyun mesajı artık bu kanalda{pinned}. Önceki mesajlar silindi.
-  posted_pinned: ", sabitlenmiş"
+  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya yetkili, kanalında /lantern komutuyla başlatabilir.'
+  use_channel: 'Feneri Yanık Tut oyunu {channel} kanalında oynanır: oradan /lantern komutunu kullan.'
+  post_recent: 'Oyun yeni gönderildi: {link}'
+  posted: Oyunun mesajı artık bu kanalda{pinned}. Eski olanlar kaldırıldı.
+  posted_pinned: ", sabitlendi"
   wipe_denied: Sadece yetkililer oyunu sıfırlayabilir.
   theme_denied: Sadece yetkililer temayı değiştirebilir.
   round_title: "✨ Fenerden kıvılcımlar yükseliyor!"
-  round_help: Bir kıvılcım fenere ulaştığında fenerin rengindeki butona bas. İlk yakalayan çıkartmayı alır; kıvılcımlar söndüğünde ne yakaladığını göreceksin.
+  round_help: Bir kıvılcım fenerin rengine ulaştığında butona bas. Kıvılcımı ilk yakalayan onu kazanır; kıvılcımlar söndüğünde ne yakaladığını göreceksin.
+  round_you_caught_coins: "✨ Kıvılcımlar söndü. {n} tane yakaladın (+{xp} XP, +{coins} 🪙)."
+  coins_gained: "🪙 +{coins} altın · toplam {total}"
+  album_coins: "🪙 **{coins}** altın"
+  btn_reroll: Yeniden Çek
+  reroll_pick_same: "🎲 **Bir kopya çıkartmayı değiştir**\nBirden fazla sahip olduğun bir çıkartmayı, **aynı nadirlikte** rastgele bir başkasıyla değiştir: elinde olmayan bir tane veya başka bir kopya gelebilir. 🌟 Parlak bir kopya her zaman Parlak bir çıkartmaya dönüşür.\nMaliyet: {costs} 🪙. Elindeki: **{coins} 🪙**."
+  reroll_opt: "{rarity} · {cost} 🪙"
+  reroll_opt_shiny: "Parlak kopya · {rarity} · {cost} 🪙 · Parlak bir çıkartma alacaksın"
+  reroll_placeholder: Değiştirmek için bir kopya seç
+  reroll_none: Değiştirecek kopya çıkartman yok. Birden fazla sahip olduğun bir çıkartmayı burada aynı nadirlikteki bir başkasıyla takas edebilirsin.
+  reroll_poor: "Değişim maliyeti **{cost} 🪙**, senin sahip olduğun ise **{coins} 🪙**. Feneri besle ve altın kazanmak için kıvılcımları yakala."
+  reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · 🪙 {coins} kaldı."
+  reroll_was_dupe: "(Bundan zaten bir tane daha vardı: kopya olarak sayılır.)"
+  reroll_gone: Elinde artık yedek **{name}** yok.
   round_you_none: "✨ Kıvılcımlar söndü. Bu sefer bir şey yakalayamadın."
   round_you_shiny: "🌟 Közlerin arasında parlak bir çıkartma buldun: **{sticker}** ({rarity}, +{xp} XP)!"
   round_started: Oyun mesajında bir kıvılcım turu başlıyor.
-  round_busy: Hali hazırda bir kıvılcım turu devam ediyor.
-  round_no_post: 'Önce oyunu paylaş: tur oyun mesajı içinde yürütülür.'
-  round_denied: Sadece yetkililer kıvılcım turu başlatabilir.
-  theme_now: Fenerin teması **{theme}**.
-  theme_set: 'Tema ayarlandı: **{theme}**. Oyun mesajı birazdan güncellenecek.'
-  theme_auto_note: 'Otomatik: Noel ve Yeni Yıl sitenin sezon tarihlerini izler, geri kalan zamanlarda Klasik tema kullanılır.'
-  theme_fixed_note: 'Bir yetkili tarafından seçildi: başka bir tema seçilene veya Otomatik''e dönülene kadar sabit kalır.'
+  round_busy: Zaten devam eden bir kıvılcım turu var.
+  round_no_post: 'Önce oyunu gönder: tur oyunun mesajında çalışır.'
+  round_denied: Sadece yetkililer kıvılcım turunu başlatabilir.
+  theme_now: 'Fenerin teması: **{theme}**.'
+  theme_set: 'Tema ayarlandı: **{theme}**. Oyunun mesajı birazdan değişecek.'
+  theme_auto_note: 'Otomatik: Noel ve Yeni Yıl tarihleri sezon tarihlerini takip eder, yılın geri kalanında Klasik tema kullanılır.'
+  theme_fixed_note: 'Yetkili tarafından seçildi: başka bir tema veya Otomatik seçilene kadar kalır.'
   theme_auto: Otomatik
   theme_classic: Klasik
   theme_christmas: Noel
   theme_newyear: Yeni Yıl
-  wipe_ask_all: Feneri Yanık Tut'u herkes için sıfırlamak istiyor musun? Fener 1. seviyeye döner ve soğur; tüm oyuncuların seviyeleri, XP ve çıkartmaları silinir. Bu işlem geri alınamaz. Oyun mesajı yerinde kalır.
-  wipe_ask_beacon: Feneri sıfırlamak istiyor musun? 1. seviyeye döner ve soğur. Oyuncular seviyelerini, XP ve çıkartmalarını korur. Bu işlem geri alınamaz.
-  wipe_ask_xp: Tüm oyuncuların seviyelerini ve XP'lerini sıfırlamak istiyor musun? Herkes 1. seviyeye döner. Çıkartmaları ve fener kalır. Bu işlem geri alınamaz.
-  wipe_ask_stickers: Tüm oyuncuların çıkartmalarını silmek istiyor musun? Tüm albümler boşaltılır. Seviyeler, XP ve fener kalır. Bu işlem geri alınamaz.
+  wipe_ask_all: Feneri Yanık Tut oyununu herkes için sıfırlamak istiyor musun? Fener 1. seviyeye ve soğuk duruma döner, oyuncuların seviyeleri, XP'leri ve çıkartmaları silinir. Bu işlem geri alınamaz. Oyun mesajı mevcut yerinde kalır.
+  wipe_ask_beacon: Feneri sıfırlamak istiyor musun? 1. seviyeye ve soğuk duruma döner. Oyuncuların seviyeleri, XP'leri ve çıkartmaları korunur. Bu işlem geri alınamaz.
+  wipe_ask_xp: Tüm oyuncuların seviye ve XP'lerini sıfırlamak istiyor musun? Herkes 1. seviyeye döner. Çıkartmaları ve fener korunur. Bu işlem geri alınamaz.
+  wipe_ask_stickers: Tüm oyuncuların çıkartmalarını sıfırlamak istiyor musun? Her albüm boşaltılır. Seviyeler, XP ve fener korunur. Bu işlem geri alınamaz.
   btn_wipe: Her şeyi sıfırla
   btn_wipe_beacon: Feneri sıfırla
   btn_wipe_xp: Seviyeleri ve XP'yi sıfırla
-  btn_wipe_stickers: Çıkartmaları sil
-  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener soğuk olarak yeniden başlatıldı.
-  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye döndü ve soğudu. Oyuncular seviyelerini, XP ve çıkartmalarını korudu.'
-  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener kalmaya devam ediyor."
-  wiped_stickers: "{players} oyuncunun çıkartmaları silindi. Seviyeleri, XP ve fener kalmaya devam ediyor."
-  post_failed: Bot buraya mesaj gönderemedi. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku izinlerine (sabitlemek içinse Mesajları Yönet iznine) ihtiyacı var.
+  btn_wipe_stickers: Çıkartmaları sıfırla
+  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener tekrar soğuk durumdan başlıyor.
+  wiped_beacon: 'Fener sıfırlandı: 1. seviye ve soğuk durum. Oyuncuların seviyeleri, XP''leri ve çıkartmaları korundu.'
+  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener korundu."
+  wiped_stickers: "{players} oyuncunun çıkartmaları sıfırlandı. Seviyeleri, XP'leri ve fener korundu."
+  post_failed: Bot buraya mesaj gönderemedi. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
   alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."
