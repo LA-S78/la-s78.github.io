@@ -50,7 +50,7 @@ import {
   readTheme,
   saveTheme,
   THEME_MODES,
-  brazierPicture,
+  postPicture,
   xpPlace,
   titleFor,
   readiness,
@@ -130,7 +130,7 @@ function beaconEmbed(b, now, site, theme = 'classic') {
     title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
     color: READY_COLOR[ready],
     description: lines.join('\n'),
-    image: { url: `${site}${brazierPicture(theme, state)}` },
+    image: { url: `${site}${postPicture(theme, state)}` },
     footer: { text: say('bot_lantern.footer') },
   };
 }

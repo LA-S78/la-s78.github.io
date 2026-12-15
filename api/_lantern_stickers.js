@@ -40,4 +40,11 @@ export const STICKERS = [
   { id: 'setsumeii', name: 'Setsumeii', player: 'Setsumeii', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'papadoo', name: 'PapaDoo', player: 'DooDeezNutz', rank: 'R3', rarity: 'rare', image: true },
   { id: 'gadmed', name: 'GadMed', player: 'GadMedArch', rank: 'R3', rarity: 'common', image: true },
+  // Added 2026-12-15 (owner)
+  { id: 'dracarys', name: 'Dracarys', player: 'NoShameNoGainDrac', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'maus', name: 'Maus', player: '•ArchaicMaus•', rank: 'R3', rarity: 'common', image: true },
+  { id: 'daggeredwolf', name: 'DaggeredWolf', player: 'Daggeredwolf', rank: 'R2', rarity: 'common', image: true },
+  { id: 'mizushine', name: 'Mizushine', player: 'Mizushine', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'capricorn', name: 'Capricorn', player: '~Capricorn', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'banina', name: 'Banina', player: 'Banina', rank: 'R3', rarity: 'common', image: true },
 ];

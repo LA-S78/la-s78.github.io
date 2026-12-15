@@ -224,7 +224,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    page headed with its rarities), remembered on the device; the profile card above the
    journal, as Discord's.
    *Themes (2026-12-15):* Classic, Christmas and New Year (scene and braziers), by the site's
-   season dates (`js/theme-init.js`) or a Steward's choice, on the page and the message.
+   season dates (`js/theme-init.js`) or a Steward's choice, on the page and the message (the message shows the scene too, its sides cropped).
 7. **L4. Live.** The message posted in WLO's channel.
 
 ## What the owner provides
