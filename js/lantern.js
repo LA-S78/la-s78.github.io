@@ -17,6 +17,9 @@
 //   place is asked for on the first look and after the player's own stokes and claims only).
 // - Embers rise over the brazier, more as it burns brighter; none for people who ask their
 //   device for less motion.
+// - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
+//   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
+//   spare copy can be rerolled from the sticker's own view.
 
 const API = '/api/dashboard';
 const CHECK_MS = 30 * 1000;
@@ -209,6 +212,7 @@ function draw() {
   $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
   drawTheme();
   drawProfile();
+  drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
   tick();
@@ -340,6 +344,15 @@ function drawProfile() {
   $('ln-stat-relights').textContent = String(me.relights || 0);
   $('ln-stat-stickers').textContent = t('stat_of', { n: have, all: d.stickers.length });
   $('ln-stat-shiny').textContent = String(shiny);
+  $('ln-purse-text').textContent = tn('coins', me.coins || 0);
+  const boost = me.boost;
+  $('ln-purse-boost').hidden = !boost;
+  if (boost) {
+    $('ln-purse-boost').textContent = t('purse_boost', {
+      mult: num(boost.mult),
+      when: relative(boost.until),
+    });
+  }
   if (me.place) state.place = me.place;
   const p = state.place;
   $('ln-place').hidden = !p;
@@ -348,6 +361,172 @@ function drawProfile() {
       ? t('place', { place: p.place, of: p.of })
       : t('place_none');
   }
+}
+
+// --- The shop (steps S3b, S4a) ---
+
+const num = (n) => new Intl.NumberFormat(lang()).format(n);
+const boosterName = (id) => t(`booster_${id}`);
+const upgradeName = (id) => t(`hearth_${id}`);
+const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
+
+/** The Hearth's upgrades with their progress, and the boosters, with what the player can do. */
+function drawShop() {
+  const d = state.data;
+  const shop = d.shop;
+  if (!shop) return;
+  const coins = d.me.coins || 0;
+  $('ln-shop-coins').textContent = tn('coins', coins);
+  $('ln-hearth').innerHTML = shop.hearth
+    .map((u) => {
+      const pct = Math.round(u.step * Math.max(1, u.level) * 100);
+      const top = !u.need;
+      const gifts = top
+        ? ''
+        : shop.gifts
+            .map(
+              (n) =>
+                `<button type="button" class="btn ln-give" data-upgrade="${esc(u.id)}" data-amount="${n}"${coins > 0 && !state.busy ? '' : ' disabled'}>${coinsBtn(t('give', { n }))}</button>`,
+            )
+            .join('');
+      return `<li class="ln-upgrade" data-upgrade="${esc(u.id)}">
+        <div class="ln-upgrade-head"><strong>${esc(upgradeName(u.id))}</strong><span class="ln-upgrade-level">${esc(t('hearth_level', { level: u.level, max: shop.max }))}</span></div>
+        <p class="ln-upgrade-effect">${esc(t(`hearth_effect_${u.id}`, { n: pct }))}${u.level ? '' : ` <span class="ln-muted">${esc(t('hearth_from_one'))}</span>`}</p>
+        <div class="ln-upgrade-track" role="progressbar" aria-label="${esc(upgradeName(u.id))}" aria-valuemin="0" aria-valuemax="${top ? 1 : u.need}" aria-valuenow="${top ? 1 : u.into}"><div class="ln-upgrade-fill" style="width:${top ? 100 : Math.round((u.into / u.need) * 100)}%"></div></div>
+        <div class="ln-upgrade-foot"><span>${esc(top ? t('hearth_top') : t('hearth_next', { into: u.into, need: u.need, next: u.level + 1 }))}</span><span class="ln-gifts">${gifts}</span></div>
+      </li>`;
+    })
+    .join('');
+  const boost = d.me.boost;
+  $('ln-boost-on').hidden = !boost;
+  if (boost) {
+    $('ln-boost-on').textContent = t('booster_on', {
+      mult: num(boost.mult),
+      when: relative(boost.until),
+    });
+  }
+  $('ln-market').innerHTML = shop.boosters
+    .map(
+      (b) => `<li class="ln-booster">
+        <div><strong>${esc(boosterName(b.id))}</strong><span class="ln-booster-line">${esc(t('booster_line', { mult: num(b.mult), time: length(b.hours * 3600 * 1000) }))}</span></div>
+        <button type="button" class="btn ln-buy" data-booster="${esc(b.id)}"${!boost && coins >= b.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: b.cost }))}</button>
+      </li>`,
+    )
+    .join('');
+}
+
+/** Coins to a Hearth upgrade. */
+async function give(btn) {
+  const upgrade = btn.dataset.upgrade;
+  const out = await shopAction({
+    action: 'lantern-give',
+    upgrade,
+    amount: Number(btn.dataset.amount),
+  });
+  if (!out) return;
+  const name = upgradeName(upgrade);
+  if (out.result === 'maxed') return say([t('hearth_maxed', { name })], '', 'ln-shop-toast');
+  if (out.result === 'poor') return say([t('no_coins')], 'bad', 'ln-shop-toast');
+  say(
+    [
+      t('gave', { n: out.given, name }),
+      out.levelUp ? t('hearth_up', { name, level: out.levelUp }) : '',
+    ],
+    'ok',
+    'ln-shop-toast',
+  );
+  if (out.levelUp) flare();
+}
+
+/** An Ember Market booster. */
+async function buy(btn) {
+  const id = btn.dataset.booster;
+  const out = await shopAction({ action: 'lantern-buy', booster: id });
+  if (!out) return;
+  if (out.result === 'active') return say([t('boost_active')], '', 'ln-shop-toast');
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  const b = state.data.shop.boosters.find((x) => x.id === id);
+  say(
+    [t('bought', { name: boosterName(id), mult: num(b?.mult || 1), when: relative(out.until) })],
+    'ok',
+    'ln-shop-toast',
+  );
+}
+
+/** A shop request: the answer's result, the page brought up to date (null on failure). */
+async function shopAction(body, where = 'ln-shop-toast') {
+  if (state.busy) return null;
+  state.busy = true;
+  drawShop();
+  try {
+    const { ok, json } = await api('POST', body);
+    if (!ok || !json.beacon) {
+      say([json.error || t('failed')], 'bad', where);
+      return null;
+    }
+    take(json);
+    return json.result || {};
+  } catch {
+    say([t('failed')], 'bad', where);
+    return null;
+  } finally {
+    state.busy = false;
+    if (state.data) drawShop();
+  }
+}
+
+/** Rerolling from the sticker's view: a plain copy, or the Shiny one (for a Shiny). */
+function drawReroll(s, got) {
+  const box = $('ln-reroll');
+  const shop = state.data.shop;
+  const cost = shop?.rerollCost?.[s.rarity];
+  const others = state.data.stickers.some((x) => x.id !== s.id && x.rarity === s.rarity);
+  box.hidden = !(got.n > 1 && cost);
+  if (box.hidden) return;
+  const coins = state.data.me.coins || 0;
+  const plain = got.n - (got.shiny || 0);
+  const btn = (shiny, label) =>
+    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
+  box.innerHTML = `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
+    <div class="ln-reroll-row">${plain > 0 ? btn(false, t('reroll_btn', { cost })) : ''}${got.shiny ? btn(true, t('reroll_shiny_btn', { cost })) : ''}</div>
+    ${coins < cost && others ? `<p class="ln-reroll-note">${esc(t('too_poor', { cost, coins }))}</p>` : ''}`;
+}
+
+async function doReroll(btn) {
+  const id = btn.dataset.id;
+  const before = state.data.me;
+  const out = await shopAction(
+    { action: 'lantern-reroll', sticker: id, shiny: Boolean(btn.dataset.shiny) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  const old = state.data.stickers.find((x) => x.id === id);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+  if (out.result !== 'ok') {
+    inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+  }
+  const s = state.data.stickers.find((x) => x.id === out.sticker);
+  const rarity = `${rarityName(out.rarity)}${out.shiny ? `, ${t('shiny_word')}` : ''}`;
+  say(
+    [
+      t('rerolled', { old: old?.name || id, name: s?.name || out.sticker, rarity, xp: out.xp }),
+      out.duplicate ? t('reroll_was_dupe') : '',
+      out.boost ? t('boosted', { mult: num(out.boost.mult) }) : '',
+      levelUp(before, state.data.me),
+    ],
+    'ok',
+    'ln-inspect-toast',
+  );
+  // The new sticker, in the same view
+  inspect(out.sticker, { fresh: true });
+  document
+    .querySelector(`.ln-slot-btn[data-id="${CSS.escape(out.sticker)}"]`)
+    ?.closest('.ln-slot')
+    ?.classList.add('is-new');
 }
 
 /**
@@ -395,7 +574,7 @@ function setSort(sort) {
   if (state.data) drawAlbum();
 }
 
-function inspect(id) {
+function inspect(id, { fresh = false } = {}) {
   const d = state.data;
   const s = d.stickers.find((x) => x.id === id);
   const got = d.me.stickers?.[id];
@@ -413,14 +592,16 @@ function inspect(id) {
     tn('inspect_have', got.n),
   ];
   if (got.shiny) parts.push(t('shiny_count', { n: got.shiny }));
-  $('ln-inspect-meta').textContent = parts.join(' · ');
-  if (typeof dlg.showModal === 'function') dlg.showModal();
+  $('ln-inspect-meta').textContent = (fresh ? `${t('reroll_new')} · ` : '') + parts.join(' · ');
+  drawReroll(s, got);
+  if (!fresh) say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
 }
 
 // --- Stoke and claim ---
 
-function say(lines, tone = '') {
-  const toast = $('ln-toast');
+function say(lines, tone = '', where = 'ln-toast') {
+  const toast = $(where);
   toast.textContent = lines.filter(Boolean).join(' ');
   toast.dataset.tone = tone;
 }
@@ -453,6 +634,9 @@ async function act(action) {
         say(
           [
             r.relit ? t('you_relit', { xp: r.xp }) : t('you_stoked', { n: r.added, xp: r.xp }),
+            r.flared ? t('flared') : '',
+            r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
+            r.coins ? tn('coins_gained', r.coins) : '',
             r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',
             r.dropped ? t('you_dropped') : '',
             levelUp(before, json.me),
@@ -472,6 +656,7 @@ async function act(action) {
             rarity,
             xp: r.xp,
           }),
+          r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
           levelUp(before, json.me),
         ],
         'ok',
@@ -484,6 +669,7 @@ async function act(action) {
   } finally {
     state.busy = false;
     tick();
+    if (state.data) drawShop(); // its buttons wait while a stoke or claim is on its way
   }
 }
 
@@ -676,7 +862,15 @@ function start() {
     if (btn && !btn.disabled) inspect(btn.dataset.id);
   });
   $('ln-inspect').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) e.currentTarget.close();
+    if (e.target === e.currentTarget) return e.currentTarget.close();
+    const btn = e.target.closest('.ln-reroll-btn');
+    if (btn && !btn.disabled) doReroll(btn);
+  });
+  document.querySelector('.ln-shop').addEventListener('click', (e) => {
+    const g = e.target.closest('.ln-give');
+    if (g && !g.disabled) return give(g);
+    const b = e.target.closest('.ln-buy');
+    if (b && !b.disabled) buy(b);
   });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) return clearTimeout(state.timer);

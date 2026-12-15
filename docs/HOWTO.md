@@ -533,7 +533,7 @@ them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of
 rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
 `COINS` and `REROLL_COST` in `api/_lantern.js`.
 
-**The shop** (🛒 in the album, or `/lantern action:🛒 The shop`): the **Hearth**, three shared
+**The shop** (🛒 in the album, `/lantern action:🛒 The shop`, or on the page under the profile card; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
 upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
 Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
 level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,

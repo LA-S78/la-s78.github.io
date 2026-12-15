@@ -278,8 +278,16 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      (75), 🌙 Long Burn ×2 for 72 h (180); one at a time. Long times because the cooldown is
      shared and can be hours. They multiply stoke, relight and sticker XP (claims, rerolls),
      not a spark round's.
-   Next: S4 the page and Activity (coins, rerolls and the shop there; Ably for smooth sparks
-   and live scores).
+   *S4a, coins and the shop on the page (built):* the page (and so the Activity) shows the
+   player's coins and booster on the profile card, the shop under it (the Hearth's three
+   upgrades with progress and Give 10 / Give 50, the Ember Market's boosters with Buy, each
+   button off when it can't be afforded or a booster burns), and in a sticker's own view,
+   when there's a spare copy, Reroll (and Reroll the Shiny) with its price. Their messages
+   show beside them (the shop's under the shop, a reroll's in the sticker view, which then
+   shows the new sticker). A stoke's message adds the bellows' flare, the booster and the
+   coins earned. Through `/api/dashboard`: `lantern-give`, `lantern-buy`, `lantern-reroll`.
+   Next: S4b spark rounds on the page (Ably for smooth sparks and live scores; page stokes
+   starting rounds).
 
 ## What the owner provides
 

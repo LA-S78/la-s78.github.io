@@ -6,6 +6,10 @@
 //                                        numbers (place=1: also their place in WLO by XP)
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
+//   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
+//   POST { action: 'lantern-buy', booster }   an Ember Market booster
+//   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
+//                                        Shiny copy, for a Shiny)
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
@@ -33,6 +37,8 @@ import {
   MAX_LEVEL,
   readBeacon,
   readPlayer,
+  REROLL_COST,
+  reroll,
   stoke,
   stokesFor,
   RELIGHT_FUEL,
@@ -47,6 +53,35 @@ import {
   THEME_MODES,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
+import {
+  BELLOWS_STEP,
+  BOOSTERS,
+  GIFTS,
+  HEARTH,
+  HEARTH_MAX,
+  LUCKY_STEP,
+  RESERVE_STEP,
+  buyBooster,
+  giveToHearth,
+  hearthLevel,
+  readHearth,
+} from './_lantern_shop.js';
+
+const UPGRADE_STEP = { bellows: BELLOWS_STEP, reserve: RESERVE_STEP, lucky: LUCKY_STEP };
+
+/** The shop as the page shows it: the Hearth's progress, the boosters, the reroll prices. */
+const shopView = (given) => ({
+  hearth: HEARTH.map((u) => ({
+    id: u.id,
+    given: given[u.id] || 0,
+    step: UPGRADE_STEP[u.id],
+    ...hearthLevel(given[u.id]),
+  })),
+  max: HEARTH_MAX,
+  gifts: GIFTS,
+  boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
+  rerollCost: REROLL_COST,
+});
 import { getWaitUntil } from './_after_response.js';
 import { refreshPost } from './_bot_lantern.js';
 import { say } from './_messages.js';
@@ -108,12 +143,13 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing, theme] = await Promise.all([
+  const [{ beacon }, me, stickers, standing, theme, given] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
     currentStickers(),
     place ? xpPlace(uid) : null,
     readTheme({ now }),
+    readHearth(),
   ]);
   return {
     now,
@@ -134,6 +170,8 @@ async function view(
     theme: { ...theme, ...(steward ? { canSet: true } : {}) },
     // The profile card (step R3): their name, the title their level earns, and their numbers
     me: { ...me, name, title: titleFor(me.level), ...(standing ? { place: standing } : {}) },
+    // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
+    shop: shopView(given),
     ...(test ? { test: true } : {}),
   };
 }
@@ -177,6 +215,33 @@ export async function lanternPage(req, res, { session, steward }) {
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
       return answer({ result }, !out.gone);
+    }
+    if (action === 'lantern-give') {
+      const out = await giveToHearth({
+        uid,
+        name,
+        upgrade: String(req.body?.upgrade || ''),
+        amount: Number(req.body?.amount) || 0,
+      });
+      if (out.levelUp) await refreshDiscord(req); // the message lists the Hearth's levels
+      return answer({ result: out });
+    }
+    if (action === 'lantern-buy') {
+      const out = await buyBooster({ uid, booster: String(req.body?.booster || '') });
+      return answer({ result: out.booster ? { ...out, booster: out.booster.id } : out });
+    }
+    if (action === 'lantern-reroll') {
+      const out = await reroll({
+        uid,
+        name,
+        traded: String(req.body?.sticker || ''),
+        shiny: Boolean(req.body?.shiny),
+      });
+      const result =
+        out.result === 'ok'
+          ? { ...out, traded: out.traded?.id, sticker: out.sticker.id, rarity: out.sticker.rarity }
+          : out;
+      return answer({ result }, out.result === 'ok');
     }
     if (action === 'lantern-theme') {
       if (!steward) return res.status(403).json({ error: say('api_lantern.theme_denied') });

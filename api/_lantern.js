@@ -381,6 +381,9 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     stokes: Number(h.stokes) || 0,
     relights: Number(h.relights) || 0,
     coins: Number(h.coins) || 0,
+    // The shop (step S3b): coins given to the Hearth, and an Ember Market booster burning
+    given: Number(h.given) || 0,
+    boost: boostOf(h),
   };
 }
 
@@ -479,6 +482,7 @@ export async function reroll({
     xpTotal: Number(xpTotal),
     coins: Number(coinsNow) || 0,
     cost,
+    boost,
   };
 }
 

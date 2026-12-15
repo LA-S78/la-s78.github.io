@@ -87,6 +87,10 @@ Pick 3 to 5 players, ideally in different time zones.
       Give 10 🪙 to an upgrade: the shop comes back saying so (and when a level is reached,
       the game's message lists the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
       your booster"; the shop won't sell another until it ends.
+- [ ] **The shop on the page:** on `/lantern.html` (and in the Activity), the profile card
+      shows your coins; the shop under it lists the Hearth and the boosters. Give 10 to an
+      upgrade and buy a booster: the shop says so beneath it and the coins go down. Open a
+      sticker you have twice: **Reroll a copy** trades it and shows the new sticker.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

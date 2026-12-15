@@ -1074,3 +1074,207 @@
 .ln-guest-grid {
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
 }
+
+/* Coins on the profile card (step S3), and a booster burning */
+.ln-purse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ln-purse .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-purse-boost {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+.ln-purse-boost[hidden] {
+  display: none;
+}
+
+/* The shop (steps S3b, S4a): the Hearth's shared upgrades and the Ember Market's boosters */
+.ln-shop {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#ln-app .ln-shop-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-headers);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ln-shop-head .ui-ic,
+.ln-shop-part h3 .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-shop-coins {
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+.ln-shop-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .ln-shop-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#ln-app .ln-shop-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 1rem;
+}
+.ln-shop-note {
+  margin: 4px 0 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-hearth,
+.ln-market {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-upgrade,
+.ln-booster {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-upgrade-head,
+.ln-upgrade-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ln-upgrade-level {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+.ln-upgrade-effect {
+  margin: 4px 0 6px;
+  font-size: 0.82rem;
+}
+.ln-muted {
+  color: var(--text-muted);
+}
+.ln-upgrade-track {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--border-color) 70%, transparent);
+}
+.ln-upgrade-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
+}
+.ln-upgrade-foot {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-gifts {
+  display: inline-flex;
+  gap: 6px;
+}
+.ln-give,
+.ln-buy,
+.ln-reroll-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-give .ui-ic,
+.ln-buy .ui-ic,
+.ln-reroll-btn .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+.ln-booster {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ln-booster > div {
+  display: grid;
+  min-width: 0;
+}
+.ln-booster-line {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-boost-on {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+.ln-boost-on[hidden] {
+  display: none;
+}
+
+/* Rerolling a spare copy, in the sticker's view (steps S3a, S4a) */
+.ln-reroll {
+  margin: 6px 0 4px;
+}
+.ln-reroll[hidden] {
+  display: none;
+}
+.ln-reroll-note {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-reroll-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ln-reroll-btn.is-shiny {
+  border-color: color-mix(in srgb, #fde68a 60%, var(--border-color));
+}
