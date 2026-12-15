@@ -1967,75 +1967,79 @@ lantern:
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: "«Поддерживайте огонь в фонаре» — игра WLO. Войдите как участник WLO, чтобы играть."
-  loading: Разжигаем фонарь…
-  load_failed: Не удалось связаться с маяком. Попробуем снова через мгновение.
+  wlo_only: "«Поддерживайте огонь в фонаре» — игра для членов WLO. Войдите как член WLO, чтобы играть."
+  loading: Зажигаем фонарь…
+  load_failed: Не удалось связаться с маяком. Попробуем еще раз через мгновение.
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс блестящего ×2
+  roaring_bonus: Шанс редкого предмета ×2
   oil: "{n}% масла"
   oil_label: Масло
-  burning_for: Горит {time}
-  cold_for: Остыл {time}
-  never_lit: Ни разу не зажигался
+  burning_for: Горит уже {time}
+  cold_for: Остыл {time} назад
+  never_lit: Никогда не зажигался
   stoke_now: Подбросить (+{n}%)
-  relight_now: Зажечь (+{n}%)
+  relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь другого игрока
-  stoke_wait: Следующая подброска {when}
+  stoke_wait: Следующее подбрасывание {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
-  hint_shared: Одна подброска каждые {every}, общая для всех · {chance}% шанс выпадения при подброске
+  hint_shared: Одно подбрасывание каждые {every}, общее для всех · {chance}% шанс выпадения при подбрасывании
   fact_next: Следующий уровень
-  fact_next_top: Макс. уровень
-  fact_next_value_one: через {n} подброску
-  fact_next_value_few: через {n} подброски
-  fact_next_value_other: через {n} подбросок
+  fact_next_top: Максимальный уровень
+  fact_next_value_one: через {n} подбрасывание
+  fact_next_value_few: через {n} подбрасывания
+  fact_next_value_other: через {n} подбрасываний
   fact_cold: Остывает
-  fact_last: Последний подбросивший
+  fact_last: Последний, кто подбросил
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} стикер!"
-  drop_heading_shiny: Блестящий {rarity} стикер!
+  drop_heading: Наклейка {rarity}!
+  drop_heading_shiny: Сияющая наклейка {rarity}!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: С маяка упал стикер. Кто первым заберет, тот его и получит.
+  drop_announce: Из маяка выпала наклейка. Кто первый заберет, тот ее и получит.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
-  you_relit: Вы зажгли маяк. +{xp} ОП
-  beacon_up: Маяк достиг уровня {level}!
-  you_dropped: 'Выпал стикер: заберите его, пока не опередили!'
-  wait_cooldown: Маяк недавно подпитывали. Следующая подброска {when}.
-  wait_twice: 'Вы подпитывали последним: следующая подброска должна быть от кого-то другого (или любого игрока, если маяк остынет).'
-  claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
+  you_relit: Вы снова зажгли маяк. +{xp} ОП
+  beacon_up: Маяк достиг {level} уровня!
+  you_dropped: 'Выпала наклейка: успейте забрать ее, пока это не сделал кто-то другой!'
+  wait_cooldown: Маяк недавно подпитывали. Следующее подбрасывание {when}.
+  wait_twice: 'Вы подпитывали последним: следующее должен сделать кто-то другой (или любой игрок, когда он остынет).'
+  claimed_new: Вы забрали {name} ({rarity})! Новинка в вашем альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
-  shiny_word: Блестящий
-  too_late: 'Слишком поздно: {name} забрал его.'
-  too_late_nobody: 'Слишком поздно: кто-то был быстрее.'
+  shiny_word: Сияющий
+  too_late: 'Уже поздно: {name} успел(а) забрать.'
+  too_late_nobody: 'Уже поздно: кто-то оказался быстрее.'
   level_up: Вы достигли {level} уровня!
-  failed: Не удалось. Пожалуйста, попробуйте еще раз.
+  failed: Что-то пошло не так. Попробуйте еще раз.
   my_level: Ваш уровень
-  my_xp: "{into}/{need} ОП до уровня {next}"
+  my_xp: "{into}/{need} ОП до {next} уровня"
   journal_title: "[{tag}] Полевой журнал · {set}"
-  collected: Собрано {have}/{all} стикеров · {shiny} Блестящих
+  collected: Собрано {have}/{all} наклеек · {shiny} Сияющих
   page_one: Страница I · Офицеры
   page_two: Страница II · Участники
-  sort_label: Сортировать журнал
+  sort_label: Отсортировать журнал
   theme_label: Тема
-  theme_auto: Автоматически (сезоны сайта)
+  theme_auto: Автоматическая (сезоны сайта)
   theme_classic: Классическая
   theme_christmas: Рождественская
   theme_newyear: Новогодняя
-  theme_steward_note: 'Управляющие: меняет страницу и сообщение в Discord для всех.'
+  theme_steward_note: 'Стюарды: меняет страницу и сообщение в Discord для всех.'
   theme_saved: 'Тема установлена: {theme}.'
-  sort_type: По рангу
+  sort_type: По званию
   sort_rarity: По редкости
   page_rarity: Страница {n} · {rarities}
+  guests_title: "[{tag}] Наклейки гостей"
+  guests_count: "{have}/{all}"
+  guests_note: 'Друзья из {tag}: они выпадают из того же огня и учитываются в вашем альбоме.'
+  guest_of: Гость из [{tag}]
   rarity_range: "{from} – {to}"
-  stat_stokes: Подброски
-  stat_relights: Зажигания
-  stat_stickers: Стикеры
-  stat_shiny: Блестящие
+  stat_stokes: Подбрасываний
+  stat_relights: Повторных зажиганий
+  stat_stickers: Наклеек
+  stat_shiny: Сияющих
   stat_of: "{n}/{all}"
-  place: 'Место #{place} из {of} в WLO по ОП'
-  place_none: Подбросьте масла в маяк, чтобы попасть в рейтинг WLO
+  place: 'Ранг #{place} из {of} в WLO по ОП'
+  place_none: Подбросьте масла в маяк, чтобы присоединиться к рейтингу WLO
   title_kindling: Лучина
   title_ember_tender: Хранитель углей
   title_torchbearer: Факелоносец
@@ -2043,22 +2047,22 @@ lantern:
   title_beacon_warden: Страж маяка
   title_lantern_keeper: Хранитель фонаря
   missing: "???"
-  rarity_common: Обычный
-  rarity_uncommon: Необычный
-  rarity_rare: Редкий
-  rarity_epic: Эпический
+  rarity_common: Обычная
+  rarity_uncommon: Необычная
+  rarity_rare: Редкая
+  rarity_epic: Эпическая
   rarity_relic: Реликвия
   owned_count: "×{n}"
-  shiny_count: "{n} Блестящих"
+  shiny_count: "{n} Сияющих"
   inspect_close: Закрыть
   inspect_have_one: У вас {n} копия
   inspect_have_few: У вас {n} копии
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
   test_title: Тестовая панель
-  test_note: 'Только для управляющих на тестовом сайте: меняет тестовую игру для всех пользователей. Не работает на основном сайте.'
-  test_drop: Выронить стикер
-  test_drop_shiny: Выронить блестящий
+  test_note: 'Только для стюардов на тестовом сайте: меняет тестовую игру для всех пользователей на нем. Никогда не применяется на основном сайте.'
+  test_drop: Выронить наклейку
+  test_drop_shiny: Выронить Сияющую наклейку
   test_end_cooldown: Завершить перезарядку
   test_rarity: Рассчитать редкость сейчас
   test_rarity_done: Редкость рассчитана на основе мощи {n} игроков.
@@ -2069,12 +2073,12 @@ lantern:
   test_wipe: Сбросить тестовую игру
   test_wipe_beacon: Сбросить маяк
   test_wipe_xp: Сбросить уровни и ОП
-  test_wipe_stickers: Сбросить стикеры
-  test_wipe_all_confirm: Сбросить тестовую игру для всех? Все альбомы, уровни и ОП на тестовом сайте будут удалены, а маяк вернется на 1 уровень.
-  test_wipe_beacon_confirm: Сбросить тестовый маяк? Он вернется на 1 уровень и остынет. Игроки сохранят свои уровни, ОП и стикеры.
-  test_wipe_xp_confirm: Сбросить уровень и ОП всех тестовых игроков? Их стикеры и состояние маяка сохранятся.
-  test_wipe_stickers_confirm: Сбросить стикеры всех тестовых игроков? Их уровни, ОП и состояние маяка сохранятся.
-  test_done: Тестовое изменение выполнено.
+  test_wipe_stickers: Сбросить наклейки
+  test_wipe_all_confirm: Сбросить тестовую игру для всех? Все альбомы, уровни и ОП на тестовом сайте будут удалены, а маяк вернется на 1-й уровень.
+  test_wipe_beacon_confirm: Сбросить тестовый маяк? Он вернется на 1-й уровень и остынет. Игроки сохранят свои уровни, ОП и наклейки.
+  test_wipe_xp_confirm: Сбросить уровень и ОП каждого тестового игрока? Их наклейки и маяк останутся.
+  test_wipe_stickers_confirm: Сбросить наклейки каждого тестового игрока? Их уровни, ОП и маяк останутся.
+  test_done: Тестовое изменение внесено.
 activity:
   page_title: Discord Портал
   sub_steward: Портал управляющего

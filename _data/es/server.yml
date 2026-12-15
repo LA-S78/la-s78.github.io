@@ -358,57 +358,59 @@ bot_map:
   season_1: Temporada 1
   season_2: Temporada 2
 bot_lantern:
-  title: Mantén la Linterna Encendida · [{tag}]
-  status_ready: "¡Listo para avivar!"
-  status_busy: 'Ardiendo: la próxima avivada se abre {when}.'
-  status_out: "¡El fuego se apagó! Cualquiera puede volver a encenderlo."
+  title: Mantén la linterna encendida · [{tag}]
+  status_ready: "¡Listo para alimentar!"
+  status_busy: 'Ardiendo: la próxima alimentación abre {when}.'
+  status_out: "¡El fuego se ha apagado! Cualquiera puede volver a encenderlo."
   state_roaring: Llama rugiente
-  state_steady: Llama constante
+  state_steady: Llama estable
   state_smoldering: Brasas ardientes
   state_cold: Ceniza fría
   oil: 'Aceite: {bar} {n}%'
-  level_line_shared: Nivel de baliza {level} · una avivada cada {every}, compartido por todos
-  next_level: "{n} avivadas más para el nivel {level}"
-  top_level: 'Nivel máximo: cada avivada cuenta ahora para el récord de WLO'
+  level_line_shared: Nivel de baliza {level} · una alimentación cada {every}, compartida por todos
+  next_level: "{n} alimentaciones más para el nivel {level}"
+  top_level: 'Nivel máximo: cada alimentación ahora cuenta para el récord de WLO'
   cold_at: Se enfría {when}
-  cold_since: Se enfrió {when}. La siguiente avivada lo vuelve a encender.
+  cold_since: Se enfrió {when}. La siguiente alimentación lo vuelve a encender.
   burning_since: Ardiendo desde {when}
-  last: Última avivada por **{name}** {when}
-  roaring_bonus: 'Rugiente: ¡doble probabilidad de Brillante!'
-  drop_fell: "✨ Una pegatina salió de las brasas: ¡**{rarity}**! El primero en reclamarla se la queda."
-  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: ¡**{rarity}**! El primero en reclamarla se la queda."
-  footer: Avívala de vez en cuando para mantenerla encendida. Las pegatinas salen de las brasas.
+  last: Última alimentación por **{name}** {when}
+  roaring_bonus: 'Rugiente: ¡doble probabilidad de brillante!'
+  drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  drop_fell_shiny: "🌟 Una pegatina **brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  footer: Aliméntala de vez en cuando para mantenerla encendida. Las pegatinas salen de las brasas.
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Rara
-  rarity_epic: Épica
+  rarity_rare: Raro
+  rarity_epic: Épico
   rarity_relic: Reliquia
   minutes_one: "{count} minuto"
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
-  stoked: "🔥 Avivaste la baliza: {fuel}% de aceite (+{added}%). +{xp} XP."
+  stoked: "🔥 Alimentaste la baliza: {fuel}% de aceite (+{added}%). +{xp} XP."
   relit: "🔥 Volviste a encender la baliza: {fuel}% de aceite. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente avivada se abre después de {every}, y arde más tiempo."
-  you_dropped: "✨ ¡Cayó una pegatina! Reclámala antes de que alguien más lo haga."
-  next_stoke_shared: 'La siguiente avivada se abre {when}, para alguien más: ¡pasa la antorcha!'
-  wait_cooldown: "⏳ La baliza fue avivada recientemente. La siguiente avivada se abre {when}."
-  wait_twice: "⏳ La avivaste la última vez: la siguiente avivada debe ser de otra persona. Puedes avivar de nuevo después de ellos, o si se enfría."
-  claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
+  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la próxima alimentación abre después de {every}, y arde más tiempo."
+  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
+  next_stoke_shared: 'La próxima alimentación abre {when}, para alguien más: ¡pasa la antorcha!'
+  wait_cooldown: "⏳ La baliza fue alimentada recientemente. La próxima alimentación abre {when}."
+  wait_twice: "⏳ La alimentaste por última vez: la próxima alimentación debe ser de alguien más. Puedes alimentar de nuevo después de ellos, o si se enfría."
+  claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nuevo en tu álbum. +{xp} XP."
   claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"
-  too_late: 'Muy tarde: **{name}** la reclamó {when}.'
-  nothing_to_claim: No hay ninguna pegatina esperando ahora mismo. Aviva la baliza y puede que caiga una.
+  too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
+  nothing_to_claim: No hay pegatinas esperando ahora mismo. Alimenta la baliza y puede que caiga una.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Has coleccionado **{have}/{total}** pegatinas · **{shiny}** Brillante
+    Has coleccionado **{have}/{total}** pegatinas · **{shiny}** Brillantes
   album_missing: "???"
-  album_empty: 'Todavía no tienes pegatinas: aviva la baliza y reclama lo que caiga.'
+  album_empty: 'Aún no hay pegatinas: alimenta la baliza y reclama lo que caiga.'
   book_heading: "[{tag}] Diario de campo · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Brillante"
+  book_subheading: "{name} · {have}/{total} · {shiny} Brillantes"
+  book_guests: "[{tag}] Pegatinas de invitados"
+  album_guests: "🤝 **Invitados de [{tag}]**"
   book_spread: Página {n} de {total}
   btn_book_prev: Atrás
   btn_book_next: Siguiente
@@ -417,26 +419,26 @@ bot_lantern:
   profile_heading: Perfil de linterna de {name} · [{tag}]
   profile_level: Nivel {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Avivadas
+  profile_stokes: Alimentaciones
   profile_relights: Reencendidos
   profile_stickers: Pegatinas
-  profile_shiny: Brillante
-  profile_place: 'Puesto #{place} de {of} en WLO por XP'
-  profile_unplaced: Aviva la baliza para unirte al ranking de WLO
-  profile_title_kindling: Yesca
+  profile_shiny: Brillantes
+  profile_place: 'Rango #{place} de {of} en WLO por XP'
+  profile_unplaced: Alimenta la baliza para unirte al ranking de WLO
+  profile_title_kindling: Astilla
   profile_title_ember_tender: Cuidador de brasas
   profile_title_torchbearer: Portador de antorcha
-  profile_title_flamekeeper: Guardián de llama
-  profile_title_beacon_warden: Custodio de baliza
-  profile_title_lantern_keeper: Guardián de linterna
-  wlo_only: Mantén la Linterna Encendida se juega en el servidor de Discord de WLO.
+  profile_title_flamekeeper: Guardián de la llama
+  profile_title_beacon_warden: Guardián de la baliza
+  profile_title_lantern_keeper: Guardián de la linterna
+  wlo_only: Mantén la linterna encendida se juega en el servidor Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
   post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward lo inicia con /lantern en su canal.'
-  use_channel: 'Mantén la Linterna Encendida se juega en {channel}: usa /lantern allí.'
+  use_channel: 'Mantén la linterna encendida se juega en {channel}: usa /lantern allí.'
   post_recent: 'El juego acaba de publicarse: {link}'
-  posted: El mensaje del juego está ahora en este canal{pinned}. Se eliminó cualquier otro anterior.
-  posted_pinned: ", anclado"
+  posted: El mensaje del juego está en este canal ahora{pinned}. Se eliminó cualquier mensaje anterior.
+  posted_pinned: ", fijado"
   wipe_denied: Solo los Stewards pueden borrar el juego.
   theme_denied: Solo los Stewards pueden cambiar el tema.
   theme_now: El tema de la linterna es **{theme}**.
@@ -447,19 +449,19 @@ bot_lantern:
   theme_classic: Clásico
   theme_christmas: Navidad
   theme_newyear: Año Nuevo
-  wipe_ask_all: "¿Borrar Mantén la Linterna Encendida para todos? La baliza vuelve al nivel 1 y fría, y se borran el nivel, XP y pegatinas de cada jugador. Esto no se puede deshacer. El mensaje del juego permanece donde está."
-  wipe_ask_beacon: "¿Borrar la baliza? Vuelve al nivel 1 y fría. Los jugadores mantienen sus niveles, XP y pegatinas. Esto no se puede deshacer."
+  wipe_ask_all: "¿Borrar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y fría, y el nivel, XP y pegatinas de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego se queda donde está."
+  wipe_ask_beacon: "¿Borrar la baliza? Vuelve al nivel 1 y fría. Los jugadores conservan sus niveles, XP y pegatinas. Esto no se puede deshacer."
   wipe_ask_xp: "¿Borrar el nivel y XP de cada jugador? Todos vuelven al nivel 1. Sus pegatinas y la baliza permanecen. Esto no se puede deshacer."
-  wipe_ask_stickers: "¿Borrar las pegatinas de cada jugador? Se vacían todos los álbumes. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
+  wipe_ask_stickers: "¿Borrar las pegatinas de cada jugador? Cada álbum se vacía. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
   btn_wipe: Borrar todo
   btn_wipe_beacon: Borrar la baliza
   btn_wipe_xp: Borrar niveles y XP
   btn_wipe_stickers: Borrar pegatinas
-  wiped: Borrado. Se limpiaron los álbumes de {players} jugadores, y la baliza comienza de nuevo desde fría.
-  wiped_beacon: 'La baliza fue borrada: vuelve al nivel 1 y fría. Los jugadores mantienen sus niveles, XP y pegatinas.'
-  wiped_xp: Se borraron los niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
-  wiped_stickers: Se borraron las pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
-  post_failed: El bot no pudo publicar aquí. Necesita Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para anclarlo).
+  wiped: Borrado. Los álbumes de {players} jugadores fueron limpiados, y la baliza comienza de nuevo desde frío.
+  wiped_beacon: 'La baliza fue borrada: vuelta al nivel 1 y fría. Los jugadores conservan sus niveles, XP y pegatinas.'
+  wiped_xp: Borrados los niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
+  wiped_stickers: Borradas las pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
+  post_failed: El bot no pudo publicar aquí. Necesita Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."

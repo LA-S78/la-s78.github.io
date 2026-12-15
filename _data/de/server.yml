@@ -360,24 +360,24 @@ bot_map:
 bot_lantern:
   title: Halte die Laterne brennend · [{tag}]
   status_ready: Bereit zum Nachlegen!
-  status_busy: 'Brennt: das nächste Nachlegen ist möglich ab {when}.'
+  status_busy: 'Brennt: das nächste Nachlegen ist möglich {when}.'
   status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
   state_roaring: Lodernde Flamme
   state_steady: Stetige Flamme
-  state_smoldering: Glimmende Glut
+  state_smoldering: Glühende Asche
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line_shared: Beacons-Level {level} · einmal nachlegen alle {every}, gemeinsam für alle
-  next_level: "{n} weitere Nachlegevorgänge bis Level {level}"
-  top_level: 'Höchstlevel: jedes Nachlegen zählt jetzt für den Rekord des WLO'
-  cold_at: Erlischt am {when}
-  cold_since: Erloschen am {when}. Das nächste Nachlegen entfacht es neu.
+  level_line_shared: Leuchtfeuer-Level {level} · einmal nachlegen alle {every}, geteilt mit allen
+  next_level: "{n} weiteres Nachlegen bis Level {level}"
+  top_level: 'Höchster Level: jedes Nachlegen zählt jetzt zum WLO-Rekord'
+  cold_at: Erlischt {when}
+  cold_since: Erloschen {when}. Das nächste Nachlegen zündet es wieder an.
   burning_since: Brennt seit {when}
-  last: Zuletzt nachgelegt von **{name}** am {when}
-  roaring_bonus: 'Lodernd: doppelte Shiny-Wahrscheinlichkeit!'
-  drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn als Erster beansprucht, behält ihn."
-  drop_fell_shiny: "🌟 Ein **Shiny**-Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn als Erster beansprucht, behält ihn."
-  footer: Lege ab und zu nach, damit es weiterbrennt. Sticker fallen aus der Glut.
+  last: Zuletzt angezündet von **{name}** {when}
+  roaring_bonus: 'Lodernd: doppelte Shiny-Chance!'
+  drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  drop_fell_shiny: "🌟 Ein **Shiny**-Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
+  footer: Lege ab und zu nach, damit sie brennt. Sticker fallen aus der Glut.
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -387,28 +387,30 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast die Flamme genährt: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast die Flamme neu entfacht: {fuel}% Öl. +{xp} XP."
-  beacon_up_shared: "🎉 Der Beacon hat Level {level} erreicht: das nächste Nachlegen ist nach {every} möglich und er brennt länger."
+  stoked: "🔥 Du hast das Leuchtfeuer befeuert: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Leuchtfeuer wieder angezündet: {fuel}% Öl. +{xp} XP."
+  beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: das nächste Nachlegen ist nach {every} möglich und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Das nächste Nachlegen ist um {when} für jemand anderen möglich: gib die Fackel weiter!'
-  wait_cooldown: "⏳ Der Beacon wurde kürzlich genährt. Das nächste Nachlegen ist um {when} möglich."
-  wait_twice: "⏳ Du hast zuletzt genährt: jetzt ist jemand anderes an der Reihe. Du kannst danach wieder nachlegen oder wenn die Flamme erloschen ist."
+  next_stoke_shared: 'Das nächste Nachlegen ist möglich {when}, für jemand anderen: gib die Fackel weiter!'
+  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich befeuert. Das nächste Nachlegen ist möglich {when}."
+  wait_twice: "⏳ Du hast zuletzt nachgelegt: das nächste Mal muss jemand anderes dran sein. Du kannst wieder nachlegen, nachdem jemand anderes es getan hat oder wenn es erlischt."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Shiny"
-  too_late: 'Zu spät: **{name}** hat ihn um {when} beansprucht.'
-  nothing_to_claim: Es wartet gerade kein Sticker. Lege nach und vielleicht fällt einer heraus.
+  too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
+  nothing_to_claim: Es wartet gerade kein Sticker. Befeuere das Leuchtfeuer und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldjournal · [{tag}] {set}"
+  album_title: "{name}s Feldeinträge · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    **{have}/{total}** Sticker gesammelt · **{shiny}** Shiny
+    Gesammelt **{have}/{total}** Sticker · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Noch keine Sticker: lege nach und beanspruche, was herausfällt.'
-  book_heading: "[{tag}] Feldjournal · {set}"
+  album_empty: 'Noch keine Sticker: befeuere das Leuchtfeuer und beanspruche, was herausfällt.'
+  book_heading: "[{tag}] Feldeinträge · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_guests: "[{tag}] Gast-Sticker"
+  album_guests: "🤝 **Gäste von [{tag}]**"
   book_spread: Seite {n} von {total}
   btn_book_prev: Zurück
   btn_book_next: Weiter
@@ -417,49 +419,49 @@ bot_lantern:
   profile_heading: "{name}s Laternenprofil · [{tag}]"
   profile_level: Level {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Nachlegevorgänge
-  profile_relights: Neu entfacht
+  profile_stokes: Nachgelegt
+  profile_relights: Wieder angezündet
   profile_stickers: Sticker
   profile_shiny: Shiny
-  profile_place: 'Rang #{place} von {of} im WLO nach XP'
-  profile_unplaced: Lege nach, um in der WLO-Rangliste zu erscheinen
-  profile_title_kindling: Zunder
-  profile_title_ember_tender: Glutpfleger
+  profile_place: 'Rang #{place} von {of} in WLO nach XP'
+  profile_unplaced: Befeuere das Leuchtfeuer, um am WLO-Ranking teilzunehmen
+  profile_title_kindling: Anzündholz
+  profile_title_ember_tender: Gluthüter
   profile_title_torchbearer: Fackelträger
-  profile_title_flamekeeper: Flammenhüter
-  profile_title_beacon_warden: Beacon-Wächter
+  profile_title_flamekeeper: Flammenwächter
+  profile_title_beacon_warden: Leuchtfeuerwart
   profile_title_lantern_keeper: Laternenhüter
-  wlo_only: "„Halte die Laterne brennend“ wird auf dem Discord-Server des WLO gespielt."
+  wlo_only: Halte die Laterne brennend wird auf dem WLO Discord-Server gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Etwas ist mit dem Beacon schiefgelaufen. Versuche es in einem Moment erneut.
-  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder Steward startet es mit /lantern im entsprechenden Kanal.'
-  use_channel: "„Halte die Laterne brennend“ wird in {channel} gespielt: nutze /lantern dort."
+  failed: Etwas ist mit dem Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
+  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder Steward startet es mit /lantern in seinem Kanal.'
+  use_channel: 'Halte die Laterne brennend wird in {channel} gespielt: nutze /lantern dort.'
   post_recent: 'Das Spiel wurde gerade gepostet: {link}'
-  posted: Die Nachricht zum Spiel befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
+  posted: Die Nachricht des Spiels befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
   theme_denied: Nur Stewards können das Thema ändern.
-  theme_now: Das Thema der Laterne ist **{theme}**.
-  theme_set: 'Thema festgelegt: **{theme}**. Die Spielnachricht ändert sich in Kürze.'
+  theme_now: Das Laternen-Thema ist **{theme}**.
+  theme_set: 'Thema gesetzt: **{theme}**. Die Nachricht des Spiels ändert sich in einem Moment.'
   theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den saisonalen Daten der Seite, Klassisch den Rest des Jahres.'
-  theme_fixed_note: 'Von einem Steward gewählt: es bleibt, bis jemand ein anderes Thema wählt oder „Automatisch“ einstellt.'
+  theme_fixed_note: 'Von einem Steward gewählt: es bleibt, bis jemand anderes ein neues Thema wählt oder Automatisch.'
   theme_auto: Automatisch
   theme_classic: Klassisch
   theme_christmas: Weihnachten
   theme_newyear: Neujahr
-  wipe_ask_all: "„Halte die Laterne brennend“ für alle zurücksetzen? Der Beacon fällt auf Level 1 und „kalt“ zurück, und das Level, die XP und die Sticker jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt, wo sie ist."
-  wipe_ask_beacon: Beacon zurücksetzen? Er fällt auf Level 1 und „kalt“ zurück. Spieler behalten ihre Level, XP und Sticker. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_xp: Level und XP jedes Spielers zurücksetzen? Jeder fällt auf Level 1 zurück. Sticker und der Beacon bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_stickers: Alle Sticker der Spieler löschen? Jedes Album wird geleert. Level, XP und der Beacon bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_all: Halte die Laterne brennend für alle zurücksetzen? Das Leuchtfeuer kehrt auf Level 1 zurück und ist kalt, und das Level, die XP und die Sticker jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist.
+  wipe_ask_beacon: Leuchtfeuer zurücksetzen? Es kehrt auf Level 1 zurück und ist kalt. Spieler behalten ihre Level, XP und Sticker. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_xp: Level und XP aller Spieler löschen? Jeder kehrt auf Level 1 zurück. Ihre Sticker und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_stickers: Alle Sticker der Spieler löschen? Jedes Album wird geleert. Ihre Level, XP und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
   btn_wipe: Alles zurücksetzen
-  btn_wipe_beacon: Beacon zurücksetzen
-  btn_wipe_xp: Level und XP zurücksetzen
-  btn_wipe_stickers: Sticker zurücksetzen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und der Beacon startet wieder bei „kalt“.
-  wiped_beacon: 'Der Beacon wurde zurückgesetzt: zurück auf Level 1 und „kalt“. Spieler behalten ihre Level, XP und Sticker.'
-  wiped_xp: Level und XP von {players} Spielern wurden zurückgesetzt. Sticker und Beacon bleiben erhalten.
-  wiped_stickers: Sticker von {players} Spielern wurden gelöscht. Level, XP und Beacon bleiben erhalten.
-  post_failed: Der Bot konnte hier nichts posten. Er benötigt die Berechtigungen „Kanal ansehen“, „Nachrichten senden“, „Links einbetten“ und „Nachrichtenverlauf lesen“ (sowie „Nachrichten verwalten“, um sie anzupinnen).
+  btn_wipe_beacon: Leuchtfeuer zurücksetzen
+  btn_wipe_xp: Level und XP löschen
+  btn_wipe_stickers: Sticker löschen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden geleert und das Leuchtfeuer startet wieder kalt.
+  wiped_beacon: 'Das Leuchtfeuer wurde zurückgesetzt: zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Sticker.'
+  wiped_xp: "{players} Level und XP der Spieler gelöscht. Ihre Sticker und das Leuchtfeuer bleiben erhalten."
+  wiped_stickers: "{players} Sticker der Spieler gelöscht. Ihre Level, XP und das Leuchtfeuer bleiben erhalten."
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt Kanal anzeigen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um es anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."

@@ -1945,43 +1945,43 @@ season_pauses:
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 lantern:
   page_title: Maintenir la Lanterne allumée
-  ribbon: "[{tag}] {set} · Niveau de balise {level}"
+  ribbon: "[{tag}] {set} · Niveau de la balise {level}"
   sign_in_needed: Connectez-vous avec Discord pour jouer.
-  sign_in: Se connecter avec Discord
-  wlo_only: Maintenir la Lanterne allumée est un jeu WLO. Connectez-vous en tant que membre WLO pour jouer.
+  sign_in: Connexion avec Discord
+  wlo_only: Maintenir la Lanterne allumée est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer.
   loading: Allumage de la lanterne…
-  load_failed: La balise n'a pas pu être atteinte. Nouvelle tentative sous peu.
+  load_failed: La balise est inaccessible. Nouvelle tentative imminente.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Braises fumantes
-  state_cold: Cendre froide
-  roaring_bonus: Chances de brillant ×2
+  state_smoldering: Braises ardentes
+  state_cold: Cendres froides
+  roaring_bonus: Chances de Brillant ×2
   oil: "{n}% huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}
-  cold_for: Froid depuis {time}
-  never_lit: Jamais allumé
+  cold_for: Éteinte depuis {time}
+  never_lit: Jamais allumée
   stoke_now: Alimenter (+{n}%)
   relight_now: Rallumer (+{n}%)
-  stoke_others: C'est au tour de quelqu'un d'autre
+  stoke_others: Au tour de quelqu'un d'autre
   stoke_wait: Prochaine alimentation {when}
   brazier_label: 'Le brasero : {state}, {n}% huile. Appuyez pour alimenter.'
-  hint_shared: Une alimentation toutes les {every}, partagée par tous · {chance}% de chance de butin par alimentation
+  hint_shared: Une alimentation toutes les {every}, partagée par tous · {chance}% de chance de drop par alimentation
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
   fact_next_value_one: dans {n} alimentation
   fact_next_value_other: dans {n} alimentations
-  fact_cold: Devient froid
+  fact_cold: Devient froide
   fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"
-  drop_heading: Autocollant {rarity} !
-  drop_heading_shiny: Autocollant {rarity} brillant !
+  drop_heading: Sticker {rarity} !
+  drop_heading_shiny: Sticker {rarity} Brillant !
   drop_claim: Appuyez pour réclamer
-  drop_announce: Un autocollant est tombé de la balise. Le premier à le réclamer le garde.
+  drop_announce: Un sticker est tombé de la balise. Le premier à le réclamer le garde.
   you_stoked: Vous avez ajouté {n}% d'huile. +{xp} XP
   you_relit: Vous avez rallumé la balise. +{xp} XP
   beacon_up: La balise a atteint le niveau {level} !
-  you_dropped: 'Un autocollant est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
+  you_dropped: 'Un sticker est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
   wait_cooldown: La balise a été alimentée récemment. Prochaine alimentation {when}.
   wait_twice: 'Vous l''avez alimentée en dernier : la prochaine alimentation doit être celle de quelqu''un d''autre (ou de n''importe qui une fois qu''elle est froide).'
   claimed_new: Vous avez réclamé {name} ({rarity}) ! Nouveau dans votre album. +{xp} XP
@@ -1990,11 +1990,11 @@ lantern:
   too_late: 'Trop tard : {name} l''a réclamé.'
   too_late_nobody: 'Trop tard : quelqu''un a été plus rapide.'
   level_up: Vous avez atteint le niveau {level} !
-  failed: Cela n'a pas fonctionné. Veuillez réessayer.
+  failed: Une erreur est survenue. Veuillez réessayer.
   my_level: Votre niveau
   my_xp: "{into}/{need} XP pour le niveau {next}"
-  journal_title: "[{tag}] Journal de terrain · {set}"
-  collected: Autocollants collectés {have}/{all} · {shiny} Brillant
+  journal_title: "[{tag}] Journal de bord · {set}"
+  collected: Collecté {have}/{all} stickers · {shiny} Brillant
   page_one: Page I · Officiers
   page_two: Page II · Membres
   sort_label: Trier le journal
@@ -2003,24 +2003,28 @@ lantern:
   theme_classic: Classique
   theme_christmas: Noël
   theme_newyear: Nouvel An
-  theme_steward_note: 'Intendants : change la page et le message Discord pour tout le monde.'
+  theme_steward_note: 'Intendants : modifie la page et le message Discord pour tout le monde.'
   theme_saved: 'Thème défini : {theme}.'
   sort_type: Par rang
   sort_rarity: Par rareté
   page_rarity: Page {n} · {rarities}
+  guests_title: "[{tag}] Stickers invités"
+  guests_count: "{have}/{all}"
+  guests_note: 'Amis de {tag} : ils tombent du même feu et comptent pour votre album.'
+  guest_of: Invité de [{tag}]
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentations
   stat_relights: Rallumages
-  stat_stickers: Autocollants
+  stat_stickers: Stickers
   stat_shiny: Brillant
   stat_of: "{n}/{all}"
   place: 'Rang #{place} sur {of} dans WLO par XP'
-  place_none: Alimentez la balise pour rejoindre le classement WLO
+  place_none: Alimentez la balise pour rejoindre le classement de WLO
   title_kindling: Petit bois
   title_ember_tender: Gardien de braise
   title_torchbearer: Porteur de flambeau
   title_flamekeeper: Gardien de flamme
-  title_beacon_warden: Gardien de balise
+  title_beacon_warden: Surveillant de balise
   title_lantern_keeper: Gardien de lanterne
   missing: "???"
   rarity_common: Commun
@@ -2035,25 +2039,25 @@ lantern:
   inspect_have_other: Vous avez {n} exemplaires
   rank_r5: Chef d'alliance (R5)
   test_title: Panneau de test
-  test_note: 'Intendants sur le site de test uniquement : change le jeu de test pour tout le monde. Jamais sur le site en direct.'
-  test_drop: Lâcher un autocollant
-  test_drop_shiny: Lâcher un Brillant
+  test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde dessus. Jamais sur le site public.'
+  test_drop: Faire tomber un sticker
+  test_drop_shiny: Faire tomber un Brillant
   test_end_cooldown: Terminer le temps de recharge
   test_rarity: Calculer les raretés maintenant
   test_rarity_done: Raretés calculées à partir de la puissance de {n} joueurs.
-  test_rarity_none: 'Le tracker n''a pas répondu : les raretés sont inchangées.'
+  test_rarity_none: 'Le tracker n''a pas répondu : les raretés restent inchangées.'
   test_oil: Huile {n}%
   test_level_down: Niveau de balise −1
   test_level_up: Niveau de balise +1
   test_wipe: Réinitialiser le jeu de test
   test_wipe_beacon: Réinitialiser la balise
-  test_wipe_xp: Réinitialiser niveaux et XP
-  test_wipe_stickers: Réinitialiser les autocollants
-  test_wipe_all_confirm: Réinitialiser le jeu de test pour tout le monde ? Tous les albums, niveaux et XP sur le site de test seront effacés, et la balise reviendra au niveau 1.
-  test_wipe_beacon_confirm: Réinitialiser la balise de test ? Elle revient au niveau 1 et à froid. Les joueurs conservent leurs niveaux, XP et autocollants.
-  test_wipe_xp_confirm: Réinitialiser le niveau et l'XP de chaque joueur test ? Leurs autocollants et la balise restent.
-  test_wipe_stickers_confirm: Réinitialiser les autocollants de chaque joueur test ? Leurs niveaux, XP et la balise restent.
-  test_done: Modification de test effectuée.
+  test_wipe_xp: Réinitialiser les niveaux et l'XP
+  test_wipe_stickers: Réinitialiser les stickers
+  test_wipe_all_confirm: Réinitialiser le jeu de test pour tout le monde ? Tous les albums, niveaux et XP sur le site de test seront effacés, et la balise retournera au niveau 1.
+  test_wipe_beacon_confirm: Réinitialiser la balise de test ? Elle retourne au niveau 1 et à l'état froid. Les joueurs conservent leurs niveaux, XP et stickers.
+  test_wipe_xp_confirm: Réinitialiser le niveau et l'XP de chaque joueur test ? Leurs stickers et la balise restent.
+  test_wipe_stickers_confirm: Réinitialiser les stickers de chaque joueur test ? Leurs niveaux, XP et la balise restent.
+  test_done: Modifications de test effectuées.
 activity:
   page_title: Portail Discord
   sub_steward: Portail Intendant
