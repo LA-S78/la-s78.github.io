@@ -5,7 +5,9 @@
 //   id      the picture's name and the album's key (never change it once players hold it)
 //   name    as shown
 //   player  their name in the game, exactly (owner, 2026-12-14: names were matched by hand
-//           against the tracker's WLO list, as for migration): rarity and rank follow it
+//           against the tracker's WLO list, as for migration): rarity and rank follow it; the
+//           first time it's found, the player's in-game ID is kept in the store (private,
+//           never here) and they're followed by ID from then on, through renames
 //   rank    R1–R5 (R5: the crown): the sticker's type; kept up to date from the game daily
 //   rarity  common | uncommon | rare | epic | relic: how often it drops and what it's worth;
 //           follows might, daily (api/_lantern_rarity.js); this one is only the fallback
@@ -101,6 +103,12 @@ export const STICKERS = [
   { id: 'raven', name: 'RA-veN', player: 'RA-veN', rank: 'R2', rarity: 'common', image: true },
   { id: 'ruva', name: 'Ruva', player: 'RuvArch', rank: 'R3', rarity: 'common', image: true },
   { id: 'shaun', name: 'Shaun', player: 'Shaun073', rank: 'R2', rarity: 'common', image: true },
+  { id: 'thunderking', name: 'ThunderKing', player: 'ThunderKingArch', rank: 'R3', rarity: 'common', image: true },
+  // Matched by the beer mugs (no WLO name holds "mergiuu"): for the owner to confirm
+  { id: 'justmergiuu', name: 'Justmergiuu', player: 'TwoMorebeersss', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'grimm', name: 'GRiMM', player: 'GRiMM', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'reapertfw', name: 'Reapertfw', player: 'Reapertfw2', rank: 'R2', rarity: 'uncommon', image: true },
+  { id: 'bonjourwarrior', name: 'BonjourWarrior', player: 'bonjourwarriorArch', rank: 'R3', rarity: 'common', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },

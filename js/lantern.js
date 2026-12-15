@@ -715,8 +715,16 @@ async function test(btn) {
     const r = json.result || {};
     if (what === 'rarity') {
       const n = Object.keys(r.rarity?.might || {}).length;
+      const unlinked = r.rarity?.unlinked || [];
       say(
-        [r.rarity ? t('test_rarity_done', { n }) : t('test_rarity_none')],
+        r.rarity
+          ? [
+              t('test_rarity_done', { n }),
+              ...(unlinked.length
+                ? [t('test_rarity_unlinked', { names: unlinked.join(', ') })]
+                : []),
+            ]
+          : [t('test_rarity_none')],
         r.rarity ? 'ok' : 'bad',
       );
     } else say([t('test_done')], 'ok');

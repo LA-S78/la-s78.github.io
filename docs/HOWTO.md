@@ -520,8 +520,12 @@ full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 The cooldown is shared: after a stoke, nobody stokes until it ends, and then it must be someone
 else (anyone can relight a cold beacon). Stickers' rarity follows each player's might, worked
 out once a day from the tracker, as is their type (in-game rank). Each sticker names its
-player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
-fix a renamed player, ask Claude to compare against WLO's list on the tracker.
+player's in-game name (`player` in `api/_lantern_stickers.js`), used only to find them the
+first time: the daily job then remembers their player ID (privately, in the game's store,
+never in the repo or on a page) and follows that, so **a rename no longer needs a fix**, and
+neither does a move to another alliance the job reads. To add a sticker, ask Claude to compare
+against WLO's list on the tracker. Steward Tools' "Work out rarities now" lists any sticker
+whose player it can't find yet (a wrong name, or not in these alliances).
 A player from **another server** can have a sticker too: they go on a page of their own,
 "Guests from afar", which doesn't say where they're from. Give Claude their in-game name and
 server (and alliance, if you know it) so their rarity can follow their might.

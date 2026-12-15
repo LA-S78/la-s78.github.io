@@ -2146,6 +2146,7 @@ lantern:
   test_rarity: "Work out rarities now"
   test_rarity_done: "Rarities worked out from {n} players' might."
   test_rarity_none: "The tracker didn't answer: rarities are unchanged."
+  test_rarity_unlinked: "Not found in the game yet (renamed, or not in these alliances?): {names}"
   test_oil: "Oil {n}%"
   test_level_down: "Beacon level −1"
   test_level_up: "Beacon level +1"

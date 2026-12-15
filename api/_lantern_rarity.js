@@ -2,11 +2,17 @@
 // Keep the Lantern Lit: the stickers' rarity follows the players' might (owner, 2026-12-14).
 //
 // Once a day, by whoever plays first, the set is ranked by might, read from the tracker's
-// WLO member list (one request, matched by in-game name: no player IDs are kept): the top 10%
+// WLO member list (one request): the top 10%
 // are Relic, the next 15% Epic, then 25% Rare, 25% Uncommon, and the rest Common (at least one
 // Relic). Each sticker's type, its player's in-game rank (R1–R5), is kept up to date the
 // same way. A player the tracker doesn't list keeps the rarity and rank they had (else the
 // set file's).
+// Each sticker is linked to its player's in-game ID (owner, 2026-12-15: "every sticker is
+// linked to an in game ID ... This allows stickers to be updated"): the set file names the
+// player, and the first time that name is found in a list, their ID is kept in the store
+// (`uids`, never in the repo: player IDs stay private). From then on the player is found by
+// ID, in their own list or any other the job reads, so a rename or a move between those
+// alliances doesn't lose them.
 // Saved in the store (`rarity`); everything that shows or rolls a sticker reads it from there
 // (api/_lantern.js withRarities).
 //
@@ -28,18 +34,32 @@ const BANDS = [
 ];
 
 /**
- * Rarities by might (pure): { rarity: { id: rarity }, might: { id: might }, rank: { id: 'R4' } }
- * for the stickers whose player is in `members` ([{ name, power, rank }], or by alliance tag:
- * { WLO: [...], PHNX: [...] }, each sticker looked up in its own alliance's list); the others
- * aren't in the result. `rank` (the sticker's type) is the in-game rank, where the tracker
- * gives one. Guests are ranked with everyone, by might.
+ * Rarities by might (pure): { rarity: { id: rarity }, might: { id: might }, rank: { id: 'R4' },
+ * uid: { id: player ID } } for the stickers whose player is in `members` ([{ uid, name, power,
+ * rank }], or by list: { WLO: [...], PHNX: [...], '80:7TH': [...] }); the others aren't in the
+ * result. A sticker with a known ID (`uids`: { id: player ID }) is found by it, in its own list
+ * first, then in any other; one without, by its player's name in its own list only.
+ * `rank` (the sticker's type) is the in-game rank, where the tracker gives one. Guests are
+ * ranked with everyone, by might.
  */
-export function raritiesByMight(stickers, members, findMember) {
+export function raritiesByMight(stickers, members, findMember, uids = {}) {
   const ranked = [];
   const rank = {};
+  const uid = {};
+  const lists = Array.isArray(members) ? [members] : Object.values(members || {});
   for (const s of stickers) {
     const list = Array.isArray(members) ? members : members?.[memberList(s)] || [];
-    const m = findMember(s.player || s.name, list);
+    const known = uids[s.id] ? String(uids[s.id]) : '';
+    const byName = () => findMember(s.player || s.name, list);
+    // A known ID wins; a name only counts for a list without IDs (or before the ID is learnt),
+    // so someone else taking an old name never inherits the sticker
+    const m = known
+      ? [list, ...lists].reduce(
+          (hit, l) => hit || l.find((x) => x.uid != null && String(x.uid) === known),
+          null,
+        ) || ((hit) => (hit && hit.uid == null ? hit : null))(byName())
+      : byName();
+    if (m?.uid) uid[s.id] = String(m.uid);
     if (m && Number(m.power) > 0) ranked.push({ id: s.id, might: Number(m.power) });
     const r = /\bR([1-5])\b/.exec(String(m?.rank || ''));
     if (r) rank[s.id] = `R${r[1]}`;
@@ -61,7 +81,7 @@ export function raritiesByMight(stickers, members, findMember) {
     rarity[r.id] = band;
     might[r.id] = r.might;
   });
-  return { rarity, might, rank };
+  return { rarity, might, rank, uid };
 }
 
 /**
@@ -109,7 +129,14 @@ export async function refreshRarities({
     if (Array.isArray(lists[i]) && lists[i].length) members[tag] = lists[i];
   });
   if (!members[LANTERN_SET.alliance]) return null; // tried again in an hour
-  const found = raritiesByMight(STICKERS, members, findMember);
+  // The players' IDs learnt so far (private, in the store only)
+  const [flat] = await store([['HGETALL', `${p}uids`]], { env });
+  const uids = {};
+  if (Array.isArray(flat)) for (let i = 0; i < flat.length; i += 2) uids[flat[i]] = flat[i + 1];
+  else Object.assign(uids, flat || {});
+  const found = raritiesByMight(STICKERS, members, findMember, uids);
+  const learnt = Object.entries(found.uid).filter(([id, u]) => uids[id] !== u);
+  if (learnt.length) await store([['HSET', `${p}uids`, ...learnt.flat()]], { env });
   // Players the tracker doesn't list keep yesterday's rarity (else the set file's)
   const kept = withRarities(raw);
   const rarity = {};
@@ -122,7 +149,9 @@ export async function refreshRarities({
   }
   const saved = { at: now, rarity, might, rank };
   await store([['SET', `${p}rarity`, JSON.stringify(saved)]], { env });
-  return saved;
+  // For the Stewards' test panel: the stickers whose player wasn't found (names, never IDs)
+  const unlinked = STICKERS.filter((s) => !found.uid[s.id]).map((s) => s.name);
+  return { ...saved, unlinked };
 }
 
 /** Today's rarities, if a day old: after the answer where Vercel allows. */

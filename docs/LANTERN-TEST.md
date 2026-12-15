@@ -110,7 +110,7 @@ Pick 3 to 5 players, ideally in different time zones.
 
 ## 4. Before the start (L4)
 
-- [ ] Each sticker's `player` (its in-game name, in `api/_lantern_stickers.js`) is still right:
-      if someone renames, update it, or they keep their last rarity and rank. JJosh's picture added.
+- [ ] Steward Tools → "Work out rarities now" on dev: no "Not found in the game yet" line (every
+      sticker is linked to a player ID; renames are then followed by ID). JJosh's picture added.
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).

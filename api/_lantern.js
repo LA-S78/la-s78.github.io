@@ -39,6 +39,8 @@
 //              stokes, relights (how many of each, since 2026-12-14: the profile card), coins
 //   post       JSON { channel, message }: the game's message in Discord
 //   rarity-job set while the rarities are being worked out (an hour at most)
+//   uids       hash { sticker: player's in-game ID }, learnt by the rarity job (private: never
+//              in the repo or sent to a page); kept by every wipe
 //   copied     set for a day once today's copy of the albums is in the Gist (step L3)
 //
 // The albums are copied to the Gist once a day (lantern-albums.json: the latest copy and the
