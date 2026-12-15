@@ -407,6 +407,7 @@ bot_lantern:
   btn_claim: "Claim"
   btn_album: "My album"
   btn_page: "Open the journal"
+  btn_refresh: "Refresh"
   rarity_common: "Common"
   rarity_uncommon: "Uncommon"
   rarity_rare: "Rare"

@@ -177,6 +177,16 @@ const gameMessage = (b, now, site, theme) =>
       url: `${site}/lantern.html`,
       label: say('bot_lantern.btn_page'),
     });
+    // Refresh (owner, 2026-12-15): anyone can bring the message up to date at once (its colour,
+    // status line and picture), without waiting for the 5-minute check. Five buttons at most
+    // in a row: Stoke, Claim, My album, Open the journal and this.
+    rows[0].components.push({
+      type: 2,
+      style: 2,
+      custom_id: 'lantern:refresh',
+      emoji: { name: '🔄' },
+      label: say('bot_lantern.btn_refresh'),
+    });
     return { embeds: [beaconEmbed(b, now, site, theme)], components: rows };
   });
 
@@ -269,6 +279,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
+    if (action === 'refresh') return await doRefresh(ctx, { site });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -284,6 +295,31 @@ export async function handleLanternButton(ctx) {
     console.error('Lantern:', err);
     return sendEphemeralMessage(res, say('bot_lantern.failed'));
   }
+}
+
+/**
+ * 🔄 under the game's message: that message redrawn in place from the beacon as it is now
+ * (Discord's own edit of the message pressed, so no extra request), and remembered as shown
+ * so the 5-minute check doesn't draw it again. Pressed on an old copy of the message, the
+ * current one is refreshed instead and the old one left alone.
+ */
+async function doRefresh(ctx, { site }) {
+  const now = Date.now();
+  const [{ beacon }, theme, post] = await Promise.all([
+    readBeacon(),
+    readTheme({ now }),
+    readPost(),
+  ]);
+  const pressed = ctx.interaction?.message?.id;
+  if (post?.message && pressed && pressed !== post.message) {
+    await afterAnswer(() => refreshPost(site));
+    return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
+  }
+  await saveShown(shownAs(beacon, now, theme.id));
+  return ctx.res.status(200).json({
+    type: InteractionResponseType.UPDATE_MESSAGE,
+    data: gameMessage(beacon, now, site, theme.id),
+  });
 }
 
 async function doStoke(ctx, { uid, name, site }) {
