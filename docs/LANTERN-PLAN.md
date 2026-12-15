@@ -234,31 +234,26 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    the embers!"). Buttons can sit above the picture only in Discord's newer message layout
    (Components V2), and a message can't go back from it, so each round is its own message
    under the game's, ending as the results.
-   *S1, the layout test (built):* `/lantern action:sparktest` (Stewards, live, as Discord
-   sends presses there) posts three spacings of a 5×4 emoji grid, each under a row of 5 🏮;
-   ▶ Run makes sparks rise a row every 2 s for 12 steps (edited in place after the answer,
-   through the press's token; `api/interactions.js` may run 60 s for it), and a 🏮 says
-   privately whether a spark was in that column's top row then. Nothing is saved
-   (`api/_lantern_sparks.js`). The owner checks phones and computers and picks a spacing.
-   *S1b, the picture test (built):* the owner asked for the game over the beacon's picture,
-   as the tree game does. `/lantern action:sparkpic` (Stewards) shows the round drawn on the
-   theme's roaring scene (`api/_lantern_sparkpic.js`, sharp: about 0.1 s and 60 KB a frame):
-   five coloured lanterns across the top, sparks fanning out of the flames towards them, and
-   under the picture 🔴 🟠 🟡 🟢 🔵 buttons, so nothing has to line up. The classic layout
-   (picture, then buttons), so a round could run in the game's own message. Each step is a
-   new picture uploaded (a new file name each time); the footer shows how long it took to
-   draw. The owner compares it with the emoji grid in Discord, on a phone especially.
-   *S2, the round (built, Steward-only until the owner chooses a look):*
-   `api/_lantern_round.js`. Rounds from stokes are switched off (`ROUNDS_FROM_STOKES`); once
-   on, a stoke in Discord has a 20% chance to start one, at most one every 30 minutes; `/lantern action:sparks` (Stewards) starts one at
-   any time, never two at once. The round is its own message under the game's (the previous
-   round's is removed), 15 steps of 2 s. A 🏮 catches the spark in its column's top row, then
-   or a step before; the first press keeps it, and a press with nothing there blocks that
-   player for 1.5 s (so mashing every lantern doesn't pay). Each spark: 5 XP, and a 4% chance
-   of a Shiny sticker "found among the embers" (rolled as a drop, straight into the album,
-   with its Shiny XP). The end shows who caught what, without buttons. Rounds start from
-   Discord stokes only for now (a page stoke's function can't run 30 s; S4). The grid uses
-   the layout test's spacing B until the owner picks one.
+   *S1, two looks tried (owner, 2026-12-15):* an emoji grid under lanterns in Discord's
+   newer layout, and the round drawn on the beacon's picture. The owner chose the picture,
+   in the game's own message; both test commands are gone.
+   *S2, the round (built):* `api/_lantern_round.js`, the sparks in `api/_lantern_sparks.js`,
+   the picture in `api/_lantern_sparkpic.js` (sharp: about 0.1 s and 60 KB a frame).
+   - A stoke in Discord has a 20% chance to start one, at most one every 30 minutes;
+     `/lantern action:sparks` (Stewards) starts one at any time, never two at once. Page
+     stokes don't start rounds yet (their function can't run 30 s; S4).
+   - It runs in the game's message: for 15 steps of 2 s the picture is the theme's roaring
+     scene with five coloured lanterns across the top and sparks fanning out of the flames
+     towards them, and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
+     a new picture (a new file name). Then the beacon and its buttons come back. While a
+     round runs nothing else redraws the message (stokes from the page, claims, 🔄, the
+     5-minute check wait for it).
+   - A button catches the spark at its lantern, then or a step before; the first press keeps
+     it, and a press with nothing there blocks that player for 1.5 s. Presses get no reply
+     (owner): at the end everyone who pressed gets one private summary, in their language,
+     of what they caught and any Shiny (through their last press's token).
+   - Each spark: 5 XP, and a 4% chance of a Shiny sticker "found among the embers" (rolled as
+     a drop, straight into the album, with its Shiny XP).
    Next: S3 coins and the shop (the Hearth's shared upgrades, the Ember Market's XP boosters,
    a reroll for a duplicate sticker), S4 the page and Activity (Ably for smooth sparks and
    live scores).

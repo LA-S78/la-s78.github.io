@@ -443,15 +443,6 @@ bot_lantern:
   posted_pinned: ", fissato"
   wipe_denied: Solo gli Steward possono azzerare il gioco.
   theme_denied: Solo gli Steward possono cambiare il tema.
-  spark_test_header: "**Round scintilla: test layout** (Steward)\nQuale spaziatura allinea meglio le colonne con le lanterne, sul tuo telefono e computer? ▶ Esegui per far salire le scintille; premi 🏮 quando una scintilla raggiunge la riga superiore."
-  spark_test_running: "**Round scintilla: test layout** · passo {step} di {steps}"
-  spark_test_over: "**Round scintilla: test layout** · terminato. ▶ Esegui per ricominciare."
-  spark_test_run: Esegui
-  spark_test_denied: Solo gli Steward possono eseguire il test della scintilla.
-  spark_caught: "🏮 Presa! Colonna {col}, spaziatura {variant}."
-  spark_missed: Nessuna scintilla nella riga superiore della colonna {col} in quel momento (spaziatura {variant}).
-  spark_early: 'Premi ▶ Esegui prima: le scintille non sono ancora iniziate.'
-  spark_over: Quella sessione è terminata. Premi ▶ Esegui per ricominciare.
   theme_now: Il tema della Lanterna è **{theme}**.
   theme_set: 'Tema impostato: **{theme}**. Il messaggio di gioco cambierà tra un momento.'
   theme_auto_note: 'Automatico: Natale e Capodanno seguono le date stagionali del sito, Classico per il resto dell''anno.'
@@ -666,7 +657,6 @@ bot_commands:
   lantern_wipe_xp: "🧹 Azzera livelli e XP di tutti (Steward)"
   lantern_wipe_stickers: "🧹 Azzera gli adesivi di tutti (Steward)"
   lantern_wipe: "🧹 Azzera il gioco e ricomincia (Steward)"
-  lantern_sparktest: "✨ Round scintilla: test layout (Steward)"
   devupdate: Copia i dati live nei dati del sito di test (solo Steward; solo tu vedi la risposta)
   registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
   registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link al portale di registrazione)

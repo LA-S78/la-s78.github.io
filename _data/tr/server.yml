@@ -443,15 +443,6 @@ bot_lantern:
   posted_pinned: ", sabitlendi"
   wipe_denied: Sadece yetkililer oyunu sıfırlayabilir.
   theme_denied: Sadece yetkililer temayı değiştirebilir.
-  spark_test_header: "**Kıvılcım turu: yerleşim testi** (Yetkililer)\nHangi boşluk, bilgisayarınızda ve telefonunuzda sütunları fenerlerle en iyi hizalıyor? ▶ Çalıştır kıvılcımları yükseltir; bir kıvılcım en üst sıraya ulaştığında 🏮 düğmesine bas."
-  spark_test_running: "**Kıvılcım turu: yerleşim testi** · adım {step} / {steps}"
-  spark_test_over: "**Kıvılcım turu: yerleşim testi** · bitti. ▶ Çalıştır ile tekrarla."
-  spark_test_run: Çalıştır
-  spark_test_denied: Sadece yetkililer kıvılcım testini yürütebilir.
-  spark_caught: "🏮 Yakalandı! Sütun {col}, boşluk {variant}."
-  spark_missed: O anda sütun {col}'un en üst sırasında kıvılcım yoktu (boşluk {variant}).
-  spark_early: 'Önce ▶ Çalıştır düğmesine bas: kıvılcımlar henüz başlamadı.'
-  spark_over: O tur bitti. ▶ Çalıştır düğmesine basarak tekrarla.
   theme_now: 'Fenerin teması: **{theme}**.'
   theme_set: 'Tema ayarlandı: **{theme}**. Oyunun mesajı kısa süre içinde değişecek.'
   theme_auto_note: 'Otomatik: Noel ve Yeni Yıl tarihlerinde sitenin dönem takvimini, yılın geri kalanında Klasik temayı izler.'
@@ -666,7 +657,6 @@ bot_commands:
   lantern_wipe_xp: "🧹 Herkesin seviyesini ve XP'sini sıfırla (Yetkililer)"
   lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sıfırla (Yetkililer)"
   lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başlat (Yetkililer)"
-  lantern_sparktest: "✨ Kıvılcım turu: yerleşim testi (Yetkililer)"
   devupdate: Canlı veriyi test sitesinin verisine kopyala (Sadece yetkililer; yanıtı sadece siz görürsünüz)
   registerbot: İttifak sunucusunu kaydet veya eğik çizgili komutları senkronize et
   registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısı için boş bırak)

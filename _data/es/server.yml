@@ -443,15 +443,6 @@ bot_lantern:
   posted_pinned: ", fijado"
   wipe_denied: Solo los Administradores pueden borrar el juego.
   theme_denied: Solo los Administradores pueden cambiar el tema.
-  spark_test_header: "**Ronda de chispas: prueba de diseño** (Administradores)\n¿Qué espaciado alinea mejor las columnas con las linternas, en tu teléfono y computadora? ▶ Ejecutar hace que las chispas suban; presiona una 🏮 cuando una chispa llegue a la fila superior."
-  spark_test_running: "**Ronda de chispas: prueba de diseño** · paso {step} de {steps}"
-  spark_test_over: "**Ronda de chispas: prueba de diseño** · terminado. ▶ Ejecutar para repetir."
-  spark_test_run: Ejecutar
-  spark_test_denied: Solo los Administradores pueden ejecutar la prueba de chispas.
-  spark_caught: "🏮 ¡Atrapada! Columna {col}, espaciado {variant}."
-  spark_missed: No hubo chispa en la fila superior de la columna {col} en ese momento (espaciado {variant}).
-  spark_early: 'Presiona ▶ Ejecutar primero: las chispas aún no han comenzado.'
-  spark_over: Esa ejecución terminó. Presiona ▶ Ejecutar para repetir.
   theme_now: El tema de la linterna es **{theme}**.
   theme_set: 'Tema establecido: **{theme}**. El mensaje del juego cambiará en un momento.'
   theme_auto_note: 'Automático: Navidad y Año Nuevo siguen las fechas de temporada del sitio, Clásico el resto del año.'
@@ -666,7 +657,6 @@ bot_commands:
   lantern_wipe_xp: "🧹 Borrar los niveles y XP de todos (Administradores)"
   lantern_wipe_stickers: "🧹 Borrar las pegatinas de todos (Administradores)"
   lantern_wipe: "🧹 Borrar el juego y empezar de nuevo (Administradores)"
-  lantern_sparktest: "✨ Ronda de chispas: prueba de diseño (Administradores)"
   devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo administradores; solo tú ves la respuesta)
   registerbot: Registrar servidor de alianza o sincronizar comandos slash
   registerbot_action: Acción a realizar (dejar vacío para obtener enlace al portal de registro)

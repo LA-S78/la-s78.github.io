@@ -443,15 +443,6 @@ bot_lantern:
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
   theme_denied: Nur Stewards können das Design ändern.
-  spark_test_header: "**Funkenrunde: Layout-Test** (Stewards)\nWelcher Zeilenabstand richtet die Spalten am besten an den Laternen aus, auf deinem Handy und Computer? ▶ Ausführen lässt Funken aufsteigen; drücke eine 🏮, wenn ein Funke die oberste Zeile erreicht."
-  spark_test_running: "**Funkenrunde: Layout-Test** · Schritt {step} von {steps}"
-  spark_test_over: "**Funkenrunde: Layout-Test** · beendet. ▶ Ausführen zum Wiederholen."
-  spark_test_run: Ausführen
-  spark_test_denied: Nur Stewards können den Funken-Test ausführen.
-  spark_caught: "🏮 Gefangen! Spalte {col}, Abstand {variant}."
-  spark_missed: Gerade kein Funke in der obersten Zeile von Spalte {col} (Abstand {variant}).
-  spark_early: 'Drücke zuerst ▶ Ausführen: die Funken haben noch nicht begonnen.'
-  spark_over: Dieser Durchlauf ist beendet. Drücke ▶ Ausführen zum Wiederholen.
   theme_now: Das Design der Laterne ist **{theme}**.
   theme_set: 'Design eingestellt: **{theme}**. Die Nachricht zum Spiel ändert sich in einem Moment.'
   theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den saisonalen Daten der Seite, Klassisch während der restlichen Jahreszeit.'
@@ -666,7 +657,6 @@ bot_commands:
   lantern_wipe_xp: "🧹 Level und XP aller zurücksetzen (Stewards)"
   lantern_wipe_stickers: "🧹 Alle Sticker zurücksetzen (Stewards)"
   lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
-  lantern_sparktest: "✨ Funkenrunde: Layout-Test (Stewards)"
   devupdate: Live-Daten in die Test-Site-Daten kopieren (nur Stewards; nur du siehst die Antwort)
   registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
   registerbot_action: Auszuführende Aktion (leer lassen, um Registrierungs-Portal-Link zu erhalten)

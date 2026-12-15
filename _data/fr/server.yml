@@ -443,15 +443,6 @@ bot_lantern:
   posted_pinned: ", épinglé"
   wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
   theme_denied: Seuls les intendants peuvent changer le thème.
-  spark_test_header: "**Tour d'étincelles : test de mise en page** (Intendants)\nQuel espacement aligne le mieux les colonnes avec les lanternes, sur votre téléphone et votre ordinateur ? ▶ Exécuter fait monter les étincelles ; appuyez sur une 🏮 lorsqu'une étincelle atteint la rangée supérieure."
-  spark_test_running: "**Tour d'étincelles : test de mise en page** · étape {step} sur {steps}"
-  spark_test_over: "**Tour d'étincelles : test de mise en page** · terminé. ▶ Exécuter pour recommencer."
-  spark_test_run: Exécuter
-  spark_test_denied: Seuls les intendants peuvent lancer le test d'étincelles.
-  spark_caught: "🏮 Attrapée ! Colonne {col}, espacement {variant}."
-  spark_missed: Pas d'étincelle dans la rangée supérieure de la colonne {col} à ce moment-là (espacement {variant}).
-  spark_early: 'Appuyez sur ▶ Exécuter d''abord : les étincelles n''ont pas encore commencé.'
-  spark_over: Ce tour est terminé. Appuyez sur ▶ Exécuter pour recommencer.
   theme_now: Le thème de la lanterne est **{theme}**.
   theme_set: 'Thème défini : **{theme}**. Le message du jeu changera dans un instant.'
   theme_auto_note: 'Automatique : Noël et le Nouvel An suivent les dates saisonnières du site, Classique le reste de l''année.'
@@ -666,7 +657,6 @@ bot_commands:
   lantern_wipe_xp: "🧹 Réinitialiser niveaux et XP de tous (Intendants)"
   lantern_wipe_stickers: "🧹 Réinitialiser les autocollants de tous (Intendants)"
   lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (Intendants)"
-  lantern_sparktest: "✨ Tour d'étincelles : test de mise en page (Intendants)"
   devupdate: Copier les données en direct dans les données du site de test (Intendants uniquement ; vous seul voyez la réponse)
   registerbot: Enregistrer le serveur d'alliance ou synchroniser les commandes slash
   registerbot_action: Action à effectuer (laisser vide pour obtenir le lien du portail d'enregistrement)
