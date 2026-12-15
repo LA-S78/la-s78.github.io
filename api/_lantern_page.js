@@ -119,12 +119,14 @@ async function view(
     now,
     set: LANTERN_SET,
     // Rank is the sticker's type; rarity is today's, from might (api/_lantern_rarity.js)
-    stickers: stickers.map(({ id, name, rank, rarity, image }) => ({
+    // `guest`: another alliance's tag, for a guest player (on their own pages)
+    stickers: stickers.map(({ id, name, rank, rarity, image, alliance }) => ({
       id,
       name,
       rank,
       rarity,
       image: image !== false,
+      ...(alliance && alliance !== LANTERN_SET.alliance ? { guest: alliance } : {}),
     })),
     beacon: beaconView(beacon, uid, now),
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward

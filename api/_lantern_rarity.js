@@ -15,7 +15,7 @@
 
 import { store } from './_map_session.js';
 import { lanternPrefix, withRarities } from './_lantern.js';
-import { LANTERN_SET, STICKERS } from './_lantern_stickers.js';
+import { LANTERN_SET, STICKERS, stickerAlliance } from './_lantern_stickers.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 // Where each rarity ends, as a share of the set ranked by might (highest first)
@@ -29,14 +29,17 @@ const BANDS = [
 
 /**
  * Rarities by might (pure): { rarity: { id: rarity }, might: { id: might }, rank: { id: 'R4' } }
- * for the stickers whose player is in `members` ([{ name, power, rank }]); the others aren't in
- * the result. `rank` (the sticker's type) is the in-game rank, where the tracker gives one.
+ * for the stickers whose player is in `members` ([{ name, power, rank }], or by alliance tag:
+ * { WLO: [...], PHNX: [...] }, each sticker looked up in its own alliance's list); the others
+ * aren't in the result. `rank` (the sticker's type) is the in-game rank, where the tracker
+ * gives one. Guests are ranked with everyone, by might.
  */
 export function raritiesByMight(stickers, members, findMember) {
   const ranked = [];
   const rank = {};
   for (const s of stickers) {
-    const m = findMember(s.player || s.name, members);
+    const list = Array.isArray(members) ? members : members?.[stickerAlliance(s)] || [];
+    const m = findMember(s.player || s.name, list);
     if (m && Number(m.power) > 0) ranked.push({ id: s.id, might: Number(m.power) });
     const r = /\bR([1-5])\b/.exec(String(m?.rank || ''));
     if (r) rank[s.id] = `R${r[1]}`;
@@ -62,10 +65,11 @@ export function raritiesByMight(stickers, members, findMember) {
 }
 
 /**
- * Today's rarities, worked out again if a day old (or `force`): one tracker request, taken by
- * one request at a time, at most once an hour. Returns the saved { at, rarity, might, rank },
+ * Today's rarities, worked out again if a day old (or `force`): one tracker request for each
+ * alliance in the set (WLO, and the guests' alliances), taken by one request at a time, at
+ * most once an hour; a guest alliance that doesn't answer keeps its players' rarities. Returns the saved { at, rarity, might, rank },
  * or null if nothing changed.
- * `fetchMembers` is for tests: () => [{ name, power }] or null.
+ * `fetchMembers` is for tests: (tag) => [{ name, power }] or null.
  */
 export async function refreshRarities({
   env = process.env,
@@ -89,10 +93,19 @@ export async function refreshRarities({
   }
   if (!force && before?.at && now - before.at < DAY_MS) return null;
   const { fetchAlliance, findMember } = await import('./_tracker.js');
-  const members = fetchMembers
-    ? await fetchMembers()
-    : (await fetchAlliance(LANTERN_SET.alliance, { use: 'lantern', env }))?.members;
-  if (!Array.isArray(members) || !members.length) return null; // tried again in an hour
+  const tags = [...new Set([LANTERN_SET.alliance, ...STICKERS.map(stickerAlliance)])];
+  const lists = await Promise.all(
+    tags.map(async (tag) =>
+      fetchMembers
+        ? fetchMembers(tag)
+        : (await fetchAlliance(tag, { use: 'lantern', env }))?.members,
+    ),
+  );
+  const members = {};
+  tags.forEach((tag, i) => {
+    if (Array.isArray(lists[i]) && lists[i].length) members[tag] = lists[i];
+  });
+  if (!members[LANTERN_SET.alliance]) return null; // tried again in an hour
   const found = raritiesByMight(STICKERS, members, findMember);
   // Players the tracker doesn't list keep yesterday's rarity (else the set file's)
   const kept = withRarities(raw);

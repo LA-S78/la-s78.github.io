@@ -11,8 +11,15 @@
 //           follows might, daily (api/_lantern_rarity.js); this one is only the fallback
 //           (set from WLO's might on 2026-12-14)
 //   image   false while there's no picture yet (shown as a silhouette)
+//   alliance only for a guest: a player from another alliance (owner, 2026-12-15), whose
+//           sticker drops and counts like the others but has its own pages in the album;
+//           rarity and rank are read from that alliance's member list
 //
 export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
+
+/** A sticker's alliance: the set's, unless it's a guest's. */
+export const stickerAlliance = (s) => s.alliance || LANTERN_SET.alliance;
+export const isGuest = (s) => stickerAlliance(s) !== LANTERN_SET.alliance;
 
 // prettier-ignore
 export const STICKERS = [
@@ -47,4 +54,14 @@ export const STICKERS = [
   { id: 'mizushine', name: 'Mizushine', player: 'Mizushine', rank: 'R3', rarity: 'epic', image: true },
   { id: 'capricorn', name: 'Capricorn', player: '~Capricorn', rank: 'R3', rarity: 'rare', image: true },
   { id: 'banina', name: 'Banina', player: 'Banina', rank: 'R3', rarity: 'common', image: true },
+  { id: 'jaja', name: 'Jaja', player: 'ArchaJA25', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'skyemperor', name: 'SkyEmperor', player: 'SkyEmperor', rank: 'R3', rarity: 'common', image: true },
+  { id: 'adfff', name: 'Adfff', player: 'Adfff', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'babyboss', name: 'Babyboss', player: 'BabybossArch', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'squash', name: 'Squash', player: 'Squash9', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'mafi', name: 'Mafi', player: 'Mafí', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'zombievalphalk', name: 'ZombieValphalk', player: 'ZombieArch', rank: 'R3', rarity: 'common', image: true },
+  // Guests (owner, 2026-12-15): players from other alliances, on their own pages
+  { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
+  { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
 ];

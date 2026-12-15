@@ -487,7 +487,8 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    in another channel moves the game there. (Discord's own setting, Server Settings →
    Integrations → the bot → `/lantern`, can also limit which channels show the command.)
    The message's colour says what to do: green, stoke it; orange, wait for the cooldown;
-   charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change).
+   charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change;
+   **🔄 Refresh** under the message brings it up to date at once).
 3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
@@ -522,6 +523,12 @@ fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
+
+**Guest stickers** are players from another alliance (Seventy of PHNX, LastLxrd of ZRO). They
+drop and count like the rest, but have their own pages in the album (an ember-edged leaf under
+the journal on the page, their own spreads at the end of the Discord book). To add one, give
+Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
+alliance's list on the tracker (one more tracker request a day for each guest alliance).
 
 ## The Last Asylum Tracker key
 

@@ -11,6 +11,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { RARITIES } from './_lantern.js';
+import { isGuest, stickerAlliance } from './_lantern_stickers.js';
 
 export const PER_SPREAD = 8;
 const WIDTH = 1200; // the PNG; the drawing is in the book picture's own units (894 × 579)
@@ -57,8 +58,30 @@ export function bookOrder(stickers) {
   );
 }
 
+/**
+ * The album's spreads, in order: [{ guest: tag | null, stickers }]. The set's own stickers
+ * first, eight a spread; then each guest alliance's on spreads of their own (owner,
+ * 2026-12-15: "clearly separate the two"), so guests never share a page with the set.
+ */
+export function albumSpreads(stickers) {
+  const chunk = (list, guest) => {
+    const out = [];
+    for (let i = 0; i < list.length; i += PER_SPREAD) {
+      out.push({ guest, stickers: list.slice(i, i + PER_SPREAD) });
+    }
+    return out;
+  };
+  const own = bookOrder(stickers.filter((s) => !isGuest(s)));
+  const spreads = own.length ? chunk(own, null) : [{ guest: null, stickers: [] }];
+  const tags = [...new Set(stickers.filter(isGuest).map(stickerAlliance))].sort();
+  for (const tag of tags) {
+    spreads.push(...chunk(bookOrder(stickers.filter((s) => stickerAlliance(s) === tag)), tag));
+  }
+  return spreads;
+}
+
 /** How many spreads the album has. */
-export const spreadCount = (stickers) => Math.max(1, Math.ceil(stickers.length / PER_SPREAD));
+export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
@@ -162,7 +185,8 @@ function slot(s, got, art, x, y, rarityName) {
 /**
  * The album's spread `spread` (0-based) as a picture ({ webp, spread, total }). `stickers`: today's (with rarities),
  * `owned`: { id: { n, shiny } }, `site`: where the pictures are, `rarityName`: r → its word
- * in the player's language, `title` / `subtitle`: the two pages' headings.
+ * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
+ * the first page's heading on a guest alliance's spread (marked in ember, as a separate part).
  */
 export async function bookImage({
   stickers,
@@ -172,11 +196,12 @@ export async function bookImage({
   rarityName,
   title,
   subtitle,
+  guestTitle = (tag) => `[${tag}]`,
 }) {
-  const order = bookOrder(stickers);
-  const total = spreadCount(order);
+  const spreads = albumSpreads(stickers);
+  const total = spreads.length;
   const at = Math.min(Math.max(0, spread), total - 1);
-  const shown = order.slice(at * PER_SPREAD, at * PER_SPREAD + PER_SPREAD);
+  const { guest, stickers: shown } = spreads[at];
   const [book, ...arts] = await Promise.all([
     picture(site, '/images/lantern/book.webp', 1200),
     ...shown.map((s) =>
@@ -191,9 +216,17 @@ export async function bookImage({
     const y = page.y + 34 + Math.floor(j / 2) * CELL.h;
     parts.push(slot(s, owned[s.id], arts[i], x, y, rarityName));
   });
+  // A guest alliance's spread: its own heading and ember rules, and a faint ember wash
+  const ink = guest ? '#a8431a' : '#6b4e2e';
   const heading = (page, text, anchor = 'start') =>
-    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="#6b4e2e" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
-     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="#5c3e1e" stroke-opacity="0.3"/>`;
+    `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
+     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
+  const wash = guest
+    ? PAGES.map(
+        (p) =>
+          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="#f97316" fill-opacity="0.07"/>`,
+      ).join('')
+    : '';
   const folio = (page, n, anchor) =>
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${BOOK.h - 42}" font-size="12" font-weight="700" fill="#6b4e2e" text-anchor="${anchor}">${n}</text>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${BOOK.w}" height="${BOOK.h}" viewBox="0 0 ${BOOK.w} ${BOOK.h}">
@@ -203,7 +236,8 @@ export async function bookImage({
     <radialGradient id="glow"><stop offset="0.55" stop-color="#fbbf24" stop-opacity="0.55"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
   </defs>
   ${book ? `<image href="${book}" x="0" y="0" width="${BOOK.w}" height="${BOOK.h}"/>` : `<rect width="${BOOK.w}" height="${BOOK.h}" rx="12" fill="#e7d6b0"/>`}
-  ${heading(PAGES[0], title)}
+  ${wash}
+  ${heading(PAGES[0], guest ? guestTitle(guest) : title)}
   ${heading(PAGES[1], subtitle, 'end')}
   ${parts.join('')}
   ${folio(PAGES[0], at * 2 + 1, 'start')}
