@@ -529,7 +529,8 @@ catch them, for XP and a small chance of a Shiny; each gets a private summary at
 Stewards can start one with `/lantern action:sparks`.
 
 **Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
-25 with a duplicate on 🎲 **Reroll** (in their album) for a new sticker. The numbers are
+them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
+rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
 `COINS` and `REROLL_COST` in `api/_lantern.js`. The numbers (chance, gap, XP, Shiny
 chance) are at the top of `api/_lantern_round.js`; `ROUNDS_FROM_STOKES` switches stoke rounds off.
 The numbers (chance, gap, length, XP, Shiny chance) are at the top of `api/_lantern_round.js`.

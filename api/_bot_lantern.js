@@ -423,20 +423,27 @@ const rerollButton = () => ({
 });
 
 /**
- * The reroll's choice: the player's duplicates in a menu (with today's rarities), the cost and
- * their coins.
+ * The reroll's choice: the copies the player could trade and afford, in a menu (with today's
+ * rarities and costs; a Shiny copy as its own choice), and their coins.
  */
 function rerollChoice(p, stickers) {
   const dupes = duplicates(p, stickers);
   if (!dupes.length) return { content: say('bot_lantern.reroll_none'), components: [] };
-  if (p.coins < REROLL_COST) {
-    return {
-      content: say('bot_lantern.reroll_poor', { cost: REROLL_COST, coins: p.coins }),
-      components: [],
-    };
+  const choices = dupes
+    .filter((d) => d.cost <= p.coins)
+    .flatMap((d) => [
+      ...(d.plain > 0 ? [{ d, shiny: false }] : []),
+      ...(d.shiny > 0 ? [{ d, shiny: true }] : []),
+    ]);
+  if (!choices.length) {
+    const cost = Math.min(...dupes.map((d) => d.cost));
+    return { content: say('bot_lantern.reroll_poor', { cost, coins: p.coins }), components: [] };
   }
+  const costs = Object.entries(REROLL_COST)
+    .map(([r, c]) => `${rarityName(r)} ${c}`)
+    .join(' · ');
   return {
-    content: say('bot_lantern.reroll_pick', { cost: REROLL_COST, coins: p.coins }),
+    content: say('bot_lantern.reroll_pick_same', { costs, coins: p.coins }),
     components: [
       {
         type: 1,
@@ -445,10 +452,13 @@ function rerollChoice(p, stickers) {
             type: 3,
             custom_id: 'lantern:rerollpick',
             placeholder: say('bot_lantern.reroll_placeholder'),
-            options: dupes.slice(0, 25).map((d) => ({
-              label: `${d.sticker.name} ×${d.n}`.slice(0, 100),
-              value: d.sticker.id,
-              description: rarityName(d.sticker.rarity),
+            options: choices.slice(0, 25).map(({ d, shiny }) => ({
+              label: (shiny ? `🌟 ${d.sticker.name}` : `${d.sticker.name} ×${d.n}`).slice(0, 100),
+              value: shiny ? `${d.sticker.id}:s` : d.sticker.id,
+              description: say(shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt', {
+                rarity: rarityName(d.sticker.rarity),
+                cost: d.cost,
+              }).slice(0, 100),
             })),
           },
         ],
@@ -465,14 +475,14 @@ async function showReroll(ctx, { uid }) {
 
 /** A duplicate chosen: traded, and the new sticker shown in place of the menu. */
 async function doReroll(ctx, { uid, name, site }) {
-  const traded = ctx.interaction?.data?.values?.[0];
+  const [traded, kind] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
   if (!traded) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
-  const out = await reroll({ uid, name, traded });
+  const out = await reroll({ uid, name, traded, shiny: kind === 's' });
   const update = (data) =>
     ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
   if (out.result === 'poor') {
     return update({
-      content: say('bot_lantern.reroll_poor', { cost: REROLL_COST, coins: out.coins }),
+      content: say('bot_lantern.reroll_poor', { cost: out.cost, coins: out.coins }),
       components: [],
       embeds: [],
     });

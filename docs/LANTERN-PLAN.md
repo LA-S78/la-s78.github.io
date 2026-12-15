@@ -258,9 +258,11 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    2, a relight 3, a spark caught 3 (`COINS` in `api/_lantern.js`); the stoke reply and the
    round's summary say how many, the album's heading shows the total. 🎲 **Reroll** (in the
    album when the player has a duplicate, and under the claim of a duplicate) opens a private
-   menu of their duplicates: one copy and 25 coins (`REROLL_COST`) for a new sticker, its
-   rarity rolled as a drop's, never the one traded, and one they don't have yet when that
-   rarity has one (5% Shiny). A plain copy is traded before a Shiny one. The cost and the copy
+   menu of the copies they can trade and afford: one copy and its rarity's cost (`REROLL_COST`:
+   Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100, by today's rarity) for another sticker
+   of the same rarity, at even odds, never the one traded but maybe one they have (a gamble).
+   A plain copy gives a 5% Shiny chance; a 🌟 Shiny copy (its own choice in the menu) always
+   gives a Shiny. A rarity with one sticker can't be rerolled. The cost and the copy
    are taken in one script, so two presses at once can't both spend the same spare. "Wipe
    everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
    Next: S3b the shop (the Hearth's shared upgrades, the Ember Market's XP boosters), S4 the
