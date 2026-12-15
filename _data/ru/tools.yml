@@ -1970,23 +1970,23 @@ season_pauses:
   fix_by: от {name}
   fix_no_weeks: Сейчас нельзя исправить предстоящие недели.
 lantern:
-  page_title: Поддерживайте огонь в фонаре
+  page_title: Поддерживать пламя фонаря
   ribbon: "[{tag}] {set} · Уровень маяка {level}"
   sign_in_needed: Войдите через Discord, чтобы играть.
   sign_in: Войти через Discord
-  wlo_only: "«Поддерживайте огонь в фонаре» — игра для членов WLO. Войдите как член WLO, чтобы играть."
+  wlo_only: "«Поддерживать пламя фонаря» — игра для членов WLO. Войдите как участник WLO, чтобы играть."
   loading: Зажигаем фонарь…
-  load_failed: Не удалось связаться с маяком. Попробуем еще раз через мгновение.
+  load_failed: Не удалось связаться с маяком. Повторим попытку через мгновение.
   state_roaring: Яркое пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс редкого предмета ×2
+  roaring_bonus: Шанс блестящего ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит уже {time}
   cold_for: Остыл {time} назад
-  never_lit: Никогда не зажигался
+  never_lit: Ни разу не зажигался
   stoke_now: Подбросить (+{n}%)
   relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь другого игрока
@@ -1999,54 +1999,57 @@ lantern:
   fact_next_value_few: через {n} подбрасывания
   fact_next_value_other: через {n} подбрасываний
   fact_cold: Остывает
-  fact_last: Последний, кто подбросил
+  fact_last: Последний раз подбрасывал
   fact_last_value: "{name}, {when}"
-  drop_heading: Наклейка {rarity}!
-  drop_heading_shiny: Сияющая наклейка {rarity}!
+  drop_heading: "{rarity} наклейка!"
+  drop_heading_shiny: Блестящая {rarity} наклейка!
   drop_claim: Нажмите, чтобы забрать
-  drop_announce: Из маяка выпала наклейка. Кто первый заберет, тот ее и получит.
+  drop_announce: Из маяка выпала наклейка. Кто первым заберет, того она и будет.
   you_stoked: Вы добавили {n}% масла. +{xp} ОП
   you_relit: Вы снова зажгли маяк. +{xp} ОП
-  beacon_up: Маяк достиг {level} уровня!
-  you_dropped: 'Выпала наклейка: успейте забрать ее, пока это не сделал кто-то другой!'
+  beacon_up: Маяк достиг уровня {level}!
+  you_dropped: 'Выпала наклейка: заберите ее, пока не опередили!'
   wait_cooldown: Маяк недавно подпитывали. Следующее подбрасывание {when}.
-  wait_twice: 'Вы подпитывали последним: следующее должен сделать кто-то другой (или любой игрок, когда он остынет).'
-  claimed_new: Вы забрали {name} ({rarity})! Новинка в вашем альбоме. +{xp} ОП
+  wait_twice: 'Вы подбрасывали последним: следующее должен сделать кто-то другой (или любой игрок, когда маяк остынет).'
+  claimed_new: Вы забрали {name} ({rarity})! Новинка в альбоме. +{xp} ОП
   claimed_dupe: Вы снова забрали {name} ({rarity}). +{xp} ОП
-  shiny_word: Сияющий
-  too_late: 'Уже поздно: {name} успел(а) забрать.'
-  too_late_nobody: 'Уже поздно: кто-то оказался быстрее.'
-  level_up: Вы достигли {level} уровня!
-  failed: Что-то пошло не так. Попробуйте еще раз.
+  shiny_word: Блестящая
+  too_late: 'Поздно: {name} забрал(а) её.'
+  too_late_nobody: 'Поздно: кто-то был быстрее.'
+  level_up: Вы достигли уровня {level}!
+  failed: Что-то пошло не так. Пожалуйста, попробуйте снова.
   my_level: Ваш уровень
-  my_xp: "{into}/{need} ОП до {next} уровня"
+  my_xp: "{into}/{need} ОП до уровня {next}"
   journal_title: "[{tag}] Полевой журнал · {set}"
-  collected: Собрано {have}/{all} наклеек · {shiny} Сияющих
+  collected: Собрано {have}/{all} наклеек · {shiny} Блестящие
   page_one: Страница I · Офицеры
   page_two: Страница II · Участники
-  sort_label: Отсортировать журнал
+  sort_label: Сортировать журнал
   theme_label: Тема
-  theme_auto: Автоматическая (сезоны сайта)
+  theme_auto: Автоматически (сезоны сайта)
   theme_classic: Классическая
   theme_christmas: Рождественская
   theme_newyear: Новогодняя
-  theme_steward_note: 'Стюарды: меняет страницу и сообщение в Discord для всех.'
+  theme_steward_note: 'Управляющие: меняет страницу и сообщение Discord для всех.'
   theme_saved: 'Тема установлена: {theme}.'
-  sort_type: По званию
+  sort_type: По рангу
   sort_rarity: По редкости
   page_rarity: Страница {n} · {rarities}
-  guests_title: "[{tag}] Наклейки гостей"
+  guests_title: "[{tag}] Гостевые наклейки"
   guests_count: "{have}/{all}"
-  guests_note: 'Друзья из {tag}: они выпадают из того же огня и учитываются в вашем альбоме.'
+  guests_note: 'Друзья из {tag}: выпадают из того же огня и учитываются в вашем альбоме.'
   guest_of: Гость из [{tag}]
+  guests_afar_title: Гости издалека
+  guests_afar_note: 'Друзья из далеких мест: выпадают из того же огня и учитываются в вашем альбоме.'
+  guest_afar: Гость издалека
   rarity_range: "{from} – {to}"
-  stat_stokes: Подбрасываний
-  stat_relights: Повторных зажиганий
-  stat_stickers: Наклеек
-  stat_shiny: Сияющих
+  stat_stokes: Подбрасывания
+  stat_relights: Перезажигания
+  stat_stickers: Наклейки
+  stat_shiny: Блестящие
   stat_of: "{n}/{all}"
   place: 'Ранг #{place} из {of} в WLO по ОП'
-  place_none: Подбросьте масла в маяк, чтобы присоединиться к рейтингу WLO
+  place_none: Подбросьте масла в маяк, чтобы попасть в рейтинг WLO
   title_kindling: Лучина
   title_ember_tender: Хранитель углей
   title_torchbearer: Факелоносец
@@ -2060,32 +2063,79 @@ lantern:
   rarity_epic: Эпическая
   rarity_relic: Реликвия
   owned_count: "×{n}"
-  shiny_count: "{n} Сияющих"
+  shiny_count: "{n} Блестящие"
   inspect_close: Закрыть
   inspect_have_one: У вас {n} копия
   inspect_have_few: У вас {n} копии
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
   test_title: Тестовая панель
-  test_note: 'Только для стюардов на тестовом сайте: меняет тестовую игру для всех пользователей на нем. Никогда не применяется на основном сайте.'
+  test_note: 'Только для управляющих на тестовом сайте: меняет тестовую игру для всех пользователей. Не работает на основном сайте.'
   test_drop: Выронить наклейку
-  test_drop_shiny: Выронить Сияющую наклейку
+  test_drop_shiny: Выронить Блестящую
   test_end_cooldown: Завершить перезарядку
-  test_rarity: Рассчитать редкость сейчас
-  test_rarity_done: Редкость рассчитана на основе мощи {n} игроков.
-  test_rarity_none: 'Трекер не ответил: редкость осталась прежней.'
+  test_rarity: Вычислить редкость сейчас
+  test_rarity_done: Редкость вычислена на основе мощи {n} игроков.
+  test_rarity_none: 'Трекер не ответил: редкость не изменена.'
+  test_rarity_unlinked: 'Еще не найдены в игре (переименованы или отсутствуют в этих альянсах?): {names}'
   test_oil: Масло {n}%
   test_level_down: Уровень маяка −1
   test_level_up: Уровень маяка +1
-  test_wipe: Сбросить тестовую игру
-  test_wipe_beacon: Сбросить маяк
-  test_wipe_xp: Сбросить уровни и ОП
-  test_wipe_stickers: Сбросить наклейки
-  test_wipe_all_confirm: Сбросить тестовую игру для всех? Все альбомы, уровни и ОП на тестовом сайте будут удалены, а маяк вернется на 1-й уровень.
-  test_wipe_beacon_confirm: Сбросить тестовый маяк? Он вернется на 1-й уровень и остынет. Игроки сохранят свои уровни, ОП и наклейки.
-  test_wipe_xp_confirm: Сбросить уровень и ОП каждого тестового игрока? Их наклейки и маяк останутся.
-  test_wipe_stickers_confirm: Сбросить наклейки каждого тестового игрока? Их уровни, ОП и маяк останутся.
+  test_wipe: Очистить тестовую игру
+  test_wipe_beacon: Очистить маяк
+  test_wipe_xp: Очистить уровни и ОП
+  test_wipe_stickers: Очистить наклейки
+  test_wipe_all_confirm: Очистить тестовую игру для всех? Все альбомы, уровни и ОП на тестовом сайте будут удалены, а маяк вернется на 1-й уровень.
+  test_wipe_beacon_confirm: Очистить тестовый маяк? Он вернется на 1-й уровень и остынет. Игроки сохранят свои уровни, ОП и наклейки.
+  test_wipe_xp_confirm: Очистить уровень и ОП каждого тестового игрока? Их наклейки и маяк останутся.
+  test_wipe_stickers_confirm: Очистить наклейки каждого тестового игрока? Их уровни, ОП и маяк останутся.
   test_done: Тестовое изменение внесено.
+  coins_one: "{n} монета"
+  coins_few: "{n} монеты"
+  coins_other: "{n} монет"
+  coins_gained_one: "+{n} монета."
+  coins_gained_few: "+{n} монеты."
+  coins_gained_other: "+{n} монет."
+  purse_boost: 'Усилитель: ОП ×{mult}, истекает {when}'
+  flared: 'Мехи заревели: двойное количество масла!'
+  boosted: "(ОП ×{mult} от вашего усилителя.)"
+  shop_title: Магазин
+  hearth_title: Очаг
+  hearth_note: 'Общие улучшения для маяка: монеты всех игроков помогают их развивать, и выигрывает весь альянс.'
+  hearth_bellows: Мехи
+  hearth_reserve: Запас масла
+  hearth_lucky: Удачливые угли
+  hearth_effect_bellows: 'Каждое подбрасывание имеет шанс {n}% разжечь пламя: двойное количество масла.'
+  hearth_effect_reserve: Масло сгорает на {n}% медленнее.
+  hearth_effect_lucky: Шанс того, что выпавшая наклейка будет Блестящей, выше на {n}%.
+  hearth_from_one: "(с уровня 1)"
+  hearth_level: Уровень {level}/{max}
+  hearth_next: "{into}/{need} до уровня {next}"
+  hearth_top: На максимальном уровне
+  give: Дать {n}
+  gave: Вы передали {n} монет игроку {name}. Спасибо!
+  hearth_up: "{name} достигло уровня {level}!"
+  hearth_maxed: "{name} уже на максимальном уровне."
+  no_coins: У вас нет монет для передачи. Подбрасывайте масло в маяк и ловите искры, чтобы заработать.
+  market_title: Рынок углей
+  market_note: Усилитель умножает ОП, получаемые за подбрасывания, перезажигания и наклейки (полученные или переброшенные). Только один за раз.
+  booster_kindle: Розжиг
+  booster_blaze: Пламя
+  booster_longburn: Долгое горение
+  booster_line: ОП ×{mult} на {time}
+  buy: Купить · {cost}
+  booster_on: 'Ваш усилитель: ОП ×{mult}, истекает {when}.'
+  bought: "{name} активирован: ОП ×{mult}, истекает {when}."
+  boost_active: Ваш усилитель еще действует. Купите следующий, когда этот закончится.
+  too_poor: Это стоит {cost} монет, а у вас {coins}.
+  reroll_note: 'Обменяйте дубликат на другую случайную наклейку {rarity}: возможно, которой у вас еще нет, или снова дубликат. Блестящая копия обменивается на Блестящую.'
+  reroll_lone: Сегодня нет других наклеек этой редкости, поэтому обменять её нельзя.
+  reroll_btn: Перебросить копию · {cost}
+  reroll_shiny_btn: Перебросить Блестящую · {cost}
+  rerolled: Вы обменяли {old} на {name} ({rarity})! +{xp} ОП.
+  reroll_was_dupe: 'Она у вас уже была: считается как дубликат.'
+  reroll_gone: У вас больше нет запасной {name}.
+  reroll_new: Новая
 activity:
   page_title: Discord Портал
   sub_steward: Портал управляющего
