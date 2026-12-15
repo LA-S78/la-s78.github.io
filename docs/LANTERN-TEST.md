@@ -68,6 +68,10 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
+- [ ] **Spark round looks:** `/lantern action:✨ Spark round: layout test` (emoji grid, three
+      spacings) and `/lantern action:🖼️ Spark round: picture test` (drawn on the beacon).
+      ▶ Run each, on a phone and a computer: which reads better, and does the picture update
+      smoothly every 2 seconds (the footer says how long each took to draw)?
 - [ ] **Spark round:** a Steward runs `/lantern action:✨ Start a spark round now`. A round
       appears under the game's message: lanterns on top, sparks rising. Two players race for
       the same spark (one keeps it, the other is told who); pressing every lantern at once

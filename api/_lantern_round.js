@@ -41,6 +41,9 @@ import {
 } from './_lantern_sparks.js';
 
 export const ROUND_CHANCE = 0.2;
+// Rounds from stokes are off until the owner has tried the two looks (emoji grid or the
+// picture) and chosen; Stewards can still start one with /lantern action:sparks
+export const ROUNDS_FROM_STOKES = false;
 export const ROUND_GAP_MS = 30 * 60 * 1000;
 export const ROUND_STEPS = 15; // 30 seconds
 export const CATCH_XP = 5;
@@ -171,12 +174,13 @@ export function roundMessage(round, step, state) {
 export async function startRound({
   channel,
   force = false,
+  fromStokes = ROUNDS_FROM_STOKES,
   rand = Math.random,
   now = Date.now(),
   env = process.env,
 }) {
   if (!channel) return null;
-  if (!force && rand() >= ROUND_CHANCE) return null;
+  if (!force && (!fromStokes || rand() >= ROUND_CHANCE)) return null;
   const k = keys(env);
   const runMs = ROUND_STEPS * STEP_MS + 15000;
   // The gap first (a stoke's round only), then the lock: a refused gap takes no lock
