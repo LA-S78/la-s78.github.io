@@ -15,7 +15,7 @@
 
 import { store } from './_map_session.js';
 import { lanternPrefix, withRarities } from './_lantern.js';
-import { LANTERN_SET, STICKERS, stickerAlliance } from './_lantern_stickers.js';
+import { LANTERN_SET, STICKERS, memberList } from './_lantern_stickers.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 // Where each rarity ends, as a share of the set ranked by might (highest first)
@@ -38,7 +38,7 @@ export function raritiesByMight(stickers, members, findMember) {
   const ranked = [];
   const rank = {};
   for (const s of stickers) {
-    const list = Array.isArray(members) ? members : members?.[stickerAlliance(s)] || [];
+    const list = Array.isArray(members) ? members : members?.[memberList(s)] || [];
     const m = findMember(s.player || s.name, list);
     if (m && Number(m.power) > 0) ranked.push({ id: s.id, might: Number(m.power) });
     const r = /\bR([1-5])\b/.exec(String(m?.rank || ''));
@@ -92,14 +92,17 @@ export async function refreshRarities({
     before = null;
   }
   if (!force && before?.at && now - before.at < DAY_MS) return null;
-  const { fetchAlliance, findMember } = await import('./_tracker.js');
-  const tags = [...new Set([LANTERN_SET.alliance, ...STICKERS.map(stickerAlliance)])];
+  const { fetchAlliance, fetchAllianceOn, findMember } = await import('./_tracker.js');
+  // Each list once: 'WLO', a guest alliance's tag, or '80:7TH' for a guest on another server
+  const tags = [...new Set([LANTERN_SET.alliance, ...STICKERS.map(memberList)])];
   const lists = await Promise.all(
-    tags.map(async (tag) =>
-      fetchMembers
-        ? fetchMembers(tag)
-        : (await fetchAlliance(tag, { use: 'lantern', env }))?.members,
-    ),
+    tags.map(async (tag) => {
+      if (fetchMembers) return fetchMembers(tag);
+      const [server, other] = tag.includes(':') ? tag.split(':') : [null, tag];
+      return server
+        ? (await fetchAllianceOn(server, other, { use: 'lantern', env }))?.alliance?.members
+        : (await fetchAlliance(tag, { use: 'lantern', env }))?.members;
+    }),
   );
   const members = {};
   tags.forEach((tag, i) => {

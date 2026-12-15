@@ -15,6 +15,10 @@
 //           still picture shows the effects in place; images/lantern/stickers/shiny/
 //           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
 //           laid on top (both the same size and framing as the still picture)
+//   server  only for a guest from another server (owner, 2026-12-15): their server's number;
+//           such guests share one page of their own, "Guests from afar", which names neither
+//           their server nor their alliance; rarity and rank are read from their alliance's
+//           list on that server
 //   alliance only for a guest: a player from another alliance (owner, 2026-12-15), whose
 //           sticker drops and counts like the others but has its own pages in the album;
 //           rarity and rank are read from that alliance's member list
@@ -23,7 +27,16 @@ export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 
 /** A sticker's alliance: the set's, unless it's a guest's. */
 export const stickerAlliance = (s) => s.alliance || LANTERN_SET.alliance;
-export const isGuest = (s) => stickerAlliance(s) !== LANTERN_SET.alliance;
+export const isGuest = (s) => Boolean(s.server) || stickerAlliance(s) !== LANTERN_SET.alliance;
+/** A guest from another server (their own page, "Guests from afar"). */
+export const isAfar = (s) => Boolean(s.server);
+/** The group a guest's sticker is shown in: their alliance's tag, or 'afar'. */
+export const guestGroup = (s) => (isAfar(s) ? 'afar' : stickerAlliance(s));
+/** Guest groups' order: alliance tags alphabetically, then 'afar' (other servers). */
+export const afarLast = (a, b) => (a === 'afar') - (b === 'afar') || a.localeCompare(b);
+/** Which member list a sticker's player is looked up in: 'WLO', or '80:7TH' on another server. */
+export const memberList = (s) =>
+  isAfar(s) ? `${s.server}:${stickerAlliance(s)}` : stickerAlliance(s);
 
 // prettier-ignore
 export const STICKERS = [
@@ -77,12 +90,11 @@ export const STICKERS = [
   { id: 'simba', name: 'Simba', player: 'ArchaicSenseí', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
   { id: 'merllin', name: 'Merllin', player: 'Merllin', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true },
-  // Not in WLO's list under this name yet (to be confirmed by the owner): fallback rarity and rank
-  { id: 'puppet', name: 'Puppet', player: 'Puppet', rank: 'R3', rarity: 'common', image: true },
+  // A guest from another server (owner, 2026-12-15): on "Guests from afar"
+  { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true },
   { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
   { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
-  // Not in WLO's list under this name yet (to be confirmed by the owner)
-  { id: 'kisejiji', name: 'Kisejiji', player: 'Kisejiji', rank: 'R3', rarity: 'common', image: true },
+  { id: 'kisejiji', name: 'Kisejiji', player: 'SantaHeeHee', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'tatakajman', name: 'TataKajman', player: 'ArchKajman23', rank: 'R3', rarity: 'common', image: true },
   { id: 'outragedpacifist', name: 'OutragedPacifist', player: 'OutragedPacifist', rank: 'R3', rarity: 'epic', image: true },
   { id: 'queenwinter', name: 'QueenWinter', player: '¥xQueenWinterx¥', rank: 'R1', rarity: 'common', image: true },

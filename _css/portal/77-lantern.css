@@ -1086,6 +1086,19 @@
 .ln-guest-grid {
   grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
 }
+/* Guests from afar (other servers): the same leaf, edged in night blue instead of ember */
+.ln-guest.is-afar {
+  background:
+    linear-gradient(rgba(37, 99, 235, 0.07), rgba(37, 99, 235, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+}
+.ln-guest.is-afar {
+  border-color: #1e3a8a;
+}
+.ln-guest.is-afar .ln-page-meta {
+  color: #1e3a8a;
+  border-bottom-color: rgba(30, 58, 138, 0.55);
+}
 
 /* Coins on the profile card (step S3), and a booster burning */
 .ln-purse {

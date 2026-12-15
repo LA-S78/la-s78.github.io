@@ -28,7 +28,15 @@ import { sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
-import { LANTERN_SET, STICKERS, isGuest, stickerAlliance } from './_lantern_stickers.js';
+import {
+  LANTERN_SET,
+  STICKERS,
+  afarLast,
+  guestGroup,
+  isAfar,
+  isGuest,
+  stickerAlliance,
+} from './_lantern_stickers.js';
 import { catchSpark, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   MAX_LEVEL,
@@ -429,7 +437,7 @@ async function doClaim(ctx, { uid, name, site }) {
   return privately(ctx.res, {
     embeds: [
       {
-        title: `${shiny ? '🌟 ' : ''}[${stickerAlliance(sticker)}] ${sticker.name}`,
+        title: `${shiny ? '🌟 ' : ''}${tagOf(sticker)} ${sticker.name}`,
         color: GOLD,
         description: [text, ...(boost ? [boostLine(boost)] : []), levelLine(xpTotal, xp)].join(
           '\n',
@@ -540,7 +548,7 @@ async function doReroll(ctx, { uid, name, site }) {
     content: '',
     embeds: [
       {
-        title: `${shiny ? '🌟' : '🎲'} [${stickerAlliance(sticker)}] ${sticker.name}`,
+        title: `${shiny ? '🌟' : '🎲'} ${tagOf(sticker)} ${sticker.name}`,
         color: GOLD,
         description: [
           text,
@@ -776,6 +784,9 @@ function albumEmbed(p, name, have, shiny) {
   };
 }
 
+/** A claimed sticker's tag in a title: its alliance's, or 🌍 for a guest from another server. */
+const tagOf = (s) => (isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
+
 /**
  * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a
  * guest alliance's stickers after, under their own heading.
@@ -792,10 +803,13 @@ function albumText(p, stickers, embed) {
       return set.length ? [`${RARITY_ICON[r]} ${rarityName(r)}: ${set.map(label).join(', ')}`] : [];
     });
   const rows = byRarity(stickers.filter((s) => !isGuest(s)));
-  const tags = [...new Set(stickers.filter(isGuest).map(stickerAlliance))].sort();
+  const tags = [...new Set(stickers.filter(isGuest).map(guestGroup))].sort(afarLast);
   for (const tag of tags) {
-    rows.push('', say('bot_lantern.album_guests', { tag }));
-    rows.push(...byRarity(stickers.filter((s) => stickerAlliance(s) === tag)));
+    rows.push(
+      '',
+      tag === 'afar' ? say('bot_lantern.album_afar') : say('bot_lantern.album_guests', { tag }),
+    );
+    rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
   const [summary, ...empty] = embed.description.split('\n');
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
@@ -921,7 +935,8 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
           tag: LANTERN_SET.alliance,
           set: LANTERN_SET.name,
         }),
-        guestTitle: (tag) => say('bot_lantern.book_guests', { tag }),
+        guestTitle: (tag) =>
+          tag === 'afar' ? say('bot_lantern.book_afar') : say('bot_lantern.book_guests', { tag }),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,
