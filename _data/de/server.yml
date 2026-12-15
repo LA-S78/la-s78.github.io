@@ -361,25 +361,25 @@ bot_map:
   season_2: Saison 2
 bot_lantern:
   title: Halte die Laterne brennend · [{tag}]
-  status_ready: Bereit zum Anfachen!
-  status_busy: 'Brennt: das nächste Anfachen ist möglich um {when}.'
-  status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
+  status_ready: Bereit zum Nachlegen!
+  status_busy: 'Brennt: das nächste Nachlegen ist möglich ab {when}.'
+  status_out: Das Feuer ist aus! Jeder kann es wieder entzünden.
   state_roaring: Lodernde Flamme
-  state_steady: Gleichmäßige Flamme
-  state_smoldering: Glimmende Asche
+  state_steady: Stetige Flamme
+  state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
   oil: 'Öl: {bar} {n}%'
-  level_line_shared: Signalfeuer-Stufe {level} · ein Anfachen alle {every}, gemeinsam für alle
-  next_level: "{n} weitere Anfach-Aktionen bis Stufe {level}"
-  top_level: 'Höchste Stufe: jedes Anfachen zählt jetzt für den WLO-Rekord'
-  cold_at: Erlischt um {when}
-  cold_since: Erloschen um {when}. Das nächste Anfachen zündet es wieder an.
+  level_line_shared: Feuerlevel {level} · einmal nachlegen alle {every}, gemeinsam für alle
+  next_level: "{n} weitere Male nachlegen bis Level {level}"
+  top_level: 'Maximallevel: jedes Nachlegen zählt jetzt für den WLO-Rekord'
+  cold_at: Wird kalt am {when}
+  cold_since: Wurde kalt am {when}. Das nächste Nachlegen entzündet es wieder.
   burning_since: Brennt seit {when}
-  last: Zuletzt angefacht von **{name}** um {when}
-  roaring_bonus: 'Lodernd: doppelte Chance auf Glänzend!'
-  drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
-  drop_fell_shiny: "🌟 Ein **Glänzender** Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
-  footer: Fache es ab und zu an, um es brennend zu halten. Sticker fallen aus der Glut.
+  last: Zuletzt nachgelegt von **{name}** am {when}
+  roaring_bonus: 'Lodernd: doppelte Shiny-Chance!'
+  drop_fell: "✨ Ein Sticker flatterte aus der Glut: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
+  drop_fell_shiny: "🌟 Ein **Shiny**-Sticker flatterte aus der Glut: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
+  footer: Lege hin und wieder nach, um das Feuer am Brennen zu halten. Sticker fallen aus der Glut.
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -389,28 +389,28 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Signalfeuer angefacht: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast das Signalfeuer wieder angezündet: {fuel}% Öl. +{xp} XP."
-  beacon_up_shared: "🎉 Das Signalfeuer hat Stufe {level} erreicht: das nächste Anfachen ist nach {every} möglich und es brennt länger."
+  stoked: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
+  relit: "🔥 Du hast das Leuchtfeuer wieder entzündet: {fuel}% Öl. +{xp} XP."
+  beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: das nächste Nachlegen ist ab {every} möglich und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Das nächste Anfachen ist um {when} für jemand anderen möglich: gib die Fackel weiter!'
-  wait_cooldown: "⏳ Das Signalfeuer wurde vor Kurzem angefacht. Das nächste Anfachen ist um {when} möglich."
-  wait_twice: "⏳ Du hast es zuletzt angefacht: das nächste Anfachen muss von jemand anderem kommen. Du kannst wieder danach oder wenn es erlischt anzünden."
+  next_stoke_shared: 'Das nächste Nachlegen ist möglich ab {when}, für jemand anderen: gib die Fackel weiter!'
+  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich geschürt. Das nächste Nachlegen ist ab {when} möglich."
+  wait_twice: "⏳ Du hast es zuletzt geschürt: das nächste Nachlegen muss von jemand anderem kommen. Du kannst wieder nachlegen, nachdem jemand anderes es getan hat oder wenn es kalt geworden ist."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
-  shiny_word: ", Glänzend"
-  too_late: 'Zu spät: **{name}** hat ihn um {when} beansprucht.'
-  nothing_to_claim: Es wartet gerade kein Sticker. Fache das Signalfeuer an, vielleicht fällt einer heraus.
+  shiny_word: ", Shiny"
+  too_late: 'Zu spät: **{name}** hat ihn am {when} beansprucht.'
+  nothing_to_claim: Es wartet gerade kein Sticker. Schüre das Leuchtfeuer und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
-  album_title: "{name}s Feldbuch · [{tag}] {set}"
+  album_title: "{name}s Feldjournal · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    Gesammelt **{have}/{total}** Sticker · **{shiny}** Glänzend
+    Gesammelt **{have}/{total}** Sticker · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Noch keine Sticker: fache das Signalfeuer an und beanspruche, was herausfällt.'
-  book_heading: "[{tag}] Feldbuch · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Glänzend"
+  album_empty: 'Noch keine Sticker: Schüre das Leuchtfeuer und beanspruche, was herausfällt.'
+  book_heading: "[{tag}] Feldjournal · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
   book_guests: "[{tag}] Gästesticker"
   album_guests: "🤝 **Gäste von [{tag}]**"
   book_spread: Seite {n} von {total}
@@ -418,52 +418,61 @@ bot_lantern:
   btn_book_next: Weiter
   btn_profile: Profil
   btn_album_short: Album
-  profile_heading: "{name}s Laternen-Profil · [{tag}]"
+  profile_heading: "{name}s Laternenprofil · [{tag}]"
   profile_level: Level {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Anfach-Aktionen
-  profile_relights: Wiederzündungen
+  profile_stokes: Geschürt
+  profile_relights: Entzündet
   profile_stickers: Sticker
-  profile_shiny: Glänzend
-  profile_place: 'Rang #{place} von {of} in WLO nach XP'
-  profile_unplaced: Fache das Signalfeuer an, um dem WLO-Ranking beizutreten
+  profile_shiny: Shiny
+  profile_place: 'Platz #{place} von {of} im WLO nach XP'
+  profile_unplaced: Schüre das Leuchtfeuer, um am WLO-Ranking teilzunehmen
   profile_title_kindling: Anzündholz
   profile_title_ember_tender: Glutpfleger
   profile_title_torchbearer: Fackelträger
   profile_title_flamekeeper: Flammenhüter
-  profile_title_beacon_warden: Signalfeuer-Wächter
-  profile_title_lantern_keeper: Laternen-Wächter
-  wlo_only: Halte die Laterne brennend wird auf dem Discord-Server von WLO gespielt.
+  profile_title_beacon_warden: Leuchtfeuerwächter
+  profile_title_lantern_keeper: Laternenwärter
+  wlo_only: Halte die Laterne brennend wird auf dem WLO Discord-Server gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Beim Signalfeuer ist etwas schiefgelaufen. Versuche es gleich noch einmal.
-  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder Steward startet es mit /lantern im entsprechenden Kanal.'
-  use_channel: 'Halte die Laterne brennend wird in {channel} gespielt: benutze dort /lantern.'
+  failed: Beim Leuchtfeuer ist etwas schiefgelaufen. Versuche es gleich noch einmal.
+  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder ein Steward startet es mit /lantern im entsprechenden Kanal.'
+  use_channel: 'Halte die Laterne brennend wird in {channel} gespielt: nutze /lantern dort.'
   post_recent: 'Das Spiel wurde gerade gepostet: {link}'
-  posted: Die Spielnachricht befindet sich jetzt in diesem Kanal{pinned}. Alle älteren Nachrichten wurden entfernt.
+  posted: Die Nachricht zum Spiel befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  theme_denied: Nur Stewards können das Thema ändern.
-  theme_now: Das Thema der Laterne ist **{theme}**.
-  theme_set: 'Thema festgelegt: **{theme}**. Die Spielnachricht ändert sich in einem Moment.'
-  theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den saisonalen Daten der Website, Klassisch gilt den Rest des Jahres.'
-  theme_fixed_note: 'Von einem Steward gewählt: es bleibt, bis jemand ein anderes Thema wählt oder Automatisch auswählt.'
+  theme_denied: Nur Stewards können das Design ändern.
+  round_title: "✨ Funken steigen vom Leuchtfeuer auf!"
+  round_help: Drücke den Button einer Laternenfarbe, wenn ein Funke sie erreicht. Wer zuerst einen Funken fängt, behält ihn; wenn die Funken verglühen, siehst du, was du gefangen hast.
+  round_you_caught: "✨ Die Funken sind verglüht. Du hast {n} gefangen (+{xp} XP)."
+  round_you_none: "✨ Die Funken sind verglüht. Du hast diesmal keinen gefangen."
+  round_you_shiny: "🌟 Du hast einen glänzenden Sticker in der Glut gefunden: **{sticker}** ({rarity}, +{xp} XP)!"
+  round_started: Eine Funkenrunde startet in der Spielnachricht.
+  round_busy: Eine Funkenrunde läuft bereits.
+  round_no_post: 'Poste zuerst das Spiel: die Runde läuft in dessen Nachricht.'
+  round_denied: Nur Stewards können eine Funkenrunde starten.
+  theme_now: Das Design der Laterne ist **{theme}**.
+  theme_set: 'Design gesetzt: **{theme}**. Die Nachricht zum Spiel ändert sich in einem Moment.'
+  theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den saisonalen Daten der Seite, Klassisch den Rest des Jahres.'
+  theme_fixed_note: 'Von einem Steward gewählt: es bleibt, bis jemand ein anderes Design wählt oder Automatisch einstellt.'
   theme_auto: Automatisch
   theme_classic: Klassisch
   theme_christmas: Weihnachten
   theme_newyear: Neujahr
-  wipe_ask_all: Halte die Laterne brennend für alle zurücksetzen? Das Signalfeuer geht zurück auf Stufe 1 und kalt, und das Level, die XP sowie die Sticker jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt, wo sie ist.
-  wipe_ask_beacon: Signalfeuer zurücksetzen? Es geht zurück auf Stufe 1 und kalt. Spieler behalten ihre Level, XP und Sticker. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_xp: Alle Spieler-Level und XP zurücksetzen? Jeder geht zurück auf Level 1. Die Sticker und das Signalfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_stickers: Alle Spieler-Sticker löschen? Jedes Album wird geleert. Level, XP und Signalfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_all: Halte die Laterne brennend für alle zurücksetzen? Das Leuchtfeuer geht zurück auf Level 1 und kalt, und das Level, die XP und die Sticker jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt, wo sie ist.
+  wipe_ask_beacon: Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Sticker. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_xp: Level und XP aller Spieler zurücksetzen? Jeder geht zurück auf Level 1. Die Sticker und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_stickers: Sticker aller Spieler zurücksetzen? Jedes Album wird geleert. Die Level, XP und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
   btn_wipe: Alles zurücksetzen
-  btn_wipe_beacon: Signalfeuer zurücksetzen
+  btn_wipe_beacon: Leuchtfeuer zurücksetzen
   btn_wipe_xp: Level und XP zurücksetzen
   btn_wipe_stickers: Sticker zurücksetzen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Signalfeuer startet wieder bei kalt.
-  wiped_beacon: 'Das Signalfeuer wurde zurückgesetzt: zurück auf Stufe 1 und kalt. Spieler behalten ihre Level, XP und Sticker.'
-  wiped_xp: Level und XP von {players} Spielern wurden zurückgesetzt. Deren Sticker und das Signalfeuer bleiben erhalten.
-  wiped_stickers: Sticker von {players} Spielern wurden gelöscht. Deren Level, XP und das Signalfeuer bleiben erhalten.
-  post_failed: Der Bot konnte hier nicht posten. Er benötigt Berechtigungen für Kanäle anzeigen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um es anzupinnen).
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden geleert, und das Leuchtfeuer beginnt wieder kalt.
+  wiped_beacon: 'Das Leuchtfeuer wurde zurückgesetzt: zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Sticker.'
+  wiped_xp: Die Level und XP von {players} Spielern wurden zurückgesetzt. Ihre Sticker und das Leuchtfeuer bleiben erhalten.
+  wiped_stickers: Die Sticker von {players} Spielern wurden zurückgesetzt. Ihre Level und XP und das Leuchtfeuer bleiben erhalten.
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt Berechtigungen zum Kanal ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."
@@ -609,34 +618,34 @@ bot_register:
 bot_commands:
   calendar: Zeige das Kapitol und die heutigen Events
   calendar_view: 'Was soll angezeigt werden (leer: Kapitol-Karte)'
-  calendar_view_capitol: "👑 Kapitol: Halter, täglicher Reset und nächste Events"
-  calendar_view_alliance: "🛡️ Allianz: Events deiner Allianz heute"
+  calendar_view_capitol: "👑 Kapitol: Inhaber, täglicher Reset und was als Nächstes kommt"
+  calendar_view_alliance: "🛡️ Allianz: heutige Events deiner Allianz"
   calendar_view_kingdom: "🏰 Königreich: serverweite Events heute"
   calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Kapitol-Events"
   calendar_share: 'Wer sieht die Antwort (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Fordere einen Portal-Link an, um wöchentliche Truhen-Nominierungen einzureichen
-  nominate_authenticated: Fordere einen authentifizierten Portal-Link an, um wöchentliche Truhen-Nominierungen einzureichen
-  nominate_show: Leer lassen für den Nominierungs-Link
-  nominate_show_link: "🔗 Nominierungs-Link abrufen"
+  nominate: Fordere einen Portallink zur Einreichung wöchentlicher Truhennominierungen an
+  nominate_authenticated: Fordere einen authentifizierten Portallink zur Einreichung wöchentlicher Truhennominierungen an
+  nominate_show: Leer lassen für den Nominierungslink
+  nominate_show_link: "🔗 Nominierungslink erhalten"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: für eine andere Allianz handeln (Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler auswählen (Anführer)'
+  nominate_alliance: 'Stewards: für eine andere Allianz agieren (Testlink, wenn Belohnungen geschlossen sind)'
+  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler wählen (Anführer)'
   caravan_action: Leer lassen, um den Rotor zu sehen
   caravan_show: "👀 Rotor anzeigen"
-  caravan_pick: "✅ Spieler auswählen"
-  caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Spielername im Spiel (für Auswahl oder Rückgängig)
-  caravan_alliance: 'Stewards: Allianz-Tag einer anderen Allianz'
-  rewards: 'Belohnungen dieser Woche: Status und Ergebnis des Königreichskrieg (Stewards)'
+  caravan_pick: "✅ Spieler wählen"
+  caravan_unpick: "↩️ Wahl rückgängig machen"
+  caravan_player: Der In-Game-Name des Spielers (zum Wählen oder Rückgängigmachen)
+  caravan_alliance: 'Stewards: Tag einer anderen Allianz'
+  rewards: 'Belohnungen dieser Woche: Status und das Königreichskrieg-Ergebnis (Stewards)'
   rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg-Ergebnis: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg-Ergebnis: Verloren (Steward)'
+  rewards_won: 'Königreichskrieg-Ergebnis: Sieg (Steward)'
+  rewards_lost: 'Königreichskrieg-Ergebnis: Niederlage (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Kapitol-Überschreibungen und Käufe zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz ansehen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur für Admins)
+  rewards_reset_overrides: Kapitol-Overrides und -Buyouts zurücksetzen (Steward)
+  rank: NAP-Rankings der Allianz anzeigen oder verwalten
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admins)
   rank_tag: Allianz-Tag (z. B. ABC)
   rank_position: Neue Rangposition (z. B. 1 bis 10)
   rank_list: Aktuelle NAP-Rankings und Tabellen anzeigen
@@ -645,25 +654,25 @@ bot_commands:
   sb_day: Tag des Zyklus (1-7)
   rules: Server- und Königreich-NAP-Regeln anzeigen
   rules_rule: Spezifische Regelnummer zum Anzeigen
-  map: Live-Territoriumskarte ansehen
-  map_long: Live-Territoriumskarte von Last Asylum ansehen
-  menu: LA-S78-Portal hier in Discord öffnen
-  lantern: 'Halte die Laterne brennend: fache WLOs Signalfeuer an und sammle Sticker'
-  lantern_action_post: Leer lassen, um das Spiel in diesen Kanal zu posten
+  map: Live-Gebietskarte anzeigen
+  map_long: Live-Gebietskarte von Last Asylum anzeigen
+  menu: Öffne das LA-S78-Portal hier im Discord
+  lantern: 'Halte die Laterne brennend: WLOs Leuchtfeuer schüren und Sticker sammeln'
+  lantern_action_post: Leer lassen, um das Spiel in diesem Kanal zu posten
   lantern_album: "📖 Mein Album"
   lantern_profile: "👤 Mein Profil"
-  lantern_theme: "🎨 Thema ändern (Stewards)"
-  lantern_wipe_beacon: "🧹 Signalfeuer zurücksetzen: zurück auf Stufe 1 (Stewards)"
+  lantern_theme: "🎨 Design ändern (Stewards)"
+  lantern_wipe_beacon: "🧹 Leuchtfeuer zurücksetzen: zurück auf Level 1 (Stewards)"
   lantern_wipe_xp: "🧹 Alle Level und XP zurücksetzen (Stewards)"
   lantern_wipe_stickers: "🧹 Alle Sticker zurücksetzen (Stewards)"
   lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
   lantern_sparks: "✨ Jetzt eine Funkenrunde starten (Stewards)"
-  devupdate: Live-Daten in die Daten der Test-Seite kopieren (nur Stewards; nur du siehst die Antwort)
-  registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
-  registerbot_action: Aktion ausführen (leer lassen für Registrierungs-Portal-Link)
-  registerbot_sync: Alle registrierten Server synchronisieren (nur für Admins)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticket-Status prüfen
+  devupdate: Live-Daten in die Test-Site-Daten kopieren (nur Stewards; nur du siehst die Antwort)
+  registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
+  registerbot_action: Auszuführende Aktion (leer lassen, um Registrierungs-Portallink zu erhalten)
+  registerbot_sync: Alle registrierten Server synchronisieren (nur Admins)
+  suggest: Regelvorschlag einreichen, Allianzproblem melden oder Ticketstatus prüfen
   suggest_type: Ticket-Kategorie auswählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Königreich / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird privat durch deine R4/R5s behandelt)"
-  suggest_status: "📋 Meinen Ticket-Status ansehen (Aktiv & kürzliche Historie)"
+  suggest_nap: "👑 Königreich- / NAP-Vorschlag (Serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianzproblem (wird vertraulich von R4/R5 behandelt)"
+  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & kürzliche Historie)"
