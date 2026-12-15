@@ -445,7 +445,6 @@ bot_lantern:
   theme_denied: Solo los Administradores pueden cambiar el tema.
   round_title: "✨ ¡Chispas suben desde la baliza!"
   round_help: Presiona el botón del color de una linterna cuando una chispa llegue a ella. El primero en atrapar una chispa se la queda; cuando las chispas se apaguen, verás lo que atrapaste.
-  round_you_caught: "✨ Las chispas se han apagado. Atrapaste {n} (+{xp} XP)."
   round_you_none: "✨ Las chispas se han apagado. No atrapaste ninguna esta vez."
   round_you_shiny: "🌟 Encontraste una pegatina brillante entre las brasas: **{sticker}** ({rarity}, +{xp} XP)!"
   round_started: Una ronda de chispas está comenzando en el mensaje del juego.

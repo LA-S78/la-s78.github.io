@@ -445,7 +445,6 @@ bot_lantern:
   theme_denied: Solo gli Steward possono cambiare il tema.
   round_title: "✨ Dalle braci si stanno alzando delle scintille!"
   round_help: Premi il pulsante del colore della lanterna quando una scintilla la raggiunge. Il primo che cattura una scintilla la tiene; quando le scintille svaniranno, vedrai cosa hai catturato.
-  round_you_caught: "✨ Le scintille sono svanite. Hai catturato {n} (+{xp} XP)."
   round_you_none: "✨ Le scintille sono svanite. Questa volta non ne hai catturata nessuna."
   round_you_shiny: "🌟 Hai trovato uno sticker lucente tra le braci: **{sticker}** ({rarity}, +{xp} XP)!"
   round_started: Un round di scintille sta iniziando nel messaggio del gioco.

@@ -17,6 +17,11 @@
 //   - XP: stoking 5 to 40 (more as the cooldown grows), a relight 25 or a stoke's if more;
 //     stickers by rarity (Common 10 … Relic 165), Shiny ×2, a duplicate half.
 //   - Players' levels: level n → n+1 takes 100 + 50 × (n − 1) XP.
+//   - Coins (step S3, owner, 2026-12-15): a stoke 2, a relight 3, a spark caught 3. Spent on
+//     a reroll (owner, 2026-12-15): one copy of a duplicate and REROLL_COST[its rarity] coins
+//     for another sticker of the same rarity (today's), any but the one traded: it can be one
+//     the player has already, so it's a gamble. A Shiny copy traded gives a Shiny sticker; a
+//     plain one has a drop's 5% chance.
 //   - Rarity follows might (owner): once a day the set is ranked by the players' might in
 //     the tracker (matched by name): the top 10% Relic, then 15% Epic, 25% Rare, 25% Uncommon,
 //     the rest Common (api/_lantern_rarity.js). A drop keeps the rarity it fell with, and a
@@ -31,7 +36,7 @@
 //              can't both win
 //   rarity     JSON { at, rarity: { sticker: rarity }, might: { sticker: might } }: today's
 //   p:<uid>    a player's hash: xp, name, c:<sticker> (how many), s:<sticker> (how many Shiny),
-//              stokes, relights (how many of each, since 2026-12-14: the profile card)
+//              stokes, relights (how many of each, since 2026-12-14: the profile card), coins
 //   post       JSON { channel, message }: the game's message in Discord
 //   rarity-job set while the rarities are being worked out (an hour at most)
 //   copied     set for a day once today's copy of the albums is in the Gist (step L3)
@@ -53,6 +58,12 @@ export const STOKE_FUEL = 12;
 export const RELIGHT_FUEL = 40;
 const BURN_COOLDOWNS = 20;
 export const ROARING = 90;
+/** Coins earned (step S3): a stoke, a relight, a spark caught in a round. */
+export const COINS = { stoke: 2, relight: 3, spark: 3 };
+/** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
+export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
+/** A rerolled sticker's chance of being Shiny (a drop's, with the beacon below roaring). */
+const REROLL_SHINY = 0.05;
 
 /** The beacon's top level (owner, 2026-12-14: was 15, where the cooldown stopped growing). */
 export const MAX_LEVEL = 30;
@@ -332,6 +343,98 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     stickers,
     stokes: Number(h.stokes) || 0,
     relights: Number(h.relights) || 0,
+    coins: Number(h.coins) || 0,
+  };
+}
+
+/**
+ * What a player could reroll: [{ sticker, n, shiny, plain, cost }] for each sticker they have
+ * more than once whose rarity (today's) has another sticker, in the set's order. `plain`: plain
+ * copies (n − shiny); a Shiny copy can be traded when `shiny` > 0, a plain one when `plain` > 0.
+ */
+export const duplicates = (player, stickers = STICKERS) =>
+  stickers
+    .filter((s) => (player.stickers[s.id]?.n || 0) > 1)
+    .filter((s) => stickers.some((o) => o.id !== s.id && o.rarity === s.rarity))
+    .map((s) => {
+      const { n, shiny } = player.stickers[s.id];
+      return { sticker: s, n, shiny, plain: n - shiny, cost: REROLL_COST[s.rarity] };
+    });
+
+/** A reroll's new sticker (pure): any other of the traded one's rarity, at even odds. */
+export function rerollSticker(rand, stickers, traded) {
+  const old = stickers.find((s) => s.id === traded);
+  const pool = stickers.filter((s) => s.id !== traded && s.rarity === old?.rarity);
+  return pool.length ? pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))] : null;
+}
+
+// Takes the cost and one copy of the duplicate, if the player still has both (KEYS[1] the
+// player; ARGV: sticker id, cost, 1 to trade a Shiny copy). 1: done; 0: too few coins; -1: no
+// such spare copy.
+const REROLL_SCRIPT = `
+local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[1]) or '0')
+local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[1]) or '0')
+if n < 2 then return -1 end
+if ARGV[3] == '1' then
+  if s < 1 then return -1 end
+elseif n - s < 1 then return -1 end
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[2]) then return 0 end
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
+redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[1], -1)
+if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[1], -1) end
+return 1`;
+
+/**
+ * A player trades one copy of a duplicate (a Shiny one if `shiny`) and its rarity's
+ * REROLL_COST for another sticker of that rarity. Returns { result: 'poor', coins, cost } (too
+ * few coins), { result: 'none' } (no such spare copy any more, or nothing to roll), or
+ * { result: 'ok', traded, sticker, shiny, duplicate, xp, xpTotal, coins, cost } (coins: left).
+ */
+export async function reroll({
+  uid,
+  name,
+  traded,
+  shiny: tradeShiny = false,
+  rand = Math.random,
+  env = process.env,
+}) {
+  const k = keys(env, uid);
+  const stickers = await currentStickers({ env });
+  const old = stickers.find((s) => s.id === traded);
+  if (!old || !rerollSticker(() => 0, stickers, traded)) return { result: 'none' };
+  const cost = REROLL_COST[old.rarity] ?? REROLL_COST.common;
+  const [done, coinsNow] = await store(
+    [
+      ['EVAL', REROLL_SCRIPT, 1, k.player, String(traded), cost, tradeShiny ? '1' : '0'],
+      ['HGET', k.player, 'coins'],
+    ],
+    { env },
+  );
+  if (Number(done) === 0) return { result: 'poor', coins: Number(coinsNow) || 0, cost };
+  if (Number(done) !== 1) return { result: 'none' };
+  const sticker = rerollSticker(rand, stickers, traded);
+  // A Shiny traded stays Shiny; a plain copy has a drop's chance
+  const shiny = tradeShiny || rand() < REROLL_SHINY;
+  const [count] = await store([['HINCRBY', k.player, `c:${sticker.id}`, 1]], { env });
+  const duplicate = Number(count) > 1;
+  const xp = stickerXp(sticker.rarity, { shiny, duplicate });
+  const cmds = [
+    ['HINCRBY', k.player, 'xp', xp],
+    ['HSET', k.player, 'name', String(name).slice(0, 60)],
+  ];
+  if (shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
+  const [xpTotal] = await store(cmds, { env });
+  return {
+    result: 'ok',
+    traded: old,
+    sticker,
+    shiny,
+    duplicate,
+    xp,
+    xpTotal: Number(xpTotal),
+    coins: Number(coinsNow) || 0,
+    cost,
   };
 }
 
@@ -393,15 +496,23 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
-    const [xpTotal] = await store(
+    const coins = out.relit ? COINS.relight : COINS.stoke;
+    const [xpTotal, , , coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
         ['HSET', k.player, 'name', String(name).slice(0, 60)],
         ['HINCRBY', k.player, out.relit ? 'relights' : 'stokes', 1],
+        ['HINCRBY', k.player, 'coins', coins],
       ],
       { env },
     );
-    return { ...out, xpTotal: Number(xpTotal), next: out.beacon.next };
+    return {
+      ...out,
+      xpTotal: Number(xpTotal),
+      coins,
+      coinsTotal: Number(coinsTotal),
+      next: out.beacon.next,
+    };
   }
   throw new Error('The beacon was too busy: try again.');
 }
@@ -539,7 +650,7 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
   // The fields to clear from each player (all: the whole player)
   const fields =
     part === 'xp'
-      ? ['xp', 'stokes', 'relights']
+      ? ['xp', 'stokes', 'relights', 'coins']
       : part === 'stickers'
         ? STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`])
         : null;

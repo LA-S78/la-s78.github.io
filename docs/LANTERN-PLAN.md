@@ -254,9 +254,19 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      of what they caught and any Shiny (through their last press's token).
    - Each spark: 5 XP, and a 4% chance of a Shiny sticker "found among the embers" (rolled as
      a drop, straight into the album, with its Shiny XP).
-   Next: S3 coins and the shop (the Hearth's shared upgrades, the Ember Market's XP boosters,
-   a reroll for a duplicate sticker), S4 the page and Activity (Ably for smooth sparks and
-   live scores).
+   *S3a, coins and the duplicate reroll (built):* coins are a player's `coins` field: a stoke
+   2, a relight 3, a spark caught 3 (`COINS` in `api/_lantern.js`); the stoke reply and the
+   round's summary say how many, the album's heading shows the total. 🎲 **Reroll** (in the
+   album when the player has a duplicate, and under the claim of a duplicate) opens a private
+   menu of the copies they can trade and afford: one copy and its rarity's cost (`REROLL_COST`:
+   Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100, by today's rarity) for another sticker
+   of the same rarity, at even odds, never the one traded but maybe one they have (a gamble).
+   A plain copy gives a 5% Shiny chance; a 🌟 Shiny copy (its own choice in the menu) always
+   gives a Shiny. A rarity with one sticker can't be rerolled. The cost and the copy
+   are taken in one script, so two presses at once can't both spend the same spare. "Wipe
+   everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
+   Next: S3b the shop (the Hearth's shared upgrades, the Ember Market's XP boosters), S4 the
+   page and Activity (coins and rerolls there; Ably for smooth sparks and live scores).
 
 ## What the owner provides
 

@@ -445,7 +445,6 @@ bot_lantern:
   theme_denied: Sadece yetkililer temayı değiştirebilir.
   round_title: "✨ Fenerden kıvılcımlar yükseliyor!"
   round_help: Bir kıvılcım fenere ulaştığında fenerin rengindeki butona bas. İlk yakalayan çıkartmayı alır; kıvılcımlar söndüğünde ne yakaladığını göreceksin.
-  round_you_caught: "✨ Kıvılcımlar söndü. {n} tane yakaladın (+{xp} XP)."
   round_you_none: "✨ Kıvılcımlar söndü. Bu sefer bir şey yakalayamadın."
   round_you_shiny: "🌟 Közlerin arasında parlak bir çıkartma buldun: **{sticker}** ({rarity}, +{xp} XP)!"
   round_started: Oyun mesajında bir kıvılcım turu başlıyor.

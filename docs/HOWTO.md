@@ -526,7 +526,12 @@ fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
-Stewards can start one with `/lantern action:sparks`. The numbers (chance, gap, XP, Shiny
+Stewards can start one with `/lantern action:sparks`.
+
+**Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
+them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
+rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
+`COINS` and `REROLL_COST` in `api/_lantern.js`. The numbers (chance, gap, XP, Shiny
 chance) are at the top of `api/_lantern_round.js`; `ROUNDS_FROM_STOKES` switches stoke rounds off.
 The numbers (chance, gap, length, XP, Shiny chance) are at the top of `api/_lantern_round.js`.
 

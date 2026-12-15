@@ -445,7 +445,6 @@ bot_lantern:
   theme_denied: Seuls les Intendants peuvent changer le thème.
   round_title: "✨ Des étincelles montent de la balise !"
   round_help: Appuyez sur le bouton de la couleur de la lanterne lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde ; une fois que les étincelles s'éteignent, vous verrez ce que vous avez attrapé.
-  round_you_caught: "✨ Les étincelles se sont éteintes. Vous en avez attrapé {n} (+{xp} XP)."
   round_you_none: "✨ Les étincelles se sont éteintes. Vous n'en avez pas attrapé cette fois-ci."
   round_you_shiny: "🌟 Vous avez trouvé un autocollant brillant parmi les braises : **{sticker}** ({rarity}, +{xp} XP) !"
   round_started: Un tour d'étincelles commence dans le message du jeu.
