@@ -103,8 +103,8 @@ export const STICKERS = [
   { id: 'raven', name: 'RA-veN', player: 'RA-veN', rank: 'R2', rarity: 'common', image: true },
   { id: 'ruva', name: 'Ruva', player: 'RuvArch', rank: 'R3', rarity: 'common', image: true },
   { id: 'shaun', name: 'Shaun', player: 'Shaun073', rank: 'R2', rarity: 'common', image: true },
-  { id: 'thunderking', name: 'ThunderKing', player: 'ThunderKingArch', rank: 'R3', rarity: 'common', image: true },
-  // Matched by the beer mugs (no WLO name holds "mergiuu"): for the owner to confirm
+  { id: 'thunderking', name: 'ThunderKing', player: 'ThunderKingArch', rank: 'R3', rarity: 'common', image: true, shinyFx: true },
+  // In-game name confirmed by the owner (no WLO name holds "mergiuu")
   { id: 'justmergiuu', name: 'Justmergiuu', player: 'TwoMorebeersss', rank: 'R3', rarity: 'rare', image: true },
   { id: 'grimm', name: 'GRiMM', player: 'GRiMM', rank: 'R3', rarity: 'epic', image: true },
   { id: 'reapertfw', name: 'Reapertfw', player: 'Reapertfw2', rank: 'R2', rarity: 'uncommon', image: true },

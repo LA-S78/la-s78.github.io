@@ -529,7 +529,7 @@ whose player it can't find yet (a wrong name, or not in these alliances).
 A player from **another server** can have a sticker too: they go on a page of their own,
 "Guests from afar", which doesn't say where they're from. Give Claude their in-game name and
 server (and alliance, if you know it) so their rarity can follow their might.
-A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba): send the
+A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing): send the
 sticker and its effects as separate pictures, plus a looping animation of the effects (a GIF
 from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
 album and Discord show the still picture with the effects on top; a Shiny copy opened in the
