@@ -71,7 +71,7 @@ Pick 3 to 5 players, ideally in different time zones.
       Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **My album** and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
-      (three spreads); the missing stickers are silhouettes. Check it on a phone too.
+      (four spreads); the missing stickers are silhouettes. Check it on a phone too.
 - [ ] Over a day or two: is the cooldown about right? Does the beacon go cold too fast or too
       slowly? Are drops too rare or too common? Tell Claude what to change (the numbers are
       in `api/_lantern.js`), then wipe.

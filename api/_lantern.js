@@ -488,6 +488,15 @@ export async function saveTheme(mode, { env = process.env } = {}) {
 export const brazierPicture = (theme, state) =>
   `/images/lantern/${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
 
+/**
+ * The Discord message's picture: a seasonal theme's brazier already standing in its scene
+ * (one picture, the sides cropped; made by `_scripts/lantern_posts.py`), Classic's alone.
+ */
+export const postPicture = (theme, state) =>
+  THEMES.includes(theme) && theme !== 'classic'
+    ? `/images/lantern/${theme}/post-${state}.webp`
+    : brazierPicture('classic', state);
+
 /** What the game's message last showed (a readiness), so the 5-minute check edits it on a change. */
 export async function readShown({ env = process.env } = {}) {
   const [raw] = await store([['GET', keys(env).shown]], { env });
