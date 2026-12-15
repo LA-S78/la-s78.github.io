@@ -48,6 +48,25 @@ strings: [lantern]
           <span class="ln-drop-title" id="ln-drop-title"></span>
           <span class="ln-drop-sub">{{ "lantern.drop_claim" | t }}</span>
         </button>
+        <!-- A spark round (step S4b, js/lantern.js): five lanterns across the top, sparks rising
+             from the flames towards them; press a lantern (or 1–5) as a spark reaches it -->
+        <div class="ln-round" id="ln-round" hidden>
+          <canvas class="ln-round-sparks" id="ln-round-sparks" aria-hidden="true"></canvas>
+          <div class="ln-lanterns" role="group" aria-label="{{ 'lantern.round_lanterns' | t }}">
+            <button type="button" class="ln-lantern" data-col="0" aria-keyshortcuts="1" aria-label="{{ 'lantern.round_lantern_0' | t }}"><span class="ln-lantern-glass" aria-hidden="true"></span></button>
+            <button type="button" class="ln-lantern" data-col="1" aria-keyshortcuts="2" aria-label="{{ 'lantern.round_lantern_1' | t }}"><span class="ln-lantern-glass" aria-hidden="true"></span></button>
+            <button type="button" class="ln-lantern" data-col="2" aria-keyshortcuts="3" aria-label="{{ 'lantern.round_lantern_2' | t }}"><span class="ln-lantern-glass" aria-hidden="true"></span></button>
+            <button type="button" class="ln-lantern" data-col="3" aria-keyshortcuts="4" aria-label="{{ 'lantern.round_lantern_3' | t }}"><span class="ln-lantern-glass" aria-hidden="true"></span></button>
+            <button type="button" class="ln-lantern" data-col="4" aria-keyshortcuts="5" aria-label="{{ 'lantern.round_lantern_4' | t }}"><span class="ln-lantern-glass" aria-hidden="true"></span></button>
+          </div>
+          <div class="ln-round-time" aria-hidden="true"><div class="ln-round-time-fill" id="ln-round-time-fill"></div></div>
+        </div>
+      </div>
+      <div class="ln-round-info" id="ln-round-info" hidden>
+        <p class="ln-round-title">{{ "lantern.round_title" | t }}</p>
+        <p class="ln-round-help">{{ "lantern.round_help" | t }}</p>
+        <p class="ln-round-scores" id="ln-round-scores"></p>
+        <p class="ln-round-toast" id="ln-round-toast" role="status" aria-live="polite"></p>
       </div>
 
       <div class="ln-state-row">
@@ -97,6 +116,7 @@ strings: [lantern]
           <button type="button" class="btn" data-test="drop-shiny">{{ "lantern.test_drop_shiny" | t }}</button>
           <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_end_cooldown" | t }}</button>
           <button type="button" class="btn" data-test="rarity">{{ "lantern.test_rarity" | t }}</button>
+          <button type="button" class="btn" data-test="sparks">{{ "lantern.test_sparks" | t }}</button>
         </div>
         <div class="ln-test-row">
           <button type="button" class="btn" data-test="oil" data-value="0"></button>

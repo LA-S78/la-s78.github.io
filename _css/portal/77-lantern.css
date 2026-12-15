@@ -1303,3 +1303,179 @@
 .ln-reroll-btn.is-shiny {
   border-color: color-mix(in srgb, #fde68a 60%, var(--border-color));
 }
+
+/* A spark round (step S4b): five lanterns across the top of the stage, sparks drawn on a
+   canvas from the flames up to them (js/lantern.js); the stage grows a band for the lanterns
+   in the Classic look (the scenes have room above the brazier) */
+.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-stage {
+  width: min(100%, 360px);
+  padding-top: 72px;
+}
+.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-brazier {
+  width: 78%;
+  margin: 0 auto;
+}
+.ln-round {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ln-round[hidden] {
+  display: none;
+}
+.ln-round-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ln-lanterns {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  pointer-events: auto;
+}
+.ln-lantern {
+  --c: #e53935;
+  position: relative;
+  width: min(48px, 12vw);
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 2px solid #2b1d12;
+  border-radius: 10px 10px 12px 12px;
+  background: var(--c);
+  cursor: pointer;
+  box-shadow:
+    0 0 0 3px rgba(43, 29, 18, 0.55),
+    0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ln-lantern::before,
+.ln-lantern::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  height: 7px;
+  background: #3a2716;
+  border-radius: 3px;
+}
+.ln-lantern::before {
+  top: -8px;
+}
+.ln-lantern::after {
+  bottom: -8px;
+}
+.ln-lantern-glass {
+  position: absolute;
+  inset: 16% 26%;
+  border-radius: 8px;
+  background: #fff6c8;
+  opacity: 0.55;
+}
+.ln-lantern[data-col='1'] {
+  --c: #fb8c00;
+}
+.ln-lantern[data-col='2'] {
+  --c: #fdd835;
+}
+.ln-lantern[data-col='3'] {
+  --c: #43a047;
+}
+.ln-lantern[data-col='4'] {
+  --c: #1e88e5;
+}
+.ln-lantern.is-ready {
+  filter: brightness(1.25);
+  box-shadow:
+    0 0 0 3px #fff3b0,
+    0 0 26px 6px color-mix(in srgb, var(--c) 80%, #fff3b0);
+}
+.ln-lantern.is-ready .ln-lantern-glass {
+  opacity: 0.95;
+}
+.ln-lantern.is-pressed {
+  animation: ln-press 0.18s ease;
+}
+@keyframes ln-press {
+  50% {
+    transform: scale(0.88);
+  }
+}
+.ln-lantern:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 5px;
+}
+.ln-lanterns.is-resting .ln-lantern {
+  filter: grayscale(0.7) brightness(0.7);
+  cursor: wait;
+}
+.ln-round-time {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.ln-round-time-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #fb923c, #fde68a);
+}
+.ln-round-info {
+  margin: 6px 0 2px;
+  text-align: center;
+}
+.ln-round-info[hidden] {
+  display: none;
+}
+.ln-round-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+.ln-round-help {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-app:not(.is-round) .ln-round-title,
+.ln-app:not(.is-round) .ln-round-help {
+  display: none;
+}
+.ln-round-scores {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.ln-round-toast {
+  min-height: 1.3em;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.ln-round-toast[data-tone='ok'] {
+  color: var(--accent-color);
+}
+.ln-round-toast[data-tone='bad'] {
+  color: #f87171;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-lantern {
+    transition: none;
+  }
+  .ln-lantern.is-pressed {
+    animation: none;
+  }
+}

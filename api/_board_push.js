@@ -36,25 +36,32 @@ export function boardChannel(env, id) {
   return `board:${where}:${id}`;
 }
 
+/** The Lantern's channel (spark rounds on the page, step S4b): one per deployment. */
+export function lanternChannel(env) {
+  return boardChannel(env, 'x').replace(/^board:(\w+):x$/, 'lantern:$1');
+}
+
 /** A person's code in Ably: from their Discord ID and the key's secret, so the ID isn't shown. */
-export function pushClientId(cfg, uid) {
-  return createHmac('sha256', cfg.secret).update(`board:${uid}`).digest('hex').slice(0, 20);
+export function pushClientId(cfg, uid, scope = 'board') {
+  return createHmac('sha256', cfg.secret).update(`${scope}:${uid}`).digest('hex').slice(0, 20);
 }
 
 const b64url = (v) =>
   Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
 
 /**
- * A token (Ably JWT) for one board's channel: listen and presence only, an hour long (the
- * page asks for a new one when it runs out).
+ * A token (Ably JWT) for one channel: listen and presence only (`listen`: listen only), an hour
+ * long (the page asks for a new one when it runs out).
  */
-export function boardToken(cfg, { channel, clientId, now = Date.now() }) {
+export function boardToken(cfg, { channel, clientId, now = Date.now(), listen = false }) {
   const iat = Math.floor(now / 1000);
   const header = { typ: 'JWT', alg: 'HS256', kid: cfg.keyName };
   const claims = {
     iat,
     exp: iat + TOKEN_SECONDS,
-    'x-ably-capability': JSON.stringify({ [channel]: ['subscribe', 'presence'] }),
+    'x-ably-capability': JSON.stringify({
+      [channel]: listen ? ['subscribe'] : ['subscribe', 'presence'],
+    }),
     'x-ably-clientId': clientId,
   };
   const body = `${b64url(header)}.${b64url(claims)}`;
@@ -63,7 +70,7 @@ export function boardToken(cfg, { channel, clientId, now = Date.now() }) {
 }
 
 /** Sends the board to everyone listening (errors are logged: the pages' checks catch up). */
-export async function publishBoard(cfg, channel, data) {
+export async function publishBoard(cfg, channel, data, name = 'board') {
   try {
     const res = await fetch(
       `https://${ABLY_HOST}/channels/${encodeURIComponent(channel)}/messages`,
@@ -73,14 +80,14 @@ export async function publishBoard(cfg, channel, data) {
           Authorization: `Basic ${Buffer.from(cfg.key).toString('base64')}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name: 'board', data: JSON.stringify(data), encoding: 'json' }),
+        body: JSON.stringify({ name, data: JSON.stringify(data), encoding: 'json' }),
         signal: AbortSignal.timeout(4000),
       },
     );
-    if (!res.ok) console.error('Planning board push:', res.status);
+    if (!res.ok) console.error(`Push (${name}):`, res.status);
     return res.ok;
   } catch (err) {
-    console.error('Planning board push:', err.message);
+    console.error(`Push (${name}):`, err.message);
     return false;
   }
 }

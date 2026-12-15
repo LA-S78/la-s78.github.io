@@ -20,6 +20,14 @@
 // - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
 //   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
 //   spare copy can be rerolled from the sticker's own view.
+// - Spark rounds (step S4b): when one runs (started by a stoke here or in Discord), five
+//   lanterns appear over the brazier and sparks rise towards them, drawn here from the round's
+//   seed (js/lantern-sparks.js), smoothly; press a lantern (or 1–5) as a spark reaches it.
+//   Catches show at once through Ably (the server sends each one; js/ably.js is only loaded
+//   then); without it the page asks every 2 s while a round runs. At the end the player is
+//   told what they caught.
+
+import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
 const API = '/api/dashboard';
 const CHECK_MS = 30 * 1000;
@@ -47,6 +55,9 @@ const state = {
   failed: 0,
   place: null, // the player's place in WLO ({ place, of }), from the last answer that had it
   sort: 'type',
+  // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
+  // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
+  round: null,
 };
 
 function stored(key) {
@@ -58,13 +69,13 @@ function stored(key) {
   }
 }
 
-async function api(method, body, { place = false } = {}) {
+async function api(method, body, { place = false, what = '1' } = {}) {
   const init = {
     method,
     headers: { Authorization: `Bearer ${stored('auth-session')}` },
     cache: 'no-store',
   };
-  let url = `${API}?lantern=1${place ? '&place=1' : ''}`;
+  let url = `${API}?lantern=${what}${place ? '&place=1' : ''}`;
   if (method === 'POST') {
     url = API;
     init.headers['Content-Type'] = 'application/json';
@@ -650,6 +661,8 @@ async function act(action) {
       else if (r.wait) say([t('wait_cooldown', { when: relative(r.until) })]);
       else {
         flare();
+        // A stoke can start a spark round (after the answer): Ably says so; else asked soon
+        if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
         say(
           [
             r.relit ? t('you_relit', { xp: r.xp }) : t('you_stoked', { n: r.added, xp: r.xp }),
@@ -727,6 +740,9 @@ async function test(btn) {
           : [t('test_rarity_none')],
         r.rarity ? 'ok' : 'bad',
       );
+    } else if (what === 'sparks') {
+      say([t(r.started ? 'test_sparks_started' : 'test_sparks_busy')], r.started ? 'ok' : 'bad');
+      if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
     } else say([t('test_done')], 'ok');
   } catch {
     say([t('failed')], 'bad');
@@ -744,6 +760,8 @@ function take(json) {
   state.failed = 0;
   $('ln-status').hidden = true;
   draw();
+  if (json.round) showRound(json.round);
+  if (json.push) startPush();
 }
 
 async function check() {
@@ -771,6 +789,317 @@ function gate(which) {
   $('ln-signed-out').hidden = which !== 'signed-out';
   $('ln-not-wlo').hidden = which !== 'not-wlo';
   $('ln-body').hidden = which !== '';
+}
+
+// --- The spark round (step S4b) ---
+
+const LANTERN_COLORS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5'];
+const ROUND_POLL_MS = 2000;
+const roundEnd = (rd) => rd.start + rd.steps * STEP_MS;
+
+/** A round as the server tells it (from a check, a press or Ably): shown, or brought up to date. */
+function showRound(feed) {
+  if (!feed?.id) return;
+  let rd = state.round;
+  if (!rd || rd.id !== feed.id) {
+    if (rd && !rd.over) endRound();
+    if (feed.over || serverNow() >= roundEnd(feed)) return;
+    rd = state.round = {
+      id: feed.id,
+      seed: feed.seed,
+      start: feed.start,
+      steps: feed.steps,
+      list: roundSparks(feed.seed, feed.steps),
+      caught: new Set(),
+      scores: [],
+      mine: { n: 0, xp: 0, coins: 0, shiny: [] },
+      blockedUntil: 0,
+      bursts: [],
+      over: false,
+    };
+    $('ln-app').classList.add('is-round');
+    $('ln-round').hidden = false;
+    $('ln-round-info').hidden = false;
+    $('ln-round-toast').textContent = '';
+    announce(t('round_started'));
+    runRound();
+    pollRound();
+  }
+  for (const i of feed.caught || []) {
+    if (!rd.caught.has(i)) {
+      rd.caught.add(i);
+      rd.bursts.push({ col: rd.list[i]?.col ?? 0, at: performance.now() });
+    }
+  }
+  rd.scores = feed.scores || rd.scores;
+  $('ln-round-scores').textContent = rd.scores.length
+    ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
+    : '';
+  if (feed.over) endRound();
+}
+
+/** Without Ably: the round asked for every 2 s while one runs (`look`: once, to find one). */
+async function pollRound(look = false) {
+  clearTimeout(state.roundTimer);
+  const rd = state.round;
+  if (push.on || document.hidden || (!rd && !look) || rd?.over) return;
+  try {
+    const { ok, json } = await api('GET', null, { what: 'round' });
+    if (ok) {
+      state.skew = json.now - Date.now();
+      if (json.round) showRound(json.round);
+      else if (state.round && serverNow() >= roundEnd(state.round) - STEP_MS) endRound();
+    }
+  } catch {
+    // the next one tries again
+  }
+  if (state.round && !state.round.over) state.roundTimer = setTimeout(pollRound, ROUND_POLL_MS);
+}
+
+/** The round is over: the lanterns go, and the player is told what they caught. */
+function endRound() {
+  const rd = state.round;
+  if (!rd || rd.over) return;
+  rd.over = true;
+  clearTimeout(state.roundTimer);
+  $('ln-app').classList.remove('is-round');
+  $('ln-round').hidden = true;
+  const m = rd.mine;
+  const lines = [
+    m.n ? tn('round_over_some', m.n, { xp: m.xp, coins: m.coins }) : t('round_over_none'),
+  ];
+  for (const f of m.shiny) {
+    const s = state.data?.stickers.find((x) => x.id === f.sticker);
+    lines.push(
+      t('round_shiny', { name: s?.name || f.sticker, rarity: rarityName(f.rarity), xp: f.xp }),
+    );
+  }
+  $('ln-round-toast').textContent = lines.join(' ');
+  $('ln-round-scores').textContent = rd.scores.length
+    ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
+    : '';
+  announce(lines.join(' '));
+  // The player's numbers (XP, coins, album) brought up to date; the summary stays a while
+  setTimeout(() => {
+    if (state.round === rd) $('ln-round-info').hidden = true;
+  }, 20000);
+  if (m.n) check();
+}
+
+/** A lantern pressed: the spark there now (or a moment ago), if nobody was quicker. */
+async function catchAt(col) {
+  const rd = state.round;
+  if (!rd || rd.over || Date.now() < rd.blockedUntil) return;
+  const btn = document.querySelector(`.ln-lantern[data-col="${col}"]`);
+  btn?.classList.remove('is-pressed');
+  void btn?.offsetWidth;
+  btn?.classList.add('is-pressed');
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-catch', round: rd.id, col });
+    if (!ok) return ($('ln-round-toast').textContent = json.error || t('failed'));
+    const r = json.result || {};
+    if (r.result === 'caught') {
+      rd.mine.n += 1;
+      rd.mine.xp += r.xp || 0;
+      rd.mine.coins += r.coins || 0;
+      if (r.shiny) rd.mine.shiny.push(r.shiny);
+      const lines = [t('round_caught', { xp: r.xp, coins: r.coins })];
+      if (r.shiny) {
+        const s = state.data?.stickers.find((x) => x.id === r.shiny.sticker);
+        lines.push(
+          t('round_shiny', {
+            name: s?.name || r.shiny.sticker,
+            rarity: rarityName(r.shiny.rarity),
+            xp: r.shiny.xp,
+          }),
+        );
+      }
+      $('ln-round-toast').textContent = lines.join(' ');
+      $('ln-round-toast').dataset.tone = 'ok';
+    } else if (r.result === 'taken') {
+      $('ln-round-toast').textContent = t('round_taken');
+      $('ln-round-toast').dataset.tone = '';
+    } else if (r.result === 'none' || r.result === 'quick') {
+      // Pressing every lantern doesn't pay: a miss rests them all a moment (as the server)
+      rd.blockedUntil = Date.now() + 1500;
+      document.querySelector('.ln-lanterns').classList.add('is-resting');
+      setTimeout(() => document.querySelector('.ln-lanterns').classList.remove('is-resting'), 1500);
+      $('ln-round-toast').textContent = t('round_none');
+      $('ln-round-toast').dataset.tone = 'bad';
+    }
+    if (json.round) showRound(json.round);
+    else if (r.result === 'over') endRound();
+  } catch {
+    $('ln-round-toast').textContent = t('failed');
+  }
+}
+
+/**
+ * Where a spark is drawn: p is how far through its flight it is, in steps since it was born
+ * (the server's rows: 3 just above the fire at 0, the lanterns' row 0 from 3 to 5, when it can
+ * be caught). Sparks fan out from the flames towards their lantern's column.
+ */
+function sparkPlace(col, p, box) {
+  const still = calm();
+  const q = still ? Math.floor(p) : p;
+  const row = q < 0 ? ROWS - 1 + Math.min(0.9, -q * 1.5) : Math.max(0, ROWS - 1 - q);
+  const spread = 1 - (row / (ROWS - 1)) * 0.76;
+  const colX = (box.w / COLS) * (col + 0.5);
+  const topY = box.lanternY + box.h * 0.12;
+  return {
+    x: box.fireX + (colX - box.fireX) * Math.max(0, Math.min(1, spread)),
+    y: topY + ((box.fireY - topY) * row) / (ROWS - 1 + 0.9),
+  };
+}
+
+/** The round's sparks, every frame (every step with less motion), until it ends. */
+function runRound() {
+  const canvas = $('ln-round-sparks');
+  const ctx = canvas.getContext('2d');
+  const frame = () => {
+    const rd = state.round;
+    if (!rd || rd.over) return;
+    if (serverNow() >= roundEnd(rd)) {
+      // The last sparks have flown; the server's word ends it (or the poll / a moment later)
+      setTimeout(() => state.round === rd && endRound(), push.on ? 4000 : 2500);
+      ctx?.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    requestAnimationFrame(frame);
+    const step = (serverNow() - rd.start) / STEP_MS;
+    $('ln-round-time-fill').style.width = `${Math.max(0, 100 - (step / rd.steps) * 100)}%`;
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(canvas.clientWidth * dpr);
+    const ch = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    ctx.clearRect(0, 0, cw, ch);
+    const stage = $('ln-round').getBoundingClientRect();
+    const fire = $('ln-brazier').getBoundingClientRect();
+    const lantern = document.querySelector('.ln-lantern').getBoundingClientRect();
+    const k = cw / Math.max(1, stage.width);
+    const box = {
+      w: cw,
+      h: ch,
+      fireX: (fire.left + fire.width / 2 - stage.left) * k,
+      fireY: (fire.top + fire.height * 0.36 - stage.top) * k,
+      lanternY: (lantern.top + lantern.height / 2 - stage.top) * k,
+    };
+    const ready = new Set();
+    const r = Math.max(5, cw / 34);
+    rd.list.forEach((sp, i) => {
+      if (rd.caught.has(i)) return;
+      const p = step - sp.born;
+      if (p < -0.6 || p >= 5) return;
+      if (p >= 3) ready.add(sp.col);
+      const { x, y } = sparkPlace(sp.col, p, box);
+      const fade = p >= 4 ? 1 - (p - 4) : p < 0 ? 1 + p / 0.6 : 1;
+      const pulse = p >= 3 && !calm() ? 1 + 0.18 * Math.sin(step * Math.PI * 4) : 1;
+      ctx.globalAlpha = Math.max(0, fade);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2 * pulse);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.25, '#fff3b0');
+      g.addColorStop(0.6, 'rgba(255, 190, 70, 0.55)');
+      g.addColorStop(1, 'rgba(255, 140, 30, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.2 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      if (!calm() && p > 0 && p < 3) {
+        ctx.globalAlpha = Math.max(0, fade) * 0.45;
+        ctx.fillStyle = '#ffcf5a';
+        ctx.beginPath();
+        ctx.ellipse(x, y + r * 1.6, r * 0.35, r * 1.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    // Catches: a short burst of the lantern's colour
+    const nowMs = performance.now();
+    rd.bursts = rd.bursts.filter((b) => nowMs - b.at < 600);
+    for (const b of rd.bursts) {
+      const a = (nowMs - b.at) / 600;
+      const x = (cw / COLS) * (b.col + 0.5);
+      ctx.globalAlpha = 1 - a;
+      ctx.strokeStyle = LANTERN_COLORS[b.col];
+      ctx.lineWidth = r * 0.5;
+      ctx.beginPath();
+      ctx.arc(x, box.lanternY, r * (1.5 + a * 3), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    document.querySelectorAll('.ln-lantern').forEach((btn) => {
+      btn.classList.toggle('is-ready', ready.has(Number(btn.dataset.col)));
+    });
+  };
+  requestAnimationFrame(frame);
+}
+
+// Live news of rounds through Ably (as the planning board's, js/map-session.js): connected
+// while the page is in view; if it can't connect, the page asks instead
+const push = { on: false, realtime: null, failed: 0, starting: false };
+async function startPush() {
+  if (push.realtime || push.starting || push.failed > 2 || document.hidden) return;
+  push.starting = true;
+  try {
+    const first = await api('GET', null, { what: 'push' });
+    if (!first.ok || !first.json.token) {
+      if (first.json?.code === 'no_push') push.failed = 99;
+      throw new Error('token');
+    }
+    const inDiscord = document.documentElement.classList.contains('in-discord');
+    if (inDiscord) await (await import('/js/activity-frame.js')).connect();
+    const { BaseRealtime, WebSocketTransport, FetchRequest } = await import('/js/ably.js');
+    let token = first.json.token;
+    const realtime = new BaseRealtime({
+      plugins: { WebSocketTransport, FetchRequest },
+      clientId: first.json.clientId,
+      authCallback: (_params, done) => {
+        if (token) {
+          done(null, token);
+          token = '';
+          return;
+        }
+        api('GET', null, { what: 'push' }).then(
+          (r) => done(null, r.json?.token || null),
+          (err) => done(err?.message || 'token', null),
+        );
+      },
+      echoMessages: false,
+      ...(inDiscord ? { fallbackHosts: [] } : {}),
+    });
+    push.realtime = realtime;
+    realtime.connection.on((change) => {
+      const on = change.current === 'connected';
+      if (on === push.on) return;
+      push.on = on;
+      // Lost: back to asking (and a round under way is asked for at once)
+      if (!on && state.round && !state.round.over) pollRound();
+      // Connected again: whatever was missed meanwhile comes with the next look
+      if (on && state.round && !state.round.over) pollRound(true);
+    });
+    realtime.channels.get(first.json.channel).subscribe('round', (msg) => {
+      const d = msg.data;
+      if (!d || typeof d !== 'object') return;
+      if (typeof d.now === 'number') state.skew = d.now - Date.now();
+      showRound(d);
+    });
+  } catch {
+    push.failed += 1;
+  } finally {
+    push.starting = false;
+  }
+}
+function stopPush() {
+  try {
+    push.realtime?.close();
+  } catch {
+    // already closed
+  }
+  push.realtime = null;
+  push.on = false;
 }
 
 // --- Embers over the brazier ---
@@ -899,8 +1228,27 @@ function start() {
     const b = e.target.closest('.ln-buy');
     if (b && !b.disabled) buy(b);
   });
+  $('ln-round').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-lantern');
+    if (btn) catchAt(Number(btn.dataset.col));
+  });
+  // 1–5 press the lanterns while a round runs (not while typing or in a dialog)
+  document.addEventListener('keydown', (e) => {
+    const rd = state.round;
+    if (!rd || rd.over || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('input, select, textarea, dialog')) return;
+    const col = Number(e.key) - 1;
+    if (Number.isInteger(col) && col >= 0 && col < COLS) {
+      e.preventDefault();
+      catchAt(col);
+    }
+  });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return clearTimeout(state.timer);
+    if (document.hidden) {
+      clearTimeout(state.roundTimer);
+      stopPush();
+      return clearTimeout(state.timer);
+    }
     check();
     embers.start?.();
   });

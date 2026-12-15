@@ -1219,7 +1219,7 @@ async function doWipe(ctx, { uid, site, part }) {
 // --- The spark round (api/_lantern_round.js, step S2) ---
 
 /** After a stoke: maybe a round, in the game's message. Errors are logged. */
-async function sparksAfterStoke(site) {
+export async function sparksAfterStoke(site) {
   try {
     const [post, theme] = await Promise.all([readPost(), readTheme()]);
     const round = await startRound({ post, site, theme: theme.id });
