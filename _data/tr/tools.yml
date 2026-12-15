@@ -483,29 +483,29 @@ register:
   loading: Kayıt portalı yükleniyor...
   subtitle: İttifak Sunucusu Entegrasyon Portalı
   step_invite: 1. Botu Sunucunuza Davet Edin
-  invite_help: Kaydı tamamlamadan önce botu ittifak Discord'unuza eklemelisiniz.
+  invite_help: Kaydı tamamlamadan önce botu ittifakınızın Discord sunucusuna eklemelisiniz.
   authorize: Botu Yetkilendirmek İçin Tıklayın
-  step_credentials: 2. Sunucu & Rol Kimlik Bilgileri
-  guild_id: Discord Sunucu Kimliği (Guild ID)
-  example: ör. {id}
-  guild_help: 'Discord''da: Geliştirici Modunu açın → Sunucu simgenize sağ tıklayın → {copy}. O sunucunun sahibi olmalı veya {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanallar ve rol buna göre kontrol edilir.'
+  step_credentials: 2. Sunucu ve Rol Kimlik Bilgileri
+  guild_id: Discord Sunucu Kimliği (Sunucu ID)
+  example: örneğin {id}
+  guild_help: 'Discord''da: Geliştirici Modunu Etkinleştirin → Sunucu simgenize sağ tıklayın → {copy}. Sunucunun sahibi olmalı veya orada {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanallar ve rol buna göre kontrol edilir.'
   copy_server_id: Sunucu Kimliğini Kopyala
   lookup_waiting: Kanallarını ve rollerini listeden seçmek için sunucu kimliğini girin.
   lookup_loading: Sunucunun kanalları ve rolleri aranıyor...
-  lookup_found: "{server}: {channels} kanal, {roles} rol. Discord'da yeni bir tane mi oluşturdunuz? Yenile'ye basın."
+  lookup_found: "{server}: {channels} kanal, {roles} rol bulundu. Discord'da yeni bir tane mi oluşturdunuz? Yenile'ye basın."
   lookup_failed: Sunucunun kanalları ve rolleri listelenemedi ({error}). Kimlikleri aşağıya kendiniz yazabilirsiniz.
   refresh: Yenile
-  type_ids: Bunun yerine kimlikleri yazın
+  type_ids: Yerine kimlikleri yazın
   search: Ara...
-  search_none: Eşleşme yok
+  search_none: Eşleşme bulunamadı
   pick_channel: Bir kanal seçin...
   everyone_default: "@everyone (varsayılan)"
   not_in_server: "{id} (bu sunucuda değil)"
   role_missing: "@{role} (henüz böyle bir rol yok)"
   administrator: Yönetici
   manage_server: Sunucuyu Yönet
-  routing_heading: Operasyonlar & Bilet Yönlendirme
-  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/biletlerini nereye yönlendireceğini yapılandırın.
+  routing_heading: Operasyonlar ve Talep Yönlendirme
+  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/taleplerini nereye yönlendireceğini yapılandırın.
   alert_channel: Operasyon Uyarı Kanalı Kimliği
   channel_id_title: Geçerli bir 17-20 haneli Discord Kanal Kimliği olmalıdır
   role_id_title: Geçerli bir 17-20 haneli Discord Rol Kimliği olmalıdır
@@ -513,31 +513,38 @@ register:
   copy_channel_id: Kanal Kimliğini Kopyala
   alert_role: Varsayılan Uyarı Rolü Kimliği
   optional: "(İsteğe bağlı)"
-  alert_role_placeholder: Boş bırakırsanız @everyone varsayılan olur
-  alert_role_help: Ping rolünüze sağ tıklayın (ör. {example}) → {copy}. Boş bırakılırsa {everyone} varsayılan olur.
+  alert_role_placeholder: Varsayılan olarak @everyone için boş bırakın
+  alert_role_help: Ping rolünüze (örneğin {example}) sağ tıklayın → {copy}. Boş bırakılırsa {everyone} varsayılan olarak alınır.
   server_alerts: Sunucu çapındaki etkinlik hatırlatıcılarını da burada paylaş
-  server_alerts_help: Yöneticiler tarafından ayarlanan NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da görmek için bunu açın.
+  server_alerts_help: Gözetmenler tarafından belirlenen NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da almak için bunu açın.
   copy_role_id: Rol Kimliğini Kopyala
-  officer_channel: Subay Bilet Alım Kanalı Kimliği
-  officer_channel_help: "{channel} kanalınıza sağ tıklayın → {copy}. {suggest} kısmından gelen üye önerileri ve ittifak biletleri, liderlik incelemesi için buraya yönlendirilecektir."
-  private_channel: özel R4/R5 bilet kanalı
+  officer_channel: Yetkili Talep Kanalı Kimliği
+  officer_channel_help: "{channel} ögenize sağ tıklayın → {copy}. {suggest} üzerinden gelen üye teklifleri ve ittifak talepleri liderlik incelemesi için buraya yönlendirilecektir."
+  private_channel: özel R4/R5 talep kanalı
   not_in_use: Henüz kullanımda değil
   officer_channel_off: Şimdilik gerekli değil
-  delegated_roles: Yetkili Liderlik Rolleri
-  delegated_roles_help: Biletleri ayıklayabilen, etkinlikleri yönetebilen ve sandık adaylıklarını gönderebilen roller ({r5} her zaman yetkilidir).
+  member_role: Üye Rolü
+  member_role_placeholder: 'Boş bırakın: sadece NAP Discord üyeleri giriş yapar'
+  member_role_help: Sunucunuzda bu role sahip üyeler, NAP Discord'unda olmasalar bile web sitesine ittifakınızın üyeleri olarak giriş yapabilirler. Botta olduğu gibi, aralarındaki yetkililer R4 erişimi kazanır.
+  member_role_none: Yok (sadece NAP Discord üyeleri giriş yapar)
+  bad_member_role: Rol kimliği 17 ile 20 hane arasında bir sayıdır ve @everyone değildir. Yoksa boş bırakın.
+  r_member_role: 'Web Sitesi Üye Rolü:'
+  r_member_none: Yok
+  delegated_roles: Devredilen Liderlik Rolleri
+  delegated_roles_help: Talepleri triyajlayabilen, etkinlikleri yönetebilen ve sandık adaylıklarını gönderebilen roller ({r5} her zaman yetkilidir).
   color: İttifak Kimlik Rengi
   preview: 'Önizleme:'
-  color_help: Operasyon takviminize, dahili bilet kartlarına ve onaylanmış NAP Konseyi önerilerine uygulanır.
-  submit: Sunucuyu Kaydet & Komutları Dağıt
-  submitting: Sunucu Doğrulanıyor & Kaydediliyor...
-  bad_token: Geçersiz veya eksik kayıt jetonu. NAP sunucusunda /registerbot çalıştırın.
-  malformed_token: Hatalı biçimlendirilmiş jeton. Lütfen Discord'dan yeni bir bağlantı isteyin.
+  color_help: Operasyon takviminize, dahili talep kartlarınıza ve onaylanmış NAP Konseyi tekliflerine uygulanır.
+  submit: Sunucuyu Kaydet ve Komutları Dağıt
+  submitting: Sunucu Doğrulanıyor ve Kaydediliyor...
+  bad_token: Geçersiz veya eksik kayıt belirteci. NAP sunucusunda /registerbot komutunu çalıştırın.
+  malformed_token: Hatalı biçimlendirilmiş belirteç. Lütfen Discord'dan yeni bir bağlantı isteyin.
   expired: Bu kayıt bağlantısının süresi doldu (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
-  bad_guild: Sunucu kimliği 17 ila 20 haneli bir sayıdır.
-  bad_alert_channel: Kanal kimliği 17 ila 20 haneli bir sayıdır.
+  bad_guild: Sunucu kimliği 17 ile 20 hane arasında bir sayıdır.
+  bad_alert_channel: Kanal kimliği 17 ile 20 hane arasında bir sayıdır.
   pick_alert_channel: Uyarılar için kanalı seçin.
-  bad_alert_role: Rol kimliği 17 ila 20 haneli bir sayıdır. @everyone için boş bırakın.
-  bad_officer_channel: Subay Bilet Alım Kanalı Kimliği biçimi geçersiz. 17-20 haneli bir sayı olmalıdır.
+  bad_alert_role: Rol kimliği 17 ile 20 hane arasında bir sayıdır. @everyone için boş bırakın.
+  bad_officer_channel: Geçersiz Yetkili Talep Kanalı Kimliği biçimi. 17-20 haneli bir sayı olmalıdır.
   failed: Kayıt başarısız
   error: 'Kaydedilmedi: {error}'
   success: Kayıt Başarılı!
@@ -547,9 +554,9 @@ register:
   r_target: 'Bildirim Hedefi:'
   r_role: Rol {id}
   r_default: "(Varsayılan)"
-  r_officer_channel: 'Subay Bilet Kanalı:'
+  r_officer_channel: 'Yetkili Talep Kanalı:'
   r_color: 'Kimlik Rengi:'
-  r_commands: 'Eğik Çizgi Komutları Dağıtıldı:'
+  r_commands: 'Dağıtılan Eğik Çizgi Komutları:'
   r_leaders: 'Yetkili Liderlik:'
 calendar:
   loading: Krallık takvimi yükleniyor...

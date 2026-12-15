@@ -180,26 +180,28 @@ api_nominate:
   save_failed: 'Kaydedilemedi: {reason}'
 api_register:
   guild_id_format: Geçersiz Discord Sunucu Kimliği formatı.
-  token_invalid: Jeton geçersiz veya süresi dolmuş. Discord'da /registerbot komutunu tekrar çalıştırın.
+  token_invalid: Belirteç geçersiz veya süresi dolmuş. Discord'da tekrar /registerbot komutunu çalıştırın.
   alert_channel_needed: Geçerli bir 17-20 haneli Operasyon Uyarı Kanalı Kimliği gereklidir.
   alert_role_format: Geçersiz Discord Uyarı Rolü Kimliği formatı (17-20 haneli olmalıdır).
   officer_channel_needed: Geçerli bir 17-20 haneli Yetkili Talep Kanalı Kimliği gereklidir.
-  color_format: 'Geçersiz İttifak Kimlik Rengi formatı (6 haneli #B8975A gibi bir onaltılık kod olmalıdır).'
+  color_format: 'Geçersiz İttifak Kimlik Rengi formatı (örneğin #B8975A gibi 6 haneli bir onaltılık kod olmalıdır).'
   discord_unreachable: 'Discord''a ulaşılamadı: {reason}'
   already_linked: "{guild} Sunucu Kimliği zaten [{tag}] ittifakına bağlı. Bir Discord sunucusu birden fazla ittifaka kaydedilemez."
-  deploy_failed: Eğik çizgi (slash) komutları sunucunuza dağıtılamadı.
+  deploy_failed: Eğik çizgi komutları sunucunuza dağıtılamadı.
   save_failed: 'Komutlar dağıtıldı ancak yapılandırma kaydedilemedi: {reason}'
-  bot_not_in_server: Bot bu sunucuda değil. "Botu Yetkilendir"e (1. adım) tıklayın, sunucunuza ekleyin ve ardından kaydolun.
+  bot_not_in_server: Bot bu sunucuda değil. "Botu Yetkilendir"e (adım 1) tıklayın, sunucunuza ekleyin ve ardından kaydedin.
   server_check_failed: Discord sunucuyu kontrol edemedi ({status}).
-  old_link: Bu bağlantı güvenlik güncellemesinden öncesine ait. /registerbot komutunu tekrar çalıştırın.
-  not_member: '"{server}" üyesi değilsiniz. Yönettiğiniz bir sunucuyu kaydedin.'
+  old_link: Bu bağlantı bir güvenlik güncellemesinden öncesine ait. Tekrar /registerbot komutunu çalıştırın.
+  not_member: '"{server}" sunucusunun üyesi değilsiniz. Yönettiğiniz bir sunucuyu kaydedin.'
   roles_check_failed: Discord rollerinizi kontrol edemedi ({status}).
-  needs_manage: Bağlamak için "{server}" üzerinde Yönetici veya Sunucuyu Yönet iznine sahip olmalısınız. Sahibine sorun veya /registerbot komutunu çalıştırmasını isteyin.
+  needs_manage: Bağlamak için "{server}" üzerinde Yönetici veya Sunucuyu Yönet yetkisine sahip olmalısınız. Sahibiyle görüşün veya ondan /registerbot komutunu çalıştırmasını isteyin.
   channels_check_failed: Discord sunucunun kanallarını listeleyemedi ({status}).
-  alert_channel_missing: Operasyon Uyarı Kanalı ({id}) "{server}" içinde yok (veya bot bunu göremiyor). Kimliği tekrar kopyalayın.
-  officer_channel_missing: Yetkili Talep Kanalı ({id}) "{server}" içinde yok (veya bot bunu göremiyor). Kimliği tekrar kopyalayın.
+  alert_channel_missing: Operasyon Uyarı Kanalı ({id}) "{server}" içinde değil (veya bot onu göremiyor). Kimliği tekrar kopyalayın.
+  officer_channel_missing: Yetkili Talep Kanalı ({id}) "{server}" içinde değil (veya bot onu göremiyor). Kimliği tekrar kopyalayın.
   alert_role_missing: Varsayılan Uyarı Rolü ({id}) "{server}" içinde bir rol değil. Kimliği tekrar kopyalayın veya @everyone için boş bırakın.
-  role_not_found: '"{server}" içinde "{role}" ile eşleşen bir rol henüz yok; biri oluşturulduğunda çalışacaktır.'
+  member_role_format: Geçersiz Üye Rolü Kimliği (17-20 haneli ve @everyone olmamalı).
+  member_role_missing: Üye Rolü ({id}) "{server}" içinde bir rol değil. Kimliği tekrar kopyalayın veya boş bırakın.
+  role_not_found: '"{server}" içinde henüz "{role}" ile eşleşen bir rol yok; eşleştiğinde çalışacaktır.'
 api_alliance_images:
   frame_png: Bir avatar çerçevesi, şeffaf arka plana sahip bir PNG olmalıdır (JPEG, üyelerinizin resimlerini kapatır).
   not_set_up: İttifak görselleri sunucuda henüz ayarlanmadı.

@@ -180,26 +180,28 @@ api_nominate:
   save_failed: 'Impossible d''enregistrer : {reason}'
 api_register:
   guild_id_format: Format d'ID de serveur Discord invalide.
-  token_invalid: Le jeton est invalide ou a expiré. Tapez /registerbot à nouveau sur Discord.
-  alert_channel_needed: Un ID de canal d'alerte des opérations valide de 17 à 20 chiffres est requis.
-  alert_role_format: Format d'ID de rôle d'alerte Discord invalide (doit contenir 17 à 20 chiffres).
-  officer_channel_needed: Un ID de canal de tickets des officiers valide de 17 à 20 chiffres est requis.
+  token_invalid: Le jeton est invalide ou a expiré. Exécutez /registerbot à nouveau dans Discord.
+  alert_channel_needed: Un ID de canal d'alerte des opérations valide de 17-20 chiffres est requis.
+  alert_role_format: Format d'ID de rôle d'alerte Discord invalide (doit être composé de 17-20 chiffres).
+  officer_channel_needed: Un ID de canal de ticket officier valide de 17-20 chiffres est requis.
   color_format: 'Format de couleur d''identité d''alliance invalide (doit être un code hexadécimal à 6 chiffres comme #B8975A).'
-  discord_unreachable: 'Discord n''a pas pu être contacté : {reason}'
+  discord_unreachable: 'Impossible de joindre Discord : {reason}'
   already_linked: L'ID de serveur {guild} est déjà lié à l'alliance [{tag}]. Un serveur Discord ne peut pas être enregistré pour plusieurs alliances.
   deploy_failed: Échec du déploiement des commandes slash sur votre serveur.
   save_failed: 'Commandes déployées, mais échec de l''enregistrement de la configuration : {reason}'
-  bot_not_in_server: Le bot n'est pas sur ce serveur. Cliquez sur "Autoriser le bot" (étape 1), ajoutez-le à votre serveur, puis enregistrez-le.
-  server_check_failed: Discord n'a pas pu vérifier le serveur ({status}).
-  old_link: Ce lien date d'avant une mise à jour de sécurité. Tapez /registerbot à nouveau.
+  bot_not_in_server: Le bot n'est pas sur ce serveur. Cliquez sur "Authorize Bot" (étape 1), ajoutez-le à votre serveur, puis enregistrez-vous.
+  server_check_failed: Impossible pour Discord de vérifier le serveur ({status}).
+  old_link: Ce lien provient d'avant une mise à jour de sécurité. Exécutez /registerbot à nouveau.
   not_member: Vous n'êtes pas membre de "{server}". Enregistrez un serveur que vous gérez.
-  roles_check_failed: Discord n'a pas pu vérifier vos rôles ({status}).
-  needs_manage: Vous devez disposer des droits Administrateur ou Gérer le serveur dans "{server}" pour le lier. Demandez à son propriétaire, ou demandez-lui de taper /registerbot.
-  channels_check_failed: Discord n'a pas pu lister les canaux du serveur ({status}).
+  roles_check_failed: Impossible pour Discord de vérifier vos rôles ({status}).
+  needs_manage: Vous devez disposer des droits Administrateur ou Gérer le serveur dans "{server}" pour le lier. Demandez à son propriétaire ou demandez-lui d'exécuter /registerbot.
+  channels_check_failed: Impossible pour Discord de lister les canaux du serveur ({status}).
   alert_channel_missing: Le canal d'alerte des opérations ({id}) n'est pas dans "{server}" (ou le bot ne peut pas le voir). Copiez à nouveau son ID.
-  officer_channel_missing: Le canal de tickets des officiers ({id}) n'est pas dans "{server}" (ou le bot ne peut pas le voir). Copiez à nouveau son ID.
+  officer_channel_missing: Le canal de ticket officier ({id}) n'est pas dans "{server}" (ou le bot ne peut pas le voir). Copiez à nouveau son ID.
   alert_role_missing: Le rôle d'alerte par défaut ({id}) n'est pas un rôle dans "{server}". Copiez à nouveau son ID, ou laissez vide pour @everyone.
-  role_not_found: Aucun rôle dans "{server}" ne correspond à "{role}" pour l'instant ; cela fonctionnera une fois que ce sera le cas.
+  member_role_format: ID de rôle de membre invalide (17-20 chiffres, et ne doit pas être @everyone).
+  member_role_missing: Le rôle de membre ({id}) n'est pas un rôle dans "{server}". Copiez à nouveau son ID, ou laissez vide.
+  role_not_found: Aucun rôle dans "{server}" ne correspond à "{role}" pour le moment ; cela fonctionnera dès qu'il y en aura un.
 api_alliance_images:
   frame_png: Un cadre d'avatar doit être un PNG avec un fond transparent (un JPEG masquerait les photos de vos membres).
   not_set_up: Les images d'alliance ne sont pas encore configurées sur le serveur.
