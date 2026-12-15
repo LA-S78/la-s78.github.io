@@ -20,7 +20,7 @@ module PrecacheList
     '/api/',                 # Vercel serverless sources, not static assets
     '/js/mermaid.min.js',    # 3.3 MB, only used by the internal test page
     '/js/discord-sdk.js',    # Discord's SDK: only the Discord Activity uses it, which keeps no offline copy
-    '/js/ably.js',           # Ably (the planning board's live updates): only loaded with a board open
+    '/js/ably.js',           # Ably (live updates): only loaded with a planning board or the Lantern open
     '/js/activity.js',       # the Discord Activity's menu (as above)
     '/js/activity-frame.js', # the Activity's link to Discord (as above)
     '/images/compendium-desk.webp', # only on /reset, which empties the saved copy anyway

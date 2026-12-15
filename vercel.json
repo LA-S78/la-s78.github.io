@@ -88,7 +88,7 @@
   ],
   "functions": {
     "api/dashboard.js": {
-      "maxDuration": 30
+      "maxDuration": 60
     },
     "api/interactions.js": {
       "maxDuration": 60

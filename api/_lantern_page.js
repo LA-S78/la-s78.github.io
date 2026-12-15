@@ -3,7 +3,12 @@
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
-//                                        numbers (place=1: also their place in WLO by XP)
+//                                        numbers (place=1: also their place in WLO by XP), and
+//                                        the spark round running now, if any (step S4b)
+//   GET  ?lantern=round                  the spark round alone ({ now, round }: the page asks
+//                                        every 2 s during a round when Ably isn't there)
+//   GET  ?lantern=push                   a token to listen to the round's news on Ably
+//   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
@@ -49,6 +54,7 @@ import {
   titleFor,
   xpPlace,
   readTheme,
+  readPost,
   saveTheme,
   THEME_MODES,
 } from './_lantern.js';
@@ -83,7 +89,9 @@ const shopView = (given) => ({
   rerollCost: REROLL_COST,
 });
 import { getWaitUntil } from './_after_response.js';
-import { refreshPost } from './_bot_lantern.js';
+import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
+import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './_lantern_round.js';
+import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
 import { say } from './_messages.js';
 
 export function isLanternRequest(req) {
@@ -143,13 +151,14 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing, theme, given] = await Promise.all([
+  const [{ beacon }, me, stickers, standing, theme, given, round] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
     currentStickers(),
     place ? xpPlace(uid) : null,
     readTheme({ now }),
     readHearth(),
+    roundForPage({ now }),
   ]);
   return {
     now,
@@ -178,17 +187,33 @@ async function view(
     me: { ...me, name, title: titleFor(me.level), ...(standing ? { place: standing } : {}) },
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
     shop: shopView(given),
+    // The spark round running now (step S4b): the page draws it from the seed; `push`: the
+    // page can hear its news through Ably (else it asks every 2 s while one runs)
+    round,
+    push: Boolean(pushConfig()),
     ...(test ? { test: true } : {}),
   };
 }
 
-/** The Discord message after a change from the page (errors are logged there). */
-async function refreshDiscord(req) {
-  const host = String(req.headers?.host || '').replace(/[^a-z0-9.:-]/gi, '') || 'la-s78.app';
-  const job = refreshPost(`https://${host}`);
+const siteOf = (req) =>
+  `https://${String(req.headers?.host || '').replace(/[^a-z0-9.:-]/gi, '') || 'la-s78.app'}`;
+
+/**
+ * The Discord message after a change from the page (errors are logged there). `sparks`: after
+ * a stoke, now and then a spark round (step S4b), as after a stoke in Discord; only where
+ * Vercel keeps the function running after the answer (the round takes 30 s).
+ */
+async function refreshDiscord(req, { sparks = false } = {}) {
+  const site = siteOf(req);
   const waitUntil = getWaitUntil();
-  if (waitUntil) waitUntil(job);
-  else await job.catch(() => null);
+  if (waitUntil) {
+    waitUntil(
+      (async () => {
+        await refreshPost(site);
+        if (sparks) await sparksAfterStoke(site);
+      })(),
+    );
+  } else await refreshPost(site).catch(() => null);
 }
 
 export async function lanternPage(req, res, { session, steward }) {
@@ -204,13 +229,41 @@ export async function lanternPage(req, res, { session, steward }) {
   const answer = async (extra = {}, place = false) =>
     res.status(200).json({ ...extra, ...(await view(uid, { test, place, name, steward })) });
   try {
+    if (req.method === 'GET' && req.query?.lantern === 'round') {
+      return res.status(200).json({ now: Date.now(), round: await roundForPage() });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'push') {
+      const cfg = pushConfig();
+      if (!cfg) return res.status(503).json({ error: say('api_lantern.failed'), code: 'no_push' });
+      const channel = lanternChannel(process.env);
+      const clientId = pushClientId(cfg, uid, 'lantern');
+      return res
+        .status(200)
+        .json({ ...boardToken(cfg, { channel, clientId, listen: true }), channel, clientId });
+    }
+    if (req.method === 'POST' && req.body?.action === 'lantern-catch') {
+      const out = await catchSpark({
+        roundId: String(req.body?.round || ''),
+        col: Math.trunc(Number(req.body?.col)),
+        uid,
+        name,
+      });
+      const result =
+        out.result === 'caught' && out.shiny
+          ? {
+              ...out,
+              shiny: { sticker: out.shiny.sticker.id, rarity: out.shiny.rarity, xp: out.shiny.xp },
+            }
+          : out;
+      return res.status(200).json({ now: Date.now(), result, round: await roundForPage() });
+    }
     await dailyCopy();
     if (req.method === 'GET') return answer({}, Boolean(req.query?.place));
     const action = String(req.body?.action || '');
     if (action === 'lantern-stoke') {
       const out = await stoke({ uid, name });
       if (out.wait) return answer({ result: { wait: out.wait, until: out.until } });
-      await refreshDiscord(req);
+      await refreshDiscord(req, { sparks: true });
       const { beacon: _b, ...result } = out;
       return answer({ result }, true);
     }
@@ -261,6 +314,23 @@ export async function lanternPage(req, res, { session, steward }) {
     if (action === 'lantern-test') {
       if (!test) return res.status(403).json({ error: say('api_lantern.test_denied') });
       const what = String(req.body?.what || '');
+      if (what === 'sparks') {
+        // A spark round now (no dice, no gap), in the message if it's posted, else on the
+        // page alone; never two at once, and only where Vercel lets it run after the answer
+        const waitUntil = getWaitUntil();
+        const site = siteOf(req);
+        const round =
+          waitUntil && !(await roundRunning())
+            ? await startRound({
+                post: await readPost(),
+                site,
+                theme: (await readTheme()).id,
+                force: true,
+              })
+            : null;
+        if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
+        return answer({ result: { test: what, started: Boolean(round) } });
+      }
       const out = await testChange(what, { value: req.body?.value });
       await refreshDiscord(req);
       return answer({ result: { test: what, ...out } }, true);

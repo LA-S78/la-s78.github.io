@@ -14,6 +14,11 @@
 //     pressing every button doesn't pay. Presses get no reply (owner): at the end, everyone
 //     who pressed is told privately what they caught and any Shiny they found (through the
 //     token of their last press, good for 15 minutes).
+//   - On the page too (step S4b, api/_lantern_page.js and js/lantern.js): the same round, its
+//     sparks drawn by the page from the seed, its lanterns pressed there (lantern-catch). Every
+//     catch, the start and the end are sent to the open pages through Ably (`publishRound`),
+//     so they show who has caught what without asking; without Ably they ask every 2 s. A round
+//     can run on the page alone when the game's message isn't posted (the test site).
 //   - Each spark caught: CATCH_XP, COINS.spark coins (step S3), and a SHINY_CHANCE of finding a Shiny sticker among the
 //     embers (a sticker rolled as a drop, straight into the album, with its Shiny XP).
 //
@@ -35,6 +40,7 @@ import { STICKERS } from './_lantern_stickers.js';
 import { COINS, currentStickers, lanternPrefix, rollSticker, stickerXp } from './_lantern.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
+import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 
 export { ROUND_STEPS };
 export const ROUND_CHANCE = 0.2;
@@ -123,13 +129,59 @@ export async function roundState(id, { env = process.env } = {}) {
 
 const EMPTY = { caught: new Set(), score: {}, names: {}, shiny: {}, reply: {} };
 
+/** Who has caught how many, by name (no IDs), most first. */
+const scoresOf = (state) =>
+  Object.entries(state.score)
+    .filter(([, n]) => n > 0)
+    .map(([uid, n]) => ({ name: state.names[uid] || '?', n }))
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+
+/** A round as the page gets it: enough to draw its sparks itself, and the catches so far. */
+export const roundFeed = (round, state, { over = false } = {}) => ({
+  id: round.id,
+  seed: round.seed,
+  start: round.start,
+  steps: round.steps,
+  caught: [...state.caught].sort((a, b) => a - b),
+  scores: scoresOf(state),
+  ...(over ? { over: true } : {}),
+});
+
+/** Tells the open pages (Ably) how the round stands; nothing without Ably (they ask instead). */
+export async function publishRound(round, state, { over = false, env = process.env } = {}) {
+  const cfg = pushConfig(env);
+  if (!cfg || !round?.start) return false;
+  return publishBoard(
+    cfg,
+    lanternChannel(env),
+    { ...roundFeed(round, state, { over }), now: Date.now() },
+    'round',
+  );
+}
+
+/** The round running now, for the page (null when none). */
+export async function roundForPage({ env = process.env, now = Date.now() } = {}) {
+  const [lock, raw] = await store(
+    [
+      ['GET', keys(env).lock],
+      ['GET', keys(env).round],
+    ],
+    { env },
+  );
+  let round = null;
+  try {
+    round = lock && raw ? JSON.parse(raw) : null;
+  } catch {
+    round = null;
+  }
+  if (!round?.start || now >= round.start + round.steps * STEP_MS) return null;
+  return roundFeed(round, await roundState(round.id, { env }));
+}
+
 /** The game's message during a round (English, as every shared post), its picture attached. */
 export function roundPayload(round, state, filename) {
   return inLocale('en', () => {
-    const caught = Object.entries(state.score)
-      .filter(([, n]) => n > 0)
-      .map(([uid, n]) => ({ name: state.names[uid] || '?', n }))
-      .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+    const caught = scoresOf(state);
     const lines = [say('bot_lantern.round_help')];
     if (caught.length) lines.push(`🏮 ${caught.map((c) => `${c.name} ${c.n}`).join(' · ')}`);
     return {
@@ -185,6 +237,7 @@ async function showStep(round, step, state) {
 /**
  * Starts a round in the game's message, when the dice and the gap allow (`force`: a Steward,
  * no dice, no gap; never two at once). Shows its first step and returns the round, or null.
+ * Without the message (not posted: the test site), the round runs on the page alone.
  * @param {{post: {channel, message}, site: string, theme: string}} p
  */
 export async function startRound({
@@ -197,7 +250,7 @@ export async function startRound({
   now = Date.now(),
   env = process.env,
 }) {
-  if (!post?.channel || !post?.message) return null;
+  const inMessage = Boolean(post?.channel && post?.message);
   if (!force && (!fromStokes || rand() >= ROUND_CHANCE)) return null;
   const k = keys(env);
   // The gap first (a stoke's round only), then the lock: a refused gap takes no lock
@@ -212,24 +265,27 @@ export async function startRound({
     id: `${now.toString(36)}${Math.floor(rand() * 1296).toString(36)}`,
     seed: Math.floor(rand() * 2 ** 31),
     steps: ROUND_STEPS,
-    channel: post.channel,
-    message: post.message,
+    channel: inMessage ? post.channel : null,
+    message: inMessage ? post.message : null,
     site,
     theme,
   };
-  let shown = null;
-  try {
-    shown = await showStep(round, 0, EMPTY);
-  } catch (err) {
-    console.error('Spark round: not shown:', err.message);
+  if (inMessage) {
+    let shown = null;
+    try {
+      shown = await showStep(round, 0, EMPTY);
+    } catch (err) {
+      console.error('Spark round: not shown:', err.message);
+    }
+    if (!shown?.ok) {
+      await store([['DEL', k.lock]], { env });
+      if (shown) console.error('Spark round: not shown:', shown.status);
+      return null;
+    }
   }
-  if (!shown?.ok) {
-    await store([['DEL', k.lock]], { env });
-    if (shown) console.error('Spark round: not shown:', shown.status);
-    return null;
-  }
-  round.start = Date.now();
+  round.start = inMessage ? Date.now() : now;
   await store([['SET', k.round, JSON.stringify(round), 'EX', DAY_S]], { env });
+  await publishRound(round, EMPTY, { env });
   return round;
 }
 
@@ -260,7 +316,7 @@ export function summaryText(state, uid) {
  */
 export async function runRound(round, { restore, env = process.env } = {}) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
-  for (let step = 1; step < round.steps; step++) {
+  for (let step = 1; round.message && step < round.steps; step++) {
     await sleep(round.start + step * STEP_MS - Date.now());
     try {
       const res = await showStep(round, step, await roundState(round.id, { env }));
@@ -275,8 +331,10 @@ export async function runRound(round, { restore, env = process.env } = {}) {
   await sleep(round.start + round.steps * STEP_MS - Date.now());
   await store([['DEL', keys(env).lock]], { env }).catch(() => null);
   if (restore) await restore().catch((err) => console.error('Spark round restore:', err));
-  // Everyone who pressed: privately, what they caught
+  // The pages: the round's end; everyone who pressed in Discord: privately, what they caught
+  // (the page tells its own players)
   const state = await roundState(round.id, { env });
+  await publishRound(round, state, { over: true, env });
   await Promise.all(
     Object.entries(state.reply).map(([uid, { lang, app, token }]) =>
       fetch(`${API}/webhooks/${app}/${token}`, {
@@ -365,5 +423,7 @@ export async function catchSpark({
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);
   await store(cmds, { env });
-  return { result: 'caught', xp, ...(shiny ? { shiny } : {}) };
+  // The open pages see the catch at once
+  if (pushConfig(env)) await publishRound(round, await roundState(round.id, { env }), { env });
+  return { result: 'caught', xp, coins: COINS.spark, ...(shiny ? { shiny } : {}) };
 }

@@ -241,7 +241,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    the picture in `api/_lantern_sparkpic.js` (sharp: about 0.1 s and 60 KB a frame).
    - A stoke in Discord has a 20% chance to start one, at most one every 30 minutes;
      `/lantern action:sparks` (Stewards) starts one at any time, never two at once. Page
-     stokes don't start rounds yet (their function can't run 30 s; S4).
+     stokes start them too since S4b.
    - It runs in the game's message: for 15 steps of 2 s the picture is the theme's roaring
      scene with five coloured lanterns across the top and sparks fanning out of the flames
      towards them, and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
@@ -291,8 +291,20 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    (without the effects) and `<id>-fx.webp` (the effects, animated WebP, see-through, the same
    framing); the page's sticker view lays the second on the first for a Shiny copy. Not in
    the album grid or Discord (size: 0.25–0.5 MB each), nor with reduced motion.
-   Next: S4b spark rounds on the page (Ably for smooth sparks and live scores; page stokes
-   starting rounds).
+   *S4b, spark rounds on the page (built):* a round shows on the page (and so in the Activity)
+   as well as in the message: five lanterns across the top of the stage (the Classic look grows
+   a band for them; the scenes have room), sparks drawn by the page from the round's seed
+   (`js/lantern-sparks.js`, the server's sums copied; a test checks they agree), rising smoothly
+   from the flames and glowing at their lantern while they can be caught; a lantern glows when
+   one is there. Tap it, or press 1–5 (`lantern-catch`); the same rules as Discord's buttons
+   (first wins, a miss rests the lanterns 1.5 s). The page says at once what a press got and,
+   at the end, what the player caught (Discord's players still get their private summary).
+   Every start, catch and end is sent to the open pages through Ably (the planning board's
+   service; a listen-only token, `?lantern=push`), so everyone sees "🏮 Ana 2 · Bo 1" as it
+   happens; the connection is only open while the page is in view. Without Ably the page asks
+   every 2 s during a round (`?lantern=round`). A stoke from the page can now start a round, as
+   one in Discord (the dashboard's function may run 60 s for it). On the test site a Steward can
+   start one from the test panel; with no message posted there it runs on the page alone.
 
 ## What the owner provides
 
