@@ -524,7 +524,7 @@ fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
 
-**Guest stickers** are players from another alliance (the first: Seventy, PHNX's leader). They
+**Guest stickers** are players from another alliance (Seventy of PHNX, LastLxrd of ZRO). They
 drop and count like the rest, but have their own pages in the album (an ember-edged leaf under
 the journal on the page, their own spreads at the end of the Discord book). To add one, give
 Claude the picture, the name and their alliance's tag; their rarity and rank are read from that

@@ -59,6 +59,8 @@ export const STICKERS = [
   { id: 'adfff', name: 'Adfff', player: 'Adfff', rank: 'R3', rarity: 'epic', image: true },
   { id: 'babyboss', name: 'Babyboss', player: 'BabybossArch', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'squash', name: 'Squash', player: 'Squash9', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'mafi', name: 'Mafi', player: 'Mafí', rank: 'R3', rarity: 'rare', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
+  { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
 ];
