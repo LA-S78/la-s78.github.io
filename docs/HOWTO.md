@@ -291,6 +291,7 @@ fail the check. Details and limits: [`tools/visual-diff/README.md`](../tools/vis
 |---------------------------------------|------------------------------------------------|
 | Rank, name, academies, blacklist, colour | The live data (`map-state.json` in the Gist). Change it on the Alliance page, which sends a proposal to Discord for Steward approval |
 | The alliance's own Discord server     | Its R5 runs `/registerbot` in Discord. The alliance's tag must already exist in the live data (`map-state.json`), so add the alliance first. Later command updates reach member servers with `/registerbot action:sync` |
+| Members who aren't in the NAP Discord | On the `/registerbot` portal, pick the alliance's **Member Role** (optional). Whoever holds it in the alliance's server can sign in to the website as its member; its officers get R4. Leave it empty to let only NAP Discord members sign in |
 | Fallback colour, Discord role setting, starting rotation | **`_data/alliances.yml`**, the one list in the code: `colors` (used when an alliance has no colour of its own), `role_settings` (the Vercel setting `DISCORD_<name>` holding the alliance's role ID in the NAP server, for sign-in and map colours) and `starting_rotation`. Add the Vercel setting too |
 
 Rewards and Capitol rotation logic also depend on alliances. Read the "Rewards" entry
