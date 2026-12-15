@@ -240,11 +240,13 @@ function drawAlbum() {
     (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
     RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
     a.name.localeCompare(b.name);
+  // Guests (players from other alliances) have their own book below, never on these pages
+  const own = d.stickers.filter((s) => !s.guest);
   let pageOne;
   let pageTwo;
   if (state.sort === 'rarity') {
     // Rarest first, the book split in half
-    const list = [...d.stickers].sort(byRarity);
+    const list = [...own].sort(byRarity);
     const half = Math.ceil(list.length / 2);
     pageOne = list.slice(0, half);
     pageTwo = list.slice(half);
@@ -252,7 +254,7 @@ function drawAlbum() {
     $('ln-page-2').textContent = t('page_rarity', { n: 'II', rarities: rarityRange(pageTwo) });
   } else {
     // Officers (R5, R4) on the first page, members on the second, by rank then rarity
-    const list = [...d.stickers].sort(byType);
+    const list = [...own].sort(byType);
     pageOne = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
     pageTwo = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
     $('ln-page-1').textContent = t('page_one');
@@ -287,6 +289,23 @@ function drawAlbum() {
   };
   $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
   $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
+  // Each guest alliance: a loose leaf of its own, in the chosen order
+  const tags = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort();
+  const guests = $('ln-guests');
+  guests.hidden = !tags.length;
+  guests.innerHTML = tags
+    .map((tag) => {
+      const set = d.stickers
+        .filter((s) => s.guest === tag)
+        .sort(state.sort === 'rarity' ? byRarity : byType);
+      const held = set.filter((s) => mine[s.id]).length;
+      return `<section class="ln-guest" aria-label="${esc(t('guests_title', { tag }))}">
+        <div class="ln-page-meta"><span>${esc(t('guests_title', { tag }))}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
+        <p class="ln-guest-note">${esc(t('guests_note', { tag, own: d.set.alliance }))}</p>
+        <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
+      </section>`;
+    })
+    .join('');
 }
 
 /** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
@@ -388,6 +407,7 @@ function inspect(id) {
     : shield;
   $('ln-inspect-name').textContent = s.name;
   const parts = [
+    ...(s.guest ? [t('guest_of', { tag: s.guest })] : []),
     s.rank === 'R5' ? t('rank_r5') : s.rank,
     rarityName(s.rarity),
     tn('inspect_have', got.n),

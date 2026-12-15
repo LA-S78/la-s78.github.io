@@ -28,7 +28,7 @@ import { sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
-import { LANTERN_SET, STICKERS } from './_lantern_stickers.js';
+import { LANTERN_SET, STICKERS, isGuest, stickerAlliance } from './_lantern_stickers.js';
 import {
   MAX_LEVEL,
   RARITIES,
@@ -342,7 +342,7 @@ async function doClaim(ctx, { uid, name, site }) {
   return privately(ctx.res, {
     embeds: [
       {
-        title: `${shiny ? '🌟 ' : ''}[${LANTERN_SET.alliance}] ${sticker.name}`,
+        title: `${shiny ? '🌟 ' : ''}[${stickerAlliance(sticker)}] ${sticker.name}`,
         color: GOLD,
         description: `${text}\n${levelLine(xpTotal, xp)}`,
         ...(sticker.image
@@ -376,18 +376,27 @@ function albumEmbed(p, name, have, shiny) {
   };
 }
 
-/** The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest. */
+/**
+ * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a
+ * guest alliance's stickers after, under their own heading.
+ */
 function albumText(p, stickers, embed) {
-  const rows = [...RARITIES].reverse().flatMap((r) => {
-    const set = stickers.filter((s) => s.rarity === r);
-    if (!set.length) return [];
-    const names = set.map((s) => {
-      const got = p.stickers[s.id];
-      if (!got) return say('bot_lantern.album_missing');
-      return `**${s.name}**${s.rank === 'R5' ? ' 👑' : ''}${got.shiny ? ' ✦' : ''}${got.n > 1 ? ` ×${got.n}` : ''}`;
+  const label = (s) => {
+    const got = p.stickers[s.id];
+    if (!got) return say('bot_lantern.album_missing');
+    return `**${s.name}**${s.rank === 'R5' ? ' 👑' : ''}${got.shiny ? ' ✦' : ''}${got.n > 1 ? ` ×${got.n}` : ''}`;
+  };
+  const byRarity = (list) =>
+    [...RARITIES].reverse().flatMap((r) => {
+      const set = list.filter((s) => s.rarity === r);
+      return set.length ? [`${RARITY_ICON[r]} ${rarityName(r)}: ${set.map(label).join(', ')}`] : [];
     });
-    return [`${RARITY_ICON[r]} ${rarityName(r)}: ${names.join(', ')}`];
-  });
+  const rows = byRarity(stickers.filter((s) => !isGuest(s)));
+  const tags = [...new Set(stickers.filter(isGuest).map(stickerAlliance))].sort();
+  for (const tag of tags) {
+    rows.push('', say('bot_lantern.album_guests', { tag }));
+    rows.push(...byRarity(stickers.filter((s) => stickerAlliance(s) === tag)));
+  }
   const [summary, ...empty] = embed.description.split('\n');
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
 }
@@ -510,6 +519,7 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
           tag: LANTERN_SET.alliance,
           set: LANTERN_SET.name,
         }),
+        guestTitle: (tag) => say('bot_lantern.book_guests', { tag }),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,

@@ -62,6 +62,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **On the page:** the profile card (banner, your picture, name, title, level, the four
       numbers and your place in WLO) and the journal's **By rank / By rarity** switch; the
       choice is still there after a reload. Check on a phone too.
+- [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
+      the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
+      heading. Claiming Seventy counts towards the album and the reply says [PHNX].
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages
