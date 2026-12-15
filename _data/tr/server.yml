@@ -358,27 +358,27 @@ bot_map:
   season_1: 1. Sezon
   season_2: 2. Sezon
 bot_lantern:
-  title: Feneri Yanık Tut · [{tag}]
-  status_ready: Beslenmeye hazır!
-  status_busy: 'Yanıyor: bir sonraki besleme {when} açılıyor.'
+  title: Feneri Yak Tut · [{tag}]
+  status_ready: Körüklenmeye hazır!
+  status_busy: 'Yanıyor: bir sonraki körükleme {when} açılır.'
   status_out: Ateş söndü! Herkes yeniden yakabilir.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
-  state_smoldering: Közlenen kıvılcımlar
-  state_cold: Soğuk küller
+  state_smoldering: Kor halindeki közler
+  state_cold: Soğuk kül
   oil: 'Yağ: {bar} {n}%'
-  level_line_shared: Fener seviyesi {level} · her {every} bir besleme, herkes tarafından paylaşılır
-  next_level: "{level} seviyesi için {n} besleme daha"
-  top_level: 'En üst seviye: her besleme artık WLO rekoruna katkıda bulunur'
-  cold_at: "{when} tarihinde soğuyacak"
-  cold_since: "{when} tarihinden beri soğuk. Bir sonraki besleme onu yeniden yakar."
+  level_line_shared: Fener seviyesi {level} · her {every} bir körükleme, herkes tarafından paylaşılır
+  next_level: "{level} seviyesine ulaşmak için {n} körükleme daha"
+  top_level: 'En yüksek seviye: her körükleme artık WLO rekoruna işleniyor'
+  cold_at: "{when} sönecek"
+  cold_since: "{when} söndü. Bir sonraki körükleme onu yeniden yakar."
   burning_since: "{when} tarihinden beri yanıyor"
-  last: Son besleyen **{name}** {when}
-  roaring_bonus: 'Gürleyen: Parlak sticker olasılığı iki katına çıktı!'
-  drop_fell: "✨ Közlerin arasından bir sticker süzüldü: **{rarity}**! İlk alan sahibi olur."
-  drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir sticker süzüldü: **{rarity}**! İlk alan sahibi olur."
-  footer: Yanık tutmak için ara sıra besle. Közlerin arasından stickerlar çıkar.
-  btn_stoke: Besle
+  last: Son körükleyen **{name}** {when}
+  roaring_bonus: 'Gürleyen: Parlak ihtimali iki katına çıktı!'
+  drop_fell: "✨ Közlerden bir çıkartma süzüldü: **{rarity}**! İlk alan onu kapar."
+  drop_fell_shiny: "🌟 Közlerden **Parlak** bir çıkartma süzüldü: **{rarity}**! İlk alan onu kapar."
+  footer: Yanık kalmasını sağlamak için ara sıra körükleyin. Közlerden çıkartmalar düşer.
+  btn_stoke: Körükle
   btn_claim: Al
   btn_album: Albümüm
   btn_page: Günlüğü aç
@@ -391,26 +391,26 @@ bot_lantern:
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
-  stoked: "🔥 Feneri besledin: {fuel}% yağ (+{added}%). +{xp} XP."
+  stoked: "🔥 Feneri körükledin: {fuel}% yağ (+{added}%). +{xp} XP."
   relit: "🔥 Feneri yeniden yaktın: {fuel}% yağ. +{xp} XP."
-  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki besleme {every} sonra açılacak ve daha uzun yanacak."
-  you_dropped: "✨ Bir sticker düştü! Başkası kapmadan önce al."
-  next_stoke_shared: 'Bir sonraki besleme {when} tarihinde açılacak, başkası için: meşaleyi devret!'
-  wait_cooldown: "⏳ Fener kısa süre önce beslendi. Bir sonraki besleme {when} açılıyor."
-  wait_twice: "⏳ En son sen besledin: bir sonraki besleme başkasının olmalı. Onlardan sonra veya fener söndüğünde tekrar besleyebilirsin."
-  claimed_new: "{icon} **{name}** ({rarity}) aldın! Albümünde yeni. +{xp} XP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) tekrar aldın: bir kopya. +{xp} XP."
+  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki körükleme {every} sonra açılacak ve daha uzun yanacak."
+  you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan onu al."
+  next_stoke_shared: 'Bir sonraki körükleme {when} başkası için açılacak: meşaleyi devret!'
+  wait_cooldown: "⏳ Fener yakın zamanda körüklendi. Bir sonraki körükleme {when} açılacak."
+  wait_twice: "⏳ Son körükleyen sendin: bir sonraki körükleme başkasının olmalı. Onlardan sonra veya fener sönerse tekrar körükleyebilirsin."
+  claimed_new: "{icon} **{name}** ({rarity}) ögesini aldın! Albümünde yeni. +{xp} XP."
+  claimed_dupe: "{icon} **{name}** ({rarity}) ögesini tekrar aldın: bir kopya. +{xp} XP."
   shiny_word: ", Parlak"
-  too_late: 'Çok geç: **{name}** onu {when} aldı.'
-  nothing_to_claim: Şu an bekleyen sticker yok. Feneri besle, belki bir tane düşer.
+  too_late: 'Çok geç: **{name}** {when} aldı.'
+  nothing_to_claim: Şu an bekleyen bir çıkartma yok. Feneri körükle ve belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
   level_up: "⭐ {level} seviyesine ulaştın!"
   album_title: "{name} adlı kişinin saha günlüğü · [{tag}] {set}"
   album_summary: |-
-    Seviye **{level}** · {into}/{need} XP
-    Toplanan **{have}/{total}** sticker · **{shiny}** Parlak
+    **{level}** seviyesi · {into}/{need} XP
+    Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak
   album_missing: "???"
-  album_empty: 'Henüz sticker yok: feneri besle ve düşenleri al.'
+  album_empty: 'Henüz çıkartma yok: feneri körükle ve düşenleri al.'
   book_heading: "[{tag}] Saha günlüğü · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Parlak"
   book_spread: Sayfa {n} / {total}
@@ -419,42 +419,51 @@ bot_lantern:
   btn_profile: Profil
   btn_album_short: Albüm
   profile_heading: "{name} adlı kişinin fener profili · [{tag}]"
-  profile_level: Seviye {level}
+  profile_level: "{level} Seviyesi"
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Beslemeler
+  profile_stokes: Körüklemeler
   profile_relights: Yeniden Yakmalar
-  profile_stickers: Stickerlar
+  profile_stickers: Çıkartmalar
   profile_shiny: Parlak
-  profile_place: 'XP bazında WLO içinde #{place} / {of} sırada'
-  profile_unplaced: WLO sıralamasına girmek için feneri besle
+  profile_place: 'XP bazında WLO içinde {of} kişi arasında #{place}. sırada'
+  profile_unplaced: WLO sıralamasına girmek için feneri körükle
   profile_title_kindling: Çıra
   profile_title_ember_tender: Köz Bakıcısı
   profile_title_torchbearer: Meşale Taşıyıcı
   profile_title_flamekeeper: Alev Muhafızı
-  profile_title_beacon_warden: Fener Bekçisi
-  profile_title_lantern_keeper: Fener Sahibi
-  wlo_only: Feneri Yanık Tut oyunu WLO'nun Discord sunucusunda oynanır.
-  not_ready: Fener henüz bu sitede kurulmadı.
-  failed: Fenerle ilgili bir sorun oluştu. Birazdan tekrar dene.
-  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya görevli kendi kanalında /lantern komutuyla başlatabilir.'
-  use_channel: 'Feneri Yanık Tut oyunu {channel} kanalında oynanır: orada /lantern kullan.'
-  post_recent: 'Oyun henüz paylaşıldı: {link}'
-  posted: Oyunun mesajı artık bu kanalda{pinned}. Eskisi kaldırıldı.
+  profile_title_beacon_warden: Fener Muhafızı
+  profile_title_lantern_keeper: Fener Bekçisi
+  wlo_only: Feneri Yak Tut oyunu, WLO Discord sunucusunda oynanır.
+  not_ready: Fener bu sitede henüz ayarlanmadı.
+  failed: Fener ile ilgili bir sorun oluştu. Kısa süre sonra tekrar dene.
+  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya bir Yönetici, kanalında /lantern ile başlatır.'
+  use_channel: 'Feneri Yak Tut oyunu {channel} kanalında oynanır: orada /lantern kullan.'
+  post_recent: 'Oyun yeni gönderildi: {link}'
+  posted: Oyunun mesajı artık bu kanalda{pinned}. Eskiler kaldırıldı.
   posted_pinned: ", sabitlendi"
-  wipe_denied: Sadece görevliler oyunu sıfırlayabilir.
-  wipe_ask_all: Feneri Yanık Tut oyununu herkes için sıfırlamak istiyor musun? Fener 1. seviyeye döner ve söner, tüm oyuncuların seviyeleri, XP'leri ve stickerları silinir. Bu geri alınamaz. Oyun mesajı olduğu yerde kalır.
-  wipe_ask_beacon: Feneri sıfırlamak istiyor musun? 1. seviyeye döner ve söner. Oyuncular seviyelerini, XP'lerini ve stickerlarını korur. Bu geri alınamaz.
-  wipe_ask_xp: Tüm oyuncuların seviye ve XP'lerini sıfırlamak istiyor musun? Herkes 1. seviyeye döner. Stickerları ve fener kalır. Bu geri alınamaz.
-  wipe_ask_stickers: Tüm oyuncuların stickerlarını sıfırlamak istiyor musun? Tüm albümler boşaltılır. Seviyeler, XP ve fener kalır. Bu geri alınamaz.
+  wipe_denied: Sadece Yöneticiler oyunu sıfırlayabilir.
+  theme_denied: Sadece Yöneticiler temayı değiştirebilir.
+  theme_now: Fenerin teması **{theme}**.
+  theme_set: 'Tema ayarlandı: **{theme}**. Oyunun mesajı kısa süre içinde değişecek.'
+  theme_auto_note: 'Otomatik: Noel ve Yeni Yıl, sitenin sezon tarihlerini takip eder, yılın geri kalanında Klasik tema kullanılır.'
+  theme_fixed_note: 'Bir Yönetici tarafından seçildi: biri başka bir tema seçene kadar veya Otomatik moda geçene kadar kalır.'
+  theme_auto: Otomatik
+  theme_classic: Klasik
+  theme_christmas: Noel
+  theme_newyear: Yeni Yıl
+  wipe_ask_all: Feneri Yak Tut oyununu herkes için sıfırlamak ister misin? Fener 1. seviyeye ve soğuk duruma döner, her oyuncunun seviyesi, XP ve çıkartmaları silinir. Bu işlem geri alınamaz. Oyunun mesajı olduğu yerde kalır.
+  wipe_ask_beacon: Feneri sıfırla? 1. seviyeye ve soğuk duruma döner. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur. Bu işlem geri alınamaz.
+  wipe_ask_xp: Her oyuncunun seviyesini ve XP'sini sıfırla? Herkes 1. seviyeye döner. Çıkartmaları ve fener kalır. Bu işlem geri alınamaz.
+  wipe_ask_stickers: Her oyuncunun çıkartmalarını sıfırla? Her albüm boşaltılır. Seviyeleri, XP'leri ve fener kalır. Bu işlem geri alınamaz.
   btn_wipe: Her şeyi sıfırla
   btn_wipe_beacon: Feneri sıfırla
-  btn_wipe_xp: Seviye ve XP sıfırla
-  btn_wipe_stickers: Stickerları sıfırla
-  wiped: Sıfırlandı. {players} oyuncunun albümleri temizlendi ve fener tekrar soğuktan başlıyor.
-  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye dönüldü ve söndü. Oyuncular seviyelerini, XP''lerini ve stickerlarını korur.'
-  wiped_xp: "{players} oyuncunun seviye ve XP'leri sıfırlandı. Stickerları ve fener kalır."
-  wiped_stickers: "{players} oyuncunun stickerları silindi. Seviyeleri, XP ve fener kalır."
-  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
+  btn_wipe_xp: Seviyeleri ve XP'yi sıfırla
+  btn_wipe_stickers: Çıkartmaları sıfırla
+  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener tekrar soğuk durumdan başlıyor.
+  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye ve soğuk duruma geri döndü. Oyuncular seviyelerini, XP''lerini ve çıkartmalarını korur.'
+  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener kalır."
+  wiped_stickers: "{players} oyuncunun çıkartmaları silindi. Seviyeleri, XP'leri ve fener kalır."
+  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyacı var.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
   alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."
