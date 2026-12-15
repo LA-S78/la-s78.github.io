@@ -2,7 +2,7 @@
 // Sign-in with Discord: the 30-day login pass. Map of every endpoint: docs/API-MAP.md.
 import { createSessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
-import { findAllianceTag, findOfficerRole } from './_officer_roles.js';
+import { findAllianceTag, findMemberAlliance, findOfficerRole } from './_officer_roles.js';
 import { gistJson, isGistConfigured, readGist } from './_gist.js';
 import { allianceRoleFromRoleIds } from './_alliances.js';
 import { readRegister, allianceByDiscordVar, allianceByTag } from './_alliance_register.js';
@@ -91,7 +91,72 @@ export default async function handler(req, res) {
         ? `https://cdn.discordapp.com/avatars/${discordUserId}/${hash}.png`
         : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(discordUserId) % 5n)}.png`;
 
+    // The Gist (the registered alliances in map-state.json, and the alliance register), read
+    // once and only when needed below.
+    let gist = null;
+    let alliances = null;
+    const loadGist = async () => {
+      if (gist) return gist;
+      gist = { files: {} };
+      if (isGistConfigured()) {
+        try {
+          gist = await readGist({ timeoutMs: 2500 });
+        } catch (err) {
+          console.warn('Alliance list unavailable:', err.message);
+        }
+      }
+      return gist;
+    };
+    const loadAlliances = async () => {
+      if (!alliances) alliances = gistJson(await loadGist(), 'map-state.json').alliances || {};
+      return alliances;
+    };
+
     if (guildReq.status === 404) {
+      // Not in the NAP Discord: a member of an alliance that set a Member Role with
+      // /registerbot, in that alliance's own server (owner, 2026-12-15)
+      const outside = await findMemberAlliance({
+        uid: discordUserId,
+        alliances: await loadAlliances(),
+        botToken: DISCORD_BOT_TOKEN,
+      });
+      if (outside) {
+        const entry = allianceByTag(readRegister(await loadGist()), outside.tag);
+        const tag = entry?.tag || outside.tag;
+        // Officers there (R5, its officer roles, Administrator) get R4, as on the bot
+        const officerRole = await findOfficerRole({
+          uid: discordUserId,
+          alliance: tag,
+          alliances,
+          botToken: DISCORD_BOT_TOKEN,
+        });
+        const role = officerRole ? 'R4' : 'member';
+        const name = outside.member.nick || username;
+        const secret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
+        return res.status(200).json({
+          ...(activity ? { access_token: tokenData.access_token } : {}),
+          role,
+          username: name,
+          avatar: avatarFor(outside.member.user?.avatar || userData.avatar),
+          alliance: tag,
+          alliance_id: entry?.id || undefined,
+          steward: isSteward(discordUserId),
+          officer: officerRole || undefined,
+          alliance_source: 'member-role',
+          session: secret
+            ? createSessionToken(
+                {
+                  uid: discordUserId,
+                  name,
+                  role,
+                  alliance: tag,
+                  ...(entry?.id ? { allianceId: entry.id } : {}),
+                },
+                secret,
+              )
+            : null,
+        });
+      }
       return res.status(200).json({
         ...(activity ? { access_token: tokenData.access_token } : {}),
         role: 'public',
@@ -116,27 +181,6 @@ export default async function handler(req, res) {
     let allianceName = allianceRole?.tag || 'Independent';
     let allianceSource = allianceName === 'Independent' ? null : 'role-id'; // see alliance_source below
 
-    // The Gist (the registered alliances in map-state.json, and the alliance register), read
-    // once and only when needed below.
-    let gist = null;
-    let alliances = null;
-    const loadGist = async () => {
-      if (gist) return gist;
-      gist = { files: {} };
-      if (isGistConfigured()) {
-        try {
-          gist = await readGist({ timeoutMs: 2500 });
-        } catch (err) {
-          console.warn('Alliance list unavailable:', err.message);
-        }
-      }
-      return gist;
-    };
-    const loadAlliances = async () => {
-      if (!alliances) alliances = gistJson(await loadGist(), 'map-state.json').alliances || {};
-      return alliances;
-    };
-
     // No alliance role set up in the environment: find it like the bot does, by role name
     // in the NAP server (roles only: a "[TAG]" nickname no longer counts).
     if (allianceName === 'Independent') {
@@ -149,6 +193,22 @@ export default async function handler(req, res) {
       if (found) {
         allianceName = found.tag;
         allianceSource = found.via;
+      }
+    }
+
+    // In NAP with no alliance role: an alliance server's Member Role, as for people outside
+    // NAP (owner, 2026-12-15). A NAP alliance role, when there is one, always decides.
+    let viaMemberRole = false;
+    if (allianceName === 'Independent') {
+      const outside = await findMemberAlliance({
+        uid: discordUserId,
+        alliances: await loadAlliances(),
+        botToken: DISCORD_BOT_TOKEN,
+      });
+      if (outside) {
+        allianceName = outside.tag;
+        allianceSource = 'member-role';
+        viaMemberRole = true;
       }
     }
 
@@ -177,6 +237,7 @@ export default async function handler(req, res) {
     else if (R4_ROLE_ID && userRoles.includes(R4_ROLE_ID)) accessLevel = 'R4';
     else if (MEMBER_ROLE_ID && userRoles.includes(MEMBER_ROLE_ID)) accessLevel = 'member';
     else if (!MEMBER_ROLE_ID && userRoles.length > 0) accessLevel = 'member';
+    if (viaMemberRole && accessLevel === 'public') accessLevel = 'member'; // the alliance says so
 
     // Officers: an alliance can name its own officer roles with /registerbot (held in the
     // alliance's own Discord server). The bot treats them like R4, so the site does too.

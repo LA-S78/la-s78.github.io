@@ -265,3 +265,4 @@ identity:
   found_role_id: "found by role ID"
   found_role_name: "found by role name"
   found_nickname: "found by nickname"
+  found_member_role: "found by the alliance server's member role"

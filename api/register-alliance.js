@@ -24,6 +24,7 @@ async function respond(req, res) {
     delegatedRoles,
     alert_channel_id,
     alert_role_id,
+    member_role_id,
     officer_channel_id,
     alliance_color,
     server_event_alerts,
@@ -105,6 +106,17 @@ async function respond(req, res) {
     cleanRoleId = rawRoleId;
   }
 
+  // Optional Member Role: its holders in this server sign in as the alliance's members,
+  // when they aren't in the NAP Discord (verify.js). Never @everyone (the server's own ID).
+  let cleanMemberRoleId = null;
+  if (member_role_id) {
+    const raw = String(member_role_id).trim();
+    if (!/^\d{17,20}$/.test(raw) || raw === cleanGuildId) {
+      return res.status(400).json({ error: say('api_register.member_role_format') });
+    }
+    cleanMemberRoleId = raw;
+  }
+
   // Officer Ticket Intake Channel: switched off on the form (owner, 2026-11-28; nothing posts
   // tickets to it yet). Optional: one sent is checked and saved, else any saved one is kept.
   const rawOfficerChannel = String(officer_channel_id || '').trim();
@@ -136,6 +148,7 @@ async function respond(req, res) {
     alertChannelId: cleanChannelId,
     officerChannelId: cleanOfficerChannelId,
     alertRoleId: cleanRoleId,
+    memberRoleId: cleanMemberRoleId,
     delegatedRoles: cleanRoles,
     botToken,
   }).catch((err) => ({
@@ -202,6 +215,7 @@ async function respond(req, res) {
       allianceRecord.delegated_roles = cleanRoles;
       allianceRecord.alert_channel_id = cleanChannelId;
       allianceRecord.alert_role_id = cleanRoleId;
+      allianceRecord.member_role_id = cleanMemberRoleId;
       // Opt-in: reminders of server-wide (Steward) events also go to this alert channel
       allianceRecord.server_event_alerts = server_event_alerts === true;
       if (cleanOfficerChannelId) allianceRecord.officer_channel_id = cleanOfficerChannelId;
@@ -222,6 +236,7 @@ async function respond(req, res) {
       delegatedRoles: cleanRoles,
       alertChannelId: cleanChannelId,
       alertRoleId: cleanRoleId,
+      memberRoleId: cleanMemberRoleId,
       officerChannelId: cleanOfficerChannelId,
       allianceColor: cleanColor,
       serverName: check.serverName,

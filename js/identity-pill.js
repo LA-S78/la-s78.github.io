@@ -116,6 +116,7 @@
     'role-id': 'found_role_id',
     'role-name': 'found_role_name',
     nickname: 'found_nickname',
+    'member-role': 'found_member_role',
   };
 
   /** "Alliance: [TAG]", and for Stewards a quiet note of how sign-in found it. */

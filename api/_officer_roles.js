@@ -118,3 +118,40 @@ export async function findAllianceTag({ guildId, roleIds, alliances, botToken, t
   }
   return null;
 }
+
+/**
+ * Sign-in for players outside the NAP Discord (owner, 2026-12-15): the registered alliance
+ * servers whose /registerbot set a Member Role are asked, at the same time, whether this
+ * person holds it there. Returns { tag, member } (member: their Discord member record in that
+ * server) for exactly one alliance, else null: none, Discord slow, or two alliances at once
+ * (a person can't be a member of two alliances; neither is guessed).
+ * @param {{uid: string, alliances: object, botToken: string, timeoutMs?: number}} args
+ */
+export async function findMemberAlliance({ uid, alliances, botToken, timeoutMs = 2500 }) {
+  if (!uid || !botToken) return null;
+  const servers = Object.keys(alliances || {})
+    .map((tag) => {
+      const roleId = String(alliances[tag]?.member_role_id || '').trim();
+      const server = roleId ? allianceServer(tag, alliances) : null;
+      // Never @everyone (its ID is the server's): register-alliance.js refuses it too
+      return server && server.guildId !== roleId ? { tag, roleId, guildId: server.guildId } : null;
+    })
+    .filter(Boolean);
+  const found = await Promise.all(
+    servers.map(async ({ tag, roleId, guildId }) => {
+      try {
+        const res = await fetch(`https://discord.com/api/v10/guilds/${guildId}/members/${uid}`, {
+          headers: { Authorization: `Bot ${botToken}` },
+          signal: AbortSignal.timeout(timeoutMs),
+        });
+        if (!res.ok) return null;
+        const member = await res.json();
+        return (member.roles || []).includes(roleId) ? { tag, member } : null;
+      } catch {
+        return null; // Discord slow or down: not found this time
+      }
+    }),
+  );
+  const hits = found.filter(Boolean);
+  return hits.length === 1 ? hits[0] : null;
+}
