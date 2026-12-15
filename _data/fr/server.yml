@@ -378,10 +378,6 @@ bot_lantern:
   drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
   drop_fell_shiny: "🌟 Un autocollant **Brillant** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
   footer: Alimentez-le de temps en temps pour qu'il reste allumé. Des autocollants tombent des braises.
-  btn_stoke: Alimenter
-  btn_claim: Réclamer
-  btn_album: Mon album
-  btn_page: Ouvrir le journal
   rarity_common: Commun
   rarity_uncommon: Peu commun
   rarity_rare: Rare

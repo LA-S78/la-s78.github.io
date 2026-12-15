@@ -378,10 +378,6 @@ bot_lantern:
   drop_fell: "✨ Una figurina è volata fuori dalle braci: **{rarity}**! Il primo che la reclama la tiene."
   drop_fell_shiny: "🌟 Una figurina **Shiny** è volata fuori dalle braci: **{rarity}**! Il primo che la reclama la tiene."
   footer: Alimentalo di tanto in tanto per tenerlo acceso. Le figurine cadono dalle braci.
-  btn_stoke: Alimenta
-  btn_claim: Reclama
-  btn_album: Il mio album
-  btn_page: Apri il diario
   rarity_common: Comune
   rarity_uncommon: Non comune
   rarity_rare: Rara

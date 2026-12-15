@@ -378,10 +378,6 @@ bot_lantern:
   drop_fell: "✨ Közlerden bir çıkartma süzüldü: **{rarity}**! İlk alan onu kapar."
   drop_fell_shiny: "🌟 Közlerden **Parlak** bir çıkartma süzüldü: **{rarity}**! İlk alan onu kapar."
   footer: Yanık kalmasını sağlamak için ara sıra körükleyin. Közlerden çıkartmalar düşer.
-  btn_stoke: Körükle
-  btn_claim: Al
-  btn_album: Albümüm
-  btn_page: Günlüğü aç
   rarity_common: Yaygın
   rarity_uncommon: Sıra dışı
   rarity_rare: Nadir
