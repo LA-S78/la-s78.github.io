@@ -467,7 +467,7 @@ bot_lantern:
   wipe_denied: "Only Stewards can wipe the game."
   theme_denied: "Only Stewards can change the theme."
   round_title: "✨ Sparks are rising from the beacon!"
-  round_help: "Press the button of a lantern's colour when a spark reaches it. The first to catch a spark keeps it; when the sparks die down, you'll hear what you caught."
+  round_help: "Press the button of a lantern's colour when a spark reaches it. The first to catch a spark keeps it; when the sparks die down, you'll see what you caught."
   round_you_caught: "✨ The sparks have died down. You caught {n} (+{xp} XP)."
   round_you_none: "✨ The sparks have died down. You didn't catch one this time."
   round_you_shiny: "🌟 You found a shiny sticker among the embers: **{sticker}** ({rarity}, +{xp} XP)!"
