@@ -531,7 +531,17 @@ Stewards can start one with `/lantern action:sparks`.
 **Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
 rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
-`COINS` and `REROLL_COST` in `api/_lantern.js`. The numbers (chance, gap, XP, Shiny
+`COINS` and `REROLL_COST` in `api/_lantern.js`.
+
+**The shop** (🛒 in the album, or `/lantern action:🛒 The shop`): the **Hearth**, three shared
+upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
+Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
+level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,
+boosters and prices are at the top of `api/_lantern_shop.js`. The game's message lists the
+Hearth's levels once one is built. "Wipe the game" resets the Hearth; "Wipe everyone's levels
+and XP" ends boosters but keeps the Hearth.
+
+The numbers (chance, gap, XP, Shiny
 chance) are at the top of `api/_lantern_round.js`; `ROUNDS_FROM_STOKES` switches stoke rounds off.
 The numbers (chance, gap, length, XP, Shiny chance) are at the top of `api/_lantern_round.js`.
 

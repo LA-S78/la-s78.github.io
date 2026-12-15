@@ -35,7 +35,7 @@ import {
   RARITIES,
   ROARING,
   beaconState,
-  burnPerMs,
+  burnOf,
   claim,
   coldAt,
   cooldownMs,
@@ -65,6 +65,19 @@ import {
   wipe,
   dailyCopy,
 } from './_lantern.js';
+import {
+  BELLOWS_STEP,
+  BOOSTERS,
+  GIFTS,
+  HEARTH,
+  HEARTH_MAX,
+  LUCKY_STEP,
+  RESERVE_STEP,
+  buyBooster,
+  giveToHearth,
+  hearthLevel,
+  readShop,
+} from './_lantern_shop.js';
 
 const API = 'https://discord.com/api/v10';
 const GOLD = 0xb8975a;
@@ -95,7 +108,7 @@ const bar = (fuel) => {
 };
 
 /** The beacon as an embed: picture, state, oil, level, who stoked last, when it goes cold. */
-function beaconEmbed(b, now, site, theme = 'classic') {
+function beaconEmbed(b, now, site, theme = 'classic', hearth = {}) {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
@@ -117,10 +130,19 @@ function beaconEmbed(b, now, site, theme = 'classic') {
     lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
     if (b.litSince) lines.push(say('bot_lantern.burning_since', { when: ts(b.litSince) }));
   } else if (b.at) {
-    lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnPerMs(b.level)) }));
+    lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
   }
   if (b.last) lines.push(say('bot_lantern.last', { name: b.last.name, when: ts(b.last.at) }));
   if (fuel >= ROARING) lines.push(say('bot_lantern.roaring_bonus'));
+  // The Hearth's upgrades (step S3b), once one is built
+  const built = HEARTH.filter((u) => hearth[u.id] > 0);
+  if (built.length) {
+    lines.push(
+      say('bot_lantern.hearth_line', {
+        list: built.map((u) => `${u.emoji} ${upgradeName(u.id)} ${hearth[u.id]}`).join(' · '),
+      }),
+    );
+  }
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
     lines.push(
@@ -171,7 +193,7 @@ function buttons(b, now = Date.now()) {
 }
 
 /** The game's message for everyone (English, as every shared post). */
-const gameMessage = (b, now, site, theme) =>
+const gameMessage = (b, now, site, theme, hearth) =>
   inLocale('en', () => {
     const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
@@ -190,7 +212,7 @@ const gameMessage = (b, now, site, theme) =>
       custom_id: 'lantern:refresh',
       emoji: { name: '🔄' },
     });
-    return { embeds: [beaconEmbed(b, now, site, theme)], components: rows };
+    return { embeds: [beaconEmbed(b, now, site, theme, hearth)], components: rows };
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
@@ -200,11 +222,14 @@ export async function refreshPost(site, env = process.env) {
     if (!post?.channel || !post?.message) return;
     if (await roundRunning({ env })) return; // the round has the message; it restores it
     const now = Date.now();
-    const [{ beacon }, theme] = await Promise.all([readBeacon({ env }), readTheme({ env, now })]);
+    const [{ beacon, hearth }, theme] = await Promise.all([
+      readBeacon({ env }),
+      readTheme({ env, now }),
+    ]);
     // (attachments: [] drops a spark round's picture, if one was the last thing shown)
     const res = await sendMessage(
       post.channel,
-      { ...gameMessage(beacon, now, site, theme.id), attachments: [] },
+      { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
       { messageId: post.message },
     );
     if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
@@ -289,6 +314,9 @@ export async function handleLanternButton(ctx) {
     if (action === 'refresh') return await doRefresh(ctx, { site });
     if (action === 'reroll') return await showReroll(ctx, { uid });
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
+    if (action === 'shop') return privately(ctx.res, await shopView(uid));
+    if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
+    if (action === 'shopbuy') return await doBuy(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
@@ -315,7 +343,7 @@ export async function handleLanternButton(ctx) {
  */
 async function doRefresh(ctx, { site }) {
   const now = Date.now();
-  const [{ beacon }, theme, post] = await Promise.all([
+  const [{ beacon, hearth }, theme, post] = await Promise.all([
     readBeacon(),
     readTheme({ now }),
     readPost(),
@@ -328,7 +356,7 @@ async function doRefresh(ctx, { site }) {
   await saveShown(shownAs(beacon, now, theme.id));
   return ctx.res.status(200).json({
     type: InteractionResponseType.UPDATE_MESSAGE,
-    data: gameMessage(beacon, now, site, theme.id),
+    data: gameMessage(beacon, now, site, theme.id, hearth),
   });
 }
 
@@ -355,8 +383,10 @@ async function doStoke(ctx, { uid, name, site }) {
       }),
     );
   }
+  if (out.flared) lines.push(say('bot_lantern.bellows_flared'));
   if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
   lines.push(say('bot_lantern.next_stoke_shared', { when: ts(out.next) }));
+  if (out.boost) lines.push(boostLine(out.boost));
   lines.push(levelLine(out.xpTotal, out.xp));
   lines.push(say('bot_lantern.coins_gained', { coins: out.coins, total: out.coinsTotal }));
   // The message brought up to date, then now and then a spark round in it (step S2): both
@@ -388,7 +418,7 @@ async function doClaim(ctx, { uid, name, site }) {
         : say('bot_lantern.nothing_to_claim'),
     );
   }
-  const { sticker, rarity, shiny, duplicate, xp, xpTotal } = out;
+  const { sticker, rarity, shiny, duplicate, xp, xpTotal, boost } = out;
   const text = say(duplicate ? 'bot_lantern.claimed_dupe' : 'bot_lantern.claimed_new', {
     icon: shiny ? '🌟' : '✨',
     name: sticker.name,
@@ -401,7 +431,9 @@ async function doClaim(ctx, { uid, name, site }) {
       {
         title: `${shiny ? '🌟 ' : ''}[${stickerAlliance(sticker)}] ${sticker.name}`,
         color: GOLD,
-        description: `${text}\n${levelLine(xpTotal, xp)}`,
+        description: [text, ...(boost ? [boostLine(boost)] : []), levelLine(xpTotal, xp)].join(
+          '\n',
+        ),
         ...(sticker.image
           ? { thumbnail: { url: `${site}/images/lantern/stickers/${sticker.id}.webp` } }
           : {}),
@@ -513,6 +545,7 @@ async function doReroll(ctx, { uid, name, site }) {
         description: [
           text,
           ...(out.duplicate ? [say('bot_lantern.reroll_was_dupe')] : []),
+          ...(out.boost ? [boostLine(out.boost)] : []),
           levelLine(xpTotal, xp),
         ].join('\n'),
         ...(sticker.image
@@ -523,6 +556,200 @@ async function doReroll(ctx, { uid, name, site }) {
     // Another reroll, if there's a duplicate left and coins for it
     components: next.components.length ? next.components : [],
   });
+}
+
+// --- The shop (step S3b): the Hearth (shared upgrades) and the Ember Market (boosters) ---
+
+const upgradeName = (id) => say(`bot_lantern.hearth_${id}`);
+const boosterName = (id) => say(`bot_lantern.booster_${id}`);
+const UPGRADE_STEP = { bellows: BELLOWS_STEP, reserve: RESERVE_STEP, lucky: LUCKY_STEP };
+const pct = (id, level) => Math.round(UPGRADE_STEP[id] * level * 100);
+const multText = (mult) => String(mult);
+
+/** "⚡ XP ×1.5 from your booster, until …" */
+const boostLine = (boost) =>
+  say('bot_lantern.boost_applied', { mult: multText(boost.mult), when: ts(boost.until) });
+
+const shopButton = () => ({
+  type: 2,
+  style: 2,
+  custom_id: 'lantern:shop',
+  emoji: { name: '🛒' },
+  label: say('bot_lantern.btn_shop'),
+});
+
+const progress = (into, need) => {
+  const full = need ? Math.round((into / need) * 10) : 10;
+  return '▰'.repeat(full) + '▱'.repeat(10 - full);
+};
+
+/** The shop, privately: the Hearth's upgrades with their progress, the boosters, and menus. */
+async function shopView(uid, { note = '' } = {}) {
+  const shop = await readShop(uid);
+  const hearthLines = [say('bot_lantern.shop_hearth_help'), ''];
+  for (const u of HEARTH) {
+    const lv = hearthLevel(shop.hearth[u.id]);
+    hearthLines.push(
+      say('bot_lantern.shop_upgrade_line', {
+        emoji: u.emoji,
+        name: upgradeName(u.id),
+        level: lv.level,
+        max: HEARTH_MAX,
+      }),
+      say(`bot_lantern.shop_effect_${u.id}`, { n: pct(u.id, Math.max(1, lv.level)) }) +
+        (lv.level ? '' : say('bot_lantern.shop_not_built')),
+      lv.need
+        ? say('bot_lantern.shop_next', {
+            bar: progress(lv.into, lv.need),
+            into: lv.into,
+            need: lv.need,
+          })
+        : say('bot_lantern.shop_maxed'),
+      '',
+    );
+  }
+  const marketLines = [say('bot_lantern.shop_market_help'), ''];
+  for (const b of BOOSTERS) {
+    marketLines.push(
+      say('bot_lantern.shop_booster_line', {
+        emoji: b.emoji,
+        name: boosterName(b.id),
+        mult: multText(b.mult),
+        time: duration(b.hours * 3600 * 1000),
+        cost: b.cost,
+      }),
+    );
+  }
+  if (shop.boost) {
+    marketLines.push(
+      '',
+      say('bot_lantern.shop_boost_on', {
+        mult: multText(shop.boost.mult),
+        when: ts(shop.boost.until),
+      }),
+    );
+  }
+  const gifts = HEARTH.filter((u) => hearthLevel(shop.hearth[u.id]).need).flatMap((u) =>
+    GIFTS.map((n) => ({
+      label: say('bot_lantern.shop_give_opt', { n, name: upgradeName(u.id) }).slice(0, 100),
+      value: `${u.id}:${n}`,
+      emoji: { name: u.emoji },
+    })),
+  );
+  const components = [];
+  if (gifts.length && shop.coins > 0) {
+    components.push({
+      type: 1,
+      components: [
+        {
+          type: 3,
+          custom_id: 'lantern:shopgive',
+          placeholder: say('bot_lantern.shop_give_placeholder'),
+          options: gifts,
+        },
+      ],
+    });
+  }
+  if (!shop.boost) {
+    const affordable = BOOSTERS.filter((b) => b.cost <= shop.coins);
+    if (affordable.length) {
+      components.push({
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: 'lantern:shopbuy',
+            placeholder: say('bot_lantern.shop_buy_placeholder'),
+            options: affordable.map((b) => ({
+              label: say('bot_lantern.shop_buy_opt', {
+                name: boosterName(b.id),
+                mult: multText(b.mult),
+                time: duration(b.hours * 3600 * 1000),
+              }).slice(0, 100),
+              description: `${b.cost} 🪙`,
+              value: b.id,
+              emoji: { name: b.emoji },
+            })),
+          },
+        ],
+      });
+    }
+  }
+  return {
+    content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
+      .filter(Boolean)
+      .join('\n'),
+    embeds: [
+      {
+        title: say('bot_lantern.shop_title_hearth'),
+        color: GOLD,
+        description: hearthLines.join('\n').trim(),
+      },
+      {
+        title: say('bot_lantern.shop_title_market'),
+        color: GOLD,
+        description: marketLines.join('\n'),
+      },
+    ],
+    components,
+  };
+}
+
+/** The shop answered in place (its menus are in a private message). */
+const updateShop = async (ctx, uid, note) =>
+  ctx.res.status(200).json({
+    type: InteractionResponseType.UPDATE_MESSAGE,
+    data: await shopView(uid, { note }),
+  });
+
+/** A gift chosen: coins to an upgrade; the message brought up to date if it levelled up. */
+async function doGive(ctx, { uid, name, site }) {
+  const [upgrade, n] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
+  const u = HEARTH.find((x) => x.id === upgrade);
+  if (!u) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const out = await giveToHearth({ uid, name, upgrade, amount: Number(n) });
+  const named = { emoji: u.emoji, name: upgradeName(u.id) };
+  if (out.result === 'maxed') return updateShop(ctx, uid, say('bot_lantern.shop_maxed_now', named));
+  if (out.result === 'poor') return updateShop(ctx, uid, say('bot_lantern.shop_poor_give'));
+  const notes = [say('bot_lantern.shop_gave', { ...named, n: out.given })];
+  if (out.levelUp) {
+    notes.push(say('bot_lantern.shop_level_up', { ...named, level: out.levelUp }));
+    await afterAnswer(() => refreshPost(site));
+  }
+  return updateShop(ctx, uid, notes.join('\n'));
+}
+
+/** A booster chosen: bought, unless one is burning or the coins are short. */
+async function doBuy(ctx, { uid }) {
+  const id = String(ctx.interaction?.data?.values?.[0] || '');
+  const out = await buyBooster({ uid, booster: id });
+  if (out.result === 'none') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.result === 'active') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_active', { mult: multText(out.boost.mult), when: ts(out.boost.until) }),
+    );
+  }
+  const b = BOOSTERS.find((x) => x.id === id);
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_poor_buy', { name: boosterName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  return updateShop(
+    ctx,
+    uid,
+    say('bot_lantern.shop_bought', {
+      emoji: b.emoji,
+      name: boosterName(id),
+      mult: multText(b.mult),
+      when: ts(out.until),
+      coins: out.coins,
+    }),
+  );
 }
 
 /** The album's heading: level, XP, stickers held and Shiny. */
@@ -583,7 +810,7 @@ function bookButtons(spread, total, { reroll: canReroll = false } = {}) {
     emoji: { name: '👤' },
     label: say('bot_lantern.btn_profile'),
   };
-  const extra = canReroll ? [rerollButton()] : [];
+  const extra = [...(canReroll ? [rerollButton()] : []), shopButton()];
   if (total <= 1) return [{ type: 1, components: [profile, ...extra] }];
   return [
     {
@@ -882,6 +1109,10 @@ export async function handleLanternCommand(ctx) {
     const elsewhere = Boolean(post?.channel) && post.channel !== here;
     const pointThere = () =>
       sendEphemeralMessage(res, say('bot_lantern.use_channel', { channel: `<#${post.channel}>` }));
+    if (action === 'shop') {
+      if (elsewhere && !steward) return pointThere();
+      return privately(res, await shopView(uid));
+    }
     if (action === 'album' || action === 'profile') {
       if (elsewhere && !steward) return pointThere();
       if (action === 'profile') return await showProfile(ctx, { uid, name, site });
@@ -1006,8 +1237,8 @@ async function postHere(ctx, site) {
   const token = process.env.DISCORD_BOT_TOKEN;
   const auth = { Authorization: `Bot ${token}` };
   const now = Date.now();
-  const [{ beacon }, theme] = await Promise.all([readBeacon(), readTheme({ now })]);
-  const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id));
+  const [{ beacon, hearth }, theme] = await Promise.all([readBeacon(), readTheme({ now })]);
+  const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth));
   if (!sent.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
   const message = (await sent.json()).id;
   const old = await readPost();
