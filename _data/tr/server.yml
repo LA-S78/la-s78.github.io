@@ -443,35 +443,6 @@ bot_lantern:
   posted_pinned: ", sabitlendi"
   wipe_denied: Sadece yetkililer oyunu sıfırlayabilir.
   theme_denied: Sadece yetkililer temayı değiştirebilir.
-  spark_test_header: "**Kıvılcım turu: düzen testi** (Yetkililer)\nHangi boşluk sütunları fenerlerle en iyi hizalıyor? ▶ Çalıştır kıvılcımları yükseltir; bir kıvılcım üst sıraya ulaştığında bir 🏮'a bas."
-  spark_test_running: "**Kıvılcım turu: düzen testi** · adım {step} / {steps}"
-  spark_test_over: "**Kıvılcım turu: düzen testi** · bitti. ▶ Çalıştır ile tekrarla."
-  spark_test_run: Çalıştır
-  spark_test_denied: Sadece yetkililer kıvılcım testini çalıştırabilir.
-  spark_caught: "🏮 Yakalandı! Sütun {col}, boşluk {variant}."
-  spark_missed: Tam o sırada {col} numaralı sütunun üst sırasında kıvılcım yoktu (boşluk {variant}).
-  spark_early: 'Önce ▶ Çalıştır butonuna bas: kıvılcımlar henüz başlamadı.'
-  spark_over: O tur bitti. ▶ Çalıştır butonuna basarak tekrarla.
-  spark_pic_header: |-
-    **Kıvılcım turu: resim testi** (Yetkililer)
-    Tura fenerin resmi üzerinde çizildi. ▶ Çalıştır kıvılcımları fenerlere doğru yükseltir; bir kıvılcım ulaştığında fenerin rengindeki butona bas.
-  spark_pic_drawn: "{ms} ms içinde çizildi"
-  spark_pic_caught: "🏮 Yakalandı! {lantern} feneri."
-  spark_pic_missed: Tam o sırada {lantern} fenerinde kıvılcım yoktu.
-  spark_round_title: "✨ **Fenerden kıvılcımlar yükseliyor!**\nÜst sıraya ulaştıklarında 🏮 ile yakala. İlk yakalayan etiketini alır."
-  spark_round_over: "✨ **Kıvılcımlar söndü.**"
-  spark_round_nobody: Bu sefer kimse kıvılcım yakalayamadı.
-  spark_round_line: "🏮 **{name}**, {n} adet ✨ yakaladı (+{xp} XP)"
-  spark_round_shiny: "🌟 **{name}**, közlerin arasında parlak bir etiket buldu: **{sticker}**!"
-  spark_round_started: Oyun mesajının altında bir kıvılcım turu başlıyor.
-  spark_round_busy: Halihazırda devam eden bir kıvılcım turu var.
-  spark_round_no_post: 'Önce oyunu gönder: tur kendi kanalında gerçekleşir.'
-  spark_caught_you: "🏮 Bir kıvılcım yakaladın! +{xp} XP"
-  spark_shiny_you: "🌟 Közlerin arasında parlak bir etiket buldun: **{sticker}** ({rarity}, +{xp} XP)!"
-  spark_taken: "**{name}** o kıvılcımı kaptı!"
-  spark_none_round: 'O fenerin ulaşabileceği yerde şu an kıvılcım yok: üst sıraya gelmesini bekle.'
-  spark_quick_round: Çok hızlısın! Bir ıskalamadan sonra biraz bekle.
-  spark_over_round: Bu tur bitti.
   theme_now: 'Fenerin teması: **{theme}**.'
   theme_set: 'Tema ayarlandı: **{theme}**. Oyun mesajı birazdan değişecek.'
   theme_auto_note: 'Otomatik: Noel ve Yeni Yıl tarihleri sitenin takvimine göre, yılın geri kalanı Klasik''tir.'
@@ -687,8 +658,6 @@ bot_commands:
   lantern_wipe_stickers: "🧹 Herkesin etiketlerini sıfırla (Yetkililer)"
   lantern_wipe: "🧹 Oyunu sıfırla ve baştan başla (Yetkililer)"
   lantern_sparks: "✨ Şimdi bir kıvılcım turu başlat (Yetkililer)"
-  lantern_sparktest: "✨ Kıvılcım turu: düzen testi (Yetkililer)"
-  lantern_sparkpic: "🖼️ Kıvılcım turu: resim testi (Yetkililer)"
   devupdate: Canlı verileri test sitesindeki verilerle kopyala (Sadece Yetkililer)
   registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını eşitle
   registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısı için boş bırak)

@@ -443,35 +443,6 @@ bot_lantern:
   posted_pinned: ", fijado"
   wipe_denied: Solo los Administradores pueden borrar el juego.
   theme_denied: Solo los Administradores pueden cambiar el tema.
-  spark_test_header: "**Ronda de chispas: prueba de diseño** (Administradores)\n¿Qué espaciado alinea mejor las columnas con las linternas en tu teléfono y computadora? ▶ Ejecutar hace que las chispas se eleven; presiona 🏮 cuando una chispa llegue a la fila superior."
-  spark_test_running: "**Ronda de chispas: prueba de diseño** · paso {step} de {steps}"
-  spark_test_over: "**Ronda de chispas: prueba de diseño** · terminado. ▶ Ejecutar para repetir."
-  spark_test_run: Ejecutar
-  spark_test_denied: Solo los Administradores pueden ejecutar la prueba de chispas.
-  spark_caught: "🏮 ¡Atrapada! Columna {col}, espaciado {variant}."
-  spark_missed: No había chispa en la fila superior de la columna {col} en ese momento (espaciado {variant}).
-  spark_early: 'Presiona ▶ Ejecutar primero: las chispas no han comenzado.'
-  spark_over: Esa ejecución terminó. Presiona ▶ Ejecutar para repetir.
-  spark_pic_header: |-
-    **Ronda de chispas: prueba de imagen** (Administradores)
-    La ronda dibujada en la imagen de la baliza. ▶ Ejecutar hace que las chispas se eleven hacia las linternas; presiona el botón del color de la linterna cuando una chispa llegue a ella.
-  spark_pic_drawn: Dibujado en {ms} ms
-  spark_pic_caught: "🏮 ¡Atrapada! La linterna {lantern}."
-  spark_pic_missed: No había ninguna chispa en la linterna {lantern} en ese momento.
-  spark_round_title: "✨ **¡Las chispas se elevan desde la baliza!**\nAtrápalas en una 🏮 cuando lleguen a la fila superior. El primero en atrapar una chispa se la queda."
-  spark_round_over: "✨ **Las chispas se han apagado.**"
-  spark_round_nobody: Nadie atrapó una chispa esta vez.
-  spark_round_line: "🏮 **{name}** atrapó {n} ✨ (+{xp} XP)"
-  spark_round_shiny: "🌟 **{name}** encontró una pegatina brillante entre las brasas: **{sticker}**!"
-  spark_round_started: Una ronda de chispas está comenzando bajo el mensaje del juego.
-  spark_round_busy: Ya hay una ronda de chispas en curso.
-  spark_round_no_post: 'Publica el juego primero: la ronda va en su canal.'
-  spark_caught_you: "🏮 ¡Atrapaste una chispa! +{xp} XP"
-  spark_shiny_you: "🌟 ¡Encontraste una pegatina brillante entre las brasas: **{sticker}** ({rarity}, +{xp} XP)!"
-  spark_taken: "¡**{name}** atrapó esa chispa primero!"
-  spark_none_round: 'No hay chispa al alcance de esa linterna en este momento: espera a que una llegue a la fila superior.'
-  spark_quick_round: "¡Demasiado rápido! Espera un momento después de fallar."
-  spark_over_round: Esta ronda ha terminado.
   theme_now: El tema de la linterna es **{theme}**.
   theme_set: 'Tema configurado: **{theme}**. El mensaje del juego cambiará en un momento.'
   theme_auto_note: 'Automático: Navidad y Año Nuevo siguen las fechas de temporada del sitio, Clásico el resto del año.'
@@ -687,8 +658,6 @@ bot_commands:
   lantern_wipe_stickers: "🧹 Borrar pegatinas de todos (Administradores)"
   lantern_wipe: "🧹 Borrar el juego y empezar de nuevo (Administradores)"
   lantern_sparks: "✨ Iniciar una ronda de chispas ahora (Administradores)"
-  lantern_sparktest: "✨ Ronda de chispas: prueba de diseño (Administradores)"
-  lantern_sparkpic: "🖼️ Ronda de chispas: prueba de imagen (Administradores)"
   devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo Administradores; solo tú ves la respuesta)
   registerbot: Registrar servidor de alianza o sincronizar comandos de barra
   registerbot_action: Acción a realizar (deja en blanco para obtener enlace de portal de registro)

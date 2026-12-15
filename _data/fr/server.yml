@@ -443,35 +443,6 @@ bot_lantern:
   posted_pinned: ", épinglé"
   wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
   theme_denied: Seuls les intendants peuvent changer le thème.
-  spark_test_header: "**Manche d'étincelles : test de mise en page** (Intendants)\nQuel espacement aligne le mieux les colonnes avec les lanternes, sur votre téléphone et votre ordinateur ? ▶ Lancer fait monter les étincelles ; appuyez sur une 🏮 lorsqu'une étincelle atteint la rangée supérieure."
-  spark_test_running: "**Manche d'étincelles : test de mise en page** · étape {step} sur {steps}"
-  spark_test_over: "**Manche d'étincelles : test de mise en page** · terminé. ▶ Lancer pour recommencer."
-  spark_test_run: Lancer
-  spark_test_denied: Seuls les intendants peuvent lancer le test d'étincelles.
-  spark_caught: "🏮 Attrapée ! Colonne {col}, espacement {variant}."
-  spark_missed: Aucune étincelle dans la rangée supérieure de la colonne {col} à ce moment-là (espacement {variant}).
-  spark_early: 'Appuyez d''abord sur ▶ Lancer : les étincelles n''ont pas encore commencé.'
-  spark_over: Cette manche est terminée. Appuyez sur ▶ Lancer pour recommencer.
-  spark_pic_header: |-
-    **Manche d'étincelles : test d'image** (Intendants)
-    La manche dessinée sur l'image du phare. ▶ Lancer fait monter les étincelles vers les lanternes ; appuyez sur le bouton de la couleur de la lanterne lorsqu'une étincelle l'atteint.
-  spark_pic_drawn: Dessiné en {ms} ms
-  spark_pic_caught: "🏮 Attrapée ! La lanterne {lantern}."
-  spark_pic_missed: Aucune étincelle à la lanterne {lantern} à ce moment-là.
-  spark_round_title: "✨ **Des étincelles montent du phare !**\nAttrapez-les dans une 🏮 lorsqu'elles atteignent la rangée supérieure. Le premier à attraper une étincelle la garde."
-  spark_round_over: "✨ **Les étincelles se sont apaisées.**"
-  spark_round_nobody: Personne n'a attrapé d'étincelle cette fois-ci.
-  spark_round_line: "🏮 **{name}** a attrapé {n} ✨ (+{xp} XP)"
-  spark_round_shiny: "🌟 **{name}** a trouvé un autocollant brillant parmi les braises : **{sticker}** !"
-  spark_round_started: Une manche d'étincelles commence sous le message du jeu.
-  spark_round_busy: Une manche d'étincelles est déjà en cours.
-  spark_round_no_post: 'Publiez d''abord le jeu : la manche se déroule dans son canal.'
-  spark_caught_you: "🏮 Vous avez attrapé une étincelle ! +{xp} XP"
-  spark_shiny_you: "🌟 Vous avez trouvé un autocollant brillant parmi les braises : **{sticker}** ({rarity}, +{xp} XP) !"
-  spark_taken: "**{name}** a attrapé cette étincelle en premier !"
-  spark_none_round: 'Aucune étincelle à portée de cette lanterne pour le moment : attendez qu''une atteigne la rangée supérieure.'
-  spark_quick_round: Trop rapide ! Attendez un instant après un échec.
-  spark_over_round: Cette manche est terminée.
   theme_now: Le thème de la lanterne est **{theme}**.
   theme_set: 'Thème défini : **{theme}**. Le message du jeu changera dans un instant.'
   theme_auto_note: 'Automatique : Noël et le Nouvel An suivent les dates de saison du site, Classique le reste de l''année.'
@@ -687,8 +658,6 @@ bot_commands:
   lantern_wipe_stickers: "🧹 Réinitialiser les autocollants de tout le monde (Intendants)"
   lantern_wipe: "🧹 Réinitialiser le jeu et recommencer (Intendants)"
   lantern_sparks: "✨ Lancer une manche d'étincelles maintenant (Intendants)"
-  lantern_sparktest: "✨ Manche d'étincelles : test de mise en page (Intendants)"
-  lantern_sparkpic: "🖼️ Manche d'étincelles : test d'image (Intendants)"
   devupdate: Copier les données en direct dans les données du site de test (Intendants seulement ; vous seul voyez la réponse)
   registerbot: Enregistrer le serveur d'alliance ou synchroniser les commandes slash
   registerbot_action: Action à effectuer (laisser vide pour obtenir le lien du portail d'enregistrement)

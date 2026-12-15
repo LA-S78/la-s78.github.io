@@ -675,14 +675,6 @@
               "value": "sparks"
             },
             {
-              "name": "✨ Spark round: layout test (Stewards)",
-              "value": "sparktest"
-            },
-            {
-              "name": "🖼️ Spark round: picture test (Stewards)",
-              "value": "sparkpic"
-            },
-            {
               "name": "🧹 Wipe the beacon: back to level 1 (Stewards)",
               "value": "wipe-beacon"
             },

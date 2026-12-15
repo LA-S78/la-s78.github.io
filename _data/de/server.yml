@@ -443,35 +443,6 @@ bot_lantern:
   posted_pinned: ", angepinnt"
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
   theme_denied: Nur Stewards können das Thema ändern.
-  spark_test_header: "**Funkenrunde: Layout-Test** (Stewards)\nWelcher Zeilenabstand richtet die Spalten am besten an den Laternen aus, auf deinem Handy und Computer? ▶ Ausführen lässt Funken aufsteigen; drücke 🏮, wenn ein Funke die oberste Reihe erreicht."
-  spark_test_running: "**Funkenrunde: Layout-Test** · Schritt {step} von {steps}"
-  spark_test_over: "**Funkenrunde: Layout-Test** · vorbei. ▶ Ausführen zum Wiederholen."
-  spark_test_run: Ausführen
-  spark_test_denied: Nur Stewards können den Funken-Test ausführen.
-  spark_caught: "🏮 Gefangen! Spalte {col}, Abstand {variant}."
-  spark_missed: Kein Funke in der obersten Reihe von Spalte {col} gerade eben (Abstand {variant}).
-  spark_early: 'Drücke zuerst ▶ Ausführen: die Funken sind noch nicht gestartet.'
-  spark_over: Dieser Durchgang ist vorbei. Drücke ▶ Ausführen zum Wiederholen.
-  spark_pic_header: |-
-    **Funkenrunde: Bildtest** (Stewards)
-    Die Runde, die auf dem Bild des Signalfeuers gezeichnet ist. ▶ Ausführen lässt Funken in Richtung der Laternen aufsteigen; drücke den Knopf der Laternenfarbe, wenn ein Funke sie erreicht.
-  spark_pic_drawn: Gezeichnet in {ms} ms
-  spark_pic_caught: "🏮 Gefangen! Die {lantern} Laterne."
-  spark_pic_missed: Kein Funke an der {lantern} Laterne gerade eben.
-  spark_round_title: "✨ **Funken steigen vom Signalfeuer auf!**\nFange sie in einer 🏮, wenn sie die oberste Reihe erreichen. Wer zuerst einen Funken fängt, behält ihn."
-  spark_round_over: "✨ **Die Funken sind verloschen.**"
-  spark_round_nobody: Niemand hat diesmal einen Funken gefangen.
-  spark_round_line: "🏮 **{name}** hat {n} ✨ gefangen (+{xp} XP)"
-  spark_round_shiny: "🌟 **{name}** hat einen glänzenden Sticker in der Glut gefunden: **{sticker}**!"
-  spark_round_started: Eine Funkenrunde startet unter der Spielnachricht.
-  spark_round_busy: Eine Funkenrunde läuft bereits.
-  spark_round_no_post: 'Poste zuerst das Spiel: die Runde findet in dessen Kanal statt.'
-  spark_caught_you: "🏮 Du hast einen Funken gefangen! +{xp} XP"
-  spark_shiny_you: "🌟 Du hast einen glänzenden Sticker in der Glut gefunden: **{sticker}** ({rarity}, +{xp} XP)!"
-  spark_taken: "**{name}** hat diesen Funken zuerst gefangen!"
-  spark_none_round: 'Momentan ist kein Funke in Reichweite dieser Laterne: warte, bis einer die oberste Reihe erreicht.'
-  spark_quick_round: Zu schnell! Warte einen Moment nach einem Fehlschlag.
-  spark_over_round: Diese Runde ist vorbei.
   theme_now: Das Thema der Laterne ist **{theme}**.
   theme_set: 'Thema festgelegt: **{theme}**. Die Spielnachricht ändert sich in einem Moment.'
   theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den saisonalen Daten der Website, Klassisch gilt den Rest des Jahres.'
@@ -687,8 +658,6 @@ bot_commands:
   lantern_wipe_stickers: "🧹 Alle Sticker zurücksetzen (Stewards)"
   lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
   lantern_sparks: "✨ Jetzt eine Funkenrunde starten (Stewards)"
-  lantern_sparktest: "✨ Funkenrunde: Layout-Test (Stewards)"
-  lantern_sparkpic: "🖼️ Funkenrunde: Bildtest (Stewards)"
   devupdate: Live-Daten in die Daten der Test-Seite kopieren (nur Stewards; nur du siehst die Antwort)
   registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
   registerbot_action: Aktion ausführen (leer lassen für Registrierungs-Portal-Link)
