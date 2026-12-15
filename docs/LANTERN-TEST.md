@@ -75,6 +75,11 @@ Pick 3 to 5 players, ideally in different time zones.
       Afterwards the beacon and its buttons are back, and everyone who pressed gets one
       private summary (and any Shiny). A stoke now and then starts one by itself (20%, at
       most every 30 minutes). Check on a phone: does the picture change smoothly?
+- [ ] **Coins and rerolls:** a stoke's reply says "🪙 +2 coins" (a relight +3), and the
+      round's summary counts 🪙 too; the album's heading shows the total. With a duplicate
+      and 25 🪙, 🎲 **Reroll** in the album (or under a duplicate's claim) lists the
+      duplicates; choosing one swaps a copy for a new sticker and takes 25 🪙. With fewer
+      coins, it says how many are needed.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

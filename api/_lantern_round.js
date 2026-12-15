@@ -14,7 +14,7 @@
 //     pressing every button doesn't pay. Presses get no reply (owner): at the end, everyone
 //     who pressed is told privately what they caught and any Shiny they found (through the
 //     token of their last press, good for 15 minutes).
-//   - Each spark caught: CATCH_XP, and a SHINY_CHANCE of finding a Shiny sticker among the
+//   - Each spark caught: CATCH_XP, COINS.spark coins (step S3), and a SHINY_CHANCE of finding a Shiny sticker among the
 //     embers (a sticker rolled as a drop, straight into the album, with its Shiny XP).
 //
 // Store keys (ln:<live|dev|local>:…):
@@ -32,7 +32,7 @@ import { store } from './_map_session.js';
 import { outgoingBody, outgoingChannel } from './_discord_send.js';
 import { inLocale, say } from './_messages.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { currentStickers, lanternPrefix, rollSticker, stickerXp } from './_lantern.js';
+import { COINS, currentStickers, lanternPrefix, rollSticker, stickerXp } from './_lantern.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 
@@ -238,7 +238,7 @@ export function summaryText(state, uid) {
   const n = state.score[uid] || 0;
   const lines = [
     n
-      ? say('bot_lantern.round_you_caught', { n, xp: n * CATCH_XP })
+      ? say('bot_lantern.round_you_caught_coins', { n, xp: n * CATCH_XP, coins: n * COINS.spark })
       : say('bot_lantern.round_you_none'),
   ];
   for (const s of state.shiny[uid] || []) {
@@ -344,6 +344,7 @@ export async function catchSpark({
     ['HINCRBY', k.score, uid, 1],
     ['EXPIRE', k.score, DAY_S],
     ['HSET', player, 'name', cleanName],
+    ['HINCRBY', player, 'coins', COINS.spark],
   ];
   let xp = CATCH_XP;
   let shiny = null;

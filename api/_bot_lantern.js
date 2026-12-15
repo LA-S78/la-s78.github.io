@@ -41,6 +41,9 @@ import {
   cooldownMs,
   currentStickers,
   dropRarity,
+  duplicates,
+  REROLL_COST,
+  reroll,
   fuelAt,
   lanternReady,
   playerLevel,
@@ -284,6 +287,8 @@ export async function handleLanternButton(ctx) {
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
     if (action === 'refresh') return await doRefresh(ctx, { site });
+    if (action === 'reroll') return await showReroll(ctx, { uid });
+    if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
@@ -353,6 +358,7 @@ async function doStoke(ctx, { uid, name, site }) {
   if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
   lines.push(say('bot_lantern.next_stoke_shared', { when: ts(out.next) }));
   lines.push(levelLine(out.xpTotal, out.xp));
+  lines.push(say('bot_lantern.coins_gained', { coins: out.coins, total: out.coinsTotal }));
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
   const waitUntil = getWaitUntil();
@@ -401,6 +407,111 @@ async function doClaim(ctx, { uid, name, site }) {
           : {}),
       },
     ],
+    // A duplicate can be traded at once (step S3)
+    components: duplicate ? [{ type: 1, components: [rerollButton()] }] : [],
+  });
+}
+
+// --- Rerolling a duplicate (step S3): 🎲 in the album and under a duplicate's claim ---
+
+const rerollButton = () => ({
+  type: 2,
+  style: 2,
+  custom_id: 'lantern:reroll',
+  emoji: { name: '🎲' },
+  label: say('bot_lantern.btn_reroll'),
+});
+
+/**
+ * The reroll's choice: the player's duplicates in a menu (with today's rarities), the cost and
+ * their coins.
+ */
+function rerollChoice(p, stickers) {
+  const dupes = duplicates(p, stickers);
+  if (!dupes.length) return { content: say('bot_lantern.reroll_none'), components: [] };
+  if (p.coins < REROLL_COST) {
+    return {
+      content: say('bot_lantern.reroll_poor', { cost: REROLL_COST, coins: p.coins }),
+      components: [],
+    };
+  }
+  return {
+    content: say('bot_lantern.reroll_pick', { cost: REROLL_COST, coins: p.coins }),
+    components: [
+      {
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: 'lantern:rerollpick',
+            placeholder: say('bot_lantern.reroll_placeholder'),
+            options: dupes.slice(0, 25).map((d) => ({
+              label: `${d.sticker.name} ×${d.n}`.slice(0, 100),
+              value: d.sticker.id,
+              description: rarityName(d.sticker.rarity),
+            })),
+          },
+        ],
+      },
+    ],
+  };
+}
+
+/** 🎲: privately, the duplicates to choose from (a new private message). */
+async function showReroll(ctx, { uid }) {
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  return privately(ctx.res, rerollChoice(p, stickers));
+}
+
+/** A duplicate chosen: traded, and the new sticker shown in place of the menu. */
+async function doReroll(ctx, { uid, name, site }) {
+  const traded = ctx.interaction?.data?.values?.[0];
+  if (!traded) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const out = await reroll({ uid, name, traded });
+  const update = (data) =>
+    ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
+  if (out.result === 'poor') {
+    return update({
+      content: say('bot_lantern.reroll_poor', { cost: REROLL_COST, coins: out.coins }),
+      components: [],
+      embeds: [],
+    });
+  }
+  if (out.result === 'none') {
+    const gone = STICKERS.find((s) => s.id === traded)?.name || traded;
+    return update({
+      content: say('bot_lantern.reroll_gone', { name: gone }),
+      components: [],
+      embeds: [],
+    });
+  }
+  const { sticker, shiny, xp, xpTotal, coins } = out;
+  const text = say('bot_lantern.reroll_done', {
+    old: out.traded?.name || traded,
+    name: sticker.name,
+    rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+    xp,
+    coins,
+  });
+  const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+  return update({
+    content: '',
+    embeds: [
+      {
+        title: `${shiny ? '🌟' : '🎲'} [${stickerAlliance(sticker)}] ${sticker.name}`,
+        color: GOLD,
+        description: [
+          text,
+          ...(out.duplicate ? [say('bot_lantern.reroll_was_dupe')] : []),
+          levelLine(xpTotal, xp),
+        ].join('\n'),
+        ...(sticker.image
+          ? { thumbnail: { url: `${site}/images/lantern/stickers/${sticker.id}.webp` } }
+          : {}),
+      },
+    ],
+    // Another reroll, if there's a duplicate left and coins for it
+    components: next.components.length ? next.components : [],
   });
 }
 
@@ -422,6 +533,7 @@ function albumEmbed(p, name, have, shiny) {
         total: STICKERS.length,
         shiny,
       }),
+      say('bot_lantern.album_coins', { coins: p.coins }),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -453,7 +565,7 @@ function albumText(p, stickers, embed) {
 }
 
 /** ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile. */
-function bookButtons(spread, total) {
+function bookButtons(spread, total, { reroll: canReroll = false } = {}) {
   const profile = {
     type: 2,
     style: 2,
@@ -461,7 +573,8 @@ function bookButtons(spread, total) {
     emoji: { name: '👤' },
     label: say('bot_lantern.btn_profile'),
   };
-  if (total <= 1) return [{ type: 1, components: [profile] }];
+  const extra = canReroll ? [rerollButton()] : [];
+  if (total <= 1) return [{ type: 1, components: [profile, ...extra] }];
   return [
     {
       type: 1,
@@ -483,6 +596,7 @@ function bookButtons(spread, total) {
           disabled: spread >= total - 1,
         },
         profile,
+        ...extra,
       ],
     },
   ];
@@ -591,7 +705,7 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
               },
             },
           ],
-          components: bookButtons(out.spread, out.total),
+          components: bookButtons(out.spread, out.total, { reroll: duplicates(p).length > 0 }),
         },
       };
     },
