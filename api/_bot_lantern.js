@@ -30,6 +30,8 @@ import { inLocale, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { LANTERN_SET, STICKERS, isGuest, stickerAlliance } from './_lantern_stickers.js';
 import { STEPS, STEP_MS, VARIANTS, catchAt, sparkMessage } from './_lantern_sparks.js';
+import { CATCH_XP, catchSpark, runRound, startRound } from './_lantern_round.js';
+import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import {
   MAX_LEVEL,
   RARITIES,
@@ -280,8 +282,12 @@ export async function handleLanternButton(ctx) {
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
     if (action === 'theme') return await doTheme(ctx, { uid, site, mode: custom_id.split(':')[2] });
     if (action === 'refresh') return await doRefresh(ctx, { site });
+    if (action === 'sparkgo' && custom_id === 'lantern:sparkgo:p') {
+      return await doSparkPicRun(ctx, { uid, site });
+    }
     if (action === 'sparkgo') return await doSparkRun(ctx, { uid });
     if (action === 'spark') return sparkCatch(ctx, custom_id);
+    if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -351,6 +357,9 @@ async function doStoke(ctx, { uid, name, site }) {
   lines.push(say('bot_lantern.next_stoke_shared', { when: ts(out.next) }));
   lines.push(levelLine(out.xpTotal, out.xp));
   await afterAnswer(() => refreshPost(site));
+  // Now and then, sparks rise (step S2): a round of its own, run after the answer
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(sparksAfterStoke());
   return privately(ctx.res, {
     content: lines.join('\n'),
     // A sticker that fell out can be claimed right here too
@@ -704,6 +713,20 @@ export async function handleLanternCommand(ctx) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.theme_denied'));
       return privately(res, themeChoice(await readTheme()));
     }
+    if (action === 'sparks') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
+      const waitUntil = getWaitUntil();
+      const post = await readPost();
+      if (!post?.channel) return sendEphemeralMessage(res, say('bot_lantern.spark_round_no_post'));
+      const round = waitUntil ? await startRound({ channel: post.channel, force: true }) : null;
+      if (!round) return sendEphemeralMessage(res, say('bot_lantern.spark_round_busy'));
+      waitUntil(runRound(round));
+      return sendEphemeralMessage(res, say('bot_lantern.spark_round_started'));
+    }
+    if (action === 'sparkpic') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
+      return await doSparkPicPost(ctx, { site });
+    }
     if (action === 'sparktest') {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
       return res.status(200).json({
@@ -829,6 +852,43 @@ async function doWipe(ctx, { uid, site, part }) {
   });
 }
 
+// --- The spark round (api/_lantern_round.js, step S2) ---
+
+/** After a stoke: maybe a round, in the game's channel. Errors are logged. */
+async function sparksAfterStoke() {
+  try {
+    const post = await readPost();
+    const round = await startRound({ channel: post?.channel });
+    if (round) await runRound(round);
+  } catch (err) {
+    console.error('Spark round:', err.message);
+  }
+}
+
+/** 🏮 in a round (lantern:catch:<round>:<col>): privately, what the lantern caught. */
+async function doCatch(ctx, { uid, name, customId }) {
+  const [, , roundId, col] = customId.split(':');
+  const out = await catchSpark({ roundId, col: Number(col), uid, name });
+  if (out.result === 'taken') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.spark_taken', { name: out.by }));
+  }
+  if (out.result !== 'caught') {
+    return sendEphemeralMessage(ctx.res, say(`bot_lantern.spark_${out.result}_round`));
+  }
+  const lines = [say('bot_lantern.spark_caught_you', { xp: CATCH_XP })];
+  if (out.shiny) {
+    lines.push(
+      say('bot_lantern.spark_shiny_you', {
+        sticker: out.shiny.sticker.name,
+        rarity: rarityName(out.shiny.rarity),
+        xp: out.shiny.xp,
+      }),
+    );
+  }
+  lines.push(levelLine(out.xpTotal, out.xp));
+  return sendEphemeralMessage(ctx.res, lines.join('\n'));
+}
+
 // --- The spark round's layout test (api/_lantern_sparks.js) ---
 
 /** The test message at a step (-1 before a run, STEPS when over). */
@@ -885,10 +945,124 @@ async function doSparkRun(ctx, { uid }) {
   });
 }
 
+// --- The picture version of the test (api/_lantern_sparkpic.js): the round drawn on the
+// beacon's scene, in the classic layout (picture, then buttons), coloured lanterns ---
+
+const PIC_STEPS = STEPS;
+
+/** The picture test's message at a step (-1 before a run): embed, picture, buttons. */
+function sparkPicMessage({ step, seed = 0, start = 0, filename, drawnMs = null }) {
+  const running = step >= 0 && step < PIC_STEPS;
+  const header =
+    step < 0
+      ? say('bot_lantern.spark_pic_header')
+      : step >= PIC_STEPS
+        ? say('bot_lantern.spark_test_over')
+        : say('bot_lantern.spark_test_running', { step: step + 1, steps: PIC_STEPS });
+  return {
+    embeds: [
+      {
+        color: 0xf0812a,
+        description: header,
+        image: { url: `attachment://${filename}` },
+        ...(drawnMs !== null
+          ? { footer: { text: say('bot_lantern.spark_pic_drawn', { ms: drawnMs }) } }
+          : {}),
+      },
+    ],
+    components: [
+      {
+        type: 1,
+        components: LANTERN_EMOJI.map((emoji, col) => ({
+          type: 2,
+          style: 2,
+          custom_id: `lantern:spark:p:${col}:${seed}:${start}`,
+          emoji: { name: emoji },
+        })),
+      },
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 3,
+            custom_id: 'lantern:sparkgo:p',
+            label: say('bot_lantern.spark_test_run'),
+            emoji: { name: '▶️' },
+            disabled: running,
+          },
+        ],
+      },
+    ],
+    attachments: [{ id: 0, filename }],
+  };
+}
+
+/** Draws a step and edits the message the interaction token belongs to. Returns the response. */
+async function sendSparkPic(interaction, { site, theme, step, seed = 0, start = 0 }) {
+  const t = Date.now();
+  const webp = await drawSparkFrame({ site, theme, seed, step, steps: PIC_STEPS });
+  const filename = `sparks-${Math.max(step, 0)}-${seed}.webp`;
+  const body = new FormData();
+  body.append(
+    'payload_json',
+    JSON.stringify(sparkPicMessage({ step, seed, start, filename, drawnMs: Date.now() - t })),
+  );
+  body.append('files[0]', new Blob([webp], { type: 'image/webp' }), filename);
+  const url = `${API}/webhooks/${interaction.application_id}/${interaction.token}/messages/@original`;
+  return fetch(url, { method: 'PATCH', body, signal: AbortSignal.timeout(4000) });
+}
+
+/** /lantern action:sparkpic: "thinking…" at once, then the first picture (no sparks). */
+async function doSparkPicPost(ctx, { site }) {
+  const { interaction, res } = ctx;
+  const waitUntil = interaction.application_id && interaction.token ? getWaitUntil() : null;
+  if (!waitUntil) return sendEphemeralMessage(res, say('bot_lantern.failed'));
+  const theme = (await readTheme()).id;
+  waitUntil(
+    sendSparkPic(interaction, { site, theme, step: -1 })
+      .then((r) => !r.ok && console.warn('Spark picture test:', r.status))
+      .catch((err) => console.warn('Spark picture test:', err.message)),
+  );
+  return res
+    .status(200)
+    .json({ type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE });
+}
+
+/** ▶ Run under the picture test (Stewards): a picture every STEP_MS, after the answer. */
+async function doSparkPicRun(ctx, { uid, site }) {
+  if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.spark_test_denied'));
+  const { interaction } = ctx;
+  const waitUntil = interaction.application_id && interaction.token ? getWaitUntil() : null;
+  if (!waitUntil) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const theme = (await readTheme()).id;
+  const seed = Math.floor(Math.random() * 2 ** 31);
+  const start = Date.now();
+  waitUntil(
+    (async () => {
+      for (let step = 0; step <= PIC_STEPS; step++) {
+        const wait = start + step * STEP_MS - Date.now();
+        if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+        try {
+          const sent = await sendSparkPic(interaction, { site, theme, step, seed, start });
+          if (!sent.ok) console.warn('Spark picture edit:', step, sent.status);
+        } catch (err) {
+          console.warn('Spark picture edit:', step, err.message);
+        }
+      }
+    })(),
+  );
+  return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
+}
+
 /** 🏮 lantern:spark:<variant>:<col>:<seed>:<start>: privately, caught or not. */
 function sparkCatch(ctx, customId) {
   const [, , key, col, seed, start] = customId.split(':');
   const result = catchAt(Number(seed), Number(start), Number(col), Date.now());
+  if (key === 'p' && (result === 'caught' || result === 'missed')) {
+    const lantern = LANTERN_EMOJI[Number(col)] || '🏮';
+    return sendEphemeralMessage(ctx.res, say(`bot_lantern.spark_pic_${result}`, { lantern }));
+  }
   const variant = VARIANTS[key]?.name || '?';
   return sendEphemeralMessage(
     ctx.res,

@@ -12,8 +12,8 @@
 //
 // Only a test: nothing is saved and nothing is won. The real round replaces it.
 
-const COLS = 5;
-const ROWS = 4; // row 0 is the top (the catch row), row ROWS - 1 just above the brazier
+export const COLS = 5;
+export const ROWS = 4; // row 0 is the top (the catch row), row ROWS - 1 just above the brazier
 export const STEPS = 12;
 export const STEP_MS = 2000;
 const SPARK = '✨';
@@ -44,32 +44,54 @@ function random(seed) {
 }
 
 /** The round's sparks: [{ col, born }], one most steps, none in the last few (all fly off). */
-export function sparks(seed) {
+export function sparks(seed, steps = STEPS) {
   const next = random(seed);
   const out = [];
-  for (let born = 0; born < STEPS - ROWS; born++) {
+  for (let born = 0; born < steps - ROWS; born++) {
     if (next() < 0.85) out.push({ col: Math.floor(next() * COLS), born });
   }
   return out;
 }
 
-/** The grid at a step: rows of columns, true where a spark is. */
-export function gridAt(seed, step) {
+/** The row a spark is in at a step (0 the top), or -1 when it isn't on the grid. */
+export const rowAt = (spark, step) => {
+  const row = ROWS - 1 - (step - spark.born);
+  return row >= 0 && row < ROWS ? row : -1;
+};
+
+/**
+ * The grid at a step: rows of columns, true where a spark is. `gone`: indexes of sparks
+ * caught (they're in a lantern now, no longer drawn).
+ */
+export function gridAt(seed, step, { steps = STEPS, gone = new Set() } = {}) {
   const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-  for (const s of sparks(seed)) {
-    const row = ROWS - 1 - (step - s.born);
-    if (row >= 0 && row < ROWS) grid[row][s.col] = true;
-  }
+  sparks(seed, steps).forEach((s, i) => {
+    const row = rowAt(s, step);
+    if (row >= 0 && !gone.has(i)) grid[row][s.col] = true;
+  });
   return grid;
 }
 
-/** The step showing at a time (-1 before the start, STEPS when over). */
-export function stepAt(start, now) {
-  if (!start || now < start) return -1;
-  return Math.min(STEPS, Math.floor((now - start) / STEP_MS));
+/**
+ * The spark a lantern catches when pressed at a step: the one in that column's top row at
+ * that step or the one before (an edit may reach the presser a moment late). Its index, or -1.
+ */
+export function sparkInReach(seed, step, col, { steps = STEPS } = {}) {
+  const list = sparks(seed, steps);
+  for (const at of [step, step - 1]) {
+    const i = list.findIndex((s) => s.col === col && rowAt(s, at) === 0);
+    if (at >= 0 && i >= 0) return i;
+  }
+  return -1;
 }
 
-function gridText(grid, v) {
+/** The step showing at a time (-1 before the start, `steps` when over). */
+export function stepAt(start, now, steps = STEPS) {
+  if (!start || now < start) return -1;
+  return Math.min(steps, Math.floor((now - start) / STEP_MS));
+}
+
+export function gridText(grid, v) {
   const line = (cells) => '​' + v.lead + cells.join(v.gap);
   const rows = grid.map((r) => line(r.map((on) => (on ? SPARK : EMPTY))));
   const fire = Array(COLS).fill('➖');
@@ -135,6 +157,5 @@ export function catchAt(seed, start, col, now) {
   const step = stepAt(start, now);
   if (step < 0 || !start) return 'early';
   if (step >= STEPS) return 'over';
-  const hit = [step, step - 1].some((s) => s >= 0 && gridAt(seed, s)[0][col]);
-  return hit ? 'caught' : 'missed';
+  return sparkInReach(seed, step, col) >= 0 ? 'caught' : 'missed';
 }
