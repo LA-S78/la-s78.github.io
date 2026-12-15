@@ -1949,85 +1949,89 @@ lantern:
   sign_in_needed: Oynamak için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   wlo_only: Feneri Yanık Tut, WLO'nun oyunudur. Oynamak için WLO üyesi olarak giriş yapın.
-  loading: Fener yakılıyor...
-  load_failed: Feneri ulaşılamadı. Kısa süre içinde tekrar deneniyor.
+  loading: Fener yakılıyor…
+  load_failed: Fenere ulaşılamadı. Birazdan tekrar deneniyor.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
-  state_smoldering: Közlenen kıvılcımlar
+  state_smoldering: Közlenen ateş
   state_cold: Soğuk kül
-  roaring_bonus: Parlak olma şansı ×2
-  oil: "{n}% yağ"
+  roaring_bonus: Parlak şans ×2
+  oil: "%{n} yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir sönük"
-  never_lit: Hiç yanmadı
-  stoke_now: Körükle (+{n}%)
-  relight_now: Yeniden yak (+{n}%)
+  never_lit: Hiç yakılmadı
+  stoke_now: Körükle (+%{n})
+  relight_now: Yeniden yak (+%{n})
   stoke_others: Sıra başkasında
-  stoke_wait: Sıradaki körükleme {when}
-  brazier_label: 'Mangal: {state}, {n}% yağ. Körüklemek için dokunun.'
-  hint_shared: Herkes tarafından paylaşılan, her {every} dakikada bir körükleme · Her körüklemede {chance}% düşme şansı
+  stoke_wait: Sonraki körükleme {when}
+  brazier_label: 'Mangal: {state}, %{n} yağ. Körüklemek için dokunun.'
+  hint_shared: Herkes tarafından paylaşılan, {every} bir körükleme · Körükleme başına %{chance} düşme şansı
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
-  fact_next_value_one: "{n} körükleme içinde"
-  fact_next_value_other: "{n} körükleme içinde"
+  fact_next_value_one: "{n} körüklemede"
+  fact_next_value_other: "{n} körüklemede"
   fact_cold: Sönme süresi
   fact_last: Son körükleyen
   fact_last_value: "{name}, {when}"
   drop_heading: "{rarity} çıkartma!"
   drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Almak için dokun
-  drop_announce: Fenerden bir çıkartma düştü. İlk alan ona sahip olur.
-  you_stoked: "{n}% yağ eklediniz. +{xp} XP"
+  drop_announce: Fenerden bir çıkartma düştü. İlk alan onu kapar.
+  you_stoked: "%{n} yağ eklediniz. +{xp} XP"
   you_relit: Feneri yeniden yaktınız. +{xp} XP
   beacon_up: Fener {level} seviyesine ulaştı!
   you_dropped: 'Bir çıkartma düştü: başkası kapmadan alın!'
-  wait_cooldown: Fener yakın zamanda körüklendi. Sıradaki körükleme {when}.
-  wait_twice: 'Son körüklemeyi siz yaptınız: bir sonrakini başkası yapmalı (veya fener sönünce herkes yapabilir).'
+  wait_cooldown: Fener yakın zamanda körüklendi. Sonraki körükleme {when}.
+  wait_twice: 'Son körükleyen sizdiniz: bir sonraki körüklemeyi başkası yapmalı (veya sönünce herkes yapabilir).'
   claimed_new: "{name} ({rarity}) aldınız! Albümünüzde yeni. +{xp} XP"
   claimed_dupe: "{name} ({rarity}) tekrar aldınız. +{xp} XP"
   shiny_word: Parlak
-  too_late: 'Çok geç: {name} aldı.'
-  too_late_nobody: 'Çok geç: birisi daha hızlıydı.'
+  too_late: 'Çok geç: {name} kaptı.'
+  too_late_nobody: 'Çok geç: biri daha hızlı davrandı.'
   level_up: "{level} seviyesine ulaştınız!"
-  failed: Bu işe yaramadı. Lütfen tekrar deneyin.
+  failed: İşlem başarısız. Lütfen tekrar deneyin.
   my_level: Seviyeniz
-  my_xp: "{next} seviyesi için {into}/{need} XP"
+  my_xp: "{next} seviyesine {into}/{need} XP kaldı"
   journal_title: "[{tag}] Saha günlüğü · {set}"
   collected: "{have}/{all} çıkartma toplandı · {shiny} Parlak"
   page_one: Sayfa I · Subaylar
   page_two: Sayfa II · Üyeler
   sort_label: Günlüğü sırala
   theme_label: Tema
-  theme_auto: Otomatik (site sezonları)
+  theme_auto: Otomatik (site mevsimleri)
   theme_classic: Klasik
   theme_christmas: Noel
   theme_newyear: Yeni Yıl
   theme_steward_note: 'Yöneticiler: sayfayı ve herkes için Discord mesajını değiştirir.'
   theme_saved: 'Tema ayarlandı: {theme}.'
   sort_type: Rütbeye göre
-  sort_rarity: Nadirlik derecesine göre
+  sort_rarity: Nadirliğe göre
   page_rarity: Sayfa {n} · {rarities}
+  guests_title: "[{tag}] Misafir çıkartmaları"
+  guests_count: "{have}/{all}"
+  guests_note: "{tag} içindeki arkadaşlar: aynı ateşten düşerler ve albümünüze sayılırlar."
+  guest_of: "[{tag}] misafiri"
   rarity_range: "{from} – {to}"
   stat_stokes: Körükleme
   stat_relights: Yeniden Yakma
   stat_stickers: Çıkartma
   stat_shiny: Parlak
   stat_of: "{n}/{all}"
-  place: 'XP''ye göre WLO''da #{place} sıradasınız (Toplam {of})'
+  place: 'XP ile WLO içinde #{place} sıradasınız (toplam {of})'
   place_none: WLO sıralamasına girmek için feneri körükleyin
   title_kindling: Çıra
   title_ember_tender: Köz Bakıcısı
   title_torchbearer: Meşale Taşıyıcı
-  title_flamekeeper: Alev Koruyucu
-  title_beacon_warden: Fener Muhafızı
+  title_flamekeeper: Alev Muhafızı
+  title_beacon_warden: Fener Gözcüsü
   title_lantern_keeper: Fener Bekçisi
   missing: "???"
   rarity_common: Yaygın
   rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Kalıntı
+  rarity_relic: Efsanevi
   owned_count: "×{n}"
   shiny_count: "{n} Parlak"
   inspect_close: Kapat
@@ -2035,24 +2039,24 @@ lantern:
   inspect_have_other: "{n} kopyanız var"
   rank_r5: İttifak lideri (R5)
   test_title: Test paneli
-  test_note: 'Sadece test sitesindeki yöneticiler içindir: herkes için test oyununu değiştirir. Asla canlı sitede uygulanmaz.'
+  test_note: 'Sadece test sitesindeki yöneticiler içindir: herkes için test oyununu değiştirir. Asla canlı sitede etkili değildir.'
   test_drop: Çıkartma düşür
-  test_drop_shiny: Parlak çıkartma düşür
+  test_drop_shiny: Parlak düşür
   test_end_cooldown: Bekleme süresini bitir
-  test_rarity: Nadirlikleri şimdi hesapla
-  test_rarity_done: Nadirlikler {n} oyuncunun gücünden hesaplandı.
-  test_rarity_none: 'Takipçiden yanıt gelmedi: nadirlikler değişmedi.'
-  test_oil: Yağ {n}%
+  test_rarity: Nadirliği şimdi hesapla
+  test_rarity_done: Nadirlik {n} oyuncunun gücüne göre hesaplandı.
+  test_rarity_none: 'Takipçi yanıt vermedi: nadirlik değişmedi.'
+  test_oil: Yağ %{n}
   test_level_down: Fener seviyesi −1
   test_level_up: Fener seviyesi +1
   test_wipe: Test oyununu sıfırla
   test_wipe_beacon: Feneri sıfırla
-  test_wipe_xp: Seviye ve XP'yi sıfırla
+  test_wipe_xp: Seviye ve XP sıfırla
   test_wipe_stickers: Çıkartmaları sıfırla
-  test_wipe_all_confirm: Test oyunu herkes için sıfırlansın mı? Test sitesindeki tüm albümler, seviyeler ve XP silinecek, fener 1. seviyeye dönecektir.
-  test_wipe_beacon_confirm: Test feneri sıfırlansın mı? 1. seviyeye dönecek ve soğuyacaktır. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur.
-  test_wipe_xp_confirm: Her test oyuncusunun seviyesi ve XP'si sıfırlansın mı? Çıkartmaları ve fener kalır.
-  test_wipe_stickers_confirm: Her test oyuncusunun çıkartmaları sıfırlansın mı? Seviyeleri, XP'leri ve fener kalır.
+  test_wipe_all_confirm: Test oyunu herkes için sıfırlansın mı? Tüm albümler, seviyeler ve XP silinecek, fener 1. seviyeye dönecek.
+  test_wipe_beacon_confirm: Test feneri sıfırlansın mı? 1. seviyeye döner ve söner. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur.
+  test_wipe_xp_confirm: Tüm oyuncuların seviyesi ve XP'si sıfırlansın mı? Çıkartmaları ve fener kalır.
+  test_wipe_stickers_confirm: Tüm oyuncuların çıkartmaları sıfırlansın mı? Seviyeleri, XP'leri ve fener kalır.
   test_done: Test değişikliği yapıldı.
 activity:
   page_title: Discord Portalı
