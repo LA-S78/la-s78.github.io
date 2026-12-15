@@ -479,75 +479,82 @@ kings_console:
   lists_refreshed: Die Listen wurden aktualisiert.
   stop_ok: Ich werde es nicht senden
 register:
-  page_title: Allianz-Server-Registrierung
+  page_title: Allianz-Serverregistrierung
   loading: Registrierungsportal wird geladen...
   subtitle: Allianz-Server-Integrationsportal
-  step_invite: 1. Bot auf deinen Server einladen
-  invite_help: Du musst den Bot zu deinem Allianz-Discord hinzufügen, bevor du die Registrierung abschließt.
-  authorize: Zum Autorisieren des Bots klicken
+  step_invite: 1. Bot zum Server einladen
+  invite_help: Du musst den Bot zu deinem Allianz-Discord hinzufügen, bevor du die Registrierung abschließen kannst.
+  authorize: Klicken, um den Bot zu autorisieren
   step_credentials: 2. Server- & Rollen-Anmeldedaten
-  guild_id: Discord-Server-ID (Guild-ID)
+  guild_id: Discord-Server-ID (Gilden-ID)
   example: z. B. {id}
-  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Server-Icon → {copy}. Du musst der Server-Besitzer sein oder {admin} oder {manage} Rechte haben. Der Kanal und die Rolle unten werden damit überprüft.'
+  guild_help: 'In Discord: Entwicklermodus aktivieren → Rechtsklick auf dein Serversymbol → {copy}. Du musst Besitzer des Servers sein oder über {admin} oder {manage} verfügen. Die Kanäle und die Rolle unten werden damit abgeglichen.'
   copy_server_id: Server-ID kopieren
-  lookup_waiting: Server-ID eingeben, um Kanäle und Rollen aus einer Liste auszuwählen.
+  lookup_waiting: Gib die Server-ID ein, um die Kanäle und Rollen aus einer Liste auszuwählen.
   lookup_loading: Kanäle und Rollen des Servers werden gesucht...
-  lookup_found: "{server}: {channels} Kanäle, {roles} Rollen. Einen neuen in Discord erstellt? Drücke Aktualisieren."
-  lookup_failed: Konnte Kanäle und Rollen des Servers nicht auflisten ({error}). Du kannst die IDs weiterhin manuell eingeben.
+  lookup_found: "{server}: {channels} Kanäle, {roles} Rollen. Einen neuen in Discord erstellt? Aktualisieren drücken."
+  lookup_failed: Kanäle und Rollen des Servers konnten nicht aufgelistet werden ({error}). Du kannst die IDs unten auch manuell eingeben.
   refresh: Aktualisieren
-  type_ids: Stattdessen IDs eingeben
+  type_ids: IDs manuell eingeben
   search: Suchen...
-  search_none: Keine Übereinstimmung
-  pick_channel: Wähle einen Kanal...
+  search_none: Keine Übereinstimmungen
+  pick_channel: Kanal wählen...
   everyone_default: "@everyone (Standard)"
   not_in_server: "{id} (nicht auf diesem Server)"
-  role_missing: "@{role} (Rolle existiert noch nicht)"
+  role_missing: "@{role} (noch keine solche Rolle)"
   administrator: Administrator
   manage_server: Server verwalten
-  routing_heading: Operationen & Ticket-Routing
-  routing_help: Konfiguriere, wo der Bot öffentliche Operations-Warnungen postet und private Vorschläge/Tickets von Mitgliedern weiterleitet.
-  alert_channel: Operations-Alarmkanal ID
-  channel_id_title: Muss eine gültige 17-20-stellige Discord-Kanal-ID sein
-  role_id_title: Muss eine gültige 17-20-stellige Discord-Rollen-ID sein
+  routing_heading: Betriebs- & Ticket-Routing
+  routing_help: Konfiguriere, wo der Bot öffentliche Operationsalarme postet und private Mitgliedervorschläge/Tickets hinleitet.
+  alert_channel: Kanal-ID für Operationsalarme
+  channel_id_title: Muss eine gültige 17- bis 20-stellige Discord-Kanal-ID sein
+  role_id_title: Muss eine gültige 17- bis 20-stellige Discord-Rollen-ID sein
   alert_channel_help: Rechtsklick auf deinen Ankündigungs-/Alarmkanal → {copy}.
   copy_channel_id: Kanal-ID kopieren
-  alert_role: Standard-Alarm-Rollen-ID
+  alert_role: Standard-Rollen-ID für Alarme
   optional: "(Optional)"
-  alert_role_placeholder: Leer lassen für Standard @everyone
-  alert_role_help: Rechtsklick auf deine Ping-Rolle (z. B. {example}) → {copy}. Standard ist {everyone}, falls leer.
+  alert_role_placeholder: Leer lassen für @everyone als Standard
+  alert_role_help: Rechtsklick auf deine Ping-Rolle (z. B. {example}) → {copy}. Wird bei Leerzeichen auf {everyone} gesetzt.
   server_alerts: Hier auch serverweite Event-Erinnerungen posten
-  server_alerts_help: Erinnerungen an NAP-weite Events, die von den Stewards gesetzt wurden, gehen an den NAP-Discord; aktiviere dies, um sie auch in diesem Alarmkanal zu erhalten.
+  server_alerts_help: Erinnerungen an NAP-weite Events, die von den Stewards festgelegt wurden, gehen an den NAP-Discord; schalte dies ein, um sie auch in diesem Alarmkanal zu erhalten.
   copy_role_id: Rollen-ID kopieren
-  officer_channel: Officer-Ticket-Eingangskanal ID
-  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Mitgliedervorschläge und Allianz-Tickets von {suggest} werden zur Führungskräfte-Prüfung hierher weitergeleitet.
-  private_channel: privater R4/R5-Ticket-Kanal
+  officer_channel: Kanal-ID für Offizier-Tickets
+  officer_channel_help: Rechtsklick auf deinen {channel} → {copy}. Mitgliedervorschläge und Allianz-Tickets aus {suggest} werden zur Überprüfung durch die Führung hierher geleitet.
+  private_channel: privater R4/R5-Ticketkanal
   not_in_use: Noch nicht in Gebrauch
   officer_channel_off: Derzeit nicht benötigt
+  member_role: Mitgliederrolle
+  member_role_placeholder: 'Leer lassen: nur Mitglieder des NAP-Discord melden sich an'
+  member_role_help: Mitglieder, die diese Rolle auf deinem Server haben, können sich als Mitglieder deiner Allianz auf der Website anmelden, auch wenn sie nicht im NAP-Discord sind. Offiziere unter ihnen erhalten R4-Zugriff, wie beim Bot.
+  member_role_none: Keine (nur Mitglieder des NAP-Discord melden sich an)
+  bad_member_role: Eine Rollen-ID ist eine Zahl mit 17 bis 20 Ziffern und nicht @everyone. Leer lassen für keine.
+  r_member_role: 'Website-Mitgliederrolle:'
+  r_member_none: Keine
   delegated_roles: Delegierte Führungsrollen
-  delegated_roles_help: Rollen, die Tickets sichten, Events verwalten und Truhen-Nominierungen einreichen können ({r5} ist immer autorisiert).
+  delegated_roles_help: Rollen, die Tickets sortieren, Events verwalten und Truhen-Nominierungen einreichen können ({r5} ist immer autorisiert).
   color: Allianz-Identitätsfarbe
   preview: 'Vorschau:'
-  color_help: Wird auf deinen Operations-Kalender, interne Ticket-Karten und unterstützte NAP-Ratsvorschläge angewendet.
+  color_help: Wird auf deinen Operationskalender, interne Ticketkarten und unterstützte NAP-Ratsvorschläge angewendet.
   submit: Server registrieren & Befehle bereitstellen
-  submitting: Server verifizieren & registrieren…
-  bad_token: Ungültiger oder fehlender Registrierungs-Token. Führe /registerbot im NAP-Server aus.
+  submitting: Server wird verifiziert & registriert...
+  bad_token: Ungültiges oder fehlendes Registrierungstoken. Führe /registerbot im NAP-Server aus.
   malformed_token: Fehlerhaftes Token. Bitte fordere einen neuen Link von Discord an.
   expired: Dieser Registrierungslink ist abgelaufen (24h-Limit). Führe /registerbot erneut aus.
-  bad_guild: Eine Server-ID ist eine Zahl mit 17 bis 20 Stellen.
-  bad_alert_channel: Eine Kanal-ID ist eine Zahl mit 17 bis 20 Stellen.
+  bad_guild: Eine Server-ID ist eine Zahl mit 17 bis 20 Ziffern.
+  bad_alert_channel: Eine Kanal-ID ist eine Zahl mit 17 bis 20 Ziffern.
   pick_alert_channel: Wähle den Kanal für Alarme.
-  bad_alert_role: Eine Rollen-ID ist eine Zahl mit 17 bis 20 Stellen. Leer lassen für @everyone.
-  bad_officer_channel: Ungültiges Format für die Officer-Ticket-Kanal-ID. Muss eine 17-20-stellige Nummer sein.
+  bad_alert_role: Eine Rollen-ID ist eine Zahl mit 17 bis 20 Ziffern. Leer lassen für @everyone.
+  bad_officer_channel: Ungültiges Format für die Kanal-ID für Offizier-Tickets. Muss eine 17- bis 20-stellige Zahl sein.
   failed: Registrierung fehlgeschlagen
   error: 'Nicht registriert: {error}'
   success: Registrierung erfolgreich!
-  linked: "{server} ist nun mit {tag} verknüpft."
+  linked: "{server} ist jetzt mit {tag} verknüpft."
   server_id: Server-ID {id}
-  r_alert_channel: 'Operations-Alarmkanal:'
+  r_alert_channel: 'Operationsalarm-Kanal:'
   r_target: 'Benachrichtigungsziel:'
   r_role: Rolle {id}
   r_default: "(Standard)"
-  r_officer_channel: 'Officer-Ticket-Kanal:'
+  r_officer_channel: 'Offizier-Ticketkanal:'
   r_color: 'Identitätsfarbe:'
   r_commands: 'Slash-Befehle bereitgestellt:'
   r_leaders: 'Autorisierte Führung:'

@@ -181,25 +181,27 @@ api_nominate:
 api_register:
   guild_id_format: Ungültiges Discord Guild ID-Format.
   token_invalid: Token ist ungültig oder abgelaufen. Führe /registerbot erneut in Discord aus.
-  alert_channel_needed: Eine gültige 17-20-stellige Operations-Alarmkanal-ID ist erforderlich.
-  alert_role_format: Ungültiges Discord-Alarmrollen-ID-Format (muss 17-20 Stellen haben).
-  officer_channel_needed: Eine gültige 17-20-stellige Offiziers-Ticket-Kanal-ID ist erforderlich.
-  color_format: 'Ungültiges Allianz-Identitätsfarben-Format (muss ein 6-stelliger Hex-Code wie #B8975A sein).'
+  alert_channel_needed: Eine gültige 17-20-stellige Operations Alert Channel ID ist erforderlich.
+  alert_role_format: Ungültiges Discord Alert Role ID-Format (muss 17-20 Ziffern lang sein).
+  officer_channel_needed: Eine gültige 17-20-stellige Officer Ticket Intake Channel ID ist erforderlich.
+  color_format: 'Ungültiges Format für die Allianz-Identitätsfarbe (muss ein 6-stelliger Hex-Code wie #B8975A sein).'
   discord_unreachable: 'Discord konnte nicht erreicht werden: {reason}'
-  already_linked: Server-ID {guild} ist bereits mit der Allianz [{tag}] verknüpft. Ein Discord-Server kann nicht mit mehreren Allianzen verknüpft sein.
-  deploy_failed: Bereitstellung der Slash-Befehle auf deinem Server fehlgeschlagen.
-  save_failed: 'Befehle bereitgestellt, aber Konfiguration konnte nicht gespeichert werden: {reason}'
-  bot_not_in_server: Der Bot ist nicht auf diesem Server. Klicke auf „Bot autorisieren“ (Schritt 1), füge ihn deinem Server hinzu und registriere ihn dann.
+  already_linked: Server-ID {guild} ist bereits mit der Allianz [{tag}] verknüpft. Ein Discord-Server kann nicht mit mehreren Allianzen verknüpft werden.
+  deploy_failed: Slash-Befehle konnten nicht auf deinem Server bereitgestellt werden.
+  save_failed: 'Befehle bereitgestellt, aber die Konfiguration konnte nicht gespeichert werden: {reason}'
+  bot_not_in_server: Der Bot ist nicht auf diesem Server. Klicke auf „Bot autorisieren“ (Schritt 1), füge ihn deinem Server hinzu und registriere dich dann.
   server_check_failed: Discord konnte den Server nicht überprüfen ({status}).
   old_link: Dieser Link stammt von vor einem Sicherheitsupdate. Führe /registerbot erneut aus.
   not_member: Du bist kein Mitglied von „{server}“. Registriere einen Server, den du verwaltest.
   roles_check_failed: Discord konnte deine Rollen nicht überprüfen ({status}).
-  needs_manage: Du benötigst Administrator- oder Server-Verwalten-Rechte in „{server}“, um ihn zu verknüpfen. Frage den Eigentümer oder lass ihn /registerbot ausführen.
+  needs_manage: Du benötigst Administrator- oder Server-verwalten-Rechte in „{server}“, um ihn zu verknüpfen. Frage den Besitzer oder lass ihn /registerbot ausführen.
   channels_check_failed: Discord konnte die Kanäle des Servers nicht auflisten ({status}).
-  alert_channel_missing: Der Operations-Alarmkanal ({id}) ist nicht in „{server}“ (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
-  officer_channel_missing: Der Offiziers-Ticket-Kanal ({id}) ist nicht in „{server}“ (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
-  alert_role_missing: Die Standard-Alarmrolle ({id}) ist keine Rolle in „{server}“. Kopiere die ID erneut oder lasse sie für @everyone leer.
-  role_not_found: Keine Rolle in „{server}“ entspricht bisher „{role}“; es wird funktionieren, sobald eine existiert.
+  alert_channel_missing: Der Operations Alert Channel ({id}) ist nicht auf „{server}“ vorhanden (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
+  officer_channel_missing: Der Officer Ticket Intake Channel ({id}) ist nicht auf „{server}“ vorhanden (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
+  alert_role_missing: Die Standard-Alert-Rolle ({id}) ist keine Rolle auf „{server}“. Kopiere die ID erneut oder lass sie leer für @everyone.
+  member_role_format: Ungültige Member Role ID (17-20 Ziffern, und nicht @everyone).
+  member_role_missing: Die Member-Rolle ({id}) ist keine Rolle auf „{server}“. Kopiere die ID erneut oder lass sie leer.
+  role_not_found: Keine Rolle auf „{server}“ entspricht bisher „{role}“; sie wird funktionieren, sobald eine existiert.
 api_alliance_images:
   frame_png: Ein Avatar-Rahmen muss ein PNG mit transparentem Hintergrund sein (ein JPEG würde die Bilder deiner Mitglieder verdecken).
   not_set_up: Allianz-Bilder sind auf dem Server noch nicht eingerichtet.

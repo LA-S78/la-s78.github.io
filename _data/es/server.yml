@@ -181,25 +181,27 @@ api_nominate:
 api_register:
   guild_id_format: Formato de ID de servidor de Discord no válido.
   token_invalid: El token no es válido o ha caducado. Ejecuta /registerbot de nuevo en Discord.
-  alert_channel_needed: Se requiere un ID de canal de alertas de operaciones válido de 17-20 dígitos.
+  alert_channel_needed: Se requiere una ID de canal de Alertas de Operaciones válida de 17-20 dígitos.
   alert_role_format: Formato de ID de rol de alerta de Discord no válido (debe tener 17-20 dígitos).
-  officer_channel_needed: Se requiere un ID de canal de recepción de tickets de oficiales válido de 17-20 dígitos.
-  color_format: 'Formato de color de identidad de alianza no válido (debe ser un código hexadecimal de 6 dígitos como #B8975A).'
-  discord_unreachable: 'No se pudo contactar con Discord: {reason}'
-  already_linked: El ID de servidor {guild} ya está vinculado a la alianza [{tag}]. Un servidor de Discord no puede estar registrado en varias alianzas.
-  deploy_failed: Error al implementar comandos de barra en tu servidor.
+  officer_channel_needed: Se requiere una ID de canal de Recepción de Tickets de Oficial válida de 17-20 dígitos.
+  color_format: 'Formato de color de identidad de la alianza no válido (debe ser un código hexadecimal de 6 dígitos como #B8975A).'
+  discord_unreachable: 'No se pudo conectar con Discord: {reason}'
+  already_linked: La ID del servidor {guild} ya está vinculada a la alianza [{tag}]. Un servidor de Discord no puede estar registrado en múltiples alianzas.
+  deploy_failed: Error al implementar comandos de barra (slash commands) en tu servidor.
   save_failed: 'Comandos implementados, pero no se pudo guardar la configuración: {reason}'
   bot_not_in_server: El bot no está en este servidor. Haz clic en "Autorizar Bot" (paso 1), añádelo a tu servidor y regístrate.
-  server_check_failed: Discord no pudo verificar el servidor ({status}).
+  server_check_failed: Discord no pudo comprobar el servidor ({status}).
   old_link: Este enlace es anterior a una actualización de seguridad. Ejecuta /registerbot de nuevo.
   not_member: No eres miembro de "{server}". Registra un servidor que administres.
-  roles_check_failed: Discord no pudo verificar tus roles ({status}).
-  needs_manage: Necesitas el permiso Administrador o Gestionar Servidor en "{server}" para vincularlo. Pídeselo al propietario o haz que ejecuten /registerbot.
+  roles_check_failed: Discord no pudo comprobar tus roles ({status}).
+  needs_manage: Necesitas permisos de Administrador o Gestionar Servidor en "{server}" para vincularlo. Pídeselo al propietario o que lo ejecute él mismo con /registerbot.
   channels_check_failed: Discord no pudo listar los canales del servidor ({status}).
-  alert_channel_missing: El canal de alertas de operaciones ({id}) no está en "{server}" (o el bot no puede verlo). Copia su ID de nuevo.
-  officer_channel_missing: El canal de recepción de tickets de oficiales ({id}) no está en "{server}" (o el bot no puede verlo). Copia su ID de nuevo.
-  alert_role_missing: El rol de alerta predeterminado ({id}) no es un rol en "{server}". Copia su ID de nuevo, o déjalo vacío para @everyone.
-  role_not_found: Todavía ningún rol en "{server}" coincide con "{role}"; funcionará cuando exista uno.
+  alert_channel_missing: El canal de Alertas de Operaciones ({id}) no está en "{server}" (o el bot no puede verlo). Copia su ID de nuevo.
+  officer_channel_missing: El canal de Recepción de Tickets de Oficial ({id}) no está en "{server}" (o el bot no puede verlo). Copia su ID de nuevo.
+  alert_role_missing: El Rol de Alerta Predeterminado ({id}) no es un rol en "{server}". Copia su ID de nuevo o déjalo vacío para @everyone.
+  member_role_format: ID de Rol de Miembro no válida (17-20 dígitos, y no @everyone).
+  member_role_missing: El Rol de Miembro ({id}) no es un rol en "{server}". Copia su ID de nuevo o déjalo vacío.
+  role_not_found: Ningún rol en "{server}" coincide con "{role}" aún; funcionará una vez que lo haga.
 api_alliance_images:
   frame_png: El marco del avatar debe ser un PNG con fondo transparente (un JPEG cubriría las fotos de tus miembros).
   not_set_up: Las imágenes de la alianza aún no están configuradas en el servidor.

@@ -484,72 +484,79 @@ register:
   subtitle: Portale di Integrazione Server Alleanza
   step_invite: 1. Invita il Bot nel tuo server
   invite_help: Devi aggiungere il bot al Discord della tua alleanza prima di completare la registrazione.
-  authorize: Clicca per autorizzare il Bot
-  step_credentials: 2. Credenziali Server & Ruoli
+  authorize: Clicca per autorizzare il bot
+  step_credentials: 2. Credenziali Server e Ruolo
   guild_id: ID Server Discord (ID Gilda)
   example: es. {id}
-  guild_help: 'In Discord: Abilita Modalità Sviluppatore → Clic destro sull''icona del tuo server → {copy}. Devi possedere quel server o avere {admin} o {manage} lì. I canali e il ruolo sottostanti sono verificati rispetto a questo.'
+  guild_help: 'Su Discord: Abilita Modalità Sviluppatore → Clicca col destro sull''icona del server → {copy}. Devi essere il proprietario del server o avere i permessi di {admin} o {manage}. I canali e il ruolo sottostanti verranno verificati in base a questo.'
   copy_server_id: Copia ID Server
-  lookup_waiting: Inserisci l'ID del server per scegliere i suoi canali e ruoli da un elenco.
-  lookup_loading: Ricerca canali e ruoli del server...
-  lookup_found: "{server}: {channels} canali, {roles} ruoli. Ne hai creato uno nuovo in Discord? Premi Aggiorna."
-  lookup_failed: Impossibile elencare canali e ruoli del server ({error}). Puoi comunque digitare gli ID sotto.
+  lookup_waiting: Inserisci l'ID server per selezionare i canali e i ruoli da una lista.
+  lookup_loading: Ricerca dei canali e ruoli del server in corso...
+  lookup_found: "{server}: {channels} canali, {roles} ruoli. Ne hai creato uno nuovo su Discord? Premi Aggiorna."
+  lookup_failed: Impossibile elencare i canali e i ruoli del server ({error}). Puoi comunque digitare gli ID qui sotto.
   refresh: Aggiorna
-  type_ids: Digita gli ID manualmente
+  type_ids: Digita manualmente gli ID
   search: Cerca...
-  search_none: Nessuna corrispondenza
+  search_none: Nessun risultato
   pick_channel: Scegli un canale...
   everyone_default: "@everyone (predefinito)"
   not_in_server: "{id} (non in questo server)"
-  role_missing: "@{role} (ruolo non ancora esistente)"
+  role_missing: "@{role} (ruolo ancora non esistente)"
   administrator: Amministratore
   manage_server: Gestisci Server
-  routing_heading: Operazioni & Gestione Ticket
+  routing_heading: Operazioni e Instradamento Ticket
   routing_help: Configura dove il bot pubblica gli avvisi operativi pubblici e instrada i suggerimenti/ticket privati dei membri.
   alert_channel: ID Canale Avvisi Operativi
   channel_id_title: Deve essere un ID Canale Discord valido di 17-20 cifre
   role_id_title: Deve essere un ID Ruolo Discord valido di 17-20 cifre
-  alert_channel_help: Clic destro sul tuo canale annunci/avvisi → {copy}.
+  alert_channel_help: Clicca col destro sul tuo canale annunci/avvisi → {copy}.
   copy_channel_id: Copia ID Canale
   alert_role: ID Ruolo Avvisi Predefinito
   optional: "(Opzionale)"
-  alert_role_placeholder: Lascia vuoto per il valore predefinito @everyone
-  alert_role_help: Clic destro sul tuo ruolo per i ping (es. {example}) → {copy}. Predefinito su {everyone} se vuoto.
+  alert_role_placeholder: Lascia vuoto per usare @everyone
+  alert_role_help: Clicca col destro sul tuo ruolo per le menzioni (es. {example}) → {copy}. Se lasciato vuoto, usa {everyone}.
   server_alerts: Pubblica qui anche i promemoria eventi dell'intero server
-  server_alerts_help: I promemoria degli eventi NAP stabiliti dagli Stewards vanno al Discord NAP; attiva questa opzione per riceverli anche in questo canale avvisi.
+  server_alerts_help: I promemoria degli eventi NAP stabiliti dai supervisori vengono inviati al Discord NAP; attiva questa opzione per riceverli anche in questo canale avvisi.
   copy_role_id: Copia ID Ruolo
   officer_channel: ID Canale Ricezione Ticket Ufficiali
-  officer_channel_help: Clic destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza da {suggest} verranno instradati qui per la revisione della leadership.
-  private_channel: canale ticket R4/R5 privato
+  officer_channel_help: Clicca col destro sul tuo {channel} → {copy}. Le proposte dei membri e i ticket dell'alleanza da {suggest} verranno instradati qui per la revisione della leadership.
+  private_channel: canale privato ticket R4/R5
   not_in_use: Non ancora in uso
   officer_channel_off: Non necessario per ora
+  member_role: Ruolo Membro
+  member_role_placeholder: 'Lascia vuoto: solo i membri del Discord NAP effettuano l''accesso'
+  member_role_help: I membri che detengono questo ruolo nel tuo server possono accedere al sito web come membri della tua alleanza, anche se non sono nel Discord NAP. Gli ufficiali tra loro ottengono l'accesso R4, come sul bot.
+  member_role_none: Nessuno (solo i membri del Discord NAP effettuano l'accesso)
+  bad_member_role: Un ID ruolo è un numero di 17-20 cifre e non può essere @everyone. Lascialo vuoto per non impostarne nessuno.
+  r_member_role: 'Ruolo Membro Sito Web:'
+  r_member_none: Nessuno
   delegated_roles: Ruoli di Leadership Delegati
-  delegated_roles_help: Ruoli che possono gestire ticket, amministrare eventi e inviare nomine per i forzieri ({r5} è sempre autorizzato).
+  delegated_roles_help: Ruoli che possono gestire i ticket, organizzare eventi e inviare nomine per i forzieri ({r5} è sempre autorizzato).
   color: Colore Identità Alleanza
   preview: 'Anteprima:'
-  color_help: Applicato al calendario delle operazioni, alle schede dei ticket interni e alle proposte approvate dal Consiglio NAP.
-  submit: Registra Server & Distribuisci Comandi
-  submitting: Verifica Server & Registrazione in corso...
+  color_help: Applicato al calendario operativo, alle schede dei ticket interni e alle proposte del Consiglio NAP approvate.
+  submit: Registra server e distribuisci comandi
+  submitting: Verifica server e registrazione in corso...
   bad_token: Token di registrazione non valido o mancante. Esegui /registerbot nel server NAP.
   malformed_token: Token malformato. Richiedi un nuovo link da Discord.
   expired: Questo link di registrazione è scaduto (limite di 24 ore). Esegui di nuovo /registerbot.
-  bad_guild: Un ID server è un numero da 17 a 20 cifre.
-  bad_alert_channel: Un ID canale è un numero da 17 a 20 cifre.
+  bad_guild: Un ID server deve essere un numero di 17-20 cifre.
+  bad_alert_channel: Un ID canale deve essere un numero di 17-20 cifre.
   pick_alert_channel: Scegli il canale per gli avvisi.
-  bad_alert_role: Un ID ruolo è un numero da 17 a 20 cifre. Lascialo vuoto per @everyone.
+  bad_alert_role: Un ID ruolo deve essere un numero di 17-20 cifre. Lascialo vuoto per @everyone.
   bad_officer_channel: Formato ID Canale Ricezione Ticket Ufficiali non valido. Deve essere un numero di 17-20 cifre.
   failed: Registrazione fallita
   error: 'Non registrato: {error}'
-  success: Registrazione Completata!
+  success: Registrazione completata!
   linked: "{server} è ora collegato a {tag}."
   server_id: ID Server {id}
   r_alert_channel: 'Canale Avvisi Operativi:'
-  r_target: 'Destinatario Notifiche:'
+  r_target: 'Destinatario Notifica:'
   r_role: Ruolo {id}
   r_default: "(Predefinito)"
   r_officer_channel: 'Canale Ticket Ufficiali:'
   r_color: 'Colore Identità:'
-  r_commands: 'Slash Commands Distribuiti:'
+  r_commands: 'Comandi Slash Distribuiti:'
   r_leaders: 'Leadership Autorizzata:'
 calendar:
   loading: Caricamento calendario del Regno...
