@@ -30,6 +30,7 @@ import { inLocale, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { LANTERN_SET, STICKERS, isGuest, stickerAlliance } from './_lantern_stickers.js';
 import { STEPS, STEP_MS, VARIANTS, catchAt, sparkMessage } from './_lantern_sparks.js';
+import { CATCH_XP, catchSpark, runRound, startRound } from './_lantern_round.js';
 import {
   MAX_LEVEL,
   RARITIES,
@@ -282,6 +283,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'refresh') return await doRefresh(ctx, { site });
     if (action === 'sparkgo') return await doSparkRun(ctx, { uid });
     if (action === 'spark') return sparkCatch(ctx, custom_id);
+    if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -351,6 +353,9 @@ async function doStoke(ctx, { uid, name, site }) {
   lines.push(say('bot_lantern.next_stoke_shared', { when: ts(out.next) }));
   lines.push(levelLine(out.xpTotal, out.xp));
   await afterAnswer(() => refreshPost(site));
+  // Now and then, sparks rise (step S2): a round of its own, run after the answer
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(sparksAfterStoke());
   return privately(ctx.res, {
     content: lines.join('\n'),
     // A sticker that fell out can be claimed right here too
@@ -704,6 +709,16 @@ export async function handleLanternCommand(ctx) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.theme_denied'));
       return privately(res, themeChoice(await readTheme()));
     }
+    if (action === 'sparks') {
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
+      const waitUntil = getWaitUntil();
+      const post = await readPost();
+      if (!post?.channel) return sendEphemeralMessage(res, say('bot_lantern.spark_round_no_post'));
+      const round = waitUntil ? await startRound({ channel: post.channel, force: true }) : null;
+      if (!round) return sendEphemeralMessage(res, say('bot_lantern.spark_round_busy'));
+      waitUntil(runRound(round));
+      return sendEphemeralMessage(res, say('bot_lantern.spark_round_started'));
+    }
     if (action === 'sparktest') {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.spark_test_denied'));
       return res.status(200).json({
@@ -827,6 +842,43 @@ async function doWipe(ctx, { uid, site, part }) {
     type: InteractionResponseType.UPDATE_MESSAGE,
     data: { content: say(`bot_lantern.${WIPE_KEYS[known].done}`, { players }), components: [] },
   });
+}
+
+// --- The spark round (api/_lantern_round.js, step S2) ---
+
+/** After a stoke: maybe a round, in the game's channel. Errors are logged. */
+async function sparksAfterStoke() {
+  try {
+    const post = await readPost();
+    const round = await startRound({ channel: post?.channel });
+    if (round) await runRound(round);
+  } catch (err) {
+    console.error('Spark round:', err.message);
+  }
+}
+
+/** 🏮 in a round (lantern:catch:<round>:<col>): privately, what the lantern caught. */
+async function doCatch(ctx, { uid, name, customId }) {
+  const [, , roundId, col] = customId.split(':');
+  const out = await catchSpark({ roundId, col: Number(col), uid, name });
+  if (out.result === 'taken') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.spark_taken', { name: out.by }));
+  }
+  if (out.result !== 'caught') {
+    return sendEphemeralMessage(ctx.res, say(`bot_lantern.spark_${out.result}_round`));
+  }
+  const lines = [say('bot_lantern.spark_caught_you', { xp: CATCH_XP })];
+  if (out.shiny) {
+    lines.push(
+      say('bot_lantern.spark_shiny_you', {
+        sticker: out.shiny.sticker.name,
+        rarity: rarityName(out.shiny.rarity),
+        xp: out.shiny.xp,
+      }),
+    );
+  }
+  lines.push(levelLine(out.xpTotal, out.xp));
+  return sendEphemeralMessage(ctx.res, lines.join('\n'));
 }
 
 // --- The spark round's layout test (api/_lantern_sparks.js) ---

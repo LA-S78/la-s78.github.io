@@ -68,6 +68,11 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
+- [ ] **Spark round:** a Steward runs `/lantern action:✨ Start a spark round now`. A round
+      appears under the game's message: lanterns on top, sparks rising. Two players race for
+      the same spark (one keeps it, the other is told who); pressing every lantern at once
+      gets "Too quick". The end lists who caught what. A stoke now and then starts one by
+      itself (20%, at most every 30 minutes).
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

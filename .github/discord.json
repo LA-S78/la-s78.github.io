@@ -671,6 +671,10 @@
               "value": "theme"
             },
             {
+              "name": "✨ Start a spark round now (Stewards)",
+              "value": "sparks"
+            },
+            {
               "name": "✨ Spark round: layout test (Stewards)",
               "value": "sparktest"
             },

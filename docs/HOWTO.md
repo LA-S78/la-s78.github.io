@@ -523,6 +523,10 @@ out once a day from the tracker, as is their type (in-game rank). Each sticker n
 player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
 fix a renamed player, ask Claude to compare against WLO's list on the tracker.
 
+**Spark rounds:** a stoke in Discord sometimes starts one (sparks rise; players catch them in
+🏮 for XP and a small chance of a Shiny). Stewards can start one with `/lantern action:sparks`.
+The numbers (chance, gap, length, XP, Shiny chance) are at the top of `api/_lantern_round.js`.
+
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
 
