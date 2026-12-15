@@ -68,6 +68,8 @@ export const STICKERS = [
   { id: 'medicus', name: 'Medicus', player: 'Medicus-III', rank: 'R1', rarity: 'common', image: true },
   { id: 'dedmazai', name: 'DedMazai', player: 'DedMazaiArch', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'habau', name: 'u3-HaBau', player: 'u3-HaBau', rank: 'R2', rarity: 'common', image: true },
+  { id: 'eskiel', name: 'Eskielthethird', player: 'Eskinorthethird', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'magtasil', name: 'Magtasil', player: 'ArchaicMaggi', rank: 'R3', rarity: 'uncommon', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
