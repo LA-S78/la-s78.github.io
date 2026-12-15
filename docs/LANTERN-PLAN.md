@@ -286,6 +286,11 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    show beside them (the shop's under the shop, a reroll's in the sticker view, which then
    shows the new sticker). A stoke's message adds the bellows' flare, the booster and the
    coins earned. Through `/api/dashboard`: `lantern-give`, `lantern-buy`, `lantern-reroll`.
+   *Animated Shiny stickers (built, owner 2026-12-15):* a sticker marked `shinyFx` has, besides
+   its still picture (the sticker with its effects on top), `stickers/shiny/<id>-base.webp`
+   (without the effects) and `<id>-fx.webp` (the effects, animated WebP, see-through, the same
+   framing); the page's sticker view lays the second on the first for a Shiny copy. Not in
+   the album grid or Discord (size: 0.25–0.5 MB each), nor with reduced motion.
    Next: S4b spark rounds on the page (Ably for smooth sparks and live scores; page stokes
    starting rounds).
 

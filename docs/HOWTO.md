@@ -522,6 +522,11 @@ else (anyone can relight a cold beacon). Stickers' rarity follows each player's 
 out once a day from the tracker, as is their type (in-game rank). Each sticker names its
 player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
 fix a renamed player, ask Claude to compare against WLO's list on the tracker.
+A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba): send the
+sticker and its effects as separate pictures, plus a looping animation of the effects (a GIF
+from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
+album and Discord show the still picture with the effects on top; a Shiny copy opened in the
+album plays the animation (still for anyone whose device asks for less motion).
 
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to

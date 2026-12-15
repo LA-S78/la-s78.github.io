@@ -921,6 +921,18 @@
 .ln-inspect.is-shiny .ln-inspect-art img {
   filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
 }
+/* A Shiny with animated effects: the effects lie exactly on the sticker */
+.ln-fx {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ln-inspect.is-shiny .ln-inspect-art .ln-fx .ln-fx-top {
+  position: absolute;
+  inset: 0;
+  filter: none;
+}
 .ln-inspect-name {
   margin: 10px 0 2px;
   font-family: var(--font-headers);

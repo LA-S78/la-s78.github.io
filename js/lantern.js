@@ -574,6 +574,21 @@ function setSort(sort) {
   if (state.data) drawAlbum();
 }
 
+const stillMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * The sticker view's picture. A Shiny copy of a sticker with animated effects shows them
+ * moving (the sticker without its effects, the animated effects on top); the still picture
+ * otherwise, and always when the device asks for less motion.
+ */
+function stickerArt(s, got) {
+  const id = encodeURIComponent(s.id);
+  if (s.shinyFx && got.shiny && !stillMotion()) {
+    return `<span class="ln-fx"><img src="/images/lantern/stickers/shiny/${id}-base.webp" alt=""><img class="ln-fx-top" src="/images/lantern/stickers/shiny/${id}-fx.webp" alt=""></span>`;
+  }
+  return `<img src="/images/lantern/stickers/${id}.webp" alt="">`;
+}
+
 function inspect(id, { fresh = false } = {}) {
   const d = state.data;
   const s = d.stickers.find((x) => x.id === id);
@@ -581,9 +596,7 @@ function inspect(id, { fresh = false } = {}) {
   if (!s || !got) return;
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
-  $('ln-inspect-art').innerHTML = s.image
-    ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="">`
-    : shield;
+  $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
   $('ln-inspect-name').textContent = s.name;
   const parts = [
     ...(s.guest ? [t('guest_of', { tag: s.guest })] : []),

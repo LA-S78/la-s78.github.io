@@ -30,6 +30,9 @@ There are two places to test:
 - [ ] **Drop a Shiny**: the sticker floats by the brazier. Tap it: claimed, the album shows it
       glowing, XP added.
 - [ ] Tap the sticker in the album: it opens larger.
+- [ ] A **Shiny Magtasil or Simba** (drop a Shiny until one comes, or ask Claude to give you
+      one): opened in the album, her roses / his spell move; a plain copy, and any other
+      Shiny, show the still picture.
 - [ ] **Beacon level +1** a few times: the cooldown and the drop chance under the button grow.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.

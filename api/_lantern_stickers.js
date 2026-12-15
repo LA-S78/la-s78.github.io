@@ -11,6 +11,10 @@
 //           follows might, daily (api/_lantern_rarity.js); this one is only the fallback
 //           (set from WLO's might on 2026-12-14)
 //   image   false while there's no picture yet (shown as a silhouette)
+//   shinyFx a Shiny copy is animated in the page's sticker view (owner, 2026-12-15): the
+//           still picture shows the effects in place; images/lantern/stickers/shiny/
+//           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
+//           laid on top (both the same size and framing as the still picture)
 //   alliance only for a guest: a player from another alliance (owner, 2026-12-15), whose
 //           sticker drops and counts like the others but has its own pages in the album;
 //           rarity and rank are read from that alliance's member list
@@ -69,7 +73,22 @@ export const STICKERS = [
   { id: 'dedmazai', name: 'DedMazai', player: 'DedMazaiArch', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'habau', name: 'u3-HaBau', player: 'u3-HaBau', rank: 'R2', rarity: 'common', image: true },
   { id: 'eskiel', name: 'Eskielthethird', player: 'Eskinorthethird', rank: 'R3', rarity: 'epic', image: true },
-  { id: 'magtasil', name: 'Magtasil', player: 'ArchaicMaggi', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'magtasil', name: 'Magtasil', player: 'ArchaicMaggi', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
+  { id: 'simba', name: 'Simba', player: 'ArchaicSenseí', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
+  { id: 'merllin', name: 'Merllin', player: 'Merllin', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true },
+  // Not in WLO's list under this name yet (to be confirmed by the owner): fallback rarity and rank
+  { id: 'puppet', name: 'Puppet', player: 'Puppet', rank: 'R3', rarity: 'common', image: true },
+  { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
+  // Not in WLO's list under this name yet (to be confirmed by the owner)
+  { id: 'kisejiji', name: 'Kisejiji', player: 'Kisejiji', rank: 'R3', rarity: 'common', image: true },
+  { id: 'tatakajman', name: 'TataKajman', player: 'ArchKajman23', rank: 'R3', rarity: 'common', image: true },
+  { id: 'outragedpacifist', name: 'OutragedPacifist', player: 'OutragedPacifist', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'queenwinter', name: 'QueenWinter', player: '¥xQueenWinterx¥', rank: 'R1', rarity: 'common', image: true },
+  { id: 'raven', name: 'RA-veN', player: 'RA-veN', rank: 'R2', rarity: 'common', image: true },
+  { id: 'ruva', name: 'Ruva', player: 'RuvArch', rank: 'R3', rarity: 'common', image: true },
+  { id: 'shaun', name: 'Shaun', player: 'Shaun073', rank: 'R2', rarity: 'common', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
