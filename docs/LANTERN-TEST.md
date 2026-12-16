@@ -104,6 +104,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Profile** (under the book) and `/lantern action:👤 My profile`: your Discord picture,
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.
+- [ ] **📣 Share** (under the book, on its own row, and next to Album on the card): the
+      spread or card you were looking at appears for everyone in the channel, with no
+      buttons, and your private copy disappears. Others see your name in its title.
 - [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.

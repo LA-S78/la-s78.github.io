@@ -495,7 +495,9 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
    `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
-   their place in WLO.
+   their place in WLO. Both stay private unless the player presses **📣 Share**: the page
+   or card they're looking at is then posted for everyone in that channel (without
+   buttons), and their private copy disappears.
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),

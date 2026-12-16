@@ -442,6 +442,7 @@ bot_lantern:
   btn_book_next: "Next"
   btn_profile: "Profile"
   btn_album_short: "Album"
+  btn_share: "Share"
   profile_heading: "{name}'s lantern profile · [{tag}]"
   profile_level: "Level {level}"
   profile_xp: "{into} / {need} XP"
