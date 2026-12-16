@@ -611,6 +611,33 @@ function stickerArt(s, got) {
   return `<img src="/images/lantern/stickers/${id}.webp" alt="">`;
 }
 
+/**
+ * Download links for a sticker the player owns (never drawn for one they don't): the picture,
+ * and the moving Shiny for a Shiny copy of a sticker with animated effects. In Discord's
+ * Activity the frame can't save files, so the links open the picture on the site in the
+ * player's browser (js/activity-frame.js sends links to other sites there).
+ */
+function drawDownload(s, got) {
+  const box = $('ln-dl');
+  box.hidden = !(s.image && got?.n > 0);
+  if (box.hidden) return (box.innerHTML = '');
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  const at = (path) => (inDiscord ? `https://la-s78.app${path}` : path);
+  const id = encodeURIComponent(s.id);
+  const file = s.name.replace(/[\\/:*?"<>|]+/g, '').trim() || s.id;
+  const link = (path, name, label) =>
+    `<a class="btn ln-dl-btn" href="${at(path)}" download="${esc(name)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
+  box.innerHTML =
+    link(`/images/lantern/stickers/${id}.webp`, `${file}.webp`, t('download')) +
+    (s.shinyFx && got.shiny
+      ? link(
+          `/images/lantern/stickers/shiny/${id}-shiny.webp`,
+          `${file} Shiny.webp`,
+          t('download_shiny'),
+        )
+      : '');
+}
+
 function inspect(id, { fresh = false } = {}) {
   const d = state.data;
   const s = d.stickers.find((x) => x.id === id);
@@ -629,6 +656,7 @@ function inspect(id, { fresh = false } = {}) {
   if (got.shiny) parts.push(t('shiny_count', { n: got.shiny }));
   $('ln-inspect-meta').textContent = (fresh ? `${t('reroll_new')} · ` : '') + parts.join(' · ');
   drawReroll(s, got);
+  drawDownload(s, got);
   if (!fresh) say([], '', 'ln-inspect-toast');
   if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
 }

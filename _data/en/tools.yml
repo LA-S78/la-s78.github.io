@@ -2135,6 +2135,8 @@ lantern:
   owned_count: "×{n}"
   shiny_count: "{n} Shiny"
   inspect_close: "Close"
+  download: "Download"
+  download_shiny: "Download Shiny (animated)"
   inspect_have_one: "You have {n} copy"
   inspect_have_other: "You have {n} copies"
   rank_r5: "Alliance leader (R5)"

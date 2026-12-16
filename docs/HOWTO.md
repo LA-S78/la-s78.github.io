@@ -538,6 +538,10 @@ sticker and its effects as separate pictures, plus a looping animation of the ef
 from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
 album and Discord show the still picture with the effects on top; a Shiny copy opened in the
 album plays the animation (still for anyone whose device asks for less motion).
+**Keeping stickers:** a sticker a player owns has a Download button in its view on the page;
+a Shiny of an animated sticker also has "Download Shiny (animated)". Stickers a player doesn't
+own can't be opened, so they have none. In the Discord Activity the buttons open the picture in
+the player's browser to save from there.
 
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to

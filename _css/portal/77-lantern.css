@@ -1297,6 +1297,23 @@
 .ln-reroll[hidden] {
   display: none;
 }
+.ln-dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+.ln-dl[hidden] {
+  display: none;
+}
+.ln-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
 .ln-reroll-note {
   margin: 0 0 6px;
   font-size: 0.8rem;
