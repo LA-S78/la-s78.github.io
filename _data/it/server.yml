@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: doppia probabilità di Shiny!
   title: Mantieni acceso il Faro · [{tag}]
   status_ready: Pronto per essere alimentato!
-  status_busy: 'In fiamme: la prossima alimentazione si apre {when}.'
   status_out: Il fuoco si è spento! Chiunque può riaccenderlo.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} PE."
   beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima alimentazione si apre dopo {every} e brucia più a lungo."
   you_dropped: "✨ Un adesivo è caduto fuori! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke_shared: 'La prossima alimentazione si apre {when}, per qualcun altro: passa la torcia!'
-  wait_cooldown: "⏳ Il faro è stato alimentato di recente. La prossima alimentazione si apre {when}."
   wait_twice: "⏳ Lo hai alimentato per ultimo: la prossima alimentazione deve essere di qualcun altro. Puoi alimentarlo di nuovo dopo di loro, o se si raffredda."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} PE."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} PE."

@@ -68,6 +68,10 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] The message's buttons are icons only (🔥 ✨ 📖 🌐 🔄) and fit on one line, on a phone too.
 - [ ] **🔄 Refresh** under the message: right after a cooldown ends (before the 5-minute
       check), pressing it turns the message green at once.
+- [ ] **Countdown:** during the cooldown the status line reads "the next stoke opens at 14:32
+      (in 12 minutes)", in your own time zone; "Updated" under it shows when it was drawn.
+      Pressing 🔄 changes "Updated" and the "in…" part catches up. Pressing 🔥 too early, and
+      a stoke's reply, give the clock time too.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
@@ -81,6 +85,9 @@ Pick 3 to 5 players, ideally in different time zones.
       Afterwards the beacon and its buttons are back, and everyone who pressed gets one
       private summary (and any Shiny). A stoke now and then starts one by itself (20%, at
       most every 30 minutes). Check on a phone: does the picture change smoothly?
+- [ ] **After a round:** "🏮 Last spark round: Ana 3 · Bo 1" (or "no sparks caught") stays
+      under the beacon through stokes and the 5-minute check; 🔄 takes it off, and the next
+      round replaces it.
 - [ ] **Coins and rerolls:** a stoke's reply says "🪙 +2 coins" (a relight +3), and the
       round's summary counts 🪙 too; the album's heading shows the total. With a duplicate
       and enough 🪙 (Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100), 🎲 **Reroll** in

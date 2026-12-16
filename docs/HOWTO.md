@@ -551,7 +551,13 @@ the player's browser to save from there.
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
-Stewards can start one with `/lantern action:sparks`.
+Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
+someone presses 🔄 or the next round starts. Stewards can start one with `/lantern action:sparks`.
+
+**The countdown** under the game's message gives the clock time of the next stoke as well as
+"in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
+always right). "Updated" at the bottom says when the message was last redrawn: during the
+cooldown that's at least every 5 minutes, or at once with 🔄.
 
 **Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same

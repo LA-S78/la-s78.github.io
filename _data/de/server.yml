@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: doppelte Shiny-Chance!
   title: Halte die Laterne brennend · [{tag}]
   status_ready: Bereit zum Stoken!
-  status_busy: 'Brennt: Der nächste Stoke ist in {when} möglich.'
   status_out: Das Feuer ist aus! Jeder kann es neu entzünden.
   state_roaring: Rauschende Flamme
   state_steady: Stabile Flamme
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Du hast das Leuchtfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
   beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: Der nächste Stoke ist nach {every} möglich und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Der nächste Stoke ist in {when} für jemand anderen frei: Gib die Fackel weiter!'
-  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich gestokt. Der nächste Stoke ist {when} möglich."
   wait_twice: "⏳ Du hast zuletzt gestokt: Der nächste Stoke muss von jemand anderem kommen. Du kannst danach oder wenn es kalt wird wieder stoken."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."

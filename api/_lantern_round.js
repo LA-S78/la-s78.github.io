@@ -31,6 +31,8 @@
 //   spark:<id>:shiny   hash uid → Shiny found ("sticker|rarity|xp", comma-separated)
 //   spark:<id>:reply   hash uid → "<language> <application id> <interaction token>" of their
 //                      last press (for the summary; an hour)
+//   spark-last         JSON { id, scores: [{ name, n }], at }: the last round's catches, shown
+//                      on the game's message until 🔄 or the next round (owner, 2026-12-16)
 // The round's other keys expire after a day.
 
 import { store } from './_map_session.js';
@@ -58,6 +60,7 @@ const keys = (env, id = '') => {
   return {
     round: `${p}spark`,
     lock: `${p}spark-lock`,
+    last: `${p}spark-last`,
     gap: `${p}spark-gap`,
     caught: `${p}spark:${id}:caught`,
     score: `${p}spark:${id}:score`,
@@ -72,6 +75,21 @@ const hash = (flat) => {
   for (let i = 0; i + 1 < (flat || []).length; i += 2) h[flat[i]] = flat[i + 1];
   return h;
 };
+
+/** The last round's catches ({ id, scores, at }), or null: shown under the game's message. */
+export async function lastRound({ env = process.env } = {}) {
+  const [raw] = await store([['GET', keys(env).last]], { env });
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Takes the last round's catches off the game's message (🔄, or a new round). */
+export async function clearLastRound({ env = process.env } = {}) {
+  await store([['DEL', keys(env).last]], { env });
+}
 
 /** Whether a round is running now (the game's message shows it). */
 export async function roundRunning({ env = process.env } = {}) {
@@ -284,7 +302,13 @@ export async function startRound({
     }
   }
   round.start = inMessage ? Date.now() : now;
-  await store([['SET', k.round, JSON.stringify(round), 'EX', DAY_S]], { env });
+  await store(
+    [
+      ['SET', k.round, JSON.stringify(round), 'EX', DAY_S],
+      ['DEL', k.last], // the last round's catches make way for this one's
+    ],
+    { env },
+  );
   await publishRound(round, EMPTY, { env });
   return round;
 }
@@ -329,11 +353,20 @@ export async function runRound(round, { restore, env = process.env } = {}) {
     }
   }
   await sleep(round.start + round.steps * STEP_MS - Date.now());
-  await store([['DEL', keys(env).lock]], { env }).catch(() => null);
+  // Its catches stay on the game's message once it's restored (owner, 2026-12-16: "the
+  // scores should get added there somewhere"), until 🔄 or the next round
+  const state = await roundState(round.id, { env });
+  const last = { id: round.id, scores: scoresOf(state), at: Date.now() };
+  await store(
+    [
+      ['SET', keys(env).last, JSON.stringify(last), 'EX', DAY_S],
+      ['DEL', keys(env).lock],
+    ],
+    { env },
+  ).catch(() => null);
   if (restore) await restore().catch((err) => console.error('Spark round restore:', err));
   // The pages: the round's end; everyone who pressed in Discord: privately, what they caught
   // (the page tells its own players)
-  const state = await roundState(round.id, { env });
   await publishRound(round, state, { over: true, env });
   await Promise.all(
     Object.entries(state.reply).map(([uid, { lang, app, token }]) =>

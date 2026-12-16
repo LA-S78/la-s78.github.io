@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: iki kat Parlak şansı!
   title: Feneri Yanık Tut · [{tag}]
   status_ready: Stoke yapmaya hazır!
-  status_busy: 'Yanıyor: sonraki stoke {when} açılır.'
   status_out: Ateş söndü! Herkes yeniden yakabilir.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 İşareti yeniden yaktın: {fuel}% yakıt. +{xp} XP."
   beacon_up_shared: "🎉 İşaret {level}. seviyeye ulaştı: bir sonraki stoke {every} sonrasında açılacak ve daha uzun süre yanacak."
   you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan önce al."
-  next_stoke_shared: 'Bir sonraki stoke {when} açılıyor, başka biri için: meşaleyi devret!'
-  wait_cooldown: "⏳ İşaret yakın zamanda stoke edildi. Bir sonraki stoke {when} açılıyor."
   wait_twice: "⏳ En son sen stoke ettin: bir sonraki stoke başkasının olmalı. Onlardan sonra veya işaret soğuduğunda tekrar stoke edebilirsin."
   claimed_new: "{icon} **{name}** ({rarity}) aldın! Albümünde yeni. +{xp} XP."
   claimed_dupe: "{icon} **{name}** ({rarity}) tekrar aldın: bir kopya. +{xp} XP."
