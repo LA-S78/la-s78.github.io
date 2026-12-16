@@ -139,6 +139,12 @@ export const STICKERS = [
   { id: 'grandma', name: 'Grandma', player: 'grandmother', rank: 'R2', rarity: 'common', image: true },
   { id: 'kajmanova', name: 'MamaKajmanova', player: 'MamaKajmanova23', rank: 'R2', rarity: 'common', image: true },
   { id: 'aleera', name: 'Aleera', player: 'ArchaicPrincess', rank: 'R2', rarity: 'epic', image: true },
+  // Added 2026-12-16 (owner); in-game names from WLO's list
+  { id: 'congrats', name: 'Congrats', player: 'Congrats', rank: 'R3', rarity: 'common', image: true },
+  { id: 'mickmcd', name: 'mickmcd', player: 'mickmcdarch', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'thatguy', name: 'ThatGuy', player: 'ThatGuyArch', rank: 'R3', rarity: 'common', image: true },
+  { id: 'amelia', name: 'Amelia', player: 'ArchsAmelia92', rank: 'R3', rarity: 'common', image: true },
+  { id: 'mightyminion', name: 'MIGHTYMINION', player: 'MIGHTYARCHMINION', rank: 'R2', rarity: 'uncommon', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
