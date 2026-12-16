@@ -441,8 +441,6 @@ bot_lantern:
   wlo_only: Maintenir la Lanterne Allumée se joue sur le serveur Discord de WLO.
   not_ready: La lanterne n'est pas encore configurée sur ce site.
   failed: Un problème est survenu avec la balise. Réessayez dans un instant.
-  post_first_denied: 'Le jeu n''a pas encore été lancé : un R5 ou un intendant le lance avec /lantern dans son canal.'
-  use_channel: 'Maintenir la Lanterne Allumée se joue dans {channel} : utilisez /lantern là-bas.'
   post_recent: 'Le jeu vient d''être publié : {link}'
   posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout message précédent a été supprimé.
   posted_pinned: ", épinglé"

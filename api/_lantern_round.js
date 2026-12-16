@@ -40,6 +40,7 @@ import { outgoingBody, outgoingChannel } from './_discord_send.js';
 import { inLocale, say } from './_messages.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { COINS, currentStickers, lanternPrefix, rollSticker, stickerXp } from './_lantern.js';
+import { countCmds } from './_lantern_stats.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
@@ -449,6 +450,8 @@ export async function catchSpark({
     const [had] = await store([['HGET', k.shiny, uid]], { env });
     const entry = `${sticker.id}|${sticker.rarity}|${shinyXp}`;
     cmds.push(
+      ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
+      ...countCmds(lanternPrefix(env), uid, 'shiny', 1),
       ['HINCRBY', player, `s:${sticker.id}`, 1],
       ['HSET', k.shiny, uid, had ? `${had},${entry}` : entry],
       ['EXPIRE', k.shiny, DAY_S],

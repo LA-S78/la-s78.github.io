@@ -55,6 +55,7 @@
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
+import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import {
   BELLOWS_STEP,
@@ -81,7 +82,7 @@ export const RELIGHT_FUEL = 40;
 const BURN_COOLDOWNS = 20;
 export const ROARING = 90;
 /** Coins earned (step S3): a stoke, a relight, a spark caught in a round. */
-export const COINS = { stoke: 2, relight: 3, spark: 3 };
+export const COINS = { stoke: 3, relight: 4, spark: 4 };
 /** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
 export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
 /** A rerolled sticker's chance of being Shiny (a drop's, with the beacon below roaring). */
@@ -118,8 +119,8 @@ export function beaconLevel(stokes) {
 
 /** How much of 4 hours this level's cooldown is (drops and stoke XP follow it). */
 const share = (level) => cooldownMs(level) / REWARD_SCALE;
-// Doubled (owner, 2026-12-16: "still trying to find the sweet spot"): was max(15%, 50% × share)
-export const dropChance = (level) => Math.min(1, Math.max(0.3, share(level)));
+// Doubled for a day on 2026-12-16, then back (owner: "revert … back to 15%").
+export const dropChance = (level) => Math.max(0.15, 0.5 * share(level));
 export const stokeXp = (level) => Math.max(5, Math.round(40 * share(level)));
 export const RELIGHT_XP = 25;
 /** The chance of a sticker falling on its own at each 5-minute check (owner, 2026-12-16). */
@@ -278,7 +279,7 @@ export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS
 }
 
 /** A claim (pure): the beacon without its drop, or null when there's none to claim. */
-export function applyClaim(b0, { now, name }) {
+export function applyClaim(b0, { now, name, uid = null }) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   if (!b.drop) return null;
   const drop = b.drop;
@@ -290,7 +291,14 @@ export function applyClaim(b0, { now, name }) {
       fuel,
       at: now,
       drop: null,
-      lastClaim: { name, sticker: drop.sticker, shiny: drop.shiny, at: now },
+      // (uid: for the leaderboard's snatches; the page and Discord show the name only)
+      lastClaim: {
+        name,
+        ...(uid ? { uid: String(uid) } : {}),
+        sticker: drop.sticker,
+        shiny: drop.shiny,
+        at: now,
+      },
     },
     drop,
   };
@@ -425,10 +433,35 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     coins: Number(h.coins) || 0,
     // Their name in the game, for others turning their shared album
     name: h.name || '',
+    // Their Discord picture (a cdn.discordapp.com address), for others turning their shared card
+    avatar: h.avatar || '',
     // The shop (step S3b): coins given to the Hearth, and an Ember Market booster burning
     given: Number(h.given) || 0,
     boost: boostOf(h),
   };
+}
+
+const AVATAR = /^https:\/\/cdn\.discordapp\.com\/[\w/.-]+\.png(\?size=\d+)?$/;
+
+/**
+ * Saves a player's Discord picture with their record, for their shared card (only someone
+ * who has played: nobody gets a record from being looked at). A Discord address only.
+ */
+export async function saveAvatar(uid, url, { env = process.env } = {}) {
+  if (!AVATAR.test(String(url || '')) || !/^\d{1,25}$/.test(String(uid))) return false;
+  const [saved] = await store(
+    [
+      [
+        'EVAL',
+        "if redis.call('EXISTS', KEYS[1]) == 1 then redis.call('HSET', KEYS[1], 'avatar', ARGV[1]) return 1 end return 0",
+        1,
+        keys(env, uid).player,
+        url,
+      ],
+    ],
+    { env },
+  );
+  return Number(saved) === 1;
 }
 
 /**
@@ -607,6 +640,7 @@ export async function stoke({
         ['HSET', k.player, 'name', String(name).slice(0, 60)],
         ['HINCRBY', k.player, out.relit ? 'relights' : 'stokes', 1],
         ['HINCRBY', k.player, 'coins', coins],
+        ...countCmds(lanternPrefix(env), uid, 'stokes', 1, now),
       ],
       { env },
     );
@@ -659,8 +693,16 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     const [raw] = await store([['GET', k.beacon]], { env });
-    const out = applyClaim(parse(raw), { now, name });
-    if (!out) return { gone: true, lastClaim: parse(raw)?.lastClaim || null };
+    const out = applyClaim(parse(raw), { now, name, uid });
+    if (!out) {
+      const lastClaim = parse(raw)?.lastClaim || null;
+      // Pressed just after someone else's claim: a snatch on the leaderboard
+      await countSnatch(lanternPrefix(env), { uid, lastClaim, now, env }).catch((err) =>
+        console.warn('Lantern: snatch not counted:', err.message),
+      );
+      if (lastClaim) delete lastClaim.uid;
+      return { gone: true, lastClaim };
+    }
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
       { env },
@@ -683,6 +725,8 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
       ['HSET', k.player, 'name', String(name).slice(0, 60)],
     ];
     if (out.drop.shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
+    cmds.push(...countCmds(lanternPrefix(env), uid, 'stickers', 1, now));
+    if (out.drop.shiny) cmds.push(...countCmds(lanternPrefix(env), uid, 'shiny', 1, now));
     const [xpTotal] = await store(cmds, { env });
     return {
       sticker,
@@ -812,6 +856,12 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
     const keys = found || [];
     const people = keys.filter((key) => key.startsWith(`${p}p:`));
     players += people.length;
+    // The leaderboards go with what they count (stokes with XP; the rest with stickers)
+    const tops = keys.filter((key) => {
+      const stat = statOfKey(p, key);
+      return part === 'xp' ? stat === 'stokes' : part === 'stickers' && stat && stat !== 'stokes';
+    });
+    if (tops.length) await store([['DEL', ...tops]], { env });
     if (fields) {
       if (people.length)
         await store(

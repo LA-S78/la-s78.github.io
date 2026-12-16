@@ -441,8 +441,6 @@ bot_lantern:
   wlo_only: Mantieni il Faro Acceso si gioca sul server Discord di WLO.
   not_ready: La Lanterna non è ancora impostata su questo sito.
   failed: Qualcosa è andato storto con il segnale. Riprova tra un momento.
-  post_first_denied: 'Il gioco non è ancora iniziato: un R5 o uno Steward lo avvia con /lantern nel suo canale.'
-  use_channel: 'Mantieni il Faro Acceso si gioca in {channel}: usa /lantern lì.'
   post_recent: 'Il gioco è appena stato pubblicato: {link}'
   posted: Il messaggio del gioco è ora in questo canale{pinned}. Ogni messaggio precedente è stato rimosso.
   posted_pinned: ", fissato"

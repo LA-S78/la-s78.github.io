@@ -49,7 +49,7 @@ it). The owner also chose **rarity from might** and **rank as the sticker's type
 | Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
 | Oil burns down | full to cold in 12 hours (20 cooldowns if that's longer, which no level is now) | Lasts a night; with cooldowns this short, it was tied to the cooldown until 2026-12-16 and went cold in 20 minutes at level 1 |
 | Beacon level | level *n* → *n*+1 takes 3 × (2*n*+3) stokes (15, 21, 27…), up to level 30 | Level 15 after 756 stokes, level 30 after 2,871; with steady play about 5 minutes a stoke after a week, 9 after two, 14 after a month (owner, 2026-12-16: was 2*n*+3) |
-| Drop chance | 100% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 30%: with today's cooldowns (15 minutes at most), 30% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same; doubled on 2026-12-16 (owner: "still trying to find the sweet spot"; was 50% and at least 15%) |
+| Drop chance | 50% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15%: with today's cooldowns (15 minutes at most), 15% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same; doubled for a day on 2026-12-16, then back (owner: "revert the sticker drop chance from stoking back to 15%") |
 | Stickers falling on their own | 30% at each 5-minute check while the fire burns, if none is waiting (owner, 2026-12-16) | Something to come back for between stokes; unclaimed, the next ones are lost on purpose |
 | Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
 | Rarity | from might, worked out once a day (below) | Owner |
@@ -66,14 +66,14 @@ cooldown, so it went cold in 20 cooldowns.) Since one player can't stoke twice i
 
 | Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
 |---|---|---|---|---|---|
-| 1 | 1 min | 20 min | 0 | 30% | 5 |
-| 5 | 2 min | 42 min | 32 | 30% | 5 |
-| 10 | 5.5 min | 1.8 h | 117 | 30% | 5 |
-| 15 | 14 min | 4.7 h | 252 | 30% | 5 |
-| 20 | 36 min | 12 h | 437 | 30% | 6 |
-| 25 | 1.6 h | 31 h | 672 | 38% | 16 |
-| 28 | 2.7 h | 55 h | 837 | 68% | 27 |
-| 30 (top) | 4 h | 80 h | 957 | 100% | 40 |
+| 1 | 1 min | 20 min | 0 | 15% | 5 |
+| 5 | 2 min | 42 min | 32 | 15% | 5 |
+| 10 | 5.5 min | 1.8 h | 117 | 15% | 5 |
+| 15 | 14 min | 4.7 h | 252 | 15% | 5 |
+| 20 | 36 min | 12 h | 437 | 15% | 6 |
+| 25 | 1.6 h | 31 h | 672 | 19% | 16 |
+| 28 | 2.7 h | 55 h | 837 | 34% | 27 |
+| 30 (top) | 4 h | 80 h | 957 | 50% | 40 |
 
 ### Rarity from might, rank as type
 
@@ -102,10 +102,10 @@ can come later if wanted.
 ## Where it shows
 
 - **Discord, WLO's server:** one bot message in "🗨️・general" (owner), pinned. It's posted
-  with `/lantern` in the channel, so no channel ID is written in the code. The first post, and
-  moving it to another channel, is for R5s and Stewards; after that anyone can type `/lantern`
+  with `/fire` in the channel, so no channel ID is written in the code. The first post, and
+  moving it to another channel, is for R5s and Stewards; after that anyone can type `/fire`
   in the game's channel to bring a buried message back to the bottom (the old one is removed;
-  not within 2 minutes of the last time). Elsewhere, `/lantern` points players to the game's
+  not within 2 minutes of the last time). Elsewhere, `/fire` points players to the game's
   channel (owner, 2026-12-14). It shows
   the beacon (its picture for the current state: roaring, steady, smoldering, cold), the oil, who
   stoked last and how long it has burned. Buttons:
@@ -118,9 +118,12 @@ can come later if wanted.
   presser sees ("You claimed Scotty, Epic! +30 XP, level 4") are Discord's private
   ("ephemeral") replies in the channel. They're not DMs, which fail for anyone with DMs
   closed, and they keep the channel clean.
-- **`/lantern`:** posts the game's message (above); `action:album`, your album and level,
+- **`/fire`:** posts the game's message (above); `action:album`, your album and level,
   privately; and for Stewards, four wipes for testing: the beacon, everyone's levels and XP,
-  everyone's stickers, or everything.
+  everyone's stickers, or everything. (It was `/lantern` until 2026-12-16.)
+- **`/stickers [user] [hidden]`:** anyone's album, privately unless `hidden` is turned off;
+  **`/fire-stats [hidden]`:** the leaderboards (stickers found, Shiny found, stokes, stickers
+  snatched; today, this week, this month, all time), counted in `api/_lantern_stats.js`.
 - **The Activity:** a **Lantern** tile for WLO members, with the beacon (tap to stoke, tap a drop
   to claim) and the album as the open book.
 - **The website:** the same page, opened from the WLO alliance page, for WLO members signed in.
@@ -183,7 +186,7 @@ signed-in alliance being WLO.
 Each step is its own pull request, tested with Playwright and node tests, as before.
 
 1. **L1. The game on the server and in Discord.** The rules above, the bot's message with
-   Stoke, Claim and My album, the private replies, XP and levels, and `/lantern`. Album as
+   Stoke, Claim and My album, the private replies, XP and levels, and `/fire`. Album as
    text at first.
    *Built.* 11 stickers (`api/_lantern_stickers.js`): JJosh (R5, Relic, no picture yet: the
    mock-up's was a placeholder), Rin, Scotty (R4, Epic), Kek, Aedan, Raph, Spartan (R4, Rare),
@@ -191,7 +194,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    Rin's rank are assumed, for the owner to confirm. With no Common stickers, the rarity roll is
    renormalised over the rarities the set has. Discord sends buttons to the live site only, so
    the game is played there; tests ran against a local copy of the store. Stewards can wipe
-   the game (`/lantern action:wipe`) to test it live, change the numbers and start again.
+   the game (`/fire action:wipe`) to test it live, change the numbers and start again.
 2. **L2. The page.** The beacon and the album as the open book, in the site's style, in the
    Activity (a Lantern tile) and on the website (from the WLO alliance page).
    *Built.* `/lantern.html` (`portal/lantern.html`, `js/lantern.js`, `_css/portal/77-lantern.css`),
@@ -213,10 +216,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    above. *Built.*
 5. **R2. Pictures in Discord:** the sticker book (the owner's book picture, eight stickers a
    spread, ◀ ▶) and a profile card, drawn by the site's card renderer. *The book is built*
-   (`api/_lantern_book.js`): My album and `/lantern action:album` answer privately with the
+   (`api/_lantern_book.js`): My album and `/fire action:album` answer privately with the
    book, rarest first (R5 → R1 within a rarity), missing stickers as ink silhouettes, Shiny
    glow and ✦, ×n, the R5's crown; ◀ ▶ turn the same message. *The profile card is built*
-   (`api/_lantern_profile.js`): `/lantern action:profile` or Profile under the book. The
+   (`api/_lantern_profile.js`): `/fire action:profile` or Profile under the book. The
    owner's banner, level and XP bar, Discord picture, name and level title (Kindling 1,
    Ember Tender 3, Torchbearer 6, Flamekeeper 10, Beacon Warden 15, Lantern Keeper 20),
    stokes, relights, stickers, Shiny, and place in WLO by XP.
@@ -241,7 +244,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    *S2, the round (built):* `api/_lantern_round.js`, the sparks in `api/_lantern_sparks.js`,
    the picture in `api/_lantern_sparkpic.js` (sharp: about 0.1 s and 60 KB a frame).
    - A stoke in Discord has a 20% chance to start one, at most one every 30 minutes;
-     `/lantern action:sparks` (Stewards) starts one at any time, never two at once. Page
+     `/fire action:sparks` (Stewards) starts one at any time, never two at once. Page
      stokes start them too since S4b.
    - It runs in the game's message: for 15 steps of 2 s the picture is the theme's roaring
      scene with five coloured lanterns across the top and sparks fanning out of the flames
@@ -267,7 +270,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    are taken in one script, so two presses at once can't both spend the same spare. "Wipe
    everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
    *S3b, the shop (built):* `api/_lantern_shop.js`; 🛒 **Shop** in the album and
-   `/lantern action:shop` open it privately, with two menus.
+   `/fire action:shop` open it privately, with two menus.
    - **The Hearth** (shared, Redis hash `hearth`: coins given to each upgrade): 🪶 Bellows
      (each stoke a 6% chance per level to flare: twice the oil), 🏺 Oil Reserve (5% slower
      burn per level, stored on the beacon at each stoke so the oil's sums stay true), 🍀 Lucky
