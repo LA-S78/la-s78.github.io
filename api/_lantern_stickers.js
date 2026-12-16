@@ -55,7 +55,7 @@ export const STICKERS = [
   { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true },
   { id: 'elka', name: 'Elka', player: 'ElkArch', rank: 'R3', rarity: 'common', image: true },
   // Added 2026-12-14 (owner)
-  { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
   { id: 'mildchaos', name: 'Mild Chaos', player: 'MildChaos', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'rose', name: 'Rose Ritonya', player: 'ArchaicRose', rank: 'R3', rarity: 'common', image: true },
   { id: 'complacency', name: 'Complacency', player: 'CompIacency', rank: 'R3', rarity: 'rare', image: true },
