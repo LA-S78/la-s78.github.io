@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: doppelte Shiny-Chancen!
   title: Halte die Laterne brennend · [{tag}]
   status_ready: Bereit zum Stochern!
-  status_busy: 'Brennt: der nächste Stocher ist möglich {when}.'
   status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
   state_roaring: Rauschende Flamme
   state_steady: Stetige Flamme
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Du hast das Leuchtfeuer wieder angezündet: {fuel}% Öl. +{xp} EP."
   beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: der nächste Stocher öffnet nach {every}, und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Der nächste Stocher ist möglich {when}, für jemand anderen: gib die Fackel weiter!'
-  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich gestochert. Der nächste Stocher ist möglich {when}."
   wait_twice: "⏳ Du hast es zuletzt gestochert: der nächste Stocher muss von jemand anderem kommen. Du kannst danach oder wenn es kalt wird wieder stochern."
   claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} EP."
   claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} EP."
@@ -460,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Du hast einen **{old}** gegen **{name}** ({rarity}) getauscht! +{xp} EP · 🪙 {coins} verbleibend."
   reroll_was_dupe: "(Diesen hattest du bereits: er zählt als Duplikat.)"
   reroll_gone: Du hast keinen **{name}** mehr übrig.
-  hearth_line: "🔥 **Der Herd:** {list}"
   hearth_bellows: Blasebalg
   hearth_reserve: Ölreserve
   hearth_lucky: Glücksglut

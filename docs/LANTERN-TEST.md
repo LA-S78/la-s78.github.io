@@ -68,6 +68,10 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] The message's buttons are icons only (🔥 ✨ 📖 🌐 🔄) and fit on one line, on a phone too.
 - [ ] **🔄 Refresh** under the message: right after a cooldown ends (before the 5-minute
       check), pressing it turns the message green at once.
+- [ ] **Countdown:** during the cooldown the status line reads "the next stoke opens at 14:32
+      (in 12 minutes)", in your own time zone; "Updated" under it shows when it was drawn.
+      Pressing 🔄 changes "Updated" and the "in…" part catches up. Pressing 🔥 too early, and
+      a stoke's reply, give the clock time too.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
@@ -81,6 +85,9 @@ Pick 3 to 5 players, ideally in different time zones.
       Afterwards the beacon and its buttons are back, and everyone who pressed gets one
       private summary (and any Shiny). A stoke now and then starts one by itself (20%, at
       most every 30 minutes). Check on a phone: does the picture change smoothly?
+- [ ] **After a round:** "🏮 Last spark round: Ana 3 · Bo 1" (or "no sparks caught") stays
+      under the beacon through stokes and the 5-minute check; 🔄 takes it off, and the next
+      round replaces it.
 - [ ] **Coins and rerolls:** a stoke's reply says "🪙 +2 coins" (a relight +3), and the
       round's summary counts 🪙 too; the album's heading shows the total. With a duplicate
       and enough 🪙 (Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100), 🎲 **Reroll** in
@@ -90,8 +97,8 @@ Pick 3 to 5 players, ideally in different time zones.
       how many the cheapest needs.
 - [ ] **The shop:** 🛒 **Shop** in the album (or `/lantern action:🛒 The shop`) shows your
       coins, the Hearth's three upgrades with their levels and progress, and the boosters.
-      Give 10 🪙 to an upgrade: the shop comes back saying so (and when a level is reached,
-      the game's message lists the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
+      Give 10 🪙 to an upgrade: the shop comes back saying so, with its new level (the game's
+      message doesn't list the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
       your booster"; the shop won't sell another until it ends.
 - [ ] **The shop on the page:** on `/lantern.html` (and in the Activity), the profile card
       shows your coins; the shop under it lists the Hearth and the boosters. Give 10 to an
@@ -105,8 +112,10 @@ Pick 3 to 5 players, ideally in different time zones.
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **📣 Share** (under the book, on its own row, and next to Album on the card): the
-      spread or card you were looking at appears for everyone in the channel, with no
-      buttons, and your private copy disappears. Others see your name in its title.
+      spread or card you were looking at appears for everyone in the channel as a new message
+      (not a reply), and your private copy disappears. Others see your name in its title. A
+      shared album has only ◀ ▶ (no Profile, Shop or coins), and anyone pressing them turns
+      the shared message itself, still your album. A shared card has no buttons.
 - [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.

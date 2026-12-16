@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: "¡probabilidad doble de Brillante!"
   title: Mantén el faro encendido · [{tag}]
   status_ready: "¡Listo para alimentar!"
-  status_busy: 'Ardiendo: la siguiente alimentación abre {when}.'
   status_out: "¡El fuego se ha apagado! Cualquiera puede volver a encenderlo."
   state_roaring: Llama rugiente
   state_steady: Llama constante
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Volviste a encender la baliza: {fuel}% de aceite. +{xp} XP."
   beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente alimentación abre después de {every}, y arde durante más tiempo."
   you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
-  next_stoke_shared: 'La siguiente alimentación abre {when}, para otra persona: ¡pasa la antorcha!'
-  wait_cooldown: "⏳ La baliza fue alimentada recientemente. La siguiente alimentación abre {when}."
   wait_twice: "⏳ La alimentaste por última vez: la siguiente debe ser de alguien más. Puedes volver a alimentarla después de ellos, o si se enfría."
   claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
   claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) otra vez: un duplicado. +{xp} XP."
@@ -460,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Cambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Ya tenías esta: cuenta como un duplicado.)"
   reroll_gone: Ya no tienes una **{name}** de repuesto.
-  hearth_line: "🔥 **El Hogar:** {list}"
   hearth_bellows: Fuelles
   hearth_reserve: Reserva de aceite
   hearth_lucky: Brasas de la suerte

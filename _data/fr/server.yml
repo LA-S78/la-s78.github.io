@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: double de chances d'obtenir un Brillant !
   title: Maintenir la Lanterne allumée · [{tag}]
   status_ready: Prêt à être alimenté !
-  status_busy: 'En train de brûler : le prochain rajout s''ouvre {when}.'
   status_out: Le feu est éteint ! N'importe qui peut le rallumer.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
   beacon_up_shared: "🎉 La balise a atteint le niveau {level} : le prochain rajout s'ouvre après {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
-  next_stoke_shared: 'Le prochain rajout s''ouvre {when}, pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown: "⏳ La balise a été alimentée récemment. Le prochain rajout s'ouvre {when}."
   wait_twice: "⏳ Vous l'avez alimentée en dernier : le prochain rajout doit être celui de quelqu'un d'autre. Vous pourrez alimenter à nouveau après eux, ou si elle refroidit."
   claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
   claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
@@ -460,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Vous avez échangé un **{old}** contre **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restants."
   reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un doublon.)"
   reroll_gone: Vous n'avez plus de **{name}** en réserve.
-  hearth_line: "🔥 **Le Foyer :** {list}"
   hearth_bellows: Soufflets
   hearth_reserve: Réserve d'huile
   hearth_lucky: Braises chanceuses

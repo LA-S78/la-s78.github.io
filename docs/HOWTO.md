@@ -496,8 +496,10 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
    `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
    their place in WLO. Both stay private unless the player presses **📣 Share**: the page
-   or card they're looking at is then posted for everyone in that channel (without
-   buttons), and their private copy disappears.
+   or card they're looking at is then posted as a new message for everyone in that channel,
+   and their private copy disappears. A shared album keeps ◀ ▶ (no Profile, shop or coins),
+   and anyone can turn its pages; a shared card has no buttons. So the player chooses what to
+   show: their album, or their card.
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
@@ -551,7 +553,13 @@ the player's browser to save from there.
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
-Stewards can start one with `/lantern action:sparks`.
+Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
+someone presses 🔄 or the next round starts. Stewards can start one with `/lantern action:sparks`.
+
+**The countdown** under the game's message gives the clock time of the next stoke as well as
+"in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
+always right). "Updated" at the bottom says when the message was last redrawn: during the
+cooldown that's at least every 5 minutes, or at once with 🔄.
 
 **Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
@@ -562,8 +570,8 @@ rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers
 upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
 Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
 level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,
-boosters and prices are at the top of `api/_lantern_shop.js`. The game's message lists the
-Hearth's levels once one is built. "Wipe the game" resets the Hearth; "Wipe everyone's levels
+boosters and prices are at the top of `api/_lantern_shop.js`. The Hearth's levels are shown
+in the shop (not on the game's message, to keep it short). "Wipe the game" resets the Hearth; "Wipe everyone's levels
 and XP" ends boosters but keeps the Hearth.
 
 The numbers (chance, gap, XP, Shiny

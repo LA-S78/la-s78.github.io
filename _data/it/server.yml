@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: probabilità di Shiny raddoppiate!
   title: Mantieni accesa la Lanterna · [{tag}]
   status_ready: Pronto per essere attizzato!
-  status_busy: 'In fiamme: la prossima attizzata sarà possibile {when}.'
   status_out: Il fuoco è spento! Chiunque può riaccenderlo.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
   beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima attizzata sarà disponibile dopo {every} e brucerà più a lungo."
   you_dropped: "✨ Un adesivo è caduto! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke_shared: 'La prossima attizzata sarà disponibile {when}, per qualcun altro: passa la torcia!'
-  wait_cooldown: "⏳ Il faro è stato attizzato di recente. La prossima attizzata sarà possibile {when}."
   wait_twice: "⏳ Lo hai attizzato per ultimo: la prossima attizzata deve farla qualcun altro. Potrai attizzarlo di nuovo dopo di loro, oppure se si spegne."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Novità nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) ancora: un duplicato. +{xp} XP."
@@ -460,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Hai scambiato un **{old}** per un **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimaste."
   reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"
   reroll_gone: Non hai più un **{name}** di scorta.
-  hearth_line: "🔥 **Il Focolare:** {list}"
   hearth_bellows: Mantice
   hearth_reserve: Riserva d'olio
   hearth_lucky: Braci Fortunate

@@ -367,7 +367,6 @@ bot_lantern:
   roaring_short: iki kat Parlak (Shiny) şansı!
   title: Feneri Yanık Tut · [{tag}]
   status_ready: Stoke edilmeye hazır!
-  status_busy: 'Yanıyor: bir sonraki stoke {when} açılır.'
   status_out: Ateş söndü! Herkes yeniden yakabilir.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
@@ -390,8 +389,6 @@ bot_lantern:
   relit: "🔥 Feneri yeniden yaktın: %{fuel} yakıt. +{xp} XP."
   beacon_up_shared: "🎉 Fener {level}. seviyeye ulaştı: bir sonraki stoke {every} süresinden sonra açılacak ve daha uzun yanacak."
   you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan önce al."
-  next_stoke_shared: 'Bir sonraki stoke {when} açılacak, başkası için: meşaleyi devret!'
-  wait_cooldown: "⏳ Fener kısa süre önce stoke edildi. Bir sonraki stoke {when} açılacak."
   wait_twice: "⏳ En son sen stoke ettin: bir sonraki stoke başkasının olmalı. Onlardan sonra veya ateş sönerse tekrar stoke edebilirsin."
   claimed_new: "{icon} **{name}** ({rarity}) çıkartmasını aldın! Albümünde yeni. +{xp} XP."
   claimed_dupe: "{icon} **{name}** ({rarity}) çıkartmasını tekrar aldın: kopya. +{xp} XP."
@@ -460,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · 🪙 {coins} kaldı."
   reroll_was_dupe: "(Bundan zaten vardı: kopya olarak sayılır.)"
   reroll_gone: Artık yedek **{name}** çıkartman yok.
-  hearth_line: "🔥 **Ocak:** {list}"
   hearth_bellows: Körük
   hearth_reserve: Yakıt Deposu
   hearth_lucky: Şanslı Közler
