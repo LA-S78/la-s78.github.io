@@ -56,6 +56,7 @@ import {
   lanternReady,
   playerLevel,
   readBeacon,
+  wildDrop,
   readPlayer,
   readPost,
   readShown,
@@ -115,33 +116,44 @@ const bar = (fuel) => {
   return '▰'.repeat(full) + '▱'.repeat(10 - full);
 };
 
-/** The beacon as an embed: picture, state, oil, level, who stoked last, when it goes cold. */
-function beaconEmbed(b, now, site, theme = 'classic', hearth = {}) {
+/**
+ * The beacon as two embeds: the picture with its state, oil, level, who stoked last and when it
+ * goes cold; then, under the picture and right above the buttons, whether it can be stoked (or
+ * when) and any sticker waiting. Players on phones asked to see the countdown and 🔥 together
+ * (owner, 2026-12-16); a message's text can't go below its picture, so it's a second embed.
+ */
+function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
   const ready = readiness(b, now);
-  const lines = [
+  const status = [
     `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready}`, { when: ts(b.next) })}**`,
-    '',
-    `**${say(`bot_lantern.state_${state}`)}**`,
-    say('bot_lantern.oil', { bar: bar(fuel), n: Math.round(fuel) }),
-    say('bot_lantern.level_line_shared', {
-      level: b.level,
-      every: duration(cooldownMs(b.level)),
-    }),
-    b.level >= MAX_LEVEL
-      ? say('bot_lantern.top_level')
-      : say('bot_lantern.next_level', { n: stokesFor(b.level + 1) - b.stokes, level: b.level + 1 }),
   ];
-  if (cold) {
-    lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
-    if (b.litSince) lines.push(say('bot_lantern.burning_since', { when: ts(b.litSince) }));
-  } else if (b.at) {
-    lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
-  }
-  if (b.last) lines.push(say('bot_lantern.last', { name: b.last.name, when: ts(b.last.at) }));
-  if (fuel >= ROARING) lines.push(say('bot_lantern.roaring_bonus'));
+  // Three short lines above the picture (owner, 2026-12-16: the readouts took too much of a
+  // phone's screen): the flame and its oil; the level; who stoked last and when it goes cold
+  const head = say('bot_lantern.head', {
+    state: say(`bot_lantern.state_${state}`),
+    bar: bar(fuel),
+    n: Math.round(fuel),
+  });
+  const lines = [
+    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_short')}` : head,
+    b.level >= MAX_LEVEL
+      ? say('bot_lantern.level_short_top', { level: b.level, every: duration(cooldownMs(b.level)) })
+      : say('bot_lantern.level_short', {
+          level: b.level,
+          n: stokesFor(b.level + 1) - b.stokes,
+          next: b.level + 1,
+          every: duration(cooldownMs(b.level)),
+        }),
+  ];
+  if (cold && b.last)
+    lines.push(
+      say('bot_lantern.last_cold', { name: b.last.name, when: ts(b.last.at), cold: ts(cold) }),
+    );
+  else if (cold) lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
+  else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
   // The Hearth's upgrades (step S3b), once one is built
   const built = HEARTH.filter((u) => hearth[u.id] > 0);
   if (built.length) {
@@ -153,20 +165,21 @@ function beaconEmbed(b, now, site, theme = 'classic', hearth = {}) {
   }
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
-    lines.push(
-      '',
+    status.push(
       say(b.drop.shiny ? 'bot_lantern.drop_fell_shiny' : 'bot_lantern.drop_fell', {
         rarity: rarityName(dropRarity(b.drop)),
       }),
     );
   }
-  return {
-    title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
-    color: READY_COLOR[ready],
-    description: lines.join('\n'),
-    image: { url: `${site}${postPicture(theme, state)}` },
-    footer: { text: say('bot_lantern.footer') },
-  };
+  return [
+    {
+      title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
+      color: READY_COLOR[ready],
+      description: lines.join('\n'),
+      image: { url: `${site}${postPicture(theme, state)}` },
+    },
+    { color: READY_COLOR[ready], description: status.join('\n') },
+  ];
 }
 
 /**
@@ -220,7 +233,7 @@ const gameMessage = (b, now, site, theme, hearth) =>
       custom_id: 'lantern:refresh',
       emoji: { name: '🔄' },
     });
-    return { embeds: [beaconEmbed(b, now, site, theme, hearth)], components: rows };
+    return { embeds: beaconEmbeds(b, now, site, theme, hearth), components: rows };
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
@@ -247,16 +260,31 @@ export async function refreshPost(site, env = process.env) {
   }
 }
 
-/** What the message shows, to compare: its readiness and theme ("busy:christmas"). */
-const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}`;
+/**
+ * What the message shows, to compare: its readiness, theme and whether a sticker waits
+ * ("busy:christmas:drop").
+ */
+const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}`;
 
 /**
- * The 5-minute check (POST /api/calendar, with the reminders): when the cooldown has ended or
- * the fire has gone out since the message was last edited, it's edited so its colour and
- * status line are right (nobody pressing anything doesn't change the message otherwise).
+ * The 5-minute check (POST /api/calendar, with the reminders): first a chance of a sticker
+ * falling on its own (owner, 2026-12-16; not on a dry run); then, when the cooldown has ended,
+ * the fire has gone out or a sticker fell since the message was last edited, it's edited so its
+ * colour, status line and Claim button are right.
  */
-export async function checkLanternPost({ site, dryRun = false, env = process.env } = {}) {
+export async function checkLanternPost({
+  site,
+  dryRun = false,
+  roll = Math.random,
+  env = process.env,
+} = {}) {
   if (!lanternReady()) return { skipped: 'no store' };
+  const fell = dryRun
+    ? null
+    : await wildDrop({ rand: roll, env }).catch((err) => {
+        console.error('Lantern: the wild drop failed:', err.message);
+        return null;
+      });
   const post = await readPost({ env });
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   const at = Date.now();
@@ -266,9 +294,10 @@ export async function checkLanternPost({ site, dryRun = false, env = process.env
     readTheme({ env, now: at }),
   ]);
   const now = shownAs(beacon, at, theme.id);
-  if (now === shown) return { shown };
+  const dropped = fell ? { dropped: fell.sticker } : {};
+  if (now === shown) return { shown, ...dropped };
   if (!dryRun) await refreshPost(site, env);
-  return { shown: now, was: shown, edited: !dryRun };
+  return { shown: now, was: shown, edited: !dryRun, ...dropped };
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */

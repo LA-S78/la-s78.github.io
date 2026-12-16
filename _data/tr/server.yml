@@ -368,18 +368,10 @@ bot_lantern:
   state_steady: Sabit alev
   state_smoldering: Közlenen korlar
   state_cold: Soğuk küller
-  oil: 'Yağ: {bar} {n}%'
-  level_line_shared: Fener seviyesi {level} · her {every} bir körükleme, herkesle paylaşılır
-  next_level: "{level} seviyesine ulaşmak için {n} körükleme daha"
-  top_level: 'En üst seviye: artık her körükleme WLO rekoruna işler'
   cold_at: "{when} soğuyacak"
   cold_since: "{when} soğudu. Bir sonraki körükleme onu yeniden yakar."
-  burning_since: "{when} tarihinden beri yanıyor"
-  last: Son körükleyen **{name}** {when}
-  roaring_bonus: 'Kükreyen: Parlak şansı iki katına çıkar!'
   drop_fell: "✨ Közlerin arasından bir çıkartma süzüldü: **{rarity}**! İlk alan onu alır."
   drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir çıkartma süzüldü: **{rarity}**! İlk alan onu alır."
-  footer: Yanık tutmak için ara sıra körükle. Közlerin arasından çıkartmalar düşer.
   rarity_common: Yaygın
   rarity_uncommon: Sıradışı
   rarity_rare: Nadir

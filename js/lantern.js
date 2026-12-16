@@ -286,9 +286,14 @@ function drawAlbum() {
   $('ln-tag-1').textContent = `[${d.set.alliance}]`;
   const slot = (s) => {
     const got = mine[s.id];
-    const pic = s.image
-      ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="" loading="lazy" decoding="async">`
-      : shield;
+    // Not found yet: the sticker's outline only, drawn as a mask (owner, 2026-12-16: on phones,
+    // a long press on a darkened picture offered the picture itself, and its name)
+    const src = `/images/lantern/stickers/${encodeURIComponent(s.id)}.webp`;
+    const pic = !s.image
+      ? shield
+      : got
+        ? `<img src="${src}" alt="" loading="lazy" decoding="async">`
+        : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
     const name = got ? esc(s.name) : t('missing');
     const label = got
       ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`

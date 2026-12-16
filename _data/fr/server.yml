@@ -368,18 +368,10 @@ bot_lantern:
   state_steady: Flamme stable
   state_smoldering: Braises fumantes
   state_cold: Cendre froide
-  oil: 'Huile : {bar} {n}%'
-  level_line_shared: Niveau du phare {level} · un ravitaillement toutes les {every}, partagé par tout le monde
-  next_level: "{n} ravitaillements de plus pour le niveau {level}"
-  top_level: 'Niveau max : chaque ravitaillement compte désormais pour le record de WLO'
   cold_at: S'éteint le {when}
   cold_since: Éteint depuis {when}. Le prochain ravitaillement le rallumera.
-  burning_since: Allumé depuis {when}
-  last: Dernier ravitaillement par **{name}** {when}
-  roaring_bonus: 'Rugissant : chances de Shiny doublées !'
   drop_fell: "✨ Un autocollant est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
   drop_fell_shiny: "🌟 Un autocollant **Shiny** est tombé des braises : **{rarity}** ! Le premier à le réclamer le garde."
-  footer: Alimentez-la de temps en temps pour la garder allumée. Des autocollants tombent des braises.
   rarity_common: Commun
   rarity_uncommon: Peu commun
   rarity_rare: Rare
