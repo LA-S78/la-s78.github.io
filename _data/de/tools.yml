@@ -1951,90 +1951,92 @@ season_pauses:
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:
-  page_title: Halte die Laterne am Brennen
+  page_title: Halte die Laterne am Leuchten
   ribbon: "[{tag}] {set} · Leuchtfeuer-Level {level}"
   sign_in_needed: Melde dich mit Discord an, um zu spielen.
   sign_in: Mit Discord anmelden
-  wlo_only: "„Halte die Laterne am Brennen“ ist ein WLO-Spiel. Melde dich als WLO-Mitglied an, um zu spielen."
+  wlo_only: "„Halte die Laterne am Leuchten“ ist ein Spiel von WLO. Melde dich als WLO-Mitglied an, um zu spielen."
   loading: Die Laterne wird entzündet…
-  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Versuche es gleich noch einmal.
+  load_failed: Das Leuchtfeuer konnte nicht erreicht werden. Versuche es in Kürze erneut.
   state_roaring: Rauschende Flamme
-  state_steady: Gleichmäßige Flamme
-  state_smoldering: Glimmende Glut
+  state_steady: Stetige Flamme
+  state_smoldering: Glimmende Asche
   state_cold: Kalte Asche
-  roaring_bonus: Shiny-Chance ×2
+  roaring_bonus: Shiny-Chancen ×2
   oil: "{n}% Öl"
   oil_label: Öl
   burning_for: Brennt seit {time}
   cold_for: Kalt seit {time}
   never_lit: Noch nie entzündet
-  stoke_now: Nachlegen (+{n}%)
+  stoke_now: Anfachen (+{n}%)
   relight_now: Neu entzünden (+{n}%)
-  stoke_others: Jemand anderes ist dran
-  stoke_wait: Nächstes Nachlegen {when}
-  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippen zum Nachlegen.'
-  hint_shared: Alle {every} ein Nachlegen, gemeinsam für alle · {chance}% Drop-Chance pro Nachlegen
+  stoke_others: Jemand anderes ist an der Reihe
+  stoke_wait: Nächstes Anfachen {when}
+  brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippen zum Anfachen.'
+  hint_shared: Ein Anfachen alle {every}, von allen geteilt · {chance}% Drop-Chance pro Anfachen
   fact_next: Nächstes Level
-  fact_next_top: Höchstes Level
-  fact_next_value_one: in {n} Nachlegen
-  fact_next_value_other: in {n} Nachlegen
-  fact_cold: Wird kalt
-  fact_last: Zuletzt nachgelegt
+  fact_next_top: Maximales Level
+  fact_next_value_one: in {n} Anfachen
+  fact_next_value_other: in {n} Anfachen
+  fact_cold: Erlischt
+  fact_last: Zuletzt angefacht
   fact_last_value: "{name}, {when}"
   drop_heading: "{rarity} Sticker!"
   drop_heading_shiny: Shiny {rarity} Sticker!
   drop_claim: Tippen zum Beanspruchen
-  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
+  drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, behält ihn.
   you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
   you_relit: Du hast das Leuchtfeuer neu entzündet. +{xp} XP
   beacon_up: Das Leuchtfeuer hat Level {level} erreicht!
-  you_dropped: 'Ein Sticker ist herausgefallen: beanspruche ihn, bevor es jemand anderes tut!'
-  wait_cooldown: Das Leuchtfeuer wurde kürzlich nachgelegt. Nächstes Nachlegen {when}.
-  wait_twice: 'Du hast zuletzt nachgelegt: Das nächste Nachlegen muss jemand anderes übernehmen (oder jeder, sobald es kalt geworden ist).'
+  you_dropped: 'Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!'
+  wait_cooldown: Das Leuchtfeuer wurde kürzlich angefacht. Nächstes Anfachen {when}.
+  wait_twice: 'Du hast es zuletzt angefacht: Beim nächsten Mal muss es jemand anderes sein (oder jeder, sobald es kalt ist).'
   claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP
   claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} XP
   shiny_word: Shiny
-  too_late: 'Zu spät: {name} war schneller.'
-  too_late_nobody: 'Zu spät: Jemand anderes war schneller.'
+  too_late: 'Zu spät: {name} hat ihn beansprucht.'
+  too_late_nobody: 'Zu spät: Jemand war schneller.'
   level_up: Du hast Level {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Dein Level
   my_xp: "{into}/{need} XP bis Level {next}"
-  journal_title: "[{tag}] Feldtagebuch · {set}"
+  journal_title: "[{tag}] Feldbuch · {set}"
   collected: Gesammelt {have}/{all} Sticker · {shiny} Shiny
   page_one: Seite I · Offiziere
   page_two: Seite II · Mitglieder
-  sort_label: Tagebuch sortieren
+  sort_label: Feldbuch sortieren
   theme_label: Design
-  theme_auto: Automatisch (Saisons der Seite)
+  theme_auto: Automatisch (Saisonal)
   theme_classic: Klassisch
   theme_christmas: Weihnachten
   theme_newyear: Neujahr
-  theme_steward_note: 'Stewards: Ändert die Seite und die Discord-Nachricht für alle.'
+  theme_steward_note: 'Verwalter: Ändert die Seite und die Discord-Nachricht für alle.'
   theme_saved: 'Design eingestellt: {theme}.'
   sort_type: Nach Rang
   sort_rarity: Nach Seltenheit
   page_rarity: Seite {n} · {rarities}
   guests_title: "[{tag}] Gast-Sticker"
   guests_count: "{have}/{all}"
-  guests_note: 'Freunde von {tag}: Sie fallen vom selben Feuer und zählen für dein Album.'
+  guests_note: 'Freunde von {tag}: Sie fallen aus demselben Feuer und zählen für dein Album.'
   guest_of: Gast von [{tag}]
-  guests_afar_title: Gäste von fern
-  guests_afar_note: 'Freunde von weit her: Sie fallen vom selben Feuer und zählen für dein Album.'
-  guest_afar: Gast von fern
+  guests_afar_title: Gäste aus der Ferne
+  guests_afar_note: 'Freunde aus fernen Orten: Sie fallen aus demselben Feuer und zählen für dein Album.'
+  guest_afar: Gast aus der Ferne
+  extras_title: Kleinkram
+  extras_note: 'Keine Spieler, nur Dinge, die man aufbewahren sollte: Sie fallen aus demselben Feuer und zählen für dein Album.'
   rarity_range: "{from} – {to}"
-  stat_stokes: Nachlegen
-  stat_relights: Neuzündungen
+  stat_stokes: Anfachen
+  stat_relights: Neuentzündungen
   stat_stickers: Sticker
   stat_shiny: Shiny
   stat_of: "{n}/{all}"
   place: 'Rang #{place} von {of} in WLO nach XP'
-  place_none: Lege nach, um am WLO-Ranking teilzunehmen
-  title_kindling: Zunder
-  title_ember_tender: Gluthüter
+  place_none: Fache das Leuchtfeuer an, um im WLO-Ranking zu erscheinen
+  title_kindling: Anzündholz
+  title_ember_tender: Glutwärter
   title_torchbearer: Fackelträger
-  title_flamekeeper: Flammenwächter
-  title_beacon_warden: Leuchtfeuer-Aufseher
+  title_flamekeeper: Flammenhüter
+  title_beacon_warden: Leuchtfeuerwächter
   title_lantern_keeper: Laternenhüter
   missing: "???"
   rarity_common: Gewöhnlich
@@ -2047,14 +2049,14 @@ lantern:
   inspect_close: Schließen
   download: Herunterladen
   download_shiny: Shiny herunterladen (animiert)
-  inspect_have_one: Du hast {n} Kopie
-  inspect_have_other: Du hast {n} Kopien
+  inspect_have_one: Du besitzt {n} Kopie
+  inspect_have_other: Du besitzt {n} Kopien
   rank_r5: Allianzführer (R5)
   test_title: Test-Panel
-  test_note: 'Nur für Stewards auf der Testseite: Ändert das Testspiel für alle darauf. Nie auf der Live-Seite.'
+  test_note: 'Nur für Verwalter auf der Testseite: Ändert das Testspiel für alle. Niemals auf der Live-Seite.'
   test_drop: Sticker fallen lassen
   test_drop_shiny: Shiny fallen lassen
-  test_end_cooldown: Cooldown beenden
+  test_end_cooldown: Abklingzeit beenden
   test_rarity: Seltenheiten jetzt berechnen
   test_rarity_done: Seltenheiten basierend auf der Stärke von {n} Spielern berechnet.
   test_rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten wurden nicht geändert.'
@@ -2066,14 +2068,14 @@ lantern:
   test_wipe_beacon: Leuchtfeuer zurücksetzen
   test_wipe_xp: Level und XP zurücksetzen
   test_wipe_stickers: Sticker zurücksetzen
-  test_wipe_all_confirm: Das Testspiel für alle zurücksetzen? Jedes Album, Level und alle XP auf der Testseite werden gelöscht und das Leuchtfeuer geht zurück auf Level 1.
-  test_wipe_beacon_confirm: Das Test-Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und wird kalt. Spieler behalten ihre Level, XP und Sticker.
-  test_wipe_xp_confirm: Alle Level und XP der Testspieler zurücksetzen? Ihre Sticker und das Leuchtfeuer bleiben erhalten.
-  test_wipe_stickers_confirm: Alle Sticker der Testspieler zurücksetzen? Ihre Level, XP und das Leuchtfeuer bleiben erhalten.
-  test_done: Test-Änderung vorgenommen.
+  test_wipe_all_confirm: Testspiel für alle löschen? Jedes Album, Level und alle XP auf der Testseite werden gelöscht und das Leuchtfeuer geht auf Level 1 zurück.
+  test_wipe_beacon_confirm: Test-Leuchtfeuer löschen? Es geht auf Level 1 und „Kalt“ zurück. Spieler behalten ihre Level, XP und Sticker.
+  test_wipe_xp_confirm: Level und XP aller Testspieler löschen? Ihre Sticker und das Leuchtfeuer bleiben.
+  test_wipe_stickers_confirm: Sticker aller Testspieler löschen? Ihre Level, XP und das Leuchtfeuer bleiben.
+  test_done: Teständerung durchgeführt.
   round_title: "✨ Funken steigen vom Leuchtfeuer auf!"
-  round_help: Tippe auf eine Laterne (oder drücke 1–5), wenn ein Funken sie erreicht. Wer zuerst einen Funken fängt, darf ihn behalten.
-  round_lanterns: 'Laternen: Fange einen Funken'
+  round_help: Tippe auf eine Laterne (oder drücke 1–5), wenn ein Funke sie erreicht. Wer den Funken zuerst fängt, behält ihn.
+  round_lanterns: 'Laternen: Funken fangen'
   round_lantern_0: Rote Laterne
   round_lantern_1: Orange Laterne
   round_lantern_2: Gelbe Laterne
@@ -2082,57 +2084,57 @@ lantern:
   round_started: 'Eine Funkenrunde hat begonnen: Fange die Funken, wenn sie die Laternen erreichen!'
   round_caught: Gefangen! +{xp} XP, +{coins} Münzen.
   round_shiny: "🌟 Du hast einen Shiny-Sticker in der Glut gefunden: {name} ({rarity}, +{xp} XP)!"
-  round_taken: Jemand anderes war schneller.
-  round_none: 'Da ist kein Funken: Warte einen Moment.'
-  round_over_none: Die Funken sind erloschen. Du hast diesmal keinen gefangen.
-  round_over_some_one: Die Funken sind erloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
-  round_over_some_other: Die Funken sind erloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
+  round_taken: Jemand war schneller.
+  round_none: 'Kein Funke hier: Warte einen Moment.'
+  round_over_none: Die Funken sind verloschen. Du hast dieses Mal keinen gefangen.
+  round_over_some_one: Die Funken sind verloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
+  round_over_some_other: Die Funken sind verloschen. Du hast {n} Funken gefangen (+{xp} XP, +{coins} Münzen).
   test_sparks: Funkenrunde starten
   test_sparks_started: Eine Funkenrunde wurde gestartet.
-  test_sparks_busy: 'Keine Runde gestartet: Eine läuft bereits.'
+  test_sparks_busy: 'Keine Runde gestartet: Es läuft bereits eine.'
   coins_one: "{n} Münze"
   coins_other: "{n} Münzen"
   coins_gained_one: "+{n} Münze."
   coins_gained_other: "+{n} Münzen."
   purse_boost: 'Booster: XP ×{mult}, endet {when}'
-  flared: 'Der Blasebalg rauschte: Doppelt so viel Öl!'
+  flared: 'Die Blasebälge dröhnten: Doppeltes Öl!'
   boosted: "(XP ×{mult} durch deinen Booster.)"
   shop_title: Der Shop
   hearth_title: Der Herd
-  hearth_note: 'Gemeinsame Upgrades für das Leuchtfeuer: Jeder trägt mit seinen Münzen dazu bei, und die ganze Allianz profitiert.'
-  hearth_bellows: Blasebalg
+  hearth_note: 'Geteilte Upgrades für das Leuchtfeuer: Münzen aller Spieler bauen sie aus und die gesamte Allianz profitiert.'
+  hearth_bellows: Blasebälge
   hearth_reserve: Ölreserve
   hearth_lucky: Glücksglut
-  hearth_effect_bellows: 'Jedes Nachlegen hat eine Chance von {n}% auf ein Rauschen: Doppelt so viel Öl.'
+  hearth_effect_bellows: 'Jedes Anfachen hat eine Chance von {n}%, aufzublammen: Doppeltes Öl.'
   hearth_effect_reserve: Das Öl brennt {n}% langsamer.
-  hearth_effect_lucky: Ein Sticker, der herunterfällt, hat eine um {n}% höhere Chance, Shiny zu sein.
+  hearth_effect_lucky: Ein fallender Sticker hat eine um {n}% höhere Chance, Shiny zu sein.
   hearth_from_one: "(ab Level 1)"
   hearth_level: Level {level}/{max}
   hearth_next: "{into}/{need} bis Level {next}"
-  hearth_top: Auf höchstem Level
+  hearth_top: Auf maximalem Level
   give: "{n} geben"
-  gave: Du hast {n} Münzen an {name} gegeben. Danke!
+  gave: Du hast {name} {n} Münzen gegeben. Danke!
   hearth_up: "{name} hat Level {level} erreicht!"
-  hearth_maxed: "{name} ist bereits auf dem höchsten Level."
-  no_coins: Du hast keine Münzen zum Geben. Lege nach und fange Funken, um welche zu verdienen.
+  hearth_maxed: "{name} ist bereits auf dem maximalen Level."
+  no_coins: Du hast keine Münzen zum Geben. Fache das Leuchtfeuer an und fange Funken, um welche zu verdienen.
   market_title: Der Glutmarkt
-  market_note: Ein Booster vervielfacht die XP, die du durch Nachlegen, Neuzündungen und Sticker (beansprucht oder neu gewürfelt) erhältst. Immer nur einer aktiv.
-  booster_kindle: Entfachen
-  booster_blaze: Lodern
+  market_note: Ein Booster vervielfacht die XP, die du durch Anfachen, Neuentzünden und Sticker (beansprucht oder neu gewürfelt) erhältst. Immer nur einer aktiv.
+  booster_kindle: Anzünden
+  booster_blaze: Lohen
   booster_longburn: Langes Brennen
   booster_line: XP ×{mult} für {time}
   buy: Kaufen · {cost}
   booster_on: 'Dein Booster: XP ×{mult}, endet {when}.'
-  bought: "{name} ist aktiv: XP ×{mult}, endet {when}."
-  boost_active: Dein Booster brennt noch. Kaufe einen weiteren, wenn dieser abgelaufen ist.
-  too_poor: Das kostet {cost} Münzen, und du hast {coins}.
-  reroll_note: 'Tausche eine doppelte Kopie gegen einen anderen {rarity} Sticker, zufällig ausgewählt: Vielleicht einer, den du noch nicht hast, vielleicht eine weitere Kopie. Eine Shiny-Kopie wird zu einem Shiny neu gewürfelt.'
-  reroll_lone: Kein anderer Sticker hat heute diese Seltenheit, daher kann er nicht neu gewürfelt werden.
+  bought: "{name} ist entzündet: XP ×{mult}, endet {when}."
+  boost_active: Dein Booster brennt noch. Kaufe einen weiteren, wenn dieser abläuft.
+  too_poor: Das kostet {cost} Münzen, aber du hast nur {coins}.
+  reroll_note: 'Tausche eine doppelte Kopie gegen einen anderen {rarity} Sticker, zufällig ausgewählt: Vielleicht einer, den du noch nicht hast, vielleicht eine weitere Kopie. Eine Shiny-Kopie wird zu einem Shiny.'
+  reroll_lone: Es gibt heute keinen anderen Sticker dieser Seltenheit, daher kann er nicht neu gewürfelt werden.
   reroll_btn: Kopie neu würfeln · {cost}
   reroll_shiny_btn: Shiny neu würfeln · {cost}
   rerolled: Du hast einen {old} gegen {name} ({rarity}) getauscht! +{xp} XP.
   reroll_was_dupe: 'Du hattest diesen bereits: Er zählt als Duplikat.'
-  reroll_gone: Du hast keinen {name} mehr übrig.
+  reroll_gone: Du besitzt kein {name}-Duplikat mehr.
   reroll_new: Neu
 activity:
   page_title: Discord-Portal
