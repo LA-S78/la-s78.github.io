@@ -68,8 +68,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] The message's buttons are icons only (🔥 ✨ 📖 🌐 🔄) and fit on one line, on a phone too.
 - [ ] **🔄 Refresh** under the message: right after a cooldown ends (before the 5-minute
       check), pressing it turns the message green at once.
-- [ ] **Countdown:** during the cooldown the status line reads "the next stoke opens at 14:32
-      (in 12 minutes)", in your own time zone; "Updated" under it shows when it was drawn.
+- [ ] **Countdown:** during the cooldown the status line reads "the next stoke opens at
+      14:32:05 (in 12 minutes)", in your own time zone; "stoked … ago" and "goes cold in …"
+      are redrawn at least every 5 minutes while the fire burns; "Updated" under it shows when it was drawn.
       Pressing 🔄 changes "Updated" and the "in…" part catches up. Pressing 🔥 too early, and
       a stoke's reply, give the clock time too.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
