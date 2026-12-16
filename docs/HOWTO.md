@@ -529,6 +529,8 @@ whose player it can't find yet (a wrong name, or not in these alliances).
 A player from **another server** can have a sticker too: they go on a page of their own,
 "Guests from afar", which doesn't say where they're from. Give Claude their in-game name and
 server (and alliance, if you know it) so their rarity can follow their might.
+Stickers that **aren't players** (Brick, say) go on a last page, "Odds & ends": give Claude
+the picture, a name and a rarity, which stays as you set it (no rank, no daily change).
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark

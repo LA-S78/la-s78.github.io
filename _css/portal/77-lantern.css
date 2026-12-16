@@ -1109,6 +1109,18 @@
   border-bottom-color: rgba(30, 58, 138, 0.55);
 }
 
+/* Odds & ends (not players): the same leaf, edged in moss green */
+.ln-guest.is-extras {
+  background:
+    linear-gradient(rgba(101, 163, 13, 0.07), rgba(101, 163, 13, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #365314;
+}
+.ln-guest.is-extras .ln-page-meta {
+  color: #365314;
+  border-bottom-color: rgba(54, 83, 20, 0.55);
+}
+
 /* Coins on the profile card (step S3), and a booster burning */
 .ln-purse {
   display: flex;

@@ -34,6 +34,7 @@ import {
   afarLast,
   guestGroup,
   isAfar,
+  isExtra,
   isGuest,
   stickerAlliance,
 } from './_lantern_stickers.js';
@@ -813,8 +814,11 @@ function albumEmbed(p, name, have, shiny) {
   };
 }
 
-/** A claimed sticker's tag in a title: its alliance's, or 🌍 for a guest from another server. */
-const tagOf = (s) => (isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
+/**
+ * A claimed sticker's tag in a title: its alliance's, 🌍 for a guest from another server, or 🎲
+ * for Odds & ends.
+ */
+const tagOf = (s) => (isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
 
 /**
  * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a
@@ -836,7 +840,11 @@ function albumText(p, stickers, embed) {
   for (const tag of tags) {
     rows.push(
       '',
-      tag === 'afar' ? say('bot_lantern.album_afar') : say('bot_lantern.album_guests', { tag }),
+      tag === 'extras'
+        ? say('bot_lantern.album_extras')
+        : tag === 'afar'
+          ? say('bot_lantern.album_afar')
+          : say('bot_lantern.album_guests', { tag }),
     );
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
@@ -965,7 +973,11 @@ async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } 
           set: LANTERN_SET.name,
         }),
         guestTitle: (tag) =>
-          tag === 'afar' ? say('bot_lantern.book_afar') : say('bot_lantern.book_guests', { tag }),
+          tag === 'extras'
+            ? say('bot_lantern.book_extras')
+            : tag === 'afar'
+              ? say('bot_lantern.book_afar')
+              : say('bot_lantern.book_guests', { tag }),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,

@@ -2112,6 +2112,8 @@ lantern:
   guests_afar_title: "Guests from afar"
   guests_afar_note: "Friends from far-away places: they drop from the same fire and count towards your album."
   guest_afar: "Guest from afar"
+  extras_title: "Odds & ends"
+  extras_note: "Not players, just things worth keeping: they drop from the same fire and count towards your album."
   rarity_range: "{from} – {to}"
   stat_stokes: "Stokes"
   stat_relights: "Relights"
