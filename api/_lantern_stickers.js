@@ -45,7 +45,7 @@ export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
   { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
   { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true },
-  { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true },
+  { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
   { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
   { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
   { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
@@ -118,7 +118,7 @@ export const STICKERS = [
   { id: 'eusthace', name: 'Eusthace', player: 'Eusthace', rank: 'R2', rarity: 'common', image: true },
   { id: 'jt', name: 'JT', player: 'JTwoArch585', rank: 'R3', rarity: 'rare', image: true },
   { id: 'fior', name: 'Fior', player: 'Fior', rank: 'R1', rarity: 'common', image: true },
-  { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true },
+  { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true, shinyFx: true },
   { id: 'boofa', name: 'Boofa', player: 'BoffArches', rank: 'R3', rarity: 'uncommon', image: true },
   // Added 2026-12-16 (owner); in-game names confirmed by the owner
   { id: 'mercy', name: 'Mercy', player: 'Mėrcy', rank: 'R3', rarity: 'rare', image: true },
