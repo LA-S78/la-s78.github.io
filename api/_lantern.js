@@ -14,6 +14,8 @@
 //   - Its oil goes from full to cold in 20 cooldowns, and never in less than 12 hours (so it
 //     can last a night). A stoke adds 12% (a relight 40%), so a
 //     stoke every other cooldown still gains a little, and every cooldown fills it in ~9.
+//   - A sticker may also fall on its own: 30% at each 5-minute check while the fire burns
+//     (owner, 2026-12-16), if none is waiting.
 //   - A stoke may shake loose a sticker: 15%, rising with the cooldown (50% at a 4-hour one,
 //     which no level has now: rewards keep their old scale, so the same wait pays the same). One drop
 //     waits at a time; the first to claim it keeps it.
@@ -119,6 +121,8 @@ const share = (level) => cooldownMs(level) / REWARD_SCALE;
 export const dropChance = (level) => Math.max(0.15, 0.5 * share(level));
 export const stokeXp = (level) => Math.max(5, Math.round(40 * share(level)));
 export const RELIGHT_XP = 25;
+/** The chance of a sticker falling on its own at each 5-minute check (owner, 2026-12-16). */
+export const WILD_DROP = 0.3;
 
 /** XP for a sticker claimed: by rarity, Shiny ×2, a duplicate half. */
 export function stickerXp(rarity, { shiny = false, duplicate = false } = {}) {
@@ -222,10 +226,7 @@ export function applyStoke(
   let drop = b.drop;
   let dropped = null;
   if (!drop && rand() < dropChance(levelBefore)) {
-    const sticker = rollSticker(rand, stickers);
-    const lucky = LUCKY_STEP * (hearth.lucky || 0);
-    const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05) + lucky;
-    drop = { sticker: sticker.id, rarity: sticker.rarity, shiny, at: now };
+    drop = rollDrop({ rand, stickers, hearth, fuel, now });
     dropped = drop;
   }
   return {
@@ -251,6 +252,28 @@ export function applyStoke(
     xp: relit ? Math.max(RELIGHT_XP, stokeXp(levelBefore)) : stokeXp(levelBefore),
     dropped,
   };
+}
+
+/** A sticker falling: which one (by rarity odds), and Shiny (more while roaring, the Hearth's luck). */
+function rollDrop({ rand, stickers, hearth, fuel, now }) {
+  const sticker = rollSticker(rand, stickers);
+  const lucky = LUCKY_STEP * (hearth.lucky || 0);
+  const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05) + lucky;
+  return { sticker: sticker.id, rarity: sticker.rarity, shiny, at: now };
+}
+
+/**
+ * A sticker falls on its own (owner, 2026-12-16): at each 5-minute check, a WILD_DROP chance
+ * while the fire burns. Still one at a time: while one waits, the roll is wasted (on purpose).
+ * Pure: the beacon with its new drop, or null when nothing falls.
+ */
+export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS, hearth = {} }) {
+  const b = { ...newBeacon(), ...(b0 || {}) };
+  if (b.drop) return null;
+  const fuel = fuelAt(b, now);
+  if (fuel <= 0) return null; // cold ash: nothing to flutter out of
+  if (!(rand() < WILD_DROP)) return null;
+  return { ...b, drop: rollDrop({ rand, stickers, hearth, fuel, now }) };
 }
 
 /** A claim (pure): the beacon without its drop, or null when there's none to claim. */
@@ -594,6 +617,34 @@ export async function stoke({
     };
   }
   throw new Error('The beacon was too busy: try again.');
+}
+
+/**
+ * The 5-minute check's roll for a sticker falling on its own (applyWildDrop), saved only if
+ * the beacon is unchanged meanwhile (a stoke or claim at the same moment wins; the roll is
+ * then simply lost). Returns the drop, or null.
+ */
+export async function wildDrop({ now = Date.now(), rand = Math.random, env = process.env } = {}) {
+  const k = keys(env);
+  const [raw, rarity, hearth] = await store(
+    [
+      ['GET', k.beacon],
+      ['GET', k.rarity],
+      ['HGETALL', k.hearth],
+    ],
+    { env },
+  );
+  const b = applyWildDrop(parse(raw), {
+    now,
+    rand,
+    stickers: withRarities(rarity),
+    hearth: hearthLevels(flatHash(hearth)),
+  });
+  if (!b) return null;
+  const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
+    env,
+  });
+  return Number(saved) === 1 ? b.drop : null;
 }
 
 /**

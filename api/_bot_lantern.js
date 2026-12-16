@@ -56,6 +56,7 @@ import {
   lanternReady,
   playerLevel,
   readBeacon,
+  wildDrop,
   readPlayer,
   readPost,
   readShown,
@@ -259,16 +260,31 @@ export async function refreshPost(site, env = process.env) {
   }
 }
 
-/** What the message shows, to compare: its readiness and theme ("busy:christmas"). */
-const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}`;
+/**
+ * What the message shows, to compare: its readiness, theme and whether a sticker waits
+ * ("busy:christmas:drop").
+ */
+const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}`;
 
 /**
- * The 5-minute check (POST /api/calendar, with the reminders): when the cooldown has ended or
- * the fire has gone out since the message was last edited, it's edited so its colour and
- * status line are right (nobody pressing anything doesn't change the message otherwise).
+ * The 5-minute check (POST /api/calendar, with the reminders): first a chance of a sticker
+ * falling on its own (owner, 2026-12-16; not on a dry run); then, when the cooldown has ended,
+ * the fire has gone out or a sticker fell since the message was last edited, it's edited so its
+ * colour, status line and Claim button are right.
  */
-export async function checkLanternPost({ site, dryRun = false, env = process.env } = {}) {
+export async function checkLanternPost({
+  site,
+  dryRun = false,
+  roll = Math.random,
+  env = process.env,
+} = {}) {
   if (!lanternReady()) return { skipped: 'no store' };
+  const fell = dryRun
+    ? null
+    : await wildDrop({ rand: roll, env }).catch((err) => {
+        console.error('Lantern: the wild drop failed:', err.message);
+        return null;
+      });
   const post = await readPost({ env });
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   const at = Date.now();
@@ -278,9 +294,10 @@ export async function checkLanternPost({ site, dryRun = false, env = process.env
     readTheme({ env, now: at }),
   ]);
   const now = shownAs(beacon, at, theme.id);
-  if (now === shown) return { shown };
+  const dropped = fell ? { dropped: fell.sticker } : {};
+  if (now === shown) return { shown, ...dropped };
   if (!dryRun) await refreshPost(site, env);
-  return { shown: now, was: shown, edited: !dryRun };
+  return { shown: now, was: shown, edited: !dryRun, ...dropped };
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */
