@@ -120,6 +120,13 @@ export const STICKERS = [
   { id: 'fior', name: 'Fior', player: 'Fior', rank: 'R1', rarity: 'common', image: true },
   { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true },
   { id: 'boofa', name: 'Boofa', player: 'BoffArches', rank: 'R3', rarity: 'uncommon', image: true },
+  // Added 2026-12-16 (owner); in-game names confirmed by the owner
+  { id: 'mercy', name: 'Mercy', player: 'Mėrcy', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'reny', name: 'Reny', player: '•ArchaicReny•', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'mcanyuta', name: 'McAnyuta', player: 'juicy-nuta', rank: 'R3', rarity: 'common', image: true },
+  { id: 'grandma', name: 'Grandma', player: 'grandmother', rank: 'R2', rarity: 'common', image: true },
+  { id: 'kajmanova', name: 'MamaKajmanova', player: 'MamaKajmanova23', rank: 'R2', rarity: 'common', image: true },
+  { id: 'aleera', name: 'Aleera', player: 'ArchaicPrincess', rank: 'R2', rarity: 'epic', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
