@@ -368,18 +368,10 @@ bot_lantern:
   state_steady: Fiamma costante
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
-  oil: 'Olio: {bar} {n}%'
-  level_line_shared: Livello faro {level} · uno stoker ogni {every}, condiviso da tutti
-  next_level: "{n} altri stoker per il livello {level}"
-  top_level: 'Livello massimo: ogni stoker ora conta per il record di WLO'
   cold_at: Si spegnerà {when}
   cold_since: Si è spento {when}. Il prossimo stoker lo riaccenderà.
-  burning_since: Acceso dal {when}
-  last: Ultimo stoker effettuato da **{name}** {when}
-  roaring_bonus: 'Ruggente: probabilità doppia di trovare Shiny!'
   drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
   drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
-  footer: Alimentala di tanto in tanto per tenerla accesa. Gli adesivi cadono dalle braci.
   rarity_common: Comune
   rarity_uncommon: Non comune
   rarity_rare: Raro

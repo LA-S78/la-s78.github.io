@@ -129,25 +129,30 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   const status = [
     `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready}`, { when: ts(b.next) })}**`,
   ];
+  // Three short lines above the picture (owner, 2026-12-16: the readouts took too much of a
+  // phone's screen): the flame and its oil; the level; who stoked last and when it goes cold
+  const head = say('bot_lantern.head', {
+    state: say(`bot_lantern.state_${state}`),
+    bar: bar(fuel),
+    n: Math.round(fuel),
+  });
   const lines = [
-    `**${say(`bot_lantern.state_${state}`)}**`,
-    say('bot_lantern.oil', { bar: bar(fuel), n: Math.round(fuel) }),
-    say('bot_lantern.level_line_shared', {
-      level: b.level,
-      every: duration(cooldownMs(b.level)),
-    }),
+    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_short')}` : head,
     b.level >= MAX_LEVEL
-      ? say('bot_lantern.top_level')
-      : say('bot_lantern.next_level', { n: stokesFor(b.level + 1) - b.stokes, level: b.level + 1 }),
+      ? say('bot_lantern.level_short_top', { level: b.level, every: duration(cooldownMs(b.level)) })
+      : say('bot_lantern.level_short', {
+          level: b.level,
+          n: stokesFor(b.level + 1) - b.stokes,
+          next: b.level + 1,
+          every: duration(cooldownMs(b.level)),
+        }),
   ];
-  if (cold) {
-    lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
-    if (b.litSince) lines.push(say('bot_lantern.burning_since', { when: ts(b.litSince) }));
-  } else if (b.at) {
-    lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
-  }
-  if (b.last) lines.push(say('bot_lantern.last', { name: b.last.name, when: ts(b.last.at) }));
-  if (fuel >= ROARING) lines.push(say('bot_lantern.roaring_bonus'));
+  if (cold && b.last)
+    lines.push(
+      say('bot_lantern.last_cold', { name: b.last.name, when: ts(b.last.at), cold: ts(cold) }),
+    );
+  else if (cold) lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
+  else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
   // The Hearth's upgrades (step S3b), once one is built
   const built = HEARTH.filter((u) => hearth[u.id] > 0);
   if (built.length) {
@@ -171,7 +176,6 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       color: READY_COLOR[ready],
       description: lines.join('\n'),
       image: { url: `${site}${postPicture(theme, state)}` },
-      footer: { text: say('bot_lantern.footer') },
     },
     { color: READY_COLOR[ready], description: status.join('\n') },
   ];
