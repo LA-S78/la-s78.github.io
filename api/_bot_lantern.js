@@ -333,7 +333,7 @@ function refusal(ctx) {
 }
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
-// lantern:profile[:turn] ---
+// lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -356,6 +356,14 @@ export async function handleLanternButton(ctx) {
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
+    if (action === 'share') {
+      // 📣 under the album or the profile card: the same picture, posted for everyone, and the
+      // private copy removed (owner, 2026-12-16)
+      const [, , what, at] = custom_id.split(':');
+      if (what === 'profile') return await showProfile(ctx, { uid, name, site }, { share: true });
+      const spread = Number.parseInt(at, 10) || 0;
+      return await showAlbum(ctx, { uid, name, site }, { spread, share: true });
+    }
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -852,8 +860,27 @@ function albumText(p, stickers, embed) {
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
 }
 
-/** ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile. */
-function bookButtons(spread, total, { reroll: canReroll = false } = {}) {
+/** 📣 Share: posts the private album or profile card for everyone in the channel. */
+const shareButton = (target) => ({
+  type: 2,
+  style: 2,
+  custom_id: `lantern:share:${target}`,
+  emoji: { name: '📣' },
+  label: say('bot_lantern.btn_share'),
+});
+
+/**
+ * ◀ ▶ under the book: the spread before and after (greyed at the ends); then Profile, and on
+ * a row of its own (a row holds five), Share for the spread shown.
+ */
+function bookButtons(spread, total, opts = {}) {
+  return [
+    ...bookRow(spread, total, opts),
+    { type: 1, components: [shareButton(`book:${spread}`)] },
+  ];
+}
+
+function bookRow(spread, total, { reroll: canReroll = false } = {}) {
   const profile = {
     type: 2,
     style: 2,
@@ -897,9 +924,10 @@ function bookButtons(spread, total, { reroll: canReroll = false } = {}) {
  * filename }. Without Vercel's waitUntil (running locally), or if the drawing fails, `text()`
  * is sent instead.
  */
-async function pictureAnswer(ctx, { turn, text, draw, what }) {
+async function pictureAnswer(ctx, { turn, share, text, draw, what }) {
   const { res, interaction } = ctx;
   const waitUntil = interaction?.application_id && interaction?.token ? getWaitUntil() : null;
+  if (share) return shareAnswer(ctx, { waitUntil, text, draw, what });
   if (!waitUntil) {
     if (turn) {
       return res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data: text() });
@@ -946,17 +974,72 @@ async function pictureAnswer(ctx, { turn, text, draw, what }) {
 }
 
 /**
+ * Share (owner, 2026-12-16: "private by default, but shareable"): the picture drawn again and
+ * posted as a public follow-up in the channel, without buttons (they would show the presser's
+ * own album), then the private message pressed is deleted. Nothing is shown until it's drawn
+ * (Discord is told the press was handled). Without waitUntil, the text version, publicly.
+ */
+async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
+  const { res, interaction } = ctx;
+  const bare = (data) => ({ ...data, components: [], flags: 0 });
+  if (!waitUntil) {
+    return res.status(200).json({
+      type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
+      data: bare(text()),
+    });
+  }
+  const hook = `${API}/webhooks/${interaction.application_id}/${interaction.token}`;
+  waitUntil(
+    (async () => {
+      let body = null;
+      try {
+        const { payload, webp, filename } = await draw();
+        body = new FormData();
+        body.append(
+          'payload_json',
+          JSON.stringify({ ...bare(payload), attachments: [{ id: 0, filename }] }),
+        );
+        body.append('files[0]', new Blob([webp], { type: 'image/webp' }), filename);
+      } catch (err) {
+        console.error(`Lantern shared ${what} not drawn:`, err);
+      }
+      try {
+        const r = body
+          ? await fetch(hook, { method: 'POST', body })
+          : await fetch(hook, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(bare(text())),
+            });
+        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+        // Shared: the private copy goes (if it can't, it stays; nothing is lost)
+        const gone = await fetch(`${hook}/messages/@original`, { method: 'DELETE' });
+        if (!gone.ok) console.error(`Lantern shared ${what}: private copy kept (${gone.status})`);
+      } catch (err) {
+        console.error(`Lantern shared ${what}: Discord could not be answered:`, err.message);
+      }
+    })(),
+  );
+  return res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
+}
+
+/**
  * The album (step R2): the field journal as a picture of an open book, two pages and eight
  * stickers to a spread, rarest first, with the missing ones as silhouettes, ◀ ▶ to turn and
  * Profile to see the player's card. As text where it can't be drawn.
  */
-async function showAlbum(ctx, { uid, name, site }, { spread = 0, turn = false } = {}) {
+async function showAlbum(
+  ctx,
+  { uid, name, site },
+  { spread = 0, turn = false, share = false } = {},
+) {
   const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   const embed = albumEmbed(p, name, have, shiny);
   return pictureAnswer(ctx, {
     turn,
+    share,
     what: 'book',
     text: () => ({ embeds: [albumText(p, stickers, embed)], components: [], attachments: [] }),
     draw: async () => {
@@ -1025,7 +1108,7 @@ export function avatarUrl(interaction) {
  * player's Discord picture, name and title, their stokes, relights, stickers and Shiny, and
  * their place in WLO by XP. Album goes back to the book. As text where it can't be drawn.
  */
-async function showProfile(ctx, { uid, name, site }, { turn = false } = {}) {
+async function showProfile(ctx, { uid, name, site }, { turn = false, share = false } = {}) {
   const [p, place] = await Promise.all([readPlayer(uid), xpPlace(uid)]);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
@@ -1042,11 +1125,13 @@ async function showProfile(ctx, { uid, name, site }, { turn = false } = {}) {
           emoji: { name: '📖' },
           label: say('bot_lantern.btn_album_short'),
         },
+        shareButton('profile'),
       ],
     },
   ];
   return pictureAnswer(ctx, {
     turn,
+    share,
     what: 'profile',
     text: () => {
       return {
