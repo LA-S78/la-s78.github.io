@@ -362,97 +362,99 @@ bot_map:
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
   level_short: Nivel {level} ({n} alimentaciones para {next}) · una alimentación cada {every}
-  level_short_top: Nivel {level}, el máximo · una alimentación cada {every}
+  level_short_top: Nivel {level}, al máximo · una alimentación cada {every}
   last_cold: "**{name}** alimentó {when} · se enfría {cold}"
-  roaring_short: "¡doble de probabilidades de Brillante!"
-  title: Mantén el farol encendido · [{tag}]
+  roaring_short: "¡doble probabilidad de Brillante!"
+  title: Mantén la linterna encendida · [{tag}]
   status_ready: "¡Listo para alimentar!"
   status_busy: 'Ardiendo: la siguiente alimentación abre {when}.'
-  status_out: "¡El fuego se apagó! Cualquiera puede volver a encenderlo."
+  status_out: "¡El fuego se ha apagado! Cualquiera puede volver a encenderlo."
   state_roaring: Llama rugiente
-  state_steady: Llama estable
+  state_steady: Llama constante
   state_smoldering: Brasas humeantes
   state_cold: Ceniza fría
   cold_at: Se enfría {when}
-  cold_since: Se enfrió {when}. La siguiente alimentación lo vuelve a encender.
-  drop_fell: "✨ Una pegatina salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
-  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  cold_since: Se enfrió {when}. La siguiente alimentación lo reavivará.
+  drop_fell: "✨ Una pegatina salió volando de las brasas: **{rarity}**! El primero en reclamarla se la queda."
+  drop_fell_shiny: "🌟 Una pegatina **Brillante** salió volando de las brasas: **{rarity}**! El primero en reclamarla se la queda."
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Rara
-  rarity_epic: Épica
+  rarity_rare: Raro
+  rarity_epic: Épico
   rarity_relic: Reliquia
   minutes_one: "{count} minuto"
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
   stoked: "🔥 Alimentaste la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Reencendiste la baliza: {fuel}% aceite. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente alimentación abre después de {every}, y arde más tiempo."
-  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
+  relit: "🔥 Reavivaste la baliza: {fuel}% aceite. +{xp} XP."
+  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: la siguiente alimentación abre después de {every}, y arde durante más tiempo."
+  you_dropped: "✨ ¡Una pegatina se cayó! Reclámala antes de que alguien más lo haga."
   next_stoke_shared: 'La siguiente alimentación abre {when}, para alguien más: ¡pasa la antorcha!'
   wait_cooldown: "⏳ La baliza fue alimentada recientemente. La siguiente alimentación abre {when}."
-  wait_twice: "⏳ Tú la alimentaste por última vez: la siguiente alimentación debe ser de alguien más. Puedes alimentar de nuevo después de ellos, o si se enfría."
+  wait_twice: "⏳ La alimentaste por última vez: la siguiente debe ser de alguien más. Puedes alimentar de nuevo después de ellos, o si se enfría."
   claimed_new: "{icon} ¡Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
-  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) otra vez: un duplicado. +{xp} XP."
+  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) de nuevo: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"
   too_late: 'Demasiado tarde: **{name}** la reclamó {when}.'
-  nothing_to_claim: No hay pegatinas esperando ahora mismo. Alimenta la baliza y puede que caiga una.
+  nothing_to_claim: No hay pegatinas esperando ahora mismo. Alimenta la baliza y puede que alguna caiga.
   your_level: 'Tu nivel: **{level}** ({into}/{need} XP)'
   level_up: "⭐ ¡Alcanzaste el nivel {level}!"
   album_title: Diario de campo de {name} · [{tag}] {set}
   album_summary: |-
     Nivel **{level}** · {into}/{need} XP
-    Coleccionadas **{have}/{total}** pegatinas · **{shiny}** Brillantes
+    Has coleccionado **{have}/{total}** pegatinas · **{shiny}** Brillantes
   album_missing: "???"
-  album_empty: 'Aún no hay pegatinas: alimenta la baliza y reclama lo que caiga.'
+  album_empty: 'Sin pegatinas aún: alimenta la baliza y reclama lo que caiga.'
   book_heading: "[{tag}] Diario de campo · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Brillantes"
   book_guests: "[{tag}] Pegatinas de invitados"
   album_guests: "🤝 **Invitados de [{tag}]**"
   book_afar: Invitados de lejos
   album_afar: "🌍 **Invitados de lejos**"
-  book_spread: Extensión {n} de {total}
+  book_extras: Varios
+  album_extras: "🎲 **Varios**"
+  book_spread: Página {n} de {total}
   btn_book_prev: Atrás
   btn_book_next: Siguiente
   btn_profile: Perfil
   btn_album_short: Álbum
-  profile_heading: Perfil del farol de {name} · [{tag}]
+  profile_heading: Perfil de linterna de {name} · [{tag}]
   profile_level: Nivel {level}
   profile_xp: "{into} / {need} XP"
   profile_stokes: Alimentaciones
-  profile_relights: Reencendidos
+  profile_relights: Reavivamientos
   profile_stickers: Pegatinas
   profile_shiny: Brillantes
-  profile_place: 'Rango #{place} de {of} en WLO por XP'
+  profile_place: 'Ranking #{place} de {of} en WLO por XP'
   profile_unplaced: Alimenta la baliza para unirte al ranking de WLO
   profile_title_kindling: Yesca
   profile_title_ember_tender: Cuidador de brasas
   profile_title_torchbearer: Portador de antorcha
-  profile_title_flamekeeper: Guardián de la llama
-  profile_title_beacon_warden: Custodio de la baliza
-  profile_title_lantern_keeper: Guardián del farol
-  wlo_only: Mantén el farol encendido se juega en el servidor de Discord de WLO.
-  not_ready: El farol no está configurado en este sitio todavía.
+  profile_title_flamekeeper: Guardián de llama
+  profile_title_beacon_warden: Celador de baliza
+  profile_title_lantern_keeper: Guardián de linterna
+  wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
+  not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  post_first_denied: 'El juego aún no ha empezado: un R5 o un Steward lo inicia con /lantern en su canal.'
-  use_channel: 'Mantén el farol encendido se juega en {channel}: usa /lantern allí.'
-  post_recent: 'El juego acaba de publicarse: {link}'
-  posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier otro anterior fue eliminado.
+  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward lo inicia con /lantern en su canal.'
+  use_channel: 'Mantén la linterna encendida se juega en {channel}: usa /lantern allí.'
+  post_recent: 'El juego acaba de ser publicado: {link}'
+  posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier mensaje anterior fue eliminado.
   posted_pinned: ", fijado"
   wipe_denied: Solo los Stewards pueden borrar el juego.
   theme_denied: Solo los Stewards pueden cambiar el tema.
   round_title: "✨ ¡Saltan chispas de la baliza!"
-  round_help: Presiona el botón del color del farol cuando una chispa llegue a él. El primero en atrapar una chispa se la queda; cuando las chispas se apaguen, verás lo que atrapaste.
+  round_help: Presiona el botón del color de la linterna cuando una chispa llegue a ella. El primero en atrapar una chispa se la queda; cuando las chispas se apaguen, verás lo que atrapaste.
   round_you_caught_coins: "✨ Las chispas se han apagado. Atrapaste {n} (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} monedas · {total} en total"
   album_coins: "🪙 **{coins}** monedas"
   btn_reroll: Relanzar
-  reroll_pick_same: "🎲 **Relanzar un duplicado**\nCambia una copia de una pegatina que tengas más de una vez por otra de la **misma rareza**, elegida al azar: puede ser una que aún no tengas, u otro duplicado. Una copia 🌟 Brillante siempre se relanza en una Brillante.\nCoste: {costs} 🪙. Tienes **{coins} 🪙**."
+  reroll_pick_same: "🎲 **Relanzar un duplicado**\nCambia una copia de una pegatina que tengas más de una vez por otra de la **misma rareza**, elegida al azar: podría ser una que no tengas aún, u otro duplicado. Una copia 🌟 Brillante siempre se relanza en otra Brillante.\nCosto: {costs} 🪙. Tienes **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
-  reroll_opt_shiny: "Copia brillante · {rarity} · {cost} 🪙 · obtendrás una brillante"
-  reroll_placeholder: Elige un duplicado para cambiar
-  reroll_none: No tienes duplicados para relanzar. Una pegatina que hayas reclamado más de una vez puede cambiarse aquí por otra de su misma rareza.
+  reroll_opt_shiny: "Copia brillante · {rarity} · {cost} 🪙 · obtendrás una Brillante"
+  reroll_placeholder: Elige un duplicado para intercambiar
+  reroll_none: No tienes duplicados para relanzar. Una pegatina que hayas reclamado más de una vez puede ser intercambiada aquí por otra de su misma rareza.
   reroll_poor: "Un relanzamiento cuesta **{cost} 🪙**, y tienes **{coins} 🪙**. Alimenta la baliza y atrapa chispas para ganar más."
   reroll_done: "🎲 ¡Cambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Ya tenías esta: cuenta como un duplicado.)"
@@ -460,65 +462,65 @@ bot_lantern:
   hearth_line: "🔥 **El Hogar:** {list}"
   hearth_bellows: Fuelles
   hearth_reserve: Reserva de aceite
-  hearth_lucky: Brasas afortunadas
+  hearth_lucky: Brasas de la suerte
   bellows_flared: "🪶 Los fuelles rugieron: ¡el doble de aceite!"
-  boost_applied: "⚡ XP ×{mult} de tu potenciador, hasta {when}"
+  boost_applied: "⚡ XP ×{mult} por tu potenciador, hasta {when}"
   btn_shop: Tienda
-  shop_you: "Tienes **{coins} 🪙** · donados al Hogar: {given} 🪙"
+  shop_you: "Tienes **{coins} 🪙** · donadas al Hogar: {given} 🪙"
   shop_title_hearth: "🔥 El Hogar"
-  shop_hearth_help: 'Las monedas de todos construyen las mejoras de la baliza: dona algunas y toda la alianza gana.'
+  shop_hearth_help: 'Las monedas de todos construyen las mejoras de la baliza: dona algunas y toda la alianza saldrá ganando.'
   shop_upgrade_line: "{emoji} **{name}** · nivel {level}/{max}"
-  shop_effect_bellows: 'Cada alimentación tiene un {n}% de probabilidad de intensificarse: doble de aceite.'
+  shop_effect_bellows: 'Cada alimentación tiene un {n}% de probabilidad de aumentar: doble de aceite.'
   shop_effect_reserve: El aceite arde un {n}% más lento.
   shop_effect_lucky: Una pegatina que cae tiene un {n}% más de probabilidad de ser Brillante.
   shop_not_built: " (desde nivel 1)"
   shop_next: "{bar} {into}/{need} 🪙 para el siguiente nivel"
   shop_maxed: En el nivel máximo.
-  shop_title_market: "🏮 Mercado de Brasas"
-  shop_market_help: Un potenciador multiplica la XP que obtienes de alimentaciones, reencendidos y pegatinas (reclamadas o relanzadas). Uno a la vez.
-  booster_kindle: Encendido
+  shop_title_market: "🏮 El Mercado de Brasas"
+  shop_market_help: Un potenciador multiplica la XP que obtienes al alimentar, reavivar y por pegatinas (reclamadas o relanzadas). Uno a la vez.
+  booster_kindle: Encender
   booster_blaze: Llamarada
-  booster_longburn: Larga duración
-  shop_booster_line: "{emoji} **{name}** · XP ×{mult} por {time} · {cost} 🪙"
+  booster_longburn: Ardor prolongado
+  shop_booster_line: "{emoji} **{name}** · XP ×{mult} durante {time} · {cost} 🪙"
   shop_boost_on: "**Tu potenciador:** XP ×{mult} hasta {when}."
   shop_give_placeholder: Donar monedas al Hogar…
   shop_give_opt: "Donar {n} 🪙 a {name}"
   shop_buy_placeholder: Comprar un potenciador…
-  shop_buy_opt: "{name}: XP ×{mult} por {time}"
+  shop_buy_opt: "{name}: XP ×{mult} durante {time}"
   shop_gave: "🔥 Donaste **{n} 🪙** a {emoji} **{name}**. ¡Gracias!"
   shop_level_up: "🎉 {emoji} **{name}** alcanzó el nivel {level}!"
   shop_maxed_now: "{emoji} **{name}** ya está en el nivel máximo."
   shop_poor_give: No tienes monedas para donar. Alimenta la baliza y atrapa chispas para ganar algunas.
-  shop_bought: "{emoji} **{name}** está encendido: XP ×{mult} hasta {when}. 🪙 {coins} restantes."
-  shop_active: Tu potenciador sigue ardiendo (XP ×{mult} hasta {when}). Compra otro cuando termine.
+  shop_bought: "{emoji} **{name}** está activo: XP ×{mult} hasta {when}. 🪙 {coins} restantes."
+  shop_active: Tu potenciador aún está activo (XP ×{mult} hasta {when}). Compra otro cuando termine.
   shop_poor_buy: "{name} cuesta **{cost} 🪙**, y tienes **{coins} 🪙**."
   round_you_none: "✨ Las chispas se han apagado. Esta vez no atrapaste ninguna."
   round_you_shiny: "🌟 Encontraste una pegatina brillante entre las brasas: **{sticker}** ({rarity}, +{xp} XP)!"
-  round_started: Una ronda de chispas está comenzando en el mensaje del juego.
-  round_busy: Ya hay una ronda de chispas en curso.
+  round_started: Una ronda de chispas comienza en el mensaje del juego.
+  round_busy: Ya hay una ronda de chispas en marcha.
   round_no_post: 'Publica el juego primero: la ronda se ejecuta en su mensaje.'
   round_denied: Solo los Stewards pueden iniciar una ronda de chispas.
-  theme_now: El tema del farol es **{theme}**.
+  theme_now: El tema de la linterna es **{theme}**.
   theme_set: 'Tema configurado: **{theme}**. El mensaje del juego cambiará en un momento.'
   theme_auto_note: 'Automático: Navidad y Año Nuevo siguen las fechas de temporada del sitio, Clásico el resto del año.'
-  theme_fixed_note: 'Elegido por un Steward: permanece hasta que alguien elija otro tema, o Automático.'
+  theme_fixed_note: 'Elegido por un Steward: se mantiene hasta que alguien elija otro tema, o Automático.'
   theme_auto: Automático
   theme_classic: Clásico
   theme_christmas: Navidad
   theme_newyear: Año Nuevo
-  wipe_ask_all: "¿Borrar Mantén el farol encendido para todos? La baliza vuelve al nivel 1 y fría, y el nivel, XP y pegatinas de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego permanece donde está."
-  wipe_ask_beacon: "¿Borrar la baliza? Vuelve al nivel 1 y fría. Los jugadores conservan sus niveles, XP y pegatinas. Esto no se puede deshacer."
+  wipe_ask_all: "¿Borrar Mantén la linterna encendida para todos? La baliza vuelve al nivel 1 y se enfría, y el nivel, XP y pegatinas de cada jugador se borran. Esto no se puede deshacer. El mensaje del juego permanece donde está."
+  wipe_ask_beacon: "¿Borrar la baliza? Vuelve al nivel 1 y se enfría. Los jugadores mantienen sus niveles, XP y pegatinas. Esto no se puede deshacer."
   wipe_ask_xp: "¿Borrar el nivel y XP de cada jugador? Todos vuelven al nivel 1. Sus pegatinas y la baliza permanecen. Esto no se puede deshacer."
   wipe_ask_stickers: "¿Borrar las pegatinas de cada jugador? Cada álbum se vacía. Sus niveles, XP y la baliza permanecen. Esto no se puede deshacer."
   btn_wipe: Borrar todo
   btn_wipe_beacon: Borrar la baliza
   btn_wipe_xp: Borrar niveles y XP
   btn_wipe_stickers: Borrar pegatinas
-  wiped: Borrado. Los álbumes de {players} jugadores fueron limpiados, y la baliza comienza de nuevo desde fría.
-  wiped_beacon: 'La baliza fue borrada: vuelve al nivel 1 y fría. Los jugadores conservan sus niveles, XP y pegatinas.'
-  wiped_xp: Borrados niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
-  wiped_stickers: Borradas pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
-  post_failed: El bot no pudo publicar aquí. Necesita permisos de Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).
+  wiped: Borrado. Los álbumes de {players} jugadores fueron limpiados, y la baliza comienza de nuevo desde frío.
+  wiped_beacon: 'La baliza fue borrada: de vuelta al nivel 1 y frío. Los jugadores mantienen sus niveles, XP y pegatinas.'
+  wiped_xp: Borrados los niveles y XP de {players} jugadores. Sus pegatinas y la baliza permanecen.
+  wiped_stickers: Borradas las pegatinas de {players} jugadores. Sus niveles y XP y la baliza permanecen.
+  post_failed: El bot no pudo publicar aquí. Necesita Ver canal, Enviar mensajes, Insertar enlaces y Leer historial de mensajes (y Gestionar mensajes para fijarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan dentro del servidor de Discord de tu alianza o en el servidor NAP."
   alliance_stewards_only: "⛔ Solo los Stewards pueden elegir una alianza. Ejecuta /caravan sin ella para la tuya."
