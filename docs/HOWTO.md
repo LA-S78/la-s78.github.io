@@ -558,8 +558,9 @@ someone presses 🔄 or the next round starts. Stewards can start one with `/lan
 
 **The countdown** under the game's message gives the clock time of the next stoke as well as
 "in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
-always right). "Updated" at the bottom says when the message was last redrawn: during the
-cooldown that's at least every 5 minutes, or at once with 🔄.
+always right; it has seconds, 14:32:05). "Updated" at the bottom says when the message was
+last redrawn: while the fire burns that's at least every 5 minutes, or at once with 🔄, so "stoked
+… ago" and "goes cold in …" are never more than 5 minutes old either.
 
 **Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same

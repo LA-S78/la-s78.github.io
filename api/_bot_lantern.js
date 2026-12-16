@@ -138,7 +138,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
   const status = [
     // The clock time as well as "in 12 minutes" (owner, 2026-12-16: the countdown didn't
     // keep up; Discord doesn't always redraw a relative time, but a clock time never goes stale)
-    `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready === 'busy' ? 'busy_at' : ready}`, { when: ts(b.next), at: ts(b.next, 't') })}**`,
+    // With seconds (14:32:05; owner: "include the seconds"): cooldowns are minutes long
+    `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready === 'busy' ? 'busy_at' : ready}`, { when: ts(b.next), at: ts(b.next, 'T') })}**`,
   ];
   // Three short lines above the picture (owner, 2026-12-16: the readouts took too much of a
   // phone's screen): the flame and its oil; the level; who stoked last and when it goes cold
@@ -315,8 +316,9 @@ export async function checkLanternPost({
   ]);
   const now = shownAs(beacon, at, theme.id);
   const dropped = fell ? { dropped: fell.sticker } : {};
-  // During the cooldown it's redrawn at every check anyway, so its countdown stays fresh
-  if (now === shown && readiness(beacon, at) !== 'busy') return { shown, ...dropped };
+  // While the fire burns it's redrawn at every check anyway, so its relative times ("the next
+  // stoke opens in…", "stoked … ago", "goes cold in…") are never more than 5 minutes old
+  if (now === shown && readiness(beacon, at) === 'out') return { shown, ...dropped };
   if (!dryRun) await refreshPost(site, env);
   return { shown: now, was: shown, edited: !dryRun, ...dropped };
 }
@@ -437,7 +439,7 @@ async function doStoke(ctx, { uid, name, site }) {
   if (out.wait) {
     return sendEphemeralMessage(
       ctx.res,
-      say('bot_lantern.wait_cooldown_at', { when: ts(out.until), at: ts(out.until, 't') }),
+      say('bot_lantern.wait_cooldown_at', { when: ts(out.until), at: ts(out.until, 'T') }),
     );
   }
   const lines = [
@@ -458,7 +460,7 @@ async function doStoke(ctx, { uid, name, site }) {
   if (out.flared) lines.push(say('bot_lantern.bellows_flared'));
   if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
   lines.push(
-    say('bot_lantern.next_stoke_shared_at', { when: ts(out.next), at: ts(out.next, 't') }),
+    say('bot_lantern.next_stoke_shared_at', { when: ts(out.next), at: ts(out.next, 'T') }),
   );
   if (out.boost) lines.push(boostLine(out.boost));
   lines.push(levelLine(out.xpTotal, out.xp));
