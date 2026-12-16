@@ -117,6 +117,6 @@ Pick 3 to 5 players, ideally in different time zones.
 ## 4. Before the start (L4)
 
 - [ ] Steward Tools → "Work out rarities now" on dev: no "Not found in the game yet" line (every
-      sticker is linked to a player ID; renames are then followed by ID). JJosh's picture added.
+      sticker is linked to a player ID; renames are then followed by ID). (JJosh's picture: added 2026-12-16.)
 - [ ] Wipe the live game.
 - [ ] Post it again in "🗨️・general" (or leave the pinned one: a wipe keeps it).
