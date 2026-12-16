@@ -106,6 +106,7 @@ export const STICKERS = [
   { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
   { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
+  { id: 'pineapplepizza', name: 'Pineapple Pizza', extra: true, rarity: 'rare', image: true },
   { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
   { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'kisejiji', name: 'Kisejiji', player: 'SantaHeeHee', rank: 'R3', rarity: 'uncommon', image: true },
