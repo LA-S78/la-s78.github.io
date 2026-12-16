@@ -115,15 +115,21 @@ const bar = (fuel) => {
   return '▰'.repeat(full) + '▱'.repeat(10 - full);
 };
 
-/** The beacon as an embed: picture, state, oil, level, who stoked last, when it goes cold. */
-function beaconEmbed(b, now, site, theme = 'classic', hearth = {}) {
+/**
+ * The beacon as two embeds: the picture with its state, oil, level, who stoked last and when it
+ * goes cold; then, under the picture and right above the buttons, whether it can be stoked (or
+ * when) and any sticker waiting. Players on phones asked to see the countdown and 🔥 together
+ * (owner, 2026-12-16); a message's text can't go below its picture, so it's a second embed.
+ */
+function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
   const ready = readiness(b, now);
-  const lines = [
+  const status = [
     `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready}`, { when: ts(b.next) })}**`,
-    '',
+  ];
+  const lines = [
     `**${say(`bot_lantern.state_${state}`)}**`,
     say('bot_lantern.oil', { bar: bar(fuel), n: Math.round(fuel) }),
     say('bot_lantern.level_line_shared', {
@@ -153,20 +159,22 @@ function beaconEmbed(b, now, site, theme = 'classic', hearth = {}) {
   }
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
-    lines.push(
-      '',
+    status.push(
       say(b.drop.shiny ? 'bot_lantern.drop_fell_shiny' : 'bot_lantern.drop_fell', {
         rarity: rarityName(dropRarity(b.drop)),
       }),
     );
   }
-  return {
-    title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
-    color: READY_COLOR[ready],
-    description: lines.join('\n'),
-    image: { url: `${site}${postPicture(theme, state)}` },
-    footer: { text: say('bot_lantern.footer') },
-  };
+  return [
+    {
+      title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
+      color: READY_COLOR[ready],
+      description: lines.join('\n'),
+      image: { url: `${site}${postPicture(theme, state)}` },
+      footer: { text: say('bot_lantern.footer') },
+    },
+    { color: READY_COLOR[ready], description: status.join('\n') },
+  ];
 }
 
 /**
@@ -220,7 +228,7 @@ const gameMessage = (b, now, site, theme, hearth) =>
       custom_id: 'lantern:refresh',
       emoji: { name: '🔄' },
     });
-    return { embeds: [beaconEmbed(b, now, site, theme, hearth)], components: rows };
+    return { embeds: beaconEmbeds(b, now, site, theme, hearth), components: rows };
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
