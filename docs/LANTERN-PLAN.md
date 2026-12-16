@@ -45,23 +45,23 @@ it). The owner also chose **rarity from might** and **rank as the sticker's type
 | | Rule | Why |
 |---|---|---|
 | A stoke | +12% oil; from cold, a relight gives +40% | Fewer stokes now (one per cooldown for all of WLO), so each counts for more |
-| The cooldown (shared) | 1 minute at beacon level 1, ×1.21 each level, 4 hours at level 30 (the top level) | Starts quick and lively; a few stokes a day once established. Was ×1.5 to 4 hours at level 15: slowed and spread over 30 levels (owner) |
+| The cooldown (shared) | 1 minute at beacon level 1, ×1.1 each level, 15 minutes at level 30 (the top level) | Close to the tree game players know (13 minutes after ten weeks). Was ×1.5 to 4 hours at level 15, then ×1.21 to 4 hours at level 30, which reached 13 minutes in about 2½ days (owner, 2026-12-16) |
 | Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
-| Oil burns down | full to cold in 20 cooldowns: 20 minutes at level 1, about 2 hours at level 10, 12 hours at level 20, 80 hours at level 30 | Tied to the cooldown, so the effort is the same at every level |
-| Beacon level | level *n* → *n*+1 takes 2*n*+3 stokes (5, 7, 9…), up to level 30 | Level 15 after 252 stokes, level 30 after 957; with a stoke every time the cooldown opens, about 1 day to level 15 and 41 days to level 30 (in practice longer) |
-| Drop chance | 50% a stoke at the 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15% | Fewer stokes, so each is more likely to drop something |
+| Oil burns down | full to cold in 12 hours (20 cooldowns if that's longer, which no level is now) | Lasts a night; with cooldowns this short, it was tied to the cooldown until 2026-12-16 and went cold in 20 minutes at level 1 |
+| Beacon level | level *n* → *n*+1 takes 3 × (2*n*+3) stokes (15, 21, 27…), up to level 30 | Level 15 after 756 stokes, level 30 after 2,871; with steady play about 5 minutes a stoke after a week, 9 after two, 14 after a month (owner, 2026-12-16: was 2*n*+3) |
+| Drop chance | 50% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15%: with today's cooldowns (15 minutes at most), 15% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same |
 | Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
 | Rarity | from might, worked out once a day (below) | Owner |
 | Rarity odds | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% (over the rarities the set has) | As in the mock-up |
 | Shiny | 5%, or 10% while the oil is 90% or more | A reason to keep it roaring |
-| XP for stoking | 40 at the 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 5; relight from cold at least 25 | Fewer stokes, so each is worth more |
+| XP for stoking | 40 at a 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 5 (today's cooldowns: 5); relight from cold at least 25 | Fewer stokes, so each is worth more |
 | XP for stickers | Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | By the rarity the sticker fell with |
 | Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly |
 
-**How much effort it takes.** A stoke adds 12% and the beacon loses 5% a cooldown. With
-someone stoking each time the cooldown opens, it climbs 7% a cooldown; with a stoke every other
-cooldown, it still creeps up. Nobody for 20 cooldowns: cold, and the next stoke relights it at
-40%. Since one player can't stoke twice in a row, at least two are needed to keep it going.
+**How much effort it takes.** A stoke adds 12% and the beacon loses about 8% an hour (full to
+cold in 12 hours). About one stoke an hour and a half holds it steady; more keeps it roaring.
+Nobody for 12 hours: cold, and the next stoke relights it at 40%. (Until 2026-12-16 it lost 5% a
+cooldown, so it went cold in 20 cooldowns.) Since one player can't stoke twice in a row, at least two are needed to keep it going.
 
 | Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
 |---|---|---|---|---|---|
