@@ -648,7 +648,7 @@
       "type": 1
     },
     {
-      "name": "lantern",
+      "name": "fire",
       "description": "Keep the Lantern Lit: stoke WLO's beacon and collect stickers",
       "type": 1,
       "options": [
@@ -695,6 +695,38 @@
               "value": "wipe"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "stickers",
+      "description": "Look at a sticker album from Keep the Lantern Lit",
+      "type": 1,
+      "options": [
+        {
+          "type": 6,
+          "name": "user",
+          "description": "Whose album (yours if left blank)",
+          "required": false
+        },
+        {
+          "type": 5,
+          "name": "hidden",
+          "description": "Only you see it (on unless you turn it off)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "fire-stats",
+      "description": "Keep the Lantern Lit's leaderboards",
+      "type": 1,
+      "options": [
+        {
+          "type": 5,
+          "name": "hidden",
+          "description": "Only you see it (off unless you turn it on)",
+          "required": false
         }
       ]
     }

@@ -441,8 +441,6 @@ bot_lantern:
   wlo_only: Feneri Yanık Tut oyunu, WLO'nun Discord sunucusunda oynanır.
   not_ready: Fener henüz bu sitede ayarlanmadı.
   failed: İşaret ateşiyle ilgili bir sorun oluştu. Kısa süre sonra tekrar dene.
-  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya görevli kanalında /lantern komutuyla başlatabilir.'
-  use_channel: 'Feneri Yanık Tut oyunu {channel} kanalında oynanır: orada /lantern kullan.'
   post_recent: 'Oyun yeni gönderildi: {link}'
   posted: Oyunun mesajı artık bu kanalda{pinned}. Daha eski olanlar kaldırıldı.
   posted_pinned: ", sabitlendi"

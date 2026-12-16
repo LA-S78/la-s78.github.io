@@ -441,8 +441,6 @@ bot_lantern:
   wlo_only: Die Laterne brennen lassen wird auf dem WLO Discord-Server gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
   failed: Etwas ist mit dem Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
-  post_first_denied: 'Das Spiel wurde noch nicht gestartet: ein R5 oder Steward startet es mit /lantern im entsprechenden Kanal.'
-  use_channel: 'Die Laterne brennen lassen wird in {channel} gespielt: nutze dort /lantern.'
   post_recent: 'Das Spiel wurde gerade gepostet: {link}'
   posted: Die Nachricht des Spiels befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
   posted_pinned: ", angepinnt"

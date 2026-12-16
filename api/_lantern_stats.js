@@ -1,0 +1,152 @@
+// api/_lantern_stats.js
+// Keep the Lantern Lit's leaderboards (/fire-stats, owner 2026-12-16: "keep track of best
+// performances, like most stickers, most shinies, most stokes, and most stickers stolen", with
+// "the stat type, and the leaderboard time range (today, this week, this month, all time)").
+// Helpers, not an endpoint.
+//
+// Each stat is counted as it happens into one sorted set per day, week and month
+// (<prefix>top:<stat>:<range>:<period>, member: Discord user ID, score: the count), which
+// expire once they can't be shown any more. Days, weeks (from Monday) and months follow UTC.
+// All time comes from the players' records (stickers and Shiny held, stokes and relights),
+// except stickers snatched, which have their own all-time set: they weren't counted before.
+//
+// - stickers: stickers found (a claimed drop, or a Shiny caught in a spark round)
+// - shiny: Shiny stickers found (the same, Shiny ones)
+// - stokes: stokes, relights included
+// - stolen: "stickers stolen": a sticker someone else pressed Claim for just after (within a
+//   minute of) its claim. Counted once per sticker, for whoever claimed it.
+
+import { store } from './_map_session.js';
+import { STICKERS } from './_lantern_stickers.js';
+
+export const STATS = ['stickers', 'shiny', 'stokes', 'stolen'];
+export const RANGES = ['day', 'week', 'month', 'all'];
+export const TOP = 10;
+/** A late Claim counts as a snatch this long after the claim. */
+export const SNATCH_MS = 60 * 1000;
+
+const DAY_MS = 24 * 3600 * 1000;
+// Kept a little longer than shown, then dropped by the store
+const KEEP_S = { day: 3 * 24 * 3600, week: 15 * 24 * 3600, month: 70 * 24 * 3600 };
+
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+
+/** The day, week (its Monday) and month a moment falls in, in UTC. */
+export function periods(now = Date.now()) {
+  const d = new Date(now);
+  const monday = new Date(now - ((d.getUTCDay() + 6) % 7) * DAY_MS);
+  return {
+    day: ymd(d),
+    week: ymd(monday),
+    month: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`,
+  };
+}
+
+const key = (prefix, stat, range, period) =>
+  range === 'all' ? `${prefix}top:${stat}:all` : `${prefix}top:${stat}:${range}:${period}`;
+
+/**
+ * Store commands adding `n` to a player's `stat` for today, this week and this month (and, for
+ * snatches, all time). Sent with the action's own commands, so it costs no extra trip.
+ */
+export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
+  if (!STATS.includes(stat) || !/^\d{1,25}$/.test(String(uid)) || !n) return [];
+  const at = periods(now);
+  const cmds = [];
+  for (const range of ['day', 'week', 'month']) {
+    const k = key(prefix, stat, range, at[range]);
+    cmds.push(['ZINCRBY', k, n, String(uid)], ['EXPIRE', k, KEEP_S[range]]);
+  }
+  if (stat === 'stolen') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
+  return cmds;
+}
+
+/**
+ * Someone pressed Claim too late. If another player claimed that sticker under a minute ago,
+ * it counts as snatched, once per sticker (the first late press). Returns whether it counted.
+ */
+export async function countSnatch(prefix, { uid, lastClaim, now = Date.now(), env }) {
+  const by = lastClaim?.uid;
+  if (!by || String(by) === String(uid) || !lastClaim.at) return false;
+  if (now - lastClaim.at > SNATCH_MS || now < lastClaim.at) return false;
+  const [first] = await store(
+    [['SET', `${prefix}snatched:${lastClaim.at}`, '1', 'NX', 'PX', 2 * SNATCH_MS]],
+    { env },
+  );
+  if (first !== 'OK') return false;
+  await store(countCmds(prefix, by, 'stolen', 1, now), { env });
+  return true;
+}
+
+const scanPlayers = async (prefix, env) => {
+  const found = [];
+  let cursor = '0';
+  do {
+    const [[next, keys]] = await store([['SCAN', cursor, 'MATCH', `${prefix}p:*`, 'COUNT', 500]], {
+      env,
+    });
+    cursor = String(next);
+    found.push(...(keys || []));
+  } while (cursor !== '0');
+  return found;
+};
+
+/** All time from the players' records: [{ uid, n }] (stickers, shiny, stokes). */
+async function fromPlayers(prefix, stat, env) {
+  const found = await scanPlayers(prefix, env);
+  if (!found.length) return [];
+  const fields =
+    stat === 'stokes'
+      ? ['stokes', 'relights']
+      : STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
+  const rows = await store(
+    found.map((k) => ['HMGET', k, ...fields]),
+    { env },
+  );
+  return found.map((k, i) => ({
+    uid: k.slice(`${prefix}p:`.length),
+    n: (rows[i] || []).reduce((sum, v) => sum + (Number(v) || 0), 0),
+  }));
+}
+
+/**
+ * A leaderboard: { rows: [{ uid, name, n, place }] } with the top ten (ties share a place),
+ * names from the players' records.
+ */
+export async function leaderboard(prefix, { stat, range, now = Date.now(), env } = {}) {
+  if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
+  let all;
+  if (range === 'all' && stat !== 'stolen') {
+    all = await fromPlayers(prefix, stat, env);
+  } else {
+    const [flat] = await store(
+      [['ZREVRANGE', key(prefix, stat, range, periods(now)[range]), 0, TOP * 3, 'WITHSCORES']],
+      { env },
+    );
+    all = [];
+    for (let i = 0; i + 1 < (flat || []).length; i += 2)
+      all.push({ uid: flat[i], n: Number(flat[i + 1]) || 0 });
+  }
+  const top = all
+    .filter((r) => r.n > 0)
+    .sort((a, b) => b.n - a.n || a.uid.localeCompare(b.uid))
+    .slice(0, TOP);
+  const names = top.length
+    ? await store(
+        top.map((r) => ['HGET', `${prefix}p:${r.uid}`, 'name']),
+        { env },
+      )
+    : [];
+  let place = 0;
+  const rows = top.map((r, i) => {
+    if (i === 0 || r.n !== top[i - 1].n) place = i + 1;
+    return { ...r, name: names[i] || '?', place };
+  });
+  return { rows };
+}
+
+/** The leaderboards' keys (wipes clear them with what they count). */
+export const statKeyPattern = (prefix) => `${prefix}top:`;
+export const statOfKey = (prefix, k) =>
+  k.startsWith(`${prefix}top:`) ? k.slice(`${prefix}top:`.length).split(':')[0] : null;

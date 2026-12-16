@@ -481,26 +481,35 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 
 1. In WLO's server, give the bot these permissions in "🗨️・general": View Channel, Send
    Messages, Embed Links, Read Message History and Manage Messages (to pin the message).
-2. In that channel, an R5 or a Steward types `/lantern`. The bot posts the beacon with its buttons,
+2. In that channel, an R5 or a Steward types `/fire`. The bot posts the beacon with its buttons,
    icons only: 🔥 stoke, ✨ claim (while a sticker waits), 📖 my album, 🌐 the journal (the
    website) and 🔄 refresh, and pins it. That channel is now the game's: anyone there can type
-   `/lantern` to bring the message back to the bottom when it's buried (the old one is
-   deleted). Elsewhere, `/lantern` tells players where the game is; an R5 or Steward typing it
+   `/fire` to bring the message back to the bottom when it's buried (the old one is
+   deleted). Elsewhere, `/fire` tells players where the game is; an R5 or Steward typing it
    in another channel moves the game there. (Discord's own setting, Server Settings →
-   Integrations → the bot → `/lantern`, can also limit which channels show the command.)
+   Integrations → the bot → `/fire`, can also limit which channels show the command.)
    The message's colour says what to do: green, stoke it; orange, wait for the cooldown;
    charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change;
    **🔄 Refresh** under the message brings it up to date at once).
-3. Anyone can type `/lantern action:📖 My album` (or press 📖) to see their own
+3. Anyone can type `/fire action:📖 My album` (or press 📖) to see their own
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
-   `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
+   `/fire action:👤 My profile`) shows their card: level, title, stokes, stickers and
    their place in WLO. Both stay private unless the player presses **📣 Share**: the page
    or card they're looking at is then posted as a new message for everyone in that channel,
-   and their private copy disappears. A shared album keeps ◀ ▶ (no Profile, shop or coins),
-   and anyone can turn its pages; a shared card has no buttons. So the player chooses what to
-   show: their album, or their card.
-4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
+   and their private copy disappears. A shared album keeps ◀ ▶ and **Profile**, a shared card
+   **Album** (no shop, coins or Share), and anyone can press them to turn that message.
+   **`/stickers`** opens the same album; its **user** option shows someone else's, and turning
+   **hidden** off posts it for everyone (it's private unless turned off). Someone else's
+   album, or a public one, has their ◀ ▶ and Profile only.
+   **`/fire-stats`** posts the leaderboards (turn **hidden** on to see them privately): two
+   menus under it pick the stat (stickers found, Shiny found, stokes, stickers snatched) and
+   the time (today, this week, this month, all time; days, weeks from Monday and months follow
+   UTC). A sticker counts as snatched when someone else pressed Claim within a minute of its
+   claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
+   game's channel (Stewards anywhere), like the album.
+   (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
+4. To start again (after live tests, or when the numbers change), a Steward types `/fire`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
@@ -508,7 +517,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
-   Classic the rest of the year. A Steward can pick one instead with `/lantern action:🎨 Change
+   Classic the rest of the year. A Steward can pick one instead with `/fire action:🎨 Change
    the theme` or the Theme menu on `/lantern.html`; **Automatic** goes back to the dates.
    Wiping doesn't change it.
 
@@ -554,7 +563,7 @@ the player's browser to save from there.
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
 Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
-someone presses 🔄 or the next round starts. Stewards can start one with `/lantern action:sparks`.
+someone presses 🔄 or the next round starts. Stewards can start one with `/fire action:sparks`.
 
 **The countdown** under the game's message gives the clock time of the next stoke as well as
 "in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
@@ -562,12 +571,12 @@ always right; it has seconds, 14:32:05). "Updated" at the bottom says when the m
 last redrawn: while the fire burns that's at least every 5 minutes, or at once with 🔄, so "stoked
 … ago" and "goes cold in …" are never more than 5 minutes old either.
 
-**Coins:** players earn 🪙 from stokes (2), relights (3) and sparks caught (3), and can spend
+**Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
 rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
 `COINS` and `REROLL_COST` in `api/_lantern.js`.
 
-**The shop** (🛒 in the album, `/lantern action:🛒 The shop`, or on the page under the profile card; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
+**The shop** (🛒 in the album, `/fire action:🛒 The shop`, or on the page under the profile card; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
 upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
 Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
 level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,

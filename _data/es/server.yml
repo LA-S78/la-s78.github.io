@@ -441,8 +441,6 @@ bot_lantern:
   wlo_only: Mantén la linterna encendida se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
-  post_first_denied: 'El juego aún no ha comenzado: un R5 o un Steward debe iniciarlo con /lantern en su canal.'
-  use_channel: 'Mantén la linterna encendida se juega en {channel}: usa /lantern allí.'
   post_recent: 'El juego acaba de publicarse: {link}'
   posted: El mensaje del juego está ahora en este canal{pinned}. Cualquier mensaje anterior fue eliminado.
   posted_pinned: ", fijado"

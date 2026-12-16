@@ -11,7 +11,7 @@ There are two places to test:
   don't reach the test site, so test the page here.
 - **The live site and WLO's Discord.** The real game. Use it for what only Discord shows
   (the message, the buttons, the private replies), then wipe it before the start:
-  `/lantern action:🧹 Wipe the game and start again` (Stewards). To keep players' albums
+  `/fire action:🧹 Wipe the game and start again` (Stewards). To keep players' albums
   between tries, wipe only the beacon, or only the levels and XP.
 
 ## 1. The page, on the test site (you, as a Steward)
@@ -49,8 +49,8 @@ There are two places to test:
 
 Pick 3 to 5 players, ideally in different time zones.
 
-- [ ] An R5 or you posts the game in "🗨️・general": `/lantern`. It's pinned.
-- [ ] A player types `/lantern` there: the message moves to the bottom. In another channel,
+- [ ] An R5 or you posts the game in "🗨️・general": `/fire`. It's pinned.
+- [ ] A player types `/fire` there: the message moves to the bottom. In another channel,
       they're told where the game is.
 - [ ] Does the brazier move in the Discord message, or is it a still picture? (Discord shows
       animated WebP in some places, not all.) Note it for L4.
@@ -79,7 +79,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Odds & ends:** Brick is on the last leaf (moss green, "Not players…"), after Guests
       from afar, in both sort orders; its view says "Odds & ends · Rare" with no rank; in the
       Discord book it has the last, green spread; a claim of Brick says 🎲.
-- [ ] **Spark round:** a Steward runs `/lantern action:✨ Start a spark round now`. The
+- [ ] **Spark round:** a Steward runs `/fire action:✨ Start a spark round now`. The
       game's message becomes the round for 30 seconds: the beacon's picture with five
       coloured lanterns and sparks rising, and 🔴 🟠 🟡 🟢 🔵 buttons. Presses get no reply.
       Two players race for the same spark; pressing every button at once catches nothing.
@@ -96,7 +96,7 @@ Pick 3 to 5 players, ideally in different time zones.
       as its own choice; choosing one swaps it for another sticker of the same rarity (maybe
       one you have) and takes its cost. A Shiny copy gives a Shiny. With too few coins, it says
       how many the cheapest needs.
-- [ ] **The shop:** 🛒 **Shop** in the album (or `/lantern action:🛒 The shop`) shows your
+- [ ] **The shop:** 🛒 **Shop** in the album (or `/fire action:🛒 The shop`) shows your
       coins, the Hearth's three upgrades with their levels and progress, and the boosters.
       Give 10 🪙 to an upgrade: the shop comes back saying so, with its new level (the game's
       message doesn't list the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
@@ -106,18 +106,28 @@ Pick 3 to 5 players, ideally in different time zones.
       upgrade and buy a booster: the shop says so beneath it and the coins go down. Open a
       sticker you have twice: **Reroll a copy** trades it and shows the new sticker.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
-      (New Year on 31 December and 1 January). A Steward tries `/lantern action:🎨 Change the
+      (New Year on 31 December and 1 January). A Steward tries `/fire action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages
       at their next check); **Automatic** goes back to the date. Players see no Theme menu.
-- [ ] **Profile** (under the book) and `/lantern action:👤 My profile`: your Discord picture,
+- [ ] **Profile** (under the book) and `/fire action:👤 My profile`: your Discord picture,
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **📣 Share** (under the book, on its own row, and next to Album on the card): the
       spread or card you were looking at appears for everyone in the channel as a new message
       (not a reply), and your private copy disappears. Others see your name in its title. A
-      shared album has only ◀ ▶ (no Profile, Shop or coins), and anyone pressing them turns
-      the shared message itself, still your album. A shared card has no buttons.
-- [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
+      shared album has ◀ ▶ and Profile, a shared card Album (no Shop, Share or coins), and
+      anyone pressing them turns the shared message itself, still your album or card, with
+      your Discord picture on the card.
+- [ ] **`/stickers`** in the game's channel: your album, privately (with Reroll, Shop,
+      Share). With **user**: theirs, privately, with their ◀ ▶ and Profile. With **hidden:
+      False**: posted for everyone, and anyone can turn it. In another channel it points you to
+      the game's (Stewards: works anywhere). A bot as **user** is refused.
+- [ ] **`/fire-stats`**: the week's most stickers found, for everyone (with **hidden: True**,
+      only you). Both menus redraw it: each stat and each time range. Claim a sticker and have
+      someone else press Claim on the same one within a minute: "Most stickers snatched" shows
+      you with 1. Stokes show under "Most stokes" for today, the week and the month.
+- [ ] `/lantern` is gone from Discord's command list; `/fire` does everything it did.
+- [ ] **📖** (My album) and `/fire action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.
 - [ ] **Spark rounds on the page:** a Steward presses the test panel's **Start a spark round**

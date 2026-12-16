@@ -23,7 +23,12 @@ import {
 import { handleAscensionButton } from './_bot_ascension.js';
 import { handleGarrisonButton } from './_bot_garrison.js';
 import { handleCaravanCommand } from './_bot_caravan.js';
-import { handleLanternButton, handleLanternCommand } from './_bot_lantern.js';
+import {
+  handleFireStatsCommand,
+  handleLanternButton,
+  handleLanternCommand,
+  handleStickersCommand,
+} from './_bot_lantern.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -40,7 +45,10 @@ const COMMANDS = {
   rewards: handleRewardsCommand,
   rank: handleRankCommand,
   devupdate: handleDevUpdateCommand,
-  lantern: handleLanternCommand,
+  // Keep the Lantern Lit (/lantern until 2026-12-16)
+  fire: handleLanternCommand,
+  stickers: handleStickersCommand,
+  'fire-stats': handleFireStatsCommand,
 };
 
 /** Buttons by custom_id prefix, checked in this order; anything else is a proposal review. */
