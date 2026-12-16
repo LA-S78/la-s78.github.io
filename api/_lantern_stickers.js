@@ -118,7 +118,7 @@ export const STICKERS = [
   { id: 'eusthace', name: 'Eusthace', player: 'Eusthace', rank: 'R2', rarity: 'common', image: true },
   { id: 'jt', name: 'JT', player: 'JTwoArch585', rank: 'R3', rarity: 'rare', image: true },
   { id: 'fior', name: 'Fior', player: 'Fior', rank: 'R1', rarity: 'common', image: true },
-  { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true },
+  { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true, shinyFx: true },
   { id: 'boofa', name: 'Boofa', player: 'BoffArches', rank: 'R3', rarity: 'uncommon', image: true },
   // Added 2026-12-16 (owner); in-game names confirmed by the owner
   { id: 'mercy', name: 'Mercy', player: 'Mėrcy', rank: 'R3', rarity: 'rare', image: true },
