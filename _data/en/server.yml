@@ -486,7 +486,6 @@ bot_lantern:
   reroll_done: "🎲 You traded a **{old}** for **{name}** ({rarity})! +{xp} XP · 🪙 {coins} left."
   reroll_was_dupe: "(You had this one already: it counts as a duplicate.)"
   reroll_gone: "You don't have a spare **{name}** any more."
-  hearth_line: "🔥 **The Hearth:** {list}"
   hearth_bellows: "Bellows"
   hearth_reserve: "Oil Reserve"
   hearth_lucky: "Lucky Embers"

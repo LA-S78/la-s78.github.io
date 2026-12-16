@@ -460,7 +460,6 @@ bot_lantern:
   reroll_done: "🎲 Вы обменяли **{old}** на **{name}** ({rarity})! +{xp} ОП · осталось 🪙 {coins}."
   reroll_was_dupe: "(У вас уже была эта наклейка: она считается дубликатом.)"
   reroll_gone: У вас больше нет запасной **{name}**.
-  hearth_line: "🔥 **Очаг:** {list}"
   hearth_bellows: Меха
   hearth_reserve: Запас масла
   hearth_lucky: Счастливые угли

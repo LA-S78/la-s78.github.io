@@ -457,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · 🪙 {coins} kaldı."
   reroll_was_dupe: "(Bundan zaten vardı: kopya olarak sayılır.)"
   reroll_gone: Artık yedek **{name}** çıkartman yok.
-  hearth_line: "🔥 **Ocak:** {list}"
   hearth_bellows: Körük
   hearth_reserve: Yakıt Deposu
   hearth_lucky: Şanslı Közler

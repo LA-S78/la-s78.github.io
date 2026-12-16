@@ -496,8 +496,10 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
    `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
    their place in WLO. Both stay private unless the player presses **📣 Share**: the page
-   or card they're looking at is then posted for everyone in that channel (without
-   buttons), and their private copy disappears.
+   or card they're looking at is then posted as a new message for everyone in that channel,
+   and their private copy disappears. The shared album keeps ◀ ▶ and Profile (the card,
+   Album), with no shop or coins: the sharer's presses turn the shared message, anyone
+   else's open their own private copy of that player's album to look through.
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
@@ -568,8 +570,8 @@ rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers
 upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
 Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
 level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,
-boosters and prices are at the top of `api/_lantern_shop.js`. The game's message lists the
-Hearth's levels once one is built. "Wipe the game" resets the Hearth; "Wipe everyone's levels
+boosters and prices are at the top of `api/_lantern_shop.js`. The Hearth's levels are shown
+in the shop (not on the game's message, to keep it short). "Wipe the game" resets the Hearth; "Wipe everyone's levels
 and XP" ends boosters but keeps the Hearth.
 
 The numbers (chance, gap, XP, Shiny

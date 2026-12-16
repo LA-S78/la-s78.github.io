@@ -457,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Hai scambiato un **{old}** per un **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimaste."
   reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"
   reroll_gone: Non hai più un **{name}** di scorta.
-  hearth_line: "🔥 **Il Focolare:** {list}"
   hearth_bellows: Mantice
   hearth_reserve: Riserva d'olio
   hearth_lucky: Braci Fortunate

@@ -422,10 +422,20 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     stokes: Number(h.stokes) || 0,
     relights: Number(h.relights) || 0,
     coins: Number(h.coins) || 0,
+    // Their name in the game and Discord picture (saved when they share their card), for
+    // others looking at a shared album or card
+    name: h.name || '',
+    avatar: h.avatar || '',
     // The shop (step S3b): coins given to the Hearth, and an Ember Market booster burning
     given: Number(h.given) || 0,
     boost: boostOf(h),
   };
+}
+
+/** Keeps a player's Discord picture (a cdn.discordapp.com address) for their shared card. */
+export async function savePlayerAvatar(uid, url, { env = process.env } = {}) {
+  if (!/^https:\/\/cdn\.discordapp\.com\//.test(String(url || ''))) return;
+  await store([['HSET', keys(env, uid).player, 'avatar', String(url).slice(0, 200)]], { env });
 }
 
 /**

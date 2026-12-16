@@ -457,7 +457,6 @@ bot_lantern:
   reroll_done: "🎲 Cambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Ya tenías esta: cuenta como un duplicado.)"
   reroll_gone: Ya no tienes una **{name}** de repuesto.
-  hearth_line: "🔥 **El Hogar:** {list}"
   hearth_bellows: Fuelles
   hearth_reserve: Reserva de aceite
   hearth_lucky: Brasas de la suerte

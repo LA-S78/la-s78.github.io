@@ -24,7 +24,7 @@
 import { InteractionResponseType } from 'discord-interactions';
 import { resolveActorName, resolveUserId, sendEphemeralMessage } from './_bot_common.js';
 import { resolveMemberAllianceContext } from './_bot_roles.js';
-import { sendMessage } from './_discord_send.js';
+import { sendForm, sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
@@ -66,6 +66,7 @@ import {
   readBeacon,
   wildDrop,
   readPlayer,
+  savePlayerAvatar,
   readPost,
   readShown,
   readTheme,
@@ -164,15 +165,7 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
     );
   else if (cold) lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
   else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
-  // The Hearth's upgrades (step S3b), once one is built
-  const built = HEARTH.filter((u) => hearth[u.id] > 0);
-  if (built.length) {
-    lines.push(
-      say('bot_lantern.hearth_line', {
-        list: built.map((u) => `${u.emoji} ${upgradeName(u.id)} ${hearth[u.id]}`).join(' · '),
-      }),
-    );
-  }
+  // (The Hearth's upgrades aren't listed here (owner, 2026-12-16): they're in the shop)
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
     status.push(
@@ -361,7 +354,8 @@ function refusal(ctx) {
 }
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
-// lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile ---
+// lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
+// lantern:view:<owner>:book:<spread> | lantern:view:<owner>:profile ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -392,6 +386,7 @@ export async function handleLanternButton(ctx) {
       const spread = Number.parseInt(at, 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, share: true });
     }
+    if (action === 'view') return await doView(ctx, { uid, site, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -833,7 +828,7 @@ async function doBuy(ctx, { uid }) {
 }
 
 /** The album's heading: level, XP, stickers held and Shiny. */
-function albumEmbed(p, name, have, shiny) {
+function albumEmbed(p, name, have, shiny, { open = false } = {}) {
   return {
     title: say('bot_lantern.album_title', {
       name,
@@ -850,7 +845,8 @@ function albumEmbed(p, name, have, shiny) {
         total: STICKERS.length,
         shiny,
       }),
-      say('bot_lantern.album_coins', { coins: p.coins }),
+      // (a player's coins stay theirs: not on a shared album)
+      ...(open ? [] : [say('bot_lantern.album_coins', { coins: p.coins })]),
       ...(have ? [] : ['', say('bot_lantern.album_empty')]),
     ].join('\n'),
   };
@@ -908,21 +904,27 @@ const shareButton = (target) => ({
  * a row of its own (a row holds five), Share for the spread shown.
  */
 function bookButtons(spread, total, opts = {}) {
+  if (opts.owner) return bookRow(spread, total, opts);
   return [
     ...bookRow(spread, total, opts),
     { type: 1, components: [shareButton(`book:${spread}`)] },
   ];
 }
 
-function bookRow(spread, total, { reroll: canReroll = false } = {}) {
+/**
+ * The book's row. `owner`: a shared album (or a look at one): ◀ ▶ and Profile turn that
+ * player's album (lantern:view:<owner>:…), with no Reroll, Shop or Share.
+ */
+function bookRow(spread, total, { reroll: canReroll = false, owner = null } = {}) {
+  const pre = owner ? `lantern:view:${owner}:` : 'lantern:';
   const profile = {
     type: 2,
     style: 2,
-    custom_id: 'lantern:profile:turn',
+    custom_id: owner ? `${pre}profile` : 'lantern:profile:turn',
     emoji: { name: '👤' },
     label: say('bot_lantern.btn_profile'),
   };
-  const extra = [...(canReroll ? [rerollButton()] : []), shopButton()];
+  const extra = owner ? [] : [...(canReroll ? [rerollButton()] : []), shopButton()];
   if (total <= 1) return [{ type: 1, components: [profile, ...extra] }];
   return [
     {
@@ -931,7 +933,7 @@ function bookRow(spread, total, { reroll: canReroll = false } = {}) {
         {
           type: 2,
           style: 2,
-          custom_id: `lantern:book:${spread - 1}`,
+          custom_id: `${pre}book:${spread - 1}`,
           emoji: { name: '◀️' },
           label: say('bot_lantern.btn_book_prev'),
           disabled: spread <= 0,
@@ -939,7 +941,7 @@ function bookRow(spread, total, { reroll: canReroll = false } = {}) {
         {
           type: 2,
           style: 2,
-          custom_id: `lantern:book:${spread + 1}`,
+          custom_id: `${pre}book:${spread + 1}`,
           emoji: { name: '▶️' },
           label: say('bot_lantern.btn_book_next'),
           disabled: spread >= total - 1,
@@ -1009,13 +1011,15 @@ async function pictureAnswer(ctx, { turn, share, text, draw, what }) {
 
 /**
  * Share (owner, 2026-12-16: "private by default, but shareable"): the picture drawn again and
- * posted as a public follow-up in the channel, without buttons (they would show the presser's
- * own album), then the private message pressed is deleted. Nothing is shown until it's drawn
- * (Discord is told the press was handled). Without waitUntil, the text version, publicly.
+ * posted in the channel as a message of its own (owner: not a reply to the private one, which
+ * is deleted), with the sharer's ◀ ▶ / Profile / Album buttons (lantern:view:…: anyone can
+ * look through it; see doView). If the bot can't post in that channel, it goes as a public
+ * follow-up instead. Nothing is shown until it's drawn (Discord is told the press was
+ * handled). Without waitUntil, the text version, publicly.
  */
 async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
   const { res, interaction } = ctx;
-  const bare = (data) => ({ ...data, components: [], flags: 0 });
+  const bare = (data) => ({ ...data, flags: 0, allowed_mentions: { parse: [] } });
   if (!waitUntil) {
     return res.status(200).json({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
@@ -1025,26 +1029,45 @@ async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
   const hook = `${API}/webhooks/${interaction.application_id}/${interaction.token}`;
   waitUntil(
     (async () => {
-      let body = null;
+      let drawn = null;
       try {
-        const { payload, webp, filename } = await draw();
-        body = new FormData();
+        drawn = await draw();
+      } catch (err) {
+        console.error(`Lantern shared ${what} not drawn:`, err);
+      }
+      // (a new FormData for each try: a sent one can't be sent again)
+      const form = () => {
+        const { payload, webp, filename } = drawn;
+        const body = new FormData();
         body.append(
           'payload_json',
           JSON.stringify({ ...bare(payload), attachments: [{ id: 0, filename }] }),
         );
         body.append('files[0]', new Blob([webp], { type: 'image/webp' }), filename);
-      } catch (err) {
-        console.error(`Lantern shared ${what} not drawn:`, err);
-      }
+        return body;
+      };
       try {
-        const r = body
-          ? await fetch(hook, { method: 'POST', body })
-          : await fetch(hook, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(bare(text())),
-            });
+        const channel = interaction.channel_id;
+        let r = null;
+        if (channel) {
+          r = await (drawn ? sendForm(channel, form()) : sendMessage(channel, bare(text()))).catch(
+            (err) => {
+              console.warn(`Lantern shared ${what}: not posted in the channel:`, err.message);
+              return null;
+            },
+          );
+          if (r && !r.ok)
+            console.warn(`Lantern shared ${what}: not posted in the channel:`, r.status);
+        }
+        if (!r?.ok) {
+          r = drawn
+            ? await fetch(hook, { method: 'POST', body: form() })
+            : await fetch(hook, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(bare(text())),
+              });
+        }
         if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
         // Shared: the private copy goes (if it can't, it stays; nothing is lost)
         const gone = await fetch(`${hook}/messages/@original`, { method: 'DELETE' });
@@ -1065,12 +1088,14 @@ async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
 async function showAlbum(
   ctx,
   { uid, name, site },
-  { spread = 0, turn = false, share = false } = {},
+  { spread = 0, turn = false, share = false, view = false } = {},
 ) {
   const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
-  const embed = albumEmbed(p, name, have, shiny);
+  // Shared, or a look at a shared one: the sharer's ◀ ▶ / Profile only (no coins, no shop)
+  const open = share || view;
+  const embed = albumEmbed(p, name, have, shiny, { open });
   return pictureAnswer(ctx, {
     turn,
     share,
@@ -1115,7 +1140,10 @@ async function showAlbum(
               },
             },
           ],
-          components: bookButtons(out.spread, out.total, { reroll: duplicates(p).length > 0 }),
+          components: bookButtons(out.spread, out.total, {
+            reroll: duplicates(p).length > 0,
+            owner: open ? uid : null,
+          }),
         },
       };
     },
@@ -1142,27 +1170,28 @@ export function avatarUrl(interaction) {
  * player's Discord picture, name and title, their stokes, relights, stickers and Shiny, and
  * their place in WLO by XP. Album goes back to the book. As text where it can't be drawn.
  */
-async function showProfile(ctx, { uid, name, site }, { turn = false, share = false } = {}) {
+async function showProfile(
+  ctx,
+  { uid, name, site },
+  { turn = false, share = false, view = false, self = true } = {},
+) {
   const [p, place] = await Promise.all([readPlayer(uid), xpPlace(uid)]);
+  const open = share || view;
+  // Their own Discord picture; on someone else's shared card, the one saved when they shared
+  const picture = self ? avatarUrl(ctx.interaction) : p.avatar || null;
+  if (share && picture) await savePlayerAvatar(uid, picture).catch(() => null);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   const player = { ...p, have, total: STICKERS.length, shiny };
   const heading = say('bot_lantern.profile_heading', { name, tag: LANTERN_SET.alliance });
-  const buttonsRow = [
-    {
-      type: 1,
-      components: [
-        {
-          type: 2,
-          style: 2,
-          custom_id: 'lantern:book:0',
-          emoji: { name: '📖' },
-          label: say('bot_lantern.btn_album_short'),
-        },
-        shareButton('profile'),
-      ],
-    },
-  ];
+  const album = {
+    type: 2,
+    style: 2,
+    custom_id: open ? `lantern:view:${uid}:book:0` : 'lantern:book:0',
+    emoji: { name: '📖' },
+    label: say('bot_lantern.btn_album_short'),
+  };
+  const buttonsRow = [{ type: 1, components: open ? [album] : [album, shareButton('profile')] }];
   return pictureAnswer(ctx, {
     turn,
     share,
@@ -1193,7 +1222,7 @@ async function showProfile(ctx, { uid, name, site }, { turn = false, share = fal
       const out = await profileImage({
         player,
         name,
-        avatarUrl: avatarUrl(ctx.interaction),
+        avatarUrl: picture,
         place,
         site,
         say,
@@ -1208,6 +1237,27 @@ async function showProfile(ctx, { uid, name, site }, { turn = false, share = fal
       };
     },
   });
+}
+
+/**
+ * ◀ ▶ / Profile / Album under a shared album or card (lantern:view:<owner>:book:<n> |
+ * :profile). The sharer turns their shared message in place; anyone else gets their own
+ * private copy to look through (its buttons then turn that copy).
+ */
+async function doView(ctx, { uid, site, customId }) {
+  const [, , owner, what, at] = customId.split(':');
+  if (!/^\d{1,25}$/.test(owner || ''))
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const self = owner === uid;
+  const p = await readPlayer(owner);
+  const name = p.name || '?';
+  const privateCopy = (Number(ctx.interaction?.message?.flags) & 64) === 64;
+  const turn = self || privateCopy;
+  if (what === 'profile') {
+    return showProfile(ctx, { uid: owner, name, site }, { turn, view: true, self });
+  }
+  const spread = Number.parseInt(at, 10) || 0;
+  return showAlbum(ctx, { uid: owner, name, site }, { spread, turn, view: true });
 }
 
 // --- /lantern [action: album | wipe…] ---

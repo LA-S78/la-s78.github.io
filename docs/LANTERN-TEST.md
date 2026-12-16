@@ -97,8 +97,8 @@ Pick 3 to 5 players, ideally in different time zones.
       how many the cheapest needs.
 - [ ] **The shop:** 🛒 **Shop** in the album (or `/lantern action:🛒 The shop`) shows your
       coins, the Hearth's three upgrades with their levels and progress, and the boosters.
-      Give 10 🪙 to an upgrade: the shop comes back saying so (and when a level is reached,
-      the game's message lists the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
+      Give 10 🪙 to an upgrade: the shop comes back saying so, with its new level (the game's
+      message doesn't list the Hearth). Buy ⚡ Kindle: your next stoke says "XP ×1.5 from
       your booster"; the shop won't sell another until it ends.
 - [ ] **The shop on the page:** on `/lantern.html` (and in the Activity), the profile card
       shows your coins; the shop under it lists the Hearth and the boosters. Give 10 to an
@@ -112,8 +112,10 @@ Pick 3 to 5 players, ideally in different time zones.
       name, level title, XP bar, stokes and relights (counted from this update on), stickers,
       Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **📣 Share** (under the book, on its own row, and next to Album on the card): the
-      spread or card you were looking at appears for everyone in the channel, with no
-      buttons, and your private copy disappears. Others see your name in its title.
+      spread or card you were looking at appears for everyone in the channel as a new message
+      (not a reply), and your private copy disappears. Others see your name in its title. It
+      has ◀ ▶ and Profile (the card: Album), no Shop, no coins. Your presses turn the shared
+      message; someone else's open a private copy of *your* album (your picture on the card).
 - [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.
