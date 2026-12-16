@@ -94,6 +94,7 @@ export const STICKERS = [
   { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true },
   // A guest from another server (owner, 2026-12-15): on "Guests from afar"
   { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true },
+  { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
   { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'kisejiji', name: 'Kisejiji', player: 'SantaHeeHee', rank: 'R3', rarity: 'uncommon', image: true },
