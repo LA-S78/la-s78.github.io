@@ -109,17 +109,17 @@ export const STICKERS = [
   { id: 'grimm', name: 'GRiMM', player: 'GRiMM', rank: 'R3', rarity: 'epic', image: true },
   { id: 'reapertfw', name: 'Reapertfw', player: 'Reapertfw2', rank: 'R2', rarity: 'uncommon', image: true },
   { id: 'bonjourwarrior', name: 'BonjourWarrior', player: 'bonjourwarriorArch', rank: 'R3', rarity: 'common', image: true },
-  // Added 2026-12-16 (owner). MattheS, Boofa and JT matched to the nearest WLO names, Brooke not found yet
+  // Added 2026-12-16 (owner); in-game names confirmed by the owner
   { id: 'trickee', name: 'Trickee', player: 'Trickee', rank: 'R3', rarity: 'rare', image: true },
   { id: 'tweetz', name: 'Tweetz', player: 'TweetzZzz', rank: 'R3', rarity: 'common', image: true },
-  { id: 'brooke', name: 'Brooke', player: 'Brooke', rank: 'R3', rarity: 'common', image: true },
+  { id: 'brooke', name: 'Brooke', player: 'Br00k3', rank: 'R2', rarity: 'common', image: true },
   { id: 'grannys', name: 'Grannys', player: 'Grannys', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'darkode', name: 'DarkOde', player: 'DarkOde4Arch', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'eusthace', name: 'Eusthace', player: 'Eusthace', rank: 'R2', rarity: 'common', image: true },
   { id: 'jt', name: 'JT', player: 'JTwoArch585', rank: 'R3', rarity: 'rare', image: true },
   { id: 'fior', name: 'Fior', player: 'Fior', rank: 'R1', rarity: 'common', image: true },
   { id: 'matthes', name: 'MattheS', player: '•ArchaittheS•', rank: 'R3', rarity: 'common', image: true },
-  { id: 'boofa', name: 'Boofa', player: 'BoffArches', rank: 'R3', rarity: 'common', image: true },
+  { id: 'boofa', name: 'Boofa', player: 'BoffArches', rank: 'R3', rarity: 'uncommon', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
