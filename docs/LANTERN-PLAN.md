@@ -49,7 +49,7 @@ it). The owner also chose **rarity from might** and **rank as the sticker's type
 | Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
 | Oil burns down | full to cold in 12 hours (20 cooldowns if that's longer, which no level is now) | Lasts a night; with cooldowns this short, it was tied to the cooldown until 2026-12-16 and went cold in 20 minutes at level 1 |
 | Beacon level | level *n* → *n*+1 takes 3 × (2*n*+3) stokes (15, 21, 27…), up to level 30 | Level 15 after 756 stokes, level 30 after 2,871; with steady play about 5 minutes a stoke after a week, 9 after two, 14 after a month (owner, 2026-12-16: was 2*n*+3) |
-| Drop chance | 50% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15%: with today's cooldowns (15 minutes at most), 15% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same |
+| Drop chance | 100% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 30%: with today's cooldowns (15 minutes at most), 30% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same; doubled on 2026-12-16 (owner: "still trying to find the sweet spot"; was 50% and at least 15%) |
 | Stickers falling on their own | 30% at each 5-minute check while the fire burns, if none is waiting (owner, 2026-12-16) | Something to come back for between stokes; unclaimed, the next ones are lost on purpose |
 | Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
 | Rarity | from might, worked out once a day (below) | Owner |
@@ -66,14 +66,14 @@ cooldown, so it went cold in 20 cooldowns.) Since one player can't stoke twice i
 
 | Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
 |---|---|---|---|---|---|
-| 1 | 1 min | 20 min | 0 | 15% | 5 |
-| 5 | 2 min | 42 min | 32 | 15% | 5 |
-| 10 | 5.5 min | 1.8 h | 117 | 15% | 5 |
-| 15 | 14 min | 4.7 h | 252 | 15% | 5 |
-| 20 | 36 min | 12 h | 437 | 15% | 6 |
-| 25 | 1.6 h | 31 h | 672 | 19% | 16 |
-| 28 | 2.7 h | 55 h | 837 | 34% | 27 |
-| 30 (top) | 4 h | 80 h | 957 | 50% | 40 |
+| 1 | 1 min | 20 min | 0 | 30% | 5 |
+| 5 | 2 min | 42 min | 32 | 30% | 5 |
+| 10 | 5.5 min | 1.8 h | 117 | 30% | 5 |
+| 15 | 14 min | 4.7 h | 252 | 30% | 5 |
+| 20 | 36 min | 12 h | 437 | 30% | 6 |
+| 25 | 1.6 h | 31 h | 672 | 38% | 16 |
+| 28 | 2.7 h | 55 h | 837 | 68% | 27 |
+| 30 (top) | 4 h | 80 h | 957 | 100% | 40 |
 
 ### Rarity from might, rank as type
 

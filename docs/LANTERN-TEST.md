@@ -113,9 +113,9 @@ Pick 3 to 5 players, ideally in different time zones.
       Shiny and your place in WLO. **Album** goes back to the book.
 - [ ] **📣 Share** (under the book, on its own row, and next to Album on the card): the
       spread or card you were looking at appears for everyone in the channel as a new message
-      (not a reply), and your private copy disappears. Others see your name in its title. It
-      has ◀ ▶ and Profile (the card: Album), no Shop, no coins. Your presses turn the shared
-      message; someone else's open a private copy of *your* album (your picture on the card).
+      (not a reply), and your private copy disappears. Others see your name in its title. A
+      shared album has only ◀ ▶ (no Profile, Shop or coins), and anyone pressing them turns
+      the shared message itself, still your album. A shared card has no buttons.
 - [ ] **📖** (My album) and `/lantern action:📖 My album` show each player their own stickers,
       as a picture of the field journal (a "thinking…" moment first). ◀ ▶ turn the pages
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.

@@ -118,7 +118,8 @@ export function beaconLevel(stokes) {
 
 /** How much of 4 hours this level's cooldown is (drops and stoke XP follow it). */
 const share = (level) => cooldownMs(level) / REWARD_SCALE;
-export const dropChance = (level) => Math.max(0.15, 0.5 * share(level));
+// Doubled (owner, 2026-12-16: "still trying to find the sweet spot"): was max(15%, 50% × share)
+export const dropChance = (level) => Math.min(1, Math.max(0.3, share(level)));
 export const stokeXp = (level) => Math.max(5, Math.round(40 * share(level)));
 export const RELIGHT_XP = 25;
 /** The chance of a sticker falling on its own at each 5-minute check (owner, 2026-12-16). */
@@ -422,20 +423,12 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     stokes: Number(h.stokes) || 0,
     relights: Number(h.relights) || 0,
     coins: Number(h.coins) || 0,
-    // Their name in the game and Discord picture (saved when they share their card), for
-    // others looking at a shared album or card
+    // Their name in the game, for others turning their shared album
     name: h.name || '',
-    avatar: h.avatar || '',
     // The shop (step S3b): coins given to the Hearth, and an Ember Market booster burning
     given: Number(h.given) || 0,
     boost: boostOf(h),
   };
-}
-
-/** Keeps a player's Discord picture (a cdn.discordapp.com address) for their shared card. */
-export async function savePlayerAvatar(uid, url, { env = process.env } = {}) {
-  if (!/^https:\/\/cdn\.discordapp\.com\//.test(String(url || ''))) return;
-  await store([['HSET', keys(env, uid).player, 'avatar', String(url).slice(0, 200)]], { env });
 }
 
 /**

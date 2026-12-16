@@ -497,9 +497,9 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
    their place in WLO. Both stay private unless the player presses **📣 Share**: the page
    or card they're looking at is then posted as a new message for everyone in that channel,
-   and their private copy disappears. The shared album keeps ◀ ▶ and Profile (the card,
-   Album), with no shop or coins: the sharer's presses turn the shared message, anyone
-   else's open their own private copy of that player's album to look through.
+   and their private copy disappears. A shared album keeps ◀ ▶ (no Profile, shop or coins),
+   and anyone can turn its pages; a shared card has no buttons. So the player chooses what to
+   show: their album, or their card.
 4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
    with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),

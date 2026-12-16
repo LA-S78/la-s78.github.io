@@ -66,7 +66,6 @@ import {
   readBeacon,
   wildDrop,
   readPlayer,
-  savePlayerAvatar,
   readPost,
   readShown,
   readTheme,
@@ -355,7 +354,7 @@ function refusal(ctx) {
 
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
 // lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
-// lantern:view:<owner>:book:<spread> | lantern:view:<owner>:profile ---
+// lantern:view:<owner>:book:<spread> ---
 
 export async function handleLanternButton(ctx) {
   const { res, interaction, custom_id } = ctx;
@@ -386,7 +385,7 @@ export async function handleLanternButton(ctx) {
       const spread = Number.parseInt(at, 10) || 0;
       return await showAlbum(ctx, { uid, name, site }, { spread, share: true });
     }
-    if (action === 'view') return await doView(ctx, { uid, site, customId: custom_id });
+    if (action === 'view') return await doView(ctx, { site, customId: custom_id });
     if (action === 'book') {
       // ◀ ▶ in the album: the same private message, turned to another spread
       const spread = Number.parseInt(custom_id.split(':')[2], 10) || 0;
@@ -920,12 +919,15 @@ function bookRow(spread, total, { reroll: canReroll = false, owner = null } = {}
   const profile = {
     type: 2,
     style: 2,
-    custom_id: owner ? `${pre}profile` : 'lantern:profile:turn',
+    custom_id: 'lantern:profile:turn',
     emoji: { name: '👤' },
     label: say('bot_lantern.btn_profile'),
   };
+  // A shared album: ◀ ▶ only (owner, 2026-12-16: the sharer shares the album or the card,
+  // not both)
   const extra = owner ? [] : [...(canReroll ? [rerollButton()] : []), shopButton()];
-  if (total <= 1) return [{ type: 1, components: [profile, ...extra] }];
+  const mine = owner ? [] : [profile];
+  if (total <= 1) return owner ? [] : [{ type: 1, components: [...mine, ...extra] }];
   return [
     {
       type: 1,
@@ -946,7 +948,7 @@ function bookRow(spread, total, { reroll: canReroll = false, owner = null } = {}
           label: say('bot_lantern.btn_book_next'),
           disabled: spread >= total - 1,
         },
-        profile,
+        ...mine,
         ...extra,
       ],
     },
@@ -1012,8 +1014,8 @@ async function pictureAnswer(ctx, { turn, share, text, draw, what }) {
 /**
  * Share (owner, 2026-12-16: "private by default, but shareable"): the picture drawn again and
  * posted in the channel as a message of its own (owner: not a reply to the private one, which
- * is deleted), with the sharer's ◀ ▶ / Profile / Album buttons (lantern:view:…: anyone can
- * look through it; see doView). If the bot can't post in that channel, it goes as a public
+ * is deleted). A shared album keeps ◀ ▶ (lantern:view:…: anyone turns it; see doView); a
+ * shared card has no buttons. If the bot can't post in that channel, it goes as a public
  * follow-up instead. Nothing is shown until it's drawn (Discord is told the press was
  * handled). Without waitUntil, the text version, publicly.
  */
@@ -1170,16 +1172,8 @@ export function avatarUrl(interaction) {
  * player's Discord picture, name and title, their stokes, relights, stickers and Shiny, and
  * their place in WLO by XP. Album goes back to the book. As text where it can't be drawn.
  */
-async function showProfile(
-  ctx,
-  { uid, name, site },
-  { turn = false, share = false, view = false, self = true } = {},
-) {
+async function showProfile(ctx, { uid, name, site }, { turn = false, share = false } = {}) {
   const [p, place] = await Promise.all([readPlayer(uid), xpPlace(uid)]);
-  const open = share || view;
-  // Their own Discord picture; on someone else's shared card, the one saved when they shared
-  const picture = self ? avatarUrl(ctx.interaction) : p.avatar || null;
-  if (share && picture) await savePlayerAvatar(uid, picture).catch(() => null);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
   const player = { ...p, have, total: STICKERS.length, shiny };
@@ -1187,11 +1181,12 @@ async function showProfile(
   const album = {
     type: 2,
     style: 2,
-    custom_id: open ? `lantern:view:${uid}:book:0` : 'lantern:book:0',
+    custom_id: 'lantern:book:0',
     emoji: { name: '📖' },
     label: say('bot_lantern.btn_album_short'),
   };
-  const buttonsRow = [{ type: 1, components: open ? [album] : [album, shareButton('profile')] }];
+  // A shared card has no buttons (owner, 2026-12-16): the sharer shares the card, not their album
+  const buttonsRow = share ? [] : [{ type: 1, components: [album, shareButton('profile')] }];
   return pictureAnswer(ctx, {
     turn,
     share,
@@ -1222,7 +1217,7 @@ async function showProfile(
       const out = await profileImage({
         player,
         name,
-        avatarUrl: picture,
+        avatarUrl: avatarUrl(ctx.interaction),
         place,
         site,
         say,
@@ -1240,24 +1235,17 @@ async function showProfile(
 }
 
 /**
- * ◀ ▶ / Profile / Album under a shared album or card (lantern:view:<owner>:book:<n> |
- * :profile). The sharer turns their shared message in place; anyone else gets their own
- * private copy to look through (its buttons then turn that copy).
+ * ◀ ▶ under a shared album (lantern:view:<owner>:book:<n>): anyone turns the shared message
+ * itself (owner, 2026-12-16: "everyone can flip through the shared copy's pages").
  */
-async function doView(ctx, { uid, site, customId }) {
+async function doView(ctx, { site, customId }) {
   const [, , owner, what, at] = customId.split(':');
   if (!/^\d{1,25}$/.test(owner || ''))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
-  const self = owner === uid;
-  const p = await readPlayer(owner);
-  const name = p.name || '?';
-  const privateCopy = (Number(ctx.interaction?.message?.flags) & 64) === 64;
-  const turn = self || privateCopy;
-  if (what === 'profile') {
-    return showProfile(ctx, { uid: owner, name, site }, { turn, view: true, self });
-  }
+  if (what !== 'book') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const name = (await readPlayer(owner)).name || '?';
   const spread = Number.parseInt(at, 10) || 0;
-  return showAlbum(ctx, { uid: owner, name, site }, { spread, turn, view: true });
+  return showAlbum(ctx, { uid: owner, name, site }, { spread, turn: true, view: true });
 }
 
 // --- /lantern [action: album | wipe…] ---
