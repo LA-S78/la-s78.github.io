@@ -17,6 +17,7 @@
 //           still picture shows the effects in place; images/lantern/stickers/shiny/
 //           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
 //           laid on top (both the same size and framing as the still picture)
+//           (Brick's still is its plain concrete self: only its Shiny is crystal)
 //   server  only for a guest from another server (owner, 2026-12-15): their server's number;
 //           such guests share one page of their own, "Guests from afar", which names neither
 //           their server nor their alliance; rarity and rank are read from their alliance's
@@ -25,17 +26,25 @@
 //           sticker drops and counts like the others but has its own pages in the album;
 //           rarity and rank are read from that alliance's member list
 //
+//   extra   not a player (owner, 2026-12-16): a thing worth keeping (Brick), on a page of its
+//           own, "Odds & ends", after the guests; no player, so no rank, and its rarity is the
+//           file's (there's no might to follow)
+//
 export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 
 /** A sticker's alliance: the set's, unless it's a guest's. */
 export const stickerAlliance = (s) => s.alliance || LANTERN_SET.alliance;
-export const isGuest = (s) => Boolean(s.server) || stickerAlliance(s) !== LANTERN_SET.alliance;
+/** Not a player: a thing worth keeping, on "Odds & ends" (its own page, after the guests). */
+export const isExtra = (s) => Boolean(s.extra);
+export const isGuest = (s) =>
+  isExtra(s) || Boolean(s.server) || stickerAlliance(s) !== LANTERN_SET.alliance;
 /** A guest from another server (their own page, "Guests from afar"). */
 export const isAfar = (s) => Boolean(s.server);
-/** The group a guest's sticker is shown in: their alliance's tag, or 'afar'. */
-export const guestGroup = (s) => (isAfar(s) ? 'afar' : stickerAlliance(s));
-/** Guest groups' order: alliance tags alphabetically, then 'afar' (other servers). */
-export const afarLast = (a, b) => (a === 'afar') - (b === 'afar') || a.localeCompare(b);
+/** The group a sticker off the set's pages is shown in: an alliance's tag, 'afar' or 'extras'. */
+export const guestGroup = (s) => (isExtra(s) ? 'extras' : isAfar(s) ? 'afar' : stickerAlliance(s));
+/** Those groups' order: alliance tags alphabetically, then 'afar' (other servers), then 'extras'. */
+const LAST = { afar: 1, extras: 2 };
+export const afarLast = (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b);
 /** Which member list a sticker's player is looked up in: 'WLO', or '80:7TH' on another server. */
 export const memberList = (s) =>
   isAfar(s) ? `${s.server}:${stickerAlliance(s)}` : stickerAlliance(s);
@@ -95,6 +104,8 @@ export const STICKERS = [
   // A guest from another server (owner, 2026-12-15): on "Guests from afar"
   { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true },
   { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
+  // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
+  { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
   { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
   { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'kisejiji', name: 'Kisejiji', player: 'SantaHeeHee', rank: 'R3', rarity: 'uncommon', image: true },

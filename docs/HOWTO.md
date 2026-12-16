@@ -529,14 +529,17 @@ whose player it can't find yet (a wrong name, or not in these alliances).
 A player from **another server** can have a sticker too: they go on a page of their own,
 "Guests from afar", which doesn't say where they're from. Give Claude their in-game name and
 server (and alliance, if you know it) so their rarity can follow their might.
+Stickers that **aren't players** (Brick, say) go on a last page, "Odds & ends": give Claude
+the picture, a name and a rarity, which stays as you set it (no rank, no daily change).
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
 round" starts one at once (on the page alone if the game's message isn't posted there).
-A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing, Spartan, JJosh, Smut, MattheS, Scotty, Kaspakopf): send the
+A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing, Spartan, JJosh, Smut, MattheS, Scotty, Kaspakopf, Brick): send the
 sticker and its effects as separate pictures, plus a looping animation of the effects (a GIF
 from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
-album and Discord show the still picture with the effects on top; a Shiny copy opened in the
+album and Discord show the still picture with the effects on top (or, if you'd rather,
+the plain picture stays as it is, as for Brick); a Shiny copy opened in the
 album plays the animation (still for anyone whose device asks for less motion).
 **Keeping stickers:** a sticker a player owns has a Download button in its view on the page;
 a Shiny of an animated sticker also has "Download Shiny (animated)". Stickers a player doesn't

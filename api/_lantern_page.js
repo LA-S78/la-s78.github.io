@@ -165,20 +165,25 @@ async function view(
     set: LANTERN_SET,
     // Rank is the sticker's type; rarity is today's, from might (api/_lantern_rarity.js)
     // `guest`: another alliance's tag, for a guest player (on their own pages); 'afar' for a
-    // guest from another server (their server and alliance aren't shown)
-    stickers: stickers.map(({ id, name, rank, rarity, image, alliance, server, shinyFx }) => ({
-      id,
-      name,
-      rank,
-      rarity,
-      image: image !== false,
-      ...(shinyFx ? { shinyFx: true } : {}),
-      ...(server
-        ? { guest: 'afar' }
-        : alliance && alliance !== LANTERN_SET.alliance
-          ? { guest: alliance }
-          : {}),
-    })),
+    // guest from another server (their server and alliance aren't shown); 'extras' for a
+    // sticker that isn't a player ("Odds & ends", no rank)
+    stickers: stickers.map(
+      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra }) => ({
+        id,
+        name,
+        rank,
+        rarity,
+        image: image !== false,
+        ...(shinyFx ? { shinyFx: true } : {}),
+        ...(extra
+          ? { guest: 'extras' }
+          : server
+            ? { guest: 'afar' }
+            : alliance && alliance !== LANTERN_SET.alliance
+              ? { guest: alliance }
+              : {}),
+      }),
+    ),
     beacon: beaconView(beacon, uid, now),
     // The theme (Classic, Christmas, New Year): by the site's season dates unless a Steward
     // chose one; Stewards get the picker

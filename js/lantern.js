@@ -310,9 +310,10 @@ function drawAlbum() {
   $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
   $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
   // Each guest alliance: a loose leaf of its own, in the chosen order
-  // (guest alliances in tag order, then the guests from other servers)
+  // (guest alliances in tag order, then the guests from other servers, then Odds & ends)
+  const LAST = { afar: 1, extras: 2 };
   const tags = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort(
-    (a, b) => (a === 'afar') - (b === 'afar') || a.localeCompare(b),
+    (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
   );
   const guests = $('ln-guests');
   guests.hidden = !tags.length;
@@ -323,9 +324,18 @@ function drawAlbum() {
         .sort(state.sort === 'rarity' ? byRarity : byType);
       const held = set.filter((s) => mine[s.id]).length;
       const afar = tag === 'afar';
-      const title = afar ? t('guests_afar_title') : t('guests_title', { tag });
-      const note = afar ? t('guests_afar_note') : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}" aria-label="${esc(title)}">
+      const extras = tag === 'extras';
+      const title = extras
+        ? t('extras_title')
+        : afar
+          ? t('guests_afar_title')
+          : t('guests_title', { tag });
+      const note = extras
+        ? t('extras_note')
+        : afar
+          ? t('guests_afar_note')
+          : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}" aria-label="${esc(title)}">
         <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
@@ -648,8 +658,16 @@ function inspect(id, { fresh = false } = {}) {
   $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
   $('ln-inspect-name').textContent = s.name;
   const parts = [
-    ...(s.guest ? [s.guest === 'afar' ? t('guest_afar') : t('guest_of', { tag: s.guest })] : []),
-    s.rank === 'R5' ? t('rank_r5') : s.rank,
+    ...(s.guest
+      ? [
+          s.guest === 'extras'
+            ? t('extras_title')
+            : s.guest === 'afar'
+              ? t('guest_afar')
+              : t('guest_of', { tag: s.guest }),
+        ]
+      : []),
+    ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)
     rarityName(s.rarity),
     tn('inspect_have', got.n),
   ];

@@ -21,7 +21,7 @@
 
 import { store } from './_map_session.js';
 import { lanternPrefix, withRarities } from './_lantern.js';
-import { LANTERN_SET, STICKERS, memberList } from './_lantern_stickers.js';
+import { LANTERN_SET, STICKERS, isExtra, memberList } from './_lantern_stickers.js';
 
 const DAY_MS = 24 * 3600 * 1000;
 // Where each rarity ends, as a share of the set ranked by might (highest first)
@@ -48,6 +48,7 @@ export function raritiesByMight(stickers, members, findMember, uids = {}) {
   const uid = {};
   const lists = Array.isArray(members) ? [members] : Object.values(members || {});
   for (const s of stickers) {
+    if (isExtra(s)) continue; // not a player: nothing to look up
     const list = Array.isArray(members) ? members : members?.[memberList(s)] || [];
     const known = uids[s.id] ? String(uids[s.id]) : '';
     const byName = () => findMember(s.player || s.name, list);
@@ -114,7 +115,9 @@ export async function refreshRarities({
   if (!force && before?.at && now - before.at < DAY_MS) return null;
   const { fetchAlliance, fetchAllianceOn, findMember } = await import('./_tracker.js');
   // Each list once: 'WLO', a guest alliance's tag, or '80:7TH' for a guest on another server
-  const tags = [...new Set([LANTERN_SET.alliance, ...STICKERS.map(memberList)])];
+  const tags = [
+    ...new Set([LANTERN_SET.alliance, ...STICKERS.filter((s) => !isExtra(s)).map(memberList)]),
+  ];
   const lists = await Promise.all(
     tags.map(async (tag) => {
       if (fetchMembers) return fetchMembers(tag);
@@ -150,7 +153,7 @@ export async function refreshRarities({
   const saved = { at: now, rarity, might, rank };
   await store([['SET', `${p}rarity`, JSON.stringify(saved)]], { env });
   // For the Stewards' test panel: the stickers whose player wasn't found (names, never IDs)
-  const unlinked = STICKERS.filter((s) => !found.uid[s.id]).map((s) => s.name);
+  const unlinked = STICKERS.filter((s) => !isExtra(s) && !found.uid[s.id]).map((s) => s.name);
   return { ...saved, unlinked };
 }
 

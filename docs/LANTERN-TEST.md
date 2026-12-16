@@ -71,6 +71,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
+- [ ] **Odds & ends:** Brick is on the last leaf (moss green, "Not players…"), after Guests
+      from afar, in both sort orders; its view says "Odds & ends · Rare" with no rank; in the
+      Discord book it has the last, green spread; a claim of Brick says 🎲.
 - [ ] **Spark round:** a Steward runs `/lantern action:✨ Start a spark round now`. The
       game's message becomes the round for 30 seconds: the beacon's picture with five
       coloured lanterns and sparks rising, and 🔴 🟠 🟡 🟢 🔵 buttons. Presses get no reply.

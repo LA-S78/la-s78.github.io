@@ -435,6 +435,8 @@ bot_lantern:
   album_guests: "🤝 **Guests from [{tag}]**"
   book_afar: "Guests from afar"
   album_afar: "🌍 **Guests from afar**"
+  book_extras: "Odds & ends"
+  album_extras: "🎲 **Odds & ends**"
   book_spread: "Spread {n} of {total}"
   btn_book_prev: "Back"
   btn_book_next: "Next"
