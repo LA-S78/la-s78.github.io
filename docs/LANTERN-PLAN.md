@@ -309,6 +309,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    every 2 s during a round (`?lantern=round`). A stoke from the page can now start a round, as
    one in Discord (the dashboard's function may run 60 s for it). On the test site a Steward can
    start one from the test panel; with no message posted there it runs on the page alone.
+   **Live beacon (owner, 2026-12-17):** every stoke, sticker falling, claim and test change is
+   sent on the same channel too (`beacon`: the beacon as the page sees it, names only, a waiting
+   sticker as its rarity), so a waiting sticker shows on the page as soon as in Discord; before,
+   the page saw it only at its next 30-second check, and claims are first come, first served.
 
 ## What the owner provides
 

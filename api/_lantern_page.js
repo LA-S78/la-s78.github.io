@@ -7,7 +7,7 @@
 //                                        the spark round running now, if any (step S4b)
 //   GET  ?lantern=round                  the spark round alone ({ now, round }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
-//   GET  ?lantern=push                   a token to listen to the round's news on Ably
+//   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
@@ -28,29 +28,18 @@
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
 import {
-  beaconState,
-  burnOf,
+  beaconView,
   claim,
-  coldAt,
   currentStickers,
-  dropRarity,
   dailyCopy,
-  cooldownMs,
-  dropChance,
-  fuelAt,
   lanternReady,
-  MAX_LEVEL,
   readBeacon,
   readPlayer,
   REROLL_COST,
   reroll,
   stoke,
-  stokesFor,
-  RELIGHT_FUEL,
-  STOKE_FUEL,
   testAllowed,
   testChange,
-  ROARING,
   titleFor,
   xpPlace,
   readTheme,
@@ -104,45 +93,6 @@ export function isLanternRequest(req) {
 /** Whether this login may play: a WLO member's, or a Steward's. */
 export const mayPlay = (session, steward) =>
   steward || String(session?.alliance || '').toUpperCase() === LANTERN_SET.alliance;
-
-/** The beacon as the page gets it (the page burns the oil down itself between checks). */
-function beaconView(b, uid, now) {
-  const fuel = fuelAt(b, now);
-  return {
-    fuel,
-    burn: fuel > 0 ? burnOf(b) : 0,
-    state: beaconState(fuel),
-    level: b.level,
-    stokes: b.stokes,
-    nextAt: b.level >= MAX_LEVEL ? null : stokesFor(b.level + 1),
-    levelAt: stokesFor(b.level),
-    cooldown: cooldownMs(b.level),
-    dropChance: dropChance(b.level),
-    coldAt: coldAt(b, now),
-    coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnOf(b),
-    litSince: fuel > 0 ? b.litSince : null,
-    // The shared cooldown: nobody stokes before `next`, and the last stoker waits for someone
-    // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.
-    next: b.next || 0,
-    last: b.last
-      ? { name: b.last.name, at: b.last.at, mine: Boolean(uid) && b.last.uid === uid }
-      : null,
-    stokeFuel: STOKE_FUEL,
-    relightFuel: RELIGHT_FUEL,
-    roaring: ROARING,
-    // A waiting drop shows its rarity, not who it is (as in Discord)
-    // (the rarity it fell with: rarities follow might and can change from day to day)
-    drop: b.drop ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
-    lastClaim: b.lastClaim
-      ? {
-          name: b.lastClaim.name,
-          at: b.lastClaim.at,
-          sticker: b.lastClaim.sticker,
-          shiny: Boolean(b.lastClaim.shiny),
-        }
-      : null,
-  };
-}
 
 async function view(
   uid,

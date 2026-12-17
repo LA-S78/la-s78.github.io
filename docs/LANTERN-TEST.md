@@ -136,6 +136,11 @@ Pick 3 to 5 players, ideally in different time zones.
       1–5): "Caught!" at once, and everyone's "🏮 name n" line follows within a moment. Tapping
       an empty lantern rests them all briefly. At the end each player sees what they caught,
       and their coins and XP go up. In Discord, the same round's picture counts page catches too.
+- [ ] **Stickers show at once on the page:** keep the page open (website, and the Activity) and
+      have someone stoke or claim in Discord, or press the test panel's **Drop a sticker**: the
+      waiting sticker appears (or goes) within a second or two, not at the next 30-second check;
+      "Last stoked" follows too. After your own stoke the button still says "Someone else's turn"
+      once the cooldown ends.
 - [ ] Open a sticker you own on the page: Download saves the picture; for a Shiny of an
       animated sticker, "Download Shiny (animated)" saves the moving one. In the Activity the
       buttons open the picture in your browser. Stickers you don't own can't be opened.
