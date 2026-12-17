@@ -22,7 +22,8 @@
 //           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
 //           laid on top (both the same size and framing as the still picture)
 //           (Brick's still is its plain concrete self: only its Shiny is crystal; Pineapple
-//           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam)
+//           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam;
+//           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him)
 //   server  only for a guest from another server (owner, 2026-12-15): their server's number;
 //           such guests share one page of their own, "Guests from afar", which names neither
 //           their server nor their alliance; rarity and rank are read from their alliance's
@@ -152,6 +153,6 @@ export const STICKERS = [
   { id: 'amelia', name: 'Amelia', player: 'ArchsAmelia92', rank: 'R3', rarity: 'common', image: true },
   { id: 'mightyminion', name: 'MIGHTYMINION', player: 'MIGHTYARCHMINION', rank: 'R2', rarity: 'uncommon', image: true },
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
-  { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true },
+  { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true, shinyFx: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
 ];
