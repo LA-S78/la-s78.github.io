@@ -11,7 +11,7 @@
  *   Regular  images/lantern/stickers/<id>.webp             the picture players see
  *   Shiny    images/lantern/stickers/shiny/<id>-shiny.webp the animated Shiny
  * A sticker is complete with all three. What's there is read from the game's own sticker list
- * (/api/dashboard?lantern: `image`, `shinyFx`, `raw`), and a picture that doesn't load shows
+ * (/api/dashboard?lantern=1: `image`, `shinyFx`, `raw`), and a picture that doesn't load shows
  * with a warning.
  *
  *   StickerCheck.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
@@ -161,10 +161,12 @@
 
     async function load() {
       try {
-        const r = await ask('lantern');
+        // `lantern` needs a value: the server reads an empty one as no game request at all
+        const r = await ask('lantern=1');
         const out = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(out.error || r.statusText);
-        stickers = (out.stickers || [])
+        if (!Array.isArray(out.stickers)) throw new Error(r.statusText || 'no sticker list');
+        stickers = out.stickers
           .slice()
           .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
       } catch (err) {
