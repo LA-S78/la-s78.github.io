@@ -544,6 +544,12 @@ A player from **another server** can have a sticker too: they go on a page of th
 server (and alliance, if you know it) so their rarity can follow their might.
 Stickers that **aren't players** (Brick, say) go on a last page, "Odds & ends": give Claude
 the picture, a name and a rarity, which stays as you set it (no rank, no daily change).
+**Sticker art** on Steward Tools lists every sticker with its three pictures: **raw** (the
+original picture the sticker was made from, as it was sent), **regular** (what players see) and
+**Shiny** (the animated one). **Complete** stickers have all three; filter by Complete, Needs
+the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
+`images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
+it. A picture listed but missing from the site shows a red warning.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
