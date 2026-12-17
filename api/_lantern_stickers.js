@@ -127,7 +127,7 @@ export const STICKERS = [
   { id: 'reapertfw', name: 'Reapertfw', player: 'Reapertfw2', rank: 'R2', rarity: 'uncommon', image: true },
   { id: 'bonjourwarrior', name: 'BonjourWarrior', player: 'bonjourwarriorArch', rank: 'R3', rarity: 'common', image: true },
   // Added 2026-12-16 (owner); in-game names confirmed by the owner
-  { id: 'trickee', name: 'Trickee', player: 'Trickee', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'trickee', name: 'Trickee', player: 'Trickee', rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   { id: 'tweetz', name: 'Tweetz', player: 'TweetzZzz', rank: 'R3', rarity: 'common', image: true },
   { id: 'brooke', name: 'Brooke', player: 'Br00k3', rank: 'R2', rarity: 'common', image: true },
   { id: 'grannys', name: 'Grannys', player: 'Grannys', rank: 'R3', rarity: 'uncommon', image: true },
