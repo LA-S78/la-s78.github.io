@@ -57,6 +57,7 @@ import { STICKERS } from './_lantern_stickers.js';
 import { store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
+import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
   BELLOWS_STEP,
   LUCKY_STEP,
@@ -593,6 +594,68 @@ export async function xpPlace(uid, { env = process.env } = {}) {
 }
 
 /**
+ * The beacon as the page gets it (the page burns the oil down itself between checks). `uid`:
+ * the page's player (null for the live news, which everyone hears: `last.mine` is then false).
+ */
+export function beaconView(b, uid, now) {
+  const fuel = fuelAt(b, now);
+  return {
+    fuel,
+    burn: fuel > 0 ? burnOf(b) : 0,
+    state: beaconState(fuel),
+    level: b.level,
+    stokes: b.stokes,
+    nextAt: b.level >= MAX_LEVEL ? null : stokesFor(b.level + 1),
+    levelAt: stokesFor(b.level),
+    cooldown: cooldownMs(b.level),
+    dropChance: dropChance(b.level),
+    coldAt: coldAt(b, now),
+    coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnOf(b),
+    litSince: fuel > 0 ? b.litSince : null,
+    // The shared cooldown: nobody stokes before `next`, and the last stoker waits for someone
+    // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.
+    next: b.next || 0,
+    last: b.last
+      ? { name: b.last.name, at: b.last.at, mine: Boolean(uid) && b.last.uid === uid }
+      : null,
+    stokeFuel: STOKE_FUEL,
+    relightFuel: RELIGHT_FUEL,
+    roaring: ROARING,
+    // A waiting drop shows its rarity, not who it is (as in Discord)
+    // (the rarity it fell with: rarities follow might and can change from day to day)
+    drop: b.drop ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
+    lastClaim: b.lastClaim
+      ? {
+          name: b.lastClaim.name,
+          at: b.lastClaim.at,
+          sticker: b.lastClaim.sticker,
+          shiny: Boolean(b.lastClaim.shiny),
+        }
+      : null,
+  };
+}
+
+/**
+ * Tells the open pages (Ably) that the beacon changed: a stoke, a sticker falling or a claim, in
+ * Discord or on a page (owner, 2026-12-17: without it the page saw a waiting sticker only at
+ * its next 30-second check, after Discord's players). Names only, never IDs; nothing without
+ * Ably. Sent at once, and finished after the answer where Vercel allows.
+ */
+export async function announceBeacon(b, { env = process.env, now = Date.now() } = {}) {
+  const cfg = pushConfig(env);
+  if (!cfg || !b) return;
+  const job = publishBoard(
+    cfg,
+    lanternChannel(env),
+    { now, beacon: beaconView(b, null, now) },
+    'beacon',
+  );
+  const waitUntil = getWaitUntil();
+  if (waitUntil) waitUntil(job);
+  else await job;
+}
+
+/**
  * A player stokes. Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
  * player's XP after it ({ xpTotal }).
@@ -630,6 +693,7 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
+    await announceBeacon(out.beacon, { env, now });
     const coins = out.relit ? COINS.relight : COINS.stoke;
     // An Ember Market booster multiplies the XP
     const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now);
@@ -681,7 +745,9 @@ export async function wildDrop({ now = Date.now(), rand = Math.random, env = pro
   const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
     env,
   });
-  return Number(saved) === 1 ? b.drop : null;
+  if (Number(saved) !== 1) return null;
+  await announceBeacon(b, { env, now });
+  return b.drop;
 }
 
 /**
@@ -708,6 +774,7 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
       { env },
     );
     if (Number(saved) !== 1) continue;
+    await announceBeacon(out.beacon, { env, now });
     const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
     const [count, mine] = await store(
       [
@@ -1014,6 +1081,7 @@ export async function testChange(
     b.stokes = stokesFor(level);
   } else throw new Error(`Unknown test: ${what}`);
   await store([['SET', k.beacon, JSON.stringify(b)]], { env });
+  await announceBeacon(b, { env, now }); // a test drop shows on the open pages at once, too
   return {};
 }
 

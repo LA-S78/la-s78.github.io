@@ -5,8 +5,9 @@
 // XP and album (the cooldown is shared by everyone).
 //
 // - The beacon is checked every 30 seconds while the page is in view (not while it's hidden),
-//   and after every stoke or claim. Between checks the oil burns down here, from the server's
-//   numbers, so the bar moves without asking.
+//   and after every stoke or claim; with Ably, every stoke, sticker falling and claim (here or
+//   in Discord) is told at once too, so a waiting sticker shows as soon as Discord's. Between
+//   checks the oil burns down here, from the server's numbers, so the bar moves without asking.
 // - Tap the brazier or Stoke to stoke; a waiting sticker shows over the brazier, tap it to
 //   claim. What happened shows under the button (and is read out by screen readers).
 // - The album: the open field journal, sorted by rank (officers on the first page, members on
@@ -815,6 +816,25 @@ function take(json) {
   if (json.push) startPush();
 }
 
+/**
+ * The beacon as Ably tells it (a stoke, a sticker falling or a claim, here or in Discord), so a
+ * waiting sticker shows at once, not at the next check (owner, 2026-12-17). Older news than
+ * the page's last answer is skipped. The news is everyone's, so whether the last stoke was
+ * this player's is kept from the page's own answer when it's the same stoke.
+ */
+function takeBeacon(d) {
+  if (!state.data || !d || typeof d !== 'object' || !d.beacon || typeof d.now !== 'number') return;
+  if (d.now < state.data.now) return;
+  const old = state.data.beacon?.last;
+  const last = d.beacon.last
+    ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
+    : null;
+  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last } };
+  state.got = Date.now();
+  state.skew = d.now - state.got;
+  draw();
+}
+
 async function check() {
   clearTimeout(state.timer);
   if (document.hidden) return;
@@ -1088,8 +1108,9 @@ function runRound() {
   requestAnimationFrame(frame);
 }
 
-// Live news of rounds through Ably (as the planning board's, js/map-session.js): connected
-// while the page is in view; if it can't connect, the page asks instead
+// Live news of rounds and of the beacon through Ably (as the planning board's,
+// js/map-session.js): connected while the page is in view; if it can't connect, the page asks
+// instead
 const push = { on: false, realtime: null, failed: 0, starting: false };
 async function startPush() {
   if (push.realtime || push.starting || push.failed > 2 || document.hidden) return;
@@ -1131,12 +1152,14 @@ async function startPush() {
       // Connected again: whatever was missed meanwhile comes with the next look
       if (on && state.round && !state.round.over) pollRound(true);
     });
-    realtime.channels.get(first.json.channel).subscribe('round', (msg) => {
+    const channel = realtime.channels.get(first.json.channel);
+    channel.subscribe('round', (msg) => {
       const d = msg.data;
       if (!d || typeof d !== 'object') return;
       if (typeof d.now === 'number') state.skew = d.now - Date.now();
       showRound(d);
     });
+    channel.subscribe('beacon', (msg) => takeBeacon(msg.data));
   } catch {
     push.failed += 1;
   } finally {
