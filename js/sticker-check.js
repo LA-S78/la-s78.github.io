@@ -5,13 +5,14 @@
  * box of ~10 at a time that scrolls" rather than stretching the page).
  *
  * One row per Keep the Lantern Lit sticker, with its three pictures:
- *   Raw      images/lantern/stickers/shiny/<id>-base.webp  the sticker without its effects
+ *   Raw      images/lantern/stickers/raw/<id>.webp         the original picture the sticker was
+ *            made from, as it was sent (owner, 2026-12-17: "the original image used for the
+ *            sticker, before any modifications"), only re-saved as webp
  *   Regular  images/lantern/stickers/<id>.webp             the picture players see
  *   Shiny    images/lantern/stickers/shiny/<id>-shiny.webp the animated Shiny
- * A sticker is complete with all three. Raw and Shiny come together (a sticker's Shiny is made
- * from its raw layer and an effects layer), so most stickers either have both or neither.
- * What's there is read from the game's own sticker list (/api/dashboard?lantern: `image`,
- * `shinyFx`), and a picture that doesn't load shows as missing too.
+ * A sticker is complete with all three. What's there is read from the game's own sticker list
+ * (/api/dashboard?lantern: `image`, `shinyFx`, `raw`), and a picture that doesn't load shows
+ * with a warning.
  *
  *   StickerCheck.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
  *
@@ -22,16 +23,31 @@
   const esc = (v) => window.escapeHtml(v);
   const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
   const DIR = '/images/lantern/stickers/';
-  const FILTERS = ['all', 'complete', 'needs_shiny', 'missing'];
+  const FILTERS = ['all', 'complete', 'needs_raw', 'needs_shiny', 'missing'];
 
   /** The three pictures of a sticker, and whether each should be there. */
   const pictures = (s) => [
-    { kind: 'raw', src: `${DIR}shiny/${s.id}-base.webp`, there: Boolean(s.shinyFx) },
+    { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
     { kind: 'regular', src: `${DIR}${s.id}.webp`, there: s.image !== false },
     { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) },
   ];
-  /** complete | needs_shiny (has its picture, no Shiny) | missing (no picture yet) */
-  const stateOf = (s) => (s.image === false ? 'missing' : s.shinyFx ? 'complete' : 'needs_shiny');
+  const needsRaw = (s) => s.raw === false;
+  const needsShiny = (s) => s.image !== false && !s.shinyFx;
+  /** missing (no picture yet) | complete | needs_raw | needs_shiny | needs_both */
+  const stateOf = (s) =>
+    s.image === false
+      ? 'missing'
+      : needsRaw(s) && needsShiny(s)
+        ? 'needs_both'
+        : needsRaw(s)
+          ? 'needs_raw'
+          : needsShiny(s)
+            ? 'needs_shiny'
+            : 'complete';
+  /** Whether a sticker shows under a filter (a sticker needing both shows under each). */
+  const inFilter = (s, f) =>
+    f === 'all' ||
+    (f === 'needs_raw' ? needsRaw(s) : f === 'needs_shiny' ? needsShiny(s) : stateOf(s) === f);
   const groupOf = (s) =>
     s.guest === 'extras' ? '🎲' : s.guest === 'afar' ? '🌍' : `[${s.guest || 'WLO'}]`;
 
@@ -49,16 +65,15 @@
     function rows() {
       const q = query.trim().toLowerCase();
       const shown = stickers.filter(
-        (s) =>
-          (filter === 'all' || stateOf(s) === filter) &&
-          (!q || s.name.toLowerCase().includes(q) || s.id.includes(q)),
+        (s) => inFilter(s, filter) && (!q || s.name.toLowerCase().includes(q) || s.id.includes(q)),
       );
       if (!shown.length) return `<tr><td colspan="5" class="sc-none">${esc(L('none'))}</td></tr>`;
       return shown
         .map((s) => {
           const state = stateOf(s);
           const tone = state === 'complete' ? 'ok' : state === 'missing' ? 'bad' : 'warn';
-          const icon = state === 'complete' ? 'check' : state === 'missing' ? 'cross' : 'sparkles';
+          const icon =
+            { complete: 'check', missing: 'cross', needs_shiny: 'sparkles' }[state] || 'warning';
           return `<tr data-id="${esc(s.id)}" class="is-${state}">
             <th scope="row"><span class="sc-name">${esc(s.name)}</span>
               <span class="sc-meta">${esc(groupOf(s))} · ${esc(L(`rarity_${s.rarity}`))}</span></th>
@@ -76,13 +91,9 @@
         el.innerHTML = `<h3>${ic('image')}${esc(L('title'))}</h3><p class="st-small">${esc(error || L('loading'))}</p>`;
         return;
       }
-      const n = (state) => stickers.filter((s) => stateOf(s) === state).length;
-      const counts = {
-        all: stickers.length,
-        complete: n('complete'),
-        needs_shiny: n('needs_shiny'),
-        missing: n('missing'),
-      };
+      const counts = Object.fromEntries(
+        FILTERS.map((f) => [f, stickers.filter((s) => inFilter(s, f)).length]),
+      );
       el.innerHTML = `
         <h3>${ic('image')}${esc(L('title'))}</h3>
         <p class="st-small">${esc(L('help'))}</p>
@@ -167,5 +178,5 @@
     return { reload: load };
   }
 
-  window.StickerCheck = { mount, stateOf };
+  window.StickerCheck = { mount, stateOf, inFilter };
 })();

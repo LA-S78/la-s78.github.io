@@ -168,13 +168,14 @@ async function view(
     // guest from another server (their server and alliance aren't shown); 'extras' for a
     // sticker that isn't a player ("Odds & ends", no rank)
     stickers: stickers.map(
-      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra }) => ({
+      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw }) => ({
         id,
         name,
         rank,
         rarity,
         image: image !== false,
         ...(shinyFx ? { shinyFx: true } : {}),
+        ...(raw === false ? { raw: false } : {}),
         ...(extra
           ? { guest: 'extras' }
           : server

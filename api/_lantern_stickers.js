@@ -13,6 +13,10 @@
 //           follows might, daily (api/_lantern_rarity.js); this one is only the fallback
 //           (set from WLO's might on 2026-12-14)
 //   image   false while there's no picture yet (shown as a silhouette)
+//   raw     false when the original picture the sticker was made from isn't kept (owner,
+//           2026-12-17: "the original image used for the sticker, before any
+//           modifications"): images/lantern/stickers/raw/<id>.webp, the upload as sent
+//           (only re-saved as webp); shown on Steward Tools' Sticker art card
 //   shinyFx a Shiny copy is animated in the page's sticker view (owner, 2026-12-15): the
 //           still picture shows the effects in place; images/lantern/stickers/shiny/
 //           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
@@ -53,10 +57,10 @@ export const memberList = (s) =>
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
   { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
-  { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true },
+  { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, raw: false },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
-  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
-  { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
+  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true, raw: false },
+  { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true, raw: false },
   { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
   { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
   { id: 'zagoburin', name: 'zaGoburin', player: 'zaGoburin', rank: 'R3', rarity: 'rare', image: true },
