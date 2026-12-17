@@ -554,7 +554,7 @@ it. A picture listed but missing from the site shows a red warning.
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
 round" starts one at once (on the page alone if the game's message isn't posted there).
-A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing, Spartan, JJosh, Smut, MattheS, Scotty, Kaspakopf, Brick, Trickee): send the
+A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing, Spartan, JJosh, Smut, MattheS, Scotty, Kaspakopf, Brick, Trickee, Pineapple Pizza): send the
 sticker and its effects as separate pictures, plus a looping animation of the effects (a GIF
 from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
 album and Discord show the still picture with the effects on top (or, if you'd rather,

@@ -21,7 +21,8 @@
 //           still picture shows the effects in place; images/lantern/stickers/shiny/
 //           <id>-base.webp is the sticker without them and <id>-fx.webp the animated effects
 //           laid on top (both the same size and framing as the still picture)
-//           (Brick's still is its plain concrete self: only its Shiny is crystal)
+//           (Brick's still is its plain concrete self: only its Shiny is crystal; Pineapple
+//           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam)
 //   server  only for a guest from another server (owner, 2026-12-15): their server's number;
 //           such guests share one page of their own, "Guests from afar", which names neither
 //           their server nor their alliance; rarity and rank are read from their alliance's
@@ -110,7 +111,7 @@ export const STICKERS = [
   { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
   { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
-  { id: 'pineapplepizza', name: 'Pineapple Pizza', extra: true, rarity: 'rare', image: true },
+  { id: 'pineapplepizza', name: 'Pineapple Pizza', extra: true, rarity: 'rare', image: true, shinyFx: true },
   { id: 'bananathemonkey', name: 'BananaTheMonkey', player: 'BananaTheMonkey', rank: 'R3', rarity: 'rare', image: true },
   { id: 'luckybuck', name: 'Luckybuck', player: 'Archaicluckybuck', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'kisejiji', name: 'Kisejiji', player: 'SantaHeeHee', rank: 'R3', rarity: 'uncommon', image: true },
