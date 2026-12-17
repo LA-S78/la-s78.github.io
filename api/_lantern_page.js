@@ -34,7 +34,6 @@ import {
   beaconView,
   claim,
   currentStickers,
-  dailyCopy,
   lanternPrefix,
   lanternReady,
   readBeacon,
@@ -230,7 +229,6 @@ export async function lanternPage(req, res, { session, steward }) {
           : out;
       return res.status(200).json({ now: Date.now(), result, round: await roundForPage() });
     }
-    await dailyCopy();
     if (req.method === 'GET') {
       // The page's first look (place=1) is an open; its 30-second checks aren't counted
       if (req.query?.place) await count('open');

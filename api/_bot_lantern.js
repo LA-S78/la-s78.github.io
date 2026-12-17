@@ -306,6 +306,9 @@ export async function checkLanternPost({
   env = process.env,
 } = {}) {
   if (!lanternReady()) return { skipped: 'no store' };
+  // Today's copy of the albums in the Gist and today's rarities: here, not on every button and
+  // page check (owner, 2026-12-17: two store commands each, for a once-a-day job)
+  if (!dryRun) await dailyCopy({ env });
   const fell = dryRun
     ? null
     : await wildDrop({ rand: roll, env }).catch((err) => {
@@ -391,7 +394,6 @@ export async function handleLanternButton(ctx) {
   const site = origin(ctx);
   const action = custom_id.split(':')[1];
   try {
-    await dailyCopy(); // today's copy of the albums in the Gist, by the first to play
     if (BUTTON_EVENTS[action]) await count(uid, BUTTON_EVENTS[action]);
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });

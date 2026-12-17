@@ -52,11 +52,12 @@
 //   copied     set for a day once today's copy of the albums is in the Gist (step L3)
 //
 // The albums are copied to the Gist once a day (lantern-albums.json: the latest copy and the
-// one before it), by whoever plays first that day, so players' collections survive the store.
+// one before it), by the first 5-minute check (api/calendar.js) of the day, so players'
+// collections survive the store.
 
 import SEASONS from './_seasons_data.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { store } from './_map_session.js';
+import { memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
@@ -585,10 +586,21 @@ export async function reroll({
 
 /**
  * Where a player stands in WLO by XP (the profile card): { place, of }. Ties share a place;
- * players with no XP aren't counted. One scan of the players and one read each (WLO is ~100).
+ * players with no XP aren't counted. One scan of the players and one read each (WLO is ~100);
+ * on Vercel the others' XP is kept for XP_PLACE_MS by each server (owner, 2026-12-17: the free
+ * store's monthly commands), the player's own read fresh every time.
  */
-export async function xpPlace(uid, { env = process.env } = {}) {
+const XP_PLACE_MS = 2 * 60 * 1000;
+const xpSeen = new Map(); // prefix -> { at, xp: { key: xp } }
+export async function xpPlace(uid, { env = process.env, now = Date.now() } = {}) {
   const p = lanternPrefix(env);
+  const me = `${p}p:${uid}`;
+  const seen = memoOn(env) ? xpSeen.get(p) : null;
+  if (seen && now - seen.at < XP_PLACE_MS) {
+    const [raw] = await store([['HGET', me, 'xp']], { env });
+    const xp = { ...seen.xp, [me]: Number(raw) || 0 };
+    return placeAmong(Object.values(xp), xp[me]);
+  }
   const found = [];
   let cursor = '0';
   do {
@@ -606,11 +618,15 @@ export async function xpPlace(uid, { env = process.env } = {}) {
         )
       ).map((v) => Number(v) || 0)
     : [];
-  const mine = xps[found.indexOf(`${p}p:${uid}`)] || 0;
+  if (memoOn(env))
+    xpSeen.set(p, { at: now, xp: Object.fromEntries(found.map((k, i) => [k, xps[i]])) });
+  return placeAmong(xps, xps[found.indexOf(me)] || 0);
+}
+const placeAmong = (xps, mine) => {
   const of = xps.filter((x) => x > 0).length;
   if (!mine) return { place: null, of };
   return { place: 1 + xps.filter((x) => x > mine).length, of };
-}
+};
 
 /**
  * The beacon as the page gets it (the page burns the oil down itself between checks). `uid`:

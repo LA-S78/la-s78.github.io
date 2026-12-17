@@ -1,8 +1,8 @@
 // api/_lantern_rarity.js
 // Keep the Lantern Lit: the stickers' rarity follows the players' might (owner, 2026-12-14).
 //
-// Once a day, by whoever plays first, the set is ranked by might, read from the tracker's
-// WLO member list (one request): the top 10%
+// Once a day, by the 5-minute check (whoever played first until 2026-12-17), the set is ranked
+// by might, read from the tracker's WLO member list (one request): the top 10%
 // are Relic, the next 15% Epic, then 25% Rare, 25% Uncommon, and the rest Common (at least one
 // Relic). Each sticker's type, its player's in-game rank (R1–R5), is kept up to date the
 // same way. A player the tracker doesn't list keeps the rarity and rank they had (else the

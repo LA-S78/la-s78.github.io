@@ -8,12 +8,16 @@
 //   <prefix>eng:<day>         hash: `<via>:<event>` counts; `<via>:claim_ms` the summed time
 //                             from a sticker dropping to its claim (with `<via>:claim`, an
 //                             average); `h:<via>:<hour>` events by hour (UTC)
-//   <prefix>engu:<day>:<via>  HyperLogLog of the players seen there (and `:all`): how many
-//                             different players, as an estimate; the IDs themselves can't be
-//                             read back out (only a hash of each goes in)
+//   <prefix>engu:<day>:<via>  HyperLogLog of the players seen there: how many different
+//                             players, as an estimate (all three together give everyone, read
+//                             as one count); the IDs themselves can't be read back out (only a
+//                             hash of each goes in)
 // via: web (the website), activity (the Discord Activity), discord (the bot's commands and
 // buttons). Only what a player does is counted: the page's first look ("open"), not its
 // 30-second checks, and not Stewards' tools.
+//
+// Cost (owner, 2026-12-17: the free store's 500,000 commands a month): 3 store commands an
+// event (4 for a claim); each key's expiry is set once an hour per server, not every time.
 
 import { createHash } from 'node:crypto';
 import { store } from './_map_session.js';
@@ -49,6 +53,11 @@ export const dayOf = (now) => {
 const who = (uid) =>
   createHash('sha256').update(`lantern-engage:${uid}`).digest('hex').slice(0, 16);
 
+const EXPIRE_EVERY_MS = 60 * 60 * 1000;
+const expiresSet = new Map(); // key -> when this server last set its expiry
+/** Forgets which expiries were set (tests). */
+export const forgetExpiries = () => expiresSet.clear();
+
 /** The store commands for one event (none for an unknown one). */
 export function engageCmds(prefix, { uid, via, event, ms, now = Date.now() }) {
   if (!VIAS.includes(via) || !EVENTS.includes(event)) return [];
@@ -61,13 +70,16 @@ export function engageCmds(prefix, { uid, via, event, ms, now = Date.now() }) {
   ];
   if (event === 'claim' && Number.isFinite(ms) && ms >= 0)
     cmds.push(['HINCRBY', k, `${via}:claim_ms`, Math.min(Math.round(ms), 24 * 3600 * 1000)]);
-  cmds.push(['EXPIRE', k, KEEP_S]);
+  const keep = (key) => {
+    if (now - (expiresSet.get(key) || -Infinity) < EXPIRE_EVERY_MS) return;
+    expiresSet.set(key, now);
+    cmds.push(['EXPIRE', key, KEEP_S]);
+  };
+  keep(k);
   if (/^\d{1,25}$/.test(String(uid ?? ''))) {
-    const id = who(uid);
-    for (const where of [via, 'all']) {
-      const u = `${prefix}engu:${day}:${where}`;
-      cmds.push(['PFADD', u, id], ['EXPIRE', u, KEEP_S]);
-    }
+    const u = `${prefix}engu:${day}:${via}`;
+    cmds.push(['PFADD', u, who(uid)]);
+    keep(u);
   }
   return cmds;
 }
@@ -100,9 +112,13 @@ export async function engagement({ prefix, days = 7, now = Date.now(), env = pro
   const cmds = [];
   for (const day of list) {
     cmds.push(['HGETALL', `${prefix}eng:${day}`]);
-    for (const w of wheres) cmds.push(['PFCOUNT', `${prefix}engu:${day}:${w}`]);
+    const vias = VIAS.map((v) => `${prefix}engu:${day}:${v}`);
+    cmds.push(['PFCOUNT', ...vias], ...vias.map((u) => ['PFCOUNT', u]));
   }
-  for (const w of wheres) cmds.push(['PFCOUNT', ...list.map((d) => `${prefix}engu:${d}:${w}`)]);
+  for (const w of wheres) {
+    const vias = w === 'all' ? VIAS : [w];
+    cmds.push(['PFCOUNT', ...list.flatMap((d) => vias.map((v) => `${prefix}engu:${d}:${v}`))]);
+  }
   const out = await store(cmds, { env });
   let i = 0;
   const flat = (h) => {

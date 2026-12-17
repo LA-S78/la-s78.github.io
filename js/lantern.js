@@ -32,7 +32,13 @@
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
 const API = '/api/dashboard';
+// How often the page asks the server: every 30 seconds without the live news, every 5 minutes
+// with it (the news brings stokes, drops and rounds as they happen: the check only catches
+// anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
+// player is back (owner, 2026-12-17: the free store's monthly commands)
 const CHECK_MS = 30 * 1000;
+const CHECK_LIVE_MS = 5 * 60 * 1000;
+const IDLE_MS = 30 * 60 * 1000;
 const t = (key, vars) => window.t(`lantern.${key}`, vars);
 const tn = (key, n, vars) => window.tn(`lantern.${key}`, n, vars);
 const $ = (id) => document.getElementById(id);
@@ -55,6 +61,8 @@ const state = {
   busy: false,
   timer: 0,
   failed: 0,
+  input: Date.now(), // the player's last touch, key or mouse move
+  paused: false, // checks stopped while nobody's there
   place: null, // the player's place in WLO ({ place, of }), from the last answer that had it
   sort: 'type',
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
@@ -864,7 +872,24 @@ async function check() {
     msg.hidden = false;
     console.warn('Lantern:', err.message || err);
   }
-  state.timer = setTimeout(check, CHECK_MS * Math.min(4, 1 + state.failed));
+  schedule();
+}
+
+/** The next check: sooner without the live news, none while the player is away. */
+function schedule() {
+  clearTimeout(state.timer);
+  state.paused = Date.now() - state.input > IDLE_MS;
+  if (state.paused) return;
+  const every = push.on ? CHECK_LIVE_MS : CHECK_MS;
+  state.timer = setTimeout(check, every * Math.min(4, 1 + state.failed));
+}
+
+/** The player is here: a paused page looks again at once. */
+function present() {
+  state.input = Date.now();
+  if (!state.paused || document.hidden) return;
+  state.paused = false;
+  check();
 }
 
 function gate(which) {
@@ -1158,6 +1183,7 @@ async function startPush() {
       const on = change.current === 'connected';
       if (on === push.on) return;
       push.on = on;
+      if (!on && !state.paused) schedule(); // back to the 30-second checks
       // Lost: back to asking (and a round under way is asked for at once)
       if (!on && state.round && !state.round.over) pollRound();
       // Connected again: whatever was missed meanwhile comes with the next look
@@ -1334,9 +1360,12 @@ function start() {
       stopPush();
       return clearTimeout(state.timer);
     }
+    state.input = Date.now();
     check();
     embers.start?.();
   });
+  for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'])
+    document.addEventListener(type, present, { passive: true });
   setInterval(() => !document.hidden && tick(), 1000);
   runEmbers();
 }

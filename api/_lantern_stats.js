@@ -46,6 +46,11 @@ export function periods(now = Date.now()) {
 const key = (prefix, stat, range, period) =>
   range === 'all' ? `${prefix}top:${stat}:all` : `${prefix}top:${stat}:${range}:${period}`;
 
+const EXPIRE_EVERY_MS = 60 * 60 * 1000;
+const expiresSet = new Map(); // board key -> when this server last set its expiry
+/** Forgets which expiries were set (tests). */
+export const forgetExpiries = () => expiresSet.clear();
+
 /**
  * Store commands adding `n` to a player's `stat` for today, this week and this month (and, for
  * snatches, all time). Sent with the action's own commands, so it costs no extra trip.
@@ -56,7 +61,14 @@ export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
   const cmds = [];
   for (const range of ['day', 'week', 'month']) {
     const k = key(prefix, stat, range, at[range]);
-    cmds.push(['ZINCRBY', k, n, String(uid)], ['EXPIRE', k, KEEP_S[range]]);
+    cmds.push(['ZINCRBY', k, n, String(uid)]);
+    // Each board's expiry is set once an hour per server, not with every count (owner,
+    // 2026-12-17: the free store's monthly commands); a board wiped and begun again in that
+    // hour gets its expiry at the next one
+    if (!(now - (expiresSet.get(k) || -Infinity) < EXPIRE_EVERY_MS)) {
+      cmds.push(['EXPIRE', k, KEEP_S[range]]);
+      expiresSet.set(k, now);
+    }
   }
   if (stat === 'stolen') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
   return cmds;

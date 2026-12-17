@@ -105,22 +105,97 @@ export function keyPrefix(env = process.env) {
   return 'ms:local:';
 }
 
+// A short memory for a few keys that hardly ever change (owner, 2026-12-17: the free store's
+// 500,000 commands a month were running out in days). Keep the Lantern Lit read them on every
+// stoke, claim and page check: today's rarities, the theme, the Hearth and the game's message. A read of one is answered from this server's memory for up to MEMO_MS;
+// any write to it through store() here forgets it at once, so this server never reads back
+// stale data after its own change. Other servers may for up to MEMO_MS (a theme change or a
+// Hearth level showing a minute late). On Vercel only (or STORE_MEMO=1), so tests that write
+// the store directly read it back as before.
+const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post)$/;
+const MEMO_MS = 60 * 1000;
+const MEMO_READS = new Set(['GET', 'HGETALL']);
+const memo = new Map(); // `${command} ${key}` -> { at, value }
+export const memoOn = (env) =>
+  env.STORE_MEMO === '1' || (env.STORE_MEMO !== '0' && Boolean(env.VERCEL));
+/** The keys a command writes (any command but a read; EVAL's are named in its arguments). */
+function writtenKeys([name, ...args]) {
+  const cmd = String(name).toUpperCase();
+  if (
+    MEMO_READS.has(cmd) ||
+    [
+      'HGET',
+      'HMGET',
+      'MGET',
+      'TTL',
+      'PTTL',
+      'EXISTS',
+      'SCAN',
+      'PFCOUNT',
+      'ZSCORE',
+      'ZRANGE',
+      'ZREVRANGE',
+    ].includes(cmd)
+  )
+    return [];
+  if (cmd === 'EVAL' || cmd === 'EVALSHA')
+    return args.slice(2, 2 + (Number(args[1]) || 0)).map(String);
+  if (cmd === 'DEL' || cmd === 'UNLINK') return args.map(String);
+  return [String(args[0])];
+}
+/** Forgets everything remembered (tests). */
+export const forgetMemo = () => memo.clear();
+
 /** Runs store commands in one request; returns their results in order (throws on any error). */
-export async function store(commands, { env = process.env } = {}) {
+export async function store(commands, { env = process.env, now = Date.now() } = {}) {
   const cfg = storeConfig(env);
   if (!cfg) throw Object.assign(new Error('no store'), { code: 'no_store' });
+  const on = memoOn(env);
+  const results = new Array(commands.length);
+  let send = commands.map((c, i) => i);
+  if (on) {
+    // Written here: forgotten, and not answered from memory in this same request
+    const written = new Set(commands.flatMap(writtenKeys).filter((k) => MEMO.test(k)));
+    for (const k of written) for (const r of MEMO_READS) memo.delete(`${r} ${k}`);
+    send = [];
+    commands.forEach((c, i) => {
+      const key = String(c[1]);
+      const hit =
+        MEMO_READS.has(String(c[0]).toUpperCase()) && MEMO.test(key) && !written.has(key)
+          ? memo.get(`${String(c[0]).toUpperCase()} ${key}`)
+          : null;
+      if (hit && now - hit.at < MEMO_MS)
+        results[i] = Array.isArray(hit.value) ? [...hit.value] : hit.value;
+      else send.push(i);
+    });
+    if (!send.length) return results;
+  }
   const res = await fetch(`${cfg.url}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commands),
+    body: JSON.stringify(send.map((i) => commands[i])),
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`store ${res.status}`);
   const out = await res.json();
-  return out.map((r) => {
+  out.forEach((r, j) => {
     if (r && r.error) throw new Error(`store: ${r.error}`);
-    return r ? r.result : null;
+    const i = send[j];
+    results[i] = r ? r.result : null;
+    if (!on) return;
+    const [name, key] = commands[i];
+    const cmd = String(name).toUpperCase();
+    if (
+      MEMO_READS.has(cmd) &&
+      MEMO.test(String(key)) &&
+      !commands.some((c) => writtenKeys(c).includes(String(key)))
+    )
+      memo.set(`${cmd} ${key}`, {
+        at: now,
+        value: Array.isArray(results[i]) ? [...results[i]] : results[i],
+      });
   });
+  return results;
 }
 
 const month = (now = new Date()) => now.toISOString().slice(0, 7);
