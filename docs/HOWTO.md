@@ -579,7 +579,9 @@ last redrawn: while the fire burns that's at least every 5 minutes, or at once w
 
 **Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
-rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). The numbers are
+rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). Only a spare of its kind
+can be traded: two regular to trade a regular, two Shiny to trade a Shiny, so nobody loses
+their last copy of either. The numbers are
 `COINS` and `REROLL_COST` in `api/_lantern.js`.
 
 **The shop** (🛒 in the album, `/fire action:🛒 The shop`, or on the page under the profile card; rerolls on the page are in a sticker's own view): the **Hearth**, three shared

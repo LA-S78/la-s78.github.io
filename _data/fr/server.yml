@@ -471,11 +471,9 @@ bot_lantern:
   coins_gained: "🪙 +{coins} pièces · {total} au total"
   album_coins: "🪙 **{coins}** pièces"
   btn_reroll: Relancer
-  reroll_pick_same: "🎲 **Relancer un doublon**\nÉchangez une copie d'un autocollant que vous avez plusieurs fois contre un autre de la **même rareté**, choisi au hasard : ce peut être un que vous n'avez pas encore, ou un autre doublon. Une copie 🌟 Brillant relance toujours en Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copie Brillant · {rarity} · {cost} 🪙 · vous obtiendrez un Brillant"
   reroll_placeholder: Choisissez un doublon à échanger
-  reroll_none: Vous n'avez pas de doublons à relancer. Un autocollant que vous avez réclamé plusieurs fois peut être échangé ici contre un autre de sa rareté.
   reroll_poor: "Une relance coûte **{cost} 🪙**, et vous avez **{coins} 🪙**. Alimentez le phare et attrapez des étincelles pour en gagner plus."
   reroll_done: "🎲 Vous avez échangé un **{old}** contre **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restant."
   reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un doublon.)"

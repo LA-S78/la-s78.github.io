@@ -471,11 +471,9 @@ bot_lantern:
   coins_gained: "🪙 +{coins} jeton · toplam {total}"
   album_coins: "🪙 **{coins}** jeton"
   btn_reroll: Yeniden çek
-  reroll_pick_same: "🎲 **Kopyayı yeniden çek**\nBirden fazla sahip olduğun bir çıkartmayı, aynı nadirlikte rastgele başka bir çıkartmayla takas et: elinde olmayan bir tane veya başka bir kopya çıkabilir. 🌟 Parlak bir kopya her zaman Parlak çıkar.\nÜcret: {costs} 🪙. Elinde **{coins} 🪙** var."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Parlak kopya · {rarity} · {cost} 🪙 · Parlak bir tane alacaksın"
   reroll_placeholder: Takas edilecek bir kopya seç
-  reroll_none: Yeniden çekecek kopyan yok. Birden fazla kez topladığın bir çıkartmayı burada nadirlik seviyesine uygun başka bir şeyle takas edebilirsin.
   reroll_poor: "Yeniden çekme **{cost} 🪙** tutuyor, sende ise **{coins} 🪙** var. İşareti stoke et ve daha fazlasını kazanmak için kıvılcımları yakala."
   reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · 🪙 {coins} kaldı."
   reroll_was_dupe: "(Bundan zaten vardı: kopya olarak sayılır.)"

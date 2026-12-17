@@ -471,11 +471,9 @@ bot_lantern:
   coins_gained: "🪙 +{coins} monedas · {total} en total"
   album_coins: "🪙 **{coins}** monedas"
   btn_reroll: Volver a lanzar
-  reroll_pick_same: "🎲 **Relanzar un duplicado**\nCambia una copia de una pegatina que tienes más de una vez por otra de la **misma rareza**, elegida al azar: podría ser una que aún no tienes, u otro duplicado. Una copia 🌟 Brillante siempre se relanza como Brillante.\nCoste: {costs} 🪙. Tienes **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copia Brillante · {rarity} · {cost} 🪙 · obtendrás una Brillante"
   reroll_placeholder: Elige un duplicado para cambiar
-  reroll_none: No tienes duplicados para relanzar. Una pegatina que hayas reclamado más de una vez puede cambiarse aquí por otra de su rareza.
   reroll_poor: "Un relanzamiento cuesta **{cost} 🪙**, y tienes **{coins} 🪙**. Aviva la baliza y atrapa chispas para ganar más."
   reroll_done: "🎲 Cambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Ya tenías esta: cuenta como un duplicado.)"

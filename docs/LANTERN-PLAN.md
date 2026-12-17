@@ -269,6 +269,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    gives a Shiny. A rarity with one sticker can't be rerolled. The cost and the copy
    are taken in one script, so two presses at once can't both spend the same spare. "Wipe
    everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
+   **Spares only (owner, 2026-12-17):** a copy can be traded only with two of its kind: two
+   plain copies to trade a plain one, two Shiny to trade a Shiny (`spare`), so the last plain
+   copy and the last Shiny are always kept. 1 plain + 1 Shiny has nothing to reroll.
    *S3b, the shop (built):* `api/_lantern_shop.js`; 🛒 **Shop** in the album and
    `/fire action:shop` open it privately, with two menus.
    - **The Hearth** (shared, Redis hash `hearth`: coins given to each upgrade): 🪶 Bellows

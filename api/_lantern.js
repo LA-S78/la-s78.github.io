@@ -24,7 +24,9 @@
 //     stickers by rarity (Common 10 … Relic 165), Shiny ×2, a duplicate half.
 //   - Players' levels: level n → n+1 takes 100 + 50 × (n − 1) XP.
 //   - Coins (step S3, owner, 2026-12-15): a stoke 2, a relight 3, a spark caught 3. Spent on
-//     a reroll (owner, 2026-12-15): one copy of a duplicate and REROLL_COST[its rarity] coins
+//     a reroll (owner, 2026-12-15): one spare copy of its kind (two plain copies to trade a
+//     plain one, two Shiny to trade a Shiny: the last of each kind is kept, owner, 2026-12-17)
+//     and REROLL_COST[its rarity] coins
 //     for another sticker of the same rarity (today's), any but the one traded: it can be one
 //     the player has already, so it's a gamble. A Shiny copy traded gives a Shiny sticker; a
 //     plain one has a drop's 5% chance.
@@ -466,17 +468,35 @@ export async function saveAvatar(uid, url, { env = process.env } = {}) {
 }
 
 /**
- * What a player could reroll: [{ sticker, n, shiny, plain, cost }] for each sticker they have
- * more than once whose rarity (today's) has another sticker, in the set's order. `plain`: plain
- * copies (n − shiny); a Shiny copy can be traded when `shiny` > 0, a plain one when `plain` > 0.
+ * Whether a player may trade a copy of a sticker held as `got` ({ n, shiny }): only a spare of
+ * its kind (owner, 2026-12-17: "Only rerollable if 2+ of the same sticker and type are owned"),
+ * so the last plain copy and the last Shiny are always kept.
+ */
+export const spare = (got, shiny) => {
+  const s = Number(got?.shiny) || 0;
+  return (shiny ? s : (Number(got?.n) || 0) - s) >= 2;
+};
+
+/**
+ * What a player could reroll: [{ sticker, n, shiny, plain, cost, spare: { plain, shiny } }] for
+ * each sticker with a spare copy of either kind (spare) whose rarity (today's) has another
+ * sticker, in the set's order. `plain`: plain copies (n − shiny).
  */
 export const duplicates = (player, stickers = STICKERS) =>
   stickers
-    .filter((s) => (player.stickers[s.id]?.n || 0) > 1)
+    .filter((s) => spare(player.stickers[s.id], false) || spare(player.stickers[s.id], true))
     .filter((s) => stickers.some((o) => o.id !== s.id && o.rarity === s.rarity))
     .map((s) => {
-      const { n, shiny } = player.stickers[s.id];
-      return { sticker: s, n, shiny, plain: n - shiny, cost: REROLL_COST[s.rarity] };
+      const got = player.stickers[s.id];
+      const { n, shiny } = got;
+      return {
+        sticker: s,
+        n,
+        shiny,
+        plain: n - shiny,
+        cost: REROLL_COST[s.rarity],
+        spare: { plain: spare(got, false), shiny: spare(got, true) },
+      };
     });
 
 /** A reroll's new sticker (pure): any other of the traded one's rarity, at even odds. */
@@ -486,16 +506,15 @@ export function rerollSticker(rand, stickers, traded) {
   return pool.length ? pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))] : null;
 }
 
-// Takes the cost and one copy of the duplicate, if the player still has both (KEYS[1] the
-// player; ARGV: sticker id, cost, 1 to trade a Shiny copy). 1: done; 0: too few coins; -1: no
-// such spare copy.
+// Takes the cost and one spare copy of its kind, if the player still has both (KEYS[1] the
+// player; ARGV: sticker id, cost, 1 to trade a Shiny copy): two Shiny copies for a Shiny trade,
+// two plain ones for a plain trade (spare). 1: done; 0: too few coins; -1: no such spare copy.
 const REROLL_SCRIPT = `
 local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[1]) or '0')
 local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[1]) or '0')
-if n < 2 then return -1 end
 if ARGV[3] == '1' then
-  if s < 1 then return -1 end
-elseif n - s < 1 then return -1 end
+  if s < 2 then return -1 end
+elseif n - s < 2 then return -1 end
 local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
 if coins < tonumber(ARGV[2]) then return 0 end
 redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
@@ -504,7 +523,7 @@ if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[1], -1) end
 return 1`;
 
 /**
- * A player trades one copy of a duplicate (a Shiny one if `shiny`) and its rarity's
+ * A player trades one spare copy of its kind (a Shiny one if `shiny`; see spare) and its rarity's
  * REROLL_COST for another sticker of that rarity. Returns { result: 'poor', coins, cost } (too
  * few coins), { result: 'none' } (no such spare copy any more, or nothing to roll), or
  * { result: 'ok', traded, sticker, shiny, duplicate, xp, xpTotal, coins, cost } (coins: left).
@@ -752,8 +771,9 @@ export async function wildDrop({ now = Date.now(), rand = Math.random, env = pro
 
 /**
  * A player claims the waiting sticker: first come, first served. Returns { gone, lastClaim }
- * when there's none (someone was quicker), else { sticker, rarity, shiny, duplicate, xp,
- * xpTotal } (rarity: the one it fell with, which its XP follows).
+ * when there's none (someone was quicker), else { sticker, rarity, shiny, duplicate, spare, xp,
+ * xpTotal } (rarity: the one it fell with, which its XP follows; spare: the player now has a
+ * spare copy of it, of either kind, to reroll).
  */
 export async function claim({ uid, name, now = Date.now(), env = process.env }) {
   const k = keys(env, uid);
@@ -776,14 +796,19 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
     if (Number(saved) !== 1) continue;
     await announceBeacon(out.beacon, { env, now });
     const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
-    const [count, mine] = await store(
+    const [count, mine, shinyBefore] = await store(
       [
         ['HINCRBY', k.player, `c:${sticker.id}`, 1],
         ['HMGET', k.player, 'boost', 'boostUntil'],
+        ['HGET', k.player, `s:${sticker.id}`],
       ],
       { env },
     );
     const duplicate = Number(count) > 1;
+    const shinies = (Number(shinyBefore) || 0) + (out.drop.shiny ? 1 : 0);
+    // A spare copy of this sticker now (two plain or two Shiny), so it could be rerolled at once
+    const got = { n: Number(count), shiny: shinies };
+    const hasSpare = spare(got, false) || spare(got, true);
     const rarity = out.drop.rarity || sticker.rarity;
     const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now);
     const xp = boosted(stickerXp(rarity, { shiny: out.drop.shiny, duplicate }), boost);
@@ -800,6 +825,7 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
       rarity,
       shiny: out.drop.shiny,
       duplicate,
+      spare: hasSpare,
       xp,
       xpTotal: Number(xpTotal),
       boost,
