@@ -1862,6 +1862,36 @@ map_seasons:
   save: Speichern
   confirm_s2: 'Dies verschiebt unseren Server ({server}) auf die Karte der Saison 2: Die Kartenseite öffnet sich für alle in Saison 2. Speichern?'
   confirm_s1: Dies setzt unseren Server ({server}) für alle zurück auf die Karte der Saison 1. Speichern?
+sticker_check:
+  title: Sticker-Kunst
+  loading: Sticker werden geladen…
+  failed: 'Die Sticker konnten nicht geladen werden: {error}'
+  help: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen drei Bildern: Raw (das Originalbild, aus dem der Sticker erstellt wurde, wie es gesendet wurde), Regular (das Bild, das die Spieler sehen) und Shiny (das animierte Bild). Vollständige Sticker haben alle drei. Tippe auf ein Bild, um es zu öffnen.'
+  filter: Anzeigen
+  filter_all: Alle
+  filter_complete: Vollständig
+  filter_needs_raw: Benötigt Raw
+  filter_needs_shiny: Benötigt Shiny
+  filter_missing: Noch kein Bild
+  search: Sticker finden
+  none: Keine passenden Sticker gefunden.
+  col_sticker: Sticker
+  col_raw: Raw
+  col_regular: Regular
+  col_shiny: Shiny
+  col_state: Status
+  missing_pic: Noch nicht erstellt
+  broken_pic: Gelistet, aber die Datei ist nicht auf der Seite
+  state_complete: Vollständig
+  state_needs_raw: Benötigt Raw
+  state_needs_shiny: Benötigt Shiny
+  state_needs_both: Benötigt Raw und Shiny
+  state_missing: Noch kein Bild
+  rarity_common: Gewöhnlich
+  rarity_uncommon: Ungewöhnlich
+  rarity_rare: Selten
+  rarity_epic: Episch
+  rarity_relic: Relikt
 board_pings:
   title: Planungsboard-Pings
   loading: Wird geladen…

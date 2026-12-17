@@ -1862,6 +1862,36 @@ map_seasons:
   save: Salva
   confirm_s2: 'Questo sposterà il nostro server ({server}) sulla mappa della Stagione 2: la pagina della mappa si aprirà sulla Stagione 2 per tutti. Salvare?'
   confirm_s1: Questo riporterà il nostro server ({server}) sulla mappa della Stagione 1 per tutti. Salvare?
+sticker_check:
+  title: Arte degli adesivi
+  loading: Caricamento degli adesivi…
+  failed: 'Impossibile caricare gli adesivi: {error}'
+  help: 'Ogni adesivo di Keep the Lantern Lit con le sue tre immagini: grezza (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), regolare (l''immagine che i giocatori vedono) e Shiny (quella animata). Gli adesivi completi hanno tutte e tre le versioni. Tocca un''immagine per aprirla.'
+  filter: Mostra
+  filter_all: Tutti
+  filter_complete: Completi
+  filter_needs_raw: Manca la grezza
+  filter_needs_shiny: Manca uno Shiny
+  filter_missing: Nessuna immagine ancora
+  search: Trova un adesivo
+  none: Nessun adesivo trovato.
+  col_sticker: Adesivo
+  col_raw: Grezza
+  col_regular: Regolare
+  col_shiny: Shiny
+  col_state: Stato
+  missing_pic: Non ancora creata
+  broken_pic: Presente in elenco, ma il file non è sul sito
+  state_complete: Completo
+  state_needs_raw: Manca la grezza
+  state_needs_shiny: Manca uno Shiny
+  state_needs_both: Manca la grezza e uno Shiny
+  state_missing: Nessuna immagine ancora
+  rarity_common: Comune
+  rarity_uncommon: Non comune
+  rarity_rare: Raro
+  rarity_epic: Epico
+  rarity_relic: Reliquia
 board_pings:
   title: Notifiche bacheca pianificazione
   loading: Caricamento...

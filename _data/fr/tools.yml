@@ -1862,6 +1862,36 @@ map_seasons:
   save: Enregistrer
   confirm_s2: 'Ceci déplace notre serveur ({server}) vers la carte de la Saison 2 : la page de la carte s''ouvrira sur la Saison 2 pour tout le monde. Enregistrer ?'
   confirm_s1: Ceci remet notre serveur ({server}) sur la carte de la Saison 1 pour tout le monde. Enregistrer ?
+sticker_check:
+  title: Art des autocollants
+  loading: Chargement des autocollants...
+  failed: 'Les autocollants n''ont pas pu être chargés : {error}'
+  help: 'Chaque autocollant Keep the Lantern Lit avec ses trois images : brute (l''image originale à partir de laquelle l''autocollant a été créé, telle qu''elle a été envoyée), régulière (l''image que les joueurs voient) et Brillante (l''image animée). Les autocollants complets possèdent les trois. Appuyez sur une image pour l''ouvrir.'
+  filter: Afficher
+  filter_all: Tous
+  filter_complete: Complet
+  filter_needs_raw: Brute manquante
+  filter_needs_shiny: Brillante manquante
+  filter_missing: Aucune image pour l'instant
+  search: Trouver un autocollant
+  none: Aucun autocollant ne correspond.
+  col_sticker: Autocollant
+  col_raw: Brute
+  col_regular: Régulière
+  col_shiny: Brillante
+  col_state: Statut
+  missing_pic: Pas encore fait
+  broken_pic: Répertorié, mais le fichier n'est pas sur le site
+  state_complete: Complet
+  state_needs_raw: Brute manquante
+  state_needs_shiny: Brillante manquante
+  state_needs_both: Brute et Brillante manquantes
+  state_missing: Aucune image pour l'instant
+  rarity_common: Commun
+  rarity_uncommon: Peu commun
+  rarity_rare: Rare
+  rarity_epic: Épique
+  rarity_relic: Relique
 board_pings:
   title: Notifications du tableau de planification
   loading: Chargement...

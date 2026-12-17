@@ -1862,6 +1862,36 @@ map_seasons:
   save: Guardar
   confirm_s2: 'Esto mueve nuestro servidor ({server}) al mapa de la Temporada 2: la página del mapa se abrirá en la Temporada 2 para todos. ¿Guardar?'
   confirm_s1: Esto devuelve nuestro servidor ({server}) al mapa de la Temporada 1 para todos. ¿Guardar?
+sticker_check:
+  title: Arte de pegatinas
+  loading: Cargando las pegatinas…
+  failed: 'No se pudieron cargar las pegatinas: {error}'
+  help: 'Cada pegatina de Keep the Lantern Lit con sus tres imágenes: cruda (la imagen original desde la que se creó la pegatina, tal como se envió), regular (la imagen que ven los jugadores) y brillante (la animada). Las pegatinas completas tienen las tres. Toca una imagen para abrirla.'
+  filter: Mostrar
+  filter_all: Todas
+  filter_complete: Completas
+  filter_needs_raw: Necesita la cruda
+  filter_needs_shiny: Necesita una brillante
+  filter_missing: Sin imagen aún
+  search: Buscar una pegatina
+  none: Ninguna pegatina coincide.
+  col_sticker: Pegatina
+  col_raw: Cruda
+  col_regular: Regular
+  col_shiny: Brillante
+  col_state: Estado
+  missing_pic: Aún no creada
+  broken_pic: Listada, pero el archivo no está en el sitio
+  state_complete: Completa
+  state_needs_raw: Necesita la cruda
+  state_needs_shiny: Necesita una brillante
+  state_needs_both: Necesita la cruda y una brillante
+  state_missing: Sin imagen aún
+  rarity_common: Común
+  rarity_uncommon: Poco común
+  rarity_rare: Rara
+  rarity_epic: Épica
+  rarity_relic: Reliquia
 board_pings:
   title: Notificaciones del tablero de planificación
   loading: Cargando…

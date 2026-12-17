@@ -1862,6 +1862,36 @@ map_seasons:
   save: Kaydet
   confirm_s2: 'Bu, sunucumuzu ({server}) 2. Sezon haritasına taşır: harita sayfası herkes için 2. Sezonda açılır. Kaydedilsin mi?'
   confirm_s1: Bu, sunucumuzu ({server}) herkes için tekrar 1. Sezon haritasına alır. Kaydedilsin mi?
+sticker_check:
+  title: Çıkartma sanatı
+  loading: Çıkartmalar yükleniyor…
+  failed: 'Çıkartmalar yüklenemedi: {error}'
+  help: 'Feneri Yak çıkartmalarının her biri üç resimden oluşur: ham (çıkartmanın yapıldığı orijinal resim, gönderildiği haliyle), normal (oyuncuların gördüğü resim) ve Parlak (animasyonlu olan). Tamamlanmış çıkartmalar her üçünü de içerir. Bir resmi açmak için üzerine dokunun.'
+  filter: Göster
+  filter_all: Hepsi
+  filter_complete: Tamamlandı
+  filter_needs_raw: Ham resim gerekiyor
+  filter_needs_shiny: Parlak resim gerekiyor
+  filter_missing: Henüz resim yok
+  search: Bir çıkartma bul
+  none: Eşleşen çıkartma yok.
+  col_sticker: Çıkartma
+  col_raw: Ham
+  col_regular: Normal
+  col_shiny: Parlak
+  col_state: Durum
+  missing_pic: Henüz yapılmadı
+  broken_pic: Listelenmiş ancak dosya sitede yok
+  state_complete: Tamamlandı
+  state_needs_raw: Ham resim gerekiyor
+  state_needs_shiny: Parlak resim gerekiyor
+  state_needs_both: Ham ve Parlak resim gerekiyor
+  state_missing: Henüz resim yok
+  rarity_common: Yaygın
+  rarity_uncommon: Sıradan
+  rarity_rare: Nadir
+  rarity_epic: Destansı
+  rarity_relic: Yadigâr
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…
