@@ -616,3 +616,174 @@
   min-width: 0;
   flex: 0 1 18rem;
 }
+
+/* --- Sticker art (js/sticker-check.js; owner, 2026-12-17): a box of about ten rows that
+   scrolls, so 88+ stickers don't stretch the page --- */
+.st-stickers {
+  grid-column: 1 / -1;
+}
+
+.sc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.sc-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sc-filter {
+  padding: 4px 10px;
+  font-size: 0.85rem;
+}
+
+.sc-filter.is-on {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.sc-count {
+  margin-left: 4px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-search {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.sc-scroll {
+  /* About ten rows (one row: a 52px picture and padding), the header kept on top */
+  max-height: calc(10 * 64px + 38px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.sc-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.sc-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px;
+  text-align: left;
+  background: var(--surface-dark);
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.sc-table tbody th,
+.sc-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+  text-align: left;
+}
+
+.sc-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.sc-name {
+  display: block;
+  font-weight: 600;
+}
+
+.sc-meta {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  opacity: 0.75;
+}
+
+.sc-pic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+}
+
+.sc-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sc-pic.is-missing {
+  border: 1px dashed var(--border-color);
+  opacity: 0.6;
+}
+
+.sc-pic.is-broken {
+  border-color: var(--danger-deep);
+  opacity: 1;
+}
+
+.sc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 0.85rem;
+}
+
+.sc-none {
+  padding: 1rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
+@media (max-width: 560px) {
+  .sc-pic {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sc-name {
+    overflow-wrap: anywhere;
+  }
+
+  /* The status as its icon only, so the five columns fit */
+  .sc-state-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sc-table thead th {
+    padding: 6px 4px;
+    font-size: 0.72rem;
+  }
+
+  .sc-table {
+    font-size: 0.82rem;
+  }
+
+  .sc-table tbody th,
+  .sc-table td {
+    padding: 5px 4px;
+  }
+
+  .sc-scroll {
+    max-height: calc(10 * 58px + 34px);
+  }
+}
