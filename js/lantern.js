@@ -20,7 +20,8 @@
 //   device for less motion.
 // - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
 //   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
-//   spare copy can be rerolled from the sticker's own view.
+//   spare copy of its kind (never the last plain copy or the last Shiny) can be rerolled from
+//   the sticker's own view.
 // - Spark rounds (step S4b): when one runs (started by a stoke here or in Discord), five
 //   lanterns appear over the brazier and sparks rise towards them, drawn here from the round's
 //   seed (js/lantern-sparks.js), smoothly; press a lantern (or 1–5) as a spark reaches it.
@@ -510,7 +511,7 @@ async function shopAction(body, where = 'ln-shop-toast') {
   }
 }
 
-/** Rerolling from the sticker's view: a plain copy, or the Shiny one (for a Shiny). */
+/** Rerolling from the sticker's view: a spare plain copy, or a spare Shiny one. */
 function drawReroll(s, got) {
   const box = $('ln-reroll');
   const shop = state.data.shop;
@@ -519,11 +520,19 @@ function drawReroll(s, got) {
   box.hidden = !(got.n > 1 && cost);
   if (box.hidden) return;
   const coins = state.data.me.coins || 0;
-  const plain = got.n - (got.shiny || 0);
+  // Only a spare of its kind (owner, 2026-12-17): two plain copies to trade a plain one, two
+  // Shiny to trade a Shiny, so the last of each kind is kept
+  const shinies = got.shiny || 0;
+  const plain = got.n - shinies >= 2;
+  const shinySpare = shinies >= 2;
+  if (!plain && !shinySpare) {
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t('reroll_keep_last'))}</p>`;
+    return;
+  }
   const btn = (shiny, label) =>
     `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
   box.innerHTML = `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
-    <div class="ln-reroll-row">${plain > 0 ? btn(false, t('reroll_btn', { cost })) : ''}${got.shiny ? btn(true, t('reroll_shiny_btn', { cost })) : ''}</div>
+    <div class="ln-reroll-row">${plain ? btn(false, t('reroll_btn', { cost })) : ''}${shinySpare ? btn(true, t('reroll_shiny_btn', { cost })) : ''}</div>
     ${coins < cost && others ? `<p class="ln-reroll-note">${esc(t('too_poor', { cost, coins }))}</p>` : ''}`;
 }
 

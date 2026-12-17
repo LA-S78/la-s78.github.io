@@ -95,7 +95,9 @@ Pick 3 to 5 players, ideally in different time zones.
       the album (or under a duplicate's claim) lists the copies you can afford, a 🌟 Shiny copy
       as its own choice; choosing one swaps it for another sticker of the same rarity (maybe
       one you have) and takes its cost. A Shiny copy gives a Shiny. With too few coins, it says
-      how many the cheapest needs.
+      how many the cheapest needs. With 1 regular + 1 🌟 Shiny of a sticker there's nothing
+      to reroll (🎲 says you need two of the same kind); with two of a kind only that kind is
+      offered, and the menu counts that kind's copies ("Rin ×2", "🌟 Rin ×2").
 - [ ] **The shop:** 🛒 **Shop** in the album (or `/fire action:🛒 The shop`) shows your
       coins, the Hearth's three upgrades with their levels and progress, and the boosters.
       Give 10 🪙 to an upgrade: the shop comes back saying so, with its new level (the game's
@@ -104,7 +106,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **The shop on the page:** on `/lantern.html` (and in the Activity), the profile card
       shows your coins; the shop under it lists the Hearth and the boosters. Give 10 to an
       upgrade and buy a booster: the shop says so beneath it and the coins go down. Open a
-      sticker you have twice: **Reroll a copy** trades it and shows the new sticker.
+      sticker you have twice (both regular): **Reroll a copy** trades it and shows the new
+      sticker. Open one you hold as 1 regular + 1 Shiny: no buttons, and a note that the last
+      of each kind is kept.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/fire action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

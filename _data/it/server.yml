@@ -471,11 +471,9 @@ bot_lantern:
   coins_gained: "🪙 +{coins} monete · {total} in totale"
   album_coins: "🪙 **{coins}** monete"
   btn_reroll: Ritenta
-  reroll_pick_same: "🎲 **Ritenta un duplicato**\nScambia una copia di un adesivo di cui hai più di una copia per un altro della **stessa rarità**, scelto a caso: potrebbe essere uno che non hai ancora o un altro duplicato. Una copia 🌟 Shiny si trasforma sempre in uno Shiny.\nCosto: {costs} 🪙. Hai **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copia Shiny · {rarity} · {cost} 🪙 · riceverai uno Shiny"
   reroll_placeholder: Scegli un duplicato da scambiare
-  reroll_none: Non hai duplicati da ritentare. Un adesivo che hai reclamato più di una volta può essere scambiato qui per un altro della stessa rarità.
   reroll_poor: "Un tentativo costa **{cost} 🪙**, e tu hai **{coins} 🪙**. Attizza il faro e cattura le scintille per guadagnarne di più."
   reroll_done: "🎲 Hai scambiato un **{old}** per **{name}** ({rarity})! +{xp} PE · 🪙 {coins} rimaste."
   reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"

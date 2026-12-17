@@ -471,11 +471,9 @@ bot_lantern:
   coins_gained: "🪙 +{coins} Münzen · {total} insgesamt"
   album_coins: "🪙 **{coins}** Münzen"
   btn_reroll: Neu würfeln
-  reroll_pick_same: "🎲 **Duplikat neu würfeln**\nTausche ein Exemplar eines Stickers, den du mehr als einmal hast, gegen einen anderen der **gleichen Seltenheit**, zufällig ausgewählt: Es könnte einer sein, den du noch nicht hast, oder ein weiteres Duplikat. Eine 🌟 Shiny-Kopie wird immer zu einem Shiny neu gewürfelt.\nKosten: {costs} 🪙. Du hast **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Shiny-Kopie · {rarity} · {cost} 🪙 · du erhältst einen Shiny"
   reroll_placeholder: Wähle ein Duplikat zum Tauschen
-  reroll_none: Du hast keine Duplikate zum Neuwürfeln. Ein Sticker, den du mehr als einmal beansprucht hast, kann hier gegen einen anderen seiner Seltenheit getauscht werden.
   reroll_poor: "Ein Neuwürfeln kostet **{cost} 🪙**, und du hast **{coins} 🪙**. Schüre das Leuchtfeuer und fange Funken, um mehr zu verdienen."
   reroll_done: "🎲 Du hast einen **{old}** gegen **{name}** ({rarity}) getauscht! +{xp} XP · 🪙 {coins} übrig."
   reroll_was_dupe: "(Du hattest diesen bereits: er zählt als Duplikat.)"

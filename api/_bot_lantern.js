@@ -502,7 +502,7 @@ async function doClaim(ctx, { uid, name, site }) {
         : say('bot_lantern.nothing_to_claim'),
     );
   }
-  const { sticker, rarity, shiny, duplicate, xp, xpTotal, boost } = out;
+  const { sticker, rarity, shiny, duplicate, spare, xp, xpTotal, boost } = out;
   const text = say(duplicate ? 'bot_lantern.claimed_dupe' : 'bot_lantern.claimed_new', {
     icon: shiny ? '🌟' : '✨',
     name: sticker.name,
@@ -523,8 +523,8 @@ async function doClaim(ctx, { uid, name, site }) {
           : {}),
       },
     ],
-    // A duplicate can be traded at once (step S3)
-    components: duplicate ? [{ type: 1, components: [rerollButton()] }] : [],
+    // A spare of its kind can be traded at once (step S3; a duplicate of the other kind can't)
+    components: spare ? [{ type: 1, components: [rerollButton()] }] : [],
   });
 }
 
@@ -544,12 +544,13 @@ const rerollButton = () => ({
  */
 function rerollChoice(p, stickers) {
   const dupes = duplicates(p, stickers);
-  if (!dupes.length) return { content: say('bot_lantern.reroll_none'), components: [] };
+  if (!dupes.length) return { content: say('bot_lantern.reroll_none_spare'), components: [] };
+  // Only a spare of its kind (the last plain copy and the last Shiny are kept)
   const choices = dupes
     .filter((d) => d.cost <= p.coins)
     .flatMap((d) => [
-      ...(d.plain > 0 ? [{ d, shiny: false }] : []),
-      ...(d.shiny > 0 ? [{ d, shiny: true }] : []),
+      ...(d.spare.plain ? [{ d, shiny: false }] : []),
+      ...(d.spare.shiny ? [{ d, shiny: true }] : []),
     ]);
   if (!choices.length) {
     const cost = Math.min(...dupes.map((d) => d.cost));
@@ -559,7 +560,7 @@ function rerollChoice(p, stickers) {
     .map(([r, c]) => `${rarityName(r)} ${c}`)
     .join(' · ');
   return {
-    content: say('bot_lantern.reroll_pick_same', { costs, coins: p.coins }),
+    content: say('bot_lantern.reroll_pick_spare', { costs, coins: p.coins }),
     components: [
       {
         type: 1,
@@ -569,7 +570,11 @@ function rerollChoice(p, stickers) {
             custom_id: 'lantern:rerollpick',
             placeholder: say('bot_lantern.reroll_placeholder'),
             options: choices.slice(0, 25).map(({ d, shiny }) => ({
-              label: (shiny ? `🌟 ${d.sticker.name}` : `${d.sticker.name} ×${d.n}`).slice(0, 100),
+              // The copies of that kind held (×2 meant two in all, a Shiny included)
+              label: (shiny
+                ? `🌟 ${d.sticker.name} ×${d.shiny}`
+                : `${d.sticker.name} ×${d.plain}`
+              ).slice(0, 100),
               value: shiny ? `${d.sticker.id}:s` : d.sticker.id,
               description: say(shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt', {
                 rarity: rarityName(d.sticker.rarity),
