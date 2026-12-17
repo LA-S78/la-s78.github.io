@@ -1,0 +1,170 @@
+/**
+ * js/lantern-engage.js - the Steward tools page's "Lantern engagement" card (owner,
+ * 2026-12-17: a "temporary user tracker to measure engagement"). What players did in Keep the
+ * Lantern Lit over the last 7 or 30 days, on the website, in the Discord Activity and in
+ * Discord itself (api/_lantern_engage.js, through /api/dashboard?lantern=engagement, Stewards
+ * only): how many different players (an estimate, no IDs are kept), each day's, the actions,
+ * how often a sticker was claimed or missed and how quickly, and the busiest hours.
+ *
+ *   LanternEngage.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
+ *
+ * Strings: the page's `lantern_engage` section (_data/<lang>/tools.yml).
+ */
+(function () {
+  const L = (key, vars) => t(`lantern_engage.${key}`, vars);
+  const esc = (v) => window.escapeHtml(v);
+  const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
+  const VIAS = ['web', 'activity', 'discord'];
+  const RANGES = [7, 30];
+  // The table's rows: an event, and where it can happen ('open' is the page's own)
+  const ROWS = [
+    ['open', ['web', 'activity']],
+    ['stoke', VIAS],
+    ['claim', VIAS],
+    ['late', VIAS],
+    ['claim_time', VIAS],
+    ['catch', VIAS],
+    ['album', ['discord']],
+    ['reroll', VIAS],
+    ['shop', ['discord']],
+    ['give', VIAS],
+    ['buy', VIAS],
+    ['share', ['discord']],
+    ['stats', ['discord']],
+    ['refresh', ['discord']],
+  ];
+  const num = (n) => Number(n || 0).toLocaleString(document.documentElement.lang || 'en');
+
+  /** Seconds or minutes, from milliseconds. */
+  function span(ms) {
+    if (!Number.isFinite(ms)) return '—';
+    const s = ms / 1000;
+    return s < 90 ? L('seconds', { n: Math.round(s) }) : L('minutes', { n: Math.round(s / 60) });
+  }
+
+  /** The range's totals: { '<via>:<event>': n } summed over the days. */
+  function totals(days) {
+    const sum = {};
+    for (const d of days)
+      for (const [k, v] of Object.entries(d.counts || {})) sum[k] = (sum[k] || 0) + v;
+    return sum;
+  }
+
+  /** The busiest hours (UTC) over the range, all surfaces: the top three with any activity. */
+  function busiest(days) {
+    const by = Array(24).fill(0);
+    for (const d of days)
+      for (const v of VIAS) (d.hours?.[v] || []).forEach((n, h) => (by[h] += n));
+    return by
+      .map((n, h) => ({ h, n }))
+      .filter((x) => x.n > 0)
+      .sort((a, b) => b.n - a.n || a.h - b.h)
+      .slice(0, 3)
+      .map((x) => `${String(x.h).padStart(2, '0')}:00`);
+  }
+
+  function mount(el, { ask }) {
+    let data = null;
+    let error = '';
+    let range = 7;
+    let loading = false;
+
+    function cell(sum, event, via, where) {
+      if (!where.includes(via)) return '<td class="le-n is-na">—</td>';
+      if (event === 'claim_time') {
+        const n = sum[`${via}:claim`] || 0;
+        return `<td class="le-n">${esc(n ? span((sum[`${via}:claim_ms`] || 0) / n) : '—')}</td>`;
+      }
+      return `<td class="le-n">${esc(num(sum[`${via}:${event}`]))}</td>`;
+    }
+
+    function render() {
+      const head = `<h3>${ic('bar_chart')}${esc(L('title'))}</h3>`;
+      if (!data) {
+        el.innerHTML = `${head}<p class="st-small">${esc(error || L('loading'))}</p>`;
+        return;
+      }
+      const days = data.days || [];
+      const sum = totals(days);
+      const p = data.players || {};
+      const hours = busiest(days);
+      const vias = VIAS.map((v) => `<th scope="col" class="le-n">${esc(L(`via_${v}`))}</th>`).join(
+        '',
+      );
+      el.innerHTML = `
+        ${head}
+        <p class="st-small">${esc(L('help', { days: data.keep || 31 }))}</p>
+        <div class="sc-tools">
+          <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">
+            ${RANGES.map(
+              (r) =>
+                `<button type="button" class="btn btn-secondary sc-filter le-range${r === range ? ' is-on' : ''}" data-range="${r}" aria-pressed="${r === range}">${esc(L('range_days', { n: r }))}</button>`,
+            ).join('')}
+          </div>
+          <button type="button" class="btn btn-secondary sc-filter le-reload"${loading ? ' disabled' : ''}>${ic('refresh')}${esc(L('reload'))}</button>
+        </div>
+        <div class="le-tiles">
+          <div class="le-tile"><span class="le-big">${esc(num(p.all))}</span><span class="le-label">${esc(L('players_all', { n: range }))}</span></div>
+          ${VIAS.map(
+            (v) =>
+              `<div class="le-tile"><span class="le-big">${esc(num(p[v]))}</span><span class="le-label">${esc(L(`via_${v}`))}</span></div>`,
+          ).join('')}
+        </div>
+        <h4 class="le-h">${esc(L('actions_title'))}</h4>
+        <div class="sc-scroll le-scroll">
+          <table class="sc-table le-table">
+            <thead><tr><th scope="col">${esc(L('col_action'))}</th>${vias}</tr></thead>
+            <tbody>${ROWS.map(
+              ([event, where]) =>
+                `<tr><th scope="row">${esc(L(`event_${event}`))}</th>${VIAS.map((v) => cell(sum, event, v, where)).join('')}</tr>`,
+            ).join('')}</tbody>
+          </table>
+        </div>
+        <p class="st-small">${esc(hours.length ? L('busiest', { hours: hours.join(', ') }) : L('busiest_none'))}</p>
+        <h4 class="le-h">${esc(L('days_title'))}</h4>
+        <div class="sc-scroll le-scroll">
+          <table class="sc-table le-table">
+            <thead><tr><th scope="col">${esc(L('col_day'))}</th><th scope="col" class="le-n">${esc(L('col_players'))}</th>${vias}</tr></thead>
+            <tbody>${days
+              .map(
+                (d) =>
+                  `<tr><th scope="row">${esc(d.day)}</th><td class="le-n">${esc(num(d.players?.all))}</td>${VIAS.map((v) => `<td class="le-n">${esc(num(d.players?.[v]))}</td>`).join('')}</tr>`,
+              )
+              .join('')}</tbody>
+          </table>
+        </div>
+        <p class="st-small">${esc(L('note'))}</p>`;
+      el.querySelectorAll('.le-range').forEach((b) =>
+        b.addEventListener('click', () => {
+          range = Number(b.dataset.range);
+          load();
+        }),
+      );
+      el.querySelector('.le-reload').addEventListener('click', load);
+    }
+
+    async function load() {
+      loading = true;
+      if (data) render();
+      try {
+        const r = await ask(`lantern=engagement&days=${range}`);
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(out.error || r.statusText);
+        if (!Array.isArray(out.days)) throw new Error(r.statusText || 'no data');
+        data = out;
+        error = '';
+      } catch (err) {
+        data = null;
+        error = L('failed', { error: err.message });
+      }
+      loading = false;
+      render();
+    }
+
+    render();
+    load();
+    return { reload: load };
+  }
+
+  window.LanternEngage = { mount, totals, busiest };
+})();

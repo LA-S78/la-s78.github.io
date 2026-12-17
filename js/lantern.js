@@ -77,11 +77,13 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     headers: { Authorization: `Bearer ${stored('auth-session')}` },
     cache: 'no-store',
   };
-  let url = `${API}?lantern=${what}${place ? '&place=1' : ''}`;
+  // `via`: the Activity or the website, for the engagement tracker (api/_lantern_engage.js)
+  const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
+  let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
     url = API;
     init.headers['Content-Type'] = 'application/json';
-    init.body = JSON.stringify(body);
+    init.body = JSON.stringify({ ...body, via });
   }
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));

@@ -31,6 +31,7 @@ import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { track } from './_lantern_engage.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -359,6 +360,24 @@ function refusal(ctx) {
   return null;
 }
 
+/** The engagement tracker (api/_lantern_engage.js): something a player did in Discord. */
+const count = (uid, event, more = {}) =>
+  track(lanternPrefix(), event, { uid, via: 'discord', ...more }).catch(() => {});
+// What each button counts as (stoke, claim and catch count their outcome where they happen)
+const BUTTON_EVENTS = {
+  album: 'album',
+  book: 'album',
+  profile: 'album',
+  view: 'album',
+  refresh: 'refresh',
+  rerollpick: 'reroll',
+  shop: 'shop',
+  shopgive: 'give',
+  shopbuy: 'buy',
+  share: 'share',
+  stats: 'stats',
+};
+
 // --- Buttons: lantern:stoke | lantern:claim | lantern:album | lantern:book:<spread> |
 // lantern:profile[:turn] | lantern:share:book:<spread> | lantern:share:profile |
 // lantern:view:<owner>:book:<spread> ---
@@ -373,6 +392,7 @@ export async function handleLanternButton(ctx) {
   const action = custom_id.split(':')[1];
   try {
     await dailyCopy(); // today's copy of the albums in the Gist, by the first to play
+    if (BUTTON_EVENTS[action]) await count(uid, BUTTON_EVENTS[action]);
     if (action === 'stoke') return await doStoke(ctx, { uid, name, site });
     if (action === 'claim') return await doClaim(ctx, { uid, name, site });
     if (action === 'wipe') return await doWipe(ctx, { uid, site, part: custom_id.split(':')[2] });
@@ -450,6 +470,7 @@ async function doStoke(ctx, { uid, name, site }) {
       say('bot_lantern.wait_cooldown_at', { when: ts(out.until), at: ts(out.until, 'T') }),
     );
   }
+  await count(uid, 'stoke');
   const lines = [
     say(out.relit ? 'bot_lantern.relit' : 'bot_lantern.stoked', {
       fuel: Math.round(out.fuel),
@@ -493,6 +514,7 @@ async function doStoke(ctx, { uid, name, site }) {
 
 async function doClaim(ctx, { uid, name, site }) {
   const out = await claim({ uid, name });
+  await (out.gone ? count(uid, 'late') : count(uid, 'claim', { ms: out.after }));
   if (out.gone) {
     const last = out.lastClaim;
     return sendEphemeralMessage(
@@ -1369,10 +1391,12 @@ export async function handleLanternCommand(ctx) {
       );
     if (action === 'shop') {
       if (elsewhere && !steward) return pointThere();
+      await count(uid, 'shop');
       return privately(res, await shopView(uid));
     }
     if (action === 'album' || action === 'profile') {
       if (elsewhere && !steward) return pointThere();
+      await count(uid, 'album');
       if (action === 'profile') return await showProfile(ctx, { uid, name, site });
       return await showAlbum(ctx, { uid, name, site });
     }
@@ -1479,13 +1503,14 @@ export async function sparksAfterStoke(site) {
 async function doCatch(ctx, { uid, name, customId }) {
   const [, , roundId, col] = customId.split(':');
   const { application_id: app, token } = ctx.interaction;
-  await catchSpark({
+  const out = await catchSpark({
     roundId,
     col: Number(col),
     uid,
     name,
     reply: { lang: language(), app, token },
   });
+  if (out?.result === 'caught') await count(uid, 'catch');
   return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
 }
 
@@ -1557,6 +1582,7 @@ export async function handleStickersCommand(ctx) {
     const hidden = optionOf(options, 'hidden') !== false;
     const picked = String(optionOf(options, 'user') || uid);
     if (!/^\d{1,25}$/.test(picked)) return sendEphemeralMessage(res, say('bot_lantern.failed'));
+    await count(uid, 'album');
     const mine = picked === uid;
     if (mine) {
       await saveAvatar(uid, avatarUrl(interaction)).catch(() => {});
@@ -1644,6 +1670,7 @@ export async function handleFireStatsCommand(ctx) {
   try {
     const away = await channelRefusal(ctx, uid);
     if (away) return sendEphemeralMessage(res, away);
+    await count(uid, 'stats');
     const view = await statsView('stickers', 'week');
     if (optionOf(options, 'hidden') === true) return privately(res, view);
     return res.status(200).json({

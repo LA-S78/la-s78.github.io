@@ -773,7 +773,7 @@ export async function wildDrop({ now = Date.now(), rand = Math.random, env = pro
  * A player claims the waiting sticker: first come, first served. Returns { gone, lastClaim }
  * when there's none (someone was quicker), else { sticker, rarity, shiny, duplicate, spare, xp,
  * xpTotal } (rarity: the one it fell with, which its XP follows; spare: the player now has a
- * spare copy of it, of either kind, to reroll).
+ * spare copy of it, of either kind, to reroll; after: ms since it fell).
  */
 export async function claim({ uid, name, now = Date.now(), env = process.env }) {
   const k = keys(env, uid);
@@ -826,6 +826,8 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
       shiny: out.drop.shiny,
       duplicate,
       spare: hasSpare,
+      // How long after it fell (the engagement tracker's time to claim)
+      after: out.drop.at ? Math.max(0, now - out.drop.at) : null,
       xp,
       xpTotal: Number(xpTotal),
       boost,

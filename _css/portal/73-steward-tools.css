@@ -787,3 +787,51 @@
     max-height: calc(10 * 58px + 34px);
   }
 }
+
+/* --- Lantern engagement (js/lantern-engage.js; owner, 2026-12-17): the Sticker art card's
+   tables, with the numbers right-aligned and the totals as tiles --- */
+.le-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.le-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.le-big {
+  font-size: 1.4rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.le-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.le-h {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.le-scroll {
+  max-height: calc(10 * 36px + 38px);
+}
+
+.le-table .le-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.le-table .le-n.is-na {
+  opacity: 0.45;
+}

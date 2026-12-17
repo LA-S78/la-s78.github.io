@@ -140,6 +140,10 @@ Pick 3 to 5 players, ideally in different time zones.
       1–5): "Caught!" at once, and everyone's "🏮 name n" line follows within a moment. Tapping
       an empty lantern rests them all briefly. At the end each player sees what they caught,
       and their coins and XP go up. In Discord, the same round's picture counts page catches too.
+- [ ] **Engagement:** after playing a little on the website, in the Activity and in Discord,
+      Steward Tools → **Lantern engagement** counts it under the right place (the page's
+      30-second checks don't add opens), "Different players" goes up once per person, and
+      "Average time to claim" shows a time.
 - [ ] **Stickers show at once on the page:** keep the page open (website, and the Activity) and
       have someone stoke or claim in Discord, or press the test panel's **Drop a sticker**: the
       waiting sticker appears (or goes) within a second or two, not at the next 30-second check;

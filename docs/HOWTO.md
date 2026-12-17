@@ -550,6 +550,13 @@ original picture the sticker was made from, as it was sent), **regular** (what p
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
 `images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
+**Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
+players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
+many different players, page opens, stokes, stickers claimed and claims pressed too late, the
+average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
+the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
+`api/_lantern_engage.js` and its card.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
