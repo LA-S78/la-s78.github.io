@@ -548,8 +548,7 @@ the picture, a name and a rarity, which stays as you set it (no rank, no daily c
 original picture the sticker was made from, as it was sent), **regular** (what players see) and
 **Shiny** (the animated one). **Complete** stickers have all three; filter by Complete, Needs
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
-`images/lantern/stickers/raw/` (Aedan, Kek and Rin came already cut out, so theirs are missing:
-send Claude the originals if you have them). The list sits in a box of about ten rows that scrolls; tap a picture to open
+`images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
