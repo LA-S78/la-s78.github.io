@@ -57,6 +57,7 @@ import {
   shield,
 } from './_lantern_events.js';
 import { eventPicture } from './_lantern_eventpic.js';
+import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
 import {
   claimNotice,
   discordTime,
@@ -628,7 +629,7 @@ export async function handleLanternButton(ctx) {
       return await doUnlockAlt(ctx, { uid, name, id: custom_id.split(':')[2] });
     if (action === 'burnok') {
       const [, , id, kind] = custom_id.split(':');
-      return await doBurn(ctx, { uid, name, id, shiny: kind === 's' });
+      return await doBurn(ctx, { uid, name, id, shiny: kind === 's', site });
     }
     if (action === 'shop') return privately(ctx.res, await shopView(uid));
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
@@ -1025,7 +1026,7 @@ async function askBurn(ctx) {
 }
 
 /** 🔥 Burn: the copy burned for coins, and the spares' choice again under it. */
-async function doBurn(ctx, { uid, name, id, shiny }) {
+async function doBurn(ctx, { uid, name, id, shiny, site }) {
   const out = await burn({ uid, name, sticker: id, shiny });
   const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
   if (out.result !== 'ok') {
@@ -1041,12 +1042,41 @@ async function doBurn(ctx, { uid, name, id, shiny }) {
     gained: out.gained,
     coins: out.coins,
   });
-  return updateWith(ctx, {
-    content: [done, next.content].join('\n\n'),
-    components: next.components,
+  const back = (choice) => ({
+    content: [done, choice.content].join('\n\n'),
+    components: choice.components,
     embeds: [],
   });
+  const { application_id: app, token } = ctx.interaction || {};
+  const waitUntil = app && token && site ? getWaitUntil() : null;
+  const drawn = STICKERS.find((s) => s.id === out.sticker.id)?.image !== false;
+  if (!waitUntil || !drawn) return updateWith(ctx, back(next));
+  // The sticker burning (no buttons meanwhile), then the spares' choice back with the coins
+  waitUntil(
+    (async () => {
+      await new Promise((r) => setTimeout(r, burnShowMs()));
+      try {
+        const fresh = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+        const r = await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(back(fresh)),
+        });
+        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+      } catch (err) {
+        console.error('Lantern burn message not restored:', err);
+      }
+    })(),
+  );
+  return updateWith(ctx, {
+    content: done,
+    components: [],
+    embeds: [{ color: 0xff7a1a, image: { url: `${site}${burnPicture(out.sticker.id)}` } }],
+  });
 }
+
+/** How long the burn shows (LANTERN_BURN_SHOW_MS shortens it in tests). */
+const burnShowMs = () => Number(process.env.LANTERN_BURN_SHOW_MS) || BURN_SHOW_MS;
 
 /** 🎲: privately, the duplicates to choose from (a new private message). */
 async function showReroll(ctx, { uid }) {

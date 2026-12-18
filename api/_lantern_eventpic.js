@@ -80,7 +80,8 @@ function imageChunks(webp) {
   return Buffer.concat(out);
 }
 /**
- * Frames ({ webp, x, y, w, h }: a still WebP and where it goes; x and y even) as one looping
+ * Frames ({ webp, x, y, w, h, delay? }: a still WebP and where it goes, x and y even; its own
+ * time on screen, else `delay`) as one looping
  * animation on a width×height canvas. Each frame replaces its rectangle (no blending), the
  * rest stays as the frame before left it.
  */
@@ -95,7 +96,7 @@ export function mux(frames, { width, height, delay, alpha = true }) {
       u24(f.y / 2),
       u24(f.w - 1),
       u24(f.h - 1),
-      u24(delay),
+      u24(f.delay ?? delay),
     ]);
     body.push(chunk('ANMF', Buffer.concat([head, Buffer.from([0x02]), imageChunks(f.webp)])));
   }
@@ -381,11 +382,11 @@ export async function drawEventPicture(
 
 // --- Serving ---
 
-const blobToken = () =>
+export const blobToken = () =>
   process.env.ALLIANCE_CARD_IMAGES_READ_WRITE_TOKEN || process.env.BLOB_READ_WRITE_TOKEN || '';
 
 /** One of this site's pictures; the dev site is behind Vercel's protection (its bypass secret). */
-async function fetchPicture(site, path, fetchImpl) {
+export async function fetchPicture(site, path, fetchImpl) {
   const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
   for (const from of site === LIVE ? [site] : [site, LIVE]) {
     const headers = bypass && from !== LIVE ? { 'x-vercel-protection-bypass': bypass } : {};
@@ -398,17 +399,22 @@ async function fetchPicture(site, path, fetchImpl) {
   return null;
 }
 
-const webp = (buf, cache, cdnCache) => ({
+export const webp = (buf, cache, cdnCache) => ({
   status: 200,
   image: buf,
   contentType: 'image/webp',
   cache,
   cdnCache,
 });
-const kept = (buf) => webp(buf, 'public, max-age=2592000, immutable', 'max-age=2592000');
+export const kept = (buf) => webp(buf, 'public, max-age=2592000, immutable', 'max-age=2592000');
 
 /** ?lantern_pic=v1.christmas.fire.roaring.gale.webp → the picture, kept or made now. */
 export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } = {}) {
+  // A sticker burning (api/_lantern_burnpic.js), loaded only when asked for
+  if (String(file).startsWith('burn.')) {
+    const { serveBurnPic } = await import('./_lantern_burnpic.js');
+    return serveBurnPic(String(file), { site, fetchImpl });
+  }
   const want = parseName(file);
   if (!want) return { status: 404, json: { error: 'Not found' } };
   const token = blobToken();
