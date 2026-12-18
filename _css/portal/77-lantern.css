@@ -1735,8 +1735,11 @@
 .ln-lantern {
   --c: #c62828;
   position: relative;
-  width: min(46px, 11.5vw);
-  aspect-ratio: 2 / 3;
+  /* The whole column is the tap area; the drawing is half its width, about a tenth of the
+     scene's, as in Discord's picture (2026-12-18: at 11.5vw they were much too big) */
+  display: grid;
+  place-items: start center;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -1748,7 +1751,7 @@
   /* the lantern's own glow, behind it */
   content: '';
   position: absolute;
-  inset: 18% -30% 2%;
+  inset: 12% 18% 8%;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent) 0%, transparent 70%);
@@ -1759,8 +1762,9 @@
 }
 .ln-lantern svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 50%;
+  aspect-ratio: 2 / 3;
+  height: auto;
   overflow: visible;
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
   transform-origin: 50% 4%;
@@ -1836,9 +1840,12 @@
   }
 }
 .ln-lantern:focus-visible {
+  outline: none;
+}
+.ln-lantern:focus-visible svg {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .ln-lanterns.is-resting .ln-lantern {
   filter: grayscale(0.7) brightness(0.7);

@@ -1647,7 +1647,8 @@ function runRound() {
     ctx.clearRect(0, 0, cw, ch);
     const stage = $('ln-round').getBoundingClientRect();
     const fire = $('ln-brazier').getBoundingClientRect();
-    const lantern = document.querySelector('.ln-lantern').getBoundingClientRect();
+    // The drawing, not its button (the whole column)
+    const lantern = document.querySelector('.ln-lantern svg').getBoundingClientRect();
     const k = cw / Math.max(1, stage.width);
     const box = {
       w: cw,
