@@ -1985,12 +1985,12 @@ lantern:
   ribbon: "[{tag}] {set} · Livello faro {level}"
   sign_in_needed: Accedi con Discord per giocare.
   sign_in: Accedi con Discord
-  wlo_only: Mantieni accesa la lanterna è un gioco di WLO. Accedi come membro WLO per giocare.
-  loading: Accendendo la lanterna...
+  wlo_only: Mantieni accesa la lanterna è il gioco di WLO. Accedi come membro WLO per giocare.
+  loading: Accendendo la lanterna…
   load_failed: Impossibile raggiungere il faro. Riprova tra poco.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
-  state_smoldering: Braci fumanti
+  state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   roaring_bonus: Probabilità Shiny ×2
   oil: "{n}% olio"
@@ -2000,31 +2000,31 @@ lantern:
   never_lit: Mai acceso
   stoke_now: Alimenta (+{n}%)
   relight_now: Riaccendi (+{n}%)
-  stoke_others: Tocca a qualcun altro
+  stoke_others: È il turno di qualcun altro
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio a ogni alimentazione
+  hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio ad alimentazione
   fact_next: Prossimo livello
   fact_next_top: Livello massimo
   fact_next_value_one: tra {n} alimentazione
   fact_next_value_other: tra {n} alimentazioni
-  fact_cold: Si spegne
+  fact_cold: Si raffredda
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"
   drop_heading: Adesivo {rarity}!
   drop_heading_shiny: Adesivo {rarity} Shiny!
-  drop_claim: Tocca per riscattare
-  drop_announce: Un adesivo è caduto dal faro. Il primo a riscattarlo lo tiene.
+  drop_claim: Tocca per reclamare
+  drop_announce: Un adesivo è caduto dal faro. Il primo che lo reclama se lo tiene.
   you_stoked: Hai aggiunto {n}% di olio. +{xp} XP
   you_relit: Hai riacceso il faro. +{xp} XP
   beacon_up: Il faro ha raggiunto il livello {level}!
-  you_dropped: 'È caduto un adesivo: riscattalo prima che lo faccia qualcun altro!'
+  you_dropped: 'È caduto un adesivo: reclamalo prima che lo faccia qualcun altro!'
   wait_cooldown: Il faro è stato alimentato di recente. Prossima alimentazione {when}.
   wait_twice: 'Lo hai alimentato tu per ultimo: la prossima alimentazione deve essere di qualcun altro (o di chiunque una volta che si sarà raffreddato).'
-  claimed_new: Hai riscattato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
-  claimed_dupe: Hai riscattato {name} ({rarity}) di nuovo. +{xp} XP
+  claimed_new: Hai reclamato {name} ({rarity})! Nuovo nel tuo album. +{xp} XP
+  claimed_dupe: Hai reclamato di nuovo {name} ({rarity}). +{xp} XP
   shiny_word: Shiny
-  too_late: 'Troppo tardi: {name} lo ha riscattato.'
+  too_late: 'Troppo tardi: {name} lo ha reclamato.'
   too_late_nobody: 'Troppo tardi: qualcuno è stato più veloce.'
   level_up: Hai raggiunto il livello {level}!
   failed: Non ha funzionato. Riprova.
@@ -2042,28 +2042,28 @@ lantern:
   theme_newyear: Capodanno
   theme_steward_note: 'Stewards: cambia la pagina e il messaggio Discord per tutti.'
   theme_saved: 'Tema impostato: {theme}.'
-  sort_type: Per rango
+  sort_type: Per grado
   sort_rarity: Per rarità
   page_rarity: Pagina {n} · {rarities}
-  guests_title: "[{tag}] Adesivi ospite"
+  guests_title: "[{tag}] Adesivi ospiti"
   guests_count: "{have}/{all}"
-  guests_note: 'Amici da {tag}: scendono dallo stesso fuoco e contano per il tuo album.'
+  guests_note: 'Amici da {tag}: cadono dallo stesso fuoco e contano per il tuo album.'
   guest_of: Ospite da [{tag}]
   guests_afar_title: Ospiti da lontano
-  guests_afar_note: 'Amici da posti lontani: scendono dallo stesso fuoco e contano per il tuo album.'
+  guests_afar_note: 'Amici da posti lontani: cadono dallo stesso fuoco e contano per il tuo album.'
   guest_afar: Ospite da lontano
-  extras_title: Varie ed eventuali
-  extras_note: 'Non sono giocatori, solo oggetti che vale la pena tenere: scendono dallo stesso fuoco e contano per il tuo album.'
+  extras_title: Oggetti vari
+  extras_note: 'Non giocatori, solo cose che vale la pena conservare: cadono dallo stesso fuoco e contano per il tuo album.'
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentazioni
   stat_relights: Riaccensioni
   stat_stickers: Adesivi
   stat_shiny: Shiny
   stat_of: "{n}/{all}"
-  place: 'Rango #{place} di {of} in WLO per XP'
+  place: 'Grado #{place} di {of} in WLO per XP'
   place_none: Alimenta il faro per unirti alla classifica di WLO
   title_kindling: Esca
-  title_ember_tender: Custode di braci
+  title_ember_tender: Custode delle braci
   title_torchbearer: Portatore di torcia
   title_flamekeeper: Custode della fiamma
   title_beacon_warden: Guardiano del faro
@@ -2081,63 +2081,63 @@ lantern:
   download_shiny: Scarica Shiny (animato)
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
-  rank_r5: Leader alleanza (R5)
+  rank_r5: Capo alleanza (R5)
   test_title: Pannello di test
-  test_note: 'Solo steward sul sito di test: modifica il gioco di test per tutti i partecipanti. Mai sul sito live.'
+  test_note: 'Solo per gli Steward sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'
   test_drop: Rilascia un adesivo
   test_drop_shiny: Rilascia uno Shiny
   test_end_cooldown: Termina il cooldown
   test_rarity: Calcola le rarità ora
   test_rarity_done: Rarità calcolate dalla potenza di {n} giocatori.
   test_rarity_none: 'Il tracker non ha risposto: le rarità sono invariate.'
-  test_rarity_unlinked: 'Non ancora trovato nel gioco (rinominato, o non in queste alleanze?): {names}'
+  test_rarity_unlinked: 'Non ancora trovato nel gioco (rinominato o non in queste alleanze?): {names}'
   test_oil: Olio {n}%
   test_level_down: Livello faro −1
   test_level_up: Livello faro +1
-  test_wipe: Ripristina il gioco di test
-  test_wipe_beacon: Ripristina il faro
-  test_wipe_xp: Ripristina livelli e XP
-  test_wipe_stickers: Ripristina adesivi
-  test_wipe_all_confirm: Ripristinare il gioco di test per tutti? Ogni album, livello e XP sul sito di test verranno cancellati e il faro tornerà al livello 1.
-  test_wipe_beacon_confirm: Ripristinare il faro di test? Torna al livello 1 ed è freddo. I giocatori mantengono livelli, XP e adesivi.
-  test_wipe_xp_confirm: Ripristinare il livello e gli XP di ogni giocatore di test? I loro adesivi e il faro rimangono.
-  test_wipe_stickers_confirm: Ripristinare gli adesivi di ogni giocatore di test? I loro livelli, XP e il faro rimangono.
+  test_wipe: Cancella il gioco di test
+  test_wipe_beacon: Cancella il faro
+  test_wipe_xp: Cancella livelli e XP
+  test_wipe_stickers: Cancella adesivi
+  test_wipe_all_confirm: Cancellare il gioco di test per tutti? Ogni album, livello e XP sul sito di test verranno eliminati e il faro tornerà al livello 1.
+  test_wipe_beacon_confirm: Cancellare il faro di test? Tornerà al livello 1 e sarà freddo. I giocatori manterranno i loro livelli, XP e adesivi.
+  test_wipe_xp_confirm: Cancellare il livello e gli XP di ogni giocatore di test? I loro adesivi e il faro rimarranno.
+  test_wipe_stickers_confirm: Cancellare gli adesivi di ogni giocatore di test? I loro livelli, XP e il faro rimarranno.
   test_done: Modifica di test effettuata.
-  round_title: "✨ Dalle braci si alzano scintille!"
-  round_help: Tocca una lanterna (o premi 1–5) quando una scintilla la raggiunge. Il primo che prende una scintilla la tiene.
-  round_lanterns: 'Lanterne: prendi una scintilla'
+  round_title: "✨ Le scintille si stanno alzando dal faro!"
+  round_help: Tocca una lanterna (o premi 1–5) mentre una scintilla la raggiunge. Il primo che cattura una scintilla la tiene.
+  round_lanterns: 'Lanterne: cattura una scintilla'
   round_lantern_0: Lanterna rossa
   round_lantern_1: Lanterna arancione
   round_lantern_2: Lanterna gialla
   round_lantern_3: Lanterna verde
   round_lantern_4: Lanterna blu
-  round_started: 'È iniziato un round di scintille: prendile mentre raggiungono le lanterne!'
-  round_caught: Presa! +{xp} XP, +{coins} monete.
-  round_shiny: "🌟 Hai trovato un adesivo Shiny tra le braci: {name} ({rarity}, +{xp} XP)!"
-  round_taken: Qualcuno è stato più veloce.
+  round_started: 'È iniziato un round di scintille: catturale mentre raggiungono le lanterne!'
+  round_caught: Catturata! +{xp} XP, +{coins} monete.
+  round_shiny: "🌟 Hai trovato un adesivo shiny tra le braci: {name} ({rarity}, +{xp} XP)!"
+  round_taken: Qualcun altro è stato più veloce.
   round_none: 'Nessuna scintilla lì: attendi un momento.'
-  round_over_none: Le scintille si sono spente. Non ne hai presa nessuna questa volta.
-  round_over_some_one: Le scintille si sono spente. Hai preso {n} scintilla (+{xp} XP, +{coins} monete).
-  round_over_some_other: Le scintille si sono spente. Hai preso {n} scintille (+{xp} XP, +{coins} monete).
+  round_over_none: Le scintille si sono spente. Non ne hai catturata nessuna questa volta.
+  round_over_some_one: Le scintille si sono spente. Hai catturato {n} scintilla (+{xp} XP, +{coins} monete).
+  round_over_some_other: Le scintille si sono spente. Hai catturato {n} scintille (+{xp} XP, +{coins} monete).
   test_sparks: Avvia un round di scintille
-  test_sparks_started: Un round di scintille è iniziato.
-  test_sparks_busy: 'Nessun round avviato: uno è già in corso.'
+  test_sparks_started: È iniziato un round di scintille.
+  test_sparks_busy: 'Nessun round avviato: ce n''è già uno in corso.'
   coins_one: "{n} moneta"
   coins_other: "{n} monete"
   coins_gained_one: "+{n} moneta."
   coins_gained_other: "+{n} monete."
   purse_boost: 'Booster: XP ×{mult}, termina {when}'
-  flared: 'Il mantice ha ruggito: doppia scorta di olio!'
+  flared: 'Il mantice ha ruggito: il doppio dell''olio!'
   boosted: "(XP ×{mult} dal tuo booster.)"
   shop_title: Il negozio
   hearth_title: Il Focolare
-  hearth_note: 'Potenziamenti condivisi per il faro: le monete di tutti li costruiscono e l''intera alleanza ne trae vantaggio.'
+  hearth_note: 'Potenziamenti condivisi per il faro: le monete di tutti li costruiscono e l''intera alleanza ne beneficia.'
   hearth_bellows: Mantice
   hearth_reserve: Riserva d'olio
-  hearth_lucky: Braci fortunose
+  hearth_lucky: Braci fortunate
   hearth_effect_bellows: 'Ogni alimentazione ha una probabilità del {n}% di scatenare un bagliore: doppio olio.'
   hearth_effect_reserve: L'olio brucia il {n}% più lentamente.
-  hearth_effect_lucky: Un adesivo che cade ha una probabilità superiore del {n}% di essere Shiny.
+  hearth_effect_lucky: Un adesivo che cade ha una probabilità del {n}% maggiore di essere Shiny.
   hearth_from_one: "(dal livello 1)"
   hearth_level: Livello {level}/{max}
   hearth_next: "{into}/{need} al livello {next}"
@@ -2146,25 +2146,26 @@ lantern:
   gave: Hai dato {n} monete a {name}. Grazie!
   hearth_up: "{name} ha raggiunto il livello {level}!"
   hearth_maxed: "{name} è già al livello massimo."
-  no_coins: Non hai monete da dare. Alimenta il faro e prendi le scintille per guadagnarne.
-  market_title: Il mercato delle braci
-  market_note: Un booster moltiplica gli XP che ottieni da alimentazioni, riaccensioni e adesivi (riscattati o ritirati). Uno alla volta.
+  no_coins: Non hai monete da dare. Alimenta il faro e cattura scintille per guadagnarne un po'.
+  market_title: Il Mercato delle Braci
+  market_note: Un booster moltiplica gli XP che ottieni da alimentazioni, riaccensioni e adesivi (reclamati o rilanciati). Uno alla volta.
   booster_kindle: Accensione
   booster_blaze: Vampa
-  booster_longburn: Lunga combustione
+  booster_longburn: Bruciatura lunga
   booster_line: XP ×{mult} per {time}
-  buy: Acquista · {cost}
+  buy: Compra · {cost}
   booster_on: 'Il tuo booster: XP ×{mult}, termina {when}.'
   bought: "{name} è acceso: XP ×{mult}, termina {when}."
-  boost_active: Il tuo booster sta ancora bruciando. Acquistane un altro quando termina.
+  boost_active: Il tuo booster sta ancora bruciando. Comprane un altro quando finisce.
   too_poor: Costa {cost} monete e tu ne hai {coins}.
-  reroll_note: 'Scambia una copia in più per un altro adesivo {rarity}, scelto casualmente: forse uno che non hai, forse un altro duplicato. Una copia Shiny viene ritirata in uno Shiny.'
-  reroll_lone: Nessun altro adesivo ha questa rarità oggi, quindi non può essere ritirato.
-  reroll_btn: Ritira una copia · {cost}
-  reroll_shiny_btn: Ritira lo Shiny · {cost}
-  rerolled: Hai scambiato {old} con {name} ({rarity})! +{xp} XP.
+  reroll_note: 'Scambia una copia in più per un altro adesivo {rarity}, scelto a caso: forse uno che non hai, forse un altro duplicato. Una copia Shiny viene rilanciata in uno Shiny.'
+  reroll_lone: Nessun altro adesivo ha questa rarità oggi, quindi non può essere rilanciato.
+  reroll_keep_last: 'Puoi rilanciare solo un doppione: la tua ultima copia normale e il tuo ultimo Shiny vengono sempre conservati. Con due dello stesso tipo puoi scambiarne uno.'
+  reroll_btn: Rilancia una copia · {cost}
+  reroll_shiny_btn: Rilancia lo Shiny · {cost}
+  rerolled: Hai scambiato un {old} per {name} ({rarity})! +{xp} XP.
   reroll_was_dupe: 'Avevi già questo: conta come un duplicato.'
-  reroll_gone: Non hai più una copia di {name}.
+  reroll_gone: Non hai più un doppione di {name}.
   reroll_new: Nuovo
 activity:
   page_title: Portale Discord
