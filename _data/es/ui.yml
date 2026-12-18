@@ -80,6 +80,12 @@ pages:
     title: Página no encontrada
     subtitle: Área invadida
   guide_panes:
+    kill_event:
+      title: "Evento de Kills"
+      subtitle: "Atacando a tu oponente en el Duelo de Alianzas"
+    frozen_era:
+      title: "Era Glacial"
+      subtitle: "Guía de supervivencia de la Temporada 2"
     heroes:
       title: Héroes y Builds
       subtitle: Héroes y Builds
@@ -141,6 +147,38 @@ pages:
       title: Pelea Real
       subtitle: Pelea Real
 nav_anchors:
+  thief_shop: "Tienda de la Caza del Ladrón"
+  thief_coins: "Monedas de León"
+  thief_explanation: "Caza del Ladrón"
+  t10_calc: "Calculadora T10"
+  sanctuary_shop_extra: "Bonificaciones Extra"
+  sanctuary_shop_priority: "Prioridad de Compra"
+  sanctuary_shop_explanation: "Explicación"
+  sanctuary_tips: "Eficiencia y Gastos"
+  sanctuary_prereqs: "Tabla de Requisitos de Nivel"
+  kingdom_objectives: "Enfoque Estratégico"
+  kill_event_targets: "A quién atacar"
+  kill_event_home: "Cómo volver a casa"
+  kill_event_travel: "Cómo llegar"
+  frozen_era_heroes: "Mejoras de Héroe"
+  frozen_era_war: "Guerra de Cristales de fuego"
+  frozen_era_factions: "Facciones"
+  frozen_era_realm: "El Reino de nieve"
+  frozen_era_buildings: "Hornos y Edificios"
+  frozen_era_resources: "Recursos de la Era"
+  frozen_era_temperature: "Temperatura"
+  duel_day6: "Día 6: Invasión"
+  duel_day5: "Día 5: Preparativos de Guerra"
+  duel_day4: "Día 4: Héroes"
+  duel_day3: "Día 3: Investigación"
+  duel_day2: "Día 2: Territorio"
+  duel_day1: "Día 1: Cuervo"
+  duel_overview: "Visión general"
+  crystal_controls: "Controles"
+  crystal_late: "Método Tardío"
+  crystal_clusters: "Racimos"
+  crystal_skills: "Habilidades"
+  crystal_valley: "El Valle"
   server_rules: Reglas del Servidor
   rotation: Rotación
   rewards: Recompensas

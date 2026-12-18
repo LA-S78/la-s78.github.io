@@ -43,6 +43,9 @@ strings: [lantern]
           <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async">
           <canvas class="ln-embers" id="ln-embers" aria-hidden="true"></canvas>
         </button>
+        <!-- Events (api/_lantern_events.js): the gale's wind over the brazier, the oil thief beside it -->
+        <div class="ln-gale" id="ln-gale" aria-hidden="true" hidden><span></span><span></span></div>
+        <img class="ln-thief" id="ln-thief" alt="" width="360" height="327" decoding="async" hidden>
         <button type="button" class="ln-drop" id="ln-drop" hidden>
           {% include ui-icon.html name="sparkles" %}
           <span class="ln-drop-title" id="ln-drop-title"></span>

@@ -80,6 +80,12 @@ pages:
     title: Pagina non trovata
     subtitle: Area invasa
   guide_panes:
+    kill_event:
+      title: "Evento Uccisioni"
+      subtitle: "Attaccare l'avversario del Duello tra Alleanze"
+    frozen_era:
+      title: "Era Glaciale"
+      subtitle: "Guida alla sopravvivenza della Stagione 2"
     heroes:
       title: Eroi & Build
       subtitle: Eroi & Build
@@ -141,6 +147,38 @@ pages:
       title: Mischia Reale
       subtitle: Mischia Reale
 nav_anchors:
+  thief_shop: "Negozio Caccia al Ladro"
+  thief_coins: "Monete Leone"
+  thief_explanation: "Caccia al Ladro"
+  t10_calc: "Calcolatore T10"
+  sanctuary_shop_extra: "Bonus Extra"
+  sanctuary_shop_priority: "Priorità di Acquisto"
+  sanctuary_shop_explanation: "Spiegazione"
+  sanctuary_tips: "Efficienza e Spesa"
+  sanctuary_prereqs: "Tabella dei Prerequisiti di Livello"
+  kingdom_objectives: "Focus Strategico"
+  kill_event_targets: "Chi attaccare"
+  kill_event_home: "Come tornare a casa"
+  kill_event_travel: "Come arrivare"
+  frozen_era_heroes: "Potenziamenti Eroi"
+  frozen_era_war: "Guerra dei Cristalli di Fuoco"
+  frozen_era_factions: "Fazioni"
+  frozen_era_realm: "Il Regno della Neve"
+  frozen_era_buildings: "Fornaci & Edifici"
+  frozen_era_resources: "Risorse dell'Era"
+  frozen_era_temperature: "Temperatura"
+  duel_day6: "Giorno 6: Invasione"
+  duel_day5: "Giorno 5: Prep. Guerra"
+  duel_day4: "Giorno 4: Eroi"
+  duel_day3: "Giorno 3: Ricerca"
+  duel_day2: "Giorno 2: Territorio"
+  duel_day1: "Giorno 1: Corvo"
+  duel_overview: "Panoramica"
+  crystal_controls: "Controlli"
+  crystal_late: "Metodo Late"
+  crystal_clusters: "Cluster"
+  crystal_skills: "Abilità"
+  crystal_valley: "La Valle"
   server_rules: Regole Server
   rotation: Rotazione
   rewards: Ricompense

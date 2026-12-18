@@ -80,6 +80,12 @@ pages:
     title: Сторінку не знайдено
     subtitle: Територію захоплено
   guide_panes:
+    kill_event:
+      title: "Подія вбивств"
+      subtitle: "Рейди на вашого супротивника по Дуелі Альянсів"
+    frozen_era:
+      title: "Заморожена ера"
+      subtitle: "Посібник із виживання в сезоні 2"
     heroes:
       title: Герої та Білди
       subtitle: Герої та Білди
@@ -141,6 +147,38 @@ pages:
       title: Королівська сутичка
       subtitle: Королівська сутичка
 nav_anchors:
+  thief_shop: "Магазин Полювання на Злодія"
+  thief_coins: "Левові Монети"
+  thief_explanation: "Полювання на Злодія"
+  t10_calc: "Калькулятор T10"
+  sanctuary_shop_extra: "Додаткові Бонуси"
+  sanctuary_shop_priority: "Пріоритет Покупок"
+  sanctuary_shop_explanation: "Пояснення"
+  sanctuary_tips: "Ефективність та витрати"
+  sanctuary_prereqs: "Таблиця вимог рівня"
+  kingdom_objectives: "Стратегічний Фокус"
+  kill_event_targets: "Кого атакувати"
+  kill_event_home: "Повернення додому"
+  kill_event_travel: "Як дістатися"
+  frozen_era_heroes: "Посилення героїв"
+  frozen_era_war: "Війна за Кристали вогню"
+  frozen_era_factions: "Фракції"
+  frozen_era_realm: "Снігове царство"
+  frozen_era_buildings: "Печі та будівлі"
+  frozen_era_resources: "Ресурси ери"
+  frozen_era_temperature: "Температура"
+  duel_day6: "День 6: Вторгнення"
+  duel_day5: "День 5: Підготовка до війни"
+  duel_day4: "День 4: Герої"
+  duel_day3: "День 3: Дослідження"
+  duel_day2: "День 2: Територія"
+  duel_day1: "День 1: Ворон"
+  duel_overview: "Огляд"
+  crystal_controls: "Керування"
+  crystal_late: "Метод пізнього входу"
+  crystal_clusters: "Скупчення"
+  crystal_skills: "Навички"
+  crystal_valley: "Долина"
   server_rules: Правила сервера
   rotation: Ротація
   rewards: Нагороди

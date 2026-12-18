@@ -354,6 +354,15 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    `lantern-search`), and burns the oil down with the event's drain between checks. Test panel:
    "A gale now", "An oil thief now", "End the event". The engagement tracker counts presses
    ("Events helped"). Next, step 3: a caravan (also when cold) and damp wood.
+   **Event pictures (owner's art, made with Gemini, 2026-12-18)** in `images/lantern/events/`:
+   `gale.webp` (the wind, one still picture with see-through background: the page sways two
+   copies of it out of step over the brazier, with a darker sky under it so it shows on bright
+   scenes), `gale-thumb.webp` (the swirl on night blue), `thief-peek.webp` (behind his barrel,
+   drinking), `thief-caught.webp` (paws up, can dropped) and `barrel.webp` (on the page's barrel
+   buttons). The page shows the thief beside the brazier (in a scene, on its floor) while he
+   drinks and caught afterwards; nothing when he got away. Discord puts the picture as the
+   status embed's thumbnail beside the event's line: the swirl during a gale, the thief peeking,
+   then caught (none when a gale is over or the thief got away).
 
 ## What the owner provides
 
