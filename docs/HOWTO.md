@@ -619,7 +619,7 @@ The site runs on free plans. Check these before adding anything that polls, coun
 
 | Limit | Free | Where to look | What uses it most |
 |---|---|---|---|
-| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~17–21 commands each), page checks, leaderboards |
+| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~15–19 commands each), page checks, leaderboards |
 | Vercel Active CPU | 4 hours a month (~8 minutes a day) | Vercel, Usage, Fluid Active CPU | Drawing pictures: album spreads (~0.5–0.8 s each), profile cards, spark frames |
 | Vercel function storage | 10 GB | Vercel, Usage, Functions | Every deployment (~100–150 MB with the picture libraries); keep deployment retention on |
 | Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |

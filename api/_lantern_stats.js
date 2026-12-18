@@ -4,9 +4,13 @@
 // "the stat type, and the leaderboard time range (today, this week, this month, all time)").
 // Helpers, not an endpoint.
 //
-// Each stat is counted as it happens into one sorted set per day, week and month
-// (<prefix>top:<stat>:<range>:<period>, member: Discord user ID, score: the count), which
-// expire once they can't be shown any more. Days, weeks (from Monday) and months follow UTC.
+// Each stat is counted as it happens into one sorted set per day
+// (<prefix>top:<stat>:day:<day>, member: Discord user ID, score: the count), kept a little over
+// a month. A week's or month's board is added up from its days when someone looks (one ZUNION:
+// boards are read far less often than counts are made; owner, 2026-12-18: two store commands
+// fewer per count, for the free store's monthly limit). Weeks and months that began before
+// DAYS_FROM still have their own set, which each count went into as well. Days,
+// weeks (from Monday) and months follow UTC.
 // All time comes from the players' records (stickers and Shiny held, stokes and relights),
 // except stickers snatched, which have their own all-time set: they weren't counted before.
 //
@@ -27,7 +31,11 @@ export const SNATCH_MS = 60 * 1000;
 
 const DAY_MS = 24 * 3600 * 1000;
 // Kept a little longer than shown, then dropped by the store
-const KEEP_S = { day: 3 * 24 * 3600, week: 15 * 24 * 3600, month: 70 * 24 * 3600 };
+const KEEP_S = { day: 33 * 24 * 3600, week: 15 * 24 * 3600, month: 70 * 24 * 3600 };
+// The first week (its Monday) and month added up from days; earlier ones have their own sets.
+// Whole periods, so nothing is counted twice while the change goes live.
+export const DAYS_FROM = { week: '2026-12-21', month: '2027-01' };
+const fromDays = (range, period) => DAYS_FROM[range] != null && period >= DAYS_FROM[range];
 
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
@@ -41,6 +49,23 @@ export function periods(now = Date.now()) {
     week: ymd(monday),
     month: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`,
   };
+}
+
+/** The days of this week or month so far (UTC), oldest first. */
+export function daysOf(range, now = Date.now()) {
+  const today = new Date(now);
+  const first =
+    range === 'week'
+      ? new Date(now - ((today.getUTCDay() + 6) % 7) * DAY_MS)
+      : new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+  const out = [];
+  for (
+    let t = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
+    t <= now;
+    t += DAY_MS
+  )
+    out.push(ymd(new Date(t)));
+  return out;
 }
 
 const key = (prefix, stat, range, period) =>
@@ -60,6 +85,7 @@ export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
   const at = periods(now);
   const cmds = [];
   for (const range of ['day', 'week', 'month']) {
+    if (fromDays(range, at[range])) continue;
     const k = key(prefix, stat, range, at[range]);
     cmds.push(['ZINCRBY', k, n, String(uid)]);
     // Each board's expiry is set once an hour per server, not with every count (owner,
@@ -132,10 +158,13 @@ export async function leaderboard(prefix, { stat, range, now = Date.now(), env }
   if (range === 'all' && stat !== 'stolen') {
     all = await fromPlayers(prefix, stat, env);
   } else {
-    const [flat] = await store(
-      [['ZREVRANGE', key(prefix, stat, range, periods(now)[range]), 0, TOP * 3, 'WITHSCORES']],
-      { env },
-    );
+    const period = periods(now)[range];
+    let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, TOP * 3, 'WITHSCORES'];
+    if (fromDays(range, period)) {
+      const days = daysOf(range, now).map((d) => key(prefix, stat, 'day', d));
+      cmd = ['ZUNION', days.length, ...days, 'WITHSCORES'];
+    }
+    const [flat] = await store([cmd], { env });
     all = [];
     for (let i = 0; i + 1 < (flat || []).length; i += 2)
       all.push({ uid: flat[i], n: Number(flat[i + 1]) || 0 });
