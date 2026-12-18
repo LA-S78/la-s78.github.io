@@ -214,7 +214,7 @@ function draw() {
     : '—';
   $('ln-hint').textContent = t('hint_shared', {
     every: length(b.cooldown),
-    chance: Math.round(b.dropChance * 1000) / 10,
+    chance: Math.round((b.dropChance + favourNow()) * 1000) / 10,
   });
   // A waiting sticker
   const drop = $('ln-drop');
@@ -458,6 +458,69 @@ function drawShop() {
     )
     .join('');
   drawTitles();
+  drawTrader();
+}
+
+/** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
+function favourNow() {
+  const g = state.data?.shop?.trader?.goal;
+  return g?.favourUntil > serverNow() ? g.favour : 0;
+}
+
+/** The Wandering Trader: the title of the week and the alliance's weekly goal. */
+function drawTrader() {
+  const d = state.data;
+  const tr = d.shop?.trader;
+  $('ln-trader').hidden = !tr;
+  if (!tr) return;
+  const coins = d.me.coins || 0;
+  const g = tr.goal;
+  const pct = Math.round(g.favour * 100);
+  $('ln-trader-ends').textContent = t('trader_ends', { when: relative(g.ends) });
+  const title = tr.title;
+  $('ln-trader-title').innerHTML =
+    `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
+      title.owned
+        ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
+    }`;
+  const gifts = g.done
+    ? ''
+    : d.shop.gifts
+        .map(
+          (n) =>
+            `<button type="button" class="btn ln-goal-give" data-amount="${n}"${coins > 0 && !state.busy ? '' : ' disabled'}>${coinsBtn(t('give', { n }))}</button>`,
+        )
+        .join('');
+  const status =
+    g.favourUntil > serverNow()
+      ? t('favour_on', { pct, when: relative(g.favourUntil) })
+      : g.done
+        ? t('trader_goal_done')
+        : t('trader_goal_next', { pct, hours: g.hours });
+  $('ln-trader-goal').innerHTML = `
+    <div class="ln-upgrade-head"><strong>${esc(t('trader_goal_title'))}</strong><span class="ln-upgrade-level">${esc(`${num(g.given)}/${num(g.need)}`)}</span></div>
+    <p class="ln-upgrade-effect">${esc(status)}</p>
+    <div class="ln-upgrade-track" role="progressbar" aria-label="${esc(t('trader_goal_title'))}" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.given}"><div class="ln-upgrade-fill" style="width:${Math.round((g.given / g.need) * 100)}%"></div></div>
+    <div class="ln-upgrade-foot"><span>${esc(t('trader_goal_note'))}</span><span class="ln-gifts">${gifts}</span></div>`;
+}
+
+/** Coins to the trader's weekly goal. */
+async function giveGoal(btn) {
+  const out = await shopAction({ action: 'lantern-goal', amount: Number(btn.dataset.amount) });
+  if (!out) return;
+  if (out.result === 'done') return say([t('trader_goal_done')], '', 'ln-shop-toast');
+  if (out.result === 'poor') return say([t('no_coins')], 'bad', 'ln-shop-toast');
+  const g = state.data.shop.trader.goal;
+  say(
+    [
+      t('trader_gave', { n: out.given }),
+      out.reached ? t('trader_reached', { pct: Math.round(g.favour * 100) }) : '',
+    ],
+    'ok',
+    'ln-shop-toast',
+  );
+  if (out.reached) flare();
 }
 
 /** A title's name: the server's (in the player's language), else the page's own. */
@@ -473,6 +536,7 @@ function drawTitles() {
   const worn = d.me.title;
   const how = (x) => {
     if (x.kind === 'level') return t('titles_from_level', { level: x.from });
+    if (x.kind === 'trader') return t('titles_from_trader');
     if (x.kind === 'earned') {
       return t('titles_progress', {
         have: num(x.have),
@@ -495,7 +559,7 @@ function drawTitles() {
   };
   const groups = ['level', 'earned', 'bought'].map((kind) => {
     const rows = titles.list
-      .filter((x) => x.kind === kind)
+      .filter((x) => x.kind === kind || (kind === 'bought' && x.kind === 'trader' && x.owned))
       .map(
         (
           x,
@@ -1410,6 +1474,8 @@ function start() {
   document.querySelector('.ln-shop').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
+    const gg = e.target.closest('.ln-goal-give');
+    if (gg && !gg.disabled) return giveGoal(gg);
     const w = e.target.closest('.ln-wear');
     if (w && !w.disabled) return wear(w);
     const b = e.target.closest('.ln-buy');

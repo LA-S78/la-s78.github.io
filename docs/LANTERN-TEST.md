@@ -114,6 +114,12 @@ Pick 3 to 5 players, ideally in different time zones.
       the shop says "You now wear…", and your profile card and `/fire-stats` show it. Buy one
       (coins go down, worn at once); choose "Your level's title" to go back. On the page the
       same under the shop: Wear / Buy buttons, the worn one marked "Wearing".
+- [ ] **The Wandering Trader:** the shop's 🧳 section shows this week's title (250 🪙) and the
+      alliance's goal with its bar. Give 10 to the goal: the bar moves (in Discord and on the
+      page). Buy the title: it's yours and worn, listed under Titles "from the Wandering
+      Trader". When the goal is reached, the game's message says "🎁 The trader's favour: drop
+      chance +5%" and the page's hint shows 20% a stoke, for 48 hours. On Monday the trader
+      brings another title and the goal starts from 0.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/fire action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

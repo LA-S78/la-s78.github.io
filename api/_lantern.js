@@ -67,7 +67,7 @@ import {
   RESERVE_STEP,
   boostOf,
   boosted,
-  hearthLevels,
+  hearthNow,
 } from './_lantern_shop.js';
 
 const MIN = 60 * 1000;
@@ -231,7 +231,8 @@ export function applyStoke(
   const level = beaconLevel(stokes);
   let drop = b.drop;
   let dropped = null;
-  if (!drop && rand() < dropChance(levelBefore)) {
+  // The Wandering Trader's favour (the weekly goal reached) makes a drop likelier
+  if (!drop && rand() < dropChance(levelBefore) + (hearth.favour || 0)) {
     drop = rollDrop({ rand, stickers, hearth, fuel, now });
     dropped = drop;
   }
@@ -278,7 +279,7 @@ export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS
   if (b.drop) return null;
   const fuel = fuelAt(b, now);
   if (fuel <= 0) return null; // cold ash: nothing to flutter out of
-  if (!(rand() < WILD_DROP)) return null;
+  if (!(rand() < WILD_DROP + (hearth.favour || 0))) return null;
   return { ...b, drop: rollDrop({ rand, stickers, hearth, fuel, now }) };
 }
 
@@ -374,7 +375,7 @@ export async function readBeacon({ env = process.env } = {}) {
     // be above what its stokes reach now)
     beacon: levelled({ ...newBeacon(), ...(parse(raw) || {}) }),
     // The Hearth's levels (step S3b), for showing
-    hearth: hearthLevels(flatHash(hearth)),
+    hearth: hearthNow(flatHash(hearth)),
   };
 }
 
@@ -726,7 +727,7 @@ export async function stoke({
       name,
       rand,
       stickers: withRarities(rarity),
-      hearth: hearthLevels(flatHash(hearth)),
+      hearth: hearthNow(flatHash(hearth), now),
     });
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
@@ -779,7 +780,7 @@ export async function wildDrop({ now = Date.now(), rand = Math.random, env = pro
     now,
     rand,
     stickers: withRarities(rarity),
-    hearth: hearthLevels(flatHash(hearth)),
+    hearth: hearthNow(flatHash(hearth), now),
   });
   if (!b) return null;
   const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {

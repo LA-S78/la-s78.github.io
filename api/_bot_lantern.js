@@ -32,7 +32,14 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
-import { TITLE_IDS, chooseTitle, titleKey, titleList } from './_lantern_titles.js';
+import {
+  TITLE_IDS,
+  TRADER_COST,
+  chooseTitle,
+  titleKey,
+  titleList,
+  traderTitle,
+} from './_lantern_titles.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -91,12 +98,15 @@ import {
 import {
   BELLOWS_STEP,
   BOOSTERS,
+  FAVOUR,
+  FAVOUR_HOURS,
   GIFTS,
   HEARTH,
   HEARTH_MAX,
   LUCKY_STEP,
   RESERVE_STEP,
   buyBooster,
+  giveToGoal,
   giveToHearth,
   hearthLevel,
   readShop,
@@ -177,6 +187,15 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
     status.push(
       say(b.drop.shiny ? 'bot_lantern.drop_fell_shiny' : 'bot_lantern.drop_fell', {
         rarity: rarityName(dropRarity(b.drop)),
+      }),
+    );
+  }
+  // The Wandering Trader's favour: the weekly goal reached, drops likelier for a while
+  if (hearth.favourUntil > now) {
+    status.push(
+      say('bot_lantern.favour_on', {
+        pct: Math.round(FAVOUR * 100),
+        when: ts(hearth.favourUntil, 'f'),
       }),
     );
   }
@@ -378,6 +397,8 @@ const BUTTON_EVENTS = {
   shopgive: 'give',
   shopbuy: 'buy',
   shoptitle: 'shop',
+  goal: 'give',
+  traderbuy: 'buy',
   share: 'share',
   stats: 'stats',
 };
@@ -407,6 +428,10 @@ export async function handleLanternButton(ctx) {
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
     if (action === 'shoptitle') return await doTitle(ctx, { uid });
+    if (action === 'goal') {
+      return await doGoal(ctx, { uid, name, site, amount: custom_id.split(':')[2] });
+    }
+    if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'share') {
       // 📣 under the album or the profile card: the same picture, posted for everyone, and the
@@ -792,6 +817,8 @@ async function shopView(uid, { note = '' } = {}) {
   }
   const titles = titlesPart(player, shop.coins);
   if (titles.menu) components.push(titles.menu);
+  const trader = traderPart(player, shop);
+  components.push(trader.row);
   return {
     content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
       .filter(Boolean)
@@ -808,6 +835,7 @@ async function shopView(uid, { note = '' } = {}) {
         description: marketLines.join('\n'),
       },
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
+      { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
     ],
     components,
   };
@@ -843,6 +871,12 @@ function titlesPart(player, coins) {
           ...more(t),
         }),
       );
+    }
+    // The trader's titles they own, with the ones for coins
+    if (kind === 'bought') {
+      for (const t of list.filter((x) => x.kind === 'trader' && x.owned)) {
+        lines.push(say('bot_lantern.shop_title_trader_line', { name: titleName(t.id) }));
+      }
     }
   }
   const options = [];
@@ -882,6 +916,57 @@ function titlesPart(player, coins) {
       }
     : null;
   return { text: lines.join('\n'), menu };
+}
+
+/** The Wandering Trader: the title of the week and the alliance's weekly goal, with a row of buttons. */
+function traderPart(player, shop) {
+  const week = traderTitle();
+  const owned = (player.titles || []).includes(week);
+  const goal = shop.goal;
+  const pct = Math.round(FAVOUR * 100);
+  const lines = [
+    say('bot_lantern.trader_help', { when: ts(goal.ends, 'f') }),
+    '',
+    say(owned ? 'bot_lantern.trader_title_owned' : 'bot_lantern.trader_title', {
+      name: titleName(week),
+      cost: TRADER_COST,
+    }),
+    '',
+    say('bot_lantern.trader_goal', { need: goal.need, pct, hours: FAVOUR_HOURS }),
+    say('bot_lantern.trader_goal_bar', {
+      bar: progress(goal.given, goal.need),
+      given: goal.given,
+      need: goal.need,
+    }),
+  ];
+  if (goal.favourUntil)
+    lines.push(say('bot_lantern.favour_on', { pct, when: ts(goal.favourUntil, 'f') }));
+  else if (goal.done) lines.push(say('bot_lantern.trader_goal_done'));
+  const row = {
+    type: 1,
+    components: [
+      ...GIFTS.map((n) => ({
+        type: 2,
+        style: 2,
+        custom_id: `lantern:goal:${n}`,
+        label: say('bot_lantern.trader_give', { n }),
+        emoji: { name: '🪙' },
+        disabled: goal.done || shop.coins <= 0,
+      })),
+      {
+        type: 2,
+        style: owned ? 2 : 1,
+        custom_id: 'lantern:traderbuy',
+        label: (owned
+          ? say('bot_lantern.trader_owned_btn', { name: titleName(week) })
+          : say('bot_lantern.trader_buy', { name: titleName(week), cost: TRADER_COST })
+        ).slice(0, 80),
+        emoji: { name: '🏷️' },
+        disabled: owned || shop.coins < TRADER_COST,
+      },
+    ],
+  };
+  return { text: lines.join('\n'), row };
 }
 
 /** The shop answered in place (its menus are in a private message). */
@@ -970,6 +1055,45 @@ async function doTitle(ctx, { uid }) {
   }
   const worn = titleList({ ...player, title: id }).worn;
   return updateShop(ctx, uid, say('bot_lantern.shop_title_now', { name: titleName(worn) }));
+}
+
+/** Coins to the trader's weekly goal; reaching it starts the favour (and redraws the game's message). */
+async function doGoal(ctx, { uid, name, site, amount }) {
+  const out = await giveToGoal({ uid, name, amount: Number(amount) });
+  if (out.result === 'done') return updateShop(ctx, uid, say('bot_lantern.trader_goal_done'));
+  if (out.result === 'poor') return updateShop(ctx, uid, say('bot_lantern.shop_poor_give'));
+  const notes = [say('bot_lantern.trader_gave', { n: out.given })];
+  if (out.reached) {
+    notes.push(
+      say('bot_lantern.trader_reached', {
+        pct: Math.round(FAVOUR * 100),
+        when: ts(out.favourUntil, 'f'),
+      }),
+    );
+    await afterAnswer(() => refreshPost(site));
+  }
+  return updateShop(ctx, uid, notes.join('\n'));
+}
+
+/** The trader's title of the week, bought and worn. */
+async function doTraderBuy(ctx, { uid }) {
+  const id = traderTitle();
+  const out = await chooseTitle({ uid, id, player: await readPlayer(uid) });
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: titleName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  return updateShop(
+    ctx,
+    uid,
+    out.bought
+      ? say('bot_lantern.shop_title_bought_now', { name: titleName(id), coins: out.coins })
+      : say('bot_lantern.shop_title_now', { name: titleName(id) }),
+  );
 }
 
 /** The album's heading: level, XP, stickers held and Shiny. */

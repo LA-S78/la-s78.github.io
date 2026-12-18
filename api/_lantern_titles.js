@@ -8,12 +8,15 @@
 //   - earned   for what they've done (EARNED: relights, stokes, stickers collected, Shiny
 //              stickers held, coins given to the Hearth); never sold, so they mean something
 //   - bought   for coins (BOUGHT), kept for good once bought
+//   - trader   the Wandering Trader's title of the week (TRADER, one a week in turn, so each
+//              comes back every TRADER.length weeks; api/_lantern_shop.js), kept for good
 // In the player's hash (api/_lantern.js): `title` (the one worn; empty: their level's) and
 // `titles` (bought ones, comma-separated). Helpers, not an endpoint.
 
 import { store } from './_map_session.js';
 import { TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
+import { weekOf } from './_lantern_shop.js';
 
 /** Titles for coins, cheapest first. */
 export const BOUGHT = [
@@ -33,6 +36,26 @@ export const EARNED = [
   { id: 'hearth_friend', stat: 'given', need: 500 },
 ];
 
+/** The Wandering Trader's titles, one a week in this order (from TRADER_FROM's week). */
+export const TRADER = [
+  'wayfarer',
+  'wick_trimmer',
+  'smoke_reader',
+  'moth_friend',
+  'night_trader',
+  'spark_chaser',
+  'frost_lantern',
+  'ash_poet',
+];
+export const TRADER_COST = 250;
+const TRADER_FROM = Date.parse('2026-12-21T00:00:00Z');
+
+/** The trader's title this week. */
+export function traderTitle(now = Date.now()) {
+  const weeks = Math.round((Date.parse(`${weekOf(now)}T00:00:00Z`) - TRADER_FROM) / (7 * 864e5));
+  return TRADER[((weeks % TRADER.length) + TRADER.length) % TRADER.length];
+}
+
 const LEVEL_IDS = TITLES.map(([, key]) => key);
 
 /** Every title's id. */
@@ -40,6 +63,7 @@ export const TITLE_IDS = new Set([
   ...LEVEL_IDS,
   ...EARNED.map((e) => e.id),
   ...BOUGHT.map((b) => b.id),
+  ...TRADER,
 ]);
 
 /** A title's string key (level titles keep their old ones). */
@@ -65,10 +89,12 @@ const levelTitle = (level) =>
   TITLES.reduce((got, [from, key]) => (level >= from ? key : got), TITLES[0][1]);
 
 /**
- * Every title for a player, in the shop's order (level, earned, bought): [{ id, kind, owned,
- * cost?, have?, need?, from? }], and the one they wear ({ worn, chosen }).
+ * Every title for a player, in the shop's order (level, earned, bought, trader): [{ id, kind,
+ * owned, cost?, have?, need?, from?, week? }], and the one they wear ({ worn, chosen }). The
+ * trader's: those they own, and this week's (`week: true`), owned or not.
  */
-export function titleList(p) {
+export function titleList(p, now = Date.now()) {
+  const week = traderTitle(now);
   const level = Number(p?.level) || 1;
   const stats = titleStats(p);
   const bought = new Set(p?.titles || []);
@@ -83,6 +109,13 @@ export function titleList(p) {
       stat: e.stat,
     })),
     ...BOUGHT.map((b) => ({ id: b.id, kind: 'bought', owned: bought.has(b.id), cost: b.cost })),
+    ...TRADER.filter((id) => bought.has(id) || id === week).map((id) => ({
+      id,
+      kind: 'trader',
+      owned: bought.has(id),
+      cost: TRADER_COST,
+      ...(id === week ? { week: true } : {}),
+    })),
   ];
   const chosen = String(p?.title || '');
   const wearable = list.some((t) => t.id === chosen && t.owned);
@@ -109,7 +142,7 @@ return 1`;
  * their record now (readPlayer). Returns { result: 'ok', id, bought, coins? }, 'locked' (not
  * earned yet), 'poor' ({ coins, cost }), 'none' (no such title) or 'new' (never played).
  */
-export async function chooseTitle({ uid, id, player, env = process.env }) {
+export async function chooseTitle({ uid, id, player, now = Date.now(), env = process.env }) {
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   const key = `${lanternPrefix(env)}p:${uid}`;
@@ -118,9 +151,9 @@ export async function chooseTitle({ uid, id, player, env = process.env }) {
     await store([['HSET', key, 'title', '']], { env });
     return { result: 'ok', id: '', bought: false };
   }
-  const t = titleList(player).list.find((x) => x.id === want);
+  const t = titleList(player, now).list.find((x) => x.id === want);
   if (!t) return { result: 'none' };
-  if (t.kind !== 'bought') {
+  if (t.kind !== 'bought' && t.kind !== 'trader') {
     if (!t.owned) return { result: 'locked' };
     await store([['HSET', key, 'title', want]], { env });
     return { result: 'ok', id: want, bought: false };

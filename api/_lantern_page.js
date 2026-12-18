@@ -16,6 +16,7 @@
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
+//   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
 //   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
 //                                        Shiny copy, for a Shiny)
@@ -59,7 +60,10 @@ import {
   HEARTH_MAX,
   LUCKY_STEP,
   RESERVE_STEP,
+  FAVOUR,
+  FAVOUR_HOURS,
   buyBooster,
+  giveToGoal,
   giveToHearth,
   hearthLevel,
   readHearth,
@@ -67,8 +71,11 @@ import {
 
 const UPGRADE_STEP = { bellows: BELLOWS_STEP, reserve: RESERVE_STEP, lucky: LUCKY_STEP };
 
-/** The shop as the page shows it: the Hearth's progress, the boosters, the reroll prices. */
-const shopView = (given) => ({
+/**
+ * The shop as the page shows it: the Hearth's progress, the boosters, the reroll prices, and
+ * the Wandering Trader (the title of the week and the alliance's weekly goal).
+ */
+const shopView = (given, goal, me, now) => ({
   hearth: HEARTH.map((u) => ({
     id: u.id,
     given: given[u.id] || 0,
@@ -79,6 +86,15 @@ const shopView = (given) => ({
   gifts: GIFTS,
   boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
   rerollCost: REROLL_COST,
+  trader: {
+    title: {
+      id: traderTitle(now),
+      name: say(titleKey(traderTitle(now))),
+      cost: TRADER_COST,
+      owned: (me.titles || []).includes(traderTitle(now)),
+    },
+    goal: { ...goal, favour: FAVOUR, hours: FAVOUR_HOURS },
+  },
 });
 import { getWaitUntil } from './_after_response.js';
 import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
@@ -86,7 +102,7 @@ import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
 import { engagement, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
-import { chooseTitle, titleKey, titleList } from './_lantern_titles.js';
+import { TRADER_COST, chooseTitle, titleKey, titleList, traderTitle } from './_lantern_titles.js';
 
 /** The shop's Titles for the page: each with its name in the player's language. */
 function titlesView(me) {
@@ -115,13 +131,13 @@ async function view(
 ) {
   // The place in WLO reads every player, so only when asked (the page's first look, and
   // after the player's own stokes and claims), not on its 30-second checks
-  const [{ beacon }, me, stickers, standing, theme, given, round] = await Promise.all([
+  const [{ beacon }, me, stickers, standing, theme, hearth, round] = await Promise.all([
     readBeacon(),
     readPlayer(uid),
     currentStickers(),
     place ? xpPlace(uid) : null,
     readTheme({ now }),
-    readHearth(),
+    readHearth({ goal: true, now }),
     roundForPage({ now }),
   ]);
   return {
@@ -165,7 +181,7 @@ async function view(
     },
     titles: titlesView(me),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
-    shop: shopView(given),
+    shop: shopView(hearth.given, hearth.goal, me, now),
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
     // page can hear its news through Ably (else it asks every 2 s while one runs)
     round,
@@ -280,6 +296,13 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.result === 'ok') await count('give');
       if (out.levelUp) await refreshDiscord(req); // the message lists the Hearth's levels
+      return answer({ result: out });
+    }
+    if (action === 'lantern-goal') {
+      // Coins to the Wandering Trader's weekly goal; reaching it redraws the game's message
+      const out = await giveToGoal({ uid, name, amount: Number(req.body?.amount) || 0 });
+      if (out.result === 'ok') await count('give');
+      if (out.reached) await refreshDiscord(req);
       return answer({ result: out });
     }
     if (action === 'lantern-buy') {
