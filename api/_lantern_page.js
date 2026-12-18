@@ -14,6 +14,8 @@
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
+//   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
+//   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
@@ -33,6 +35,7 @@
 // page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
+import { search, shield, testEvent } from './_lantern_events.js';
 import {
   beaconView,
   claim,
@@ -290,6 +293,18 @@ export async function lanternPage(req, res, { session, steward }) {
       const { beacon: _b, ...result } = out;
       return answer({ result }, true);
     }
+    if (action === 'lantern-shield' || action === 'lantern-search') {
+      const out =
+        action === 'lantern-shield'
+          ? await shield({ uid, name })
+          : await search({ uid, name, spot: req.body?.spot });
+      const helped = ['shielded', 'calmed', 'caught', 'miss'].includes(out?.result);
+      if (helped) {
+        await count('event');
+        await refreshDiscord(req);
+      }
+      return answer({ result: out || { result: 'none' } }, helped);
+    }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name });
       await (out.gone ? count('late') : count('claim', { ms: out.after }));
@@ -385,7 +400,9 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const out = await testChange(what, { value: req.body?.value, uid });
+      const out = ['gale', 'thief', 'end'].includes(what)
+        ? ((await testEvent(what)) && {}) || {}
+        : await testChange(what, { value: req.body?.value, uid });
       await refreshDiscord(req);
       return answer({ result: { test: what, ...out } }, true);
     }

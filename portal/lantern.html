@@ -83,6 +83,13 @@ strings: [lantern]
         </div>
       </div>
 
+      <!-- An event (api/_lantern_events.js): a gale or an oil thief, with its buttons -->
+      <div class="ln-event" id="ln-event" hidden>
+        <p class="ln-event-title" id="ln-event-title"></p>
+        <p class="ln-event-text" id="ln-event-text"></p>
+        <div class="ln-event-acts" id="ln-event-acts"></div>
+      </div>
+
       <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
       <p class="ln-hint" id="ln-hint"></p>
       <p class="ln-toast" id="ln-toast" role="status" aria-live="polite"></p>
@@ -118,6 +125,9 @@ strings: [lantern]
           <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_end_cooldown" | t }}</button>
           <button type="button" class="btn" data-test="rarity">{{ "lantern.test_rarity" | t }}</button>
           <button type="button" class="btn" data-test="sparks">{{ "lantern.test_sparks" | t }}</button>
+          <button type="button" class="btn" data-test="gale">{{ "lantern.test_gale" | t }}</button>
+          <button type="button" class="btn" data-test="thief">{{ "lantern.test_thief" | t }}</button>
+          <button type="button" class="btn" data-test="end">{{ "lantern.test_event_end" | t }}</button>
         </div>
         <div class="ln-test-row">
           <button type="button" class="btn" data-test="oil" data-value="0"></button>

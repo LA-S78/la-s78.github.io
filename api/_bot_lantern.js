@@ -41,6 +41,7 @@ import {
   traderTitle,
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+import { REWARD, THIEF_DRAIN, eventView, rollEvent, search, shield } from './_lantern_events.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -63,7 +64,7 @@ import {
   RARITIES,
   ROARING,
   beaconState,
-  burnOf,
+  whenCold,
   claim,
   coldAt,
   bestLevel,
@@ -181,7 +182,7 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
       say('bot_lantern.last_cold', { name: b.last.name, when: ts(b.last.at), cold: ts(cold) }),
     );
   else if (cold) lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
-  else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(b.at + b.fuel / burnOf(b)) }));
+  else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(whenCold(b)) }));
   // (The Hearth's upgrades aren't listed here (owner, 2026-12-16): they're in the shop)
   if (b.drop) {
     // The rarity it fell with (rarities follow might and can change from day to day)
@@ -191,6 +192,9 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
       }),
     );
   }
+  // An event (api/_lantern_events.js): what threatens the oil and how to save it, or how it went
+  const ev = eventView(b, null, now);
+  if (ev) status.push(eventLine(ev));
   // The Wandering Trader's favour: the weekly goal reached, drops likelier for a while
   if (hearth.favourUntil > now) {
     status.push(
@@ -260,6 +264,52 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
+/** An event's line on the message: running (what to do, until when) or how it ended. */
+function eventLine(ev) {
+  if (ev.on && ev.kind === 'gale') {
+    return say('bot_lantern.gale_on', { have: ev.have, need: ev.need, when: ts(ev.until) });
+  }
+  if (ev.on) return say('bot_lantern.thief_on', { n: THIEF_DRAIN, when: ts(ev.until) });
+  if (ev.kind === 'gale') {
+    return ev.result === 'solved'
+      ? say('bot_lantern.gale_calmed', { names: ev.names.join(', ') })
+      : say('bot_lantern.gale_passed');
+  }
+  return ev.result === 'solved'
+    ? say('bot_lantern.thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+    : say('bot_lantern.thief_escaped');
+}
+
+/** The running event's buttons: 🛡️ Shield the flame, or the thief's barrels (searched: off). */
+function eventRow(ev) {
+  if (!ev?.on) return null;
+  if (ev.kind === 'gale') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:shield',
+          emoji: { name: '🛡️' },
+          label: say('bot_lantern.gale_btn', { have: ev.have, need: ev.need }),
+        },
+      ],
+    };
+  }
+  return {
+    type: 1,
+    components: Array.from({ length: ev.spots }, (_, i) => ({
+      type: 2,
+      style: 2,
+      custom_id: `lantern:search:${i}`,
+      emoji: { name: '🛢️' },
+      label: String(i + 1),
+      disabled: ev.searched.includes(i),
+    })),
+  };
+}
+
 /** The game's message for everyone (English, as every shared post). */
 const gameMessage = (b, now, site, theme, hearth, last = null) =>
   inLocale('en', () => {
@@ -280,6 +330,8 @@ const gameMessage = (b, now, site, theme, hearth, last = null) =>
       custom_id: 'lantern:refresh',
       emoji: { name: '🔄' },
     });
+    const evRow = eventRow(eventView(b, null, now));
+    if (evRow) rows.push(evRow);
     return { embeds: beaconEmbeds(b, now, site, theme, hearth, last), components: rows };
   });
 
@@ -332,7 +384,7 @@ export async function checkLanternPost({
   if (!dryRun) await dailyCopy({ env });
   const fell = dryRun
     ? null
-    : await wildDrop({ rand: roll, env }).catch((err) => {
+    : await wildDrop({ rand: roll, env, also: rollEvent }).catch((err) => {
         console.error('Lantern: the wild drop failed:', err.message);
         return null;
       });
@@ -345,7 +397,10 @@ export async function checkLanternPost({
     readTheme({ env, now: at }),
   ]);
   const now = shownAs(beacon, at, theme.id);
-  const dropped = fell ? { dropped: fell.sticker } : {};
+  const dropped = {
+    ...(fell?.drop ? { dropped: fell.drop.sticker } : {}),
+    ...(fell?.event ? { event: fell.event.kind } : {}),
+  };
   // While the fire burns it's redrawn at every check anyway, so its relative times ("the next
   // stoke opens in…", "stoked … ago", "goes cold in…") are never more than 5 minutes old
   if (now === shown && readiness(beacon, at) === 'out') return { shown, ...dropped };
@@ -437,6 +492,10 @@ export async function handleLanternButton(ctx) {
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
+    if (action === 'shield') return await doShield(ctx, { uid, name, site });
+    if (action === 'search') {
+      return await doSearch(ctx, { uid, name, site, spot: custom_id.split(':')[2] });
+    }
     if (action === 'share') {
       // 📣 under the album or the profile card: the same picture, posted for everyone, and the
       // private copy removed (owner, 2026-12-16)
@@ -553,6 +612,51 @@ async function doStoke(ctx, { uid, name, site }) {
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });
+}
+
+/** 🛡️ against the gale: a private answer, and the message redrawn with the count. */
+async function doShield(ctx, { uid, name, site }) {
+  const out = await shield({ uid, name });
+  if (!out || out.result === 'none') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+  }
+  if (out.result === 'already') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.gale_already'));
+  }
+  await count(uid, 'event');
+  await afterAnswer(() => refreshPost(site));
+  return sendEphemeralMessage(
+    ctx.res,
+    [
+      say(out.result === 'calmed' ? 'bot_lantern.gale_you_calmed' : 'bot_lantern.gale_you_shield', {
+        have: out.have,
+        need: out.need,
+      }),
+      say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
+    ].join('\n'),
+  );
+}
+
+/** 🛢️ a barrel searched for the thief. */
+async function doSearch(ctx, { uid, name, site, spot }) {
+  const out = await search({ uid, name, spot });
+  if (!out || out.result === 'none') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+  }
+  if (out.result === 'already' || out.result === 'searched') {
+    return sendEphemeralMessage(ctx.res, say(`bot_lantern.thief_${out.result}`));
+  }
+  await count(uid, 'event');
+  await afterAnswer(() => refreshPost(site));
+  return sendEphemeralMessage(
+    ctx.res,
+    out.result === 'caught'
+      ? [
+          say('bot_lantern.thief_you_caught', { n: out.stolen }),
+          say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
+        ].join('\n')
+      : say('bot_lantern.thief_miss', { n: Number(spot) + 1 }),
+  );
 }
 
 async function doClaim(ctx, { uid, name, site }) {

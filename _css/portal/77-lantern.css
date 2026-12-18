@@ -349,6 +349,45 @@
   width: 18px;
   height: 18px;
 }
+/* An event (a gale, an oil thief): above the Stoke button, with its own buttons */
+.ln-event {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 60%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ln-brass) 10%, transparent);
+  text-align: start;
+}
+.ln-event[hidden] {
+  display: none;
+}
+.ln-event[data-on='false'] {
+  border-color: var(--border-color);
+  background: none;
+}
+.ln-event-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.ln-event-text {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-event-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ln-event-acts:empty {
+  display: none;
+}
+.ln-event-acts .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .ln-hint {
   margin: 8px 0 0;
   font-size: 0.8rem;
