@@ -69,6 +69,7 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
+import { flameOf } from './_lantern_flames.js';
 
 const MIN = 60 * 1000;
 export const MAX_COOLDOWN = 15 * MIN;
@@ -218,7 +219,7 @@ export function mayStoke(b0, uid, now) {
  */
 export function applyStoke(
   b0,
-  { now, uid = '', name, rand = Math.random, stickers = STICKERS, hearth = {} },
+  { now, uid = '', name, rand = Math.random, stickers = STICKERS, hearth = {}, flame = '' },
 ) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   const before = fuelAt(b, now);
@@ -245,7 +246,8 @@ export function applyStoke(
       stokes,
       next: now + cooldownMs(levelBefore),
       litSince: relit ? now : b.litSince || now,
-      last: { uid, name, at: now },
+      // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
+      last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
@@ -446,6 +448,11 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     // Titles (api/_lantern_titles.js): the one worn ('' = their level's) and those bought
     title: h.title || '',
     titles: String(h.titles || '')
+      .split(',')
+      .filter(Boolean),
+    // Flame colours (api/_lantern_flames.js): the one worn ('' = gold) and those bought
+    flame: h.flame || '',
+    flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
   };
@@ -657,7 +664,13 @@ export function beaconView(b, uid, now) {
     // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.
     next: b.next || 0,
     last: b.last
-      ? { name: b.last.name, at: b.last.at, mine: Boolean(uid) && b.last.uid === uid }
+      ? {
+          name: b.last.name,
+          at: b.last.at,
+          mine: Boolean(uid) && b.last.uid === uid,
+          // The last stoker's flame colour: the brazier burns in it
+          ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
+        }
       : null,
     stokeFuel: STOKE_FUEL,
     relightFuel: RELIGHT_FUEL,
@@ -715,7 +728,7 @@ export async function stoke({
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
-        ['HMGET', k.player, 'boost', 'boostUntil'],
+        ['HMGET', k.player, 'boost', 'boostUntil', 'flame'],
       ],
       { env },
     );
@@ -728,6 +741,7 @@ export async function stoke({
       rand,
       stickers: withRarities(rarity),
       hearth: hearthNow(flatHash(hearth), now),
+      flame: mine?.[2],
     });
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
@@ -904,18 +918,21 @@ export async function saveTheme(mode, { env = process.env } = {}) {
   await store([mode === 'auto' ? ['DEL', key] : ['SET', key, mode]], { env });
 }
 
-/** A brazier picture of a theme (Classic: the first ones, at the top of images/lantern/). */
-export const brazierPicture = (theme, state) =>
-  `/images/lantern/${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
+/**
+ * A brazier picture of a theme (Classic: the first ones, at the top of images/lantern/), in a
+ * flame colour (images/lantern/flames/<colour>/; gold: the painted ones).
+ */
+export const brazierPicture = (theme, state, flame = '') =>
+  `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
 
 /**
  * The Discord message's picture: a seasonal theme's brazier already standing in its scene
  * (one picture, the sides cropped; made by `_scripts/lantern_posts.py`), Classic's alone.
  */
-export const postPicture = (theme, state) =>
+export const postPicture = (theme, state, flame = '') =>
   THEMES.includes(theme) && theme !== 'classic'
-    ? `/images/lantern/${theme}/post-${state}.webp`
-    : brazierPicture('classic', state);
+    ? `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${theme}/post-${state}.webp`
+    : brazierPicture('classic', state, flame);
 
 /** What the game's message last showed (a readiness), so the 5-minute check edits it on a change. */
 export async function readShown({ env = process.env } = {}) {

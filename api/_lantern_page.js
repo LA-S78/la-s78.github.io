@@ -16,6 +16,7 @@
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
+//   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
 //   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
 //   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
@@ -103,6 +104,16 @@ import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_p
 import { engagement, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 import { TRADER_COST, chooseTitle, titleKey, titleList, traderTitle } from './_lantern_titles.js';
+import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+
+/** The shop's flame colours for the page: each with its price and its embers' colours. */
+function flamesView(me) {
+  const { list, worn } = flameList(me);
+  return {
+    worn,
+    list: list.map((f) => ({ ...f, ember: FLAMES.find((x) => x.id === f.id)?.ember || null })),
+  };
+}
 
 /** The shop's Titles for the page: each with its name in the player's language. */
 function titlesView(me) {
@@ -180,6 +191,7 @@ async function view(
       ...(standing ? { place: standing } : {}),
     },
     titles: titlesView(me),
+    flames: flamesView(me),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
     shop: shopView(hearth.given, hearth.goal, me, now),
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
@@ -296,6 +308,16 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.result === 'ok') await count('give');
       if (out.levelUp) await refreshDiscord(req); // the message lists the Hearth's levels
+      return answer({ result: out });
+    }
+    if (action === 'lantern-flame') {
+      // Stoke in a flame colour, buying it first if it's new to them (api/_lantern_flames.js)
+      const out = await chooseFlame({
+        uid,
+        id: String(req.body?.flame || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.bought) await count('buy');
       return answer({ result: out });
     }
     if (action === 'lantern-goal') {
