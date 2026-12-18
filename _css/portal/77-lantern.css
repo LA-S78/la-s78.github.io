@@ -1212,7 +1212,9 @@
   list-style: none;
 }
 .ln-upgrade,
-.ln-booster {
+.ln-booster,
+.ln-trader-title,
+.ln-trader-goal {
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
@@ -1275,13 +1277,15 @@
   height: 15px;
   color: var(--ln-brass);
 }
-.ln-booster {
+.ln-booster,
+.ln-trader-title {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
 }
-.ln-booster > div {
+.ln-booster > div,
+.ln-trader-title > div {
   display: grid;
   min-width: 0;
 }

@@ -326,8 +326,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    embed and a menu in Discord, `lantern:shoptitle`; a third part on the page, `lantern-title`):
    level titles as before, five earned by play and five for coins (`api/_lantern_titles.js`,
    names generic for now). The one worn shows on the profile card and on `/fire-stats`.
-   Next: the weekly shop (a cosmetic of the week, an alliance goal), frames and album covers,
-   then alt art with burning spare copies for coins.
+   **The Wandering Trader (owner, 2026-12-18; cosmetics, step 2):** a weekly shop, new each
+   Monday (UTC): a title sold only that week (eight in turn) and the alliance's goal (1,000
+   coins from everyone; reached: drops 5 points likelier for 48 hours). In the shop in Discord
+   (`lantern:goal:<n>`, `lantern:traderbuy`) and on the page (`lantern-goal`; the title through
+   `lantern-title`). Next: frames and album covers (they can join the trader's rotation), then
+   alt art with burning spare copies for coins.
 
 ## What the owner provides
 
