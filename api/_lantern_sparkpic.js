@@ -104,6 +104,6 @@ export async function drawSparkFrame({ site, theme, seed, step, steps, gone }) {
   const base = await scene(site, theme);
   return sharp(base)
     .composite([{ input: Buffer.from(overlaySvg(seed, step, { steps, gone })) }])
-    .webp({ quality: 80 })
+    .webp({ quality: 80, effort: 0 }) // a fraction of the CPU (owner, 2026-12-18)
     .toBuffer();
 }

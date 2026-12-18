@@ -8,6 +8,7 @@
 // Helpers, not an endpoint.
 
 import { Resvg } from '@resvg/resvg-js';
+import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { RARITIES } from './_lantern.js';
@@ -108,18 +109,30 @@ async function fetchPicture(site, path) {
   return null;
 }
 
+// The pictures' bytes as fetched, kept for this server copy (they rarely change)
+const fetched = new Map();
+/** A picture's bytes (WebP), or null if unreadable; failures aren't kept. */
+async function pictureBytes(site, path) {
+  const key = `${site}${path}`;
+  if (fetched.has(key)) return fetched.get(key);
+  if (!PICTURE.test(path)) return null;
+  const job = fetchPicture(site, path)
+    .then(async (res) => (res ? Buffer.from(await res.arrayBuffer()) : null))
+    .catch(() => null);
+  fetched.set(key, job);
+  const bytes = await job;
+  if (!bytes) fetched.delete(key);
+  return bytes;
+}
+
 /** One of the game's own pictures (the site's), at most `width` wide; null if unreadable. */
 export async function picture(site, path, width) {
   const key = `${site}${path}@${width}`;
   if (pictures.has(key)) return pictures.get(key);
-  if (!PICTURE.test(path)) return null;
   try {
-    const res = await fetchPicture(site, path);
-    if (!res) return null;
-    const png = await sharp(Buffer.from(await res.arrayBuffer()))
-      .resize({ width, withoutEnlargement: true })
-      .png()
-      .toBuffer();
+    const bytes = await pictureBytes(site, path);
+    if (!bytes) return null;
+    const png = await sharp(bytes).resize({ width, withoutEnlargement: true }).png().toBuffer();
     const data = `data:image/png;base64,${png.toString('base64')}`;
     pictures.set(key, data);
     return data;
@@ -129,19 +142,114 @@ export async function picture(site, path, width) {
   }
 }
 
-/** One sticker's place on the page: picture (or silhouette), crown, name, rarity, ✦, ×n. */
+// --- Drawing a spread cheaply (owner, 2026-12-18: album spreads were the biggest CPU cost) ---
+// The book and the stickers are laid on as pictures with sharp, each prepared once per server
+// at the spread's own pixel size (a sticker in colour with its shadow, or as its silhouette);
+// resvg draws only the words and shapes on a clear layer. Finished spreads are kept too.
+const SCALE = WIDTH / BOOK.w;
+const HEIGHT = Math.round(BOOK.h * SCALE);
+const BOX = Math.round(ART * SCALE);
+const SHADOW = { dy: Math.round(3 * SCALE), sigma: 3 * SCALE };
+const PAD = Math.ceil(3 * SHADOW.sigma) + SHADOW.dy;
+const prepared = new Map(); // key -> Promise<{ input, raw?, pad }>
+const once = (key, make) => {
+  if (!prepared.has(key))
+    prepared.set(
+      key,
+      make().catch((err) => {
+        prepared.delete(key);
+        console.warn('Lantern book picture not prepared:', key, err.message);
+        return null;
+      }),
+    );
+  return prepared.get(key);
+};
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+/** The picture's alpha as one colour at `opacity` (raw RGBA, same size). */
+function tinted({ data, info }, colour, opacity) {
+  const [r, g, b] = hex(colour);
+  const out = Buffer.alloc(data.length);
+  for (let i = 0; i < data.length; i += 4) {
+    out[i] = r;
+    out[i + 1] = g;
+    out[i + 2] = b;
+    out[i + 3] = Math.round(data[i + 3] * opacity);
+  }
+  return out;
+}
+
+/** The open book at the spread's size, as raw pixels (null without its picture). */
+const bookBase = (site) =>
+  once(`${site}|book`, async () => {
+    const bytes = await pictureBytes(site, '/images/lantern/book.webp');
+    if (!bytes) throw new Error('no book');
+    const { data, info } = await sharp(bytes)
+      .resize(WIDTH, HEIGHT, { fit: 'fill' })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    return { data, info };
+  });
+
+/**
+ * A sticker's picture ready to lay on: `owned` in colour over its soft shadow (as the old
+ * "lift" filter), else its ink silhouette (42% #5a3d1f), as on the page.
+ */
+const stickerLayer = (site, id, owned) =>
+  once(`${site}|${id}|${owned ? 'lift' : 'ink'}`, async () => {
+    const bytes = await pictureBytes(site, `/images/lantern/stickers/${id}.webp`);
+    if (!bytes) throw new Error('no picture');
+    const art = await sharp(bytes)
+      .resize(BOX, BOX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const raw = { width: BOX, height: BOX, channels: 4 };
+    if (!owned) {
+      const input = await sharp(tinted(art, '#5a3d1f', 0.42), { raw })
+        .png()
+        .toBuffer();
+      return { input, pad: 0 };
+    }
+    const spread = await sharp(tinted(art, '#241508', 0.35), { raw })
+      .extend({
+        top: PAD + SHADOW.dy,
+        bottom: PAD - SHADOW.dy,
+        left: PAD,
+        right: PAD,
+        background: { r: 0, g: 0, b: 0, alpha: 0 },
+      })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const shadow = await sharp(spread.data, { raw: spread.info })
+      .blur(SHADOW.sigma)
+      .png()
+      .toBuffer();
+    const input = await sharp(shadow)
+      .composite([{ input: await sharp(art.data, { raw }).png().toBuffer(), left: PAD, top: PAD }])
+      .png()
+      .toBuffer();
+    return { input, pad: PAD };
+  });
+
+// Finished spreads (WebP), the last few, by everything they show
+const drawnSpreads = new Map();
+const KEEP_SPREADS = 40;
+
+/**
+ * One sticker's place on the page: crown, name, rarity, ✦, ×n (and the shield when it has no
+ * picture). Returns what goes under its picture (a Shiny's glow) and what goes over it; the
+ * picture itself is laid on between them (see bookImage).
+ */
 function slot(s, got, art, x, y, rarityName) {
   const cx = x + CELL.w / 2;
   const top = y + 6;
+  const under = [];
   const out = [];
   if (got?.shiny) {
-    out.push(`<circle cx="${cx}" cy="${top + ART / 2}" r="${ART / 2 + 4}" fill="url(#glow)"/>`);
+    under.push(`<circle cx="${cx}" cy="${top + ART / 2}" r="${ART / 2 + 4}" fill="url(#glow)"/>`);
   }
-  if (art) {
-    out.push(
-      `<image href="${art}" x="${cx - ART / 2}" y="${top}" width="${ART}" height="${ART}" preserveAspectRatio="xMidYMid meet"${got ? ' filter="url(#lift)"' : ' filter="url(#ink)"'}/>`,
-    );
-  } else {
+  if (!art) {
     // No picture yet (JJosh): a shield, as on the page
     const sx = cx - 30;
     const sy = top + 22;
@@ -182,7 +290,7 @@ function slot(s, got, art, x, y, rarityName) {
     `<rect x="${cx - pw / 2}" y="${ny + 28}" width="${pw}" height="17" rx="8.5" fill="${bg}"${s.rarity === 'relic' ? ' stroke="#d97706"' : ''}/>`,
     `<text x="${cx}" y="${ny + 40.5}" font-size="10" font-weight="700" fill="${fg}" text-anchor="middle" letter-spacing="0.5">${esc(word)}</text>`,
   );
-  return out.join('');
+  return { under: under.join(''), over: out.join(''), art: { x: cx - ART / 2, y: top } };
 }
 
 /**
@@ -206,18 +314,29 @@ export async function bookImage({
   const at = Math.min(Math.max(0, spread), total - 1);
   const { guest, stickers: shown } = spreads[at];
   const [book, ...arts] = await Promise.all([
-    picture(site, '/images/lantern/book.webp', 1200),
+    bookBase(site),
     ...shown.map((s) =>
-      s.image === false ? null : picture(site, `/images/lantern/stickers/${s.id}.webp`, 240),
+      s.image === false ? null : stickerLayer(site, s.id, Boolean(owned[s.id])),
     ),
   ]);
+  const unders = [];
   const parts = [];
+  const laid = [];
   shown.forEach((s, i) => {
     const page = PAGES[Math.floor(i / 4)];
     const j = i % 4;
     const x = page.x + (j % 2) * CELL.w;
     const y = page.y + 34 + Math.floor(j / 2) * CELL.h;
-    parts.push(slot(s, owned[s.id], arts[i], x, y, rarityName));
+    const one = slot(s, owned[s.id], arts[i], x, y, rarityName);
+    unders.push(one.under);
+    parts.push(one.over);
+    if (arts[i])
+      laid.push({
+        input: arts[i].input,
+        left: Math.round(one.art.x * SCALE) - arts[i].pad,
+        top: Math.round(one.art.y * SCALE) - arts[i].pad,
+        id: `${s.id}:${owned[s.id] ? 1 : 0}`,
+      });
   });
   // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night
   // blue for the guests from afar, as on the page)
@@ -236,28 +355,67 @@ export async function bookImage({
     : '';
   const folio = (page, n, anchor) =>
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${BOOK.h - 42}" font-size="12" font-weight="700" fill="#6b4e2e" text-anchor="${anchor}">${n}</text>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${BOOK.w}" height="${BOOK.h}" viewBox="0 0 ${BOOK.w} ${BOOK.h}">
+  const svg = (
+    body,
+  ) => `<svg xmlns="http://www.w3.org/2000/svg" width="${BOOK.w}" height="${BOOK.h}" viewBox="0 0 ${BOOK.w} ${BOOK.h}">
   <defs>
-    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#5a3d1f" flood-opacity="0.42"/><feComposite in2="SourceAlpha" operator="in"/></filter>
-    <filter id="lift" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#241508" flood-opacity="0.35"/></filter>
     <radialGradient id="glow"><stop offset="0.55" stop-color="#fbbf24" stop-opacity="0.55"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
   </defs>
-  ${book ? `<image href="${book}" x="0" y="0" width="${BOOK.w}" height="${BOOK.h}"/>` : `<rect width="${BOOK.w}" height="${BOOK.h}" rx="12" fill="#e7d6b0"/>`}
+  ${body}
+</svg>`;
+  // Under the stickers: the page colour when the book's picture is missing, the wash, the glows
+  const below =
+    svg(`${book ? '' : `<rect width="${BOOK.w}" height="${BOOK.h}" rx="12" fill="#e7d6b0"/>`}
   ${wash}
-  ${heading(PAGES[0], guest ? guestTitle(guest) : title)}
+  ${unders.join('')}`);
+  // Over them: the words, pills and marks
+  const above = svg(`${heading(PAGES[0], guest ? guestTitle(guest) : title)}
   ${heading(PAGES[1], subtitle, 'end')}
   ${parts.join('')}
   ${folio(PAGES[0], at * 2 + 1, 'start')}
-  ${folio(PAGES[1], at * 2 + 2, 'end')}
-</svg>`;
-  const drawn = new Resvg(svg, {
-    fitTo: { mode: 'width', value: WIDTH },
-    background: 'rgba(0,0,0,0)',
-    font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
-  })
-    .render()
-    .asPng();
-  // As WebP: a tenth of the PNG's size, so the reply comes quicker
-  const webp = await sharp(drawn).webp({ quality: 88 }).toBuffer();
+  ${folio(PAGES[1], at * 2 + 2, 'end')}`);
+  const key = createHash('sha1')
+    .update(`${site}|${Boolean(book)}|${below}|${above}|${laid.map((l) => l.id).join(',')}`)
+    .digest('hex');
+  if (drawnSpreads.has(key)) {
+    const webp = drawnSpreads.get(key);
+    drawnSpreads.delete(key);
+    drawnSpreads.set(key, webp); // the most recent last
+    return { webp, spread: at, total };
+  }
+  const layer = (code) => {
+    const r = new Resvg(code, {
+      fitTo: { mode: 'width', value: WIDTH },
+      background: 'rgba(0,0,0,0)',
+      font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
+    }).render();
+    // Its pixels as they are (premultiplied), not encoded as a PNG to be read straight back
+    return {
+      input: Buffer.from(r.pixels),
+      raw: { width: r.width, height: r.height, channels: 4, premultiplied: true },
+    };
+  };
+  const base = book
+    ? sharp(book.data, { raw: book.info })
+    : sharp({
+        create: {
+          width: WIDTH,
+          height: HEIGHT,
+          channels: 4,
+          background: { r: 0, g: 0, b: 0, alpha: 0 },
+        },
+      });
+  // As WebP: a tenth of the PNG's size, so the reply comes quicker. Effort 0: a quarter of the
+  // CPU of sharp's default (~65 ms instead of ~220) for a file ~20% bigger, same quality
+  const webp = await base
+    .composite([
+      ...(wash || unders.some(Boolean) || !book ? [layer(below)] : []),
+      ...laid.map(({ input, left, top }) => ({ input, left, top })),
+      layer(above),
+    ])
+    .webp({ quality: 88, effort: 0 })
+    .toBuffer();
+  drawnSpreads.set(key, webp);
+  if (drawnSpreads.size > KEEP_SPREADS) drawnSpreads.delete(drawnSpreads.keys().next().value);
   return { webp, spread: at, total };
 }

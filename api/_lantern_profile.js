@@ -157,8 +157,13 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
     fitTo: { mode: 'width', value: 1100 },
     background: 'rgba(0,0,0,0)',
     font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
-  })
-    .render()
-    .asPng();
-  return { webp: await sharp(drawn).webp({ quality: 88 }).toBuffer() };
+  }).render();
+  // Its pixels as they are (no PNG in between), and WebP at effort 0: a fraction of the CPU
+  // for a slightly bigger file (owner, 2026-12-18: Vercel's CPU allowance)
+  const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
+  return {
+    webp: await sharp(Buffer.from(drawn.pixels), { raw })
+      .webp({ quality: 88, effort: 0 })
+      .toBuffer(),
+  };
 }
