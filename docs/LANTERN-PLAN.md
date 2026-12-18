@@ -401,14 +401,15 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    size). Classic's thief gets room left of the brazier; Classic's gale a night-blue sky. Change
    `VERSION` when the drawing changes, so the old pictures aren't reused.
    **Burning spare copies (owner, 2026-12-18; basic version):** a spare copy (the reroll's rule:
-   never the last regular copy or the last Shiny) can be burned for coins: Common 5, Uncommon 8,
-   Rare 12, Epic 18, Relic 30 by today's rarity, a Shiny copy twice that (`BURN_VALUE` in
-   `api/_lantern.js`; first guesses). Always below a reroll's cost, so the two together can't
-   make coins. No XP. In Discord the album's 🎲 button is now **Reroll or burn**: its message
+   never the last regular copy or the last Shiny) can be burned for coins: Common 6, Uncommon 10,
+   Rare 16, Epic 24, Relic 40 by today's rarity, a Shiny copy twice that (`BURN_VALUE` in
+   `api/_lantern.js`): about 40% of a reroll's cost, so spares are a real way to earn coins
+   (owner: between a half and a third). A Shiny's double stays below the reroll's cost, so the
+   two together can't make coins. No XP. In Discord the album's 🎲 button is now **Reroll or burn**: its message
    has the reroll menu (when there are coins for one) and a 🔥 burn menu (`lantern:burnpick`)
    for every spare, even a lone rarity's; choosing asks once more (🔥 **Burn it**,
    `lantern:burnok:<id>:<p|s>`, or **Back**, `lantern:spares`). On the page, in the sticker's
-   view under the reroll buttons: **Burn a copy · +5** (and the Shiny), pressed twice (the
+   view under the reroll buttons: **Burn a copy · +6** (and the Shiny), pressed twice (the
    first press turns it orange: "Press again to burn it"; it calms down after 4 seconds;
    `lantern-burn`). Counted as `burn` in the engagement tracker. Later: an animation on the
    page, maybe a GIF in Discord, and combining copies into a higher rarity.

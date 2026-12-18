@@ -35,8 +35,9 @@
 //     plain one has a drop's 5% chance.
 //   - Burning (owner, 2026-12-18): one spare copy of its kind (the same rule as a reroll: the
 //     last plain copy and the last Shiny are kept) for BURN_VALUE[its rarity, today's] coins,
-//     twice that for a Shiny copy. Always below a reroll's cost, so a reroll and a burn can't
-//     make coins together.
+//     twice that for a Shiny copy. About 40% of a reroll's cost (owner: "1/2 or 1/3 of the
+//     reroll cost … a viable funding method"); a Shiny copy's double stays below it, so a reroll
+//     and a burn can't make coins together.
 //   - Rarity follows might (owner): once a day the set is ranked by the players' might in
 //     the tracker (matched by name): the top 10% Relic, then 15% Epic, 25% Rare, 25% Uncommon,
 //     the rest Common (api/_lantern_rarity.js). A drop keeps the rarity it fell with, and a
@@ -100,7 +101,7 @@ export const COINS = { stoke: 3, relight: 4, spark: 4 };
 /** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
 export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
 /** What a spare copy burns for, in coins, by its rarity (today's); a Shiny copy twice that. */
-export const BURN_VALUE = { common: 5, uncommon: 8, rare: 12, epic: 18, relic: 30 };
+export const BURN_VALUE = { common: 6, uncommon: 10, rare: 16, epic: 24, relic: 40 };
 export const burnValue = (rarity, shiny = false) =>
   (BURN_VALUE[rarity] ?? BURN_VALUE.common) * (shiny ? 2 : 1);
 /** A rerolled sticker's chance of being Shiny (a drop's at level 1). */
