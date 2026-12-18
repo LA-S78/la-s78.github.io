@@ -1,13 +1,16 @@
 // api/_lantern_titles.js
-// Keep the Lantern Lit's titles (owner, 2026-12-18: "cosmetics", titles first; generic names
-// for now, to be renamed with the players later). A title is shown under the player's name on
-// their profile card and beside it on the leaderboards. A player wears one they own:
+// Keep the Lantern Lit's titles (owner, 2026-12-18: "cosmetics", titles first; renamed the same
+// day from the owner's sheet: the old ids read as the new ones, and the old bought titles were
+// refunded and removed: RENAMED_TITLES and RETIRED_TITLES in api/_lantern.js). A title is
+// shown under the player's name on their profile card and beside it on the leaderboards. A
+// player wears one they own:
 //   - level    the titles levels give (TITLES in api/_lantern.js), from the level reached; the
 //              one for their level is worn until they choose another (so nothing changes for
 //              anyone who never chooses)
-//   - earned   for what they've done (EARNED: relights, stokes, stickers collected, Shiny
-//              stickers held, coins given to the Hearth); never sold, so they mean something
-//   - bought   for coins (BOUGHT), kept for good once bought
+//   - earned   for what they've done (EARNED: relights, stokes, stickers collected (30, all),
+//              Shiny stickers held (5, one of every sticker), coins given to the Hearth); never
+//              sold, so they mean something
+//   - bought   for coins (BOUGHT, always in the shop), kept for good once bought
 //   - trader   the Wandering Trader's title of the week (TRADER, one a week in turn, so each
 //              comes back every TRADER.length weeks; api/_lantern_shop.js), kept for good
 // In the player's hash (api/_lantern.js): `title` (the one worn; empty: their level's) and
@@ -18,34 +21,45 @@ import { TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
 
-/** Titles for coins, cheapest first. */
+/** Titles for coins, always in the shop, cheapest first (the owner's sheet, 2026-12-18). */
 export const BOUGHT = [
-  { id: 'night_watch', cost: 100 },
-  { id: 'ash_walker', cost: 150 },
-  { id: 'oil_merchant', cost: 200 },
-  { id: 'cinder_saint', cost: 300 },
-  { id: 'eternal_flame', cost: 500 },
+  { id: 'stoker', cost: 100 },
+  { id: 'firebug', cost: 150 },
+  { id: 'child_of_flame', cost: 200 },
+  { id: 'living_ember', cost: 300 },
+  { id: 'spark_born', cost: 400 },
+  { id: 'sun_blooded', cost: 500 },
 ];
 
-/** Titles earned by play: the figure (from the player's record) and how much of it. */
+/**
+ * Titles earned by play: the figure (from the player's record) and how much of it. `all`: every
+ * sticker there is (STICKERS.length, so it grows with the sets).
+ */
 export const EARNED = [
-  { id: 'lamplighter', stat: 'relights', need: 25 },
-  { id: 'tireless', stat: 'stokes', need: 200 },
-  { id: 'collector', stat: 'kinds', need: 30 },
-  { id: 'shiny_hunter', stat: 'shinies', need: 5 },
-  { id: 'hearth_friend', stat: 'given', need: 500 },
+  { id: 'fire_breather', stat: 'relights', need: 25 },
+  { id: 'arsonist', stat: 'stokes', need: 200 },
+  { id: 'ember_collector', stat: 'kinds', need: 30 },
+  { id: 'apex_inferno', stat: 'kinds', need: 'all' },
+  { id: 'curator_cinders', stat: 'shinies', need: 5 },
+  { id: 'paragon_flames', stat: 'shinyKinds', need: 'all' },
+  { id: 'kindle_kin', stat: 'given', need: 500 },
 ];
+const needOf = (e) => (e.need === 'all' ? STICKERS.length : e.need);
 
 /** The Wandering Trader's titles, one a week in this order (from TRADER_FROM's week). */
 export const TRADER = [
-  'wayfarer',
-  'wick_trimmer',
-  'smoke_reader',
-  'moth_friend',
-  'night_trader',
-  'spark_chaser',
-  'frost_lantern',
-  'ash_poet',
+  'warmth_spreader',
+  'coal_keeper',
+  'scion_of_blaze',
+  'keeper_of_flame',
+  'blaze_brotherhood',
+  'unburned',
+  'flame_walker',
+  'cinder_coddler',
+  'undying_blaze',
+  'cozy_keeper',
+  'tinder_touch',
+  'hearth_hearted',
 ];
 export const TRADER_COST = 250;
 const TRADER_FROM = Date.parse('2026-12-21T00:00:00Z');
@@ -66,9 +80,8 @@ export const TITLE_IDS = new Set([
   ...TRADER,
 ]);
 
-/** A title's string key (level titles keep their old ones). */
-export const titleKey = (id) =>
-  LEVEL_IDS.includes(id) ? `bot_lantern.profile_title_${id}` : `bot_lantern.title_${id}`;
+/** A title's string key. */
+export const titleKey = (id) => `bot_lantern.title_${id}`;
 
 /** The figures the earned titles count, from a player (readPlayer's answer). */
 export function titleStats(p) {
@@ -81,6 +94,7 @@ export function titleStats(p) {
     given: Number(p?.given) || 0,
     kinds: held.filter(([, g]) => g.n > 0).length,
     shinies: held.reduce((n, [, g]) => n + (Number(g.shiny) || 0), 0),
+    shinyKinds: held.filter(([, g]) => Number(g.shiny) > 0).length,
   };
 }
 
@@ -103,9 +117,9 @@ export function titleList(p, now = Date.now()) {
     ...EARNED.map((e) => ({
       id: e.id,
       kind: 'earned',
-      owned: stats[e.stat] >= e.need,
-      have: Math.min(stats[e.stat], e.need),
-      need: e.need,
+      owned: stats[e.stat] >= needOf(e),
+      have: Math.min(stats[e.stat], needOf(e)),
+      need: needOf(e),
       stat: e.stat,
     })),
     ...BOUGHT.map((b) => ({ id: b.id, kind: 'bought', owned: bought.has(b.id), cost: b.cost })),

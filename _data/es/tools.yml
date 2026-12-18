@@ -2146,12 +2146,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Rango #{place} de {of} en WLO por XP'
   place_none: Aviva la baliza para unirte al ranking de WLO
-  title_kindling: Yesca
-  title_ember_tender: Cuidador de brasas
-  title_torchbearer: Portador de antorcha
-  title_flamekeeper: Guardián de la llama
-  title_beacon_warden: Celador de baliza
-  title_lantern_keeper: Guardián de la linterna
   missing: "???"
   rarity_common: Común
   rarity_uncommon: Poco común

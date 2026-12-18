@@ -107,6 +107,7 @@ import {
   fuelAt,
   lanternReady,
   playerLevel,
+  renamedTitle,
   readBeacon,
   wildDrop,
   lanternPrefix,
@@ -2380,7 +2381,8 @@ const MEDALS = ['🥇', '🥈', '🥉'];
 /** A leaderboard row's title: the one they chose, or their level's. */
 const boardTitle = (r) => {
   const level = titleList({ level: playerLevel(r.xp).level });
-  const id = TITLE_IDS.has(r.title) ? r.title : level.worn;
+  const chosen = renamedTitle(r.title);
+  const id = TITLE_IDS.has(chosen) ? chosen : level.worn;
   return titleName(id);
 };
 

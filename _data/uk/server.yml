@@ -452,12 +452,6 @@ bot_lantern:
   profile_shiny: Блискучих
   profile_place: 'Рейтинг #{place} з {of} у WLO за досвідом'
   profile_unplaced: Розпаліть маяк, щоб потрапити в рейтинг WLO
-  profile_title_kindling: Хмиз
-  profile_title_ember_tender: Доглядач вуглинок
-  profile_title_torchbearer: Факелоносець
-  profile_title_flamekeeper: Охоронець полум'я
-  profile_title_beacon_warden: Вартовий маяка
-  profile_title_lantern_keeper: Хранитель ліхтаря
   wlo_only: Гра «Підтримуйте вогонь у Ліхтарі» доступна на Discord-сервері WLO.
   not_ready: Ліхтар ще не налаштований на цьому сайті.
   failed: Виникла помилка з маяком. Спробуйте ще раз за мить.
@@ -557,16 +551,6 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** активовано: досвід ×{mult} до {when}. 🪙 {coins} залишилося."
   shop_active: Ваш бустер ще діє (досвід ×{mult} до {when}). Купіть інший після закінчення.
   shop_poor_buy: "{name} коштує **{cost} 🪙**, у вас **{coins} 🪙**."
-  title_night_watch: Нічна варта
-  title_ash_walker: Той, хто ходить по попелу
-  title_oil_merchant: Торговець пальним
-  title_cinder_saint: Святий Вуглинок
-  title_eternal_flame: Вічне полум'я
-  title_lamplighter: Ліхтарник
-  title_tireless: Невтомний розпалювач
-  title_collector: Колекціонер
-  title_shiny_hunter: Мисливець за блиском
-  title_hearth_friend: Друг Осередку
   shop_title_titles: "🏷️ Титули"
   shop_titles_help: Титул відображається під вашим ім'ям. Деякі заробляються рівнем або грою; інші купуються за монети назавжди.
   shop_titles_worn: "**Ви носите:** {title}"
@@ -589,14 +573,6 @@ bot_lantern:
   shop_title_bought_now: "🏷️ **{name}** ваш, ви носите його. 🪙 {coins} залишилося."
   shop_title_poor: "{name} коштує **{cost} 🪙**, у вас **{coins} 🪙**."
   shop_title_locked: Ви ще не заробили **{name}**.
-  title_wayfarer: Мандрівник
-  title_wick_trimmer: Підрізувач гнотів
-  title_smoke_reader: Той, хто читає дим
-  title_moth_friend: Друг метеликів
-  title_night_trader: Нічний торговець
-  title_spark_chaser: Переслідувач іскор
-  title_frost_lantern: Морозний ліхтар
-  title_ash_poet: Поет попелу
   shop_title_trader_line: "✅ {name} · від Мандрівного торговця"
   shop_title_trader: "🧳 Мандрівний торговець"
   trader_help: Нові товари щопонеділка (UTC); пропозиція до {when}.

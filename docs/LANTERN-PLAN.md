@@ -324,10 +324,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    the page saw it only at its next 30-second check, and claims are first come, first served.
    **Titles (owner, 2026-12-18; cosmetics, step 1):** the shop gains a Titles section (a third
    embed and a menu in Discord, `lantern:shoptitle`; a third part on the page, `lantern-title`):
-   level titles as before, five earned by play and five for coins (`api/_lantern_titles.js`,
-   names generic for now). The one worn shows on the profile card and on `/fire-stats`.
+   level titles as before, earned by play and bought for coins (`api/_lantern_titles.js`).
+   The one worn shows on the profile card and on `/fire-stats`. Renamed from the owner's sheet
+   (2026-12-18): six level, seven earned (two for every sticker and a Shiny of every sticker),
+   six always for coins and twelve for the trader; old bought titles refunded and removed.
    **The Wandering Trader (owner, 2026-12-18; cosmetics, step 2):** a weekly shop, new each
-   Monday (UTC): a title sold only that week (eight in turn) and the alliance's goal (1,000
+   Monday (UTC): a title sold only that week (twelve in turn) and the alliance's goal (1,000
    coins from everyone; reached: drops 5 points likelier for 48 hours). In the shop in Discord
    (`lantern:goal:<n>`, `lantern:traderbuy`) and on the page (`lantern-goal`; the title through
    `lantern-title`).

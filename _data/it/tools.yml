@@ -2146,12 +2146,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Rango #{place} di {of} in WLO per XP'
   place_none: Alimenta il faro per unirti alla classifica di WLO
-  title_kindling: Esca
-  title_ember_tender: Custode delle braci
-  title_torchbearer: Portatore di torcia
-  title_flamekeeper: Custode della fiamma
-  title_beacon_warden: Guardiano del faro
-  title_lantern_keeper: Custode della lanterna
   missing: "???"
   rarity_common: Comune
   rarity_uncommon: Non comune

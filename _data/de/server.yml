@@ -449,12 +449,6 @@ bot_lantern:
   profile_shiny: Shiny
   profile_place: 'Platz #{place} von {of} in WLO nach XP'
   profile_unplaced: Schüre das Leuchtfeuer, um am WLO-Ranking teilzunehmen
-  profile_title_kindling: Anzündholz
-  profile_title_ember_tender: Gluthüter
-  profile_title_torchbearer: Fackelträger
-  profile_title_flamekeeper: Flammenwächter
-  profile_title_beacon_warden: Leuchtfeuerwächter
-  profile_title_lantern_keeper: Laternenwächter
   wlo_only: Halte die Laterne am Brennen wird auf dem WLO Discord-Server gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
   failed: Etwas ist beim Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
@@ -554,16 +548,6 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** brennt: XP ×{mult} bis {when}. 🪙 {coins} verbleibend."
   shop_active: Dein Booster brennt noch (XP ×{mult} bis {when}). Kaufe einen weiteren, wenn er endet.
   shop_poor_buy: "{name} kostet **{cost} 🪙** und du hast **{coins} 🪙**."
-  title_night_watch: Nachtwache
-  title_ash_walker: Aschegänger
-  title_oil_merchant: Ölhändler
-  title_cinder_saint: Glutheiliger
-  title_eternal_flame: Ewige Flamme
-  title_lamplighter: Laternenanzünder
-  title_tireless: Unermüdlicher Schürer
-  title_collector: Sammler
-  title_shiny_hunter: Shiny-Jäger
-  title_hearth_friend: Freund der Feuerstelle
   shop_title_titles: "🏷️ Titel"
   shop_titles_help: Dein Titel erscheint unter deinem Namen auf deiner Profilkarte und daneben auf den Bestenlisten. Level und Spielweise schalten einige frei; die übrigen sind für Münzen und gehören dir für immer.
   shop_titles_worn: "**Du trägst:** {title}"
@@ -586,14 +570,6 @@ bot_lantern:
   shop_title_bought_now: "🏷️ **{name}** gehört dir und du trägst ihn jetzt. 🪙 {coins} verbleibend."
   shop_title_poor: "{name} kostet **{cost} 🪙** und du hast **{coins} 🪙**."
   shop_title_locked: Du hast **{name}** noch nicht verdient.
-  title_wayfarer: Weggefährte
-  title_wick_trimmer: Dochtschneider
-  title_smoke_reader: Rauchleser
-  title_moth_friend: Mottenfreund
-  title_night_trader: Nachttrader
-  title_spark_chaser: Funkenjäger
-  title_frost_lantern: Frostlaterne
-  title_ash_poet: Aschepoet
   shop_title_trader_line: "✅ {name} · vom Wanderhändler"
   shop_title_trader: "🧳 Der Wanderhändler"
   trader_help: Neue Waren jeden Montag (UTC); die dieswöchigen bleiben bis {when}.

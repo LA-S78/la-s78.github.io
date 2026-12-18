@@ -2146,12 +2146,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: XP'ye göre WLO'da {place}/{of} arasındasınız
   place_none: WLO sıralamasına katılmak için işareti körükleyin
-  title_kindling: Çıra
-  title_ember_tender: Köz Bakıcısı
-  title_torchbearer: Meşale Taşıyıcı
-  title_flamekeeper: Alev Muhafızı
-  title_beacon_warden: İşaret Gözcüsü
-  title_lantern_keeper: Fener Bekçisi
   missing: "???"
   rarity_common: Yaygın
   rarity_uncommon: Sıra Dışı

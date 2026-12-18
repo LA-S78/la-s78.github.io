@@ -2146,12 +2146,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Rang #{place} sur {of} dans WLO par XP'
   place_none: Alimentez la balise pour rejoindre le classement WLO
-  title_kindling: Petit bois
-  title_ember_tender: Gardien de braise
-  title_torchbearer: Porteur de flambeau
-  title_flamekeeper: Gardien de flamme
-  title_beacon_warden: Gardien de balise
-  title_lantern_keeper: Gardien de lanterne
   missing: "???"
   rarity_common: Commun
   rarity_uncommon: Peu commun

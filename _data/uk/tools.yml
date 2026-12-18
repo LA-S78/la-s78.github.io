@@ -2165,12 +2165,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Ранг #{place} із {of} у WLO за XP'
   place_none: Підкиньте до маяка, щоб приєднатися до рейтингу WLO
-  title_kindling: Розпал
-  title_ember_tender: Служитель іскор
-  title_torchbearer: Факелоносець
-  title_flamekeeper: Хранитель полум'я
-  title_beacon_warden: Вартовий маяка
-  title_lantern_keeper: Хранитель ліхтаря
   missing: "???"
   rarity_common: Звичайна
   rarity_uncommon: Незвичайна

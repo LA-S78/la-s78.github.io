@@ -449,12 +449,6 @@ bot_lantern:
   profile_shiny: Parlak
   profile_place: TP ile WLO içinde {of} kişi arasında {place}. sıradasın
   profile_unplaced: WLO sıralamasına girmek için işaret ateşini karıştır
-  profile_title_kindling: Çıra
-  profile_title_ember_tender: Köz Bakıcısı
-  profile_title_torchbearer: Meşale Taşıyıcı
-  profile_title_flamekeeper: Alev Muhafızı
-  profile_title_beacon_warden: İşaret Ateşi Sorumlusu
-  profile_title_lantern_keeper: Fener Bekçisi
   wlo_only: Feneri Yanık Tut, WLO'nun Discord sunucusunda oynanır.
   not_ready: Fener henüz bu sitede ayarlanmadı.
   failed: İşaret ateşiyle ilgili bir sorun oluştu. Birazdan tekrar dene.
@@ -554,16 +548,6 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** yandı: {when} tarihine kadar TP ×{mult}. {coins} 🪙 kaldı."
   shop_active: Güçlendiricin hâlâ yanıyor ({when} tarihine kadar TP ×{mult}). Bitince bir tane daha al.
   shop_poor_buy: "{name} {cost} 🪙 tutuyor, sendeyse {coins} 🪙 var."
-  title_night_watch: Gece Nöbeti
-  title_ash_walker: Kül Gezgini
-  title_oil_merchant: Yakıt Tüccarı
-  title_cinder_saint: Köz Azizi
-  title_eternal_flame: Ebedi Alev
-  title_lamplighter: Fenerci
-  title_tireless: Yorulmaz Karıştırıcı
-  title_collector: Koleksiyoncu
-  title_shiny_hunter: Parlak Avcısı
-  title_hearth_friend: Ocak Dostu
   shop_title_titles: "🏷️ Unvanlar"
   shop_titles_help: Unvanın profil kartında adının altında ve liderlik tablolarında yan tarafında görünür. Seviye ve oyun kazandırır; geri kalanlar ise jetonla alınır ve sonsuza kadar senin kalır.
   shop_titles_worn: "**Taktığın:** {title}"
@@ -586,14 +570,6 @@ bot_lantern:
   shop_title_bought_now: "🏷️ **{name}** artık senin ve takıyorsun. {coins} 🪙 kaldı."
   shop_title_poor: "{name} {cost} 🪙 tutuyor, sendeyse {coins} 🪙 var."
   shop_title_locked: "**{name}** unvanını henüz kazanmadın."
-  title_wayfarer: Yolcu
-  title_wick_trimmer: Fitil Budayıcı
-  title_smoke_reader: Duman Okuyucu
-  title_moth_friend: Güve Dostu
-  title_night_trader: Gece Tüccarı
-  title_spark_chaser: Kıvılcım Kovalayıcı
-  title_frost_lantern: Buz Feneri
-  title_ash_poet: Kül Şairi
   shop_title_trader_line: "✅ {name} · Gezgin Tüccardan"
   shop_title_trader: "🧳 Gezgin Tüccar"
   trader_help: Her Pazartesi (UTC) yeni mallar gelir; bu haftakiler {when} tarihine kadar kalır.

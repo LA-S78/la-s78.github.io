@@ -182,6 +182,10 @@ Pick 3 to 5 players, ideally in different time zones.
       the shop says "You now wear…", and your profile card and `/fire-stats` show it. Buy one
       (coins go down, worn at once); choose "Your level's title" to go back. On the page the
       same under the shop: Wear / Buy buttons, the worn one marked "Wearing".
+- [ ] **Renamed titles (2026-12-18):** the new names show (Ash Sifter at level 1, Arsonist,
+      Stoker …). Someone who wore an old level or earned title now wears its new name; someone
+      who had bought an old title got its coins back once (check their coins went up by its
+      price, and not again on a second look) and no longer has it.
 - [ ] **The Wandering Trader:** the shop's 🧳 section shows this week's title (250 🪙) and the
       alliance's goal with its bar. Give 10 to the goal: the bar moves (in Discord and on the
       page). Buy the title: it's yours and worn, listed under Titles "from the Wandering
