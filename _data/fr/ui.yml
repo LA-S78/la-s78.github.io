@@ -54,22 +54,22 @@ pages:
     subtitle: Compendium de Survie
   rules:
     title: Règles
-    subtitle: Règles du Serveur & Rotation
+    subtitle: Règles du serveur et rotation
   guides:
     title: Guides
-    subtitle: Guides de Jeu
+    subtitle: Guides de jeu
     writers:
-      title: Guide du Rédacteur
-      subtitle: Guide du Rédacteur
+      title: Guide du rédacteur
+      subtitle: Guide du rédacteur
   alliance:
     title: Alliance
-    subtitle: Alliance & Diplomatie
+    subtitle: Alliance et diplomatie
   api-test:
-    title: Renseignements Top-Secret de l'Alliance
-    subtitle: Renseignements Top-Secret de l'Alliance
+    title: Renseignements top-secrets de l'Alliance
+    subtitle: Renseignements top-secrets de l'Alliance
   calendar:
-    title: Calendrier des Événements
-    subtitle: Événements de l'Alliance & du Serveur
+    title: Calendrier des événements
+    subtitle: Événements de l'Alliance et du serveur
   map:
     title: Carte du Royaume
     subtitle: Carte du Royaume
@@ -77,15 +77,15 @@ pages:
     title: Récompenses du Capitole
     subtitle: Récompenses du Capitole
   '404':
-    title: Page Non Trouvée
-    subtitle: Zone Envahie
+    title: Page non trouvée
+    subtitle: Zone envahie
   guide_panes:
     kill_event:
-      title: "Événement de mise à mort"
-      subtitle: "Piller votre adversaire du Duel d'Alliances"
+      title: Événement de mise à mort
+      subtitle: Piller votre adversaire du Duel d'Alliances
     frozen_era:
-      title: "Ère Glaciale"
-      subtitle: "Guide de survie de la saison 2"
+      title: Ère Glaciale
+      subtitle: Guide de survie pour la saison 2
     heroes:
       title: Héros & Builds
       subtitle: Héros & Builds
@@ -138,47 +138,47 @@ pages:
       title: Boutique de Campagne
       subtitle: Boutique de Campagne
     premium_shop:
-      title: Packs Premium & Gemmes
-      subtitle: Packs Premium & Gemmes
+      title: Packs Premium et Gemmes
+      subtitle: Packs Premium et Gemmes
     t10:
       title: Guide T10
-      subtitle: Prérequis T10
+      subtitle: Exigences T10
     scramble:
       title: Mêlée Royale
       subtitle: Mêlée Royale
 nav_anchors:
-  thief_shop: "Boutique de la Chasse au Voleur"
-  thief_coins: "Pièces de Lion"
-  thief_explanation: "Chasse au Voleur"
-  t10_calc: "Calculateur T10"
-  sanctuary_shop_extra: "Bonus Extra"
-  sanctuary_shop_priority: "Priorités d'Achat"
-  sanctuary_shop_explanation: "Explication"
-  sanctuary_tips: "Efficacité et Dépenses"
-  sanctuary_prereqs: "Tableau des Prérequis de Niveau"
-  kingdom_objectives: "Focus Stratégique"
-  kill_event_targets: "Qui attaquer"
-  kill_event_home: "Rentrer à la maison"
-  kill_event_travel: "S'y rendre"
-  frozen_era_heroes: "Améliorations de héros"
-  frozen_era_war: "Guerre des Cristaux de feu"
-  frozen_era_factions: "Factions"
-  frozen_era_realm: "Le Royaume des Neiges"
-  frozen_era_buildings: "Fourneaux et Bâtiments"
-  frozen_era_resources: "Ressources de l'Ère"
-  frozen_era_temperature: "Température"
-  duel_day6: "Jour 6 : Invasion"
-  duel_day5: "Jour 5 : Prépa Guerre"
-  duel_day4: "Jour 4 : Héros"
-  duel_day3: "Jour 3 : Recherche"
-  duel_day2: "Jour 2 : Territoire"
-  duel_day1: "Jour 1 : Corbeau"
-  duel_overview: "Vue d'ensemble"
-  crystal_controls: "Commandes"
-  crystal_late: "Méthode tardive"
-  crystal_clusters: "Amas"
-  crystal_skills: "Compétences"
-  crystal_valley: "La Vallée"
+  thief_shop: Boutique de la Chasse au Voleur
+  thief_coins: Pièces de Lion
+  thief_explanation: Chasse au Voleur
+  t10_calc: Calculateur T10
+  sanctuary_shop_extra: Bonus Extra
+  sanctuary_shop_priority: Priorités d'Achat
+  sanctuary_shop_explanation: Explication
+  sanctuary_tips: Efficacité et Dépenses
+  sanctuary_prereqs: Tableau des Prérequis de Niveau
+  kingdom_objectives: Focus Stratégique
+  kill_event_targets: Qui attaquer
+  kill_event_home: Rentrer à la maison
+  kill_event_travel: S'y rendre
+  frozen_era_heroes: Améliorations de héros
+  frozen_era_war: Guerre des Cristaux de feu
+  frozen_era_factions: Factions
+  frozen_era_realm: Le Royaume des Neiges
+  frozen_era_buildings: Fourneaux et Bâtiments
+  frozen_era_resources: Ressources de l'Ère
+  frozen_era_temperature: Température
+  duel_day6: 'Jour 6 : Invasion'
+  duel_day5: 'Jour 5 : Prépa Guerre'
+  duel_day4: 'Jour 4 : Héros'
+  duel_day3: 'Jour 3 : Recherche'
+  duel_day2: 'Jour 2 : Territoire'
+  duel_day1: 'Jour 1 : Corbeau'
+  duel_overview: Vue d'ensemble
+  crystal_controls: Commandes
+  crystal_late: Méthode tardive
+  crystal_clusters: Amas
+  crystal_skills: Compétences
+  crystal_valley: La Vallée
   server_rules: Règles du Serveur
   rotation: Rotation
   rewards: Récompenses
