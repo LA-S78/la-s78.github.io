@@ -441,6 +441,13 @@ export async function settleEvents({ now = Date.now(), env = process.env } = {})
   return [...owed.values()].reduce((t, n) => t + n, 0);
 }
 
+/** The beacon with a new event of this kind, its oil measured now (pure; a cold one as it was). */
+function withEvent(b, kind, now, rand) {
+  // The oil measured now, so the new drain counts from here (a cold one left as it went)
+  const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
+  return { ...lit, event: startEvent(lit, kind, { now, rand }) };
+}
+
 /** A test change (the test site): an event of this kind now (`end`: the running one ends). */
 export async function testEvent(
   kind,
@@ -458,10 +465,35 @@ export async function testEvent(
       // Events only while lit, but the caravan; never over a caravan's coins still to give back
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
       if (unsettled(b, now)) return null;
-      // The oil measured now, so the new drain counts from here (a cold one left as it went)
-      const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
-      return { beacon: { ...lit, event: startEvent(lit, kind, { now, rand }) } };
+      return { beacon: withEvent(b, kind, now, rand) };
     },
     { env, now },
   );
+}
+
+/**
+ * A Steward's /fire choice (owner, 2026-12-18), on any site: an event of this kind now, with no
+ * dice and no EVENT_GAP, or `end`: the running one ends now, as if its time ran out (a caravan's
+ * coins then go back at the next 5-minute check). Never over a running event nor a caravan's
+ * coins still to give back. Returns { result: 'started' | 'ended' | 'busy' | 'cold' | 'none' }.
+ */
+export async function stewardEvent(
+  kind,
+  { env = process.env, now = Date.now(), rand = Math.random } = {},
+) {
+  if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
+  let why = null;
+  const out = await changeBeacon(
+    (b) => {
+      if (kind === 'end') {
+        if (!eventOn(b, now)) return (why = 'none'), null;
+        return { beacon: { ...b, event: { ...b.event, until: now } } };
+      }
+      if (eventOn(b, now) || unsettled(b, now)) return (why = 'busy'), null;
+      if (kind !== 'caravan' && fuelAt(b, now) <= 0) return (why = 'cold'), null;
+      return { beacon: withEvent(b, kind, now, rand) };
+    },
+    { env, now },
+  );
+  return { result: out?.beacon ? (kind === 'end' ? 'ended' : 'started') : why };
 }

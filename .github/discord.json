@@ -679,6 +679,26 @@
               "value": "sparks"
             },
             {
+              "name": "🌬️ Start a gale now (Stewards)",
+              "value": "event-gale"
+            },
+            {
+              "name": "🦝 Send an oil thief now (Stewards)",
+              "value": "event-thief"
+            },
+            {
+              "name": "🐪 Bring a supply caravan now (Stewards)",
+              "value": "event-caravan"
+            },
+            {
+              "name": "🌧️ Make the wood damp now (Stewards)",
+              "value": "event-damp"
+            },
+            {
+              "name": "⏹️ End the running event now (Stewards)",
+              "value": "event-end"
+            },
+            {
               "name": "🧹 Wipe the beacon: back to level 1 (Stewards)",
               "value": "wipe-beacon"
             },

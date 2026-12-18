@@ -54,6 +54,12 @@ There are two places to test:
       with other messages below the game's, it's posted anew at the bottom (still pinned, the
       old one gone). If it was the newest already, it's only edited. (Test panel events don't
       move it.)
+- [ ] **Steward events (live, Discord):** `/fire action:🌬️ Start a gale now (Stewards)` while the
+      fire burns: "The event has started", and the gale shows on the message (moved down to be the
+      newest) and the page. Try another: "An event is running already: end it first". `/fire
+      action:⏹️ End the running event now`: "The event is over", the message says it blew itself
+      out. On a cold beacon only 🐪 the caravan starts ("The beacon is cold…"). A player who tries
+      a choice gets "Only Stewards can start or end an event."
 - [ ] **Caravan and damp wood:** test panel **A caravan now** (it works on a cold beacon too):
       🪙 Chip in 10 (n/60), with too few coins "That takes 10 coins". At 60 the barrel goes in
       (+40%); on a cold beacon it's lit again at 40% back at the level it had when it went cold.

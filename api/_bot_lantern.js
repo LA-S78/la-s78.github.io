@@ -52,6 +52,7 @@ import {
   eventView,
   kindling,
   rollEvent,
+  stewardEvent,
   search,
   settleEvents,
   shield,
@@ -2218,6 +2219,15 @@ export async function handleLanternCommand(ctx) {
       if (!round) return sendEphemeralMessage(res, say('bot_lantern.round_busy'));
       waitUntil(runRound(round, { restore: () => refreshPost(site) }));
       return sendEphemeralMessage(res, say('bot_lantern.round_started'));
+    }
+    if (action.startsWith('event-')) {
+      // An event now (owner, 2026-12-18), as the spark round: Stewards only, on any site
+      if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.event_denied'));
+      const kind = action.slice('event-'.length);
+      const { result } = await stewardEvent(kind);
+      if (result === 'started') await afterAnswer(() => bumpPost(site));
+      else if (result === 'ended') await afterAnswer(() => refreshPost(site));
+      return sendEphemeralMessage(res, say(`bot_lantern.event_${result}`));
     }
     if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
