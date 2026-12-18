@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Startseite
-    subtitle: Überlebenskompendium
+    subtitle: Überlebens-Kompendium
   rules:
     title: Regeln
     subtitle: Server-Regeln & Rotation
@@ -59,14 +59,14 @@ pages:
     title: Guides
     subtitle: Spiel-Guides
     writers:
-      title: Schreiber-Guide
-      subtitle: Schreiber-Guide
+      title: Autoren-Guide
+      subtitle: Autoren-Guide
   alliance:
     title: Allianz
     subtitle: Allianz & Diplomatie
   api-test:
-    title: Top-Secret Allianz-Infos
-    subtitle: Top-Secret Allianz-Infos
+    title: Top-Geheime Allianz-Infos
+    subtitle: Top-Geheime Allianz-Infos
   calendar:
     title: Event-Kalender
     subtitle: Allianz- & Server-Events
@@ -81,11 +81,11 @@ pages:
     subtitle: Bereich überrannt
   guide_panes:
     kill_event:
-      title: "Kill-Event"
-      subtitle: "Überfall auf deinen Allianz-Duell-Gegner"
+      title: Kill Event
+      subtitle: Überfalle deinen Allianz-Duell-Gegner
     frozen_era:
-      title: "Gefrorene Ära"
-      subtitle: "Überlebens-Guide für Saison 2"
+      title: Frozen Era
+      subtitle: Überlebens-Guide für Season 2
     heroes:
       title: Helden & Builds
       subtitle: Helden & Builds
@@ -138,47 +138,47 @@ pages:
       title: Kampagnen-Shop
       subtitle: Kampagnen-Shop
     premium_shop:
-      title: Premium- & Juwelen-Pakete
-      subtitle: Premium- & Juwelen-Pakete
+      title: Premium- & Edelsteinpakete
+      subtitle: Premium- & Edelsteinpakete
     t10:
-      title: T10-Guide
-      subtitle: T10-Anforderungen
+      title: T10 Guide
+      subtitle: T10 Anforderungen
     scramble:
       title: Königliches Gerangel
       subtitle: Königliches Gerangel
 nav_anchors:
-  thief_shop: "Diebesjagd-Shop"
-  thief_coins: "Löwenmünzen"
-  thief_explanation: "Diebesjagd"
-  t10_calc: "T10-Rechner"
-  sanctuary_shop_extra: "Extra-Boni"
-  sanctuary_shop_priority: "Priorität beim Kauf"
-  sanctuary_shop_explanation: "Erklärung"
-  sanctuary_tips: "Effizienz & Ausgaben"
-  sanctuary_prereqs: "Level-Voraussetzungen"
-  kingdom_objectives: "Strategischer Fokus"
-  kill_event_targets: "Wen man angreifen sollte"
-  kill_event_home: "Heimkehr"
-  kill_event_travel: "Ankunft"
-  frozen_era_heroes: "Helden-Power-Ups"
-  frozen_era_war: "Feuerkristall-Krieg"
-  frozen_era_factions: "Fraktionen"
-  frozen_era_realm: "Das Schneereich"
-  frozen_era_buildings: "Öfen & Gebäude"
-  frozen_era_resources: "Ressourcen der Ära"
-  frozen_era_temperature: "Temperatur"
-  duel_day6: "Tag 6: Invasion"
-  duel_day5: "Tag 5: Kriegsvorbereitung"
-  duel_day4: "Tag 4: Helden"
-  duel_day3: "Tag 3: Forschung"
-  duel_day2: "Tag 2: Gebiet"
-  duel_day1: "Tag 1: Rabe"
-  duel_overview: "Übersicht"
-  crystal_controls: "Steuerung"
-  crystal_late: "Späte Methode"
-  crystal_clusters: "Cluster"
-  crystal_skills: "Fähigkeiten"
-  crystal_valley: "Das Tal"
+  thief_shop: Diebesjagd-Shop
+  thief_coins: Löwenmünzen
+  thief_explanation: Diebesjagd
+  t10_calc: T10-Rechner
+  sanctuary_shop_extra: Extra-Boni
+  sanctuary_shop_priority: Priorität beim Kauf
+  sanctuary_shop_explanation: Erklärung
+  sanctuary_tips: Effizienz & Ausgaben
+  sanctuary_prereqs: Level-Voraussetzungen
+  kingdom_objectives: Strategischer Fokus
+  kill_event_targets: Wen man angreifen sollte
+  kill_event_home: Heimkehr
+  kill_event_travel: Ankunft
+  frozen_era_heroes: Helden-Power-Ups
+  frozen_era_war: Feuerkristall-Krieg
+  frozen_era_factions: Fraktionen
+  frozen_era_realm: Das Schneereich
+  frozen_era_buildings: Öfen & Gebäude
+  frozen_era_resources: Ressourcen der Ära
+  frozen_era_temperature: Temperatur
+  duel_day6: 'Tag 6: Invasion'
+  duel_day5: 'Tag 5: Kriegsvorbereitung'
+  duel_day4: 'Tag 4: Helden'
+  duel_day3: 'Tag 3: Forschung'
+  duel_day2: 'Tag 2: Gebiet'
+  duel_day1: 'Tag 1: Rabe'
+  duel_overview: Übersicht
+  crystal_controls: Steuerung
+  crystal_late: Späte Methode
+  crystal_clusters: Cluster
+  crystal_skills: Fähigkeiten
+  crystal_valley: Das Tal
   server_rules: Serverregeln
   rotation: Rotation
   rewards: Belohnungen

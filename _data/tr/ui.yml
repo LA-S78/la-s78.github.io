@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Ana Sayfa
-    subtitle: Hayatta Kalma Kılavuzu
+    subtitle: Hayatta Kalma Özet Kitabı
   rules:
     title: Kurallar
     subtitle: Sunucu Kuralları & Rotasyon
@@ -65,8 +65,8 @@ pages:
     title: İttifak
     subtitle: İttifak & Diplomasi
   api-test:
-    title: Çok Gizli İttifak Bilgileri
-    subtitle: Çok Gizli İttifak Bilgileri
+    title: Çok Gizli İttifak İstihbaratı
+    subtitle: Çok Gizli İttifak İstihbaratı
   calendar:
     title: Etkinlik Takvimi
     subtitle: İttifak & Sunucu Etkinlikleri
@@ -78,14 +78,14 @@ pages:
     subtitle: Başkent Ödülleri
   '404':
     title: Sayfa Bulunamadı
-    subtitle: Bölge İstila Edildi
+    subtitle: Bölge İstila Altında
   guide_panes:
     kill_event:
-      title: "Öldürme Etkinliği"
-      subtitle: "İttifak Düellosu rakibine baskın yapmak"
+      title: Öldürme Etkinliği
+      subtitle: İttifak Düellosu rakibine baskın yapma
     frozen_era:
-      title: "Donmuş Çağ"
-      subtitle: "2. Sezon hayatta kalma rehberi"
+      title: Donmuş Çağ
+      subtitle: 2. Sezon hayatta kalma rehberi
     heroes:
       title: Kahramanlar & Dizilimler
       subtitle: Kahramanlar & Dizilimler
@@ -147,38 +147,38 @@ pages:
       title: Kraliyet Mücadelesi
       subtitle: Kraliyet Mücadelesi
 nav_anchors:
-  thief_shop: "Hırsız Avı Mağazası"
-  thief_coins: "Aslan Sikkeleri"
-  thief_explanation: "Hırsız Avı"
-  t10_calc: "T10 Hesap Makinesi"
-  sanctuary_shop_extra: "Ekstra Bonuslar"
-  sanctuary_shop_priority: "Satın Alma Önceliği"
-  sanctuary_shop_explanation: "Açıklama"
-  sanctuary_tips: "Verimlilik ve Harcama"
-  sanctuary_prereqs: "Seviye Önkoşulları Tablosu"
-  kingdom_objectives: "Stratejik Odak"
-  kill_event_targets: "Kimi Vurmalı"
-  kill_event_home: "Eve Dönüş"
-  kill_event_travel: "Oraya Gitme"
-  frozen_era_heroes: "Kahraman Güçlendirmeleri"
-  frozen_era_war: "Ateş Kristali Savaşı"
-  frozen_era_factions: "Fraksiyonlar"
-  frozen_era_realm: "Kar Diyarı"
-  frozen_era_buildings: "Ocaklar & Binalar"
-  frozen_era_resources: "Çağ Kaynakları"
-  frozen_era_temperature: "Sıcaklık"
-  duel_day6: "6. Gün: İstilâ"
-  duel_day5: "5. Gün: Savaş Hazırlığı"
-  duel_day4: "4. Gün: Kahramanlar"
-  duel_day3: "3. Gün: Araştırma"
-  duel_day2: "2. Gün: Bölge"
-  duel_day1: "1. Gün: Kuzgun"
-  duel_overview: "Genel Bakış"
-  crystal_controls: "Kontroller"
-  crystal_late: "Geç Yöntem"
-  crystal_clusters: "Kümeler"
-  crystal_skills: "Yetenekler"
-  crystal_valley: "Vadi"
+  thief_shop: Hırsız Avı Mağazası
+  thief_coins: Aslan Sikkeleri
+  thief_explanation: Hırsız Avı
+  t10_calc: T10 Hesap Makinesi
+  sanctuary_shop_extra: Ekstra Bonuslar
+  sanctuary_shop_priority: Satın Alma Önceliği
+  sanctuary_shop_explanation: Açıklama
+  sanctuary_tips: Verimlilik ve Harcama
+  sanctuary_prereqs: Seviye Önkoşulları Tablosu
+  kingdom_objectives: Stratejik Odak
+  kill_event_targets: Kimi Vurmalı
+  kill_event_home: Eve Dönüş
+  kill_event_travel: Oraya Gitme
+  frozen_era_heroes: Kahraman Güçlendirmeleri
+  frozen_era_war: Ateş Kristali Savaşı
+  frozen_era_factions: Fraksiyonlar
+  frozen_era_realm: Kar Diyarı
+  frozen_era_buildings: Ocaklar & Binalar
+  frozen_era_resources: Çağ Kaynakları
+  frozen_era_temperature: Sıcaklık
+  duel_day6: '6. Gün: İstilâ'
+  duel_day5: '5. Gün: Savaş Hazırlığı'
+  duel_day4: '4. Gün: Kahramanlar'
+  duel_day3: '3. Gün: Araştırma'
+  duel_day2: '2. Gün: Bölge'
+  duel_day1: '1. Gün: Kuzgun'
+  duel_overview: Genel Bakış
+  crystal_controls: Kontroller
+  crystal_late: Geç Yöntem
+  crystal_clusters: Kümeler
+  crystal_skills: Yetenekler
+  crystal_valley: Vadi
   server_rules: Sunucu Kuralları
   rotation: Rotasyon
   rewards: Ödüller
