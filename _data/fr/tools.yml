@@ -1893,63 +1893,65 @@ sticker_check:
   rarity_epic: Épique
   rarity_relic: Relique
 sticker_new:
-  title: Nouveaux stickers
-  help: 'Créez un sticker à partir d''une image brute d''un joueur : choisissez l''image, vérifiez l''aperçu, indiquez de qui il s''agit et envoyez-la. Un intendant l''approuve et les stickers approuvés rejoignent le jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.'
+  title: Nouveaux autocollants
+  help: 'Créez un autocollant à partir de l''image brute d''un joueur : choisissez l''image, vérifiez l''aperçu, indiquez de qui il s''agit et envoyez-la. Un intendant l''approuve, et les autocollants approuvés sont ajoutés au jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.'
   raw: Image brute (PNG, WebP ou JPEG)
   preview_light: Sur l'album
   preview_dark: Sur fond sombre
   remove_bg: Supprimer l'arrière-plan
-  tolerance: Quantité d'arrière-plan à supprimer
+  tolerance: Quantité de couleur d'arrière-plan à supprimer
   outline: Ajouter un contour blanc
-  made_size: 'Le sticker : {w} × {h} px avant redimensionnement à 480.'
-  solid_warning: 'L''image a un arrière-plan opaque : supprimez-le, sinon le sticker sera un carré.'
+  made_size: 'L''autocollant : {w} × {h} px avant ajustement à 480.'
+  solid_warning: 'L''image a un arrière-plan opaque : supprimez-le, sinon l''autocollant sera un carré.'
   empty: 'Il ne reste rien de l''image : supprimez moins d''arrière-plan.'
   bad_type: Ce n'est pas une image que l'outil peut lire (PNG, WebP ou JPEG).
-  name: Nom sur le sticker
-  id: ID du sticker (lettres et chiffres ; ne change jamais)
-  kind: De qui il s'agit
+  name: Nom sur l'autocollant
+  id: ID de l'autocollant (lettres et chiffres ; ne change jamais)
+  kind: De qui s'agit-il
   kind_member: Un joueur WLO
   kind_guest: Un invité d'une autre alliance
   kind_extra: Divers (pas un joueur)
-  kind_member_note: Le rang et la rareté suivent le joueur dans le jeu dès le lendemain ; ce ne sont que des points de départ.
-  kind_guest_note: Un invité possède ses propres pages d'album. Ajoutez son serveur uniquement s'il provient d'un autre serveur.
+  kind_member_note: Le rang et la rareté suivront le joueur dans le jeu dès le lendemain ; ce ne sont qu'un début.
+  kind_guest_note: Un invité obtient ses propres pages d'album. Ajoutez leur serveur uniquement s'ils proviennent d'un autre serveur.
   kind_extra_note: 'Pas un joueur : sa rareté reste celle choisie ici.'
-  player: Nom dans le jeu (exact)
+  player: Nom en jeu (exact)
   rank: Rang
-  alliance: Tag de son alliance
-  server: Son serveur (seulement si différent)
+  alliance: Tag de leur alliance
+  server: Leur serveur (seulement si autre)
   rarity: Rareté
-  pid: ID de joueur (optionnel, reste privé)
+  pid: ID joueur (optionnel, reste privé)
   send: Envoyer pour approbation
-  sending: Envoi en cours…
+  sending: Envoi en cours...
   sent: "{name} a été envoyé. Il attend l'approbation d'un intendant ci-dessous."
-  too_big: L'image est trop grande pour être envoyée. Enregistrez-la en plus petit et réessayez.
-  list_title: Stickers envoyés
-  loading: Chargement…
+  too_big: L'image est trop volumineuse pour être envoyée. Enregistrez-la en plus petit et réessayez.
+  list_title: Autocollants envoyés
+  download_approved: Télécharger les approuvés ({n})
+  downloaded: Enregistré sous {file}. Envoyez le fichier à Claude lors de la prochaine mise à jour.
+  loading: Chargement...
   failed: 'La liste n''a pas pu être chargée : {error}'
-  none: Aucun sticker en attente.
-  has_id: ID de joueur conservé
+  none: Aucun autocollant en attente.
+  has_id: ID joueur conservé
   sent_by: Envoyé par {name}, {date}
   approved_by: approuvé par {name}
   status_waiting: En attente d'approbation
-  status_approved: 'Approuvé : sera ajouté lors de la prochaine mise à jour'
+  status_approved: 'Approuvé : ajouté lors de la prochaine mise à jour'
   status_added: Dans le jeu
   approve: Approuver
   reject: Rejeter
   withdraw: Retirer
   clear: Effacer de la liste
-  press_again: Appuyez de nouveau
-  error_name: Donnez un nom au sticker.
+  press_again: Appuyez à nouveau
+  error_name: Donnez un nom à l'autocollant.
   error_id: L'id doit comporter entre 2 et 24 lettres ou chiffres.
-  error_taken: Un sticker avec cet id existe déjà. Changez l'id.
-  error_player: Donnez le nom du joueur dans le jeu.
-  error_alliance: Donnez le tag de l'alliance de l'invité.
-  error_server: Le serveur doit être un nombre.
-  error_pid: Un ID de joueur ne contient que des chiffres.
+  error_taken: Un autocollant avec cet id existe déjà. Changez l'id.
+  error_player: Indiquez le nom du joueur en jeu.
+  error_alliance: Indiquez le tag d'alliance de l'invité.
+  error_server: Le serveur doit être un chiffre.
+  error_pid: Un ID joueur ne contient que des chiffres.
   error_picture: Les images n'ont pas pu être lues. Essayez un autre fichier.
-  error_opaque: Le sticker n'a pas d'arrière-plan transparent. Supprimez l'arrière-plan d'abord.
-  error_gone: Ce sticker ne figure plus sur la liste.
-  error_stewards_only: Seuls les intendants peuvent faire cela.
+  error_opaque: L'autocollant n'a pas d'arrière-plan transparent. Supprimez l'arrière-plan d'abord.
+  error_gone: Cet autocollant ne figure plus dans la liste.
+  error_stewards_only: Seuls les intendants peuvent effectuer cette action.
   error_login: Connectez-vous à nouveau, puis réessayez.
   error_failed: Une erreur est survenue. Réessayez.
 lantern_engage:
