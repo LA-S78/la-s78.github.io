@@ -45,9 +45,11 @@ There are two places to test:
       it (each +10 XP, +2 coins): "held off by …". **An oil thief now**: five barrels; each player
       searches one (the searched ones grey out); the finder gets +20 XP, +5 coins and the stolen
       oil back. **End the event** lets one run out ("blew itself out", "got away").
-      Pictures: during a gale the wind sways over the brazier; the thief peeks out beside it,
+      Pictures: during a gale snow blows across the still wind over the brazier (nothing rocks back and forth); the thief peeks out beside it,
       paws up once caught (gone if he got away); barrels on the search buttons. In Discord the
-      swirl, then the thief peeking or caught, sits beside the event's line.
+      message's picture shows snow blowing across the beacon, then the thief peeking or caught
+      beside it (the first time each mix shows it may take a second or two to appear); back to
+      the plain picture when a gale is over or the thief got away.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 

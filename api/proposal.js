@@ -44,6 +44,12 @@ const DAILY_LIMIT = 5;
 const DAY_MS = 24 * 3600 * 1000;
 const LOG_FILE = 'proposal-log.json';
 
+/** This site's address (the test site's own pictures on the test site), never another host. */
+const siteOf = (req) =>
+  String(req.headers?.host || '').toLowerCase() === 'dev.la-s78.app'
+    ? 'https://dev.la-s78.app'
+    : 'https://la-s78.app';
+
 function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
@@ -52,9 +58,20 @@ async function respond(req, res) {
   // Alliance images (api/_alliance_images.js) and our copies of the game's frames and
   // default portraits (api/_game_art.js) share this endpoint.
   const gameArt = req.method === 'GET' && req.query?.game_art;
-  if (gameArt || isImageRequest(req)) {
+  // The lantern's Discord picture during an event (api/_lantern_eventpic.js, /lantern-pic/*),
+  // loaded only when asked for: drawing pictures needs more code than the rest of this endpoint
+  const lanternPic = req.method === 'GET' && req.query?.lantern_pic;
+  if (gameArt || lanternPic || isImageRequest(req)) {
     try {
-      const out = gameArt ? await serveGameArt(String(gameArt)) : await handleImageRequest(req);
+      const out = lanternPic
+        ? await (
+            await import('./_lantern_eventpic.js')
+          ).serveLanternPic(String(lanternPic), {
+            site: siteOf(req),
+          })
+        : gameArt
+          ? await serveGameArt(String(gameArt))
+          : await handleImageRequest(req);
       if (out.image) {
         res.setHeader('Content-Type', out.contentType);
         res.setHeader('Cache-Control', out.cache);
