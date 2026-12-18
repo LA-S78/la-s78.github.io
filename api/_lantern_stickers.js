@@ -155,4 +155,17 @@ export const STICKERS = [
   // Guests (owner, 2026-12-15): players from other alliances, on their own pages
   { id: 'seventy', name: 'Seventy', player: 'Seventy', alliance: 'PHNX', rank: 'R5', rarity: 'epic', image: true, shinyFx: true },
   { id: 'lastlxrd', name: 'LastLxrd', player: 'LastLxrd', alliance: 'ZRO', rank: 'R4', rarity: 'common', image: true },
+  // Added 2026-12-18 (owner); Titania is ArchaicSilver (owner); Sttriinx is SttArchaic (the
+  // owner gave his ID; the tracker names him, out of any alliance on 2026-12-18, so his
+  // rarity and rank stay these until he's back in WLO's list)
+  { id: 'taik', name: 'Taik', player: 'Taik', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'titania', name: 'Titania', player: 'ArchaicSilver', rank: 'R1', rarity: 'common', image: true },
+  { id: 'sttriinx', name: 'Sttriinx', player: 'SttArchaic', rank: 'R1', rarity: 'common', image: true },
+  // Guests from afar (owner gave their IDs; the tracker named them, their servers and alliances)
+  { id: 'kingofcanada', name: 'KingOfCanada', player: 'KingofCanada4Arch', alliance: 'Луфи', server: 79, rank: 'R4', rarity: 'relic', image: true },
+  { id: 'leblanc', name: 'Leblanc', player: 'Lebłanc', alliance: 'WHO', server: 80, rank: 'R3', rarity: 'rare', image: true },
+  // Odds & ends (owner, 2026-12-18): Rare, like Brick and Pineapple Pizza
+  { id: 'workinprogress', name: 'Work In Progress', extra: true, rarity: 'rare', image: true },
+  { id: 'wlo', name: 'WLO', extra: true, rarity: 'rare', image: true },
+  { id: 'modsweeklydues', name: "Mod's Weekly Dues", extra: true, rarity: 'rare', image: true },
 ];
