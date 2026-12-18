@@ -1893,43 +1893,44 @@ sticker_check:
   rarity_epic: Epico
   rarity_relic: Reliquia
 lantern_engage:
-  title: Coinvolgimento lanterna
-  loading: Caricamento...
-  failed: 'Impossibile caricare le cifre del coinvolgimento: {error}'
-  help: Cosa fanno i giocatori in "Keep the Lantern Lit", sul sito web, nell'Attività Discord e su Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
+  title: Coinvolgimento Lanterna
+  loading: Caricamento…
+  failed: 'Impossibile caricare i dati di coinvolgimento: {error}'
+  help: Cosa fanno i giocatori in Keep the Lantern Lit, sul sito, nell'attività di Discord e su Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
   range: Periodo
   range_days: Ultimi {n} giorni
   reload: Aggiorna
-  players_all: Giocatori diversi, ultimi {n} giorni
+  players_all: Giocatori unici, ultimi {n} giorni
   via_web: Sito web
   via_activity: Attività
   via_discord: Discord
-  actions_title: Cosa hanno fatto i giocatori
+  actions_title: Azioni dei giocatori
   col_action: Azione
   event_open: Pagina aperta
-  event_stoke: Alimentate
-  event_claim: Adesivi riscattati
-  event_late: Riscatto premuto troppo tardi
-  event_claim_time: Tempo medio per il riscatto
+  event_stoke: Alimentazioni
+  event_claim: Sticker riscattati
+  event_late: Riscatti tentati in ritardo
+  event_claim_time: Tempo medio di riscatto
   event_catch: Scintille catturate
   event_album: Album o profilo aperto
-  event_reroll: Rilanci
+  event_reroll: Reroll
   event_burn: Bruciature
+  event_alt: Illustrazioni alternative
   event_shop: Negozio aperto
-  event_give: Doni al Focolare
+  event_give: Donazioni al Focolare
   event_buy: Booster acquistati
   event_share: Album o profili condivisi
   event_stats: Classifiche aperte
   event_refresh: Messaggio aggiornato
-  event_event: Eventi aiutati (scudi, ricerche)
+  event_event: Eventi supportati (scudi, ricerche)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Ore di punta (UTC): {hours}'
-  busiest_none: Ancora nulla conteggiato.
-  days_title: Giocatori ogni giorno
+  busiest_none: Nessun dato ancora.
+  days_title: Giocatori per giorno
   col_day: Giorno (UTC)
   col_players: Giocatori
-  note: 'Il conteggio dei giocatori è una stima di quante persone diverse hanno giocato: non vengono conservati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ciascun posto. I controlli automatici della pagina non vengono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre sullo schermo, quindi vengono conteggiati solo su Discord.'
+  note: 'Il numero di giocatori è una stima delle persone uniche: non vengono salvati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta per ogni postazione. I controlli automatici della pagina non sono conteggiati, solo le azioni dei giocatori; l''album e il negozio sulla pagina sono sempre visibili, quindi vengono conteggiati solo su Discord.'
 usage_card:
   title: Utilizzo piano gratuito
   loading: Caricamento...
