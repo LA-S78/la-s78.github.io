@@ -203,8 +203,9 @@ Pick 3 to 5 players, ideally in different time zones.
       (four spreads); the missing stickers are silhouettes. Check it on a phone too.
 - [ ] **Spark rounds on the page:** a Steward presses the test panel's **Start a spark round**
       (or a stoke starts one). On the page (several players, phones too, and in the Activity):
-      five lanterns over the beacon, sparks rising to them; tap the glowing lantern (or press
-      1–5): "Caught!" at once, and everyone's "🏮 name n" line follows within a moment. Tapping
+      five lanterns hanging from a rope over the beacon, swaying a little, sparks rising to
+      them; when a spark reaches one, its flame flares and it glows. Tap it (or press 1–5); it
+      swings: "Caught!" at once, and everyone's "🏮 name n" line follows within a moment. Tapping
       an empty lantern rests them all briefly. At the end each player sees what they caught,
       and their coins and XP go up. In Discord, the same round's picture counts page catches too.
 - [ ] **Engagement:** after playing a little on the website, in the Activity and in Discord,
