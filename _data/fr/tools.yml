@@ -1892,6 +1892,42 @@ sticker_check:
   rarity_rare: Rare
   rarity_epic: Épique
   rarity_relic: Relique
+lantern_engage:
+  title: Engagement Lanterne
+  loading: Chargement…
+  failed: 'Les chiffres d''engagement n''ont pas pu être chargés : {error}'
+  help: Ce que les joueurs font dans Gardez la Lanterne Allumée, sur le site web, dans l'Activité Discord et sur Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
+  range: Période
+  range_days: "{n} derniers jours"
+  reload: Actualiser
+  players_all: Joueurs différents, {n} derniers jours
+  via_web: Site web
+  via_activity: Activité
+  via_discord: Discord
+  actions_title: Actions des joueurs
+  col_action: Action
+  event_open: A ouvert la page
+  event_stoke: Alimentations
+  event_claim: Stickers réclamés
+  event_late: Réclamation trop tardive
+  event_claim_time: Temps moyen avant réclamation
+  event_catch: Étincelles attrapées
+  event_album: Album ou profil ouvert
+  event_reroll: Relances
+  event_shop: Boutique ouverte
+  event_give: Cadeaux au Foyer
+  event_buy: Boosters achetés
+  event_share: Albums ou profils partagés
+  event_stats: Classements ouverts
+  event_refresh: Message actualisé
+  seconds: "{n} s"
+  minutes: "{n} min"
+  busiest: 'Heures les plus actives (UTC) : {hours}'
+  busiest_none: Rien n'a encore été comptabilisé.
+  days_title: Joueurs par jour
+  col_day: Jour (UTC)
+  col_players: Joueurs
+  note: 'Les nombres de joueurs sont des estimations du nombre de personnes différentes ayant joué : aucun identifiant ni nom n''est conservé, seulement des décomptes. Un joueur utilisant deux endroits compte une fois dans « Joueurs » et une fois dans chaque emplacement. Les vérifications automatiques de la page ne sont pas comptées, seulement les actions des joueurs ; l''album et la boutique sur la page sont toujours affichés, ils ne sont donc comptés que sur Discord.'
 board_pings:
   title: Notifications du tableau de planification
   loading: Chargement...

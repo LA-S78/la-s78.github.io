@@ -1892,6 +1892,42 @@ sticker_check:
   rarity_rare: Raro
   rarity_epic: Epico
   rarity_relic: Reliquia
+lantern_engage:
+  title: Coinvolgimento Lanterna
+  loading: Caricamento…
+  failed: 'Impossibile caricare i dati di coinvolgimento: {error}'
+  help: Cosa fanno i giocatori in Mantieni Accesa la Lanterna, sul sito web, nell'Attività Discord e su Discord stesso. Conteggiati da quando è stato aggiunto questo tracker e conservati per {days} giorni.
+  range: Periodo
+  range_days: Ultimi {n} giorni
+  reload: Aggiorna
+  players_all: Giocatori unici, ultimi {n} giorni
+  via_web: Sito web
+  via_activity: Attività
+  via_discord: Discord
+  actions_title: Cosa hanno fatto i giocatori
+  col_action: Azione
+  event_open: Pagina aperta
+  event_stoke: Alimentazioni
+  event_claim: Sticker riscossi
+  event_late: Riscossione troppo tardiva
+  event_claim_time: Tempo medio di riscossione
+  event_catch: Scintille catturate
+  event_album: Album o profilo aperto
+  event_reroll: Rilanci
+  event_shop: Negozio aperto
+  event_give: Doni al Focolare
+  event_buy: Booster acquistati
+  event_share: Album o profili condivisi
+  event_stats: Classifiche aperte
+  event_refresh: Messaggio aggiornato
+  seconds: "{n} s"
+  minutes: "{n} min"
+  busiest: 'Ore di punta (UTC): {hours}'
+  busiest_none: Ancora nulla da conteggiare.
+  days_title: Giocatori ogni giorno
+  col_day: Giorno (UTC)
+  col_players: Giocatori
+  note: 'Il conteggio dei giocatori è una stima di quante persone diverse hanno giocato: non vengono conservati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ciascuna postazione. I controlli automatici della pagina non sono conteggiati, solo le azioni dei giocatori; l''album e il negozio sulla pagina sono sempre visibili, quindi vengono conteggiati solo su Discord.'
 board_pings:
   title: Notifiche bacheca pianificazione
   loading: Caricamento...

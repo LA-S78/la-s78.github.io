@@ -1892,6 +1892,42 @@ sticker_check:
   rarity_rare: Selten
   rarity_epic: Episch
   rarity_relic: Relikt
+lantern_engage:
+  title: Laternen-Engagement
+  loading: Lädt…
+  failed: 'Die Engagement-Zahlen konnten nicht geladen werden: {error}'
+  help: Was Spieler bei "Haltet die Laterne an", auf der Website, in der Discord-Aktivität und in Discord selbst tun. Gezählt seit Hinzufügen dieses Trackers und gespeichert für {days} Tage.
+  range: Zeitraum
+  range_days: Letzte {n} Tage
+  reload: Aktualisieren
+  players_all: Verschiedene Spieler, letzte {n} Tage
+  via_web: Website
+  via_activity: Aktivität
+  via_discord: Discord
+  actions_title: Was Spieler getan haben
+  col_action: Aktion
+  event_open: Seite geöffnet
+  event_stoke: Geschürt
+  event_claim: Sticker beansprucht
+  event_late: Zu spät beansprucht
+  event_claim_time: Durchschnittliche Zeit bis zur Beanspruchung
+  event_catch: Funken gefangen
+  event_album: Album oder Profil geöffnet
+  event_reroll: Neu gewürfelt
+  event_shop: Shop geöffnet
+  event_give: Geschenke an den Herd
+  event_buy: Booster gekauft
+  event_share: Alben oder Profile geteilt
+  event_stats: Bestenlisten geöffnet
+  event_refresh: Nachricht aktualisiert
+  seconds: "{n} s"
+  minutes: "{n} Min."
+  busiest: 'Geschäftigste Stunden (UTC): {hours}'
+  busiest_none: Noch nichts gezählt.
+  days_title: Spieler pro Tag
+  col_day: Tag (UTC)
+  col_players: Spieler
+  note: 'Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal unter "Spieler" und jeweils einmal pro Ort. Die automatischen Prüfungen der Seite werden nicht mitgezählt, nur was Spieler tun; das Album und der Shop auf der Seite sind immer auf dem Bildschirm, daher werden sie nur in Discord gezählt.'
 board_pings:
   title: Planungsboard-Pings
   loading: Wird geladen…
