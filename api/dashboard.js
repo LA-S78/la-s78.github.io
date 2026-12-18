@@ -69,13 +69,15 @@ import {
   publicKeyRecord,
 } from './_dashboard.js';
 import { inLanguage, say, utcTime } from './_messages.js';
+import { setPart, withUsage } from './_usage.js';
+import { isUsageRequest, usageSteward } from './_usage_steward.js';
 
 const calendarConfig = (gist) => ({
   ...DEFAULT_CALENDAR_CONFIG,
   ...gistJson(gist, 'calendar-state.json', {}),
 });
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -114,9 +116,17 @@ async function respond(req, res) {
   const access = viewerAccess(session, steward);
   // Planning the map together in the Discord Activity (api/_map_session.js): before the Gist
   // is read, as the map checks the session every few seconds
-  if (isMapSessionRequest(req)) return mapSession(req, res, { session, steward });
+  if (isMapSessionRequest(req)) {
+    setPart('board');
+    return mapSession(req, res, { session, steward });
+  }
   // Keep the Lantern Lit (api/_lantern_page.js): WLO's game, also before the Gist is read
-  if (isLanternRequest(req)) return lanternPage(req, res, { session, steward });
+  if (isLanternRequest(req)) {
+    setPart('lantern-page');
+    return lanternPage(req, res, { session, steward });
+  }
+  // The Steward usage card (api/_usage.js): Stewards only, before the Gist is read
+  if (isUsageRequest(req)) return usageSteward(req, res, { steward });
 
   let gist;
   try {
@@ -142,7 +152,10 @@ async function respond(req, res) {
     return res.status(401).json({ error: say('api_dashboard.alliance_changed'), code: 'login' });
   }
   // The alliance's own Season 2 plan (api/_alliance_plans.js): its R4s and R5s only
-  if (isAlliancePlanRequest(req)) return alliancePlan(req, res, { gist, session });
+  if (isAlliancePlanRequest(req)) {
+    setPart('board');
+    return alliancePlan(req, res, { gist, session });
+  }
   const mapState = gistJson(gist, 'map-state.json');
   const alliances = mapState.alliances || {};
 
@@ -733,3 +746,6 @@ async function caravanSuggest(res, { gist, tag, file, session, link }) {
     url: saved?.url || settings.sheetUrl || '',
   });
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

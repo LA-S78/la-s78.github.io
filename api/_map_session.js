@@ -52,6 +52,7 @@
 // board from the last copy. No other endpoint sends that file, and the test site's copy of the
 // live data leaves it out (api/_gist.js NOT_COPIED).
 
+import { countCommands } from './_usage.js';
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
@@ -177,6 +178,7 @@ export async function store(commands, { env = process.env, now = Date.now() } = 
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`store ${res.status}`);
+  countCommands(send.length); // the Steward usage card (api/_usage.js)
   const out = await res.json();
   out.forEach((r, j) => {
     if (r && r.error) throw new Error(`store: ${r.error}`);

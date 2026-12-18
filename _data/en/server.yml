@@ -19,6 +19,7 @@ api_dashboard:
   tidy_not_moved: "The tidy-up needs every store moved to alliance IDs first (still by tag: {stores})."
   pending_gone: "That alliance has already been answered for."
   stewards_only: "Only Stewards can use the Steward tools."
+  usage_bad_number: "That number doesn't look right: type it as Upstash or Vercel shows it (whole numbers; CPU in minutes; cycle days 1–28)."
   # Season pauses (Steward tools page, api/_season_pause.js)
   pause_name: "Give the pause a name."
   pause_parts: "Choose KvK on hold, Capitol frozen, or both."

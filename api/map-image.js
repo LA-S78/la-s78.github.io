@@ -12,6 +12,7 @@ import s2Squares from './_cities_s2_data.js';
 import { readGist, gistJson } from './_gist.js';
 import { SEASONS_FILE, seasonOf } from './_map_seasons.js';
 import { SERVER } from './_server.js';
+import { withUsage } from './_usage.js';
 
 // Season 2's map (owner, 2026-12-13): ?season=2, or our server's map when not asked. Its
 // squares' middles come from the picture itself (tools/season2-map/draw.mjs draws each as
@@ -323,7 +324,7 @@ if (fontBase64 && fontBase64.length > 100 && !fs.existsSync(FONT_PATH)) {
   }
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   // The cards /calendar shows in Discord (api/_calendar_cards.js) are drawn here too: the
   // site has one function left of its plan's 12, so pictures share this one. Loaded only
   // when asked for, so the map's own pictures don't load the card code (or sharp).
@@ -479,3 +480,6 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: renderErr.message });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('board', handler);

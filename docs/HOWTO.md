@@ -625,9 +625,12 @@ The site runs on free plans. Check these before adding anything that polls, coun
 | Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
 | CDN requests | 1,000,000 a month | Vercel, Usage | Pages and pictures |
 
+The **Free-plan usage** card on Steward Tools shows the first three as the site counts them, where the month is heading and which part of the site uses most; type in the real figures from Upstash and Vercel now and then to keep it lined up.
+
 Rules:
 
 - **No new polling** faster than a minute. Use the live news (Ably, `api/_board_push.js`) and check rarely as a fallback; stop checking when nobody's there.
+- **New `api/` functions** must be wrapped in `withUsage` (`api/_usage.js`) like the others, or the card won't count them.
 - **Count commands, not requests.** Each command in a store pipeline counts, a Lua script counts as 1 plus each call inside it, and `EXPIRE` counts too: set expiries once an hour per server, not with every write.
 - **Work that's done once a day or once a check** belongs in the 5-minute check (`api/calendar.js`), not in players' buttons.
 - **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.

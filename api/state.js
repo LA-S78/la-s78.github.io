@@ -27,6 +27,7 @@ import {
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { SEASONS_FILE, seasonsView } from './_map_seasons.js';
+import { withUsage } from './_usage.js';
 
 /** Is this request from a signed-in Steward? (their pass in the Authorization header) */
 function stewardSession(req) {
@@ -78,7 +79,7 @@ function publicAppearance(saved) {
   };
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -354,3 +355,6 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Failed to load state from Gist' });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

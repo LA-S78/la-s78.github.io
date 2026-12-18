@@ -8,8 +8,9 @@ import { ALLIANCE_COMMANDS_SCHEMA } from './_bot_schema.js'; // one list, shared
 import { checkServerAccess, checkTargetServer, serverChoices } from './_registerbot_checks.js';
 import { isSteward } from './_stewards.js';
 import { inLanguage, say } from './_messages.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -249,3 +250,6 @@ async function respond(req, res) {
     });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

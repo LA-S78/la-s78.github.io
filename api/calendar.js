@@ -24,6 +24,7 @@ import { checkBlacklist } from './_blacklist.js';
 import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
+import { setPart, withUsage } from './_usage.js';
 
 /** True when the request carries the reminder schedule's secret (compared in constant time). */
 function fromReminderSchedule(req) {
@@ -40,10 +41,11 @@ function fromReminderSchedule(req) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   // The reminder check (api/_reminders.js), called by .github/workflows/reminders.yml. It
   // lives here rather than in a function of its own: the plan allows 12 and the site uses 11.
   if (req.method === 'POST' && req.body?.action === 'check-reminders') {
+    setPart('check'); // the 5-minute check, apart on the Steward usage card
     if (!process.env.REMINDER_SECRET) {
       return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
     }
@@ -460,3 +462,6 @@ export default async function handler(req, res) {
     reminderChannels,
   });
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

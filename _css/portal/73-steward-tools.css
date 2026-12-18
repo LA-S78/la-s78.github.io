@@ -835,3 +835,101 @@
 .le-table .le-n.is-na {
   opacity: 0.45;
 }
+
+/* --- Free-plan usage (js/usage-card.js; owner, 2026-12-18): a meter per limit, used and
+   where the month is heading --- */
+.us-meter {
+  margin: 0.9rem 0 1.1rem;
+}
+
+.us-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.us-name {
+  font-weight: 700;
+}
+
+.us-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.us-bar {
+  position: relative;
+  height: 12px;
+  margin: 6px 0 4px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-muted) 22%, transparent);
+  overflow: hidden;
+}
+
+.us-used,
+.us-proj {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 6px;
+}
+
+.us-proj {
+  opacity: 0.35;
+}
+
+.us-ok {
+  background: #16a34a;
+}
+
+.us-watch {
+  background: #d97706;
+}
+
+.us-over {
+  background: #dc2626;
+}
+
+.us-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.us-flag {
+  margin: 0.5rem 0;
+  padding: 6px 10px;
+  border-left: 3px solid #dc2626;
+  border-radius: 4px;
+  background: color-mix(in srgb, #dc2626 10%, transparent);
+  font-size: 0.9rem;
+}
+
+.us-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px 12px;
+}
+
+/* The words above, the box at the bottom: boxes line up whatever wraps */
+.us-form label {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.us-form button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.us-apart {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+}
