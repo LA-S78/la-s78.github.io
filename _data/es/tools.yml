@@ -1892,6 +1892,42 @@ sticker_check:
   rarity_rare: Rara
   rarity_epic: Épica
   rarity_relic: Reliquia
+lantern_engage:
+  title: Participación en la Linterna
+  loading: Cargando…
+  failed: 'Las cifras de participación no se pudieron cargar: {error}'
+  help: Lo que hacen los jugadores en Mantener la Linterna Encendida, en el sitio web, en la actividad de Discord y en el mismo Discord. Contabilizado desde que se añadió este rastreador y conservado durante {days} días.
+  range: Periodo
+  range_days: Últimos {n} días
+  reload: Actualizar
+  players_all: Jugadores distintos, últimos {n} días
+  via_web: Sitio web
+  via_activity: Actividad
+  via_discord: Discord
+  actions_title: Lo que hicieron los jugadores
+  col_action: Acción
+  event_open: Página abierta
+  event_stoke: Alimentaciones
+  event_claim: Stickers reclamados
+  event_late: Reclamar presionado demasiado tarde
+  event_claim_time: Tiempo promedio para reclamar
+  event_catch: Chispas atrapadas
+  event_album: Álbum o perfil abierto
+  event_reroll: Relanzamientos
+  event_shop: Tienda abierta
+  event_give: Regalos al Hogar
+  event_buy: Potenciadores comprados
+  event_share: Álbumes o perfiles compartidos
+  event_stats: Tablas de clasificación abiertas
+  event_refresh: Mensaje actualizado
+  seconds: "{n} s"
+  minutes: "{n} min"
+  busiest: 'Horas de mayor actividad (UTC): {hours}'
+  busiest_none: Aún no se ha contabilizado nada.
+  days_title: Jugadores por día
+  col_day: Día (UTC)
+  col_players: Jugadores
+  note: 'Los conteos de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que utiliza dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 board_pings:
   title: Notificaciones del tablero de planificación
   loading: Cargando…
