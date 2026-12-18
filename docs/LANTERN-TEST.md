@@ -193,6 +193,12 @@ Pick 3 to 5 players, ideally in different time zones.
       up, the sticker comes back and the toast says what you got. The buttons can't be
       pressed while it burns. With "reduce motion" on (phone or computer settings): a short
       fade instead. Also try it in the Discord Activity.
+- [ ] **Burn animation (Discord):** 🎲 in the album, choose a spare in the 🔥 menu, 🔥 **Burn
+      it**: the reply says "You burned a … for … 🪙" with the sticker burning away from the
+      bottom up under it (no buttons meanwhile). After about 3½ seconds the picture goes and
+      the reroll and burn menus come back under the same line. Check it in Discord's light
+      and dark themes (no box around the sticker) and on a phone. The first burn of a sticker
+      can take a moment longer to show (it's drawn then, and kept).
 - [ ] **Renamed titles (2026-12-18):** the new names show (Ash Sifter at level 1, Arsonist,
       Stoker …). Someone who wore an old level or earned title now wears its new name; someone
       who had bought an old title got its coins back once (check their coins went up by its
