@@ -518,7 +518,6 @@ bot_lantern:
   reroll_done: "🎲 Du hast ein **{old}** gegen **{name}** ({rarity}) getauscht! +{xp} XP · 🪙 {coins} verbleibend."
   reroll_was_dupe: "(Du hattest diesen bereits: er zählt als Duplikat.)"
   reroll_gone: Du hast kein Duplikat von **{name}** mehr.
-  btn_spares: Tauschen oder Verbrennen
   spares_none: "Du hast keine Duplikate zum Tauschen oder Verbrennen. Du benötigst zwei Aufkleber derselben Art (zwei reguläre oder zwei 🌟 Glänzende): dein letztes reguläres Exemplar und dein letztes Glänzendes bleiben immer erhalten."
   burn_pick: "🔥 **Verbrenne ein Duplikat** für Münzen (ein 🌟 Glänzendes Exemplar gibt doppelt so viel): {values} 🪙."
   burn_placeholder: Wähle ein Duplikat zum Verbrennen

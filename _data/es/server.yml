@@ -518,7 +518,6 @@ bot_lantern:
   reroll_done: "🎲 ¡Intercambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · quedan 🪙 {coins}."
   reroll_was_dupe: "(Ya tenías esta: cuenta como un duplicado.)"
   reroll_gone: Ya no tienes una copia sobrante de **{name}**.
-  btn_spares: Volver a tirar o quemar
   spares_none: "No tienes copias sobrantes para volver a tirar o quemar. Necesitas dos de la misma pegatina del mismo tipo (dos normales, o dos 🌟 Shiny): tu última copia normal y tu última Shiny siempre se conservan."
   burn_pick: "🔥 **Quemar una copia sobrante** por monedas (una copia 🌟 Shiny da el doble): {values} 🪙."
   burn_placeholder: Elige una copia sobrante para quemar

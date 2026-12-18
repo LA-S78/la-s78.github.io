@@ -33,6 +33,7 @@ export const EVENTS = [
   'album',
   'reroll',
   'burn',
+  'alt',
   'shop',
   'give',
   'buy',

@@ -89,7 +89,7 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
-const PICTURE = /^\/images\/lantern\/(stickers\/[a-z0-9-]+|book|banner)\.webp$/;
+const PICTURE = /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|book|banner)\.webp$/;
 
 const LIVE = 'https://la-s78.app';
 
@@ -193,11 +193,15 @@ const bookBase = (site) =>
 
 /**
  * A sticker's picture ready to lay on: `owned` in colour over its soft shadow (as the old
- * "lift" filter), else its ink silhouette (42% #5a3d1f), as on the page.
+ * "lift" filter), else its ink silhouette (42% #5a3d1f), as on the page. `alt`: its alt art
+ * (unlocked and shown by the album's owner).
  */
-const stickerLayer = (site, id, owned) =>
-  once(`${site}|${id}|${owned ? 'lift' : 'ink'}`, async () => {
-    const bytes = await pictureBytes(site, `/images/lantern/stickers/${id}.webp`);
+const stickerLayer = (site, id, owned, alt = false) =>
+  once(`${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? '|alt' : ''}`, async () => {
+    const bytes = await pictureBytes(
+      site,
+      `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
+    );
     if (!bytes) throw new Error('no picture');
     const art = await sharp(bytes)
       .resize(BOX, BOX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
@@ -295,7 +299,7 @@ function slot(s, got, art, x, y, rarityName) {
 
 /**
  * The album's spread `spread` (0-based) as a picture ({ webp, spread, total }). `stickers`: today's (with rarities),
- * `owned`: { id: { n, shiny } }, `site`: where the pictures are, `rarityName`: r → its word
+ * `owned`: { id: { n, shiny, alt? } }, `site`: where the pictures are, `rarityName`: r → its word
  * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
  * the first page's heading on a guest alliance's spread (marked in ember, as a separate part).
  */
@@ -316,7 +320,9 @@ export async function bookImage({
   const [book, ...arts] = await Promise.all([
     bookBase(site),
     ...shown.map((s) =>
-      s.image === false ? null : stickerLayer(site, s.id, Boolean(owned[s.id])),
+      s.image === false
+        ? null
+        : stickerLayer(site, s.id, Boolean(owned[s.id]), s.alt && owned[s.id]?.alt === 'shown'),
     ),
   ]);
   const unders = [];
@@ -335,7 +341,7 @@ export async function bookImage({
         input: arts[i].input,
         left: Math.round(one.art.x * SCALE) - arts[i].pad,
         top: Math.round(one.art.y * SCALE) - arts[i].pad,
-        id: `${s.id}:${owned[s.id] ? 1 : 0}`,
+        id: `${s.id}:${owned[s.id] ? 1 : 0}${s.alt && owned[s.id]?.alt === 'shown' ? ':alt' : ''}`,
       });
   });
   // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night

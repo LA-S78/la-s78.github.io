@@ -518,7 +518,6 @@ bot_lantern:
   reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · kalan 🪙 {coins}."
   reroll_was_dupe: "(Buna zaten sahiptin: kopya olarak sayılır.)"
   reroll_gone: Artık elinde yedek **{name}** yok.
-  btn_spares: Takasla veya yak
   spares_none: "Takaslanacak veya yakılacak yedek kopya yok. Aynı çıkartmadan iki tane olmalı (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman tutulur."
   burn_pick: "🔥 Para için **yedek bir kopyayı yak** (🌟 Parlak kopya iki kat kazandırır): {values} 🪙."
   burn_placeholder: Yakılacak kopya seç
