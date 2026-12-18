@@ -518,7 +518,6 @@ bot_lantern:
   reroll_done: "🎲 Vous avez échangé un **{old}** contre **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un doublon.)"
   reroll_gone: Vous n'avez plus de copie de réserve de **{name}**.
-  btn_spares: Échanger ou brûler
   spares_none: "Vous n'avez aucune copie de réserve à échanger ou à brûler. Vous avez besoin de deux exemplaires du même autocollant de la même sorte (deux normaux, ou deux 🌟 Brillants) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés."
   burn_pick: "🔥 **Brûler une copie de réserve** pour des pièces (une copie 🌟 Brillante donne deux fois plus) : {values} 🪙."
   burn_placeholder: Choisissez une copie de réserve à brûler

@@ -518,7 +518,6 @@ bot_lantern:
   reroll_done: "🎲 Hai scambiato un **{old}** per **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimaste."
   reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"
   reroll_gone: Non hai più un duplicato di **{name}**.
-  btn_spares: Rilancia o brucia
   spares_none: "Non hai duplicati da rilanciare o bruciare. Servono due pezzi dello stesso adesivo e dello stesso tipo (due normali, o due 🌟 Shiny): la tua ultima copia normale e l'ultima Shiny sono sempre conservate."
   burn_pick: "🔥 **Brucia un duplicato** per monete (una copia 🌟 Shiny dà il doppio): {values} 🪙."
   burn_placeholder: Scegli un duplicato da bruciare
