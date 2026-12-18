@@ -50,8 +50,19 @@ const SORT_KEY = 'lantern-sort';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
 const THEMES = ['classic', 'christmas', 'newyear'];
-const brazierSrc = (theme, st) =>
-  `/images/lantern/${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
+// Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
+// colour, from pictures made once (images/lantern/flames/<colour>/); gold is the painted one
+const FLAME_IDS = ['blue', 'green', 'violet', 'white'];
+const brazierSrc = (theme, st, flame = '') =>
+  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
+// The embers' colours (bright, middle, dying) for each flame
+const EMBERS = {
+  '': ['#fde68a', '#fb923c', '#b45309'],
+  blue: ['#e0f2fe', '#38bdf8', '#0369a1'],
+  green: ['#dcfce7', '#4ade80', '#15803d'],
+  violet: ['#f3e8ff', '#c084fc', '#7e22ce'],
+  white: ['#ffffff', '#e5e7eb', '#9ca3af'],
+};
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const state = {
@@ -459,6 +470,7 @@ function drawShop() {
     .join('');
   drawTitles();
   drawTrader();
+  drawFlames();
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
@@ -503,6 +515,44 @@ function drawTrader() {
     <p class="ln-upgrade-effect">${esc(status)}</p>
     <div class="ln-upgrade-track" role="progressbar" aria-label="${esc(t('trader_goal_title'))}" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.given}"><div class="ln-upgrade-fill" style="width:${Math.round((g.given / g.need) * 100)}%"></div></div>
     <div class="ln-upgrade-foot"><span>${esc(t('trader_goal_note'))}</span><span class="ln-gifts">${gifts}</span></div>`;
+}
+
+/** The shop's flame colours: a swatch each, with Buy or Stoke in it. */
+function drawFlames() {
+  const d = state.data;
+  const fl = d.flames;
+  $('ln-flames-part').hidden = !fl;
+  if (!fl) return;
+  const coins = d.me.coins || 0;
+  $('ln-flames').innerHTML = fl.list
+    .map((f) => {
+      const [hot, warm, dim] = EMBERS[f.id] || EMBERS[''];
+      const name = t(`flame_${f.id || 'gold'}`);
+      let action;
+      if (f.id === fl.worn) action = `<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`;
+      else if (f.owned)
+        action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(f.id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`;
+      else
+        action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(f.id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`;
+      return `<li class="ln-flame${f.id === fl.worn ? ' is-worn' : ''}">
+        <span class="ln-flame-name"><span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>${esc(name)}</span>
+        ${f.id ? '' : `<span class="ln-title-how">${esc(t('flame_gold_note'))}</span>`}
+        ${action}
+      </li>`;
+    })
+    .join('');
+}
+
+/** A flame colour: stoked in from now on, bought first if it's new to the player. */
+async function useFlame(btn) {
+  const id = btn.dataset.flame;
+  const name = t(`flame_${id || 'gold'}`);
+  const out = await shopAction({ action: 'lantern-flame', flame: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.bought ? 'flame_bought' : 'flame_now', { name })], 'ok', 'ln-shop-toast');
 }
 
 /** Coins to the trader's weekly goal. */
@@ -727,11 +777,19 @@ function drawTheme() {
   const theme = state.data.theme || { id: 'classic', mode: 'auto' };
   const id = THEMES.includes(theme.id) ? theme.id : 'classic';
   const app = $('ln-app');
-  if (app.dataset.lnTheme !== id) {
+  const flame = FLAME_IDS.includes(state.data.beacon?.last?.flame)
+    ? state.data.beacon.last.flame
+    : '';
+  if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
+    const shown = app.dataset.lnTheme === id;
     app.dataset.lnTheme = id;
+    app.dataset.lnFlame = flame;
     document.querySelectorAll('.ln-layer').forEach((img) => {
-      img.dataset.src = brazierSrc(id, img.dataset.state);
-      img.removeAttribute('src');
+      img.dataset.src = brazierSrc(id, img.dataset.state, flame);
+      // The picture on show changes in place (the old one stays until the new one is ready);
+      // the others are fetched when the beacon first reaches them
+      if (shown && img.classList.contains('is-on')) img.src = img.dataset.src;
+      else img.removeAttribute('src');
     });
   }
   $('ln-theme-row').hidden = !theme.canSet;
@@ -1391,7 +1449,8 @@ function runEmbers() {
       p.y += p.vy;
       p.life -= 0.012;
       ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.life > 0.6 ? '#fde68a' : p.life > 0.3 ? '#fb923c' : '#b45309';
+      const [hot, warm, dim] = EMBERS[$('ln-app').dataset.lnFlame || ''] || EMBERS[''];
+      ctx.fillStyle = p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1474,6 +1533,8 @@ function start() {
   document.querySelector('.ln-shop').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
+    const fb = e.target.closest('.ln-flame-btn');
+    if (fb && !fb.disabled) return useFlame(fb);
     const gg = e.target.closest('.ln-goal-give');
     if (gg && !gg.disabled) return giveGoal(gg);
     const w = e.target.closest('.ln-wear');

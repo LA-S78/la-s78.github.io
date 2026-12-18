@@ -40,6 +40,7 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
+import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -214,7 +215,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
       title: say('bot_lantern.title', { tag: LANTERN_SET.alliance }),
       color: READY_COLOR[ready],
       description: lines.join('\n'),
-      image: { url: `${site}${postPicture(theme, state)}` },
+      // In the last stoker's flame colour (api/_lantern_flames.js)
+      image: { url: `${site}${postPicture(theme, state, b.last?.flame)}` },
     },
     {
       color: READY_COLOR[ready],
@@ -399,6 +401,7 @@ const BUTTON_EVENTS = {
   shoptitle: 'shop',
   goal: 'give',
   traderbuy: 'buy',
+  shopflame: 'shop',
   share: 'share',
   stats: 'stats',
 };
@@ -432,6 +435,7 @@ export async function handleLanternButton(ctx) {
       return await doGoal(ctx, { uid, name, site, amount: custom_id.split(':')[2] });
     }
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
+    if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'share') {
       // 📣 under the album or the profile card: the same picture, posted for everyone, and the
@@ -819,6 +823,8 @@ async function shopView(uid, { note = '' } = {}) {
   if (titles.menu) components.push(titles.menu);
   const trader = traderPart(player, shop);
   components.push(trader.row);
+  const flames = flamesPart(player, shop.coins);
+  if (flames.menu) components.push(flames.menu);
   return {
     content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
       .filter(Boolean)
@@ -836,6 +842,7 @@ async function shopView(uid, { note = '' } = {}) {
       },
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
       { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
+      { title: say('bot_lantern.shop_title_flames'), color: GOLD, description: flames.text },
     ],
     components,
   };
@@ -967,6 +974,78 @@ function traderPart(player, shop) {
     ],
   };
   return { text: lines.join('\n'), row };
+}
+
+const flameName = (id) => say(`bot_lantern.flame_${id || 'gold'}`);
+const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
+
+/** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
+function flamesPart(player, coins) {
+  const { list, worn } = flameList(player);
+  const lines = [
+    say('bot_lantern.shop_flames_help'),
+    '',
+    say('bot_lantern.shop_flames_worn', { emoji: flameEmoji(worn), name: flameName(worn) }),
+    '',
+    ...list.map((f) =>
+      f.id
+        ? say('bot_lantern.shop_flame_line', {
+            mark: f.owned ? '✅' : '▫️',
+            emoji: flameEmoji(f.id),
+            name: flameName(f.id),
+            cost: f.cost,
+          })
+        : say('bot_lantern.shop_flame_gold_line'),
+    ),
+  ];
+  const options = list
+    .filter((f) => f.id !== worn && (f.owned || f.cost <= coins))
+    .map((f) => ({
+      label: say(f.owned ? 'bot_lantern.shop_flame_wear_opt' : 'bot_lantern.shop_flame_buy_opt', {
+        name: flameName(f.id),
+      }).slice(0, 100),
+      ...(f.owned ? {} : { description: `${f.cost} 🪙` }),
+      value: f.id || 'gold',
+      emoji: { name: flameEmoji(f.id) },
+    }));
+  const menu = options.length
+    ? {
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: 'lantern:shopflame',
+            placeholder: say('bot_lantern.shop_flame_placeholder'),
+            options,
+          },
+        ],
+      }
+    : null;
+  return { text: lines.join('\n'), menu };
+}
+
+/** A flame chosen: stoked in from now on, bought first if it's new to them. */
+async function doFlame(ctx, { uid }) {
+  const value = String(ctx.interaction?.data?.values?.[0] || '');
+  const id = value === 'gold' ? '' : value;
+  const out = await chooseFlame({ uid, id, player: await readPlayer(uid) });
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: flameName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.bought) await count(uid, 'buy');
+  const named = { emoji: flameEmoji(id), name: flameName(id) };
+  return updateShop(
+    ctx,
+    uid,
+    out.bought
+      ? say('bot_lantern.shop_flame_bought_now', { ...named, coins: out.coins })
+      : say('bot_lantern.shop_flame_now', named),
+  );
 }
 
 /** The shop answered in place (its menus are in a private message). */

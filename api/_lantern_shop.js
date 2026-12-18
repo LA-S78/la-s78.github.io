@@ -256,6 +256,22 @@ export async function giveToGoal({ uid, name, amount, now = Date.now(), env = pr
   };
 }
 
+// Buys a cosmetic and wears it (KEYS[1] the player; ARGV: id, cost, the field listing those
+// owned, the field of the one worn: titles/title, flames/flame). 1: bought; 0: too few coins;
+// 2: already theirs (worn now).
+export const BUY_COSMETIC = `
+local have = ',' .. (redis.call('HGET', KEYS[1], ARGV[3]) or '') .. ','
+if string.find(have, ',' .. ARGV[1] .. ',', 1, true) then
+  redis.call('HSET', KEYS[1], ARGV[4], ARGV[1])
+  return 2
+end
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[2]) then return 0 end
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
+local list = redis.call('HGET', KEYS[1], ARGV[3])
+redis.call('HSET', KEYS[1], ARGV[3], (list and list ~= '') and (list .. ',' .. ARGV[1]) or ARGV[1], ARGV[4], ARGV[1])
+return 1`;
+
 // Buys a booster (KEYS[1] the player; ARGV: cost, XP ×100, until, now). 1: bought; 0: too few
 // coins; -1: a booster is still running.
 const BUY_SCRIPT = `

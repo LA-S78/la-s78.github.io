@@ -192,6 +192,12 @@ strings: [lantern]
           <div class="ln-trader-goal" id="ln-trader-goal"></div>
         </div>
       </div>
+      <!-- Flame colours (2026-12-18; as Discord's 🔥): the colour this player stokes in -->
+      <div class="ln-shop-part ln-flames-part" id="ln-flames-part" hidden>
+        <h3>{% include ui-icon.html name="flame" %}{{ "lantern.flames_title" | t }}</h3>
+        <p class="ln-shop-note">{{ "lantern.flames_note" | t }}</p>
+        <ul class="ln-flames" id="ln-flames"></ul>
+      </div>
       <!-- Titles (2026-12-18; as Discord's 🏷️): the one worn, and how to get the others -->
       <div class="ln-shop-part ln-titles-part">
         <h3>{% include ui-icon.html name="crown" %}{{ "lantern.titles_title" | t }}</h3>

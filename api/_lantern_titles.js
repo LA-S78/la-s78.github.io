@@ -16,7 +16,7 @@
 import { store } from './_map_session.js';
 import { TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { weekOf } from './_lantern_shop.js';
+import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
 
 /** Titles for coins, cheapest first. */
 export const BOUGHT = [
@@ -122,21 +122,6 @@ export function titleList(p, now = Date.now()) {
   return { list, chosen: wearable ? chosen : '', worn: wearable ? chosen : levelTitle(level) };
 }
 
-// Buys a title and wears it (KEYS[1] the player; ARGV: id, cost). 1: bought; 0: too few coins;
-// 2: already theirs (worn now).
-const BUY_TITLE = `
-local have = ',' .. (redis.call('HGET', KEYS[1], 'titles') or '') .. ','
-if string.find(have, ',' .. ARGV[1] .. ',', 1, true) then
-  redis.call('HSET', KEYS[1], 'title', ARGV[1])
-  return 2
-end
-local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
-if coins < tonumber(ARGV[2]) then return 0 end
-redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
-local list = redis.call('HGET', KEYS[1], 'titles')
-redis.call('HSET', KEYS[1], 'titles', (list and list ~= '') and (list .. ',' .. ARGV[1]) or ARGV[1], 'title', ARGV[1])
-return 1`;
-
 /**
  * A player chooses a title ('' = their level's), buying it first if it's for sale. `player`:
  * their record now (readPlayer). Returns { result: 'ok', id, bought, coins? }, 'locked' (not
@@ -160,7 +145,7 @@ export async function chooseTitle({ uid, id, player, now = Date.now(), env = pro
   }
   const [done, coins] = await store(
     [
-      ['EVAL', BUY_TITLE, 1, key, want, t.cost],
+      ['EVAL', BUY_COSMETIC, 1, key, want, t.cost, 'titles', 'title'],
       ['HGET', key, 'coins'],
     ],
     { env },
