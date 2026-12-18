@@ -101,158 +101,192 @@ strings: [lantern]
       <p class="ln-hint" id="ln-hint"></p>
       <p class="ln-toast" id="ln-toast" role="status" aria-live="polite"></p>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
-
-      <dl class="ln-facts">
-        <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
-        <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>
-        <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
-        <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
-      </dl>
-
-      <!-- The theme (Classic, Christmas, New Year): by the site's season dates; Stewards may
-           choose one for everyone (the page and the Discord message) -->
-      <div class="ln-theme-row" id="ln-theme-row" hidden>
-        <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
-        <select id="ln-theme">
-          <option value="auto">{{ "lantern.theme_auto" | t }}</option>
-          <option value="classic">{{ "lantern.theme_classic" | t }}</option>
-          <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
-          <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
-        </select>
-        <p class="ln-theme-note">{{ "lantern.theme_steward_note" | t }}</p>
-      </div>
-
-      <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->
-      <details class="ln-test" id="ln-test" hidden>
-        <summary>{% include ui-icon.html name="flask" %}{{ "lantern.test_title" | t }}</summary>
-        <p class="ln-test-note">{{ "lantern.test_note" | t }}</p>
-        <div class="ln-test-row">
-          <button type="button" class="btn" data-test="drop">{{ "lantern.test_drop" | t }}</button>
-          <button type="button" class="btn" data-test="drop-shiny">{{ "lantern.test_drop_shiny" | t }}</button>
-          <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_end_cooldown" | t }}</button>
-          <button type="button" class="btn" data-test="rarity">{{ "lantern.test_rarity" | t }}</button>
-          <button type="button" class="btn" data-test="sparks">{{ "lantern.test_sparks" | t }}</button>
-          <button type="button" class="btn" data-test="gale">{{ "lantern.test_gale" | t }}</button>
-          <button type="button" class="btn" data-test="thief">{{ "lantern.test_thief" | t }}</button>
-          <button type="button" class="btn" data-test="caravan">{{ "lantern.test_caravan" | t }}</button>
-          <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
-          <button type="button" class="btn" data-test="end">{{ "lantern.test_event_end" | t }}</button>
-        </div>
-        <div class="ln-test-row">
-          <button type="button" class="btn" data-test="oil" data-value="0"></button>
-          <button type="button" class="btn" data-test="oil" data-value="30"></button>
-          <button type="button" class="btn" data-test="oil" data-value="60"></button>
-          <button type="button" class="btn" data-test="oil" data-value="95"></button>
-        </div>
-        <div class="ln-test-row">
-          <button type="button" class="btn" data-test="level-down">{{ "lantern.test_level_down" | t }}</button>
-          <button type="button" class="btn" data-test="level-up">{{ "lantern.test_level_up" | t }}</button>
-          <button type="button" class="btn" data-test="reward">{{ "lantern.test_reward" | t }}</button>
-          <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="beacon">{{ "lantern.test_wipe_beacon" | t }}</button>
-          <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="xp">{{ "lantern.test_wipe_xp" | t }}</button>
-          <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="stickers">{{ "lantern.test_wipe_stickers" | t }}</button>
-          <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="all">{{ "lantern.test_wipe" | t }}</button>
-        </div>
-      </details>
     </section>
 
-    <!-- The profile card (step R3; as Discord's, api/_lantern_profile.js): the banner, the
-         player's Discord picture, name and title, level and XP, their numbers and place -->
-    <section class="ln-me" aria-labelledby="ln-me-name">
-      <div class="ln-banner" aria-hidden="true"></div>
-      <div class="ln-who">
-        <span class="ln-avatar" aria-hidden="true"><img id="ln-avatar" alt="" hidden referrerpolicy="no-referrer"><span id="ln-initial"></span></span>
-        <div class="ln-who-text">
-          <h2 class="ln-me-name" id="ln-me-name"></h2>
-          <p class="ln-me-rank" id="ln-me-rank"></p>
-        </div>
-      </div>
-      <div class="ln-me-head">
-        <h3 class="ln-me-title" id="ln-me-title">{{ "lantern.my_level" | t }} <strong id="ln-me-level"></strong></h3>
-        <span class="ln-me-xp" id="ln-me-xp"></span>
-      </div>
-      <div class="ln-xp-track"><div class="ln-xp-fill" id="ln-xp-fill"></div></div>
-      <dl class="ln-stats">
-        <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-stat-stokes"></dd></div>
-        <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-stat-relights"></dd></div>
-        <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-stat-stickers"></dd></div>
-        <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-stat-shiny"></dd></div>
-      </dl>
-      <p class="ln-place" id="ln-place">{% include ui-icon.html name="trophy" %}<span id="ln-place-text"></span></p>
-      <!-- Coins (step S3) and a booster, if one is burning -->
-      <p class="ln-purse" id="ln-purse">{% include ui-icon.html name="coins" %}<span id="ln-purse-text"></span><span class="ln-purse-boost" id="ln-purse-boost" hidden></span></p>
-    </section>
-
-    <!-- The shop (steps S3b, S4a; as Discord's 🛒): the Hearth's shared upgrades and the Ember
-         Market's boosters, drawn by js/lantern.js from the server's numbers -->
-    <section class="ln-shop" aria-labelledby="ln-shop-title">
-      <div class="ln-shop-head">
-        <h2 id="ln-shop-title">{% include ui-icon.html name="coins" %}{{ "lantern.shop_title" | t }}</h2>
-        <span class="ln-shop-coins" id="ln-shop-coins"></span>
-      </div>
-      <div class="ln-shop-cols">
-        <div class="ln-shop-part">
-          <h3>{% include ui-icon.html name="flame" %}{{ "lantern.hearth_title" | t }}</h3>
-          <p class="ln-shop-note">{{ "lantern.hearth_note" | t }}</p>
-          <ul class="ln-hearth" id="ln-hearth"></ul>
-        </div>
-        <div class="ln-shop-part">
-          <h3>{% include ui-icon.html name="sparkles" %}{{ "lantern.market_title" | t }}</h3>
-          <p class="ln-shop-note">{{ "lantern.market_note" | t }}</p>
-          <p class="ln-boost-on" id="ln-boost-on" hidden></p>
-          <ul class="ln-market" id="ln-market"></ul>
-        </div>
-      </div>
-      <!-- The Wandering Trader (2026-12-18; as Discord's 🧳): new each Monday, the title of
-           the week and the alliance's weekly goal -->
-      <div class="ln-shop-part ln-trader" id="ln-trader" hidden>
-        <h3>{% include ui-icon.html name="caravan" %}{{ "lantern.trader_title" | t }}<span class="ln-trader-ends" id="ln-trader-ends"></span></h3>
-        <p class="ln-shop-note">{{ "lantern.trader_note" | t }}</p>
-        <div class="ln-trader-cols">
-          <div class="ln-trader-title" id="ln-trader-title"></div>
-          <div class="ln-trader-goal" id="ln-trader-goal"></div>
-        </div>
-      </div>
-      <!-- Flame colours (2026-12-18; as Discord's 🔥): the colour this player stokes in -->
-      <div class="ln-shop-part ln-flames-part" id="ln-flames-part" hidden>
-        <h3>{% include ui-icon.html name="flame" %}{{ "lantern.flames_title" | t }}</h3>
-        <p class="ln-shop-note">{{ "lantern.flames_note" | t }}</p>
-        <ul class="ln-flames" id="ln-flames"></ul>
-      </div>
-      <!-- Titles (2026-12-18; as Discord's 🏷️): the one worn, and how to get the others -->
-      <div class="ln-shop-part ln-titles-part">
-        <h3>{% include ui-icon.html name="crown" %}{{ "lantern.titles_title" | t }}</h3>
-        <p class="ln-shop-note">{{ "lantern.titles_note" | t }}</p>
-        <ul class="ln-titles" id="ln-titles"></ul>
-      </div>
-      <p class="ln-toast" id="ln-shop-toast" role="status" aria-live="polite"></p>
-    </section>
-
-    <section class="ln-journal" aria-labelledby="ln-journal-title">
-      <div class="ln-journal-head">
-        <h2 id="ln-journal-title"></h2>
-        <span class="ln-collected" id="ln-collected"></span>
-      </div>
-      <!-- Sort (step R3, owner): by rank (officers, then members) or by rarity (rarest first) -->
-      <div class="ln-sort" role="group" aria-label="{{ 'lantern.sort_label' | t }}">
-        <button type="button" class="ln-sort-btn" data-sort="type" aria-pressed="true">{% include ui-icon.html name="crown" %}{{ "lantern.sort_type" | t }}</button>
-        <button type="button" class="ln-sort-btn" data-sort="rarity" aria-pressed="false">{% include ui-icon.html name="gem" %}{{ "lantern.sort_rarity" | t }}</button>
-      </div>
-      <div class="ln-cover">
-        <div class="ln-spread">
-          <div class="ln-page">
-            <div class="ln-page-meta"><span id="ln-page-1">{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
-            <ul class="ln-grid" id="ln-grid-1"></ul>
+    <!-- Tabs (owner, 2026-12-18): the game above, then one part at a time below it, so the
+         page is much shorter on a phone. The tab chosen is kept on this device. -->
+    <div class="ln-tabs" role="tablist" aria-label="{{ 'lantern.tabs_label' | t }}">
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-album" data-tab="album" aria-controls="ln-panel-album" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "lantern.tab_album" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-me" data-tab="me" aria-controls="ln-panel-me" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "lantern.tab_me" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-shop" data-tab="shop" aria-controls="ln-panel-shop" aria-selected="false" tabindex="-1">{% include ui-icon.html name="coins" %}<span>{{ "lantern.tab_shop" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-trader" data-tab="trader" aria-controls="ln-panel-trader" aria-selected="false" tabindex="-1">{% include ui-icon.html name="caravan" %}<span>{{ "lantern.tab_trader" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
+      <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
+    </div>
+    <p class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></p>
+    <div class="ln-panels" id="ln-panels">
+      <div class="ln-panel" role="tabpanel" id="ln-panel-album" aria-labelledby="ln-tab-album" hidden>
+        <section class="ln-journal" aria-labelledby="ln-journal-title">
+          <div class="ln-journal-head">
+            <h2 id="ln-journal-title"></h2>
+            <span class="ln-collected" id="ln-collected"></span>
           </div>
-          <div class="ln-page">
-            <div class="ln-page-meta"><span id="ln-page-2">{{ "lantern.page_two" | t }}</span><span>S78</span></div>
-            <ul class="ln-grid" id="ln-grid-2"></ul>
+          <!-- Sort (step R3, owner): by rank (officers, then members) or by rarity (rarest first) -->
+          <div class="ln-filters">
+            <div class="ln-sort" role="group" aria-label="{{ 'lantern.sort_label' | t }}">
+              <button type="button" class="ln-sort-btn" data-sort="type" aria-pressed="true">{% include ui-icon.html name="crown" %}{{ "lantern.sort_type" | t }}</button>
+              <button type="button" class="ln-sort-btn" data-sort="rarity" aria-pressed="false">{% include ui-icon.html name="gem" %}{{ "lantern.sort_rarity" | t }}</button>
+            </div>
+            <!-- Only the stickers with a spare copy to reroll or burn (owner, 2026-12-18) -->
+            <button type="button" class="ln-dupes-btn" id="ln-dupes" aria-pressed="false">{% include ui-icon.html name="swap" %}{{ "lantern.dupes_toggle" | t }}<span class="ln-dupes-n" id="ln-dupes-n"></span></button>
           </div>
-        </div>
+          <p class="ln-dupes-none" id="ln-dupes-none" hidden>{{ "lantern.dupes_none" | t }}</p>
+          <div class="ln-cover">
+            <div class="ln-spread">
+              <div class="ln-page">
+                <div class="ln-page-meta"><span id="ln-page-1">{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
+                <ul class="ln-grid" id="ln-grid-1"></ul>
+              </div>
+              <div class="ln-page">
+                <div class="ln-page-meta"><span id="ln-page-2">{{ "lantern.page_two" | t }}</span><span>S78</span></div>
+                <ul class="ln-grid" id="ln-grid-2"></ul>
+              </div>
+            </div>
+          </div>
+          <!-- Guests (owner, 2026-12-15): players from other alliances, apart from the set's pages -->
+          <div class="ln-guests" id="ln-guests" hidden></div>
+        </section>
       </div>
-      <!-- Guests (owner, 2026-12-15): players from other alliances, apart from the set's pages -->
-      <div class="ln-guests" id="ln-guests" hidden></div>
-    </section>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-me" aria-labelledby="ln-tab-me" hidden>
+        <!-- The profile card (step R3; as Discord's, api/_lantern_profile.js): the banner, the
+             player's Discord picture, name and title, level and XP, their numbers and place -->
+        <section class="ln-me" aria-labelledby="ln-me-name">
+          <div class="ln-banner" aria-hidden="true"></div>
+          <div class="ln-who">
+            <span class="ln-avatar" aria-hidden="true"><img id="ln-avatar" alt="" hidden referrerpolicy="no-referrer"><span id="ln-initial"></span></span>
+            <div class="ln-who-text">
+              <h2 class="ln-me-name" id="ln-me-name"></h2>
+              <p class="ln-me-rank" id="ln-me-rank"></p>
+            </div>
+          </div>
+          <div class="ln-me-head">
+            <h3 class="ln-me-title" id="ln-me-title">{{ "lantern.my_level" | t }} <strong id="ln-me-level"></strong></h3>
+            <span class="ln-me-xp" id="ln-me-xp"></span>
+          </div>
+          <div class="ln-xp-track"><div class="ln-xp-fill" id="ln-xp-fill"></div></div>
+          <dl class="ln-stats">
+            <div>{% include ui-icon.html name="flame" %}<dt>{{ "lantern.stat_stokes" | t }}</dt><dd id="ln-stat-stokes"></dd></div>
+            <div>{% include ui-icon.html name="refresh" %}<dt>{{ "lantern.stat_relights" | t }}</dt><dd id="ln-stat-relights"></dd></div>
+            <div>{% include ui-icon.html name="image" %}<dt>{{ "lantern.stat_stickers" | t }}</dt><dd id="ln-stat-stickers"></dd></div>
+            <div>{% include ui-icon.html name="sparkles" %}<dt>{{ "lantern.stat_shiny" | t }}</dt><dd id="ln-stat-shiny"></dd></div>
+          </dl>
+          <p class="ln-place" id="ln-place">{% include ui-icon.html name="trophy" %}<span id="ln-place-text"></span></p>
+          <!-- Coins (step S3) and a booster, if one is burning -->
+          <p class="ln-purse" id="ln-purse">{% include ui-icon.html name="coins" %}<span id="ln-purse-text"></span><span class="ln-purse-boost" id="ln-purse-boost" hidden></span></p>
+        </section>
+      </div>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-shop" aria-labelledby="ln-tab-shop" hidden>
+        <!-- The shop (steps S3b, S4a; as Discord's 🛒): the Hearth's shared upgrades and the Ember
+             Market's boosters, drawn by js/lantern.js from the server's numbers -->
+        <section class="ln-shop" aria-labelledby="ln-shop-title">
+          <div class="ln-shop-head">
+            <h2 id="ln-shop-title">{% include ui-icon.html name="coins" %}{{ "lantern.shop_title" | t }}</h2>
+            <span class="ln-shop-coins" id="ln-shop-coins"></span>
+          </div>
+          <div class="ln-shop-cols">
+            <div class="ln-shop-part">
+              <h3>{% include ui-icon.html name="flame" %}{{ "lantern.hearth_title" | t }}</h3>
+              <p class="ln-shop-note">{{ "lantern.hearth_note" | t }}</p>
+              <ul class="ln-hearth" id="ln-hearth"></ul>
+            </div>
+            <div class="ln-shop-part">
+              <h3>{% include ui-icon.html name="sparkles" %}{{ "lantern.market_title" | t }}</h3>
+              <p class="ln-shop-note">{{ "lantern.market_note" | t }}</p>
+              <p class="ln-boost-on" id="ln-boost-on" hidden></p>
+              <ul class="ln-market" id="ln-market"></ul>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-trader" aria-labelledby="ln-tab-trader" hidden>
+        <section class="ln-shop ln-tab-card" aria-labelledby="ln-tab-trader">
+          <p class="ln-panel-coins"><span class="ln-shop-coins"></span></p>
+          <!-- The Wandering Trader (2026-12-18; as Discord's 🧳): new each Monday, the title of
+               the week and the alliance's weekly goal -->
+          <div class="ln-shop-part ln-trader" id="ln-trader" hidden>
+            <h3>{% include ui-icon.html name="caravan" %}{{ "lantern.trader_title" | t }}<span class="ln-trader-ends" id="ln-trader-ends"></span></h3>
+            <p class="ln-shop-note">{{ "lantern.trader_note" | t }}</p>
+            <div class="ln-trader-cols">
+              <div class="ln-trader-title" id="ln-trader-title"></div>
+              <div class="ln-trader-goal" id="ln-trader-goal"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-style" aria-labelledby="ln-tab-style" hidden>
+        <section class="ln-shop ln-tab-card" aria-labelledby="ln-tab-style">
+          <p class="ln-panel-coins"><span class="ln-shop-coins"></span></p>
+          <!-- Flame colours (2026-12-18; as Discord's 🔥): the colour this player stokes in -->
+          <div class="ln-shop-part ln-flames-part" id="ln-flames-part" hidden>
+            <h3>{% include ui-icon.html name="flame" %}{{ "lantern.flames_title" | t }}</h3>
+            <p class="ln-shop-note">{{ "lantern.flames_note" | t }}</p>
+            <ul class="ln-flames" id="ln-flames"></ul>
+          </div>
+          <!-- Titles (2026-12-18; as Discord's 🏷️): the one worn, and how to get the others -->
+          <div class="ln-shop-part ln-titles-part">
+            <h3>{% include ui-icon.html name="crown" %}{{ "lantern.titles_title" | t }}</h3>
+            <p class="ln-shop-note">{{ "lantern.titles_note" | t }}</p>
+            <ul class="ln-titles" id="ln-titles"></ul>
+          </div>
+        </section>
+      </div>
+      <div class="ln-panel" role="tabpanel" id="ln-panel-fire" aria-labelledby="ln-tab-fire" hidden>
+        <section class="ln-shop ln-tab-card ln-fire-card" aria-labelledby="ln-tab-fire">
+          <dl class="ln-facts">
+            <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
+            <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>
+            <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
+            <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
+          </dl>
+
+          <!-- The theme (Classic, Christmas, New Year): by the site's season dates; Stewards may
+               choose one for everyone (the page and the Discord message) -->
+          <div class="ln-theme-row" id="ln-theme-row" hidden>
+            <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
+            <select id="ln-theme">
+              <option value="auto">{{ "lantern.theme_auto" | t }}</option>
+              <option value="classic">{{ "lantern.theme_classic" | t }}</option>
+              <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
+              <option value="newyear">{{ "lantern.theme_newyear" | t }}</option>
+            </select>
+            <p class="ln-theme-note">{{ "lantern.theme_steward_note" | t }}</p>
+          </div>
+
+          <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->
+          <details class="ln-test" id="ln-test" hidden>
+            <summary>{% include ui-icon.html name="flask" %}{{ "lantern.test_title" | t }}</summary>
+            <p class="ln-test-note">{{ "lantern.test_note" | t }}</p>
+            <div class="ln-test-row">
+              <button type="button" class="btn" data-test="drop">{{ "lantern.test_drop" | t }}</button>
+              <button type="button" class="btn" data-test="drop-shiny">{{ "lantern.test_drop_shiny" | t }}</button>
+              <button type="button" class="btn" data-test="cooldown">{{ "lantern.test_end_cooldown" | t }}</button>
+              <button type="button" class="btn" data-test="rarity">{{ "lantern.test_rarity" | t }}</button>
+              <button type="button" class="btn" data-test="sparks">{{ "lantern.test_sparks" | t }}</button>
+              <button type="button" class="btn" data-test="gale">{{ "lantern.test_gale" | t }}</button>
+              <button type="button" class="btn" data-test="thief">{{ "lantern.test_thief" | t }}</button>
+              <button type="button" class="btn" data-test="caravan">{{ "lantern.test_caravan" | t }}</button>
+              <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
+              <button type="button" class="btn" data-test="end">{{ "lantern.test_event_end" | t }}</button>
+            </div>
+            <div class="ln-test-row">
+              <button type="button" class="btn" data-test="oil" data-value="0"></button>
+              <button type="button" class="btn" data-test="oil" data-value="30"></button>
+              <button type="button" class="btn" data-test="oil" data-value="60"></button>
+              <button type="button" class="btn" data-test="oil" data-value="95"></button>
+            </div>
+            <div class="ln-test-row">
+              <button type="button" class="btn" data-test="level-down">{{ "lantern.test_level_down" | t }}</button>
+              <button type="button" class="btn" data-test="level-up">{{ "lantern.test_level_up" | t }}</button>
+              <button type="button" class="btn" data-test="reward">{{ "lantern.test_reward" | t }}</button>
+              <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="beacon">{{ "lantern.test_wipe_beacon" | t }}</button>
+              <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="xp">{{ "lantern.test_wipe_xp" | t }}</button>
+              <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="stickers">{{ "lantern.test_wipe_stickers" | t }}</button>
+              <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="all">{{ "lantern.test_wipe" | t }}</button>
+            </div>
+          </details>
+        </section>
+      </div>
+    </div>
   </div>
 
   <dialog class="ln-inspect" id="ln-inspect" aria-labelledby="ln-inspect-name">
