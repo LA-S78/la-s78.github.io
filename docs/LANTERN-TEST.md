@@ -182,6 +182,11 @@ Pick 3 to 5 players, ideally in different time zones.
       the shop says "You now wear…", and your profile card and `/fire-stats` show it. Buy one
       (coins go down, worn at once); choose "Your level's title" to go back. On the page the
       same under the shop: Wear / Buy buttons, the worn one marked "Wearing".
+- [ ] **Burn animation (page):** open a sticker with a spare and burn it (press twice): the
+      sticker burns away from the bottom up (flames, a scorched edge, embers), the coins pop
+      up, the sticker comes back and the toast says what you got. The buttons can't be
+      pressed while it burns. With "reduce motion" on (phone or computer settings): a short
+      fade instead. Also try it in the Discord Activity.
 - [ ] **Renamed titles (2026-12-18):** the new names show (Ash Sifter at level 1, Arsonist,
       Stoker …). Someone who wore an old level or earned title now wears its new name; someone
       who had bought an old title got its coins back once (check their coins went up by its
