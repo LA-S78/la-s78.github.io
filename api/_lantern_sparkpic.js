@@ -11,10 +11,11 @@ import { COLS, gridAt } from './_lantern_sparks.js';
 import { postPicture } from './_lantern.js';
 
 const SIZE = 540;
-export const LANTERN_COLORS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5'];
+// Stained-glass colours (2026-12-18: richer than the first flat ones; still 🔴 🟠 🟡 🟢 🔵)
+export const LANTERN_COLORS = ['#c62828', '#ef6c00', '#fbc02d', '#2e7d32', '#1565c0'];
 export const LANTERN_EMOJI = ['🔴', '🟠', '🟡', '🟢', '🔵'];
 const FIRE = { x: SIZE / 2, y: 255 }; // where sparks leave the flames (the scenes' brazier)
-const LANTERN_Y = 46; // the lanterns' middle
+const LANTERN_Y = 50; // the lanterns' middle (their glass)
 const ROW_Y = [112, 155, 198, 240]; // row 0 (just under the lanterns) … row 3 (by the fire)
 const ROW_SPREAD = [1, 0.74, 0.48, 0.24]; // how far towards its lantern's column a row is
 const colX = (col) => Math.round((SIZE / COLS) * (col + 0.5));
@@ -25,16 +26,41 @@ export const sparkXY = (col, row) => ({
   y: ROW_Y[row],
 });
 
+/**
+ * A hanging lantern (2026-12-18: players found the flat coloured boxes "off"): a ring, a domed
+ * iron cap, a glass body in its colour lit from inside by a small flame, two frame bars and a
+ * base. Drawn in a 40 × 60 box around its middle (the glass), so the sparks reach the glass;
+ * the page draws the same lantern (js/lantern.js lanternSvg).
+ */
+export const lanternShape = (color, id) => `
+  <circle cx="20" cy="4" r="3" fill="none" stroke="#2b1d12" stroke-width="2"/>
+  <path d="M11 16 L15 9 Q20 5.5 25 9 L29 16 Z" fill="#3a2716" stroke="#1d130a" stroke-width="1"/>
+  <rect x="8" y="15" width="24" height="4" rx="1.5" fill="#2b1d12"/>
+  <rect x="10.5" y="19" width="19" height="28" rx="3" fill="url(#${id})" stroke="#2b1d12" stroke-width="2"/>
+  <ellipse cx="20" cy="35" rx="3.6" ry="6.5" fill="#fff6c8" opacity="0.95"/>
+  <ellipse cx="20" cy="37" rx="1.8" ry="3.2" fill="#ffffff"/>
+  <path d="M15.5 19.5 V46.5 M24.5 19.5 V46.5" stroke="#2b1d12" stroke-width="1.3" opacity="0.8"/>
+  <rect x="8" y="46" width="24" height="4" rx="1.5" fill="#2b1d12"/>
+  <path d="M12 50 H28 L25 55 H15 Z" fill="#3a2716"/>
+  <defs><radialGradient id="${id}" cx="0.5" cy="0.58" r="0.7"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="${color}" stop-opacity="0.95"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>`;
+
 const lanternSvg = (col, color) => {
   const x = colX(col);
   const y = LANTERN_Y;
-  return `<g transform="translate(${x} ${y}) scale(1.3) translate(${-x} ${-y})">
-  <circle cx="${x}" cy="${y}" r="34" fill="url(#glow${col})"/>
-  <line x1="${x}" y1="${y - 34}" x2="${x}" y2="${y - 24}" stroke="#2b1d12" stroke-width="3"/>
-  <path d="M${x - 11} ${y - 24} h22 l5 7 h-32 z" fill="#3a2716"/>
-  <rect x="${x - 15}" y="${y - 17}" width="30" height="34" rx="9" fill="${color}" stroke="#2b1d12" stroke-width="2.5"/>
-  <rect x="${x - 7}" y="${y - 12}" width="14" height="24" rx="6" fill="#fff6c8" opacity="0.55"/>
-  <path d="M${x - 16} ${y + 17} h32 l-5 7 h-22 z" fill="#3a2716"/></g>`;
+  // The 40 × 60 drawing at 1.4×, its glass's middle (20, 33) on the lantern's place
+  return `<circle cx="${x}" cy="${y}" r="46" fill="url(#glow${col})"/>
+  <g transform="translate(${x - 20 * 1.4} ${y - 33 * 1.4}) scale(1.4)">${lanternShape(color, `glass${col}`)}</g>`;
+};
+
+/** The rope the lanterns hang from: tied to each lantern's ring, sagging between them. */
+const ropeSvg = () => {
+  const top = LANTERN_Y - 33 * 1.4 + 4 * 1.4 - 4;
+  const xs = [0, ...Array.from({ length: COLS }, (_, i) => colX(i)), SIZE];
+  const d = xs
+    .slice(1)
+    .map((x, i) => `Q${(xs[i] + x) / 2} ${top + 12} ${x} ${top}`)
+    .join(' ');
+  return `<path d="M0 ${top} ${d}" fill="none" stroke="#2b1d12" stroke-width="2.5"/>`;
 };
 
 // A spark: a dark halo (so it shows against the fire and the scenes' own lights), a gold
@@ -64,6 +90,7 @@ export function overlaySvg(seed, step, { steps, gone } = {}) {
     <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect width="${SIZE}" height="${LANTERN_Y + 60}" fill="url(#band)"/>
+  ${ropeSvg()}
   ${LANTERN_COLORS.map((c, i) => lanternSvg(i, c)).join('')}
   ${sparks.join('')}
 </svg>`;

@@ -1444,7 +1444,24 @@ function gate(which) {
 
 // --- The spark round (step S4b) ---
 
-const LANTERN_COLORS = ['#e53935', '#fb8c00', '#fdd835', '#43a047', '#1e88e5'];
+// Stained glass, as Discord's picture (api/_lantern_sparkpic.js): 🔴 🟠 🟡 🟢 🔵
+const LANTERN_COLORS = ['#c62828', '#ef6c00', '#fbc02d', '#2e7d32', '#1565c0'];
+
+/**
+ * A hanging lantern (2026-12-18, the same drawing as Discord's, lanternShape): a ring, a domed
+ * cap, the glass in its colour lit by a small flame, two bars and a base, in a 40 × 60 box.
+ */
+const lanternSvg = (col) => `<svg viewBox="0 0 40 60" aria-hidden="true" focusable="false">
+  <defs><radialGradient id="ln-glass-${col}" cx="0.5" cy="0.58" r="0.7"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="${LANTERN_COLORS[col]}" stop-opacity="0.95"/><stop offset="1" stop-color="${LANTERN_COLORS[col]}"/></radialGradient></defs>
+  <circle cx="20" cy="4" r="3" fill="none" stroke="#2b1d12" stroke-width="2"/>
+  <path d="M11 16 L15 9 Q20 5.5 25 9 L29 16 Z" fill="#3a2716" stroke="#1d130a" stroke-width="1"/>
+  <rect x="8" y="15" width="24" height="4" rx="1.5" fill="#2b1d12"/>
+  <rect x="10.5" y="19" width="19" height="28" rx="3" fill="url(#ln-glass-${col})" stroke="#2b1d12" stroke-width="2"/>
+  <g class="ln-lamp-flame"><ellipse cx="20" cy="35" rx="3.6" ry="6.5" fill="#fff6c8" opacity="0.95"/><ellipse cx="20" cy="37" rx="1.8" ry="3.2" fill="#fff"/></g>
+  <path d="M15.5 19.5 V46.5 M24.5 19.5 V46.5" stroke="#2b1d12" stroke-width="1.3" opacity="0.8"/>
+  <rect x="8" y="46" width="24" height="4" rx="1.5" fill="#2b1d12"/>
+  <path d="M12 50 H28 L25 55 H15 Z" fill="#3a2716"/>
+</svg>`;
 const ROUND_POLL_MS = 2000;
 const roundEnd = (rd) => rd.start + rd.steps * STEP_MS;
 
@@ -1630,14 +1647,16 @@ function runRound() {
     ctx.clearRect(0, 0, cw, ch);
     const stage = $('ln-round').getBoundingClientRect();
     const fire = $('ln-brazier').getBoundingClientRect();
-    const lantern = document.querySelector('.ln-lantern').getBoundingClientRect();
+    // The drawing, not its button (the whole column)
+    const lantern = document.querySelector('.ln-lantern svg').getBoundingClientRect();
     const k = cw / Math.max(1, stage.width);
     const box = {
       w: cw,
       h: ch,
       fireX: (fire.left + fire.width / 2 - stage.left) * k,
       fireY: (fire.top + fire.height * 0.36 - stage.top) * k,
-      lanternY: (lantern.top + lantern.height / 2 - stage.top) * k,
+      // The glass's middle (33 of the drawing's 60)
+      lanternY: (lantern.top + lantern.height * 0.55 - stage.top) * k,
     };
     const ready = new Set();
     const r = Math.max(5, cw / 34);
@@ -1845,6 +1864,9 @@ function flare() {
 // --- Start ---
 
 function start() {
+  document.querySelectorAll('.ln-lantern').forEach((btn) => {
+    btn.innerHTML = lanternSvg(Number(btn.dataset.col));
+  });
   if (!stored('auth-session')) {
     gate('signed-out');
   } else {

@@ -1709,7 +1709,7 @@
 }
 .ln-lanterns {
   position: absolute;
-  top: 6px;
+  top: 2px;
   left: 0;
   right: 0;
   display: grid;
@@ -1717,80 +1717,135 @@
   justify-items: center;
   pointer-events: auto;
 }
-.ln-lantern {
-  --c: #e53935;
-  position: relative;
-  width: min(48px, 12vw);
-  aspect-ratio: 4 / 5;
-  padding: 0;
-  border: 2px solid #2b1d12;
-  border-radius: 10px 10px 12px 12px;
-  background: var(--c);
-  cursor: pointer;
-  box-shadow:
-    0 0 0 3px rgba(43, 29, 18, 0.55),
-    0 0 14px color-mix(in srgb, var(--c) 55%, transparent);
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.2s ease,
-    filter 0.2s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.ln-lantern::before,
-.ln-lantern::after {
+/* The rope they hang from (2026-12-18): tied to each lantern's ring, sagging between them */
+.ln-lanterns::before {
   content: '';
   position: absolute;
-  left: 18%;
-  right: 18%;
-  height: 7px;
-  background: #3a2716;
-  border-radius: 3px;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 1 Q5 7 10 1 Q20 9 30 1 Q40 9 50 1 Q60 9 70 1 Q80 9 90 1 Q95 7 100 1' fill='none' stroke='%232b1d12' stroke-width='2.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
 }
-.ln-lantern::before {
-  top: -8px;
+/* A hanging lantern (drawn by js/lantern.js, as Discord's picture): it sways a little, its
+   flame flares when a spark reaches it, and it swings when pressed. Only the drawing moves:
+   the button stays still, so a tap lands where the player aims */
+.ln-lantern {
+  --c: #c62828;
+  position: relative;
+  /* The whole column is the tap area; the drawing is half its width, about a tenth of the
+     scene's, as in Discord's picture (2026-12-18: at 11.5vw they were much too big) */
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
 }
 .ln-lantern::after {
-  bottom: -8px;
-}
-.ln-lantern-glass {
+  /* the lantern's own glow, behind it */
+  content: '';
   position: absolute;
-  inset: 16% 26%;
-  border-radius: 8px;
-  background: #fff6c8;
-  opacity: 0.55;
+  inset: 12% 18% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent) 0%, transparent 70%);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  opacity: 0.7;
+}
+.ln-lantern svg {
+  display: block;
+  width: 50%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 4%;
+  animation: ln-sway 3.2s ease-in-out infinite alternate;
+  transition: filter 0.2s ease;
+}
+.ln-lantern .ln-lamp-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  transition: transform 0.2s ease;
 }
 .ln-lantern[data-col='1'] {
-  --c: #fb8c00;
+  --c: #ef6c00;
+}
+.ln-lantern[data-col='1'] svg {
+  animation-delay: -0.8s;
 }
 .ln-lantern[data-col='2'] {
-  --c: #fdd835;
+  --c: #fbc02d;
+}
+.ln-lantern[data-col='2'] svg {
+  animation-delay: -1.9s;
 }
 .ln-lantern[data-col='3'] {
-  --c: #43a047;
+  --c: #2e7d32;
+}
+.ln-lantern[data-col='3'] svg {
+  animation-delay: -1.2s;
 }
 .ln-lantern[data-col='4'] {
-  --c: #1e88e5;
+  --c: #1565c0;
 }
-.ln-lantern.is-ready {
-  filter: brightness(1.25);
-  box-shadow:
-    0 0 0 3px #fff3b0,
-    0 0 26px 6px color-mix(in srgb, var(--c) 80%, #fff3b0);
+.ln-lantern[data-col='4'] svg {
+  animation-delay: -2.6s;
 }
-.ln-lantern.is-ready .ln-lantern-glass {
-  opacity: 0.95;
+@keyframes ln-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
 }
-.ln-lantern.is-pressed {
-  animation: ln-press 0.18s ease;
+/* A spark has reached it: the flame flares and the glass blazes */
+.ln-lantern.is-ready::after {
+  opacity: 1;
+  transform: scale(1.35);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c) 70%, #fff3b0) 0%,
+    color-mix(in srgb, var(--c) 45%, transparent) 40%,
+    transparent 72%
+  );
 }
-@keyframes ln-press {
-  50% {
-    transform: scale(0.88);
+.ln-lantern.is-ready svg {
+  filter: drop-shadow(0 0 6px #fff3b0) drop-shadow(0 0 12px var(--c)) brightness(1.2);
+}
+.ln-lantern.is-ready .ln-lamp-flame {
+  transform: scale(1.45);
+}
+.ln-lantern.is-pressed svg {
+  animation: ln-swing 0.45s ease-out;
+}
+@keyframes ln-swing {
+  20% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-3deg);
   }
 }
 .ln-lantern:focus-visible {
+  outline: none;
+}
+.ln-lantern:focus-visible svg {
   outline: 2px solid var(--accent-color);
-  outline-offset: 5px;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 .ln-lanterns.is-resting .ln-lantern {
   filter: grayscale(0.7) brightness(0.7);
@@ -1849,11 +1904,14 @@
   color: #f87171;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ln-lantern {
-    transition: none;
-  }
-  .ln-lantern.is-pressed {
+  .ln-lantern svg,
+  .ln-lantern.is-pressed svg {
     animation: none;
+  }
+  .ln-lantern::after,
+  .ln-lantern svg,
+  .ln-lantern .ln-lamp-flame {
+    transition: none;
   }
 }
 
