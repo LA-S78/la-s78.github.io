@@ -15,6 +15,10 @@
     {
       "source": "/game-art/:dir/:file",
       "destination": "/api/proposal?game_art=:dir/:file"
+    },
+    {
+      "source": "/lantern-pic/:file",
+      "destination": "/api/proposal?lantern_pic=:file"
     }
   ],
   "headers": [
@@ -92,6 +96,9 @@
     },
     "api/interactions.js": {
       "maxDuration": 60
+    },
+    "api/proposal.js": {
+      "maxDuration": 30
     }
   }
 }

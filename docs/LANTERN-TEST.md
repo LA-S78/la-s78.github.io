@@ -47,7 +47,9 @@ There are two places to test:
       oil back. **End the event** lets one run out ("blew itself out", "got away").
       Pictures: during a gale the wind sways over the brazier; the thief peeks out beside it,
       paws up once caught (gone if he got away); barrels on the search buttons. In Discord the
-      swirl, then the thief peeking or caught, sits beside the event's line.
+      message's picture shows the wind gusting over the beacon, then the thief peeking or caught
+      beside it (the first time each mix shows it may take a second or two to appear); back to
+      the plain picture when a gale is over or the thief got away.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 

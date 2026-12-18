@@ -42,6 +42,7 @@ import {
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import { REWARD, THIEF_DRAIN, eventView, rollEvent, search, shield } from './_lantern_events.js';
+import { eventPicture } from './_lantern_eventpic.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -220,15 +221,14 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
       color: READY_COLOR[ready],
       description: lines.join('\n'),
       // In the last stoker's flame colour (api/_lantern_flames.js)
-      image: { url: `${site}${postPicture(theme, state, b.last?.flame)}` },
+      // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
+      image: {
+        url: `${site}${eventArt(ev) ? eventPicture(theme, state, b.last?.flame, eventArt(ev)) : postPicture(theme, state, b.last?.flame)}`,
+      },
     },
     {
       color: READY_COLOR[ready],
       description: status.join('\n'),
-      // The event's picture beside its line: the gale, the thief peeking, or caught
-      ...(eventArt(ev)
-        ? { thumbnail: { url: `${site}/images/lantern/events/${eventArt(ev)}` } }
-        : {}),
       // "Updated · 14:32" (each viewer's own clock): every redraw changes the message, so
       // Discord redraws its relative times too, 🔄 included
       footer: { text: say('bot_lantern.updated') },
@@ -268,12 +268,12 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
-/** The event's picture file (images/lantern/events/), or none once it's over (a caught thief stays). */
+/** What the event adds to the picture: the gale while it blows, the thief peeking then caught. */
 function eventArt(ev) {
   if (!ev) return null;
-  if (ev.kind === 'gale') return ev.on ? 'gale-thumb.webp' : null;
-  if (ev.on) return 'thief-peek.webp';
-  return ev.caught ? 'thief-caught.webp' : null;
+  if (ev.kind === 'gale') return ev.on ? 'gale' : null;
+  if (ev.on) return 'peek';
+  return ev.caught ? 'caught' : null;
 }
 
 /** An event's line on the message: running (what to do, until when) or how it ended. */
