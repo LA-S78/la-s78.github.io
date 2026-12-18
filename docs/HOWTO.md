@@ -519,15 +519,20 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
    Classic the rest of the year. A Steward can pick one instead with `/fire action:🎨 Change
-   the theme` or the Theme menu on `/lantern.html`; **Automatic** goes back to the dates.
+   the theme` or the Theme menu in the Fire tab of `/lantern.html`; **Automatic** goes back to the dates.
    Wiping doesn't change it.
 
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
-journal" under the game's message.
+journal" under the game's message. The game is at the top; under it, tabs show one part at a
+time: **Album**, **Profile**, **Shop** (the Hearth and the Ember Market), **Trader** (only while
+the Wandering Trader is there), **Style** (flame colours and titles) and **Fire** (the fire's
+numbers, the Theme menu and, on the test site, the Test panel). The tab chosen is remembered on
+that device. In the album, **Duplicates** shows only the stickers with a spare copy to reroll
+or burn.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes). The
+Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 
@@ -610,7 +615,7 @@ can be traded: two regular to trade a regular, two Shiny to trade a Shiny, so no
 their last copy of either. The numbers are
 `COINS` and `REROLL_COST` in `api/_lantern.js`.
 
-**The shop** (🛒 in the album, `/fire action:🛒 The shop`, or on the page under the profile card; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
+**The shop** (🛒 in the album, `/fire action:🛒 The shop`, or the Shop tab on the page; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
 upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
 Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
 level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,

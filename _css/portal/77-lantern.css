@@ -794,6 +794,159 @@
   }
 }
 
+/* The tabs under the game (owner, 2026-12-18): one part at a time, so the page is short on a
+   phone. A bar of equal buttons, the icon over the name on a narrow screen. */
+.ln-tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 14px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ln-tab[hidden] {
+  display: none;
+}
+.ln-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ln-tab:hover {
+  color: var(--text-main);
+}
+.ln-tab[aria-selected='true'] {
+  background: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-tab:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .ln-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.72rem;
+  }
+  .ln-tab .ui-ic {
+    width: 18px;
+    height: 18px;
+  }
+}
+.ln-tabs-toast:empty {
+  display: none;
+}
+.ln-panel[hidden] {
+  display: none;
+}
+.ln-panel > .ln-me,
+.ln-panel > .ln-shop,
+.ln-panel > .ln-journal {
+  margin-top: 12px;
+}
+.ln-tab-card > .ln-shop-part:first-of-type {
+  margin-top: 0;
+}
+.ln-panel-coins {
+  margin: 0 0 6px;
+  text-align: end;
+}
+.ln-fire-card .ln-facts {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  text-align: center;
+}
+
+/* The journal's sort, and the duplicates switch beside it */
+.ln-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ln-filters .ln-sort {
+  margin-bottom: 0;
+}
+.ln-dupes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ln-dupes-btn[aria-pressed='true'] {
+  background: var(--ln-brass);
+  border-color: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-dupes-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-dupes-n:not(:empty) {
+  min-width: 1.5em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ln-brass) 30%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+.ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
+  background: rgba(28, 18, 8, 0.18);
+}
+.ln-dupes-none {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-dupes-none[hidden],
+.ln-cover[hidden],
+.ln-page[hidden] {
+  display: none;
+}
+.ln-spread:has(> .ln-page[hidden]) {
+  grid-template-columns: 1fr;
+}
+.ln-spread:has(> .ln-page[hidden])::after {
+  display: none;
+}
+.ln-spread:has(> .ln-page[hidden]) > .ln-page {
+  padding-inline: 16px;
+  border-top: 0;
+}
+
 /* Sort the journal: by rank or by rarity */
 .ln-sort {
   display: inline-flex;

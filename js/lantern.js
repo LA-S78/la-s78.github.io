@@ -48,6 +48,9 @@ const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
+const TAB_KEY = 'lantern-tab';
+// The tabs under the game (owner, 2026-12-18), in order; the album first
+const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
 const THEMES = ['classic', 'christmas', 'newyear'];
@@ -77,6 +80,9 @@ const state = {
   paused: false, // checks stopped while nobody's there
   place: null, // the player's place in WLO ({ place, of }), from the last answer that had it
   sort: 'type',
+  dupes: false, // the album shows only stickers with a spare copy (not kept: a filter left on
+  // would hide most of the album next time)
+  tab: 'album',
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
   round: null,
@@ -265,6 +271,7 @@ function draw() {
   drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
+  drawTabs();
   tick();
 }
 
@@ -294,8 +301,19 @@ function drawAlbum() {
     (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
     RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
     a.name.localeCompare(b.name);
+  // Only a spare of its kind counts (as reroll and burn): never the last plain or last Shiny copy
+  const spareOf = (s) => {
+    const got = mine[s.id];
+    const shinies = got?.shiny || 0;
+    return !!got && (got.n - shinies >= 2 || shinies >= 2);
+  };
+  const shown = (s) => !state.dupes || spareOf(s);
+  const spareCount = d.stickers.filter(spareOf).length;
+  $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
+  $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
+  $('ln-dupes-none').hidden = !state.dupes || spareCount > 0;
   // Guests (players from other alliances) have their own book below, never on these pages
-  const own = d.stickers.filter((s) => !s.guest);
+  const own = d.stickers.filter((s) => !s.guest && shown(s));
   let pageOne;
   let pageTwo;
   if (state.sort === 'rarity') {
@@ -348,10 +366,14 @@ function drawAlbum() {
   };
   $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
   $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
+  // Filtered: a page with nothing on it is left out (and the book, if both are empty)
+  $('ln-grid-1').closest('.ln-page').hidden = state.dupes && !pageOne.length;
+  $('ln-grid-2').closest('.ln-page').hidden = state.dupes && !pageTwo.length;
+  document.querySelector('.ln-cover').hidden = state.dupes && !pageOne.length && !pageTwo.length;
   // Each guest alliance: a loose leaf of its own, in the chosen order
   // (guest alliances in tag order, then the guests from other servers, then Odds & ends)
   const LAST = { afar: 1, extras: 2 };
-  const tags = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort(
+  const tags = [...new Set(d.stickers.filter((s) => s.guest && shown(s)).map((s) => s.guest))].sort(
     (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
   );
   const guests = $('ln-guests');
@@ -359,7 +381,7 @@ function drawAlbum() {
   guests.innerHTML = tags
     .map((tag) => {
       const set = d.stickers
-        .filter((s) => s.guest === tag)
+        .filter((s) => s.guest === tag && shown(s))
         .sort(state.sort === 'rarity' ? byRarity : byType);
       const held = set.filter((s) => mine[s.id]).length;
       const afar = tag === 'afar';
@@ -447,7 +469,7 @@ function drawShop() {
   const shop = d.shop;
   if (!shop) return;
   const coins = d.me.coins || 0;
-  $('ln-shop-coins').textContent = tn('coins', coins);
+  for (const el of document.querySelectorAll('.ln-shop-coins')) el.textContent = tn('coins', coins);
   $('ln-hearth').innerHTML = shop.hearth
     .map((u) => {
       const pct = Math.round(u.step * Math.max(1, u.level) * 100);
@@ -1202,6 +1224,42 @@ async function pickTheme(select) {
   }
 }
 
+/** Only the stickers with a spare copy, or all of them. */
+function setDupes(on) {
+  state.dupes = on;
+  if (state.data) drawAlbum();
+}
+
+/** The tabs: one shown at a time; a tab with nothing in it (no trader this week) is left out. */
+function drawTabs() {
+  const empty = {
+    trader: $('ln-trader').hidden,
+    style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
+  };
+  for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
+  if (empty[state.tab]) state.tab = 'album';
+  for (const id of TABS) {
+    const on = id === state.tab;
+    const tab = $(`ln-tab-${id}`);
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $(`ln-panel-${id}`).hidden = !on;
+  }
+}
+
+/** A tab chosen: kept on this device. */
+function setTab(id, { focus = false } = {}) {
+  if (!TABS.includes(id)) return;
+  state.tab = id;
+  try {
+    localStorage.setItem(TAB_KEY, id);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawTabs();
+  if (focus) $(`ln-tab-${state.tab}`).focus();
+}
+
 /** By rank or by rarity: the choice is kept on this device. */
 function setSort(sort) {
   state.sort = sort === 'rarity' ? 'rarity' : 'type';
@@ -1922,6 +1980,28 @@ function start() {
     if (btn) test(btn);
   });
   state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
+  state.tab = TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  drawTabs();
+  const tabs = document.querySelector('.ln-tabs');
+  tabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.ln-tab');
+    if (tab) setTab(tab.dataset.tab);
+  });
+  // The arrow keys, Home and End move between the tabs (the tabs pattern)
+  tabs.addEventListener('keydown', (e) => {
+    const shownTabs = TABS.filter((id) => !$(`ln-tab-${id}`).hidden);
+    const at = shownTabs.indexOf(state.tab);
+    const to = {
+      ArrowRight: shownTabs[(at + 1) % shownTabs.length],
+      ArrowLeft: shownTabs[(at - 1 + shownTabs.length) % shownTabs.length],
+      Home: shownTabs[0],
+      End: shownTabs[shownTabs.length - 1],
+    }[e.key];
+    if (!to) return;
+    e.preventDefault();
+    setTab(to, { focus: true });
+  });
+  $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
@@ -1942,7 +2022,7 @@ function start() {
     const showBtn = e.target.closest('.ln-alt-show');
     if (showBtn && !showBtn.disabled) doShowAlt(showBtn);
   });
-  document.querySelector('.ln-shop').addEventListener('click', (e) => {
+  $('ln-panels').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
     const fb = e.target.closest('.ln-flame-btn');
