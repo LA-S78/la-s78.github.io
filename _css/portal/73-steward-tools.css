@@ -1051,6 +1051,13 @@
   color: var(--danger-deep);
 }
 
+.sn-list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .sn-list-title {
   margin: 0.5rem 0;
 }

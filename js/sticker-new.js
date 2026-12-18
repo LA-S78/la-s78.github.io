@@ -213,7 +213,11 @@
           <span class="sn-status" id="sn-status" role="status" aria-live="polite"></span>
         </div>
       </form>
-      <h4 class="sn-list-title">${esc(L('list_title'))}</h4>
+      <div class="sn-list-head">
+        <h4 class="sn-list-title">${esc(L('list_title'))}</h4>
+        <button type="button" class="btn sn-btn" id="sn-download" disabled>${ic('download')}<span>${esc(L('download_approved', { n: 0 }))}</span></button>
+      </div>
+      <p class="sn-note" id="sn-download-note" role="status" aria-live="polite"></p>
       <div class="sn-list" id="sn-list"><p class="st-help">${esc(L('loading'))}</p></div>`;
 
     const $ = (id) => el.querySelector(`#${id}`);
@@ -429,7 +433,52 @@
       return `${s.player}${rank}`;
     }
 
+    /** Approved and not in the game yet: what the next update adds. */
+    const waitingForUpdate = () => state.list.filter((s) => s.status === 'approved' && !s.added);
+
+    function drawDownload() {
+      const n = waitingForUpdate().length;
+      const btn = $('sn-download');
+      btn.disabled = !n;
+      btn.querySelector('span').textContent = L('download_approved', { n });
+    }
+
+    /**
+     * "Download approved" (owner, 2026-12-18): the approved stickers as a file, for the next
+     * update (_scripts/add_stickers.py reads it); the queue isn't public.
+     */
+    async function download() {
+      const btn = $('sn-download');
+      const note = $('sn-download-note');
+      btn.disabled = true;
+      note.textContent = '';
+      try {
+        const res = await fetch('/api/proposal?new_sticker=approved', {
+          headers: { Authorization: `Bearer ${pass()}` },
+          cache: 'no-store',
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(errorText(json.error));
+        const n = (json.stickers || []).length;
+        const name = `approved-stickers-${new Date().toISOString().slice(0, 10)}.json`;
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify(json)], { type: 'application/json' }),
+        );
+        const a = Object.assign(document.createElement('a'), { href: url, download: name });
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        note.textContent = L('downloaded', { n, file: name });
+      } catch (err) {
+        note.textContent = err.message;
+      } finally {
+        drawDownload();
+      }
+    }
+
     function drawList() {
+      drawDownload();
       const box = $('sn-list');
       if (!state.list.length) {
         box.innerHTML = `<p class="st-help">${esc(L('none'))}</p>`;
@@ -482,6 +531,7 @@
       }
     }
 
+    $('sn-download').addEventListener('click', download);
     $('sn-list').addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-act]');
       if (!btn || btn.disabled) return;

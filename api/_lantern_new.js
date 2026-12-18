@@ -13,8 +13,8 @@
 //   POST type 'lantern_sticker_remove'   take one off the list   { id }
 //   GET  ?new_sticker=list               the list (Stewards)
 //   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
-//   GET  ?new_sticker=approved           the approved queue, for the update (anyone: names
-//                                        and pictures only, never a player ID)
+//   GET  ?new_sticker=approved           the approved queue, for the update (Stewards: the
+//                                        card's "Download approved" file; never a player ID)
 //
 // Store (the lantern's prefix, api/_lantern.js): `new` a set of ids; `new:<id>` a hash:
 // `meta` (JSON), `pid` (the player's in-game ID, optional, private: written to `uids` on
@@ -223,20 +223,22 @@ export async function approvedQueue({ env = process.env } = {}) {
   });
 }
 
-/** Handles it (Stewards only, but the approved queue): sends the answer. */
+/**
+ * Handles it (Stewards only; owner, 2026-12-18: the approved queue too, downloaded from the
+ * card as a file for the update, so nothing here is public): sends the answer.
+ */
 export async function handleNewSticker(req, res, { verify, isSteward, env = process.env }) {
   res.setHeader('Cache-Control', 'no-store');
   const what = String(req.query?.new_sticker || '');
   try {
-    if (req.method === 'GET' && what === 'approved') {
-      return res.status(200).json({ stickers: await approvedQueue({ env }) });
-    }
     const auth = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
     const session = auth ? verify(auth) : null;
     if (!session) return res.status(401).json({ error: 'login', code: 'login_required' });
     if (!isSteward(session.uid)) return res.status(403).json({ error: 'stewards_only' });
     const by = session.name || session.uid;
     if (req.method === 'GET') {
+      if (what === 'approved')
+        return res.status(200).json({ stickers: await approvedQueue({ env }) });
       if (what === 'list') return res.status(200).json({ stickers: await listNew({ env }) });
       const pic = await newPicture(what, String(req.query.file || 'sticker'), { env });
       if (!pic) return res.status(404).json({ error: 'gone' });

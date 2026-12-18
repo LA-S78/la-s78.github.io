@@ -2009,6 +2009,8 @@ sticker_new:
   sent: "{name} was sent. It waits for a Steward's approval below."
   too_big: "The picture is too large to send. Save it smaller and try again."
   list_title: "Sent stickers"
+  download_approved: "Download approved ({n})"
+  downloaded: "Saved as {file}. Send the file to Claude with the next update."
   loading: "Loading…"
   failed: "The list couldn't be loaded: {error}"
   none: "No stickers waiting."
