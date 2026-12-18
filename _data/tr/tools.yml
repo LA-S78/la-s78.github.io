@@ -1892,6 +1892,66 @@ sticker_check:
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
+sticker_new:
+  title: Yeni çıkartmalar
+  help: 'Bir oyuncunun ham fotoğrafından çıkartma yapın: fotoğrafı seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir yetkili onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna dahil olur. Bunu sadece yetkililer görür.'
+  raw: Ham fotoğraf (PNG, WebP veya JPEG)
+  preview_light: Albümde
+  preview_dark: Karanlıkta
+  remove_bg: Arka planı kaldır
+  tolerance: Arka plan renginin ne kadarının kaldırılacağı
+  outline: Beyaz bir dış hat ekle
+  made_size: 'Çıkartma: 480''e sığdırılmadan önce {w} × {h} piksel.'
+  solid_warning: 'Resmin arka planı düz renk: kaldırın, aksi takdirde çıkartma kare şeklinde olur.'
+  empty: 'Resimden geriye bir şey kalmadı: arka planı daha az kaldırın.'
+  bad_type: Bu, aracın okuyabileceği bir resim değil (PNG, WebP veya JPEG).
+  name: Çıkartma üzerindeki isim
+  id: Çıkartma kimliği (harfler ve rakamlar; asla değişmez)
+  kind: Kim olduğu
+  kind_member: Bir WLO oyuncusu
+  kind_guest: Başka bir ittifaktan misafir
+  kind_extra: Çeşitli (oyuncu değil)
+  kind_member_note: Rütbe ve nadirlik, ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece başlangıç içindir.
+  kind_guest_note: Bir misafir kendi albüm sayfalarına sahip olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
+  kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen şekilde kalır.'
+  player: Oyun içi isim (tam olarak)
+  rank: Rütbe
+  alliance: İttifak etiketi
+  server: Sunucusu (sadece farklıysa)
+  rarity: Nadirlik
+  pid: Oyuncu kimliği (isteğe bağlı, gizli tutulur)
+  send: Onay için gönder
+  sending: Gönderiliyor…
+  sent: "{name} gönderildi. Aşağıda bir yetkilinin onayını bekliyor."
+  too_big: Resim gönderilmek için çok büyük. Daha küçük bir boyutta kaydedin ve tekrar deneyin.
+  list_title: Gönderilen çıkartmalar
+  loading: Yükleniyor…
+  failed: 'Liste yüklenemedi: {error}'
+  none: Bekleyen çıkartma yok.
+  has_id: oyuncu kimliği saklandı
+  sent_by: "{name} tarafından gönderildi, {date}"
+  approved_by: "{name} tarafından onaylandı"
+  status_waiting: Onay bekleniyor
+  status_approved: 'Onaylandı: bir sonraki güncellemeyle eklenecek'
+  status_added: Oyunda
+  approve: Onayla
+  reject: Reddet
+  withdraw: Kaldır
+  clear: Listeden temizle
+  press_again: Tekrar bas
+  error_name: Çıkartmaya bir isim verin.
+  error_id: Kimlik 2-24 harf veya rakamdan oluşmalıdır.
+  error_taken: Bu kimliğe sahip bir çıkartma zaten var. Kimliği değiştirin.
+  error_player: Oyuncunun oyun içi ismini girin.
+  error_alliance: Misafirin ittifak etiketini girin.
+  error_server: Sunucu bir sayı olmalıdır.
+  error_pid: Oyuncu kimliği sadece rakamlardan oluşur.
+  error_picture: Resimler okunamadı. Başka bir dosya deneyin.
+  error_opaque: Çıkartmanın şeffaf bir arka planı yok. Önce arka planı kaldırın.
+  error_gone: Bu çıkartma artık listede değil.
+  error_stewards_only: Bunu sadece yetkililer yapabilir.
+  error_login: Tekrar giriş yapın ve tekrar deneyin.
+  error_failed: Bir şeyler ters gitti. Tekrar deneyin.
 lantern_engage:
   title: Fener etkileşimi
   loading: Yükleniyor…
