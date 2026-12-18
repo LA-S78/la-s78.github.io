@@ -16,6 +16,9 @@
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
+//   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
+//   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
+//   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
@@ -35,7 +38,7 @@
 // page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
-import { search, shield, testEvent } from './_lantern_events.js';
+import { chipIn, dry, kindling, search, shield, testEvent } from './_lantern_events.js';
 import {
   beaconView,
   claim,
@@ -293,12 +296,24 @@ export async function lanternPage(req, res, { session, steward }) {
       const { beacon: _b, ...result } = out;
       return answer({ result }, true);
     }
-    if (action === 'lantern-shield' || action === 'lantern-search') {
-      const out =
-        action === 'lantern-shield'
-          ? await shield({ uid, name })
-          : await search({ uid, name, spot: req.body?.spot });
-      const helped = ['shielded', 'calmed', 'caught', 'miss'].includes(out?.result);
+    const helpers = {
+      'lantern-shield': () => shield({ uid, name }),
+      'lantern-search': () => search({ uid, name, spot: req.body?.spot }),
+      'lantern-chip': () => chipIn({ uid, name }),
+      'lantern-dry': () => dry({ uid, name }),
+      'lantern-kindling': () => kindling({ uid, name }),
+    };
+    if (helpers[action]) {
+      const out = await helpers[action]();
+      const helped = [
+        'shielded',
+        'calmed',
+        'caught',
+        'miss',
+        'chipped',
+        'bought',
+        'dried',
+      ].includes(out?.result);
       if (helped) {
         await count('event');
         await refreshDiscord(req);
@@ -400,7 +415,7 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const out = ['gale', 'thief', 'end'].includes(what)
+      const out = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what)
         ? ((await testEvent(what)) && {}) || {}
         : await testChange(what, { value: req.body?.value, uid });
       await refreshDiscord(req);

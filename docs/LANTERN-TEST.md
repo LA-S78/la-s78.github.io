@@ -50,6 +50,13 @@ There are two places to test:
       message's picture shows snow blowing across the beacon, then the thief peeking or caught
       beside it (the first time each mix shows it may take a second or two to appear); back to
       the plain picture when a gale is over or the thief got away.
+- [ ] **Caravan and damp wood:** test panel **A caravan now** (it works on a cold beacon too):
+      🪙 Chip in 10 (n/60), with too few coins "That takes 10 coins". At 60 the barrel goes in
+      (+40%); on a cold beacon it's lit again at 40% back at the level it had when it went cold.
+      **End the event** before it's paid: at the next 5-minute check everyone's coins come back
+      ("left unpaid: the coins went back"). **Damp wood now**: the Stoke button says +6%, a stoke
+      says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +2 coins) or 🔥 Dry kindling
+      (20 coins, +15 XP) ends it.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
