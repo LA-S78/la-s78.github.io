@@ -362,13 +362,13 @@ bot_map:
   season_2: Stagione 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Livello {level} ({n} attizzate fino a {next}) · un'attizzata ogni {every}
+  level_short: Livello {level} ({n} attizzate per {next}) · un'attizzata ogni {every}
   level_short_top: Livello {level}, al massimo · un'attizzata ogni {every}
   last_cold: "**{name}** ha attizzato {when} · si spegne {cold}"
   roaring_short: doppie probabilità Shiny!
-  title: Mantieni la Lanterna Accesa · [{tag}]
-  status_ready: Pronta per essere attizzata!
-  status_busy_at: 'In fiamme: la prossima attizzata sarà possibile alle {at} ({when}).'
+  title: Mantieni il Lume Acceso · [{tag}]
+  status_ready: Pronto per essere attizzato!
+  status_busy_at: 'In fiamme: la prossima attizzata sarà disponibile alle {at} ({when}).'
   updated: Aggiornato
   round_last: "🏮 Ultimo round di scintille: {list}"
   round_last_none: "🏮 Ultimo round di scintille: nessuna scintilla catturata"
@@ -378,9 +378,9 @@ bot_lantern:
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
   cold_at: Si spegne {when}
-  cold_since: Si è spenta {when}. La prossima attizzata la riaccenderà.
-  drop_fell: "✨ Un adesivo è scivolato fuori dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
-  drop_fell_shiny: "🌟 Un adesivo **Shiny** è scivolato fuori dalle braci: **{rarity}**! Il primo che lo reclama se lo tiene."
+  cold_since: Si è spento {when}. La prossima attizzata lo riaccenderà.
+  drop_fell: "✨ Un adesivo è caduto dalle braci: **{rarity}**! Il primo a reclamarlo lo tiene."
+  drop_fell_shiny: "🌟 Un adesivo **Shiny** è caduto dalle braci: **{rarity}**! Il primo a reclamarlo lo tiene."
   rarity_common: Comune
   rarity_uncommon: Non comune
   rarity_rare: Raro
@@ -390,18 +390,18 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
-  stoked: "🔥 Hai attizzato il faro: {fuel}% olio (+{added}%). +{xp} XP."
-  relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
-  beacon_up_shared: "🎉 Il faro ha raggiunto il livello {level}: la prossima attizzata sarà disponibile dopo {every}, e brucerà più a lungo."
+  stoked: "🔥 Hai attizzato il segnale: {fuel}% olio (+{added}%). +{xp} XP."
+  relit: "🔥 Hai riacceso il segnale: {fuel}% olio. +{xp} XP."
+  beacon_up_shared: "🎉 Il segnale ha raggiunto il livello {level}: la prossima attizzata sarà disponibile dopo {every}, e brucerà più a lungo."
   you_dropped: "✨ Un adesivo è caduto! Reclamalo prima che lo faccia qualcun altro."
   next_stoke_shared_at: 'La prossima attizzata sarà disponibile alle {at} ({when}), per qualcun altro: passa la torcia!'
-  wait_cooldown_at: "⏳ Il faro è stato attizzato di recente. La prossima attizzata sarà disponibile alle {at} ({when})."
-  wait_twice: "⏳ Lo hai attizzato per ultimo: la prossima attizzata deve essere di qualcun altro. Puoi attizzare di nuovo dopo di loro, o se si spegne."
+  wait_cooldown_at: "⏳ Il segnale è stato attizzato di recente. La prossima attizzata sarà disponibile alle {at} ({when})."
+  wait_twice: "⏳ Hai attizzato per ultimo: la prossima attizzata deve essere di qualcun altro. Puoi attizzare di nuovo dopo di loro, o se si spegne."
   claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
   claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
-  nothing_to_claim: Non c'è nessun adesivo in attesa al momento. Attizza il faro e uno potrebbe scivolarne fuori.
+  nothing_to_claim: Non ci sono adesivi in attesa in questo momento. Attizza il segnale e potresti farne cadere uno.
   your_level: 'Il tuo livello: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Hai raggiunto il livello {level}!"
   album_title: Diario di campo di {name} · [{tag}] {set}
@@ -409,7 +409,7 @@ bot_lantern:
     Livello **{level}** · {into}/{need} XP
     Adesivi collezionati **{have}/{total}** · **{shiny}** Shiny
   album_missing: "???"
-  album_empty: 'Nessun adesivo ancora: attizza il faro e reclama ciò che cade.'
+  album_empty: 'Nessun adesivo ancora: attizza il segnale e reclama ciò che cade.'
   book_heading: "[{tag}] Diario di campo · {set}"
   book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
   book_guests: "[{tag}] Adesivi ospiti"
@@ -424,7 +424,7 @@ bot_lantern:
   btn_profile: Profilo
   btn_album_short: Album
   btn_share: Condividi
-  profile_heading: Profilo lanterna di {name} · [{tag}]
+  profile_heading: Profilo del lume di {name} · [{tag}]
   profile_level: Livello {level}
   profile_xp: "{into} / {need} XP"
   profile_stokes: Attizzate
@@ -432,116 +432,170 @@ bot_lantern:
   profile_stickers: Adesivi
   profile_shiny: Shiny
   profile_place: 'Classificato #{place} di {of} in WLO per XP'
-  profile_unplaced: Attizza il faro per unirti alla classifica WLO
-  profile_title_kindling: Accendifuoco
-  profile_title_ember_tender: Custode di braci
-  profile_title_torchbearer: Portatore di torcia
-  profile_title_flamekeeper: Custode della fiamma
-  profile_title_beacon_warden: Guardiano del faro
-  profile_title_lantern_keeper: Custode della lanterna
-  wlo_only: Mantieni la Lanterna Accesa si gioca sul server Discord di WLO.
-  not_ready: La Lanterna non è ancora stata configurata su questo sito.
-  failed: Qualcosa è andato storto con il faro. Riprova tra un momento.
-  post_first_denied_fire: 'Il gioco non è ancora iniziato: un R5 o uno Steward deve avviarlo con /fire nel suo canale.'
-  use_channel_fire: 'Mantieni la Lanterna Accesa si gioca in {channel}: usalo lì.'
+  profile_unplaced: Attizza il segnale per unirti alla classifica di WLO
+  profile_title_kindling: Esca
+  profile_title_ember_tender: Custode di Braci
+  profile_title_torchbearer: Portatore di Torcia
+  profile_title_flamekeeper: Custode della Fiamma
+  profile_title_beacon_warden: Guardiano del Segnale
+  profile_title_lantern_keeper: Custode della Lanterna
+  wlo_only: Mantieni il Lume Acceso si gioca sul server Discord di WLO.
+  not_ready: La Lanterna non è ancora configurata su questo sito.
+  failed: Qualcosa è andato storto con il segnale. Riprova tra un momento.
+  post_first_denied_fire: 'Il gioco non è ancora iniziato: un R5 o uno Steward lo avvia con /fire nel suo canale.'
+  use_channel_fire: 'Mantieni il Lume Acceso si gioca in {channel}: usalo lì.'
   stickers_bot: I bot non collezionano adesivi.
   someone: Qualcuno
   stats_title: "🏆 {stat} · {range}"
-  stat_stickers: Più adesivi trovati
-  stat_shiny: Più Shiny trovati
-  stat_stokes: Più attizzate
-  stat_stolen: Più adesivi rubati
+  stat_stickers: Maggior numero di adesivi trovati
+  stat_shiny: Maggior numero di Shiny trovati
+  stat_stokes: Maggior numero di attizzate
+  stat_stolen: Maggior numero di adesivi sottratti
   stat_stickers_about: Adesivi reclamati e Shiny catturati nei round di scintille.
   stat_shiny_about: Adesivi Shiny reclamati o catturati nei round di scintille.
-  stat_stokes_about: Attizzate e riaccensioni.
+  stat_stokes_about: Attizzate e riacensioni.
   stat_stolen_about: Adesivi reclamati quando qualcun altro ha premuto Reclama entro il minuto successivo.
   range_day: Oggi
   range_week: Questa settimana
   range_month: Questo mese
-  range_all: Tutto il tempo
+  range_all: Dall'inizio
   stats_empty: Ancora nessuno.
-  stats_footer: Giorni, settimane (da lunedì) e mesi seguono l'UTC.
+  stats_footer: Giorni, settimane (da lunedì) e mesi seguono l'orario UTC.
   post_recent: 'Il gioco è stato appena pubblicato: {link}'
-  posted: Il messaggio del gioco è in questo canale ora{pinned}. Qualsiasi messaggio precedente è stato rimosso.
+  posted: Il messaggio del gioco è ora in questo canale{pinned}. Eventuali messaggi precedenti sono stati rimossi.
   posted_pinned: ", fissato"
-  wipe_denied: Solo gli Steward possono resettare il gioco.
+  wipe_denied: Solo gli Steward possono azzerare il gioco.
   theme_denied: Solo gli Steward possono cambiare il tema.
-  round_title: "✨ Scintille stanno salendo dal faro!"
-  round_help: Premi il pulsante del colore della lanterna quando una scintilla lo raggiunge. Il primo che cattura una scintilla se la tiene; quando le scintille si affievoliscono, vedrai cosa hai catturato.
-  round_you_caught_coins: "✨ Le scintille si sono affievolite. Hai catturato {n} (+{xp} XP, +{coins} 🪙)."
+  round_title: "✨ Scintille stanno salendo dal segnale!"
+  round_help: Premi il pulsante del colore di una lanterna quando una scintilla la raggiunge. Il primo che cattura una scintilla la tiene; quando le scintille svaniscono, vedrai cosa hai catturato.
+  round_you_caught_coins: "✨ Le scintille sono svanite. Hai catturato {n} (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} monete · {total} in totale"
   album_coins: "🪙 **{coins}** monete"
-  btn_reroll: Rilancia
-  reroll_pick_spare: "🎲 **Rilancia un duplicato**\nScambia un duplicato per un altro adesivo della **stessa rarità**, scelto a caso: potrebbe essere uno che non hai ancora o un altro duplicato. Ti servono due dello stesso tipo per scambiarne uno (due normali, o due 🌟 Shiny), quindi l'ultima copia normale e l'ultimo Shiny vengono sempre conservati. Una copia 🌟 Shiny si rilancia sempre in uno Shiny.\nCosto: {costs} 🪙. Hai **{coins} 🪙**."
+  btn_reroll: Ritenta
+  reroll_pick_spare: "🎲 **Ritenta con un duplicato**\nScambia un duplicato per un altro adesivo della **stessa rarità**, scelto casualmente: potrebbe essere uno che non hai ancora, o un altro duplicato. Hai bisogno di due dello stesso tipo per scambiarne uno (due regolari, o due 🌟 Shiny), quindi la tua ultima copia regolare e il tuo ultimo Shiny vengono sempre conservati. Una copia 🌟 Shiny scambiata restituisce sempre uno Shiny.\nCosto: {costs} 🪙. Hai **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copia Shiny · {rarity} · {cost} 🪙 · riceverai uno Shiny"
   reroll_placeholder: Scegli un duplicato da scambiare
-  reroll_none_spare: "Non hai duplicati da rilanciare. Ti servono due dello stesso adesivo dello stesso tipo (due normali, o due 🌟 Shiny): la tua ultima copia normale e l'ultimo Shiny vengono sempre conservati."
-  reroll_poor: "Un rilancio costa **{cost} 🪙**, e tu hai **{coins} 🪙**. Attizza il faro e cattura le scintille per guadagnarne di più."
-  reroll_done: "🎲 Hai scambiato un **{old}** per **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimanenti."
-  reroll_was_dupe: "(Avevi già questo: conta come un duplicato.)"
+  reroll_none_spare: "Non hai duplicati da scambiare. Hai bisogno di due dello stesso adesivo dello stesso tipo (due regolari, o due 🌟 Shiny): la tua ultima copia regolare e il tuo ultimo Shiny vengono sempre conservati."
+  reroll_poor: "Un nuovo tentativo costa **{cost} 🪙**, e tu hai **{coins} 🪙**. Attizza il segnale e cattura le scintille per guadagnarne di più."
+  reroll_done: "🎲 Hai scambiato un **{old}** per **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimasti."
+  reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"
   reroll_gone: Non hai più un duplicato di **{name}**.
-  hearth_bellows: Mantici
-  hearth_reserve: Riserva d'olio
+  hearth_bellows: Mantice
+  hearth_reserve: Riserva d'Olio
   hearth_lucky: Braci Fortunate
-  bellows_flared: "🪶 Il mantice ha ruggito: doppia quantità d'olio!"
+  bellows_flared: "🪶 Il mantice ha ruggito: il doppio dell'olio!"
   boost_applied: "⚡ XP ×{mult} dal tuo booster, fino a {when}"
   btn_shop: Negozio
   shop_you: "Hai **{coins} 🪙** · dato al Focolare: {given} 🪙"
   shop_title_hearth: "🔥 Il Focolare"
-  shop_hearth_help: 'Le monete di tutti costruiscono i potenziamenti del faro: donane un po'', e l''intera alleanza ne trarrà beneficio.'
+  shop_hearth_help: 'Le monete di tutti finanziano i potenziamenti del segnale: donane un po'' e l''intera alleanza ne beneficerà.'
   shop_upgrade_line: "{emoji} **{name}** · livello {level}/{max}"
-  shop_effect_bellows: 'Ogni attizzata ha una probabilità del {n}% di attivare il mantice: doppia quantità d''olio.'
+  shop_effect_bellows: 'Ogni attizzata ha una probabilità del {n}% di scatenare un bagliore: doppio olio.'
   shop_effect_reserve: L'olio brucia il {n}% più lentamente.
-  shop_effect_lucky: Un adesivo che cade ha una probabilità del {n}% superiore di essere Shiny.
+  shop_effect_lucky: Un adesivo che cade ha una probabilità del {n}% più alta di essere Shiny.
   shop_not_built: " (dal livello 1)"
   shop_next: "{bar} {into}/{need} 🪙 al prossimo livello"
   shop_maxed: Al livello massimo.
-  shop_title_market: "🏮 Mercato delle Braci"
-  shop_market_help: Un booster moltiplica l'XP che ottieni dalle attizzate, riaccensioni e adesivi (reclamati o rilanciati). Uno alla volta.
+  shop_title_market: "🏮 Il Mercato delle Braci"
+  shop_market_help: Un booster moltiplica gli XP che ricevi dalle attizzate, riacensioni e adesivi (reclamati o scambiati). Uno alla volta.
   booster_kindle: Accensione
   booster_blaze: Vampa
-  booster_longburn: Bruciatura prolungata
+  booster_longburn: Lunga Combustione
   shop_booster_line: "{emoji} **{name}** · XP ×{mult} per {time} · {cost} 🪙"
   shop_boost_on: "**Il tuo booster:** XP ×{mult} fino a {when}."
   shop_give_placeholder: Dai monete al Focolare…
   shop_give_opt: "Dai {n} 🪙 a {name}"
   shop_buy_placeholder: Compra un booster…
   shop_buy_opt: "{name}: XP ×{mult} per {time}"
-  shop_gave: "🔥 Hai dato **{n} 🪙** a {emoji} **{name}**. Grazie!"
+  shop_gave: "🔥 Hai dato **{n} 🪙** al {emoji} **{name}**. Grazie!"
   shop_level_up: "🎉 {emoji} **{name}** ha raggiunto il livello {level}!"
   shop_maxed_now: "{emoji} **{name}** è già al livello massimo."
-  shop_poor_give: Non hai monete da dare. Attizza il faro e cattura scintille per guadagnarne.
-  shop_bought: "{emoji} **{name}** è acceso: XP ×{mult} fino a {when}. 🪙 {coins} rimanenti."
+  shop_poor_give: Non hai monete da dare. Attizza il segnale e cattura le scintille per guadagnarne.
+  shop_bought: "{emoji} **{name}** è acceso: XP ×{mult} fino a {when}. 🪙 {coins} rimasti."
   shop_active: Il tuo booster sta ancora bruciando (XP ×{mult} fino a {when}). Comprane un altro quando finisce.
   shop_poor_buy: "{name} costa **{cost} 🪙**, e tu hai **{coins} 🪙**."
-  round_you_none: "✨ Le scintille si sono affievolite. Questa volta non ne hai catturata nessuna."
+  title_night_watch: Guardia Notturna
+  title_ash_walker: Camminatore di Cenere
+  title_oil_merchant: Mercante d'Olio
+  title_cinder_saint: Santo della Cenere
+  title_eternal_flame: Fiamma Eterna
+  title_lamplighter: Accenditore
+  title_tireless: Attizzatore Instancabile
+  title_collector: Collezionista
+  title_shiny_hunter: Cacciatore di Shiny
+  title_hearth_friend: Amico del Focolare
+  shop_title_titles: "🏷️ Titoli"
+  shop_titles_help: Il tuo titolo appare sotto il tuo nome sulla carta del profilo e accanto ad esso nelle classifiche. Alcuni si ottengono giocando, altri costano monete e sono tuoi per sempre.
+  shop_titles_worn: "**Indossi:** {title}"
+  shop_titles_level: "**Dal tuo livello**"
+  shop_titles_earned: "**Guadagnati giocando**"
+  shop_titles_bought: "**Per monete**"
+  shop_title_level_line: "{mark} {name} · livello {from}"
+  shop_title_earned_line: "{mark} {name} · {have}/{need} {what}"
+  shop_title_bought_line: "{mark} {name} · {cost} 🪙"
+  shop_title_stat_relights: riacensioni
+  shop_title_stat_stokes: attizzate
+  shop_title_stat_kinds: adesivi diversi
+  shop_title_stat_shinies: adesivi Shiny
+  shop_title_stat_given: "🪙 dati al Focolare"
+  shop_title_placeholder: Scegli un titolo da indossare…
+  shop_title_wear_opt: Indossa {name}
+  shop_title_buy_opt: Compra e indossa {name}
+  shop_title_level_opt: Titolo del tuo livello ({name})
+  shop_title_now: "🏷️ Ora indossi **{name}**."
+  shop_title_bought_now: "🏷️ **{name}** è tuo, e lo indossi ora. 🪙 {coins} rimasti."
+  shop_title_poor: "{name} costa **{cost} 🪙**, e tu hai **{coins} 🪙**."
+  shop_title_locked: Non hai ancora ottenuto **{name}**.
+  title_wayfarer: Viandante
+  title_wick_trimmer: Tagliatore di Stoppini
+  title_smoke_reader: Lettore di Fumo
+  title_moth_friend: Amico delle Falene
+  title_night_trader: Mercante Notturno
+  title_spark_chaser: Cacciatore di Scintille
+  title_frost_lantern: Lanterna di Gelo
+  title_ash_poet: Poeta della Cenere
+  shop_title_trader_line: "✅ {name} · dal Mercante Errante"
+  shop_title_trader: "🧳 Il Mercante Errante"
+  trader_help: Nuova merce ogni lunedì (UTC); quella di questa settimana rimane fino a {when}.
+  trader_title: "**Titolo della settimana:** {name} · {cost} 🪙 (venduto solo questa settimana; torna raramente)"
+  trader_title_owned: "**Titolo della settimana:** {name} · ✅ tuo"
+  trader_goal: "**Obiettivo dell'alleanza:** donate monete insieme. A {need} 🪙, la probabilità di drop di tutti aumenta del {pct}% per {hours} ore."
+  trader_goal_bar: "{bar} {given}/{need} 🪙"
+  trader_goal_done: "✅ L'obiettivo di questa settimana è raggiunto. Uno nuovo inizierà lunedì."
+  trader_give: Dai {n}
+  trader_buy: "{name} · {cost}"
+  trader_owned_btn: "{name}: tuo"
+  trader_gave: "🧳 Hai dato **{n} 🪙** all'obiettivo dell'alleanza. Grazie!"
+  trader_reached: "🎉 L'obiettivo è raggiunto! La probabilità di drop di tutti è superiore del {pct}% fino a {when}."
+  favour_on: "🎁 Favore del mercante: probabilità di drop +{pct}% fino a {when}."
+  round_you_none: "✨ Le scintille sono svanite. Non ne hai catturata una questa volta."
   round_you_shiny: "🌟 Hai trovato un adesivo shiny tra le braci: **{sticker}** ({rarity}, +{xp} XP)!"
-  round_started: Un round di scintille sta iniziando nel messaggio del gioco.
+  round_started: Un round di scintille sta per iniziare nel messaggio del gioco.
   round_busy: Un round di scintille è già in corso.
   round_no_post: 'Pubblica prima il gioco: il round si svolge nel suo messaggio.'
   round_denied: Solo gli Steward possono avviare un round di scintille.
   theme_now: Il tema della Lanterna è **{theme}**.
   theme_set: 'Tema impostato: **{theme}**. Il messaggio del gioco cambierà tra un momento.'
-  theme_auto_note: 'Automatico: Natale e Capodanno seguono le date stagionali del sito, Classico per il resto dell''anno.'
+  theme_auto_note: 'Automatico: Natale e Capodanno seguono le date stagionali del sito, Classico il resto dell''anno.'
   theme_fixed_note: 'Scelto da uno Steward: rimane finché qualcuno non sceglie un altro tema, o Automatico.'
   theme_auto: Automatico
   theme_classic: Classico
   theme_christmas: Natale
   theme_newyear: Capodanno
-  wipe_ask_all: Resettare Mantieni la Lanterna Accesa per tutti? Il faro torna al livello 1 e si spegne, e il livello, l'XP e gli adesivi di ogni giocatore vengono cancellati. Questa azione non può essere annullata. Il messaggio del gioco rimane dove si trova.
-  wipe_ask_beacon: Resettare il faro? Torna al livello 1 e si spegne. I giocatori mantengono i loro livelli, XP e adesivi. Questa azione non può essere annullata.
-  wipe_ask_xp: Resettare il livello e l'XP di ogni giocatore? Tutti tornano al livello 1. I loro adesivi e il faro rimangono. Questa azione non può essere annullata.
-  wipe_ask_stickers: Resettare gli adesivi di ogni giocatore? Ogni album viene svuotato. I loro livelli, XP e il faro rimangono. Questa azione non può essere annullata.
-  btn_wipe: Resetta tutto
-  btn_wipe_beacon: Resetta il faro
-  btn_wipe_xp: Resetta livelli e XP
-  btn_wipe_stickers: Resetta adesivi
-  wiped: Resettato. Gli album di {players} giocatori sono stati svuotati, e il faro riparte da spento.
-  wiped_beacon: 'Il faro è stato resettato: torna al livello 1 e si spegne. I giocatori mantengono livelli, XP e adesivi.'
-  wiped_xp: Resettati livelli e XP di {players} giocatori. I loro adesivi e il faro rimangono.
-  wiped_stickers: Resettati gli adesivi di {players} giocatori. I loro livelli, XP e il faro rimangono.
-  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno di Visualizzare Canale, Inviare Messaggi, Incorporare Link e Leggere Cronologia Messaggi (e Gestire Messaggi per fissarlo).
+  wipe_ask_all: Azzerare Mantieni il Lume Acceso per tutti? Il segnale torna al livello 1 e spento, e il livello, gli XP e gli adesivi di ogni giocatore vengono cancellati. Questo non può essere annullato. Il messaggio del gioco rimane dove si trova.
+  wipe_ask_beacon: Azzerare il segnale? Torna al livello 1 e spento. I giocatori mantengono i loro livelli, XP e adesivi. Questo non può essere annullato.
+  wipe_ask_xp: Azzerare il livello e gli XP di ogni giocatore? Tutti tornano al livello 1. I loro adesivi e il segnale rimangono. Questo non può essere annullato.
+  wipe_ask_stickers: Azzerare gli adesivi di ogni giocatore? Ogni album viene svuotato. I loro livelli, XP e il segnale rimangono. Questo non può essere annullato.
+  btn_wipe: Azzera tutto
+  btn_wipe_beacon: Azzera il segnale
+  btn_wipe_xp: Azzera livelli e XP
+  btn_wipe_stickers: Azzera adesivi
+  wiped: Azzerato. Gli album di {players} giocatori sono stati svuotati e il segnale ricomincia da spento.
+  wiped_beacon: 'Il segnale è stato azzerato: tornato al livello 1 e spento. I giocatori mantengono i loro livelli, XP e adesivi.'
+  wiped_xp: Azzerati livelli e XP di {players} giocatori. I loro adesivi e il segnale rimangono.
+  wiped_stickers: Azzerati gli adesivi di {players} giocatori. I loro livelli e XP e il segnale rimangono.
+  post_failed: Il bot non è riuscito a pubblicare qui. Ha bisogno dei permessi Visualizza Canale, Invia Messaggi, Incorpora Link e Leggi Cronologia Messaggi (e Gestisci Messaggi per fissarlo).
 bot_caravan:
   server_only: "⚠️ Usa /caravan all'interno del server Discord della tua alleanza o del server NAP."
   alliance_stewards_only: "⛔ Solo gli Steward possono scegliere un'alleanza. Esegui /caravan senza di essa per la tua."
