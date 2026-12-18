@@ -355,21 +355,20 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    "A gale now", "An oil thief now", "End the event". The engagement tracker counts presses
    ("Events helped"). Next, step 3: a caravan (also when cold) and damp wood.
    **Event pictures (owner's art, made with Gemini, 2026-12-18)** in `images/lantern/events/`:
-   `gale.webp` (the wind, one still picture with see-through background: the page sways two
-   copies of it out of step over the brazier, with a darker sky under it so it shows on bright
+   `gale.webp` (the wind, one still picture with see-through background: held still, with snow
+   blowing across it one way, never swaying (owner: swaying was uncomfortable to watch); a darker sky under it so it shows on bright
    scenes), `thief-peek.webp` (behind his barrel, drinking), `thief-caught.webp` (paws up, can
    dropped) and `barrel.webp` (on the page's barrel buttons). The page shows the thief beside
    the brazier (in a scene, on its floor) while he drinks and caught afterwards; nothing when
    he got away. **In Discord the event is drawn into the message's picture**
    (`api/_lantern_eventpic.js`): the beacon's own picture (theme, state, flame colour) with the
-   wind gusting over it or the thief standing beside the brazier, served as
+   still wind and blowing snowflakes over it or the thief standing beside the brazier, served as
    `/lantern-pic/v1.<theme>.<colour or fire>.<state>.<gale|peek|caught>.webp` (a rewrite to
    `/api/proposal?lantern_pic=…`). Each mix is made the first time Discord asks for it (about
    1–2 seconds), kept in the Blob store (`lantern-pics/`) and by Vercel and Discord for a month;
    if making it fails, the plain picture is served for 5 minutes. Sizes: 150–300 KB with the
-   thief (only the flames change between frames, so only they are stored), 220–650 KB for the
-   gale (the wind changes the whole picture each frame, so one loop of the flames, gusting
-   faster than on the page). In Discord the thief stands still (leaning, he'd quadruple the
+   thief (only the flames change between frames, so only they are stored), 180–620 KB for the
+   gale (snow across the whole picture, so whole frames; one loop of the flames). In Discord the thief stands still (leaning, he'd quadruple the
    size). Classic's thief gets room left of the brazier; Classic's gale a night-blue sky. Change
    `VERSION` when the drawing changes, so the old pictures aren't reused.
 

@@ -126,13 +126,75 @@ export function changed(a, b, w, h, tolerance = 6) {
 
 const CLEAR = { r: 0, g: 0, b: 0, alpha: 0 };
 
-/** A w×h window on a bigger picture, moved (dx, dy) from its middle, at `alpha`. */
-async function view(png, size, dx, dy, w, h, alpha = 1) {
-  const left = Math.round((size - w) / 2 - dx);
-  const top = Math.round((size - h) / 2 - dy);
-  let img = sharp(png).extract({ left, top, width: w, height: h });
-  if (alpha < 1) img = img.ensureAlpha().linear([1, 1, 1, alpha], [0, 0, 0, 0]);
-  return img.png().toBuffer();
+/** A repeatable random sequence (the same snow every time a picture is made). */
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * The gale's moving parts: snowflakes and faint streaks of wind, all blowing one way (left to
+ * right, a little down). Each lives part of the loop, fading in and out as it drifts, at its
+ * own moment, so the loop never shows a seam and nothing rocks back and forth (owner,
+ * 2026-12-18: the whole wind swaying "is very uncomfortable to look at").
+ */
+function gusts(w, h) {
+  const rand = seeded(20261218);
+  const k = w / 540;
+  const flakes = Array.from({ length: Math.round(70 * k * (h / 540)) }, () => ({
+    x: rand() * w * 1.1 - w * 0.1,
+    y: rand() * h * 1.05 - h * 0.1,
+    r: (1.2 + rand() * 2.6) * k,
+    at: rand(),
+    life: 0.55 + rand() * 0.45,
+    dx: (70 + rand() * 90) * k,
+    dy: (12 + rand() * 30) * k,
+    a: 0.55 + rand() * 0.4,
+  }));
+  const streaks = Array.from({ length: 7 }, () => ({
+    x: rand() * w * 0.9 - w * 0.2,
+    y: rand() * h * 0.85,
+    len: (50 + rand() * 70) * k,
+    at: rand(),
+    life: 0.5 + rand() * 0.3,
+    dx: (150 + rand() * 120) * k,
+    dy: (10 + rand() * 20) * k,
+    a: 0.12 + rand() * 0.12,
+  }));
+  // How far into its life a part is at moment t (0 → 1), or null while it's unseen
+  const age = (p, t) => {
+    const g = (((t - p.at) % 1) + 1) % 1;
+    return g < p.life ? g / p.life : null;
+  };
+  const fade = (g) => Math.sin(Math.PI * g);
+  return (t) => {
+    const parts = [];
+    for (const s of streaks) {
+      const g = age(s, t);
+      if (g === null) continue;
+      const x = s.x + s.dx * g;
+      const y = s.y + s.dy * g;
+      const ang = (Math.atan2(s.dy, s.dx) * 180) / Math.PI;
+      parts.push(
+        `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${s.len.toFixed(1)}" ry="${(1.4 * k).toFixed(2)}" fill="url(#s)" opacity="${(s.a * fade(g)).toFixed(3)}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`,
+      );
+    }
+    for (const f of flakes) {
+      const g = age(f, t);
+      if (g === null) continue;
+      parts.push(
+        `<circle cx="${(f.x + f.dx * g).toFixed(1)}" cy="${(f.y + f.dy * g).toFixed(1)}" r="${f.r.toFixed(2)}" fill="url(#f)" opacity="${(f.a * fade(g)).toFixed(3)}"/>`,
+      );
+    }
+    return Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><radialGradient id="f"><stop offset="0" stop-color="#fff"/><stop offset="0.5" stop-color="#eef6ff" stop-opacity="0.8"/><stop offset="1" stop-color="#eef6ff" stop-opacity="0"/></radialGradient><linearGradient id="s"><stop offset="0" stop-color="#dbeafe" stop-opacity="0"/><stop offset="0.5" stop-color="#f0f7ff"/><stop offset="1" stop-color="#dbeafe" stop-opacity="0"/></linearGradient></defs>${parts.join('')}</svg>`,
+    );
+  };
 }
 
 /** The darker, colder sky under the wind (the page's .ln-gale background). */
@@ -159,8 +221,7 @@ export async function drawEventPicture(
   const delay = meta.delay?.[0] || 67;
   const tall = await sharp(base, { animated: true }).ensureAlpha().raw().toBuffer();
   const frameOf = (i) => tall.subarray(w * h * 4 * (i % n), w * h * 4 * ((i % n) + 1));
-  // One loop of the flames: the gale's gusts sway as fast (each frame of wind is a whole
-  // picture's worth of bytes; two loops doubled the size for a slower sway)
+  // One loop of the flames (the snow's parts each live part of it, so it needn't be longer)
   const count = n;
 
   // The canvas: the base, with room on the left for the thief when it's the brazier alone
@@ -173,12 +234,12 @@ export async function drawEventPicture(
   const thiefLeft = classic ? 0 : Math.round(w * 0.03);
   const thiefTop = Math.max(2, h - thiefH - Math.round(h * (classic ? 0.02 : 0.06)));
 
-  // The wind bigger than the picture, so drifting never shows its edge
-  const size = Math.round(Math.max(cw, h) * 1.3);
-  let windImg = art === 'gale' ? sharp(overlay).resize(size, size) : null;
+  // The wind as the owner's picture, still; what moves is drawn on it (gusts())
+  let windImg = art === 'gale' ? sharp(overlay).resize(cw, h, { fit: 'cover' }) : null;
   if (windImg && blur) windImg = windImg.blur(blur);
+  if (windImg) windImg = windImg.ensureAlpha().linear([1, 1, 1, 0.8], [0, 0, 0, 0]);
   const wind = windImg ? await windImg.png().toBuffer() : null;
-  const mirrored = wind ? await sharp(wind).flop().png().toBuffer() : null;
+  const snow = wind ? gusts(cw, h) : null;
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
@@ -188,24 +249,13 @@ export async function drawEventPicture(
   const raws = [];
   for (let i = 0; i < count; i++) {
     const t = i / count; // 0 → 1 over the loop
-    const s = Math.sin(2 * Math.PI * t);
     const layers = [
       { input: frameOf(i), raw: { width: w, height: h, channels: 4 }, left: room, top: 0 },
     ];
     if (wind) {
-      // Two gusts drifting out of step, the nearer one brightening as it sweeps across
-      const c = Math.sin(2 * Math.PI * t + 2);
       layers.push({ input: skyPng, left: 0, top: 0 });
-      layers.push({
-        input: await view(mirrored, size, -0.07 * cw * c, 0.02 * h * s, cw, h, 0.6),
-        left: 0,
-        top: 0,
-      });
-      layers.push({
-        input: await view(wind, size, 0.08 * cw * s, 0.02 * h * c, cw, h, 0.85 + 0.15 * s),
-        left: 0,
-        top: 0,
-      });
+      layers.push({ input: wind, left: 0, top: 0 });
+      layers.push({ input: snow(t), left: 0, top: 0 });
     } else {
       // The thief stands still (the page has him lean out): moving, every frame would carry
       // him and the flames together, four times the bytes
