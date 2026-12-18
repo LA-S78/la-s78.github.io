@@ -74,7 +74,7 @@ import {
 } from './_lantern_shop.js';
 import { flameOf } from './_lantern_flames.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
-import { eventView } from './_lantern_events.js';
+import { dampOn, eventView } from './_lantern_events.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -284,7 +284,11 @@ export function applyStoke(
   const relit = before <= 0;
   // The Hearth's Bellows: a chance to flare, twice the oil (rolled only once they're built)
   const flared = !relit && hearth.bellows > 0 && rand() < BELLOWS_STEP * hearth.bellows;
-  const fuel = relit ? RELIGHT_FUEL : Math.min(100, before + STOKE_FUEL * (flared ? 2 : 1));
+  // Damp wood (api/_lantern_events.js): a stoke adds half its oil until it's dried
+  const damp = !relit && dampOn(b, now);
+  const fuel = relit
+    ? RELIGHT_FUEL
+    : Math.min(100, before + (STOKE_FUEL * (flared ? 2 : 1)) / (damp ? 2 : 1));
   const litSince = relit ? now : b.litSince || now;
   const levelBefore = relit ? 1 : Number(b.level) || 1;
   const level = levelFor(now - litSince);
@@ -317,6 +321,7 @@ export function applyStoke(
     },
     relit,
     flared,
+    damp,
     fuel,
     added: Math.round(fuel - before),
     levelUp: level > levelBefore ? level : 0,

@@ -202,7 +202,10 @@ function tick() {
     : twice
       ? t('stoke_others')
       : lit
-        ? t('stoke_now', { n: b.stokeFuel })
+        ? // Damp wood: half the oil
+          t('stoke_now', {
+            n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
+          })
         : t('relight_now', { n: b.relightFuel });
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
@@ -486,7 +489,7 @@ function drawShop() {
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
-/** The event (a gale or an oil thief): what to do, or how it went. */
+/** The event (a gale, an oil thief, a caravan or damp wood): what to do, or how it went. */
 function drawEvent() {
   const box = $('ln-event');
   const ev = state.data.beacon.event;
@@ -497,7 +500,45 @@ function drawEvent() {
   box.dataset.kind = ev.kind;
   const acts = $('ln-event-acts');
   const until = relative(ev.until);
-  if (ev.kind === 'gale') {
+  const btn = (ev2, cls, label) =>
+    `<button type="button" class="btn ${cls} ln-ev-btn" data-ev="${ev2}">${label}</button>`;
+  if (ev.kind === 'caravan') {
+    $('ln-event-title').textContent = t('caravan_title');
+    $('ln-event-text').textContent = ev.on
+      ? [
+          t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
+          ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+      : ev.result === 'solved'
+        ? t('caravan_bought', { oil: ev.oil, names: ev.names.join(', ') })
+        : t(ev.names.length ? 'caravan_left' : 'caravan_left_none');
+    acts.innerHTML = ev.on
+      ? btn(
+          'chip',
+          'btn-primary',
+          `🪙 ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+        )
+      : '';
+  } else if (ev.kind === 'damp') {
+    $('ln-event-title').textContent = t('damp_title');
+    $('ln-event-text').textContent = ev.on
+      ? ev.mine
+        ? t('damp_mine', { have: ev.have, need: ev.need })
+        : t('damp_text', { have: ev.have, need: ev.need, cost: ev.cost, when: until })
+      : ev.kindling
+        ? t('damp_kindled', { name: ev.kindling })
+        : ev.result === 'solved'
+          ? t('damp_dried', { names: ev.names.join(', ') })
+          : t('damp_passed');
+    acts.innerHTML = ev.on
+      ? (ev.mine
+          ? ''
+          : btn('dry', 'btn-primary', `🪵 ${esc(t('damp_btn'))} (${ev.have}/${ev.need})`)) +
+        btn('kindling', 'btn-secondary', `🔥 ${esc(t('kindling_btn', { cost: ev.cost }))}`)
+      : '';
+  } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = t('gale_title');
     $('ln-event-text').textContent = ev.on
       ? ev.mine
@@ -547,25 +588,63 @@ function drawEventArt(ev) {
   thief.height = pose === 'peek' ? 327 : 382;
 }
 
-/** A shield against the gale, or a barrel searched. */
+/** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
 async function helpEvent(btn) {
   if (state.busy) return;
   state.busy = true;
   btn.disabled = true;
   try {
-    const shieldIt = btn.dataset.ev === 'shield';
+    const kind = btn.dataset.ev;
     const { ok, json } = await api(
       'POST',
-      shieldIt
-        ? { action: 'lantern-shield' }
-        : { action: 'lantern-search', spot: Number(btn.dataset.spot) },
+      kind === 'search'
+        ? { action: 'lantern-search', spot: Number(btn.dataset.spot) }
+        : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     const before = state.data?.me;
     take(json);
     const r = json.result || {};
-    const reward = r.xp ? t('event_reward', { xp: r.xp, coins: r.coins }) : '';
-    if (r.result === 'shielded')
+    const reward = r.xp
+      ? r.coins
+        ? t('event_reward', { xp: r.xp, coins: r.coins })
+        : t('event_reward_xp', { xp: r.xp })
+      : '';
+    if (r.result === 'poor') say([t('event_poor', { cost: r.cost, coins: r.coins })], 'bad');
+    else if (kind === 'dry' && r.result === 'shielded')
+      say([t('you_dry', { have: r.have, need: r.need }), reward, levelUp(before, json.me)], 'ok');
+    else if (r.result === 'dried') {
+      flare();
+      say(
+        [
+          kind === 'kindling' ? t('you_kindled', { cost: r.cost }) : t('you_dried'),
+          reward,
+          levelUp(before, json.me),
+        ],
+        'ok',
+      );
+    } else if (r.result === 'chipped')
+      say(
+        [
+          t('you_chip', { n: r.used, have: r.have, need: r.need }),
+          reward,
+          levelUp(before, json.me),
+        ],
+        'ok',
+      );
+    else if (r.result === 'bought') {
+      flare();
+      say(
+        [
+          r.relit
+            ? t('you_caravan_relit', { n: r.used, fuel: r.fuel, level: r.level })
+            : t('you_caravan', { n: r.used, fuel: r.fuel }),
+          reward,
+          levelUp(before, json.me),
+        ],
+        'ok',
+      );
+    } else if (r.result === 'shielded')
       say(
         [t('you_shield', { have: r.have, need: r.need }), reward, levelUp(before, json.me)],
         'ok',
@@ -1062,6 +1141,7 @@ async function act(action) {
                 ? t('you_stoked', { n: r.added, xp: r.xp })
                 : t('you_stoked_quiet', { n: r.added, when: relative(r.rewardAt) }),
             r.flared ? t('flared') : '',
+            r.damp ? t('stoked_damp') : '',
             r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
             r.coins ? tn('coins_gained', r.coins) : '',
             r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',

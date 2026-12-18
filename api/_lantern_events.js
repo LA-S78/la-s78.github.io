@@ -8,8 +8,16 @@
 //   - 🦝 An oil thief: for THIEF_MS it drains THIEF_DRAIN of oil a minute, hiding behind one of
 //     THIEF_SPOTS barrels. Each player may search one barrel (the searched ones show), and the
 //     one who finds it gets the reward and the stolen oil back into the beacon.
+//   - 🐪 A supply caravan (step 3): a barrel of oil for sale for CARAVAN_MS. Players chip in
+//     CARAVAN_CHIP coins at a time until CARAVAN_COST is paid: then CARAVAN_OIL goes into the
+//     beacon, and a cold one is relit with it where it left off (its streak and level kept: a
+//     plain relight starts again at level 1). The only event that comes to a cold beacon too. If
+//     it leaves unpaid, everyone's coins are given back (settleEvents, at the 5-minute check).
+//   - 🌧️ Damp wood (step 3): for DAMP_MS a stoke adds half its oil (api/_lantern.js applyStoke),
+//     until DAMP_NEED different players press 🪵 Dry the wood, or one buys dry kindling for
+//     KINDLING_COST coins.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
-// last, and none on a cold beacon (the caravan, step 3, will be the exception).
+// last, and none on a cold beacon but the caravan.
 //
 // The event lives on the beacon (`event`), so it's saved with it (compare-and-set) and every
 // read of the beacon has it: no extra store command. It stays there, over, until the next one
@@ -18,9 +26,20 @@
 //   event  { kind: 'gale' | 'thief', at, until, end (when solved), drain (oil per ms, beyond
 //          the burn: api/_lantern.js fuelAt), need, by: [{ uid, name }] (shields),
 //          spot (the thief's barrel, never shown), searched: [{ uid, name, spot }], caught:
-//          { name, at, stolen } }
+//          { name, at, stolen }, paid: [{ uid, name, n }] (the caravan's coins), refunded
+//          (its coins given back), kindling: { name } (who bought the damp wood dry) }
 
-import { burnOf, changeBeacon, fuelAt, drained, playerKey, lanternPrefix } from './_lantern.js';
+import {
+  bestLevel,
+  burnOf,
+  levelFor,
+  whenCold,
+  changeBeacon,
+  fuelAt,
+  drained,
+  playerKey,
+  lanternPrefix,
+} from './_lantern.js';
 import { store } from './_map_session.js';
 
 const MIN = 60 * 1000;
@@ -35,17 +54,50 @@ export const THIEF_MS = 10 * MIN;
 /** Oil the thief drains a minute (%). */
 export const THIEF_DRAIN = 2;
 export const THIEF_SPOTS = 5;
-/** Rewards: each shield; finding the thief. Not limited by the stoke's 10 minutes. */
-export const REWARD = { shield: { xp: 10, coins: 2 }, catch: { xp: 20, coins: 5 } };
+export const CARAVAN_MS = 20 * MIN;
+/** The caravan's barrel: what it costs in all, a chip-in, and the oil it adds (%). */
+export const CARAVAN_COST = 60;
+export const CARAVAN_CHIP = 10;
+export const CARAVAN_OIL = 40;
+/** A cold beacon's 5-minute check: the chance of a caravan (after EVENT_GAP, as lit). */
+export const CARAVAN_COLD_CHANCE = 0.1;
+export const DAMP_MS = 20 * MIN;
+export const DAMP_NEED = 3;
+export const KINDLING_COST = 20;
+/**
+ * Rewards: each shield; finding the thief; each chip-in to the caravan (XP only: they pay);
+ * drying the wood by hand; buying the kindling. Not limited by the stoke's 10 minutes.
+ */
+export const REWARD = {
+  shield: { xp: 10, coins: 2 },
+  catch: { xp: 20, coins: 5 },
+  chip: { xp: 10, coins: 0 },
+  dry: { xp: 10, coins: 2 },
+  kindling: { xp: 15, coins: 0 },
+};
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief'];
+export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp'];
 
-/** Whether the beacon's event is running now (not solved, not run out, the fire still lit). */
+/**
+ * Whether the beacon's event is running now (not solved, not run out, the fire still lit: the
+ * caravan stays at a cold beacon).
+ */
 export function eventOn(b, now) {
   const ev = b?.event;
-  return Boolean(ev && !ev.end && now < ev.until && fuelAt(b, now) > 0);
+  return Boolean(ev && !ev.end && now < ev.until && (ev.kind === 'caravan' || fuelAt(b, now) > 0));
 }
+
+/** Whether damp wood halves the stokes now (api/_lantern.js applyStoke). */
+export const dampOn = (b, now) => b?.event?.kind === 'damp' && eventOn(b, now);
+
+/** A caravan that left unpaid with coins still to give back. */
+const unsettled = (b, now) => {
+  const ev = b?.event;
+  return Boolean(
+    ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
+  );
+};
 
 /** When the last event ended (solved, run out, or 0 if none). */
 const endedAt = (ev) => (ev ? Math.min(ev.end ?? ev.until, ev.until) : 0);
@@ -62,6 +114,10 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
       by: [],
     };
   }
+  if (kind === 'caravan') {
+    return { ...base, until: now + CARAVAN_MS, need: CARAVAN_COST, paid: [] };
+  }
+  if (kind === 'damp') return { ...base, until: now + DAMP_MS, need: DAMP_NEED, by: [] };
   return {
     ...base,
     until: now + THIEF_MS,
@@ -73,14 +129,17 @@ export function startEvent(b, kind, { now, rand = Math.random }) {
 
 /**
  * The 5-minute check's roll (pure, for `wildDrop`'s `also`): the beacon with a new event, or
- * null. While lit, with none running and EVENT_GAP since the last; `rand`: chance, kind, barrel.
+ * null. With none running (nor a caravan's coins still to give back) and EVENT_GAP since the
+ * last; while lit any kind, while cold only a caravan. `rand`: chance, kind, barrel.
  */
 export function rollEvent(b, { now, rand = Math.random }) {
-  if (fuelAt(b, now) <= 0 || eventOn(b, now)) return null;
+  if (eventOn(b, now) || unsettled(b, now)) return null;
   if (b.event && now - endedAt(b.event) < EVENT_GAP) return null;
-  if (!(rand() < EVENT_CHANCE)) return null;
-  const kind =
-    EVENT_KINDS[Math.min(EVENT_KINDS.length - 1, Math.floor(rand() * EVENT_KINDS.length))];
+  const lit = fuelAt(b, now) > 0;
+  if (!(rand() < (lit ? EVENT_CHANCE : CARAVAN_COLD_CHANCE))) return null;
+  const kind = lit
+    ? EVENT_KINDS[Math.min(EVENT_KINDS.length - 1, Math.floor(rand() * EVENT_KINDS.length))]
+    : 'caravan';
   return { ...b, event: startEvent(b, kind, { now, rand }) };
 }
 
@@ -88,8 +147,8 @@ export function rollEvent(b, { now, rand = Math.random }) {
  * A shield against the gale (pure): { beacon, result: 'shielded' | 'calmed', have, need } (calmed:
  * this one was the last needed), or { result: 'none' | 'already' } with no beacon.
  */
-export function applyShield(b, { uid, name, now }) {
-  if (!eventOn(b, now) || b.event.kind !== 'gale') return { result: 'none' };
+export function applyShield(b, { uid, name, now, kind = 'gale' }) {
+  if (!eventOn(b, now) || b.event.kind !== kind) return { result: 'none' };
   const ev = b.event;
   if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
   const by = [...ev.by, { uid, name: String(name).slice(0, 60) }];
@@ -136,6 +195,62 @@ export function applySearch(b, { uid, name, spot, now }) {
   };
 }
 
+/** Drying the damp wood by hand (pure): applyShield's answers, 'dried' for the last one. */
+export function applyDry(b, { uid, name, now }) {
+  const out = applyShield(b, { uid, name, now, kind: 'damp' });
+  return out.result === 'calmed' ? { ...out, result: 'dried' } : out;
+}
+
+/**
+ * Dry kindling bought for the damp wood (pure, the coins paid already): { beacon, result:
+ * 'dried' }, or { result: 'none' } (no damp wood now: the coins go back).
+ */
+export function applyKindling(b, { name, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'damp') return { result: 'none' };
+  const kindling = { name: String(name).slice(0, 60) };
+  return { beacon: { ...b, event: { ...b.event, end: now, kindling } }, result: 'dried' };
+}
+
+/**
+ * Coins chipped in to the caravan (pure, `n` paid already): { beacon, result: 'chipped' |
+ * 'bought', used, back, have, need, relit, fuel } (back: coins beyond what it still needed, to
+ * give back; bought: this paid it off, the oil is in), or { result: 'none', back: n }.
+ */
+export function applyChip(b, { uid, name, n, now }) {
+  if (!eventOn(b, now) || b.event.kind !== 'caravan') return { result: 'none', back: n };
+  const ev = b.event;
+  const had = ev.paid.reduce((t, x) => t + x.n, 0);
+  const used = Math.max(0, Math.min(n, ev.need - had));
+  if (!used) return { result: 'none', back: n };
+  const paid = [...ev.paid, { uid, name: String(name).slice(0, 60), n: used }];
+  const have = had + used;
+  const out = { result: 'chipped', used, back: n - used, have, need: ev.need };
+  if (have < ev.need) return { ...out, beacon: { ...b, event: { ...ev, paid } } };
+  // Paid off: the barrel goes in. A cold beacon is lit with it where it left off (a relight is
+  // free, so the caravan's is better: the streak it had when it went cold, and its level, are
+  // kept)
+  const before = fuelAt(b, now);
+  const relit = before <= 0;
+  const fuel = relit ? CARAVAN_OIL : Math.min(100, before + CARAVAN_OIL);
+  const went = relit ? whenCold(b) : null;
+  const kept = went && b.litSince ? Math.max(0, went - b.litSince) : 0;
+  const beacon = {
+    ...b,
+    fuel,
+    at: now,
+    ...(relit ? { litSince: now - kept, level: levelFor(kept), best: bestLevel(b, now) } : {}),
+    event: { ...ev, paid, end: now },
+  };
+  return {
+    ...out,
+    beacon,
+    result: 'bought',
+    relit,
+    fuel: Math.round(fuel),
+    level: levelFor(now - beacon.litSince),
+  };
+}
+
 /**
  * The event as the page and the message show it: names only, never IDs or the thief's barrel.
  * { kind, on, until, need, have, names, mine, searched: [spots], mySearch, result, caught } —
@@ -160,6 +275,27 @@ export function eventView(b, uid, now) {
       have: ev.by.length,
       names: ev.by.map((x) => x.name),
       mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
+    });
+  } else if (ev.kind === 'damp') {
+    Object.assign(view, {
+      need: ev.need,
+      have: ev.by.length,
+      names: ev.by.map((x) => x.name),
+      mine: Boolean(uid) && ev.by.some((x) => x.uid === uid),
+      cost: KINDLING_COST,
+      kindling: ev.kindling?.name || null,
+    });
+  } else if (ev.kind === 'caravan') {
+    // Each payer once, in the order they first chipped in
+    const names = [...new Set(ev.paid.map((x) => x.name))];
+    Object.assign(view, {
+      need: ev.need,
+      have: ev.paid.reduce((t, x) => t + x.n, 0),
+      chip: CARAVAN_CHIP,
+      oil: CARAVAN_OIL,
+      names,
+      mine: uid ? ev.paid.filter((x) => x.uid === uid).reduce((t, x) => t + x.n, 0) : 0,
+      refunded: Boolean(ev.refunded),
     });
   } else {
     Object.assign(view, {
@@ -187,6 +323,26 @@ async function reward(uid, name, { xp, coins }, env) {
   return { xp, coins, xpTotal: Number(xpTotal), coinsTotal: Number(coinsTotal) };
 }
 
+// Takes ARGV[1] coins from a player (KEYS[1]) if they have them. 1: paid; 0: too few (with
+// their coins).
+const PAY_SCRIPT = `
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[1]) then return {0, coins} end
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[1]))
+return {1, coins - tonumber(ARGV[1])}`;
+
+/** Coins paid for an event: { paid, coins } (coins: what they have after, or have if poor). */
+async function pay(uid, n, env) {
+  const [[ok, coins]] = await store([['EVAL', PAY_SCRIPT, 1, playerKey(uid, env), n]], { env });
+  return { paid: Number(ok) === 1, coins: Number(coins) || 0 };
+}
+
+/** Coins given back (a caravan that left, or a payment that came too late). */
+async function payBack(uid, n, env) {
+  if (!(n > 0)) return;
+  await store([['HINCRBY', playerKey(uid, env), 'coins', n]], { env });
+}
+
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */
 export async function shield({ uid, name, now = Date.now(), env = process.env }) {
   const out = await changeBeacon((b) => applyShield(b, { uid, name, now }), { env, now });
@@ -205,6 +361,86 @@ export async function search({ uid, name, spot, now = Date.now(), env = process.
     : rest;
 }
 
+/** A player helps dry the damp wood (applyDry), rewarded when it counts. */
+export async function dry({ uid, name, now = Date.now(), env = process.env }) {
+  const out = await changeBeacon((b) => applyDry(b, { uid, name, now }), { env, now });
+  if (!out?.beacon) return out;
+  const { beacon: _b, ...rest } = out;
+  return { ...rest, ...(await reward(uid, name, REWARD.dry, env)) };
+}
+
+/**
+ * A player buys dry kindling for the damp wood: KINDLING_COST coins. { result: 'poor', coins,
+ * cost } | { result: 'none' } (no damp wood now; nothing paid) | { result: 'dried', cost, ...the
+ * reward }.
+ */
+export async function kindling({ uid, name, now = Date.now(), env = process.env }) {
+  const paid = await pay(uid, KINDLING_COST, env);
+  if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: KINDLING_COST };
+  const out = await changeBeacon((b) => applyKindling(b, { name, now }), { env, now }).catch(
+    async (err) => {
+      await payBack(uid, KINDLING_COST, env);
+      throw err;
+    },
+  );
+  if (!out?.beacon) {
+    await payBack(uid, KINDLING_COST, env);
+    return { result: 'none' };
+  }
+  return {
+    result: 'dried',
+    cost: KINDLING_COST,
+    ...(await reward(uid, name, REWARD.kindling, env)),
+  };
+}
+
+/**
+ * A player chips CARAVAN_CHIP coins in to the caravan (applyChip; any beyond what it still
+ * needs come back). { result: 'poor', coins, cost } | { result: 'none' } | { result: 'chipped'
+ * | 'bought', used, have, need, relit, fuel, ...the reward }.
+ */
+export async function chipIn({ uid, name, now = Date.now(), env = process.env }) {
+  const paid = await pay(uid, CARAVAN_CHIP, env);
+  if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: CARAVAN_CHIP };
+  let out;
+  try {
+    out = await changeBeacon(
+      (b) => {
+        const o = applyChip(b, { uid, name, n: CARAVAN_CHIP, now });
+        // (no beacon: nothing saved, `back` still told)
+        return o.beacon ? o : { ...o, beacon: null };
+      },
+      { env, now },
+    );
+  } catch (err) {
+    await payBack(uid, CARAVAN_CHIP, env);
+    throw err;
+  }
+  await payBack(uid, out?.back ?? CARAVAN_CHIP, env);
+  if (!out?.beacon) return { result: 'none' };
+  const { beacon: _b, back: _back, ...rest } = out;
+  return { ...rest, ...(await reward(uid, name, REWARD.chip, env)) };
+}
+
+/**
+ * The 5-minute check, before the roll: a caravan that left unpaid gives everyone's coins back
+ * (marked first, so only once). Returns how many coins went back (0: none to give).
+ */
+export async function settleEvents({ now = Date.now(), env = process.env } = {}) {
+  const out = await changeBeacon(
+    (b) => (unsettled(b, now) ? { beacon: { ...b, event: { ...b.event, refunded: true } } } : null),
+    { env, now },
+  );
+  if (!out?.beacon) return 0;
+  const owed = new Map();
+  for (const x of out.beacon.event.paid) owed.set(x.uid, (owed.get(x.uid) || 0) + x.n);
+  await store(
+    [...owed].map(([uid, n]) => ['HINCRBY', playerKey(uid, env), 'coins', n]),
+    { env },
+  );
+  return [...owed.values()].reduce((t, n) => t + n, 0);
+}
+
 /** A test change (the test site): an event of this kind now (`end`: the running one ends). */
 export async function testEvent(
   kind,
@@ -219,9 +455,11 @@ export async function testEvent(
           : null;
       }
       if (!EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
-      if (fuelAt(b, now) <= 0) return null; // events only while lit
-      // The oil measured now, so the new drain counts from here
-      const lit = { ...b, fuel: fuelAt(b, now), at: now };
+      // Events only while lit, but the caravan; never over a caravan's coins still to give back
+      if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
+      if (unsettled(b, now)) return null;
+      // The oil measured now, so the new drain counts from here (a cold one left as it went)
+      const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
       return { beacon: { ...lit, event: startEvent(lit, kind, { now, rand }) } };
     },
     { env, now },

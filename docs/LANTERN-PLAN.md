@@ -40,7 +40,7 @@ The climbing wait between stokes (1 to 15 minutes by level) was dropped: "an art
 throttle usage more than a fun mechanic". The focus moves to the oil. One wait of a minute for
 everyone, never the same player twice in a row; the beacon's level is a **streak** (hours kept
 lit), and a long streak burns hungrier, so it levels out by itself. Step 2 adds events that
-threaten the oil (a gale, an oil thief), step 3 a caravan and damp wood (below, "Next").
+threaten the oil (a gale, an oil thief), step 3 a caravan and damp wood (below).
 A cold beacon can be relit by anyone at any time, the last stoker too. Rarity from might and
 rank as type are unchanged (below). (The first rules, R1 of 2026-12-14, are in the git history
 of this file: a cooldown and burn growing with a level raised by stokes.)
@@ -353,7 +353,23 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    for 30 minutes after; the page a box above the Stoke button (`lantern-shield`,
    `lantern-search`), and burns the oil down with the event's drain between checks. Test panel:
    "A gale now", "An oil thief now", "End the event". The engagement tracker counts presses
-   ("Events helped"). Next, step 3: a caravan (also when cold) and damp wood.
+   ("Events helped").
+   **Events, step 3 (owner, 2026-12-18): the supply caravan and damp wood.** Now a quarter each
+   of gales, thieves, caravans and damp wood while lit; on a cold beacon only a caravan can
+   come (10% a check, the same 90-minute gap). First-guess numbers, in `api/_lantern_events.js`:
+   - 🐪 **Supply caravan**, 20 minutes: a barrel (+40% oil) for 60 coins, paid together with
+     🪙 Chip in 10 (`lantern:chip`, `lantern-chip`; +10 XP each, no coins: they're paying). Paid
+     off, the oil goes in; a cold beacon is lit with it **where it left off** (the streak it
+     had when it went cold, and its level, come back), since a plain relight is free and starts
+     at level 1. Left unpaid, everyone's coins come back at the next 5-minute check
+     (`settleEvents`, marked on the beacon first so only once; no new event before that).
+     Coins are taken first (a Lua check-and-take), then the chip saved; anything the barrel
+     didn't need, or a chip that came too late, goes straight back.
+   - 🌧️ **Damp wood**, 20 minutes: a stoke adds half its oil (6% instead of 12%; the page's
+     Stoke button says so) until 3 different players press 🪵 Dry the wood (`lantern:dry`,
+     `lantern-dry`; +10 XP, +2 coins each) or one buys 🔥 Dry kindling for 20 coins
+     (`lantern:kindling`, `lantern-kindling`; +15 XP).
+   Test panel: "A caravan now", "Damp wood now". No pictures yet (the owner may draw some).
    **Event pictures (owner's art, made with Gemini, 2026-12-18)** in `images/lantern/events/`:
    `gale.webp` (the wind, one still picture with see-through background: held still, with snow
    blowing across it one way, never swaying (owner: swaying was uncomfortable to watch); a darker sky under it so it shows on bright

@@ -41,7 +41,20 @@ import {
   traderTitle,
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
-import { REWARD, THIEF_DRAIN, eventView, rollEvent, search, shield } from './_lantern_events.js';
+import {
+  CARAVAN_CHIP,
+  KINDLING_COST,
+  REWARD,
+  THIEF_DRAIN,
+  chipIn,
+  dry,
+  eventView,
+  kindling,
+  rollEvent,
+  search,
+  settleEvents,
+  shield,
+} from './_lantern_events.js';
 import { eventPicture } from './_lantern_eventpic.js';
 import {
   LANTERN_SET,
@@ -278,6 +291,33 @@ function eventArt(ev) {
 
 /** An event's line on the message: running (what to do, until when) or how it ended. */
 function eventLine(ev) {
+  if (ev.kind === 'caravan') {
+    if (ev.on) {
+      return say('bot_lantern.caravan_on', {
+        oil: ev.oil,
+        have: ev.have,
+        need: ev.need,
+        when: ts(ev.until),
+      });
+    }
+    return ev.result === 'solved'
+      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.join(', ') })
+      : say(ev.names.length ? 'bot_lantern.caravan_left' : 'bot_lantern.caravan_left_none');
+  }
+  if (ev.kind === 'damp') {
+    if (ev.on) {
+      return say('bot_lantern.damp_on', {
+        have: ev.have,
+        need: ev.need,
+        cost: ev.cost,
+        when: ts(ev.until),
+      });
+    }
+    if (ev.kindling) return say('bot_lantern.damp_kindled', { name: ev.kindling });
+    return ev.result === 'solved'
+      ? say('bot_lantern.damp_dried', { names: ev.names.join(', ') })
+      : say('bot_lantern.damp_passed');
+  }
   if (ev.on && ev.kind === 'gale') {
     return say('bot_lantern.gale_on', { have: ev.have, need: ev.need, when: ts(ev.until) });
   }
@@ -292,9 +332,47 @@ function eventLine(ev) {
     : say('bot_lantern.thief_escaped');
 }
 
-/** The running event's buttons: 🛡️ Shield the flame, or the thief's barrels (searched: off). */
+/**
+ * The running event's buttons: 🛡️ Shield the flame, the thief's barrels (searched: off), 🪙
+ * Chip in for the caravan, or 🪵 Dry the wood and 🔥 dry kindling.
+ */
 function eventRow(ev) {
   if (!ev?.on) return null;
+  if (ev.kind === 'caravan') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:chip',
+          emoji: { name: '🪙' },
+          label: say('bot_lantern.caravan_btn', { n: CARAVAN_CHIP, have: ev.have, need: ev.need }),
+        },
+      ],
+    };
+  }
+  if (ev.kind === 'damp') {
+    return {
+      type: 1,
+      components: [
+        {
+          type: 2,
+          style: 1,
+          custom_id: 'lantern:dry',
+          emoji: { name: '🪵' },
+          label: say('bot_lantern.damp_btn', { have: ev.have, need: ev.need }),
+        },
+        {
+          type: 2,
+          style: 2,
+          custom_id: 'lantern:kindling',
+          emoji: { name: '🔥' },
+          label: say('bot_lantern.kindling_btn', { cost: KINDLING_COST }),
+        },
+      ],
+    };
+  }
   if (ev.kind === 'gale') {
     return {
       type: 1,
@@ -373,10 +451,14 @@ export async function refreshPost(site, env = process.env) {
 }
 
 /**
- * What the message shows, to compare: its readiness, theme and whether a sticker waits
- * ("busy:christmas:drop").
+ * What the message shows, to compare: its readiness, theme, whether a sticker waits and the
+ * event, running or over ("busy:christmas:drop:caravan-over").
  */
-const shownAs = (b, now, theme) => `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}`;
+const shownAs = (b, now, theme) => {
+  const ev = eventView(b, null, now);
+  const told = ev ? `:${ev.kind}${ev.on ? '' : '-over'}` : '';
+  return `${readiness(b, now)}:${theme}${b.drop ? ':drop' : ''}${told}`;
+};
 
 /**
  * The 5-minute check (POST /api/calendar, with the reminders): first a chance of a sticker
@@ -394,6 +476,13 @@ export async function checkLanternPost({
   // Today's copy of the albums in the Gist and today's rarities: here, not on every button and
   // page check (owner, 2026-12-17: two store commands each, for a once-a-day job)
   if (!dryRun) await dailyCopy({ env });
+  // A caravan that left unpaid gives its coins back, before the roll (which waits for that)
+  const settled = dryRun
+    ? 0
+    : await settleEvents({ env }).catch((err) => {
+        console.error('Lantern: the caravan coins were not given back:', err.message);
+        return 0;
+      });
   const fell = dryRun
     ? null
     : await wildDrop({ rand: roll, env, also: rollEvent }).catch((err) => {
@@ -415,7 +504,15 @@ export async function checkLanternPost({
   };
   // While the fire burns it's redrawn at every check anyway, so its relative times ("the next
   // stoke opens in…", "stoked … ago", "goes cold in…") are never more than 5 minutes old
-  if (now === shown && readiness(beacon, at) === 'out') return { shown, ...dropped };
+  // (A cold beacon's message is left alone unless an event came or went: a caravan)
+  if (
+    now === shown &&
+    readiness(beacon, at) === 'out' &&
+    !fell?.event &&
+    !settled &&
+    !eventView(beacon, null, at)?.on
+  )
+    return { shown, ...dropped };
   if (!dryRun) await refreshPost(site, env);
   return { shown: now, was: shown, edited: !dryRun, ...dropped };
 }
@@ -505,6 +602,9 @@ export async function handleLanternButton(ctx) {
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'shield') return await doShield(ctx, { uid, name, site });
+    if (action === 'dry') return await doDry(ctx, { uid, name, site });
+    if (action === 'kindling') return await doKindling(ctx, { uid, name, site });
+    if (action === 'chip') return await doChip(ctx, { uid, name, site });
     if (action === 'search') {
       return await doSearch(ctx, { uid, name, site, spot: custom_id.split(':')[2] });
     }
@@ -595,6 +695,7 @@ async function doStoke(ctx, { uid, name, site }) {
     );
   }
   if (out.flared) lines.push(say('bot_lantern.bellows_flared'));
+  if (out.damp) lines.push(say('bot_lantern.stoke_damp'));
   if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
   lines.push(
     say('bot_lantern.next_stoke_shared_at', { when: ts(out.next), at: ts(out.next, 'T') }),
@@ -645,6 +746,77 @@ async function doShield(ctx, { uid, name, site }) {
         need: out.need,
       }),
       say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
+    ].join('\n'),
+  );
+}
+
+/** 🪵 the damp wood dried by hand. */
+async function doDry(ctx, { uid, name, site }) {
+  const out = await dry({ uid, name });
+  if (!out || out.result === 'none') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+  }
+  if (out.result === 'already') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.damp_already'));
+  }
+  await count(uid, 'event');
+  await afterAnswer(() => refreshPost(site));
+  return sendEphemeralMessage(
+    ctx.res,
+    [
+      say(out.result === 'dried' ? 'bot_lantern.damp_you_dried' : 'bot_lantern.damp_you_dry', {
+        have: out.have,
+        need: out.need,
+      }),
+      say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
+    ].join('\n'),
+  );
+}
+
+/** 🔥 dry kindling bought for the damp wood. */
+async function doKindling(ctx, { uid, name, site }) {
+  const out = await kindling({ uid, name });
+  if (out.result === 'poor') {
+    return sendEphemeralMessage(
+      ctx.res,
+      say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result !== 'dried') return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+  await count(uid, 'event');
+  await afterAnswer(() => refreshPost(site));
+  return sendEphemeralMessage(
+    ctx.res,
+    [
+      say('bot_lantern.kindling_you', { cost: out.cost }),
+      say('bot_lantern.event_reward_xp', { xp: out.xp, coins: out.coinsTotal }),
+    ].join('\n'),
+  );
+}
+
+/** 🪙 coins chipped in for the caravan's barrel. */
+async function doChip(ctx, { uid, name, site }) {
+  const out = await chipIn({ uid, name });
+  if (out.result === 'poor') {
+    return sendEphemeralMessage(
+      ctx.res,
+      say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result === 'none') return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+  await count(uid, 'event');
+  await afterAnswer(() => refreshPost(site));
+  return sendEphemeralMessage(
+    ctx.res,
+    [
+      out.result === 'bought'
+        ? say(out.relit ? 'bot_lantern.caravan_you_relit' : 'bot_lantern.caravan_you_bought', {
+            n: out.used,
+            fuel: out.fuel,
+            level: out.level,
+          })
+        : say('bot_lantern.caravan_you_chip', { n: out.used, have: out.have, need: out.need }),
+      say('bot_lantern.event_reward_xp', { xp: out.xp, coins: out.coinsTotal }),
     ].join('\n'),
   );
 }
