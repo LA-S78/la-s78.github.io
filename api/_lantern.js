@@ -1272,7 +1272,7 @@ export const brazierPicture = (theme, state, flame = '') =>
 
 /**
  * The Discord message's picture: a seasonal theme's brazier already standing in its scene
- * (one picture, the sides cropped; made by `_scripts/lantern_posts.py`), Classic's alone.
+ * (one picture, the sides cropped; made by `_scripts/lantern_flames.mjs`), Classic's alone.
  */
 export const postPicture = (theme, state, flame = '') =>
   THEMES.includes(theme) && theme !== 'classic'

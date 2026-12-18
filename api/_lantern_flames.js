@@ -51,6 +51,17 @@ export const FLAMES = [
     emoji: '🤍',
     ember: ['#ffffff', '#e5e7eb', '#9ca3af'],
   },
+  {
+    // Black with a white edge (owner, 2026-12-18): not a hue, so drawn its own way (the
+    // flame's light turned round: a black core, a crisp white outline, a faint silver sheen
+    // and a dark haze; _scripts/lantern_flames.mjs). On the page, dark smoke with white sparks.
+    id: 'black',
+    cost: 300,
+    hue: 220,
+    sat: 0.08,
+    emoji: '🖤',
+    ember: ['#ffffff', '#cbd5e1', '#0b0b0f'],
+  },
 ];
 export const FLAME_IDS = FLAMES.map((f) => f.id);
 

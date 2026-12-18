@@ -1397,14 +1397,44 @@
    330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
    46% of the stage's width that point is 10% of the stage's height above the picture's
    bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
-   New Year 19.5% from the bottom) less 10%. */
+   New Year 19.5% from the bottom) less 10%.
+   Each scene is two paintings (owner, 2026-12-18): the courtyard unlit (`--ln-scene`) and the
+   fire's light alone (`--ln-light`, tinted to the flame's colour: js/lantern.js sets it),
+   screened over it as strongly as the fire burns, with a glow round the brazier's foot. */
 .ln-app[data-ln-theme='christmas'] {
-  --ln-scene: url('/images/lantern/christmas/scene.webp');
+  --ln-scene: url('/images/lantern/christmas/scene-base.webp');
   --ln-floor: 9.8%;
 }
 .ln-app[data-ln-theme='newyear'] {
-  --ln-scene: url('/images/lantern/newyear/scene.webp');
+  --ln-scene: url('/images/lantern/newyear/scene-base.webp');
   --ln-floor: 9.5%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-stage::before,
+.ln-app[data-ln-theme='newyear'] .ln-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      50% 28% at 50% 72%,
+      rgba(var(--ln-glow, 251, 146, 60), 0.45),
+      transparent
+    ),
+    var(--ln-light, none) center / cover no-repeat;
+  background-blend-mode: screen, normal;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.ln-app[data-ln-theme][data-state='smoldering'] .ln-stage::before {
+  opacity: 0.4;
+}
+.ln-app[data-ln-theme][data-state='steady'] .ln-stage::before {
+  opacity: 0.75;
+}
+.ln-app[data-ln-theme][data-state='roaring'] .ln-stage::before {
+  opacity: 1;
 }
 .ln-app[data-ln-theme='christmas'] .ln-stage,
 .ln-app[data-ln-theme='newyear'] .ln-stage {
@@ -2204,6 +2234,11 @@
 .ln-app[data-ln-flame='white'] {
   --ln-glow: 241, 245, 249;
   --ln-glow-deep: 148, 163, 184;
+}
+/* Black: a cold silver light, a dark heart to the aura */
+.ln-app[data-ln-flame='black'] {
+  --ln-glow: 150, 160, 185;
+  --ln-glow-deep: 11, 11, 15;
 }
 /* The shop's flame colours: a swatch each */
 .ln-flames-part {

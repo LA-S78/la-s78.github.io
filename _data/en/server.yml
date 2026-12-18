@@ -644,6 +644,7 @@ bot_lantern:
   flame_green: "Green"
   flame_violet: "Violet"
   flame_white: "White"
+  flame_black: "Black"
   shop_title_flames: "🔥 Flame colours"
   shop_flames_help: "Stoke in your own colour: the beacon burns in it, in the game's picture and on the website, until someone stokes again. Bought colours are yours for good."
   shop_flames_worn: "**You stoke in:** {emoji} {name}"
