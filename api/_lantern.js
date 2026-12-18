@@ -38,6 +38,9 @@
 //     twice that for a Shiny copy. About 40% of a reroll's cost (owner: "1/2 or 1/3 of the
 //     reroll cost … a viable funding method"); a Shiny copy's double stays below it, so a reroll
 //     and a burn can't make coins together.
+//   - Alt art (owner, 2026-12-18): a sticker with alt art (_lantern_stickers.js `alt`) can be
+//     unlocked by a player who has it, once, for ALT_COST (2 spare copies, the same spare rule,
+//     and 200 coins); they then choose which picture their album shows (field a:<id>).
 //   - Rarity follows might (owner): once a day the set is ranked by the players' might in
 //     the tracker (matched by name): the top 10% Relic, then 15% Epic, 25% Rare, 25% Uncommon,
 //     the rest Common (api/_lantern_rarity.js). A drop keeps the rarity it fell with, and a
@@ -506,7 +509,11 @@ export async function readPlayer(uid, { env = process.env } = {}) {
   const stickers = {};
   for (const s of STICKERS) {
     const n = Number(h[`c:${s.id}`]) || 0;
-    if (n) stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
+    if (!n) continue;
+    stickers[s.id] = { n, shiny: Number(h[`s:${s.id}`]) || 0 };
+    // Alt art unlocked (unlockAlt): '1' shown in their album, '0' the original shown
+    const alt = h[`a:${s.id}`];
+    if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
   }
   const xp = Number(h.xp) || 0;
   return {
@@ -717,6 +724,87 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
   if (Number(done) !== 1) return { result: 'none' };
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, shiny: Boolean(shiny), gained, coins: Number(coins) || 0 };
+}
+
+/** What a sticker's alt art costs to unlock (owner, 2026-12-18; first guesses): spare copies
+ * (the spare rule: never the last regular copy or the last Shiny; regular ones taken first)
+ * and coins. */
+export const ALT_COST = { copies: 2, coins: 200 };
+
+/** How many copies a player could give up for alt art ({ n, shiny }): the spares of each kind. */
+export const altSpares = (got) => {
+  const n = Number(got?.n) || 0;
+  const s = Number(got?.shiny) || 0;
+  return Math.max(0, n - s - 1) + Math.max(0, s - 1);
+};
+
+// Unlocks a sticker's alt art (KEYS[1] the player; ARGV: sticker id, copies, coins): -2 already
+// unlocked, -1 too few spare copies, 0 too few coins, 1 done (shown at once). Regular spares go
+// first, then Shiny ones, always keeping the last of each kind.
+const ALT_SCRIPT = `
+if redis.call('HEXISTS', KEYS[1], 'a:' .. ARGV[1]) == 1 then return -2 end
+local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[1]) or '0')
+local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[1]) or '0')
+local plain = math.max(0, n - s - 1)
+local shiny = math.max(0, s - 1)
+local need = tonumber(ARGV[2])
+if plain + shiny < need then return -1 end
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[3]) then return 0 end
+local fromPlain = math.min(plain, need)
+local fromShiny = need - fromPlain
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[3]))
+redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[1], -need)
+if fromShiny > 0 then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[1], -fromShiny) end
+redis.call('HSET', KEYS[1], 'a:' .. ARGV[1], '1')
+return 1`;
+
+/**
+ * A player unlocks a sticker's alt art with ALT_COST (spare copies and coins); it's shown in
+ * their album at once. Returns { result: 'ok', sticker, coins } (coins left), 'already',
+ * 'copies' (too few spares), 'poor' ({ coins, cost }) or 'none' (no alt art).
+ */
+export async function unlockAlt({ uid, name, sticker: id, env = process.env }) {
+  const sticker = STICKERS.find((s) => s.id === id);
+  if (!sticker?.alt) return { result: 'none' };
+  const k = keys(env, uid);
+  const [done, coins] = await store(
+    [
+      ['EVAL', ALT_SCRIPT, 1, k.player, String(id), ALT_COST.copies, ALT_COST.coins],
+      ['HGET', k.player, 'coins'],
+    ],
+    { env },
+  );
+  const left = Number(coins) || 0;
+  const code = Number(done);
+  if (code === -2) return { result: 'already' };
+  if (code === -1) return { result: 'copies' };
+  if (code === 0) return { result: 'poor', coins: left, cost: ALT_COST.coins };
+  await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
+  return { result: 'ok', sticker, coins: left };
+}
+
+/**
+ * Which picture a player's album shows for a sticker whose alt art they've unlocked: the alt
+ * (`shown` true) or the original. Returns { result: 'ok', shown } or { result: 'none' } (not
+ * unlocked).
+ */
+export async function showAlt({ uid, sticker: id, shown, env = process.env }) {
+  const k = keys(env, uid);
+  const [done] = await store(
+    [
+      [
+        'EVAL',
+        "if redis.call('HEXISTS', KEYS[1], 'a:' .. ARGV[1]) == 1 then redis.call('HSET', KEYS[1], 'a:' .. ARGV[1], ARGV[2]) return 1 end return 0",
+        1,
+        k.player,
+        String(id),
+        shown ? '1' : '0',
+      ],
+    ],
+    { env },
+  );
+  return Number(done) === 1 ? { result: 'ok', shown: Boolean(shown) } : { result: 'none' };
 }
 
 /**

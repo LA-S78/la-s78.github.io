@@ -24,6 +24,10 @@
 //           (Brick's still is its plain concrete self: only its Shiny is crystal; Pineapple
 //           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam;
 //           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him)
+//   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
+//           (transparent, about 480 px tall; raw in raw/alt/). A player who has the sticker
+//           unlocks it with spare copies and coins (api/_lantern.js unlockAlt), then chooses
+//           which picture their album shows; a still picture only (no Shiny effects)
 //   server  only for a guest from another server (owner, 2026-12-15): their server's number;
 //           such guests share one page of their own, "Guests from afar", which names neither
 //           their server nor their alliance; rarity and rank are read from their alliance's
@@ -64,7 +68,7 @@ export const STICKERS = [
   { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
   { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
   { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
-  { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
+  { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true, alt: true },
   { id: 'zagoburin', name: 'zaGoburin', player: 'zaGoburin', rank: 'R3', rarity: 'rare', image: true },
   { id: 'beerakless', name: 'Beerakless', player: 'Beerakless', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true },

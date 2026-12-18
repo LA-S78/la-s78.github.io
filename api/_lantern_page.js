@@ -27,6 +27,8 @@
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
 //                                        Shiny copy, for a Shiny)
 //   POST { action: 'lantern-burn', sticker, shiny }   a spare copy burned for coins
+//   POST { action: 'lantern-alt', sticker }   a sticker's alt art unlocked (spares and coins)
+//   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
@@ -50,8 +52,11 @@ import {
   readPlayer,
   REROLL_COST,
   BURN_VALUE,
+  ALT_COST,
   reroll,
   burn,
+  unlockAlt,
+  showAlt,
   stoke,
   testAllowed,
   testChange,
@@ -97,6 +102,7 @@ const shopView = (given, goal, me, now) => ({
   boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
   rerollCost: REROLL_COST,
   burnValue: BURN_VALUE,
+  altCost: ALT_COST,
   trader: {
     title: {
       id: traderTitle(now),
@@ -169,13 +175,14 @@ async function view(
     // guest from another server (their server and alliance aren't shown); 'extras' for a
     // sticker that isn't a player ("Odds & ends", no rank)
     stickers: stickers.map(
-      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw }) => ({
+      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw, alt }) => ({
         id,
         name,
         rank,
         rarity,
         image: image !== false,
         ...(shinyFx ? { shinyFx: true } : {}),
+        ...(alt ? { alt: true } : {}),
         ...(raw === false ? { raw: false } : {}),
         ...(extra
           ? { guest: 'extras' }
@@ -400,6 +407,20 @@ export async function lanternPage(req, res, { session, steward }) {
       if (out.result === 'ok') await count('burn');
       const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
       return answer({ result }, out.result === 'ok');
+    }
+    if (action === 'lantern-alt') {
+      const out = await unlockAlt({ uid, name, sticker: String(req.body?.sticker || '') });
+      if (out.result === 'ok') await count('alt');
+      const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
+      return answer({ result });
+    }
+    if (action === 'lantern-altshow') {
+      const out = await showAlt({
+        uid,
+        sticker: String(req.body?.sticker || ''),
+        shown: Boolean(req.body?.shown),
+      });
+      return answer({ result: out });
     }
     if (action === 'lantern-theme') {
       if (!steward) return res.status(403).json({ error: say('api_lantern.theme_denied') });

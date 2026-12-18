@@ -135,6 +135,16 @@ Pick 3 to 5 players, ideally in different time zones.
       again, nothing burned; Burn it says "You burned a … for … 🪙. You have … now." with the
       menus under it (a reroll menu appears if you can now afford one). Pressing an old Burn it
       again says you don't have a spare any more. With nothing spare left it says so.
+- [ ] **Alt art in Discord:** with Spartan in your album, 🎲 **Spares & alt art** shows a 🎨
+      menu ("Unlock Spartan's alt art", even with no spares). Choose it: the alt picture, the
+      price (2 spare copies + 200 🪙) and **Unlock**, greyed out with the reason when you
+      haven't the spares or the coins. With 4 copies and 200 🪙: Unlock says it's yours, coins
+      and two copies go, and the album's book picture shows the alt. The menu now says
+      "Spartan: show the original"; choose it and the album shows the original again.
+- [ ] **Alt art on the page:** open Spartan: a small look at the alt art, the price and
+      **Unlock alt art · 2 copies + 200**. Press once ("Press again to unlock it"), then
+      again: the big picture and the album's slot become the alt art, and **Show the
+      original** switches back. A second link downloads the alt art.
 - [ ] **Burning on the page:** open a sticker you hold 3 times (2 regular + 1 Shiny):
       **Burn a copy · +6** under the reroll button. Press once: it turns orange, "Press again
       to burn it"; wait 4 seconds and it goes back. Press twice: "You burned a Rin for 6

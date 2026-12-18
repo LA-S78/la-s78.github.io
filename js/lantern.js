@@ -21,7 +21,8 @@
 // - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
 //   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
 //   spare copy of its kind (never the last plain copy or the last Shiny) can be rerolled from
-//   the sticker's own view, or burned there for coins (press twice).
+//   the sticker's own view, or burned there for coins (press twice); a sticker with alt art
+//   can have it unlocked there (spares and coins, press twice) and shown in the album.
 // - Spark rounds (step S4b): when one runs (started by a stoke here or in Discord), five
 //   lanterns appear over the brazier and sparks rise towards them, drawn here from the round's
 //   seed (js/lantern-sparks.js), smoothly; press a lantern (or 1–5) as a spark reaches it.
@@ -330,7 +331,7 @@ function drawAlbum() {
     const pic = !s.image
       ? shield
       : got
-        ? `<img src="${src}" alt="" loading="lazy" decoding="async">`
+        ? `<img src="${altShown(s, got) ? altSrc(s) : src}" alt="" loading="lazy" decoding="async">`
         : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
     const name = got ? esc(s.name) : t('missing');
     const label = got
@@ -970,18 +971,27 @@ function drawReroll(s, got) {
   box.innerHTML = reroll + burning;
 }
 
-/** 🔥 A spare copy burned: the first press asks, the second burns it. */
-let burnArmed = null;
-async function doBurn(btn) {
-  if (!btn.classList.contains('is-sure')) {
-    document.querySelectorAll('.ln-burn-btn.is-sure').forEach((b) => disarm(b));
-    btn.classList.add('is-sure');
-    btn.querySelector('span').textContent = t('burn_sure', { coins: btn.dataset.coins });
-    clearTimeout(burnArmed);
-    burnArmed = setTimeout(() => disarm(btn), 4000);
-    return;
+/**
+ * A button that costs something can't be undone: the first press asks ("Press again…", in
+ * orange, for 4 seconds), the second goes ahead. True when it's the second press.
+ */
+let armedTimer = null;
+function pressedTwice(btn, asking) {
+  if (btn.classList.contains('is-sure')) {
+    clearTimeout(armedTimer);
+    return true;
   }
-  clearTimeout(burnArmed);
+  document.querySelectorAll('.is-sure').forEach((b) => disarm(b));
+  btn.classList.add('is-sure');
+  btn.querySelector('span').textContent = asking;
+  clearTimeout(armedTimer);
+  armedTimer = setTimeout(() => disarm(btn), 4000);
+  return false;
+}
+
+/** 🔥 A spare copy burned: the first press asks, the second burns it. */
+async function doBurn(btn) {
+  if (!pressedTwice(btn, t('burn_sure', { coins: btn.dataset.coins }))) return;
   const id = btn.dataset.id;
   const old = state.data.stickers.find((x) => x.id === id);
   const out = await shopAction(
@@ -995,6 +1005,62 @@ async function doBurn(btn) {
   const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
   say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
 }
+/**
+ * Alt art in the sticker's view (owner, 2026-12-18): a look at it and the price while it's
+ * locked (spare copies and coins, press twice), or which picture the album shows once it's
+ * unlocked.
+ */
+function drawAlt(s, got) {
+  const box = $('ln-alt');
+  box.hidden = !(s.alt && got?.n > 0);
+  if (box.hidden) return (box.innerHTML = '');
+  if (got.alt) {
+    const shown = got.alt === 'shown';
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t(shown ? 'alt_on_note' : 'alt_off_note'))}</p>
+      <div class="ln-reroll-row"><button type="button" class="btn ln-alt-show" data-id="${esc(s.id)}" data-shown="${shown ? '' : 1}">${ic('image')}<span>${esc(t(shown ? 'alt_show_original' : 'alt_show_alt'))}</span></button></div>`;
+    return;
+  }
+  const cost = state.data.shop?.altCost || { copies: 2, coins: 200 };
+  const coins = state.data.me.coins || 0;
+  const n = got.n || 0;
+  const shinies = got.shiny || 0;
+  const spare = Math.max(0, n - shinies - 1) + Math.max(0, shinies - 1);
+  const why =
+    spare < cost.copies
+      ? t('alt_need_copies', { copies: cost.copies, have: spare })
+      : coins < cost.coins
+        ? t('too_poor', { cost: cost.coins, coins })
+        : '';
+  const label = t('alt_unlock_btn', { copies: cost.copies, coins: cost.coins });
+  box.innerHTML = `<div class="ln-alt-look"><img src="${altSrc(s)}" alt="${esc(t('alt_preview', { name: s.name }))}" loading="lazy"><p class="ln-reroll-note">${esc(t('alt_note', { copies: cost.copies, coins: cost.coins }))}</p></div>
+    <div class="ln-reroll-row"><button type="button" class="btn ln-alt-btn" data-id="${esc(s.id)}" data-label="${esc(label)}"${why ? ' disabled' : ''}>${ic('coins')}<span>${esc(label)}</span></button></div>
+    ${why ? `<p class="ln-reroll-note">${esc(why)}</p>` : ''}`;
+}
+
+async function doUnlockAlt(btn) {
+  if (!pressedTwice(btn, t('alt_sure'))) return;
+  const id = btn.dataset.id;
+  const s = state.data.stickers.find((x) => x.id === id);
+  const out = await shopAction({ action: 'lantern-alt', sticker: id }, 'ln-inspect-toast');
+  if (!out) return;
+  inspect(id);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-inspect-toast');
+  say([t('alt_unlocked', { name: s?.name || id })], 'ok', 'ln-inspect-toast');
+}
+
+async function doShowAlt(btn) {
+  const id = btn.dataset.id;
+  const out = await shopAction(
+    { action: 'lantern-altshow', sticker: id, shown: Boolean(btn.dataset.shown) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  inspect(id);
+  if (out.result !== 'ok') say([t('failed')], 'bad', 'ln-inspect-toast');
+}
+
 function disarm(btn) {
   btn.classList.remove('is-sure');
   const span = btn.querySelector('span');
@@ -1096,8 +1162,14 @@ const stillMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)'
  * moving (the sticker without its effects, the animated effects on top); the still picture
  * otherwise, and always when the device asks for less motion.
  */
+const altSrc = (s) => `/images/lantern/stickers/alt/${encodeURIComponent(s.id)}.webp`;
+/** Whether the player's album shows a sticker's alt art (unlocked, and chosen). */
+const altShown = (s, got) => Boolean(s.alt && got?.alt === 'shown');
+
 function stickerArt(s, got) {
   const id = encodeURIComponent(s.id);
+  // Alt art: a still picture (no Shiny effects of its own)
+  if (altShown(s, got)) return `<img src="${altSrc(s)}" alt="">`;
   if (s.shinyFx && got.shiny && !stillMotion()) {
     return `<span class="ln-fx"><img src="/images/lantern/stickers/shiny/${id}-base.webp" alt=""><img class="ln-fx-top" src="/images/lantern/stickers/shiny/${id}-fx.webp" alt=""></span>`;
   }
@@ -1122,6 +1194,9 @@ function drawDownload(s, got) {
     `<a class="btn ln-dl-btn" href="${at(path)}" download="${esc(name)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
   box.innerHTML =
     link(`/images/lantern/stickers/${id}.webp`, `${file}.webp`, t('download')) +
+    (s.alt && got.alt
+      ? link(`/images/lantern/stickers/alt/${id}.webp`, `${file} alt.webp`, t('download_alt'))
+      : '') +
     (s.shinyFx && got.shiny
       ? link(
           `/images/lantern/stickers/shiny/${id}-shiny.webp`,
@@ -1157,6 +1232,7 @@ function inspect(id, { fresh = false } = {}) {
   if (got.shiny) parts.push(t('shiny_count', { n: got.shiny }));
   $('ln-inspect-meta').textContent = (fresh ? `${t('reroll_new')} · ` : '') + parts.join(' · ');
   drawReroll(s, got);
+  drawAlt(s, got);
   drawDownload(s, got);
   if (!fresh) say([], '', 'ln-inspect-toast');
   if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
@@ -1807,6 +1883,10 @@ function start() {
     if (btn && !btn.disabled) doReroll(btn);
     const burnBtn = e.target.closest('.ln-burn-btn');
     if (burnBtn && !burnBtn.disabled) doBurn(burnBtn);
+    const altBtn = e.target.closest('.ln-alt-btn');
+    if (altBtn && !altBtn.disabled) doUnlockAlt(altBtn);
+    const showBtn = e.target.closest('.ln-alt-show');
+    if (showBtn && !showBtn.disabled) doShowAlt(showBtn);
   });
   document.querySelector('.ln-shop').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');

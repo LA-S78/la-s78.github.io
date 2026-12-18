@@ -1598,6 +1598,41 @@
 .ln-reroll[hidden] {
   display: none;
 }
+/* Alt art in the sticker's view (owner, 2026-12-18): a look at it while it's locked */
+.ln-alt {
+  margin: 6px 0 4px;
+}
+.ln-alt[hidden] {
+  display: none;
+}
+.ln-alt-look {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  text-align: start;
+}
+.ln-alt-look img {
+  flex: none;
+  width: 64px;
+  height: 80px;
+  object-fit: contain;
+}
+.ln-alt-btn,
+.ln-alt-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-alt-btn .ui-ic,
+.ln-alt-show .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
 .ln-dl {
   display: flex;
   flex-wrap: wrap;
@@ -1635,14 +1670,14 @@
 .ln-burn-btn .ui-ic {
   color: #f97316;
 }
-.ln-reroll .ln-burn-btn.is-sure,
-.ln-reroll .ln-burn-btn.is-sure:hover,
-.ln-reroll .ln-burn-btn.is-sure:focus-visible {
+.ln-inspect .btn.is-sure,
+.ln-inspect .btn.is-sure:hover,
+.ln-inspect .btn.is-sure:focus-visible {
   color: #fff;
   background: #c2410c;
   border-color: #c2410c;
 }
-.ln-reroll .ln-burn-btn.is-sure .ui-ic {
+.ln-inspect .btn.is-sure .ui-ic {
   color: #fff;
 }
 

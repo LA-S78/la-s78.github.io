@@ -413,6 +413,20 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    first press turns it orange: "Press again to burn it"; it calms down after 4 seconds;
    `lantern-burn`). Counted as `burn` in the engagement tracker. Later: an animation on the
    page, maybe a GIF in Discord, and combining copies into a higher rarity.
+   **Alt art (owner, 2026-12-18; Spartan's first):** a sticker marked `alt` in
+   `api/_lantern_stickers.js` has a second picture, `images/lantern/stickers/alt/<id>.webp`. A
+   player who has the sticker unlocks it once for 2 spare copies (the spare rule; regular
+   spares go first) and 200 coins (`ALT_COST`, first guesses), and then chooses which picture
+   their album shows (field `a:<id>`: 1 the alt, 0 the original). Others turning their shared
+   album see their choice. In Discord the album's 🎲 button is now **Spares & alt art**: its
+   message adds a 🎨 menu (`lantern:altpick`): a locked one shows the picture first with
+   **Unlock** (`lantern:altok:<id>`, off with the reason when there aren't the spares or the
+   coins) and **Back**; an unlocked one switches pictures at once. The book picture draws the
+   alt. On the page, the sticker's view shows a small look at it, the price and **Unlock alt
+   art** (pressed twice; `lantern-alt`), then **Show the original / Show the alt art**
+   (`lantern-altshow`) and a second download link. The alt is a still picture (no Shiny
+   effects of its own). Counted as `alt` (unlocks only) in the engagement tracker. Adding
+   another alt: the picture in `alt/` and `alt: true` on the sticker.
 
 ## What the owner provides
 

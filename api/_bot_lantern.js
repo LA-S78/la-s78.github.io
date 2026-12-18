@@ -92,6 +92,10 @@ import {
   BURN_VALUE,
   burn,
   burnValue,
+  ALT_COST,
+  altSpares,
+  unlockAlt,
+  showAlt,
   reroll,
   fuelAt,
   lanternReady,
@@ -605,6 +609,9 @@ export async function handleLanternButton(ctx) {
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
     if (action === 'spares') return await backToSpares(ctx, { uid });
     if (action === 'burnpick') return await askBurn(ctx);
+    if (action === 'altpick') return await pickAlt(ctx, { uid, site });
+    if (action === 'altok')
+      return await doUnlockAlt(ctx, { uid, name, id: custom_id.split(':')[2] });
     if (action === 'burnok') {
       const [, , id, kind] = custom_id.split(':');
       return await doBurn(ctx, { uid, name, id, shiny: kind === 's' });
@@ -906,7 +913,7 @@ const rerollButton = () => ({
   style: 2,
   custom_id: 'lantern:reroll',
   emoji: { name: '🎲' },
-  label: say('bot_lantern.btn_spares'),
+  label: say('bot_lantern.btn_spares_alt'),
 });
 
 /**
@@ -916,7 +923,11 @@ const rerollButton = () => ({
  */
 function rerollChoice(p, stickers) {
   const all = spares(p, stickers);
-  if (!all.length) return { content: say('bot_lantern.spares_none'), components: [] };
+  // Alt art (owner, 2026-12-18): the stickers with alt art the player has
+  const alts = stickers.filter((s) => s.alt && p.stickers[s.id]);
+  if (!all.length && !alts.length) {
+    return { content: say('bot_lantern.spares_none'), components: [] };
+  }
   // Only a spare of its kind (the last plain copy and the last Shiny are kept)
   const kinds = (list) =>
     list.flatMap((d) => [
@@ -940,7 +951,11 @@ function rerollChoice(p, stickers) {
     const cost = Math.min(...dupes.map((d) => d.cost));
     text.push(say('bot_lantern.reroll_poor', { cost, coins: p.coins }));
   }
-  text.push(say('bot_lantern.burn_pick', { values }));
+  if (all.length) text.push(say('bot_lantern.burn_pick', { values }));
+  else text.push(say('bot_lantern.spares_none'));
+  if (alts.length) {
+    text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
+  }
   const menu = (id, placeholder, options) => ({
     type: 1,
     components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
@@ -965,25 +980,152 @@ function rerollChoice(p, stickers) {
             ),
           ]
         : []),
-      menu(
-        'lantern:burnpick',
-        say('bot_lantern.burn_placeholder'),
-        kinds(all).map((c) => ({
-          label: label(c),
-          value: value(c),
-          description: say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
-            rarity: rarityName(c.d.sticker.rarity),
-            coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
-          }).slice(0, 100),
-          emoji: { name: '🔥' },
-        })),
-      ),
+      ...(all.length
+        ? [
+            menu(
+              'lantern:burnpick',
+              say('bot_lantern.burn_placeholder'),
+              kinds(all).map((c) => ({
+                label: label(c),
+                value: value(c),
+                description: say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
+                  rarity: rarityName(c.d.sticker.rarity),
+                  coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
+                }).slice(0, 100),
+                emoji: { name: '🔥' },
+              })),
+            ),
+          ]
+        : []),
+      ...(alts.length
+        ? [
+            menu(
+              'lantern:altpick',
+              say('bot_lantern.alt_placeholder'),
+              alts.map((s) => {
+                const alt = p.stickers[s.id].alt;
+                // Unlocked: switch to the other picture; else unlock it (asked first)
+                const to = alt === 'shown' ? 'hide' : alt === 'hidden' ? 'show' : 'unlock';
+                return {
+                  label: say(`bot_lantern.alt_opt_${to}`, { name: s.name }).slice(0, 100),
+                  value: `${s.id}:${to}`,
+                  description: say(`bot_lantern.alt_desc_${to}`, {
+                    copies: ALT_COST.copies,
+                    coins: ALT_COST.coins,
+                  }).slice(0, 100),
+                  emoji: { name: '🎨' },
+                };
+              }),
+            ),
+          ]
+        : []),
     ],
   };
 }
 
 const updateWith = (ctx, data) =>
   ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
+
+/** Whether the album offers 🎲 (spares to reroll or burn, or a sticker with alt art). */
+const sparesOffered = (p, stickers = STICKERS) =>
+  spares(p, stickers).length > 0 || stickers.some((s) => s.alt && p.stickers[s.id]);
+
+/**
+ * 🎨 A sticker's alt art chosen: switched to the other picture at once, or (not unlocked yet)
+ * shown and asked once more, with what it costs.
+ */
+async function pickAlt(ctx, { uid, site }) {
+  const [id, to] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
+  const sticker = STICKERS.find((s) => s.id === id && s.alt);
+  if (!sticker) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (to === 'show' || to === 'hide') {
+    const out = await showAlt({ uid, sticker: id, shown: to === 'show' });
+    const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+    const note =
+      out.result === 'ok'
+        ? say(to === 'show' ? 'bot_lantern.alt_now_shown' : 'bot_lantern.alt_now_hidden', {
+            name: sticker.name,
+          })
+        : say('bot_lantern.failed');
+    return updateWith(ctx, {
+      content: [note, next.content].join('\n\n'),
+      components: next.components,
+      embeds: [],
+    });
+  }
+  const p = await readPlayer(uid);
+  const got = p.stickers[id];
+  const copies = altSpares(got);
+  const ready = copies >= ALT_COST.copies && p.coins >= ALT_COST.coins;
+  const why = !got
+    ? say('bot_lantern.alt_not_yours')
+    : copies < ALT_COST.copies
+      ? say('bot_lantern.alt_need_copies', { copies: ALT_COST.copies, have: copies })
+      : p.coins < ALT_COST.coins
+        ? say('bot_lantern.alt_need_coins', { coins: ALT_COST.coins, have: p.coins })
+        : '';
+  return updateWith(ctx, {
+    content: [
+      say('bot_lantern.alt_confirm', {
+        name: sticker.name,
+        copies: ALT_COST.copies,
+        coins: ALT_COST.coins,
+      }),
+      why,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+    embeds: [
+      {
+        title: `🎨 ${sticker.name}`,
+        color: GOLD,
+        image: { url: `${site}/images/lantern/stickers/alt/${sticker.id}.webp` },
+      },
+    ],
+    components: [
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 1,
+            custom_id: `lantern:altok:${sticker.id}`,
+            emoji: { name: '🎨' },
+            label: say('bot_lantern.btn_alt_unlock'),
+            disabled: !ready,
+          },
+          { type: 2, style: 2, custom_id: 'lantern:spares', label: say('bot_lantern.btn_back') },
+        ],
+      },
+    ],
+  });
+}
+
+/** 🎨 Unlock: the alt art unlocked (and shown), and the choice again under it. */
+async function doUnlockAlt(ctx, { uid, name, id }) {
+  const out = await unlockAlt({ uid, name, sticker: id });
+  if (out.result === 'ok') await count(uid, 'alt');
+  const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+  const sticker = STICKERS.find((s) => s.id === id);
+  const note =
+    out.result === 'ok'
+      ? say('bot_lantern.alt_unlocked', { name: sticker.name, coins: out.coins })
+      : out.result === 'already'
+        ? say('bot_lantern.alt_already', { name: sticker?.name || id })
+        : out.result === 'poor'
+          ? say('bot_lantern.alt_need_coins', { coins: out.cost, have: out.coins })
+          : out.result === 'copies'
+            ? say('bot_lantern.alt_need_copies', {
+                copies: ALT_COST.copies,
+                have: altSpares((await readPlayer(uid)).stickers[id]),
+              })
+            : say('bot_lantern.failed');
+  return updateWith(ctx, {
+    content: [note, next.content].join('\n\n'),
+    components: next.components,
+    embeds: [],
+  });
+}
 
 /** Back from a burn's question: the spares' choice again, in place. */
 async function backToSpares(ctx, { uid }) {
@@ -1909,7 +2051,7 @@ async function showAlbum(
             },
           ],
           components: bookButtons(out.spread, out.total, {
-            reroll: spares(p).length > 0,
+            reroll: sparesOffered(p),
             owner: open ? uid : null,
           }),
         },
