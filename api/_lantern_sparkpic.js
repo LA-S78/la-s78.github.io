@@ -15,7 +15,13 @@ const SIZE = 540;
 export const LANTERN_COLORS = ['#c62828', '#ef6c00', '#fbc02d', '#2e7d32', '#1565c0'];
 export const LANTERN_EMOJI = ['🔴', '🟠', '🟡', '🟢', '🔵'];
 const FIRE = { x: SIZE / 2, y: 255 }; // where sparks leave the flames (the scenes' brazier)
-const LANTERN_Y = 50; // the lanterns' middle (their glass)
+// The painted lanterns (images/lantern/lamps/lamp-<col>.webp, _scripts/lantern_lamps.py):
+// LAMP_H tall from LAMP_TOP, their ring's middle 5.6% down and their glass's 66%
+const LAMP_H = 96;
+const LAMP_TOP = 4;
+const LAMP_W = Math.round((LAMP_H * 240) / 493);
+const LANTERN_Y = LAMP_TOP + Math.round(LAMP_H * 0.66); // the lanterns' middle (their glass)
+const RING_Y = LAMP_TOP + Math.round(LAMP_H * 0.056);
 const ROW_Y = [112, 155, 198, 240]; // row 0 (just under the lanterns) … row 3 (by the fire)
 const ROW_SPREAD = [1, 0.74, 0.48, 0.24]; // how far towards its lantern's column a row is
 const colX = (col) => Math.round((SIZE / COLS) * (col + 0.5));
@@ -26,35 +32,13 @@ export const sparkXY = (col, row) => ({
   y: ROW_Y[row],
 });
 
-/**
- * A hanging lantern (2026-12-18: players found the flat coloured boxes "off"): a ring, a domed
- * iron cap, a glass body in its colour lit from inside by a small flame, two frame bars and a
- * base. Drawn in a 40 × 60 box around its middle (the glass), so the sparks reach the glass;
- * the page draws the same lantern (js/lantern.js lanternSvg).
- */
-export const lanternShape = (color, id) => `
-  <circle cx="20" cy="4" r="3" fill="none" stroke="#2b1d12" stroke-width="2"/>
-  <path d="M11 16 L15 9 Q20 5.5 25 9 L29 16 Z" fill="#3a2716" stroke="#1d130a" stroke-width="1"/>
-  <rect x="8" y="15" width="24" height="4" rx="1.5" fill="#2b1d12"/>
-  <rect x="10.5" y="19" width="19" height="28" rx="3" fill="url(#${id})" stroke="#2b1d12" stroke-width="2"/>
-  <ellipse cx="20" cy="35" rx="3.6" ry="6.5" fill="#fff6c8" opacity="0.95"/>
-  <ellipse cx="20" cy="37" rx="1.8" ry="3.2" fill="#ffffff"/>
-  <path d="M15.5 19.5 V46.5 M24.5 19.5 V46.5" stroke="#2b1d12" stroke-width="1.3" opacity="0.8"/>
-  <rect x="8" y="46" width="24" height="4" rx="1.5" fill="#2b1d12"/>
-  <path d="M12 50 H28 L25 55 H15 Z" fill="#3a2716"/>
-  <defs><radialGradient id="${id}" cx="0.5" cy="0.58" r="0.7"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="${color}" stop-opacity="0.95"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>`;
+/** A lantern's coloured glow, behind its picture. */
+const glowSvg = (col) =>
+  `<circle cx="${colX(col)}" cy="${LANTERN_Y}" r="46" fill="url(#glow${col})"/>`;
 
-const lanternSvg = (col, color) => {
-  const x = colX(col);
-  const y = LANTERN_Y;
-  // The 40 × 60 drawing at 1.4×, its glass's middle (20, 33) on the lantern's place
-  return `<circle cx="${x}" cy="${y}" r="46" fill="url(#glow${col})"/>
-  <g transform="translate(${x - 20 * 1.4} ${y - 33 * 1.4}) scale(1.4)">${lanternShape(color, `glass${col}`)}</g>`;
-};
-
-/** The rope the lanterns hang from: tied to each lantern's ring, sagging between them. */
+/** The rope the lanterns hang from: through each lantern's ring, sagging between them. */
 const ropeSvg = () => {
-  const top = LANTERN_Y - 33 * 1.4 + 4 * 1.4 - 4;
+  const top = RING_Y;
   const xs = [0, ...Array.from({ length: COLS }, (_, i) => colX(i)), SIZE];
   const d = xs
     .slice(1)
@@ -72,28 +56,35 @@ const sparkSvg = ({ x, y }) => `
   <path d="M${x} ${y - 17} L${x + 3} ${y - 3} L${x + 17} ${y} L${x + 3} ${y + 3} L${x} ${y + 17} L${x - 3} ${y + 3} L${x - 17} ${y} L${x - 3} ${y - 3} z" fill="#fffbe6"/>
   <circle cx="${x}" cy="${y}" r="6" fill="#ffffff"/>`;
 
-/** The SVG drawn over the scene at a step (-1: lanterns only). */
+const svg = (body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}">${body}</svg>`;
+
+/** Under the lanterns: the dark band at the top, the rope and each lantern's glow. */
+export function underSvg() {
+  const glows = LANTERN_COLORS.map(
+    (c, i) =>
+      `<radialGradient id="glow${i}"><stop offset="0" stop-color="${c}" stop-opacity="0.75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`,
+  ).join('');
+  return svg(`<defs>${glows}
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="${SIZE}" height="${LANTERN_Y + 60}" fill="url(#band)"/>
+  ${ropeSvg()}
+  ${LANTERN_COLORS.map((c, i) => glowSvg(i)).join('')}`);
+}
+
+/** Over the lanterns: the sparks at a step (-1: none). */
 export function overlaySvg(seed, step, { steps, gone } = {}) {
   const grid = step >= 0 ? gridAt(seed, step, { steps, gone }) : [];
   const sparks = [];
   grid.forEach((cells, row) =>
     cells.forEach((on, col) => on && sparks.push(sparkSvg(sparkXY(col, row)))),
   );
-  const glows = LANTERN_COLORS.map(
-    (c, i) =>
-      `<radialGradient id="glow${i}"><stop offset="0" stop-color="${c}" stop-opacity="0.75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`,
-  ).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}">
-  <defs>${glows}
+  return svg(`<defs>
     <radialGradient id="shade"><stop offset="0.45" stop-color="#1a0d00" stop-opacity="0.6"/><stop offset="1" stop-color="#1a0d00" stop-opacity="0"/></radialGradient>
     <radialGradient id="spark"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.35" stop-color="#ffc23d" stop-opacity="0.9"/><stop offset="1" stop-color="#ff7a00" stop-opacity="0"/></radialGradient>
-    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect width="${SIZE}" height="${LANTERN_Y + 60}" fill="url(#band)"/>
-  ${ropeSvg()}
-  ${LANTERN_COLORS.map((c, i) => lanternSvg(i, c)).join('')}
-  ${sparks.join('')}
-</svg>`;
+  ${sparks.join('')}`);
 }
 
 // The scenes, fetched once per instance (they're the site's own pictures)
@@ -126,9 +117,42 @@ async function scene(site, theme) {
   return scenes.get(key);
 }
 
+/**
+ * The scene with the band, rope, glows and the five painted lanterns, as PNG: once per instance
+ * and theme (only the sparks change from frame to frame).
+ */
+const lit = new Map();
+async function litScene(site, theme) {
+  const key = `${site}|${theme}`;
+  if (!lit.has(key)) {
+    const lamps = await Promise.all(
+      LANTERN_COLORS.map(async (_, col) => {
+        const res = await fetch(`${site}/images/lantern/lamps/lamp-${col}.webp`, {
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!res.ok) throw new Error(`lamp ${res.status}`);
+        const input = await sharp(Buffer.from(await res.arrayBuffer()))
+          .resize({ width: LAMP_W, height: LAMP_H, fit: 'fill' })
+          .png()
+          .toBuffer();
+        return { input, left: colX(col) - Math.round(LAMP_W / 2), top: LAMP_TOP };
+      }),
+    );
+    const base = await scene(site, theme);
+    lit.set(
+      key,
+      await sharp(base)
+        .composite([{ input: Buffer.from(underSvg()) }, ...lamps])
+        .png()
+        .toBuffer(),
+    );
+  }
+  return lit.get(key);
+}
+
 /** A frame as WebP: the scene with the lanterns and the sparks at a step. */
 export async function drawSparkFrame({ site, theme, seed, step, steps, gone }) {
-  const base = await scene(site, theme);
+  const base = await litScene(site, theme);
   return sharp(base)
     .composite([{ input: Buffer.from(overlaySvg(seed, step, { steps, gone })) }])
     .webp({ quality: 80, effort: 0 }) // a fraction of the CPU (owner, 2026-12-18)

@@ -245,10 +245,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      stokes start them too since S4b.
    - It runs in the game's message: for 15 steps of 2 s the picture is the theme's roaring
      scene with five coloured lanterns across the top and sparks fanning out of the flames
-     towards them (since 2026-12-18 hanging lanterns on a rope: ring, domed cap, stained glass
-     lit by a small flame, base; one drawing, `lanternShape` in `api/_lantern_sparkpic.js`,
-     drawn the same on the page, where the drawing sways, the flame flares when a spark
-     arrives and the lantern swings when pressed; the button itself stays still), and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
+     towards them (since 2026-12-18 painted lanterns hanging on a rope, from Gemini's layers:
+     `images/lantern/lamps/lamp-<n>.webp`, built by `_scripts/lantern_lamps.py` from
+     `_art/lantern-lamp/`, the same pictures on the page, where they sway, blaze when a spark
+     arrives and swing when pressed; the button itself stays still), and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
      a new picture (a new file name). Then the beacon and its buttons come back. While a
      round runs nothing else redraws the message (stokes from the page, claims, 🔄, the
      5-minute check wait for it).
