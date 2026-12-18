@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Llama constante
   state_smoldering: Brasas humeantes
   state_cold: Cenizas frías
-  roaring_bonus: Probabilidad de brillante ×2
   oil: "{n}% de aceite"
   oil_label: Aceite
   burning_for: Ardiendo durante {time}
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: Es el turno de alguien más
   stoke_wait: Siguiente atizada {when}
   brazier_label: 'El brasero: {state}, {n}% de aceite. Toca para atizar.'
-  hint_shared: Una atizada cada {every}, compartido por todos · {chance}% probabilidad de obtención por atizada
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
-  fact_next_value_one: en {n} atizada
-  fact_next_value_other: en {n} atizadas
   fact_cold: Se enfría
   fact_last: Última atizada
   fact_last_value: "{name}, {when}"

@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Gleichmäßige Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
-  roaring_bonus: Shiny-Chance ×2
   oil: "{n}% Öl"
   oil_label: Öl
   burning_for: Brennt seit {time}
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: Jemand anderes ist dran
   stoke_wait: Nächstes Nachlegen {when}
   brazier_label: 'Das Kohlebecken: {state}, {n}% Öl. Tippen zum Nachlegen.'
-  hint_shared: Einmal nachlegen alle {every}, gemeinsam mit allen · {chance}% Drop-Chance pro Nachlegen
   fact_next: Nächste Stufe
   fact_next_top: Höchste Stufe
-  fact_next_value_one: in {n} Nachlegen
-  fact_next_value_other: in {n} Nachlegen
   fact_cold: Erkaltet
   fact_last: Zuletzt nachgelegt
   fact_last_value: "{name}, {when}"

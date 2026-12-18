@@ -2,28 +2,31 @@
 // Keep the Lantern Lit (owner, 2026-12-14; docs/LANTERN-PLAN.md): WLO keeps a beacon lit
 // together. Its rules, and its state in the store (Upstash Redis, as the planning board).
 //
-// The rules, as agreed with the owner (the shared cooldown: 2026-12-14, after L3):
-//   - One cooldown for everyone: after a stoke, nobody can stoke until it's over (1 minute at
-//     level 1, about ×1.1 a level, 15 minutes at level 30, the top; owner, 2026-12-16: it was
-//     4 hours, which reached the tree game's 13 minutes in days), and then the first to press
-//     gets it. Nobody stokes twice in a row: the next stoke must be someone else's. A cold
-//     beacon can be
-//     relit by anyone, at any time (else one player could leave it stuck).
-//   - The beacon has a level, raised by stokes: level n → n+1 takes 3 × (2n + 3) stokes, up to
-//     30 (×3 since 2026-12-16, so about a month to the top, as the tree's pace).
-//   - Its oil goes from full to cold in 20 cooldowns, and never in less than 12 hours (so it
-//     can last a night). A stoke adds 12% (a relight 40%), so a
-//     stoke every other cooldown still gains a little, and every cooldown fills it in ~9.
-//   - A sticker may also fall on its own: 30% at each 5-minute check while the fire burns
-//     (owner, 2026-12-16), if none is waiting.
-//   - A stoke may shake loose a sticker: 15%, rising with the cooldown (50% at a 4-hour one,
-//     which no level has now: rewards keep their old scale, so the same wait pays the same). One drop
-//     waits at a time; the first to claim it keeps it.
-//   - Shiny: 5%, or 10% while the oil is at 90% or more.
-//   - XP: stoking 5 to 40 (more as the cooldown grows), a relight 25 or a stoke's if more;
-//     stickers by rarity (Common 10 … Relic 165), Shiny ×2, a duplicate half.
+// The rules (the oil rules, owner, 2026-12-18: the climbing wait between stokes was throttling,
+// not fun; it's the oil that matters now):
+//   - One shared wait of a minute between stokes (anyone's), and nobody stokes twice in a row:
+//     the next stoke must be someone else's. A cold beacon can be relit by anyone, at any time.
+//   - The beacon's level is how long it has been kept lit: level 1 when lit, one more each
+//     hour, up to 30. It goes back to 1 when the fire goes cold (a streak; the best one is
+//     kept, `best`).
+//   - Its oil goes from full to cold in 3 hours at level 1, falling evenly (by the same factor
+//     each level) to 1½ hours at level 30: the longer the streak, the hungrier the fire. The
+//     burn is the level's as of the last stoke. A stoke adds 12% (a relight 40%).
+//   - Rewards: a player's stoke earns XP, coins and a chance of a sticker at most once every
+//     10 minutes (`rewardAt` in their hash); stokes between still add oil and count on the
+//     leaderboard. A relight is always rewarded.
+//   - A stoke that earns rewards may shake loose a sticker, by the oil before it: roaring (90%+)
+//     20%, steady (40%+) 12%, smouldering 5%, a relight none. One more falls on its own at
+//     each 5-minute check: 8% / 4% / 1%. The Wandering Trader's favour adds 5 points to both.
+//     One drop waits at a time; anyone may claim it (a player waiting to stoke too): first
+//     come, first served.
+//   - Shiny: 5% at level 1, half a point more each level, 15% from level 21 (plus the Hearth's
+//     Lucky Embers).
+//   - XP: a stoke 10, a relight 25; stickers by rarity (Common 10 … Relic 165), Shiny ×2, a
+//     duplicate half.
 //   - Players' levels: level n → n+1 takes 100 + 50 × (n − 1) XP.
-//   - Coins (step S3, owner, 2026-12-15): a stoke 2, a relight 3, a spark caught 3. Spent on
+//   - Coins (step S3, owner, 2026-12-15): a stoke 3 (one that earns rewards), a relight 4, a
+//     spark caught 4. Spent on
 //     a reroll (owner, 2026-12-15): one spare copy of its kind (two plain copies to trade a
 //     plain one, two Shiny to trade a Shiny: the last of each kind is kept, owner, 2026-12-17)
 //     and REROLL_COST[its rarity] coins
@@ -72,64 +75,57 @@ import {
 import { flameOf } from './_lantern_flames.js';
 
 const MIN = 60 * 1000;
-export const MAX_COOLDOWN = 15 * MIN;
-/** The wait that rewards are measured against (drops and stoke XP): the old 4-hour top. */
-const REWARD_SCALE = 4 * 60 * MIN;
-/** The shortest time from full to cold, however short the cooldown. */
-const MIN_BURN = 12 * 60 * MIN;
-/** Stokes per level, against the first rules (level n → n+1 took 2n + 3). */
-const LEVEL_PACE = 3;
+const HOUR = 60 * MIN;
+/** The shared wait between stokes (anyone's): a minute, whatever the level. */
+export const COOLDOWN = MIN;
+/** How often a player's stoke earns rewards (XP, coins, a drop's chance). */
+export const REWARD_EVERY = 10 * MIN;
+/** Full to cold at level 1 and at the top level. */
+const BURN_HOURS = { first: 3, top: 1.5 };
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
 const RARITY_WEIGHT = { common: 50, uncommon: 25, rare: 15, epic: 7, relic: 3 };
 const RARITY_XP = { common: 10, uncommon: 20, rare: 35, epic: 70, relic: 165 };
 export const STOKE_FUEL = 12;
 export const RELIGHT_FUEL = 40;
-const BURN_COOLDOWNS = 20;
 export const ROARING = 90;
-/** Coins earned (step S3): a stoke, a relight, a spark caught in a round. */
+export const STEADY = 40;
+/** Coins earned (step S3): a stoke (one that earns rewards), a relight, a spark caught in a round. */
 export const COINS = { stoke: 3, relight: 4, spark: 4 };
 /** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
 export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
-/** A rerolled sticker's chance of being Shiny (a drop's, with the beacon below roaring). */
+/** A rerolled sticker's chance of being Shiny (a drop's at level 1). */
 const REROLL_SHINY = 0.05;
 
-/** The beacon's top level (owner, 2026-12-14: was 15, where the cooldown stopped growing). */
+/** The beacon's top level: 30 hours kept lit. */
 export const MAX_LEVEL = 30;
 
-/**
- * The cooldown between stokes (anyone's) at a beacon level (ms): 1 minute at level 1, 15
- * minutes at level 30 (the top), growing by the same factor (~1.1) each level between.
- */
-export const cooldownMs = (level) =>
-  Math.round(
-    MIN * (MAX_COOLDOWN / MIN) ** ((Math.min(MAX_LEVEL, Math.max(1, level)) - 1) / (MAX_LEVEL - 1)),
-  );
+/** Hours from full to cold at a level: 3 at level 1, 1½ at level 30, the same factor between. */
+export const burnHours = (level) =>
+  BURN_HOURS.first *
+  (BURN_HOURS.top / BURN_HOURS.first) **
+    ((Math.min(MAX_LEVEL, Math.max(1, level)) - 1) / (MAX_LEVEL - 1));
 
-/** Oil lost per ms at a level: full to cold in 20 cooldowns, and in 12 hours at the least. */
-export const burnPerMs = (level) => 100 / Math.max(MIN_BURN, BURN_COOLDOWNS * cooldownMs(level));
+/** Oil lost per ms at a level. */
+export const burnPerMs = (level) => 100 / (burnHours(level) * HOUR);
 
-/** A beacon's burn (per ms): its level's, slowed by the Hearth's Oil Reserve as of its last stoke. */
+/** A beacon's burn (per ms): its level's as of its last stoke, slowed by the Oil Reserve. */
 export const burnOf = (b) => burnPerMs(b.level) * (1 - RESERVE_STEP * (Number(b.reserve) || 0));
 
-/** Stokes needed in all to reach a level (level n → n+1 takes 3 × (2n + 3)). */
-export const stokesFor = (level) =>
-  LEVEL_PACE * (Math.max(1, level) - 1) * (Math.max(1, level) + 3);
+/** The level after being lit this long (ms): 1, and one more each hour, up to MAX_LEVEL. */
+export const levelFor = (litMs) =>
+  Math.min(MAX_LEVEL, 1 + Math.floor(Math.max(0, Number(litMs) || 0) / HOUR));
 
-/** The beacon's level after this many stokes in all. */
-export function beaconLevel(stokes) {
-  let level = 1;
-  while (level < MAX_LEVEL && stokesFor(level + 1) <= stokes) level += 1;
-  return level;
-}
-
-/** How much of 4 hours this level's cooldown is (drops and stoke XP follow it). */
-const share = (level) => cooldownMs(level) / REWARD_SCALE;
-// Doubled for a day on 2026-12-16, then back (owner: "revert … back to 15%").
-export const dropChance = (level) => Math.max(0.15, 0.5 * share(level));
-export const stokeXp = (level) => Math.max(5, Math.round(40 * share(level)));
+/** A drop's chance on a stoke that earns rewards, by the oil before it (a relight: none). */
+export const dropChance = (fuel) =>
+  fuel <= 0 ? 0 : fuel >= ROARING ? 0.2 : fuel >= STEADY ? 0.12 : 0.05;
+/** A sticker's chance of falling on its own at a 5-minute check, by the oil. */
+export const wildChance = (fuel) =>
+  fuel <= 0 ? 0 : fuel >= ROARING ? 0.08 : fuel >= STEADY ? 0.04 : 0.01;
+/** A drop's chance of being Shiny at a beacon level: 5%, half a point a level, 15% at most. */
+export const shinyChance = (level) =>
+  Math.min(0.15, Math.round(50 + 5 * (Math.max(1, level) - 1)) / 1000);
+export const STOKE_XP = 10;
 export const RELIGHT_XP = 25;
-/** The chance of a sticker falling on its own at each 5-minute check (owner, 2026-12-16). */
-export const WILD_DROP = 0.3;
 
 /** XP for a sticker claimed: by rarity, Shiny ×2, a duplicate half. */
 export function stickerXp(rarity, { shiny = false, duplicate = false } = {}) {
@@ -159,6 +155,7 @@ export const newBeacon = () => ({
   stokes: 0,
   next: 0,
   litSince: null,
+  best: 0,
   last: null,
   drop: null,
   lastClaim: null,
@@ -174,6 +171,22 @@ export function fuelAt(b, now) {
 export function coldAt(b, now) {
   const fuel = fuelAt(b, now);
   return fuel > 0 ? now + fuel / burnOf(b) : null;
+}
+
+/** When the fire went (or goes) cold, as it burns since its last stoke, or null if never lit. */
+const coldTime = (b) => (b.fuel > 0 && b.at ? b.at + b.fuel / burnOf(b) : null);
+
+/** The beacon's level now: hours kept lit (1 when cold). */
+export function levelNow(b, now) {
+  if (fuelAt(b, now) <= 0 || !b.litSince) return 1;
+  return levelFor(now - b.litSince);
+}
+
+/** The best streak's level, this one's included (up to now, or to when it went cold). */
+export function bestLevel(b, now) {
+  const end = coldTime(b);
+  const reached = b.litSince && end ? levelFor(Math.min(now, end) - b.litSince) : 1;
+  return Math.max(Number(b.best) || 0, reached);
 }
 
 /** roaring (90%+), steady (40%+), smoldering, or cold. */
@@ -215,26 +228,38 @@ export function mayStoke(b0, uid, now) {
 
 /**
  * A stoke (pure): the beacon after it, and what happened. `rand` gives numbers in [0, 1) for
- * the drop, the sticker and Shiny, in that order. `stickers`: with today's rarities.
+ * the Bellows, the drop, the sticker and Shiny, in that order. `stickers`: with today's
+ * rarities. `rewardAt`: when this player's stokes earn rewards again (their hash's).
  */
 export function applyStoke(
   b0,
-  { now, uid = '', name, rand = Math.random, stickers = STICKERS, hearth = {}, flame = '' },
+  {
+    now,
+    uid = '',
+    name,
+    rand = Math.random,
+    stickers = STICKERS,
+    hearth = {},
+    flame = '',
+    rewardAt = 0,
+  },
 ) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   const before = fuelAt(b, now);
   const relit = before <= 0;
-  const levelBefore = b.level;
   // The Hearth's Bellows: a chance to flare, twice the oil (rolled only once they're built)
   const flared = !relit && hearth.bellows > 0 && rand() < BELLOWS_STEP * hearth.bellows;
   const fuel = relit ? RELIGHT_FUEL : Math.min(100, before + STOKE_FUEL * (flared ? 2 : 1));
-  const stokes = b.stokes + 1;
-  const level = beaconLevel(stokes);
+  const litSince = relit ? now : b.litSince || now;
+  const levelBefore = relit ? 1 : Number(b.level) || 1;
+  const level = levelFor(now - litSince);
+  // XP, coins and a drop's chance at most once every REWARD_EVERY per player; a relight always
+  const rewarded = relit || !(Number(rewardAt) > now);
   let drop = b.drop;
   let dropped = null;
   // The Wandering Trader's favour (the weekly goal reached) makes a drop likelier
-  if (!drop && rand() < dropChance(levelBefore) + (hearth.favour || 0)) {
-    drop = rollDrop({ rand, stickers, hearth, fuel, now });
+  if (rewarded && !drop && !relit && rand() < dropChance(before) + (hearth.favour || 0)) {
+    drop = rollDrop({ rand, stickers, hearth, level, now });
     dropped = drop;
   }
   return {
@@ -242,10 +267,13 @@ export function applyStoke(
       ...b,
       fuel,
       at: now,
+      // The level the burn follows until the next stoke
       level,
-      stokes,
-      next: now + cooldownMs(levelBefore),
-      litSince: relit ? now : b.litSince || now,
+      stokes: (Number(b.stokes) || 0) + 1,
+      next: now + COOLDOWN,
+      litSince,
+      // The best streak: a relight closes the last one
+      best: bestLevel(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
       last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
       drop,
@@ -257,23 +285,25 @@ export function applyStoke(
     fuel,
     added: Math.round(fuel - before),
     levelUp: level > levelBefore ? level : 0,
-    cooldown: cooldownMs(levelBefore),
-    xp: relit ? Math.max(RELIGHT_XP, stokeXp(levelBefore)) : stokeXp(levelBefore),
+    rewarded,
+    // When this player's stokes earn rewards again
+    rewardAt: rewarded ? now + REWARD_EVERY : Number(rewardAt),
+    xp: rewarded ? (relit ? RELIGHT_XP : STOKE_XP) : 0,
     dropped,
   };
 }
 
-/** A sticker falling: which one (by rarity odds), and Shiny (more while roaring, the Hearth's luck). */
-function rollDrop({ rand, stickers, hearth, fuel, now }) {
+/** A sticker falling: which one (by rarity odds), and Shiny (by the level, the Hearth's luck). */
+function rollDrop({ rand, stickers, hearth, level, now }) {
   const sticker = rollSticker(rand, stickers);
   const lucky = LUCKY_STEP * (hearth.lucky || 0);
-  const shiny = rand() < (fuel >= ROARING ? 0.1 : 0.05) + lucky;
+  const shiny = rand() < shinyChance(level) + lucky;
   return { sticker: sticker.id, rarity: sticker.rarity, shiny, at: now };
 }
 
 /**
- * A sticker falls on its own (owner, 2026-12-16): at each 5-minute check, a WILD_DROP chance
- * while the fire burns. Still one at a time: while one waits, the roll is wasted (on purpose).
+ * A sticker falls on its own (owner, 2026-12-16): at each 5-minute check, a chance by the oil
+ * (wildChance) while the fire burns. Still one at a time: while one waits, the roll is wasted (on purpose).
  * Pure: the beacon with its new drop, or null when nothing falls.
  */
 export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS, hearth = {} }) {
@@ -281,8 +311,8 @@ export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS
   if (b.drop) return null;
   const fuel = fuelAt(b, now);
   if (fuel <= 0) return null; // cold ash: nothing to flutter out of
-  if (!(rand() < WILD_DROP + (hearth.favour || 0))) return null;
-  return { ...b, drop: rollDrop({ rand, stickers, hearth, fuel, now }) };
+  if (!(rand() < wildChance(fuel) + (hearth.favour || 0))) return null;
+  return { ...b, drop: rollDrop({ rand, stickers, hearth, level: levelNow(b, now), now }) };
 }
 
 /** A claim (pure): the beacon without its drop, or null when there's none to claim. */
@@ -360,7 +390,6 @@ const parse = (raw) => {
 
 /** The beacon as stored (or a new one), with the raw text for a compare-and-set. */
 /** A beacon with the level its stokes reach (never 0). */
-const levelled = (b) => ({ ...b, level: beaconLevel(Number(b.stokes) || 0) });
 
 export async function readBeacon({ env = process.env } = {}) {
   const k = keys(env);
@@ -375,7 +404,7 @@ export async function readBeacon({ env = process.env } = {}) {
     raw: raw || '',
     // The level follows the stokes (since the slower pace of 2026-12-16, a stored level can
     // be above what its stokes reach now)
-    beacon: levelled({ ...newBeacon(), ...(parse(raw) || {}) }),
+    beacon: { ...newBeacon(), ...(parse(raw) || {}) },
     // The Hearth's levels (step S3b), for showing
     hearth: hearthNow(flatHash(hearth)),
   };
@@ -455,6 +484,8 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
+    // When their stokes earn rewards again (0: now)
+    rewardAt: Number(h.rewardAt) || 0,
   };
 }
 
@@ -651,12 +682,18 @@ export function beaconView(b, uid, now) {
     fuel,
     burn: fuel > 0 ? burnOf(b) : 0,
     state: beaconState(fuel),
-    level: b.level,
+    // The level now (hours kept lit), the best streak's, and when the next one comes
+    level: levelNow(b, now),
+    best: bestLevel(b, now),
+    levelUpAt:
+      fuel > 0 && b.litSince && levelNow(b, now) < MAX_LEVEL
+        ? b.litSince + levelNow(b, now) * HOUR
+        : null,
     stokes: b.stokes,
-    nextAt: b.level >= MAX_LEVEL ? null : stokesFor(b.level + 1),
-    levelAt: stokesFor(b.level),
-    cooldown: cooldownMs(b.level),
-    dropChance: dropChance(b.level),
+    cooldown: COOLDOWN,
+    rewardEvery: REWARD_EVERY,
+    dropChance: dropChance(fuel),
+    shinyChance: shinyChance(levelNow(b, now)),
     coldAt: coldAt(b, now),
     coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnOf(b),
     litSince: fuel > 0 ? b.litSince : null,
@@ -728,7 +765,7 @@ export async function stoke({
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
-        ['HMGET', k.player, 'boost', 'boostUntil', 'flame'],
+        ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt'],
       ],
       { env },
     );
@@ -742,6 +779,7 @@ export async function stoke({
       stickers: withRarities(rarity),
       hearth: hearthNow(flatHash(hearth), now),
       flame: mine?.[2],
+      rewardAt: mine?.[3],
     });
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
@@ -749,14 +787,14 @@ export async function stoke({
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
     await announceBeacon(out.beacon, { env, now });
-    const coins = out.relit ? COINS.relight : COINS.stoke;
+    const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
-    const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now);
+    const boost = out.rewarded ? boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now) : null;
     out.xp = boosted(out.xp, boost);
     const [xpTotal, , , coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
-        ['HSET', k.player, 'name', String(name).slice(0, 60)],
+        ['HSET', k.player, 'name', String(name).slice(0, 60), 'rewardAt', String(out.rewardAt)],
         ['HINCRBY', k.player, out.relit ? 'relights' : 'stokes', 1],
         ['HINCRBY', k.player, 'coins', coins],
         ...countCmds(lanternPrefix(env), uid, 'stokes', 1, now),
@@ -1114,13 +1152,14 @@ export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:liv
 /**
  * A test change: 'drop' / 'drop-shiny' (a sticker waits), 'cooldown' (the shared cooldown
  * ends, and anyone may stoke, the last stoker too), 'oil' (set to `value`%, 0 = cold),
- * 'level-up' / 'level-down', 'rarity' (today's rarities worked out again now), 'wipe' (`value`:
+ * 'level-up' / 'level-down' (an hour more or less kept lit), 'reward' (`uid`'s stokes earn
+ * rewards again at once), 'rarity' (today's rarities worked out again now), 'wipe' (`value`:
  * which part, as wipe()).
  * Plain saves: testing.
  */
 export async function testChange(
   what,
-  { value, env = process.env, now = Date.now(), fetchMembers } = {},
+  { value, uid = '', env = process.env, now = Date.now(), fetchMembers } = {},
 ) {
   if (!testAllowed(env)) throw new Error('Not on the live site');
   const k = keys(env);
@@ -1143,9 +1182,17 @@ export async function testChange(
     if (fuel > 0 && b.fuel <= 0) b.litSince = now;
     b.fuel = fuel;
   } else if (what === 'level-up' || what === 'level-down') {
-    const level = Math.max(1, Math.min(MAX_LEVEL, b.level + (what === 'level-up' ? 1 : -1)));
+    // An hour more (or less) kept lit; the burn follows the new level at once
+    if (b.fuel <= 0) Object.assign(b, { fuel: STOKE_FUEL, litSince: now }); // lit, level 1
+    const lit = levelNow({ ...b, at: now }, now);
+    const level = Math.max(1, Math.min(MAX_LEVEL, lit + (what === 'level-up' ? 1 : -1)));
+    b.litSince = now - (level - 1) * HOUR;
     b.level = level;
-    b.stokes = stokesFor(level);
+  } else if (what === 'reward') {
+    // The tester's own stokes earn rewards again at once
+    if (!uid) throw new Error('No player');
+    await store([['HDEL', keys(env, uid).player, 'rewardAt']], { env });
+    return {};
   } else throw new Error(`Unknown test: ${what}`);
   await store([['SET', k.beacon, JSON.stringify(b)]], { env });
   await announceBeacon(b, { env, now }); // a test drop shows on the open pages at once, too

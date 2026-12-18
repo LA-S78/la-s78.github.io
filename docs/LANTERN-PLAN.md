@@ -34,46 +34,47 @@ claiming earn **XP** towards a level.
   doesn't (below).
 - The mock-up's placeholder sticker ("Everyone's…") never goes live.
 
-## Rules (R1, owner, 2026-12-14)
+## Rules (the oil rules, owner, 2026-12-18)
 
-The first rules (L1) gave each player their own cooldown. After trying it, the owner chose **one
-cooldown for everyone**, and **never the same player twice in a row**: after a stoke, nobody
-stokes until the cooldown ends, and then it must be someone else. A cold beacon can be relit
-by anyone at any time, the last stoker too (otherwise one player alone could never restart
-it). The owner also chose **rarity from might** and **rank as the sticker's type** (below).
+The climbing wait between stokes (1 to 15 minutes by level) was dropped: "an artificial way to
+throttle usage more than a fun mechanic". The focus moves to the oil. One wait of a minute for
+everyone, never the same player twice in a row; the beacon's level is a **streak** (hours kept
+lit), and a long streak burns hungrier, so it levels out by itself. Step 2 adds events that
+threaten the oil (a gale, an oil thief), step 3 a caravan and damp wood (below, "Next").
+A cold beacon can be relit by anyone at any time, the last stoker too. Rarity from might and
+rank as type are unchanged (below). (The first rules, R1 of 2026-12-14, are in the git history
+of this file: a cooldown and burn growing with a level raised by stokes.)
 
 | | Rule | Why |
 |---|---|---|
-| A stoke | +12% oil; from cold, a relight gives +40% | Fewer stokes now (one per cooldown for all of WLO), so each counts for more |
-| The cooldown (shared) | 1 minute at beacon level 1, ×1.1 each level, 15 minutes at level 30 (the top level) | Close to the tree game players know (13 minutes after ten weeks). Was ×1.5 to 4 hours at level 15, then ×1.21 to 4 hours at level 30, which reached 13 minutes in about 2½ days (owner, 2026-12-16) |
-| Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player (owner) |
-| Oil burns down | full to cold in 12 hours (20 cooldowns if that's longer, which no level is now) | Lasts a night; with cooldowns this short, it was tied to the cooldown until 2026-12-16 and went cold in 20 minutes at level 1 |
-| Beacon level | level *n* → *n*+1 takes 3 × (2*n*+3) stokes (15, 21, 27…), up to level 30 | Level 15 after 756 stokes, level 30 after 2,871; with steady play about 5 minutes a stoke after a week, 9 after two, 14 after a month (owner, 2026-12-16: was 2*n*+3) |
-| Drop chance | 50% a stoke at a 4-hour cooldown, less while cooldowns are shorter (in proportion), never under 15%: with today's cooldowns (15 minutes at most), 15% | Kept on the 4-hour scale when the cooldowns were shortened, so the same wait pays the same; doubled for a day on 2026-12-16, then back (owner: "revert the sticker drop chance from stoking back to 15%") |
-| Stickers falling on their own | 30% at each 5-minute check while the fire burns, if none is waiting (owner, 2026-12-16) | Something to come back for between stokes; unclaimed, the next ones are lost on purpose |
-| Waiting drops | one at a time; it waits until someone claims it | First to grab wins |
-| Rarity | from might, worked out once a day (below) | Owner |
-| Rarity odds | Common 50%, Uncommon 25%, Rare 15%, Epic 7%, Relic 3% (over the rarities the set has) | As in the mock-up |
-| Shiny | 5%, or 10% while the oil is 90% or more | A reason to keep it roaring |
-| XP for stoking | 40 at a 4-hour cooldown, less while cooldowns are shorter (in proportion), at least 5 (today's cooldowns: 5); relight from cold at least 25 | Fewer stokes, so each is worth more |
+| A stoke | +12% oil; from cold, a relight gives +40% | |
+| The wait (shared) | 1 minute after anyone's stoke, at every level | The oil is the game now, not the wait |
+| Not twice in a row | the next stoke must be someone else's, unless the beacon has gone cold | It takes the alliance, not one player |
+| Beacon level | hours kept lit: level 1 when lit, one more each hour, up to 30; back to 1 when it goes cold. The best streak is kept and shown | Rewards keeping the streak going; it can't grow for ever |
+| Oil burns down | full to cold in 3 hours at level 1, falling by the same factor each level to 1½ hours at level 30 (the level as of the last stoke) | A long streak needs more care; a quiet night lets it go cold, which is fine (owner) |
+| Rewards | a player's stoke earns XP, coins and a drop's chance at most once every 10 minutes; stokes between add oil and count on the leaderboard. A relight is always rewarded | With a 1-minute wait, the limit is per player instead |
+| Drop chance (a rewarded stoke) | by the oil before it: roaring (90%+) 20%, steady (40%+) 12%, smouldering 5%, a relight none | Oil level drives drops: keep it high |
+| Stickers falling on their own | at each 5-minute check while it burns: 8% / 4% / 1% by the same bands, if none is waiting | Something to come back for |
+| The trader's favour | +5 points on both | The weekly goal's reward |
+| Waiting drops | one at a time; anyone may claim it, a player waiting to stoke too: first come, first served | Competition (owner) |
+| Shiny | by the beacon's level: 5% at level 1, half a point more each level, 15% from level 21; plus the Hearth's Lucky Embers | The streak drives Shiny, the oil drives drops: one each, not both (owner) |
+| XP for stoking | 10 a rewarded stoke; 25 a relight | |
 | XP for stickers | Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | By the rarity the sticker fell with |
-| Levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly |
+| Coins | 3 a rewarded stoke, 4 a relight, 4 a spark caught | |
+| Player levels | each level needs 50 XP more than the last (100, 150, 200…) | Early levels come quickly |
 
-**How much effort it takes.** A stoke adds 12% and the beacon loses about 8% an hour (full to
-cold in 12 hours). About one stoke an hour and a half holds it steady; more keeps it roaring.
-Nobody for 12 hours: cold, and the next stoke relights it at 40%. (Until 2026-12-16 it lost 5% a
-cooldown, so it went cold in 20 cooldowns.) Since one player can't stoke twice in a row, at least two are needed to keep it going.
+| Level | Full to cold | Oil lost an hour | Shiny |
+|---|---|---|---|
+| 1 | 3 h | 33% | 5% |
+| 5 | 2.7 h | 37% | 7% |
+| 10 | 2.4 h | 41% | 9.5% |
+| 15 | 2.1 h | 46% | 12% |
+| 21 | 1.9 h | 54% | 15% |
+| 30 (top) | 1.5 h | 67% | 15% |
 
-| Level | Cooldown | Full to cold | Stokes to reach it | Drop chance | Stoke XP |
-|---|---|---|---|---|---|
-| 1 | 1 min | 20 min | 0 | 15% | 5 |
-| 5 | 2 min | 42 min | 32 | 15% | 5 |
-| 10 | 5.5 min | 1.8 h | 117 | 15% | 5 |
-| 15 | 14 min | 4.7 h | 252 | 15% | 5 |
-| 20 | 36 min | 12 h | 437 | 15% | 6 |
-| 25 | 1.6 h | 31 h | 672 | 19% | 16 |
-| 28 | 2.7 h | 55 h | 837 | 34% | 27 |
-| 30 (top) | 4 h | 80 h | 957 | 50% | 40 |
+**How much effort it takes.** At level 1 about three stokes an hour hold it steady; at level 30
+about six. Two players are needed at the least (not twice in a row). The wipe for the new rules:
+the test site starts fresh; live gets a "beacon reborn" wipe when they go live.
 
 ### Rarity from might, rank as type
 
@@ -88,10 +89,6 @@ cooldown, so it went cold in 20 cooldowns.) Since one player can't stoke twice i
 - **Rank is the sticker's type** (R5, R4, R3…), taken from the game with the rarities each day (the set file's is the fallback): the page's sort switch (by type or by rarity)
   and the Discord book come in R2/R3.
 
-Levels after 15 change nothing but the number: a record of WLO's effort.
-
-The beacon doesn't lose levels when it goes cold (friendlier); losing one could be added later
-for more tension.
 
 The oil isn't burned by a timer running somewhere: like the planning board's turns, it's worked
 out from the time of the last stoke whenever someone looks. No scheduled job is needed.
@@ -336,6 +333,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`). In the shop
    (`lantern:shopflame`; on the page `lantern-flame`). Next: frames and album covers (they can
    join the trader's rotation), then alt art with burning spare copies for coins.
+   **The oil rules (owner, 2026-12-18; events, step 1):** the rules above. The page shows the
+   level, when the next one comes, the best streak, the drop and Shiny chances now and when the
+   player's next rewarded stoke is; Discord's message shows "Level 7 · lit 7 hours · best 12"
+   and the stoke's reply says when rewards come again. Test panel: "My rewards now". Next,
+   step 2: events that threaten the oil (a gale, an oil thief), solved in different ways; step
+   3: a caravan (also when cold) and damp wood. Events only while lit, except the caravan.
 
 ## What the owner provides
 

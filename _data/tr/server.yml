@@ -362,10 +362,7 @@ bot_map:
   season_2: 2. Sezon
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Seviye {level} ({n} stoke, {next} için) · her {every} bir stoke
-  level_short_top: Seviye {level}, zirve · her {every} bir stoke
   last_cold: "**{name}** {when} stoke yaptı · {cold} sönecek"
-  roaring_short: iki kat Parlak şansı!
   title: Feneri Yanık Tut · [{tag}]
   status_ready: Stoke için hazır!
   status_busy_at: 'Yanıyor: bir sonraki stoke {at} ({when}) zamanında açılır.'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} saat"
   stoked: "🔥 Feneri besledin: %{fuel} yağ (+%{added}). +{xp} XP."
   relit: "🔥 Feneri yeniden yaktın: %{fuel} yağ. +{xp} XP."
-  beacon_up_shared: "🎉 Fener {level}. seviyeye ulaştı: bir sonraki stoke {every} sonra açılacak ve daha uzun süre yanacak."
   you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan al."
   next_stoke_shared_at: 'Bir sonraki stoke {at} ({when}) zamanında başkası için açılacak: sırayı devret!'
   wait_cooldown_at: "⏳ Fener yakın zamanda beslendi. Bir sonraki stoke {at} ({when}) zamanında açılır."

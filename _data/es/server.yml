@@ -362,10 +362,7 @@ bot_map:
   season_2: Temporada 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Nivel {level} ({n} toques para {next}) · un toque cada {every}
-  level_short_top: Nivel {level}, al máximo · un toque cada {every}
   last_cold: "**{name}** tocó {when} · se enfría {cold}"
-  roaring_short: "¡doble probabilidad de Brillante!"
   title: Mantén la Linterna Encendida · [{tag}]
   status_ready: "¡Listo para ser alimentado!"
   status_busy_at: 'Ardiendo: el siguiente toque se abre a las {at} ({when}).'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} horas"
   stoked: "🔥 Alimentaste la baliza: {fuel}% de petróleo (+{added}%). +{xp} XP."
   relit: "🔥 Volviste a encender la baliza: {fuel}% de petróleo. +{xp} XP."
-  beacon_up_shared: "🎉 La baliza alcanzó el nivel {level}: el siguiente toque se abre después de {every}, y arde durante más tiempo."
   you_dropped: "✨ ¡Cayó un adhesivo! Reclámalo antes de que alguien más lo haga."
   next_stoke_shared_at: 'El siguiente toque se abre a las {at} ({when}), para alguien más: ¡pasa la antorcha!'
   wait_cooldown_at: "⏳ La baliza se alimentó recientemente. El siguiente toque se abre a las {at} ({when})."

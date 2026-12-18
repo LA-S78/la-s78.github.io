@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Flamme stable
   state_smoldering: Braises fumantes
   state_cold: Cendres froides
-  roaring_bonus: Chances d'éclat ×2
   oil: "{n}% d'huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: C'est au tour de quelqu'un d'autre
   stoke_wait: Prochaine alimentation {when}
   brazier_label: 'Le brasero : {state}, {n}% d''huile. Appuyez pour alimenter.'
-  hint_shared: Une alimentation toutes les {every}, partagée par tous · {chance}% de chance de drop par alimentation
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
-  fact_next_value_one: dans {n} alimentation
-  fact_next_value_other: dans {n} alimentations
   fact_cold: Devient froid
   fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"

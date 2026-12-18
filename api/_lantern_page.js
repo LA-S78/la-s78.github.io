@@ -385,7 +385,7 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const out = await testChange(what, { value: req.body?.value });
+      const out = await testChange(what, { value: req.body?.value, uid });
       await refreshDiscord(req);
       return answer({ result: { test: what, ...out } }, true);
     }

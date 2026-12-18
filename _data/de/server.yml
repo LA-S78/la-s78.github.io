@@ -362,10 +362,7 @@ bot_map:
   season_2: Saison 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Level {level} ({n} Schürvorgänge bis {next}) · ein Schürvorgang alle {every}
-  level_short_top: Level {level}, das Maximum · ein Schürvorgang alle {every}
   last_cold: "**{name}** hat {when} geschürt · erlischt {cold}"
-  roaring_short: doppelte Shiny-Chance!
   title: Haltet die Laterne am Brennen · [{tag}]
   status_ready: Bereit zum Schüren!
   status_busy_at: 'Brennt: Der nächste Schürvorgang ist ab {at} ({when}) möglich.'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} Stunden"
   stoked: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
   relit: "🔥 Du hast das Leuchtfeuer wieder entfacht: {fuel}% Öl. +{xp} XP."
-  beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: Der nächste Schürvorgang ist nach {every} möglich und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
   next_stoke_shared_at: 'Der nächste Schürvorgang ist ab {at} ({when}) für jemand anderen möglich: Gib die Fackel weiter!'
   wait_cooldown_at: "⏳ Das Leuchtfeuer wurde kürzlich geschürt. Der nächste Schürvorgang ist ab {at} ({when}) möglich."
