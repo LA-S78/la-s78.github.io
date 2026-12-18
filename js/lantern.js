@@ -170,6 +170,7 @@ function tick() {
   });
   $('ln-state').textContent = t(`state_${now}`);
   $('ln-bonus').hidden = now !== 'roaring';
+  drawNext(b, fuel);
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
@@ -217,16 +218,22 @@ function draw() {
     set: d.set.name,
     level: b.level,
   });
-  // At the top level (30) there's no next one
-  $('ln-next').textContent =
-    b.nextAt == null ? t('fact_next_top') : tn('fact_next_value', b.nextAt - b.stokes);
+  $('ln-best').textContent = t('fact_best_value', { level: b.best || 1 });
   $('ln-last').textContent = b.last
     ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
     : '—';
-  $('ln-hint').textContent = t('hint_shared', {
-    every: length(b.cooldown),
-    chance: Math.round((b.dropChance + favourNow()) * 1000) / 10,
-  });
+  const pct = (x) => Math.round(x * 1000) / 10;
+  const rewardAt = d.me?.rewardAt > serverNow() ? d.me.rewardAt : 0;
+  $('ln-hint').textContent = [
+    t('hint_oil', {
+      every: length(b.rewardEvery),
+      chance: pct(b.dropChance ? b.dropChance + favourNow() : 0),
+      shiny: pct(b.shinyChance + luckyNow()),
+    }),
+    rewardAt ? t('hint_reward_wait', { when: relative(rewardAt) }) : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
   // A waiting sticker
   const drop = $('ln-drop');
   const had = !drop.hidden;
@@ -474,6 +481,18 @@ function drawShop() {
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
+/** The Hearth's Lucky Embers: added to a drop's Shiny chance. */
+function luckyNow() {
+  const u = state.data?.shop?.hearth?.find((x) => x.id === 'lucky');
+  return u ? u.step * (u.level || 0) : 0;
+}
+
+/** When the beacon reaches its next level (an hour kept lit each), or the top, or cold. */
+function drawNext(b, fuel) {
+  $('ln-next').textContent =
+    fuel <= 0 ? '—' : b.levelUpAt ? relative(b.levelUpAt) : t('fact_next_top');
+}
+
 function favourNow() {
   const g = state.data?.shop?.trader?.goal;
   return g?.favourUntil > serverNow() ? g.favour : 0;
@@ -932,7 +951,11 @@ async function act(action) {
         if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
         say(
           [
-            r.relit ? t('you_relit', { xp: r.xp }) : t('you_stoked', { n: r.added, xp: r.xp }),
+            r.relit
+              ? t('you_relit', { xp: r.xp })
+              : r.rewarded
+                ? t('you_stoked', { n: r.added, xp: r.xp })
+                : t('you_stoked_quiet', { n: r.added, when: relative(r.rewardAt) }),
             r.flared ? t('flared') : '',
             r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
             r.coins ? tn('coins_gained', r.coins) : '',

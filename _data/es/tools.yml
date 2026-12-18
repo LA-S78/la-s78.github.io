@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Llama estable
   state_smoldering: Brasas ardientes
   state_cold: Cenizas frías
-  roaring_bonus: Probabilidades de brillante ×2
   oil: "{n}% de aceite"
   oil_label: Aceite
   burning_for: Ardiendo por {time}
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: El turno de alguien más
   stoke_wait: Siguiente avivada {when}
   brazier_label: 'El brasero: {state}, {n}% de aceite. Toca para avivar.'
-  hint_shared: Una avivada cada {every}, compartido por todos · {chance}% de probabilidad de obtención por avivada
   fact_next: Siguiente nivel
   fact_next_top: Nivel máximo
-  fact_next_value_one: en {n} avivada
-  fact_next_value_other: en {n} avivadas
   fact_cold: Se enfría
   fact_last: Última avivada
   fact_last_value: "{name}, {when}"

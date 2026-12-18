@@ -362,10 +362,7 @@ bot_map:
   season_2: Saison 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Niveau {level} ({n} stokes pour {next}) · un stoke toutes les {every}
-  level_short_top: Niveau {level}, au sommet · un stoke toutes les {every}
   last_cold: "**{name}** a stoke {when} · refroidit {cold}"
-  roaring_short: chances de brillant doublées !
   title: Maintenir la Lanterne Allumée · [{tag}]
   status_ready: Prêt à être stoked !
   status_busy_at: 'En brûle : le prochain stoke est possible à {at} ({when}).'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} heures"
   stoked: "🔥 Vous avez stoked la balise : {fuel}% huile (+{added}%). +{xp} XP."
   relit: "🔥 Vous avez rallumé la balise : {fuel}% huile. +{xp} XP."
-  beacon_up_shared: "🎉 La balise a atteint le niveau {level} : le prochain stoke est possible après {every}, et elle brûle plus longtemps."
   you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
   next_stoke_shared_at: 'Le prochain stoke est possible à {at} ({when}), pour quelqu''un d''autre : passez le flambeau !'
   wait_cooldown_at: "⏳ La balise a été stoked récemment. Le prochain stoke est possible à {at} ({when})."

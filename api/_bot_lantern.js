@@ -60,14 +60,15 @@ import {
   startRound,
 } from './_lantern_round.js';
 import {
-  MAX_LEVEL,
   RARITIES,
   ROARING,
   beaconState,
   burnOf,
   claim,
   coldAt,
-  cooldownMs,
+  bestLevel,
+  levelNow,
+  shinyChance,
   currentStickers,
   dropRarity,
   duplicates,
@@ -91,7 +92,6 @@ import {
   readiness,
   saveShown,
   savePost,
-  stokesFor,
   stoke,
   wipe,
   dailyCopy,
@@ -166,15 +166,15 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
     n: Math.round(fuel),
   });
   const lines = [
-    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_short')}` : head,
-    b.level >= MAX_LEVEL
-      ? say('bot_lantern.level_short_top', { level: b.level, every: duration(cooldownMs(b.level)) })
-      : say('bot_lantern.level_short', {
-          level: b.level,
-          n: stokesFor(b.level + 1) - b.stokes,
-          next: b.level + 1,
-          every: duration(cooldownMs(b.level)),
-        }),
+    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_drops')}` : head,
+    // The streak: hours kept lit, and the best one (owner, 2026-12-18)
+    fuel > 0 && b.litSince
+      ? say('bot_lantern.level_lit', {
+          level: levelNow(b, now),
+          lit: duration(now - b.litSince),
+          best: bestLevel(b, now),
+        })
+      : say('bot_lantern.level_cold', { best: bestLevel(b, now) }),
   ];
   if (cold && b.last)
     lines.push(
@@ -505,17 +505,21 @@ async function doStoke(ctx, { uid, name, site }) {
   }
   await count(uid, 'stoke');
   const lines = [
-    say(out.relit ? 'bot_lantern.relit' : 'bot_lantern.stoked', {
-      fuel: Math.round(out.fuel),
-      added: out.added,
-      xp: out.xp,
-    }),
+    say(
+      out.relit
+        ? 'bot_lantern.relit'
+        : out.rewarded
+          ? 'bot_lantern.stoked'
+          : 'bot_lantern.stoked_quiet',
+      { fuel: Math.round(out.fuel), added: out.added, xp: out.xp },
+    ),
   ];
   if (out.levelUp) {
     lines.push(
-      say('bot_lantern.beacon_up_shared', {
+      say('bot_lantern.beacon_up_lit', {
         level: out.levelUp,
-        every: duration(cooldownMs(out.levelUp)),
+        lit: duration(Date.now() - out.beacon.litSince),
+        pct: Math.round(shinyChance(out.levelUp) * 1000) / 10,
       }),
     );
   }
@@ -524,9 +528,15 @@ async function doStoke(ctx, { uid, name, site }) {
   lines.push(
     say('bot_lantern.next_stoke_shared_at', { when: ts(out.next), at: ts(out.next, 'T') }),
   );
-  if (out.boost) lines.push(boostLine(out.boost));
-  lines.push(levelLine(out.xpTotal, out.xp));
-  lines.push(say('bot_lantern.coins_gained', { coins: out.coins, total: out.coinsTotal }));
+  if (out.rewarded) {
+    if (out.boost) lines.push(boostLine(out.boost));
+    lines.push(levelLine(out.xpTotal, out.xp));
+    lines.push(say('bot_lantern.coins_gained', { coins: out.coins, total: out.coinsTotal }));
+  }
+  // When this player's stokes earn rewards again
+  lines.push(
+    say('bot_lantern.rewards_again_at', { when: ts(out.rewardAt), at: ts(out.rewardAt, 'T') }),
+  );
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
   const waitUntil = getWaitUntil();

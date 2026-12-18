@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Sabit alev
   state_smoldering: Közlenen korlar
   state_cold: Soğuk kül
-  roaring_bonus: Parlak eşya şansı ×2
   oil: "%{n} yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: Sıra başkasında
   stoke_wait: Bir sonraki besleme {when}
   brazier_label: 'Mangal: {state}, %{n} yağ. Beslemek için dokun.'
-  hint_shared: Her {every} sürede bir herkes tarafından paylaşılan besleme · Besleme başına {chance}% düşme şansı
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
-  fact_next_value_one: "{n} beslemede"
-  fact_next_value_other: "{n} beslemede"
   fact_cold: Soğur
   fact_last: Son besleyen
   fact_last_value: "{name}, {when}"

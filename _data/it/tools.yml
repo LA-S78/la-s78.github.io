@@ -2082,7 +2082,6 @@ lantern:
   state_steady: Fiamma costante
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
-  roaring_bonus: Probabilità Shiny ×2
   oil: "{n}% olio"
   oil_label: Olio
   burning_for: Acceso da {time}
@@ -2093,11 +2092,8 @@ lantern:
   stoke_others: Turno di qualcun altro
   stoke_wait: Prossima alimentazione {when}
   brazier_label: 'Il braciere: {state}, {n}% olio. Tocca per alimentare.'
-  hint_shared: Un'alimentazione ogni {every}, condivisa da tutti · {chance}% probabilità di rilascio ad ogni alimentazione
   fact_next: Prossimo livello
   fact_next_top: Livello massimo
-  fact_next_value_one: tra {n} alimentazione
-  fact_next_value_other: tra {n} alimentazioni
   fact_cold: Si raffredda
   fact_last: Ultima alimentazione
   fact_last_value: "{name}, {when}"

@@ -2101,7 +2101,6 @@ lantern:
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодная зола
-  roaring_bonus: Шанс блеска ×2
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит уже {time}
@@ -2112,12 +2111,9 @@ lantern:
   stoke_others: Очередь другого игрока
   stoke_wait: Следующая подпитка {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
-  hint_shared: Одна подпитка каждые {every}, общая для всех · {chance}% шанс выпадения при подпитке
   fact_next: Следующий уровень
   fact_next_top: Максимальный уровень
-  fact_next_value_one: через {n} подпитку
   fact_next_value_few: через {n} подпитки
-  fact_next_value_other: через {n} подпиток
   fact_cold: Остывает
   fact_last: Последняя подпитка
   fact_last_value: "{name}, {when}"

@@ -362,10 +362,7 @@ bot_map:
   season_2: 2. Sezon
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Seviye {level} ({n} yakıt ile {next}) · her {every} bir yakıt
-  level_short_top: Seviye {level}, zirve · her {every} bir yakıt
   last_cold: "**{name}** {when} yakıt verdi · {cold} soğuyacak"
-  roaring_short: iki kat Parlak şansı!
   title: Feneri Yanık Tut · [{tag}]
   status_ready: Yakılmaya hazır!
   status_busy_at: 'Yanıyor: bir sonraki yakıt {at} ({when}) zamanında açılıyor.'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} saat"
   stoked: "🔥 İşareti ateşlediniz: {fuel}% yağ (+{added}%). +{xp} TP."
   relit: "🔥 İşareti yeniden yaktınız: {fuel}% yağ. +{xp} TP."
-  beacon_up_shared: "🎉 İşaret {level} seviyesine ulaştı: bir sonraki yakıt {every} süresinden sonra açılacak ve daha uzun süre yanacak."
   you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan önce alın."
   next_stoke_shared_at: 'Bir sonraki yakıt {at} ({when}) zamanında başkası için açılacak: meşaleyi devredin!'
   wait_cooldown_at: "⏳ İşaret yakın zamanda ateşlendi. Bir sonraki yakıt {at} ({when}) zamanında açılıyor."

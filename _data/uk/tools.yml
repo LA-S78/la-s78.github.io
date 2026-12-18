@@ -2101,7 +2101,6 @@ lantern:
   state_steady: Стабільне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
-  roaring_bonus: Шанс отримати блискучий ×2
   oil: "{n}% оливи"
   oil_label: Олива
   burning_for: Горить протягом {time}
@@ -2112,12 +2111,9 @@ lantern:
   stoke_others: Черга когось іншого
   stoke_wait: Наступне підкидання {when}
   brazier_label: 'Жарівня: {state}, {n}% оливи. Торкніться, щоб підкинути.'
-  hint_shared: Одне підкидання кожні {every}, спільне для всіх · {chance}% шанс випадіння за підкидання
   fact_next: Наступний рівень
   fact_next_top: Максимальний рівень
-  fact_next_value_one: через {n} підкидання
   fact_next_value_few: через {n} підкидання
-  fact_next_value_other: через {n} підкидань
   fact_cold: Остигає
   fact_last: Останнє підкидання
   fact_last_value: "{name}, {when}"

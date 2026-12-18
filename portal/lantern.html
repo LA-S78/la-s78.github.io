@@ -71,7 +71,7 @@ strings: [lantern]
 
       <div class="ln-state-row">
         <span class="ln-badge" id="ln-state"></span>
-        <span class="ln-bonus" id="ln-bonus" hidden>{% include ui-icon.html name="sparkles" %}{{ "lantern.roaring_bonus" | t }}</span>
+        <span class="ln-bonus" id="ln-bonus" hidden>{% include ui-icon.html name="sparkles" %}{{ "lantern.roaring_drops" | t }}</span>
       </div>
       <div class="ln-fuel">
         <div class="ln-fuel-meta">
@@ -90,6 +90,7 @@ strings: [lantern]
 
       <dl class="ln-facts">
         <div><dt>{{ "lantern.fact_next" | t }}</dt><dd id="ln-next"></dd></div>
+        <div><dt>{{ "lantern.fact_best" | t }}</dt><dd id="ln-best"></dd></div>
         <div><dt>{{ "lantern.fact_cold" | t }}</dt><dd id="ln-cold"></dd></div>
         <div><dt>{{ "lantern.fact_last" | t }}</dt><dd id="ln-last"></dd></div>
       </dl>
@@ -127,6 +128,7 @@ strings: [lantern]
         <div class="ln-test-row">
           <button type="button" class="btn" data-test="level-down">{{ "lantern.test_level_down" | t }}</button>
           <button type="button" class="btn" data-test="level-up">{{ "lantern.test_level_up" | t }}</button>
+          <button type="button" class="btn" data-test="reward">{{ "lantern.test_reward" | t }}</button>
           <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="beacon">{{ "lantern.test_wipe_beacon" | t }}</button>
           <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="xp">{{ "lantern.test_wipe_xp" | t }}</button>
           <button type="button" class="btn ln-test-wipe" data-test="wipe" data-value="stickers">{{ "lantern.test_wipe_stickers" | t }}</button>

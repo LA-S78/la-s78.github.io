@@ -362,10 +362,7 @@ bot_map:
   season_2: Saison 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Level {level} ({n} stokes bis {next}) · ein stoke alle {every}
-  level_short_top: Level {level}, das Maximum · ein stoke alle {every}
   last_cold: "**{name}** hat {when} gestokt · wird kalt {cold}"
-  roaring_short: doppelte Shiny-Chancen!
   title: Halte die Laterne brennend · [{tag}]
   status_ready: Bereit, gestokt zu werden!
   status_busy_at: 'Brennt: der nächste stoke ist um {at} ({when}) möglich.'
@@ -392,7 +389,6 @@ bot_lantern:
   hours_other: "{count} Stunden"
   stoked: "🔥 Du hast das Signalfeuer gestokt: {fuel}% Öl (+{added}%). +{xp} XP."
   relit: "🔥 Du hast das Signalfeuer neu entzündet: {fuel}% Öl. +{xp} XP."
-  beacon_up_shared: "🎉 Das Signalfeuer erreichte Level {level}: der nächste stoke ist nach {every} möglich und es brennt länger."
   you_dropped: "✨ Ein Sticker ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
   next_stoke_shared_at: 'Der nächste stoke ist um {at} ({when}) für jemand anderen möglich: gib die Fackel weiter!'
   wait_cooldown_at: "⏳ Das Signalfeuer wurde kürzlich gestokt. Der nächste stoke ist um {at} ({when}) möglich."

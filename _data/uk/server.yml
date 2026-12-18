@@ -363,10 +363,7 @@ bot_map:
   season_2: Сезон 2
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
-  level_short: Рівень {level} ({n} підкидань до {next}) · підкидання кожні {every}
-  level_short_top: Рівень {level}, вищий · підкидання кожні {every}
   last_cold: "**{name}** підкинув {when} · охолоне {cold}"
-  roaring_short: подвійні шанси на Блискучий!
   title: Підтримуйте Ліхтар · [{tag}]
   status_ready: Готово до підкидання!
   status_busy_at: 'Горить: наступне підкидання відкрито о {at} ({when}).'
@@ -395,7 +392,6 @@ bot_lantern:
   hours_other: "{count} годин"
   stoked: "🔥 Ви підкинули паливо до маяка: {fuel}% олії (+{added}%). +{xp} XP."
   relit: "🔥 Ви запалили маяк: {fuel}% олії. +{xp} XP."
-  beacon_up_shared: "🎉 Маяк досяг рівня {level}: наступне підкидання відкрито через {every}, і він горить довше."
   you_dropped: "✨ Наклейка випала! Заберіть її, поки не зробив хтось інший."
   next_stoke_shared_at: 'Наступне підкидання відкрито о {at} ({when}) для іншого гравця: передайте естафету!'
   wait_cooldown_at: "⏳ Маяк нещодавно підживлювали. Наступне підкидання відкрито о {at} ({when})."

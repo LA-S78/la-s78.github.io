@@ -33,7 +33,13 @@ There are two places to test:
 - [ ] A **Shiny Magtasil or Simba** (drop a Shiny until one comes, or ask Claude to give you
       one): opened in the album, her roses / his spell move; a plain copy, and any other
       Shiny, show the still picture.
-- [ ] **Beacon level +1** a few times: the cooldown and the drop chance under the button grow.
+- [ ] **Beacon level +1** a few times (an hour more kept lit each): the ribbon's level, "Next
+      level" and the Shiny chance in the line under the button go up; the oil burns faster.
+- [ ] **The oil rules:** stoke (+10 XP and coins), let someone else stoke, stoke again within 10
+      minutes: oil only, "No rewards this time", and the line under the button says when your
+      next rewarded stoke is (**My rewards now** in the panel clears it). The drop chance follows
+      the oil (**Oil 95%**: 20% and "Best drop odds"; **Oil 30%**: 5%). Let it go cold: level 1,
+      the best streak kept. In Discord the message reads "Level n · lit … · best n".
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
