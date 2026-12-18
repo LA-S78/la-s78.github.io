@@ -2091,3 +2091,175 @@
   background: radial-gradient(circle at 50% 65%, var(--hot) 0%, var(--warm) 45%, var(--dim) 100%);
   box-shadow: 0 0 8px var(--warm);
 }
+
+/* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
+   up behind a ragged glowing edge (two copies of its picture under moving masks, made in
+   js/lantern.js), embers rise and the coins pop up; then it comes back, one copy fewer. */
+.ln-inspect-art.is-burning > :not(.ln-burn-fx) {
+  visibility: hidden;
+}
+.ln-burn-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ln-burn-copy {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--burn-keep) 0 22% / 100% 300% no-repeat;
+  mask: var(--burn-keep) 0 22% / 100% 300% no-repeat;
+  animation:
+    ln-burn-up 1.7s linear 0.1s forwards,
+    ln-char 1.7s ease-in 0.1s forwards;
+}
+/* The glowing edge: fire colours under the moving edge, cut to the sticker's shape */
+.ln-burn-glow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 3px #ffb03a) drop-shadow(0 0 8px rgba(255, 90, 10, 0.8));
+}
+.ln-burn-edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #ff4d00, #ff9a1f 45%, #ffe08a);
+  -webkit-mask:
+    var(--burn-edge) 0 22% / 100% 300% no-repeat,
+    var(--burn-pic, linear-gradient(#000, #000)) center / contain no-repeat;
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--burn-edge) 0 22% / 100% 300% no-repeat,
+    var(--burn-pic, linear-gradient(#000, #000)) center / contain no-repeat;
+  mask-composite: intersect;
+  animation: ln-burn-up2 1.7s linear 0.1s forwards;
+}
+.ln-burn-edge.is-char {
+  background: #2b1607;
+  -webkit-mask-image: var(--burn-char), var(--burn-pic, linear-gradient(#000, #000));
+  mask-image: var(--burn-char), var(--burn-pic, linear-gradient(#000, #000));
+}
+@keyframes ln-burn-up2 {
+  from {
+    -webkit-mask-position:
+      0 22%,
+      center;
+    mask-position:
+      0 22%,
+      center;
+  }
+  to {
+    -webkit-mask-position:
+      0 78%,
+      center;
+    mask-position:
+      0 78%,
+      center;
+  }
+}
+@keyframes ln-burn-up {
+  from {
+    -webkit-mask-position: 0 22%;
+    mask-position: 0 22%;
+  }
+  to {
+    -webkit-mask-position: 0 78%;
+    mask-position: 0 78%;
+  }
+}
+@keyframes ln-char {
+  to {
+    filter: sepia(0.8) brightness(0.55) contrast(1.15);
+  }
+}
+.ln-burn-ember {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--at);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow:
+    0 0 6px 2px rgba(255, 140, 40, 0.85),
+    0 0 12px 4px rgba(255, 90, 20, 0.35);
+  opacity: 0;
+  animation: ln-ember-rise 0.9s ease-out var(--delay) forwards;
+}
+@keyframes ln-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(var(--rise) * -1)) scale(0.4);
+  }
+}
+.ln-burn-coins {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(36, 21, 8, 0.78);
+  color: #ffe2a3;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 0 14px rgba(255, 150, 50, 0.55);
+  opacity: 0;
+  transform: translate(-50%, 0);
+  animation: ln-coins-pop 0.9s ease-out 1.25s forwards;
+}
+.ln-burn-coins .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--ln-brass);
+}
+@keyframes ln-coins-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+}
+/* Still motion: the copy fades and the coins show */
+.ln-burn-fx.is-still .ln-burn-copy {
+  -webkit-mask: none;
+  mask: none;
+  animation: ln-burn-fade 0.5s ease-out forwards;
+}
+.ln-burn-fx.is-still .ln-burn-coins {
+  animation: none;
+  opacity: 1;
+}
+@keyframes ln-burn-fade {
+  to {
+    opacity: 0;
+  }
+}
+.ln-inspect-art.is-back > * {
+  animation: ln-burn-back 0.6s ease-out;
+}
+@keyframes ln-burn-back {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-inspect-art.is-back > * {
+    animation: none;
+  }
+}

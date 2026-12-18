@@ -551,6 +551,22 @@ original picture the sticker was made from, as it was sent), **regular** (what p
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
 `images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
+**New stickers** on Steward Tools (Stewards only) makes a sticker from a player's raw picture.
+Pick the picture and check the two previews (on the album's colour and on dark). If the
+picture has a solid background, the card takes it away (the slider sets how much of the
+background colour goes) and adds a white outline; untick either if the picture already has
+them. Then give the sticker's name (the id follows it and never changes), who it is (a WLO
+player with their exact in-game name and rank, a guest with their alliance's tag and, only
+if they're on another server, its number, or "Odds & ends"), a rarity (players' rarity and
+rank follow the game from the next day; an odds-and-ends sticker keeps its rarity) and, if you
+know it, the player's ID (kept private, never on the site). **Send for approval**: it waits in
+the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
+stickers join the game with the next site update: ask Claude to "add the approved stickers"
+(`python3 _scripts/add_stickers.py` reads the approved list from the live site, writes the
+pictures and adds the lines). Once that update is live, the list shows them as **In the
+game**; **Clear from the list** then frees the store. The approved list (names and pictures,
+never player IDs) can be read by anyone who knows its address, so a sticker is public from
+its approval rather than from the update.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the

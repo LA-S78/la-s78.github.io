@@ -3,6 +3,7 @@
 // to approve. Requires a login pass (api/_tokens.js), checks size and shape, and limits
 // R4/R5 to a few proposals per day.
 // Also hosts: alliance pictures (api/_alliance_images.js; /alliance-images/* via vercel.json)
+// and new stickers from Steward Tools (api/_lantern_new.js: ?new_sticker=, type lantern_sticker*)
 // and the game's frames and portraits (/game-art/*, api/_game_art.js). See docs/API-MAP.md.
 import { sendForm } from './_discord_send.js';
 import { verifySessionToken } from './_tokens.js';
@@ -85,6 +86,18 @@ async function respond(req, res) {
       console.error('Alliance images failed:', err);
       return res.status(500).json({ error: say('api_alliance_images.failed') });
     }
+  }
+
+  // New stickers from Steward Tools (api/_lantern_new.js), loaded only when asked for
+  if (
+    (req.method === 'GET' && req.query?.new_sticker) ||
+    (req.method === 'POST' && String(req.body?.type || '').startsWith('lantern_sticker'))
+  ) {
+    const { handleNewSticker } = await import('./_lantern_new.js');
+    return handleNewSticker(req, res, {
+      verify: (token) => verifySessionToken(token, process.env.DISCORD_BOT_TOKEN),
+      isSteward,
+    });
   }
 
   if (req.method !== 'POST') {

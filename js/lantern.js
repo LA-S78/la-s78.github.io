@@ -958,12 +958,111 @@ async function doBurn(btn) {
     'ln-inspect-toast',
   );
   if (!out) return;
-  inspect(id); // the copies as they are now
-  if (out.result !== 'ok')
+  if (out.result !== 'ok') {
+    inspect(id); // the copies as they are now
     return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+  }
+  await burnFx(out.gained);
+  if (!$('ln-inspect').open) return;
+  inspect(id);
+  const art = $('ln-inspect-art');
+  art.classList.add('is-back');
+  setTimeout(() => art.classList.remove('is-back'), 700);
   const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
   say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
 }
+
+/**
+ * The burn (owner, 2026-12-18: "the burn animation"): the sticker chars and burns away from the
+ * bottom up behind a ragged, glowing edge, embers rise and the coins pop up; then the sticker
+ * comes back (one copy fewer). Drawn from the sticker's own picture, so every sticker, Shiny
+ * and alt art burns without art of its own. Still motion: a short fade. Resolves when done.
+ */
+const BURN_MS = 2300;
+const burnMask = (stops) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>${stops
+      .map(([at, a]) => `<stop offset='${at}' stop-opacity='${a}'/>`)
+      .join(
+        '',
+      )}</linearGradient><filter id='f' filterUnits='userSpaceOnUse' x='-20' y='-20' width='140' height='340'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='7'/><feDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect x='-20' y='-20' width='140' height='340' fill='url(#g)' filter='url(#f)'/></svg>`,
+  )}")`;
+// What's left above the edge, and the glowing edge itself (the same edge: the masks move together)
+const BURN_KEEP = burnMask([
+  [0.493, 1],
+  [0.503, 0],
+]);
+// Scorched just above the flames
+const BURN_CHAR = burnMask([
+  [0.44, 0],
+  [0.478, 0.85],
+  [0.492, 0.85],
+  [0.497, 0],
+]);
+const BURN_EDGE = burnMask([
+  [0.47, 0],
+  [0.488, 1],
+  [0.503, 1],
+  [0.512, 0],
+]);
+function burnFx(coins) {
+  const art = $('ln-inspect-art');
+  const still = stillMotion();
+  const fx = document.createElement('div');
+  fx.className = `ln-burn-fx${still ? ' is-still' : ''}`;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--burn-keep', BURN_KEEP);
+  fx.style.setProperty('--burn-edge', BURN_EDGE);
+  fx.style.setProperty('--burn-char', BURN_CHAR);
+  const layer = (name) => {
+    const el = document.createElement('div');
+    el.className = name;
+    el.innerHTML = art.innerHTML;
+    return el;
+  };
+  fx.append(layer('ln-burn-copy'));
+  if (!still) {
+    // The edge: fire colours cut to the sticker's shape (its picture as a second mask)
+    const pic = art.querySelector('img')?.getAttribute('src');
+    const glow = document.createElement('div');
+    glow.className = 'ln-burn-glow';
+    const edge = document.createElement('div');
+    edge.className = 'ln-burn-edge';
+    const char = document.createElement('div');
+    char.className = 'ln-burn-edge is-char';
+    if (pic) fx.style.setProperty('--burn-pic', `url("${pic}")`);
+    glow.append(edge);
+    fx.append(char, glow);
+    // Embers leave the edge as it climbs: the later, the higher they start
+    for (let i = 0; i < 22; i++) {
+      const e = document.createElement('i');
+      e.className = 'ln-burn-ember';
+      const when = 0.1 + Math.random() * 0.8;
+      e.style.cssText = `--x:${8 + Math.random() * 84}%;--at:${Math.round(when * 90)}%;--delay:${Math.round(150 + when * 1600)}ms;--drift:${Math.round(Math.random() * 50 - 25)}px;--rise:${Math.round(50 + Math.random() * 70)}px;--size:${(2 + Math.random() * 3).toFixed(1)}px`;
+      fx.append(e);
+    }
+  }
+  const pop = document.createElement('span');
+  pop.className = 'ln-burn-coins';
+  pop.innerHTML = `${ic('coins')}<span>+${esc(String(coins))}</span>`;
+  fx.append(pop);
+  $('ln-reroll')
+    .querySelectorAll('button')
+    .forEach((b) => (b.disabled = true));
+  art.classList.add('is-burning');
+  art.append(fx);
+  return new Promise((done) =>
+    setTimeout(
+      () => {
+        art.classList.remove('is-burning');
+        fx.remove();
+        done();
+      },
+      still ? 700 : BURN_MS,
+    ),
+  );
+}
+
 /**
  * Alt art in the sticker's view (owner, 2026-12-18): a look at it and the price while it's
  * locked (spare copies and coins, press twice), or which picture the album shows once it's
