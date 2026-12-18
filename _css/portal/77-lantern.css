@@ -2314,55 +2314,64 @@
 .ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
   position: relative;
 }
-/* The Burning Tome: the album drawn in the book's picture, cut at its parchment's edges
-   (1235 × 800: the pages from x 152 to 1077, y 90 to 671), so the flames frame the pages and
-   never run under the stickers or words; the corners kept, the sides repeated down a long
-   album (stretched, they'd streak). Side by side, the spine is the picture's (x 536 to 684:
-   16% of the pages' width, kept clear); on a phone, where the pages stack, the flames frame
-   one long page. */
+/* The Burning Tome: the album is as tall as its stickers, so the book is three pictures
+   (_scripts/lantern_tome.py, from Gemini's top, middle and bottom, 2576 px wide): the top and
+   the bottom, and the middle repeated a whole number of times between them (blended to join
+   without a line, whatever the count). Every size is a share of the book's width (as padding
+   and margins in % are): the top and bottom 805 px tall, their parchment from 206 down and to
+   524 down, so the pages start and end inside it; the pages from x 300 to 2207, the spine
+   between them 17% of that. On a phone, where the pages stack, a one-page book (1940 wide). */
 .ln-app[data-ln-cover='fire'] .ln-cover {
-  padding: 0;
-  border: solid transparent;
-  border-width: 26px 34px 32px;
+  box-sizing: border-box;
+  /* At least the top and the bottom */
+  aspect-ratio: 2576 / 1610;
+  padding: 31.25% 0;
+  border: 0;
   border-radius: 6px;
-  border-image: url('/images/lantern/looks/cover-fire.webp') 90 158 129 152 / 26px 34px 32px
-    stretch round;
-  background: none;
-}
-/* Plain parchment for the pages (the picture's own, repeated, would show seams), and the
-   picture's spine (cover-fire-spine.webp: x 530 to 690) repeated down the middle */
-.ln-app[data-ln-cover='fire'] .ln-spread {
-  column-gap: 16%;
-  border-radius: 0;
   background:
-    url('/images/lantern/looks/cover-fire-spine.webp') center top / 17.3% auto repeat-y,
-    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #e6d6b2 68%, #d8c497 100%);
-  box-shadow: inset 0 0 26px rgba(120, 50, 10, 0.3);
+    url('/images/lantern/looks/cover-fire-top.webp') center top / 100% auto no-repeat border-box,
+    url('/images/lantern/looks/cover-fire-bot.webp') center bottom / 100% auto no-repeat
+      border-box,
+    url('/images/lantern/looks/cover-fire-mid.webp') center top / 100% auto no-repeat round
+      content-box content-box;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread {
+  margin: -23.25% 14.3% -20.35% 11.65%;
+  column-gap: 17%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 .ln-app[data-ln-cover='fire'] .ln-spread::after {
   display: none;
 }
 .ln-app[data-ln-cover='fire'] .ln-page:first-child {
-  padding-right: 10px;
+  padding-right: 6px;
 }
 .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
-  padding-left: 10px;
+  padding-left: 6px;
 }
 @media (max-width: 640px) {
   .ln-app[data-ln-cover='fire'] .ln-cover {
-    border-width: 20px 22px 24px;
-    border-image: url('/images/lantern/looks/cover-fire.webp') 90 158 129 152 / 20px 22px 24px
-      stretch round;
+    aspect-ratio: 1940 / 1610;
+    padding: 41.5% 0;
+    background:
+      url('/images/lantern/looks/cover-fire-page-top.webp') center top / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-bot.webp') center bottom / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-mid.webp') center top / 100% auto no-repeat
+        round content-box content-box;
   }
   .ln-app[data-ln-cover='fire'] .ln-spread {
+    margin: -30.9% 15.5% -27%;
     column-gap: 0;
-    background: radial-gradient(circle at 25% 30%, #f1e3c4 0%, #e6d6b2 68%, #d8c497 100%);
   }
   .ln-app[data-ln-cover='fire'] .ln-page:first-child {
-    padding-right: 12px;
+    padding-right: 8px;
   }
   .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
-    padding-left: 12px;
+    padding-left: 8px;
   }
 }
 
