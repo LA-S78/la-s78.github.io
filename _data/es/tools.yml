@@ -1894,41 +1894,43 @@ sticker_check:
   rarity_relic: Reliquia
 sticker_new:
   title: Nuevos stickers
-  help: 'Crea un sticker a partir de una foto sin editar de un jugador: elige la foto, comprueba la vista previa, indica quién es y envíala. Un administrador la aprueba y los stickers aprobados se incorporan al juego con la siguiente actualización del sitio. Solo los administradores ven esto.'
-  raw: Foto original (PNG, WebP o JPEG)
+  help: 'Crea un sticker a partir de una imagen original del jugador: elige la imagen, comprueba la vista previa, indica quién es y envíalo. Un Steward lo aprueba y los stickers aprobados se añaden al juego con la siguiente actualización del sitio. Solo los Stewards pueden ver esto.'
+  raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
   preview_dark: En modo oscuro
   remove_bg: Eliminar fondo
   tolerance: Cantidad de color de fondo a eliminar
   outline: Añadir borde blanco
   made_size: 'El sticker: {w} × {h} px antes de ajustar a 480.'
-  solid_warning: 'La imagen tiene un fondo sólido: elimínalo o el sticker será un cuadrado.'
+  solid_warning: 'La imagen tiene un fondo sólido: elimínalo o el sticker quedará cuadrado.'
   empty: 'No queda nada de la imagen: elimina menos fondo.'
-  bad_type: Ese tipo de imagen no es compatible con la herramienta (PNG, WebP o JPEG).
+  bad_type: Ese tipo de archivo no puede ser leído por la herramienta (PNG, WebP o JPEG).
   name: Nombre en el sticker
-  id: Id del sticker (letras y números; nunca cambia)
+  id: Id del sticker (letras y dígitos; no cambia)
   kind: Quién es
   kind_member: Un jugador de WLO
   kind_guest: Un invitado de otra alianza
-  kind_extra: Varios (no es un jugador)
-  kind_member_note: El rango y la rareza seguirán al jugador en el juego a partir del día siguiente; esto es solo un comienzo.
-  kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si es de otro servidor.
-  kind_extra_note: 'No es un jugador: su rareza permanece como la elegida aquí.'
+  kind_extra: Otros (no es jugador)
+  kind_member_note: El rango y la rareza seguirán al jugador en el juego a partir del día siguiente; esto es solo un inicio.
+  kind_guest_note: Un invitado tiene sus propias páginas en el álbum. Añade su servidor solo si pertenece a otro.
+  kind_extra_note: 'No es un jugador: su rareza permanece la elegida aquí.'
   player: Nombre en el juego (exacto)
   rank: Rango
   alliance: Etiqueta de su alianza
   server: Su servidor (solo si es otro)
   rarity: Rareza
-  pid: ID de jugador (opcional, se mantiene privado)
+  pid: ID de jugador (opcional, privado)
   send: Enviar para aprobación
-  sending: Enviando…
-  sent: "{name} ha sido enviado. Espera la aprobación de un administrador a continuación."
+  sending: Enviando...
+  sent: "{name} fue enviado. Espera la aprobación de un Steward a continuación."
   too_big: La imagen es demasiado grande para enviarla. Guárdala con menor tamaño e inténtalo de nuevo.
   list_title: Stickers enviados
-  loading: Cargando…
-  failed: 'No se pudo cargar la lista: {error}'
+  download_approved: Descargar aprobados ({n})
+  downloaded: Guardado como {file}. Envía el archivo a Claude en la próxima actualización.
+  loading: Cargando...
+  failed: 'La lista no pudo cargarse: {error}'
   none: No hay stickers en espera.
-  has_id: ID de jugador guardada
+  has_id: ID de jugador guardado
   sent_by: Enviado por {name}, {date}
   approved_by: aprobado por {name}
   status_waiting: Esperando aprobación
@@ -1937,20 +1939,20 @@ sticker_new:
   approve: Aprobar
   reject: Rechazar
   withdraw: Retirar
-  clear: Limpiar de la lista
+  clear: Eliminar de la lista
   press_again: Presionar de nuevo
-  error_name: Ponle un nombre al sticker.
-  error_id: La id debe tener entre 2 y 24 letras o números.
-  error_taken: Ya existe un sticker con esa id. Cambia la id.
+  error_name: Pon un nombre al sticker.
+  error_id: El id debe tener entre 2 y 24 letras o dígitos.
+  error_taken: Ya existe un sticker con ese id. Cambia el id.
   error_player: Indica el nombre del jugador en el juego.
   error_alliance: Indica la etiqueta de la alianza del invitado.
   error_server: El servidor debe ser un número.
-  error_pid: La ID de jugador solo debe contener números.
+  error_pid: El ID de jugador solo debe contener dígitos.
   error_picture: No se pudieron leer las imágenes. Prueba con otro archivo.
   error_opaque: El sticker no tiene fondo transparente. Primero elimina el fondo.
   error_gone: Ese sticker ya no está en la lista.
-  error_stewards_only: Solo los administradores pueden hacer esto.
-  error_login: Inicia sesión de nuevo e inténtalo otra vez.
+  error_stewards_only: Solo los Stewards pueden hacer esto.
+  error_login: Inicia sesión de nuevo e inténtalo una vez más.
   error_failed: Algo salió mal. Inténtalo de nuevo.
 lantern_engage:
   title: Participación en la linterna
