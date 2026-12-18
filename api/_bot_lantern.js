@@ -4,7 +4,8 @@
 //
 //   - The game's message: the beacon (its picture, oil, level, who stoked last, when it goes
 //     cold) with Stoke, Claim (while a sticker waits) and My album. Posted with /fire in
-//     its channel; posting again moves it down (the old one is removed) and pins it. It's in
+//     its channel; posting again moves it down (the old one is removed) and pins it. When an
+//     event begins it moves down by itself (bumpPost), unless it's the newest already. It's in
 //     English, as every shared post.
 //   - Each press answers privately (only the presser sees it, in their language): what the
 //     stoke did and the XP, the sticker claimed, or the album. The message is then edited in
@@ -518,8 +519,10 @@ export async function checkLanternPost({
     !eventView(beacon, null, at)?.on
   )
     return { shown, ...dropped };
-  if (!dryRun) await refreshPost(site, env);
-  return { shown: now, was: shown, edited: !dryRun, ...dropped };
+  // A new event: the message moves down to be the newest, so it's noticed
+  const moved = !dryRun && fell?.event ? await bumpPost(site, env) : false;
+  if (!dryRun && !fell?.event) await refreshPost(site, env);
+  return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */
@@ -2131,21 +2134,32 @@ async function doCatch(ctx, { uid, name, customId }) {
 
 /** Posts the game's message in this channel, removes the old one, pins the new one. */
 async function postHere(ctx, site) {
-  const channel = ctx.interaction.channel_id;
-  const token = process.env.DISCORD_BOT_TOKEN;
-  const auth = { Authorization: `Bot ${token}` };
+  const out = await postAnew(ctx.interaction.channel_id, site);
+  if (!out.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
+  return sendEphemeralMessage(
+    ctx.res,
+    say('bot_lantern.posted', { pinned: out.pinned ? say('bot_lantern.posted_pinned') : '' }),
+  );
+}
+
+/**
+ * The game's message posted anew at the bottom of `channel`, the old one removed and the new
+ * one pinned. Returns { ok, message, pinned }.
+ */
+async function postAnew(channel, site, env = process.env) {
+  const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
   const now = Date.now();
   const [{ beacon, hearth }, theme, last] = await Promise.all([
-    readBeacon(),
-    readTheme({ now }),
-    lastRound(),
+    readBeacon({ env }),
+    readTheme({ env, now }),
+    lastRound({ env }),
   ]);
   const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth, last));
-  if (!sent.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
+  if (!sent.ok) return { ok: false };
   const message = (await sent.json()).id;
-  const old = await readPost();
-  await savePost({ channel, message, at: Date.now() });
-  await saveShown(shownAs(beacon, now, theme.id));
+  const old = await readPost({ env });
+  await savePost({ channel, message, at: Date.now() }, { env });
+  await saveShown(shownAs(beacon, now, theme.id), { env });
   if (old?.channel && old?.message && old.message !== message) {
     await fetch(`${API}/channels/${old.channel}/messages/${old.message}`, {
       method: 'DELETE',
@@ -2158,10 +2172,36 @@ async function postHere(ctx, site) {
     headers: auth,
     signal: AbortSignal.timeout(3000),
   }).catch(() => null);
-  return sendEphemeralMessage(
-    ctx.res,
-    say('bot_lantern.posted', { pinned: pinned?.ok ? say('bot_lantern.posted_pinned') : '' }),
-  );
+  return { ok: true, message, pinned: Boolean(pinned?.ok) };
+}
+
+/**
+ * An event has begun (owner, 2026-12-18: "the Discord command should probably be moved to be
+ * the most recent message, otherwise it can trigger without anyone realising"): the game's
+ * message moves down to be the channel's newest, so the channel shows something new. Only
+ * edited when it's the newest already, or while a spark round has it (the round restores it).
+ * Returns whether it moved.
+ */
+export async function bumpPost(site, env = process.env) {
+  const post = await readPost({ env });
+  if (!post?.channel || !post?.message) return false;
+  if (await roundRunning({ env })) return false;
+  const channel = await fetch(`${API}/channels/${post.channel}`, {
+    headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
+    signal: AbortSignal.timeout(3000),
+  })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  if (channel?.last_message_id === post.message) {
+    await refreshPost(site, env);
+    return false;
+  }
+  const out = await postAnew(post.channel, site, env).catch((err) => {
+    console.error('Lantern: the message could not be moved:', err.message);
+    return { ok: false };
+  });
+  if (!out.ok) await refreshPost(site, env); // at least shown where it is
+  return out.ok;
 }
 
 // --- /stickers [user] [hidden] and /fire-stats [hidden] (owner, 2026-12-16) ---

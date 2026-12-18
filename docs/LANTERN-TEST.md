@@ -50,6 +50,10 @@ There are two places to test:
       message's picture shows snow blowing across the beacon, then the thief peeking or caught
       beside it (the first time each mix shows it may take a second or two to appear); back to
       the plain picture when a gale is over or the thief got away.
+- [ ] **An event moves the message (live, Discord):** when an event begins at a 5-minute check
+      with other messages below the game's, it's posted anew at the bottom (still pinned, the
+      old one gone). If it was the newest already, it's only edited. (Test panel events don't
+      move it.)
 - [ ] **Caravan and damp wood:** test panel **A caravan now** (it works on a cold beacon too):
       🪙 Chip in 10 (n/60), with too few coins "That takes 10 coins". At 60 the barrel goes in
       (+40%); on a cold beacon it's lit again at 40% back at the level it had when it went cold.
