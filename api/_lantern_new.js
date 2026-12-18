@@ -1,0 +1,262 @@
+// api/_lantern_new.js
+// New stickers from Steward Tools (owner, 2026-12-18: "the sticker-creator tool"; Stewards
+// only, the raw picture only, and approved stickers wait for the next update). A Steward sends
+// a player's raw picture with the sticker's name and who it is; the page makes the sticker
+// from it (cut-out, outline, trimmed, about 480 px) and this keeps both, re-saved as webp. A
+// Steward approves or rejects it. Approved ones wait in a queue with everything the update
+// needs; `_scripts/add_stickers.py` reads that queue and adds them to the game
+// (api/_lantern_stickers.js and images/lantern/stickers/), and the card marks them added.
+//
+// Reached through api/proposal.js (the free plan's 12 functions):
+//   POST type 'lantern_sticker'          a Steward sends one     { meta…, raw, sticker }
+//   POST type 'lantern_sticker_review'   approve or reject       { id, approve }
+//   POST type 'lantern_sticker_remove'   take one off the list   { id }
+//   GET  ?new_sticker=list               the list (Stewards)
+//   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
+//   GET  ?new_sticker=approved           the approved queue, for the update (anyone: names
+//                                        and pictures only, never a player ID)
+//
+// Store (the lantern's prefix, api/_lantern.js): `new` a set of ids; `new:<id>` a hash:
+// `meta` (JSON), `pid` (the player's in-game ID, optional, private: written to `uids` on
+// approval, never sent anywhere), `raw` and `sticker` (base64 webp).
+
+import { store } from './_map_session.js';
+import { lanternPrefix, RARITIES } from './_lantern.js';
+import { STICKERS } from './_lantern_stickers.js';
+
+const KINDS = ['member', 'guest', 'extra'];
+const RANKS = ['R1', 'R2', 'R3', 'R4', 'R5'];
+// The largest upload (a data: URL's picture) and what's kept after re-saving
+export const MAX_UPLOAD = 3_000_000;
+const RAW_SIDE = 1600; // the raw's longest side, at most
+const STICKER_SIDE = 480; // the sticker fits in 480 × 480, like the others
+
+/** An id from a name: lower case letters and digits ("Mama Kajmanova" → "mamakajmanova"). */
+export const stickerIdOf = (name) =>
+  String(name || '')
+    .normalize('NFKD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 24);
+
+const clean = (v, max) =>
+  String(v ?? '')
+    .replace(/[\u0000-\u001f<>]/g, '')
+    .trim()
+    .slice(0, max);
+
+/** The sticker's details, checked: { meta } or { error: code }. */
+export function checkMeta(body) {
+  const kind = KINDS.includes(body?.kind) ? body.kind : 'member';
+  const name = clean(body?.name, 40);
+  const id = String(body?.id || stickerIdOf(name));
+  if (!name) return { error: 'name' };
+  if (!/^[a-z0-9]{2,24}$/.test(id)) return { error: 'id' };
+  if (STICKERS.some((s) => s.id === id)) return { error: 'taken' };
+  const meta = { id, name, kind, rarity: RARITIES.includes(body?.rarity) ? body.rarity : 'common' };
+  if (kind !== 'extra') {
+    meta.player = clean(body?.player, 40);
+    if (!meta.player) return { error: 'player' };
+    meta.rank = RANKS.includes(body?.rank) ? body.rank : 'R1';
+  }
+  if (kind === 'guest') {
+    meta.alliance = clean(body?.alliance, 8);
+    if (!meta.alliance) return { error: 'alliance' };
+    const server = Number(body?.server);
+    if (body?.server && !(Number.isInteger(server) && server > 0 && server < 10000))
+      return { error: 'server' };
+    if (server) meta.server = server;
+  }
+  const pid = String(body?.pid || '').trim();
+  if (pid && !/^\d{5,20}$/.test(pid)) return { error: 'pid' };
+  return { meta, pid };
+}
+
+/** A data: URL's picture, or null. */
+function readPicture(dataUrl) {
+  const m = /^data:image\/(png|webp|jpeg);base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ''));
+  if (!m) return null;
+  const buf = Buffer.from(m[2], 'base64');
+  return buf.length && buf.length <= MAX_UPLOAD ? buf : null;
+}
+
+/**
+ * The raw and the sticker re-saved as webp (sharp, loaded only here): the raw as sent, no
+ * larger than RAW_SIDE; the sticker trimmed of see-through edges and fitted in STICKER_SIDE.
+ */
+async function resave(raw, sticker) {
+  const sharp = (await import('sharp')).default;
+  const rawOut = await sharp(raw)
+    .rotate()
+    .resize(RAW_SIDE, RAW_SIDE, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 90, alphaQuality: 100 })
+    .toBuffer();
+  const trimmed = await sharp(sticker).trim({ threshold: 1 }).toBuffer();
+  const stickerOut = await sharp(trimmed)
+    .resize(STICKER_SIDE, STICKER_SIDE, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 90, alphaQuality: 100 })
+    .toBuffer();
+  const info = await sharp(stickerOut).metadata();
+  return { rawOut, stickerOut, width: info.width, height: info.height, alpha: info.hasAlpha };
+}
+
+const keyOf = (p, id) => `${p}new:${id}`;
+
+/** A Steward sends a new sticker: { id } or { error: code }. */
+export async function submitSticker(body, { by, now = Date.now(), env = process.env } = {}) {
+  const { meta, pid, error } = checkMeta(body);
+  if (error) return { error };
+  const raw = readPicture(body.raw);
+  const sticker = readPicture(body.sticker);
+  if (!raw || !sticker) return { error: 'picture' };
+  let pics;
+  try {
+    pics = await resave(raw, sticker);
+  } catch {
+    return { error: 'picture' };
+  }
+  if (!pics.alpha) return { error: 'opaque' };
+  const p = lanternPrefix(env);
+  const [added] = await store([['SADD', `${p}new`, meta.id]], { env });
+  if (Number(added) !== 1) return { error: 'taken' };
+  const full = {
+    ...meta,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    size: [pics.width, pics.height],
+  };
+  // One picture a request: the store takes about 1 MB a request
+  await store([['HSET', keyOf(p, meta.id), 'meta', JSON.stringify(full), 'pid', pid]], { env });
+  await store([['HSET', keyOf(p, meta.id), 'raw', pics.rawOut.toString('base64')]], { env });
+  await store([['HSET', keyOf(p, meta.id), 'sticker', pics.stickerOut.toString('base64')]], {
+    env,
+  });
+  return { id: meta.id };
+}
+
+async function readMetas(env) {
+  const p = lanternPrefix(env);
+  const [ids] = await store([['SMEMBERS', `${p}new`]], { env });
+  if (!ids?.length) return [];
+  const rows = await store(
+    ids.map((id) => ['HMGET', keyOf(p, id), 'meta', 'pid']),
+    { env },
+  );
+  return ids
+    .map((id, i) => {
+      try {
+        const meta = JSON.parse(rows[i]?.[0] || 'null');
+        return meta ? { ...meta, hasId: Boolean(rows[i]?.[1]) } : null;
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean)
+    .sort((a, b) => a.at - b.at);
+}
+
+/** Every sticker sent, oldest first; `added` once it's in the game (never the player's ID). */
+export async function listNew({ env = process.env } = {}) {
+  const ids = new Set(STICKERS.map((s) => s.id));
+  return (await readMetas(env)).map((m) => ({ ...m, added: ids.has(m.id) }));
+}
+
+/** One of its pictures, as a Buffer (webp), or null. */
+export async function newPicture(id, which, { env = process.env } = {}) {
+  if (!['raw', 'sticker'].includes(which) || !/^[a-z0-9]{2,24}$/.test(String(id))) return null;
+  const [b64] = await store([['HGET', keyOf(lanternPrefix(env), id), which]], { env });
+  return b64 ? Buffer.from(b64, 'base64') : null;
+}
+
+/**
+ * A Steward approves (it joins the queue for the next update; the player's ID, if given, goes
+ * into `uids` so the rarity job follows them from the start) or rejects it (gone).
+ */
+export async function reviewSticker(id, approve, { by, now = Date.now(), env = process.env } = {}) {
+  const p = lanternPrefix(env);
+  const [metaJson, pid] = (await store([['HMGET', keyOf(p, id), 'meta', 'pid']], { env }))[0] || [];
+  if (!metaJson) return { error: 'gone' };
+  if (!approve) return removeSticker(id, { env });
+  const meta = {
+    ...JSON.parse(metaJson),
+    status: 'approved',
+    approvedBy: clean(by, 40),
+    approvedAt: now,
+  };
+  await store(
+    [
+      ['HSET', keyOf(p, id), 'meta', JSON.stringify(meta)],
+      ...(pid ? [['HSET', `${p}uids`, id, pid]] : []),
+    ],
+    { env },
+  );
+  return { id, status: 'approved' };
+}
+
+/** Takes one off the list; a player's ID written for a sticker never added is taken back. */
+export async function removeSticker(id, { env = process.env } = {}) {
+  const p = lanternPrefix(env);
+  const inGame = STICKERS.some((s) => s.id === id);
+  await store(
+    [['DEL', keyOf(p, id)], ['SREM', `${p}new`, id], ...(inGame ? [] : [['HDEL', `${p}uids`, id]])],
+    { env },
+  );
+  return { id, removed: true };
+}
+
+/**
+ * The approved queue, for the update (`_scripts/add_stickers.py`): each sticker's details (no
+ * player ID) and its two pictures (base64 webp). Ones already in the game are left out.
+ */
+export async function approvedQueue({ env = process.env } = {}) {
+  const p = lanternPrefix(env);
+  const ready = (await listNew({ env })).filter((m) => m.status === 'approved' && !m.added);
+  if (!ready.length) return [];
+  const pics = await store(
+    ready.map((m) => ['HMGET', keyOf(p, m.id), 'raw', 'sticker']),
+    { env },
+  );
+  return ready.map((m, i) => {
+    const { hasId, by, approvedBy, ...details } = m;
+    return { ...details, raw: pics[i]?.[0] || '', sticker: pics[i]?.[1] || '' };
+  });
+}
+
+/** Handles it (Stewards only, but the approved queue): sends the answer. */
+export async function handleNewSticker(req, res, { verify, isSteward, env = process.env }) {
+  res.setHeader('Cache-Control', 'no-store');
+  const what = String(req.query?.new_sticker || '');
+  try {
+    if (req.method === 'GET' && what === 'approved') {
+      return res.status(200).json({ stickers: await approvedQueue({ env }) });
+    }
+    const auth = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
+    const session = auth ? verify(auth) : null;
+    if (!session) return res.status(401).json({ error: 'login', code: 'login_required' });
+    if (!isSteward(session.uid)) return res.status(403).json({ error: 'stewards_only' });
+    const by = session.name || session.uid;
+    if (req.method === 'GET') {
+      if (what === 'list') return res.status(200).json({ stickers: await listNew({ env }) });
+      const pic = await newPicture(what, String(req.query.file || 'sticker'), { env });
+      if (!pic) return res.status(404).json({ error: 'gone' });
+      res.setHeader('Content-Type', 'image/webp');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      return res.status(200).send(pic);
+    }
+    const body = req.body || {};
+    const id = String(body.id || '');
+    const out =
+      body.type === 'lantern_sticker'
+        ? await submitSticker(body, { by, env })
+        : body.type === 'lantern_sticker_review'
+          ? await reviewSticker(id, Boolean(body.approve), { by, env })
+          : body.type === 'lantern_sticker_remove'
+            ? await removeSticker(id, { env })
+            : { error: 'unknown' };
+    return res.status(out.error ? 400 : 200).json(out);
+  } catch (err) {
+    console.error('New stickers failed:', err?.message);
+    return res.status(500).json({ error: 'failed' });
+  }
+}

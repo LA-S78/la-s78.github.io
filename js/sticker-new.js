@@ -1,0 +1,514 @@
+/**
+ * js/sticker-new.js - the Steward tools page's "New stickers" card (owner, 2026-12-18: the
+ * sticker-creator tool; Stewards only, from the raw picture only, approved stickers wait for
+ * the next update).
+ *
+ * A Steward picks a player's raw picture and says who it is; the card makes the sticker from
+ * it here, with a preview: a flat background taken away (from the picture's edges inwards, the
+ * colour of its corners), a white outline if it has none, the see-through edges trimmed. The
+ * raw and the sticker go to the server (api/_lantern_new.js, through /api/proposal), which
+ * re-saves both as webp and keeps them until a Steward approves or rejects. Approved ones wait
+ * for the next site update (`_scripts/add_stickers.py` adds them to the game), then show as
+ * added.
+ *
+ *   StickerNew.mount(el, { pass })   pass() -> the signed-in Steward's pass
+ *
+ * Strings: the page's `sticker_new` section (_data/<lang>/tools.yml).
+ */
+(function () {
+  const L = (key, vars) => t(`sticker_new.${key}`, vars);
+  const esc = (v) => window.escapeHtml(v);
+  const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
+  const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
+  const RANKS = ['R1', 'R2', 'R3', 'R4', 'R5'];
+  const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
+  const MAX_SEND = 3_000_000; // each picture, as the server takes it
+
+  /** An id from a name, as the server makes it. */
+  const idOf = (name) =>
+    String(name || '')
+      .normalize('NFKD')
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '')
+      .slice(0, 24);
+
+  // --- Making the sticker -----------------------------------------------------------------
+
+  /** Are the picture's four corners solid (a background to take away)? */
+  function solidCorners(data, w, h) {
+    const at = (x, y) => data[(y * w + x) * 4 + 3];
+    return [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)].every((a) => a >= 250);
+  }
+
+  /**
+   * Takes away the background: from every edge inwards, the pixels close to the corners'
+   * colour (`tolerance`, 0–100) become see-through, with a soft edge one pixel wide.
+   */
+  function removeBackground(img, tolerance) {
+    const { data, width: w, height: h } = img;
+    const corners = [0, w - 1, (h - 1) * w, h * w - 1].map((i) => [
+      data[i * 4],
+      data[i * 4 + 1],
+      data[i * 4 + 2],
+    ]);
+    const bg = [0, 1, 2].map((c) => corners.reduce((s, k) => s + k[c], 0) / 4);
+    const limit = (tolerance / 100) * 160;
+    const dist = (i) =>
+      Math.hypot(data[i * 4] - bg[0], data[i * 4 + 1] - bg[1], data[i * 4 + 2] - bg[2]);
+    const gone = new Uint8Array(w * h);
+    const queue = new Int32Array(w * h);
+    let head = 0;
+    let tail = 0;
+    const visit = (i) => {
+      if (!gone[i] && data[i * 4 + 3] > 0 && dist(i) <= limit) {
+        gone[i] = 1;
+        queue[tail++] = i;
+      } else if (data[i * 4 + 3] === 0 && !gone[i]) {
+        gone[i] = 1;
+        queue[tail++] = i;
+      }
+    };
+    for (let x = 0; x < w; x++) visit(x), visit((h - 1) * w + x);
+    for (let y = 0; y < h; y++) visit(y * w), visit(y * w + w - 1);
+    while (head < tail) {
+      const i = queue[head++];
+      const x = i % w;
+      if (x > 0) visit(i - 1);
+      if (x < w - 1) visit(i + 1);
+      if (i >= w) visit(i - w);
+      if (i < (h - 1) * w) visit(i + w);
+    }
+    for (let i = 0; i < w * h; i++) {
+      if (gone[i]) {
+        data[i * 4 + 3] = 0;
+        continue;
+      }
+      // The edge: a pixel next to the background, close to its colour, partly see-through
+      const x = i % w;
+      const near =
+        (x > 0 && gone[i - 1]) ||
+        (x < w - 1 && gone[i + 1]) ||
+        (i >= w && gone[i - w]) ||
+        (i < (h - 1) * w && gone[i + w]);
+      if (near) {
+        const soft = Math.min(1, Math.max(0.25, (dist(i) - limit) / (limit * 0.8 + 1)));
+        data[i * 4 + 3] = Math.round(data[i * 4 + 3] * soft);
+      }
+    }
+  }
+
+  /** The box around what isn't see-through, or null for an empty picture. */
+  function solidBox({ data, width: w, height: h }) {
+    let x0 = w;
+    let y0 = h;
+    let x1 = -1;
+    let y1 = -1;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (data[(y * w + x) * 4 + 3] > 8) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      }
+    }
+    return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  const canvasOf = (w, h) =>
+    Object.assign(document.createElement('canvas'), { width: w, height: h });
+
+  /**
+   * The sticker from the raw picture: { canvas, solid } (solid: the corners were solid, so a
+   * background was there to take away), or null when nothing is left.
+   */
+  function makeSticker(img, { removeBg, tolerance, outline }) {
+    const scale = Math.min(1, WORK_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.max(1, Math.round(img.naturalWidth * scale));
+    const h = Math.max(1, Math.round(img.naturalHeight * scale));
+    const work = canvasOf(w, h);
+    const ctx = work.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, h);
+    const pixels = ctx.getImageData(0, 0, w, h);
+    const solid = solidCorners(pixels.data, w, h);
+    if (removeBg && solid) {
+      removeBackground(pixels, tolerance);
+      ctx.putImageData(pixels, 0, 0);
+    }
+    const box = solidBox(pixels);
+    if (!box) return null;
+    // The outline: the shape in white, drawn round it, about 2% of its size
+    const r = outline ? Math.max(3, Math.round(Math.max(box.w, box.h) * 0.022)) : 0;
+    const out = canvasOf(box.w + 2 * r + 2, box.h + 2 * r + 2);
+    const octx = out.getContext('2d');
+    if (r) {
+      const white = canvasOf(box.w, box.h);
+      const wctx = white.getContext('2d');
+      wctx.drawImage(work, box.x, box.y, box.w, box.h, 0, 0, box.w, box.h);
+      wctx.globalCompositeOperation = 'source-in';
+      wctx.fillStyle = '#fff';
+      wctx.fillRect(0, 0, box.w, box.h);
+      for (let a = 0; a < 360; a += 12) {
+        const rad = (a * Math.PI) / 180;
+        octx.drawImage(white, r + 1 + Math.cos(rad) * r, r + 1 + Math.sin(rad) * r);
+      }
+      octx.drawImage(white, r + 1, r + 1);
+    }
+    octx.drawImage(work, box.x, box.y, box.w, box.h, r + 1, r + 1, box.w, box.h);
+    return { canvas: out, solid };
+  }
+
+  /** A file as a data: URL. */
+  const dataUrlOf = (file) =>
+    new Promise((done, fail) => {
+      const reader = new FileReader();
+      reader.onload = () => done(String(reader.result));
+      reader.onerror = fail;
+      reader.readAsDataURL(file);
+    });
+  /** Roughly how many bytes a data: URL's picture is. */
+  const bytesOf = (url) => Math.round(((url.length - url.indexOf(',') - 1) * 3) / 4);
+
+  // --- The card ---------------------------------------------------------------------------
+
+  function mount(el, { pass }) {
+    const state = { img: null, file: null, made: null, idTouched: false, busy: false, list: [] };
+    const urls = new Map(); // picture urls fetched (object URLs), by "id:file"
+    const opt = (v, label, on) =>
+      `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(label)}</option>`;
+
+    el.innerHTML = `
+      <h3>${ic('image')}${esc(L('title'))}</h3>
+      <p class="st-help">${esc(L('help'))}</p>
+      <form class="sn-form" id="sn-form" novalidate>
+        <label class="sn-field sn-wide"><span>${esc(L('raw'))}</span>
+          <input type="file" id="sn-file" accept="image/png,image/webp,image/jpeg"></label>
+        <div class="sn-make" id="sn-make" hidden>
+          <div class="sn-previews">
+            <figure><div class="sn-pic is-light" id="sn-prev-light"></div><figcaption>${esc(L('preview_light'))}</figcaption></figure>
+            <figure><div class="sn-pic is-dark" id="sn-prev-dark"></div><figcaption>${esc(L('preview_dark'))}</figcaption></figure>
+          </div>
+          <div class="sn-tools">
+            <label class="sn-check"><input type="checkbox" id="sn-bg"> ${esc(L('remove_bg'))}</label>
+            <label class="sn-field" id="sn-tol-row"><span>${esc(L('tolerance'))}</span>
+              <input type="range" id="sn-tol" min="2" max="60" value="18"></label>
+            <label class="sn-check"><input type="checkbox" id="sn-outline"> ${esc(L('outline'))}</label>
+            <p class="sn-note" id="sn-size"></p>
+          </div>
+        </div>
+        <label class="sn-field"><span>${esc(L('name'))}</span><input type="text" id="sn-name" maxlength="40" autocomplete="off"></label>
+        <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
+        <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind">
+          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('extra', L('kind_extra'))}</select></label>
+        <label class="sn-field sn-player"><span>${esc(L('player'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
+        <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank">${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
+        <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
+        <label class="sn-field sn-guest"><span>${esc(L('server'))}</span><input type="number" id="sn-server" min="1" max="9999" inputmode="numeric"></label>
+        <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity">${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
+        <label class="sn-field sn-player"><span>${esc(L('pid'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
+        <p class="sn-note sn-wide" id="sn-kind-note"></p>
+        <div class="sn-actions sn-wide">
+          <button type="submit" class="btn btn-primary" id="sn-send" disabled>${ic('plus')}<span>${esc(L('send'))}</span></button>
+          <span class="sn-status" id="sn-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+      <h4 class="sn-list-title">${esc(L('list_title'))}</h4>
+      <div class="sn-list" id="sn-list"><p class="st-help">${esc(L('loading'))}</p></div>`;
+
+    const $ = (id) => el.querySelector(`#${id}`);
+    const say = (text, tone = '') => {
+      const s = $('sn-status');
+      s.textContent = text || '';
+      s.className = `sn-status${tone ? ` is-${tone}` : ''}`;
+    };
+    const kind = () => $('sn-kind').value;
+
+    function showKind() {
+      const k = kind();
+      el.querySelectorAll('.sn-player').forEach((x) => (x.hidden = k === 'extra'));
+      el.querySelectorAll('.sn-guest').forEach((x) => (x.hidden = k !== 'guest'));
+      $('sn-kind-note').textContent = L(`kind_${k}_note`);
+      ready();
+    }
+
+    function ready() {
+      const id = $('sn-id').value.trim();
+      const ok =
+        state.made &&
+        $('sn-name').value.trim() &&
+        /^[a-z0-9]{2,24}$/.test(id) &&
+        (kind() === 'extra' || $('sn-player').value.trim()) &&
+        (kind() !== 'guest' || $('sn-alliance').value.trim());
+      $('sn-send').disabled = !ok || state.busy;
+    }
+
+    /** Makes the sticker again from the raw with the choices now, and shows it. */
+    function remake() {
+      if (!state.img) return;
+      const made = makeSticker(state.img, {
+        removeBg: $('sn-bg').checked,
+        tolerance: Number($('sn-tol').value),
+        outline: $('sn-outline').checked,
+      });
+      state.made = made;
+      $('sn-tol-row').hidden = !$('sn-bg').checked;
+      for (const id of ['sn-prev-light', 'sn-prev-dark']) {
+        const box = $(id);
+        box.innerHTML = '';
+        if (made) {
+          const img = new Image();
+          img.alt = '';
+          img.src = made.canvas.toDataURL('image/png');
+          box.append(img);
+        }
+      }
+      $('sn-size').textContent = made
+        ? L('made_size', { w: made.canvas.width, h: made.canvas.height }) +
+          (made.solid && !$('sn-bg').checked ? ` ${L('solid_warning')}` : '')
+        : L('empty');
+      ready();
+    }
+
+    $('sn-file').addEventListener('change', async () => {
+      const file = $('sn-file').files?.[0];
+      state.img = null;
+      state.made = null;
+      $('sn-make').hidden = true;
+      say('');
+      if (!file) return ready();
+      if (!/^image\/(png|webp|jpeg)$/.test(file.type)) return say(L('bad_type'), 'bad');
+      const img = new Image();
+      img.src = URL.createObjectURL(file);
+      try {
+        await img.decode();
+      } catch {
+        return say(L('bad_type'), 'bad');
+      }
+      state.img = img;
+      state.file = file;
+      // A background to take away? Then take it away and outline the sticker by default
+      const probe = canvasOf(img.naturalWidth, img.naturalHeight).getContext('2d');
+      probe.drawImage(img, 0, 0);
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const solid = solidCorners(probe.getImageData(0, 0, w, h).data, w, h);
+      $('sn-bg').checked = solid;
+      $('sn-outline').checked = solid;
+      $('sn-make').hidden = false;
+      // A name from the file, if none yet
+      if (!$('sn-name').value.trim()) {
+        $('sn-name').value = file.name
+          .replace(/\.[a-z]+$/i, '')
+          .replace(/[_-]+/g, ' ')
+          .slice(0, 40);
+        if (!state.idTouched) $('sn-id').value = idOf($('sn-name').value);
+      }
+      remake();
+    });
+    for (const id of ['sn-bg', 'sn-outline']) $(id).addEventListener('change', remake);
+    $('sn-tol').addEventListener('change', remake);
+    $('sn-name').addEventListener('input', () => {
+      if (!state.idTouched) $('sn-id').value = idOf($('sn-name').value);
+      ready();
+    });
+    $('sn-id').addEventListener('input', () => {
+      state.idTouched = true;
+      ready();
+    });
+    for (const id of ['sn-player', 'sn-alliance']) $(id).addEventListener('input', ready);
+    $('sn-kind').addEventListener('change', showKind);
+
+    async function post(body) {
+      const res = await fetch('/api/proposal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${pass()}` },
+        body: JSON.stringify(body),
+      });
+      const json = await res.json().catch(() => ({}));
+      return { ok: res.ok, json };
+    }
+    const errorText = (code) =>
+      [
+        'name',
+        'id',
+        'taken',
+        'player',
+        'alliance',
+        'server',
+        'pid',
+        'picture',
+        'opaque',
+        'gone',
+        'stewards_only',
+        'login',
+      ].includes(code)
+        ? L(`error_${code}`)
+        : L('error_failed');
+
+    $('sn-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if ($('sn-send').disabled) return;
+      state.busy = true;
+      ready();
+      say(L('sending'));
+      try {
+        // The raw as it was sent (a large one: made smaller here; the server re-saves it)
+        let raw = await dataUrlOf(state.file);
+        if (bytesOf(raw) > MAX_SEND) {
+          const s = Math.min(1, 1600 / Math.max(state.img.naturalWidth, state.img.naturalHeight));
+          const c = canvasOf(
+            Math.round(state.img.naturalWidth * s),
+            Math.round(state.img.naturalHeight * s),
+          );
+          c.getContext('2d').drawImage(state.img, 0, 0, c.width, c.height);
+          raw = c.toDataURL('image/webp', 0.92);
+          if (!raw.startsWith('data:image/webp')) raw = c.toDataURL('image/png');
+        }
+        const sticker = state.made.canvas.toDataURL('image/png');
+        if (bytesOf(raw) > MAX_SEND || bytesOf(sticker) > MAX_SEND) {
+          say(L('too_big'), 'bad');
+          return;
+        }
+        const k = kind();
+        const { ok, json } = await post({
+          type: 'lantern_sticker',
+          name: $('sn-name').value.trim(),
+          id: $('sn-id').value.trim(),
+          kind: k,
+          player: k === 'extra' ? '' : $('sn-player').value.trim(),
+          rank: $('sn-rank').value,
+          alliance: k === 'guest' ? $('sn-alliance').value.trim() : '',
+          server: k === 'guest' ? $('sn-server').value.trim() : '',
+          rarity: $('sn-rarity').value,
+          pid: k === 'extra' ? '' : $('sn-pid').value.trim(),
+          raw,
+          sticker,
+        });
+        if (!ok) {
+          say(errorText(json.error), 'bad');
+          return;
+        }
+        say(L('sent', { name: $('sn-name').value.trim() }), 'ok');
+        $('sn-form').reset();
+        state.img = state.made = state.file = null;
+        state.idTouched = false;
+        $('sn-make').hidden = true;
+        showKind();
+        await load();
+      } catch {
+        say(L('error_failed'), 'bad');
+      } finally {
+        state.busy = false;
+        ready();
+      }
+    });
+
+    /** A sent sticker's picture (Stewards only: fetched with the pass), as an object URL. */
+    async function pictureUrl(id, file) {
+      const key = `${id}:${file}`;
+      if (urls.has(key)) return urls.get(key);
+      const res = await fetch(`/api/proposal?new_sticker=${encodeURIComponent(id)}&file=${file}`, {
+        headers: { Authorization: `Bearer ${pass()}` },
+        cache: 'no-store',
+      });
+      const url = res.ok ? URL.createObjectURL(await res.blob()) : '';
+      urls.set(key, url);
+      return url;
+    }
+
+    const lang = document.documentElement.lang || undefined;
+    const when = (v) =>
+      v ? new Date(v).toLocaleDateString(lang, { day: 'numeric', month: 'short' }) : '';
+
+    function who(s) {
+      if (s.kind === 'extra') return L('kind_extra');
+      const rank = s.rank ? ` · ${s.rank}` : '';
+      if (s.kind === 'guest')
+        return `${s.player} · [${s.alliance}]${s.server ? ` #${s.server}` : ''}${rank}`;
+      return `${s.player}${rank}`;
+    }
+
+    function drawList() {
+      const box = $('sn-list');
+      if (!state.list.length) {
+        box.innerHTML = `<p class="st-help">${esc(L('none'))}</p>`;
+        return;
+      }
+      box.innerHTML = state.list
+        .map((s) => {
+          const status = s.added ? 'added' : s.status;
+          const actions =
+            status === 'waiting'
+              ? `<button type="button" class="btn sn-btn" data-act="approve" data-id="${esc(s.id)}">${ic('check')}<span>${esc(L('approve'))}</span></button>
+                 <button type="button" class="btn sn-btn" data-act="reject" data-id="${esc(s.id)}">${ic('cross')}<span>${esc(L('reject'))}</span></button>`
+              : `<button type="button" class="btn sn-btn" data-act="remove" data-id="${esc(s.id)}">${ic('trash')}<span>${esc(L(status === 'added' ? 'clear' : 'withdraw'))}</span></button>`;
+          return `<div class="sn-row" data-id="${esc(s.id)}">
+            <a class="sn-thumb" data-file="sticker" data-id="${esc(s.id)}" target="_blank" rel="noopener"><img alt="" data-pic="${esc(s.id)}:sticker"></a>
+            <a class="sn-thumb is-raw" data-file="raw" data-id="${esc(s.id)}" target="_blank" rel="noopener"><img alt="" data-pic="${esc(s.id)}:raw"></a>
+            <div class="sn-what">
+              <strong>${esc(s.name)}</strong> <span class="sn-id">${esc(s.id)}</span>
+              <span class="sn-line">${esc(who(s))} · ${esc(t(`sticker_check.rarity_${s.rarity}`))}${s.hasId ? ` · ${esc(L('has_id'))}` : ''}</span>
+              <span class="sn-line">${esc(L('sent_by', { name: s.by, date: when(s.at) }))}${s.approvedBy ? ` · ${esc(L('approved_by', { name: s.approvedBy }))}` : ''}</span>
+              <span class="sn-badge is-${status}">${esc(L(`status_${status}`))}</span>
+            </div>
+            <div class="sn-row-actions">${actions}</div>
+          </div>`;
+        })
+        .join('');
+      box.querySelectorAll('img[data-pic]').forEach(async (img) => {
+        const [id, file] = img.dataset.pic.split(':');
+        const url = await pictureUrl(id, file);
+        if (url) {
+          img.src = url;
+          img.closest('a').href = url;
+        }
+      });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('/api/proposal?new_sticker=list', {
+          headers: { Authorization: `Bearer ${pass()}` },
+          cache: 'no-store',
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(errorText(json.error));
+        state.list = json.stickers || [];
+        drawList();
+      } catch (err) {
+        $('sn-list').innerHTML =
+          `<p class="st-help">${esc(L('failed', { error: err.message }))}</p>`;
+      }
+    }
+
+    $('sn-list').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn || btn.disabled) return;
+      const { act, id } = btn.dataset;
+      // Rejecting or taking one off can't be undone: press twice
+      if (act !== 'approve' && !btn.classList.contains('is-sure')) {
+        el.querySelectorAll('.is-sure').forEach((b) => b.classList.remove('is-sure'));
+        btn.classList.add('is-sure');
+        btn.querySelector('span').textContent = L('press_again');
+        return;
+      }
+      btn.disabled = true;
+      const { ok, json } = await post(
+        act === 'remove'
+          ? { type: 'lantern_sticker_remove', id }
+          : { type: 'lantern_sticker_review', id, approve: act === 'approve' },
+      ).catch(() => ({ ok: false, json: {} }));
+      if (!ok) say(errorText(json.error), 'bad');
+      for (const key of [...urls.keys()])
+        if (key.startsWith(`${id}:`) && act !== 'approve') urls.delete(key);
+      await load();
+    });
+
+    showKind();
+    load();
+    return { reload: load };
+  }
+
+  window.StickerNew = { mount, makeSticker, idOf };
+})();

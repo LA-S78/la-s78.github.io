@@ -933,3 +933,215 @@
   margin: 0.5rem 0 0;
   padding-left: 1.2rem;
 }
+
+/* --- New stickers (js/sticker-new.js; owner, 2026-12-18): a raw picture in, a sticker made
+   here with a preview, then the list waiting for approval and the next update --- */
+.st-sticker-new {
+  grid-column: 1 / -1;
+}
+
+.sn-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px 14px;
+  margin: 0.75rem 0 1rem;
+}
+
+.sn-wide,
+.sn-make {
+  grid-column: 1 / -1;
+}
+
+.sn-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  min-width: 0;
+}
+
+.sn-field[hidden],
+.sn-make[hidden] {
+  display: none;
+}
+
+.sn-field > span {
+  font-weight: 600;
+}
+
+.sn-make {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.sn-previews {
+  display: flex;
+  gap: 10px;
+}
+
+.sn-previews figure {
+  margin: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+.sn-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.sn-pic.is-light {
+  background: #efe3c8;
+}
+
+.sn-pic.is-dark {
+  background: #2a2118;
+}
+
+.sn-pic img {
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  filter: drop-shadow(0 4px 6px rgba(36, 21, 8, 0.35));
+}
+
+.sn-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.sn-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.sn-note {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.sn-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sn-status.is-ok {
+  color: var(--success-text, #3a8a3a);
+}
+
+.sn-status.is-bad {
+  color: var(--danger-deep);
+}
+
+.sn-list-title {
+  margin: 0.5rem 0;
+}
+
+.sn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.sn-thumb {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  background: #efe3c8;
+}
+
+.sn-thumb.is-raw {
+  background: repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 50% / 12px 12px;
+}
+
+.sn-thumb img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.sn-what {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.sn-id {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.sn-line {
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
+.sn-badge {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+.sn-badge.is-waiting {
+  color: #b45309;
+}
+
+.sn-badge.is-approved {
+  color: #2563eb;
+}
+
+.sn-badge.is-added {
+  color: #15803d;
+}
+
+.sn-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.sn-btn.is-sure {
+  color: #fff;
+  background: #c2410c;
+  border-color: #c2410c;
+}
