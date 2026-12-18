@@ -1595,3 +1595,42 @@
 .ln-title-back {
   margin-top: 8px;
 }
+
+/* The Wandering Trader (2026-12-18): the title of the week beside the alliance's goal */
+.ln-trader {
+  margin-top: 14px;
+}
+.ln-trader-ends {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ln-trader-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .ln-trader-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ln-trader-title {
+  border-color: color-mix(in srgb, var(--ln-brass) 55%, var(--border-color));
+}
+.ln-goal-give {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-goal-give .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}

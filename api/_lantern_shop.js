@@ -17,9 +17,17 @@
 //   hearth   hash { bellows, reserve, lucky }: coins given to each, in all
 //   p:<id>   the player's hash gains `given` (coins given to the Hearth, in all), `boost`
 //            (the booster's XP ×100) and `boostUntil` (ms)
+//
+// The Wandering Trader (owner, 2026-12-18): a weekly shop, new each Monday (UTC, the
+// leaderboards' week). It sells a title of the week (api/_lantern_titles.js, TRADER) and
+// holds the alliance's weekly goal: everyone gives coins towards GOAL; when it's reached,
+// every drop (a stoke's and one falling on its own) is FAVOUR likelier for FAVOUR_HOURS. The
+// goal lives in the Hearth's hash (`week`, `weekGiven`, `favourUntil`), which every stoke
+// reads already, so the favour costs no extra store command.
 
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
+import { periods } from './_lantern_stats.js';
 
 /** The Hearth's upgrades, in the shop's order. */
 export const HEARTH = [
@@ -61,6 +69,43 @@ export function hearthLevel(given) {
 export const hearthLevels = (given = {}) =>
   Object.fromEntries(HEARTH.map((u) => [u.id, hearthLevel(given[u.id]).level]));
 
+/** The Wandering Trader's weekly goal (coins from everyone) and its reward. */
+export const GOAL = 1000;
+export const FAVOUR = 0.05;
+export const FAVOUR_HOURS = 48;
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+
+/** This week's id (its Monday, UTC) and when it ends. */
+export const weekOf = (now = Date.now()) => periods(now).week;
+export const weekEnds = (now = Date.now()) => Date.parse(`${weekOf(now)}T00:00:00Z`) + WEEK_MS;
+
+/** The weekly goal from the Hearth's hash: { week, given, need, done, favourUntil, ends }. */
+export function goalOf(h = {}, now = Date.now()) {
+  const week = weekOf(now);
+  const given = h.week === week ? Number(h.weekGiven) || 0 : 0;
+  const until = Number(h.favourUntil) || 0;
+  return {
+    week,
+    given: Math.min(given, GOAL),
+    need: GOAL,
+    done: given >= GOAL,
+    favourUntil: until > now ? until : 0,
+    ends: weekEnds(now),
+  };
+}
+
+/**
+ * The Hearth for the rules: its levels, and while the trader's favour lasts, `favour` (added
+ * to drop chances) and `favourUntil`.
+ */
+export function hearthNow(h = {}, now = Date.now()) {
+  const until = Number(h.favourUntil) || 0;
+  return {
+    ...hearthLevels(h),
+    ...(until > now ? { favour: FAVOUR, favourUntil: until } : {}),
+  };
+}
+
 /** A player's booster now: { mult, until } or null (from their hash's boost and boostUntil). */
 export function boostOf(h, now = Date.now()) {
   const until = Number(h?.boostUntil) || 0;
@@ -82,11 +127,15 @@ const shopKeys = (env, uid = '') => {
   return { hearth: `${p}hearth`, player: `${p}p:${uid}` };
 };
 
-/** The coins given to each upgrade: { bellows, reserve, lucky }. */
-export async function readHearth({ env = process.env } = {}) {
+/**
+ * The coins given to each upgrade: { bellows, reserve, lucky }; with `goal`, { given, goal }
+ * (the trader's weekly goal too, from the same read).
+ */
+export async function readHearth({ env = process.env, goal = false, now = Date.now() } = {}) {
   const [list] = await store([['HGETALL', shopKeys(env).hearth]], { env });
   const h = flat(list);
-  return Object.fromEntries(HEARTH.map((u) => [u.id, Number(h[u.id]) || 0]));
+  const given = Object.fromEntries(HEARTH.map((u) => [u.id, Number(h[u.id]) || 0]));
+  return goal ? { given, goal: goalOf(h, now) } : given;
 }
 
 /** What the shop shows a player: the Hearth, their coins, gifts and booster. */
@@ -106,6 +155,8 @@ export async function readShop(uid, { env = process.env, now = Date.now() } = {}
     coins: Number(coins) || 0,
     given: Number(given) || 0,
     boost: boostOf({ boost, boostUntil }, now),
+    // The Wandering Trader's weekly goal
+    goal: goalOf(h, now),
   };
 }
 
@@ -151,6 +202,57 @@ export async function giveToHearth({ uid, name, upgrade, amount, env = process.e
     coins: Number(coins),
     level,
     levelUp: level > before ? level : 0,
+  };
+}
+
+// Gives up to ARGV[2] coins to this week's goal (ARGV[1] the week, ARGV[3] the goal), no more
+// than the player has or the goal still needs; the week's count starts again on a new week.
+// Reaching it starts the favour (ARGV[4]: until). KEYS: the Hearth, the player. Returns
+// { given, total, coins left, reached }; given -1: reached already; 0: no coins.
+const GOAL_SCRIPT = `
+local had = 0
+if redis.call('HGET', KEYS[1], 'week') == ARGV[1] then
+  had = tonumber(redis.call('HGET', KEYS[1], 'weekGiven') or '0')
+end
+local room = tonumber(ARGV[3]) - had
+if room <= 0 then return {-1, had, 0, 0} end
+local coins = tonumber(redis.call('HGET', KEYS[2], 'coins') or '0')
+local n = math.min(tonumber(ARGV[2]), coins, room)
+if n <= 0 then return {0, had, coins, 0} end
+redis.call('HINCRBY', KEYS[2], 'coins', -n)
+redis.call('HSET', KEYS[1], 'week', ARGV[1], 'weekGiven', had + n)
+local reached = 0
+if had + n >= tonumber(ARGV[3]) then
+  redis.call('HSET', KEYS[1], 'favourUntil', ARGV[4])
+  reached = 1
+end
+return {n, had + n, coins - n, reached}`;
+
+/**
+ * A player gives coins to the trader's weekly goal. Returns { result: 'done' } (reached
+ * already), { result: 'poor', coins: 0 }, or { result: 'ok', given, total, coins, reached,
+ * favourUntil } (reached: this gift reached it).
+ */
+export async function giveToGoal({ uid, name, amount, now = Date.now(), env = process.env }) {
+  const k = shopKeys(env, uid);
+  const want = Math.max(1, Math.floor(Number(amount) || 0));
+  const until = now + FAVOUR_HOURS * 3600 * 1000;
+  const [[n, total, coins, reached]] = await store(
+    [
+      ['EVAL', GOAL_SCRIPT, 2, k.hearth, k.player, weekOf(now), want, GOAL, until],
+      ['HSET', k.player, 'name', String(name).slice(0, 60)],
+    ],
+    { env },
+  );
+  if (Number(n) < 0) return { result: 'done' };
+  if (Number(n) === 0) return { result: 'poor', coins: Number(coins) || 0 };
+  return {
+    result: 'ok',
+    given: Number(n),
+    total: Number(total),
+    coins: Number(coins),
+    reached: Number(reached) === 1,
+    ...(Number(reached) === 1 ? { favourUntil: until } : {}),
   };
 }
 

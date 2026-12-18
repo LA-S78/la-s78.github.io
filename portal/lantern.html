@@ -182,6 +182,16 @@ strings: [lantern]
           <ul class="ln-market" id="ln-market"></ul>
         </div>
       </div>
+      <!-- The Wandering Trader (2026-12-18; as Discord's 🧳): new each Monday, the title of
+           the week and the alliance's weekly goal -->
+      <div class="ln-shop-part ln-trader" id="ln-trader" hidden>
+        <h3>{% include ui-icon.html name="caravan" %}{{ "lantern.trader_title" | t }}<span class="ln-trader-ends" id="ln-trader-ends"></span></h3>
+        <p class="ln-shop-note">{{ "lantern.trader_note" | t }}</p>
+        <div class="ln-trader-cols">
+          <div class="ln-booster ln-trader-title" id="ln-trader-title"></div>
+          <div class="ln-upgrade ln-trader-goal" id="ln-trader-goal"></div>
+        </div>
+      </div>
       <!-- Titles (2026-12-18; as Discord's 🏷️): the one worn, and how to get the others -->
       <div class="ln-shop-part ln-titles-part">
         <h3>{% include ui-icon.html name="crown" %}{{ "lantern.titles_title" | t }}</h3>
