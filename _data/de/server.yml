@@ -626,7 +626,6 @@ bot_lantern:
   shop_flames_worn: "**Du legst nach in:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Gold · des Signalfeuers eigene"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Wähle deine Flamme…
   shop_flame_wear_opt: Nachlegen in {name}
   shop_flame_buy_opt: Kaufe {name} und lege darin nach
   shop_flame_now: "{emoji} Dein Nachlegen brennt jetzt in **{name}**."

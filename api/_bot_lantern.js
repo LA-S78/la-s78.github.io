@@ -43,6 +43,14 @@ import {
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import {
+  LOOKS,
+  LOOK_KINDS,
+  chooseLook,
+  lookList,
+  lookPicture,
+  wornLook,
+} from './_lantern_looks.js';
+import {
   CARAVAN_CHIP,
   KINDLING_COST,
   THIEF_DRAIN,
@@ -1259,7 +1267,22 @@ async function shopView(uid, { note = '' } = {}) {
   const trader = traderPart(player, shop);
   components.push(trader.row);
   const flames = flamesPart(player, shop.coins);
-  if (flames.menu) components.push(flames.menu);
+  const looks = looksPart(player, shop.coins);
+  // One menu for the flames, frames and covers (a message holds five rows, all in use)
+  const style = [...flames.options, ...looks.options].slice(0, 25);
+  if (style.length) {
+    components.push({
+      type: 1,
+      components: [
+        {
+          type: 3,
+          custom_id: 'lantern:shopflame',
+          placeholder: say('bot_lantern.shop_style_placeholder'),
+          options: style,
+        },
+      ],
+    });
+  }
   return {
     content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
       .filter(Boolean)
@@ -1278,6 +1301,7 @@ async function shopView(uid, { note = '' } = {}) {
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
       { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
       { title: say('bot_lantern.shop_title_flames'), color: GOLD, description: flames.text },
+      { title: say('bot_lantern.shop_title_looks'), color: GOLD, description: looks.text },
     ],
     components,
   };
@@ -1443,25 +1467,82 @@ function flamesPart(player, coins) {
       value: f.id || 'gold',
       emoji: { name: flameEmoji(f.id) },
     }));
-  const menu = options.length
-    ? {
-        type: 1,
-        components: [
-          {
-            type: 3,
-            custom_id: 'lantern:shopflame',
-            placeholder: say('bot_lantern.shop_flame_placeholder'),
-            options,
-          },
-        ],
-      }
-    : null;
-  return { text: lines.join('\n'), menu };
+  return { text: lines.join('\n'), options };
+}
+
+const lookName = (kind, id) => say(`bot_lantern.look_${kind}_${id || 'none'}`);
+const lookEmoji = (kind, id) =>
+  LOOKS[kind].find((x) => x.id === id)?.emoji || (kind === 'frame' ? '⚪' : '📕');
+
+/** The shop's frames and covers: each with its price, and options to show one or buy it. */
+function looksPart(player, coins) {
+  const lines = [say('bot_lantern.shop_looks_help'), ''];
+  const worn = {};
+  const options = [];
+  for (const kind of LOOK_KINDS) {
+    const { list, worn: w } = lookList(player, kind);
+    worn[kind] = w;
+    for (const x of list.filter((l) => l.id)) {
+      lines.push(
+        say('bot_lantern.shop_flame_line', {
+          mark: x.owned ? '✅' : '▫️',
+          emoji: lookEmoji(kind, x.id),
+          name: lookName(kind, x.id),
+          cost: x.cost,
+        }),
+      );
+    }
+    for (const x of list.filter((l) => l.id !== w && (l.owned || l.cost <= coins))) {
+      options.push({
+        label: say(x.owned ? 'bot_lantern.shop_look_wear_opt' : 'bot_lantern.shop_look_buy_opt', {
+          name: lookName(kind, x.id),
+        }).slice(0, 100),
+        ...(x.owned ? {} : { description: `${x.cost} 🪙` }),
+        value: `${kind}:${x.id}`,
+        emoji: { name: lookEmoji(kind, x.id) },
+      });
+    }
+  }
+  lines.splice(
+    2,
+    0,
+    say('bot_lantern.shop_looks_worn', {
+      frame: lookName('frame', worn.frame),
+      cover: lookName('cover', worn.cover),
+    }),
+    '',
+  );
+  return { text: lines.join('\n'), options };
+}
+
+/** A frame or cover chosen: shown from now on, bought first if it's new to them. */
+async function doLook(ctx, { uid, kind, id }) {
+  const out = await chooseLook({ uid, kind, id, player: await readPlayer(uid) });
+  const named = { emoji: lookEmoji(kind, id), name: lookName(kind, id) };
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: named.name, cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.bought) await count(uid, 'buy');
+  return updateShop(
+    ctx,
+    uid,
+    out.bought
+      ? say('bot_lantern.shop_look_bought_now', { ...named, coins: out.coins })
+      : say('bot_lantern.shop_look_now', named),
+  );
 }
 
 /** A flame chosen: stoked in from now on, bought first if it's new to them. */
 async function doFlame(ctx, { uid }) {
   const value = String(ctx.interaction?.data?.values?.[0] || '');
+  // The same menu holds the frames and covers (`frame:<id>`, `cover:<id>`; '' the plain one)
+  const [kind, look] = value.split(':');
+  if (look !== undefined && LOOK_KINDS.includes(kind)) return doLook(ctx, { uid, kind, id: look });
   const id = value === 'gold' ? '' : value;
   const out = await chooseFlame({ uid, id, player: await readPlayer(uid) });
   if (out.result === 'poor') {
@@ -1901,6 +1982,7 @@ async function showAlbum(
       const out = await bookImage({
         stickers,
         owned: p.stickers,
+        cover: lookPicture('cover', wornLook(p, 'cover')),
         spread,
         site,
         rarityName,

@@ -11,10 +11,14 @@ import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { picture } from './_lantern_book.js';
 import { titleKey, titleList } from './_lantern_titles.js';
+import { lookPicture, wornLook } from './_lantern_looks.js';
 
 const W = 1000;
 const H = 640;
 const INK = '#2b1a0c';
+// A frame picture's side, drawn so its hole (356 of 1024 across the middle) meets the
+// picture's rim (82)
+const FRAME = Math.round((82 * 1024) / 356);
 const BROWN = '#6b4e2e';
 
 const esc = (s) =>
@@ -91,9 +95,12 @@ const ICONS = {
  * (keys under bot_lantern.profile_*).
  */
 export async function profileImage({ player, name, avatarUrl, place, site, say }) {
-  const [banner, face] = await Promise.all([
+  // Their frame (api/_lantern_looks.js): around the picture, its hole the picture's rim
+  const framePath = lookPicture('frame', wornLook(player, 'frame'));
+  const [banner, face, frame] = await Promise.all([
     picture(site, '/images/lantern/banner.webp', 1600),
     avatar(avatarUrl),
+    framePath ? picture(site, framePath, 512) : null,
   ]);
   const p = player;
   const share = p.need ? Math.min(1, Math.max(0, p.into / p.need)) : 0;
@@ -142,6 +149,7 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
   <rect x="${bar.x}" y="${bar.y}" width="${fill}" height="${bar.h}" rx="${bar.h / 2}" fill="url(#ember)"/>
   <text x="${bar.x + 26}" y="${bar.y + 32}" font-size="26" font-weight="700" fill="${INK}">${esc(say('bot_lantern.profile_level', { level: p.level }))}</text>
   <text x="${bar.x + bar.w - 26}" y="${bar.y + 32}" font-size="24" font-weight="700" fill="${INK}" text-anchor="end">${esc(say('bot_lantern.profile_xp', { into: p.into, need: p.need }))}</text>
+  ${frame ? `<image href="${frame}" x="${242 - FRAME / 2}" y="${440 - FRAME / 2}" width="${FRAME}" height="${FRAME}"/>` : ''}
   <circle cx="242" cy="440" r="82" fill="#b8975a"/>
   ${
     face

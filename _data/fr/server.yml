@@ -626,7 +626,6 @@ bot_lantern:
   shop_flames_worn: "**Vous alimentez en :** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Or · celle de la balise"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Choisissez votre flamme…
   shop_flame_wear_opt: Alimenter en {name}
   shop_flame_buy_opt: Acheter {name} et alimenter en
   shop_flame_now: "{emoji} Vos ajouts brûlent maintenant **{name}**."

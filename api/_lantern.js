@@ -627,6 +627,15 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
+    // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
+    frame: h.frame || '',
+    frames: String(h.frames || '')
+      .split(',')
+      .filter(Boolean),
+    cover: h.cover || '',
+    covers: String(h.covers || '')
+      .split(',')
+      .filter(Boolean),
     // When their stokes earn rewards again (0: now)
     rewardAt: Number(h.rewardAt) || 0,
   };

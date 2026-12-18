@@ -629,7 +629,6 @@ bot_lantern:
   shop_flames_worn: "**Вы подкидываете в цвете:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Золотой · родной цвет маяка"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Выберите свой огонь…
   shop_flame_wear_opt: Подкидывать в {name}
   shop_flame_buy_opt: Купить {name} и подкидывать в нем
   shop_flame_now: "{emoji} Ваши подкидывания теперь горят **{name}**."

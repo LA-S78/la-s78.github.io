@@ -626,7 +626,6 @@ bot_lantern:
   shop_flames_worn: "**Körükleme rengin:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Altın · fenerin orijinal rengi"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Alevini seç…
   shop_flame_wear_opt: "{name} rengiyle körükle"
   shop_flame_buy_opt: "{name} rengini al ve onunla körükle"
   shop_flame_now: "{emoji} Körüklemelerin artık **{name}** renginde yanıyor."

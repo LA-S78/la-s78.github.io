@@ -629,7 +629,6 @@ bot_lantern:
   shop_flames_worn: "**Ваш колір розпалювання:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Золотий · колір маяка"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Оберіть полум'я…
   shop_flame_wear_opt: Розпалювати {name}
   shop_flame_buy_opt: Купити {name} та розпалювати ним
   shop_flame_now: "{emoji} Ваші розпалювання тепер мають колір **{name}**."

@@ -2280,6 +2280,56 @@
   box-shadow: 0 0 8px var(--warm);
 }
 
+/* Frames and album covers (owner, 2026-12-18; api/_lantern_looks.js): the shop's pictures */
+.ln-look-pic {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #1a1410;
+}
+.ln-look-plain.is-frame {
+  border-radius: 50%;
+  border: 3px solid var(--ln-brass);
+  background: #6b4e2e;
+}
+.ln-look-plain.is-cover {
+  background: linear-gradient(135deg, #3c2616 0%, #24150b 55%, #342012 100%);
+  box-shadow: inset 0 0 0 4px #e9dab6;
+}
+/* The Ring of Fire round the profile picture: its hole (356 of 1024 across) meets the
+   picture's edge, so the picture is 69.5% of the frame */
+.ln-app[data-ln-frame] .ln-avatar {
+  position: relative;
+  overflow: visible;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  background: url('/images/lantern/looks/frame-fire.webp') center / contain no-repeat;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
+  position: relative;
+}
+/* The Burning Tome: the album's book drawn from the picture's edges (its corners kept, its
+   sides stretched to the pages' height), the pages its own */
+.ln-app[data-ln-cover='fire'] .ln-cover {
+  padding: 0;
+  border: solid transparent;
+  border-width: 22px 26px 28px;
+  border-radius: 6px;
+  border-image: url('/images/lantern/looks/cover-fire.webp') 70 118 92 118 fill / 22px 26px 28px
+    stretch;
+  background: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread {
+  background: rgba(241, 227, 196, 0.35);
+  box-shadow: inset 0 0 26px rgba(120, 50, 10, 0.35);
+}
+
 /* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
    up behind a ragged glowing edge (two copies of its picture under moving masks, made in
    js/lantern.js), embers rise and the coins pop up; then it comes back, one copy fewer. */

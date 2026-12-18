@@ -89,7 +89,8 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
-const PICTURE = /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|book|banner)\.webp$/;
+const PICTURE =
+  /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|book|banner|looks\/(frame|cover)-[a-z0-9-]+)\.webp$/;
 
 const LIVE = 'https://la-s78.app';
 
@@ -179,9 +180,10 @@ function tinted({ data, info }, colour, opacity) {
 }
 
 /** The open book at the spread's size, as raw pixels (null without its picture). */
-const bookBase = (site) =>
-  once(`${site}|book`, async () => {
-    const bytes = await pictureBytes(site, '/images/lantern/book.webp');
+const bookBase = (site, cover = '') =>
+  once(`${site}|book|${cover}`, async () => {
+    // Its cover (api/_lantern_looks.js: the same shape as the plain book), or the plain one
+    const bytes = await pictureBytes(site, cover || '/images/lantern/book.webp');
     if (!bytes) throw new Error('no book');
     const { data, info } = await sharp(bytes)
       .resize(WIDTH, HEIGHT, { fit: 'fill' })
@@ -301,7 +303,8 @@ function slot(s, got, art, x, y, rarityName) {
  * The album's spread `spread` (0-based) as a picture ({ webp, spread, total }). `stickers`: today's (with rarities),
  * `owned`: { id: { n, shiny, alt? } }, `site`: where the pictures are, `rarityName`: r → its word
  * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
- * the first page's heading on a guest alliance's spread (marked in ember, as a separate part).
+ * the first page's heading on a guest alliance's spread (marked in ember, as a separate part),
+ * `cover`: the album's cover picture (api/_lantern_looks.js; '' the plain book).
  */
 export async function bookImage({
   stickers,
@@ -312,13 +315,14 @@ export async function bookImage({
   title,
   subtitle,
   guestTitle = (tag) => `[${tag}]`,
+  cover = '',
 }) {
   const spreads = albumSpreads(stickers);
   const total = spreads.length;
   const at = Math.min(Math.max(0, spread), total - 1);
   const { guest, stickers: shown } = spreads[at];
   const [book, ...arts] = await Promise.all([
-    bookBase(site),
+    bookBase(site, cover),
     ...shown.map((s) =>
       s.image === false
         ? null

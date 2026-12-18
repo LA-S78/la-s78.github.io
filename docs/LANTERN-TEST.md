@@ -226,6 +226,11 @@ Pick 3 to 5 players, ideally in different time zones.
       prices. Buy one: your stokes burn in it. Stoke: the game's picture in Discord and the
       website's brazier (glow and embers too) turn your colour for everyone, until someone else
       stokes (Gold again for a player without one). Choose Gold to go back.
+- [ ] **Frames and covers:** the shop's 🖼️ Frames and covers lists Ring of Fire (250) and
+      Burning Tome (300). Buy the ring from the menu: Profile (and a shared card) shows the
+      flames round your picture, in Discord and on the website's Profile tab. Buy the book: the
+      album is drawn in it, in Discord and on the website. Choose Plain frame / Plain book to go
+      back (no second charge to show them again).
 - [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
       black with a thin white edge, and the page's embers are dark smoke with white sparks. On
       Christmas or New Year the courtyard is dark while the fire is cold and lights up in the
