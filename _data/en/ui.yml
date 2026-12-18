@@ -92,6 +92,12 @@ pages:
   
   #guide pages
   guide_panes:
+    kill_event:
+      title: "Kill Event"
+      subtitle: "Raiding your Alliance Duel opponent"
+    frozen_era:
+      title: "Frozen Era"
+      subtitle: "Season 2 survival guide"
     heroes:
       title: "Heroes & Builds"
       subtitle: "Heroes & Builds"
@@ -158,6 +164,35 @@ pages:
 
 #navigation bar text
 nav_anchors:
+  thief_shop: "Thief Hunt Store"
+  thief_coins: "Lion Coins"
+  thief_explanation: "Thief Hunt"
+  t10_calc: "T10 Calculator"
+  sanctuary_tips: "Efficiency & Spending"
+  sanctuary_prereqs: "Level Prerequisites Chart"
+  kingdom_objectives: "Strategic Focus"
+  kill_event_targets: "Who to Hit"
+  kill_event_home: "Getting Home"
+  kill_event_travel: "Getting There"
+  frozen_era_heroes: "Hero Power-Ups"
+  frozen_era_war: "Fire Crystal War"
+  frozen_era_factions: "Factions"
+  frozen_era_realm: "The Snow Realm"
+  frozen_era_buildings: "Furnaces & Buildings"
+  frozen_era_resources: "Era Resources"
+  frozen_era_temperature: "Temperature"
+  duel_day6: "Day 6: Invasion"
+  duel_day5: "Day 5: War Prep"
+  duel_day4: "Day 4: Heroes"
+  duel_day3: "Day 3: Research"
+  duel_day2: "Day 2: Territory"
+  duel_day1: "Day 1: Raven"
+  duel_overview: "Overview"
+  crystal_controls: "Controls"
+  crystal_late: "Late Method"
+  crystal_clusters: "Clusters"
+  crystal_skills: "Skills"
+  crystal_valley: "The Valley"
   server_rules: "Server Rules"
   rotation: "Rotation"
   rewards: "Rewards"

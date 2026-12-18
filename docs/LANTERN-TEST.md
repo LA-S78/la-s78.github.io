@@ -45,6 +45,9 @@ There are two places to test:
       it (each +10 XP, +2 coins): "held off by …". **An oil thief now**: five barrels; each player
       searches one (the searched ones grey out); the finder gets +20 XP, +5 coins and the stolen
       oil back. **End the event** lets one run out ("blew itself out", "got away").
+      Pictures: during a gale the wind sways over the brazier; the thief peeks out beside it,
+      paws up once caught (gone if he got away); barrels on the search buttons. In Discord the
+      swirl, then the thief peeking or caught, sits beside the event's line.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 

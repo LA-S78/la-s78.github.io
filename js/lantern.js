@@ -491,6 +491,7 @@ function drawEvent() {
   const box = $('ln-event');
   const ev = state.data.beacon.event;
   box.hidden = !ev;
+  drawEventArt(ev);
   if (!ev) return;
   box.dataset.on = String(ev.on);
   box.dataset.kind = ev.kind;
@@ -523,10 +524,27 @@ function drawEvent() {
         ? Array.from(
             { length: ev.spots },
             (_, i) =>
-              `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}>🛢️ ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+              `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
           ).join('')
         : '';
   }
+}
+
+const EVENT_ART = '/images/lantern/events/';
+
+/**
+ * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
+ * the oil thief peeking out from behind a barrel while he drinks, caught with his paws up after.
+ */
+function drawEventArt(ev) {
+  $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
+  const thief = $('ln-thief');
+  const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
+  thief.hidden = !pose;
+  if (!pose || thief.dataset.pose === pose) return;
+  thief.dataset.pose = pose;
+  thief.src = `${EVENT_ART}thief-${pose}.webp`;
+  thief.height = pose === 'peek' ? 327 : 382;
 }
 
 /** A shield against the gale, or a barrel searched. */

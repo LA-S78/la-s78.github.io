@@ -225,6 +225,10 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
     {
       color: READY_COLOR[ready],
       description: status.join('\n'),
+      // The event's picture beside its line: the gale, the thief peeking, or caught
+      ...(eventArt(ev)
+        ? { thumbnail: { url: `${site}/images/lantern/events/${eventArt(ev)}` } }
+        : {}),
       // "Updated · 14:32" (each viewer's own clock): every redraw changes the message, so
       // Discord redraws its relative times too, 🔄 included
       footer: { text: say('bot_lantern.updated') },
@@ -262,6 +266,14 @@ function buttons(b, now = Date.now()) {
     emoji: { name: '📖' },
   });
   return [{ type: 1, components: row }];
+}
+
+/** The event's picture file (images/lantern/events/), or none once it's over (a caught thief stays). */
+function eventArt(ev) {
+  if (!ev) return null;
+  if (ev.kind === 'gale') return ev.on ? 'gale-thumb.webp' : null;
+  if (ev.on) return 'thief-peek.webp';
+  return ev.caught ? 'thief-caught.webp' : null;
 }
 
 /** An event's line on the message: running (what to do, until when) or how it ended. */
