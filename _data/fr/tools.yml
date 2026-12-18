@@ -1928,6 +1928,60 @@ lantern_engage:
   col_day: Jour (UTC)
   col_players: Joueurs
   note: 'Les nombres de joueurs sont des estimations du nombre de personnes différentes ayant joué : aucun identifiant ni nom n''est conservé, seulement des décomptes. Un joueur utilisant deux endroits compte une fois dans « Joueurs » et une fois dans chaque emplacement. Les vérifications automatiques de la page ne sont pas comptées, seulement les actions des joueurs ; l''album et la boutique sur la page sont toujours affichés, ils ne sont donc comptés que sur Discord.'
+usage_card:
+  title: Utilisation du plan gratuit
+  loading: Chargement…
+  failed: 'Les chiffres d''utilisation n''ont pas pu être chargés : {error}'
+  help: 'Le site compte sa propre utilisation des plans gratuits : commandes de stockage Upstash, CPU actif et appels de fonction Vercel. Le site en ligne et le site de test partagent les deux, donc les deux sont comptés. Chaque serveur enregistre ses comptes toutes les quelques minutes, les chiffres sont donc légèrement en retard et sous-estimés ; les pages d''Upstash et de Vercel font foi.'
+  reload: Actualiser
+  meter_commands: Commandes de stockage Upstash
+  meter_cpuMs: CPU actif Vercel
+  meter_calls: Appels de fonction Vercel
+  state_ok: OK
+  state_watch: Surveiller
+  state_over: Dépassement en fin de mois
+  bar_label: "{used}% utilisé, {projected}% à la fin du mois"
+  used: "{used} sur {limit} ({pct}%)"
+  projected: estimé à {n}
+  today: Aujourd'hui {n}
+  pace: environ {n} par jour
+  sites: En ligne {live} · site de test {dev}
+  lined_from: aligné avec le chiffre réel le {when}
+  flag_passes: "{what} : à ce rythme, le mois se terminera à environ {n}, dépassant la limite gratuite vers le {when}."
+  flag_over: "{what} : {n} utilisé, dépasse la limite gratuite."
+  not_counted: 'Non compté ici : stockage de fonction Vercel, transfert de données et requêtes CDN (seul Vercel peut les voir).'
+  parts_title: Où est allée l'utilisation d'aujourd'hui
+  parts_note: Le CPU d'une partie est mesuré par appel, donc les appels s'exécutant en même temps peuvent compter une partie deux fois ; le compteur ci-dessus compte le CPU de chaque serveur une fois.
+  nothing_yet: Rien n'est encore compté aujourd'hui.
+  col_part: Partie du site
+  col_commands: Commandes de stockage
+  col_cpu: CPU
+  col_calls: Appels
+  part_lantern-discord: Lanterne dans Discord (boutons, albums, profils, manches)
+  part_lantern-page: Page Lanterne (site web et Activité)
+  part_check: Vérification de 5 minutes (rappels, message Lanterne, tâches quotidiennes)
+  part_board: Tableau de planification et carte
+  part_discord: Autres commandes et boutons Discord
+  part_site: Tout le reste (pages, outils d'Intendant, connexion)
+  days_title: 7 derniers jours
+  col_day: Jour (UTC)
+  day_today: "{day} (jusqu'à présent)"
+  hours: "{h} h {m} min"
+  minutes: "{m} min {s} s"
+  seconds: "{s} s"
+  line_title: S'aligner sur les chiffres réels
+  line_help: Saisissez ce qu'Upstash et Vercel affichent maintenant (n'importe lequel ; laisser vide conserve le dernier). La carte ajoute ensuite ses propres comptes à partir de là et indique l'écart. Si le mois d'un plan ne commence pas le 1er, indiquez son jour de début.
+  field_commands: Commandes Upstash ce mois-ci
+  field_cpu: CPU actif Vercel (minutes)
+  field_calls: Appels de fonction Vercel
+  field_upstash_day: Le mois Upstash commence le jour
+  field_vercel_day: Le mois Vercel commence le jour
+  save: Enregistrer
+  saved: Enregistré.
+  fewer: moins
+  more: plus
+  apart: "{what}, aligné le {when} : le site a compté {pct}% de {dir} que le chiffre réel."
+  apart_late: "{what}, aligné le {when} : le site a compté {pct}% de {dir} que le chiffre réel (le comptage n'ayant commencé que le {since}, cela inclut ce qui est arrivé avant)."
 board_pings:
   title: Notifications du tableau de planification
   loading: Chargement...

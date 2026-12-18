@@ -1928,6 +1928,60 @@ lantern_engage:
   col_day: Gün (UTC)
   col_players: Oyuncular
   note: 'Oyuncu sayıları kaç farklı kişinin oynadığına dair tahminlerdir: ID veya isim tutulmaz, sadece sayımlar tutulur. İki yeri kullanan bir oyuncu "Oyuncular" kısmında bir kez, her bir yerde ise ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan yalnızca Discord''da sayılırlar.'
+usage_card:
+  title: Ücretsiz plan kullanımı
+  loading: Yükleniyor…
+  failed: 'Kullanım verileri yüklenemedi: {error}'
+  help: 'Site, ücretsiz planların kendi kullanımını sayar: Upstash depo komutları ve Vercel Aktif CPU ile fonksiyon çağrıları. Canlı site ve test sitesi ikisini de paylaştığı için her ikisi de sayılır. Her sunucu kendi sayılarını birkaç dakikada bir kaydeder, bu yüzden rakamlar biraz geriden gelir ve biraz düşük kalır; Upstash ve Vercel''in kendi sayfaları kesin sonucu gösterir.'
+  reload: Yenile
+  meter_commands: Upstash depo komutları
+  meter_cpuMs: Vercel Aktif CPU
+  meter_calls: Vercel fonksiyon çağrıları
+  state_ok: Tamam
+  state_watch: İzleniyor
+  state_over: Ay sonuna kadar limit aşıldı
+  bar_label: "%{used} kullanıldı, ay sonunda %{projected} olması bekleniyor"
+  used: "{limit} üzerinden {used} (%{pct})"
+  projected: tahmini {n}
+  today: Bugün {n}
+  pace: günlük yaklaşık {n}
+  sites: Canlı {live} · test sitesi {dev}
+  lined_from: "{when} tarihinde gerçek rakamlarla eşleştirildi"
+  flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
+  flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
+  not_counted: 'Burada sayılmayanlar: Vercel fonksiyon depolama, veri aktarımı ve CDN istekleri (bunları sadece Vercel görebilir).'
+  parts_title: Bugünkü kullanımın dağılımı
+  parts_note: Bir parçanın CPU'su çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar CPU'nun bir kısmını iki kez sayabilir; yukarıdaki sayaç her sunucunun CPU'sunu bir kez sayar.
+  nothing_yet: Bugün henüz bir şey sayılmadı.
+  col_part: Sitenin parçası
+  col_commands: Depo komutları
+  col_cpu: CPU
+  col_calls: Çağrılar
+  part_lantern-discord: Discord'daki Lantern (butonlar, albümler, profiller, turlar)
+  part_lantern-page: Lantern sayfası (web sitesi ve Aktivite)
+  part_check: 5 dakikalık kontrol (hatırlatıcılar, Lantern mesajı, günlük işler)
+  part_board: Planlama panosu ve harita
+  part_discord: Diğer Discord komutları ve butonlar
+  part_site: Diğer her şey (sayfalar, Steward araçları, giriş)
+  days_title: Son 7 gün
+  col_day: Gün (UTC)
+  day_today: "{day} (şu ana kadar)"
+  hours: "{h} sa {m} dk"
+  minutes: "{m} dk {s} sn"
+  seconds: "{s} sn"
+  line_title: Gerçek rakamlarla eşleştirme
+  line_help: Upstash ve Vercel'in şu an gösterdiği rakamları girin (herhangi birini; boş bırakılanlar sonuncuyu korur). Kart, kendi sayılarını oradan itibaren ekler ve aralarındaki farkı söyler. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü belirtin.
+  field_commands: Bu ayki Upstash komutları
+  field_cpu: Vercel Aktif CPU (dakika)
+  field_calls: Vercel fonksiyon çağrıları
+  field_upstash_day: Upstash ayı şu gün başlar
+  field_vercel_day: Vercel ayı şu gün başlar
+  save: Kaydet
+  saved: Kaydedildi.
+  fewer: daha az
+  more: daha fazla
+  apart: "{what}, {when} tarihinde eşleştirildi: site, gerçek rakamdan %{pct} {dir} sayım yaptı."
+  apart_late: "{what}, {when} tarihinde eşleştirildi: site, gerçek rakamdan %{pct} {dir} sayım yaptı (sayıma sadece {since} tarihinde başladığı için, bu önceki dönemi de içerir)."
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…
