@@ -370,6 +370,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      `lantern-dry`; +10 XP, +2 coins each) or one buys 🔥 Dry kindling for 20 coins
      (`lantern:kindling`, `lantern-kindling`; +15 XP).
    Test panel: "A caravan now", "Damp wood now".
+   **When an event begins (owner, 2026-12-18)** the game's message moves down to be the
+   channel's newest (posted anew, the old one deleted, the new one pinned), so the channel shows
+   something new; only edited if it's the newest already or a spark round has it.
    **Their pictures (owner's art, Gemini, 2026-12-18)** in `images/lantern/events/`:
    `caravan-wait.webp` (the merchant waving beside his camel, the barrel on its back) while the
    caravan is there, `caravan-paid.webp` (rolling the barrel over) once it's paid, nothing when
