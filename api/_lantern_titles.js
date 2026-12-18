@@ -1,0 +1,137 @@
+// api/_lantern_titles.js
+// Keep the Lantern Lit's titles (owner, 2026-12-18: "cosmetics", titles first; generic names
+// for now, to be renamed with the players later). A title is shown under the player's name on
+// their profile card and beside it on the leaderboards. A player wears one they own:
+//   - level    the titles levels give (TITLES in api/_lantern.js), from the level reached; the
+//              one for their level is worn until they choose another (so nothing changes for
+//              anyone who never chooses)
+//   - earned   for what they've done (EARNED: relights, stokes, stickers collected, Shiny
+//              stickers held, coins given to the Hearth); never sold, so they mean something
+//   - bought   for coins (BOUGHT), kept for good once bought
+// In the player's hash (api/_lantern.js): `title` (the one worn; empty: their level's) and
+// `titles` (bought ones, comma-separated). Helpers, not an endpoint.
+
+import { store } from './_map_session.js';
+import { TITLES, lanternPrefix } from './_lantern.js';
+import { STICKERS } from './_lantern_stickers.js';
+
+/** Titles for coins, cheapest first. */
+export const BOUGHT = [
+  { id: 'night_watch', cost: 100 },
+  { id: 'ash_walker', cost: 150 },
+  { id: 'oil_merchant', cost: 200 },
+  { id: 'cinder_saint', cost: 300 },
+  { id: 'eternal_flame', cost: 500 },
+];
+
+/** Titles earned by play: the figure (from the player's record) and how much of it. */
+export const EARNED = [
+  { id: 'lamplighter', stat: 'relights', need: 25 },
+  { id: 'tireless', stat: 'stokes', need: 200 },
+  { id: 'collector', stat: 'kinds', need: 30 },
+  { id: 'shiny_hunter', stat: 'shinies', need: 5 },
+  { id: 'hearth_friend', stat: 'given', need: 500 },
+];
+
+const LEVEL_IDS = TITLES.map(([, key]) => key);
+
+/** Every title's id. */
+export const TITLE_IDS = new Set([
+  ...LEVEL_IDS,
+  ...EARNED.map((e) => e.id),
+  ...BOUGHT.map((b) => b.id),
+]);
+
+/** A title's string key (level titles keep their old ones). */
+export const titleKey = (id) =>
+  LEVEL_IDS.includes(id) ? `bot_lantern.profile_title_${id}` : `bot_lantern.title_${id}`;
+
+/** The figures the earned titles count, from a player (readPlayer's answer). */
+export function titleStats(p) {
+  const held = Object.entries(p?.stickers || {}).filter(([id]) =>
+    STICKERS.some((s) => s.id === id),
+  );
+  return {
+    relights: Number(p?.relights) || 0,
+    stokes: Number(p?.stokes) || 0,
+    given: Number(p?.given) || 0,
+    kinds: held.filter(([, g]) => g.n > 0).length,
+    shinies: held.reduce((n, [, g]) => n + (Number(g.shiny) || 0), 0),
+  };
+}
+
+/** The title a player's level gives. */
+const levelTitle = (level) =>
+  TITLES.reduce((got, [from, key]) => (level >= from ? key : got), TITLES[0][1]);
+
+/**
+ * Every title for a player, in the shop's order (level, earned, bought): [{ id, kind, owned,
+ * cost?, have?, need?, from? }], and the one they wear ({ worn, chosen }).
+ */
+export function titleList(p) {
+  const level = Number(p?.level) || 1;
+  const stats = titleStats(p);
+  const bought = new Set(p?.titles || []);
+  const list = [
+    ...TITLES.map(([from, id]) => ({ id, kind: 'level', owned: level >= from, from })),
+    ...EARNED.map((e) => ({
+      id: e.id,
+      kind: 'earned',
+      owned: stats[e.stat] >= e.need,
+      have: Math.min(stats[e.stat], e.need),
+      need: e.need,
+      stat: e.stat,
+    })),
+    ...BOUGHT.map((b) => ({ id: b.id, kind: 'bought', owned: bought.has(b.id), cost: b.cost })),
+  ];
+  const chosen = String(p?.title || '');
+  const wearable = list.some((t) => t.id === chosen && t.owned);
+  return { list, chosen: wearable ? chosen : '', worn: wearable ? chosen : levelTitle(level) };
+}
+
+// Buys a title and wears it (KEYS[1] the player; ARGV: id, cost). 1: bought; 0: too few coins;
+// 2: already theirs (worn now).
+const BUY_TITLE = `
+local have = ',' .. (redis.call('HGET', KEYS[1], 'titles') or '') .. ','
+if string.find(have, ',' .. ARGV[1] .. ',', 1, true) then
+  redis.call('HSET', KEYS[1], 'title', ARGV[1])
+  return 2
+end
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[2]) then return 0 end
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
+local list = redis.call('HGET', KEYS[1], 'titles')
+redis.call('HSET', KEYS[1], 'titles', (list and list ~= '') and (list .. ',' .. ARGV[1]) or ARGV[1], 'title', ARGV[1])
+return 1`;
+
+/**
+ * A player chooses a title ('' = their level's), buying it first if it's for sale. `player`:
+ * their record now (readPlayer). Returns { result: 'ok', id, bought, coins? }, 'locked' (not
+ * earned yet), 'poor' ({ coins, cost }), 'none' (no such title) or 'new' (never played).
+ */
+export async function chooseTitle({ uid, id, player, env = process.env }) {
+  if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
+    return { result: 'new' };
+  const key = `${lanternPrefix(env)}p:${uid}`;
+  const want = String(id || '');
+  if (!want) {
+    await store([['HSET', key, 'title', '']], { env });
+    return { result: 'ok', id: '', bought: false };
+  }
+  const t = titleList(player).list.find((x) => x.id === want);
+  if (!t) return { result: 'none' };
+  if (t.kind !== 'bought') {
+    if (!t.owned) return { result: 'locked' };
+    await store([['HSET', key, 'title', want]], { env });
+    return { result: 'ok', id: want, bought: false };
+  }
+  const [done, coins] = await store(
+    [
+      ['EVAL', BUY_TITLE, 1, key, want, t.cost],
+      ['HGET', key, 'coins'],
+    ],
+    { env },
+  );
+  if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: t.cost };
+  return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
+}

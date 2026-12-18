@@ -322,6 +322,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    sent on the same channel too (`beacon`: the beacon as the page sees it, names only, a waiting
    sticker as its rarity), so a waiting sticker shows on the page as soon as in Discord; before,
    the page saw it only at its next 30-second check, and claims are first come, first served.
+   **Titles (owner, 2026-12-18; cosmetics, step 1):** the shop gains a Titles section (a third
+   embed and a menu in Discord, `lantern:shoptitle`; a third part on the page, `lantern-title`):
+   level titles as before, five earned by play and five for coins (`api/_lantern_titles.js`,
+   names generic for now). The one worn shows on the profile card and on `/fire-stats`.
+   Next: the weekly shop (a cosmetic of the week, an alliance goal), frames and album covers,
+   then alt art with burning spare copies for coins.
 
 ## What the owner provides
 

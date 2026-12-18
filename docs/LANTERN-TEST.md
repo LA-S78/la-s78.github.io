@@ -109,6 +109,11 @@ Pick 3 to 5 players, ideally in different time zones.
       sticker you have twice (both regular): **Reroll a copy** trades it and shows the new
       sticker. Open one you hold as 1 regular + 1 Shiny: no buttons, and a note that the last
       of each kind is kept.
+- [ ] **Titles:** the shop's 🏷️ Titles (Discord) lists the level, earned and bought titles,
+      with ✅ on yours, progress on the earned ones and prices. Choose one you have in the menu:
+      the shop says "You now wear…", and your profile card and `/fire-stats` show it. Buy one
+      (coins go down, worn at once); choose "Your level's title" to go back. On the page the
+      same under the shop: Wear / Buy buttons, the worn one marked "Wearing".
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/fire action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

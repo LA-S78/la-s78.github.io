@@ -1517,3 +1517,81 @@
     animation: none;
   }
 }
+
+/* The shop's Titles (2026-12-18): three groups of rows, each with what it takes */
+.ln-titles-part {
+  margin-top: 14px;
+}
+.ln-titles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 780px) {
+  .ln-titles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ln-title-group h4 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-title-group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-tt-row > div {
+  display: grid;
+  min-width: 0;
+}
+.ln-title-how {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-tt-row.is-locked strong {
+  color: var(--text-muted);
+}
+.ln-tt-row.is-worn {
+  border-color: color-mix(in srgb, var(--ln-brass) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 40%, transparent);
+}
+.ln-title-worn {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+.ln-wear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-wear .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+.ln-title-back {
+  margin-top: 8px;
+}

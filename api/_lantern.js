@@ -442,6 +442,11 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     // The shop (step S3b): coins given to the Hearth, and an Ember Market booster burning
     given: Number(h.given) || 0,
     boost: boostOf(h),
+    // Titles (api/_lantern_titles.js): the one worn ('' = their level's) and those bought
+    title: h.title || '',
+    titles: String(h.titles || '')
+      .split(',')
+      .filter(Boolean),
   };
 }
 

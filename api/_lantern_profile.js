@@ -10,7 +10,7 @@ import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { picture } from './_lantern_book.js';
-import { titleFor } from './_lantern.js';
+import { titleKey, titleList } from './_lantern_titles.js';
 
 const W = 1000;
 const H = 640;
@@ -101,7 +101,8 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
   const fill = share > 0 ? Math.max(bar.h, Math.round(bar.w * share)) : 0;
   const who = plain(name) || '?';
   const initial = [...who][0].toUpperCase();
-  const title = say(`bot_lantern.profile_title_${titleFor(p.level)}`);
+  // The title they wear (api/_lantern_titles.js): their level's unless they chose one
+  const title = say(titleKey(titleList(p).worn));
 
   const rows = [
     ['stokes', say('bot_lantern.profile_stokes'), String(p.stokes)],

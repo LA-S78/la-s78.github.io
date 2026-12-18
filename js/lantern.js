@@ -368,7 +368,7 @@ function drawProfile() {
   const me = d.me;
   const name = me.name || stored('auth-username') || '?';
   $('ln-me-name').textContent = name;
-  $('ln-me-rank').textContent = t(`title_${me.title || 'kindling'}`);
+  $('ln-me-rank').textContent = me.titleName || t(`title_${me.title || 'kindling'}`);
   const img = $('ln-avatar');
   const url = avatar();
   if (url && img.getAttribute('src') !== url) {
@@ -457,6 +457,80 @@ function drawShop() {
       </li>`,
     )
     .join('');
+  drawTitles();
+}
+
+/** A title's name: the server's (in the player's language), else the page's own. */
+const titleName = (x) => x?.name || t(`title_${x?.id || 'kindling'}`);
+
+/** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
+function drawTitles() {
+  const d = state.data;
+  const titles = d.titles;
+  $('ln-titles').closest('.ln-titles-part').hidden = !titles;
+  if (!titles) return;
+  const coins = d.me.coins || 0;
+  const worn = d.me.title;
+  const how = (x) => {
+    if (x.kind === 'level') return t('titles_from_level', { level: x.from });
+    if (x.kind === 'earned') {
+      return t('titles_progress', {
+        have: num(x.have),
+        need: num(x.need),
+        what: t(`titles_stat_${x.stat}`),
+      });
+    }
+    return '';
+  };
+  const button = (x) => {
+    if (x.id === worn) return `<span class="ln-title-worn">${esc(t('titles_worn'))}</span>`;
+    const off = state.busy ? ' disabled' : '';
+    if (x.owned) {
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${off}>${esc(t('titles_wear'))}</button>`;
+    }
+    if (x.kind === 'bought') {
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+    }
+    return '';
+  };
+  const groups = ['level', 'earned', 'bought'].map((kind) => {
+    const rows = titles.list
+      .filter((x) => x.kind === kind)
+      .map(
+        (
+          x,
+        ) => `<li class="ln-tt-row${x.owned ? '' : ' is-locked'}${x.id === worn ? ' is-worn' : ''}">
+          <div><strong>${esc(titleName(x))}</strong>${how(x) ? `<span class="ln-title-how">${esc(how(x))}</span>` : ''}</div>
+          ${button(x)}
+        </li>`,
+      )
+      .join('');
+    const back =
+      kind === 'level' && titles.chosen
+        ? `<button type="button" class="btn ln-wear ln-title-back" data-title=""${state.busy ? ' disabled' : ''}>${esc(t('titles_level_back'))}</button>`
+        : '';
+    return `<li class="ln-title-group"><h4>${esc(t(`titles_${kind}_group`))}</h4><ul>${rows}</ul>${back}</li>`;
+  });
+  $('ln-titles').innerHTML = groups.join('');
+}
+
+/** Wearing a title, buying it first if it's for sale ('' = their level's). */
+async function wear(btn) {
+  const id = btn.dataset.title;
+  const x = state.data.titles?.list.find((y) => y.id === id);
+  const out = await shopAction({ action: 'lantern-title', title: id });
+  if (!out) return;
+  const name = titleName(x);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'locked') return say([t('titles_locked', { name })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  const now = state.data.me.titleName || titleName({ id: state.data.me.title });
+  say(
+    [out.bought ? t('titles_bought', { name }) : t('titles_now', { name: now })],
+    'ok',
+    'ln-shop-toast',
+  );
 }
 
 /** Coins to a Hearth upgrade. */
@@ -1336,6 +1410,8 @@ function start() {
   document.querySelector('.ln-shop').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
+    const w = e.target.closest('.ln-wear');
+    if (w && !w.disabled) return wear(w);
     const b = e.target.closest('.ln-buy');
     if (b && !b.disabled) buy(b);
   });
