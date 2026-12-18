@@ -32,6 +32,7 @@ import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
 import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
+import { TITLE_IDS, chooseTitle, titleKey, titleList } from './_lantern_titles.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -79,7 +80,6 @@ import {
   THEME_MODES,
   postPicture,
   xpPlace,
-  titleFor,
   readiness,
   saveShown,
   savePost,
@@ -377,6 +377,7 @@ const BUTTON_EVENTS = {
   shop: 'shop',
   shopgive: 'give',
   shopbuy: 'buy',
+  shoptitle: 'shop',
   share: 'share',
   stats: 'stats',
 };
@@ -405,6 +406,7 @@ export async function handleLanternButton(ctx) {
     if (action === 'shop') return privately(ctx.res, await shopView(uid));
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
+    if (action === 'shoptitle') return await doTitle(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
     if (action === 'share') {
       // 📣 under the album or the profile card: the same picture, posted for everyone, and the
@@ -698,7 +700,7 @@ const progress = (into, need) => {
 
 /** The shop, privately: the Hearth's upgrades with their progress, the boosters, and menus. */
 async function shopView(uid, { note = '' } = {}) {
-  const shop = await readShop(uid);
+  const [shop, player] = await Promise.all([readShop(uid), readPlayer(uid)]);
   const hearthLines = [say('bot_lantern.shop_hearth_help'), ''];
   for (const u of HEARTH) {
     const lv = hearthLevel(shop.hearth[u.id]);
@@ -788,6 +790,8 @@ async function shopView(uid, { note = '' } = {}) {
       });
     }
   }
+  const titles = titlesPart(player, shop.coins);
+  if (titles.menu) components.push(titles.menu);
   return {
     content: [note, say('bot_lantern.shop_you', { coins: shop.coins, given: shop.given })]
       .filter(Boolean)
@@ -803,9 +807,81 @@ async function shopView(uid, { note = '' } = {}) {
         color: GOLD,
         description: marketLines.join('\n'),
       },
+      { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
     ],
     components,
   };
+}
+
+const titleName = (id) => say(titleKey(id));
+
+/** The shop's titles: every title with how to get it, and a menu to wear or buy one. */
+function titlesPart(player, coins) {
+  const { list, chosen, worn } = titleList(player);
+  const mark = (t) => (t.owned ? '✅' : '▫️');
+  const lines = [
+    say('bot_lantern.shop_titles_help'),
+    '',
+    say('bot_lantern.shop_titles_worn', { title: titleName(worn) }),
+  ];
+  const kinds = [
+    ['level', 'shop_titles_level', (t) => ({ from: t.from })],
+    [
+      'earned',
+      'shop_titles_earned',
+      (t) => ({ have: t.have, need: t.need, what: say(`bot_lantern.shop_title_stat_${t.stat}`) }),
+    ],
+    ['bought', 'shop_titles_bought', (t) => ({ cost: t.cost })],
+  ];
+  for (const [kind, head, more] of kinds) {
+    lines.push('', say(`bot_lantern.${head}`));
+    for (const t of list.filter((x) => x.kind === kind)) {
+      lines.push(
+        say(`bot_lantern.shop_title_${kind}_line`, {
+          mark: mark(t),
+          name: titleName(t.id),
+          ...more(t),
+        }),
+      );
+    }
+  }
+  const options = [];
+  if (chosen) {
+    const level = list.filter((t) => t.kind === 'level' && t.owned).pop();
+    options.push({
+      label: say('bot_lantern.shop_title_level_opt', { name: titleName(level.id) }).slice(0, 100),
+      value: 'level',
+    });
+  }
+  for (const t of list) {
+    if (t.id === worn) continue;
+    if (t.owned) {
+      options.push({
+        label: say('bot_lantern.shop_title_wear_opt', { name: titleName(t.id) }).slice(0, 100),
+        value: t.id,
+      });
+    } else if (t.kind === 'bought' && t.cost <= coins) {
+      options.push({
+        label: say('bot_lantern.shop_title_buy_opt', { name: titleName(t.id) }).slice(0, 100),
+        description: `${t.cost} 🪙`,
+        value: t.id,
+      });
+    }
+  }
+  const menu = options.length
+    ? {
+        type: 1,
+        components: [
+          {
+            type: 3,
+            custom_id: 'lantern:shoptitle',
+            placeholder: say('bot_lantern.shop_title_placeholder'),
+            options: options.slice(0, 25),
+          },
+        ],
+      }
+    : null;
+  return { text: lines.join('\n'), menu };
 }
 
 /** The shop answered in place (its menus are in a private message). */
@@ -863,6 +939,37 @@ async function doBuy(ctx, { uid }) {
       coins: out.coins,
     }),
   );
+}
+
+/** A title chosen: worn, bought first if it's for sale ('level': back to their level's). */
+async function doTitle(ctx, { uid }) {
+  const value = String(ctx.interaction?.data?.values?.[0] || '');
+  const id = value === 'level' ? '' : value;
+  const player = await readPlayer(uid);
+  const out = await chooseTitle({ uid, id, player });
+  if (out.result === 'none' || out.result === 'new') {
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  }
+  if (out.result === 'locked') {
+    return updateShop(ctx, uid, say('bot_lantern.shop_title_locked', { name: titleName(id) }));
+  }
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name: titleName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.bought) {
+    await count(uid, 'buy');
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_bought_now', { name: titleName(id), coins: out.coins }),
+    );
+  }
+  const worn = titleList({ ...player, title: id }).worn;
+  return updateShop(ctx, uid, say('bot_lantern.shop_title_now', { name: titleName(worn) }));
 }
 
 /** The album's heading: level, XP, stickers held and Shiny. */
@@ -1259,7 +1366,7 @@ async function showProfile(
             title: heading,
             color: GOLD,
             description: [
-              `**${say(`bot_lantern.profile_title_${titleFor(p.level)}`)}**`,
+              `**${say(titleKey(titleList(p).worn))}**`,
               `${say('bot_lantern.profile_level', { level: p.level })} · ${say('bot_lantern.profile_xp', { into: p.into, need: p.need })}`,
               `${say('bot_lantern.profile_stokes')}: **${p.stokes}** · ${say('bot_lantern.profile_relights')}: **${p.relights}**`,
               `${say('bot_lantern.profile_stickers')}: **${have}/${STICKERS.length}** · ${say('bot_lantern.profile_shiny')}: **${shiny}**`,
@@ -1617,12 +1724,19 @@ export async function handleStickersCommand(ctx) {
 
 const MEDALS = ['🥇', '🥈', '🥉'];
 
+/** A leaderboard row's title: the one they chose, or their level's. */
+const boardTitle = (r) => {
+  const level = titleList({ level: playerLevel(r.xp).level });
+  const id = TITLE_IDS.has(r.title) ? r.title : level.worn;
+  return titleName(id);
+};
+
 /** A leaderboard message: the top ten, with menus for the stat and the time range. */
 async function statsView(stat, range) {
   const { rows } = await leaderboard(lanternPrefix(), { stat, range });
   const lines = rows.map(
     (r) =>
-      `${MEDALS[r.place - 1] || `**${r.place}.**`} ${r.name.replace(/[*_~`|>\\]/g, '')} · **${r.n}**`,
+      `${MEDALS[r.place - 1] || `**${r.place}.**`} ${r.name.replace(/[*_~`|>\\]/g, '')} · *${boardTitle(r)}* · **${r.n}**`,
   );
   const menu = (id, list, current, label) => ({
     type: 1,

@@ -149,8 +149,8 @@ async function fromPlayers(prefix, stat, env) {
 }
 
 /**
- * A leaderboard: { rows: [{ uid, name, n, place }] } with the top ten (ties share a place),
- * names from the players' records.
+ * A leaderboard: { rows: [{ uid, name, title, xp, n, place }] } with the top ten (ties share
+ * a place), names, chosen titles ('' = their level's) and XP from the players' records.
  */
 export async function leaderboard(prefix, { stat, range, now = Date.now(), env } = {}) {
   if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
@@ -175,14 +175,15 @@ export async function leaderboard(prefix, { stat, range, now = Date.now(), env }
     .slice(0, TOP);
   const names = top.length
     ? await store(
-        top.map((r) => ['HGET', `${prefix}p:${r.uid}`, 'name']),
+        top.map((r) => ['HMGET', `${prefix}p:${r.uid}`, 'name', 'title', 'xp']),
         { env },
       )
     : [];
   let place = 0;
   const rows = top.map((r, i) => {
     if (i === 0 || r.n !== top[i - 1].n) place = i + 1;
-    return { ...r, name: names[i] || '?', place };
+    const [name, title, xp] = names[i] || [];
+    return { ...r, name: name || '?', title: title || '', xp: Number(xp) || 0, place };
   });
   return { rows };
 }

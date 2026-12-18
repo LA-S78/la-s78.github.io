@@ -16,6 +16,7 @@
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
+//   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
 //                                        Shiny copy, for a Shiny)
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
@@ -43,7 +44,6 @@ import {
   stoke,
   testAllowed,
   testChange,
-  titleFor,
   xpPlace,
   readTheme,
   readPost,
@@ -86,6 +86,16 @@ import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
 import { engagement, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
+import { chooseTitle, titleKey, titleList } from './_lantern_titles.js';
+
+/** The shop's Titles for the page: each with its name in the player's language. */
+function titlesView(me) {
+  const { list, chosen } = titleList(me);
+  return {
+    chosen,
+    list: list.map((x) => ({ ...x, name: say(titleKey(x.id)) })),
+  };
+}
 
 export function isLanternRequest(req) {
   return (
@@ -144,7 +154,16 @@ async function view(
     // chose one; Stewards get the picker
     theme: { ...theme, ...(steward ? { canSet: true } : {}) },
     // The profile card (step R3): their name, the title their level earns, and their numbers
-    me: { ...me, name, title: titleFor(me.level), ...(standing ? { place: standing } : {}) },
+    // (and since 2026-12-18 the title they wear, chosen or their level's, named in their
+    // language, and every title with what it takes: the shop's Titles)
+    me: {
+      ...me,
+      name,
+      title: titleList(me).worn,
+      titleName: say(titleKey(titleList(me).worn)),
+      ...(standing ? { place: standing } : {}),
+    },
+    titles: titlesView(me),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
     shop: shopView(given),
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
@@ -267,6 +286,16 @@ export async function lanternPage(req, res, { session, steward }) {
       const out = await buyBooster({ uid, booster: String(req.body?.booster || '') });
       if (out.result === 'ok') await count('buy');
       return answer({ result: out.booster ? { ...out, booster: out.booster.id } : out });
+    }
+    if (action === 'lantern-title') {
+      // Wear a title, buying it first if it's for sale (api/_lantern_titles.js)
+      const out = await chooseTitle({
+        uid,
+        id: String(req.body?.title || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
     }
     if (action === 'lantern-reroll') {
       const out = await reroll({
