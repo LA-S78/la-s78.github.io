@@ -23,6 +23,28 @@ const PAGES = [
   { x: 480, y: 40, w: 326 },
 ];
 const CELL = { w: 163, h: 228 };
+// What a page holds (its heading to its page number), in the plain book
+const CONTENT = { top: 40, bottom: 537 };
+// A cover whose parchment is smaller than the plain book's (api/_lantern_looks.js): each
+// page's parchment, clear of its flames (owner, 2026-12-18: the Burning Tome's flames cut
+// into the words and stickers), and everything on a page is drawn smaller to fit inside it
+const COVER_PAGES = {
+  '/images/lantern/looks/cover-fire.webp': [
+    { x: 110, y: 65, w: 278, h: 421 },
+    { x: 495, y: 69, w: 285, h: 417 },
+  ],
+};
+/** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
+function pageFit(cover, i) {
+  const area = COVER_PAGES[cover]?.[i];
+  if (!area) return null;
+  const page = PAGES[i];
+  const h = CONTENT.bottom - CONTENT.top;
+  const s = Math.min((area.w - 10) / page.w, (area.h - 6) / h);
+  const tx = area.x + area.w / 2 - (page.x + page.w / 2) * s;
+  const ty = area.y + area.h / 2 - (CONTENT.top + h / 2) * s;
+  return { s, tx, ty };
+}
 const ART = 118;
 const INK = '#3a2614';
 const PILL = {
@@ -329,22 +351,47 @@ export async function bookImage({
         : stickerLayer(site, s.id, Boolean(owned[s.id]), s.alt && owned[s.id]?.alt === 'shown'),
     ),
   ]);
-  const unders = [];
-  const parts = [];
+  const unders = [[], []];
+  const parts = [[], []];
   const laid = [];
+  const fits = [pageFit(cover, 0), pageFit(cover, 1)];
+  // Each page's drawing, moved into its cover's parchment
+  const onPage = (n, code) => {
+    const f = fits[n];
+    return f && code
+      ? `<g transform="matrix(${f.s.toFixed(4)} 0 0 ${f.s.toFixed(4)} ${f.tx.toFixed(2)} ${f.ty.toFixed(2)})">${code}</g>`
+      : code;
+  };
+  const shrunk = await Promise.all(
+    arts.map((a, i) => {
+      const f = fits[Math.floor(i / 4)];
+      if (!a || !f) return a;
+      return sharp(a.input)
+        .metadata()
+        .then(({ width }) =>
+          sharp(a.input)
+            .resize({ width: Math.round(width * f.s) })
+            .png()
+            .toBuffer(),
+        )
+        .then((input) => ({ input, pad: Math.round(a.pad * f.s) }));
+    }),
+  );
   shown.forEach((s, i) => {
     const page = PAGES[Math.floor(i / 4)];
     const j = i % 4;
     const x = page.x + (j % 2) * CELL.w;
     const y = page.y + 34 + Math.floor(j / 2) * CELL.h;
     const one = slot(s, owned[s.id], arts[i], x, y, rarityName);
-    unders.push(one.under);
-    parts.push(one.over);
+    const n = Math.floor(i / 4);
+    unders[n].push(one.under);
+    parts[n].push(one.over);
+    const f = fits[n] || { s: 1, tx: 0, ty: 0 };
     if (arts[i])
       laid.push({
-        input: arts[i].input,
-        left: Math.round(one.art.x * SCALE) - arts[i].pad,
-        top: Math.round(one.art.y * SCALE) - arts[i].pad,
+        input: shrunk[i].input,
+        left: Math.round((one.art.x * f.s + f.tx) * SCALE) - shrunk[i].pad,
+        top: Math.round((one.art.y * f.s + f.ty) * SCALE) - shrunk[i].pad,
         id: `${s.id}:${owned[s.id] ? 1 : 0}${s.alt && owned[s.id]?.alt === 'shown' ? ':alt' : ''}`,
       });
   });
@@ -358,9 +405,11 @@ export async function bookImage({
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
      <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
-    ? PAGES.map(
-        (p) =>
+    ? PAGES.map((p, n) =>
+        onPage(
+          n,
           `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
+        ),
       ).join('')
     : '';
   const folio = (page, n, anchor) =>
@@ -377,15 +426,19 @@ export async function bookImage({
   const below =
     svg(`${book ? '' : `<rect width="${BOOK.w}" height="${BOOK.h}" rx="12" fill="#e7d6b0"/>`}
   ${wash}
-  ${unders.join('')}`);
+  ${unders.map((u, n) => onPage(n, u.join(''))).join('')}`);
   // Over them: the words, pills and marks
-  const above = svg(`${heading(PAGES[0], guest ? guestTitle(guest) : title)}
-  ${heading(PAGES[1], subtitle, 'end')}
-  ${parts.join('')}
-  ${folio(PAGES[0], at * 2 + 1, 'start')}
-  ${folio(PAGES[1], at * 2 + 2, 'end')}`);
+  const above = svg(`${onPage(
+    0,
+    heading(PAGES[0], guest ? guestTitle(guest) : title) +
+      parts[0].join('') +
+      folio(PAGES[0], at * 2 + 1, 'start'),
+  )}
+  ${onPage(1, heading(PAGES[1], subtitle, 'end') + parts[1].join('') + folio(PAGES[1], at * 2 + 2, 'end'))}`);
   const key = createHash('sha1')
-    .update(`${site}|${Boolean(book)}|${below}|${above}|${laid.map((l) => l.id).join(',')}`)
+    .update(
+      `${site}|${Boolean(book)}|${cover}|${below}|${above}|${laid.map((l) => l.id).join(',')}`,
+    )
     .digest('hex');
   if (drawnSpreads.has(key)) {
     const webp = drawnSpreads.get(key);
@@ -419,7 +472,7 @@ export async function bookImage({
   // CPU of sharp's default (~65 ms instead of ~220) for a file ~20% bigger, same quality
   const webp = await base
     .composite([
-      ...(wash || unders.some(Boolean) || !book ? [layer(below)] : []),
+      ...(wash || unders.flat().some(Boolean) || !book ? [layer(below)] : []),
       ...laid.map(({ input, left, top }) => ({ input, left, top })),
       layer(above),
     ])

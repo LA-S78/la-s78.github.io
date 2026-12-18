@@ -2314,20 +2314,56 @@
 .ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
   position: relative;
 }
-/* The Burning Tome: the album's book drawn from the picture's edges (its corners kept, its
-   sides stretched to the pages' height), the pages its own */
+/* The Burning Tome: the album drawn in the book's picture, cut at its parchment's edges
+   (1235 × 800: the pages from x 152 to 1077, y 90 to 671), so the flames frame the pages and
+   never run under the stickers or words; the corners kept, the sides repeated down a long
+   album (stretched, they'd streak). Side by side, the spine is the picture's (x 536 to 684:
+   16% of the pages' width, kept clear); on a phone, where the pages stack, the flames frame
+   one long page. */
 .ln-app[data-ln-cover='fire'] .ln-cover {
   padding: 0;
   border: solid transparent;
-  border-width: 22px 26px 28px;
+  border-width: 26px 34px 32px;
   border-radius: 6px;
-  border-image: url('/images/lantern/looks/cover-fire.webp') 70 118 92 118 fill / 22px 26px 28px
-    stretch;
+  border-image: url('/images/lantern/looks/cover-fire.webp') 90 158 129 152 / 26px 34px 32px
+    stretch round;
   background: none;
 }
+/* Plain parchment for the pages (the picture's own, repeated, would show seams), and the
+   picture's spine (cover-fire-spine.webp: x 530 to 690) repeated down the middle */
 .ln-app[data-ln-cover='fire'] .ln-spread {
-  background: rgba(241, 227, 196, 0.35);
-  box-shadow: inset 0 0 26px rgba(120, 50, 10, 0.35);
+  column-gap: 16%;
+  border-radius: 0;
+  background:
+    url('/images/lantern/looks/cover-fire-spine.webp') center top / 17.3% auto repeat-y,
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #e6d6b2 68%, #d8c497 100%);
+  box-shadow: inset 0 0 26px rgba(120, 50, 10, 0.3);
+}
+.ln-app[data-ln-cover='fire'] .ln-spread::after {
+  display: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-page:first-child {
+  padding-right: 10px;
+}
+.ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+  padding-left: 10px;
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-cover='fire'] .ln-cover {
+    border-width: 20px 22px 24px;
+    border-image: url('/images/lantern/looks/cover-fire.webp') 90 158 129 152 / 20px 22px 24px
+      stretch round;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-spread {
+    column-gap: 0;
+    background: radial-gradient(circle at 25% 30%, #f1e3c4 0%, #e6d6b2 68%, #d8c497 100%);
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
+    padding-right: 12px;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+    padding-left: 12px;
+  }
 }
 
 /* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom

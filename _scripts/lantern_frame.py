@@ -27,5 +27,7 @@ for y in range(W):
             op[x, y] = (0, 0, 0, 0); continue
         col = [c / max(a, 1e-3) if a > 0 else 0 for c in (r, g, b)]
         col = [min(255, c) * a / A for c in col]  # over the dark halo (black)
+        # Faded out well before the picture's edge, so no glow is cut off square
+        A *= max(0.0, min(1.0, (505 - d) / 50)) ** 1.5
         op[x, y] = (round(col[0]), round(col[1]), round(col[2]), round(A * 255))
 o.resize((512, 512), Image.LANCZOS).save(out, 'WEBP', quality=86, method=6)
