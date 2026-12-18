@@ -38,6 +38,7 @@ export const EVENTS = [
   'share',
   'stats',
   'refresh',
+  'event',
 ];
 /** Days kept (and the most a Steward can ask for). */
 export const KEEP_DAYS = 31;

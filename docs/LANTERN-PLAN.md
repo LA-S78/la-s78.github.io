@@ -336,9 +336,24 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    **The oil rules (owner, 2026-12-18; events, step 1):** the rules above. The page shows the
    level, when the next one comes, the best streak, the drop and Shiny chances now and when the
    player's next rewarded stoke is; Discord's message shows "Level 7 · lit 7 hours · best 12"
-   and the stoke's reply says when rewards come again. Test panel: "My rewards now". Next,
-   step 2: events that threaten the oil (a gale, an oil thief), solved in different ways; step
-   3: a caravan (also when cold) and damp wood. Events only while lit, except the caravan.
+   and the stoke's reply says when rewards come again. Test panel: "My rewards now".
+   **Events, step 2 (owner, 2026-12-18): the gale and the oil thief** (`api/_lantern_events.js`).
+   At each 5-minute check while the fire burns, with none running and 90 minutes since the last
+   one ended, a 10% chance of an event (so roughly one every two to three hours of a lit
+   beacon), half gales, half thieves:
+   - 🌬️ **Gale**, 15 minutes: the oil burns three times as fast until 4 different players
+     press 🛡️ Shield the flame (each shield: +10 XP, +2 coins). Unanswered, it costs about
+     17 points of oil at level 1 (more at higher levels).
+   - 🦝 **Oil thief**, 10 minutes: it drains 2% of the oil a minute, hidden behind one of five
+     barrels. Each player may search one barrel (the searched ones are shown); whoever finds
+     it gets +20 XP and +5 coins, and the oil it stole goes back. Unanswered: 20 points.
+   The event is part of the beacon (`event`), saved with it, so it costs no store command to
+   read; a press is one compare-and-set save plus the rewards. The message gets a second row of
+   buttons while one runs (`lantern:shield`, `lantern:search:<0–4>`) and a line on how it went
+   for 30 minutes after; the page a box above the Stoke button (`lantern-shield`,
+   `lantern-search`), and burns the oil down with the event's drain between checks. Test panel:
+   "A gale now", "An oil thief now", "End the event". The engagement tracker counts presses
+   ("Events helped"). Next, step 3: a caravan (also when cold) and damp wood.
 
 ## What the owner provides
 

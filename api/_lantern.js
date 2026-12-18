@@ -73,6 +73,8 @@ import {
   hearthNow,
 } from './_lantern_shop.js';
 import { flameOf } from './_lantern_flames.js';
+// (A cycle: the events use the oil's rules here; only functions cross it, called later)
+import { eventView } from './_lantern_events.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -164,17 +166,50 @@ export const newBeacon = () => ({
 /** The oil now (it burns down from when it was last measured). */
 export function fuelAt(b, now) {
   if (!b || !b.fuel) return 0;
-  return Math.max(0, b.fuel - Math.max(0, now - b.at) * burnOf(b));
+  return Math.max(0, b.fuel - Math.max(0, now - b.at) * burnOf(b) - drained(b.event, b.at, now));
+}
+
+/**
+ * When an event's extra drain stops (a gale or an oil thief, api/_lantern_events.js): when it
+ * was solved (`end`), else when it runs out (`until`).
+ */
+export const drainEnd = (ev) => (ev ? Math.min(ev.end ?? ev.until, ev.until) : 0);
+
+/** The oil an event drains between two times, beyond the burn: its rate over the overlap. */
+export function drained(ev, from, to) {
+  if (!ev?.drain) return 0;
+  const a = Math.max(from, ev.at);
+  const z = Math.min(to, drainEnd(ev));
+  return z > a ? (z - a) * ev.drain : 0;
+}
+
+/**
+ * When the fire goes (or went) cold, burning from its last stoke (with any event's drain), or
+ * null if it was never lit.
+ */
+export function whenCold(b) {
+  if (!b || !(b.fuel > 0) || !b.at) return null;
+  const burn = burnOf(b);
+  let t = b.at;
+  let f = b.fuel;
+  const ev = b.event?.drain ? b.event : null;
+  // The pieces of time: before the drain, during it, after it
+  const marks = ev ? [ev.at, drainEnd(ev)].filter((m) => m > t).sort((x, y) => x - y) : [];
+  for (const m of [...marks, Infinity]) {
+    const rate = burn + (ev && t >= ev.at && t < drainEnd(ev) ? ev.drain : 0);
+    if (f - rate * (m - t) <= 0) return t + f / rate;
+    f -= rate * (m - t);
+    t = m;
+  }
+  return null;
 }
 
 /** When the beacon goes cold, burning as it is (ms), or null if it's cold already. */
 export function coldAt(b, now) {
-  const fuel = fuelAt(b, now);
-  return fuel > 0 ? now + fuel / burnOf(b) : null;
+  return fuelAt(b, now) > 0 ? whenCold(b) : null;
 }
 
-/** When the fire went (or goes) cold, as it burns since its last stoke, or null if never lit. */
-const coldTime = (b) => (b.fuel > 0 && b.at ? b.at + b.fuel / burnOf(b) : null);
+const coldTime = whenCold;
 
 /** The beacon's level now: hours kept lit (1 when cold). */
 export function levelNow(b, now) {
@@ -681,6 +716,11 @@ export function beaconView(b, uid, now) {
   return {
     fuel,
     burn: fuel > 0 ? burnOf(b) : 0,
+    // A gale's or a thief's extra drain (oil per ms) and until when (the page burns it too)
+    drain: fuel > 0 && b.event?.drain && drainEnd(b.event) > now ? b.event.drain : 0,
+    drainUntil: fuel > 0 && b.event?.drain ? drainEnd(b.event) : 0,
+    // The event (api/_lantern_events.js): names only, never IDs or the thief's barrel
+    event: eventView(b, uid, now),
     state: beaconState(fuel),
     // The level now (hours kept lit), the best streak's, and when the next one comes
     level: levelNow(b, now),
@@ -695,7 +735,7 @@ export function beaconView(b, uid, now) {
     dropChance: dropChance(fuel),
     shinyChance: shinyChance(levelNow(b, now)),
     coldAt: coldAt(b, now),
-    coldSince: fuel > 0 || !b.at ? null : b.at + b.fuel / burnOf(b),
+    coldSince: fuel > 0 || !b.at ? null : whenCold(b),
     litSince: fuel > 0 ? b.litSince : null,
     // The shared cooldown: nobody stokes before `next`, and the last stoker waits for someone
     // else (`last.mine`), unless it's gone cold. Who stoked last is told by name only.
@@ -816,9 +856,14 @@ export async function stoke({
 /**
  * The 5-minute check's roll for a sticker falling on its own (applyWildDrop), saved only if
  * the beacon is unchanged meanwhile (a stoke or claim at the same moment wins; the roll is
- * then simply lost). Returns the drop, or null.
+ * then simply lost). Returns { drop, event } (what's new: a drop, an event), or null.
  */
-export async function wildDrop({ now = Date.now(), rand = Math.random, env = process.env } = {}) {
+export async function wildDrop({
+  now = Date.now(),
+  rand = Math.random,
+  env = process.env,
+  also = null,
+} = {}) {
   const k = keys(env);
   const [raw, rarity, hearth] = await store(
     [
@@ -828,20 +873,51 @@ export async function wildDrop({ now = Date.now(), rand = Math.random, env = pro
     ],
     { env },
   );
-  const b = applyWildDrop(parse(raw), {
+  const before = { ...newBeacon(), ...(parse(raw) || {}) };
+  const fell = applyWildDrop(before, {
     now,
     rand,
     stickers: withRarities(rarity),
     hearth: hearthNow(flatHash(hearth), now),
   });
+  // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js)
+  const b = (also && also(fell || before, { now, rand })) || fell;
   if (!b) return null;
   const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
     env,
   });
   if (Number(saved) !== 1) return null;
   await announceBeacon(b, { env, now });
-  return b.drop;
+  return {
+    drop: fell ? b.drop : null,
+    event: b.event && b.event !== before.event ? b.event : null,
+  };
 }
+
+/**
+ * A change to the beacon (pure `change(beacon)`: { beacon, ...out }, or null for none), saved
+ * only if nobody changed it meanwhile (else tried again), then told to the open pages.
+ * Returns `out` (with the beacon), or null when there was nothing to change.
+ */
+export async function changeBeacon(change, { env = process.env, now = Date.now() } = {}) {
+  const k = keys(env);
+  for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
+    const [raw] = await store([['GET', k.beacon]], { env });
+    const out = change({ ...newBeacon(), ...(parse(raw) || {}) });
+    if (!out?.beacon) return out || null;
+    const [saved] = await store(
+      [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
+      { env },
+    );
+    if (Number(saved) !== 1) continue;
+    await announceBeacon(out.beacon, { env, now });
+    return out;
+  }
+  throw new Error('The beacon was too busy: try again.');
+}
+
+/** A player's hash key (for rewards written elsewhere, e.g. api/_lantern_events.js). */
+export const playerKey = (uid, env = process.env) => keys(env, uid).player;
 
 /**
  * A player claims the waiting sticker: first come, first served. Returns { gone, lastClaim }

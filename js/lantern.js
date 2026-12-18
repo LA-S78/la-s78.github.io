@@ -141,7 +141,11 @@ function length(ms) {
 const fuelNow = () => {
   const b = state.data?.beacon;
   if (!b) return 0;
-  return Math.max(0, b.fuel - (Date.now() - state.got) * b.burn);
+  const at = Date.now();
+  // A gale's or a thief's extra drain, until it stops (its server time, on this clock)
+  const drainTo = Math.min(at, (b.drainUntil || 0) - (state.skew || 0));
+  const extra = b.drain ? Math.max(0, drainTo - state.got) * b.drain : 0;
+  return Math.max(0, b.fuel - (at - state.got) * b.burn - extra);
 };
 const stateOf = (fuel) =>
   fuel <= 0
@@ -251,6 +255,7 @@ function draw() {
   $('ln-me-level').textContent = String(me.level);
   $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
   $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawEvent();
   drawTheme();
   drawProfile();
   drawShop();
@@ -481,6 +486,88 @@ function drawShop() {
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
+/** The event (a gale or an oil thief): what to do, or how it went. */
+function drawEvent() {
+  const box = $('ln-event');
+  const ev = state.data.beacon.event;
+  box.hidden = !ev;
+  if (!ev) return;
+  box.dataset.on = String(ev.on);
+  box.dataset.kind = ev.kind;
+  const acts = $('ln-event-acts');
+  const until = relative(ev.until);
+  if (ev.kind === 'gale') {
+    $('ln-event-title').textContent = t('gale_title');
+    $('ln-event-text').textContent = ev.on
+      ? ev.mine
+        ? t('gale_mine', { have: ev.have, need: ev.need })
+        : t('gale_text', { have: ev.have, need: ev.need, when: until })
+      : ev.result === 'solved'
+        ? t('gale_calmed', { names: ev.names.join(', ') })
+        : t('gale_passed');
+    acts.innerHTML =
+      ev.on && !ev.mine
+        ? `<button type="button" class="btn btn-primary ln-ev-btn" data-ev="shield">🛡️ ${esc(t('gale_btn'))} (${ev.have}/${ev.need})</button>`
+        : '';
+  } else {
+    $('ln-event-title').textContent = t('thief_title');
+    $('ln-event-text').textContent = ev.on
+      ? ev.mySearch
+        ? t('thief_mine')
+        : t('thief_text', { n: ev.perMinute, when: until })
+      : ev.caught
+        ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+        : t('thief_escaped');
+    acts.innerHTML =
+      ev.on && !ev.mySearch
+        ? Array.from(
+            { length: ev.spots },
+            (_, i) =>
+              `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}>🛢️ ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+          ).join('')
+        : '';
+  }
+}
+
+/** A shield against the gale, or a barrel searched. */
+async function helpEvent(btn) {
+  if (state.busy) return;
+  state.busy = true;
+  btn.disabled = true;
+  try {
+    const shieldIt = btn.dataset.ev === 'shield';
+    const { ok, json } = await api(
+      'POST',
+      shieldIt
+        ? { action: 'lantern-shield' }
+        : { action: 'lantern-search', spot: Number(btn.dataset.spot) },
+    );
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    const before = state.data?.me;
+    take(json);
+    const r = json.result || {};
+    const reward = r.xp ? t('event_reward', { xp: r.xp, coins: r.coins }) : '';
+    if (r.result === 'shielded')
+      say(
+        [t('you_shield', { have: r.have, need: r.need }), reward, levelUp(before, json.me)],
+        'ok',
+      );
+    else if (r.result === 'calmed') {
+      flare();
+      say([t('you_calmed'), reward, levelUp(before, json.me)], 'ok');
+    } else if (r.result === 'caught') {
+      flare();
+      say([t('you_caught', { n: r.stolen }), reward, levelUp(before, json.me)], 'ok');
+    } else if (r.result === 'miss') say([t('you_missed', { n: Number(btn.dataset.spot) + 1 })]);
+    else if (r.result === 'already') say([t('event_already')]);
+    else if (r.result === 'searched') say([t('event_searched')]);
+    else say([t('event_over')]);
+  } finally {
+    state.busy = false;
+    tick();
+  }
+}
+
 /** The Hearth's Lucky Embers: added to a drop's Shiny chance. */
 function luckyNow() {
   const u = state.data?.shop?.hearth?.find((x) => x.id === 'lucky');
@@ -1531,6 +1618,10 @@ function start() {
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-event-acts').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ev-btn');
+    if (btn && !btn.disabled) helpEvent(btn);
+  });
   document.querySelectorAll('[data-test="oil"]').forEach((btn) => {
     btn.textContent = t('test_oil', { n: btn.dataset.value });
   });

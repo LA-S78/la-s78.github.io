@@ -32,6 +32,7 @@
     ['share', ['discord']],
     ['stats', ['discord']],
     ['refresh', ['discord']],
+    ['event', VIAS],
   ];
   const num = (n) => Number(n || 0).toLocaleString(document.documentElement.lang || 'en');
 
