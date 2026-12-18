@@ -1,7 +1,9 @@
 // api/_lantern_eventpic.js
 // The Discord message's picture during an event (owner, 2026-12-18): the beacon's own picture
 // (its theme, flame state and the last stoker's flame colour) with the event drawn into it,
-// the gale's wind swaying over it or the oil thief beside the brazier, peeking or caught.
+// the gale's wind and snow over it, the oil thief beside the brazier (peeking or caught), the
+// supply caravan's merchant beside it (waiting, or the barrel delivered), or damp wood (wet logs
+// at its foot, steam rising over the flames, rain falling).
 // Discord can't lay pictures over each other, so each mix is made here the first time it's
 // asked for, kept in the Blob store (lantern-pics/…) and served from la-s78.app as
 // /lantern-pic/v1.christmas.blue.roaring.gale.webp (a rewrite in vercel.json to
@@ -19,7 +21,19 @@ import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 
 export const VERSION = 'v1';
-export const ARTS = ['gale', 'peek', 'caught'];
+export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp'];
+/** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
+const FIGURES = {
+  peek: { file: 'thief-peek.webp', scene: 0.3, classic: 0.58, room: 0.45 },
+  caught: { file: 'thief-caught.webp', scene: 0.3, classic: 0.58, room: 0.45 },
+  caravan: { file: 'caravan-wait.webp', scene: 0.4, classic: 0.66, room: 0.5 },
+  paid: { file: 'caravan-paid.webp', scene: 0.4, classic: 0.66, room: 0.5 },
+};
+/** Damp wood's pieces, and where they go (fractions of the beacon's picture). */
+const DAMP = {
+  scene: { steam: { x: 0.5, bottom: 0.5, w: 0.22 }, logs: { right: 0.06, bottom: 0.05, w: 0.24 } },
+  classic: { steam: { x: 0.5, bottom: 0.52, w: 0.32 }, logs: { right: 0, bottom: 0.01, w: 0.34 } },
+};
 const STATES = ['roaring', 'steady', 'smoldering', 'cold'];
 const FIRES = ['fire', ...FLAME_IDS.filter(Boolean)];
 const NAME = new RegExp(
@@ -197,6 +211,46 @@ function gusts(w, h) {
   };
 }
 
+/**
+ * Damp wood's rain: thin drops falling straight down, each by whole heights over the loop (so
+ * it has no seam), over a cool tint.
+ */
+function rain(w, h, loops) {
+  const rand = seeded(20261219);
+  const k = w / 540;
+  const drops = Array.from({ length: Math.round(55 * k * (h / 540)) }, () => ({
+    x: rand() * w,
+    y: rand() * h,
+    len: (9 + rand() * 8) * k,
+    a: 0.3 + rand() * 0.3,
+  }));
+  return (t) => {
+    const lines = drops.map((d) => {
+      const y = (d.y + t * h * loops) % (h + d.len);
+      return `<path d="M${d.x.toFixed(1)} ${(y - d.len).toFixed(1)}v${d.len.toFixed(1)}" opacity="${d.a.toFixed(2)}"/>`;
+    });
+    return Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#1e2838" fill-opacity="0.22"/><g stroke="#d6e4f5" stroke-width="${(1.3 * k).toFixed(2)}" stroke-linecap="round">${lines.join('')}</g></svg>`,
+    );
+  };
+}
+
+/** A puff of steam at moment g of its rise (0 → 1): bigger and higher, fading in then out. */
+async function puff(steam, g, { width, x, bottom }) {
+  const scale = 0.55 + 0.45 * g;
+  const op = g < 0.35 ? (g / 0.35) * 0.75 : 0.75 * (1 - (g - 0.35) / 0.65);
+  const pw = Math.max(4, Math.round(width * scale));
+  const png = await sharp(steam)
+    .resize({ width: pw })
+    .ensureAlpha()
+    .linear([1, 1, 1, Math.max(0, op)], [0, 0, 0, 0])
+    .png()
+    .toBuffer();
+  const ph = (await sharp(png).metadata()).height;
+  const rise = Math.round(ph * (0.18 - 0.32 * g));
+  return { input: png, left: Math.round(x - pw / 2), top: Math.round(bottom - ph + rise) };
+}
+
 /** The darker, colder sky under the wind (the page's .ln-gale background). */
 const sky = (w, h) =>
   Buffer.from(
@@ -204,9 +258,9 @@ const sky = (w, h) =>
   );
 
 /**
- * The beacon's picture (animated WebP bytes) with the event drawn in. `art` is gale, peek or
- * caught; `classic` says the base is the brazier alone (no scene, see-through around it), so
- * the thief gets room to its left.
+ * The beacon's picture (animated WebP bytes) with the event drawn in. `art` is one of ARTS;
+ * `overlay` its picture (damp: { logs, steam }); `classic` says the base is the brazier alone
+ * (no scene, see-through around it), so a figure gets room to its left.
  */
 export async function drawEventPicture(
   base,
@@ -221,18 +275,38 @@ export async function drawEventPicture(
   const delay = meta.delay?.[0] || 67;
   const tall = await sharp(base, { animated: true }).ensureAlpha().raw().toBuffer();
   const frameOf = (i) => tall.subarray(w * h * 4 * (i % n), w * h * 4 * ((i % n) + 1));
-  // One loop of the flames (the snow's parts each live part of it, so it needn't be longer)
-  const count = n;
+  // One loop of the flames (the snow's parts each live part of it, so it needn't be longer);
+  // damp wood two, so its steam rises slowly (3 s)
+  const damp = art === 'damp';
+  const loops = damp ? 2 : 1;
+  const count = n * loops;
 
-  // The canvas: the base, with room on the left for the thief when it's the brazier alone
-  const thief = art !== 'gale';
-  const room = classic && thief ? Math.round(w * 0.45) : 0;
+  // The canvas: the base, with room on the left for a figure when it's the brazier alone
+  const fig = FIGURES[art];
+  const room = classic && fig ? Math.round(w * fig.room) : 0;
   const cw = w + room;
-  const thiefW = Math.round(classic ? w * 0.58 : w * 0.3);
-  const thiefPng = thief ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
-  const thiefH = thief ? (await sharp(thiefPng).metadata()).height : 0;
-  const thiefLeft = classic ? 0 : Math.round(w * 0.03);
+  const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
+  const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
+  const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
+  const thiefLeft = classic
+    ? 0
+    : Math.round(w * (art === 'caravan' || art === 'paid' ? 0.01 : 0.03));
   const thiefTop = Math.max(2, h - thiefH - Math.round(h * (classic ? 0.02 : 0.06)));
+
+  // Damp wood: the wet logs still at the brazier's foot, steam and rain moving
+  const spot = damp ? DAMP[classic ? 'classic' : 'scene'] : null;
+  let logs = null;
+  if (damp) {
+    const lw = Math.round(w * spot.logs.w);
+    const png = await sharp(overlay.logs).resize({ width: lw }).png().toBuffer();
+    const lh = (await sharp(png).metadata()).height;
+    logs = {
+      input: png,
+      left: Math.round(w - lw - w * spot.logs.right),
+      top: Math.round(h - lh - h * spot.logs.bottom),
+    };
+  }
+  const drops = damp ? rain(cw, h, loops)(0) : null;
 
   // The wind as the owner's picture, still; what moves is drawn on it (gusts())
   let windImg = art === 'gale' ? sharp(overlay).resize(cw, h, { fit: 'cover' }) : null;
@@ -243,8 +317,9 @@ export async function drawEventPicture(
   const skyPng = wind ? sky(cw, h) : null;
   // The scenes cover their whole picture, so there's no see-through layer to keep; Classic's
   // brazier stands alone, and in a gale on the night's blue (the wind needs a sky to show on)
-  const opaque = !classic || art === 'gale';
-  const background = classic && art === 'gale' ? { r: 20, g: 26, b: 42, alpha: 1 } : CLEAR;
+  const opaque = !classic || art === 'gale' || damp;
+  const background =
+    classic && (art === 'gale' || damp) ? { r: 20, g: 26, b: 42, alpha: 1 } : CLEAR;
 
   const raws = [];
   for (let i = 0; i < count; i++) {
@@ -256,9 +331,24 @@ export async function drawEventPicture(
       layers.push({ input: skyPng, left: 0, top: 0 });
       layers.push({ input: wind, left: 0, top: 0 });
       layers.push({ input: snow(t), left: 0, top: 0 });
+    } else if (damp) {
+      // The rain held still here (falling, every pixel of every frame would change: 2 MB);
+      // the page lets it fall
+      layers.push({ input: drops, left: 0, top: 0 });
+      // Two puffs rising in turn, half a rise apart
+      for (const off of [0, 0.5]) {
+        layers.push(
+          await puff(overlay.steam, (t + off) % 1, {
+            width: w * spot.steam.w,
+            x: room + w * spot.steam.x,
+            bottom: h * (1 - spot.steam.bottom),
+          }),
+        );
+      }
+      layers.push(logs);
     } else {
-      // The thief stands still (the page has him lean out): moving, every frame would carry
-      // him and the flames together, four times the bytes
+      // The figure stands still (the page has the thief lean out): moving, every frame would
+      // carry it and the flames together, four times the bytes
       layers.push({ input: thiefPng, left: thiefLeft, top: thiefTop });
     }
     raws.push(
@@ -335,11 +425,19 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   const basePath = classic
     ? brazierPicture('classic', want.state, want.flame)
     : postPicture(want.theme, want.state, want.flame);
-  const artFile = want.art === 'gale' ? 'gale.webp' : `thief-${want.art}.webp`;
-  const [base, overlay] = await Promise.all([
+  const files =
+    want.art === 'damp'
+      ? ['logs.webp', 'steam.webp']
+      : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
+  const [base, ...arts] = await Promise.all([
     fetchPicture(site, basePath, fetchImpl),
-    fetchPicture(site, `${ART}${artFile}`, fetchImpl),
+    ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
   ]);
+  const overlay = arts.every(Boolean)
+    ? want.art === 'damp'
+      ? { logs: arts[0], steam: arts[1] }
+      : arts[0]
+    : null;
   if (!base) return { status: 502, json: { error: 'Picture unavailable' } };
   let out;
   try {
