@@ -333,9 +333,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    coins from everyone; reached: drops 5 points likelier for 48 hours). In the shop in Discord
    (`lantern:goal:<n>`, `lantern:traderbuy`) and on the page (`lantern-goal`; the title through
    `lantern-title`).
-   **Flame colours (owner, 2026-12-18; cosmetics, step 3):** blue, green, violet and white for
-   coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
-   picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`). In the shop
+   **Flame colours (owner, 2026-12-18; cosmetics, step 3):** blue, green, violet, white and
+   black for coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
+   picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`; the scenes in
+   two layers, unlit and light, the light tinted to the flame and as strong as the fire). In the shop
    (`lantern:shopflame`; on the page `lantern-flame`). Next: frames and album covers (they can
    join the trader's rotation), then alt art; burning spare copies for coins came first (below).
    **The oil rules (owner, 2026-12-18; events, step 1):** the rules above. The page shows the

@@ -222,10 +222,15 @@ Pick 3 to 5 players, ideally in different time zones.
       Trader". When the goal is reached, the game's message says "🎁 The trader's favour: drop
       chance +5%" and the page's hint shows 20% a stoke, for 48 hours. On Monday the trader
       brings another title and the goal starts from 0.
-- [ ] **Flame colours:** the shop's 🔥 Flame colours lists Gold (yours) and four colours with
+- [ ] **Flame colours:** the shop's 🔥 Flame colours lists Gold (yours) and five colours with
       prices. Buy one: your stokes burn in it. Stoke: the game's picture in Discord and the
       website's brazier (glow and embers too) turn your colour for everyone, until someone else
       stokes (Gold again for a player without one). Choose Gold to go back.
+- [ ] **Black flame and lit scenes:** buy 🖤 Black (300 coins) and stoke: the brazier's flame is
+      black with a thin white edge, and the page's embers are dark smoke with white sparks. On
+      Christmas or New Year the courtyard is dark while the fire is cold and lights up in the
+      flame's colour as it grows (gold, blue … a cold silver for black); the Christmas ribbons
+      and the New Year sun on the brazier keep their colours in every flame.
 - [ ] **Themes:** in December the page and the message show the Christmas scene and brazier
       (New Year on 31 December and 1 January). A Steward tries `/fire action:🎨 Change the
       theme` and the page's Theme menu: each choice changes both within a moment (others' pages

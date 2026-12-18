@@ -56,7 +56,7 @@ const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
 const THEMES = ['classic', 'christmas', 'newyear'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
 // colour, from pictures made once (images/lantern/flames/<colour>/); gold is the painted one
-const FLAME_IDS = ['blue', 'green', 'violet', 'white'];
+const FLAME_IDS = ['blue', 'green', 'violet', 'white', 'black'];
 const brazierSrc = (theme, st, flame = '') =>
   `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
 // The embers' colours (bright, middle, dying) for each flame
@@ -66,6 +66,8 @@ const EMBERS = {
   green: ['#dcfce7', '#4ade80', '#15803d'],
   violet: ['#f3e8ff', '#c084fc', '#7e22ce'],
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
+  // Black: white sparks over dark smoke (smoke() below)
+  black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
 };
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -1197,6 +1199,13 @@ function drawTheme() {
     const shown = app.dataset.lnTheme === id;
     app.dataset.lnTheme = id;
     app.dataset.lnFlame = flame;
+    // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
+    if (id === 'classic') app.style.removeProperty('--ln-light');
+    else
+      app.style.setProperty(
+        '--ln-light',
+        `url('/images/lantern/${flame ? `flames/${flame}/` : ''}${id}/scene-light.webp')`,
+      );
     document.querySelectorAll('.ln-layer').forEach((img) => {
       img.dataset.src = brazierSrc(id, img.dataset.state, flame);
       // The picture on show changes in place (the old one stays until the new one is ready);
@@ -1889,14 +1898,18 @@ function runEmbers() {
     const w = cw;
     const h = ch;
     const scale = w / 300;
+    const black = $('ln-app').dataset.lnFlame === 'black';
     if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
+      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with white sparks
+      const smoke = black && Math.random() < 0.6;
       embers.parts.push({
         x: w * (0.38 + Math.random() * 0.24),
         y: h * 0.5,
         vx: (Math.random() - 0.5) * 0.5 * scale,
-        vy: -(0.6 + Math.random() * 1.1) * scale,
+        vy: -(0.6 + Math.random() * 1.1) * scale * (smoke ? 0.55 : 1),
         life: 1,
-        r: (0.8 + Math.random() * 1.8) * scale,
+        r: (0.8 + Math.random() * 1.8) * scale * (smoke ? 3 : 1),
+        smoke,
       });
     }
     ctx.clearRect(0, 0, w, h);
@@ -1905,11 +1918,12 @@ function runEmbers() {
       p.x += p.vx + Math.sin(p.life * 9) * 0.3 * scale;
       p.y += p.vy;
       p.life -= 0.012;
-      ctx.globalAlpha = Math.max(0, p.life);
+      ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
       const [hot, warm, dim] = EMBERS[$('ln-app').dataset.lnFlame || ''] || EMBERS[''];
-      ctx.fillStyle = p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
+      ctx.fillStyle = p.smoke ? dim : p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      // Smoke spreads as it rises
+      ctx.arc(p.x, p.y, p.smoke ? p.r * (1.8 - p.life) : p.r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;

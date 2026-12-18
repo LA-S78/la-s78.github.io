@@ -2470,6 +2470,7 @@ lantern:
   flame_green: "Green"
   flame_violet: "Violet"
   flame_white: "White"
+  flame_black: "Black"
   flame_gold_note: "The beacon's own"
   flame_use: "Stoke in it"
   flame_in_use: "Your flame"
