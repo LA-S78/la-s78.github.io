@@ -2280,6 +2280,101 @@
   box-shadow: 0 0 8px var(--warm);
 }
 
+/* Frames and album covers (owner, 2026-12-18; api/_lantern_looks.js): the shop's pictures */
+.ln-look-pic {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #1a1410;
+}
+.ln-look-plain.is-frame {
+  border-radius: 50%;
+  border: 3px solid var(--ln-brass);
+  background: #6b4e2e;
+}
+.ln-look-plain.is-cover {
+  background: linear-gradient(135deg, #3c2616 0%, #24150b 55%, #342012 100%);
+  box-shadow: inset 0 0 0 4px #e9dab6;
+}
+/* The Ring of Fire round the profile picture: its hole (356 of 1024 across) meets the
+   picture's edge, so the picture is 69.5% of the frame */
+.ln-app[data-ln-frame] .ln-avatar {
+  position: relative;
+  overflow: visible;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  background: url('/images/lantern/looks/frame-fire.webp') center / contain no-repeat;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
+  position: relative;
+}
+/* The Burning Tome: the album is as tall as its stickers, so the book is three pictures
+   (_scripts/lantern_tome.py, from Gemini's top, middle and bottom, 2576 px wide): the top and
+   the bottom, and the middle repeated a whole number of times between them (blended to join
+   without a line, whatever the count). Every size is a share of the book's width (as padding
+   and margins in % are): the top and bottom 805 px tall, their parchment from 206 down and to
+   524 down, so the pages start and end inside it; the pages from x 300 to 2207, the spine
+   between them 17% of that. On a phone, where the pages stack, a one-page book (1940 wide). */
+.ln-app[data-ln-cover='fire'] .ln-cover {
+  box-sizing: border-box;
+  /* At least the top and the bottom */
+  aspect-ratio: 2576 / 1610;
+  padding: 31.25% 0;
+  border: 0;
+  border-radius: 6px;
+  background:
+    url('/images/lantern/looks/cover-fire-top.webp') center top / 100% auto no-repeat border-box,
+    url('/images/lantern/looks/cover-fire-bot.webp') center bottom / 100% auto no-repeat
+      border-box,
+    url('/images/lantern/looks/cover-fire-mid.webp') center top / 100% auto no-repeat round
+      content-box content-box;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread {
+  margin: -23.25% 14.3% -20.35% 11.65%;
+  column-gap: 17%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread::after {
+  display: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-page:first-child {
+  padding-right: 6px;
+}
+.ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+  padding-left: 6px;
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-cover='fire'] .ln-cover {
+    aspect-ratio: 1940 / 1610;
+    padding: 41.5% 0;
+    background:
+      url('/images/lantern/looks/cover-fire-page-top.webp') center top / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-bot.webp') center bottom / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-mid.webp') center top / 100% auto no-repeat
+        round content-box content-box;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-spread {
+    margin: -30.9% 15.5% -27%;
+    column-gap: 0;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
+    padding-right: 8px;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+    padding-left: 8px;
+  }
+}
+
 /* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
    up behind a ragged glowing edge (two copies of its picture under moving masks, made in
    js/lantern.js), embers rise and the coins pop up; then it comes back, one copy fewer. */

@@ -511,6 +511,7 @@ function drawShop() {
   drawTitles();
   drawTrader();
   drawFlames();
+  drawLooks();
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
@@ -746,6 +747,55 @@ function drawFlames() {
       </li>`;
     })
     .join('');
+}
+
+/**
+ * The shop's frames and album covers: a picture of each, with Buy or Show in it (the plain
+ * ones too, to go back). The page wears the player's own (data-ln-frame, data-ln-cover).
+ */
+function drawLooks() {
+  const d = state.data;
+  const looks = d.looks;
+  const app = $('ln-app');
+  app.dataset.lnFrame = looks?.frame?.worn || '';
+  app.dataset.lnCover = looks?.cover?.worn || '';
+  $('ln-looks-part').hidden = !looks;
+  if (!looks) return;
+  const coins = d.me.coins || 0;
+  $('ln-looks').innerHTML = ['frame', 'cover']
+    .flatMap((kind) =>
+      looks[kind].list.map((x) => {
+        const name = t(`look_${kind}_${x.id || 'none'}`);
+        const worn = x.id === looks[kind].worn;
+        const btn = (label, ok) =>
+          `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+        const action = worn
+          ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
+          : x.owned
+            ? btn(esc(t('look_use')), true)
+            : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
+        const pic = x.id
+          ? `<img class="ln-look-pic" src="/images/lantern/looks/${kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+          : `<span class="ln-look-pic ln-look-plain is-${kind}"></span>`;
+        return `<li class="ln-flame ln-look${worn ? ' is-worn' : ''}">
+        <span class="ln-flame-name">${pic}${esc(name)}</span>
+        ${action}
+      </li>`;
+      }),
+    )
+    .join('');
+}
+
+/** A frame or cover: shown from now on, bought first if it's new to the player. */
+async function useLook(btn) {
+  const { kind, look } = btn.dataset;
+  const name = t(`look_${kind}_${look || 'none'}`);
+  const out = await shopAction({ action: 'lantern-look', kind, look });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.bought ? 'look_bought' : 'look_now', { name })], 'ok', 'ln-shop-toast');
 }
 
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
@@ -2039,6 +2089,8 @@ function start() {
   $('ln-panels').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
+    const lb = e.target.closest('.ln-look-btn');
+    if (lb && !lb.disabled) return useLook(lb);
     const fb = e.target.closest('.ln-flame-btn');
     if (fb && !fb.disabled) return useFlame(fb);
     const gg = e.target.closest('.ln-goal-give');

@@ -627,7 +627,6 @@ bot_lantern:
   shop_flames_worn: "**Du brennst in:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Gold · die Standardfarbe des Feuers"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Wähle deine Flamme…
   shop_flame_wear_opt: Brenne in {name}
   shop_flame_buy_opt: Kaufe {name} und brenne darin
   shop_flame_now: "{emoji} Deine Flammen brennen jetzt **{name}**."

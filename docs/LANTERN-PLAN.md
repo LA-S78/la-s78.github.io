@@ -337,8 +337,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    black for coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`; the scenes in
    two layers, unlit and light, the light tinted to the flame and as strong as the fire). In the shop
-   (`lantern:shopflame`; on the page `lantern-flame`). Next: frames and album covers (they can
-   join the trader's rotation), then alt art; burning spare copies for coins came first (below).
+   (`lantern:shopflame`; on the page `lantern-flame`). **Frames and album covers (2026-12-18):**
+   Ring of Fire (250) and Burning Tome (300), `api/_lantern_looks.js`, in the same menu and the
+   Style tab (`lantern-look`); they can join the trader's rotation later. Then alt art; burning spare copies for coins came first (below).
    **The oil rules (owner, 2026-12-18; events, step 1):** the rules above. The page shows the
    level, when the next one comes, the best streak, the drop and Shiny chances now and when the
    player's next rewarded stoke is; Discord's message shows "Level 7 · lit 7 hours · best 12"

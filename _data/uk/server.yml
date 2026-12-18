@@ -630,7 +630,6 @@ bot_lantern:
   shop_flames_worn: "**Ваше полум'я:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Золоте · рідне для маяка"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Оберіть своє полум'я…
   shop_flame_wear_opt: Палати {name}
   shop_flame_buy_opt: Купити {name} і палати ним
   shop_flame_now: "{emoji} Ваші підкидання тепер спалахують **{name}**."

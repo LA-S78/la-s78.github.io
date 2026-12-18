@@ -627,7 +627,6 @@ bot_lantern:
   shop_flames_worn: "**Avivas en:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Dorado · el propio de la baliza"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Elige tu llama…
   shop_flame_wear_opt: Avivar en {name}
   shop_flame_buy_opt: Comprar {name} y avivar en ella
   shop_flame_now: "{emoji} Tus avivados ahora queman en **{name}**."

@@ -22,6 +22,7 @@
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-look', kind, look }   show a frame or album cover ('' = plain), bought first if new
 //   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
 //   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
@@ -122,6 +123,7 @@ import { engagement, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 import { TRADER_COST, chooseTitle, titleKey, titleList, traderTitle } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
 function flamesView(me) {
@@ -210,6 +212,8 @@ async function view(
     },
     titles: titlesView(me),
     flames: flamesView(me),
+    // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
+    looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
     shop: shopView(hearth.given, hearth.goal, me, now),
     // The spark round running now (step S4b): the page draws it from the seed; `push`: the
@@ -363,6 +367,17 @@ export async function lanternPage(req, res, { session, steward }) {
       const out = await chooseFlame({
         uid,
         id: String(req.body?.flame || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-look') {
+      // Show a frame or album cover, buying it first if it's new to them
+      const out = await chooseLook({
+        uid,
+        kind: String(req.body?.kind || ''),
+        id: String(req.body?.look || ''),
         player: await readPlayer(uid),
       });
       if (out.bought) await count('buy');

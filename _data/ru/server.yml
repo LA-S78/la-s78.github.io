@@ -630,7 +630,6 @@ bot_lantern:
   shop_flames_worn: "**Ваш цвет розжига:** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Золотой · оригинальный"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
-  shop_flame_placeholder: Выберите пламя…
   shop_flame_wear_opt: Разжигать {name}
   shop_flame_buy_opt: Купить {name} и разжигать им
   shop_flame_now: "{emoji} Ваши розжиги теперь горят **{name}**."
