@@ -8,6 +8,9 @@
 //   GET  ?lantern=round                  the spark round alone ({ now, round }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
 //   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
+//   GET  ?lantern=engagement[&days=n]    Stewards: the engagement tracker's last n days
+//                                        (api/_lantern_engage.js; the page sends `via`:
+//                                        activity in Discord's Activity, else the website)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
@@ -31,7 +34,7 @@ import {
   beaconView,
   claim,
   currentStickers,
-  dailyCopy,
+  lanternPrefix,
   lanternReady,
   readBeacon,
   readPlayer,
@@ -81,6 +84,7 @@ import { getWaitUntil } from './_after_response.js';
 import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
 import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './_lantern_round.js';
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
+import { engagement, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 
 export function isLanternRequest(req) {
@@ -184,9 +188,20 @@ export async function lanternPage(req, res, { session, steward }) {
   const test = Boolean(steward) && testAllowed();
   const answer = async (extra = {}, place = false) =>
     res.status(200).json({ ...extra, ...(await view(uid, { test, place, name, steward })) });
+  // The engagement tracker (api/_lantern_engage.js): the website or the Activity, as the page
+  // says; never waits for or fails the game
+  const via = viaOf(req.method === 'GET' ? req.query?.via : req.body?.via);
+  const count = (event, more = {}) =>
+    track(lanternPrefix(), event, { uid, via, ...more }).catch(() => {});
   try {
     if (req.method === 'GET' && req.query?.lantern === 'round') {
       return res.status(200).json({ now: Date.now(), round: await roundForPage() });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'engagement') {
+      // Stewards only: the tracker's last days (js/lantern-engage.js)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const out = await engagement({ prefix: lanternPrefix(), days: req.query?.days });
+      return res.status(200).json({ now: Date.now(), ...out });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
       const cfg = pushConfig();
@@ -204,6 +219,7 @@ export async function lanternPage(req, res, { session, steward }) {
         uid,
         name,
       });
+      if (out.result === 'caught') await count('catch');
       const result =
         out.result === 'caught' && out.shiny
           ? {
@@ -213,18 +229,23 @@ export async function lanternPage(req, res, { session, steward }) {
           : out;
       return res.status(200).json({ now: Date.now(), result, round: await roundForPage() });
     }
-    await dailyCopy();
-    if (req.method === 'GET') return answer({}, Boolean(req.query?.place));
+    if (req.method === 'GET') {
+      // The page's first look (place=1) is an open; its 30-second checks aren't counted
+      if (req.query?.place) await count('open');
+      return answer({}, Boolean(req.query?.place));
+    }
     const action = String(req.body?.action || '');
     if (action === 'lantern-stoke') {
       const out = await stoke({ uid, name });
       if (out.wait) return answer({ result: { wait: out.wait, until: out.until } });
+      await count('stoke');
       await refreshDiscord(req, { sparks: true });
       const { beacon: _b, ...result } = out;
       return answer({ result }, true);
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name });
+      await (out.gone ? count('late') : count('claim', { ms: out.after }));
       if (!out.gone) await refreshDiscord(req);
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
@@ -238,11 +259,13 @@ export async function lanternPage(req, res, { session, steward }) {
         upgrade: String(req.body?.upgrade || ''),
         amount: Number(req.body?.amount) || 0,
       });
+      if (out.result === 'ok') await count('give');
       if (out.levelUp) await refreshDiscord(req); // the message lists the Hearth's levels
       return answer({ result: out });
     }
     if (action === 'lantern-buy') {
       const out = await buyBooster({ uid, booster: String(req.body?.booster || '') });
+      if (out.result === 'ok') await count('buy');
       return answer({ result: out.booster ? { ...out, booster: out.booster.id } : out });
     }
     if (action === 'lantern-reroll') {
@@ -252,6 +275,7 @@ export async function lanternPage(req, res, { session, steward }) {
         traded: String(req.body?.sticker || ''),
         shiny: Boolean(req.body?.shiny),
       });
+      if (out.result === 'ok') await count('reroll');
       const result =
         out.result === 'ok'
           ? { ...out, traded: out.traded?.id, sticker: out.sticker.id, rarity: out.sticker.rarity }

@@ -312,6 +312,12 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    every 2 s during a round (`?lantern=round`). A stoke from the page can now start a round, as
    one in Discord (the dashboard's function may run 60 s for it). On the test site a Steward can
    start one from the test panel; with no message posted there it runs on the page alone.
+   **Engagement tracker (owner, 2026-12-17):** `api/_lantern_engage.js` counts, per UTC day
+   and per place (website, Activity, Discord; the page says which with `via`), page opens (its
+   first look, not its checks), stokes, claims (with the time since the sticker fell) and late
+   claims, sparks caught, rerolls, shop and album use, and players by hour; different players
+   per day and place as HyperLogLogs of a hash (an estimate; no IDs can be read back). Kept 31
+   days. Stewards read it on Steward Tools (`?lantern=engagement&days=7|30`).
    **Live beacon (owner, 2026-12-17):** every stoke, sticker falling, claim and test change is
    sent on the same channel too (`beacon`: the beacon as the page sees it, names only, a waiting
    sticker as its rarity), so a waiting sticker shows on the page as soon as in Discord; before,

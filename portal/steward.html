@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, lantern_engage]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -65,6 +65,9 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     <!-- Keep the Lantern Lit's sticker art: raw, regular and Shiny for each (js/sticker-check.js) -->
     <section class="st-card st-stickers" id="st-stickers"></section>
 
+    <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
+    <section class="st-card st-stickers" id="st-engage"></section>
+
     <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
     <section class="st-card st-migration" id="st-migration"></section>
 
@@ -100,6 +103,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script src="/js/map-seasons.js"></script>
 <script src="/js/board-pings.js"></script>
 <script src="/js/sticker-check.js"></script>
+<script src="/js/lantern-engage.js"></script>
 <script>
   (function () {
     const $ = (s) => document.getElementById(s);
@@ -697,6 +701,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       if (!boardPings) boardPings = window.BoardPings.mount($('st-board-pings'), { ask });
       // And the sticker art card
       if (!stickerCheck) stickerCheck = window.StickerCheck.mount($('st-stickers'), { ask });
+      // And the Lantern's engagement tracker
+      if (!engage) engage = window.LanternEngage.mount($('st-engage'), { ask });
       // The migration tool loads its own data (its rows can be long)
       if (!migration) {
         migration = window.MigrationTool.mount($('st-migration'), {
@@ -724,6 +730,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     let mapSeasons = null;
     let boardPings = null;
     let stickerCheck = null;
+    let engage = null;
     load().catch((err) => show(err.message, 'error'));
   })();
 </script>

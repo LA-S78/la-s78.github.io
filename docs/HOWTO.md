@@ -16,6 +16,7 @@ your edits would vanish. Git ignores them, so they never show up as changes.
 - [Change styles (CSS) safely](#change-styles-css-safely)
 - [Add or change an alliance](#add-or-change-an-alliance)
 - [Add a Discord command](#add-a-discord-command)
+- [Stay within the free limits](#stay-within-the-free-limits)
 - [The Last Asylum Tracker key](#the-last-asylum-tracker-key)
 - [Set up alliance images (once)](#set-up-alliance-images-once)
 - [Get a change onto the live site](#get-a-change-onto-the-live-site)
@@ -550,6 +551,13 @@ original picture the sticker was made from, as it was sent), **regular** (what p
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
 `images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
+**Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
+players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
+many different players, page opens, stokes, stickers claimed and claims pressed too late, the
+average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
+the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
+`api/_lantern_engage.js` and its card.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
@@ -604,6 +612,27 @@ drop and count like the rest, but have their own pages in the album (an ember-ed
 the journal on the page, their own spreads at the end of the Discord book). To add one, give
 Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
 alliance's list on the tracker (one more tracker request a day for each guest alliance).
+
+## Stay within the free limits
+
+The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
+
+| Limit | Free | Where to look | What uses it most |
+|---|---|---|---|
+| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~15–19 commands each), page checks, leaderboards |
+| Vercel Active CPU | 4 hours a month (~8 minutes a day) | Vercel, Usage, Fluid Active CPU | Drawing pictures: album spreads (~0.5–0.8 s each), profile cards, spark frames |
+| Vercel function storage | 10 GB | Vercel, Usage, Functions | Every deployment (~100–150 MB with the picture libraries); keep deployment retention on |
+| Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
+| CDN requests | 1,000,000 a month | Vercel, Usage | Pages and pictures |
+
+Rules:
+
+- **No new polling** faster than a minute. Use the live news (Ably, `api/_board_push.js`) and check rarely as a fallback; stop checking when nobody's there.
+- **Count commands, not requests.** Each command in a store pipeline counts, a Lua script counts as 1 plus each call inside it, and `EXPIRE` counts too: set expiries once an hour per server, not with every write.
+- **Work that's done once a day or once a check** belongs in the 5-minute check (`api/calendar.js`), not in players' buttons.
+- **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.
+- **Pictures are the CPU cost.** Keep them small, reuse drawn ones, and don't draw on a check.
+- If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
 
 ## The Last Asylum Tracker key
 
