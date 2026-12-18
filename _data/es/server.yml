@@ -510,12 +510,10 @@ bot_lantern:
   round_you_caught_coins: "✨ Las chispas se han apagado. Atrapaste {n} (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} monedas · {total} en total"
   album_coins: "🪙 **{coins}** monedas"
-  btn_reroll: Re-tirar
   reroll_pick_spare: "🎲 **Re-tirar una copia extra**\nIntercambia una copia extra por otra pegatina de la **misma rareza**, elegida al azar: podría ser una que aún no tienes, u otro duplicado. Necesitas dos del mismo tipo para intercambiar una (dos regulares, o dos 🌟 Brillantes), por lo que tu última copia regular y tu última Brillante siempre se conservan. Una copia 🌟 Brillante siempre se re-tira en una Brillante.\nCoste: {costs} 🪙. Tienes **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copia brillante · {rarity} · {cost} 🪙 · obtendrás una Brillante"
   reroll_placeholder: Elige un duplicado para intercambiar
-  reroll_none_spare: "No tienes copias extras para re-tirar. Necesitas dos de la misma pegatina del mismo tipo (dos regulares, o dos 🌟 Brillantes): tu última copia regular y tu última Brillante siempre se conservan."
   reroll_poor: "Un re-tiro cuesta **{cost} 🪙**, y tienes **{coins} 🪙**. Alimenta la baliza y atrapa chispas para ganar más."
   reroll_done: "🎲 ¡Intercambiaste una **{old}** por **{name}** ({rarity})! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Ya tenías esta: cuenta como duplicado.)"

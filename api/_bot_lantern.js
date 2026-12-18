@@ -87,8 +87,11 @@ import {
   shinyChance,
   currentStickers,
   dropRarity,
-  duplicates,
+  spares,
   REROLL_COST,
+  BURN_VALUE,
+  burn,
+  burnValue,
   reroll,
   fuelAt,
   lanternReady,
@@ -567,6 +570,7 @@ const BUTTON_EVENTS = {
   view: 'album',
   refresh: 'refresh',
   rerollpick: 'reroll',
+  burnok: 'burn',
   shop: 'shop',
   shopgive: 'give',
   shopbuy: 'buy',
@@ -599,6 +603,12 @@ export async function handleLanternButton(ctx) {
     if (action === 'refresh') return await doRefresh(ctx, { site });
     if (action === 'reroll') return await showReroll(ctx, { uid });
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
+    if (action === 'spares') return await backToSpares(ctx, { uid });
+    if (action === 'burnpick') return await askBurn(ctx);
+    if (action === 'burnok') {
+      const [, , id, kind] = custom_id.split(':');
+      return await doBurn(ctx, { uid, name, id, shiny: kind === 's' });
+    }
     if (action === 'shop') return privately(ctx.res, await shopView(uid));
     if (action === 'shopgive') return await doGive(ctx, { uid, name, site });
     if (action === 'shopbuy') return await doBuy(ctx, { uid });
@@ -896,57 +906,150 @@ const rerollButton = () => ({
   style: 2,
   custom_id: 'lantern:reroll',
   emoji: { name: '🎲' },
-  label: say('bot_lantern.btn_reroll'),
+  label: say('bot_lantern.btn_spares'),
 });
 
 /**
- * The reroll's choice: the copies the player could trade and afford, in a menu (with today's
- * rarities and costs; a Shiny copy as its own choice), and their coins.
+ * The spares' choice (🎲): the copies the player could reroll and afford, in one menu (with
+ * today's rarities and costs; a Shiny copy as its own choice), and every spare copy to burn for
+ * coins in another (owner, 2026-12-18), with their coins.
  */
 function rerollChoice(p, stickers) {
-  const dupes = duplicates(p, stickers);
-  if (!dupes.length) return { content: say('bot_lantern.reroll_none_spare'), components: [] };
+  const all = spares(p, stickers);
+  if (!all.length) return { content: say('bot_lantern.spares_none'), components: [] };
   // Only a spare of its kind (the last plain copy and the last Shiny are kept)
-  const choices = dupes
-    .filter((d) => d.cost <= p.coins)
-    .flatMap((d) => [
+  const kinds = (list) =>
+    list.flatMap((d) => [
       ...(d.spare.plain ? [{ d, shiny: false }] : []),
       ...(d.spare.shiny ? [{ d, shiny: true }] : []),
     ]);
-  if (!choices.length) {
-    const cost = Math.min(...dupes.map((d) => d.cost));
-    return { content: say('bot_lantern.reroll_poor', { cost, coins: p.coins }), components: [] };
-  }
+  const dupes = all.filter((d) => d.reroll);
+  const choices = kinds(dupes.filter((d) => d.cost <= p.coins));
+  const label = ({ d, shiny }) =>
+    (shiny ? `🌟 ${d.sticker.name} ×${d.shiny}` : `${d.sticker.name} ×${d.plain}`).slice(0, 100);
+  const value = ({ d, shiny }) => (shiny ? `${d.sticker.id}:s` : d.sticker.id);
   const costs = Object.entries(REROLL_COST)
     .map(([r, c]) => `${rarityName(r)} ${c}`)
     .join(' · ');
+  const values = Object.entries(BURN_VALUE)
+    .map(([r, c]) => `${rarityName(r)} ${c}`)
+    .join(' · ');
+  const text = [];
+  if (choices.length) text.push(say('bot_lantern.reroll_pick_spare', { costs, coins: p.coins }));
+  else if (dupes.length) {
+    const cost = Math.min(...dupes.map((d) => d.cost));
+    text.push(say('bot_lantern.reroll_poor', { cost, coins: p.coins }));
+  }
+  text.push(say('bot_lantern.burn_pick', { values }));
+  const menu = (id, placeholder, options) => ({
+    type: 1,
+    components: [{ type: 3, custom_id: id, placeholder, options: options.slice(0, 25) }],
+  });
   return {
-    content: say('bot_lantern.reroll_pick_spare', { costs, coins: p.coins }),
+    content: text.join('\n\n'),
+    components: [
+      ...(choices.length
+        ? [
+            menu(
+              'lantern:rerollpick',
+              say('bot_lantern.reroll_placeholder'),
+              choices.map((c) => ({
+                // The copies of that kind held (×2 meant two in all, a Shiny included)
+                label: label(c),
+                value: value(c),
+                description: say(
+                  c.shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt',
+                  { rarity: rarityName(c.d.sticker.rarity), cost: c.d.cost },
+                ).slice(0, 100),
+              })),
+            ),
+          ]
+        : []),
+      menu(
+        'lantern:burnpick',
+        say('bot_lantern.burn_placeholder'),
+        kinds(all).map((c) => ({
+          label: label(c),
+          value: value(c),
+          description: say(c.shiny ? 'bot_lantern.burn_opt_shiny' : 'bot_lantern.burn_opt', {
+            rarity: rarityName(c.d.sticker.rarity),
+            coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
+          }).slice(0, 100),
+          emoji: { name: '🔥' },
+        })),
+      ),
+    ],
+  };
+}
+
+const updateWith = (ctx, data) =>
+  ctx.res.status(200).json({ type: InteractionResponseType.UPDATE_MESSAGE, data });
+
+/** Back from a burn's question: the spares' choice again, in place. */
+async function backToSpares(ctx, { uid }) {
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  return updateWith(ctx, { ...rerollChoice(p, stickers), embeds: [] });
+}
+
+/** A copy chosen to burn: asked once more, in place (it can't be undone). */
+async function askBurn(ctx) {
+  const [id, kind] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
+  const stickers = await currentStickers();
+  const sticker = stickers.find((s) => s.id === id);
+  if (!sticker) return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  const shiny = kind === 's';
+  return updateWith(ctx, {
+    content: say('bot_lantern.burn_confirm', {
+      name: `${shiny ? '🌟 ' : ''}${sticker.name}`,
+      rarity: rarityName(sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+      coins: burnValue(sticker.rarity, shiny),
+    }),
+    embeds: [],
     components: [
       {
         type: 1,
         components: [
           {
-            type: 3,
-            custom_id: 'lantern:rerollpick',
-            placeholder: say('bot_lantern.reroll_placeholder'),
-            options: choices.slice(0, 25).map(({ d, shiny }) => ({
-              // The copies of that kind held (×2 meant two in all, a Shiny included)
-              label: (shiny
-                ? `🌟 ${d.sticker.name} ×${d.shiny}`
-                : `${d.sticker.name} ×${d.plain}`
-              ).slice(0, 100),
-              value: shiny ? `${d.sticker.id}:s` : d.sticker.id,
-              description: say(shiny ? 'bot_lantern.reroll_opt_shiny' : 'bot_lantern.reroll_opt', {
-                rarity: rarityName(d.sticker.rarity),
-                cost: d.cost,
-              }).slice(0, 100),
-            })),
+            type: 2,
+            style: 4,
+            custom_id: `lantern:burnok:${sticker.id}:${shiny ? 's' : 'p'}`,
+            emoji: { name: '🔥' },
+            label: say('bot_lantern.btn_burn'),
+          },
+          {
+            type: 2,
+            style: 2,
+            custom_id: 'lantern:spares',
+            label: say('bot_lantern.btn_back'),
           },
         ],
       },
     ],
-  };
+  });
+}
+
+/** 🔥 Burn: the copy burned for coins, and the spares' choice again under it. */
+async function doBurn(ctx, { uid, name, id, shiny }) {
+  const out = await burn({ uid, name, sticker: id, shiny });
+  const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+  if (out.result !== 'ok') {
+    const gone = STICKERS.find((s) => s.id === id)?.name || id;
+    return updateWith(ctx, {
+      content: [say('bot_lantern.reroll_gone', { name: gone }), next.content].join('\n\n'),
+      components: next.components,
+      embeds: [],
+    });
+  }
+  const done = say('bot_lantern.burn_done', {
+    name: `${out.shiny ? '🌟 ' : ''}${out.sticker.name}`,
+    gained: out.gained,
+    coins: out.coins,
+  });
+  return updateWith(ctx, {
+    content: [done, next.content].join('\n\n'),
+    components: next.components,
+    embeds: [],
+  });
 }
 
 /** 🎲: privately, the duplicates to choose from (a new private message). */
@@ -1806,7 +1909,7 @@ async function showAlbum(
             },
           ],
           components: bookButtons(out.spread, out.total, {
-            reroll: duplicates(p).length > 0,
+            reroll: spares(p).length > 0,
             owner: open ? uid : null,
           }),
         },

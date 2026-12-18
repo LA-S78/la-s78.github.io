@@ -21,7 +21,7 @@
 // - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
 //   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
 //   spare copy of its kind (never the last plain copy or the last Shiny) can be rerolled from
-//   the sticker's own view.
+//   the sticker's own view, or burned there for coins (press twice).
 // - Spark rounds (step S4b): when one runs (started by a stoke here or in Discord), five
 //   lanterns appear over the brazier and sparks rise towards them, drawn here from the round's
 //   seed (js/lantern-sparks.js), smoothly; press a lantern (or 1–5) as a spark reaches it.
@@ -930,13 +930,17 @@ async function shopAction(body, where = 'ln-shop-toast') {
   }
 }
 
-/** Rerolling from the sticker's view: a spare plain copy, or a spare Shiny one. */
+/**
+ * A spare copy, from the sticker's view: rerolled (a spare plain copy, or a spare Shiny one), or
+ * burned for coins (owner, 2026-12-18; press twice).
+ */
 function drawReroll(s, got) {
   const box = $('ln-reroll');
   const shop = state.data.shop;
   const cost = shop?.rerollCost?.[s.rarity];
+  const value = shop?.burnValue?.[s.rarity] || 0;
   const others = state.data.stickers.some((x) => x.id !== s.id && x.rarity === s.rarity);
-  box.hidden = !(got.n > 1 && cost);
+  box.hidden = !(got.n > 1 && (cost || value));
   if (box.hidden) return;
   const coins = state.data.me.coins || 0;
   // Only a spare of its kind (owner, 2026-12-17): two plain copies to trade a plain one, two
@@ -945,14 +949,56 @@ function drawReroll(s, got) {
   const plain = got.n - shinies >= 2;
   const shinySpare = shinies >= 2;
   if (!plain && !shinySpare) {
-    box.innerHTML = `<p class="ln-reroll-note">${esc(t('reroll_keep_last'))}</p>`;
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t('spare_keep_last'))}</p>`;
     return;
   }
   const btn = (shiny, label) =>
     `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
-  box.innerHTML = `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
+  const burnBtn = (shiny) => {
+    const gain = value * (shiny ? 2 : 1);
+    const label = t(shiny ? 'burn_shiny_btn' : 'burn_btn', { coins: gain });
+    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
+  };
+  const reroll = cost
+    ? `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
     <div class="ln-reroll-row">${plain ? btn(false, t('reroll_btn', { cost })) : ''}${shinySpare ? btn(true, t('reroll_shiny_btn', { cost })) : ''}</div>
-    ${coins < cost && others ? `<p class="ln-reroll-note">${esc(t('too_poor', { cost, coins }))}</p>` : ''}`;
+    ${coins < cost && others ? `<p class="ln-reroll-note">${esc(t('too_poor', { cost, coins }))}</p>` : ''}`
+    : '';
+  const burning = value
+    ? `<div class="ln-reroll-row">${plain ? burnBtn(false) : ''}${shinySpare ? burnBtn(true) : ''}</div>`
+    : '';
+  box.innerHTML = reroll + burning;
+}
+
+/** 🔥 A spare copy burned: the first press asks, the second burns it. */
+let burnArmed = null;
+async function doBurn(btn) {
+  if (!btn.classList.contains('is-sure')) {
+    document.querySelectorAll('.ln-burn-btn.is-sure').forEach((b) => disarm(b));
+    btn.classList.add('is-sure');
+    btn.querySelector('span').textContent = t('burn_sure', { coins: btn.dataset.coins });
+    clearTimeout(burnArmed);
+    burnArmed = setTimeout(() => disarm(btn), 4000);
+    return;
+  }
+  clearTimeout(burnArmed);
+  const id = btn.dataset.id;
+  const old = state.data.stickers.find((x) => x.id === id);
+  const out = await shopAction(
+    { action: 'lantern-burn', sticker: id, shiny: Boolean(btn.dataset.shiny) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  inspect(id); // the copies as they are now
+  if (out.result !== 'ok')
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+  const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
+  say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
+}
+function disarm(btn) {
+  btn.classList.remove('is-sure');
+  const span = btn.querySelector('span');
+  if (span) span.textContent = btn.dataset.label;
 }
 
 async function doReroll(btn) {
@@ -1759,6 +1805,8 @@ function start() {
     if (e.target === e.currentTarget) return e.currentTarget.close();
     const btn = e.target.closest('.ln-reroll-btn');
     if (btn && !btn.disabled) doReroll(btn);
+    const burnBtn = e.target.closest('.ln-burn-btn');
+    if (burnBtn && !burnBtn.disabled) doBurn(burnBtn);
   });
   document.querySelector('.ln-shop').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');

@@ -33,6 +33,10 @@
 //     for another sticker of the same rarity (today's), any but the one traded: it can be one
 //     the player has already, so it's a gamble. A Shiny copy traded gives a Shiny sticker; a
 //     plain one has a drop's 5% chance.
+//   - Burning (owner, 2026-12-18): one spare copy of its kind (the same rule as a reroll: the
+//     last plain copy and the last Shiny are kept) for BURN_VALUE[its rarity, today's] coins,
+//     twice that for a Shiny copy. Always below a reroll's cost, so a reroll and a burn can't
+//     make coins together.
 //   - Rarity follows might (owner): once a day the set is ranked by the players' might in
 //     the tracker (matched by name): the top 10% Relic, then 15% Epic, 25% Rare, 25% Uncommon,
 //     the rest Common (api/_lantern_rarity.js). A drop keeps the rarity it fell with, and a
@@ -95,6 +99,10 @@ export const STEADY = 40;
 export const COINS = { stoke: 3, relight: 4, spark: 4 };
 /** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
 export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
+/** What a spare copy burns for, in coins, by its rarity (today's); a Shiny copy twice that. */
+export const BURN_VALUE = { common: 5, uncommon: 8, rare: 12, epic: 18, relic: 30 };
+export const burnValue = (rarity, shiny = false) =>
+  (BURN_VALUE[rarity] ?? BURN_VALUE.common) * (shiny ? 2 : 1);
 /** A rerolled sticker's chance of being Shiny (a drop's at level 1). */
 const REROLL_SHINY = 0.05;
 
@@ -563,14 +571,14 @@ export const spare = (got, shiny) => {
 };
 
 /**
- * What a player could reroll: [{ sticker, n, shiny, plain, cost, spare: { plain, shiny } }] for
- * each sticker with a spare copy of either kind (spare) whose rarity (today's) has another
- * sticker, in the set's order. `plain`: plain copies (n − shiny).
+ * A player's spare copies (to reroll or burn): [{ sticker, n, shiny, plain, cost, burn: { plain,
+ * shiny }, reroll, spare: { plain, shiny } }] for each sticker with a spare copy of either kind
+ * (spare), in the set's order. `plain`: plain copies (n − shiny); `cost`: a reroll's; `burn`:
+ * what a copy of each kind burns for; `reroll`: whether another sticker has its rarity (today's).
  */
-export const duplicates = (player, stickers = STICKERS) =>
+export const spares = (player, stickers = STICKERS) =>
   stickers
     .filter((s) => spare(player.stickers[s.id], false) || spare(player.stickers[s.id], true))
-    .filter((s) => stickers.some((o) => o.id !== s.id && o.rarity === s.rarity))
     .map((s) => {
       const got = player.stickers[s.id];
       const { n, shiny } = got;
@@ -580,9 +588,15 @@ export const duplicates = (player, stickers = STICKERS) =>
         shiny,
         plain: n - shiny,
         cost: REROLL_COST[s.rarity],
+        burn: { plain: burnValue(s.rarity), shiny: burnValue(s.rarity, true) },
+        reroll: stickers.some((o) => o.id !== s.id && o.rarity === s.rarity),
         spare: { plain: spare(got, false), shiny: spare(got, true) },
       };
     });
+
+/** What a player could reroll: their spares (above) whose rarity has another sticker. */
+export const duplicates = (player, stickers = STICKERS) =>
+  spares(player, stickers).filter((d) => d.reroll);
 
 /** A reroll's new sticker (pure): any other of the traded one's rarity, at even odds. */
 export function rerollSticker(rand, stickers, traded) {
@@ -666,6 +680,42 @@ export async function reroll({
     cost,
     boost,
   };
+}
+
+// Burns one spare copy of its kind for coins, if the player still has it (KEYS[1] the player;
+// ARGV: sticker id, coins, 1 to burn a Shiny copy; spare): 1 done, -1 no such spare copy.
+const BURN_SCRIPT = `
+local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[1]) or '0')
+local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[1]) or '0')
+if ARGV[3] == '1' then
+  if s < 2 then return -1 end
+elseif n - s < 2 then return -1 end
+redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[1], -1)
+if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[1], -1) end
+redis.call('HINCRBY', KEYS[1], 'coins', tonumber(ARGV[2]))
+return 1`;
+
+/**
+ * A player burns one spare copy of its kind (a Shiny one if `shiny`; see spare) for its burn
+ * value in coins (burnValue, today's rarity). Returns { result: 'none' } (no such spare copy any
+ * more) or { result: 'ok', sticker, shiny, gained, coins } (coins: now).
+ */
+export async function burn({ uid, name, sticker: id, shiny = false, env = process.env }) {
+  const k = keys(env, uid);
+  const stickers = await currentStickers({ env });
+  const sticker = stickers.find((s) => s.id === id);
+  if (!sticker) return { result: 'none' };
+  const gained = burnValue(sticker.rarity, shiny);
+  const [done, coins] = await store(
+    [
+      ['EVAL', BURN_SCRIPT, 1, k.player, String(id), gained, shiny ? '1' : '0'],
+      ['HGET', k.player, 'coins'],
+    ],
+    { env },
+  );
+  if (Number(done) !== 1) return { result: 'none' };
+  await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
+  return { result: 'ok', sticker, shiny: Boolean(shiny), gained, coins: Number(coins) || 0 };
 }
 
 /**

@@ -510,12 +510,10 @@ bot_lantern:
   round_you_caught_coins: "✨ Les étincelles se sont éteintes. Vous en avez attrapé {n} (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} pièces · {total} au total"
   album_coins: "🪙 **{coins}** pièces"
-  btn_reroll: Relancer
   reroll_pick_spare: "🎲 **Relancer un double**\nÉchangez un double contre un autre autocollant de la **même rareté**, choisi au hasard : cela peut être un que vous n'avez pas encore, ou un autre double. Vous avez besoin de deux du même genre pour en échanger un (deux normaux, ou deux 🌟 Brillants), donc votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés. Un double 🌟 Brillant devient toujours un Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Double Brillant · {rarity} · {cost} 🪙 · vous obtiendrez un Brillant"
   reroll_placeholder: Choisissez un double à échanger
-  reroll_none_spare: "Vous n'avez aucun double à relancer. Vous avez besoin de deux du même autocollant et du même genre (deux normaux ou deux 🌟 Brillants) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés."
   reroll_poor: "Un relancement coûte **{cost} 🪙**, et vous avez **{coins} 🪙**. Alimentez la balise et attrapez des étincelles pour en gagner plus."
   reroll_done: "🎲 Vous avez échangé un **{old}** contre un **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restantes."
   reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un double.)"

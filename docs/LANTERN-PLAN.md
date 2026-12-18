@@ -332,7 +332,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`). In the shop
    (`lantern:shopflame`; on the page `lantern-flame`). Next: frames and album covers (they can
-   join the trader's rotation), then alt art with burning spare copies for coins.
+   join the trader's rotation), then alt art; burning spare copies for coins came first (below).
    **The oil rules (owner, 2026-12-18; events, step 1):** the rules above. The page shows the
    level, when the next one comes, the best streak, the drop and Shiny chances now and when the
    player's next rewarded stoke is; Discord's message shows "Level 7 · lit 7 hours · best 12"
@@ -400,6 +400,18 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    gale (snow across the whole picture, so whole frames; one loop of the flames). In Discord the thief stands still (leaning, he'd quadruple the
    size). Classic's thief gets room left of the brazier; Classic's gale a night-blue sky. Change
    `VERSION` when the drawing changes, so the old pictures aren't reused.
+   **Burning spare copies (owner, 2026-12-18; basic version):** a spare copy (the reroll's rule:
+   never the last regular copy or the last Shiny) can be burned for coins: Common 5, Uncommon 8,
+   Rare 12, Epic 18, Relic 30 by today's rarity, a Shiny copy twice that (`BURN_VALUE` in
+   `api/_lantern.js`; first guesses). Always below a reroll's cost, so the two together can't
+   make coins. No XP. In Discord the album's 🎲 button is now **Reroll or burn**: its message
+   has the reroll menu (when there are coins for one) and a 🔥 burn menu (`lantern:burnpick`)
+   for every spare, even a lone rarity's; choosing asks once more (🔥 **Burn it**,
+   `lantern:burnok:<id>:<p|s>`, or **Back**, `lantern:spares`). On the page, in the sticker's
+   view under the reroll buttons: **Burn a copy · +5** (and the Shiny), pressed twice (the
+   first press turns it orange: "Press again to burn it"; it calms down after 4 seconds;
+   `lantern-burn`). Counted as `burn` in the engagement tracker. Later: an animation on the
+   page, maybe a GIF in Discord, and combining copies into a higher rarity.
 
 ## What the owner provides
 

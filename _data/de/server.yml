@@ -510,12 +510,10 @@ bot_lantern:
   round_you_caught_coins: "✨ Die Funken sind verglüht. Du hast {n} gefangen (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} Münzen · {total} insgesamt"
   album_coins: "🪙 **{coins}** Münzen"
-  btn_reroll: Neu würfeln
   reroll_pick_spare: "🎲 **Ein Duplikat neu würfeln**\nTausche ein Duplikat gegen einen anderen Sticker der **gleichen Seltenheit** (zufällig gewählt): Es könnte einer sein, den du noch nicht hast, oder ein weiteres Duplikat. Du benötigst zwei derselben Art zum Tauschen (zwei gewöhnliche oder zwei 🌟 Shiny), daher bleiben dein letztes reguläres Exemplar und dein letztes Shiny immer erhalten. Ein 🌟 Shiny-Duplikat wird immer zu einem Shiny.\nKosten: {costs} 🪙. Du hast **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Shiny-Duplikat · {rarity} · {cost} 🪙 · du erhältst einen Shiny"
   reroll_placeholder: Wähle ein Duplikat zum Tauschen
-  reroll_none_spare: "Du hast keine Duplikate zum Neuwürfeln. Du benötigst zwei desselben Stickers der gleichen Art (zwei gewöhnliche oder zwei 🌟 Shiny): Dein letztes reguläres Exemplar und dein letztes Shiny bleiben immer erhalten."
   reroll_poor: "Ein Neuwürfeln kostet **{cost} 🪙**, und du hast **{coins} 🪙**. Schüre die Laterne und fange Funken, um mehr zu verdienen."
   reroll_done: "🎲 Du hast einen **{old}** gegen **{name}** ({rarity}) eingetauscht! +{xp} XP · 🪙 {coins} übrig."
   reroll_was_dupe: "(Du hattest diesen bereits: Er zählt als Duplikat.)"

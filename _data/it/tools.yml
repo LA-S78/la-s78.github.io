@@ -2346,7 +2346,6 @@ lantern:
   flame_bought: "{name} è tuo: le tue alimentazioni bruciano con questo ora."
   reroll_note: 'Scambia una copia extra per un altro adesivo {rarity}, scelto a caso: magari uno che non hai, o magari un altro duplicato. Una copia Lucente si rilancia in un altro Lucente.'
   reroll_lone: Nessun altro adesivo ha questa rarità oggi, quindi non può essere rilanciato.
-  reroll_keep_last: 'Puoi rilanciare solo un extra: la tua ultima copia regolare e il tuo ultimo Lucente vengono sempre conservati. Con due dello stesso tipo puoi scambiarne uno.'
   reroll_btn: Rilancia una copia · {cost}
   reroll_shiny_btn: Rilancia il Lucente · {cost}
   rerolled: Hai scambiato un {old} per {name} ({rarity})! +{xp} XP.
