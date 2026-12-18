@@ -39,7 +39,12 @@ import {
   drained,
   playerKey,
   lanternPrefix,
+  rollSticker,
+  currentStickers,
+  stickerXp,
 } from './_lantern.js';
+import { STICKERS } from './_lantern_stickers.js';
+import { countCmds } from './_lantern_stats.js';
 import { store } from './_map_session.js';
 
 const MIN = 60 * 1000;
@@ -69,12 +74,17 @@ export const KINDLING_COST = 20;
  * drying the wood by hand; buying the kindling. Not limited by the stoke's 10 minutes.
  */
 export const REWARD = {
-  shield: { xp: 10, coins: 2 },
-  catch: { xp: 20, coins: 5 },
+  shield: { xp: 10, coins: 4 },
+  catch: { xp: 20, coins: 10 },
   chip: { xp: 10, coins: 0 },
-  dry: { xp: 10, coins: 2 },
+  dry: { xp: 10, coins: 4 },
   kindling: { xp: 15, coins: 0 },
 };
+/**
+ * A solved event's chance of a sticker for one helper (owner, 2026-12-18): the thief's finder,
+ * else one of those who shielded, dried (or bought the kindling) or paid, at random, each once.
+ */
+export const GIFT_CHANCE = 0.5;
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
 export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp'];
@@ -98,6 +108,19 @@ const unsettled = (b, now) => {
     ev?.kind === 'caravan' && !ev.end && !ev.refunded && ev.paid?.length && !eventOn(b, now),
   );
 };
+
+/**
+ * The solved event's gift (pure): { gift: { uid, name, sticker, rarity } } for one of `from`
+ * ({ uid, name }, each player once) with GIFT_CHANCE, else { gift: null }. `rand`: chance, who,
+ * the sticker.
+ */
+function giftOf(from, { rand, stickers }) {
+  const people = [...new Map(from.map((x) => [x.uid, x])).values()];
+  if (!people.length || !(rand() < GIFT_CHANCE)) return { gift: null };
+  const who = people[Math.min(people.length - 1, Math.floor(rand() * people.length))];
+  const s = rollSticker(rand, stickers);
+  return { gift: { uid: who.uid, name: who.name, sticker: s.id, rarity: s.rarity } };
+}
 
 /** When the last event ended (solved, run out, or 0 if none). */
 const endedAt = (ev) => (ev ? Math.min(ev.end ?? ev.until, ev.until) : 0);
@@ -147,14 +170,20 @@ export function rollEvent(b, { now, rand = Math.random }) {
  * A shield against the gale (pure): { beacon, result: 'shielded' | 'calmed', have, need } (calmed:
  * this one was the last needed), or { result: 'none' | 'already' } with no beacon.
  */
-export function applyShield(b, { uid, name, now, kind = 'gale' }) {
+export function applyShield(
+  b,
+  { uid, name, now, kind = 'gale', rand = Math.random, stickers = STICKERS },
+) {
   if (!eventOn(b, now) || b.event.kind !== kind) return { result: 'none' };
   const ev = b.event;
   if (ev.by.some((x) => x.uid === uid)) return { result: 'already' };
   const by = [...ev.by, { uid, name: String(name).slice(0, 60) }];
   const calmed = by.length >= ev.need;
   return {
-    beacon: { ...b, event: { ...ev, by, ...(calmed ? { end: now } : {}) } },
+    beacon: {
+      ...b,
+      event: { ...ev, by, ...(calmed ? { end: now, ...giftOf(by, { rand, stickers }) } : {}) },
+    },
     result: calmed ? 'calmed' : 'shielded',
     have: by.length,
     need: ev.need,
@@ -166,7 +195,7 @@ export function applyShield(b, { uid, name, now, kind = 'gale' }) {
  * back) or { beacon, result: 'miss' }, or { result: 'none' | 'already' | 'searched' } (no event;
  * this player searched already; that barrel was searched) with no beacon.
  */
-export function applySearch(b, { uid, name, spot, now }) {
+export function applySearch(b, { uid, name, spot, now, rand = Math.random, stickers = STICKERS }) {
   if (!eventOn(b, now) || b.event.kind !== 'thief') return { result: 'none' };
   const ev = b.event;
   const n = Number(spot);
@@ -188,6 +217,7 @@ export function applySearch(b, { uid, name, spot, now }) {
         searched,
         end: now,
         caught: { name: String(name).slice(0, 60), at: now, stolen: Math.round(stolen) },
+        ...giftOf([{ uid, name: String(name).slice(0, 60) }], { rand, stickers }),
       },
     },
     result: 'caught',
@@ -196,8 +226,8 @@ export function applySearch(b, { uid, name, spot, now }) {
 }
 
 /** Drying the damp wood by hand (pure): applyShield's answers, 'dried' for the last one. */
-export function applyDry(b, { uid, name, now }) {
-  const out = applyShield(b, { uid, name, now, kind: 'damp' });
+export function applyDry(b, { uid, name, now, rand, stickers }) {
+  const out = applyShield(b, { uid, name, now, kind: 'damp', rand, stickers });
   return out.result === 'calmed' ? { ...out, result: 'dried' } : out;
 }
 
@@ -205,10 +235,12 @@ export function applyDry(b, { uid, name, now }) {
  * Dry kindling bought for the damp wood (pure, the coins paid already): { beacon, result:
  * 'dried' }, or { result: 'none' } (no damp wood now: the coins go back).
  */
-export function applyKindling(b, { name, now }) {
+export function applyKindling(b, { uid, name, now, rand = Math.random, stickers = STICKERS }) {
   if (!eventOn(b, now) || b.event.kind !== 'damp') return { result: 'none' };
   const kindling = { name: String(name).slice(0, 60) };
-  return { beacon: { ...b, event: { ...b.event, end: now, kindling } }, result: 'dried' };
+  // The gift: among those who dried it by hand and the buyer
+  const gift = giftOf([...b.event.by, { uid, ...kindling }], { rand, stickers });
+  return { beacon: { ...b, event: { ...b.event, end: now, kindling, ...gift } }, result: 'dried' };
 }
 
 /**
@@ -216,7 +248,7 @@ export function applyKindling(b, { name, now }) {
  * 'bought', used, back, have, need, relit, fuel } (back: coins beyond what it still needed, to
  * give back; bought: this paid it off, the oil is in), or { result: 'none', back: n }.
  */
-export function applyChip(b, { uid, name, n, now }) {
+export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers = STICKERS }) {
   if (!eventOn(b, now) || b.event.kind !== 'caravan') return { result: 'none', back: n };
   const ev = b.event;
   const had = ev.paid.reduce((t, x) => t + x.n, 0);
@@ -239,7 +271,7 @@ export function applyChip(b, { uid, name, n, now }) {
     fuel,
     at: now,
     ...(relit ? { litSince: now - kept, level: levelFor(kept), best: bestLevel(b, now) } : {}),
-    event: { ...ev, paid, end: now },
+    event: { ...ev, paid, end: now, ...giftOf(paid, { rand, stickers }) },
   };
   return {
     ...out,
@@ -268,6 +300,15 @@ export function eventView(b, uid, now) {
     until: ev.until,
     // How it ended: solved, or it ran its course (or the fire went out meanwhile)
     result: on ? null : ev.end ? 'solved' : 'failed',
+    // The sticker one helper found (names only)
+    gift: ev.gift
+      ? {
+          name: ev.gift.name,
+          sticker: ev.gift.sticker,
+          rarity: ev.gift.rarity,
+          mine: Boolean(uid) && ev.gift.uid === uid,
+        }
+      : null,
   };
   if (ev.kind === 'gale') {
     Object.assign(view, {
@@ -337,6 +378,29 @@ async function pay(uid, n, env) {
   return { paid: Number(ok) === 1, coins: Number(coins) || 0 };
 }
 
+/**
+ * The solved event's gift into its finder's album (the event saved with it already): XP as a
+ * claim's, counted as a sticker. Returns what the presser is told: { gift: { name, sticker,
+ * rarity, mine, xp } } (mine: theirs), or {} with none.
+ */
+async function giveGift(ev, uid, env, now) {
+  const g = ev?.gift;
+  if (!g) return {};
+  const k = playerKey(g.uid, env);
+  const [count] = await store([['HINCRBY', k, `c:${g.sticker}`, 1]], { env });
+  const xp = stickerXp(g.rarity, { duplicate: Number(count) > 1 });
+  await store(
+    [
+      ['HINCRBY', k, 'xp', xp],
+      ['HSET', k, 'name', g.name],
+      ...countCmds(lanternPrefix(env), g.uid, 'stickers', 1, now),
+    ],
+    { env },
+  );
+  const out = { name: g.name, sticker: g.sticker, rarity: g.rarity, mine: g.uid === uid };
+  return { gift: out.mine ? { ...out, xp, duplicate: Number(count) > 1 } : out };
+}
+
 /** Coins given back (a caravan that left, or a payment that came too late). */
 async function payBack(uid, n, env) {
   if (!(n > 0)) return;
@@ -344,29 +408,53 @@ async function payBack(uid, n, env) {
 }
 
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */
-export async function shield({ uid, name, now = Date.now(), env = process.env }) {
-  const out = await changeBeacon((b) => applyShield(b, { uid, name, now }), { env, now });
+export async function shield({ uid, name, now = Date.now(), env = process.env, rand }) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyShield(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+  });
   if (!out?.beacon) return out;
-  const { beacon: _b, ...rest } = out;
-  return { ...rest, ...(await reward(uid, name, REWARD.shield, env)) };
+  const { beacon, ...rest } = out;
+  return {
+    ...rest,
+    ...(await reward(uid, name, REWARD.shield, env)),
+    ...(rest.result === 'calmed' ? await giveGift(beacon.event, uid, env, now) : {}),
+  };
 }
 
 /** A player searches a barrel for the thief (applySearch), rewarded when they find it. */
-export async function search({ uid, name, spot, now = Date.now(), env = process.env }) {
-  const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now }), { env, now });
+export async function search({ uid, name, spot, now = Date.now(), env = process.env, rand }) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now, rand, stickers }), {
+    env,
+    now,
+  });
   if (!out?.beacon) return out;
-  const { beacon: _b, ...rest } = out;
+  const { beacon, ...rest } = out;
   return rest.result === 'caught'
-    ? { ...rest, ...(await reward(uid, name, REWARD.catch, env)) }
+    ? {
+        ...rest,
+        ...(await reward(uid, name, REWARD.catch, env)),
+        ...(await giveGift(beacon.event, uid, env, now)),
+      }
     : rest;
 }
 
 /** A player helps dry the damp wood (applyDry), rewarded when it counts. */
-export async function dry({ uid, name, now = Date.now(), env = process.env }) {
-  const out = await changeBeacon((b) => applyDry(b, { uid, name, now }), { env, now });
+export async function dry({ uid, name, now = Date.now(), env = process.env, rand }) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyDry(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+  });
   if (!out?.beacon) return out;
-  const { beacon: _b, ...rest } = out;
-  return { ...rest, ...(await reward(uid, name, REWARD.dry, env)) };
+  const { beacon, ...rest } = out;
+  return {
+    ...rest,
+    ...(await reward(uid, name, REWARD.dry, env)),
+    ...(rest.result === 'dried' ? await giveGift(beacon.event, uid, env, now) : {}),
+  };
 }
 
 /**
@@ -374,15 +462,17 @@ export async function dry({ uid, name, now = Date.now(), env = process.env }) {
  * cost } | { result: 'none' } (no damp wood now; nothing paid) | { result: 'dried', cost, ...the
  * reward }.
  */
-export async function kindling({ uid, name, now = Date.now(), env = process.env }) {
+export async function kindling({ uid, name, now = Date.now(), env = process.env, rand }) {
   const paid = await pay(uid, KINDLING_COST, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: KINDLING_COST };
-  const out = await changeBeacon((b) => applyKindling(b, { name, now }), { env, now }).catch(
-    async (err) => {
-      await payBack(uid, KINDLING_COST, env);
-      throw err;
-    },
-  );
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon((b) => applyKindling(b, { uid, name, now, rand, stickers }), {
+    env,
+    now,
+  }).catch(async (err) => {
+    await payBack(uid, KINDLING_COST, env);
+    throw err;
+  });
   if (!out?.beacon) {
     await payBack(uid, KINDLING_COST, env);
     return { result: 'none' };
@@ -391,6 +481,7 @@ export async function kindling({ uid, name, now = Date.now(), env = process.env 
     result: 'dried',
     cost: KINDLING_COST,
     ...(await reward(uid, name, REWARD.kindling, env)),
+    ...(await giveGift(out.beacon.event, uid, env, now)),
   };
 }
 
@@ -399,14 +490,15 @@ export async function kindling({ uid, name, now = Date.now(), env = process.env 
  * needs come back). { result: 'poor', coins, cost } | { result: 'none' } | { result: 'chipped'
  * | 'bought', used, have, need, relit, fuel, ...the reward }.
  */
-export async function chipIn({ uid, name, now = Date.now(), env = process.env }) {
+export async function chipIn({ uid, name, now = Date.now(), env = process.env, rand }) {
   const paid = await pay(uid, CARAVAN_CHIP, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: CARAVAN_CHIP };
+  const stickers = await currentStickers({ env });
   let out;
   try {
     out = await changeBeacon(
       (b) => {
-        const o = applyChip(b, { uid, name, n: CARAVAN_CHIP, now });
+        const o = applyChip(b, { uid, name, n: CARAVAN_CHIP, now, rand, stickers });
         // (no beacon: nothing saved, `back` still told)
         return o.beacon ? o : { ...o, beacon: null };
       },
@@ -418,8 +510,12 @@ export async function chipIn({ uid, name, now = Date.now(), env = process.env })
   }
   await payBack(uid, out?.back ?? CARAVAN_CHIP, env);
   if (!out?.beacon) return { result: 'none' };
-  const { beacon: _b, back: _back, ...rest } = out;
-  return { ...rest, ...(await reward(uid, name, REWARD.chip, env)) };
+  const { beacon, back: _back, ...rest } = out;
+  return {
+    ...rest,
+    ...(await reward(uid, name, REWARD.chip, env)),
+    ...(rest.result === 'bought' ? await giveGift(beacon.event, uid, env, now) : {}),
+  };
 }
 
 /**
@@ -441,6 +537,13 @@ export async function settleEvents({ now = Date.now(), env = process.env } = {})
   return [...owed.values()].reduce((t, n) => t + n, 0);
 }
 
+/** The beacon with a new event of this kind, its oil measured now (pure; a cold one as it was). */
+function withEvent(b, kind, now, rand) {
+  // The oil measured now, so the new drain counts from here (a cold one left as it went)
+  const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
+  return { ...lit, event: startEvent(lit, kind, { now, rand }) };
+}
+
 /** A test change (the test site): an event of this kind now (`end`: the running one ends). */
 export async function testEvent(
   kind,
@@ -458,10 +561,35 @@ export async function testEvent(
       // Events only while lit, but the caravan; never over a caravan's coins still to give back
       if (kind !== 'caravan' && fuelAt(b, now) <= 0) return null;
       if (unsettled(b, now)) return null;
-      // The oil measured now, so the new drain counts from here (a cold one left as it went)
-      const lit = fuelAt(b, now) > 0 ? { ...b, fuel: fuelAt(b, now), at: now } : b;
-      return { beacon: { ...lit, event: startEvent(lit, kind, { now, rand }) } };
+      return { beacon: withEvent(b, kind, now, rand) };
     },
     { env, now },
   );
+}
+
+/**
+ * A Steward's /fire choice (owner, 2026-12-18), on any site: an event of this kind now, with no
+ * dice and no EVENT_GAP, or `end`: the running one ends now, as if its time ran out (a caravan's
+ * coins then go back at the next 5-minute check). Never over a running event nor a caravan's
+ * coins still to give back. Returns { result: 'started' | 'ended' | 'busy' | 'cold' | 'none' }.
+ */
+export async function stewardEvent(
+  kind,
+  { env = process.env, now = Date.now(), rand = Math.random } = {},
+) {
+  if (kind !== 'end' && !EVENT_KINDS.includes(kind)) throw new Error(`Unknown event: ${kind}`);
+  let why = null;
+  const out = await changeBeacon(
+    (b) => {
+      if (kind === 'end') {
+        if (!eventOn(b, now)) return (why = 'none'), null;
+        return { beacon: { ...b, event: { ...b.event, until: now } } };
+      }
+      if (eventOn(b, now) || unsettled(b, now)) return (why = 'busy'), null;
+      if (kind !== 'caravan' && fuelAt(b, now) <= 0) return (why = 'cold'), null;
+      return { beacon: withEvent(b, kind, now, rand) };
+    },
+    { env, now },
+  );
+  return { result: out?.beacon ? (kind === 'end' ? 'ended' : 'started') : why };
 }

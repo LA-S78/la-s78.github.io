@@ -390,54 +390,31 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  stoked: "🔥 Vous avez alimenté la balise : {fuel}% d'huile (+{added}%). +{xp} XP."
-  relit: "🔥 Vous avez rallumé la balise : {fuel}% d'huile. +{xp} XP."
-  beacon_up_lit: "🎉 La balise a atteint le niveau {level}, allumée pour {lit} : les autocollants brillants sont plus probables ({pct}%), et elle brûle plus intensément."
-  stoked_quiet: "🔥 Vous avez alimenté la balise : {fuel}% d'huile (+{added}%). Pas de récompense cette fois."
-  rewards_again_at: Vos ajouts rapporteront de nouveau de l'XP, des pièces et une chance de butin à {at} ({when}).
   gale_on: "🌬️ **Un coup de vent souffle !** L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Il passera {when}."
   gale_btn: Protéger la flamme ({have}/{need})
   gale_calmed: "🛡️ Le coup de vent a été arrêté par {names}."
   gale_passed: "🌬️ Le coup de vent s'est calmé : personne n'a protégé la flamme à temps."
-  gale_you_shield: "🛡️ Vous protégez la flamme ({have}/{need}). Plus de bras sont nécessaires !"
-  gale_you_calmed: "🛡️ Vous protégez la flamme ({have}/{need}) : le coup de vent est arrêté !"
   gale_already: "🛡️ Vous protégez déjà la flamme : d'autres doivent vous rejoindre."
   thief_on: "🦝 **Un voleur d'huile !** Il vole {n}% de l'huile par minute, en se cachant derrière l'un des barils. Chaque joueur peut en fouiller un. Il s'enfuit {when}."
   thief_caught: "🦝 **{name}** a attrapé le voleur d'huile : {n}% de l'huile est revenue."
   thief_escaped: "🦝 Le voleur d'huile s'est échappé avec son butin."
-  thief_you_caught: "🦝 Vous avez trouvé le voleur ! Les {n}% d'huile volés sont de retour dans la balise."
   thief_miss: "🛢️ Ce n'est pas derrière le baril {n}. D'autres peuvent essayer le reste."
   thief_already: "🛢️ Vous avez déjà fouillé un baril : d'autres doivent trouver le voleur."
   thief_searched: "🛢️ Quelqu'un a déjà fouillé ce baril. Essayez-en un autre."
-  event_reward: "+{xp} XP · 🪙 +{coins}"
   event_over: 'C''est terminé : il n''y a plus rien à faire.'
   caravan_on: "🐪 **Une caravane de ravitaillement !** Elle vend un baril d'huile (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Une balise froide est rallumée avec cela là où elle s'était arrêtée, son niveau est conservé. Elle part {when} ; si ce n'est pas payé d'ici là, les pièces sont rendues à chacun."
   caravan_btn: Contribuer {n} ({have}/{need})
   caravan_bought: "🐪 Le baril de la caravane a été ajouté (+{oil}%), payé par {names}."
   caravan_left: "🐪 La caravane est partie sans être payée : les pièces ont été rendues."
   caravan_left_none: "🐪 La caravane est passée : personne n'a acheté son baril."
-  caravan_you_chip: "🪙 Vous contribuez {n} pièces ({have}/{need}). Plus sont nécessaires !"
-  caravan_you_bought: "🐪 Vous contribuez {n} pièces : le baril est payé, et l'huile est à {fuel}% !"
-  caravan_you_relit: "🐪 Vous contribuez {n} pièces : le baril est payé, et la balise est de nouveau allumée à {fuel}%, au niveau {level} !"
   damp_on: "🌧️ **Bois humide !** Un ajout ajoute moitié moins d'huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois sec pour 🪙 {cost}. Il sèche de lui-même {when}."
   damp_btn: Sécher le bois ({have}/{need})
   kindling_btn: "Petit bois sec (🪙 {cost})"
   damp_dried: "🪵 Le bois a été séché par {names}."
   damp_kindled: "🔥 **{name}** a acheté du petit bois sec : le bois est sec."
   damp_passed: "🌧️ Le bois a fini par sécher de lui-même."
-  damp_you_dry: "🪵 Vous aidez à sécher le bois ({have}/{need}). Plus de bras sont nécessaires !"
-  damp_you_dried: "🪵 Vous aidez à sécher le bois ({have}/{need}) : il est sec !"
   damp_already: "🪵 Vous séchez déjà le bois : d'autres doivent vous rejoindre."
-  kindling_you: "🔥 Vous achetez du petit bois sec pour 🪙 {cost} : le bois est sec !"
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
-  event_reward_xp: "+{xp} XP · 🪙 {coins} restantes"
-  stoke_damp: "🌧️ Le bois est humide : l'ajout a ajouté moitié moins d'huile."
-  you_dropped: "✨ Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse."
-  next_stoke_shared_at: 'Le prochain ajout ouvre à {at} ({when}), pour quelqu''un d''autre : passez le flambeau !'
-  wait_cooldown_at: "⏳ La balise a été alimentée récemment. Le prochain ajout ouvre à {at} ({when})."
-  wait_twice: "⏳ Vous l'avez alimentée en dernier : le prochain ajout doit être celui de quelqu'un d'autre. Vous pouvez alimenter à nouveau après eux, ou si elle refroidit."
-  claimed_new: "{icon} Vous avez réclamé **{name}** ({rarity}) ! Nouveau dans votre album. +{xp} XP."
-  claimed_dupe: "{icon} Vous avez réclamé **{name}** ({rarity}) à nouveau : un doublon. +{xp} XP."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
   nothing_to_claim: Il n'y a pas d'autocollant à réclamer en ce moment. Alimentez la balise pour qu'un exemplaire puisse tomber.
@@ -508,7 +485,6 @@ bot_lantern:
   round_title: "✨ Des étincelles s'élèvent de la balise !"
   round_help: Appuyez sur le bouton de la couleur de la lanterne lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde ; quand les étincelles s'éteignent, vous verrez ce que vous avez attrapé.
   round_you_caught_coins: "✨ Les étincelles se sont éteintes. Vous avez attrapé {n} (+{xp} XP, +{coins} 🪙)."
-  coins_gained: "🪙 +{coins} pièces · {total} au total"
   album_coins: "🪙 **{coins}** pièces"
   reroll_pick_spare: "🎲 **Relancer un double**\nÉchangez un double contre un autre autocollant de la **même rareté**, choisi au hasard : cela peut être un que vous n'avez pas encore, ou un autre doublon. Vous avez besoin de deux exemplaires du même genre pour en échanger un (deux normaux, ou deux 🌟 Brillants), donc votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés. Un exemplaire 🌟 Brillant donne toujours un Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
@@ -548,7 +524,6 @@ bot_lantern:
   hearth_bellows: Soufflets
   hearth_reserve: Réserve d'huile
   hearth_lucky: Braises chanceuses
-  bellows_flared: "🪶 Les soufflets ont rugi : deux fois plus d'huile !"
   boost_applied: "⚡ XP ×{mult} grâce à votre booster, jusqu'à {when}"
   btn_shop: Boutique
   shop_you: "Vous avez **{coins} 🪙** · donnés au Foyer : {given} 🪙"

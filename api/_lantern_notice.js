@@ -1,0 +1,170 @@
+// api/_lantern_notice.js
+// What a player is told about their own stoke, claim or help with an event: one wording for
+// Discord's private reply and the page's toast (owner, 2026-12-18: the page must say at least
+// what Discord says, stickers above all, and both tersely). Lines of text, **bold** marked as
+// Discord does (the page shows it bold). Times through `time`: Discord's live timestamps, or
+// words for the page (pageTime).
+
+import { say, sayCount } from './_messages.js';
+import { playerLevel, shinyChance } from './_lantern.js';
+import { STICKERS } from './_lantern_stickers.js';
+
+/** A length of time in words: "1 minute", "38 minutes", "4 hours". */
+export function duration(ms) {
+  const min = Math.round(ms / 60000);
+  if (min < 90) return sayCount('bot_lantern.minutes', min);
+  return sayCount('bot_lantern.hours', Math.round((min / 60) * 10) / 10);
+}
+
+/** Discord's relative timestamp ("in 3 minutes", kept up to date by Discord). */
+export const discordTime = (ms) => `<t:${Math.floor(ms / 1000)}:R>`;
+
+/** The page's: "in 3 minutes" or "3 minutes ago" from now ("in a moment", "just now"). */
+export function pageTime(ms, now = Date.now()) {
+  if (Math.abs(ms - now) < 30 * 1000)
+    return say(ms >= now ? 'bot_lantern.n_soon' : 'bot_lantern.n_just_now');
+  return ms >= now
+    ? say('bot_lantern.n_in', { d: duration(ms - now) })
+    : say('bot_lantern.n_ago', { d: duration(now - ms) });
+}
+
+const rarityName = (r) => say(`bot_lantern.rarity_${r}`);
+
+/** The player's level after gaining `gained` XP (marked when it went up). */
+function levelLine(xpTotal, gained) {
+  const now = playerLevel(xpTotal);
+  const up = now.level > playerLevel(xpTotal - gained).level;
+  return say(up ? 'bot_lantern.n_level_up' : 'bot_lantern.n_level', {
+    level: now.level,
+    into: now.into,
+    need: now.need,
+  });
+}
+
+/** Only when the level went up (events: short answers). */
+const levelUpLine = (xpTotal, gained) =>
+  playerLevel(xpTotal).level > playerLevel(xpTotal - gained).level
+    ? levelLine(xpTotal, gained)
+    : null;
+
+/** A stoke that had to wait: someone else is next, or the shared wait runs. */
+export const waitNotice = (out, { time }) => [
+  out.wait === 'twice'
+    ? say('bot_lantern.n_wait_twice')
+    : say('bot_lantern.n_wait', { when: time(out.until) }),
+];
+
+/** A stoke or relight (api/_lantern.js stoke). */
+export function stokeNotice(out, { time }) {
+  const v = {
+    fuel: Math.round(out.fuel),
+    added: out.added,
+    xp: out.xp,
+    coins: out.coins,
+    total: out.coinsTotal,
+    when: time(out.rewardAt),
+  };
+  const what = out.relit ? 'relit' : 'stoked';
+  const lines = [say(`bot_lantern.n_${what}${out.rewarded ? '' : '_quiet'}`, v)];
+  if (out.flared) lines.push(say('bot_lantern.n_flared'));
+  if (out.damp) lines.push(say('bot_lantern.n_damp'));
+  if (out.rewarded && out.boost) {
+    lines.push(say('bot_lantern.n_boost', { mult: out.boost.mult, when: time(out.boost.until) }));
+  }
+  if (out.levelUp) {
+    lines.push(
+      say('bot_lantern.n_beacon_up', {
+        level: out.levelUp,
+        pct: Math.round(shinyChance(out.levelUp) * 1000) / 10,
+      }),
+    );
+  }
+  if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
+  if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp));
+  lines.push(
+    out.rewarded
+      ? say('bot_lantern.n_next_rewards', { when: time(out.next), again: time(out.rewardAt) })
+      : say('bot_lantern.n_next', { when: time(out.next) }),
+  );
+  return lines;
+}
+
+/** A claim (api/_lantern.js claim), or too late for one. */
+export function claimNotice(out, { time, now = Date.now() }) {
+  if (out.gone) {
+    const last = out.lastClaim;
+    return [
+      last && now - last.at < 10 * 60 * 1000
+        ? say('bot_lantern.too_late', { name: last.name, when: time(last.at) })
+        : say('bot_lantern.nothing_to_claim'),
+    ];
+  }
+  const { sticker, rarity, shiny, duplicate, xp, xpTotal, boost } = out;
+  const lines = [
+    say(duplicate ? 'bot_lantern.n_claimed_dupe' : 'bot_lantern.n_claimed_new', {
+      icon: shiny ? '🌟' : '✨',
+      name: sticker.name,
+      rarity: rarityName(rarity || sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+      xp,
+    }),
+  ];
+  if (boost) lines.push(say('bot_lantern.n_boost', { mult: boost.mult, when: time(boost.until) }));
+  lines.push(levelLine(xpTotal, xp));
+  return lines;
+}
+
+/**
+ * A sticker one helper found when an event was solved: the presser's own (new or a
+ * duplicate, its XP) or someone else's.
+ */
+export function giftLine(gift) {
+  if (!gift) return null;
+  const name = STICKERS.find((s) => s.id === gift.sticker)?.name || gift.sticker;
+  const rarity = rarityName(gift.rarity);
+  if (!gift.mine) return say('bot_lantern.event_gift', { name: gift.name, sticker: name, rarity });
+  return say(gift.duplicate ? 'bot_lantern.n_gift_dupe' : 'bot_lantern.n_gift_new', {
+    sticker: name,
+    rarity,
+    xp: gift.xp,
+  });
+}
+
+/**
+ * Help with an event (api/_lantern_events.js): shield, search, dry, kindling, chip. `out`: its
+ * answer; `spot`: the barrel searched (0–4). Refusals ('none', 'already', 'poor'…) too.
+ */
+export function eventNotice(kind, out, { spot } = {}) {
+  const r = out?.result || 'none';
+  if (r === 'none') return [say('bot_lantern.event_over')];
+  if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
+  if (r === 'already') {
+    const who = { shield: 'gale', dry: 'damp', search: 'thief' }[kind] || 'gale';
+    return [say(`bot_lantern.${who}_already`)];
+  }
+  if (r === 'searched') return [say('bot_lantern.thief_searched')];
+  if (r === 'miss') return [say('bot_lantern.thief_miss', { n: Number(spot) + 1 })];
+  const v = {
+    xp: out.xp,
+    coins: out.coins,
+    total: out.coinsTotal,
+    have: out.have,
+    need: out.need,
+    n: kind === 'search' ? out.stolen : out.used,
+    cost: out.cost,
+    fuel: out.fuel,
+    level: out.level,
+  };
+  const key =
+    {
+      shield: r === 'calmed' ? 'n_gale_calmed' : 'n_gale_shield',
+      search: 'n_thief_caught',
+      dry: r === 'dried' ? 'n_dried' : 'n_dry',
+      kindling: 'n_kindling',
+      chip: r === 'bought' ? (out.relit ? 'n_caravan_relit' : 'n_caravan_bought') : 'n_chip',
+    }[kind] || 'n_gale_shield';
+  return [
+    say(`bot_lantern.${key}`, v),
+    giftLine(out.gift),
+    levelUpLine(out.xpTotal + (out.gift?.mine ? out.gift.xp : 0), out.xp + (out.gift?.xp || 0)),
+  ].filter(Boolean);
+}

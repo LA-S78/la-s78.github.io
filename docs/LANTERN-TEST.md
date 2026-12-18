@@ -42,8 +42,8 @@ There are two places to test:
       the best streak kept. In Discord the message reads "Level n · lit … · best n".
 - [ ] **Events:** test panel **A gale now**: a box above the Stoke button and a line and a
       🛡️ button on the Discord message; the oil falls three times as fast. Four players shield
-      it (each +10 XP, +2 coins): "held off by …". **An oil thief now**: five barrels; each player
-      searches one (the searched ones grey out); the finder gets +20 XP, +5 coins and the stolen
+      it (each +10 XP, +4 coins): "held off by …". **An oil thief now**: five barrels; each player
+      searches one (the searched ones grey out); the finder gets +20 XP, +10 coins and the stolen
       oil back. **End the event** lets one run out ("blew itself out", "got away").
       Pictures: during a gale snow blows across the still wind over the brazier (nothing rocks back and forth); the thief peeks out beside it,
       paws up once caught (gone if he got away); barrels on the search buttons. In Discord the
@@ -54,12 +54,28 @@ There are two places to test:
       with other messages below the game's, it's posted anew at the bottom (still pinned, the
       old one gone). If it was the newest already, it's only edited. (Test panel events don't
       move it.)
+- [ ] **Steward events (live, Discord):** `/fire action:🌬️ Start a gale now (Stewards)` while the
+      fire burns: "The event has started", and the gale shows on the message (moved down to be the
+      newest) and the page. Try another: "An event is running already: end it first". `/fire
+      action:⏹️ End the running event now`: "The event is over", the message says it blew itself
+      out. On a cold beacon only 🐪 the caravan starts ("The beacon is cold…"). A player who tries
+      a choice gets "Only Stewards can start or end an event."
+- [ ] **A sticker for a helper:** solve a few events. About half the time the line saying how it
+      ended adds "🎁 <name> found a sticker: <sticker> (<rarity>)", on Discord's message and the
+      page alike: the thief's finder, or one of those who shielded, dried (or bought kindling) or
+      chipped in. The one who solved it is told in their reply; the finder, if it's them, "🎁 You
+      found a sticker: … new in your album! +n XP", and the sticker is in their album.
+- [ ] **Same words, shorter (page and Discord):** a stoke's reply is at most four short lines:
+      "🔥 Stoked: 72% oil (+12%) · +10 XP · 🪙 +3 (57)", then any extras (bellows, damp wood,
+      booster, beacon level, a sticker fell out), "⭐ Level n · x/y XP" and "⏳ Next stoke in 1
+      minute (someone else's) · your rewards again in 10 minutes". The page's toast shows the
+      same lines (the first coloured, sticker names bold); a claim and each event button too.
 - [ ] **Caravan and damp wood:** test panel **A caravan now** (it works on a cold beacon too):
       🪙 Chip in 10 (n/60), with too few coins "That takes 10 coins". At 60 the barrel goes in
       (+40%); on a cold beacon it's lit again at 40% back at the level it had when it went cold.
       **End the event** before it's paid: at the next 5-minute check everyone's coins come back
       ("left unpaid: the coins went back"). **Damp wood now**: the Stoke button says +6%, a stoke
-      says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +2 coins) or 🔥 Dry kindling
+      says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +4 coins) or 🔥 Dry kindling
       (20 coins, +15 XP) ends it. Pictures: the merchant and his camel beside the brazier while the
       caravan waits, rolling the barrel over once it's paid (in Discord too); damp wood: rain,
       wet logs at the brazier's foot and steam rising over the flames (in Discord the rain holds
@@ -119,7 +135,7 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **After a round:** "🏮 Last spark round: Ana 3 · Bo 1" (or "no sparks caught") stays
       under the beacon through stokes and the 5-minute check; 🔄 takes it off, and the next
       round replaces it.
-- [ ] **Coins and rerolls:** a stoke's reply says "🪙 +2 coins" (a relight +3), and the
+- [ ] **Coins and rerolls:** a stoke's reply says "🪙 +3 (total)" (a relight +4), and the
       round's summary counts 🪙 too; the album's heading shows the total. With a duplicate
       and enough 🪙 (Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100), 🎲 **Reroll** in
       the album (or under a duplicate's claim) lists the copies you can afford, a 🌟 Shiny copy

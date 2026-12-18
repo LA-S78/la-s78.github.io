@@ -390,54 +390,31 @@ bot_lantern:
   minutes_other: "{count} minutos"
   hours_one: "{count} hora"
   hours_other: "{count} horas"
-  stoked: "🔥 Avivaste la baliza: {fuel}% aceite (+{added}%). +{xp} XP."
-  relit: "🔥 Reencendiste la baliza: {fuel}% aceite. +{xp} XP."
-  beacon_up_lit: "🎉 La baliza alcanzó el nivel {level}, encendida por {lit}: Las pegatinas brillantes son más probables ({pct}%), y quema más combustible."
-  stoked_quiet: "🔥 Avivaste la baliza: {fuel}% aceite (+{added}%). Sin recompensas esta vez."
-  rewards_again_at: Tus avivados ganan XP, monedas y una oportunidad de botín de nuevo a las {at} ({when}).
   gale_on: "🌬️ **¡Está soplando un vendaval!** El aceite se quema tres veces más rápido hasta que {need} jugadores protejan la llama ({have}/{need}). Pasará {when}."
   gale_btn: Proteger la llama ({have}/{need})
   gale_calmed: "🛡️ El vendaval fue contenido por {names}."
   gale_passed: "🌬️ El vendaval se calmó: nadie protegió la llama a tiempo."
-  gale_you_shield: "🛡️ Proteges la llama ({have}/{need}). ¡Se necesitan más manos!"
-  gale_you_calmed: "🛡️ Proteges la llama ({have}/{need}): ¡el vendaval fue contenido!"
   gale_already: "🛡️ Ya estás protegiendo la llama: otros deben unirse a ti."
   thief_on: "🦝 **¡Un ladrón de aceite!** Roba {n}% de aceite por minuto, escondiéndose detrás de uno de los barriles. Cada jugador puede buscar uno. Huye {when}."
   thief_caught: "🦝 **{name}** atrapó al ladrón de aceite: el {n}% del aceite volvió."
   thief_escaped: "🦝 El ladrón de aceite se escapó con su aceite."
-  thief_you_caught: "🦝 ¡Encontraste al ladrón! El {n}% de aceite que robó está de vuelta en la baliza."
   thief_miss: "🛢️ No está detrás del barril {n}. Otros pueden probar con el resto."
   thief_already: "🛢️ Ya has buscado en un barril: otros deben encontrar al ladrón."
   thief_searched: "🛢️ Alguien ya buscó en ese barril. Prueba con otro."
-  event_reward: "+{xp} XP · 🪙 +{coins}"
   event_over: 'Eso se acabó: no hay nada que hacer ahora.'
   caravan_on: "🐪 **¡Una caravana de suministros!** Vende un barril de aceite (+{oil}%) por 🪙 {need}, pagado entre todos ({have}/{need} hasta ahora). Una baliza fría se reenciende con él donde se quedó, manteniendo su nivel. Se va {when}; si no se paga para entonces, las monedas de todos regresan."
   caravan_btn: Aportar {n} ({have}/{need})
   caravan_bought: "🐪 El barril de la caravana entró (+{oil}%), pagado por {names}."
   caravan_left: "🐪 La caravana se fue sin pagar: las monedas regresaron."
   caravan_left_none: "🐪 La caravana siguió su camino: nadie compró su barril."
-  caravan_you_chip: "🪙 Aportas {n} monedas ({have}/{need}). ¡Se necesitan más!"
-  caravan_you_bought: "🐪 Aportas {n} monedas: ¡el barril está pagado y el aceite está al {fuel}%!"
-  caravan_you_relit: "🐪 Aportas {n} monedas: ¡el barril está pagado y la baliza vuelve a estar encendida al {fuel}%, de vuelta al nivel {level}!"
   damp_on: "🌧️ **¡Madera húmeda!** Un avivado añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need}), o alguien compre yesca seca por 🪙 {cost}. Se seca sola {when}."
   damp_btn: Secar la madera ({have}/{need})
   kindling_btn: "Yesca seca (🪙 {cost})"
   damp_dried: "🪵 La madera fue secada por {names}."
   damp_kindled: "🔥 **{name}** compró yesca seca: la madera está seca."
   damp_passed: "🌧️ La madera se secó sola al final."
-  damp_you_dry: "🪵 Ayudas a secar la madera ({have}/{need}). ¡Se necesitan más manos!"
-  damp_you_dried: "🪵 Ayudas a secar la madera ({have}/{need}): ¡está seca!"
   damp_already: "🪵 Ya estás secando la madera: otros deben unirse a ti."
-  kindling_you: "🔥 Compras yesca seca por 🪙 {cost}: ¡la madera está seca!"
   event_poor: "🪙 Eso cuesta {cost} monedas, y tú tienes {coins}."
-  event_reward_xp: "+{xp} XP · quedan 🪙 {coins}"
-  stoke_damp: "🌧️ La madera está húmeda: el avivado añadió la mitad de su aceite."
-  you_dropped: "✨ ¡Una pegatina cayó! Reclámala antes de que alguien más lo haga."
-  next_stoke_shared_at: 'El próximo avivado se abre a las {at} ({when}), para alguien más: ¡pasa la antorcha!'
-  wait_cooldown_at: "⏳ La baliza fue avivada recientemente. El próximo avivado se abre a las {at} ({when})."
-  wait_twice: "⏳ Tú fuiste el último en avivar: el próximo avivado debe ser de alguien más. Puedes avivar de nuevo después de ellos, o si se enfría."
-  claimed_new: "{icon} Reclamaste **{name}** ({rarity})! Nueva en tu álbum. +{xp} XP."
-  claimed_dupe: "{icon} Reclamaste **{name}** ({rarity}) otra vez: un duplicado. +{xp} XP."
   shiny_word: ", Brillante"
   too_late: 'Muy tarde: **{name}** la reclamó {when}.'
   nothing_to_claim: No hay ninguna pegatina esperando ahora mismo. Aviva la baliza y puede que caiga una.
@@ -508,7 +485,6 @@ bot_lantern:
   round_title: "✨ ¡Chispas saliendo de la baliza!"
   round_help: Presiona el botón del color de una linterna cuando una chispa llegue a ella. El primero en atrapar una chispa se la queda; cuando las chispas se apaguen, verás lo que atrapaste.
   round_you_caught_coins: "✨ Las chispas se han apagado. Atrapaste {n} (+{xp} XP, +{coins} 🪙)."
-  coins_gained: "🪙 +{coins} monedas · {total} en total"
   album_coins: "🪙 **{coins}** monedas"
   reroll_pick_spare: "🎲 **Volver a tirar un duplicado**\nCambia un duplicado por otra pegatina de la **misma rareza**, elegida al azar: puede ser una que aún no tengas, o otro duplicado. Necesitas dos del mismo tipo para cambiar una (dos normales, o dos 🌟 Brillantes), así que tu última copia normal y tu última Brillante siempre se guardan. Una copia 🌟 Brillante siempre vuelve a tirar en una Brillante.\nCoste: {costs} 🪙. Tienes **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
@@ -548,7 +524,6 @@ bot_lantern:
   hearth_bellows: Fuelles
   hearth_reserve: Reserva de aceite
   hearth_lucky: Brasas afortunadas
-  bellows_flared: "🪶 Los fuelles rugieron: ¡el doble de aceite!"
   boost_applied: "⚡ XP ×{mult} de tu potenciador, hasta {when}"
   btn_shop: Tienda
   shop_you: "Tienes **{coins} 🪙** · dado al Hogar: {given} 🪙"

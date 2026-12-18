@@ -574,6 +574,15 @@ function drawEvent() {
           ).join('')
         : '';
   }
+  // Solved: the sticker one helper found (as on Discord's message)
+  if (!ev.on && ev.gift) {
+    const s = state.data.stickers.find((x) => x.id === ev.gift.sticker);
+    $('ln-event-text').textContent += ` ${t(ev.gift.mine ? 'event_gift_mine' : 'event_gift', {
+      name: ev.gift.name,
+      sticker: s?.name || ev.gift.sticker,
+      rarity: rarityName(ev.gift.rarity),
+    })}`;
+  }
 }
 
 const EVENT_ART = '/images/lantern/events/';
@@ -621,63 +630,13 @@ async function helpEvent(btn) {
         : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
-    const before = state.data?.me;
     take(json);
     const r = json.result || {};
-    const reward = r.xp
-      ? r.coins
-        ? t('event_reward', { xp: r.xp, coins: r.coins })
-        : t('event_reward_xp', { xp: r.xp })
-      : '';
-    if (r.result === 'poor') say([t('event_poor', { cost: r.cost, coins: r.coins })], 'bad');
-    else if (kind === 'dry' && r.result === 'shielded')
-      say([t('you_dry', { have: r.have, need: r.need }), reward, levelUp(before, json.me)], 'ok');
-    else if (r.result === 'dried') {
-      flare();
-      say(
-        [
-          kind === 'kindling' ? t('you_kindled', { cost: r.cost }) : t('you_dried'),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    } else if (r.result === 'chipped')
-      say(
-        [
-          t('you_chip', { n: r.used, have: r.have, need: r.need }),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    else if (r.result === 'bought') {
-      flare();
-      say(
-        [
-          r.relit
-            ? t('you_caravan_relit', { n: r.used, fuel: r.fuel, level: r.level })
-            : t('you_caravan', { n: r.used, fuel: r.fuel }),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    } else if (r.result === 'shielded')
-      say(
-        [t('you_shield', { have: r.have, need: r.need }), reward, levelUp(before, json.me)],
-        'ok',
-      );
-    else if (r.result === 'calmed') {
-      flare();
-      say([t('you_calmed'), reward, levelUp(before, json.me)], 'ok');
-    } else if (r.result === 'caught') {
-      flare();
-      say([t('you_caught', { n: r.stolen }), reward, levelUp(before, json.me)], 'ok');
-    } else if (r.result === 'miss') say([t('you_missed', { n: Number(btn.dataset.spot) + 1 })]);
-    else if (r.result === 'already') say([t('event_already')]);
-    else if (r.result === 'searched') say([t('event_searched')]);
-    else say([t('event_over')]);
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
+    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
+    tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '');
+    if (r.gift?.mine) markNew(r.gift.sticker);
   } finally {
     state.busy = false;
     tick();
@@ -1245,6 +1204,27 @@ function say(lines, tone = '', where = 'ln-toast') {
   toast.textContent = lines.filter(Boolean).join(' ');
   toast.dataset.tone = tone;
 }
+
+/**
+ * The server's notice (api/_lantern_notice.js: what Discord's private answer says), a line
+ * each, with Discord's **bold** shown bold.
+ */
+function tell(lines, tone = '', where = 'ln-toast') {
+  const toast = $(where);
+  toast.innerHTML = (lines || [t('failed')])
+    .map(
+      (l) =>
+        `<span class="ln-line">${esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</span>`,
+    )
+    .join('');
+  toast.dataset.tone = tone;
+}
+
+/** A sticker just added to the album: its slot marked new. */
+function markNew(id) {
+  const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
+  slot?.closest('.ln-slot')?.classList.add('is-new');
+}
 function announce(text) {
   $('ln-announce').textContent = '';
   setTimeout(() => ($('ln-announce').textContent = text), 50);
@@ -1257,7 +1237,6 @@ async function act(action) {
   if (state.busy) return;
   state.busy = true;
   tick();
-  const before = state.data?.me;
   try {
     const { ok, json } = await api('POST', { action: `lantern-${action}` });
     if (!ok || !json.beacon) {
@@ -1266,51 +1245,14 @@ async function act(action) {
     }
     take(json);
     const r = json.result || {};
-    if (action === 'stoke') {
-      if (r.wait === 'twice') say([t('wait_twice')]);
-      else if (r.wait) say([t('wait_cooldown', { when: relative(r.until) })]);
-      else {
-        flare();
-        // A stoke can start a spark round (after the answer): Ably says so; else asked soon
-        if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
-        say(
-          [
-            r.relit
-              ? t('you_relit', { xp: r.xp })
-              : r.rewarded
-                ? t('you_stoked', { n: r.added, xp: r.xp })
-                : t('you_stoked_quiet', { n: r.added, when: relative(r.rewardAt) }),
-            r.flared ? t('flared') : '',
-            r.damp ? t('stoked_damp') : '',
-            r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
-            r.coins ? tn('coins_gained', r.coins) : '',
-            r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',
-            r.dropped ? t('you_dropped') : '',
-            levelUp(before, json.me),
-          ],
-          'ok',
-        );
-      }
-    } else if (r.gone) {
-      say([r.lastClaim ? t('too_late', { name: r.lastClaim.name }) : t('too_late_nobody')]);
-    } else {
-      const s = json.stickers.find((x) => x.id === r.sticker);
-      const rarity = `${rarityName(r.rarity || s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
-      say(
-        [
-          t(r.duplicate ? 'claimed_dupe' : 'claimed_new', {
-            name: s?.name || r.sticker,
-            rarity,
-            xp: r.xp,
-          }),
-          r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-      const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(r.sticker)}"]`);
-      slot?.closest('.ln-slot')?.classList.add('is-new');
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (action === 'stoke' && !r.wait) {
+      flare();
+      // A stoke can start a spark round (after the answer): Ably says so; else asked soon
+      if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
+    tell(json.notice, r.wait || r.gone ? '' : 'ok');
+    if (action === 'claim' && !r.gone) markNew(r.sticker);
   } catch {
     say([t('failed')], 'bad');
   } finally {
@@ -1448,20 +1390,11 @@ function gate(which) {
 const LANTERN_COLORS = ['#c62828', '#ef6c00', '#fbc02d', '#2e7d32', '#1565c0'];
 
 /**
- * A hanging lantern (2026-12-18, the same drawing as Discord's, lanternShape): a ring, a domed
- * cap, the glass in its colour lit by a small flame, two bars and a base, in a 40 × 60 box.
+ * A hanging lantern: the painted one Discord's picture uses (images/lantern/lamps/, from
+ * Gemini's layers by _scripts/lantern_lamps.py, its glass in the lantern's colour).
  */
-const lanternSvg = (col) => `<svg viewBox="0 0 40 60" aria-hidden="true" focusable="false">
-  <defs><radialGradient id="ln-glass-${col}" cx="0.5" cy="0.58" r="0.7"><stop offset="0" stop-color="#fff3c4"/><stop offset="0.35" stop-color="${LANTERN_COLORS[col]}" stop-opacity="0.95"/><stop offset="1" stop-color="${LANTERN_COLORS[col]}"/></radialGradient></defs>
-  <circle cx="20" cy="4" r="3" fill="none" stroke="#2b1d12" stroke-width="2"/>
-  <path d="M11 16 L15 9 Q20 5.5 25 9 L29 16 Z" fill="#3a2716" stroke="#1d130a" stroke-width="1"/>
-  <rect x="8" y="15" width="24" height="4" rx="1.5" fill="#2b1d12"/>
-  <rect x="10.5" y="19" width="19" height="28" rx="3" fill="url(#ln-glass-${col})" stroke="#2b1d12" stroke-width="2"/>
-  <g class="ln-lamp-flame"><ellipse cx="20" cy="35" rx="3.6" ry="6.5" fill="#fff6c8" opacity="0.95"/><ellipse cx="20" cy="37" rx="1.8" ry="3.2" fill="#fff"/></g>
-  <path d="M15.5 19.5 V46.5 M24.5 19.5 V46.5" stroke="#2b1d12" stroke-width="1.3" opacity="0.8"/>
-  <rect x="8" y="46" width="24" height="4" rx="1.5" fill="#2b1d12"/>
-  <path d="M12 50 H28 L25 55 H15 Z" fill="#3a2716"/>
-</svg>`;
+const lanternImg = (col) =>
+  `<img class="ln-lamp" src="/images/lantern/lamps/lamp-${col}.webp" width="240" height="493" alt="" draggable="false">`;
 const ROUND_POLL_MS = 2000;
 const roundEnd = (rd) => rd.start + rd.steps * STEP_MS;
 
@@ -1647,16 +1580,16 @@ function runRound() {
     ctx.clearRect(0, 0, cw, ch);
     const stage = $('ln-round').getBoundingClientRect();
     const fire = $('ln-brazier').getBoundingClientRect();
-    // The drawing, not its button (the whole column)
-    const lantern = document.querySelector('.ln-lantern svg').getBoundingClientRect();
+    // The picture, not its button (the whole column)
+    const lantern = document.querySelector('.ln-lantern .ln-lamp').getBoundingClientRect();
     const k = cw / Math.max(1, stage.width);
     const box = {
       w: cw,
       h: ch,
       fireX: (fire.left + fire.width / 2 - stage.left) * k,
       fireY: (fire.top + fire.height * 0.36 - stage.top) * k,
-      // The glass's middle (33 of the drawing's 60)
-      lanternY: (lantern.top + lantern.height * 0.55 - stage.top) * k,
+      // The glass's middle (66% down the picture)
+      lanternY: (lantern.top + lantern.height * 0.66 - stage.top) * k,
     };
     const ready = new Set();
     const r = Math.max(5, cw / 34);
@@ -1865,7 +1798,7 @@ function flare() {
 
 function start() {
   document.querySelectorAll('.ln-lantern').forEach((btn) => {
-    btn.innerHTML = lanternSvg(Number(btn.dataset.col));
+    btn.innerHTML = lanternImg(Number(btn.dataset.col));
   });
   if (!stored('auth-session')) {
     gate('signed-out');

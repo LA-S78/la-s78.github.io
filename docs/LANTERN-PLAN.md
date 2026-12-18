@@ -245,10 +245,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      stokes start them too since S4b.
    - It runs in the game's message: for 15 steps of 2 s the picture is the theme's roaring
      scene with five coloured lanterns across the top and sparks fanning out of the flames
-     towards them (since 2026-12-18 hanging lanterns on a rope: ring, domed cap, stained glass
-     lit by a small flame, base; one drawing, `lanternShape` in `api/_lantern_sparkpic.js`,
-     drawn the same on the page, where the drawing sways, the flame flares when a spark
-     arrives and the lantern swings when pressed; the button itself stays still), and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
+     towards them (since 2026-12-18 painted lanterns hanging on a rope, from Gemini's layers:
+     `images/lantern/lamps/lamp-<n>.webp`, built by `_scripts/lantern_lamps.py` from
+     `_art/lantern-lamp/`, the same pictures on the page, where they sway, blaze when a spark
+     arrives and swing when pressed; the button itself stays still), and the buttons are 🔴 🟠 🟡 🟢 🔵 (nothing has to line up). Each step is
      a new picture (a new file name). Then the beacon and its buttons come back. While a
      round runs nothing else redraws the message (stokes from the page, claims, 🔄, the
      5-minute check wait for it).
@@ -345,7 +345,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    one ended, a 10% chance of an event (so roughly one every two to three hours of a lit
    beacon), half gales, half thieves:
    - 🌬️ **Gale**, 15 minutes: the oil burns three times as fast until 4 different players
-     press 🛡️ Shield the flame (each shield: +10 XP, +2 coins). Unanswered, it costs about
+     press 🛡️ Shield the flame (each shield: +10 XP, +4 coins). Unanswered, it costs about
      17 points of oil at level 1 (more at higher levels).
    - 🦝 **Oil thief**, 10 minutes: it drains 2% of the oil a minute, hidden behind one of five
      barrels. Each player may search one barrel (the searched ones are shown); whoever finds
@@ -370,7 +370,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      didn't need, or a chip that came too late, goes straight back.
    - 🌧️ **Damp wood**, 20 minutes: a stoke adds half its oil (6% instead of 12%; the page's
      Stoke button says so) until 3 different players press 🪵 Dry the wood (`lantern:dry`,
-     `lantern-dry`; +10 XP, +2 coins each) or one buys 🔥 Dry kindling for 20 coins
+     `lantern-dry`; +10 XP, +4 coins each) or one buys 🔥 Dry kindling for 20 coins
      (`lantern:kindling`, `lantern-kindling`; +15 XP).
    Test panel: "A caravan now", "Damp wood now".
    **When an event begins (owner, 2026-12-18)** the game's message moves down to be the

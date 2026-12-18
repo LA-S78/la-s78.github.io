@@ -2109,18 +2109,7 @@ lantern:
   drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Talep etmek için dokunun
   drop_announce: İşaretten bir çıkartma düştü. İlk talep eden kazanır.
-  you_stoked: "%{n} yağ eklediniz. +{xp} XP"
-  you_relit: İşareti yeniden yaktınız. +{xp} XP
-  you_stoked_quiet: "%{n} yağ eklediniz. Bu sefer ödül yok: bir sonraki ödüllü körüklemeniz {when}."
-  beacon_up: İşaret {level} seviyesine ulaştı!
-  you_dropped: 'Bir çıkartma düştü: başkası kapmadan talep edin!'
-  wait_cooldown: İşaret yakın zamanda körüklendi. Sıradaki körükleme {when}.
-  wait_twice: 'En son siz körüklediniz: bir sonraki körükleme başkasının olmalı (veya sönünce herkesin olabilir).'
-  claimed_new: "{name} ({rarity}) talep ettiniz! Albümünüzde yeni. +{xp} XP"
-  claimed_dupe: "{name} ({rarity}) tekrar talep ettiniz. +{xp} XP"
   shiny_word: Parlak
-  too_late: 'Çok geç: {name} talep etti.'
-  too_late_nobody: 'Çok geç: bir başkası daha hızlıydı.'
   level_up: "{level} seviyesine ulaştınız!"
   failed: Bu işe yaramadı. Lütfen tekrar deneyin.
   my_level: Seviyeniz
@@ -2206,14 +2195,6 @@ lantern:
   thief_mine: Varilinizi aradınız. Başkaları kalanları deneyebilir.
   thief_caught: "{name} yağ hırsızını yakaladı: çalınan yağın %{n}'i geri geldi."
   thief_escaped: Yağ hırsızı çaldığı yağla kaçtı.
-  you_shield: Alevi koruyorsunuz ({have}/{need}).
-  you_calmed: 'Alevi korudunuz: fırtına dindirildi!'
-  you_caught: Hırsızı buldunuz! Çaldığı %{n} yağ geri geldi.
-  you_missed: Varil {n}'in arkasında değil.
-  event_reward: "+{xp} XP, +{coins} jeton"
-  event_over: 'Bitti: yapacak bir şey yok.'
-  event_already: Buna zaten yardım ettiniz.
-  event_searched: Biri o varili zaten aradı.
   caravan_title: Bir ikmal kervanı!
   caravan_text: Bir varil yağ (+%{oil}) {need} jetona satıyor, hep birlikte ödeniyor ({have}/{need} şu ana kadar). Soğumuş bir işaret kaldığı yerden, seviyesi korunarak yeniden yakılır. {when} gidiyor; ödenmezse herkesin jetonları geri verilir.
   caravan_mine: "{n} miktarında katkıda bulundunuz."
@@ -2229,15 +2210,6 @@ lantern:
   damp_dried: Odun {names} tarafından kurutuldu.
   damp_kindled: "{name} kuru çıra aldı: odun kurudu."
   damp_passed: Odun sonunda kendiliğinden kurudu.
-  event_reward_xp: "+{xp} XP"
-  event_poor: Bu {cost} jeton gerektiriyor, sizde ise {coins} var.
-  you_dry: Odunu kurutmaya yardım ediyorsunuz ({have}/{need}). Daha fazla ele ihtiyaç var!
-  you_dried: 'Odunu kurutmaya yardım ettiniz: kurudu!'
-  you_kindled: "{cost} jetona kuru çıra aldınız: odun kurudu!"
-  you_chip: "{n} jetonla katkıda bulundunuz ({have}/{need}). Daha fazlasına ihtiyaç var!"
-  you_caravan: "{n} jetonla katkıda bulundunuz: varil ödendi ve yağ %{fuel} seviyesinde!"
-  you_caravan_relit: "{n} jetonla katkıda bulundunuz: varil ödendi ve işaret %{fuel} seviyesinde, {level} seviyesinde tekrar yandı!"
-  stoked_damp: 'Odun nemli: körükleme yağın yarısını ekledi.'
   test_caravan: Şimdi bir kervan
   test_damp: Şimdi nemli odun
   test_wipe: Test oyununu sıfırla
@@ -2270,10 +2242,7 @@ lantern:
   test_sparks_busy: 'Tur başlatılamadı: zaten bir tane çalışıyor.'
   coins_one: "{n} jeton"
   coins_other: "{n} jeton"
-  coins_gained_one: "+{n} jeton."
-  coins_gained_other: "+{n} jeton."
   purse_boost: 'Güçlendirici: XP ×{mult}, {when} sona eriyor'
-  flared: 'Körükler gürledi: iki kat yağ!'
   boosted: "(Güçlendiricinizden XP ×{mult}.)"
   shop_title: Mağaza
   hearth_title: Ocak

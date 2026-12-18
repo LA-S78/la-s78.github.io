@@ -578,6 +578,8 @@ round: sparks rise towards five coloured lanterns and players press the matching
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
 Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
 someone presses 🔄 or the next round starts. Stewards can start one with `/fire action:sparks`.
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
+end the running one, with the matching `/fire` choices.
 
 **The countdown** under the game's message gives the clock time of the next stoke as well as
 "in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is

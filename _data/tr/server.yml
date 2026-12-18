@@ -390,54 +390,31 @@ bot_lantern:
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
-  stoked: "🔥 İşaret ateşini karıştırdın: %{fuel} yakıt (+%{added}). +{xp} TP."
-  relit: "🔥 İşaret ateşini yeniden yaktın: %{fuel} yakıt. +{xp} TP."
-  beacon_up_lit: "🎉 İşaret ateşi {level}. seviyeye ulaştı, {lit} süredir yanıyor: Parlak çıkartmalar daha olası (%{pct}) ve daha hızlı yakıyor."
-  stoked_quiet: "🔥 İşaret ateşini karıştırdın: %{fuel} yakıt (+%{added}). Bu sefer ödül yok."
-  rewards_again_at: Karıştırmaların {at} ({when}) zamanında tekrar TP, jeton ve düşürme şansı kazandıracak.
   gale_on: "🌬️ **Fırtına kopuyor!** {need} oyuncu alevi siper alana kadar ({have}/{need}) yakıt üç kat hızlı yanıyor. {when} geçecek."
   gale_btn: Alevi siper al ({have}/{need})
   gale_calmed: "🛡️ Fırtına {names} tarafından dindirildi."
   gale_passed: "🌬️ Fırtına dindi: zamanında kimse alevi siper almadı."
-  gale_you_shield: "🛡️ Alevi siper alıyorsun ({have}/{need}). Daha fazla ele ihtiyaç var!"
-  gale_you_calmed: "🛡️ Alevi siper alıyorsun ({have}/{need}): fırtına dindi!"
   gale_already: "🛡️ Zaten alevi siper alıyorsun: başkalarının katılması gerek."
   thief_on: "🦝 **Bir yakıt hırsızı!** Dakikada %{n} yakıt çalıyor ve fıçılardan birinin arkasına saklanıyor. Her oyuncu bir tane arayabilir. {when} kaçacak."
   thief_caught: "🦝 **{name}** yakıt hırsızını yakaladı: yakıtın %{n} kadarı geri geldi."
   thief_escaped: "🦝 Yakıt hırsızı yakıtıyla kaçtı."
-  thief_you_caught: "🦝 Hırsızı buldun! Çaldığı %{n} yakıt işaret ateşine geri döndü."
   thief_miss: "🛢️ {n}. fıçının arkasında değil. Diğerleri kalanlara bakabilir."
   thief_already: "🛢️ Zaten bir fıçı aradın: hırsızı başkaları bulmalı."
   thief_searched: "🛢️ Biri o fıçıya zaten baktı. Başkasını dene."
-  event_reward: "+{xp} TP · 🪙 +{coins}"
   event_over: 'Bitti: şu an yapacak bir şey yok.'
   caravan_on: "🐪 **Bir ikmal kervanı!** 🪙 {need} karşılığında bir varil yakıt (+%{oil}) satıyor, ortak ödeniyor ({have}/{need}). Sönmüş bir işaret ateşi bununla kaldığı yerden yeniden yakılır, seviyesi korunur. {when} gidiyor; ödenmezse herkesin jetonu geri verilir."
   caravan_btn: "{n} ekle ({have}/{need})"
   caravan_bought: "🐪 Kervanın varili eklendi (+%{oil}), ödeyenler: {names}."
   caravan_left: "🐪 Kervan ödeme almadan ayrıldı: jetonlar iade edildi."
   caravan_left_none: "🐪 Kervan gitti: varilini kimse almadı."
-  caravan_you_chip: "🪙 {n} jeton ekledin ({have}/{need}). Daha fazlasına ihtiyaç var!"
-  caravan_you_bought: "🐪 {n} jeton ekledin: varil ödendi ve yakıt %{fuel} seviyesinde!"
-  caravan_you_relit: "🐪 {n} jeton ekledin: varil ödendi ve işaret ateşi %{fuel} ile {level}. seviyede yeniden yandı!"
   damp_on: "🌧️ **Nemli odun!** {need} oyuncu odunu kurutana kadar ({have}/{need}) karıştırma yakıtın yarısını ekler veya biri 🪙 {cost} karşılığında kuru çıra alır. {when} kendiliğinden kurur."
   damp_btn: Odunu kurut ({have}/{need})
   kindling_btn: "Kuru çıra (🪙 {cost})"
   damp_dried: "🪵 Odun {names} tarafından kurutuldu."
   damp_kindled: "🔥 **{name}** kuru çıra aldı: odun kurudu."
   damp_passed: "🌧️ Odun sonunda kendiliğinden kurudu."
-  damp_you_dry: "🪵 Odunu kurutmaya yardım ediyorsun ({have}/{need}). Daha fazla ele ihtiyaç var!"
-  damp_you_dried: "🪵 Odunu kurutmaya yardım ediyorsun ({have}/{need}): kurudu!"
   damp_already: "🪵 Zaten odunu kurutuyorsun: başkaları katılmalı."
-  kindling_you: "🔥 🪙 {cost} karşılığında kuru çıra aldın: odun kurudu!"
   event_poor: "🪙 Bunun için {cost} jeton lazım, sendeyse {coins} var."
-  event_reward_xp: "+{xp} TP · {coins} 🪙 kaldı"
-  stoke_damp: "🌧️ Odun nemli: karıştırma yakıtın yarısını ekledi."
-  you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan al."
-  next_stoke_shared_at: 'Bir sonraki karıştırma başkası için {at} ({when}) zamanında açılıyor: meşaleyi devret!'
-  wait_cooldown_at: "⏳ İşaret ateşi yakın zamanda karıştırıldı. Bir sonraki karıştırma {at} ({when}) zamanında açılıyor."
-  wait_twice: "⏳ En son sen karıştırdın: bir sonrakini başkası yapmalı. Ondan sonra veya ateş sönerse tekrar karıştırabilirsin."
-  claimed_new: "{icon} **{name}** ({rarity}) kazandın! Albümünde yeni. +{xp} TP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) tekrar kazandın: bir kopya. +{xp} TP."
   shiny_word: ", Parlak"
   too_late: 'Çok geç: **{name}** {when} kaptı.'
   nothing_to_claim: Şu an bekleyen bir çıkartma yok. İşaret ateşini karıştır, bir tane düşebilir.
@@ -508,7 +485,6 @@ bot_lantern:
   round_title: "✨ İşaret ateşinden kıvılcımlar yükseliyor!"
   round_help: Bir kıvılcım fenerin rengine ulaştığında o fenerin düğmesine bas. İlk yakalayan kıvılcımı alır; kıvılcımlar söndüğünde ne yakaladığını göreceksin.
   round_you_caught_coins: "✨ Kıvılcımlar söndü. {n} tane yakaladın (+{xp} TP, +{coins} 🪙)."
-  coins_gained: "🪙 +{coins} jeton · toplam {total}"
   album_coins: "🪙 **{coins}** jeton"
   reroll_pick_spare: "🎲 **Bir kopya çıkartmayı değiştir**\nRastgele **aynı nadirlikte** başka bir çıkartma için bir kopya çıkartmanı takas et: henüz sahip olmadığın bir çıkartma olabilir veya başka bir kopya çıkabilir. Takas için aynı türden iki tane gerekir (iki normal veya iki 🌟 Parlak), bu yüzden son normal kopyan ve son Parlak kopyan her zaman saklanır. 🌟 Parlak bir kopya her zaman Parlak olarak takas edilir.\nBedel: {costs} 🪙. **{coins} 🪙** var."
   reroll_opt: "{rarity} · {cost} 🪙"
@@ -548,7 +524,6 @@ bot_lantern:
   hearth_bellows: Körük
   hearth_reserve: Yakıt Rezervi
   hearth_lucky: Şanslı Közler
-  bellows_flared: "🪶 Körük kükredi: iki kat yakıt!"
   boost_applied: "⚡ {when} tarihine kadar güçlendiricinden TP ×{mult}"
   btn_shop: Mağaza
   shop_you: "Sendeki **{coins} 🪙** · Ocağa verilen: {given} 🪙"
