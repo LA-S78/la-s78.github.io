@@ -369,7 +369,17 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      Stoke button says so) until 3 different players press 🪵 Dry the wood (`lantern:dry`,
      `lantern-dry`; +10 XP, +2 coins each) or one buys 🔥 Dry kindling for 20 coins
      (`lantern:kindling`, `lantern-kindling`; +15 XP).
-   Test panel: "A caravan now", "Damp wood now". No pictures yet (the owner may draw some).
+   Test panel: "A caravan now", "Damp wood now".
+   **Their pictures (owner's art, Gemini, 2026-12-18)** in `images/lantern/events/`:
+   `caravan-wait.webp` (the merchant waving beside his camel, the barrel on its back) while the
+   caravan is there, `caravan-paid.webp` (rolling the barrel over) once it's paid, nothing when
+   it left unpaid; damp wood: `logs.webp` (wet logs at the brazier's foot) and `steam.webp`
+   (two puffs rising and fading over the flames, in turn), with rain drawn in code (on the page
+   falling straight down, tiles moved by a whole tile; in Discord held still, since falling rain
+   changes every pixel of every frame: 2 MB). `pouch.webp` and `kindling.webp` are on the Chip
+   in and Dry kindling buttons. In Discord: `/lantern-pic/v1.….<caravan|paid|damp>.webp`, the
+   merchant beside the brazier like the thief (130–200 KB), damp wood two loops of the flames so
+   the steam rises calmly (130–520 KB).
    **Event pictures (owner's art, made with Gemini, 2026-12-18)** in `images/lantern/events/`:
    `gale.webp` (the wind, one still picture with see-through background: held still, with snow
    blowing across it one way, never swaying (owner: swaying was uncomfortable to watch); a darker sky under it so it shows on bright

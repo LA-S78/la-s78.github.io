@@ -518,7 +518,7 @@ function drawEvent() {
       ? btn(
           'chip',
           'btn-primary',
-          `🪙 ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+          `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
         )
       : '';
   } else if (ev.kind === 'damp') {
@@ -536,7 +536,11 @@ function drawEvent() {
       ? (ev.mine
           ? ''
           : btn('dry', 'btn-primary', `🪵 ${esc(t('damp_btn'))} (${ev.have}/${ev.need})`)) +
-        btn('kindling', 'btn-secondary', `🔥 ${esc(t('kindling_btn', { cost: ev.cost }))}`)
+        btn(
+          'kindling',
+          'btn-secondary',
+          `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
+        )
       : '';
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = t('gale_title');
@@ -572,6 +576,9 @@ function drawEvent() {
 }
 
 const EVENT_ART = '/images/lantern/events/';
+/** A small event picture on a button (the barrel, the coin pouch, the kindling). */
+const icon = (name, w, h) =>
+  `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
 
 /**
  * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
@@ -579,6 +586,17 @@ const EVENT_ART = '/images/lantern/events/';
  */
 function drawEventArt(ev) {
   $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
+  $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
+  // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
+  const caravan = $('ln-caravan');
+  const stop =
+    ev?.kind === 'caravan' ? (ev.on ? 'wait' : ev.result === 'solved' ? 'paid' : '') : '';
+  caravan.hidden = !stop;
+  if (stop && caravan.dataset.pose !== stop) {
+    caravan.dataset.pose = stop;
+    caravan.src = `${EVENT_ART}caravan-${stop}.webp`;
+    caravan.height = stop === 'wait' ? 447 : 431;
+  }
   const thief = $('ln-thief');
   const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
   thief.hidden = !pose;

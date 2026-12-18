@@ -281,10 +281,15 @@ function buttons(b, now = Date.now()) {
   return [{ type: 1, components: row }];
 }
 
-/** What the event adds to the picture: the gale while it blows, the thief peeking then caught. */
+/**
+ * What the event adds to the picture: the gale while it blows, the thief peeking then caught,
+ * the caravan waiting then its barrel delivered, damp wood while it lasts.
+ */
 function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
+  if (ev.kind === 'damp') return ev.on ? 'damp' : null;
+  if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;
 }

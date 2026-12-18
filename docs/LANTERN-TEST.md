@@ -56,7 +56,10 @@ There are two places to test:
       **End the event** before it's paid: at the next 5-minute check everyone's coins come back
       ("left unpaid: the coins went back"). **Damp wood now**: the Stoke button says +6%, a stoke
       says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +2 coins) or 🔥 Dry kindling
-      (20 coins, +15 XP) ends it.
+      (20 coins, +15 XP) ends it. Pictures: the merchant and his camel beside the brazier while the
+      caravan waits, rolling the barrel over once it's paid (in Discord too); damp wood: rain,
+      wet logs at the brazier's foot and steam rising over the flames (in Discord the rain holds
+      still); a coin pouch and a bundle of kindling on their buttons.
 - [ ] **Wipe the beacon**: back to level 1, your album and level stay. **Wipe levels and XP**
       and **Wipe stickers** each clear only that. **Wipe the test game**: everything.
 
