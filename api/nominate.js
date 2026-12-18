@@ -38,8 +38,9 @@ import {
   sheetCallAllowed,
 } from './_sheet_list.js';
 import { dashboardFile, findAllianceKey, readDashboard } from './_dashboard.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -471,3 +472,6 @@ async function sheetAction(req, res) {
     return res.status(400).json({ error: err.message, code: err.code || undefined });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

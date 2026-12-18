@@ -23,6 +23,7 @@ import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 import s2Squares from './_cities_s2_data.js';
 import { SEASON2_SQUARE } from './_map_seasons.js';
+import { withUsage } from './_usage.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -43,7 +44,7 @@ const DAILY_LIMIT = 5;
 const DAY_MS = 24 * 3600 * 1000;
 const LOG_FILE = 'proposal-log.json';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -850,3 +851,6 @@ export async function dispatchProposal(payload, botToken, submitter) {
     return result(500, { error: error.message || 'Internal server error' });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

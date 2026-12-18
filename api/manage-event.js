@@ -16,8 +16,9 @@ import { findTag, sameScope } from './_alliances.js'; // RâvN's events aren't R
 import { listGuildRoles, roleServerFor } from './_guild_roles.js';
 import { isKwBattleId } from './_kw_battle.js';
 import { OPTIN_PINGS } from './_event_optins.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -487,3 +488,6 @@ function cleanEventFields(eventData, isGlobalAdmin) {
     },
   };
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

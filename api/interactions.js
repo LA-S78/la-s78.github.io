@@ -29,6 +29,7 @@ import {
   handleLanternCommand,
   handleStickersCommand,
 } from './_bot_lantern.js';
+import { setPart, withUsage } from './_usage.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -71,7 +72,7 @@ async function getRawBody(req) {
 
 // --- MAIN INTERACTION HANDLER ---
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const signature = req.headers['x-signature-ed25519'];
@@ -100,6 +101,10 @@ export default async function handler(req, res) {
 }
 
 async function answer(req, res, interaction) {
+  // The Steward usage card counts Keep the Lantern Lit apart from the rest of the bot
+  const { name: called, custom_id: pressed } = interaction.data || {};
+  if (['fire', 'stickers', 'fire-stats'].includes(called) || /^lantern:/.test(pressed || ''))
+    setPart('lantern-discord');
   // ==========================================================================
   // 1. SLASH COMMANDS (APPLICATION_COMMAND)
   // ==========================================================================
@@ -161,3 +166,6 @@ async function answer(req, res, interaction) {
 
   return res.status(400).end();
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('discord', handler);

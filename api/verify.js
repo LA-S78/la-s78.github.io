@@ -6,8 +6,9 @@ import { findAllianceTag, findMemberAlliance, findOfficerRole } from './_officer
 import { gistJson, isGistConfigured, readGist } from './_gist.js';
 import { allianceRoleFromRoleIds } from './_alliances.js';
 import { readRegister, allianceByDiscordVar, allianceByTag } from './_alliance_register.js';
+import { withUsage } from './_usage.js';
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Access-Control-Allow-Methods', 'POST');
@@ -289,3 +290,6 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Failsafe connection issue.' });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);
