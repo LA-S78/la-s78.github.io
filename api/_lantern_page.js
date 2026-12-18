@@ -42,6 +42,7 @@
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
 import { chipIn, dry, kindling, search, shield, testEvent } from './_lantern_events.js';
+import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
 import {
   beaconView,
   claim,
@@ -301,11 +302,14 @@ export async function lanternPage(req, res, { session, steward }) {
     const action = String(req.body?.action || '');
     if (action === 'lantern-stoke') {
       const out = await stoke({ uid, name });
-      if (out.wait) return answer({ result: { wait: out.wait, until: out.until } });
+      if (out.wait) {
+        const notice = waitNotice(out, { time: pageTime });
+        return answer({ result: { wait: out.wait, until: out.until }, notice });
+      }
       await count('stoke');
       await refreshDiscord(req, { sparks: true });
       const { beacon: _b, ...result } = out;
-      return answer({ result }, true);
+      return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
     }
     const helpers = {
       'lantern-shield': () => shield({ uid, name }),
@@ -329,16 +333,19 @@ export async function lanternPage(req, res, { session, steward }) {
         await count('event');
         await refreshDiscord(req);
       }
-      return answer({ result: out || { result: 'none' } }, helped);
+      const kind = action.slice('lantern-'.length);
+      const notice = eventNotice(kind, out, { spot: req.body?.spot });
+      return answer({ result: out || { result: 'none' }, notice }, helped);
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name });
       await (out.gone ? count('late') : count('claim', { ms: out.after }));
       if (!out.gone) await refreshDiscord(req);
+      const notice = claimNotice(out, { time: pageTime });
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
-      return answer({ result }, !out.gone);
+      return answer({ result, notice }, !out.gone);
     }
     if (action === 'lantern-give') {
       const out = await giveToHearth({

@@ -345,7 +345,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    one ended, a 10% chance of an event (so roughly one every two to three hours of a lit
    beacon), half gales, half thieves:
    - 🌬️ **Gale**, 15 minutes: the oil burns three times as fast until 4 different players
-     press 🛡️ Shield the flame (each shield: +10 XP, +2 coins). Unanswered, it costs about
+     press 🛡️ Shield the flame (each shield: +10 XP, +4 coins). Unanswered, it costs about
      17 points of oil at level 1 (more at higher levels).
    - 🦝 **Oil thief**, 10 minutes: it drains 2% of the oil a minute, hidden behind one of five
      barrels. Each player may search one barrel (the searched ones are shown); whoever finds
@@ -370,7 +370,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      didn't need, or a chip that came too late, goes straight back.
    - 🌧️ **Damp wood**, 20 minutes: a stoke adds half its oil (6% instead of 12%; the page's
      Stoke button says so) until 3 different players press 🪵 Dry the wood (`lantern:dry`,
-     `lantern-dry`; +10 XP, +2 coins each) or one buys 🔥 Dry kindling for 20 coins
+     `lantern-dry`; +10 XP, +4 coins each) or one buys 🔥 Dry kindling for 20 coins
      (`lantern:kindling`, `lantern-kindling`; +15 XP).
    Test panel: "A caravan now", "Damp wood now".
    **When an event begins (owner, 2026-12-18)** the game's message moves down to be the

@@ -2109,18 +2109,7 @@ lantern:
   drop_heading_shiny: Glänzender {rarity} Sticker!
   drop_claim: Tippen zum Beanspruchen
   drop_announce: Ein Sticker ist vom Leuchtfeuer gefallen. Wer ihn zuerst beansprucht, darf ihn behalten.
-  you_stoked: Du hast {n}% Öl hinzugefügt. +{xp} XP
-  you_relit: Du hast das Leuchtfeuer neu entzündet. +{xp} XP
-  you_stoked_quiet: 'Du hast {n}% Öl hinzugefügt. Diesmal keine Belohnungen: Dein nächstes belohntes Schüren ist {when}.'
-  beacon_up: Das Leuchtfeuer hat Stufe {level} erreicht!
-  you_dropped: 'Ein Sticker ist herausgefallen: Beanspruche ihn, bevor es jemand anderes tut!'
-  wait_cooldown: Das Leuchtfeuer wurde kürzlich geschürt. Nächstes Schüren {when}.
-  wait_twice: 'Du hast zuletzt geschürt: Das nächste Schüren muss von jemand anderem kommen (oder von jedem, sobald es kalt ist).'
-  claimed_new: Du hast {name} ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP
-  claimed_dupe: Du hast {name} ({rarity}) erneut beansprucht. +{xp} XP
   shiny_word: Glänzend
-  too_late: 'Zu spät: {name} hat ihn beansprucht.'
-  too_late_nobody: 'Zu spät: Jemand war schneller.'
   level_up: Du hast Stufe {level} erreicht!
   failed: Das hat nicht funktioniert. Bitte versuche es erneut.
   my_level: Deine Stufe
@@ -2206,14 +2195,6 @@ lantern:
   thief_mine: Du hast dein Fass durchsucht. Andere können den Rest versuchen.
   thief_caught: "{name} hat den Öldieb gefangen: {n}% des Öls sind zurückgekehrt."
   thief_escaped: Der Öldieb ist mit seinem Öl entkommen.
-  you_shield: Du schützt die Flamme ({have}/{need}).
-  you_calmed: 'Du schützt die Flamme: Der Sturm wird abgehalten!'
-  you_caught: Du hast den Dieb gefunden! Die {n}% Öl, die er gestohlen hat, sind zurück.
-  you_missed: Nicht hinter Fass {n}.
-  event_reward: "+{xp} XP, +{coins} Münzen"
-  event_over: 'Das ist vorbei: Nichts mehr zu tun.'
-  event_already: Du hast bei diesem bereits geholfen.
-  event_searched: Jemand anderes hat dieses Fass bereits durchsucht.
   caravan_title: Ein Versorgungskarawan!
   caravan_text: Sie verkauft ein Fass Öl (+{oil}%) für {need} Münzen, gemeinsam bezahlt ({have}/{need} bisher). Ein kaltes Leuchtfeuer wird damit dort neu entzündet, wo es aufgehört hat, und seine Stufe bleibt erhalten. Sie geht {when}; falls bis dahin nicht bezahlt, erhalten alle ihre Münzen zurück.
   caravan_mine: Du hast {n} beigesteuert.
@@ -2229,15 +2210,6 @@ lantern:
   damp_dried: Das Holz wurde von {names} getrocknet.
   damp_kindled: "{name} hat trockenes Anzündholz gekauft: Das Holz ist trocken."
   damp_passed: Das Holz ist schließlich von alleine getrocknet.
-  event_reward_xp: "+{xp} XP"
-  event_poor: Das kostet {cost} Münzen und du hast {coins}.
-  you_dry: Du hilfst beim Trocknen des Holzes ({have}/{need}). Weitere Hilfe wird benötigt!
-  you_dried: 'Du hilfst beim Trocknen des Holzes: Es ist trocken!'
-  you_kindled: 'Du kaufst trockenes Anzündholz für {cost} Münzen: Das Holz ist trocken!'
-  you_chip: Du steuerst {n} Münzen bei ({have}/{need}). Mehr werden benötigt!
-  you_caravan: 'Du steuerst {n} Münzen bei: Das Fass ist bezahlt und das Öl ist bei {fuel}%!'
-  you_caravan_relit: 'Du steuerst {n} Münzen bei: Das Fass ist bezahlt und das Leuchtfeuer ist bei {fuel}% wieder entzündet, zurück auf Stufe {level}!'
-  stoked_damp: 'Das Holz ist feucht: Das Schüren hat nur halb so viel Öl hinzugefügt.'
   test_caravan: Eine Karawane jetzt
   test_damp: Feuchtes Holz jetzt
   test_wipe: Test-Spiel zurücksetzen
@@ -2270,10 +2242,7 @@ lantern:
   test_sparks_busy: 'Keine Runde gestartet: Eine läuft bereits.'
   coins_one: "{n} Münze"
   coins_other: "{n} Münzen"
-  coins_gained_one: "+{n} Münze."
-  coins_gained_other: "+{n} Münzen."
   purse_boost: 'Booster: XP ×{mult}, endet {when}'
-  flared: 'Der Blasebalg rauschte: Doppeltes Öl!'
   boosted: "(XP ×{mult} durch deinen Booster.)"
   shop_title: Der Shop
   hearth_title: Der Herd

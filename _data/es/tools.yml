@@ -2109,18 +2109,7 @@ lantern:
   drop_heading_shiny: "¡Sticker {rarity} brillante!"
   drop_claim: Toca para reclamar
   drop_announce: Un sticker cayó de la baliza. El primero en reclamarlo se lo queda.
-  you_stoked: Añadiste {n}% de aceite. +{xp} XP
-  you_relit: Reencendiste la baliza. +{xp} XP
-  you_stoked_quiet: 'Añadiste {n}% de aceite. Sin recompensas esta vez: tu próximo avivamiento recompensado es {when}.'
-  beacon_up: "¡La baliza alcanzó el nivel {level}!"
-  you_dropped: 'Un sticker cayó: ¡reclámalo antes de que alguien más lo haga!'
-  wait_cooldown: La baliza fue avivada recientemente. Próximo avivamiento {when}.
-  wait_twice: 'Tú la avivaste por última vez: el próximo avivamiento debe ser de otra persona (o de cualquiera una vez que se enfríe).'
-  claimed_new: "¡Reclamaste {name} ({rarity})! Nuevo en tu álbum. +{xp} XP"
-  claimed_dupe: Reclamaste {name} ({rarity}) otra vez. +{xp} XP
   shiny_word: Brillante
-  too_late: 'Demasiado tarde: {name} lo reclamó.'
-  too_late_nobody: 'Demasiado tarde: alguien fue más rápido.'
   level_up: "¡Alcanzaste el nivel {level}!"
   failed: Eso no funcionó. Por favor intenta de nuevo.
   my_level: Tu nivel
@@ -2206,14 +2195,6 @@ lantern:
   thief_mine: Has buscado tu barril. Otros pueden intentar con el resto.
   thief_caught: "{name} atrapó al ladrón de aceite: {n}% del aceite regresó."
   thief_escaped: El ladrón de aceite se escapó con su aceite.
-  you_shield: Proteges la llama ({have}/{need}).
-  you_calmed: 'Proteges la llama: ¡la ráfaga ha sido contenida!'
-  you_caught: "¡Encontraste al ladrón! El {n}% de aceite que robó ha vuelto."
-  you_missed: No está detrás del barril {n}.
-  event_reward: "+{xp} XP, +{coins} monedas"
-  event_over: 'Eso ha terminado: no hay nada que hacer ahora.'
-  event_already: Ya has ayudado con este.
-  event_searched: Alguien ya buscó en ese barril.
   caravan_title: "¡Una caravana de suministros!"
   caravan_text: Vende un barril de aceite (+{oil}%) por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Una baliza fría se reenciende con él donde se quedó, manteniendo su nivel. Se va {when}; si no se paga para entonces, las monedas de todos regresan.
   caravan_mine: Has contribuido con {n}.
@@ -2229,15 +2210,6 @@ lantern:
   damp_dried: La madera fue secada por {names}.
   damp_kindled: "{name} compró yesca seca: la madera está seca."
   damp_passed: La madera se secó sola al final.
-  event_reward_xp: "+{xp} XP"
-  event_poor: Eso cuesta {cost} monedas, y tienes {coins}.
-  you_dry: Ayudas a secar la madera ({have}/{need}). ¡Se necesitan más manos!
-  you_dried: 'Ayudas a secar la madera: ¡está seca!'
-  you_kindled: 'Compras yesca seca por {cost} monedas: ¡la madera está seca!'
-  you_chip: Contribuyes con {n} monedas ({have}/{need}). ¡Se necesitan más!
-  you_caravan: 'Contribuyes con {n} monedas: ¡el barril está pagado y el aceite está al {fuel}%!'
-  you_caravan_relit: 'Contribuyes con {n} monedas: ¡el barril está pagado y la baliza está encendida de nuevo al {fuel}%, de vuelta en el nivel {level}!'
-  stoked_damp: 'La madera está húmeda: el avivamiento añadió la mitad de su aceite.'
   test_caravan: Una caravana ahora
   test_damp: Madera húmeda ahora
   test_wipe: Borrar el juego de prueba
@@ -2270,10 +2242,7 @@ lantern:
   test_sparks_busy: 'No se inició ninguna ronda: ya hay una en curso.'
   coins_one: "{n} moneda"
   coins_other: "{n} monedas"
-  coins_gained_one: "+{n} moneda."
-  coins_gained_other: "+{n} monedas."
   purse_boost: 'Potenciador: XP ×{mult}, termina {when}'
-  flared: 'Los fuelles rugieron: ¡el doble de aceite!'
   boosted: "(XP ×{mult} de tu potenciador.)"
   shop_title: La tienda
   hearth_title: El Hogar

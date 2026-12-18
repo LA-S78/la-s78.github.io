@@ -390,54 +390,31 @@ bot_lantern:
   minutes_other: "{count} minuti"
   hours_one: "{count} ora"
   hours_other: "{count} ore"
-  stoked: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). +{xp} XP."
-  relit: "🔥 Hai riacceso il faro: {fuel}% olio. +{xp} XP."
-  beacon_up_lit: "🎉 Il faro ha raggiunto il livello {level}, acceso per {lit}: gli adesivi Shiny sono più probabili ({pct}%), e brucia più rapidamente."
-  stoked_quiet: "🔥 Hai alimentato il faro: {fuel}% olio (+{added}%). Nessuna ricompensa questa volta."
-  rewards_again_at: Le tue alimentazioni faranno guadagnare XP, monete e una possibilità di bottino di nuovo alle {at} ({when}).
   gale_on: "🌬️ **Soffia una burrasca!** L'olio brucia tre volte più velocemente fino a quando {need} giocatori proteggeranno la fiamma ({have}/{need}). Passerà {when}."
   gale_btn: Proteggi la fiamma ({have}/{need})
   gale_calmed: "🛡️ La burrasca è stata tenuta a bada da {names}."
   gale_passed: "🌬️ La burrasca si è esaurita: nessuno ha protetto la fiamma in tempo."
-  gale_you_shield: "🛡️ Proteggi la fiamma ({have}/{need}). Serve l'aiuto di altri!"
-  gale_you_calmed: "🛡️ Proteggi la fiamma ({have}/{need}): la burrasca è tenuta a bada!"
   gale_already: "🛡️ Stai già proteggendo la fiamma: altri devono unirsi a te."
   thief_on: "🦝 **Un ladro d'olio!** Ruba {n}% di olio al minuto, nascondendosi dietro uno dei barili. Ogni giocatore può cercarne uno. Scappa {when}."
   thief_caught: "🦝 **{name}** ha catturato il ladro d'olio: {n}% dell'olio è tornato."
   thief_escaped: "🦝 Il ladro d'olio è scappato con il suo bottino."
-  thief_you_caught: "🦝 Hai trovato il ladro! Il {n}% di olio rubato è tornato nel faro."
   thief_miss: "🛢️ Non dietro il barile {n}. Altri possono provare con i restanti."
   thief_already: "🛢️ Hai già cercato in un barile: altri devono trovare il ladro."
   thief_searched: "🛢️ Qualcuno ha già cercato in quel barile. Provane un altro."
-  event_reward: "+{xp} XP · 🪙 +{coins}"
   event_over: 'È finito: non c''è nulla da fare ora.'
   caravan_on: "🐪 **Una carovana di rifornimenti!** Vende un barile d'olio (+{oil}%) per 🪙 {need}, pagato insieme ({have}/{need} finora). Un faro spento viene riacceso con esso dove si era interrotto, mantenendo il suo livello. Parte {when}; se non viene pagata entro allora, le monete di tutti tornano indietro."
   caravan_btn: Contribuisci {n} ({have}/{need})
   caravan_bought: "🐪 Il barile della carovana è stato inserito (+{oil}%), pagato da {names}."
   caravan_left: "🐪 La carovana è partita non pagata: le monete sono tornate indietro."
   caravan_left_none: "🐪 La carovana è passata oltre: nessuno ha comprato il suo barile."
-  caravan_you_chip: "🪙 Contribuisci con {n} monete ({have}/{need}). Ne servono altre!"
-  caravan_you_bought: "🐪 Contribuisci con {n} monete: il barile è pagato e l'olio è al {fuel}%!"
-  caravan_you_relit: "🐪 Contribuisci con {n} monete: il barile è pagato e il faro è riacceso al {fuel}%, di nuovo al livello {level}!"
   damp_on: "🌧️ **Legna umida!** Un'alimentazione aggiunge metà del suo olio finché {need} giocatori non asciugheranno la legna ({have}/{need}), o qualcuno acquisterà dell'esca asciutta per 🪙 {cost}. Si asciuga da sola {when}."
   damp_btn: Asciuga la legna ({have}/{need})
   kindling_btn: "Esca asciutta (🪙 {cost})"
   damp_dried: "🪵 La legna è stata asciugata da {names}."
   damp_kindled: "🔥 **{name}** ha acquistato dell'esca asciutta: la legna è asciutta."
   damp_passed: "🌧️ La legna alla fine si è asciugata da sola."
-  damp_you_dry: "🪵 Aiuti ad asciugare la legna ({have}/{need}). Serve l'aiuto di altri!"
-  damp_you_dried: "🪵 Aiuti ad asciugare la legna ({have}/{need}): è asciutta!"
   damp_already: "🪵 Stai già asciugando la legna: altri devono unirsi a te."
-  kindling_you: "🔥 Acquisti dell'esca asciutta per 🪙 {cost}: la legna è asciutta!"
   event_poor: "🪙 Ciò richiede {cost} monete, e tu ne hai {coins}."
-  event_reward_xp: "+{xp} XP · 🪙 {coins} rimanenti"
-  stoke_damp: "🌧️ La legna è umida: l'alimentazione ha aggiunto metà dell'olio."
-  you_dropped: "✨ Un adesivo è caduto! Reclamalo prima che lo faccia qualcun altro."
-  next_stoke_shared_at: 'La prossima alimentazione apre alle {at} ({when}), per qualcun altro: passa la torcia!'
-  wait_cooldown_at: "⏳ Il faro è stato alimentato di recente. La prossima alimentazione apre alle {at} ({when})."
-  wait_twice: "⏳ Lo hai alimentato per ultimo: la prossima alimentazione deve essere di qualcun altro. Puoi alimentare di nuovo dopo di loro, o se si spegne."
-  claimed_new: "{icon} Hai reclamato **{name}** ({rarity})! Nuovo nel tuo album. +{xp} XP."
-  claimed_dupe: "{icon} Hai reclamato **{name}** ({rarity}) di nuovo: un duplicato. +{xp} XP."
   shiny_word: ", Shiny"
   too_late: 'Troppo tardi: **{name}** lo ha reclamato {when}.'
   nothing_to_claim: Non ci sono adesivi in attesa in questo momento. Alimenta il faro e qualcuno potrebbe cadere.
@@ -508,7 +485,6 @@ bot_lantern:
   round_title: "✨ Delle scintille stanno salendo dal faro!"
   round_help: Premi il pulsante del colore della lanterna quando una scintilla la raggiunge. Il primo che cattura una scintilla la tiene; quando le scintille si spengono, vedrai cosa hai catturato.
   round_you_caught_coins: "✨ Le scintille si sono spente. Hai catturato {n} (+{xp} XP, +{coins} 🪙)."
-  coins_gained: "🪙 +{coins} monete · {total} in totale"
   album_coins: "🪙 **{coins}** monete"
   reroll_pick_spare: "🎲 **Rilancia una copia extra**\nScambia una copia extra per un altro adesivo della **stessa rarità**, estratto casualmente: potrebbe essere uno che non hai ancora, o un altro duplicato. Hai bisogno di due dello stesso tipo per scambiarne uno (due normali, o due 🌟 Shiny), quindi l'ultima copia normale e l'ultimo Shiny sono sempre conservati. Una copia 🌟 Shiny si rilancia sempre in uno Shiny.\nCosto: {costs} 🪙. Hai **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
@@ -548,7 +524,6 @@ bot_lantern:
   hearth_bellows: Mantice
   hearth_reserve: Riserva d'Olio
   hearth_lucky: Braci Fortunate
-  bellows_flared: "🪶 Il mantice ha ruggito: il doppio dell'olio!"
   boost_applied: "⚡ XP ×{mult} dal tuo booster, fino a {when}"
   btn_shop: Negozio
   shop_you: "Hai **{coins} 🪙** · dato al Focolare: {given} 🪙"

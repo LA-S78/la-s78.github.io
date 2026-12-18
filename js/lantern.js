@@ -574,6 +574,15 @@ function drawEvent() {
           ).join('')
         : '';
   }
+  // Solved: the sticker one helper found (as on Discord's message)
+  if (!ev.on && ev.gift) {
+    const s = state.data.stickers.find((x) => x.id === ev.gift.sticker);
+    $('ln-event-text').textContent += ` ${t(ev.gift.mine ? 'event_gift_mine' : 'event_gift', {
+      name: ev.gift.name,
+      sticker: s?.name || ev.gift.sticker,
+      rarity: rarityName(ev.gift.rarity),
+    })}`;
+  }
 }
 
 const EVENT_ART = '/images/lantern/events/';
@@ -621,63 +630,13 @@ async function helpEvent(btn) {
         : { action: `lantern-${kind}` },
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
-    const before = state.data?.me;
     take(json);
     const r = json.result || {};
-    const reward = r.xp
-      ? r.coins
-        ? t('event_reward', { xp: r.xp, coins: r.coins })
-        : t('event_reward_xp', { xp: r.xp })
-      : '';
-    if (r.result === 'poor') say([t('event_poor', { cost: r.cost, coins: r.coins })], 'bad');
-    else if (kind === 'dry' && r.result === 'shielded')
-      say([t('you_dry', { have: r.have, need: r.need }), reward, levelUp(before, json.me)], 'ok');
-    else if (r.result === 'dried') {
-      flare();
-      say(
-        [
-          kind === 'kindling' ? t('you_kindled', { cost: r.cost }) : t('you_dried'),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    } else if (r.result === 'chipped')
-      say(
-        [
-          t('you_chip', { n: r.used, have: r.have, need: r.need }),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    else if (r.result === 'bought') {
-      flare();
-      say(
-        [
-          r.relit
-            ? t('you_caravan_relit', { n: r.used, fuel: r.fuel, level: r.level })
-            : t('you_caravan', { n: r.used, fuel: r.fuel }),
-          reward,
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-    } else if (r.result === 'shielded')
-      say(
-        [t('you_shield', { have: r.have, need: r.need }), reward, levelUp(before, json.me)],
-        'ok',
-      );
-    else if (r.result === 'calmed') {
-      flare();
-      say([t('you_calmed'), reward, levelUp(before, json.me)], 'ok');
-    } else if (r.result === 'caught') {
-      flare();
-      say([t('you_caught', { n: r.stolen }), reward, levelUp(before, json.me)], 'ok');
-    } else if (r.result === 'miss') say([t('you_missed', { n: Number(btn.dataset.spot) + 1 })]);
-    else if (r.result === 'already') say([t('event_already')]);
-    else if (r.result === 'searched') say([t('event_searched')]);
-    else say([t('event_over')]);
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
+    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
+    tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '');
+    if (r.gift?.mine) markNew(r.gift.sticker);
   } finally {
     state.busy = false;
     tick();
@@ -1245,6 +1204,27 @@ function say(lines, tone = '', where = 'ln-toast') {
   toast.textContent = lines.filter(Boolean).join(' ');
   toast.dataset.tone = tone;
 }
+
+/**
+ * The server's notice (api/_lantern_notice.js: what Discord's private answer says), a line
+ * each, with Discord's **bold** shown bold.
+ */
+function tell(lines, tone = '', where = 'ln-toast') {
+  const toast = $(where);
+  toast.innerHTML = (lines || [t('failed')])
+    .map(
+      (l) =>
+        `<span class="ln-line">${esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</span>`,
+    )
+    .join('');
+  toast.dataset.tone = tone;
+}
+
+/** A sticker just added to the album: its slot marked new. */
+function markNew(id) {
+  const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
+  slot?.closest('.ln-slot')?.classList.add('is-new');
+}
 function announce(text) {
   $('ln-announce').textContent = '';
   setTimeout(() => ($('ln-announce').textContent = text), 50);
@@ -1257,7 +1237,6 @@ async function act(action) {
   if (state.busy) return;
   state.busy = true;
   tick();
-  const before = state.data?.me;
   try {
     const { ok, json } = await api('POST', { action: `lantern-${action}` });
     if (!ok || !json.beacon) {
@@ -1266,51 +1245,14 @@ async function act(action) {
     }
     take(json);
     const r = json.result || {};
-    if (action === 'stoke') {
-      if (r.wait === 'twice') say([t('wait_twice')]);
-      else if (r.wait) say([t('wait_cooldown', { when: relative(r.until) })]);
-      else {
-        flare();
-        // A stoke can start a spark round (after the answer): Ably says so; else asked soon
-        if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
-        say(
-          [
-            r.relit
-              ? t('you_relit', { xp: r.xp })
-              : r.rewarded
-                ? t('you_stoked', { n: r.added, xp: r.xp })
-                : t('you_stoked_quiet', { n: r.added, when: relative(r.rewardAt) }),
-            r.flared ? t('flared') : '',
-            r.damp ? t('stoked_damp') : '',
-            r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
-            r.coins ? tn('coins_gained', r.coins) : '',
-            r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',
-            r.dropped ? t('you_dropped') : '',
-            levelUp(before, json.me),
-          ],
-          'ok',
-        );
-      }
-    } else if (r.gone) {
-      say([r.lastClaim ? t('too_late', { name: r.lastClaim.name }) : t('too_late_nobody')]);
-    } else {
-      const s = json.stickers.find((x) => x.id === r.sticker);
-      const rarity = `${rarityName(r.rarity || s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
-      say(
-        [
-          t(r.duplicate ? 'claimed_dupe' : 'claimed_new', {
-            name: s?.name || r.sticker,
-            rarity,
-            xp: r.xp,
-          }),
-          r.boost ? t('boosted', { mult: num(r.boost.mult) }) : '',
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-      const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(r.sticker)}"]`);
-      slot?.closest('.ln-slot')?.classList.add('is-new');
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (action === 'stoke' && !r.wait) {
+      flare();
+      // A stoke can start a spark round (after the answer): Ably says so; else asked soon
+      if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
+    tell(json.notice, r.wait || r.gone ? '' : 'ok');
+    if (action === 'claim' && !r.gone) markNew(r.sticker);
   } catch {
     say([t('failed')], 'bad');
   } finally {

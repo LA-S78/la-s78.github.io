@@ -390,54 +390,31 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast das Leuchtfeuer entfacht: {fuel}% Öl. +{xp} XP."
-  beacon_up_lit: "🎉 Das Leuchtfeuer hat Level {level} erreicht, brennt seit {lit}: Glänzende Aufkleber sind wahrscheinlicher ({pct}%) und es verbraucht mehr."
-  stoked_quiet: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). Diesmal keine Belohnungen."
-  rewards_again_at: Deine Stocherversuche bringen wieder XP, Münzen und eine Drop-Chance ab {at} ({when}).
   gale_on: "🌬️ **Ein Sturm zieht auf!** Das Öl brennt dreimal so schnell, bis {need} Spieler die Flamme schützen ({have}/{need}). Er zieht vorbei {when}."
   gale_btn: Flamme schützen ({have}/{need})
   gale_calmed: "🛡️ Der Sturm wurde durch {names} abgehalten."
   gale_passed: "🌬️ Der Sturm hat sich gelegt: niemand hat die Flamme rechtzeitig geschützt."
-  gale_you_shield: "🛡️ Du schützt die Flamme ({have}/{need}). Weitere Hände werden benötigt!"
-  gale_you_calmed: "🛡️ Du schützt die Flamme ({have}/{need}): der Sturm wurde abgewehrt!"
   gale_already: "🛡️ Du schützt die Flamme bereits: andere müssen sich dir anschließen."
   thief_on: "🦝 **Ein Öldieb!** Er stiehlt {n}% des Öls pro Minute und versteckt sich hinter einem der Fässer. Jeder Spieler darf eines durchsuchen. Er flieht {when}."
   thief_caught: "🦝 **{name}** hat den Öldieb erwischt: {n}% des Öls sind zurückgekehrt."
   thief_escaped: "🦝 Der Öldieb ist mit dem Öl entkommen."
-  thief_you_caught: "🦝 Du hast den Dieb gefunden! Die {n}% Öl, die er gestohlen hat, sind zurück im Leuchtfeuer."
   thief_miss: "🛢️ Nicht hinter Fass {n}. Andere können den Rest versuchen."
   thief_already: "🛢️ Du hast bereits ein Fass durchsucht: andere müssen den Dieb finden."
   thief_searched: "🛢️ Jemand anderes hat dieses Fass bereits durchsucht. Versuche ein anderes."
-  event_reward: "+{xp} XP · 🪙 +{coins}"
   event_over: 'Das ist vorbei: hier gibt es nichts mehr zu tun.'
   caravan_on: "🐪 **Ein Versorgungskarawanen!** Sie verkauft ein Fass Öl (+{oil}%) für 🪙 {need}, gemeinsam bezahlt ({have}/{need} bisher). Ein kaltes Leuchtfeuer wird damit dort neu entzündet, wo es aufhörte, das Level bleibt erhalten. Sie geht {when}; falls bis dahin nicht bezahlt, erhalten alle ihre Münzen zurück."
   caravan_btn: Dazuzahlen {n} ({have}/{need})
   caravan_bought: "🐪 Das Fass der Karawane wurde hinzugefügt (+{oil}%), bezahlt von {names}."
   caravan_left: "🐪 Die Karawane ist unbezahlt weitergezogen: die Münzen wurden zurückgegeben."
   caravan_left_none: "🐪 Die Karawane ist weitergezogen: niemand hat ihr Fass gekauft."
-  caravan_you_chip: "🪙 Du zahlst {n} Münzen dazu ({have}/{need}). Mehr werden benötigt!"
-  caravan_you_bought: "🐪 Du zahlst {n} Münzen dazu: das Fass ist bezahlt und das Öl steht bei {fuel}%!"
-  caravan_you_relit: "🐪 Du zahlst {n} Münzen dazu: das Fass ist bezahlt und das Leuchtfeuer brennt wieder bei {fuel}%, zurück auf Level {level}!"
   damp_on: "🌧️ **Feuchtes Holz!** Ein Nachlegen fügt nur die Hälfte des Öls hinzu, bis {need} Spieler das Holz trocknen ({have}/{need}), oder jemand trockenes Anzündholz für 🪙 {cost} kauft. Es trocknet von selbst {when}."
   damp_btn: Holz trocknen ({have}/{need})
   kindling_btn: "Trockenes Anzündholz (🪙 {cost})"
   damp_dried: "🪵 Das Holz wurde von {names} getrocknet."
   damp_kindled: "🔥 **{name}** hat trockenes Anzündholz gekauft: das Holz ist trocken."
   damp_passed: "🌧️ Das Holz ist schließlich von selbst getrocknet."
-  damp_you_dry: "🪵 Du hilfst, das Holz zu trocknen ({have}/{need}). Weitere Hände werden benötigt!"
-  damp_you_dried: "🪵 Du hilfst, das Holz zu trocknen ({have}/{need}): es ist trocken!"
   damp_already: "🪵 Du trocknest das Holz bereits: andere müssen sich dir anschließen."
-  kindling_you: "🔥 Du kaufst trockenes Anzündholz für 🪙 {cost}: das Holz ist trocken!"
   event_poor: "🪙 Das kostet {cost} Münzen, und du hast {coins}."
-  event_reward_xp: "+{xp} XP · 🪙 {coins} verbleibend"
-  stoke_damp: "🌧️ Das Holz ist feucht: beim Nachlegen wurde nur die Hälfte des Öls hinzugefügt."
-  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared_at: 'Das nächste Nachlegen öffnet sich um {at} ({when}), für jemand anderes: gib die Fackel weiter!'
-  wait_cooldown_at: "⏳ Das Leuchtfeuer wurde kürzlich geschürt. Das nächste Nachlegen öffnet sich um {at} ({when})."
-  wait_twice: "⏳ Du hast zuletzt geschürt: das nächste Mal muss jemand anderes dran sein. Du kannst wieder nach ihnen schüren, oder wenn es erlischt."
-  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
-  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
   shiny_word: ", Glänzend"
   too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
   nothing_to_claim: Es wartet gerade kein Aufkleber. Schüre das Leuchtfeuer und vielleicht fällt einer heraus.
@@ -508,7 +485,6 @@ bot_lantern:
   round_title: "✨ Funken steigen aus dem Leuchtfeuer auf!"
   round_help: Drücke den Knopf einer Laternenfarbe, wenn ein Funke sie erreicht. Wer zuerst einen Funken fängt, behält ihn; wenn die Funken verglühen, siehst du, was du gefangen hast.
   round_you_caught_coins: "✨ Die Funken sind verglüht. Du hast {n} gefangen (+{xp} XP, +{coins} 🪙)."
-  coins_gained: "🪙 +{coins} Münzen · {total} gesamt"
   album_coins: "🪙 **{coins}** Münzen"
   reroll_pick_spare: "🎲 **Tausche ein Duplikat**\nTausche ein Duplikat gegen einen anderen Aufkleber der **gleichen Seltenheit**, zufällig ausgewählt: es könnte einer sein, den du noch nicht hast, oder ein anderes Duplikat. Du brauchst zwei derselben Art zum Tauschen (zwei reguläre oder zwei 🌟 Glänzende), daher bleiben dein letztes reguläres Exemplar und dein letztes Glänzendes immer erhalten. Ein 🌟 Glänzendes Exemplar wird immer in ein Glänzendes umgetauscht.\nKosten: {costs} 🪙. Du hast **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
@@ -530,7 +506,6 @@ bot_lantern:
   hearth_bellows: Blasebalg
   hearth_reserve: Ölreserve
   hearth_lucky: Glücksglut
-  bellows_flared: "🪶 Der Blasebalg rauschte: doppeltes Öl!"
   boost_applied: "⚡ XP ×{mult} durch deinen Booster, bis {when}"
   btn_shop: Shop
   shop_you: "Du hast **{coins} 🪙** · dem Herd gegeben: {given} 🪙"

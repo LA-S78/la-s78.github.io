@@ -2109,18 +2109,7 @@ lantern:
   drop_heading_shiny: Sticker {rarity} Brillant !
   drop_claim: Appuyez pour réclamer
   drop_announce: Un sticker est tombé de la balise. Le premier à le réclamer le garde.
-  you_stoked: Vous avez ajouté {n}% d'huile. +{xp} XP
-  you_relit: Vous avez rallumé la balise. +{xp} XP
-  you_stoked_quiet: 'Vous avez ajouté {n}% d''huile. Pas de récompense cette fois : votre prochaine alimentation récompensée est à {when}.'
-  beacon_up: La balise a atteint le niveau {level} !
-  you_dropped: 'Un sticker est tombé : réclamez-le avant que quelqu''un d''autre ne le fasse !'
-  wait_cooldown: La balise a été alimentée récemment. Prochaine alimentation {when}.
-  wait_twice: 'C''est vous qui l''avez alimentée en dernier : la prochaine alimentation doit être celle de quelqu''un d''autre (ou de n''importe qui une fois qu''elle est froide).'
-  claimed_new: Vous avez réclamé {name} ({rarity}) ! Nouveau dans votre album. +{xp} XP
-  claimed_dupe: Vous avez réclamé {name} ({rarity}) à nouveau. +{xp} XP
   shiny_word: Brillant
-  too_late: 'Trop tard : {name} l''a réclamé.'
-  too_late_nobody: 'Trop tard : quelqu''un a été plus rapide.'
   level_up: Vous avez atteint le niveau {level} !
   failed: Une erreur est survenue. Veuillez réessayer.
   my_level: Votre niveau
@@ -2206,14 +2195,6 @@ lantern:
   thief_mine: Vous avez fouillé votre tonneau. Les autres peuvent essayer le reste.
   thief_caught: "{name} a attrapé le voleur d'huile : {n}% de l'huile est revenue."
   thief_escaped: Le voleur d'huile s'est échappé avec son huile.
-  you_shield: Vous protégez la flamme ({have}/{need}).
-  you_calmed: 'Vous protégez la flamme : la tempête est repoussée !'
-  you_caught: Vous avez trouvé le voleur ! Les {n}% d'huile volés sont de retour.
-  you_missed: Pas derrière le tonneau {n}.
-  event_reward: "+{xp} XP, +{coins} pièces"
-  event_over: 'C''est fini : rien à faire pour le moment.'
-  event_already: Vous avez déjà aidé pour celui-ci.
-  event_searched: Quelqu'un a déjà fouillé ce tonneau.
   caravan_title: Une caravane de ravitaillement !
   caravan_text: Elle vend un tonneau d'huile (+{oil}%) pour {need} pièces, payées ensemble ({have}/{need} jusqu'à présent). Une balise froide est rallumée avec cela là où elle s'est arrêtée, son niveau est conservé. Elle part à {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde sont remboursées.
   caravan_mine: Vous avez contribué {n}.
@@ -2229,15 +2210,6 @@ lantern:
   damp_dried: Le bois a été séché par {names}.
   damp_kindled: "{name} a acheté du petit bois sec : le bois est sec."
   damp_passed: Le bois a fini par sécher tout seul.
-  event_reward_xp: "+{xp} XP"
-  event_poor: Cela coûte {cost} pièces, et vous en avez {coins}.
-  you_dry: Vous aidez à sécher le bois ({have}/{need}). Plus de mains sont nécessaires !
-  you_dried: 'Vous aidez à sécher le bois : c''est sec !'
-  you_kindled: 'Vous achetez du petit bois sec pour {cost} pièces : le bois est sec !'
-  you_chip: Vous contribuez {n} pièces ({have}/{need}). Plus sont nécessaires !
-  you_caravan: 'Vous contribuez {n} pièces : le tonneau est payé, et l''huile est à {fuel}% !'
-  you_caravan_relit: 'Vous contribuez {n} pièces : le tonneau est payé, et la balise est rallumée à {fuel}%, au niveau {level} !'
-  stoked_damp: 'Le bois est humide : l''alimentation a ajouté la moitié de son huile.'
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
   test_wipe: Effacer le jeu de test
@@ -2270,10 +2242,7 @@ lantern:
   test_sparks_busy: 'Aucune manche démarrée : une est déjà en cours.'
   coins_one: "{n} pièce"
   coins_other: "{n} pièces"
-  coins_gained_one: "+{n} pièce."
-  coins_gained_other: "+{n} pièces."
   purse_boost: 'Booster : XP ×{mult}, se termine à {when}'
-  flared: 'Le soufflet a rugi : deux fois plus d''huile !'
   boosted: "(XP ×{mult} de votre booster.)"
   shop_title: La boutique
   hearth_title: Le Foyer

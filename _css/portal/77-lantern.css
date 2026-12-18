@@ -607,6 +607,15 @@
 .ln-toast[data-tone='bad'] {
   color: #f87171;
 }
+/* The server's notice, a line each: the first in the tone's colour, the details after it plain */
+.ln-toast .ln-line {
+  display: block;
+}
+.ln-toast .ln-line + .ln-line {
+  margin-top: 2px;
+  color: var(--text-main);
+  font-size: 0.85rem;
+}
 .ln-facts {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

@@ -45,7 +45,6 @@ import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import {
   CARAVAN_CHIP,
   KINDLING_COST,
-  REWARD,
   THIEF_DRAIN,
   chipIn,
   dry,
@@ -58,6 +57,14 @@ import {
   shield,
 } from './_lantern_events.js';
 import { eventPicture } from './_lantern_eventpic.js';
+import {
+  claimNotice,
+  discordTime,
+  eventNotice,
+  giftLine,
+  stokeNotice,
+  waitNotice,
+} from './_lantern_notice.js';
 import {
   LANTERN_SET,
   STICKERS,
@@ -85,7 +92,6 @@ import {
   coldAt,
   bestLevel,
   levelNow,
-  shinyChance,
   currentStickers,
   dropRarity,
   spares,
@@ -303,8 +309,14 @@ function eventArt(ev) {
   return ev.caught ? 'caught' : null;
 }
 
-/** An event's line on the message: running (what to do, until when) or how it ended. */
+/** An event's line on the message, with the sticker a helper found once it's solved. */
 function eventLine(ev) {
+  const gift = ev.gift ? giftLine({ ...ev.gift, mine: false }) : null;
+  return [eventText(ev), gift].filter(Boolean).join(' ');
+}
+
+/** An event's text: running (what to do, until when) or how it ended. */
+function eventText(ev) {
   if (ev.kind === 'caravan') {
     if (ev.on) {
       return say('bot_lantern.caravan_on', {
@@ -627,12 +639,8 @@ export async function handleLanternButton(ctx) {
     if (action === 'traderbuy') return await doTraderBuy(ctx, { uid });
     if (action === 'shopflame') return await doFlame(ctx, { uid });
     if (action === 'catch') return await doCatch(ctx, { uid, name, customId: custom_id });
-    if (action === 'shield') return await doShield(ctx, { uid, name, site });
-    if (action === 'dry') return await doDry(ctx, { uid, name, site });
-    if (action === 'kindling') return await doKindling(ctx, { uid, name, site });
-    if (action === 'chip') return await doChip(ctx, { uid, name, site });
-    if (action === 'search') {
-      return await doSearch(ctx, { uid, name, site, spot: custom_id.split(':')[2] });
+    if (HELP[action]) {
+      return await doHelp(ctx, action, { uid, name, site, spot: custom_id.split(':')[2] });
     }
     if (action === 'share') {
       // 📣 under the album or the profile card: the same picture, posted for everyone, and the
@@ -691,50 +699,10 @@ async function doRefresh(ctx, { site }) {
 
 async function doStoke(ctx, { uid, name, site }) {
   const out = await stoke({ uid, name });
-  if (out.wait === 'twice') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.wait_twice'));
-  }
   if (out.wait) {
-    return sendEphemeralMessage(
-      ctx.res,
-      say('bot_lantern.wait_cooldown_at', { when: ts(out.until), at: ts(out.until, 'T') }),
-    );
+    return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
   await count(uid, 'stoke');
-  const lines = [
-    say(
-      out.relit
-        ? 'bot_lantern.relit'
-        : out.rewarded
-          ? 'bot_lantern.stoked'
-          : 'bot_lantern.stoked_quiet',
-      { fuel: Math.round(out.fuel), added: out.added, xp: out.xp },
-    ),
-  ];
-  if (out.levelUp) {
-    lines.push(
-      say('bot_lantern.beacon_up_lit', {
-        level: out.levelUp,
-        lit: duration(Date.now() - out.beacon.litSince),
-        pct: Math.round(shinyChance(out.levelUp) * 1000) / 10,
-      }),
-    );
-  }
-  if (out.flared) lines.push(say('bot_lantern.bellows_flared'));
-  if (out.damp) lines.push(say('bot_lantern.stoke_damp'));
-  if (out.dropped) lines.push(say('bot_lantern.you_dropped'));
-  lines.push(
-    say('bot_lantern.next_stoke_shared_at', { when: ts(out.next), at: ts(out.next, 'T') }),
-  );
-  if (out.rewarded) {
-    if (out.boost) lines.push(boostLine(out.boost));
-    lines.push(levelLine(out.xpTotal, out.xp));
-    lines.push(say('bot_lantern.coins_gained', { coins: out.coins, total: out.coinsTotal }));
-  }
-  // When this player's stokes earn rewards again
-  lines.push(
-    say('bot_lantern.rewards_again_at', { when: ts(out.rewardAt), at: ts(out.rewardAt, 'T') }),
-  );
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
   const waitUntil = getWaitUntil();
@@ -747,156 +715,40 @@ async function doStoke(ctx, { uid, name, site }) {
     );
   } else await refreshPost(site);
   return privately(ctx.res, {
-    content: lines.join('\n'),
+    content: stokeNotice(out, { time: discordTime }).join('\n'),
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });
 }
 
-/** 🛡️ against the gale: a private answer, and the message redrawn with the count. */
-async function doShield(ctx, { uid, name, site }) {
-  const out = await shield({ uid, name });
-  if (!out || out.result === 'none') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
+/**
+ * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in): a private
+ * answer (api/_lantern_notice.js), and the message redrawn when it counted.
+ */
+const HELP = { shield, search, dry, kindling, chip: chipIn };
+const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
+async function doHelp(ctx, kind, { uid, name, site, spot }) {
+  const out = await HELP[kind]({ uid, name, spot });
+  if (HELPED.includes(out?.result)) {
+    await count(uid, 'event');
+    await afterAnswer(() => refreshPost(site));
   }
-  if (out.result === 'already') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.gale_already'));
-  }
-  await count(uid, 'event');
-  await afterAnswer(() => refreshPost(site));
-  return sendEphemeralMessage(
-    ctx.res,
-    [
-      say(out.result === 'calmed' ? 'bot_lantern.gale_you_calmed' : 'bot_lantern.gale_you_shield', {
-        have: out.have,
-        need: out.need,
-      }),
-      say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
-    ].join('\n'),
-  );
-}
-
-/** 🪵 the damp wood dried by hand. */
-async function doDry(ctx, { uid, name, site }) {
-  const out = await dry({ uid, name });
-  if (!out || out.result === 'none') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
-  }
-  if (out.result === 'already') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.damp_already'));
-  }
-  await count(uid, 'event');
-  await afterAnswer(() => refreshPost(site));
-  return sendEphemeralMessage(
-    ctx.res,
-    [
-      say(out.result === 'dried' ? 'bot_lantern.damp_you_dried' : 'bot_lantern.damp_you_dry', {
-        have: out.have,
-        need: out.need,
-      }),
-      say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
-    ].join('\n'),
-  );
-}
-
-/** 🔥 dry kindling bought for the damp wood. */
-async function doKindling(ctx, { uid, name, site }) {
-  const out = await kindling({ uid, name });
-  if (out.result === 'poor') {
-    return sendEphemeralMessage(
-      ctx.res,
-      say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins }),
-    );
-  }
-  if (out.result !== 'dried') return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
-  await count(uid, 'event');
-  await afterAnswer(() => refreshPost(site));
-  return sendEphemeralMessage(
-    ctx.res,
-    [
-      say('bot_lantern.kindling_you', { cost: out.cost }),
-      say('bot_lantern.event_reward_xp', { xp: out.xp, coins: out.coinsTotal }),
-    ].join('\n'),
-  );
-}
-
-/** 🪙 coins chipped in for the caravan's barrel. */
-async function doChip(ctx, { uid, name, site }) {
-  const out = await chipIn({ uid, name });
-  if (out.result === 'poor') {
-    return sendEphemeralMessage(
-      ctx.res,
-      say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins }),
-    );
-  }
-  if (out.result === 'none') return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
-  await count(uid, 'event');
-  await afterAnswer(() => refreshPost(site));
-  return sendEphemeralMessage(
-    ctx.res,
-    [
-      out.result === 'bought'
-        ? say(out.relit ? 'bot_lantern.caravan_you_relit' : 'bot_lantern.caravan_you_bought', {
-            n: out.used,
-            fuel: out.fuel,
-            level: out.level,
-          })
-        : say('bot_lantern.caravan_you_chip', { n: out.used, have: out.have, need: out.need }),
-      say('bot_lantern.event_reward_xp', { xp: out.xp, coins: out.coinsTotal }),
-    ].join('\n'),
-  );
-}
-
-/** 🛢️ a barrel searched for the thief. */
-async function doSearch(ctx, { uid, name, site, spot }) {
-  const out = await search({ uid, name, spot });
-  if (!out || out.result === 'none') {
-    return sendEphemeralMessage(ctx.res, say('bot_lantern.event_over'));
-  }
-  if (out.result === 'already' || out.result === 'searched') {
-    return sendEphemeralMessage(ctx.res, say(`bot_lantern.thief_${out.result}`));
-  }
-  await count(uid, 'event');
-  await afterAnswer(() => refreshPost(site));
-  return sendEphemeralMessage(
-    ctx.res,
-    out.result === 'caught'
-      ? [
-          say('bot_lantern.thief_you_caught', { n: out.stolen }),
-          say('bot_lantern.event_reward', { xp: out.xp, coins: out.coins }),
-        ].join('\n')
-      : say('bot_lantern.thief_miss', { n: Number(spot) + 1 }),
-  );
+  return sendEphemeralMessage(ctx.res, eventNotice(kind, out, { spot }).join('\n'));
 }
 
 async function doClaim(ctx, { uid, name, site }) {
   const out = await claim({ uid, name });
   await (out.gone ? count(uid, 'late') : count(uid, 'claim', { ms: out.after }));
-  if (out.gone) {
-    const last = out.lastClaim;
-    return sendEphemeralMessage(
-      ctx.res,
-      last && Date.now() - last.at < 10 * 60 * 1000
-        ? say('bot_lantern.too_late', { name: last.name, when: ts(last.at) })
-        : say('bot_lantern.nothing_to_claim'),
-    );
-  }
-  const { sticker, rarity, shiny, duplicate, spare, xp, xpTotal, boost } = out;
-  const text = say(duplicate ? 'bot_lantern.claimed_dupe' : 'bot_lantern.claimed_new', {
-    icon: shiny ? '🌟' : '✨',
-    name: sticker.name,
-    rarity: rarityName(rarity || sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
-    xp,
-  });
+  const text = claimNotice(out, { time: discordTime }).join('\n');
+  if (out.gone) return sendEphemeralMessage(ctx.res, text);
+  const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
   return privately(ctx.res, {
     embeds: [
       {
         title: `${shiny ? '🌟 ' : ''}${tagOf(sticker)} ${sticker.name}`,
         color: GOLD,
-        description: [text, ...(boost ? [boostLine(boost)] : []), levelLine(xpTotal, xp)].join(
-          '\n',
-        ),
+        description: text,
         ...(sticker.image
           ? { thumbnail: { url: `${site}/images/lantern/stickers/${sticker.id}.webp` } }
           : {}),
