@@ -32,6 +32,7 @@ export const EVENTS = [
   'catch',
   'album',
   'reroll',
+  'burn',
   'shop',
   'give',
   'buy',

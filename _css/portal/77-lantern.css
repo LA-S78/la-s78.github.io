@@ -1545,7 +1545,8 @@
 }
 .ln-give,
 .ln-buy,
-.ln-reroll-btn {
+.ln-reroll-btn,
+.ln-burn-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1555,7 +1556,8 @@
 }
 .ln-give .ui-ic,
 .ln-buy .ui-ic,
-.ln-reroll-btn .ui-ic {
+.ln-reroll-btn .ui-ic,
+.ln-burn-btn .ui-ic {
   width: 15px;
   height: 15px;
   color: var(--ln-brass);
@@ -1625,8 +1627,23 @@
   gap: 6px;
   margin-bottom: 6px;
 }
-.ln-reroll-btn.is-shiny {
+.ln-reroll-btn.is-shiny,
+.ln-burn-btn.is-shiny {
   border-color: color-mix(in srgb, #fde68a 60%, var(--border-color));
+}
+/* Burning a spare copy for coins: pressed once, it asks to be pressed again */
+.ln-burn-btn .ui-ic {
+  color: #f97316;
+}
+.ln-reroll .ln-burn-btn.is-sure,
+.ln-reroll .ln-burn-btn.is-sure:hover,
+.ln-reroll .ln-burn-btn.is-sure:focus-visible {
+  color: #fff;
+  background: #c2410c;
+  border-color: #c2410c;
+}
+.ln-reroll .ln-burn-btn.is-sure .ui-ic {
+  color: #fff;
 }
 
 /* A spark round (step S4b): five lanterns across the top of the stage, sparks drawn on a

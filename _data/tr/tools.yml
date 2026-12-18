@@ -2346,7 +2346,6 @@ lantern:
   flame_bought: "{name} artık sizin: körüklemeleriniz şimdi o renkte yanıyor."
   reroll_note: 'Yedek bir kopyayı rastgele seçilen başka bir {rarity} çıkartmayla takas edin: belki elinizde olmayan biri, belki de başka bir kopya. Parlak bir kopya tekrar çevrildiğinde Parlak olur.'
   reroll_lone: Bugün bu nadirlikte başka bir çıkartma yok, bu yüzden tekrar çevrilemez.
-  reroll_keep_last: 'Sadece bir yedeği tekrar çevirebilirsiniz: son normal kopyanız ve son Parlak çıkartmanız her zaman saklanır. İki tane aynı çıkartmadan elinizde varsa birini takas edebilirsiniz.'
   reroll_btn: Kopyayı tekrar çevir · {cost}
   reroll_shiny_btn: Parlağı tekrar çevir · {cost}
   rerolled: Bir {old} çıkartmasını {name} ({rarity}) ile takas ettiniz! +{xp} XP.

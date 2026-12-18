@@ -510,12 +510,10 @@ bot_lantern:
   round_you_caught_coins: "✨ Le scintille si sono spente. Hai catturato {n} (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} monete · {total} in totale"
   album_coins: "🪙 **{coins}** monete"
-  btn_reroll: Rilancia
   reroll_pick_spare: "🎲 **Rilancia una copia extra**\nScambia una copia extra per un altro adesivo della **stessa rarità**, scelto a caso: potrebbe essere uno che non hai ancora o un altro duplicato. Ne servono due dello stesso tipo per scambiarne uno (due normali, o due 🌟 Shiny), quindi la tua ultima copia normale e l'ultimo Shiny sono sempre conservati. Una copia 🌟 Shiny si rilancia sempre in uno Shiny.\nCosto: {costs} 🪙. Hai **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Copia Shiny · {rarity} · {cost} 🪙 · riceverai uno Shiny"
   reroll_placeholder: Scegli un duplicato da scambiare
-  reroll_none_spare: "Non hai copie extra da rilanciare. Servono due adesivi dello stesso tipo (due normali o due 🌟 Shiny): l'ultima copia normale e l'ultimo Shiny sono sempre conservati."
   reroll_poor: "Un rilancio costa **{cost} 🪙**, e tu hai **{coins} 🪙**. Alimenta il faro e cattura scintille per guadagnarne altre."
   reroll_done: "🎲 Hai scambiato un **{old}** con **{name}** ({rarity})! +{xp} XP · 🪙 {coins} rimaste."
   reroll_was_dupe: "(Avevi già questo: conta come duplicato.)"

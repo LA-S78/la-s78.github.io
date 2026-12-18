@@ -26,6 +26,7 @@
 //   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
 //                                        Shiny copy, for a Shiny)
+//   POST { action: 'lantern-burn', sticker, shiny }   a spare copy burned for coins
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
@@ -48,7 +49,9 @@ import {
   readBeacon,
   readPlayer,
   REROLL_COST,
+  BURN_VALUE,
   reroll,
+  burn,
   stoke,
   testAllowed,
   testChange,
@@ -93,6 +96,7 @@ const shopView = (given, goal, me, now) => ({
   gifts: GIFTS,
   boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
   rerollCost: REROLL_COST,
+  burnValue: BURN_VALUE,
   trader: {
     title: {
       id: traderTitle(now),
@@ -384,6 +388,17 @@ export async function lanternPage(req, res, { session, steward }) {
         out.result === 'ok'
           ? { ...out, traded: out.traded?.id, sticker: out.sticker.id, rarity: out.sticker.rarity }
           : out;
+      return answer({ result }, out.result === 'ok');
+    }
+    if (action === 'lantern-burn') {
+      const out = await burn({
+        uid,
+        name,
+        sticker: String(req.body?.sticker || ''),
+        shiny: Boolean(req.body?.shiny),
+      });
+      if (out.result === 'ok') await count('burn');
+      const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
       return answer({ result }, out.result === 'ok');
     }
     if (action === 'lantern-theme') {

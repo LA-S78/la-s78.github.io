@@ -2346,7 +2346,6 @@ lantern:
   flame_bought: "{name} es tuyo: tus cargas arden en él ahora."
   reroll_note: 'Cambia una copia extra por otra pegatina {rarity}, elegida al azar: tal vez una que no tienes, tal vez otro duplicado. Una copia Brillante se relanza en una Brillante.'
   reroll_lone: Ninguna otra pegatina tiene esta rareza hoy, así que no puede ser relanzada.
-  reroll_keep_last: 'Solo puedes relanzar un extra: tu última copia regular y tu última Brillante siempre se mantienen. Con dos de la misma clase puedes cambiar una.'
   reroll_btn: Relanzar una copia · {cost}
   reroll_shiny_btn: Relanzar la Brillante · {cost}
   rerolled: "¡Cambiaste una {old} por {name} ({rarity})! +{xp} XP."

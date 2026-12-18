@@ -128,6 +128,18 @@ Pick 3 to 5 players, ideally in different time zones.
       how many the cheapest needs. With 1 regular + 1 🌟 Shiny of a sticker there's nothing
       to reroll (🎲 says you need two of the same kind); with two of a kind only that kind is
       offered, and the menu counts that kind's copies ("Rin ×2", "🌟 Rin ×2").
+- [ ] **Burning a spare:** 🎲 **Reroll or burn** in the album: under the reroll menu (or the
+      "too few coins" line) a 🔥 menu lists every spare with what it burns for (Common 6 …
+      Relic 40, a 🌟 Shiny copy twice that), even with no coins. Choose one: it asks "Burn one
+      … for … 🪙? It's gone for good." with 🔥 **Burn it** and **Back**. Back shows the menus
+      again, nothing burned; Burn it says "You burned a … for … 🪙. You have … now." with the
+      menus under it (a reroll menu appears if you can now afford one). Pressing an old Burn it
+      again says you don't have a spare any more. With nothing spare left it says so.
+- [ ] **Burning on the page:** open a sticker you hold 3 times (2 regular + 1 Shiny):
+      **Burn a copy · +6** under the reroll button. Press once: it turns orange, "Press again
+      to burn it"; wait 4 seconds and it goes back. Press twice: "You burned a Rin for 6
+      coins", the coins on the profile card go up, the count goes down, and with 1 + 1 left the
+      buttons are gone and the note says only a spare can be rerolled or burned.
 - [ ] **The shop:** 🛒 **Shop** in the album (or `/fire action:🛒 The shop`) shows your
       coins, the Hearth's three upgrades with their levels and progress, and the boosters.
       Give 10 🪙 to an upgrade: the shop comes back saying so, with its new level (the game's

@@ -510,12 +510,10 @@ bot_lantern:
   round_you_caught_coins: "✨ Kıvılcımlar söndü. {n} yakaladın (+{xp} XP, +{coins} 🪙)."
   coins_gained: "🪙 +{coins} jeton · toplam {total}"
   album_coins: "🪙 **{coins}** jeton"
-  btn_reroll: Yeniden yuvarla
   reroll_pick_spare: "🎲 **Fazla bir kopyayı değiştir**\nFazla kopyanı, **aynı nadirlikte** rastgele başka bir çıkartmayla takas et: henüz sende olmayan biri veya başka bir kopya olabilir. Takas yapmak için aynı türden iki tane gerekir (iki normal veya iki 🌟 Parlak), bu yüzden son normal kopyan ve son Parlak kopyan her zaman saklanır. 🌟 Parlak kopya her zaman Parlak çıkartmaya dönüşür.\nMaliyet: {costs} 🪙. Sende **{coins} 🪙** var."
   reroll_opt: "{rarity} · {cost} 🪙"
   reroll_opt_shiny: "Parlak kopya · {rarity} · {cost} 🪙 · Parlak alacaksın"
   reroll_placeholder: Takas için bir kopya seç
-  reroll_none_spare: "Takas edecek fazla kopyan yok. Aynı çıkartmadan aynı türden iki tane lazım (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman saklanır."
   reroll_poor: "Yeniden yuvarlama **{cost} 🪙** tutuyor ve sende **{coins} 🪙** var. Feneri körükle, kıvılcımları yakala ve daha fazlasını kazan."
   reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · {coins} 🪙 kaldı."
   reroll_was_dupe: "(Bundan zaten vardı: kopya olarak sayılır.)"

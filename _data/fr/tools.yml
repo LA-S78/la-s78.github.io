@@ -2346,7 +2346,6 @@ lantern:
   flame_bought: "{name} est à vous : vos alimentations brûlent maintenant avec."
   reroll_note: 'Échangez une copie en double contre un autre autocollant {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre double. Une copie brillante se relance en brillant.'
   reroll_lone: Aucun autre autocollant n'a cette rareté aujourd'hui, il ne peut donc pas être relancé.
-  reroll_keep_last: 'Vous ne pouvez relancer qu''un double : votre dernière copie régulière et votre dernier Brillant sont toujours conservés. Avec deux du même type, vous pouvez en échanger un.'
   reroll_btn: Relancer une copie · {cost}
   reroll_shiny_btn: Relancer le Brillant · {cost}
   rerolled: Vous avez échangé un {old} contre {name} ({rarity}) ! +{xp} XP.

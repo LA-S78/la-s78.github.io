@@ -2346,7 +2346,6 @@ lantern:
   flame_bought: "{name} gehört dir: Deine Nachlege-Aktionen brennen jetzt darin."
   reroll_note: 'Tausche eine doppelte Kopie gegen einen anderen {rarity} Sticker, zufällig ausgewählt: Vielleicht einen, den du noch nicht hast, vielleicht eine weitere Kopie. Eine glänzende Kopie wird wieder zu einer glänzenden.'
   reroll_lone: Kein anderer Sticker hat heute diese Seltenheit, daher kann er nicht neu gewürfelt werden.
-  reroll_keep_last: 'Du kannst nur eine Kopie neu würfeln: Deine letzte reguläre Kopie und dein letzter glänzender Sticker werden immer behalten. Mit zwei von derselben Art kannst du eine tauschen.'
   reroll_btn: Kopie neu würfeln · {cost}
   reroll_shiny_btn: Glänzenden neu würfeln · {cost}
   rerolled: Du hast einen {old} gegen {name} ({rarity}) getauscht! +{xp} XP.
