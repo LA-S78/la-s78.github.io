@@ -2,9 +2,10 @@
 """Adds the stickers Stewards approved on Steward Tools' "New stickers" card to the game.
 
 Owner, 2026-12-18: the sticker-creator tool; approved stickers wait for the next site update.
-This reads the approved queue (api/_lantern_new.js, `?new_sticker=approved`: names and
-pictures only, never a player ID; the ID, if a Steward gave one, is already in the store's
-private `uids`), and for each sticker:
+This reads the approved queue, a file a Steward saves with "Download approved" on the card
+(api/_lantern_new.js, `?new_sticker=approved`, Stewards only: names and pictures, never a
+player ID; the ID, if a Steward gave one, is already in the store's private `uids`), and for
+each sticker:
 
   - writes its picture, images/lantern/stickers/<id>.webp (made by the card, fitted to 480 px)
   - writes its raw picture, images/lantern/stickers/raw/<id>.webp (as sent, re-saved as webp)
@@ -12,9 +13,9 @@ private `uids`), and for each sticker:
 
 After the update is live, the card shows each one as "In the game", and a Steward clears it.
 
-    python3 _scripts/add_stickers.py                 # from the live site
-    python3 _scripts/add_stickers.py queue.json      # from a saved answer ({"stickers": [...]})
-    python3 _scripts/add_stickers.py --dry-run       # say what would be added, change nothing
+    python3 _scripts/add_stickers.py approved-stickers-2026-12-18.json
+    python3 _scripts/add_stickers.py approved-stickers-2026-12-18.json --dry-run
+                                                    # say what would be added, change nothing
 """
 
 import base64
@@ -23,12 +24,10 @@ import json
 import os
 import re
 import sys
-import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STICKERS_JS = os.path.join(ROOT, 'api', '_lantern_stickers.js')
 PICS = os.path.join(ROOT, 'images', 'lantern', 'stickers')
-QUEUE_URL = 'https://la-s78.app/api/proposal?new_sticker=approved'
 RANKS = {'R1', 'R2', 'R3', 'R4', 'R5'}
 RARITIES = {'common', 'uncommon', 'rare', 'epic', 'relic'}
 
@@ -80,13 +79,10 @@ def check(s, existing):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
-    if args:
-        with open(args[0], encoding='utf-8') as f:
-            queue = json.load(f)
-    else:
-        req = urllib.request.Request(QUEUE_URL, headers={'User-Agent': 'add-stickers-script'})
-        with urllib.request.urlopen(req, timeout=30) as res:
-            queue = json.load(res)
+    if not args:
+        sys.exit('Give the file from "Download approved" (Steward Tools, New stickers).')
+    with open(args[0], encoding='utf-8') as f:
+        queue = json.load(f)
     stickers = queue.get('stickers', [])
     with open(STICKERS_JS, encoding='utf-8') as f:
         source = f.read()

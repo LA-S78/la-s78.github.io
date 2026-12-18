@@ -566,12 +566,12 @@ if they're on another server, its number, or "Odds & ends"), a rarity (players' 
 rank follow the game from the next day; an odds-and-ends sticker keeps its rarity) and, if you
 know it, the player's ID (kept private, never on the site). **Send for approval**: it waits in
 the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
-stickers join the game with the next site update: ask Claude to "add the approved stickers"
-(`python3 _scripts/add_stickers.py` reads the approved list from the live site, writes the
-pictures and adds the lines). Once that update is live, the list shows them as **In the
-game**; **Clear from the list** then frees the store. The approved list (names and pictures,
-never player IDs) can be read by anyone who knows its address, so a sticker is public from
-its approval rather than from the update.
+stickers join the game with the next site update: press **Download approved** above the list
+(it saves `approved-stickers-<date>.json`: names and pictures, never player IDs), send that
+file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_stickers.py
+<file>` writes the pictures and adds the lines). Once that update is live, the list shows them
+as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
+is public until the update.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
