@@ -363,22 +363,22 @@ bot_map:
 bot_lantern:
   head: "**{state}** · {bar} {n}%"
   level_lit: Niveau {level} · allumé {lit} · meilleur {best}
-  level_cold: Niveau 1 à la rallumage · meilleur {best}
+  level_cold: Niveau 1 lors du rallumage · meilleur {best}
   last_cold: "**{name}** a alimenté {when} · s'éteint {cold}"
   roaring_drops: les meilleures probabilités de butin !
-  title: Garder la lanterne allumée · [{tag}]
+  title: Gardez la lanterne allumée · [{tag}]
   status_ready: Prêt à être alimenté !
-  status_busy_at: 'En train de brûler : le prochain ajout est possible à {at} ({when}).'
+  status_busy_at: 'En train de brûler : le prochain ajout de combustible est possible à {at} ({when}).'
   updated: Mis à jour
   round_last: "🏮 Dernier round d'étincelles : {list}"
   round_last_none: "🏮 Dernier round d'étincelles : aucune étincelle attrapée"
   status_out: Le feu est éteint ! N'importe qui peut le rallumer.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Braises fumantes
-  state_cold: Cendres froides
+  state_smoldering: Braises ardentes
+  state_cold: Cendre froide
   cold_at: S'éteint {when}
-  cold_since: Éteint depuis {when}. Le prochain ajout le rallumera.
+  cold_since: Éteint depuis {when}. Le prochain ajout de combustible le rallumera.
   drop_fell: "✨ Un autocollant a voltigé hors des braises : **{rarity}** ! Le premier à le réclamer le garde."
   drop_fell_shiny: "🌟 Un autocollant **Brillant** a voltigé hors des braises : **{rarity}** ! Le premier à le réclamer le garde."
   rarity_common: Commun
@@ -390,52 +390,52 @@ bot_lantern:
   minutes_other: "{count} minutes"
   hours_one: "{count} heure"
   hours_other: "{count} heures"
-  gale_on: "🌬️ **Un coup de vent souffle !** L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Il passe {when}."
+  gale_on: "🌬️ **Une tempête souffle !** Le pétrole brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need}). Elle passera {when}."
   gale_btn: Protéger la flamme ({have}/{need})
-  gale_calmed: "🛡️ Le coup de vent a été contenu par {names}."
-  gale_passed: "🌬️ Le coup de vent s'est arrêté : personne n'a protégé la flamme à temps."
-  gale_already: "🛡️ Vous protégez déjà la flamme : d'autres doivent vous rejoindre."
-  thief_on: "🦝 **Un voleur d'huile !** Il vole {n}% de l'huile par minute, se cachant derrière l'un des barils. Chaque joueur peut en fouiller un. Il s'enfuit {when}."
-  thief_caught: "🦝 **{name}** a attrapé le voleur d'huile : {n}% de l'huile est revenue."
-  thief_escaped: "🦝 Le voleur d'huile s'est enfui avec son butin."
-  thief_miss: "🛢️ Pas derrière le baril {n}. D'autres peuvent essayer les autres."
-  thief_already: "🛢️ Vous avez déjà fouillé un baril : d'autres doivent trouver le voleur."
+  gale_calmed: "🛡️ La tempête a été repoussée par {names}."
+  gale_passed: "🌬️ La tempête s'est dissipée : personne n'a protégé la flamme à temps."
+  gale_already: "🛡️ Vous protégez déjà la flamme : d'autres doivent se joindre à vous."
+  thief_on: "🦝 **Un voleur de pétrole !** Il vole {n}% du pétrole par minute, se cachant derrière l'un des barils. Chaque joueur peut en fouiller un. Il s'enfuit {when}."
+  thief_caught: "🦝 **{name}** a attrapé le voleur de pétrole : {n}% du pétrole est revenu."
+  thief_escaped: "🦝 Le voleur de pétrole s'est enfui avec son butin."
+  thief_miss: "🛢️ Pas derrière le baril {n}. Les autres peuvent essayer le reste."
+  thief_already: "🛢️ Vous avez déjà fouillé un baril : les autres doivent trouver le voleur."
   thief_searched: "🛢️ Quelqu'un a déjà fouillé ce baril. Essayez-en un autre."
-  event_over: 'C''est terminé : il n''y a rien à faire pour le moment.'
-  caravan_on: "🐪 **Une caravane de ravitaillement !** Elle vend un baril d'huile (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Une balise éteinte est rallumée avec cela là où elle s'est arrêtée, son niveau est conservé. Elle part {when} ; si elle n'est pas payée d'ici là, les pièces de tout le monde sont restituées."
+  event_over: 'C''est fini : plus rien à faire maintenant.'
+  caravan_on: "🐪 **Une caravane de ravitaillement !** Elle vend un baril de pétrole (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'à présent). Une balise froide est rallumée avec cela là où elle s'était arrêtée, son niveau étant conservé. Elle part {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde sont remboursées."
   caravan_btn: Contribuer {n} ({have}/{need})
   caravan_bought: "🐪 Le baril de la caravane a été ajouté (+{oil}%), payé par {names}."
-  caravan_left: "🐪 La caravane est partie sans être payée : les pièces ont été rendues."
-  caravan_left_none: "🐪 La caravane est partie : personne n'a acheté son baril."
-  damp_on: "🌧️ **Bois humide !** Un ajout ajoute moitié moins d'huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois sec pour 🪙 {cost}. Il sèche de lui-même {when}."
+  caravan_left: "🐪 La caravane est partie sans être payée : les pièces ont été remboursées."
+  caravan_left_none: "🐪 La caravane est passée : personne n'a acheté son baril."
+  damp_on: "🌧️ **Bois humide !** Ajouter du combustible ajoute la moitié de son pétrole jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois sec pour 🪙 {cost}. Il sèche tout seul {when}."
   damp_btn: Sécher le bois ({have}/{need})
   kindling_btn: "Petit bois sec (🪙 {cost})"
   damp_dried: "🪵 Le bois a été séché par {names}."
   damp_kindled: "🔥 **{name}** a acheté du petit bois sec : le bois est sec."
-  damp_passed: "🌧️ Le bois a fini par sécher de lui-même."
-  damp_already: "🪵 Vous séchez déjà le bois : d'autres doivent vous rejoindre."
+  damp_passed: "🌧️ Le bois a finalement séché tout seul."
+  damp_already: "🪵 Vous séchez déjà le bois : d'autres doivent se joindre à vous."
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
-  nothing_to_claim: Il n'y a aucun autocollant en attente pour le moment. Alimentez la balise et l'un d'eux pourrait en tomber.
+  nothing_to_claim: Il n'y a pas d'autocollant en attente pour le moment. Alimentez la balise et l'un d'eux pourrait en tomber.
   your_level: 'Votre niveau : **{level}** ({into}/{need} XP)'
   level_up: "⭐ Vous avez atteint le niveau {level} !"
-  album_title: Journal de bord de {name} · [{tag}] {set}
+  album_title: Journal de terrain de {name} · [{tag}] {set}
   album_summary: |-
     Niveau **{level}** · {into}/{need} XP
-    **{have}/{total}** autocollants collectés · **{shiny}** Brillants
+    Collecté **{have}/{total}** autocollants · **{shiny}** Brillant
   album_missing: "???"
-  album_empty: 'Aucun autocollant pour le moment : alimentez la balise et réclamez ce qui en tombe.'
-  book_heading: "[{tag}] Journal de bord · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Brillants"
-  book_guests: "[{tag}] Autocollants d'invités"
+  album_empty: 'Aucun autocollant pour l''instant : alimentez la balise et réclamez ce qui en tombe.'
+  book_heading: "[{tag}] Journal de terrain · {set}"
+  book_subheading: "{name} · {have}/{total} · {shiny} Brillant"
+  book_guests: "[{tag}] Autocollants invités"
   album_guests: "🤝 **Invités de [{tag}]**"
-  book_afar: Invités lointains
-  album_afar: "🌍 **Invités lointains**"
+  book_afar: Invités de loin
+  album_afar: "🌍 **Invités de loin**"
   book_extras: Divers
   album_extras: "🎲 **Divers**"
   book_spread: Page {n} sur {total}
-  btn_book_prev: Retour
+  btn_book_prev: Précédent
   btn_book_next: Suivant
   btn_profile: Profil
   btn_album_short: Album
@@ -443,62 +443,62 @@ bot_lantern:
   profile_heading: Profil de lanterne de {name} · [{tag}]
   profile_level: Niveau {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Ajouts
+  profile_stokes: Alimentations
   profile_relights: Rallumages
   profile_stickers: Autocollants
-  profile_shiny: Brillants
-  profile_place: 'Rang #{place} sur {of} dans WLO par XP'
+  profile_shiny: Brillant
+  profile_place: 'Classé #{place} sur {of} dans WLO par XP'
   profile_unplaced: Alimentez la balise pour rejoindre le classement WLO
-  wlo_only: Garder la lanterne allumée se joue sur le serveur Discord de WLO.
+  wlo_only: Gardez la lanterne allumée se joue sur le serveur Discord de WLO.
   not_ready: La lanterne n'est pas encore configurée sur ce site.
   failed: Un problème est survenu avec la balise. Réessayez dans un instant.
-  post_first_denied_fire: 'Le jeu n''a pas encore commencé : un R5 ou un Intendant le démarre avec /fire dans son canal.'
-  use_channel_fire: 'Garder la lanterne allumée se joue dans {channel} : utilisez-le là-bas.'
+  post_first_denied_fire: 'Le jeu n''a pas encore commencé : un R5 ou un intendant le démarre avec /fire dans son canal.'
+  use_channel_fire: 'Gardez la lanterne allumée se joue dans {channel} : utilisez-le là-bas.'
   stickers_bot: Les bots ne collectent pas d'autocollants.
   someone: Quelqu'un
   stats_title: "🏆 {stat} · {range}"
   stat_stickers: Plus grand nombre d'autocollants trouvés
-  stat_shiny: Plus grand nombre de Brillants trouvés
-  stat_stokes: Plus grand nombre d'ajouts
+  stat_shiny: Plus grand nombre de brillants trouvés
+  stat_stokes: Plus grand nombre d'alimentations
   stat_stolen: Plus grand nombre d'autocollants volés
-  stat_stickers_about: Autocollants réclamés, et Brillants attrapés lors des rounds d'étincelles.
-  stat_shiny_about: Autocollants Brillants réclamés ou attrapés lors des rounds d'étincelles.
-  stat_stokes_about: Ajouts et rallumages.
-  stat_stolen_about: Autocollants réclamés quand quelqu'un d'autre a appuyé sur Réclamer dans la minute suivante.
+  stat_stickers_about: Autocollants réclamés et brillants attrapés lors des rounds d'étincelles.
+  stat_shiny_about: Autocollants brillants réclamés ou attrapés lors des rounds d'étincelles.
+  stat_stokes_about: Alimentations et rallumages.
+  stat_stolen_about: Autocollants réclamés lorsque quelqu'un d'autre a appuyé sur Réclamer dans la minute qui suit.
   range_day: Aujourd'hui
   range_week: Cette semaine
-  range_month: Ce mois
-  range_all: Depuis le début
+  range_month: Ce mois-ci
+  range_all: Tout le temps
   stats_empty: Personne pour l'instant.
-  stats_footer: Les jours, les semaines (à partir du lundi) et les mois suivent l'UTC.
+  stats_footer: Les jours, semaines (à partir de lundi) et mois suivent UTC.
   post_recent: 'Le jeu vient d''être publié : {link}'
-  posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
+  posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout message plus ancien a été supprimé.
   posted_pinned: ", épinglé"
-  wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
-  theme_denied: Seuls les Intendants peuvent changer le thème.
-  round_title: "✨ Des étincelles montent de la balise !"
-  round_help: Appuyez sur le bouton d'une couleur de lanterne lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde ; une fois les étincelles dissipées, vous verrez ce que vous avez attrapé.
-  round_you_caught_coins: "✨ Les étincelles se sont dissipées. Vous en avez attrapé {n} (+{xp} XP, +{coins} 🪙)."
+  wipe_denied: Seuls les intendants peuvent réinitialiser le jeu.
+  theme_denied: Seuls les intendants peuvent changer le thème.
+  round_title: "✨ Des étincelles s'élèvent de la balise !"
+  round_help: Appuyez sur le bouton de la couleur d'une lanterne lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde ; lorsque les étincelles s'éteignent, vous verrez ce que vous avez attrapé.
+  round_you_caught_coins: "✨ Les étincelles se sont éteintes. Vous en avez attrapé {n} (+{xp} XP, +{coins} 🪙)."
   album_coins: "🪙 **{coins}** pièces"
-  reroll_pick_spare: "🎲 **Relancer un exemplaire en double**\nÉchangez un double contre un autre autocollant de **même rareté**, choisi au hasard : ce pourrait être un que vous n'avez pas encore, ou un autre doublon. Vous avez besoin de deux exemplaires du même type pour en échanger un (deux normaux ou deux 🌟 Brillants), donc votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés. Un exemplaire 🌟 Brillant devient toujours un Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
+  reroll_pick_spare: "🎲 **Relancer une copie en double**\nÉchangez un double contre un autre autocollant de la **même rareté**, choisi au hasard : il pourrait s'agir d'un que vous n'avez pas encore, ou d'un autre double. Vous avez besoin de deux du même genre pour en échanger un (deux normaux, ou deux 🌟 Brillants), donc votre dernière copie normale et votre dernier Brillant sont toujours conservés. Une copie 🌟 Brillante donne toujours un Brillant.\nCoût : {costs} 🪙. Vous avez **{coins} 🪙**."
   reroll_opt: "{rarity} · {cost} 🪙"
-  reroll_opt_shiny: "Exemplaire Brillant · {rarity} · {cost} 🪙 · vous obtiendrez un Brillant"
-  reroll_placeholder: Choisissez un doublon à échanger
-  reroll_poor: "Une relance coûte **{cost} 🪙**, et vous en avez **{coins} 🪙**. Alimentez la balise et attrapez des étincelles pour en gagner plus."
+  reroll_opt_shiny: "Copie brillante · {rarity} · {cost} 🪙 · vous en obtiendrez un brillant"
+  reroll_placeholder: Choisissez un double à échanger
+  reroll_poor: "Une relance coûte **{cost} 🪙**, et vous avez **{coins} 🪙**. Alimentez la balise et attrapez des étincelles pour en gagner plus."
   reroll_done: "🎲 Vous avez échangé un **{old}** contre un **{name}** ({rarity}) ! +{xp} XP · 🪙 {coins} restants."
-  reroll_was_dupe: "(Vous aviez déjà celui-ci : il compte comme un doublon.)"
-  reroll_gone: Vous n'avez plus d'exemplaire en double de **{name}**.
-  btn_spares_alt: Doublons & art alternatif
-  alt_pick: "🎨 **Art alternatif** : une image différente d'un autocollant que vous possédez, pour votre album. Débloquez-la une fois avec {copies} exemplaires en double et {coins} 🪙 (votre dernier exemplaire normal et votre dernier Brillant sont conservés), puis affichez l'image que vous préférez."
+  reroll_was_dupe: "(Vous l'aviez déjà : il compte comme un double.)"
+  reroll_gone: Vous n'avez plus de **{name}** en double.
+  btn_spares_alt: Doubles & art alternatif
+  alt_pick: "🎨 **Art alternatif** : une image différente d'un autocollant que vous avez, pour votre album. Débloquez-le une fois avec {copies} doubles et {coins} 🪙 (votre dernière copie normale et votre dernier Brillant sont conservés), puis affichez l'image que vous préférez."
   alt_placeholder: Art alternatif
   alt_opt_unlock: Débloquer l'art alternatif de {name}
   alt_opt_hide: "{name} : afficher l'original"
   alt_opt_show: "{name} : afficher l'art alternatif"
-  alt_desc_unlock: "{copies} doublons + {coins} 🪙 · voyez-le d'abord"
+  alt_desc_unlock: "{copies} doubles + {coins} 🪙 · voyez-le en premier"
   alt_desc_hide: Votre album affiche maintenant l'art alternatif
   alt_desc_show: Votre album affiche maintenant l'original
-  alt_confirm: "🎨 Débloquer l'art alternatif de **{name}** pour **{copies} doublons** et **{coins} 🪙** ? Votre album l'affiche immédiatement, et vous pouvez revenir en arrière à tout moment."
-  alt_need_copies: 'Vous avez besoin de {copies} exemplaires en double de celui-ci (vous en avez {have}) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés.'
+  alt_confirm: "🎨 Débloquer l'art alternatif de **{name}** pour **{copies} doubles** et **{coins} 🪙** ? Votre album l'affiche immédiatement, et vous pouvez revenir à l'original à tout moment."
+  alt_need_copies: 'Vous avez besoin de {copies} doubles (vous en avez {have}) : votre dernière copie normale et votre dernier Brillant sont toujours conservés.'
   alt_need_coins: "Cela coûte **{coins} 🪙**, et vous en avez **{have} 🪙**."
   alt_not_yours: Vous devez d'abord posséder cet autocollant.
   btn_alt_unlock: Débloquer
@@ -506,66 +506,66 @@ bot_lantern:
   alt_already: Vous avez déjà débloqué l'art alternatif de **{name}**.
   alt_now_shown: "🎨 Votre album affiche maintenant l'art alternatif de **{name}**."
   alt_now_hidden: Votre album affiche maintenant l'image originale de {name}.
-  spares_none: "Vous n'avez aucun exemplaire en double à relancer ou à brûler. Vous avez besoin de deux du même autocollant du même type (deux normaux ou deux 🌟 Brillants) : votre dernier exemplaire normal et votre dernier Brillant sont toujours conservés."
-  burn_pick: "🔥 **Brûler un doublon** pour des pièces (un exemplaire 🌟 Brillant donne deux fois plus) : {values} 🪙."
-  burn_placeholder: Choisissez un doublon à brûler
-  burn_opt: "{rarity} · brûlé pour {coins} 🪙"
-  burn_opt_shiny: "Exemplaire Brillant · {rarity} · brûlé pour {coins} 🪙"
-  burn_confirm: "🔥 Brûler un **{name}** ({rarity}) pour **{coins} 🪙** ? Il sera définitivement perdu."
+  spares_none: "Vous n'avez aucun double à relancer ou à brûler. Vous avez besoin de deux du même autocollant du même type (deux normaux, ou deux 🌟 Brillants) : votre dernière copie normale et votre dernier Brillant sont toujours conservés."
+  burn_pick: "🔥 **Brûler une copie en double** pour des pièces (une copie 🌟 Brillante donne deux fois plus) : {values} 🪙."
+  burn_placeholder: Choisissez une copie en double à brûler
+  burn_opt: "{rarity} · brûle pour {coins} 🪙"
+  burn_opt_shiny: "Copie brillante · {rarity} · brûle pour {coins} 🪙"
+  burn_confirm: "🔥 Brûler un **{name}** ({rarity}) pour **{coins} 🪙** ? Il sera perdu pour toujours."
   btn_burn: Brûler
   btn_back: Retour
-  burn_done: "🔥 Vous avez brûlé un **{name}** pour **{gained} 🪙**. Vous avez **{coins} 🪙** maintenant."
+  burn_done: "🔥 Vous avez brûlé un **{name}** pour **{gained} 🪙**. Vous avez maintenant **{coins} 🪙**."
   hearth_bellows: Soufflets
-  hearth_reserve: Réserve d'huile
+  hearth_reserve: Réserve de pétrole
   hearth_lucky: Braises chanceuses
-  boost_applied: "⚡ XP ×{mult} grâce à votre booster, jusqu'à {when}"
+  boost_applied: "⚡ XP ×{mult} de votre booster, jusqu'à {when}"
   btn_shop: Boutique
-  shop_you: "Vous avez **{coins} 🪙** · donnés au Foyer : {given} 🪙"
-  shop_title_hearth: "🔥 Le Foyer"
-  shop_hearth_help: 'Les pièces de tout le monde permettent d''améliorer la balise : donnez-en, et toute l''alliance en profite.'
+  shop_you: "Vous avez **{coins} 🪙** · donnés au foyer : {given} 🪙"
+  shop_title_hearth: "🔥 Le foyer"
+  shop_hearth_help: 'Les pièces de tout le monde servent aux améliorations de la balise : donnez-en, et toute l''alliance en bénéficie.'
   shop_upgrade_line: "{emoji} **{name}** · niveau {level}/{max}"
-  shop_effect_bellows: 'Chaque ajout a {n}% de chance de s''enflammer : deux fois plus d''huile.'
-  shop_effect_reserve: L'huile brûle {n}% moins vite.
-  shop_effect_lucky: Un autocollant qui tombe a {n}% de chances en plus d'être Brillant.
+  shop_effect_bellows: 'Chaque alimentation a {n}% de chances de produire une poussée : deux fois plus de pétrole.'
+  shop_effect_reserve: Le pétrole brûle {n}% plus lentement.
+  shop_effect_lucky: Un autocollant qui tombe a {n}% de chances en plus d'être brillant.
   shop_not_built: " (à partir du niveau 1)"
-  shop_next: "{bar} {into}/{need} 🪙 pour le prochain niveau"
+  shop_next: "{bar} {into}/{need} 🪙 pour le niveau suivant"
   shop_maxed: Au niveau maximum.
-  shop_title_market: "🏮 Le Marché des Braises"
-  shop_market_help: Un booster multiplie l'XP que vous obtenez des ajouts, rallumages et autocollants (réclamés ou relancés). Un à la fois.
+  shop_title_market: "🏮 Le marché des braises"
+  shop_market_help: Un booster multiplie l'XP que vous obtenez des alimentations, des rallumages et des autocollants (réclamés ou relancés). Un seul à la fois.
   booster_kindle: Allumage
   booster_blaze: Brasier
-  booster_longburn: Longue Combustion
+  booster_longburn: Longue combustion
   shop_booster_line: "{emoji} **{name}** · XP ×{mult} pendant {time} · {cost} 🪙"
   shop_boost_on: "**Votre booster :** XP ×{mult} jusqu'à {when}."
-  shop_give_placeholder: Donner des pièces au Foyer…
-  shop_give_opt: "Donner {n} 🪙 au {name}"
+  shop_give_placeholder: Donner des pièces au foyer…
+  shop_give_opt: "Donner {n} 🪙 à {name}"
   shop_buy_placeholder: Acheter un booster…
   shop_buy_opt: "{name} : XP ×{mult} pendant {time}"
-  shop_gave: "🔥 Vous avez donné **{n} 🪙** au {emoji} **{name}**. Merci !"
+  shop_gave: "🔥 Vous avez donné **{n} 🪙** à {emoji} **{name}**. Merci !"
   shop_level_up: "🎉 {emoji} **{name}** a atteint le niveau {level} !"
   shop_maxed_now: "{emoji} **{name}** est déjà au niveau maximum."
   shop_poor_give: Vous n'avez pas de pièces à donner. Alimentez la balise et attrapez des étincelles pour en gagner.
   shop_bought: "{emoji} **{name}** est allumé : XP ×{mult} jusqu'à {when}. 🪙 {coins} restants."
-  shop_active: Votre booster brûle encore (XP ×{mult} jusqu'à {when}). Achetez-en un autre quand il se termine.
-  shop_poor_buy: "{name} coûte **{cost} 🪙**, et vous en avez **{coins} 🪙**."
+  shop_active: Votre booster brûle toujours (XP ×{mult} jusqu'à {when}). Achetez-en un autre quand il se terminera.
+  shop_poor_buy: "{name} coûte **{cost} 🪙**, et vous avez **{coins} 🪙**."
   title_ash_sifter: Tamiseur de cendres
   title_incendiary: Incendiaire
   title_pyromaniac: Pyromane
-  title_master_of_hearth: Maître du Foyer
+  title_master_of_hearth: Maître du foyer
   title_pyre_keeper: Gardien du bûcher
   title_sovereign_eternal_fire: Souverain du feu éternel
   title_fire_breather: Cracheur de feu
-  title_arsonist: Pyrotecnicien
+  title_arsonist: Arsoniste
   title_ember_collector: Collecteur de braises
-  title_apex_inferno: Sommet de l'enfer
+  title_apex_inferno: Apex de l'enfer
   title_curator_cinders: Curateur des cendres
   title_paragon_flames: Parangon des mille flammes
-  title_kindle_kin: Parent du brasier
+  title_kindle_kin: Kindle-Kin
   title_stoker: Alimenteur
-  title_firebug: Incendiaire
+  title_firebug: Pyrotech
   title_child_of_flame: Enfant de la flamme
-  title_living_ember: Braises vivantes
-  title_spark_born: Né de l'étincelle
+  title_living_ember: Braise vivante
+  title_spark_born: Né des étincelles
   title_sun_blooded: Sang de soleil
   title_warmth_spreader: Diffuseur de chaleur
   title_coal_keeper: Gardien du charbon
@@ -573,128 +573,129 @@ bot_lantern:
   title_keeper_of_flame: Gardien de la flamme
   title_blaze_brotherhood: Confrérie du brasier
   title_unburned: Inbrûlé
-  title_flame_walker: Marcheur des flammes
-  title_cinder_coddler: Chouchouteur de cendres
-  title_undying_blaze: Brasier immortel
-  title_cozy_keeper: Gardien chaleureux
-  title_tinder_touch: Main de feu
-  title_hearth_hearted: Cœur de foyer
+  title_flame_walker: Marcheur de flammes
+  title_cinder_coddler: Câlineur de cendres
+  title_undying_blaze: Brasier éternel
+  title_cozy_keeper: Gardien douillet
+  title_tinder_touch: Touche d'amadou
+  title_hearth_hearted: Au cœur du foyer
   shop_title_titles: "🏷️ Titres"
-  shop_titles_help: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté dans les classements. Les niveaux et le jeu en débloquent certains ; le reste s'achète avec des pièces et est à vous pour toujours.
+  shop_titles_help: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté sur les classements. Les niveaux et le jeu en débloquent certains ; les autres s'achètent avec des pièces.
   shop_titles_worn: "**Vous portez :** {title}"
   shop_titles_level: "**De votre niveau**"
   shop_titles_earned: "**Gagné par le jeu**"
-  shop_titles_bought: "**Pour des pièces**"
+  shop_titles_bought: "**Contre des pièces**"
   shop_title_level_line: "{mark} {name} · niveau {from}"
   shop_title_earned_line: "{mark} {name} · {have}/{need} {what}"
   shop_title_bought_line: "{mark} {name} · {cost} 🪙"
   shop_title_stat_relights: rallumages
-  shop_title_stat_stokes: ajouts
+  shop_title_stat_stokes: alimentations
   shop_title_stat_kinds: autocollants différents
-  shop_title_stat_shinies: autocollants Brillants
-  shop_title_stat_shinyKinds: autocollants avec un Brillant
-  shop_title_stat_given: "🪙 donnés au Foyer"
+  shop_title_stat_shinies: autocollants brillants
+  shop_title_stat_shinyKinds: autocollants avec un brillant
+  shop_title_stat_given: "🪙 donnés au foyer"
   shop_title_placeholder: Choisissez un titre à porter…
   shop_title_wear_opt: Porter {name}
   shop_title_buy_opt: Acheter et porter {name}
   shop_title_level_opt: Titre de votre niveau ({name})
   shop_title_now: "🏷️ Vous portez maintenant **{name}**."
   shop_title_bought_now: "🏷️ **{name}** est à vous, et vous le portez maintenant. 🪙 {coins} restants."
-  shop_title_poor: "{name} coûte **{cost} 🪙**, et vous en avez **{coins} 🪙**."
+  shop_title_poor: "{name} coûte **{cost} 🪙**, et vous avez **{coins} 🪙**."
   shop_title_locked: Vous n'avez pas encore gagné **{name}**.
-  shop_title_trader_line: "✅ {name} · du Marchand ambulant"
-  shop_title_trader: "🧳 Le Marchand ambulant"
-  trader_help: De nouvelles marchandises chaque lundi (UTC) ; celles de cette semaine restent jusqu'à {when}.
-  trader_title: "**Titre de la semaine :** {name} · {cost} 🪙 (vendu seulement cette semaine ; revient rarement)"
+  shop_title_trader_line: "✅ {name} · du commerçant ambulant"
+  shop_title_trader: "🧳 Le commerçant ambulant"
+  trader_help: De nouvelles marchandises chaque lundi (UTC) ; les offres de cette semaine restent jusqu'à {when}.
+  trader_title: "**Titre de la semaine :** {name} · {cost} 🪙 (vendu seulement cette semaine ; il revient rarement)"
   trader_title_owned: "**Titre de la semaine :** {name} · ✅ à vous"
-  trader_goal: "**L'objectif de l'alliance :** donner des pièces ensemble. À {need} 🪙, les chances de butin de tout le monde augmentent de {pct}% pendant {hours} heures."
+  trader_goal: "**Objectif de l'alliance :** donner des pièces ensemble. À {need} 🪙, les chances de butin de tout le monde augmentent de {pct}% pendant {hours} heures."
   trader_goal_bar: "{bar} {given}/{need} 🪙"
   trader_goal_done: "✅ L'objectif de cette semaine est atteint. Un nouveau commence lundi."
   trader_give: Donner {n}
   trader_buy: "{name} · {cost}"
   trader_owned_btn: "{name} : à vous"
   trader_gave: "🧳 Vous avez donné **{n} 🪙** à l'objectif de l'alliance. Merci !"
-  trader_reached: "🎉 L'objectif est atteint ! Les chances de butin de tout le monde augmentent de {pct}% jusqu'à {when}."
-  favour_on: "🎁 La faveur du marchand : chance de butin +{pct}% jusqu'à {when}."
+  trader_reached: "🎉 L'objectif est atteint ! Les chances de butin de tout le monde sont augmentées de {pct}% jusqu'à {when}."
+  favour_on: "🎁 Faveur du marchand : chance de butin +{pct}% jusqu'à {when}."
   flame_gold: Or
   flame_blue: Bleu
   flame_green: Vert
   flame_violet: Violet
   flame_white: Blanc
-  shop_title_flames: "🔥 Couleurs de flammes"
-  shop_flames_help: 'Alimentez dans votre propre couleur : la balise brûle dans celle-ci, sur l''image du jeu et sur le site, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour toujours.'
+  flame_black: Noir
+  shop_title_flames: "🔥 Couleurs de flamme"
+  shop_flames_help: 'Alimentez dans votre propre couleur : la balise brûle ainsi, dans l''image du jeu et sur le site, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour toujours.'
   shop_flames_worn: "**Vous alimentez en :** {emoji} {name}"
   shop_flame_gold_line: "✅ 🧡 Or · celle de la balise"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
   shop_flame_wear_opt: Alimenter en {name}
-  shop_flame_buy_opt: Acheter {name} et alimenter en
-  shop_flame_now: "{emoji} Vos ajouts brûlent maintenant **{name}**."
-  shop_flame_bought_now: "{emoji} **{name}** est à vous : vos ajouts brûlent maintenant en cette couleur. 🪙 {coins} restants."
-  round_you_none: "✨ Les étincelles se sont dissipées. Vous n'en avez pas attrapé cette fois."
+  shop_flame_buy_opt: Acheter {name} et alimenter en cette couleur
+  shop_flame_now: "{emoji} Vos alimentations brûlent maintenant en **{name}**."
+  shop_flame_bought_now: "{emoji} **{name}** est à vous : vos alimentations brûlent maintenant en cette couleur. 🪙 {coins} restants."
+  round_you_none: "✨ Les étincelles se sont éteintes. Vous n'en avez pas attrapé cette fois."
   round_you_shiny: "🌟 Vous avez trouvé un autocollant brillant parmi les braises : **{sticker}** ({rarity}, +{xp} XP) !"
   round_started: Un round d'étincelles commence dans le message du jeu.
   round_busy: Un round d'étincelles est déjà en cours.
-  round_no_post: 'Publiez d''abord le jeu : le round se déroule dans son message.'
-  round_denied: Seuls les Intendants peuvent démarrer un round d'étincelles.
+  round_no_post: 'Publiez le jeu d''abord : le round se déroule dans son message.'
+  round_denied: Seuls les intendants peuvent démarrer un round d'étincelles.
   n_in: dans {d}
   n_ago: il y a {d}
   n_soon: dans un instant
   n_just_now: à l'instant
-  n_stoked: "🔥 Alimenté : {fuel}% d'huile (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
-  n_relit: "🔥 Rallumé : {fuel}% d'huile · +{xp} XP · 🪙 +{coins} ({total})"
-  n_stoked_quiet: "🔥 Alimenté : {fuel}% d'huile (+{added}%) · aucune récompense : les vôtres reviennent {when}"
-  n_relit_quiet: "🔥 Rallumé : {fuel}% d'huile · aucune récompense : les vôtres reviennent {when}"
-  n_flared: "🪶 Les soufflets ont doublé l'huile."
-  n_damp: "🌧️ Bois humide : moitié moins d'huile."
+  n_stoked: "🔥 Alimenté : {fuel}% pétrole (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
+  n_relit: "🔥 Rallumé : {fuel}% pétrole · +{xp} XP · 🪙 +{coins} ({total})"
+  n_stoked_quiet: "🔥 Alimenté : {fuel}% pétrole (+{added}%) · aucune récompense : les vôtres reviennent {when}"
+  n_relit_quiet: "🔥 Rallumé : {fuel}% pétrole · aucune récompense : les vôtres reviennent {when}"
+  n_flared: "🪶 Les soufflets ont doublé le pétrole."
+  n_damp: "🌧️ Bois humide : moitié moins de pétrole."
   n_boost: "⚡ XP ×{mult} · se termine {when}"
-  n_beacon_up: "🎉 Niveau de balise {level} : chance de Brillant {pct}%"
+  n_beacon_up: "🎉 Niveau de la balise {level} : chance de brillant {pct}%"
   n_dropped: "✨ Un autocollant est tombé : réclamez-le avant que quelqu'un d'autre ne le fasse !"
   n_level: "⭐ Niveau {level} · {into}/{need} XP"
   n_level_up: "⭐ Niveau supérieur ! Niveau {level} · {into}/{need} XP"
-  n_next: "⏳ Prochain ajout {when} (quelqu'un d'autre)"
-  n_next_rewards: "⏳ Prochain ajout {when} (quelqu'un d'autre) · vos récompenses reviennent {again}"
-  n_wait_twice: "⏳ Vous avez alimenté en dernier : c'est au tour de quelqu'un d'autre."
-  n_wait: "⏳ Le prochain ajout est possible {when}."
+  n_next: "⏳ Prochaine alimentation {when} (quelqu'un d'autre)"
+  n_next_rewards: "⏳ Prochaine alimentation {when} (quelqu'un d'autre) · vos récompenses reviennent {again}"
+  n_wait_twice: "⏳ Vous avez alimenté en dernier : quelqu'un d'autre doit le faire ensuite."
+  n_wait: "⏳ La prochaine alimentation ouvre {when}."
   n_claimed_new: "{icon} **{name}** ({rarity}) : nouveau dans votre album ! +{xp} XP"
-  n_claimed_dupe: "{icon} **{name}** ({rarity}) : un doublon. +{xp} XP"
+  n_claimed_dupe: "{icon} **{name}** ({rarity}) : un double. +{xp} XP"
   n_gale_shield: "🛡️ Vous protégez la flamme ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
-  n_gale_calmed: "🛡️ Vous protégez la flamme : le coup de vent est contenu ! · +{xp} XP · 🪙 +{coins}"
-  n_thief_caught: "🦝 Vous avez trouvé le voleur : {n}% d'huile récupérée ! · +{xp} XP · 🪙 +{coins}"
+  n_gale_calmed: "🛡️ Vous protégez la flamme : la tempête est repoussée ! · +{xp} XP · 🪙 +{coins}"
+  n_thief_caught: "🦝 Vous avez trouvé le voleur : {n}% de pétrole récupéré ! · +{xp} XP · 🪙 +{coins}"
   n_dry: "🪵 Vous aidez à sécher le bois ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Vous aidez à sécher le bois : il est sec ! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Petit bois sec acheté (🪙 {cost}) : le bois est sec ! · +{xp} XP · 🪙 {total} restants"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
-  n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
+  n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, pétrole à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_caravan_relit: "🐪 Vous contribuez {n} : la balise est rallumée à {fuel}%, niveau {level} ! · +{xp} XP · 🪙 {total} restants"
   n_gift_new: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), nouveau dans votre album ! +{xp} XP"
-  n_gift_dupe: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), un doublon. +{xp} XP"
+  n_gift_dupe: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), un double. +{xp} XP"
   event_gift: "🎁 {name} a trouvé un autocollant : **{sticker}** ({rarity})."
-  event_denied: Seuls les Intendants peuvent démarrer ou terminer un événement.
+  event_denied: Seuls les intendants peuvent démarrer ou terminer un événement.
   event_started: 'L''événement a commencé : il est dans le message du jeu et sur la page.'
-  event_ended: L'événement est terminé. S'il s'agissait d'une caravane, ses pièces sont rendues lors de la prochaine vérification (dans les 5 minutes).
+  event_ended: L'événement est terminé. S'il s'agissait d'une caravane, ses pièces sont remboursées lors de la vérification suivante (dans les 5 minutes).
   event_busy: 'Un événement est déjà en cours : terminez-le d''abord.'
   event_cold: 'La balise est froide : seule une caravane de ravitaillement vient vers une balise froide.'
-  event_none: Aucun événement n'est en cours.
+  event_none: Aucun événement en cours.
   theme_now: Le thème de la lanterne est **{theme}**.
-  theme_set: 'Thème défini : **{theme}**. Le message du jeu changera dans un instant.'
-  theme_auto_note: 'Automatique : Noël et le Nouvel An suivent les dates de saison du site, Classique le reste de l''année.'
-  theme_fixed_note: 'Choisi par un Intendant : il reste jusqu''à ce que quelqu''un choisisse un autre thème, ou Automatique.'
+  theme_set: 'Thème défini : **{theme}**. Le message du jeu change dans un instant.'
+  theme_auto_note: 'Automatique : Noël et le Nouvel An suivent les dates saisonnières du site, Classique le reste de l''année.'
+  theme_fixed_note: 'Choisi par un intendant : il reste jusqu''à ce que quelqu''un choisisse un autre thème, ou Automatique.'
   theme_auto: Automatique
   theme_classic: Classique
   theme_christmas: Noël
   theme_newyear: Nouvel An
-  wipe_ask_all: Réinitialiser Garder la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cela ne peut pas être annulé. Le message du jeu reste où il est.
-  wipe_ask_beacon: Réinitialiser la balise ? Elle revient au niveau 1 et à froid. Les joueurs gardent leurs niveaux, leur XP et leurs autocollants. Cela ne peut pas être annulé.
+  wipe_ask_all: Réinitialiser Gardez la lanterne allumée pour tout le monde ? La balise revient au niveau 1 et à l'état froid, et le niveau, l'XP et les autocollants de chaque joueur sont effacés. Cela ne peut pas être annulé. Le message du jeu reste à sa place.
+  wipe_ask_beacon: Réinitialiser la balise ? Elle revient au niveau 1 et à l'état froid. Les joueurs gardent leurs niveaux, XP et autocollants. Cela ne peut pas être annulé.
   wipe_ask_xp: Réinitialiser le niveau et l'XP de chaque joueur ? Tout le monde revient au niveau 1. Leurs autocollants et la balise restent. Cela ne peut pas être annulé.
-  wipe_ask_stickers: Effacer les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, leur XP et la balise restent. Cela ne peut pas être annulé.
-  btn_wipe: Tout réinitialiser
+  wipe_ask_stickers: Réinitialiser les autocollants de chaque joueur ? Chaque album est vidé. Leurs niveaux, XP et la balise restent. Cela ne peut pas être annulé.
+  btn_wipe: Réinitialiser tout
   btn_wipe_beacon: Réinitialiser la balise
-  btn_wipe_xp: Réinitialiser les niveaux et l'XP
-  btn_wipe_stickers: Effacer les autocollants
-  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise redémarre à froid.
-  wiped_beacon: 'La balise a été réinitialisée : retour au niveau 1 et à froid. Les joueurs gardent leurs niveaux, leur XP et leurs autocollants.'
-  wiped_xp: "{players} niveaux et XP de joueurs ont été réinitialisés. Leurs autocollants et la balise restent."
-  wiped_stickers: "{players} albums de joueurs ont été effacés. Leurs niveaux, leur XP et la balise restent."
+  btn_wipe_xp: Réinitialiser niveaux et XP
+  btn_wipe_stickers: Réinitialiser autocollants
+  wiped: Réinitialisé. Les albums de {players} joueurs ont été effacés, et la balise recommence à partir de froid.
+  wiped_beacon: 'La balise a été réinitialisée : retour au niveau 1 et à froid. Les joueurs gardent leurs niveaux, XP et autocollants.'
+  wiped_xp: Réinitialisé les niveaux et XP de {players} joueurs. Leurs autocollants et la balise restent.
+  wiped_stickers: Réinitialisé les autocollants de {players} joueurs. Leurs niveaux, XP et la balise restent.
   post_failed: Le bot n'a pas pu publier ici. Il a besoin de Voir le canal, Envoyer des messages, Intégrer des liens et Lire l'historique des messages (et Gérer les messages pour l'épingler).
 bot_caravan:
   server_only: "⚠️ Utilisez /caravan dans le serveur Discord de votre alliance ou le serveur NAP."
