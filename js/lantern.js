@@ -395,7 +395,7 @@ function drawProfile() {
   const me = d.me;
   const name = me.name || stored('auth-username') || '?';
   $('ln-me-name').textContent = name;
-  $('ln-me-rank').textContent = me.titleName || t(`title_${me.title || 'kindling'}`);
+  $('ln-me-rank').textContent = me.titleName || '';
   const img = $('ln-avatar');
   const url = avatar();
   if (url && img.getAttribute('src') !== url) {
@@ -754,8 +754,8 @@ async function giveGoal(btn) {
   if (out.reached) flare();
 }
 
-/** A title's name: the server's (in the player's language), else the page's own. */
-const titleName = (x) => x?.name || t(`title_${x?.id || 'kindling'}`);
+/** A title's name: the server's (in the player's language). */
+const titleName = (x) => x?.name || x?.id || '';
 
 /** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
 function drawTitles() {

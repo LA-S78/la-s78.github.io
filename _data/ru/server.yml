@@ -452,12 +452,6 @@ bot_lantern:
   profile_shiny: Блестящие
   profile_place: 'Место #{place} из {of} в WLO по XP'
   profile_unplaced: Подбросьте топлива в маяк, чтобы попасть в рейтинг WLO
-  profile_title_kindling: Растопка
-  profile_title_ember_tender: Хранитель углей
-  profile_title_torchbearer: Факелоносец
-  profile_title_flamekeeper: Хранитель пламени
-  profile_title_beacon_warden: Страж маяка
-  profile_title_lantern_keeper: Хранитель фонаря
   wlo_only: "«Поддерживай огонь в фонаре» проводится на Discord-сервере WLO."
   not_ready: Фонарь еще не настроен на этом сайте.
   failed: Что-то пошло не так с маяком. Попробуйте снова чуть позже.
@@ -557,16 +551,6 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** активирован: XP ×{mult} до {when}. Осталось 🪙 {coins}."
   shop_active: Ваш бустер активен (XP ×{mult} до {when}). Купите другой, когда закончится.
   shop_poor_buy: "{name} стоит **{cost} 🪙**, у вас **{coins} 🪙**."
-  title_night_watch: Ночной дозор
-  title_ash_walker: Идущий по пеплу
-  title_oil_merchant: Нефтяной магнат
-  title_cinder_saint: Святой углей
-  title_eternal_flame: Вечное пламя
-  title_lamplighter: Фонарщик
-  title_tireless: Неутомимый кочегар
-  title_collector: Коллекционер
-  title_shiny_hunter: Охотник за блеском
-  title_hearth_friend: Друг Очага
   shop_title_titles: "🏷️ Титулы"
   shop_titles_help: Титул отображается в профиле и рейтингах. Некоторые даются за уровень, другие покупаются за монеты.
   shop_titles_worn: "**Вы носите:** {title}"
@@ -589,14 +573,6 @@ bot_lantern:
   shop_title_bought_now: "🏷️ **{name}** теперь ваш, вы носите его. Осталось 🪙 {coins}."
   shop_title_poor: "{name} стоит **{cost} 🪙**, у вас **{coins} 🪙**."
   shop_title_locked: Вы еще не получили **{name}**.
-  title_wayfarer: Странник
-  title_wick_trimmer: Обрезчик фитиля
-  title_smoke_reader: Читающий дым
-  title_moth_friend: Друг мотыльков
-  title_night_trader: Ночной торговец
-  title_spark_chaser: Ловец искр
-  title_frost_lantern: Ледяной фонарь
-  title_ash_poet: Пепельный поэт
   shop_title_trader_line: "✅ {name} · от Странствующего торговца"
   shop_title_trader: "🧳 Странствующий торговец"
   trader_help: Новый товар каждый понедельник (UTC); остается до {when}.

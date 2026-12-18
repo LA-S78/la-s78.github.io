@@ -2165,12 +2165,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Ранг #{place} из {of} в WLO по опыту'
   place_none: Подпитывайте маяк, чтобы присоединиться к рейтингу WLO
-  title_kindling: Лучина
-  title_ember_tender: Хранитель углей
-  title_torchbearer: Факелоносец
-  title_flamekeeper: Хранитель пламени
-  title_beacon_warden: Смотритель маяка
-  title_lantern_keeper: Хранитель фонаря
   missing: "???"
   rarity_common: Обычная
   rarity_uncommon: Необычная

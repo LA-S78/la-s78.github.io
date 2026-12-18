@@ -449,12 +449,6 @@ bot_lantern:
   profile_shiny: Shiny
   profile_place: 'Puesto #{place} de {of} en WLO por XP'
   profile_unplaced: Alimenta la baliza para unirte al ranking de WLO
-  profile_title_kindling: Yesca
-  profile_title_ember_tender: Cuidador de brasas
-  profile_title_torchbearer: Portador de antorcha
-  profile_title_flamekeeper: Guardián de la llama
-  profile_title_beacon_warden: Celador de la baliza
-  profile_title_lantern_keeper: Guardia de la linterna
   wlo_only: Mantén la Linterna Encendida se juega en el servidor de Discord de WLO.
   not_ready: La linterna aún no está configurada en este sitio.
   failed: Algo salió mal con la baliza. Inténtalo de nuevo en un momento.
@@ -554,16 +548,6 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** está encendido: XP ×{mult} hasta {when}. Quedan 🪙 {coins}."
   shop_active: Tu potenciador sigue ardiendo (XP ×{mult} hasta {when}). Compra otro cuando termine.
   shop_poor_buy: "{name} cuesta **{cost} 🪙**, y tienes **{coins} 🪙**."
-  title_night_watch: Guardia nocturna
-  title_ash_walker: Caminante de ceniza
-  title_oil_merchant: Mercader de aceite
-  title_cinder_saint: Santo de las brasas
-  title_eternal_flame: Llama eterna
-  title_lamplighter: Encendedor
-  title_tireless: Alimentador incansable
-  title_collector: Coleccionista
-  title_shiny_hunter: Cazador de Shiny
-  title_hearth_friend: Amigo del Hogar
   shop_title_titles: "🏷️ Títulos"
   shop_titles_help: Tu título aparece bajo tu nombre en tu tarjeta de perfil y junto a él en las tablas de clasificación.
   shop_titles_worn: "**Llevas:** {title}"
@@ -586,14 +570,6 @@ bot_lantern:
   shop_title_bought_now: "🏷️ **{name}** es tuyo, y lo llevas ahora. Quedan 🪙 {coins}."
   shop_title_poor: "{name} cuesta **{cost} 🪙**, y tienes **{coins} 🪙**."
   shop_title_locked: Aún no has ganado **{name}**.
-  title_wayfarer: Viajero
-  title_wick_trimmer: Recortador de mechas
-  title_smoke_reader: Lector de humo
-  title_moth_friend: Amigo de las polillas
-  title_night_trader: Comerciante nocturno
-  title_spark_chaser: Cazador de chispas
-  title_frost_lantern: Linterna de escarcha
-  title_ash_poet: Poeta de ceniza
   shop_title_trader_line: "✅ {name} · del Comerciante Errante"
   shop_title_trader: "🧳 El Comerciante Errante"
   trader_help: Nuevas mercancías cada lunes (UTC); las de esta semana se quedan hasta {when}.

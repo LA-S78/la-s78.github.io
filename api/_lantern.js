@@ -488,16 +488,74 @@ export async function currentStickers({ env = process.env } = {}) {
 
 /**
  * The title a player's level earns (owner's idea from the tree bot's "Arborist"; the profile
- * card): its string key, bot_lantern.profile_title_<key>.
+ * card): its id (string key bot_lantern.title_<id>). Renamed 2026-12-18 (the owner's sheet).
  */
 export const TITLES = [
-  [1, 'kindling'],
-  [3, 'ember_tender'],
-  [6, 'torchbearer'],
-  [10, 'flamekeeper'],
-  [15, 'beacon_warden'],
-  [20, 'lantern_keeper'],
+  [1, 'ash_sifter'],
+  [3, 'incendiary'],
+  [6, 'pyromaniac'],
+  [10, 'master_of_hearth'],
+  [15, 'pyre_keeper'],
+  [20, 'sovereign_eternal_fire'],
 ];
+
+/**
+ * Titles renamed on 2026-12-18 (the owner's sheet): a stored `title` with an old id reads as
+ * the new one (the level and earned titles, which nobody bought).
+ */
+export const RENAMED_TITLES = {
+  kindling: 'ash_sifter',
+  ember_tender: 'incendiary',
+  torchbearer: 'pyromaniac',
+  flamekeeper: 'master_of_hearth',
+  beacon_warden: 'pyre_keeper',
+  lantern_keeper: 'sovereign_eternal_fire',
+  lamplighter: 'fire_breather',
+  tireless: 'arsonist',
+  collector: 'ember_collector',
+  shiny_hunter: 'curator_cinders',
+  hearth_friend: 'kindle_kin',
+};
+export const renamedTitle = (id) => RENAMED_TITLES[id] || id || '';
+
+/**
+ * Titles once sold and retired on 2026-12-18 (the owner: "refund and remove"), with what they
+ * cost: whoever bought one gets the coins back the next time their record is read, and it's
+ * taken off them (worn: back to their level's).
+ */
+export const RETIRED_TITLES = {
+  night_watch: 100,
+  ash_walker: 150,
+  oil_merchant: 200,
+  cinder_saint: 300,
+  eternal_flame: 500,
+  wayfarer: 250,
+  wick_trimmer: 250,
+  smoke_reader: 250,
+  moth_friend: 250,
+  night_trader: 250,
+  spark_chaser: 250,
+  frost_lantern: 250,
+  ash_poet: 250,
+};
+
+// Refunds retired titles (KEYS[1] the player; ARGV: "id:cost,id:cost,…"), atomically: drops
+// them from `titles`, adds their cost to `coins`, clears `title` if one is worn. Returns the
+// coins given back.
+const REFUND_TITLES = `
+local retired = {}
+for id, cost in string.gmatch(ARGV[1], '([%w_]+):(%d+)') do retired[id] = tonumber(cost) end
+local keep, back = {}, 0
+for id in string.gmatch(redis.call('HGET', KEYS[1], 'titles') or '', '[^,]+') do
+  if retired[id] then back = back + retired[id] else table.insert(keep, id) end
+end
+local worn = redis.call('HGET', KEYS[1], 'title') or ''
+if back == 0 and not retired[worn] then return 0 end
+redis.call('HSET', KEYS[1], 'titles', table.concat(keep, ','))
+if retired[worn] then redis.call('HSET', KEYS[1], 'title', '') end
+if back > 0 then redis.call('HINCRBY', KEYS[1], 'coins', back) end
+return back`;
+
 export const titleFor = (level) =>
   TITLES.reduce((got, [from, key]) => (level >= from ? key : got), TITLES[0][1]);
 
@@ -515,6 +573,35 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     const alt = h[`a:${s.id}`];
     if (s.alt && alt != null) stickers[s.id].alt = alt === '1' ? 'shown' : 'hidden';
   }
+  // Titles retired 2026-12-18: refunded once, then read as they are now
+  const hasRetired = (id) => Object.hasOwn(RETIRED_TITLES, id);
+  if (
+    String(h.titles || '')
+      .split(',')
+      .some(hasRetired) ||
+    hasRetired(h.title || '')
+  ) {
+    const [back] = await store(
+      [
+        [
+          'EVAL',
+          REFUND_TITLES,
+          1,
+          keys(env, uid).player,
+          Object.entries(RETIRED_TITLES)
+            .map(([id, cost]) => `${id}:${cost}`)
+            .join(','),
+        ],
+      ],
+      { env },
+    );
+    h.coins = (Number(h.coins) || 0) + (Number(back) || 0);
+    h.titles = String(h.titles || '')
+      .split(',')
+      .filter((id) => id && !hasRetired(id))
+      .join(',');
+    if (hasRetired(h.title || '')) h.title = '';
+  }
   const xp = Number(h.xp) || 0;
   return {
     xp,
@@ -531,7 +618,7 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     given: Number(h.given) || 0,
     boost: boostOf(h),
     // Titles (api/_lantern_titles.js): the one worn ('' = their level's) and those bought
-    title: h.title || '',
+    title: renamedTitle(h.title),
     titles: String(h.titles || '')
       .split(',')
       .filter(Boolean),

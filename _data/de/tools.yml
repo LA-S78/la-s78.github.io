@@ -2146,12 +2146,6 @@ lantern:
   stat_of: "{n}/{all}"
   place: 'Rang #{place} von {of} in WLO nach XP'
   place_none: Lege nach, um in WLOs Ranking zu erscheinen
-  title_kindling: Anzündholz
-  title_ember_tender: Glutwärter
-  title_torchbearer: Fackelträger
-  title_flamekeeper: Flammenwächter
-  title_beacon_warden: Leuchtfeuerwächter
-  title_lantern_keeper: Laternenhüter
   missing: "???"
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
