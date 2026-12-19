@@ -109,6 +109,19 @@
         return `<tr><th scope="row">${esc(L(`part_${p}`))}</th><td class="le-n">${esc(num(c))}</td><td class="le-n">${esc(duration(cpu))}</td><td class="le-n">${esc(num(calls))}</td></tr>`;
       });
       if (!rows.length) return `<p class="st-small">${esc(L('nothing_yet'))}</p>`;
+      return `${tableHtml(rows)}${outsideHtml(day)}`;
+    }
+
+    // The meter's CPU that no call's own count holds: servers starting, and work after answers
+    function outsideHtml(day) {
+      if (!day.starts) return '';
+      const inCalls = PARTS.reduce((n, p) => n + (Number(day.parts?.[p]?.[1]) || 0), 0);
+      const after = Math.max(0, (Number(day.cpuMs) || 0) - (Number(day.startMs) || 0) - inCalls);
+      const each = Math.round((Number(day.startMs) || 0) / day.starts);
+      return `<p class="st-small us-outside">${esc(L('outside_cpu', { starts: duration(day.startMs), n: num(day.starts), each: `${each} ms`, after: duration(after) }))}</p>`;
+    }
+
+    function tableHtml(rows) {
       return `<div class="sc-scroll le-scroll"><table class="sc-table le-table">
         <thead><tr><th scope="col">${esc(L('col_part'))}</th><th scope="col" class="le-n">${esc(L('col_commands'))}</th><th scope="col" class="le-n">${esc(L('col_cpu'))}</th><th scope="col" class="le-n">${esc(L('col_calls'))}</th></tr></thead>
         <tbody>${rows.join('')}</tbody></table></div>`;

@@ -119,7 +119,27 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
 const PICTURE =
-  /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+\/)?(frame|cover)-[a-z0-9-]+)\.webp$/;
+  /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+
+// --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
+// The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
+// every server used to make for itself before its first drawing: each sticker at the spread's
+// size (with its shadow, or as its silhouette), the book in each cover, the profile card's fixed
+// layer and the spark round's lit scene. It makes them with the same functions as here, so a
+// server lays the ready file on (images/lantern/prep/…), and only makes one itself when the
+// file isn't there (an older deployment, a sticker added since).
+export const PREP = '/images/lantern/prep';
+/** A picture's path as a prepared file's name: looks/blue/cover-fire.webp -> looks-blue-cover-fire. */
+export const prepName = (path) =>
+  String(path)
+    .replace(/^\/images\/lantern\//, '')
+    .replace(/\.webp$/, '')
+    .replace(/\//g, '-');
+/** A sticker's prepared layer (`owned`: in colour with its shadow; else its silhouette). */
+export const prepSticker = (id, owned, alt = false, achieve = false) =>
+  `${PREP}/${achieve ? 'a' : 's'}/${id}${alt ? '-alt' : ''}-${owned ? 'lift' : 'ink'}.png`;
+/** The book in a cover ('' the plain one), at the spread's size. */
+export const prepBook = (cover = '') => `${PREP}/book/${cover ? prepName(cover) : 'plain'}.png`;
 
 const LIVE = 'https://la-s78.app';
 
@@ -142,7 +162,7 @@ async function fetchPicture(site, path) {
 // The pictures' bytes as fetched, kept for this server copy (they rarely change)
 const fetched = new Map();
 /** A picture's bytes (WebP), or null if unreadable; failures aren't kept. */
-async function pictureBytes(site, path) {
+export async function pictureBytes(site, path) {
   const key = `${site}${path}`;
   if (fetched.has(key)) return fetched.get(key);
   if (!PICTURE.test(path)) return null;
@@ -155,6 +175,12 @@ async function pictureBytes(site, path) {
   return bytes;
 }
 
+/** A picture's bytes as a PNG data URL resvg can read, at most `width` wide. */
+export async function pictureData(bytes, width) {
+  const png = await sharp(bytes).resize({ width, withoutEnlargement: true }).png().toBuffer();
+  return `data:image/png;base64,${png.toString('base64')}`;
+}
+
 /** One of the game's own pictures (the site's), at most `width` wide; null if unreadable. */
 export async function picture(site, path, width) {
   const key = `${site}${path}@${width}`;
@@ -162,8 +188,7 @@ export async function picture(site, path, width) {
   try {
     const bytes = await pictureBytes(site, path);
     if (!bytes) return null;
-    const png = await sharp(bytes).resize({ width, withoutEnlargement: true }).png().toBuffer();
-    const data = `data:image/png;base64,${png.toString('base64')}`;
+    const data = await pictureData(bytes, width);
     pictures.set(key, data);
     return data;
   } catch (err) {
@@ -211,16 +236,21 @@ function tinted({ data, info }, colour, opacity) {
 /** The open book at the spread's size, as raw pixels (null without its picture). */
 const bookBase = (site, cover = '') =>
   once(`${site}|book|${cover}`, async () => {
+    const ready = await pictureBytes(site, prepBook(cover));
+    if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     // Its cover (api/_lantern_looks.js: the same shape as the plain book), or the plain one
     const bytes = await pictureBytes(site, cover || '/images/lantern/book.webp');
     if (!bytes) throw new Error('no book');
-    const { data, info } = await sharp(bytes)
-      .resize(WIDTH, HEIGHT, { fit: 'fill' })
-      .ensureAlpha()
-      .raw()
-      .toBuffer({ resolveWithObject: true });
-    return { data, info };
+    return makeBook(bytes);
   });
+
+/** The book (or a cover) at the spread's size, as raw pixels (the build saves it as PNG). */
+export const makeBook = (bytes) =>
+  sharp(bytes)
+    .resize(WIDTH, HEIGHT, { fit: 'fill' })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
 
 /**
  * A sticker's picture ready to lay on: `owned` in colour over its soft shadow (as the old
@@ -231,6 +261,8 @@ const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
   once(
     `${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? '|alt' : ''}${achieve ? '|ach' : ''}`,
     async () => {
+      const ready = await pictureBytes(site, prepSticker(id, owned, alt, achieve));
+      if (ready) return { input: ready, pad: owned ? PAD : 0 };
       const bytes = await pictureBytes(
         site,
         achieve
@@ -238,41 +270,44 @@ const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
           : `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
       );
       if (!bytes) throw new Error('no picture');
-      const art = await sharp(bytes)
-        .resize(BOX, BOX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-        .ensureAlpha()
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const raw = { width: BOX, height: BOX, channels: 4 };
-      if (!owned) {
-        const input = await sharp(tinted(art, '#5a3d1f', 0.42), { raw })
-          .png()
-          .toBuffer();
-        return { input, pad: 0 };
-      }
-      const spread = await sharp(tinted(art, '#241508', 0.35), { raw })
-        .extend({
-          top: PAD + SHADOW.dy,
-          bottom: PAD - SHADOW.dy,
-          left: PAD,
-          right: PAD,
-          background: { r: 0, g: 0, b: 0, alpha: 0 },
-        })
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      const shadow = await sharp(spread.data, { raw: spread.info })
-        .blur(SHADOW.sigma)
-        .png()
-        .toBuffer();
-      const input = await sharp(shadow)
-        .composite([
-          { input: await sharp(art.data, { raw }).png().toBuffer(), left: PAD, top: PAD },
-        ])
-        .png()
-        .toBuffer();
-      return { input, pad: PAD };
+      return makeSticker(bytes, owned);
     },
   );
+
+/**
+ * A sticker's layer from its picture: `owned` in colour over its soft shadow ({ input: PNG,
+ * pad: PAD }), else its ink silhouette ({ input, pad: 0 }). The build saves `input` as is.
+ */
+export async function makeSticker(bytes, owned) {
+  const art = await sharp(bytes)
+    .resize(BOX, BOX, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const raw = { width: BOX, height: BOX, channels: 4 };
+  if (!owned) {
+    const input = await sharp(tinted(art, '#5a3d1f', 0.42), { raw })
+      .png()
+      .toBuffer();
+    return { input, pad: 0 };
+  }
+  const spread = await sharp(tinted(art, '#241508', 0.35), { raw })
+    .extend({
+      top: PAD + SHADOW.dy,
+      bottom: PAD - SHADOW.dy,
+      left: PAD,
+      right: PAD,
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  const shadow = await sharp(spread.data, { raw: spread.info }).blur(SHADOW.sigma).png().toBuffer();
+  const input = await sharp(shadow)
+    .composite([{ input: await sharp(art.data, { raw }).png().toBuffer(), left: PAD, top: PAD }])
+    .png()
+    .toBuffer();
+  return { input, pad: PAD };
+}
 
 // Finished spreads (WebP), the last few, by everything they show
 const drawnSpreads = new Map();

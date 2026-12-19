@@ -9,6 +9,9 @@
 //   cpuMs     this server's CPU time (the whole process, start-up included), as Vercel's
 //             "Active CPU" counts it, roughly: Vercel also counts work the site can't see
 //   calls     function calls (each request to one of the api/ functions)
+//   startMs   CPU spent starting servers (loading the code before their first call), and
+//   starts    how many servers started; the rest of cpuMs outside the parts' calls is work
+//             done after answering (pictures, Ably, saving) and between calls
 // and the same per part of the site (`parts`: which function, and inside it which feature;
 // a part's CPU is measured per call, so calls running at once can count some twice).
 //
@@ -33,10 +36,11 @@ const DAY_MS = 24 * 3600 * 1000;
 
 const where = new AsyncLocalStorage();
 const server = randomBytes(4).toString('hex');
-let tally = null; // { day, commands, cpuMs, calls, parts: { part: [commands, cpuMs, calls] } }
+let tally = null; // { day, commands, cpuMs, calls, startMs, starts, parts: { part: [commands, cpuMs, calls] } }
 let finished = []; // earlier days' tallies not yet saved
 let cpuSeen = { user: 0, system: 0 }; // the process's CPU already counted (from its start)
 let savedAt = 0;
+let started = false; // this server's start-up counted
 let saving = false;
 const expirySet = new Set(); // days whose hash expiry this server has set
 
@@ -54,7 +58,7 @@ function today(now = Date.now()) {
   const day = dayOf(now);
   if (tally?.day !== day) {
     if (tally) finished.push(tally);
-    tally = { day, commands: 0, cpuMs: 0, calls: 0, parts: {} };
+    tally = { day, commands: 0, cpuMs: 0, calls: 0, startMs: 0, starts: 0, parts: {} };
   }
   return tally;
 }
@@ -89,6 +93,13 @@ export function withUsage(part, handler) {
   return async function counted(req, res) {
     const ctx = { part };
     const c0 = process.cpuUsage();
+    if (!started) {
+      // Everything before the first call is the server starting (loading the code)
+      started = true;
+      const t = today();
+      t.startMs += (c0.user + c0.system) / 1000;
+      t.starts += 1;
+    }
     return where.run(ctx, async () => {
       try {
         return await handler(req, res);
@@ -128,6 +139,8 @@ export function saveCommands({ env = process.env } = {}) {
         commands: t.commands,
         cpuMs: Math.round(t.cpuMs),
         calls: t.calls,
+        startMs: Math.round(t.startMs || 0),
+        starts: t.starts || 0,
         parts,
       }),
     ]);
@@ -175,6 +188,7 @@ export function forgetUsage() {
   savedAt = 0;
   saving = false;
   expirySet.clear();
+  started = false;
 }
 
 // --- Reading it back (Stewards) ---
@@ -199,7 +213,7 @@ export function cycleDays(startDay, now = Date.now()) {
 
 /** One day's hash summed: totals and parts, overall and for each site. */
 function sumDay(raw) {
-  const out = { commands: 0, cpuMs: 0, calls: 0, parts: {}, sites: {} };
+  const out = { commands: 0, cpuMs: 0, calls: 0, startMs: 0, starts: 0, parts: {}, sites: {} };
   const list = Array.isArray(raw)
     ? raw.filter((_, i) => i % 2 === 0).map((k, i) => [k, raw[i * 2 + 1]])
     : Object.entries(raw || {});
@@ -216,6 +230,8 @@ function sumDay(raw) {
       out[k] += num(v[k]);
       s[k] += num(v[k]);
     }
+    out.startMs += num(v.startMs);
+    out.starts += num(v.starts);
     for (const [p, arr] of Object.entries(v.parts || {})) {
       const o = (out.parts[p] ||= [0, 0, 0]);
       for (let i = 0; i < 3; i++) o[i] += num(arr?.[i]);
