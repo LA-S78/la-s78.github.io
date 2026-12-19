@@ -96,10 +96,11 @@ export const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
 /**
  * A roll's chance of each rarity (%), shared by that rarity's stickers (owner, 2026-12-19:
  * scarcer at the top now stickers come more often; was 50/25/15/7/3). With today's bands
- * (api/_lantern_rarity.js) a common is about 2.3% a roll, a relic 0.1%: duplicates outnumber
- * new stickers after ~45 finds, 80% of the album takes ~290, a relic of any kind ~1 in 100.
+ * (api/_lantern_rarity.js) a common is about 2.3% a roll, a relic 0.2%: duplicates outnumber
+ * new stickers after ~45 finds, 80% of the album takes ~260, the whole album ~1,400, a relic
+ * of any kind ~1 in 50.
  */
-const RARITY_WEIGHT = { common: 55, uncommon: 27, rare: 12, epic: 5, relic: 1 };
+const RARITY_WEIGHT = { common: 55, uncommon: 26, rare: 12, epic: 5, relic: 2 };
 const RARITY_XP = { common: 10, uncommon: 20, rare: 35, epic: 70, relic: 165 };
 export const STOKE_FUEL = 12;
 export const RELIGHT_FUEL = 40;
