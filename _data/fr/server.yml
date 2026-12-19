@@ -531,7 +531,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 pour le niveau suivant"
   shop_maxed: Au niveau maximum.
   shop_title_market: "🏮 Le Marché des Braises"
-  shop_market_help: Un booster multiplie l'XP que vous obtenez grâce aux ravitaillements, rallumages et autocollants (réclamés ou relancés). Un à la fois.
   booster_kindle: Allumage
   booster_blaze: Brasier
   booster_longburn: Longue combustion

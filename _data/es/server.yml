@@ -531,7 +531,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 para el siguiente nivel"
   shop_maxed: En el nivel máximo.
   shop_title_market: "🏮 El Mercado de Brasas"
-  shop_market_help: Un potenciador multiplica la XP que obtienes por alimentaciones, reencendidos y pegatinas (reclamadas o relanzadas). Solo uno a la vez.
   booster_kindle: Encender
   booster_blaze: Llamarada
   booster_longburn: Larga duración

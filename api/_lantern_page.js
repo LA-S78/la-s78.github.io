@@ -54,6 +54,7 @@ import {
   readBeacon,
   readPlayer,
   REROLL_COST,
+  rerollOn,
   BURN_VALUE,
   ALT_COST,
   reroll,
@@ -103,7 +104,7 @@ const shopView = (given, goal, me, now) => ({
   max: HEARTH_MAX,
   gifts: GIFTS,
   boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
-  rerollCost: REROLL_COST,
+  rerollCost: rerollOn() ? REROLL_COST : null,
   burnValue: BURN_VALUE,
   altCost: ALT_COST,
   trader: {

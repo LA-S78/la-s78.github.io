@@ -98,6 +98,7 @@ import {
   dropRarity,
   spares,
   REROLL_COST,
+  rerollOn,
   BURN_VALUE,
   burn,
   burnValue,
@@ -782,7 +783,10 @@ function rerollChoice(p, stickers) {
   // Alt art (owner, 2026-12-18): the stickers with alt art the player has
   const alts = stickers.filter((s) => s.alt && p.stickers[s.id]);
   if (!all.length && !alts.length) {
-    return { content: say('bot_lantern.spares_none'), components: [] };
+    return {
+      content: say(rerollOn() ? 'bot_lantern.spares_none' : 'bot_lantern.spares_none_burn'),
+      components: [],
+    };
   }
   // Only a spare of its kind (the last plain copy and the last Shiny are kept)
   const kinds = (list) =>
@@ -790,7 +794,7 @@ function rerollChoice(p, stickers) {
       ...(d.spare.plain ? [{ d, shiny: false }] : []),
       ...(d.spare.shiny ? [{ d, shiny: true }] : []),
     ]);
-  const dupes = all.filter((d) => d.reroll);
+  const dupes = rerollOn() ? all.filter((d) => d.reroll) : [];
   const choices = kinds(dupes.filter((d) => d.cost <= p.coins));
   const label = ({ d, shiny }) =>
     (shiny ? `🌟 ${d.sticker.name} ×${d.shiny}` : `${d.sticker.name} ×${d.plain}`).slice(0, 100);
@@ -808,7 +812,7 @@ function rerollChoice(p, stickers) {
     text.push(say('bot_lantern.reroll_poor', { cost, coins: p.coins }));
   }
   if (all.length) text.push(say('bot_lantern.burn_pick', { values }));
-  else text.push(say('bot_lantern.spares_none'));
+  else text.push(say(rerollOn() ? 'bot_lantern.spares_none' : 'bot_lantern.spares_none_burn'));
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
@@ -1188,7 +1192,7 @@ async function shopView(uid, { note = '' } = {}) {
       '',
     );
   }
-  const marketLines = [say('bot_lantern.shop_market_help'), ''];
+  const marketLines = [say('bot_lantern.shop_market_help2'), ''];
   for (const b of BOOSTERS) {
     marketLines.push(
       say('bot_lantern.shop_booster_line', {

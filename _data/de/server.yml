@@ -531,7 +531,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 bis zum nächsten Level"
   shop_maxed: Auf dem höchsten Level.
   shop_title_market: "🏮 Der Ember-Markt"
-  shop_market_help: Ein Booster vervielfacht die XP, die du durch Nachlegen, Wiederanzünden und Sticker (beansprucht oder neu gewürfelt) erhältst. Immer nur einer aktiv.
   booster_kindle: Anzünden
   booster_blaze: Lodern
   booster_longburn: Langzeitbrand

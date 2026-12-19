@@ -534,7 +534,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 до наступного рівня"
   shop_maxed: Максимальний рівень.
   shop_title_market: "🏮 Ринок Вугілля"
-  shop_market_help: Підсилювач множить XP, яку ви отримуєте від розпалювань, повторних розпалювань та наклейок. Один за раз.
   booster_kindle: Розпал
   booster_blaze: Полум'я
   booster_longburn: Довге горіння

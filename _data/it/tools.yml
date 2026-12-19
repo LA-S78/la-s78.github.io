@@ -2330,7 +2330,6 @@ lantern:
   hearth_maxed: "{name} è già al livello massimo."
   no_coins: Non hai monete da dare. Alimenta il faro e cattura scintille per guadagnarne un po'.
   market_title: Il Mercato delle Braci
-  market_note: Un booster moltiplica gli XP che ottieni da alimentazioni, riaccensioni e adesivi (reclamati o ricalcolati). Uno alla volta.
   booster_kindle: Accendi
   booster_blaze: Vampa
   booster_longburn: Lunga combustione
