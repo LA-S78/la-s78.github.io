@@ -1955,18 +1955,18 @@ sticker_new:
   error_login: Connectez-vous à nouveau, puis réessayez.
   error_failed: Une erreur est survenue. Réessayez.
 lantern_engage:
-  title: Engagement Lanterne
+  title: Engagement lanterne
   loading: Chargement…
   failed: 'Les chiffres d''engagement n''ont pas pu être chargés : {error}'
-  help: Ce que les joueurs font dans Garder la Lanterne Allumée, sur le site web, dans l'Activité Discord et sur Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
+  help: Ce que les joueurs font dans « Gardez la lanterne allumée », sur le site, dans l'Activité Discord et dans Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
   range: Période
   range_days: "{n} derniers jours"
   reload: Actualiser
   state_on: 'Comptage : les actions des joueurs sont actuellement comptabilisées.'
   state_off: 'En pause : rien n''est comptabilisé. Les données précédentes sont conservées.'
-  pause: Mettre en pause
+  pause: Pause
   resume: Reprendre le comptage
-  players_all: Joueurs différents, {n} derniers jours
+  players_all: Joueurs uniques, {n} derniers jours
   via_web: Site web
   via_activity: Activité
   via_discord: Discord
@@ -1974,13 +1974,14 @@ lantern_engage:
   col_action: Action
   event_open: Page ouverte
   event_stoke: Alimentations
-  event_claim: Stickers réclamés
-  event_late: Réclamation trop tardive
-  event_claim_time: Temps de réclamation moyen
+  event_claim: Stickers récupérés
+  event_late: Récupération trop tardive
+  event_claim_time: Temps moyen de récupération
   event_catch: Étincelles attrapées
   event_album: Album ou profil ouvert
   event_reroll: Relances
   event_burn: Brûlages
+  event_merge: Fusions
   event_alt: Art alternatif
   event_shop: Boutique ouverte
   event_give: Cadeaux au Foyer
@@ -1988,7 +1989,7 @@ lantern_engage:
   event_share: Albums ou profils partagés
   event_stats: Classements ouverts
   event_refresh: Message actualisé
-  event_event: Aide aux événements (boucliers, recherches)
+  event_event: Événements aidés (boucliers, recherches)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Heures de pointe (UTC) : {hours}'
@@ -1996,7 +1997,7 @@ lantern_engage:
   days_title: Joueurs par jour
   col_day: Jour (UTC)
   col_players: Joueurs
-  note: 'Les nombres de joueurs sont des estimations du nombre de personnes uniques ayant joué : aucun identifiant ni nom n''est conservé, seulement des totaux. Un joueur utilisant deux endroits compte une fois dans « Joueurs » et une fois pour chaque endroit. Les vérifications automatiques de la page ne sont pas comptées, seulement les actions des joueurs ; l''album et la boutique sur la page étant toujours affichés, ils ne sont comptés que sur Discord.'
+  note: 'Les nombres de joueurs sont des estimations de personnes distinctes : aucun identifiant ni nom n''est conservé, seulement des totaux. Un joueur utilisant deux endroits compte une fois dans « Joueurs » et une fois par endroit. Les vérifications automatiques ne sont pas comptées, seules les actions des joueurs le sont ; l''album et la boutique étant toujours affichés sur la page, ils ne sont comptés que sur Discord.'
 usage_card:
   title: Utilisation du plan gratuit
   loading: Chargement…
