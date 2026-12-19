@@ -341,7 +341,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    `lantern-title`).
    **Achievements (owner, 2026-12-19):** a sticker for each level title (`ACHIEVEMENTS`,
    `images/lantern/achievements/<id>.webp`), held from its level, on the album's last leaf (the
-   page's `#ln-achieve`, Discord's last spread); no Shiny, not in the album's count.
+   page's `#ln-achieve`, Discord's last spreads); no Shiny, not in the album's count. Four earned
+   titles have one too (Fire Breather, Arsonist, Ember-Collector, Curator of Cinders: `earned`,
+   held while the title is, `achievementList` in `api/_lantern_titles.js`), shown with how far
+   along a player is; Stewards see them all on Sticker art's Achievements switch.
    **Flame colours (owner, 2026-12-18; cosmetics, step 3):** blue, green, violet, white and
    black for coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`; the scenes in

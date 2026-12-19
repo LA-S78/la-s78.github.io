@@ -14,6 +14,10 @@
  * (/api/dashboard?lantern=1: `image`, `shinyFx`, `raw`), and a picture that doesn't load shows
  * with a warning.
  *
+ * A toggle switches to the achievements (owner, 2026-12-19: "a way to see them on the stewards
+ * tool? Maybe an achievements toggle?"): the same table from the game's `achievements`, their
+ * pictures in images/lantern/achievements/ (raw/ for the originals), never a Shiny.
+ *
  *   StickerCheck.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
  *
  * Strings: the page's `sticker_check` section (_data/<lang>/tools.yml).
@@ -23,48 +27,72 @@
   const esc = (v) => window.escapeHtml(v);
   const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
   const DIR = '/images/lantern/stickers/';
+  const ACH_DIR = '/images/lantern/achievements/';
   const FILTERS = ['all', 'complete', 'needs_raw', 'needs_shiny', 'missing'];
+  const VIEWS = ['stickers', 'achievements'];
 
   /** The three pictures of a sticker, and whether each should be there. */
-  const pictures = (s) => [
-    { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
-    { kind: 'regular', src: `${DIR}${s.id}.webp`, there: s.image !== false },
-    { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) },
-  ];
+  const pictures = (s) =>
+    s.achieve
+      ? [
+          { kind: 'raw', src: `${ACH_DIR}raw/${s.id}.webp`, there: true },
+          { kind: 'regular', src: `${ACH_DIR}${s.id}.webp`, there: true },
+          { kind: 'shiny', none: true },
+        ]
+      : [
+          { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
+          { kind: 'regular', src: `${DIR}${s.id}.webp`, there: s.image !== false },
+          { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) },
+        ];
   const needsRaw = (s) => s.raw === false;
   const needsShiny = (s) => s.image !== false && !s.shinyFx;
   /** missing (no picture yet) | complete | needs_raw | needs_shiny | needs_both */
   const stateOf = (s) =>
-    s.image === false
-      ? 'missing'
-      : needsRaw(s) && needsShiny(s)
-        ? 'needs_both'
-        : needsRaw(s)
-          ? 'needs_raw'
-          : needsShiny(s)
-            ? 'needs_shiny'
-            : 'complete';
+    s.achieve
+      ? 'complete'
+      : s.image === false
+        ? 'missing'
+        : needsRaw(s) && needsShiny(s)
+          ? 'needs_both'
+          : needsRaw(s)
+            ? 'needs_raw'
+            : needsShiny(s)
+              ? 'needs_shiny'
+              : 'complete';
   /** Whether a sticker shows under a filter (a sticker needing both shows under each). */
   const inFilter = (s, f) =>
     f === 'all' ||
     (f === 'needs_raw' ? needsRaw(s) : f === 'needs_shiny' ? needsShiny(s) : stateOf(s) === f);
   const groupOf = (s) =>
-    s.guest === 'extras' ? '🎲' : s.guest === 'afar' ? '🌍' : `[${s.guest || 'WLO'}]`;
+    s.achieve
+      ? s.earned
+        ? L('ach_earned')
+        : L('ach_level', { level: s.level })
+      : s.guest === 'extras'
+        ? '🎲'
+        : s.guest === 'afar'
+          ? '🌍'
+          : `[${s.guest || 'WLO'}]`;
 
   function mount(el, { ask }) {
     let stickers = null;
+    let achievements = [];
+    let view = 'stickers';
     let error = '';
     let filter = 'all';
     let query = '';
 
     const cell = (p, name) =>
-      p.there
-        ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(name)}"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"></a>`
-        : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
+      p.none
+        ? `<span class="sc-pic is-none" title="${esc(L('no_shiny'))}">—</span>`
+        : p.there
+          ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(name)}"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"></a>`
+          : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
 
     function rows() {
       const q = query.trim().toLowerCase();
-      const shown = stickers.filter(
+      const list = view === 'achievements' ? achievements : stickers;
+      const shown = list.filter(
         (s) => inFilter(s, filter) && (!q || s.name.toLowerCase().includes(q) || s.id.includes(q)),
       );
       if (!shown.length) return `<tr><td colspan="5" class="sc-none">${esc(L('none'))}</td></tr>`;
@@ -76,7 +104,7 @@
             { complete: 'check', missing: 'cross', needs_shiny: 'sparkles' }[state] || 'warning';
           return `<tr data-id="${esc(s.id)}" class="is-${state}">
             <th scope="row"><span class="sc-name">${esc(s.name)}</span>
-              <span class="sc-meta">${esc(groupOf(s))} · ${esc(L(`rarity_${s.rarity}`))}</span></th>
+              <span class="sc-meta">${esc(groupOf(s))}${s.achieve ? '' : ` · ${esc(L(`rarity_${s.rarity}`))}`}</span></th>
             ${pictures(s)
               .map((p) => `<td>${cell(p, s.name)}</td>`)
               .join('')}
@@ -91,14 +119,22 @@
         el.innerHTML = `<h3>${ic('image')}${esc(L('title'))}</h3><p class="st-small">${esc(error || L('loading'))}</p>`;
         return;
       }
+      const list = view === 'achievements' ? achievements : stickers;
       const counts = Object.fromEntries(
-        FILTERS.map((f) => [f, stickers.filter((s) => inFilter(s, f)).length]),
+        FILTERS.map((f) => [f, list.filter((s) => inFilter(s, f)).length]),
       );
+      const sizes = { stickers: stickers.length, achievements: achievements.length };
       el.innerHTML = `
         <h3>${ic('image')}${esc(L('title'))}</h3>
         <p class="st-small">${esc(L('help'))}</p>
+        <div class="sc-views" role="group" aria-label="${esc(L('view_label'))}">
+          ${VIEWS.map(
+            (v) =>
+              `<button type="button" class="btn btn-secondary sc-view${v === view ? ' is-on' : ''}" data-view="${v}" aria-pressed="${v === view}">${esc(L(`view_${v}`))} <span class="sc-count">${sizes[v]}</span></button>`,
+          ).join('')}
+        </div>
         <div class="sc-tools">
-          <div class="sc-filters" role="group" aria-label="${esc(L('filter'))}">
+          <div class="sc-filters" role="group" aria-label="${esc(L('filter'))}"${view === 'achievements' ? ' hidden' : ''}>
             ${FILTERS.map(
               (f) =>
                 `<button type="button" class="btn btn-secondary sc-filter${f === filter ? ' is-on' : ''}" data-filter="${f}" aria-pressed="${f === filter}">${esc(L(`filter_${f}`))} <span class="sc-count">${counts[f]}</span></button>`,
@@ -142,6 +178,15 @@
     }
 
     function wire() {
+      el.querySelectorAll('.sc-view').forEach((b) =>
+        b.addEventListener('click', () => {
+          if (b.dataset.view === view) return;
+          view = b.dataset.view;
+          filter = 'all';
+          render();
+          el.querySelector(`.sc-view[data-view="${view}"]`)?.focus();
+        }),
+      );
       el.querySelectorAll('.sc-filter').forEach((b) =>
         b.addEventListener('click', () => {
           filter = b.dataset.filter;
@@ -169,6 +214,14 @@
         stickers = out.stickers
           .slice()
           .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+        // In the game's order (the level ones, then the earned titles')
+        achievements = (out.achievements || []).map((a) => ({
+          id: a.id,
+          name: a.name,
+          level: a.level,
+          earned: Boolean(a.earned),
+          achieve: true,
+        }));
       } catch (err) {
         error = L('failed', { error: err.message });
       }

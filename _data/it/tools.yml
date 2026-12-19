@@ -2222,7 +2222,6 @@ lantern:
   extras_title: Varie ed eventuali
   extras_note: 'Non giocatori, solo cose che vale la pena conservare: cadono dallo stesso fuoco e contano per il tuo album.'
   achieve_title: Obiettivi
-  achieve_note: 'Guadagnati, mai trovati: uno per ogni titolo che il tuo livello porta. Non contano per il tuo album.'
   achieve_level: Livello {level}
   achieve_locked: non ancora guadagnato
   achieve_new: "🏆 Nuovo obiettivo: {name}!"

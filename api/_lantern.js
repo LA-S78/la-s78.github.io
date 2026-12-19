@@ -524,7 +524,15 @@ export const TITLES = [
  * store, and those already there have them), one of each, no Shiny, and outside the album's
  * count (the "every sticker" titles count players' stickers only).
  */
-export const ACHIEVEMENTS = TITLES.map(([level, id]) => ({ id, level }));
+export const ACHIEVEMENTS = [
+  ...TITLES.map(([level, id]) => ({ id, level })),
+  // Earned titles with a sticker (owner, 2026-12-19): held while the title is
+  // (api/_lantern_titles.js EARNED, achievementList), so `earned` and no level
+  ...['fire_breather', 'arsonist', 'ember_collector', 'curator_cinders'].map((id) => ({
+    id,
+    earned: true,
+  })),
+];
 
 /** The achievements reached between two levels (after `from`, up to `to`). */
 export const newAchievements = (from, to) =>

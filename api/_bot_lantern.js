@@ -36,6 +36,8 @@ import { track } from './_lantern_engage.js';
 import {
   TITLE_IDS,
   TRADER_COST,
+  achieveWord,
+  achievementList,
   chooseTitle,
   titleKey,
   titleList,
@@ -92,7 +94,6 @@ import {
   startRound,
 } from './_lantern_round.js';
 import {
-  ACHIEVEMENTS,
   RARITIES,
   ROARING,
   beaconState,
@@ -1940,15 +1941,19 @@ function albumText(p, stickers, embed) {
     );
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
-  // The achievements (one for each level title): the earned ones by name, the rest by their level
+  // The achievements: the earned ones by name, the rest by what they need
   rows.push(
     '',
     say('bot_lantern.album_achievements'),
-    ACHIEVEMENTS.map((a) =>
-      p.level >= a.level
-        ? `**${say(`bot_lantern.title_${a.id}`)}**`
-        : say('bot_lantern.album_achieve_locked', { level: a.level }),
-    ).join(', '),
+    achievementList(p)
+      .map((a) =>
+        a.owned
+          ? `**${say(`bot_lantern.title_${a.id}`)}**`
+          : a.earned
+            ? `🔒 ${say(`bot_lantern.title_${a.id}`)} (${achieveWord(a, say)})`
+            : say('bot_lantern.album_achieve_locked', { level: a.level }),
+      )
+      .join(', '),
   );
   const [summary, ...empty] = embed.description.split('\n');
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
@@ -2187,6 +2192,7 @@ async function showAlbum(
         site,
         rarityName,
         level: p.level,
+        achieved: achievementList(p).map((a) => ({ ...a, word: achieveWord(a, say) })),
         achieveName: (id) => say(`bot_lantern.title_${id}`),
         levelWord: (level) => say('bot_lantern.achieve_level', { level }),
         title: say('bot_lantern.book_heading', {

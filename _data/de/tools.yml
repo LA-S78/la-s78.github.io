@@ -2222,7 +2222,6 @@ lantern:
   extras_title: Verschiedenes
   extras_note: 'Keine Spieler, einfach Dinge, die man behalten sollte: Sie fallen vom selben Feuer und zählen für dein Album.'
   achieve_title: Erfolge
-  achieve_note: 'Verdient, nie gefunden: Einer für jeden Titel, den deine Stufe bringt. Sie zählen nicht für dein Album.'
   achieve_level: Stufe {level}
   achieve_locked: noch nicht verdient
   achieve_new: "🏆 Neuer Erfolg: {name}!"
