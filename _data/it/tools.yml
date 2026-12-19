@@ -1882,7 +1882,6 @@ sticker_check:
   filter_missing: Nessuna immagine ancora
   filter_tool: Creato con lo strumento
   tool_badge: Creato con lo strumento
-  tool_hint: 'Realizzato con la carta Nuovi adesivi, non a mano: vale la pena controllare'
   search: Trova un adesivo
   none: Nessun adesivo corrisponde.
   col_sticker: Adesivo
@@ -1909,8 +1908,6 @@ sticker_check:
   ach_earned: Titolo ottenuto
   no_shiny_ach: Nessun Lucido per questo obiettivo
 sticker_new:
-  title: Nuovi sticker
-  help: 'Crea uno sticker da un''immagine grezza di un giocatore: seleziona l''immagine, controlla l''anteprima, specifica di chi si tratta e invia. Uno Steward la approverà e gli sticker approvati verranno aggiunti al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questa sezione.'
   raw: Immagine grezza (PNG, WebP o JPEG)
   preview_light: Sull'album
   preview_dark: Su sfondo scuro

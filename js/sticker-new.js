@@ -1,6 +1,6 @@
 /**
- * js/sticker-new.js - the Steward tools page's "New stickers" card (owner, 2026-12-18: the
- * sticker-creator tool; Stewards only, from the raw picture only, approved stickers wait for
+ * js/sticker-new.js - the Steward tools page's "Sticker editor" card (named "New stickers" until
+ * 2026-12-19, when it learnt to edit stickers in the game) (owner, 2026-12-18: the sticker-creator tool; Stewards only, from the raw picture only, approved stickers wait for
  * the next update).
  *
  * A Steward picks a player's raw picture and says who it is; the card makes the sticker from
@@ -188,8 +188,8 @@
       `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(label)}</option>`;
 
     el.innerHTML = `
-      <h3>${ic('image')}${esc(L('title'))}</h3>
-      <p class="st-help">${esc(L('help'))}</p>
+      <h3>${ic('image')}${esc(L('title_editor'))}</h3>
+      <p class="st-help">${esc(L('help_editor'))}</p>
       <form class="sn-form" id="sn-form" novalidate>
         <div class="sn-editing sn-wide" id="sn-editing" hidden>
           <p id="sn-editing-text"></p>

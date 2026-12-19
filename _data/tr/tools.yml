@@ -1882,7 +1882,6 @@ sticker_check:
   filter_missing: Henüz görsel yok
   filter_tool: Araçla yapılmış
   tool_badge: Araçla yapılmış
-  tool_hint: 'Elle değil, Yeni çıkartmalar kartıyla oluşturulmuş: kontrol etmekte fayda var'
   search: Bir çıkartma bul
   none: Hiçbir çıkartma eşleşmiyor.
   col_sticker: Çıkartma
@@ -1909,8 +1908,6 @@ sticker_check:
   ach_earned: Kazanılan unvan
   no_shiny_ach: Bu başarı için Parlak yok
 sticker_new:
-  title: Yeni çıkartmalar
-  help: 'Bir oyuncunun ham fotoğrafından çıkartma oluşturun: fotoğrafı seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir yetkili onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece yetkililer görebilir.'
   raw: Ham fotoğraf (PNG, WebP veya JPEG)
   preview_light: Albümde
   preview_dark: Koyu modda

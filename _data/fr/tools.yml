@@ -1882,7 +1882,6 @@ sticker_check:
   filter_missing: Aucune image
   filter_tool: Généré par outil
   tool_badge: Généré par outil
-  tool_hint: 'Créé avec la carte Nouveaux autocollants, pas à la main : mérite une vérification'
   search: Trouver un autocollant
   none: Aucun autocollant ne correspond.
   col_sticker: Autocollant
@@ -1909,8 +1908,6 @@ sticker_check:
   ach_earned: Titre gagné
   no_shiny_ach: Pas de version Brillante pour ce succès
 sticker_new:
-  title: Nouveaux autocollants
-  help: 'Créez un autocollant à partir de l''image brute d''un joueur : choisissez l''image, vérifiez l''aperçu, indiquez de qui il s''agit et envoyez-la. Un intendant l''approuve, et les autocollants approuvés sont ajoutés au jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.'
   raw: Image brute (PNG, WebP ou JPEG)
   preview_light: Sur l'album
   preview_dark: Sur fond sombre

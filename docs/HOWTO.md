@@ -556,7 +556,7 @@ original picture the sticker was made from, as it was sent), **regular** (what p
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
 `images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
-**New stickers** on Steward Tools (Stewards only) makes a sticker from a player's raw picture.
+**Sticker editor** on Steward Tools (Stewards only; "New stickers" until 2026-12-19) makes a sticker from a player's raw picture.
 Pick the picture and check the two previews (on the album's colour and on dark). If the
 picture has a solid background, the card takes it away (the slider sets how much of the
 background colour goes) and adds a white outline; untick either if the picture already has
@@ -574,7 +574,7 @@ as **In the game**; **Clear from the list** then frees the store. Nothing about 
 is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
 "Tool-made" badge, and the **Tool-made** filter lists them for a second look.
 **Editing a sticker already in the game:** on **Sticker art**, press **Edit** under its name. The
-New stickers card loads its raw picture (its sticker picture if no raw is kept); take the
+Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the
 background away and outline it as for a new one, check the previews and press **Send the new
 picture for approval** (**Cancel the edit** to stop). Its name and details don't change. It
 waits in the list with the picture now beside it; once approved, it goes in with the next update

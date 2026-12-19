@@ -130,7 +130,7 @@
           const icon =
             { complete: 'check', missing: 'cross', needs_shiny: 'sparkles' }[state] || 'warning';
           return `<tr data-id="${esc(s.id)}" class="is-${state}">
-            <th scope="row"><span class="sc-name">${esc(s.name)}</span>${editButtons(s)}${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint'))}">${esc(L('tool_badge'))}</span>` : ''}
+            <th scope="row"><span class="sc-name">${esc(s.name)}</span>${editButtons(s)}${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint_editor'))}">${esc(L('tool_badge'))}</span>` : ''}
               <span class="sc-meta">${esc(groupOf(s))}${s.achieve ? '' : ` · ${esc(L(`rarity_${s.rarity}`))}`}</span></th>
             ${pictures(s)
               .map((p) => `<td>${cell(p, s.name)}</td>`)
