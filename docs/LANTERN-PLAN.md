@@ -339,6 +339,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    coins from everyone; reached: drops 5 points likelier for 48 hours). In the shop in Discord
    (`lantern:goal:<n>`, `lantern:traderbuy`) and on the page (`lantern-goal`; the title through
    `lantern-title`).
+   **Achievements (owner, 2026-12-19):** a sticker for each level title (`ACHIEVEMENTS`,
+   `images/lantern/achievements/<id>.webp`), held from its level, on the album's last leaf (the
+   page's `#ln-achieve`, Discord's last spread); no Shiny, not in the album's count.
    **Flame colours (owner, 2026-12-18; cosmetics, step 3):** blue, green, violet, white and
    black for coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`; the scenes in

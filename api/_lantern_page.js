@@ -48,6 +48,7 @@
 import { chipIn, dry, kindling, search, shield, testEvent } from './_lantern_events.js';
 import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
 import {
+  ACHIEVEMENTS,
   beaconView,
   claim,
   currentStickers,
@@ -228,6 +229,13 @@ async function view(
       ...(standing ? { place: standing } : {}),
     },
     titles: titlesView(me),
+    // The achievements (api/_lantern.js ACHIEVEMENTS): one for each level title, held from its
+    // level, named in the player's language
+    achievements: ACHIEVEMENTS.map((a) => ({
+      ...a,
+      name: say(titleKey(a.id)),
+      owned: me.level >= a.level,
+    })),
     flames: flamesView(me),
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),

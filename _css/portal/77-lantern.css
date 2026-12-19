@@ -1637,6 +1637,30 @@
   border-bottom-color: rgba(54, 83, 20, 0.55);
 }
 
+/* Achievements (earned, never found): the same leaf, edged in gold */
+.ln-guest.is-achieve {
+  background:
+    linear-gradient(rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.1)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #b45309;
+}
+.ln-guest.is-achieve .ln-page-meta {
+  color: #78350f;
+  border-bottom-color: rgba(180, 83, 9, 0.55);
+}
+.ln-guest.is-achieve .ln-slot-btn {
+  cursor: default;
+}
+.ln-achieve-level {
+  background: #d6cfc2;
+  color: #443b30;
+}
+.ln-slot.is-owned .ln-achieve-level {
+  background: #fde68a;
+  color: #78350f;
+  border: 1px solid #d97706;
+}
+
 /* Coins on the profile card (step S3), and a booster burning */
 .ln-purse {
   display: flex;

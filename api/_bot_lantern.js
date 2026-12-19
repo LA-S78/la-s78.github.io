@@ -68,6 +68,7 @@ import {
   giftLine,
   stokeNotice,
   dailyLine,
+  achievementLines,
   waitNotice,
   stickerCard,
   tagOf,
@@ -91,6 +92,7 @@ import {
   startRound,
 } from './_lantern_round.js';
 import {
+  ACHIEVEMENTS,
   RARITIES,
   ROARING,
   beaconState,
@@ -581,6 +583,7 @@ const levelLine = (xpTotal, gained) => {
     say('bot_lantern.your_level', { level: now.level, into: now.into, need: now.need }),
   ];
   if (now.level > before.level) lines.unshift(say('bot_lantern.level_up', { level: now.level }));
+  lines.push(...achievementLines(before.level, now.level));
   return lines.join('\n');
 };
 
@@ -1937,6 +1940,16 @@ function albumText(p, stickers, embed) {
     );
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
+  // The achievements (one for each level title): the earned ones by name, the rest by their level
+  rows.push(
+    '',
+    say('bot_lantern.album_achievements'),
+    ACHIEVEMENTS.map((a) =>
+      p.level >= a.level
+        ? `**${say(`bot_lantern.title_${a.id}`)}**`
+        : say('bot_lantern.album_achieve_locked', { level: a.level }),
+    ).join(', '),
+  );
   const [summary, ...empty] = embed.description.split('\n');
   return { ...embed, description: [summary, '', ...rows, ...empty].join('\n') };
 }
@@ -2173,16 +2186,21 @@ async function showAlbum(
         spread,
         site,
         rarityName,
+        level: p.level,
+        achieveName: (id) => say(`bot_lantern.title_${id}`),
+        levelWord: (level) => say('bot_lantern.achieve_level', { level }),
         title: say('bot_lantern.book_heading', {
           tag: LANTERN_SET.alliance,
           set: LANTERN_SET.name,
         }),
         guestTitle: (tag) =>
-          tag === 'extras'
-            ? say('bot_lantern.book_extras')
-            : tag === 'afar'
-              ? say('bot_lantern.book_afar')
-              : say('bot_lantern.book_guests', { tag }),
+          tag === 'achieve'
+            ? say('bot_lantern.book_achievements')
+            : tag === 'extras'
+              ? say('bot_lantern.book_extras')
+              : tag === 'afar'
+                ? say('bot_lantern.book_afar')
+                : say('bot_lantern.book_guests', { tag }),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,

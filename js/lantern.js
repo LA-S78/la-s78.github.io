@@ -405,6 +405,47 @@ function drawAlbum() {
       </section>`;
     })
     .join('');
+  drawAchievements();
+}
+
+/**
+ * The achievements' leaf (api/_lantern.js ACHIEVEMENTS): one for each level title, earned on
+ * reaching its level, never found; named even before (what to aim for), with its level. Not
+ * spares, so left out while only spares are shown.
+ */
+function drawAchievements() {
+  const list = state.data.achievements || [];
+  const box = $('ln-achieve');
+  box.hidden = state.dupes || !list.length;
+  if (box.hidden) {
+    box.innerHTML = '';
+    return;
+  }
+  const held = list.filter((a) => a.owned).length;
+  const title = t('achieve_title');
+  box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
+    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: list.length }))}</span></div>
+    <p class="ln-guest-note">${esc(t('achieve_note'))}</p>
+    <ul class="ln-grid ln-guest-grid">${list
+      .map((a) => {
+        const src = `/images/lantern/achievements/${encodeURIComponent(a.id)}.webp`;
+        const level = t('achieve_level', { level: a.level });
+        const label = `${a.name}, ${level}${a.owned ? '' : `, ${t('achieve_locked')}`}`;
+        return `<li class="ln-slot${a.owned ? ' is-owned' : ''}">
+          <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
+            <span class="ln-art">${
+              a.owned
+                ? `<img src="${src}" alt="" loading="lazy" decoding="async">`
+                : `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+            }</span>
+            <span class="ln-crown-row"></span>
+            <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
+            <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
+          </div>
+        </li>`;
+      })
+      .join('')}</ul>
+  </section>`;
 }
 
 /** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
@@ -1545,8 +1586,17 @@ function announce(text) {
   setTimeout(() => ($('ln-announce').textContent = text), 50);
 }
 
-const levelUp = (before, after) =>
-  after && before && after.level > before.level ? t('level_up', { level: after.level }) : '';
+const levelUp = (before, after) => {
+  if (!(after && before && after.level > before.level)) return '';
+  // And an achievement reached on the way (the album's Achievements)
+  const got = (state.data.achievements || []).filter(
+    (a) => a.level > before.level && a.level <= after.level,
+  );
+  return [
+    t('level_up', { level: after.level }),
+    ...got.map((a) => t('achieve_new', { name: a.name })),
+  ].join(' ');
+};
 
 async function act(action) {
   if (state.busy) return;
@@ -2223,7 +2273,7 @@ function start() {
   });
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-slot-btn');
-    if (btn && !btn.disabled) inspect(btn.dataset.id);
+    if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
   });
   $('ln-inspect').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) return e.currentTarget.close();
