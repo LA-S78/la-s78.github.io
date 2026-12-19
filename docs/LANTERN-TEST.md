@@ -151,6 +151,17 @@ Pick 3 to 5 players, ideally in different time zones.
       again, nothing burned; Burn it says "You burned a … for … 🪙. You have … now." with the
       menus under it (a reroll menu appears if you can now afford one). Pressing an old Burn it
       again says you don't have a spare any more. With nothing spare left it says so.
+- [ ] **Merging in Discord:** with 5 spare regular copies of one rarity (e.g. 6 copies of one
+      Common, or 3 + 4 of two), 🎲 **Spares & alt art** shows a ⚗️ menu "Merge 5 Common spares ·
+      Into a random Uncommon"; with 3 spare 🌟 Shiny copies of one rarity, "Merge 3 Shiny …".
+      Choose one: it lists the copies it will use and asks; **Merge them** shows the new
+      sticker's card (the moving Shiny for a Shiny merge), the copies go (your last regular copy
+      and last Shiny of each are kept). Pressing an old **Merge them** again: nothing merged.
+      No relic option ever.
+- [ ] **Merging on the page:** open a sticker you have spares of: under the burn buttons,
+      "Merge 5 → Uncommon" (greyed out with how many you have when short) and, with Shiny
+      spares, "Merge 3 Shiny → Uncommon". Press once ("Press again to merge 5 copies"), again:
+      the new sticker's picture and "Merged into … new in your album!" (or a duplicate).
 - [ ] **Alt art in Discord:** with Spartan in your album, 🎲 **Spares & alt art** shows a 🎨
       menu ("Unlock Spartan's alt art", even with no spares). Choose it: the alt picture, the
       price (2 spare copies + 200 🪙) and **Unlock**, greyed out with the reason when you

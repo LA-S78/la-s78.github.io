@@ -57,7 +57,7 @@ of this file: a cooldown and burn growing with a level raised by stokes.)
 | Stickers falling on their own | at each 5-minute check while it burns: 8% / 4% / 1% by the same bands, if none is waiting | Something to come back for |
 | The trader's favour | +5 points on both | The weekly goal's reward |
 | Waiting drops | one at a time; anyone may claim it, a player waiting to stoke too: first come, first served | Competition (owner) |
-| Shiny | by the beacon's level: 5% at level 1, half a point more each level, 15% from level 21; plus the Hearth's Lucky Embers | The streak drives Shiny, the oil drives drops: one each, not both (owner) |
+| Shiny | by the beacon's level: 6% at level 1, 0.6 points more each level, 18% from level 21 (was 5% / half a point / 15% until 2026-12-19); plus the Hearth's Lucky Embers | The streak drives Shiny, the oil drives drops: one each, not both (owner) |
 | XP for stoking | 10 a rewarded stoke; 25 a relight | |
 | XP for stickers | Common 10, Uncommon 20, Rare 35, Epic 70, Relic 165; Shiny ×2; a duplicate half | By the rarity the sticker fell with |
 | Coins | 3 a rewarded stoke, 4 a relight, 4 a spark caught | |
@@ -260,7 +260,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      of what they caught and any Shiny (through their last press's token).
    - Each spark: 5 XP, and a 4% chance of a Shiny sticker "found among the embers" (rolled as
      a drop, straight into the album, with its Shiny XP). Since 2026-12-19 (owner): 3% on each
-     of a player's first 5 catches of a round, one Shiny a round at most (up to ~15%); and at
+     of a player's first 5 catches of a round, one Shiny a round at most (up to ~15%; 4% each,
+     up to ~18%, with merging the same day); and at
      the end everyone who caught a spark rolls for a plain sticker, their chance their share of
      the round's catches kept between 10% and 50%.
    *S3a, coins and the duplicate reroll (built):* coins are a player's `coins` field: a stoke
@@ -270,7 +271,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    menu of the copies they can trade and afford: one copy and its rarity's cost (`REROLL_COST`:
    Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100, by today's rarity) for another sticker
    of the same rarity, at even odds, never the one traded but maybe one they have (a gamble).
-   A plain copy gives a 5% Shiny chance; a 🌟 Shiny copy (its own choice in the menu) always
+   A plain copy gives a 5% Shiny chance (6% since 2026-12-19); a 🌟 Shiny copy (its own choice in the menu) always
    gives a Shiny. A rarity with one sticker can't be rerolled. The cost and the copy
    are taken in one script, so two presses at once can't both spend the same spare. "Wipe
    everyone's levels and XP" clears coins too. Discord only for now (the page shows them in S4).
@@ -426,6 +427,13 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    first press turns it orange: "Press again to burn it"; it calms down after 4 seconds;
    `lantern-burn`). Counted as `burn` in the engagement tracker. Later: an animation on the
    page, maybe a GIF in Discord, and combining copies into a higher rarity.
+   **Merging (owner, 2026-12-19; built):** 5 spare regular copies of one rarity (any of its
+   stickers; the last regular copy of each kept) become a random sticker of the next rarity;
+   3 spare Shiny copies (the last Shiny of each kept) become a random Shiny of the next.
+   Relics don't merge. `merge` in `api/_lantern.js` (`lantern-merge` on the page, in a
+   sticker's view, that sticker's copies first, pressed twice; in Discord a menu under the
+   spares button, a question listing the copies, then the new sticker's card). Counted as
+   `merge`. Why these numbers: `docs/DECISIONS.md`.
    **Alt art (owner, 2026-12-18; Spartan's first):** a sticker marked `alt` in
    `api/_lantern_stickers.js` has a second picture, `images/lantern/stickers/alt/<id>.webp`. A
    player who has the sticker unlocks it once for 2 spare copies (the spare rule; regular

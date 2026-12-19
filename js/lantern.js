@@ -1028,7 +1028,55 @@ function drawReroll(s, got) {
   const burning = value
     ? `<div class="ln-reroll-row">${plain ? burnBtn(false) : ''}${shinySpare ? burnBtn(true) : ''}</div>`
     : '';
-  box.innerHTML = reroll + burning;
+  const merging = (plain ? mergeRow(s, false) : '') + (shinySpare ? mergeRow(s, true) : '');
+  box.innerHTML = reroll + burning + merging;
+}
+
+/**
+ * ⚗️ Merging (owner, 2026-12-19): the rarity's spare copies of a kind (this sticker's first)
+ * into a random sticker of the next rarity up, Shiny from Shiny ones, once there are enough;
+ * press twice.
+ */
+function mergeRow(s, shiny) {
+  const m = state.data.shop?.merge;
+  const up = m?.up?.[s.rarity];
+  if (!up) return '';
+  const need = m.need[shiny ? 'shiny' : 'plain'];
+  const mine = state.data.me.stickers || {};
+  const spareOf = (got) =>
+    Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+  const have = state.data.stickers
+    .filter((x) => x.rarity === s.rarity)
+    .reduce((n, x) => n + spareOf(mine[x.id]), 0);
+  const v = { need, rarity: rarityName(s.rarity), up: rarityName(up), have };
+  const label = t(shiny ? 'merge_shiny_btn' : 'merge_btn', v);
+  const note = `merge_${shiny ? 'shiny_' : ''}${have >= need ? 'note' : 'short'}`;
+  return `<p class="ln-reroll-note">${esc(t(note, v))}</p>
+    <div class="ln-reroll-row"><button type="button" class="btn ln-merge-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-rarity="${esc(s.rarity)}" data-shiny="${shiny ? 1 : ''}" data-need="${need}" data-label="${esc(label)}"${have >= need ? '' : ' disabled'}>${ic('sparkles')}<span>${esc(label)}</span></button></div>`;
+}
+
+/** ⚗️ A merge: the first press asks, the second merges; the new sticker shown with its picture. */
+async function doMerge(btn) {
+  if (!pressedTwice(btn, t('merge_sure', { need: btn.dataset.need }))) return;
+  const id = btn.dataset.id;
+  const shiny = Boolean(btn.dataset.shiny);
+  const out = await shopAction(
+    { action: 'lantern-merge', rarity: btn.dataset.rarity, shiny, first: id },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  if (!$('ln-inspect').open) return;
+  inspect(id); // the copies as they are now
+  if (out.result !== 'ok') return say([t('merge_gone')], 'bad', 'ln-inspect-toast');
+  const s = state.data.stickers.find((x) => x.id === out.sticker);
+  const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
+  tell(
+    [t(key, { name: s?.name || out.sticker, rarity: rarityName(out.rarity), xp: out.xp })],
+    'ok',
+    'ln-inspect-toast',
+    [{ id: out.sticker, shiny: out.shiny }],
+  );
+  markNew(out.sticker);
 }
 
 /**
@@ -2177,6 +2225,8 @@ function start() {
     if (btn && !btn.disabled) doReroll(btn);
     const burnBtn = e.target.closest('.ln-burn-btn');
     if (burnBtn && !burnBtn.disabled) doBurn(burnBtn);
+    const mergeBtn = e.target.closest('.ln-merge-btn');
+    if (mergeBtn && !mergeBtn.disabled) doMerge(mergeBtn);
     const altBtn = e.target.closest('.ln-alt-btn');
     if (altBtn && !altBtn.disabled) doUnlockAlt(altBtn);
     const showBtn = e.target.closest('.ln-alt-show');

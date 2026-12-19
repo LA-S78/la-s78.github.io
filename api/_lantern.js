@@ -20,8 +20,8 @@
 //     each 5-minute check: 8% / 4% / 1%. The Wandering Trader's favour adds 5 points to both.
 //     One drop waits at a time; anyone may claim it (a player waiting to stoke too): first
 //     come, first served.
-//   - Shiny: 5% at level 1, half a point more each level, 15% from level 21 (plus the Hearth's
-//     Lucky Embers).
+//   - Shiny: 6% at level 1, 0.6 points more each level, 18% from level 21 (plus the Hearth's
+//     Lucky Embers; owner, 2026-12-19, was 5% / half a point / 15%).
 //   - XP: a stoke 10, a relight 25; stickers by rarity (Common 10 … Relic 165), Shiny ×2, a
 //     duplicate half.
 //   - Players' levels: level n → n+1 takes 100 + 50 × (n − 1) XP.
@@ -32,12 +32,15 @@
 //     and REROLL_COST[its rarity] coins
 //     for another sticker of the same rarity (today's), any but the one traded: it can be one
 //     the player has already, so it's a gamble. A Shiny copy traded gives a Shiny sticker; a
-//     plain one has a drop's 5% chance.
+//     plain one has a drop's 6% chance.
 //   - Burning (owner, 2026-12-18): one spare copy of its kind (the same rule as a reroll: the
 //     last plain copy and the last Shiny are kept) for BURN_VALUE[its rarity, today's] coins,
 //     twice that for a Shiny copy. About 40% of a reroll's cost (owner: "1/2 or 1/3 of the
 //     reroll cost … a viable funding method"); a Shiny copy's double stays below it, so a reroll
 //     and a burn can't make coins together.
+//   - Merging (owner, 2026-12-19): MERGE_NEED.plain (5) spare plain copies of one rarity, or
+//     MERGE_NEED.shiny (3) spare Shiny copies, become one sticker of the next rarity up, at
+//     random (Shiny from Shiny copies). Same spare rule; relics don't merge.
 //   - Alt art (owner, 2026-12-18): a sticker with alt art (_lantern_stickers.js `alt`) can be
 //     unlocked by a player who has it, once, for ALT_COST (2 spare copies, the same spare rule,
 //     and 200 coins); they then choose which picture their album shows (field a:<id>).
@@ -120,7 +123,7 @@ export const BURN_VALUE = { common: 6, uncommon: 10, rare: 16, epic: 24, relic: 
 export const burnValue = (rarity, shiny = false) =>
   (BURN_VALUE[rarity] ?? BURN_VALUE.common) * (shiny ? 2 : 1);
 /** A rerolled sticker's chance of being Shiny (a drop's at level 1). */
-const REROLL_SHINY = 0.05;
+const REROLL_SHINY = 0.06;
 
 /** The beacon's top level: 30 hours kept lit. */
 export const MAX_LEVEL = 30;
@@ -147,9 +150,12 @@ export const dropChance = (fuel) =>
 /** A sticker's chance of falling on its own at a 5-minute check, by the oil. */
 export const wildChance = (fuel) =>
   fuel <= 0 ? 0 : fuel >= ROARING ? 0.08 : fuel >= STEADY ? 0.04 : 0.01;
-/** A drop's chance of being Shiny at a beacon level: 5%, half a point a level, 15% at most. */
+/**
+ * A drop's chance of being Shiny at a beacon level: 6%, 0.6 points a level, 18% at most (owner,
+ * 2026-12-19: Shinies about 10% of finds, up from about 8% at 5% / half a point / 15%).
+ */
 export const shinyChance = (level) =>
-  Math.min(0.15, Math.round(50 + 5 * (Math.max(1, level) - 1)) / 1000);
+  Math.min(0.18, Math.round(60 + 6 * (Math.max(1, level) - 1)) / 1000);
 export const STOKE_XP = 10;
 export const RELIGHT_XP = 25;
 
@@ -833,6 +839,144 @@ export async function burn({ uid, name, sticker: id, shiny = false, env = proces
   if (Number(done) !== 1) return { result: 'none' };
   await store([['HSET', k.player, 'name', String(name).slice(0, 60)]], { env });
   return { result: 'ok', sticker, shiny: Boolean(shiny), gained, coins: Number(coins) || 0 };
+}
+
+/**
+ * Merging (owner, 2026-12-19: 5 → random, "better too much scarcity than too little"; Shiny 3 →
+ * random Shiny, so the most dedicated finish a Shiny book in about a year): MERGE_NEED[kind]
+ * spare copies of one kind (plain or Shiny) and one rarity (today's; any stickers of it, the
+ * last plain copy and the last Shiny of each always kept) become one sticker of the next rarity
+ * up, at random among that rarity's (it may be one the player has), Shiny from Shiny copies.
+ * Relics don't merge. A duplicate's way forward besides burning it for coins.
+ */
+export const MERGE_NEED = { plain: 5, shiny: 3 };
+export const MERGE_UP = { common: 'uncommon', uncommon: 'rare', rare: 'epic', epic: 'relic' };
+
+/** A player's spare copies of a sticker, of one kind (the last of each kind kept). */
+const spareCopies = (got, shiny) => {
+  const s = Number(got?.shiny) || 0;
+  return Math.max(0, (shiny ? s : (Number(got?.n) || 0) - s) - 1);
+};
+
+/**
+ * Which spare copies a merge of this rarity and kind would use (pure): [{ sticker, n }] adding
+ * up to MERGE_NEED[kind], or null if the player hasn't enough. `first`: a sticker to take from
+ * first (the page's open sticker); then the stickers with the most spare copies, in set order.
+ */
+export function mergePlan(player, stickers, rarity, { shiny = false, first = '' } = {}) {
+  if (!MERGE_UP[rarity]) return null;
+  const pool = stickers
+    .map((s, i) => ({ s, spare: spareCopies(player.stickers?.[s.id], shiny), i }))
+    .filter((x) => x.s.rarity === rarity && x.spare > 0)
+    .sort((a, b) => (b.s.id === first) - (a.s.id === first) || b.spare - a.spare || a.i - b.i);
+  const plan = [];
+  let left = MERGE_NEED[shiny ? 'shiny' : 'plain'];
+  for (const { s, spare } of pool) {
+    if (!left) break;
+    const n = Math.min(spare, left);
+    plan.push({ sticker: s, n });
+    left -= n;
+  }
+  return left ? null : plan;
+}
+
+/** Spare copies a player has of each rarity that merges: { plain: { common: 7, … }, shiny }. */
+export function mergeSpares(player, stickers) {
+  const out = { plain: {}, shiny: {} };
+  for (const r of Object.keys(MERGE_UP)) out.plain[r] = out.shiny[r] = 0;
+  for (const s of stickers) {
+    if (!MERGE_UP[s.rarity]) continue;
+    const got = player.stickers?.[s.id];
+    out.plain[s.rarity] += spareCopies(got, false);
+    out.shiny[s.rarity] += spareCopies(got, true);
+  }
+  return out;
+}
+
+// Takes the planned spare copies, if the player still has every one (KEYS[1] the player; ARGV[1]
+// 1 for Shiny copies, then pairs of sticker id and copies): 1 done, -1 a copy no longer spare
+// (nothing taken). A Shiny copy taken lowers both counts (c: is every copy, s: the Shiny ones).
+const MERGE_SCRIPT = `
+local shiny = ARGV[1] == '1'
+for i = 2, #ARGV, 2 do
+  local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[i]) or '0')
+  local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[i]) or '0')
+  local spare = (shiny and s or n - s) - 1
+  if spare < tonumber(ARGV[i + 1]) then return -1 end
+end
+for i = 2, #ARGV, 2 do
+  redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[i], -tonumber(ARGV[i + 1]))
+  if shiny then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[i], -tonumber(ARGV[i + 1])) end
+end
+return 1`;
+
+/**
+ * A player merges spare copies of a rarity (Shiny ones if `shiny`) into a random sticker of the
+ * next (mergePlan; `first` taken from first). Returns { result: 'none' } (too few spares, or a
+ * relic) or { result: 'ok', used: [{ sticker, n }], sticker, rarity, shiny, duplicate, xp,
+ * xpTotal, boost }.
+ */
+export async function merge({
+  uid,
+  name,
+  rarity,
+  shiny = false,
+  first = '',
+  rand = Math.random,
+  env = process.env,
+}) {
+  const k = keys(env, uid);
+  const stickers = await currentStickers({ env });
+  const up = MERGE_UP[rarity];
+  const pool = stickers.filter((s) => s.rarity === up);
+  if (!up || !pool.length) return { result: 'none' };
+  shiny = Boolean(shiny);
+  const plan = mergePlan(await readPlayer(uid, { env }), stickers, rarity, { shiny, first });
+  if (!plan) return { result: 'none' };
+  const [done] = await store(
+    [
+      [
+        'EVAL',
+        MERGE_SCRIPT,
+        1,
+        k.player,
+        shiny ? '1' : '0',
+        ...plan.flatMap((x) => [x.sticker.id, x.n]),
+      ],
+    ],
+    { env },
+  );
+  if (Number(done) !== 1) return { result: 'none' };
+  const sticker = pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
+  const [count, mine] = await store(
+    [
+      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
+      ['HMGET', k.player, 'boost', 'boostUntil'],
+      ...(shiny ? [['HINCRBY', k.player, `s:${sticker.id}`, 1]] : []),
+    ],
+    { env },
+  );
+  const duplicate = Number(count) > 1;
+  const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] });
+  const xp = boosted(stickerXp(up, { shiny, duplicate }), boost);
+  const [xpTotal] = await store(
+    [
+      ['HINCRBY', k.player, 'xp', xp],
+      ['HSET', k.player, 'name', String(name).slice(0, 60)],
+    ],
+    { env },
+  );
+  return {
+    result: 'ok',
+    used: plan,
+    sticker,
+    rarity: up,
+    shiny,
+    duplicate,
+    xp,
+    xpTotal: Number(xpTotal),
+    boost,
+  };
 }
 
 /** What a sticker's alt art costs to unlock (owner, 2026-12-18; first guesses): spare copies
