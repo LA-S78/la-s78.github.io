@@ -518,6 +518,19 @@ export const TITLES = [
 ];
 
 /**
+ * Achievements (owner, 2026-12-19: "stickers tied to achievements/titles … a new achievements
+ * category"): a sticker for each level title, images/lantern/achievements/<id>.webp, on a page
+ * of its own after the album's. Earned, never found: held from the title's level (so nothing to
+ * store, and those already there have them), one of each, no Shiny, and outside the album's
+ * count (the "every sticker" titles count players' stickers only).
+ */
+export const ACHIEVEMENTS = TITLES.map(([level, id]) => ({ id, level }));
+
+/** The achievements reached between two levels (after `from`, up to `to`). */
+export const newAchievements = (from, to) =>
+  ACHIEVEMENTS.filter((a) => a.level > from && a.level <= to);
+
+/**
  * Titles renamed on 2026-12-18 (the owner's sheet): a stored `title` with an old id reads as
  * the new one (the level and earned titles, which nobody bought).
  */

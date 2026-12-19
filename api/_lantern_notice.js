@@ -6,7 +6,7 @@
 // words for the page (pageTime).
 
 import { say, sayCount } from './_messages.js';
-import { playerLevel, shinyChance } from './_lantern.js';
+import { newAchievements, playerLevel, shinyChance } from './_lantern.js';
 import { STICKERS, isAfar, isExtra, stickerAlliance } from './_lantern_stickers.js';
 
 /** A length of time in words: "1 minute", "38 minutes", "4 hours". */
@@ -33,13 +33,23 @@ const rarityName = (r) => say(`bot_lantern.rarity_${r}`);
 /** The player's level after gaining `gained` XP (marked when it went up). */
 function levelLine(xpTotal, gained) {
   const now = playerLevel(xpTotal);
-  const up = now.level > playerLevel(xpTotal - gained).level;
-  return say(up ? 'bot_lantern.n_level_up' : 'bot_lantern.n_level', {
-    level: now.level,
-    into: now.into,
-    need: now.need,
-  });
+  const before = playerLevel(xpTotal - gained).level;
+  const up = now.level > before;
+  return [
+    say(up ? 'bot_lantern.n_level_up' : 'bot_lantern.n_level', {
+      level: now.level,
+      into: now.into,
+      need: now.need,
+    }),
+    ...achievementLines(before, now.level),
+  ].join('\n');
 }
+
+/** 🏆 a line for each achievement reached between two levels (api/_lantern.js ACHIEVEMENTS). */
+export const achievementLines = (from, to) =>
+  newAchievements(from, to).map((a) =>
+    say('bot_lantern.n_achievement', { name: say(`bot_lantern.title_${a.id}`) }),
+  );
 
 /** Only when the level went up (events: short answers). */
 const levelUpLine = (xpTotal, gained) =>
