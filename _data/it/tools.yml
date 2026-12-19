@@ -1870,31 +1870,37 @@ map_seasons:
   confirm_s2: 'Questo sposterà il nostro server ({server}) sulla mappa della Stagione 2: la pagina della mappa si aprirà sulla Stagione 2 per tutti. Salvare?'
   confirm_s1: Questo riporterà il nostro server ({server}) sulla mappa della Stagione 1 per tutti. Salvare?
 sticker_check:
-  title: Arte degli adesivi
-  loading: Caricamento degli adesivi...
+  title: Arte adesivi
+  loading: Caricamento degli adesivi…
   failed: 'Impossibile caricare gli adesivi: {error}'
-  help: 'Ogni adesivo di Keep the Lantern Lit con le sue tre immagini: grezza (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), normale (l''immagine che vedono i giocatori) e Lucida (quella animata). Gli adesivi completi le hanno tutte e tre. Tocca un''immagine per aprirla.'
+  help: 'Ogni adesivo Keep the Lantern Lit con le sue tre immagini: raw (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), regolare (l''immagine che vedono i giocatori) e Shiny (quella animata). Gli adesivi completi hanno tutte e tre le versioni. Tocca un''immagine per aprirla.'
   filter: Mostra
   filter_all: Tutti
   filter_complete: Completi
-  filter_needs_raw: Necessita dell'originale
-  filter_needs_shiny: Necessita di un Lucido
+  filter_needs_raw: Richiede raw
+  filter_needs_shiny: Richiede Shiny
   filter_missing: Nessuna immagine ancora
   filter_tool: Creato con lo strumento
   tool_badge: Creato con lo strumento
+  tool_hint_editor: 'Realizzato con l''editor di adesivi, non a mano: vale la pena controllare'
+  edit: Modifica
+  edit_hint: Ricrea questo adesivo dalla sua immagine raw nell'editor di adesivi
+  undo: Annulla ultima modifica
+  undo_hint: Ripristina l'immagine precedente all'ultima modifica (dopo l'approvazione di uno Steward, con il prossimo aggiornamento)
+  undo_sure: Premi di nuovo per annullare
   search: Trova un adesivo
-  none: Nessun adesivo corrisponde.
+  none: Nessun adesivo trovato.
   col_sticker: Adesivo
-  col_raw: Grezzo
-  col_regular: Normale
-  col_shiny: Lucido
+  col_raw: Raw
+  col_regular: Regolare
+  col_shiny: Shiny
   col_state: Stato
   missing_pic: Non ancora realizzato
-  broken_pic: In elenco, ma il file non è sul sito
+  broken_pic: In elenco, ma il file non è presente sul sito
   state_complete: Completo
-  state_needs_raw: Necessita dell'originale
-  state_needs_shiny: Necessita di un Lucido
-  state_needs_both: Necessita dell'originale e di un Lucido
+  state_needs_raw: Richiede raw
+  state_needs_shiny: Richiede Shiny
+  state_needs_both: Richiede raw e Shiny
   state_missing: Nessuna immagine ancora
   rarity_common: Comune
   rarity_uncommon: Non comune
@@ -1906,44 +1912,46 @@ sticker_check:
   view_achievements: Obiettivi
   ach_level: Livello {level}
   ach_earned: Titolo ottenuto
-  no_shiny_ach: Nessun Lucido per questo obiettivo
+  no_shiny_ach: Nessun Shiny per questo obiettivo
 sticker_new:
-  raw: Immagine grezza (PNG, WebP o JPEG)
+  title_editor: Editor di adesivi
+  help_editor: Crea un nuovo adesivo dall'immagine raw di un giocatore, o premi Modifica su Arte adesivi per rifarne uno già presente nel gioco. Scegli l'immagine, controlla l'anteprima, specifica di chi si tratta e invia. Uno Steward approverà l'adesivo e quello approvato verrà aggiunto al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questo contenuto.
+  raw: Immagine raw (PNG, WebP o JPEG)
   preview_light: Sull'album
   preview_dark: Su sfondo scuro
   remove_bg: Rimuovi lo sfondo
   tolerance: Quanta parte del colore di sfondo rimuovere
-  outline: Aggiungi un bordo bianco
-  made_size: 'Lo sticker: {w} × {h} px prima di essere adattato a 480.'
-  solid_warning: 'L''immagine ha uno sfondo a tinta unita: rimuovilo, altrimenti lo sticker sarà quadrato.'
-  empty: 'Non è rimasto nulla dell''immagine: rimuovi meno sfondo.'
-  bad_type: Questo formato immagine non è leggibile dallo strumento (PNG, WebP o JPEG).
-  name: Nome sullo sticker
-  id: ID sticker (lettere e cifre; non cambia mai)
-  kind: Di chi si tratta
+  outline: Aggiungi un contorno bianco
+  made_size: 'L''adesivo: {w} × {h} px prima dell''adattamento a 480.'
+  solid_warning: 'L''immagine ha uno sfondo solido: rimuovilo, altrimenti l''adesivo sarà un quadrato.'
+  empty: 'Non è rimasto nulla dell''immagine: rimuovi una parte minore dello sfondo.'
+  bad_type: Questa non è un'immagine che lo strumento può leggere (PNG, WebP o JPEG).
+  name: Nome sull'adesivo
+  id: ID adesivo (lettere e cifre; non cambia mai)
+  kind: Chi è
   kind_member: Un giocatore WLO
-  kind_guest: Un ospite di un'altra alleanza
-  kind_extra: Varie ed eventuali (non un giocatore)
-  kind_member_note: Il grado e la rarità seguiranno il giocatore nel gioco a partire dal giorno successivo; questi sono solo un punto di partenza.
-  kind_guest_note: Un ospite ottiene le proprie pagine dell'album. Aggiungi il suo server solo se proviene da un altro server.
-  kind_extra_note: 'Non un giocatore: la sua rarità rimane quella scelta qui.'
+  kind_guest: Un ospite da un'altra alleanza
+  kind_extra: Altro (non un giocatore)
+  kind_member_note: Il grado e la rarità seguiranno il giocatore nel gioco a partire dal giorno successivo; questo è solo l'inizio.
+  kind_guest_note: Un ospite ottiene le proprie pagine dell'album. Aggiungi il server solo se proviene da un altro server.
+  kind_extra_note: 'Non un giocatore: la rarità rimane quella scelta qui.'
   player: Nome nel gioco (esatto)
   rank: Grado
   alliance: Tag della sua alleanza
   server: Il suo server (solo se diverso)
   rarity: Rarità
   pid: ID giocatore (facoltativo, mantenuto privato)
-  send: Invia per approvazione
-  sending: Invio in corso...
+  send: Invia per l'approvazione
+  sending: Invio in corso…
   sent: "{name} è stato inviato. Attende l'approvazione di uno Steward qui sotto."
-  too_big: L'immagine è troppo grande per essere inviata. Salvala con dimensioni ridotte e riprova.
-  list_title: Sticker inviati
+  too_big: L'immagine è troppo grande per essere inviata. Salvala in dimensioni minori e riprova.
+  list_title: Adesivi inviati
   download_approved: Scarica approvati ({n})
   downloaded: Salvato come {file}. Invia il file a Claude con il prossimo aggiornamento.
-  loading: Caricamento in corso...
-  failed: 'Impossibile caricare l''elenco: {error}'
-  none: Nessuno sticker in attesa.
-  has_id: ID giocatore mantenuto
+  loading: Caricamento…
+  failed: 'L''elenco non è stato caricato: {error}'
+  none: Nessun adesivo in attesa.
+  has_id: ID giocatore conservato
   sent_by: Inviato da {name}, {date}
   approved_by: approvato da {name}
   status_waiting: In attesa di approvazione
@@ -1952,21 +1960,37 @@ sticker_new:
   approve: Approva
   reject: Rifiuta
   withdraw: Rimuovi
-  clear: Elimina dall'elenco
+  clear: Cancella dall'elenco
   press_again: Premi di nuovo
-  error_name: Dai un nome allo sticker.
-  error_id: L'ID deve contenere da 2 a 24 lettere o cifre.
-  error_taken: Uno sticker con questo ID esiste già. Cambia l'ID.
+  error_name: Dai un nome all'adesivo.
+  error_id: L'id deve contenere da 2 a 24 lettere o cifre.
+  error_taken: Un adesivo con quell'id esiste già. Cambia l'id.
   error_player: Inserisci il nome del giocatore nel gioco.
   error_alliance: Inserisci il tag dell'alleanza dell'ospite.
   error_server: Il server deve essere un numero.
-  error_pid: L'ID giocatore deve contenere solo cifre.
-  error_picture: Le immagini non sono state lette correttamente. Prova un altro file.
-  error_opaque: Lo sticker non ha uno sfondo trasparente. Rimuovi prima lo sfondo.
-  error_gone: Quello sticker non è più presente nell'elenco.
-  error_stewards_only: Solo gli Steward possono eseguire questa operazione.
-  error_login: Accedi di nuovo, poi riprova.
+  error_pid: L'ID giocatore è composto solo da cifre.
+  error_picture: Impossibile leggere le immagini. Prova con un altro file.
+  error_opaque: L'adesivo non ha uno sfondo trasparente. Rimuovi prima lo sfondo.
+  error_gone: Quell'adesivo non è più nell'elenco.
+  error_stewards_only: Solo gli Steward possono farlo.
+  error_login: Accedi di nuovo e riprova.
   error_failed: Qualcosa è andato storto. Riprova.
+  editing: 'Modifica di {name}: ricrealo dalla sua immagine raw, poi invia la nuova immagine per l''approvazione. Il nome e i dettagli rimangono invariati.'
+  edit_cancel: Annulla la modifica
+  send_edit: Invia la nuova immagine per l'approvazione
+  edit_loading: Caricamento dell'immagine raw di {name}…
+  edit_no_raw: "{name} non ha un'immagine raw conservata, quindi viene caricata l'immagine dell'adesivo."
+  edit_failed: Impossibile caricare l'immagine di {name}.
+  sent_edit: La nuova immagine di {name} è stata inviata. Attende l'approvazione di uno Steward qui sotto.
+  undo_sent: L'annullamento dell'ultima modifica di {name} attende l'approvazione di uno Steward qui sotto.
+  mode_edit: Nuova immagine per un adesivo nel gioco
+  mode_undo: 'Annulla l''ultima modifica: viene ripristinata l''immagine precedente'
+  pic_new: Nuova immagine
+  pic_now: Immagine attuale
+  pic_back: Immagine ripristinata
+  error_edit_waiting: Una modifica o un annullamento di quell'adesivo è già in attesa. Approvalo, rifiutalo o cancellalo prima.
+  error_pending: Non possono essere in attesa contemporaneamente sia una modifica che un annullamento dello stesso adesivo. Gestisci prima quello in attesa.
+  error_not_edited: Quell'adesivo non è stato modificato, quindi non c'è nulla da annullare.
 lantern_engage:
   title: Coinvolgimento Lanterna
   loading: Caricamento…

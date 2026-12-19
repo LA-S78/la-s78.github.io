@@ -1871,83 +1871,91 @@ map_seasons:
   confirm_s1: Dies setzt unseren Server ({server}) für alle zurück auf die Karte der Saison 1. Speichern?
 sticker_check:
   title: Sticker-Art
-  loading: Sticker werden geladen…
+  loading: Lade Sticker…
   failed: 'Die Sticker konnten nicht geladen werden: {error}'
-  help: 'Jeder „Keep the Lantern Lit“-Sticker besteht aus drei Bildern: Roh (das Originalbild, von dem der Sticker erstellt wurde), Regulär (das Bild, das die Spieler sehen) und Glänzend (die animierte Version). Vollständige Sticker haben alle drei. Tippe auf ein Bild, um es zu öffnen.'
+  help: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen drei Bildern: Raw (das Originalbild, aus dem der Sticker erstellt wurde, wie es gesendet wurde), Regulär (das Bild, das Spieler sehen) und Glänzend (das animierte). Vollständige Sticker haben alle drei. Tippe auf ein Bild, um es zu öffnen.'
   filter: Anzeigen
   filter_all: Alle
   filter_complete: Vollständig
-  filter_needs_raw: Rohfassung benötigt
-  filter_needs_shiny: Glänzend benötigt
+  filter_needs_raw: Benötigt Raw
+  filter_needs_shiny: Benötigt Glänzend
   filter_missing: Noch kein Bild
   filter_tool: Tool-erstellt
   tool_badge: Tool-erstellt
-  search: Sticker finden
+  tool_hint_editor: 'Mit dem Sticker-Editor erstellt, nicht von Hand: ein Blick lohnt sich'
+  edit: Bearbeiten
+  edit_hint: Diesen Sticker im Sticker-Editor aus seinem Raw-Bild neu erstellen
+  undo: Letzte Bearbeitung rückgängig machen
+  undo_hint: Das Bild vor der letzten Bearbeitung wiederherstellen (nach Genehmigung durch einen Verwalter, mit dem nächsten Update)
+  undo_sure: Zum Rückgängigmachen erneut drücken
+  search: Sticker suchen
   none: Keine passenden Sticker gefunden.
   col_sticker: Sticker
-  col_raw: Roh
+  col_raw: Raw
   col_regular: Regulär
   col_shiny: Glänzend
   col_state: Status
   missing_pic: Noch nicht erstellt
-  broken_pic: Aufgelistet, aber die Datei fehlt auf der Seite
+  broken_pic: Aufgeführt, aber die Datei existiert nicht auf der Seite
   state_complete: Vollständig
-  state_needs_raw: Rohfassung benötigt
-  state_needs_shiny: Glänzend benötigt
-  state_needs_both: Rohfassung und Glänzend benötigt
+  state_needs_raw: Benötigt Raw
+  state_needs_shiny: Benötigt Glänzend
+  state_needs_both: Benötigt Raw und Glänzend
   state_missing: Noch kein Bild
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
   rarity_epic: Episch
   rarity_relic: Relikt
-  view_label: Bilder anzeigen von
+  view_label: Zeige die Bilder von
   view_stickers: Sticker
   view_achievements: Erfolge
   ach_level: Level {level}
   ach_earned: Titel verdient
-  no_shiny_ach: Kein Glänzend-Sticker für diesen Erfolg
+  no_shiny_ach: Kein Glänzend-Status für diesen Erfolg
 sticker_new:
-  raw: Unbearbeitetes Bild (PNG, WebP oder JPEG)
+  title_editor: Sticker-Editor
+  help_editor: Erstelle einen neuen Sticker aus einem Raw-Bild eines Spielers oder tippe auf „Bearbeiten“ bei der Sticker-Art, um einen bereits im Spiel vorhandenen zu überarbeiten. Wähle das Bild, prüfe die Vorschau, gib an, wer es ist, und sende es ab. Ein Verwalter genehmigt es, und genehmigte Sticker werden mit dem nächsten Update der Seite ins Spiel aufgenommen. Nur Verwalter sehen dies.
+  raw: Raw-Bild (PNG, WebP oder JPEG)
   preview_light: Auf dem Album
-  preview_dark: Auf Dunkel
+  preview_dark: Auf dunkel
   remove_bg: Hintergrund entfernen
-  tolerance: Wie viel von der Hintergrundfarbe entfernt werden soll
-  outline: Weiße Umrandung hinzufügen
+  tolerance: Wie viel der Hintergrundfarbe entfernt werden soll
+  outline: Weißen Rand hinzufügen
   made_size: 'Der Sticker: {w} × {h} px vor der Anpassung auf 480.'
-  solid_warning: 'Das Bild hat einen vollflächigen Hintergrund: Entferne ihn, sonst wird der Sticker ein Quadrat.'
-  empty: 'Vom Bild ist nichts mehr übrig: Wähle weniger vom Hintergrund aus.'
-  bad_type: Das ist kein Bild, das das Tool lesen kann (PNG, WebP oder JPEG).
+  solid_warning: 'Das Bild hat einen einfarbigen Hintergrund: Entferne ihn, sonst wird der Sticker ein Quadrat.'
+  empty: 'Vom Bild ist nichts mehr übrig: Entferne weniger vom Hintergrund.'
+  bad_type: Dies ist kein Bildformat, das das Tool lesen kann (PNG, WebP oder JPEG).
   name: Name auf dem Sticker
-  id: Sticker-ID (Buchstaben und Zahlen; ändert sich nie)
+  id: Sticker-ID (Buchstaben und Ziffern; ändert sich nie)
   kind: Wer ist es
   kind_member: Ein WLO-Spieler
-  kind_guest: Ein Gast aus einer anderen Allianz
-  kind_extra: Verschiedenes (kein Spieler)
+  kind_guest: Ein Gast von einer anderen Allianz
+  kind_extra: Sonstiges (kein Spieler)
   kind_member_note: Rang und Seltenheit folgen dem Spieler ab dem nächsten Tag im Spiel; dies ist nur ein Anfang.
-  kind_guest_note: Ein Gast erhält eigene Albumseiten. Füge den Server nur hinzu, wenn er auf einem anderen Server ist.
-  kind_extra_note: 'Kein Spieler: Die Seltenheit bleibt die hier gewählte.'
-  player: Spielername im Spiel (exakt)
+  kind_guest_note: Ein Gast erhält eigene Albumseiten. Gib den Server nur an, wenn er von einem anderen Server stammt.
+  kind_extra_note: 'Kein Spieler: Die Seltenheit bleibt so, wie sie hier gewählt wurde.'
+  player: Name im Spiel (genau)
   rank: Rang
-  alliance: Tag der Allianz
+  alliance: Allianz-Tag
   server: Server (nur wenn abweichend)
   rarity: Seltenheit
-  pid: Spieler-ID (optional, wird privat gehalten)
+  pid: Spieler-ID (optional, bleibt privat)
   send: Zur Genehmigung senden
-  sending: Wird gesendet…
-  sent: "{name} wurde gesendet. Wartet unten auf die Genehmigung durch einen Steward."
+  sending: Sende…
+  sent: "{name} wurde gesendet. Wartet unten auf die Genehmigung durch einen Verwalter."
   too_big: Das Bild ist zu groß zum Senden. Speichere es kleiner und versuche es erneut.
   list_title: Gesendete Sticker
   download_approved: Genehmigte herunterladen ({n})
   downloaded: Als {file} gespeichert. Sende die Datei mit dem nächsten Update an Claude.
-  loading: Lädt…
+  loading: Lade…
   failed: 'Die Liste konnte nicht geladen werden: {error}'
   none: Keine wartenden Sticker.
-  has_id: Spieler-ID beibehalten
+  has_id: Spieler-ID gespeichert
   sent_by: Gesendet von {name}, {date}
   approved_by: genehmigt von {name}
   status_waiting: Wartet auf Genehmigung
-  status_approved: 'Genehmigt: Wird mit dem nächsten Update hinzugefügt'
+  status_approved: 'Genehmigt: wird mit dem nächsten Update hinzugefügt'
   status_added: Im Spiel
   approve: Genehmigen
   reject: Ablehnen
@@ -1955,18 +1963,34 @@ sticker_new:
   clear: Aus der Liste löschen
   press_again: Erneut drücken
   error_name: Gib dem Sticker einen Namen.
-  error_id: Die ID muss aus 2–24 Buchstaben oder Zahlen bestehen.
+  error_id: Die ID muss aus 2–24 Buchstaben oder Ziffern bestehen.
   error_taken: Ein Sticker mit dieser ID existiert bereits. Ändere die ID.
-  error_player: Gib den In-Game-Namen des Spielers an.
-  error_alliance: Gib den Allianz-Tag des Gastes an.
-  error_server: Der Server muss eine Zahl sein.
-  error_pid: Eine Spieler-ID besteht nur aus Zahlen.
+  error_player: Gib den Namen des Spielers im Spiel ein.
+  error_alliance: Gib den Allianz-Tag des Gastes ein.
+  error_server: Der Server muss eine Nummer sein.
+  error_pid: Eine Spieler-ID besteht nur aus Ziffern.
   error_picture: Die Bilder konnten nicht gelesen werden. Versuche eine andere Datei.
   error_opaque: Der Sticker hat keinen transparenten Hintergrund. Entferne zuerst den Hintergrund.
   error_gone: Dieser Sticker ist nicht mehr in der Liste.
-  error_stewards_only: Nur Stewards können dies tun.
-  error_login: Melde dich erneut an und versuche es dann noch einmal.
+  error_stewards_only: Nur Verwalter können dies tun.
+  error_login: Melde dich erneut an und versuche es noch einmal.
   error_failed: Etwas ist schiefgelaufen. Versuche es erneut.
+  editing: "{name} bearbeiten: Erstelle ihn aus seinem Raw-Bild neu und sende dann das neue Bild zur Genehmigung. Name und Details bleiben unverändert."
+  edit_cancel: Bearbeitung abbrechen
+  send_edit: Neues Bild zur Genehmigung senden
+  edit_loading: Lade Raw-Bild von {name}…
+  edit_no_raw: "{name} hat kein gespeichertes Raw-Bild, daher wird stattdessen das Sticker-Bild geladen."
+  edit_failed: Das Bild von {name} konnte nicht geladen werden.
+  sent_edit: Das neue Bild von {name} wurde gesendet. Es wartet unten auf die Genehmigung durch einen Verwalter.
+  undo_sent: Das Rückgängigmachen der letzten Bearbeitung von {name} wartet unten auf die Genehmigung durch einen Verwalter.
+  mode_edit: Neues Bild für einen Sticker im Spiel
+  mode_undo: 'Letzte Bearbeitung rückgängig machen: Das vorherige Bild wird wiederhergestellt'
+  pic_new: Neues Bild
+  pic_now: Aktuelles Bild
+  pic_back: Wiederhergestelltes Bild
+  error_edit_waiting: Eine Bearbeitung oder ein Rückgängigmachen dieses Stickers wartet bereits. Genehmige, lehne ab oder lösche diese zuerst.
+  error_pending: Eine Bearbeitung und ein Rückgängigmachen desselben Stickers können nicht gleichzeitig warten. Bearbeite zuerst die wartende Anfrage.
+  error_not_edited: Dieser Sticker wurde nicht bearbeitet, daher gibt es nichts rückgängig zu machen.
 lantern_engage:
   title: Laternen-Engagement
   loading: Wird geladen…

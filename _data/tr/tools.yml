@@ -1873,81 +1873,89 @@ sticker_check:
   title: Çıkartma sanatı
   loading: Çıkartmalar yükleniyor…
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help: 'Her Keep the Lantern Lit çıkartması üç görseliyle birlikte: ham (çıkartmanın oluşturulduğu orijinal görsel, gönderildiği haliyle), normal (oyuncuların gördüğü görsel) ve Parlak (hareketli olan). Tamamlanmış çıkartmalar her üçünü de içerir. Açmak için bir görsele dokunun.'
+  help: 'Keep the Lantern Lit çıkartmalarının her biri üç görselden oluşur: ham (çıkartmanın yapıldığı orijinal, gönderildiği haliyle görsel), normal (oyuncuların gördüğü) ve Parlak (hareketli olan). Tamamlanmış çıkartmalar her üçünü de içerir. Açmak için bir görsele dokunun.'
   filter: Göster
   filter_all: Hepsi
-  filter_complete: Tamamlandı
-  filter_needs_raw: Ham hali gerekli
-  filter_needs_shiny: Parlak hali gerekli
+  filter_complete: Tamamlanmış
+  filter_needs_raw: Ham görsel gerekli
+  filter_needs_shiny: Parlak görsel gerekli
   filter_missing: Henüz görsel yok
-  filter_tool: Araçla yapılmış
-  tool_badge: Araçla yapılmış
+  filter_tool: Araç ile yapılmış
+  tool_badge: Araç ile yapılmış
+  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol edilmeli'
+  edit: Düzenle
+  edit_hint: Bu çıkartmayı Çıkartma düzenleyicide ham görselinden yeniden yapın
+  undo: Son düzenlemeyi geri al
+  undo_hint: Görseli son düzenlemeden önceki haline getirin (bir Yönetici onayladıktan sonra, bir sonraki güncellemeyle)
+  undo_sure: Geri almak için tekrar basın
   search: Bir çıkartma bul
-  none: Hiçbir çıkartma eşleşmiyor.
+  none: Eşleşen çıkartma yok.
   col_sticker: Çıkartma
   col_raw: Ham
   col_regular: Normal
   col_shiny: Parlak
   col_state: Durum
-  missing_pic: Henüz yapılmadı
+  missing_pic: Henüz yapılmamış
   broken_pic: Listelenmiş ancak dosya sitede yok
-  state_complete: Tamamlandı
-  state_needs_raw: Ham hali gerekli
-  state_needs_shiny: Parlak hali gerekli
-  state_needs_both: Ham ve Parlak hali gerekli
+  state_complete: Tamamlanmış
+  state_needs_raw: Ham görsel gerekli
+  state_needs_shiny: Parlak görsel gerekli
+  state_needs_both: Ham ve Parlak görsel gerekli
   state_missing: Henüz görsel yok
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
-  view_label: 'Görsellerini göster:'
+  view_label: 'Şunun görsellerini göster:'
   view_stickers: Çıkartmalar
   view_achievements: Başarılar
-  ach_level: Seviye {level}
+  ach_level: "{level}. Seviye"
   ach_earned: Kazanılan unvan
-  no_shiny_ach: Bu başarı için Parlak yok
+  no_shiny_ach: Bu başarı için Parlak görsel yok
 sticker_new:
-  raw: Ham fotoğraf (PNG, WebP veya JPEG)
+  title_editor: Çıkartma düzenleyici
+  help_editor: Bir oyuncunun ham görselinden yeni bir çıkartma yapın veya oyunda hâlihazırda bulunan bir çıkartmayı yeniden yapmak için Çıkartma sanatında Düzenle'ye basın. Görseli seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
+  raw: Ham görsel (PNG, WebP veya JPEG)
   preview_light: Albümde
   preview_dark: Koyu modda
   remove_bg: Arka planı kaldır
   tolerance: Arka plan renginin ne kadarının kaldırılacağı
-  outline: Beyaz kenarlık ekle
-  made_size: 'Çıkartma: 480''e sığdırılmadan önce {w} × {h} piksel.'
-  solid_warning: 'Resmin arka planı dolu: onu kaldırın, aksi takdirde çıkartma kare şeklinde görünür.'
-  empty: 'Resimden hiçbir şey kalmadı: daha az arka plan kaldırın.'
-  bad_type: Bu, aracın okuyabileceği bir resim türü değil (PNG, WebP veya JPEG).
-  name: Çıkartmanın adı
-  id: Çıkartma kimliği (harf ve rakamlar; asla değişmez)
+  outline: Beyaz bir dış hat ekle
+  made_size: 'Çıkartma: 480''e sığdırılmadan önce {w} × {h} px.'
+  solid_warning: 'Görselin arka planı dolu: arka planı kaldırın, aksi takdirde çıkartma kare şeklinde görünecektir.'
+  empty: 'Görselden hiçbir şey kalmadı: arka planı daha az kaldırın.'
+  bad_type: Bu, aracın okuyabileceği bir görsel türü değil (PNG, WebP veya JPEG).
+  name: Çıkartma üzerindeki isim
+  id: Çıkartma kimliği (harfler ve rakamlar; asla değişmez)
   kind: Kim olduğu
   kind_member: Bir WLO oyuncusu
   kind_guest: Başka bir ittifaktan misafir
   kind_extra: Çeşitli ögeler (oyuncu değil)
-  kind_member_note: Rütbe ve nadirlik, ertesi günden itibaren oyundaki oyuncu verisini takip eder; bunlar sadece başlangıç içindir.
-  kind_guest_note: Bir misafir kendi albüm sayfasına sahip olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
-  kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen olarak kalır.'
-  player: Oyun içi ad (tam olarak)
+  kind_member_note: Rütbe ve nadirlik, ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece başlangıçtır.
+  kind_guest_note: Bir misafirin kendi albüm sayfaları olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
+  kind_extra_note: 'Oyuncu değil: nadirliği burada seçildiği gibi kalır.'
+  player: Oyun içi isim (tam olarak)
   rank: Rütbe
   alliance: İttifak etiketi
   server: Sunucusu (sadece farklıysa)
   rarity: Nadirlik
-  pid: Oyuncu Kimliği (isteğe bağlı, gizli tutulur)
+  pid: Oyuncu kimliği (isteğe bağlı, gizli tutulur)
   send: Onaya gönder
-  sending: Gönderiliyor...
-  sent: "{name} gönderildi. Aşağıda yetkili onayı bekleniyor."
-  too_big: Resim gönderilmek için çok büyük. Daha küçük kaydedip tekrar deneyin.
+  sending: Gönderiliyor…
+  sent: "{name} gönderildi. Aşağıda Yönetici onayı bekliyor."
+  too_big: Görsel gönderilmek için çok büyük. Boyutunu küçültüp tekrar deneyin.
   list_title: Gönderilen çıkartmalar
-  download_approved: Onaylananları indir ({n})
-  downloaded: "{file} olarak kaydedildi. Bir sonraki güncellemede dosyayı Claude'a gönderin."
-  loading: Yükleniyor...
+  download_approved: Onaylıyı indir ({n})
+  downloaded: "{file} olarak kaydedildi. Bir sonraki güncelleme için dosyayı Claude'a gönderin."
+  loading: Yükleniyor…
   failed: 'Liste yüklenemedi: {error}'
   none: Bekleyen çıkartma yok.
   has_id: oyuncu kimliği tutuldu
   sent_by: "{name} tarafından gönderildi, {date}"
   approved_by: "{name} tarafından onaylandı"
   status_waiting: Onay bekleniyor
-  status_approved: 'Onaylandı: bir sonraki güncellemede eklenecek'
+  status_approved: 'Onaylandı: bir sonraki güncellemeyle eklenecek'
   status_added: Oyunda
   approve: Onayla
   reject: Reddet
@@ -1955,18 +1963,34 @@ sticker_new:
   clear: Listeden temizle
   press_again: Tekrar basın
   error_name: Çıkartmaya bir isim verin.
-  error_id: Kimlik 2–24 harf veya rakamdan oluşmalıdır.
+  error_id: Kimlik 2-24 arası harf veya rakam olmalıdır.
   error_taken: Bu kimliğe sahip bir çıkartma zaten var. Kimliği değiştirin.
-  error_player: Oyuncunun oyun içi adını girin.
+  error_player: Oyuncunun oyun içi ismini girin.
   error_alliance: Misafirin ittifak etiketini girin.
   error_server: Sunucu bir sayı olmalıdır.
   error_pid: Oyuncu kimliği sadece rakamlardan oluşmalıdır.
-  error_picture: Resimler okunamadı. Başka bir dosya deneyin.
+  error_picture: Görseller okunamadı. Başka bir dosya deneyin.
   error_opaque: Çıkartmanın şeffaf bir arka planı yok. Önce arka planı kaldırın.
   error_gone: Bu çıkartma artık listede değil.
-  error_stewards_only: Bunu sadece yetkililer yapabilir.
+  error_stewards_only: Bunu sadece Yöneticiler yapabilir.
   error_login: Tekrar giriş yapın ve tekrar deneyin.
-  error_failed: Bir şeyler ters gitti. Tekrar deneyin.
+  error_failed: Bir hata oluştu. Tekrar deneyin.
+  editing: "{name} düzenleniyor: ham görselinden yeniden yapın, ardından yeni görseli onaya gönderin. İsmi ve detayları aynı kalacaktır."
+  edit_cancel: Düzenlemeyi iptal et
+  send_edit: Yeni görseli onaya gönder
+  edit_loading: "{name} adlı öğenin ham görseli yükleniyor…"
+  edit_no_raw: "{name} öğesinin kayıtlı bir ham görseli yok, bu yüzden çıkartma görseli yüklendi."
+  edit_failed: "{name} adlı öğenin görseli yüklenemedi."
+  sent_edit: "{name} adlı öğenin yeni görseli gönderildi. Aşağıda Yönetici onayı bekliyor."
+  undo_sent: "{name} adlı öğenin son düzenlemesinin geri alınması aşağıda Yönetici onayı bekliyor."
+  mode_edit: Oyundaki bir çıkartma için yeni görsel
+  mode_undo: 'Son düzenlemeyi geri al: önceki görsel geri gelecek'
+  pic_new: Yeni görsel
+  pic_now: Şimdiki görsel
+  pic_back: Geri gelecek görsel
+  error_edit_waiting: Bu çıkartma için hâlihazırda bekleyen bir düzenleme veya geri alma işlemi var. Önce onu onaylayın, reddedin veya temizleyin.
+  error_pending: Aynı çıkartma için hem bir düzenleme hem de bir geri alma işlemi aynı anda bekleyemez. Önce bekleyen işlemi halledin.
+  error_not_edited: Bu çıkartma düzenlenmemiş, dolayısıyla geri alınacak bir şey yok.
 lantern_engage:
   title: Fener katılımı
   loading: Yükleniyor…

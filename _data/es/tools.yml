@@ -1870,103 +1870,127 @@ map_seasons:
   confirm_s2: 'Esto mueve nuestro servidor ({server}) al mapa de la Temporada 2: la página del mapa se abrirá en la Temporada 2 para todos. ¿Guardar?'
   confirm_s1: Esto devuelve nuestro servidor ({server}) al mapa de la Temporada 1 para todos. ¿Guardar?
 sticker_check:
-  title: Arte de stickers
-  loading: Cargando los stickers…
-  failed: 'No se pudieron cargar los stickers: {error}'
-  help: 'Cada sticker de Keep the Lantern Lit con sus tres imágenes: cruda (la imagen original desde la que se creó el sticker, tal como se envió), regular (la imagen que ven los jugadores) y Brillante (la animada). Los stickers completos tienen las tres. Toca una imagen para abrirla.'
+  title: Arte de pegatinas
+  loading: Cargando las pegatinas…
+  failed: 'Las pegatinas no pudieron cargarse: {error}'
+  help: 'Cada pegatina de Keep the Lantern Lit con sus tres imágenes: cruda (la imagen original desde la que se creó la pegatina, tal como se envió), normal (la imagen que ven los jugadores) y brillante (la animada). Las pegatinas completas tienen las tres. Toca una imagen para abrirla.'
   filter: Mostrar
-  filter_all: Todos
-  filter_complete: Completos
+  filter_all: Todas
+  filter_complete: Completas
   filter_needs_raw: Necesita la cruda
-  filter_needs_shiny: Necesita una Brillante
+  filter_needs_shiny: Necesita una brillante
   filter_missing: Aún sin imagen
-  filter_tool: Hecho con herramienta
-  tool_badge: Hecho con herramienta
-  search: Buscar un sticker
-  none: No hay stickers que coincidan.
-  col_sticker: Sticker
+  filter_tool: Hecha con la herramienta
+  tool_badge: Hecha con la herramienta
+  tool_hint_editor: 'Hecha con el editor de pegatinas, no a mano: merece una revisión'
+  edit: Editar
+  edit_hint: Rehacer esta pegatina desde su imagen cruda en el editor de pegatinas
+  undo: Deshacer última edición
+  undo_hint: Recuperar la imagen anterior a la última edición (después de que un Steward la apruebe, con la siguiente actualización)
+  undo_sure: Presiona de nuevo para deshacer
+  search: Buscar una pegatina
+  none: No hay pegatinas que coincidan.
+  col_sticker: Pegatina
   col_raw: Cruda
-  col_regular: Regular
+  col_regular: Normal
   col_shiny: Brillante
   col_state: Estado
-  missing_pic: Aún no creado
-  broken_pic: Listado, pero el archivo no está en el sitio
-  state_complete: Completo
+  missing_pic: Aún sin crear
+  broken_pic: Listada, pero el archivo no está en el sitio
+  state_complete: Completa
   state_needs_raw: Necesita la cruda
-  state_needs_shiny: Necesita una Brillante
-  state_needs_both: Necesita la cruda y una Brillante
+  state_needs_shiny: Necesita una brillante
+  state_needs_both: Necesita la cruda y una brillante
   state_missing: Aún sin imagen
   rarity_common: Común
   rarity_uncommon: Poco común
-  rarity_rare: Raro
-  rarity_epic: Épico
+  rarity_rare: Rara
+  rarity_epic: Épica
   rarity_relic: Reliquia
   view_label: Mostrar las imágenes de
-  view_stickers: Stickers
+  view_stickers: Pegatinas
   view_achievements: Logros
   ach_level: Nivel {level}
   ach_earned: Título obtenido
-  no_shiny_ach: No hay versión Brillante para este logro
+  no_shiny_ach: No hay brillante para este logro
 sticker_new:
-  raw: Imagen original (PNG, WebP o JPEG)
+  title_editor: Editor de pegatinas
+  help_editor: Crea una nueva pegatina a partir de la imagen cruda de un jugador, o presiona Editar en Arte de pegatinas para rehacer una que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíala. Un Steward la aprueba y las pegatinas aprobadas se unirán al juego en la siguiente actualización del sitio. Solo los Stewards ven esto.
+  raw: Imagen cruda (PNG, WebP o JPEG)
   preview_light: En el álbum
-  preview_dark: En modo oscuro
+  preview_dark: En oscuro
   remove_bg: Eliminar fondo
-  tolerance: Cantidad de color de fondo a eliminar
-  outline: Añadir borde blanco
-  made_size: 'El sticker: {w} × {h} px antes de ajustar a 480.'
-  solid_warning: 'La imagen tiene un fondo sólido: elimínalo o el sticker quedará cuadrado.'
+  tolerance: Cuánto del color de fondo eliminar
+  outline: Añadir un contorno blanco
+  made_size: 'La pegatina: {w} × {h} px antes de ajustar a 480.'
+  solid_warning: 'La imagen tiene un fondo sólido: elimínalo, o la pegatina será un cuadrado.'
   empty: 'No queda nada de la imagen: elimina menos fondo.'
-  bad_type: Ese tipo de archivo no puede ser leído por la herramienta (PNG, WebP o JPEG).
-  name: Nombre en el sticker
-  id: Id del sticker (letras y dígitos; no cambia)
+  bad_type: Esa no es una imagen que la herramienta pueda leer (PNG, WebP o JPEG).
+  name: Nombre en la pegatina
+  id: Id de la pegatina (letras y dígitos; nunca cambia)
   kind: Quién es
   kind_member: Un jugador de WLO
   kind_guest: Un invitado de otra alianza
-  kind_extra: Otros (no es jugador)
-  kind_member_note: El rango y la rareza seguirán al jugador en el juego a partir del día siguiente; esto es solo un inicio.
-  kind_guest_note: Un invitado tiene sus propias páginas en el álbum. Añade su servidor solo si pertenece a otro.
-  kind_extra_note: 'No es un jugador: su rareza permanece la elegida aquí.'
+  kind_extra: Varios (no es un jugador)
+  kind_member_note: El rango y la rareza seguirán al jugador en el juego desde el día siguiente; esto es solo un comienzo.
+  kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si están en otro servidor.
+  kind_extra_note: 'No es un jugador: su rareza se mantiene como la elegida aquí.'
   player: Nombre en el juego (exacto)
   rank: Rango
   alliance: Etiqueta de su alianza
   server: Su servidor (solo si es otro)
   rarity: Rareza
-  pid: ID de jugador (opcional, privado)
+  pid: ID del jugador (opcional, se mantiene privado)
   send: Enviar para aprobación
-  sending: Enviando...
-  sent: "{name} fue enviado. Espera la aprobación de un Steward a continuación."
+  sending: Enviando…
+  sent: "{name} fue enviada. Espera la aprobación de un Steward abajo."
   too_big: La imagen es demasiado grande para enviarla. Guárdala con menor tamaño e inténtalo de nuevo.
-  list_title: Stickers enviados
-  download_approved: Descargar aprobados ({n})
-  downloaded: Guardado como {file}. Envía el archivo a Claude en la próxima actualización.
-  loading: Cargando...
+  list_title: Pegatinas enviadas
+  download_approved: Descargar aprobadas ({n})
+  downloaded: Guardado como {file}. Envía el archivo a Claude con la próxima actualización.
+  loading: Cargando…
   failed: 'La lista no pudo cargarse: {error}'
-  none: No hay stickers en espera.
+  none: No hay pegatinas esperando.
   has_id: ID de jugador guardado
-  sent_by: Enviado por {name}, {date}
-  approved_by: aprobado por {name}
+  sent_by: Enviada por {name}, {date}
+  approved_by: aprobada por {name}
   status_waiting: Esperando aprobación
-  status_approved: 'Aprobado: se añadirá en la próxima actualización'
+  status_approved: 'Aprobada: se une en la próxima actualización'
   status_added: En el juego
   approve: Aprobar
   reject: Rechazar
   withdraw: Retirar
   clear: Eliminar de la lista
-  press_again: Presionar de nuevo
-  error_name: Pon un nombre al sticker.
+  press_again: Presiona de nuevo
+  error_name: Dale un nombre a la pegatina.
   error_id: El id debe tener entre 2 y 24 letras o dígitos.
-  error_taken: Ya existe un sticker con ese id. Cambia el id.
+  error_taken: Ya existe una pegatina con ese id. Cambia el id.
   error_player: Indica el nombre del jugador en el juego.
   error_alliance: Indica la etiqueta de la alianza del invitado.
   error_server: El servidor debe ser un número.
-  error_pid: El ID de jugador solo debe contener dígitos.
-  error_picture: No se pudieron leer las imágenes. Prueba con otro archivo.
-  error_opaque: El sticker no tiene fondo transparente. Primero elimina el fondo.
-  error_gone: Ese sticker ya no está en la lista.
+  error_pid: Un ID de jugador solo debe tener dígitos.
+  error_picture: Las imágenes no pudieron leerse. Prueba con otro archivo.
+  error_opaque: La pegatina no tiene fondo transparente. Elimina el fondo primero.
+  error_gone: Esa pegatina ya no está en la lista.
   error_stewards_only: Solo los Stewards pueden hacer esto.
   error_login: Inicia sesión de nuevo e inténtalo una vez más.
   error_failed: Algo salió mal. Inténtalo de nuevo.
+  editing: 'Editando {name}: reházla desde su imagen cruda, luego envía la nueva imagen para aprobación. Su nombre y detalles se mantienen igual.'
+  edit_cancel: Cancelar la edición
+  send_edit: Enviar la nueva imagen para aprobación
+  edit_loading: Cargando la imagen cruda de {name}…
+  edit_no_raw: "{name} no tiene guardada una imagen cruda, por lo que se carga la imagen de su pegatina en su lugar."
+  edit_failed: La imagen de {name} no pudo cargarse.
+  sent_edit: La nueva imagen de {name} fue enviada. Espera la aprobación de un Steward abajo.
+  undo_sent: La anulación de la última edición de {name} espera la aprobación de un Steward abajo.
+  mode_edit: Nueva imagen para una pegatina en el juego
+  mode_undo: 'Deshacer su última edición: vuelve la imagen anterior'
+  pic_new: Imagen nueva
+  pic_now: Imagen actual
+  pic_back: Imagen que vuelve
+  error_edit_waiting: Ya hay una edición o anulación de esa pegatina esperando. Apruébala, recházala o límpiala primero.
+  error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
+  error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
 lantern_engage:
   title: Participación en la linterna
   loading: Cargando…
