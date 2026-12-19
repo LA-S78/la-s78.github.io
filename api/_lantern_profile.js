@@ -9,7 +9,7 @@
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
-import { picture } from './_lantern_book.js';
+import { PREP, picture, pictureBytes, prepName } from './_lantern_book.js';
 import { titleKey, titleList } from './_lantern_titles.js';
 import { wornPicture } from './_lantern_looks.js';
 
@@ -168,20 +168,42 @@ const render = (svg) =>
     font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
   }).render();
 
-// The card's fixed layer, drawn once per server for each frame (owner, 2026-12-19, CPU cuts:
-// resvg decoded the 1600 px banner on every card): the card, the banner, the level bar's track
-// and the frame around the picture, as raw pixels; a failure isn't kept
+// The card's fixed layer, once per server for each frame (owner, 2026-12-19, CPU cuts: resvg
+// decoded the 1600 px banner on every card): the card, the banner, the level bar's track and
+// the frame around the picture, as raw pixels. The build prepares it for every frame
+// (_scripts/lantern_prep.mjs, images/lantern/prep/card/…); made here only when that's missing.
+// A failure isn't kept
 const bases = new Map();
+/** The prepared layer's path for a frame ('' none). */
+export const prepCard = (framePath = '') =>
+  `${PREP}/card/${framePath ? prepName(framePath) : 'plain'}.png`;
 function cardBase(site, framePath) {
   const key = `${site}|${framePath || ''}`;
   if (!bases.has(key)) {
     const job = (async () => {
+      const ready = await pictureBytes(site, prepCard(framePath));
+      if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       const [banner, frame] = await Promise.all([
         picture(site, '/images/lantern/banner.webp', 1600),
         framePath ? picture(site, framePath, 512) : null,
       ]);
-      const drawn =
-        render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+      const out = await makeCard(banner, frame);
+      // Without the banner (unreadable for now): drawn, but not kept
+      if (!banner) bases.delete(key);
+      return out;
+    })().catch((err) => {
+      bases.delete(key);
+      throw err;
+    });
+    bases.set(key, job);
+  }
+  return bases.get(key);
+}
+
+/** The fixed layer from the banner's and frame's data URLs, as raw pixels (unpremultiplied). */
+export async function makeCard(banner, frame) {
+  const drawn =
+    render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
     <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
     <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
@@ -195,19 +217,7 @@ function cardBase(site, framePath) {
   <rect x="24" y="282" width="952" height="46" rx="23" fill="#dccaa1"/>
   ${frame ? `<image href="${frame}" x="${242 - FRAME / 2}" y="${440 - FRAME / 2}" width="${FRAME}" height="${FRAME}"/>` : ''}
 </svg>`);
-      const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
-      // Unpremultiplied once, so each card only lays its words on top
-      const out = await sharp(Buffer.from(drawn.pixels), { raw })
-        .raw()
-        .toBuffer({ resolveWithObject: true });
-      // Without the banner (unreadable for now): drawn, but not kept
-      if (!banner) bases.delete(key);
-      return out;
-    })().catch((err) => {
-      bases.delete(key);
-      throw err;
-    });
-    bases.set(key, job);
-  }
-  return bases.get(key);
+  const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
+  // Unpremultiplied once, so each card only lays its words on top
+  return sharp(Buffer.from(drawn.pixels), { raw }).raw().toBuffer({ resolveWithObject: true });
 }

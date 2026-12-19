@@ -659,6 +659,7 @@ Rules:
 - **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.
 - **Read related things as one key.** A hash read whole (`HGETALL`) is one command however many fields it holds, so keep what's always read together in one hash, not several (the spark round's catches: ~95 commands a round as five hashes, 17 as one).
 - **Start-up is CPU too.** Load heavy libraries (`@vercel/blob`, sharp, resvg) inside the function that needs them (`await import(...)`), not at the top of a file that every call loads.
+- **Prepare fixed picture parts in the build.** `_scripts/lantern_prep.mjs` writes `/images/lantern/prep/`; a new fixed part (a cover, frame, sticker) is prepared by the next deploy, and the server draws it itself until then.
 - **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
 - If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
 

@@ -2112,6 +2112,7 @@ usage_card:
   flag_over: "{what}: {n} used, past the free limit."
   not_counted: "Not counted here: Vercel's function storage, data transfer and CDN requests (only Vercel can see them)."
   parts_title: "Where today's use went"
+  outside_cpu: "Outside the calls: {starts} starting {n} servers (about {each} each) · {after} after answering (pictures, live updates, saving) and between calls."
   parts_note: "A part's CPU is measured per call, so calls running at the same time can count some of it twice; the meter above counts each server's CPU once."
   nothing_yet: "Nothing counted yet today."
   col_part: "Part of the site"

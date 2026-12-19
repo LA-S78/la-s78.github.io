@@ -99,60 +99,80 @@ async function scene(site, theme) {
   if (!scenes.has(key)) {
     const res = await fetch(key, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) throw new Error(`scene ${res.status}`);
-    const raw = Buffer.from(await res.arrayBuffer());
-    // Classic's picture is the brazier alone: set on a dark square, at the bottom
-    const meta = await sharp(raw).metadata();
-    const flat =
-      meta.width === SIZE && (meta.pageHeight || meta.height) === SIZE
-        ? await sharp(raw).png().toBuffer()
-        : await sharp({
-            create: { width: SIZE, height: SIZE, channels: 4, background: '#1d1a17' },
-          })
-            .composite([
-              {
-                input: await sharp(raw).resize({ height: 330 }).png().toBuffer(),
-                gravity: 'south',
-              },
-            ])
-            .png()
-            .toBuffer();
-    scenes.set(key, flat);
+    scenes.set(key, await makeScene(Buffer.from(await res.arrayBuffer())));
   }
   return scenes.get(key);
 }
 
+/** A theme's scene as a SIZE square PNG (Classic's brazier alone: on a dark square, at the bottom). */
+export async function makeScene(raw) {
+  await loadSharp();
+  const meta = await sharp(raw).metadata();
+  return meta.width === SIZE && (meta.pageHeight || meta.height) === SIZE
+    ? sharp(raw).png().toBuffer()
+    : sharp({
+        create: { width: SIZE, height: SIZE, channels: 4, background: '#1d1a17' },
+      })
+        .composite([
+          {
+            input: await sharp(raw).resize({ height: 330 }).png().toBuffer(),
+            gravity: 'south',
+          },
+        ])
+        .png()
+        .toBuffer();
+}
+
 /**
  * The scene with the band, rope, glows and the five painted lanterns, as PNG: once per instance
- * and theme (only the sparks change from frame to frame).
+ * and theme (only the sparks change from frame to frame). The build prepares it for each theme
+ * (_scripts/lantern_prep.mjs: images/lantern/prep/spark/<theme>.png, owner, 2026-12-19, CPU
+ * cuts); made here only when that's missing.
  */
 const lit = new Map();
+export const prepSpark = (theme) => `/images/lantern/prep/spark/${theme}.png`;
 async function litScene(site, theme) {
   await loadSharp();
   const key = `${site}|${theme}`;
   if (!lit.has(key)) {
+    const ready = await fetch(`${site}${prepSpark(theme)}`, { signal: AbortSignal.timeout(4000) })
+      .then(async (res) => (res.ok ? Buffer.from(await res.arrayBuffer()) : null))
+      .catch(() => null);
+    if (ready) {
+      lit.set(key, ready);
+      return ready;
+    }
     const lamps = await Promise.all(
       LANTERN_COLORS.map(async (_, col) => {
         const res = await fetch(`${site}/images/lantern/lamps/lamp-${col}.webp`, {
           signal: AbortSignal.timeout(4000),
         });
         if (!res.ok) throw new Error(`lamp ${res.status}`);
-        const input = await sharp(Buffer.from(await res.arrayBuffer()))
-          .resize({ width: LAMP_W, height: LAMP_H, fit: 'fill' })
-          .png()
-          .toBuffer();
-        return { input, left: colX(col) - Math.round(LAMP_W / 2), top: LAMP_TOP };
+        return Buffer.from(await res.arrayBuffer());
       }),
     );
-    const base = await scene(site, theme);
-    lit.set(
-      key,
-      await sharp(base)
-        .composite([{ input: Buffer.from(underSvg()) }, ...lamps])
-        .png()
-        .toBuffer(),
-    );
+    lit.set(key, await makeLit(await scene(site, theme), lamps));
   }
   return lit.get(key);
+}
+
+/** The lit scene from the scene (PNG, SIZE square) and the five lamps' pictures. */
+export async function makeLit(base, lamps) {
+  await loadSharp();
+  const laid = await Promise.all(
+    lamps.map(async (bytes, col) => ({
+      input: await sharp(bytes)
+        .resize({ width: LAMP_W, height: LAMP_H, fit: 'fill' })
+        .png()
+        .toBuffer(),
+      left: colX(col) - Math.round(LAMP_W / 2),
+      top: LAMP_TOP,
+    })),
+  );
+  return sharp(base)
+    .composite([{ input: Buffer.from(underSvg()) }, ...laid])
+    .png()
+    .toBuffer();
 }
 
 /** A frame as WebP: the scene with the lanterns and the sparks at a step. */

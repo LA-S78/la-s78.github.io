@@ -167,6 +167,14 @@ JS
 step 'Copying shared assets to the site root'
 %w[images js].each { |d| FileUtils.cp_r(d, SITE) }
 
+# Lantern picture parts (book pages, card bases, stickers, spark scenes) drawn once
+# here so the servers don't redraw them after every start. Optional: without
+# node_modules (npm ci) the servers simply draw them as before.
+step 'Preparing Lantern pictures (images/lantern/prep)'
+unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lantern/prep'))
+  warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
+end
+
 # Each folder in _css/ becomes one stylesheet: _css/style/*.css -> /css/style.css.
 # Pieces are joined in filename order (05-, 10-, 15- ...). Order matters in CSS:
 # when two rules conflict, the later one wins, so media queries stay last.
