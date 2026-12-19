@@ -63,11 +63,12 @@ const keys = (env, id = '') => {
     lock: `${p}spark-lock`,
     last: `${p}spark-last`,
     gap: `${p}spark-gap`,
-    caught: `${p}spark:${id}:caught`,
-    score: `${p}spark:${id}:score`,
-    names: `${p}spark:${id}:names`,
-    shiny: `${p}spark:${id}:shiny`,
-    reply: `${p}spark:${id}:reply`,
+    // Everything about a round's catches in one hash, read in one command at each of its
+    // steps (2026-12-19: five hashes made a round cost ~100 commands): fields
+    // c:<spark index> = who caught it, s:<uid> = their score, n:<uid> = their name,
+    // h:<uid> = their Shiny finds, r:<uid> = where to send their summary
+    state: `${p}spark:${id}`,
+    miss: (uid) => `${p}spark:${id}:miss:${uid}`,
   };
 };
 
@@ -113,17 +114,15 @@ export async function readRound({ env = process.env } = {}) {
  * { uid: [{ sticker, rarity, xp }] }, reply: { uid: { lang, app, token } } }.
  */
 export async function roundState(id, { env = process.env } = {}) {
-  const k = keys(env, id);
-  const [caught, score, names, shiny, reply] = await store(
-    [
-      ['HGETALL', k.caught],
-      ['HGETALL', k.score],
-      ['HGETALL', k.names],
-      ['HGETALL', k.shiny],
-      ['HGETALL', k.reply],
-    ],
-    { env },
-  );
+  const [flat] = await store([['HGETALL', keys(env, id).state]], { env });
+  const all = hash(flat);
+  const part = (prefix) =>
+    Object.fromEntries(
+      Object.entries(all)
+        .filter(([f]) => f.startsWith(prefix))
+        .map(([f, v]) => [f.slice(prefix.length), v]),
+    );
+  const [caught, score, names, shiny, reply] = ['c:', 's:', 'n:', 'h:', 'r:'].map(part);
   const found = (text) =>
     String(text)
       .split(',')
@@ -133,12 +132,12 @@ export async function roundState(id, { env = process.env } = {}) {
         return { sticker, rarity, xp: Number(xp) || 0 };
       });
   return {
-    caught: new Set(Object.keys(hash(caught)).map(Number)),
-    score: Object.fromEntries(Object.entries(hash(score)).map(([u, n]) => [u, Number(n)])),
-    names: hash(names),
-    shiny: Object.fromEntries(Object.entries(hash(shiny)).map(([u, t]) => [u, found(t)])),
+    caught: new Set(Object.keys(caught).map(Number)),
+    score: Object.fromEntries(Object.entries(score).map(([u, n]) => [u, Number(n)])),
+    names,
+    shiny: Object.fromEntries(Object.entries(shiny).map(([u, t]) => [u, found(t)])),
     reply: Object.fromEntries(
-      Object.entries(hash(reply)).map(([u, t]) => {
+      Object.entries(reply).map(([u, t]) => {
         const [lang, app, token] = String(t).split(' ');
         return [u, { lang, app, token }];
       }),
@@ -406,16 +405,18 @@ export async function catchSpark({
   const k = keys(env, round.id);
   const cleanName = String(name).slice(0, 60);
   const remember = [
-    ['HSET', k.names, uid, cleanName],
-    ['EXPIRE', k.names, DAY_S],
+    [
+      'HSET',
+      k.state,
+      `n:${uid}`,
+      cleanName,
+      ...(reply?.app && reply?.token
+        ? [`r:${uid}`, `${reply.lang || 'en'} ${reply.app} ${reply.token}`]
+        : []),
+    ],
+    ['EXPIRE', k.state, DAY_S],
   ];
-  if (reply?.app && reply?.token) {
-    remember.push(
-      ['HSET', k.reply, uid, `${reply.lang || 'en'} ${reply.app} ${reply.token}`],
-      ['EXPIRE', k.reply, 3600],
-    );
-  }
-  const missKey = `${k.caught}:miss:${uid}`;
+  const missKey = k.miss(uid);
   const [blocked] = await store([['GET', missKey], ...remember], { env });
   if (blocked) return { result: 'quick' };
   const index = sparkInReach(round.seed, step, col, { steps: round.steps });
@@ -423,18 +424,11 @@ export async function catchSpark({
     await store([['SET', missKey, '1', 'PX', MISS_MS]], { env });
     return { result: 'none' };
   }
-  const [won] = await store(
-    [
-      ['HSETNX', k.caught, String(index), uid],
-      ['EXPIRE', k.caught, DAY_S],
-    ],
-    { env },
-  );
+  const [won] = await store([['HSETNX', k.state, `c:${index}`, uid]], { env });
   if (Number(won) !== 1) return { result: 'taken' };
   const player = `${lanternPrefix(env)}p:${uid}`;
   const cmds = [
-    ['HINCRBY', k.score, uid, 1],
-    ['EXPIRE', k.score, DAY_S],
+    ['HINCRBY', k.state, `s:${uid}`, 1],
     ['HSET', player, 'name', cleanName],
     ['HINCRBY', player, 'coins', COINS.spark],
   ];
@@ -447,14 +441,13 @@ export async function catchSpark({
     const shinyXp = stickerXp(sticker.rarity, { shiny: true, duplicate: Number(count) > 1 });
     shiny = { sticker, rarity: sticker.rarity, xp: shinyXp };
     xp += shinyXp;
-    const [had] = await store([['HGET', k.shiny, uid]], { env });
+    const [had] = await store([['HGET', k.state, `h:${uid}`]], { env });
     const entry = `${sticker.id}|${sticker.rarity}|${shinyXp}`;
     cmds.push(
       ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
       ...countCmds(lanternPrefix(env), uid, 'shiny', 1),
       ['HINCRBY', player, `s:${sticker.id}`, 1],
-      ['HSET', k.shiny, uid, had ? `${had},${entry}` : entry],
-      ['EXPIRE', k.shiny, DAY_S],
+      ['HSET', k.state, `h:${uid}`, had ? `${had},${entry}` : entry],
     );
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);

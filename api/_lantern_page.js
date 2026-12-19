@@ -8,7 +8,8 @@
 //   GET  ?lantern=round                  the spark round alone ({ now, round }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
 //   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
-//   GET  ?lantern=engagement[&days=n]    Stewards: the engagement tracker's last n days
+//   GET  ?lantern=engagement[&days=n][&set=on|off]  Stewards: the engagement tracker's last n
+//                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
@@ -119,7 +120,7 @@ import { getWaitUntil } from './_after_response.js';
 import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
 import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './_lantern_round.js';
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
-import { engagement, track, viaOf } from './_lantern_engage.js';
+import { engagement, setTracking, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 import { TRADER_COST, chooseTitle, titleKey, titleList, traderTitle } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
@@ -271,6 +272,9 @@ export async function lanternPage(req, res, { session, steward }) {
     if (req.method === 'GET' && req.query?.lantern === 'engagement') {
       // Stewards only: the tracker's last days (js/lantern-engage.js)
       if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      // &set=on|off: resume or pause it (paused by default; owner, 2026-12-19)
+      if (['on', 'off'].includes(req.query?.set))
+        await setTracking(lanternPrefix(), req.query.set === 'on');
       const out = await engagement({ prefix: lanternPrefix(), days: req.query?.days });
       return res.status(200).json({ now: Date.now(), ...out });
     }
