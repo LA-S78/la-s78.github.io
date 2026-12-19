@@ -462,6 +462,7 @@ bot_lantern:
   achieve_need_stokes: "{n} stokes"
   achieve_need_kinds: "{n} stickers"
   achieve_need_shinies: "{n} Shinies"
+  achieve_need_shinyKinds: "{n} Shiny kinds"
   album_extras: "🎲 **Odds & ends**"
   album_achievements: "🏆 **Achievements**"
   album_achieve_locked: "🔒 Level {level}"

@@ -2324,6 +2324,7 @@ lantern:
   achieve_need_stokes: "{n} stokes"
   achieve_need_kinds: "{n} stickers"
   achieve_need_shinies: "{n} Shinies"
+  achieve_need_shinyKinds: "{n} Shiny kinds"
   achieve_note_titles: "Earned, never found: one for each title your level brings, and for some titles earned by play. They don't count towards your album."
   achieve_locked: "not yet earned"
   achieve_new: "🏆 New achievement: {name}!"
