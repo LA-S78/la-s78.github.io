@@ -1873,12 +1873,12 @@ sticker_check:
   title: Çıkartma sanatı
   loading: Çıkartmalar yükleniyor…
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help: 'Feneri Yak çıkartmalarının her biri üç resimden oluşur: ham (çıkartmanın yapıldığı orijinal resim, gönderildiği haliyle), normal (oyuncuların gördüğü resim) ve Parlak (animasyonlu olan). Tamamlanmış çıkartmalar her üçünü de içerir. Bir resmi açmak için üzerine dokunun.'
+  help: 'Keep the Lantern Lit çıkartmalarının üç resmi vardır: ham (çıkartmanın yapıldığı orijinal resim, gönderildiği haliyle), normal (oyuncuların gördüğü resim) ve Parlak (hareketli olan). Tamamlanmış çıkartmaların üçü de mevcuttur. Açmak için bir resme dokunun.'
   filter: Göster
-  filter_all: Hepsi
-  filter_complete: Tamamlandı
-  filter_needs_raw: Ham resim gerekiyor
-  filter_needs_shiny: Parlak resim gerekiyor
+  filter_all: Tümü
+  filter_complete: Tamamlanmış
+  filter_needs_raw: Ham resim gerekli
+  filter_needs_shiny: Parlak resim gerekli
   filter_missing: Henüz resim yok
   search: Bir çıkartma bul
   none: Eşleşen çıkartma yok.
@@ -1890,15 +1890,21 @@ sticker_check:
   missing_pic: Henüz yapılmadı
   broken_pic: Listelenmiş ancak dosya sitede yok
   state_complete: Tamamlandı
-  state_needs_raw: Ham resim gerekiyor
-  state_needs_shiny: Parlak resim gerekiyor
-  state_needs_both: Ham ve Parlak resim gerekiyor
+  state_needs_raw: Ham resim gerekli
+  state_needs_shiny: Parlak resim gerekli
+  state_needs_both: Ham ve Parlak resim gerekli
   state_missing: Henüz resim yok
   rarity_common: Yaygın
-  rarity_uncommon: Sıradan
+  rarity_uncommon: Sıra Dışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
+  view_label: Şunun resimlerini göster
+  view_stickers: Çıkartmalar
+  view_achievements: Başarılar
+  ach_level: Seviye {level}
+  ach_earned: Kazanılan unvan
+  no_shiny: Başarıların Parlak versiyonu yoktur
 sticker_new:
   title: Yeni çıkartmalar
   help: 'Bir oyuncunun ham fotoğrafından çıkartma oluşturun: fotoğrafı seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir yetkili onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece yetkililer görebilir.'
@@ -2009,56 +2015,57 @@ usage_card:
   title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
   failed: 'Kullanım verileri yüklenemedi: {error}'
-  help: 'Site, ücretsiz planların kendi kullanımını sayar: Upstash depo komutları ve Vercel Aktif CPU ile fonksiyon çağrıları. Canlı site ve test sitesi ikisini de paylaştığı için her ikisi de sayılır. Her sunucu kendi sayılarını birkaç dakikada bir kaydeder, bu yüzden rakamlar biraz geriden gelir ve biraz düşük kalır; Upstash ve Vercel''in kendi sayfaları kesin sonucu gösterir.'
+  help: 'Site, kendi ücretsiz plan kullanımını sayar: Upstash depo komutları ve Vercel Aktif CPU ve fonksiyon çağrıları. Canlı site ve test sitesi her ikisini de paylaştığı için ikisi de sayılır. Her sunucu sayılarını birkaç dakikada bir kaydettiğinden rakamlar biraz geriden ve düşük gelir; Upstash ve Vercel''in kendi sayfaları nihai bilgiyi sunar.'
   reload: Yenile
   meter_commands: Upstash depo komutları
   meter_cpuMs: Vercel Aktif CPU
   meter_calls: Vercel fonksiyon çağrıları
   state_ok: Tamam
-  state_watch: İzleniyor
-  state_over: Ay sonuna kadar limit aşıldı
-  bar_label: "%{used} kullanıldı, ay sonunda %{projected} olması bekleniyor"
-  used: "{limit} üzerinden {used} (%{pct})"
+  state_watch: İzleme
+  state_over: Ay sonunda aşıldı
+  bar_label: "%{used} kullanıldı, ay sonunda %{projected}"
+  used: "{limit} içinden {used} (%{pct})"
   projected: tahmini {n}
   today: Bugün {n}
   pace: günlük yaklaşık {n}
   sites: Canlı {live} · test sitesi {dev}
-  lined_from: "{when} tarihinde gerçek rakamlarla eşleştirildi"
-  flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
+  lined_from: gerçek rakamlarla {when} tarihinde hizalandı
+  flag_passes: "{what}: bu hızla ay sonunda yaklaşık {n} olacak, ücretsiz limit yaklaşık {when} tarihinde aşılacak."
   flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
-  not_counted: 'Burada sayılmayanlar: Vercel fonksiyon depolama, veri aktarımı ve CDN istekleri (bunları sadece Vercel görebilir).'
+  not_counted: 'Burada sayılmayanlar: Vercel''in fonksiyon depolama, veri transferi ve CDN istekleri (bunları sadece Vercel görebilir).'
   parts_title: Bugünkü kullanımın dağılımı
+  outside_cpu: 'Çağrıların dışında: {n} sunucuyu başlatan {starts} (her biri için yaklaşık {each}) · yanıt verdikten sonra (resimler, canlı güncellemeler, kaydetme) ve çağrılar arasında {after}.'
   parts_note: Bir parçanın CPU'su çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar CPU'nun bir kısmını iki kez sayabilir; yukarıdaki sayaç her sunucunun CPU'sunu bir kez sayar.
-  nothing_yet: Bugün henüz bir şey sayılmadı.
+  nothing_yet: Bugün henüz hiçbir şey sayılmadı.
   col_part: Sitenin parçası
   col_commands: Depo komutları
   col_cpu: CPU
   col_calls: Çağrılar
-  part_lantern-discord: Discord'daki Lantern (butonlar, albümler, profiller, turlar)
-  part_lantern-page: Lantern sayfası (web sitesi ve Aktivite)
-  part_check: 5 dakikalık kontrol (hatırlatıcılar, Lantern mesajı, günlük işler)
-  part_board: Planlama panosu ve harita
-  part_discord: Diğer Discord komutları ve butonlar
-  part_site: Diğer her şey (sayfalar, Steward araçları, giriş)
+  part_lantern-discord: Discord'da Fener (butonlar, albümler, profiller, turlar)
+  part_lantern-page: Fener sayfası (web sitesi ve Aktivite)
+  part_check: 5 dakikalık kontrol (hatırlatıcılar, Fener mesajı, günlük işler)
+  part_board: Planlama tahtası ve harita
+  part_discord: Diğer Discord komutları ve butonları
+  part_site: Geri kalan her şey (sayfalar, Steward araçları, oturum açma)
   days_title: Son 7 gün
   col_day: Gün (UTC)
-  day_today: "{day} (şu ana kadar)"
-  hours: "{h} sa {m} dk"
+  day_today: "{day} (şimdiye kadar)"
+  hours: "{h} s {m} dk"
   minutes: "{m} dk {s} sn"
   seconds: "{s} sn"
-  line_title: Gerçek rakamlarla eşleştirme
-  line_help: Upstash ve Vercel'in şu an gösterdiği rakamları girin (herhangi birini; boş bırakılanlar sonuncuyu korur). Kart, kendi sayılarını oradan itibaren ekler ve aralarındaki farkı söyler. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü belirtin.
+  line_title: Gerçek rakamlarla hizala
+  line_help: Upstash ve Vercel'de şu an görünenleri girin (herhangi biri; boş bırakılanlar sonuncusunu korur). Kart oradan kendi sayımlarını ekler ve ne kadar fark olduğunu belirtir. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü girin.
   field_commands: Bu ayki Upstash komutları
   field_cpu: Vercel Aktif CPU (dakika)
   field_calls: Vercel fonksiyon çağrıları
-  field_upstash_day: Upstash ayı şu gün başlar
-  field_vercel_day: Vercel ayı şu gün başlar
+  field_upstash_day: Upstash ayı hangi gün başlıyor
+  field_vercel_day: Vercel ayı hangi gün başlıyor
   save: Kaydet
   saved: Kaydedildi.
   fewer: daha az
   more: daha fazla
-  apart: "{what}, {when} tarihinde eşleştirildi: site, gerçek rakamdan %{pct} {dir} sayım yaptı."
-  apart_late: "{what}, {when} tarihinde eşleştirildi: site, gerçek rakamdan %{pct} {dir} sayım yaptı (sayıma sadece {since} tarihinde başladığı için, bu önceki dönemi de içerir)."
+  apart: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı."
+  apart_late: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı (sayıma yalnızca {since} tarihinde başladığı için bu, öncesini de içerir)."
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…
@@ -2150,60 +2157,60 @@ season_pauses:
 lantern:
   page_title: Feneri Yanık Tut
   ribbon: "[{tag}] {set} · Fener seviyesi {level}"
-  sign_in_needed: Oynamak için Discord ile giriş yapın.
-  sign_in: Discord ile giriş yap
-  wlo_only: Feneri Yanık Tut, WLO'nun bir oyunudur. Oynamak için bir WLO üyesi olarak giriş yapın.
+  sign_in_needed: Oynamak için Discord ile oturum açın.
+  sign_in: Discord ile oturum aç
+  wlo_only: Feneri Yanık Tut, WLO'nun bir oyunudur. Oynamak için bir WLO üyesi olarak oturum açın.
   loading: Fener yakılıyor…
-  load_failed: Fener'e ulaşılamadı. Kısa süre içinde tekrar deneniyor.
-  state_roaring: Gürleyen alev
+  load_failed: Fenere ulaşılamadı. Kısa süre içinde tekrar denenecek.
+  state_roaring: Kükreyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen ateş
   state_cold: Soğuk kül
-  roaring_drops: En iyi düşürme oranları
+  roaring_drops: En iyi düşme şansı
   oil: "%{n} yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
   cold_for: "{time} süredir soğuk"
   never_lit: Hiç yakılmadı
-  stoke_now: Körükle (+%{n})
+  stoke_now: Besle (+%{n})
   relight_now: Yeniden yak (+%{n})
-  stoke_others: Başkalarının sırası
-  stoke_wait: Sıradaki körükleme {when}
-  brazier_label: 'Mangal: {state}, %{n} yağ. Körüklemek için dokunun.'
-  hint_oil: Dakikada bir körükleme, herkesle paylaşılır · körüklemeleriniz her {every} sürede bir ödül kazandırır · şimdi %{chance} düşürme şansı · %{shiny} Parlak
-  hint_reward_wait: 'Ödüllü bir sonraki körüklemeniz: {when}'
+  stoke_others: Sıra başkasında
+  stoke_wait: Sıradaki besleme {when}
+  brazier_label: 'Mangal: {state}, %{n} yağ. Beslemek için dokunun.'
+  hint_oil: Dakikada bir besleme, herkes tarafından paylaşılır · beslemeleriniz her {every} sürede bir ödül kazandırır · şu an %{chance} düşme şansı · %{shiny} Parlak
+  hint_reward_wait: 'Ödüllü bir sonraki beslemeniz: {when}'
   fact_next: Sonraki seviye
   fact_next_top: En üst seviye
   fact_best: En iyi seri
   fact_best_value: Seviye {level}
-  fact_cold: Soğuma süresi
-  fact_last: Son körükleyen
+  fact_cold: Soğur
+  fact_last: Son besleyen
   fact_last_value: "{name}, {when}"
-  drop_heading: "{rarity} etiket!"
-  drop_heading_shiny: Parlak {rarity} etiket!
+  drop_heading: "{rarity} çıkartma!"
+  drop_heading_shiny: Parlak {rarity} çıkartma!
   drop_claim: Almak için dokunun
-  drop_announce: Fenerden bir etiket düştü. İlk alan ona sahip olur.
+  drop_announce: Fenerden bir çıkartma düştü. İlk alan ona sahip olur.
   shiny_word: Parlak
   level_up: "{level} seviyesine ulaştınız!"
-  failed: İşe yaramadı. Lütfen tekrar deneyin.
+  failed: Bu işe yaramadı. Lütfen tekrar deneyin.
   my_level: Seviyeniz
-  my_xp: "{next} seviyesine ulaşmak için {into}/{need} XP"
+  my_xp: "{next} seviyesi için {into}/{need} XP"
   journal_title: "[{tag}] Saha günlüğü · {set}"
-  collected: "{have}/{all} etiket toplandı · {shiny} Parlak"
+  collected: "{have}/{all} çıkartma toplandı · {shiny} Parlak"
   page_one: Sayfa I · Subaylar
   page_two: Sayfa II · Üyeler
   sort_label: Günlüğü sırala
   theme_label: Tema
-  theme_auto: Otomatik (site sezonları)
+  theme_auto: Otomatik (site mevsimleri)
   theme_classic: Klasik
   theme_christmas: Noel
   theme_newyear: Yeni Yıl
-  theme_steward_note: 'Yöneticiler: sayfayı ve herkes için Discord mesajını değiştirir.'
+  theme_steward_note: 'Steward''lar: sayfayı ve Discord mesajını herkes için değiştirir.'
   theme_saved: 'Tema ayarlandı: {theme}.'
   sort_type: Rütbeye göre
   sort_rarity: Nadirlik derecesine göre
   dupes_toggle: Kopyalar
-  dupes_none: 'Henüz yedek kopya yok: bir etiket, aynı türden iki adet (iki normal veya iki Parlak) sahip olduğunuzda burada görünür.'
+  dupes_none: 'Henüz yedek kopya yok: bir çıkartma, elinizde aynı türden iki tane (iki normal veya iki Parlak) olduğunda burada görünür.'
   tabs_label: Oyunun bölümleri
   tab_album: Albüm
   tab_me: Profil
@@ -2212,30 +2219,36 @@ lantern:
   tab_style: Stil
   tab_fire: Ateş
   page_rarity: Sayfa {n} · {rarities}
-  guests_title: "[{tag}] Misafir etiketleri"
+  guests_title: "[{tag}] Misafir çıkartmaları"
   guests_count: "{have}/{all}"
-  guests_note: " {tag} arkadaşları: aynı ateşten düşerler ve albümünüze sayılırlar."
-  guest_of: "[{tag}]'den misafir"
-  guests_afar_title: Uzaklardan gelen misafirler
-  guests_afar_note: 'Uzak yerlerden gelen arkadaşlar: aynı ateşten düşerler ve albümünüze sayılırlar.'
-  guest_afar: Uzaklardan gelen misafir
-  extras_title: Ekstralar
+  guests_note: "[{tag}]'dan arkadaşlar: aynı ateşten düşerler ve albümünüze sayılırlar."
+  guest_of: "[{tag}]'dan misafir"
+  guests_afar_title: Uzaktan gelen misafirler
+  guests_afar_note: 'Uzak yerlerden arkadaşlar: aynı ateşten düşerler ve albümünüze sayılırlar.'
+  guest_afar: Uzaktan gelen misafir
+  extras_title: Ivır zıvırlar
   extras_note: 'Oyuncu değiller, sadece saklamaya değer şeyler: aynı ateşten düşerler ve albümünüze sayılırlar.'
   achieve_title: Başarılar
   achieve_level: Seviye {level}
+  achieve_need_relights: "{n} yeniden yakma"
+  achieve_need_stokes: "{n} besleme"
+  achieve_need_kinds: "{n} çıkartma"
+  achieve_need_shinies: "{n} Parlak"
+  achieve_need_shinyKinds: "{n} Parlak türü"
+  achieve_note_titles: 'Kazanılmış ancak bulunmamış: seviyenizin getirdiği her unvan ve oynanışla kazanılan bazı unvanlar için birer tane. Bunlar albümünüze sayılmaz.'
   achieve_locked: henüz kazanılmadı
   achieve_new: "🏆 Yeni başarı: {name}!"
   rarity_range: "{from} – {to}"
-  stat_stokes: Körüklemeler
+  stat_stokes: Beslemeler
   stat_relights: Yeniden yakmalar
-  stat_stickers: Etiketler
+  stat_stickers: Çıkartmalar
   stat_shiny: Parlak
   stat_of: "{n}/{all}"
-  place: 'XP ile WLO içinde {of} üzerinden #{place}. sıradasınız'
-  place_none: WLO sıralamasına katılmak için feneri körükleyin
+  place: 'XP ile WLO''da #{place} sıradasınız (toplam {of})'
+  place_none: WLO sıralamasına katılmak için feneri besleyin
   missing: "???"
   rarity_common: Yaygın
-  rarity_uncommon: Sıra dışı
+  rarity_uncommon: Sıra Dışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
@@ -2243,210 +2256,210 @@ lantern:
   shiny_count: "{n} Parlak"
   inspect_close: Kapat
   download: İndir
-  download_shiny: Parlak İndir (animasyonlu)
-  download_alt: Alternatif görseli indir
+  download_shiny: Parlak (hareketli) İndir
+  download_alt: Alternatif sanatı indir
   inspect_have_one: "{n} kopyanız var"
   inspect_have_other: "{n} kopyanız var"
   rank_r5: İttifak lideri (R5)
   test_title: Test paneli
-  test_note: 'Yalnızca test sitesindeki yöneticiler içindir: test oyununu herkes için değiştirir. Canlı sitede asla değil.'
-  test_drop: Etiket düşür
-  test_drop_shiny: Parlak düşür
+  test_note: 'Sadece test sitesindeki Steward''lar için: test oyununu herkes için değiştirir. Canlı sitede asla değil.'
+  test_drop: Bir çıkartma düşür
+  test_drop_shiny: Bir Parlak düşür
   test_end_cooldown: Bekleme süresini bitir
   test_rarity: Nadirlikleri şimdi hesapla
-  test_rarity_done: Nadirlikler, {n} oyuncunun gücünden hesaplandı.
-  test_rarity_none: 'Takipçi yanıt vermedi: nadirlikler değişmedi.'
-  test_rarity_unlinked: 'Henüz oyunda bulunamadı (adı değişmiş veya bu ittifaklarda değil?): {names}'
+  test_rarity_done: Nadirlikler {n} oyuncunun gücünden hesaplandı.
+  test_rarity_none: 'Takipçi yanıt vermedi: nadirlikler değiştirilmedi.'
+  test_rarity_unlinked: 'Oyunda henüz bulunamadı (adı değişmiş veya bu ittifaklarda değil?): {names}'
   test_oil: Yağ %{n}
   test_level_down: Fener seviyesi −1
   test_level_up: Fener seviyesi +1
-  test_reward: Ödüllerim şimdi
-  test_gale: Şimdi fırtına
-  test_thief: Şimdi yağ hırsızı
+  test_reward: Ödüllerimi şimdi ver
+  test_gale: Şimdi bir fırtına çıkar
+  test_thief: Şimdi bir yağ hırsızı çıkar
   test_event_end: Etkinliği bitir
-  gale_title: Fırtına esiyor!
-  gale_text: "{need} oyuncu alevi koruyana kadar yağ üç kat hızlı yanıyor ({have}/{need} şu ana kadar). {when} geçecek."
-  gale_btn: Alevi koru
-  gale_mine: 'Alevi koruyorsunuz. {have}/{need}: daha fazla ele ihtiyaç var!'
+  gale_title: Bir fırtına esiyor!
+  gale_text: "{need} oyuncu ateşi koruyana kadar yağ üç kat daha hızlı yanıyor ({have}/{need} şimdiye kadar). {when} tarihinde geçecek."
+  gale_btn: Ateşi koru
+  gale_mine: 'Ateşi koruyorsunuz. {have}/{need}: daha fazla yardıma ihtiyaç var!'
   gale_calmed: Fırtına {names} tarafından dindirildi.
-  gale_passed: 'Fırtına dindi: kimse alevi zamanında korumadı.'
-  thief_title: Yağ hırsızı!
-  thief_text: Dakikada yağın %{n}'sini çalıyor, varillerden birinin arkasına saklanıyor. Her oyuncu bir tane arayabilir. {when} kaçacak.
+  gale_passed: 'Fırtına kendiliğinden dindi: kimse zamanında ateşi korumadı.'
+  thief_title: Bir yağ hırsızı!
+  thief_text: Varillerden birinin arkasına saklanarak dakikada %{n} yağ çalıyor. Her oyuncu birini arayabilir. {when} tarihinde kaçacak.
   thief_barrel: Varil {n}
-  thief_mine: Varilinizi aradınız. Başkaları diğerlerini deneyebilir.
+  thief_mine: Varilinizi aradınız. Diğerleri kalanları deneyebilir.
   thief_caught: "{name} yağ hırsızını yakaladı: yağın %{n}'si geri geldi."
-  thief_escaped: Yağ hırsızı yağıyla birlikte kaçtı.
-  caravan_title: İkmal kervanı!
-  caravan_text: Birlikte ödenen {need} jeton karşılığında bir varil yağ (+%{oil}) satıyor ({have}/{need} şu ana kadar). Soğuk bir fener bununla kaldığı yerden yeniden yakılır, seviyesi korunur. {when} ayrılıyor; o zamana kadar ödenmezse herkesin jetonları geri gelir.
-  caravan_mine: "{n} katkıda bulundunuz."
-  caravan_btn: "{n} katkıda bulun"
+  thief_escaped: Yağ hırsızı çaldığı yağla kaçtı.
+  caravan_title: Bir erzak kervanı!
+  caravan_text: Birlikte ödenmek üzere {need} jeton karşılığında bir varil yağ (+%{oil}) satıyor ({have}/{need} şimdiye kadar). Soğuk bir fener bununla seviyesi korunarak yeniden yakılır. {when} tarihinde ayrılır; o zamana kadar ödenmezse herkesin jetonları geri verilir.
+  caravan_mine: "{n} kadar katkıda bulundunuz."
+  caravan_btn: "{n} kadar katkıda bulun"
   caravan_bought: Kervanın varili eklendi (+%{oil}), {names} tarafından ödendi.
-  caravan_left: 'Kervan ödenmeden ayrıldı: jetonlar geri döndü.'
-  caravan_left_none: 'Kervan yoluna devam etti: kimse varilini almadı.'
+  caravan_left: 'Kervan ödenmeden ayrıldı: jetonlar iade edildi.'
+  caravan_left_none: 'Kervan yoluna devam etti: varilini kimse almadı.'
   damp_title: Nemli odun!
-  damp_text: "{need} oyuncu odunu kurutana kadar ({have}/{need} şu ana kadar) körükleme, yağın yarısını ekler veya biri {cost} jetona kuru çıra alır. {when} kendiliğinden kuruyacak."
-  damp_mine: 'Odunu kurutuyorsunuz. {have}/{need}: daha fazla ele ihtiyaç var!'
+  damp_text: "{need} oyuncu odunu kurutana kadar besleme yağın yarısını ekler ({have}/{need} şimdiye kadar) veya biri {cost} jetona kuru çıra alır. {when} tarihinde kendiliğinden kurur."
+  damp_mine: 'Odunu kurutuyorsunuz. {have}/{need}: daha fazla yardıma ihtiyaç var!'
   damp_btn: Odunu kurut
   kindling_btn: Kuru çıra ({cost} jeton)
   damp_dried: Odun {names} tarafından kurutuldu.
-  damp_kindled: "{name} kuru çıra satın aldı: odun kuru."
+  damp_kindled: "{name} kuru çıra aldı: odun kuru."
   damp_passed: Odun sonunda kendiliğinden kurudu.
-  event_gift: "🎁 {name} bir etiket buldu: {sticker} ({rarity})."
-  event_gift_mine: "🎁 Bir etiket buldunuz: {sticker} ({rarity})."
-  test_caravan: Şimdi kervan
+  event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
+  event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
+  test_caravan: Şimdi bir kervan gönder
   test_damp: Şimdi nemli odun
-  test_wipe: Test oyununu sil
-  test_wipe_beacon: Feneri sil
-  test_wipe_xp: Seviyeleri ve XP'yi sil
-  test_wipe_stickers: Etiketleri sil
-  test_wipe_all_confirm: Test oyunu herkes için silinsin mi? Test sitesindeki her albüm, seviye ve XP temizlenir ve fener 1. seviyeye döner.
-  test_wipe_beacon_confirm: Test feneri silinsin mi? 1. seviyeye ve soğuğa döner. Oyuncular seviyelerini, XP'lerini ve etiketlerini korur.
-  test_wipe_xp_confirm: Her test oyuncusunun seviyesi ve XP'si silinsin mi? Etiketleri ve fener kalır.
-  test_wipe_stickers_confirm: Her test oyuncusunun etiketleri silinsin mi? Seviyeleri, XP'leri ve fener kalır.
+  test_wipe: Test oyununu temizle
+  test_wipe_beacon: Feneri temizle
+  test_wipe_xp: Seviyeleri ve XP'yi temizle
+  test_wipe_stickers: Çıkartmaları temizle
+  test_wipe_all_confirm: Test oyununu herkes için temizle? Test sitesindeki her albüm, seviye ve XP temizlenir ve fener 1. seviyeye döner.
+  test_wipe_beacon_confirm: Test fenerini temizle? 1. seviyeye döner ve soğur. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur.
+  test_wipe_xp_confirm: Her test oyuncusunun seviyesini ve XP'sini temizle? Çıkartmaları ve fener kalır.
+  test_wipe_stickers_confirm: Her test oyuncusunun çıkartmalarını temizle? Seviyeleri, XP'leri ve fener kalır.
   test_done: Test değişikliği yapıldı.
   round_title: "✨ Fenerden kıvılcımlar yükseliyor!"
-  round_help: Bir kıvılcım ulaştığında bir fenere dokunun (veya 1–5 tuşuna basın). İlk yakalayan kıvılcımı tutar.
+  round_help: Bir kıvılcım ulaştığında bir fenere dokunun (veya 1–5 tuşlarına basın). Kıvılcımı ilk yakalayan ona sahip olur.
   round_lanterns: 'Fenerler: kıvılcım yakala'
   round_lantern_0: Kırmızı fener
   round_lantern_1: Turuncu fener
   round_lantern_2: Sarı fener
   round_lantern_3: Yeşil fener
   round_lantern_4: Mavi fener
-  round_started: 'Kıvılcım turu başladı: fenerlere ulaştıkça kıvılcımları yakalayın!'
-  round_caught: Yakaladınız! +{xp} XP, +{coins} jeton.
-  round_shiny: "🌟 Közlerin arasında parlak bir etiket buldunuz: {name} ({rarity}, +{xp} XP)!"
+  round_started: 'Bir kıvılcım turu başladı: kıvılcımları fenerlere ulaştıklarında yakalayın!'
+  round_caught: Yakaladın! +{xp} XP, +{coins} jeton.
+  round_shiny: "🌟 Közlerin arasında parlak bir çıkartma buldun: {name} ({rarity}, +{xp} XP)!"
   round_taken: Bir başkası daha hızlıydı.
-  round_none: 'Kıvılcım yok: bir an bekleyin.'
-  round_over_none: Kıvılcımlar söndü. Bu sefer yakalayamadınız.
+  round_none: 'Orada kıvılcım yok: biraz bekleyin.'
+  round_over_none: Kıvılcımlar söndü. Bu sefer bir tane yakalayamadınız.
   round_over_some_one: Kıvılcımlar söndü. {n} kıvılcım yakaladınız (+{xp} XP, +{coins} jeton).
   round_over_some_other: Kıvılcımlar söndü. {n} kıvılcım yakaladınız (+{xp} XP, +{coins} jeton).
-  test_sparks: Kıvılcım turu başlat
-  test_sparks_started: Bir kıvılcım turu başladı.
-  test_sparks_busy: 'Tur başlatılamadı: zaten bir tane çalışıyor.'
+  test_sparks: Bir kıvılcım turu başlat
+  test_sparks_started: Bir kıvılcım turu başlatıldı.
+  test_sparks_busy: 'Tur başlatılamadı: halihazırda biri çalışıyor.'
   coins_one: "{n} jeton"
   coins_other: "{n} jeton"
-  purse_boost: 'Destekleyici: XP ×{mult}, {when} biter'
-  boosted: "(Destekleyicinizden XP ×{mult}.)"
+  purse_boost: 'Hızlandırıcı: XP ×{mult}, {when} tarihinde biter'
+  boosted: "(Hızlandırıcınızdan XP ×{mult}.)"
   shop_title: Mağaza
   hearth_title: Ocak
-  hearth_note: 'Fener için paylaşılan yükseltmeler: herkesin jetonu bunları inşa eder ve tüm ittifak kazanır.'
-  hearth_bellows: Körükler
+  hearth_note: 'Fener için paylaşılan geliştirmeler: herkesin jetonları onları inşa eder ve tüm ittifak yararlanır.'
+  hearth_bellows: Körük
   hearth_reserve: Yağ Rezervi
   hearth_lucky: Şanslı Közler
-  hearth_effect_bellows: 'Her körüklemenin %{n} ihtimalle parlama şansı var: iki kat yağ.'
+  hearth_effect_bellows: 'Her beslemenin %{n} ihtimalle parlama şansı vardır: iki kat yağ.'
   hearth_effect_reserve: Yağ %{n} daha yavaş yanar.
-  hearth_effect_lucky: Düşen bir etiketin Parlak olma şansı %{n} daha yüksektir.
+  hearth_effect_lucky: Düşen bir çıkartmanın Parlak olma şansı %{n} daha yüksektir.
   hearth_from_one: "(1. seviyeden itibaren)"
   hearth_level: Seviye {level}/{max}
-  hearth_next: "{next} seviyesine ulaşmak için {into}/{need}"
+  hearth_next: "{next} seviyesi için {into}/{need}"
   hearth_top: En üst seviyede
   give: "{n} ver"
-  gave: "{name} kişisine {n} jeton verdiniz. Teşekkürler!"
+  gave: "{name} için {n} jeton verdiniz. Teşekkürler!"
   hearth_up: "{name} {level} seviyesine ulaştı!"
   hearth_maxed: "{name} zaten en üst seviyede."
-  no_coins: Verecek jetonunuz yok. Feneri körükleyin ve jeton kazanmak için kıvılcım yakalayın.
+  no_coins: Vermek için jetonunuz yok. Feneri besleyin ve jeton kazanmak için kıvılcımları yakalayın.
   market_title: Köz Pazarı
-  market_note2: Bir destekleyici, körüklemelerden, yeniden yakmalardan ve etiketlerden aldığınız XP'yi çoğaltır. Bir seferde bir tane.
+  market_note2: Hızlandırıcı, beslemelerden, yeniden yakmalardan ve çıkartmalardan aldığınız XP'yi çarpar. Bir kerede bir tane kullanılabilir.
   booster_kindle: Tutuştur
   booster_blaze: Alev
   booster_longburn: Uzun Yanış
   booster_line: "{time} boyunca XP ×{mult}"
   buy: Satın al · {cost}
-  booster_on: 'Destekleyiciniz: XP ×{mult}, {when} biter.'
-  bought: "{name} yakıldı: XP ×{mult}, {when} biter."
-  boost_active: Destekleyiciniz hâlâ yanıyor. Bittiğinde bir tane daha alın.
-  too_poor: Bu {cost} jeton tutuyor ve sizde {coins} var.
+  booster_on: 'Hızlandırıcınız: XP ×{mult}, {when} tarihinde biter.'
+  bought: "{name} yanıyor: XP ×{mult}, {when} tarihinde biter."
+  boost_active: Hızlandırıcınız hala yanıyor. Bittikten sonra bir tane daha alın.
+  too_poor: Bu {cost} jetona mal oluyor, sizinse {coins} jetonunuz var.
   titles_title: Unvanlar
-  titles_note: Unvanınız profil kartınızdaki isminizin altında ve skor tablolarında yanında görünür. Seviyeler ve oyun bazılarını kazandırır; geri kalanlar jetonlar içindir ve tamamen sizindir.
+  titles_note: Unvanınız profil kartınızdaki isminizin altında ve liderlik tablolarında isminizin yanında görünür. Seviyeler ve oynanış bazılarını kazandırır; geri kalanı jetonla alınır ve sizindir.
   titles_level_group: Seviyenizden
-  titles_earned_group: Oyunla kazanılanlar
-  titles_bought_group: Jeton ile
+  titles_earned_group: Oynanışla kazanılan
+  titles_bought_group: Jetonla alınan
   titles_from_level: Seviye {level}
   titles_progress: "{have}/{need} {what}"
   titles_stat_relights: yeniden yakma
-  titles_stat_stokes: körükleme
-  titles_stat_kinds: farklı etiket
-  titles_stat_shinies: Parlak etiket
-  titles_stat_shinyKinds: Parlak olan etiket
-  titles_stat_given: Ocağa verilen jeton
+  titles_stat_stokes: besleme
+  titles_stat_kinds: farklı çıkartma
+  titles_stat_shinies: Parlak çıkartma
+  titles_stat_shinyKinds: Parlak versiyonu olan çıkartma
+  titles_stat_given: Ocak'a verilen jeton
   titles_wear: Tak
-  titles_worn: Takılıyor
-  titles_level_back: Seviyenizinkini takın
+  titles_worn: Takılı
+  titles_level_back: Seviyenizin unvanını tak
   titles_now: Artık {name} takıyorsunuz.
-  titles_bought: "{name} sizin oldu ve artık takıyorsunuz."
-  titles_locked: Henüz {name} kazanmadınız.
+  titles_bought: "{name} artık sizin ve şu an takıyorsunuz."
+  titles_locked: "{name} unvanını henüz kazanmadınız."
   titles_from_trader: Gezgin Tüccardan
   trader_title: Gezgin Tüccar
-  trader_note: 'Her Pazartesi (UTC) yeni ürünler: sadece o hafta satılan bir unvan ve tüm ittifakın jeton bağışladığı bir hedef.'
-  trader_ends: "{when} ayrılıyor"
+  trader_note: 'Her Pazartesi (UTC) yeni ürünler: sadece o hafta satılan bir unvan ve tüm ittifakın jeton vererek tamamladığı bir hedef.'
+  trader_ends: "{when} tarihinde ayrılır"
   trader_title_note: 'Haftanın unvanı: sadece bu hafta satılır ve nadiren geri gelir.'
   trader_owned: Sizin
   trader_goal_title: İttifakın hedefi
-  trader_goal_next: Birlikte ulaşın ve herkesin düşürme şansı {hours} saatliğine %{pct} artsın.
-  trader_goal_note: Bu hafta herkesten gelen jetonlar
-  trader_goal_done: Bu haftanın hedefine ulaşıldı. Yeni bir tanesi Pazartesi başlar.
-  favour_on: Ulaşıldı! Herkesin düşürme şansı %{pct} daha yüksek, {when} biter.
+  trader_goal_next: Birlikte tamamlayın, herkesin düşürme şansı {hours} saat boyunca %{pct} artsın.
+  trader_goal_note: Bu hafta herkesin katkıda bulunduğu jetonlar
+  trader_goal_done: Bu haftanın hedefi tamamlandı. Yeni bir hedef Pazartesi günü başlar.
+  favour_on: Tamamlandı! Herkesin düşürme şansı %{pct} daha yüksek, {when} tarihinde biter.
   trader_gave: İttifakın hedefine {n} jeton verdiniz. Teşekkürler!
-  trader_reached: Hedefe ulaşıldı! Bir süreliğine herkesin düşürme şansı %{pct} daha yüksek.
+  trader_reached: Hedef tamamlandı! Bir süreliğine herkesin düşürme şansı %{pct} daha yüksek.
   flames_title: Alev renkleri
-  flames_note: 'Kendi renginizde körükleyin: biri tekrar körükleyene kadar fener hem burada hem de Discord''daki oyun resminde bu renkte yanar. Satın alınan renkler tamamen sizindir.'
+  flames_note: 'Kendi renginizle besleyin: fener burada ve Discord''daki oyun resminde biri tekrar besleyene kadar bu renkte yanar. Satın alınan renkler kalıcı olarak sizindir.'
   flame_gold: Altın
   flame_blue: Mavi
   flame_green: Yeşil
   flame_violet: Menekşe
   flame_white: Beyaz
   flame_black: Siyah
-  flame_gold_note: Fenerin kendisi
-  flame_use: Onunla körükle
+  flame_gold_note: Fenerin kendi rengi
+  flame_use: Bununla besle
   flame_in_use: Aleviniz
-  flame_now: Körüklemeleriniz artık {name} yanıyor.
-  flame_bought: "{name} sizin oldu: körüklemeleriniz artık bu renkte yanıyor."
+  flame_now: Beslemeleriniz artık {name} renginde yanıyor.
+  flame_bought: "{name} artık sizin: beslemeleriniz artık bu renkte yanıyor."
   looks_title: Çerçeveler ve kapaklar
-  looks_note: Profilinizdeki resmin etrafında bir çerçeve ve albümünüz için bir kapak. Başkaları da görür. Satın alınanlar tamamen sizindir.
+  looks_note: Profilinizdeki resmin etrafında bir çerçeve ve albümünüz için bir kapak. Başkaları da görür. Satın alınanlar kalıcı olarak sizindir.
   look_frame_fire: Ateş Çemberi
-  look_cover_fire: Yanan Cilt
-  look_frame_none: Düz çerçeve
-  look_cover_none: Düz kitap
+  look_cover_fire: Yanan Kitap
+  look_frame_none: Sade çerçeve
+  look_cover_none: Sade kitap
   look_use: Göster
   look_in_use: Gösterimde
   look_now: Artık {name} gösteriyorsunuz.
-  look_bought: "{name} sizin oldu ve artık gösterimde."
-  reroll_note: 'Yedek bir kopyayı rastgele seçilen başka bir {rarity} etiket ile değiştirin: belki sahip olmadığınız bir tane, belki başka bir kopya. Parlak bir kopya, Parlak bir etikete dönüşür.'
-  reroll_lone: Bugün bu nadirlikte başka etiket yok, bu yüzden değiştirilemez.
-  reroll_btn: Bir kopya değiştir · {cost}
+  look_bought: "{name} artık sizin ve şu an gösterimde."
+  reroll_note: 'Yedek bir kopyayı rastgele başka bir {rarity} çıkartma ile takas edin: belki sahip olmadığınız bir tane, belki başka bir kopya. Parlak bir kopya Parlak olarak döner.'
+  reroll_lone: Bugün bu nadirlikte başka bir çıkartma yok, bu yüzden değiştirilemez.
+  reroll_btn: Bir kopya ile değiştir · {cost}
   reroll_shiny_btn: Parlak olanı değiştir · {cost}
-  rerolled: Bir {old} karşılığında {name} ({rarity}) ile takas ettiniz! +{xp} XP.
-  reroll_was_dupe: 'Buna zaten sahiptiniz: kopya olarak sayılır.'
-  reroll_gone: Artık yedek {name} kopyanız yok.
+  rerolled: Bir {old} ile {name} ({rarity}) takas ettiniz! +{xp} XP.
+  reroll_was_dupe: 'Bundan zaten vardı: kopya olarak sayılır.'
+  reroll_gone: Artık yedek {name} çıkartmanız yok.
   reroll_new: Yeni
   burn_btn: Bir kopya yak · +{coins}
   burn_shiny_btn: Parlak olanı yak · +{coins}
   burn_sure: Yakmak için tekrar basın · +{coins}
-  spare_keep_last: 'Sadece bir yedeği değiştirebilir veya yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman tutulur. Aynı türden iki tane ile birini takas edebilir veya yakabilirsiniz.'
-  spare_keep_last_burn: 'Sadece bir yedeği yakabilirsiniz: son normal kopyanız ve son Parlak kopyanız her zaman tutulur. Aynı türden iki tane ile birini yakabilirsiniz.'
-  burned: "{coins} jeton için bir {name} yaktınız."
-  merge_btn: "{need} birleştir → {up}"
-  merge_shiny_btn: "{need} Parlak birleştir → {up}"
-  merge_note: "{need} adet yedek {rarity} kopyayı (önce bu) rastgele bir {up} etiketiyle birleştirin. {have} adet yedek {rarity} kopyanız var."
-  merge_short: "{need} adet yedek {rarity} kopya ile bunları rastgele bir {up} etiketiyle birleştirebilirsiniz. {have} adet var."
-  merge_shiny_note: "{need} adet yedek Parlak {rarity} kopyayı (önce bu) rastgele bir Parlak {up} etiketiyle birleştirin. {have} adet yedek Parlak {rarity} kopyanız var."
-  merge_shiny_short: "{need} adet yedek Parlak {rarity} kopya ile bunları rastgele bir Parlak {up} etiketiyle birleştirebilirsiniz. {have} adet var."
+  spare_keep_last: 'Sadece yedeği değiştirebilir veya yakabilirsiniz: son normal kopyanız ve son Parlak çıkartmanız her zaman saklanır. Aynı türden iki tane ile takas edebilir veya birini yakabilirsiniz.'
+  spare_keep_last_burn: 'Sadece yedeği yakabilirsiniz: son normal kopyanız ve son Parlak çıkartmanız her zaman saklanır. Aynı türden iki tane ile birini yakabilirsiniz.'
+  burned: "{name} çıkartmasını yakarak {coins} jeton kazandınız."
+  merge_btn: "{need} → {up} birleştir"
+  merge_shiny_btn: "{need} Parlak → {up} birleştir"
+  merge_note: "{need} adet yedek {rarity} kopyasını (bunu ilk olarak) rastgele bir {up} çıkartma ile birleştirin. {have} adet yedek {rarity} kopyanız var."
+  merge_short: "{need} adet yedek {rarity} kopyası ile bunları rastgele bir {up} çıkartma ile birleştirebilirsiniz. {have} tane var."
+  merge_shiny_note: "{need} adet yedek Parlak {rarity} kopyasını (bunu ilk olarak) rastgele bir Parlak {up} çıkartma ile birleştirin. {have} adet yedek Parlak {rarity} kopyanız var."
+  merge_shiny_short: "{need} adet yedek Parlak {rarity} kopyası ile bunları rastgele bir Parlak {up} çıkartma ile birleştirebilirsiniz. {have} tane var."
   merge_sure: "{need} kopyayı birleştirmek için tekrar basın"
-  merge_gone: 'O yedek kopyalar artık yok: hiçbir şey birleştirilmedi.'
-  merged: Albümünüzde yeni bir {name} ({rarity}) ile birleştirildi! +{xp} XP
-  merged_dupe: Bir kopya olan {name} ({rarity}) ile birleştirildi. +{xp} XP
-  merged_shiny: Albümünüzde yeni, Parlak bir {name} ({rarity}) ile birleştirildi! +{xp} XP
-  merged_shiny_dupe: Zaten sahip olduğunuz bir kopya olan Parlak {name} ({rarity}) ile birleştirildi. +{xp} XP
-  alt_note: 'Alternatif görsel: albümünüz için bu etiketin farklı bir resmi. {copies} yedek kopya ve {coins} jeton ile bir kez kilidini açın (son normal kopyanız ve son Parlak kopyanız tutulur), ardından istediğiniz zaman geçiş yapın.'
-  alt_preview: "{name}'in alternatif görseli"
-  alt_unlock_btn: Alternatif görselin kilidini aç · {copies} kopya + {coins}
+  merge_gone: 'O yedek kopyalar artık orada değil: hiçbir şey birleştirilmedi.'
+  merged: Albümünüzde yeni olan {name} ({rarity}) olarak birleştirildi! +{xp} XP
+  merged_dupe: "{name} ({rarity}) olarak birleştirildi, bir kopya. +{xp} XP"
+  merged_shiny: Parlak {name} ({rarity}) olarak birleştirildi, albümünüzde yeni! +{xp} XP
+  merged_shiny_dupe: Parlak {name} ({rarity}) olarak birleştirildi, zaten sahip olduğunuz bir kopya. +{xp} XP
+  alt_note: 'Alternatif sanat: albümünüz için bu çıkartmanın farklı bir resmi. {copies} yedek kopya ve {coins} jeton ile bir kez kilidini açın (son normal kopyanız ve son Parlak çıkartmanız saklanır), ardından istediğiniz zaman geçiş yapın.'
+  alt_preview: "{name} alternatif sanatı"
+  alt_unlock_btn: Alternatif sanatın kilidini aç · {copies} kopya + {coins}
   alt_sure: Kilidi açmak için tekrar basın
-  alt_need_copies: Bunun için {copies} yedek kopyaya ihtiyacınız var ({have} adet var).
-  alt_unlocked: "{name}'in alternatif görseli sizin oldu: albümünüz artık onu gösteriyor."
-  alt_on_note: Albümünüz alternatif görseli gösteriyor.
+  alt_need_copies: Bunun için {copies} yedek kopyaya ihtiyacınız var ({have} tane var).
+  alt_unlocked: "{name} alternatif sanatı artık sizin: albümünüz artık onu gösteriyor."
+  alt_on_note: Albümünüz alternatif sanatı gösteriyor.
   alt_off_note: Albümünüz orijinal resmi gösteriyor.
   alt_show_original: Orijinali göster
-  alt_show_alt: Alternatif görseli göster
+  alt_show_alt: Alternatif sanatı göster
 activity:
   page_title: Discord Portalı
   sub_steward: Yönetici Portalı
