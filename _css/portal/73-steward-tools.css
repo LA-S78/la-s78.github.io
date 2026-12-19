@@ -727,21 +727,24 @@
   gap: 6px;
 }
 
+/* The view switch uses the site's segmented selector (.segmented-control) */
 .sc-views {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: inline-flex;
+  gap: 2px;
   margin: 0.5rem 0 0;
 }
 
-.sc-filter,
 .sc-view {
+  font-size: 0.85rem;
+  padding: 4px 12px;
+}
+
+.sc-filter {
   padding: 4px 10px;
   font-size: 0.85rem;
 }
 
-.sc-filter.is-on,
-.sc-view.is-on {
+.sc-filter.is-on {
   border-color: var(--accent-text);
   color: var(--accent-text);
 }

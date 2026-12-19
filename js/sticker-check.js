@@ -154,10 +154,10 @@
       el.innerHTML = `
         <h3>${ic('image')}${esc(L('title'))}</h3>
         <p class="st-small">${esc(L('help'))}</p>
-        <div class="sc-views" role="group" aria-label="${esc(L('view_label'))}">
+        <div class="segmented-control sc-views" role="group" aria-label="${esc(L('view_label'))}">
           ${VIEWS.map(
             (v) =>
-              `<button type="button" class="btn btn-secondary sc-view${v === view ? ' is-on' : ''}" data-view="${v}" aria-pressed="${v === view}">${esc(L(`view_${v}`))} <span class="sc-count">${sizes[v]}</span></button>`,
+              `<button type="button" class="toggle-btn sc-view${v === view ? ' active' : ''}" data-view="${v}" aria-pressed="${v === view}">${esc(L(`view_${v}`))} <span class="sc-count">${sizes[v]}</span></button>`,
           ).join('')}
         </div>
         <div class="sc-tools">
