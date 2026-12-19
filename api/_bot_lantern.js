@@ -38,6 +38,7 @@ import {
   TRADER_COST,
   achieveWord,
   achievementList,
+  buyShinyAchievement,
   chooseTitle,
   titleKey,
   titleList,
@@ -1463,8 +1464,10 @@ async function shopView(uid, { note = '' } = {}) {
   components.push(trader.row);
   const flames = flamesPart(player, shop.coins);
   const looks = looksPart(player, shop.coins);
-  // One menu for the flames, frames and covers (a message holds five rows, all in use)
-  const style = [...flames.options, ...looks.options].slice(0, 25);
+  const achShiny = achShinyPart(player, shop.coins);
+  // One menu for the Shiny achievements, flames, frames and covers (a message holds five rows,
+  // all in use)
+  const style = [...achShiny.options, ...flames.options, ...looks.options].slice(0, 25);
   if (style.length) {
     components.push({
       type: 1,
@@ -1496,7 +1499,11 @@ async function shopView(uid, { note = '' } = {}) {
       { title: say('bot_lantern.shop_title_titles'), color: GOLD, description: titles.text },
       { title: say('bot_lantern.shop_title_trader'), color: GOLD, description: trader.text },
       { title: say('bot_lantern.shop_title_flames'), color: GOLD, description: flames.text },
-      { title: say('bot_lantern.shop_title_looks'), color: GOLD, description: looks.text },
+      {
+        title: say('bot_lantern.shop_title_looks'),
+        color: GOLD,
+        description: [looks.text, achShiny.text].filter(Boolean).join('\n\n'),
+      },
     ],
     components,
   };
@@ -1710,6 +1717,56 @@ function looksPart(player, coins) {
   return { text: lines.join('\n'), options };
 }
 
+/**
+ * The Shiny achievements (owner, 2026-12-19): each one with an animated Shiny, to buy once it's
+ * held; the menu offers those held and affordable.
+ */
+function achShinyPart(player, coins) {
+  const list = achievementList(player).filter((a) => a.shinyFx);
+  if (!list.length) return { text: '', options: [] };
+  const name = (a) => say(`bot_lantern.title_${a.id}`);
+  const lines = [say('bot_lantern.shop_ach_shiny_head')];
+  for (const a of list) {
+    lines.push(
+      say(a.owned ? 'bot_lantern.shop_ach_shiny_line' : 'bot_lantern.shop_ach_shiny_locked', {
+        mark: a.shiny ? '✅' : '▫️',
+        name: name(a),
+        cost: a.cost,
+      }),
+    );
+  }
+  const options = list
+    .filter((a) => a.owned && !a.shiny && a.cost <= coins)
+    .map((a) => ({
+      label: say('bot_lantern.shop_ach_shiny_opt', { name: name(a) }).slice(0, 100),
+      description: `${a.cost} 🪙`,
+      value: `ach:${a.id}`,
+      emoji: { name: '🌟' },
+    }));
+  return { text: lines.join('\n'), options };
+}
+
+/** An achievement's Shiny bought from the shop's menu. */
+async function doAchShiny(ctx, { uid, id }) {
+  const out = await buyShinyAchievement({ uid, id, player: await readPlayer(uid) });
+  const name = say(`bot_lantern.title_${id}`);
+  if (out.result === 'poor') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_title_poor', { name, cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result !== 'ok' && out.result !== 'have')
+    return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  if (out.result === 'ok') await count(uid, 'buy');
+  return updateShop(
+    ctx,
+    uid,
+    say('bot_lantern.shop_ach_shiny_bought', { name, coins: out.coins ?? '' }),
+  );
+}
+
 /** A frame or cover chosen: shown from now on, bought first if it's new to them. */
 async function doLook(ctx, { uid, kind, id }) {
   const out = await chooseLook({ uid, kind, id, player: await readPlayer(uid) });
@@ -1737,6 +1794,7 @@ async function doFlame(ctx, { uid }) {
   const value = String(ctx.interaction?.data?.values?.[0] || '');
   // The same menu holds the frames and covers (`frame:<id>`, `cover:<id>`; '' the plain one)
   const [kind, look] = value.split(':');
+  if (kind === 'ach' && look) return doAchShiny(ctx, { uid, id: look });
   if (look !== undefined && LOOK_KINDS.includes(kind)) return doLook(ctx, { uid, kind, id: look });
   const id = value === 'gold' ? '' : value;
   const out = await chooseFlame({ uid, id, player: await readPlayer(uid) });
@@ -1951,7 +2009,7 @@ function albumText(p, stickers, embed) {
     achievementList(p)
       .map((a) =>
         a.owned
-          ? `**${say(`bot_lantern.title_${a.id}`)}**`
+          ? `${a.shiny ? '🌟 ' : ''}**${say(`bot_lantern.title_${a.id}`)}**`
           : a.earned
             ? `🔒 ${say(`bot_lantern.title_${a.id}`)} (${achieveWord(a, say)})`
             : say('bot_lantern.album_achieve_locked', { level: a.level }),

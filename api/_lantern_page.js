@@ -23,6 +23,7 @@
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
 //   POST { action: 'lantern-look', kind, look }   show a frame or album cover ('' = plain), bought first if new
 //   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
 //   POST { action: 'lantern-title', title }   wear a title, buying it first if it's for sale ('' = their level's)
@@ -139,6 +140,7 @@ import { say } from './_messages.js';
 import {
   TRADER_COST,
   achievementList,
+  buyShinyAchievement,
   chooseTitle,
   titleKey,
   titleList,
@@ -406,6 +408,16 @@ export async function lanternPage(req, res, { session, steward }) {
         player: await readPlayer(uid),
       });
       if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-achshiny') {
+      // An achievement's Shiny bought, while they hold it (api/_lantern_titles.js)
+      const out = await buyShinyAchievement({
+        uid,
+        id: String(req.body?.achievement || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.result === 'ok') await count('buy');
       return answer({ result: out });
     }
     if (action === 'lantern-look') {

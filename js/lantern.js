@@ -430,21 +430,31 @@ function drawAchievements() {
     <ul class="ln-grid ln-guest-grid">${list
       .map((a) => {
         const src = `/images/lantern/achievements/${encodeURIComponent(a.id)}.webp`;
+        // A Shiny one bought: its animated picture, with the Shiny's glow and star
+        const shown = a.shiny
+          ? `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`
+          : src;
         const level = a.earned
           ? t(`achieve_need_${a.stat}`, { n: a.owned ? a.need : `${a.have}/${a.need}` })
           : t('achieve_level', { level: a.level });
-        const label = `${a.name}, ${level}${a.owned ? '' : `, ${t('achieve_locked')}`}`;
-        return `<li class="ln-slot${a.owned ? ' is-owned' : ''}">
+        const label = `${a.name}, ${level}${a.owned ? '' : `, ${t('achieve_locked')}`}${a.shiny ? `, ${t('shiny_word')}` : ''}`;
+        // Held, with a Shiny to buy: a button under it (press twice)
+        const buy =
+          a.owned && a.shinyFx && !a.shiny
+            ? `<button type="button" class="btn ln-ach-shiny" data-ach="${esc(a.id)}" data-cost="${esc(a.cost)}" data-label="${esc(t('achieve_shiny_buy', { cost: a.cost }))}"${state.busy ? ' disabled' : ''}>${coinsBtn(t('achieve_shiny_buy', { cost: a.cost }))}</button>`
+            : '';
+        return `<li class="ln-slot${a.owned ? ' is-owned' : ''}${a.shiny ? ' is-shiny' : ''}">
           <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
             <span class="ln-art">${
               a.owned
-                ? `<img src="${src}" alt="" loading="lazy" decoding="async">`
+                ? `<img src="${shown}" alt="" loading="lazy" decoding="async">${a.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}`
                 : `<span class="ln-sil" style="--sil:url('${src}')"></span>`
             }</span>
             <span class="ln-crown-row"></span>
             <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
           </div>
+          ${buy}
         </li>`;
       })
       .join('')}</ul>
@@ -879,6 +889,19 @@ async function useFlame(btn) {
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
   say([t(out.bought ? 'flame_bought' : 'flame_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/** 🌟 An achievement's Shiny bought: the first press asks, the second buys it. */
+async function buyAchShiny(btn) {
+  if (!pressedTwice(btn, t('achieve_shiny_sure', { cost: btn.dataset.cost }))) return;
+  const id = btn.dataset.ach;
+  const name = (state.data.achievements || []).find((a) => a.id === id)?.name || id;
+  const out = await shopAction({ action: 'lantern-achshiny', achievement: id }, 'ln-toast');
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-toast');
+  if (out.result !== 'ok' && out.result !== 'have') return say([t('failed')], 'bad', 'ln-toast');
+  say([t('achieve_shiny_done', { name, coins: out.coins ?? '' })], 'ok', 'ln-toast');
 }
 
 /** Coins to the trader's weekly goal. */
@@ -2281,6 +2304,10 @@ function start() {
     setTab(to, { focus: true });
   });
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
+  $('ln-achieve').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ach-shiny');
+    if (btn && !btn.disabled) buyAchShiny(btn);
+  });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');

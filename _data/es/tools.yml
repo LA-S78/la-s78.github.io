@@ -1904,7 +1904,6 @@ sticker_check:
   view_achievements: Logros
   ach_level: Nivel {level}
   ach_earned: Título obtenido
-  no_shiny: Los logros no tienen versión brillante
 sticker_new:
   title: Nuevos stickers
   help: 'Crea un sticker a partir de una imagen original del jugador: elige la imagen, comprueba la vista previa, indica quién es y envíalo. Un Steward lo aprueba y los stickers aprobados se añaden al juego con la siguiente actualización del sitio. Solo los Stewards pueden ver esto.'

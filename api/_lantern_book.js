@@ -413,7 +413,10 @@ export async function bookImage({
       name: achieveName(a.id),
       levelWord: info.get(a.id)?.word ?? levelWord(a.level),
     }));
-    owned = Object.fromEntries(shown.filter(has).map((a) => [a.id, { n: 1 }]));
+    // (a Shiny one bought: marked Shiny, as a sticker's)
+    owned = Object.fromEntries(
+      shown.filter(has).map((a) => [a.id, { n: 1, shiny: info.get(a.id)?.shiny ? 1 : 0 }]),
+    );
   }
   const [book, ...arts] = await Promise.all([
     bookBase(site, cover),

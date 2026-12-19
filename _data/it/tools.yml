@@ -1904,7 +1904,6 @@ sticker_check:
   view_achievements: Obiettivi
   ach_level: Livello {level}
   ach_earned: Titolo ottenuto
-  no_shiny: Gli obiettivi non hanno versioni Shiny
 sticker_new:
   title: Nuovi sticker
   help: 'Crea uno sticker da un''immagine grezza di un giocatore: seleziona l''immagine, controlla l''anteprima, specifica di chi si tratta e invia. Uno Steward la approverà e gli sticker approvati verranno aggiunti al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questa sezione.'
