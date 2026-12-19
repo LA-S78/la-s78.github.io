@@ -166,7 +166,7 @@ export const STICKERS = [
   { id: 'titania', name: 'Titania', player: 'ArchaicSilver', rank: 'R1', rarity: 'common', image: true },
   { id: 'sttriinx', name: 'Sttriinx', player: 'SttArchaic', rank: 'R1', rarity: 'common', image: true },
   // Guests from afar (owner gave their IDs; the tracker named them, their servers and alliances)
-  { id: 'kingofcanada', name: 'KingOfCanada', player: 'KingofCanada4Arch', alliance: 'Луфи', server: 79, rank: 'R4', rarity: 'relic', image: true },
+  { id: 'kingofcanada', name: 'KingOfCanada', player: 'KingofCanada4Arch', alliance: 'Луфи', server: 79, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   { id: 'leblanc', name: 'Leblanc', player: 'Lebłanc', alliance: 'WHO', server: 80, rank: 'R3', rarity: 'rare', image: true },
   // Odds & ends (owner, 2026-12-18): Rare, like Brick and Pineapple Pizza
   { id: 'workinprogress', name: 'Work In Progress', extra: true, rarity: 'rare', image: true },
