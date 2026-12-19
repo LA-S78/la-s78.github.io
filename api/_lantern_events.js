@@ -42,6 +42,7 @@ import {
   rollSticker,
   currentStickers,
   stickerXp,
+  queueAchievements,
 } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
@@ -428,6 +429,8 @@ async function giveGifts(ev, uid, env, now) {
       ],
       { env },
     );
+    // A new kind could bring an achievement: told with their next stoke or claim
+    if (Number(count) === 1) await queueAchievements(g.uid, { env });
     const one = { name: g.name, sticker: g.sticker, rarity: g.rarity, mine: g.uid === uid };
     out[WINNERS].push({ ...one, uid: g.uid, mine: false, xp, duplicate: Number(count) > 1 });
     if (one.mine) out.gift = { ...one, xp, duplicate: Number(count) > 1 };
