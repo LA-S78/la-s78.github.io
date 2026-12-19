@@ -257,7 +257,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
      (owner): at the end everyone who pressed gets one private summary, in their language,
      of what they caught and any Shiny (through their last press's token).
    - Each spark: 5 XP, and a 4% chance of a Shiny sticker "found among the embers" (rolled as
-     a drop, straight into the album, with its Shiny XP).
+     a drop, straight into the album, with its Shiny XP). Since 2026-12-19 (owner): 3% on each
+     of a player's first 5 catches of a round, one Shiny a round at most (up to ~15%); and at
+     the end everyone who caught a spark rolls for a plain sticker, their chance their share of
+     the round's catches kept between 10% and 50%.
    *S3a, coins and the duplicate reroll (built):* coins are a player's `coins` field: a stoke
    2, a relight 3, a spark caught 3 (`COINS` in `api/_lantern.js`); the stoke reply and the
    round's summary say how many, the album's heading shows the total. 🎲 **Reroll** (in the
@@ -347,7 +350,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    **Events, step 2 (owner, 2026-12-18): the gale and the oil thief** (`api/_lantern_events.js`).
    At each 5-minute check while the fire burns, with none running and 90 minutes since the last
    one ended, a 10% chance of an event (so roughly one every two to three hours of a lit
-   beacon), half gales, half thieves:
+   beacon), half gales, half thieves (since 2026-12-19: 30% after 15 minutes, so one about 15
+   to 25 minutes after the last ended; see DECISIONS):
    - 🌬️ **Gale**, 15 minutes: the oil burns three times as fast until 4 different players
      press 🛡️ Shield the flame (each shield: +10 XP, +4 coins). Unanswered, it costs about
      17 points of oil at level 1 (more at higher levels).

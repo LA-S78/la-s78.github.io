@@ -669,6 +669,8 @@ bot_lantern:
   shop_style_placeholder: "Choose a flame, frame or cover…"
   round_you_none: "✨ The sparks have died down. You didn't catch one this time."
   round_you_shiny: "🌟 You found a shiny sticker among the embers: **{sticker}** ({rarity}, +{xp} XP)!"
+  round_you_sticker: "🎁 You found a sticker as the sparks died down: **{sticker}** ({rarity}), new in your album! +{xp} XP"
+  round_you_sticker_dupe: "🎁 You found a sticker as the sparks died down: **{sticker}** ({rarity}), a duplicate. +{xp} XP"
   round_started: "A spark round is starting in the game's message."
   round_busy: "A spark round is running already."
   round_no_post: "Post the game first: the round runs in its message."

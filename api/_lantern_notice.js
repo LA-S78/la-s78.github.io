@@ -114,8 +114,8 @@ export function claimNotice(out, { time, now = Date.now() }) {
 }
 
 /**
- * A sticker one helper found when an event was solved: the presser's own (new or a
- * duplicate, its XP) or someone else's.
+ * A sticker a helper found when an event was solved: the presser's own (new or a duplicate,
+ * its XP) or someone else's.
  */
 export function giftLine(gift) {
   if (!gift) return null;
@@ -165,6 +165,7 @@ export function eventNotice(kind, out, { spot } = {}) {
   return [
     say(`bot_lantern.${key}`, v),
     giftLine(out.gift),
+    ...(out.gifts || []).map(giftLine),
     levelUpLine(out.xpTotal + (out.gift?.mine ? out.gift.xp : 0), out.xp + (out.gift?.xp || 0)),
   ].filter(Boolean);
 }

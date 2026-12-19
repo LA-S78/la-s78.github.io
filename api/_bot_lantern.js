@@ -246,6 +246,8 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
           })
         : say('bot_lantern.round_last_none'),
     );
+    // The stickers found at its end (as an event's)
+    for (const p of last.prizes || []) status.push(giftLine({ ...p, mine: false }));
   }
   return [
     {
@@ -313,10 +315,10 @@ function eventArt(ev) {
   return ev.caught ? 'caught' : null;
 }
 
-/** An event's line on the message, with the sticker a helper found once it's solved. */
+/** An event's line on the message, with the stickers helpers found once it's solved. */
 function eventLine(ev) {
-  const gift = ev.gift ? giftLine({ ...ev.gift, mine: false }) : null;
-  return [eventText(ev), gift].filter(Boolean).join(' ');
+  const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, mine: false }));
+  return [eventText(ev), ...gifts].filter(Boolean).join(' ');
 }
 
 /** An event's text: running (what to do, until when) or how it ended. */

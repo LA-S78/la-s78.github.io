@@ -19,8 +19,14 @@
 //     catch, the start and the end are sent to the open pages through Ably (`publishRound`),
 //     so they show who has caught what without asking; without Ably they ask every 2 s. A round
 //     can run on the page alone when the game's message isn't posted (the test site).
-//   - Each spark caught: CATCH_XP, COINS.spark coins (step S3), and a SHINY_CHANCE of finding a Shiny sticker among the
-//     embers (a sticker rolled as a drop, straight into the album, with its Shiny XP).
+//   - Each spark caught: CATCH_XP, COINS.spark coins (step S3), and for a player's first
+//     SHINY_CATCHES of a round a SHINY_CHANCE of finding a Shiny sticker among the embers (a
+//     sticker rolled as a drop, straight into the album, with its Shiny XP), at most one a round
+//     (owner, 2026-12-19: 3% a spark, up to 15%; was 4% for every spark).
+//   - At the end, everyone who caught a spark rolls for a sticker (owner, 2026-12-19): 100%
+//     shared by sparks caught, each player's chance their share kept between 10% and 50%
+//     (api/_lantern_events.js giftChance, as an event's helpers). Told in the summary, on the
+//     page, and under the game's message with the scores.
 //
 // Store keys (ln:<live|dev|local>:…):
 //   spark              JSON { id, seed, start, steps, channel, message, site, theme }: the latest
@@ -31,7 +37,8 @@
 //   spark:<id>:shiny   hash uid → Shiny found ("sticker|rarity|xp", comma-separated)
 //   spark:<id>:reply   hash uid → "<language> <application id> <interaction token>" of their
 //                      last press (for the summary; an hour)
-//   spark-last         JSON { id, scores: [{ name, n }], at }: the last round's catches, shown
+//   spark-last         JSON { id, scores: [{ name, n }], prizes: [{ name, sticker, rarity }],
+//                      at }: the last round's catches and stickers, shown
 //                      on the game's message until 🔄 or the next round (owner, 2026-12-16)
 // The round's other keys expire after a day.
 
@@ -44,13 +51,16 @@ import { countCmds } from './_lantern_stats.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
+import { giftChance } from './_lantern_events.js';
 
 export { ROUND_STEPS };
 export const ROUND_CHANCE = 0.2;
 export const ROUNDS_FROM_STOKES = true; // owner, 2026-12-15: the picture look, in the message
 export const ROUND_GAP_MS = 30 * 60 * 1000;
 export const CATCH_XP = 5;
-export const SHINY_CHANCE = 0.04;
+export const SHINY_CHANCE = 0.03;
+/** A player's catches in a round that may find a Shiny (SHINY_CHANCE each, one at most). */
+export const SHINY_CATCHES = 5;
 const MISS_MS = 1500;
 const DAY_S = 24 * 3600;
 
@@ -66,7 +76,8 @@ const keys = (env, id = '') => {
     // Everything about a round's catches in one hash, read in one command at each of its
     // steps (2026-12-19: five hashes made a round cost ~100 commands): fields
     // c:<spark index> = who caught it, s:<uid> = their score, n:<uid> = their name,
-    // h:<uid> = their Shiny finds, r:<uid> = where to send their summary
+    // h:<uid> = their Shiny finds, r:<uid> = where to send their summary, g:<uid> = the
+    // sticker they found at the end ("sticker|rarity|xp|dupe"), prized = the end's roll done
     state: `${p}spark:${id}`,
     miss: (uid) => `${p}spark:${id}:miss:${uid}`,
   };
@@ -122,7 +133,9 @@ export async function roundState(id, { env = process.env } = {}) {
         .filter(([f]) => f.startsWith(prefix))
         .map(([f, v]) => [f.slice(prefix.length), v]),
     );
-  const [caught, score, names, shiny, reply] = ['c:', 's:', 'n:', 'h:', 'r:'].map(part);
+  const [caught, score, names, shiny, reply, prize] = ['c:', 's:', 'n:', 'h:', 'r:', 'g:'].map(
+    part,
+  );
   const found = (text) =>
     String(text)
       .split(',')
@@ -136,6 +149,12 @@ export async function roundState(id, { env = process.env } = {}) {
     score: Object.fromEntries(Object.entries(score).map(([u, n]) => [u, Number(n)])),
     names,
     shiny: Object.fromEntries(Object.entries(shiny).map(([u, t]) => [u, found(t)])),
+    prizes: Object.fromEntries(
+      Object.entries(prize).map(([u, t]) => {
+        const [sticker, rarity, xp, dupe] = String(t).split('|');
+        return [u, { sticker, rarity, xp: Number(xp) || 0, duplicate: dupe === '1' }];
+      }),
+    ),
     reply: Object.fromEntries(
       Object.entries(reply).map(([u, t]) => {
         const [lang, app, token] = String(t).split(' ');
@@ -145,7 +164,7 @@ export async function roundState(id, { env = process.env } = {}) {
   };
 }
 
-const EMPTY = { caught: new Set(), score: {}, names: {}, shiny: {}, reply: {} };
+const EMPTY = { caught: new Set(), score: {}, names: {}, shiny: {}, reply: {}, prizes: {} };
 
 /** Who has caught how many, by name (no IDs), most first. */
 const scoresOf = (state) =>
@@ -153,6 +172,54 @@ const scoresOf = (state) =>
     .filter(([, n]) => n > 0)
     .map(([uid, n]) => ({ name: state.names[uid] || '?', n }))
     .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+
+/** The stickers found at a round's end, by name (no IDs). */
+const prizesOf = (state) =>
+  Object.entries(state.prizes || {}).map(([uid, p]) => ({
+    name: state.names[uid] || '?',
+    sticker: p.sticker,
+    rarity: p.rarity,
+  }));
+
+/**
+ * The end's roll (pure): [{ uid, sticker }] for those who caught sparks, each with giftChance
+ * of their share of the round's catches. `rand`: each chance, then each sticker.
+ */
+export function rollPrizes(score, { rand = Math.random, stickers = STICKERS } = {}) {
+  const all = Object.entries(score).filter(([, n]) => n > 0);
+  const total = all.reduce((t, [, n]) => t + n, 0);
+  const out = [];
+  for (const [uid, n] of all) {
+    if (rand() < giftChance(n / total)) out.push({ uid, sticker: rollSticker(rand, stickers) });
+  }
+  return out;
+}
+
+/**
+ * The end's stickers into the albums, once (the first to get here: `prized`). Returns the
+ * round's state with them.
+ */
+export async function givePrizes(round, state, { rand = Math.random, env = process.env } = {}) {
+  const k = keys(env, round.id);
+  const [first] = await store([['HSETNX', k.state, 'prized', '1']], { env });
+  if (Number(first) !== 1) return roundState(round.id, { env });
+  const prizes = rollPrizes(state.score, { rand, stickers: await currentStickers({ env }) });
+  for (const { uid, sticker } of prizes) {
+    const player = `${lanternPrefix(env)}p:${uid}`;
+    const [count] = await store([['HINCRBY', player, `c:${sticker.id}`, 1]], { env });
+    const dupe = Number(count) > 1;
+    const xp = stickerXp(sticker.rarity, { duplicate: dupe });
+    await store(
+      [
+        ['HINCRBY', player, 'xp', xp],
+        ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
+        ['HSET', k.state, `g:${uid}`, `${sticker.id}|${sticker.rarity}|${xp}|${dupe ? 1 : 0}`],
+      ],
+      { env },
+    );
+  }
+  return prizes.length ? roundState(round.id, { env }) : state;
+}
 
 /** A round as the page gets it: enough to draw its sparks itself, and the catches so far. */
 export const roundFeed = (round, state, { over = false } = {}) => ({
@@ -162,7 +229,7 @@ export const roundFeed = (round, state, { over = false } = {}) => ({
   steps: round.steps,
   caught: [...state.caught].sort((a, b) => a - b),
   scores: scoresOf(state),
-  ...(over ? { over: true } : {}),
+  ...(over ? { over: true, prizes: prizesOf(state) } : {}),
 });
 
 /** Tells the open pages (Ably) how the round stands; nothing without Ably (they ask instead). */
@@ -321,6 +388,19 @@ export function summaryText(state, uid) {
       ? say('bot_lantern.round_you_caught_coins', { n, xp: n * CATCH_XP, coins: n * COINS.spark })
       : say('bot_lantern.round_you_none'),
   ];
+  const prize = state.prizes?.[uid];
+  if (prize) {
+    lines.push(
+      say(
+        prize.duplicate ? 'bot_lantern.round_you_sticker_dupe' : 'bot_lantern.round_you_sticker',
+        {
+          sticker: STICKERS.find((x) => x.id === prize.sticker)?.name || prize.sticker,
+          rarity: say(`bot_lantern.rarity_${prize.rarity}`),
+          xp: prize.xp,
+        },
+      ),
+    );
+  }
   for (const s of state.shiny[uid] || []) {
     lines.push(
       say('bot_lantern.round_you_shiny', {
@@ -355,8 +435,13 @@ export async function runRound(round, { restore, env = process.env } = {}) {
   await sleep(round.start + round.steps * STEP_MS - Date.now());
   // Its catches stay on the game's message once it's restored (owner, 2026-12-16: "the
   // scores should get added there somewhere"), until 🔄 or the next round
-  const state = await roundState(round.id, { env });
-  const last = { id: round.id, scores: scoresOf(state), at: Date.now() };
+  let state = await roundState(round.id, { env });
+  try {
+    state = await givePrizes(round, state, { env });
+  } catch (err) {
+    console.error('Spark round stickers:', err);
+  }
+  const last = { id: round.id, scores: scoresOf(state), prizes: prizesOf(state), at: Date.now() };
   await store(
     [
       ['SET', keys(env).last, JSON.stringify(last), 'EX', DAY_S],
@@ -427,27 +512,33 @@ export async function catchSpark({
   const [won] = await store([['HSETNX', k.state, `c:${index}`, uid]], { env });
   if (Number(won) !== 1) return { result: 'taken' };
   const player = `${lanternPrefix(env)}p:${uid}`;
+  const [n, hadShiny] = await store(
+    [
+      ['HINCRBY', k.state, `s:${uid}`, 1],
+      ['HGET', k.state, `h:${uid}`],
+    ],
+    { env },
+  );
   const cmds = [
-    ['HINCRBY', k.state, `s:${uid}`, 1],
     ['HSET', player, 'name', cleanName],
     ['HINCRBY', player, 'coins', COINS.spark],
   ];
   let xp = CATCH_XP;
   let shiny = null;
-  if (rand() < SHINY_CHANCE) {
+  // Only their first SHINY_CATCHES catches, and one Shiny a round
+  if (Number(n) <= SHINY_CATCHES && !hadShiny && rand() < SHINY_CHANCE) {
     // Found among the embers: a sticker rolled as a drop, Shiny, straight into the album
     const sticker = rollSticker(rand, await currentStickers({ env }));
     const [count] = await store([['HINCRBY', player, `c:${sticker.id}`, 1]], { env });
     const shinyXp = stickerXp(sticker.rarity, { shiny: true, duplicate: Number(count) > 1 });
     shiny = { sticker, rarity: sticker.rarity, xp: shinyXp };
     xp += shinyXp;
-    const [had] = await store([['HGET', k.state, `h:${uid}`]], { env });
     const entry = `${sticker.id}|${sticker.rarity}|${shinyXp}`;
     cmds.push(
       ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
       ...countCmds(lanternPrefix(env), uid, 'shiny', 1),
       ['HINCRBY', player, `s:${sticker.id}`, 1],
-      ['HSET', k.state, `h:${uid}`, had ? `${had},${entry}` : entry],
+      ['HSET', k.state, `h:${uid}`, entry],
     );
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);

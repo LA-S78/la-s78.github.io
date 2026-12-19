@@ -599,13 +599,13 @@ function drawEvent() {
           ).join('')
         : '';
   }
-  // Solved: the sticker one helper found (as on Discord's message)
-  if (!ev.on && ev.gift) {
-    const s = state.data.stickers.find((x) => x.id === ev.gift.sticker);
-    $('ln-event-text').textContent += ` ${t(ev.gift.mine ? 'event_gift_mine' : 'event_gift', {
-      name: ev.gift.name,
-      sticker: s?.name || ev.gift.sticker,
-      rarity: rarityName(ev.gift.rarity),
+  // Solved: the stickers helpers found (as on Discord's message)
+  for (const g of ev.on ? [] : ev.gifts || []) {
+    const s = state.data.stickers.find((x) => x.id === g.sticker);
+    $('ln-event-text').textContent += ` ${t(g.mine ? 'event_gift_mine' : 'event_gift', {
+      name: g.name,
+      sticker: s?.name || g.sticker,
+      rarity: rarityName(g.rarity),
     })}`;
   }
 }
@@ -1656,6 +1656,27 @@ function showRound(feed) {
     ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
     : '';
   if (feed.over) endRound();
+  if (feed.prizes) showPrizes(rd, feed.prizes);
+}
+
+/** The stickers found at the round's end, under its summary (once). */
+function showPrizes(rd, prizes) {
+  if (rd.prized || state.round !== rd) return;
+  rd.prized = true;
+  if (!prizes.length) return;
+  const lines = prizes.map((p) => {
+    const s = state.data?.stickers.find((x) => x.id === p.sticker);
+    return t('event_gift', {
+      name: p.name,
+      sticker: s?.name || p.sticker,
+      rarity: rarityName(p.rarity),
+    });
+  });
+  const toast = $('ln-round-toast');
+  toast.textContent = [toast.textContent, ...lines].filter(Boolean).join(' ');
+  $('ln-round-info').hidden = false;
+  announce(lines.join(' '));
+  check();
 }
 
 /** Without Ably: the round asked for every 2 s while one runs (`look`: once, to find one). */
@@ -1704,6 +1725,16 @@ function endRound() {
     if (state.round === rd) $('ln-round-info').hidden = true;
   }, 20000);
   if (m.n) check();
+  // The stickers found at the end: with Ably in the round's last word, else asked for
+  setTimeout(async () => {
+    if (rd.prized || state.round !== rd) return;
+    try {
+      const { ok, json } = await api('GET', null, { what: 'round' });
+      if (ok && json.last?.id === rd.id) showPrizes(rd, json.last.prizes || []);
+    } catch {
+      // none shown
+    }
+  }, 6000);
 }
 
 /** A lantern pressed: the spark there now (or a moment ago), if nobody was quicker. */
