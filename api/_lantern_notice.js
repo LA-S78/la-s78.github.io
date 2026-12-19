@@ -7,7 +7,7 @@
 
 import { say, sayCount } from './_messages.js';
 import { playerLevel, shinyChance } from './_lantern.js';
-import { STICKERS } from './_lantern_stickers.js';
+import { STICKERS, isAfar, isExtra, stickerAlliance } from './_lantern_stickers.js';
 
 /** A length of time in words: "1 minute", "38 minutes", "4 hours". */
 export function duration(ms) {
@@ -111,6 +111,39 @@ export function claimNotice(out, { time, now = Date.now() }) {
   if (boost) lines.push(say('bot_lantern.n_boost', { mult: boost.mult, when: time(boost.until) }));
   lines.push(levelLine(xpTotal, xp));
   return lines;
+}
+
+/** A sticker's tag before its name: its alliance, 🎲 an extra, 🌍 from afar. */
+export const tagOf = (s) => (isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
+
+/**
+ * A sticker's picture on the site: a Shiny of a sticker with animated effects moves (its
+ * `-shiny.webp`, the effects over the sticker); anything else is the still picture.
+ */
+export function stickerPicture(site, sticker, shiny = false) {
+  const s = STICKERS.find((x) => x.id === (sticker?.id || sticker)) || sticker;
+  const id = encodeURIComponent(s?.id || sticker);
+  return shiny && s?.shinyFx
+    ? `${site}/images/lantern/stickers/shiny/${id}-shiny.webp`
+    : `${site}/images/lantern/stickers/${id}.webp`;
+}
+
+/**
+ * A sticker found, as Discord shows it privately (owner, 2026-12-19: the same card for a
+ * claim, a reroll, an event's gift and a spark round's finds): its name as the title, the
+ * words under it, its picture beside them (moving for a Shiny with effects).
+ */
+export function stickerCard({ site, sticker, shiny = false, text, icon = '' }) {
+  const s =
+    STICKERS.find((x) => x.id === (sticker?.id || sticker)) ||
+    (typeof sticker === 'object' ? sticker : { id: sticker, name: sticker });
+  const lead = icon || (shiny ? '🌟' : '');
+  return {
+    title: `${lead ? `${lead} ` : ''}${tagOf(s)} ${s.name}`,
+    color: 0xb8975a,
+    ...(text ? { description: text } : {}),
+    ...(s.image ? { thumbnail: { url: stickerPicture(site, s, shiny) } } : {}),
+  };
 }
 
 /**

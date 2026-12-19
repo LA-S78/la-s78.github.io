@@ -118,7 +118,7 @@ const shopView = (given, goal, me, now) => ({
   },
 });
 import { getWaitUntil } from './_after_response.js';
-import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
+import { refreshPost, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
 import {
   catchSpark,
   lastRound,
@@ -243,7 +243,7 @@ const siteOf = (req) =>
  * a stoke, now and then a spark round (step S4b), as after a stoke in Discord; only where
  * Vercel keeps the function running after the answer (the round takes 30 s).
  */
-async function refreshDiscord(req, { sparks = false } = {}) {
+async function refreshDiscord(req, { sparks = false, winners = null, presser = '' } = {}) {
   const site = siteOf(req);
   const waitUntil = getWaitUntil();
   if (waitUntil) {
@@ -251,6 +251,8 @@ async function refreshDiscord(req, { sparks = false } = {}) {
       (async () => {
         await refreshPost(site);
         if (sparks) await sparksAfterStoke(site);
+        // An event solved here: its other finders told privately in Discord
+        if (winners) await tellWinners(winners, { site, presser });
       })(),
     );
   } else await refreshPost(site).catch(() => null);
@@ -351,7 +353,7 @@ export async function lanternPage(req, res, { session, steward }) {
       ].includes(out?.result);
       if (helped) {
         await count('event');
-        await refreshDiscord(req);
+        await refreshDiscord(req, { winners: out, presser: uid });
       }
       const kind = action.slice('lantern-'.length);
       const notice = eventNotice(kind, out, { spot: req.body?.spot });

@@ -56,7 +56,9 @@ import {
   search,
   settleEvents,
   shield,
+  WINNERS,
 } from './_lantern_events.js';
+import { store } from './_map_session.js';
 import { eventPicture } from './_lantern_eventpic.js';
 import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
 import {
@@ -66,6 +68,8 @@ import {
   giftLine,
   stokeNotice,
   waitNotice,
+  stickerCard,
+  tagOf,
 } from './_lantern_notice.js';
 import {
   LANTERN_SET,
@@ -737,9 +741,68 @@ async function doHelp(ctx, kind, { uid, name, site, spot }) {
   const out = await HELP[kind]({ uid, name, spot });
   if (HELPED.includes(out?.result)) {
     await count(uid, 'event');
-    await afterAnswer(() => refreshPost(site));
+    // Where to tell them privately if the event gives them a sticker once someone else solves it
+    const { application_id: app, token } = ctx.interaction || {};
+    await rememberHelper(uid, { lang: language(), app, token });
+    await afterAnswer(async () => {
+      await refreshPost(site);
+      await tellWinners(out, { site, presser: uid });
+    });
   }
-  return sendEphemeralMessage(ctx.res, eventNotice(kind, out, { spot }).join('\n'));
+  const text = eventNotice(kind, out, { spot }).join('\n');
+  // Their own sticker: the card, as a claim's
+  if (out?.gift?.mine) {
+    return privately(ctx.res, { embeds: [stickerCard({ site, sticker: out.gift.sticker, text })] });
+  }
+  return sendEphemeralMessage(ctx.res, text);
+}
+
+/**
+ * An event's helper's last press, to tell them privately if they find a sticker when someone
+ * else solves it (owner, 2026-12-19). Discord lets an answer's token add more for 15 minutes;
+ * kept for HELPER_S, a hash per site: uid → "<language> <application id> <token> <ms>".
+ */
+const HELPER_S = 30 * 60;
+async function rememberHelper(uid, { lang, app, token }, env = process.env) {
+  if (!app || !token) return;
+  const k = `${lanternPrefix(env)}ev-reply`;
+  await store(
+    [
+      ['HSET', k, uid, `${lang || 'en'} ${app} ${token} ${Date.now()}`],
+      ['EXPIRE', k, HELPER_S],
+    ],
+    { env },
+  ).catch(() => null);
+}
+
+/**
+ * Once an event is solved: each other helper who found a sticker is told privately, with its
+ * card, through their last press in Discord (if it's still good: 15 minutes). Errors are
+ * logged. `out`: the solving press's answer (its WINNERS: everyone's, IDs server-side only).
+ */
+export async function tellWinners(out, { site, presser, env = process.env } = {}) {
+  const others = (out?.[WINNERS] || []).filter((w) => w.uid !== presser);
+  if (!others.length) return;
+  const k = `${lanternPrefix(env)}ev-reply`;
+  const [flat] = await store([['HGETALL', k]], { env }).catch(() => [[]]);
+  const replies = {};
+  for (let i = 0; i + 1 < (flat || []).length; i += 2) replies[flat[i]] = flat[i + 1];
+  await Promise.all(
+    others.map(async (w) => {
+      const [lang, app, token, at] = String(replies[w.uid] || '').split(' ');
+      if (!token || Date.now() - Number(at) > 14 * 60 * 1000) return;
+      const embed = inLocale(lang, () =>
+        stickerCard({ site, sticker: w.sticker, text: giftLine({ ...w, mine: true }) }),
+      );
+      const res = await fetch(`${API}/webhooks/${app}/${token}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ embeds: [embed], flags: 64, allowed_mentions: { parse: [] } }),
+        signal: AbortSignal.timeout(4000),
+      }).catch((err) => console.warn('Lantern: a helper not told:', err.message));
+      if (res && !res.ok) console.warn('Lantern: a helper not told:', res.status);
+    }),
+  );
 }
 
 async function doClaim(ctx, { uid, name, site }) {
@@ -750,16 +813,7 @@ async function doClaim(ctx, { uid, name, site }) {
   const { sticker, shiny, spare } = out;
   await afterAnswer(() => refreshPost(site));
   return privately(ctx.res, {
-    embeds: [
-      {
-        title: `${shiny ? '🌟 ' : ''}${tagOf(sticker)} ${sticker.name}`,
-        color: GOLD,
-        description: text,
-        ...(sticker.image
-          ? { thumbnail: { url: `${site}/images/lantern/stickers/${sticker.id}.webp` } }
-          : {}),
-      },
-    ],
+    embeds: [stickerCard({ site, sticker, shiny, text })],
     // A spare of its kind can be traded at once (step S3; a duplicate of the other kind can't)
     components: spare ? [{ type: 1, components: [rerollButton()] }] : [],
   });
@@ -1125,19 +1179,18 @@ async function doReroll(ctx, { uid, name, site }) {
   return update({
     content: '',
     embeds: [
-      {
-        title: `${shiny ? '🌟' : '🎲'} ${tagOf(sticker)} ${sticker.name}`,
-        color: GOLD,
-        description: [
+      stickerCard({
+        site,
+        sticker,
+        shiny,
+        icon: shiny ? '🌟' : '🎲',
+        text: [
           text,
           ...(out.duplicate ? [say('bot_lantern.reroll_was_dupe')] : []),
           ...(out.boost ? [boostLine(out.boost)] : []),
           levelLine(xpTotal, xp),
         ].join('\n'),
-        ...(sticker.image
-          ? { thumbnail: { url: `${site}/images/lantern/stickers/${sticker.id}.webp` } }
-          : {}),
-      },
+      }),
     ],
     // Another reroll, if there's a duplicate left and coins for it
     components: next.components.length ? next.components : [],
@@ -1719,7 +1772,6 @@ function albumEmbed(p, name, have, shiny, { open = false } = {}) {
  * A claimed sticker's tag in a title: its alliance's, 🌍 for a guest from another server, or 🎲
  * for Odds & ends.
  */
-const tagOf = (s) => (isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
 
 /**
  * The album as text, rarest first: the stickers held (×2, ✦ Shiny) and ??? for the rest; a

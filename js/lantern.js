@@ -519,6 +519,7 @@ function drawShop() {
 function drawEvent() {
   const box = $('ln-event');
   const ev = state.data.beacon.event;
+  tellMyGift(ev);
   box.hidden = !ev;
   drawEventArt(ev);
   if (!ev) return;
@@ -610,6 +611,26 @@ function drawEvent() {
   }
 }
 
+/**
+ * An event this page saw running, solved by someone else, gave this player a sticker: told
+ * under the Stoke button with its picture, once (their own press tells them itself).
+ */
+function tellMyGift(ev) {
+  if (ev?.on) state.evRunning = ev.at;
+  if (!ev || ev.on || state.evRunning !== ev.at || state.toldGift === ev.at) return;
+  const g = (ev.gifts || []).find((x) => x.mine);
+  if (!g) return;
+  state.toldGift = ev.at;
+  const s = state.data.stickers.find((x) => x.id === g.sticker);
+  tell(
+    [t('event_gift_mine', { sticker: s?.name || g.sticker, rarity: rarityName(g.rarity) })],
+    'ok',
+    'ln-toast',
+    [{ id: g.sticker }],
+  );
+  markNew(g.sticker);
+}
+
 const EVENT_ART = '/images/lantern/events/';
 /** A small event picture on a button (the barrel, the coin pouch, the kindling). */
 const icon = (name, w, h) =>
@@ -660,7 +681,10 @@ async function helpEvent(btn) {
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
     const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
-    tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '');
+    if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
+    tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '', 'ln-toast', [
+      r.gift?.mine && { id: r.gift.sticker },
+    ]);
     if (r.gift?.mine) markNew(r.gift.sticker);
   } finally {
     state.busy = false;
@@ -1428,15 +1452,39 @@ function say(lines, tone = '', where = 'ln-toast') {
  * The server's notice (api/_lantern_notice.js: what Discord's private answer says), a line
  * each, with Discord's **bold** shown bold.
  */
-function tell(lines, tone = '', where = 'ln-toast') {
+function tell(lines, tone = '', where = 'ln-toast', pics = []) {
   const toast = $(where);
-  toast.innerHTML = (lines || [t('failed')])
+  const text = (lines || [t('failed')])
     .map(
       (l) =>
         `<span class="ln-line">${esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</span>`,
     )
     .join('');
+  // The stickers found, beside the words (as Discord's private card)
+  const cards = pics.map(toastPic).filter(Boolean);
+  toast.innerHTML = cards.length
+    ? `<span class="ln-toast-pics">${cards.join('')}</span><span class="ln-toast-text">${text}</span>`
+    : text;
+  toast.classList.toggle('has-pic', cards.length > 0);
   toast.dataset.tone = tone;
+}
+
+/**
+ * A sticker's picture in a notice ({ id, shiny }): the player's alt art if they show it, a Shiny
+ * with effects moving (its `-shiny.webp`, still when the device asks for less motion), else the
+ * still picture. Nothing for a sticker without a picture.
+ */
+function toastPic(p) {
+  const s = p && state.data?.stickers.find((x) => x.id === p.id);
+  if (!s?.image) return '';
+  const id = encodeURIComponent(s.id);
+  const got = state.data.me?.stickers?.[s.id];
+  const src = altShown(s, got)
+    ? altSrc(s)
+    : p.shiny && s.shinyFx && !stillMotion()
+      ? `/images/lantern/stickers/shiny/${id}-shiny.webp`
+      : `/images/lantern/stickers/${id}.webp`;
+  return `<img class="ln-toast-pic${p.shiny ? ' is-shiny' : ''}" src="${src}" alt="" width="64" height="78">`;
 }
 
 /** A sticker just added to the album: its slot marked new. */
@@ -1470,7 +1518,8 @@ async function act(action) {
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
       if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
-    tell(json.notice, r.wait || r.gone ? '' : 'ok');
+    const pics = action === 'claim' && !r.gone ? [{ id: r.sticker, shiny: r.shiny }] : [];
+    tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', pics);
     if (action === 'claim' && !r.gone) markNew(r.sticker);
   } catch {
     say([t('failed')], 'bad');
@@ -1672,8 +1721,17 @@ function showPrizes(rd, prizes) {
       rarity: rarityName(p.rarity),
     });
   });
+  // Their own (by name: the round's news has no IDs) with its picture, as Discord's summary
+  const me = state.data?.me?.name;
+  const mine = prizes.find((p) => p.name === me);
   const toast = $('ln-round-toast');
-  toast.textContent = [toast.textContent, ...lines].filter(Boolean).join(' ');
+  const before = [...toast.querySelectorAll('.ln-line')].map((x) => x.textContent);
+  tell(
+    [...(before.length ? before : [toast.textContent]), ...lines].filter(Boolean),
+    toast.dataset.tone || '',
+    'ln-round-toast',
+    mine ? [{ id: mine.sticker }] : [],
+  );
   $('ln-round-info').hidden = false;
   announce(lines.join(' '));
   check();
@@ -1765,8 +1823,12 @@ async function catchAt(col) {
           }),
         );
       }
-      $('ln-round-toast').textContent = lines.join(' ');
-      $('ln-round-toast').dataset.tone = 'ok';
+      tell(
+        lines,
+        'ok',
+        'ln-round-toast',
+        r.shiny ? [{ id: r.shiny.sticker.id || r.shiny.sticker, shiny: true }] : [],
+      );
     } else if (r.result === 'taken') {
       $('ln-round-toast').textContent = t('round_taken');
       $('ln-round-toast').dataset.tone = '';

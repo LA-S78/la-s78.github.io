@@ -402,13 +402,20 @@ async function pay(uid, n, env) {
 }
 
 /**
+ * Everyone's gifts with their IDs, on the solving press's answer for the server's own use (to
+ * tell each finder privately in Discord: api/_bot_lantern.js tellWinners). A symbol key, so it
+ * travels through the answer's spreads but never into JSON (the page's answer).
+ */
+export const WINNERS = Symbol('winners');
+
+/**
  * The solved event's gifts into their finders' albums (the event saved with them already, by
  * the one press that solved it): XP as a claim's, counted as stickers. Returns what the presser
  * is told: { gift: their own { name, sticker, rarity, mine, xp, duplicate } or null, gifts:
- * everyone else's { name, sticker, rarity, mine: false } }.
+ * everyone else's { name, sticker, rarity, mine: false }, [WINNERS] }.
  */
 async function giveGifts(ev, uid, env, now) {
-  const out = { gift: null, gifts: [] };
+  const out = { gift: null, gifts: [], [WINNERS]: [] };
   for (const g of giftsIn(ev)) {
     const k = playerKey(g.uid, env);
     const [count] = await store([['HINCRBY', k, `c:${g.sticker}`, 1]], { env });
@@ -422,6 +429,7 @@ async function giveGifts(ev, uid, env, now) {
       { env },
     );
     const one = { name: g.name, sticker: g.sticker, rarity: g.rarity, mine: g.uid === uid };
+    out[WINNERS].push({ ...one, uid: g.uid, mine: false, xp, duplicate: Number(count) > 1 });
     if (one.mine) out.gift = { ...one, xp, duplicate: Number(count) > 1 };
     else out.gifts.push(one);
   }
