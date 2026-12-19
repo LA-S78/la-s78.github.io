@@ -150,9 +150,11 @@ export function isLanternRequest(req) {
   );
 }
 
-/** Whether this login may play: a WLO member's, or a Steward's. */
+/** Whether this login may play: a WLO member's, a Steward's or a tester's (api/_lantern_testers.js). */
 export const mayPlay = (session, steward) =>
-  steward || String(session?.alliance || '').toUpperCase() === LANTERN_SET.alliance;
+  steward ||
+  session?.tester === true ||
+  String(session?.alliance || '').toUpperCase() === LANTERN_SET.alliance;
 
 async function view(
   uid,

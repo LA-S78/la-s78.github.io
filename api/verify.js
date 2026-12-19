@@ -7,6 +7,7 @@ import { gistJson, isGistConfigured, readGist } from './_gist.js';
 import { allianceRoleFromRoleIds } from './_alliances.js';
 import { readRegister, allianceByDiscordVar, allianceByTag } from './_alliance_register.js';
 import { withUsage } from './_usage.js';
+import { isLanternTester } from './_lantern_testers.js';
 
 async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -92,6 +93,13 @@ async function handler(req, res) {
         ? `https://cdn.discordapp.com/avatars/${discordUserId}/${hash}.png`
         : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(discordUserId) % 5n)}.png`;
 
+    // A Lantern tester (api/_lantern_testers.js): looked up only for someone who couldn't play
+    // anyway (not WLO, not a Steward), so WLO's sign-ins cost nothing more
+    const testerFor = (alliance, roles = []) =>
+      isSteward(discordUserId) || String(alliance || '').toUpperCase() === 'WLO'
+        ? Promise.resolve(false)
+        : isLanternTester(discordUserId, { roles, botToken: DISCORD_BOT_TOKEN });
+
     // The Gist (the registered alliances in map-state.json, and the alliance register), read
     // once and only when needed below.
     let gist = null;
@@ -133,6 +141,7 @@ async function handler(req, res) {
         });
         const role = officerRole ? 'R4' : 'member';
         const name = outside.member.nick || username;
+        const tester = await testerFor(tag);
         const secret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
         return res.status(200).json({
           ...(activity ? { access_token: tokenData.access_token } : {}),
@@ -144,6 +153,7 @@ async function handler(req, res) {
           steward: isSteward(discordUserId),
           officer: officerRole || undefined,
           alliance_source: 'member-role',
+          lantern_tester: tester || undefined,
           session: secret
             ? createSessionToken(
                 {
@@ -152,18 +162,31 @@ async function handler(req, res) {
                   role,
                   alliance: tag,
                   ...(entry?.id ? { allianceId: entry.id } : {}),
+                  ...(tester ? { tester: true } : {}),
                 },
                 secret,
               )
             : null,
         });
       }
+      // A Lantern tester in no alliance: a login pass for the game alone (no alliance, no rank)
+      const tester = await testerFor('');
+      const secret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
       return res.status(200).json({
         ...(activity ? { access_token: tokenData.access_token } : {}),
         role: 'public',
         username,
         avatar: avatarFor(userData.avatar),
         message: 'Not in alliance server.',
+        ...(tester && secret
+          ? {
+              lantern_tester: true,
+              session: createSessionToken(
+                { uid: discordUserId, name: username, role: 'public', alliance: '', tester: true },
+                secret,
+              ),
+            }
+          : {}),
       });
     }
     if (!guildReq.ok) throw new Error('Failed to fetch guild roles');
@@ -253,18 +276,22 @@ async function handler(req, res) {
       if (officerRole) accessLevel = 'R4';
     }
 
+    const tester = await testerFor(allianceName, userRoles);
+
     // A signed login pass, so the server can check who is sending a proposal (the role and
-    // name above are only for the page's display; the browser could edit those).
+    // name above are only for the page's display; the browser could edit those). A Lantern
+    // tester with no alliance gets one too, for the game alone (no alliance, no rank).
     const passSecret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
     const session =
-      accessLevel !== 'public' && passSecret
+      (accessLevel !== 'public' || tester) && passSecret
         ? createSessionToken(
             {
               uid: discordUserId,
               name: displayName,
               role: accessLevel,
-              alliance: allianceName,
+              alliance: accessLevel === 'public' ? '' : allianceName,
               ...(allianceId ? { allianceId } : {}),
+              ...(tester ? { tester: true } : {}),
             },
             passSecret,
           )
@@ -283,6 +310,7 @@ async function handler(req, res) {
       // How the alliance was found (the pill shows it to Stewards): 'role-id' (DISCORD_<TAG>),
       // or 'role-name' (role named after the tag). 'nickname' is no longer given (2026-11-21).
       alliance_source: allianceSource || undefined,
+      lantern_tester: tester || undefined,
       session,
     });
   } catch (error) {

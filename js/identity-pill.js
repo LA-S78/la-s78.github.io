@@ -229,7 +229,9 @@
     // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md): WLO's game, for its
     // members and Stewards
     const wlo = String(id.alliance || '').toUpperCase() === 'WLO';
-    if ((wlo || id.steward) && id.tier !== 'guest' && id.tier !== 'expired') {
+    // and its testers, whatever their alliance (a login pass marked for it)
+    const tester = stored('auth-lantern-tester') === 'true' && Boolean(stored('auth-session'));
+    if ((((wlo || id.steward) && id.tier !== 'guest') || tester) && id.tier !== 'expired') {
       const game = el('a', 'id-pop-link');
       game.innerHTML = withIcon('flame', t.lantern || 'Keep the Lantern Lit');
       game.href = '/lantern.html';

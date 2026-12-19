@@ -145,6 +145,8 @@
     keep('auth-officer', data.officer);
     // How the alliance was found (shown to Stewards in the header pill)
     keep('auth-alliance-source', data.alliance_source);
+    // A Lantern tester (api/_lantern_testers.js): the game's link, whatever their alliance
+    keep('auth-lantern-tester', data.lantern_tester ? 'true' : '');
     // Signed login pass for sending proposals (only given to members of the Discord server).
     if (data.session) localStorage.setItem('auth-session', data.session);
     else localStorage.removeItem('auth-session');
@@ -266,6 +268,7 @@
     localStorage.removeItem('auth-officer');
     localStorage.removeItem('auth-alliance-source');
     localStorage.removeItem('auth-alliance-id');
+    localStorage.removeItem('auth-lantern-tester');
     // Saved copies of private alliance dashboards (portal/dashboard.html): not left behind
     Object.keys(localStorage)
       .filter((k) => k.startsWith('la_dash_'))
