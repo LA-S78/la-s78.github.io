@@ -1957,42 +1957,46 @@ sticker_new:
 lantern_engage:
   title: Coinvolgimento Lanterna
   loading: Caricamento…
-  failed: 'Impossibile caricare i dati di coinvolgimento: {error}'
-  help: Cosa fanno i giocatori in Keep the Lantern Lit, sul sito, nell'attività di Discord e su Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
+  failed: 'I dati di coinvolgimento non possono essere caricati: {error}'
+  help: Cosa fanno i giocatori in Mantieni Accesa la Lanterna, sul sito web, nell'Attività Discord e in Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
   range: Periodo
   range_days: Ultimi {n} giorni
   reload: Aggiorna
-  players_all: Giocatori unici, ultimi {n} giorni
+  state_on: 'Conteggio in corso: le azioni dei giocatori vengono contate.'
+  state_off: 'In pausa: non viene conteggiato nulla. Ciò che è stato contato in precedenza resta qui.'
+  pause: Pausa
+  resume: Riprendi conteggio
+  players_all: Giocatori diversi, ultimi {n} giorni
   via_web: Sito web
   via_activity: Attività
   via_discord: Discord
-  actions_title: Azioni dei giocatori
+  actions_title: Cosa hanno fatto i giocatori
   col_action: Azione
   event_open: Pagina aperta
   event_stoke: Alimentazioni
-  event_claim: Sticker riscattati
-  event_late: Riscatti tentati in ritardo
-  event_claim_time: Tempo medio di riscatto
+  event_claim: Sticker riscossi
+  event_late: Riscossione effettuata in ritardo
+  event_claim_time: Tempo medio di riscossione
   event_catch: Scintille catturate
   event_album: Album o profilo aperto
-  event_reroll: Reroll
+  event_reroll: Rilanci
   event_burn: Bruciature
-  event_alt: Illustrazioni alternative
+  event_alt: Arte alternativa
   event_shop: Negozio aperto
-  event_give: Donazioni al Focolare
-  event_buy: Booster acquistati
+  event_give: Doni al Focolare
+  event_buy: Potenziamenti acquistati
   event_share: Album o profili condivisi
   event_stats: Classifiche aperte
   event_refresh: Messaggio aggiornato
-  event_event: Eventi supportati (scudi, ricerche)
+  event_event: Eventi aiutati (scudi, ricerche)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Ore di punta (UTC): {hours}'
-  busiest_none: Nessun dato ancora.
-  days_title: Giocatori per giorno
+  busiest_none: Ancora nulla di conteggiato.
+  days_title: Giocatori ogni giorno
   col_day: Giorno (UTC)
   col_players: Giocatori
-  note: 'Il numero di giocatori è una stima delle persone uniche: non vengono salvati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta per ogni postazione. I controlli automatici della pagina non sono conteggiati, solo le azioni dei giocatori; l''album e il negozio sulla pagina sono sempre visibili, quindi vengono conteggiati solo su Discord.'
+  note: 'Il numero dei giocatori è una stima di quante persone diverse hanno giocato: non vengono conservati ID o nomi, solo conteggi. Un giocatore che usa due posti conta una volta in "Giocatori" e una volta in ogni posto. I controlli automatici della pagina non vengono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre sullo schermo, quindi vengono conteggiati solo in Discord.'
 usage_card:
   title: Utilizzo piano gratuito
   loading: Caricamento...
