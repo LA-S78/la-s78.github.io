@@ -71,6 +71,7 @@ import {
   stokeNotice,
   dailyLine,
   achievementLines,
+  earnedLines,
   waitNotice,
   stickerCard,
   tagOf,
@@ -1210,6 +1211,7 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
     }),
     ...(out.boost ? [boostLine(out.boost)] : []),
     levelLine(out.xpTotal, out.xp),
+    ...earnedLines(out.achieved),
   ].join('\n');
   return updateWith(ctx, {
     content: next.content,
@@ -1329,6 +1331,7 @@ async function doReroll(ctx, { uid, name, site }) {
           ...(out.duplicate ? [say('bot_lantern.reroll_was_dupe')] : []),
           ...(out.boost ? [boostLine(out.boost)] : []),
           levelLine(xpTotal, xp),
+          ...earnedLines(out.achieved),
         ].join('\n'),
       }),
     ],

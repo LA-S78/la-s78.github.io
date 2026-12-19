@@ -124,6 +124,17 @@ export const achieveWord = (a, say) =>
     ? say(`bot_lantern.achieve_need_${a.stat}`, { n: a.owned ? a.need : `${a.have}/${a.need}` })
     : say('bot_lantern.achieve_level', { level: a.level });
 
+/**
+ * Whether a figure (`stat` at `value`) reaches an earned achievement not yet told (`told`: ids),
+ * so it's worth checking the player's record (api/_lantern.js tellAchievements).
+ */
+export const reachesAchievement = (stat, value, told = []) =>
+  ACHIEVEMENTS.some((a) => {
+    if (!a.earned || told.includes(a.id)) return false;
+    const e = EARNED.find((x) => x.id === a.id);
+    return e.stat === stat && value >= needOf(e);
+  });
+
 /** The title a player's level gives. */
 const levelTitle = (level) =>
   TITLES.reduce((got, [from, key]) => (level >= from ? key : got), TITLES[0][1]);

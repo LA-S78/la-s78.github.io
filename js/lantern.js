@@ -1115,7 +1115,10 @@ async function doMerge(btn) {
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
   tell(
-    [t(key, { name: s?.name || out.sticker, rarity: rarityName(out.rarity), xp: out.xp })],
+    [
+      t(key, { name: s?.name || out.sticker, rarity: rarityName(out.rarity), xp: out.xp }),
+      ...achievedLines(out),
+    ],
     'ok',
     'ln-inspect-toast',
     [{ id: out.sticker, shiny: out.shiny }],
@@ -1341,6 +1344,7 @@ async function doReroll(btn) {
       out.duplicate ? t('reroll_was_dupe') : '',
       out.boost ? t('boosted', { mult: num(out.boost.mult) }) : '',
       levelUp(before, state.data.me),
+      ...achievedLines(out),
     ],
     'ok',
     'ln-inspect-toast',
@@ -1588,6 +1592,14 @@ function announce(text) {
   $('ln-announce').textContent = '';
   setTimeout(() => ($('ln-announce').textContent = text), 50);
 }
+
+/** 🏆 the earned-title achievements an answer brought (`achieved`: ids), named. */
+const achievedLines = (out) =>
+  (out?.achieved || []).map((id) =>
+    t('achieve_new', {
+      name: (state.data.achievements || []).find((a) => a.id === id)?.name || id,
+    }),
+  );
 
 const levelUp = (before, after) => {
   if (!(after && before && after.level > before.level)) return '';

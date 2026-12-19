@@ -679,8 +679,80 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .filter(Boolean),
     // When their stokes earn rewards again (0: now)
     rewardAt: Number(h.rewardAt) || 0,
+    // Earned-title achievements they've been told of (noteAchievements), and those still to tell
+    ach: String(h.ach || '')
+      .split(',')
+      .filter(Boolean),
+    achNew: String(h.achNew || '')
+      .split(',')
+      .filter(Boolean),
   };
 }
+
+/**
+ * The earned-title achievements (owner, 2026-12-19: "the achievement message") a player has
+ * reached and not yet been told of: added to `ach` (told, so never twice, even if a burn takes
+ * them below and back) and queued in `achNew` until their own action can say so. Called only
+ * where one could have been reached (a new kind of sticker, a Shiny, a stoke or relight past a
+ * title's count), as it reads the whole record. Returns the new ids.
+ */
+export async function noteAchievements(uid, { env = process.env } = {}) {
+  // Loaded here: api/_lantern_titles.js imports this file
+  const { achievementList } = await import('./_lantern_titles.js');
+  const p = await readPlayer(uid, { env });
+  const told = new Set(p.ach);
+  const fresh = achievementList(p)
+    .filter((a) => a.earned && a.owned && !told.has(a.id))
+    .map((a) => a.id);
+  if (!fresh.length) return [];
+  await store(
+    [
+      [
+        'HSET',
+        keys(env, uid).player,
+        'ach',
+        [...told, ...fresh].join(','),
+        'achNew',
+        [...new Set([...p.achNew, ...fresh])].join(','),
+      ],
+    ],
+    { env },
+  );
+  return fresh;
+}
+
+// Takes the achievements waiting to be told (KEYS[1] the player), at once
+const TAKE_ACH = `local v = redis.call('HGET', KEYS[1], 'achNew')
+if v then redis.call('HDEL', KEYS[1], 'achNew') end
+return v or ''`;
+
+/**
+ * The achievements to tell a player with their own action: noted first if `check` (it could
+ * have brought one), then every one waiting (also those reached by a gift or a spark round).
+ * Without `check` or `waiting`, nothing is read. Never fails the action.
+ */
+export async function tellAchievements(
+  uid,
+  { check = false, waiting = false, env = process.env } = {},
+) {
+  if (!check && !waiting) return [];
+  try {
+    if (check) await noteAchievements(uid, { env });
+    const [v] = await store([['EVAL', TAKE_ACH, 1, keys(env, uid).player]], { env });
+    return String(v || '')
+      .split(',')
+      .filter(Boolean);
+  } catch (err) {
+    console.warn('Lantern: achievements not checked:', err.message);
+    return [];
+  }
+}
+
+/** Notes achievements a gift or spark round may have brought (told with the next stoke or claim). */
+export const queueAchievements = (uid, { env = process.env } = {}) =>
+  noteAchievements(uid, { env }).catch((err) =>
+    console.warn('Lantern: achievements not noted:', err.message),
+  );
 
 const AVATAR = /^https:\/\/cdn\.discordapp\.com\/[\w/.-]+\.png(\?size=\d+)?$/;
 
@@ -801,7 +873,7 @@ export async function reroll({
   const [count, mine] = await store(
     [
       ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-      ['HMGET', k.player, 'boost', 'boostUntil'],
+      ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
     ],
     { env },
   );
@@ -814,7 +886,13 @@ export async function reroll({
   ];
   if (shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
   const [xpTotal] = await store(cmds, { env });
+  const achieved = await tellAchievements(uid, {
+    check: !duplicate || shiny,
+    waiting: Boolean(mine?.[2]),
+    env,
+  });
   return {
+    achieved,
     result: 'ok',
     traded: old,
     sticker,
@@ -974,7 +1052,7 @@ export async function merge({
   const [count, mine] = await store(
     [
       ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-      ['HMGET', k.player, 'boost', 'boostUntil'],
+      ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
       ...(shiny ? [['HINCRBY', k.player, `s:${sticker.id}`, 1]] : []),
     ],
     { env },
@@ -989,8 +1067,14 @@ export async function merge({
     ],
     { env },
   );
+  const achieved = await tellAchievements(uid, {
+    check: !duplicate || shiny,
+    waiting: Boolean(mine?.[2]),
+    env,
+  });
   return {
     result: 'ok',
+    achieved,
     used: plan,
     sticker,
     rarity: up,
@@ -1267,7 +1351,7 @@ export async function stoke({
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
-        ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt'],
+        ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt', 'ach', 'achNew'],
       ],
       { env },
     );
@@ -1307,7 +1391,7 @@ export async function stoke({
           env,
         })
       : null;
-    const [xpTotal, , , coinsTotal] = await store(
+    const [xpTotal, , times, coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
         ['HSET', k.player, 'name', String(name).slice(0, 60), 'rewardAt', String(out.rewardAt)],
@@ -1317,8 +1401,20 @@ export async function stoke({
       ],
       { env },
     );
+    // Earned-title achievements: this stoke's count past one, the daily sticker a new kind or a
+    // Shiny, or some waiting from a gift or spark round
+    const { reachesAchievement } = await import('./_lantern_titles.js');
+    const told = String(mine?.[4] || '').split(',');
+    const achieved = await tellAchievements(uid, {
+      check:
+        reachesAchievement(out.relit ? 'relights' : 'stokes', Number(times), told) ||
+        Boolean(daily && (!daily.duplicate || daily.shiny)),
+      waiting: Boolean(mine?.[5]),
+      env,
+    });
     return {
       ...out,
+      achieved,
       boost,
       xpTotal: Number(xpTotal),
       coins,
@@ -1426,7 +1522,7 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
     const [count, mine, shinyBefore] = await store(
       [
         ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-        ['HMGET', k.player, 'boost', 'boostUntil'],
+        ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
         ['HGET', k.player, `s:${sticker.id}`],
       ],
       { env },
@@ -1447,12 +1543,19 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
     cmds.push(...countCmds(lanternPrefix(env), uid, 'stickers', 1, now));
     if (out.drop.shiny) cmds.push(...countCmds(lanternPrefix(env), uid, 'shiny', 1, now));
     const [xpTotal] = await store(cmds, { env });
+    // Earned-title achievements: a new kind or a Shiny could bring one; or some are waiting
+    const achieved = await tellAchievements(uid, {
+      check: !duplicate || out.drop.shiny,
+      waiting: Boolean(mine?.[2]),
+      env,
+    });
     return {
       sticker,
       rarity,
       shiny: out.drop.shiny,
       duplicate,
       spare: hasSpare,
+      achieved,
       // How long after it fell (the engagement tracker's time to claim)
       after: out.drop.at ? Math.max(0, now - out.drop.at) : null,
       xp,
@@ -1567,9 +1670,9 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
   // The fields to clear from each player (all: the whole player)
   const fields =
     part === 'xp'
-      ? ['xp', 'stokes', 'relights', 'coins', 'given', 'boost', 'boostUntil']
+      ? ['xp', 'stokes', 'relights', 'coins', 'given', 'boost', 'boostUntil', 'ach', 'achNew']
       : part === 'stickers'
-        ? STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`])
+        ? [...STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`]), 'ach', 'achNew']
         : null;
   let cursor = '0';
   let players = 0;

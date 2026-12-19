@@ -46,7 +46,14 @@ import { store } from './_map_session.js';
 import { outgoingBody, outgoingChannel } from './_discord_send.js';
 import { inLocale, say } from './_messages.js';
 import { STICKERS } from './_lantern_stickers.js';
-import { COINS, currentStickers, lanternPrefix, rollSticker, stickerXp } from './_lantern.js';
+import {
+  COINS,
+  currentStickers,
+  lanternPrefix,
+  queueAchievements,
+  rollSticker,
+  stickerXp,
+} from './_lantern.js';
 import { countCmds } from './_lantern_stats.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
@@ -219,6 +226,8 @@ export async function givePrizes(round, state, { rand = Math.random, env = proce
       ],
       { env },
     );
+    // A new kind could bring an achievement: told with their next stoke or claim
+    if (!dupe) await queueAchievements(uid, { env });
   }
   return prizes.length ? roundState(round.id, { env }) : state;
 }
@@ -563,6 +572,8 @@ export async function catchSpark({
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);
   await store(cmds, { env });
+  // A Shiny could bring an achievement: told with their next stoke or claim
+  if (shiny) await queueAchievements(uid, { env });
   // The open pages see the catch at once
   if (pushConfig(env)) await publishRound(round, await roundState(round.id, { env }), { env });
   return { result: 'caught', xp, coins: COINS.spark, ...(shiny ? { shiny } : {}) };

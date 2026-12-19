@@ -51,6 +51,15 @@ export const achievementLines = (from, to) =>
     say('bot_lantern.n_achievement', { name: say(`bot_lantern.title_${a.id}`) }),
   );
 
+/**
+ * 🏆 a line for each earned-title achievement an action brought (api/_lantern.js
+ * tellAchievements: `achieved`, ids).
+ */
+export const earnedLines = (ids) =>
+  (ids || []).map((id) =>
+    say('bot_lantern.n_achievement', { name: say(`bot_lantern.title_${id}`) }),
+  );
+
 /** Only when the level went up (events: short answers). */
 const levelUpLine = (xpTotal, gained) =>
   playerLevel(xpTotal).level > playerLevel(xpTotal - gained).level
@@ -103,6 +112,7 @@ export function stokeNotice(out, { time, daily = true }) {
   if (daily && out.daily) lines.push(dailyLine(out.daily));
   if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
   if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp + (out.daily?.xp || 0)));
+  lines.push(...earnedLines(out.achieved));
   lines.push(
     out.rewarded
       ? say('bot_lantern.n_next_rewards', { when: time(out.next), again: time(out.rewardAt) })
@@ -131,7 +141,7 @@ export function claimNotice(out, { time, now = Date.now() }) {
     }),
   ];
   if (boost) lines.push(say('bot_lantern.n_boost', { mult: boost.mult, when: time(boost.until) }));
-  lines.push(levelLine(xpTotal, xp));
+  lines.push(levelLine(xpTotal, xp), ...earnedLines(out.achieved));
   return lines;
 }
 
