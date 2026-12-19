@@ -3,18 +3,20 @@
 // "the ring and the book should follow the flame"). Every picture in images/lantern/looks/
 // (the gold ones, as painted) has its fire turned to each colour with the brazier's own
 // recolouring (_scripts/lantern_recolour.mjs), written to images/lantern/looks/<colour>/ with
-// the same name. Black's dark haze is kept faint here: round a ring on the pale card it
-// spread into a grey disc.
+// the same name. A black frame is drawn its own way (blackRing): the brazier's black, with
+// its outline found where the picture turns see-through and a dark haze round it, gave the
+// ring a grey cloud and banded edges on the pale card (owner, 2026-12-19).
 //
 // Run by hand after changing a frame or cover picture, or a colour (from the root):
 //     node _scripts/lantern_looks_colours.mjs [colour …]
 import { mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { FLAMES } from '../api/_lantern_flames.js';
-import { blackFrame, hueFrame } from './lantern_recolour.mjs';
+import { INK, RIM, blackFrame, hueFrame, mix, smooth } from './lantern_recolour.mjs';
 
 const ROOT = new URL('../images/lantern/looks/', import.meta.url).pathname;
-const HAZE = 0.1;
+// Each frame's hole (its radius, a share of the picture's side; _scripts/lantern_frame.py)
+const HOLES = { 'frame-fire.webp': 356 / 1024 };
 const want = process.argv.slice(2);
 const files = readdirSync(ROOT).filter((f) => /^(frame|cover)-.+\.webp$/.test(f));
 
@@ -24,11 +26,38 @@ const raw = (file) =>
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
-const turn = (f, data, w, h) =>
-  f.id === 'black' ? blackFrame(data, w, h, null, { haze: HAZE }) : hueFrame(data, w, h, f, null);
+
+/**
+ * A frame (see-through round its fire) in black, following its own see-through smoothly: black
+ * where the fire is thick (dim streaks where it was dimmer), a silver edge where it thins out
+ * and a faint silver glow beyond, never round the hole (a cut, not the fire's edge).
+ */
+function blackRing(data, w, h, hole) {
+  const out = Buffer.from(data);
+  for (let i = 0; i < w * h; i++) {
+    const a = data[i * 4 + 3] / 255;
+    if (a <= 0) continue;
+    const v = Math.max(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) / 255;
+    const d = Math.hypot((i % w) - w / 2, Math.floor(i / w) - h / 2);
+    const away = hole ? smooth(hole * w + 2, hole * w + 14, d) : 1;
+    const rim = away * smooth(0.06, 0.3, a) * (1 - smooth(0.45, 0.85, a));
+    const glow = away * (1 - smooth(0.03, 0.2, a));
+    const streak = 0.14 * (1 - smooth(0.55, 1, v)) * smooth(0.6, 0.9, a);
+    const t = Math.min(1, Math.max(0.85 * rim, 0.9 * glow, streak));
+    for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(mix(INK[j], RIM[j], t));
+    out[i * 4 + 3] = Math.round(255 * a * (glow > 0.5 ? 0.7 : 1));
+  }
+  return out;
+}
+const turn = (f, data, w, h, file = '') =>
+  f.id !== 'black'
+    ? hueFrame(data, w, h, f, null)
+    : file.startsWith('frame-')
+      ? blackRing(data, w, h, HOLES[file] || 0)
+      : blackFrame(data, w, h, null);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
-    .webp(opaque ? { quality: 82 } : { quality: 85, alphaQuality: 90 })
+    .webp(opaque ? { quality: 82 } : { quality: 85, alphaQuality: 100 })
     .toFile(path);
 }
 
@@ -44,7 +73,7 @@ for (const f of FLAMES.filter((x) => !want.length || want.includes(x.id))) {
     const { data, info } = await raw(file);
     const opaque = !file.startsWith('frame-');
     await save(
-      turn(f, data, info.width, info.height),
+      turn(f, data, info.width, info.height, file),
       info.width,
       info.height,
       `${ROOT}${f.id}/${file}`,

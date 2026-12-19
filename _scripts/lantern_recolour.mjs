@@ -130,7 +130,7 @@ export const INK = [6, 6, 9];
 export const HAZE = 0.45;
 
 /** One frame in black: the flame's light turned round, a white outline where it meets the air. */
-export function blackFrame(data, w, h, cold, { haze: hazeK = HAZE } = {}) {
+export function blackFrame(data, w, h, cold) {
   const mask = flameMask(data, w, h, true);
   // Near the flame's outline (a band a few pixels wide)
   const inner = blur2(mask, w, h, 4);
@@ -163,7 +163,7 @@ export function blackFrame(data, w, h, cold, { haze: hazeK = HAZE } = {}) {
   for (let i = 0; i < w * h; i++) {
     const a = data[i * 4 + 3] / 255;
     if (a > 0.98) continue;
-    const add = hazeK * smooth(0.02, 0.4, haze[i]) * (1 - a);
+    const add = HAZE * smooth(0.02, 0.4, haze[i]) * (1 - a);
     if (add <= 0.005) continue;
     const na = a + add;
     for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round((out[i * 4 + j] * a + 8 * add) / na);
