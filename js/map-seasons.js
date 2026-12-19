@@ -33,14 +33,14 @@
 
     function render() {
       if (!data) {
-        el.innerHTML = `<h2>${ic('map')}${esc(L('title'))}</h2><p class="sub-text">${esc(error || L('loading'))}</p>`;
+        el.innerHTML = `<h3>${ic('map')}${esc(L('title'))}</h3><p class="sub-text">${esc(error || L('loading'))}</p>`;
         return;
       }
       const n = data.season2_newest;
       const now = n ? L(n === 1 ? 'now_one' : 'now_range', { n }) : L('now_none');
       const ours = L(data.ours === 2 ? 'ours_s2' : 'ours_s1', { server: data.server });
       el.innerHTML = `
-        <h2>${ic('map')}${esc(L('title'))}</h2>
+        <h3>${ic('map')}${esc(L('title'))}</h3>
         <p class="sub-text">${esc(L('help'))}</p>
         <p class="ms-now"><strong>${esc(now)}</strong> ${esc(ours)}</p>
         ${data.by ? `<p class="sub-text"><small>${esc(L('set_by', { name: data.by, when: when(data.at) }))}</small></p>` : ''}
