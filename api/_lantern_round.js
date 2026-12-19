@@ -52,6 +52,7 @@ import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import { giftChance } from './_lantern_events.js';
+import { stickerCard } from './_lantern_notice.js';
 
 export { ROUND_STEPS };
 export const ROUND_CHANCE = 0.2;
@@ -414,6 +415,20 @@ export function summaryText(state, uid) {
 }
 
 /**
+ * The stickers a player found in a round, as cards (owner, 2026-12-19: pictures, as a claim's;
+ * a Shiny with effects moving): the end's sticker, then any Shiny among the embers.
+ */
+export function summaryCards(state, uid, site) {
+  const cards = [];
+  const prize = state.prizes?.[uid];
+  if (prize) cards.push(stickerCard({ site, sticker: prize.sticker, icon: '🎁' }));
+  for (const s of state.shiny[uid] || []) {
+    cards.push(stickerCard({ site, sticker: s.sticker, shiny: true }));
+  }
+  return cards;
+}
+
+/**
  * Runs a round to its end: a picture every STEP_MS with the sparks and the catches, then
  * `restore()` (the game's message as it was) and everyone's private summary. For Vercel's
  * waitUntil.
@@ -458,7 +473,11 @@ export async function runRound(round, { restore, env = process.env } = {}) {
       fetch(`${API}/webhooks/${app}/${token}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: inLocale(lang, () => summaryText(state, uid)), flags: 64 }),
+        body: JSON.stringify({
+          content: inLocale(lang, () => summaryText(state, uid)),
+          embeds: summaryCards(state, uid, round.site || 'https://la-s78.app'),
+          flags: 64,
+        }),
         signal: AbortSignal.timeout(4000),
       })
         .then((r) => !r.ok && console.warn('Spark round summary:', r.status))

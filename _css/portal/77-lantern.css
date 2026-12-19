@@ -616,6 +616,41 @@
   color: var(--text-main);
   font-size: 0.85rem;
 }
+/* A sticker found (claim, event, spark round): its picture beside the words, as Discord's card */
+.ln-toast.has-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: left;
+}
+.ln-toast-pics {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.ln-toast-pic {
+  width: auto;
+  height: 78px;
+  max-width: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: ln-toast-pic 0.35s ease-out;
+}
+.ln-toast-pic.is-shiny {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.75)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+@keyframes ln-toast-pic {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-toast-pic {
+    animation: none;
+  }
+}
 .ln-facts {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
