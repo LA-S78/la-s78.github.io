@@ -642,7 +642,7 @@ The site runs on free plans. Check these before adding anything that polls, coun
 
 | Limit | Free | Where to look | What uses it most |
 |---|---|---|---|
-| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~15–19 commands each), page checks, leaderboards |
+| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~14–17 commands each), page checks, leaderboards, spark rounds (~17 each); the engagement tracker adds 3–4 to every press while it runs (paused by default, Steward Tools) |
 | Vercel Active CPU | 4 hours a month (~8 minutes a day) | Vercel, Usage, Fluid Active CPU | Drawing pictures: album spreads (~0.13–0.3 s each, 0 when already drawn), profile cards (~0.16 s), spark frames (~0.04 s) |
 | Vercel function storage | 10 GB | Vercel, Usage, Functions | Every deployment (~100–150 MB with the picture libraries); keep deployment retention on |
 | Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
@@ -657,6 +657,7 @@ Rules:
 - **Count commands, not requests.** Each command in a store pipeline counts, a Lua script counts as 1 plus each call inside it, and `EXPIRE` counts too: set expiries once an hour per server, not with every write.
 - **Work that's done once a day or once a check** belongs in the 5-minute check (`api/calendar.js`), not in players' buttons.
 - **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.
+- **Read related things as one key.** A hash read whole (`HGETALL`) is one command however many fields it holds, so keep what's always read together in one hash, not several (the spark round's catches: ~95 commands a round as five hashes, 17 as one).
 - **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
 - If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
 

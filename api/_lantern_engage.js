@@ -18,6 +18,12 @@
 //
 // Cost (owner, 2026-12-17: the free store's 500,000 commands a month): 3 store commands an
 // event (4 for a claim); each key's expiry is set once an hour per server, not every time.
+//
+// Paused unless a Steward resumes it (owner, 2026-12-19: "add a pause/resume button … make the
+// default state paused"): it counts only while <prefix>eng-on is "1" (Steward Tools' card).
+// Each event reads that switch first, from the store's one-minute memory (api/_map_session.js),
+// so a paused tracker costs almost nothing; a pause or resume reaches other servers within a
+// minute. What was counted stays readable while paused.
 
 import { createHash } from 'node:crypto';
 import { store } from './_map_session.js';
@@ -61,9 +67,12 @@ const expiresSet = new Map(); // key -> when this server last set its expiry
 /** Forgets which expiries were set (tests). */
 export const forgetExpiries = () => expiresSet.clear();
 
+/** Whether an event is one the tracker counts, there. */
+const countable = (via, event) => VIAS.includes(via) && EVENTS.includes(event);
+
 /** The store commands for one event (none for an unknown one). */
 export function engageCmds(prefix, { uid, via, event, ms, now = Date.now() }) {
-  if (!VIAS.includes(via) || !EVENTS.includes(event)) return [];
+  if (!countable(via, event)) return [];
   const day = dayOf(now);
   const k = `${prefix}eng:${day}`;
   const hour = pad(new Date(now).getUTCHours());
@@ -87,14 +96,34 @@ export function engageCmds(prefix, { uid, via, event, ms, now = Date.now() }) {
   return cmds;
 }
 
+/** The tracker's switch: counting only while it's "1" (paused when missing). */
+export const switchKey = (prefix) => `${prefix}eng-on`;
+
+/** Whether the tracker is counting. */
+export async function isTracking(prefix, { env = process.env } = {}) {
+  const [on] = await store([['GET', switchKey(prefix)]], { env });
+  return on === '1';
+}
+
+/** Resumes (true) or pauses (false) the tracker. */
+export async function setTracking(prefix, on, { env = process.env } = {}) {
+  await store([on ? ['SET', switchKey(prefix), '1'] : ['DEL', switchKey(prefix)]], { env });
+  return Boolean(on);
+}
+
 /**
- * Counts an event, without holding up the answer (finished after it where Vercel allows); a
- * failure is only logged: the game never waits on, or fails for, the tracker.
+ * Counts an event while the tracker runs, without holding up the answer (finished after it
+ * where Vercel allows); a failure is only logged: the game never waits on, or fails for, it.
  */
 export async function track(prefix, event, { env = process.env, ...rest } = {}) {
-  const cmds = engageCmds(prefix, { event, ...rest });
-  if (!cmds.length) return;
-  const job = store(cmds, { env }).catch((err) => console.warn('Engagement:', err.message));
+  if (!countable(rest.via, event)) return;
+  // Built only once it's known to be counting, so the expiries it sends are really sent
+  const job = isTracking(prefix, { env })
+    .then((on) => {
+      const cmds = on ? engageCmds(prefix, { event, ...rest }) : [];
+      return cmds.length ? store(cmds, { env }) : null;
+    })
+    .catch((err) => console.warn('Engagement:', err.message));
   const waitUntil = getWaitUntil();
   if (waitUntil) waitUntil(job);
   else await job;
@@ -147,5 +176,5 @@ export async function engagement({ prefix, days = 7, now = Date.now(), env = pro
   });
   const players = {};
   for (const w of wheres) players[w] = Number(out[i++]) || 0;
-  return { days: result, players, keep: KEEP_DAYS };
+  return { days: result, players, keep: KEEP_DAYS, on: await isTracking(prefix, { env }) };
 }

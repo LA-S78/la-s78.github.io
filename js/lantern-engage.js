@@ -95,6 +95,10 @@
       el.innerHTML = `
         ${head}
         <p class="st-small">${esc(L('help', { days: data.keep || 31 }))}</p>
+        <div class="le-switch${data.on ? ' is-on' : ''}" role="status">
+          <span>${ic(data.on ? 'play' : 'pause')}${esc(L(data.on ? 'state_on' : 'state_off'))}</span>
+          <button type="button" class="btn ${data.on ? 'btn-secondary' : 'btn-primary'} le-toggle"${loading ? ' disabled' : ''}>${esc(L(data.on ? 'pause' : 'resume'))}</button>
+        </div>
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">
             ${RANGES.map(
@@ -141,14 +145,16 @@
           load();
         }),
       );
-      el.querySelector('.le-reload').addEventListener('click', load);
+      el.querySelector('.le-reload').addEventListener('click', () => load());
+      el.querySelector('.le-toggle').addEventListener('click', () => load(data.on ? 'off' : 'on'));
     }
 
-    async function load() {
+    /** The figures (set: 'on' or 'off' resumes or pauses the tracker first). */
+    async function load(set = '') {
       loading = true;
       if (data) render();
       try {
-        const r = await ask(`lantern=engagement&days=${range}`);
+        const r = await ask(`lantern=engagement&days=${range}${set ? `&set=${set}` : ''}`);
         const out = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(out.error || r.statusText);
         if (!Array.isArray(out.days)) throw new Error(r.statusText || 'no data');
