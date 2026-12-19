@@ -1652,6 +1652,17 @@ export async function saveShown(shown, { env = process.env } = {}) {
   await store([['SET', keys(env).shown, shown]], { env });
 }
 
+/**
+ * Whether `tag` (an ended event's or spark round's recap) is told for the first time: true
+ * once, then false for a day, so two redraws at once post one recap.
+ */
+export async function firstRecap(tag, { env = process.env } = {}) {
+  const [ok] = await store([['SET', `${lanternPrefix(env)}recap:${tag}`, '1', 'NX', 'EX', 86400]], {
+    env,
+  });
+  return ok === 'OK';
+}
+
 /** Where the game's message is in Discord ({ channel, message }), or null. */
 export async function readPost({ env = process.env } = {}) {
   const [raw] = await store([['GET', keys(env).post]], { env });

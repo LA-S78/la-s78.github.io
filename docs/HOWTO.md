@@ -597,8 +597,9 @@ the player's browser to save from there.
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
-Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
-someone presses 🔄 or the next round starts. Stewards can start one with `/fire action:sparks`.
+Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
+found) are posted as a message of their own under it, which stays in the channel. An event's
+outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one with `/fire action:sparks`.
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, with the matching `/fire` choices.
 

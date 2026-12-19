@@ -125,7 +125,7 @@ const shopView = (given, goal, me, now) => ({
   },
 });
 import { getWaitUntil } from './_after_response.js';
-import { refreshPost, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
+import { refreshPost, roundOver, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
 import {
   catchSpark,
   lastRound,
@@ -537,7 +537,7 @@ export async function lanternPage(req, res, { session, steward }) {
                 force: true,
               })
             : null;
-        if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
+        if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
       const out = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what)
