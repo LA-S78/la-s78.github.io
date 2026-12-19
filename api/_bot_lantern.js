@@ -42,14 +42,7 @@ import {
   traderTitle,
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
-import {
-  LOOKS,
-  LOOK_KINDS,
-  chooseLook,
-  lookList,
-  lookPicture,
-  wornLook,
-} from './_lantern_looks.js';
+import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
 import {
   CARAVAN_CHIP,
   KINDLING_COST,
@@ -1982,7 +1975,7 @@ async function showAlbum(
       const out = await bookImage({
         stickers,
         owned: p.stickers,
-        cover: lookPicture('cover', wornLook(p, 'cover')),
+        cover: wornPicture(p, 'cover'),
         spread,
         site,
         rarityName,

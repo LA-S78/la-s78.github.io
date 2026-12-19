@@ -14,6 +14,7 @@
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
 import { BUY_COSMETIC } from './_lantern_shop.js';
+import { flameList, flameOf } from './_lantern_flames.js';
 
 /** What's for coins, by kind. */
 export const LOOKS = {
@@ -26,9 +27,15 @@ export const LOOK_KINDS = Object.keys(LOOKS);
 export const lookOf = (kind, id) =>
   (LOOKS[kind] || []).some((x) => x.id === String(id || '')) ? String(id) : '';
 
-/** The picture of a look ('' : none, the plain one). */
-export const lookPicture = (kind, id) =>
-  lookOf(kind, id) ? `/images/lantern/looks/${kind}-${lookOf(kind, id)}.webp` : '';
+/**
+ * The picture of a look ('' : none, the plain one), in a flame colour (owner, 2026-12-18: "the
+ * ring and the book should follow the flame"; '' : gold, as painted). The colours are made by
+ * _scripts/lantern_looks_colours.mjs into images/lantern/looks/<colour>/.
+ */
+export const lookPicture = (kind, id, flame = '') =>
+  lookOf(kind, id)
+    ? `/images/lantern/looks/${flameOf(flame) ? `${flameOf(flame)}/` : ''}${kind}-${lookOf(kind, id)}.webp`
+    : '';
 
 /** A kind's looks for a player (the plain one first, always theirs), and the one worn. */
 export function lookList(p, kind) {
@@ -43,6 +50,9 @@ export function lookList(p, kind) {
 
 /** The look a player shows (only one they own). */
 export const wornLook = (p, kind) => lookList(p, kind).worn;
+
+/** The picture of the look a player shows, in the flame they burn in ('' : none). */
+export const wornPicture = (p, kind) => lookPicture(kind, wornLook(p, kind), flameList(p).worn);
 
 /**
  * A player chooses a look ('' = the plain one), buying it first if they haven't. Returns

@@ -759,6 +759,9 @@ function drawLooks() {
   const app = $('ln-app');
   app.dataset.lnFrame = looks?.frame?.worn || '';
   app.dataset.lnCover = looks?.cover?.worn || '';
+  // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
+  const flame = d.flames?.worn || '';
+  app.dataset.lnLookFlame = flame;
   $('ln-looks-part').hidden = !looks;
   if (!looks) return;
   const coins = d.me.coins || 0;
@@ -775,7 +778,7 @@ function drawLooks() {
             ? btn(esc(t('look_use')), true)
             : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
         const pic = x.id
-          ? `<img class="ln-look-pic" src="/images/lantern/looks/${kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+          ? `<img class="ln-look-pic" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
           : `<span class="ln-look-pic ln-look-plain is-${kind}"></span>`;
         return `<li class="ln-flame ln-look${worn ? ' is-worn' : ''}">
         <span class="ln-flame-name">${pic}${esc(name)}</span>

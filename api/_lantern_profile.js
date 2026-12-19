@@ -11,7 +11,7 @@ import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
 import { picture } from './_lantern_book.js';
 import { titleKey, titleList } from './_lantern_titles.js';
-import { lookPicture, wornLook } from './_lantern_looks.js';
+import { wornPicture } from './_lantern_looks.js';
 
 const W = 1000;
 const H = 640;
@@ -96,7 +96,7 @@ const ICONS = {
  */
 export async function profileImage({ player, name, avatarUrl, place, site, say }) {
   // Their frame (api/_lantern_looks.js): around the picture, its hole the picture's rim
-  const framePath = lookPicture('frame', wornLook(player, 'frame'));
+  const framePath = wornPicture(player, 'frame');
   const [banner, face, frame] = await Promise.all([
     picture(site, '/images/lantern/banner.webp', 1600),
     avatar(avatarUrl),

@@ -36,7 +36,8 @@ const COVER_PAGES = {
 };
 /** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
 function pageFit(cover, i) {
-  const area = COVER_PAGES[cover]?.[i];
+  // The same in every flame colour (images/lantern/looks/<colour>/)
+  const area = COVER_PAGES[String(cover || '').replace(/\/looks\/[a-z]+\//, '/looks/')]?.[i];
   if (!area) return null;
   const page = PAGES[i];
   const h = CONTENT.bottom - CONTENT.top;
@@ -112,7 +113,7 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
 const PICTURE =
-  /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|book|banner|looks\/(frame|cover)-[a-z0-9-]+)\.webp$/;
+  /^\/images\/lantern\/(stickers\/(alt\/)?[a-z0-9-]+|book|banner|looks\/([a-z]+\/)?(frame|cover)-[a-z0-9-]+)\.webp$/;
 
 const LIVE = 'https://la-s78.app';
 
