@@ -1566,9 +1566,15 @@ async function act(action) {
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
       if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
-    const pics = action === 'claim' && !r.gone ? [{ id: r.sticker, shiny: r.shiny }] : [];
-    tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', pics);
-    if (action === 'claim' && !r.gone) markNew(r.sticker);
+    // A claim's sticker, or the daily bonus's (the first rewarded stoke of the day)
+    const found =
+      action === 'claim' && !r.gone
+        ? { id: r.sticker, shiny: r.shiny }
+        : r.daily
+          ? { id: r.daily.sticker, shiny: r.daily.shiny }
+          : null;
+    tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
+    if (found) markNew(found.id);
   } catch {
     say([t('failed')], 'bad');
   } finally {

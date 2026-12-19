@@ -702,6 +702,8 @@ bot_lantern:
   n_boost: "⚡ XP ×{mult} · ends {when}"
   n_beacon_up: "🎉 Beacon level {level}: Shiny chance {pct}%"
   n_dropped: "✨ A sticker fell out: claim it before someone else does!"
+  n_daily_new: "🎁 Daily bonus, your first stoke today: **{name}** ({rarity}), new in your album! +{xp} XP"
+  n_daily_dupe: "🎁 Daily bonus, your first stoke today: **{name}** ({rarity}), a duplicate. +{xp} XP"
   n_level: "⭐ Level {level} · {into}/{need} XP"
   n_level_up: "⭐ Level up! Level {level} · {into}/{need} XP"
   n_next: "⏳ Next stoke {when} (someone else's)"

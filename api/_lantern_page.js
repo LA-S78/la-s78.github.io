@@ -336,7 +336,9 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       await count('stoke');
       await refreshDiscord(req, { sparks: true });
-      const { beacon: _b, ...result } = out;
+      const { beacon: _b, daily, ...rest } = out;
+      // The daily bonus's sticker by id (the page has the set)
+      const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
       return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
     }
     const helpers = {

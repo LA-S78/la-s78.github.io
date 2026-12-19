@@ -67,6 +67,7 @@ import {
   eventNotice,
   giftLine,
   stokeNotice,
+  dailyLine,
   waitNotice,
   stickerCard,
   tagOf,
@@ -736,7 +737,21 @@ async function doStoke(ctx, { uid, name, site }) {
     );
   } else await refreshPost(site);
   return privately(ctx.res, {
-    content: stokeNotice(out, { time: discordTime }).join('\n'),
+    content: stokeNotice(out, { time: discordTime, daily: false }).join('\n'),
+    // The daily bonus's sticker: its card, as a claim's
+    ...(out.daily
+      ? {
+          embeds: [
+            stickerCard({
+              site,
+              sticker: out.daily.sticker,
+              shiny: out.daily.shiny,
+              icon: '🎁',
+              text: dailyLine(out.daily),
+            }),
+          ],
+        }
+      : {}),
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });

@@ -1184,9 +1184,51 @@ export async function announceBeacon(b, { env = process.env, now = Date.now() } 
 }
 
 /**
+ * The daily bonus (owner, 2026-12-19, "the small catch-up bonus"): a player's first stoke each
+ * UTC day that earns rewards also gives them a sticker, rolled as a drop (rarity odds, Shiny
+ * by the beacon's level and the Hearth's Lucky Embers), straight into their album. One more
+ * find a day for everyone, which matters most to those who play least. `daily` on the player
+ * holds the day it was last given; DAILY_SCRIPT sets it once (1), or 0 if it's already today's.
+ */
+const DAILY_SCRIPT = `
+if redis.call('HGET', KEYS[1], 'daily') == ARGV[1] then return 0 end
+redis.call('HSET', KEYS[1], 'daily', ARGV[1])
+return 1`;
+export const utcDay = (now) => new Date(now).toISOString().slice(0, 10);
+
+/** The daily bonus, if today's is still owed: { sticker, rarity, shiny, duplicate, xp } or null. */
+async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, env }) {
+  // Off only for older tests that count every sticker a stoke gives (as LANTERN_REROLL_ON)
+  if (env.LANTERN_DAILY_OFF === '1') return null;
+  const [owed] = await store([['EVAL', DAILY_SCRIPT, 1, k.player, utcDay(now)]], { env });
+  if (Number(owed) !== 1) return null;
+  const sticker = rollSticker(rand, stickers);
+  const shiny = rand() < shinyChance(level) + LUCKY_STEP * (hearth.lucky || 0);
+  const [count] = await store(
+    [
+      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
+      ...(shiny ? [['HINCRBY', k.player, `s:${sticker.id}`, 1]] : []),
+    ],
+    { env },
+  );
+  const duplicate = Number(count) > 1;
+  const xp = boosted(stickerXp(sticker.rarity, { shiny, duplicate }), boost);
+  await store(
+    [
+      ['HINCRBY', k.player, 'xp', xp],
+      ...countCmds(lanternPrefix(env), k.uid, 'stickers', 1, now),
+      ...(shiny ? countCmds(lanternPrefix(env), k.uid, 'shiny', 1, now) : []),
+    ],
+    { env },
+  );
+  return { sticker, rarity: sticker.rarity, shiny, duplicate, xp };
+}
+
+/**
  * A player stokes. Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
- * player's XP after it ({ xpTotal }).
+ * player's XP after it ({ xpTotal }) and the daily bonus's sticker if it was today's first
+ * rewarded stoke ({ daily }).
  */
 export async function stoke({
   uid,
@@ -1208,13 +1250,15 @@ export async function stoke({
     );
     const blocked = mayStoke(parse(raw), uid, now);
     if (blocked) return blocked;
+    const stickers = withRarities(rarity);
+    const hearthAt = hearthNow(flatHash(hearth), now);
     const out = applyStoke(parse(raw), {
       now,
       uid,
       name,
       rand,
-      stickers: withRarities(rarity),
-      hearth: hearthNow(flatHash(hearth), now),
+      stickers,
+      hearth: hearthAt,
       flame: mine?.[2],
       rewardAt: mine?.[3],
     });
@@ -1228,6 +1272,18 @@ export async function stoke({
     // An Ember Market booster multiplies the XP
     const boost = out.rewarded ? boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now) : null;
     out.xp = boosted(out.xp, boost);
+    const daily = out.rewarded
+      ? await dailyBonus({
+          k: { ...k, uid },
+          stickers,
+          hearth: hearthAt,
+          level: out.beacon.level,
+          now,
+          rand,
+          boost,
+          env,
+        })
+      : null;
     const [xpTotal, , , coinsTotal] = await store(
       [
         ['HINCRBY', k.player, 'xp', out.xp],
@@ -1245,6 +1301,7 @@ export async function stoke({
       coins,
       coinsTotal: Number(coinsTotal),
       next: out.beacon.next,
+      daily,
     };
   }
   throw new Error('The beacon was too busy: try again.');

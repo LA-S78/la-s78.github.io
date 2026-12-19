@@ -54,8 +54,19 @@ export const waitNotice = (out, { time }) => [
     : say('bot_lantern.n_wait', { when: time(out.until) }),
 ];
 
-/** A stoke or relight (api/_lantern.js stoke). */
-export function stokeNotice(out, { time }) {
+/** The daily bonus's sticker (api/_lantern.js stoke's `daily`), one line; null without one. */
+export function dailyLine(daily) {
+  if (!daily) return null;
+  const { sticker, rarity, shiny, duplicate, xp } = daily;
+  return say(duplicate ? 'bot_lantern.n_daily_dupe' : 'bot_lantern.n_daily_new', {
+    name: sticker.name,
+    rarity: rarityName(rarity || sticker.rarity) + (shiny ? say('bot_lantern.shiny_word') : ''),
+    xp,
+  });
+}
+
+/** A stoke or relight (api/_lantern.js stoke); `daily: false` leaves the daily bonus out. */
+export function stokeNotice(out, { time, daily = true }) {
   const v = {
     fuel: Math.round(out.fuel),
     added: out.added,
@@ -79,8 +90,9 @@ export function stokeNotice(out, { time }) {
       }),
     );
   }
+  if (daily && out.daily) lines.push(dailyLine(out.daily));
   if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
-  if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp));
+  if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp + (out.daily?.xp || 0)));
   lines.push(
     out.rewarded
       ? say('bot_lantern.n_next_rewards', { when: time(out.next), again: time(out.rewardAt) })

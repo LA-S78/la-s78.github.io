@@ -434,6 +434,10 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    sticker's view, that sticker's copies first, pressed twice; in Discord a menu under the
    spares button, a question listing the copies, then the new sticker's card). Counted as
    `merge`. Why these numbers: `docs/DECISIONS.md`.
+   **Daily bonus (owner, 2026-12-19; built):** a player's first stoke each UTC day that earns
+   rewards also gives a sticker, rolled as a drop, straight into the album (`daily` on the
+   player; `dailyBonus` in `api/_lantern.js`). Discord: its card under the stoke's words; the
+   page: a line and its picture in the toast.
    **Alt art (owner, 2026-12-18; Spartan's first):** a sticker marked `alt` in
    `api/_lantern_stickers.js` has a second picture, `images/lantern/stickers/alt/<id>.webp`. A
    player who has the sticker unlocks it once for 2 spare copies (the spare rule; regular

@@ -151,6 +151,10 @@ Pick 3 to 5 players, ideally in different time zones.
       again, nothing burned; Burn it says "You burned a … for … 🪙. You have … now." with the
       menus under it (a reroll menu appears if you can now afford one). Pressing an old Burn it
       again says you don't have a spare any more. With nothing spare left it says so.
+- [ ] **Daily bonus:** your first stoke of the day (UTC) that earns rewards: in Discord the
+      reply has a 🎁 card with a sticker ("Daily bonus, your first stoke today: …"), on the page
+      the toast has the line and the sticker's picture, and it's in your album. A later rewarded
+      stoke the same day: no bonus. After midnight UTC: again.
 - [ ] **Merging in Discord:** with 5 spare regular copies of one rarity (e.g. 6 copies of one
       Common, or 3 + 4 of two), 🎲 **Spares & alt art** shows a ⚗️ menu "Merge 5 Common spares ·
       Into a random Uncommon"; with 3 spare 🌟 Shiny copies of one rarity, "Merge 3 Shiny …".
