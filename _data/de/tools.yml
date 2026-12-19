@@ -1409,55 +1409,62 @@ stats:
 steward:
   skins_title: Sanktuarium-Skins
   skins_line: "{players} NAP-Spieler · {with_skin} mit Skin · {never} nie geprüft · {last_day} am letzten Tag geprüft · ältester Check vor {days} Tagen"
-  skins_night: 'Letzte Nacht ({day}): {used} von {budget} Lookups verbraucht.'
-  skins_no_night: Noch keine nächtliche Erfassung gelaufen.
+  skins_night: 'Letzte Nacht ({day}): {used} von {budget} Abfragen verbraucht.'
+  skins_no_night: Es wurde noch keine nächtliche Datenerfassung ausgeführt.
   tidy_title: 'Allianz-IDs: Aufräumen'
-  tidy_help: 'Alles wird jetzt nach Allianz-ID gespeichert. Die Verschiebungen hinterlassen {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien im Gist. Lösche sie, sobald du zufrieden bist: Das Gist behält seine früheren Revisionen bei. Die {stats} Stats-Backup-Dateien bleiben erhalten (der Blob-Speicher hat keine Revisionen).'
+  tidy_help: 'Alles wird jetzt nach Allianz-ID gespeichert. Durch das Verschieben sind {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien im Gist übrig geblieben. Lösche sie, wenn du zufrieden bist: Das Gist behält seine früheren Revisionen. Die {stats} Stats-Backup-Dateien bleiben erhalten (der Blob-Speicher hat keine Revisionen).'
   tidy_button: Backups löschen
-  tidy_confirm: Die Backups der Allianz-ID-Verschiebungen löschen?
+  tidy_confirm: Backups der Allianz-ID-Verschiebungen löschen?
   tidy_done: 'Gelöscht: {gist} Backup-Dateien und {dashboards} alte Dashboard-Dateien. Die Stats-Backups bleiben erhalten.'
   roster_title: Allianz-Einstellungen
-  roster_pick: Allianz zum Bearbeiten wählen…
-  roster_search: Allianz finden
+  roster_pick: Wähle eine Allianz zum Bearbeiten…
+  roster_search: Eine Allianz finden
   roster_off_map: von der Karte entfernt
   roster_retired: im Ruhestand
-  rename_help: Das Umbenennen ändert das Tag überall gleichzeitig (Verlauf, Events, Bilder, Dashboards und Stats bleiben erhalten). Öffentliche Seiten zeigen 30 Tage lang "ehemals [ALT]" an.
-  roster_was: war bis {until} [{tag}]
+  rename_help: Das Umbenennen ändert das Tag überall auf einmal (Historie, Events, Bilder, Dashboards und Stats bleiben erhalten). Öffentliche Seiten zeigen für 30 Tage "ehemals [ALT]" an.
+  roster_was: war [{tag}] bis {until}
   rename_placeholder: Neues Tag
   tag_label: Tag
   name_label: Name
-  name_button: Namen speichern
+  name_button: Name speichern
   name_saved: Name gespeichert.
   images_title: Bilder
-  images_help: Deine Uploads hier gehen sofort live, ohne Überprüfung. Eigene Uploads der Anführer landen weiterhin zur Überprüfung bei dir.
+  images_help: Deine Uploads hier werden sofort live geschaltet, ohne Prüfung. Eigene Uploads von Leitern kommen weiterhin zur Prüfung bei dir an.
   rename_button: Umbenennen
-  rename_confirm: Umbenennen von [{from}] zu [{to}]? Jede Seite zeigt das neue Tag sofort an.
-  rename_one_click: Umbenennen von [{old}] zu [{now}]
+  rename_confirm: Von [{from}] in [{to}] umbenennen? Jede Seite zeigt sofort das neue Tag an.
+  rename_one_click: Von [{old}] in [{now}] umbenennen
   swap_title: 'Tags tauschen mit:'
   swap_button: Tags tauschen
-  swap_confirm: Die Tags von [{a}] und [{b}] tauschen?
+  swap_confirm: Tags von [{a}] und [{b}] tauschen?
   off_map_title: 'Von der Karte entfernt (im Allianz-Planer):'
   retire_button: In den Ruhestand versetzen
-  retire_confirm: "[{tag}] in den Ruhestand versetzen? Die Allianz bleibt mit ihrem Verlauf erhalten (Allianzen im Ruhestand, siehe unten) und kann zurückgeholt werden."
+  retire_confirm: "[{tag}] in den Ruhestand versetzen? Es bleibt mit seiner Historie erhalten (Allianzen im Ruhestand, siehe unten) und kann zurückgeholt werden."
   retired_title: Allianzen im Ruhestand ({n})
   unretire_button: Zurückholen
   roster_saved: Gespeichert.
-  newtag: "{tag} ist neu auf der Karte. Handelt es sich um eine Allianz, die die Seite bereits kannte, die umbenannt wurde oder wieder auf der Karte ist? Bis du antwortest, startet sie ohne Daten, und Mitglieder der alten Allianz werden aufgefordert, sich erneut anzumelden."
+  newtag: "{tag} ist neu auf der Karte. Ist es eine Allianz, die die Seite bereits kennt, umbenannt wurde oder wieder auf der Karte ist? Bis du antwortest, beginnt sie ohne deren Daten, und Mitglieder der alten Allianz werden gebeten, sich erneut anzumelden."
   newtag_same: 'Gleiche Allianz wie:'
   newtag_new: Es ist eine neue Allianz
   newtag_link: Verknüpfen
   page_title: Steward-Tools
-  intro: 'Tools für Königreich-Stewards: was auf dich wartet und eine Live-Spielersuche.'
-  loading: Lade…
+  tabs_label: Steward-Tools
+  tab_alliances: Allianzen
+  tab_kingdom: Königreich
+  tab_players: Spieler
+  tab_stickers: Sticker
+  tab_site: Seite
+  tab_waiting: "{n} warten auf einen Steward"
+  intro: 'Tools für Königreichs-Stewards: Was wartet auf dich und eine Live-Spielersuche.'
+  loading: Wird geladen…
   sign_in: Mit Discord anmelden
   sign_in_needed: Melde dich mit Discord an, um die Steward-Tools zu öffnen.
-  stewards_only: Nur Königreich-Stewards können die Steward-Tools öffnen.
+  stewards_only: Nur Königreichs-Stewards können die Steward-Tools öffnen.
   lookup_title: Spielersuche
-  lookup_help: 'Jeder Spieler, live aus dem Spiel: Allianz, Werte sowie frühere Namen und Allianzen. Gib eine Spieler-ID ein oder einen Namen, um die ID eines NAP-Spielers zu finden.'
-  lookup_placeholder: Spieler-ID oder ein Name eines NAP-Spielers
+  lookup_help: 'Jeder Spieler, live aus dem Spiel: Allianz, Zahlen sowie frühere Namen und Allianzen. Gib eine Spieler-ID oder einen Namen ein, um die ID eines NAP-Spielers zu finden.'
+  lookup_placeholder: Spieler-ID oder ein NAP-Spielername
   lookup_go: Suchen
-  lookup_id_needed: Gib eine Spieler-ID ein (die Nummer im Profil) oder wähle einen NAP-Spieler aus den gefundenen Namen.
-  lookups_left: "{left} von {max} Live-Lookups heute übrig (geteilt von allen Stewards)."
+  lookup_id_needed: Gib eine Spieler-ID ein (die Nummer auf dem Profil) oder wähle einen NAP-Spieler aus den gefundenen Namen.
+  lookups_left: "{left} von {max} Live-Abfragen heute verbleibend (geteilt von allen Stewards)."
   looking: Frage das Spiel ab…
   name_none: Kein NAP-Spieler mit diesem Namen. Für alle anderen benutze die Spieler-ID.
   no_alliance: Keine Allianz
@@ -1473,55 +1480,55 @@ steward:
   language: Sprache
   ranks: 'Königreich-Ränge: #{might} Macht · #{kills} Kills · #{heroes} Helden'
   history_title: Namen und Allianzen
-  history_none: Keine früheren Namen oder Allianzen gefunden.
+  history_none: Keine früheren Namen oder Allianzen gesehen.
   seen_from: seit {when}
   first_seen: Vom Tracker erstmals gesehen {when}.
-  renamed: "{old} heißt jetzt {now} im Spiel. Die Allianz wird weiterhin (für Stats und das Top-4-Rennen) über die Spielnummer gemessen, aber die Seite nennt sie weiterhin {old}."
+  renamed: "{old} heißt im Spiel jetzt {now}. Sie wird weiterhin (für Stats und das Top-4-Rennen) über die Spiel-Nummer gemessen, aber die Seite nennt sie weiterhin {old}."
   renamed_fix: Im Allianz-Planer umbenennen
-  test_copy: "🧪 Test-Seite: ihre Daten wurden am {when} von der Live-Seite kopiert (/devupdate in Discord erstellt eine neue Kopie)."
-  test_copy_none: "🧪 Test-Seite: ihre Daten wurden noch nicht von der Live-Seite kopiert. Führe /devupdate in Discord für eine neue Kopie aus."
-  mismatch: "{tag} antwortet im Spiel jetzt mit einer anderen Allianz: {got}. Die Seite misst die als {tag} bekannte Allianz ({known}) weiterhin über ihre Spielnummer und zählt die neue nicht als diese."
+  test_copy: "🧪 Testseite: Die Daten wurden am {when} von der Live-Seite kopiert (/devupdate in Discord erstellt eine neue Kopie)."
+  test_copy_none: "🧪 Testseite: Die Daten wurden noch nicht von der Live-Seite kopiert. Führe /devupdate in Discord für eine neue Kopie aus."
+  mismatch: "{tag} antwortet im Spiel jetzt mit einer anderen Allianz: {got}. Die Seite misst die als {tag} ({known}) bekannte Allianz weiterhin über die Spiel-Nummer und zählt die neue nicht als diese."
   mismatch_relink: 'Es ist die gleiche Allianz: neu verknüpfen'
-  mismatch_relink_help: Nur wenn {got} wirklich die Allianz ist, die die Seite meint (die erste Verknüpfung war falsch oder das Spiel hat die Nummer geändert). Ruhestand oder Umbenennung erfordern spätere Schritte.
-  unfound: "{tag} wurde im Spiel nicht gefunden und wird daher nicht gemessen (Stats und Top-4-Rennen). Wenn sie ihr Tag im Spiel geändert hat, gib das neue ein und die Seite wird ihr folgen."
-  unfound_now: Ihr Tag im Spiel jetzt
+  mismatch_relink_help: Nur wenn {got} wirklich die Allianz ist, die die Seite meint (die erste Verknüpfung war falsch oder das Spiel hat sie neu nummeriert). Ruhestand oder Umbenennung folgen in späteren Schritten.
+  unfound: "{tag} wurde im Spiel nicht gefunden und wird daher nicht gemessen (Stats und das Top-4-Rennen). Falls das Tag im Spiel geändert wurde, gib das neue ein und die Seite folgt ihm."
+  unfound_now: Tag im Spiel jetzt
   unfound_placeholder: z. B. Arch
   unfound_link: Verknüpfen
   unfound_checking: Prüfe mit dem Spiel...
-  unfound_left: "{left} von {max} Verknüpfungen heute übrig (jede fragt das Spiel einmal ab)"
-  pending_title: Wartet auf Überprüfung
-  pending_none: Keine Allianz-Bilder warten.
+  unfound_left: "{left} von {max} Verknüpfungen heute verbleibend (jede fragt das Spiel einmal ab)"
+  pending_title: Wartet auf Prüfung
+  pending_none: Keine Allianzbilder warten auf Prüfung.
   sent_by: Gesendet von {name}, {when}
   race_title: Top-4-Rennen
   race_none: Noch kein Rennen gemessen.
   race_progress: "{n} von 3 Duell-Tagen bisher gemessen."
-  race_finished: 'Alle 3 Tage gemessen: Ergebnisse sind in der NAP-Führung.'
+  race_finished: 'Alle 3 Tage gemessen: Die Ergebnisse liegen bei der NAP-Leitung.'
   race_missing: 'Nicht gemessen: {tags}'
-  race_more: Vollständige Tabelle auf der Regelseite
+  race_more: Vollständige Tabelle auf der Regeln-Seite
   quota_title: Tracker-Anfragen
-  quota_help: Der Last Asylum Tracker erlaubt 1.000 Anfragen pro Tag, beginnend um 00:00 UTC. Die Zahl unten ist der letzte Stand des Trackers für die Seite; das Anzeigen kostet nichts; ein Check jetzt kostet eine Anfrage.
+  quota_help: Der Last Asylum Tracker erlaubt 1.000 Anfragen pro Tag, Neustart um 00:00 UTC. Die Zahl unten ist die neueste, die der Tracker der Seite gegeben hat, daher kostet die Anzeige nichts; eine Prüfung kostet jetzt eine Anfrage.
   quota_check: Jetzt prüfen
-  quota_used: heute verwendet
+  quota_used: heute verbraucht
   quota_failed: Der Tracker konnte nicht erreicht werden.
   quota_as_of: Stand {when}
-  quota_none: Die Seite hat heute noch keine Anfragen an den Tracker gestellt.
+  quota_none: Die Seite hat heute noch nichts beim Tracker abgefragt.
   quota_resets: Startet erneut in {time}
-  usage_title: Was sie verbraucht hat
+  usage_title: Was wurde verbraucht
   usage_automation: Automatisierung
   usage_automation_help: Täglicher Stats-Snapshot und Top-4-Rennen
   usage_alliance: Allianz-Tools
-  usage_alliance_help: Dashboards, Roster, Nominierungen
+  usage_alliance_help: Dashboards, Dienstplan, Nominierungen
   usage_public: Öffentliche Seiten
-  usage_public_help: Standings-Cards auf der Allianz-Seite
+  usage_public_help: Ranglisten-Karten auf der Allianz-Seite
   usage_steward: Steward-Tools
-  usage_steward_help: Spielersuche, Karten-Aktualisierungen und Nutzungs-Checks
+  usage_steward_help: Spielersuche, Kartenaktualisierungen und Nutzungsprüfungen
   usage_migration: Migrations-Tool
-  usage_migration_help: Bewerbungen und Blacklist-Lookups
+  usage_migration_help: Bewerbungen und Blacklist-Abfragen
   usage_other: Sonstiges
-  usage_other_help: Alles ohne Label
-  usage_unrecorded: Nicht erfasst
-  usage_unrecorded_help: Vom Tracker gezählt, aber noch nicht hier gespeichert (jeder Server speichert alle paar Minuten)
-  usage_none: Heute noch keine Anfragen notiert.
+  usage_other_help: Alles, was nicht gekennzeichnet ist
+  usage_unrecorded: Nicht aufgezeichnet
+  usage_unrecorded_help: Vom Tracker gezählt, aber hier noch nicht gespeichert (jeder Server speichert alle paar Minuten)
+  usage_none: Noch keine Anfragen heute notiert.
 sheet_list:
   intro: Zeige der Seite, wo die Liste in deinem Google Sheet (freigegeben als "Jeder mit dem Link kann ansehen") liegt. Sie wird für das nächste Mal gespeichert.
   link_label: Google Sheet-Link
