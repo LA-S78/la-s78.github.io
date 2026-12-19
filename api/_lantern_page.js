@@ -29,6 +29,8 @@
 //   POST { action: 'lantern-reroll', sticker, shiny }   a spare copy rerolled (Shiny: the
 //                                        Shiny copy, for a Shiny)
 //   POST { action: 'lantern-burn', sticker, shiny }   a spare copy burned for coins
+//   POST { action: 'lantern-merge', rarity, shiny, first }   spare copies of a rarity merged into
+//                                        a random sticker of the next (first: taken from first)
 //   POST { action: 'lantern-alt', sticker }   a sticker's alt art unlocked (spares and coins)
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
@@ -59,6 +61,9 @@ import {
   ALT_COST,
   reroll,
   burn,
+  merge,
+  MERGE_NEED,
+  MERGE_UP,
   unlockAlt,
   showAlt,
   stoke,
@@ -106,6 +111,7 @@ const shopView = (given, goal, me, now) => ({
   boosters: BOOSTERS.map(({ id, mult, hours, cost }) => ({ id, mult, hours, cost })),
   rerollCost: rerollOn() ? REROLL_COST : null,
   burnValue: BURN_VALUE,
+  merge: { need: MERGE_NEED, up: MERGE_UP },
   altCost: ALT_COST,
   trader: {
     title: {
@@ -330,7 +336,9 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       await count('stoke');
       await refreshDiscord(req, { sparks: true });
-      const { beacon: _b, ...result } = out;
+      const { beacon: _b, daily, ...rest } = out;
+      // The daily bonus's sticker by id (the page has the set)
+      const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
       return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
     }
     const helpers = {
@@ -446,6 +454,25 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.result === 'ok') await count('burn');
       const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
+      return answer({ result }, out.result === 'ok');
+    }
+    if (action === 'lantern-merge') {
+      const out = await merge({
+        uid,
+        name,
+        rarity: String(req.body?.rarity || ''),
+        shiny: Boolean(req.body?.shiny),
+        first: String(req.body?.first || ''),
+      });
+      if (out.result === 'ok') await count('merge');
+      const result =
+        out.result === 'ok'
+          ? {
+              ...out,
+              sticker: out.sticker.id,
+              used: out.used.map((x) => ({ sticker: x.sticker.id, n: x.n })),
+            }
+          : out;
       return answer({ result }, out.result === 'ok');
     }
     if (action === 'lantern-alt') {

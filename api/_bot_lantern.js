@@ -67,6 +67,7 @@ import {
   eventNotice,
   giftLine,
   stokeNotice,
+  dailyLine,
   waitNotice,
   stickerCard,
   tagOf,
@@ -106,6 +107,11 @@ import {
   BURN_VALUE,
   burn,
   burnValue,
+  merge,
+  mergePlan,
+  mergeSpares,
+  MERGE_NEED,
+  MERGE_UP,
   ALT_COST,
   altSpares,
   unlockAlt,
@@ -598,6 +604,7 @@ const BUTTON_EVENTS = {
   refresh: 'refresh',
   rerollpick: 'reroll',
   burnok: 'burn',
+  mergeok: 'merge',
   shop: 'shop',
   shopgive: 'give',
   shopbuy: 'buy',
@@ -632,6 +639,11 @@ export async function handleLanternButton(ctx) {
     if (action === 'rerollpick') return await doReroll(ctx, { uid, name, site });
     if (action === 'spares') return await backToSpares(ctx, { uid });
     if (action === 'burnpick') return await askBurn(ctx);
+    if (action === 'mergepick') return await askMerge(ctx, { uid });
+    if (action === 'mergeok') {
+      const [, , rarity, kind] = custom_id.split(':');
+      return await doMerge(ctx, { uid, name, rarity, shiny: kind === 's', site });
+    }
     if (action === 'altpick') return await pickAlt(ctx, { uid, site });
     if (action === 'altok')
       return await doUnlockAlt(ctx, { uid, name, id: custom_id.split(':')[2] });
@@ -725,7 +737,21 @@ async function doStoke(ctx, { uid, name, site }) {
     );
   } else await refreshPost(site);
   return privately(ctx.res, {
-    content: stokeNotice(out, { time: discordTime }).join('\n'),
+    content: stokeNotice(out, { time: discordTime, daily: false }).join('\n'),
+    // The daily bonus's sticker: its card, as a claim's
+    ...(out.daily
+      ? {
+          embeds: [
+            stickerCard({
+              site,
+              sticker: out.daily.sticker,
+              shiny: out.daily.shiny,
+              icon: '🎁',
+              text: dailyLine(out.daily),
+            }),
+          ],
+        }
+      : {}),
     // A sticker that fell out can be claimed right here too
     components: out.dropped ? buttons(out.beacon) : [],
   });
@@ -869,6 +895,20 @@ function rerollChoice(p, stickers) {
   }
   if (all.length) text.push(say('bot_lantern.burn_pick', { values }));
   else text.push(say(rerollOn() ? 'bot_lantern.spares_none' : 'bot_lantern.spares_none_burn'));
+  // Merging (owner, 2026-12-19): each rarity and kind with enough spare copies
+  const pile = mergeSpares(p, stickers);
+  const merges = Object.keys(MERGE_UP)
+    .filter((r) => stickers.some((s) => s.rarity === MERGE_UP[r]))
+    .flatMap((r) =>
+      [false, true]
+        .filter(
+          (shiny) => pile[shiny ? 'shiny' : 'plain'][r] >= MERGE_NEED[shiny ? 'shiny' : 'plain'],
+        )
+        .map((shiny) => ({ r, shiny, have: pile[shiny ? 'shiny' : 'plain'][r] })),
+    );
+  if (all.length) {
+    text.push(say('bot_lantern.merge_pick', { need: MERGE_NEED.plain, shiny: MERGE_NEED.shiny }));
+  }
   if (alts.length) {
     text.push(say('bot_lantern.alt_pick', { copies: ALT_COST.copies, coins: ALT_COST.coins }));
   }
@@ -909,6 +949,26 @@ function rerollChoice(p, stickers) {
                   coins: c.shiny ? c.d.burn.shiny : c.d.burn.plain,
                 }).slice(0, 100),
                 emoji: { name: '🔥' },
+              })),
+            ),
+          ]
+        : []),
+      ...(merges.length
+        ? [
+            menu(
+              'lantern:mergepick',
+              say('bot_lantern.merge_placeholder'),
+              merges.map(({ r, shiny, have }) => ({
+                label: say(shiny ? 'bot_lantern.merge_opt_shiny' : 'bot_lantern.merge_opt', {
+                  need: MERGE_NEED[shiny ? 'shiny' : 'plain'],
+                  rarity: rarityName(r),
+                }).slice(0, 100),
+                value: `${r}:${shiny ? 's' : 'p'}`,
+                description: say(
+                  shiny ? 'bot_lantern.merge_opt_desc_shiny' : 'bot_lantern.merge_opt_desc',
+                  { up: rarityName(MERGE_UP[r]), have },
+                ).slice(0, 100),
+                emoji: { name: shiny ? '🌟' : '⚗️' },
               })),
             ),
           ]
@@ -1083,6 +1143,82 @@ async function askBurn(ctx) {
         ],
       },
     ],
+  });
+}
+
+/** A rarity chosen to merge: the copies it would use, asked once more (it can't be undone). */
+async function askMerge(ctx, { uid }) {
+  const [rarity, kind] = String(ctx.interaction?.data?.values?.[0] || '').split(':');
+  const shiny = kind === 's';
+  const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
+  const plan = mergePlan(p, stickers, rarity, { shiny });
+  if (!plan) return backToSpares(ctx, { uid });
+  return updateWith(ctx, {
+    content: say(shiny ? 'bot_lantern.merge_confirm_shiny' : 'bot_lantern.merge_confirm', {
+      need: MERGE_NEED[shiny ? 'shiny' : 'plain'],
+      rarity: rarityName(rarity),
+      up: rarityName(MERGE_UP[rarity]),
+      list: plan.map((x) => `${shiny ? '🌟 ' : ''}${x.sticker.name} ×${x.n}`).join(', '),
+    }),
+    embeds: [],
+    components: [
+      {
+        type: 1,
+        components: [
+          {
+            type: 2,
+            style: 1,
+            custom_id: `lantern:mergeok:${rarity}:${shiny ? 's' : 'p'}`,
+            emoji: { name: shiny ? '🌟' : '⚗️' },
+            label: say('bot_lantern.btn_merge'),
+          },
+          {
+            type: 2,
+            style: 2,
+            custom_id: 'lantern:spares',
+            label: say('bot_lantern.btn_back'),
+          },
+        ],
+      },
+    ],
+  });
+}
+
+/** ⚗️ Merge: the new sticker's card, and the spares' choice again under it. */
+async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
+  const out = await merge({ uid, name, rarity, shiny });
+  const next = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+  if (out.result !== 'ok') {
+    return updateWith(ctx, {
+      content: [say('bot_lantern.merge_gone'), next.content].join('\n\n'),
+      components: next.components,
+      embeds: [],
+    });
+  }
+  const key = `bot_lantern.merge_done${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
+  const text = [
+    say(key, {
+      need: MERGE_NEED[out.shiny ? 'shiny' : 'plain'],
+      rarity: rarityName(rarity),
+      sticker: out.sticker.name,
+      up: rarityName(out.rarity),
+      xp: out.xp,
+    }),
+    ...(out.boost ? [boostLine(out.boost)] : []),
+    levelLine(out.xpTotal, out.xp),
+  ].join('\n');
+  return updateWith(ctx, {
+    content: next.content,
+    embeds: [
+      stickerCard({
+        site,
+        sticker: out.sticker,
+        shiny: out.shiny,
+        icon: out.shiny ? '⚗️🌟' : '⚗️',
+        text,
+      }),
+    ],
+    components: next.components,
   });
 }
 

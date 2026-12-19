@@ -59,7 +59,8 @@ export const ROUND_CHANCE = 0.2;
 export const ROUNDS_FROM_STOKES = true; // owner, 2026-12-15: the picture look, in the message
 export const ROUND_GAP_MS = 30 * 60 * 1000;
 export const CATCH_XP = 5;
-export const SHINY_CHANCE = 0.03;
+// owner, 2026-12-19: 4% (was 3%), with the drops' higher Shiny chance
+export const SHINY_CHANCE = 0.04;
 /** A player's catches in a round that may find a Shiny (SHINY_CHANCE each, one at most). */
 export const SHINY_CATCHES = 5;
 const MISS_MS = 1500;

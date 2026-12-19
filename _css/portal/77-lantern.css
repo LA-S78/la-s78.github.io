@@ -1773,7 +1773,8 @@
 .ln-give,
 .ln-buy,
 .ln-reroll-btn,
-.ln-burn-btn {
+.ln-burn-btn,
+.ln-merge-btn {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1784,7 +1785,8 @@
 .ln-give .ui-ic,
 .ln-buy .ui-ic,
 .ln-reroll-btn .ui-ic,
-.ln-burn-btn .ui-ic {
+.ln-burn-btn .ui-ic,
+.ln-merge-btn .ui-ic {
   width: 15px;
   height: 15px;
   color: var(--ln-brass);
@@ -1890,7 +1892,8 @@
   margin-bottom: 6px;
 }
 .ln-reroll-btn.is-shiny,
-.ln-burn-btn.is-shiny {
+.ln-burn-btn.is-shiny,
+.ln-merge-btn.is-shiny {
   border-color: color-mix(in srgb, #fde68a 60%, var(--border-color));
 }
 /* Burning a spare copy for coins: pressed once, it asks to be pressed again */
