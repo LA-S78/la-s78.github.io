@@ -1251,6 +1251,12 @@ export function beaconView(b, uid, now) {
     cooldown: COOLDOWN,
     rewardEvery: REWARD_EVERY,
     dropChance: dropChance(fuel),
+    // Each flame's, so the page's badge follows the oil between checks
+    dropChances: {
+      roaring: dropChance(ROARING),
+      steady: dropChance(STEADY),
+      smoldering: dropChance(1),
+    },
     shinyChance: shinyChance(levelNow(b, now)),
     coldAt: coldAt(b, now),
     coldSince: fuel > 0 || !b.at ? null : whenCold(b),

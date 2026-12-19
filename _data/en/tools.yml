@@ -2259,7 +2259,7 @@ lantern:
   state_steady: "Steady flame"
   state_smoldering: "Smoldering embers"
   state_cold: "Cold ash"
-  roaring_drops: "Best drop odds"
+  drop_pct: "{n}% drop chance"
   oil: "{n}% oil"
   oil_label: "Oil"
   burning_for: "Burning for {time}"

@@ -90,7 +90,7 @@ import {
 import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
-  ROARING,
+  dropChance,
   beaconState,
   whenCold,
   claim,
@@ -162,6 +162,8 @@ const RARITY_ICON = { common: '⬜', uncommon: '🟩', rare: '🟦', epic: '🟪
 // The message's colour says whether to stoke (owner, 2026-12-14, as the tree bot): green
 // ready, orange during the shared cooldown, charcoal when the fire is out
 const READY_COLOR = { ready: 0x3ba55d, busy: 0xf0812a, out: 0x5d6168 };
+/** A chance (0–1) as a percentage, to one decimal at most (20, 12.5). */
+const pctOf = (x) => Math.round(x * 1000) / 10;
 const READY_ICON = { ready: '🟢', busy: '🟠', out: '⚫' };
 
 /** WLO's Discord server: the only one the game runs on. */
@@ -196,10 +198,10 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   const cold = coldAt(b, now);
   const ready = readiness(b, now);
   const status = [
-    // The clock time as well as "in 12 minutes" (owner, 2026-12-16: the countdown didn't
-    // keep up; Discord doesn't always redraw a relative time, but a clock time never goes stale)
-    // With seconds (14:32:05; owner: "include the seconds"): cooldowns are minutes long
-    `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready === 'busy' ? 'busy_at' : ready}`, { when: ts(b.next), at: ts(b.next, 'T') })}**`,
+    // One short line (owner, 2026-12-19: "🟠 Burning: wait X seconds", "aiming to fit on one
+    // line"): the countdown only, no clock time (added 2026-12-16 as Discord doesn't always
+    // redraw a relative time; the "Updated" footer and the redraws keep it fresh enough)
+    `${READY_ICON[ready]} **${say(`bot_lantern.status_${{ busy: 'busy_wait', ready: 'ready_now', out: 'out_now' }[ready]}`, { when: ts(b.next) })}**`,
   ];
   // Three short lines above the picture (owner, 2026-12-16: the readouts took too much of a
   // phone's screen): the flame and its oil; the level; who stoked last and when it goes cold
@@ -209,7 +211,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
     n: Math.round(fuel),
   });
   const lines = [
-    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_drops')}` : head,
+    // The drop chance now (owner, 2026-12-19: "display the current drop rate in %"), the
+    // Trader's favour included: a rewarded stoke's chance, by the oil
+    fuel > 0
+      ? `${head} · ${say('bot_lantern.drop_pct', { n: pctOf(dropChance(fuel) + (hearth.favourUntil > now ? FAVOUR : 0)) })}`
+      : head,
     // The streak: hours kept lit, and the best one (owner, 2026-12-18)
     fuel > 0 && b.litSince
       ? say('bot_lantern.level_lit', {

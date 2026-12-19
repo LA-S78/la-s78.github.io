@@ -2165,7 +2165,6 @@ lantern:
   state_steady: Stetige Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
-  roaring_drops: Beste Drop-Chancen
   oil: "{n}% Öl"
   oil_label: Öl
   burning_for: Brennt seit {time}
