@@ -127,7 +127,7 @@ strings: [lantern]
               <button type="button" class="ln-sort-btn" data-sort="type" aria-pressed="true">{% include ui-icon.html name="crown" %}{{ "lantern.sort_type" | t }}</button>
               <button type="button" class="ln-sort-btn" data-sort="rarity" aria-pressed="false">{% include ui-icon.html name="gem" %}{{ "lantern.sort_rarity" | t }}</button>
             </div>
-            <!-- Only the stickers with a spare copy to reroll or burn (owner, 2026-12-18) -->
+            <!-- Only the stickers with a spare copy to burn (rerolls are on hold) (owner, 2026-12-18) -->
             <button type="button" class="ln-dupes-btn" id="ln-dupes" aria-pressed="false">{% include ui-icon.html name="swap" %}{{ "lantern.dupes_toggle" | t }}<span class="ln-dupes-n" id="ln-dupes-n"></span></button>
           </div>
           <p class="ln-dupes-none" id="ln-dupes-none" hidden>{{ "lantern.dupes_none" | t }}</p>
@@ -191,7 +191,7 @@ strings: [lantern]
             </div>
             <div class="ln-shop-part">
               <h3>{% include ui-icon.html name="sparkles" %}{{ "lantern.market_title" | t }}</h3>
-              <p class="ln-shop-note">{{ "lantern.market_note" | t }}</p>
+              <p class="ln-shop-note">{{ "lantern.market_note2" | t }}</p>
               <p class="ln-boost-on" id="ln-boost-on" hidden></p>
               <ul class="ln-market" id="ln-market"></ul>
             </div>

@@ -292,7 +292,7 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    when there's a spare copy, Reroll (and Reroll the Shiny) with its price. Their messages
    show beside them (the shop's under the shop, a reroll's in the sticker view, which then
    shows the new sticker). A stoke's message adds the bellows' flare, the booster and the
-   coins earned. Through `/api/dashboard`: `lantern-give`, `lantern-buy`, `lantern-reroll`.
+   coins earned. Through `/api/dashboard`: `lantern-give`, `lantern-buy`, `lantern-reroll` (rerolls on hold since 2026-12-19: see DECISIONS).
    *Animated Shiny stickers (built, owner 2026-12-15):* a sticker marked `shinyFx` has, besides
    its still picture (the sticker with its effects on top), `stickers/shiny/<id>-base.webp`
    (without the effects) and `<id>-fx.webp` (the effects, animated WebP, see-through, the same

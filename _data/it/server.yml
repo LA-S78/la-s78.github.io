@@ -531,7 +531,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 al prossimo livello"
   shop_maxed: Al livello massimo.
   shop_title_market: "🏮 Il Mercato delle Braci"
-  shop_market_help: Un booster moltiplica l'XP che ottieni dagli stoke, dalle riaccensioni e dagli adesivi (reclamati o rilanciati). Uno alla volta.
   booster_kindle: Accensione
   booster_blaze: Vampa
   booster_longburn: Lunga Combustione

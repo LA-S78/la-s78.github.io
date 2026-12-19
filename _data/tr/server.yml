@@ -531,7 +531,6 @@ bot_lantern:
   shop_next: "{bar} bir sonraki seviye için {into}/{need} 🪙"
   shop_maxed: En üst seviyede.
   shop_title_market: "🏮 Köz Pazarı"
-  shop_market_help: Güçlendirici, beslemelerden, yeniden yakmalardan ve çıkartmalardan (alınan veya çevrilen) kazandığın XP'yi çarpar. Her seferinde bir tane.
   booster_kindle: Tutuşturma
   booster_blaze: Alev
   booster_longburn: Uzun Yanış

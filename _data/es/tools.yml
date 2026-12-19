@@ -2334,7 +2334,6 @@ lantern:
   hearth_maxed: "{name} ya está en el nivel máximo."
   no_coins: No tienes monedas para dar. Aviva la baliza y atrapa chispas para ganar algunas.
   market_title: El Mercado de Brasas
-  market_note: Un potenciador multiplica la XP que obtienes de avivamientos, reencendidos y pegatinas (reclamadas o reroleadas). Uno a la vez.
   booster_kindle: Encender
   booster_blaze: Llamarada
   booster_longburn: Combustión larga

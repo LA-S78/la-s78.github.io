@@ -102,6 +102,11 @@ export const STEADY = 40;
 /** Coins earned (step S3): a stoke (one that earns rewards), a relight, a spark caught in a round. */
 export const COINS = { stoke: 3, relight: 4, spark: 4 };
 /** What a reroll costs, in coins, by the traded sticker's rarity (today's). */
+// Rerolls on hold (owner, 2026-12-19): they made stickers far too easy to complete, and burning
+// keeps duplicates useful without that. The code stays; with this false the page and Discord
+// don't offer them and reroll() refuses, unless LANTERN_REROLL_ON is '1' (tests). Keep or scrap:
+// see todo.md.
+export const rerollOn = (env = process.env) => env.LANTERN_REROLL_ON === '1';
 export const REROLL_COST = { common: 15, uncommon: 25, rare: 40, epic: 60, relic: 100 };
 /** What a spare copy burns for, in coins, by its rarity (today's); a Shiny copy twice that. */
 export const BURN_VALUE = { common: 6, uncommon: 10, rare: 16, epic: 24, relic: 40 };
@@ -739,6 +744,7 @@ export async function reroll({
   rand = Math.random,
   env = process.env,
 }) {
+  if (!rerollOn(env)) return { result: 'none' };
   const k = keys(env, uid);
   const stickers = await currentStickers({ env });
   const old = stickers.find((s) => s.id === traded);

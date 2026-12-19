@@ -986,7 +986,7 @@ function drawReroll(s, got) {
   const plain = got.n - shinies >= 2;
   const shinySpare = shinies >= 2;
   if (!plain && !shinySpare) {
-    box.innerHTML = `<p class="ln-reroll-note">${esc(t('spare_keep_last'))}</p>`;
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t(shop?.rerollCost ? 'spare_keep_last' : 'spare_keep_last_burn'))}</p>`;
     return;
   }
   const btn = (shiny, label) =>

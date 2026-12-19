@@ -534,7 +534,6 @@ bot_lantern:
   shop_next: "{bar} {into}/{need} 🪙 до следующего уровня"
   shop_maxed: Максимальный уровень.
   shop_title_market: "🏮 Рынок углей"
-  shop_market_help: Бустер умножает опыт, который вы получаете от розжигов, повторных розжигов и стикеров (забранных или после обмена). Можно использовать по одному.
   booster_kindle: Розжиг
   booster_blaze: Пламя
   booster_longburn: Долгое горение

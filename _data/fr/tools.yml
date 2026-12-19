@@ -2334,7 +2334,6 @@ lantern:
   hearth_maxed: "{name} est déjà au niveau maximum."
   no_coins: Vous n'avez pas de pièces à donner. Alimentez la balise et attrapez des étincelles pour en gagner.
   market_title: Le Marché aux Braises
-  market_note: Un booster multiplie l'XP que vous obtenez des alimentations, rallumages et autocollants (réclamés ou relancés). Un à la fois.
   booster_kindle: Allumage
   booster_blaze: Brasier
   booster_longburn: Longue combustion
