@@ -1955,23 +1955,27 @@ sticker_new:
   error_login: Inicia sesión de nuevo e inténtalo una vez más.
   error_failed: Algo salió mal. Inténtalo de nuevo.
 lantern_engage:
-  title: Participación en la linterna
+  title: Compromiso con el Farol
   loading: Cargando…
-  failed: 'No se pudieron cargar las cifras de participación: {error}'
-  help: Lo que hacen los jugadores en Mantén la Linterna Encendida, en el sitio web, en la Actividad de Discord y en el mismo Discord. Contabilizado desde que se añadió este rastreador, y guardado por {days} días.
+  failed: 'Las cifras de compromiso no se pudieron cargar: {error}'
+  help: Lo que hacen los jugadores en Mantén el Farol Encendido, en el sitio web, en la Actividad de Discord y en Discord mismo. Contabilizado desde que se añadió este rastreador, y guardado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
   reload: Actualizar
-  players_all: Diferentes jugadores, últimos {n} días
+  state_on: 'Contando: lo que hacen los jugadores se está contabilizando ahora.'
+  state_off: 'Pausado: no se está contabilizando nada. Lo que se contó antes permanece aquí.'
+  pause: Pausar
+  resume: Reanudar conteo
+  players_all: Jugadores distintos, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
   via_discord: Discord
   actions_title: Lo que hicieron los jugadores
   col_action: Acción
-  event_open: Abrió la página
-  event_stoke: Avivamientos
-  event_claim: Stickers reclamados
-  event_late: Reclamar pulsado demasiado tarde
+  event_open: Página abierta
+  event_stoke: Alimentaciones
+  event_claim: Pegatinas reclamadas
+  event_late: Reclamo presionado demasiado tarde
   event_claim_time: Tiempo promedio de reclamo
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
@@ -1988,11 +1992,11 @@ lantern_engage:
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Horas de mayor actividad (UTC): {hours}'
-  busiest_none: Nada contado todavía.
-  days_title: Jugadores cada día
+  busiest_none: Aún no se ha contabilizado nada.
+  days_title: Jugadores por día
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'Los conteos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan IDs ni nombres, solo cuentas. Un jugador usando dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página están siempre en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'Los conteos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   title: Uso del plan gratuito
   loading: Cargando…

@@ -1955,15 +1955,19 @@ sticker_new:
   error_login: Melde dich erneut an und versuche es dann noch einmal.
   error_failed: Etwas ist schiefgelaufen. Versuche es erneut.
 lantern_engage:
-  title: Laternen-Engagement
+  title: Laternen-Aktivität
   loading: Lädt…
-  failed: 'Die Engagement-Daten konnten nicht geladen werden: {error}'
-  help: Was Spieler bei "Halte die Laterne brennend" auf der Website, in der Discord-Aktivität und in Discord selbst tun. Gezählt seit Hinzufügen dieses Trackers und gespeichert für {days} Tage.
+  failed: 'Die Aktivitätszahlen konnten nicht geladen werden: {error}'
+  help: Was Spieler bei „Halte die Laterne brennend“ auf der Webseite, in der Discord-Aktivität und in Discord selbst tun. Wird seit Hinzufügen dieses Trackers gezählt und für {days} Tage gespeichert.
   range: Zeitraum
   range_days: Letzte {n} Tage
   reload: Aktualisieren
+  state_on: 'Zählung läuft: Spieleraktionen werden aktuell gezählt.'
+  state_off: 'Pausiert: Es wird nichts gezählt. Vorherige Daten bleiben erhalten.'
+  pause: Pause
+  resume: Zählung fortsetzen
   players_all: Verschiedene Spieler, letzte {n} Tage
-  via_web: Website
+  via_web: Webseite
   via_activity: Aktivität
   via_discord: Discord
   actions_title: Was Spieler getan haben
@@ -1971,7 +1975,7 @@ lantern_engage:
   event_open: Seite geöffnet
   event_stoke: Geschürt
   event_claim: Sticker beansprucht
-  event_late: Zu spät auf Beanspruchen gedrückt
+  event_late: "„Beanspruchen“ zu spät gedrückt"
   event_claim_time: Durchschnittliche Zeit bis zur Beanspruchung
   event_catch: Funken gefangen
   event_album: Album oder Profil geöffnet
@@ -1979,20 +1983,20 @@ lantern_engage:
   event_burn: Verbrannt
   event_alt: Alternative Grafik
   event_shop: Shop geöffnet
-  event_give: Geschenke an den Herd
+  event_give: Geschenke an das Herdfeuer
   event_buy: Booster gekauft
   event_share: Alben oder Profile geteilt
   event_stats: Bestenlisten geöffnet
   event_refresh: Nachricht aktualisiert
-  event_event: Events geholfen (Schilde, Suchen)
+  event_event: Bei Events geholfen (Schilde, Suchen)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Geschäftigste Stunden (UTC): {hours}'
+  busiest: 'Aktivste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
   col_day: Tag (UTC)
   col_players: Spieler
-  note: 'Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Keine IDs oder Namen werden gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei "Spieler" und jeweils einmal an jedem Ort. Die automatischen Überprüfungen der Seite werden nicht gezählt, nur das, was Spieler tun; das Album und der Shop auf der Seite sind immer sichtbar, daher werden sie nur in Discord gezählt.'
+  note: 'Die Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Zählerstände. Ein Spieler, der zwei Orte nutzt, zählt einmal unter „Spieler“ und einmal für jeden Ort. Die automatischen Überprüfungen der Seite werden nicht gezählt, nur Spielerinteraktionen; das Album und der Shop auf der Seite sind immer zu sehen, daher werden sie nur in Discord gezählt.'
 usage_card:
   title: Nutzung des Gratis-Tarifs
   loading: Wird geladen...
