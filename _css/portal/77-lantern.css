@@ -1655,6 +1655,18 @@
   background: #d6cfc2;
   color: #443b30;
 }
+.ln-ach-shiny {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+}
+.ln-ach-shiny.is-sure {
+  border-color: #ea580c;
+  color: #9a3412;
+}
 .ln-slot.is-owned .ln-achieve-level {
   background: #fde68a;
   color: #78350f;

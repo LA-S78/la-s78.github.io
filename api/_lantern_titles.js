@@ -17,7 +17,7 @@
 // `titles` (bought ones, comma-separated). Helpers, not an endpoint.
 
 import { store } from './_map_session.js';
-import { ACHIEVEMENTS, TITLES, lanternPrefix } from './_lantern.js';
+import { ACHIEVEMENTS, ACH_SHINY_COST, TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
 
@@ -106,13 +106,50 @@ export function titleStats(p) {
 export function achievementList(p) {
   const level = Number(p?.level) || 1;
   const stats = titleStats(p);
+  const bought = new Set(p?.achShiny || []);
+  // A Shiny one: `shinyFx` (there is one, for `cost`), `shiny` (bought, and shown while held)
+  const shinyOf = (a, owned) =>
+    a.shinyFx ? { cost: ACH_SHINY_COST, shiny: owned && bought.has(a.id) } : {};
   return ACHIEVEMENTS.map((a) => {
-    if (!a.earned) return { ...a, owned: level >= a.level };
+    if (!a.earned) return { ...a, owned: level >= a.level, ...shinyOf(a, level >= a.level) };
     const e = EARNED.find((x) => x.id === a.id);
     const need = needOf(e);
     const have = Math.min(stats[e.stat], need);
-    return { ...a, stat: e.stat, have, need, owned: have >= need };
+    return { ...a, stat: e.stat, have, need, owned: have >= need, ...shinyOf(a, have >= need) };
   });
+}
+
+// Buys an achievement's Shiny (KEYS[1] the player; ARGV: id, cost). 1: bought; 0: too few
+// coins; 2: already theirs.
+const BUY_ACH_SHINY = `
+local have = ',' .. (redis.call('HGET', KEYS[1], 'achShiny') or '') .. ','
+if string.find(have, ',' .. ARGV[1] .. ',', 1, true) then return 2 end
+local coins = tonumber(redis.call('HGET', KEYS[1], 'coins') or '0')
+if coins < tonumber(ARGV[2]) then return 0 end
+redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
+local list = redis.call('HGET', KEYS[1], 'achShiny')
+redis.call('HSET', KEYS[1], 'achShiny', (list and list ~= '') and (list .. ',' .. ARGV[1]) or ARGV[1])
+return 1`;
+
+/**
+ * A player buys an achievement's Shiny: only one with an animated Shiny, and only while they
+ * hold the achievement. Returns { result: 'ok', id, coins } (coins left), 'have' (already
+ * theirs), 'poor' ({ coins, cost }) or 'none' (no Shiny, or not held).
+ */
+export async function buyShinyAchievement({ uid, id, player, env = process.env }) {
+  const a = achievementList(player).find((x) => x.id === String(id || ''));
+  if (!a?.shinyFx || !a.owned) return { result: 'none' };
+  const key = `${lanternPrefix(env)}p:${uid}`;
+  const [done, coins] = await store(
+    [
+      ['EVAL', BUY_ACH_SHINY, 1, key, a.id, a.cost],
+      ['HGET', key, 'coins'],
+    ],
+    { env },
+  );
+  if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: a.cost };
+  if (Number(done) === 2) return { result: 'have', id: a.id };
+  return { result: 'ok', id: a.id, coins: Number(coins) || 0 };
 }
 
 /**

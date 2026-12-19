@@ -346,6 +346,8 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    the Thousand Flames: `earned`,
    held while the title is, `achievementList` in `api/_lantern_titles.js`), shown with how far
    along a player is; Stewards see them all on Sticker art's Achievements switch.
+   One with an animated Shiny (Paragon, `shinyFx`) can be made Shiny for 500 coins once held
+   (`achShiny`, `buyShinyAchievement`; the page's button, Discord's looks shop), kept for good.
    **Flame colours (owner, 2026-12-18; cosmetics, step 3):** blue, green, violet, white and
    black for coins (`api/_lantern_flames.js`); the beacon burns in the last stoker's colour, in Discord's
    picture and on the page, from pictures made once (`_scripts/lantern_flames.mjs`; the scenes in

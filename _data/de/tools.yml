@@ -1904,7 +1904,6 @@ sticker_check:
   view_achievements: Errungenschaften
   ach_level: Level {level}
   ach_earned: Titel verdient
-  no_shiny: Errungenschaften haben keine Glänzend-Version
 sticker_new:
   title: Neue Sticker
   help: 'Erstelle einen Sticker aus einem unbearbeiteten Spielerbild: Wähle das Bild aus, prüfe die Vorschau, gib an, wer es ist, und sende es ab. Ein Steward genehmigt es, und genehmigte Sticker werden mit dem nächsten Website-Update in das Spiel aufgenommen. Nur Stewards sehen dies.'

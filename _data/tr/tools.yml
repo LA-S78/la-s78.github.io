@@ -1904,7 +1904,6 @@ sticker_check:
   view_achievements: Başarılar
   ach_level: Seviye {level}
   ach_earned: Kazanılan unvan
-  no_shiny: Başarıların Parlak versiyonu yoktur
 sticker_new:
   title: Yeni çıkartmalar
   help: 'Bir oyuncunun ham fotoğrafından çıkartma oluşturun: fotoğrafı seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir yetkili onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece yetkililer görebilir.'

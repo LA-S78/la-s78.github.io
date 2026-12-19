@@ -16,7 +16,8 @@
  *
  * A toggle switches to the achievements (owner, 2026-12-19: "a way to see them on the stewards
  * tool? Maybe an achievements toggle?"): the same table from the game's `achievements`, their
- * pictures in images/lantern/achievements/ (raw/ for the originals), never a Shiny.
+ * pictures in images/lantern/achievements/ (raw/ for the originals), and the Shiny for those
+ * that have one to buy (shiny/<id>-shiny.webp).
  *
  *   StickerCheck.mount(el, { ask })   ask(query) -> fetch Response (the page's own helper)
  *
@@ -37,7 +38,10 @@
       ? [
           { kind: 'raw', src: `${ACH_DIR}raw/${s.id}.webp`, there: true },
           { kind: 'regular', src: `${ACH_DIR}${s.id}.webp`, there: true },
-          { kind: 'shiny', none: true },
+          // A Shiny to buy, for some (owner, 2026-12-19): its animated picture
+          s.shinyFx
+            ? { kind: 'shiny', src: `${ACH_DIR}shiny/${s.id}-shiny.webp`, there: true }
+            : { kind: 'shiny', none: true },
         ]
       : [
           { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
@@ -84,7 +88,7 @@
 
     const cell = (p, name) =>
       p.none
-        ? `<span class="sc-pic is-none" title="${esc(L('no_shiny'))}">—</span>`
+        ? `<span class="sc-pic is-none" title="${esc(L('no_shiny_ach'))}">—</span>`
         : p.there
           ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(name)}"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"></a>`
           : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
@@ -220,6 +224,7 @@
           name: a.name,
           level: a.level,
           earned: Boolean(a.earned),
+          shinyFx: Boolean(a.shinyFx),
           achieve: true,
         }));
       } catch (err) {

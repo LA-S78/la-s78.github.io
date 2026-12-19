@@ -524,6 +524,14 @@ export const TITLES = [
  * store, and those already there have them), one of each, no Shiny, and outside the album's
  * count (the "every sticker" titles count players' stickers only).
  */
+/**
+ * Shiny achievements (owner, 2026-12-19: "a purchasable extra for those that already own the
+ * title? Only for achievements that have an animated shiny"): those with an animated Shiny, and
+ * what one costs. Bought for good (`achShiny` in the player's record), shown while it's held.
+ */
+const SHINY_ACHIEVEMENTS = ['paragon_flames'];
+export const ACH_SHINY_COST = 500;
+
 export const ACHIEVEMENTS = [
   ...TITLES.map(([level, id]) => ({ id, level })),
   // Earned titles with a sticker (owner, 2026-12-19): held while the title is
@@ -532,6 +540,8 @@ export const ACHIEVEMENTS = [
     (id) => ({
       id,
       earned: true,
+      // An animated Shiny to buy (images/lantern/achievements/shiny/<id>-shiny.webp)
+      ...(SHINY_ACHIEVEMENTS.includes(id) ? { shinyFx: true } : {}),
     }),
   ),
 ];
@@ -684,6 +694,10 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .split(',')
       .filter(Boolean),
     achNew: String(h.achNew || '')
+      .split(',')
+      .filter(Boolean),
+    // Shiny achievements bought (buyShinyAchievement, api/_lantern_titles.js)
+    achShiny: String(h.achShiny || '')
       .split(',')
       .filter(Boolean),
   };
@@ -1670,7 +1684,18 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
   // The fields to clear from each player (all: the whole player)
   const fields =
     part === 'xp'
-      ? ['xp', 'stokes', 'relights', 'coins', 'given', 'boost', 'boostUntil', 'ach', 'achNew']
+      ? [
+          'xp',
+          'stokes',
+          'relights',
+          'coins',
+          'given',
+          'boost',
+          'boostUntil',
+          'ach',
+          'achNew',
+          'achShiny',
+        ]
       : part === 'stickers'
         ? [...STICKERS.flatMap((s) => [`c:${s.id}`, `s:${s.id}`]), 'ach', 'achNew']
         : null;

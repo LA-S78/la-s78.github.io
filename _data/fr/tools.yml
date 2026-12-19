@@ -1904,7 +1904,6 @@ sticker_check:
   view_achievements: Succès
   ach_level: Niveau {level}
   ach_earned: Titre obtenu
-  no_shiny: Les succès n'ont pas de version Brillante
 sticker_new:
   title: Nouveaux autocollants
   help: 'Créez un autocollant à partir de l''image brute d''un joueur : choisissez l''image, vérifiez l''aperçu, indiquez de qui il s''agit et envoyez-la. Un intendant l''approuve, et les autocollants approuvés sont ajoutés au jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.'
