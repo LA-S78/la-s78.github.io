@@ -84,6 +84,8 @@ the test site starts fresh; live gets a "beacon reborn" wipe when they go live.
   25% **Uncommon**, and the rest **Common**. A player the tracker doesn't list keeps the rarity
   they had (or the set file's). Kept in the store (`rarity`); nothing about players is written
   to the repository.
+- **A roll's rarity odds:** Common 55%, Uncommon 27%, Rare 12%, Epic 5%, Relic 1%, shared among
+  that rarity's stickers (2026-12-19; were 50/25/15/7/3; see DECISIONS).
 - **Changing rarity is handled cleanly:** a drop keeps the rarity it fell with (shown, and its
   XP, by that); a sticker already claimed keeps the XP it gave; albums show today's rarity.
 - **Rank is the sticker's type** (R5, R4, R3…), taken from the game with the rarities each day (the set file's is the fallback): the page's sort switch (by type or by rarity)
