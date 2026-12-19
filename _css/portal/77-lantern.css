@@ -2374,6 +2374,76 @@
     padding-left: 8px;
   }
 }
+/* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and
+   the book should follow the flame"; data-ln-look-flame, js/lantern.js), made by
+   _scripts/lantern_looks_colours.mjs. Gold is the pictures above. */
+.ln-app[data-ln-look-flame='blue'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/blue/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='blue'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/blue/cover-fire-top.webp'), url('/images/lantern/looks/blue/cover-fire-bot.webp'),
+    url('/images/lantern/looks/blue/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='green'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/green/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='green'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/green/cover-fire-top.webp'), url('/images/lantern/looks/green/cover-fire-bot.webp'),
+    url('/images/lantern/looks/green/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='violet'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/violet/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/violet/cover-fire-top.webp'), url('/images/lantern/looks/violet/cover-fire-bot.webp'),
+    url('/images/lantern/looks/violet/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='white'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/white/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='white'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/white/cover-fire-top.webp'), url('/images/lantern/looks/white/cover-fire-bot.webp'),
+    url('/images/lantern/looks/white/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/black/cover-fire-top.webp'), url('/images/lantern/looks/black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/black/cover-fire-mid.webp');
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-look-flame='blue'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/blue/cover-fire-page-top.webp'), url('/images/lantern/looks/blue/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/blue/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='green'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/green/cover-fire-page-top.webp'), url('/images/lantern/looks/green/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/green/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/violet/cover-fire-page-top.webp'), url('/images/lantern/looks/violet/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/violet/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='white'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/white/cover-fire-page-top.webp'), url('/images/lantern/looks/white/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/white/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/black/cover-fire-page-top.webp'), url('/images/lantern/looks/black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/black/cover-fire-page-mid.webp');
+  }
+}
 
 /* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
    up behind a ragged glowing edge (two copies of its picture under moving masks, made in
