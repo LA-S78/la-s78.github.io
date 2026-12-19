@@ -63,7 +63,7 @@ export const memberList = (s) =>
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
   { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
-  { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true },
+  { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, shinyFx: true },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
   { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
   { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
@@ -146,7 +146,7 @@ export const STICKERS = [
   // Added 2026-12-16 (owner); in-game names confirmed by the owner
   { id: 'mercy', name: 'Mercy', player: 'Mėrcy', rank: 'R3', rarity: 'rare', image: true },
   { id: 'reny', name: 'Reny', player: '•ArchaicReny•', rank: 'R3', rarity: 'uncommon', image: true },
-  { id: 'mcanyuta', name: 'McAnyuta', player: 'juicy-nuta', rank: 'R3', rarity: 'common', image: true },
+  { id: 'mcanyuta', name: 'McAnyuta', player: 'juicy-nuta', rank: 'R3', rarity: 'common', image: true, shinyFx: true },
   { id: 'grandma', name: 'Grandma', player: 'grandmother', rank: 'R2', rarity: 'common', image: true },
   { id: 'kajmanova', name: 'MamaKajmanova', player: 'MamaKajmanova23', rank: 'R2', rarity: 'common', image: true },
   { id: 'aleera', name: 'Aleera', player: 'ArchaicPrincess', rank: 'R2', rarity: 'epic', image: true },
