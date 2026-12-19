@@ -2223,7 +2223,6 @@ lantern:
   extras_title: Divers
   extras_note: 'Pas des joueurs, juste des objets à garder : ils tombent du même feu et comptent pour votre album.'
   achieve_title: Succès
-  achieve_note: 'Gagnés, jamais trouvés : un pour chaque titre que votre niveau apporte. Ils ne comptent pas pour votre album.'
   achieve_level: Niveau {level}
   achieve_locked: pas encore gagné
   achieve_new: "🏆 Nouveau succès : {name} !"

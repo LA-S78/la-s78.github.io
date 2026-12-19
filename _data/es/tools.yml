@@ -2223,7 +2223,6 @@ lantern:
   extras_title: Miscelánea
   extras_note: 'No son jugadores, solo cosas que vale la pena guardar: caen del mismo fuego y cuentan para tu álbum.'
   achieve_title: Logros
-  achieve_note: 'Ganados, nunca encontrados: uno por cada título que trae tu nivel. No cuentan para tu álbum.'
   achieve_level: Nivel {level}
   achieve_locked: aún no ganado
   achieve_new: "🏆 Nuevo logro: {name}!"

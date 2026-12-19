@@ -2222,7 +2222,6 @@ lantern:
   extras_title: Ekstralar
   extras_note: 'Oyuncu değiller, sadece saklamaya değer şeyler: aynı ateşten düşerler ve albümünüze sayılırlar.'
   achieve_title: Başarılar
-  achieve_note: 'Kazanıldı, bulunmadı: seviyenizin getirdiği her unvan için bir tane. Albümünüze sayılmazlar.'
   achieve_level: Seviye {level}
   achieve_locked: henüz kazanılmadı
   achieve_new: "🏆 Yeni başarı: {name}!"

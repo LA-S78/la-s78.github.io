@@ -17,7 +17,7 @@
 // `titles` (bought ones, comma-separated). Helpers, not an endpoint.
 
 import { store } from './_map_session.js';
-import { TITLES, lanternPrefix } from './_lantern.js';
+import { ACHIEVEMENTS, TITLES, lanternPrefix } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
 import { BUY_COSMETIC, weekOf } from './_lantern_shop.js';
 
@@ -97,6 +97,32 @@ export function titleStats(p) {
     shinyKinds: held.filter(([, g]) => Number(g.shiny) > 0).length,
   };
 }
+
+/**
+ * A player's achievements (api/_lantern.js ACHIEVEMENTS), in order: the level ones held from
+ * their level, the earned ones while their title is (with the figure: `stat`, `have`, `need`).
+ * [{ id, level?, earned?, stat?, have?, need?, owned }]
+ */
+export function achievementList(p) {
+  const level = Number(p?.level) || 1;
+  const stats = titleStats(p);
+  return ACHIEVEMENTS.map((a) => {
+    if (!a.earned) return { ...a, owned: level >= a.level };
+    const e = EARNED.find((x) => x.id === a.id);
+    const need = needOf(e);
+    const have = Math.min(stats[e.stat], need);
+    return { ...a, stat: e.stat, have, need, owned: have >= need };
+  });
+}
+
+/**
+ * An achievement's pill in the player's language (`say`): "Level 6", or for an earned one what
+ * it takes ("25 relights"; "12/25 relights" until it's held).
+ */
+export const achieveWord = (a, say) =>
+  a.earned
+    ? say(`bot_lantern.achieve_need_${a.stat}`, { n: a.owned ? a.need : `${a.have}/${a.need}` })
+    : say('bot_lantern.achieve_level', { level: a.level });
 
 /** The title a player's level gives. */
 const levelTitle = (level) =>

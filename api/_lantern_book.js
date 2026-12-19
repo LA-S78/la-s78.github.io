@@ -87,7 +87,7 @@ export function bookOrder(stickers) {
  * The album's spreads, in order: [{ guest: tag | null, stickers }]. The set's own stickers
  * first, eight a spread; then each guest alliance's on spreads of their own (owner,
  * 2026-12-15: "clearly separate the two"), so guests never share a page with the set. Last,
- * the achievements' spread ('achieve': one for each level title, api/_lantern.js ACHIEVEMENTS).
+ * the achievements' spreads ('achieve': api/_lantern.js ACHIEVEMENTS, eight a spread).
  */
 export function albumSpreads(stickers) {
   const chunk = (list, guest) => {
@@ -106,10 +106,12 @@ export function albumSpreads(stickers) {
       ...chunk(bookOrder(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)), tag),
     );
   }
-  spreads.push({
-    guest: 'achieve',
-    stickers: ACHIEVEMENTS.map((a) => ({ id: a.id, level: a.level, achieve: true })),
-  });
+  spreads.push(
+    ...chunk(
+      ACHIEVEMENTS.map((a) => ({ id: a.id, level: a.level, achieve: true })),
+      'achieve',
+    ),
+  );
   return spreads;
 }
 
@@ -379,8 +381,9 @@ function slot(s, got, art, x, y, rarityName) {
  * in the player's language, `title` / `subtitle`: the two pages' headings, `guestTitle(tag)`:
  * the first page's heading on a guest alliance's spread (marked in ember, as a separate part),
  * `cover`: the album's cover picture (api/_lantern_looks.js; '' the plain book). The
- * achievements' spread: those up to `level` earned, `achieveName(id)` their names and
- * `levelWord(n)` "Level n" in the player's language.
+ * achievements' spreads: `achieved` the player's (api/_lantern_titles.js achievementList, each
+ * with `word`, its pill: "Level 6", "12/25 relights"), or else those up to `level` held;
+ * `achieveName(id)` their names and `levelWord(n)` "Level n" in the player's language.
  */
 export async function bookImage({
   stickers,
@@ -393,6 +396,7 @@ export async function bookImage({
   guestTitle = (tag) => `[${tag}]`,
   cover = '',
   level = 1,
+  achieved = null,
   achieveName = (id) => id,
   levelWord = (n) => `Level ${n}`,
 }) {
@@ -402,8 +406,14 @@ export async function bookImage({
   const { guest } = spreads[at];
   let shown = spreads[at].stickers;
   if (guest === 'achieve') {
-    shown = shown.map((a) => ({ ...a, name: achieveName(a.id), levelWord: levelWord(a.level) }));
-    owned = Object.fromEntries(shown.filter((a) => level >= a.level).map((a) => [a.id, { n: 1 }]));
+    const info = new Map((achieved || []).map((a) => [a.id, a]));
+    const has = (a) => (info.has(a.id) ? info.get(a.id).owned : level >= a.level);
+    shown = shown.map((a) => ({
+      ...a,
+      name: achieveName(a.id),
+      levelWord: info.get(a.id)?.word ?? levelWord(a.level),
+    }));
+    owned = Object.fromEntries(shown.filter(has).map((a) => [a.id, { n: 1 }]));
   }
   const [book, ...arts] = await Promise.all([
     bookBase(site, cover),

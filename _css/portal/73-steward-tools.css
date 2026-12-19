@@ -717,18 +717,31 @@
   margin: 0.5rem 0;
 }
 
+.sc-filters[hidden] {
+  display: none;
+}
+
 .sc-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.sc-filter {
+.sc-views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0.5rem 0 0;
+}
+
+.sc-filter,
+.sc-view {
   padding: 4px 10px;
   font-size: 0.85rem;
 }
 
-.sc-filter.is-on {
+.sc-filter.is-on,
+.sc-view.is-on {
   border-color: var(--accent-text);
   color: var(--accent-text);
 }
@@ -814,6 +827,10 @@
 .sc-pic.is-missing {
   border: 1px dashed var(--border-color);
   opacity: 0.6;
+}
+
+.sc-pic.is-none {
+  opacity: 0.5;
 }
 
 .sc-pic.is-broken {

@@ -48,7 +48,6 @@
 import { chipIn, dry, kindling, search, shield, testEvent } from './_lantern_events.js';
 import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
 import {
-  ACHIEVEMENTS,
   beaconView,
   claim,
   currentStickers,
@@ -137,7 +136,14 @@ import {
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
 import { engagement, setTracking, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
-import { TRADER_COST, chooseTitle, titleKey, titleList, traderTitle } from './_lantern_titles.js';
+import {
+  TRADER_COST,
+  achievementList,
+  chooseTitle,
+  titleKey,
+  titleList,
+  traderTitle,
+} from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
@@ -229,13 +235,9 @@ async function view(
       ...(standing ? { place: standing } : {}),
     },
     titles: titlesView(me),
-    // The achievements (api/_lantern.js ACHIEVEMENTS): one for each level title, held from its
-    // level, named in the player's language
-    achievements: ACHIEVEMENTS.map((a) => ({
-      ...a,
-      name: say(titleKey(a.id)),
-      owned: me.level >= a.level,
-    })),
+    // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
+    // from its level, and the earned titles' (with how far along), named in the player's language
+    achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
     flames: flamesView(me),
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
