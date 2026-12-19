@@ -71,7 +71,7 @@ export const STICKERS = [
   { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true, alt: true },
   { id: 'zagoburin', name: 'zaGoburin', player: 'zaGoburin', rank: 'R3', rarity: 'rare', image: true },
   { id: 'beerakless', name: 'Beerakless', player: 'Beerakless', rank: 'R3', rarity: 'uncommon', image: true },
-  { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'chaos', name: 'Cha0s', player: '-Cha0s-', rank: 'R3', rarity: 'epic', image: true, shinyFx: true },
   { id: 'elka', name: 'Elka', player: 'ElkArch', rank: 'R3', rarity: 'common', image: true },
   // Added 2026-12-14 (owner)
   { id: 'smut', name: 'Smut', player: 'Smut', rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
