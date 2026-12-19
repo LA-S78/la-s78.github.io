@@ -12,6 +12,17 @@ each sticker:
   - adds its line to STICKERS in api/_lantern_stickers.js, before the list's end, marked
     `tool: true` (made by the card, so Stewards can find and review them on Sticker art)
 
+Edits and undos (owner, 2026-12-19: "an edit button with an undo for existing stickers"),
+from the same file (`mode`), for stickers already in the game:
+
+  - edit: the picture now is kept as images/lantern/stickers/old/<id>-<at>.webp, the new one
+    written in its place, and the sticker's line marked `edited: <at>` and `tool: true` (with
+    `wasTool: true` if it was tool-made before the first edit). Its raw stays as it is.
+  - undo: the picture before the last edit (old/<id>-<edited>.webp) comes back. With an older
+    edit still kept, the line points to that one (`edited`), so it can be undone too; with
+    none, `edited` goes and `tool` only stays if it was there before (`wasTool`). Skipped if
+    the sticker was edited again since the undo was asked for.
+
 After the update is live, the card shows each one as "In the game", and a Steward clears it.
 
     python3 _scripts/add_stickers.py approved-stickers-2026-12-18.json
@@ -79,6 +90,82 @@ def check(s, existing):
     return None
 
 
+OLD = os.path.join(PICS, 'old')
+
+
+def line_span(source, sid):
+    """The start and end of a sticker's line in STICKERS, or None."""
+    m = re.search(r"^  \{ id: '" + re.escape(sid) + r"',.*\},?$", source, re.M)
+    return (m.start(), m.end()) if m else None
+
+
+def set_props(line, drop=(), add=()):
+    """A sticker's line without the props in `drop` and with `add` ((name, js value)) last."""
+    for name in drop:
+        line = re.sub(r', ' + name + r': [^,}\s]+', '', line)
+    body = line.rstrip(',').rstrip()
+    assert body.endswith(' }'), line
+    body = body[:-2] + ''.join(f', {name}: {value}' for name, value in add) + ' }'
+    return body + (',' if line.rstrip().endswith(',') else '')
+
+
+def old_stamps(sid):
+    """The kept pictures' stamps for a sticker (old/<id>-<stamp>.webp), oldest first."""
+    if not os.path.isdir(OLD):
+        return []
+    found = [re.fullmatch(re.escape(sid) + r'-(\d+)\.webp', f) for f in os.listdir(OLD)]
+    return sorted(int(m.group(1)) for m in found if m)
+
+
+def prop(line, name):
+    m = re.search(r'\b' + name + r': ([^,}\s]+)', line)
+    return m.group(1) if m else None
+
+
+def apply_change(source, s, dry):
+    """An edit or undo applied to STICKERS' source (and the pictures): (source, message)."""
+    sid = str(s.get('id', ''))
+    span = line_span(source, sid)
+    if not span:
+        return source, f'skipped {s.get("key")}: {sid} is not in the game'
+    line = source[span[0]:span[1]]
+    edited = prop(line, 'edited')
+    pic = os.path.join(PICS, f'{sid}.webp')
+    if s['mode'] == 'edit':
+        at = int(s.get('at') or 0)
+        data = base64.b64decode(s.get('sticker') or '')
+        if not at or not (data[:4] == b'RIFF' and data[8:12] == b'WEBP'):
+            return source, f'skipped {s.get("key")}: no webp picture'
+        was_tool = prop(line, 'tool') == 'true' and not edited or prop(line, 'wasTool') == 'true'
+        new = set_props(
+            line,
+            drop=('edited', 'tool', 'wasTool'),
+            add=[('edited', str(at)), ('tool', 'true')] + ([('wasTool', 'true')] if was_tool else []),
+        )
+        if not dry:
+            os.makedirs(OLD, exist_ok=True)
+            os.replace(pic, os.path.join(OLD, f'{sid}-{at}.webp'))
+            with open(pic, 'wb') as f:
+                f.write(data)
+        return source[:span[0]] + new + source[span[1]:], f"{'would edit' if dry else 'edited'} {sid}"
+    # An undo: only of the edit it was asked for
+    if not edited or int(edited) != int(s.get('of') or 0):
+        return source, f'skipped {s.get("key")}: {sid} was edited again since (or not at all)'
+    kept = os.path.join(OLD, f'{sid}-{edited}.webp')
+    if not os.path.exists(kept):
+        return source, f'skipped {s.get("key")}: the picture before the edit is missing ({kept})'
+    older = [x for x in old_stamps(sid) if x < int(edited)]
+    was_tool = prop(line, 'wasTool') == 'true'
+    if older:
+        new = set_props(line, drop=('edited',), add=[('edited', str(older[-1]))])
+        new = set_props(new, drop=('tool', 'wasTool'), add=[('tool', 'true')] + ([('wasTool', 'true')] if was_tool else []))
+    else:
+        new = set_props(line, drop=('edited', 'tool', 'wasTool'), add=[('tool', 'true')] if was_tool else [])
+    if not dry:
+        os.replace(kept, pic)
+    return source[:span[0]] + new + source[span[1]:], f"{'would undo' if dry else 'undid'} the last edit of {sid}"
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
@@ -86,9 +173,23 @@ def main():
         sys.exit('Give the file from "Download approved" (Steward Tools, New stickers).')
     with open(args[0], encoding='utf-8') as f:
         queue = json.load(f)
-    stickers = queue.get('stickers', [])
+    requests = queue.get('stickers', [])
+    stickers = [s for s in requests if s.get('mode', 'new') == 'new']
     with open(STICKERS_JS, encoding='utf-8') as f:
         source = f.read()
+    # Edits and undos first, in the order they were asked for
+    changed = False
+    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo')), key=lambda s: s.get('at') or 0):
+        after, message = apply_change(source, s, dry)
+        print(message)
+        if after != source:
+            changed = True
+            if dry:
+                print(line_span(after, s['id']) and after[slice(*line_span(after, s['id']))])
+        source = after
+    if changed and not dry:
+        with open(STICKERS_JS, 'w', encoding='utf-8') as f:
+            f.write(source)
     existing = set(re.findall(r"\{ id: '([a-z0-9]+)'", source))
     lines = []
     for s in stickers:
@@ -105,7 +206,7 @@ def main():
             with open(os.path.join(PICS, 'raw', f"{s['id']}.webp"), 'wb') as f:
                 f.write(base64.b64decode(s['raw']))
     if not lines:
-        print('nothing to add')
+        print('no new stickers')
         return
     if dry:
         print('\n'.join(lines))

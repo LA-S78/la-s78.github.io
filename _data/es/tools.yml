@@ -1882,7 +1882,6 @@ sticker_check:
   filter_missing: Aún sin imagen
   filter_tool: Hecho con herramienta
   tool_badge: Hecho con herramienta
-  tool_hint: 'Hecho con la tarjeta de stickers nuevos, no a mano: vale la pena revisarlo'
   search: Buscar un sticker
   none: No hay stickers que coincidan.
   col_sticker: Sticker
@@ -1909,8 +1908,6 @@ sticker_check:
   ach_earned: Título obtenido
   no_shiny_ach: No hay versión Brillante para este logro
 sticker_new:
-  title: Nuevos stickers
-  help: 'Crea un sticker a partir de una imagen original del jugador: elige la imagen, comprueba la vista previa, indica quién es y envíalo. Un Steward lo aprueba y los stickers aprobados se añaden al juego con la siguiente actualización del sitio. Solo los Stewards pueden ver esto.'
   raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
   preview_dark: En modo oscuro

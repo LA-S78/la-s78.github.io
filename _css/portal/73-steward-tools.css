@@ -802,6 +802,24 @@
   font-weight: 600;
 }
 
+.sc-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0.25rem 0;
+}
+
+.sc-edit-btn {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+
+.sc-edit-btn.is-sure {
+  color: #fff;
+  background: #c2410c;
+  border-color: #c2410c;
+}
+
 .sc-tool {
   display: inline-block;
   margin: 0.15rem 0;
@@ -1085,6 +1103,31 @@
 .sn-wide,
 .sn-make {
   grid-column: 1 / -1;
+}
+
+/* Editing a sticker in the game: only the picture changes */
+.sn-form.is-edit .sn-meta {
+  display: none;
+}
+
+.sn-editing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color) 8%, transparent);
+}
+
+.sn-editing[hidden] {
+  display: none;
+}
+
+.sn-editing p {
+  flex: 1 1 16rem;
+  margin: 0;
 }
 
 .sn-field {

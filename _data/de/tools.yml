@@ -1882,7 +1882,6 @@ sticker_check:
   filter_missing: Noch kein Bild
   filter_tool: Tool-erstellt
   tool_badge: Tool-erstellt
-  tool_hint: 'Mit der „Neue Sticker“-Karte erstellt, nicht von Hand: ein Blick lohnt sich'
   search: Sticker finden
   none: Keine passenden Sticker gefunden.
   col_sticker: Sticker
@@ -1909,8 +1908,6 @@ sticker_check:
   ach_earned: Titel verdient
   no_shiny_ach: Kein Glänzend-Sticker für diesen Erfolg
 sticker_new:
-  title: Neue Sticker
-  help: 'Erstelle einen Sticker aus einem unbearbeiteten Spielerbild: Wähle das Bild aus, prüfe die Vorschau, gib an, wer es ist, und sende es ab. Ein Steward genehmigt es, und genehmigte Sticker werden mit dem nächsten Website-Update in das Spiel aufgenommen. Nur Stewards sehen dies.'
   raw: Unbearbeitetes Bild (PNG, WebP oder JPEG)
   preview_light: Auf dem Album
   preview_dark: Auf Dunkel

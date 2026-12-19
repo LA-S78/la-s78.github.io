@@ -556,7 +556,7 @@ original picture the sticker was made from, as it was sent), **regular** (what p
 the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
 `images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
 it. A picture listed but missing from the site shows a red warning.
-**New stickers** on Steward Tools (Stewards only) makes a sticker from a player's raw picture.
+**Sticker editor** on Steward Tools (Stewards only; "New stickers" until 2026-12-19) makes a sticker from a player's raw picture.
 Pick the picture and check the two previews (on the album's colour and on dark). If the
 picture has a solid background, the card takes it away (the slider sets how much of the
 background colour goes) and adds a white outline; untick either if the picture already has
@@ -573,6 +573,16 @@ file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_sti
 as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
 is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
 "Tool-made" badge, and the **Tool-made** filter lists them for a second look.
+**Editing a sticker already in the game:** on **Sticker art**, press **Edit** under its name. The
+Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the
+background away and outline it as for a new one, check the previews and press **Send the new
+picture for approval** (**Cancel the edit** to stop). Its name and details don't change. It
+waits in the list with the picture now beside it; once approved, it goes in with the next update
+like new stickers (the same **Download approved** file), and the sticker is then marked
+tool-made. **Undo last edit** (on Sticker art, press twice, once a sticker has been edited) asks
+for the picture before to come back, shown in the list beside today's; it needs approval and an
+update too, and can be pressed again to go back further. The old pictures are kept in
+`images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the

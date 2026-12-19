@@ -43,6 +43,11 @@
 //           separate flag … so we can review tool-made ones for errors later"); written by
 //           _scripts/add_stickers.py; Sticker art shows a badge and a "Tool-made" filter.
 //           Stewards only (the page's list leaves it out for players)
+//   edited  its picture was remade from Steward Tools (owner, 2026-12-19: "an edit button with
+//           an undo for existing stickers"): the edit's time (ms), set with `tool: true` by
+//           _scripts/add_stickers.py, which keeps the picture before as images/lantern/
+//           stickers/old/<id>-<edited>.webp so the edit can be undone; `wasTool` keeps
+//           `tool` through an undo of a sticker that was tool-made before its first edit
 //
 export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 

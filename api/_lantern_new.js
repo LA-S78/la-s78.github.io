@@ -11,6 +11,8 @@
 //   POST type 'lantern_sticker'          a Steward sends one     { meta…, raw, sticker }
 //   POST type 'lantern_sticker_review'   approve or reject       { id, approve }
 //   POST type 'lantern_sticker_remove'   take one off the list   { id }
+//   POST type 'lantern_sticker' + edit    a new picture for a sticker in the game  { edit, sticker }
+//   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
 //   GET  ?new_sticker=list               the list (Stewards)
 //   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
 //   GET  ?new_sticker=approved           the approved queue, for the update (Stewards: the
@@ -19,6 +21,14 @@
 // Store (the lantern's prefix, api/_lantern.js): `new` a set of ids; `new:<id>` a hash:
 // `meta` (JSON), `pid` (the player's in-game ID, optional, private: written to `uids` on
 // approval, never sent anywhere), `raw` and `sticker` (base64 webp).
+//
+// Edits (owner, 2026-12-19: "an edit button with an undo for existing stickers"): a Steward
+// remakes a sticker in the game from its raw picture; the new picture waits for approval as a
+// new one does, under `edit-<id>` (`meta.mode` 'edit'), and the update puts it in, keeping the
+// old picture (images/lantern/stickers/old/<id>-<at>.webp) and marking the sticker `edited:
+// <at>` and `tool: true`. An undo (`undo-<id>`, no pictures) brings the picture before the
+// last edit back, with the next update too. `id` in the list is always the sticker's; `key`
+// is the request's (the sticker's id for a new one).
 
 import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
@@ -86,11 +96,13 @@ function readPicture(dataUrl) {
  */
 async function resave(raw, sticker) {
   const sharp = (await import('sharp')).default;
-  const rawOut = await sharp(raw)
-    .rotate()
-    .resize(RAW_SIDE, RAW_SIDE, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: 90, alphaQuality: 100 })
-    .toBuffer();
+  const rawOut = raw
+    ? await sharp(raw)
+        .rotate()
+        .resize(RAW_SIDE, RAW_SIDE, { fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: 90, alphaQuality: 100 })
+        .toBuffer()
+    : null;
   const trimmed = await sharp(sticker).trim({ threshold: 1 }).toBuffer();
   const stickerOut = await sharp(trimmed)
     .resize(STICKER_SIDE, STICKER_SIDE, { fit: 'inside', withoutEnlargement: true })
@@ -100,10 +112,86 @@ async function resave(raw, sticker) {
   return { rawOut, stickerOut, width: info.width, height: info.height, alpha: info.hasAlpha };
 }
 
-const keyOf = (p, id) => `${p}new:${id}`;
+const keyOf = (p, key) => `${p}new:${key}`;
+/** A request's key: a new sticker's id, or edit-<id> / undo-<id>. */
+export const KEY_RE = /^(?:(?:edit|undo)-)?[a-z0-9]{2,24}$/;
+const inGame = (id) => STICKERS.find((s) => s.id === id) || null;
+
+/**
+ * Puts a request on the list (one at a time for each key): { key } or { error: 'taken' }. An
+ * edit and an undo of the same sticker don't wait together ('pending'): the undo would take
+ * back the edit before.
+ */
+async function queue(meta, fields, env) {
+  const p = lanternPrefix(env);
+  const other = `${meta.mode === 'edit' ? 'undo' : 'edit'}-${meta.id}`;
+  const [otherMeta] = (await store([['HMGET', keyOf(p, other), 'meta']], { env }))[0] || [];
+  if (otherMeta) {
+    try {
+      if (!isAdded(JSON.parse(otherMeta))) return { error: 'pending' };
+    } catch {
+      /* unreadable: ignored */
+    }
+  }
+  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
+  if (Number(added) !== 1) return { error: 'taken' };
+  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
+  // One picture a request: the store takes about 1 MB a request
+  for (const [field, value] of fields)
+    await store([['HSET', keyOf(p, meta.key), field, value]], { env });
+  return { id: meta.id, key: meta.key };
+}
+
+/** A new picture for a sticker in the game, made from its raw: { id, key } or { error }. */
+async function submitEdit(body, { by, now, env }) {
+  const s = inGame(String(body.edit));
+  if (!s) return { error: 'gone' };
+  const sticker = readPicture(body.sticker);
+  if (!sticker) return { error: 'picture' };
+  let pics;
+  try {
+    pics = await resave(null, sticker);
+  } catch {
+    return { error: 'picture' };
+  }
+  if (!pics.alpha) return { error: 'opaque' };
+  const meta = {
+    mode: 'edit',
+    key: `edit-${s.id}`,
+    id: s.id,
+    name: s.name,
+    rarity: s.rarity,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    size: [pics.width, pics.height],
+    of: s.edited || 0,
+  };
+  return queue(meta, [['sticker', pics.stickerOut.toString('base64')]], env);
+}
+
+/** The last edit of a sticker taken back with the next update: { id, key } or { error }. */
+export async function submitUndo(id, { by, now = Date.now(), env = process.env } = {}) {
+  const s = inGame(String(id));
+  if (!s) return { error: 'gone' };
+  if (!s.edited) return { error: 'not_edited' };
+  const meta = {
+    mode: 'undo',
+    key: `undo-${s.id}`,
+    id: s.id,
+    name: s.name,
+    rarity: s.rarity,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    of: s.edited,
+  };
+  return queue(meta, [], env);
+}
 
 /** A Steward sends a new sticker: { id } or { error: code }. */
 export async function submitSticker(body, { by, now = Date.now(), env = process.env } = {}) {
+  if (body?.edit) return submitEdit(body, { by, now, env });
   const { meta, pid, error } = checkMeta(body);
   if (error) return { error };
   const raw = readPicture(body.raw);
@@ -121,6 +209,7 @@ export async function submitSticker(body, { by, now = Date.now(), env = process.
   if (Number(added) !== 1) return { error: 'taken' };
   const full = {
     ...meta,
+    key: meta.id,
     by: clean(by, 40),
     at: now,
     status: 'waiting',
@@ -147,7 +236,7 @@ async function readMetas(env) {
     .map((id, i) => {
       try {
         const meta = JSON.parse(rows[i]?.[0] || 'null');
-        return meta ? { ...meta, hasId: Boolean(rows[i]?.[1]) } : null;
+        return meta ? { key: id, ...meta, hasId: Boolean(rows[i]?.[1]) } : null;
       } catch {
         return null;
       }
@@ -156,15 +245,25 @@ async function readMetas(env) {
     .sort((a, b) => a.at - b.at);
 }
 
+/**
+ * Whether a request is in the game: a new sticker once it's listed, an edit once the sticker
+ * is marked with it, an undo once the sticker no longer is with the edit it took back.
+ */
+const isAdded = (m) => {
+  const s = inGame(m.id);
+  if (m.mode === 'edit') return Boolean(s) && s.edited === m.at;
+  if (m.mode === 'undo') return Boolean(s) && s.edited !== m.of;
+  return Boolean(s);
+};
+
 /** Every sticker sent, oldest first; `added` once it's in the game (never the player's ID). */
 export async function listNew({ env = process.env } = {}) {
-  const ids = new Set(STICKERS.map((s) => s.id));
-  return (await readMetas(env)).map((m) => ({ ...m, added: ids.has(m.id) }));
+  return (await readMetas(env)).map((m) => ({ ...m, added: isAdded(m) }));
 }
 
 /** One of its pictures, as a Buffer (webp), or null. */
 export async function newPicture(id, which, { env = process.env } = {}) {
-  if (!['raw', 'sticker'].includes(which) || !/^[a-z0-9]{2,24}$/.test(String(id))) return null;
+  if (!['raw', 'sticker'].includes(which) || !KEY_RE.test(String(id))) return null;
   const [b64] = await store([['HGET', keyOf(lanternPrefix(env), id), which]], { env });
   return b64 ? Buffer.from(b64, 'base64') : null;
 }
@@ -197,9 +296,10 @@ export async function reviewSticker(id, approve, { by, now = Date.now(), env = p
 /** Takes one off the list; a player's ID written for a sticker never added is taken back. */
 export async function removeSticker(id, { env = process.env } = {}) {
   const p = lanternPrefix(env);
-  const inGame = STICKERS.some((s) => s.id === id);
+  // (An edit's or undo's key isn't a sticker's: no player ID to take back)
+  const keep = inGame(id) || id.includes('-');
   await store(
-    [['DEL', keyOf(p, id)], ['SREM', `${p}new`, id], ...(inGame ? [] : [['HDEL', `${p}uids`, id]])],
+    [['DEL', keyOf(p, id)], ['SREM', `${p}new`, id], ...(keep ? [] : [['HDEL', `${p}uids`, id]])],
     { env },
   );
   return { id, removed: true };
@@ -214,7 +314,7 @@ export async function approvedQueue({ env = process.env } = {}) {
   const ready = (await listNew({ env })).filter((m) => m.status === 'approved' && !m.added);
   if (!ready.length) return [];
   const pics = await store(
-    ready.map((m) => ['HMGET', keyOf(p, m.id), 'raw', 'sticker']),
+    ready.map((m) => ['HMGET', keyOf(p, m.key), 'raw', 'sticker']),
     { env },
   );
   return ready.map((m, i) => {
@@ -255,7 +355,9 @@ export async function handleNewSticker(req, res, { verify, isSteward, env = proc
           ? await reviewSticker(id, Boolean(body.approve), { by, env })
           : body.type === 'lantern_sticker_remove'
             ? await removeSticker(id, { env })
-            : { error: 'unknown' };
+            : body.type === 'lantern_sticker_undo'
+              ? await submitUndo(id, { by, env })
+              : { error: 'unknown' };
     return res.status(out.error ? 400 : 200).json(out);
   } catch (err) {
     console.error('New stickers failed:', err?.message);
