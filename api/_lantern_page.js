@@ -5,7 +5,7 @@
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
 //                                        numbers (place=1: also their place in WLO by XP), and
 //                                        the spark round running now, if any (step S4b)
-//   GET  ?lantern=round                  the spark round alone ({ now, round }: the page asks
+//   GET  ?lantern=round                  the spark round alone ({ now, round, last }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
 //   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
 //   GET  ?lantern=engagement[&days=n][&set=on|off]  Stewards: the engagement tracker's last n
@@ -119,7 +119,14 @@ const shopView = (given, goal, me, now) => ({
 });
 import { getWaitUntil } from './_after_response.js';
 import { refreshPost, sparksAfterStoke } from './_bot_lantern.js';
-import { catchSpark, roundForPage, roundRunning, runRound, startRound } from './_lantern_round.js';
+import {
+  catchSpark,
+  lastRound,
+  roundForPage,
+  roundRunning,
+  runRound,
+  startRound,
+} from './_lantern_round.js';
 import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
 import { engagement, setTracking, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
@@ -268,7 +275,9 @@ export async function lanternPage(req, res, { session, steward }) {
     track(lanternPrefix(), event, { uid, via, ...more }).catch(() => {});
   try {
     if (req.method === 'GET' && req.query?.lantern === 'round') {
-      return res.status(200).json({ now: Date.now(), round: await roundForPage() });
+      // With the last round's end (its stickers), for a page without Ably
+      const [round, last] = await Promise.all([roundForPage(), lastRound()]);
+      return res.status(200).json({ now: Date.now(), round, last });
     }
     if (req.method === 'GET' && req.query?.lantern === 'engagement') {
       // Stewards only: the tracker's last days (js/lantern-engage.js)
