@@ -101,7 +101,7 @@ export const STICKERS = [
   { id: 'zombievalphalk', name: 'ZombieValphalk', player: 'ZombieArch', rank: 'R3', rarity: 'common', image: true },
   { id: 'spudrulez', name: 'Spudrulez', player: 'Spudrulez', rank: 'R3', rarity: 'rare', image: true },
   { id: 'elektron', name: 'Elektron', player: 'ELEKTRON4Arch', rank: 'R3', rarity: 'common', image: true },
-  { id: 'zauldicht', name: 'Zauldicht', player: 'zauldichtArch', rank: 'R3', rarity: 'uncommon', image: true },
+  { id: 'zauldicht', name: 'Zauldicht', player: 'zauldichtArch', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
   { id: 'kleosia', name: 'Kleosia', player: 'KleoGoldenArch', rank: 'R2', rarity: 'common', image: true },
   { id: 'medicus', name: 'Medicus', player: 'Medicus-III', rank: 'R1', rarity: 'common', image: true },
   { id: 'dedmazai', name: 'DedMazai', player: 'DedMazaiArch', rank: 'R3', rarity: 'uncommon', image: true },
