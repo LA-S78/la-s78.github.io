@@ -393,7 +393,7 @@ bot_lantern:
   drop_pct: "🎁 {n}% drop chance"
   title: "Keep the Lantern Lit · [{tag}]"
   status_ready_now: "Ready: stoke now!"
-  status_busy_wait: "Burning: next stoke {when}"
+  status_busy_wait: "Burning: ready {when}"
   updated: "Updated"
   round_last: "🏮 Last spark round: {list}"
   round_last_none: "🏮 Last spark round: no sparks caught"
