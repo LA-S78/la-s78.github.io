@@ -84,6 +84,23 @@
           ? '🌍'
           : `[${s.guest || 'WLO'}]`;
 
+  /**
+   * Edit (and Undo last edit, once edited) under a sticker's name (owner, 2026-12-19: "an
+   * edit button with an undo for existing stickers"): New stickers on the same tab does the
+   * work (`sticker-edit` / `sticker-undo` events). Not where that card isn't (the test Steward).
+   */
+  function editButtons(s) {
+    if (s.achieve || s.image === false) return '';
+    const card = document.getElementById('st-sticker-new');
+    if (!card || card.hidden || !window.StickerNew) return '';
+    return `<span class="sc-edit">
+      <button type="button" class="btn sc-edit-btn" data-edit="${esc(s.id)}" title="${esc(L('edit_hint'))}">${ic('pencil')}<span>${esc(L('edit'))}</span></button>${
+        s.edited
+          ? `<button type="button" class="btn sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button>`
+          : ''
+      }</span>`;
+  }
+
   function mount(el, { ask }) {
     let stickers = null;
     let achievements = [];
@@ -113,7 +130,7 @@
           const icon =
             { complete: 'check', missing: 'cross', needs_shiny: 'sparkles' }[state] || 'warning';
           return `<tr data-id="${esc(s.id)}" class="is-${state}">
-            <th scope="row"><span class="sc-name">${esc(s.name)}</span>${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint'))}">${esc(L('tool_badge'))}</span>` : ''}
+            <th scope="row"><span class="sc-name">${esc(s.name)}</span>${editButtons(s)}${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint'))}">${esc(L('tool_badge'))}</span>` : ''}
               <span class="sc-meta">${esc(groupOf(s))}${s.achieve ? '' : ` · ${esc(L(`rarity_${s.rarity}`))}`}</span></th>
             ${pictures(s)
               .map((p) => `<td>${cell(p, s.name)}</td>`)
@@ -238,6 +255,34 @@
       }
       render();
     }
+
+    // Edit and Undo last edit: handed to New stickers (Undo pressed twice: it can't be taken back
+    // here, only by rejecting it there)
+    el.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-edit], button[data-undo]');
+      if (!btn) return;
+      const s = (stickers || []).find((x) => x.id === (btn.dataset.edit || btn.dataset.undo));
+      if (!s) return;
+      if (btn.dataset.edit) {
+        document.dispatchEvent(
+          new CustomEvent('sticker-edit', {
+            detail: { id: s.id, name: s.name, raw: s.raw !== false },
+          }),
+        );
+        return;
+      }
+      if (!btn.classList.contains('is-sure')) {
+        el.querySelectorAll('.sc-edit-btn.is-sure').forEach((b) => b.classList.remove('is-sure'));
+        btn.classList.add('is-sure');
+        btn.querySelector('span').textContent = L('undo_sure');
+        return;
+      }
+      btn.classList.remove('is-sure');
+      btn.querySelector('span').textContent = L('undo');
+      document.dispatchEvent(
+        new CustomEvent('sticker-undo', { detail: { id: s.id, name: s.name } }),
+      );
+    });
 
     render();
     load();

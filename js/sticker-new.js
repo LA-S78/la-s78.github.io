@@ -173,7 +173,16 @@
   // --- The card ---------------------------------------------------------------------------
 
   function mount(el, { pass }) {
-    const state = { img: null, file: null, made: null, idTouched: false, busy: false, list: [] };
+    // `edit`: { id, name } while a sticker in the game is being remade (owner, 2026-12-19)
+    const state = {
+      img: null,
+      file: null,
+      made: null,
+      idTouched: false,
+      busy: false,
+      list: [],
+      edit: null,
+    };
     const urls = new Map(); // picture urls fetched (object URLs), by "id:file"
     const opt = (v, label, on) =>
       `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(label)}</option>`;
@@ -182,7 +191,11 @@
       <h3>${ic('image')}${esc(L('title'))}</h3>
       <p class="st-help">${esc(L('help'))}</p>
       <form class="sn-form" id="sn-form" novalidate>
-        <label class="sn-field sn-wide"><span>${esc(L('raw'))}</span>
+        <div class="sn-editing sn-wide" id="sn-editing" hidden>
+          <p id="sn-editing-text"></p>
+          <button type="button" class="btn sn-btn" id="sn-edit-cancel">${ic('cross')}<span>${esc(L('edit_cancel'))}</span></button>
+        </div>
+        <label class="sn-field sn-wide sn-meta"><span>${esc(L('raw'))}</span>
           <input type="file" id="sn-file" accept="image/png,image/webp,image/jpeg"></label>
         <div class="sn-make" id="sn-make" hidden>
           <div class="sn-previews">
@@ -221,6 +234,12 @@
       <div class="sn-list" id="sn-list"><p class="st-help">${esc(L('loading'))}</p></div>`;
 
     const $ = (id) => el.querySelector(`#${id}`);
+    // What an edit leaves as it is (the sticker's details, and its raw: remade from the one kept)
+    for (const id of ['sn-name', 'sn-id', 'sn-kind', 'sn-player', 'sn-rank', 'sn-alliance'])
+      $(id).closest('label').classList.add('sn-meta');
+    for (const id of ['sn-server', 'sn-rarity', 'sn-pid'])
+      $(id).closest('label').classList.add('sn-meta');
+    $('sn-kind-note').classList.add('sn-meta');
     const say = (text, tone = '') => {
       const s = $('sn-status');
       s.textContent = text || '';
@@ -237,6 +256,10 @@
     }
 
     function ready() {
+      if (state.edit) {
+        $('sn-send').disabled = !state.made || state.busy;
+        return;
+      }
       const id = $('sn-id').value.trim();
       const ok =
         state.made &&
@@ -289,17 +312,8 @@
       } catch {
         return say(L('bad_type'), 'bad');
       }
-      state.img = img;
       state.file = file;
-      // A background to take away? Then take it away and outline the sticker by default
-      const probe = canvasOf(img.naturalWidth, img.naturalHeight).getContext('2d');
-      probe.drawImage(img, 0, 0);
-      const w = img.naturalWidth;
-      const h = img.naturalHeight;
-      const solid = solidCorners(probe.getImageData(0, 0, w, h).data, w, h);
-      $('sn-bg').checked = solid;
-      $('sn-outline').checked = solid;
-      $('sn-make').hidden = false;
+      useImage(img);
       // A name from the file, if none yet
       if (!$('sn-name').value.trim()) {
         $('sn-name').value = file.name
@@ -309,6 +323,82 @@
         if (!state.idTouched) $('sn-id').value = idOf($('sn-name').value);
       }
       remake();
+    });
+
+    /** A picture to make the sticker from: a background taken away and outlined if it has one. */
+    function useImage(img) {
+      state.img = img;
+      // A background to take away? Then take it away and outline the sticker by default
+      const probe = canvasOf(img.naturalWidth, img.naturalHeight).getContext('2d');
+      probe.drawImage(img, 0, 0);
+      const w = img.naturalWidth;
+      const h = img.naturalHeight;
+      const solid = solidCorners(probe.getImageData(0, 0, w, h).data, w, h);
+      $('sn-bg').checked = solid;
+      $('sn-outline').checked = solid;
+      $('sn-make').hidden = false;
+    }
+
+    /** Back to making new stickers (after an edit is sent or cancelled). */
+    function leaveEdit() {
+      state.edit = null;
+      state.img = state.made = state.file = null;
+      $('sn-form').classList.remove('is-edit');
+      $('sn-editing').hidden = true;
+      $('sn-make').hidden = true;
+      $('sn-send').querySelector('span').textContent = L('send');
+      ready();
+    }
+
+    /**
+     * Edit (Sticker art, owner 2026-12-19): a sticker in the game remade from its raw picture
+     * (its sticker picture if no raw is kept); only the new picture is sent.
+     */
+    async function startEdit({ id, name, raw }) {
+      $('sn-form').reset();
+      state.idTouched = false;
+      showKind();
+      state.edit = { id, name };
+      state.img = state.made = state.file = null;
+      $('sn-form').classList.add('is-edit');
+      $('sn-editing').hidden = false;
+      $('sn-editing-text').textContent = L('editing', { name });
+      $('sn-send').querySelector('span').textContent = L('send_edit');
+      $('sn-make').hidden = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      say(L('edit_loading', { name }));
+      ready();
+      const src = `/images/lantern/stickers/${raw ? 'raw/' : ''}${encodeURIComponent(id)}.webp`;
+      try {
+        const res = await fetch(src, { cache: 'no-store' });
+        if (!res.ok) throw new Error(String(res.status));
+        const img = new Image();
+        img.src = URL.createObjectURL(await res.blob());
+        await img.decode();
+        if (state.edit?.id !== id) return; // another edit started meanwhile
+        useImage(img);
+        say(raw ? '' : L('edit_no_raw', { name }));
+        remake();
+      } catch {
+        if (state.edit?.id === id) say(L('edit_failed', { name }), 'bad');
+      }
+    }
+    $('sn-edit-cancel').addEventListener('click', () => {
+      leaveEdit();
+      say('');
+    });
+    document.addEventListener('sticker-edit', (e) => startEdit(e.detail || {}));
+    // Undo last edit (Sticker art): asked for here, approved below like the rest
+    document.addEventListener('sticker-undo', async (e) => {
+      const { id, name } = e.detail || {};
+      const { ok, json } = await post({ type: 'lantern_sticker_undo', id }).catch(() => ({
+        ok: false,
+        json: {},
+      }));
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!ok) say(errorText(json.error, true), 'bad');
+      else say(L('undo_sent', { name }), 'ok');
+      await load();
     });
     for (const id of ['sn-bg', 'sn-outline']) $(id).addEventListener('change', remake);
     $('sn-tol').addEventListener('change', remake);
@@ -332,23 +422,28 @@
       const json = await res.json().catch(() => ({}));
       return { ok: res.ok, json };
     }
-    const errorText = (code) =>
-      [
-        'name',
-        'id',
-        'taken',
-        'player',
-        'alliance',
-        'server',
-        'pid',
-        'picture',
-        'opaque',
-        'gone',
-        'stewards_only',
-        'login',
-      ].includes(code)
-        ? L(`error_${code}`)
-        : L('error_failed');
+    // (`change`: an edit or undo, where "taken" means one of the sticker's is waiting)
+    const errorText = (code, change = false) =>
+      change && code === 'taken'
+        ? L('error_edit_waiting')
+        : [
+              'pending',
+              'not_edited',
+              'name',
+              'id',
+              'taken',
+              'player',
+              'alliance',
+              'server',
+              'pid',
+              'picture',
+              'opaque',
+              'gone',
+              'stewards_only',
+              'login',
+            ].includes(code)
+          ? L(`error_${code}`)
+          : L('error_failed');
 
     $('sn-form').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -357,6 +452,25 @@
       ready();
       say(L('sending'));
       try {
+        if (state.edit) {
+          const { id, name } = state.edit;
+          const sticker = state.made.canvas.toDataURL('image/png');
+          if (bytesOf(sticker) > MAX_SEND) {
+            say(L('too_big'), 'bad');
+            return;
+          }
+          const { ok, json } = await post({ type: 'lantern_sticker', edit: id, sticker });
+          if (!ok) {
+            say(errorText(json.error, true), 'bad');
+            return;
+          }
+          leaveEdit();
+          $('sn-form').reset();
+          showKind();
+          say(L('sent_edit', { name }), 'ok');
+          await load();
+          return;
+        }
         // The raw as it was sent (a large one: made smaller here; the server re-saves it)
         let raw = await dataUrlOf(state.file);
         if (bytesOf(raw) > MAX_SEND) {
@@ -487,17 +601,33 @@
       box.innerHTML = state.list
         .map((s) => {
           const status = s.added ? 'added' : s.status;
+          // The request's key (a new sticker's id, or edit-<id> / undo-<id>)
+          const key = s.key || s.id;
           const actions =
             status === 'waiting'
-              ? `<button type="button" class="btn sn-btn" data-act="approve" data-id="${esc(s.id)}">${ic('check')}<span>${esc(L('approve'))}</span></button>
-                 <button type="button" class="btn sn-btn" data-act="reject" data-id="${esc(s.id)}">${ic('cross')}<span>${esc(L('reject'))}</span></button>`
-              : `<button type="button" class="btn sn-btn" data-act="remove" data-id="${esc(s.id)}">${ic('trash')}<span>${esc(L(status === 'added' ? 'clear' : 'withdraw'))}</span></button>`;
-          return `<div class="sn-row" data-id="${esc(s.id)}">
-            <a class="sn-thumb" data-file="sticker" data-id="${esc(s.id)}" target="_blank" rel="noopener"><img alt="" data-pic="${esc(s.id)}:sticker"></a>
-            <a class="sn-thumb is-raw" data-file="raw" data-id="${esc(s.id)}" target="_blank" rel="noopener"><img alt="" data-pic="${esc(s.id)}:raw"></a>
+              ? `<button type="button" class="btn sn-btn" data-act="approve" data-id="${esc(key)}">${ic('check')}<span>${esc(L('approve'))}</span></button>
+                 <button type="button" class="btn sn-btn" data-act="reject" data-id="${esc(key)}">${ic('cross')}<span>${esc(L('reject'))}</span></button>`
+              : `<button type="button" class="btn sn-btn" data-act="remove" data-id="${esc(key)}">${ic('trash')}<span>${esc(L(status === 'added' ? 'clear' : 'withdraw'))}</span></button>`;
+          // A sticker in the game's own pictures (an edit: now; an undo: now, and the one coming
+          // back), next to the request's
+          const site = (src, label) =>
+            `<a class="sn-thumb" href="${esc(src)}" target="_blank" rel="noopener" title="${esc(label)}"><img alt="${esc(label)}" src="${esc(src)}"></a>`;
+          const now = `/images/lantern/stickers/${encodeURIComponent(s.id)}.webp`;
+          const thumbs =
+            s.mode === 'edit'
+              ? `<a class="sn-thumb" target="_blank" rel="noopener" title="${esc(L('pic_new'))}"><img alt="${esc(L('pic_new'))}" data-pic="${esc(key)}:sticker"></a>${site(now, L('pic_now'))}`
+              : s.mode === 'undo'
+                ? `${site(`/images/lantern/stickers/old/${encodeURIComponent(s.id)}-${Number(s.of)}.webp`, L('pic_back'))}${site(now, L('pic_now'))}`
+                : `<a class="sn-thumb" target="_blank" rel="noopener"><img alt="" data-pic="${esc(key)}:sticker"></a>
+            <a class="sn-thumb is-raw" target="_blank" rel="noopener"><img alt="" data-pic="${esc(key)}:raw"></a>`;
+          const line = s.mode
+            ? L(`mode_${s.mode}`)
+            : `${who(s)} · ${t(`sticker_check.rarity_${s.rarity}`)}${s.hasId ? ` · ${L('has_id')}` : ''}`;
+          return `<div class="sn-row${s.mode ? ` is-${esc(s.mode)}` : ''}" data-id="${esc(key)}">
+            ${thumbs}
             <div class="sn-what">
               <strong>${esc(s.name)}</strong> <span class="sn-id">${esc(s.id)}</span>
-              <span class="sn-line">${esc(who(s))} · ${esc(t(`sticker_check.rarity_${s.rarity}`))}${s.hasId ? ` · ${esc(L('has_id'))}` : ''}</span>
+              <span class="sn-line">${esc(line)}</span>
               <span class="sn-line">${esc(L('sent_by', { name: s.by, date: when(s.at) }))}${s.approvedBy ? ` · ${esc(L('approved_by', { name: s.approvedBy }))}` : ''}</span>
               <span class="sn-badge is-${status}">${esc(L(`status_${status}`))}</span>
             </div>
@@ -506,7 +636,7 @@
         })
         .join('');
       box.querySelectorAll('img[data-pic]').forEach(async (img) => {
-        const [id, file] = img.dataset.pic.split(':');
+        const [id, file] = img.dataset.pic.split(':'); // (id: the request's key)
         const url = await pictureUrl(id, file);
         if (url) {
           img.src = url;

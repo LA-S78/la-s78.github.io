@@ -157,7 +157,8 @@ export function stickerPicture(site, sticker, shiny = false) {
   const id = encodeURIComponent(s?.id || sticker);
   return shiny && s?.shinyFx
     ? `${site}/images/lantern/stickers/shiny/${id}-shiny.webp`
-    : `${site}/images/lantern/stickers/${id}.webp`;
+    : // An edited sticker's new picture under a new address, so Discord doesn't show the old one
+      `${site}/images/lantern/stickers/${id}.webp${s?.edited ? `?v=${s.edited}` : ''}`;
 }
 
 /**

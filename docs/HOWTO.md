@@ -573,6 +573,16 @@ file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_sti
 as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
 is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
 "Tool-made" badge, and the **Tool-made** filter lists them for a second look.
+**Editing a sticker already in the game:** on **Sticker art**, press **Edit** under its name. The
+New stickers card loads its raw picture (its sticker picture if no raw is kept); take the
+background away and outline it as for a new one, check the previews and press **Send the new
+picture for approval** (**Cancel the edit** to stop). Its name and details don't change. It
+waits in the list with the picture now beside it; once approved, it goes in with the next update
+like new stickers (the same **Download approved** file), and the sticker is then marked
+tool-made. **Undo last edit** (on Sticker art, press twice, once a sticker has been edited) asks
+for the picture before to come back, shown in the list beside today's; it needs approval and an
+update too, and can be pressed again to go back further. The old pictures are kept in
+`images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the

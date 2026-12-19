@@ -204,7 +204,21 @@ async function view(
     // guest from another server (their server and alliance aren't shown); 'extras' for a
     // sticker that isn't a player ("Odds & ends", no rank)
     stickers: stickers.map(
-      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw, alt, tool }) => ({
+      ({
+        id,
+        name,
+        rank,
+        rarity,
+        image,
+        alliance,
+        server,
+        shinyFx,
+        extra,
+        raw,
+        alt,
+        tool,
+        edited,
+      }) => ({
         id,
         name,
         rank,
@@ -215,6 +229,8 @@ async function view(
         ...(raw === false ? { raw: false } : {}),
         // Made by the New stickers card: Stewards only (Sticker art's badge and filter)
         ...(tool && steward ? { tool: true } : {}),
+        // Edited from Steward Tools (its last edit, to undo): Stewards only
+        ...(edited && steward ? { edited } : {}),
         ...(extra
           ? { guest: 'extras' }
           : server
