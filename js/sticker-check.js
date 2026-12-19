@@ -29,7 +29,7 @@
   const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
   const DIR = '/images/lantern/stickers/';
   const ACH_DIR = '/images/lantern/achievements/';
-  const FILTERS = ['all', 'complete', 'needs_raw', 'needs_shiny', 'missing'];
+  const FILTERS = ['all', 'complete', 'needs_raw', 'needs_shiny', 'missing', 'tool'];
   const VIEWS = ['stickers', 'achievements'];
 
   /** The three pictures of a sticker, and whether each should be there. */
@@ -66,7 +66,13 @@
   /** Whether a sticker shows under a filter (a sticker needing both shows under each). */
   const inFilter = (s, f) =>
     f === 'all' ||
-    (f === 'needs_raw' ? needsRaw(s) : f === 'needs_shiny' ? needsShiny(s) : stateOf(s) === f);
+    (f === 'tool'
+      ? Boolean(s.tool)
+      : f === 'needs_raw'
+        ? needsRaw(s)
+        : f === 'needs_shiny'
+          ? needsShiny(s)
+          : stateOf(s) === f);
   const groupOf = (s) =>
     s.achieve
       ? s.earned
@@ -107,7 +113,7 @@
           const icon =
             { complete: 'check', missing: 'cross', needs_shiny: 'sparkles' }[state] || 'warning';
           return `<tr data-id="${esc(s.id)}" class="is-${state}">
-            <th scope="row"><span class="sc-name">${esc(s.name)}</span>
+            <th scope="row"><span class="sc-name">${esc(s.name)}</span>${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint'))}">${esc(L('tool_badge'))}</span>` : ''}
               <span class="sc-meta">${esc(groupOf(s))}${s.achieve ? '' : ` · ${esc(L(`rarity_${s.rarity}`))}`}</span></th>
             ${pictures(s)
               .map((p) => `<td>${cell(p, s.name)}</td>`)

@@ -571,7 +571,8 @@ stickers join the game with the next site update: press **Download approved** ab
 file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_stickers.py
 <file>` writes the pictures and adds the lines). Once that update is live, the list shows them
 as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
-is public until the update.
+is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
+"Tool-made" badge, and the **Tool-made** filter lists them for a second look.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the

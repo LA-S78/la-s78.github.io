@@ -39,6 +39,10 @@
 //   extra   not a player (owner, 2026-12-16): a thing worth keeping (Brick), on a page of its
 //           own, "Odds & ends", after the guests; no player, so no rank, and its rarity is the
 //           file's (there's no might to follow)
+//   tool    made by Steward Tools' New stickers card, not by hand (owner, 2026-12-19: "a
+//           separate flag … so we can review tool-made ones for errors later"); written by
+//           _scripts/add_stickers.py; Sticker art shows a badge and a "Tool-made" filter.
+//           Stewards only (the page's list leaves it out for players)
 //
 export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 

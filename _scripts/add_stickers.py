@@ -9,7 +9,8 @@ each sticker:
 
   - writes its picture, images/lantern/stickers/<id>.webp (made by the card, fitted to 480 px)
   - writes its raw picture, images/lantern/stickers/raw/<id>.webp (as sent, re-saved as webp)
-  - adds its line to STICKERS in api/_lantern_stickers.js, before the list's end
+  - adds its line to STICKERS in api/_lantern_stickers.js, before the list's end, marked
+    `tool: true` (made by the card, so Stewards can find and review them on Sticker art)
 
 After the update is live, the card shows each one as "In the game", and a Steward clears it.
 
@@ -54,6 +55,8 @@ def sticker_line(s):
         parts.append(f"rank: {js_string(s['rank'])}")
     parts.append(f"rarity: {js_string(s['rarity'])}")
     parts.append('image: true')
+    # Made by the card, not by hand (owner, 2026-12-19): shown on Sticker art, to review
+    parts.append('tool: true')
     return '  { ' + ', '.join(parts) + ' },'
 
 
