@@ -87,17 +87,10 @@ import {
   isGuest,
   stickerAlliance,
 } from './_lantern_stickers.js';
-import {
-  catchSpark,
-  clearLastRound,
-  lastRound,
-  roundRunning,
-  runRound,
-  startRound,
-} from './_lantern_round.js';
+import { catchSpark, lastRound, roundRunning, runRound, startRound } from './_lantern_round.js';
 import {
   RARITIES,
-  ROARING,
+  dropChance,
   beaconState,
   whenCold,
   claim,
@@ -132,6 +125,7 @@ import {
   readPlayer,
   saveAvatar,
   readPost,
+  firstRecap,
   readShown,
   readTheme,
   saveTheme,
@@ -168,6 +162,8 @@ const RARITY_ICON = { common: '⬜', uncommon: '🟩', rare: '🟦', epic: '🟪
 // The message's colour says whether to stoke (owner, 2026-12-14, as the tree bot): green
 // ready, orange during the shared cooldown, charcoal when the fire is out
 const READY_COLOR = { ready: 0x3ba55d, busy: 0xf0812a, out: 0x5d6168 };
+/** A chance (0–1) as a percentage, to one decimal at most (20, 12.5). */
+const pctOf = (x) => Math.round(x * 1000) / 10;
 const READY_ICON = { ready: '🟢', busy: '🟠', out: '⚫' };
 
 /** WLO's Discord server: the only one the game runs on. */
@@ -196,16 +192,16 @@ const bar = (fuel) => {
  * when) and any sticker waiting. Players on phones asked to see the countdown and 🔥 together
  * (owner, 2026-12-16); a message's text can't go below its picture, so it's a second embed.
  */
-function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null) {
+function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   const fuel = fuelAt(b, now);
   const state = beaconState(fuel);
   const cold = coldAt(b, now);
   const ready = readiness(b, now);
   const status = [
-    // The clock time as well as "in 12 minutes" (owner, 2026-12-16: the countdown didn't
-    // keep up; Discord doesn't always redraw a relative time, but a clock time never goes stale)
-    // With seconds (14:32:05; owner: "include the seconds"): cooldowns are minutes long
-    `${READY_ICON[ready]} **${say(`bot_lantern.status_${ready === 'busy' ? 'busy_at' : ready}`, { when: ts(b.next), at: ts(b.next, 'T') })}**`,
+    // One short line (owner, 2026-12-19: "🟠 Burning: wait X seconds", "aiming to fit on one
+    // line"): the countdown only, no clock time (added 2026-12-16 as Discord doesn't always
+    // redraw a relative time; the "Updated" footer and the redraws keep it fresh enough)
+    `${READY_ICON[ready]} **${say(`bot_lantern.status_${{ busy: 'busy_wait', ready: 'ready_now', out: 'out_now' }[ready]}`, { when: ts(b.next) })}**`,
   ];
   // Three short lines above the picture (owner, 2026-12-16: the readouts took too much of a
   // phone's screen): the flame and its oil; the level; who stoked last and when it goes cold
@@ -215,7 +211,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
     n: Math.round(fuel),
   });
   const lines = [
-    fuel >= ROARING ? `${head} · ${say('bot_lantern.roaring_drops')}` : head,
+    // The drop chance now (owner, 2026-12-19: "display the current drop rate in %"), the
+    // Trader's favour included: a rewarded stoke's chance, by the oil
+    fuel > 0
+      ? `${head} · ${say('bot_lantern.drop_pct', { n: pctOf(dropChance(fuel) + (hearth.favourUntil > now ? FAVOUR : 0)) })}`
+      : head,
     // The streak: hours kept lit, and the best one (owner, 2026-12-18)
     fuel > 0 && b.litSince
       ? say('bot_lantern.level_lit', {
@@ -240,9 +240,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
       }),
     );
   }
-  // An event (api/_lantern_events.js): what threatens the oil and how to save it, or how it went
+  // An event (api/_lantern_events.js): what threatens the oil and how to save it, while it runs.
+  // How it went is its own message in the channel (owner, 2026-12-19: the status held old
+  // events too long and several piled up), posted when it ends (`postRecaps`)
   const ev = eventView(b, null, now);
-  if (ev) status.push(eventLine(ev));
+  if (ev?.on) status.push(eventLine(ev));
   // The Wandering Trader's favour: the weekly goal reached, drops likelier for a while
   if (hearth.favourUntil > now) {
     status.push(
@@ -251,18 +253,6 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}, last = null)
         when: ts(hearth.favourUntil, 'f'),
       }),
     );
-  }
-  // The last spark round's catches (owner, 2026-12-16), until 🔄 or the next round
-  if (last) {
-    status.push(
-      last.scores?.length
-        ? say('bot_lantern.round_last', {
-            list: last.scores.map((c) => `${c.name} ${c.n}`).join(' · '),
-          })
-        : say('bot_lantern.round_last_none'),
-    );
-    // The stickers found at its end (as an event's)
-    for (const p of last.prizes || []) status.push(giftLine({ ...p, mine: false }));
   }
   return [
     {
@@ -448,7 +438,7 @@ function eventRow(ev) {
 }
 
 /** The game's message for everyone (English, as every shared post). */
-const gameMessage = (b, now, site, theme, hearth, last = null) =>
+const gameMessage = (b, now, site, theme, hearth) =>
   inLocale('en', () => {
     const rows = buttons(b, now);
     // The page (portal/lantern.html, step L2): the beacon larger and the album as a book
@@ -469,7 +459,7 @@ const gameMessage = (b, now, site, theme, hearth, last = null) =>
     });
     const evRow = eventRow(eventView(b, null, now));
     if (evRow) rows.push(evRow);
-    return { embeds: beaconEmbeds(b, now, site, theme, hearth, last), components: rows };
+    return { embeds: beaconEmbeds(b, now, site, theme, hearth), components: rows };
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
@@ -479,21 +469,76 @@ export async function refreshPost(site, env = process.env) {
     if (!post?.channel || !post?.message) return;
     if (await roundRunning({ env })) return; // the round has the message; it restores it
     const now = Date.now();
-    const [{ beacon, hearth }, theme, last] = await Promise.all([
+    const [{ beacon, hearth }, theme] = await Promise.all([
       readBeacon({ env }),
       readTheme({ env, now }),
-      lastRound({ env }),
     ]);
     // (attachments: [] drops a spark round's picture, if one was the last thing shown)
     const res = await sendMessage(
       post.channel,
-      { ...gameMessage(beacon, now, site, theme.id, hearth, last), attachments: [] },
+      { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
       { messageId: post.message },
     );
     if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
     else await saveShown(shownAs(beacon, now, theme.id), { env });
+    await postRecaps(post.channel, beacon, now, env);
   } catch (err) {
     console.error('Lantern: the message could not be edited:', err.message);
+  }
+}
+
+/** A recap in the channel, as English as every shared post, pinging nobody. */
+const recap = (channel, lines) =>
+  sendMessage(channel, {
+    content: lines.filter(Boolean).join('\n'),
+    allowed_mentions: { parse: [] },
+  }).then((r) => {
+    if (!r.ok) console.error('Lantern: the recap was not posted:', r.status);
+  });
+
+/**
+ * An event that has ended gets a lasting message of its own under the game's (owner,
+ * 2026-12-19: "leaving a permanent message in chat when the round ends, so there is something
+ * to reference"): how it went and the stickers helpers found. Once per event (`firstRecap`),
+ * looked up only while an ended one is still told. Errors are logged.
+ */
+async function postRecaps(channel, beacon, now, env = process.env) {
+  try {
+    const ev = eventView(beacon, null, now);
+    if (!ev || ev.on || !(await firstRecap(`ev:${ev.kind}:${ev.at}`, { env }))) return;
+    await recap(
+      channel,
+      inLocale('en', () => [`📜 ${eventLine(ev)}`]),
+    );
+  } catch (err) {
+    console.error('Lantern: the recap was not posted:', err.message);
+  }
+}
+
+/**
+ * A spark round has ended: the game's message restored, then its catches and stickers as a
+ * lasting message (they were on the game's message until 🔄 or the next round). Errors logged.
+ */
+export async function roundOver(site, env = process.env) {
+  await refreshPost(site, env);
+  try {
+    const [post, last] = await Promise.all([readPost({ env }), lastRound({ env })]);
+    if (!post?.channel || !last?.id || !(await firstRecap(`round:${last.id}`, { env }))) return;
+    await recap(
+      post.channel,
+      inLocale('en', () => [
+        `📜 ${
+          last.scores?.length
+            ? say('bot_lantern.round_last', {
+                list: last.scores.map((c) => `${c.name} ${c.n}`).join(' · '),
+              })
+            : say('bot_lantern.round_last_none')
+        }`,
+        ...(last.prizes || []).map((p) => giftLine({ ...p, mine: false })),
+      ]),
+    );
+  } catch (err) {
+    console.error('Lantern: the round recap was not posted:', err.message);
   }
 }
 
@@ -717,8 +762,9 @@ async function doRefresh(ctx, { site }) {
     await afterAnswer(() => refreshPost(site));
     return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
   }
-  await Promise.all([saveShown(shownAs(beacon, now, theme.id)), clearLastRound()]);
-  // 🔄 also takes the last spark round's catches off (owner, 2026-12-16)
+  await saveShown(shownAs(beacon, now, theme.id));
+  // (An event that has ended gets its recap now, if no redraw has posted it yet)
+  if (post?.channel) await afterAnswer(() => postRecaps(post.channel, beacon, now));
   return ctx.res.status(200).json({
     type: InteractionResponseType.UPDATE_MESSAGE,
     data: gameMessage(beacon, now, site, theme.id, hearth),
@@ -2454,7 +2500,7 @@ export async function handleLanternCommand(ctx) {
       const theme = (await readTheme()).id;
       const round = waitUntil ? await startRound({ post, site, theme, force: true }) : null;
       if (!round) return sendEphemeralMessage(res, say('bot_lantern.round_busy'));
-      waitUntil(runRound(round, { restore: () => refreshPost(site) }));
+      waitUntil(runRound(round, { restore: () => roundOver(site) }));
       return sendEphemeralMessage(res, say('bot_lantern.round_started'));
     }
     if (action.startsWith('event-')) {
@@ -2600,7 +2646,7 @@ export async function sparksAfterStoke(site) {
   try {
     const [post, theme] = await Promise.all([readPost(), readTheme()]);
     const round = await startRound({ post, site, theme: theme.id });
-    if (round) await runRound(round, { restore: () => refreshPost(site) });
+    if (round) await runRound(round, { restore: () => roundOver(site) });
   } catch (err) {
     console.error('Spark round:', err.message);
   }
@@ -2641,12 +2687,11 @@ async function postHere(ctx, site) {
 async function postAnew(channel, site, env = process.env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
   const now = Date.now();
-  const [{ beacon, hearth }, theme, last] = await Promise.all([
+  const [{ beacon, hearth }, theme] = await Promise.all([
     readBeacon({ env }),
     readTheme({ env, now }),
-    lastRound({ env }),
   ]);
-  const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth, last));
+  const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth));
   if (!sent.ok) return { ok: false };
   const message = (await sent.json()).id;
   const old = await readPost({ env });

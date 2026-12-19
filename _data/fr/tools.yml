@@ -2166,7 +2166,6 @@ lantern:
   state_steady: Flamme stable
   state_smoldering: Braises ardentes
   state_cold: Cendres froides
-  roaring_drops: Meilleures chances de butin
   oil: "{n}% d'huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}

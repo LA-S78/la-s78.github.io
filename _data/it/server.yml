@@ -365,14 +365,10 @@ bot_lantern:
   level_lit: Livello {level} · acceso {lit} · migliore {best}
   level_cold: Livello 1 alla riaccensione · migliore {best}
   last_cold: "**{name}** ha alimentato {when} · si spegne {cold}"
-  roaring_drops: le migliori probabilità di drop!
   title: Mantieni accesa la Lanterna · [{tag}]
-  status_ready: Pronto per essere alimentato!
-  status_busy_at: 'In fiamme: la prossima alimentazione apre alle {at} ({when}).'
   updated: Aggiornato
   round_last: "🏮 Ultimo round di scintille: {list}"
   round_last_none: "🏮 Ultimo round di scintille: nessuna scintilla catturata"
-  status_out: Il fuoco è spento! Chiunque può riaccenderlo.
   state_roaring: Fiamma ruggente
   state_steady: Fiamma costante
   state_smoldering: Braci ardenti

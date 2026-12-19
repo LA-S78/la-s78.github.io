@@ -2166,7 +2166,6 @@ lantern:
   state_steady: Fiamma costante
   state_smoldering: Braci ardenti
   state_cold: Cenere fredda
-  roaring_drops: Migliori probabilità di drop
   oil: "{n}% olio"
   oil_label: Olio
   burning_for: Brucia da {time}

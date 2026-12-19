@@ -2185,7 +2185,6 @@ lantern:
   state_steady: Рівне полум'я
   state_smoldering: Тліюче вугілля
   state_cold: Холодний попіл
-  roaring_drops: Найкращі шанси випадіння
   oil: "{n}% олії"
   oil_label: Олія
   burning_for: Горить протягом {time}

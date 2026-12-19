@@ -366,14 +366,10 @@ bot_lantern:
   level_lit: Уровень {level} · горит {lit} · рекорд {best}
   level_cold: Уровень 1 после розжига · рекорд {best}
   last_cold: "**{name}** раздул {when} · погаснет {cold}"
-  roaring_drops: лучшие шансы выпадения!
   title: Поддерживай огонь в Фонаре · [{tag}]
-  status_ready: Готов к розжигу!
-  status_busy_at: 'Горит: следующий розжиг доступен в {at} ({when}).'
   updated: Обновлено
   round_last: "🏮 Последний раунд искр: {list}"
   round_last_none: "🏮 Последний раунд искр: искр не поймано"
-  status_out: Огонь погас! Кто угодно может его разжечь.
   state_roaring: Яростное пламя
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли

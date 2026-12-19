@@ -365,14 +365,10 @@ bot_lantern:
   level_lit: Niveau {level} · allumé {lit} · record {best}
   level_cold: Niveau 1 lors du rallumage · record {best}
   last_cold: "**{name}** a alimenté {when} · s'éteint {cold}"
-  roaring_drops: les meilleures probabilités de drop !
   title: Garder la Lanterne allumée · [{tag}]
-  status_ready: Prêt à être alimenté !
-  status_busy_at: 'En combustion : le prochain ravitaillement est à {at} ({when}).'
   updated: Mis à jour
   round_last: "🏮 Dernier round d'étincelles : {list}"
   round_last_none: "🏮 Dernier round d'étincelles : aucune étincelle capturée"
-  status_out: Le feu est éteint ! N'importe qui peut le rallumer.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
   state_smoldering: Braises fumantes

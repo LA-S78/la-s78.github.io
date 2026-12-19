@@ -2185,7 +2185,6 @@ lantern:
   state_steady: Ровное пламя
   state_smoldering: Тлеющие угли
   state_cold: Холодный пепел
-  roaring_drops: Лучшие шансы выпадения
   oil: "{n}% масла"
   oil_label: Масло
   burning_for: Горит {time}

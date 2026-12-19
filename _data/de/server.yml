@@ -365,14 +365,10 @@ bot_lantern:
   level_lit: Level {level} · brennt {lit} · bestes {best}
   level_cold: Level 1 bei Wiederentzündung · bestes {best}
   last_cold: "**{name}** hat nachgelegt {when} · wird kalt {cold}"
-  roaring_drops: die besten Drop-Chancen!
   title: Halte die Laterne an · [{tag}]
-  status_ready: Bereit zum Nachlegen!
-  status_busy_at: 'Brennt: das nächste Nachlegen ist möglich um {at} ({when}).'
   updated: Aktualisiert
   round_last: "🏮 Letzte Funkenrunde: {list}"
   round_last_none: "🏮 Letzte Funkenrunde: keine Funken gefangen"
-  status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
   state_roaring: Tosende Flamme
   state_steady: Stetige Flamme
   state_smoldering: Glimmende Glut

@@ -366,14 +366,10 @@ bot_lantern:
   level_lit: Рівень {level} · запалено {lit} · найкращий {best}
   level_cold: Рівень 1 після повторного запалювання · найкращий {best}
   last_cold: "**{name}** підкинув(ла) паливо {when} · згасає {cold}"
-  roaring_drops: найкращі шанси випадіння!
   title: Підтримуйте вогонь у Ліхтарі · [{tag}]
-  status_ready: Готово до підкидання палива!
-  status_busy_at: 'Горить: наступне підкидання відкриється о {at} ({when}).'
   updated: Оновлено
   round_last: "🏮 Останній раунд іскор: {list}"
   round_last_none: "🏮 Останній раунд іскор: іскор не спіймано"
-  status_out: Вогонь згас! Будь-хто може запалити його знову.
   state_roaring: Яскраве полум'я
   state_steady: Стабільне полум'я
   state_smoldering: Тліюче вугілля

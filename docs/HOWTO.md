@@ -571,7 +571,8 @@ stickers join the game with the next site update: press **Download approved** ab
 file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_stickers.py
 <file>` writes the pictures and adds the lines). Once that update is live, the list shows them
 as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
-is public until the update.
+is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
+"Tool-made" badge, and the **Tool-made** filter lists them for a second look.
 **Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
 players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
 many different players, page opens, stokes, stickers claimed and claims pressed too late, the
@@ -597,8 +598,9 @@ the player's browser to save from there.
 **Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
 round: sparks rise towards five coloured lanterns and players press the matching button to
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
-Once the beacon is back, the round's catches ("🏮 Last spark round: …") stay under it until
-someone presses 🔄 or the next round starts. Stewards can start one with `/fire action:sparks`.
+Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
+found) are posted as a message of their own under it, which stays in the channel. An event's
+outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one with `/fire action:sparks`.
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, with the matching `/fire` choices.
 

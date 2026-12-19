@@ -182,7 +182,14 @@ function tick() {
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
-  $('ln-bonus').hidden = now !== 'roaring';
+  // The drop chance now (owner, 2026-12-19: the percentage, as in Discord), while it burns
+  const chance = b.dropChances?.[now];
+  $('ln-bonus').hidden = !chance;
+  if (chance) {
+    $('ln-bonus-text').textContent = t('drop_pct', {
+      n: Math.round((chance + favourNow()) * 1000) / 10,
+    });
+  }
   drawNext(b, fuel);
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');

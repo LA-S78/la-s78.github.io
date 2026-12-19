@@ -365,14 +365,10 @@ bot_lantern:
   level_lit: Nivel {level} · encendido {lit} · mejor {best}
   level_cold: Nivel 1 al volver a encender · mejor {best}
   last_cold: "**{name}** avivó {when} · se enfría {cold}"
-  roaring_drops: "¡las mejores probabilidades de obtención!"
   title: Mantén la linterna encendida · [{tag}]
-  status_ready: "¡Listo para avivar!"
-  status_busy_at: 'Ardiendo: el siguiente avivado se abre a las {at} ({when}).'
   updated: Actualizado
   round_last: "🏮 Última ronda de chispas: {list}"
   round_last_none: "🏮 Última ronda de chispas: no se atraparon chispas"
-  status_out: "¡El fuego se ha apagado! Cualquiera puede volver a encenderlo."
   state_roaring: Llama rugiente
   state_steady: Llama constante
   state_smoldering: Brasas ardientes

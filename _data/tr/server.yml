@@ -365,14 +365,10 @@ bot_lantern:
   level_lit: Seviye {level} · yandı {lit} · en iyi {best}
   level_cold: Yeniden yakıldığında Seviye 1 · en iyi {best}
   last_cold: "**{name}** körükledi {when} · söndü {cold}"
-  roaring_drops: en iyi düşme şansı!
   title: Feneri Yanık Tut · [{tag}]
-  status_ready: Körüklenmeye hazır!
-  status_busy_at: 'Yanıyor: bir sonraki körükleme {at} ({when}) zamanında açılır.'
   updated: Güncellendi
   round_last: "🏮 Son kıvılcım turu: {list}"
   round_last_none: "🏮 Son kıvılcım turu: hiç kıvılcım yakalanamadı"
-  status_out: Ateş söndü! Herkes yeniden yakabilir.
   state_roaring: Gürleyen alev
   state_steady: Sabit alev
   state_smoldering: Közlenen ateş

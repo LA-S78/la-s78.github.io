@@ -132,9 +132,10 @@ Pick 3 to 5 players, ideally in different time zones.
       Afterwards the beacon and its buttons are back, and everyone who pressed gets one
       private summary (and any Shiny). A stoke now and then starts one by itself (20%, at
       most every 30 minutes). Check on a phone: does the picture change smoothly?
-- [ ] **After a round:** "🏮 Last spark round: Ana 3 · Bo 1" (or "no sparks caught") stays
-      under the beacon through stokes and the 5-minute check; 🔄 takes it off, and the next
-      round replaces it.
+- [ ] **After a round:** a new message "📜 🏮 Last spark round: Ana 3 · Bo 1" (or "no sparks
+      caught", plus any stickers found) appears once under the beacon; the beacon's own status
+      no longer lists it. **After an event** (solved or run out): a "📜 …" message with how it
+      went, once; the status shows only the running event.
 - [ ] **Coins and rerolls:** a stoke's reply says "🪙 +3 (total)" (a relight +4), and the
       round's summary counts 🪙 too; the album's heading shows the total. With a duplicate
       and enough 🪙 (Common 15, Uncommon 25, Rare 40, Epic 60, Relic 100), 🎲 **Reroll** in

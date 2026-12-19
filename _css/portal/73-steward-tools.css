@@ -802,6 +802,17 @@
   font-weight: 600;
 }
 
+.sc-tool {
+  display: inline-block;
+  margin: 0.15rem 0;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
 .sc-meta {
   display: block;
   font-size: 0.75rem;

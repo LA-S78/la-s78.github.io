@@ -125,7 +125,7 @@ const shopView = (given, goal, me, now) => ({
   },
 });
 import { getWaitUntil } from './_after_response.js';
-import { refreshPost, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
+import { refreshPost, roundOver, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
 import {
   catchSpark,
   lastRound,
@@ -204,7 +204,7 @@ async function view(
     // guest from another server (their server and alliance aren't shown); 'extras' for a
     // sticker that isn't a player ("Odds & ends", no rank)
     stickers: stickers.map(
-      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw, alt }) => ({
+      ({ id, name, rank, rarity, image, alliance, server, shinyFx, extra, raw, alt, tool }) => ({
         id,
         name,
         rank,
@@ -213,6 +213,8 @@ async function view(
         ...(shinyFx ? { shinyFx: true } : {}),
         ...(alt ? { alt: true } : {}),
         ...(raw === false ? { raw: false } : {}),
+        // Made by the New stickers card: Stewards only (Sticker art's badge and filter)
+        ...(tool && steward ? { tool: true } : {}),
         ...(extra
           ? { guest: 'extras' }
           : server
@@ -537,7 +539,7 @@ export async function lanternPage(req, res, { session, steward }) {
                 force: true,
               })
             : null;
-        if (round) waitUntil(runRound(round, { restore: () => refreshPost(site) }));
+        if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
       const out = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what)

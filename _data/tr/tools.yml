@@ -2166,7 +2166,6 @@ lantern:
   state_steady: Sabit alev
   state_smoldering: Kor halindeki közler
   state_cold: Soğuk küller
-  roaring_drops: En iyi düşme şansı
   oil: "%{n} yağ"
   oil_label: Yağ
   burning_for: "{time} süredir yanıyor"
