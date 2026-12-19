@@ -56,7 +56,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Sanctuary skins (map game view) | timed job, `/api/dashboard` | `_skins.js` |
 | Registering an alliance's server | `/api/register-alliance`, `/registerbot` | `_registerbot_checks.js`, `_bot_register.js`, `_bot_schema.js` |
 | NAP standings (`/rank`) | `/api/interactions` | `_bot_rank.js`, `_standings.js` |
-| Sign-in and roles | `/api/verify`, the bot | `_tokens.js`, `_bot_roles.js`, `_officer_roles.js`, `_stewards.js` |
+| Sign-in and roles | `/api/verify`, the bot | `_tokens.js`, `_bot_roles.js`, `_officer_roles.js`, `_stewards.js`, `_lantern_testers.js` (the Lantern's testers role: `tester` in the pass) |
 | Translations of server messages | everywhere | `_messages.js`, `_generated_translations.js` (built), `_command_text.js` |
 | Posting to Discord | everywhere | `_discord_send.js`, `_after_response.js` |
 | Test site copy | `/devupdate` | `_bot_devupdate.js`, `_test_copy.js` |
