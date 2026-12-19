@@ -341,9 +341,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    `lantern-title`).
    **Achievements (owner, 2026-12-19):** a sticker for each level title (`ACHIEVEMENTS`,
    `images/lantern/achievements/<id>.webp`), held from its level, on the album's last leaf (the
-   page's `#ln-achieve`, Discord's last spreads); no Shiny, not in the album's count. Five earned
+   page's `#ln-achieve`, Discord's last spreads); no Shiny, not in the album's count. Six earned
    titles have one too (Fire Breather, Arsonist, Ember-Collector, Curator of Cinders, Paragon of
-   the Thousand Flames: `earned`,
+   the Thousand Flames, Kindle-Kin: `earned`,
    held while the title is, `achievementList` in `api/_lantern_titles.js`), shown with how far
    along a player is; Stewards see them all on Sticker art's Achievements switch.
    One with an animated Shiny (Paragon, `shinyFx`) can be made Shiny for 500 coins once held

@@ -463,6 +463,7 @@ bot_lantern:
   achieve_need_kinds: "{n} stickers"
   achieve_need_shinies: "{n} Shinies"
   achieve_need_shinyKinds: "{n} Shiny kinds"
+  achieve_need_given: "{n} given"
   album_extras: "🎲 **Odds & ends**"
   album_achievements: "🏆 **Achievements**"
   album_achieve_locked: "🔒 Level {level}"
