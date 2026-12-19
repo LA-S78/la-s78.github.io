@@ -903,9 +903,9 @@
 .ln-tab-card > .ln-shop-part:first-of-type {
   margin-top: 0;
 }
-.ln-panel-coins {
-  margin: 0 0 6px;
-  text-align: end;
+/* Under a tab's title row, the first part sits as the shop's columns do */
+#ln-app .ln-tab-card > .ln-shop-head + .ln-shop-part {
+  margin-top: 10px;
 }
 .ln-fire-card .ln-facts {
   margin-top: 0;
@@ -1348,6 +1348,12 @@
   color: #3a2614;
   text-align: center;
 }
+/* No message yet: the line takes no room (the pop-up's 15px gap cancelled too), but stays in
+   the page so screen readers still hear a message when one comes */
+.ln-inspect .ln-toast:empty {
+  min-height: 0;
+  margin: -15px 0 0;
+}
 .ln-inspect::backdrop {
   background: rgba(6, 5, 4, 0.7);
 }
@@ -1689,6 +1695,10 @@
 .ln-shop-coins {
   font-weight: 700;
   color: var(--ln-brass);
+}
+/* Kept on the right, also when a long title pushes them onto the next line */
+.ln-shop-head .ln-shop-coins {
+  margin-left: auto;
 }
 .ln-shop-cols {
   display: grid;
@@ -2221,11 +2231,10 @@
   margin-top: 14px;
 }
 .ln-trader-ends {
-  margin-left: auto;
-  font-family: inherit;
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 .ln-trader-cols {
   display: grid;
