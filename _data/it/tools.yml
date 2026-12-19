@@ -2007,58 +2007,59 @@ lantern_engage:
   note: 'Il numero di giocatori è una stima delle persone uniche: non vengono salvati nomi o ID, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ogni postazione. I controlli automatici della pagina non sono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre visibili, quindi sono conteggiati solo su Discord.'
 usage_card:
   title: Utilizzo piano gratuito
-  loading: Caricamento...
-  failed: 'Impossibile caricare i dati di utilizzo: {error}'
-  help: 'Il sito conteggia il proprio utilizzo dei piani gratuiti: comandi di archiviazione Upstash, CPU attiva Vercel e chiamate alle funzioni. Il sito live e il sito di test condividono entrambi, quindi vengono contati entrambi. Ogni server salva i conteggi ogni pochi minuti, quindi le cifre sono leggermente in ritardo e un po'' inferiori; le pagine di Upstash e Vercel sono le uniche che fanno fede.'
+  loading: Caricamento…
+  failed: 'I dati di utilizzo non possono essere caricati: {error}'
+  help: 'Il sito conteggia il proprio utilizzo dei piani gratuiti: i comandi dello store di Upstash e la CPU attiva e le chiamate di funzione di Vercel. Il sito live e quello di test condividono entrambi, quindi vengono contati tutti. Ogni server salva i propri conteggi ogni pochi minuti, perciò i dati sono leggermente in ritardo e un po'' bassi; le pagine di Upstash e Vercel fanno fede.'
   reload: Aggiorna
-  meter_commands: Comandi archiviazione Upstash
+  meter_commands: Comandi store Upstash
   meter_cpuMs: CPU attiva Vercel
-  meter_calls: Chiamate funzioni Vercel
+  meter_calls: Chiamate funzione Vercel
   state_ok: OK
-  state_watch: Monitoraggio
-  state_over: Sopra il limite entro fine mese
-  bar_label: "{used}% utilizzato, {projected}% entro fine mese"
+  state_watch: Monitora
+  state_over: Sopra la soglia a fine mese
+  bar_label: "{used}% utilizzato, {projected}% entro la fine del mese"
   used: "{used} di {limit} ({pct}%)"
-  projected: proiettato {n}
+  projected: previsto {n}
   today: Oggi {n}
   pace: circa {n} al giorno
-  sites: Live {live} · sito test {dev}
-  lined_from: allineato con la cifra reale il {when}
-  flag_passes: "{what}: a questo ritmo il mese si chiude a circa {n}, superando il limite gratuito intorno al {when}."
-  flag_over: "{what}: {n} utilizzati, superato il limite gratuito."
-  not_counted: 'Non conteggiati qui: archiviazione funzioni Vercel, trasferimento dati e richieste CDN (solo Vercel può vederli).'
-  parts_title: Dove è finito l'utilizzo di oggi
-  parts_note: La CPU di una parte è misurata per chiamata, quindi le chiamate eseguite contemporaneamente possono contare parte di essa due volte; il misuratore sopra conta la CPU di ogni server una volta sola.
-  nothing_yet: Niente ancora conteggiato oggi.
+  sites: Live {live} · sito di test {dev}
+  lined_from: allineato con il dato reale il {when}
+  flag_passes: "{what}: a questo ritmo il mese finirà a circa {n}, superando il limite gratuito intorno al {when}."
+  flag_over: "{what}: {n} utilizzato, limite gratuito superato."
+  not_counted: 'Non conteggiati qui: archiviazione funzioni di Vercel, trasferimento dati e richieste CDN (solo Vercel può visualizzarli).'
+  parts_title: Ripartizione dell'utilizzo odierno
+  outside_cpu: 'Oltre alle chiamate: {starts} avviando {n} server (circa {each} ciascuno) · {after} dopo la risposta (immagini, aggiornamenti live, salvataggi) e tra una chiamata e l''altra.'
+  parts_note: La CPU di una parte è misurata per chiamata, quindi le chiamate eseguite contemporaneamente possono conteggiare parte di essa due volte; il contatore sopra conteggia la CPU di ogni server una volta sola.
+  nothing_yet: Ancora nulla conteggiato oggi.
   col_part: Parte del sito
-  col_commands: Comandi archivio
+  col_commands: Comandi store
   col_cpu: CPU
   col_calls: Chiamate
   part_lantern-discord: Lantern in Discord (pulsanti, album, profili, round)
   part_lantern-page: Pagina Lantern (sito web e Attività)
-  part_check: Controllo 5 minuti (promemoria, messaggio Lantern, attività giornaliere)
-  part_board: Bacheca pianificazione e mappa
+  part_check: Controllo ogni 5 minuti (promemoria, messaggio Lantern, attività giornaliere)
+  part_board: Bacheca di pianificazione e mappa
   part_discord: Altri comandi e pulsanti Discord
   part_site: Tutto il resto (pagine, strumenti Steward, accesso)
   days_title: Ultimi 7 giorni
   col_day: Giorno (UTC)
-  day_today: "{day} (ad oggi)"
+  day_today: "{day} (finora)"
   hours: "{h} h {m} min"
   minutes: "{m} min {s} s"
   seconds: "{s} s"
-  line_title: Allinea con le cifre reali
-  line_help: Inserisci ciò che mostrano ora Upstash e Vercel (uno qualsiasi; quelli vuoti mantengono l'ultimo). La scheda aggiunge quindi i propri conteggi da quel punto e indica la differenza. Se il mese di un piano non inizia il primo, indica il suo giorno di inizio.
+  line_title: Allinea con i dati reali
+  line_help: Inserisci ciò che Upstash e Vercel mostrano ora (uno qualsiasi; i campi vuoti mantengono l'ultimo valore). La scheda aggiunge quindi i propri conteggi da quel punto e indica la differenza. Se il mese di un piano non inizia il 1°, indica il giorno di inizio.
   field_commands: Comandi Upstash questo mese
   field_cpu: CPU attiva Vercel (minuti)
-  field_calls: Chiamate funzioni Vercel
+  field_calls: Chiamate funzione Vercel
   field_upstash_day: Il mese Upstash inizia il giorno
   field_vercel_day: Il mese Vercel inizia il giorno
   save: Salva
   saved: Salvato.
   fewer: meno
   more: più
-  apart: "{what}, allineato il {when}: il sito ha conteggiato il {pct}% {dir} rispetto alla cifra reale."
-  apart_late: "{what}, allineato il {when}: il sito ha conteggiato il {pct}% {dir} rispetto alla cifra reale (ha iniziato a contare solo il {since}, quindi questo include ciò che è accaduto prima)."
+  apart: "{what}, allineato il {when}: il sito ha conteggiato il {pct}% in {dir} rispetto al dato reale."
+  apart_late: "{what}, allineato il {when}: il sito ha conteggiato il {pct}% in {dir} rispetto al dato reale (ha iniziato a conteggiare solo il {since}, quindi include ciò che è accaduto prima)."
 board_pings:
   title: Notifiche bacheca pianificazione
   loading: Caricamento...
