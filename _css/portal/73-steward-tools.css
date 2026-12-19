@@ -2,6 +2,92 @@
    The Steward tools page (portal/steward.html; owner request, 2026-11-20)
    ========================================================================== */
 
+/* The tabs (owner, 2026-12-19, as the Lantern page's): one group of tools at a time. A bar of
+   equal buttons, the icon over the name on a narrow screen. */
+.st-tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 0.8rem;
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-dark);
+}
+.st-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.st-tab span:not(.st-tab-dot) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-tab:hover {
+  color: var(--text-main);
+}
+.st-tab[aria-selected='true'] {
+  background: var(--accent-color);
+  color: var(--bg-color);
+  font-weight: 700;
+}
+.st-tab:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+/* Something in the tab waits for a Steward: how many */
+.st-tab-dot {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #f59e0b;
+  color: #1c1208;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.st-tab-dot[hidden] {
+  display: none;
+}
+@media (max-width: 560px) {
+  .st-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.72rem;
+  }
+  .st-tab .ui-ic {
+    width: 18px;
+    height: 18px;
+  }
+  .st-tab-dot {
+    position: absolute;
+    top: 2px;
+    right: 4px;
+  }
+}
+.st-panel[hidden] {
+  display: none;
+}
+.st-panel > #st-roster {
+  margin-top: 0.8rem;
+}
+
 .st-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

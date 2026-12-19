@@ -34,70 +34,87 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
   <div id="st-newtags" class="st-renamed" hidden></div>
   <!-- Alliance IDs step 8: the moves' backups, deleted by a Steward (the tidy-up) -->
   <form id="st-tidy" class="st-link" hidden></form>
-  <!-- Alliance settings: tag, name, swap, pictures, retire (Stewards only; step 7 and 2026-11-23) -->
-  <section id="st-roster" class="st-card" hidden></section>
-
-  <div class="st-grid" id="st-tools" hidden>
-    <!-- Player lookup: live from the game, any player -->
-    <section class="st-card st-lookup">
-      <h3>{% include ui-icon.html name="user" %}{{ "steward.lookup_title" | t }}</h3>
-      <p class="sub-text">{{ "steward.lookup_help" | t }}</p>
-      <form id="st-lookup-form" class="st-lookup-form" autocomplete="off">
-        <input type="search" id="st-q" placeholder="{{ "steward.lookup_placeholder" | t }}" aria-label="{{ "steward.lookup_placeholder" | t }}">
-        <button type="submit" class="btn btn-primary" id="st-go">{{ "steward.lookup_go" | t }}</button>
-      </form>
-      <p class="st-small" id="st-left"></p>
-      <div id="st-matches" class="st-matches"></div>
-      <div id="st-player"></div>
-    </section>
-
-    <!-- Season pauses (js/season-pauses.js): KvK on hold and the King frozen between seasons -->
-    <section class="st-card st-pauses" id="st-pauses"></section>
-    <!-- The Capitol rotation's coming weeks and corrections (js/season-pauses.js) -->
-    <section class="st-card st-pauses" id="st-rotation"></section>
-
-    <!-- Which servers are on Season 2's map (js/map-seasons.js) -->
-    <section class="st-card st-map-seasons" id="st-map-seasons"></section>
-
-    <!-- The planning board's turn pings: the NAP server's planning channel (js/board-pings.js) -->
-    <section class="st-card st-map-seasons" id="st-board-pings"></section>
-
-    <!-- Keep the Lantern Lit's sticker art: raw, regular and Shiny for each (js/sticker-check.js) -->
-    <section class="st-card st-stickers" id="st-stickers"></section>
-
-    <!-- New stickers from a raw picture, approved, then added with the next update (js/sticker-new.js) -->
-    <section class="st-card st-sticker-new" id="st-sticker-new"></section>
-
-    <!-- The site's own use of the free plans: Upstash commands, Vercel CPU and calls (js/usage-card.js) -->
-    <section class="st-card st-stickers" id="st-plan-usage"></section>
-
-    <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
-    <section class="st-card st-stickers" id="st-engage"></section>
-
-    <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
-    <section class="st-card st-migration" id="st-migration"></section>
-
-    <!-- Waiting for a Steward: alliance pictures sent for review -->
-    <section class="st-card">
-      <h3>{% include ui-icon.html name="image" %}{{ "steward.pending_title" | t }}</h3>
-      <div id="st-pending"></div>
-    </section>
-
-    <!-- The Top 4 race this cycle -->
-    <section class="st-card">
-      <h3>{% include ui-icon.html name="crown" %}{{ "steward.race_title" | t }}</h3>
-      <div id="st-race"></div>
-    </section>
-
-    <!-- The tracker's requests used today -->
-    <section class="st-card">
-      <h3>{% include ui-icon.html name="bar_chart" %}{{ "steward.quota_title" | t }}</h3>
-      <p class="sub-text">{{ "steward.quota_help" | t }}</p>
-      <div id="st-quota"></div>
-      <div id="st-usage"></div>
-      <div id="st-skins"></div>
-      <button type="button" class="btn btn-secondary" id="st-quota-btn">{{ "steward.quota_check" | t }}</button>
-    </section>
+  <div class="st-tools" id="st-tools" hidden>
+    <!-- Tabs (owner, 2026-12-19, as the Lantern page's): the tools in groups, one group at a
+         time. The tab chosen is kept on this device; a link can open one (steward.html#stickers). -->
+    <div class="st-tabs" role="tablist" aria-label="{{ 'steward.tabs_label' | t }}">
+      <button type="button" class="st-tab" role="tab" id="st-tab-alliances" data-tab="alliances" aria-controls="st-panel-alliances" aria-selected="false" tabindex="-1">{% include ui-icon.html name="castle" %}<span>{{ "steward.tab_alliances" | t }}</span><span class="st-tab-dot" id="st-dot-alliances" hidden></span></button>
+      <button type="button" class="st-tab" role="tab" id="st-tab-kingdom" data-tab="kingdom" aria-controls="st-panel-kingdom" aria-selected="false" tabindex="-1">{% include ui-icon.html name="crown" %}<span>{{ "steward.tab_kingdom" | t }}</span><span class="st-tab-dot" id="st-dot-kingdom" hidden></span></button>
+      <button type="button" class="st-tab" role="tab" id="st-tab-players" data-tab="players" aria-controls="st-panel-players" aria-selected="false" tabindex="-1">{% include ui-icon.html name="user" %}<span>{{ "steward.tab_players" | t }}</span><span class="st-tab-dot" id="st-dot-players" hidden></span></button>
+      <button type="button" class="st-tab" role="tab" id="st-tab-stickers" data-tab="stickers" aria-controls="st-panel-stickers" aria-selected="false" tabindex="-1">{% include ui-icon.html name="image" %}<span>{{ "steward.tab_stickers" | t }}</span><span class="st-tab-dot" id="st-dot-stickers" hidden></span></button>
+      <button type="button" class="st-tab" role="tab" id="st-tab-site" data-tab="site" aria-controls="st-panel-site" aria-selected="false" tabindex="-1">{% include ui-icon.html name="bar_chart" %}<span>{{ "steward.tab_site" | t }}</span><span class="st-tab-dot" id="st-dot-site" hidden></span></button>
+    </div>
+    <div class="st-panel" role="tabpanel" id="st-panel-alliances" aria-labelledby="st-tab-alliances" hidden>
+    <!-- Alliance settings: tag, name, swap, pictures, retire (Stewards only; step 7 and 2026-11-23) -->
+    <section id="st-roster" class="st-card" hidden></section>
+      <div class="st-grid">
+      <!-- Waiting for a Steward: alliance pictures sent for review -->
+      <section class="st-card">
+        <h3>{% include ui-icon.html name="image" %}{{ "steward.pending_title" | t }}</h3>
+        <div id="st-pending"></div>
+      </section>
+      </div>
+    </div>
+    <div class="st-panel" role="tabpanel" id="st-panel-kingdom" aria-labelledby="st-tab-kingdom" hidden>
+      <div class="st-grid">
+      <!-- Season pauses (js/season-pauses.js): KvK on hold and the King frozen between seasons -->
+      <section class="st-card st-pauses" id="st-pauses"></section>
+      <!-- The Capitol rotation's coming weeks and corrections (js/season-pauses.js) -->
+      <section class="st-card st-pauses" id="st-rotation"></section>
+      <!-- The Top 4 race this cycle -->
+      <section class="st-card">
+        <h3>{% include ui-icon.html name="crown" %}{{ "steward.race_title" | t }}</h3>
+        <div id="st-race"></div>
+      </section>
+      <!-- Which servers are on Season 2's map (js/map-seasons.js) -->
+      <section class="st-card st-map-seasons" id="st-map-seasons"></section>
+      <!-- The planning board's turn pings: the NAP server's planning channel (js/board-pings.js) -->
+      <section class="st-card st-map-seasons" id="st-board-pings"></section>
+      </div>
+    </div>
+    <div class="st-panel" role="tabpanel" id="st-panel-players" aria-labelledby="st-tab-players" hidden>
+      <div class="st-grid">
+      <!-- Player lookup: live from the game, any player -->
+      <section class="st-card st-lookup">
+        <h3>{% include ui-icon.html name="user" %}{{ "steward.lookup_title" | t }}</h3>
+        <p class="sub-text">{{ "steward.lookup_help" | t }}</p>
+        <form id="st-lookup-form" class="st-lookup-form" autocomplete="off">
+          <input type="search" id="st-q" placeholder="{{ "steward.lookup_placeholder" | t }}" aria-label="{{ "steward.lookup_placeholder" | t }}">
+          <button type="submit" class="btn btn-primary" id="st-go">{{ "steward.lookup_go" | t }}</button>
+        </form>
+        <p class="st-small" id="st-left"></p>
+        <div id="st-matches" class="st-matches"></div>
+        <div id="st-player"></div>
+      </section>
+      <!-- The server migration tool (js/migration.js): Applications and Blacklist -->
+      <section class="st-card st-migration" id="st-migration"></section>
+      </div>
+    </div>
+    <div class="st-panel" role="tabpanel" id="st-panel-stickers" aria-labelledby="st-tab-stickers" hidden>
+      <div class="st-grid">
+      <!-- Keep the Lantern Lit's sticker art: raw, regular and Shiny for each (js/sticker-check.js) -->
+      <section class="st-card st-stickers" id="st-stickers"></section>
+      <!-- New stickers from a raw picture, approved, then added with the next update (js/sticker-new.js) -->
+      <section class="st-card st-sticker-new" id="st-sticker-new"></section>
+      <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
+      <section class="st-card st-stickers" id="st-engage"></section>
+      </div>
+    </div>
+    <div class="st-panel" role="tabpanel" id="st-panel-site" aria-labelledby="st-tab-site" hidden>
+      <div class="st-grid">
+      <!-- The site's own use of the free plans: Upstash commands, Vercel CPU and calls (js/usage-card.js) -->
+      <section class="st-card st-stickers" id="st-plan-usage"></section>
+      <!-- The tracker's requests used today -->
+      <section class="st-card">
+        <h3>{% include ui-icon.html name="bar_chart" %}{{ "steward.quota_title" | t }}</h3>
+        <p class="sub-text">{{ "steward.quota_help" | t }}</p>
+        <div id="st-quota"></div>
+        <div id="st-usage"></div>
+        <div id="st-skins"></div>
+        <button type="button" class="btn btn-secondary" id="st-quota-btn">{{ "steward.quota_check" | t }}</button>
+      </section>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -137,6 +154,66 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       $('st-sign-in').hidden = false;
     };
     $('st-sign-in-btn').addEventListener('click', () => window.triggerDiscordLogin?.());
+
+    // The tabs (owner, 2026-12-19): one group of tools at a time, as the Lantern page's. The
+    // link's #tab first, else the one last chosen on this device, else Alliances.
+    const TABS = ['alliances', 'kingdom', 'players', 'stickers', 'site'];
+    const TAB_KEY = 'steward-tab';
+    const storedTab = () => {
+      try {
+        return localStorage.getItem(TAB_KEY) || '';
+      } catch {
+        return '';
+      }
+    };
+    let tab = '';
+    function setTab(id, { focus = false, keep = true } = {}) {
+      if (!TABS.includes(id)) id = 'alliances';
+      tab = id;
+      for (const each of TABS) {
+        const on = each === id;
+        $(`st-tab-${each}`).setAttribute('aria-selected', String(on));
+        $(`st-tab-${each}`).tabIndex = on ? 0 : -1;
+        $(`st-panel-${each}`).hidden = !on;
+      }
+      if (keep) {
+        try {
+          localStorage.setItem(TAB_KEY, id);
+        } catch {
+          // (private windows: the choice lasts this visit)
+        }
+        window.history.replaceState(null, '', `#${id}`);
+      }
+      if (focus) $(`st-tab-${id}`).focus();
+    }
+    const fromHash = () => location.hash.slice(1);
+    setTab(TABS.includes(fromHash()) ? fromHash() : storedTab(), { keep: false });
+    window.addEventListener('hashchange', () => TABS.includes(fromHash()) && setTab(fromHash()));
+    const tabBar = document.querySelector('.st-tabs');
+    tabBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.st-tab');
+      if (btn) setTab(btn.dataset.tab);
+    });
+    // The arrow keys, Home and End move between the tabs (the tabs pattern)
+    tabBar.addEventListener('keydown', (e) => {
+      const at = TABS.indexOf(tab);
+      const to = {
+        ArrowRight: TABS[(at + 1) % TABS.length],
+        ArrowLeft: TABS[(at - 1 + TABS.length) % TABS.length],
+        Home: TABS[0],
+        End: TABS[TABS.length - 1],
+      }[e.key];
+      if (!to) return;
+      e.preventDefault();
+      setTab(to, { focus: true });
+    });
+    // A count on a tab when something in it waits for a Steward (alliance pictures to review)
+    function tabCount(id, n) {
+      const dot = $(`st-dot-${id}`);
+      dot.hidden = !n;
+      dot.textContent = n ? String(n) : '';
+      dot.title = n ? t('steward.tab_waiting', { n }) : '';
+    }
 
     const lang = document.documentElement.lang || undefined;
     const when = (v) =>
@@ -684,6 +761,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       lookups = data.lookups;
       showLeft();
       pending(data.pending || []);
+      tabCount('alliances', (data.pending || []).length);
       race(data.race);
       usage(data.usage);
       skins(data.skins);
