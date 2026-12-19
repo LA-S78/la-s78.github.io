@@ -11,7 +11,10 @@
 // (lantern-pics/burn.…) and served as /lantern-pic/burn.v1.<id>.webp through the same rewrite
 // as the event pictures (api/_lantern_eventpic.js); change VERSION when the drawing changes.
 
-import sharp from 'sharp';
+// sharp is loaded with the first picture, not when the function starts (owner, 2026-12-19,
+// CPU cuts: ~40 ms on every cold start of the Discord function, which imports this file)
+let sharp = null;
+const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
 import { blobToken, fetchPicture, kept, mux } from './_lantern_eventpic.js';
 import { STICKERS } from './_lantern_stickers.js';
@@ -154,6 +157,7 @@ export function burnFrames(px, w, h, { seed = 'x' } = {}) {
 
 /** The animated WebP of a sticker's picture burning. */
 export async function drawBurn(picture, { seed } = {}) {
+  await loadSharp();
   const { data, info } = await sharp(picture)
     .resize(SIDE, SIDE, { fit: 'inside' })
     .ensureAlpha()

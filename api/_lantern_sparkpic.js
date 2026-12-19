@@ -6,7 +6,10 @@
 // A frame is the theme's roaring scene (as the game's message shows it) with an SVG drawn on
 // top by sharp; about a tenth of a second each.
 
-import sharp from 'sharp';
+// sharp is loaded with the first picture, not when the function starts (owner, 2026-12-19,
+// CPU cuts: ~40 ms on every cold start of the Discord function, which imports this file)
+let sharp = null;
+const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { COLS, gridAt } from './_lantern_sparks.js';
 import { postPicture } from './_lantern.js';
 
@@ -90,6 +93,7 @@ export function overlaySvg(seed, step, { steps, gone } = {}) {
 // The scenes, fetched once per instance (they're the site's own pictures)
 const scenes = new Map();
 async function scene(site, theme) {
+  await loadSharp();
   const path = postPicture(theme, 'roaring');
   const key = `${site}${path}`;
   if (!scenes.has(key)) {
@@ -123,6 +127,7 @@ async function scene(site, theme) {
  */
 const lit = new Map();
 async function litScene(site, theme) {
+  await loadSharp();
   const key = `${site}|${theme}`;
   if (!lit.has(key)) {
     const lamps = await Promise.all(
@@ -152,6 +157,7 @@ async function litScene(site, theme) {
 
 /** A frame as WebP: the scene with the lanterns and the sparks at a step. */
 export async function drawSparkFrame({ site, theme, seed, step, steps, gone }) {
+  await loadSharp();
   const base = await litScene(site, theme);
   return sharp(base)
     .composite([{ input: Buffer.from(overlaySvg(seed, step, { steps, gone })) }])

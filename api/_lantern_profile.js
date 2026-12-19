@@ -97,11 +97,7 @@ const ICONS = {
 export async function profileImage({ player, name, avatarUrl, place, site, say }) {
   // Their frame (api/_lantern_looks.js): around the picture, its hole the picture's rim
   const framePath = wornPicture(player, 'frame');
-  const [banner, face, frame] = await Promise.all([
-    picture(site, '/images/lantern/banner.webp', 1600),
-    avatar(avatarUrl),
-    framePath ? picture(site, framePath, 512) : null,
-  ]);
+  const [base, face] = await Promise.all([cardBase(site, framePath), avatar(avatarUrl)]);
   const p = player;
   const share = p.need ? Math.min(1, Math.max(0, p.into / p.need)) : 0;
   const bar = { x: 24, y: 282, w: 952, h: 46 };
@@ -132,24 +128,15 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
     ? say('bot_lantern.profile_place', { place: place.place, of: place.of })
     : say('bot_lantern.profile_unplaced');
 
+  // Over the card's fixed layer (cardBase: the card, banner, the bar's track and their frame)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
     <clipPath id="faceClip"><circle cx="242" cy="440" r="76"/></clipPath>
     <linearGradient id="ember" x1="0" x2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#e2711d"/></linearGradient>
-    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
   </defs>
-  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="30" fill="#f4e8cc" stroke="#5c3e1e" stroke-width="6"/>
-  <g clip-path="url(#bannerClip)">
-    ${banner ? `<image href="${banner}" x="24" y="24" width="952" height="238" preserveAspectRatio="xMidYMid slice"/>` : '<rect x="24" y="24" width="952" height="238" fill="#1e2233"/>'}
-    <rect x="24" y="24" width="952" height="238" fill="url(#fade)"/>
-  </g>
-  <rect x="24" y="24" width="952" height="238" rx="18" fill="none" stroke="#5c3e1e" stroke-opacity="0.6" stroke-width="2"/>
-  <rect x="${bar.x}" y="${bar.y}" width="${bar.w}" height="${bar.h}" rx="${bar.h / 2}" fill="#dccaa1"/>
   <rect x="${bar.x}" y="${bar.y}" width="${fill}" height="${bar.h}" rx="${bar.h / 2}" fill="url(#ember)"/>
   <text x="${bar.x + 26}" y="${bar.y + 32}" font-size="26" font-weight="700" fill="${INK}">${esc(say('bot_lantern.profile_level', { level: p.level }))}</text>
   <text x="${bar.x + bar.w - 26}" y="${bar.y + 32}" font-size="24" font-weight="700" fill="${INK}" text-anchor="end">${esc(say('bot_lantern.profile_xp', { into: p.into, need: p.need }))}</text>
-  ${frame ? `<image href="${frame}" x="${242 - FRAME / 2}" y="${440 - FRAME / 2}" width="${FRAME}" height="${FRAME}"/>` : ''}
   <circle cx="242" cy="440" r="82" fill="#b8975a"/>
   ${
     face
@@ -162,17 +149,65 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
   ${stats}
   ${lines(standing, rowsTop + rows.length * rowH)}
 </svg>`;
-  const drawn = new Resvg(svg, {
-    fitTo: { mode: 'width', value: 1100 },
-    background: 'rgba(0,0,0,0)',
-    font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
-  }).render();
+  const drawn = render(svg);
   // Its pixels as they are (no PNG in between), and WebP at effort 0: a fraction of the CPU
   // for a slightly bigger file (owner, 2026-12-18: Vercel's CPU allowance)
   const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
   return {
-    webp: await sharp(Buffer.from(drawn.pixels), { raw })
+    webp: await sharp(base.data, { raw: base.info })
+      .composite([{ input: Buffer.from(drawn.pixels), raw }])
       .webp({ quality: 88, effort: 0 })
       .toBuffer(),
   };
+}
+
+const render = (svg) =>
+  new Resvg(svg, {
+    fitTo: { mode: 'width', value: 1100 },
+    background: 'rgba(0,0,0,0)',
+    font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
+  }).render();
+
+// The card's fixed layer, drawn once per server for each frame (owner, 2026-12-19, CPU cuts:
+// resvg decoded the 1600 px banner on every card): the card, the banner, the level bar's track
+// and the frame around the picture, as raw pixels; a failure isn't kept
+const bases = new Map();
+function cardBase(site, framePath) {
+  const key = `${site}|${framePath || ''}`;
+  if (!bases.has(key)) {
+    const job = (async () => {
+      const [banner, frame] = await Promise.all([
+        picture(site, '/images/lantern/banner.webp', 1600),
+        framePath ? picture(site, framePath, 512) : null,
+      ]);
+      const drawn =
+        render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="30" fill="#f4e8cc" stroke="#5c3e1e" stroke-width="6"/>
+  <g clip-path="url(#bannerClip)">
+    ${banner ? `<image href="${banner}" x="24" y="24" width="952" height="238" preserveAspectRatio="xMidYMid slice"/>` : '<rect x="24" y="24" width="952" height="238" fill="#1e2233"/>'}
+    <rect x="24" y="24" width="952" height="238" fill="url(#fade)"/>
+  </g>
+  <rect x="24" y="24" width="952" height="238" rx="18" fill="none" stroke="#5c3e1e" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="24" y="282" width="952" height="46" rx="23" fill="#dccaa1"/>
+  ${frame ? `<image href="${frame}" x="${242 - FRAME / 2}" y="${440 - FRAME / 2}" width="${FRAME}" height="${FRAME}"/>` : ''}
+</svg>`);
+      const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
+      // Unpremultiplied once, so each card only lays its words on top
+      const out = await sharp(Buffer.from(drawn.pixels), { raw })
+        .raw()
+        .toBuffer({ resolveWithObject: true });
+      // Without the banner (unreadable for now): drawn, but not kept
+      if (!banner) bases.delete(key);
+      return out;
+    })().catch((err) => {
+      bases.delete(key);
+      throw err;
+    });
+    bases.set(key, job);
+  }
+  return bases.get(key);
 }

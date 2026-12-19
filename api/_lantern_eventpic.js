@@ -15,7 +15,10 @@
 // sharp 0.33 can't write an animation from frames it drew, so each frame is encoded as a
 // still WebP and the frames are put together here (mux(): the WebP container's ANMF chunks).
 
-import sharp from 'sharp';
+// sharp is loaded with the first picture, not when the function starts (owner, 2026-12-19,
+// CPU cuts: ~40 ms on every cold start of the Discord function, which imports this file)
+let sharp = null;
+const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
@@ -238,6 +241,7 @@ function rain(w, h, loops) {
 
 /** A puff of steam at moment g of its rise (0 → 1): bigger and higher, fading in then out. */
 async function puff(steam, g, { width, x, bottom }) {
+  await loadSharp();
   const scale = 0.55 + 0.45 * g;
   const op = g < 0.35 ? (g / 0.35) * 0.75 : 0.75 * (1 - (g - 0.35) / 0.65);
   const pw = Math.max(4, Math.round(width * scale));
@@ -269,6 +273,7 @@ export async function drawEventPicture(
   art,
   { classic = false, quality = 60, blur = 1 } = {},
 ) {
+  await loadSharp();
   const meta = await sharp(base, { animated: true }).metadata();
   const w = meta.width;
   const h = meta.pageHeight || meta.height;

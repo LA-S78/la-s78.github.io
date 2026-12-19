@@ -9,7 +9,6 @@
 //   stats/days/<day>.json        → test/stats/days/<day>.json   (the last DAYS_COPIED days)
 //   alliance-images/live/<file>  → test/alliance-images/live/<file>   (approved pictures in use)
 
-import * as blobApi from '@vercel/blob';
 import { isTestDeployment, readGist } from './_gist.js';
 import { readImages } from './_alliance_images.js';
 
@@ -57,7 +56,9 @@ async function inBatches(items, size, fn) {
  * Copies the Stats files and the alliance pictures in use into test/. Returns
  * { stats, days, pictures, failed } (counts; failed: paths not copied).
  */
-export async function copyLiveBlobsToTest({ now = Date.now(), blob = blobApi, gist = null } = {}) {
+export async function copyLiveBlobsToTest({ now = Date.now(), blob = null, gist = null } = {}) {
+  // '@vercel/blob' loaded only now (~150 ms of CPU; the Discord function imports this file)
+  blob ||= await import('@vercel/blob');
   if (isTestDeployment()) throw new Error('This runs on the live site only.');
   const token = blobToken();
   if (!token) throw new Error('No Blob store on this deployment.');

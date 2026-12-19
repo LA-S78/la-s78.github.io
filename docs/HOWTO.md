@@ -658,6 +658,7 @@ Rules:
 - **Work that's done once a day or once a check** belongs in the 5-minute check (`api/calendar.js`), not in players' buttons.
 - **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.
 - **Read related things as one key.** A hash read whole (`HGETALL`) is one command however many fields it holds, so keep what's always read together in one hash, not several (the spark round's catches: ~95 commands a round as five hashes, 17 as one).
+- **Start-up is CPU too.** Load heavy libraries (`@vercel/blob`, sharp, resvg) inside the function that needs them (`await import(...)`), not at the top of a file that every call loads.
 - **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
 - If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
 
