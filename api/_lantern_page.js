@@ -68,7 +68,7 @@ import {
   unlockAlt,
   showAlt,
   stoke,
-  revealDrop,
+  followDrop,
   readDropHold,
   saveDropHold,
   testAllowed,
@@ -144,7 +144,7 @@ import {
   pushConfig,
   pushKeyInfo,
 } from './_board_push.js';
-import { engagement, setTracking, track, viaOf } from './_lantern_engage.js';
+import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 import {
   TRADER_COST,
@@ -290,13 +290,14 @@ const siteOf = (req) =>
  */
 async function refreshDiscord(
   req,
-  { sparks = false, winners = null, presser = '', dropped = false } = {},
+  { sparks = false, winners = null, presser = '', drop = null } = {},
 ) {
   const site = siteOf(req);
   const waitUntil = getWaitUntil();
   const edit = refreshPost(site).catch(() => null);
   // A sticker that fell: told to the other open pages once Discord has the message
-  const shown = dropped ? revealDrop({ edit }) : null;
+  // (drop: { drop, from, held }; its timing logged too, followDrop)
+  const shown = drop?.drop ? followDrop({ edit, ...drop }) : null;
   if (waitUntil) {
     waitUntil(
       Promise.all([
@@ -343,9 +344,10 @@ export async function lanternPage(req, res, { session, steward }) {
         await setTracking(lanternPrefix(), req.query.set === 'on');
       // &hold=on|off: the sticker-timing balance (revealDrop), to compare with and without
       if (['on', 'off'].includes(req.query?.hold)) await saveDropHold(req.query.hold === 'on');
-      const [out, dropHold] = await Promise.all([
+      const [out, dropHold, drops] = await Promise.all([
         engagement({ prefix: lanternPrefix(), days: req.query?.days }),
         readDropHold(),
+        readDropLog(lanternPrefix()), // the drop timing log (owner, 2026-12-20)
       ]);
       // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
       return res.status(200).json({
@@ -354,6 +356,7 @@ export async function lanternPage(req, res, { session, steward }) {
         push: Boolean(pushConfig()),
         pushKey: pushKeyInfo(),
         dropHold,
+        drops,
       });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
@@ -398,7 +401,10 @@ export async function lanternPage(req, res, { session, steward }) {
         return answer({ result: { wait: out.wait, until: out.until }, notice });
       }
       await count('stoke');
-      await refreshDiscord(req, { sparks: true, dropped: out.held });
+      await refreshDiscord(req, {
+        sparks: true,
+        drop: out.dropped ? { drop: out.beacon?.drop, from: via, held: out.held } : null,
+      });
       const { beacon: _b, daily, held: _h, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)
       const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
@@ -432,7 +438,9 @@ export async function lanternPage(req, res, { session, steward }) {
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name, avatar, tab });
-      await (out.gone ? count('late') : count('claim', { ms: out.after }));
+      await (out.gone
+        ? count('late', { dropAt: out.lastClaim?.dropAt })
+        : count('claim', { ms: out.after, dropAt: out.dropAt }));
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime });
       const result = out.gone

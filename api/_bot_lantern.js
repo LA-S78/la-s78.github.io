@@ -121,7 +121,7 @@ import {
   renamedTitle,
   readBeacon,
   wildDrop,
-  revealDrop,
+  followDrop,
   lanternPrefix,
   readPlayer,
   saveAvatar,
@@ -590,8 +590,10 @@ export async function checkLanternPost({
         console.error('Lantern: the wild drop failed:', err.message);
         return null;
       });
-  // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
-  const reveal = (edit = null) => (fell?.held ? revealDrop({ env, edit }) : null);
+  // A sticker that fell: told to the open pages once Discord has the message (revealDrop),
+  // and its timing logged (followDrop)
+  const reveal = (edit = null) =>
+    fell?.drop ? followDrop({ env, edit, drop: fell.drop, from: 'wild', held: fell.held }) : null;
   const post = await readPost({ env });
   if (!post?.channel || !post?.message) {
     await reveal();
@@ -819,7 +821,9 @@ async function doStoke(ctx, { uid, name, site }) {
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
   const waitUntil = getWaitUntil();
   const edit = refreshPost(site);
-  const shown = out.held ? revealDrop({ edit }) : null;
+  const shown = out.dropped
+    ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held })
+    : null;
   if (waitUntil) {
     waitUntil(
       Promise.all([
@@ -928,7 +932,9 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
 
 async function doClaim(ctx, { uid, name, site }) {
   const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction) });
-  await (out.gone ? count(uid, 'late') : count(uid, 'claim', { ms: out.after }));
+  await (out.gone
+    ? count(uid, 'late', { dropAt: out.lastClaim?.dropAt })
+    : count(uid, 'claim', { ms: out.after, dropAt: out.dropAt }));
   const text = claimNotice(out, { time: discordTime }).join('\n');
   if (out.gone) return sendEphemeralMessage(ctx.res, text);
   const { sticker, shiny, spare } = out;
