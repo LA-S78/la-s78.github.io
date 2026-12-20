@@ -142,6 +142,26 @@ async function handler(req, res) {
     }
   }
 
+  // The 1-minute Lantern check (api/_bot_lantern.js checkLanternShown): its own cron-job.org
+  // job, the same secret; only the game's message, nothing else of the 5-minute check's
+  if (req.method === 'POST' && req.body?.action === 'check-lantern') {
+    setPart('lantern-check');
+    if (!process.env.REMINDER_SECRET) {
+      return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
+    }
+    if (!fromReminderSchedule(req)) return res.status(401).json({ error: 'Not allowed.' });
+    try {
+      const { checkLanternShown } = await import('./_bot_lantern.js');
+      const { siteOrigin } = await import('./_bot_calendar.js');
+      return res
+        .status(200)
+        .json({ lantern: await checkLanternShown({ site: siteOrigin(req.headers?.host) }) });
+    } catch (err) {
+      console.error('Lantern check failed:', err);
+      return res.status(500).json({ error: err.message || 'Lantern check failed.' });
+    }
+  }
+
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }

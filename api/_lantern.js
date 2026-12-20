@@ -1626,8 +1626,39 @@ export function seasonTheme(now = Date.now()) {
 /** The theme now: { id, mode } (mode 'auto' follows the dates, else a Steward's choice). */
 export async function readTheme({ env = process.env, now = Date.now() } = {}) {
   const [raw] = await store([['GET', keys(env).theme]], { env });
+  return themeOf(raw, now);
+}
+
+/** A stored theme choice as { id, mode }: 'auto' (nothing stored) follows the dates. */
+function themeOf(raw, now) {
   const mode = THEMES.includes(raw) ? raw : 'auto';
   return { id: mode === 'auto' ? seasonTheme(now) : mode, mode };
+}
+
+/**
+ * What the 1-minute check needs, in one store request (owner, 2026-12-20): where the message
+ * is, the beacon, what the message last showed, the theme, and whether a spark round has the
+ * message (api/_lantern_round.js's lock).
+ */
+export async function readForCheck({ env = process.env, now = Date.now() } = {}) {
+  const k = keys(env);
+  const [post, raw, shown, theme, lock] = await store(
+    [
+      ['GET', k.post],
+      ['GET', k.beacon],
+      ['GET', k.shown],
+      ['GET', k.theme],
+      ['GET', `${lanternPrefix(env)}spark-lock`],
+    ],
+    { env },
+  );
+  return {
+    post: parse(post),
+    beacon: { ...newBeacon(), ...(parse(raw) || {}) },
+    shown: shown || null,
+    theme: themeOf(theme, now),
+    round: Boolean(lock),
+  };
 }
 
 /** A Steward's choice ('auto' goes back to the dates). */

@@ -29,7 +29,15 @@ import { getWaitUntil } from './_after_response.js';
 /** The free plans' monthly limits. */
 export const LIMITS = { commands: 500000, cpuMs: 4 * 3600 * 1000, calls: 1000000 };
 /** The parts of the site, in the card's order. */
-export const PARTS = ['lantern-discord', 'lantern-page', 'check', 'board', 'discord', 'site'];
+export const PARTS = [
+  'lantern-discord',
+  'lantern-page',
+  'check',
+  'lantern-check',
+  'board',
+  'discord',
+  'site',
+];
 const FLUSH_MS = 5 * 60 * 1000;
 const KEEP_S = 70 * 24 * 3600;
 const DAY_MS = 24 * 3600 * 1000;

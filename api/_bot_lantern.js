@@ -127,6 +127,7 @@ import {
   readPost,
   firstRecap,
   readShown,
+  readForCheck,
   readTheme,
   saveTheme,
   THEME_MODES,
@@ -463,12 +464,11 @@ const gameMessage = (b, now, site, theme, hearth) =>
   });
 
 /** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
-export async function refreshPost(site, env = process.env) {
+export async function refreshPost(site, env = process.env, now = Date.now()) {
   try {
     const post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
     if (await roundRunning({ env })) return; // the round has the message; it restores it
-    const now = Date.now();
     const [{ beacon, hearth }, theme] = await Promise.all([
       readBeacon({ env }),
       readTheme({ env, now }),
@@ -609,6 +609,26 @@ export async function checkLanternPost({
   const moved = !dryRun && fell?.event ? await bumpPost(site, env) : false;
   if (!dryRun && !fell?.event) await refreshPost(site, env);
   return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
+}
+
+/**
+ * The 1-minute check (owner, 2026-12-20: "refreshing the game's stoke timer and state more
+ * often … doesn't re-run a ton of unnecessary functions every minute"): POST /api/calendar
+ * `check-lantern`, its own cron-job.org job. One store request; the message is edited only when
+ * what it shows has changed (the cooldown ended: green again; the fire went out; an event ended),
+ * so the colour lags a minute at most, not five. No rolls (a wild sticker, an event: the
+ * 5-minute check's, so the odds are unchanged), no Gist, nothing else of the 5-minute check's;
+ * its redraw every 5 minutes still keeps the message's times fresh.
+ */
+export async function checkLanternShown({ site, env = process.env, now = Date.now() } = {}) {
+  if (!lanternReady()) return { skipped: 'no store' };
+  const { post, beacon, shown, theme, round } = await readForCheck({ env, now });
+  if (!post?.channel || !post?.message) return { skipped: 'no message' };
+  if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
+  const nowShown = shownAs(beacon, now, theme.id);
+  if (nowShown === shown) return { shown };
+  await refreshPost(site, env, now);
+  return { shown: nowShown, was: shown, edited: true };
 }
 
 /** Runs the message's update after the answer where Vercel allows it, else before. */
