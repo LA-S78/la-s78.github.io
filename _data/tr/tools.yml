@@ -1993,20 +1993,24 @@ sticker_new:
   error_not_edited: Bu çıkartma düzenlenmemiş, dolayısıyla geri alınacak bir şey yok.
 lantern_engage:
   title: Fener etkileşimi
-  loading: Yükleniyor...
+  loading: Yükleniyor…
   failed: 'Etkileşim verileri yüklenemedi: {error}'
-  help: Oyuncuların web sitesinde, Discord Aktivitesinde ve Discord'un kendisinde Feneri Yak etkinliğinde neler yaptığı. Bu takipçi eklendiğinden beri sayılmaktadır ve {days} gün boyunca saklanır.
+  help: Oyuncuların web sitesinde, Discord Aktivitesinde ve Discord'un kendisinde Feneri Yak etkinliğinde yaptıkları. Bu takipçi eklendiğinden beri sayılır ve {days} gün boyunca tutulur.
   range: Dönem
   range_days: Son {n} gün
   reload: Yenile
-  state_on: 'Sayılıyor: oyuncuların yaptıkları şu an sayılıyor.'
-  state_off: 'Duraklatıldı: hiçbir şey sayılmıyor. Daha önce sayılanlar burada kalmaya devam eder.'
+  state_on: 'Sayılıyor: oyuncuların yaptıkları şu anda sayılıyor.'
+  state_off: 'Duraklatıldı: hiçbir şey sayılmıyor. Daha önce sayılanlar burada kalır.'
   pause: Duraklat
   resume: Saymaya devam et
-  push_on: 'Canlı güncellemeler: açık. Sayfalar, hamleleri ve çıkartmaları gerçekleştiği anda görür.'
-  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir bir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar yalnızca her 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
-  push_key: 'Kullanılan anahtar: {name} (Ably panelindeki, API Anahtarları altındaki adı). Ably bunu reddederse, Vercel günlükleri "Push (" ifadesinden sonra nedenini söyler.'
-  push_key_odd: 'Gizli anahtarı tırnak işareti veya boşluk içeriyor; bir Ably anahtarında bunlar asla olmaz: Vercel''e tekrar yapıştırın.'
+  push_on: 'Canlı güncellemeler: açık. Sayfalar vuruşları ve çıkartmaları gerçekleştiği anda görür.'
+  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir bir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece her 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
+  hold_on: 'Çıkartma zamanlaması: açık. Bir çıkartma web sitesinde ancak Discord''da da olduğunda görünür (yaklaşık 0,1 saniye sonra), böylece hiçbir taraf onu ilk görmez.'
+  hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma web sitesinde düşer düşmez görünür, Discord''da olduğundan biraz önce.'
+  hold_turn_off: Kapat
+  hold_turn_on: Aç
+  push_key: 'Kullanılan anahtar: {name} (Ably kontrol panelinde, API Anahtarları altında). Ably reddederse, Vercel günlükleri "Push (" ifadesinden sonra nedenini belirtir.'
+  push_key_odd: 'Gizli anahtar tırnak işaretleri veya boşluklar içeriyor, oysa Ably anahtarlarında bunlar olmaz: Vercel''e tekrar yapıştırın.'
   players_all: Farklı oyuncular, son {n} gün
   via_web: Web sitesi
   via_activity: Aktivite
@@ -2014,20 +2018,20 @@ lantern_engage:
   actions_title: Oyuncuların yaptıkları
   col_action: Eylem
   event_open: Sayfayı açtı
-  event_stoke: Hamleler (Stoke)
+  event_stoke: Körükleme
   event_claim: Alınan çıkartmalar
-  event_late: Alım butonuna çok geç basıldı
-  event_claim_time: Ortalama alım süresi
+  event_late: Geç basılan alma
+  event_claim_time: Ortalama alma süresi
   event_catch: Yakalanan kıvılcımlar
   event_album: Albüm veya profil açıldı
-  event_reroll: Yeniden çevirmeler
-  event_burn: Yakmalar
+  event_reroll: Yeniden zar atma
+  event_burn: Yakılanlar
   event_merge: Birleştirmeler
   event_alt: Alternatif sanat
   event_shop: Mağaza açıldı
   event_give: Ocağa verilen hediyeler
   event_buy: Satın alınan güçlendiriciler
-  event_share: Albümler veya profiller paylaşıldı
+  event_share: Paylaşılan albümler veya profiller
   event_stats: Liderlik tabloları açıldı
   event_refresh: Mesaj yenilendi
   event_event: Yardım edilen etkinlikler (kalkanlar, aramalar)
@@ -2035,10 +2039,10 @@ lantern_engage:
   minutes: "{n} dk"
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz hiçbir şey sayılmadı.
-  days_title: Günlük oyuncu sayıları
+  days_title: Günlük oyuncular
   col_day: Gün (UTC)
   col_players: Oyuncular
-  note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: kimlik veya isim tutulmaz, sadece sayılar tutulur. İki farklı yerde oynayan bir oyuncu, "Oyuncular" kısmında bir kez, her bir yer için ise ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan, bunlar sadece Discord''da sayılır.'
+  note: 'Oyuncu sayıları, kaç farklı kişinin oynadığının tahminidir: kimlik veya isim tutulmaz, sadece sayılar tutulur. İki yer kullanan bir oyuncu "Oyuncular" kısmında bir kez ve her yerde ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan sadece Discord''da sayılırlar.'
 usage_card:
   title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
