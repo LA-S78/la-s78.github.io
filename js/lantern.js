@@ -576,14 +576,18 @@ function drawShop() {
 }
 
 /** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
-/** The event (a gale, an oil thief, a caravan or damp wood): what to do, or how it went. */
+/**
+ * The event (a gale, an oil thief, a caravan or damp wood) while it runs: what to do. Once it
+ * has ended, the box goes and its outcome is told once under the Stoke button (as Discord's
+ * 📜 message, owner 2026-12-20), so finished events don't pile up.
+ */
 function drawEvent() {
   const box = $('ln-event');
   const ev = state.data.beacon.event;
-  tellMyGift(ev);
-  box.hidden = !ev;
+  tellEnded(ev);
   drawEventArt(ev);
-  if (!ev) return;
+  box.hidden = !ev?.on;
+  if (!ev?.on) return void ($('ln-event-acts').innerHTML = '');
   box.dataset.on = String(ev.on);
   box.dataset.kind = ev.kind;
   const acts = $('ln-event-acts');
@@ -592,104 +596,108 @@ function drawEvent() {
     `<button type="button" class="btn ${cls} ln-ev-btn" data-ev="${ev2}">${label}</button>`;
   if (ev.kind === 'caravan') {
     $('ln-event-title').textContent = t('caravan_title');
-    $('ln-event-text').textContent = ev.on
-      ? [
-          t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
-          ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
-        ]
-          .filter(Boolean)
-          .join(' ')
-      : ev.result === 'solved'
-        ? t('caravan_bought', { oil: ev.oil, names: ev.names.join(', ') })
-        : t(ev.names.length ? 'caravan_left' : 'caravan_left_none');
-    acts.innerHTML = ev.on
-      ? btn(
-          'chip',
-          'btn-primary',
-          `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
-        )
-      : '';
+    $('ln-event-text').textContent = [
+      t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
+      ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    acts.innerHTML = btn(
+      'chip',
+      'btn-primary',
+      `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+    );
   } else if (ev.kind === 'damp') {
     $('ln-event-title').textContent = t('damp_title');
-    $('ln-event-text').textContent = ev.on
-      ? ev.mine
-        ? t('damp_mine', { have: ev.have, need: ev.need })
-        : t('damp_text', { have: ev.have, need: ev.need, cost: ev.cost, when: until })
-      : ev.kindling
-        ? t('damp_kindled', { name: ev.kindling })
-        : ev.result === 'solved'
-          ? t('damp_dried', { names: ev.names.join(', ') })
-          : t('damp_passed');
-    acts.innerHTML = ev.on
-      ? (ev.mine
-          ? ''
-          : btn('dry', 'btn-primary', `🪵 ${esc(t('damp_btn'))} (${ev.have}/${ev.need})`)) +
-        btn(
-          'kindling',
-          'btn-secondary',
-          `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
-        )
-      : '';
+    $('ln-event-text').textContent = ev.mine
+      ? t('damp_mine', { have: ev.have, need: ev.need })
+      : t('damp_text', { have: ev.have, need: ev.need, cost: ev.cost, when: until });
+    acts.innerHTML =
+      (ev.mine
+        ? ''
+        : btn('dry', 'btn-primary', `🪵 ${esc(t('damp_btn'))} (${ev.have}/${ev.need})`)) +
+      btn(
+        'kindling',
+        'btn-secondary',
+        `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
+      );
   } else if (ev.kind === 'gale') {
     $('ln-event-title').textContent = t('gale_title');
-    $('ln-event-text').textContent = ev.on
-      ? ev.mine
-        ? t('gale_mine', { have: ev.have, need: ev.need })
-        : t('gale_text', { have: ev.have, need: ev.need, when: until })
-      : ev.result === 'solved'
-        ? t('gale_calmed', { names: ev.names.join(', ') })
-        : t('gale_passed');
-    acts.innerHTML =
-      ev.on && !ev.mine
-        ? `<button type="button" class="btn btn-primary ln-ev-btn" data-ev="shield">🛡️ ${esc(t('gale_btn'))} (${ev.have}/${ev.need})</button>`
-        : '';
+    $('ln-event-text').textContent = ev.mine
+      ? t('gale_mine', { have: ev.have, need: ev.need })
+      : t('gale_text', { have: ev.have, need: ev.need, when: until });
+    acts.innerHTML = !ev.mine
+      ? `<button type="button" class="btn btn-primary ln-ev-btn" data-ev="shield">🛡️ ${esc(t('gale_btn'))} (${ev.have}/${ev.need})</button>`
+      : '';
   } else {
     $('ln-event-title').textContent = t('thief_title');
-    $('ln-event-text').textContent = ev.on
-      ? ev.mySearch
-        ? t('thief_mine')
-        : t('thief_text', { n: ev.perMinute, when: until })
-      : ev.caught
-        ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
-        : t('thief_escaped');
-    acts.innerHTML =
-      ev.on && !ev.mySearch
-        ? Array.from(
-            { length: ev.spots },
-            (_, i) =>
-              `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
-          ).join('')
-        : '';
-  }
-  // Solved: the stickers helpers found (as on Discord's message)
-  for (const g of ev.on ? [] : ev.gifts || []) {
-    const s = state.data.stickers.find((x) => x.id === g.sticker);
-    $('ln-event-text').textContent += ` ${t(g.mine ? 'event_gift_mine' : 'event_gift', {
-      name: g.name,
-      sticker: s?.name || g.sticker,
-      rarity: rarityName(g.rarity),
-    })}`;
+    $('ln-event-text').textContent = ev.mySearch
+      ? t('thief_mine')
+      : t('thief_text', { n: ev.perMinute, when: until });
+    acts.innerHTML = !ev.mySearch
+      ? Array.from(
+          { length: ev.spots },
+          (_, i) =>
+            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+        ).join('')
+      : '';
   }
 }
 
+/** How an ended event went, a line each: the outcome, then the stickers helpers found. */
+function eventOutcome(ev) {
+  const names = (ev.names || []).join(', ');
+  const solved = ev.result === 'solved';
+  const line =
+    ev.kind === 'caravan'
+      ? solved
+        ? t('caravan_bought', { oil: ev.oil, names })
+        : t(ev.names.length ? 'caravan_left' : 'caravan_left_none')
+      : ev.kind === 'damp'
+        ? ev.kindling
+          ? t('damp_kindled', { name: ev.kindling })
+          : solved
+            ? t('damp_dried', { names })
+            : t('damp_passed')
+        : ev.kind === 'gale'
+          ? solved
+            ? t('gale_calmed', { names })
+            : t('gale_passed')
+          : ev.caught
+            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+            : t('thief_escaped');
+  const gifts = (ev.gifts || []).map((g) => {
+    const s = state.data.stickers.find((x) => x.id === g.sticker);
+    return t(g.mine ? 'event_gift_mine' : 'event_gift', {
+      name: g.name,
+      sticker: s?.name || g.sticker,
+      rarity: rarityName(g.rarity),
+    });
+  });
+  return [`📜 ${line}`, ...gifts];
+}
+
+/** An ended event is told this long after its end to a page that didn't see it run. */
+const ENDED_TELL_MS = 5 * 60 * 1000;
+
 /**
- * An event this page saw running, solved by someone else, gave this player a sticker: told
- * under the Stoke button with its picture, once (their own press tells them itself).
+ * An event has ended: its outcome told once under the Stoke button, with the player's own
+ * sticker's picture if a helper's gift was theirs. Told if this page saw it run or it ended
+ * a moment ago (not an old one on opening the page); a press that ended it tells it itself.
  */
-function tellMyGift(ev) {
+function tellEnded(ev) {
   if (ev?.on) state.evRunning = ev.at;
-  if (!ev || ev.on || state.evRunning !== ev.at || state.toldGift === ev.at) return;
+  if (!ev || ev.on || state.toldEnd === ev.at) return;
+  state.toldEnd = ev.at;
+  if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
   const g = (ev.gifts || []).find((x) => x.mine);
-  if (!g) return;
-  state.toldGift = ev.at;
-  const s = state.data.stickers.find((x) => x.id === g.sticker);
+  if (g && state.toldGift !== ev.at) markNew(g.sticker);
   tell(
-    [t('event_gift_mine', { sticker: s?.name || g.sticker, rarity: rarityName(g.rarity) })],
-    'ok',
+    eventOutcome(ev),
+    ev.result === 'solved' ? 'ok' : '',
     'ln-toast',
-    [{ id: g.sticker }],
+    g ? [{ id: g.sticker }] : [],
   );
-  markNew(g.sticker);
 }
 
 const EVENT_ART = '/images/lantern/events/';
@@ -743,6 +751,7 @@ async function helpEvent(btn) {
     if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
     const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
+    if (!state.data.beacon.event?.on) state.toldEnd = state.data.beacon.event?.at;
     tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '', 'ln-toast', [
       r.gift?.mine && { id: r.gift.sticker },
     ]);
@@ -1717,6 +1726,8 @@ async function test(btn) {
     } else if (what === 'sparks') {
       say([t(r.started ? 'test_sparks_started' : 'test_sparks_busy')], r.started ? 'ok' : 'bad');
       if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
+    } else if (what === 'end' && json.beacon.event && !json.beacon.event.on) {
+      // (the ending's own notice says how it went)
     } else say([t('test_done')], 'ok');
   } catch {
     say([t('failed')], 'bad');
