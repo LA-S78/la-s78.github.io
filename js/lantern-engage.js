@@ -43,6 +43,53 @@
     return s < 90 ? L('seconds', { n: Math.round(s) }) : L('minutes', { n: Math.round(s / 60) });
   }
 
+  /** Milliseconds after the sticker fell ('—' when not known). */
+  const after = (ms) => (Number.isFinite(ms) ? L('ms', { n: num(ms) }) : '—');
+  const FROMS = {
+    web: 'via_web',
+    activity: 'via_activity',
+    discord: 'via_discord',
+    wild: 'from_wild',
+  };
+  const clock = (at) => new Date(at).toISOString().slice(11, 19);
+
+  /** The drop timing log (owner, 2026-12-20): claims won on each side, timing on and off. */
+  function dropSums(drops) {
+    return [true, false]
+      .map((held) => {
+        const list = drops.filter((d) => d.held === held);
+        if (!list.length) return '';
+        const won = Object.fromEntries(
+          VIAS.map((v) => [v, list.filter((d) => d.win === v).length]),
+        );
+        const edits = list.map((d) => d.edit).filter(Number.isFinite);
+        const avg = edits.length
+          ? Math.round(edits.reduce((a, b) => a + b, 0) / edits.length)
+          : null;
+        return `<li>${esc(
+          L(held ? 'drops_sum_on' : 'drops_sum_off', {
+            n: list.length,
+            web: won.web,
+            activity: won.activity,
+            discord: won.discord,
+            edit: after(avg),
+          }),
+        )}</li>`;
+      })
+      .join('');
+  }
+
+  function dropRows(drops) {
+    return drops
+      .map((d) => {
+        const late = VIAS.filter((v) => d.late?.[v])
+          .map((v) => `${L(`via_${v}`)} ${d.late[v]}`)
+          .join(', ');
+        return `<tr><th scope="row">${esc(clock(d.at))}</th><td>${esc(d.from ? L(FROMS[d.from] || 'from_wild') : '—')}</td><td>${esc(L(d.held ? 'timing_on' : 'timing_off'))}</td><td class="le-n">${esc(d.editFailed ? L('edit_failed') : after(d.edit))}</td><td class="le-n">${esc(after(d.told))}</td><td>${esc(d.win ? `${L(`via_${d.win}`)} (${span(d.winMs)})` : L('won_none'))}</td><td>${esc(late || '—')}</td></tr>`;
+      })
+      .join('');
+  }
+
   /** The range's totals: { '<via>:<event>': n } summed over the days. */
   function totals(days) {
     const sum = {};
@@ -144,6 +191,19 @@
               .join('')}</tbody>
           </table>
         </div>
+        <h4 class="le-h">${esc(L('drops_title'))}</h4>
+        <p class="st-small">${esc(L('drops_help'))}</p>
+        ${
+          data.drops?.length
+            ? `<ul class="st-small le-drop-sums">${dropSums(data.drops)}</ul>
+        <div class="sc-scroll le-scroll">
+          <table class="sc-table le-table le-drops">
+            <thead><tr><th scope="col">${esc(L('col_fell'))}</th><th scope="col">${esc(L('col_from'))}</th><th scope="col">${esc(L('col_timing'))}</th><th scope="col" class="le-n">${esc(L('col_edit'))}</th><th scope="col" class="le-n">${esc(L('col_told'))}</th><th scope="col">${esc(L('col_won'))}</th><th scope="col">${esc(L('col_late'))}</th></tr></thead>
+            <tbody>${dropRows(data.drops)}</tbody>
+          </table>
+        </div>`
+            : `<p class="st-small">${esc(L('drops_none'))}</p>`
+        }
         <p class="st-small">${esc(L('note'))}</p>`;
       el.querySelectorAll('.le-range').forEach((b) =>
         b.addEventListener('click', () => {

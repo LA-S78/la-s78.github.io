@@ -612,7 +612,11 @@ names are kept; each day's figures are dropped after 31 days. To stop it, ask Cl
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
 holds a sticker that just fell back from the website until Discord has it too (about 0.1 s
 after Discord accepts the game message's edit), so neither side sees it first; turn it off to
-compare, and the website sees a sticker as soon as it falls, as before.
+compare, and the website sees a sticker as soon as it falls, as before. Under the figures, the
+**Sticker timing log** lists the last 50 stickers that fell while counting was on: where, with
+the timing on or off, how long Discord took to update the game message, when the website was
+told, where it was claimed and which side pressed too late, with a line per setting adding up
+who won. To compare, leave counting on for a while with the timing on, then a while with it off.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark

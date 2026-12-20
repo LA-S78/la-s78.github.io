@@ -38,7 +38,10 @@ module PrecacheList
     # The Steward image review page (every language's copy): it only works online anyway.
     %r{\A(?:/[a-z]{2})?/review-image\.html\z},
     # The Discord Activity's menu (every language's copy): only opened inside Discord
-    %r{\A(?:/[a-z]{2})?/activity\.html\z}
+    %r{\A(?:/[a-z]{2})?/activity\.html\z},
+    # Steward Tools (2026-12-20, 1.2 MB in 8 languages): Stewards only, and everything on it is
+    # live data behind a sign-in, so a saved copy can't be used offline
+    %r{\A(?:/[a-z]{2})?/steward\.html\z}
   ].freeze
 
   def self.run(dest_path)

@@ -24,6 +24,16 @@
 // Each event reads that switch first, from the store's one-minute memory (api/_map_session.js),
 // so a paused tracker costs almost nothing; a pause or resume reaches other servers within a
 // minute. What was counted stays readable while paused.
+//
+// The drop timing log (owner, 2026-12-20: to tune the sticker timing, api/_lantern.js
+// revealDrop), kept while the tracker counts, for 7 days:
+//   <prefix>drops            list of the last 50 stickers' fall times (ms), newest first
+//   <prefix>drop:<at>        hash: from (web, activity, discord, wild), held ('1' or '0': the
+//                            sticker timing switch), rarity, shiny, edit (ms after it fell that
+//                            Discord's game message was updated; 'x' failed), told (ms after it
+//                            fell that open pages heard of it), win (where it was claimed: a
+//                            via), win_ms, late:<via> (claims pressed too late there)
+// 4 store commands a sticker, once its timing is known; 2 a claim; 2 a late press.
 
 import { createHash } from 'node:crypto';
 import { store } from './_map_session.js';
@@ -97,6 +107,108 @@ export function engageCmds(prefix, { uid, via, event, ms, now = Date.now() }) {
   return cmds;
 }
 
+export const DROP_LOG_N = 50;
+const DROP_KEEP_S = 7 * 24 * 3600;
+export const dropKey = (prefix, at) => `${prefix}drop:${at}`;
+export const dropsKey = (prefix) => `${prefix}drops`;
+const FROMS = [...VIAS, 'wild'];
+
+/** A claim's or late press's line in the drop log (none without the sticker's fall time). */
+function dropClaimCmds(prefix, { event, via, ms, dropAt }) {
+  if (!/^\d{10,15}$/.test(String(dropAt ?? ''))) return [];
+  const k = dropKey(prefix, dropAt);
+  if (event === 'late')
+    return [
+      ['HINCRBY', k, `late:${via}`, 1],
+      ['EXPIRE', k, DROP_KEEP_S],
+    ];
+  if (event !== 'claim') return [];
+  const won = ['HSET', k, 'win', via];
+  if (Number.isFinite(ms) && ms >= 0) won.push('win_ms', Math.round(ms));
+  return [won, ['EXPIRE', k, DROP_KEEP_S]];
+}
+
+/**
+ * A sticker that fell, in the drop log while the tracker counts: written once `edit` (Discord's
+ * game message being updated, or null when there's none) and `told` (resolving to when the open
+ * pages heard of it; null: with the stoke itself) have settled. Never fails the game.
+ */
+export async function logDrop(
+  prefix,
+  { drop, from, held, edit = null, told = null },
+  { env = process.env } = {},
+) {
+  try {
+    const at = Number(drop?.at);
+    if (!Number.isFinite(at) || !FROMS.includes(from)) return;
+    const [edited, toldAt] = await Promise.all([
+      edit
+        ? Promise.resolve(edit).then(
+            () => Date.now(),
+            () => 'x',
+          )
+        : null,
+      told ? Promise.resolve(told).catch(() => null) : null,
+    ]);
+    if (!(await isTracking(prefix, { env }))) return;
+    const k = dropKey(prefix, at);
+    const fields = [
+      'from',
+      from,
+      'held',
+      held ? '1' : '0',
+      'rarity',
+      drop.rarity || '',
+      'shiny',
+      drop.shiny ? '1' : '0',
+    ];
+    if (edited != null) fields.push('edit', edited === 'x' ? 'x' : Math.max(0, edited - at));
+    fields.push('told', held && Number.isFinite(toldAt) ? Math.max(0, toldAt - at) : 0);
+    await store(
+      [
+        ['HSET', k, ...fields],
+        ['EXPIRE', k, DROP_KEEP_S],
+        ['LPUSH', dropsKey(prefix), String(at)],
+        ['LTRIM', dropsKey(prefix), 0, DROP_LOG_N - 1],
+      ],
+      { env },
+    );
+  } catch (err) {
+    console.warn('Drop log:', err.message);
+  }
+}
+
+/** The last stickers, newest first: [{ at, from, held, rarity, shiny, edit, told, win, … }]. */
+export async function readDropLog(prefix, { env = process.env } = {}) {
+  const [ats] = await store([['LRANGE', dropsKey(prefix), 0, DROP_LOG_N - 1]], { env });
+  const list = [...new Set((ats || []).map(String))];
+  if (!list.length) return [];
+  const rows = await store(
+    list.map((at) => ['HGETALL', dropKey(prefix, at)]),
+    { env },
+  );
+  const num = (v) => (v == null || v === '' || v === 'x' ? null : Number(v));
+  return list.map((at, i) => {
+    const raw = rows[i];
+    const h = Array.isArray(raw)
+      ? Object.fromEntries(raw.flatMap((v, j) => (j % 2 ? [] : [[v, raw[j + 1]]])))
+      : raw || {};
+    return {
+      at: Number(at),
+      from: h.from || '',
+      held: h.held === '1',
+      rarity: h.rarity || '',
+      shiny: h.shiny === '1',
+      edit: num(h.edit),
+      editFailed: h.edit === 'x',
+      told: num(h.told),
+      win: h.win || '',
+      winMs: num(h.win_ms),
+      late: Object.fromEntries(VIAS.map((v) => [v, Number(h[`late:${v}`]) || 0])),
+    };
+  });
+}
+
 /** The tracker's switch: counting only while it's "1" (paused when missing). */
 export const switchKey = (prefix) => `${prefix}eng-on`;
 
@@ -121,7 +233,9 @@ export async function track(prefix, event, { env = process.env, ...rest } = {}) 
   // Built only once it's known to be counting, so the expiries it sends are really sent
   const job = isTracking(prefix, { env })
     .then((on) => {
-      const cmds = on ? engageCmds(prefix, { event, ...rest }) : [];
+      const cmds = on
+        ? [...engageCmds(prefix, { event, ...rest }), ...dropClaimCmds(prefix, { event, ...rest })]
+        : [];
       return cmds.length ? store(cmds, { env }) : null;
     })
     .catch((err) => console.warn('Engagement:', err.message));

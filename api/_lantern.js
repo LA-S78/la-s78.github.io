@@ -74,6 +74,7 @@ import { STICKERS } from './_lantern_stickers.js';
 import { memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
+import { logDrop } from './_lantern_engage.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
   BELLOWS_STEP,
@@ -403,6 +404,7 @@ export function applyClaim(b0, { now, name, uid = null }) {
         name,
         ...(uid ? { uid: String(uid) } : {}),
         sticker: drop.sticker,
+        dropAt: drop.at, // the drop timing log: a late press's sticker
         shiny: drop.shiny,
         at: now,
       },
@@ -1353,10 +1355,23 @@ export async function revealDrop({ env = process.env, edit = null } = {}) {
       wait(DROP_REVEAL_MAX_MS),
     ]);
     const { beacon } = await readBeacon({ env });
-    await announceBeacon(beacon, { env, now: Date.now() });
+    const told = Date.now();
+    await announceBeacon(beacon, { env, now: told });
+    return told; // for the drop timing log
   } catch (err) {
     console.error('Lantern: the sticker was not told to the pages:', err.message);
+    return null;
   }
+}
+
+/**
+ * After a sticker fell (`drop`, from: web, activity, discord or wild): told to the pages once
+ * Discord has it if `held` (revealDrop), and put in the drop timing log while the engagement
+ * tracker counts (api/_lantern_engage.js logDrop). `edit`: Discord's game message being updated.
+ */
+export async function followDrop({ env = process.env, edit = null, drop, from, held }) {
+  const told = held ? revealDrop({ env, edit }) : null;
+  await Promise.all([told, logDrop(lanternPrefix(env), { drop, from, held, edit, told }, { env })]);
 }
 
 /**
@@ -1688,6 +1703,7 @@ export async function claim({
       achieved,
       // How long after it fell (the engagement tracker's time to claim)
       after: out.drop.at ? Math.max(0, now - out.drop.at) : null,
+      dropAt: out.drop.at || null, // the drop timing log
       xp,
       xpTotal: Number(xpTotal),
       boost,
