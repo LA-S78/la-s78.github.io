@@ -1992,25 +1992,25 @@ sticker_new:
   error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
   error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
 lantern_engage:
-  title: Participación en el Farol
-  loading: Cargando…
-  failed: 'Las cifras de participación no pudieron cargarse: {error}'
-  help: Lo que los jugadores hacen en Mantén el Farol Encendido, en el sitio web, en la Actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y conservado durante {days} días.
+  title: Participación en la linterna
+  loading: Cargando...
+  failed: 'No se pudieron cargar las cifras de participación: {error}'
+  help: Lo que hacen los jugadores en Keep the Lantern Lit, en el sitio web, en la actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y se guarda durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
   reload: Actualizar
-  state_on: 'Contando: lo que hacen los jugadores se está contando ahora.'
-  state_off: 'Pausado: no se está contando nada. Lo que se contó anteriormente permanece aquí.'
+  state_on: 'Contando: se está contando lo que hacen los jugadores ahora.'
+  state_off: 'Pausado: no se está contando nada. Lo que se contó antes permanece aquí.'
   pause: Pausar
-  resume: Reanudar conteo
-  push_on: 'Actualizaciones en directo: activadas. Las páginas ven los stokes y las pegatinas al momento.'
-  push_off: 'Actualizaciones en directo: desactivadas. No hay clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y las pegatinas se ven con retraso.'
-  hold_on: 'Temporización de pegatinas: activada. Una pegatina se muestra en el sitio web solo una vez que Discord también la tiene (aproximadamente 0,1 s después), para que ningún lado la vea primero.'
-  hold_off: 'Temporización de pegatinas: desactivada. Una pegatina se muestra en el sitio web tan pronto como cae, un poco antes de que Discord la tenga.'
+  resume: Reanudar el conteo
+  push_on: 'Actualizaciones en vivo: activadas. Las páginas ven los stokes y las pegatinas en tiempo real.'
+  push_off: 'Actualizaciones en vivo: desactivadas. No hay ninguna clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y ven las pegatinas con retraso.'
+  hold_on: 'Temporización de pegatinas: activada. Una pegatina aparece en el sitio web solo una vez que Discord también la tiene (aprox. 0.1 s después), para que ninguno de los dos lados la vea primero.'
+  hold_off: 'Temporización de pegatinas: desactivada. Una pegatina aparece en el sitio web tan pronto como cae, un poco antes de que Discord la tenga.'
   hold_turn_off: Desactivar
   hold_turn_on: Activar
   push_key: 'Clave en uso: {name} (su nombre en el panel de control de Ably, bajo API Keys). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (" .'
-  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual una clave de Ably nunca tiene: pégala de nuevo en Vercel.'
+  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual una clave de Ably nunca tiene: pégala en Vercel de nuevo.'
   players_all: Jugadores distintos, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
@@ -2021,7 +2021,7 @@ lantern_engage:
   event_stoke: Stokes
   event_claim: Pegatinas reclamadas
   event_late: Reclamación pulsada demasiado tarde
-  event_claim_time: Tiempo medio de reclamación
+  event_claim_time: Tiempo medio para reclamar
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
   event_reroll: Relanzamientos
@@ -2037,12 +2037,30 @@ lantern_engage:
   event_event: Eventos ayudados (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Horas de mayor actividad (UTC): {hours}'
-  busiest_none: Nada contado aún.
-  days_title: Jugadores por día
+  busiest: 'Horas más concurridas (UTC): {hours}'
+  busiest_none: Aún no se ha contado nada.
+  days_title: Jugadores cada día
+  drops_title: Registro de temporización de pegatinas
+  drops_help: 'Las últimas 50 pegatinas que cayeron mientras el conteo estaba activo (guardadas 7 días), para ajustar la temporización de pegatinas: cuánto tardó Discord en mostrar cada una, cuándo el sitio web supo de ella y dónde se reclamó. Los tiempos son después de que cayera la pegatina.'
+  drops_none: No hay pegatinas registradas aún. Las pegatinas solo se registran mientras el conteo está activo.
+  drops_sum_on: 'Temporización activada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  drops_sum_off: 'Temporización desactivada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} de media.'
+  col_fell: Cayó (UTC)
+  col_from: Desde
+  col_timing: Temporización
+  col_edit: Discord actualizado
+  col_told: Sitio web avisado
+  col_won: Reclamado en
+  col_late: Demasiado tarde
+  from_wild: Caída libre
+  timing_on: Activada
+  timing_off: Desactivada
+  edit_failed: Fallido
+  won_none: No reclamado
+  ms: "{n} ms"
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'Los conteos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página están siempre en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'El recuento de jugadores es una estimación de cuántas personas diferentes jugaron: no se guardan identificaciones ni nombres, solo recuentos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   title: Uso del plan gratuito
   loading: Cargando…
