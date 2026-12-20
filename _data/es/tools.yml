@@ -1028,11 +1028,11 @@ map_planner:
   nap_toggle: Todos los jugadores NAP
   nap_search: Buscar un jugador (nombre, ID o [TAG])...
   nap_loading: Cargando jugadores NAP...
-  nap_refreshing: Solicitando al juego por cada alianza NAP...
+  nap_refreshing: Solicitando al juego todas las alianzas NAP...
   nap_count: "{n} jugadores en {a} alianzas NAP"
-  nap_empty: 'Aún no hay posiciones guardadas: actualiza para cargarlas'
+  nap_empty: 'Aún no hay posiciones guardadas: Refresca para cargarlas'
   nap_missing: 'No cargado: {tags}'
-  nap_refresh: Actualizar
+  nap_refresh: Refrescar
   nap_refresh_left: "{left} de {max} actualizaciones restantes hoy (una solicitud de rastreador por alianza)"
   nap_refresh_wait: 'Actualizado hace un momento: de nuevo en {minutes} min'
   server_loading: Cargando el mapa del servidor {server}...
@@ -1043,28 +1043,34 @@ map_planner:
   server_members: "{n} miembros de [{tag}] {name}"
   server_alone: 'Solo {name}: su alianza no se muestra'
   server_as_of: al {time}
-  server_lookups: "{used} de {max} búsquedas de alianza usadas hoy"
+  server_lookups: "{used} de {max} consultas de alianza usadas hoy"
   server_note_no_alliance: No están en una alianza.
   server_note_alliance_not_found: Su alianza no se encontró en ese servidor.
-  server_note_no_tracker: Las alianzas no pueden ser buscadas en este momento.
-  server_note_lookups_used: 'Las búsquedas de alianzas de hoy se agotaron: intenta mañana.'
+  server_note_no_tracker: Las alianzas no pueden ser consultadas en este momento.
+  server_note_lookups_used: 'Las consultas de alianzas de hoy se agotaron: intenta de nuevo mañana.'
   server_note_alliance_unavailable: 'El rastreador no respondió: su alianza no se muestra.'
-  server_same_map: No se sabe quién tiene qué territorio allí, así que el mapa muestra niveles.
+  server_same_map: No se sabe qué alianza controla qué territorio allí, así que el mapa muestra niveles.
   server_back: Volver a nuestro mapa
   spot_status: "{name} (en lista negra) en {x}, {y}"
   spot_hide: Ocultar
   server_failed: 'El mapa de su servidor no se puede mostrar: {error}'
-  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe la etiqueta exactamente, con sus mayúsculas."
+  tag_ambiguous: "[{tag}] podría significar más de una alianza ({options}). Escribe el tag exactamente, con sus mayúsculas."
   levels: Niveles
   alliances: Alianzas
   resources: Recursos
+  kinds: Ciudades y fortalezas
+  kinds_show: Qué casillas mostrar
+  kinds_both: Ambos
+  kinds_cities: Ciudades
+  kinds_strongholds: Fortalezas
+  kinds_note_striped: Las fortalezas están rayadas; las ciudades son lisas.
   buff_summary: Resumen de buffs
   toggle_buff_summary: Alternar resumen de buffs
   close_buff_summary: Cerrar resumen de buffs
   planner_mode: Modo Planificador
   override_label: 'Cambiar a:'
   override_placeholder: P. EJ. WLO
-  override_help: Escribe una etiqueta para anular las asignaciones de clic. Deja en blanco para alternar.
+  override_help: Escribe un tag para anular asignaciones de clics. Déjalo en blanco para ciclar.
   submit_plan: Enviar plan
   compare_label: Comparar el plan con el mapa en vivo
   show_live: En vivo
@@ -1075,8 +1081,8 @@ map_planner:
   discard_ok: Descartar plan
   share_plan: Compartir plan
   share_help: 'Un enlace a este plan: se abre con tus cambios en Modo Planificador.'
-  alliance_plan: Plan de la alianza
-  alliance_plan_help: 'El propio plan de tu alianza: solo sus R4s y R5s pueden verlo'
+  alliance_plan: Plan de alianza
+  alliance_plan_help: 'El propio plan de tu alianza: solo sus R4 y R5 pueden verlo'
   alliance_plan_none: Nada guardado para {tag} aún.
   alliance_plan_saved: Guardado por {name}, {when}.
   alliance_plan_unsaved: Cambios aún no guardados.
@@ -1084,11 +1090,11 @@ map_planner:
   alliance_plan_save_short: Guardar
   alliance_plan_undo: Deshacer cambios
   alliance_plan_undo_confirm: "¿Descartar los cambios no guardados y volver al plan guardado de la alianza?"
-  alliance_plan_failed: 'No se pudo hacer eso: {error}'
+  alliance_plan_failed: 'No se pudo realizar: {error}'
   alliance_plan_offline: sin conexión
-  alliance_plan_newer: "{name} guardó el plan de {tag} {when}, después de que lo abriste. ¿Sobrescribirlo?"
-  alliance_plan_newer_note: "{name} guardó un plan más nuevo {when}: Deshaz los cambios para verlo."
-  alliance_plan_save_over: Sobrescribir
+  alliance_plan_newer: "{name} guardó el plan de {tag} {when}, después de que lo abrieras. ¿Guardar sobre él?"
+  alliance_plan_newer_note: "{name} guardó un plan más reciente {when}: Deshace los cambios para verlo."
+  alliance_plan_save_over: Guardar sobre él
   alliance_plan_done: Guardado para {tag}.
   share_copied: 'Enlace copiado: pégalo en Discord o en un mensaje.'
   share_copy_prompt: Copiar el enlace al plan
@@ -1107,23 +1113,23 @@ map_planner:
   timber: Madera
   herbs: Hierbas
   solid_gather: 'Sólido: Recolectar'
-  stripe_output: 'Franja: Producción'
+  stripe_output: 'Rayado: Producción'
   level_unknown: Nivel --
   level: Nivel {n}
-  hover: Pasa el cursor sobre un territorio
+  hover: Pasa el ratón sobre un territorio
   owner: 'Propietario:'
   unclaimed: Sin reclamar
   buff: 'Buff:'
   none: Ninguno
-  no_active_buff: Sin buff activo
+  no_active_buff: Ningún buff activo
   drawer_title: Distribución de Buffs de Alianza
-  drawer_subtitle: Recuento dinámico basado en las asignaciones activas del mapa / planificador
+  drawer_subtitle: Recuento dinámico basado en las asignaciones de mapa / planificador activas
   no_claims: Ninguna alianza reclama territorio actualmente.
-  no_buffs: Sin buffs activos asignados
+  no_buffs: No hay buffs activos asignados
   cities_one: "{n} Ciudad"
   cities_other: "{n} Ciudades"
   col_alliance: Alianza
-  col_holdings: Posesiones
+  col_holdings: Propiedades
   col_buffs: Buffs activos
   buff_research_speed: Velocidad de investigación
   buff_troop_training_speed: Velocidad de entrenamiento de tropas
@@ -1141,26 +1147,26 @@ map_planner:
   season_label: 'Mapa:'
   season_1: Temporada 1
   season_2: Temporada 2
-  session_region: Planificando juntos
-  board_open_hint: Abre un tablero de planificación para este mapa. R4s, R5s y Administradores lo ven hasta que un Administrador lo cierre.
+  session_region: Planificación conjunta
+  board_open_hint: Abre un panel de planificación para este mapa. Los R4, R5 y Stewards lo ven hasta que un Steward lo cierre.
   board_by: Abierto por {name}
-  board_close: Cerrar tablero
-  board_close_confirm: "¿Cerrar el tablero de planificación para todos? Se guarda una copia, por lo que un Administrador puede continuar desde allí más tarde."
-  board_failed: No se puede acceder al tablero. Reintentando…
-  board_opened: Se ha abierto un tablero de planificación.
-  board_closed: El tablero de planificación se ha cerrado.
-  board_open_now: Abrir tablero
-  board_rules_open_hint: Los R4s, R5s y Administradores ven el tablero de {season} hasta que un Administrador lo cierre. Las rondas siguen el orden de rango NAP, el mismo cada ronda; bajo la decisión del Administrador, eliges de quién es el turno. Un turno cuyo tiempo se agota pasa al siguiente incluso cuando nadie está mirando.
-  board_from: Empezar desde
+  board_close: Cerrar panel
+  board_close_confirm: "¿Cerrar el panel de planificación para todos? Se guarda una copia, para que un Steward pueda continuar desde allí más tarde."
+  board_failed: No se puede contactar con el panel. Intentando de nuevo...
+  board_opened: Se ha abierto un panel de planificación.
+  board_closed: El panel de planificación ha sido cerrado.
+  board_open_now: Abrir panel
+  board_rules_open_hint: Los R4, R5 y Stewards ven el panel de {season} hasta que un Steward lo cierra. Las rondas siguen el orden de rango NAP, igual en cada ronda; bajo decisión del Steward, tú eliges a quién le toca. Un turno cuyo tiempo se agota pasa al siguiente incluso cuando nadie esté mirando.
+  board_from: Comenzar desde
   board_from_live: El mapa en vivo
-  board_from_copy: El último tablero cerrado
+  board_from_copy: El último panel cerrado
   board_ping: Notificar cada turno en Discord
-  board_proposal_note: Desde el tablero de planificación.
-  board_live_on: 'En vivo: los cambios se muestran al instante.'
+  board_proposal_note: Del panel de planificación.
+  board_live_on: 'En vivo: los cambios se muestran de inmediato.'
   session_hours: "{n} h"
-  session_log_copy: "{by} continuó desde el último tablero cerrado ({n} casillas)."
+  session_log_copy: "{by} continuó desde el último panel cerrado ({n} casillas)."
   session_start: Planificar juntos
-  session_title: Planificando juntos · {season}
+  session_title: Planificación conjunta · {season}
   session_paused: Pausado mientras estabas fuera.
   session_resume: Continuar
   session_taken: Esa casilla ya está ocupada. Elige una sin reclamar.
@@ -1168,9 +1174,9 @@ map_planner:
   session_mode: Cómo eligen las alianzas
   session_mode_rounds: Rondas
   session_mode_free: Elección libre
-  session_mode_steward: Decisión del Administrador
+  session_mode_steward: Decisión del Steward
   session_per_turn: Elecciones por turno
-  session_max: Más casillas por alianza
+  session_max: Máximo de casillas por alianza
   session_no_limit: Sin límite
   session_timer: Temporizador de turno
   session_timer_off: Sin temporizador
@@ -1181,31 +1187,31 @@ map_planner:
   session_rules_hint: Las nuevas reglas se aplican a partir del siguiente turno. Las casillas ya elegidas se mantienen.
   session_rules: Reglas
   session_over: Todas las alianzas han terminado de elegir.
-  session_free_line: Los R4s y R5s de cualquier alianza pueden elegir ahora.
-  session_waiting_line: Esperando a que un Administrador dé el turno.
-  session_your_turn: 'Turno de tu alianza: quedan {n} por elegir.'
+  session_free_line: Los R4 y R5 de cualquier alianza pueden elegir ahora.
+  session_waiting_line: Esperando a que un Steward ceda el turno.
+  session_your_turn: 'Es el turno de tu alianza: quedan {n} por elegir.'
   session_turn_round: 'Ronda {round}: turno de {tag}, quedan {n}.'
   session_turn: Turno de {tag}, quedan {n}.
   session_order: Orden de turno
   session_give: Dar el turno a {tag}
   session_skip: Saltar turno
   session_undo: Deshacer
-  session_undo_help: Retirar la última elección o cambio (nuevamente para el anterior)
+  session_undo_help: Retirar la última elección o cambio (otra vez para la anterior)
   session_hold: Pausar
-  session_hold_help: Detener las elecciones y el temporizador de turno hasta que reanudes
+  session_hold_help: Detener las elecciones y el temporizador hasta que reanudes
   session_hold_off: Reanudar
   session_hold_off_help: Las elecciones comienzan de nuevo, con el tiempo que le quedaba al turno
-  session_on_hold_line: Pausado por el Administrador.
-  session_on_hold_pick: El Administrador ha pausado las elecciones.
-  session_log: Lo que sucedió ({n})
+  session_on_hold_line: Pausado por el Steward.
+  session_on_hold_pick: El Steward ha pausado las elecciones.
+  session_log: Qué ha pasado ({n})
   session_log_pick: "{by} eligió {square} para {tag}."
-  session_log_set: "{by} estableció {square} para {tag}."
+  session_log_set: "{by} estableció {square} a {tag}."
   session_log_timeout: "{tag} se quedó sin tiempo."
   session_log_skip: "{by} saltó el turno de {tag}."
   session_log_undo: "{by} retiró a {tag} de {square}."
   session_log_pause: "{by} pausó las elecciones."
   session_log_resume: "{by} reanudó las elecciones."
-  session_log_sent: "{by} envió el tablero a los Administradores como propuesta. Cambios: {n}."
+  session_log_sent: "{by} envió el panel a los Stewards como propuesta. Cambios: {n}."
   session_log_give: "{by} dio el turno a {tag}."
   session_log_settings: "{by} cambió las reglas ({mode})."
   session_pick_for: Elegir para {tag}
@@ -1213,12 +1219,12 @@ map_planner:
   session_at_most: "{tag} tiene su máximo de casillas ({n})."
   session_look_pick: Cambia a Sesión para elegir.
   session_here_count: "{n} aquí"
-  session_steward: Administrador
-  session_month_use: 'Este mes: usado {n}% de la cuota gratuita para planificar juntos.'
-  session_month_full: La cuota gratuita de este mes para planificar juntos se ha agotado. Regresa el día 1.
+  session_steward: Steward
+  session_month_use: 'Este mes: {n}% de la asignación gratuita para planificación conjunta usada.'
+  session_month_full: La asignación gratuita de este mes para planificación conjunta se agotó. Regresa el día 1.
   no_changes: No se detectaron cambios en tu borrador de plan.
-  proposal_title: Enviar propuesta de territorio del mapa
-  proposal_title_s2: Enviar propuesta de mapa de la Temporada 2
+  proposal_title: Enviar Propuesta de Territorio del Mapa
+  proposal_title_s2: Enviar Propuesta del Mapa de Temporada 2
 proposals:
   title: Enviar propuesta
   close: Cerrar
