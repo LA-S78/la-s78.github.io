@@ -418,7 +418,11 @@ updates are on.
 6. Check: open the Territory map in the Activity as a Steward, open a board, and look for the
    green dot by the season's name. Ably's dashboard (the app → **Stats**) shows the messages and
    connections. Steward Tools' Lantern engagement card also says "Live updates: on" or "off"
-   (off: no usable key, so the game's pages only check every 30 seconds and see stickers late).
+   (off: no usable key, so the game's pages only check every 30 seconds and see stickers late),
+   with the name of the key in use, to compare with Ably's **API Keys**. If Ably refuses the
+   key, Vercel's logs (search `Push (`) give Ably's code: **40160** the key may not use that
+   channel (check its channels include `board:*` and `lantern:*`), **40101** or **40400** the
+   key itself is wrong or revoked (copy it again into Vercel, then redeploy).
 
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.

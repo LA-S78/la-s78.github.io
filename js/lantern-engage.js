@@ -100,6 +100,7 @@
           <button type="button" class="btn ${data.on ? 'btn-secondary' : 'btn-primary'} le-toggle"${loading ? ' disabled' : ''}>${esc(L(data.on ? 'pause' : 'resume'))}</button>
         </div>
         <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
+        ${data.pushKey ? `<p class="st-small le-push-key">${esc(L('push_key', { name: data.pushKey.keyName }))}${data.pushKey.odd ? ` <strong>${esc(L('push_key_odd'))}</strong>` : ''}</p>` : ''}
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">
             ${RANGES.map(

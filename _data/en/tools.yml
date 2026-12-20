@@ -2089,6 +2089,8 @@ lantern_engage:
   resume: "Resume counting"
   push_on: "Live updates: on. Pages see stokes and stickers as they happen."
   push_off: "Live updates: off. No usable Ably key (ABLY_API_KEY in Vercel), so pages only check every 30 seconds and see stickers late."
+  push_key: "Key in use: {name} (its name in Ably's dashboard, under API Keys). If Ably refuses it, Vercel's logs say why after \"Push (\"."
+  push_key_odd: "Its secret holds quotes or spaces, which an Ably key never has: paste it into Vercel again."
   players_all: "Different players, last {n} days"
   via_web: "Website"
   via_activity: "Activity"

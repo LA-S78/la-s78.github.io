@@ -29,6 +29,30 @@ export function pushConfig(env = process.env) {
   return m ? { keyName: m[1], secret: m[2], key: m[0] } : null;
 }
 
+/**
+ * What Stewards may see of the key (2026-12-20: Ably refused it with a 401 and the owner was
+ * sure of the key): its name (the public part before the colon, which Ably's dashboard shows),
+ * and whether the secret holds characters an Ably secret never has (quotes, spaces), a sign
+ * of a paste gone wrong. Never the secret itself. Null without a key.
+ */
+export function pushKeyInfo(env = process.env) {
+  const cfg = pushConfig(env);
+  if (!cfg) return null;
+  return { keyName: cfg.keyName, odd: /["'`\s]/.test(cfg.secret) };
+}
+
+/** Ably's error, as its code and message ("40160 …"), from a refused request's answer. */
+async function ablyError(res) {
+  try {
+    const { error } = await res.json();
+    if (error && typeof error === 'object')
+      return [error.code, String(error.message || '').slice(0, 200)].filter(Boolean).join(' ');
+  } catch {
+    // not Ably's JSON
+  }
+  return '';
+}
+
 /** The board's channel: the deployment (live, dev, local) and the board (s1, s2). */
 export function boardChannel(env, id) {
   const where =
@@ -84,7 +108,8 @@ export async function publishBoard(cfg, channel, data, name = 'board') {
         signal: AbortSignal.timeout(4000),
       },
     );
-    if (!res.ok) console.error(`Push (${name}):`, res.status);
+    // With Ably's own code: 40160 no permission on the channel, 40101/40400 a bad key
+    if (!res.ok) console.error(`Push (${name}):`, res.status, await ablyError(res));
     return res.ok;
   } catch (err) {
     console.error(`Push (${name}):`, err.message);
