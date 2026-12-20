@@ -113,7 +113,7 @@ export function keyPrefix(env = process.env) {
 // stale data after its own change. Other servers may for up to MEMO_MS (a theme change or a
 // Hearth level showing a minute late). On Vercel only (or STORE_MEMO=1), so tests that write
 // the store directly read it back as before.
-const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post|eng-on)$/;
+const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post|eng-on|access)$/;
 const MEMO_MS = 60 * 1000;
 const MEMO_READS = new Set(['GET', 'HGETALL']);
 const memo = new Map(); // `${command} ${key}` -> { at, value }

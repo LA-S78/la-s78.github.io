@@ -1379,3 +1379,49 @@
   background: #c2410c;
   border-color: #c2410c;
 }
+
+/* Who may play Keep the Lantern Lit (js/lantern-access.js): WLO server roles as switches */
+.la-roles {
+  list-style: none;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 4px 12px;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.la-role label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  min-width: 0;
+}
+.la-role.is-gone .la-name {
+  font-style: italic;
+  opacity: 0.75;
+}
+.la-dot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-color, rgba(128, 128, 128, 0.5));
+}
+.la-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.la-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+#st-lantern-access .la-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}

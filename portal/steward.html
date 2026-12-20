@@ -5,7 +5,7 @@ title: Steward Tools
 title_key: "steward.page_title"
 permalink: /steward.html
 lang: "en"
-strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, usage_card]
+strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_seasons, board_pings, sticker_check, sticker_new, lantern_engage, lantern_access, usage_card]
 ---
 
 <!-- The Stewards' own page (owner request, 2026-11-20): what's waiting for them, and a live
@@ -96,6 +96,8 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       <section class="st-card st-stickers" id="st-stickers"></section>
       <!-- The Sticker editor: new stickers from a raw picture, and edits of ones in the game, approved, then added with the next update (js/sticker-new.js) -->
       <section class="st-card st-sticker-new" id="st-sticker-new"></section>
+      <!-- Keep the Lantern Lit: who may play on the website, by WLO server role (js/lantern-access.js) -->
+      <section class="st-card st-stickers" id="st-lantern-access"></section>
       <!-- Keep the Lantern Lit's engagement tracker: what players do, where (js/lantern-engage.js) -->
       <section class="st-card st-stickers" id="st-engage"></section>
       </div>
@@ -128,6 +130,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
 <script src="/js/sticker-check.js"></script>
 <script src="/js/sticker-new.js"></script>
 <script src="/js/lantern-engage.js"></script>
+<script src="/js/lantern-access.js"></script>
 <script src="/js/usage-card.js"></script>
 <script>
   (function () {
@@ -790,6 +793,10 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       // And the new stickers card (not for the test Steward: it's the live game's)
       if (data.testSteward) $('st-sticker-new').hidden = true;
       else if (!stickerNew) stickerNew = window.StickerNew.mount($('st-sticker-new'), { pass });
+      // And who may play the Lantern on the website (not for the test Steward: it's each site's)
+      if (data.testSteward) $('st-lantern-access').hidden = true;
+      else if (!lanternAccess)
+        lanternAccess = window.LanternAccess.mount($('st-lantern-access'), { ask, pass });
       // And the Lantern's engagement tracker
       if (!engage) engage = window.LanternEngage.mount($('st-engage'), { ask });
       // And the free-plan usage card
@@ -823,6 +830,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
     let stickerCheck = null;
     let stickerNew = null;
     let engage = null;
+    let lanternAccess = null;
     let planUsage = null;
     load().catch((err) => show(err.message, 'error'));
   })();

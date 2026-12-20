@@ -7,6 +7,9 @@
 //                                        the spark round running now, if any (step S4b)
 //   GET  ?lantern=round                  the spark round alone ({ now, round, last }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
+//   GET  ?lantern=access                 Stewards: who may play (api/_lantern_access.js) and WLO
+//                                        server's roles; POST { action: 'lantern-access', roles,
+//                                        everyoneWlo } saves it (js/lantern-access.js)
 //   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
 //   GET  ?lantern=engagement[&days=n][&set=on|off][&hold=on|off]  Stewards: the engagement tracker's last n
 //                                        days; set: resume or pause it (paused by default)
@@ -41,8 +44,9 @@
 //
 // Whoever plays first each day also has the albums copied to the Gist (after the answer).
 //
-// Who may play: WLO members signed in (the alliance in their login pass, read before the Gist
-// so the page's checks stay cheap) and Stewards. The player is their Discord account, so the
+// Who may play: Stewards, WLO members signed in (the alliance in their login pass, read before
+// the Gist so the page's checks stay cheap) and those holding a role Stewards chose on WLO's
+// server (api/_lantern_access.js). The player is their Discord account, so the
 // page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
@@ -145,6 +149,7 @@ import {
   pushKeyInfo,
 } from './_board_push.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
+import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
 import {
   TRADER_COST,
@@ -183,11 +188,20 @@ export function isLanternRequest(req) {
   );
 }
 
-/** Whether this login may play: a WLO member's, a Steward's or a tester's (api/_lantern_testers.js). */
-export const mayPlay = (session, steward) =>
-  steward ||
-  session?.tester === true ||
-  String(session?.alliance || '').toUpperCase() === LANTERN_SET.alliance;
+/**
+ * Whether this login may play: a Steward's, a WLO member's (unless Stewards turned that off), or
+ * one holding a role the Stewards chose on WLO's server (api/_lantern_access.js). The settings
+ * come from the store's one-minute memory; if the store can't be read, the defaults.
+ */
+export async function mayPlay(session, steward, { env = process.env } = {}) {
+  if (steward) return true;
+  if (!session) return false;
+  const access = await readAccess({ env }).catch((err) => {
+    console.warn('Lantern access not read:', err.message);
+    return null;
+  });
+  return mayPlayWith(session, false, access);
+}
 
 async function view(
   uid,
@@ -314,7 +328,7 @@ async function refreshDiscord(
 }
 
 export async function lanternPage(req, res, { session, steward }) {
-  if (!mayPlay(session, steward)) {
+  if (!(await mayPlay(session, steward))) {
     return res.status(403).json({ error: say('api_lantern.wlo_only'), code: 'not_wlo' });
   }
   if (!lanternReady()) {
@@ -335,6 +349,28 @@ export async function lanternPage(req, res, { session, steward }) {
       // With the last round's end (its stickers), for a page without Ably
       const [round, last] = await Promise.all([roundForPage(), lastRound()]);
       return res.status(200).json({ now: Date.now(), round, last });
+    }
+    if (req.query?.lantern === 'access' || req.body?.action === 'lantern-access') {
+      // Stewards only: who may play on the website (api/_lantern_access.js, js/lantern-access.js)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const listed = await listWloRoles().catch((err) => ({ error: err.message }));
+      if (req.method === 'POST') {
+        // Only roles WLO's server has now (or already chosen, if Discord can't list them)
+        const before = await readAccess();
+        const known = new Set(Array.isArray(listed) ? listed.map((r) => r.id) : before.roles);
+        const asked = Array.isArray(req.body?.roles) ? req.body.roles.map(String) : [];
+        if (asked.length > MAX_ROLES)
+          return res.status(400).json({ error: say('api_lantern.unknown') });
+        const access = await saveAccess(
+          {
+            roles: asked.filter((r) => known.has(r)),
+            everyoneWlo: req.body?.everyoneWlo !== false,
+          },
+          { by: name },
+        );
+        return res.status(200).json({ access, roles: listed });
+      }
+      return res.status(200).json({ access: await readAccess(), roles: listed });
     }
     if (req.method === 'GET' && req.query?.lantern === 'engagement') {
       // Stewards only: the tracker's last days (js/lantern-engage.js)

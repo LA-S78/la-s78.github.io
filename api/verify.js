@@ -7,7 +7,7 @@ import { gistJson, isGistConfigured, readGist } from './_gist.js';
 import { allianceRoleFromRoleIds } from './_alliances.js';
 import { readRegister, allianceByDiscordVar, allianceByTag } from './_alliance_register.js';
 import { withUsage } from './_usage.js';
-import { isLanternTester } from './_lantern_testers.js';
+import { TESTER_ROLE, mayPlayWith, readAccess, wloRolesOf } from './_lantern_access.js';
 
 async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -93,12 +93,34 @@ async function handler(req, res) {
         ? `https://cdn.discordapp.com/avatars/${discordUserId}/${hash}.png`
         : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(discordUserId) % 5n)}.png`;
 
-    // A Lantern tester (api/_lantern_testers.js): looked up only for someone who couldn't play
-    // anyway (not WLO, not a Steward), so WLO's sign-ins cost nothing more
-    const testerFor = (alliance, roles = []) =>
-      isSteward(discordUserId) || String(alliance || '').toUpperCase() === 'WLO'
-        ? Promise.resolve(false)
-        : isLanternTester(discordUserId, { roles, botToken: DISCORD_BOT_TOKEN });
+    // Keep the Lantern Lit (api/_lantern_access.js): the person's roles on WLO's server go in
+    // the login pass (`wr`), so the game page checks them against the Stewards' current choice
+    // of roles; and whether they may play now, for the page's link to the game. Not looked up
+    // for Stewards (they always may). One Discord request, started at once, read only below.
+    const steward = isSteward(discordUserId);
+    const wloRoles = steward
+      ? Promise.resolve(null)
+      : wloRolesOf(discordUserId, { botToken: DISCORD_BOT_TOKEN });
+    // napRoles: the roles sign-in already has (the NAP server's): the testers role there counts
+    // too, as before this tool
+    const lanternFor = async (alliance, napRoles = []) => {
+      if (steward) return { wr: [], tester: false };
+      const [wr, access] = await Promise.all([
+        wloRoles,
+        readAccess().catch((err) => {
+          console.warn('Lantern access not read:', err.message);
+          return null; // the defaults
+        }),
+      ]);
+      const roles = [...(wr || [])];
+      if (napRoles.map(String).includes(TESTER_ROLE) && !roles.includes(TESTER_ROLE))
+        roles.push(TESTER_ROLE);
+      const isWlo = String(alliance || '').toUpperCase() === 'WLO';
+      // tester: may play without being WLO (the page shows the game's link for WLO anyway)
+      const tester = !isWlo && mayPlayWith({ alliance, wr: roles }, false, access);
+      return { wr: roles, tester };
+    };
+    const lanternPass = ({ wr }) => (wr.length ? { wr } : {});
 
     // The Gist (the registered alliances in map-state.json, and the alliance register), read
     // once and only when needed below.
@@ -141,7 +163,8 @@ async function handler(req, res) {
         });
         const role = officerRole ? 'R4' : 'member';
         const name = outside.member.nick || username;
-        const tester = await testerFor(tag);
+        const lantern = await lanternFor(tag);
+        const tester = lantern.tester;
         const secret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
         return res.status(200).json({
           ...(activity ? { access_token: tokenData.access_token } : {}),
@@ -150,7 +173,7 @@ async function handler(req, res) {
           avatar: avatarFor(outside.member.user?.avatar || userData.avatar),
           alliance: tag,
           alliance_id: entry?.id || undefined,
-          steward: isSteward(discordUserId),
+          steward,
           officer: officerRole || undefined,
           alliance_source: 'member-role',
           lantern_tester: tester || undefined,
@@ -162,7 +185,7 @@ async function handler(req, res) {
                   role,
                   alliance: tag,
                   ...(entry?.id ? { allianceId: entry.id } : {}),
-                  ...(tester ? { tester: true } : {}),
+                  ...lanternPass(lantern),
                 },
                 secret,
               )
@@ -170,7 +193,8 @@ async function handler(req, res) {
         });
       }
       // A Lantern tester in no alliance: a login pass for the game alone (no alliance, no rank)
-      const tester = await testerFor('');
+      const lantern = await lanternFor('');
+      const tester = lantern.tester;
       const secret = process.env.DISCORD_BOT_TOKEN || DISCORD_BOT_TOKEN;
       return res.status(200).json({
         ...(activity ? { access_token: tokenData.access_token } : {}),
@@ -182,7 +206,13 @@ async function handler(req, res) {
           ? {
               lantern_tester: true,
               session: createSessionToken(
-                { uid: discordUserId, name: username, role: 'public', alliance: '', tester: true },
+                {
+                  uid: discordUserId,
+                  name: username,
+                  role: 'public',
+                  alliance: '',
+                  ...lanternPass(lantern),
+                },
                 secret,
               ),
             }
@@ -276,7 +306,8 @@ async function handler(req, res) {
       if (officerRole) accessLevel = 'R4';
     }
 
-    const tester = await testerFor(allianceName, userRoles);
+    const lantern = await lanternFor(accessLevel === 'public' ? '' : allianceName, userRoles);
+    const tester = lantern.tester;
 
     // A signed login pass, so the server can check who is sending a proposal (the role and
     // name above are only for the page's display; the browser could edit those). A Lantern
@@ -291,7 +322,7 @@ async function handler(req, res) {
               role: accessLevel,
               alliance: accessLevel === 'public' ? '' : allianceName,
               ...(allianceId ? { allianceId } : {}),
-              ...(tester ? { tester: true } : {}),
+              ...lanternPass(lantern),
             },
             passSecret,
           )
@@ -305,7 +336,7 @@ async function handler(req, res) {
       alliance: allianceName,
       // The alliance's permanent ID (the register), when it has one
       alliance_id: allianceId || undefined,
-      steward: isSteward(discordUserId),
+      steward,
       officer: officerRole ? officerRole : undefined,
       // How the alliance was found (the pill shows it to Stewards): 'role-id' (DISCORD_<TAG>),
       // or 'role-name' (role named after the tag). 'nickname' is no longer given (2026-11-21).
