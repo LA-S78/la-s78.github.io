@@ -93,6 +93,9 @@ export function boardToken(cfg, { channel, clientId, now = Date.now(), listen = 
   return { token: `${body}.${sig}`, expires: (iat + TOKEN_SECONDS) * 1000 };
 }
 
+/** The server's name in Ably when it publishes. */
+export const SERVER_CLIENT_ID = 'la-s78-server';
+
 /** Sends the board to everyone listening (errors are logged: the pages' checks catch up). */
 export async function publishBoard(cfg, channel, data, name = 'board') {
   try {
@@ -102,13 +105,21 @@ export async function publishBoard(cfg, channel, data, name = 'board') {
         method: 'POST',
         headers: {
           Authorization: `Basic ${Buffer.from(cfg.key).toString('base64')}`,
+          // The server names itself: a channel rule may refuse unnamed senders (40161)
+          'X-Ably-ClientId': Buffer.from(SERVER_CLIENT_ID).toString('base64'),
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ name, data: JSON.stringify(data), encoding: 'json' }),
+        body: JSON.stringify({
+          name,
+          clientId: SERVER_CLIENT_ID,
+          data: JSON.stringify(data),
+          encoding: 'json',
+        }),
         signal: AbortSignal.timeout(4000),
       },
     );
-    // With Ably's own code: 40160 no permission on the channel, 40101/40400 a bad key
+    // With Ably's own code: 40160 no permission on the channel, 40101/40400 a bad key,
+    // 40161 a channel rule wants a named sender
     if (!res.ok) console.error(`Push (${name}):`, res.status, await ablyError(res));
     return res.ok;
   } catch (err) {
