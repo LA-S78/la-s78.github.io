@@ -200,3 +200,11 @@ export async function alertEvent(prefix, ev, { env = process.env, now = Date.now
     vars: { event: ev.kind },
   });
 }
+
+/** For Steward Tools: whether alerts are on (the public key's last characters) and devices. */
+export async function deviceStatus(prefix, { env = process.env } = {}) {
+  const cfg = vapidConfig(env);
+  if (!cfg) return { on: false };
+  const [n] = await store([['HLEN', subsKey(prefix)]], { env });
+  return { on: true, key: cfg.publicKey.slice(-6), devices: Number(n) || 0 };
+}
