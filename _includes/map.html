@@ -19,6 +19,8 @@
         <button id="btn-mode-level" class="toggle-btn active" data-mode="level">{{ "map_planner.levels" | t }}</button>
         <button id="btn-mode-alliance" class="toggle-btn" data-mode="alliance">{{ "map_planner.alliances" | t }}</button>
         <button id="btn-mode-resource" class="toggle-btn" data-mode="resource">{{ "map_planner.resources" | t }}</button>
+        <!-- Season 2 only: cities solid, strongholds framed (js/map.js, drawKindFrames) -->
+        <button id="btn-mode-kind" class="toggle-btn s2-only" data-mode="kind">{{ "map_planner.kinds" | t }}</button>
       </div>
 
       <!-- Ways of looking at the map: the buff summary and fullscreen -->
@@ -116,6 +118,16 @@
       <span class="legend-chip"><span class="chip-pattern chip-solid"></span> {{ "map_planner.solid_gather" | t }}</span>
       <span class="legend-chip"><span class="chip-pattern chip-striped"></span> {{ "map_planner.stripe_output" | t }}</span>
     </div>
+  </div>
+
+  <!-- Cities & strongholds (Season 2): the key, and which kind is shown -->
+  <div id="kind-map-legend" class="resource-legend kind-legend hidden" aria-hidden="true">
+    <div class="segmented-control" role="group" aria-label="{{ "map_planner.kinds_show" | t }}">
+      <button class="toggle-btn" type="button" data-kind-show="both" aria-pressed="true">{{ "map_planner.kinds_both" | t }}</button>
+      <button class="toggle-btn" type="button" data-kind-show="city" aria-pressed="false"><span class="kind-chip is-city" aria-hidden="true"></span>{{ "map_planner.kinds_cities" | t }}</button>
+      <button class="toggle-btn" type="button" data-kind-show="stronghold" aria-pressed="false"><span class="kind-chip is-stronghold" aria-hidden="true"></span>{{ "map_planner.kinds_strongholds" | t }}</button>
+    </div>
+    <span class="kind-legend-note">{{ "map_planner.kinds_note_striped" | t }}</span>
   </div>
 
   <!-- Buff Equity Drawer -->
