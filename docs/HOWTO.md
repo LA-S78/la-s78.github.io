@@ -691,6 +691,22 @@ the journal on the page, their own spreads at the end of the Discord book). To a
 Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
 alliance's list on the tracker (one more tracker request a day for each guest alliance).
 
+## Choose who may play Keep the Lantern Lit on the website
+
+Steward Tools → **Stickers** → **Who may play Keep the Lantern Lit**. This sets who may play on
+the website and in the Discord Activity; Discord's own game message isn't affected, and Stewards
+always may.
+
+1. **Everyone in WLO may play** (on by default): every WLO member who signs in.
+2. Switch on any of WLO server's roles to let their holders play too, whatever their alliance
+   (the testers role is on by default). The list is read from Discord each time the card opens;
+   press **Refresh** after adding a role in Discord.
+3. Press **Save**. Everyone already signed in sees the change within a minute. Someone who is
+   *given* a role in Discord afterwards signs in again on the website once before they can play
+   (and losing a role takes effect at their next sign-in).
+
+With both the switch and every role off, only Stewards can play there (the card asks first).
+
 ## Stay within the free limits
 
 The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):

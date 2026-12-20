@@ -59,7 +59,7 @@ function forMyAlliance(tool) {
   const only = tool.dataset.alliance;
   if (!only || !signedIn()) return !only;
   if (stored('auth-steward') === 'true' && stored('auth-session')) return true;
-  // The Lantern's testers (WLO's game; api/_lantern_testers.js)
+  // The Lantern's testers (WLO's game; api/_lantern_access.js)
   if (
     only.toUpperCase() === 'WLO' &&
     stored('auth-lantern-tester') === 'true' &&
