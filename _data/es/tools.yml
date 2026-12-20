@@ -1915,78 +1915,89 @@ sticker_check:
   no_shiny_ach: No hay brillante para este logro
 sticker_new:
   title_editor: Editor de pegatinas
-  help_editor: Crea una nueva pegatina a partir de la imagen cruda de un jugador, o presiona Editar en Arte de pegatinas para rehacer una que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíala. Un Steward la aprueba y las pegatinas aprobadas se unirán al juego en la siguiente actualización del sitio. Solo los Stewards ven esto.
-  raw: Imagen cruda (PNG, WebP o JPEG)
+  help_editor: Crea una nueva pegatina a partir de la imagen original de un jugador, o presiona Editar en el arte de la pegatina para rehacer una que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíala. Un administrador la aprueba y las pegatinas aprobadas se unen al juego con la siguiente actualización del sitio. Solo los administradores ven esto.
+  raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
-  preview_dark: En oscuro
-  remove_bg: Eliminar fondo
-  tolerance: Cuánto del color de fondo eliminar
+  preview_dark: En modo oscuro
+  remove_bg: Quitar el fondo
+  tolerance: Qué cantidad de color de fondo eliminar
   outline: Añadir un contorno blanco
   made_size: 'La pegatina: {w} × {h} px antes de ajustar a 480.'
-  solid_warning: 'La imagen tiene un fondo sólido: elimínalo, o la pegatina será un cuadrado.'
+  solid_warning: 'La imagen tiene un fondo sólido: quítalo o la pegatina será un cuadrado.'
   empty: 'No queda nada de la imagen: elimina menos fondo.'
-  bad_type: Esa no es una imagen que la herramienta pueda leer (PNG, WebP o JPEG).
+  bad_type: Ese no es un tipo de imagen que la herramienta pueda leer (PNG, WebP o JPEG).
   name: Nombre en la pegatina
-  id: Id de la pegatina (letras y dígitos; nunca cambia)
+  id: ID de la pegatina (letras y dígitos; nunca cambia)
   kind: Quién es
   kind_member: Un jugador de WLO
   kind_guest: Un invitado de otra alianza
   kind_extra: Varios (no es un jugador)
-  kind_member_note: El rango y la rareza seguirán al jugador en el juego desde el día siguiente; esto es solo un comienzo.
-  kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si están en otro servidor.
+  kind_member_note: El rango y la rareza siguen al jugador en el juego a partir del día siguiente; estos son solo un inicio.
+  kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si está en otro servidor.
   kind_extra_note: 'No es un jugador: su rareza se mantiene como la elegida aquí.'
   rank: Rango
   alliance: Etiqueta de su alianza
   server: Su servidor (solo si es otro)
   rarity: Rareza
+  player_either: Nombre en el juego (exacto), o el ID
+  pid_either: ID de jugador (privado), o el nombre
+  pid_kept: 'Guardado: escribe para cambiar'
+  by_id: Jugador encontrado por su ID
   send: Enviar para aprobación
   sending: Enviando…
-  sent: "{name} fue enviada. Espera la aprobación de un Steward abajo."
+  sent: "{name} fue enviada. Espera la aprobación de un administrador abajo."
   too_big: La imagen es demasiado grande para enviarla. Guárdala con menor tamaño e inténtalo de nuevo.
   list_title: Pegatinas enviadas
   download_approved: Descargar aprobadas ({n})
   downloaded: Guardado como {file}. Envía el archivo a Claude con la próxima actualización.
   loading: Cargando…
   failed: 'La lista no pudo cargarse: {error}'
-  none: No hay pegatinas esperando.
+  none: No hay pegatinas en espera.
   has_id: ID de jugador guardado
-  sent_by: Enviada por {name}, {date}
-  approved_by: aprobada por {name}
+  sent_by: Enviado por {name}, {date}
+  approved_by: aprobado por {name}
   status_waiting: Esperando aprobación
-  status_approved: 'Aprobada: se une en la próxima actualización'
+  status_approved: 'Aprobado: se une con la siguiente actualización'
   status_added: En el juego
   approve: Aprobar
   reject: Rechazar
   withdraw: Retirar
-  clear: Eliminar de la lista
+  clear: Borrar de la lista
   press_again: Presiona de nuevo
-  error_name: Dale un nombre a la pegatina.
+  details: Editar detalles
+  details_title: Detalles de {name}. El id y las imágenes permanecen como están.
+  details_save: Guardar detalles
+  details_cancel: Cancelar
+  details_saved: Los detalles de {name} fueron guardados.
+  changed_by: detalles cambiados por {name}
+  error_name: Ponle un nombre a la pegatina.
   error_id: El id debe tener entre 2 y 24 letras o dígitos.
   error_taken: Ya existe una pegatina con ese id. Cambia el id.
-  error_alliance: Indica la etiqueta de la alianza del invitado.
+  error_player_or_id: Proporciona el nombre del jugador en el juego o su ID de jugador.
+  error_alliance: Proporciona la etiqueta de la alianza del invitado.
   error_server: El servidor debe ser un número.
-  error_pid: Un ID de jugador solo debe tener dígitos.
-  error_picture: Las imágenes no pudieron leerse. Prueba con otro archivo.
-  error_opaque: La pegatina no tiene fondo transparente. Elimina el fondo primero.
+  error_pid: Un ID de jugador solo contiene dígitos.
+  error_picture: Las imágenes no se pudieron leer. Prueba con otro archivo.
+  error_opaque: La pegatina no tiene un fondo transparente. Primero quita el fondo.
   error_gone: Esa pegatina ya no está en la lista.
-  error_stewards_only: Solo los Stewards pueden hacer esto.
-  error_login: Inicia sesión de nuevo e inténtalo una vez más.
+  error_stewards_only: Solo los administradores pueden hacer esto.
+  error_login: Inicia sesión de nuevo e inténtalo otra vez.
   error_failed: Algo salió mal. Inténtalo de nuevo.
-  editing: 'Editando {name}: reházla desde su imagen cruda, luego envía la nueva imagen para aprobación. Su nombre y detalles se mantienen igual.'
-  edit_cancel: Cancelar la edición
-  send_edit: Enviar la nueva imagen para aprobación
-  edit_loading: Cargando la imagen cruda de {name}…
-  edit_no_raw: "{name} no tiene guardada una imagen cruda, por lo que se carga la imagen de su pegatina en su lugar."
+  editing: 'Editando {name}: reházla desde su imagen original, luego envía la nueva imagen para aprobación. Su nombre y detalles permanecen como están.'
+  edit_cancel: Cancelar edición
+  send_edit: Enviar nueva imagen para aprobación
+  edit_loading: Cargando imagen original de {name}…
+  edit_no_raw: "{name} no tiene imagen original guardada, así que se carga la imagen de la pegatina."
   edit_failed: La imagen de {name} no pudo cargarse.
-  sent_edit: La nueva imagen de {name} fue enviada. Espera la aprobación de un Steward abajo.
-  undo_sent: La anulación de la última edición de {name} espera la aprobación de un Steward abajo.
+  sent_edit: La nueva imagen de {name} fue enviada. Espera la aprobación de un administrador abajo.
+  undo_sent: Deshacer la última edición de {name} espera la aprobación de un administrador abajo.
   mode_edit: Nueva imagen para una pegatina en el juego
   mode_undo: 'Deshacer su última edición: vuelve la imagen anterior'
   pic_new: Imagen nueva
   pic_now: Imagen actual
   pic_back: Imagen que vuelve
-  error_edit_waiting: Ya hay una edición o anulación de esa pegatina esperando. Apruébala, recházala o límpiala primero.
-  error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
+  error_edit_waiting: Ya hay una edición o deshacer de esa pegatina en espera. Primero aprueba, rechaza o borra esa solicitud.
+  error_pending: No se pueden esperar una edición y un deshacer de la misma pegatina al mismo tiempo. Resuelve primero el que está pendiente.
   error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
 key_maker:
   title: Generador de claves
