@@ -134,7 +134,13 @@ import {
   runRound,
   startRound,
 } from './_lantern_round.js';
-import { boardToken, lanternChannel, pushClientId, pushConfig } from './_board_push.js';
+import {
+  boardToken,
+  lanternChannel,
+  pushClientId,
+  pushConfig,
+  pushKeyInfo,
+} from './_board_push.js';
 import { engagement, setTracking, track, viaOf } from './_lantern_engage.js';
 import { say } from './_messages.js';
 import {
@@ -325,7 +331,9 @@ export async function lanternPage(req, res, { session, steward }) {
         await setTracking(lanternPrefix(), req.query.set === 'on');
       const out = await engagement({ prefix: lanternPrefix(), days: req.query?.days });
       // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
-      return res.status(200).json({ now: Date.now(), ...out, push: Boolean(pushConfig()) });
+      return res
+        .status(200)
+        .json({ now: Date.now(), ...out, push: Boolean(pushConfig()), pushKey: pushKeyInfo() });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
       const cfg = pushConfig();
