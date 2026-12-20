@@ -1382,6 +1382,49 @@
   border-color: #c2410c;
 }
 
+/* A sent sticker's details, changed in its row (js/sticker-new.js detailsForm) */
+.sn-details {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color) 6%, transparent);
+}
+
+.sn-details-title {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The file picker's button and the slider in the theme's colours */
+#st-sticker-new input[type="file"] {
+  max-width: 100%;
+  font-size: 0.85rem;
+}
+
+#st-sticker-new input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg-solid);
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
+}
+
+#st-sticker-new input[type="file"]::file-selector-button:hover {
+  border-color: var(--accent-color);
+}
+
+#st-sticker-new input[type="range"] {
+  accent-color: var(--accent-color);
+}
+
 /* Who may play Keep the Lantern Lit (js/lantern-access.js): WLO server roles as switches */
 .la-roles {
   list-style: none;

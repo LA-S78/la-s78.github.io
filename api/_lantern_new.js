@@ -13,6 +13,7 @@
 //   POST type 'lantern_sticker_remove'   take one off the list   { id }
 //   POST type 'lantern_sticker' + edit    a new picture for a sticker in the game  { edit, sticker }
 //   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
+//   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
 //   GET  ?new_sticker=list               the list (Stewards)
 //   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
 //   GET  ?new_sticker=approved           the approved queue, for the update (Stewards: the
@@ -55,8 +56,12 @@ const clean = (v, max) =>
     .trim()
     .slice(0, max);
 
-/** The sticker's details, checked: { meta } or { error: code }. */
-export function checkMeta(body) {
+/**
+ * The sticker's details, checked: { meta } or { error: code }. A player needs their in-game
+ * name or their ID (owner, 2026-12-20: "requiring a player name when a player ID is entered");
+ * `hasPid`: an ID is kept already (editing the details).
+ */
+export function checkMeta(body, { hasPid = false } = {}) {
   const kind = KINDS.includes(body?.kind) ? body.kind : 'member';
   const name = clean(body?.name, 40);
   const id = String(body?.id || stickerIdOf(name));
@@ -66,7 +71,8 @@ export function checkMeta(body) {
   const meta = { id, name, kind, rarity: RARITIES.includes(body?.rarity) ? body.rarity : 'common' };
   if (kind !== 'extra') {
     meta.player = clean(body?.player, 40);
-    if (!meta.player) return { error: 'player' };
+    if (!meta.player && !hasPid && !String(body?.pid || '').trim()) return { error: 'player' };
+    if (!meta.player) delete meta.player;
     meta.rank = RANKS.includes(body?.rank) ? body.rank : 'R1';
   }
   if (kind === 'guest') {
@@ -293,6 +299,44 @@ export async function reviewSticker(id, approve, { by, now = Date.now(), env = p
   return { id, status: 'approved' };
 }
 
+/**
+ * A Steward changes a sent sticker's details before it's in the game (owner, 2026-12-20: "can
+ * the submitted stickers be editable, so I can alter rarities"): its name, who it is, rank,
+ * rarity and player ID; the id and pictures stay. A player ID left blank keeps the one kept;
+ * an approved one's ID is written to `uids` again. { id } or { error: code }.
+ */
+export async function updateMeta(key, body, { by, now = Date.now(), env = process.env } = {}) {
+  if (!/^[a-z0-9]{2,24}$/.test(String(key))) return { error: 'gone' };
+  const p = lanternPrefix(env);
+  const [metaJson, kept] =
+    (await store([['HMGET', keyOf(p, key), 'meta', 'pid']], { env }))[0] || [];
+  if (!metaJson) return { error: 'gone' };
+  const old = JSON.parse(metaJson);
+  if (old.mode || inGame(key)) return { error: 'gone' };
+  const { meta, pid, error } = checkMeta({ ...body, id: key }, { hasPid: Boolean(kept) });
+  if (error) return { error };
+  const keep = ['key', 'by', 'at', 'status', 'size', 'approvedBy', 'approvedAt'];
+  const full = {
+    ...meta,
+    ...Object.fromEntries(keep.filter((k) => k in old).map((k) => [k, old[k]])),
+  };
+  full.changedBy = clean(by, 40);
+  full.changedAt = now;
+  const newPid = pid || kept || '';
+  // A player's details without an ID kept don't keep one; odds & ends never do
+  const savePid = meta.kind === 'extra' ? '' : newPid;
+  await store(
+    [
+      ['HSET', keyOf(p, key), 'meta', JSON.stringify(full), 'pid', savePid],
+      ...(full.status === 'approved'
+        ? [savePid ? ['HSET', `${p}uids`, key, savePid] : ['HDEL', `${p}uids`, key]]
+        : []),
+    ],
+    { env },
+  );
+  return { id: key };
+}
+
 /** Takes one off the list; a player's ID written for a sticker never added is taken back. */
 export async function removeSticker(id, { env = process.env } = {}) {
   const p = lanternPrefix(env);
@@ -357,7 +401,9 @@ export async function handleNewSticker(req, res, { verify, isSteward, env = proc
             ? await removeSticker(id, { env })
             : body.type === 'lantern_sticker_undo'
               ? await submitUndo(id, { by, env })
-              : { error: 'unknown' };
+              : body.type === 'lantern_sticker_meta'
+                ? await updateMeta(id, body, { by, env })
+                : { error: 'unknown' };
     return res.status(out.error ? 400 : 200).json(out);
   } catch (err) {
     console.error('New stickers failed:', err?.message);

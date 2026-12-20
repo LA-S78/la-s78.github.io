@@ -1935,12 +1935,10 @@ sticker_new:
   kind_member_note: Il grado e la rarità seguiranno il giocatore nel gioco a partire dal giorno successivo; questo è solo l'inizio.
   kind_guest_note: Un ospite ottiene le proprie pagine dell'album. Aggiungi il server solo se proviene da un altro server.
   kind_extra_note: 'Non un giocatore: la rarità rimane quella scelta qui.'
-  player: Nome nel gioco (esatto)
   rank: Grado
   alliance: Tag della sua alleanza
   server: Il suo server (solo se diverso)
   rarity: Rarità
-  pid: ID giocatore (facoltativo, mantenuto privato)
   send: Invia per l'approvazione
   sending: Invio in corso…
   sent: "{name} è stato inviato. Attende l'approvazione di uno Steward qui sotto."
@@ -1965,7 +1963,6 @@ sticker_new:
   error_name: Dai un nome all'adesivo.
   error_id: L'id deve contenere da 2 a 24 lettere o cifre.
   error_taken: Un adesivo con quell'id esiste già. Cambia l'id.
-  error_player: Inserisci il nome del giocatore nel gioco.
   error_alliance: Inserisci il tag dell'alleanza dell'ospite.
   error_server: Il server deve essere un numero.
   error_pid: L'ID giocatore è composto solo da cifre.

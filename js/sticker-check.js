@@ -94,9 +94,9 @@
     const card = document.getElementById('st-sticker-new');
     if (!card || card.hidden || !window.StickerNew) return '';
     return `<span class="sc-edit">
-      <button type="button" class="btn sc-edit-btn" data-edit="${esc(s.id)}" title="${esc(L('edit_hint'))}">${ic('pencil')}<span>${esc(L('edit'))}</span></button>${
+      <button type="button" class="btn btn-secondary sc-edit-btn" data-edit="${esc(s.id)}" title="${esc(L('edit_hint'))}">${ic('pencil')}<span>${esc(L('edit'))}</span></button>${
         s.edited
-          ? `<button type="button" class="btn sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button>`
+          ? `<button type="button" class="btn btn-secondary sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button>`
           : ''
       }</span>`;
   }

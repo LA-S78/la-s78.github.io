@@ -1935,12 +1935,10 @@ sticker_new:
   kind_member_note: Rang und Seltenheit folgen dem Spieler ab dem nächsten Tag im Spiel; dies ist nur ein Anfang.
   kind_guest_note: Ein Gast erhält eigene Albumseiten. Gib den Server nur an, wenn er von einem anderen Server stammt.
   kind_extra_note: 'Kein Spieler: Die Seltenheit bleibt so, wie sie hier gewählt wurde.'
-  player: Name im Spiel (genau)
   rank: Rang
   alliance: Allianz-Tag
   server: Server (nur wenn abweichend)
   rarity: Seltenheit
-  pid: Spieler-ID (optional, bleibt privat)
   send: Zur Genehmigung senden
   sending: Sende…
   sent: "{name} wurde gesendet. Wartet unten auf die Genehmigung durch einen Verwalter."
@@ -1965,7 +1963,6 @@ sticker_new:
   error_name: Gib dem Sticker einen Namen.
   error_id: Die ID muss aus 2–24 Buchstaben oder Ziffern bestehen.
   error_taken: Ein Sticker mit dieser ID existiert bereits. Ändere die ID.
-  error_player: Gib den Namen des Spielers im Spiel ein.
   error_alliance: Gib den Allianz-Tag des Gastes ein.
   error_server: Der Server muss eine Nummer sein.
   error_pid: Eine Spieler-ID besteht nur aus Ziffern.

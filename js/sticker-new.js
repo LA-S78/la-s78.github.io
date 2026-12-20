@@ -21,6 +21,15 @@
   const ic = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
   const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
   const RANKS = ['R1', 'R2', 'R3', 'R4', 'R5'];
+
+  /**
+   * Odds & ends start Rare, players Common (owner, 2026-12-20: "Rare is the usual rarity"),
+   * until the rarity is picked by hand.
+   */
+  function defaultRarity(kindSelect, raritySelect) {
+    if (raritySelect.dataset.touched) return;
+    raritySelect.value = kindSelect.value === 'extra' ? 'rare' : 'common';
+  }
   const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
   const MAX_SEND = 3_000_000; // each picture, as the server takes it
 
@@ -182,6 +191,7 @@
       busy: false,
       list: [],
       edit: null,
+      details: null, // the request whose details are being changed (its key)
     };
     const urls = new Map(); // picture urls fetched (object URLs), by "id:file"
     const opt = (v, label, on) =>
@@ -193,7 +203,7 @@
       <form class="sn-form" id="sn-form" novalidate>
         <div class="sn-editing sn-wide" id="sn-editing" hidden>
           <p id="sn-editing-text"></p>
-          <button type="button" class="btn sn-btn" id="sn-edit-cancel">${ic('cross')}<span>${esc(L('edit_cancel'))}</span></button>
+          <button type="button" class="btn btn-secondary sn-btn" id="sn-edit-cancel">${ic('cross')}<span>${esc(L('edit_cancel'))}</span></button>
         </div>
         <label class="sn-field sn-wide sn-meta"><span>${esc(L('raw'))}</span>
           <input type="file" id="sn-file" accept="image/png,image/webp,image/jpeg"></label>
@@ -203,10 +213,10 @@
             <figure><div class="sn-pic is-dark" id="sn-prev-dark"></div><figcaption>${esc(L('preview_dark'))}</figcaption></figure>
           </div>
           <div class="sn-tools">
-            <label class="sn-check"><input type="checkbox" id="sn-bg"> ${esc(L('remove_bg'))}</label>
+            <label class="site-switch sn-check"><input type="checkbox" role="switch" id="sn-bg"> ${esc(L('remove_bg'))}</label>
             <label class="sn-field" id="sn-tol-row"><span>${esc(L('tolerance'))}</span>
               <input type="range" id="sn-tol" min="2" max="60" value="18"></label>
-            <label class="sn-check"><input type="checkbox" id="sn-outline"> ${esc(L('outline'))}</label>
+            <label class="site-switch sn-check"><input type="checkbox" role="switch" id="sn-outline"> ${esc(L('outline'))}</label>
             <p class="sn-note" id="sn-size"></p>
           </div>
         </div>
@@ -214,12 +224,12 @@
         <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
         <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind" data-site-select>
           ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('extra', L('kind_extra'))}</select></label>
-        <label class="sn-field sn-player"><span>${esc(L('player'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
+        <label class="sn-field sn-player"><span>${esc(L('player_either'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
         <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank" data-site-select>${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
         <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
         <label class="sn-field sn-guest"><span>${esc(L('server'))}</span><input type="number" id="sn-server" min="1" max="9999" inputmode="numeric"></label>
         <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity" data-site-select>${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
-        <label class="sn-field sn-player"><span>${esc(L('pid'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
+        <label class="sn-field sn-player"><span>${esc(L('pid_either'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
         <p class="sn-note sn-wide" id="sn-kind-note"></p>
         <div class="sn-actions sn-wide">
           <button type="submit" class="btn btn-primary" id="sn-send" disabled>${ic('plus')}<span>${esc(L('send'))}</span></button>
@@ -228,7 +238,7 @@
       </form>
       <div class="sn-list-head">
         <h4 class="sn-list-title">${esc(L('list_title'))}</h4>
-        <button type="button" class="btn sn-btn" id="sn-download" disabled>${ic('download')}<span>${esc(L('download_approved', { n: 0 }))}</span></button>
+        <button type="button" class="btn btn-secondary sn-btn" id="sn-download" disabled>${ic('download')}<span>${esc(L('download_approved', { n: 0 }))}</span></button>
       </div>
       <p class="sn-note" id="sn-download-note" role="status" aria-live="polite"></p>
       <div class="sn-list" id="sn-list"><p class="st-help">${esc(L('loading'))}</p></div>`;
@@ -265,7 +275,7 @@
         state.made &&
         $('sn-name').value.trim() &&
         /^[a-z0-9]{2,24}$/.test(id) &&
-        (kind() === 'extra' || $('sn-player').value.trim()) &&
+        (kind() === 'extra' || $('sn-player').value.trim() || $('sn-pid').value.trim()) &&
         (kind() !== 'guest' || $('sn-alliance').value.trim());
       $('sn-send').disabled = !ok || state.busy;
     }
@@ -410,8 +420,12 @@
       state.idTouched = true;
       ready();
     });
-    for (const id of ['sn-player', 'sn-alliance']) $(id).addEventListener('input', ready);
-    $('sn-kind').addEventListener('change', showKind);
+    for (const id of ['sn-player', 'sn-alliance', 'sn-pid']) $(id).addEventListener('input', ready);
+    $('sn-kind').addEventListener('change', () => {
+      defaultRarity($('sn-kind'), $('sn-rarity'));
+      showKind();
+    });
+    $('sn-rarity').addEventListener('change', () => ($('sn-rarity').dataset.touched = '1'));
 
     async function post(body) {
       const res = await fetch('/api/proposal', {
@@ -442,7 +456,7 @@
               'stewards_only',
               'login',
             ].includes(code)
-          ? L(`error_${code}`)
+          ? L(code === 'player' ? 'error_player_or_id' : `error_${code}`)
           : L('error_failed');
 
     $('sn-form').addEventListener('submit', async (e) => {
@@ -466,6 +480,7 @@
           }
           leaveEdit();
           $('sn-form').reset();
+          delete $('sn-rarity').dataset.touched;
           showKind();
           say(L('sent_edit', { name }), 'ok');
           await load();
@@ -509,6 +524,7 @@
         }
         say(L('sent', { name: $('sn-name').value.trim() }), 'ok');
         $('sn-form').reset();
+        delete $('sn-rarity').dataset.touched;
         state.img = state.made = state.file = null;
         state.idTouched = false;
         $('sn-make').hidden = true;
@@ -542,9 +558,10 @@
     function who(s) {
       if (s.kind === 'extra') return L('kind_extra');
       const rank = s.rank ? ` · ${s.rank}` : '';
+      const player = s.player || L('by_id');
       if (s.kind === 'guest')
-        return `${s.player} · [${s.alliance}]${s.server ? ` #${s.server}` : ''}${rank}`;
-      return `${s.player}${rank}`;
+        return `${player} · [${s.alliance}]${s.server ? ` #${s.server}` : ''}${rank}`;
+      return `${player}${rank}`;
     }
 
     /** Approved and not in the game yet: what the next update adds. */
@@ -591,6 +608,73 @@
       }
     }
 
+    /**
+     * A sent sticker's details, changed in its row (owner, 2026-12-20: "can the submitted
+     * stickers be editable, so I can alter rarities"): everything but its id and pictures. The
+     * player ID is never shown: blank keeps the one kept.
+     */
+    function detailsForm(s) {
+      const f = (name, label, input, cls = '') =>
+        `<label class="sn-field${cls}" data-for="${name}"><span>${esc(label)}</span>${input}</label>`;
+      const text = (name, value, max, extra = '') =>
+        `<input type="text" data-f="${name}" value="${esc(value ?? '')}" maxlength="${max}" autocomplete="off"${extra}>`;
+      return `<form class="sn-details" data-key="${esc(s.key || s.id)}" novalidate>
+        <p class="sn-details-title">${esc(L('details_title', { name: s.name }))}</p>
+        ${f('name', L('name'), text('name', s.name, 40))}
+        ${f('kind', L('kind'), `<select data-f="kind" data-site-select>${['member', 'guest', 'extra'].map((k) => opt(k, L(`kind_${k}`), s.kind === k)).join('')}</select>`)}
+        ${f('player', L('player_either'), text('player', s.player, 40), ' sn-player')}
+        ${f('rank', L('rank'), `<select data-f="rank" data-site-select>${RANKS.map((r) => opt(r, r, r === (s.rank || 'R3'))).join('')}</select>`, ' sn-player')}
+        ${f('alliance', L('alliance'), text('alliance', s.alliance, 8), ' sn-guest')}
+        ${f('server', L('server'), `<input type="number" data-f="server" value="${esc(s.server ?? '')}" min="1" max="9999" inputmode="numeric">`, ' sn-guest')}
+        ${f('rarity', L('rarity'), `<select data-f="rarity" data-site-select>${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`), r === s.rarity)).join('')}</select>`)}
+        ${f('pid', L('pid_either'), text('pid', '', 20, ` inputmode="numeric" placeholder="${esc(s.hasId ? L('pid_kept') : '')}"`), ' sn-player')}
+        <div class="sn-actions sn-wide">
+          <button type="submit" class="btn btn-primary">${ic('check')}<span>${esc(L('details_save'))}</span></button>
+          <button type="button" class="btn btn-secondary sn-btn" data-act="details-cancel">${ic('cross')}<span>${esc(L('details_cancel'))}</span></button>
+          <span class="sn-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>`;
+    }
+
+    /** Shows the details form's fields for its kind. */
+    function detailsKind(form) {
+      const k = form.querySelector('[data-f="kind"]').value;
+      form.querySelectorAll('.sn-player').forEach((x) => (x.hidden = k === 'extra'));
+      form.querySelectorAll('.sn-guest').forEach((x) => (x.hidden = k !== 'guest'));
+    }
+
+    async function saveDetails(form) {
+      const v = (name) => form.querySelector(`[data-f="${name}"]`).value.trim();
+      const status = form.querySelector('.sn-status');
+      const btn = form.querySelector('button[type="submit"]');
+      const key = form.dataset.key;
+      btn.disabled = true;
+      status.className = 'sn-status';
+      status.textContent = L('sending');
+      const k = v('kind');
+      const { ok, json } = await post({
+        type: 'lantern_sticker_meta',
+        id: key,
+        name: v('name'),
+        kind: k,
+        player: k === 'extra' ? '' : v('player'),
+        rank: v('rank'),
+        alliance: k === 'guest' ? v('alliance') : '',
+        server: k === 'guest' ? v('server') : '',
+        rarity: v('rarity'),
+        pid: k === 'extra' ? '' : v('pid'),
+      }).catch(() => ({ ok: false, json: {} }));
+      if (!ok) {
+        btn.disabled = false;
+        status.className = 'sn-status is-bad';
+        status.textContent = errorText(json.error);
+        return;
+      }
+      state.details = null;
+      say(L('details_saved', { name: v('name') }), 'ok');
+      await load();
+    }
+
     function drawList() {
       drawDownload();
       const box = $('sn-list');
@@ -603,11 +687,16 @@
           const status = s.added ? 'added' : s.status;
           // The request's key (a new sticker's id, or edit-<id> / undo-<id>)
           const key = s.key || s.id;
+          const details =
+            !s.mode && status !== 'added'
+              ? `<button type="button" class="btn btn-secondary sn-btn" data-act="details" data-id="${esc(key)}" aria-expanded="${state.details === key}">${ic('pencil')}<span>${esc(L('details'))}</span></button>`
+              : '';
           const actions =
-            status === 'waiting'
-              ? `<button type="button" class="btn sn-btn" data-act="approve" data-id="${esc(key)}">${ic('check')}<span>${esc(L('approve'))}</span></button>
-                 <button type="button" class="btn sn-btn" data-act="reject" data-id="${esc(key)}">${ic('cross')}<span>${esc(L('reject'))}</span></button>`
-              : `<button type="button" class="btn sn-btn" data-act="remove" data-id="${esc(key)}">${ic('trash')}<span>${esc(L(status === 'added' ? 'clear' : 'withdraw'))}</span></button>`;
+            details +
+            (status === 'waiting'
+              ? `<button type="button" class="btn btn-secondary sn-btn" data-act="approve" data-id="${esc(key)}">${ic('check')}<span>${esc(L('approve'))}</span></button>
+                 <button type="button" class="btn btn-secondary sn-btn" data-act="reject" data-id="${esc(key)}">${ic('cross')}<span>${esc(L('reject'))}</span></button>`
+              : `<button type="button" class="btn btn-secondary sn-btn" data-act="remove" data-id="${esc(key)}">${ic('trash')}<span>${esc(L(status === 'added' ? 'clear' : 'withdraw'))}</span></button>`);
           // A sticker in the game's own pictures (an edit: now; an undo: now, and the one coming
           // back), next to the request's
           const site = (src, label) =>
@@ -628,10 +717,11 @@
             <div class="sn-what">
               <strong>${esc(s.name)}</strong> <span class="sn-id">${esc(s.id)}</span>
               <span class="sn-line">${esc(line)}</span>
-              <span class="sn-line">${esc(L('sent_by', { name: s.by, date: when(s.at) }))}${s.approvedBy ? ` · ${esc(L('approved_by', { name: s.approvedBy }))}` : ''}</span>
+              <span class="sn-line">${esc(L('sent_by', { name: s.by, date: when(s.at) }))}${s.approvedBy ? ` · ${esc(L('approved_by', { name: s.approvedBy }))}` : ''}${s.changedBy ? ` · ${esc(L('changed_by', { name: s.changedBy }))}` : ''}</span>
               <span class="sn-badge is-${status}">${esc(L(`status_${status}`))}</span>
             </div>
             <div class="sn-row-actions">${actions}</div>
+            ${state.details === key ? detailsForm(s) : ''}
           </div>`;
         })
         .join('');
@@ -662,10 +752,30 @@
     }
 
     $('sn-download').addEventListener('click', download);
+    $('sn-list').addEventListener('change', (e) => {
+      const form = e.target.closest('.sn-details');
+      if (form && e.target.dataset.f === 'kind') detailsKind(form);
+    });
+    $('sn-list').addEventListener('submit', (e) => {
+      const form = e.target.closest('.sn-details');
+      if (!form) return;
+      e.preventDefault();
+      saveDetails(form);
+    });
     $('sn-list').addEventListener('click', async (e) => {
       const btn = e.target.closest('button[data-act]');
       if (!btn || btn.disabled) return;
       const { act, id } = btn.dataset;
+      if (act === 'details' || act === 'details-cancel') {
+        state.details = act === 'details' && state.details !== id ? id : null;
+        drawList();
+        const form = $('sn-list').querySelector('.sn-details');
+        if (form) {
+          detailsKind(form);
+          form.querySelector('[data-f="name"]').focus();
+        }
+        return;
+      }
       // Rejecting or taking one off can't be undone: press twice
       if (act !== 'approve' && !btn.classList.contains('is-sure')) {
         el.querySelectorAll('.is-sure').forEach((b) => b.classList.remove('is-sure'));
