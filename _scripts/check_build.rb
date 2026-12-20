@@ -54,13 +54,23 @@ bad_links = Dir.glob("#{SITE}/**/*.html").reject { |p| p.start_with?("#{SITE}/ap
                 .select { |p| File.read(p, invalid: :replace) =~ %r{href="//[a-z_]+\.html} }
 fail!('Pages contain protocol-relative links (empty site.active_lang?)', bad_links) unless bad_links.empty?
 
-# 5. Keep the service-worker precache small (a first visit downloads all of it).
+# 5. Keep what one phone saves small (a first visit downloads it): the shared files and one
+#    language's pages (sw.js installList; the largest language is counted). The list holds all
+#    eight languages, but a phone saves another only when its reader switches to it (owner,
+#    2026-12-20: the offline copy in the reader's language only).
 sw = File.read(File.join(SITE, 'sw.js')) rescue ''
 list_json = sw[/precacheList = (\[.*?\]);/m, 1]
 if list_json
-  kb = JSON.parse(list_json).sum { |e| File.size?(File.join(SITE, e['url'])).to_i } / 1024
-  puts "Service-worker precache: #{kb} KB"
-  fail!("Precache is #{kb} KB (limit #{MAX_PRECACHE_KB} KB). Check _scripts/precache_list.rb.") if kb > MAX_PRECACHE_KB
+  sizes = Hash.new(0)
+  JSON.parse(list_json).each do |e|
+    lang = e['url'][%r{\A/(en|de|es|fr|it|ru|tr|uk)/}, 1] || 'shared'
+    sizes[lang] += File.size?(File.join(SITE, e['url'])).to_i
+  end
+  largest = sizes.reject { |k, _| k == 'shared' }.max_by { |_, v| v } || ['none', 0]
+  kb = (sizes['shared'] + largest[1]) / 1024
+  all_kb = sizes.values.sum / 1024
+  puts "Service-worker precache: #{kb} KB on a phone (shared #{sizes['shared'] / 1024} KB + #{largest[0]} #{largest[1] / 1024} KB); #{all_kb} KB in all languages"
+  fail!("A phone's precache is #{kb} KB (limit #{MAX_PRECACHE_KB} KB). Check _scripts/precache_list.rb.") if kb > MAX_PRECACHE_KB
 else
   fail!('No precache list found in _site/sw.js')
 end
