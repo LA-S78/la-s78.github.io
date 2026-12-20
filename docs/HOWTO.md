@@ -609,7 +609,10 @@ many different players, page opens, stokes, stickers claimed and claims pressed 
 average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
 the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
-`api/_lantern_engage.js` and its card.
+`api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
+holds a sticker that just fell back from the website until Discord has it too (about 0.1 s
+after Discord accepts the game message's edit), so neither side sees it first; turn it off to
+compare, and the website sees a sticker as soon as it falls, as before.
 **Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
 sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
 can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark

@@ -686,7 +686,7 @@
           ${
             hidden.length
               ? `<label class="mg-add">${esc(L('add_column'))}
-                  <select class="mg-add-select"><option value="">${esc(L('add_pick'))}</option>${hidden
+                  <select class="mg-add-select" data-site-select aria-label="${esc(L('add_pick'))}"><option value="">${esc(L('add_pick'))}</option>${hidden
                     .map(
                       (k) =>
                         `<option value="${esc(k)}">${esc(columnTitle(k))}${k.startsWith('x:') ? ` (${esc(L('from_sheet'))})` : ''}</option>`,

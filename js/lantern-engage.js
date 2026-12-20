@@ -100,6 +100,10 @@
           <button type="button" class="btn ${data.on ? 'btn-secondary' : 'btn-primary'} le-toggle"${loading ? ' disabled' : ''}>${esc(L(data.on ? 'pause' : 'resume'))}</button>
         </div>
         <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
+        <div class="le-switch le-hold${data.dropHold !== false ? ' is-on' : ''}" role="status">
+          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_on' : 'hold_off'))}</span>
+          <button type="button" class="btn btn-secondary le-hold-toggle" aria-pressed="${data.dropHold !== false}"${loading ? ' disabled' : ''}>${esc(L(data.dropHold !== false ? 'hold_turn_off' : 'hold_turn_on'))}</button>
+        </div>
         ${data.pushKey ? `<p class="st-small le-push-key">${esc(L('push_key', { name: data.pushKey.keyName }))}${data.pushKey.odd ? ` <strong>${esc(L('push_key_odd'))}</strong>` : ''}</p>` : ''}
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">
@@ -149,14 +153,20 @@
       );
       el.querySelector('.le-reload').addEventListener('click', () => load());
       el.querySelector('.le-toggle').addEventListener('click', () => load(data.on ? 'off' : 'on'));
+      el.querySelector('.le-hold-toggle').addEventListener('click', () =>
+        load('', data.dropHold !== false ? 'off' : 'on'),
+      );
     }
 
-    /** The figures (set: 'on' or 'off' resumes or pauses the tracker first). */
-    async function load(set = '') {
+    /** The figures (set: 'on' or 'off' resumes or pauses the tracker first;
+     *  hold: the same for the sticker timing, api/_lantern.js revealDrop). */
+    async function load(set = '', hold = '') {
       loading = true;
       if (data) render();
       try {
-        const r = await ask(`lantern=engagement&days=${range}${set ? `&set=${set}` : ''}`);
+        const r = await ask(
+          `lantern=engagement&days=${range}${set ? `&set=${set}` : ''}${hold ? `&hold=${hold}` : ''}`,
+        );
         const out = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(out.error || r.statusText);
         if (!Array.isArray(out.days)) throw new Error(r.statusText || 'no data');

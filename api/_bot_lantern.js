@@ -591,7 +591,7 @@ export async function checkLanternPost({
         return null;
       });
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
-  const reveal = (edit = null) => (fell?.drop ? revealDrop({ env, edit }) : null);
+  const reveal = (edit = null) => (fell?.held ? revealDrop({ env, edit }) : null);
   const post = await readPost({ env });
   if (!post?.channel || !post?.message) {
     await reveal();
@@ -819,7 +819,7 @@ async function doStoke(ctx, { uid, name, site }) {
   // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
   const waitUntil = getWaitUntil();
   const edit = refreshPost(site);
-  const shown = out.dropped ? revealDrop({ edit }) : null;
+  const shown = out.held ? revealDrop({ edit }) : null;
   if (waitUntil) {
     waitUntil(
       Promise.all([

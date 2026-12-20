@@ -443,6 +443,7 @@ const keys = (env, uid = '') => {
     theme: `${p}theme`,
     rarity: `${p}rarity`,
     hearth: `${p}hearth`,
+    dropHold: `${p}drop-hold`, // '0': the sticker-timing balance off (revealDrop); on otherwise
   };
 };
 const flatHash = (list) => {
@@ -1333,6 +1334,14 @@ export async function announceBeacon(
  * side, as before.
  */
 export const DROP_REVEAL_MARGIN_MS = 100;
+/** The switch for it (Steward Tools: to compare with and without; on unless turned off). */
+export async function readDropHold({ env = process.env } = {}) {
+  const [v] = await store([['GET', keys(env).dropHold]], { env });
+  return v !== '0';
+}
+export async function saveDropHold(on, { env = process.env } = {}) {
+  await store([['SET', keys(env).dropHold, on ? '1' : '0']], { env });
+}
 export const DROP_REVEAL_MAX_MS = 1000;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function revealDrop({ env = process.env, edit = null } = {}) {
@@ -1436,12 +1445,13 @@ export async function stoke({
 }) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
-    const [raw, rarity, hearth, mine] = await store(
+    const [raw, rarity, hearth, mine, holdOff] = await store(
       [
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
         ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt', 'ach', 'achNew'],
+        ['GET', k.dropHold],
       ],
       { env },
     );
@@ -1464,11 +1474,14 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
+    // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
+    // unless a Steward turned that off (Steward Tools' engagement card)
+    out.held = Boolean(out.dropped) && holdOff !== '0';
     await announceBeacon(out.beacon, {
       env,
       now,
       act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid, tab }),
-      hold: Boolean(out.dropped), // told once Discord has it: revealDrop, by the caller
+      hold: out.held,
     });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
@@ -1533,11 +1546,12 @@ export async function wildDrop({
   also = null,
 } = {}) {
   const k = keys(env);
-  const [raw, rarity, hearth] = await store(
+  const [raw, rarity, hearth, holdOff] = await store(
     [
       ['GET', k.beacon],
       ['GET', k.rarity],
       ['HGETALL', k.hearth],
+      ['GET', k.dropHold],
     ],
     { env },
   );
@@ -1555,8 +1569,10 @@ export async function wildDrop({
     env,
   });
   if (Number(saved) !== 1) return null;
-  await announceBeacon(b, { env, now, hold: Boolean(fell?.drop) }); // revealDrop: the caller
+  const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
+  await announceBeacon(b, { env, now, hold: held });
   return {
+    held,
     drop: fell ? b.drop : null,
     event: b.event && b.event !== before.event ? b.event : null,
   };
