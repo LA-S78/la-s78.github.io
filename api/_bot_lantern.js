@@ -62,6 +62,7 @@ import {
   WINNERS,
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
+import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture } from './_lantern_eventpic.js';
 import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
 import {
@@ -605,6 +606,7 @@ export async function checkLanternPost({
     readShown({ env }),
     readTheme({ env, now: at }),
   ]);
+  if (!dryRun) await lowAlert(beacon, env, at);
   const now = shownAs(beacon, at, theme.id);
   const dropped = {
     ...(fell?.drop ? { dropped: fell.drop.sticker } : {}),
@@ -630,6 +632,12 @@ export async function checkLanternPost({
   return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
 }
 
+/** Phone alerts: the fire nearly out (api/_lantern_alerts.js); never fails the check. */
+const lowAlert = (beacon, env, now) =>
+  alertIfLow(lanternPrefix(env), coldAt(beacon, now), { env, now }).catch((err) =>
+    console.error('Lantern: the low-fire alert failed:', err.message),
+  );
+
 /**
  * The 1-minute check (owner, 2026-12-20: "refreshing the game's stoke timer and state more
  * often … doesn't re-run a ton of unnecessary functions every minute"): POST /api/calendar
@@ -642,6 +650,7 @@ export async function checkLanternPost({
 export async function checkLanternShown({ site, env = process.env, now = Date.now() } = {}) {
   if (!lanternReady()) return { skipped: 'no store' };
   const { post, beacon, shown, theme, round } = await readForCheck({ env, now });
+  await lowAlert(beacon, env, now);
   if (!post?.channel || !post?.message) return { skipped: 'no message' };
   if (round) return { skipped: 'spark round' }; // the round has the message; it restores it
   const nowShown = shownAs(beacon, now, theme.id);
@@ -822,7 +831,7 @@ async function doStoke(ctx, { uid, name, site }) {
   const waitUntil = getWaitUntil();
   const edit = refreshPost(site);
   const shown = out.dropped
-    ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held })
+    ? followDrop({ edit, drop: out.beacon?.drop, from: 'discord', held: out.held, uid })
     : null;
   if (waitUntil) {
     waitUntil(

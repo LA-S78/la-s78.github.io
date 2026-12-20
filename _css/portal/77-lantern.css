@@ -741,6 +741,19 @@
 .ln-alerts-btn[aria-pressed='true'] {
   color: var(--text-main);
 }
+/* Phone alerts: "Also when a sticker falls" (js/lantern.js, syncDevice) */
+.ln-alert-drops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary, inherit);
+}
+.ln-alert-drops[hidden] {
+  display: none;
+}
 .ln-hint[hidden] {
   display: none;
 }

@@ -48,6 +48,7 @@ import {
 import { STICKERS } from './_lantern_stickers.js';
 import { countCmds } from './_lantern_stats.js';
 import { store } from './_map_session.js';
+import { alertEvent } from './_lantern_alerts.js';
 
 const MIN = 60 * 1000;
 /**
@@ -643,7 +644,7 @@ export async function testEvent(
   { env = process.env, now = Date.now(), rand = Math.random } = {},
 ) {
   if (lanternPrefix(env) === 'ln:live:') throw new Error('Not on the live site');
-  return changeBeacon(
+  const out = await changeBeacon(
     (b) => {
       if (kind === 'end') {
         return b.event
@@ -659,6 +660,10 @@ export async function testEvent(
     },
     { env, now },
   );
+  // Phone alerts, as for any event (so they can be tried on the test site)
+  if (kind !== 'end' && out?.beacon)
+    await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
+  return out;
 }
 
 /**
@@ -685,5 +690,7 @@ export async function stewardEvent(
     },
     { env, now },
   );
+  if (kind !== 'end' && out?.beacon)
+    await alertEvent(lanternPrefix(env), out.beacon.event, { env, now });
   return { result: out?.beacon ? (kind === 'end' ? 'ended' : 'started') : why };
 }

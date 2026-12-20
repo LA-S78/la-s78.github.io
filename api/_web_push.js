@@ -72,7 +72,10 @@ export function encryptPush(sub, payload, { local = null, salt = crypto.randomBy
 /** The site's VAPID keys, or null when they aren't set (push is then off). */
 export function vapidConfig(env = process.env) {
   const publicKey = String(env.VAPID_PUBLIC_KEY || '').trim();
-  const d = fromB64u(String(env.VAPID_PRIVATE_KEY || '').trim());
+  // (a key with leading zero bytes can come out shorter: padded back to 32)
+  const raw = fromB64u(String(env.VAPID_PRIVATE_KEY || '').trim());
+  const d =
+    raw.length >= 30 && raw.length < 32 ? Buffer.concat([Buffer.alloc(32 - raw.length), raw]) : raw;
   const pub = fromB64u(publicKey);
   if (pub.length !== 65 || pub[0] !== 4 || d.length !== 32) return null;
   return { publicKey: b64u(pub), d, pub };

@@ -358,6 +358,42 @@ self.addEventListener('notificationclick', (event) => {
   );
 });
 
+// 5c. Phone alerts (api/_lantern_alerts.js): a message from the push service, shown as a
+//     notification (tag ln-alert: it replaces the page's own, js/lantern.js). Not while the
+//     game's page is open and in front, where the news shows anyway; except on iPhone and iPad,
+//     where every message must show one.
+self.addEventListener('push', (event) => {
+  let d = {};
+  try {
+    d = event.data ? event.data.json() : {};
+  } catch {
+    d = {};
+  }
+  if (!d.title) return;
+  event.waitUntil(
+    (async () => {
+      const apple = /iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent);
+      const tabs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const watching = tabs.some(
+        (c) => c.visibilityState === 'visible' && c.focused && /lantern\.html/.test(c.url),
+      );
+      if (watching && !apple) return;
+      const url = new URL(
+        /^\/(?:[a-z]{2}\/)?lantern\.html$/.test(d.url || '') ? d.url : '/lantern.html',
+        self.location.origin,
+      ).href;
+      await self.registration.showNotification(d.title, {
+        body: String(d.body || ''),
+        tag: 'ln-alert',
+        renotify: true,
+        icon: '/images/favicon.png',
+        timestamp: Number(d.at) || Date.now(),
+        data: { url },
+      });
+    })(),
+  );
+});
+
 // 6. Rescue for pages too old to show the update toast (before November 2026): without it
 //    nothing ever tells a new version to take over, so it would wait forever. A new version
 //    asks the open pages first; current pages answer (js/main.js) and show the toast as

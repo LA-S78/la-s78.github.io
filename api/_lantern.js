@@ -75,6 +75,7 @@ import { memoOn, store } from './_map_session.js';
 import { countCmds, countSnatch, statOfKey } from './_lantern_stats.js';
 import { getWaitUntil } from './_after_response.js';
 import { logDrop } from './_lantern_engage.js';
+import { alertEvent, alertLater } from './_lantern_alerts.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import {
   BELLOWS_STEP,
@@ -1369,9 +1370,18 @@ export async function revealDrop({ env = process.env, edit = null } = {}) {
  * Discord has it if `held` (revealDrop), and put in the drop timing log while the engagement
  * tracker counts (api/_lantern_engage.js logDrop). `edit`: Discord's game message being updated.
  */
-export async function followDrop({ env = process.env, edit = null, drop, from, held }) {
+export async function followDrop({ env = process.env, edit = null, drop, from, held, uid = '' }) {
   const told = held ? revealDrop({ env, edit }) : null;
-  await Promise.all([told, logDrop(lanternPrefix(env), { drop, from, held, edit, told }, { env })]);
+  // Phone alerts (api/_lantern_alerts.js), for devices that asked for stickers: once the pages
+  // have it, so a phone is never ahead of Discord either
+  const alert = Promise.resolve(told).then(() =>
+    alertLater('drop', { prefix: lanternPrefix(env), env, ttl: 60, except: uid }),
+  );
+  await Promise.all([
+    told,
+    alert,
+    logDrop(lanternPrefix(env), { drop, from, held, edit, told }, { env }),
+  ]);
 }
 
 /**
@@ -1586,11 +1596,9 @@ export async function wildDrop({
   if (Number(saved) !== 1) return null;
   const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
   await announceBeacon(b, { env, now, hold: held });
-  return {
-    held,
-    drop: fell ? b.drop : null,
-    event: b.event && b.event !== before.event ? b.event : null,
-  };
+  const event = b.event && b.event !== before.event ? b.event : null;
+  if (event) await alertEvent(lanternPrefix(env), event, { env, now }); // phone alerts
+  return { held, drop: fell ? b.drop : null, event };
 }
 
 /**
