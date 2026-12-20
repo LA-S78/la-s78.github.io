@@ -2454,6 +2454,7 @@ lantern:
   round_started: "A spark round has begun: catch the sparks as they reach the lanterns!"
   round_caught: "Caught! +{xp} XP, +{coins} coins."
   round_shiny: "🌟 You found a shiny sticker among the embers: {name} ({rarity}, +{xp} XP)!"
+  round_shiny_other: "🌟 {name} found a Shiny sticker among the embers: {sticker} ({rarity})."
   round_taken: "Someone was quicker."
   round_none: "No spark there: wait a moment."
   round_over_none: "The sparks have died down. You didn't catch one this time."

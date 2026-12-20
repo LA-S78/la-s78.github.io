@@ -534,6 +534,14 @@ export async function roundOver(site, env = process.env) {
               })
             : say('bot_lantern.round_last_none')
         }`,
+        // The Shiny stickers caught during it, then the end's
+        ...(last.shiny || []).map((f) =>
+          say('bot_lantern.round_shiny_found', {
+            name: f.name,
+            sticker: STICKERS.find((s) => s.id === f.sticker)?.name || f.sticker,
+            rarity: say(`bot_lantern.rarity_${f.rarity}`),
+          }),
+        ),
         ...(last.prizes || []).map((p) => giftLine({ ...p, mine: false })),
       ]),
     );

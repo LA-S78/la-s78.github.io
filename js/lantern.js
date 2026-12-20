@@ -1890,24 +1890,39 @@ function showRound(feed) {
     ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
     : '';
   if (feed.over) endRound();
-  if (feed.prizes) showPrizes(rd, feed.prizes);
+  if (feed.prizes) showPrizes(rd, feed.prizes, feed.shiny || []);
 }
 
-/** The stickers found at the round's end, under its summary (once). */
-function showPrizes(rd, prizes) {
+/**
+ * The stickers found at the round's end, and others' Shiny ones caught during it (the player's
+ * own are in the summary already), under its summary (once).
+ */
+function showPrizes(rd, prizes, shiny = []) {
   if (rd.prized || state.round !== rd) return;
   rd.prized = true;
-  if (!prizes.length) return;
-  const lines = prizes.map((p) => {
-    const s = state.data?.stickers.find((x) => x.id === p.sticker);
-    return t('event_gift', {
-      name: p.name,
-      sticker: s?.name || p.sticker,
-      rarity: rarityName(p.rarity),
-    });
-  });
-  // Their own (by name: the round's news has no IDs) with its picture, as Discord's summary
   const me = state.data?.me?.name;
+  const others = shiny
+    .filter((f) => f.name !== me)
+    .map((f) => {
+      const s = state.data?.stickers.find((x) => x.id === f.sticker);
+      return t('round_shiny_other', {
+        name: f.name,
+        sticker: s?.name || f.sticker,
+        rarity: rarityName(f.rarity),
+      });
+    });
+  if (!prizes.length && !others.length) return;
+  const lines = others.concat(
+    prizes.map((p) => {
+      const s = state.data?.stickers.find((x) => x.id === p.sticker);
+      return t('event_gift', {
+        name: p.name,
+        sticker: s?.name || p.sticker,
+        rarity: rarityName(p.rarity),
+      });
+    }),
+  );
+  // Their own (by name: the round's news has no IDs) with its picture, as Discord's summary
   const mine = prizes.find((p) => p.name === me);
   const toast = $('ln-round-toast');
   tell(
