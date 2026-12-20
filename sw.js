@@ -11,7 +11,8 @@ permalink: /sw.js
    Google's Workbox, downloaded from storage.googleapis.com every time the worker started,
    which a browser cannot check; owner decision to replace it.) It does five jobs:
      1. keeps the app shell for offline use: the shared styles, scripts and small images, the
-        pages of the reader's language, and any other page the reader opens; on an update it
+        pages of the reader's language, every page of any other language the reader switches
+        to (owner, 2026-12-20), and any other page the reader opens; on an update it
         downloads only the files whose fingerprint changed;
      2. keeps up to 100 other images for 30 days;
      3. live data (/api/state, /api/calendar): always fresh when online, last good copy offline;
@@ -72,8 +73,9 @@ async function putShell(cache, url, revision, response) {
  * What this version saves on install. The list has every file in all eight languages, but a
  * phone only needs:
  *   - the shared files (styles, scripts, images, files outside the language folders);
- *   - every page of the reader's language: the language of the open page(s), else the one
- *     remembered from last time, else English;
+ *   - every page of the reader's languages: those of the open page(s) and those remembered
+ *     from last time (any language the reader switched to stays kept: keepLanguage), else
+ *     English;
  *   - any other page this phone already saved (a page of another language it visited), so
  *     an update refreshes it too and it never goes stale.
  * Workbox (before November 2026) saved all languages: its copy is only used to avoid
@@ -90,10 +92,8 @@ async function installList() {
     if (!name.startsWith('asylum-shell-') || name === SHELL_CACHE) continue;
     const cache = await caches.open(name);
     for (const request of await cache.keys()) alreadySaved.add(new URL(request.url).pathname);
-    if (!langs.size) {
-      const remembered = await cache.match(LANGUAGES_KEY);
-      if (remembered) (await remembered.json()).forEach((lang) => langs.add(lang));
-    }
+    const remembered = await cache.match(LANGUAGES_KEY);
+    if (remembered) (await remembered.json().catch(() => [])).forEach((lang) => langs.add(lang));
   }
   if (!langs.size) langs.add('en');
   const list = shellList.filter(({ url }) => {
@@ -131,6 +131,54 @@ async function fillShell() {
 self.addEventListener('install', (event) => {
   event.waitUntil(fillShell());
 });
+
+/**
+ * A page opened in a language this phone doesn't keep yet (the reader switched language):
+ * that language is kept from now on, and all its pages are saved in the background, three at
+ * a time. Best effort: a file that fails is simply fetched when opened, and the next update
+ * fills the rest (installList reads the kept languages).
+ */
+const keeping = new Set();
+async function keepLanguage(lang) {
+  if (!lang || keeping.has(lang)) return;
+  keeping.add(lang);
+  try {
+    const cache = await caches.open(SHELL_CACHE);
+    const saved = await cache.match(LANGUAGES_KEY);
+    const langs = saved ? await saved.json().catch(() => []) : [];
+    if (langs.includes(lang)) return;
+    const queue = shellList.filter(({ url }) => langOf(url) === lang);
+    let reached = false; // the network answered (or nothing was missing): not an offline visit
+    let missing = false;
+    const worker = async () => {
+      for (let entry = queue.shift(); entry; entry = queue.shift()) {
+        try {
+          if (await cache.match(entry.url)) continue;
+          missing = true;
+          const response = await fetch(entry.url, { cache: 'no-cache' });
+          reached = true;
+          if (response.ok) await putShell(cache, entry.url, entry.revision, response);
+        } catch {
+          // offline or a failed file: left for when it's opened, or the next update
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 3 }, worker));
+    // Kept from now on (the next update saves it all again). Not when the visit was offline:
+    // the page shown then was the Home page, not that language.
+    if (reached || !missing) {
+      const now = await cache.match(LANGUAGES_KEY);
+      const latest = now ? await now.json().catch(() => []) : [];
+      if (!latest.includes(lang))
+        await cache.put(
+          LANGUAGES_KEY,
+          new Response(JSON.stringify([...latest, lang]), { headers: { 'content-type': 'application/json' } }),
+        );
+    }
+  } finally {
+    keeping.delete(lang);
+  }
+}
 
 // Once this version is in charge: remove older shell copies and Workbox's old caches.
 // (The image and live-data stores are kept: they don't depend on the version.)
@@ -216,18 +264,22 @@ async function liveData(request) {
 // ---------- 4. Pages that weren't saved ----------
 // Straight from the network; offline, the Home page in the reader's language (always saved).
 
+async function homeFallback(request, err) {
+  const path = new URL(request.url).pathname;
+  const lang = (path.match(LANGS) || [])[1] || 'en';
+  const shell = await caches.open(SHELL_CACHE);
+  for (const url of [`/${lang}/index.html`, '/en/index.html', '/index.html']) {
+    const saved = await shell.match(url);
+    if (saved) return saved;
+  }
+  throw err;
+}
+
 async function pageOrHomeFallback(request) {
   try {
     return await fetch(request);
   } catch (err) {
-    const path = new URL(request.url).pathname;
-    const lang = (path.match(LANGS) || [])[1] || 'en';
-    const shell = await caches.open(SHELL_CACHE);
-    for (const url of [`/${lang}/index.html`, '/en/index.html', '/index.html']) {
-      const saved = await shell.match(url);
-      if (saved) return saved;
-    }
-    throw err;
+    return homeFallback(request, err);
   }
 }
 
@@ -245,6 +297,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   const shellUrl = shellUrlFor(url);
+  // A page opened in another language: that whole language is kept too (keepLanguage)
+  // (a page visit: a navigation, or Turbo's fetch of a page, which asks for HTML)
+  const pageVisit =
+    request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
+  if (shellUrl && pageVisit) event.waitUntil(keepLanguage(langOf(shellUrl)));
   if (shellUrl) {
     event.respondWith(
       (async () => {
@@ -254,8 +311,11 @@ self.addEventListener('fetch', (event) => {
         // Not saved yet (a page of another language, or the first visit while installing):
         // from the network, and saved with its fingerprint, so it works offline next time
         // and the next update refreshes it
-        const response = await fetch(request);
-        if (response.ok && REVISIONS.has(shellUrl)) {
+        // (offline, a page of a language not kept: the Home page, as for pages never saved)
+        const response = await fetch(request).catch((err) =>
+          pageVisit ? homeFallback(request, err) : Promise.reject(err),
+        );
+        if (response.ok && REVISIONS.has(shellUrl) && !response.headers.get('X-Revision')) {
           event.waitUntil(putShell(cache, shellUrl, REVISIONS.get(shellUrl), response.clone()));
         }
         return response;
