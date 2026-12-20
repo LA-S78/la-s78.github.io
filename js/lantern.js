@@ -1596,7 +1596,7 @@ const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
  * A notice as cards (owner, 2026-12-20: "clear separation between different insights"): a
  * card a line, its first part the headline and the parts after " · " small chips (the dots
  * kept in the text, hidden, so it still reads as one line). The stickers' pictures go in the
- * cards that name a sticker (bold, not an achievement), in order; a close button clears it.
+ * cards that name a sticker (bold, not an achievement), in order; each card has its close button.
  */
 function notice(toast, lines, tone = '', pics = []) {
   const list = lines
@@ -1614,15 +1614,16 @@ function notice(toast, lines, tone = '', pics = []) {
     if (at >= 0) free[at] = false;
     picFor[Math.max(at, 0)].push(img);
   }
+  const close = `<button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}"></button>`;
   const cards = list.map((l, i) => {
     const [head, ...rest] = l.split(' · ');
     const chips = rest
       .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
       .join('');
     const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
-    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div></div>`;
+    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div>${close}</div>`;
   });
-  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div><button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}">×</button>`;
+  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div>`;
 }
 
 /** The lines a notice shows now (for adding to it). */
@@ -2336,8 +2337,12 @@ function start() {
   $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
   // A notice's close button (owner, 2026-12-20: notices dismissable)
   $('ln-app').addEventListener('click', (e) => {
+    // Each card closes by itself; the last one clears the notice
     const x = e.target.closest('.ln-dismiss');
-    if (x) notice(x.closest('[role="status"]'), []);
+    if (!x) return;
+    const toast = x.closest('[role="status"]');
+    x.closest('.ln-card').remove();
+    if (!toast.querySelector('.ln-card')) notice(toast, []);
   });
   // The game's rules and odds behind "Info ›" (remembered on this device)
   const info = $('ln-info');

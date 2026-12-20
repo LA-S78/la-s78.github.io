@@ -639,9 +639,6 @@
    the details after it as small chips; one close button beside them */
 .ln-toast:not(:empty),
 .ln-round-toast:not(:empty) {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
   text-align: left;
 }
 .ln-cards {
@@ -674,6 +671,7 @@
   color: var(--ln-tone, inherit);
 }
 .ln-card-body {
+  flex: 1;
   min-width: 0;
 }
 .ln-card-head {
@@ -697,8 +695,10 @@
 }
 .ln-dismiss {
   flex: none;
+  align-self: flex-start;
   width: 28px;
   height: 28px;
+  margin: -4px -6px 0 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -707,6 +707,10 @@
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
+}
+/* (drawn here, so the notice's text stays only its words) */
+.ln-dismiss::before {
+  content: '×';
 }
 .ln-dismiss:hover,
 .ln-dismiss:focus-visible {
