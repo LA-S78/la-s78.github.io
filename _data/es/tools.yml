@@ -2043,28 +2043,28 @@ usage_card:
   title: Uso del plan gratuito
   loading: Cargando…
   failed: 'No se pudieron cargar las cifras de uso: {error}'
-  help: 'El sitio cuenta su propio uso de los planes gratuitos: comandos de almacenamiento de Upstash y CPU activa y llamadas a funciones de Vercel. El sitio en vivo y el de pruebas comparten ambos, por lo que se cuentan los dos. Cada servidor guarda sus conteos cada pocos minutos, así que las cifras van un poco retrasadas y un poco bajas; las páginas propias de Upstash y Vercel son la palabra final.'
-  reload: Refrescar
+  help: 'El sitio cuenta su propio uso de los planes gratuitos: comandos de almacenamiento de Upstash, y CPU activa y llamadas a funciones de Vercel. El sitio en vivo y el sitio de prueba comparten ambos, por lo que se contabilizan los dos. Cada servidor guarda sus cuentas cada pocos minutos, por lo que las cifras van un poco retrasadas y son algo bajas; las páginas propias de Upstash y Vercel tienen la última palabra.'
+  reload: Actualizar
   meter_commands: Comandos de almacenamiento de Upstash
   meter_cpuMs: CPU activa de Vercel
   meter_calls: Llamadas a funciones de Vercel
   state_ok: OK
   state_watch: Vigilancia
   state_over: Excedido a fin de mes
-  bar_label: "{used}% utilizado, {projected}% a finales de mes"
+  bar_label: "{used}% usado, {projected}% al final del mes"
   used: "{used} de {limit} ({pct}%)"
   projected: proyectado {n}
   today: Hoy {n}
   pace: aprox. {n} al día
-  sites: En vivo {live} · sitio de pruebas {dev}
+  sites: En vivo {live} · sitio de prueba {dev}
   lined_from: alineado con la cifra real el {when}
-  flag_passes: "{what}: a este ritmo el mes termina en cerca de {n}, superando el límite gratuito alrededor del {when}."
-  flag_over: "{what}: {n} usados, superando el límite gratuito."
-  not_counted: 'No contado aquí: almacenamiento de funciones de Vercel, transferencia de datos y solicitudes CDN (solo Vercel puede verlos).'
-  parts_title: En qué se usó hoy
+  flag_passes: "{what}: a este ritmo, el mes termina en cerca de {n}, superando el límite gratuito alrededor del {when}."
+  flag_over: "{what}: {n} usado, superando el límite gratuito."
+  not_counted: 'No se cuenta aquí: almacenamiento de funciones, transferencia de datos y solicitudes CDN de Vercel (solo Vercel puede verlos).'
+  parts_title: Distribución del uso de hoy
   outside_cpu: 'Fuera de las llamadas: {starts} iniciando {n} servidores (aprox. {each} cada uno) · {after} después de responder (imágenes, actualizaciones en vivo, guardado) y entre llamadas.'
-  parts_note: La CPU de una parte se mide por llamada, por lo que las llamadas que se ejecutan al mismo tiempo pueden contar parte de ella dos veces; el medidor de arriba cuenta la CPU de cada servidor una vez.
-  nothing_yet: Nada contado aún hoy.
+  parts_note: La CPU de una parte se mide por llamada, por lo que las llamadas que se ejecutan al mismo tiempo pueden contabilizar parte de ello dos veces; el medidor de arriba cuenta la CPU de cada servidor una vez.
+  nothing_yet: Nada contado hoy todavía.
   col_part: Parte del sitio
   col_commands: Comandos de almacenamiento
   col_cpu: CPU
@@ -2072,6 +2072,7 @@ usage_card:
   part_lantern-discord: Linterna en Discord (botones, álbumes, perfiles, rondas)
   part_lantern-page: Página de Linterna (sitio web y Actividad)
   part_check: Verificación de 5 minutos (recordatorios, mensaje de Linterna, tareas diarias)
+  part_lantern-check: Verificación de 1 minuto de Linterna (el color del mensaje de Discord)
   part_board: Tablero de planificación y mapa
   part_discord: Otros comandos y botones de Discord
   part_site: Todo lo demás (páginas, herramientas de Steward, inicio de sesión)
@@ -2082,7 +2083,7 @@ usage_card:
   minutes: "{m} min {s} s"
   seconds: "{s} s"
   line_title: Alinear con las cifras reales
-  line_help: Escribe lo que muestran Upstash y Vercel ahora (cualquiera de ellos; los espacios en blanco mantienen el último). La tarjeta entonces añade sus propios conteos desde ahí, y dice qué tan separados estaban. Si el mes de un plan no comienza el día 1, indica su día de inicio.
+  line_help: Escribe lo que muestran Upstash y Vercel ahora (cualquiera de ellos; los espacios en blanco mantienen el último valor). La tarjeta sumará entonces sus propias cuentas desde ahí e indicará la diferencia. Si el mes de un plan no comienza el día 1, indica su día de inicio.
   field_commands: Comandos de Upstash este mes
   field_cpu: CPU activa de Vercel (minutos)
   field_calls: Llamadas a funciones de Vercel
@@ -2093,7 +2094,7 @@ usage_card:
   fewer: menos
   more: más
   apart: "{what}, alineado el {when}: el sitio había contado un {pct}% {dir} que la cifra real."
-  apart_late: "{what}, alineado el {when}: el sitio había contado un {pct}% {dir} que la cifra real (solo comenzó a contar el {since}, por lo que esto incluye lo que ocurrió antes)."
+  apart_late: "{what}, alineado el {when}: el sitio había contado un {pct}% {dir} que la cifra real (solo comenzó a contar el {since}, así que esto incluye lo anterior)."
 board_pings:
   title: Notificaciones del tablero de planificación
   loading: Cargando…

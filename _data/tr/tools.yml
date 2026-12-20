@@ -2043,57 +2043,58 @@ usage_card:
   title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
   failed: 'Kullanım verileri yüklenemedi: {error}'
-  help: 'Site, kendi ücretsiz plan kullanımını sayar: Upstash depo komutları ve Vercel Aktif CPU ve fonksiyon çağrıları. Canlı site ve test sitesi her ikisini de paylaştığı için ikisi de sayılır. Her sunucu sayılarını birkaç dakikada bir kaydettiğinden rakamlar biraz geriden ve düşük gelir; Upstash ve Vercel''in kendi sayfaları nihai bilgiyi sunar.'
+  help: 'Site, kendi ücretsiz plan kullanımını sayar: Upstash depolama komutları ve Vercel Aktif CPU ve fonksiyon çağrıları. Canlı site ve test sitesi her ikisini de paylaştığından, her ikisi de sayılır. Her sunucu sayılarını birkaç dakikada bir kaydeder, bu yüzden rakamlar biraz geriden gelir ve biraz düşüktür; Upstash ve Vercel''in kendi sayfaları kesin bilgiyi verir.'
   reload: Yenile
-  meter_commands: Upstash depo komutları
+  meter_commands: Upstash depolama komutları
   meter_cpuMs: Vercel Aktif CPU
   meter_calls: Vercel fonksiyon çağrıları
   state_ok: Tamam
-  state_watch: İzleme
+  state_watch: İzleniyor
   state_over: Ay sonunda aşıldı
-  bar_label: "%{used} kullanıldı, ay sonunda %{projected}"
-  used: "{limit} içinden {used} (%{pct})"
+  bar_label: "%{used} kullanıldı, ay sonunda %{projected} olacak"
+  used: "{limit} üzerinden {used} ({pct}%)"
   projected: tahmini {n}
   today: Bugün {n}
   pace: günlük yaklaşık {n}
   sites: Canlı {live} · test sitesi {dev}
-  lined_from: gerçek rakamlarla {when} tarihinde hizalandı
-  flag_passes: "{what}: bu hızla ay sonunda yaklaşık {n} olacak, ücretsiz limit yaklaşık {when} tarihinde aşılacak."
+  lined_from: "{when} tarihinde gerçek rakamlarla eşleştirildi"
+  flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
   flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
-  not_counted: 'Burada sayılmayanlar: Vercel''in fonksiyon depolama, veri transferi ve CDN istekleri (bunları sadece Vercel görebilir).'
+  not_counted: 'Burada sayılmayanlar: Vercel''in fonksiyon depolaması, veri transferi ve CDN istekleri (bunları sadece Vercel görebilir).'
   parts_title: Bugünkü kullanımın dağılımı
-  outside_cpu: 'Çağrıların dışında: {n} sunucuyu başlatan {starts} (her biri için yaklaşık {each}) · yanıt verdikten sonra (resimler, canlı güncellemeler, kaydetme) ve çağrılar arasında {after}.'
-  parts_note: Bir parçanın CPU'su çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar CPU'nun bir kısmını iki kez sayabilir; yukarıdaki sayaç her sunucunun CPU'sunu bir kez sayar.
-  nothing_yet: Bugün henüz hiçbir şey sayılmadı.
+  outside_cpu: 'Çağrıların dışında: {starts} başlangıç {n} sunucu ({each} civarında her biri) · {after} yanıtlamadan sonra (resimler, canlı güncellemeler, kaydetme) ve çağrılar arasında.'
+  parts_note: Bir parçanın CPU'su çağrı başına ölçülür, bu yüzden aynı anda çalışan çağrılar bir kısmını iki kez sayabilir; yukarıdaki sayaç her sunucunun CPU'sunu bir kez sayar.
+  nothing_yet: Bugün henüz bir şey sayılmadı.
   col_part: Sitenin parçası
-  col_commands: Depo komutları
+  col_commands: Depolama komutları
   col_cpu: CPU
   col_calls: Çağrılar
-  part_lantern-discord: Discord'da Fener (butonlar, albümler, profiller, turlar)
-  part_lantern-page: Fener sayfası (web sitesi ve Aktivite)
-  part_check: 5 dakikalık kontrol (hatırlatıcılar, Fener mesajı, günlük işler)
-  part_board: Planlama tahtası ve harita
+  part_lantern-discord: Discord'da Lantern (butonlar, albümler, profiller, turlar)
+  part_lantern-page: Lantern sayfası (web sitesi ve Aktivite)
+  part_check: 5 dakikalık kontrol (hatırlatıcılar, Lantern mesajı, günlük işler)
+  part_lantern-check: 1 dakikalık Lantern kontrolü (Discord mesajının rengi)
+  part_board: Planlama panosu ve harita
   part_discord: Diğer Discord komutları ve butonları
-  part_site: Geri kalan her şey (sayfalar, Steward araçları, oturum açma)
+  part_site: Diğer her şey (sayfalar, Steward araçları, oturum açma)
   days_title: Son 7 gün
   col_day: Gün (UTC)
   day_today: "{day} (şimdiye kadar)"
   hours: "{h} s {m} dk"
   minutes: "{m} dk {s} sn"
   seconds: "{s} sn"
-  line_title: Gerçek rakamlarla hizala
-  line_help: Upstash ve Vercel'de şu an görünenleri girin (herhangi biri; boş bırakılanlar sonuncusunu korur). Kart oradan kendi sayımlarını ekler ve ne kadar fark olduğunu belirtir. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü girin.
+  line_title: Gerçek rakamlarla eşleştirme
+  line_help: Upstash ve Vercel'in şu anda gösterdiklerini girin (herhangi biri; boş bırakılanlar sonuncuyu korur). Kart oradan itibaren kendi sayılarını ekler ve aradaki farkı belirtir. Bir planın ayı 1'inde başlamıyorsa, başlangıç gününü girin.
   field_commands: Bu ayki Upstash komutları
   field_cpu: Vercel Aktif CPU (dakika)
   field_calls: Vercel fonksiyon çağrıları
-  field_upstash_day: Upstash ayı hangi gün başlıyor
-  field_vercel_day: Vercel ayı hangi gün başlıyor
+  field_upstash_day: Upstash ayı şu gün başlar
+  field_vercel_day: Vercel ayı şu gün başlar
   save: Kaydet
   saved: Kaydedildi.
   fewer: daha az
   more: daha fazla
-  apart: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı."
-  apart_late: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı (sayıma yalnızca {since} tarihinde başladığı için bu, öncesini de içerir)."
+  apart: "{what}, {when} tarihinde eşleştirildi: site gerçek rakamdan %{pct} {dir} saymıştı."
+  apart_late: "{what}, {when} tarihinde eşleştirildi: site gerçek rakamdan %{pct} {dir} saymıştı (saymaya sadece {since} tarihinde başladığı için, bu önceki dönemi de içerir)."
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…

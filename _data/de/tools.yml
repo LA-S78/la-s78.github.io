@@ -2041,28 +2041,28 @@ lantern_engage:
   note: 'Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Zählungen. Ein Spieler, der zwei Orte nutzt, zählt einmal unter „Spieler“ und einmal an jedem Ort. Die automatischen Überprüfungen der Seite werden nicht gezählt, nur was Spieler aktiv tun; Album und Shop auf der Seite sind immer sichtbar und werden daher nur in Discord gezählt.'
 usage_card:
   title: Nutzung des Gratis-Plans
-  loading: Lade...
+  loading: Lädt…
   failed: 'Die Nutzungszahlen konnten nicht geladen werden: {error}'
-  help: 'Die Seite zählt ihre eigene Nutzung der Gratis-Pläne: Upstash Store-Befehle sowie Vercel Active CPU und Funktionsaufrufe. Die Live-Seite und die Testseite teilen sich beides, daher werden beide gezählt. Jeder Server speichert seine Zählungen alle paar Minuten, daher hinken die Zahlen ein wenig hinterher und sind leicht zu niedrig; die eigenen Seiten von Upstash und Vercel sind maßgebend.'
+  help: 'Die Seite zählt ihre eigene Nutzung der Gratis-Pläne: Upstash-Store-Befehle sowie Vercel Active CPU und Funktionsaufrufe. Die Live-Seite und die Test-Seite teilen sich beides, daher wird beides gezählt. Jeder Server speichert seine Zählungen alle paar Minuten, daher laufen die Zahlen ein wenig hinterher und sind leicht zu niedrig; die Seiten von Upstash und Vercel selbst sind maßgebend.'
   reload: Aktualisieren
-  meter_commands: Upstash Store-Befehle
+  meter_commands: Upstash-Store-Befehle
   meter_cpuMs: Vercel Active CPU
-  meter_calls: Vercel Funktionsaufrufe
+  meter_calls: Vercel-Funktionsaufrufe
   state_ok: OK
   state_watch: Beobachten
   state_over: Zum Monatsende überschritten
-  bar_label: "{used}% genutzt, {projected}% zum Ende des Monats"
+  bar_label: "{used}% genutzt, {projected}% bis zum Monatsende"
   used: "{used} von {limit} ({pct}%)"
   projected: prognostiziert {n}
   today: Heute {n}
   pace: ca. {n} pro Tag
-  sites: Live {live} · Testseite {dev}
+  sites: Live {live} · Test-Seite {dev}
   lined_from: abgeglichen mit dem echten Wert am {when}
-  flag_passes: "{what}: bei diesem Tempo endet der Monat bei etwa {n}, das Gratis-Limit wird um {when} überschritten."
+  flag_passes: "{what}: bei diesem Tempo endet der Monat bei ca. {n}, Überschreitung des Gratis-Limits um den {when}."
   flag_over: "{what}: {n} genutzt, Gratis-Limit überschritten."
-  not_counted: 'Hier nicht gezählt: Vercel-Funktionsspeicher, Datentransfer und CDN-Anfragen (kann nur Vercel einsehen).'
-  parts_title: Wo die heutige Nutzung anfiel
-  outside_cpu: 'Außerhalb der Aufrufe: {starts} Starten von {n} Servern (ca. {each} pro Server) · {after} nach der Antwort (Bilder, Live-Updates, Speichern) und zwischen den Aufrufen.'
+  not_counted: 'Nicht hier gezählt: Vercels Funktionsspeicher, Datentransfer und CDN-Anfragen (nur Vercel kann diese sehen).'
+  parts_title: Wohin die heutige Nutzung floss
+  outside_cpu: 'Außerhalb der Aufrufe: {starts} starten {n} Server (ca. {each} jeweils) · {after} nach dem Antworten (Bilder, Live-Updates, Speichern) und zwischen Aufrufen.'
   parts_note: Die CPU eines Teils wird pro Aufruf gemessen, daher können gleichzeitig laufende Aufrufe einen Teil davon doppelt zählen; das Messgerät oben zählt die CPU jedes Servers einmal.
   nothing_yet: Heute wurde noch nichts gezählt.
   col_part: Teil der Seite
@@ -2070,9 +2070,10 @@ usage_card:
   col_cpu: CPU
   col_calls: Aufrufe
   part_lantern-discord: Laterne in Discord (Buttons, Alben, Profile, Runden)
-  part_lantern-page: Laternen-Seite (Website und Aktivität)
-  part_check: 5-Minuten-Check (Erinnerungen, Laternen-Nachricht, tägliche Jobs)
-  part_board: Planungs-Board und Karte
+  part_lantern-page: Laternen-Seite (Webseite und Aktivität)
+  part_check: 5-Minuten-Check (Erinnerungen, Laternen-Nachricht, tägliche Aufgaben)
+  part_lantern-check: 1-Minuten-Laternen-Check (die Farbe der Discord-Nachricht)
+  part_board: Planungsboard und Karte
   part_discord: Andere Discord-Befehle und Buttons
   part_site: Alles andere (Seiten, Steward-Tools, Anmelden)
   days_title: Letzte 7 Tage
@@ -2082,18 +2083,18 @@ usage_card:
   minutes: "{m} Min. {s} Sek."
   seconds: "{s} Sek."
   line_title: Mit den echten Werten abgleichen
-  line_help: Gib ein, was Upstash und Vercel jetzt anzeigen (einer von beiden reicht; leere Felder behalten den letzten Wert). Die Karte addiert dann ab dort ihre eigenen Zählungen und zeigt an, wie weit sie auseinanderlagen. Wenn ein Monatsplan nicht am 1. beginnt, gib den Starttag an.
+  line_help: Gib ein, was Upstash und Vercel jetzt anzeigen (einer von beiden reicht; leere Felder behalten den letzten Wert). Die Karte addiert dann ihre eigenen Zählungen von dort an und gibt an, wie weit sie voneinander abwichen. Wenn der Monat eines Plans nicht am 1. beginnt, gib den Starttag an.
   field_commands: Upstash-Befehle diesen Monat
   field_cpu: Vercel Active CPU (Minuten)
-  field_calls: Vercel Funktionsaufrufe
+  field_calls: Vercel-Funktionsaufrufe
   field_upstash_day: Upstash-Monat beginnt an Tag
   field_vercel_day: Vercel-Monat beginnt an Tag
   save: Speichern
   saved: Gespeichert.
   fewer: weniger
   more: mehr
-  apart: "{what}, abgeglichen am {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert."
-  apart_late: "{what}, abgeglichen am {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert (da die Zählung erst am {since} begann, ist alles davor enthalten)."
+  apart: "{what}, abgeglichen {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert."
+  apart_late: "{what}, abgeglichen {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert (sie begann erst am {since} zu zählen, daher beinhaltet dies, was davor kam)."
 board_pings:
   title: Planungsboard-Pings
   loading: Wird geladen…
