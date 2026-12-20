@@ -946,6 +946,15 @@
   align-items: center;
   gap: 6px;
 }
+.le-push {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0.75rem;
+}
+.le-push:not(.is-on) {
+  font-weight: 600;
+}
 .le-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));

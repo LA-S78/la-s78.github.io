@@ -406,8 +406,9 @@ updates are on.
 2. Create two **apps**: one for the live site (for example "LA-S78 live") and one for
    dev.la-s78.app ("LA-S78 dev"), so test boards never reach live pages.
 3. In each app → **API Keys** → **Create a new API key**, named "planning board", with the
-   capabilities **Publish**, **Subscribe** and **Presence**, limited to channels `board:*` if
-   offered. Copy the whole key (it looks like `xxxxxx.yyyyyy:zzzzzzzz`).
+   capabilities **Publish**, **Subscribe** and **Presence**, for all channels, or if you limit
+   them, for both `board:*` (the planning board) and `lantern:*` (Keep the Lantern Lit's live
+   updates). Copy the whole key (it looks like `xxxxxx.yyyyyy:zzzzzzzz`), with no quotes.
 4. Vercel → the project → **Settings** → **Environment Variables**: add `ABLY_API_KEY`,
    **Sensitive**, with the live app's key for **Production** and the dev app's key for
    **Preview**. The keys reach the sites on their next deployment.
@@ -416,7 +417,8 @@ updates are on.
    the Activity (the board keeps checking instead).
 6. Check: open the Territory map in the Activity as a Steward, open a board, and look for the
    green dot by the season's name. Ably's dashboard (the app → **Stats**) shows the messages and
-   connections.
+   connections. Steward Tools' Lantern engagement card also says "Live updates: on" or "off"
+   (off: no usable key, so the game's pages only check every 30 seconds and see stickers late).
 
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.

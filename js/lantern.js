@@ -2103,10 +2103,21 @@ function runRound() {
 
 // Live news of rounds and of the beacon through Ably (as the planning board's,
 // js/map-session.js): connected while the page is in view; if it can't connect, the page asks
-// instead
-const push = { on: false, realtime: null, failed: 0, starting: false };
+// instead, and tries again later, waiting longer each time (5 s, 10 s, … up to 5 minutes).
+// It used to give up for good after three failures (2026-12-20: phones and the installed app
+// lose connections often, and were left on the 30-second checks). Only a site with no Ably
+// key (no_push) stops trying.
+const push = { on: false, realtime: null, failed: 0, starting: false, retry: null };
+const PUSH_RETRY_MAX_MS = 5 * 60 * 1000;
+function retryPush() {
+  clearTimeout(push.retry);
+  if (push.failed >= 99) return;
+  const wait = Math.min(PUSH_RETRY_MAX_MS, 5000 * 2 ** Math.max(0, push.failed - 1));
+  push.retry = setTimeout(startPush, wait);
+}
 async function startPush() {
-  if (push.realtime || push.starting || push.failed > 2 || document.hidden) return;
+  if (push.realtime || push.starting || push.failed >= 99 || document.hidden) return;
+  clearTimeout(push.retry);
   push.starting = true;
   try {
     const first = await api('GET', null, { what: 'push' });
@@ -2137,13 +2148,27 @@ async function startPush() {
     });
     push.realtime = realtime;
     realtime.connection.on((change) => {
+      // Ably gave up on this connection (it retries 'disconnected' and 'suspended' itself):
+      // a new one later
+      if (['failed', 'closed'].includes(change.current) && push.realtime === realtime) {
+        push.realtime = null;
+        push.failed += 1;
+        retryPush();
+      }
       const on = change.current === 'connected';
       if (on === push.on) return;
+      const again = on && push.was;
       push.on = on;
+      if (on) {
+        push.was = true;
+        push.failed = 0;
+      }
       if (!on && !state.paused) schedule(); // back to the 30-second checks
       // Lost: back to asking (and a round under way is asked for at once)
       if (!on && state.round && !state.round.over) pollRound();
-      // Connected again: whatever was missed meanwhile comes with the next look
+      // Connected again: one look at once for whatever was missed meanwhile (also on a page
+      // left untouched, whose checks have stopped: it would otherwise stay out of date)
+      if (again) check();
       if (on && state.round && !state.round.over) pollRound(true);
     });
     const channel = realtime.channels.get(first.json.channel);
@@ -2156,6 +2181,7 @@ async function startPush() {
     channel.subscribe('beacon', (msg) => takeBeacon(msg.data));
   } catch {
     push.failed += 1;
+    retryPush();
   } finally {
     push.starting = false;
   }
@@ -2166,8 +2192,10 @@ function stopPush() {
   } catch {
     // already closed
   }
+  clearTimeout(push.retry);
   push.realtime = null;
   push.on = false;
+  push.was = false;
 }
 
 // --- Embers over the brazier ---

@@ -2087,6 +2087,8 @@ lantern_engage:
   state_off: "Paused: nothing is being counted. What was counted before stays here."
   pause: "Pause"
   resume: "Resume counting"
+  push_on: "Live updates: on. Pages see stokes and stickers as they happen."
+  push_off: "Live updates: off. No usable Ably key (ABLY_API_KEY in Vercel), so pages only check every 30 seconds and see stickers late."
   players_all: "Different players, last {n} days"
   via_web: "Website"
   via_activity: "Activity"
