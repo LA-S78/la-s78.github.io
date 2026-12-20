@@ -302,6 +302,16 @@ reminders:
 # codes as they are: **bold**, `/commands`, and {time}-style placeholders that become
 # Discord timestamps. (The older /sb, /rules and /map texts are in _source/bot.md.)
 
+bot_translate:
+  footer: "Translated from {from} to {to} by Claude · only you can see this"
+  same: "This message is already in {language}."
+  empty: "(nothing came back)"
+  nothing: "There's no text in that message to translate."
+  not_set_up: "Translation isn't set up yet. A Steward needs to add the key."
+  resting: "Translation is resting until next month: this month's budget is used up."
+  too_many: "You've translated a lot today. Try again tomorrow."
+  too_long: "That message is too long to translate here."
+  failed: "The translation didn't work this time. Try again in a moment."
 bot_common:
   off_week: "Off-Week"
   kw_week: "Kingdom War Week {n}"
@@ -913,6 +923,7 @@ bot_register:
 # word (api/_command_text.js finds translations by the English text). Discord allows at
 # most 100 characters; a longer translation is left out (Discord then shows the English).
 bot_commands:
+  translate: "Translate"
   calendar: "See the Capitol and today's events"
   calendar_view: "What to show (blank: the Capitol card)"
   calendar_view_capitol: "👑 Capitol: holder, daily reset and what's next"

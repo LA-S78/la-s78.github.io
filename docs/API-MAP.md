@@ -34,6 +34,7 @@ Each endpoint's own header comment lists what it hosts too.
 | Event editing | `/api/manage-event` | `_kw_battle.js`, `_event_optins.js`, `_guild_roles.js` |
 | Discord reminders | `/api/calendar` POST `check-reminders` | `_reminders.js`, `_calendar_cards.js` |
 | `/menu` in Discord (opens the Activity) | `/api/interactions` | `_bot_menu.js` |
+| **Translate** on a message in Discord (Apps menu) | `/api/interactions` | `_bot_translate.js` (Claude, the store for the day's copies and the month's spend) |
 | `/calendar` in Discord | `/api/interactions`, cards via `/api/map-image?card=` | `_bot_calendar.js`, `_calendar_cards.js`, `_card_fonts.js` (built) |
 | Capitol rotation and reward cycle | `/api/state`, `/api/calendar`, `/api/nominate` | `_rotation_schedule.js` (the rotation wheel), `_reward_period.js`, `_reward_quota.js` (quotas), `_rewards_ids.js` |
 | Nominations and the King's console | `/api/nominate`, `/nominate` in Discord | `_nominations.js`, `_nomination_assign.js`, `_bot_rewards.js` |

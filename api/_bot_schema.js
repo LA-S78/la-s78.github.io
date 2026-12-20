@@ -187,6 +187,8 @@ const ALLIANCE_COMMANDS = [
     description: 'Open the LA-S78 portal here in Discord',
     type: 1,
   },
+  // A message command: right-click or long-press a message → Apps → Translate (api/_bot_translate.js)
+  { name: 'Translate', type: 3 },
 ];
 
 /**

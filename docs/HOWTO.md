@@ -318,6 +318,8 @@ or Claude) before merging. The pieces:
 3. **Alliance servers:** if registered alliance servers should get it too, add it to
    `ALLIANCE_COMMANDS_SCHEMA` in `api/_bot_schema.js` (one list, used by both
    `/registerbot` and the website's registration).
+   A command on a message (the **Apps** menu, like Translate) is `{ name: 'Translate', type: 3 }`:
+   no description or options; it gets the message in `interaction.data.resolved.messages`.
 4. **Translated replies:** put the message text in `_source/bot.md` (all 8 language
    blocks) and read it via `getBotStrings(lang)`.
 
@@ -731,6 +733,29 @@ If the private key is ever shared by mistake, make a new pair the same way and r
 every device then signs up again by itself the next time its player opens the page. The Key
 maker's **Random secret** makes a long random value for any other password-like setting (for
 example `REMINDER_SECRET`), in the same way.
+
+## Turn on Translate in Discord (once)
+
+**Apps → Translate** on any message gives a private translation into the reader's Discord
+language, by Claude. It needs an Anthropic API key (a secret: only in Vercel, never in GitHub,
+Discord or a chat).
+
+1. At console.anthropic.com: sign in, add a little credit under **Billing**, and set a
+   **spend limit** there (for example $10 a month): the hard stop if anything goes wrong.
+2. **API Keys → Create Key** (name it after the site), and copy it.
+3. In Vercel → the project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`,
+   marked **Sensitive**, for **Production** (and Preview if you want it on the test site's bot,
+   which Discord doesn't call today). Optional: `TRANSLATE_MONTHLY_CENTS` (default 500 = $5 a
+   month) and `TRANSLATE_DAILY_PER_USER` (default 40).
+4. Redeploy the live site (Deployments → the latest → Redeploy).
+5. The main servers get the command by themselves when this change reaches `main`
+   (`.github/discord.json`). Alliance servers: a Steward runs `/registerbot` → **Sync All
+   Registered Servers**.
+6. Try it: in Discord, long-press (phone) or right-click (computer) a message → **Apps** →
+   **Translate**. Discord translates into the language set in Discord's own settings
+   (User Settings → Language).
+
+If the key is ever shared by mistake, delete it in the Console and make a new one.
 
 ## Stay within the free limits
 
