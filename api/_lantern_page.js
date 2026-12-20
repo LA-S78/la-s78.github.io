@@ -15,6 +15,8 @@
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
+//   POST { action: 'lantern-device', sub, drops, lang, path | off }   phone alerts: this device
+//                                        saved or forgotten (api/_lantern_alerts.js)
 //   POST { action: 'lantern-catch', round, col }   a lantern pressed in a spark round
 //   POST { action: 'lantern-stoke' }     a stoke, as Discord's Stoke button
 //   POST { action: 'lantern-claim' }     a claim, as Discord's Claim button
@@ -151,6 +153,8 @@ import {
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
+import { forgetDevice, saveDevice } from './_lantern_alerts.js';
+import { vapidConfig } from './_web_push.js';
 import {
   TRADER_COST,
   achievementList,
@@ -290,6 +294,8 @@ async function view(
     // page can hear its news through Ably (else it asks every 2 s while one runs)
     round,
     push: Boolean(pushConfig()),
+    // Phone alerts (api/_lantern_alerts.js): the key a device subscribes with (null: off)
+    devicePush: vapidConfig()?.publicKey || null,
     ...(test ? { test: true } : {}),
   };
 }
@@ -372,6 +378,22 @@ export async function lanternPage(req, res, { session, steward }) {
       }
       return res.status(200).json({ access: await readAccess(), roles: listed });
     }
+    if (req.method === 'POST' && req.body?.action === 'lantern-device') {
+      // Phone alerts: this device's subscription saved (refreshed on every visit), or
+      // forgotten (off); `drops`: stickers too (api/_lantern_alerts.js)
+      const b = req.body || {};
+      if (b.off) {
+        await forgetDevice(lanternPrefix(), uid, b.sub?.endpoint);
+        return res.status(200).json({ device: null });
+      }
+      const out = await saveDevice(lanternPrefix(), uid, b.sub, {
+        drops: b.drops === true,
+        lang: String(b.lang || ''),
+        path: String(b.path || ''),
+      });
+      if (out.error) return res.status(400).json({ error: say('api_lantern.push_bad') });
+      return res.status(200).json({ device: { drops: out.drops } });
+    }
     if (req.method === 'GET' && req.query?.lantern === 'engagement') {
       // Stewards only: the tracker's last days (js/lantern-engage.js)
       if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
@@ -439,7 +461,7 @@ export async function lanternPage(req, res, { session, steward }) {
       await count('stoke');
       await refreshDiscord(req, {
         sparks: true,
-        drop: out.dropped ? { drop: out.beacon?.drop, from: via, held: out.held } : null,
+        drop: out.dropped ? { drop: out.beacon?.drop, from: via, held: out.held, uid } : null,
       });
       const { beacon: _b, daily, held: _h, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)

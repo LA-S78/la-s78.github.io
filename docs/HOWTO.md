@@ -707,6 +707,26 @@ always may.
 
 With both the switch and every role off, only Stewards can play there (the card asks first).
 
+## Turn on phone alerts for Keep the Lantern Lit (once)
+
+Phone alerts need a key pair: a public key (not a secret) and a private key (a secret: only in
+Vercel, never in GitHub or a chat). Make them on your own computer, with Node installed:
+
+```
+node -e "const c=require('crypto').createECDH('prime256v1');c.generateKeys();console.log('VAPID_PUBLIC_KEY='+c.getPublicKey('base64url'));console.log('VAPID_PRIVATE_KEY='+c.getPrivateKey('base64url'))"
+```
+
+1. In Vercel → the project → **Settings → Environment Variables**, add both lines' values:
+   `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (mark this one **Sensitive**), for
+   **Production and Preview** (one pair serves both sites).
+2. Redeploy (Deployments → the latest → Redeploy), so the functions see them.
+3. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
+   or iPad, first add the site to the Home Screen (Share → Add to Home Screen) and open it from
+   there. Then close the page; on the test site, start a test event (Test panel) to see one.
+
+If the private key is ever shared by mistake, make a new pair and replace both: every device
+then signs up again by itself the next time its player opens the page.
+
 ## Stay within the free limits
 
 The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):

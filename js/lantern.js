@@ -1800,6 +1800,7 @@ function take(json) {
   draw();
   if (json.round) showRound(json.round);
   if (json.push) startPush();
+  if (!device.synced && 'devicePush' in json) syncDevice();
 }
 
 /**
@@ -2496,10 +2497,109 @@ function calmAlerts() {
 function drawAlertsBtn() {
   const btn = $('ln-alerts');
   btn.hidden = !canNotify();
+  const on = !btn.hidden && alertsOn();
+  $('ln-alert-drops').hidden = !(on && device.on);
+  $('ln-alert-drops-box').checked = stored(DROPS_KEY) === '1';
+  // iPhone and iPad: Web Push only from the Home Screen
+  const hint = $('ln-alerts-device');
+  hint.hidden = !(on && !device.on && isApple() && !standalone());
+  hint.textContent = hint.hidden ? '' : t('alerts_ios');
   if (btn.hidden) return;
-  const on = alertsOn();
   btn.setAttribute('aria-pressed', String(on));
   $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
+}
+
+// --- Phone alerts (owner, 2026-12-20): Web Push (api/_lantern_alerts.js), so this device is
+// told with the page closed: a spark round or an event starting, the fire nearly out, and
+// stickers if the player asks. On with "Alert me" where the browser can (not in Discord; on
+// iPhone and iPad only from the Home Screen); the device is saved again on every visit.
+
+const DROPS_KEY = 'ln-alert-drops';
+const device = { synced: false, on: false };
+const isApple = () =>
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = () =>
+  window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+const canPush = () =>
+  canNotify() &&
+  'PushManager' in window &&
+  'serviceWorker' in navigator &&
+  Boolean(state.data?.devicePush);
+const b64u = (bytes) =>
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+const fromB64u = (s) =>
+  Uint8Array.from(
+    atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)),
+    (c) => c.charCodeAt(0),
+  );
+
+/** This device's subscription (made, or made again for a new key, when `make`). */
+async function deviceSub(make) {
+  const reg = await Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, no) => setTimeout(() => no(new Error('no worker')), 5000)),
+  ]);
+  let sub = await reg.pushManager.getSubscription();
+  const key = state.data.devicePush;
+  const had = sub?.options?.applicationServerKey;
+  if (sub && make && had && b64u(new Uint8Array(had)) !== key) {
+    await sub.unsubscribe();
+    sub = null;
+  }
+  if (!sub && make) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: fromB64u(key),
+    });
+  }
+  return sub;
+}
+
+/** Saves this device for alerts (or forgets it, alerts off). `told`: say so once it works. */
+async function syncDevice(told = false) {
+  device.synced = true;
+  if (!canPush()) {
+    device.on = false;
+    drawAlertsBtn();
+    return;
+  }
+  try {
+    if (!alertsOn()) {
+      const sub = await deviceSub(false);
+      if (sub) {
+        await api('POST', { action: 'lantern-device', off: true, sub: { endpoint: sub.endpoint } });
+        await sub.unsubscribe();
+      }
+      device.on = false;
+    } else {
+      const sub = await deviceSub(true);
+      const { ok } = await api('POST', {
+        action: 'lantern-device',
+        sub: sub.toJSON(),
+        drops: stored(DROPS_KEY) === '1',
+        lang: (document.documentElement.lang || 'en').slice(0, 2),
+        path: location.pathname,
+      });
+      device.on = ok;
+      if (ok && told) say([t('alerts_device_said')], 'ok');
+    }
+  } catch {
+    device.on = false;
+  }
+  drawAlertsBtn();
+}
+
+function toggleDrops(e) {
+  try {
+    localStorage.setItem(DROPS_KEY, e.target.checked ? '1' : '0');
+  } catch {
+    // (not remembered)
+  }
+  syncDevice();
 }
 
 async function toggleAlerts() {
@@ -2522,6 +2622,7 @@ async function toggleAlerts() {
     } else say([t('alerts_blocked')], 'bad');
   }
   drawAlertsBtn();
+  await syncDevice(true);
 }
 
 // --- Embers over the brazier ---
@@ -2661,6 +2762,7 @@ function start() {
   drawLive();
   drawAlertsBtn();
   $('ln-alerts').addEventListener('click', toggleAlerts);
+  $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));

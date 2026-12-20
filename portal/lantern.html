@@ -103,6 +103,9 @@ strings: [lantern]
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
       <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-pressed="false" hidden><span aria-hidden="true">🔔</span><span id="ln-alerts-text"></span></button>
+      <!-- Phone alerts (js/lantern.js, syncDevice): stickers too, if the player asks -->
+      <label class="site-switch ln-alert-drops" id="ln-alert-drops" title="{{ "lantern.alerts_drops_help" | t }}" hidden><input type="checkbox" role="switch" id="ln-alert-drops-box"> {{ "lantern.alerts_drops" | t }}</label>
+      <p class="ln-hint" id="ln-alerts-device" hidden></p>
       <p class="ln-hint" id="ln-hint" hidden></p>
       <!-- Whether the live updates (Ably) are connected, and why not (js/lantern.js, drawLive) -->
       <p class="ln-hint ln-live" id="ln-live" hidden></p>

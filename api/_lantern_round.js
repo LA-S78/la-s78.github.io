@@ -60,6 +60,7 @@ import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
 import { giftChance } from './_lantern_events.js';
 import { stickerCard } from './_lantern_notice.js';
+import { alertLater } from './_lantern_alerts.js';
 
 export { ROUND_STEPS };
 export const ROUND_CHANCE = 0.2;
@@ -397,6 +398,12 @@ export async function startRound({
     { env },
   );
   await publishRound(round, EMPTY, { env });
+  // Phone alerts (api/_lantern_alerts.js): only worth it while the round runs (30 s)
+  await alertLater('round', {
+    prefix: lanternPrefix(env),
+    env,
+    ttl: Math.floor((round.start + ROUND_STEPS * STEP_MS - Date.now()) / 1000),
+  });
   return round;
 }
 
