@@ -153,7 +153,7 @@ import {
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
-import { forgetDevice, saveDevice } from './_lantern_alerts.js';
+import { deviceStatus, forgetDevice, saveDevice } from './_lantern_alerts.js';
 import { vapidConfig } from './_web_push.js';
 import {
   TRADER_COST,
@@ -415,6 +415,8 @@ export async function lanternPage(req, res, { session, steward }) {
         pushKey: pushKeyInfo(),
         dropHold,
         drops,
+        // Phone alerts (api/_lantern_alerts.js): on with the keys, and how many devices
+        devicePush: await deviceStatus(lanternPrefix()),
       });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {

@@ -151,6 +151,7 @@
           <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_on' : 'hold_off'))}</span>
           <button type="button" class="btn btn-secondary le-hold-toggle" aria-pressed="${data.dropHold !== false}"${loading ? ' disabled' : ''}>${esc(L(data.dropHold !== false ? 'hold_turn_off' : 'hold_turn_on'))}</button>
         </div>
+        ${data.devicePush ? `<p class="le-device${data.devicePush.on ? ' is-on' : ''}" role="status">${data.devicePush.on ? ic('check', 'ok') : ic('warning', 'warn')}${esc(data.devicePush.on ? L('device_on', { key: data.devicePush.key, n: data.devicePush.devices }) : L('device_off'))}</p>` : ''}
         ${data.pushKey ? `<p class="st-small le-push-key">${esc(L('push_key', { name: data.pushKey.keyName }))}${data.pushKey.odd ? ` <strong>${esc(L('push_key_odd'))}</strong>` : ''}</p>` : ''}
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">

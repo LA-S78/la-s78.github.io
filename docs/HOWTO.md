@@ -710,22 +710,24 @@ With both the switch and every role off, only Stewards can play there (the card 
 ## Turn on phone alerts for Keep the Lantern Lit (once)
 
 Phone alerts need a key pair: a public key (not a secret) and a private key (a secret: only in
-Vercel, never in GitHub or a chat). Make them on your own computer, with Node installed:
+Vercel, never in GitHub, Discord or a chat).
 
-```
-node -e "const c=require('crypto').createECDH('prime256v1');c.generateKeys();console.log('VAPID_PUBLIC_KEY='+c.getPublicKey('base64url'));console.log('VAPID_PRIVATE_KEY='+c.getPrivateKey('base64url'))"
-```
-
-1. In Vercel → the project → **Settings → Environment Variables**, add both lines' values:
-   `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY` (mark this one **Sensitive**), for
-   **Production and Preview** (one pair serves both sites).
-2. Redeploy (Deployments → the latest → Redeploy), so the functions see them.
-3. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
+1. Steward Tools → **Site** → **Key maker**: choose **Phone alerts key pair** and press
+   **Make**. The keys are made in your browser and never sent anywhere.
+2. In Vercel → the project → **Settings → Environment Variables**, add `VAPID_PUBLIC_KEY` and
+   `VAPID_PRIVATE_KEY` (copy each with its **Copy** button; mark the private one
+   **Sensitive**), for **Production and Preview** (one pair serves both sites).
+3. Redeploy (Deployments → the latest → Redeploy) for each site, so the functions see them.
+4. Check: Steward Tools → **Stickers** → Lantern engagement says "Phone alerts: on, with key
+   …" (the last characters of the public key you added).
+5. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
    or iPad, first add the site to the Home Screen (Share → Add to Home Screen) and open it from
    there. Then close the page; on the test site, start a test event (Test panel) to see one.
 
-If the private key is ever shared by mistake, make a new pair and replace both: every device
-then signs up again by itself the next time its player opens the page.
+If the private key is ever shared by mistake, make a new pair the same way and replace both:
+every device then signs up again by itself the next time its player opens the page. The Key
+maker's **Random secret** makes a long random value for any other password-like setting (for
+example `REMINDER_SECRET`), in the same way.
 
 ## Stay within the free limits
 
