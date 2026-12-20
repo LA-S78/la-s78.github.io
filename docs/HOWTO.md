@@ -422,7 +422,10 @@ updates are on.
    with the name of the key in use, to compare with Ably's **API Keys**. If Ably refuses the
    key, Vercel's logs (search `Push (`) give Ably's code: **40160** the key may not use that
    channel (check its channels include `board:*` and `lantern:*`), **40101** or **40400** the
-   key itself is wrong or revoked (copy it again into Vercel, then redeploy).
+   key itself is wrong or revoked (copy it again into Vercel, then redeploy), **40161** a
+   channel rule wants every sender named (the server names itself `la-s78-server` since
+   2026-12-20, so this should no longer appear; if it does, look under the Ably app's
+   **Settings → Rules** for an "Identified" rule on `board` or `lantern`).
 
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.
