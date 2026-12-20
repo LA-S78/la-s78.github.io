@@ -212,8 +212,8 @@ let allianceLook = false;
 export let DRAFT_ALLIANCE_TAGS = [];
 
 // Cities & strongholds (owner, 2026-12-20: "a view mode that separates cities and strongholds",
-// keeping alliance names readable), Season 2 only: cities are solid squares in their owner's
-// colour, strongholds dark squares framed in it. Its legend under the map filters: both, or
+// keeping alliance names readable), Season 2 only: cities are plain squares in their owner's
+// colour, strongholds the same with faint stripes (owner: stripes, not frames). Its legend under the map filters: both, or
 // one kind with the other greyed out and unlabelled, its names then as wide as the empty
 // squares beside them allow. The filter is kept on the device.
 const KIND_SHOW_KEY = 'la_map_kind_show';
@@ -226,7 +226,7 @@ let kindShow = (() => {
     return 'both';
   }
 })();
-const STRONGHOLD_FILL = '#161b22';
+const SVG_NS = 'http://www.w3.org/2000/svg';
 const HIDDEN_FILL = '#2a2f36';
 /** A Season 2 square's kind: 'stronghold' (an Excavate Stronghold) or 'city' (the rest). */
 export const cityKind = (city) =>
@@ -1885,11 +1885,8 @@ export function setMapColorMode(mode, svgRoot) {
       targetStroke = targetFill;
     } else if (mode === 'kind') {
       // Strongholds are dark with a frame in the owner's colour (drawKindFrames)
-      targetFill = kindHidden(city)
-        ? HIDDEN_FILL
-        : cityKind(city) === 'stronghold'
-          ? STRONGHOLD_FILL
-          : getAllianceColor(ownerTag);
+      // Strongholds get stripes over the colour (drawKindFrames)
+      targetFill = kindHidden(city) ? HIDDEN_FILL : getAllianceColor(ownerTag);
       targetStroke = '';
     } else if (mode === 'resource') {
       const profile = getCityResourceProfile(city);
@@ -1916,15 +1913,26 @@ export function setMapColorMode(mode, svgRoot) {
   renderTerritoryLabels(root);
 }
 
-/** Cities & strongholds: each stronghold shown framed in its owner's colour, inside its square. */
+/**
+ * Cities & strongholds: each stronghold covered with faint dark stripes over its owner's colour
+ * (owner, 2026-12-20: stripes rather than frames), so the kinds differ unowned too.
+ */
 function drawKindFrames(root) {
   let group = root.querySelector('#kind-frames');
   if (currentColorMode !== 'kind') {
     group?.remove();
     return;
   }
+  if (!root.querySelector('#kind-stripes')) {
+    let defs = root.querySelector('defs');
+    if (!defs) defs = root.insertBefore(document.createElementNS(SVG_NS, 'defs'), root.firstChild);
+    defs.insertAdjacentHTML(
+      'beforeend',
+      `<pattern id="kind-stripes" patternUnits="userSpaceOnUse" width="14" height="14" patternTransform="rotate(45)"><rect width="5" height="14" fill="#000" fill-opacity="0.3"/></pattern>`,
+    );
+  }
   if (!group) {
-    group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group = document.createElementNS(SVG_NS, 'g');
     group.setAttribute('id', 'kind-frames');
     group.style.pointerEvents = 'none';
     const labels = root.querySelector('#territory-labels');
@@ -1938,18 +1946,16 @@ function drawKindFrames(root) {
     if (!el) continue;
     try {
       const box = el.getBBox();
-      const w = Math.max(4, Math.min(box.width, box.height) * 0.13);
-      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      const inset = w / 2 + 2;
-      rect.setAttribute('x', box.x + inset);
-      rect.setAttribute('y', box.y + inset);
-      rect.setAttribute('width', Math.max(0, box.width - inset * 2));
-      rect.setAttribute('height', Math.max(0, box.height - inset * 2));
-      rect.setAttribute('rx', 3);
-      rect.setAttribute('class', 'kind-frame');
-      rect.style.fill = 'none';
-      rect.style.stroke = getAllianceColor(getCityOwner(city.id));
-      rect.style.strokeWidth = String(w);
+      const rect = document.createElementNS(SVG_NS, 'rect');
+      for (const [k, v] of Object.entries({
+        x: box.x,
+        y: box.y,
+        width: box.width,
+        height: box.height,
+      }))
+        rect.setAttribute(k, v);
+      rect.setAttribute('class', 'kind-stripe');
+      rect.setAttribute('fill', 'url(#kind-stripes)');
       group.appendChild(rect);
     } catch (e) {}
   }

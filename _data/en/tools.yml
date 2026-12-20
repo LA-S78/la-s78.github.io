@@ -1114,7 +1114,7 @@ map_planner:
   kinds_both: "Both"
   kinds_cities: "Cities"
   kinds_strongholds: "Strongholds"
-  kinds_note: "Cities are solid in their alliance's colour; strongholds are dark with a frame in it."
+  kinds_note_striped: "Strongholds are striped; cities are plain."
   buff_summary: "Buff Summary"
   toggle_buff_summary: "Toggle Buff Summary"
   close_buff_summary: "Close Buff Summary"

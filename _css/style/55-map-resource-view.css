@@ -278,7 +278,7 @@ button.buff-badge:focus-visible {
 /* Only on Season 2's map */
 #map-container:not([data-season="2"]) .s2-only { display: none; }
 
-/* Cities & strongholds (Season 2, js/map.js drawKindFrames): the frames replace the dashed
+/* Cities & strongholds (Season 2, js/map.js drawKindFrames): the stripes replace the dashed
    stronghold marks; the legend under the map is also the filter */
 svg.mode-kind .s2-strongholds {
   display: none;
@@ -307,8 +307,9 @@ svg.mode-kind .s2-strongholds {
 }
 
 .kind-chip.is-stronghold {
-  background: #161b22;
-  box-shadow: inset 0 0 0 3px var(--accent-color);
+  background:
+    repeating-linear-gradient(45deg, rgb(0 0 0 / 0.35) 0 2px, transparent 2px 5px),
+    var(--accent-color);
 }
 
 .kind-legend-note {
