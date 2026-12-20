@@ -181,4 +181,6 @@ export const STICKERS = [
   { id: 'workinprogress', name: 'Work In Progress', extra: true, rarity: 'rare', image: true },
   { id: 'wlo', name: 'WLO', extra: true, rarity: 'rare', image: true },
   { id: 'modsweeklydues', name: "Mod's Weekly Dues", extra: true, rarity: 'rare', image: true },
+  // Odds & ends (owner, 2026-12-19): Rare, like the others there
+  { id: 'cult', name: 'Cult', extra: true, rarity: 'rare', image: true },
 ];

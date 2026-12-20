@@ -536,14 +536,19 @@ export const ACHIEVEMENTS = [
   ...TITLES.map(([level, id]) => ({ id, level })),
   // Earned titles with a sticker (owner, 2026-12-19): held while the title is
   // (api/_lantern_titles.js EARNED, achievementList), so `earned` and no level
-  ...['fire_breather', 'arsonist', 'ember_collector', 'curator_cinders', 'paragon_flames'].map(
-    (id) => ({
-      id,
-      earned: true,
-      // An animated Shiny to buy (images/lantern/achievements/shiny/<id>-shiny.webp)
-      ...(SHINY_ACHIEVEMENTS.includes(id) ? { shinyFx: true } : {}),
-    }),
-  ),
+  ...[
+    'fire_breather',
+    'arsonist',
+    'ember_collector',
+    'curator_cinders',
+    'paragon_flames',
+    'kindle_kin',
+  ].map((id) => ({
+    id,
+    earned: true,
+    // An animated Shiny to buy (images/lantern/achievements/shiny/<id>-shiny.webp)
+    ...(SHINY_ACHIEVEMENTS.includes(id) ? { shinyFx: true } : {}),
+  })),
 ];
 
 /** The achievements reached between two levels (after `from`, up to `to`). */
