@@ -17,7 +17,15 @@
   const lang = () => document.documentElement.lang || 'en';
   const num = (n) => Math.round(Number(n || 0)).toLocaleString(lang());
   const DAY_MS = 24 * 3600 * 1000;
-  const PARTS = ['lantern-discord', 'lantern-page', 'check', 'board', 'discord', 'site'];
+  const PARTS = [
+    'lantern-discord',
+    'lantern-page',
+    'check',
+    'lantern-check',
+    'board',
+    'discord',
+    'site',
+  ];
   // Each meter: what it counts, which cycle it follows, and how it's written
   const METERS = [
     { key: 'commands', cycle: 'upstash', cal: 'commands', show: (n) => num(n) },

@@ -629,6 +629,22 @@ always right; it has seconds, 14:32:05). "Updated" at the bottom says when the m
 last redrawn: while the fire burns that's at least every 5 minutes, or at once with 🔄, so "stoked
 … ago" and "goes cold in …" are never more than 5 minutes old either.
 
+**The 1-minute check (once, in cron-job.org).** The message's colour (🟢 ready, 🟠 burning,
+⚫ out) changes only when the message is edited, and nothing presses a button when the shared
+cooldown ends. The 5-minute job catches it within 5 minutes; a second, light job catches it
+within one. In cron-job.org, copy the live site's existing job (the one posting
+`{"action":"check-reminders"}` to `https://la-s78.app/api/calendar`), then in the copy:
+1. Title: "Lantern 1-minute check".
+2. Schedule: every minute.
+3. Body: `{"action":"check-lantern"}` (the same URL, the same `Content-Type` and
+   `x-reminder-secret` headers).
+4. Save, and check its history shows **200** and a reply like `{"lantern":{"shown":"ready:christmas"}}`.
+
+It reads the store once and edits the message only when what it shows has changed; it never
+rolls for stickers or events (those stay on the 5-minute job, so the odds don't change), and
+reads no Gist. Its cost shows on Steward Tools' usage card as "1-minute Lantern check". The
+dev site needs none (the 5-minute check is enough for testing). To stop it, pause the job.
+
 **Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
 them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
 rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). Only a spare of its kind

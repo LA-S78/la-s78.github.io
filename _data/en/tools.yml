@@ -2156,6 +2156,7 @@ usage_card:
   part_lantern-discord: "Lantern in Discord (buttons, albums, profiles, rounds)"
   part_lantern-page: "Lantern page (website and Activity)"
   part_check: "5-minute check (reminders, Lantern message, daily jobs)"
+  part_lantern-check: "1-minute Lantern check (the Discord message's colour)"
   part_board: "Planning board and map"
   part_discord: "Other Discord commands and buttons"
   part_site: "Everything else (pages, Steward tools, sign-in)"
