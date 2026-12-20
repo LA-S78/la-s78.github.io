@@ -326,6 +326,8 @@ export function eventView(b, uid, now) {
     until: ev.until,
     // How it ended: solved, or it ran its course (or the fire went out meanwhile)
     result: on ? null : ev.end ? 'solved' : 'failed',
+    // When it ended (the page tells a fresh ending once, as a notice)
+    ended: on ? null : endedAt(ev),
     // The stickers helpers found (names only)
     gifts: giftsIn(ev).map((g) => ({
       name: g.name,
