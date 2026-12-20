@@ -581,12 +581,15 @@ Pick the picture and check the two previews (on the album's colour and on dark).
 picture has a solid background, the card takes it away (the slider sets how much of the
 background colour goes) and adds a white outline; untick either if the picture already has
 them. Then give the sticker's name (the id follows it and never changes), who it is (a WLO
-player with their exact in-game name and rank, a guest with their alliance's tag and, only
-if they're on another server, its number, or "Odds & ends"), a rarity (players' rarity and
-rank follow the game from the next day; an odds-and-ends sticker keeps its rarity) and, if you
-know it, the player's ID (kept private, never on the site). **Send for approval**: it waits in
+player with their exact in-game name or their player ID (either will do; the ID is kept
+private, never on the site) and rank, a guest with their alliance's tag and, only if they're on
+another server, its number, or "Odds & ends"), and a rarity (players start Common, odds and
+ends Rare; players' rarity and rank follow the game from the next day, while an odds-and-ends
+sticker keeps its rarity). **Send for approval**: it waits in
 the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
-stickers join the game with the next site update: press **Download approved** above the list
+stickers join the game with the next site update. Until then, **Edit details** on a sent
+sticker changes its name, who it is, rank, rarity or player ID (the id and pictures stay; a
+blank player ID keeps the one kept, which is never shown); the list says who changed it. Press **Download approved** above the list
 (it saves `approved-stickers-<date>.json`: names and pictures, never player IDs), send that
 file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_stickers.py
 <file>` writes the pictures and adds the lines). Once that update is live, the list shows them

@@ -1935,12 +1935,10 @@ sticker_new:
   kind_member_note: Rütbe ve nadirlik, ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece başlangıçtır.
   kind_guest_note: Bir misafirin kendi albüm sayfaları olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
   kind_extra_note: 'Oyuncu değil: nadirliği burada seçildiği gibi kalır.'
-  player: Oyun içi isim (tam olarak)
   rank: Rütbe
   alliance: İttifak etiketi
   server: Sunucusu (sadece farklıysa)
   rarity: Nadirlik
-  pid: Oyuncu kimliği (isteğe bağlı, gizli tutulur)
   send: Onaya gönder
   sending: Gönderiliyor…
   sent: "{name} gönderildi. Aşağıda Yönetici onayı bekliyor."
@@ -1965,7 +1963,6 @@ sticker_new:
   error_name: Çıkartmaya bir isim verin.
   error_id: Kimlik 2-24 arası harf veya rakam olmalıdır.
   error_taken: Bu kimliğe sahip bir çıkartma zaten var. Kimliği değiştirin.
-  error_player: Oyuncunun oyun içi ismini girin.
   error_alliance: Misafirin ittifak etiketini girin.
   error_server: Sunucu bir sayı olmalıdır.
   error_pid: Oyuncu kimliği sadece rakamlardan oluşmalıdır.

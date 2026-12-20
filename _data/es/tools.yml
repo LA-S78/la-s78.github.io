@@ -1935,12 +1935,10 @@ sticker_new:
   kind_member_note: El rango y la rareza seguirán al jugador en el juego desde el día siguiente; esto es solo un comienzo.
   kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si están en otro servidor.
   kind_extra_note: 'No es un jugador: su rareza se mantiene como la elegida aquí.'
-  player: Nombre en el juego (exacto)
   rank: Rango
   alliance: Etiqueta de su alianza
   server: Su servidor (solo si es otro)
   rarity: Rareza
-  pid: ID del jugador (opcional, se mantiene privado)
   send: Enviar para aprobación
   sending: Enviando…
   sent: "{name} fue enviada. Espera la aprobación de un Steward abajo."
@@ -1965,7 +1963,6 @@ sticker_new:
   error_name: Dale un nombre a la pegatina.
   error_id: El id debe tener entre 2 y 24 letras o dígitos.
   error_taken: Ya existe una pegatina con ese id. Cambia el id.
-  error_player: Indica el nombre del jugador en el juego.
   error_alliance: Indica la etiqueta de la alianza del invitado.
   error_server: El servidor debe ser un número.
   error_pid: Un ID de jugador solo debe tener dígitos.

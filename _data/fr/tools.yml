@@ -1935,12 +1935,10 @@ sticker_new:
   kind_member_note: Le grade et la rareté suivent le joueur dans le jeu dès le lendemain ; ce ne sont que des bases.
   kind_guest_note: Un invité obtient ses propres pages d'album. Ajoutez son serveur uniquement s'il est sur un autre serveur.
   kind_extra_note: 'Pas un joueur : sa rareté reste celle choisie ici.'
-  player: Nom en jeu (exact)
   rank: Grade
   alliance: Tag de son alliance
   server: Son serveur (seulement si autre)
   rarity: Rareté
-  pid: ID joueur (optionnel, reste privé)
   send: Envoyer pour approbation
   sending: Envoi en cours…
   sent: "{name} a été envoyé. Il attend l'approbation d'un intendant ci-dessous."
@@ -1965,7 +1963,6 @@ sticker_new:
   error_name: Donnez un nom au sticker.
   error_id: L'identifiant doit comporter entre 2 et 24 lettres ou chiffres.
   error_taken: Un sticker avec cet identifiant existe déjà. Changez l'identifiant.
-  error_player: Donnez le nom du joueur en jeu.
   error_alliance: Donnez le tag de l'alliance de l'invité.
   error_server: Le serveur doit être un nombre.
   error_pid: Un ID joueur est composé uniquement de chiffres.

@@ -58,7 +58,10 @@ def sticker_line(s):
     if s.get('kind') == 'extra':
         parts.append('extra: true')
     else:
-        parts.append(f"player: {js_string(s['player'])}")
+        # A player sent with only their ID (owner, 2026-12-20) has no name here: the rarity job
+        # follows them by the ID kept in the store
+        if s.get('player'):
+            parts.append(f"player: {js_string(s['player'])}")
         if s.get('kind') == 'guest':
             parts.append(f"alliance: {js_string(s['alliance'])}")
             if s.get('server'):
@@ -79,8 +82,8 @@ def check(s, existing):
         return 'already in the game'
     if not s.get('name') or s.get('rarity') not in RARITIES:
         return 'name or rarity missing'
-    if s.get('kind') != 'extra' and (not s.get('player') or s.get('rank') not in RANKS):
-        return 'player or rank missing'
+    if s.get('kind') != 'extra' and s.get('rank') not in RANKS:
+        return 'rank missing'
     if s.get('kind') == 'guest' and not s.get('alliance'):
         return 'guest without an alliance'
     for field in ('sticker', 'raw'):
