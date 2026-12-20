@@ -104,6 +104,8 @@ strings: [lantern]
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
       <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-pressed="false" hidden><span aria-hidden="true">🔔</span><span id="ln-alerts-text"></span></button>
       <p class="ln-hint" id="ln-hint" hidden></p>
+      <!-- Whether the live updates (Ably) are connected, and why not (js/lantern.js, drawLive) -->
+      <p class="ln-hint ln-live" id="ln-live" hidden></p>
       <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
     </section>

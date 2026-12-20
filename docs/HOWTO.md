@@ -426,6 +426,12 @@ updates are on.
    channel rule wants every sender named (the server names itself `la-s78-server` since
    2026-12-20, so this should no longer appear; if it does, look under the Ably app's
    **Settings → Rules** for an "Identified" rule on `board` or `lantern`).
+   The game page itself says whether *its* connection works: open **Info ›** under the Stoke
+   button for "Live updates: on", "connecting…" or "off (code and reason)". Off there with the
+   server's line on means the page can't listen: **40160** or **40161** on the page point to the
+   channel rules or the listen-only token's rights on `lantern:*`, a network or browser block shows
+   as Ably's 80000s codes. While off, the page checks every 30 seconds and the live feed, instant
+   stickers and background alerts don't work.
 
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.

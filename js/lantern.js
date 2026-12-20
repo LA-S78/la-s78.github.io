@@ -118,7 +118,11 @@ async function api(method, body, { place = false, what = '1' } = {}) {
     const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
       body?.action || '',
     );
-    init.body = JSON.stringify({ ...body, via, ...(shown ? { avatar: avatar() } : {}) });
+    init.body = JSON.stringify({
+      ...body,
+      via,
+      ...(shown ? { avatar: avatar(), tab: FEED_TAB } : {}),
+    });
   }
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
@@ -687,6 +691,20 @@ function eventOutcome(ev) {
   return [`📜 ${line}`, ...gifts];
 }
 
+/**
+ * An ended event's outcome is told once on this device (remembered, so a reload doesn't bring a
+ * notice back that was already shown or closed; owner, 2026-12-20).
+ */
+const TOLD_END_KEY = 'ln-told-end';
+function toldEnd(at) {
+  state.toldEnd = at;
+  try {
+    localStorage.setItem(TOLD_END_KEY, String(at));
+  } catch {
+    // (this page only)
+  }
+}
+
 /** An ended event is told this long after its end to a page that didn't see it run. */
 const ENDED_TELL_MS = 5 * 60 * 1000;
 
@@ -697,8 +715,8 @@ const ENDED_TELL_MS = 5 * 60 * 1000;
  */
 function tellEnded(ev) {
   if (ev?.on) state.evRunning = ev.at;
-  if (!ev || ev.on || state.toldEnd === ev.at) return;
-  state.toldEnd = ev.at;
+  if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
+  toldEnd(ev.at);
   if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
   const g = (ev.gifts || []).find((x) => x.mine);
   if (g && state.toldGift !== ev.at) markNew(g.sticker);
@@ -761,7 +779,7 @@ async function helpEvent(btn) {
     if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
     const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
-    if (!state.data.beacon.event?.on) state.toldEnd = state.data.beacon.event?.at;
+    if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '', 'ln-toast', [
       r.gift?.mine && { id: r.gift.sticker },
     ]);
@@ -1827,13 +1845,18 @@ const FEED_KINDS = [
 const FEED_MS = 4500; // how long a bubble rises and fades (the CSS animation's length)
 const FEED_GAP_MS = 700; // between bubbles arriving together
 const FEED_MAX = 4;
+// This tab, as the live feed knows it: a random word, new with each page load
+const FEED_TAB = Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) =>
+  x.toString(16).padStart(2, '0'),
+).join('');
 const feedQueue = [];
 let feedAt = 0;
 
 /** Someone else's stoke, claim or help: a bubble over the image's left, queued if several. */
 function feed(act) {
   if (!FEED_KINDS.includes(act.kind) || typeof act.name !== 'string' || !act.name) return;
-  if (act.name === state.data?.me?.name) return; // their own: the notice says it
+  // This tab's own (its notice says it); the player's own from Discord or another tab show
+  if (act.tab && act.tab === FEED_TAB) return;
   if (document.hidden) return;
   feedQueue.push(act);
   if (feedQueue.length > FEED_MAX) feedQueue.shift();
@@ -2238,7 +2261,28 @@ function runRound() {
 // It used to give up for good after three failures (2026-12-20: phones and the installed app
 // lose connections often, and were left on the 30-second checks). Only a site with no Ably
 // key (no_push) stops trying.
-const push = { on: false, realtime: null, failed: 0, starting: false, retry: null, away: 0 };
+const push = {
+  on: false,
+  realtime: null,
+  failed: 0,
+  starting: false,
+  retry: null,
+  away: 0,
+  why: '', // why the last try failed (Ably's code and words, or the step), shown under Info
+};
+
+/** Under Info: whether the live updates are on, and if not, why (owner, 2026-12-20). */
+function drawLive() {
+  const el = $('ln-live');
+  if (!el) return;
+  el.textContent = push.on
+    ? t('live_on')
+    : push.starting || (push.realtime && !push.why)
+      ? t('live_connecting')
+      : push.why
+        ? t('live_off', { why: push.why })
+        : t('live_off_plain');
+}
 const PUSH_RETRY_MAX_MS = 5 * 60 * 1000;
 function retryPush() {
   clearTimeout(push.retry);
@@ -2254,7 +2298,7 @@ async function startPush() {
     const first = await api('GET', null, { what: 'push' });
     if (!first.ok || !first.json.token) {
       if (first.json?.code === 'no_push') push.failed = 99;
-      throw new Error('token');
+      throw new Error(first.json?.code || `token ${first.status}`);
     }
     const inDiscord = document.documentElement.classList.contains('in-discord');
     if (inDiscord) await (await import('/js/activity-frame.js')).connect();
@@ -2279,6 +2323,11 @@ async function startPush() {
     });
     push.realtime = realtime;
     realtime.connection.on((change) => {
+      const r = change.reason;
+      if (r && (r.code || r.message))
+        push.why = [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ');
+      else if (change.current === 'connected') push.why = '';
+      drawLive();
       // Ably gave up on this connection (it retries 'disconnected' and 'suspended' itself):
       // a new one later
       if (['failed', 'closed'].includes(change.current) && push.realtime === realtime) {
@@ -2290,6 +2339,7 @@ async function startPush() {
       if (on === push.on) return;
       const again = on && push.was;
       push.on = on;
+      drawLive();
       if (on) {
         push.was = true;
         push.failed = 0;
@@ -2303,18 +2353,37 @@ async function startPush() {
       if (on && state.round && !state.round.over) pollRound(true);
     });
     const channel = realtime.channels.get(first.json.channel);
-    channel.subscribe('round', (msg) => {
-      const d = msg.data;
-      if (!d || typeof d !== 'object') return;
-      if (typeof d.now === 'number') state.skew = d.now - Date.now();
-      showRound(d);
+    channel
+      .subscribe('round', (msg) => {
+        const d = msg.data;
+        if (!d || typeof d !== 'object') return;
+        if (typeof d.now === 'number') state.skew = d.now - Date.now();
+        showRound(d);
+      })
+      ?.catch?.(() => {});
+    channel.subscribe('beacon', (msg) => takeBeacon(msg.data))?.catch?.(() => {});
+    // Connected but the channel refused (a channel rule or the token's rights): no news would
+    // come while the page believed it was live, so it's closed and tried again later, the page
+    // asking every 30 seconds meanwhile, and the reason shown under Info
+    channel.on?.((c) => {
+      if (!['failed', 'suspended'].includes(c.current) || push.realtime !== realtime) return;
+      const r = c.reason;
+      push.why = r
+        ? [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ')
+        : c.current;
+      try {
+        realtime.close();
+      } catch {
+        // already closed
+      }
     });
-    channel.subscribe('beacon', (msg) => takeBeacon(msg.data));
-  } catch {
+  } catch (err) {
+    push.why = String(err?.message || err || 'error').slice(0, 80);
     push.failed += 1;
     retryPush();
   } finally {
     push.starting = false;
+    drawLive();
   }
 }
 function stopPush() {
@@ -2327,6 +2396,7 @@ function stopPush() {
   push.realtime = null;
   push.on = false;
   push.was = false;
+  drawLive();
 }
 
 // --- Alerts while the page is in the background (owner, 2026-12-20: an event ended in
@@ -2550,6 +2620,7 @@ function start() {
   const showInfo = (open) => {
     info.setAttribute('aria-expanded', String(open));
     $('ln-hint').hidden = !open;
+    $('ln-live').hidden = !open;
   };
   try {
     showInfo(localStorage.getItem('ln-info') === '1');
@@ -2565,6 +2636,7 @@ function start() {
       // (not remembered)
     }
   });
+  drawLive();
   drawAlertsBtn();
   $('ln-alerts').addEventListener('click', toggleAlerts);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
