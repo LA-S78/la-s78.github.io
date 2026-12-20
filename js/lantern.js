@@ -2324,7 +2324,9 @@ async function startPush() {
     push.realtime = realtime;
     realtime.connection.on((change) => {
       const r = change.reason;
-      if (r && (r.code || r.message))
+      // (80017: closed by this page, after the channel's refusal or while hidden: that reason
+      // stays)
+      if (r && (r.code || r.message) && r.code !== 80017)
         push.why = [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ');
       else if (change.current === 'connected') push.why = '';
       drawLive();
@@ -2368,9 +2370,10 @@ async function startPush() {
     channel.on?.((c) => {
       if (!['failed', 'suspended'].includes(c.current) || push.realtime !== realtime) return;
       const r = c.reason;
-      push.why = r
-        ? [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ')
-        : c.current;
+      push.why = `${t('live_channel')}: ${
+        r ? [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ') : c.current
+      }`;
+      console.warn('Lantern live updates: channel', c.current, r);
       try {
         realtime.close();
       } catch {
