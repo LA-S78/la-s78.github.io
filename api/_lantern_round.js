@@ -191,6 +191,15 @@ const prizesOf = (state) =>
   }));
 
 /**
+ * The Shiny stickers caught during a round, by name (no IDs), for the lasting recap and the
+ * pages (owner, 2026-12-20: the recap showed only the end's stickers).
+ */
+const shinyOf = (state) =>
+  Object.entries(state.shiny || {}).flatMap(([uid, list]) =>
+    list.map((f) => ({ name: state.names[uid] || '?', sticker: f.sticker, rarity: f.rarity })),
+  );
+
+/**
  * The end's roll (pure): [{ uid, sticker }] for those who caught sparks, each with giftChance
  * of their share of the round's catches. `rand`: each chance, then each sticker.
  */
@@ -240,7 +249,7 @@ export const roundFeed = (round, state, { over = false } = {}) => ({
   steps: round.steps,
   caught: [...state.caught].sort((a, b) => a - b),
   scores: scoresOf(state),
-  ...(over ? { over: true, prizes: prizesOf(state) } : {}),
+  ...(over ? { over: true, prizes: prizesOf(state), shiny: shinyOf(state) } : {}),
 });
 
 /** Tells the open pages (Ably) how the round stands; nothing without Ably (they ask instead). */
@@ -466,7 +475,13 @@ export async function runRound(round, { restore, env = process.env } = {}) {
   } catch (err) {
     console.error('Spark round stickers:', err);
   }
-  const last = { id: round.id, scores: scoresOf(state), prizes: prizesOf(state), at: Date.now() };
+  const last = {
+    id: round.id,
+    scores: scoresOf(state),
+    shiny: shinyOf(state),
+    prizes: prizesOf(state),
+    at: Date.now(),
+  };
   await store(
     [
       ['SET', keys(env).last, JSON.stringify(last), 'EX', DAY_S],

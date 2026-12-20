@@ -397,6 +397,7 @@ bot_lantern:
   updated: "Updated"
   round_last: "🏮 Last spark round: {list}"
   round_last_none: "🏮 Last spark round: no sparks caught"
+  round_shiny_found: "🌟 {name} found a Shiny sticker among the embers: **{sticker}** ({rarity})."
   status_out_now: "Out: anyone can relight it"
   state_roaring: "Roaring flame"
   state_steady: "Steady flame"
