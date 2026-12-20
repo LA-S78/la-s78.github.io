@@ -99,6 +99,7 @@
           <span>${ic(data.on ? 'play' : 'pause')}${esc(L(data.on ? 'state_on' : 'state_off'))}</span>
           <button type="button" class="btn ${data.on ? 'btn-secondary' : 'btn-primary'} le-toggle"${loading ? ' disabled' : ''}>${esc(L(data.on ? 'pause' : 'resume'))}</button>
         </div>
+        <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('range'))}">
             ${RANGES.map(

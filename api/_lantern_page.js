@@ -324,7 +324,8 @@ export async function lanternPage(req, res, { session, steward }) {
       if (['on', 'off'].includes(req.query?.set))
         await setTracking(lanternPrefix(), req.query.set === 'on');
       const out = await engagement({ prefix: lanternPrefix(), days: req.query?.days });
-      return res.status(200).json({ now: Date.now(), ...out });
+      // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
+      return res.status(200).json({ now: Date.now(), ...out, push: Boolean(pushConfig()) });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
       const cfg = pushConfig();
