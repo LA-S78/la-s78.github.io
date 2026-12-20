@@ -443,6 +443,7 @@ const keys = (env, uid = '') => {
     theme: `${p}theme`,
     rarity: `${p}rarity`,
     hearth: `${p}hearth`,
+    dropHold: `${p}drop-hold`, // '0': the sticker-timing balance off (revealDrop); on otherwise
   };
 };
 const flatHash = (list) => {
@@ -1301,18 +1302,61 @@ export function beaconView(b, uid, now) {
  * its next 30-second check, after Discord's players). Names only, never IDs; nothing without
  * Ably. Sent at once, and finished after the answer where Vercel allows.
  */
-export async function announceBeacon(b, { env = process.env, now = Date.now(), act = null } = {}) {
+export async function announceBeacon(
+  b,
+  { env = process.env, now = Date.now(), act = null, hold = false } = {},
+) {
   const cfg = pushConfig(env);
   if (!cfg || !b) return;
+  const view = beaconView(b, null, now);
+  // `hold`: a sticker that just fell is left out, told by `revealDrop` once Discord has it
   const job = publishBoard(
     cfg,
     lanternChannel(env),
-    { now, beacon: beaconView(b, null, now), ...(act ? { act } : {}) },
+    { now, beacon: hold ? { ...view, drop: null } : view, ...(act ? { act } : {}) },
     'beacon',
   );
   const waitUntil = getWaitUntil();
   if (waitUntil) waitUntil(job);
   else await job;
+}
+
+/**
+ * A sticker that just fell reaches the open pages only once Discord has its message (owner,
+ * 2026-12-20: "the game favours the website slightly … balance them, without tipping the
+ * scales too far the other way"). The pages hear of a stoke through Ably straight away, while
+ * Discord's players see the sticker only after the message is edited (an HTTP call to Discord,
+ * then Discord telling its apps). So the news of the stoke leaves the sticker out (`hold`), and
+ * this tells it `DROP_REVEAL_MARGIN_MS` after Discord has accepted the edit (`edit`: that
+ * call), or at most `DROP_REVEAL_MAX_MS` after it was asked for, so a slow Discord can't keep it
+ * from the pages for long. The beacon is read again (one store command), so a sticker claimed
+ * meanwhile isn't brought back. The player who stoked sees their own sticker at once on either
+ * side, as before.
+ */
+export const DROP_REVEAL_MARGIN_MS = 100;
+/** The switch for it (Steward Tools: to compare with and without; on unless turned off). */
+export async function readDropHold({ env = process.env } = {}) {
+  const [v] = await store([['GET', keys(env).dropHold]], { env });
+  return v !== '0';
+}
+export async function saveDropHold(on, { env = process.env } = {}) {
+  await store([['SET', keys(env).dropHold, on ? '1' : '0']], { env });
+}
+export const DROP_REVEAL_MAX_MS = 1000;
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export async function revealDrop({ env = process.env, edit = null } = {}) {
+  try {
+    await Promise.race([
+      Promise.resolve(edit)
+        .catch(() => null)
+        .then(() => wait(DROP_REVEAL_MARGIN_MS)),
+      wait(DROP_REVEAL_MAX_MS),
+    ]);
+    const { beacon } = await readBeacon({ env });
+    await announceBeacon(beacon, { env, now: Date.now() });
+  } catch (err) {
+    console.error('Lantern: the sticker was not told to the pages:', err.message);
+  }
 }
 
 /**
@@ -1401,12 +1445,13 @@ export async function stoke({
 }) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
-    const [raw, rarity, hearth, mine] = await store(
+    const [raw, rarity, hearth, mine, holdOff] = await store(
       [
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
         ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt', 'ach', 'achNew'],
+        ['GET', k.dropHold],
       ],
       { env },
     );
@@ -1429,10 +1474,14 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
+    // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
+    // unless a Steward turned that off (Steward Tools' engagement card)
+    out.held = Boolean(out.dropped) && holdOff !== '0';
     await announceBeacon(out.beacon, {
       env,
       now,
       act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid, tab }),
+      hold: out.held,
     });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
@@ -1497,11 +1546,12 @@ export async function wildDrop({
   also = null,
 } = {}) {
   const k = keys(env);
-  const [raw, rarity, hearth] = await store(
+  const [raw, rarity, hearth, holdOff] = await store(
     [
       ['GET', k.beacon],
       ['GET', k.rarity],
       ['HGETALL', k.hearth],
+      ['GET', k.dropHold],
     ],
     { env },
   );
@@ -1519,8 +1569,10 @@ export async function wildDrop({
     env,
   });
   if (Number(saved) !== 1) return null;
-  await announceBeacon(b, { env, now });
+  const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
+  await announceBeacon(b, { env, now, hold: held });
   return {
+    held,
     drop: fell ? b.drop : null,
     event: b.event && b.event !== before.event ? b.event : null,
   };

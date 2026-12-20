@@ -2,6 +2,40 @@
    The Steward tools page (portal/steward.html; owner request, 2026-11-20)
    ========================================================================== */
 
+/* Text boxes and dropdowns (owner, 2026-12-20: all in the site's look). A base for every card,
+   at no specificity (:where), so a card's own rules still win; dropdowns use the site's own
+   (data-site-select, js/site-select.js), and this only covers one that slips through. */
+:where(#steward-app)
+  :where(
+    input:not([type]),
+    input[type='text'],
+    input[type='search'],
+    input[type='url'],
+    input[type='number'],
+    input[type='date'],
+    input[type='time'],
+    input[type='email'],
+    textarea,
+    select:not([data-site-select])
+  ) {
+  min-width: 0;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--text-main);
+  color-scheme: dark;
+  background: var(--surface-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+:where(#steward-app)
+  :where(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select):focus-visible {
+  border-color: var(--accent-color);
+  outline: none;
+}
+:where(#steward-app) :where(input, textarea, select):disabled {
+  opacity: 0.5;
+}
+
 /* The tabs (owner, 2026-12-19, as the Lantern page's): one group of tools at a time. A bar of
    equal buttons, the icon over the name on a narrow screen. */
 .st-tabs {
@@ -700,6 +734,9 @@
 .ms-row select {
   width: auto;
   min-width: 0;
+  flex: 0 1 18rem;
+}
+.ms-row .site-select {
   flex: 0 1 18rem;
 }
 

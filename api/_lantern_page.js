@@ -8,7 +8,7 @@
 //   GET  ?lantern=round                  the spark round alone ({ now, round, last }: the page asks
 //                                        every 2 s during a round when Ably isn't there)
 //   GET  ?lantern=push                   a token to listen to the rounds' and beacon's news on Ably
-//   GET  ?lantern=engagement[&days=n][&set=on|off]  Stewards: the engagement tracker's last n
+//   GET  ?lantern=engagement[&days=n][&set=on|off][&hold=on|off]  Stewards: the engagement tracker's last n
 //                                        days; set: resume or pause it (paused by default)
 //                                        (api/_lantern_engage.js; the page sends `via`:
 //                                        activity in Discord's Activity, else the website)
@@ -68,6 +68,9 @@ import {
   unlockAlt,
   showAlt,
   stoke,
+  revealDrop,
+  readDropHold,
+  saveDropHold,
   testAllowed,
   testChange,
   xpPlace,
@@ -285,19 +288,28 @@ const siteOf = (req) =>
  * a stoke, now and then a spark round (step S4b), as after a stoke in Discord; only where
  * Vercel keeps the function running after the answer (the round takes 30 s).
  */
-async function refreshDiscord(req, { sparks = false, winners = null, presser = '' } = {}) {
+async function refreshDiscord(
+  req,
+  { sparks = false, winners = null, presser = '', dropped = false } = {},
+) {
   const site = siteOf(req);
   const waitUntil = getWaitUntil();
+  const edit = refreshPost(site).catch(() => null);
+  // A sticker that fell: told to the other open pages once Discord has the message
+  const shown = dropped ? revealDrop({ edit }) : null;
   if (waitUntil) {
     waitUntil(
-      (async () => {
-        await refreshPost(site);
-        if (sparks) await sparksAfterStoke(site);
-        // An event solved here: its other finders told privately in Discord
-        if (winners) await tellWinners(winners, { site, presser });
-      })(),
+      Promise.all([
+        (async () => {
+          await edit;
+          if (sparks) await sparksAfterStoke(site);
+          // An event solved here: its other finders told privately in Discord
+          if (winners) await tellWinners(winners, { site, presser });
+        })(),
+        shown,
+      ]),
     );
-  } else await refreshPost(site).catch(() => null);
+  } else await Promise.all([edit, shown]);
 }
 
 export async function lanternPage(req, res, { session, steward }) {
@@ -329,11 +341,20 @@ export async function lanternPage(req, res, { session, steward }) {
       // &set=on|off: resume or pause it (paused by default; owner, 2026-12-19)
       if (['on', 'off'].includes(req.query?.set))
         await setTracking(lanternPrefix(), req.query.set === 'on');
-      const out = await engagement({ prefix: lanternPrefix(), days: req.query?.days });
+      // &hold=on|off: the sticker-timing balance (revealDrop), to compare with and without
+      if (['on', 'off'].includes(req.query?.hold)) await saveDropHold(req.query.hold === 'on');
+      const [out, dropHold] = await Promise.all([
+        engagement({ prefix: lanternPrefix(), days: req.query?.days }),
+        readDropHold(),
+      ]);
       // push: whether live updates (Ably) are on, so a missing key doesn't go unnoticed
-      return res
-        .status(200)
-        .json({ now: Date.now(), ...out, push: Boolean(pushConfig()), pushKey: pushKeyInfo() });
+      return res.status(200).json({
+        now: Date.now(),
+        ...out,
+        push: Boolean(pushConfig()),
+        pushKey: pushKeyInfo(),
+        dropHold,
+      });
     }
     if (req.method === 'GET' && req.query?.lantern === 'push') {
       const cfg = pushConfig();
@@ -377,8 +398,8 @@ export async function lanternPage(req, res, { session, steward }) {
         return answer({ result: { wait: out.wait, until: out.until }, notice });
       }
       await count('stoke');
-      await refreshDiscord(req, { sparks: true });
-      const { beacon: _b, daily, ...rest } = out;
+      await refreshDiscord(req, { sparks: true, dropped: out.held });
+      const { beacon: _b, daily, held: _h, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)
       const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
       return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);

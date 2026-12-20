@@ -212,13 +212,13 @@
         </div>
         <label class="sn-field"><span>${esc(L('name'))}</span><input type="text" id="sn-name" maxlength="40" autocomplete="off"></label>
         <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
-        <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind">
+        <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind" data-site-select>
           ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('extra', L('kind_extra'))}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('player'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
-        <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank">${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
+        <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank" data-site-select>${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
         <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
         <label class="sn-field sn-guest"><span>${esc(L('server'))}</span><input type="number" id="sn-server" min="1" max="9999" inputmode="numeric"></label>
-        <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity">${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
+        <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity" data-site-select>${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('pid'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
         <p class="sn-note sn-wide" id="sn-kind-note"></p>
         <div class="sn-actions sn-wide">

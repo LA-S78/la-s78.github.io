@@ -74,7 +74,7 @@
         <form class="ms-form bp-form">
           <label for="bp-channel">${esc(L('channel'))}</label>
           <div class="ms-row">
-            <select id="bp-channel"${data.error ? ' disabled' : ''}>${options()}</select>
+            <select id="bp-channel" data-site-select${data.error ? ' disabled' : ''}>${options()}</select>
             <button type="submit" class="btn btn-primary"${busy || data.error ? ' disabled' : ''}>${esc(L('save'))}</button>
           </div>
           <p class="sub-text"><small>${esc(L('channel_help'))}</small></p>
