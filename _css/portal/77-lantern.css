@@ -115,27 +115,29 @@
   margin: 6px auto 4px;
 }
 /* The live feed (js/lantern.js feed): others' stokes, claims and help, each a bubble with their
-   picture rising from the image's lower left and fading */
+   picture over the image's lower left. A new one comes in at the bottom and pushes the earlier
+   ones up (so they never cover each other); each fades away after a few seconds. */
 .ln-feed {
   position: absolute;
   bottom: 14%;
   left: 6px;
   z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   width: min(62%, 230px);
-  height: 0;
   pointer-events: none;
 }
 .ln-feed-item {
-  position: absolute;
-  bottom: 0;
-  left: 0;
   display: flex;
+  text-align: left;
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  padding: 3px 10px 3px 3px;
+  padding: 3px 12px 3px 3px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
+  border-radius: 18px;
   background: rgba(12, 16, 24, 0.72);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   color: #f3f4f6;
@@ -175,26 +177,42 @@
   object-fit: cover;
 }
 .ln-feed-text {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+/* The name: one line, shortened with … if it's long */
+.ln-feed-who {
   overflow: hidden;
+  font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* What they did: never cut; two lines at most (a long sticker name wraps) */
+.ln-feed-did {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 @keyframes ln-feed-rise {
   0% {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
-  12% {
+  8% {
     opacity: 1;
     transform: translateY(0);
   }
-  70% {
+  78% {
     opacity: 1;
+    transform: translateY(0);
   }
   100% {
     opacity: 0;
-    transform: translateY(-110px);
+    transform: translateY(-16px);
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1870,7 +1870,12 @@ function nextFeed() {
   const box = $('ln-feed');
   const s = act.sticker && state.data?.stickers.find((x) => x.id === act.sticker);
   const key = act.kind === 'claim' && act.shiny ? 'feed_claim_shiny' : `feed_${act.kind}`;
-  const text = t(key, { name: act.name, sticker: s?.name || act.sticker || '' });
+  // Who on the first line (only the name shortened if it's long), what they did on the second,
+  // never cut (owner, 2026-12-20: a long name hid what happened). The alliance tag is left out
+  // here: nearly everyone on the page is in it.
+  const who = act.name.replace(/^\[[^\]]{1,8}\]\s*/, '') || act.name;
+  const MARK = '\u0001';
+  const said = t(key, { name: MARK, sticker: s?.name || act.sticker || '' });
   const item = document.createElement('div');
   item.className = `ln-feed-item is-${act.kind}`;
   const face = document.createElement('span');
@@ -1889,7 +1894,21 @@ function nextFeed() {
   }
   const words = document.createElement('span');
   words.className = 'ln-feed-text';
-  words.textContent = text;
+  const did = document.createElement('span');
+  did.className = 'ln-feed-did';
+  if (said.startsWith(MARK)) {
+    // "{name} stoked": the name above, the rest under it
+    const name = document.createElement('span');
+    name.className = 'ln-feed-who';
+    name.textContent = who;
+    did.textContent = said.slice(MARK.length).trim();
+    words.append(name, did);
+  } else {
+    // A language that puts the name later: one text, up to two lines
+    did.textContent = said.replace(MARK, who);
+    words.append(did);
+  }
+  words.title = said.replace(MARK, act.name);
   item.append(face, words);
   box.append(item);
   while (box.children.length > FEED_MAX) box.firstElementChild.remove();
