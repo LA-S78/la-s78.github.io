@@ -1991,6 +1991,22 @@ sticker_new:
   error_edit_waiting: Une modification ou une annulation de ce sticker est déjà en attente. Approuvez, rejetez ou effacez-la d'abord.
   error_pending: Une modification et une annulation d'un même sticker ne peuvent être en attente simultanément. Gérez d'abord celle en attente.
   error_not_edited: Ce sticker n'a pas été modifié, il n'y a donc rien à annuler.
+lantern_access:
+  title: Qui peut jouer à Garder la Lanterne Allumée
+  loading: Chargement…
+  failed: 'Impossible de charger Qui peut jouer : {error}'
+  help: 'Qui peut jouer au jeu sur ce site web et dans l''Activité Discord. Les Stewards peuvent toujours jouer. Le message de jeu propre à Discord n''est pas affecté : quiconque peut le voir là-bas peut y jouer.'
+  everyone: Tout le monde sur WLO peut jouer
+  roles_help: 'Également toute personne possédant l''un de ces rôles sur le serveur Discord de WLO :'
+  roles_failed: Impossible de lister les rôles du serveur WLO ({error}). Les rôles choisis précédemment sont affichés, et l'enregistrement ne conservera que ceux-ci.
+  role_unknown: Rôle introuvable ({id})
+  save: Enregistrer
+  reload: Actualiser
+  saved: Enregistré. Toute personne connectée verra le changement dans la minute.
+  save_failed: 'Non enregistré : {error}'
+  last: Dernière modification par {by}, le {when}.
+  confirm_none: Sans aucun rôle et avec "Tout le monde sur WLO" désactivé, seuls les Stewards peuvent jouer sur le site web. Enregistrer quand même ?
+  note: Une personne à qui l'on attribue l'un de ces rôles sur Discord doit se reconnecter sur le site web avant de pouvoir jouer. Le retrait d'un rôle prend également effet lors de sa prochaine connexion.
 lantern_engage:
   title: Engagement Lanterne
   loading: Chargement…

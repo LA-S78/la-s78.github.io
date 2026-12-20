@@ -1991,6 +1991,22 @@ sticker_new:
   error_edit_waiting: Bu çıkartma için hâlihazırda bekleyen bir düzenleme veya geri alma işlemi var. Önce onu onaylayın, reddedin veya temizleyin.
   error_pending: Aynı çıkartma için hem bir düzenleme hem de bir geri alma işlemi aynı anda bekleyemez. Önce bekleyen işlemi halledin.
   error_not_edited: Bu çıkartma düzenlenmemiş, dolayısıyla geri alınacak bir şey yok.
+lantern_access:
+  title: Feneri Yanık Tut oyununu kimler oynayabilir
+  loading: Yükleniyor...
+  failed: 'Kimlerin oynayabileceği bilgisi yüklenemedi: {error}'
+  help: 'Bu web sitesinde ve Discord Aktivitesi içerisinde oyunu kimlerin oynayabileceğini belirler. Yönetici (Steward) statüsündekiler her zaman oynayabilir. Discord''un kendi oyun mesajı bundan etkilenmez: orada mesajı gören herkes oyunu oynayabilir.'
+  everyone: WLO'daki herkes oynayabilir
+  roles_help: 'Ayrıca WLO Discord sunucusunda bu rollerden birine sahip olan herkes:'
+  roles_failed: WLO sunucu rolleri listelenemedi ({error}). Daha önce seçilen roller gösterilmektedir ve kaydetme işlemi yalnızca bunları korur.
+  role_unknown: Rol artık bulunamadı ({id})
+  save: Kaydet
+  reload: Yenile
+  saved: Kaydedildi. Giriş yapmış herkes değişikliği bir dakika içinde görecektir.
+  save_failed: 'Kaydedilemedi: {error}'
+  last: Son değişiklik {by} tarafından {when} tarihinde yapıldı.
+  confirm_none: Hiçbir rol seçilmediğinde ve "WLO'daki herkes" kapalı olduğunda, web sitesinde yalnızca Yöneticiler oynayabilir. Yine de kaydedilsin mi?
+  note: Discord'da bu rollerden biri verilen bir kişinin, oyunu oynayabilmesi için web sitesinde tekrar giriş yapması gerekir. Bir rolü kaldırmak da bir sonraki girişlerinde geçerli olacaktır.
 lantern_engage:
   title: Fener etkileşimi
   loading: Yükleniyor…

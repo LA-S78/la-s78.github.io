@@ -1991,6 +1991,22 @@ sticker_new:
   error_edit_waiting: Ya hay una edición o anulación de esa pegatina esperando. Apruébala, recházala o límpiala primero.
   error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
   error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
+lantern_access:
+  title: "¿Quién puede jugar a Mantener la Linterna Encendida?"
+  loading: Cargando…
+  failed: 'No se pudo cargar quién puede jugar: {error}'
+  help: 'Quién puede jugar al juego en este sitio web y en la actividad de Discord. Los Stewards siempre pueden. El mensaje del juego en Discord no se ve afectado: cualquiera que pueda verlo allí puede jugar.'
+  everyone: Todos en WLO pueden jugar
+  roles_help: 'También cualquiera que tenga uno de estos roles en el servidor de Discord de WLO:'
+  roles_failed: No se pudieron listar los roles del servidor de WLO ({error}). Se muestran los roles elegidos anteriormente y, al guardar, solo se mantendrán esos.
+  role_unknown: Rol ya no encontrado ({id})
+  save: Guardar
+  reload: Actualizar
+  saved: Guardado. Todos los que hayan iniciado sesión verán el cambio en un minuto.
+  save_failed: 'No se guardó: {error}'
+  last: Último cambio por {by}, {when}.
+  confirm_none: Sin roles y con "Todos en WLO" desactivado, solo los Stewards pueden jugar en el sitio web. ¿Guardar de todos modos?
+  note: Alguien a quien se le asigne uno de estos roles en Discord debe iniciar sesión de nuevo en el sitio web antes de poder jugar. Quitar un rol también surte efecto en su próximo inicio de sesión.
 lantern_engage:
   title: Participación en la linterna
   loading: Cargando...

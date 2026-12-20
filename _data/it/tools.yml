@@ -1991,6 +1991,22 @@ sticker_new:
   error_edit_waiting: Una modifica o un annullamento di quell'adesivo è già in attesa. Approvalo, rifiutalo o cancellalo prima.
   error_pending: Non possono essere in attesa contemporaneamente sia una modifica che un annullamento dello stesso adesivo. Gestisci prima quello in attesa.
   error_not_edited: Quell'adesivo non è stato modificato, quindi non c'è nulla da annullare.
+lantern_access:
+  title: Chi può giocare a Tieni Accesa la Lanterna
+  loading: Caricamento…
+  failed: 'Impossibile caricare chi può giocare: {error}'
+  help: 'Chi può giocare sul sito web e nell''Attività Discord. Gli Amministratori possono sempre. Il messaggio di gioco di Discord non viene influenzato: chiunque possa vederlo lì, può giocarci.'
+  everyone: Tutti in WLO possono giocare
+  roles_help: 'Inoltre chiunque possieda uno di questi ruoli sul server Discord di WLO:'
+  roles_failed: Impossibile elencare i ruoli del server WLO ({error}). Vengono mostrati i ruoli scelti in precedenza e il salvataggio manterrà solo quelli.
+  role_unknown: Ruolo non più trovato ({id})
+  save: Salva
+  reload: Aggiorna
+  saved: Salvato. Chiunque abbia effettuato l'accesso vedrà la modifica entro un minuto.
+  save_failed: 'Non salvato: {error}'
+  last: Ultima modifica di {by}, {when}.
+  confirm_none: Senza ruoli e con "Tutti in WLO" disattivato, solo gli Amministratori possono giocare sul sito web. Salvare comunque?
+  note: Chi riceve uno di questi ruoli su Discord deve effettuare nuovamente l'accesso sul sito web prima di poter giocare. Anche la revoca di un ruolo ha effetto al successivo accesso.
 lantern_engage:
   title: Coinvolgimento Lanterna
   loading: Caricamento…

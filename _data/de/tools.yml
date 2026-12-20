@@ -1991,6 +1991,22 @@ sticker_new:
   error_edit_waiting: Eine Bearbeitung oder ein Rückgängigmachen dieses Stickers wartet bereits. Genehmige, lehne ab oder lösche diese zuerst.
   error_pending: Eine Bearbeitung und ein Rückgängigmachen desselben Stickers können nicht gleichzeitig warten. Bearbeite zuerst die wartende Anfrage.
   error_not_edited: Dieser Sticker wurde nicht bearbeitet, daher gibt es nichts rückgängig zu machen.
+lantern_access:
+  title: Wer darf „Halte die Laterne am Brennen“ spielen
+  loading: Lädt…
+  failed: 'Zugriffsberechtigungen konnten nicht geladen werden: {error}'
+  help: 'Wer das Spiel auf dieser Website und als Discord-Aktivität spielen darf. Administratoren dürfen immer spielen. Die Spielnachricht von Discord selbst ist davon nicht betroffen: Jeder, der sie dort sehen kann, kann auch dort spielen.'
+  everyone: Jeder in WLO darf spielen
+  roles_help: 'Sowie jeder, der eine dieser Rollen auf dem Discord-Server von WLO besitzt:'
+  roles_failed: Die Server-Rollen von WLO konnten nicht aufgelistet werden ({error}). Die zuvor ausgewählten Rollen werden angezeigt, und beim Speichern bleiben nur diese erhalten.
+  role_unknown: Rolle nicht mehr gefunden ({id})
+  save: Speichern
+  reload: Aktualisieren
+  saved: Gespeichert. Jeder angemeldete Benutzer sieht die Änderung innerhalb einer Minute.
+  save_failed: 'Nicht gespeichert: {error}'
+  last: Zuletzt geändert von {by}, {when}.
+  confirm_none: Ohne Rollen und mit deaktiviertem "Jeder in WLO" können nur Administratoren auf der Website spielen. Trotzdem speichern?
+  note: Jemand, dem auf Discord eine dieser Rollen zugewiesen wurde, muss sich auf der Website erneut anmelden, bevor er spielen kann. Das Entziehen einer Rolle wird ebenfalls erst bei der nächsten Anmeldung wirksam.
 lantern_engage:
   title: Lantern-Engagement
   loading: Laden…
