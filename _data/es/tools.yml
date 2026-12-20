@@ -1992,17 +1992,19 @@ sticker_new:
   error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
   error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
 lantern_engage:
-  title: Participación en la linterna
+  title: Participación en el Farol
   loading: Cargando…
   failed: 'Las cifras de participación no pudieron cargarse: {error}'
-  help: Lo que hacen los jugadores en Mantén la Linterna Encendida, en el sitio web, en la actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y guardado durante {days} días.
+  help: Lo que hacen los jugadores en Mantén el Farol Encendido, en el sitio web, en la Actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y conservado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
-  reload: Recargar
-  state_on: 'Contando: lo que hacen los jugadores se está contabilizando ahora.'
+  reload: Actualizar
+  state_on: 'Contando: se está contando lo que hacen los jugadores ahora mismo.'
   state_off: 'Pausado: no se está contando nada. Lo que se contó anteriormente permanece aquí.'
   pause: Pausar
   resume: Reanudar conteo
+  push_on: 'Actualizaciones en directo: activadas. Las páginas ven los stokes y las pegatinas al instante.'
+  push_off: 'Actualizaciones en directo: desactivadas. No hay clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y ven las pegatinas con retraso.'
   players_all: Jugadores diferentes, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
@@ -2010,14 +2012,14 @@ lantern_engage:
   actions_title: Lo que hicieron los jugadores
   col_action: Acción
   event_open: Abrieron la página
-  event_stoke: Avivados
+  event_stoke: Stokes
   event_claim: Pegatinas reclamadas
-  event_late: Reclamo presionado demasiado tarde
-  event_claim_time: Tiempo medio de reclamo
+  event_late: Reclamación pulsada demasiado tarde
+  event_claim_time: Tiempo medio de reclamación
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
   event_reroll: Relanzamientos
-  event_burn: Quemados
+  event_burn: Quemas
   event_merge: Fusiones
   event_alt: Arte alternativo
   event_shop: Tienda abierta
@@ -2029,12 +2031,12 @@ lantern_engage:
   event_event: Eventos ayudados (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Horas punta (UTC): {hours}'
-  busiest_none: Nada contado todavía.
-  days_title: Jugadores cada día
+  busiest: 'Horas con más actividad (UTC): {hours}'
+  busiest_none: Aún no se ha contado nada.
+  days_title: Jugadores por día
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'El conteo de jugadores es una estimación de cuántas personas diferentes han jugado: no se guardan identificaciones ni nombres, solo recuentos. Un jugador que utiliza dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página están siempre en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'Los recuentos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan IDs ni nombres, solo recuentos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   title: Uso del plan gratuito
   loading: Cargando…

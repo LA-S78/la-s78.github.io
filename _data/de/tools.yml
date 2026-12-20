@@ -1995,46 +1995,48 @@ lantern_engage:
   title: Laternen-Engagement
   loading: Wird geladen…
   failed: 'Die Engagement-Zahlen konnten nicht geladen werden: {error}'
-  help: Was Spieler bei „Halte die Laterne brennend“ auf der Webseite, in der Discord-Aktivität und in Discord selbst tun. Gezählt seit der Tracker hinzugefügt wurde und gespeichert für {days} Tage.
+  help: Was Spieler bei "Halte die Laterne am Brennen" tun – auf der Website, in der Discord-Aktivität und in Discord selbst. Gezählt seit Hinzufügen dieses Trackers und gespeichert für {days} Tage.
   range: Zeitraum
   range_days: Letzte {n} Tage
   reload: Aktualisieren
-  state_on: 'Zählung läuft: Was Spieler tun, wird jetzt gezählt.'
-  state_off: 'Pausiert: Es wird nichts gezählt. Was zuvor gezählt wurde, bleibt erhalten.'
+  state_on: 'Zählung aktiv: Was Spieler tun, wird jetzt gezählt.'
+  state_off: 'Pausiert: Es wird nichts gezählt. Vorherige Daten bleiben erhalten.'
   pause: Pause
   resume: Zählung fortsetzen
+  push_on: 'Live-Updates: an. Seiten sehen Stokes und Sticker in Echtzeit.'
+  push_off: 'Live-Updates: aus. Kein gültiger Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und sehen Sticker zeitverzögert.'
   players_all: Verschiedene Spieler, letzte {n} Tage
-  via_web: Webseite
+  via_web: Website
   via_activity: Aktivität
   via_discord: Discord
   actions_title: Was Spieler getan haben
   col_action: Aktion
   event_open: Seite geöffnet
-  event_stoke: Geschürt
+  event_stoke: Stokes
   event_claim: Sticker beansprucht
-  event_late: Zu spät auf „Beanspruchen“ gedrückt
-  event_claim_time: Durchschnittliche Zeit zum Beanspruchen
+  event_late: Zu spät beansprucht
+  event_claim_time: Durchschnittliche Beanspruchungszeit
   event_catch: Funken gefangen
   event_album: Album oder Profil geöffnet
-  event_reroll: Neuwürfe
-  event_burn: Verbrannt
+  event_reroll: Rerolls
+  event_burn: Verbrennungen
   event_merge: Zusammenführungen
-  event_alt: Alternative Art
+  event_alt: Alternative Kunst
   event_shop: Shop geöffnet
   event_give: Geschenke an den Herd
   event_buy: Booster gekauft
   event_share: Alben oder Profile geteilt
   event_stats: Bestenlisten geöffnet
   event_refresh: Nachricht aktualisiert
-  event_event: Events unterstützt (Schilde, Suchen)
+  event_event: Bei Events geholfen (Schilde, Suchen)
   seconds: "{n} s"
-  minutes: "{n} Min"
-  busiest: 'Stärkste Stunden (UTC): {hours}'
+  minutes: "{n} Min."
+  busiest: 'Aktivste Stunden (UTC): {hours}'
   busiest_none: Noch nichts gezählt.
   days_title: Spieler pro Tag
   col_day: Tag (UTC)
   col_players: Spieler
-  note: 'Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei „Spieler“ und einmal an jedem Ort. Automatische Überprüfungen der Seite werden nicht gezählt, nur das, was Spieler tun; das Album und der Shop auf der Seite sind immer auf dem Bildschirm, daher werden sie nur in Discord gezählt.'
+  note: 'Spielerzahlen sind Schätzungen, wie viele verschiedene Personen gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal unter "Spieler" und einmal an jedem Ort. Die automatischen Seitenprüfungen werden nicht gezählt, nur das, was Spieler tun; das Album und der Shop auf der Seite sind immer eingeblendet, daher werden sie nur in Discord gezählt.'
 usage_card:
   title: Nutzung des Gratis-Plans
   loading: Lade...

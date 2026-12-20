@@ -1992,49 +1992,51 @@ sticker_new:
   error_pending: Aynı çıkartma için hem bir düzenleme hem de bir geri alma işlemi aynı anda bekleyemez. Önce bekleyen işlemi halledin.
   error_not_edited: Bu çıkartma düzenlenmemiş, dolayısıyla geri alınacak bir şey yok.
 lantern_engage:
-  title: Fener katılımı
+  title: Fener etkileşimi
   loading: Yükleniyor…
-  failed: 'Katılım verileri yüklenemedi: {error}'
-  help: Oyuncuların Feneri Yak'ta, web sitesinde, Discord Etkinliğinde ve Discord'un kendisinde neler yaptığı. Bu takipçi eklendiğinden beri sayılır ve {days} gün boyunca tutulur.
+  failed: 'Etkileşim verileri yüklenemedi: {error}'
+  help: Oyuncuların Feneri Aydınlat etkinliğinde, web sitesinde, Discord Aktivitesinde ve Discord'un kendisinde neler yaptığı. Bu takipçi eklendiğinden beri sayılmakta ve {days} gün boyunca tutulmaktadır.
   range: Dönem
   range_days: Son {n} gün
   reload: Yenile
-  state_on: 'Sayılıyor: oyuncuların yaptıkları şu anda sayılıyor.'
-  state_off: 'Duraklatıldı: hiçbir şey sayılmıyor. Daha önce sayılanlar burada kalır.'
+  state_on: 'Sayılıyor: Oyuncuların yaptıkları şu an kaydediliyor.'
+  state_off: 'Duraklatıldı: Hiçbir şey sayılmıyor. Daha önce sayılanlar burada kalır.'
   pause: Duraklat
   resume: Saymaya devam et
+  push_on: 'Canlı güncellemeler: açık. Sayfalar hareketleri ve çıkartmaları anlık olarak görür.'
+  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu nedenle sayfalar sadece her 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
   players_all: Farklı oyuncular, son {n} gün
   via_web: Web sitesi
-  via_activity: Etkinlik
+  via_activity: Aktivite
   via_discord: Discord
   actions_title: Oyuncuların yaptıkları
   col_action: Eylem
   event_open: Sayfayı açtı
-  event_stoke: Besledi
-  event_claim: Çıkartma toplandı
-  event_late: Topla butonuna çok geç basıldı
-  event_claim_time: Ortalama toplama süresi
-  event_catch: Kıvılcım yakalandı
+  event_stoke: Beslemeler
+  event_claim: Alınan çıkartmalar
+  event_late: Al butonu çok geç basıldı
+  event_claim_time: Ortalama alma süresi
+  event_catch: Yakalanan kıvılcımlar
   event_album: Albüm veya profil açıldı
-  event_reroll: Yeniden zar atıldı
-  event_burn: Yakıldı
-  event_merge: Birleştirildi
-  event_alt: Alternatif çizim
+  event_reroll: Yeniden çevirmeler
+  event_burn: Yakmalar
+  event_merge: Birleştirmeler
+  event_alt: Alternatif görsel
   event_shop: Mağaza açıldı
-  event_give: Ocağa hediye verildi
-  event_buy: Güçlendirici satın alındı
-  event_share: Albümler veya profiller paylaşıldı
-  event_stats: Skor tabloları açıldı
+  event_give: Ocağa verilen hediyeler
+  event_buy: Satın alınan güçlendiriciler
+  event_share: Albüm veya profiller paylaşıldı
+  event_stats: Liderlik tabloları açıldı
   event_refresh: Mesaj yenilendi
   event_event: Etkinliklere yardım edildi (kalkanlar, aramalar)
   seconds: "{n} sn"
   minutes: "{n} dk"
   busiest: 'En yoğun saatler (UTC): {hours}'
   busiest_none: Henüz hiçbir şey sayılmadı.
-  days_title: Günlük oyuncular
+  days_title: Günlük oyuncu sayısı
   col_day: Gün (UTC)
   col_players: Oyuncular
-  note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: ID veya isim tutulmaz, sadece sayılar tutulur. İki yerde birden bulunan bir oyuncu "Oyuncular" kısmında bir kez ve her iki yerde de ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan sadece Discord''da sayılırlar.'
+  note: 'Oyuncu sayıları kaç farklı kişinin oynadığına dair tahminlerdir: ID veya isim tutulmaz, sadece sayımlar tutulur. İki yer kullanan bir oyuncu "Oyuncular" kısmında bir kez, her bir yerde ise ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan, bunlar sadece Discord''da sayılır.'
 usage_card:
   title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
