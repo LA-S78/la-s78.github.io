@@ -1577,10 +1577,9 @@ function inspect(id, { fresh = false } = {}) {
 
 // --- Stoke and claim ---
 
+/** A short message of the page's own: one card, its sentences together. */
 function say(lines, tone = '', where = 'ln-toast') {
-  const toast = $(where);
-  toast.textContent = lines.filter(Boolean).join(' ');
-  toast.dataset.tone = tone;
+  notice($(where), [lines.filter(Boolean).join(' ')], tone);
 }
 
 /**
@@ -1588,21 +1587,47 @@ function say(lines, tone = '', where = 'ln-toast') {
  * each, with Discord's **bold** shown bold.
  */
 function tell(lines, tone = '', where = 'ln-toast', pics = []) {
-  const toast = $(where);
-  const text = (lines || [t('failed')])
-    .map(
-      (l) =>
-        `<span class="ln-line">${esc(l).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</span>`,
-    )
-    .join('');
-  // The stickers found, beside the words (as Discord's private card)
-  const cards = pics.map(toastPic).filter(Boolean);
-  toast.innerHTML = cards.length
-    ? `<span class="ln-toast-pics">${cards.join('')}</span><span class="ln-toast-text">${text}</span>`
-    : text;
-  toast.classList.toggle('has-pic', cards.length > 0);
-  toast.dataset.tone = tone;
+  notice($(where), lines || [t('failed')], tone, pics);
 }
+
+const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+/**
+ * A notice as cards (owner, 2026-12-20: "clear separation between different insights"): a
+ * card a line, its first part the headline and the parts after " · " small chips (the dots
+ * kept in the text, hidden, so it still reads as one line). The stickers' pictures go in the
+ * cards that name a sticker (bold, not an achievement), in order; each card has its close button.
+ */
+function notice(toast, lines, tone = '', pics = []) {
+  const list = lines
+    .filter(Boolean)
+    .flatMap((l) => String(l).split('\n'))
+    .filter(Boolean);
+  toast.dataset.tone = tone;
+  toast.classList.remove('has-pic');
+  if (!list.length) return void (toast.textContent = '');
+  const imgs = pics.map(toastPic).filter(Boolean);
+  const free = list.map((l) => /\*\*/.test(l) && !l.startsWith('🏆'));
+  const picFor = list.map(() => []);
+  for (const img of imgs) {
+    const at = free.indexOf(true);
+    if (at >= 0) free[at] = false;
+    picFor[Math.max(at, 0)].push(img);
+  }
+  const close = `<button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}"></button>`;
+  const cards = list.map((l, i) => {
+    const [head, ...rest] = l.split(' · ');
+    const chips = rest
+      .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
+      .join('');
+    const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
+    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div>${close}</div>`;
+  });
+  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div>`;
+}
+
+/** The lines a notice shows now (for adding to it). */
+const noticeLines = (toast) => [...toast.querySelectorAll('.ln-card')].map((x) => x.dataset.line);
 
 /**
  * A sticker's picture in a notice ({ id, shiny }): the player's alt art if they show it, a Shiny
@@ -1849,7 +1874,7 @@ function showRound(feed) {
     $('ln-app').classList.add('is-round');
     $('ln-round').hidden = false;
     $('ln-round-info').hidden = false;
-    $('ln-round-toast').textContent = '';
+    say([], '', 'ln-round-toast');
     announce(t('round_started'));
     runRound();
     pollRound();
@@ -1885,9 +1910,8 @@ function showPrizes(rd, prizes) {
   const me = state.data?.me?.name;
   const mine = prizes.find((p) => p.name === me);
   const toast = $('ln-round-toast');
-  const before = [...toast.querySelectorAll('.ln-line')].map((x) => x.textContent);
   tell(
-    [...(before.length ? before : [toast.textContent]), ...lines].filter(Boolean),
+    [...noticeLines(toast), ...lines],
     toast.dataset.tone || '',
     'ln-round-toast',
     mine ? [{ id: mine.sticker }] : [],
@@ -1933,7 +1957,7 @@ function endRound() {
       t('round_shiny', { name: s?.name || f.sticker, rarity: rarityName(f.rarity), xp: f.xp }),
     );
   }
-  $('ln-round-toast').textContent = lines.join(' ');
+  say(lines, '', 'ln-round-toast');
   $('ln-round-scores').textContent = rd.scores.length
     ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
     : '';
@@ -1965,7 +1989,7 @@ async function catchAt(col) {
   btn?.classList.add('is-pressed');
   try {
     const { ok, json } = await api('POST', { action: 'lantern-catch', round: rd.id, col });
-    if (!ok) return ($('ln-round-toast').textContent = json.error || t('failed'));
+    if (!ok) return say([json.error || t('failed')], 'bad', 'ln-round-toast');
     const r = json.result || {};
     if (r.result === 'caught') {
       rd.mine.n += 1;
@@ -1990,20 +2014,18 @@ async function catchAt(col) {
         r.shiny ? [{ id: r.shiny.sticker.id || r.shiny.sticker, shiny: true }] : [],
       );
     } else if (r.result === 'taken') {
-      $('ln-round-toast').textContent = t('round_taken');
-      $('ln-round-toast').dataset.tone = '';
+      say([t('round_taken')], '', 'ln-round-toast');
     } else if (r.result === 'none' || r.result === 'quick') {
       // Pressing every lantern doesn't pay: a miss rests them all a moment (as the server)
       rd.blockedUntil = Date.now() + 1500;
       document.querySelector('.ln-lanterns').classList.add('is-resting');
       setTimeout(() => document.querySelector('.ln-lanterns').classList.remove('is-resting'), 1500);
-      $('ln-round-toast').textContent = t('round_none');
-      $('ln-round-toast').dataset.tone = 'bad';
+      say([t('round_none')], 'bad', 'ln-round-toast');
     }
     if (json.round) showRound(json.round);
     else if (r.result === 'over') endRound();
   } catch {
-    $('ln-round-toast').textContent = t('failed');
+    say([t('failed')], 'bad', 'ln-round-toast');
   }
 }
 
@@ -2313,6 +2335,35 @@ function start() {
     check();
   }
   $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
+  // A notice's close button (owner, 2026-12-20: notices dismissable)
+  $('ln-app').addEventListener('click', (e) => {
+    // Each card closes by itself; the last one clears the notice
+    const x = e.target.closest('.ln-dismiss');
+    if (!x) return;
+    const toast = x.closest('[role="status"]');
+    x.closest('.ln-card').remove();
+    if (!toast.querySelector('.ln-card')) notice(toast, []);
+  });
+  // The game's rules and odds behind "Info ›" (remembered on this device)
+  const info = $('ln-info');
+  const showInfo = (open) => {
+    info.setAttribute('aria-expanded', String(open));
+    $('ln-hint').hidden = !open;
+  };
+  try {
+    showInfo(localStorage.getItem('ln-info') === '1');
+  } catch {
+    // (no storage: closed)
+  }
+  info.addEventListener('click', () => {
+    const open = info.getAttribute('aria-expanded') !== 'true';
+    showInfo(open);
+    try {
+      localStorage.setItem('ln-info', open ? '1' : '0');
+    } catch {
+      // (not remembered)
+    }
+  });
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));

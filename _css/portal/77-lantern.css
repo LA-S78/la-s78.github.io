@@ -590,8 +590,36 @@
   flex: 1 1 auto;
   min-width: 0;
 }
+.ln-info-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px auto 0;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.ln-info-btn:hover,
+.ln-info-btn:focus-visible {
+  color: var(--text-main);
+}
+.ln-info-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.ln-info-btn[aria-expanded='true'] .ln-info-arrow {
+  transform: rotate(90deg);
+}
+.ln-hint[hidden] {
+  display: none;
+}
 .ln-hint {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -607,24 +635,96 @@
 .ln-toast[data-tone='bad'] {
   color: #f87171;
 }
-/* The server's notice, a line each: the first in the tone's colour, the details after it plain */
-.ln-toast .ln-line {
-  display: block;
-}
-.ln-toast .ln-line + .ln-line {
-  margin-top: 2px;
-  color: var(--text-main);
-  font-size: 0.85rem;
-}
-/* A sticker found (claim, event, spark round): its picture beside the words, as Discord's card */
-.ln-toast.has-pic {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
+/* A notice as cards (js/lantern.js notice): a card a line, the headline in the tone's colour,
+   the details after it as small chips; one close button beside them */
+.ln-toast:not(:empty),
+.ln-round-toast:not(:empty) {
   text-align: left;
 }
-.ln-toast-pics {
+.ln-cards {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.ln-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: var(--text-main);
+  animation: ln-card-in 0.25s ease-out;
+}
+.ln-card:first-child {
+  border-color: color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
+}
+[data-tone='ok'] {
+  --ln-tone: var(--accent-color);
+}
+[data-tone='bad'] {
+  --ln-tone: #f87171;
+}
+.ln-card:first-child .ln-card-head {
+  color: var(--ln-tone, inherit);
+}
+.ln-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.ln-card-head {
+  display: block;
+}
+.ln-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.ln-chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 0.8rem;
+}
+/* The dots between the parts stay in the text (a screen reader hears one line), not shown */
+.ln-sep {
+  display: none;
+}
+.ln-dismiss {
+  flex: none;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+/* (drawn here, so the notice's text stays only its words) */
+.ln-dismiss::before {
+  content: '×';
+}
+.ln-dismiss:hover,
+.ln-dismiss:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--text-main);
+}
+@keyframes ln-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* A sticker found (claim, event, spark round): its picture in its card, as Discord's card */
+.ln-card-pics {
   display: flex;
   flex: none;
   gap: 6px;
@@ -647,7 +747,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ln-toast-pic {
+  .ln-toast-pic,
+  .ln-card {
     animation: none;
   }
 }

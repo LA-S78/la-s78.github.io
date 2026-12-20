@@ -73,7 +73,7 @@ strings: [lantern]
         <p class="ln-round-title">{{ "lantern.round_title" | t }}</p>
         <p class="ln-round-help">{{ "lantern.round_help" | t }}</p>
         <p class="ln-round-scores" id="ln-round-scores"></p>
-        <p class="ln-round-toast" id="ln-round-toast" role="status" aria-live="polite"></p>
+        <div class="ln-round-toast" id="ln-round-toast" role="status" aria-live="polite"></div>
       </div>
 
       <div class="ln-state-row">
@@ -98,8 +98,9 @@ strings: [lantern]
       </div>
 
       <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
-      <p class="ln-hint" id="ln-hint"></p>
-      <p class="ln-toast" id="ln-toast" role="status" aria-live="polite"></p>
+      <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
+      <p class="ln-hint" id="ln-hint" hidden></p>
+      <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
     </section>
 
@@ -113,7 +114,7 @@ strings: [lantern]
       <button type="button" class="ln-tab" role="tab" id="ln-tab-style" data-tab="style" aria-controls="ln-panel-style" aria-selected="false" tabindex="-1">{% include ui-icon.html name="palette" %}<span>{{ "lantern.tab_style" | t }}</span></button>
       <button type="button" class="ln-tab" role="tab" id="ln-tab-fire" data-tab="fire" aria-controls="ln-panel-fire" aria-selected="false" tabindex="-1">{% include ui-icon.html name="flame" %}<span>{{ "lantern.tab_fire" | t }}</span></button>
     </div>
-    <p class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></p>
+    <div class="ln-toast ln-tabs-toast" id="ln-shop-toast" role="status" aria-live="polite"></div>
     <div class="ln-panels" id="ln-panels">
       <div class="ln-panel" role="tabpanel" id="ln-panel-album" aria-labelledby="ln-tab-album" hidden>
         <section class="ln-journal" aria-labelledby="ln-journal-title">
@@ -313,7 +314,7 @@ strings: [lantern]
     <div class="ln-alt" id="ln-alt" hidden></div>
     <!-- Keeping a sticker: only ever drawn for stickers the player owns -->
     <p class="ln-dl" id="ln-dl" hidden></p>
-    <p class="ln-toast" id="ln-inspect-toast" role="status" aria-live="polite"></p>
+    <div class="ln-toast" id="ln-inspect-toast" role="status" aria-live="polite"></div>
     <form method="dialog"><button class="btn" type="submit">{{ "lantern.inspect_close" | t }}</button></form>
   </dialog>
 </div>
