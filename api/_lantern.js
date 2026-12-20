@@ -1301,18 +1301,43 @@ export function beaconView(b, uid, now) {
  * its next 30-second check, after Discord's players). Names only, never IDs; nothing without
  * Ably. Sent at once, and finished after the answer where Vercel allows.
  */
-export async function announceBeacon(b, { env = process.env, now = Date.now() } = {}) {
+export async function announceBeacon(b, { env = process.env, now = Date.now(), act = null } = {}) {
   const cfg = pushConfig(env);
   if (!cfg || !b) return;
   const job = publishBoard(
     cfg,
     lanternChannel(env),
-    { now, beacon: beaconView(b, null, now) },
+    { now, beacon: beaconView(b, null, now), ...(act ? { act } : {}) },
     'beacon',
   );
   const waitUntil = getWaitUntil();
   if (waitUntil) waitUntil(job);
   else await job;
+}
+
+/**
+ * Who did what, for the pages' live feed (owner, 2026-12-20: '"X stoked" with a profile
+ * picture … rising and fading'): the kind, their name in the game and their Discord picture
+ * (owner: fine, everyone who can open the page is in the same Discord community), only their
+ * own (`ownAvatar`); never their ID as such. `more`: a claim's sticker.
+ */
+export function actOf(kind, { name, avatar, uid }, more = {}) {
+  return {
+    kind,
+    name: String(name || '').slice(0, 40),
+    avatar: ownAvatar(avatar, uid) ? avatar : '',
+    ...more,
+  };
+}
+
+/** A Discord picture address of this player's own (or Discord's default ones), else false. */
+export function ownAvatar(url, uid) {
+  if (!AVATAR.test(String(url || '')) || !/^\d{1,25}$/.test(String(uid || ''))) return false;
+  return (
+    url.includes(`/avatars/${uid}/`) ||
+    url.includes(`/users/${uid}/avatars/`) ||
+    /\/embed\/avatars\/\d\.png/.test(url)
+  );
 }
 
 /**
@@ -1365,6 +1390,7 @@ async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, env })
 export async function stoke({
   uid,
   name,
+  avatar = '',
   now = Date.now(),
   rand = Math.random,
   env = process.env,
@@ -1399,7 +1425,11 @@ export async function stoke({
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
-    await announceBeacon(out.beacon, { env, now });
+    await announceBeacon(out.beacon, {
+      env,
+      now,
+      act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid }),
+    });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
     const boost = out.rewarded ? boostOf({ boost: mine?.[0], boostUntil: mine?.[1] }, now) : null;
@@ -1497,7 +1527,10 @@ export async function wildDrop({
  * only if nobody changed it meanwhile (else tried again), then told to the open pages.
  * Returns `out` (with the beacon), or null when there was nothing to change.
  */
-export async function changeBeacon(change, { env = process.env, now = Date.now() } = {}) {
+export async function changeBeacon(
+  change,
+  { env = process.env, now = Date.now(), act = null } = {},
+) {
   const k = keys(env);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     const [raw] = await store([['GET', k.beacon]], { env });
@@ -1508,7 +1541,8 @@ export async function changeBeacon(change, { env = process.env, now = Date.now()
       { env },
     );
     if (Number(saved) !== 1) continue;
-    await announceBeacon(out.beacon, { env, now });
+    // `act`: who did it, for the pages' feed (a function of the change's answer)
+    await announceBeacon(out.beacon, { env, now, act: typeof act === 'function' ? act(out) : act });
     return out;
   }
   throw new Error('The beacon was too busy: try again.');
@@ -1523,7 +1557,7 @@ export const playerKey = (uid, env = process.env) => keys(env, uid).player;
  * xpTotal } (rarity: the one it fell with, which its XP follows; spare: the player now has a
  * spare copy of it, of either kind, to reroll; after: ms since it fell).
  */
-export async function claim({ uid, name, now = Date.now(), env = process.env }) {
+export async function claim({ uid, name, avatar = '', now = Date.now(), env = process.env }) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     const [raw] = await store([['GET', k.beacon]], { env });
@@ -1542,7 +1576,15 @@ export async function claim({ uid, name, now = Date.now(), env = process.env }) 
       { env },
     );
     if (Number(saved) !== 1) continue;
-    await announceBeacon(out.beacon, { env, now });
+    await announceBeacon(out.beacon, {
+      env,
+      now,
+      act: actOf(
+        'claim',
+        { name, avatar, uid },
+        { sticker: out.drop.sticker, rarity: out.drop.rarity, shiny: Boolean(out.drop.shiny) },
+      ),
+    });
     const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
     const [count, mine, shinyBefore] = await store(
       [

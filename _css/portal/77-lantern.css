@@ -114,6 +114,104 @@
   width: min(100%, 280px);
   margin: 6px auto 4px;
 }
+/* The live feed (js/lantern.js feed): others' stokes, claims and help, each a bubble with their
+   picture rising from the image's lower left and fading */
+.ln-feed {
+  position: absolute;
+  bottom: 14%;
+  left: 6px;
+  z-index: 4;
+  width: min(62%, 230px);
+  height: 0;
+  pointer-events: none;
+}
+.ln-feed-item {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 10px 3px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(12, 16, 24, 0.72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #f3f4f6;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  opacity: 0;
+  animation: ln-feed-rise 4.5s ease-out forwards;
+  backdrop-filter: blur(3px);
+}
+.ln-feed-item.is-claim,
+.ln-feed-item.is-calmed,
+.ln-feed-item.is-caught,
+.ln-feed-item.is-dried,
+.ln-feed-item.is-bought,
+.ln-feed-item.is-kindling {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.ln-feed-face {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #4b5563;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.ln-feed-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ln-feed-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@keyframes ln-feed-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-feed-item {
+    animation-name: ln-feed-fade;
+  }
+}
+@keyframes ln-feed-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  75% {
+    opacity: 1;
+  }
+}
 .ln-brazier {
   position: relative;
   display: block;

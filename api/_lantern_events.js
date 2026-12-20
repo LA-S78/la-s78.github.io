@@ -34,6 +34,7 @@ import {
   burnOf,
   levelFor,
   whenCold,
+  actOf,
   changeBeacon,
   fuelAt,
   drained,
@@ -448,11 +449,19 @@ async function payBack(uid, n, env) {
 }
 
 /** A player shields the flame from the gale (applyShield), rewarded when it counts. */
-export async function shield({ uid, name, now = Date.now(), env = process.env, rand }) {
+export async function shield({
+  uid,
+  name,
+  avatar = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon((b) => applyShield(b, { uid, name, now, rand, stickers }), {
     env,
     now,
+    act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -464,11 +473,20 @@ export async function shield({ uid, name, now = Date.now(), env = process.env, r
 }
 
 /** A player searches a barrel for the thief (applySearch), rewarded when they find it. */
-export async function search({ uid, name, spot, now = Date.now(), env = process.env, rand }) {
+export async function search({
+  uid,
+  name,
+  avatar = '',
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now, rand, stickers }), {
     env,
     now,
+    act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -482,11 +500,12 @@ export async function search({ uid, name, spot, now = Date.now(), env = process.
 }
 
 /** A player helps dry the damp wood (applyDry), rewarded when it counts. */
-export async function dry({ uid, name, now = Date.now(), env = process.env, rand }) {
+export async function dry({ uid, name, avatar = '', now = Date.now(), env = process.env, rand }) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon((b) => applyDry(b, { uid, name, now, rand, stickers }), {
     env,
     now,
+    act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -502,13 +521,21 @@ export async function dry({ uid, name, now = Date.now(), env = process.env, rand
  * cost } | { result: 'none' } (no damp wood now; nothing paid) | { result: 'dried', cost, ...the
  * reward }.
  */
-export async function kindling({ uid, name, now = Date.now(), env = process.env, rand }) {
+export async function kindling({
+  uid,
+  name,
+  avatar = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
   const paid = await pay(uid, KINDLING_COST, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: KINDLING_COST };
   const stickers = await currentStickers({ env });
   const out = await changeBeacon((b) => applyKindling(b, { uid, name, now, rand, stickers }), {
     env,
     now,
+    act: actOf('kindling', { name, avatar, uid }),
   }).catch(async (err) => {
     await payBack(uid, KINDLING_COST, env);
     throw err;
@@ -530,7 +557,14 @@ export async function kindling({ uid, name, now = Date.now(), env = process.env,
  * needs come back). { result: 'poor', coins, cost } | { result: 'none' } | { result: 'chipped'
  * | 'bought', used, have, need, relit, fuel, ...the reward }.
  */
-export async function chipIn({ uid, name, now = Date.now(), env = process.env, rand }) {
+export async function chipIn({
+  uid,
+  name,
+  avatar = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
   const paid = await pay(uid, CARAVAN_CHIP, env);
   if (!paid.paid) return { result: 'poor', coins: paid.coins, cost: CARAVAN_CHIP };
   const stickers = await currentStickers({ env });
@@ -542,7 +576,11 @@ export async function chipIn({ uid, name, now = Date.now(), env = process.env, r
         // (no beacon: nothing saved, `back` still told)
         return o.beacon ? o : { ...o, beacon: null };
       },
-      { env, now },
+      {
+        env,
+        now,
+        act: (o) => actOf(o.result === 'bought' ? 'bought' : 'chip', { name, avatar, uid }),
+      },
     );
   } catch (err) {
     await payBack(uid, CARAVAN_CHIP, env);

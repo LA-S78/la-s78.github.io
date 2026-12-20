@@ -367,8 +367,10 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({}, Boolean(req.query?.place));
     }
     const action = String(req.body?.action || '');
+    // Their Discord picture, for the pages' live feed (only their own is passed on: ownAvatar)
+    const avatar = String(req.body?.avatar || '').slice(0, 300);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name });
+      const out = await stoke({ uid, name, avatar });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -381,11 +383,11 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
     }
     const helpers = {
-      'lantern-shield': () => shield({ uid, name }),
-      'lantern-search': () => search({ uid, name, spot: req.body?.spot }),
-      'lantern-chip': () => chipIn({ uid, name }),
-      'lantern-dry': () => dry({ uid, name }),
-      'lantern-kindling': () => kindling({ uid, name }),
+      'lantern-shield': () => shield({ uid, name, avatar }),
+      'lantern-search': () => search({ uid, name, avatar, spot: req.body?.spot }),
+      'lantern-chip': () => chipIn({ uid, name, avatar }),
+      'lantern-dry': () => dry({ uid, name, avatar }),
+      'lantern-kindling': () => kindling({ uid, name, avatar }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -407,7 +409,7 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped);
     }
     if (action === 'lantern-claim') {
-      const out = await claim({ uid, name });
+      const out = await claim({ uid, name, avatar });
       await (out.gone ? count('late') : count('claim', { ms: out.after }));
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime });
