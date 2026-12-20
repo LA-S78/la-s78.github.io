@@ -369,8 +369,9 @@ export async function lanternPage(req, res, { session, steward }) {
     const action = String(req.body?.action || '');
     // Their Discord picture, for the pages' live feed (only their own is passed on: ownAvatar)
     const avatar = String(req.body?.avatar || '').slice(0, 300);
+    const tab = String(req.body?.tab || '').slice(0, 16);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name, avatar });
+      const out = await stoke({ uid, name, avatar, tab });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -383,11 +384,11 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
     }
     const helpers = {
-      'lantern-shield': () => shield({ uid, name, avatar }),
-      'lantern-search': () => search({ uid, name, avatar, spot: req.body?.spot }),
-      'lantern-chip': () => chipIn({ uid, name, avatar }),
-      'lantern-dry': () => dry({ uid, name, avatar }),
-      'lantern-kindling': () => kindling({ uid, name, avatar }),
+      'lantern-shield': () => shield({ uid, name, avatar, tab }),
+      'lantern-search': () => search({ uid, name, avatar, tab, spot: req.body?.spot }),
+      'lantern-chip': () => chipIn({ uid, name, avatar, tab }),
+      'lantern-dry': () => dry({ uid, name, avatar, tab }),
+      'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
     };
     if (helpers[action]) {
       const out = await helpers[action]();
@@ -409,7 +410,7 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped);
     }
     if (action === 'lantern-claim') {
-      const out = await claim({ uid, name, avatar });
+      const out = await claim({ uid, name, avatar, tab });
       await (out.gone ? count('late') : count('claim', { ms: out.after }));
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime });

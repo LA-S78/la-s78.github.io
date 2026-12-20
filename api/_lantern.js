@@ -1321,11 +1321,14 @@ export async function announceBeacon(b, { env = process.env, now = Date.now(), a
  * (owner: fine, everyone who can open the page is in the same Discord community), only their
  * own (`ownAvatar`); never their ID as such. `more`: a claim's sticker.
  */
-export function actOf(kind, { name, avatar, uid }, more = {}) {
+export function actOf(kind, { name, avatar, uid, tab }, more = {}) {
   return {
     kind,
     name: String(name || '').slice(0, 40),
     avatar: ownAvatar(avatar, uid) ? avatar : '',
+    // The page tab it came from (a random word the page makes, nothing about the player), so
+    // that tab alone leaves it out: the player's own stokes in Discord or another tab show
+    ...(/^[a-z0-9]{6,16}$/.test(tab || '') ? { tab } : {}),
     ...more,
   };
 }
@@ -1391,6 +1394,7 @@ export async function stoke({
   uid,
   name,
   avatar = '',
+  tab = '',
   now = Date.now(),
   rand = Math.random,
   env = process.env,
@@ -1428,7 +1432,7 @@ export async function stoke({
     await announceBeacon(out.beacon, {
       env,
       now,
-      act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid }),
+      act: actOf(out.relit ? 'relight' : 'stoke', { name, avatar, uid, tab }),
     });
     const coins = out.rewarded ? (out.relit ? COINS.relight : COINS.stoke) : 0;
     // An Ember Market booster multiplies the XP
@@ -1557,7 +1561,14 @@ export const playerKey = (uid, env = process.env) => keys(env, uid).player;
  * xpTotal } (rarity: the one it fell with, which its XP follows; spare: the player now has a
  * spare copy of it, of either kind, to reroll; after: ms since it fell).
  */
-export async function claim({ uid, name, avatar = '', now = Date.now(), env = process.env }) {
+export async function claim({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+}) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     const [raw] = await store([['GET', k.beacon]], { env });
@@ -1581,7 +1592,7 @@ export async function claim({ uid, name, avatar = '', now = Date.now(), env = pr
       now,
       act: actOf(
         'claim',
-        { name, avatar, uid },
+        { name, avatar, uid, tab },
         { sticker: out.drop.sticker, rarity: out.drop.rarity, shiny: Boolean(out.drop.shiny) },
       ),
     });

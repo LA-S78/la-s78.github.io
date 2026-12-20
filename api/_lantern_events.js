@@ -453,6 +453,7 @@ export async function shield({
   uid,
   name,
   avatar = '',
+  tab = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -461,7 +462,7 @@ export async function shield({
   const out = await changeBeacon((b) => applyShield(b, { uid, name, now, rand, stickers }), {
     env,
     now,
-    act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid }),
+    act: (o) => actOf(o.result === 'calmed' ? 'calmed' : 'shield', { name, avatar, uid, tab }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -477,6 +478,7 @@ export async function search({
   uid,
   name,
   avatar = '',
+  tab = '',
   spot,
   now = Date.now(),
   env = process.env,
@@ -486,7 +488,7 @@ export async function search({
   const out = await changeBeacon((b) => applySearch(b, { uid, name, spot, now, rand, stickers }), {
     env,
     now,
-    act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid }),
+    act: (o) => actOf(o.result === 'caught' ? 'caught' : 'search', { name, avatar, uid, tab }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -500,12 +502,20 @@ export async function search({
 }
 
 /** A player helps dry the damp wood (applyDry), rewarded when it counts. */
-export async function dry({ uid, name, avatar = '', now = Date.now(), env = process.env, rand }) {
+export async function dry({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
   const stickers = await currentStickers({ env });
   const out = await changeBeacon((b) => applyDry(b, { uid, name, now, rand, stickers }), {
     env,
     now,
-    act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid }),
+    act: (o) => actOf(o.result === 'dried' ? 'dried' : 'dry', { name, avatar, uid, tab }),
   });
   if (!out?.beacon) return out;
   const { beacon, ...rest } = out;
@@ -525,6 +535,7 @@ export async function kindling({
   uid,
   name,
   avatar = '',
+  tab = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -535,7 +546,7 @@ export async function kindling({
   const out = await changeBeacon((b) => applyKindling(b, { uid, name, now, rand, stickers }), {
     env,
     now,
-    act: actOf('kindling', { name, avatar, uid }),
+    act: actOf('kindling', { name, avatar, uid, tab }),
   }).catch(async (err) => {
     await payBack(uid, KINDLING_COST, env);
     throw err;
@@ -561,6 +572,7 @@ export async function chipIn({
   uid,
   name,
   avatar = '',
+  tab = '',
   now = Date.now(),
   env = process.env,
   rand,
@@ -579,7 +591,7 @@ export async function chipIn({
       {
         env,
         now,
-        act: (o) => actOf(o.result === 'bought' ? 'bought' : 'chip', { name, avatar, uid }),
+        act: (o) => actOf(o.result === 'bought' ? 'bought' : 'chip', { name, avatar, uid, tab }),
       },
     );
   } catch (err) {
