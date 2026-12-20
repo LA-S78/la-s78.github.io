@@ -1991,6 +1991,21 @@ sticker_new:
   error_edit_waiting: Une modification ou une annulation de ce sticker est déjà en attente. Approuvez, rejetez ou effacez-la d'abord.
   error_pending: Une modification et une annulation d'un même sticker ne peuvent être en attente simultanément. Gérez d'abord celle en attente.
   error_not_edited: Ce sticker n'a pas été modifié, il n'y a donc rien à annuler.
+key_maker:
+  title: Créateur de clés
+  help: 'Génère des clés et des secrets pour les paramètres du site dans Vercel. Ils sont créés ici dans votre navigateur et ne sont jamais envoyés nulle part : copiez-les dans Vercel, puis quittez la page et ils seront supprimés.'
+  kind: À créer
+  kind_vapid: Paire de clés d'alertes téléphoniques
+  kind_secret: Secret aléatoire
+  about_vapid: 'Pour les alertes téléphoniques de Keep the Lantern Lit (VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY). Une nouvelle paire remplace l''ancienne : chaque appareil s''enregistrera à nouveau automatiquement la prochaine fois que son joueur ouvrira le jeu.'
+  about_secret: Une longue valeur aléatoire pour tout paramètre de type mot de passe (par exemple REMINDER_SECRET). Collez-la également là où ce paramètre est utilisé.
+  make: Créer
+  value: Valeur
+  secret: Secret
+  copy: Copier
+  copied: Copié
+  next_vapid: Dans Vercel → Settings → Environment Variables, ajoutez les deux pour Production et Preview (marquez VAPID_PRIVATE_KEY comme Sensitive), puis redéployez. Ne collez jamais la clé privée ailleurs.
+  next_secret: Ajoutez-la dans Vercel (marquée comme Sensitive) et redéployez. Ne la collez jamais ailleurs.
 lantern_access:
   title: Qui peut jouer à Garder la Lanterne Allumée
   loading: Chargement…
@@ -2008,26 +2023,28 @@ lantern_access:
   confirm_none: Sans aucun rôle et avec "Tout le monde sur WLO" désactivé, seuls les Stewards peuvent jouer sur le site web. Enregistrer quand même ?
   note: Une personne à qui l'on attribue l'un de ces rôles sur Discord doit se reconnecter sur le site web avant de pouvoir jouer. Le retrait d'un rôle prend également effet lors de sa prochaine connexion.
 lantern_engage:
-  title: Engagement Lanterne
+  title: Engagement de la Lanterne
   loading: Chargement…
-  failed: 'Les chiffres d''engagement n''ont pas pu être chargés : {error}'
-  help: Ce que font les joueurs dans Garder la Lanterne Allumée, sur le site web, dans l'Activité Discord et sur Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
+  failed: 'Les chiffres de l''engagement n''ont pas pu être chargés : {error}'
+  help: Ce que font les joueurs dans Keep the Lantern Lit, sur le site web, dans l'activité Discord et dans Discord lui-même. Comptabilisé depuis l'ajout de ce tracker, et conservé pendant {days} jours.
   range: Période
   range_days: "{n} derniers jours"
   reload: Actualiser
-  state_on: 'Comptage : les actions des joueurs sont actuellement comptabilisées.'
-  state_off: 'En pause : aucune action n''est comptabilisée. Les données précédemment comptabilisées sont conservées ici.'
-  pause: Pause
+  state_on: 'Comptage : les actions des joueurs sont en cours de comptage.'
+  state_off: 'En pause : rien n''est compté. Ce qui a été compté précédemment reste ici.'
+  pause: Mettre en pause
   resume: Reprendre le comptage
-  push_on: 'Mises à jour en direct : activées. Les pages voient les stokes et les autocollants dès qu''ils surviennent.'
-  push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), les pages ne vérifient donc que toutes les 30 secondes et voient les autocollants avec du retard.'
-  hold_on: 'Synchronisation des autocollants : activée. Un autocollant apparaît sur le site web uniquement une fois qu''il est présent sur Discord (environ 0,1 s après), pour qu''aucune des deux parties ne soit avantagée.'
-  hold_off: 'Synchronisation des autocollants : désactivée. Un autocollant apparaît sur le site web dès qu''il tombe, un peu avant qu''il ne soit sur Discord.'
+  push_on: 'Mises à jour en direct : activées. Les pages voient les stokes et les autocollants au moment où ils se produisent.'
+  push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), donc les pages vérifient seulement toutes les 30 secondes et voient les autocollants avec du retard.'
+  device_on: 'Alertes téléphoniques : activées, avec la clé …{key}. {n} appareils enregistrés.'
+  device_off: 'Alertes téléphoniques : désactivées. VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY ne sont pas configurées dans Vercel (onglet Site → Créateur de clés).'
+  hold_on: 'Synchronisation des autocollants : activée. Un autocollant s''affiche sur le site uniquement une fois qu''il est aussi dans Discord (environ 0,1 s après), de sorte qu''aucun des deux côtés ne le voit en premier.'
+  hold_off: 'Synchronisation des autocollants : désactivée. Un autocollant s''affiche sur le site dès qu''il tombe, un peu avant que Discord ne l''ait.'
   hold_turn_off: Désactiver
   hold_turn_on: Activer
-  push_key: 'Clé utilisée : {name} (son nom dans le tableau de bord d''Ably, sous API Keys). Si Ably la refuse, les logs de Vercel indiquent la raison après "Push (".'
+  push_key: 'Clé utilisée : {name} (son nom dans le tableau de bord Ably, sous API Keys). Si Ably la refuse, les journaux de Vercel expliquent pourquoi après "Push (".'
   push_key_odd: 'Son secret contient des guillemets ou des espaces, ce qu''une clé Ably n''a jamais : collez-la à nouveau dans Vercel.'
-  players_all: Joueurs uniques, {n} derniers jours
+  players_all: Joueurs différents, {n} derniers jours
   via_web: Site web
   via_activity: Activité
   via_discord: Discord
@@ -2035,9 +2052,9 @@ lantern_engage:
   col_action: Action
   event_open: Page ouverte
   event_stoke: Stokes
-  event_claim: Autocollants récupérés
-  event_late: Récupération trop tardive
-  event_claim_time: Temps moyen de récupération
+  event_claim: Autocollants réclamés
+  event_late: Réclamation appuyée trop tard
+  event_claim_time: Temps de réclamation moyen
   event_catch: Étincelles attrapées
   event_album: Album ou profil ouvert
   event_reroll: Relances
@@ -2050,33 +2067,33 @@ lantern_engage:
   event_share: Albums ou profils partagés
   event_stats: Classements ouverts
   event_refresh: Message actualisé
-  event_event: Aide aux événements (boucliers, recherches)
+  event_event: Événements aidés (boucliers, recherches)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Heures de forte affluence (UTC) : {hours}'
-  busiest_none: Rien n'a encore été comptabilisé.
+  busiest: 'Heures les plus actives (UTC) : {hours}'
+  busiest_none: Rien compté pour le moment.
   days_title: Joueurs par jour
   drops_title: Journal de synchronisation des autocollants
-  drops_help: 'Les 50 derniers autocollants tombés alors que le comptage était actif (conservés 7 jours), pour ajuster la synchronisation : temps mis par Discord pour afficher chaque autocollant, moment où le site web l''a détecté et lieu de récupération. Les temps sont indiqués après la chute de l''autocollant.'
-  drops_none: Aucun autocollant enregistré pour le moment. Les autocollants ne sont enregistrés que lorsque le comptage est activé.
-  drops_sum_on: 'Synchro activée : {n} autocollants. Récupérés sur le site web {web}, dans l''Activité {activity}, sur Discord {discord}. Discord a mis {edit} en moyenne.'
-  drops_sum_off: 'Synchro désactivée : {n} autocollants. Récupérés sur le site web {web}, dans l''Activité {activity}, sur Discord {discord}. Discord a mis {edit} en moyenne.'
+  drops_help: 'Les 50 derniers autocollants tombés pendant le comptage (conservés 7 jours), pour ajuster la synchronisation des autocollants : combien de temps Discord a mis pour afficher chacun, quand le site web l''a su, et où il a été réclamé. Les heures sont celles après la chute de l''autocollant.'
+  drops_none: Aucun autocollant enregistré pour l'instant. Les autocollants sont enregistrés uniquement lorsque le comptage est activé.
+  drops_sum_on: 'Synchronisation activée : {n} autocollants. Réclamés sur le site web {web}, dans l''Activité {activity}, dans Discord {discord}. Discord a pris {edit} en moyenne.'
+  drops_sum_off: 'Synchronisation désactivée : {n} autocollants. Réclamés sur le site web {web}, dans l''Activité {activity}, dans Discord {discord}. Discord a pris {edit} en moyenne.'
   col_fell: Chute (UTC)
   col_from: De
-  col_timing: Synchro
+  col_timing: Synchronisation
   col_edit: Discord mis à jour
-  col_told: Site web informé
-  col_won: Récupéré dans
+  col_told: Site web averti
+  col_won: Réclamé dans
   col_late: Trop tard
   from_wild: Chute libre
   timing_on: Activé
   timing_off: Désactivé
   edit_failed: Échec
-  won_none: Non récupéré
+  won_none: Non réclamé
   ms: "{n} ms"
   col_day: Jour (UTC)
   col_players: Joueurs
-  note: 'Les nombres de joueurs sont des estimations du nombre de personnes différentes ayant joué : aucun ID ou nom n''est conservé, seulement des décomptes. Un joueur utilisant deux plateformes compte une fois dans "Joueurs" et une fois pour chaque plateforme. Les vérifications automatiques de la page ne sont pas comptabilisées, uniquement les actions des joueurs ; l''album et la boutique sur la page étant toujours visibles, ils ne sont comptabilisés que sur Discord.'
+  note: 'Les nombres de joueurs sont des estimations du nombre de personnes différentes ayant joué : aucun identifiant ni nom n''est conservé, seuls les comptes le sont. Un joueur utilisant deux endroits compte une fois dans "Joueurs" et une fois dans chaque endroit. Les vérifications automatiques de la page ne sont pas comptées, seulement ce que font les joueurs ; l''album et la boutique sur la page sont toujours à l''écran, ils ne sont donc comptés que dans Discord.'
 usage_card:
   title: Utilisation du plan gratuit
   loading: Chargement…

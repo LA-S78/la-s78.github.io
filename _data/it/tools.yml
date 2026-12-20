@@ -1991,6 +1991,21 @@ sticker_new:
   error_edit_waiting: Una modifica o un annullamento di quell'adesivo è già in attesa. Approvalo, rifiutalo o cancellalo prima.
   error_pending: Non possono essere in attesa contemporaneamente sia una modifica che un annullamento dello stesso adesivo. Gestisci prima quello in attesa.
   error_not_edited: Quell'adesivo non è stato modificato, quindi non c'è nulla da annullare.
+key_maker:
+  title: Generatore di chiavi
+  help: 'Crea chiavi e segreti per le impostazioni del sito in Vercel. Vengono generati qui nel tuo browser e non vengono mai inviati da nessuna parte: copiali in Vercel, poi lascia la pagina e verranno eliminati.'
+  kind: Cosa generare
+  kind_vapid: Coppia di chiavi per avvisi telefonici
+  kind_secret: Segreto casuale
+  about_vapid: 'Per gli avvisi telefonici di Keep the Lantern Lit (VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY). Una nuova coppia sostituisce la vecchia: ogni dispositivo si registrerà nuovamente da solo la prossima volta che il giocatore aprirà il gioco.'
+  about_secret: Un lungo valore casuale per qualsiasi impostazione simile a una password (ad esempio REMINDER_SECRET). Incollalo ovunque venga utilizzata anche quell'impostazione.
+  make: Genera
+  value: Valore
+  secret: Segreto
+  copy: Copia
+  copied: Copiato
+  next_vapid: In Vercel → Settings → Environment Variables, aggiungile sia per Production che per Preview (imposta VAPID_PRIVATE_KEY come Sensitive), quindi ridistribuisci. Non incollare mai la chiave privata altrove.
+  next_secret: Aggiungilo in Vercel (impostato come Sensitive) e ridistribuisci. Non incollarlo mai altrove.
 lantern_access:
   title: Chi può giocare a Tieni Accesa la Lanterna
   loading: Caricamento…
@@ -2008,45 +2023,47 @@ lantern_access:
   confirm_none: Senza ruoli e con "Tutti in WLO" disattivato, solo gli Amministratori possono giocare sul sito web. Salvare comunque?
   note: Chi riceve uno di questi ruoli su Discord deve effettuare nuovamente l'accesso sul sito web prima di poter giocare. Anche la revoca di un ruolo ha effetto al successivo accesso.
 lantern_engage:
-  title: Coinvolgimento Lanterna
+  title: Coinvolgimento Lantern
   loading: Caricamento…
-  failed: 'Impossibile caricare i dati del coinvolgimento: {error}'
-  help: Cosa fanno i giocatori in Keep the Lantern Lit, sul sito web, nell'Attività Discord e in Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
+  failed: 'I dati sul coinvolgimento non possono essere caricati: {error}'
+  help: Cosa fanno i giocatori in Keep the Lantern Lit, sul sito web, nell'Attività Discord e in Discord stesso. Conteggio effettuato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
   range: Periodo
   range_days: Ultimi {n} giorni
   reload: Aggiorna
-  state_on: 'Conteggio: le azioni dei giocatori vengono conteggiate ora.'
-  state_off: 'In pausa: nessuna azione viene conteggiata. Ciò che è stato conteggiato in precedenza rimane qui.'
+  state_on: 'Conteggio in corso: le azioni dei giocatori vengono conteggiate ora.'
+  state_off: 'In pausa: nulla viene conteggiato. Ciò che è stato conteggiato in precedenza rimane qui.'
   pause: Metti in pausa
   resume: Riprendi conteggio
-  push_on: 'Aggiornamenti in tempo reale: attivi. Le pagine vedono stoke e adesivi non appena accadono.'
-  push_off: 'Aggiornamenti in tempo reale: disattivati. Nessuna chiave Ably utilizzabile (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e vedono gli adesivi in ritardo.'
-  hold_on: 'Tempismo adesivi: attivo. Un adesivo viene mostrato sul sito web solo una volta che anche Discord lo ha (circa 0,1 s dopo), così nessuna delle due parti lo vede per prima.'
+  push_on: 'Aggiornamenti in tempo reale: attivi. Le pagine vedono le cariche e gli adesivi non appena accadono.'
+  push_off: 'Aggiornamenti in tempo reale: disattivati. Nessuna chiave Ably valida (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e vedono gli adesivi in ritardo.'
+  device_on: 'Avvisi telefonici: attivi, con chiave …{key}. {n} dispositivi registrati.'
+  device_off: 'Avvisi telefonici: disattivati. VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY non sono impostati in Vercel (scheda Site → Generatore di chiavi).'
+  hold_on: 'Tempismo adesivi: attivo. Un adesivo viene mostrato sul sito web solo quando anche Discord lo ha (circa 0,1 s dopo), così nessuna parte lo vede per prima.'
   hold_off: 'Tempismo adesivi: disattivato. Un adesivo viene mostrato sul sito web non appena cade, un po'' prima che Discord lo abbia.'
   hold_turn_off: Disattiva
   hold_turn_on: Attiva
   push_key: 'Chiave in uso: {name} (il suo nome nella dashboard di Ably, sotto API Keys). Se Ably la rifiuta, i log di Vercel dicono il perché dopo "Push (".'
   push_key_odd: 'Il suo segreto contiene virgolette o spazi, che una chiave Ably non ha mai: incollalo di nuovo in Vercel.'
-  players_all: Giocatori unici, ultimi {n} giorni
+  players_all: Giocatori distinti, ultimi {n} giorni
   via_web: Sito web
   via_activity: Attività
   via_discord: Discord
   actions_title: Cosa hanno fatto i giocatori
   col_action: Azione
   event_open: Pagina aperta
-  event_stoke: Stokes
-  event_claim: Adesivi riscattati
+  event_stoke: Cariche
+  event_claim: Adesivi riscossi
   event_late: Riscatto premuto troppo tardi
   event_claim_time: Tempo medio di riscatto
   event_catch: Scintille catturate
-  event_album: Album o profilo aperti
-  event_reroll: Reroll
+  event_album: Album o profilo aperto
+  event_reroll: Rilanci
   event_burn: Bruciature
   event_merge: Fusioni
   event_alt: Arte alternativa
   event_shop: Negozio aperto
-  event_give: Regali al Focolare
-  event_buy: Booster acquistati
+  event_give: Doni al Focolare
+  event_buy: Pacchetti acquistati
   event_share: Album o profili condivisi
   event_stats: Classifiche aperte
   event_refresh: Messaggio aggiornato
@@ -2054,29 +2071,29 @@ lantern_engage:
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Ore di punta (UTC): {hours}'
-  busiest_none: Ancora nulla di conteggiato.
-  days_title: Giocatori ogni giorno
-  drops_title: Log tempismo adesivi
-  drops_help: 'Gli ultimi 50 adesivi caduti mentre il conteggio era attivo (conservati per 7 giorni), per regolare il Tempismo adesivi: quanto tempo ha impiegato Discord a mostrarne ognuno, quando il sito web lo ha saputo e dove è stato riscattato. I tempi sono successivi alla caduta dell''adesivo.'
-  drops_none: Nessun adesivo loggato ancora. Gli adesivi vengono loggati solo mentre il conteggio è attivo.
-  drops_sum_on: 'Tempismo attivo: {n} adesivi. Riscattati sul sito web {web}, nell''Attività {activity}, in Discord {discord}. Discord ha impiegato {edit} in media.'
-  drops_sum_off: 'Tempismo disattivato: {n} adesivi. Riscattati sul sito web {web}, nell''Attività {activity}, in Discord {discord}. Discord ha impiegato {edit} in media.'
-  col_fell: Caduta (UTC)
+  busiest_none: Nulla ancora conteggiato.
+  days_title: Giocatori al giorno
+  drops_title: Registro tempismo adesivi
+  drops_help: 'Gli ultimi 50 adesivi caduti mentre il conteggio era attivo (conservati per 7 giorni), per regolare il tempismo degli adesivi: quanto tempo ha impiegato Discord a mostrarne ciascuno, quando il sito web lo ha saputo e dove è stato riscosso. I tempi si riferiscono a quando l''adesivo è caduto.'
+  drops_none: Nessun adesivo ancora registrato. Gli adesivi vengono registrati solo quando il conteggio è attivo.
+  drops_sum_on: 'Tempismo attivo: {n} adesivi. Riscosso sul sito web {web}, nell''Attività {activity}, in Discord {discord}. Discord ha impiegato {edit} in media.'
+  drops_sum_off: 'Tempismo disattivato: {n} adesivi. Riscosso sul sito web {web}, nell''Attività {activity}, in Discord {discord}. Discord ha impiegato {edit} in media.'
+  col_fell: Caduto (UTC)
   col_from: Da
   col_timing: Tempismo
   col_edit: Discord aggiornato
-  col_told: Sito web avvisato
-  col_won: Riscattato in
+  col_told: Sito web informato
+  col_won: Riscosso in
   col_late: Troppo tardi
   from_wild: Caduta libera
   timing_on: Attivo
   timing_off: Disattivato
   edit_failed: Fallito
-  won_none: Non riscattato
+  won_none: Non riscosso
   ms: "{n} ms"
   col_day: Giorno (UTC)
   col_players: Giocatori
-  note: 'I conteggi dei giocatori sono stime di quante persone diverse hanno giocato: nessun ID o nome viene conservato, solo i conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ogni postazione. I controlli automatici della pagina non vengono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre sullo schermo, quindi vengono conteggiati solo in Discord.'
+  note: 'I conteggi dei giocatori sono stime di quante persone distinte hanno giocato: non vengono conservati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ogni postazione. I controlli automatici della pagina non vengono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre sullo schermo, quindi vengono conteggiati solo in Discord.'
 usage_card:
   title: Utilizzo piano gratuito
   loading: Caricamento…
