@@ -68,6 +68,7 @@ import {
   unlockAlt,
   showAlt,
   stoke,
+  revealDrop,
   testAllowed,
   testChange,
   xpPlace,
@@ -285,19 +286,28 @@ const siteOf = (req) =>
  * a stoke, now and then a spark round (step S4b), as after a stoke in Discord; only where
  * Vercel keeps the function running after the answer (the round takes 30 s).
  */
-async function refreshDiscord(req, { sparks = false, winners = null, presser = '' } = {}) {
+async function refreshDiscord(
+  req,
+  { sparks = false, winners = null, presser = '', dropped = false } = {},
+) {
   const site = siteOf(req);
   const waitUntil = getWaitUntil();
+  const edit = refreshPost(site).catch(() => null);
+  // A sticker that fell: told to the other open pages once Discord has the message
+  const shown = dropped ? revealDrop({ edit }) : null;
   if (waitUntil) {
     waitUntil(
-      (async () => {
-        await refreshPost(site);
-        if (sparks) await sparksAfterStoke(site);
-        // An event solved here: its other finders told privately in Discord
-        if (winners) await tellWinners(winners, { site, presser });
-      })(),
+      Promise.all([
+        (async () => {
+          await edit;
+          if (sparks) await sparksAfterStoke(site);
+          // An event solved here: its other finders told privately in Discord
+          if (winners) await tellWinners(winners, { site, presser });
+        })(),
+        shown,
+      ]),
     );
-  } else await refreshPost(site).catch(() => null);
+  } else await Promise.all([edit, shown]);
 }
 
 export async function lanternPage(req, res, { session, steward }) {
@@ -377,7 +387,7 @@ export async function lanternPage(req, res, { session, steward }) {
         return answer({ result: { wait: out.wait, until: out.until }, notice });
       }
       await count('stoke');
-      await refreshDiscord(req, { sparks: true });
+      await refreshDiscord(req, { sparks: true, dropped: Boolean(out.dropped) });
       const { beacon: _b, daily, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)
       const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;

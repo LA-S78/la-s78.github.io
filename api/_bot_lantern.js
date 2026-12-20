@@ -121,6 +121,7 @@ import {
   renamedTitle,
   readBeacon,
   wildDrop,
+  revealDrop,
   lanternPrefix,
   readPlayer,
   saveAvatar,
@@ -589,8 +590,13 @@ export async function checkLanternPost({
         console.error('Lantern: the wild drop failed:', err.message);
         return null;
       });
+  // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
+  const reveal = (edit = null) => (fell?.drop ? revealDrop({ env, edit }) : null);
   const post = await readPost({ env });
-  if (!post?.channel || !post?.message) return { skipped: 'no message' };
+  if (!post?.channel || !post?.message) {
+    await reveal();
+    return { skipped: 'no message' };
+  }
   const at = Date.now();
   const [{ beacon }, shown, theme] = await Promise.all([
     readBeacon({ env }),
@@ -611,11 +617,14 @@ export async function checkLanternPost({
     !fell?.event &&
     !settled &&
     !eventView(beacon, null, at)?.on
-  )
+  ) {
+    await reveal();
     return { shown, ...dropped };
+  }
   // A new event: the message moves down to be the newest, so it's noticed
-  const moved = !dryRun && fell?.event ? await bumpPost(site, env) : false;
-  if (!dryRun && !fell?.event) await refreshPost(site, env);
+  const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
+  const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
+  const [moved] = await Promise.all([bump, edit, reveal(bump || edit)]);
   return { shown: now, was: shown, edited: !dryRun, ...(moved ? { moved } : {}), ...dropped };
 }
 
@@ -807,15 +816,21 @@ async function doStoke(ctx, { uid, name, site }) {
   await count(uid, 'stoke');
   // The message brought up to date, then now and then a spark round in it (step S2): both
   // after the answer, one after the other (without waitUntil: the update only, first)
+  // A sticker that fell: told to the open pages once Discord has the message (revealDrop)
   const waitUntil = getWaitUntil();
+  const edit = refreshPost(site);
+  const shown = out.dropped ? revealDrop({ edit }) : null;
   if (waitUntil) {
     waitUntil(
-      (async () => {
-        await refreshPost(site);
-        await sparksAfterStoke(site);
-      })(),
+      Promise.all([
+        (async () => {
+          await edit;
+          await sparksAfterStoke(site);
+        })(),
+        shown,
+      ]),
     );
-  } else await refreshPost(site);
+  } else await Promise.all([edit, shown]);
   return privately(ctx.res, {
     content: stokeNotice(out, { time: discordTime, daily: false }).join('\n'),
     // The daily bonus's sticker: its card, as a claim's
