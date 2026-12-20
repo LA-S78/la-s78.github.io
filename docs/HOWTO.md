@@ -432,7 +432,9 @@ updates are on.
    may not *subscribe* on `lantern:*` (a page's token can't have more rights than the key: in
    Ably → the app → **API Keys** → the key's settings, give `lantern:*` Subscribe as well as
    Publish), **40161** points to the channel rules; **80017** alone is only the page closing its
-   own connection (the reason before it is kept); a network or browser block shows
+   own connection (the reason before it is kept); **40168** "not compatible with your account,
+   which uses MAU" means `js/ably.js` is an old Ably library: rebuild it from the newest
+   `@ably/pubsub-device` (its header says how); a network or browser block shows
    as Ably's 80000s codes. While off, the page checks every 30 seconds and the live feed, instant
    stickers and background alerts don't work.
 

@@ -2302,9 +2302,9 @@ async function startPush() {
     }
     const inDiscord = document.documentElement.classList.contains('in-discord');
     if (inDiscord) await (await import('/js/activity-frame.js')).connect();
-    const { BaseRealtime, WebSocketTransport, FetchRequest } = await import('/js/ably.js');
+    const { createClient, WebSocketTransport, FetchRequest } = await import('/js/ably.js');
     let token = first.json.token;
-    const realtime = new BaseRealtime({
+    const realtime = createClient({
       plugins: { WebSocketTransport, FetchRequest },
       clientId: first.json.clientId,
       authCallback: (_params, done) => {

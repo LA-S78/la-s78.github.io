@@ -476,9 +476,9 @@ async function startPush() {
     return;
   }
   if (live.closed || state.live !== live) return;
-  const { BaseRealtime, WebSocketTransport, FetchRequest, RealtimePresence } = lib;
+  const { createClient, WebSocketTransport, FetchRequest, RealtimePresence } = lib;
   let token = first.token;
-  const realtime = new BaseRealtime({
+  const realtime = createClient({
     plugins: { WebSocketTransport, FetchRequest, RealtimePresence },
     clientId: first.clientId,
     // The first token is the one fetched above; later ones (an hour on) from /api again
