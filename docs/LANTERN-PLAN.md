@@ -314,7 +314,9 @@ Each step is its own pull request, tested with Playwright and node tests, as bef
    at the end, what the player caught (Discord's players still get their private summary).
    Every start, catch and end is sent to the open pages through Ably (the planning board's
    service; a listen-only token, `?lantern=push`), so everyone sees "🏮 Ana 2 · Bo 1" as it
-   happens; the connection is only open while the page is in view. Without Ably the page asks
+   happens; the connection is open while the page is in view and for 10 minutes after its tab
+   is hidden (an event or round starting meanwhile flashes the tab's title, and notifies players
+   who turned "Alert me" on; 2026-12-20). Without Ably the page asks
    every 2 s during a round (`?lantern=round`). A stoke from the page can now start a round, as
    one in Discord (the dashboard's function may run 60 s for it). On the test site a Steward can
    start one from the test panel; with no message posted there it runs on the page alone.
