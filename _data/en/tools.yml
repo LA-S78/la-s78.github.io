@@ -2398,6 +2398,7 @@ lantern:
   live_on: "Live updates: on."
   live_connecting: "Live updates: connecting…"
   live_off: "Live updates: off ({why}). The page checks every 30 seconds instead."
+  live_channel: "channel"
   live_off_plain: "Live updates: off. The page checks every 30 seconds instead."
   alerts_off: "Alert me"
   alerts_on: "Alerts on"
