@@ -1992,47 +1992,49 @@ sticker_new:
   error_pending: Una edición y una anulación de la misma pegatina no pueden esperar a la vez. Trata la que está esperando primero.
   error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
 lantern_engage:
-  title: Participación en el Farol
+  title: Interacción con la linterna
   loading: Cargando…
-  failed: 'Las cifras de participación no pudieron cargarse: {error}'
-  help: Lo que hacen los jugadores en Mantén el Farol Encendido, en el sitio web, en la Actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y conservado durante {days} días.
+  failed: 'Las cifras de interacción no se pudieron cargar: {error}'
+  help: Lo que los jugadores hacen en Mantén la Linterna Encendida, en el sitio web, en la actividad de Discord y en el propio Discord. Contado desde que se añadió este rastreador, y guardado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
   reload: Actualizar
-  state_on: 'Contando: se está contando lo que hacen los jugadores ahora mismo.'
-  state_off: 'Pausado: no se está contando nada. Lo que se contó anteriormente permanece aquí.'
+  state_on: 'Contando: lo que hacen los jugadores se está contando ahora.'
+  state_off: 'Pausado: no se está contando nada. Lo que se contó antes permanece aquí.'
   pause: Pausar
   resume: Reanudar conteo
-  push_on: 'Actualizaciones en directo: activadas. Las páginas ven los stokes y las pegatinas al instante.'
-  push_off: 'Actualizaciones en directo: desactivadas. No hay clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo comprueban cada 30 segundos y ven las pegatinas con retraso.'
+  push_on: 'Actualizaciones en vivo: activadas. Las páginas ven los stokes y stickers al momento.'
+  push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave de Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven los stickers con retraso.'
+  push_key: 'Clave en uso: {name} (su nombre en el panel de Ably, bajo API Keys). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (".'
+  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual nunca ocurre en una clave de Ably: pégala en Vercel de nuevo.'
   players_all: Jugadores diferentes, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
   via_discord: Discord
   actions_title: Lo que hicieron los jugadores
   col_action: Acción
-  event_open: Abrieron la página
+  event_open: Abrió la página
   event_stoke: Stokes
-  event_claim: Pegatinas reclamadas
-  event_late: Reclamación pulsada demasiado tarde
-  event_claim_time: Tiempo medio de reclamación
+  event_claim: Stickers reclamados
+  event_late: Reclamar presionado demasiado tarde
+  event_claim_time: Tiempo promedio para reclamar
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
   event_reroll: Relanzamientos
-  event_burn: Quemas
+  event_burn: Quemados
   event_merge: Fusiones
   event_alt: Arte alternativo
   event_shop: Tienda abierta
   event_give: Regalos al Hogar
-  event_buy: Potenciadores comprados
+  event_buy: Boosters comprados
   event_share: Álbumes o perfiles compartidos
   event_stats: Tablas de clasificación abiertas
   event_refresh: Mensaje actualizado
   event_event: Eventos ayudados (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Horas con más actividad (UTC): {hours}'
-  busiest_none: Aún no se ha contado nada.
+  busiest: 'Horas de mayor actividad (UTC): {hours}'
+  busiest_none: Nada contado aún.
   days_title: Jugadores por día
   col_day: Día (UTC)
   col_players: Jugadores

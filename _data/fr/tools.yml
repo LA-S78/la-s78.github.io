@@ -1993,18 +1993,20 @@ sticker_new:
   error_not_edited: Ce sticker n'a pas été modifié, il n'y a donc rien à annuler.
 lantern_engage:
   title: Engagement Lanterne
-  loading: Chargement…
+  loading: Chargement...
   failed: 'Les chiffres d''engagement n''ont pas pu être chargés : {error}'
-  help: Ce que les joueurs font dans « Gardez la lanterne allumée », sur le site web, dans l'activité Discord et dans Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
+  help: Ce que les joueurs font dans Garder la Lanterne Allumée, sur le site web, dans l'Activité Discord et sur Discord lui-même. Comptabilisé depuis l'ajout de ce tracker et conservé pendant {days} jours.
   range: Période
   range_days: "{n} derniers jours"
   reload: Actualiser
-  state_on: 'Comptage : les actions des joueurs sont comptabilisées actuellement.'
+  state_on: 'Comptage : les actions des joueurs sont actuellement comptabilisées.'
   state_off: 'En pause : rien n''est comptabilisé. Les données précédentes sont conservées.'
   pause: Mettre en pause
   resume: Reprendre le comptage
-  push_on: 'Mises à jour en direct : activées. Les pages voient les rajouts de bois et les autocollants en temps réel.'
-  push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), les pages ne vérifient donc que toutes les 30 secondes et voient les autocollants avec du retard.'
+  push_on: 'Mises à jour en direct : activées. Les pages voient les stokes et les autocollants en temps réel.'
+  push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), donc les pages ne vérifient que toutes les 30 secondes et voient les autocollants avec du retard.'
+  push_key: 'Clé utilisée : {name} (son nom dans le tableau de bord Ably, sous API Keys). Si Ably la refuse, les journaux de Vercel indiquent pourquoi après "Push (".'
+  push_key_odd: 'Son secret contient des guillemets ou des espaces, ce qu''une clé Ably n''a jamais : collez-la à nouveau dans Vercel.'
   players_all: Joueurs uniques, {n} derniers jours
   via_web: Site web
   via_activity: Activité
@@ -2012,10 +2014,10 @@ lantern_engage:
   actions_title: Actions des joueurs
   col_action: Action
   event_open: Page ouverte
-  event_stoke: Rajouts de bois
+  event_stoke: Stokes
   event_claim: Autocollants réclamés
   event_late: Réclamation trop tardive
-  event_claim_time: Temps de réclamation moyen
+  event_claim_time: Temps moyen de réclamation
   event_catch: Étincelles attrapées
   event_album: Album ou profil ouvert
   event_reroll: Relances
@@ -2023,20 +2025,20 @@ lantern_engage:
   event_merge: Fusions
   event_alt: Art alternatif
   event_shop: Boutique ouverte
-  event_give: Cadeaux au Foyer
+  event_give: Dons au Foyer
   event_buy: Boosters achetés
   event_share: Albums ou profils partagés
   event_stats: Classements ouverts
   event_refresh: Message actualisé
-  event_event: Événements aidés (boucliers, recherches)
+  event_event: Aide aux événements (boucliers, recherches)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Heures de pointe (UTC) : {hours}'
+  busiest: 'Heures les plus actives (UTC) : {hours}'
   busiest_none: Rien n'a encore été comptabilisé.
   days_title: Joueurs par jour
   col_day: Jour (UTC)
   col_players: Joueurs
-  note: 'Les nombres de joueurs sont des estimations du nombre de personnes ayant joué : aucun identifiant ni nom n''est conservé, seulement des totaux. Un joueur utilisant deux supports est compté une fois dans "Joueurs" et une fois par emplacement. Les vérifications automatiques de la page ne sont pas comptées, seules les actions des joueurs le sont ; l''album et la boutique sur la page étant toujours affichés, ils ne sont comptabilisés que dans Discord.'
+  note: 'Les nombres de joueurs sont des estimations du nombre de personnes uniques ayant joué : aucun identifiant ni nom n''est conservé, seuls les comptes le sont. Un joueur utilisant deux supports compte une fois dans "Joueurs" et une fois pour chaque support. Les vérifications automatiques de la page ne sont pas comptées, seules les actions des joueurs le sont ; l''album et la boutique sur la page étant toujours affichés, ils ne sont comptabilisés que sur Discord.'
 usage_card:
   title: Utilisation du plan gratuit
   loading: Chargement...

@@ -1995,48 +1995,50 @@ lantern_engage:
   title: Coinvolgimento lanterna
   loading: Caricamento...
   failed: 'Impossibile caricare i dati di coinvolgimento: {error}'
-  help: Cosa fanno i giocatori in Mantieni accesa la Lanterna, sul sito, nell'Attività Discord e su Discord stesso. Conteggiato da quando è stato aggiunto questo tracker e conservato per {days} giorni.
+  help: Cosa fanno i giocatori in "Tieni accesa la lanterna", sul sito web, nell'Attività Discord e su Discord stesso. Conteggio attivo dall'aggiunta di questo tracker e conservato per {days} giorni.
   range: Periodo
   range_days: Ultimi {n} giorni
   reload: Aggiorna
-  state_on: 'Conteggio in corso: le azioni dei giocatori vengono conteggiate.'
-  state_off: 'In pausa: niente viene conteggiato. Ciò che è stato conteggiato in precedenza rimane qui.'
+  state_on: 'Conteggio: le azioni dei giocatori vengono contate.'
+  state_off: 'In pausa: il conteggio è fermo. I dati raccolti in precedenza sono conservati.'
   pause: Metti in pausa
-  resume: Riprendi il conteggio
-  push_on: 'Aggiornamenti in tempo reale: attivi. Le pagine vedono alimentazioni e adesivi nel momento in cui accadono.'
-  push_off: 'Aggiornamenti in tempo reale: disattivati. Nessuna chiave Ably utilizzabile (ABLY_API_KEY in Vercel), quindi le pagine controllano solo ogni 30 secondi e vedono gli adesivi in ritardo.'
-  players_all: Giocatori diversi, ultimi {n} giorni
+  resume: Riprendi conteggio
+  push_on: 'Aggiornamenti live: attivi. Le pagine ricevono stokes e adesivi in tempo reale.'
+  push_off: 'Aggiornamenti live: disattivi. Chiave Ably non utilizzabile (ABLY_API_KEY in Vercel), le pagine controllano ogni 30 secondi e gli adesivi vengono visualizzati in ritardo.'
+  push_key: 'Chiave in uso: {name} (il suo nome nella dashboard di Ably, sotto API Keys). Se Ably la rifiuta, i log di Vercel indicano il motivo dopo "Push (".'
+  push_key_odd: 'Il segreto contiene virgolette o spazi, non presenti nelle chiavi Ably: incollalo di nuovo in Vercel.'
+  players_all: Giocatori unici, ultimi {n} giorni
   via_web: Sito web
   via_activity: Attività
   via_discord: Discord
-  actions_title: Cosa hanno fatto i giocatori
+  actions_title: Azioni dei giocatori
   col_action: Azione
   event_open: Pagina aperta
-  event_stoke: Alimentazioni
+  event_stoke: Stokes
   event_claim: Adesivi riscattati
-  event_late: Riscatto premuto troppo tardi
+  event_late: Riscatto effettuato in ritardo
   event_claim_time: Tempo medio di riscatto
   event_catch: Scintille catturate
   event_album: Album o profilo aperto
-  event_reroll: Rilanci
-  event_burn: Bruciature
+  event_reroll: Reroll
+  event_burn: Burns
   event_merge: Fusioni
   event_alt: Arte alternativa
   event_shop: Negozio aperto
   event_give: Donazioni al Focolare
-  event_buy: Potenziamenti acquistati
+  event_buy: Booster acquistati
   event_share: Album o profili condivisi
   event_stats: Classifiche aperte
   event_refresh: Messaggio aggiornato
-  event_event: Eventi aiutati (scudi, ricerche)
+  event_event: Aiuto negli eventi (scudi, ricerche)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Ore di punta (UTC): {hours}'
-  busiest_none: Ancora nulla conteggiato.
-  days_title: Giocatori ogni giorno
+  busiest_none: Nessun dato ancora contato.
+  days_title: Giocatori per giorno
   col_day: Giorno (UTC)
   col_players: Giocatori
-  note: 'I conteggi dei giocatori sono stime di quante persone diverse hanno giocato: non vengono conservati nomi o ID, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta in ogni postazione. I controlli automatici della pagina non vengono conteggiati, solo ciò che fanno i giocatori; l''album e il negozio sulla pagina sono sempre sullo schermo, quindi vengono conteggiati solo su Discord.'
+  note: 'Il numero di giocatori è una stima delle persone uniche: non vengono conservati ID o nomi, solo conteggi. Un giocatore che usa due postazioni conta una volta in "Giocatori" e una volta per ogni postazione. I controlli automatici della pagina non sono conteggiati, solo le azioni dei giocatori; l''album e il negozio sulla pagina sono sempre visualizzati, quindi vengono conteggiati solo su Discord.'
 usage_card:
   title: Utilizzo piano gratuito
   loading: Caricamento…
