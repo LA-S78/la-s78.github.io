@@ -118,12 +118,21 @@ map_session:
   waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_lantern:
-  wlo_only: "„Keep the Lantern Lit“ ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen."
+  wlo_only: 'Keep the Lantern Lit ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
   not_ready: Das Spiel ist auf dieser Seite noch nicht eingerichtet.
   unknown: Unbekannte Aktion.
-  failed: Das Signalfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
+  failed: Das Signal konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
   test_denied: Das Test-Panel ist nur für Stewards auf der Testseite verfügbar.
   theme_denied: Nur Stewards können das Design ändern.
+  push_title: Keep the Lantern Lit
+  push_round: "✨ Funken steigen vom Leuchtfeuer auf! Fange sie jetzt ein."
+  push_gale: Ein Sturm zieht auf! Hilf mit, die Flamme zu schützen.
+  push_thief: Ein Öldieb! Hilf dabei, die Fässer zu durchsuchen.
+  push_caravan: Eine Versorgungskarawane! Trage zum Ölfass bei.
+  push_damp: Feuchtes Holz! Hilf dabei, es zu trocknen.
+  push_low: "🔥 Das Feuer geht fast aus: Noch ca. {n} Min. Öl vorhanden. Lege nach!"
+  push_drop: Ein Sticker ist heruntergefallen! Schnappe ihn dir, bevor es jemand anderes tut.
+  push_bad: Dieses Gerät konnte nicht für Benachrichtigungen eingerichtet werden.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).

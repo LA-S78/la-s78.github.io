@@ -121,9 +121,18 @@ api_lantern:
   wlo_only: 'Keep the Lantern Lit es un juego de WLO: inicia sesión como miembro de WLO para jugar.'
   not_ready: El juego aún no está configurado en este sitio.
   unknown: Acción desconocida.
-  failed: No se pudo contactar con la baliza. Inténtalo de nuevo en un momento.
+  failed: No se pudo contactar con la baliza. Por favor, inténtalo de nuevo en un momento.
   test_denied: El panel de prueba es solo para Administradores en el sitio de prueba.
   theme_denied: Solo los Administradores pueden cambiar el tema.
+  push_title: Keep the Lantern Lit
+  push_round: "✨ ¡Están surgiendo chispas de la baliza! Atrápalas ahora."
+  push_gale: "¡Sopla un vendaval! Ayuda a proteger la llama."
+  push_thief: "¡Un ladrón de aceite! Ayuda a registrar los barriles."
+  push_caravan: "¡Una caravana de suministros! Contribuye con su barril de aceite."
+  push_damp: "¡Madera húmeda! Ayuda a secarla."
+  push_low: "🔥 El fuego está casi apagado: queda cerca de {n} min de aceite. ¡Avívalo!"
+  push_drop: "¡Ha caído una pegatina! Reclámala antes de que alguien más lo haga."
+  push_bad: No se pudo configurar este dispositivo para recibir alertas.
 api_sheets:
   no_tabs: No se encontraron pestañas en esa hoja. Comprueba que el enlace abra la hoja de cálculo directamente.
   tabs_too_few: Menos de 2 pestañas coinciden con ese patrón. Compruébalo con los nombres de las pestañas (# es cualquier número, * es cualquier cosa).
