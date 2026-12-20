@@ -211,6 +211,31 @@ let showingLive = false;
 let allianceLook = false;
 export let DRAFT_ALLIANCE_TAGS = [];
 
+// Cities & strongholds (owner, 2026-12-20: "a view mode that separates cities and strongholds",
+// keeping alliance names readable), Season 2 only: cities are solid squares in their owner's
+// colour, strongholds dark squares framed in it. Its legend under the map filters: both, or
+// one kind with the other greyed out and unlabelled, its names then as wide as the empty
+// squares beside them allow. The filter is kept on the device.
+const KIND_SHOW_KEY = 'la_map_kind_show';
+const KIND_SHOWS = ['both', 'city', 'stronghold'];
+let kindShow = (() => {
+  try {
+    const v = localStorage.getItem(KIND_SHOW_KEY);
+    return KIND_SHOWS.includes(v) ? v : 'both';
+  } catch (e) {
+    return 'both';
+  }
+})();
+const STRONGHOLD_FILL = '#161b22';
+const HIDDEN_FILL = '#2a2f36';
+/** A Season 2 square's kind: 'stronghold' (an Excavate Stronghold) or 'city' (the rest). */
+export const cityKind = (city) =>
+  /stronghold/i.test(String(city?.type || '')) ? 'stronghold' : 'city';
+/** Whether a square is greyed out by the Cities & strongholds filter. */
+const kindHidden = (city) => kindShow !== 'both' && cityKind(city) !== kindShow;
+/** The views that show alliance colours (Planner Mode keeps to these). */
+const ALLIANCE_VIEWS = ['alliance', 'kind'];
+
 export const COLOR_FALLBACKS = { unclaimed: '#2d3748', noAllianceColor: '#718096' };
 
 export function setDraftAllianceTags(tags = []) {
@@ -1123,7 +1148,7 @@ export function togglePlannerMode(active, svgRoot = null) {
       ...liveOwnership(mapState),
       ...savedPlan(),
     };
-    currentColorMode = 'alliance';
+    currentColorMode = ALLIANCE_VIEWS.includes(currentColorMode) ? currentColorMode : 'alliance';
   } else {
     draftState = null;
     currentColorMode = viewBeforePlanner || 'level';
@@ -1211,6 +1236,7 @@ export function syncPlannerControls() {
     level: 'btn-mode-level',
     alliance: 'btn-mode-alliance',
     resource: 'btn-mode-resource',
+    kind: 'btn-mode-kind',
   };
   for (const [mode, id] of Object.entries(views)) {
     const btn = document.getElementById(id);
@@ -1218,7 +1244,7 @@ export function syncPlannerControls() {
     btn.classList.toggle('active', currentColorMode === mode);
     btn.setAttribute('aria-pressed', currentColorMode === mode ? 'true' : 'false');
     // Planner Mode shows alliance colours only; a session's board can be seen in any view
-    const locked = isPlannerActive && !board && mode !== 'alliance';
+    const locked = isPlannerActive && !board && !ALLIANCE_VIEWS.includes(mode);
     btn.disabled = locked;
     if (locked) btn.title = tm('view_locked');
     else btn.removeAttribute('title');
@@ -1228,6 +1254,17 @@ export function syncPlannerControls() {
     const shown = currentColorMode === 'resource';
     resourceLegend.classList.toggle('hidden', !shown);
     resourceLegend.setAttribute('aria-hidden', shown ? 'false' : 'true');
+  }
+  const kindLegend = document.getElementById('kind-map-legend');
+  if (kindLegend) {
+    const shown = currentColorMode === 'kind';
+    kindLegend.classList.toggle('hidden', !shown);
+    kindLegend.setAttribute('aria-hidden', shown ? 'false' : 'true');
+    kindLegend.querySelectorAll('[data-kind-show]').forEach((btn) => {
+      const on = btn.dataset.kindShow === kindShow;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
   }
 
   const count = planChangeCount();
@@ -1534,6 +1571,7 @@ export function bindMapControls(svgRoot = null) {
   const btnLevel = document.getElementById('btn-mode-level');
   const btnAlliance = document.getElementById('btn-mode-alliance');
   const btnResource = document.getElementById('btn-mode-resource');
+  const btnKind = document.getElementById('btn-mode-kind');
   const btnDraft =
     document.getElementById('btn-toggle-draft') || document.querySelector('.draft-btn');
   const btnSubmit =
@@ -1549,6 +1587,7 @@ export function bindMapControls(svgRoot = null) {
     [btnLevel, 'level'],
     [btnAlliance, 'alliance'],
     [btnResource, 'resource'],
+    [btnKind, 'kind'],
   ]) {
     if (!btn || btn.dataset.bound) continue;
     btn.dataset.bound = 'true';
@@ -1559,6 +1598,20 @@ export function bindMapControls(svgRoot = null) {
       syncPlannerControls();
     });
   }
+
+  // Cities & strongholds: its legend picks what's shown
+  document.querySelectorAll('#kind-map-legend [data-kind-show]').forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = 'true';
+    btn.addEventListener('click', () => {
+      kindShow = KIND_SHOWS.includes(btn.dataset.kindShow) ? btn.dataset.kindShow : 'both';
+      try {
+        localStorage.setItem(KIND_SHOW_KEY, kindShow);
+      } catch (e) {}
+      setMapColorMode('kind', svgRoot || getSvgRoot());
+      syncPlannerControls();
+    });
+  });
 
   const btnLive = document.getElementById('btn-plan-live');
   const btnMine = document.getElementById('btn-plan-mine');
@@ -1748,6 +1801,9 @@ export function extractCitiesFromSvg(svgRoot) {
           buff_type: catalogEntry.buff_type || '',
           resource: catalogEntry.resource || '',
           buff_val: catalogEntry.buff_val || '',
+          // Season 2: the square's column and row (Cities & strongholds' wider labels)
+          col: catalogEntry.col || 0,
+          row: catalogEntry.row || 0,
           owner: 'Unclaimed',
           status: null,
         });
@@ -1806,10 +1862,13 @@ export function extractCitiesFromSvg(svgRoot) {
 export function setMapColorMode(mode, svgRoot) {
   const root = svgRoot || getSvgRoot();
   if (!root) return;
+  // Cities & strongholds is Season 2's (Season 1 has no strongholds): Alliances there
+  if (mode === 'kind' && mapSeason() !== 2) mode = 'alliance';
   currentColorMode = mode;
 
   root.classList.toggle('mode-alliance', mode === 'alliance');
   root.classList.toggle('mode-resource', mode === 'resource');
+  root.classList.toggle('mode-kind', mode === 'kind');
 
   injectResourcePatterns(root);
 
@@ -1824,6 +1883,14 @@ export function setMapColorMode(mode, svgRoot) {
     if (mode === 'alliance') {
       targetFill = getAllianceColor(ownerTag);
       targetStroke = targetFill;
+    } else if (mode === 'kind') {
+      // Strongholds are dark with a frame in the owner's colour (drawKindFrames)
+      targetFill = kindHidden(city)
+        ? HIDDEN_FILL
+        : cityKind(city) === 'stronghold'
+          ? STRONGHOLD_FILL
+          : getAllianceColor(ownerTag);
+      targetStroke = '';
     } else if (mode === 'resource') {
       const profile = getCityResourceProfile(city);
       targetFill = profile.fill;
@@ -1845,7 +1912,65 @@ export function setMapColorMode(mode, svgRoot) {
     }
   });
 
+  drawKindFrames(root);
   renderTerritoryLabels(root);
+}
+
+/** Cities & strongholds: each stronghold shown framed in its owner's colour, inside its square. */
+function drawKindFrames(root) {
+  let group = root.querySelector('#kind-frames');
+  if (currentColorMode !== 'kind') {
+    group?.remove();
+    return;
+  }
+  if (!group) {
+    group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    group.setAttribute('id', 'kind-frames');
+    group.style.pointerEvents = 'none';
+    const labels = root.querySelector('#territory-labels');
+    if (labels && labels.parentNode === root) root.insertBefore(group, labels);
+    else root.appendChild(group);
+  }
+  group.innerHTML = '';
+  for (const city of cities) {
+    if (cityKind(city) !== 'stronghold' || kindHidden(city)) continue;
+    const el = root.getElementById(city.id);
+    if (!el) continue;
+    try {
+      const box = el.getBBox();
+      const w = Math.max(4, Math.min(box.width, box.height) * 0.13);
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      const inset = w / 2 + 2;
+      rect.setAttribute('x', box.x + inset);
+      rect.setAttribute('y', box.y + inset);
+      rect.setAttribute('width', Math.max(0, box.width - inset * 2));
+      rect.setAttribute('height', Math.max(0, box.height - inset * 2));
+      rect.setAttribute('rx', 3);
+      rect.setAttribute('class', 'kind-frame');
+      rect.style.fill = 'none';
+      rect.style.stroke = getAllianceColor(getCityOwner(city.id));
+      rect.style.strokeWidth = String(w);
+      group.appendChild(rect);
+    } catch (e) {}
+  }
+}
+
+/**
+ * Cities & strongholds with one kind shown: how wide a name may run (in its square's widths)
+ * and how far it moves sideways, by the empty (greyed-out) squares beside it: 0.68 of its own
+ * square, plus 0.41 into each empty neighbour, moved toward the empty side (the map's edge
+ * isn't empty, so names there grow inward).
+ */
+function kindLabelRoom(city) {
+  if (currentColorMode !== 'kind' || kindShow === 'both' || !city.col || !city.row)
+    return { room: 0.68, shift: 0 };
+  const empty = (col) => {
+    const c = cities.find((x) => x.col === col && x.row === city.row);
+    return Boolean(c) && kindHidden(c);
+  };
+  const left = empty(city.col - 1) ? 0.41 : 0;
+  const right = empty(city.col + 1) ? 0.41 : 0;
+  return { room: 0.68 + left + right, shift: (right - left) / 2 };
 }
 
 export function renderTerritoryLabels(svgRoot) {
@@ -1864,6 +1989,7 @@ export function renderTerritoryLabels(svgRoot) {
   cities.forEach((city) => {
     const ownerTag = String(getCityOwner(city.id));
     if (!ownerTag || ownerTag === 'Unclaimed') return;
+    if (currentColorMode === 'kind' && kindHidden(city)) return;
 
     const pathEl = root.getElementById(city.id);
     if (!pathEl) return;
@@ -1874,10 +2000,11 @@ export function renderTerritoryLabels(svgRoot) {
       if (bbox.width === 0 || bbox.height === 0) return;
 
       const override = LABEL_OVERRIDES[city.id] || {};
-      const finalX = center.x + (override.offsetX || 0);
+      const room = kindLabelRoom(city);
+      const finalX = center.x + (override.offsetX || 0) + room.shift * bbox.width;
       const finalY = center.y + (override.offsetY || 0);
 
-      const maxAllowedWidth = bbox.width * 0.68;
+      const maxAllowedWidth = bbox.width * room.room;
       const maxAllowedHeight = bbox.height * 0.55;
       const maxFontSizeByWidth = maxAllowedWidth / (ownerTag.length * 0.65);
       let fontSize = Math.max(10, Math.min(46, maxFontSizeByWidth, maxAllowedHeight));
@@ -1899,7 +2026,7 @@ export function renderTerritoryLabels(svgRoot) {
       textEl.setAttribute('data-owner', ownerTag);
       textEl.textContent = ownerTag;
 
-      if (currentColorMode === 'alliance') {
+      if (currentColorMode === 'alliance' || currentColorMode === 'kind') {
         textEl.style.fill = '#ffffff';
         textEl.style.stroke = '#000000';
       } else if (currentColorMode === 'resource') {

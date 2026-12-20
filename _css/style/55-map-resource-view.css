@@ -277,3 +277,49 @@ button.buff-badge:focus-visible {
 .chip-gathering { background-color: #0ea5e9; }
 /* Only on Season 2's map */
 #map-container:not([data-season="2"]) .s2-only { display: none; }
+
+/* Cities & strongholds (Season 2, js/map.js drawKindFrames): the frames replace the dashed
+   stronghold marks; the legend under the map is also the filter */
+svg.mode-kind .s2-strongholds {
+  display: none;
+}
+
+.kind-legend {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.kind-legend .toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kind-chip {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.kind-chip.is-city {
+  background: var(--accent-color);
+}
+
+.kind-chip.is-stronghold {
+  background: #161b22;
+  box-shadow: inset 0 0 0 3px var(--accent-color);
+}
+
+.kind-legend-note {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Phones, Season 2: four views don't fit one row, so they sit two by two */
+@media (max-width: 639px) {
+  #map-container[data-season="2"] .control-group.left > .segmented-control {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+}
