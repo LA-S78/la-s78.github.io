@@ -713,6 +713,16 @@
 .ln-info-btn[aria-expanded='true'] .ln-info-arrow {
   transform: rotate(90deg);
 }
+.ln-alerts-btn[hidden] {
+  display: none;
+}
+.ln-alerts-btn[aria-pressed='false'] > span:first-child {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.ln-alerts-btn[aria-pressed='true'] {
+  color: var(--text-main);
+}
 .ln-hint[hidden] {
   display: none;
 }

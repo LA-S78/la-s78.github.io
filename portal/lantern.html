@@ -101,6 +101,8 @@ strings: [lantern]
 
       <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
+      <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
+      <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-pressed="false" hidden><span aria-hidden="true">🔔</span><span id="ln-alerts-text"></span></button>
       <p class="ln-hint" id="ln-hint" hidden></p>
       <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>

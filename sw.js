@@ -282,6 +282,22 @@ self.addEventListener('message', (event) => {
   }
 });
 
+// 5b. A notification tapped (the Lantern's alerts, js/lantern.js): back to its page, the open
+//     tab if there is one.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = event.notification.data?.url;
+  if (!url || new URL(url).origin !== self.location.origin) return;
+  event.waitUntil(
+    (async () => {
+      const tabs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const tab = tabs.find((c) => c.url.split('#')[0] === url.split('#')[0]);
+      if (tab) return tab.focus();
+      return self.clients.openWindow(url);
+    })(),
+  );
+});
+
 // 6. Rescue for pages too old to show the update toast (before November 2026): without it
 //    nothing ever tells a new version to take over, so it would wait forever. A new version
 //    asks the open pages first; current pages answer (js/main.js) and show the toast as

@@ -29,6 +29,8 @@
 //   Catches show at once through Ably (the server sends each one; js/ably.js is only loaded
 //   then); without it the page asks every 2 s while a round runs. At the end the player is
 //   told what they caught.
+// - In the background: for 10 minutes after the tab is hidden, an event or a round starting
+//   flashes the tab's title (and shows a notification, for players who turned "Alert me" on).
 
 import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
@@ -580,7 +582,10 @@ function drawShop() {
   drawLooks();
 }
 
-/** The Wandering Trader's favour now (the weekly goal reached): added to the drop chance. */
+/** An event's heading: "A gale is blowing!" and so on. */
+const eventTitle = (ev) =>
+  t({ caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] || 'thief_title');
+
 /**
  * The event (a gale, an oil thief, a caravan or damp wood) while it runs: what to do. Once it
  * has ended, the box goes and its outcome is told once under the Stoke button (as Discord's
@@ -600,7 +605,7 @@ function drawEvent() {
   const btn = (ev2, cls, label) =>
     `<button type="button" class="btn ${cls} ln-ev-btn" data-ev="${ev2}">${label}</button>`;
   if (ev.kind === 'caravan') {
-    $('ln-event-title').textContent = t('caravan_title');
+    $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = [
       t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
       ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
@@ -613,7 +618,7 @@ function drawEvent() {
       `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
     );
   } else if (ev.kind === 'damp') {
-    $('ln-event-title').textContent = t('damp_title');
+    $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
       ? t('damp_mine', { have: ev.have, need: ev.need })
       : t('damp_text', { have: ev.have, need: ev.need, cost: ev.cost, when: until });
@@ -627,7 +632,7 @@ function drawEvent() {
         `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
       );
   } else if (ev.kind === 'gale') {
-    $('ln-event-title').textContent = t('gale_title');
+    $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
       ? t('gale_mine', { have: ev.have, need: ev.need })
       : t('gale_text', { have: ev.have, need: ev.need, when: until });
@@ -635,7 +640,7 @@ function drawEvent() {
       ? `<button type="button" class="btn btn-primary ln-ev-btn" data-ev="shield">🛡️ ${esc(t('gale_btn'))} (${ev.have}/${ev.need})</button>`
       : '';
   } else {
-    $('ln-event-title').textContent = t('thief_title');
+    $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mySearch
       ? t('thief_mine')
       : t('thief_text', { n: ev.perMinute, when: until });
@@ -1788,6 +1793,9 @@ function take(json) {
 function takeBeacon(d) {
   if (!state.data || !d || typeof d !== 'object' || !d.beacon || typeof d.now !== 'number') return;
   if (d.now < state.data.now) return;
+  const was = state.data.beacon?.event;
+  const ev = d.beacon.event;
+  if (ev?.on && (!was?.on || was.at !== ev.at)) alertAway(`ev:${ev.at}`, eventTitle(ev));
   const old = state.data.beacon?.last;
   const last = d.beacon.last
     ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
@@ -1950,6 +1958,7 @@ function showRound(feed) {
     $('ln-round-info').hidden = false;
     say([], '', 'ln-round-toast');
     announce(t('round_started'));
+    alertAway(`rd:${feed.id}`, t('round_title'));
     runRound();
     pollRound();
   }
@@ -2229,7 +2238,7 @@ function runRound() {
 // It used to give up for good after three failures (2026-12-20: phones and the installed app
 // lose connections often, and were left on the 30-second checks). Only a site with no Ably
 // key (no_push) stops trying.
-const push = { on: false, realtime: null, failed: 0, starting: false, retry: null };
+const push = { on: false, realtime: null, failed: 0, starting: false, retry: null, away: 0 };
 const PUSH_RETRY_MAX_MS = 5 * 60 * 1000;
 function retryPush() {
   clearTimeout(push.retry);
@@ -2318,6 +2327,109 @@ function stopPush() {
   push.realtime = null;
   push.on = false;
   push.was = false;
+}
+
+// --- Alerts while the page is in the background (owner, 2026-12-20: an event ended in
+// Discord before it showed on the website, whose live news stopped as soon as the tab was
+// hidden). For 10 minutes after the tab is hidden the live news stays on: an event or a spark
+// round starting flashes the tab's title, and, for players who turned "Alert me" on, the
+// browser shows a notification. After that, or once the page is closed, nothing is told.
+
+const AWAY_PUSH_MS = 10 * 60 * 1000;
+const ALERTS_KEY = 'ln-alerts';
+const alerts = { title: '', flash: 0, told: new Set(), notes: [] };
+
+/** Notifications can be asked for here (not inside Discord, and only on a secure page). */
+const canNotify = () =>
+  'Notification' in window &&
+  window.isSecureContext &&
+  !document.documentElement.classList.contains('in-discord');
+const alertsOn = () =>
+  canNotify() && Notification.permission === 'granted' && stored(ALERTS_KEY) === '1';
+
+/** Something to come back for, told once while the tab is hidden. */
+function alertAway(key, text) {
+  if (!document.hidden || alerts.told.has(key)) return;
+  alerts.told.add(key);
+  if (!alerts.title) alerts.title = document.title;
+  clearInterval(alerts.flash);
+  let on = true;
+  document.title = text;
+  alerts.flash = setInterval(() => {
+    on = !on;
+    document.title = on ? text : alerts.title;
+  }, 1000);
+  if (alertsOn()) notify(text);
+}
+
+/** A notification; tapping it brings the page back. Phones need the site's worker for it. */
+async function notify(text) {
+  const opts = {
+    body: text,
+    tag: 'ln-alert',
+    icon: '/images/favicon.png',
+    data: { url: location.href },
+  };
+  try {
+    const n = new Notification(t('page_title'), opts);
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+    alerts.notes.push(n);
+  } catch {
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      await reg?.showNotification(t('page_title'), opts);
+    } catch {
+      // (not on this browser: the title still flashes)
+    }
+  }
+}
+
+/** Back on the page: the title as it was, and its notifications gone. */
+function calmAlerts() {
+  clearInterval(alerts.flash);
+  if (alerts.title) document.title = alerts.title;
+  alerts.title = '';
+  for (const n of alerts.notes.splice(0)) n.close();
+  navigator.serviceWorker
+    ?.getRegistration()
+    .then((reg) => reg?.getNotifications({ tag: 'ln-alert' }))
+    .then((list) => list?.forEach((n) => n.close()))
+    .catch(() => {});
+}
+
+/** The "Alert me" switch under the Stoke button: asks the browser the first time. */
+function drawAlertsBtn() {
+  const btn = $('ln-alerts');
+  btn.hidden = !canNotify();
+  if (btn.hidden) return;
+  const on = alertsOn();
+  btn.setAttribute('aria-pressed', String(on));
+  $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
+}
+
+async function toggleAlerts() {
+  const keep = (v) => {
+    try {
+      localStorage.setItem(ALERTS_KEY, v);
+    } catch {
+      // (not remembered)
+    }
+  };
+  if (alertsOn()) keep('0');
+  else {
+    const got =
+      Notification.permission === 'default'
+        ? await Notification.requestPermission()
+        : Notification.permission;
+    if (got === 'granted') {
+      keep('1');
+      say([t('alerts_said')], 'ok');
+    } else say([t('alerts_blocked')], 'bad');
+  }
+  drawAlertsBtn();
 }
 
 // --- Embers over the brazier ---
@@ -2453,6 +2565,8 @@ function start() {
       // (not remembered)
     }
   });
+  drawAlertsBtn();
+  $('ln-alerts').addEventListener('click', toggleAlerts);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
@@ -2548,9 +2662,13 @@ function start() {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       clearTimeout(state.roundTimer);
-      stopPush();
+      // Still told of events and rounds for a while (the tab's title flashes), then let go
+      clearTimeout(push.away);
+      push.away = setTimeout(stopPush, AWAY_PUSH_MS);
       return clearTimeout(state.timer);
     }
+    clearTimeout(push.away);
+    calmAlerts();
     state.input = Date.now();
     check();
     embers.start?.();
