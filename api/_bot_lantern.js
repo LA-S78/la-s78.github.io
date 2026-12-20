@@ -800,7 +800,7 @@ async function doRefresh(ctx, { site }) {
 }
 
 async function doStoke(ctx, { uid, name, site }) {
-  const out = await stoke({ uid, name });
+  const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
   if (out.wait) {
     return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
@@ -844,7 +844,7 @@ async function doStoke(ctx, { uid, name, site }) {
 const HELP = { shield, search, dry, kindling, chip: chipIn };
 const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
-  const out = await HELP[kind]({ uid, name, spot });
+  const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
   if (HELPED.includes(out?.result)) {
     await count(uid, 'event');
     // Where to tell them privately if the event gives them a sticker once someone else solves it
@@ -912,7 +912,7 @@ export async function tellWinners(out, { site, presser, env = process.env } = {}
 }
 
 async function doClaim(ctx, { uid, name, site }) {
-  const out = await claim({ uid, name });
+  const out = await claim({ uid, name, avatar: avatarUrl(ctx.interaction) });
   await (out.gone ? count(uid, 'late') : count(uid, 'claim', { ms: out.after }));
   const text = claimNotice(out, { time: discordTime }).join('\n');
   if (out.gone) return sendEphemeralMessage(ctx.res, text);

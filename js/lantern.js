@@ -111,7 +111,12 @@ async function api(method, body, { place = false, what = '1' } = {}) {
   if (method === 'POST') {
     url = API;
     init.headers['Content-Type'] = 'application/json';
-    init.body = JSON.stringify({ ...body, via });
+    // Their Discord picture with what others see in the live feed (stokes, claims, help with an
+    // event; the server passes on only their own)
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
+      body?.action || '',
+    );
+    init.body = JSON.stringify({ ...body, via, ...(shown ? { avatar: avatar() } : {}) });
   }
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
@@ -1791,6 +1796,75 @@ function takeBeacon(d) {
   state.got = Date.now();
   state.skew = d.now - state.got;
   draw();
+  if (d.act && typeof d.act === 'object') feed(d.act);
+}
+
+// --- The live feed (owner, 2026-12-20: '"X stoked" with a profile picture shown as a
+// notification on the left of the image, rising and fading') ---
+
+const FEED_KINDS = [
+  'stoke',
+  'relight',
+  'claim',
+  'shield',
+  'calmed',
+  'search',
+  'caught',
+  'dry',
+  'dried',
+  'kindling',
+  'chip',
+  'bought',
+];
+const FEED_MS = 4500; // how long a bubble rises and fades (the CSS animation's length)
+const FEED_GAP_MS = 700; // between bubbles arriving together
+const FEED_MAX = 4;
+const feedQueue = [];
+let feedAt = 0;
+
+/** Someone else's stoke, claim or help: a bubble over the image's left, queued if several. */
+function feed(act) {
+  if (!FEED_KINDS.includes(act.kind) || typeof act.name !== 'string' || !act.name) return;
+  if (act.name === state.data?.me?.name) return; // their own: the notice says it
+  if (document.hidden) return;
+  feedQueue.push(act);
+  if (feedQueue.length > FEED_MAX) feedQueue.shift();
+  if (feedQueue.length === 1) setTimeout(nextFeed, Math.max(0, feedAt + FEED_GAP_MS - Date.now()));
+}
+
+function nextFeed() {
+  const act = feedQueue[0];
+  if (!act) return;
+  feedAt = Date.now();
+  const box = $('ln-feed');
+  const s = act.sticker && state.data?.stickers.find((x) => x.id === act.sticker);
+  const key = act.kind === 'claim' && act.shiny ? 'feed_claim_shiny' : `feed_${act.kind}`;
+  const text = t(key, { name: act.name, sticker: s?.name || act.sticker || '' });
+  const item = document.createElement('div');
+  item.className = `ln-feed-item is-${act.kind}`;
+  const face = document.createElement('span');
+  face.className = 'ln-feed-face';
+  face.textContent = [...act.name][0]?.toUpperCase() || '?';
+  if (/^https:\/\/cdn\.discordapp\.com\//.test(act.avatar || '')) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.width = 28;
+    img.height = 28;
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove());
+    img.src = act.avatar;
+    face.append(img);
+  }
+  const words = document.createElement('span');
+  words.className = 'ln-feed-text';
+  words.textContent = text;
+  item.append(face, words);
+  box.append(item);
+  while (box.children.length > FEED_MAX) box.firstElementChild.remove();
+  setTimeout(() => item.remove(), FEED_MS);
+  feedQueue.shift();
+  if (feedQueue.length) setTimeout(nextFeed, FEED_GAP_MS);
 }
 
 async function check() {
