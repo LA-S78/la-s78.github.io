@@ -9,6 +9,8 @@
 //     coloured lanterns across the top and sparks rising towards them
 //     (api/_lantern_sparkpic.js), and its buttons are 🔴 🟠 🟡 🟢 🔵. Then the beacon and its
 //     buttons come back (`restore`). While a round runs, nothing else redraws the message.
+//     Before its first step the message moves down to be the channel's newest (owner,
+//     2026-12-21), as for an event, so the round is in sight (`move`).
 //   - A lantern's button catches the spark at that lantern, then or a step before; the first
 //     press keeps it (HSETNX). A press with no spark there blocks that player for a moment, so
 //     pressing every button doesn't pay. Presses get no reply (owner): at the end, everyone
@@ -344,12 +346,15 @@ async function showStep(round, step, state) {
  * Starts a round in the game's message, when the dice and the gap allow (`force`: a Steward,
  * no dice, no gap; never two at once). Shows its first step and returns the round, or null.
  * Without the message (not posted: the test site), the round runs on the page alone.
- * @param {{post: {channel, message}, site: string, theme: string}} p
+ * `move`: called once the round is sure to start, before its first step; it moves the game's
+ * message down to be the channel's newest and returns where it is now (or null: as it was).
+ * @param {{post: {channel, message}, site: string, theme: string, move?: Function}} p
  */
 export async function startRound({
   post,
   site,
   theme,
+  move = null,
   force = false,
   fromStokes = ROUNDS_FROM_STOKES,
   rand = Math.random,
@@ -367,6 +372,14 @@ export async function startRound({
   const runMs = ROUND_STEPS * STEP_MS + 15000;
   const [lock] = await store([['SET', k.lock, String(now), 'NX', 'PX', runMs]], { env });
   if (lock !== 'OK') return null; // one is running
+  if (inMessage && move) {
+    // (the lock is held, so nothing else redraws the message meanwhile)
+    const moved = await move().catch((err) => {
+      console.error('Spark round: the message was not moved:', err.message);
+      return null;
+    });
+    if (moved?.channel && moved?.message) post = moved;
+  }
   const round = {
     id: `${now.toString(36)}${Math.floor(rand() * 1296).toString(36)}`,
     seed: Math.floor(rand() * 2 ** 31),

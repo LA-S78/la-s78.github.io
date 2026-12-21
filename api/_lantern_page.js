@@ -134,7 +134,13 @@ const shopView = (given, goal, me, now) => ({
   },
 });
 import { getWaitUntil } from './_after_response.js';
-import { refreshPost, roundOver, sparksAfterStoke, tellWinners } from './_bot_lantern.js';
+import {
+  moveForRound,
+  refreshPost,
+  roundOver,
+  sparksAfterStoke,
+  tellWinners,
+} from './_bot_lantern.js';
 import {
   catchSpark,
   lastRound,
@@ -654,6 +660,7 @@ export async function lanternPage(req, res, { session, steward }) {
                 site,
                 theme: (await readTheme()).id,
                 force: true,
+                move: () => moveForRound(site),
               })
             : null;
         if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
