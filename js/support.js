@@ -94,7 +94,7 @@
       .join('');
     return `<div class="jar-paint${lit ? ' is-lit' : ''}" role="img" aria-label="${esc(
       t('aria', { pct: Math.round(pct * 100) }),
-    )}" style="--fill:${pct.toFixed(3)};--oil-top:${at(pct)}%">
+    )}" style="--fill:${pct.toFixed(3)};--oil-top:${at(pct)}%;--oil-empty:${at(0)}%">
   <div class="jar-p-smoke"></div>
   <img class="jar-p-inside" src="${ART}inside.webp" alt="">
   <div class="jar-p-oil"><i></i></div>
@@ -110,6 +110,12 @@
   /** The painted lantern, or the drawn one if a picture can't load. */
   function drawLantern(art, pct, ticks, lit) {
     art.innerHTML = painted(pct, ticks, lit);
+    // The oil rises from empty to the month's level once the page shows it
+    const paint = art.querySelector('.jar-paint');
+    if (paint && pct > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      paint.classList.add('is-empty');
+      requestAnimationFrame(() => requestAnimationFrame(() => paint.classList.remove('is-empty')));
+    }
     let fell = false;
     art.querySelectorAll('img').forEach((img) =>
       img.addEventListener('error', () => {

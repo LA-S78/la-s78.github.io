@@ -172,17 +172,54 @@ main .jar-paint > img {
   -webkit-mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
   mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
 }
+/* The oil (owner, 2026-12-21: "can the oil be animated?"): a wave along its top that drifts
+   sideways, the surface's light riding it, a slow sway as if the lantern hangs, and faint
+   ripples of light through it. Wider than the glass, so the sway never shows an edge. */
 .jar-p-oil i {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q10 1 20 4 T40 4 V8 H0 Z'/%3E%3C/svg%3E");
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: calc(var(--oil-top) - 4px);
+  bottom: -10%;
+  background: linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 60%, black));
+  opacity: 0.92;
+  -webkit-mask: var(--wave) 0 0 / 28px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% 100% no-repeat;
+  mask: var(--wave) 0 0 / 28px 6px repeat-x, linear-gradient(#000, #000) 0 5px / 100% 100% no-repeat;
+  transform-origin: 50% 0;
+  transition: top 1.4s cubic-bezier(0.3, 0.7, 0.3, 1);
+  animation: jar-wave 3.2s linear infinite, jar-sway 7s ease-in-out infinite;
+}
+/* The surface's light, on the wave */
+.jar-p-oil i::before {
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: var(--oil-top);
-  bottom: 0;
-  background:
-    linear-gradient(to bottom, color-mix(in srgb, var(--jar-oil) 55%, white) 0 3px, transparent 6px),
-    linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 60%, black));
-  opacity: 0.92;
+  top: 0;
+  height: 8px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--jar-oil) 45%, white), transparent);
+  opacity: 0.85;
 }
+/* Ripples of light drifting through the oil */
+.jar-p-oil i::after {
+  content: '';
+  position: absolute;
+  inset: 6px 0 0;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 14px, color-mix(in srgb, var(--jar-oil) 40%, white) 18px, transparent 24px),
+    repeating-linear-gradient(75deg, transparent 0 20px, color-mix(in srgb, var(--jar-oil) 30%, white) 25px, transparent 31px);
+  background-size: 120px 100%, 150px 100%;
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+  animation: jar-ripple 9s linear infinite;
+}
+.is-lit .jar-p-oil i::after { opacity: 0.55; }
+@keyframes jar-wave { to { -webkit-mask-position: 28px 0, 0 5px; mask-position: 28px 0, 0 5px; } }
+@keyframes jar-sway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes jar-ripple { to { background-position: 120px 0, -150px 0; } }
+/* Filling on arrival: the oil starts empty and rises to the month's level */
+.jar-paint.is-empty .jar-p-oil i { top: calc(var(--oil-empty) - 4px); transition: none; }
 .jar-paint { isolation: isolate; }
 /* The flame inside the glass: drawn over the oil, under the glass and wires */
 main .jar-paint > .jar-p-flame {
@@ -250,7 +287,8 @@ main .is-lit > .jar-p-flame { opacity: 1; animation: jar-flick 2.4s ease-in-out 
   background: linear-gradient(var(--text-main), var(--text-main)) 2px 50% / 22px 2px no-repeat;
 }
 @media (prefers-reduced-motion: reduce) {
-  main .is-lit > .jar-p-flame, .is-lit > .jar-p-glow { animation: none; }
+  main .is-lit > .jar-p-flame, .is-lit > .jar-p-glow, .jar-p-oil i, .jar-p-oil i::after { animation: none; }
+  .jar-p-oil i { transition: none; }
 }
 @media (max-width: 640px) {
   .jar-hero { grid-template-columns: 1fr; }
