@@ -64,8 +64,7 @@ import {
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture } from './_lantern_eventpic.js';
-import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
-import { MERGE_SHOW_MS, mergePicture, mergeTone } from './_lantern_mergepic.js';
+import { announceBurn, announceMerge } from './_lantern_announce.js';
 import {
   claimNotice,
   discordTime,
@@ -1320,8 +1319,10 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
     levelLine(out.xpTotal, out.xp),
     ...earnedLines(out.achieved),
   ].join('\n');
-  const done = (choice) => ({
-    content: choice.content,
+  // The card and the menus at once; the merge plays in the channel's message
+  await announceMerge({ name, from: rarity, out, site });
+  return updateWith(ctx, {
+    content: next.content,
     embeds: [
       stickerCard({
         site,
@@ -1331,45 +1332,9 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
         text,
       }),
     ],
-    components: choice.components,
-  });
-  // The merge animated (no buttons meanwhile), then the new sticker's card and the menus
-  const { application_id: app, token } = ctx.interaction || {};
-  const waitUntil = app && token && site ? getWaitUntil() : null;
-  const drawn = STICKERS.find((s) => s.id === out.sticker.id)?.image !== false;
-  const pic =
-    waitUntil &&
-    drawn &&
-    mergePicture({ tone: mergeTone(out.rarity, out.shiny), made: out.sticker.id, used: out.used });
-  if (!pic) return updateWith(ctx, done(next));
-  waitUntil(
-    (async () => {
-      await new Promise((r) => setTimeout(r, mergeShowMs()));
-      try {
-        // The menus as they are now; as they were at the merge if they can't be read
-        const fresh = await Promise.all([readPlayer(uid), currentStickers()])
-          .then((now) => rerollChoice(...now))
-          .catch(() => next);
-        const r = await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(done(fresh)),
-        });
-        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
-      } catch (err) {
-        console.error('Lantern merge message not restored:', err);
-      }
-    })(),
-  );
-  return updateWith(ctx, {
-    content: text,
-    components: [],
-    embeds: [{ color: 0x8b5cf6, image: { url: `${site}${pic}` } }],
+    components: next.components,
   });
 }
-
-/** How long the merge shows (LANTERN_MERGE_SHOW_MS shortens it in tests). */
-const mergeShowMs = () => Number(process.env.LANTERN_MERGE_SHOW_MS) || MERGE_SHOW_MS;
 
 /** 🔥 Burn: the copy burned for coins, and the spares' choice again under it. */
 async function doBurn(ctx, { uid, name, id, shiny, site }) {
@@ -1393,36 +1358,10 @@ async function doBurn(ctx, { uid, name, id, shiny, site }) {
     components: choice.components,
     embeds: [],
   });
-  const { application_id: app, token } = ctx.interaction || {};
-  const waitUntil = app && token && site ? getWaitUntil() : null;
-  const drawn = STICKERS.find((s) => s.id === out.sticker.id)?.image !== false;
-  if (!waitUntil || !drawn) return updateWith(ctx, back(next));
-  // The sticker burning (no buttons meanwhile), then the spares' choice back with the coins
-  waitUntil(
-    (async () => {
-      await new Promise((r) => setTimeout(r, burnShowMs()));
-      try {
-        const fresh = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
-        const r = await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(back(fresh)),
-        });
-        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
-      } catch (err) {
-        console.error('Lantern burn message not restored:', err);
-      }
-    })(),
-  );
-  return updateWith(ctx, {
-    content: done,
-    components: [],
-    embeds: [{ color: 0xff7a1a, image: { url: `${site}${burnPicture(out.sticker.id)}` } }],
-  });
+  // The menus back at once; the burn plays in the channel's message (api/_lantern_announce.js)
+  await announceBurn({ uid, name, out, site });
+  return updateWith(ctx, back(next));
 }
-
-/** How long the burn shows (LANTERN_BURN_SHOW_MS shortens it in tests). */
-const burnShowMs = () => Number(process.env.LANTERN_BURN_SHOW_MS) || BURN_SHOW_MS;
 
 /** 🎲: privately, the duplicates to choose from (a new private message). */
 async function showReroll(ctx, { uid }) {

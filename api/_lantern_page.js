@@ -63,6 +63,7 @@ import {
   testEvent,
 } from './_lantern_events.js';
 import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
+import { announceBurn, announceMerge } from './_lantern_announce.js';
 import {
   beaconView,
   claim,
@@ -610,7 +611,10 @@ export async function lanternPage(req, res, { session, steward }) {
         sticker: String(req.body?.sticker || ''),
         shiny: Boolean(req.body?.shiny),
       });
-      if (out.result === 'ok') await count('burn');
+      if (out.result === 'ok') {
+        await count('burn');
+        await announceBurn({ uid, name, out, site: siteOf(req) });
+      }
       const result = out.result === 'ok' ? { ...out, sticker: out.sticker.id } : out;
       return answer({ result }, out.result === 'ok');
     }
@@ -622,7 +626,10 @@ export async function lanternPage(req, res, { session, steward }) {
         shiny: Boolean(req.body?.shiny),
         first: String(req.body?.first || ''),
       });
-      if (out.result === 'ok') await count('merge');
+      if (out.result === 'ok') {
+        await count('merge');
+        await announceMerge({ name, from: String(req.body?.rarity || ''), out, site: siteOf(req) });
+      }
       const result =
         out.result === 'ok'
           ? {
