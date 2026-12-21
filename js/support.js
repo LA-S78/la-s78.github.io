@@ -77,6 +77,43 @@
 </svg>`;
   }
 
+  // The painted lantern (Gemini, owner 2026-12-21; cut into layers from one picture, so they
+  // line up): images/support/. The glass runs from GLASS_Y[0] to GLASS_Y[1] of the picture's height.
+  const ART = '/images/support/';
+  const GLASS_Y = [0.4899, 0.7543];
+
+  /** The painted lantern: oil in the theme's colour behind the glass, lit once there is oil. */
+  function painted(pct, ticks) {
+    const at = (f) => (100 * (GLASS_Y[1] - (GLASS_Y[1] - GLASS_Y[0]) * f)).toFixed(2);
+    const marks = ticks
+      .map(([f, label]) => `<span class="jar-mark" style="top:${at(f)}%">${esc(label)}</span>`)
+      .join('');
+    return `<div class="jar-paint${pct > 0 ? ' is-lit' : ''}" role="img" aria-label="${esc(
+      t('aria', { pct: Math.round(pct * 100) }),
+    )}" style="--fill:${pct.toFixed(3)};--oil-top:${at(pct)}%">
+  <img class="jar-p-smoke" src="${ART}smoke.webp" alt="">
+  <img class="jar-p-inside" src="${ART}inside.webp" alt="">
+  <div class="jar-p-oil"><i></i></div>
+  <img class="jar-p-front" src="${ART}front.webp" alt="">
+  <img class="jar-p-lit" src="${ART}lit.webp" alt="">
+  <img class="jar-p-flame" src="${ART}flame.webp" alt="">
+  ${marks}
+</div>`;
+  }
+
+  /** The painted lantern, or the drawn one if a picture can't load. */
+  function drawLantern(art, pct, ticks) {
+    art.innerHTML = painted(pct, ticks);
+    let fell = false;
+    art.querySelectorAll('img').forEach((img) =>
+      img.addEventListener('error', () => {
+        if (fell) return;
+        fell = true;
+        art.innerHTML = lantern(pct, ticks);
+      }),
+    );
+  }
+
   function tierRows(jar) {
     let before = 0;
     return jar.tiers
@@ -104,7 +141,7 @@
       sum += tier.pence;
       return [sum / jar.goal, money(sum)];
     });
-    box.querySelector('.jar-art').innerHTML = lantern(pct, ticks);
+    drawLantern(box.querySelector('.jar-art'), pct, ticks);
     const full = jar.filled >= jar.goal;
     const action = full
       ? `<p class="jar-full">${esc(t('full'))}</p><p class="jar-note">${esc(t('full_note'))}</p>`
