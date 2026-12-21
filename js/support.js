@@ -43,7 +43,7 @@
   }
 
   /** The lantern: oil (the theme's accent colour) up to pct, a tick at each tier's end. */
-  function lantern(pct, ticks) {
+  function lantern(pct, ticks, lit) {
     const id = `jar${++uid}`;
     const y = (f) => BOTTOM - (BOTTOM - TOP) * f;
     const oil = y(pct).toFixed(1);
@@ -55,7 +55,7 @@
           `<text x="204" y="${(y(f) + 4).toFixed(1)}" class="jar-tick-label">${esc(label)}</text>`,
       )
       .join('');
-    return `<svg class="jar-svg${pct > 0 ? ' is-lit' : ''}" viewBox="0 0 260 320" role="img" aria-label="${esc(t('aria', { pct: Math.round(pct * 100) }))}">
+    return `<svg class="jar-svg${lit ? ' is-lit' : ''}" viewBox="0 0 260 320" role="img" aria-label="${esc(t('aria', { pct: Math.round(pct * 100) }))}">
   <defs><clipPath id="${id}-glass"><path d="${GLASS}"/></clipPath>
   <radialGradient id="${id}-glow"><stop offset="0" stop-color="var(--jar-flame)" stop-opacity=".55"/><stop offset="1" stop-color="var(--jar-flame)" stop-opacity="0"/></radialGradient></defs>
   <circle cx="110" cy="56" r="${(22 + 48 * pct).toFixed(0)}" fill="url(#${id}-glow)" class="jar-glow"/>
@@ -75,6 +75,60 @@
   <path d="M34 284 L186 284 L192 304 L28 304 Z" class="jar-cap"/>
   ${marks}
 </svg>`;
+  }
+
+  // The painted lantern (Gemini, owner 2026-12-21; cut into layers from one picture, so they
+  // line up): images/support/. The glass runs from GLASS_Y[0] to GLASS_Y[1] of the picture's height.
+  const ART = '/images/support/';
+  const GLASS_Y = [0.4899, 0.7543];
+
+  /**
+   * The painted lantern: oil in the theme's colour behind the glass. Once lit, the flame burns
+   * inside the glass (behind its wires and grime), takes the oil's colour below the oil's top,
+   * and glows through the oil; the light on the metal and the smoke take the oil's colour too.
+   */
+  function painted(pct, ticks, lit) {
+    const at = (f) => (100 * (GLASS_Y[1] - (GLASS_Y[1] - GLASS_Y[0]) * f)).toFixed(2);
+    const marks = ticks
+      .map(([f, label]) => `<span class="jar-mark" style="top:${at(f)}%">${esc(label)}</span>`)
+      .join('');
+    return `<div class="jar-paint${lit ? ' is-lit' : ''}" role="img" aria-label="${esc(
+      t('aria', { pct: Math.round(pct * 100) }),
+    )}" style="--fill:${pct.toFixed(3)};--oil-top:${at(pct)}%">
+  <div class="jar-p-smoke"></div>
+  <img class="jar-p-inside" src="${ART}inside.webp" alt="">
+  <div class="jar-p-oil"><i></i></div>
+  <img class="jar-p-flame" src="${ART}flame.webp" alt="">
+  <div class="jar-p-oil jar-p-tint"><i></i></div>
+  <div class="jar-p-oil jar-p-glow"></div>
+  <img class="jar-p-front" src="${ART}front.webp" alt="">
+  <div class="jar-p-lit"></div>
+  ${marks}
+</div>`;
+  }
+
+  /** The painted lantern, or the drawn one if a picture can't load. */
+  function drawLantern(art, pct, ticks, lit) {
+    art.innerHTML = painted(pct, ticks, lit);
+    let fell = false;
+    art.querySelectorAll('img').forEach((img) =>
+      img.addEventListener('error', () => {
+        if (fell) return;
+        fell = true;
+        art.innerHTML = lantern(pct, ticks, lit);
+      }),
+    );
+  }
+
+  // The flame lights once the bot and the website are covered (owner, 2026-12-21)
+  const LIGHT_AFTER = 'site';
+  function lightAt(jar) {
+    let sum = 0;
+    for (const tier of jar.tiers) {
+      sum += tier.pence;
+      if (tier.key === LIGHT_AFTER) return sum;
+    }
+    return 0;
   }
 
   function tierRows(jar) {
@@ -104,7 +158,12 @@
       sum += tier.pence;
       return [sum / jar.goal, money(sum)];
     });
-    box.querySelector('.jar-art').innerHTML = lantern(pct, ticks);
+    drawLantern(
+      box.querySelector('.jar-art'),
+      pct,
+      ticks,
+      jar.filled > 0 && jar.filled >= lightAt(jar),
+    );
     const full = jar.filled >= jar.goal;
     const action = full
       ? `<p class="jar-full">${esc(t('full'))}</p><p class="jar-note">${esc(t('full_note'))}</p>`
