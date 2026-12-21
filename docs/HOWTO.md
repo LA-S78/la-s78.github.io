@@ -532,16 +532,20 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
    game's channel (Stewards anywhere), like the album.
    (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
-4. To start again (after live tests, or when the numbers change), a Steward types `/fire`
-   with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
+4. To start again (after live tests, or when the numbers change), a Steward uses the **Test
+   panel** in the Fire tab of `/lantern.html` (the four wipes there): **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
    None of these can be undone.
+   **`/fire`'s Steward actions are turned off** (since 21 December 2026: the theme, a spark
+   round, the events and the wipes; the Test panel and the Theme menu do the same on the page).
+   To turn one back on, delete its `"disabled": true` line in `.github/discord.json` (under
+   `wlo` → `fire` → `action`) and merge: Discord's menu updates by itself.
 5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
-   Classic the rest of the year. A Steward can pick one instead with `/fire action:🎨 Change
-   the theme` or the Theme menu in the Fire tab of `/lantern.html`; **Automatic** goes back to the dates.
+   Classic the rest of the year. A Steward can pick one instead with the Theme menu in the Fire tab
+   of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
    Wiping doesn't change it.
 
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
@@ -647,9 +651,9 @@ round: sparks rise towards five coloured lanterns and players press the matching
 catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
 Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
 found) are posted as a message of their own under it, which stays in the channel. An event's
-outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one with `/fire action:sparks`.
+outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
-end the running one, with the matching `/fire` choices.
+end the running one, from the page's Test panel.
 
 **The countdown** under the game's message gives the clock time of the next stoke as well as
 "in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
