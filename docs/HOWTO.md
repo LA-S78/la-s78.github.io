@@ -778,7 +778,7 @@ If the key is ever shared by mistake, delete it in the Console and make a new on
 ## Open the tip jar (once)
 
 The Support page (`/en/support.html`) has a lantern that fills with this month's tips on
-Ko-fi: £5 the Discord bot, £20 the website, £40 development (£65 in all; `TIERS` in
+Ko-fi: £5 the Discord bot, £20 the website, £20 development (£45 in all; `TIERS` in
 `api/_tip_jar.js`). A surplus carries into the next month. Until step 1 is done the page says
 "Tips open soon" and the Home page shows no tip strip.
 

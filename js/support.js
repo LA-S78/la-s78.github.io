@@ -131,23 +131,41 @@
     return 0;
   }
 
-  function tierRows(jar) {
+  /**
+   * The tiers as one stacked bar, read from the bottom: each tier a section (its height by its
+   * amount, never too small to read), in the theme's chart colours, filled as far as its share
+   * of the month's tips reaches, with a tick at its top once covered.
+   */
+  function tierStack(jar) {
     let before = 0;
-    return jar.tiers
-      .map((tier) => {
-        const got = Math.max(0, Math.min(tier.pence, jar.filled - before));
-        before += tier.pence;
-        const done = got >= tier.pence;
-        const name = TIER_TEXT[tier.key] || tier.key;
-        return `<li class="jar-tier${done ? ' is-done' : ''}">
-  <div class="jar-tier-head"><span>${done ? '✓ ' : ''}${esc(t(name))}</span><span>${esc(
-    done ? t('tier_done') : t('tier_progress', { got: money(got), need: money(tier.pence) }),
-  )}</span></div>
-  <div class="jar-bar"><i style="width:${((100 * got) / tier.pence).toFixed(0)}%"></i></div>
-  <small>${esc(t(`${name}_why`))}</small>
-</li>`;
-      })
-      .join('');
+    const rows = jar.tiers.map((tier, i) => {
+      const got = Math.max(0, Math.min(tier.pence, jar.filled - before));
+      before += tier.pence;
+      const done = got >= tier.pence;
+      const name = TIER_TEXT[tier.key] || tier.key;
+      return {
+        fr: tier.pence,
+        html: `<li class="jar-tier jar-c${i % 3}${done ? ' is-done' : ''}">
+  <span class="jar-seg"><i style="height:${((100 * got) / tier.pence).toFixed(1)}%"></i><b class="jar-tick-mark" aria-hidden="true">${done ? '✓' : ''}</b></span>
+  <div class="jar-tier-text">
+    <div class="jar-tier-head"><span>${done ? '✓ ' : ''}${esc(t(name))}</span><span>${esc(
+      done ? t('tier_done') : t('tier_progress', { got: money(got), need: money(tier.pence) }),
+    )}</span></div>
+    <small>${esc(t(`${name}_why`))}</small>
+  </div>
+</li>`,
+      };
+    });
+    // Top to bottom on screen: the last tier first
+    rows.reverse();
+    // About 300px in all, shared by amount; a short tier still as tall as its text
+    const total = rows.reduce((n, r) => n + r.fr, 0) || 1;
+    const sizes = rows
+      .map((r) => `minmax(min-content, ${Math.round((300 * r.fr) / total)}px)`)
+      .join(' ');
+    return `<ol class="jar-stack" style="grid-template-rows:${sizes}">${rows
+      .map((r) => r.html)
+      .join('')}</ol>`;
   }
 
   function drawJar(box, jar) {
@@ -181,7 +199,7 @@
 <p class="jar-total">${esc(money(jar.filled))} <small>${esc(t('of_goal', { goal: money(jar.goal) }))}</small></p>
 <p class="jar-sub">${esc(t('month', { month: monthName(jar.month) }))}</p>
 ${extras}
-<ul class="jar-tiers">${tierRows(jar)}</ul>
+${jar.tiers.length ? tierStack(jar) : ''}
 ${action}`;
   }
 
