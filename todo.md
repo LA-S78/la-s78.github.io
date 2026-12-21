@@ -147,6 +147,7 @@ _From a measured audit of every page, all three themes, phone and desktop (Novem
 
 ## 🟢 Low Priority (Reference Tools & Polish)
 
+- [ ] **Sticker originals kept untouched** (owner, 2026-12-21, later): the New stickers card sends the original picture in its own request and the server keeps it as uploaded (Blob store, not Redis), up to about 3.3 MB; larger ones re-saved as now. Touches the card, `api/_lantern_new.js`, the Download approved file and `_scripts/add_stickers.py`. Only worth it if stickers will be remade from their originals at higher quality (the game shows 480 px).
 - [ ] **Building Prerequisite Interactive Tree** — dependency viewer for Keep levels 1–30+.
 - [x] **Interactive Capitol Rotation Tool (`rules.html`)** — the static picture is replaced by a live 4-week chart from the calendar (`js/capitol-rotation.js`).
 - [x] **T10 Calculator Mobile Polish** — the Health/Attack row shrinks with the screen (brackets still meet the hexagon centres), 40px buttons on phones, a real "−" with spoken labels, totals in three columns that stay in view, billions as B.
