@@ -172,17 +172,55 @@ main .jar-paint > img {
   -webkit-mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
   mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
 }
+/* The oil (owner, 2026-12-21: "can the oil be animated?", then "thicker"): Gemini's painted
+   oil, in greys, tinted to the theme by blending over the oil's colour: its surface (a strip
+   that repeats sideways, images/support/oil-surface.webp, swells 4-8px down its 25px) over its
+   inside (a tile, oil-inside.webp). Both drift slowly in opposite directions, the oil sways a
+   little as if the lantern hangs, and a few bubbles rise. Wider than the glass, so the sway
+   never shows an edge. */
 .jar-p-oil i {
+  --surface: url(/images/support/oil-surface.webp);
   position: absolute;
-  left: 0;
-  right: 0;
-  top: var(--oil-top);
-  bottom: 0;
+  left: -15%;
+  right: -15%;
+  top: calc(var(--oil-top) - 6px);
+  bottom: -10%;
   background:
-    linear-gradient(to bottom, color-mix(in srgb, var(--jar-oil) 55%, white) 0 3px, transparent 6px),
-    linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 60%, black));
-  opacity: 0.92;
+    var(--surface) 0 0 / 200px 25px repeat-x,
+    url(/images/support/oil-inside.webp) 0 0 / 170px 170px repeat,
+    linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 45%, black));
+  background-blend-mode: hard-light, soft-light, normal;
+  opacity: 0.97;
+  -webkit-mask: var(--surface) 0 0 / 200px 25px repeat-x, linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat;
+  mask: var(--surface) 0 0 / 200px 25px repeat-x, linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat;
+  transform-origin: 50% 0;
+  transition: top 2.2s cubic-bezier(0.25, 0.6, 0.25, 1);
+  animation: jar-oil-drift 24s linear infinite, jar-sway 11s ease-in-out infinite;
 }
+/* Small bubbles rising slowly through the thick oil */
+.jar-p-oil i::after {
+  content: '';
+  position: absolute;
+  inset: 10px 0 0;
+  background:
+    radial-gradient(circle at 42% 50%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 58% 20%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1px, transparent 1.7px);
+  background-size: 100% 90px, 100% 130px;
+  opacity: 0.35;
+  animation: jar-bubbles 14s linear infinite;
+}
+.is-lit .jar-p-oil i::after { opacity: 0.55; }
+@keyframes jar-oil-drift {
+  to {
+    background-position: 200px 0, -170px 0, 0 0;
+    -webkit-mask-position: 200px 0, 0 8px;
+    mask-position: 200px 0, 0 8px;
+  }
+}
+@keyframes jar-sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
+@keyframes jar-bubbles { to { background-position: 0 -90px, 0 -130px; } }
+/* Filling on arrival: the oil starts empty and rises to the month's level */
+.jar-paint.is-empty .jar-p-oil i { top: calc(var(--oil-empty) - 6px); transition: none; }
 .jar-paint { isolation: isolate; }
 /* The flame inside the glass: drawn over the oil, under the glass and wires */
 main .jar-paint > .jar-p-flame {
@@ -250,9 +288,32 @@ main .is-lit > .jar-p-flame { opacity: 1; animation: jar-flick 2.4s ease-in-out 
   background: linear-gradient(var(--text-main), var(--text-main)) 2px 50% / 22px 2px no-repeat;
 }
 @media (prefers-reduced-motion: reduce) {
-  main .is-lit > .jar-p-flame, .is-lit > .jar-p-glow { animation: none; }
+  main .is-lit > .jar-p-flame, .is-lit > .jar-p-glow, .jar-p-oil i, .jar-p-oil i::after { animation: none; }
+  .jar-p-oil i { transition: none; }
 }
 @media (max-width: 640px) {
   .jar-hero { grid-template-columns: 1fr; }
   .jar-art .jar-svg { max-width: 210px; margin: 0 auto; }
+}
+/* Stewards only: preview the jar at any fill level (js/support.js stewardPreview) */
+.jar-steward {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.jar-steward summary { cursor: pointer; font-weight: 600; }
+.jar-steward-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0; }
+.jar-steward-row input { flex: 1; min-width: 160px; accent-color: var(--accent-color); }
+.jar-steward-amount { min-width: 9em; color: var(--text-main); }
+.jar-steward button {
+  padding: 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
 }
