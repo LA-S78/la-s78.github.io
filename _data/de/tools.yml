@@ -2666,28 +2666,34 @@ activity:
       title: Halte die Laterne an
       sub: WLOs Leuchtfeuer und Sticker-Album
 support:
-  title: Sorge für Beleuchtung
-  intro: LA-S78 ist kostenlos und werbefrei, verursacht aber jeden Monat laufende Kosten. Wenn du helfen möchtest, füllt ein Trinkgeld die Laterne unten. Sobald der Monat gedeckt ist, schließt sich das Glas bis zum nächsten Mal.
-  gift: Trinkgelder sind freiwillige Gaben. Es wird nichts verkauft, und Spenden schalten nichts frei.
-  loading: Überprüfe die Laterne...
-  failed: Die Laterne konnte gerade nicht überprüft werden. Trinkgelder funktionieren trotzdem.
+  title: Halte das Licht am Brennen
+  intro: LA-S78 ist kostenlos und werbefrei, aber der Betrieb kostet jeden Monat ein wenig. Wenn du helfen möchtest, füllt ein Trinkgeld die Lampe unten. Sobald der Monat gedeckt ist, schließt sich das Glas bis zum nächsten.
+  gift: Trinkgelder sind freiwillige Spenden. Es wird nichts verkauft und eine Spende schaltet nichts frei.
+  loading: Überprüfe die Lampe…
+  failed: Die Lampe konnte gerade nicht überprüft werden. Trinkgelder funktionieren trotzdem.
   of_goal: von {goal} diesen Monat
   month: "{month} · beginnt wieder am 1."
   carried: "{amount} aus dem letzten Monat übertragen"
   surplus: "{amount} sind bereits in den nächsten Monat übertragen. Vielen Dank!"
   tier_bot: Der Discord-Bot
   tier_bot_why: Claude übersetzt Nachrichten in Discord
-  tier_site: Die Webseite
-  tier_site_why: Die Domain, das Hosting und der Store des Spiels
+  tier_site: Die Website
+  tier_site_why: Die Domain, das Hosting und der Shop des Spiels
   tier_dev: Entwicklung
   tier_dev_why: Die KI-Tools, die zum Erstellen der Seite und des Spiels verwendet werden
   tier_progress: "{got} von {need}"
   tier_done: Gedeckt
   tip: Ein Trinkgeld auf Ko-fi hinterlassen ↗
   tip_soon: Trinkgelder bald möglich
-  note: Öffnet Ko-fi in einem neuen Tab. Nichts von Ko-fi läuft auf dieser Seite, und die Seite speichert nur den Betrag, niemals deinen Namen, deine E-Mail oder deine Nachricht.
-  full: "🏮 Die Laterne ist voll. Danke!"
-  full_note: Dieser Monat ist abgedeckt, daher ist das Glas geschlossen. Es öffnet wieder am 1.
-  aria: 'Das Öl der Laterne: {pct}% des monatlichen Ziels'
-  strip_title: "🏮 Sorge für Beleuchtung"
+  note: Öffnet Ko-fi in einem neuen Tab. Nichts von Ko-fi wird auf dieser Website ausgeführt, und die Seite speichert nur den Betrag, niemals deinen Namen, deine E-Mail-Adresse oder deine Nachricht.
+  full: "🏮 Die Lampe ist voll. Vielen Dank!"
+  full_note: Dieser Monat ist gedeckt, also ist das Glas geschlossen. Es öffnet sich wieder am 1.
+  aria: 'Das Öl der Lampe: {pct}% des Ziels dieses Monats'
+  strip_title: "🏮 Halte das Licht am Brennen"
+  steward_title: "🛠 Steward-Vorschau"
+  steward_note: 'Nur Stewards sehen dies. Es ändert diese Seite nur in deinem Browser: Nichts wird gespeichert und alle anderen sehen weiterhin das echte Gesamtergebnis.'
+  steward_empty: Leer
+  steward_surplus: Über dem Ziel
+  steward_real: Diesen Monat
+  steward_now: "{amount} (diesen Monat)"
   strip_link: Unterstützen →

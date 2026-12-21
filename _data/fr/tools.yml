@@ -2666,28 +2666,34 @@ activity:
       title: Garder la lanterne allumée
       sub: La balise WLO et l'album d'autocollants
 support:
-  title: Gardez les lumières allumées
+  title: Maintenez la lumière allumée
   intro: LA-S78 est gratuit et sans publicité, mais son fonctionnement coûte un peu chaque mois. Si vous souhaitez aider, un pourboire remplit la lanterne ci-dessous. Une fois le mois couvert, le pot se ferme jusqu'au suivant.
-  gift: Les pourboires sont des dons volontaires. Rien n'est vendu et donner ne débloque rien.
+  gift: Les pourboires sont des dons volontaires. Rien n'est vendu et faire un don ne débloque rien.
   loading: Vérification de la lanterne…
-  failed: La lanterne n'a pas pu être vérifiée pour le moment. Les pourboires fonctionnent toujours.
+  failed: Impossible de vérifier la lanterne pour le moment. Les pourboires fonctionnent toujours.
   of_goal: sur {goal} ce mois-ci
-  month: "{month} · redémarre le 1er"
+  month: "{month} · recommence le 1er"
   carried: "{amount} reporté du mois dernier"
   surplus: "{amount} est déjà reporté sur le mois prochain. Merci !"
   tier_bot: Le bot Discord
-  tier_bot_why: Claude traduisant les messages dans Discord
+  tier_bot_why: Claude traduit les messages sur Discord
   tier_site: Le site web
-  tier_site_why: Le nom de domaine, l'hébergement et la boutique du jeu
+  tier_site_why: Le domaine, l'hébergement et la boutique du jeu
   tier_dev: Développement
-  tier_dev_why: Les outils d'IA utilisés pour construire le site et le jeu
+  tier_dev_why: Les outils IA utilisés pour créer le site et le jeu
   tier_progress: "{got} sur {need}"
   tier_done: Couvert
   tip: Laisser un pourboire sur Ko-fi ↗
-  tip_soon: Ouverture prochaine des pourboires
-  note: Ouvre Ko-fi dans un nouvel onglet. Rien de Ko-fi ne s'exécute sur ce site, et le site ne conserve que le montant, jamais votre nom, votre e-mail ou votre message.
+  tip_soon: Ouverture des pourboires bientôt
+  note: Ouvre Ko-fi dans un nouvel onglet. Rien de Ko-fi ne s'exécute sur ce site, et le site ne conserve que le montant, jamais votre nom, email ou message.
   full: "🏮 La lanterne est pleine. Merci !"
-  full_note: Ce mois est couvert, donc le pot est fermé. Il rouvrira le 1er.
+  full_note: Ce mois-ci est couvert, donc le pot est fermé. Il rouvrira le 1er.
   aria: 'Huile de la lanterne : {pct}% de l''objectif de ce mois-ci'
-  strip_title: "🏮 Gardez les lumières allumées"
+  strip_title: "🏮 Maintenez la lumière allumée"
+  steward_title: "🛠 Aperçu de l'intendant"
+  steward_note: 'Seuls les intendants voient ceci. Cela modifie cette page uniquement dans votre navigateur : rien n''est enregistré et tous les autres voient toujours le total réel.'
+  steward_empty: Vide
+  steward_surplus: Au-delà de l'objectif
+  steward_real: Ce mois-ci
+  steward_now: "{amount} (ce mois-ci)"
   strip_link: Soutenir →
