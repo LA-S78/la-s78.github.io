@@ -65,6 +65,7 @@ import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture } from './_lantern_eventpic.js';
 import { BURN_SHOW_MS, burnPicture } from './_lantern_burnpic.js';
+import { MERGE_SHOW_MS, mergePicture, mergeTone } from './_lantern_mergepic.js';
 import {
   claimNotice,
   discordTime,
@@ -1319,8 +1320,8 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
     levelLine(out.xpTotal, out.xp),
     ...earnedLines(out.achieved),
   ].join('\n');
-  return updateWith(ctx, {
-    content: next.content,
+  const done = (choice) => ({
+    content: choice.content,
     embeds: [
       stickerCard({
         site,
@@ -1330,9 +1331,45 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
         text,
       }),
     ],
-    components: next.components,
+    components: choice.components,
+  });
+  // The merge animated (no buttons meanwhile), then the new sticker's card and the menus
+  const { application_id: app, token } = ctx.interaction || {};
+  const waitUntil = app && token && site ? getWaitUntil() : null;
+  const drawn = STICKERS.find((s) => s.id === out.sticker.id)?.image !== false;
+  const pic =
+    waitUntil &&
+    drawn &&
+    mergePicture({ tone: mergeTone(out.rarity, out.shiny), made: out.sticker.id, used: out.used });
+  if (!pic) return updateWith(ctx, done(next));
+  waitUntil(
+    (async () => {
+      await new Promise((r) => setTimeout(r, mergeShowMs()));
+      try {
+        // The menus as they are now; as they were at the merge if they can't be read
+        const fresh = await Promise.all([readPlayer(uid), currentStickers()])
+          .then((now) => rerollChoice(...now))
+          .catch(() => next);
+        const r = await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(done(fresh)),
+        });
+        if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
+      } catch (err) {
+        console.error('Lantern merge message not restored:', err);
+      }
+    })(),
+  );
+  return updateWith(ctx, {
+    content: text,
+    components: [],
+    embeds: [{ color: 0x8b5cf6, image: { url: `${site}${pic}` } }],
   });
 }
+
+/** How long the merge shows (LANTERN_MERGE_SHOW_MS shortens it in tests). */
+const mergeShowMs = () => Number(process.env.LANTERN_MERGE_SHOW_MS) || MERGE_SHOW_MS;
 
 /** 🔥 Burn: the copy burned for coins, and the spares' choice again under it. */
 async function doBurn(ctx, { uid, name, id, shiny, site }) {

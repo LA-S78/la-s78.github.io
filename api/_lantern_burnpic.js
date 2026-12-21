@@ -8,7 +8,7 @@
 // see-through edges, so it sits on Discord's light and dark themes alike (Discord already
 // plays the event pictures' animated WebP). One picture a sticker (the picture Discord shows
 // everywhere, Shiny or not), drawn the first time it's asked for, kept in the Blob store
-// (lantern-pics/burn.…) and served as /lantern-pic/burn.v2.<id>.webp through the same rewrite
+// (lantern-pics/burn.…) and served as /lantern-pic/burn.v3.<id>.webp through the same rewrite
 // as the event pictures (api/_lantern_eventpic.js); change VERSION when the drawing changes.
 
 // sharp is loaded with the first picture, not when the function starts (owner, 2026-12-19,
@@ -19,7 +19,7 @@ import { get, put } from './_blob.js';
 import { blobToken, fetchPicture, kept, mux } from './_lantern_eventpic.js';
 import { STICKERS } from './_lantern_stickers.js';
 
-export const VERSION = 'v2';
+export const VERSION = 'v3';
 const LIVE = 'https://la-s78.app';
 const SIDE = 240; // the sticker fits in 240 × 240
 const PAD = 16; // room at the sides, and (TOP) above for the embers
@@ -32,7 +32,7 @@ const FRAME_MS = 90;
  */
 export const BURN_SHOW_MS = 8000;
 
-/** The picture's path for a sticker, e.g. /lantern-pic/burn.v2.rin.webp */
+/** The picture's path for a sticker, e.g. /lantern-pic/burn.v3.rin.webp */
 export const burnPicture = (id) => `/lantern-pic/burn.${VERSION}.${id}.webp`;
 
 const NAME = new RegExp(`^burn\\.${VERSION}\\.([a-z0-9]{2,24})\\.webp$`);
@@ -192,11 +192,11 @@ export async function drawBurn(picture, { seed } = {}) {
       h: height,
       delay: i === 0 ? 300 : i === last ? 60000 : FRAME_MS,
     })),
-    { width, height, delay: FRAME_MS },
+    { width, height, delay: FRAME_MS, loops: 1 },
   );
 }
 
-/** ?lantern_pic=burn.v2.rin.webp → the picture, kept or made now. */
+/** ?lantern_pic=burn.v3.rin.webp → the picture, kept or made now. */
 export async function serveBurnPic(file, { site = LIVE, fetchImpl = fetch } = {}) {
   const id = NAME.exec(file)?.[1];
   const sticker = id && STICKERS.find((s) => s.id === id && s.image !== false);
