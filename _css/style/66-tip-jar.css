@@ -1,0 +1,108 @@
+/* The tip jar (support.html, js/support.js) and its strip on the Home page
+   (_includes/tip_strip.html). The oil is the theme's accent colour. */
+.jar-page {
+  --jar-oil: var(--accent-color);
+  --jar-flame: #ffb347;
+}
+#tip-strip {
+  --jar-oil: var(--accent-color);
+}
+.jar-hero {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 14px;
+}
+.jar-svg { width: 100%; height: auto; display: block; }
+.jar-glass { fill: none; stroke: var(--border-color); stroke-width: 4; }
+.jar-empty { fill: color-mix(in srgb, var(--text-main) 6%, transparent); }
+.jar-oil { fill: var(--jar-oil); opacity: 0.9; }
+.jar-oil-shine { fill: color-mix(in srgb, var(--jar-oil) 55%, white); opacity: 0.55; }
+.jar-gleam { fill: none; stroke: #fff; stroke-opacity: 0.28; stroke-width: 5; stroke-linecap: round; }
+.jar-handle { fill: none; stroke: var(--border-color); stroke-width: 4; stroke-linecap: round; }
+.jar-cap { fill: var(--card-bg-solid); stroke: var(--border-color); stroke-width: 3; }
+.jar-wick { fill: var(--text-muted); }
+.jar-flame { fill: var(--text-muted); opacity: 0.35; }
+.is-lit .jar-flame {
+  fill: var(--jar-flame);
+  opacity: 1;
+  transform-origin: 110px 82px;
+  animation: jar-flick 2.4s ease-in-out infinite;
+}
+.jar-glow { opacity: 0; }
+.is-lit .jar-glow { opacity: 1; }
+@keyframes jar-flick {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  40% { transform: scale(1.06, 0.96) rotate(2deg); }
+  70% { transform: scale(0.95, 1.05) rotate(-2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-lit .jar-flame { animation: none; }
+}
+.jar-tick { stroke: var(--text-main); stroke-width: 2; stroke-dasharray: 3 3; }
+.jar-tick-label { fill: var(--text-main); font: 600 13px system-ui, sans-serif; }
+.jar-status { color: var(--text-muted); }
+.jar-total { font-family: var(--font-headers); font-size: 1.9rem; margin: 0 0 2px; }
+.jar-total small { font-size: 1rem; color: var(--text-muted); font-family: inherit; }
+.jar-sub { margin: 0 0 6px; color: var(--text-muted); }
+.jar-tiers { list-style: none; margin: 10px 0 16px; padding: 0; display: grid; gap: 12px; }
+.jar-tier-head { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; }
+.jar-tier-head span:last-child { color: var(--text-muted); font-weight: 400; white-space: nowrap; }
+.jar-bar {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+  overflow: hidden;
+  margin-top: 5px;
+}
+.jar-bar i { display: block; height: 100%; width: 0; background: var(--jar-oil); border-radius: 6px; }
+.jar-tier small { color: var(--text-muted); }
+main a.jar-tip {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-color);
+  color: var(--card-bg-solid);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--accent-color) 35%, transparent);
+}
+main a.jar-tip:hover { filter: brightness(1.1); }
+main a.jar-strip { border-bottom: 1px solid var(--border-color); }
+.jar-note { font-size: 0.82rem; color: var(--text-muted); margin: 10px 0 0; }
+.jar-full {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-weight: 600;
+  margin: 0;
+}
+.jar-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 18px 0;
+  color: var(--text-main);
+  text-decoration: none;
+}
+.jar-strip[hidden] { display: none; }
+.jar-strip .jar-bar { flex: 1; min-width: 120px; margin: 0; }
+.jar-strip-sum { color: var(--text-muted); }
+.jar-strip-link { font-weight: 600; white-space: nowrap; color: var(--accent-color); }
+@media (max-width: 640px) {
+  .jar-hero { grid-template-columns: 1fr; }
+  .jar-art .jar-svg { max-width: 210px; margin: 0 auto; }
+}

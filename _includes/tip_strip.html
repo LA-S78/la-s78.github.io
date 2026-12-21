@@ -1,0 +1,13 @@
+{% comment %}
+  The tip jar's strip on the Home page (support.html has the lantern). Shown only once the
+  Ko-fi page is set (kofi_page in _config.yml); js/support.js fills the bar.
+{% endcomment %}
+{% if site.kofi_page != "" %}
+<a class="jar-strip" id="tip-strip" href="/{{ site.active_lang }}/support.html" data-turbo-frame="main-content" hidden>
+  <span>{{ "support.strip_title" | t }}</span>
+  <span class="jar-bar"><i></i></span>
+  <span class="jar-strip-sum"></span>
+  <span class="jar-strip-link">{{ "support.strip_link" | t }}</span>
+</a>
+<script src="/js/support.js"></script>
+{% endif %}

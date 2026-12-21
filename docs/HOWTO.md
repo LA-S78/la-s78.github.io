@@ -775,6 +775,29 @@ Discord or a chat).
 
 If the key is ever shared by mistake, delete it in the Console and make a new one.
 
+## Open the tip jar (once)
+
+The Support page (`/en/support.html`) has a lantern that fills with this month's tips on
+Ko-fi: £5 the Discord bot, £20 the website, £40 development (£65 in all; `TIERS` in
+`api/_tip_jar.js`). A surplus carries into the next month. Until step 1 is done the page says
+"Tips open soon" and the Home page shows no tip strip.
+
+1. In `_config.yml`, set `kofi_page` to the name in your Ko-fi address (`ko-fi.com/<name>`),
+   or ask Claude to. The page's button and the Home page's strip appear on the next build.
+2. On Ko-fi: **Settings → API** (More → API). Set the **Webhook URL** to
+   `https://la-s78.app/api/proposal?kofi=1` and copy the **Verification Token** (a secret: never
+   in GitHub, Discord or a chat).
+3. In Vercel → the project → **Settings → Environment Variables**, add
+   `KOFI_VERIFICATION_TOKEN` with that token, marked **Sensitive**, for **Production**.
+   Optional: `KOFI_CURRENCY` (default `GBP`; tips in any other currency aren't counted).
+   Redeploy the live site.
+4. Try it: Ko-fi's API page has **Send Single Donation Test**. The lantern shows it within a
+   minute. A test tip counts like a real one, so tell Claude afterwards to take it off.
+
+Only the amount is kept, never a tipper's name, email or message. Ko-fi's one-off tips and
+monthly memberships count; shop orders and commissions don't. If the token is ever shared,
+use Ko-fi's button to make a new one and change it in Vercel.
+
 ## Stay within the free limits
 
 The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):

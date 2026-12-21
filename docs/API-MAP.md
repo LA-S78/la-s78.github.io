@@ -47,6 +47,7 @@ Each endpoint's own header comment lists what it hosts too.
 | A person's Appearance on every device | `/api/dashboard?me=appearance`, `save-my-appearance` | `_appearance.js` (browser: `js/appearance-sync.js`) |
 | Alliance pictures | `/api/proposal` | `_alliance_images.js`, `_images_ids.js` |
 | Players' frames and portraits | `/api/proposal` (`/game-art/…`) | `_game_art.js`, `_frames.js` |
+| The tip jar (Support page, Ko-fi) | `/api/proposal` (`?tip_jar=1` the total, `POST ?kofi=1` Ko-fi's webhook) | `_tip_jar.js` |
 | Lantern event pictures (Discord) | `/api/proposal` (`/lantern-pic/…`) | `_lantern_eventpic.js`, `_lantern_burnpic.js` (burn animations) |
 | New stickers (Steward Tools) | `/api/proposal` (`?new_sticker=`, `type: lantern_sticker*`) | `_lantern_new.js` (also edits of stickers in the game and undos: `edit: <id>`, `type: lantern_sticker_undo`; a sent one's details changed: `type: lantern_sticker_meta`; Claude's optional check before sending: `type: lantern_sticker_check`, `_sticker_review.js`); `_scripts/add_stickers.py` |
 | Proposals and their review | `/api/proposal`, buttons in Discord | `_bot_proposals.js`, `_accept_proposal.js` |

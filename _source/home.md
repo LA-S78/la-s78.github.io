@@ -4,6 +4,7 @@ layout: default
 page_key: "home"
 subtitle: Survival Compendium
 active_nav: home
+strings: [support]
 ---
 
 {% include structure/search.html search_type="home" %}
@@ -13,6 +14,8 @@ active_nav: home
   {{ section.content }}
 </section>
 {% endfor %}
+
+{% include tip_strip.html %}
 
 {% include credits.html %}
 
