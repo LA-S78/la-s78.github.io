@@ -41,8 +41,9 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
-//   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, and
-//                                        never on the live site (api/_lantern.js testChange)
+//   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, only
+//                                        while LANTERN_STEWARD_TOOLS is 'on'; on the live site
+//                                        only rounds, events and wipes (api/_lantern.js testMode)
 //
 // Whoever plays first each day also has the albums copied to the Gist (after the answer).
 //
@@ -52,7 +53,15 @@
 // page and Discord share one album and one XP (and everyone shares the beacon's cooldown). After a stoke or claim, the
 // game's message in Discord is brought up to date too (after the answer where Vercel allows).
 
-import { chipIn, dry, kindling, search, shield, testEvent } from './_lantern_events.js';
+import {
+  chipIn,
+  dry,
+  kindling,
+  search,
+  shield,
+  stewardEvent,
+  testEvent,
+} from './_lantern_events.js';
 import { claimNotice, eventNotice, pageTime, stokeNotice, waitNotice } from './_lantern_notice.js';
 import {
   beaconView,
@@ -77,7 +86,8 @@ import {
   followDrop,
   readDropHold,
   saveDropHold,
-  testAllowed,
+  testMode,
+  LIVE_TESTS,
   testChange,
   xpPlace,
   readTheme,
@@ -135,6 +145,7 @@ const shopView = (given, goal, me, now) => ({
 });
 import { getWaitUntil } from './_after_response.js';
 import {
+  bumpPost,
   moveForRound,
   refreshPost,
   roundOver,
@@ -302,7 +313,7 @@ async function view(
     push: Boolean(pushConfig()),
     // Phone alerts (api/_lantern_alerts.js): the key a device subscribes with (null: off)
     devicePush: vapidConfig()?.publicKey || null,
-    ...(test ? { test: true } : {}),
+    ...(test ? { test } : {}),
   };
 }
 
@@ -348,7 +359,7 @@ export async function lanternPage(req, res, { session, steward }) {
   }
   const uid = session.uid;
   const name = String(session.name || '').slice(0, 60) || 'Someone';
-  const test = Boolean(steward) && testAllowed();
+  const test = testMode(Boolean(steward));
   const answer = async (extra = {}, place = false) =>
     res.status(200).json({ ...extra, ...(await view(uid, { test, place, name, steward })) });
   // The engagement tracker (api/_lantern_engage.js): the website or the Activity, as the page
@@ -646,8 +657,13 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: { theme: mode } });
     }
     if (action === 'lantern-test') {
-      if (!test) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      if (!test)
+        return res.status(403).json({
+          error: say(steward ? 'api_lantern.steward_tools_off' : 'api_lantern.test_denied'),
+        });
       const what = String(req.body?.what || '');
+      if (test === 'live' && !LIVE_TESTS.includes(what))
+        return res.status(403).json({ error: say('api_lantern.test_denied') });
       if (what === 'sparks') {
         // A spark round now (no dice, no gap), in the message if it's posted, else on the
         // page alone; never two at once, and only where Vercel lets it run after the answer
@@ -666,7 +682,18 @@ export async function lanternPage(req, res, { session, steward }) {
         if (round) waitUntil(runRound(round, { restore: () => roundOver(site) }));
         return answer({ result: { test: what, started: Boolean(round) } });
       }
-      const out = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what)
+      const isEvent = ['gale', 'thief', 'caravan', 'damp', 'end'].includes(what);
+      if (isEvent && test === 'live') {
+        // The live site: as Discord's Steward event (no dice; the message moves down)
+        const { result } = await stewardEvent(what);
+        const site = siteOf(req);
+        const waitUntil = getWaitUntil();
+        const after = result === 'started' ? bumpPost(site) : refreshPost(site);
+        if (waitUntil) waitUntil(after.catch(() => null));
+        else await after.catch(() => null);
+        return answer({ result: { test: what, event: result } }, true);
+      }
+      const out = isEvent
         ? ((await testEvent(what)) && {}) || {}
         : await testChange(what, { value: req.body?.value, uid });
       await refreshDiscord(req);

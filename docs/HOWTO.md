@@ -532,15 +532,23 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
    game's channel (Stewards anywhere), like the album.
    (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
-4. To start again (after live tests, or when the numbers change), a Steward uses the **Test
+4. **The game's Steward tools are off** (since 21 December 2026, while the game is being
+   tested): spark rounds, events and wipes, from Discord or the page's Test panel, refuse with
+   "turned off" on every site. The **Theme menu** is not one of them and always works. To turn
+   them on: in Vercel → the project → **Settings → Environment Variables**, add
+   `LANTERN_STEWARD_TOOLS` = `on` (Production for the live site, Preview for the test site),
+   then redeploy. Delete it (and redeploy) to turn them off again. With them on, the live
+   site's Test panel shows only rounds, events and wipes; the test site's shows everything.
+   To start again (after live tests, or when the numbers change), a Steward uses the **Test
    panel** in the Fire tab of `/lantern.html` (the four wipes there): **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
    None of these can be undone.
-   **`/fire`'s Steward actions are turned off** (since 21 December 2026: the theme, a spark
-   round, the events and the wipes; the Test panel and the Theme menu do the same on the page).
-   To turn one back on, delete its `"disabled": true` line in `.github/discord.json` (under
-   `wlo` → `fire` → `action`) and merge: Discord's menu updates by itself.
+   **`/fire`'s Steward actions are also hidden from Discord's menu** (the theme, a spark
+   round, the events and the wipes; the page does the same). To show one again, delete its
+   `"disabled": true` line in `.github/discord.json` (under `wlo` → `fire` → `action`) and
+   merge: Discord's menu updates by itself. A shown action still needs `LANTERN_STEWARD_TOOLS`
+   (all but the theme).
 5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
@@ -558,7 +566,7 @@ that device. In the album, **Duplicates** shows only the stickers with a spare c
 or burn.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes). The
+Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 

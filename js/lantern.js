@@ -39,6 +39,8 @@ const API = '/api/dashboard';
 // with it (the news brings stokes, drops and rounds as they happen: the check only catches
 // anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
 // player is back (owner, 2026-12-17: the free store's monthly commands)
+// The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
+const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
 const CHECK_MS = 30 * 1000;
 const CHECK_LIVE_MS = 5 * 60 * 1000;
 const IDLE_MS = 30 * 60 * 1000;
@@ -291,6 +293,9 @@ function draw() {
   drawShop();
   drawAlbum();
   $('ln-test').hidden = !d.test;
+  // On the live site (Steward tools turned on) only rounds, events and wipes
+  for (const b of $('ln-test').querySelectorAll('[data-test]'))
+    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
   drawTabs();
   tick();
 }
