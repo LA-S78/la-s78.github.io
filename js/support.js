@@ -108,11 +108,11 @@
   }
 
   /** The painted lantern, or the drawn one if a picture can't load. */
-  function drawLantern(art, pct, ticks, lit) {
+  function drawLantern(art, pct, ticks, lit, rise = true) {
     art.innerHTML = painted(pct, ticks, lit);
     // The oil rises from empty to the month's level once the page shows it
     const paint = art.querySelector('.jar-paint');
-    if (paint && pct > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (rise && paint && pct > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       paint.classList.add('is-empty');
       requestAnimationFrame(() => requestAnimationFrame(() => paint.classList.remove('is-empty')));
     }
@@ -174,7 +174,7 @@
       .join('')}</ol>`;
   }
 
-  function drawJar(box, jar) {
+  function drawJar(box, jar, rise = true) {
     const kofi = box.dataset.kofi || '';
     const pct = jar.goal ? Math.min(1, jar.filled / jar.goal) : 0;
     let sum = 0;
@@ -187,6 +187,7 @@
       pct,
       ticks,
       jar.filled > 0 && jar.filled >= lightAt(jar),
+      rise,
     );
     const full = jar.filled >= jar.goal;
     const action = full
@@ -217,6 +218,71 @@ ${action}`;
     strip.hidden = false;
   }
 
+  function isSteward() {
+    try {
+      return (
+        Boolean(localStorage.getItem('auth-session')) &&
+        localStorage.getItem('auth-steward') === 'true'
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /**
+   * Stewards only (owner, 2026-12-21): a folded panel under the jar to see it at any fill level,
+   * as everyone else would. Only this page changes, in this browser: nothing is saved or sent.
+   */
+  function stewardPreview(box, jar) {
+    if (!isSteward() || box.parentNode.querySelector('.jar-steward')) return;
+    const top = jar.goal + 1000; // a little past full, to see a surplus
+    let sum = 0;
+    const stops = [[0, t('steward_empty')]].concat(
+      jar.tiers.map((tier) => {
+        sum += tier.pence;
+        return [sum, money(sum)];
+      }),
+    );
+    const panel = document.createElement('details');
+    panel.className = 'jar-steward';
+    panel.innerHTML = `<summary>${esc(t('steward_title'))}</summary>
+<p class="jar-note">${esc(t('steward_note'))}</p>
+<label class="jar-steward-row"><span class="jar-steward-amount"></span>
+  <input type="range" min="0" max="${top}" step="50" value="${Math.min(top, jar.received ?? jar.filled)}"></label>
+<div class="jar-steward-row">${stops
+      .map(([p, label]) => `<button type="button" data-p="${p}">${esc(label)}</button>`)
+      .join('')}<button type="button" data-p="${top}">${esc(t('steward_surplus'))}</button>
+  <button type="button" data-real="1">${esc(t('steward_real'))}</button></div>`;
+    box.after(panel);
+    const range = panel.querySelector('input');
+    const amount = panel.querySelector('.jar-steward-amount');
+    const show = (pence, real) => {
+      range.value = String(pence);
+      amount.textContent = real ? t('steward_now', { amount: money(pence) }) : money(pence);
+      drawJar(
+        box,
+        real
+          ? jar
+          : {
+              ...jar,
+              filled: Math.min(jar.goal, pence),
+              received: pence,
+              surplus: Math.max(0, pence - jar.goal),
+              carried: 0,
+            },
+        false,
+      );
+    };
+    amount.textContent = t('steward_now', { amount: money(jar.received ?? jar.filled) });
+    range.addEventListener('input', () => show(Number(range.value)));
+    panel.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      if (b.dataset.real) show(jar.received ?? jar.filled, true);
+      else show(Number(b.dataset.p));
+    });
+  }
+
   async function start() {
     const box = document.getElementById('tip-jar');
     const strip = document.getElementById('tip-strip');
@@ -244,6 +310,7 @@ ${action}`;
         box.querySelector('.jar-sub').textContent = t('failed');
       }
     }
+    if (box && ok) stewardPreview(box, jar);
     if (strip && ok) drawStrip(strip, jar);
   }
 

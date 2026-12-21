@@ -295,3 +295,25 @@ main .is-lit > .jar-p-flame { opacity: 1; animation: jar-flick 2.4s ease-in-out 
   .jar-hero { grid-template-columns: 1fr; }
   .jar-art .jar-svg { max-width: 210px; margin: 0 auto; }
 }
+/* Stewards only: preview the jar at any fill level (js/support.js stewardPreview) */
+.jar-steward {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.jar-steward summary { cursor: pointer; font-weight: 600; }
+.jar-steward-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0; }
+.jar-steward-row input { flex: 1; min-width: 160px; accent-color: var(--accent-color); }
+.jar-steward-amount { min-width: 9em; color: var(--text-main); }
+.jar-steward button {
+  padding: 4px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  cursor: pointer;
+}
