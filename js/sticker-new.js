@@ -32,6 +32,10 @@
   }
   const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
   const MAX_SEND = 3_000_000; // each picture, as the server takes it
+  // A whole request (both pictures, as text): Vercel refuses anything over 4.5 MB before the
+  // server sees it, and the page could only say "Something went wrong" (owner, 2026-12-21)
+  const MAX_BODY = 4_000_000;
+  const SEND_SIDE = 960; // the sticker as sent: the server fits it in 480, so twice that is plenty
 
   /** An id from a name, as the server makes it. */
   const idOf = (name) =>
@@ -178,6 +182,28 @@
     });
   /** Roughly how many bytes a data: URL's picture is. */
   const bytesOf = (url) => Math.round(((url.length - url.indexOf(',') - 1) * 3) / 4);
+
+  /** A picture drawn again, its longest side at most `side`, as webp (png where unsupported). */
+  function smaller(img, side, quality) {
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    const s = Math.min(1, side / Math.max(w, h));
+    const c = canvasOf(Math.round(w * s), Math.round(h * s));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/webp', quality);
+    return url.startsWith('data:image/webp') ? url : c.toDataURL('image/png');
+  }
+
+  /** The made sticker as sent: lossless, its longest side at most SEND_SIDE. */
+  function stickerData(canvas) {
+    const s = Math.min(1, SEND_SIDE / Math.max(canvas.width, canvas.height));
+    if (s === 1) return canvas.toDataURL('image/png');
+    const c = canvasOf(Math.round(canvas.width * s), Math.round(canvas.height * s));
+    const g = c.getContext('2d');
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(canvas, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
 
   // --- The card ---------------------------------------------------------------------------
 
@@ -499,30 +525,34 @@
         body: JSON.stringify(body),
       });
       const json = await res.json().catch(() => ({}));
+      // Vercel's own answer to a request that is too large (not our JSON)
+      if (res.status === 413 && !json.error) json.error = 'too_big';
       return { ok: res.ok, json };
     }
     // (`change`: an edit or undo, where "taken" means one of the sticker's is waiting)
     const errorText = (code, change = false) =>
       change && code === 'taken'
         ? L('error_edit_waiting')
-        : [
-              'pending',
-              'not_edited',
-              'name',
-              'id',
-              'taken',
-              'player',
-              'alliance',
-              'server',
-              'pid',
-              'picture',
-              'opaque',
-              'gone',
-              'stewards_only',
-              'login',
-            ].includes(code)
-          ? L(code === 'player' ? 'error_player_or_id' : `error_${code}`)
-          : L('error_failed');
+        : code === 'too_big'
+          ? L('too_big')
+          : [
+                'pending',
+                'not_edited',
+                'name',
+                'id',
+                'taken',
+                'player',
+                'alliance',
+                'server',
+                'pid',
+                'picture',
+                'opaque',
+                'gone',
+                'stewards_only',
+                'login',
+              ].includes(code)
+            ? L(code === 'player' ? 'error_player_or_id' : `error_${code}`)
+            : L('error_failed');
 
     $('sn-ai').addEventListener('change', () => {
       if (!$('sn-ai').checked) clearReview();
@@ -535,13 +565,13 @@
       ready();
       try {
         if ($('sn-ai').checked) {
-          const picture = state.made.canvas.toDataURL('image/png');
+          const picture = stickerData(state.made.canvas);
           if (state.reviewed !== picture && !(await review(picture))) return;
         }
         say(L('sending'));
         if (state.edit) {
           const { id, name } = state.edit;
-          const sticker = state.made.canvas.toDataURL('image/png');
+          const sticker = stickerData(state.made.canvas);
           if (bytesOf(sticker) > MAX_SEND) {
             say(L('too_big'), 'bad');
             return;
@@ -559,20 +589,21 @@
           await load();
           return;
         }
-        // The raw as it was sent (a large one: made smaller here; the server re-saves it)
+        // The raw as it was sent; made smaller here when the two pictures together would be too
+        // large to send (the server re-saves it at 1600 at most anyway)
+        const sticker = stickerData(state.made.canvas);
+        const room = MAX_BODY - sticker.length - 4000;
         let raw = await dataUrlOf(state.file);
-        if (bytesOf(raw) > MAX_SEND) {
-          const s = Math.min(1, 1600 / Math.max(state.img.naturalWidth, state.img.naturalHeight));
-          const c = canvasOf(
-            Math.round(state.img.naturalWidth * s),
-            Math.round(state.img.naturalHeight * s),
-          );
-          c.getContext('2d').drawImage(state.img, 0, 0, c.width, c.height);
-          raw = c.toDataURL('image/webp', 0.92);
-          if (!raw.startsWith('data:image/webp')) raw = c.toDataURL('image/png');
+        for (const [side, quality] of [
+          [1600, 0.92],
+          [1600, 0.8],
+          [1200, 0.8],
+          [900, 0.75],
+        ]) {
+          if (bytesOf(raw) <= MAX_SEND && raw.length <= room) break;
+          raw = smaller(state.img, side, quality);
         }
-        const sticker = state.made.canvas.toDataURL('image/png');
-        if (bytesOf(raw) > MAX_SEND || bytesOf(sticker) > MAX_SEND) {
+        if (bytesOf(raw) > MAX_SEND || bytesOf(sticker) > MAX_SEND || raw.length > room) {
           say(L('too_big'), 'bad');
           return;
         }
