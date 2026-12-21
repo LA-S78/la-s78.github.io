@@ -680,47 +680,58 @@
             },
             {
               "name": "🎨 Change the theme (Stewards)",
-              "value": "theme"
+              "value": "theme",
+              "disabled": true
             },
             {
               "name": "✨ Start a spark round now (Stewards)",
-              "value": "sparks"
+              "value": "sparks",
+              "disabled": true
             },
             {
               "name": "🌬️ Start a gale now (Stewards)",
-              "value": "event-gale"
+              "value": "event-gale",
+              "disabled": true
             },
             {
               "name": "🦝 Send an oil thief now (Stewards)",
-              "value": "event-thief"
+              "value": "event-thief",
+              "disabled": true
             },
             {
               "name": "🐪 Bring a supply caravan now (Stewards)",
-              "value": "event-caravan"
+              "value": "event-caravan",
+              "disabled": true
             },
             {
               "name": "🌧️ Make the wood damp now (Stewards)",
-              "value": "event-damp"
+              "value": "event-damp",
+              "disabled": true
             },
             {
               "name": "⏹️ End the running event now (Stewards)",
-              "value": "event-end"
+              "value": "event-end",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe the beacon: back to level 1 (Stewards)",
-              "value": "wipe-beacon"
+              "value": "wipe-beacon",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe everyone's levels and XP (Stewards)",
-              "value": "wipe-xp"
+              "value": "wipe-xp",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe everyone's stickers (Stewards)",
-              "value": "wipe-stickers"
+              "value": "wipe-stickers",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe the game and start again (Stewards)",
-              "value": "wipe"
+              "value": "wipe",
+              "disabled": true
             }
           ]
         }
