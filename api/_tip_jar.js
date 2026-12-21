@@ -4,8 +4,8 @@
 // (POST /api/proposal?kofi=1); we check Ko-fi's verification token and add ONLY the amount
 // to that month's total. Never the tipper's name, email or message (owner's privacy rule).
 //
-// Tiers, in order (owner, 2026-12-21): £5 the Discord bot, £20 the website, £40 development
-// (AI tools); the lantern is full at their sum. A surplus carries over (owner): what is over
+// Tiers, in order (owner, 2026-12-21): £5 the Discord bot, £20 the website, £20 development
+// (AI tools; was £40 until the owner lowered it, 2026-12-21); the lantern is full at their sum. A surplus carries over (owner): what is over
 // the goal in one month starts the next month's lantern.
 //
 // Store (Upstash, store() in _map_session.js), prefix tj:<live|dev|local>:
@@ -20,7 +20,7 @@ import { store } from './_map_session.js';
 export const TIERS = [
   { key: 'bot', pence: 500 },
   { key: 'site', pence: 2000 },
-  { key: 'dev', pence: 4000 },
+  { key: 'dev', pence: 2000 },
 ];
 export const GOAL = TIERS.reduce((sum, t) => sum + t.pence, 0);
 // Ko-fi's payment kinds counted as tips (a one-off tip, or a monthly one)
