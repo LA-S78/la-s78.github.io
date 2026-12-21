@@ -4,7 +4,7 @@
 //
 //   - The game's message: the beacon (its picture, oil, level, who stoked last, when it goes
 //     cold) with Stoke, Claim (while a sticker waits) and My album. Posted with /fire in
-//     its channel; posting again moves it down (the old one is removed) and pins it. When an
+//     its channel; posting again moves it down (the old one is removed). When an
 //     event begins it moves down by itself (bumpPost), unless it's the newest already. It's in
 //     English, as every shared post.
 //   - Each press answers privately (only the presser sees it, in their language): what the
@@ -2556,7 +2556,9 @@ export async function handleLanternCommand(ctx) {
       const post = await readPost();
       if (!post?.message) return sendEphemeralMessage(res, say('bot_lantern.round_no_post'));
       const theme = (await readTheme()).id;
-      const round = waitUntil ? await startRound({ post, site, theme, force: true }) : null;
+      const round = waitUntil
+        ? await startRound({ post, site, theme, force: true, move: () => moveForRound(site) })
+        : null;
       if (!round) return sendEphemeralMessage(res, say('bot_lantern.round_busy'));
       waitUntil(runRound(round, { restore: () => roundOver(site) }));
       return sendEphemeralMessage(res, say('bot_lantern.round_started'));
@@ -2703,7 +2705,12 @@ async function doWipe(ctx, { uid, site, part }) {
 export async function sparksAfterStoke(site) {
   try {
     const [post, theme] = await Promise.all([readPost(), readTheme()]);
-    const round = await startRound({ post, site, theme: theme.id });
+    const round = await startRound({
+      post,
+      site,
+      theme: theme.id,
+      move: () => moveForRound(site),
+    });
     if (round) await runRound(round, { restore: () => roundOver(site) });
   } catch (err) {
     console.error('Spark round:', err.message);
@@ -2728,19 +2735,16 @@ async function doCatch(ctx, { uid, name, customId }) {
   return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
 }
 
-/** Posts the game's message in this channel, removes the old one, pins the new one. */
+/** Posts the game's message in this channel and removes the old one. */
 async function postHere(ctx, site) {
   const out = await postAnew(ctx.interaction.channel_id, site);
   if (!out.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
-  return sendEphemeralMessage(
-    ctx.res,
-    say('bot_lantern.posted', { pinned: out.pinned ? say('bot_lantern.posted_pinned') : '' }),
-  );
+  return sendEphemeralMessage(ctx.res, say('bot_lantern.posted_here'));
 }
 
 /**
- * The game's message posted anew at the bottom of `channel`, the old one removed and the new
- * one pinned. Returns { ok, message, pinned }.
+ * The game's message posted anew at the bottom of `channel`, the old one removed. Returns
+ * { ok, message }.
  */
 async function postAnew(channel, site, env = process.env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
@@ -2762,12 +2766,9 @@ async function postAnew(channel, site, env = process.env) {
       signal: AbortSignal.timeout(3000),
     }).catch(() => null);
   }
-  const pinned = await fetch(`${API}/channels/${channel}/pins/${message}`, {
-    method: 'PUT',
-    headers: auth,
-    signal: AbortSignal.timeout(3000),
-  }).catch(() => null);
-  return { ok: true, message, pinned: Boolean(pinned?.ok) };
+  // Not pinned (owner, 2026-12-21): it comes back down with events and spark rounds, and each
+  // pin left a "pinned a message" notice in the channel
+  return { ok: true, message };
 }
 
 /**
@@ -2778,26 +2779,43 @@ async function postAnew(channel, site, env = process.env) {
  * Returns whether it moved.
  */
 export async function bumpPost(site, env = process.env) {
-  const post = await readPost({ env });
-  if (!post?.channel || !post?.message) return false;
   if (await roundRunning({ env })) return false;
+  const out = await moveDown(site, env);
+  if (!out) return false;
+  if (!out.moved) await refreshPost(site, env); // shown where it is
+  return out.moved;
+}
+
+/**
+ * The game's message moved down to be its channel's newest, unless it is already (or isn't
+ * posted). Returns { moved, post } (post: where it is now), or null when there's no message.
+ */
+async function moveDown(site, env = process.env) {
+  const post = await readPost({ env });
+  if (!post?.channel || !post?.message) return null;
   const channel = await fetch(`${API}/channels/${post.channel}`, {
     headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` },
     signal: AbortSignal.timeout(3000),
   })
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null);
-  if (channel?.last_message_id === post.message) {
-    await refreshPost(site, env);
-    return false;
-  }
+  if (channel?.last_message_id === post.message) return { moved: false, post };
   const out = await postAnew(post.channel, site, env).catch((err) => {
     console.error('Lantern: the message could not be moved:', err.message);
     return { ok: false };
   });
-  if (!out.ok) await refreshPost(site, env); // at least shown where it is
-  return out.ok;
+  return out.ok
+    ? { moved: true, post: { channel: post.channel, message: out.message } }
+    : { moved: false, post };
 }
+
+/**
+ * A spark round is starting (owner, 2026-12-21: "repost the message when they start"): the
+ * game's message moves down first, as for an event, so the channel shows something new and the
+ * round is in sight. Returns where the message is now (moved or not), or null.
+ */
+export const moveForRound = (site, env = process.env) =>
+  moveDown(site, env).then((out) => out?.post || null);
 
 // --- /stickers [user] [hidden] and /fire-stats [hidden] (owner, 2026-12-16) ---
 
