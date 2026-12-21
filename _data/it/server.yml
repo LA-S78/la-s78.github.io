@@ -282,6 +282,16 @@ reminders:
   card_soon: Inizia tra {minutes} min
   card_hour: Inizia tra 1 ora
   card_now: Inizia ora
+bot_translate:
+  footer: Tradotto da {from} a {to} da Claude · solo tu puoi vederlo
+  same: Questo messaggio è già in {language}.
+  empty: "(nessuna risposta ricevuta)"
+  nothing: Non c'è testo nel messaggio da tradurre.
+  not_set_up: La traduzione non è ancora configurata. Un Steward deve aggiungere la chiave.
+  resting: 'La traduzione è in pausa fino al prossimo mese: il budget di questo mese è esaurito.'
+  too_many: Hai tradotto molto oggi. Riprova domani.
+  too_long: Il messaggio è troppo lungo per essere tradotto qui.
+  failed: La traduzione non ha funzionato questa volta. Riprova tra un momento.
 bot_common:
   off_week: Settimana di pausa
   kw_week: Settimana Guerra tra Regni {n}
@@ -899,74 +909,75 @@ bot_register:
   open_portal: Apri Portale di Registrazione
   busy: "⚠️ Servizio occupato: {reason}. Riprova tra poco."
 bot_commands:
+  translate: Traduci
   calendar: Vedi il Campidoglio e gli eventi di oggi
   calendar_view: 'Cosa mostrare (vuoto: la scheda del Campidoglio)'
-  calendar_view_capitol: "👑 Campidoglio: detentore, reset giornaliero e cosa succede dopo"
-  calendar_view_alliance: "🛡️ Alleanza: eventi di oggi della tua alleanza"
-  calendar_view_kingdom: "🏰 Regno: eventi di oggi a livello di server"
-  calendar_view_garrison: "⚔️ Guarnigione: ordine e tempi dell'evento del Campidoglio"
+  calendar_view_capitol: "👑 Campidoglio: detentore, reset giornaliero e prossimi eventi"
+  calendar_view_alliance: "🛡️ Alleanza: gli eventi della tua alleanza oggi"
+  calendar_view_kingdom: "🏰 Regno: eventi di tutto il server oggi"
+  calendar_view_garrison: "⚔️ Guarnigione: ordine e orari dell'evento del Campidoglio"
   calendar_share: 'Chi vede la risposta (vuoto: solo tu)'
   calendar_share_private: "🔒 Solo io"
   calendar_share_public: "📢 Tutti in questo canale"
-  nominate: Richiedi un link al portale per inviare le candidature per il forziere settimanale
-  nominate_authenticated: Richiedi un link al portale autenticato per inviare le candidature per il forziere settimanale
+  nominate: Richiedi un link al portale per inviare le candidature per i forzieri settimanali
+  nominate_authenticated: Richiedi un link autenticato al portale per inviare le candidature per i forzieri settimanali
   nominate_show: Lascia vuoto per il link di candidatura
   nominate_show_link: "🔗 Ottieni il link di candidatura"
   nominate_show_list: "📋 Mostra la nostra lista attuale"
-  nominate_alliance: 'Steward: agisci per un''altra alleanza (un link di test quando le ricompense sono chiuse)'
-  caravan: 'Rotore Carovana della tua alleanza: vedi, o scegli un giocatore (leader)'
+  nominate_alliance: 'Steward: agisci per un''altra alleanza (un link di prova quando le ricompense sono chiuse)'
+  caravan: 'Rotore Carovane della tua alleanza: vedi, o scegli un giocatore (leader)'
   caravan_action: Lascia vuoto per vedere il rotore
   caravan_show: "👀 Mostra il rotore"
   caravan_pick: "✅ Scegli un giocatore"
   caravan_unpick: "↩️ Annulla una scelta"
-  caravan_player: Il nome in-game del giocatore (per scegliere o annullare)
+  caravan_player: Nome in-game del giocatore (per scegliere o annullare)
   caravan_alliance: 'Steward: tag di un''altra alleanza'
-  rewards: 'Ricompense di questa settimana: stato e il risultato della Guerra tra Regni (Steward)'
-  rewards_action: Lascia vuoto per vedere lo stato delle ricompense settimanali
+  rewards: 'Ricompense di questa settimana: stato e risultato della Guerra tra Regni (Steward)'
+  rewards_action: Lascia vuoto per vedere lo stato delle ricompense di questa settimana
   rewards_won: 'Registra Guerra tra Regni: Vinta (Steward)'
   rewards_lost: 'Registra Guerra tra Regni: Persa (Steward)'
-  rewards_reset: Cancella le candidature di questa settimana (Steward)
-  rewards_reset_overrides: Resetta override e buyout del Campidoglio (Steward)
+  rewards_reset: Pulisci le candidature di questa settimana (Steward)
+  rewards_reset_overrides: Resetta override e acquisti del Campidoglio (Steward)
   rank: Visualizza o gestisci le classifiche NAP dell'alleanza
   rank_set: Aggiorna il rango NAP di un'alleanza (solo Admin)
-  rank_tag: Tag alleanza (es. ABC)
+  rank_tag: Tag dell'alleanza (es. ABC)
   rank_position: Nuova posizione di rango (es. da 1 a 10)
   rank_list: Mostra le classifiche e le posizioni NAP attuali
   sb: Mostra il programma della Battaglia di Sopravvivenza
   sb_long: Mostra il programma della corsa agli armamenti della Battaglia di Sopravvivenza ed eventi attivi
   sb_day: Giorno del ciclo (1-7)
   rules: Mostra le regole del server e del Regno NAP
-  rules_rule: Numero specifico della regola da visualizzare
-  map: Vedi la mappa del territorio in tempo reale
-  map_long: Vedi la mappa del territorio di Last Asylum in tempo reale
+  rules_rule: Numero della regola specifica da visualizzare
+  map: Visualizza la mappa del territorio in tempo reale
+  map_long: Visualizza la mappa del territorio di Last Asylum in tempo reale
   menu: Apri il portale LA-S78 qui su Discord
-  lantern: 'Mantieni il Lampioncino acceso: alimenta il faro di WLO e colleziona adesivi'
+  lantern: 'Mantieni la Lanterna Accesa: alimenta il faro della WLO e colleziona adesivi'
   lantern_action_post: Lascia vuoto per pubblicare il gioco in questo canale
   lantern_album: "📖 Il mio album"
   lantern_profile: "👤 Il mio profilo"
   lantern_shop: "🛒 Il negozio"
   lantern_theme: "🎨 Cambia il tema (Steward)"
-  lantern_wipe_beacon: "🧹 Resetta il faro: torna al livello 1 (Steward)"
-  lantern_wipe_xp: "🧹 Resetta livelli e XP di tutti (Steward)"
-  lantern_wipe_stickers: "🧹 Resetta gli adesivi di tutti (Steward)"
-  lantern_wipe: "🧹 Resetta il gioco e ricomincia (Steward)"
+  lantern_wipe_beacon: "🧹 Pulisci il faro: torna al livello 1 (Steward)"
+  lantern_wipe_xp: "🧹 Pulisci i livelli e l'XP di tutti (Steward)"
+  lantern_wipe_stickers: "🧹 Pulisci gli adesivi di tutti (Steward)"
+  lantern_wipe: "🧹 Pulisci il gioco e ricomincia (Steward)"
   lantern_sparks: "✨ Avvia un round di scintille ora (Steward)"
-  lantern_event_gale: "🌬️ Avvia un vento ora (Steward)"
+  lantern_event_gale: "🌬️ Avvia una burrasca ora (Steward)"
   lantern_event_thief: "🦝 Invia un ladro d'olio ora (Steward)"
   lantern_event_caravan: "🐪 Porta una carovana di rifornimenti ora (Steward)"
-  lantern_event_damp: "🌧️ Rendi la legna umida ora (Steward)"
+  lantern_event_damp: "🌧️ Inumidisci il legno ora (Steward)"
   lantern_event_end: "⏹️ Termina l'evento in corso ora (Steward)"
-  stickers: Guarda un album di adesivi da Mantieni il Lampioncino acceso
+  stickers: Guarda un album di adesivi di Mantieni la Lanterna Accesa
   stickers_user: Di chi è l'album (il tuo se lasciato vuoto)
-  stickers_hidden: Solo tu lo vedi (attivo a meno che non lo disattivi)
-  fire_stats: Classifiche di Mantieni il Lampioncino acceso
-  fire_stats_hidden: Solo tu lo vedi (disattivo a meno che non lo attivi)
+  stickers_hidden: Lo vedi solo tu (attivo a meno che non lo disattivi)
+  fire_stats: Classifiche di Mantieni la Lanterna Accesa
+  fire_stats_hidden: Lo vedi solo tu (disattivato a meno che non lo attivi)
   devupdate: Copia i dati live nei dati del sito di test (solo Steward; solo tu vedi la risposta)
-  registerbot: Registra server alleanza o sincronizza slash command
-  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link del portale di registrazione)
+  registerbot: Registra il server dell'alleanza o sincronizza i comandi slash
+  registerbot_action: Azione da eseguire (lascia vuoto per ottenere il link al portale di registrazione)
   registerbot_sync: Sincronizza tutti i server registrati (solo Admin)
-  suggest: Invia una proposta di regola, segnala un problema dell'alleanza o controlla lo stato del tuo ticket
-  suggest_type: Seleziona categoria ticket o controlla i tuoi invii attivi
-  suggest_nap: "👑 Proposta Regno / NAP (Regola Server-Wide o Idea Evento)"
-  suggest_alliance: "🛡️ Problema interno all'alleanza (gestito privatamente dai tuoi R4/R5)"
-  suggest_status: "📋 Visualizza lo stato del mio ticket (attivo e cronologia recente)"
+  suggest: Invia una proposta di regola, segnala un problema di alleanza o controlla lo stato del tuo ticket
+  suggest_type: Seleziona la categoria del ticket o controlla le tue proposte attive
+  suggest_nap: "👑 Proposta Regno / NAP (Regola del server o idea per evento)"
+  suggest_alliance: "🛡️ Problema interno all'alleanza (Gestito privatamente dai tuoi R4/R5)"
+  suggest_status: "📋 Visualizza lo stato del mio ticket (Attivo e cronologia recente)"

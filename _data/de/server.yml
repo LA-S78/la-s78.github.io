@@ -282,6 +282,16 @@ reminders:
   card_soon: Startet in {minutes} Min.
   card_hour: Startet in 1 Stunde
   card_now: Startet jetzt
+bot_translate:
+  footer: Von {from} zu {to} übersetzt durch Claude · nur du kannst das sehen
+  same: Diese Nachricht ist bereits in {language}.
+  empty: "(nichts zurückgegeben)"
+  nothing: Diese Nachricht enthält keinen Text zum Übersetzen.
+  not_set_up: Die Übersetzung ist noch nicht eingerichtet. Ein Steward muss den Schlüssel hinzufügen.
+  resting: 'Die Übersetzung ruht bis nächsten Monat: Das Budget für diesen Monat ist aufgebraucht.'
+  too_many: Du hast heute bereits viel übersetzt. Versuche es morgen erneut.
+  too_long: Diese Nachricht ist zu lang, um sie hier zu übersetzen.
+  failed: Die Übersetzung hat dieses Mal nicht funktioniert. Versuche es gleich nochmal.
 bot_common:
   off_week: Off-Woche
   kw_week: Königreichskrieg-Woche {n}
@@ -899,74 +909,75 @@ bot_register:
   open_portal: Registrierungsportal öffnen
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
-  calendar: Das Kapitol und heutige Ereignisse ansehen
-  calendar_view: 'Was soll angezeigt werden (leer: Kapitol-Karte)'
-  calendar_view_capitol: "👑 Kapitol: Inhaber, täglicher Reset und was als Nächstes kommt"
-  calendar_view_alliance: "🛡️ Allianz: Ereignisse deiner Allianz heute"
-  calendar_view_kingdom: "🏰 Königreich: Serverweite Ereignisse heute"
-  calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Kapitol-Ereignisses"
+  translate: Übersetzen
+  calendar: Capitol und heutige Events anzeigen
+  calendar_view: 'Was soll angezeigt werden (leer: Capitol-Karte)'
+  calendar_view_capitol: "👑 Capitol: Inhaber, täglicher Reset und was als Nächstes kommt"
+  calendar_view_alliance: "🛡️ Allianz: Events deiner Allianz am heutigen Tag"
+  calendar_view_kingdom: "🏰 Königreich: Serverweite Events am heutigen Tag"
+  calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Capitol-Events"
   calendar_share: 'Wer sieht die Antwort (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Portal-Link für wöchentliche Truhen-Nominierungen anfordern
-  nominate_authenticated: Authentifizierten Portal-Link für wöchentliche Truhen-Nominierungen anfordern
-  nominate_show: Leer lassen für den Nominierungs-Link
-  nominate_show_link: "🔗 Nominierungs-Link abrufen"
+  nominate: Portallink für die Nominierungen der wöchentlichen Truhen anfordern
+  nominate_authenticated: Authentifizierten Portallink für die Nominierungen der wöchentlichen Truhen anfordern
+  nominate_show: Für den Nominierungslink leer lassen
+  nominate_show_link: "🔗 Nominierungslink abrufen"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
-  nominate_alliance: 'Stewards: für eine andere Allianz handeln (Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Caravan-Rotor deiner Allianz: ansehen oder (für Anführer) Spieler auswählen'
-  caravan_action: Leer lassen, um den Rotor zu sehen
+  nominate_alliance: 'Stewards: Für eine andere Allianz handeln (Testlink, wenn Belohnungen geschlossen sind)'
+  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler auswählen (Anführer)'
+  caravan_action: Leer lassen, um den Rotor anzusehen
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
   caravan_player: Der In-Game-Name des Spielers (zum Auswählen oder Rückgängigmachen)
   caravan_alliance: 'Stewards: Tag einer anderen Allianz'
-  rewards: 'Belohnungen dieser Woche: Status und das Ergebnis des Königreichskriegs (Stewards)'
-  rewards_action: Leer lassen, um den Status der wöchentlichen Belohnungen zu sehen
-  rewards_won: 'Königreichskrieg aufzeichnen: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg aufzeichnen: Verloren (Steward)'
+  rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
+  rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche anzusehen
+  rewards_won: 'Königreichskrieg erfassen: Gewonnen (Steward)'
+  rewards_lost: 'Königreichskrieg erfassen: Verloren (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Kapitol-Overrides und Buyouts zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz ansehen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur Admins)
+  rewards_reset_overrides: Capitol-Overrides und Buyouts zurücksetzen (Steward)
+  rank: NAP-Ranglisten der Allianz ansehen oder verwalten
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur für Admins)
   rank_tag: Allianz-Tag (z. B. ABC)
   rank_position: Neue Rangposition (z. B. 1 bis 10)
-  rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
+  rank_list: Aktuelle NAP-Ranglisten und Platzierungen anzeigen
   sb: Zeitplan für den Überlebenskampf anzeigen
-  sb_long: Zeitplan für das Wettrüsten im Überlebenskampf und aktive Ereignisse anzeigen
+  sb_long: Zeitplan für das Wettrüsten im Überlebenskampf und aktive Events anzeigen
   sb_day: Tag des Zyklus (1-7)
   rules: Server- und Königreichs-NAP-Regeln anzeigen
-  rules_rule: Spezifische Regelnummer zum Anzeigen
+  rules_rule: Spezifische Regelnummer zum Ansehen
   map: Live-Gebietskarte ansehen
   map_long: Live-Gebietskarte von Last Asylum ansehen
-  menu: Das LA-S78-Portal hier auf Discord öffnen
-  lantern: "„Halte die Laterne brennend“: WLOs Signalfeuer nachlegen und Sticker sammeln"
+  menu: LA-S78-Portal hier in Discord öffnen
+  lantern: 'Das Feuer am Brennen halten: WLO-Feuer anzünden und Sticker sammeln'
   lantern_action_post: Leer lassen, um das Spiel in diesem Kanal zu posten
   lantern_album: "📖 Mein Album"
   lantern_profile: "👤 Mein Profil"
   lantern_shop: "🛒 Der Shop"
   lantern_theme: "🎨 Design ändern (Stewards)"
-  lantern_wipe_beacon: "🧹 Signalfeuer zurücksetzen: auf Level 1 (Stewards)"
-  lantern_wipe_xp: "🧹 Level und XP aller zurücksetzen (Stewards)"
-  lantern_wipe_stickers: "🧹 Sticker aller löschen (Stewards)"
-  lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
+  lantern_wipe_beacon: "🧹 Feuer löschen: Zurück auf Stufe 1 (Stewards)"
+  lantern_wipe_xp: "🧹 Alle Level und EP löschen (Stewards)"
+  lantern_wipe_stickers: "🧹 Alle Sticker löschen (Stewards)"
+  lantern_wipe: "🧹 Spiel löschen und neu starten (Stewards)"
   lantern_sparks: "✨ Jetzt eine Funkenrunde starten (Stewards)"
-  lantern_event_gale: "🌬️ Jetzt einen Sturm senden (Stewards)"
-  lantern_event_thief: "🦝 Jetzt einen Öldieb senden (Stewards)"
-  lantern_event_caravan: "🐪 Jetzt eine Versorgungskarawane senden (Stewards)"
+  lantern_event_gale: "🌬️ Jetzt einen Sturm starten (Stewards)"
+  lantern_event_thief: "🦝 Jetzt einen Öldieb schicken (Stewards)"
+  lantern_event_caravan: "🐪 Jetzt eine Versorgungskarawane bringen (Stewards)"
   lantern_event_damp: "🌧️ Jetzt das Holz feucht machen (Stewards)"
-  lantern_event_end: "⏹️ Laufendes Ereignis jetzt beenden (Stewards)"
-  stickers: Sticker-Album von „Halte die Laterne brennend“ ansehen
+  lantern_event_end: "⏹️ Laufendes Event jetzt beenden (Stewards)"
+  stickers: Sticker-Album aus 'Das Feuer am Brennen halten' ansehen
   stickers_user: Wessen Album (deines, wenn leer gelassen)
-  stickers_hidden: Nur du siehst es (an, außer du schaltest es aus)
-  fire_stats: Bestenlisten von „Halte die Laterne brennend“
-  fire_stats_hidden: Nur du siehst es (aus, außer du schaltest es an)
-  devupdate: Live-Daten in die Test-Site kopieren (nur Stewards; nur du siehst die Antwort)
+  stickers_hidden: Nur du siehst es (an, es sei denn, du schaltest es aus)
+  fire_stats: Bestenlisten von 'Das Feuer am Brennen halten'
+  fire_stats_hidden: Nur du siehst es (aus, es sei denn, du schaltest es an)
+  devupdate: Live-Daten in die Daten der Testseite kopieren (nur für Stewards; nur du siehst die Antwort)
   registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
-  registerbot_action: Aktion zum Ausführen (leer lassen, um Registrierungs-Link zu erhalten)
-  registerbot_sync: Alle registrierten Server synchronisieren (nur Admins)
-  suggest: Regelvorschlag einreichen, Allianzproblem melden oder Ticket-Status prüfen
-  suggest_type: Ticket-Kategorie wählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Königreich / NAP-Vorschlag (Serverweite Regel oder Ereignis-Idee)"
-  suggest_alliance: "🛡️ Internes Allianzproblem (wird privat von deinen R4/R5s behandelt)"
-  suggest_status: "📋 Mein Ticket-Status (aktiv & kürzliche Historie)"
+  registerbot_action: Auszuführende Aktion (leer lassen, um einen Registrierungs-Portallink zu erhalten)
+  registerbot_sync: Alle registrierten Server synchronisieren (nur für Admins)
+  suggest: Regelvorschlag einreichen, Allianzproblem melden oder Ticketstatus prüfen
+  suggest_type: Ticketkategorie auswählen oder aktive Einreichungen prüfen
+  suggest_nap: "👑 Königreich- / NAP-Vorschlag (serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianzproblem (wird privat von deinen R4/R5s bearbeitet)"
+  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & kürzlicher Verlauf)"

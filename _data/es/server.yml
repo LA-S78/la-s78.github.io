@@ -282,6 +282,16 @@ reminders:
   card_soon: Empieza en {minutes} min
   card_hour: Empieza en 1 hora
   card_now: Empieza ahora
+bot_translate:
+  footer: Traducido de {from} a {to} por Claude · solo tú puedes ver esto
+  same: Este mensaje ya está en {language}.
+  empty: "(no se recibió nada)"
+  nothing: No hay texto en ese mensaje para traducir.
+  not_set_up: La traducción aún no está configurada. Un Steward necesita añadir la clave.
+  resting: 'La traducción está en pausa hasta el próximo mes: el presupuesto de este mes se ha agotado.'
+  too_many: Has traducido mucho hoy. Inténtalo de nuevo mañana.
+  too_long: Ese mensaje es demasiado largo para traducirlo aquí.
+  failed: La traducción no funcionó esta vez. Inténtalo de nuevo en un momento.
 bot_common:
   off_week: Semana de Descanso
   kw_week: Semana de Guerra de Reinos {n}
@@ -899,74 +909,75 @@ bot_register:
   open_portal: Abrir portal de registro
   busy: "⚠️ Servicio ocupado: {reason}. Por favor, inténtalo de nuevo en unos momentos."
 bot_commands:
+  translate: Traducir
   calendar: Ver el Capitolio y los eventos de hoy
   calendar_view: 'Qué mostrar (vacío: la tarjeta del Capitolio)'
-  calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y lo próximo"
+  calendar_view_capitol: "👑 Capitolio: poseedor, reinicio diario y qué sigue"
   calendar_view_alliance: "🛡️ Alianza: eventos de tu alianza hoy"
-  calendar_view_kingdom: "🏰 Reino: eventos del servidor hoy"
-  calendar_view_garrison: "⚔️ Guarnición: orden y tiempos del evento del Capitolio"
+  calendar_view_kingdom: "🏰 Reino: eventos de todo el servidor hoy"
+  calendar_view_garrison: "⚔️ Guarnición: orden y horarios del evento del Capitolio"
   calendar_share: 'Quién ve la respuesta (vacío: solo tú)'
   calendar_share_private: "🔒 Solo yo"
   calendar_share_public: "📢 Todos en este canal"
-  nominate: Solicitar un enlace de portal para enviar nominaciones de cofres semanales
-  nominate_authenticated: Solicitar un enlace de portal autenticado para nominaciones
-  nominate_show: Deja en blanco para el enlace de nominación
-  nominate_show_link: "🔗 Obtener enlace de nominación"
+  nominate: Solicitar enlace al portal para enviar nominaciones de cofres semanales
+  nominate_authenticated: Solicitar enlace autenticado al portal para enviar nominaciones de cofres semanales
+  nominate_show: Dejar vacío para el enlace de nominación
+  nominate_show_link: "🔗 Obtener el enlace de nominación"
   nominate_show_list: "📋 Mostrar nuestra lista actual"
-  nominate_alliance: 'Stewards: actuar por otra alianza'
-  caravan: 'Rotor de Caravana de tu alianza: verlo, o elegir un jugador (líderes)'
-  caravan_action: Deja en blanco para ver el rotor
-  caravan_show: "👀 Mostrar rotor"
-  caravan_pick: "✅ Elegir jugador"
-  caravan_unpick: "↩️ Deshacer elección"
-  caravan_player: Nombre de juego del jugador (para elegir o deshacer)
+  nominate_alliance: 'Stewards: actuar por otra alianza (enlace de prueba cuando las recompensas están cerradas)'
+  caravan: 'Rotor de caravanas de tu alianza: verlo o elegir a un jugador (líderes)'
+  caravan_action: Dejar vacío para ver el rotor
+  caravan_show: "👀 Mostrar el rotor"
+  caravan_pick: "✅ Elegir un jugador"
+  caravan_unpick: "↩️ Deshacer una elección"
+  caravan_player: Nombre del jugador en el juego (para elegir o deshacer)
   caravan_alliance: 'Stewards: etiqueta de otra alianza'
-  rewards: 'Recompensas de esta semana: estado y resultado de Guerra de Reinos (Stewards)'
-  rewards_action: Deja en blanco para ver el estado de recompensas
+  rewards: 'Recompensas de esta semana: estado y resultado de la Guerra de Reinos (Stewards)'
+  rewards_action: Dejar vacío para ver el estado de las recompensas de esta semana
   rewards_won: 'Registrar Guerra de Reinos: Ganada (Steward)'
   rewards_lost: 'Registrar Guerra de Reinos: Perdida (Steward)'
-  rewards_reset: Limpiar nominaciones de esta semana (Steward)
-  rewards_reset_overrides: Reiniciar anulaciones y compras del Capitolio (Steward)
-  rank: Ver o gestionar rankings NAP de alianza
-  rank_set: Actualizar rango NAP de una alianza (Solo admin)
+  rewards_reset: Borrar las nominaciones de esta semana (Steward)
+  rewards_reset_overrides: Restablecer anulaciones y compras del Capitolio (Steward)
+  rank: Ver o gestionar clasificaciones NAP de alianzas
+  rank_set: Actualizar el rango NAP de una alianza (Solo admin)
   rank_tag: Etiqueta de alianza (ej. ABC)
-  rank_position: Nueva posición de rango (ej. 1 a 10)
-  rank_list: Mostrar rankings y posiciones NAP actuales
-  sb: Mostrar calendario de Batalla de Supervivencia
-  sb_long: Mostrar calendario de Batalla de Supervivencia y eventos activos
+  rank_position: Nueva posición de rango (ej. 1 al 10)
+  rank_list: Mostrar las clasificaciones y posiciones NAP actuales
+  sb: Mostrar el calendario de Batalla de Supervivencia
+  sb_long: Mostrar el calendario de la carrera armamentista de Batalla de Supervivencia y eventos activos
   sb_day: Día del ciclo (1-7)
-  rules: Mostrar reglas NAP del servidor y del Reino
-  rules_rule: Número de regla específica para ver
-  map: Ver el mapa de territorio en vivo
-  map_long: Ver mapa de territorio en vivo de Last Asylum
-  menu: Abrir el portal de LA-S78 aquí en Discord
-  lantern: 'Mantén la Linterna Encendida: alimentar baliza y coleccionar pegatinas'
-  lantern_action_post: Deja en blanco para publicar el juego en este canal
+  rules: Mostrar las reglas del servidor y NAP del Reino
+  rules_rule: Número de regla específica a ver
+  map: Ver el mapa de territorio en tiempo real
+  map_long: Ver mapa de territorio en tiempo real de Last Asylum
+  menu: Abrir el portal LA-S78 aquí en Discord
+  lantern: 'Mantener la Linterna Encendida: avivar la baliza de WLO y recoger pegatinas'
+  lantern_action_post: Dejar vacío para publicar el juego en este canal
   lantern_album: "📖 Mi álbum"
   lantern_profile: "👤 Mi perfil"
   lantern_shop: "🛒 La tienda"
-  lantern_theme: "🎨 Cambiar tema (Stewards)"
-  lantern_wipe_beacon: "🧹 Borrar baliza: volver a nivel 1 (Stewards)"
-  lantern_wipe_xp: "🧹 Borrar niveles y XP (Stewards)"
-  lantern_wipe_stickers: "🧹 Borrar pegatinas (Stewards)"
-  lantern_wipe: "🧹 Borrar el juego y empezar de nuevo (Stewards)"
-  lantern_sparks: "✨ Iniciar ronda de chispas (Stewards)"
-  lantern_event_gale: "🌬️ Iniciar vendaval (Stewards)"
-  lantern_event_thief: "🦝 Enviar ladrón de aceite (Stewards)"
-  lantern_event_caravan: "🐪 Traer caravana (Stewards)"
-  lantern_event_damp: "🌧️ Humedecer madera (Stewards)"
-  lantern_event_end: "⏹️ Terminar evento (Stewards)"
-  stickers: Mirar un álbum de pegatinas de Mantén la Linterna Encendida
-  stickers_user: De quién (el tuyo si se deja en blanco)
-  stickers_hidden: Solo tú lo ves (activado por defecto)
-  fire_stats: Tablas de clasificación de Mantén la Linterna Encendida
-  fire_stats_hidden: Solo tú lo ves
-  devupdate: Copiar datos en vivo al sitio de pruebas (Solo Stewards)
-  registerbot: Registrar servidor de alianza o sincronizar comandos
-  registerbot_action: Acción (deja en blanco para obtener enlace de registro)
+  lantern_theme: "🎨 Cambiar el tema (Stewards)"
+  lantern_wipe_beacon: "🧹 Limpiar la baliza: volver al nivel 1 (Stewards)"
+  lantern_wipe_xp: "🧹 Limpiar niveles y EXP de todos (Stewards)"
+  lantern_wipe_stickers: "🧹 Limpiar pegatinas de todos (Stewards)"
+  lantern_wipe: "🧹 Limpiar el juego y empezar de nuevo (Stewards)"
+  lantern_sparks: "✨ Iniciar una ronda de chispas ahora (Stewards)"
+  lantern_event_gale: "🌬️ Iniciar una ráfaga ahora (Stewards)"
+  lantern_event_thief: "🦝 Enviar un ladrón de aceite ahora (Stewards)"
+  lantern_event_caravan: "🐪 Traer una caravana de suministros ahora (Stewards)"
+  lantern_event_damp: "🌧️ Humedecer la madera ahora (Stewards)"
+  lantern_event_end: "⏹️ Finalizar el evento actual ahora (Stewards)"
+  stickers: Ver un álbum de pegatinas de Mantener la Linterna Encendida
+  stickers_user: De quién es el álbum (el tuyo si se deja vacío)
+  stickers_hidden: Solo tú lo ves (activado a menos que lo desactives)
+  fire_stats: Tablas de clasificación de Mantener la Linterna Encendida
+  fire_stats_hidden: Solo tú lo ves (desactivado a menos que lo actives)
+  devupdate: Copiar los datos en vivo a los datos del sitio de prueba (Solo Stewards; solo tú ves la respuesta)
+  registerbot: Registrar servidor de alianza o sincronizar comandos slash
+  registerbot_action: Acción a realizar (dejar vacío para obtener el enlace al portal de registro)
   registerbot_sync: Sincronizar todos los servidores registrados (Solo admin)
-  suggest: Enviar propuesta de regla, reportar problema de alianza o ver ticket
-  suggest_type: Seleccionar categoría de ticket o ver envíos activos
-  suggest_nap: "👑 Propuesta de Reino / NAP"
-  suggest_alliance: "🛡️ Problema interno de alianza"
-  suggest_status: "📋 Ver estado de mi ticket"
+  suggest: Enviar una propuesta de regla, reportar un problema de alianza o verificar el estado de tu ticket
+  suggest_type: Seleccionar categoría de ticket o verificar tus envíos activos
+  suggest_nap: "👑 Propuesta de Reino / NAP (Regla para todo el servidor o idea de evento)"
+  suggest_alliance: "🛡️ Problema interno de alianza (gestionado de forma privada por tus R4/R5)"
+  suggest_status: "📋 Ver el estado de mi ticket (activo e historial reciente)"

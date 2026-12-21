@@ -282,6 +282,16 @@ reminders:
   card_soon: "{minutes} dk. içinde başlıyor"
   card_hour: 1 saat içinde başlıyor
   card_now: Şimdi başlıyor
+bot_translate:
+  footer: Claude tarafından {from} dilinden {to} diline çevrildi · bunu sadece siz görebilirsiniz
+  same: Bu mesaj zaten {language} dilinde.
+  empty: "(hiçbir yanıt gelmedi)"
+  nothing: Bu mesajda çevrilecek bir metin yok.
+  not_set_up: Çeviri henüz ayarlanmadı. Bir Yetkilinin (Steward) anahtarı eklemesi gerekiyor.
+  resting: 'Çeviri önümüzdeki aya kadar dinleniyor: bu ayın bütçesi tükendi.'
+  too_many: Bugün çok fazla çeviri yaptınız. Yarın tekrar deneyin.
+  too_long: Bu mesaj burada çevrilmek için çok uzun.
+  failed: Çeviri bu sefer çalışmadı. Bir süre sonra tekrar deneyin.
 bot_common:
   off_week: Mola Haftası
   kw_week: Krallık Savaşı Haftası {n}
@@ -899,74 +909,75 @@ bot_register:
   open_portal: Kayıt Portalı'nı Aç
   busy: "⚠️ Hizmet meşgul: {reason}. Lütfen kısa süre içinde tekrar deneyin."
 bot_commands:
+  translate: Çevir
   calendar: Capitol'ü ve bugünkü etkinlikleri gör
   calendar_view: 'Ne gösterilecek (boş: Capitol kartı)'
-  calendar_view_capitol: "👑 Capitol: sahibi, günlük sıfırlama ve sırada ne var"
-  calendar_view_alliance: "🛡️ İttifak: ittifakının bugünkü etkinlikleri"
-  calendar_view_kingdom: "🏰 Krallık: sunucu çapındaki etkinlikler"
+  calendar_view_capitol: "👑 Capitol: sahip, günlük sıfırlama ve sırada ne var"
+  calendar_view_alliance: "🛡️ İttifak: ittifakınızın bugünkü etkinlikleri"
+  calendar_view_kingdom: "🏰 Krallık: sunucu genelindeki bugünkü etkinlikler"
   calendar_view_garrison: "⚔️ Garnizon: Capitol etkinliğinin sırası ve zamanları"
-  calendar_share: 'Cevabı kimler görecek (boş: sadece sen)'
+  calendar_share: 'Yanıtı kimler görecek (boş: sadece siz)'
   calendar_share_private: "🔒 Sadece ben"
   calendar_share_public: "📢 Bu kanaldaki herkes"
-  nominate: Haftalık sandık adaylıkları göndermek için bir portal bağlantısı iste
-  nominate_authenticated: Haftalık sandık adaylıkları göndermek için doğrulanmış portal bağlantısı iste
-  nominate_show: Adaylık bağlantısı için boş bırak
+  nominate: Haftalık sandık adaylıklarını göndermek için bir portal bağlantısı iste
+  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış bir portal bağlantısı iste
+  nominate_show: Adaylık bağlantısı için boş bırakın
   nominate_show_link: "🔗 Adaylık bağlantısını al"
   nominate_show_list: "📋 Mevcut listemizi göster"
-  nominate_alliance: 'Görevliler: başka bir ittifak adına işlem yap'
-  caravan: İttifakının Kervan Rotasyonunu gör veya oyuncu seç (liderler)
-  caravan_action: Rotasyonu görmek için boş bırak
-  caravan_show: "👀 Rotasyonu göster"
+  nominate_alliance: 'Yetkililer: başka bir ittifak adına hareket et (ödüller kapalıyken test bağlantısı)'
+  caravan: 'İttifakınızın Kervan Rotoru: gör veya oyuncu seç (liderler)'
+  caravan_action: Rotoru görmek için boş bırakın
+  caravan_show: "👀 Rotoru göster"
   caravan_pick: "✅ Oyuncu seç"
   caravan_unpick: "↩️ Seçimi geri al"
   caravan_player: Oyuncunun oyun içi adı (seçim veya geri alma için)
-  caravan_alliance: 'Görevliler: başka bir ittifak etiketi'
-  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Görevliler)'
-  rewards_action: Bu haftanın ödül durumunu görmek için boş bırak
-  rewards_won: 'Krallık Savaşı''nı Kaydet: Kazanıldı (Görevli)'
-  rewards_lost: 'Krallık Savaşı''nı Kaydet: Kaybedildi (Görevli)'
-  rewards_reset: Bu haftanın adaylıklarını temizle (Görevli)
-  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın almalarını sıfırla (Görevli)
+  caravan_alliance: 'Yetkililer: başka bir ittifakın etiketi'
+  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Yetkililer)'
+  rewards_action: Bu haftanın ödül durumunu görmek için boş bırakın
+  rewards_won: 'Krallık Savaşı''nı kaydet: Kazandı (Yetkili)'
+  rewards_lost: 'Krallık Savaşı''nı kaydet: Kaybetti (Yetkili)'
+  rewards_reset: Bu haftanın adaylıklarını temizle (Yetkili)
+  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın alımlarını sıfırla (Yetkili)
   rank: İttifak NAP sıralamalarını görüntüle veya yönet
   rank_set: Bir ittifakın NAP sıralamasını güncelle (Sadece Yönetici)
-  rank_tag: İttifak etiketi (örn. ABC)
-  rank_position: Yeni sıralama konumu (örn. 1'den 10'a)
+  rank_tag: İttifak etiketi (ör. ABC)
+  rank_position: Yeni sıra konumu (ör. 1 ile 10 arası)
   rank_list: Mevcut NAP sıralamalarını ve durumlarını görüntüle
   sb: Hayatta Kalma Savaşı programını görüntüle
-  sb_long: Hayatta Kalma Savaşı silahlanma yarışını ve aktif etkinlikleri görüntüle
+  sb_long: Hayatta Kalma Savaşı silah yarışı programını ve aktif etkinlikleri görüntüle
   sb_day: Döngünün günü (1-7)
   rules: Sunucu ve Krallık NAP kurallarını görüntüle
-  rules_rule: Görüntülenecek özel kural numarası
+  rules_rule: Görüntülenecek belirli kural numarası
   map: Canlı bölge haritasını görüntüle
   map_long: Canlı Last Asylum bölge haritasını görüntüle
-  menu: Discord'da LA-S78 portalını aç
-  lantern: 'Feneri Yanık Tut: WLO''nun fenerini körükle ve çıkartma topla'
-  lantern_action_post: Oyunu bu kanalda göndermek için boş bırak
+  menu: LA-S78 portalını burada Discord'da aç
+  lantern: 'Feneri Yanık Tut: WLO''nun işaret fişeğini körükle ve çıkartmaları topla'
+  lantern_action_post: Oyunu bu kanalda paylaşmak için boş bırakın
   lantern_album: "📖 Albümüm"
   lantern_profile: "👤 Profilim"
   lantern_shop: "🛒 Mağaza"
-  lantern_theme: "🎨 Temayı değiştir (Görevliler)"
-  lantern_wipe_beacon: "🧹 Feneri sıfırla: 1. seviyeye dön (Görevliler)"
-  lantern_wipe_xp: "🧹 Herkesin seviye ve XP'sini sıfırla (Görevliler)"
-  lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sıfırla (Görevliler)"
-  lantern_wipe: "🧹 Oyunu sıfırla ve tekrar başla (Görevliler)"
-  lantern_sparks: "✨ Şimdi bir kıvılcım turu başlat (Görevliler)"
-  lantern_event_gale: "🌬️ Şimdi bir fırtına başlat (Görevliler)"
-  lantern_event_thief: "🦝 Şimdi bir yağ hırsızı gönder (Görevliler)"
-  lantern_event_caravan: "🐪 Şimdi bir ikmal kervanı getir (Görevliler)"
-  lantern_event_damp: "🌧️ Şimdi odunu nemlendir (Görevliler)"
-  lantern_event_end: "⏹️ Devam eden etkinliği şimdi bitir (Görevliler)"
-  stickers: Feneri Yanık Tut'taki bir çıkartma albümüne bak
-  stickers_user: Kimin albümü (boş bırakırsan seninki)
-  stickers_hidden: Sadece sen görürsün (kapatmazsan açık)
-  fire_stats: Feneri Yanık Tut skor tabloları
-  fire_stats_hidden: Sadece sen görürsün (açmazsan kapalı)
-  devupdate: Canlı veriyi test sitesine kopyala (Sadece Görevliler; cevabı sadece sen görürsün)
-  registerbot: İttifak sunucusunu kaydet veya slash komutlarını senkronize et
-  registerbot_action: Yapılacak işlem (kayıt portalı için boş bırak)
-  registerbot_sync: Tüm kayıtlı sunucuları senkronize et (Sadece Yönetici)
-  suggest: Kural önerisi gönder, ittifak sorunu bildir veya bilet durumunu kontrol et
-  suggest_type: Bilet kategorisi seç veya aktif başvurularını kontrol et
-  suggest_nap: "👑 Krallık / NAP Önerisi (Sunucu Çapında Kural veya Etkinlik Fikri)"
-  suggest_alliance: "🛡️ İç İttifak Sorunu (R4/R5lerin Tarafından Gizlice Ele Alınır)"
-  suggest_status: "📋 Bilet Durumumu Görüntüle (Aktif & Geçmiş)"
+  lantern_theme: "🎨 Temayı değiştir (Yetkililer)"
+  lantern_wipe_beacon: "🧹 İşaret fişeğini sil: 1. seviyeye geri dön (Yetkililer)"
+  lantern_wipe_xp: "🧹 Herkesin seviyelerini ve tecrübe puanlarını (XP) sil (Yetkililer)"
+  lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sil (Yetkililer)"
+  lantern_wipe: "🧹 Oyunu sil ve yeniden başlat (Yetkililer)"
+  lantern_sparks: "✨ Şimdi bir kıvılcım turu başlat (Yetkililer)"
+  lantern_event_gale: "🌬️ Şimdi bir fırtına başlat (Yetkililer)"
+  lantern_event_thief: "🦝 Şimdi bir yağ hırsızı gönder (Yetkililer)"
+  lantern_event_caravan: "🐪 Şimdi bir ikmal kervanı getir (Yetkililer)"
+  lantern_event_damp: "🌧️ Şimdi odunu nemlendir (Yetkililer)"
+  lantern_event_end: "⏹️ Devam eden etkinliği şimdi bitir (Yetkililer)"
+  stickers: Feneri Yanık Tut etkinliğinden bir çıkartma albümüne bak
+  stickers_user: Kimin albümü (boş bırakılırsa sizinki)
+  stickers_hidden: Sadece siz görürsünüz (siz kapatmadığınız sürece açık)
+  fire_stats: Feneri Yanık Tut etkinliğinin liderlik tabloları
+  fire_stats_hidden: Sadece siz görürsünüz (siz açmadığınız sürece kapalı)
+  devupdate: Canlı veriyi test sitesinin verilerine kopyala (Sadece Yetkililer; yanıtı sadece siz görürsünüz)
+  registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını senkronize et
+  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısını almak için boş bırakın)
+  registerbot_sync: Tüm Kayıtlı Sunucuları Senkronize Et (Sadece Yönetici)
+  suggest: Kural önerisi gönder, ittifak sorunu bildir veya talep durumunu kontrol et
+  suggest_type: Talep kategorisi seç veya aktif gönderimlerinizi kontrol et
+  suggest_nap: "👑 Krallık / NAP Önerisi (Sunucu Geneli Kural veya Etkinlik Fikri)"
+  suggest_alliance: "🛡️ Dahili İttifak Sorunu (R4/R5'leriniz Tarafından Özel Olarak Ele Alınır)"
+  suggest_status: "📋 Talep Durumumu Görüntüle (Aktif ve Son Geçmiş)"
