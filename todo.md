@@ -88,7 +88,8 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 - [x] **Infographics** (decided 2026-11-12): the designed pictures were replaced by live, translated components. The Capitol Rotation chart is drawn from the calendar; the reward-distribution and territory-map pictures were removed (the rewards card and the live map replace them). Game screenshots in the guides stay as they are (players see the game in their own language).
 
-- [x] **Translate on a Discord message** (owner, 2026-12-20): Apps → Translate, private, in the reader's Discord language, by Claude Sonnet 5.5, with a monthly budget (`api/_bot_translate.js`). Owner: the Anthropic key in Vercel (docs/HOWTO.md, "Turn on Translate in Discord"). Next: a trial of Claude for the site's own translations (an Opus review of what Gemini made; Gemini stays as the fallback).
+- [x] **Translate on a Discord message** (owner, 2026-12-20): Apps → Translate, private, in the reader's Discord language, by Claude Sonnet 5.5, with a monthly budget (`api/_bot_translate.js`). Key set and tested on live (2026-12-21).
+- [ ] **Shelved: Claude for the site's build translations** (owner, 2026-12-21: later). The next step after Discord Translate. Trial first: have Claude Opus review a sample of what Gemini wrote in `_data/<lang>/*.yml` and the guides (Batch API, half price), compare, and only then decide whether Claude writes new text in the translation workflow, with Gemini as the fallback. Key: `ANTHROPIC_API_KEY` as a GitHub Actions secret (the owner adds it; never in chat). Keep a spend cap per run.
 - [ ] **Tool Translations** (in progress, leaders' tools first)
   - Tool text lives in `_data/en/tools.yml`; changed sections are translated by Gemini on push (`_scripts/translate_sections.rb`, see HOWTO "Add or change text in a tool").
   - [x] System + Alliance Dashboard (charts, editor, Caravan Rotor, reward card)
