@@ -172,57 +172,53 @@ main .jar-paint > img {
   -webkit-mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
   mask: url(/images/support/glass.webp) 0 0 / 100% 100% no-repeat;
 }
-/* The oil (owner, 2026-12-21: "can the oil be animated?", then "thicker"): heavy, slow
-   swells along its top, a sharp glossy line riding them, a slow sway as if the lantern hangs
-   (the oil lagging behind), and a few small bubbles rising slowly through it. Wider than the
-   glass, so the sway never shows an edge. */
+/* The oil (owner, 2026-12-21: "can the oil be animated?", then "thicker"): Gemini's painted
+   oil, in greys, tinted to the theme by blending over the oil's colour: its surface (a strip
+   that repeats sideways, images/support/oil-surface.webp, swells 4-8px down its 25px) over its
+   inside (a tile, oil-inside.webp). Both drift slowly in opposite directions, the oil sways a
+   little as if the lantern hangs, and a few bubbles rise. Wider than the glass, so the sway
+   never shows an edge. */
 .jar-p-oil i {
-  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 8' preserveAspectRatio='none'%3E%3Cpath d='M0 5 C14 5 22 2 40 2 S66 5 80 5 V8 H0 Z'/%3E%3C/svg%3E");
+  --surface: url(/images/support/oil-surface.webp);
   position: absolute;
   left: -15%;
   right: -15%;
   top: calc(var(--oil-top) - 6px);
   bottom: -10%;
   background:
-    radial-gradient(ellipse 60% 40% at 50% 0, color-mix(in srgb, var(--jar-oil) 70%, white), transparent 70%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--jar-oil) 80%, black), color-mix(in srgb, var(--jar-oil) 30%, black));
+    var(--surface) 0 0 / 200px 25px repeat-x,
+    url(/images/support/oil-inside.webp) 0 0 / 170px 170px repeat,
+    linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 45%, black));
+  background-blend-mode: hard-light, soft-light, normal;
   opacity: 0.97;
-  -webkit-mask: var(--wave) 0 0 / 70px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% 100% no-repeat;
-  mask: var(--wave) 0 0 / 70px 10px repeat-x, linear-gradient(#000, #000) 0 9px / 100% 100% no-repeat;
+  -webkit-mask: var(--surface) 0 0 / 200px 25px repeat-x, linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat;
+  mask: var(--surface) 0 0 / 200px 25px repeat-x, linear-gradient(#000, #000) 0 8px / 100% 100% no-repeat;
   transform-origin: 50% 0;
   transition: top 2.2s cubic-bezier(0.25, 0.6, 0.25, 1);
-  animation: jar-wave 6s ease-in-out infinite alternate, jar-sway 11s ease-in-out infinite;
-}
-/* The glossy line on the surface, riding the swells */
-.jar-p-oil i::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 16px;
-  background: linear-gradient(to bottom, transparent 0 3px, color-mix(in srgb, var(--jar-oil) 25%, white) 5px 7px, color-mix(in srgb, var(--jar-oil) 60%, white) 9px, transparent 16px);
-  -webkit-mask: inherit;
-  mask: inherit;
-  opacity: 0.9;
+  animation: jar-oil-drift 24s linear infinite, jar-sway 11s ease-in-out infinite;
 }
 /* Small bubbles rising slowly through the thick oil */
 .jar-p-oil i::after {
   content: '';
   position: absolute;
-  inset: 8px 0 0;
+  inset: 10px 0 0;
   background:
-    radial-gradient(circle at 42% 50%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1.6px, transparent 2.4px),
-    radial-gradient(circle at 58% 20%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 50% 75%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 0.9px, transparent 1.5px);
-  background-size: 100% 90px, 100% 130px, 100% 70px;
-  opacity: 0.5;
+    radial-gradient(circle at 42% 50%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 58% 20%, color-mix(in srgb, var(--jar-oil) 30%, white) 0 1px, transparent 1.7px);
+  background-size: 100% 90px, 100% 130px;
+  opacity: 0.35;
   animation: jar-bubbles 14s linear infinite;
 }
-.is-lit .jar-p-oil i::after { opacity: 0.75; }
-@keyframes jar-wave { to { -webkit-mask-position: 70px 0, 0 9px; mask-position: 70px 0, 0 9px; } }
+.is-lit .jar-p-oil i::after { opacity: 0.55; }
+@keyframes jar-oil-drift {
+  to {
+    background-position: 200px 0, -170px 0, 0 0;
+    -webkit-mask-position: 200px 0, 0 8px;
+    mask-position: 200px 0, 0 8px;
+  }
+}
 @keyframes jar-sway { 0%, 100% { transform: rotate(-0.8deg); } 50% { transform: rotate(0.8deg); } }
-@keyframes jar-bubbles { to { background-position: 0 -90px, 0 -130px, 0 -70px; } }
+@keyframes jar-bubbles { to { background-position: 0 -90px, 0 -130px; } }
 /* Filling on arrival: the oil starts empty and rises to the month's level */
 .jar-paint.is-empty .jar-p-oil i { top: calc(var(--oil-empty) - 6px); transition: none; }
 .jar-paint { isolation: isolate; }
