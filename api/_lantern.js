@@ -9,8 +9,8 @@
 //   - The beacon's level is how long it has been kept lit: level 1 when lit, one more each
 //     hour, up to 30. It goes back to 1 when the fire goes cold (a streak; the best one is
 //     kept, `best`).
-//   - Its oil goes from full to cold in 3 hours at level 1, falling evenly (by the same factor
-//     each level) to 1½ hours at level 30: the longer the streak, the hungrier the fire. The
+//   - Its oil goes from full to cold in 8 hours at level 1, falling evenly (by the same factor
+//     each level) to 10 minutes at level 30: the longer the streak, the hungrier the fire. The
 //     burn is the level's as of the last stoke. A stoke adds 12% (a relight 40%).
 //   - Rewards: a player's stoke earns XP, coins and a chance of a sticker at most once every
 //     10 minutes (`rewardAt` in their hash); stokes between still add oil and count on the
@@ -96,7 +96,8 @@ export const COOLDOWN = MIN;
 /** How often a player's stoke earns rewards (XP, coins, a drop's chance). */
 export const REWARD_EVERY = 10 * MIN;
 /** Full to cold at level 1 and at the top level. */
-const BURN_HOURS = { first: 3, top: 1.5 };
+// Owner, 2026-12-21: 8 hours and 10 minutes (was 3 and 1½ hours).
+const BURN_HOURS = { first: 8, top: 10 / 60 };
 export const RARITIES = ['common', 'uncommon', 'rare', 'epic', 'relic'];
 /**
  * A roll's chance of each rarity (%), shared by that rarity's stickers (owner, 2026-12-19:
@@ -130,7 +131,7 @@ const REROLL_SHINY = 0.06;
 /** The beacon's top level: 30 hours kept lit. */
 export const MAX_LEVEL = 30;
 
-/** Hours from full to cold at a level: 3 at level 1, 1½ at level 30, the same factor between. */
+/** Hours from full to cold at a level: 8 at level 1, 10 minutes at level 30, the same factor between. */
 export const burnHours = (level) =>
   BURN_HOURS.first *
   (BURN_HOURS.top / BURN_HOURS.first) **
