@@ -84,14 +84,15 @@ function imageChunks(webp) {
 }
 /**
  * Frames ({ webp, x, y, w, h, delay? }: a still WebP and where it goes, x and y even; its own
- * time on screen, else `delay`) as one looping
- * animation on a width×height canvas. Each frame replaces its rectangle (no blending), the
+ * time on screen, else `delay`) as one animation on a width×height canvas, played `loops` times
+ * (0: for ever). Each frame replaces its rectangle (no blending), the
  * rest stays as the frame before left it.
  */
-export function mux(frames, { width, height, delay, alpha = true }) {
+export function mux(frames, { width, height, delay, alpha = true, loops = 0 }) {
   const flags = 0x02 | (alpha ? 0x10 : 0);
   const vp8x = Buffer.concat([Buffer.from([flags, 0, 0, 0]), u24(width - 1), u24(height - 1)]);
-  const anim = Buffer.from([0, 0, 0, 0, 0, 0]); // no background colour, loop forever
+  // No background colour; `loops` times through (0: for ever)
+  const anim = Buffer.from([0, 0, 0, 0, loops & 0xff, (loops >> 8) & 0xff]);
   const body = [chunk('VP8X', vp8x), chunk('ANIM', anim)];
   for (const f of frames) {
     const head = Buffer.concat([
@@ -419,6 +420,11 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   if (String(file).startsWith('burn.')) {
     const { serveBurnPic } = await import('./_lantern_burnpic.js');
     return serveBurnPic(String(file), { site, fetchImpl });
+  }
+  // Spare copies merging (api/_lantern_mergepic.js), loaded only when asked for
+  if (String(file).startsWith('merge.')) {
+    const { serveMergePic } = await import('./_lantern_mergepic.js');
+    return serveMergePic(String(file), { site, fetchImpl });
   }
   const want = parseName(file);
   if (!want) return { status: 404, json: { error: 'Not found' } };
