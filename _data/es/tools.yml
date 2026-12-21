@@ -1920,27 +1920,27 @@ sticker_check:
   ach_earned: Título obtenido
   no_shiny_ach: No hay brillante para este logro
 sticker_new:
-  title_editor: Editor de pegatinas
-  help_editor: Crea una nueva pegatina a partir de la imagen original de un jugador, o presiona Editar en el arte de la pegatina para rehacer una que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíala. Un administrador la aprueba y las pegatinas aprobadas se unen al juego con la siguiente actualización del sitio. Solo los administradores ven esto.
+  title_editor: Editor de stickers
+  help_editor: Crea un nuevo sticker a partir de una imagen original, o presiona Editar en el arte del sticker para rehacer uno que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíalo. Un Steward lo aprobará y los stickers aprobados se añadirán al juego con la próxima actualización del sitio. Solo los Stewards pueden ver esto.
   raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
   preview_dark: En modo oscuro
-  remove_bg: Quitar el fondo
+  remove_bg: Eliminar fondo
   tolerance: Qué cantidad de color de fondo eliminar
-  outline: Añadir un contorno blanco
-  made_size: 'La pegatina: {w} × {h} px antes de ajustar a 480.'
-  solid_warning: 'La imagen tiene un fondo sólido: quítalo o la pegatina será un cuadrado.'
+  outline: Añadir contorno blanco
+  made_size: 'El sticker: {w} × {h} px antes de ajustar a 480.'
+  solid_warning: 'La imagen tiene un fondo sólido: elimínalo o el sticker quedará cuadrado.'
   empty: 'No queda nada de la imagen: elimina menos fondo.'
-  bad_type: Ese no es un tipo de imagen que la herramienta pueda leer (PNG, WebP o JPEG).
-  name: Nombre en la pegatina
-  id: ID de la pegatina (letras y dígitos; nunca cambia)
+  bad_type: Ese tipo de imagen no es compatible con la herramienta (PNG, WebP o JPEG).
+  name: Nombre en el sticker
+  id: ID del sticker (letras y números; nunca cambia)
   kind: Quién es
   kind_member: Un jugador de WLO
   kind_guest: Un invitado de otra alianza
-  kind_extra: Varios (no es un jugador)
-  kind_member_note: El rango y la rareza siguen al jugador en el juego a partir del día siguiente; estos son solo un inicio.
-  kind_guest_note: Un invitado obtiene sus propias páginas de álbum. Añade su servidor solo si está en otro servidor.
-  kind_extra_note: 'No es un jugador: su rareza se mantiene como la elegida aquí.'
+  kind_extra: Varios (no es jugador)
+  kind_member_note: El rango y la rareza siguen al jugador en el juego desde el día siguiente; esto es solo el inicio.
+  kind_guest_note: Un invitado tiene sus propias páginas de álbum. Añade su servidor solo si proviene de otro.
+  kind_extra_note: 'No es un jugador: su rareza permanece según la elegida aquí.'
   rank: Rango
   alliance: Etiqueta de su alianza
   server: Su servidor (solo si es otro)
@@ -1950,61 +1950,78 @@ sticker_new:
   pid_kept: 'Guardado: escribe para cambiar'
   by_id: Jugador encontrado por su ID
   send: Enviar para aprobación
-  sending: Enviando…
-  sent: "{name} fue enviada. Espera la aprobación de un administrador abajo."
+  sending: Enviando...
+  sent: "{name} fue enviado. Espera la aprobación de un Steward abajo."
   too_big: La imagen es demasiado grande para enviarla. Guárdala con menor tamaño e inténtalo de nuevo.
-  list_title: Pegatinas enviadas
-  download_approved: Descargar aprobadas ({n})
-  downloaded: Guardado como {file}. Envía el archivo a Claude con la próxima actualización.
-  loading: Cargando…
-  failed: 'La lista no pudo cargarse: {error}'
-  none: No hay pegatinas en espera.
+  list_title: Stickers enviados
+  download_approved: Descargar aprobados ({n})
+  downloaded: Guardado como {file}. Envía el archivo a Claude en la próxima actualización.
+  loading: Cargando...
+  failed: 'No se pudo cargar la lista: {error}'
+  none: No hay stickers en espera.
   has_id: ID de jugador guardado
   sent_by: Enviado por {name}, {date}
   approved_by: aprobado por {name}
   status_waiting: Esperando aprobación
-  status_approved: 'Aprobado: se une con la siguiente actualización'
+  status_approved: 'Aprobado: se añadirá en la próxima actualización'
   status_added: En el juego
   approve: Aprobar
   reject: Rechazar
   withdraw: Retirar
-  clear: Borrar de la lista
+  clear: Eliminar de la lista
   press_again: Presiona de nuevo
   details: Editar detalles
-  details_title: Detalles de {name}. El id y las imágenes permanecen como están.
+  details_title: Detalles de {name}. El id y las imágenes permanecen tal cual.
   details_save: Guardar detalles
   details_cancel: Cancelar
-  details_saved: Los detalles de {name} fueron guardados.
+  details_saved: Se guardaron los detalles de {name}.
   changed_by: detalles cambiados por {name}
-  error_name: Ponle un nombre a la pegatina.
-  error_id: El id debe tener entre 2 y 24 letras o dígitos.
-  error_taken: Ya existe una pegatina con ese id. Cambia el id.
-  error_player_or_id: Proporciona el nombre del jugador en el juego o su ID de jugador.
-  error_alliance: Proporciona la etiqueta de la alianza del invitado.
+  error_name: Dale un nombre al sticker.
+  error_id: El id debe tener entre 2 y 24 letras o números.
+  error_taken: Ya existe un sticker con ese id. Cambia el id.
+  error_player_or_id: Indica el nombre en el juego o el ID de jugador.
+  error_alliance: Indica la etiqueta de la alianza del invitado.
   error_server: El servidor debe ser un número.
-  error_pid: Un ID de jugador solo contiene dígitos.
-  error_picture: Las imágenes no se pudieron leer. Prueba con otro archivo.
-  error_opaque: La pegatina no tiene un fondo transparente. Primero quita el fondo.
-  error_gone: Esa pegatina ya no está en la lista.
-  error_stewards_only: Solo los administradores pueden hacer esto.
+  error_pid: El ID de jugador solo contiene números.
+  error_picture: No se pudieron leer las imágenes. Prueba con otro archivo.
+  error_opaque: El sticker no tiene fondo transparente. Elimina el fondo primero.
+  error_gone: Ese sticker ya no está en la lista.
+  error_stewards_only: Solo los Stewards pueden hacer esto.
   error_login: Inicia sesión de nuevo e inténtalo otra vez.
   error_failed: Algo salió mal. Inténtalo de nuevo.
-  editing: 'Editando {name}: reházla desde su imagen original, luego envía la nueva imagen para aprobación. Su nombre y detalles permanecen como están.'
+  editing: 'Editando {name}: rehazlo desde su imagen original, luego envía la nueva imagen para su aprobación. Su nombre y detalles permanecen igual.'
   edit_cancel: Cancelar edición
   send_edit: Enviar nueva imagen para aprobación
-  edit_loading: Cargando imagen original de {name}…
-  edit_no_raw: "{name} no tiene imagen original guardada, así que se carga la imagen de la pegatina."
-  edit_failed: La imagen de {name} no pudo cargarse.
-  sent_edit: La nueva imagen de {name} fue enviada. Espera la aprobación de un administrador abajo.
-  undo_sent: Deshacer la última edición de {name} espera la aprobación de un administrador abajo.
-  mode_edit: Nueva imagen para una pegatina en el juego
-  mode_undo: 'Deshacer su última edición: vuelve la imagen anterior'
-  pic_new: Imagen nueva
+  check_ai: Verificar primero con Claude
+  checking: Claude está verificando el sticker...
+  check_ok: 'Verificación de Claude: nada que corregir.'
+  check_found: 'La verificación de Claude encontró algo a revisar:'
+  check_note: Corrígelo y envíalo de nuevo (será verificado otra vez), o presiona Enviar de todos modos.
+  send_anyway: Enviar de todos modos
+  check_error_not_set_up: La verificación no está configurada (sin llave Claude). Presiona Enviar de todos modos o desactiva la verificación.
+  check_error_resting: El presupuesto mensual de Claude se ha agotado. Presiona Enviar de todos modos o desactiva la verificación.
+  check_error_picture: No se pudieron leer las imágenes para la verificación. Presiona Enviar de todos modos o desactiva la verificación.
+  check_error_failed: La verificación no funcionó esta vez. Presiona Enviar para intentarlo de nuevo o desactiva la verificación.
+  check_kind_leftover_background: Fondo sobrante
+  check_kind_missing_part: Falta una parte
+  check_kind_cut_off: Cortado
+  check_kind_outline: Contorno
+  check_kind_specks: Puntos sueltos
+  check_kind_text: Texto sobrante
+  check_kind_other: Otro
+  edit_loading: Cargando la imagen original de {name}...
+  edit_no_raw: "{name} no tiene guardada una imagen original, así que se carga la imagen del sticker."
+  edit_failed: No se pudo cargar la imagen de {name}.
+  sent_edit: La nueva imagen de {name} fue enviada. Espera la aprobación de un Steward abajo.
+  undo_sent: Deshacer la última edición de {name} espera la aprobación de un Steward abajo.
+  mode_edit: Nueva imagen para un sticker en el juego
+  mode_undo: 'Deshacer su última edición: regresa la imagen anterior'
+  pic_new: Nueva imagen
   pic_now: Imagen actual
-  pic_back: Imagen que vuelve
-  error_edit_waiting: Ya hay una edición o deshacer de esa pegatina en espera. Primero aprueba, rechaza o borra esa solicitud.
-  error_pending: No se pueden esperar una edición y un deshacer de la misma pegatina al mismo tiempo. Resuelve primero el que está pendiente.
-  error_not_edited: Esa pegatina no ha sido editada, así que no hay nada que deshacer.
+  pic_back: Imagen que regresa
+  error_edit_waiting: Ya hay una edición o deshacer de ese sticker en espera. Aprueba, rechaza o borra eso primero.
+  error_pending: No pueden haber una edición y una acción de deshacer del mismo sticker en espera. Gestiona la que está pendiente primero.
+  error_not_edited: Ese sticker no ha sido editado, así que no hay nada que deshacer.
 key_maker:
   title: Generador de claves
   help: 'Crea claves y secretos para la configuración del sitio en Vercel. Se generan aquí en tu navegador y nunca se envían a ninguna parte: cópialos en Vercel, luego abandona la página y se borrarán.'

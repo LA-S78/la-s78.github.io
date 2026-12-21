@@ -1921,47 +1921,47 @@ sticker_check:
   no_shiny_ach: Bu başarı için Parlak görsel yok
 sticker_new:
   title_editor: Sticker düzenleyici
-  help_editor: Bir oyuncunun ham fotoğrafından yeni bir sticker yapın veya oyunda hâlihazırda bulunan bir sticker'ı yeniden yapmak için Sticker sanatı üzerindeki Düzenle düğmesine basın. Fotoğrafı seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici (Steward) onayladığında, onaylanan sticker'lar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
+  help_editor: Bir oyuncunun ham fotoğrafından yeni bir sticker oluşturun veya oyunda hâlihazırda bulunan bir sticker'ı yeniden yapmak için Sticker sanatı kısmında Düzenle'ye basın. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici bunu onaylar ve onaylanan stickerlar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
   raw: Ham fotoğraf (PNG, WebP veya JPEG)
   preview_light: Albümde
   preview_dark: Koyu modda
   remove_bg: Arka planı kaldır
-  tolerance: Ne kadar arka plan rengi kaldırılsın
+  tolerance: Arka plan renginin ne kadarının kaldırılacağı
   outline: Beyaz bir dış hat ekle
-  made_size: 'Sticker: 480 px boyutuna sığdırılmadan önce {w} × {h} px.'
+  made_size: 'Sticker: 480 piksele uydurulmadan önce {w} × {h} piksel.'
   solid_warning: 'Resmin arka planı dolu: arka planı kaldırın, aksi takdirde sticker kare görünecektir.'
-  empty: 'Resimden geriye hiçbir şey kalmadı: daha az arka plan kaldırmayı deneyin.'
+  empty: 'Resimden geriye hiçbir şey kalmadı: arka plandan daha az kısmını kaldırın.'
   bad_type: Bu, aracın okuyabileceği bir resim türü değil (PNG, WebP veya JPEG).
   name: Sticker üzerindeki isim
-  id: Sticker kimliği (harf ve rakamlar; asla değişmez)
+  id: Sticker kimliği (harfler ve rakamlar; asla değişmez)
   kind: Kim olduğu
   kind_member: Bir WLO oyuncusu
   kind_guest: Başka bir ittifaktan misafir
-  kind_extra: Çeşitli öğeler (oyuncu değil)
-  kind_member_note: Rütbe ve nadirlik, ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece başlangıç içindir.
-  kind_guest_note: Bir misafir kendi albüm sayfalarına sahip olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
+  kind_extra: Çeşitli ögeler (oyuncu değil)
+  kind_member_note: Rütbe ve nadirlik ertesi günden itibaren oyundaki oyuncuyla güncellenir; bunlar sadece başlangıçtır.
+  kind_guest_note: Misafirler kendi albüm sayfalarına sahiptir. Sadece başka bir sunucudaysa sunucusunu ekleyin.
   kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen seviyede kalır.'
   rank: Rütbe
   alliance: İttifak etiketi
   server: Sunucusu (sadece farklıysa)
   rarity: Nadirlik
-  player_either: Oyun içi isim (tam olarak) veya ID
-  pid_either: Oyuncu ID (özel) veya isim
+  player_either: Oyun içi isim (tam olarak) veya oyuncu ID'si
+  pid_either: Oyuncu ID'si (gizli) veya isim
   pid_kept: 'Saklanan: değiştirmek için yazın'
-  by_id: Oyuncu ID'si ile bulundu
+  by_id: Oyuncu ID'sine göre bulundu
   send: Onaya gönder
-  sending: Gönderiliyor…
-  sent: "{name} gönderildi. Aşağıda Yönetici onayı bekliyor."
+  sending: Gönderiliyor...
+  sent: "{name} gönderildi. Aşağıda Yönetici onayı bekleniyor."
   too_big: Resim gönderilmek için çok büyük. Daha küçük bir boyutta kaydedip tekrar deneyin.
-  list_title: Gönderilen sticker'lar
+  list_title: Gönderilen stickerlar
   download_approved: Onaylananları indir ({n})
-  downloaded: "{file} olarak kaydedildi. Bir sonraki güncelleme ile dosyayı Claude'a gönderin."
-  loading: Yükleniyor…
+  downloaded: "{file} olarak kaydedildi. Bir sonraki güncellemeyle birlikte dosyayı Claude'a gönderin."
+  loading: Yükleniyor...
   failed: 'Liste yüklenemedi: {error}'
   none: Bekleyen sticker yok.
   has_id: oyuncu ID'si saklandı
-  sent_by: 'Gönderen: {name}, {date}'
-  approved_by: 'onaylayan: {name}'
+  sent_by: "{name} tarafından gönderildi, {date}"
+  approved_by: "{name} tarafından onaylandı"
   status_waiting: Onay bekleniyor
   status_approved: 'Onaylandı: bir sonraki güncellemeyle eklenecek'
   status_added: Oyunda
@@ -1971,40 +1971,57 @@ sticker_new:
   clear: Listeden temizle
   press_again: Tekrar basın
   details: Detayları düzenle
-  details_title: "{name} detayları. ID ve resimler olduğu gibi kalır."
+  details_title: "{name} detayları. Kimlik ve resimler olduğu gibi kalır."
   details_save: Detayları kaydet
   details_cancel: İptal
   details_saved: "{name} detayları kaydedildi."
   changed_by: detaylar {name} tarafından değiştirildi
   error_name: Sticker'a bir isim verin.
-  error_id: ID 2-24 arası harf veya rakamdan oluşmalıdır.
-  error_taken: Bu ID'ye sahip bir sticker zaten var. ID'yi değiştirin.
+  error_id: Kimlik 2–24 harf veya rakamdan oluşmalıdır.
+  error_taken: Bu kimliğe sahip bir sticker zaten var. Kimliği değiştirin.
   error_player_or_id: Oyuncunun oyun içi ismini veya oyuncu ID'sini girin.
   error_alliance: Misafirin ittifak etiketini girin.
   error_server: Sunucu bir sayı olmalıdır.
-  error_pid: Oyuncu ID sadece rakamlardan oluşur.
+  error_pid: Oyuncu ID'si sadece rakamlardan oluşur.
   error_picture: Resimler okunamadı. Başka bir dosya deneyin.
-  error_opaque: Sticker şeffaf bir arka plana sahip değil. Önce arka planı kaldırın.
-  error_gone: Bu sticker artık listede değil.
+  error_opaque: Sticker'ın şeffaf arka planı yok. Önce arka planı kaldırın.
+  error_gone: Bu sticker artık listede yok.
   error_stewards_only: Bunu sadece Yöneticiler yapabilir.
-  error_login: Tekrar giriş yapın ve tekrar deneyin.
-  error_failed: Bir şeyler ters gitti. Tekrar deneyin.
-  editing: "{name} düzenleniyor: ham resminden yeniden oluşturun, ardından yeni resmi onaya gönderin. İsmi ve detayları aynı kalacaktır."
+  error_login: Tekrar giriş yapın ve bir kez daha deneyin.
+  error_failed: Bir şeyler yanlış gitti. Tekrar deneyin.
+  editing: "{name} düzenleniyor: ham resminden yeniden oluşturun, ardından yeni resmi onaya gönderin. İsmi ve detayları aynı kalır."
   edit_cancel: Düzenlemeyi iptal et
   send_edit: Yeni resmi onaya gönder
-  edit_loading: "{name} ham resmi yükleniyor…"
-  edit_no_raw: "{name} için saklanan bir ham resim yok, bu yüzden sticker resmi yüklendi."
+  check_ai: Önce Claude ile kontrol et
+  checking: Claude sticker'ı kontrol ediyor...
+  check_ok: 'Claude''un kontrolü: düzeltilecek bir şey yok.'
+  check_found: 'Claude''un kontrolünde gözden geçirilmesi gerekenler bulundu:'
+  check_note: Düzeltip tekrar gönderin (tekrar kontrol edilir) veya Yine de gönder'e basın.
+  send_anyway: Yine de gönder
+  check_error_not_set_up: Kontrol ayarlanmamış (Claude anahtarı yok). Yine de gönder'e basın veya kontrolü kapatın.
+  check_error_resting: Bu ayın Claude bütçesi tükendi. Yine de gönder'e basın veya kontrolü kapatın.
+  check_error_picture: Resimler kontrol için okunamadı. Yine de gönder'e basın veya kontrolü kapatın.
+  check_error_failed: Kontrol bu sefer çalışmadı. Tekrar denemek için gönder'e basın veya kontrolü kapatın.
+  check_kind_leftover_background: Arka plan kalmış
+  check_kind_missing_part: Parça eksik
+  check_kind_cut_off: Kesilmiş
+  check_kind_outline: Dış hat
+  check_kind_specks: Lekeler
+  check_kind_text: Metin kalmış
+  check_kind_other: Diğer
+  edit_loading: "{name} ham resmi yükleniyor..."
+  edit_no_raw: "{name} için kayıtlı ham resim yok, bu yüzden sticker resmi yükleniyor."
   edit_failed: "{name} resmi yüklenemedi."
-  sent_edit: "{name} için yeni resim gönderildi. Aşağıda Yönetici onayı bekliyor."
-  undo_sent: "{name} üzerindeki son düzenlemeyi geri alma işlemi aşağıda Yönetici onayı bekliyor."
+  sent_edit: "{name} için yeni resim gönderildi. Aşağıda Yönetici onayı bekleniyor."
+  undo_sent: "{name} için son düzenlemenin geri alınması aşağıda Yönetici onayı bekliyor."
   mode_edit: Oyundaki bir sticker için yeni resim
   mode_undo: 'Son düzenlemeyi geri al: önceki resim geri gelir'
   pic_new: Yeni resim
-  pic_now: Şimdiki resim
-  pic_back: Geri dönecek resim
-  error_edit_waiting: Bu sticker için zaten bekleyen bir düzenleme veya geri alma işlemi var. Önce onu onaylayın, reddedin veya temizleyin.
-  error_pending: Aynı sticker için bir düzenleme ve geri alma işlemi aynı anda bekleyemez. Önce bekleyen işlemi halledin.
-  error_not_edited: Bu sticker düzenlenmediği için geri alınacak bir şey yok.
+  pic_now: Mevcut resim
+  pic_back: Geri gelecek resim
+  error_edit_waiting: O sticker için zaten bir düzenleme veya geri alma işlemi bekleniyor. Önce onu onaylayın, reddedin veya temizleyin.
+  error_pending: Aynı sticker için bir düzenleme ve geri alma işlemi aynı anda beklenemez. Önce bekleyen işlemi çözün.
+  error_not_edited: Bu sticker düzenlenmemiş, bu yüzden geri alınacak bir şey yok.
 key_maker:
   title: Anahtar oluşturucu
   help: 'Vercel''deki site ayarları için anahtarlar ve gizli değerler oluşturur. Bunlar tarayıcınızda oluşturulur ve hiçbir yere gönderilmez: Vercel''e kopyalayın, ardından sayfadan ayrılın ve silinsinler.'
