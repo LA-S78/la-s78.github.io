@@ -86,6 +86,9 @@ pages:
   rewards:
     title: "Capitol Rewards"
     subtitle: "Capitol Rewards"
+  support:
+    title: "Keep the lights on"
+    subtitle: "Support the site"
   "404":
     title: "Page Not Found"
     subtitle: "Area Overrun"

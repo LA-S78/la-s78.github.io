@@ -2757,3 +2757,31 @@ activity:
     lantern:
       title: "Keep the Lantern Lit"
       sub: "WLO's beacon and sticker album"
+
+# The tip jar (support.html, js/support.js; api/_tip_jar.js). {amount}, {goal}, {got} and
+# {need} are sums of money, already written in the reader's style (e.g. "£5").
+support:
+  title: "Keep the lights on"
+  intro: "LA-S78 is free and has no adverts, but it costs a little each month to run. If you'd like to help, a tip fills the lantern below. Once the month is covered, the jar closes until the next one."
+  loading: "Checking the lantern…"
+  failed: "The lantern couldn't be checked just now. Tips still work."
+  of_goal: "of {goal} this month"
+  month: "{month} · starts again on the 1st"
+  carried: "{amount} carried over from last month"
+  surplus: "{amount} is already carried into next month. Thank you!"
+  tier_bot: "The Discord bot"
+  tier_bot_why: "Claude translating messages in Discord"
+  tier_site: "The website"
+  tier_site_why: "The domain, hosting and the game's store"
+  tier_dev: "Development"
+  tier_dev_why: "The AI tools used to build the site and the game"
+  tier_progress: "{got} of {need}"
+  tier_done: "Covered"
+  tip: "Leave a tip on Ko-fi ↗"
+  tip_soon: "Tips open soon"
+  note: "Opens Ko-fi in a new tab. Nothing from Ko-fi runs on this site, and the site keeps only the amount, never your name, email or message."
+  full: "🏮 The lantern is full. Thank you!"
+  full_note: "This month is covered, so the jar is closed. It opens again on the 1st."
+  aria: "The lantern's oil: {pct}% of this month's goal"
+  strip_title: "🏮 Keep the lights on"
+  strip_link: "Support →"

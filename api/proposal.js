@@ -88,6 +88,12 @@ async function respond(req, res) {
     }
   }
 
+  // The tip jar (api/_tip_jar.js): the lantern's total, and Ko-fi's webhook for each tip
+  if ((req.method === 'GET' && req.query?.tip_jar) || (req.method === 'POST' && req.query?.kofi)) {
+    const { handleTipJar } = await import('./_tip_jar.js');
+    return handleTipJar(req, res);
+  }
+
   // New stickers from Steward Tools (api/_lantern_new.js), loaded only when asked for
   if (
     (req.method === 'GET' && req.query?.new_sticker) ||

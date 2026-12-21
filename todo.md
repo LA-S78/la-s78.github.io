@@ -50,6 +50,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 - [ ] **Pictures still to come (waiting on Gemini image limits)** — guide cards for Survival Battle, Royal Scramble, Canyon Conquest, Thief Hunt, Dwarven Pickaxe, Honor Shop, Campaign Shop, Premium Shop. Survival Battle is also a calendar event, so its picture would show there too.
 - [ ] **Thief Hunt guide** — the "Store" placeholder.
 - [ ] **Home page credits** — what they should say.
+- [ ] **Open the tip jar** — the Ko-fi page name, the webhook and `KOFI_VERIFICATION_TOKEN` (docs/HOWTO.md "Open the tip jar"). Later: an opt-in thank-you list for tippers.
 
 ## 🔴 High Priority
 

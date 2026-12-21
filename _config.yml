@@ -2,6 +2,9 @@ title: Last Asylum Guide
 description: A strategy compendium for Last Asylum.
 theme: null
 url: "https://la-s78.app"
+# The tip jar's Ko-fi page (support.html): the name in ko-fi.com/<name>. Empty: the page says
+# "Tips open soon" and the Home page shows no tip strip.
+kofi_page: ""
 
 plugins:
   - jekyll-optional-front-matter
