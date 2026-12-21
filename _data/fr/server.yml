@@ -502,8 +502,6 @@ bot_lantern:
   stats_empty: Personne pour l'instant.
   stats_footer: Les jours, semaines (depuis lundi) et mois suivent l'UTC.
   post_recent: 'Le jeu vient d''être publié : {link}'
-  posted: Le message du jeu est maintenant dans ce canal{pinned}. Tout ancien message a été supprimé.
-  posted_pinned: ", épinglé"
   wipe_denied: Seuls les Intendants peuvent réinitialiser le jeu.
   theme_denied: Seuls les Intendants peuvent changer le thème.
   round_title: "✨ Des étincelles s'élèvent de la balise !"

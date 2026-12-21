@@ -502,8 +502,6 @@ bot_lantern:
   stats_empty: Ancora nessuno.
   stats_footer: Giorni, settimane (da lunedì) e mesi seguono l'orario UTC.
   post_recent: 'Il gioco è appena stato pubblicato: {link}'
-  posted: Il messaggio del gioco si trova ora in questo canale{pinned}. Ogni messaggio precedente è stato rimosso.
-  posted_pinned: ", fissato in alto"
   wipe_denied: Solo gli Steward possono resettare il gioco.
   theme_denied: Solo gli Steward possono cambiare il tema.
   round_title: "✨ Dalla lanterna salgono scintille!"

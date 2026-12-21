@@ -502,8 +502,6 @@ bot_lantern:
   stats_empty: Todavía nadie.
   stats_footer: Días, semanas (desde el lunes) y meses siguen UTC.
   post_recent: 'El juego se acaba de publicar: {link}'
-  posted: El mensaje del juego está en este canal ahora{pinned}. Cualquier mensaje anterior fue eliminado.
-  posted_pinned: ", fijado"
   wipe_denied: Solo los Stewards pueden limpiar el juego.
   theme_denied: Solo los Stewards pueden cambiar el tema.
   round_title: "✨ ¡Están subiendo chispas de la baliza!"

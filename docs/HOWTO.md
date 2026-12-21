@@ -503,10 +503,10 @@ Note what looked wrong and on which device, with a screenshot if you can, for th
 The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 
 1. In WLO's server, give the bot these permissions in "🗨️・general": View Channel, Send
-   Messages, Embed Links, Read Message History and Manage Messages (to pin the message).
+   Messages, Embed Links and Read Message History.
 2. In that channel, an R5 or a Steward types `/fire`. The bot posts the beacon with its buttons,
    icons only: 🔥 stoke, ✨ claim (while a sticker waits), 📖 my album, 🌐 the journal (the
-   website) and 🔄 refresh, and pins it. That channel is now the game's: anyone there can type
+   website) and 🔄 refresh. That channel is now the game's: anyone there can type
    `/fire` to bring the message back to the bottom when it's buried (the old one is
    deleted). Elsewhere, `/fire` tells players where the game is; an R5 or Steward typing it
    in another channel moves the game there. (Discord's own setting, Server Settings →

@@ -4,7 +4,7 @@
 //
 //   - The game's message: the beacon (its picture, oil, level, who stoked last, when it goes
 //     cold) with Stoke, Claim (while a sticker waits) and My album. Posted with /fire in
-//     its channel; posting again moves it down (the old one is removed) and pins it. When an
+//     its channel; posting again moves it down (the old one is removed). When an
 //     event begins it moves down by itself (bumpPost), unless it's the newest already. It's in
 //     English, as every shared post.
 //   - Each press answers privately (only the presser sees it, in their language): what the
@@ -2735,19 +2735,16 @@ async function doCatch(ctx, { uid, name, customId }) {
   return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
 }
 
-/** Posts the game's message in this channel, removes the old one, pins the new one. */
+/** Posts the game's message in this channel and removes the old one. */
 async function postHere(ctx, site) {
   const out = await postAnew(ctx.interaction.channel_id, site);
   if (!out.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
-  return sendEphemeralMessage(
-    ctx.res,
-    say('bot_lantern.posted', { pinned: out.pinned ? say('bot_lantern.posted_pinned') : '' }),
-  );
+  return sendEphemeralMessage(ctx.res, say('bot_lantern.posted_here'));
 }
 
 /**
- * The game's message posted anew at the bottom of `channel`, the old one removed and the new
- * one pinned. Returns { ok, message, pinned }.
+ * The game's message posted anew at the bottom of `channel`, the old one removed. Returns
+ * { ok, message }.
  */
 async function postAnew(channel, site, env = process.env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
@@ -2769,12 +2766,9 @@ async function postAnew(channel, site, env = process.env) {
       signal: AbortSignal.timeout(3000),
     }).catch(() => null);
   }
-  const pinned = await fetch(`${API}/channels/${channel}/pins/${message}`, {
-    method: 'PUT',
-    headers: auth,
-    signal: AbortSignal.timeout(3000),
-  }).catch(() => null);
-  return { ok: true, message, pinned: Boolean(pinned?.ok) };
+  // Not pinned (owner, 2026-12-21): it comes back down with events and spark rounds, and each
+  // pin left a "pinned a message" notice in the channel
+  return { ok: true, message };
 }
 
 /**

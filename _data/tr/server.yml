@@ -502,8 +502,6 @@ bot_lantern:
   stats_empty: Henüz kimse yok.
   stats_footer: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC zaman dilimine göredir.
   post_recent: 'Oyun yeni gönderildi: {link}'
-  posted: Oyunun mesajı artık bu kanalda{pinned}. Eski olanlar kaldırıldı.
-  posted_pinned: ", sabitlendi"
   wipe_denied: Sadece Görevliler oyunu sıfırlayabilir.
   theme_denied: Sadece Görevliler temayı değiştirebilir.
   round_title: "✨ Fenerden kıvılcımlar yükseliyor!"
