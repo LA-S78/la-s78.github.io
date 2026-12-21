@@ -118,21 +118,22 @@ map_session:
   waiting: Sorumlunun ittifakınıza sıra vermesini bekleyin.
   done: 'Seçim sona erdi: artık kimse kare seçemez.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit, WLO''nun oyunudur: oynamak için WLO üyesi olarak giriş yapın.'
-  not_ready: Oyun bu sitede henüz kurulmadı.
+  wlo_only: 'Keep the Lantern Lit, WLO oyunudur: oynamak için bir WLO üyesi olarak giriş yapın.'
+  not_ready: Oyun henüz bu sitede kurulmadı.
   unknown: Bilinmeyen eylem.
-  failed: İşarete ulaşılamadı. Lütfen biraz sonra tekrar deneyin.
-  test_denied: Test paneli yalnızca test sitesindeki Görevliler (Stewards) içindir.
-  theme_denied: Yalnızca Görevliler (Stewards) temayı değiştirebilir.
+  failed: İşarete ulaşılamadı. Lütfen kısa bir süre sonra tekrar deneyin.
+  test_denied: Test paneli yalnızca test sitesindeki Görevliler içindir.
+  steward_tools_off: Oyun test edilirken Görevli araçları kapalıdır (Vercel'de LANTERN_STEWARD_TOOLS).
+  theme_denied: Temayı yalnızca Görevliler değiştirebilir.
   push_title: Keep the Lantern Lit
-  push_round: "✨ İşaretten kıvılcımlar yükseliyor! Hemen onları yakalayın."
-  push_gale: Fırtına esiyor! Alevi korumaya yardım edin.
+  push_round: "✨ İşaretten kıvılcımlar yükseliyor! Şimdi onları yakalayın."
+  push_gale: Bir fırtına esiyor! Alevi korumaya yardım edin.
   push_thief: Bir yağ hırsızı! Fıçıları aramaya yardım edin.
   push_caravan: Bir ikmal kervanı! Yağ fıçısı için katkıda bulunun.
-  push_damp: Nemli odun! Kurutulmasına yardım edin.
+  push_damp: Nemli odun! Kurumasına yardım edin.
   push_low: "🔥 Ateş neredeyse sönmek üzere: yaklaşık {n} dakikalık yağ kaldı. Ateşi körükleyin!"
-  push_drop: Bir çıkartma düştü! Başkası kapmadan önce onu alın.
-  push_bad: Bu cihaz uyarılar için kurulamadı.
+  push_drop: Bir çıkartma düştü! Başkası kapmadan onu siz alın.
+  push_bad: Bu cihaz uyarılar için ayarlanamadı.
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).

@@ -118,20 +118,21 @@ map_session:
   waiting: Attendi che lo Steward assegni il turno alla tua alleanza.
   done: 'Selezione terminata: nessuno può più scegliere riquadri.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit è un gioco di WLO: accedi come membro WLO per giocare.'
+  wlo_only: 'Keep the Lantern Lit è il gioco di WLO: accedi come membro WLO per giocare.'
   not_ready: Il gioco non è ancora configurato su questo sito.
   unknown: Azione sconosciuta.
-  failed: Impossibile raggiungere il faro. Riprova tra un momento.
-  test_denied: Il pannello di test è riservato solo agli Steward sul sito di test.
+  failed: Impossibile raggiungere il segnale. Riprova tra un momento.
+  test_denied: Il pannello di test è riservato esclusivamente agli Steward sul sito di test.
+  steward_tools_off: Gli strumenti Steward del gioco sono disattivati durante il test (LANTERN_STEWARD_TOOLS in Vercel).
   theme_denied: Solo gli Steward possono cambiare il tema.
   push_title: Keep the Lantern Lit
-  push_round: "✨ Le scintille si levano dal faro! Prendile ora."
-  push_gale: Tira vento! Aiuta a proteggere la fiamma.
-  push_thief: Un ladro d'olio! Aiuta a perquisire i barili.
-  push_caravan: Una carovana di rifornimenti! Contribuisci al suo barile d'olio.
+  push_round: "✨ Si alzano scintille dal segnale! Prendile ora."
+  push_gale: Sta soffiando un vento forte! Aiuta a proteggere la fiamma.
+  push_thief: Un ladro di petrolio! Aiuta a perquisire i barili.
+  push_caravan: Una carovana di rifornimenti! Contribuisci al suo barile di petrolio.
   push_damp: Legna umida! Aiuta ad asciugarla.
-  push_low: "🔥 Il fuoco sta per spegnersi: rimane circa {n} min di olio. Alimentalo!"
-  push_drop: È caduto un adesivo! Reclamalo prima di qualcun altro.
+  push_low: "🔥 Il fuoco sta per spegnersi: rimane circa {n} min di petrolio. Alimentalo!"
+  push_drop: È caduto un adesivo! Reclamalo prima che lo faccia qualcun altro.
   push_bad: Impossibile configurare questo dispositivo per gli avvisi.
 api_sheets:
   no_tabs: Nessuna scheda trovata nel foglio. Controlla che il link apra direttamente il foglio di calcolo.
