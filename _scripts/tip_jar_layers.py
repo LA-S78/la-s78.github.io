@@ -4,7 +4,7 @@
 #   1-lantern.jpg (empty, on magenta)  2-mask.jpg (the same, glass filled white)
 #   3-lit.jpg (the same, lit)          4-flame.jpg and 5-fx.jpg (light on black)
 #   python3 -I _scripts/tip_jar_layers.py <that folder> images/support
-# Writes inside/front/lit/glass/flame/smoke.webp. If the size or the glass moves, update
+# Writes inside/front/light/glass/flame/smoke.webp. If the size or the glass moves, update
 # GLASS_Y in js/support.js and the aspect-ratio in _css/style/66-tip-jar.css from what it prints.
 import sys, numpy as np
 from PIL import Image, ImageFilter, ImageDraw
@@ -44,6 +44,7 @@ glass = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).filter(ImageFilte
 w = np.clip((wm.min(axis=2) - 150) / 80, 0, 1) * glass   # see-through parts of the glass (not the wires)
 
 GLASS_OP = 0.24
+INSIDE_DIM = 0.62  # the empty glass a little darker, so the flame's glow shows
 front_a = alpha * (1 - w * (1 - GLASS_OP))
 lit_a = alpha * (1 - w)
 
@@ -58,9 +59,17 @@ def save(rgbarr, a, name, q=82, lossless=False):
     im = im.crop((x0, y0, x1, y1)).resize((OW, OH), Image.LANCZOS)
     im.save(f'{out}/{name}', 'WEBP', quality=q, lossless=lossless, method=6)
 
-save(rgb, glass * alpha, 'inside.webp')
+save(rgb * INSIDE_DIM, glass * alpha, 'inside.webp')
 save(rgb, front_a, 'front.webp')
-save(lrgb, lit_a, 'lit.webp')
+# Where the flame lights the metal (picture 3 brighter than picture 1), as a mask: the page
+# colours it with the oil's colour
+lum = lambda x: x @ np.array([0.299, 0.587, 0.114])
+gain = np.clip(lum(lrgb) - lum(rgb), 0, None) * lit_a
+gain = np.clip(gain / max(np.percentile(gain[gain > 0], 99), 1), 0, 1) ** 0.8
+save(np.full_like(rgb, 255), gain, 'light.webp')
+# a soft mask: half size is plenty
+im = Image.open(f'{out}/light.webp')
+im.resize((OW // 2, OH // 2), Image.LANCZOS).save(f'{out}/light.webp', 'WEBP', quality=70, method=6)
 save(np.full_like(rgb, 255), glass, 'glass.webp', lossless=True)
 
 gy, gx = np.where(glass > 0.5)

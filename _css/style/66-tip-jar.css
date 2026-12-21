@@ -136,8 +136,8 @@ main .jar-paint > img {
     linear-gradient(to bottom, var(--jar-oil), color-mix(in srgb, var(--jar-oil) 60%, black));
   opacity: 0.92;
 }
-.jar-p-lit { opacity: 0; transition: opacity 0.6s; }
-.is-lit .jar-p-lit { opacity: calc(0.35 + 0.65 * var(--fill)); }
+.jar-paint { isolation: isolate; }
+/* The flame inside the glass: drawn over the oil, under the glass and wires */
 main .jar-paint > .jar-p-flame {
   inset: auto;
   left: 44.4%;
@@ -148,15 +148,50 @@ main .jar-paint > .jar-p-flame {
   transform-origin: 50% 87%;
 }
 main .is-lit > .jar-p-flame { opacity: 1; animation: jar-flick 2.4s ease-in-out infinite; }
-main .jar-paint > .jar-p-smoke {
-  inset: auto;
+/* Below the oil's top, the flame takes the oil's colour (seen through it) */
+.jar-p-tint { mix-blend-mode: color; opacity: 0; }
+.jar-p-tint i { background: var(--jar-oil); opacity: 1; }
+.is-lit > .jar-p-tint { opacity: 0.75; }
+/* Light from the flame through the oil, in the oil's colour */
+.jar-p-glow {
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.6s;
+  background: radial-gradient(
+    ellipse 30% 15% at 50% 63%,
+    color-mix(in srgb, var(--jar-oil) 45%, white),
+    color-mix(in srgb, var(--jar-oil) 70%, transparent) 45%,
+    transparent 100%
+  );
+}
+.is-lit > .jar-p-glow { opacity: calc(0.8 + 0.2 * var(--fill)); animation: jar-glow 2.4s ease-in-out infinite; }
+@keyframes jar-glow { 0%, 100% { filter: brightness(1); } 45% { filter: brightness(1.15); } }
+/* The metal catching the light, in the oil's colour (where picture 3 was brighter) */
+.jar-p-lit {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--jar-oil) 75%, white);
+  -webkit-mask: url(/images/support/light.webp) 0 0 / 100% 100% no-repeat;
+  mask: url(/images/support/light.webp) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.is-lit > .jar-p-lit { opacity: calc(0.5 + 0.5 * var(--fill)); }
+/* Smoke and glow behind the lantern, in the oil's colour */
+.jar-p-smoke {
+  position: absolute;
   left: -15%;
   bottom: 25%;
   width: 130%;
-  height: auto;
+  aspect-ratio: 400 / 500;
+  background: color-mix(in srgb, var(--jar-oil) 70%, white);
+  -webkit-mask: url(/images/support/smoke.webp) 0 0 / 100% 100% no-repeat;
+  mask: url(/images/support/smoke.webp) 0 0 / 100% 100% no-repeat;
   opacity: 0;
+  transition: opacity 0.6s;
 }
-main .is-lit > .jar-p-smoke { opacity: calc(0.25 + 0.75 * var(--fill)); }
+.is-lit > .jar-p-smoke { opacity: calc(0.3 + 0.6 * var(--fill)); }
 .jar-mark {
   position: absolute;
   left: 100%;
@@ -168,7 +203,7 @@ main .is-lit > .jar-p-smoke { opacity: calc(0.25 + 0.75 * var(--fill)); }
   background: linear-gradient(var(--text-main), var(--text-main)) 2px 50% / 22px 2px no-repeat;
 }
 @media (prefers-reduced-motion: reduce) {
-  main .is-lit > .jar-p-flame { animation: none; }
+  main .is-lit > .jar-p-flame, .is-lit > .jar-p-glow { animation: none; }
 }
 @media (max-width: 640px) {
   .jar-hero { grid-template-columns: 1fr; }
