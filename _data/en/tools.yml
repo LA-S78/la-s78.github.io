@@ -2763,6 +2763,7 @@ activity:
 support:
   title: "Keep the lights on"
   intro: "LA-S78 is free and has no adverts, but it costs a little each month to run. If you'd like to help, a tip fills the lantern below. Once the month is covered, the jar closes until the next one."
+  gift: "Tips are voluntary gifts. Nothing is sold, and giving doesn't unlock anything."
   loading: "Checking the lantern…"
   failed: "The lantern couldn't be checked just now. Tips still work."
   of_goal: "of {goal} this month"
