@@ -2771,7 +2771,7 @@
 /* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
    up behind a ragged glowing edge (two copies of its picture under moving masks, made in
    js/lantern.js), embers rise and the coins pop up; then it comes back, one copy fewer. */
-.ln-inspect-art.is-burning > :not(.ln-burn-fx) {
+.ln-inspect-art.is-burning > :not(.ln-burn-fx):not(.ln-merge-fx) {
   visibility: hidden;
 }
 .ln-burn-fx {
@@ -2924,6 +2924,108 @@
   to {
     opacity: 0;
   }
+}
+/* Merging spare copies (owner, 2026-12-21): a vortex opens (a strip of 43 frames, played at
+   12 a second, in the new rarity's colour; _scripts/merge_fx.py), the copies used spiral into
+   it, it bursts at 1.58 s and the new sticker comes out of it (js/lantern.js mergeFx). */
+.ln-merge-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ln-merge-vortex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: no-repeat 0 0 / 4300% 100%;
+  animation: ln-merge-frames 3.58s steps(43, jump-none) forwards;
+}
+@keyframes ln-merge-frames {
+  to {
+    background-position: 100% 0;
+  }
+}
+.ln-merge-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a));
+  animation: ln-merge-spin 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
+}
+@keyframes ln-merge-spin {
+  to {
+    transform: rotate(calc(var(--a) + 330deg));
+  }
+}
+.ln-merge-copy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 70px;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(-78px) rotate(calc(var(--a) * -1));
+  animation:
+    ln-merge-in 0.3s ease-out var(--delay) forwards,
+    ln-merge-pull 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
+}
+.ln-merge-copy img,
+.ln-merge-blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px var(--merge-glow));
+}
+.ln-merge-blank {
+  border-radius: 50%;
+  background: var(--merge-glow);
+}
+@keyframes ln-merge-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ln-merge-pull {
+  from {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(0) rotate(calc(var(--a) * -1 - 200deg)) scale(0.15);
+  }
+}
+.ln-merge-new {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.3);
+  animation: ln-merge-out 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 1.62s forwards;
+}
+.ln-merge-new img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px var(--merge-glow));
+}
+@keyframes ln-merge-out {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* Still motion: the new sticker fades in */
+.ln-merge-fx.is-still .ln-merge-new {
+  transform: none;
+  animation: ln-merge-in 0.5s ease-out forwards;
 }
 .ln-inspect-art.is-back > * {
   animation: ln-burn-back 0.6s ease-out;
