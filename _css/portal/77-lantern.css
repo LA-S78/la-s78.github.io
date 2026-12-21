@@ -2925,24 +2925,54 @@
     opacity: 0;
   }
 }
-/* Merging spare copies (owner, 2026-12-21): the copies used, in a ring, drawn together into a
-   flash in the new rarity's colour; the new sticker comes out of it (js/lantern.js mergeFx). */
+/* Merging spare copies (owner, 2026-12-21): a vortex opens (a strip of 43 frames, played at
+   12 a second, in the new rarity's colour; _scripts/merge_fx.py), the copies used spiral into
+   it, it bursts at 1.58 s and the new sticker comes out of it (js/lantern.js mergeFx). */
 .ln-merge-fx {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
-.ln-merge-copy {
+.ln-merge-vortex {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 32%;
+  width: 150%;
   aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: no-repeat 0 0 / 4300% 100%;
+  animation: ln-merge-frames 3.58s steps(43, jump-none) forwards;
+}
+@keyframes ln-merge-frames {
+  to {
+    background-position: 100% 0;
+  }
+}
+.ln-merge-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a));
+  animation: ln-merge-spin 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
+}
+@keyframes ln-merge-spin {
+  to {
+    transform: rotate(calc(var(--a) + 330deg));
+  }
+}
+.ln-merge-copy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 70px;
   opacity: 0;
-  transform: translate(-50%, -50%) translate(var(--x), var(--y)) rotate(var(--r));
+  transform: translate(-50%, -50%) translateY(-78px) rotate(calc(var(--a) * -1));
   animation:
-    ln-merge-in 0.35s ease-out var(--delay) forwards,
-    ln-merge-pull 0.75s cubic-bezier(0.55, 0, 0.9, 0.4) calc(0.7s + var(--delay) * 0.3) forwards;
+    ln-merge-in 0.3s ease-out var(--delay) forwards,
+    ln-merge-pull 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
 }
 .ln-merge-copy img,
 .ln-merge-blank {
@@ -2965,39 +2995,20 @@
   from {
     opacity: 1;
   }
-  to {
-    opacity: 0.2;
-    transform: translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(0.35);
-  }
-}
-.ln-merge-flash {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 90%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(#fff 0 12%, var(--merge-glow) 34%, transparent 68%);
-  opacity: 0;
-  transform: translate(-50%, -50%) scale(0.2);
-  animation: ln-merge-flash 0.8s ease-out 1.35s forwards;
-}
-@keyframes ln-merge-flash {
-  30% {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.15);
+  80% {
+    opacity: 0.85;
   }
   to {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.4);
+    transform: translate(-50%, -50%) translateY(0) rotate(calc(var(--a) * -1 - 200deg)) scale(0.15);
   }
 }
 .ln-merge-new {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transform: scale(0.4);
-  animation: ln-merge-out 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 1.55s forwards;
+  transform: scale(0.3);
+  animation: ln-merge-out 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 1.62s forwards;
 }
 .ln-merge-new img {
   width: 100%;

@@ -1173,6 +1173,7 @@ function mergeRow(s, shiny) {
 
 /** ⚗️ A merge: the first press asks, the second merges; the new sticker shown with its picture. */
 async function doMerge(btn) {
+  if (!btn.classList.contains('is-sure')) preloadMerge(btn);
   if (!pressedTwice(btn, t('merge_sure', { need: btn.dataset.need }))) return;
   const id = btn.dataset.id;
   const shiny = Boolean(btn.dataset.shiny);
@@ -1202,18 +1203,28 @@ async function doMerge(btn) {
 }
 
 /**
- * The merge (owner, 2026-12-21: "they are stickers"): the copies used (their own pictures, as
- * many as went in) stand in a ring in the sticker's view, are drawn together into a flash in
- * the new rarity's colour, and the new sticker appears out of it. Still motion: the new sticker
- * fades in. Resolves when done; the view then shows the sticker it was opened on.
+ * The merge (owner, 2026-12-21: "they are stickers"; "rebuild it around the video, recoloured
+ * per rarity"): a vortex opens in the sticker's view (a Gemini video, cut by
+ * _scripts/merge_fx.py into a strip of frames, one for each rarity a merge makes and one for
+ * Shiny ones), the copies used (their own pictures, as many as went in) spiral into it, it
+ * collapses and bursts, and the new sticker comes out of the burst. Still motion: the new
+ * sticker fades in. Resolves when done; the view then shows the sticker it was opened on.
  */
-const MERGE_MS = 3200;
+const MERGE_MS = 3900;
 const MERGE_GLOW = {
-  uncommon: '#e0a35a',
-  rare: '#9cc4ff',
-  epic: '#c084fc',
-  relic: '#f87171',
+  uncommon: '#e8a35a',
+  rare: '#5aa0ff',
+  epic: '#ac64fa',
+  relic: '#f0483c',
+  shiny: '#fac828',
 };
+const mergeTone = (rarity, shiny) => (shiny ? 'shiny' : MERGE_GLOW[rarity] ? rarity : 'epic');
+const mergeSheet = (tone) => `/images/lantern/fx/merge-${tone}.webp`;
+/** The vortex's frames, fetched as the merge button is first pressed (so they're there in time). */
+function preloadMerge(btn) {
+  const up = state.data.shop?.merge?.up?.[btn.dataset.rarity];
+  if (up && !stillMotion()) new Image().src = mergeSheet(mergeTone(up, Boolean(btn.dataset.shiny)));
+}
 /** A sticker's picture for an animation (its Shiny layer for a Shiny copy, its alt art if shown). */
 function fxPic(id, shiny) {
   const s = state.data.stickers.find((x) => x.id === id);
@@ -1229,23 +1240,24 @@ function fxPic(id, shiny) {
 function mergeFx(out) {
   const art = $('ln-inspect-art');
   const still = stillMotion();
+  const tone = mergeTone(out.rarity, out.shiny);
   const fx = document.createElement('div');
-  fx.className = `ln-merge-fx${still ? ' is-still' : ''}${out.shiny ? ' is-shiny' : ''}`;
+  fx.className = `ln-merge-fx${still ? ' is-still' : ''}`;
   fx.setAttribute('aria-hidden', 'true');
-  fx.style.setProperty('--merge-glow', out.shiny ? '#fbbf24' : MERGE_GLOW[out.rarity] || '#fff');
+  fx.style.setProperty('--merge-glow', MERGE_GLOW[tone]);
   if (!still) {
+    const vortex = document.createElement('div');
+    vortex.className = 'ln-merge-vortex';
+    vortex.style.backgroundImage = `url("${mergeSheet(tone)}")`;
+    fx.append(vortex);
     const copies = (out.used || []).flatMap((u) => Array(u.n).fill(u.sticker));
     copies.forEach((id, i) => {
-      const a = (i / copies.length) * Math.PI * 2 - Math.PI / 2;
-      const el = document.createElement('div');
-      el.className = 'ln-merge-copy';
-      el.innerHTML = fxPic(id, out.shiny) || '<span class="ln-merge-blank"></span>';
-      el.style.cssText = `--x:${Math.round(Math.cos(a) * 80)}%;--y:${Math.round(Math.sin(a) * 80)}%;--r:${Math.round(Math.random() * 30 - 15)}deg;--delay:${i * 70}ms`;
-      fx.append(el);
+      const orbit = document.createElement('div');
+      orbit.className = 'ln-merge-orbit';
+      orbit.style.cssText = `--a:${Math.round((i / copies.length) * 360)}deg;--delay:${i * 60}ms`;
+      orbit.innerHTML = `<div class="ln-merge-copy">${fxPic(id, out.shiny) || '<span class="ln-merge-blank"></span>'}</div>`;
+      fx.append(orbit);
     });
-    const flash = document.createElement('div');
-    flash.className = 'ln-merge-flash';
-    fx.append(flash);
   }
   const made = document.createElement('div');
   made.className = 'ln-merge-new';
