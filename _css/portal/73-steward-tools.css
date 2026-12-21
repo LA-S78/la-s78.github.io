@@ -1280,6 +1280,31 @@
   color: var(--danger-deep);
 }
 
+.sn-review {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--success-text, #3a8a3a);
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  font-size: 0.9rem;
+}
+
+.sn-review.is-bad {
+  border-left-color: var(--danger-deep);
+}
+
+.sn-review.is-old {
+  opacity: 0.55;
+}
+
+.sn-review p {
+  margin: 0;
+}
+
+.sn-review ul {
+  margin: 6px 0;
+  padding-left: 1.2em;
+}
+
 .sn-list-head {
   display: flex;
   flex-wrap: wrap;

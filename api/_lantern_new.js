@@ -14,6 +14,7 @@
 //   POST type 'lantern_sticker' + edit    a new picture for a sticker in the game  { edit, sticker }
 //   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
 //   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
+//   POST type 'lantern_sticker_check'    Claude's look before sending (api/_sticker_review.js)
 //   GET  ?new_sticker=list               the list (Stewards)
 //   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
 //   GET  ?new_sticker=approved           the approved queue, for the update (Stewards: the
@@ -392,6 +393,12 @@ export async function handleNewSticker(req, res, { verify, isSteward, env = proc
     }
     const body = req.body || {};
     const id = String(body.id || '');
+    if (body.type === 'lantern_sticker_check') {
+      // Claude's look at a sticker before it's sent (api/_sticker_review.js); nothing kept
+      const { checkSticker } = await import('./_sticker_review.js');
+      const out = await checkSticker(body, { env });
+      return res.status(out.error ? 400 : 200).json(out);
+    }
     const out =
       body.type === 'lantern_sticker'
         ? await submitSticker(body, { by, env })
