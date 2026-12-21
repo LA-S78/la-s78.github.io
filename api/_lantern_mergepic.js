@@ -8,17 +8,18 @@
 // again before the message is edited.
 //
 // Each merge uses its own copies, so a picture is named by what went in and what came out,
-// signed (so nobody can make the server draw any mix they like), drawn the first time it's
-// asked for (about a second of CPU), kept in the Blob store (lantern-pics/merge.…) and served
-// as /lantern-pic/merge.v1.<tone>.<new>.<copies, ~ between>.<signature>.webp through the event
-// pictures' route (api/_lantern_eventpic.js; no new function). Change VERSION when the drawing
-// changes.
+// signed (so nobody can make the server draw any mix they like), drawn when it's asked for
+// (about a second of CPU) and served as
+// /lantern-pic/merge.v1.<tone>.<new>.<copies, ~ between>.<signature>.webp through the event
+// pictures' route (api/_lantern_eventpic.js; no new function). Unlike the burn's (one a
+// sticker), it isn't kept in the Blob store: nearly every merge is its own mix, shown once, so
+// keeping them would only fill the store (about 450 KB and a write each); Vercel's CDN and
+// Discord's own copy cover the repeats. Change VERSION when the drawing changes.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 let sharp = null;
 const loadSharp = async () => (sharp ||= (await import('sharp')).default);
-import { get, put } from './_blob.js';
-import { blobToken, fetchPicture, kept, mux } from './_lantern_eventpic.js';
+import { fetchPicture, kept, mux } from './_lantern_eventpic.js';
 import { STICKERS } from './_lantern_stickers.js';
 
 export const VERSION = 'v1';
@@ -42,7 +43,12 @@ const NAME = new RegExp(
   `^merge\\.${VERSION}\\.(${TONES.join('|')})\\.(${ID})\\.(${ID}(?:~${ID}){0,${MAX_COPIES - 1}})\\.([0-9a-f]{16})\\.webp$`,
 );
 
-const key = () => process.env.LANTERN_PIC_KEY || process.env.DISCORD_BOT_TOKEN || 'local';
+// The signing key: its own, else the bot's token (only a cut of the HMAC leaves the server).
+// A deployment with neither signs nothing, so nothing is drawn there ('local' only off Vercel).
+const key = () =>
+  process.env.LANTERN_PIC_KEY ||
+  process.env.DISCORD_BOT_TOKEN ||
+  (process.env.VERCEL ? null : 'local');
 const sign = (text) => createHmac('sha256', key()).update(text).digest('hex').slice(0, 16);
 
 /** The tone of a merge: the new rarity's, gold for Shiny. */
@@ -52,8 +58,10 @@ export const mergeTone = (rarity, shiny) =>
 /**
  * The picture's path for a merge: `made` the new sticker's id, `used` [{ sticker: id, n }]
  * (a merge's plan), e.g. /lantern-pic/merge.v1.uncommon.simba.rin~rin~rin~elka~gadmed.<sig>.webp
+ * (null with no key to sign it).
  */
 export function mergePicture({ tone, made, used }) {
+  if (!key()) return null;
   const copies = used
     .flatMap((u) => Array(u.n).fill(u.sticker?.id || u.sticker))
     .slice(0, MAX_COPIES)
@@ -65,7 +73,7 @@ export function mergePicture({ tone, made, used }) {
 /** The parts of a picture's name, if it's one and its signature is right; else null. */
 export function parseMerge(file) {
   const m = NAME.exec(String(file || ''));
-  if (!m) return null;
+  if (!m || !key()) return null;
   const body = `merge.${VERSION}.${m[1]}.${m[2]}.${m[3]}`;
   const want = Buffer.from(sign(body));
   if (!timingSafeEqual(want, Buffer.from(m[4]))) return null;
@@ -175,20 +183,10 @@ export async function drawMerge(strip, copies, made) {
 
 const drawn = (id) => STICKERS.some((s) => s.id === id && s.image !== false);
 
-/** ?lantern_pic=merge.v1.….webp → the picture, kept or made now. */
+/** ?lantern_pic=merge.v1.….webp → the picture, made now. */
 export async function serveMergePic(file, { site = LIVE, fetchImpl = fetch } = {}) {
   const want = parseMerge(file);
   if (!want || !drawn(want.made)) return { status: 404, json: { error: 'Not found' } };
-  const token = blobToken();
-  const key = `lantern-pics/${file}`;
-  if (token) {
-    try {
-      const saved = await get(key, { access: 'private', token });
-      if (saved) return kept(Buffer.from(await new Response(saved.stream).arrayBuffer()));
-    } catch {
-      // Not made yet (or the store is slow): made below
-    }
-  }
   const ids = [...new Set([want.made, ...want.copies.filter(drawn)])];
   const [strip, ...pics] = await Promise.all([
     fetchPicture(site, `/images/lantern/fx/merge-${want.tone}.webp`, fetchImpl),
@@ -201,18 +199,5 @@ export async function serveMergePic(file, { site = LIVE, fetchImpl = fetch } = {
     want.copies.map((id) => byId[id] || null),
     byId[want.made],
   );
-  if (token) {
-    try {
-      await put(key, out, {
-        access: 'private',
-        token,
-        contentType: 'image/webp',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-      });
-    } catch (err) {
-      console.warn(`Merge picture ${file} not stored:`, err.message);
-    }
-  }
   return kept(out);
 }

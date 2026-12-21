@@ -1337,12 +1337,19 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
   const { application_id: app, token } = ctx.interaction || {};
   const waitUntil = app && token && site ? getWaitUntil() : null;
   const drawn = STICKERS.find((s) => s.id === out.sticker.id)?.image !== false;
-  if (!waitUntil || !drawn) return updateWith(ctx, done(next));
+  const pic =
+    waitUntil &&
+    drawn &&
+    mergePicture({ tone: mergeTone(out.rarity, out.shiny), made: out.sticker.id, used: out.used });
+  if (!pic) return updateWith(ctx, done(next));
   waitUntil(
     (async () => {
       await new Promise((r) => setTimeout(r, mergeShowMs()));
       try {
-        const fresh = rerollChoice(...(await Promise.all([readPlayer(uid), currentStickers()])));
+        // The menus as they are now; as they were at the merge if they can't be read
+        const fresh = await Promise.all([readPlayer(uid), currentStickers()])
+          .then((now) => rerollChoice(...now))
+          .catch(() => next);
         const r = await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
@@ -1354,11 +1361,6 @@ async function doMerge(ctx, { uid, name, rarity, shiny, site }) {
       }
     })(),
   );
-  const pic = mergePicture({
-    tone: mergeTone(out.rarity, out.shiny),
-    made: out.sticker.id,
-    used: out.used,
-  });
   return updateWith(ctx, {
     content: text,
     components: [],
