@@ -2665,3 +2665,29 @@ activity:
     lantern:
       title: Mantener encendida la linterna
       sub: Baliza de WLO y álbum de pegatinas
+support:
+  title: Mantén las luces encendidas
+  intro: LA-S78 es gratuito y no tiene anuncios, pero cuesta un poco cada mes mantenerlo. Si deseas ayudar, una propina llena la linterna a continuación. Una vez que se cubre el mes, el tarro se cierra hasta el siguiente.
+  gift: Las propinas son regalos voluntarios. No se vende nada y donar no desbloquea nada.
+  loading: Comprobando la linterna…
+  failed: No se pudo comprobar la linterna en este momento. Las propinas siguen funcionando.
+  of_goal: de {goal} este mes
+  month: "{month} · comienza de nuevo el día 1"
+  carried: "{amount} arrastrados del mes pasado"
+  surplus: "{amount} ya han pasado al próximo mes. ¡Gracias!"
+  tier_bot: El bot de Discord
+  tier_bot_why: Claude traduciendo mensajes en Discord
+  tier_site: El sitio web
+  tier_site_why: El dominio, el hosting y la tienda del juego
+  tier_dev: Desarrollo
+  tier_dev_why: Las herramientas de IA usadas para construir el sitio y el juego
+  tier_progress: "{got} de {need}"
+  tier_done: Cubierto
+  tip: Dejar una propina en Ko-fi ↗
+  tip_soon: Las propinas se abrirán pronto
+  note: Abre Ko-fi en una pestaña nueva. Nada de Ko-fi se ejecuta en este sitio, y el sitio solo guarda la cantidad, nunca tu nombre, correo electrónico o mensaje.
+  full: "🏮 La linterna está llena. ¡Gracias!"
+  full_note: Este mes está cubierto, así que el tarro está cerrado. Se abrirá de nuevo el día 1.
+  aria: 'Aceite de la linterna: {pct}% del objetivo de este mes'
+  strip_title: "🏮 Mantén las luces encendidas"
+  strip_link: Apoyar →

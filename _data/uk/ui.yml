@@ -51,41 +51,44 @@ guides:
 pages:
   home:
     title: Головна
-    subtitle: Збірник виживання
+    subtitle: Компендіум виживання
   rules:
     title: Правила
-    subtitle: Правила сервера та ротація
+    subtitle: Правила серверу та ротація
   guides:
     title: Гайди
-    subtitle: Ігрові гайди
+    subtitle: Гайди по грі
     writers:
-      title: Гайд для автора
-      subtitle: Гайд для автора
+      title: Гайд для авторів
+      subtitle: Гайд для авторів
   alliance:
     title: Альянс
     subtitle: Альянс та дипломатія
   api-test:
-    title: Цілком таємна розвідка Альянсу
-    subtitle: Цілком таємна розвідка Альянсу
+    title: Цілком таємна інформація про альянс
+    subtitle: Цілком таємна інформація про альянс
   calendar:
     title: Календар подій
-    subtitle: Події Альянсу та сервера
+    subtitle: Події альянсу та серверу
   map:
     title: Карта Королівства
     subtitle: Карта Королівства
   rewards:
-    title: Нагороди Капітолія
-    subtitle: Нагороди Капітолія
+    title: Нагороди Капітолію
+    subtitle: Нагороди Капітолію
+  support:
+    title: Підтримати проєкт
+    subtitle: Підтримати сайт
   '404':
     title: Сторінку не знайдено
     subtitle: Територію захоплено
   guide_panes:
     kill_event:
       title: Подія вбивств
-      subtitle: Рейд на опонента по Дуелі Альянсів
+      subtitle: Рейди на супротивників у Дуель Альянсів
     frozen_era:
       title: Заморожена ера
-      subtitle: Гайд з виживання у 2 сезоні
+      subtitle: Гайд по виживанню у 2 сезоні
     heroes:
       title: Герої та Білди
       subtitle: Герої та Білди
@@ -138,8 +141,8 @@ pages:
       title: Магазин Кампанії
       subtitle: Магазин Кампанії
     premium_shop:
-      title: Преміум та набори дорогоцінного каміння
-      subtitle: Преміум та набори дорогоцінного каміння
+      title: Преміум та набори самоцвітів
+      subtitle: Преміум та набори самоцвітів
     t10:
       title: Гайд по T10
       subtitle: Вимоги для T10

@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Ana Sayfa
-    subtitle: Hayatta Kalma Özet Kitabı
+    subtitle: Hayatta Kalma Kılavuzu
   rules:
     title: Kurallar
     subtitle: Sunucu Kuralları & Rotasyon
@@ -65,8 +65,8 @@ pages:
     title: İttifak
     subtitle: İttifak & Diplomasi
   api-test:
-    title: Çok Gizli İttifak İstihbaratı
-    subtitle: Çok Gizli İttifak İstihbaratı
+    title: Çok Gizli İttifak Bilgileri
+    subtitle: Çok Gizli İttifak Bilgileri
   calendar:
     title: Etkinlik Takvimi
     subtitle: İttifak & Sunucu Etkinlikleri
@@ -74,15 +74,18 @@ pages:
     title: Krallık Haritası
     subtitle: Krallık Haritası
   rewards:
-    title: Başkent Ödülleri
-    subtitle: Başkent Ödülleri
+    title: Capitol Ödülleri
+    subtitle: Capitol Ödülleri
+  support:
+    title: Işıkları açık tutun
+    subtitle: Siteye destek olun
   '404':
     title: Sayfa Bulunamadı
     subtitle: Bölge İstila Altında
   guide_panes:
     kill_event:
       title: Öldürme Etkinliği
-      subtitle: İttifak Düellosu rakibine baskın yapma
+      subtitle: İttifak Düellosu rakibinizi yağmalayın
     frozen_era:
       title: Donmuş Çağ
       subtitle: 2. Sezon hayatta kalma rehberi

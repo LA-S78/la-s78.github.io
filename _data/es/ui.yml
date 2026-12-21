@@ -59,14 +59,14 @@ pages:
     title: Guías
     subtitle: Guías del Juego
     writers:
-      title: Guía para Escritores
-      subtitle: Guía para Escritores
+      title: Guía del Escritor
+      subtitle: Guía del Escritor
   alliance:
     title: Alianza
     subtitle: Alianza y Diplomacia
   api-test:
-    title: Inteligencia de Alianza Ultrasecreta
-    subtitle: Inteligencia de Alianza Ultrasecreta
+    title: Información Confidencial de la Alianza
+    subtitle: Información Confidencial de la Alianza
   calendar:
     title: Calendario de Eventos
     subtitle: Eventos de Alianza y Servidor
@@ -76,12 +76,15 @@ pages:
   rewards:
     title: Recompensas del Capitolio
     subtitle: Recompensas del Capitolio
+  support:
+    title: Mantén las luces encendidas
+    subtitle: Apoya al sitio
   '404':
     title: Página no encontrada
     subtitle: Zona invadida
   guide_panes:
     kill_event:
-      title: Evento de Matanza
+      title: Evento de Caza
       subtitle: Atacando a tu oponente de Duelo de Alianzas
     frozen_era:
       title: Era Congelada
@@ -138,8 +141,8 @@ pages:
       title: Tienda de Campaña
       subtitle: Tienda de Campaña
     premium_shop:
-      title: Packs Premium y Gemas
-      subtitle: Packs Premium y Gemas
+      title: Paquetes Premium y Gemas
+      subtitle: Paquetes Premium y Gemas
     t10:
       title: Guía T10
       subtitle: Requisitos T10

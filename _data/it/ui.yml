@@ -54,10 +54,10 @@ pages:
     subtitle: Compendio di Sopravvivenza
   rules:
     title: Regole
-    subtitle: Regole del server e Rotazione
+    subtitle: Regole del Server e Rotazione
   guides:
     title: Guide
-    subtitle: Guide di gioco
+    subtitle: Guide di Gioco
     writers:
       title: Guida per Scrittori
       subtitle: Guida per Scrittori
@@ -65,27 +65,30 @@ pages:
     title: Alleanza
     subtitle: Alleanza e Diplomazia
   api-test:
-    title: Informazioni Top-Secret dell'Alleanza
-    subtitle: Informazioni Top-Secret dell'Alleanza
+    title: Informazioni Top-Secret Alleanza
+    subtitle: Informazioni Top-Secret Alleanza
   calendar:
     title: Calendario Eventi
-    subtitle: Eventi dell'Alleanza e del Server
+    subtitle: Eventi di Alleanza e Server
   map:
     title: Mappa del Regno
     subtitle: Mappa del Regno
   rewards:
-    title: Ricompense del Campidoglio
-    subtitle: Ricompense del Campidoglio
+    title: Ricompense Campidoglio
+    subtitle: Ricompense Campidoglio
+  support:
+    title: Mantieni il sito attivo
+    subtitle: Supporta il sito
   '404':
     title: Pagina non trovata
     subtitle: Area invasa
   guide_panes:
     kill_event:
-      title: Evento di Uccisione
-      subtitle: Attaccare il tuo avversario del Duello tra Alleanze
+      title: Kill Event
+      subtitle: Assaltare il tuo avversario nel Duello tra Alleanze
     frozen_era:
       title: Era Glaciale
-      subtitle: Guida alla sopravvivenza della Stagione 2
+      subtitle: Guida alla sopravvivenza Stagione 2
     heroes:
       title: Eroi & Build
       subtitle: Eroi & Build

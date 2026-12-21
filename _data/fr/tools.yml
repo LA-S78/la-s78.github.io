@@ -2665,3 +2665,29 @@ activity:
     lantern:
       title: Garder la lanterne allumée
       sub: La balise WLO et l'album d'autocollants
+support:
+  title: Gardez les lumières allumées
+  intro: LA-S78 est gratuit et sans publicité, mais son fonctionnement coûte un peu chaque mois. Si vous souhaitez aider, un pourboire remplit la lanterne ci-dessous. Une fois le mois couvert, le pot se ferme jusqu'au suivant.
+  gift: Les pourboires sont des dons volontaires. Rien n'est vendu et donner ne débloque rien.
+  loading: Vérification de la lanterne…
+  failed: La lanterne n'a pas pu être vérifiée pour le moment. Les pourboires fonctionnent toujours.
+  of_goal: sur {goal} ce mois-ci
+  month: "{month} · redémarre le 1er"
+  carried: "{amount} reporté du mois dernier"
+  surplus: "{amount} est déjà reporté sur le mois prochain. Merci !"
+  tier_bot: Le bot Discord
+  tier_bot_why: Claude traduisant les messages dans Discord
+  tier_site: Le site web
+  tier_site_why: Le nom de domaine, l'hébergement et la boutique du jeu
+  tier_dev: Développement
+  tier_dev_why: Les outils d'IA utilisés pour construire le site et le jeu
+  tier_progress: "{got} sur {need}"
+  tier_done: Couvert
+  tip: Laisser un pourboire sur Ko-fi ↗
+  tip_soon: Ouverture prochaine des pourboires
+  note: Ouvre Ko-fi dans un nouvel onglet. Rien de Ko-fi ne s'exécute sur ce site, et le site ne conserve que le montant, jamais votre nom, votre e-mail ou votre message.
+  full: "🏮 La lanterne est pleine. Merci !"
+  full_note: Ce mois est couvert, donc le pot est fermé. Il rouvrira le 1er.
+  aria: 'Huile de la lanterne : {pct}% de l''objectif de ce mois-ci'
+  strip_title: "🏮 Gardez les lumières allumées"
+  strip_link: Soutenir →

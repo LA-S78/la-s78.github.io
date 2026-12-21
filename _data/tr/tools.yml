@@ -2665,3 +2665,29 @@ activity:
     lantern:
       title: Feneri Yanık Tut
       sub: WLO'nun feneri ve çıkartma albümü
+support:
+  title: Işıkları açık tutun
+  intro: LA-S78 ücretsizdir ve reklam içermez, ancak her ay küçük bir işletim maliyeti vardır. Destek olmak isterseniz, aşağıdaki feneri bir bağışla doldurabilirsiniz. Ayın masrafı karşılandığında, fener bir sonraki aya kadar kapanır.
+  gift: Bağışlar gönüllüdür. Hiçbir şey satılmamaktadır ve bağış yapmak herhangi bir özellik açmaz.
+  loading: Fener kontrol ediliyor...
+  failed: Fener şu anda kontrol edilemedi. Bağışlar hala çalışıyor.
+  of_goal: bu ayki {goal} hedefin
+  month: "{month} · ayın 1'inde yeniden başlar"
+  carried: Geçen aydan {amount} devredildi
+  surplus: "{amount} zaten gelecek aya devredildi. Teşekkürler!"
+  tier_bot: Discord botu
+  tier_bot_why: Discord'da mesajları çeviren Claude
+  tier_site: Web sitesi
+  tier_site_why: Alan adı, barındırma ve oyunun mağazası
+  tier_dev: Geliştirme
+  tier_dev_why: Siteyi ve oyunu oluşturmak için kullanılan yapay zeka araçları
+  tier_progress: "{got} / {need}"
+  tier_done: Karşılandı
+  tip: Ko-fi üzerinden bağış yap ↗
+  tip_soon: Bağışlar yakında açılacak
+  note: Ko-fi'yi yeni sekmede açar. Ko-fi'den hiçbir şey bu sitede çalışmaz ve site sadece miktarı tutar; isminizi, e-postanızı veya mesajınızı asla kaydetmez.
+  full: "🏮 Fener dolu. Teşekkürler!"
+  full_note: Bu ay karşılandı, bu yüzden kavanoz kapalı. Ayın 1'inde tekrar açılır.
+  aria: 'Fenerin yağı: Bu ayki hedefin %{pct}''si'
+  strip_title: "🏮 Işıkları açık tutun"
+  strip_link: Destekle →

@@ -76,16 +76,19 @@ pages:
   rewards:
     title: Récompenses du Capitole
     subtitle: Récompenses du Capitole
+  support:
+    title: Maintenir le site en ligne
+    subtitle: Soutenir le site
   '404':
-    title: Page non trouvée
+    title: Page introuvable
     subtitle: Zone envahie
   guide_panes:
     kill_event:
-      title: Événement de mise à mort
-      subtitle: Piller votre adversaire du Duel d'Alliances
+      title: Kill Event
+      subtitle: Attaquer votre adversaire lors du Duel d'Alliances
     frozen_era:
       title: Ère Glaciale
-      subtitle: Guide de survie pour la saison 2
+      subtitle: Guide de survie de la saison 2
     heroes:
       title: Héros & Builds
       subtitle: Héros & Builds
@@ -142,7 +145,7 @@ pages:
       subtitle: Packs Premium et Gemmes
     t10:
       title: Guide T10
-      subtitle: Exigences T10
+      subtitle: Prérequis T10
     scramble:
       title: Mêlée Royale
       subtitle: Mêlée Royale

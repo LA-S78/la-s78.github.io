@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Главная
-    subtitle: Справочник по выживанию
+    subtitle: Сборник по выживанию
   rules:
     title: Правила
     subtitle: Правила сервера и ротация
@@ -59,8 +59,8 @@ pages:
     title: Гайды
     subtitle: Игровые гайды
     writers:
-      title: Руководство автора
-      subtitle: Руководство автора
+      title: Гайд для авторов
+      subtitle: Гайд для авторов
   alliance:
     title: Альянс
     subtitle: Альянс и дипломатия
@@ -76,16 +76,19 @@ pages:
   rewards:
     title: Награды Капитолия
     subtitle: Награды Капитолия
+  support:
+    title: Поддержать проект
+    subtitle: Поддержать сайт
   '404':
     title: Страница не найдена
-    subtitle: Зона захвачена
+    subtitle: Территория захвачена
   guide_panes:
     kill_event:
-      title: Событие убийств
-      subtitle: Налеты на противника в Дуэль Альянсов
+      title: Kill Event
+      subtitle: Набег на противника в Дуэль Альянсов
     frozen_era:
-      title: Замерзшая эра
-      subtitle: Гайд по выживанию в сезоне 2
+      title: Замороженная эра
+      subtitle: Гайд по выживанию во 2-м сезоне
     heroes:
       title: Герои и Билды
       subtitle: Герои и Билды

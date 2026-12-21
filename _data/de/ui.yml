@@ -51,10 +51,10 @@ guides:
 pages:
   home:
     title: Startseite
-    subtitle: Überlebens-Kompendium
+    subtitle: Überlebenskompendium
   rules:
     title: Regeln
-    subtitle: Server-Regeln & Rotation
+    subtitle: Serverregeln & Rotation
   guides:
     title: Guides
     subtitle: Spiel-Guides
@@ -65,8 +65,8 @@ pages:
     title: Allianz
     subtitle: Allianz & Diplomatie
   api-test:
-    title: Top-Geheime Allianz-Infos
-    subtitle: Top-Geheime Allianz-Infos
+    title: Streng geheime Allianz-Infos
+    subtitle: Streng geheime Allianz-Infos
   calendar:
     title: Event-Kalender
     subtitle: Allianz- & Server-Events
@@ -76,12 +76,15 @@ pages:
   rewards:
     title: Kapitol-Belohnungen
     subtitle: Kapitol-Belohnungen
+  support:
+    title: Unterstütze die Seite
+    subtitle: Die Seite unterstützen
   '404':
     title: Seite nicht gefunden
-    subtitle: Bereich überrannt
+    subtitle: Gebiet überrannt
   guide_panes:
     kill_event:
-      title: Kill Event
+      title: Kill-Event
       subtitle: Überfalle deinen Allianz-Duell-Gegner
     frozen_era:
       title: Frozen Era
@@ -141,8 +144,8 @@ pages:
       title: Premium- & Edelsteinpakete
       subtitle: Premium- & Edelsteinpakete
     t10:
-      title: T10 Guide
-      subtitle: T10 Anforderungen
+      title: T10-Guide
+      subtitle: T10-Anforderungen
     scramble:
       title: Königliches Gerangel
       subtitle: Königliches Gerangel
