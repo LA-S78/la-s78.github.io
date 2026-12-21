@@ -139,6 +139,7 @@ import {
   saveShown,
   savePost,
   stoke,
+  stewardToolsOn,
   wipe,
   dailyCopy,
 } from './_lantern.js';
@@ -2552,6 +2553,7 @@ export async function handleLanternCommand(ctx) {
     }
     if (action === 'sparks') {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.round_denied'));
+      if (!stewardToolsOn()) return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const waitUntil = getWaitUntil();
       const post = await readPost();
       if (!post?.message) return sendEphemeralMessage(res, say('bot_lantern.round_no_post'));
@@ -2566,6 +2568,7 @@ export async function handleLanternCommand(ctx) {
     if (action.startsWith('event-')) {
       // An event now (owner, 2026-12-18), as the spark round: Stewards only, on any site
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.event_denied'));
+      if (!stewardToolsOn()) return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const kind = action.slice('event-'.length);
       const { result } = await stewardEvent(kind);
       if (result === 'started') await afterAnswer(() => bumpPost(site));
@@ -2574,6 +2577,7 @@ export async function handleLanternCommand(ctx) {
     }
     if (action.startsWith('wipe')) {
       if (!isSteward(uid)) return sendEphemeralMessage(res, say('bot_lantern.wipe_denied'));
+      if (!stewardToolsOn()) return sendEphemeralMessage(res, say('bot_lantern.steward_tools_off'));
       const part = action === 'wipe' ? 'all' : action.slice('wipe-'.length);
       const keys = WIPE_KEYS[part];
       if (!keys) return sendEphemeralMessage(res, say('bot_lantern.failed'));
@@ -2688,6 +2692,7 @@ async function doTheme(ctx, { uid, site, mode }) {
 
 async function doWipe(ctx, { uid, site, part }) {
   if (!isSteward(uid)) return sendEphemeralMessage(ctx.res, say('bot_lantern.wipe_denied'));
+  if (!stewardToolsOn()) return sendEphemeralMessage(ctx.res, say('bot_lantern.steward_tools_off'));
   const known = WIPE_KEYS[part] ? part : 'all';
   const players = await wipe({ part: known });
   console.log(`Lantern: ${known} wiped by a Steward (${players} players)`);

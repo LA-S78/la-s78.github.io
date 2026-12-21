@@ -2014,6 +2014,21 @@ export async function dailyCopy({ env = process.env } = {}) {
 export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:live:';
 
 /**
+ * The game's Steward tools (owner, 2026-12-21: "disabled while the game is in the next stage of
+ * deployment/testing … require a vercel variable to override them"): spark rounds, events and
+ * wipes from Discord's /fire, and the page's Test panel, work only while LANTERN_STEWARD_TOOLS
+ * is 'on' (Vercel). The theme isn't one of them. On the live site the Test panel then offers
+ * only what a live game may need (rounds, events, wipes: LIVE_TESTS); its other buttons (drops,
+ * the cooldown, oil, levels, rewards, rarities) stay on the test site.
+ */
+export const stewardToolsOn = (env = process.env) =>
+  String(env.LANTERN_STEWARD_TOOLS || '').toLowerCase() === 'on';
+export const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+/** What the page's Test panel offers a Steward: 'full', 'live' (LIVE_TESTS only) or false. */
+export const testMode = (steward, env = process.env) =>
+  !steward || !stewardToolsOn(env) ? false : testAllowed(env) ? 'full' : 'live';
+
+/**
  * A test change: 'drop' / 'drop-shiny' (a sticker waits), 'cooldown' (the shared cooldown
  * ends, and anyone may stoke, the last stoker too), 'oil' (set to `value`%, 0 = cold),
  * 'level-up' / 'level-down' (an hour more or less kept lit), 'reward' (`uid`'s stokes earn
@@ -2025,7 +2040,9 @@ export async function testChange(
   what,
   { value, uid = '', env = process.env, now = Date.now(), fetchMembers } = {},
 ) {
-  if (!testAllowed(env)) throw new Error('Not on the live site');
+  if (!stewardToolsOn(env)) throw new Error('Steward tools are off');
+  // A wipe may be needed on live (with the Steward tools on); the rest is the test site's
+  if (!testAllowed(env) && what !== 'wipe') throw new Error('Not on the live site');
   const k = keys(env);
   if (what === 'wipe')
     return { players: await wipe({ env, part: value || 'all' }), part: value || 'all' };
