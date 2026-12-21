@@ -183,4 +183,14 @@ export const STICKERS = [
   { id: 'modsweeklydues', name: "Mod's Weekly Dues", extra: true, rarity: 'rare', image: true },
   // Odds & ends (owner, 2026-12-19): Rare, like the others there
   { id: 'cult', name: 'Cult', extra: true, rarity: 'rare', image: true },
+  // Added 2026-12-21 from Steward Tools' New stickers
+  { id: 'fuckyouscotty', name: 'Fuck You Scotty', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'maintenancescottysucks', name: 'Maintenance/Scotty Sucks', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'bubbleorgetfucked', name: 'Bubble or Get Fucked', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'kinkira', name: 'KinKira', player: 'KinKira', alliance: 'BOTS', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'babygang', name: 'Baby Gang', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'rallyseventy', name: 'Rally Seventy', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'kingsmail', name: 'King’s Mail', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'whysleepwhensticker', name: 'Why Sleep When Sticker', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true },
 ];
