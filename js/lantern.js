@@ -1182,8 +1182,11 @@ async function doMerge(btn) {
   );
   if (!out) return;
   if (!$('ln-inspect').open) return;
-  inspect(id); // the copies as they are now
+  if (out.result !== 'ok') inspect(id); // the copies as they are now
   if (out.result !== 'ok') return say([t('merge_gone')], 'bad', 'ln-inspect-toast');
+  await mergeFx(out);
+  if (!$('ln-inspect').open) return;
+  inspect(id);
   const s = state.data.stickers.find((x) => x.id === out.sticker);
   const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
   tell(
@@ -1196,6 +1199,73 @@ async function doMerge(btn) {
     [{ id: out.sticker, shiny: out.shiny }],
   );
   markNew(out.sticker);
+}
+
+/**
+ * The merge (owner, 2026-12-21: "they are stickers"): the copies used (their own pictures, as
+ * many as went in) stand in a ring in the sticker's view, are drawn together into a flash in
+ * the new rarity's colour, and the new sticker appears out of it. Still motion: the new sticker
+ * fades in. Resolves when done; the view then shows the sticker it was opened on.
+ */
+const MERGE_MS = 3200;
+const MERGE_GLOW = {
+  uncommon: '#e0a35a',
+  rare: '#9cc4ff',
+  epic: '#c084fc',
+  relic: '#f87171',
+};
+/** A sticker's picture for an animation (its Shiny layer for a Shiny copy, its alt art if shown). */
+function fxPic(id, shiny) {
+  const s = state.data.stickers.find((x) => x.id === id);
+  if (!s?.image) return '';
+  const got = state.data.me?.stickers?.[id];
+  const src = altShown(s, got)
+    ? altSrc(s)
+    : shiny && s.shinyFx && !stillMotion()
+      ? `/images/lantern/stickers/shiny/${encodeURIComponent(id)}-shiny.webp`
+      : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
+  return `<img src="${src}" alt="">`;
+}
+function mergeFx(out) {
+  const art = $('ln-inspect-art');
+  const still = stillMotion();
+  const fx = document.createElement('div');
+  fx.className = `ln-merge-fx${still ? ' is-still' : ''}${out.shiny ? ' is-shiny' : ''}`;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--merge-glow', out.shiny ? '#fbbf24' : MERGE_GLOW[out.rarity] || '#fff');
+  if (!still) {
+    const copies = (out.used || []).flatMap((u) => Array(u.n).fill(u.sticker));
+    copies.forEach((id, i) => {
+      const a = (i / copies.length) * Math.PI * 2 - Math.PI / 2;
+      const el = document.createElement('div');
+      el.className = 'ln-merge-copy';
+      el.innerHTML = fxPic(id, out.shiny) || '<span class="ln-merge-blank"></span>';
+      el.style.cssText = `--x:${Math.round(Math.cos(a) * 80)}%;--y:${Math.round(Math.sin(a) * 80)}%;--r:${Math.round(Math.random() * 30 - 15)}deg;--delay:${i * 70}ms`;
+      fx.append(el);
+    });
+    const flash = document.createElement('div');
+    flash.className = 'ln-merge-flash';
+    fx.append(flash);
+  }
+  const made = document.createElement('div');
+  made.className = 'ln-merge-new';
+  made.innerHTML = fxPic(out.sticker, out.shiny);
+  fx.append(made);
+  $('ln-reroll')
+    .querySelectorAll('button')
+    .forEach((b) => (b.disabled = true));
+  art.classList.add('is-burning');
+  art.append(fx);
+  return new Promise((done) =>
+    setTimeout(
+      () => {
+        art.classList.remove('is-burning');
+        fx.remove();
+        done();
+      },
+      still ? 1200 : MERGE_MS,
+    ),
+  );
 }
 
 /**
