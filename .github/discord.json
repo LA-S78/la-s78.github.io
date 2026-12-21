@@ -221,6 +221,10 @@
       "name": "menu",
       "description": "Open the LA-S78 portal here in Discord",
       "type": 1
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ],
   "nap": [
@@ -459,6 +463,10 @@
       "name": "menu",
       "description": "Open the LA-S78 portal here in Discord",
       "type": 1
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ],
   "wlo": [
@@ -749,6 +757,10 @@
           "required": false
         }
       ]
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ]
 }

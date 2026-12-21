@@ -42,6 +42,11 @@ export function localizeCommands(commands, byLang) {
     (items || []).map((item) => {
       const copy = { ...item };
       if (table[item.description]) copy.description_localizations = table[item.description];
+      // A message command's name is what the menu shows (Discord: at most 32 characters)
+      if (item.type === 3 && table[item.name]) {
+        const names = Object.entries(table[item.name]).filter(([, v]) => v.length <= 32);
+        if (names.length) copy.name_localizations = Object.fromEntries(names);
+      }
       if (item.options) copy.options = walk(item.options);
       if (item.choices) {
         copy.choices = item.choices.map((c) =>

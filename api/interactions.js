@@ -29,6 +29,7 @@ import {
   handleLanternCommand,
   handleStickersCommand,
 } from './_bot_lantern.js';
+import { handleTranslateCommand } from './_bot_translate.js';
 import { setPart, withUsage } from './_usage.js';
 
 export const config = { api: { bodyParser: false } };
@@ -50,6 +51,8 @@ const COMMANDS = {
   fire: handleLanternCommand,
   stickers: handleStickersCommand,
   'fire-stats': handleFireStatsCommand,
+  // A message command (Apps → Translate on a message), not a slash command
+  Translate: handleTranslateCommand,
 };
 
 /** Buttons by custom_id prefix, checked in this order; anything else is a proposal review. */

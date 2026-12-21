@@ -5,6 +5,7 @@
     "format:check": "prettier --check \"**/*.{js,mjs,json}\""
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@resvg/resvg-js": "^2.6.2",
     "@vercel/blob": "^2.9.0",
     "discord-interactions": "^4.4.0",
