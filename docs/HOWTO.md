@@ -604,7 +604,12 @@ background away and outline it as for a new one, check the previews and press **
 picture for approval** (**Cancel the edit** to stop). Its name and details don't change. It
 waits in the list with the picture now beside it; once approved, it goes in with the next update
 like new stickers (the same **Download approved** file), and the sticker is then marked
-tool-made. **Undo last edit** (on Sticker art, press twice, once a sticker has been edited) asks
+tool-made. **Check with Claude first** (the switch beside the send button, off each time) has
+Claude look at the cut-out before it's sent, for a new sticker or a remade picture: background
+left behind, parts taken away, the subject cut off, outline gaps, specks or text. If it finds
+something, it lists it and the button becomes **Send anyway**; fix it and send again (it's
+checked again), or send it as it is. About half a cent a check, from the same monthly budget as
+Translate (see "Turn on Translate in Discord"). **Undo last edit** (on Sticker art, press twice, once a sticker has been edited) asks
 for the picture before to come back, shown in the list beside today's; it needs approval and an
 update too, and can be pressed again to go back further. The old pictures are kept in
 `images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
@@ -746,7 +751,8 @@ Discord or a chat).
 3. In Vercel → the project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`,
    marked **Sensitive**, for **Production** (and Preview if you want it on the test site's bot,
    which Discord doesn't call today). Optional: `TRANSLATE_MONTHLY_CENTS` (default 500 = $5 a
-   month) and `TRANSLATE_DAILY_PER_USER` (default 40).
+   month, for all Claude use: Translate and the Sticker editor's check) and
+   `TRANSLATE_DAILY_PER_USER` (default 40).
 4. Redeploy the live site (Deployments → the latest → Redeploy).
 5. The main servers get the command by themselves when this change reaches `main`
    (`.github/discord.json`). Alliance servers: a Steward runs `/registerbot` → **Sync All

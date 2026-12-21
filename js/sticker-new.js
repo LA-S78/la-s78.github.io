@@ -192,6 +192,7 @@
       list: [],
       edit: null,
       details: null, // the request whose details are being changed (its key)
+      reviewed: null, // the picture Claude found faults in (or couldn't check): sent anyway next
     };
     const urls = new Map(); // picture urls fetched (object URLs), by "id:file"
     const opt = (v, label, on) =>
@@ -231,7 +232,9 @@
         <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity" data-site-select>${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('pid_either'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
         <p class="sn-note sn-wide" id="sn-kind-note"></p>
+        <div class="sn-review sn-wide" id="sn-review" role="status" aria-live="polite" hidden></div>
         <div class="sn-actions sn-wide">
+          <label class="site-switch sn-check"><input type="checkbox" role="switch" id="sn-ai"> ${esc(L('check_ai'))}</label>
           <button type="submit" class="btn btn-primary" id="sn-send" disabled>${ic('plus')}<span>${esc(L('send'))}</span></button>
           <span class="sn-status" id="sn-status" role="status" aria-live="polite"></span>
         </div>
@@ -280,9 +283,71 @@
       $('sn-send').disabled = !ok || state.busy;
     }
 
+    // Claude's check (owner, 2026-12-21): optional, off every time the card opens and after each
+    // send (the form's reset); a picture it found faults in can be sent anyway, a changed one is
+    // checked again
+    function sendLabel() {
+      $('sn-send').querySelector('span').textContent = state.reviewed
+        ? L('send_anyway')
+        : L(state.edit ? 'send_edit' : 'send');
+    }
+    function clearReview() {
+      state.reviewed = null;
+      $('sn-review').hidden = true;
+      $('sn-review').innerHTML = '';
+      sendLabel();
+    }
+    /** Asks Claude about the sticker: true when it may be sent now. */
+    async function review(sticker) {
+      say(L('checking'));
+      const img = state.img;
+      const s = Math.min(1, 768 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = canvasOf(Math.round(img.naturalWidth * s), Math.round(img.naturalHeight * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const { ok, json } = await post({
+        type: 'lantern_sticker_check',
+        raw: c.toDataURL('image/jpeg', 0.85),
+        sticker,
+        lang: document.documentElement.lang || 'en',
+      }).catch(() => ({ ok: false, json: {} }));
+      const box = $('sn-review');
+      box.hidden = false;
+      say('');
+      if (ok && json.ok) {
+        box.className = 'sn-review sn-wide is-ok';
+        box.innerHTML = `<p>${esc(L('check_ok'))}</p>`;
+        return true;
+      }
+      box.className = 'sn-review sn-wide is-bad';
+      if (!ok) {
+        const code = ['not_set_up', 'resting', 'picture'].includes(json.error)
+          ? json.error
+          : 'failed';
+        // A failed check can be tried again; the others won't change, so it's sent anyway next
+        state.reviewed = code === 'failed' ? null : sticker;
+        box.innerHTML = `<p>${esc(L(`check_error_${code}`))}</p>`;
+      } else {
+        state.reviewed = sticker;
+        box.innerHTML = `<p>${esc(L('check_found'))}</p><ul>${(json.issues || [])
+          .map(
+            (i) =>
+              `<li><strong>${esc(L(`check_kind_${i.kind}`))}</strong>${i.where ? ` · ${esc(i.where)}` : ''}: ${esc(i.detail)}</li>`,
+          )
+          .join('')}</ul><p class="sn-note">${esc(L('check_note'))}</p>`;
+      }
+      sendLabel();
+      return false;
+    }
+
     /** Makes the sticker again from the raw with the choices now, and shows it. */
     function remake() {
       if (!state.img) return;
+      if (state.reviewed) {
+        // The faults listed were the old picture's: kept to read, but checked again on send
+        state.reviewed = null;
+        $('sn-review').classList.add('is-old');
+        sendLabel();
+      }
       const made = makeSticker(state.img, {
         removeBg: $('sn-bg').checked,
         tolerance: Number($('sn-tol').value),
@@ -356,7 +421,7 @@
       $('sn-form').classList.remove('is-edit');
       $('sn-editing').hidden = true;
       $('sn-make').hidden = true;
-      $('sn-send').querySelector('span').textContent = L('send');
+      clearReview();
       ready();
     }
 
@@ -373,7 +438,7 @@
       $('sn-form').classList.add('is-edit');
       $('sn-editing').hidden = false;
       $('sn-editing-text').textContent = L('editing', { name });
-      $('sn-send').querySelector('span').textContent = L('send_edit');
+      clearReview();
       $('sn-make').hidden = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say(L('edit_loading', { name }));
@@ -459,13 +524,21 @@
           ? L(code === 'player' ? 'error_player_or_id' : `error_${code}`)
           : L('error_failed');
 
+    $('sn-ai').addEventListener('change', () => {
+      if (!$('sn-ai').checked) clearReview();
+    });
+
     $('sn-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if ($('sn-send').disabled) return;
       state.busy = true;
       ready();
-      say(L('sending'));
       try {
+        if ($('sn-ai').checked) {
+          const picture = state.made.canvas.toDataURL('image/png');
+          if (state.reviewed !== picture && !(await review(picture))) return;
+        }
+        say(L('sending'));
         if (state.edit) {
           const { id, name } = state.edit;
           const sticker = state.made.canvas.toDataURL('image/png');
@@ -524,6 +597,7 @@
         }
         say(L('sent', { name: $('sn-name').value.trim() }), 'ok');
         $('sn-form').reset();
+        clearReview();
         delete $('sn-rarity').dataset.touched;
         state.img = state.made = state.file = null;
         state.idTouched = false;
