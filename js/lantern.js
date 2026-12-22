@@ -570,8 +570,8 @@ const SPOTS = [
   [0.71, 0.92],
   [0.29, 0.92],
 ];
-// Each picture's height of the tallest's 300 (_scripts/lantern_villagers.py), 1 to 8
-const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274];
+// Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
+const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 function drawCrowd() {

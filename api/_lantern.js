@@ -378,7 +378,7 @@ export function applyStoke(
 export const CROWD_MS = 15 * MIN;
 export const CROWD_KEEP = 12; // kept on the beacon
 export const CROWD_SHOWN = 6; // the scene's standing places
-export const VILLAGERS = 8;
+export const VILLAGERS = 16;
 /** A player's chosen one of the townsfolk (1 to VILLAGERS), or 0: chosen for them. */
 export const villagerPick = (v) => {
   const n = Number(v);
