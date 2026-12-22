@@ -2718,6 +2718,24 @@
   flex-shrink: 0;
   object-fit: contain;
 }
+/* Up to two buttons (the colour's, and Black's), one above the other */
+.ln-pick-acts {
+  display: grid;
+  gap: 4px;
+  justify-items: stretch;
+  flex-shrink: 0;
+  text-align: right;
+}
+.ln-pick-acts .ln-flame-dot {
+  width: 12px;
+  height: 12px;
+}
+/* Black's swatch is a switch, not one of the row's colours: set a little apart */
+.ln-flame-dark {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-color);
+}
 .ln-pick-text {
   display: grid;
   gap: 1px;
