@@ -23,7 +23,9 @@
 //           laid on top (both the same size and framing as the still picture)
 //           (Brick's still is its plain concrete self: only its Shiny is crystal; Pineapple
 //           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam;
-//           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him)
+//           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him;
+//           Puppet's keeps its outlined bar and still strings, her Shiny's bar tilts and
+//           its strings sway)
 //   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
 //           (`altEdited: <at>`: its picture was replaced from Steward Tools, the one before
 //           kept as old/<id>-alt-<at>.webp)
@@ -123,7 +125,7 @@ export const STICKERS = [
   { id: 'merllin', name: 'Merllin', player: 'Merllin', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
   { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   // A guest from another server (owner, 2026-12-15): on "Guests from afar"
-  { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true },
+  { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
   { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
   { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
