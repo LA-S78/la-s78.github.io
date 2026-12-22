@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Keep the Lantern Lit: the black flame's braziers (owner, 2026-12-21/22). Black is worn over a
-# colour (api/_lantern_flames.js): over gold it is the plain black flame (silver-white light),
+# colour (api/_lantern_flames.js): its light is that colour, gold over gold,
 # over red, blue, green or violet its light is that colour, over white a bright white.
 #
 # The flame is Gemini's painting (_art/lantern-black-flame/<state>.jpg: our brazier burning
@@ -33,7 +33,7 @@ STATES = ['smoldering', 'steady', 'roaring']
 THEMES = ['', 'christmas/', 'newyear/']
 # Each look's light: hue, saturation, and how strongly it lights the brazier
 LOOKS = {
-    'gold-black': (220, 0.06, 1.2),
+    'gold-black': (38, 1.0, 2.3),   # (a faint silver until 2026-12-23: too like white's)
     'red-black': (352, 1.0, 2.3),
     'blue-black': (205, 1.0, 2.3),
     'green-black': (120, 0.9, 2.3),

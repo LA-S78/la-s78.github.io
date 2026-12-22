@@ -12,8 +12,8 @@
 //
 // Black is not a colour of its own but burns over one (owner, 2026-12-22: "a modifier, rather
 // than a base colour"): a player who owns it switches it on and off, whatever colour they
-// wear. Over gold it is the plain black flame, its light a faint silver; over a colour a black
-// flame lit in that colour, white's a bright white (Gemini's painted flame,
+// wear. A black flame lit in that colour: gold over gold (a faint silver until 2026-12-23),
+// white's a bright white (Gemini's painted flame,
 // _scripts/lantern_black.py; white's was the first black flame until 2026-12-23). What the beacon shows is a "look": a
 // colour, or '<colour>-black' ('gold-black': plain black; new names, so no picture kept by a
 // browser or by Discord under the first black's address is shown for them).
@@ -83,6 +83,8 @@ export const FLAMES = [
   },
 ];
 export const DARK = 'black';
+/** Gold's own light, for black over it (owner, 2026-12-23: gold + black lit gold, as the others). */
+export const GOLD_LIGHT = { hue: 38, sat: 1, ember: ['#fde68a', '#f59e0b', '#b45309'] };
 /** The colours black burns over (all but itself; gold is ''). */
 export const COLOURS = FLAMES.filter((f) => f.id !== DARK);
 /** A colour with black over it, as the beacon shows it ('' : gold, so plain black). */
@@ -97,10 +99,10 @@ export const LOOKS = [
   ...[FLAMES.find((f) => f.id === DARK), ...COLOURS].map((f) => ({
     id: darkLook(f.id === DARK ? '' : f.id),
     dark: true,
-    // (over gold the light is black's own faint silver; over white a bright white)
-    hue: f.hue,
-    sat: f.sat,
-    ember: f.id === DARK ? f.ember : [f.ember[0], f.ember[1], '#0b0b0f'],
+    // (over gold the light is gold; over white a bright white)
+    ...((c) => ({ hue: c.hue, sat: c.sat, ember: [c.ember[0], c.ember[1], '#0b0b0f'] }))(
+      f.id === DARK ? GOLD_LIGHT : f,
+    ),
   })),
 ];
 export const FLAME_IDS = LOOKS.map((f) => f.id);
