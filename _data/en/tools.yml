@@ -2364,6 +2364,8 @@ season_pauses:
 # Keep the Lantern Lit (portal/lantern.html, js/lantern.js; docs/LANTERN-PLAN.md, step L2)
 lantern:
   page_title: "Keep the Lantern Lit"
+  support_line: "This game is free and has no ads. If you'd like to help with its running costs:"
+  support_link: "Support the site"
   ribbon: "[{tag}] {set} · Beacon level {level}"
   sign_in_needed: "Sign in with Discord to play."
   sign_in: "Sign in with Discord"

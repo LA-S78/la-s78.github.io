@@ -328,6 +328,15 @@ strings: [lantern]
         </section>
       </div>
     </div>
+    {% comment %}
+      A quiet line to the tip jar (owner, 2026-12-23: "noticeable, but not in your face,
+      obnoxious, or incentivised"): plain muted text under the game, to the site's Support page
+      (never Ko-fi itself, and nowhere near the Shop or coins). In the Activity it opens in
+      the browser (js/lantern.js).
+    {% endcomment %}
+    {% if site.kofi_page != "" %}
+    <p class="ln-support">{{ "lantern.support_line" | t }} <a id="ln-support-link" href="/{{ site.active_lang }}/support.html" data-site-href="{{ site.url }}/{{ site.active_lang }}/support.html">{{ "lantern.support_link" | t }}</a></p>
+    {% endif %}
   </div>
 
   <dialog class="ln-inspect" id="ln-inspect" aria-labelledby="ln-inspect-name">

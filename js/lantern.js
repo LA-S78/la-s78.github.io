@@ -47,6 +47,10 @@ const IDLE_MS = 30 * 60 * 1000;
 const t = (key, vars) => window.t(`lantern.${key}`, vars);
 const tn = (key, n, vars) => window.tn(`lantern.${key}`, n, vars);
 const $ = (id) => document.getElementById(id);
+// The line to the Support page: in the Discord Activity (its pages come through
+// *.discordsays.com) to the site itself, so it opens in the browser (js/activity-frame.js)
+if (/\.discordsays\.com$/.test(location.hostname) && $('ln-support-link'))
+  $('ln-support-link').href = $('ln-support-link').dataset.siteHref;
 const esc = (s) => window.escapeHtml?.(s) ?? String(s ?? '');
 const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
