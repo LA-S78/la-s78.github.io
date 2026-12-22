@@ -7,7 +7,7 @@
 // its outline found where the picture turns see-through and a dark haze round it, gave the
 // ring a grey cloud and banded edges on the pale card (owner, 2026-12-19). Black burns over a
 // colour (owner, 2026-12-22): over blue, green and violet the black ones are made again with
-// their edge in that colour (looks/<colour>-black/); over gold and white, looks/black/.
+// their fire inky black and bright in that colour (inkyFrame; looks/<colour>-black/); over gold and white, looks/black/.
 //
 // Run by hand after changing a frame or cover picture, or a colour (from the root):
 //     node _scripts/lantern_looks_colours.mjs [colour …]
@@ -15,7 +15,16 @@ import { mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { FLAMES } from '../api/_lantern_flames.js';
 import { DARK_LOOKS } from '../api/_lantern_looks.js';
-import { INK, RIM, blackFrame, hex, hueFrame, mix, smooth } from './lantern_recolour.mjs';
+import {
+  INK,
+  RIM,
+  blackFrame,
+  hueFrame,
+  inkyFrame,
+  mix,
+  rgb,
+  smooth,
+} from './lantern_recolour.mjs';
 
 const ROOT = new URL('../images/lantern/looks/', import.meta.url).pathname;
 // Each frame's hole (its radius, a share of the picture's side; _scripts/lantern_frame.py)
@@ -57,7 +66,9 @@ const turn = (f, data, w, h, file = '') =>
     ? hueFrame(data, w, h, f, null)
     : file.startsWith('frame-')
       ? blackRing(data, w, h, HOLES[file] || 0, f.rim)
-      : blackFrame(data, w, h, null, f.rim);
+      : f.inky
+        ? inkyFrame(data, w, h, f.inky, null)
+        : blackFrame(data, w, h, null, f.rim);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
     .webp(opaque ? { quality: 82 } : { quality: 85, alphaQuality: 100 })
@@ -75,8 +86,8 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 const all = [
   ...FLAMES.map((f) => (f.id === 'black' ? { ...f, rim: RIM } : f)),
   ...DARK_LOOKS.map((id) => {
-    const c = hex(FLAMES.find((f) => `${f.id}-black` === id).ember[1]);
-    return { id, rim: c.map((v) => Math.round(mix(v, 255, 0.15))) };
+    const { hue, sat } = FLAMES.find((f) => `${f.id}-black` === id);
+    return { id, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
   }),
 ];
 for (const f of all.filter((x) => !want.length || want.includes(x.id))) {
