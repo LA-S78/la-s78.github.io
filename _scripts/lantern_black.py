@@ -7,9 +7,11 @@
 # black, on green, three strengths), drawn the "inky" way the owner chose from the previews:
 # one black shape (the gaps between its tongues closed), the tongues' brightest edges showing
 # inside in the colour (mostly low down, where it is hottest), a rim of light on its edge, a
-# glow round it, sparks, and the colour's light on the brazier, with the bowl's black showing
-# through the gaps in its sides (gaps) (where the gold fire brightens
-# the cold one). It goes behind the bowl's front rim and post, sways over 18 frames, and is laid
+# glow round it, sparks, and the colour's light on the brazier (where the gold fire brightens
+# the cold one). It rises from charred logs, also Gemini's (logs-low.jpg, logs-high.jpg: a heap
+# on green, its cracks glowing white), which lie in the bowl and show through the gaps in its
+# sides, their cracks in the colour (owner, 2026-12-23; Gemini's flame came with a pool of
+# black in the bowl, left out: no_pool). It goes behind the bowl's front rim and post, sways over 18 frames, and is laid
 # on each theme's cold brazier.
 #
 # Writes images/lantern/flames/<look>/[<theme>/]brazier-<state>.webp for the looks gold-black,
@@ -43,6 +45,9 @@ LOOKS = {
     # match the other black flames"; it was the first black flame, lantern_flames.mjs's)
     'white-black': (30, 0.05, 2.0),
 }
+HEAP = (CX - 76, CY - 36, 152, 54)   # where the charred logs lie in the bowl: x, y, width, height
+# Which of Gemini's two heaps (fewer or more glowing cracks) each strength shows, and how bright
+HEAT = {'smoldering': ('low', 0.8), 'steady': ('high', 0.95), 'roaring': ('high', 1.3)}
 INNER = 0.6                          # how much of the tongues' edges shows inside (0: none)
 
 
@@ -165,6 +170,29 @@ def inky(flame, cold, hue, sat):
     return np.dstack([rgb * body[..., None] + glow * (1 - body[..., None]), out_a])
 
 
+def no_pool(flame):
+    """Gemini's flame without its pool of black in the bowl (the charred logs lie there: `heap`):
+    only the flame is kept. Above the bowl's back rim all of it is flame; inside the bowl,
+    only under where the flame stands just above that rim, fading out towards the bowl's
+    middle, so it rises from the logs."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    top = CY - B                                             # the back rim's far edge
+    a = flame[..., 3]
+    stands = a[int(top) - 22:int(top) + 2].max(axis=0)        # per column: flame just above the rim
+    stands = np.asarray(Image.fromarray((np.clip(stands, 0, 1) * 255).astype(np.uint8)[None, :])
+                        .filter(ImageFilter.BoxBlur(4))).astype(np.float32)[0] / 255
+    wide = np.asarray(Image.fromarray((np.clip(stands, 0, 1) * 255).astype(np.uint8)[None, :])
+                      .filter(ImageFilter.BoxBlur(14))).astype(np.float32)[0] / 255
+    stands = sm(0.35, 0.75, stands)[None, :]
+    wide = sm(0.08, 0.4, wide)[None, :]
+    # (just above the rim, the pool's own glow goes too: it ended in a straight line)
+    above = np.maximum(wide, 1 - sm(top - 30, top - 4, yy))
+    keep = np.where(yy < top, above, stands * (1 - sm(CY - 8, CY + 9, yy)))
+    out = flame.copy()
+    out[..., 3] = a * keep
+    return out
+
+
 def gaps(cold, roaring):
     """The gaps in the bowl's sides (0-1): where the roaring gold fire shows brightly through,
     under the rim."""
@@ -175,29 +203,88 @@ def gaps(cold, roaring):
     return blur(sm(0.14, 0.3, light) * under, 0.8)
 
 
-def lit(cold, gold, hue, sat, gain, holes):
+def logs(path):
+    """Gemini's heap of charred logs (on green; their cracks glow white), cut to its own box:
+    greys and alpha, full size."""
+    a = key(path)
+    ys, xs = np.where(a[..., 3] > 0.5)
+    return a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+
+
+def place(piece, box):
+    """A piece (RGBA floats) resized into box (x, y, w, h) of an empty brazier-sized picture."""
+    x, y, w, h = box
+    pm = np.dstack([piece[..., :3] * piece[..., 3:], piece[..., 3]])
+    img = Image.fromarray((pm * 255).round().astype(np.uint8), 'RGBA').resize((w, h), Image.LANCZOS)
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    out.paste(img, (x, y))
+    o = np.asarray(out).astype(np.float32) / 255
+    return np.dstack([o[..., :3] / np.maximum(o[..., 3:], 1e-3), o[..., 3]])
+
+
+def charred(v, hue, sat, gain):
+    """The logs' greys as burnt wood in a colour's light: all but black, their cracks (the
+    greys' brightest) glowing in the colour, with a little bloom round them."""
+    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
+    pale = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.3, 1.0), np.float32)
+    crack = sm(0.42, 0.85, v)
+    wood = (0.02 + 0.42 * np.clip(v, 0, 0.5))[..., None] * (0.75 + 0.25 * col)
+    glow = np.clip(crack * gain, 0, 1)[..., None]
+    bloom = np.clip(blur(crack, 2.5) * 0.7 * gain, 0, 1)[..., None]
+    rgb = wood * (1 - glow) + (col * 0.7 + pale * 0.3) * glow
+    return 1 - (1 - rgb) * (1 - col * bloom * (1 - glow))
+
+
+def heap(piece, hue, sat, gain):
+    """The bowl's opening: dark inside, the charred logs heaped in it (owner, 2026-12-23, from
+    Gemini's sketch: black logs with glowing cracks in the bowl and through its gaps, where a
+    pool of black at the top and bright gaps below didn't agree)."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    inbowl = blur((((xx - CX) / (A - 1)) ** 2 + ((yy - CY) / (B - 1)) ** 2 < 1).astype(np.float32), 1)
+    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
+    dark = np.dstack([np.ones((H, W, 3), np.float32) * 0.025 * (0.7 + 0.3 * col), inbowl])
+    p = place(piece, HEAP)
+    return over(dark, np.dstack([charred(p[..., 0], hue, sat, gain), p[..., 3]]))
+
+
+def lit(cold, gold, hue, sat, gain, holes, piece, heat):
     """The colour's light on the brazier: where the gold fire brightens the cold one. Through
-    the gaps in the bowl's sides (`holes`) shows the same black as fills the bowl (owner,
-    2026-12-23: the pool at the top and brightly glowing gaps didn't agree), with a thin edge
-    of the colour's light and a faint sheen."""
+    the gaps in the bowl's sides (`holes`) show the same charred logs as lie in the bowl
+    (`heap`), the lower part of Gemini's heap spread behind them."""
     lum = lambda p: 0.3 * p[..., 0] + 0.59 * p[..., 1] + 0.11 * p[..., 2]
     light = np.clip(lum(gold) - lum(cold), 0, 1) * (cold[..., 3] > 0.5) * (gold[..., 3] > 0.5)
     k = Image.fromarray((light * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
     light = np.asarray(k).astype(np.float32) / 255 * gain
     col = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.85, 1.0), np.float32)
     out = cold.copy()
+    # (the gaps' own gold light is not kept: the logs behind them light them now)
+    light = light * (1 - 0.8 * sm(0.3, 0.8, blur(holes, 3)))
     out[..., :3] = 1 - (1 - cold[..., :3]) * (1 - light[..., None] * col)   # screen
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    edge = np.clip(holes - sm(0.35, 0.75, blur(holes, 2.2)), 0, 1) * 1.3
-    sheen = 0.03 + 0.05 * (0.5 + 0.5 * np.sin(xx * 0.9 + yy * 0.35))
-    ink = sheen[..., None] * (0.6 + 0.4 * col) + col * (edge * 0.8)[..., None]
-    out[..., :3] = out[..., :3] * (1 - holes[..., None]) + ink * holes[..., None]
+    low = piece[int(piece.shape[0] * 0.3):]
+    low = np.dstack([low[..., :3] * low[..., 3:], np.ones(low.shape[:2], np.float32)])   # no green: black
+    behind = charred(place(low, (CX - A - 6, CY + 2, 2 * A + 12, 92))[..., 0], hue, sat, heat)
+    out[..., :3] = out[..., :3] * (1 - holes[..., None]) + behind * holes[..., None]
+    return out
+
+
+def frames_of(cold, gold, holes, painted, classic, wood, st, hue, sat, gain, mask, only=None):
+    """One brazier's frames: the lit brazier, the logs in its bowl (their cracks breathing),
+    the black flame over them."""
+    piece, heat = wood[HEAT[st][0]], HEAT[st][1]
+    flame = no_pool(inky(painted, classic, hue, max(sat, 0.0)))
+    base = lit(cold, gold, hue, max(sat, 0.06), gain, holes, piece, heat)
+    out = []
+    for n in (range(FRAMES) if only is None else [only]):
+        t = n / FRAMES
+        bed = heap(piece, hue, max(sat, 0.06), heat * (1 + 0.1 * np.sin(2 * np.pi * (t + 0.15))))
+        out.append(over(over(base, bed, mask), warp(flame, t), mask))
     return out
 
 
 def main():
     want = sys.argv[1:] or list(LOOKS)
     flames = {st: shrink(key(f'{ART}{st}.jpg')) for st in STATES}
+    wood = {k: logs(f'{ART}logs-{k}.jpg') for k in ('low', 'high')}
     mask = in_front_mask()
     classic = load(f'{LN}brazier-cold.webp')
     made = 0
@@ -211,9 +298,8 @@ def main():
             cold = load(f'{LN}{theme}brazier-cold.webp')
             holes = gaps(cold, load(f'{LN}{theme}brazier-roaring.webp'))
             for st in STATES:
-                flame = inky(flames[st], classic, hue, max(sat, 0.0))
-                base = lit(cold, load(f'{LN}{theme}brazier-{st}.webp'), hue, max(sat, 0.06), gain, holes)
-                frames = [over(base, warp(flame, n / FRAMES), mask) for n in range(FRAMES)]
+                frames = frames_of(cold, load(f'{LN}{theme}brazier-{st}.webp'), holes, flames[st], classic,
+                                   wood, st, hue, sat, gain, mask)
                 ims = [Image.fromarray((np.clip(f, 0, 1) * 255).round().astype(np.uint8), 'RGBA') for f in frames]
                 ims[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=ims[1:],
                             duration=DELAY, loop=0, quality=82, method=6)
