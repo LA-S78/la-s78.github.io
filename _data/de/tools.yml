@@ -2682,11 +2682,8 @@ support:
   carried: "{amount} aus dem letzten Monat übertragen"
   surplus: "{amount} sind bereits in den nächsten Monat übertragen. Vielen Dank!"
   tier_bot: Der Discord-Bot
-  tier_bot_why: Claude übersetzt Nachrichten in Discord
   tier_site: Die Website
-  tier_site_why: Die Domain, das Hosting und der Shop des Spiels
   tier_dev: Entwicklung
-  tier_dev_why: Die KI-Tools, die zum Erstellen der Seite und des Spiels verwendet werden
   tier_progress: "{got} von {need}"
   tier_done: Gedeckt
   tip: Ein Trinkgeld auf Ko-fi hinterlassen ↗

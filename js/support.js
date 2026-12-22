@@ -428,7 +428,7 @@
     <div class="jar-tier-head"><span>${done ? '✓ ' : ''}${esc(t(name))}</span><span>${esc(
       done ? t('tier_done') : t('tier_progress', { got: money(got), need: money(tier.pence) }),
     )}</span></div>
-    <small>${esc(t(`${name}_why`))}</small>
+    <small>${esc(t(`${name}_for`))}</small>
   </div>
 </li>`,
       };

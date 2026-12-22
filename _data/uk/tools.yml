@@ -2704,11 +2704,8 @@ support:
   carried: "{amount} перенесено з минулого місяця"
   surplus: "{amount} вже перенесено на наступний місяць. Дякуємо!"
   tier_bot: Discord-бот
-  tier_bot_why: Claude перекладає повідомлення в Discord
   tier_site: Вебсайт
-  tier_site_why: Домен, хостинг та магазин гри
   tier_dev: Розробка
-  tier_dev_why: AI-інструменти, що використовуються для розробки сайту та гри
   tier_progress: "{got} з {need}"
   tier_done: Покрито
   tip: Залишити чайові на Ko-fi ↗
