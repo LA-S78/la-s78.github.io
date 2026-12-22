@@ -24,6 +24,7 @@ import {
   mix,
   rgb,
   smooth,
+  whiteCover,
 } from './lantern_recolour.mjs';
 
 const ROOT = new URL('../images/lantern/looks/', import.meta.url).pathname;
@@ -63,7 +64,10 @@ function blackRing(data, w, h, hole, edge = RIM) {
 }
 const turn = (f, data, w, h, file = '') =>
   !f.rim
-    ? hueFrame(data, w, h, f, null)
+    ? // (white's covers, and a book's pieces, are made their own way; its frame as a hue)
+      f.id === 'white' && !file.startsWith('frame-')
+      ? whiteCover(data, w, h)
+      : hueFrame(data, w, h, f, null)
     : file.startsWith('frame-')
       ? blackRing(data, w, h, HOLES[file] || 0, f.rim)
       : f.inky

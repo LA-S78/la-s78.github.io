@@ -277,3 +277,41 @@ export function whiteFrame(
   }
   return out;
 }
+
+/**
+ * A book cover's fire in white (owner, 2026-12-23), as whiteFrame makes the brazier's but with
+ * no cold picture to compare: as a pale hue its dimmer flames were mid-grey (smoke, not
+ * fire), the fire's orange glow stayed on the page edges and dark red spots among the flames.
+ * The flames are lifted (`lift`: a dim orange flame is still a bright white one), what is
+ * warm and close among them loses its colour, and the glow on the pages turns a pale warm
+ * white. The parchment and the leather away from the fire stay as painted.
+ */
+export function whiteCover(data, w, h, { hue = 36, tint = 0.13, lift = 0.55 } = {}) {
+  const mask = flameMask(data, w, h, false);
+  const near = blur2(mask, w, h, 5);
+  const out = Buffer.from(data);
+  for (let i = 0; i < w * h; i++) {
+    if (!data[i * 4 + 3]) continue;
+    const [ph, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+    const warm = ph <= 70 || ph >= 340;
+    const k = Math.min(1, mask[i] * 1.3);
+    const heat = v * (1 - 0.45 * s);
+    const core = smooth(0.35, 0.75, heat);
+    const c = rgb(hue, tint * (1 - core), Math.min(1, Math.pow(v, lift) * (0.9 + 0.14 * core)));
+    // Among the flames: dark red and brown left between them, as grey as charred leather
+    const among = warm ? smooth(0.25, 0.6, near[i]) * smooth(0.3, 0.5, s) * 0.85 : 0;
+    // On the pages: the fire's glow (brighter and more coloured than parchment)
+    // (and its yellow specks: hue past the warm range)
+    const glow =
+      ph > 50 && ph <= 90
+        ? smooth(0.1, 0.18, s) * smooth(0.6, 0.8, v)
+        : warm
+          ? smooth(0.24, 0.38, s) * smooth(0.6, 0.8, v)
+          : 0;
+    const g = rgb(hue, Math.min(s, 0.14), v);
+    const t = Math.max(among, glow);
+    for (let j = 0; j < 3; j++)
+      out[i * 4 + j] = Math.round(mix(mix(data[i * 4 + j], g[j], t), c[j], k));
+  }
+  return out;
+}
