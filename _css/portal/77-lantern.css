@@ -1793,6 +1793,85 @@
   bottom: 13%;
   width: 35%;
 }
+/* Who's been at the fire lately (owner, 2026-12-23; js/lantern.js drawCrowd): townsfolk on the
+   scene's floor, behind the brazier and the scene's front objects. Only in a scene. */
+.ln-crowd {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-crowd,
+.ln-app[data-ln-theme='newyear'] .ln-crowd {
+  display: block;
+  position: absolute;
+  inset: 0;
+  /* Its own layer, so the townsfolk sort among themselves and stay under the brazier */
+  z-index: 0;
+  pointer-events: none;
+}
+.ln-villager {
+  position: absolute;
+  transform: translateX(-50%);
+  animation: ln-villager-in 0.6s ease-out;
+}
+.ln-villager img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: brightness(0.86) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+}
+/* Those right of the fire face it */
+.ln-villager[data-side='r'] img {
+  transform: scaleX(-1);
+}
+.ln-villager-name {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  max-width: 5.5rem;
+  padding: 0 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgba(10, 14, 24, 0.72);
+  color: #f4e9cf;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.ln-villager.is-mine .ln-villager-name {
+  color: #1c1305;
+  background: color-mix(in srgb, var(--ln-brass) 88%, #fff);
+}
+/* More than there are places: a small count in the corner */
+.ln-crowd[data-more]:not([data-more=''])::after {
+  content: attr(data-more);
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 100;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(10, 14, 24, 0.72);
+  color: #f4e9cf;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+/* An event's thief or trader stands on the left: the townsfolk there step away */
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'] {
+  display: none;
+}
+@keyframes ln-villager-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-villager {
+    animation: none;
+  }
+}
 /* The scene's nearest objects, over the figures: the scene and its firelight drawn again,
    cut to where those objects are (scene-front.webp, _scripts/lantern_scene_props.py) */
 .ln-front {
