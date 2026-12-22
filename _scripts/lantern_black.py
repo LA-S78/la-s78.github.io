@@ -19,10 +19,12 @@
 #     node _scripts/lantern_flames.mjs gold-black red-black blue-black green-black violet-black white-black
 # for their scene lights and Discord pictures.
 #
-# Run by hand (from the root; Pillow and numpy):  python3 -I _scripts/lantern_black.py [look …]
+# Run by hand (from the root; Pillow, numpy and scipy):  python3 -I _scripts/lantern_black.py [look …]
 import colorsys, os, shutil, sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
+from scipy.spatial import ConvexHull
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = ROOT + '/_art/lantern-black-flame/'
@@ -188,7 +190,7 @@ def no_pool(flame):
     stands = sm(0.35, 0.75, stands)[None, :]
     wide = sm(0.08, 0.4, wide)[None, :]
     # (just above the rim, the pool's own glow goes too: it ended in a straight line)
-    above = np.maximum(wide, 1 - sm(top - 30, top - 4, yy))
+    above = np.maximum(np.maximum(stands, wide * (1 - sm(top - 16, top, yy))), 1 - sm(top - 30, top - 4, yy))
     keep = np.where(yy < top, above, stands * (1 - sm(CY - 8, CY + 9, yy)))
     out = flame.copy()
     out[..., 3] = a * keep
@@ -202,7 +204,17 @@ def gaps(cold, roaring):
     light = np.clip(lum(roaring) - lum(cold), 0, 1) * (cold[..., 3] > 0.5)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     under = sm(CY + 4, CY + 14, yy) * (1 - sm(CY + 78, CY + 92, yy)) * (np.abs(xx - CX) < A + 4)
-    return blur(sm(0.11, 0.24, light) * under, 0.8)
+    # Each gap whole (its convex outline): the fire doesn't show through the painted logs
+    # lying in it, and they'd be left as a second, grey set of logs (owner)
+    lab, n = ndimage.label(ndimage.binary_opening(sm(0.11, 0.24, light) * under > 0.5))
+    img = Image.new('L', (W, H), 0)
+    for i in range(1, n + 1):
+        ys, xs = np.where(lab == i)
+        if len(ys) < 40 or ys.max() - ys.min() < 8:
+            continue
+        pts = np.column_stack([xs, ys])
+        ImageDraw.Draw(img).polygon([tuple(q) for q in pts[ConvexHull(pts).vertices].tolist()], fill=255)
+    return blur(np.asarray(img).astype(np.float32) / 255, 0.8)
 
 
 def logs(path):
