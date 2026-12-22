@@ -100,8 +100,9 @@
           : ''
       }${
         // Alt art (owner, 2026-12-23): added in the Sticker editor, for a sticker with none
+        // (with alt art: its picture beside the button, so it's plain what Edit alt changes)
         s.alt
-          ? `<button type="button" class="btn btn-secondary sc-edit-btn" data-altedit="${esc(s.id)}" title="${esc(L('alt_edit_hint'))}">${ic('pencil')}<span>${esc(L('alt_edit'))}</span></button>`
+          ? `<a class="sc-alt-pic" href="${DIR}alt/${esc(s.id)}.webp" target="_blank" rel="noopener" title="${esc(L('alt_pic'))}: ${esc(s.name)}"><img src="${DIR}alt/${esc(s.id)}.webp" alt="${esc(L('alt_pic'))}" loading="lazy" decoding="async"></a><button type="button" class="btn btn-secondary sc-edit-btn" data-altedit="${esc(s.id)}" title="${esc(L('alt_edit_hint'))}">${ic('pencil')}<span>${esc(L('alt_edit'))}</span></button>`
           : `<button type="button" class="btn btn-secondary sc-edit-btn" data-alt="${esc(s.id)}" title="${esc(L('alt_add_hint'))}">${ic('plus')}<span>${esc(L('alt_add'))}</span></button>`
       }</span>`;
   }

@@ -845,6 +845,7 @@
 .sc-edit {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   margin: 0.25rem 0;
 }
@@ -852,6 +853,21 @@
 .sc-edit-btn {
   padding: 2px 8px;
   font-size: 0.72rem;
+}
+
+/* A sticker's alt art, small, beside its Edit alt button */
+.sc-alt-pic {
+  display: inline-flex;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.sc-alt-pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .sc-edit-btn.is-sure {

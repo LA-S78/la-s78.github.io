@@ -1980,6 +1980,7 @@ sticker_check:
   alt_add: "Alt art"
   alt_add_hint: "Add alt art for this sticker in the Sticker editor"
   alt_edit: "Edit alt"
+  alt_pic: "Alt art"
   alt_edit_hint: "Remake this sticker's alt art from its raw picture, or replace it with a new one, in the Sticker editor"
   undo_sure: "Press again to undo"
   search: "Find a sticker"
