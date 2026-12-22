@@ -348,6 +348,7 @@ export function applyStoke(
       best: bestLevel(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
       last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
+      crowd: crowdWith(b.crowd, { uid, name }, now),
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
@@ -364,6 +365,33 @@ export function applyStoke(
     xp: rewarded ? (relit ? RELIGHT_XP : STOKE_XP) : 0,
     dropped,
   };
+}
+
+/**
+ * Who's been at the fire lately (owner, 2026-12-23: "currently playing" players as characters
+ * in the scene, on the site and the Activity). Kept on the beacon itself, which a stoke or a
+ * claim saves anyway, so it costs no store command and no message: the players who stoked or
+ * claimed in the last CROWD_MS, newest last, each once. The page stands one of the townsfolk
+ * (images/lantern/villagers/) on the scene's floor for each, with their name in the game.
+ */
+export const CROWD_MS = 15 * MIN;
+export const CROWD_KEEP = 12; // kept on the beacon
+export const CROWD_SHOWN = 6; // the scene's standing places
+export const VILLAGERS = 8;
+const crowdWith = (crowd, { uid, name }, now) =>
+  uid
+    ? [
+        ...(Array.isArray(crowd) ? crowd : []).filter(
+          (c) => c && c.uid !== String(uid) && now - c.at < CROWD_MS,
+        ),
+        { uid: String(uid), name: String(name || '').slice(0, 40), at: now },
+      ].slice(-CROWD_KEEP)
+    : crowd || [];
+/** Which of the townsfolk a player is: always the same one, from their ID (which isn't sent). */
+export function villagerOf(uid) {
+  let h = 0;
+  for (const ch of String(uid)) h = (h * 31 + ch.charCodeAt(0)) % 9973;
+  return (h % VILLAGERS) + 1;
 }
 
 /** A sticker falling: which one (by rarity odds), and Shiny (by the level, the Hearth's luck). */
@@ -401,6 +429,7 @@ export function applyClaim(b0, { now, name, uid = null }) {
       fuel,
       at: now,
       drop: null,
+      crowd: crowdWith(b.crowd, { uid, name }, now),
       // (uid: for the leaderboard's snatches; the page and Discord show the name only)
       lastClaim: {
         name,
@@ -1241,6 +1270,27 @@ const placeAmong = (xps, mine) => {
  * The beacon as the page gets it (the page burns the oil down itself between checks). `uid`:
  * the page's player (null for the live news, which everyone hears: `last.mine` is then false).
  */
+function crowdView(b, uid, now) {
+  const here = (Array.isArray(b.crowd) ? b.crowd : []).filter((c) => now - c.at < CROWD_MS);
+  // Each their own of the townsfolk where it can be: the one after, when theirs is taken by
+  // someone who came before (so a player mostly keeps theirs)
+  const taken = new Set();
+  const figOf = (c) => {
+    let fig = villagerOf(c.uid);
+    for (let i = 0; i < VILLAGERS && taken.has(fig); i += 1) fig = (fig % VILLAGERS) + 1;
+    taken.add(fig);
+    return fig;
+  };
+  return {
+    crowd: here.slice(-CROWD_SHOWN).map((c) => ({
+      name: c.name,
+      fig: figOf(c),
+      at: c.at,
+      ...(uid && c.uid === uid ? { mine: true } : {}),
+    })),
+    crowdMore: Math.max(0, here.length - CROWD_SHOWN),
+  };
+}
 export function beaconView(b, uid, now, { reveal = false } = {}) {
   const fuel = fuelAt(b, now);
   // A sticker that just fell, held back from the pages until Discord has it (markHeld): kept
@@ -1298,6 +1348,8 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
     // A page that looked while one is hidden looks again once it shows (it may have missed
     // the news); says nothing of what fell
     ...(hidden ? { recheck: b.drop.hold.until - now } : {}),
+    // Who's been at the fire lately, newest last: a name and which of the townsfolk, no IDs
+    ...crowdView(b, uid, now),
     lastClaim: b.lastClaim
       ? {
           name: b.lastClaim.name,

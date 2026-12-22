@@ -281,6 +281,7 @@ function draw() {
   ]
     .filter(Boolean)
     .join(' · ');
+  drawCrowd();
   // A waiting sticker
   const drop = $('ln-drop');
   const had = !drop.hidden;
@@ -552,6 +553,69 @@ const num = (n) => new Intl.NumberFormat(lang()).format(n);
 const boosterName = (id) => t(`booster_${id}`);
 const upgradeName = (id) => t(`hearth_${id}`);
 const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
+
+/**
+ * Who's been at the fire lately (owner, 2026-12-23): one of the townsfolk on a scene's floor
+ * for each player who stoked or claimed in the last quarter of an hour, their name over them.
+ * SPOTS: where they stand (across, down: fractions of the scene), the same in both scenes,
+ * taken from each scene's open floor (_art/lantern-scene-masks/); three each side of the
+ * brazier, so the left ones make way for an event's thief or trader (77-lantern.css). A player
+ * keeps their place while they stay; a newcomer takes a free one.
+ */
+const SPOTS = [
+  [0.8, 0.8],
+  [0.2, 0.8],
+  [0.91, 0.86],
+  [0.09, 0.86],
+  [0.71, 0.92],
+  [0.29, 0.92],
+];
+// Each picture's height of the tallest's 300 (_scripts/lantern_villagers.py), 1 to 8
+const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274];
+const CROWD_MS = 15 * 60 * 1000;
+const crowdSpots = new Map(); // name → spot
+function drawCrowd() {
+  const box = $('ln-crowd');
+  if (!box) return;
+  const b = state.data.beacon;
+  const now = serverNow();
+  const here = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
+  for (const name of [...crowdSpots.keys()])
+    if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  for (const c of here) {
+    if (crowdSpots.has(c.name)) continue;
+    const free = SPOTS.findIndex((_, i) => ![...crowdSpots.values()].includes(i));
+    if (free >= 0) crowdSpots.set(c.name, free);
+  }
+  const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
+  for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
+  for (const [name, c] of want) {
+    if ([...box.children].some((el) => el.dataset.name === name)) continue;
+    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const el = document.createElement('div');
+    // (the live news doesn't say whose: by name then)
+    const mine = c.mine || name === state.data.me?.name;
+    el.className = `ln-villager${mine ? ' is-mine' : ''}`;
+    el.dataset.name = name;
+    el.dataset.side = x < 0.5 ? 'l' : 'r';
+    el.style.left = `${x * 100}%`;
+    el.style.bottom = `${(1 - y) * 100}%`;
+    // Nearer ones a little bigger, and in front
+    // (the size of an event's thief or trader: owner, 2026-12-23; neighbours overlap a little)
+    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[c.fig - 1] / 300)}%`;
+    el.style.zIndex = String(Math.round(y * 100));
+    const img = document.createElement('img');
+    img.src = `/images/lantern/villagers/${c.fig}.webp`;
+    img.alt = '';
+    img.decoding = 'async';
+    const label = document.createElement('span');
+    label.className = 'ln-villager-name';
+    label.textContent = name;
+    el.append(img, label);
+    box.append(el);
+  }
+  box.dataset.more = b.crowdMore > 0 ? `+${b.crowdMore}` : '';
+}
 
 /** The Hearth's upgrades with their progress, and the boosters, with what the player can do. */
 function drawShop() {
