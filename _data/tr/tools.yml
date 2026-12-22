@@ -2682,11 +2682,8 @@ support:
   carried: geçen aydan {amount} devredildi
   surplus: "{amount} şimdiden gelecek aya devredildi. Teşekkürler!"
   tier_bot: Discord botu
-  tier_bot_why: Discord'da mesajları çeviren Claude
   tier_site: Web sitesi
-  tier_site_why: Alan adı, barındırma ve oyunun mağazası
   tier_dev: Geliştirme
-  tier_dev_why: Siteyi ve oyunu oluşturmak için kullanılan yapay zeka araçları
   tier_progress: "{need} içinden {got}"
   tier_done: Karşılandı
   tip: Ko-fi üzerinden bahşiş bırak ↗

@@ -2682,11 +2682,8 @@ support:
   carried: "{amount} reporté du mois dernier"
   surplus: "{amount} est déjà reporté sur le mois prochain. Merci !"
   tier_bot: Le bot Discord
-  tier_bot_why: Claude traduit les messages sur Discord
   tier_site: Le site web
-  tier_site_why: Le domaine, l'hébergement et la boutique du jeu
   tier_dev: Développement
-  tier_dev_why: Les outils IA utilisés pour créer le site et le jeu
   tier_progress: "{got} sur {need}"
   tier_done: Couvert
   tip: Laisser un pourboire sur Ko-fi ↗

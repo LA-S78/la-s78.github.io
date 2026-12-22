@@ -2682,11 +2682,8 @@ support:
   carried: "{amount} riportati dal mese scorso"
   surplus: "{amount} sono già stati trasferiti al mese prossimo. Grazie!"
   tier_bot: Il bot di Discord
-  tier_bot_why: Claude che traduce i messaggi su Discord
   tier_site: Il sito web
-  tier_site_why: Il dominio, l'hosting e lo store del gioco
   tier_dev: Sviluppo
-  tier_dev_why: Gli strumenti AI usati per creare il sito e il gioco
   tier_progress: "{got} su {need}"
   tier_done: Coperto
   tip: Lascia una mancia su Ko-fi ↗

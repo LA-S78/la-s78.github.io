@@ -2704,11 +2704,8 @@ support:
   carried: "{amount} перенесено с прошлого месяца"
   surplus: "{amount} уже перенесено на следующий месяц. Спасибо!"
   tier_bot: Бот Discord
-  tier_bot_why: Claude для перевода сообщений в Discord
   tier_site: Сайт
-  tier_site_why: Домен, хостинг и хранилище данных игры
   tier_dev: Разработка
-  tier_dev_why: ИИ-инструменты, используемые для создания сайта и игры
   tier_progress: "{got} из {need}"
   tier_done: Оплачено
   tip: Оставить чаевые на Ko-fi ↗
