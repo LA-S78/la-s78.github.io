@@ -2686,7 +2686,6 @@ activity:
       sub: Faro e album adesivi di WLO
 support:
   title: Mantieni accese le luci
-  intro: LA-S78 è gratuito e non ha pubblicità, ma costa un po' ogni mese per funzionare. Se vuoi dare una mano, una mancia riempirà la lanterna qui sotto. Una volta coperto il mese, il barattolo si chiude fino al prossimo.
   gift: Le mance sono donazioni volontarie. Non si vende nulla e fare una donazione non sblocca alcun contenuto.
   loading: Controllo della lanterna…
   failed: Impossibile controllare la lanterna in questo momento. Le mance funzionano comunque.
