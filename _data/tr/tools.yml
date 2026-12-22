@@ -1879,7 +1879,6 @@ sticker_check:
   title: Çıkartma sanatı
   loading: Çıkartmalar yükleniyor…
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help: 'Keep the Lantern Lit çıkartmalarının her biri üç görselden oluşur: ham (çıkartmanın yapıldığı orijinal, gönderildiği haliyle görsel), normal (oyuncuların gördüğü) ve Parlak (hareketli olan). Tamamlanmış çıkartmalar her üçünü de içerir. Açmak için bir görsele dokunun.'
   filter: Göster
   filter_all: Hepsi
   filter_complete: Tamamlanmış
@@ -1921,7 +1920,6 @@ sticker_check:
   no_shiny_ach: Bu başarı için Parlak görsel yok
 sticker_new:
   title_editor: Sticker düzenleyici
-  help_editor: Bir oyuncunun ham fotoğrafından yeni bir sticker oluşturun veya oyunda hâlihazırda bulunan bir sticker'ı yeniden yapmak için Sticker sanatı kısmında Düzenle'ye basın. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici bunu onaylar ve onaylanan stickerlar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
   raw: Ham fotoğraf (PNG, WebP veya JPEG)
   preview_light: Albümde
   preview_dark: Koyu modda

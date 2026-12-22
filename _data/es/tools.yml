@@ -1879,7 +1879,6 @@ sticker_check:
   title: Arte de pegatinas
   loading: Cargando las pegatinas…
   failed: 'Las pegatinas no pudieron cargarse: {error}'
-  help: 'Cada pegatina de Keep the Lantern Lit con sus tres imágenes: cruda (la imagen original desde la que se creó la pegatina, tal como se envió), normal (la imagen que ven los jugadores) y brillante (la animada). Las pegatinas completas tienen las tres. Toca una imagen para abrirla.'
   filter: Mostrar
   filter_all: Todas
   filter_complete: Completas
@@ -1921,7 +1920,6 @@ sticker_check:
   no_shiny_ach: No hay brillante para este logro
 sticker_new:
   title_editor: Editor de stickers
-  help_editor: Crea un nuevo sticker a partir de una imagen original, o presiona Editar en el arte del sticker para rehacer uno que ya esté en el juego. Elige la imagen, revisa la vista previa, indica quién es y envíalo. Un Steward lo aprobará y los stickers aprobados se añadirán al juego con la próxima actualización del sitio. Solo los Stewards pueden ver esto.
   raw: Imagen original (PNG, WebP o JPEG)
   preview_light: En el álbum
   preview_dark: En modo oscuro

@@ -1879,7 +1879,6 @@ sticker_check:
   title: Arte adesivi
   loading: Caricamento degli adesivi…
   failed: 'Impossibile caricare gli adesivi: {error}'
-  help: 'Ogni adesivo Keep the Lantern Lit con le sue tre immagini: raw (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), regolare (l''immagine che vedono i giocatori) e Shiny (quella animata). Gli adesivi completi hanno tutte e tre le versioni. Tocca un''immagine per aprirla.'
   filter: Mostra
   filter_all: Tutti
   filter_complete: Completi
@@ -1921,7 +1920,6 @@ sticker_check:
   no_shiny_ach: Nessun Shiny per questo obiettivo
 sticker_new:
   title_editor: Editor sticker
-  help_editor: Crea un nuovo sticker dall'immagine grezza di un giocatore, oppure premi Modifica su un'opera esistente per rifarne una già nel gioco. Seleziona l'immagine, controlla l'anteprima, specifica di chi si tratta e invia. Uno Steward la approverà e gli sticker approvati verranno aggiunti al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questo.
   raw: Immagine grezza (PNG, WebP o JPEG)
   preview_light: Sull'album
   preview_dark: Su sfondo scuro

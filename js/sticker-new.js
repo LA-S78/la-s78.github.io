@@ -229,7 +229,7 @@
 
     el.innerHTML = `
       <h3>${ic('image')}${esc(L('title_editor'))}</h3>
-      <p class="st-help">${esc(L('help_editor'))}</p>
+      <p class="st-help">${esc(L('help_editor_pic'))}</p>
       <form class="sn-form" id="sn-form" novalidate>
         <div class="sn-editing sn-wide" id="sn-editing" hidden>
           <p id="sn-editing-text"></p>
