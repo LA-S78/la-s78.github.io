@@ -2056,41 +2056,41 @@ lantern_access:
 lantern_engage:
   title: Laternen-Engagement
   loading: Lädt…
-  failed: 'Die Engagement-Zahlen konnten nicht geladen werden: {error}'
-  help: Was Spieler bei "Keep the Lantern Lit" auf der Website, in der Discord-Aktivität und in Discord selbst tun. Gezählt seit Hinzufügen dieses Trackers und gespeichert für {days} Tage.
+  failed: 'Die Engagement-Daten konnten nicht geladen werden: {error}'
+  help: Was Spieler bei "Halte die Laterne brennend" auf der Website, in der Discord-Aktivität und in Discord selbst tun. Gezählt seit Hinzufügen dieses Trackers und gespeichert für {days} Tage.
   range: Zeitraum
   range_days: Letzte {n} Tage
   reload: Aktualisieren
-  state_on: 'Zählung läuft: Was Spieler tun, wird jetzt gezählt.'
-  state_off: 'Pausiert: Es wird nichts gezählt. Vorherige Zählungen bleiben erhalten.'
+  state_on: 'Zählen: Die Aktivitäten der Spieler werden aktuell gezählt.'
+  state_off: 'Pausiert: Es wird nichts gezählt. Vorherige Daten bleiben erhalten.'
   pause: Pause
-  resume: Zählung fortsetzen
-  push_on: 'Live-Updates: an. Seiten sehen Stokes und Sticker in Echtzeit.'
-  push_off: 'Live-Updates: aus. Kein nutzbarer Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und sehen Sticker verspätet.'
-  device_on: 'Telefon-Benachrichtigungen: an, mit Schlüssel …{key}. {n} Geräte registriert.'
+  resume: Zählen fortsetzen
+  push_on: 'Live-Updates: an. Seiten erfassen Stoker und Sticker, sobald sie auftreten.'
+  push_off: 'Live-Updates: aus. Kein verwendbarer Ably-Key (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und sehen Sticker verspätet.'
+  device_on: 'Telefon-Benachrichtigungen: an, mit Key …{key}. {n} Geräte angemeldet.'
   device_off: 'Telefon-Benachrichtigungen: aus. VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY sind in Vercel nicht gesetzt (Tab Site → Key maker).'
-  hold_wait: 'Sticker-Timing: an. Ein Sticker erscheint auf der Website ca. 1 s nachdem er in Discord auftaucht, da Discord etwa so lange braucht, um ihn Spielern anzuzeigen.'
+  hold_wait: 'Sticker-Timing: an. Ein Sticker erscheint auf der Website ca. 1 Sekunde nachdem er in Discord auftaucht, da Discord etwa so lange braucht, um ihn den Spielern anzuzeigen.'
   hold_off: 'Sticker-Timing: aus. Ein Sticker erscheint auf der Website, sobald er fällt, kurz bevor er in Discord ist.'
   hold_turn_off: Ausschalten
   hold_turn_on: Einschalten
-  push_key: 'Verwendeter Schlüssel: {name} (Name im Ably-Dashboard unter API Keys). Falls Ably ihn ablehnt, steht der Grund in den Vercel-Logs nach "Push (".'
-  push_key_odd: 'Das Geheimnis enthält Anführungszeichen oder Leerzeichen, die ein Ably-Schlüssel nie hat: Bitte erneut in Vercel einfügen.'
-  players_all: Unterschiedliche Spieler, letzte {n} Tage
+  push_key: 'Verwendeter Key: {name} (Name im Ably-Dashboard unter API Keys). Wenn Ably ihn ablehnt, steht der Grund in den Vercel-Logs nach "Push (".'
+  push_key_odd: 'Das Geheimnis enthält Anführungszeichen oder Leerzeichen, was bei einem Ably-Key nicht vorkommt: Füge es erneut in Vercel ein.'
+  players_all: Verschiedene Spieler, letzte {n} Tage
   via_web: Website
   via_activity: Aktivität
   via_discord: Discord
-  actions_title: Aktivitäten der Spieler
+  actions_title: Spieleraktivitäten
   col_action: Aktion
   event_open: Seite geöffnet
-  event_stoke: Stokes
+  event_stoke: Stoker
   event_claim: Sticker beansprucht
-  event_late: Beanspruchung zu spät
-  event_claim_time: Durchschn. Beanspruchungszeit
+  event_late: Beanspruchung zu spät gedrückt
+  event_claim_time: Durchschnittliche Beanspruchungszeit
   event_catch: Funken gefangen
   event_album: Album oder Profil geöffnet
-  event_reroll: Rerolls
-  event_burn: Burns
-  event_merge: Merges
+  event_reroll: Neu würfeln
+  event_burn: Verbrennungen
+  event_merge: Zusammenführungen
   event_alt: Alt-Art
   event_shop: Shop geöffnet
   event_give: Geschenke an den Herd
@@ -2098,15 +2098,16 @@ lantern_engage:
   event_share: Alben oder Profile geteilt
   event_stats: Bestenlisten geöffnet
   event_refresh: Nachricht aktualisiert
-  event_event: Bei Events geholfen (Schilde, Suchen)
+  event_event: Events unterstützt (Schilde, Suchen)
   seconds: "{n} s"
   minutes: "{n} min"
   busiest: 'Geschäftigste Stunden (UTC): {hours}'
-  busiest_none: Noch nichts gezählt.
+  busiest_none: Noch keine Daten gezählt.
   days_title: Spieler pro Tag
   drops_title: Sticker-Timing-Protokoll
-  drops_help: 'Die letzten 50 Sticker, die während der Zählung fielen (7 Tage gespeichert), zur Anpassung des Sticker-Timings: Wie lange Discord brauchte, um sie anzuzeigen, wann die Website davon erfuhr und wo sie beansprucht wurden. Zeiten gelten ab Fallen des Stickers.'
+  drops_help: 'Die letzten 50 Sticker, die während der Zählung gefallen sind (7 Tage gespeichert), um das Sticker-Timing anzupassen: Wie lange Discord für die Anzeige brauchte, wann die Website es registrierte und wo es beansprucht wurde. Zeiten sind nach dem Fallen des Stickers.'
   drops_none: Noch keine Sticker protokolliert. Sticker werden nur protokolliert, während die Zählung aktiv ist.
+  drops_sum_on_1s: 'Timing an, Website informiert 1 Sek. nach Discord: {n} Sticker. Beansprucht auf der Website {web}, in der Aktivität {activity}, in Discord {discord}. Discord brauchte durchschnittlich {edit}.'
   drops_sum_on: 'Timing an: {n} Sticker. Beansprucht auf der Website {web}, in der Aktivität {activity}, in Discord {discord}. Discord brauchte durchschnittlich {edit}.'
   drops_sum_off: 'Timing aus: {n} Sticker. Beansprucht auf der Website {web}, in der Aktivität {activity}, in Discord {discord}. Discord brauchte durchschnittlich {edit}.'
   col_fell: Fiel (UTC)
@@ -2124,7 +2125,7 @@ lantern_engage:
   ms: "{n} ms"
   col_day: Tag (UTC)
   col_players: Spieler
-  note: 'Spielerzahlen sind Schätzungen: Es werden keine IDs oder Namen gespeichert, nur Zählungen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei "Spieler" und einmal an jedem Ort. Automatische Seitenprüfungen werden nicht gezählt, nur Aktionen der Spieler; da Album und Shop auf der Seite immer auf dem Bildschirm sind, werden sie nur in Discord gezählt.'
+  note: 'Spielerzahlen sind Schätzungen der verschiedenen Personen, die gespielt haben: Es werden keine IDs oder Namen gespeichert, nur Zählungen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei "Spieler" und jeweils einmal pro Ort. Automatische Seitenprüfungen werden nicht gezählt, nur Spieleraktionen; Album und Shop auf der Seite sind immer sichtbar und werden daher nur in Discord gezählt.'
 usage_card:
   title: Nutzung des Gratis-Plans
   loading: Lädt…

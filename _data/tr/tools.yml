@@ -2057,24 +2057,24 @@ lantern_engage:
   title: Fener etkileşimi
   loading: Yükleniyor…
   failed: 'Etkileşim verileri yüklenemedi: {error}'
-  help: Oyuncuların Keep the Lantern Lit etkinliğinde, web sitesinde, Discord Etkinliğinde ve bizzat Discord üzerinde yaptıkları. Bu takipçi eklendiğinden beri sayılmaktadır ve {days} gün boyunca saklanır.
+  help: Oyuncuların web sitesinde, Discord Etkinliği'nde ve Discord'un kendisinde 'Keep the Lantern Lit' etkinliğinde ne yaptıkları. Bu takipçi eklendiğinden beri sayılmaktadır ve {days} gün boyunca saklanır.
   range: Dönem
   range_days: Son {n} gün
   reload: Yenile
-  state_on: 'Sayılıyor: oyuncuların yaptıkları şu anda sayılıyor.'
+  state_on: 'Sayılıyor: oyuncuların yaptıkları şu an sayılıyor.'
   state_off: 'Duraklatıldı: hiçbir şey sayılmıyor. Daha önce sayılanlar burada kalır.'
   pause: Duraklat
   resume: Saymaya devam et
-  push_on: 'Canlı güncellemeler: açık. Sayfalar, stoke ve çıkartmaları gerçekleştikleri anda görür.'
-  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
-  device_on: 'Telefon uyarıları: açık, şu anahtar ile: …{key}. {n} cihaz kayıtlı.'
+  push_on: 'Canlı güncellemeler: açık. Sayfalar, stoke ve çıkartmaları gerçekleştiği anda görür.'
+  push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir bir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
+  device_on: 'Telefon uyarıları: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
   device_off: 'Telefon uyarıları: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY Vercel''de ayarlanmamış (Site sekmesi → Key maker).'
-  hold_wait: 'Çıkartma zamanlaması: açık. Bir çıkartma, Discord''un oyunculara göstermesi yaklaşık 1 saniye sürdüğü için, web sitesinde Discord''dan 1 saniye sonra görünür.'
-  hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma, Discord''a düşmeden hemen önce, düştüğü anda web sitesinde görünür.'
+  hold_wait: 'Çıkartma zamanlaması: açık. Bir çıkartma, Discord''un onu oyunculara göstermesi yaklaşık 1 saniye sürdüğü için web sitesinde Discord''dan 1 saniye sonra görünür.'
+  hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma, Discord''a düşmeden hemen önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç
-  push_key: 'Kullanılan anahtar: {name} (Ably panelinde, API Keys altındaki adı). Eğer Ably bunu reddederse, Vercel günlükleri "Push (" ifadesinden sonra nedenini belirtir.'
-  push_key_odd: 'Gizli anahtarı tırnak işareti veya boşluk içeriyor, ancak bir Ably anahtarı asla bunları içermez: lütfen tekrar Vercel''e yapıştırın.'
+  push_key: 'Kullanılan anahtar: {name} (Ably''nin kontrol panelinde, API Anahtarları altında). Eğer Ably bunu reddederse, Vercel günlüklerinde "Push (" ifadesinden sonra nedeni yazar.'
+  push_key_odd: 'Gizli anahtar tırnak işaretleri veya boşluklar içeriyor, Ably anahtarlarında bunlar olmaz: Vercel''e tekrar yapıştırın.'
   players_all: Farklı oyuncular, son {n} gün
   via_web: Web sitesi
   via_activity: Etkinlik
@@ -2084,36 +2084,37 @@ lantern_engage:
   event_open: Sayfayı açtı
   event_stoke: Stoke
   event_claim: Alınan çıkartmalar
-  event_late: Alım tuşuna çok geç basıldı
+  event_late: Alım çok geç yapıldı
   event_claim_time: Ortalama alım süresi
   event_catch: Yakalanan kıvılcımlar
   event_album: Albüm veya profil açıldı
   event_reroll: Yeniden zar atma
   event_burn: Yakma
   event_merge: Birleştirme
-  event_alt: Alternatif sanat
+  event_alt: Alternatif görünüm
   event_shop: Mağaza açıldı
-  event_give: Ocağa bağış
+  event_give: Ocağa hediye edildi
   event_buy: Satın alınan güçlendiriciler
-  event_share: Paylaşılan albümler veya profiller
+  event_share: Albüm veya profiller paylaşıldı
   event_stats: Liderlik tabloları açıldı
   event_refresh: Mesaj yenilendi
-  event_event: Etkinlik yardımı (kalkanlar, aramalar)
+  event_event: Etkinliklere yardım edildi (kalkanlar, aramalar)
   seconds: "{n} sn"
   minutes: "{n} dk"
   busiest: 'En yoğun saatler (UTC): {hours}'
-  busiest_none: Henüz bir veri sayılmadı.
+  busiest_none: Henüz bir şey sayılmadı.
   days_title: Günlük oyuncular
   drops_title: Çıkartma zamanlama günlüğü
-  drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nereden alındı. Zamanlar çıkartma düştükten sonrasını ifade eder.'
+  drops_help: 'Çıkartma zamanlamasını ayarlamak için sayım açıkken düşen son 50 çıkartma (7 gün saklanır): Discord''un her birini göstermesi ne kadar sürdü, web sitesi ne zaman öğrendi ve nerede alındı. Süreler çıkartma düştükten sonrasını ifade eder.'
   drops_none: Henüz çıkartma kaydedilmedi. Çıkartmalar sadece sayım açıkken kaydedilir.
-  drops_sum_on: 'Zamanlama açık: {n} çıkartma. Web sitesinden {web}, Etkinlikten {activity}, Discord''dan {discord} alındı. Discord ortalama {edit} sürdü.'
-  drops_sum_off: 'Zamanlama kapalı: {n} çıkartma. Web sitesinden {web}, Etkinlikten {activity}, Discord''dan {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_on_1s: 'Zamanlama açık, web sitesine Discord''dan 1 saniye sonra bildirildi: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_on: 'Zamanlama açık: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
+  drops_sum_off: 'Zamanlama kapalı: {n} çıkartma. Web sitesinde {web}, Etkinlikte {activity}, Discord''da {discord} alındı. Discord ortalama {edit} sürdü.'
   col_fell: Düştü (UTC)
   col_from: Kaynak
   col_timing: Zamanlama
-  col_edit: Discord güncellemesi
-  col_told: Web sitesi bildirimi
+  col_edit: Discord güncellendi
+  col_told: Web sitesi bildirildi
   col_won: Alındığı yer
   col_late: Çok geç
   from_wild: Doğal düşüş
@@ -2124,7 +2125,7 @@ lantern_engage:
   ms: "{n} ms"
   col_day: Gün (UTC)
   col_players: Oyuncular
-  note: 'Oyuncu sayıları, kaç farklı kişinin oynadığının tahminidir: kimlik veya isim tutulmaz, sadece sayılar tutulur. İki yer kullanan bir oyuncu "Oyuncular" kısmında bir kez, her platformda ise ayrı ayrı sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğu için sadece Discord''da sayılırlar.'
+  note: 'Oyuncu sayıları, kaç farklı kişinin oynadığının tahminidir: kimlik veya isim tutulmaz, sadece sayılar tutulur. İki farklı yerde bulunan bir oyuncu "Oyuncular" kısmında bir kez, her yerde ise birer kez sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; sayfadaki albüm ve mağaza her zaman ekranda olduğundan, bunlar sadece Discord''da sayılır.'
 usage_card:
   title: Ücretsiz plan kullanımı
   loading: Yükleniyor…
