@@ -204,3 +204,41 @@ export function inkyFrame(data, w, h, { hue, sat }, cold) {
   }
   return out;
 }
+
+/**
+ * One frame in white (owner, 2026-12-23: no yellow left in it, and more of a flame). A hue
+ * turned pale left the fire's hot middle its own yellow (too pale to count as fire) and the
+ * whole flame one flat cream. Here the middle counts, the painted fire's heat is read as in
+ * inkyFrame: its hottest parts pure white, its cooler body and edges a dimmer silver with a
+ * touch of blue (`cool`: how much), so the flame keeps its shapes; and the fire's warm light
+ * on the brazier (what differs from the cold one, and isn't flame) is turned silver too.
+ */
+export function whiteFrame(data, w, h, cold, { cool = 0.22 } = {}) {
+  const mask = flameMask(data, w, h, true);
+  const out = Buffer.from(data);
+  for (let i = 0; i < w * h; i++) {
+    if (!data[i * 4 + 3]) continue;
+    const k = amount(mask, data, cold, i);
+    const [ph, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+    const heat = v * (1 - 0.45 * s);
+    const core = smooth(0.52, 0.86, heat);
+    const c = rgb(212, cool * (1 - core), Math.min(1, v * (0.74 + 0.3 * core)));
+    // The warm light on metal and stone: its colour taken out where the cold brazier differs
+    let lit = 0;
+    if (cold && k < 0.99 && (ph <= 62 || ph >= 340) && s > 0.12) {
+      const d =
+        Math.hypot(
+          data[i * 4] - cold[i * 4],
+          data[i * 4 + 1] - cold[i * 4 + 1],
+          data[i * 4 + 2] - cold[i * 4 + 2],
+        ) / 255;
+      lit = smooth(0.03, 0.12, d) * 0.92;
+    }
+    const g = rgb(212, cool * 0.5, v);
+    for (let j = 0; j < 3; j++) {
+      const base = mix(data[i * 4 + j], g[j], lit);
+      out[i * 4 + j] = Math.round(mix(base, c[j], k));
+    }
+  }
+  return out;
+}
