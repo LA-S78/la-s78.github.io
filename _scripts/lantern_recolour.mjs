@@ -213,7 +213,7 @@ export function inkyFrame(data, w, h, { hue, sat }, cold) {
  * touch of blue (`cool`: how much), so the flame keeps its shapes; and the fire's warm light
  * on the brazier (what differs from the cold one, and isn't flame) is turned silver too.
  */
-export function whiteFrame(data, w, h, cold, { cool = 0.22 } = {}) {
+export function whiteFrame(data, w, h, cold, { cool = 0.05, depth = 0.14 } = {}) {
   const mask = flameMask(data, w, h, true);
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
@@ -221,8 +221,9 @@ export function whiteFrame(data, w, h, cold, { cool = 0.22 } = {}) {
     const k = amount(mask, data, cold, i);
     const [ph, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
     const heat = v * (1 - 0.45 * s);
-    const core = smooth(0.52, 0.86, heat);
-    const c = rgb(212, cool * (1 - core), Math.min(1, v * (0.74 + 0.3 * core)));
+    // (`depth`: how far the cooler parts dim; much of it and the flame reads as silver, not white)
+    const core = smooth(0.35, 0.75, heat);
+    const c = rgb(212, cool * (1 - core), Math.min(1, v * (1.04 - depth * (1 - core))));
     // The warm light on metal and stone: its colour taken out where the cold brazier differs
     let lit = 0;
     if (cold && k < 0.99 && (ph <= 62 || ph >= 340) && s > 0.12) {
