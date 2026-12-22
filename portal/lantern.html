@@ -252,6 +252,15 @@ strings: [lantern]
             <ul class="ln-flames ln-looks" id="ln-looks"></ul>
             <div class="ln-pick" id="ln-look-pick"></div>
           </div>
+          <!-- Their character at the fire (2026-12-23): one of the townsfolk, chosen or left to the game -->
+          <div class="ln-shop-part ln-chars-part">
+            <h3>{% include ui-icon.html name="user" %}{{ "lantern.char_title" | t }}</h3>
+            <p class="ln-shop-note">{{ "lantern.char_note" | t }}</p>
+            <details class="ln-chars" id="ln-chars">
+              <summary class="ln-pick" id="ln-char-pick"></summary>
+              <ul class="ln-char-grid" id="ln-char-grid"></ul>
+            </details>
+          </div>
           <!-- Titles (2026-12-18; as Discord's 🏷️): the one worn, and how to get the others -->
           <div class="ln-shop-part ln-titles-part">
             <h3>{% include ui-icon.html name="crown" %}{{ "lantern.titles_title" | t }}</h3>

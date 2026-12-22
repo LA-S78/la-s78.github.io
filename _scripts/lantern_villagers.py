@@ -3,7 +3,7 @@ Lantern: the townsfolk who stand at the fire for the players lately there (owner
 
 Gemini painted eight on flat green, four to a picture (_art/lantern-villagers/villagers-N.jpg).
 This cuts each out (the green keyed away, its spill taken off the edges) and writes
-images/lantern/villagers/<n>.webp (1 to 8), all HEIGHT tall at the tallest, feet on the
+images/lantern/villagers/<n>.webp (1 to 8) and a face crop each (face-<n>.webp), all HEIGHT tall at the tallest, feet on the
 bottom edge, so the page can stand any of them on the scene's floor at one scale.
 
     python3 -I _scripts/lantern_villagers.py
@@ -16,6 +16,7 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_art', 'lantern-villagers')
 OUT = os.path.join(ROOT, 'images', 'lantern', 'villagers')
+FACE = 96  # the picker's face crops (face-<n>.webp)
 HEIGHT = 300  # the tallest figure's height in the files (shown at most ~130 px, twice over)
 
 
@@ -62,7 +63,19 @@ def main():
         img = img.crop(box)
         dest = os.path.join(OUT, f'{i}.webp')
         img.save(dest, 'WEBP', quality=84, method=6)
-        print(i, img.size, os.path.getsize(dest))
+        # The face, for the Style tab's picker: a square about the head, on the figure's middle
+        # at head height (so a spear or a raised hand doesn't pull it aside)
+        al = np.asarray(img.getchannel('A')) > 60
+        side = round(img.height * 0.34)
+        cols = np.where(al[: round(side * 0.55)].any(axis=0))[0]
+        mid = int(np.median(cols))
+        left = max(0, min(img.width - side, mid - side // 2))
+        face = Image.new('RGBA', (side, side), (0, 0, 0, 0))
+        face.paste(img.crop((left, 0, min(img.width, left + side), side)), (0, 0))
+        face = face.resize((FACE, FACE), Image.LANCZOS)
+        fdest = os.path.join(OUT, f'face-{i}.webp')
+        face.save(fdest, 'WEBP', quality=82, method=6)
+        print(i, img.size, os.path.getsize(dest), os.path.getsize(fdest))
 
 
 if __name__ == '__main__':

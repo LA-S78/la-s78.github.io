@@ -95,6 +95,8 @@ import {
   readPost,
   saveTheme,
   THEME_MODES,
+  VILLAGERS,
+  chooseVillager,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
 import {
@@ -307,6 +309,8 @@ async function view(
     // from its level, and the earned titles' (with how far along), named in the player's language
     achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
     flames: flamesView(me),
+    // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
+    villager: { worn: me.villager || 0, count: VILLAGERS },
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
@@ -549,6 +553,10 @@ export async function lanternPage(req, res, { session, steward }) {
       });
       if (out.bought) await count('buy');
       return answer({ result: out });
+    }
+    if (action === 'lantern-villager') {
+      // Which of the townsfolk stands for them in the scene (free; 0: chosen for them)
+      return answer({ result: await chooseVillager({ uid, id: req.body?.villager }) });
     }
     if (action === 'lantern-achshiny') {
       // An achievement's Shiny bought, while they hold it (api/_lantern_titles.js)

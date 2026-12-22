@@ -1794,6 +1794,84 @@
   bottom: 13%;
   width: 32%;
 }
+/* The Style tab's character: a line that opens a grid of faces, four across (drawChars) */
+.ln-chars > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ln-chars > summary::-webkit-details-marker {
+  display: none;
+}
+.ln-char-art img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.ln-char-any {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display, serif);
+  font-size: 1.6rem;
+  color: var(--ln-brass);
+}
+.ln-char-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 26rem;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-char {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ln-brass) 10%, var(--surface-card));
+  color: var(--text-main);
+  cursor: pointer;
+}
+.ln-char img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ln-char:where(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--ln-brass);
+}
+.ln-char.is-worn {
+  border-color: var(--ln-brass);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass) 45%, transparent);
+}
+/* "Surprise me": a line of its own over the faces, so they stay whole rows of four */
+.ln-char-grid li:first-child {
+  grid-column: 1 / -1;
+}
+.ln-char[data-villager='0'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: auto;
+  padding: 6px 10px;
+}
+.ln-char .ln-char-any {
+  width: auto;
+  height: auto;
+  font-size: 1.1rem;
+}
+.ln-char-auto {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
 /* Who's been at the fire lately (owner, 2026-12-23; js/lantern.js drawCrowd): townsfolk on the
    scene's floor, behind the brazier and the scene's front objects. Only in a scene. */
 .ln-crowd {
