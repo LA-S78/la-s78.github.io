@@ -2673,30 +2673,33 @@ activity:
       sub: WLO'nun feneri ve çıkartma albümü
 support:
   title: Işıkları açık tutun
-  intro: LA-S78 ücretsizdir ve reklam içermez, ancak her ay çalışması için küçük bir maliyeti vardır. Destek olmak isterseniz, aşağıdaki feneri bir bahşişle doldurabilirsiniz. Ayın masrafı karşılandığında, bir sonraki aya kadar kavanoz kapanır.
-  gift: Bahşişler gönüllü hediyelerdir. Hiçbir şey satılmaz ve vermek hiçbir şeyin kilidini açmaz.
+  intro: LA-S78 ücretsizdir ve reklam içermez, ancak her ay çalışması için küçük bir maliyeti vardır. Yardımcı olmak isterseniz, aşağıdaki feneri bir bahşişle doldurabilirsiniz. Ayın masrafı karşılandığında, bir sonraki aya kadar kavanoz kapanır.
+  gift: Bahşişler gönüllülük esasına dayalı hediyelerdir. Hiçbir şey satılmaz ve bağış yapmak hiçbir şeyin kilidini açmaz.
   loading: Fener kontrol ediliyor…
   failed: Fener şu anda kontrol edilemedi. Bahşişler hala çalışıyor.
-  of_goal: bu ayki {goal} hedefine ulaşıldı
-  month: "{month} · 1. gün tekrar başlar"
-  carried: geçen aydan {amount} devredildi
-  surplus: "{amount} şimdiden gelecek aya devredildi. Teşekkürler!"
+  of_goal: bu ayın {goal} hedefinden
+  month: "{month} · her ayın 1'inde sıfırlanır"
+  carried: geçen aydan {amount} devretti
+  surplus: "{amount} şimdiden gelecek aya aktarıldı. Teşekkürler!"
   tier_bot: Discord botu
+  tier_bot_for: Oyun dahil, botun Discord'da yaptığı her şey
   tier_site: Web sitesi
+  tier_site_for: Barındırma, görsel depolama ve sunucu süresi
   tier_dev: Geliştirme
+  tier_dev_for: Siteyi ve oyunu oluşturmak için kullanılan yapay zeka Claude
   tier_progress: "{need} içinden {got}"
   tier_done: Karşılandı
-  tip: Ko-fi üzerinden bahşiş bırak ↗
+  tip: Ko-fi üzerinden bahşiş ver ↗
   tip_soon: Bahşişler yakında açılacak
   note: Ko-fi'yi yeni bir sekmede açar. Ko-fi'den hiçbir şey bu sitede çalışmaz ve site sadece miktarı tutar; isminizi, e-postanızı veya mesajınızı asla kaydetmez.
   full: "🏮 Fener dolu. Teşekkürler!"
-  full_note: Bu ayın masrafı karşılandı, bu yüzden kavanoz kapalı. 1. günde tekrar açılacak.
-  aria: 'Fenerin yağı: bu ayki hedefin %{pct}''i'
+  full_note: Bu ayın masrafı karşılandı, bu yüzden kavanoz kapalı. Ayın 1'inde tekrar açılacak.
+  aria: 'Fenerin yağı: bu ayın hedefinin %{pct}''i'
   strip_title: "🏮 Işıkları açık tutun"
-  steward_title: "🛠 Steward önizlemesi"
-  steward_note: 'Bunu sadece Stewardlar görür. Sadece tarayıcınızda bu sayfayı değiştirir: hiçbir şey kaydedilmez ve diğer herkes gerçek toplamı görmeye devam eder.'
+  steward_title: "🛠 Kahya önizlemesi"
+  steward_note: 'Bunu yalnızca Kahyalar görür. Sadece sizin tarayıcınızda bu sayfayı değiştirir: hiçbir şey kaydedilmez ve diğer herkes gerçek toplamı görmeye devam eder.'
   steward_empty: Boş
   steward_surplus: Hedefin üzerinde
   steward_real: Bu ay
   steward_now: "{amount} (bu ay)"
-  strip_link: Destek ol →
+  strip_link: Destekle →

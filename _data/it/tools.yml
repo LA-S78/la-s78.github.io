@@ -2672,31 +2672,34 @@ activity:
       title: Mantieni accesa la Lanterna
       sub: Faro e album adesivi di WLO
 support:
-  title: Mantieni le luci accese
-  intro: LA-S78 è gratuito e non ha pubblicità, ma costa un po' ogni mese per funzionare. Se vuoi aiutare, una mancia riempie la lanterna qui sotto. Una volta coperto il mese, il barattolo si chiude fino al mese successivo.
-  gift: Le mance sono doni volontari. Non viene venduto nulla e donare non sblocca nulla.
-  loading: Controllo la lanterna…
-  failed: Impossibile controllare la lanterna in questo momento. Le mance funzionano ancora.
-  of_goal: dell'obiettivo di {goal} questo mese
-  month: "{month} · riparte il 1°"
+  title: Mantieni accese le luci
+  intro: LA-S78 è gratuito e non ha pubblicità, ma costa un po' ogni mese per funzionare. Se vuoi dare una mano, una mancia riempirà la lanterna qui sotto. Una volta coperto il mese, il barattolo si chiude fino al prossimo.
+  gift: Le mance sono donazioni volontarie. Non si vende nulla e fare una donazione non sblocca alcun contenuto.
+  loading: Controllo della lanterna…
+  failed: Impossibile controllare la lanterna in questo momento. Le mance funzionano comunque.
+  of_goal: di {goal} questo mese
+  month: "{month} · riparte il giorno 1"
   carried: "{amount} riportati dal mese scorso"
-  surplus: "{amount} sono già stati trasferiti al mese prossimo. Grazie!"
-  tier_bot: Il bot di Discord
+  surplus: "{amount} sono già stati riportati al mese prossimo. Grazie!"
+  tier_bot: Il bot Discord
+  tier_bot_for: Tutto ciò che il bot fa in Discord, gioco incluso
   tier_site: Il sito web
+  tier_site_for: Hosting, archiviazione immagini e tempo server
   tier_dev: Sviluppo
-  tier_progress: "{got} su {need}"
+  tier_dev_for: Claude, l'IA usata per creare il sito e il gioco
+  tier_progress: "{got} di {need}"
   tier_done: Coperto
   tip: Lascia una mancia su Ko-fi ↗
-  tip_soon: Le mance apriranno presto
-  note: Apre Ko-fi in una nuova scheda. Nulla di Ko-fi viene eseguito su questo sito, e il sito conserva solo l'importo, mai il tuo nome, email o messaggio.
+  tip_soon: Mance disponibili a breve
+  note: Apre Ko-fi in una nuova scheda. Nulla di Ko-fi viene eseguito su questo sito e il sito conserva solo l'importo, mai il tuo nome, email o messaggio.
   full: "🏮 La lanterna è piena. Grazie!"
-  full_note: Questo mese è coperto, quindi il barattolo è chiuso. Si riapre il 1°.
+  full_note: Questo mese è coperto, quindi il barattolo è chiuso. Riaprirà il giorno 1.
   aria: 'Olio della lanterna: {pct}% dell''obiettivo di questo mese'
-  strip_title: "🏮 Mantieni le luci accese"
+  strip_title: "🏮 Mantieni accese le luci"
   steward_title: "🛠 Anteprima Steward"
-  steward_note: 'Solo gli Steward vedono questo. Cambia questa pagina solo nel tuo browser: non viene salvato nulla e tutti gli altri vedono ancora il totale reale.'
+  steward_note: 'Solo gli Steward vedono questo. Modifica questa pagina solo nel tuo browser: nulla viene salvato e tutti gli altri vedono comunque il totale reale.'
   steward_empty: Vuoto
   steward_surplus: Oltre l'obiettivo
   steward_real: Questo mese
   steward_now: "{amount} (questo mese)"
-  strip_link: Supporto →
+  strip_link: Supporta →
