@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Live-Updates: aus. Kein verwendbarer Ably-Schlüssel (ABLY_API_KEY in Vercel), daher prüfen Seiten nur alle 30 Sekunden und sehen Sticker verspätet.'
   device_on: 'Telefon-Benachrichtigungen: an, mit Schlüssel …{key}. {n} Geräte registriert.'
   device_off: 'Telefon-Benachrichtigungen: aus. VAPID_PUBLIC_KEY und VAPID_PRIVATE_KEY sind in Vercel nicht gesetzt (Site-Tab → Schlüssel-Ersteller).'
-  hold_on: 'Sticker-Timing: an. Ein Sticker wird auf der Website erst angezeigt, wenn Discord ihn auch hat (etwa 0,1 Sek. danach), damit keine Seite ihn zuerst sieht.'
   hold_off: 'Sticker-Timing: aus. Ein Sticker wird auf der Website angezeigt, sobald er erscheint, etwas bevor Discord ihn hat.'
   hold_turn_off: Ausschalten
   hold_turn_on: Einschalten

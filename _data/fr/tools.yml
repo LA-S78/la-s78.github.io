@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Mises à jour en direct : désactivées. Aucune clé Ably utilisable (ABLY_API_KEY dans Vercel), donc les pages vérifient seulement toutes les 30 secondes et voient les autocollants avec du retard.'
   device_on: 'Alertes téléphoniques : activées, avec la clé …{key}. {n} appareils enregistrés.'
   device_off: 'Alertes téléphoniques : désactivées. VAPID_PUBLIC_KEY et VAPID_PRIVATE_KEY ne sont pas configurées dans Vercel (onglet Site → Créateur de clés).'
-  hold_on: 'Synchronisation des autocollants : activée. Un autocollant s''affiche sur le site uniquement une fois qu''il est aussi dans Discord (environ 0,1 s après), de sorte qu''aucun des deux côtés ne le voit en premier.'
   hold_off: 'Synchronisation des autocollants : désactivée. Un autocollant s''affiche sur le site dès qu''il tombe, un peu avant que Discord ne l''ait.'
   hold_turn_off: Désactiver
   hold_turn_on: Activer

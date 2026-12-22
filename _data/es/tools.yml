@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven las pegatinas tarde.'
   device_on: 'Alertas telefónicas: activadas, con clave …{key}. {n} dispositivos registrados.'
   device_off: 'Alertas telefónicas: desactivadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Site → Key maker).'
-  hold_on: 'Sincronización de pegatinas: activada. Una pegatina se muestra en el sitio web solo una vez que Discord también la tiene (unos 0.1 s después), para que ninguno de los dos lados la vea primero.'
   hold_off: 'Sincronización de pegatinas: desactivada. Una pegatina se muestra en el sitio web tan pronto como cae, un poco antes de que Discord la tenga.'
   hold_turn_off: Desactivar
   hold_turn_on: Activar

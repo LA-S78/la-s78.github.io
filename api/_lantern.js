@@ -1339,7 +1339,11 @@ export async function announceBeacon(
  * meanwhile isn't brought back. The player who stoked sees their own sticker at once on either
  * side, as before.
  */
-export const DROP_REVEAL_MARGIN_MS = 100;
+// 1 s (owner, 2026-12-23: "try a 1 second hold on the website for non-stokers"). It was 100 ms;
+// the drop timing log showed the server even but the website winning 33 claims of 45, in 0-1 s
+// against Discord's 2 s (Discord has still to pass the edit to its apps, and a press there
+// comes back through Discord).
+export const DROP_REVEAL_MARGIN_MS = 1000;
 /** The switch for it (Steward Tools: to compare with and without; on unless turned off). */
 export async function readDropHold({ env = process.env } = {}) {
   const [v] = await store([['GET', keys(env).dropHold]], { env });
@@ -1348,7 +1352,7 @@ export async function readDropHold({ env = process.env } = {}) {
 export async function saveDropHold(on, { env = process.env } = {}) {
   await store([['SET', keys(env).dropHold, on ? '1' : '0']], { env });
 }
-export const DROP_REVEAL_MAX_MS = 1000;
+export const DROP_REVEAL_MAX_MS = 2500;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function revealDrop({ env = process.env, edit = null } = {}) {
   try {
