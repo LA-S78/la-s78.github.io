@@ -9,7 +9,8 @@
  * raw and the sticker go to the server (api/_lantern_new.js, through /api/proposal), which
  * re-saves both as webp and keeps them until a Steward approves or rejects. Approved ones wait
  * for the next site update (`_scripts/add_stickers.py` adds them to the game), then show as
- * added.
+ * added. Alt art for a sticker in the game (Sticker art's "Alt art" button, 2026-12-23) is made
+ * the same way, with the sticker's own details shown locked.
  *
  *   StickerNew.mount(el, { pass })   pass() -> the signed-in Steward's pass
  *
@@ -208,7 +209,8 @@
   // --- The card ---------------------------------------------------------------------------
 
   function mount(el, { pass }) {
-    // `edit`: { id, name } while a sticker in the game is being remade (owner, 2026-12-19)
+    // `edit`: { id, name } while a sticker in the game is being remade (owner, 2026-12-19);
+    // `alt`: { id, name } while alt art is being added to one (owner, 2026-12-23)
     const state = {
       img: null,
       file: null,
@@ -217,6 +219,7 @@
       busy: false,
       list: [],
       edit: null,
+      alt: null,
       details: null, // the request whose details are being changed (its key)
       reviewed: null, // the picture Claude found faults in (or couldn't check): sent anyway next
     };
@@ -279,6 +282,11 @@
     for (const id of ['sn-server', 'sn-rarity', 'sn-pid'])
       $(id).closest('label').classList.add('sn-meta');
     $('sn-kind-note').classList.add('sn-meta');
+    // Alt art: the sticker's own details, shown locked; what the page doesn't know is hidden
+    const ALT_LOCKED = ['sn-name', 'sn-id', 'sn-kind', 'sn-rank', 'sn-rarity'];
+    for (const id of ['sn-player', 'sn-alliance', 'sn-server', 'sn-pid'])
+      $(id).closest('label').classList.add('sn-alt-hide');
+    $('sn-kind-note').classList.add('sn-alt-hide');
     const say = (text, tone = '') => {
       const s = $('sn-status');
       s.textContent = text || '';
@@ -299,6 +307,10 @@
         $('sn-send').disabled = !state.made || state.busy;
         return;
       }
+      if (state.alt) {
+        $('sn-send').disabled = !state.made || !state.file || state.busy;
+        return;
+      }
       const id = $('sn-id').value.trim();
       const ok =
         state.made &&
@@ -315,7 +327,7 @@
     function sendLabel() {
       $('sn-send').querySelector('span').textContent = state.reviewed
         ? L('send_anyway')
-        : L(state.edit ? 'send_edit' : 'send');
+        : L(state.edit ? 'send_edit' : state.alt ? 'send_alt' : 'send');
     }
     function clearReview() {
       state.reviewed = null;
@@ -416,7 +428,7 @@
       state.file = file;
       useImage(img);
       // A name from the file, if none yet
-      if (!$('sn-name').value.trim()) {
+      if (!state.alt && !$('sn-name').value.trim()) {
         $('sn-name').value = file.name
           .replace(/\.[a-z]+$/i, '')
           .replace(/[_-]+/g, ' ')
@@ -443,6 +455,9 @@
     /** Back to making new stickers (after an edit is sent or cancelled). */
     function leaveEdit() {
       state.edit = null;
+      state.alt = null;
+      $('sn-form').classList.remove('is-alt');
+      for (const id of ALT_LOCKED) $(id).disabled = false;
       state.img = state.made = state.file = null;
       $('sn-form').classList.remove('is-edit');
       $('sn-editing').hidden = true;
@@ -456,6 +471,7 @@
      * (its sticker picture if no raw is kept); only the new picture is sent.
      */
     async function startEdit({ id, name, raw }) {
+      leaveEdit();
       $('sn-form').reset();
       state.idTouched = false;
       showKind();
@@ -464,6 +480,7 @@
       $('sn-form').classList.add('is-edit');
       $('sn-editing').hidden = false;
       $('sn-editing-text').textContent = L('editing', { name });
+      $('sn-edit-cancel').querySelector('span').textContent = L('edit_cancel');
       clearReview();
       $('sn-make').hidden = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -484,8 +501,43 @@
         if (state.edit?.id === id) say(L('edit_failed', { name }), 'bad');
       }
     }
-    $('sn-edit-cancel').addEventListener('click', () => {
+    /**
+     * Alt art (Sticker art's button, owner 2026-12-23): a second picture for a sticker in the
+     * game, made from a raw picture like a new one. Its name, who it is, rank and rarity are
+     * the sticker's own, so they show locked; only the pictures are sent.
+     */
+    function startAlt({ id, name, rank, rarity, guest }) {
       leaveEdit();
+      $('sn-form').reset();
+      delete $('sn-rarity').dataset.touched;
+      state.idTouched = true;
+      state.alt = { id, name };
+      $('sn-name').value = name;
+      $('sn-id').value = id;
+      $('sn-kind').value = guest === 'extras' ? 'extra' : guest ? 'guest' : 'member';
+      if (rank) $('sn-rank').value = rank;
+      $('sn-rarity').value = rarity;
+      showKind();
+      for (const x of ALT_LOCKED) $(x).disabled = true;
+      $('sn-form').classList.add('is-alt');
+      $('sn-editing').hidden = false;
+      $('sn-editing-text').textContent = L('alt_adding', { name });
+      $('sn-edit-cancel').querySelector('span').textContent = L('alt_cancel');
+      clearReview();
+      $('sn-make').hidden = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      say('');
+      ready();
+    }
+    document.addEventListener('sticker-alt', (e) => startAlt(e.detail || {}));
+    $('sn-edit-cancel').addEventListener('click', () => {
+      const alt = Boolean(state.alt);
+      leaveEdit();
+      if (alt) {
+        $('sn-form').reset();
+        state.idTouched = false;
+        showKind();
+      }
       say('');
     });
     document.addEventListener('sticker-edit', (e) => startEdit(e.detail || {}));
@@ -529,14 +581,16 @@
       if (res.status === 413 && !json.error) json.error = 'too_big';
       return { ok: res.ok, json };
     }
-    // (`change`: an edit or undo, where "taken" means one of the sticker's is waiting)
+    // (`change`: an edit or undo, where "taken" means one of the sticker's is waiting; 'alt':
+    // alt art, likewise)
     const errorText = (code, change = false) =>
       change && code === 'taken'
-        ? L('error_edit_waiting')
+        ? L(change === 'alt' ? 'error_alt_waiting' : 'error_edit_waiting')
         : code === 'too_big'
           ? L('too_big')
           : [
                 'pending',
+                'has_alt',
                 'not_edited',
                 'name',
                 'id',
@@ -605,6 +659,21 @@
         }
         if (bytesOf(raw) > MAX_SEND || bytesOf(sticker) > MAX_SEND || raw.length > room) {
           say(L('too_big'), 'bad');
+          return;
+        }
+        if (state.alt) {
+          const { id, name } = state.alt;
+          const { ok, json } = await post({ type: 'lantern_sticker', alt: id, raw, sticker });
+          if (!ok) {
+            say(errorText(json.error, 'alt'), 'bad');
+            return;
+          }
+          leaveEdit();
+          $('sn-form').reset();
+          state.idTouched = false;
+          showKind();
+          say(L('sent_alt', { name }), 'ok');
+          await load();
           return;
         }
         const k = kind();

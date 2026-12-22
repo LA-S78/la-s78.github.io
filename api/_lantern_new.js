@@ -13,6 +13,7 @@
 //   POST type 'lantern_sticker_remove'   take one off the list   { id }
 //   POST type 'lantern_sticker' + edit    a new picture for a sticker in the game  { edit, sticker }
 //   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
+//   POST type 'lantern_sticker' + alt     alt art for a sticker in the game        { alt, raw, sticker }
 //   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
 //   POST type 'lantern_sticker_check'    Claude's look before sending (api/_sticker_review.js)
 //   GET  ?new_sticker=list               the list (Stewards)
@@ -31,6 +32,12 @@
 // <at>` and `tool: true`. An undo (`undo-<id>`, no pictures) brings the picture before the
 // last edit back, with the next update too. `id` in the list is always the sticker's; `key`
 // is the request's (the sticker's id for a new one).
+//
+// Alt art (owner, 2026-12-23: "an add button for alt art" on Sticker art): a second picture
+// for a sticker in the game that has none, made from its own raw like a new sticker; it waits
+// under `alt-<id>` (`meta.mode` 'alt', both pictures kept) and the update writes it to
+// images/lantern/stickers/alt/ (its raw to raw/alt/) and marks the sticker `alt: true`. Its
+// name, who it is and rarity are the sticker's own: nothing but the pictures is sent.
 
 import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
@@ -120,8 +127,8 @@ async function resave(raw, sticker) {
 }
 
 const keyOf = (p, key) => `${p}new:${key}`;
-/** A request's key: a new sticker's id, or edit-<id> / undo-<id>. */
-export const KEY_RE = /^(?:(?:edit|undo)-)?[a-z0-9]{2,24}$/;
+/** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id>. */
+export const KEY_RE = /^(?:(?:edit|undo|alt)-)?[a-z0-9]{2,24}$/;
 const inGame = (id) => STICKERS.find((s) => s.id === id) || null;
 
 /**
@@ -177,6 +184,44 @@ async function submitEdit(body, { by, now, env }) {
   return queue(meta, [['sticker', pics.stickerOut.toString('base64')]], env);
 }
 
+/** Alt art for a sticker in the game that has none yet: { id, key } or { error }. */
+async function submitAlt(body, { by, now, env }) {
+  const s = inGame(String(body.alt));
+  if (!s || s.image === false) return { error: 'gone' };
+  if (s.alt) return { error: 'has_alt' };
+  const raw = readPicture(body.raw);
+  const sticker = readPicture(body.sticker);
+  if (!raw || !sticker) return { error: 'picture' };
+  let pics;
+  try {
+    pics = await resave(raw, sticker);
+  } catch {
+    return { error: 'picture' };
+  }
+  if (!pics.alpha) return { error: 'opaque' };
+  const meta = {
+    mode: 'alt',
+    key: `alt-${s.id}`,
+    id: s.id,
+    name: s.name,
+    rarity: s.rarity,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    size: [pics.width, pics.height],
+  };
+  const p = lanternPrefix(env);
+  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
+  if (Number(added) !== 1) return { error: 'taken' };
+  // One picture a request: the store takes about 1 MB a request
+  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
+  await store([['HSET', keyOf(p, meta.key), 'raw', pics.rawOut.toString('base64')]], { env });
+  await store([['HSET', keyOf(p, meta.key), 'sticker', pics.stickerOut.toString('base64')]], {
+    env,
+  });
+  return { id: s.id, key: meta.key };
+}
+
 /** The last edit of a sticker taken back with the next update: { id, key } or { error }. */
 export async function submitUndo(id, { by, now = Date.now(), env = process.env } = {}) {
   const s = inGame(String(id));
@@ -199,6 +244,7 @@ export async function submitUndo(id, { by, now = Date.now(), env = process.env }
 /** A Steward sends a new sticker: { id } or { error: code }. */
 export async function submitSticker(body, { by, now = Date.now(), env = process.env } = {}) {
   if (body?.edit) return submitEdit(body, { by, now, env });
+  if (body?.alt) return submitAlt(body, { by, now, env });
   const { meta, pid, error } = checkMeta(body);
   if (error) return { error };
   const raw = readPicture(body.raw);
@@ -254,12 +300,14 @@ async function readMetas(env) {
 
 /**
  * Whether a request is in the game: a new sticker once it's listed, an edit once the sticker
- * is marked with it, an undo once the sticker no longer is with the edit it took back.
+ * is marked with it, an undo once the sticker no longer is with the edit it took back, alt art
+ * once the sticker has some.
  */
 const isAdded = (m) => {
   const s = inGame(m.id);
   if (m.mode === 'edit') return Boolean(s) && s.edited === m.at;
   if (m.mode === 'undo') return Boolean(s) && s.edited !== m.of;
+  if (m.mode === 'alt') return Boolean(s?.alt);
   return Boolean(s);
 };
 

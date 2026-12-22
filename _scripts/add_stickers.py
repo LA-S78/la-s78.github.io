@@ -23,6 +23,13 @@ from the same file (`mode`), for stickers already in the game:
     none, `edited` goes and `tool` only stays if it was there before (`wasTool`). Skipped if
     the sticker was edited again since the undo was asked for.
 
+Alt art (owner, 2026-12-23), from the same file (`mode` 'alt'), for a sticker in the game that
+has none:
+
+  - its picture is written to images/lantern/stickers/alt/<id>.webp, its raw to
+    images/lantern/stickers/raw/alt/<id>.webp, and the sticker's line marked `alt: true`.
+    Skipped if the sticker isn't in the game or has alt art already.
+
 After the update is live, the card shows each one as "In the game", and a Steward clears it.
 
     python3 _scripts/add_stickers.py approved-stickers-2026-12-18.json
@@ -169,6 +176,32 @@ def apply_change(source, s, dry):
     return source[:span[0]] + new + source[span[1]:], f"{'would undo' if dry else 'undid'} the last edit of {sid}"
 
 
+def is_webp(data):
+    return data[:4] == b'RIFF' and data[8:12] == b'WEBP'
+
+
+def apply_alt(source, s, dry):
+    """Alt art added to a sticker in STICKERS' source (and its pictures): (source, message)."""
+    sid = str(s.get('id', ''))
+    span = line_span(source, sid)
+    if not span:
+        return source, f'skipped {s.get("key")}: {sid} is not in the game'
+    line = source[span[0]:span[1]]
+    if prop(line, 'alt') == 'true':
+        return source, f'skipped {s.get("key")}: {sid} has alt art already'
+    sticker = base64.b64decode(s.get('sticker') or '')
+    raw = base64.b64decode(s.get('raw') or '')
+    if not is_webp(sticker) or not is_webp(raw):
+        return source, f'skipped {s.get("key")}: no webp pictures'
+    new = set_props(line, add=[('alt', 'true')])
+    if not dry:
+        for folder, data in ((os.path.join(PICS, 'alt'), sticker), (os.path.join(PICS, 'raw', 'alt'), raw)):
+            os.makedirs(folder, exist_ok=True)
+            with open(os.path.join(folder, f'{sid}.webp'), 'wb') as f:
+                f.write(data)
+    return source[:span[0]] + new + source[span[1]:], f"{'would add' if dry else 'added'} alt art for {sid}"
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
@@ -180,10 +213,10 @@ def main():
     stickers = [s for s in requests if s.get('mode', 'new') == 'new']
     with open(STICKERS_JS, encoding='utf-8') as f:
         source = f.read()
-    # Edits and undos first, in the order they were asked for
+    # Edits, undos and alt art first, in the order they were asked for
     changed = False
-    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo')), key=lambda s: s.get('at') or 0):
-        after, message = apply_change(source, s, dry)
+    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo', 'alt')), key=lambda s: s.get('at') or 0):
+        after, message = (apply_alt if s['mode'] == 'alt' else apply_change)(source, s, dry)
         print(message)
         if after != source:
             changed = True
