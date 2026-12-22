@@ -2270,19 +2270,19 @@ season_pauses:
   fix_by: par {name}
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 lantern:
-  page_title: Gardez la lanterne allumée
+  page_title: Maintenir la Lanterne allumée
   ribbon: "[{tag}] {set} · Niveau du phare {level}"
   sign_in_needed: Connectez-vous avec Discord pour jouer.
   sign_in: Se connecter avec Discord
-  wlo_only: Gardez la lanterne allumée est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer.
+  wlo_only: Maintenir la Lanterne allumée est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer.
   loading: Allumage de la lanterne…
   load_failed: Le phare n'a pas pu être atteint. Nouvelle tentative sous peu.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
   state_smoldering: Braises ardentes
   state_cold: Cendres froides
-  drop_pct: "{n}% de chance de drop"
-  oil: "{n}% huile"
+  drop_pct: "{n}% de chance d'obtention"
+  oil: "{n}% d'huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}
   cold_for: Froid depuis {time}
@@ -2292,7 +2292,7 @@ lantern:
   stoke_others: Au tour de quelqu'un d'autre
   stoke_wait: Prochaine alimentation {when}
   brazier_label: 'Le brasero : {state}, {n}% d''huile. Appuyez pour alimenter.'
-  hint_oil: Une alimentation par minute, partagée par tous · vos alimentations rapportent des récompenses une fois toutes les {every} · {chance}% de chance de drop actuel · {shiny}% Brillant
+  hint_oil: Une alimentation par minute, partagée par tous · vos alimentations rapportent des récompenses une fois toutes les {every} · {chance}% de chance d'obtention actuellement · {shiny}% Brillant
   hint_reward_wait: 'Votre prochaine alimentation récompensée : {when}'
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
@@ -2311,7 +2311,7 @@ lantern:
   my_level: Votre niveau
   my_xp: "{into}/{need} XP pour le niveau {next}"
   journal_title: "[{tag}] Journal de terrain · {set}"
-  collected: "{have}/{all} autocollants collectés · {shiny} Brillant"
+  collected: Collecté {have}/{all} autocollants · {shiny} Brillant
   page_one: Page I · Officiers
   page_two: Page II · Membres
   sort_label: Trier le journal
@@ -2325,7 +2325,7 @@ lantern:
   sort_type: Par rang
   sort_rarity: Par rareté
   dupes_toggle: Doublons
-  dupes_none: 'Pas encore de copies en double : un autocollant s''affiche ici une fois que vous en possédez deux identiques (deux classiques, ou deux Brillants).'
+  dupes_none: 'Pas encore de copies en surplus : un autocollant s''affiche ici une fois que vous en possédez deux identiques (deux normaux ou deux Brillants).'
   tabs_label: Les parties du jeu
   tab_album: Album
   tab_me: Profil
@@ -2351,12 +2351,12 @@ lantern:
   achieve_need_shinies: "{n} Brillants"
   achieve_need_shinyKinds: "{n} types de Brillants"
   achieve_need_given: "{n} donnés"
-  achieve_note_titles: 'Gagnés, jamais trouvés : un pour chaque titre que votre niveau apporte, et pour certains titres gagnés en jouant. Ils ne comptent pas pour votre album.'
+  achieve_note_titles: 'Gagné, jamais trouvé : un pour chaque titre que votre niveau apporte, et pour certains titres gagnés par le jeu. Ils ne comptent pas pour votre album.'
   achieve_locked: pas encore gagné
   achieve_new: "🏆 Nouveau succès : {name} !"
   achieve_shiny_buy: Le rendre Brillant · {cost}
   achieve_shiny_sure: 'Appuyez à nouveau : {cost} pièces'
-  achieve_shiny_done: "🌟 {name} est maintenant Brillant ! 🪙 {coins} restantes."
+  achieve_shiny_done: "🌟 {name} est maintenant Brillant ! 🪙 {coins} restants."
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentations
   stat_relights: Rallumages
@@ -2364,7 +2364,7 @@ lantern:
   stat_shiny: Brillant
   stat_of: "{n}/{all}"
   place: 'Classé #{place} sur {of} dans WLO par XP'
-  place_none: Alimentez le phare pour rejoindre le classement WLO
+  place_none: Alimentez le phare pour rejoindre le classement de WLO
   missing: "???"
   rarity_common: Commun
   rarity_uncommon: Peu commun
@@ -2376,7 +2376,7 @@ lantern:
   inspect_close: Fermer
   download: Télécharger
   download_shiny: Télécharger Brillant (animé)
-  download_alt: Télécharger illustration alternative
+  download_alt: Télécharger art alternatif
   inspect_have_one: Vous avez {n} copie
   inspect_have_other: Vous avez {n} copies
   rank_r5: Chef d'alliance (R5)
@@ -2388,22 +2388,22 @@ lantern:
   test_rarity: Calculer les raretés maintenant
   test_rarity_done: Raretés calculées à partir de la puissance de {n} joueurs.
   test_rarity_none: 'Le tracker n''a pas répondu : les raretés sont inchangées.'
-  test_rarity_unlinked: 'Non trouvé dans le jeu pour le moment (renommé, ou pas dans ces alliances ?) : {names}'
+  test_rarity_unlinked: 'Pas encore trouvé dans le jeu (renommé, ou pas dans ces alliances ?) : {names}'
   notice_close: Fermer
-  info_toggle: Info
+  info_toggle: Infos
   live_on: 'Mises à jour en direct : activées.'
   live_connecting: 'Mises à jour en direct : connexion…'
   live_off: 'Mises à jour en direct : désactivées ({why}). La page vérifie toutes les 30 secondes à la place.'
   live_channel: canal
   live_off_plain: 'Mises à jour en direct : désactivées. La page vérifie toutes les 30 secondes à la place.'
-  alerts_off: M'alerter
+  alerts_off: M'avertir
   alerts_on: Alertes activées
-  alerts_said: Vous recevrez une notification lorsqu'un événement ou une manche d'étincelles démarre pendant que cet onglet est en arrière-plan (pendant 10 minutes après l'avoir quitté).
+  alerts_said: Vous recevrez une notification lorsqu'un événement ou une manche d'étincelles commence pendant que cet onglet est en arrière-plan (pendant 10 minutes après l'avoir quitté).
   alerts_blocked: Les notifications sont bloquées pour ce site dans les paramètres du navigateur.
-  alerts_device_said: Cet appareil sera averti lorsqu'une manche d'étincelles ou un événement démarre, ou que le feu est presque éteint, même avec la page fermée.
+  alerts_device_said: Cet appareil sera informé lorsqu'une manche d'étincelles ou un événement commence, ou que le feu est presque éteint, même avec la page fermée.
   alerts_drops: Également lorsqu'un autocollant tombe
   alerts_drops_help: Les autocollants sont souvent réclamés en quelques secondes, donc beaucoup d'entre eux arrivent trop tard.
-  alerts_ios: Sur iPhone ou iPad, ajoutez ce site à votre écran d'accueil (Partager → Ajouter à l'écran d'accueil) et ouvrez-le à partir de là pour être alerté même avec la page fermée.
+  alerts_ios: Sur iPhone ou iPad, ajoutez ce site à votre écran d'accueil (Partager → Ajouter à l'écran d'accueil) et ouvrez-le à partir de là pour être alerté avec la page fermée.
   test_oil: Huile {n}%
   test_level_down: Niveau du phare −1
   test_level_up: Niveau du phare +1
@@ -2412,37 +2412,37 @@ lantern:
   test_thief: Un voleur d'huile maintenant
   test_event_end: Terminer l'événement
   gale_title: Une tempête souffle !
-  gale_text: L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need} jusqu'à présent). Cela passera {when}.
+  gale_text: L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need} jusqu'à présent). Elle passe {when}.
   gale_btn: Protéger la flamme
   gale_mine: 'Vous protégez la flamme. {have}/{need} : plus de mains sont nécessaires !'
   gale_calmed: La tempête a été repoussée par {names}.
   gale_passed: 'La tempête s''est calmée toute seule : personne n''a protégé la flamme à temps.'
   thief_title: Un voleur d'huile !
-  thief_text: Il vole {n}% de l'huile par minute, se cachant derrière l'un des tonneaux. Chaque joueur peut en chercher un. Il s'enfuit {when}.
+  thief_text: Il vole {n}% de l'huile par minute, se cachant derrière l'un des tonneaux. Chaque joueur peut en fouiller un. Il s'enfuit {when}.
   thief_barrel: Tonneau {n}
-  thief_mine: Vous avez cherché votre tonneau. Les autres peuvent essayer les autres.
+  thief_mine: Vous avez fouillé votre tonneau. Les autres peuvent essayer le reste.
   thief_caught: "{name} a attrapé le voleur d'huile : {n}% de l'huile est revenue."
   thief_escaped: Le voleur d'huile s'est échappé avec son huile.
   caravan_title: Une caravane de ravitaillement !
-  caravan_text: Elle vend un baril d'huile (+{oil}%) pour {need} pièces, payé ensemble ({have}/{need} jusqu'à présent). Un phare éteint est rallumé avec celui-ci là où il s'est arrêté, son niveau est conservé. Elle part {when} ; si elle n'est pas payée d'ici là, les pièces de chacun sont remboursées.
-  caravan_mine: Vous avez contribué {n}.
+  caravan_text: Elle vend un tonneau d'huile (+{oil}%) pour {need} pièces, payé ensemble ({have}/{need} jusqu'à présent). Un phare éteint est rallumé avec cela là où il s'est arrêté, son niveau conservé. Elle part {when} ; si ce n'est pas payé d'ici là, les pièces de chacun sont remboursées.
+  caravan_mine: Vous avez contribué à hauteur de {n}.
   feed_stoke: "{name} a alimenté"
   feed_relight: "{name} a rallumé le feu"
   feed_claim: "{name} a réclamé {sticker}"
   feed_claim_shiny: "{name} a réclamé un {sticker} Brillant"
   feed_shield: "{name} a protégé la flamme"
   feed_calmed: "{name} a repoussé la tempête"
-  feed_search: "{name} a cherché dans un tonneau"
+  feed_search: "{name} a fouillé un tonneau"
   feed_caught: "{name} a attrapé le voleur"
   feed_dry: "{name} a aidé à sécher le bois"
   feed_dried: "{name} a séché le bois"
   feed_kindling: "{name} a acheté du petit bois sec"
   feed_chip: "{name} a contribué"
   feed_bought: "{name} a payé la caravane"
-  caravan_btn: Contribuer {n}
-  caravan_bought: Le baril de la caravane a été ajouté (+{oil}%), payé par {names}.
-  caravan_left: 'La caravane est partie sans être payée : les pièces ont été remboursées.'
-  caravan_left_none: 'La caravane est passée : personne n''a acheté son baril.'
+  caravan_btn: Contribuer de {n}
+  caravan_bought: Le tonneau de la caravane a été ajouté (+{oil}%), payé par {names}.
+  caravan_left: 'La caravane est partie sans être payée : les pièces ont été rendues.'
+  caravan_left_none: 'La caravane est passée : personne n''a acheté son tonneau.'
   damp_title: Bois humide !
   damp_text: Une alimentation ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need} jusqu'à présent), ou que quelqu'un achète du petit bois sec pour {cost} pièces. Il sèche tout seul {when}.
   damp_mine: 'Vous séchez le bois. {have}/{need} : plus de mains sont nécessaires !'
@@ -2450,7 +2450,7 @@ lantern:
   kindling_btn: Petit bois sec ({cost} pièces)
   damp_dried: Le bois a été séché par {names}.
   damp_kindled: "{name} a acheté du petit bois sec : le bois est sec."
-  damp_passed: Le bois a séché tout seul au final.
+  damp_passed: Le bois a séché tout seul à la fin.
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
@@ -2463,7 +2463,7 @@ lantern:
   test_wipe_beacon_confirm: Effacer le phare de test ? Il revient au niveau 1 et froid. Les joueurs gardent leurs niveaux, XP et autocollants.
   test_wipe_xp_confirm: Effacer le niveau et l'XP de chaque joueur test ? Leurs autocollants et le phare restent.
   test_wipe_stickers_confirm: Effacer les autocollants de chaque joueur test ? Leurs niveaux, XP et le phare restent.
-  test_done: Changement de test effectué.
+  test_done: Modification de test effectuée.
   round_title: "✨ Des étincelles montent du phare !"
   round_help: Appuyez sur une lanterne (ou appuyez sur 1–5) lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde.
   round_lanterns: 'Lanternes : attrapez une étincelle'
@@ -2482,21 +2482,21 @@ lantern:
   round_over_some_one: Les étincelles se sont éteintes. Vous avez attrapé {n} étincelle (+{xp} XP, +{coins} pièces).
   round_over_some_other: Les étincelles se sont éteintes. Vous avez attrapé {n} étincelles (+{xp} XP, +{coins} pièces).
   test_sparks: Démarrer une manche d'étincelles
-  test_sparks_started: Une manche d'étincelles a commencé.
+  test_sparks_started: Une manche d'étincelles a démarré.
   test_sparks_busy: 'Aucune manche démarrée : une est déjà en cours.'
   coins_one: "{n} pièce"
   coins_other: "{n} pièces"
   purse_boost: 'Booster : XP ×{mult}, se termine {when}'
-  boosted: "(XP ×{mult} depuis votre booster.)"
+  boosted: "(XP ×{mult} de votre booster.)"
   shop_title: La boutique
   hearth_title: Le Foyer
-  hearth_note: 'Améliorations partagées pour le phare : les pièces de chacun les construisent, et toute l''alliance en profite.'
+  hearth_note: 'Améliorations partagées pour le phare : les pièces de chacun les construisent, et toute l''alliance en bénéficie.'
   hearth_bellows: Soufflets
   hearth_reserve: Réserve d'huile
   hearth_lucky: Braises chanceuses
-  hearth_effect_bellows: 'Chaque alimentation a {n}% de chance de provoquer une flambée : deux fois plus d''huile.'
+  hearth_effect_bellows: 'Chaque alimentation a {n}% de chance de s''enflammer : deux fois plus d''huile.'
   hearth_effect_reserve: L'huile brûle {n}% plus lentement.
-  hearth_effect_lucky: Un autocollant qui tombe a {n}% de chance en plus d'être Brillant.
+  hearth_effect_lucky: Un autocollant qui tombe a {n}% de chance supplémentaire d'être Brillant.
   hearth_from_one: "(depuis le niveau 1)"
   hearth_level: Niveau {level}/{max}
   hearth_next: "{into}/{need} pour le niveau {next}"
@@ -2509,8 +2509,8 @@ lantern:
   market_title: Le Marché des Braises
   market_note2: Un booster multiplie l'XP que vous obtenez des alimentations, rallumages et autocollants. Un à la fois.
   booster_kindle: Allumage
-  booster_blaze: Flambée
-  booster_longburn: Longue combustion
+  booster_blaze: Brasier
+  booster_longburn: Longue Combustion
   booster_line: XP ×{mult} pendant {time}
   buy: Acheter · {cost}
   booster_on: 'Votre booster : XP ×{mult}, se termine {when}.'
@@ -2518,9 +2518,9 @@ lantern:
   boost_active: Votre booster brûle encore. Achetez-en un autre quand il se termine.
   too_poor: Cela coûte {cost} pièces, et vous en avez {coins}.
   titles_title: Titres
-  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté sur les classements. Les niveaux et le jeu en débloquent certains ; le reste est contre des pièces et à vous pour de bon.
+  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté sur les classements. Les niveaux et le jeu en rapportent certains ; les autres sont pour des pièces et sont à vous pour toujours.
   titles_level_group: Depuis votre niveau
-  titles_earned_group: Gagnés en jouant
+  titles_earned_group: Gagné par le jeu
   titles_bought_group: Pour des pièces
   titles_from_level: Niveau {level}
   titles_progress: "{have}/{need} {what}"
@@ -2531,26 +2531,26 @@ lantern:
   titles_stat_shinyKinds: autocollants avec un Brillant
   titles_stat_given: pièces données au Foyer
   titles_wear: Porter
-  titles_worn: En cours d'utilisation
+  titles_worn: Porté
   titles_level_back: Porter celui de votre niveau
   titles_now: Vous portez maintenant {name}.
   titles_bought: "{name} est à vous, et vous le portez maintenant."
   titles_locked: Vous n'avez pas encore gagné {name}.
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
-  trader_note: 'Nouvelles marchandises chaque lundi (UTC) : un titre vendu uniquement cette semaine-là, et un objectif auquel toute l''alliance donne des pièces.'
+  trader_note: 'De nouvelles marchandises chaque lundi (UTC) : un titre vendu uniquement cette semaine, et un objectif auquel toute l''alliance donne des pièces.'
   trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
   trader_owned: À vous
   trader_goal_title: L'objectif de l'alliance
-  trader_goal_next: Atteignez-le ensemble et la chance de drop de tout le monde augmente de {pct}% pendant {hours} heures.
+  trader_goal_next: Atteignez-le ensemble et la chance d'obtention de chacun augmente de {pct}% pendant {hours} heures.
   trader_goal_note: Pièces de tout le monde cette semaine
   trader_goal_done: L'objectif de cette semaine est atteint. Un nouveau commence lundi.
-  favour_on: Atteint ! La chance de drop de tout le monde est supérieure de {pct}%, se termine {when}.
+  favour_on: Atteint ! La chance d'obtention de chacun est supérieure de {pct}%, se termine {when}.
   trader_gave: Vous avez donné {n} pièces à l'objectif de l'alliance. Merci !
-  trader_reached: L'objectif est atteint ! La chance de drop de tout le monde est supérieure de {pct}% pendant un moment.
-  flames_title: Couleurs des flammes
-  flames_note: 'Alimentez avec votre propre couleur : le phare brûle dans celle-ci, ici et sur l''image du jeu dans Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour de bon.'
+  trader_reached: L'objectif est atteint ! La chance d'obtention de chacun est supérieure de {pct}% pendant un moment.
+  flames_title: Couleurs de flamme
+  flames_note: 'Alimentez dans votre propre couleur : le phare brûle dedans, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour toujours.'
   flame_gold: Or
   flame_blue: Bleu
   flame_green: Vert
@@ -2558,56 +2558,62 @@ lantern:
   flame_white: Blanc
   flame_black: Noir
   flame_gold_note: Celle du phare
+  flame_dark_note: Brûle au-dessus de la couleur avec laquelle vous alimentez
+  flame_dark_on: Activer
+  flame_dark_off: Désactiver
+  flame_dark_now: Le noir brûle maintenant au-dessus de votre couleur.
+  flame_dark_gone: Le noir est désactivé.
+  flame_dark_bought: 'Le noir est à vous : il brûle au-dessus de votre couleur.'
   flame_use: Alimenter avec
   flame_in_use: Votre flamme
-  flame_now: Vos alimentations brûlent maintenant {name}.
-  flame_bought: "{name} est à vous : vos alimentations brûlent avec maintenant."
+  flame_now: Vos alimentations brûlent maintenant en {name}.
+  flame_bought: "{name} est à vous : vos alimentations brûlent maintenant avec."
   looks_title: Cadres et couvertures
-  looks_note: Un cadre autour de votre image sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour de bon.
-  look_frame_fire: Cercle de feu
-  look_cover_fire: Tome brûlant
+  looks_note: Un cadre autour de votre image sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour toujours.
+  look_frame_fire: Cercle de Feu
+  look_cover_fire: Tome Brûlant
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
-  look_use: Afficher
-  look_in_use: En cours d'affichage
-  look_now: Vous affichez maintenant {name}.
+  look_use: Montrer
+  look_in_use: Affiché
+  look_now: Vous montrez maintenant {name}.
   look_bought: "{name} est à vous, et affiché maintenant."
-  reroll_note: 'Échangez une copie en double contre un autre autocollant {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre doublon. Une copie Brillante se transforme en Brillant.'
-  reroll_lone: Aucun autre autocollant n'a cette rareté aujourd'hui, donc il ne peut pas être relancé.
+  reroll_note: 'Échangez une copie en surplus contre un autre autocollant {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre doublon. Une copie Brillante est relancée en une Brillante.'
+  reroll_lone: Aucun autre autocollant n'a cette rareté aujourd'hui, il ne peut donc pas être relancé.
   reroll_btn: Relancer une copie · {cost}
   reroll_shiny_btn: Relancer le Brillant · {cost}
   rerolled: Vous avez échangé un {old} contre {name} ({rarity}) ! +{xp} XP.
   reroll_was_dupe: 'Vous aviez déjà celui-ci : il compte comme un doublon.'
-  reroll_gone: Vous n'avez plus de copie de {name}.
+  reroll_gone: Vous n'avez plus de {name} en surplus.
   reroll_new: Nouveau
   burn_btn: Brûler une copie · +{coins}
   burn_shiny_btn: Brûler le Brillant · +{coins}
-  burn_sure: Appuyez à nouveau pour brûler · +{coins}
-  spare_keep_last: 'Vous pouvez uniquement relancer ou brûler un doublon : votre dernière copie régulière et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en échanger ou en brûler un.'
-  spare_keep_last_burn: 'Vous pouvez uniquement brûler un doublon : votre dernière copie régulière et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en brûler un.'
+  burn_sure: Appuyez à nouveau pour le brûler · +{coins}
+  spare_keep_last: 'Vous ne pouvez relancer ou brûler qu''un surplus : votre dernière copie régulière et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en échanger ou en brûler un.'
+  spare_keep_last_burn: 'Vous ne pouvez brûler qu''un surplus : votre dernière copie régulière et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.
   merge_btn: Fusionner {need} → {up}
   merge_shiny_btn: Fusionner {need} Brillant → {up}
-  merge_note: Fusionnez {need} copies {rarity} en double (celui-ci en premier) en un autocollant {up} aléatoire. Vous avez {have} copies {rarity} en double.
-  merge_short: Avec {need} copies {rarity} en double, vous pouvez les fusionner en un autocollant {up} aléatoire. Vous en avez {have}.
-  merge_shiny_note: Fusionnez {need} copies Brillant {rarity} en double (celui-ci en premier) en un autocollant {up} Brillant aléatoire. Vous avez {have} copies Brillantes {rarity} en double.
-  merge_shiny_short: Avec {need} copies Brillantes {rarity} en double, vous pouvez les fusionner en un autocollant {up} Brillant aléatoire. Vous en avez {have}.
+  merge_note: Fusionner {need} copies {rarity} en surplus (celle-ci en premier) en un autocollant {up} aléatoire. Vous avez {have} copies {rarity} en surplus.
+  merge_short: Avec {need} copies {rarity} en surplus, vous pouvez les fusionner en un autocollant {up} aléatoire. Vous en avez {have}.
+  merge_shiny_note: Fusionner {need} copies Brillantes {rarity} en surplus (celle-ci en premier) en un autocollant {up} Brillant aléatoire. Vous avez {have} copies Brillantes {rarity} en surplus.
+  merge_shiny_short: Avec {need} copies Brillantes {rarity} en surplus, vous pouvez les fusionner en un autocollant {up} Brillant aléatoire. Vous en avez {have}.
   merge_sure: Appuyez à nouveau pour fusionner {need} copies
-  merge_gone: 'Ces copies en double ne sont plus là : rien n''a été fusionné.'
+  merge_gone: 'Ces copies en surplus ne sont plus là : rien n''a été fusionné.'
   merged: Fusionné en {name} ({rarity}), nouveau dans votre album ! +{xp} XP
   merged_dupe: Fusionné en {name} ({rarity}), un doublon. +{xp} XP
   merged_shiny: Fusionné en un {name} Brillant ({rarity}), nouveau dans votre album ! +{xp} XP
   merged_shiny_dupe: Fusionné en un {name} Brillant ({rarity}), une copie que vous aviez déjà. +{xp} XP
-  alt_note: 'Illustration alternative : une image différente de cet autocollant pour votre album. Déverrouillez-la une fois avec {copies} copies en double et {coins} pièces (votre dernière copie régulière et votre dernier Brillant sont conservés), puis changez quand vous le souhaitez.'
-  alt_preview: Illustration alternative de {name}
-  alt_unlock_btn: Déverrouiller l'illustration alternative · {copies} copies + {coins}
-  alt_sure: Appuyez à nouveau pour la déverrouiller
-  alt_need_copies: Vous avez besoin de {copies} copies en double de celui-ci (vous en avez {have}).
-  alt_unlocked: 'L''illustration alternative de {name} est à vous : votre album l''affiche maintenant.'
-  alt_on_note: Votre album affiche l'illustration alternative.
+  alt_note: 'Art alternatif : une image différente de cet autocollant pour votre album. Déverrouillez-la une fois avec {copies} copies en surplus et {coins} pièces (votre dernière copie régulière et votre dernier Brillant sont conservés), puis changez quand vous le souhaitez.'
+  alt_preview: Art alternatif de {name}
+  alt_unlock_btn: Déverrouiller art alternatif · {copies} copies + {coins}
+  alt_sure: Appuyez à nouveau pour le déverrouiller
+  alt_need_copies: Vous avez besoin de {copies} copies en surplus de celui-ci (vous en avez {have}).
+  alt_unlocked: 'L''art alternatif de {name} est à vous : votre album l''affiche maintenant.'
+  alt_on_note: Votre album affiche l'art alternatif.
   alt_off_note: Votre album affiche l'image originale.
-  alt_show_original: Afficher l'original
-  alt_show_alt: Afficher l'illustration alternative
+  alt_show_original: Montrer l'original
+  alt_show_alt: Montrer l'art alternatif
 activity:
   page_title: Portail Discord
   sub_steward: Portail Intendant
