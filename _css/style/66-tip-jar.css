@@ -159,7 +159,6 @@ main a.jar-strip { border-bottom: 0; }
   white-space: nowrap;
   background: linear-gradient(var(--text-main), var(--text-main)) 2px 50% / 22px 2px no-repeat;
 }
-}
 @media (max-width: 640px) {
   .jar-hero { grid-template-columns: 1fr; }
   .jar-art .jar-svg { max-width: 210px; margin: 0 auto; }
