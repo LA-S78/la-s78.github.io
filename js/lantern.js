@@ -861,54 +861,97 @@ function drawTrader() {
     <div class="ln-upgrade-foot"><span>${esc(t('trader_goal_note'))}</span><span class="ln-gifts">${gifts}</span></div>`;
 }
 
-/** The shop's flame colours: a swatch each, with Buy or Stoke in it. */
+/**
+ * The Style tab's rows (owner, 2026-12-23: less space on a phone): a row of small swatches,
+ * and under it one line for the swatch that's picked (its picture, name and its one button).
+ * Picking only looks: nothing is bought or worn until the line's button is pressed.
+ */
+const picked = { flame: null, look: null };
+const swatch = (row, key, { worn, pick, owned, cost, cls = '' }, inner) =>
+  `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
+    <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
+      worn
+        ? `<span class="ln-swatch-mark">${ic('check')}</span>`
+        : owned
+          ? ''
+          : `<span class="ln-swatch-cost">${num(cost)}</span>`
+    }</button>
+  </li>`;
+const pickLine = (art, name, note, action) =>
+  `${art}<span class="ln-pick-text"><strong>${esc(name)}</strong>${note ? `<span class="ln-title-how">${esc(note)}</span>` : ''}</span>${action}`;
+
+/** The flame colours: a swatch each (Black too, which burns over the colour worn). */
 function drawFlames() {
   const d = state.data;
   const fl = d.flames;
   $('ln-flames-part').hidden = !fl;
   if (!fl) return;
   const coins = d.me.coins || 0;
-  $('ln-flames').innerHTML = fl.list
-    .map((f) => {
-      const [hot, warm, dim] = EMBERS[f.id] || EMBERS[''];
-      const name = t(`flame_${f.id || 'gold'}`);
-      let action;
-      if (f.id === fl.worn) action = `<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`;
-      else if (f.owned)
-        action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(f.id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`;
-      else
-        action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(f.id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`;
-      return `<li class="ln-flame${f.id === fl.worn ? ' is-worn' : ''}">
-        <span class="ln-flame-name"><span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>${esc(name)}</span>
-        ${f.id ? '' : `<span class="ln-title-how">${esc(t('flame_gold_note'))}</span>`}
-        ${action}
-      </li>`;
-    })
-    .join('');
-  // Black isn't a colour: it burns over the one worn, switched on and off
   const dark = fl.dark;
-  if (dark) {
-    const [hot, warm, dim] = EMBERS.black;
+  const keys = [...fl.list.map((f) => f.id), ...(dark ? ['black'] : [])];
+  if (!keys.includes(picked.flame)) picked.flame = fl.worn;
+  const dot = (id) => {
+    const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
+    return `<span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
+  };
+  $('ln-flames').innerHTML =
+    fl.list
+      .map((f) =>
+        swatch(
+          'flame',
+          f.id,
+          { worn: f.id === fl.worn, pick: f.id === picked.flame, owned: f.owned, cost: f.cost },
+          `${dot(f.id)}<span>${esc(t(`flame_${f.id || 'gold'}`))}</span>`,
+        ),
+      )
+      .join('') +
+    (dark
+      ? swatch(
+          'flame',
+          'black',
+          {
+            worn: dark.on,
+            pick: picked.flame === 'black',
+            owned: dark.owned,
+            cost: dark.cost,
+            cls: ' ln-flame-dark',
+          },
+          `${dot('black')}<span>${esc(t('flame_black'))}</span>`,
+        )
+      : '');
+  // The picked one's line: the brazier burning in it (with Black, if that's on or picked).
+  // Lazy: not fetched while the Style tab is closed
+  const id = picked.flame;
+  const isBlack = id === 'black';
+  const colour = isBlack ? fl.worn : id;
+  const look = isBlack || dark?.on ? `${colour || 'gold'}-black` : colour;
+  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
+  let action;
+  let note = '';
+  if (isBlack) {
     const label = dark.on
       ? esc(t('flame_dark_off'))
       : dark.owned
         ? esc(t('flame_dark_on'))
         : coinsBtn(t('buy', { cost: dark.cost }));
     const ok = (dark.owned || coins >= dark.cost) && !state.busy;
-    $('ln-flames').insertAdjacentHTML(
-      'beforeend',
-      `<li class="ln-flame ln-flame-dark${dark.on ? ' is-worn' : ''}">
-        <span class="ln-flame-name"><span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>${esc(t('flame_black'))}</span>
-        <span class="ln-title-how">${esc(t('flame_dark_note'))}</span>
-        <button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>
-      </li>`,
-    );
+    note = t('flame_dark_note');
+    action = `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`;
+  } else {
+    const f = fl.list.find((x) => x.id === id);
+    if (!id) note = t('flame_gold_note');
+    if (id === fl.worn) action = `<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`;
+    else if (f.owned)
+      action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`;
+    else
+      action = `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`;
   }
+  $('ln-flame-pick').innerHTML = pickLine(art, t(`flame_${id || 'gold'}`), note, action);
 }
 
 /**
- * The shop's frames and album covers: a picture of each, with Buy or Show in it (the plain
- * ones too, to go back). The page wears the player's own (data-ln-frame, data-ln-cover).
+ * The frames and album covers: a picture of each (the plain ones too, to go back), and the
+ * picked one's line. The page wears the player's own (data-ln-frame, data-ln-cover).
  */
 function drawLooks() {
   const d = state.data;
@@ -928,28 +971,46 @@ function drawLooks() {
   $('ln-looks-part').hidden = !looks;
   if (!looks) return;
   const coins = d.me.coins || 0;
-  $('ln-looks').innerHTML = ['frame', 'cover']
-    .flatMap((kind) =>
-      looks[kind].list.map((x) => {
-        const name = t(`look_${kind}_${x.id || 'none'}`);
-        const worn = x.id === looks[kind].worn;
-        const btn = (label, ok) =>
-          `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
-        const action = worn
-          ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
-          : x.owned
-            ? btn(esc(t('look_use')), true)
-            : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
-        const pic = x.id
-          ? `<img class="ln-look-pic" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
-          : `<span class="ln-look-pic ln-look-plain is-${kind}"></span>`;
-        return `<li class="ln-flame ln-look${worn ? ' is-worn' : ''}">
-        <span class="ln-flame-name">${pic}${esc(name)}</span>
-        ${action}
-      </li>`;
-      }),
+  const all = ['frame', 'cover'].flatMap((kind) =>
+    looks[kind].list.map((x) => ({
+      ...x,
+      kind,
+      key: `${kind}:${x.id}`,
+      worn: x.id === looks[kind].worn,
+    })),
+  );
+  if (!all.some((x) => x.key === picked.look)) picked.look = all.find((x) => x.worn)?.key;
+  const pic = (x, cls = 'ln-look-pic') =>
+    x.id
+      ? `<img class="${cls}" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+      : `<span class="${cls} ln-look-plain is-${x.kind}"></span>`;
+  const name = (x) => t(`look_${x.kind}_${x.id || 'none'}`);
+  $('ln-looks').innerHTML = all
+    .map((x) =>
+      swatch(
+        'look',
+        x.key,
+        {
+          worn: x.worn,
+          pick: x.key === picked.look,
+          owned: x.owned,
+          cost: x.cost,
+          cls: ' ln-look',
+        },
+        `${pic(x)}<span>${esc(name(x))}</span>`,
+      ),
     )
     .join('');
+  const x = all.find((y) => y.key === picked.look);
+  if (!x) return void ($('ln-look-pick').innerHTML = '');
+  const btn = (label, ok) =>
+    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+  const action = x.worn
+    ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
+    : x.owned
+      ? btn(esc(t('look_use')), true)
+      : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
+  $('ln-look-pick').innerHTML = pickLine(pic(x, 'ln-look-pic ln-pick-art'), name(x), '', action);
 }
 
 /** A frame or cover: shown from now on, bought first if it's new to the player. */
@@ -2959,6 +3020,11 @@ function start() {
   $('ln-panels').addEventListener('click', (e) => {
     const g = e.target.closest('.ln-give');
     if (g && !g.disabled) return give(g);
+    const sw = e.target.closest('.ln-swatch');
+    if (sw) {
+      picked[sw.dataset.pick] = sw.dataset.key;
+      return sw.dataset.pick === 'flame' ? drawFlames() : drawLooks();
+    }
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
     const fb = e.target.closest('.ln-flame-btn');
