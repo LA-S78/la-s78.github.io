@@ -47,6 +47,8 @@
           { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
           { kind: 'regular', src: `${DIR}${s.id}.webp`, there: s.image !== false },
           { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) },
+          // Alt art (not counted in a sticker's state: most have none)
+          { kind: 'alt', src: `${DIR}alt/${s.id}.webp`, there: Boolean(s.alt) },
         ];
   const needsRaw = (s) => s.raw === false;
   const needsShiny = (s) => s.image !== false && !s.shinyFx;
@@ -84,26 +86,24 @@
           ? '🌍'
           : `[${s.guest || 'WLO'}]`;
 
+  /** Whether the Sticker editor is on this tab to take an edit (not for the test Steward). */
+  function canEdit(s) {
+    if (s.achieve || s.image === false) return false;
+    const card = document.getElementById('st-sticker-new');
+    return Boolean(card && !card.hidden && window.StickerNew);
+  }
+
   /**
-   * Edit (and Undo last edit, once edited) under a sticker's name (owner, 2026-12-19: "an
-   * edit button with an undo for existing stickers"): New stickers on the same tab does the
-   * work (`sticker-edit` / `sticker-undo` events). Not where that card isn't (the test Steward).
+   * Undo last edit, once a sticker has been edited, under its name (owner, 2026-12-19). Edit
+   * itself is the sticker's picture (owner, 2026-12-23: "clicking the alt art opens the editor
+   * for it… the same for the regular stickers to remove the need for an edit button"): see
+   * `cell`. The Sticker editor on the same tab does the work (`sticker-edit` / `sticker-undo` /
+   * `sticker-alt` events).
    */
   function editButtons(s) {
-    if (s.achieve || s.image === false) return '';
-    const card = document.getElementById('st-sticker-new');
-    if (!card || card.hidden || !window.StickerNew) return '';
+    if (!canEdit(s) || !s.edited) return '';
     return `<span class="sc-edit">
-      <button type="button" class="btn btn-secondary sc-edit-btn" data-edit="${esc(s.id)}" title="${esc(L('edit_hint'))}">${ic('pencil')}<span>${esc(L('edit'))}</span></button>${
-        s.edited
-          ? `<button type="button" class="btn btn-secondary sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button>`
-          : ''
-      }${
-        // Alt art (owner, 2026-12-23): added in the Sticker editor, for a sticker with none
-        s.alt
-          ? ''
-          : `<button type="button" class="btn btn-secondary sc-edit-btn" data-alt="${esc(s.id)}" title="${esc(L('alt_add_hint'))}">${ic('plus')}<span>${esc(L('alt_add'))}</span></button>`
-      }</span>`;
+      <button type="button" class="btn btn-secondary sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button></span>`;
   }
 
   function mount(el, { ask }) {
@@ -114,12 +114,25 @@
     let filter = 'all';
     let query = '';
 
-    const cell = (p, name) =>
+    // A picture that opens the Sticker editor: the regular one (to remake it), the alt (to
+    // remake or replace it), or the empty alt (to add one); a small badge says so
+    const editCell = (attr, s, label, hint, inner, cls = '') =>
+      `<button type="button" class="sc-pic sc-pic-btn${cls}" ${attr}="${esc(s.id)}" title="${esc(hint)}" aria-label="${esc(label)}: ${esc(s.name)}">${inner}<span class="sc-pic-badge" aria-hidden="true">${ic(attr === 'data-alt' ? 'plus' : 'pencil')}</span></button>`;
+    const img = (src) => `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
+    const cell = (p, s) =>
       p.none
-        ? `<span class="sc-pic is-none" title="${esc(L('no_shiny_ach'))}">—</span>`
-        : p.there
-          ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(name)}"><img src="${esc(p.src)}" alt="" loading="lazy" decoding="async"></a>`
-          : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
+        ? `<span class="sc-pic is-none" title="${esc(L(p.kind === 'alt' ? 'no_alt' : 'no_shiny_ach'))}">—</span>`
+        : p.there && p.kind === 'regular' && canEdit(s)
+          ? editCell('data-edit', s, L('edit'), L('edit_hint'), img(p.src))
+          : p.there && p.kind === 'alt' && canEdit(s)
+            ? editCell('data-altedit', s, L('alt_edit'), L('alt_edit_hint'), img(p.src))
+            : p.kind === 'alt' && !p.there
+              ? canEdit(s)
+                ? editCell('data-alt', s, L('alt_add'), L('alt_add_hint'), '', ' is-add')
+                : `<span class="sc-pic is-none" title="${esc(L('no_alt'))}">—</span>`
+              : p.there
+                ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(s.name)}">${img(p.src)}</a>`
+                : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
 
     function rows() {
       const q = query.trim().toLowerCase();
@@ -127,7 +140,7 @@
       const shown = list.filter(
         (s) => inFilter(s, filter) && (!q || s.name.toLowerCase().includes(q) || s.id.includes(q)),
       );
-      if (!shown.length) return `<tr><td colspan="5" class="sc-none">${esc(L('none'))}</td></tr>`;
+      if (!shown.length) return `<tr><td colspan="6" class="sc-none">${esc(L('none'))}</td></tr>`;
       return shown
         .map((s) => {
           const state = stateOf(s);
@@ -138,7 +151,7 @@
             <th scope="row"><span class="sc-name">${esc(s.name)}</span>${editButtons(s)}${s.tool ? `<span class="sc-tool" title="${esc(L('tool_hint_editor'))}">${esc(L('tool_badge'))}</span>` : ''}
               <span class="sc-meta">${esc(groupOf(s))}${s.achieve ? '' : ` · ${esc(L(`rarity_${s.rarity}`))}`}</span></th>
             ${pictures(s)
-              .map((p) => `<td>${cell(p, s.name)}</td>`)
+              .map((p) => `<td>${cell(p, s)}</td>`)
               .join('')}
             <td><span class="sc-state is-${tone}">${ic(icon, tone)}<span class="sc-state-text">${esc(L(`state_${state}`))}</span></span></td>
           </tr>`;
@@ -158,7 +171,7 @@
       const sizes = { stickers: stickers.length, achievements: achievements.length };
       el.innerHTML = `
         <h3>${ic('image')}${esc(L('title'))}</h3>
-        <p class="st-small">${esc(L('help'))}</p>
+        <p class="st-small">${esc(L('help_pictures'))}</p>
         <div class="segmented-control sc-views" role="group" aria-label="${esc(L('view_label'))}">
           ${VIEWS.map(
             (v) =>
@@ -181,6 +194,7 @@
               <th scope="col">${esc(L('col_raw'))}</th>
               <th scope="col">${esc(L('col_regular'))}</th>
               <th scope="col">${esc(L('col_shiny'))}</th>
+              ${view === 'achievements' ? '' : `<th scope="col">${esc(L('col_alt'))}</th>`}
               <th scope="col">${esc(L('col_state'))}</th>
             </tr></thead>
             <tbody>${rows()}</tbody>
@@ -264,12 +278,24 @@
     // Edit and Undo last edit: handed to New stickers (Undo pressed twice: it can't be taken back
     // here, only by rejecting it there)
     el.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-edit], button[data-undo], button[data-alt]');
+      const btn = e.target.closest(
+        'button[data-edit], button[data-undo], button[data-alt], button[data-altedit]',
+      );
       if (!btn) return;
       const s = (stickers || []).find(
-        (x) => x.id === (btn.dataset.edit || btn.dataset.undo || btn.dataset.alt),
+        (x) =>
+          x.id === (btn.dataset.edit || btn.dataset.undo || btn.dataset.alt || btn.dataset.altedit),
       );
       if (!s) return;
+      if (btn.dataset.altedit) {
+        // The alt's picture remade (or replaced), by the Sticker editor's edit
+        document.dispatchEvent(
+          new CustomEvent('sticker-edit', {
+            detail: { id: s.id, name: s.name, raw: true, alt: true },
+          }),
+        );
+        return;
+      }
       if (btn.dataset.alt) {
         document.dispatchEvent(
           new CustomEvent('sticker-alt', {

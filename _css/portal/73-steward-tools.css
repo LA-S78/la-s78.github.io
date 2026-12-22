@@ -845,6 +845,7 @@
 .sc-edit {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   margin: 0.25rem 0;
 }
@@ -893,6 +894,51 @@
   object-fit: contain;
 }
 
+/* A picture that opens the Sticker editor (the regular one, the alt, or an empty alt) */
+.sc-pic-btn {
+  position: relative;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.sc-pic-btn:hover,
+.sc-pic-btn:focus-visible {
+  border-color: var(--accent-color);
+  background: color-mix(in srgb, var(--accent-color) 12%, transparent);
+}
+
+.sc-pic-btn.is-add {
+  border-style: dashed;
+}
+
+.sc-pic-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--card-bg-solid);
+}
+
+.sc-pic-badge svg {
+  width: 11px;
+  height: 11px;
+}
+
+.sc-pic-btn.is-add .sc-pic-badge {
+  position: static;
+  border: 0;
+  background: none;
+}
+
 .sc-pic.is-missing {
   border: 1px dashed var(--border-color);
   opacity: 0.6;
@@ -931,7 +977,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* The status as its icon only, so the five columns fit */
+  /* The status as its icon only, so the six columns fit */
   .sc-state-text {
     position: absolute;
     width: 1px;
@@ -957,6 +1003,36 @@
 
   .sc-scroll {
     max-height: calc(10 * 58px + 34px);
+  }
+}
+
+/* Narrow phones: the six columns still fit */
+@media (max-width: 380px) {
+  .sc-pic {
+    width: 32px;
+    height: 32px;
+  }
+
+  .sc-table thead th {
+    padding: 6px 3px;
+    font-size: 0.66rem;
+  }
+
+  .sc-table tbody th,
+  .sc-table td {
+    padding: 5px 3px;
+  }
+
+  .sc-pic-badge {
+    right: -4px;
+    bottom: -4px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .sc-pic-badge svg {
+    width: 9px;
+    height: 9px;
   }
 }
 

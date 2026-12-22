@@ -1879,7 +1879,6 @@ sticker_check:
   title: Sticker-Kunst
   loading: Sticker werden geladen…
   failed: 'Die Sticker konnten nicht geladen werden: {error}'
-  help: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen drei Bildern: Raw (das Originalbild, von dem der Sticker erstellt wurde, wie es gesendet wurde), Regular (das Bild, das Spieler sehen) und Shiny (das animierte). Vollständige Sticker haben alle drei. Tippe auf ein Bild, um es zu öffnen.'
   filter: Anzeigen
   filter_all: Alle
   filter_complete: Vollständig
@@ -1923,7 +1922,6 @@ sticker_check:
   no_shiny_ach: Kein Shiny für diesen Erfolg
 sticker_new:
   title_editor: Sticker-Editor
-  help_editor: Erstelle einen neuen Sticker aus dem Raw-Bild eines Spielers oder drücke auf „Bearbeiten“ bei Sticker-Kunst, um einen bereits im Spiel vorhandenen zu überarbeiten. Wähle das Bild aus, prüfe die Vorschau, gib an, wer es ist, und sende es ab. Ein Steward genehmigt es, und genehmigte Sticker werden mit dem nächsten Site-Update ins Spiel integriert. Dies sehen nur Stewards.
   raw: Raw-Bild (PNG, WebP oder JPEG)
   preview_light: Im Album
   preview_dark: Auf Dunkel

@@ -25,6 +25,8 @@
 //           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam;
 //           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him)
 //   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
+//           (`altEdited: <at>`: its picture was replaced from Steward Tools, the one before
+//           kept as old/<id>-alt-<at>.webp)
 //           (transparent, about 480 px tall; raw in raw/alt/). A player who has the sticker
 //           unlocks it with spare copies and coins (api/_lantern.js unlockAlt), then chooses
 //           which picture their album shows; a still picture only (no Shiny effects)

@@ -1879,7 +1879,6 @@ sticker_check:
   title: Art des stickers
   loading: Chargement des stickers…
   failed: 'Les stickers n''ont pas pu être chargés : {error}'
-  help: 'Chaque sticker « Keep the Lantern Lit » avec ses trois images : brute (l''image originale à partir de laquelle le sticker a été créé, telle qu''elle a été envoyée), classique (l''image que les joueurs voient) et Brillante (l''animée). Les stickers complets ont les trois. Appuyez sur une image pour l''ouvrir.'
   filter: Afficher
   filter_all: Tous
   filter_complete: Complets
@@ -1923,7 +1922,6 @@ sticker_check:
   no_shiny_ach: Pas de version Brillante pour ce succès
 sticker_new:
   title_editor: Éditeur de stickers
-  help_editor: Créez un nouveau sticker à partir de l'image brute d'un joueur, ou appuyez sur Modifier dans Art des stickers pour refaire un sticker déjà en jeu. Choisissez l'image, vérifiez l'aperçu, indiquez de qui il s'agit et envoyez. Un intendant l'approuve, et les stickers approuvés rejoignent le jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.
   raw: Image brute (PNG, WebP ou JPEG)
   preview_light: Dans l'album
   preview_dark: Sur fond sombre
