@@ -1879,96 +1879,98 @@ sticker_check:
   title: Art des stickers
   loading: Chargement des stickers…
   failed: 'Les stickers n''ont pas pu être chargés : {error}'
-  help: 'Chaque sticker « Keep the Lantern Lit » avec ses trois images : brute (l''image originale à partir de laquelle le sticker a été créé, telle qu''elle a été envoyée), classique (l''image que voient les joueurs) et brillante (l''animée). Les stickers complets ont les trois. Appuyez sur une image pour l''ouvrir.'
+  help: 'Chaque sticker « Keep the Lantern Lit » avec ses trois images : brute (l''image originale à partir de laquelle le sticker a été créé, telle qu''elle a été envoyée), classique (l''image que les joueurs voient) et Brillante (l''animée). Les stickers complets ont les trois. Appuyez sur une image pour l''ouvrir.'
   filter: Afficher
   filter_all: Tous
-  filter_complete: Complet
-  filter_needs_raw: Brute manquante
-  filter_needs_shiny: Brillante manquante
-  filter_missing: Aucune image
+  filter_complete: Complets
+  filter_needs_raw: Nécessite la brute
+  filter_needs_shiny: Nécessite une Brillante
+  filter_missing: Pas encore d'image
   filter_tool: Fait avec l'outil
   tool_badge: Fait avec l'outil
   tool_hint_editor: 'Créé avec l''éditeur de stickers, pas à la main : à vérifier'
   edit: Modifier
-  edit_hint: Recréer ce sticker à partir de son image brute dans l'éditeur de stickers
+  edit_hint: Refaire ce sticker à partir de son image brute dans l'éditeur de stickers
   undo: Annuler la dernière modif
-  undo_hint: Restaurer l'image avant la dernière modification (après approbation par un intendant, lors de la prochaine mise à jour)
+  undo_hint: Restaurer l'image avant la dernière modification (après approbation d'un intendant, lors de la prochaine mise à jour)
+  alt_add: Art alternatif
+  alt_add_hint: Ajouter un art alternatif pour ce sticker dans l'éditeur de stickers
   undo_sure: Appuyez à nouveau pour annuler
   search: Trouver un sticker
   none: Aucun sticker ne correspond.
   col_sticker: Sticker
-  col_raw: Brute
+  col_raw: Brut
   col_regular: Classique
-  col_shiny: Brillante
+  col_shiny: Brillant
   col_state: Statut
   missing_pic: Pas encore fait
-  broken_pic: Listé, mais le fichier est absent du site
+  broken_pic: Référencé, mais le fichier n'est pas sur le site
   state_complete: Complet
-  state_needs_raw: Brute manquante
-  state_needs_shiny: Brillante manquante
-  state_needs_both: Brute et brillante manquantes
-  state_missing: Aucune image
+  state_needs_raw: Nécessite la brute
+  state_needs_shiny: Nécessite une Brillante
+  state_needs_both: Nécessite la brute et une Brillante
+  state_missing: Pas encore d'image
   rarity_common: Commun
   rarity_uncommon: Peu commun
   rarity_rare: Rare
   rarity_epic: Épique
   rarity_relic: Relique
-  view_label: Voir les images de
+  view_label: Afficher les images de
   view_stickers: Stickers
   view_achievements: Succès
   ach_level: Niveau {level}
   ach_earned: Titre obtenu
-  no_shiny_ach: Pas de version brillante pour ce succès
+  no_shiny_ach: Pas de version Brillante pour ce succès
 sticker_new:
   title_editor: Éditeur de stickers
-  help_editor: Créez un nouveau sticker à partir d'une image brute, ou appuyez sur Modifier sur un sticker pour en refaire un déjà présent dans le jeu. Choisissez l'image, vérifiez l'aperçu, indiquez de qui il s'agit et envoyez-le. Un intendant l'approuve et les stickers approuvés rejoignent le jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.
+  help_editor: Créez un nouveau sticker à partir de l'image brute d'un joueur, ou appuyez sur Modifier dans Art des stickers pour refaire un sticker déjà en jeu. Choisissez l'image, vérifiez l'aperçu, indiquez de qui il s'agit et envoyez. Un intendant l'approuve, et les stickers approuvés rejoignent le jeu lors de la prochaine mise à jour du site. Seuls les intendants voient ceci.
   raw: Image brute (PNG, WebP ou JPEG)
-  preview_light: Sur l'album
+  preview_light: Dans l'album
   preview_dark: Sur fond sombre
   remove_bg: Supprimer l'arrière-plan
   tolerance: Quantité de couleur d'arrière-plan à supprimer
   outline: Ajouter un contour blanc
-  made_size: 'Le sticker : {w} × {h} px avant redimensionnement à 480.'
-  solid_warning: 'L''image a un arrière-plan plein : supprimez-le, sinon le sticker sera un carré.'
+  made_size: 'Le sticker : {w} × {h} px avant adaptation à 480.'
+  solid_warning: 'L''image a un arrière-plan solide : supprimez-le, sinon le sticker sera un carré.'
   empty: 'Il ne reste rien de l''image : supprimez moins d''arrière-plan.'
-  bad_type: Ce n'est pas une image lisible par l'outil (PNG, WebP ou JPEG).
+  bad_type: Ce n'est pas une image que l'outil peut lire (PNG, WebP ou JPEG).
   name: Nom sur le sticker
   id: ID du sticker (lettres et chiffres ; immuable)
   kind: De qui s'agit-il
   kind_member: Un joueur WLO
   kind_guest: Un invité d'une autre alliance
   kind_extra: Divers (pas un joueur)
-  kind_member_note: Le rang et la rareté suivront le joueur dans le jeu à partir du lendemain ; ceci n'est qu'un début.
-  kind_guest_note: Un invité obtient ses propres pages d'album. N'ajoutez son serveur que s'il vient d'un autre serveur.
+  kind_member_note: Le grade et la rareté suivront le joueur dans le jeu à partir du lendemain ; ceci n'est qu'un début.
+  kind_guest_note: Un invité obtient ses propres pages d'album. Ajoutez son serveur seulement s'il est sur un autre serveur.
   kind_extra_note: 'Pas un joueur : sa rareté reste celle choisie ici.'
-  rank: Rang
-  alliance: Tag de l'alliance
-  server: Serveur (uniquement si différent)
+  rank: Grade
+  alliance: Tag de son alliance
+  server: Son serveur (seulement si autre)
   rarity: Rareté
-  player_either: Nom exact en jeu, ou l'ID
+  player_either: Nom en jeu (exact), ou l'ID
   pid_either: ID du joueur (privé), ou le nom
   pid_kept: 'Conservé : saisissez pour modifier'
   by_id: Joueur trouvé par son ID
   send: Envoyer pour approbation
-  sending: Envoi en cours...
+  sending: Envoi en cours…
   sent: "{name} a été envoyé. Il attend l'approbation d'un intendant ci-dessous."
-  too_big: L'image est trop lourde pour être envoyée. Enregistrez-la en plus petit et réessayez.
+  too_big: L'image est trop volumineuse pour être envoyée. Enregistrez-la dans une taille plus petite et réessayez.
   list_title: Stickers envoyés
   download_approved: Télécharger les approuvés ({n})
-  downloaded: Enregistré sous {file}. Envoyez le fichier à Claude avec la prochaine mise à jour.
-  loading: Chargement...
+  downloaded: Enregistré sous {file}. Envoyez le fichier à Claude lors de la prochaine mise à jour.
+  loading: Chargement…
   failed: 'La liste n''a pas pu être chargée : {error}'
   none: Aucun sticker en attente.
-  has_id: ID joueur conservé
+  has_id: ID du joueur conservé
   sent_by: Envoyé par {name}, {date}
   approved_by: approuvé par {name}
   status_waiting: En attente d'approbation
-  status_approved: 'Approuvé : ajouté lors de la prochaine mise à jour'
+  status_approved: 'Approuvé : rejoint le jeu lors de la prochaine mise à jour'
   status_added: Dans le jeu
   approve: Approuver
   reject: Rejeter
   withdraw: Retirer
-  clear: Supprimer de la liste
+  clear: Effacer de la liste
   press_again: Appuyez à nouveau
   details: Modifier les détails
   details_title: Détails de {name}. L'ID et les images restent tels quels.
@@ -1979,48 +1981,55 @@ sticker_new:
   error_name: Donnez un nom au sticker.
   error_id: L'ID doit comporter entre 2 et 24 lettres ou chiffres.
   error_taken: Un sticker avec cet ID existe déjà. Changez l'ID.
-  error_player_or_id: Indiquez le nom du joueur en jeu ou son ID.
+  error_player_or_id: Indiquez le nom du joueur en jeu ou son ID de joueur.
   error_alliance: Indiquez le tag de l'alliance de l'invité.
   error_server: Le serveur doit être un nombre.
-  error_pid: Un ID de joueur ne contient que des chiffres.
+  error_pid: Un ID de joueur n'est composé que de chiffres.
   error_picture: Les images n'ont pas pu être lues. Essayez un autre fichier.
   error_opaque: Le sticker n'a pas d'arrière-plan transparent. Supprimez l'arrière-plan d'abord.
-  error_gone: Ce sticker ne figure plus sur la liste.
+  error_gone: Ce sticker n'est plus sur la liste.
   error_stewards_only: Seuls les intendants peuvent faire cela.
   error_login: Connectez-vous à nouveau, puis réessayez.
-  error_failed: Une erreur est survenue. Réessayez.
+  error_failed: Quelque chose a mal tourné. Réessayez.
   editing: 'Modification de {name} : refaites-le à partir de son image brute, puis envoyez la nouvelle image pour approbation. Son nom et ses détails restent inchangés.'
   edit_cancel: Annuler la modification
   send_edit: Envoyer la nouvelle image pour approbation
   check_ai: Vérifier avec Claude d'abord
-  checking: Claude vérifie le sticker...
+  checking: Claude vérifie le sticker…
   check_ok: 'Vérification de Claude : rien à corriger.'
-  check_found: 'La vérification de Claude a détecté un élément à examiner :'
-  check_note: Corrigez-le et envoyez à nouveau (il sera revérifié), ou appuyez sur Envoyer quand même.
+  check_found: 'La vérification de Claude a trouvé quelque chose à examiner :'
+  check_note: Corrigez et renvoyez (il sera revérifié), ou appuyez sur Envoyer quand même.
   send_anyway: Envoyer quand même
   check_error_not_set_up: La vérification n'est pas configurée (pas de clé Claude). Appuyez sur Envoyer quand même ou désactivez la vérification.
   check_error_resting: Le budget Claude de ce mois est épuisé. Appuyez sur Envoyer quand même ou désactivez la vérification.
   check_error_picture: Les images n'ont pas pu être lues pour la vérification. Appuyez sur Envoyer quand même ou désactivez la vérification.
-  check_error_failed: La vérification a échoué. Appuyez sur Envoyer pour réessayer ou désactivez la vérification.
+  check_error_failed: La vérification n'a pas fonctionné cette fois-ci. Appuyez sur Envoyer pour réessayer, ou désactivez la vérification.
   check_kind_leftover_background: Arrière-plan restant
   check_kind_missing_part: Partie manquante
   check_kind_cut_off: Coupé
   check_kind_outline: Contour
-  check_kind_specks: Poussières
+  check_kind_specks: Taches
   check_kind_text: Texte restant
   check_kind_other: Autre
-  edit_loading: Chargement de l'image brute de {name}...
-  edit_no_raw: "{name} n'a pas d'image brute enregistrée, l'image du sticker est chargée à la place."
+  edit_loading: Chargement de l'image brute de {name}…
+  edit_no_raw: "{name} n'a pas d'image brute conservée, donc l'image du sticker est chargée à la place."
   edit_failed: L'image de {name} n'a pas pu être chargée.
   sent_edit: La nouvelle image de {name} a été envoyée. Elle attend l'approbation d'un intendant ci-dessous.
   undo_sent: L'annulation de la dernière modification de {name} attend l'approbation d'un intendant ci-dessous.
-  mode_edit: Nouvelle image pour un sticker dans le jeu
-  mode_undo: 'Annuler la dernière modification : l''image précédente revient'
+  mode_edit: Nouvelle image pour un sticker en jeu
+  mode_undo: 'Annuler sa dernière modification : l''image précédente revient'
+  mode_alt: Art alternatif pour un sticker en jeu
+  alt_adding: 'Ajout d''un art alternatif pour {name} : choisissez l''image brute et vérifiez l''aperçu, puis envoyez-le pour approbation. Le nom et les détails sont ceux du sticker, ils sont donc verrouillés.'
+  alt_cancel: Annuler l'art alternatif
+  send_alt: Envoyer l'art alternatif pour approbation
+  sent_alt: L'art alternatif pour {name} a été envoyé. Il attend l'approbation d'un intendant ci-dessous.
+  error_has_alt: Ce sticker a déjà un art alternatif.
+  error_alt_waiting: Un art alternatif pour ce sticker est déjà en attente. Approuvez, rejetez ou effacez-le d'abord.
   pic_new: Nouvelle image
   pic_now: Image actuelle
   pic_back: Image qui revient
-  error_edit_waiting: Une modification ou une annulation de ce sticker est déjà en attente. Approuvez, rejetez ou supprimez-la d'abord.
-  error_pending: Une modification et une annulation d'un même sticker ne peuvent pas être en attente simultanément. Traitez d'abord celle en attente.
+  error_edit_waiting: Une modification ou une annulation de ce sticker est déjà en attente. Approuvez, rejetez ou effacez-la d'abord.
+  error_pending: Une modification et une annulation du même sticker ne peuvent pas être en attente simultanément. Traitez d'abord celle qui est en attente.
   error_not_edited: Ce sticker n'a pas été modifié, il n'y a donc rien à annuler.
 key_maker:
   title: Créateur de clés

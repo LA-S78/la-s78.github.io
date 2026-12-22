@@ -1877,151 +1877,160 @@ map_seasons:
   confirm_s1: Bu, sunucumuzu ({server}) herkes için tekrar 1. Sezon haritasına alır. Kaydedilsin mi?
 sticker_check:
   title: Çıkartma sanatı
-  loading: Çıkartmalar yükleniyor…
+  loading: Çıkartmalar yükleniyor...
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help: 'Keep the Lantern Lit çıkartmalarının her biri üç görselden oluşur: ham (çıkartmanın yapıldığı orijinal, gönderildiği haliyle görsel), normal (oyuncuların gördüğü) ve Parlak (hareketli olan). Tamamlanmış çıkartmalar her üçünü de içerir. Açmak için bir görsele dokunun.'
+  help: 'Her "Keep the Lantern Lit" çıkartması üç resimle birlikte gelir: ham (çıkartmanın oluşturulduğu orijinal resim, gönderildiği haliyle), normal (oyuncuların gördüğü resim) ve Parlak (animasyonlu olan). Tamamlanmış çıkartmalar her üçünü de içerir. Açmak için bir resme dokunun.'
   filter: Göster
   filter_all: Hepsi
-  filter_complete: Tamamlanmış
-  filter_needs_raw: Ham görsel gerekli
-  filter_needs_shiny: Parlak görsel gerekli
-  filter_missing: Henüz görsel yok
-  filter_tool: Araç ile yapılmış
-  tool_badge: Araç ile yapılmış
-  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol edilmeli'
+  filter_complete: Tamamlandı
+  filter_needs_raw: Ham resim gerekiyor
+  filter_needs_shiny: Parlak resim gerekiyor
+  filter_missing: Henüz resim yok
+  filter_tool: Araçla yapılmış
+  tool_badge: Araçla yapılmış
+  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol etmekte fayda var'
   edit: Düzenle
-  edit_hint: Bu çıkartmayı Çıkartma düzenleyicide ham görselinden yeniden yapın
+  edit_hint: Bu çıkartmayı Çıkartma düzenleyicide ham resminden tekrar oluştur
   undo: Son düzenlemeyi geri al
-  undo_hint: Görseli son düzenlemeden önceki haline getirin (bir Yönetici onayladıktan sonra, bir sonraki güncellemeyle)
+  undo_hint: Resmi son düzenlemeden önceki haline döndür (bir Yönetici onayladıktan sonra, bir sonraki güncellemeyle birlikte)
+  alt_add: Alternatif resim
+  alt_add_hint: Bu çıkartma için Çıkartma düzenleyicide alternatif resim ekle
   undo_sure: Geri almak için tekrar basın
-  search: Bir çıkartma bul
+  search: Çıkartma bul
   none: Eşleşen çıkartma yok.
   col_sticker: Çıkartma
   col_raw: Ham
   col_regular: Normal
   col_shiny: Parlak
   col_state: Durum
-  missing_pic: Henüz yapılmamış
+  missing_pic: Henüz yapılmadı
   broken_pic: Listelenmiş ancak dosya sitede yok
-  state_complete: Tamamlanmış
-  state_needs_raw: Ham görsel gerekli
-  state_needs_shiny: Parlak görsel gerekli
-  state_needs_both: Ham ve Parlak görsel gerekli
-  state_missing: Henüz görsel yok
+  state_complete: Tamamlandı
+  state_needs_raw: Ham resim gerekiyor
+  state_needs_shiny: Parlak resim gerekiyor
+  state_needs_both: Ham ve Parlak resim gerekiyor
+  state_missing: Henüz resim yok
   rarity_common: Yaygın
-  rarity_uncommon: Sıradışı
+  rarity_uncommon: Sıra Dışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
-  view_label: 'Şunun görsellerini göster:'
+  view_label: 'Şunun resimlerini göster:'
   view_stickers: Çıkartmalar
   view_achievements: Başarılar
-  ach_level: "{level}. Seviye"
+  ach_level: Seviye {level}
   ach_earned: Kazanılan unvan
-  no_shiny_ach: Bu başarı için Parlak görsel yok
+  no_shiny_ach: Bu başarı için Parlak resim yok
 sticker_new:
-  title_editor: Sticker düzenleyici
-  help_editor: Bir oyuncunun ham fotoğrafından yeni bir sticker oluşturun veya oyunda hâlihazırda bulunan bir sticker'ı yeniden yapmak için Sticker sanatı kısmında Düzenle'ye basın. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici bunu onaylar ve onaylanan stickerlar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
-  raw: Ham fotoğraf (PNG, WebP veya JPEG)
+  title_editor: Çıkartma düzenleyici
+  help_editor: Bir oyuncunun ham resminden yeni bir çıkartma yapın veya oyunda hâlihazırda bulunan bir çıkartmayı yeniden yapmak için Çıkartma sanatından Düzenle'ye basın. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna eklenir. Bunu sadece Yöneticiler görür.
+  raw: Ham resim (PNG, WebP veya JPEG)
   preview_light: Albümde
   preview_dark: Koyu modda
   remove_bg: Arka planı kaldır
-  tolerance: Arka plan renginin ne kadarının kaldırılacağı
-  outline: Beyaz bir dış hat ekle
-  made_size: 'Sticker: 480 piksele uydurulmadan önce {w} × {h} piksel.'
-  solid_warning: 'Resmin arka planı dolu: arka planı kaldırın, aksi takdirde sticker kare görünecektir.'
-  empty: 'Resimden geriye hiçbir şey kalmadı: arka plandan daha az kısmını kaldırın.'
+  tolerance: Arka plan renginin ne kadarı kaldırılsın
+  outline: Beyaz anahat ekle
+  made_size: 'Çıkartma: 480''e sığdırılmadan önce {w} × {h} px.'
+  solid_warning: 'Resmin arka planı dolu: onu kaldırın, aksi takdirde çıkartma kare şeklinde olur.'
+  empty: 'Resimden geriye bir şey kalmadı: arka planı daha az kaldırın.'
   bad_type: Bu, aracın okuyabileceği bir resim türü değil (PNG, WebP veya JPEG).
-  name: Sticker üzerindeki isim
-  id: Sticker kimliği (harfler ve rakamlar; asla değişmez)
+  name: Çıkartma üzerindeki isim
+  id: Çıkartma kimliği (harf ve rakam; değişmez)
   kind: Kim olduğu
   kind_member: Bir WLO oyuncusu
   kind_guest: Başka bir ittifaktan misafir
-  kind_extra: Çeşitli ögeler (oyuncu değil)
-  kind_member_note: Rütbe ve nadirlik ertesi günden itibaren oyundaki oyuncuyla güncellenir; bunlar sadece başlangıçtır.
-  kind_guest_note: Misafirler kendi albüm sayfalarına sahiptir. Sadece başka bir sunucudaysa sunucusunu ekleyin.
+  kind_extra: Çeşitli (oyuncu değil)
+  kind_member_note: Rütbe ve nadirlik oyundaki oyuncuyu takip eder; bunlar sadece başlangıçtır.
+  kind_guest_note: Misafirin kendine ait albüm sayfaları olur. Sunucusunu sadece başka bir sunucudaysa ekleyin.
   kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen seviyede kalır.'
   rank: Rütbe
   alliance: İttifak etiketi
-  server: Sunucusu (sadece farklıysa)
+  server: Sunucusu (yalnızca başka bir sunucudaysa)
   rarity: Nadirlik
-  player_either: Oyun içi isim (tam olarak) veya oyuncu ID'si
-  pid_either: Oyuncu ID'si (gizli) veya isim
-  pid_kept: 'Saklanan: değiştirmek için yazın'
-  by_id: Oyuncu ID'sine göre bulundu
-  send: Onaya gönder
+  player_either: Oyun içi isim (tam olarak) veya kimlik
+  pid_either: Oyuncu kimliği (özel) veya isim
+  pid_kept: 'Saklandı: değiştirmek için yazın'
+  by_id: Oyuncu kimliği ile bulundu
+  send: Onay için gönder
   sending: Gönderiliyor...
-  sent: "{name} gönderildi. Aşağıda Yönetici onayı bekleniyor."
-  too_big: Resim gönderilmek için çok büyük. Daha küçük bir boyutta kaydedip tekrar deneyin.
-  list_title: Gönderilen stickerlar
+  sent: "{name} gönderildi. Aşağıda Yönetici onayı bekliyor."
+  too_big: Resim gönderilmek için çok büyük. Daha küçük kaydedip tekrar deneyin.
+  list_title: Gönderilen çıkartmalar
   download_approved: Onaylananları indir ({n})
-  downloaded: "{file} olarak kaydedildi. Bir sonraki güncellemeyle birlikte dosyayı Claude'a gönderin."
+  downloaded: "{file} olarak kaydedildi. Dosyayı bir sonraki güncellemeyle Claude'a gönderin."
   loading: Yükleniyor...
   failed: 'Liste yüklenemedi: {error}'
-  none: Bekleyen sticker yok.
-  has_id: oyuncu ID'si saklandı
-  sent_by: "{name} tarafından gönderildi, {date}"
-  approved_by: "{name} tarafından onaylandı"
-  status_waiting: Onay bekleniyor
+  none: Bekleyen çıkartma yok.
+  has_id: oyuncu kimliği saklandı
+  sent_by: 'Gönderen: {name}, {date}'
+  approved_by: 'onaylayan: {name}'
+  status_waiting: Onay bekliyor
   status_approved: 'Onaylandı: bir sonraki güncellemeyle eklenecek'
   status_added: Oyunda
   approve: Onayla
   reject: Reddet
-  withdraw: Geri çek
+  withdraw: Kaldır
   clear: Listeden temizle
   press_again: Tekrar basın
   details: Detayları düzenle
-  details_title: "{name} detayları. Kimlik ve resimler olduğu gibi kalır."
+  details_title: "{name} detayları. Kimlik ve resimler aynı kalır."
   details_save: Detayları kaydet
   details_cancel: İptal
   details_saved: "{name} detayları kaydedildi."
   changed_by: detaylar {name} tarafından değiştirildi
-  error_name: Sticker'a bir isim verin.
-  error_id: Kimlik 2–24 harf veya rakamdan oluşmalıdır.
-  error_taken: Bu kimliğe sahip bir sticker zaten var. Kimliği değiştirin.
-  error_player_or_id: Oyuncunun oyun içi ismini veya oyuncu ID'sini girin.
+  error_name: Çıkartmaya bir isim verin.
+  error_id: Kimlik 2-24 arası harf veya rakam olmalıdır.
+  error_taken: Bu kimliğe sahip bir çıkartma zaten var. Kimliği değiştirin.
+  error_player_or_id: Oyuncunun oyun içi ismini veya oyuncu kimliğini girin.
   error_alliance: Misafirin ittifak etiketini girin.
   error_server: Sunucu bir sayı olmalıdır.
-  error_pid: Oyuncu ID'si sadece rakamlardan oluşur.
+  error_pid: Oyuncu kimliği sadece rakamlardan oluşur.
   error_picture: Resimler okunamadı. Başka bir dosya deneyin.
-  error_opaque: Sticker'ın şeffaf arka planı yok. Önce arka planı kaldırın.
-  error_gone: Bu sticker artık listede yok.
+  error_opaque: Çıkartmanın şeffaf bir arka planı yok. Önce arka planı kaldırın.
+  error_gone: Bu çıkartma artık listede yok.
   error_stewards_only: Bunu sadece Yöneticiler yapabilir.
-  error_login: Tekrar giriş yapın ve bir kez daha deneyin.
+  error_login: Tekrar giriş yapın ve tekrar deneyin.
   error_failed: Bir şeyler yanlış gitti. Tekrar deneyin.
-  editing: "{name} düzenleniyor: ham resminden yeniden oluşturun, ardından yeni resmi onaya gönderin. İsmi ve detayları aynı kalır."
+  editing: "{name} düzenleniyor: ham resminden tekrar oluşturun, ardından yeni resmi onay için gönderin. İsim ve detaylar aynı kalacaktır."
   edit_cancel: Düzenlemeyi iptal et
-  send_edit: Yeni resmi onaya gönder
+  send_edit: Yeni resmi onay için gönder
   check_ai: Önce Claude ile kontrol et
-  checking: Claude sticker'ı kontrol ediyor...
+  checking: Claude çıkartmayı kontrol ediyor...
   check_ok: 'Claude''un kontrolü: düzeltilecek bir şey yok.'
-  check_found: 'Claude''un kontrolünde gözden geçirilmesi gerekenler bulundu:'
+  check_found: 'Claude''un kontrolünde bakılması gereken bir şey bulundu:'
   check_note: Düzeltip tekrar gönderin (tekrar kontrol edilir) veya Yine de gönder'e basın.
   send_anyway: Yine de gönder
   check_error_not_set_up: Kontrol ayarlanmamış (Claude anahtarı yok). Yine de gönder'e basın veya kontrolü kapatın.
-  check_error_resting: Bu ayın Claude bütçesi tükendi. Yine de gönder'e basın veya kontrolü kapatın.
-  check_error_picture: Resimler kontrol için okunamadı. Yine de gönder'e basın veya kontrolü kapatın.
+  check_error_resting: Bu aylık Claude bütçesi tükendi. Yine de gönder'e basın veya kontrolü kapatın.
+  check_error_picture: Kontrol için resimler okunamadı. Yine de gönder'e basın veya kontrolü kapatın.
   check_error_failed: Kontrol bu sefer çalışmadı. Tekrar denemek için gönder'e basın veya kontrolü kapatın.
   check_kind_leftover_background: Arka plan kalmış
   check_kind_missing_part: Parça eksik
   check_kind_cut_off: Kesilmiş
-  check_kind_outline: Dış hat
+  check_kind_outline: Anahat
   check_kind_specks: Lekeler
   check_kind_text: Metin kalmış
   check_kind_other: Diğer
   edit_loading: "{name} ham resmi yükleniyor..."
-  edit_no_raw: "{name} için kayıtlı ham resim yok, bu yüzden sticker resmi yükleniyor."
+  edit_no_raw: "{name} için kayıtlı ham resim yok, bu yüzden çıkartma resmi yükleniyor."
   edit_failed: "{name} resmi yüklenemedi."
-  sent_edit: "{name} için yeni resim gönderildi. Aşağıda Yönetici onayı bekleniyor."
-  undo_sent: "{name} için son düzenlemenin geri alınması aşağıda Yönetici onayı bekliyor."
-  mode_edit: Oyundaki bir sticker için yeni resim
+  sent_edit: "{name} için yeni resim gönderildi. Aşağıda Yönetici onayı bekliyor."
+  undo_sent: "{name} düzenlemesini geri alma işlemi aşağıda Yönetici onayı bekliyor."
+  mode_edit: Oyundaki bir çıkartma için yeni resim
   mode_undo: 'Son düzenlemeyi geri al: önceki resim geri gelir'
+  mode_alt: Oyundaki bir çıkartma için alternatif resim
+  alt_adding: "{name} için alternatif resim ekleniyor: ham resmi seçin, önizlemeyi kontrol edin ve onay için gönderin. İsim ve detaylar çıkartmanın kendisine aittir, bu nedenle kilitlidir."
+  alt_cancel: Alternatif resmi iptal et
+  send_alt: Alternatif resmi onay için gönder
+  sent_alt: "{name} için alternatif resim gönderildi. Aşağıda Yönetici onayı bekliyor."
+  error_has_alt: Bu çıkartmanın zaten bir alternatif resmi var.
+  error_alt_waiting: Bu çıkartma için zaten bekleyen bir alternatif resim var. Önce onaylayın, reddedin veya temizleyin.
   pic_new: Yeni resim
-  pic_now: Mevcut resim
-  pic_back: Geri gelecek resim
-  error_edit_waiting: O sticker için zaten bir düzenleme veya geri alma işlemi bekleniyor. Önce onu onaylayın, reddedin veya temizleyin.
-  error_pending: Aynı sticker için bir düzenleme ve geri alma işlemi aynı anda beklenemez. Önce bekleyen işlemi çözün.
-  error_not_edited: Bu sticker düzenlenmemiş, bu yüzden geri alınacak bir şey yok.
+  pic_now: Şu anki resim
+  pic_back: Geri gelen resim
+  error_edit_waiting: Bu çıkartma için zaten bekleyen bir düzenleme veya geri alma işlemi var. Önce onu halledin.
+  error_pending: Aynı çıkartmanın düzenlemesi ve geri alınması aynı anda bekleyemez. Önce bekleyeni halledin.
+  error_not_edited: Bu çıkartma düzenlenmemiş, dolayısıyla geri alınacak bir şey yok.
 key_maker:
   title: Anahtar oluşturucu
   help: 'Vercel''deki site ayarları için anahtarlar ve gizli değerler oluşturur. Bunlar tarayıcınızda oluşturulur ve hiçbir yere gönderilmez: Vercel''e kopyalayın, ardından sayfadan ayrılın ve silinsinler.'
