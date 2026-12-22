@@ -208,12 +208,14 @@ export function inkyFrame(data, w, h, { hue, sat }, cold) {
 /**
  * One frame in white (owner, 2026-12-23: no yellow left in it, and more of a flame). A hue
  * turned pale left the fire's hot middle its own yellow (too pale to count as fire) and the
- * whole flame one flat cream. Here the middle counts, the painted fire's heat is read as in
- * inkyFrame: its hottest parts pure white, its cooler body and edges a dimmer silver with a
- * touch of blue (`cool`: how much), so the flame keeps its shapes; and the fire's warm light
- * on the brazier (what differs from the cold one, and isn't flame) is turned silver too.
+ * whole flame one flat cream. Here the middle counts, and the painted fire's heat is read as
+ * in inkyFrame: its hottest parts pure white, its cooler body and edges a touch dimmer
+ * (`depth`) and warmer (`hue`, `tint`), so the flame keeps its shapes. The fire's orange
+ * light on the brazier (what differs from the cold one, and isn't flame) loses part of its
+ * colour (`metal`: how much), so it suits a white fire without turning the brazier grey
+ * (owner: silver all over "looks dull and grey").
  */
-export function whiteFrame(data, w, h, cold, { cool = 0.05, depth = 0.14 } = {}) {
+export function whiteFrame(data, w, h, cold, { hue = 36, tint = 0.1, depth = 0.14, metal = 0.5 } = {}) {
   const mask = flameMask(data, w, h, true);
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
@@ -223,7 +225,7 @@ export function whiteFrame(data, w, h, cold, { cool = 0.05, depth = 0.14 } = {})
     const heat = v * (1 - 0.45 * s);
     // (`depth`: how far the cooler parts dim; much of it and the flame reads as silver, not white)
     const core = smooth(0.35, 0.75, heat);
-    const c = rgb(212, cool * (1 - core), Math.min(1, v * (1.04 - depth * (1 - core))));
+    const c = rgb(hue, tint * (1 - core), Math.min(1, v * (1.04 - depth * (1 - core))));
     // The warm light on metal and stone: its colour taken out where the cold brazier differs
     let lit = 0;
     if (cold && k < 0.99 && (ph <= 62 || ph >= 340) && s > 0.12) {
@@ -233,9 +235,9 @@ export function whiteFrame(data, w, h, cold, { cool = 0.05, depth = 0.14 } = {})
           data[i * 4 + 1] - cold[i * 4 + 1],
           data[i * 4 + 2] - cold[i * 4 + 2],
         ) / 255;
-      lit = smooth(0.03, 0.12, d) * 0.92;
+      lit = smooth(0.03, 0.12, d) * metal;
     }
-    const g = rgb(212, cool * 0.5, v);
+    const g = rgb(hue, tint, v);
     for (let j = 0; j < 3; j++) {
       const base = mix(data[i * 4 + j], g[j], lit);
       out[i * 4 + j] = Math.round(mix(base, c[j], k));
