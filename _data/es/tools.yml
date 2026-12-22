@@ -2055,25 +2055,26 @@ lantern_access:
   note: Alguien a quien se le asigne uno de estos roles en Discord debe iniciar sesión de nuevo en el sitio web antes de poder jugar. Quitar un rol también surte efecto en su próximo inicio de sesión.
 lantern_engage:
   title: Interacción con la linterna
-  loading: Cargando…
-  failed: 'Las cifras de interacción no se pudieron cargar: {error}'
-  help: Lo que hacen los jugadores en Keep the Lantern Lit, en el sitio web, en la actividad de Discord y en el propio Discord. Se cuenta desde que se agregó este rastreador y se guarda durante {days} días.
+  loading: Cargando...
+  failed: 'No se pudieron cargar las cifras de interacción: {error}'
+  help: Lo que hacen los jugadores en Keep the Lantern Lit, en el sitio web, en la actividad de Discord y en el propio Discord. Contabilizado desde que se añadió este rastreador y conservado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
-  reload: Recargar
+  reload: Actualizar
   state_on: 'Contando: lo que hacen los jugadores se está contando ahora.'
   state_off: 'Pausado: no se está contando nada. Lo que se contó antes permanece aquí.'
   pause: Pausar
   resume: Reanudar conteo
-  push_on: 'Actualizaciones en vivo: activadas. Las páginas ven los stokes y las pegatinas a medida que ocurren.'
-  push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven las pegatinas tarde.'
-  device_on: 'Alertas telefónicas: activadas, con clave …{key}. {n} dispositivos registrados.'
+  push_on: 'Actualizaciones en vivo: activadas. Las páginas ven los stokes y stickers a medida que ocurren.'
+  push_off: 'Actualizaciones en vivo: desactivadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven los stickers tarde.'
+  device_on: 'Alertas telefónicas: activadas, con la clave ...{key}. {n} dispositivos registrados.'
   device_off: 'Alertas telefónicas: desactivadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Site → Key maker).'
-  hold_off: 'Sincronización de pegatinas: desactivada. Una pegatina se muestra en el sitio web tan pronto como cae, un poco antes de que Discord la tenga.'
+  hold_wait: 'Sincronización de stickers: activada. Un sticker aparece en el sitio web aproximadamente 1 s después de que aparezca en Discord, porque Discord tarda aproximadamente ese tiempo en mostrarlo a sus jugadores.'
+  hold_off: 'Sincronización de stickers: desactivada. Un sticker aparece en el sitio web tan pronto como cae, un poco antes de que Discord lo tenga.'
   hold_turn_off: Desactivar
   hold_turn_on: Activar
-  push_key: 'Clave en uso: {name} (su nombre en el panel de control de Ably, en API Keys). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (".'
-  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual nunca tiene una clave de Ably: pégalo de nuevo en Vercel.'
+  push_key: 'Clave en uso: {name} (su nombre en el panel de control de Ably, bajo API Keys). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (" .'
+  push_key_odd: 'Su secreto contiene comillas o espacios, los cuales una clave de Ably nunca tiene: péguela en Vercel de nuevo.'
   players_all: Diferentes jugadores, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
@@ -2082,13 +2083,13 @@ lantern_engage:
   col_action: Acción
   event_open: Abrió la página
   event_stoke: Stokes
-  event_claim: Pegatinas reclamadas
-  event_late: Reclamar presionado demasiado tarde
+  event_claim: Stickers reclamados
+  event_late: Reclamo presionado demasiado tarde
   event_claim_time: Tiempo promedio para reclamar
-  event_catch: Chispas capturadas
+  event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
   event_reroll: Relanzamientos
-  event_burn: Quemas
+  event_burn: Quemados
   event_merge: Fusiones
   event_alt: Arte alternativo
   event_shop: Tienda abierta
@@ -2100,30 +2101,30 @@ lantern_engage:
   event_event: Eventos ayudados (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Horas más ocupadas (UTC): {hours}'
-  busiest_none: Nada contado todavía.
+  busiest: 'Horas más concurridas (UTC): {hours}'
+  busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
-  drops_title: Registro de sincronización de pegatinas
-  drops_help: 'Las últimas 50 pegatinas que cayeron mientras el conteo estaba activo (guardadas 7 días), para ajustar la sincronización de pegatinas: cuánto tiempo tardó Discord en mostrar cada una, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos son después de que cayó la pegatina.'
-  drops_none: No hay pegatinas registradas todavía. Las pegatinas solo se registran mientras el conteo está activo.
-  drops_sum_on: 'Sincronización activa: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_off: 'Sincronización inactiva: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_title: Registro de sincronización de stickers
+  drops_help: 'Los últimos 50 stickers que cayeron mientras el conteo estaba activado (conservados 7 días), para ajustar la sincronización de stickers: cuánto tardó Discord en mostrar cada uno, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos son después de que cayó el sticker.'
+  drops_none: Aún no hay stickers registrados. Los stickers solo se registran mientras el conteo está activado.
+  drops_sum_on: 'Sincronización activada: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_sum_off: 'Sincronización desactivada: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
   col_fell: Cayó (UTC)
-  col_from: Desde
+  col_from: De
   col_timing: Sincronización
   col_edit: Discord actualizado
   col_told: Sitio web avisado
   col_won: Reclamado en
-  col_late: Muy tarde
-  from_wild: Caída salvaje
-  timing_on: Activada
-  timing_off: Desactivada
+  col_late: Demasiado tarde
+  from_wild: Caída libre
+  timing_on: Encendido
+  timing_off: Apagado
   edit_failed: Fallido
   won_none: No reclamado
   ms: "{n} ms"
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'Los conteos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan IDs ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'Los conteos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   title: Uso del plan gratuito
   loading: Cargando…
