@@ -60,9 +60,10 @@
     const gap = (d) =>
       Number.isFinite(d.edit) ? d.told - d.edit : Number.isFinite(d.told) ? d.told : 0;
     return [
-      ['drops_sum_on_half', (d) => d.held && gap(d) >= 300 && gap(d) < 750],
+      ['drops_sum_on_200', (d) => d.held && gap(d) >= 150 && gap(d) < 350],
+      ['drops_sum_on_half', (d) => d.held && gap(d) >= 350 && gap(d) < 750],
       ['drops_sum_on_1s', (d) => d.held && gap(d) >= 750],
-      ['drops_sum_on', (d) => d.held && gap(d) < 300],
+      ['drops_sum_on', (d) => d.held && gap(d) < 150],
       ['drops_sum_off', (d) => !d.held],
     ]
       .map(([key, test]) => {
@@ -157,7 +158,7 @@
         </div>
         <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
         <div class="le-switch le-hold${data.dropHold !== false ? ' is-on' : ''}" role="status">
-          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait_half' : 'hold_off'))}</span>
+          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait_200' : 'hold_off'))}</span>
           <button type="button" class="btn btn-secondary le-hold-toggle" aria-pressed="${data.dropHold !== false}"${loading ? ' disabled' : ''}>${esc(L(data.dropHold !== false ? 'hold_turn_off' : 'hold_turn_on'))}</button>
         </div>
         ${data.devicePush ? `<p class="le-device${data.devicePush.on ? ' is-on' : ''}" role="status">${data.devicePush.on ? ic('check', 'ok') : ic('warning', 'warn')}${esc(data.devicePush.on ? L('device_on', { key: data.devicePush.key, n: data.devicePush.devices }) : L('device_off'))}</p>` : ''}

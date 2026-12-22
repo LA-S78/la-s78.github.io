@@ -637,7 +637,7 @@ average time from a sticker falling to its claim, sparks caught, rerolls, the sh
 the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
 names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
 `api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
-holds a sticker that just fell back from the website until half a second after Discord accepts the game
+holds a sticker that just fell back from the website until 0.2 seconds after Discord accepts the game
 message's edit (Discord takes a moment to show it to its players); turn it off to
 compare, and the website sees a sticker as soon as it falls, as before. Under the figures, the
 **Sticker timing log** lists the last 50 stickers that fell while counting was on: where, with

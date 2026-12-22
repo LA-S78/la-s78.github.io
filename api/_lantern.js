@@ -1429,8 +1429,8 @@ export async function announceBeacon(
 // the drop timing log showed the server even but the website winning 33 claims of 45, in 0-1 s
 // against Discord's 2 s (Discord has still to pass the edit to its apps, and a press there
 // comes back through Discord). Halved to 0.5 s the same day (owner: "halve the added delay to
-// the site claims").
-export const DROP_REVEAL_MARGIN_MS = 500;
+// the site claims"), then 0.2 s (owner: "lower the website's claim delay further? Maybe 200ms").
+export const DROP_REVEAL_MARGIN_MS = 200;
 /** The switch for it (Steward Tools: to compare with and without; on unless turned off). */
 export async function readDropHold({ env = process.env } = {}) {
   const [v] = await store([['GET', keys(env).dropHold]], { env });
