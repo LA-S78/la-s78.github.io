@@ -7,13 +7,13 @@
 // its outline found where the picture turns see-through and a dark haze round it, gave the
 // ring a grey cloud and banded edges on the pale card (owner, 2026-12-19). Black burns over a
 // colour (owner, 2026-12-22): over blue, green and violet the black ones are made again with
-// their fire inky black and bright in that colour (inkyFrame; looks/<colour>-black/); over gold and white, looks/black/.
+// their fire inky black and bright in that colour (inkyFrame; looks/<colour>-black/); over white, looks/black/.
 //
 // Run by hand after changing a frame or cover picture, or a colour (from the root):
 //     node _scripts/lantern_looks_colours.mjs [colour …]
 import { mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
-import { FLAMES } from '../api/_lantern_flames.js';
+import { FLAMES, GOLD_LIGHT } from '../api/_lantern_flames.js';
 import { DARK_LOOKS } from '../api/_lantern_looks.js';
 import {
   INK,
@@ -86,7 +86,8 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 const all = [
   ...FLAMES.map((f) => (f.id === 'black' ? { ...f, rim: RIM } : f)),
   ...DARK_LOOKS.map((id) => {
-    const { hue, sat } = FLAMES.find((f) => `${f.id}-black` === id);
+    const { hue, sat } =
+      id === 'gold-black' ? GOLD_LIGHT : FLAMES.find((f) => `${f.id}-black` === id);
     return { id, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
   }),
 ];

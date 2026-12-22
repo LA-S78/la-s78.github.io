@@ -97,8 +97,7 @@ const looks = [
   GOLD,
   ...LOOKS.map((f) => ({
     ...f,
-    // Black's own light (over gold) is a faint silver; over white, white
-    glow: f.id === 'gold-black' ? [150, 160, 185] : hex(f.ember[1]),
+    glow: hex(f.ember[1]),
   })),
 ].filter((f) => !only.length || only.includes(f.id || 'gold'));
 const dirOf = (f, theme) => `${ROOT}${f.id ? `flames/${f.id}/` : ''}${theme}`;

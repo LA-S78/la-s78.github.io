@@ -80,7 +80,7 @@ const EMBERS = {
 // A look's embers: its colour's, or under black the colour's sparks dying to smoke's black
 const embersOf = (look) => {
   if (!isDark(look)) return EMBERS[look || ''] || EMBERS[''];
-  const c = EMBERS[look.slice(0, -6)];
+  const c = EMBERS[look === 'gold-black' ? '' : look.slice(0, -6)];
   // (the colour's middle and deep shades: its palest is nearly white, and read as white
   // sparks against the black flame)
   return c && look !== 'white-black' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
@@ -1040,11 +1040,11 @@ function drawLooks() {
   app.dataset.lnFrame = looks?.frame?.worn || '';
   app.dataset.lnCover = looks?.cover?.worn || '';
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
-  // (black over red, blue, green or violet: a black ring and book edged in it; else the black ones)
+  // (black over gold, red, blue, green or violet: a black ring and book edged in it; else the black ones)
   const lookFlame = (look) =>
     !isDark(look)
       ? look
-      : ['red-black', 'blue-black', 'green-black', 'violet-black'].includes(look)
+      : ['gold-black', 'red-black', 'blue-black', 'green-black', 'violet-black'].includes(look)
         ? look
         : 'black';
   app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');

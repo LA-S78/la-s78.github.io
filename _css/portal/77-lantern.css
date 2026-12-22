@@ -2801,9 +2801,9 @@
   --ln-glow-deep: 148, 163, 184;
 }
 /* Black burns over a colour (2026-12-22): that colour's light, dimmer, with a dark heart to
-   the aura; over gold a cold silver light, over white a white one */
+   the aura; gold over gold, over white a white one */
 .ln-app[data-ln-flame='gold-black'] {
-  --ln-glow: 150, 160, 185;
+  --ln-glow: 214, 150, 40;
   --ln-glow-deep: 11, 11, 15;
 }
 .ln-app[data-ln-flame='white-black'] {
@@ -3113,11 +3113,19 @@
     url('/images/lantern/looks/green-black/cover-fire-top.webp'), url('/images/lantern/looks/green-black/cover-fire-bot.webp'),
     url('/images/lantern/looks/green-black/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='gold-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/gold-black/frame-fire.webp');
+}
 .ln-app[data-ln-look-flame='red-black'][data-ln-frame='fire'] .ln-avatar::after {
   background-image: url('/images/lantern/looks/red-black/frame-fire.webp');
 }
 .ln-app[data-ln-look-flame='violet-black'][data-ln-frame='fire'] .ln-avatar::after {
   background-image: url('/images/lantern/looks/violet-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='gold-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/gold-black/cover-fire-top.webp'), url('/images/lantern/looks/gold-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/gold-black/cover-fire-mid.webp');
 }
 .ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
   background-image:
@@ -3139,6 +3147,11 @@
     background-image:
       url('/images/lantern/looks/green-black/cover-fire-page-top.webp'), url('/images/lantern/looks/green-black/cover-fire-page-bot.webp'),
       url('/images/lantern/looks/green-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='gold-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/gold-black/cover-fire-page-top.webp'), url('/images/lantern/looks/gold-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/gold-black/cover-fire-page-mid.webp');
   }
   .ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
     background-image:
