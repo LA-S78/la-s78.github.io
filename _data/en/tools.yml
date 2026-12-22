@@ -2364,6 +2364,8 @@ season_pauses:
 # Keep the Lantern Lit (portal/lantern.html, js/lantern.js; docs/LANTERN-PLAN.md, step L2)
 lantern:
   page_title: "Keep the Lantern Lit"
+  support_line: "This game is free. If you'd like to help with its running costs:"
+  support_link: "Support the site"
   ribbon: "[{tag}] {set} · Beacon level {level}"
   sign_in_needed: "Sign in with Discord to play."
   sign_in: "Sign in with Discord"
@@ -2781,7 +2783,7 @@ activity:
 # {need} are sums of money, already written in the reader's style (e.g. "£5").
 support:
   title: "Keep the lights on"
-  intro: "LA-S78 is free and has no adverts, but it costs a little each month to run. If you'd like to help, a tip fills the lantern below. Once the month is covered, the jar closes until the next one."
+  intro_costs: "LA-S78 is free, but it costs a little each month to run. If you'd like to help, a tip fills the lantern below. Once the month is covered, the jar closes until the next one."
   gift: "Tips are voluntary gifts. Nothing is sold, and giving doesn't unlock anything."
   loading: "Checking the lantern…"
   failed: "The lantern couldn't be checked just now. Tips still work."

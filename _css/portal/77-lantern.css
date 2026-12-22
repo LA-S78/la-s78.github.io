@@ -2261,6 +2261,18 @@
 .ln-muted {
   color: var(--text-muted);
 }
+/* The line to the tip jar under the game: small and quiet */
+.ln-support {
+  margin: 14px 0 4px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-support a {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
 .ln-upgrade-track {
   height: 8px;
   border-radius: 999px;

@@ -2686,7 +2686,6 @@ activity:
       sub: Baliza de WLO y álbum de pegatinas
 support:
   title: Mantén las luces encendidas
-  intro: LA-S78 es gratuito y no tiene anuncios, pero cuesta un poco mantenerlo cada mes. Si quieres ayudar, una propina llena el farol a continuación. Una vez cubierto el mes, el frasco se cierra hasta el siguiente.
   gift: Las propinas son regalos voluntarios. No se vende nada y dar no desbloquea nada.
   loading: Comprobando el farol…
   failed: No se pudo comprobar el farol en este momento. Las propinas siguen funcionando.

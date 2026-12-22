@@ -2686,7 +2686,6 @@ activity:
       sub: La balise WLO et l'album d'autocollants
 support:
   title: Maintenez la lumière allumée
-  intro: LA-S78 est gratuit et sans publicité, mais son fonctionnement coûte un peu chaque mois. Si vous souhaitez contribuer, un pourboire remplit la lanterne ci-dessous. Une fois le mois couvert, la jarre se ferme jusqu'au mois suivant.
   gift: Les pourboires sont des dons volontaires. Rien n'est vendu, et donner ne débloque rien.
   loading: Vérification de la lanterne…
   failed: La lanterne n'a pas pu être vérifiée pour le moment. Les pourboires fonctionnent toujours.
