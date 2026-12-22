@@ -1,7 +1,6 @@
 /**
  * js/support.js
- * The tip jar: the lantern on the Support page (support.html) and the strip on the Home page
- * (_includes/tip_strip.html), filled from /api/proposal?tip_jar=1 (api/_tip_jar.js).
+ * The tip jar: the lantern on the Support page (support.html), filled from /api/proposal?tip_jar=1 (api/_tip_jar.js).
  * Ko-fi is only a link that opens in a new tab: no Ko-fi code runs on this site.
  */
 (() => {
@@ -82,48 +81,320 @@
   const ART = '/images/support/';
   const GLASS_Y = [0.4899, 0.7543];
 
+  // Drawn on one canvas (2026-12-23). It was a stack of page layers at first, the browser
+  // masking and blending them; a phone's browser, redrawing them piece by piece while the page
+  // scrolled, could leave a mask or a layer out (the smoke as a plain rectangle, the flame and
+  // the lantern's top missing). One canvas is one picture: drawn whole or not at all.
+  // The canvas reaches past the picture (480 × 1000), for the smoke round it.
+  const LW = 480;
+  const LH = 1000;
+  const PAD_X = 72;
+  const PAD_TOP = 40;
+  const U = LW / 210; // the layers' sizes were set for a picture 210 pixels wide
+  const FILES = [
+    'inside',
+    'flame',
+    'front',
+    'glass',
+    'light',
+    'smoke',
+    'oil-surface',
+    'oil-inside',
+  ];
+  let artLoad = null;
+  function loadArt() {
+    if (!artLoad) {
+      artLoad = Promise.all(
+        FILES.map(
+          (name) =>
+            new Promise((ok, no) => {
+              const im = new Image();
+              im.onload = () => ok(im);
+              im.onerror = no;
+              im.src = `${ART}${name}.webp`;
+            }),
+        ),
+      ).then((list) => Object.fromEntries(FILES.map((name, i) => [name, list[i]])));
+      artLoad.catch(() => {
+        artLoad = null;
+      });
+    }
+    return artLoad;
+  }
+
+  /** The oil's colour (the theme's accent) as [r, g, b], read from the page. */
+  function oilColour(paint) {
+    const c = getComputedStyle(paint.querySelector('.jar-probe')).color;
+    const n = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    if (n.length < 3) return [59, 154, 217];
+    return c.startsWith('color(') ? n.map((v) => Math.round(v * 255)) : n;
+  }
+  const mixed = (a, b, share) => a.map((v, i) => Math.round(v * share + b[i] * (1 - share)));
+  const css = (c, alpha = 1) => `rgba(${c[0]},${c[1]},${c[2]},${alpha})`;
+  const WHITE = [255, 255, 255];
+  const BLACK = [0, 0, 0];
+
+  /** A picture's shape (its see-through) filled with one colour. */
+  function tinted(img, colour) {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const x = c.getContext('2d');
+    x.drawImage(img, 0, 0);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = css(colour);
+    x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+
+  // The flame's flicker: [share of its 2.4 s, wider, taller, turn in degrees]
+  const FLICK = [
+    [0, 1, 1, -1],
+    [0.4, 1.06, 0.96, 2],
+    [0.7, 0.95, 1.05, -2],
+    [1, 1, 1, -1],
+  ];
+  function flick(now) {
+    const p = (now / 2400) % 1;
+    let i = 1;
+    while (FLICK[i][0] < p) i++;
+    const [p0, ...a] = FLICK[i - 1];
+    const [p1, ...b] = FLICK[i];
+    let k = (p - p0) / (p1 - p0);
+    k = k * k * (3 - 2 * k);
+    return a.map((v, j) => v + (b[j] - v) * k);
+  }
+
   /**
-   * The painted lantern: oil in the theme's colour behind the glass. Once lit, the flame burns
-   * inside the glass (behind its wires and grime), takes the oil's colour below the oil's top,
-   * and glows through the oil; the light on the metal and the smoke take the oil's colour too.
+   * Draws the painted lantern on its canvas and keeps it moving while it is on screen: oil in
+   * the theme's colour behind the glass (Gemini's painted oil: a surface strip over an inside
+   * tile, drifting opposite ways, swaying a little, a few bubbles rising), risen from empty to
+   * `pct` on arrival. Once lit, the flame burns inside the glass (behind its wires and grime),
+   * takes the oil's colour below the oil's top and glows through it; the light on the metal
+   * and the smoke take the oil's colour too.
    */
-  function painted(pct, ticks, lit) {
+  function runLantern(paint, art, pct, lit, rise) {
+    const canvas = paint.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const layer = () => document.createElement('canvas');
+    const oilC = layer();
+    const maskC = layer();
+    const spare = layer();
+    const began = performance.now();
+    const from = rise && pct > 0 && !calm ? 0 : pct;
+    let colour = null;
+    let smoke = null;
+    let light = null;
+    let k = 0; // canvas pixels to one of the picture's
+    let seen = true;
+    let raf = 0;
+    let last = 0;
+
+    function size() {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = Math.max(1, Math.round(paint.clientWidth * 1.3 * dpr));
+      if (canvas.width !== w) {
+        const h = Math.round((w * (LH + PAD_TOP)) / (LW + 2 * PAD_X));
+        for (const c of [canvas, oilC, maskC, spare]) {
+          c.width = w;
+          c.height = h;
+        }
+      }
+      k = canvas.width / (LW + 2 * PAD_X);
+    }
+    const wipe = (x) => {
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.globalCompositeOperation = 'source-over';
+      x.globalAlpha = 1;
+      x.clearRect(0, 0, canvas.width, canvas.height);
+      x.setTransform(k, 0, 0, k, PAD_X * k, PAD_TOP * k);
+    };
+    // Another layer laid over a context, whole
+    const lay = (x, c, mode = 'source-over', alpha = 1) => {
+      x.save();
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      x.globalCompositeOperation = mode;
+      x.globalAlpha = alpha;
+      x.drawImage(c, 0, 0);
+      x.restore();
+    };
+
+    function draw(a, now) {
+      size();
+      const c = oilColour(paint);
+      if (!colour || c.join() !== colour.join()) {
+        colour = c;
+        smoke = tinted(a.smoke, mixed(c, WHITE, 0.7));
+        light = tinted(a.light, mixed(c, WHITE, 0.75));
+      }
+      const t = calm ? 0 : now;
+      const r = Math.min(1, (now - began) / 2200);
+      const level = from + (pct - from) * (1 - (1 - r) ** 3);
+      const on = lit ? 1 : 0;
+      const top = LH * (GLASS_Y[1] - (GLASS_Y[1] - GLASS_Y[0]) * level) - 6 * U;
+      const drift = (t / 24000) % 1;
+
+      // The oil: its colours, then cut to its shape (the surface's swell, solid under it) and
+      // to the glass. Wider than the glass, so its sway never shows an edge.
+      const x0 = -LW * 0.65;
+      const wide = LW * 1.3;
+      const deep = LH * 1.1 - top;
+      const sw = 200 * U;
+      const sh = 25 * U;
+      const tile = 170 * U;
+      const place = (x) => {
+        wipe(x);
+        x.translate(LW / 2, top);
+        x.rotate((Math.sin((t / 11000) * 2 * Math.PI) * 0.8 * Math.PI) / 180);
+      };
+      const strips = (x) => {
+        for (let px = x0 + (drift - 1) * sw; px < x0 + wide; px += sw)
+          x.drawImage(a['oil-surface'], px, 0, sw, sh);
+      };
+      const o = oilC.getContext('2d');
+      place(o);
+      const g = o.createLinearGradient(0, 0, 0, deep);
+      g.addColorStop(0, css(colour));
+      g.addColorStop(1, css(mixed(colour, BLACK, 0.45)));
+      o.fillStyle = g;
+      o.fillRect(x0, 0, wide, deep);
+      o.globalCompositeOperation = 'soft-light';
+      for (let px = x0 - drift * tile; px < x0 + wide; px += tile)
+        for (let py = 0; py < deep; py += tile) o.drawImage(a['oil-inside'], px, py, tile, tile);
+      o.globalCompositeOperation = 'hard-light';
+      strips(o);
+      // Small bubbles rising slowly through the thick oil
+      o.globalCompositeOperation = 'source-over';
+      o.globalAlpha = on ? 0.55 : 0.35;
+      o.fillStyle = css(mixed(colour, WHITE, 0.3));
+      const rise14 = (t / 14000) % 1;
+      for (const [share, gap, at, rad] of [
+        [0.42, 90 * U, 0.5, 1.8 * U],
+        [0.58, 130 * U, 0.2, 1.4 * U],
+      ])
+        for (let py = 10 * U + (at - rise14) * gap; py < deep; py += gap) {
+          if (py < 10 * U) continue;
+          o.beginPath();
+          o.arc(x0 + wide * share, py, rad, 0, 2 * Math.PI);
+          o.fill();
+        }
+      const m = maskC.getContext('2d');
+      place(m);
+      strips(m);
+      m.fillRect(x0, 8 * U, wide, deep);
+      lay(o, maskC, 'destination-in');
+      o.setTransform(k, 0, 0, k, PAD_X * k, PAD_TOP * k);
+      o.globalAlpha = 1;
+      o.globalCompositeOperation = 'destination-in';
+      o.drawImage(a.glass, 0, 0, LW, LH);
+
+      wipe(ctx);
+      // Smoke and glow behind the lantern
+      if (on) {
+        ctx.globalAlpha = 0.3 + 0.6 * pct;
+        ctx.drawImage(smoke, -PAD_X, LH * 0.75 - wide * 1.25, wide, wide * 1.25);
+        ctx.globalAlpha = 1;
+      }
+      ctx.drawImage(a.inside, 0, 0, LW, LH);
+      lay(ctx, oilC, 'source-over', 0.97);
+      if (on) {
+        // The flame, inside the glass
+        const [fx, fy, turn] = flick(t);
+        const fw = LW * 0.117;
+        const fh = (fw * a.flame.naturalHeight) / a.flame.naturalWidth;
+        ctx.save();
+        ctx.translate(LW * 0.444 + fw / 2, LH * 0.563 + fh * 0.87);
+        ctx.rotate((turn * Math.PI) / 180);
+        ctx.scale(fx, fy);
+        ctx.drawImage(a.flame, -fw / 2, -fh * 0.87, fw, fh);
+        ctx.restore();
+        // Below the oil's top it takes the oil's colour (seen through it)
+        const s = spare.getContext('2d');
+        wipe(s);
+        lay(s, oilC);
+        s.setTransform(1, 0, 0, 1, 0, 0);
+        s.globalCompositeOperation = 'source-in';
+        s.fillStyle = css(colour);
+        s.fillRect(0, 0, spare.width, spare.height);
+        lay(ctx, spare, 'color', 0.75);
+        // Its light through the oil, in the oil's colour
+        wipe(s);
+        s.save();
+        s.translate(LW * 0.5, LH * 0.63);
+        s.scale(LW * 0.3, LH * 0.15);
+        const glow = s.createRadialGradient(0, 0, 0, 0, 0, 1);
+        glow.addColorStop(0, css(mixed(colour, WHITE, 0.45)));
+        glow.addColorStop(0.45, css(colour, 0.7));
+        glow.addColorStop(1, css(colour, 0));
+        s.fillStyle = glow;
+        s.fillRect(-1, -1, 2, 2);
+        s.restore();
+        s.globalCompositeOperation = 'destination-in';
+        s.drawImage(a.glass, 0, 0, LW, LH);
+        const pulse = 1 + 0.15 * Math.max(0, Math.sin((t / 2400) * 2 * Math.PI));
+        lay(ctx, spare, 'screen', Math.min(1, (0.8 + 0.2 * pct) * pulse));
+      }
+      ctx.drawImage(a.front, 0, 0, LW, LH);
+      if (on) {
+        // The metal catching the light
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.5 + 0.5 * pct;
+        ctx.drawImage(light, 0, 0, LW, LH);
+      }
+      return r < 1;
+    }
+
+    loadArt().then(
+      (a) => {
+        if (!canvas.isConnected) return;
+        const frame = (now) => {
+          raf = 0;
+          if (!canvas.isConnected) return;
+          // About 30 pictures a second is plenty for slow oil
+          if (now - last >= 30) {
+            last = now;
+            const rising = draw(a, now);
+            if (calm && !rising) return;
+          }
+          if (seen && !document.hidden) raf = requestAnimationFrame(frame);
+        };
+        const go = () => {
+          if (!raf && canvas.isConnected) raf = requestAnimationFrame(frame);
+        };
+        draw(a, performance.now());
+        go();
+        // Still while off screen or in a hidden tab
+        if ('IntersectionObserver' in window)
+          new IntersectionObserver(([e]) => {
+            seen = e.isIntersecting;
+            if (seen) go();
+          }).observe(canvas);
+        const woke = () => {
+          if (!canvas.isConnected) return document.removeEventListener('visibilitychange', woke);
+          if (!document.hidden) go();
+        };
+        document.addEventListener('visibilitychange', woke);
+      },
+      () => {
+        // A picture couldn't load: the drawn lantern
+        if (paint.isConnected) art.innerHTML = paint.dataset.plain;
+      },
+    );
+  }
+
+  /** The painted lantern (its canvas and the marks beside it), or the drawn one if a picture can't load. */
+  function drawLantern(art, pct, ticks, lit, rise = true) {
     const at = (f) => (100 * (GLASS_Y[1] - (GLASS_Y[1] - GLASS_Y[0]) * f)).toFixed(2);
     const marks = ticks
       .map(([f, label]) => `<span class="jar-mark" style="top:${at(f)}%">${esc(label)}</span>`)
       .join('');
-    return `<div class="jar-paint${lit ? ' is-lit' : ''}" role="img" aria-label="${esc(
+    art.innerHTML = `<div class="jar-paint${lit ? ' is-lit' : ''}" role="img" aria-label="${esc(
       t('aria', { pct: Math.round(pct * 100) }),
-    )}" style="--fill:${pct.toFixed(3)};--oil-top:${at(pct)}%;--oil-empty:${at(0)}%">
-  <div class="jar-p-smoke"></div>
-  <img class="jar-p-inside" src="${ART}inside.webp" alt="">
-  <div class="jar-p-oil"><i></i></div>
-  <img class="jar-p-flame" src="${ART}flame.webp" alt="">
-  <div class="jar-p-oil jar-p-tint"><i></i></div>
-  <div class="jar-p-oil jar-p-glow"></div>
-  <img class="jar-p-front" src="${ART}front.webp" alt="">
-  <div class="jar-p-lit"></div>
-  ${marks}
-</div>`;
-  }
-
-  /** The painted lantern, or the drawn one if a picture can't load. */
-  function drawLantern(art, pct, ticks, lit, rise = true) {
-    art.innerHTML = painted(pct, ticks, lit);
-    // The oil rises from empty to the month's level once the page shows it
+    )}"><canvas></canvas><i class="jar-probe"></i>${marks}</div>`;
     const paint = art.querySelector('.jar-paint');
-    if (rise && paint && pct > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      paint.classList.add('is-empty');
-      requestAnimationFrame(() => requestAnimationFrame(() => paint.classList.remove('is-empty')));
-    }
-    let fell = false;
-    art.querySelectorAll('img').forEach((img) =>
-      img.addEventListener('error', () => {
-        if (fell) return;
-        fell = true;
-        art.innerHTML = lantern(pct, ticks, lit);
-      }),
-    );
+    paint.dataset.plain = lantern(pct, ticks, lit);
+    runLantern(paint, art, pct, lit, rise);
   }
 
   // The flame lights once the bot and the website are covered (owner, 2026-12-21)
@@ -210,14 +481,6 @@ ${jar.tiers.length ? tierStack(jar) : ''}
 ${action}`;
   }
 
-  function drawStrip(strip, jar) {
-    const pct = jar.goal ? Math.min(1, jar.filled / jar.goal) : 0;
-    strip.querySelector('.jar-bar i').style.width = `${(pct * 100).toFixed(0)}%`;
-    strip.querySelector('.jar-strip-sum').textContent =
-      `${money(jar.filled)} ${t('of_goal', { goal: money(jar.goal) })}`;
-    strip.hidden = false;
-  }
-
   function isSteward() {
     try {
       return (
@@ -285,9 +548,8 @@ ${action}`;
 
   async function start() {
     const box = document.getElementById('tip-jar');
-    const strip = document.getElementById('tip-strip');
-    if ((!box && !strip) || (box || strip).dataset.jarStarted) return;
-    (box || strip).dataset.jarStarted = '1';
+    if (!box || box.dataset.jarStarted) return;
+    box.dataset.jarStarted = '1';
     let jar = null;
     try {
       const res = await fetch('/api/proposal?tip_jar=1');
@@ -296,7 +558,7 @@ ${action}`;
       jar = null;
     }
     const ok = jar && Array.isArray(jar.tiers) && jar.goal > 0;
-    if (box) {
+    {
       if (ok) drawJar(box, jar);
       else {
         // The total couldn't be read: still offer the link
@@ -310,8 +572,7 @@ ${action}`;
         box.querySelector('.jar-sub').textContent = t('failed');
       }
     }
-    if (box && ok) stewardPreview(box, jar);
-    if (strip && ok) drawStrip(strip, jar);
+    if (ok) stewardPreview(box, jar);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
