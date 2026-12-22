@@ -37,7 +37,7 @@ const COVER_PAGES = {
 /** How a page's content is moved and shrunk to fit a cover's parchment (null: as it is). */
 function pageFit(cover, i) {
   // The same in every flame colour (images/lantern/looks/<colour>/)
-  const area = COVER_PAGES[String(cover || '').replace(/\/looks\/[a-z]+\//, '/looks/')]?.[i];
+  const area = COVER_PAGES[String(cover || '').replace(/\/looks\/[a-z-]+\//, '/looks/')]?.[i];
   if (!area) return null;
   const page = PAGES[i];
   const h = CONTENT.bottom - CONTENT.top;

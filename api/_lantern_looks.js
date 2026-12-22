@@ -27,9 +27,14 @@ export const LOOK_KINDS = Object.keys(LOOKS);
 export const lookOf = (kind, id) =>
   (LOOKS[kind] || []).some((x) => x.id === String(id || '')) ? String(id) : '';
 
-// The frames and covers come in each colour and in one black: black over any colour shows
-// the black ones (the brazier's black flames differ by colour; these are small and don't)
-const lookFlame = (flame) => (flameOf(flame).endsWith('black') ? 'black' : flameOf(flame));
+/** The looks (black over a colour) with frames and covers of their own, edged in the colour. */
+export const DARK_LOOKS = ['blue-black', 'green-black', 'violet-black'];
+// The frames and covers come in each colour, in black (over gold and white: a silver edge) and
+// in black over blue, green and violet (owner, 2026-12-22)
+const lookFlame = (flame) =>
+  flameOf(flame).endsWith('black') && !DARK_LOOKS.includes(flameOf(flame))
+    ? 'black'
+    : flameOf(flame);
 
 /**
  * The picture of a look ('' : none, the plain one), in a flame colour (owner, 2026-12-18: "the

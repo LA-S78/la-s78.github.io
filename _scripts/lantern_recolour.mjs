@@ -129,8 +129,11 @@ export const RIM = [236, 240, 255];
 export const INK = [6, 6, 9];
 export const HAZE = 0.45;
 
-/** One frame in black: the flame's light turned round, a white outline where it meets the air. */
-export function blackFrame(data, w, h, cold) {
+/**
+ * One frame in black: the flame's light turned round, a white outline where it meets the air
+ * (`rim`: the outline's colour, for black over a flame colour).
+ */
+export function blackFrame(data, w, h, cold, rim = RIM) {
   const mask = flameMask(data, w, h, true);
   // Near the flame's outline (a band a few pixels wide)
   const inner = blur2(mask, w, h, 4);
@@ -155,7 +158,7 @@ export function blackFrame(data, w, h, cold) {
     // Dim smoky streaks inside
     const smoke = 0.16 * (1 - smooth(0.7, 1, v));
     for (let j = 0; j < 3; j++) {
-      const f = mix(INK[j] + RIM[j] * smoke, RIM[j], glow);
+      const f = mix(INK[j] + rim[j] * smoke, rim[j], glow);
       out[i * 4 + j] = Math.max(0, Math.min(255, Math.round(mix(data[i * 4 + j], f, k))));
     }
   }
