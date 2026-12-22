@@ -2081,6 +2081,35 @@
   display: inline-flex;
   gap: 6px;
 }
+/* A Hearth upgrade, tighter: the bar and its count on the left, the Give buttons beside them */
+.ln-upgrade {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+}
+.ln-upgrade > .ln-upgrade-head,
+.ln-upgrade > .ln-upgrade-effect {
+  grid-column: 1 / -1;
+}
+.ln-upgrade > .ln-upgrade-foot {
+  display: contents;
+}
+.ln-upgrade > .ln-upgrade-track {
+  grid-column: 1;
+  grid-row: 3;
+}
+.ln-upgrade > .ln-upgrade-foot > :first-child {
+  grid-column: 1;
+  grid-row: 4;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-upgrade > .ln-upgrade-foot > .ln-gifts {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+}
 .ln-give,
 .ln-buy,
 .ln-reroll-btn,
@@ -2606,26 +2635,112 @@
 .ln-flames-part {
   margin-top: 14px;
 }
+/* A row of small swatches: side by side, scrolled sideways on a narrow screen (the next one
+   peeks in, so it's seen to scroll) and wrapped on a wide one. Under it, .ln-pick: the picked
+   swatch's line (owner, 2026-12-23: "a more refined UI that takes less space") */
 .ln-flames {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
-  margin: 0;
-  padding: 0;
+  display: flex;
+  gap: 6px;
+  margin: 0 -10px;
+  padding: 4px 10px 8px;
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+@media (min-width: 700px) {
+  .ln-flames {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 .ln-flame {
-  display: grid;
-  gap: 6px;
-  justify-items: start;
-  padding: 8px 10px;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.ln-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ln-flame.is-worn .ln-swatch {
+  border-color: color-mix(in srgb, var(--ln-brass) 70%, transparent);
+}
+.ln-flame.is-picked .ln-swatch {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 22%, var(--surface-card));
+  box-shadow: inset 0 0 0 1px var(--ln-brass);
+}
+.ln-swatch:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-swatch-mark {
+  display: inline-flex;
+  color: var(--ln-brass);
+}
+.ln-swatch-mark .ui-ic {
+  width: 14px;
+  height: 14px;
+}
+.ln-swatch-cost {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ln-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
 }
-.ln-flame.is-worn {
-  border-color: color-mix(in srgb, var(--ln-brass) 70%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 40%, transparent);
+.ln-pick:empty {
+  display: none;
+}
+.ln-pick-art {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+/* Up to two buttons (the colour's, and Black's), one above the other */
+.ln-pick-acts {
+  display: grid;
+  gap: 4px;
+  justify-items: stretch;
+  flex-shrink: 0;
+  text-align: right;
+}
+.ln-pick-acts .ln-flame-dot {
+  width: 12px;
+  height: 12px;
+}
+/* Black's swatch is a switch, not one of the row's colours: set a little apart */
+.ln-flame-dark {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-color);
+}
+.ln-pick-text {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .ln-flame-name {
   display: flex;
