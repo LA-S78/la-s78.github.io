@@ -27,7 +27,16 @@ import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { LOOKS } from '../api/_lantern_flames.js';
 import { changed, mux } from '../api/_lantern_eventpic.js';
-import { hsv, rgb, screen, hex, turn, hueFrame, blackFrame } from './lantern_recolour.mjs';
+import {
+  hsv,
+  rgb,
+  screen,
+  hex,
+  turn,
+  hueFrame,
+  blackFrame,
+  whiteFrame,
+} from './lantern_recolour.mjs';
 
 const ROOT = new URL('../images/lantern/', import.meta.url).pathname;
 const STATES = ['cold', 'smoldering', 'steady', 'roaring'];
@@ -124,7 +133,11 @@ for (const f of looks) {
         }
         const { list, w, h, delay } = await frames(from);
         const out = list.map((d) =>
-          f.dark ? blackFrame(d, w, h, cold) : hueFrame(d, w, h, f, cold),
+          f.dark
+            ? blackFrame(d, w, h, cold)
+            : f.id === 'white'
+              ? whiteFrame(d, w, h, cold)
+              : hueFrame(d, w, h, f, cold),
         );
         save(`${dirOf(f, theme)}brazier-${st}.webp`, await encode(out, w, h, delay));
       }
