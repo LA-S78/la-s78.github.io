@@ -101,7 +101,7 @@
       }${
         // Alt art (owner, 2026-12-23): added in the Sticker editor, for a sticker with none
         s.alt
-          ? ''
+          ? `<button type="button" class="btn btn-secondary sc-edit-btn" data-altedit="${esc(s.id)}" title="${esc(L('alt_edit_hint'))}">${ic('pencil')}<span>${esc(L('alt_edit'))}</span></button>`
           : `<button type="button" class="btn btn-secondary sc-edit-btn" data-alt="${esc(s.id)}" title="${esc(L('alt_add_hint'))}">${ic('plus')}<span>${esc(L('alt_add'))}</span></button>`
       }</span>`;
   }
@@ -264,12 +264,24 @@
     // Edit and Undo last edit: handed to New stickers (Undo pressed twice: it can't be taken back
     // here, only by rejecting it there)
     el.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-edit], button[data-undo], button[data-alt]');
+      const btn = e.target.closest(
+        'button[data-edit], button[data-undo], button[data-alt], button[data-altedit]',
+      );
       if (!btn) return;
       const s = (stickers || []).find(
-        (x) => x.id === (btn.dataset.edit || btn.dataset.undo || btn.dataset.alt),
+        (x) =>
+          x.id === (btn.dataset.edit || btn.dataset.undo || btn.dataset.alt || btn.dataset.altedit),
       );
       if (!s) return;
+      if (btn.dataset.altedit) {
+        // The alt's picture remade (or replaced), by the Sticker editor's edit
+        document.dispatchEvent(
+          new CustomEvent('sticker-edit', {
+            detail: { id: s.id, name: s.name, raw: true, alt: true },
+          }),
+        );
+        return;
+      }
       if (btn.dataset.alt) {
         document.dispatchEvent(
           new CustomEvent('sticker-alt', {

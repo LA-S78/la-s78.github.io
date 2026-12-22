@@ -623,6 +623,10 @@ picture, check the previews as for a new sticker, and press **Send the alt art f
 with the next update from the same **Download approved** file (`add_stickers.py` writes
 `images/lantern/stickers/alt/<id>.webp`, its raw to `raw/alt/`, and marks the sticker
 `alt: true`). Players then unlock it in the game as they do Spartan's.
+Once a sticker has alt art, the button is **Edit alt**: the editor loads the alt's raw picture to
+remake it (or pick a new raw picture there to replace it); it's approved and added the same
+way, the alt before kept as `images/lantern/stickers/old/<id>-alt-<stamp>.webp`. There is no
+undo button for an alt: ask Claude to put the kept picture back.
 **Editing a sticker already in the game:** on **Sticker art**, press **Edit** under its name. The
 Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the
 background away and outline it as for a new one, check the previews and press **Send the new

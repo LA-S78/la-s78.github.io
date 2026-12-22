@@ -283,6 +283,7 @@
       $(id).closest('label').classList.add('sn-meta');
     $('sn-kind-note').classList.add('sn-meta');
     // Alt art: the sticker's own details, shown locked; what the page doesn't know is hidden
+    const FILE_LABEL = $('sn-file').closest('label');
     const ALT_LOCKED = ['sn-name', 'sn-id', 'sn-kind', 'sn-rank', 'sn-rarity'];
     for (const id of ['sn-player', 'sn-alliance', 'sn-server', 'sn-pid'])
       $(id).closest('label').classList.add('sn-alt-hide');
@@ -428,7 +429,7 @@
       state.file = file;
       useImage(img);
       // A name from the file, if none yet
-      if (!state.alt && !$('sn-name').value.trim()) {
+      if (!state.alt && !state.edit && !$('sn-name').value.trim()) {
         $('sn-name').value = file.name
           .replace(/\.[a-z]+$/i, '')
           .replace(/[_-]+/g, ' ')
@@ -455,6 +456,7 @@
     /** Back to making new stickers (after an edit is sent or cancelled). */
     function leaveEdit() {
       state.edit = null;
+      FILE_LABEL.classList.add('sn-meta');
       state.alt = null;
       $('sn-form').classList.remove('is-alt');
       for (const id of ALT_LOCKED) $(id).disabled = false;
@@ -470,30 +472,41 @@
      * Edit (Sticker art, owner 2026-12-19): a sticker in the game remade from its raw picture
      * (its sticker picture if no raw is kept); only the new picture is sent.
      */
-    async function startEdit({ id, name, raw }) {
+    async function startEdit({ id, name, raw, alt = false }) {
       leaveEdit();
       $('sn-form').reset();
       state.idTouched = false;
       showKind();
-      state.edit = { id, name };
+      // (`alt`: its alt art's picture, owner 2026-12-23; a new raw may be picked to replace it)
+      state.edit = { id, name, alt };
+      FILE_LABEL.classList.toggle('sn-meta', !alt);
       state.img = state.made = state.file = null;
       $('sn-form').classList.add('is-edit');
       $('sn-editing').hidden = false;
-      $('sn-editing-text').textContent = L('editing', { name });
+      $('sn-editing-text').textContent = L(alt ? 'editing_alt' : 'editing', { name });
       $('sn-edit-cancel').querySelector('span').textContent = L('edit_cancel');
       clearReview();
       $('sn-make').hidden = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       say(L('edit_loading', { name }));
       ready();
-      const src = `/images/lantern/stickers/${raw ? 'raw/' : ''}${encodeURIComponent(id)}.webp`;
+      const dir = `/images/lantern/stickers/${alt ? 'alt/' : ''}`;
+      const file = `${encodeURIComponent(id)}.webp`;
+      const src = alt
+        ? `/images/lantern/stickers/raw/alt/${file}`
+        : `${dir}${raw ? 'raw/' : ''}${file}`;
       try {
-        const res = await fetch(src, { cache: 'no-store' });
+        let res = await fetch(src, { cache: 'no-store' });
+        // (an alt with no raw kept: its own picture)
+        if (!res.ok && alt) {
+          raw = false;
+          res = await fetch(`${dir}${file}`, { cache: 'no-store' });
+        }
         if (!res.ok) throw new Error(String(res.status));
         const img = new Image();
         img.src = URL.createObjectURL(await res.blob());
         await img.decode();
-        if (state.edit?.id !== id) return; // another edit started meanwhile
+        if (state.edit?.id !== id || state.file) return; // another edit started, or a raw picked
         useImage(img);
         say(raw ? '' : L('edit_no_raw', { name }));
         remake();
@@ -585,12 +598,19 @@
     // alt art, likewise)
     const errorText = (code, change = false) =>
       change && code === 'taken'
-        ? L(change === 'alt' ? 'error_alt_waiting' : 'error_edit_waiting')
+        ? L(
+            change === 'alt'
+              ? 'error_alt_waiting'
+              : change === 'altedit'
+                ? 'error_altedit_waiting'
+                : 'error_edit_waiting',
+          )
         : code === 'too_big'
           ? L('too_big')
           : [
                 'pending',
                 'has_alt',
+                'no_alt',
                 'not_edited',
                 'name',
                 'id',
@@ -612,6 +632,25 @@
       if (!$('sn-ai').checked) clearReview();
     });
 
+    /**
+     * The raw picked, as sent: as it is, or made smaller when the two pictures together would
+     * be too large (the server re-saves it at 1600 at most anyway); '' when it can't fit.
+     */
+    async function rawToSend(sticker) {
+      const room = MAX_BODY - sticker.length - 4000;
+      let raw = await dataUrlOf(state.file);
+      for (const [side, quality] of [
+        [1600, 0.92],
+        [1600, 0.8],
+        [1200, 0.8],
+        [900, 0.75],
+      ]) {
+        if (bytesOf(raw) <= MAX_SEND && raw.length <= room) break;
+        raw = smaller(state.img, side, quality);
+      }
+      return bytesOf(raw) > MAX_SEND || raw.length > room ? '' : raw;
+    }
+
     $('sn-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       if ($('sn-send').disabled) return;
@@ -624,40 +663,41 @@
         }
         say(L('sending'));
         if (state.edit) {
-          const { id, name } = state.edit;
+          const { id, name, alt } = state.edit;
           const sticker = stickerData(state.made.canvas);
           if (bytesOf(sticker) > MAX_SEND) {
             say(L('too_big'), 'bad');
             return;
           }
-          const { ok, json } = await post({ type: 'lantern_sticker', edit: id, sticker });
+          // An alt remade from a new raw picked here: that raw goes too
+          let raw = '';
+          if (alt && state.file) {
+            raw = await rawToSend(sticker);
+            if (!raw) {
+              say(L('too_big'), 'bad');
+              return;
+            }
+          }
+          const { ok, json } = await post(
+            alt
+              ? { type: 'lantern_sticker', altEdit: id, sticker, ...(raw ? { raw } : {}) }
+              : { type: 'lantern_sticker', edit: id, sticker },
+          );
           if (!ok) {
-            say(errorText(json.error, true), 'bad');
+            say(errorText(json.error, alt ? 'altedit' : true), 'bad');
             return;
           }
           leaveEdit();
           $('sn-form').reset();
           delete $('sn-rarity').dataset.touched;
           showKind();
-          say(L('sent_edit', { name }), 'ok');
+          say(L(alt ? 'sent_altedit' : 'sent_edit', { name }), 'ok');
           await load();
           return;
         }
-        // The raw as it was sent; made smaller here when the two pictures together would be too
-        // large to send (the server re-saves it at 1600 at most anyway)
         const sticker = stickerData(state.made.canvas);
-        const room = MAX_BODY - sticker.length - 4000;
-        let raw = await dataUrlOf(state.file);
-        for (const [side, quality] of [
-          [1600, 0.92],
-          [1600, 0.8],
-          [1200, 0.8],
-          [900, 0.75],
-        ]) {
-          if (bytesOf(raw) <= MAX_SEND && raw.length <= room) break;
-          raw = smaller(state.img, side, quality);
-        }
-        if (bytesOf(raw) > MAX_SEND || bytesOf(sticker) > MAX_SEND || raw.length > room) {
+        const raw = await rawToSend(sticker);
+        if (!raw || bytesOf(sticker) > MAX_SEND) {
           say(L('too_big'), 'bad');
           return;
         }
@@ -877,8 +917,8 @@
             `<a class="sn-thumb" href="${esc(src)}" target="_blank" rel="noopener" title="${esc(label)}"><img alt="${esc(label)}" src="${esc(src)}"></a>`;
           const now = `/images/lantern/stickers/${encodeURIComponent(s.id)}.webp`;
           const thumbs =
-            s.mode === 'edit'
-              ? `<a class="sn-thumb" target="_blank" rel="noopener" title="${esc(L('pic_new'))}"><img alt="${esc(L('pic_new'))}" data-pic="${esc(key)}:sticker"></a>${site(now, L('pic_now'))}`
+            s.mode === 'edit' || s.mode === 'altedit'
+              ? `<a class="sn-thumb" target="_blank" rel="noopener" title="${esc(L('pic_new'))}"><img alt="${esc(L('pic_new'))}" data-pic="${esc(key)}:sticker"></a>${site(s.mode === 'altedit' ? `/images/lantern/stickers/alt/${encodeURIComponent(s.id)}.webp` : now, L('pic_now'))}`
               : s.mode === 'undo'
                 ? `${site(`/images/lantern/stickers/old/${encodeURIComponent(s.id)}-${Number(s.of)}.webp`, L('pic_back'))}${site(now, L('pic_now'))}`
                 : `<a class="sn-thumb" target="_blank" rel="noopener"><img alt="" data-pic="${esc(key)}:sticker"></a>

@@ -1166,7 +1166,10 @@ async function pickAlt(ctx, { uid, site }) {
       {
         title: `🎨 ${sticker.name}`,
         color: GOLD,
-        image: { url: `${site}/images/lantern/stickers/alt/${sticker.id}.webp` },
+        // (an edited alt under a new address, so Discord doesn't show the old one)
+        image: {
+          url: `${site}/images/lantern/stickers/alt/${sticker.id}.webp${sticker.altEdited ? `?v=${sticker.altEdited}` : ''}`,
+        },
       },
     ],
     components: [

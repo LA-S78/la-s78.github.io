@@ -30,6 +30,11 @@ has none:
     images/lantern/stickers/raw/alt/<id>.webp, and the sticker's line marked `alt: true`.
     Skipped if the sticker isn't in the game or has alt art already.
 
+A new picture for a sticker's alt art (`mode` 'altedit'): the alt now is kept as
+images/lantern/stickers/old/<id>-alt-<at>.webp, the new one written in its place (and its raw,
+if a new raw came with it), and the line marked `altEdited: <at>`. No undo: the kept picture
+is put back by hand.
+
 After the update is live, the card shows each one as "In the game", and a Steward clears it.
 
     python3 _scripts/add_stickers.py approved-stickers-2026-12-18.json
@@ -202,6 +207,36 @@ def apply_alt(source, s, dry):
     return source[:span[0]] + new + source[span[1]:], f"{'would add' if dry else 'added'} alt art for {sid}"
 
 
+def apply_alt_edit(source, s, dry):
+    """A sticker's alt art replaced in STICKERS' source (and its pictures): (source, message)."""
+    sid = str(s.get('id', ''))
+    span = line_span(source, sid)
+    if not span:
+        return source, f'skipped {s.get("key")}: {sid} is not in the game'
+    line = source[span[0]:span[1]]
+    pic = os.path.join(PICS, 'alt', f'{sid}.webp')
+    if prop(line, 'alt') != 'true' or not os.path.exists(pic):
+        return source, f'skipped {s.get("key")}: {sid} has no alt art'
+    at = int(s.get('at') or 0)
+    sticker = base64.b64decode(s.get('sticker') or '')
+    raw = base64.b64decode(s.get('raw') or '')
+    if not at or not is_webp(sticker) or (raw and not is_webp(raw)):
+        return source, f'skipped {s.get("key")}: no webp picture'
+    if prop(line, 'altEdited') == str(at):
+        return source, f'skipped {s.get("key")}: {sid} has this alt picture already'
+    new = set_props(line, drop=('altEdited',), add=[('altEdited', str(at))])
+    if not dry:
+        os.makedirs(OLD, exist_ok=True)
+        os.replace(pic, os.path.join(OLD, f'{sid}-alt-{at}.webp'))
+        with open(pic, 'wb') as f:
+            f.write(sticker)
+        if raw:
+            os.makedirs(os.path.join(PICS, 'raw', 'alt'), exist_ok=True)
+            with open(os.path.join(PICS, 'raw', 'alt', f'{sid}.webp'), 'wb') as f:
+                f.write(raw)
+    return source[:span[0]] + new + source[span[1]:], f"{'would replace' if dry else 'replaced'} the alt art of {sid}"
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
@@ -215,8 +250,9 @@ def main():
         source = f.read()
     # Edits, undos and alt art first, in the order they were asked for
     changed = False
-    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo', 'alt')), key=lambda s: s.get('at') or 0):
-        after, message = (apply_alt if s['mode'] == 'alt' else apply_change)(source, s, dry)
+    for s in sorted((s for s in requests if s.get('mode') in ('edit', 'undo', 'alt', 'altedit')), key=lambda s: s.get('at') or 0):
+        apply = {'alt': apply_alt, 'altedit': apply_alt_edit}.get(s['mode'], apply_change)
+        after, message = apply(source, s, dry)
         print(message)
         if after != source:
             changed = True

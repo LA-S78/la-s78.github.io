@@ -14,6 +14,7 @@
 //   POST type 'lantern_sticker' + edit    a new picture for a sticker in the game  { edit, sticker }
 //   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
 //   POST type 'lantern_sticker' + alt     alt art for a sticker in the game        { alt, raw, sticker }
+//   POST type 'lantern_sticker' + altEdit a new picture for a sticker's alt art    { altEdit, sticker, raw? }
 //   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
 //   POST type 'lantern_sticker_check'    Claude's look before sending (api/_sticker_review.js)
 //   GET  ?new_sticker=list               the list (Stewards)
@@ -38,6 +39,11 @@
 // under `alt-<id>` (`meta.mode` 'alt', both pictures kept) and the update writes it to
 // images/lantern/stickers/alt/ (its raw to raw/alt/) and marks the sticker `alt: true`. Its
 // name, who it is and rarity are the sticker's own: nothing but the pictures is sent.
+// An alt's picture is replaced the same way (owner, same day: "replacing/editing an existing
+// alt's picture too"): remade from its raw, or from a new raw sent with it, it waits under
+// `altedit-<id>` (`meta.mode` 'altedit'); the update keeps the old alt
+// (old/<id>-alt-<at>.webp) and marks the sticker `altEdited: <at>`. No undo: ask for the kept
+// picture back.
 
 import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
@@ -127,8 +133,8 @@ async function resave(raw, sticker) {
 }
 
 const keyOf = (p, key) => `${p}new:${key}`;
-/** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id>. */
-export const KEY_RE = /^(?:(?:edit|undo|alt)-)?[a-z0-9]{2,24}$/;
+/** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id> / altedit-<id>. */
+export const KEY_RE = /^(?:(?:edit|undo|alt|altedit)-)?[a-z0-9]{2,24}$/;
 const inGame = (id) => STICKERS.find((s) => s.id === id) || null;
 
 /**
@@ -222,6 +228,50 @@ async function submitAlt(body, { by, now, env }) {
   return { id: s.id, key: meta.key };
 }
 
+/**
+ * A new picture for a sticker's alt art, remade from the alt's raw or from a new raw sent with
+ * it (then that raw is kept too): { id, key } or { error }.
+ */
+async function submitAltEdit(body, { by, now, env }) {
+  const s = inGame(String(body.altEdit));
+  if (!s) return { error: 'gone' };
+  if (!s.alt) return { error: 'no_alt' };
+  const sticker = readPicture(body.sticker);
+  const raw = body.raw ? readPicture(body.raw) : null;
+  if (!sticker || (body.raw && !raw)) return { error: 'picture' };
+  let pics;
+  try {
+    pics = await resave(raw, sticker);
+  } catch {
+    return { error: 'picture' };
+  }
+  if (!pics.alpha) return { error: 'opaque' };
+  const meta = {
+    mode: 'altedit',
+    key: `altedit-${s.id}`,
+    id: s.id,
+    name: s.name,
+    rarity: s.rarity,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    size: [pics.width, pics.height],
+    of: s.altEdited || 0,
+    ...(pics.rawOut ? { newRaw: true } : {}),
+  };
+  const p = lanternPrefix(env);
+  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
+  if (Number(added) !== 1) return { error: 'taken' };
+  // One picture a request: the store takes about 1 MB a request
+  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
+  if (pics.rawOut)
+    await store([['HSET', keyOf(p, meta.key), 'raw', pics.rawOut.toString('base64')]], { env });
+  await store([['HSET', keyOf(p, meta.key), 'sticker', pics.stickerOut.toString('base64')]], {
+    env,
+  });
+  return { id: s.id, key: meta.key };
+}
+
 /** The last edit of a sticker taken back with the next update: { id, key } or { error }. */
 export async function submitUndo(id, { by, now = Date.now(), env = process.env } = {}) {
   const s = inGame(String(id));
@@ -244,6 +294,7 @@ export async function submitUndo(id, { by, now = Date.now(), env = process.env }
 /** A Steward sends a new sticker: { id } or { error: code }. */
 export async function submitSticker(body, { by, now = Date.now(), env = process.env } = {}) {
   if (body?.edit) return submitEdit(body, { by, now, env });
+  if (body?.altEdit) return submitAltEdit(body, { by, now, env });
   if (body?.alt) return submitAlt(body, { by, now, env });
   const { meta, pid, error } = checkMeta(body);
   if (error) return { error };
@@ -308,6 +359,7 @@ const isAdded = (m) => {
   if (m.mode === 'edit') return Boolean(s) && s.edited === m.at;
   if (m.mode === 'undo') return Boolean(s) && s.edited !== m.of;
   if (m.mode === 'alt') return Boolean(s?.alt);
+  if (m.mode === 'altedit') return Boolean(s) && s.altEdited === m.at;
   return Boolean(s);
 };
 
