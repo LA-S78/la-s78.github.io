@@ -2131,6 +2131,12 @@ async function check() {
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
     gate('');
     take(json);
+    // A sticker fell a moment ago and isn't shown yet (the server holds it until Discord has
+    // it): look again when it is, in case this page missed the news
+    if (json.beacon.recheck > 0) {
+      state.timer = setTimeout(check, Math.min(5000, json.beacon.recheck) + 150);
+      return;
+    }
   } catch (err) {
     state.failed += 1;
     const msg = $('ln-status');

@@ -1241,8 +1241,12 @@ const placeAmong = (xps, mine) => {
  * The beacon as the page gets it (the page burns the oil down itself between checks). `uid`:
  * the page's player (null for the live news, which everyone hears: `last.mine` is then false).
  */
-export function beaconView(b, uid, now) {
+export function beaconView(b, uid, now, { reveal = false } = {}) {
   const fuel = fuelAt(b, now);
+  // A sticker that just fell, held back from the pages until Discord has it (markHeld): kept
+  // out of what a page fetches for itself too, except the stoker's and `revealDrop`'s news
+  const hidden =
+    !reveal && b.drop?.hold && now < b.drop.hold.until && (!uid || b.drop.hold.uid !== uid);
   return {
     fuel,
     burn: fuel > 0 ? burnOf(b) : 0,
@@ -1290,7 +1294,10 @@ export function beaconView(b, uid, now) {
     roaring: ROARING,
     // A waiting drop shows its rarity, not who it is (as in Discord)
     // (the rarity it fell with: rarities follow might and can change from day to day)
-    drop: b.drop ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
+    drop: b.drop && !hidden ? { rarity: dropRarity(b.drop), shiny: Boolean(b.drop.shiny) } : null,
+    // A page that looked while one is hidden looks again once it shows (it may have missed
+    // the news); says nothing of what fell
+    ...(hidden ? { recheck: b.drop.hold.until - now } : {}),
     lastClaim: b.lastClaim
       ? {
           name: b.lastClaim.name,
@@ -1310,11 +1317,11 @@ export function beaconView(b, uid, now) {
  */
 export async function announceBeacon(
   b,
-  { env = process.env, now = Date.now(), act = null, hold = false } = {},
+  { env = process.env, now = Date.now(), act = null, hold = false, reveal = false } = {},
 ) {
   const cfg = pushConfig(env);
   if (!cfg || !b) return;
-  const view = beaconView(b, null, now);
+  const { recheck: _r, ...view } = beaconView(b, null, now, { reveal });
   // `hold`: a sticker that just fell is left out, told by `revealDrop` once Discord has it
   const job = publishBoard(
     cfg,
@@ -1353,6 +1360,15 @@ export async function saveDropHold(on, { env = process.env } = {}) {
   await store([['SET', keys(env).dropHold, on ? '1' : '0']], { env });
 }
 export const DROP_REVEAL_MAX_MS = 2500;
+/**
+ * Marks a held sticker on the beacon as it's saved: who stoked (they see it at once) and until
+ * when a page's own look leaves it out (`beaconView`). The pages are told by `revealDrop` once
+ * Discord has accepted its edit, which usually takes about 300 ms: this is that plus the
+ * margin, so a page fetching the game's state can't see the sticker much before the others are
+ * told (owner, 2026-12-23: close the gap the 1 s hold left).
+ */
+const DROP_HIDE_MS = DROP_REVEAL_MARGIN_MS + 300;
+const markHeld = (drop, now, uid = '') => ({ ...drop, hold: { uid, until: now + DROP_HIDE_MS } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function revealDrop({ env = process.env, edit = null } = {}) {
   try {
@@ -1364,7 +1380,7 @@ export async function revealDrop({ env = process.env, edit = null } = {}) {
     ]);
     const { beacon } = await readBeacon({ env });
     const told = Date.now();
-    await announceBeacon(beacon, { env, now: told });
+    await announceBeacon(beacon, { env, now: told, reveal: true });
     return told; // for the drop timing log
   } catch (err) {
     console.error('Lantern: the sticker was not told to the pages:', err.message);
@@ -1517,14 +1533,16 @@ export async function stoke({
       }).look,
       rewardAt: mine?.[3],
     });
+    // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
+    // unless a Steward turned that off (Steward Tools' engagement card)
+    const held = Boolean(out.dropped) && holdOff !== '0';
+    if (held) out.beacon.drop = markHeld(out.beacon.drop, now, uid);
     const [saved] = await store(
       [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
       { env },
     );
     if (Number(saved) !== 1) continue; // someone else stoked or claimed meanwhile
-    // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
-    // unless a Steward turned that off (Steward Tools' engagement card)
-    out.held = Boolean(out.dropped) && holdOff !== '0';
+    out.held = held;
     await announceBeacon(out.beacon, {
       env,
       now,
@@ -1613,11 +1631,12 @@ export async function wildDrop({
   // `also`: more for the same check, in the same save (an event starting: api/_lantern_events.js)
   const b = (also && also(fell || before, { now, rand })) || fell;
   if (!b) return null;
+  const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
+  if (held && b.drop) b.drop = markHeld(b.drop, now);
   const [saved] = await store([['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(b)]], {
     env,
   });
   if (Number(saved) !== 1) return null;
-  const held = Boolean(fell?.drop) && holdOff !== '0'; // revealDrop, by the caller
   await announceBeacon(b, { env, now, hold: held });
   const event = b.event && b.event !== before.event ? b.event : null;
   if (event) await alertEvent(lanternPrefix(env), event, { env, now }); // phone alerts
