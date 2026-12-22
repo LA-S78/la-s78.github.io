@@ -1901,10 +1901,19 @@
 .ln-villager[data-side='r'] img {
   transform: scaleX(-1);
 }
+.ln-names {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-names,
+.ln-app[data-ln-theme='newyear'] .ln-names {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
 .ln-villager-name {
   position: absolute;
-  left: 50%;
-  bottom: 100%;
   transform: translateX(-50%);
   max-width: 5.5rem;
   padding: 0 4px;
@@ -1918,7 +1927,7 @@
   font-weight: 700;
   line-height: 1.5;
 }
-.ln-villager.is-mine .ln-villager-name {
+.ln-villager-name.is-mine {
   color: #1c1305;
   background: color-mix(in srgb, var(--ln-brass) 88%, #fff);
 }
@@ -1937,7 +1946,8 @@
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'] {
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'],
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager-name[data-side='l'] {
   display: none;
 }
 @keyframes ln-villager-in {

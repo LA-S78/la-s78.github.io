@@ -614,12 +614,22 @@ function drawCrowd() {
     img.src = `/images/lantern/villagers/${fig}.webp`;
     img.alt = '';
     img.decoding = 'async';
-    const label = document.createElement('span');
-    label.className = 'ln-villager-name';
-    label.textContent = name;
-    el.append(img, label);
+    el.append(img);
     box.append(el);
   }
+  // Their names in a layer of their own, over the brazier (the townsfolk stand behind it,
+  // and it hid part of a name: owner, 2026-12-23)
+  $('ln-names')?.replaceChildren(
+    ...[...box.children].map((el) => {
+      const label = document.createElement('span');
+      label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
+      label.textContent = el.dataset.name;
+      label.dataset.side = el.dataset.side;
+      label.style.left = el.style.left;
+      label.style.bottom = `${parseFloat(el.style.bottom) + parseFloat(el.style.height)}%`;
+      return label;
+    }),
+  );
   box.dataset.more = b.crowdMore > 0 ? `+${b.crowdMore}` : '';
 }
 
