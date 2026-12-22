@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Aggiornamenti in tempo reale: disattivati. Chiave Ably non utilizzabile (ABLY_API_KEY in Vercel), le pagine controllano ogni 30 secondi e vedono gli adesivi in ritardo.'
   device_on: 'Avvisi telefono: attivi, con chiave …{key}. {n} dispositivi registrati.'
   device_off: 'Avvisi telefono: disattivati. VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY non sono impostate in Vercel (scheda Sito → Key maker).'
-  hold_wait: 'Sincronizzazione adesivi: attiva. Un adesivo appare sul sito circa 1 s dopo che è su Discord, poiché Discord impiega circa questo tempo per mostrarlo ai giocatori.'
   hold_off: 'Sincronizzazione adesivi: disattivata. Un adesivo appare sul sito non appena cade, poco prima che sia su Discord.'
   hold_turn_off: Disattiva
   hold_turn_on: Attiva

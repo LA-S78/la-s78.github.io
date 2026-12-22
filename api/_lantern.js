@@ -1428,8 +1428,9 @@ export async function announceBeacon(
 // 1 s (owner, 2026-12-23: "try a 1 second hold on the website for non-stokers"). It was 100 ms;
 // the drop timing log showed the server even but the website winning 33 claims of 45, in 0-1 s
 // against Discord's 2 s (Discord has still to pass the edit to its apps, and a press there
-// comes back through Discord).
-export const DROP_REVEAL_MARGIN_MS = 1000;
+// comes back through Discord). Halved to 0.5 s the same day (owner: "halve the added delay to
+// the site claims").
+export const DROP_REVEAL_MARGIN_MS = 500;
 /** The switch for it (Steward Tools: to compare with and without; on unless turned off). */
 export async function readDropHold({ env = process.env } = {}) {
   const [v] = await store([['GET', keys(env).dropHold]], { env });
@@ -1438,7 +1439,7 @@ export async function readDropHold({ env = process.env } = {}) {
 export async function saveDropHold(on, { env = process.env } = {}) {
   await store([['SET', keys(env).dropHold, on ? '1' : '0']], { env });
 }
-export const DROP_REVEAL_MAX_MS = 2500;
+export const DROP_REVEAL_MAX_MS = 2000;
 /**
  * Marks a held sticker on the beacon as it's saved: who stoked (they see it at once) and until
  * when a page's own look leaves it out (`beaconView`). The pages are told by `revealDrop` once

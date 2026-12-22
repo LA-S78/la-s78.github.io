@@ -56,13 +56,13 @@
   /** The drop timing log (owner, 2026-12-20): claims won on each side, timing on and off. */
   function dropSums(drops) {
     // Held stickers apart by how long the website waited after Discord's edit: the first
-    // 0.1 s, then 1 s (owner, 2026-12-23), so the two can be compared from one log
-    const long = (d) =>
-      d.held &&
-      (Number.isFinite(d.edit) ? d.told - d.edit >= 550 : Number.isFinite(d.told) && d.told >= 550);
+    // 0.1 s, then 1 s, then 0.5 s (owner, 2026-12-23), so they can be compared from one log
+    const gap = (d) =>
+      Number.isFinite(d.edit) ? d.told - d.edit : Number.isFinite(d.told) ? d.told : 0;
     return [
-      ['drops_sum_on_1s', (d) => long(d)],
-      ['drops_sum_on', (d) => d.held && !long(d)],
+      ['drops_sum_on_half', (d) => d.held && gap(d) >= 300 && gap(d) < 750],
+      ['drops_sum_on_1s', (d) => d.held && gap(d) >= 750],
+      ['drops_sum_on', (d) => d.held && gap(d) < 300],
       ['drops_sum_off', (d) => !d.held],
     ]
       .map(([key, test]) => {
@@ -157,7 +157,7 @@
         </div>
         <p class="le-push${data.push ? ' is-on' : ''}" role="status">${data.push ? ic('check', 'ok') : ic('warning', 'warn')}${esc(L(data.push ? 'push_on' : 'push_off'))}</p>
         <div class="le-switch le-hold${data.dropHold !== false ? ' is-on' : ''}" role="status">
-          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait' : 'hold_off'))}</span>
+          <span>${ic(data.dropHold !== false ? 'check' : 'pause')}${esc(L(data.dropHold !== false ? 'hold_wait_half' : 'hold_off'))}</span>
           <button type="button" class="btn btn-secondary le-hold-toggle" aria-pressed="${data.dropHold !== false}"${loading ? ' disabled' : ''}>${esc(L(data.dropHold !== false ? 'hold_turn_off' : 'hold_turn_on'))}</button>
         </div>
         ${data.devicePush ? `<p class="le-device${data.devicePush.on ? ' is-on' : ''}" role="status">${data.devicePush.on ? ic('check', 'ok') : ic('warning', 'warn')}${esc(data.devicePush.on ? L('device_on', { key: data.devicePush.key, n: data.devicePush.devices }) : L('device_off'))}</p>` : ''}
