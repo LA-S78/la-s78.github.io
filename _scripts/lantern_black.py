@@ -7,7 +7,8 @@
 # black, on green, three strengths), drawn the "inky" way the owner chose from the previews:
 # one black shape (the gaps between its tongues closed), the tongues' brightest edges showing
 # inside in the colour (mostly low down, where it is hottest), a rim of light on its edge, a
-# glow round it, sparks, and the colour's light on the brazier (where the gold fire brightens
+# glow round it, sparks, the bowl's logs and coals in the colour where Gemini painted a pool
+# of black (no_pool), and the colour's light on the brazier (where the gold fire brightens
 # the cold one). It goes behind the bowl's front rim and post, sways over 18 frames, and is laid
 # on each theme's cold brazier.
 #
@@ -158,6 +159,25 @@ def inky(flame, cold, hue, sat):
     return np.dstack([rgb * body[..., None] + glow * (1 - body[..., None]), out_a])
 
 
+def no_pool(flame, gold, hue, sat):
+    """The bowl's opening without Gemini's pool of black (owner, 2026-12-23: the pool at the top
+    and the bright gaps in the bowl's sides didn't agree, worst on the lowest flame): the
+    painted logs and coals show there instead, in the colour, as through the gaps; the black
+    flame rises from them."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    col = np.array(colorsys.hsv_to_rgb(hue / 360, sat, 1.0), np.float32)
+    pale = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.3, 1.0), np.float32)
+    inbowl = blur((((xx - CX) / (A - 2)) ** 2 + ((yy - CY) / (B - 1)) ** 2 < 1).astype(np.float32), 1.5)
+    # (the bowl's dark surface only, not the flame standing in it or its lit edges)
+    dark = 1 - sm(0.10, 0.3, np.max(flame[..., :3], axis=2))
+    k = (inbowl * dark * sm(CY - 12, CY - 2, yy))[..., None]
+    v = np.max(gold[..., :3], axis=2)[..., None]
+    glow = (col * 0.8 + pale * 0.2) * np.clip(v * 1.05, 0, 1) ** 1.3
+    out = flame.copy()
+    out[..., :3] = flame[..., :3] * (1 - k) + glow * k
+    return out
+
+
 def lit(cold, gold, hue, sat, gain):
     """The colour's light on the brazier: where the gold fire brightens the cold one."""
     lum = lambda p: 0.3 * p[..., 0] + 0.59 * p[..., 1] + 0.11 * p[..., 2]
@@ -186,6 +206,7 @@ def main():
             cold = load(f'{LN}{theme}brazier-cold.webp')
             for st in STATES:
                 flame = inky(flames[st], classic, hue, max(sat, 0.0))
+                flame = no_pool(flame, load(f'{LN}brazier-{st}.webp'), hue, sat)
                 base = lit(cold, load(f'{LN}{theme}brazier-{st}.webp'), hue, max(sat, 0.06), gain)
                 frames = [over(base, warp(flame, n / FRAMES), mask) for n in range(FRAMES)]
                 ims = [Image.fromarray((np.clip(f, 0, 1) * 255).round().astype(np.uint8), 'RGBA') for f in frames]
