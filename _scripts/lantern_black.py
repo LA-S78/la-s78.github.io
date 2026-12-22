@@ -45,7 +45,9 @@ LOOKS = {
     # match the other black flames"; it was the first black flame, lantern_flames.mjs's)
     'white-black': (30, 0.05, 2.0),
 }
-HEAP = (CX - 76, CY - 36, 152, 54)   # where the charred logs lie in the bowl: x, y, width, height
+# Where the charred logs lie: x, y, width, height. Inside the bowl, their top no higher than
+# its back rim (heaped above it they read as a second pile on top of the brazier: owner)
+HEAP = (CX - 80, CY - 21, 160, 44)
 # Which of Gemini's two heaps (fewer or more glowing cracks) each strength shows, and how bright
 HEAT = {'smoldering': ('low', 0.8), 'steady': ('high', 0.95), 'roaring': ('high', 1.3)}
 INNER = 0.6                          # how much of the tongues' edges shows inside (0: none)
@@ -200,7 +202,7 @@ def gaps(cold, roaring):
     light = np.clip(lum(roaring) - lum(cold), 0, 1) * (cold[..., 3] > 0.5)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     under = sm(CY + 4, CY + 14, yy) * (1 - sm(CY + 78, CY + 92, yy)) * (np.abs(xx - CX) < A + 4)
-    return blur(sm(0.14, 0.3, light) * under, 0.8)
+    return blur(sm(0.11, 0.24, light) * under, 0.8)
 
 
 def logs(path):
