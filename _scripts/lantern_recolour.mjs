@@ -210,12 +210,12 @@ export function inkyFrame(data, w, h, { hue, sat }, cold) {
  * turned pale left the fire's hot middle its own yellow (too pale to count as fire) and the
  * whole flame one flat cream. Here the middle counts, and the painted fire's heat is read as
  * in inkyFrame: its hottest parts pure white, its cooler body and edges a touch dimmer
- * (`depth`) and warmer (`hue`, `tint`), so the flame keeps its shapes. The fire's orange
+ * (`depth`) and warmer (`hue`, `tint`; `cream`: the warmth its hottest parts keep), so the flame keeps its shapes. The fire's orange
  * light on the brazier (what differs from the cold one, and isn't flame) loses part of its
  * colour (`metal`: how much), so it suits a white fire without turning the brazier grey
  * (owner: silver all over "looks dull and grey").
  */
-export function whiteFrame(data, w, h, cold, { hue = 36, tint = 0.1, depth = 0.14, metal = 0.5 } = {}) {
+export function whiteFrame(data, w, h, cold, { hue = 36, tint = 0.1, depth = 0.14, metal = 0.5, cream = 0 } = {}) {
   const mask = flameMask(data, w, h, true);
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
@@ -225,7 +225,7 @@ export function whiteFrame(data, w, h, cold, { hue = 36, tint = 0.1, depth = 0.1
     const heat = v * (1 - 0.45 * s);
     // (`depth`: how far the cooler parts dim; much of it and the flame reads as silver, not white)
     const core = smooth(0.35, 0.75, heat);
-    const c = rgb(hue, tint * (1 - core), Math.min(1, v * (1.04 - depth * (1 - core))));
+    const c = rgb(hue, cream + (tint - cream) * (1 - core), Math.min(1, v * (1.04 - depth * (1 - core))));
     // The warm light on metal and stone: its colour taken out where the cold brazier differs
     let lit = 0;
     if (cold && k < 0.99 && (ph <= 62 || ph >= 340) && s > 0.12) {
