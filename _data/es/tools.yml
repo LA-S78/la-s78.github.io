@@ -2054,40 +2054,41 @@ lantern_access:
   confirm_none: Sin roles y con "Todos en WLO" desactivado, solo los Stewards pueden jugar en el sitio web. ¿Guardar de todos modos?
   note: Alguien a quien se le asigne uno de estos roles en Discord debe iniciar sesión de nuevo en el sitio web antes de poder jugar. Quitar un rol también surte efecto en su próximo inicio de sesión.
 lantern_engage:
-  title: Compromiso con el farol
+  title: Participación en el Farol
   loading: Cargando…
-  failed: 'No se pudieron cargar las cifras de compromiso: {error}'
-  help: Lo que hacen los jugadores en Mantén el farol encendido, en el sitio web, en la actividad de Discord y en Discord mismo. Contado desde que se añadió este rastreador y guardado durante {days} días.
+  failed: 'Las cifras de participación no pudieron cargarse: {error}'
+  help: Lo que hacen los jugadores en Mantener el Farol Encendido, en el sitio web, en la Actividad de Discord y en el propio Discord. Contado desde que se añadió este rastreador y conservado durante {days} días.
   range: Periodo
   range_days: Últimos {n} días
   reload: Actualizar
   state_on: 'Contando: lo que hacen los jugadores se está contando ahora.'
   state_off: 'Pausado: no se está contando nada. Lo que se contó antes permanece aquí.'
   pause: Pausar
-  resume: Reanudar el conteo
-  push_on: 'Actualizaciones en vivo: encendidas. Las páginas ven los stokes y las pegatinas en el momento en que ocurren.'
-  push_off: 'Actualizaciones en vivo: apagadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven las pegatinas con retraso.'
+  resume: Reanudar conteo
+  push_on: 'Actualizaciones en vivo: encendidas. Las páginas ven los stokes y stickers a medida que ocurren.'
+  push_off: 'Actualizaciones en vivo: apagadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven los stickers tarde.'
   device_on: 'Alertas telefónicas: encendidas, con la clave …{key}. {n} dispositivos registrados.'
   device_off: 'Alertas telefónicas: apagadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Sitio → Creador de claves).'
-  hold_off: 'Sincronización de pegatinas: apagada. Una pegatina aparece en el sitio web tan pronto como cae, un poco antes de que Discord la tenga.'
+  hold_wait_200: 'Tiempo del sticker: encendido. Un sticker aparece en el sitio web unos 0.2 segundos después de que Discord lo tiene, porque Discord tarda un momento en mostrarlo a sus jugadores.'
+  hold_off: 'Tiempo del sticker: apagado. Un sticker aparece en el sitio web tan pronto como cae, un poco antes de que Discord lo tenga.'
   hold_turn_off: Apagar
   hold_turn_on: Encender
-  push_key: 'Clave en uso: {name} (su nombre en el panel de control de Ably, bajo Claves API). Si Ably la rechaza, los registros de Vercel dicen por qué después de "Push (" .'
-  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual una clave Ably nunca tiene: péguela en Vercel nuevamente.'
-  players_all: Jugadores diferentes, últimos {n} días
+  push_key: 'Clave en uso: {name} (su nombre en el panel de Ably, bajo Claves API). Si Ably la rechaza, los registros de Vercel dirán por qué después de "Push (" .'
+  push_key_odd: 'Su secreto contiene comillas o espacios, lo cual una clave de Ably nunca tiene: pégala de nuevo en Vercel.'
+  players_all: Jugadores distintos, últimos {n} días
   via_web: Sitio web
   via_activity: Actividad
   via_discord: Discord
   actions_title: Lo que hicieron los jugadores
   col_action: Acción
-  event_open: Abrieron la página
+  event_open: Página abierta
   event_stoke: Stokes
-  event_claim: Pegatinas reclamadas
-  event_late: Reclamar presionado demasiado tarde
-  event_claim_time: Tiempo promedio de reclamación
+  event_claim: Stickers reclamados
+  event_late: Reclamo presionado demasiado tarde
+  event_claim_time: Tiempo promedio de reclamo
   event_catch: Chispas atrapadas
   event_album: Álbum o perfil abierto
-  event_reroll: Rerolls
+  event_reroll: Relanzamientos
   event_burn: Quemas
   event_merge: Fusiones
   event_alt: Arte alternativo
@@ -2100,32 +2101,33 @@ lantern_engage:
   event_event: Eventos ayudados (escudos, búsquedas)
   seconds: "{n} s"
   minutes: "{n} min"
-  busiest: 'Horas más concurridas (UTC): {hours}'
-  busiest_none: Nada contado aún.
+  busiest: 'Horas con más actividad (UTC): {hours}'
+  busiest_none: Aún no se ha contado nada.
   days_title: Jugadores cada día
-  drops_title: Registro de sincronización de pegatinas
-  drops_help: 'Las últimas 50 pegatinas que cayeron mientras el conteo estaba activo (guardadas 7 días), para ajustar la sincronización de pegatinas: cuánto tardó Discord en mostrar cada una, cuándo se enteró el sitio web y dónde se reclamó. Los tiempos son después de que cayó la pegatina.'
-  drops_none: No hay pegatinas registradas aún. Las pegatinas solo se registran mientras el conteo está activo.
-  drops_sum_on_half: 'Sincronización activada, sitio web avisado 0.5 s después de Discord: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_on_1s: 'Sincronización activada, sitio web avisado 1 s después de Discord: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_on: 'Sincronización activada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
-  drops_sum_off: 'Sincronización desactivada: {n} pegatinas. Reclamadas en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_title: Registro de tiempo de sticker
+  drops_help: 'Los últimos 50 stickers que cayeron mientras el conteo estaba activo (conservados 7 días), para ajustar el tiempo del sticker: cuánto tardó Discord en mostrar cada uno, cuándo se enteró el sitio web y dónde fue reclamado. Los tiempos son después de que cayó el sticker.'
+  drops_none: Aún no hay stickers registrados. Los stickers solo se registran mientras el conteo está encendido.
+  drops_sum_on_200: 'Tiempo encendido, el sitio web avisó 0.2 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_sum_on_half: 'Tiempo encendido, el sitio web avisó 0.5 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_sum_on_1s: 'Tiempo encendido, el sitio web avisó 1 s después de Discord: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_sum_on: 'Tiempo encendido: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
+  drops_sum_off: 'Tiempo apagado: {n} stickers. Reclamados en el sitio web {web}, en la Actividad {activity}, en Discord {discord}. Discord tardó {edit} en promedio.'
   col_fell: Cayó (UTC)
   col_from: Desde
-  col_timing: Sincronización
+  col_timing: Tiempo
   col_edit: Discord actualizado
   col_told: Sitio web avisado
   col_won: Reclamado en
   col_late: Demasiado tarde
-  from_wild: Caída libre
+  from_wild: Drop salvaje
   timing_on: Encendido
   timing_off: Apagado
-  edit_failed: Fallido
+  edit_failed: Falló
   won_none: No reclamado
   ms: "{n} ms"
   col_day: Día (UTC)
   col_players: Jugadores
-  note: 'Los recuentos de jugadores son estimaciones de cuántas personas diferentes jugaron: no se guardan identificaciones ni nombres, solo recuentos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las comprobaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda de la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
+  note: 'Los conteos de jugadores son estimaciones de cuántas personas distintas jugaron: no se guardan identificaciones ni nombres, solo conteos. Un jugador que usa dos lugares cuenta una vez en "Jugadores" y una vez en cada lugar. Las verificaciones automáticas de la página no se cuentan, solo lo que hacen los jugadores; el álbum y la tienda en la página siempre están en pantalla, por lo que solo se cuentan en Discord.'
 usage_card:
   title: Uso del plan gratuito
   loading: Cargando…
