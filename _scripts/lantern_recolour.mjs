@@ -302,7 +302,12 @@ export function whiteCover(data, w, h, { hue = 36, tint = 0.13, lift = 0.55 } = 
     const among = warm ? smooth(0.25, 0.6, near[i]) * smooth(0.3, 0.5, s) * 0.85 : 0;
     // On the pages: the fire's glow (brighter and more coloured than parchment)
     // (and its yellow specks: hue past the warm range)
-    const glow = warm || ph <= 90 ? smooth(0.24, 0.38, s) * smooth(0.6, 0.8, v) : 0;
+    const glow =
+      ph > 50 && ph <= 90
+        ? smooth(0.1, 0.18, s) * smooth(0.6, 0.8, v)
+        : warm
+          ? smooth(0.24, 0.38, s) * smooth(0.6, 0.8, v)
+          : 0;
     const g = rgb(hue, Math.min(s, 0.14), v);
     const t = Math.max(among, glow);
     for (let j = 0; j < 3; j++)
