@@ -616,7 +616,13 @@ function spreadNames() {
     l.style.bottom = `${(b.y / H) * 100}%`;
   }
 }
-window.addEventListener('resize', spreadNames);
+// Again whenever the scene's size settles or changes: at the first draw the page may still be
+// hidden or its font not yet loaded, so the names' sizes were wrong until the next stoke
+// (owner, 2026-12-23), and on a resize or a turned phone
+if ('ResizeObserver' in window && $('ln-names'))
+  new ResizeObserver(spreadNames).observe($('ln-names'));
+else window.addEventListener('resize', spreadNames);
+document.fonts?.ready.then(spreadNames);
 function drawCrowd() {
   const box = $('ln-crowd');
   if (!box) return;
