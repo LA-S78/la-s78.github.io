@@ -866,7 +866,7 @@ function drawTrader() {
  * and under it one line for the swatch that's picked (its picture, name and its one button).
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
-const picked = { flame: null, look: null };
+const picked = { flame: null, look: null, flameLook: '' };
 const swatch = (row, key, { worn, pick, owned, cost, cls = '' }, inner) =>
   `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
     <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
@@ -925,6 +925,7 @@ function drawFlames() {
   const isBlack = id === 'black';
   const colour = isBlack ? fl.worn : id;
   const look = isBlack || dark?.on ? `${colour || 'gold'}-black` : colour;
+  picked.flameLook = look || '';
   const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
   let action;
   let note = '';
@@ -961,13 +962,16 @@ function drawLooks() {
   app.dataset.lnCover = looks?.cover?.worn || '';
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
   // (black over blue, green or violet: a black ring and book edged in it; else the black ones)
-  const look = d.flames?.look || '';
-  const flame = !isDark(look)
-    ? look
-    : ['blue-black', 'green-black', 'violet-black'].includes(look)
+  const lookFlame = (look) =>
+    !isDark(look)
       ? look
-      : 'black';
-  app.dataset.lnLookFlame = flame;
+      : ['blue-black', 'green-black', 'violet-black'].includes(look)
+        ? look
+        : 'black';
+  app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
+  // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
+  // can be seen together before either is bought (owner, 2026-12-23)
+  const flame = lookFlame(d.flames ? picked.flameLook : '');
   $('ln-looks-part').hidden = !looks;
   if (!looks) return;
   const coins = d.me.coins || 0;
@@ -3023,7 +3027,8 @@ function start() {
     const sw = e.target.closest('.ln-swatch');
     if (sw) {
       picked[sw.dataset.pick] = sw.dataset.key;
-      return sw.dataset.pick === 'flame' ? drawFlames() : drawLooks();
+      if (sw.dataset.pick === 'flame') drawFlames();
+      return drawLooks();
     }
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
