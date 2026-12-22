@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Actualizaciones en vivo: apagadas. No hay una clave Ably utilizable (ABLY_API_KEY en Vercel), por lo que las páginas solo verifican cada 30 segundos y ven los stickers con retraso.'
   device_on: 'Alertas telefónicas: encendidas, con la clave ...{key}. {n} dispositivos registrados.'
   device_off: 'Alertas telefónicas: apagadas. VAPID_PUBLIC_KEY y VAPID_PRIVATE_KEY no están configuradas en Vercel (pestaña Site → Key maker).'
-  hold_wait: 'Sincronización de stickers: encendida. Un sticker aparece en el sitio web aproximadamente 1 s después de que Discord lo tiene, porque Discord tarda aproximadamente eso en mostrarlo a sus jugadores.'
   hold_off: 'Sincronización de stickers: apagada. Un sticker aparece en el sitio web tan pronto como cae, un poco antes de que Discord lo tenga.'
   hold_turn_off: Apagar
   hold_turn_on: Encender

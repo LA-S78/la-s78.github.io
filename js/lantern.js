@@ -61,7 +61,7 @@ const THEMES = ['classic', 'christmas', 'newyear'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
 // colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
 // Black burns over a colour (2026-12-22): the looks named <colour>-black
-const COLOUR_IDS = ['blue', 'green', 'violet', 'white'];
+const COLOUR_IDS = ['red', 'blue', 'green', 'violet', 'white'];
 const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
 const isDark = (look) => String(look || '').endsWith('-black');
 const brazierSrc = (theme, st, flame = '') =>
@@ -69,6 +69,7 @@ const brazierSrc = (theme, st, flame = '') =>
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
+  red: ['#fee2e2', '#f87171', '#b91c1c'],
   blue: ['#e0f2fe', '#38bdf8', '#0369a1'],
   green: ['#dcfce7', '#4ade80', '#15803d'],
   violet: ['#f3e8ff', '#c084fc', '#7e22ce'],
@@ -1039,11 +1040,11 @@ function drawLooks() {
   app.dataset.lnFrame = looks?.frame?.worn || '';
   app.dataset.lnCover = looks?.cover?.worn || '';
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
-  // (black over blue, green or violet: a black ring and book edged in it; else the black ones)
+  // (black over red, blue, green or violet: a black ring and book edged in it; else the black ones)
   const lookFlame = (look) =>
     !isDark(look)
       ? look
-      : ['blue-black', 'green-black', 'violet-black'].includes(look)
+      : ['red-black', 'blue-black', 'green-black', 'violet-black'].includes(look)
         ? look
         : 'black';
   app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');

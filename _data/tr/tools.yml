@@ -2069,7 +2069,6 @@ lantern_engage:
   push_off: 'Canlı güncellemeler: kapalı. Kullanılabilir bir Ably anahtarı yok (Vercel''de ABLY_API_KEY), bu yüzden sayfalar sadece 30 saniyede bir kontrol eder ve çıkartmaları geç görür.'
   device_on: 'Telefon uyarıları: açık, anahtar …{key} ile. {n} cihaz kayıtlı.'
   device_off: 'Telefon uyarıları: kapalı. VAPID_PUBLIC_KEY ve VAPID_PRIVATE_KEY Vercel''de ayarlanmamış (Site sekmesi → Key maker).'
-  hold_wait: 'Çıkartma zamanlaması: açık. Bir çıkartma, Discord''un onu oyunculara göstermesi yaklaşık 1 saniye sürdüğü için web sitesinde Discord''dan 1 saniye sonra görünür.'
   hold_off: 'Çıkartma zamanlaması: kapalı. Bir çıkartma, Discord''a düşmeden hemen önce web sitesinde görünür.'
   hold_turn_off: Kapat
   hold_turn_on: Aç

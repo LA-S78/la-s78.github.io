@@ -695,6 +695,7 @@ bot_lantern:
   trader_reached: "🎉 The goal is reached! Everyone's drop chance is {pct}% higher until {when}."
   favour_on: "🎁 The trader's favour: drop chance +{pct}% until {when}."
   flame_gold: "Gold"
+  flame_red: "Red"
   flame_blue: "Blue"
   flame_green: "Green"
   flame_violet: "Violet"

@@ -97,8 +97,8 @@ const looks = [
   GOLD,
   ...LOOKS.map((f) => ({
     ...f,
-    // Black's own light (over gold and white) is a faint silver
-    glow: f.sat < 0.1 ? [150, 160, 185] : hex(f.ember[1]),
+    // Black's own light (over gold) is a faint silver; over white, white
+    glow: f.id === 'gold-black' ? [150, 160, 185] : hex(f.ember[1]),
   })),
 ].filter((f) => !only.length || only.includes(f.id || 'gold'));
 const dirOf = (f, theme) => `${ROOT}${f.id ? `flames/${f.id}/` : ''}${theme}`;
@@ -110,7 +110,7 @@ const save = (file, buf) => {
 
 for (const f of looks) {
   // 1. Braziers (gold's are the painted ones; black's over a colour, lantern_black.py's)
-  if (f.id && (!f.dark || f.id === 'white-black')) {
+  if (f.id && !f.dark) {
     for (const theme of THEMES) {
       const cold = (await frames(`${ROOT}${theme}brazier-cold.webp`)).list[0];
       for (const st of STATES) {

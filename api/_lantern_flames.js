@@ -12,9 +12,9 @@
 //
 // Black is not a colour of its own but burns over one (owner, 2026-12-22: "a modifier, rather
 // than a base colour"): a player who owns it switches it on and off, whatever colour they
-// wear. Over gold it is the plain black flame; over blue, green or violet a black flame lit in
-// that colour (Gemini's painted flame, _scripts/lantern_black.py); over white the first black
-// flame (white-edged, made from the painted fire). What the beacon shows is a "look": a
+// wear. Over gold it is the plain black flame, its light a faint silver; over a colour a black
+// flame lit in that colour, white's a bright white (Gemini's painted flame,
+// _scripts/lantern_black.py; white's was the first black flame until 2026-12-23). What the beacon shows is a "look": a
 // colour, or '<colour>-black' ('gold-black': plain black; new names, so no picture kept by a
 // browser or by Discord under the first black's address is shown for them).
 //
@@ -29,6 +29,16 @@ import { BUY_COSMETIC } from './_lantern_shop.js';
 
 /** The colours for coins, cheapest first (hue: where the flame's orange turns to). */
 export const FLAMES = [
+  {
+    // Red (owner, 2026-12-23): a deep crimson, well away from gold's orange
+    id: 'red',
+    cost: 150,
+    hue: 355,
+    sat: 1,
+    rich: 0.65, // (_scripts/lantern_recolour.mjs: its pale heart deepened, so it isn't pink)
+    emoji: '❤️',
+    ember: ['#fee2e2', '#f87171', '#b91c1c'],
+  },
   {
     id: 'blue',
     cost: 150,
@@ -83,14 +93,14 @@ export const darkLook = (colour) => `${colour || 'gold'}-${DARK}`;
  * after them (images/lantern/flames/<look>/).
  */
 export const LOOKS = [
-  ...COLOURS.map((f) => ({ id: f.id, hue: f.hue, sat: f.sat, ember: f.ember })),
+  ...COLOURS.map((f) => ({ id: f.id, hue: f.hue, sat: f.sat, rich: f.rich || 0, ember: f.ember })),
   ...[FLAMES.find((f) => f.id === DARK), ...COLOURS].map((f) => ({
     id: darkLook(f.id === DARK ? '' : f.id),
     dark: true,
-    // Over white (and gold) the light is black's own faint silver
-    hue: f.id === 'white' ? 220 : f.hue,
-    sat: f.id === 'white' ? 0.08 : f.sat,
-    ember: f.id === DARK || f.id === 'white' ? f.ember : [f.ember[0], f.ember[1], '#0b0b0f'],
+    // (over gold the light is black's own faint silver; over white a bright white)
+    hue: f.hue,
+    sat: f.sat,
+    ember: f.id === DARK ? f.ember : [f.ember[0], f.ember[1], '#0b0b0f'],
   })),
 ];
 export const FLAME_IDS = LOOKS.map((f) => f.id);

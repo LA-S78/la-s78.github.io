@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Keep the Lantern Lit: the black flame's braziers (owner, 2026-12-21/22). Black is worn over a
 # colour (api/_lantern_flames.js): over gold it is the plain black flame (silver-white light),
-# over blue, green or violet its light is that colour.
+# over red, blue, green or violet its light is that colour, over white a bright white.
 #
 # The flame is Gemini's painting (_art/lantern-black-flame/<state>.jpg: our brazier burning
 # black, on green, three strengths), drawn the "inky" way the owner chose from the previews:
@@ -12,9 +12,8 @@
 # on each theme's cold brazier.
 #
 # Writes images/lantern/flames/<look>/[<theme>/]brazier-<state>.webp for the looks gold-black,
-# blue-black, green-black and violet-black (white-black keeps the earlier black flame, made by
-# _scripts/lantern_flames.mjs's blackFrame before this). Then run
-#     node _scripts/lantern_flames.mjs gold-black blue-black green-black violet-black
+# red-black, blue-black, green-black, violet-black and white-black. Then run
+#     node _scripts/lantern_flames.mjs gold-black red-black blue-black green-black violet-black white-black
 # for their scene lights and Discord pictures.
 #
 # Run by hand (from the root; Pillow and numpy):  python3 -I _scripts/lantern_black.py [look …]
@@ -35,9 +34,13 @@ THEMES = ['', 'christmas/', 'newyear/']
 # Each look's light: hue, saturation, and how strongly it lights the brazier
 LOOKS = {
     'gold-black': (220, 0.06, 1.2),
+    'red-black': (352, 1.0, 2.3),
     'blue-black': (205, 1.0, 2.3),
     'green-black': (120, 0.9, 2.3),
     'violet-black': (280, 0.9, 2.3),
+    # White's: as the colours', bright and all but colourless (owner, 2026-12-23: "remade to
+    # match the other black flames"; it was the first black flame, lantern_flames.mjs's)
+    'white-black': (30, 0.05, 2.0),
 }
 INNER = 0.6                          # how much of the tongues' edges shows inside (0: none)
 
