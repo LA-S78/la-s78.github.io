@@ -1783,15 +1783,16 @@
    picture's (FIGURES, SCENE_FEET in api/_lantern_eventpic.js) */
 .ln-app[data-ln-theme='christmas'] .ln-thief,
 .ln-app[data-ln-theme='newyear'] .ln-thief {
-  left: 11%;
+  left: 12%;
   bottom: 13%;
-  width: 26%;
+  /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
+  width: 24%;
 }
 .ln-app[data-ln-theme='christmas'] .ln-caravan,
 .ln-app[data-ln-theme='newyear'] .ln-caravan {
-  left: 3%;
+  left: 4.5%;
   bottom: 13%;
-  width: 35%;
+  width: 32%;
 }
 /* Who's been at the fire lately (owner, 2026-12-23; js/lantern.js drawCrowd): townsfolk on the
    scene's floor, behind the brazier and the scene's front objects. Only in a scene. */

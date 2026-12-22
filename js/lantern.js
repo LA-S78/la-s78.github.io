@@ -563,12 +563,12 @@ const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
  * keeps their place while they stay; a newcomer takes a free one.
  */
 const SPOTS = [
-  [0.78, 0.75],
-  [0.22, 0.75],
-  [0.89, 0.83],
-  [0.11, 0.83],
-  [0.72, 0.91],
-  [0.28, 0.91],
+  [0.8, 0.8],
+  [0.2, 0.8],
+  [0.91, 0.86],
+  [0.09, 0.86],
+  [0.71, 0.92],
+  [0.29, 0.92],
 ];
 // Each picture's height of the tallest's 300 (_scripts/lantern_villagers.py), 1 to 8
 const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274];
@@ -601,7 +601,8 @@ function drawCrowd() {
     el.style.left = `${x * 100}%`;
     el.style.bottom = `${(1 - y) * 100}%`;
     // Nearer ones a little bigger, and in front
-    el.style.height = `${25 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[c.fig - 1] / 300)}%`;
+    // (the size of an event's thief or trader: owner, 2026-12-23; neighbours overlap a little)
+    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[c.fig - 1] / 300)}%`;
     el.style.zIndex = String(Math.round(y * 100));
     const img = document.createElement('img');
     img.src = `/images/lantern/villagers/${c.fig}.webp`;
