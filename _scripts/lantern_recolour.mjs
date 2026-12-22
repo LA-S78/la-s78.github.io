@@ -238,6 +238,18 @@ export function whiteFrame(
       const cs = hsv(cold[i * 4], cold[i * 4 + 1], cold[i * 4 + 2])[1];
       if (cold[i * 4 + 3] < 48 || cs < 0.2) k = Math.max(k, smooth(0.08, 0.25, s));
     }
+    // The fire's brightest point leans yellow-green (hue just past 62°, flameness' limit),
+    // so it was left as painted: a tiny yellow core (owner, 2026-12-23). Anything bright and
+    // yellow that the cold brazier doesn't have is fire
+    if (cold && k < 1 && ph > 40 && ph <= 85 && v > 0.7 && s > 0.1) {
+      const d =
+        Math.hypot(
+          data[i * 4] - cold[i * 4],
+          data[i * 4 + 1] - cold[i * 4 + 1],
+          data[i * 4 + 2] - cold[i * 4 + 2],
+        ) / 255;
+      k = Math.max(k, smooth(0.2, 0.4, d));
+    }
     const heat = v * (1 - 0.45 * s);
     // (`depth`: how far the cooler parts dim; much of it and the flame reads as silver, not white)
     const core = smooth(0.35, 0.75, heat);
