@@ -1161,6 +1161,11 @@
   display: none;
 }
 
+/* Alt art for a sticker in the game: its own details show locked, the rest is hidden */
+.sn-form.is-alt .sn-alt-hide {
+  display: none;
+}
+
 .sn-editing {
   display: flex;
   flex-wrap: wrap;

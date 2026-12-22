@@ -615,6 +615,14 @@ file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_sti
 as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
 is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
 "Tool-made" badge, and the **Tool-made** filter lists them for a second look.
+**Alt art for a sticker already in the game:** on **Sticker art**, press **Alt art** under its name
+(shown for stickers that have none). The Sticker editor opens with the sticker's name, id, who
+it is, rank and rarity filled in and locked, since alt art shares them. Pick the alt's raw
+picture, check the previews as for a new sticker, and press **Send the alt art for approval**
+(**Cancel the alt art** to stop). It waits in the list like the rest; once approved it goes in
+with the next update from the same **Download approved** file (`add_stickers.py` writes
+`images/lantern/stickers/alt/<id>.webp`, its raw to `raw/alt/`, and marks the sticker
+`alt: true`). Players then unlock it in the game as they do Spartan's.
 **Editing a sticker already in the game:** on **Sticker art**, press **Edit** under its name. The
 Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the
 background away and outline it as for a new one, check the previews and press **Send the new
