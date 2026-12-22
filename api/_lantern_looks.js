@@ -27,6 +27,15 @@ export const LOOK_KINDS = Object.keys(LOOKS);
 export const lookOf = (kind, id) =>
   (LOOKS[kind] || []).some((x) => x.id === String(id || '')) ? String(id) : '';
 
+/** The looks (black over a colour) with frames and covers of their own, edged in the colour. */
+export const DARK_LOOKS = ['blue-black', 'green-black', 'violet-black'];
+// The frames and covers come in each colour, in black (over gold and white: a silver edge) and
+// in black over blue, green and violet (owner, 2026-12-22)
+const lookFlame = (flame) =>
+  flameOf(flame).endsWith('black') && !DARK_LOOKS.includes(flameOf(flame))
+    ? 'black'
+    : flameOf(flame);
+
 /**
  * The picture of a look ('' : none, the plain one), in a flame colour (owner, 2026-12-18: "the
  * ring and the book should follow the flame"; '' : gold, as painted). The colours are made by
@@ -34,7 +43,7 @@ export const lookOf = (kind, id) =>
  */
 export const lookPicture = (kind, id, flame = '') =>
   lookOf(kind, id)
-    ? `/images/lantern/looks/${flameOf(flame) ? `${flameOf(flame)}/` : ''}${kind}-${lookOf(kind, id)}.webp`
+    ? `/images/lantern/looks/${lookFlame(flame) ? `${lookFlame(flame)}/` : ''}${kind}-${lookOf(kind, id)}.webp`
     : '';
 
 /** A kind's looks for a player (the plain one first, always theirs), and the one worn. */
@@ -52,7 +61,7 @@ export function lookList(p, kind) {
 export const wornLook = (p, kind) => lookList(p, kind).worn;
 
 /** The picture of the look a player shows, in the flame they burn in ('' : none). */
-export const wornPicture = (p, kind) => lookPicture(kind, wornLook(p, kind), flameList(p).worn);
+export const wornPicture = (p, kind) => lookPicture(kind, wornLook(p, kind), flameList(p).look);
 
 /**
  * A player chooses a look ('' = the plain one), buying it first if they haven't. Returns

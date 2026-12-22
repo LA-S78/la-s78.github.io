@@ -1723,11 +1723,14 @@ const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
 
 /** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
 function flamesPart(player, coins) {
-  const { list, worn } = flameList(player);
+  const { list, worn, dark } = flameList(player);
   const lines = [
     say('bot_lantern.shop_flames_help'),
     '',
-    say('bot_lantern.shop_flames_worn', { emoji: flameEmoji(worn), name: flameName(worn) }),
+    say(dark.on ? 'bot_lantern.shop_flames_worn_dark' : 'bot_lantern.shop_flames_worn', {
+      emoji: flameEmoji(worn),
+      name: flameName(worn),
+    }),
     '',
     ...list.map((f) =>
       f.id
@@ -1739,6 +1742,8 @@ function flamesPart(player, coins) {
           })
         : say('bot_lantern.shop_flame_gold_line'),
     ),
+    // Black isn't a colour: it burns over the one worn, switched on and off
+    say('bot_lantern.shop_flame_dark_line', { mark: dark.owned ? '✅' : '▫️', cost: dark.cost }),
   ];
   const options = list
     .filter((f) => f.id !== worn && (f.owned || f.cost <= coins))
@@ -1750,6 +1755,19 @@ function flamesPart(player, coins) {
       value: f.id || 'gold',
       emoji: { name: flameEmoji(f.id) },
     }));
+  if (dark.owned || dark.cost <= coins)
+    options.push({
+      label: say(
+        dark.on
+          ? 'bot_lantern.shop_dark_off_opt'
+          : dark.owned
+            ? 'bot_lantern.shop_dark_on_opt'
+            : 'bot_lantern.shop_dark_buy_opt',
+      ).slice(0, 100),
+      ...(dark.owned ? {} : { description: `${dark.cost} 🪙` }),
+      value: 'black',
+      emoji: { name: flameEmoji('black') },
+    });
   return { text: lines.join('\n'), options };
 }
 
@@ -1889,6 +1907,15 @@ async function doFlame(ctx, { uid }) {
   if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
   if (out.bought) await count(uid, 'buy');
   const named = { emoji: flameEmoji(id), name: flameName(id) };
+  // Black: switched on over their colour (bought first, perhaps) or off
+  if (out.dark !== undefined)
+    return updateShop(
+      ctx,
+      uid,
+      out.bought
+        ? say('bot_lantern.shop_dark_bought', { coins: out.coins })
+        : say(out.dark ? 'bot_lantern.shop_dark_on' : 'bot_lantern.shop_dark_off'),
+    );
   return updateShop(
     ctx,
     uid,

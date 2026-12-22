@@ -23,7 +23,7 @@ import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 
-export const VERSION = 'v2';
+export const VERSION = 'v3';
 export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp'];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
 const FIGURES = {

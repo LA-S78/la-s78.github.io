@@ -129,8 +129,11 @@ export const RIM = [236, 240, 255];
 export const INK = [6, 6, 9];
 export const HAZE = 0.45;
 
-/** One frame in black: the flame's light turned round, a white outline where it meets the air. */
-export function blackFrame(data, w, h, cold) {
+/**
+ * One frame in black: the flame's light turned round, a white outline where it meets the air
+ * (`rim`: the outline's colour, for black over a flame colour).
+ */
+export function blackFrame(data, w, h, cold, rim = RIM) {
   const mask = flameMask(data, w, h, true);
   // Near the flame's outline (a band a few pixels wide)
   const inner = blur2(mask, w, h, 4);
@@ -155,7 +158,7 @@ export function blackFrame(data, w, h, cold) {
     // Dim smoky streaks inside
     const smoke = 0.16 * (1 - smooth(0.7, 1, v));
     for (let j = 0; j < 3; j++) {
-      const f = mix(INK[j] + RIM[j] * smoke, RIM[j], glow);
+      const f = mix(INK[j] + rim[j] * smoke, rim[j], glow);
       out[i * 4 + j] = Math.max(0, Math.min(255, Math.round(mix(data[i * 4 + j], f, k))));
     }
   }
@@ -168,6 +171,35 @@ export function blackFrame(data, w, h, cold) {
     const na = a + add;
     for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round((out[i * 4 + j] * a + 8 * add) / na);
     out[i * 4 + 3] = Math.round(na * 255);
+  }
+  return out;
+}
+
+/**
+ * One frame in black lit in a colour, as the brazier's black flames over a colour are (owner,
+ * 2026-12-22: "bright colours mixed with inky black", and still a flame, not spilled ink).
+ * The painted fire keeps its own shapes: its brightness is read as heat, so its dim outer
+ * flame turns black, its tongues the colour, and its hottest licks pale. Only what the colours
+ * change (hueFrame's mask) is touched, so metal and parchment stay as painted.
+ */
+export function inkyFrame(data, w, h, { hue, sat }, cold) {
+  const mask = flameMask(data, w, h, false);
+  const out = Buffer.from(data);
+  const bright = rgb(hue, Math.min(1, sat * 0.95), 1);
+  const pale = rgb(hue, sat * 0.3, 1);
+  for (let i = 0; i < w * h; i++) {
+    const k = amount(mask, data, cold, i);
+    if (k <= 0.01) continue;
+    const [, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+    // Heat: bright and yellow-white is hottest; deep orange and red, the flame's dim body
+    const heat = v * (1 - 0.35 * s);
+    const lit = smooth(0.5, 0.74, heat);
+    const hot = smooth(0.74, 0.92, heat);
+    for (let j = 0; j < 3; j++) {
+      const ink = INK[j] + bright[j] * 0.16 * v;
+      const f = mix(mix(ink, bright[j], lit), pale[j], hot * 0.75);
+      out[i * 4 + j] = Math.max(0, Math.min(255, Math.round(mix(data[i * 4 + j], f, k))));
+    }
   }
   return out;
 }

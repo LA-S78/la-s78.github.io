@@ -563,7 +563,10 @@ time: **Album**, **Profile**, **Shop** (the Hearth and the Ember Market), **Trad
 the Wandering Trader is there), **Style** (flame colours and titles) and **Fire** (the fire's
 numbers, the Theme menu and, on the test site, the Test panel). The tab chosen is remembered on
 that device. In the album, **Duplicates** shows only the stickers with a spare copy to reroll
-or burn.
+or burn. Black is not a flame colour but burns over the one worn: its card under the
+colours (and its option in Discord's Style menu) turns it on and off. To remake its pictures:
+`python3 -I _scripts/lantern_black.py`, then `node _scripts/lantern_flames.mjs gold-black
+blue-black green-black violet-black`.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
 Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The

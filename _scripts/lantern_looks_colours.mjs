@@ -5,14 +5,26 @@
 // recolouring (_scripts/lantern_recolour.mjs), written to images/lantern/looks/<colour>/ with
 // the same name. A black frame is drawn its own way (blackRing): the brazier's black, with
 // its outline found where the picture turns see-through and a dark haze round it, gave the
-// ring a grey cloud and banded edges on the pale card (owner, 2026-12-19).
+// ring a grey cloud and banded edges on the pale card (owner, 2026-12-19). Black burns over a
+// colour (owner, 2026-12-22): over blue, green and violet the black ones are made again with
+// their fire inky black and bright in that colour (inkyFrame; looks/<colour>-black/); over gold and white, looks/black/.
 //
 // Run by hand after changing a frame or cover picture, or a colour (from the root):
 //     node _scripts/lantern_looks_colours.mjs [colour …]
 import { mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { FLAMES } from '../api/_lantern_flames.js';
-import { INK, RIM, blackFrame, hueFrame, mix, smooth } from './lantern_recolour.mjs';
+import { DARK_LOOKS } from '../api/_lantern_looks.js';
+import {
+  INK,
+  RIM,
+  blackFrame,
+  hueFrame,
+  inkyFrame,
+  mix,
+  rgb,
+  smooth,
+} from './lantern_recolour.mjs';
 
 const ROOT = new URL('../images/lantern/looks/', import.meta.url).pathname;
 // Each frame's hole (its radius, a share of the picture's side; _scripts/lantern_frame.py)
@@ -32,7 +44,7 @@ const raw = (file) =>
  * where the fire is thick (dim streaks where it was dimmer), a silver edge where it thins out
  * and a faint silver glow beyond, never round the hole (a cut, not the fire's edge).
  */
-function blackRing(data, w, h, hole) {
+function blackRing(data, w, h, hole, edge = RIM) {
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
     const a = data[i * 4 + 3] / 255;
@@ -44,17 +56,19 @@ function blackRing(data, w, h, hole) {
     const glow = away * (1 - smooth(0.03, 0.2, a));
     const streak = 0.14 * (1 - smooth(0.55, 1, v)) * smooth(0.6, 0.9, a);
     const t = Math.min(1, Math.max(0.85 * rim, 0.9 * glow, streak));
-    for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(mix(INK[j], RIM[j], t));
+    for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(mix(INK[j], edge[j], t));
     out[i * 4 + 3] = Math.round(255 * a * (glow > 0.5 ? 0.7 : 1));
   }
   return out;
 }
 const turn = (f, data, w, h, file = '') =>
-  f.id !== 'black'
+  !f.rim
     ? hueFrame(data, w, h, f, null)
     : file.startsWith('frame-')
-      ? blackRing(data, w, h, HOLES[file] || 0)
-      : blackFrame(data, w, h, null);
+      ? blackRing(data, w, h, HOLES[file] || 0, f.rim)
+      : f.inky
+        ? inkyFrame(data, w, h, f.inky, null)
+        : blackFrame(data, w, h, null, f.rim);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
     .webp(opaque ? { quality: 82 } : { quality: 85, alphaQuality: 100 })
@@ -67,7 +81,16 @@ async function save(px, w, h, path, opaque) {
 const pieces = files.filter((x) => x.endsWith('-top.webp')).map((x) => x.slice(0, -9));
 const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 
-for (const f of FLAMES.filter((x) => !want.length || want.includes(x.id))) {
+// Every colour; black (a silver edge); and black over each colour with its own (the colour's
+// bright ember, a little paler)
+const all = [
+  ...FLAMES.map((f) => (f.id === 'black' ? { ...f, rim: RIM } : f)),
+  ...DARK_LOOKS.map((id) => {
+    const { hue, sat } = FLAMES.find((f) => `${f.id}-black` === id);
+    return { id, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
+  }),
+];
+for (const f of all.filter((x) => !want.length || want.includes(x.id))) {
   mkdirSync(ROOT + f.id, { recursive: true });
   for (const file of files.filter((x) => !inPieces(x))) {
     const { data, info } = await raw(file);

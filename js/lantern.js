@@ -59,8 +59,11 @@ const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
 const THEMES = ['classic', 'christmas', 'newyear'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
-// colour, from pictures made once (images/lantern/flames/<colour>/); gold is the painted one
-const FLAME_IDS = ['blue', 'green', 'violet', 'white', 'black'];
+// colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
+// Black burns over a colour (2026-12-22): the looks named <colour>-black
+const COLOUR_IDS = ['blue', 'green', 'violet', 'white'];
+const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
+const isDark = (look) => String(look || '').endsWith('-black');
 const brazierSrc = (theme, st, flame = '') =>
   `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
 // The embers' colours (bright, middle, dying) for each flame
@@ -72,6 +75,14 @@ const EMBERS = {
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
   // Black: white sparks over dark smoke (smoke() below)
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
+};
+// A look's embers: its colour's, or under black the colour's sparks dying to smoke's black
+const embersOf = (look) => {
+  if (!isDark(look)) return EMBERS[look || ''] || EMBERS[''];
+  const c = EMBERS[look.slice(0, -6)];
+  // (the colour's middle and deep shades: its palest is nearly white, and read as white
+  // sparks against the black flame)
+  return c && look !== 'white-black' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
 };
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -874,6 +885,25 @@ function drawFlames() {
       </li>`;
     })
     .join('');
+  // Black isn't a colour: it burns over the one worn, switched on and off
+  const dark = fl.dark;
+  if (dark) {
+    const [hot, warm, dim] = EMBERS.black;
+    const label = dark.on
+      ? esc(t('flame_dark_off'))
+      : dark.owned
+        ? esc(t('flame_dark_on'))
+        : coinsBtn(t('buy', { cost: dark.cost }));
+    const ok = (dark.owned || coins >= dark.cost) && !state.busy;
+    $('ln-flames').insertAdjacentHTML(
+      'beforeend',
+      `<li class="ln-flame ln-flame-dark${dark.on ? ' is-worn' : ''}">
+        <span class="ln-flame-name"><span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>${esc(t('flame_black'))}</span>
+        <span class="ln-title-how">${esc(t('flame_dark_note'))}</span>
+        <button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>
+      </li>`,
+    );
+  }
 }
 
 /**
@@ -887,7 +917,13 @@ function drawLooks() {
   app.dataset.lnFrame = looks?.frame?.worn || '';
   app.dataset.lnCover = looks?.cover?.worn || '';
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
-  const flame = d.flames?.worn || '';
+  // (black over blue, green or violet: a black ring and book edged in it; else the black ones)
+  const look = d.flames?.look || '';
+  const flame = !isDark(look)
+    ? look
+    : ['blue-black', 'green-black', 'violet-black'].includes(look)
+      ? look
+      : 'black';
   app.dataset.lnLookFlame = flame;
   $('ln-looks-part').hidden = !looks;
   if (!looks) return;
@@ -937,6 +973,12 @@ async function useFlame(btn) {
   if (out.result === 'poor')
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  if (out.dark !== undefined)
+    return say(
+      [t(out.bought ? 'flame_dark_bought' : out.dark ? 'flame_dark_now' : 'flame_dark_gone')],
+      'ok',
+      'ln-shop-toast',
+    );
   say([t(out.bought ? 'flame_bought' : 'flame_now', { name })], 'ok', 'ln-shop-toast');
 }
 
@@ -2735,9 +2777,10 @@ function runEmbers() {
     const w = cw;
     const h = ch;
     const scale = w / 300;
-    const black = $('ln-app').dataset.lnFlame === 'black';
+    const black = isDark($('ln-app').dataset.lnFlame);
     if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
-      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with white sparks
+      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
+      // its colour (white over gold and white)
       const smoke = black && Math.random() < 0.6;
       embers.parts.push({
         x: w * (0.38 + Math.random() * 0.24),
@@ -2756,7 +2799,7 @@ function runEmbers() {
       p.y += p.vy;
       p.life -= 0.012;
       ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
-      const [hot, warm, dim] = EMBERS[$('ln-app').dataset.lnFlame || ''] || EMBERS[''];
+      const [hot, warm, dim] = embersOf($('ln-app').dataset.lnFlame);
       ctx.fillStyle = p.smoke ? dim : p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
       ctx.beginPath();
       // Smoke spreads as it rises
