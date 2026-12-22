@@ -1879,28 +1879,33 @@ sticker_check:
   title: Sticker-Kunst
   loading: Sticker werden geladen…
   failed: 'Die Sticker konnten nicht geladen werden: {error}'
+  help_pictures: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen Bildern: raw (das Originalbild, von dem der Sticker erstellt wurde, wie es gesendet wurde), regular (das Bild, das die Spieler sehen), Shiny (das animierte) und Alt-Art, falls vorhanden. Vollständige Sticker haben die ersten drei. Tippe auf das raw- oder Shiny-Bild, um es zu öffnen. Tippe auf das reguläre Bild oder die Alt-Art, um sie im Sticker-Editor neu zu erstellen, oder auf das leere Alt-Feld, um eine Alt-Art hinzuzufügen.'
   filter: Anzeigen
   filter_all: Alle
   filter_complete: Vollständig
   filter_needs_raw: Raw fehlt
   filter_needs_shiny: Shiny fehlt
   filter_missing: Noch kein Bild
-  filter_tool: Tool-erstellt
-  tool_badge: Tool-erstellt
-  tool_hint_editor: 'Mit dem Sticker-Editor erstellt, nicht von Hand: ein Blick lohnt sich'
+  filter_tool: Mit Tool erstellt
+  tool_badge: Mit Tool erstellt
+  tool_hint_editor: 'Mit dem Sticker-Editor erstellt, nicht von Hand: eine Prüfung wert'
   edit: Bearbeiten
-  edit_hint: Diesen Sticker im Sticker-Editor aus seinem Raw-Bild neu erstellen
-  undo: Letzte Bearbeitung rückgängig machen
-  undo_hint: Das Bild vor der letzten Bearbeitung wiederherstellen (nachdem ein Steward zustimmt, mit dem nächsten Update)
-  alt_add: Alternative Kunst
-  alt_add_hint: Alternative Kunst für diesen Sticker im Sticker-Editor hinzufügen
+  edit_hint: Diesen Sticker mit seinem raw-Bild im Sticker-Editor neu erstellen
+  undo: Letzte Änderung rückgängig machen
+  undo_hint: Das Bild vor der letzten Änderung wiederherstellen (nach Genehmigung durch einen Steward, mit dem nächsten Update)
+  alt_add: Alt-Art
+  alt_add_hint: Alt-Art für diesen Sticker im Sticker-Editor hinzufügen
+  alt_edit: Alt bearbeiten
+  alt_edit_hint: Die Alt-Art dieses Stickers mit seinem raw-Bild neu erstellen oder durch eine neue ersetzen, im Sticker-Editor
   undo_sure: Erneut drücken zum Rückgängigmachen
   search: Einen Sticker finden
-  none: Keine passenden Sticker gefunden.
+  none: Keine Sticker gefunden.
   col_sticker: Sticker
   col_raw: Raw
-  col_regular: Regular
+  col_regular: Regulär
   col_shiny: Shiny
+  col_alt: Alt
+  no_alt: Keine Alt-Art
   col_state: Status
   missing_pic: Noch nicht erstellt
   broken_pic: Gelistet, aber die Datei ist nicht auf der Seite
@@ -1922,37 +1927,38 @@ sticker_check:
   no_shiny_ach: Kein Shiny für diesen Erfolg
 sticker_new:
   title_editor: Sticker-Editor
+  help_editor_pic: Erstelle einen neuen Sticker aus dem raw-Bild eines Spielers oder tippe auf das Bild eines Stickers unter Sticker-Kunst, um einen bereits existierenden zu überarbeiten. Wähle das Bild aus, prüfe die Vorschau, gib an, um wen es sich handelt, und sende es ab. Ein Steward genehmigt es, und genehmigte Sticker werden mit dem nächsten Site-Update hinzugefügt. Nur für Stewards sichtbar.
   raw: Raw-Bild (PNG, WebP oder JPEG)
-  preview_light: Im Album
+  preview_light: Auf dem Album
   preview_dark: Auf Dunkel
   remove_bg: Hintergrund entfernen
   tolerance: Wie viel von der Hintergrundfarbe entfernt werden soll
   outline: Weiße Umrandung hinzufügen
   made_size: 'Der Sticker: {w} × {h} px vor der Anpassung auf 480.'
-  solid_warning: 'Das Bild hat einen einfarbigen Hintergrund: Entferne ihn, sonst wird der Sticker quadratisch.'
-  empty: 'Vom Bild ist nichts mehr übrig: Entferne weniger vom Hintergrund.'
+  solid_warning: 'Das Bild hat einen vollfarbigen Hintergrund: Entferne ihn, sonst wird der Sticker quadratisch.'
+  empty: 'Vom Bild ist nichts übrig: weniger vom Hintergrund entfernen.'
   bad_type: Das ist kein Bildformat, das das Tool lesen kann (PNG, WebP oder JPEG).
   name: Name auf dem Sticker
-  id: Sticker-ID (Buchstaben und Ziffern; ändert sich nie)
-  kind: Wer ist es
+  id: Sticker-ID (Buchstaben und Zahlen; ändert sich nie)
+  kind: Wer es ist
   kind_member: Ein WLO-Spieler
-  kind_guest: Ein Gast aus einer anderen Allianz
+  kind_guest: Ein Gast von einer anderen Allianz
   kind_extra: Verschiedenes (kein Spieler)
-  kind_member_note: Rang und Seltenheit folgen dem Spieler im Spiel ab dem nächsten Tag; dies ist nur ein Startwert.
-  kind_guest_note: Ein Gast erhält eigene Albumseiten. Gib den Server nur an, wenn er von einem anderen Server stammt.
+  kind_member_note: Rang und Seltenheit folgen dem Spieler ab dem nächsten Tag im Spiel; dies ist nur ein Anfang.
+  kind_guest_note: Gäste erhalten ihre eigenen Albumseiten. Server nur angeben, falls sie von einem anderen Server kommen.
   kind_extra_note: 'Kein Spieler: Die Seltenheit bleibt die hier gewählte.'
   rank: Rang
   alliance: Allianz-Tag
-  server: Server (nur bei fremden)
+  server: Server (nur wenn abweichend)
   rarity: Seltenheit
-  player_either: Name im Spiel (exakt) oder die ID
+  player_either: Spielername (exakt) oder die ID
   pid_either: Spieler-ID (privat) oder der Name
-  pid_kept: 'Gespeichert: tippen zum Ändern'
-  by_id: Spieler anhand der ID gefunden
+  pid_kept: 'Gespeichert: zum Ändern tippen'
+  by_id: Spieler über ID gefunden
   send: Zur Genehmigung senden
   sending: Senden…
-  sent: "{name} wurde gesendet. Es wartet unten auf die Genehmigung durch einen Steward."
-  too_big: Das Bild ist zu groß zum Senden. Speichere es kleiner und versuche es erneut.
+  sent: "{name} wurde gesendet. Wartet unten auf die Genehmigung durch einen Steward."
+  too_big: Das Bild ist zu groß. Speichere es kleiner und versuche es erneut.
   list_title: Gesendete Sticker
   download_approved: Genehmigte herunterladen ({n})
   downloaded: Gespeichert als {file}. Sende die Datei mit dem nächsten Update an Claude.
@@ -1963,7 +1969,7 @@ sticker_new:
   sent_by: Gesendet von {name}, {date}
   approved_by: genehmigt von {name}
   status_waiting: Wartet auf Genehmigung
-  status_approved: 'Genehmigt: kommt mit dem nächsten Update'
+  status_approved: 'Genehmigt: wird mit dem nächsten Update hinzugefügt'
   status_added: Im Spiel
   approve: Genehmigen
   reject: Ablehnen
@@ -1971,64 +1977,69 @@ sticker_new:
   clear: Aus der Liste löschen
   press_again: Erneut drücken
   details: Details bearbeiten
-  details_title: Details von {name}. ID und Bilder bleiben unverändert.
+  details_title: Details von {name}. ID und Bilder bleiben wie sie sind.
   details_save: Details speichern
   details_cancel: Abbrechen
   details_saved: Details von {name} wurden gespeichert.
   changed_by: Details geändert von {name}
   error_name: Gib dem Sticker einen Namen.
-  error_id: Die ID muss aus 2–24 Buchstaben oder Ziffern bestehen.
+  error_id: Die ID muss aus 2–24 Buchstaben oder Zahlen bestehen.
   error_taken: Ein Sticker mit dieser ID existiert bereits. Ändere die ID.
-  error_player_or_id: Gib den Namen des Spielers im Spiel oder dessen Spieler-ID an.
+  error_player_or_id: Gib den Spielernamen oder die Spieler-ID an.
   error_alliance: Gib das Allianz-Tag des Gastes an.
-  error_server: Der Server muss eine Nummer sein.
-  error_pid: Eine Spieler-ID besteht nur aus Ziffern.
+  error_server: Der Server muss eine Zahl sein.
+  error_pid: Eine Spieler-ID besteht nur aus Zahlen.
   error_picture: Die Bilder konnten nicht gelesen werden. Versuche eine andere Datei.
   error_opaque: Der Sticker hat keinen transparenten Hintergrund. Entferne zuerst den Hintergrund.
-  error_gone: Dieser Sticker ist nicht mehr in der Liste.
+  error_gone: Der Sticker ist nicht mehr auf der Liste.
   error_stewards_only: Nur Stewards können das tun.
-  error_login: Melde dich erneut an und versuche es noch einmal.
+  error_login: Melde dich erneut an und versuche es dann noch einmal.
   error_failed: Etwas ist schiefgelaufen. Versuche es erneut.
-  editing: 'Bearbeite {name}: aus dem Raw-Bild neu erstellen, dann das neue Bild zur Genehmigung senden. Name und Details bleiben unverändert.'
+  editing: "{name} bearbeiten: mit dem raw-Bild neu erstellen und dann das neue Bild zur Genehmigung senden. Name und Details bleiben erhalten."
   edit_cancel: Bearbeitung abbrechen
   send_edit: Neues Bild zur Genehmigung senden
   check_ai: Zuerst mit Claude prüfen
   checking: Claude prüft den Sticker…
-  check_ok: 'Claudes Prüfung: nichts zu korrigieren.'
-  check_found: 'Claudes Prüfung fand etwas:'
-  check_note: Korrigiere es und sende es erneut (wird erneut geprüft) oder drücke auf „Trotzdem senden“.
+  check_ok: 'Claudes Prüfung: nichts zu beheben.'
+  check_found: 'Claudes Prüfung hat etwas gefunden:'
+  check_note: Beheben und erneut senden (wird erneut geprüft) oder „Trotzdem senden“ wählen.
   send_anyway: Trotzdem senden
-  check_error_not_set_up: Die Prüfung ist nicht eingerichtet (kein Claude-Key). Drücke auf „Trotzdem senden“ oder deaktiviere die Prüfung.
-  check_error_resting: Das diesmonatige Claude-Budget ist aufgebraucht. Drücke auf „Trotzdem senden“ oder deaktiviere die Prüfung.
-  check_error_picture: Die Bilder konnten für die Prüfung nicht gelesen werden. Drücke auf „Trotzdem senden“ oder deaktiviere die Prüfung.
-  check_error_failed: Die Prüfung hat diesmal nicht funktioniert. Drücke auf „Senden“, um es erneut zu versuchen, oder deaktiviere die Prüfung.
-  check_kind_leftover_background: Hintergrund vorhanden
+  check_error_not_set_up: Die Prüfung ist nicht konfiguriert (kein Claude-Key). Trotzdem senden oder Prüfung ausschalten.
+  check_error_resting: Das Claude-Budget für diesen Monat ist aufgebraucht. Trotzdem senden oder Prüfung ausschalten.
+  check_error_picture: Die Bilder konnten für die Prüfung nicht gelesen werden. Trotzdem senden oder Prüfung ausschalten.
+  check_error_failed: Die Prüfung hat nicht funktioniert. Senden drücken, um es erneut zu versuchen, oder Prüfung ausschalten.
+  check_kind_leftover_background: Hintergrundreste
   check_kind_missing_part: Teil fehlt
   check_kind_cut_off: Abgeschnitten
   check_kind_outline: Umrandung
   check_kind_specks: Flecken
-  check_kind_text: Text vorhanden
+  check_kind_text: Textreste
   check_kind_other: Sonstiges
-  edit_loading: Lade Raw-Bild von {name}…
-  edit_no_raw: "{name} hat kein gespeichertes Raw-Bild, daher wird das Sticker-Bild geladen."
+  edit_loading: Lade raw-Bild von {name}…
+  edit_no_raw: "{name} hat kein gespeichertes raw-Bild, daher wird das Sticker-Bild geladen."
   edit_failed: Bild von {name} konnte nicht geladen werden.
-  sent_edit: Das neue Bild von {name} wurde gesendet. Es wartet unten auf die Genehmigung durch einen Steward.
-  undo_sent: Das Rückgängigmachen der letzten Bearbeitung von {name} wartet unten auf die Genehmigung durch einen Steward.
+  sent_edit: Das neue Bild von {name} wurde gesendet. Wartet unten auf Genehmigung.
+  undo_sent: Die Rückgängigmachung der letzten Bearbeitung von {name} wartet unten auf Genehmigung.
   mode_edit: Neues Bild für einen Sticker im Spiel
   mode_undo: 'Letzte Bearbeitung rückgängig machen: das vorherige Bild wird wiederhergestellt'
-  mode_alt: Alternative Kunst für einen Sticker im Spiel
-  alt_adding: 'Alternative Kunst für {name} hinzufügen: Wähle das Raw-Bild aus, prüfe die Vorschau und sende es zur Genehmigung ab. Name und Details sind die des Stickers und daher gesperrt.'
-  alt_cancel: Alternative Kunst abbrechen
-  send_alt: Alternative Kunst zur Genehmigung senden
-  sent_alt: Die alternative Kunst für {name} wurde gesendet. Es wartet unten auf die Genehmigung durch einen Steward.
-  error_has_alt: Dieser Sticker hat bereits eine alternative Kunst.
-  error_alt_waiting: Für diesen Sticker wartet bereits eine alternative Kunst. Genehmige, lehne sie ab oder lösche sie zuerst.
+  mode_alt: Alt-Art für einen Sticker im Spiel
+  mode_altedit: Neues Bild für die Alt-Art eines Stickers
+  editing_alt: 'Alt-Art von {name} bearbeiten: mit raw-Bild neu erstellen oder ein neues raw-Bild zum Ersetzen auswählen und zur Genehmigung senden.'
+  sent_altedit: Die neue Alt-Art für {name} wurde gesendet. Wartet unten auf Genehmigung.
+  error_no_alt: Dieser Sticker hat keine Alt-Art zum Bearbeiten.
+  error_altedit_waiting: Ein neues Bild für diese Alt-Art wartet bereits. Erst genehmigen, ablehnen oder löschen.
+  alt_adding: 'Alt-Art für {name} hinzufügen: raw-Bild wählen, Vorschau prüfen und zur Genehmigung senden. Name und Details sind die des Stickers und daher gesperrt.'
+  alt_cancel: Alt-Art abbrechen
+  send_alt: Alt-Art zur Genehmigung senden
+  sent_alt: Die Alt-Art für {name} wurde gesendet. Wartet unten auf Genehmigung.
+  error_has_alt: Dieser Sticker hat bereits eine Alt-Art.
+  error_alt_waiting: Alt-Art für diesen Sticker wartet bereits. Erst genehmigen, ablehnen oder löschen.
   pic_new: Neues Bild
   pic_now: Aktuelles Bild
   pic_back: Bild, das wiederhergestellt wird
-  error_edit_waiting: Eine Bearbeitung oder ein Rückgängigmachen dieses Stickers wartet bereits. Genehmige, lehne es ab oder lösche es zuerst.
-  error_pending: Eine Bearbeitung und ein Rückgängigmachen desselben Stickers können nicht gleichzeitig warten. Kümmere dich zuerst um den wartenden Vorgang.
-  error_not_edited: Dieser Sticker wurde nicht bearbeitet, es gibt also nichts rückgängig zu machen.
+  error_edit_waiting: Eine Bearbeitung oder Rückgängigmachung für diesen Sticker wartet bereits. Erst genehmigen, ablehnen oder löschen.
+  error_pending: Bearbeitung und Rückgängigmachung desselben Stickers können nicht gleichzeitig warten. Zuerst die wartende Aktion bearbeiten.
+  error_not_edited: Dieser Sticker wurde nicht bearbeitet, es gibt nichts rückgängig zu machen.
 key_maker:
   title: Schlüssel-Ersteller
   help: 'Erstellt Schlüssel und Geheimnisse für die Website-Einstellungen in Vercel. Sie werden hier in deinem Browser erstellt und nie irgendwohin gesendet: Kopiere sie in Vercel, verlasse dann die Seite und sie sind weg.'
