@@ -575,6 +575,48 @@ const SPOTS = [
 const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
+/**
+ * The townsfolk's names kept off one another: each starts over its own figure's head, and one
+ * that would lie on another's (neighbours stand close, and a child's name starts lower) is
+ * raised just clear of it, the lowest names placed first.
+ */
+function spreadNames() {
+  const layer = $('ln-names');
+  const H = layer?.clientHeight;
+  if (!H) return;
+  const labels = [...layer.children].filter((l) => l.offsetWidth);
+  const W = layer.clientWidth;
+  for (const l of labels) {
+    l.style.bottom = `${l.dataset.bottom}%`;
+    // (and kept inside the scene: a long name by its edge was cut off)
+    const half = l.offsetWidth / 2 + 2;
+    const x = (parseFloat(l.dataset.left) / 100) * W;
+    l.style.left = `${(Math.min(Math.max(x, half), Math.max(W - half, half)) / W) * 100}%`;
+  }
+  const box = (l) => ({ x: l.offsetLeft - l.offsetWidth / 2, w: l.offsetWidth, h: l.offsetHeight });
+  const placed = [];
+  for (const l of labels.sort((p, q) => Number(p.dataset.bottom) - Number(q.dataset.bottom))) {
+    const b = { ...box(l), y: (Number(l.dataset.bottom) / 100) * H };
+    // (y: its bottom edge, up from the stage's floor; raised past each one it would touch)
+    for (let moved = true, n = 0; moved && n < 8; n++) {
+      moved = false;
+      for (const o of placed) {
+        if (
+          b.x < o.x + o.w + 2 &&
+          o.x < b.x + b.w + 2 &&
+          b.y < o.y + o.h + 2 &&
+          o.y < b.y + b.h + 2
+        ) {
+          b.y = o.y + o.h + 2;
+          moved = true;
+        }
+      }
+    }
+    placed.push(b);
+    l.style.bottom = `${(b.y / H) * 100}%`;
+  }
+}
+window.addEventListener('resize', spreadNames);
 function drawCrowd() {
   const box = $('ln-crowd');
   if (!box) return;
@@ -625,11 +667,14 @@ function drawCrowd() {
       label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
       label.textContent = el.dataset.name;
       label.dataset.side = el.dataset.side;
+      label.dataset.left = String(parseFloat(el.style.left));
       label.style.left = el.style.left;
-      label.style.bottom = `${parseFloat(el.style.bottom) + parseFloat(el.style.height)}%`;
+      label.dataset.bottom = String(parseFloat(el.style.bottom) + parseFloat(el.style.height));
+      label.style.bottom = `${label.dataset.bottom}%`;
       return label;
     }),
   );
+  spreadNames();
   box.dataset.more = b.crowdMore > 0 ? `+${b.crowdMore}` : '';
 }
 
