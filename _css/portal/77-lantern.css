@@ -693,6 +693,26 @@
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+/* The game's own button (owner, 2026-12-23: "some of the game's site page use generic theming
+   for elements like buttons and dropdowns"). A plain .btn has no colours of its own, so it was
+   the browser's white button; here it is the game's dark brass one, on every site theme.
+   Kept as weak as a single class, and early in the file, so each button's own rule below
+   (a Shiny copy's border, the red wipe) still wins.
+   .btn-primary (Stoke) and .btn-secondary (an event's choices) keep the site's colours. */
+:where(.ln-app) .btn:where(:not(.btn-primary):not(.btn-secondary)) {
+  background: color-mix(in srgb, var(--ln-brass) 16%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--ln-brass) 55%, var(--border-color));
+  color: var(--text-main);
+}
+:where(.ln-app) .btn:where(:not(.btn-primary):not(.btn-secondary)):where(:hover:not(:disabled), :focus-visible) {
+  background: color-mix(in srgb, var(--ln-brass) 30%, var(--surface-card));
+  border-color: var(--ln-brass);
+  opacity: 1;
+}
+.ln-app .btn:disabled {
+  opacity: 0.45;
+}
+
 .ln-event-acts {
   display: flex;
   flex-wrap: wrap;
@@ -1813,6 +1833,11 @@
 }
 .ln-theme-row select {
   min-height: 34px;
+}
+/* The site's dropdown (js/site-select.js) takes the width its layout gives it */
+.ln-theme-row .site-select {
+  flex: 0 1 15rem;
+  min-width: 11rem;
 }
 .ln-theme-note {
   flex-basis: 100%;

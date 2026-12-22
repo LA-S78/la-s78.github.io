@@ -267,7 +267,7 @@ strings: [lantern]
                choose one for everyone (the page and the Discord message) -->
           <div class="ln-theme-row" id="ln-theme-row" hidden>
             <label for="ln-theme">{% include ui-icon.html name="palette" %}{{ "lantern.theme_label" | t }}</label>
-            <select id="ln-theme">
+            <select id="ln-theme" data-site-select>
               <option value="auto">{{ "lantern.theme_auto" | t }}</option>
               <option value="classic">{{ "lantern.theme_classic" | t }}</option>
               <option value="christmas">{{ "lantern.theme_christmas" | t }}</option>
