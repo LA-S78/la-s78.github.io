@@ -570,8 +570,8 @@ const SPOTS = [
   [0.71, 0.92],
   [0.29, 0.92],
 ];
-// Each picture's height of the tallest's 300 (_scripts/lantern_villagers.py), 1 to 8
-const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274];
+// Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
+const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 function drawCrowd() {
@@ -590,22 +590,27 @@ function drawCrowd() {
   const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
   for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
   for (const [name, c] of want) {
-    if ([...box.children].some((el) => el.dataset.name === name)) continue;
-    const [x, y] = SPOTS[crowdSpots.get(name)];
-    const el = document.createElement('div');
     // (the live news doesn't say whose: by name then)
     const mine = c.mine || name === state.data.me?.name;
+    // Their own: the one they chose shows at once (the others see it from their next stoke)
+    const fig = (mine && state.data.villager?.worn) || c.fig;
+    const was = [...box.children].find((el) => el.dataset.name === name);
+    if (was && Number(was.dataset.fig) === fig) continue;
+    was?.remove();
+    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
+    el.dataset.fig = String(fig);
     el.dataset.side = x < 0.5 ? 'l' : 'r';
     el.style.left = `${x * 100}%`;
     el.style.bottom = `${(1 - y) * 100}%`;
     // Nearer ones a little bigger, and in front
     // (the size of an event's thief or trader: owner, 2026-12-23; neighbours overlap a little)
-    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[c.fig - 1] / 300)}%`;
+    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[fig - 1] / 300)}%`;
     el.style.zIndex = String(Math.round(y * 100));
     const img = document.createElement('img');
-    img.src = `/images/lantern/villagers/${c.fig}.webp`;
+    img.src = `/images/lantern/villagers/${fig}.webp`;
     img.alt = '';
     img.decoding = 'async';
     const label = document.createElement('span');
@@ -664,6 +669,7 @@ function drawShop() {
   drawTrader();
   drawFlames();
   drawLooks();
+  drawChars();
 }
 
 /** An event's heading: "A gale is blowing!" and so on. */
@@ -1099,6 +1105,44 @@ async function useLook(btn) {
     return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
   if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
   say([t(out.bought ? 'look_bought' : 'look_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/**
+ * The player's character at the fire (owner, 2026-12-23): a line with the one that stands for
+ * them, opening a grid of the townsfolk's faces, four across (so sixteen stay four short rows
+ * on a phone). A press chooses at once: it's free. "Surprise me" leaves it to the game.
+ */
+function drawChars() {
+  const v = state.data.villager;
+  const line = $('ln-char-pick');
+  if (!v || !line) return;
+  const worn = v.worn || 0;
+  const mine = (state.data.beacon.crowd || []).find((c) => c.mine);
+  // Chosen for them: the one they're standing as now, if they're at the fire
+  const fig = worn || mine?.fig || 0;
+  line.innerHTML = `<span class="ln-pick-art ln-char-art">${
+    fig
+      ? `<img src="/images/lantern/villagers/${fig}.webp" alt="" loading="lazy" decoding="async" />`
+      : '<span class="ln-char-any" aria-hidden="true">?</span>'
+  }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
+  const tile = (n) =>
+    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(n ? t('char_n', { n }) : t('char_auto'))}">${
+      n
+        ? `<img src="/images/lantern/villagers/face-${n}.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />`
+        : `<span class="ln-char-any" aria-hidden="true">?</span><span class="ln-char-auto">${esc(t('char_auto'))}</span>`
+    }</button></li>`;
+  $('ln-char-grid').innerHTML = [0, ...Array.from({ length: v.count }, (_, i) => i + 1)]
+    .map(tile)
+    .join('');
+}
+async function useVillager(btn) {
+  const out = await shopAction({
+    action: 'lantern-villager',
+    villager: Number(btn.dataset.villager),
+  });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.villager ? 'char_now' : 'char_auto_now')], 'ok', 'ln-shop-toast');
 }
 
 /** A flame colour: stoked in from now on, bought first if it's new to the player. */
@@ -3109,6 +3153,8 @@ function start() {
       if (sw.dataset.pick !== 'look') drawFlames();
       return drawLooks();
     }
+    const ch = e.target.closest('.ln-char');
+    if (ch && !ch.disabled) return useVillager(ch);
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
     const fb = e.target.closest('.ln-flame-btn');

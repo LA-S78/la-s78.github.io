@@ -310,6 +310,7 @@ export function applyStoke(
     hearth = {},
     flame = '',
     rewardAt = 0,
+    fig = 0,
   },
 ) {
   const b = { ...newBeacon(), ...(b0 || {}) };
@@ -348,7 +349,7 @@ export function applyStoke(
       best: bestLevel(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
       last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
-      crowd: crowdWith(b.crowd, { uid, name }, now),
+      crowd: crowdWith(b.crowd, { uid, name, fig }, now),
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
@@ -377,16 +378,38 @@ export function applyStoke(
 export const CROWD_MS = 15 * MIN;
 export const CROWD_KEEP = 12; // kept on the beacon
 export const CROWD_SHOWN = 6; // the scene's standing places
-export const VILLAGERS = 8;
-const crowdWith = (crowd, { uid, name }, now) =>
+export const VILLAGERS = 16;
+/** A player's chosen one of the townsfolk (1 to VILLAGERS), or 0: chosen for them. */
+export const villagerPick = (v) => {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 1 && n <= VILLAGERS ? n : 0;
+};
+const crowdWith = (crowd, { uid, name, fig }, now) =>
   uid
     ? [
         ...(Array.isArray(crowd) ? crowd : []).filter(
           (c) => c && c.uid !== String(uid) && now - c.at < CROWD_MS,
         ),
-        { uid: String(uid), name: String(name || '').slice(0, 40), at: now },
+        {
+          uid: String(uid),
+          name: String(name || '').slice(0, 40),
+          at: now,
+          // The one they chose (the Style tab), else the one that follows from their ID
+          ...(villagerPick(fig) ? { fig: villagerPick(fig) } : {}),
+        },
       ].slice(-CROWD_KEEP)
     : crowd || [];
+/**
+ * A player chooses which of the townsfolk stands for them (owner, 2026-12-23), 0 for "chosen
+ * for me". Free. Seen by the others from their next stoke or claim (the beacon's list is
+ * written then); their own page shows it at once. Returns { result: 'ok', villager } or 'none'.
+ */
+export async function chooseVillager({ uid, id, env = process.env }) {
+  const n = Number(id) || 0;
+  if (n !== 0 && !villagerPick(n)) return { result: 'none' };
+  await store([['HSET', keys(env, uid).player, 'villager', n ? String(n) : '']], { env });
+  return { result: 'ok', villager: n };
+}
 /** Which of the townsfolk a player is: always the same one, from their ID (which isn't sent). */
 export function villagerOf(uid) {
   let h = 0;
@@ -417,7 +440,7 @@ export function applyWildDrop(b0, { now, rand = Math.random, stickers = STICKERS
 }
 
 /** A claim (pure): the beacon without its drop, or null when there's none to claim. */
-export function applyClaim(b0, { now, name, uid = null }) {
+export function applyClaim(b0, { now, name, uid = null, fig = 0 }) {
   const b = { ...newBeacon(), ...(b0 || {}) };
   if (!b.drop) return null;
   const drop = b.drop;
@@ -429,7 +452,7 @@ export function applyClaim(b0, { now, name, uid = null }) {
       fuel,
       at: now,
       drop: null,
-      crowd: crowdWith(b.crowd, { uid, name }, now),
+      crowd: crowdWith(b.crowd, { uid, name, fig }, now),
       // (uid: for the leaderboard's snatches; the page and Discord show the name only)
       lastClaim: {
         name,
@@ -714,6 +737,7 @@ export async function readPlayer(uid, { env = process.env } = {}) {
       .filter(Boolean),
     // Flame colours (api/_lantern_flames.js): the one worn ('' = gold) and those bought
     flame: h.flame || '',
+    villager: villagerPick(h.villager),
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
@@ -1274,15 +1298,18 @@ function crowdView(b, uid, now) {
   const here = (Array.isArray(b.crowd) ? b.crowd : []).filter((c) => now - c.at < CROWD_MS);
   // Each their own of the townsfolk where it can be: the one after, when theirs is taken by
   // someone who came before (so a player mostly keeps theirs)
-  const taken = new Set();
+  const shown = here.slice(-CROWD_SHOWN);
+  // (those who chose theirs keep it, even two the same)
+  const taken = new Set(shown.map((c) => villagerPick(c.fig)).filter(Boolean));
   const figOf = (c) => {
+    if (villagerPick(c.fig)) return villagerPick(c.fig);
     let fig = villagerOf(c.uid);
     for (let i = 0; i < VILLAGERS && taken.has(fig); i += 1) fig = (fig % VILLAGERS) + 1;
     taken.add(fig);
     return fig;
   };
   return {
-    crowd: here.slice(-CROWD_SHOWN).map((c) => ({
+    crowd: shown.map((c) => ({
       name: c.name,
       fig: figOf(c),
       at: c.at,
@@ -1561,6 +1588,7 @@ export async function stoke({
           'achNew',
           'flames',
           'dark',
+          'villager',
         ],
         ['GET', k.dropHold],
       ],
@@ -1584,6 +1612,7 @@ export async function stoke({
         dark: mine?.[7],
       }).look,
       rewardAt: mine?.[3],
+      fig: mine?.[8],
     });
     // A sticker that fell: told once Discord has it (revealDrop, by the caller, when `held`),
     // unless a Steward turned that off (Steward Tools' engagement card)
@@ -1740,8 +1769,15 @@ export async function claim({
 }) {
   const k = keys(env, uid);
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
-    const [raw] = await store([['GET', k.beacon]], { env });
-    const out = applyClaim(parse(raw), { now, name, uid });
+    // (their chosen one of the townsfolk, for the scene's list)
+    const [raw, fig] = await store(
+      [
+        ['GET', k.beacon],
+        ['HGET', k.player, 'villager'],
+      ],
+      { env },
+    );
+    const out = applyClaim(parse(raw), { now, name, uid, fig });
     if (!out) {
       const lastClaim = parse(raw)?.lastClaim || null;
       // Pressed just after someone else's claim: a snatch on the leaderboard
