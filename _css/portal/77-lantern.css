@@ -1704,14 +1704,18 @@
    screened over it as strongly as the fire burns, with a glow round the brazier's foot. */
 .ln-app[data-ln-theme='christmas'] {
   --ln-scene: url('/images/lantern/christmas/scene-base.webp');
+  --ln-front: url('/images/lantern/christmas/scene-front.webp');
   --ln-floor: 9.8%;
 }
 .ln-app[data-ln-theme='newyear'] {
   --ln-scene: url('/images/lantern/newyear/scene-base.webp');
+  --ln-front: url('/images/lantern/newyear/scene-front.webp');
   --ln-floor: 9.5%;
 }
 .ln-app[data-ln-theme='christmas'] .ln-stage::before,
-.ln-app[data-ln-theme='newyear'] .ln-stage::before {
+.ln-app[data-ln-theme='newyear'] .ln-stage::before,
+.ln-app[data-ln-theme='christmas'] .ln-front::before,
+.ln-app[data-ln-theme='newyear'] .ln-front::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1728,13 +1732,16 @@
   opacity: 0;
   transition: opacity 0.8s ease;
 }
-.ln-app[data-ln-theme][data-state='smoldering'] .ln-stage::before {
+.ln-app[data-ln-theme][data-state='smoldering'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='smoldering'] .ln-front::before {
   opacity: 0.4;
 }
-.ln-app[data-ln-theme][data-state='steady'] .ln-stage::before {
+.ln-app[data-ln-theme][data-state='steady'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='steady'] .ln-front::before {
   opacity: 0.75;
 }
-.ln-app[data-ln-theme][data-state='roaring'] .ln-stage::before {
+.ln-app[data-ln-theme][data-state='roaring'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='roaring'] .ln-front::before {
   opacity: 1;
 }
 .ln-app[data-ln-theme='christmas'] .ln-stage,
@@ -1771,17 +1778,36 @@
   inset: 0;
   border-radius: 0;
 }
+/* Their feet on the open floor, behind the crates and gifts at the front (owner, 2026-12-23:
+   they "often appear in odd places in the image, such as on top of boxes"). As the Discord
+   picture's (FIGURES, SCENE_FEET in api/_lantern_eventpic.js) */
 .ln-app[data-ln-theme='christmas'] .ln-thief,
 .ln-app[data-ln-theme='newyear'] .ln-thief {
-  left: 3%;
-  bottom: 6%;
-  width: 30%;
+  left: 11%;
+  bottom: 13%;
+  width: 26%;
 }
 .ln-app[data-ln-theme='christmas'] .ln-caravan,
 .ln-app[data-ln-theme='newyear'] .ln-caravan {
-  left: 1%;
-  bottom: 5%;
-  width: 40%;
+  left: 3%;
+  bottom: 13%;
+  width: 35%;
+}
+/* The scene's nearest objects, over the figures: the scene and its firelight drawn again,
+   cut to where those objects are (scene-front.webp, _scripts/lantern_scene_props.py) */
+.ln-front {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-front,
+.ln-app[data-ln-theme='newyear'] .ln-front {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--ln-scene) center / cover no-repeat;
+  -webkit-mask: var(--ln-front) center / cover no-repeat;
+  mask: var(--ln-front) center / cover no-repeat;
 }
 .ln-app[data-ln-theme='christmas'] .ln-damp,
 .ln-app[data-ln-theme='newyear'] .ln-damp {

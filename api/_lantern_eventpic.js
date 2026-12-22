@@ -23,15 +23,21 @@ import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 
-export const VERSION = 'v3';
+export const VERSION = 'v4';
 export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp'];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
 const FIGURES = {
-  peek: { file: 'thief-peek.webp', scene: 0.3, classic: 0.58, room: 0.45 },
-  caught: { file: 'thief-caught.webp', scene: 0.3, classic: 0.58, room: 0.45 },
-  caravan: { file: 'caravan-wait.webp', scene: 0.4, classic: 0.66, room: 0.5 },
-  paid: { file: 'caravan-paid.webp', scene: 0.4, classic: 0.66, room: 0.5 },
+  peek: { file: 'thief-peek.webp', scene: 0.26, left: 0.11, classic: 0.58, room: 0.45 },
+  caught: { file: 'thief-caught.webp', scene: 0.26, left: 0.11, classic: 0.58, room: 0.45 },
+  caravan: { file: 'caravan-wait.webp', scene: 0.35, left: 0.03, classic: 0.66, room: 0.5 },
+  paid: { file: 'caravan-paid.webp', scene: 0.35, left: 0.03, classic: 0.66, room: 0.5 },
 };
+/** In a scene a figure's feet are this far up the picture: on the open floor, behind the
+ *  crates and gifts at the front (scene-front.webp, _scripts/lantern_scene_props.py). As the
+ *  page's (.ln-thief, .ln-caravan in 77-lantern.css). */
+const SCENE_FEET = 0.13;
+/** Where each scene's nearest objects are (white, see-through elsewhere). */
+export const frontPicture = (theme) => `/images/lantern/${theme}/scene-front.webp`;
 /** Damp wood's pieces, and where they go (fractions of the beacon's picture). */
 const DAMP = {
   scene: { steam: { x: 0.5, bottom: 0.5, w: 0.22 }, logs: { right: 0.06, bottom: 0.05, w: 0.24 } },
@@ -272,7 +278,7 @@ export async function drawEventPicture(
   base,
   overlay,
   art,
-  { classic = false, quality = 60, blur = 1 } = {},
+  { classic = false, quality = 60, blur = 1, front = null } = {},
 ) {
   await loadSharp();
   const meta = await sharp(base, { animated: true }).metadata();
@@ -295,10 +301,14 @@ export async function drawEventPicture(
   const thiefW = fig ? Math.round(w * (classic ? fig.classic : fig.scene)) : 0;
   const thiefPng = fig ? await sharp(overlay).resize({ width: thiefW }).png().toBuffer() : null;
   const thiefH = fig ? (await sharp(thiefPng).metadata()).height : 0;
-  const thiefLeft = classic
-    ? 0
-    : Math.round(w * (art === 'caravan' || art === 'paid' ? 0.01 : 0.03));
-  const thiefTop = Math.max(2, h - thiefH - Math.round(h * (classic ? 0.02 : 0.06)));
+  const thiefLeft = classic || !fig ? 0 : Math.round(w * fig.left);
+  const thiefTop = Math.max(2, h - thiefH - Math.round(h * (classic ? 0.02 : SCENE_FEET)));
+  // A scene's nearest objects, drawn again over the figure so it stands behind them. The
+  // post is the scene's middle square (_scripts/lantern_flames.mjs), so the mask is cut alike
+  const frontA =
+    front && fig && !classic
+      ? await sharp(front).resize(w, h, { fit: 'cover' }).extractChannel('alpha').raw().toBuffer()
+      : null;
 
   // Damp wood: the wet logs still at the brazier's foot, steam and rain moving
   const spot = damp ? DAMP[classic ? 'classic' : 'scene'] : null;
@@ -358,12 +368,20 @@ export async function drawEventPicture(
       // carry it and the flames together, four times the bytes
       layers.push({ input: thiefPng, left: thiefLeft, top: thiefTop });
     }
-    raws.push(
-      await sharp({ create: { width: cw, height: h, channels: 4, background } })
-        .composite(layers)
-        .raw()
-        .toBuffer(),
-    );
+    const raw = await sharp({ create: { width: cw, height: h, channels: 4, background } })
+      .composite(layers)
+      .raw()
+      .toBuffer();
+    if (frontA) {
+      const src = frameOf(i);
+      for (let p = 0; p < frontA.length; p++) {
+        const a = frontA[p];
+        if (!a) continue;
+        const o = p * 4;
+        for (let c = 0; c < 3; c++) raw[o + c] = (src[o + c] * a + raw[o + c] * (255 - a)) / 255;
+      }
+    }
+    raws.push(raw);
   }
   // Each frame only where it differs from the one before (the first, and so each loop's
   // start, whole); a frame the same as the one before still holds its time
@@ -446,8 +464,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
     want.art === 'damp'
       ? ['logs.webp', 'steam.webp']
       : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
-  const [base, ...arts] = await Promise.all([
+  const [base, front, ...arts] = await Promise.all([
     fetchPicture(site, basePath, fetchImpl),
+    !classic && FIGURES[want.art] ? fetchPicture(site, frontPicture(want.theme), fetchImpl) : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
   ]);
   const overlay = arts.every(Boolean)
@@ -459,7 +478,7 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
   let out;
   try {
     if (!overlay) throw new Error('no event picture');
-    out = await drawEventPicture(base, overlay, want.art, { classic });
+    out = await drawEventPicture(base, overlay, want.art, { classic, front });
   } catch (err) {
     // The beacon without the event rather than no picture; not kept, so it's made next time
     console.warn(`Lantern picture ${file} not made:`, err.message);

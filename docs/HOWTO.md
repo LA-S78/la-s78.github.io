@@ -566,7 +566,9 @@ that device. In the album, **Duplicates** shows only the stickers with a spare c
 or burn. Black is not a flame colour but burns over the one worn: its card under the
 colours (and its option in Discord's Style menu) turns it on and off. To remake its pictures:
 `python3 -I _scripts/lantern_black.py`, then `node _scripts/lantern_flames.mjs gold-black
-blue-black green-black violet-black`.
+blue-black green-black violet-black`. In a scene, an event's figure stands behind the crates and gifts
+at the front; for a new or changed scene, have Gemini mark its objects and floor
+(`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
 Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
