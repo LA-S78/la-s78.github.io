@@ -2653,6 +2653,7 @@ lantern:
   char_now: "That's you at the fire now. The others see it from your next stoke."
   char_auto_now: "The game chooses for you again."
   flame_gold: "Gold"
+  flame_red: "Red"
   flame_blue: "Blue"
   flame_green: "Green"
   flame_violet: "Violet"

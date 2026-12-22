@@ -2780,6 +2780,10 @@
 
 /* Flame colours (2026-12-18): the brazier's glow in the last stoker's colour (its pictures and
    embers are chosen in js/lantern.js) */
+.ln-app[data-ln-flame='red'] {
+  --ln-glow: 248, 113, 113;
+  --ln-glow-deep: 185, 28, 28;
+}
 .ln-app[data-ln-flame='blue'] {
   --ln-glow: 56, 189, 248;
   --ln-glow-deep: 3, 105, 161;
@@ -2797,10 +2801,17 @@
   --ln-glow-deep: 148, 163, 184;
 }
 /* Black burns over a colour (2026-12-22): that colour's light, dimmer, with a dark heart to
-   the aura; over gold and white a cold silver light */
-.ln-app[data-ln-flame='gold-black'],
-.ln-app[data-ln-flame='white-black'] {
+   the aura; over gold a cold silver light, over white a white one */
+.ln-app[data-ln-flame='gold-black'] {
   --ln-glow: 150, 160, 185;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='white-black'] {
+  --ln-glow: 200, 206, 216;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='red-black'] {
+  --ln-glow: 196, 84, 84;
   --ln-glow-deep: 11, 11, 15;
 }
 .ln-app[data-ln-flame='blue-black'] {
@@ -3054,8 +3065,16 @@
     url('/images/lantern/looks/green/cover-fire-top.webp'), url('/images/lantern/looks/green/cover-fire-bot.webp'),
     url('/images/lantern/looks/green/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='red'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red/frame-fire.webp');
+}
 .ln-app[data-ln-look-flame='violet'][data-ln-frame='fire'] .ln-avatar::after {
   background-image: url('/images/lantern/looks/violet/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red/cover-fire-top.webp'), url('/images/lantern/looks/red/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red/cover-fire-mid.webp');
 }
 .ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
   background-image:
@@ -3094,8 +3113,16 @@
     url('/images/lantern/looks/green-black/cover-fire-top.webp'), url('/images/lantern/looks/green-black/cover-fire-bot.webp'),
     url('/images/lantern/looks/green-black/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='red-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red-black/frame-fire.webp');
+}
 .ln-app[data-ln-look-flame='violet-black'][data-ln-frame='fire'] .ln-avatar::after {
   background-image: url('/images/lantern/looks/violet-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red-black/cover-fire-top.webp'), url('/images/lantern/looks/red-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red-black/cover-fire-mid.webp');
 }
 .ln-app[data-ln-look-flame='violet-black'][data-ln-cover='fire'] .ln-cover {
   background-image:
@@ -3113,6 +3140,11 @@
       url('/images/lantern/looks/green-black/cover-fire-page-top.webp'), url('/images/lantern/looks/green-black/cover-fire-page-bot.webp'),
       url('/images/lantern/looks/green-black/cover-fire-page-mid.webp');
   }
+  .ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red-black/cover-fire-page-top.webp'), url('/images/lantern/looks/red-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red-black/cover-fire-page-mid.webp');
+  }
   .ln-app[data-ln-look-flame='violet-black'][data-ln-cover='fire'] .ln-cover {
     background-image:
       url('/images/lantern/looks/violet-black/cover-fire-page-top.webp'), url('/images/lantern/looks/violet-black/cover-fire-page-bot.webp'),
@@ -3127,6 +3159,11 @@
     background-image:
       url('/images/lantern/looks/green/cover-fire-page-top.webp'), url('/images/lantern/looks/green/cover-fire-page-bot.webp'),
       url('/images/lantern/looks/green/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='red'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red/cover-fire-page-top.webp'), url('/images/lantern/looks/red/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red/cover-fire-page-mid.webp');
   }
   .ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
     background-image:

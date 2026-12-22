@@ -111,14 +111,15 @@ export function amount(mask, data, cold, i) {
 }
 
 /** One frame (raw RGBA, w × h) in a colour that is a hue. */
-export function hueFrame(data, w, h, { hue, sat }, cold) {
+export function hueFrame(data, w, h, { hue, sat, rich = 0 }, cold) {
   const mask = flameMask(data, w, h, false);
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
     const k = amount(mask, data, cold, i);
     if (k <= 0.01) continue;
     const [ph, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
-    const c = rgb(turn(hue, ph), Math.min(1, s * sat), v);
+    // `rich` (red): the flame's pale heart made deeper, or it reads as pink
+    const c = rgb(turn(hue, ph), Math.min(1, (s + (1 - s) * rich) * sat), v * (1 - 0.1 * rich));
     for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(data[i * 4 + j] * (1 - k) + c[j] * k);
   }
   return out;
