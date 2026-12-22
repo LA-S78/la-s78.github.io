@@ -193,4 +193,6 @@ export const STICKERS = [
   { id: 'kingsmail', name: 'King’s Mail', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'whysleepwhensticker', name: 'Why Sleep When Sticker', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-22 from Steward Tools' New stickers
+  { id: 'goldeneggie', name: 'Golden Eggie', extra: true, rarity: 'rare', image: true, tool: true },
 ];
