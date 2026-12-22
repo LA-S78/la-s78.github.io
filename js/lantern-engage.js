@@ -55,9 +55,18 @@
 
   /** The drop timing log (owner, 2026-12-20): claims won on each side, timing on and off. */
   function dropSums(drops) {
-    return [true, false]
-      .map((held) => {
-        const list = drops.filter((d) => d.held === held);
+    // Held stickers apart by how long the website waited after Discord's edit: the first
+    // 0.1 s, then 1 s (owner, 2026-12-23), so the two can be compared from one log
+    const long = (d) =>
+      d.held &&
+      (Number.isFinite(d.edit) ? d.told - d.edit >= 550 : Number.isFinite(d.told) && d.told >= 550);
+    return [
+      ['drops_sum_on_1s', (d) => long(d)],
+      ['drops_sum_on', (d) => d.held && !long(d)],
+      ['drops_sum_off', (d) => !d.held],
+    ]
+      .map(([key, test]) => {
+        const list = drops.filter(test);
         if (!list.length) return '';
         const won = Object.fromEntries(
           VIAS.map((v) => [v, list.filter((d) => d.win === v).length]),
@@ -67,7 +76,7 @@
           ? Math.round(edits.reduce((a, b) => a + b, 0) / edits.length)
           : null;
         return `<li>${esc(
-          L(held ? 'drops_sum_on' : 'drops_sum_off', {
+          L(key, {
             n: list.length,
             web: won.web,
             activity: won.activity,
