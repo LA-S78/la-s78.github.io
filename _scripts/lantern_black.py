@@ -7,8 +7,8 @@
 # black, on green, three strengths), drawn the "inky" way the owner chose from the previews:
 # one black shape (the gaps between its tongues closed), the tongues' brightest edges showing
 # inside in the colour (mostly low down, where it is hottest), a rim of light on its edge, a
-# glow round it, sparks, and the colour's light on the brazier, whose own logs and coals show
-# in the bowl (Gemini's pool of black there is left out: no_pool) (where the gold fire brightens
+# glow round it, sparks, and the colour's light on the brazier, with the bowl's black showing
+# through the gaps in its sides (gaps) (where the gold fire brightens
 # the cold one). It goes behind the bowl's front rim and post, sways over 18 frames, and is laid
 # on each theme's cold brazier.
 #
@@ -165,43 +165,33 @@ def inky(flame, cold, hue, sat):
     return np.dstack([rgb * body[..., None] + glow * (1 - body[..., None]), out_a])
 
 
-def no_pool(flame):
-    """Gemini's flame without its pool of black in the bowl (owner, 2026-12-23: the pool at the
-    top and the bright gaps in the bowl's sides didn't agree): only the flame is kept. Above
-    the bowl's back rim all of it is flame; inside the bowl, only under where the flame stands
-    just above that rim, fading out towards the bowl's middle, so it rises from the logs and
-    coals the brazier's own picture shows there (lit in the colour: `lit`)."""
+def gaps(cold, roaring):
+    """The gaps in the bowl's sides (0-1): where the roaring gold fire shows brightly through,
+    under the rim."""
+    lum = lambda p: 0.3 * p[..., 0] + 0.59 * p[..., 1] + 0.11 * p[..., 2]
+    light = np.clip(lum(roaring) - lum(cold), 0, 1) * (cold[..., 3] > 0.5)
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    top = CY - B                                             # the back rim's far edge
-    a = flame[..., 3]
-    stands = a[int(top) - 22:int(top) + 2].max(axis=0)        # per column: flame just above the rim
-    stands = np.asarray(Image.fromarray((np.clip(stands, 0, 1) * 255).astype(np.uint8)[None, :])
-                        .filter(ImageFilter.BoxBlur(4))).astype(np.float32)[0] / 255
-    wide = np.asarray(Image.fromarray((np.clip(stands, 0, 1) * 255).astype(np.uint8)[None, :])
-                      .filter(ImageFilter.BoxBlur(14))).astype(np.float32)[0] / 255
-    stands = sm(0.35, 0.75, stands)[None, :]
-    wide = sm(0.08, 0.4, wide)[None, :]
-    # (just above the rim, the pool's own glow goes too: it ended in a straight line)
-    above = np.maximum(wide, 1 - sm(top - 30, top - 4, yy))
-    keep = np.where(yy < top, above, stands * (1 - sm(CY - 8, CY + 9, yy)))
-    out = flame.copy()
-    out[..., 3] = a * keep
-    return out
+    under = sm(CY + 4, CY + 14, yy) * (1 - sm(CY + 78, CY + 92, yy)) * (np.abs(xx - CX) < A + 4)
+    return blur(sm(0.14, 0.3, light) * under, 0.8)
 
 
-def lit(cold, gold, hue, sat, gain):
-    """The colour's light on the brazier: where the gold fire brightens the cold one."""
+def lit(cold, gold, hue, sat, gain, holes):
+    """The colour's light on the brazier: where the gold fire brightens the cold one. Through
+    the gaps in the bowl's sides (`holes`) shows the same black as fills the bowl (owner,
+    2026-12-23: the pool at the top and brightly glowing gaps didn't agree), with a thin edge
+    of the colour's light and a faint sheen."""
     lum = lambda p: 0.3 * p[..., 0] + 0.59 * p[..., 1] + 0.11 * p[..., 2]
     light = np.clip(lum(gold) - lum(cold), 0, 1) * (cold[..., 3] > 0.5) * (gold[..., 3] > 0.5)
     k = Image.fromarray((light * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
     light = np.asarray(k).astype(np.float32) / 255 * gain
-    # The logs and coals in the bowl's opening a little brighter (they show now: no_pool), to
-    # go with the gaps in its sides
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    light = light * (1 + 0.7 * blur((((xx - CX) / (A - 2)) ** 2 + ((yy - CY) / (B - 1)) ** 2 < 1).astype(np.float32), 2))
     col = np.array(colorsys.hsv_to_rgb(hue / 360, sat * 0.85, 1.0), np.float32)
     out = cold.copy()
     out[..., :3] = 1 - (1 - cold[..., :3]) * (1 - light[..., None] * col)   # screen
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    edge = np.clip(holes - sm(0.35, 0.75, blur(holes, 2.2)), 0, 1) * 1.3
+    sheen = 0.03 + 0.05 * (0.5 + 0.5 * np.sin(xx * 0.9 + yy * 0.35))
+    ink = sheen[..., None] * (0.6 + 0.4 * col) + col * (edge * 0.8)[..., None]
+    out[..., :3] = out[..., :3] * (1 - holes[..., None]) + ink * holes[..., None]
     return out
 
 
@@ -219,10 +209,10 @@ def main():
             # A cold brazier has no flame: the painted one as it is
             shutil.copyfile(f'{LN}{theme}brazier-cold.webp', f'{out}brazier-cold.webp')
             cold = load(f'{LN}{theme}brazier-cold.webp')
+            holes = gaps(cold, load(f'{LN}{theme}brazier-roaring.webp'))
             for st in STATES:
                 flame = inky(flames[st], classic, hue, max(sat, 0.0))
-                flame = no_pool(flame)
-                base = lit(cold, load(f'{LN}{theme}brazier-{st}.webp'), hue, max(sat, 0.06), gain)
+                base = lit(cold, load(f'{LN}{theme}brazier-{st}.webp'), hue, max(sat, 0.06), gain, holes)
                 frames = [over(base, warp(flame, n / FRAMES), mask) for n in range(FRAMES)]
                 ims = [Image.fromarray((np.clip(f, 0, 1) * 255).round().astype(np.uint8), 'RGBA') for f in frames]
                 ims[0].save(f'{out}brazier-{st}.webp', save_all=True, append_images=ims[1:],
