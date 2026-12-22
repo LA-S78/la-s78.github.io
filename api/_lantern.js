@@ -85,7 +85,7 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf } from './_lantern_flames.js';
+import { flameOf, wornFlame } from './_lantern_flames.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView } from './_lantern_events.js';
 
@@ -688,6 +688,8 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
+    // Black over the colour (non-empty: on; never set: as `flame` says, see _lantern_flames.js)
+    ...(h.dark === undefined ? {} : { dark: h.dark }),
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
     frame: h.frame || '',
     frames: String(h.frames || '')
@@ -1476,7 +1478,18 @@ export async function stoke({
         ['GET', k.beacon],
         ['GET', k.rarity],
         ['HGETALL', k.hearth],
-        ['HMGET', k.player, 'boost', 'boostUntil', 'flame', 'rewardAt', 'ach', 'achNew'],
+        [
+          'HMGET',
+          k.player,
+          'boost',
+          'boostUntil',
+          'flame',
+          'rewardAt',
+          'ach',
+          'achNew',
+          'flames',
+          'dark',
+        ],
         ['GET', k.dropHold],
       ],
       { env },
@@ -1492,7 +1505,12 @@ export async function stoke({
       rand,
       stickers,
       hearth: hearthAt,
-      flame: mine?.[2],
+      // The look they stoke in: their colour, with black over it if that is on
+      flame: wornFlame({
+        flame: mine?.[2],
+        flames: String(mine?.[6] || '').split(','),
+        dark: mine?.[7],
+      }).look,
       rewardAt: mine?.[3],
     });
     const [saved] = await store(

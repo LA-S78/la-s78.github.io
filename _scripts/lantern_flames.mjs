@@ -6,9 +6,11 @@
 //    hue, saturated and bright; the edge softened) are turned to the colour's hue, their
 //    brightness kept. A pixel that looks the same in the cold brazier is a decoration (the
 //    Christmas ribbons, the New Year sun), not fire, so it keeps its colour (owner,
-//    2026-12-18). Black isn't a hue: its flame is the fire's light turned round (a black core,
-//    a crisp white outline where it meets the air, a faint silver sheen and a dark haze).
-//    Writes images/lantern/flames/<colour>/[<theme>/]brazier-<state>.webp.
+//    2026-12-18). Black burns over a colour (api/_lantern_flames.js, the looks named
+//    <colour>-black). Over white it is made here: the fire's light turned round (a black core,
+//    a crisp white outline where it meets the air, a faint silver sheen and a dark haze). Over
+//    the others it is a painted flame: _scripts/lantern_black.py makes those braziers (run it
+//    first). Writes images/lantern/flames/<look>/[<theme>/]brazier-<state>.webp.
 // 2. Scenes. Each scene is two paintings (owner, 2026-12-18, from Gemini): the courtyard unlit
 //    (scene-base.webp) and the fire's light alone on black (scene-light.webp), laid on it with
 //    a screen blend. The light is tinted to each colour: images/lantern/flames/<colour>/<theme>/
@@ -20,10 +22,10 @@
 //    (gold too).
 //
 // Run by hand after changing a brazier, a scene, a colour or `--ln-floor` (from the root):
-//     node _scripts/lantern_flames.mjs [gold|colour …]   (run a few side by side)
+//     node _scripts/lantern_flames.mjs [gold|look …]   (run a few side by side)
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { FLAMES } from '../api/_lantern_flames.js';
+import { LOOKS } from '../api/_lantern_flames.js';
 import { changed, mux } from '../api/_lantern_eventpic.js';
 import { hsv, rgb, screen, hex, turn, hueFrame, blackFrame } from './lantern_recolour.mjs';
 
@@ -81,7 +83,7 @@ async function encode(list, w, h, delay, { quality = 82, alpha = true, tolerance
 function tint(data, f) {
   if (!f.id) return data;
   const out = Buffer.from(data);
-  const gain = f.id === 'black' ? 0.85 : 1;
+  const gain = f.dark ? 0.85 : 1;
   for (let i = 0; i < data.length; i += 4) {
     const [h, s, v] = hsv(data[i], data[i + 1], data[i + 2]);
     const c = rgb(turn(f.hue, h), Math.min(1, s * f.sat), Math.min(1, v * gain));
@@ -93,9 +95,10 @@ function tint(data, f) {
 const only = process.argv.slice(2);
 const looks = [
   GOLD,
-  ...FLAMES.map((f) => ({
+  ...LOOKS.map((f) => ({
     ...f,
-    glow: f.id === 'black' ? [150, 160, 185] : hex(f.ember[1]),
+    // Black's own light (over gold and white) is a faint silver
+    glow: f.sat < 0.1 ? [150, 160, 185] : hex(f.ember[1]),
   })),
 ].filter((f) => !only.length || only.includes(f.id || 'gold'));
 const dirOf = (f, theme) => `${ROOT}${f.id ? `flames/${f.id}/` : ''}${theme}`;
@@ -106,8 +109,8 @@ const save = (file, buf) => {
 };
 
 for (const f of looks) {
-  // 1. Braziers (gold's are the painted ones)
-  if (f.id) {
+  // 1. Braziers (gold's are the painted ones; black's over a colour, lantern_black.py's)
+  if (f.id && (!f.dark || f.id === 'white-black')) {
     for (const theme of THEMES) {
       const cold = (await frames(`${ROOT}${theme}brazier-cold.webp`)).list[0];
       for (const st of STATES) {
@@ -122,7 +125,7 @@ for (const f of looks) {
         }
         const { list, w, h, delay } = await frames(from);
         const out = list.map((d) =>
-          f.id === 'black' ? blackFrame(d, w, h, cold) : hueFrame(d, w, h, f, cold),
+          f.dark ? blackFrame(d, w, h, cold) : hueFrame(d, w, h, f, cold),
         );
         save(`${dirOf(f, theme)}brazier-${st}.webp`, await encode(out, w, h, delay));
       }

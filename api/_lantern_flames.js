@@ -10,8 +10,18 @@
 // is drawn at run time. images/lantern/flames/<colour>/[<theme>/]brazier-<state>.webp and, for
 // the themes with a scene, post-<state>.webp.
 //
-// In the player's hash (api/_lantern.js): `flame` (the one worn; empty: gold) and `flames`
-// (those bought, comma-separated). The beacon keeps the last stoker's in `last.flame`.
+// Black is not a colour of its own but burns over one (owner, 2026-12-22: "a modifier, rather
+// than a base colour"): a player who owns it switches it on and off, whatever colour they
+// wear. Over gold it is the plain black flame; over blue, green or violet a black flame lit in
+// that colour (Gemini's painted flame, _scripts/lantern_black.py); over white the first black
+// flame (white-edged, made from the painted fire). What the beacon shows is a "look": a
+// colour, or '<colour>-black' ('gold-black': plain black; new names, so no picture kept by a
+// browser or by Discord under the first black's address is shown for them).
+//
+// In the player's hash (api/_lantern.js): `flame` (the colour worn; empty: gold), `flames`
+// (those bought, comma-separated, black among them) and `dark` (non-empty: black burns over
+// the colour). Before black was a switch it was worn as a colour: `flame` 'black' with no
+// `dark` reads as gold with black on. The beacon keeps the last stoker's look in `last.flame`.
 
 import { store } from './_map_session.js';
 import { lanternPrefix } from './_lantern.js';
@@ -52,9 +62,8 @@ export const FLAMES = [
     ember: ['#ffffff', '#e5e7eb', '#9ca3af'],
   },
   {
-    // Black with a white edge (owner, 2026-12-18): not a hue, so drawn its own way (the
-    // flame's light turned round: a black core, a crisp white outline, a faint silver sheen
-    // and a dark haze; _scripts/lantern_flames.mjs). On the page, dark smoke with white sparks.
+    // Black: bought like a colour, worn over one (see the top; DARK below). Its hue and
+    // saturation are the plain black flame's faint silver light.
     id: 'black',
     cost: 300,
     hue: 220,
@@ -63,45 +72,108 @@ export const FLAMES = [
     ember: ['#ffffff', '#cbd5e1', '#0b0b0f'],
   },
 ];
-export const FLAME_IDS = FLAMES.map((f) => f.id);
+export const DARK = 'black';
+/** The colours black burns over (all but itself; gold is ''). */
+export const COLOURS = FLAMES.filter((f) => f.id !== DARK);
+/** A colour with black over it, as the beacon shows it ('' : gold, so plain black). */
+export const darkLook = (colour) => `${colour || 'gold'}-${DARK}`;
+/**
+ * Every look the beacon can burn in but gold: each colour, plain black and each colour under
+ * black, with the light it gives (hue, saturation, embers). The pictures' folders are named
+ * after them (images/lantern/flames/<look>/).
+ */
+export const LOOKS = [
+  ...COLOURS.map((f) => ({ id: f.id, hue: f.hue, sat: f.sat, ember: f.ember })),
+  ...[FLAMES.find((f) => f.id === DARK), ...COLOURS].map((f) => ({
+    id: darkLook(f.id === DARK ? '' : f.id),
+    dark: true,
+    // Over white (and gold) the light is black's own faint silver
+    hue: f.id === 'white' ? 220 : f.hue,
+    sat: f.id === 'white' ? 0.08 : f.sat,
+    ember: f.id === DARK || f.id === 'white' ? f.ember : [f.ember[0], f.ember[1], '#0b0b0f'],
+  })),
+];
+export const FLAME_IDS = LOOKS.map((f) => f.id);
 
-/** A flame worth showing: one of the colours (gold, the beacon's own, is ''). */
-export const flameOf = (id) => (FLAME_IDS.includes(String(id || '')) ? String(id) : '');
+/** A look worth showing: one of LOOKS (gold, the beacon's own, is ''; 'black': as it was kept). */
+export const flameOf = (id) => {
+  const look = String(id || '') === DARK ? darkLook('') : String(id || '');
+  return FLAME_IDS.includes(look) ? look : '';
+};
 
-/** Every colour for a player (gold first, always theirs), and the one they wear. */
+/**
+ * What a player's hash says they wear: { colour ('' : gold), dark (black over it), look (as
+ * the beacon shows it) }. Only what they own counts.
+ */
+export function wornFlame(p) {
+  const owned = new Set(p?.flames || []);
+  const was = String(p?.flame || '') === DARK; // black worn as a colour, before it was a switch
+  const id = was ? '' : String(p?.flame || '');
+  const colour = COLOURS.some((f) => f.id === id) && owned.has(id) ? id : '';
+  const dark = owned.has(DARK) && (p?.dark === undefined || p?.dark === null ? was : !!p.dark);
+  return { colour, dark, look: dark ? darkLook(colour) : colour };
+}
+
+/**
+ * Every colour for a player (gold first, always theirs) and the one they wear; black apart
+ * (`dark`: { owned, on, cost }), and the look the two make.
+ */
 export function flameList(p) {
   const owned = new Set(p?.flames || []);
   const list = [
     { id: '', owned: true, cost: 0 },
-    ...FLAMES.map((f) => ({ id: f.id, owned: owned.has(f.id), cost: f.cost })),
+    ...COLOURS.map((f) => ({ id: f.id, owned: owned.has(f.id), cost: f.cost })),
   ];
-  const worn = flameOf(p?.flame);
-  return { list, worn: owned.has(worn) ? worn : '' };
+  const { colour, dark, look } = wornFlame(p);
+  return {
+    list,
+    worn: colour,
+    dark: { owned: owned.has(DARK), on: dark, cost: FLAMES.find((f) => f.id === DARK).cost },
+    look,
+  };
 }
 
 /**
- * A player chooses a flame ('' = gold), buying it first if they haven't. Returns { result:
- * 'ok', id, bought, coins? }, 'poor' ({ coins, cost }), 'none' (no such colour) or 'new'
- * (never played).
+ * A player chooses a flame ('' = gold), buying it first if they haven't. 'black' switches
+ * black on over their colour, or off if it is on (bought first, and then on). Returns {
+ * result: 'ok', id, bought, coins?, dark? (black: on or off now) }, 'poor' ({ coins, cost }),
+ * 'none' (no such colour) or 'new' (never played).
  */
 export async function chooseFlame({ uid, id, player, env = process.env }) {
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   const key = `${lanternPrefix(env)}p:${uid}`;
   const want = String(id || '');
+  const now = wornFlame(player);
+  // Black worn the old way (as a colour): written the new way with whatever is chosen
+  const old = String(player.flame || '') === DARK ? [['HSET', key, 'flame', '', 'dark', DARK]] : [];
   if (!want) {
-    await store([['HSET', key, 'flame', '']], { env });
+    await store([...old, ['HSET', key, 'flame', '']], { env });
     return { result: 'ok', id: '', bought: false };
   }
   const f = FLAMES.find((x) => x.id === want);
   if (!f) return { result: 'none' };
-  const [done, coins] = await store(
-    [
-      ['EVAL', BUY_COSMETIC, 1, key, want, f.cost, 'flames', 'flame'],
-      ['HGET', key, 'coins'],
-    ],
-    { env },
-  );
+  if (want === DARK && now.dark) {
+    await store([...old, ['HSET', key, 'dark', '']], { env });
+    return { result: 'ok', id: DARK, bought: false, dark: false };
+  }
+  const [done, coins] = (
+    await store(
+      [
+        ...old,
+        // Black is kept in `dark` (on over the colour); a colour in `flame`
+        ['EVAL', BUY_COSMETIC, 1, key, want, f.cost, 'flames', want === DARK ? 'dark' : 'flame'],
+        ['HGET', key, 'coins'],
+      ],
+      { env },
+    )
+  ).slice(-2);
   if (Number(done) === 0) return { result: 'poor', coins: Number(coins) || 0, cost: f.cost };
-  return { result: 'ok', id: want, bought: Number(done) === 1, coins: Number(coins) || 0 };
+  return {
+    result: 'ok',
+    id: want,
+    bought: Number(done) === 1,
+    coins: Number(coins) || 0,
+    ...(want === DARK ? { dark: true } : {}),
+  };
 }

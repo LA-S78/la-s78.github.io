@@ -187,9 +187,12 @@ import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
 function flamesView(me) {
-  const { list, worn } = flameList(me);
+  const { list, worn, dark, look } = flameList(me);
   return {
     worn,
+    // Black burns over the colour worn (a switch); `look` is what the two make
+    dark,
+    look,
     list: list.map((f) => ({ ...f, ember: FLAMES.find((x) => x.id === f.id)?.ember || null })),
   };
 }
