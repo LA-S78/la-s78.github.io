@@ -81,9 +81,11 @@ async function respond(req, res) {
           String(r)
             .replace(/[@\[\]]/g, '')
             .trim()
-            .toLowerCase(),
+            .toLowerCase()
+            .slice(0, 40),
         )
         .filter(Boolean)
+        .slice(0, 20)
     : [];
 
   // Validate Operations Alert Channel ID
