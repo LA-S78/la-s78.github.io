@@ -151,6 +151,10 @@ def apply_change(source, s, dry):
         data = base64.b64decode(s.get('sticker') or '')
         if not at or not (data[:4] == b'RIFF' and data[8:12] == b'WEBP'):
             return source, f'skipped {s.get("key")}: no webp picture'
+        # (run twice on the same file, the second run moved the NEW picture over the kept
+        # original in old/, losing it; as apply_alt_edit below)
+        if edited == str(at):
+            return source, f'skipped {s.get("key")}: {sid} has this picture already'
         was_tool = prop(line, 'tool') == 'true' and not edited or prop(line, 'wasTool') == 'true'
         new = set_props(
             line,

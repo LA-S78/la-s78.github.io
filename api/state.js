@@ -146,7 +146,15 @@ async function handler(req, res) {
     };
     // Approved card pictures (api/_alliance_images.js): { TAG: { card, wide } }
     const allianceImages = liveImages(gist, mapState.alliances || {});
-    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...gistJson(gist, 'calendar-state.json', {}) };
+    // (a calendar file that can't be read must not take the map, alliances and stats down
+    // with it: the defaults then, as /api/calendar does)
+    let savedCalendar = {};
+    try {
+      savedCalendar = gistJson(gist, 'calendar-state.json', {});
+    } catch (err) {
+      console.error('State: the calendar file could not be read:', err.message);
+    }
+    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...savedCalendar };
     // The round this week belongs to: a new one starts with its Off-Week, on Monday, though
     // it's saved only at Friday's reward period (api/_rotation_schedule.js roundFor)
     const resolvedCycleState = resolveCycleState(

@@ -127,9 +127,16 @@ async function respond(req, res) {
 
       // Added to the stored list as it is when saving (updateGist), so two events made at
       // the same moment are both kept.
+      let full = false;
       await updateGist(
         (fresh) => {
           const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+          // (counted against the list as it is when saving)
+          const own = (state.custom_events || []).filter((e) => e.scope === callerScope);
+          if (own.length >= MAX_EVENTS) {
+            full = true;
+            return null;
+          }
           state.custom_events = [...(state.custom_events || []), newEvent];
           state.custom_events.sort((a, b) => new Date(a.start) - new Date(b.start));
           return { files: { 'calendar-state.json': state } };
@@ -137,6 +144,9 @@ async function respond(req, res) {
         { gist },
       );
 
+      if (full) {
+        return res.status(400).json({ error: say('api_events.too_many', { max: MAX_EVENTS }) });
+      }
       return res.status(200).json({
         success: true,
         message: say('api_events.published', { title: newEvent.title }),
@@ -409,6 +419,12 @@ function cleanReminderFields({
   };
 }
 
+// An event's longest title and description, and the most events one alliance (or the
+// server-wide list) may hold at once
+const MAX_TITLE = 100;
+const MAX_DESCRIPTION = 1000;
+const MAX_EVENTS = 60;
+
 function cleanEventFields(eventData, isGlobalAdmin) {
   const {
     title,
@@ -470,10 +486,15 @@ function cleanEventFields(eventData, isGlobalAdmin) {
 
   return {
     fields: {
+      // Cut to a sane length (2026-12-23): neither had a limit, and the calendar's file is
+      // read whole by /api/state, which fails for everyone once GitHub truncates it at 1 MB
       title: String(title)
         .trim()
-        .replace(/^\[(GLOBAL|[A-Z0-9]+)\]\s*/i, ''),
-      description: String(description || '').trim(),
+        .replace(/^\[(GLOBAL|[A-Z0-9]+)\]\s*/i, '')
+        .slice(0, MAX_TITLE),
+      description: String(description || '')
+        .trim()
+        .slice(0, MAX_DESCRIPTION),
       start: startUtc.toISOString(),
       end: endUtc.toISOString(),
       time_gt,
