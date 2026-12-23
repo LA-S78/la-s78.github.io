@@ -286,9 +286,13 @@ export function validateProposal(payload) {
     }
     if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('IDs');
   } else if (type === 'override') {
-    if (!smallInt(Number(payload.targetWeek), 1, 4) || !shortText(payload.threatName, 64)) {
+    // Weeks 1 and 2 only (2026-12-23): the swap moves the week's alliance to Week 3, so
+    // "Week 3" undid itself and "Week 4" wiped Week 3's holder
+    if (!smallInt(Number(payload.targetWeek), 1, 2) || !shortText(payload.threatName, 64)) {
       return bad('defense override');
     }
+    if (![undefined, null, 'swap', 'buyout'].includes(payload.action))
+      return bad('defense override');
     if (!shortText(payload.displacedAlly, 20) || !shortText(payload.action, 20))
       return bad('defense override');
   }

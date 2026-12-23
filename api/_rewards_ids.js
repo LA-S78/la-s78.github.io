@@ -4,7 +4,8 @@
 //
 // rewards-data.json (`version: 2` when moved), alliances by ID in:
 //   - cycle_state.active_schedule (each seat: downtime, week_1, …) and cycle_state.cohort_seats;
-//   - wartime_buyouts[]: `beneficiary` and `displaced`;
+//   - wartime_buyouts[]: `beneficiary`, `displaced` and `defender` (2026-12-23: as a tag, a
+//     renamed defender stopped paying while the beneficiary still received);
 //   - period.handed_out: each chest's `alliance`, and the alliance part of its key
 //     ("<alliance>:<pool>:<chest>:<name>").
 //   Left as written (history): cycle_state.history and buyout_history.
@@ -68,6 +69,7 @@ function convertRewards(state, ref) {
             ...b,
             ...('beneficiary' in b ? { beneficiary: ref(b.beneficiary) } : {}),
             ...('displaced' in b ? { displaced: ref(b.displaced) } : {}),
+            ...('defender' in b ? { defender: ref(b.defender) } : {}),
           }
         : b,
     );
