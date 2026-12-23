@@ -102,7 +102,7 @@ export const STICKERS = [
   { id: 'dracarys', name: 'Dracarys', player: 'NoShameNoGainDrac', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'maus', name: 'Maus', player: '•ArchaicMaus•', rank: 'R3', rarity: 'common', image: true },
   { id: 'daggeredwolf', name: 'DaggeredWolf', player: 'Daggeredwolf', rank: 'R2', rarity: 'common', image: true },
-  { id: 'mizushine', name: 'Mizushine', player: 'Mizushine', rank: 'R3', rarity: 'epic', image: true },
+  { id: 'mizushine', name: 'Mizushine', player: 'Mizushine', rank: 'R3', rarity: 'epic', image: true, alt: true },
   { id: 'capricorn', name: 'Capricorn', player: '~Capricorn', rank: 'R3', rarity: 'rare', image: true },
   { id: 'banina', name: 'Banina', player: 'Banina', rank: 'R3', rarity: 'common', image: true },
   { id: 'jaja', name: 'Jaja', player: 'ArchaJA25', rank: 'R3', rarity: 'rare', image: true },
@@ -112,7 +112,7 @@ export const STICKERS = [
   { id: 'squash', name: 'Squash', player: 'Squash9', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'mafi', name: 'Mafi', player: 'Mafí', rank: 'R3', rarity: 'rare', image: true },
   { id: 'zombievalphalk', name: 'ZombieValphalk', player: 'ZombieArch', rank: 'R3', rarity: 'common', image: true },
-  { id: 'spudrulez', name: 'Spudrulez', player: 'Spudrulez', rank: 'R3', rarity: 'rare', image: true },
+  { id: 'spudrulez', name: 'Spudrulez', player: 'Spudrulez', rank: 'R3', rarity: 'rare', image: true, alt: true },
   { id: 'elektron', name: 'Elektron', player: 'ELEKTRON4Arch', rank: 'R3', rarity: 'common', image: true },
   { id: 'zauldicht', name: 'Zauldicht', player: 'zauldichtArch', rank: 'R3', rarity: 'uncommon', image: true, shinyFx: true },
   { id: 'kleosia', name: 'Kleosia', player: 'KleoGoldenArch', rank: 'R2', rarity: 'common', image: true },
@@ -199,4 +199,10 @@ export const STICKERS = [
   { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true },
   // Added 2026-12-22 from Steward Tools' New stickers
   { id: 'goldeneggie', name: 'Golden Eggie', extra: true, rarity: 'rare', image: true, tool: true },
+  // Added 2026-12-23 from Steward Tools' New stickers
+  { id: 'laecaon', name: 'Laecaon', player: 'LaecaonAFK', alliance: 'HOT', server: 87, rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'ladydynamt', name: 'LadyDynamt', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'asha', name: 'Asha', player: 'ArchaicAsha', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'fen', name: 'Fen', player: '•FENRIR•', alliance: 'RÂVN', rank: 'R5', rarity: 'common', image: true, tool: true },
+  { id: 'modeerf', name: 'Modeerf', player: 'Modeerf', rank: 'R4', rarity: 'relic', image: true, tool: true },
 ];
