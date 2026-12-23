@@ -25,7 +25,8 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
 import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
 import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
-import { SEASON2_SQUARE } from './_map_seasons.js';
+import { SEASON2_SQUARE, plainTag } from './_map_seasons.js';
+import s1Cities from './_cities_data.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
 import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
 import { DONE_FILE, withoutDone } from './_daily_done.js';
@@ -106,6 +107,9 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           // Season 2's squares (S2_A1 … S2_M13) are the shared Season 2 plan's.
           const register = readRegister(gist);
           Object.entries(changes).forEach(([cityId, change]) => {
+            // (checked when sent; a file from before that check is held to the same rule)
+            const known = SEASON2_SQUARE.test(cityId) || Object.hasOwn(s1Cities, cityId);
+            if (!known || !plainTag(change?.to)) return;
             const key = SEASON2_SQUARE.test(cityId) ? 'season2_ownership' : 'territory_ownership';
             if (!currentState[key] || typeof currentState[key] !== 'object') currentState[key] = {};
             currentState[key][cityId] = {

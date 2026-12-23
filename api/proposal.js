@@ -24,7 +24,8 @@ import { overrideCorrected, overridesOnHold } from './_cycle_clock.js';
 import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 import s2Squares from './_cities_s2_data.js';
-import { SEASON2_SQUARE } from './_map_seasons.js';
+import { SEASON2_SQUARE, proposalSeason } from './_map_seasons.js';
+import s1Cities from './_cities_data.js';
 import { withUsage } from './_usage.js';
 
 const POOL_LIMITS = {
@@ -232,16 +233,8 @@ export function validateProposal(payload) {
   } else if (type === 'map') {
     const c = payload.changes;
     if (!isObj(c) || Object.keys(c).length > 1000) return bad('map changes');
-    for (const [cityId, change] of Object.entries(c)) {
-      if (
-        cityId.length > 80 ||
-        !isObj(change) ||
-        !shortText(change.from, 40) ||
-        !shortText(change.to, 40)
-      ) {
-        return bad('map change');
-      }
-    }
+    // (squares of one season's map, and plain short tags: api/_map_seasons.js)
+    if (!proposalSeason(c, s1Cities)) return bad('map change');
     if (payload.image !== undefined && payload.image !== null) {
       if (typeof payload.image !== 'string' || !payload.image.startsWith('data:image/'))
         return bad('map image');
@@ -470,7 +463,9 @@ export async function dispatchProposal(payload, botToken, submitter) {
       // 2. MAP TERRITORY PROPOSAL
       // ======================================================================
       case 'map': {
-        const { notes, totalChanges, changes, image } = payload;
+        const { notes, changes, image } = payload;
+        // Counted here: the sender's own figure isn't shown (2026-12-23)
+        const totalChanges = Object.keys(changes || {}).length;
 
         if (!changes || totalChanges === 0) {
           return result(400, { error: say('api_proposals.no_changes') });
@@ -480,11 +475,23 @@ export async function dispatchProposal(payload, botToken, submitter) {
         const season2 = Object.keys(changes).some((id) => SEASON2_SQUARE.test(id));
         const placeName = (id) =>
           SEASON2_SQUARE.test(id) ? s2Squares[id]?.name || id : id.replace(/_/g, ' ');
-        const changeList = Object.entries(changes)
-          .map(
-            ([cityId, shift]) => `• **${placeName(cityId)}**: \`${shift.from}\` ➔ \`${shift.to}\``,
-          )
-          .join('\n');
+        // As many whole lines as the field holds, then how many more there are (a list cut
+        // mid-line read as complete)
+        const lines = Object.entries(changes).map(
+          ([cityId, shift]) =>
+            `• **${placeName(cityId)}**: \`${shift.from ?? 'Unclaimed'}\` ➔ \`${shift.to}\``,
+        );
+        let shown = 0;
+        let length = 0;
+        while (shown < lines.length && length + lines[shown].length + 1 <= 960) {
+          length += lines[shown].length + 1;
+          shown++;
+        }
+        const changeList =
+          lines.slice(0, shown).join('\n') +
+          (shown < lines.length
+            ? `\n*…and ${lines.length - shown} more (all in the attached file)*`
+            : '');
 
         const embed = {
           title: season2 ? '⚔️ New Season 2 Map Proposal' : '⚔️ New Map Strategy Proposal',
@@ -497,7 +504,7 @@ export async function dispatchProposal(payload, botToken, submitter) {
             { name: '⚖️ Status', value: '⏳ **Pending Leadership Review**', inline: false },
             {
               name: 'Proposed Shifts',
-              value: changeList.length > 1024 ? changeList.substring(0, 1020) + '...' : changeList,
+              value: changeList,
             },
           ],
           footer: { text: 'Last Asylum Map Proposal' },
