@@ -25,12 +25,16 @@
 
   /**
    * Odds & ends start Rare, players Common (owner, 2026-12-20: "Rare is the usual rarity"),
-   * until the rarity is picked by hand.
+   * heroes Epic (owner, 2026-12-23), until the rarity is picked by hand.
    */
+  const START_RARITY = { extra: 'rare', hero: 'epic' };
   function defaultRarity(kindSelect, raritySelect) {
     if (raritySelect.dataset.touched) return;
-    raritySelect.value = kindSelect.value === 'extra' ? 'rare' : 'common';
+    raritySelect.value = START_RARITY[kindSelect.value] || 'common';
   }
+  /** Not a player (Odds & ends, a hero): no player's name, ID, alliance or rank to give. */
+  const noPlayer = (kind) => kind === 'extra' || kind === 'hero';
+  const KINDS = ['member', 'guest', 'hero', 'extra'];
   const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
   const MAX_SEND = 3_000_000; // each picture, as the server takes it
   // A whole request (both pictures, as text): Vercel refuses anything over 4.5 MB before the
@@ -253,7 +257,7 @@
         <label class="sn-field"><span>${esc(L('name'))}</span><input type="text" id="sn-name" maxlength="40" autocomplete="off"></label>
         <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
         <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind" data-site-select>
-          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('extra', L('kind_extra'))}</select></label>
+          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('hero', L('kind_hero'))}${opt('extra', L('kind_extra'))}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('player_either'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
         <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank" data-site-select>${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
         <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
@@ -297,7 +301,7 @@
 
     function showKind() {
       const k = kind();
-      el.querySelectorAll('.sn-player').forEach((x) => (x.hidden = k === 'extra'));
+      el.querySelectorAll('.sn-player').forEach((x) => (x.hidden = noPlayer(k)));
       el.querySelectorAll('.sn-guest').forEach((x) => (x.hidden = k !== 'guest'));
       $('sn-kind-note').textContent = L(`kind_${k}_note`);
       ready();
@@ -317,7 +321,7 @@
         state.made &&
         $('sn-name').value.trim() &&
         /^[a-z0-9]{2,24}$/.test(id) &&
-        (kind() === 'extra' || $('sn-player').value.trim() || $('sn-pid').value.trim()) &&
+        (noPlayer(kind()) || $('sn-player').value.trim() || $('sn-pid').value.trim()) &&
         (kind() !== 'guest' || $('sn-alliance').value.trim());
       $('sn-send').disabled = !ok || state.busy;
     }
@@ -527,7 +531,8 @@
       state.alt = { id, name };
       $('sn-name').value = name;
       $('sn-id').value = id;
-      $('sn-kind').value = guest === 'extras' ? 'extra' : guest ? 'guest' : 'member';
+      $('sn-kind').value =
+        guest === 'heroes' ? 'hero' : guest === 'extras' ? 'extra' : guest ? 'guest' : 'member';
       if (rank) $('sn-rank').value = rank;
       $('sn-rarity').value = rarity;
       showKind();
@@ -722,12 +727,12 @@
           name: $('sn-name').value.trim(),
           id: $('sn-id').value.trim(),
           kind: k,
-          player: k === 'extra' ? '' : $('sn-player').value.trim(),
+          player: noPlayer(k) ? '' : $('sn-player').value.trim(),
           rank: $('sn-rank').value,
           alliance: k === 'guest' ? $('sn-alliance').value.trim() : '',
           server: k === 'guest' ? $('sn-server').value.trim() : '',
           rarity: $('sn-rarity').value,
-          pid: k === 'extra' ? '' : $('sn-pid').value.trim(),
+          pid: noPlayer(k) ? '' : $('sn-pid').value.trim(),
           raw,
           sticker,
         });
@@ -770,7 +775,7 @@
       v ? new Date(v).toLocaleDateString(lang, { day: 'numeric', month: 'short' }) : '';
 
     function who(s) {
-      if (s.kind === 'extra') return L('kind_extra');
+      if (noPlayer(s.kind)) return L(`kind_${s.kind}`);
       const rank = s.rank ? ` · ${s.rank}` : '';
       const player = s.player || L('by_id');
       if (s.kind === 'guest')
@@ -835,7 +840,7 @@
       return `<form class="sn-details" data-key="${esc(s.key || s.id)}" novalidate>
         <p class="sn-details-title">${esc(L('details_title', { name: s.name }))}</p>
         ${f('name', L('name'), text('name', s.name, 40))}
-        ${f('kind', L('kind'), `<select data-f="kind" data-site-select>${['member', 'guest', 'extra'].map((k) => opt(k, L(`kind_${k}`), s.kind === k)).join('')}</select>`)}
+        ${f('kind', L('kind'), `<select data-f="kind" data-site-select>${KINDS.map((k) => opt(k, L(`kind_${k}`), s.kind === k)).join('')}</select>`)}
         ${f('player', L('player_either'), text('player', s.player, 40), ' sn-player')}
         ${f('rank', L('rank'), `<select data-f="rank" data-site-select>${RANKS.map((r) => opt(r, r, r === (s.rank || 'R3'))).join('')}</select>`, ' sn-player')}
         ${f('alliance', L('alliance'), text('alliance', s.alliance, 8), ' sn-guest')}
@@ -853,7 +858,7 @@
     /** Shows the details form's fields for its kind. */
     function detailsKind(form) {
       const k = form.querySelector('[data-f="kind"]').value;
-      form.querySelectorAll('.sn-player').forEach((x) => (x.hidden = k === 'extra'));
+      form.querySelectorAll('.sn-player').forEach((x) => (x.hidden = noPlayer(k)));
       form.querySelectorAll('.sn-guest').forEach((x) => (x.hidden = k !== 'guest'));
     }
 
@@ -871,12 +876,12 @@
         id: key,
         name: v('name'),
         kind: k,
-        player: k === 'extra' ? '' : v('player'),
+        player: noPlayer(k) ? '' : v('player'),
         rank: v('rank'),
         alliance: k === 'guest' ? v('alliance') : '',
         server: k === 'guest' ? v('server') : '',
         rarity: v('rarity'),
-        pid: k === 'extra' ? '' : v('pid'),
+        pid: noPlayer(k) ? '' : v('pid'),
       }).catch(() => ({ ok: false, json: {} }));
       if (!ok) {
         btn.disabled = false;

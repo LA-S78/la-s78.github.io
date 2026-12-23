@@ -485,27 +485,30 @@ export async function bookImage({
   // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night
   // blue for the guests from afar, as on the page)
   // (and moss green for Odds & ends)
-  // (and gold for the achievements)
+  // (and gold for the achievements, royal purple for the heroes)
+  const heroes = guest === 'heroes';
   const afar = guest === 'afar';
   const extras = guest === 'extras';
   const achieve = guest === 'achieve';
   const ink = achieve
     ? '#78350f'
-    : extras
-      ? '#365314'
-      : afar
-        ? '#1e3a8a'
-        : guest
-          ? '#a8431a'
-          : '#6b4e2e';
+    : heroes
+      ? '#581c87'
+      : extras
+        ? '#365314'
+        : afar
+          ? '#1e3a8a'
+          : guest
+            ? '#a8431a'
+            : '#6b4e2e';
   const heading = (page, text, anchor = 'start') =>
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
-     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
+     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
     ? PAGES.map((p, n) =>
         onPage(
           n,
-          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
+          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : heroes ? '#9333ea' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
         ),
       ).join('')
     : '';

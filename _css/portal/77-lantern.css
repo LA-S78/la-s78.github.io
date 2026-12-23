@@ -2094,6 +2094,18 @@
   border-bottom-color: rgba(30, 58, 138, 0.55);
 }
 
+/* Heroes (the game's own characters): the same leaf, edged in royal purple */
+.ln-guest.is-heroes {
+  background:
+    linear-gradient(rgba(147, 51, 234, 0.07), rgba(147, 51, 234, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #581c87;
+}
+.ln-guest.is-heroes .ln-page-meta {
+  color: #581c87;
+  border-bottom-color: rgba(88, 28, 135, 0.55);
+}
+
 /* Odds & ends (not players): the same leaf, edged in moss green */
 .ln-guest.is-extras {
   background:

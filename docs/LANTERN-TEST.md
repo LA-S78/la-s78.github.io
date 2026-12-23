@@ -122,6 +122,9 @@ Pick 3 to 5 players, ideally in different time zones.
 - [ ] **Guests:** Seventy (PHNX) is on the ember-edged guest leaf under the journal, not on
       the WLO pages, in both sort orders; in the Discord book, on the last spread with an ember
       heading. Claiming Seventy counts towards the album and the reply says [PHNX].
+- [ ] **Heroes:** once a hero sticker exists, it is on its own leaf (royal purple, "Last
+      Asylum's own heroes…") just before Odds & ends; its view says "Heroes · Epic" with no
+      rank; Discord's book has a Heroes spread and `/stickers` a 🦸 **Heroes** list.
 - [ ] **Odds & ends:** Brick is on the last leaf (moss green, "Not players…"), after Guests
       from afar, in both sort orders; its view says "Odds & ends · Rare" with no rank; in the
       Discord book it has the last, green spread; a claim of Brick says 🎲.
