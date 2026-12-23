@@ -2357,11 +2357,15 @@ async function check() {
     if (status === 401) return gate('signed-out');
     if (status === 403) {
       // May no longer play: this device's alerts stop too (2026-12-23: they went on for up
-      // to 30 days, with no way left to turn them off but the browser's own settings)
-      dropDevice();
+      // to 30 days, with no way left to turn them off but the browser's own settings). Only
+      // once it has lasted: a "no" can be Discord not answering for a few minutes.
+      state.refusedAt ||= Date.now();
+      if (Date.now() - state.refusedAt >= REFUSED_MS) dropDevice();
+      state.timer = setTimeout(check, REFUSED_MS / 2);
       return gate('not-wlo');
     }
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
+    state.refusedAt = 0;
     gate('');
     // (An answer older than what the page already shows, overtaken by a press's own answer
     // or the live news while it was on its way, isn't put back)
@@ -2935,8 +2939,9 @@ function calmAlerts() {
   for (const n of alerts.notes.splice(0)) n.close();
   navigator.serviceWorker
     ?.getRegistration()
-    .then((reg) => reg?.getNotifications({ tag: 'ln-alert' }))
-    .then((list) => list?.forEach((n) => n.close()))
+    .then((reg) => reg?.getNotifications())
+    // (the page's own "ln-alert", and a phone alert's "ln-<kind>": sw.js 5c)
+    .then((list) => list?.forEach((n) => /^ln-/.test(n.tag || '') && n.close()))
     .catch(() => {});
 }
 
@@ -2986,6 +2991,7 @@ const fromB64u = (s) =>
 
 /** This device's subscription (made, or made again for a new key, when `make`). */
 /** This device's alerts off, for someone who may no longer play. Quietly; once a visit. */
+const REFUSED_MS = 30 * 60 * 1000;
 let dropped = false;
 async function dropDevice() {
   if (dropped || !('serviceWorker' in navigator) || !('PushManager' in window)) return;

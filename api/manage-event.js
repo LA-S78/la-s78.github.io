@@ -132,8 +132,15 @@ async function respond(req, res) {
       await updateGist(
         (fresh) => {
           const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
-          // (counted against the list as it is when saving)
-          const own = (state.custom_events || []).filter((e) => e.scope === callerScope);
+          // (counted against the list as it is when saving; only what's still to come:
+          // an ended one-off stays stored but is shown nowhere, so couldn't be deleted)
+          const nowMs = Date.now();
+          const own = (state.custom_events || []).filter(
+            (e) =>
+              sameScope(e.scope, callerScope) &&
+              ((e.recurrence && e.recurrence !== 'none') ||
+                !(new Date(e.end || e.start).getTime() < nowMs)),
+          );
           if (own.length >= MAX_EVENTS) {
             full = true;
             return null;
