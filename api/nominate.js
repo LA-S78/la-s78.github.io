@@ -75,15 +75,23 @@ async function respond(req, res) {
           tags.map((tag) => fetchAlliance(tag, { timeoutMs: 3000, use: 'alliance' })),
         );
         const pictures = {};
-        // Current names by player ID, so a renamed player shows their new name
-        const players = {};
+        // Who a listed player is now, worked out here so no player ID leaves the server
+        // (2026-12-23: this answer is public and used to carry every member's ID):
+        // { TAG: { listed name: current name, or null for one who left } }, changes only
+        const now = {};
         tags.forEach((tag, i) => {
           if (!found[i]) return;
           pictures[tag] = memberPictures(found[i], allianceFrame(gist, tag));
-          players[tag] = Object.fromEntries(found[i].members.map((m) => [m.uid, m.name]));
+          const byId = new Map(found[i].members.map((m) => [String(m.uid), m.name]));
+          const changed = {};
+          for (const [name, uid] of Object.entries(nominations[tag]?.ids || {})) {
+            const current = byId.get(String(uid));
+            if (current !== name) changed[name] = current ?? null;
+          }
+          now[tag] = changed;
         });
         res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
-        return res.status(200).json({ pictures, players });
+        return res.status(200).json({ pictures, now });
       }
 
       const lastReset = current ? rewardsData.lastReset || null : period.id;
@@ -92,7 +100,15 @@ async function respond(req, res) {
       }
 
       const body = {
-        nominations,
+        // Without the saved player IDs: this answer is public (2026-12-23). An alliance's
+        // own officers get theirs below, with their signed link
+        nominations: Object.fromEntries(
+          Object.entries(nominations || {}).map(([tag, entry]) => {
+            if (!entry || typeof entry !== 'object') return [tag, entry];
+            const { ids: _ids, ...rest } = entry;
+            return [tag, rest];
+          }),
+        ),
         lastReset,
         mode: view.mode || 'standard',
         period: describeRewardPeriod(period, rewardsData),

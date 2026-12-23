@@ -358,7 +358,7 @@ strings: [kings_console]
     // Players' pictures from the Last Asylum Tracker (owner request, 2026-11-18):
     // { TAG: { name: { avatar, frame } } }, loaded after the list so it never waits for them
     let pictures = null;
-    let players = {}; // { TAG: { uid: current name } }
+    let nowNames = {}; // { TAG: { listed name: current name, or null for one who left } }
     let picturesAsked = false;
 
     /**
@@ -367,12 +367,11 @@ strings: [kings_console]
      * in the game), and one who left the alliance is marked. { name, renamed, left }.
      */
     function playerNow(item) {
-      const uid = nominationsData[item.alliance]?.ids?.[item.ign];
-      const members = players[item.alliance];
-      if (!uid || !members) return { name: item.ign, renamed: false, left: false };
-      const now = members[uid];
+      const changed = nowNames[item.alliance];
+      if (!changed || !(item.ign in changed)) return { name: item.ign, renamed: false, left: false };
+      const now = changed[item.ign];
       if (!now) return { name: item.ign, renamed: false, left: true };
-      return { name: now, renamed: now !== item.ign, left: false };
+      return { name: now, renamed: true, left: false };
     }
 
     // (an alliance the tracker didn't find shows initials, so the names stay lined up)
@@ -391,7 +390,7 @@ strings: [kings_console]
         const found = body.pictures || {};
         if (!Object.keys(found).length) return;
         pictures = found;
-        players = body.players || {};
+        nowNames = body.now || {};
         document.getElementById('tracker-credit').hidden = false;
         render();
       } catch {
