@@ -255,7 +255,7 @@ async function view(
     // Rank is the sticker's type; rarity is today's, from might (api/_lantern_rarity.js)
     // `guest`: another alliance's tag, for a guest player (on their own pages); 'afar' for a
     // guest from another server (their server and alliance aren't shown); 'extras' for a
-    // sticker that isn't a player ("Odds & ends", no rank)
+    // sticker that isn't a player ("Odds & ends", no rank); 'heroes' for one of the game's heroes
     stickers: stickers.map(
       ({
         id,
@@ -267,6 +267,7 @@ async function view(
         server,
         shinyFx,
         extra,
+        hero,
         raw,
         alt,
         tool,
@@ -284,13 +285,15 @@ async function view(
         ...(tool && steward ? { tool: true } : {}),
         // Edited from Steward Tools (its last edit, to undo): Stewards only
         ...(edited && steward ? { edited } : {}),
-        ...(extra
-          ? { guest: 'extras' }
-          : server
-            ? { guest: 'afar' }
-            : alliance && alliance !== LANTERN_SET.alliance
-              ? { guest: alliance }
-              : {}),
+        ...(hero
+          ? { guest: 'heroes' }
+          : extra
+            ? { guest: 'extras' }
+            : server
+              ? { guest: 'afar' }
+              : alliance && alliance !== LANTERN_SET.alliance
+                ? { guest: alliance }
+                : {}),
       }),
     ),
     beacon: beaconView(beacon, uid, now),

@@ -7,7 +7,7 @@
 
 import { say, sayCount } from './_messages.js';
 import { newAchievements, playerLevel, shinyChance } from './_lantern.js';
-import { STICKERS, isAfar, isExtra, stickerAlliance } from './_lantern_stickers.js';
+import { STICKERS, isAfar, isExtra, isHero, stickerAlliance } from './_lantern_stickers.js';
 
 /** A length of time in words: "1 minute", "38 minutes", "4 hours". */
 export function duration(ms) {
@@ -145,8 +145,9 @@ export function claimNotice(out, { time, now = Date.now() }) {
   return lines;
 }
 
-/** A sticker's tag before its name: its alliance, 🎲 an extra, 🌍 from afar. */
-export const tagOf = (s) => (isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`);
+/** A sticker's tag before its name: its alliance, 🦸 a hero, 🎲 an extra, 🌍 from afar. */
+export const tagOf = (s) =>
+  isHero(s) ? '🦸' : isExtra(s) ? '🎲' : isAfar(s) ? '🌍' : `[${stickerAlliance(s)}]`;
 
 /**
  * A sticker's picture on the site: a Shiny of a sticker with animated effects moves (its

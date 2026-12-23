@@ -49,7 +49,9 @@ import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
 import { STICKERS } from './_lantern_stickers.js';
 
-const KINDS = ['member', 'guest', 'extra'];
+// 'hero': one of the game's heroes (owner, 2026-12-23); like 'extra', not a player
+const KINDS = ['member', 'guest', 'extra', 'hero'];
+export const noPlayer = (kind) => kind === 'extra' || kind === 'hero';
 const RANKS = ['R1', 'R2', 'R3', 'R4', 'R5'];
 // The largest upload (a data: URL's picture) and what's kept after re-saving
 export const MAX_UPLOAD = 3_000_000;
@@ -82,8 +84,15 @@ export function checkMeta(body, { hasPid = false } = {}) {
   if (!name) return { error: 'name' };
   if (!/^[a-z0-9]{2,24}$/.test(id)) return { error: 'id' };
   if (STICKERS.some((s) => s.id === id)) return { error: 'taken' };
-  const meta = { id, name, kind, rarity: RARITIES.includes(body?.rarity) ? body.rarity : 'common' };
-  if (kind !== 'extra') {
+  // (a hero is Epic unless chosen otherwise: owner, 2026-12-23)
+  const startRarity = kind === 'hero' ? 'epic' : 'common';
+  const meta = {
+    id,
+    name,
+    kind,
+    rarity: RARITIES.includes(body?.rarity) ? body.rarity : startRarity,
+  };
+  if (!noPlayer(kind)) {
     meta.player = clean(body?.player, 40);
     if (!meta.player && !hasPid && !String(body?.pid || '').trim()) return { error: 'player' };
     if (!meta.player) delete meta.player;
@@ -474,8 +483,8 @@ export async function updateMeta(key, body, { by, now = Date.now(), env = proces
     full.changedBy = clean(by, 40);
     full.changedAt = now;
     const newPid = pid || kept || '';
-    // A player's details without an ID kept don't keep one; odds & ends never do
-    const savePid = meta.kind === 'extra' ? '' : newPid;
+    // A player's details without an ID kept don't keep one; odds & ends and heroes never do
+    const savePid = noPlayer(meta.kind) ? '' : newPid;
     const [saved] = await store(
       [
         [

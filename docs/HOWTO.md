@@ -591,6 +591,8 @@ A player from **another server** can have a sticker too: they go on a page of th
 server (and alliance, if you know it) so their rarity can follow their might.
 Stickers that **aren't players** (Brick, say) go on a last page, "Odds & ends": give Claude
 the picture, a name and a rarity, which stays as you set it (no rank, no daily change).
+**Heroes** (Last Asylum's own characters) work the same way and have their own page,
+"Heroes", just before Odds & ends; they start Epic.
 **Sticker art** on Steward Tools lists every sticker with its three pictures: **raw** (the
 original picture the sticker was made from, as it was sent), **regular** (what players see) and
 **Shiny** (the animated one). **Complete** stickers have all three; filter by Complete, Needs
@@ -604,9 +606,9 @@ background colour goes) and adds a white outline; untick either if the picture a
 them. Then give the sticker's name (the id follows it and never changes), who it is (a WLO
 player with their exact in-game name or their player ID (either will do; the ID is kept
 private, never on the site) and rank, a guest with their alliance's tag and, only if they're on
-another server, its number, or "Odds & ends"), and a rarity (players start Common, odds and
-ends Rare; players' rarity and rank follow the game from the next day, while an odds-and-ends
-sticker keeps its rarity). **Send for approval**: it waits in
+another server, its number, "A hero" or "Odds & ends": neither of those two asks for a player),
+and a rarity (players start Common, odds and ends Rare, heroes Epic; players' rarity and rank
+follow the game from the next day, while a hero or an odds-and-ends sticker keeps its rarity). **Send for approval**: it waits in
 the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
 stickers join the game with the next site update. Until then, **Edit details** on a sent
 sticker changes its name, who it is, rank, rarity or player ID (the id and pictures stay; a

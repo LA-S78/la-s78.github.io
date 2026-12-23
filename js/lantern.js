@@ -432,8 +432,8 @@ function drawAlbum() {
   $('ln-grid-2').closest('.ln-page').hidden = state.dupes && !pageTwo.length;
   document.querySelector('.ln-cover').hidden = state.dupes && !pageOne.length && !pageTwo.length;
   // Each guest alliance: a loose leaf of its own, in the chosen order
-  // (guest alliances in tag order, then the guests from other servers, then Odds & ends)
-  const LAST = { afar: 1, extras: 2 };
+  // (guest alliances in tag order, then the guests from other servers, Heroes, then Odds & ends)
+  const LAST = { afar: 1, heroes: 2, extras: 3 };
   const tags = [...new Set(d.stickers.filter((s) => s.guest && shown(s)).map((s) => s.guest))].sort(
     (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
   );
@@ -447,17 +447,22 @@ function drawAlbum() {
       const held = set.filter((s) => mine[s.id]).length;
       const afar = tag === 'afar';
       const extras = tag === 'extras';
-      const title = extras
-        ? t('extras_title')
-        : afar
-          ? t('guests_afar_title')
-          : t('guests_title', { tag });
-      const note = extras
-        ? t('extras_note')
-        : afar
-          ? t('guests_afar_note')
-          : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}" aria-label="${esc(title)}">
+      const heroes = tag === 'heroes';
+      const title = heroes
+        ? t('heroes_title')
+        : extras
+          ? t('extras_title')
+          : afar
+            ? t('guests_afar_title')
+            : t('guests_title', { tag });
+      const note = heroes
+        ? t('heroes_note')
+        : extras
+          ? t('extras_note')
+          : afar
+            ? t('guests_afar_note')
+            : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}" aria-label="${esc(title)}">
         <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
@@ -1986,11 +1991,13 @@ function inspect(id, { fresh = false } = {}) {
   const parts = [
     ...(s.guest
       ? [
-          s.guest === 'extras'
-            ? t('extras_title')
-            : s.guest === 'afar'
-              ? t('guest_afar')
-              : t('guest_of', { tag: s.guest }),
+          s.guest === 'heroes'
+            ? t('heroes_title')
+            : s.guest === 'extras'
+              ? t('extras_title')
+              : s.guest === 'afar'
+                ? t('guest_afar')
+                : t('guest_of', { tag: s.guest }),
         ]
       : []),
     ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)

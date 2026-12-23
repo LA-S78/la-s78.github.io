@@ -43,6 +43,10 @@
 //   extra   not a player (owner, 2026-12-16): a thing worth keeping (Brick), on a page of its
 //           own, "Odds & ends", after the guests; no player, so no rank, and its rarity is the
 //           file's (there's no might to follow)
+//   hero    not a player either (owner, 2026-12-23: "a Heroes category … for Last Asylum
+//           characters"): one of the game's own heroes, on a page of its own, "Heroes", after
+//           the guests and before Odds & ends; no player, no rank, and its rarity is the file's
+//           (Epic unless chosen otherwise)
 //   tool    made by Steward Tools' New stickers card, not by hand (owner, 2026-12-19: "a
 //           separate flag … so we can review tool-made ones for errors later"); written by
 //           _scripts/add_stickers.py; Sticker art shows a badge and a "Tool-made" filter.
@@ -57,16 +61,22 @@ export const LANTERN_SET = { alliance: 'WLO', name: 'Set 1' };
 
 /** A sticker's alliance: the set's, unless it's a guest's. */
 export const stickerAlliance = (s) => s.alliance || LANTERN_SET.alliance;
-/** Not a player: a thing worth keeping, on "Odds & ends" (its own page, after the guests). */
-export const isExtra = (s) => Boolean(s.extra);
+/** One of the game's heroes: on "Heroes" (its own page, after the guests). */
+export const isHero = (s) => Boolean(s.hero);
+/**
+ * Not a player: a thing worth keeping, on "Odds & ends" (its own page, after the guests), or
+ * a hero. No rank, nobody to look up, and its rarity stays the file's.
+ */
+export const isExtra = (s) => Boolean(s.extra) || isHero(s);
 export const isGuest = (s) =>
   isExtra(s) || Boolean(s.server) || stickerAlliance(s) !== LANTERN_SET.alliance;
 /** A guest from another server (their own page, "Guests from afar"). */
 export const isAfar = (s) => Boolean(s.server);
-/** The group a sticker off the set's pages is shown in: an alliance's tag, 'afar' or 'extras'. */
-export const guestGroup = (s) => (isExtra(s) ? 'extras' : isAfar(s) ? 'afar' : stickerAlliance(s));
-/** Those groups' order: alliance tags alphabetically, then 'afar' (other servers), then 'extras'. */
-const LAST = { afar: 1, extras: 2 };
+/** The group a sticker off the set's pages is shown in: an alliance's tag, 'afar', 'heroes' or 'extras'. */
+export const guestGroup = (s) =>
+  isHero(s) ? 'heroes' : isExtra(s) ? 'extras' : isAfar(s) ? 'afar' : stickerAlliance(s);
+/** Those groups' order: alliance tags alphabetically, then 'afar' (other servers), 'heroes', 'extras'. */
+const LAST = { afar: 1, heroes: 2, extras: 3 };
 export const afarLast = (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b);
 /** Which member list a sticker's player is looked up in: 'WLO', or '80:7TH' on another server. */
 export const memberList = (s) =>
