@@ -1879,27 +1879,33 @@ sticker_check:
   title: Arte de stickers
   loading: Cargando los stickers…
   failed: 'No se pudieron cargar los stickers: {error}'
-  help_pictures: 'Cada sticker de Keep the Lantern Lit con sus imágenes: original (la imagen base tal como se envió), regular (la que ven los jugadores), Shiny (la animada) y arte alternativo, si tiene. Los stickers completos tienen las tres primeras. Toca la imagen original o Shiny para abrirla. Toca la imagen regular o el arte alternativo para rehacerlo en el editor de Stickers, o toca el recuadro vacío para añadir arte alternativo.'
+  help_pictures: 'Cada sticker de Keep the Lantern Lit con sus imágenes: original (la imagen base del sticker, tal como se envió), regular (la imagen que ven los jugadores), Shiny (la animada) y arte alternativo, si tiene. Los stickers completos tienen las tres primeras. Toca la imagen original o Shiny para abrirla. Toca la imagen regular o el arte alternativo para rehacerla en el editor de stickers, o la caja vacía de arte alternativo para añadir uno.'
   filter: Mostrar
   filter_all: Todos
   filter_complete: Completos
-  filter_needs_raw: Necesitan original
-  filter_needs_shiny: Necesitan Shiny
-  filter_missing: Sin imagen todavía
-  filter_tool: Hechos con herramienta
-  tool_badge: Hechos con herramienta
-  tool_hint_editor: 'Hecho con el editor de Stickers, no a mano: vale la pena revisar'
+  filter_needs_raw: Necesita la original
+  filter_needs_shiny: Necesita un Shiny
+  filter_missing: Sin imagen aún
+  filter_tool: Hecho con herramienta
+  tool_badge: Hecho con herramienta
+  tool_hint_editor: 'Hecho con el editor de stickers, no a mano: merece una revisión'
   edit: Editar
-  edit_hint: Rehacer este sticker desde su imagen original en el editor de Stickers
+  edit_hint: Rehacer este sticker desde su imagen original en el editor de stickers
   undo: Deshacer última edición
-  undo_hint: Recuperar la imagen anterior a la última edición (después de que un Administrador apruebe, con la siguiente actualización)
+  undo_hint: Recuperar la imagen anterior a la última edición (después de que un Steward lo apruebe, con la próxima actualización)
   alt_add: Arte alternativo
-  alt_add_hint: Añadir arte alternativo para este sticker en el editor de Stickers
+  rarity_now: Calcular rarezas ahora
+  rarity_hint: Lee el poder de los jugadores del tracker y establece la rareza de cada sticker ahora, como hace la revisión diaria
+  rarity_working: Leyendo el tracker…
+  rarity_done: Rarezas calculadas del poder de {n} jugadores.
+  rarity_none: 'El tracker no respondió: las rarezas no han cambiado.'
+  rarity_unlinked: 'No encontrados en el juego aún (¿renombrados o no en estas alianzas?): {names}'
+  alt_add_hint: Añadir arte alternativo para este sticker en el editor de stickers
   alt_edit: Editar alternativo
-  alt_edit_hint: Rehacer el arte alternativo de este sticker desde su imagen original, o reemplazarlo con uno nuevo, en el editor de Stickers
+  alt_edit_hint: Rehacer el arte alternativo de este sticker desde su imagen original, o reemplazarlo por uno nuevo, en el editor de stickers
   undo_sure: Presiona de nuevo para deshacer
   search: Buscar un sticker
-  none: No hay stickers que coincidan.
+  none: Ningún sticker coincide.
   col_sticker: Sticker
   col_raw: Original
   col_regular: Regular
@@ -1907,13 +1913,13 @@ sticker_check:
   col_alt: Alt
   no_alt: Sin arte alternativo
   col_state: Estado
-  missing_pic: Aún no creado
+  missing_pic: No creado aún
   broken_pic: Listado, pero el archivo no está en el sitio
   state_complete: Completo
-  state_needs_raw: Necesita original
-  state_needs_shiny: Necesita Shiny
-  state_needs_both: Necesita original y Shiny
-  state_missing: Sin imagen todavía
+  state_needs_raw: Necesita la original
+  state_needs_shiny: Necesita un Shiny
+  state_needs_both: Necesita la original y un Shiny
+  state_missing: Sin imagen aún
   rarity_common: Común
   rarity_uncommon: Poco común
   rarity_rare: Raro
@@ -1923,7 +1929,7 @@ sticker_check:
   view_stickers: Stickers
   view_achievements: Logros
   ach_level: Nivel {level}
-  ach_earned: Título ganado
+  ach_earned: Título obtenido
   no_shiny_ach: No hay Shiny para este logro
 sticker_new:
   title_editor: Editor de stickers

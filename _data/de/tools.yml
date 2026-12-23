@@ -1876,43 +1876,49 @@ map_seasons:
   confirm_s2: 'Dies verschiebt unseren Server ({server}) auf die Karte der Saison 2: Die Kartenseite öffnet sich für alle in Saison 2. Speichern?'
   confirm_s1: Dies setzt unseren Server ({server}) für alle zurück auf die Karte der Saison 1. Speichern?
 sticker_check:
-  title: Sticker-Kunst
-  loading: Sticker werden geladen…
+  title: Sticker-Art
+  loading: Lade Sticker…
   failed: 'Die Sticker konnten nicht geladen werden: {error}'
-  help_pictures: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen Bildern: raw (das Originalbild, von dem der Sticker erstellt wurde, wie es gesendet wurde), regular (das Bild, das die Spieler sehen), Shiny (das animierte) und Alt-Art, falls vorhanden. Vollständige Sticker haben die ersten drei. Tippe auf das raw- oder Shiny-Bild, um es zu öffnen. Tippe auf das reguläre Bild oder die Alt-Art, um sie im Sticker-Editor neu zu erstellen, oder auf das leere Alt-Feld, um eine Alt-Art hinzuzufügen.'
+  help_pictures: 'Jeder „Keep the Lantern Lit“-Sticker mit seinen Bildern: Rohbild (das Originalbild, von dem der Sticker erstellt wurde, so wie es gesendet wurde), Regulär (das Bild, das Spieler sehen), Glänzend (das animierte) und alternative Art, falls vorhanden. Vollständige Sticker haben die ersten drei. Tippe auf das Rohbild oder das Glänzende, um es zu öffnen. Tippe auf das reguläre Bild oder die alternative Art, um es im Sticker-Editor neu zu erstellen, oder auf das leere alternative Feld, um alternative Art hinzuzufügen.'
   filter: Anzeigen
   filter_all: Alle
   filter_complete: Vollständig
-  filter_needs_raw: Raw fehlt
-  filter_needs_shiny: Shiny fehlt
+  filter_needs_raw: Benötigt Rohbild
+  filter_needs_shiny: Benötigt Glänzend
   filter_missing: Noch kein Bild
   filter_tool: Mit Tool erstellt
   tool_badge: Mit Tool erstellt
   tool_hint_editor: 'Mit dem Sticker-Editor erstellt, nicht von Hand: eine Prüfung wert'
   edit: Bearbeiten
-  edit_hint: Diesen Sticker mit seinem raw-Bild im Sticker-Editor neu erstellen
-  undo: Letzte Änderung rückgängig machen
-  undo_hint: Das Bild vor der letzten Änderung wiederherstellen (nach Genehmigung durch einen Steward, mit dem nächsten Update)
-  alt_add: Alt-Art
-  alt_add_hint: Alt-Art für diesen Sticker im Sticker-Editor hinzufügen
-  alt_edit: Alt bearbeiten
-  alt_edit_hint: Die Alt-Art dieses Stickers mit seinem raw-Bild neu erstellen oder durch eine neue ersetzen, im Sticker-Editor
+  edit_hint: Diesen Sticker im Sticker-Editor aus seinem Rohbild neu erstellen
+  undo: Letzte Bearbeitung rückgängig
+  undo_hint: Das Bild vor der letzten Bearbeitung wiederherstellen (nach Genehmigung durch einen Steward, mit dem nächsten Update)
+  alt_add: Alternative Art
+  rarity_now: Seltenheiten jetzt berechnen
+  rarity_hint: Liest die Stärke der Spieler aus dem Tracker aus und legt die Seltenheit jedes Stickers jetzt fest, wie es die tägliche Überprüfung tut
+  rarity_working: Lese Tracker…
+  rarity_done: Seltenheiten wurden aus der Stärke von {n} Spielern berechnet.
+  rarity_none: 'Der Tracker hat nicht geantwortet: Seltenheiten sind unverändert.'
+  rarity_unlinked: 'Noch nicht im Spiel gefunden (umbenannt oder nicht in diesen Allianzen?): {names}'
+  alt_add_hint: Alternative Art für diesen Sticker im Sticker-Editor hinzufügen
+  alt_edit: Alternative bearbeiten
+  alt_edit_hint: Die alternative Art dieses Stickers im Sticker-Editor aus dem Rohbild neu erstellen oder durch ein neues ersetzen
   undo_sure: Erneut drücken zum Rückgängigmachen
-  search: Einen Sticker finden
-  none: Keine Sticker gefunden.
+  search: Sticker suchen
+  none: Keine passenden Sticker gefunden.
   col_sticker: Sticker
-  col_raw: Raw
+  col_raw: Roh
   col_regular: Regulär
-  col_shiny: Shiny
+  col_shiny: Glänzend
   col_alt: Alt
-  no_alt: Keine Alt-Art
+  no_alt: Keine alternative Art
   col_state: Status
   missing_pic: Noch nicht erstellt
-  broken_pic: Gelistet, aber die Datei ist nicht auf der Seite
+  broken_pic: Gelistet, aber die Datei ist nicht auf der Website
   state_complete: Vollständig
-  state_needs_raw: Raw fehlt
-  state_needs_shiny: Shiny fehlt
-  state_needs_both: Raw und Shiny fehlen
+  state_needs_raw: Benötigt Rohbild
+  state_needs_shiny: Benötigt Glänzend
+  state_needs_both: Benötigt Rohbild und Glänzend
   state_missing: Noch kein Bild
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
@@ -1920,11 +1926,11 @@ sticker_check:
   rarity_epic: Episch
   rarity_relic: Relikt
   view_label: Bilder anzeigen von
-  view_stickers: Sticker
-  view_achievements: Erfolge
+  view_stickers: Stickern
+  view_achievements: Errungenschaften
   ach_level: Level {level}
   ach_earned: Titel verdient
-  no_shiny_ach: Kein Shiny für diesen Erfolg
+  no_shiny_ach: Kein Glänzend für diese Errungenschaft
 sticker_new:
   title_editor: Sticker-Editor
   help_editor_pic: Erstelle einen neuen Sticker aus dem raw-Bild eines Spielers oder tippe auf das Bild eines Stickers unter Sticker-Kunst, um einen bereits existierenden zu überarbeiten. Wähle das Bild aus, prüfe die Vorschau, gib an, um wen es sich handelt, und sende es ab. Ein Steward genehmigt es, und genehmigte Sticker werden mit dem nächsten Site-Update hinzugefügt. Nur für Stewards sichtbar.

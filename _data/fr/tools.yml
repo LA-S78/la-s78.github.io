@@ -1879,52 +1879,58 @@ sticker_check:
   title: Art des autocollants
   loading: Chargement des autocollants…
   failed: 'Les autocollants n''ont pas pu être chargés : {error}'
-  help_pictures: 'Chaque autocollant « Keep the Lantern Lit » avec ses images : originale (l''image brute envoyée), classique (l''image vue par les joueurs), Shiny (l''image animée) et alternative, si elle existe. Les autocollants complets possèdent les trois premiers. Appuyez sur l''image originale ou Shiny pour l''ouvrir. Appuyez sur l''image classique ou l''image alternative pour la refaire dans l''éditeur d''autocollants, ou sur la case vide pour ajouter une version alternative.'
+  help_pictures: 'Chaque autocollant « Keep the Lantern Lit » avec ses images : brut (l''image originale ayant servi à créer l''autocollant, telle qu''envoyée), régulier (l''image vue par les joueurs), Brillant (l''animé) et art alternatif, s''il en existe. Les autocollants complets ont les trois premiers. Appuyez sur l''image brute ou Brillante pour l''ouvrir. Appuyez sur l''image régulière ou l''art alternatif pour le refaire dans l''éditeur d''autocollants, ou sur la case vide de l''art alternatif pour en ajouter un.'
   filter: Afficher
-  filter_all: Tout
-  filter_complete: Complet
-  filter_needs_raw: Originale manquante
-  filter_needs_shiny: Shiny manquante
-  filter_missing: Aucune image
+  filter_all: Tous
+  filter_complete: Complets
+  filter_needs_raw: Nécessite le brut
+  filter_needs_shiny: Nécessite un Brillant
+  filter_missing: Aucune image pour l'instant
   filter_tool: Créé avec l'outil
   tool_badge: Créé avec l'outil
-  tool_hint_editor: 'Créé avec l''éditeur d''autocollants, pas à la main : mérite une vérification'
+  tool_hint_editor: 'Fabriqué avec l''éditeur d''autocollants, pas à la main : mérite une vérification'
   edit: Modifier
-  edit_hint: Refaire cet autocollant à partir de son image originale dans l'éditeur
+  edit_hint: Refaire cet autocollant à partir de son image brute dans l'éditeur d'autocollants
   undo: Annuler la dernière modification
-  undo_hint: Restaurer l'image avant la dernière modification (après approbation par un intendant, lors de la prochaine mise à jour)
+  undo_hint: Restaurer l'image avant la dernière modification (après approbation par un intendant, avec la prochaine mise à jour)
   alt_add: Art alternatif
-  alt_add_hint: Ajouter une version alternative pour cet autocollant dans l'éditeur
-  alt_edit: Modifier l'alternative
-  alt_edit_hint: Refaire l'art alternatif à partir de l'image originale ou la remplacer par une nouvelle dans l'éditeur
+  rarity_now: Calculer les raretés maintenant
+  rarity_hint: Lit la puissance des joueurs depuis le tracker et définit la rareté de chaque autocollant actuellement, comme le fait la vérification quotidienne
+  rarity_working: Lecture du tracker…
+  rarity_done: Raretés calculées à partir de la puissance de {n} joueurs.
+  rarity_none: 'Le tracker n''a pas répondu : les raretés restent inchangées.'
+  rarity_unlinked: 'Pas encore trouvé dans le jeu (renommé, ou absent de ces alliances ?) : {names}'
+  alt_add_hint: Ajouter un art alternatif pour cet autocollant dans l'éditeur d'autocollants
+  alt_edit: Modifier l'art alternatif
+  alt_edit_hint: Refaire l'art alternatif de cet autocollant à partir de son image brute, ou le remplacer par un nouveau, dans l'éditeur d'autocollants
   undo_sure: Appuyez à nouveau pour annuler
   search: Trouver un autocollant
   none: Aucun autocollant ne correspond.
   col_sticker: Autocollant
-  col_raw: Originale
-  col_regular: Classique
-  col_shiny: Shiny
-  col_alt: Alt
-  no_alt: Pas d'art alternatif
+  col_raw: Brut
+  col_regular: Régulier
+  col_shiny: Brillant
+  col_alt: Alternatif
+  no_alt: Aucun art alternatif
   col_state: Statut
   missing_pic: Pas encore créé
-  broken_pic: Répertorié, mais le fichier est absent du site
+  broken_pic: Répertorié, mais le fichier n'est pas sur le site
   state_complete: Complet
-  state_needs_raw: Originale manquante
-  state_needs_shiny: Shiny manquante
-  state_needs_both: Originale et Shiny manquantes
-  state_missing: Aucune image
+  state_needs_raw: Nécessite le brut
+  state_needs_shiny: Nécessite un Brillant
+  state_needs_both: Nécessite le brut et un Brillant
+  state_missing: Aucune image pour l'instant
   rarity_common: Commun
   rarity_uncommon: Peu commun
   rarity_rare: Rare
   rarity_epic: Épique
   rarity_relic: Relique
-  view_label: Voir les images de
+  view_label: Afficher les images de
   view_stickers: Autocollants
   view_achievements: Succès
   ach_level: Niveau {level}
   ach_earned: Titre obtenu
-  no_shiny_ach: Pas de version Shiny pour ce succès
+  no_shiny_ach: Pas de version Brillante pour ce succès
 sticker_new:
   title_editor: Éditeur d'autocollants
   help_editor_pic: Créez un nouvel autocollant à partir de l'image originale d'un joueur, ou appuyez sur une image dans Art des autocollants pour en refaire un déjà existant. Choisissez l'image, vérifiez l'aperçu, indiquez de qui il s'agit et envoyez. Un intendant approuve la demande et les autocollants approuvés rejoignent le jeu à la prochaine mise à jour du site. Seuls les intendants voient ceci.

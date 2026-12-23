@@ -1879,52 +1879,58 @@ sticker_check:
   title: Çıkartma sanatı
   loading: Çıkartmalar yükleniyor…
   failed: 'Çıkartmalar yüklenemedi: {error}'
-  help_pictures: 'Her "Keep the Lantern Lit" çıkartması resimleriyle birlikte: ham (çıkartmanın yapıldığı orijinal resim, gönderildiği haliyle), normal (oyuncuların gördüğü resim), Parlak (animasyonlu olan) ve varsa alternatif sanat. Tamamlanmış çıkartmalar ilk üçüne sahiptir. Açmak için ham veya Parlak resme dokunun. Normal resmi veya alternatif sanatı Çıkartma düzenleyicide yeniden yapmak için, boş alternatif kutusuna ise alternatif sanat eklemek için dokunun.'
+  help_pictures: 'Her bir Keep the Lantern Lit çıkartması ve görselleri: raw (çıkartmanın oluşturulduğu orijinal görsel, gönderildiği haliyle), regular (oyuncuların gördüğü görsel), Shiny (animasyonlu olan) ve varsa alt art. Tamamlanmış çıkartmalar ilk üçüne sahiptir. Raw veya Shiny görselini açmak için üzerine dokunun. Regular görseli veya alt art''ı tekrar oluşturmak için çıkartma düzenleyicide üzerine dokunun ya da alt art eklemek için boş alt kutusuna dokunun.'
   filter: Göster
-  filter_all: Tümü
+  filter_all: Hepsi
   filter_complete: Tamamlandı
-  filter_needs_raw: Ham resim gerekli
-  filter_needs_shiny: Parlak resim gerekli
-  filter_missing: Henüz resim yok
-  filter_tool: Araçla yapılmış
-  tool_badge: Araçla yapılmış
-  tool_hint_editor: 'Elle değil, Çıkartma düzenleyici ile yapılmış: kontrol edilmeli'
+  filter_needs_raw: Raw gerekli
+  filter_needs_shiny: Shiny gerekli
+  filter_missing: Henüz görsel yok
+  filter_tool: Araç yapımı
+  tool_badge: Araç yapımı
+  tool_hint_editor: 'El ile değil, çıkartma düzenleyici ile yapıldı: kontrol etmekte fayda var'
   edit: Düzenle
-  edit_hint: Bu çıkartmayı ham resminden Çıkartma düzenleyicide yeniden yapın
+  edit_hint: Bu çıkartmayı raw görselinden çıkartma düzenleyicide yeniden oluşturun
   undo: Son düzenlemeyi geri al
-  undo_hint: Bir Yönetici onayladıktan sonra (bir sonraki güncellemeyle), resmi son düzenlemeden önceki haline getirin
-  alt_add: Alternatif sanat
-  alt_add_hint: Bu çıkartma için Çıkartma düzenleyicide alternatif sanat ekleyin
-  alt_edit: Alternatifi düzenle
-  alt_edit_hint: Bu çıkartmanın alternatif sanatını ham resminden yeniden yapın veya Çıkartma düzenleyicide yenisiyle değiştirin
+  undo_hint: Son düzenlemeden önceki görseli geri getirin (bir görevli onayladıktan sonra, bir sonraki güncellemeyle)
+  alt_add: Alt art
+  rarity_now: Nadirlikleri şimdi belirle
+  rarity_hint: Takipçiden oyuncuların güç seviyesini okur ve günlük kontrolde olduğu gibi her çıkartmanın nadirliğini şimdi ayarlar
+  rarity_working: Takipçi okunuyor…
+  rarity_done: Nadirlikler {n} oyuncunun gücüne göre belirlendi.
+  rarity_none: 'Takipçi yanıt vermedi: nadirlikler değiştirilmedi.'
+  rarity_unlinked: 'Oyunda henüz bulunamadı (yeniden adlandırılmış veya bu ittifaklarda değil mi?): {names}'
+  alt_add_hint: Bu çıkartma için çıkartma düzenleyicide alt art ekleyin
+  alt_edit: Alt'ı düzenle
+  alt_edit_hint: Bu çıkartmanın alt art'ını raw görselinden yeniden oluşturun veya çıkartma düzenleyicide yenisiyle değiştirin
   undo_sure: Geri almak için tekrar basın
-  search: Çıkartma bul
+  search: Bir çıkartma bul
   none: Eşleşen çıkartma yok.
   col_sticker: Çıkartma
-  col_raw: Ham
-  col_regular: Normal
-  col_shiny: Parlak
-  col_alt: Alternatif
-  no_alt: Alternatif sanat yok
+  col_raw: Raw
+  col_regular: Regular
+  col_shiny: Shiny
+  col_alt: Alt
+  no_alt: Alt art yok
   col_state: Durum
   missing_pic: Henüz yapılmadı
   broken_pic: Listelenmiş ancak dosya sitede yok
   state_complete: Tamamlandı
-  state_needs_raw: Ham resim gerekli
-  state_needs_shiny: Parlak resim gerekli
-  state_needs_both: Ham ve Parlak resim gerekli
-  state_missing: Henüz resim yok
-  rarity_common: Yaygın
-  rarity_uncommon: Sıradışı
+  state_needs_raw: Raw gerekli
+  state_needs_shiny: Shiny gerekli
+  state_needs_both: Raw ve Shiny gerekli
+  state_missing: Henüz görsel yok
+  rarity_common: Sıradan
+  rarity_uncommon: Sıra Dışı
   rarity_rare: Nadir
   rarity_epic: Destansı
   rarity_relic: Yadigâr
-  view_label: 'Şunun resimlerini göster:'
+  view_label: Görselleri göster
   view_stickers: Çıkartmalar
   view_achievements: Başarılar
   ach_level: Seviye {level}
   ach_earned: Kazanılan unvan
-  no_shiny_ach: Bu başarım için Parlak resim yok
+  no_shiny_ach: Bu başarı için Shiny yok
 sticker_new:
   title_editor: Çıkartma düzenleyici
   help_editor_pic: Bir oyuncunun ham resminden yeni bir çıkartma yapın veya oyunda zaten var olanı yeniden yapmak için Çıkartma sanatı sayfasındaki çıkartmaya dokunun. Resmi seçin, önizlemeyi kontrol edin, kim olduğunu belirtin ve gönderin. Bir Yönetici onayladığında, onaylanan çıkartmalar bir sonraki site güncellemesiyle oyuna dahil olur. Bunu sadece Yöneticiler görür.

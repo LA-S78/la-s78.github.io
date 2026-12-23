@@ -1876,43 +1876,49 @@ map_seasons:
   confirm_s2: 'Questo sposterà il nostro server ({server}) sulla mappa della Stagione 2: la pagina della mappa si aprirà sulla Stagione 2 per tutti. Salvare?'
   confirm_s1: Questo riporterà il nostro server ({server}) sulla mappa della Stagione 1 per tutti. Salvare?
 sticker_check:
-  title: Arte sticker
-  loading: Caricamento sticker in corso…
-  failed: 'Impossibile caricare gli sticker: {error}'
-  help_pictures: 'Ogni sticker di Keep the Lantern Lit con le relative immagini: raw (l''immagine originale da cui è stato creato lo sticker, così come è stata inviata), regolare (l''immagine che i giocatori vedono), Shiny (quella animata) e l''arte alternativa, se presente. Gli sticker completi hanno le prime tre. Tocca l''immagine raw o Shiny per aprirla. Tocca l''immagine regolare o l''arte alternativa per rifarla nell''Editor sticker, oppure tocca il riquadro vuoto dell''arte alternativa per aggiungerne una.'
+  title: Arte degli adesivi
+  loading: Caricamento adesivi…
+  failed: 'Impossibile caricare gli adesivi: {error}'
+  help_pictures: 'Ogni adesivo di Keep the Lantern Lit con le relative immagini: grezza (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), regolare (l''immagine che vedono i giocatori), Shiny (quella animata) e alt art, se presente. Gli adesivi completi hanno le prime tre. Tocca l''immagine grezza o Shiny per aprirla. Tocca l''immagine regolare o l''alt art per rifarla nell''Editor adesivi, o il riquadro alt vuoto per aggiungere un''alt art.'
   filter: Mostra
   filter_all: Tutti
   filter_complete: Completi
-  filter_needs_raw: Necessita del raw
-  filter_needs_shiny: Necessita di uno Shiny
+  filter_needs_raw: Necessita di grezza
+  filter_needs_shiny: Necessita di Shiny
   filter_missing: Nessuna immagine ancora
-  filter_tool: Creati col tool
-  tool_badge: Creato col tool
-  tool_hint_editor: 'Creato con l''Editor sticker, non a mano: vale la pena controllarlo'
+  filter_tool: Creato con strumento
+  tool_badge: Creato con strumento
+  tool_hint_editor: 'Realizzato con l''Editor adesivi, non a mano: vale la pena controllare'
   edit: Modifica
-  edit_hint: Rifai questo sticker dalla sua immagine raw nell'Editor sticker
+  edit_hint: Rifai questo adesivo dalla sua immagine grezza nell'Editor adesivi
   undo: Annulla ultima modifica
   undo_hint: Ripristina l'immagine precedente all'ultima modifica (dopo l'approvazione di uno Steward, con il prossimo aggiornamento)
-  alt_add: Arte alternativa
-  alt_add_hint: Aggiungi un'arte alternativa per questo sticker nell'Editor sticker
-  alt_edit: Modifica alternativa
-  alt_edit_hint: Rifai l'arte alternativa di questo sticker dalla sua immagine raw, o sostituiscila con una nuova nell'Editor sticker
-  undo_sure: Premi di nuovo per annullare
-  search: Trova uno sticker
-  none: Nessuno sticker trovato.
-  col_sticker: Sticker
-  col_raw: Raw
+  alt_add: Alt art
+  rarity_now: Calcola rarità ora
+  rarity_hint: Legge la potenza dei giocatori dal tracker e imposta la rarità di ogni adesivo, come fa il controllo giornaliero
+  rarity_working: Lettura dal tracker…
+  rarity_done: Rarità calcolate dalla potenza di {n} giocatori.
+  rarity_none: 'Il tracker non ha risposto: rarità invariate.'
+  rarity_unlinked: 'Non ancora trovato nel gioco (rinominato o non in queste alleanze?): {names}'
+  alt_add_hint: Aggiungi alt art per questo adesivo nell'Editor adesivi
+  alt_edit: Modifica alt
+  alt_edit_hint: Rifai l'alt art di questo adesivo dalla sua immagine grezza, o sostituiscila con una nuova, nell'Editor adesivi
+  undo_sure: Premi ancora per annullare
+  search: Trova un adesivo
+  none: Nessun adesivo trovato.
+  col_sticker: Adesivo
+  col_raw: Grezza
   col_regular: Regolare
   col_shiny: Shiny
   col_alt: Alt
-  no_alt: Nessuna arte alternativa
+  no_alt: Nessuna alt art
   col_state: Stato
-  missing_pic: Non ancora creato
-  broken_pic: Elencato, ma il file non è sul sito
+  missing_pic: Non ancora fatta
+  broken_pic: Presente in elenco, ma il file non è sul sito
   state_complete: Completo
-  state_needs_raw: Necessita del raw
-  state_needs_shiny: Necessita di uno Shiny
-  state_needs_both: Necessita di raw e Shiny
+  state_needs_raw: Necessita di grezza
+  state_needs_shiny: Necessita di Shiny
+  state_needs_both: Necessita di grezza e Shiny
   state_missing: Nessuna immagine ancora
   rarity_common: Comune
   rarity_uncommon: Non comune
@@ -1920,7 +1926,7 @@ sticker_check:
   rarity_epic: Epico
   rarity_relic: Reliquia
   view_label: Mostra le immagini di
-  view_stickers: Sticker
+  view_stickers: Adesivi
   view_achievements: Obiettivi
   ach_level: Livello {level}
   ach_earned: Titolo ottenuto
