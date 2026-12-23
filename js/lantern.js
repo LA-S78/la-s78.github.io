@@ -471,9 +471,10 @@ function drawAchievements() {
       .map((a) => {
         const src = `/images/lantern/achievements/${encodeURIComponent(a.id)}.webp`;
         // A Shiny one bought: its animated picture, with the Shiny's glow and star
-        const shown = a.shiny
-          ? `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`
-          : src;
+        const shown =
+          a.shiny && !stillMotion()
+            ? `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`
+            : src;
         const level = a.earned
           ? t(`achieve_need_${a.stat}`, { n: a.owned ? a.need : `${a.have}/${a.need}` })
           : t('achieve_level', { level: a.level });
@@ -916,6 +917,7 @@ async function helpEvent(btn) {
   if (state.busy) return;
   state.busy = true;
   btn.disabled = true;
+  let done = false;
   try {
     const kind = btn.dataset.ev;
     const { ok, json } = await api(
@@ -926,6 +928,7 @@ async function helpEvent(btn) {
     );
     if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
     take(json);
+    done = true;
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
@@ -936,8 +939,13 @@ async function helpEvent(btn) {
       r.gift?.mine && { id: r.gift.sticker },
     ]);
     if (r.gift?.mine) markNew(r.gift.sticker);
+  } catch {
+    // (the connection dropped: said, not left silent)
+    say([t('failed')], 'bad');
   } finally {
     state.busy = false;
+    // Nothing came of it: the button is given back (it stayed greyed until the next redraw)
+    if (!done && state.data) drawEvent();
     tick();
   }
 }
@@ -2369,6 +2377,8 @@ function gate(which) {
   $('ln-signed-out').hidden = which !== 'signed-out';
   $('ln-not-wlo').hidden = which !== 'not-wlo';
   $('ln-body').hidden = which !== '';
+  // ("Loading…" isn't left above "Sign in to play")
+  if (which) $('ln-status').hidden = true;
 }
 
 // --- The spark round (step S4b) ---
