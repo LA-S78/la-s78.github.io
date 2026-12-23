@@ -792,7 +792,7 @@ strings: [steward, alliance_images, migration, sheet_list, season_pauses, map_se
       // And the planning board's turn pings card
       if (!boardPings) boardPings = window.BoardPings.mount($('st-board-pings'), { ask });
       // And the sticker art card
-      if (!stickerCheck) stickerCheck = window.StickerCheck.mount($('st-stickers'), { ask });
+      if (!stickerCheck) stickerCheck = window.StickerCheck.mount($('st-stickers'), { ask, pass });
       // And the new stickers card (not for the test Steward: it's the live game's)
       if (data.testSteward) $('st-sticker-new').hidden = true;
       else if (!stickerNew) stickerNew = window.StickerNew.mount($('st-sticker-new'), { pass });

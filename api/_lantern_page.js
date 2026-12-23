@@ -41,6 +41,9 @@
 //   POST { action: 'lantern-altshow', sticker, shown }   which picture the album shows
 //   POST { action: 'lantern-theme', value }   a Steward picks the theme (auto, classic, christmas,
 //                                        newyear), for the page and the Discord message alike
+//   POST { action: 'lantern-rarity' }   Stewards: today's rarities worked out again now, from
+//                                        Steward Tools' Sticker art (owner, 2026-12-23); answers
+//                                        only { players, unlinked (names), at }
 //   POST { action: 'lantern-test', what, value }   the test panel (step L3): Stewards, only
 //                                        while LANTERN_STEWARD_TOOLS is 'on'; on the live site
 //                                        only rounds, events and wipes (api/_lantern.js testMode)
@@ -380,6 +383,18 @@ export async function lanternPage(req, res, { session, steward }) {
       // With the last round's end (its stickers), for a page without Ably
       const [round, last] = await Promise.all([roundForPage(), lastRound()]);
       return res.status(200).json({ now: Date.now(), round, last });
+    }
+    if (req.method === 'POST' && req.body?.action === 'lantern-rarity') {
+      // Stewards only, and not one of the game's switched-off tools: it changes nothing a
+      // player sees but what the daily job would set anyway. Names only: never might or IDs.
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const { refreshRarities } = await import('./_lantern_rarity.js');
+      const done = await refreshRarities({ force: true });
+      return res.status(200).json({
+        rarity: done
+          ? { players: Object.keys(done.might || {}).length, unlinked: done.unlinked, at: done.at }
+          : null,
+      });
     }
     if (req.query?.lantern === 'access' || req.body?.action === 'lantern-access') {
       // Stewards only: who may play on the website (api/_lantern_access.js, js/lantern-access.js)
