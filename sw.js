@@ -339,6 +339,15 @@ self.addEventListener('fetch', (event) => {
       (async () => {
         const cache = await caches.open(SHELL_CACHE);
         const saved = await cache.match(shellUrl);
+        // A file asked for by a fingerprint (?v=) that isn't this version's: a newer page is
+        // asking (one that came from the network while an update waits for its toast: a
+        // link with a ?token=, Steward Tools, the Activity). It gets the newer file from the
+        // network, not this version's older one (2026-12-23: new pages ran old scripts).
+        // Offline, the saved one.
+        const asked = url.searchParams.get('v');
+        if (saved && asked && !(REVISIONS.get(shellUrl) || '').startsWith(asked)) {
+          return fetch(request).catch(() => saved);
+        }
         if (saved) return saved;
         // Not saved yet (a page of another language, or the first visit while installing):
         // from the network, and saved with its fingerprint, so it works offline next time
@@ -404,7 +413,12 @@ self.addEventListener('push', (event) => {
   if (!d.title) return;
   event.waitUntil(
     (async () => {
-      const apple = /iPhone|iPad|iPod|Macintosh/.test(self.navigator.userAgent);
+      // (Macintosh: an iPad says so too, and Safari on a Mac has the same rule. Chrome, Edge
+      // and Firefox on a Mac say Macintosh as well and don't: they showed an alert for
+      // everything while the game was open, until 2026-12-23)
+      const ua = self.navigator.userAgent;
+      const apple =
+        /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua));
       const tabs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
       const watching = tabs.some(
         (c) => c.visibilityState === 'visible' && c.focused && /lantern\.html/.test(c.url),
@@ -416,7 +430,9 @@ self.addEventListener('push', (event) => {
       ).href;
       await self.registration.showNotification(d.title, {
         body: String(d.body || ''),
-        tag: 'ln-alert',
+        // One per kind (the server's tag: ln-round, ln-low, …), so a sticker's alert
+        // doesn't take the place of an unread "the fire is nearly out"
+        tag: /^ln-[a-z]{1,12}$/.test(d.tag || '') ? d.tag : 'ln-alert',
         renotify: true,
         icon: '/images/favicon.png',
         timestamp: Number(d.at) || Date.now(),
