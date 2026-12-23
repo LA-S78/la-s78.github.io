@@ -219,7 +219,7 @@ function renderActiveBuyouts() {
           ${th('payout', { reg: `<strong>${esc(t('reg_gold', { n: inst.payout.regular }))}</strong>`, kw: `<strong>${esc(t('kw_gold', { n: inst.payout.kw }))}</strong>` })}
         </span>
         <span class="badge ${inst.status === 'fulfilled' ? 'badge-success' : 'badge-pending'}">
-          ${esc(t(inst.status === 'fulfilled' ? 'paid' : 'pending'))}
+          ${esc(t(inst.status === 'fulfilled' ? 'paid' : inst.status === 'expired' ? 'expired' : 'pending'))}
         </span>
       </div>
     `,

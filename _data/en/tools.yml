@@ -849,6 +849,7 @@ kings_scheduler:
   kw_gold: "+{n} KW Gold"
   paid: "PAID"
   pending: "PENDING"
+  expired: "EXPIRED"
   beneficiary: "Beneficiary:"
   threat: "(Threat: {threat})"
   red_list: "Red List"
