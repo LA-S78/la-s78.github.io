@@ -67,6 +67,7 @@ import {
   changeSettings,
   cleanSettings,
   firstTurn,
+  reopen,
   giveTurn,
   keepPause,
   pauseTurn,
@@ -273,10 +274,15 @@ function hereList(here, now = Date.now()) {
  * Saves the turn only if it is still as read (`expect`), with the change and the log entries,
  * in one step: returns the new revision, or -1 when someone else changed the turn meanwhile.
  * KEYS: turn, changes, rev, log, undo list. ARGV: expect, turn, square ('' none), change, log
- * entries (one per line, '' none), ttl, undo entry ('' none).
+ * entries (one per line, '' none), ttl, undo entry ('' none), the square's change as read
+ * ('' none yet; '*' any: 2026-12-23, a pick only lands on the square as it was read, since in
+ * Free pick the turn never changes and two picks of one square both went through).
  */
 const TURN_SCRIPT = `
 if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+if ARGV[3] ~= '' and ARGV[8] ~= '*' and (redis.call('HGET', KEYS[2], ARGV[3]) or '') ~= ARGV[8] then
+  return -1
+end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[6])
 if ARGV[3] ~= '' then
   redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
@@ -294,6 +300,15 @@ if ARGV[5] ~= '' then
 end
 local rev = redis.call('INCR', KEYS[3])
 redis.call('EXPIRE', KEYS[3], ARGV[6])
+return rev`;
+
+// Closing: the board's keys go only if its revision is still the one read before its last copy
+// was made. KEYS: rev, board, changes, turn, log, undo, copied. ARGV: rev as read, ttl.
+const END_SCRIPT = `
+if tostring(redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+redis.call('DEL', KEYS[2], KEYS[3], KEYS[4], KEYS[5], KEYS[6], KEYS[7])
+local rev = redis.call('INCR', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[2])
 return rev`;
 
 // Undo (Stewards): takes back the newest entry of x: if it's still the one read (UNDO_SCRIPT
@@ -475,7 +490,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
   let changesNow = {};
   const undoEntry = (kind, square, tag, extra = {}) =>
     JSON.stringify({ kind, square, tag, prev: changesNow[square] || null, ...extra });
-  const evalTurn = (expect, next, { square = '', change = '', log = '', undo = '' } = {}) =>
+  const evalTurn = (
+    expect,
+    next,
+    { square = '', change = '', log = '', undo = '', was = '*' } = {},
+  ) =>
     run([
       [
         'EVAL',
@@ -493,6 +512,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         log,
         KEEP,
         undo,
+        was,
       ],
     ]).then((r) => Number(r[0]));
 
@@ -680,6 +700,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       const turn = firstTurn(cleanSettings(input.settings), order, facts, now);
       const log = fromCopy ? [entry('copy', { n: Object.keys(changes).length })] : [];
       const fields = Object.entries(changes).flatMap(([sq, c]) => [sq, JSON.stringify(c)]);
+      // Two Stewards opening at once: one board (the second wiped the first's early picks)
+      const [opened] = await run([['SET', k.board, JSON.stringify(meta), 'NX', 'EX', KEEP]]);
+      if (!opened) {
+        return res.status(409).json({ error: say('map_session.board_already'), code: 'already' });
+      }
       const r = await run([
         ['DEL', k.changes, k.log, k.undo],
         ['SET', k.board, JSON.stringify(meta)],
@@ -709,6 +734,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     if (!meta) return res.status(404).json({ error: say('map_session.board_none'), code: 'none' });
     const changes = hashOf(changesRaw);
     changesNow = changes;
+    /** A square's change exactly as stored ('' none): what a pick must still find there. */
+    const rawChange = (square) => {
+      const at = Array.isArray(changesRaw) ? changesRaw.indexOf(square) : -1;
+      return at >= 0 && at % 2 === 0 ? String(changesRaw[at + 1] ?? '') : '';
+    };
     const state =
       parse(turnRaw) || firstTurn({}, meta.order, boardFacts(meta.season, meta.live, changes), now);
     const order = meta.order || [];
@@ -753,6 +783,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         change: JSON.stringify(change),
         log: entry('pick', { tag: me.tag, square }),
         undo: undoEntry('pick', square, me.tag, { before: state, after: turnKey(next) }),
+        was: rawChange(square),
       });
     }
 
@@ -765,6 +796,19 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         return res.status(400).json({ error: say('map_session.bad') });
       }
       const change = { to, by: session.name, at: now };
+      // A finished board with room again: picking goes on (the turn changes with the square)
+      if (state.done) {
+        const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
+        const next = reopen(state, order, after, now);
+        if (next !== state && !next.done) {
+          return saveTurn(next, {
+            square,
+            change: JSON.stringify(change),
+            log: entry('set', { tag: to, square }),
+            undo: undoEntry('set', square, to),
+          });
+        }
+      }
       const r = await run([
         ['HSET', k.changes, square, JSON.stringify(change)],
         ['LPUSH', k.log, entry('set', { tag: to, square })],
@@ -779,7 +823,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     }
 
     if (action === 'map-session-settings') {
-      const next = keepPause(state, changeSettings(state, input.settings, order, facts, now), now);
+      const next = keepPause(
+        state,
+        reopen(changeSettings(state, input.settings, order, facts, now), order, facts, now),
+        now,
+      );
       return saveTurn(next, { log: entry('settings', { mode: next.mode }) });
     }
 
@@ -857,23 +905,46 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     if (action === 'map-session-end') {
       // Closed: its last copy goes to the Gist first (a Steward can open a new board from it);
       // if that fails the board stays open, so nothing is lost
-      const copy = await readAll();
-      if (copy) {
-        copy.closed = { by: session.name, at: now };
-        try {
-          await saveCopy(id, copy);
-        } catch (err) {
-          console.error('Planning board copy:', err.message);
-          return res
-            .status(503)
-            .json({ error: say('map_session.board_copy_failed'), code: 'copy_failed' });
+      // …and closed only if nothing changed while the copy was being saved (2026-12-23: a
+      // pick made in those seconds was answered "done" and was in neither the copy nor the
+      // store). Otherwise the copy is made again, three times at most.
+      let closedRev = null;
+      for (let round = 0; round < 3 && closedRev === null; round++) {
+        const [revNow] = await run([['GET', k.rev]]);
+        const copy = await readAll();
+        if (copy) {
+          copy.closed = { by: session.name, at: now };
+          try {
+            await saveCopy(id, copy);
+          } catch (err) {
+            console.error('Planning board copy:', err.message);
+            return res
+              .status(503)
+              .json({ error: say('map_session.board_copy_failed'), code: 'copy_failed' });
+          }
         }
+        const [done] = await run([
+          [
+            'EVAL',
+            END_SCRIPT,
+            7,
+            k.rev,
+            k.board,
+            k.changes,
+            k.turn,
+            k.log,
+            k.undo,
+            k.copied,
+            String(revNow ?? ''),
+            KEEP,
+          ],
+        ]);
+        if (Number(done) >= 0) closedRev = Number(done);
       }
-      const r = await run([
-        ['DEL', k.board, k.changes, k.turn, k.log, k.undo, k.copied],
-        ['INCR', k.rev],
-        ['EXPIRE', k.rev, KEEP],
-      ]);
+      if (closedRev === null) {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
+      const r = [null, closedRev];
       return res.status(200).json({ rev: Number(r[1]), board: null });
     }
 
