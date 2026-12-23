@@ -487,7 +487,9 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
     return webp(base, 'public, max-age=300', 'max-age=300');
   }
   if (token) {
-    put(key, out, {
+    // Waited for (2026-12-23: left running behind the answer, where the server may stop it, so
+    // a picture could be made again and again)
+    await put(key, out, {
       access: 'private',
       token,
       contentType: 'image/webp',

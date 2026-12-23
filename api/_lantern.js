@@ -1984,6 +1984,14 @@ export const brazierPicture = (theme, state, flame = '') =>
   `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
 
 /**
+ * Added to the fire's pictures' addresses in Discord (?v=): Discord keeps a picture by its
+ * address, so a repainted one under the same name stayed old there (2026-12-23: the black
+ * mixes' pool). Raise it whenever the pictures under images/lantern/flames, or the braziers and
+ * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it).
+ */
+export const PICTURE_V = 2;
+
+/**
  * The Discord message's picture: a seasonal theme's brazier already standing in its scene
  * (one picture, the sides cropped; made by `_scripts/lantern_flames.mjs`), Classic's alone.
  */

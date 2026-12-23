@@ -25,11 +25,14 @@ permalink: /sw.js
 const SW_VERSION = '{{ site.time | date: "%s" }}';
 
 const SHELL_CACHE = `asylum-shell-${SW_VERSION}`;
-const IMAGE_CACHE = 'asylum-image-cache';
+// (v2, 2026-12-23: the first store kept a picture for 30 days without ever looking again, so
+// repainted pictures, the game's black flames among them, stayed old; it's removed)
+const IMAGE_CACHE = 'asylum-image-cache-v2';
 const LIVE_CACHE = 'asylum-live-data';
 const LIVE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // older offline copies aren't used
 const IMAGE_MAX_ENTRIES = 100;
 const IMAGE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+const IMAGE_FRESH_MS = 24 * 60 * 60 * 1000; // older than this: shown, and fetched again behind
 const LANGS = /^\/(en|de|es|fr|it|ru|tr|uk)\//;
 
 const shellList = typeof precacheList !== 'undefined' ? precacheList : [];
@@ -187,7 +190,9 @@ self.addEventListener('activate', (event) => {
     (async () => {
       for (const name of await caches.keys()) {
         const old =
-          (name.startsWith('asylum-shell-') && name !== SHELL_CACHE) || name.startsWith('workbox-');
+          (name.startsWith('asylum-shell-') && name !== SHELL_CACHE) ||
+          name.startsWith('workbox-') ||
+          name === 'asylum-image-cache';
         if (old) await caches.delete(name);
       }
     })(),
@@ -210,12 +215,11 @@ function shellUrlFor(url) {
 
 // ---------- 2. Other images ----------
 
-async function imageFromCacheOrNetwork(request) {
+async function imageFromCacheOrNetwork(request, event) {
   const cache = await caches.open(IMAGE_CACHE);
   const saved = await cache.match(request);
   const savedAt = Number(saved?.headers.get('X-Saved-At') || 0);
-  if (saved && Date.now() - savedAt < IMAGE_MAX_AGE_MS) return saved;
-  try {
+  const fromNetwork = async () => {
     const response = await fetch(request);
     if (response.ok) {
       const headers = new Headers(response.headers);
@@ -226,6 +230,15 @@ async function imageFromCacheOrNetwork(request) {
       for (const key of keys.slice(0, Math.max(0, keys.length - IMAGE_MAX_ENTRIES))) await cache.delete(key);
     }
     return response;
+  };
+  if (saved && Date.now() - savedAt < IMAGE_MAX_AGE_MS) {
+    // A day old: shown at once, and fetched again behind it, so a repainted picture is at
+    // most a day and one visit late
+    if (Date.now() - savedAt >= IMAGE_FRESH_MS) event?.waitUntil(fromNetwork().catch(() => {}));
+    return saved;
+  }
+  try {
+    return await fromNetwork();
   } catch (err) {
     if (saved) return saved; // offline: an expired copy beats none
     throw err;
@@ -325,7 +338,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (/\.(?:png|gif|jpg|jpeg|svg|webp)$/i.test(url.pathname)) {
-    event.respondWith(imageFromCacheOrNetwork(request));
+    event.respondWith(imageFromCacheOrNetwork(request, event));
     return;
   }
 
