@@ -1569,43 +1569,48 @@ sheet_list:
   change: Listenin sayfanızdaki yeri
   linked: "{tab}, hücreler {range}"
 user_dashboard:
+  text_size: Metin boyutu
+  text_normal: Normal
+  text_large: Büyük
+  text_larger: Daha büyük
+  text_size_note: Sitenin metin ve düğmelerini her sayfada büyütür. Bu cihazda saklanır.
   prev_element: Önceki öğe
   next_element: Sonraki öğe
   prev_category: Önceki kategori
   next_category: Sonraki kategori
-  link_fills: Hepsinde aynı dolguyu kullan
-  appearance_about: 'Bu cihazda tutulan iki kısım. Site teması her sayfayı renklendirir ve anında değişir. Düğmeler ve anahtarların stili kontrollerin kendisini etkiler: renkleri ve açıldıklarında gösterdikleri hareketli dolgu; tutmak için Kaydet''e basın.'
-  appearance_about_account: 'Hesabınıza kaydedilen iki kısım, böylece diğer cihazlarınıza ve Discord Aktivitesine de taşınır. Site teması her sayfayı renklendirir ve anında değişir. Düğmeler ve anahtarların stili kontrollerin kendisini etkiler: renkleri ve açıldıklarında gösterdikleri hareketli dolgu; tutmak için Kaydet''e basın.'
+  link_fills: Hepsinde aynı dolgu
+  appearance_about: 'İki bölüm, ikisi de bu cihazda saklanır. Site teması her sayfayı renklendirir ve hemen değişir. Düğmeler & anahtarlar, kontrollerin kendisini şekillendirir: renkleri ve açıkken gösterdikleri hareketli dolgu; kaydetmek için Kaydet''e basın.'
+  appearance_about_account: 'İki bölüm, ikisi de hesabınıza kaydedilir, böylece diğer cihazlarınıza ve Discord Activity kısmına sizinle gelir. Site teması her sayfayı renklendirir ve hemen değişir. Düğmeler & anahtarlar, kontrollerin kendisini şekillendirir: renkleri ve açıkken gösterdikleri hareketli dolgu; kaydetmek için Kaydet''e basın.'
   group_theme: Site teması
-  group_style: Düğmeler ve anahtarlar
-  style_note: Anahtarların, geçişlerin, düğmelerin ve sekmelerin açıldıklarında nasıl göründükleri. Renk hepsine uygulanır; her birine kendi rengini vermek için dolgunun kilidini açın.
-  seasonal_short: Noel, Cadılar Bayramı ve diğer sezonlar için dekorasyonlar ve temalar.
+  group_style: Düğmeler & anahtarlar
+  style_note: Anahtarlar, geçişler, düğmeler ve sekmeler açıkken nasıl görünürler. Renk hepsine uygulanır; her birine kendi rengini vermek için dolguyu kilidini açın.
+  seasonal_short: Noel, Cadılar Bayramı ve diğer sezonlar için süslemeler ve temalar.
   season_preview_short: Sadece bu sekmede bir sezonu gösterir. Bitirmek için Durdur'a basın.
-  paint_match_theme: Temayla eşleştir
-  paint_match_note: Tema renklerinizi kullanır. Başkasını seçmek için kapatın.
+  paint_match_theme: Tema ile eşleştir
+  paint_match_note: Temanızın renklerini kullanır. Başka bir tane seçmek için kapatın.
   page_title: Kullanıcı Paneli
-  intro: Sitenin bu cihazda kaydedilen kendi ayarlarınız.
+  intro: Site için size özel ayarlar, bu cihazda kaydedilir.
   sign_in_needed: Panelinizi görmek için Discord ile giriş yapın.
   sign_in: Discord ile giriş yap
   appearance: Görünüm
   fold_show: Göster
   fold_hide: Gizle
   seasonal_themes: Sezonsal temalar
-  season_preview: Bir sezon önizlemesi
+  season_preview: Bir sezonu önizle
   season_preview_off: Yok
   season_preview_badge: 'Sezon önizlemesi: {season}'
   season_preview_stop: Durdur
   season_christmas: Noel
-  season_newyear: Yılbaşı
+  season_newyear: Yılbaşı Gecesi
   season_halloween: Cadılar Bayramı
-  season_anniversary: Sunucu yıldönümü
-  season_lunar: Ay Yeni Yılı
+  season_anniversary: Sunucu yıl dönümü
+  season_lunar: Ay Yılbaşı
   season_easter: Paskalya
   try_it: Dene
   fill: Dolgu
   colour: Renk
   theme: Tema
-  theme_note: Sitenin renkleri. Anında değişir, bu cihazda.
+  theme_note: Sitenin renkleri. Hemen değişir, bu cihazda.
   theme_seasonal: Sezonsal
   theme_seasonal_none: 'Aktif bir sezon yok: bir sonrakine kadar günlük temanız kullanılır.'
   theme_custom: Özel
@@ -1614,46 +1619,46 @@ user_dashboard:
   pal_edit_named: "{name} düzenle"
   pal_editor_new: Yeni palet
   pal_editor_edit: Paleti düzenle
-  pal_preview_note: Düzenlerken sayfanın tamamı paletinizi gösterir. 3 taneye kadar saklayın.
-  pal_preview_note_paint: Düzenlerken anahtarlar, Dene ve dolgular paletinizi gösterir. 3 taneye kadar saklayın.
+  pal_preview_note: Siz düzenlerken tüm sayfa paletinizi gösterir. 3 taneye kadar saklayabilirsiniz.
+  pal_preview_note_paint: Siz düzenlerken anahtarlar, Dene düğmesi ve dolgular paletinizi gösterir. 3 taneye kadar saklayabilirsiniz.
   pal_for_theme: Paleti kaydetmek onu temanız yapar.
-  pal_for_paint: Paleti kaydetmek onu anahtarlarınızın rengi yapar; ardından tutmak için alttaki Kaydet'e basın.
-  pal_for_edit: Paleti kaydetmek, kullandığınız her yerde günceller.
+  pal_for_paint: Paleti kaydetmek onu anahtarlarınızın rengi yapar; ardından korumak için alttaki Kaydet'e basın.
+  pal_for_edit: Paleti kaydetmek onu kullandığınız her yerde günceller.
   pal_name: İsim
   pal_name_default: Paletim {n}
-  pal_start: Başlangıç
-  pal_start_pick: Bir tema seçin...
+  pal_start: Başlangıç noktası
+  pal_start_pick: Bir tema seçin…
   pal_main: Ana
   pal_main_hint: Düğmeler, bağlantılar ve parlamalar
-  pal_bg: Arkaplan
+  pal_bg: Arka plan
   pal_bg_hint: Her şeyin arkasındaki sayfa
   pal_card: Kart
-  pal_card_hint: Kartlar ve paneller; Otomatik arkaplanı takip eder
+  pal_card_hint: Kartlar ve paneller; Otomatik arka planı takip eder
   pal_card_auto: Otomatik
-  pal_card_auto_hint: Arkaplanı takip et
+  pal_card_auto_hint: Arka planı takip et
   pal_hi: Vurgu
   pal_hi_hint: Anahtar vurguları ve güçlü bir renk olduğunda başlıklar
-  pal_trim: Kenarlık
-  pal_trim_hint: Anahtar kenarlığı ve sayfa çizgileri ile kenarları
-  pal_bg_dark: 'Arkaplanlar koyu tutulur, böylece metin okunması kolay kalır: bu {hex} olarak görünür.'
-  pal_card_dark: 'Kartlar da koyu tutulur: bu {hex} olarak görünür.'
+  pal_trim: Kenar
+  pal_trim_hint: Anahtar kenarı ve sayfa çizgileri ile sınırları
+  pal_bg_dark: 'Arka planlar karanlık tutulur, böylece metin kolay okunur: bu {hex} olarak görünür.'
+  pal_card_dark: 'Kartlar da karanlık tutulur: bu {hex} olarak görünür.'
   pal_tones: Ton sırası
-  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 kurdeledir. Gradyan, yukarıda 2''den aşağıda 1''e kadar akar.'
+  pal_tones_note: 'Anahtar dolgularında hangi rengin nereye gideceği. Hediyelerde: 1 kutu, 2 fiyonk, 3 şerittir. Gradyan, üstte 2''den altta 1''e kadar çalışır.'
   pal_slot_1: Kutu
   pal_slot_2: Fiyonk
-  pal_slot_3: Kurdele
-  pal_swap: "{a} ve {b} değiştir"
+  pal_slot_3: Şerit
+  pal_swap: "{a} ve {b} yer değiştir"
   pal_gradient: Gradyan
   pal_save: Paleti kaydet
   pal_cancel: İptal
   pal_delete: Sil
   pal_delete_confirm: Tamamen silinsin mi?
-  theme_default: Veba
+  theme_default: Plague
   theme_sanctuary: Sığınak
   theme_miasma: Miasma
   theme_frost: Don
   theme_holly: Çobanpüskülü
-  theme_candy: Şeker Çubuk
+  theme_candy: Şeker Çubuğu
   theme_champagne: Şampanya
   theme_midnight: Gece Yarısı
   theme_silver: Gümüş
@@ -1665,11 +1670,11 @@ user_dashboard:
   theme_lantern: Fener
   theme_easter: Şafak Çayırı
   theme_spring: Bahar
-  theme_blossom: Çiçeklenme
+  theme_blossom: Çiçek
   default: Varsayılan
   reset: Varsayılan
   saved: Bu cihazda kaydedildi.
-  not_saved: Tarayıcı sitenin bunu kaydetmesine izin vermedi.
+  not_saved: Bu tarayıcı sitenin kaydetmesine izin vermedi.
   fx_still: Durağan
   fx_bubbles: Baloncuklar
   fx_heartbeat: Kalp atışı
@@ -1677,27 +1682,27 @@ user_dashboard:
   fx_filament: Fener filamenti
   fx_arc: Canlı ark
   fx_waves: Dalgalar
-  fx_tide: Medcezir
+  fx_tide: Gelgit
   fx_calm: Sakin yüzey
   fx_ripple: Dalgalı ışık
   fx_deep: Derin su
-  fx_caustic: Kostikler
+  fx_caustic: Kostik
   fx_sweep: Işık süpürme
   fx_seasonal: Sezonsal
   fx_flame_flow: Basınçlı Ateş
   fx_smoke_flow: Basınçlı Duman
   fx_ember_swirl: Dönen Közler
-  fx_flurry: Hafif Kar Yağışı
-  fx_blizzard: Kar Fırtınası
+  fx_flurry: Hafif Kar Fırtınası
+  fx_blizzard: Btipi
   fx_crystal: Don Kristali
-  fx_drift: Toz Kar
+  fx_drift: Kar Yığını
   fx_radar: Radar Sinyali
-  fx_spores: Veba Sporları
+  fx_spores: Plague Sporları
   fx_static: Radyo Statik
-  fx_molten: Ergimiş
+  fx_molten: Erimiş
   fx_ashfall: Kül Yağışı
   group_fire: Ateş & Duman
-  group_tactical: Taktik & Veba
+  group_tactical: Taktik & Plague
   group_energy: Enerji & Nabız
   group_snow: Kar & Kış
   group_water: Temeller & Su
@@ -1705,23 +1710,23 @@ user_dashboard:
   paint_custom: Özel
   paint_custom_none: 'Henüz bir palet oluşturmadınız: anahtarları renklendirmek için bir tane oluşturun.'
   paint_match: Sayfayı eşleştir
-  paint_plague: Veba
+  paint_plague: Plague
   paint_sanctuary: Sığınak
   paint_miasma: Miasma
   paint_switch_only: Sadece anahtarlar
   seasonal_none: Aktif bir sezon yok. Bir sonrakine kadar Sezonsal düz görünümü gösterir.
   fx_presents: Hediyeler
   fx_xmas_crystal: Don Kristali
-  fx_xmas_flurry: Hafif Kar Yağışı
+  fx_xmas_flurry: Hafif Kar Fırtınası
   fx_fairy_lights: Peri Işıkları
   fx_snowdrift: Kar Yığını
   fx_baubles: Süsler
   fx_ny_bubbles: Baloncuklar
   fx_confetti: Konfeti
-  fx_glitter: Parıltı
+  fx_glitter: Sim
   fx_streamers: Pankartlar
   fx_stars: Yıldızlar
-  fx_candy: Şeker çubukları
+  fx_candy: Şeker çizgileri
   fx_fireworks: Havai fişekler
   fx_bats: Yarasalar
   fx_pumpkins: Balkabakları
@@ -1734,9 +1739,9 @@ user_dashboard:
   fx_plum_blossom: Erik çiçeği
   fx_dragon_dance: Ejderha dansı
   fx_eggs: Yumurtalar
-  fx_petals: Çiçek yaprakları
+  fx_petals: Çiçek
   paint_season_holly: Çobanpüskülü
-  paint_season_candy: Şeker Çubuk
+  paint_season_candy: Şeker Çubuğu
   paint_season_newyear: Şampanya
   paint_season_midnight: Gece Yarısı
   paint_season_halloween: Balkabağı Gecesi
@@ -1744,7 +1749,7 @@ user_dashboard:
   paint_season_jade: Yeşim
   paint_season_easter: Şafak Çayırı
   paint_season_spring: Bahar
-  paint_season_blossom: Çiçeklenme
+  paint_season_blossom: Çiçek
   paint_grad: Gradyan
   paint_light: Tema açık
   paint_dark: Tema koyu
@@ -1768,7 +1773,7 @@ user_dashboard:
   save: Kaydet
   unsaved: Kaydedilmemiş değişiklikler
   update_default: Varsayılanı Güncelle
-  updating_default: Varsayılan güncelleniyor...
+  updating_default: Varsayılan güncelleniyor…
   default_updated: Site varsayılanı güncellendi.
   default_update_failed: Site varsayılanı güncellenemedi.
 migration:

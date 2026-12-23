@@ -1569,31 +1569,36 @@ sheet_list:
   change: Dónde está la lista en tu hoja
   linked: "{tab}, celdas {range}"
 user_dashboard:
+  text_size: Tamaño del texto
+  text_normal: Normal
+  text_large: Grande
+  text_larger: Más grande
+  text_size_note: Aumenta el tamaño del texto y los botones del sitio en cada página. Se guarda en este dispositivo.
   prev_element: Elemento anterior
   next_element: Elemento siguiente
   prev_category: Categoría anterior
   next_category: Categoría siguiente
   link_fills: Mismo relleno en todo
-  appearance_about: 'Dos partes, ambas guardadas en este dispositivo. El tema del sitio colorea cada página y cambia al instante. Estilo de botones e interruptores para los controles: su color y el relleno en movimiento que muestran al estar activados; presiona Guardar para mantenerlo.'
-  appearance_about_account: 'Dos partes, ambas guardadas en tu cuenta, para que te sigan a tus otros dispositivos y dentro de la Actividad de Discord. El tema del sitio colorea cada página y cambia al instante. Estilo de botones e interruptores para los controles: su color y el relleno en movimiento que muestran al estar activados; presiona Guardar para mantenerlo.'
+  appearance_about: 'Dos partes, ambas guardadas en este dispositivo. El tema del sitio colorea cada página y cambia al instante. Botones e interruptores personalizan los propios controles: su color y el relleno en movimiento que muestran cuando están activos; presiona Guardar para mantenerlo.'
+  appearance_about_account: 'Dos partes, ambas guardadas en tu cuenta para que te sigan a otros dispositivos y a la Actividad de Discord. El tema del sitio colorea cada página y cambia al instante. Botones e interruptores personalizan los propios controles: su color y el relleno en movimiento que muestran cuando están activos; presiona Guardar para mantenerlo.'
   group_theme: Tema del sitio
   group_style: Botones e interruptores
-  style_note: Cómo se ven los interruptores, alternadores, botones y pestañas cuando están activos. El color se aplica a todos; desbloquea el relleno para darle a cada uno el suyo.
+  style_note: Cómo se ven los interruptores, selectores, botones y pestañas cuando están activos. El color se aplica a todos; desbloquea el relleno para darle uno propio a cada uno.
   seasonal_short: Decoraciones y temas para Navidad, Halloween y otras temporadas.
-  season_preview_short: Muestra una temporada solo en esta pestaña. Presiona Detener para finalizarla.
+  season_preview_short: Muestra una temporada solo en esta pestaña. Presiona Detener para finalizar.
   paint_match_theme: Coincidir con el tema
-  paint_match_note: Usa los colores de tu tema. Desactívalo para elegir otro.
+  paint_match_note: Utiliza los colores de tu tema. Desactiva para elegir otro.
   page_title: Panel de Usuario
-  intro: Tus ajustes personales para el sitio, guardados en este dispositivo.
+  intro: Tus propios ajustes para el sitio, guardados en este dispositivo.
   sign_in_needed: Inicia sesión con Discord para ver tu panel.
   sign_in: Iniciar sesión con Discord
   appearance: Apariencia
   fold_show: Mostrar
   fold_hide: Ocultar
-  seasonal_themes: Temas de temporada
+  seasonal_themes: Temas estacionales
   season_preview: Previsualizar una temporada
   season_preview_off: Ninguna
-  season_preview_badge: 'Previsualización de temporada: {season}'
+  season_preview_badge: 'Vista previa de temporada: {season}'
   season_preview_stop: Detener
   season_christmas: Navidad
   season_newyear: Nochevieja
@@ -1605,40 +1610,40 @@ user_dashboard:
   fill: Relleno
   colour: Color
   theme: Tema
-  theme_note: Los colores del sitio. Cambian al instante en este dispositivo.
-  theme_seasonal: Temporada
-  theme_seasonal_none: 'No hay ninguna temporada activa: hasta la próxima, se usa tu tema cotidiano.'
+  theme_note: Los colores del sitio. Cambian al instante, en este dispositivo.
+  theme_seasonal: Estacional
+  theme_seasonal_none: 'No hay ninguna temporada en curso: hasta la próxima, se utiliza tu tema cotidiano.'
   theme_custom: Personalizado
-  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se usa tu tema cotidiano.'
+  theme_custom_none: 'Aún no has creado una paleta: hasta que lo hagas, se utiliza tu tema cotidiano.'
   pal_new: Nueva paleta
   pal_edit_named: Editar {name}
   pal_editor_new: Nueva paleta
   pal_editor_edit: Editar paleta
-  pal_preview_note: Toda la página muestra tu paleta mientras la editas. Mantén hasta 3.
-  pal_preview_note_paint: Los interruptores, Probar y los rellenos muestran tu paleta mientras la editas. Mantén hasta 3.
-  pal_for_theme: Guardar paleta la convierte en tu tema.
-  pal_for_paint: Guardar paleta la convierte en el color de tus interruptores; luego presiona Guardar al final para mantenerla.
+  pal_preview_note: Toda la página muestra tu paleta mientras la editas. Guarda hasta 3.
+  pal_preview_note_paint: Los interruptores, Probar y los rellenos muestran tu paleta mientras la editas. Guarda hasta 3.
+  pal_for_theme: Guardar paleta la establece como tu tema.
+  pal_for_paint: Guardar paleta la establece como el color de tus interruptores; luego presiona Guardar al final para mantenerla.
   pal_for_edit: Guardar paleta la actualiza donde sea que la uses.
   pal_name: Nombre
   pal_name_default: Mi paleta {n}
   pal_start: Empezar desde
-  pal_start_pick: Elige un tema...
+  pal_start_pick: Elige un tema…
   pal_main: Principal
-  pal_main_hint: Botones, enlaces y brillos
+  pal_main_hint: Botones, enlaces y resplandores
   pal_bg: Fondo
   pal_bg_hint: La página detrás de todo
   pal_card: Tarjeta
   pal_card_hint: Tarjetas y paneles; Automático sigue al fondo
   pal_card_auto: Automático
-  pal_card_auto_hint: Seguir al fondo
+  pal_card_auto_hint: Sigue al fondo
   pal_hi: Resaltado
   pal_hi_hint: Resaltados de interruptores y encabezados cuando es un color fuerte
   pal_trim: Borde
-  pal_trim_hint: Borde de interruptores, y líneas y bordes de la página
+  pal_trim_hint: Bordes de interruptores y líneas de la página
   pal_bg_dark: 'Los fondos se mantienen oscuros para que el texto sea fácil de leer: este se muestra como {hex}.'
   pal_card_dark: 'Las tarjetas también se mantienen oscuras: esta se muestra como {hex}.'
   pal_tones: Orden de tonos
-  pal_tones_note: 'Qué color va dónde en los rellenos de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde el 2 arriba hasta el 1 abajo.'
+  pal_tones_note: 'Qué color va dónde en los rellenos de los interruptores. En Regalos: 1 es la caja, 2 el lazo, 3 la cinta. El degradado va desde 2 en la parte superior hasta 1 en la parte inferior.'
   pal_slot_1: Caja
   pal_slot_2: Lazo
   pal_slot_3: Cinta
@@ -1660,12 +1665,12 @@ user_dashboard:
   theme_halloween: Calabaza
   theme_toxic: Tóxico
   theme_void: Vacío
-  theme_lunar: Rojo y Dorado
+  theme_lunar: Rojo y Oro
   theme_jade: Jade
   theme_lantern: Linterna
   theme_easter: Amanecer en pradera
   theme_spring: Primavera
-  theme_blossom: Flor de cerezo
+  theme_blossom: Flor
   default: Predeterminado
   reset: Predeterminado
   saved: Guardado en este dispositivo.
@@ -1675,13 +1680,13 @@ user_dashboard:
   fx_heartbeat: Latido
   fx_settle: Asentamiento
   fx_filament: Filamento de linterna
-  fx_arc: Arco en vivo
+  fx_arc: Arco vivo
   fx_waves: Olas
   fx_tide: Marea
-  fx_calm: Superficie en calma
+  fx_calm: Superficie tranquila
   fx_ripple: Luz ondulante
-  fx_deep: Agua profunda
-  fx_caustic: Cáusticas
+  fx_deep: Aguas profundas
+  fx_caustic: Cáusticos
   fx_sweep: Barrido de luz
   fx_seasonal: Estacional
   fx_flame_flow: Fuego a presión
@@ -1692,29 +1697,29 @@ user_dashboard:
   fx_crystal: Cristal de escarcha
   fx_drift: Deriva de nieve
   fx_radar: Ping de radar
-  fx_spores: Esporas de la plaga
+  fx_spores: Esporas de plaga
   fx_static: Estática de radio
   fx_molten: Fundido
   fx_ashfall: Caída de ceniza
-  group_fire: Fuego y humo
+  group_fire: Fuego y Humo
   group_tactical: Táctico y Plaga
   group_energy: Energía y Pulso
   group_snow: Nieve e Invierno
-  group_water: Básico y Agua
+  group_water: Básicos y Agua
   paint_seasonal: Estacional
   paint_custom: Personalizado
-  paint_custom_none: 'Aún no has creado una paleta: crea una para colorear los interruptores con ella.'
+  paint_custom_none: 'Aún no has creado una paleta: crea una para colorear los interruptores.'
   paint_match: Coincidir con página
   paint_plague: Plaga
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruptores
-  seasonal_none: No hay ninguna temporada activa. Hasta la próxima, Estacional muestra el aspecto simple.
+  seasonal_none: No hay ninguna temporada en curso. Hasta la próxima, Estacional muestra el aspecto sencillo.
   fx_presents: Regalos
   fx_xmas_crystal: Cristal de escarcha
   fx_xmas_flurry: Ráfaga suave
   fx_fairy_lights: Luces de hadas
-  fx_snowdrift: Ventisquero
+  fx_snowdrift: Montículo de nieve
   fx_baubles: Bolas de Navidad
   fx_ny_bubbles: Burbujas
   fx_confetti: Confeti
@@ -1734,17 +1739,17 @@ user_dashboard:
   fx_plum_blossom: Flor de ciruelo
   fx_dragon_dance: Danza del dragón
   fx_eggs: Huevos
-  fx_petals: Flor de cerezo
+  fx_petals: Flor
   paint_season_holly: Acebo
   paint_season_candy: Bastón de caramelo
   paint_season_newyear: Champán
   paint_season_midnight: Medianoche
-  paint_season_halloween: Noche de Calabazas
-  paint_season_lunar: Rojo y Dorado
+  paint_season_halloween: Noche de calabazas
+  paint_season_lunar: Rojo y Oro
   paint_season_jade: Jade
   paint_season_easter: Amanecer en pradera
   paint_season_spring: Primavera
-  paint_season_blossom: Flor de cerezo
+  paint_season_blossom: Flor
   paint_grad: Degradado
   paint_light: Tema claro
   paint_dark: Tema oscuro
@@ -1761,14 +1766,14 @@ user_dashboard:
   paint_void: Violeta vacío
   element_label: Elemento
   el_switch: Interruptores
-  el_toggle: Alternadores de barra de herramientas
-  el_primary: Botones primarios
+  el_toggle: Selectores de barra
+  el_primary: Botones principales
   el_nav: Navegación inferior
-  el_pill: Pastilla de cuenta
+  el_pill: Píldora de cuenta
   save: Guardar
   unsaved: Cambios sin guardar
   update_default: Actualizar predeterminado
-  updating_default: Actualizando predeterminado...
+  updating_default: Actualizando predeterminado…
   default_updated: Predeterminado del sitio actualizado.
   default_update_failed: No se pudo actualizar el predeterminado del sitio.
 migration:
