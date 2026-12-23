@@ -780,76 +780,77 @@ calendar_events:
   delete_failed: Impossibile eliminare l'evento
   removed: Operazione rimossa.
 kings_scheduler:
-  title: Rotazione Campidoglio
-  subtitle: Programma automatizzato di difesa abbinamenti e restituzione
+  title: Rotazione del Capitolo
+  subtitle: Programma automatizzato di difesa e restituzione
   overrides: 'Override: {n}/2'
-  loading: Caricamento programma dal vivo...
-  off_week: Off-Week
-  week_fri: Settimana {n} Ven
+  loading: Caricamento programma in corso...
+  off_week: Settimana di pausa
+  week_fri: Venerdì Settimana {n}
   boss_window: Finestra Boss {n}
   kvk_finale: Finale KvK
-  loot_one: "{n} Baule del Re"
-  loot_other: "{n} Bauli del Re"
-  loot_border: 2 Bauli del Re + Bordo
+  loot_one: "{n} Scrigno del Re"
+  loot_other: "{n} Scrigni del Re"
+  loot_border: 2 Scrigni del Re + Bordo
   active: ATTIVO
-  overrides_off: 'Override: disattivati'
-  loot_no_kob: Nessuna ricompensa Re del Combattimento
-  loot_frozen: Mantiene · nessuna cattura
+  overrides_off: 'Override: spento'
+  loot_no_kob: Nessuna ricompensa Re della Battaglia
+  loot_frozen: Bloccato · nessuna conquista
   no_king: Nessun Re
-  overrides_held: Gli override sono disattivati mentre la Guerra tra Regni è in pausa.
-  overrides_held_note: I rimborsi di guerra attivi continuano a pagare.
-  week_held: 'La Guerra tra Regni è in pausa quella settimana: nessun override.'
-  week_corrected: Un Sovrintendente ha corretto chi detiene la Settimana {n}, e un override cambierebbe quella settimana. Annulla prima la correzione negli Strumenti Sovrintendente.
-  corrected_title: 'Corretto da un Sovrintendente: {reason}'
-  buyouts_title: Restituzione rimborso di guerra attiva
+  overrides_held: Gli override sono disabilitati mentre la Guerra tra Regni è in pausa.
+  overrides_held_note: I buyout in tempo di guerra già attivi continuano a pagare.
+  week_held: 'La Guerra tra Regni è in pausa in quella settimana: nessun override.'
+  week_corrected: Uno Steward ha corretto chi detiene la Settimana {n}, e un override cambierebbe quella settimana. Annulla prima la correzione sugli Strumenti dello Steward.
+  corrected_title: 'Corretto da uno Steward: {reason}'
+  buyouts_title: Restituzione attiva Buyout di Guerra
   buyouts_count: "{n} Attivo"
   installment: 'Pagamento Settimana {week}:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Oro Regolare"
+  reg_gold: "+{n} Oro Reg"
   kw_gold: "+{n} Oro KW"
   paid: PAGATO
   pending: IN ATTESA
+  expired: SCADUTO
   beneficiary: 'Beneficiario:'
   threat: "(Minaccia: {threat})"
-  red_list: Lista rossa
-  wartime_buyout: Rimborso di guerra
-  override_title: Dichiara override programma
-  override_help: Hai scoutato un server pericoloso? Inserisci l'ID del server avversario
+  red_list: Lista Rossa
+  wartime_buyout: Buyout di Guerra
+  override_title: Dichiara Override di Programmazione
+  override_help: Hai avvistato un server pericoloso? Inserisci l'ID del server avversario
   target_week: Settimana KvK obiettivo
   week1_option: Venerdì Settimana 1 (Abbinamento Boss 2)
   week2_option: Venerdì Settimana 2 (Abbinamento Boss 3)
-  opponent: Avversario scoutato (Server)
+  opponent: Avversario avvistato (Server)
   opponent_example: es. S94, S77
-  disclaimer: "*Gli override inviano una proposta al senato su Discord al comando per la verifica."
-  dispatch: Revisiona & Invia Override
+  disclaimer: "*Gli override inviano una proposta al senato su Discord per la verifica della leadership."
+  dispatch: Esamina e invia Override
   already_scheduled: "{who} Nessun override di difesa richiesto."
-  defender_scheduled_who: "{ally} è già programmato per la Settimana {n}."
-  step1: 'Passo 1: Scambio calendario (Costo 0 bauli)'
-  defender_step1_text: "{ally} (l'alleanza #1) prenderà la {week} per la difesa del regno contro {threat}."
+  defender_scheduled_who: "{ally} è già programmata per la Settimana {n}."
+  step1: 'Passo 1: Scambio Calendario (Costo 0 Scrigni)'
+  defender_step1_text: "{ally} (l'alleanza #1) prenderà la Settimana {week} per la difesa del regno contro {threat}."
   week_label: Settimana {n}
   opponent_placeholder: "[Avversario]"
   week3_finale: 'Finale Settimana 3:'
-  lose_nothing: "{ally} perde 0 bauli. {wlo} perde 0 bauli."
-  step2: 'Passo 2: Rimborso di guerra (Restituzione a 2 rate)'
-  step2_text: 'Questa è la {second} in questo ciclo. La Settimana 3 era già stata scambiata, quindi {ally} si siede fuori e riceve un rimborso con bauli:'
+  lose_nothing: "{ally} perde 0 scrigni. {wlo} perde 0 scrigni."
+  step2: 'Passo 2: Buyout di Guerra (Restituzione in 2 rate)'
+  step2_text: 'Questo è il {second} di questo ciclo. La Settimana 3 era già stata scambiata, quindi {ally} resta fuori e riceve un buyout con scrigni:'
   second_override: secondo override di difesa
   distribution: 'Distribuzione Settimana {n}:'
   plus_gold: "+1 Oro Regolare & +1 Oro KW a [{tag}]"
-  buyout_perks: "{ally} perde 2 bauli del Re, guadagna 4 bauli d'oro. {wlo} guadagna 2 bauli del Re, perde 4 bauli d'oro."
-  proposal_buyout: Dichiara rimborso di guerra
-  proposal_swap: Dichiara scambio di difesa
-  defender_sum_second: 2° Override di difesa {ally}
-  defender_sum_first: 1° Override di difesa {ally}
+  buyout_perks: "{ally} perde 2 scrigni del Re, guadagna 4 scrigni d'oro. {wlo} guadagna 2 scrigni del Re, perde 4 scrigni d'oro."
+  proposal_buyout: Dichiara Buyout di Guerra
+  proposal_swap: Dichiara Scambio di Difesa
+  defender_sum_second: "{ally} 2° Override di Difesa"
+  defender_sum_first: "{ally} 1° Override di Difesa"
   sum_vs: Settimana {n} vs {threat}
-  sum_buyout_issued: Rimborso di guerra [{tag}] emesso
-  sum_four_gold: 4 bauli d'oro in totale
-  sum_installment: 'Rata {i} (S{week}):'
+  sum_buyout_issued: "[{tag}] Buyout di Guerra emesso"
+  sum_four_gold: 4 scrigni d'oro in totale
+  sum_installment: 'Rata {i} (Sett {week}):'
   sum_installment_chests: 1 Oro Reg + 1 Oro KW
-  sum_swap: Scambio calendario
-  defender_sum_swap_text: "{ally} prende venerdì S{n}"
-  sum_promoted: Promosso a Finale Settimana 3 [{tag}]
-  sum_promoted_text: "(2 bauli del Re + oggetto buff)"
-  defender_sum_cost: 'Costo bauli alleanza {ally}: 0'
+  sum_swap: Scambio Calendario
+  defender_sum_swap_text: "{ally} prende il venerdì della Sett {n}"
+  sum_promoted: "[{tag}] Promosso alla Finale della Settimana 3"
+  sum_promoted_text: "(2 Scrigni del Re + Oggetto Buff)"
+  defender_sum_cost: "{ally} Costo Scrigni Alleanza: 0"
 rewards_planner:
   host_week: Settimana di Hosting Attiva
   planner_mode: Modalità Pianificatore

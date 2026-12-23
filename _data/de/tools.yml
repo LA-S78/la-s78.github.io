@@ -781,74 +781,75 @@ calendar_events:
   removed: Operation entfernt.
 kings_scheduler:
   title: Kapitol-Rotation
-  subtitle: Automatisierter Matchup-Verteidigungs- & Erstattungszeitplan
+  subtitle: Automatisierter Zeitplan für Matchup-Verteidigung & Rückerstattung
   overrides: 'Überschreibungen: {n}/2'
   loading: Live-Zeitplan wird geladen...
-  off_week: Off-Week
+  off_week: Off-Woche
   week_fri: Woche {n} Fr
-  boss_window: Boss {n}-Fenster
+  boss_window: Boss {n}-Zeitfenster
   kvk_finale: KvK-Finale
-  loot_one: "{n} Königstruhe"
-  loot_other: "{n} Königstruhen"
-  loot_border: 2 Königstruhen + Rahmen
+  loot_one: "{n} Königs-Schatztruhe"
+  loot_other: "{n} Königs-Schatztruhen"
+  loot_border: 2 Königs-Schatztruhen + Rahmen
   active: AKTIV
   overrides_off: 'Überschreibungen: aus'
-  loot_no_kob: Keine Belohnung „König des Kampfes“
-  loot_frozen: Hält · keine Einnahme
+  loot_no_kob: Keine Belohnung für König des Kampfes
+  loot_frozen: Gehalten · keine Eroberung
   no_king: Kein König
-  overrides_held: Überschreibungen sind deaktiviert, während der Königreichskrieg pausiert ist.
-  overrides_held_note: Laufende Kriegskauf-Erstattungen werden weiterhin ausgezahlt.
-  week_held: 'Der Königreichskrieg ist in dieser Woche pausiert: keine Überschreibung möglich.'
-  week_corrected: Ein Steward hat festgelegt, wer Woche {n} hält; eine Überschreibung würde diese Woche ändern. Mache die Korrektur zuerst in den Steward-Tools rückgängig.
-  corrected_title: 'Korrigiert durch einen Steward: {reason}'
-  buyouts_title: Aktive Kriegskauf-Erstattung
+  overrides_held: Überschreibungen sind deaktiviert, während der Königreichskrieg pausiert.
+  overrides_held_note: Aktive Kriegszeit-Buyouts laufen weiter und werden ausgezahlt.
+  week_held: 'Der Königreichskrieg pausiert in dieser Woche: keine Überschreibung.'
+  week_corrected: Ein Steward hat korrigiert, wer Woche {n} hält. Eine Überschreibung würde diese Woche ändern. Mache die Korrektur zuerst in den Steward-Tools rückgängig.
+  corrected_title: 'Korrigiert von einem Steward: {reason}'
+  buyouts_title: Aktive Kriegszeit-Buyout-Rückerstattung
   buyouts_count: "{n} Aktiv"
-  installment: 'Auszahlung Woche {week}:'
+  installment: 'Woche {week} Auszahlung:'
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Reg-Gold"
-  kw_gold: "+{n} KW-Gold"
+  reg_gold: "+{n} Reg Gold"
+  kw_gold: "+{n} KW Gold"
   paid: BEZAHLT
   pending: AUSSTEHEND
+  expired: ABGELAUFEN
   beneficiary: 'Begünstigter:'
   threat: "(Bedrohung: {threat})"
   red_list: Rote Liste
-  wartime_buyout: Kriegskauf
-  override_title: Zeitplan-Überschreibung erklären
-  override_help: Gefährlichen Server gescoutet? Gib die Server-ID des Gegners ein
-  target_week: Ziel-KvK-Woche
+  wartime_buyout: Kriegszeit-Buyout
+  override_title: Zeitplan-Überschreibung deklarieren
+  override_help: Einen gefährlichen Server gescoutet? Gib die Server-ID des Gegners ein
+  target_week: Ziel KvK-Woche
   week1_option: Woche 1 Freitag (Boss 2 Matchup)
   week2_option: Woche 2 Freitag (Boss 3 Matchup)
   opponent: Gescouteter Gegner (Server)
-  opponent_example: z.B. S94, S77
-  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Überprüfung an die Discord-Führung."
-  dispatch: Überschreibung überprüfen & absenden
+  opponent_example: z. B. S94, S77
+  disclaimer: "*Überschreibungen senden einen Senatsvorschlag zur Verifizierung an die Discord-Leitung."
+  dispatch: Überschreibung prüfen & versenden
   already_scheduled: "{who} Keine Verteidigungs-Überschreibung erforderlich."
-  defender_scheduled_who: "{ally} ist bereits für Woche {n} geplant."
+  defender_scheduled_who: "{ally} ist bereits für Woche {n} eingeteilt."
   step1: 'Schritt 1: Kalender-Tausch (0 Truhen-Kosten)'
-  defender_step1_text: "{ally} (die #1 Allianz) übernimmt {week} für die Königreichsverteidigung gegen {threat}."
+  defender_step1_text: "{ally} (die #1 Allianz) übernimmt den {week} zur Königreichsverteidigung gegen {threat}."
   week_label: Woche {n}
   opponent_placeholder: "[Gegner]"
   week3_finale: 'Woche 3 Finale:'
   lose_nothing: "{ally} verliert 0 Truhen. {wlo} verliert 0 Truhen."
-  step2: 'Schritt 2: Kriegskauf (Erstattung in 2 Raten)'
-  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits gehandelt, daher setzt {ally} aus und erhält einen Kriegskauf mit Truhen:'
+  step2: 'Schritt 2: Kriegszeit-Buyout (2-Raten-Rückerstattung)'
+  step2_text: 'Dies ist die {second} in diesem Zyklus. Woche 3 wurde bereits gehandelt, daher setzt {ally} aus und erhält ein Buyout mit Truhen:'
   second_override: zweite Verteidigungs-Überschreibung
-  distribution: 'Verteilung Woche {n}:'
-  plus_gold: "+1 Reguläres Gold & +1 KW-Gold an [{tag}]"
-  buyout_perks: "{ally} verliert 2 Königstruhen, gewinnt 4 Goldtruhen. {wlo} gewinnt 2 Königstruhen, verliert 4 Goldtruhen."
-  proposal_buyout: Kriegskauf erklären
-  proposal_swap: Verteidigungs-Tausch erklären
+  distribution: 'Woche {n} Verteilung:'
+  plus_gold: "+1 Reguläres Gold & +1 KW Gold an [{tag}]"
+  buyout_perks: "{ally} verliert 2 Königs-Schatztruhen, erhält 4 Gold-Truhen. {wlo} erhält 2 Königs-Schatztruhen, verliert 4 Gold-Truhen."
+  proposal_buyout: Kriegszeit-Buyout deklarieren
+  proposal_swap: Verteidigungs-Tausch deklarieren
   defender_sum_second: "{ally} 2. Verteidigungs-Überschreibung"
   defender_sum_first: "{ally} 1. Verteidigungs-Überschreibung"
   sum_vs: Woche {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Kriegskauf ausgestellt"
-  sum_four_gold: 4 Goldtruhen insgesamt
+  sum_buyout_issued: "[{tag}] Kriegszeit-Buyout ausgestellt"
+  sum_four_gold: 4 Gold-Truhen gesamt
   sum_installment: 'Rate {i} (W{week}):'
-  sum_installment_chests: 1 Reg-Gold + 1 KW-Gold
+  sum_installment_chests: 1 Reg Gold + 1 KW Gold
   sum_swap: Kalender-Tausch
   defender_sum_swap_text: "{ally} übernimmt W{n} Freitag"
-  sum_promoted: "[{tag}] Aufgestiegen zum Woche 3 Finale"
-  sum_promoted_text: "(2 Königstruhen + Buff-Gegenstand)"
+  sum_promoted: "[{tag}] Zum Woche 3 Finale befördert"
+  sum_promoted_text: "(2 Königs-Schatztruhen + Buff-Item)"
   defender_sum_cost: "{ally} Allianz-Truhenkosten: 0"
 rewards_planner:
   host_week: Aktive Hosting-Woche

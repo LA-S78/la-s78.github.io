@@ -781,46 +781,47 @@ calendar_events:
   removed: Operación eliminada.
 kings_scheduler:
   title: Rotación del Capitolio
-  subtitle: Horario automatizado de defensa y restitución
+  subtitle: Programa automatizado de defensa y restitución de enfrentamientos
   overrides: 'Anulaciones: {n}/2'
-  loading: Cargando horario en vivo...
-  off_week: Semana desactivada
-  week_fri: Semana {n} Vie
+  loading: Cargando programa en tiempo real...
+  off_week: Semana de descanso
+  week_fri: Viernes de Semana {n}
   boss_window: Ventana del Jefe {n}
   kvk_finale: Final de KvK
-  loot_one: "{n} Cofre del Rey"
-  loot_other: "{n} Cofres del Rey"
-  loot_border: 2 Cofres del Rey + Marco
+  loot_one: "{n} Cofre de Rey"
+  loot_other: "{n} Cofres de Rey"
+  loot_border: 2 Cofres de Rey + Borde
   active: ACTIVO
   overrides_off: 'Anulaciones: desactivadas'
-  loot_no_kob: Sin recompensa de Batalla Real
-  loot_frozen: Mantiene · sin captura
+  loot_no_kob: Sin recompensa de Rey de la Batalla
+  loot_frozen: Retenido · sin captura
   no_king: Sin Rey
-  overrides_held: Las anulaciones están desactivadas mientras la Guerra de Reinos está en pausa.
-  overrides_held_note: Las recompras de tiempo de guerra ya en curso siguen pagándose.
+  overrides_held: Las anulaciones están desactivadas mientras la Guerra de Reinos esté en pausa.
+  overrides_held_note: Las compensaciones en tiempo de guerra en curso siguen pagándose.
   week_held: 'La Guerra de Reinos está en pausa esa semana: sin anulación.'
-  week_corrected: Un administrador ha corregido quién mantiene la Semana {n}, y una anulación cambiaría esa semana. Deshace la corrección en las Herramientas de Administrador primero.
+  week_corrected: Un administrador ha corregido quién ostenta la Semana {n}, y una anulación cambiaría esa semana. Deshaga primero la corrección en Herramientas de Administrador.
   corrected_title: 'Corregido por un administrador: {reason}'
-  buyouts_title: Restitución de recompra en tiempo de guerra activa
-  buyouts_count: "{n} Activa"
-  installment: 'Pago Semana {week}:'
+  buyouts_title: Restitución activa de compensación en tiempo de guerra
+  buyouts_count: "{n} Activo"
+  installment: 'Pago de la Semana {week}:'
   payout: "{reg} y {kw}"
   reg_gold: "+{n} Oro Reg"
   kw_gold: "+{n} Oro KW"
   paid: PAGADO
   pending: PENDIENTE
+  expired: EXPIRADO
   beneficiary: 'Beneficiario:'
   threat: "(Amenaza: {threat})"
   red_list: Lista roja
-  wartime_buyout: Recompra en tiempo de guerra
-  override_title: Declarar anulación de horario
-  override_help: "¿Has explorado un servidor peligroso? Introduce el ID del servidor oponente"
+  wartime_buyout: Compensación en tiempo de guerra
+  override_title: Declarar anulación de programa
+  override_help: "¿Ha explorado un servidor peligroso? Introduzca el ID del servidor oponente"
   target_week: Semana de KvK objetivo
   week1_option: Viernes de Semana 1 (Enfrentamiento Jefe 2)
   week2_option: Viernes de Semana 2 (Enfrentamiento Jefe 3)
   opponent: Oponente explorado (Servidor)
-  opponent_example: p. ej. S94, S77
-  disclaimer: "*Las anulaciones envían una propuesta al senado en Discord para su verificación."
+  opponent_example: ej. S94, S77
+  disclaimer: "*Las anulaciones envían una propuesta del senado al liderazgo de Discord para su verificación."
   dispatch: Revisar y enviar anulación
   already_scheduled: "{who} No se requiere anulación de defensa."
   defender_scheduled_who: "{ally} ya está programado para la Semana {n}."
@@ -828,27 +829,27 @@ kings_scheduler:
   defender_step1_text: "{ally} (la alianza n.º 1) tomará la {week} para la defensa del reino contra {threat}."
   week_label: Semana {n}
   opponent_placeholder: "[Oponente]"
-  week3_finale: 'Final Semana 3:'
+  week3_finale: 'Final de la Semana 3:'
   lose_nothing: "{ally} pierde 0 cofres. {wlo} pierde 0 cofres."
-  step2: 'Paso 2: Recompra en tiempo de guerra (Restitución en 2 pagos)'
-  step2_text: 'Este es el {second} en este ciclo. La semana 3 ya fue intercambiada, por lo que {ally} no participa y recibe una recompra con cofres:'
+  step2: 'Paso 2: Compensación en tiempo de guerra (Restitución en 2 plazos)'
+  step2_text: 'Este es el {second} en este ciclo. La Semana 3 ya se intercambió, por lo que {ally} queda fuera y recibe una compensación con cofres:'
   second_override: segunda anulación de defensa
-  distribution: 'Distribución Semana {n}:'
-  plus_gold: "+1 Oro Regular y +1 Oro KW para [{tag}]"
-  buyout_perks: "{ally} pierde 2 cofres del Rey, gana 4 cofres de oro. {wlo} gana 2 cofres del Rey, pierde 4 cofres de oro."
-  proposal_buyout: Declarar recompra en tiempo de guerra
+  distribution: 'Distribución de la Semana {n}:'
+  plus_gold: "+1 Oro regular y +1 Oro KW a [{tag}]"
+  buyout_perks: "{ally} pierde 2 cofres de Rey, gana 4 cofres de oro. {wlo} gana 2 cofres de Rey, pierde 4 cofres de oro."
+  proposal_buyout: Declarar compensación en tiempo de guerra
   proposal_swap: Declarar intercambio de defensa
-  defender_sum_second: 2.ª anulación de defensa de {ally}
-  defender_sum_first: 1.ª anulación de defensa de {ally}
+  defender_sum_second: 2.ª Anulación de defensa de {ally}
+  defender_sum_first: 1.ª Anulación de defensa de {ally}
   sum_vs: Semana {n} vs {threat}
-  sum_buyout_issued: Recompra en tiempo de guerra de [{tag}] emitida
+  sum_buyout_issued: Compensación en tiempo de guerra de [{tag}] emitida
   sum_four_gold: 4 cofres de oro en total
-  sum_installment: 'Pago {i} (S{week}):'
+  sum_installment: 'Plazo {i} (S{week}):'
   sum_installment_chests: 1 Oro Reg + 1 Oro KW
   sum_swap: Intercambio de calendario
-  defender_sum_swap_text: "{ally} toma S{n} viernes"
-  sum_promoted: "[{tag}] Ascendido a final de la Semana 3"
-  sum_promoted_text: "(2 cofres del Rey + Objeto de mejora)"
+  defender_sum_swap_text: "{ally} toma el viernes de la S{n}"
+  sum_promoted: Promovido a la Final de la Semana 3 de [{tag}]
+  sum_promoted_text: "(2 Cofres de Rey + Objeto de mejora)"
   defender_sum_cost: 'Costo de cofre de alianza de {ally}: 0'
 rewards_planner:
   host_week: Semana de Alojamiento Activa

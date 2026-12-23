@@ -781,74 +781,75 @@ calendar_events:
   removed: Opération supprimée.
 kings_scheduler:
   title: Rotation du Capitole
-  subtitle: Programme automatisé de défense des matchs et de restitution
-  overrides: 'Priorités : {n}/2'
-  loading: Chargement du programme en direct...
-  off_week: Semaine Off
-  week_fri: Semaine {n} ven
+  subtitle: Planning automatisé de défense et de restitution des matchs
+  overrides: 'Substitutions : {n}/2'
+  loading: Chargement du planning en direct...
+  off_week: Semaine de repos
+  week_fri: Semaine {n} Ven
   boss_window: Fenêtre Boss {n}
   kvk_finale: Finale KvK
-  loot_one: "{n} Coffre du Roi"
-  loot_other: "{n} Coffres du Roi"
-  loot_border: 2 Coffres du Roi + Bordure
+  loot_one: "{n} Coffre de Roi"
+  loot_other: "{n} Coffres de Roi"
+  loot_border: 2 Coffres de Roi + Bordure
   active: ACTIF
-  overrides_off: 'Priorités : désactivées'
-  loot_no_kob: Pas de récompense de Mêlée Royale
-  loot_frozen: Détient · pas de capture
-  no_king: Pas de Roi
-  overrides_held: Les priorités sont désactivées pendant que la Guerre des Royaumes est en attente.
-  overrides_held_note: Les rachats de temps de guerre en cours continuent d'être payés.
-  week_held: 'La Guerre des Royaumes est en attente cette semaine : pas de priorité.'
-  week_corrected: Un intendant a corrigé qui détient la Semaine {n}, et une priorité changerait cette semaine. Annulez la correction sur les Outils d'Intendant d'abord.
+  overrides_off: 'Substitutions : désactivées'
+  loot_no_kob: Aucune récompense de Roi du Combat
+  loot_frozen: Bloqué · aucune capture
+  no_king: Aucun Roi
+  overrides_held: Les substitutions sont désactivées tant que la Guerre des Royaumes est en pause.
+  overrides_held_note: Les rachats de temps de guerre en cours continuent d'être versés.
+  week_held: 'La Guerre des Royaumes est en pause cette semaine : aucune substitution.'
+  week_corrected: Un intendant a corrigé qui détient la semaine {n}, et une substitution modifierait cette semaine. Annulez d'abord la correction dans les outils de l'intendant.
   corrected_title: 'Corrigé par un intendant : {reason}'
-  buyouts_title: Restitution active de rachat de temps de guerre
+  buyouts_title: Restitution active de rachat en temps de guerre
   buyouts_count: "{n} Actif"
-  installment: 'Paiement de la semaine {week} :'
+  installment: 'Versement semaine {week} :'
   payout: "{reg} & {kw}"
   reg_gold: "+{n} Or Reg"
   kw_gold: "+{n} Or KW"
   paid: PAYÉ
   pending: EN ATTENTE
+  expired: EXPIRÉ
   beneficiary: 'Bénéficiaire :'
   threat: "(Menace : {threat})"
   red_list: Liste rouge
-  wartime_buyout: Rachat de temps de guerre
-  override_title: Déclarer une priorité au programme
-  override_help: Vous avez repéré un serveur dangereux ? Entrez l'ID du serveur adverse
-  target_week: Semaine KvK cible
-  week1_option: Semaine 1 vendredi (Matchup Boss 2)
-  week2_option: Semaine 2 vendredi (Matchup Boss 3)
+  wartime_buyout: Rachat en temps de guerre
+  override_title: Déclarer une substitution au planning
+  override_help: Un serveur dangereux a été repéré ? Entrez l'ID du serveur adverse
+  target_week: Semaine de KvK cible
+  week1_option: Vendredi semaine 1 (Match Boss 2)
+  week2_option: Vendredi semaine 2 (Match Boss 3)
   opponent: Adversaire repéré (Serveur)
-  opponent_example: ex. S94, S77
-  disclaimer: "*Les priorités envoient une proposition au sénat sur le Discord de la direction pour vérification."
-  dispatch: Vérifier & Envoyer la priorité
-  already_scheduled: "{who} Aucune priorité de défense requise."
-  defender_scheduled_who: "{ally} est déjà programmé pour la Semaine {n}."
-  step1: 'Étape 1 : Échange de calendrier (Coût : 0 coffre)'
-  defender_step1_text: "{ally} (l'alliance #1) prendra la {week} pour la défense du royaume contre {threat}."
+  opponent_example: 'ex. : S94, S77'
+  disclaimer: "*Les substitutions envoient une proposition sénatoriale à la direction Discord pour vérification."
+  dispatch: Examiner et envoyer la substitution
+  already_scheduled: "{who} Aucune substitution de défense requise."
+  defender_scheduled_who: "{ally} est déjà programmé pour la semaine {n}."
+  step1: 'Étape 1 : Échange de calendrier (0 coût en coffres)'
+  defender_step1_text: "{ally} (l'alliance n°1) prendra la semaine {week} pour la défense du royaume contre {threat}."
   week_label: Semaine {n}
   opponent_placeholder: "[Adversaire]"
   week3_finale: 'Finale semaine 3 :'
   lose_nothing: "{ally} perd 0 coffre. {wlo} perd 0 coffre."
-  step2: 'Étape 2 : Rachat de temps de guerre (Restitution en 2 fois)'
-  step2_text: 'Ceci est le {second} de ce cycle. La semaine 3 a déjà été échangée, donc {ally} ne participe pas et reçoit un rachat avec des coffres :'
-  second_override: deuxième priorité de défense
+  step2: 'Étape 2 : Rachat en temps de guerre (Restitution en 2 versements)'
+  step2_text: 'C''est le {second} de ce cycle. La semaine 3 a déjà été échangée, donc {ally} ne participe pas et reçoit un rachat avec des coffres :'
+  second_override: seconde substitution de défense
   distribution: 'Distribution semaine {n} :'
   plus_gold: "+1 Or Régulier & +1 Or KW pour [{tag}]"
-  buyout_perks: "{ally} perd 2 coffres du Roi, gagne 4 coffres en or. {wlo} gagne 2 coffres du Roi, perd 4 coffres en or."
-  proposal_buyout: Déclarer un rachat de temps de guerre
+  buyout_perks: "{ally} perd 2 coffres de Roi, gagne 4 coffres en or. {wlo} gagne 2 coffres de Roi, perd 4 coffres en or."
+  proposal_buyout: Déclarer un rachat en temps de guerre
   proposal_swap: Déclarer un échange de défense
-  defender_sum_second: "{ally} 2e priorité de défense"
-  defender_sum_first: "{ally} 1e priorité de défense"
+  defender_sum_second: 2e substitution de défense {ally}
+  defender_sum_first: 1re substitution de défense {ally}
   sum_vs: Semaine {n} vs {threat}
-  sum_buyout_issued: "[{tag}] Rachat de temps de guerre émis"
+  sum_buyout_issued: "[{tag}] Rachat en temps de guerre émis"
   sum_four_gold: 4 coffres en or au total
   sum_installment: 'Versement {i} (S{week}) :'
   sum_installment_chests: 1 Or Reg + 1 Or KW
   sum_swap: Échange de calendrier
-  defender_sum_swap_text: "{ally} prend S{n} vendredi"
-  sum_promoted: "[{tag}] Promu à la finale semaine 3"
-  sum_promoted_text: "(2 coffres du Roi + Objet de buff)"
+  defender_sum_swap_text: "{ally} prend le vendredi de la S{n}"
+  sum_promoted: "[{tag}] Promu à la finale de la semaine 3"
+  sum_promoted_text: "(2 Coffres de Roi + Objet de buff)"
   defender_sum_cost: 'Coût en coffres d''alliance {ally} : 0'
 rewards_planner:
   host_week: Semaine d'accueil active

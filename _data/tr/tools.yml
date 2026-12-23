@@ -780,75 +780,76 @@ calendar_events:
   delete_failed: Etkinlik silinemedi
   removed: Operasyon kaldırıldı.
 kings_scheduler:
-  title: Başkent Rotasyonu
+  title: Capitol Rotasyonu
   subtitle: Otomatik Eşleşme Savunması ve İade Programı
-  overrides: 'Geçersiz kılmalar: {n}/2'
+  overrides: 'Geçersiz Kılmalar: {n}/2'
   loading: Canlı program yükleniyor...
-  off_week: Kapalı Hafta
+  off_week: Boş Hafta
   week_fri: "{n}. Hafta Cum"
-  boss_window: "{n}. Patron Penceresi"
+  boss_window: Boss {n} Penceresi
   kvk_finale: KvK Finali
   loot_one: "{n} Kral Sandığı"
   loot_other: "{n} Kral Sandığı"
   loot_border: 2 Kral Sandığı + Çerçeve
   active: AKTİF
-  overrides_off: 'Geçersiz kılmalar: kapalı'
-  loot_no_kob: Savaşların Kralı ödülü yok
+  overrides_off: 'Geçersiz Kılmalar: kapalı'
+  loot_no_kob: Savaş Kralı ödülü yok
   loot_frozen: Tutuluyor · ele geçirme yok
-  no_king: Kral yok
-  overrides_held: Krallık Savaşı beklemedeyken geçersiz kılmalar kapalıdır.
-  overrides_held_note: Zaten devam eden savaş zamanı ödemeleri yapılmaya devam eder.
-  week_held: 'O hafta Krallık Savaşı beklemede: geçersiz kılma yok.'
-  week_corrected: Bir Vekil {n}. Haftayı kimin tutacağını düzeltti ve bir geçersiz kılma o haftayı değiştirecektir. Önce Vekil Araçlarında düzeltmeyi geri alın.
-  corrected_title: 'Bir Vekil tarafından düzeltildi: {reason}'
-  buyouts_title: Aktif Savaş Zamanı Ödeme İadesi
+  no_king: Kral Yok
+  overrides_held: Krallık Savaşı beklemeye alındığında geçersiz kılmalar kapalıdır.
+  overrides_held_note: Hali hazırda çalışan savaş zamanı satın alımları ödeme yapmaya devam eder.
+  week_held: 'Krallık Savaşı o hafta beklemede: geçersiz kılma yok.'
+  week_corrected: Bir Yönetici {n}. Haftayı kimin tuttuğunu düzeltti ve bir geçersiz kılma o haftayı değiştirirdi. Önce Yönetici Araçları'nda düzeltmeyi geri alın.
+  corrected_title: 'Bir Yönetici tarafından düzeltildi: {reason}'
+  buyouts_title: Aktif Savaş Zamanı Satın Alım İadesi
   buyouts_count: "{n} Aktif"
   installment: "{week}. Hafta Ödemesi:"
-  payout: "{reg} ve {kw}"
+  payout: "{reg} & {kw}"
   reg_gold: "+{n} Normal Altın"
-  kw_gold: "+{n} KS Altını"
+  kw_gold: "+{n} KW Altın"
   paid: ÖDENDİ
   pending: BEKLİYOR
+  expired: SÜRESİ DOLDU
   beneficiary: 'Lehtar:'
   threat: "(Tehdit: {threat})"
   red_list: Kırmızı Liste
-  wartime_buyout: Savaş Zamanı Ödemesi
+  wartime_buyout: Savaş Zamanı Satın Alımı
   override_title: Program Geçersiz Kılma Bildir
-  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakip sunucu ID'sini girin
+  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakibin sunucu kimliğini girin
   target_week: Hedef KvK Haftası
-  week1_option: 1. Hafta Cuması (2. Patron Eşleşmesi)
-  week2_option: 2. Hafta Cuması (3. Patron Eşleşmesi)
+  week1_option: 1. Hafta Cuma (Boss 2 Eşleşmesi)
+  week2_option: 2. Hafta Cuma (Boss 3 Eşleşmesi)
   opponent: Keşfedilen Rakip (Sunucu)
-  opponent_example: örn. S94, S77
+  opponent_example: ör. S94, S77
   disclaimer: "*Geçersiz kılmalar, doğrulama için Discord yönetimine bir senato teklifi gönderir."
-  dispatch: Geçersiz Kılmayı İncele ve Gönder
-  already_scheduled: "{who} Savunma geçersiz kılma gerekmiyor."
-  defender_scheduled_who: "{ally}, {n}. Hafta için zaten programlanmış."
+  dispatch: Geçersiz Kılmayı Gözden Geçir ve Gönder
+  already_scheduled: "{who} Savunma geçersiz kılmaya gerek yok."
+  defender_scheduled_who: "{ally} halihazırda {n}. Hafta için planlanmış durumda."
   step1: 'Adım 1: Takvim Takası (0 Sandık Maliyeti)'
-  defender_step1_text: "{ally} (#1 ittifak), {threat} tehdidine karşı krallık savunması için {week} haftasını alacak."
+  defender_step1_text: "{ally} (1 numaralı ittifak), {threat} tehdidine karşı krallık savunması için {week}. haftayı alacak."
   week_label: "{n}. Hafta"
   opponent_placeholder: "[Rakip]"
   week3_finale: '3. Hafta Finali:'
   lose_nothing: "{ally} 0 sandık kaybeder. {wlo} 0 sandık kaybeder."
-  step2: 'Adım 2: Savaş Zamanı Ödemesi (2 Taksitli İade)'
-  step2_text: 'Bu döngüdeki {second}. 3. Hafta zaten takas edildiği için {ally} kenara çekilir ve şu sandıklarla bir ödeme alır:'
+  step2: 'Adım 2: Savaş Zamanı Satın Alımı (2 Taksitli İade)'
+  step2_text: 'Bu, bu döngüdeki {second}. 3. Hafta zaten takas edildiğinden, {ally} kenara çekilir ve sandıklarla bir satın alma alır:'
   second_override: ikinci savunma geçersiz kılma
   distribution: "{n}. Hafta Dağıtımı:"
-  plus_gold: "+1 Normal Altın ve +1 KS Altını, [{tag}] için"
+  plus_gold: "+1 Normal Altın & +1 KW Altın [{tag}] için"
   buyout_perks: "{ally} 2 Kral sandığı kaybeder, 4 altın sandık kazanır. {wlo} 2 Kral sandığı kazanır, 4 altın sandık kaybeder."
-  proposal_buyout: Savaş Zamanı Ödemesi Bildir
-  proposal_swap: Savunma Takası Bildir
+  proposal_buyout: Savaş Zamanı Satın Alımını Bildir
+  proposal_swap: Savunma Takasını Bildir
   defender_sum_second: "{ally} 2. Savunma Geçersiz Kılma"
   defender_sum_first: "{ally} 1. Savunma Geçersiz Kılma"
   sum_vs: "{n}. Hafta vs {threat}"
-  sum_buyout_issued: "[{tag}] Savaş Zamanı Ödemesi Yapıldı"
+  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alımı Yayınlandı"
   sum_four_gold: Toplam 4 Altın Sandık
   sum_installment: 'Taksit {i} ({week}. Hafta):'
-  sum_installment_chests: 1 Normal Altın + 1 KS Altını
+  sum_installment_chests: 1 Normal Altın + 1 KW Altın
   sum_swap: Takvim Takası
-  defender_sum_swap_text: "{ally}, {n}. Hafta Cumasını alır"
-  sum_promoted: "[{tag}] 3. Hafta Finaline yükseltildi"
-  sum_promoted_text: "(2 Kral Sandığı + Takviye Öğesi)"
+  defender_sum_swap_text: "{ally} W{n}. Cuma'yı alır"
+  sum_promoted: "[{tag}] 3. Hafta Finaline Yükseltildi"
+  sum_promoted_text: "(2 Kral Sandığı + Güçlendirme Öğesi)"
   defender_sum_cost: "{ally} İttifak Sandığı Maliyeti: 0"
 rewards_planner:
   host_week: Aktif Ev Sahipliği Haftası
