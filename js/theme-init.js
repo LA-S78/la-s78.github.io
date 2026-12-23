@@ -1,4 +1,25 @@
 (function () {
+  // Text size (owner, 2026-12-23; the User Dashboard's Appearance): Large and Larger scale the
+  // site's own text (its sizes are in rem), kept on this device. Pinch-zoom stays off (a
+  // zoomed-in map or control can leave no way back out), so this is the help for low vision.
+  // Set here, before the page draws. _css/style/10-app-shell.css has the sizes.
+  window.setTextSize = function (size) {
+    const v = size === 'large' || size === 'larger' ? size : '';
+    try {
+      if (v) localStorage.setItem('text-size', v);
+      else localStorage.removeItem('text-size');
+    } catch (e) {}
+    if (v) document.documentElement.setAttribute('data-text-size', v);
+    else document.documentElement.removeAttribute('data-text-size');
+    return v;
+  };
+  try {
+    const kept = localStorage.getItem('text-size');
+    if (kept === 'large' || kept === 'larger') document.documentElement.setAttribute('data-text-size', kept);
+  } catch (e) {
+    // no storage: the usual size
+  }
+
   // Inside the Discord Activity (js/activity.js; its pages come through *.discordsays.com):
   // html.in-discord hides what Discord does instead (the bottom bar, the language button), and
   // on phones html.in-discord-mobile keeps a band clear at the top for Discord's own buttons,

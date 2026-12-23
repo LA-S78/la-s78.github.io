@@ -67,3 +67,35 @@ turbo-frame[busy] .anchor-nav {
   animation: none; 
 }
 
+/* --- Text size (js/theme-init.js; the User Dashboard's Appearance) ---
+   The site's sizes are in rem, so the root's size scales its text, buttons and cards
+   together. On phones the header and the map's view switch have no room to grow: they stay
+   the size they were (zoom undoes the root's scale there). */
+html[data-text-size="large"] {
+  font-size: 112.5%;
+}
+html[data-text-size="larger"] {
+  font-size: 125%;
+}
+@media (max-width: 767px) {
+  html[data-text-size="large"] {
+    --text-unscale: 0.889;
+    --text-rescale: 1.125;
+  }
+  html[data-text-size="larger"] {
+    --text-unscale: 0.8;
+    --text-rescale: 1.25;
+  }
+  html[data-text-size] .map-controls .segmented-control {
+    zoom: var(--text-unscale);
+  }
+  /* The header's bar keeps its 90px, and the lantern its size */
+  html[data-text-size] .header-stack {
+    zoom: var(--text-unscale);
+    height: calc(90px * var(--text-rescale));
+    min-height: calc(90px * var(--text-rescale));
+  }
+  html[data-text-size] .header-stack .lantern-container {
+    zoom: var(--text-rescale);
+  }
+}

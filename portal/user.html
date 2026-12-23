@@ -53,6 +53,17 @@ strings: [user_dashboard]
           </details>
         </div>
 
+        <!-- Text size (js/theme-init.js setTextSize): applies at once, kept on this device -->
+        <div class="ud-section-row">
+          <h4 class="ud-sub" id="ud-text-title">{{ "user_dashboard.text_size" | t }}</h4>
+          <div class="ud-mode-pills" role="radiogroup" aria-labelledby="ud-text-title" aria-describedby="ud-text-note" id="ud-text-size">
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="" aria-checked="true">{{ "user_dashboard.text_normal" | t }}</button>
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="large" aria-checked="false">{{ "user_dashboard.text_large" | t }}</button>
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="larger" aria-checked="false">{{ "user_dashboard.text_larger" | t }}</button>
+          </div>
+        </div>
+        <p class="ud-note ud-season-note" id="ud-text-note">{{ "user_dashboard.text_size_note" | t }}</p>
+
         <!-- Theme (js/theme-init.js resolveTheme, js/main.js chooseTheme): applies at once, not part of Save -->
         <div class="ud-section-row">
           <h4 class="ud-sub" id="ud-theme-title">{{ "user_dashboard.theme" | t }}</h4>
@@ -1048,6 +1059,22 @@ strings: [user_dashboard]
 
     // Seasonal themes: on unless the visitor turned them off. Flipping it re-runs the season
     // check, which also puts back a theme a season had switched (js/theme-init.js).
+    // Text size: applies at once, on this device (js/theme-init.js)
+    const textSize = document.getElementById('ud-text-size');
+    if (textSize) {
+      const showSize = () => {
+        const now = document.documentElement.getAttribute('data-text-size') || '';
+        textSize.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.textSize === now)));
+      };
+      textSize.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-text-size]');
+        if (!btn) return;
+        window.setTextSize?.(btn.dataset.textSize);
+        showSize();
+      });
+      showSize();
+    }
+
     const seasonalChk = document.getElementById('ud-seasonal');
     if (seasonalChk) {
       try { seasonalChk.checked = localStorage.getItem('seasonal-off') !== '1'; } catch (e) {}
