@@ -120,6 +120,8 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
+/** Whether a path is one of the game's pictures a server may fetch (and so can draw). */
+export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
   /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
@@ -418,7 +420,7 @@ export async function bookImage({
       shown.filter(has).map((a) => [a.id, { n: 1, shiny: info.get(a.id)?.shiny ? 1 : 0 }]),
     );
   }
-  const [book, ...arts] = await Promise.all([
+  const [worn, ...arts] = await Promise.all([
     bookBase(site, cover),
     ...shown.map((s) =>
       s.image === false
@@ -432,6 +434,10 @@ export async function bookImage({
           ),
     ),
   ]);
+  // A cover that can't be read: the plain book, laid out for the plain book (2026-12-23: it
+  // was a flat page, with everything shrunk to the missing cover's parchment)
+  const book = worn || (cover ? await bookBase(site, '') : null);
+  if (!worn) cover = '';
   const unders = [[], []];
   const parts = [[], []];
   const laid = [];

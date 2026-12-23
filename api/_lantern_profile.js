@@ -188,8 +188,10 @@ function cardBase(site, framePath) {
         framePath ? picture(site, framePath, 512) : null,
       ]);
       const out = await makeCard(banner, frame);
-      // Without the banner (unreadable for now): drawn, but not kept
-      if (!banner) bases.delete(key);
+      // Without the banner, or the frame it should have (unreadable for now): drawn, but not
+      // kept (2026-12-23: one failed fetch of a frame left every later card on that server
+      // without it)
+      if (!banner || (framePath && !frame)) bases.delete(key);
       return out;
     })().catch((err) => {
       bases.delete(key);

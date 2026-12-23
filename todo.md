@@ -14,7 +14,7 @@ _Last tidied: 5 December 2026. Decisions behind finished work are in `docs/DECIS
   - [ ] **Fixes from the code review** (owner, 2026-12-23; the first five went in with #655). In order, a small PR each:
     - [x] The game's tests brought up to date with the larger sticker set (no site change).
     - [x] Page, small bugs: event buttons recover after a failed request and say so; "Loading…" hidden beside "Sign in to play"; a bought achievement Shiny still with reduced motion on.
-    - [ ] Pictures, safer fallbacks: the profile card tries its frame again after a failed fetch; the album falls back to the plain book if a cover won't load; a build check that every cover, frame and flame path is accepted and exists.
+    - [x] Pictures, safer fallbacks: the profile card tries its frame again after a failed fetch; the album falls back to the plain book if a cover won't load; a build check that every cover, frame and flame path is accepted and exists.
     - [ ] Rules, small fairness fixes: daily rarities at a fixed time each day; caravan chip-in XP only when the caravan is paid for.
     - [ ] Page: live news redraws the beacon only, not the album and shop (keeps keyboard focus, less work on phones).
     - [ ] Merge and reroll take the spare copies and give the new sticker in one step (a store error can't take one without the other).
