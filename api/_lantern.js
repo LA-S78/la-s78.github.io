@@ -901,10 +901,50 @@ export function rerollSticker(rand, stickers, traded) {
   return pool.length ? pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))] : null;
 }
 
-// Takes the cost and one spare copy of its kind, if the player still has both (KEYS[1] the
-// player; ARGV: sticker id, cost, 1 to trade a Shiny copy): two Shiny copies for a Shiny trade,
-// two plain ones for a plain trade (spare). 1: done; 0: too few coins; -1: no such spare copy.
-const REROLL_SCRIPT = `
+// The new sticker of a reroll or a merge, given in the same script that took its price
+// (2026-12-23: it was given by a second request, so a failure between the two took the spare
+// copies, and a reroll's coins, for nothing). GIVE(id, shiny, xp new, xp duplicate, now, name):
+// the copy, its XP (the duplicate's if they had one; with their booster, as shop's `boosted`)
+// and their name; returns { 1, copies now, xp, xp total, booster % (0 none), booster's end,
+// achNew }.
+const GIVE_LUA = `
+local function GIVE(id, shiny, xpNew, xpDup, now, name)
+  local count = redis.call('HINCRBY', KEYS[1], 'c:' .. id, 1)
+  if shiny then redis.call('HINCRBY', KEYS[1], 's:' .. id, 1) end
+  local xp = tonumber(count > 1 and xpDup or xpNew)
+  local mult = tonumber(redis.call('HGET', KEYS[1], 'boost') or '0') or 0
+  local ends = tonumber(redis.call('HGET', KEYS[1], 'boostUntil') or '0') or 0
+  local on = ends > tonumber(now) and mult > 100
+  if on then xp = math.floor(xp * mult / 100 + 0.5) end
+  local total = redis.call('HINCRBY', KEYS[1], 'xp', xp)
+  redis.call('HSET', KEYS[1], 'name', name)
+  return { 1, count, xp, total, on and tostring(mult) or '0', on and tostring(ends) or '0',
+    redis.call('HGET', KEYS[1], 'achNew') or '' }
+end`;
+/** What GIVE answered, read: null unless done. */
+const given = (out) =>
+  Array.isArray(out) && Number(out[0]) === 1
+    ? {
+        duplicate: Number(out[1]) > 1,
+        xp: Number(out[2]),
+        xpTotal: Number(out[3]),
+        boost: Number(out[4]) ? { mult: Number(out[4]) / 100, until: Number(out[5]) } : null,
+        waiting: Boolean(out[6]),
+      }
+    : null;
+/** GIVE's last arguments for a sticker: its XP new and as a duplicate, now, the player's name. */
+const giveArgs = (rarity, shiny, name, now) => [
+  stickerXp(rarity, { shiny, duplicate: false }),
+  stickerXp(rarity, { shiny, duplicate: true }),
+  now,
+  String(name).slice(0, 60),
+];
+
+// Takes the cost and one spare copy of its kind, if the player still has both, and gives the
+// new sticker (KEYS[1] the player; ARGV: sticker id, cost, 1 to trade a Shiny copy, the new
+// sticker's id, 1 if it's Shiny, then GIVE's): two Shiny copies for a Shiny trade, two plain
+// ones for a plain trade (spare). GIVE's answer: done; 0: too few coins; -1: no such spare copy.
+const REROLL_SCRIPT = `${GIVE_LUA}
 local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[1]) or '0')
 local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[1]) or '0')
 if ARGV[3] == '1' then
@@ -915,7 +955,7 @@ if coins < tonumber(ARGV[2]) then return 0 end
 redis.call('HINCRBY', KEYS[1], 'coins', -tonumber(ARGV[2]))
 redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[1], -1)
 if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[1], -1) end
-return 1`;
+return GIVE(ARGV[4], ARGV[5] == '1', ARGV[6], ARGV[7], ARGV[8], ARGV[9])`;
 
 /**
  * A player trades one spare copy of its kind (a Shiny one if `shiny`; see spare) and its rarity's
@@ -929,6 +969,7 @@ export async function reroll({
   traded,
   shiny: tradeShiny = false,
   rand = Math.random,
+  now = Date.now(),
   env = process.env,
 }) {
   if (!rerollOn(env)) return { result: 'none' };
@@ -937,37 +978,38 @@ export async function reroll({
   const old = stickers.find((s) => s.id === traded);
   if (!old || !rerollSticker(() => 0, stickers, traded)) return { result: 'none' };
   const cost = REROLL_COST[old.rarity] ?? REROLL_COST.common;
+  // Chosen before anything is taken, so one script takes the price and gives it
+  const sticker = rerollSticker(rand, stickers, traded);
+  // A Shiny traded stays Shiny; a plain copy has a drop's chance
+  const shiny = tradeShiny || rand() < REROLL_SHINY;
   const [done, coinsNow] = await store(
     [
-      ['EVAL', REROLL_SCRIPT, 1, k.player, String(traded), cost, tradeShiny ? '1' : '0'],
+      [
+        'EVAL',
+        REROLL_SCRIPT,
+        1,
+        k.player,
+        String(traded),
+        cost,
+        tradeShiny ? '1' : '0',
+        sticker.id,
+        shiny ? '1' : '0',
+        ...giveArgs(sticker.rarity, shiny, name, now),
+      ],
       ['HGET', k.player, 'coins'],
     ],
     { env },
   );
-  if (Number(done) === 0) return { result: 'poor', coins: Number(coinsNow) || 0, cost };
-  if (Number(done) !== 1) return { result: 'none' };
-  const sticker = rerollSticker(rand, stickers, traded);
-  // A Shiny traded stays Shiny; a plain copy has a drop's chance
-  const shiny = tradeShiny || rand() < REROLL_SHINY;
-  const [count, mine] = await store(
-    [
-      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-      ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
-    ],
-    { env },
-  );
-  const duplicate = Number(count) > 1;
-  const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] });
-  const xp = boosted(stickerXp(sticker.rarity, { shiny, duplicate }), boost);
-  const cmds = [
-    ['HINCRBY', k.player, 'xp', xp],
-    ['HSET', k.player, 'name', String(name).slice(0, 60)],
-  ];
-  if (shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
-  const [xpTotal] = await store(cmds, { env });
+  const got = given(done);
+  if (!got) {
+    return Number(done) === 0
+      ? { result: 'poor', coins: Number(coinsNow) || 0, cost }
+      : { result: 'none' };
+  }
+  const { duplicate, xp, xpTotal, boost } = got;
   const achieved = await tellAchievements(uid, {
     check: !duplicate || shiny,
-    waiting: Boolean(mine?.[2]),
+    waiting: got.waiting,
     env,
   });
   return {
@@ -978,7 +1020,7 @@ export async function reroll({
     shiny,
     duplicate,
     xp,
-    xpTotal: Number(xpTotal),
+    xpTotal,
     coins: Number(coinsNow) || 0,
     cost,
     boost,
@@ -1073,22 +1115,23 @@ export function mergeSpares(player, stickers) {
   return out;
 }
 
-// Takes the planned spare copies, if the player still has every one (KEYS[1] the player; ARGV[1]
-// 1 for Shiny copies, then pairs of sticker id and copies): 1 done, -1 a copy no longer spare
-// (nothing taken). A Shiny copy taken lowers both counts (c: is every copy, s: the Shiny ones).
-const MERGE_SCRIPT = `
+// Takes the planned spare copies, if the player still has every one, and gives the new sticker
+// (KEYS[1] the player; ARGV[1] 1 for Shiny copies, then the new sticker's id and GIVE's four,
+// then pairs of sticker id and copies): GIVE's answer done, -1 a copy no longer spare (nothing
+// taken). A Shiny copy taken lowers both counts (c: is every copy, s: the Shiny ones).
+const MERGE_SCRIPT = `${GIVE_LUA}
 local shiny = ARGV[1] == '1'
-for i = 2, #ARGV, 2 do
+for i = 7, #ARGV, 2 do
   local n = tonumber(redis.call('HGET', KEYS[1], 'c:' .. ARGV[i]) or '0')
   local s = tonumber(redis.call('HGET', KEYS[1], 's:' .. ARGV[i]) or '0')
   local spare = (shiny and s or n - s) - 1
   if spare < tonumber(ARGV[i + 1]) then return -1 end
 end
-for i = 2, #ARGV, 2 do
+for i = 7, #ARGV, 2 do
   redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[i], -tonumber(ARGV[i + 1]))
   if shiny then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[i], -tonumber(ARGV[i + 1])) end
 end
-return 1`;
+return GIVE(ARGV[2], shiny, ARGV[3], ARGV[4], ARGV[5], ARGV[6])`;
 
 /**
  * A player merges spare copies of a rarity (Shiny ones if `shiny`) into a random sticker of the
@@ -1103,6 +1146,7 @@ export async function merge({
   shiny = false,
   first = '',
   rand = Math.random,
+  now = Date.now(),
   env = process.env,
 }) {
   const k = keys(env, uid);
@@ -1113,6 +1157,8 @@ export async function merge({
   shiny = Boolean(shiny);
   const plan = mergePlan(await readPlayer(uid, { env }), stickers, rarity, { shiny, first });
   if (!plan) return { result: 'none' };
+  // Chosen before anything is taken, so one script takes the copies and gives it
+  const sticker = pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
   const [done] = await store(
     [
       [
@@ -1121,34 +1167,19 @@ export async function merge({
         1,
         k.player,
         shiny ? '1' : '0',
+        sticker.id,
+        ...giveArgs(up, shiny, name, now),
         ...plan.flatMap((x) => [x.sticker.id, x.n]),
       ],
     ],
     { env },
   );
-  if (Number(done) !== 1) return { result: 'none' };
-  const sticker = pool[Math.min(pool.length - 1, Math.floor(rand() * pool.length))];
-  const [count, mine] = await store(
-    [
-      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-      ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
-      ...(shiny ? [['HINCRBY', k.player, `s:${sticker.id}`, 1]] : []),
-    ],
-    { env },
-  );
-  const duplicate = Number(count) > 1;
-  const boost = boostOf({ boost: mine?.[0], boostUntil: mine?.[1] });
-  const xp = boosted(stickerXp(up, { shiny, duplicate }), boost);
-  const [xpTotal] = await store(
-    [
-      ['HINCRBY', k.player, 'xp', xp],
-      ['HSET', k.player, 'name', String(name).slice(0, 60)],
-    ],
-    { env },
-  );
+  const got = given(done);
+  if (!got) return { result: 'none' };
+  const { duplicate, xp, xpTotal, boost } = got;
   const achieved = await tellAchievements(uid, {
     check: !duplicate || shiny,
-    waiting: Boolean(mine?.[2]),
+    waiting: got.waiting,
     env,
   });
   return {
@@ -1160,7 +1191,7 @@ export async function merge({
     shiny,
     duplicate,
     xp,
-    xpTotal: Number(xpTotal),
+    xpTotal,
     boost,
   };
 }
