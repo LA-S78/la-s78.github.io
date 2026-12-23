@@ -38,6 +38,13 @@
     {% assign meta_desc = site_line %}
   {% endif %}
   <meta name="description" content="{{ meta_desc | strip_html | strip | escape }}">
+  {% comment %}
+    Kept out of search results (owner, 2026-12-23): the site is for the server's players, who
+    come from Discord. vercel.json sends the same as a header for every file. No robots.txt:
+    a crawler must be able to fetch a page to see this. Link previews still use the
+    description and og: tags.
+  {% endcomment %}
+  <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
