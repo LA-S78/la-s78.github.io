@@ -2,6 +2,8 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
+  move_up: Sposta su
+  move_down: Sposta giù
   disclaimer: 'LA-S78 è un progetto comunitario creato dai fan per il gioco Last Asylum: Plague. Non è un sito ufficiale 37Games e non è affiliato con Last Asylum: Plague. I nomi dei giochi e le immagini appartengono ai rispettivi proprietari. Dati di gioco in tempo reale da {tracker}.'
   sign_in_discord: Accedi con Discord
   sign_in_again: Accedi di nuovo
@@ -2385,7 +2387,7 @@ lantern:
   achieve_new: "🏆 Nuovo obiettivo: {name}!"
   achieve_shiny_buy: Rendilo Brillante · {cost}
   achieve_shiny_sure: 'Premi di nuovo: {cost} monete'
-  achieve_shiny_done: "🌟 {name} ora è Brillante! {coins} monete rimanenti."
+  achieve_shiny_done: "🌟 {name} ora è Brillante! 🪙 {coins} rimanenti."
   rarity_range: "{from} – {to}"
   stat_stokes: Alimentazioni
   stat_relights: Riaccensioni

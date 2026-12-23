@@ -70,11 +70,11 @@ strings: [user_dashboard]
         <!-- Element picker bar + Lock toggle -->
         <div class="ud-top-bar">
           <div class="ud-el-bar">
-            <button type="button" class="ud-cat-arrow" id="ud-el-prev" aria-label="Previous element">
+            <button type="button" class="ud-cat-arrow" id="ud-el-prev" aria-label="{{ "user_dashboard.prev_element" | t }}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div class="ud-el-tabs" role="tablist" aria-label="{{ "user_dashboard.element_label" | t }}" id="ud-el-tabs"></div>
-            <button type="button" class="ud-cat-arrow" id="ud-el-next" aria-label="Next element">
+            <button type="button" class="ud-cat-arrow" id="ud-el-next" aria-label="{{ "user_dashboard.next_element" | t }}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
@@ -109,11 +109,11 @@ strings: [user_dashboard]
         </div>
 
         <div class="ud-cat-bar">
-          <button type="button" class="ud-cat-arrow" id="ud-cat-prev" aria-label="Previous category">
+          <button type="button" class="ud-cat-arrow" id="ud-cat-prev" aria-label="{{ "user_dashboard.prev_category" | t }}">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="ud-cat-tabs" role="tablist" aria-label="{{ "user_dashboard.fill" | t }}" id="ud-cat-tabs"></div>
-          <button type="button" class="ud-cat-arrow" id="ud-cat-next" aria-label="Next category">
+          <button type="button" class="ud-cat-arrow" id="ud-cat-next" aria-label="{{ "user_dashboard.next_category" | t }}">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>

@@ -18,6 +18,26 @@
   {% elsif page.title %}
     {% assign meta_title = page.title %}
   {% endif %}
+  {% comment %}
+    The page's description for search results and link previews (2026-12-23: every page said
+    only "Survival Compendium"): its own `description`, its subtitle in ui.yml, else its
+    name; then the site's line.
+  {% endcomment %}
+  {% assign site_line = site.data[site.active_lang].ui.header.title | append: ': ' | append: site.data[site.active_lang].ui.header.subtitle %}
+  {% assign meta_desc = nil %}
+  {% if page.description %}
+    {% assign meta_desc = page.description %}
+  {% elsif page.page_key and page.page_key != 'home' and ui_pages[page.page_key].subtitle %}
+    {% assign meta_desc = ui_pages[page.page_key].subtitle %}
+  {% elsif meta_title %}
+    {% assign meta_desc = meta_title | strip_html | strip %}
+  {% endif %}
+  {% if meta_desc %}
+    {% assign meta_desc = meta_desc | append: ' · ' | append: site_line %}
+  {% else %}
+    {% assign meta_desc = site_line %}
+  {% endif %}
+  <meta name="description" content="{{ meta_desc | strip_html | strip | escape }}">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -27,7 +47,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:site_name" content="{{ site.data[site.active_lang].ui.header.title }}">
   <meta property="og:title" content="{{ meta_title | default: site.title }}">
-  <meta property="og:description" content="{{ meta_desc | default: site.data[site.active_lang].ui.header.subtitle }}">
+  <meta property="og:description" content="{{ meta_desc | strip_html | strip | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:image" content="{{ page.image | default: '/images/default-social-banner.jpg' | absolute_url }}">
   <meta property="og:type" content="website">
