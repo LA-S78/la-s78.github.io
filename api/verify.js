@@ -24,7 +24,11 @@ async function handler(req, res) {
   if (!code || (!redirectUri && !activity))
     return res.status(400).json({ error: 'Missing OAuth parameters' });
 
+  // The setting by its own name (the fallback) first; only without it, any name ending in
+  // the suffix, as before (2026-12-23: the suffix came first, so a later setting whose name
+  // happened to end in "R5", an alliance's role say, could have become "the R5 role")
   const findEnvVar = (suffix, fallbackValue) => {
+    if (fallbackValue) return fallbackValue;
     const matchedKey = Object.keys(process.env).find((key) => key.endsWith(suffix));
     return matchedKey ? process.env[matchedKey] : fallbackValue;
   };
@@ -40,7 +44,7 @@ async function handler(req, res) {
     findEnvVar('MEMBER', process.env.DISCORD_MEMBER_ROLE_ID),
   );
 
-  let GUILD_ID = findEnvVar('GUILD_ID', null);
+  let GUILD_ID = findEnvVar('GUILD_ID', process.env.DISCORD_GUILD_ID || null);
   if (!GUILD_ID) {
     const bareKey = Object.keys(process.env).find(
       (key) =>
