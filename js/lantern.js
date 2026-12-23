@@ -2133,7 +2133,9 @@ async function act(action) {
         : r.daily
           ? { id: r.daily.sticker, shiny: r.daily.shiny }
           : null;
-    tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
+    // (a press before the sticker shows, or straight after a miss, says nothing: the server
+    // sends no words for it, and "Something went wrong" was shown in their place)
+    if (!r.early) tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
     if (found) markNew(found.id);
   } catch {
     say([t('failed')], 'bad');

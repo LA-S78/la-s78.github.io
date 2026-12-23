@@ -548,7 +548,8 @@ export async function lanternPage(req, res, { session, steward }) {
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
-      if (out.early) return answer({ result });
+      // (`early` told to the page, so it says nothing: there are no words for it)
+      if (out.early) return answer({ result: { ...result, early: true } });
       return answer({ result, notice }, !out.gone);
     }
     if (action === 'lantern-give') {

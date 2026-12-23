@@ -130,6 +130,7 @@ export async function makeScene(raw) {
  * cuts); made here only when that's missing.
  */
 const lit = new Map();
+const failed = new Map(); // flame scenes that couldn't be made, and when
 export const prepSpark = (theme) => `/images/lantern/prep/spark/${theme}.png`;
 async function litScene(site, theme, flame = '') {
   await loadSharp();
@@ -184,12 +185,17 @@ export async function makeLit(base, lamps) {
 export async function drawSparkFrame({ site, theme, flame = '', seed, step, steps, gone }) {
   await loadSharp();
   // (a flame's scene that can't be made: the plain fire's)
-  const base = flame
-    ? await litScene(site, theme, flame).catch((err) => {
-        console.warn("Spark round: the flame's scene not made:", err.message);
-        return litScene(site, theme);
-      })
-    : await litScene(site, theme);
+  // (and not tried again for a minute: a round has 15 steps two seconds apart, and each try
+  // can wait seconds on a picture that isn't coming)
+  const key = `${site}|${theme}|${flame}`;
+  const base =
+    flame && !(Date.now() - (failed.get(key) || 0) < 60000)
+      ? await litScene(site, theme, flame).catch((err) => {
+          console.warn("Spark round: the flame's scene not made:", err.message);
+          failed.set(key, Date.now());
+          return litScene(site, theme);
+        })
+      : await litScene(site, theme);
   return sharp(base)
     .composite([{ input: Buffer.from(overlaySvg(seed, step, { steps, gone })) }])
     .webp({ quality: 80, effort: 0 }) // a fraction of the CPU (owner, 2026-12-18)

@@ -868,6 +868,20 @@ async function doRefresh(ctx, { site }) {
   });
 }
 
+/**
+ * The redraw of an out-of-date message, once for a burst of presses (several players press
+ * 🔥 as it turns ready: one wins, and each of the others' presses would edit the same
+ * message), and only for the game's own message (an older copy is never brought up to date
+ * by an edit of the current one, so presses on it would edit for nothing).
+ */
+async function redrawStale(site, pressedId, env = process.env) {
+  const post = await readPost({ env });
+  if (!post?.message || String(post.message) !== String(pressedId)) return;
+  const [first] = await store([['SET', `${lanternPrefix(env)}redraw`, '1', 'NX', 'PX', '3000']]);
+  if (first !== 'OK') return;
+  await refreshPost(site, env);
+}
+
 async function doStoke(ctx, { uid, name, site }) {
   const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
   if (out.wait) {
@@ -877,7 +891,8 @@ async function doStoke(ctx, { uid, name, site }) {
     const pressed = (ctx.interaction?.message?.components || [])
       .flatMap((row) => row.components || [])
       .find((c) => c.custom_id === 'lantern:stoke');
-    if (out.wait === 'cooldown' && pressed?.style === 1) await afterAnswer(() => refreshPost(site));
+    if (out.wait === 'cooldown' && pressed?.style === 1)
+      await afterAnswer(() => redrawStale(site, ctx.interaction.message.id));
     return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
   await count(uid, 'stoke');
@@ -2391,13 +2406,25 @@ async function shareAnswer(ctx, { waitUntil, text, draw, what }) {
  * stickers to a spread, rarest first, with the missing ones as silhouettes, ◀ ▶ to turn and
  * Profile to see the player's card. As text where it can't be drawn.
  */
+/**
+ * Is this album or card one everyone sees? Shared or posted openly: yes. A look at someone's
+ * (`view`): only when the message its buttons are on is an open one; a hidden one (flag 64),
+ * and the hidden answer to /fire album user:, is the reader's alone.
+ */
+const forAll = (ctx, { share, view, pub }) =>
+  share ||
+  pub ||
+  (view && Boolean(ctx.interaction?.message) && !(ctx.interaction.message.flags & 64));
+
 async function showAlbum(
   ctx,
   { uid, name, site },
   { spread = 0, turn = false, share = false, view = false, pub = false } = {},
 ) {
-  // A copy everyone sees is in English whoever shares or turns it (as the game's message)
-  if ((share || view || pub) && language() !== 'en')
+  // A copy everyone sees is in English whoever shares or turns it (as the game's message).
+  // A hidden look at someone's stays in the reader's language (it did until 2026-12-23,
+  // when every look at someone's went to English by mistake)
+  if (forAll(ctx, { share, view, pub }) && language() !== 'en')
     return inLocale('en', () =>
       showAlbum(ctx, { uid, name, site }, { spread, turn, share, view, pub }),
     );
@@ -2503,7 +2530,7 @@ async function showProfile(
   { turn = false, share = false, view = false, pub = false } = {},
 ) {
   // (in English when everyone sees it, as the album)
-  if ((share || view || pub) && language() !== 'en')
+  if (forAll(ctx, { share, view, pub }) && language() !== 'en')
     return inLocale('en', () =>
       showProfile(ctx, { uid, name, site, avatar }, { turn, share, view, pub }),
     );
