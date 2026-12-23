@@ -1059,6 +1059,8 @@ strings: [user_dashboard]
 
     // Seasonal themes: on unless the visitor turned them off. Flipping it re-runs the season
     // check, which also puts back a theme a season had switched (js/theme-init.js).
+    window.loadSeasonalFills?.(); // the pickers preview every fill
+
     // Text size: applies at once, on this device (js/theme-init.js)
     const textSize = document.getElementById('ud-text-size');
     if (textSize) {

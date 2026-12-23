@@ -90,6 +90,19 @@ unless s2_squares == s2_shapes
         (s2_shapes - s2_squares).map { |id| "not on the list: #{id}" })
 end
 
+# The seasonal fills' stylesheet is only loaded when the visitor's style names one of its
+# fills, from a list in js/theme-init.js: a fill missing from the list would show as nothing.
+fills_in_css = File.read('_css/seasonal-fills/10-fills.css').scan(/\[data-switch-fx="([a-z0-9-]+)"\]/).flatten.uniq.sort
+fills_listed = (File.read('js/theme-init.js')[/const SEASONAL_FILLS = \[(.*?)\];/m, 1] || '').scan(/'([a-z0-9-]+)'/).flatten.sort
+unless fills_in_css == fills_listed
+  fail!('js/theme-init.js SEASONAL_FILLS does not match _css/seasonal-fills/10-fills.css',
+        (fills_in_css - fills_listed).map { |f| "not listed: #{f}" } +
+        (fills_listed - fills_in_css).map { |f| "listed, not in the stylesheet: #{f}" })
+end
+if File.read(File.join(SITE, 'css', 'style.css')).include?('--fill-presents-img')
+  fail!('The seasonal fills are back in /css/style.css (they belong in _css/seasonal-fills/)')
+end
+
 if @failures.zero?
   puts 'All build checks passed.'
 else

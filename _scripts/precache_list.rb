@@ -68,7 +68,9 @@ module PrecacheList
       next if EXCLUDED_PREFIXES.any? { |prefix| url.start_with?(prefix) }
       next if EXCLUDED_PATTERNS.any? { |pattern| url.match?(pattern) }
 
-      if File.size(file) > MAX_FILE_BYTES
+      # Stylesheets are kept whatever their size (2026-12-23: /css/style.css was over the
+      # limit, so an offline page had no styles unless the browser's own cache had them)
+      if File.size(file) > MAX_FILE_BYTES && !url.end_with?('.css')
         skipped_large << url
         next
       end

@@ -1,4 +1,4 @@
-"""Lunar New Year fills (owner, 2026-12-03), built into 87-seasonal-fills.css by build.py.
+"""Lunar New Year fills (owner, 2026-12-03), built into _css/seasonal-fills/10-fills.css by build.py.
 
 These are "live" fills. Each moving part has its own animated numbers (registered with @property
 so they interpolate): a lantern's rise and sway, a coin's fall and turn frame, a dragon scale's

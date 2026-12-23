@@ -58,6 +58,12 @@
   <title>{% if meta_title %}{{ meta_title | strip_html | strip }} | {% endif %}{{ site.title }}</title>
   
   <link rel="stylesheet" href="/css/style.css">
+  {% comment %}
+    The seasonal fills (presents, baubles, lanterns...): half the styles' weight, and most
+    visitors wear none. Not a stylesheet until js/theme-init.js makes it one, when the
+    visitor's style (or the page's pickers) shows one. Here, so the build fingerprints it.
+  {% endcomment %}
+  <link rel="seasonal-fills" id="seasonal-fills-css" href="/css/seasonal-fills.css">
   <link rel="icon" href="/images/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
