@@ -166,12 +166,15 @@ export function applySafeCycleReset(
       inst.fulfilledAt = new Date().toISOString();
     }
 
-    const allDone = (buyout.installments || []).every((i) => i.status === 'fulfilled');
+    const settled = (i) => i.status === 'fulfilled' || i.status === 'expired';
+    const allDone = (buyout.installments || []).every(settled);
     if (allDone) {
       archivedCount++;
       rewardsState.buyout_history.push({
         ...buyout,
-        status: 'fulfilled',
+        status: (buyout.installments || []).every((i) => i.status === 'fulfilled')
+          ? 'fulfilled'
+          : 'expired',
         archivedAt: new Date().toISOString(),
         archivedBy: username,
       });
@@ -187,6 +190,39 @@ export function applySafeCycleReset(
     targetClockWeek,
   );
   const cycleAdvanced = nextCycleState.current_week === 0 && currentWeek >= 3;
+
+  // The round is over: whatever of its buyouts nobody collected expires with it (owner,
+  // 2026-12-23: at the end of the whole round, not week by week). It stayed "pending" for
+  // good, and the ticket paid again by accident when the wheel came back to the same cycle
+  // number three rounds later. One made in the Off-Week for the round to come is another
+  // round's.
+  const roundOver =
+    (Number(nextCycleState.macro_cycle) || 1) !==
+    (Number(rewardsState.cycle_state?.macro_cycle) || 1);
+  const kept = [];
+  for (const buyout of remainingBuyouts) {
+    if (!roundOver || !sameRound(buyout, rewardsState.cycle_state)) {
+      kept.push(buyout);
+      continue;
+    }
+    const stamp = new Date().toISOString();
+    for (const i of buyout.installments || []) {
+      if (i.status === 'nominated') Object.assign(i, { status: 'fulfilled', fulfilledAt: stamp });
+      else if (i.status === 'pending') Object.assign(i, { status: 'expired', expiredAt: stamp });
+    }
+    archivedCount++;
+    preservedCount--;
+    rewardsState.buyout_history.push({
+      ...buyout,
+      status: (buyout.installments || []).every((i) => i.status === 'fulfilled')
+        ? 'fulfilled'
+        : 'expired',
+      archivedAt: stamp,
+      archivedBy: username,
+    });
+  }
+  remainingBuyouts.length = 0;
+  remainingBuyouts.push(...kept);
 
   rewardsState.wartime_buyouts = remainingBuyouts;
   rewardsState.cycle_state = nextCycleState;
