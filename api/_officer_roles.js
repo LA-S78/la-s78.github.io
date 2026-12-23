@@ -25,7 +25,11 @@ export function matchesRoleKeyword(roleName, keyword) {
     .replace(/[@\[\]]/g, ' ')
     .trim();
   if (cleanRole === cleanKey) return true;
-  const regex = new RegExp(`(^|\\s|_|-)${cleanKey}(\\s|_|-|$)`, 'i');
+  if (!cleanKey || cleanKey.length > 40) return false;
+  // The keyword as plain text (2026-12-23): "c++" or "(war" made this throw, which broke
+  // /calendar, /nominate and /caravan for the whole server; ".*" matched every role
+  const plain = cleanKey.replace(/[.*+?^${}()|\\]/g, '\\$&');
+  const regex = new RegExp(`(^|\\s|_|-)${plain}(\\s|_|-|$)`, 'i');
   return regex.test(cleanRole);
 }
 

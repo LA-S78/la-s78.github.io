@@ -50,7 +50,11 @@ export function sendMessage(
  * Posts a message with attachments (a FormData with `payload_json` and files), as proposals do.
  * On the test site its `payload_json` gets `allowed_mentions: { parse: [] }` too.
  */
-export function sendForm(channelId, form, { token = process.env.DISCORD_BOT_TOKEN } = {}) {
+export function sendForm(
+  channelId,
+  form,
+  { token = process.env.DISCORD_BOT_TOKEN, timeoutMs = 15000 } = {},
+) {
   const channel = outgoingChannel(channelId);
   if (isTestDeployment() && form.has('payload_json')) {
     const payload = JSON.parse(String(form.get('payload_json')));
@@ -60,6 +64,8 @@ export function sendForm(channelId, form, { token = process.env.DISCORD_BOT_TOKE
     method: 'POST',
     headers: { Authorization: `Bot ${token}` },
     body: form,
+    // (an upload that hangs mustn't hold the whole check: 2026-12-23)
+    signal: AbortSignal.timeout(timeoutMs),
   });
 }
 

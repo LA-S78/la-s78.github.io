@@ -299,13 +299,10 @@ async function respond(req, res) {
           if (index === -1) return null; // deleted meanwhile: nothing to save
           const before = events[index];
           updated = { ...before, ...changes };
-          // A new time means a new first occurrence: its reminder hasn't been posted yet
-          if (before.start !== changes.start) {
-            updated.notification_status = {
-              ...(before.notification_status || {}),
-              reminded_occurrence: null,
-            };
-          }
+          // The reminder's mark stays (2026-12-23): it names the occurrence it was posted for,
+          // so an event moved to a new time is due again by itself. Clearing it on any change
+          // of `start` re-posted the reminder after a text-only edit of a repeating event (the
+          // form fills in the next occurrence's date, not the first one's).
           events[index] = updated;
           events.sort((a, b) => new Date(a.start) - new Date(b.start));
           state.custom_events = events;
