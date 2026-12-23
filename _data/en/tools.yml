@@ -1645,6 +1645,11 @@ sheet_list:
   linked: "{tab}, cells {range}"
 
 user_dashboard:
+  text_size: "Text size"
+  text_normal: "Normal"
+  text_large: "Large"
+  text_larger: "Larger"
+  text_size_note: "Makes the site's text and buttons bigger on every page. Kept on this device."
   prev_element: "Previous element"
   next_element: "Next element"
   prev_category: "Previous category"
