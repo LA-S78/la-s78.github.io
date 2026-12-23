@@ -164,12 +164,6 @@ export function applySafeCycleReset(
     if (inst && inst.status === 'nominated') {
       inst.status = 'fulfilled';
       inst.fulfilledAt = new Date().toISOString();
-    } else if (inst && inst.status === 'pending') {
-      // Not collected in its week: it expires when that week's Kingdom War is over (owner,
-      // 2026-12-23). It stayed "pending" for good, and the ticket paid again by accident
-      // when the wheel came back to the same cycle number three rounds later.
-      inst.status = 'expired';
-      inst.expiredAt = new Date().toISOString();
     }
 
     const settled = (i) => i.status === 'fulfilled' || i.status === 'expired';
@@ -197,8 +191,11 @@ export function applySafeCycleReset(
   );
   const cycleAdvanced = nextCycleState.current_week === 0 && currentWeek >= 3;
 
-  // The round is over: whatever of its buyouts is still open (a week nobody's period closed)
-  // expires with it. One made in the Off-Week for the round to come is another round's.
+  // The round is over: whatever of its buyouts nobody collected expires with it (owner,
+  // 2026-12-23: at the end of the whole round, not week by week). It stayed "pending" for
+  // good, and the ticket paid again by accident when the wheel came back to the same cycle
+  // number three rounds later. One made in the Off-Week for the round to come is another
+  // round's.
   const roundOver =
     (Number(nextCycleState.macro_cycle) || 1) !==
     (Number(rewardsState.cycle_state?.macro_cycle) || 1);
