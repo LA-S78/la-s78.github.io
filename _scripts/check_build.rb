@@ -99,6 +99,16 @@ unless fills_in_css == fills_listed
         (fills_in_css - fills_listed).map { |f| "not listed: #{f}" } +
         (fills_listed - fills_in_css).map { |f| "listed, not in the stylesheet: #{f}" })
 end
+heavy_in_css = File.read('_css/switch-fx-heavy/10-heavy.css').scan(/\[data-switch-fx="([a-z0-9-]+)"\]/).flatten.uniq.sort
+heavy_listed = (File.read('js/theme-init.js')[/const HEAVY_FX = \[(.*?)\];/m, 1] || '').scan(/'([a-z0-9-]+)'/).flatten.sort
+unless heavy_in_css == heavy_listed
+  fail!('js/theme-init.js HEAVY_FX does not match _css/switch-fx-heavy/10-heavy.css',
+        (heavy_in_css - heavy_listed).map { |f| "not listed: #{f}" } +
+        (heavy_listed - heavy_in_css).map { |f| "listed, not in the stylesheet: #{f}" })
+end
+if File.read(File.join(SITE, 'css', 'style.css')).include?('--fill-radar-')
+  fail!('The heavy fills are back in /css/style.css (they belong in _css/switch-fx-heavy/)')
+end
 if File.read(File.join(SITE, 'css', 'style.css')).include?('--fill-presents-img')
   fail!('The seasonal fills are back in /css/style.css (they belong in _css/seasonal-fills/)')
 end

@@ -345,18 +345,21 @@
     }
   };
 
-  // The seasonal fills' styles are their own file (/css/seasonal-fills.css, 2026-12-23: half
-  // the stylesheet's weight, and most visitors wear none). The page's <link id=
-  // "seasonal-fills-css"> isn't a stylesheet until one of them is shown: then it's made one,
-  // here, before the page draws (a parser-made link in the head holds the first paint).
-  // SEASONAL_FILLS lists every fill in that file (_scripts/check_build.rb checks it).
+  // Two parts of the fills' styles are their own files, half the styles' weight between
+  // them, and most visitors wear neither (2026-12-23): the seasonal fills
+  // (/css/seasonal-fills.css) and the heavy ones (/css/switch-fx-heavy.css). Each page has a
+  // <link> for each that isn't a stylesheet until one of its fills is shown: then it's made
+  // one, here, before the page draws (a parser-made link in the head holds the first paint).
+  // The lists name every fill in each file (_scripts/check_build.rb checks them).
   // prettier-ignore
   const SEASONAL_FILLS = ['presents', 'stars', 'candy', 'fairy-lights', 'snowdrift', 'baubles', 'confetti', 'glitter', 'streamers', 'bats', 'pumpkins', 'webs', 'eggs', 'petals', 'xmas-crystal', 'xmas-flurry', 'ny-bubbles', 'fireworks', 'lanterns', 'hanging-lanterns', 'firecrackers', 'dragon-dance', 'red-envelopes', 'gold-coins', 'plum-blossom'];
-  let fillsWanted = false;
-  window.loadSeasonalFills = function () {
-    fillsWanted = true;
-    if (document.querySelector('link[rel~="stylesheet"][href*="/css/seasonal-fills.css"]')) return;
-    const link = document.getElementById('seasonal-fills-css');
+  // prettier-ignore
+  const HEAVY_FX = ['static', 'radar', 'arc', 'ember-swirl', 'ashfall', 'blizzard', 'spores', 'filament', 'heartbeat'];
+  const wanted = {};
+  const loadExtraCss = function (name) {
+    wanted[name] = true;
+    if (document.querySelector(`link[rel~="stylesheet"][href*="/css/${name}.css"]`)) return;
+    const link = document.getElementById(`${name}-css`);
     if (link) {
       link.rel = 'stylesheet';
       link.removeAttribute('id'); // a Turbo visit brings the next page's own placeholder
@@ -364,19 +367,22 @@
     }
     const made = document.createElement('link');
     made.rel = 'stylesheet';
-    made.href = '/css/seasonal-fills.css';
+    made.href = `/css/${name}.css`;
     document.head.appendChild(made);
   };
-  const wantsFills = (rolls) =>
-    SEASONAL_FILLS.includes(rolls.fx) || Object.keys(rolls.slots).some((s) => SEASONAL_FILLS.includes(rolls.slots[s].fx));
+  window.loadSeasonalFills = () => loadExtraCss('seasonal-fills');
+  window.loadHeavyFills = () => loadExtraCss('switch-fx-heavy');
+  const wears = (rolls, list) =>
+    list.includes(rolls.fx) || Object.keys(rolls.slots).some((s) => list.includes(rolls.slots[s].fx));
   // A visit to another page (Turbo) brings that page's head: keep the styles if they're in use
   document.addEventListener('turbo:render', () => {
-    if (fillsWanted) window.loadSeasonalFills();
+    Object.keys(wanted).forEach(loadExtraCss);
   });
 
   window.applySwitchPrefs = function () {
     const rolls = readSwitchPrefs();
-    if (wantsFills(rolls)) window.loadSeasonalFills();
+    if (wears(rolls, HEAVY_FX)) window.loadHeavyFills();
+    if (wears(rolls, SEASONAL_FILLS)) window.loadSeasonalFills();
     return rolls;
   };
   const readSwitchPrefs = function () {

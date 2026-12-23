@@ -59,10 +59,12 @@
   
   <link rel="stylesheet" href="/css/style.css">
   {% comment %}
-    The seasonal fills (presents, baubles, lanterns...): half the styles' weight, and most
-    visitors wear none. Not a stylesheet until js/theme-init.js makes it one, when the
-    visitor's style (or the page's pickers) shows one. Here, so the build fingerprints it.
+    The heavy fills (static, radar...) and the seasonal ones (presents, baubles...): half
+    the styles' weight, and most visitors wear none. Not stylesheets until js/theme-init.js
+    makes them so, when the visitor's style (or the page's pickers) shows one. Here, so the
+    build fingerprints them; in this order, as they were inside style.css.
   {% endcomment %}
+  <link rel="switch-fx-heavy" id="switch-fx-heavy-css" href="/css/switch-fx-heavy.css">
   <link rel="seasonal-fills" id="seasonal-fills-css" href="/css/seasonal-fills.css">
   <link rel="icon" href="/images/favicon-48.png" sizes="48x48">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
