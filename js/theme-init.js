@@ -65,7 +65,7 @@
     // are put on "Seasonal", which starts at its first theme); themes: the site themes the
     // theme picker's "Seasonal" choice offers (_css/style/05-base-variables-themes.css); the
     // fills and colourings the switches' "Seasonal" choice offers (the first of each is its
-    // default; _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
+    // default; _css/style/86-switch-fx.css and _css/seasonal-fills/), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
     { id: 'christmas', theme: 'frost', themes: ['frost', 'holly', 'candy'], fills: ['xmas-crystal', 'xmas-flurry', 'fairy-lights', 'snowdrift', 'baubles', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
     { id: 'newyear', themes: ['champagne', 'midnight', 'silver'], fills: ['fireworks', 'confetti', 'ny-bubbles', 'glitter', 'streamers'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
@@ -345,7 +345,41 @@
     }
   };
 
+  // The seasonal fills' styles are their own file (/css/seasonal-fills.css, 2026-12-23: half
+  // the stylesheet's weight, and most visitors wear none). The page's <link id=
+  // "seasonal-fills-css"> isn't a stylesheet until one of them is shown: then it's made one,
+  // here, before the page draws (a parser-made link in the head holds the first paint).
+  // SEASONAL_FILLS lists every fill in that file (_scripts/check_build.rb checks it).
+  // prettier-ignore
+  const SEASONAL_FILLS = ['presents', 'stars', 'candy', 'fairy-lights', 'snowdrift', 'baubles', 'confetti', 'glitter', 'streamers', 'bats', 'pumpkins', 'webs', 'eggs', 'petals', 'xmas-crystal', 'xmas-flurry', 'ny-bubbles', 'fireworks', 'lanterns', 'hanging-lanterns', 'firecrackers', 'dragon-dance', 'red-envelopes', 'gold-coins', 'plum-blossom'];
+  let fillsWanted = false;
+  window.loadSeasonalFills = function () {
+    fillsWanted = true;
+    if (document.querySelector('link[rel~="stylesheet"][href*="/css/seasonal-fills.css"]')) return;
+    const link = document.getElementById('seasonal-fills-css');
+    if (link) {
+      link.rel = 'stylesheet';
+      link.removeAttribute('id'); // a Turbo visit brings the next page's own placeholder
+      return;
+    }
+    const made = document.createElement('link');
+    made.rel = 'stylesheet';
+    made.href = '/css/seasonal-fills.css';
+    document.head.appendChild(made);
+  };
+  const wantsFills = (rolls) =>
+    SEASONAL_FILLS.includes(rolls.fx) || Object.keys(rolls.slots).some((s) => SEASONAL_FILLS.includes(rolls.slots[s].fx));
+  // A visit to another page (Turbo) brings that page's head: keep the styles if they're in use
+  document.addEventListener('turbo:render', () => {
+    if (fillsWanted) window.loadSeasonalFills();
+  });
+
   window.applySwitchPrefs = function () {
+    const rolls = readSwitchPrefs();
+    if (wantsFills(rolls)) window.loadSeasonalFills();
+    return rolls;
+  };
+  const readSwitchPrefs = function () {
     const root = document.documentElement;
     try {
       const siteDef = window.getSiteAppearanceDefault();
