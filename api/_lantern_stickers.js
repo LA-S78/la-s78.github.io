@@ -205,4 +205,7 @@ export const STICKERS = [
   { id: 'asha', name: 'Asha', player: 'ArchaicAsha', rank: 'R3', rarity: 'common', image: true, tool: true },
   { id: 'fen', name: 'Fen', player: '•FENRIR•', alliance: 'RÂVN', rank: 'R5', rarity: 'common', image: true, tool: true },
   { id: 'modeerf', name: 'Modeerf', player: 'Modeerf', rank: 'R4', rarity: 'relic', image: true, tool: true },
+  // Added 2026-12-23 from Steward Tools' New stickers
+  { id: 'eilara', name: 'Eilara', player: 'Eilara', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'penguin', name: 'Penguin', player: 'NotAPenguin', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
 ];
