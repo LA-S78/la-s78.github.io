@@ -133,6 +133,7 @@ import {
   readTheme,
   saveTheme,
   THEME_MODES,
+  PICTURE_V,
   postPicture,
   xpPlace,
   readiness,
@@ -265,8 +266,13 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       description: lines.join('\n'),
       // In the last stoker's flame colour (api/_lantern_flames.js)
       // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
+      // (an event's picture only once it's been made: artReady)
       image: {
-        url: `${site}${eventArt(ev) ? eventPicture(theme, state, b.last?.flame, eventArt(ev)) : postPicture(theme, state, b.last?.flame)}`,
+        url: `${site}${
+          eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
+            ? eventPicture(theme, state, b.last?.flame, eventArt(ev))
+            : `${postPicture(theme, state, b.last?.flame)}?v=${PICTURE_V}`
+        }`,
       },
     },
     {
@@ -315,6 +321,46 @@ function buttons(b, now = Date.now()) {
  * What the event adds to the picture: the gale while it blows, the thief peeking then caught,
  * the caravan waiting then its barrel delivered, damp wood while it lasts.
  */
+// An event's picture is made the first time it's asked for (a theme, flame, state and event:
+// a few seconds), and Discord gives up on a picture that slow and shows the message with none
+// (owner, 2026-12-23: "sometimes ... the gif never attaches"). So the message shows the event's
+// picture only once it's known to be made (here, or noted in the store by another server);
+// until then the plain fire's, while the picture is asked for behind the answer and the
+// message redrawn with it.
+const madePics = new Set();
+const askedPics = new Map(); // path → when it was last asked for
+const ASK_AGAIN_MS = 60 * 1000;
+/** Before the game's message is built: its event picture known to be made, or asked for. */
+async function artReady(b, now, site, theme, env = process.env) {
+  const art = eventArt(eventView(b, null, now));
+  if (!art) return;
+  const path = eventPicture(theme, beaconState(fuelAt(b, now)), b.last?.flame, art);
+  if (madePics.has(path)) return;
+  const waitUntil = getWaitUntil();
+  // (nowhere to make it behind the answer: shown as before)
+  if (!waitUntil) return void madePics.add(path);
+  const key = `${lanternPrefix(env)}pics`;
+  const [known] = await store([['SISMEMBER', key, path]], { env }).catch(() => [0]);
+  if (Number(known) === 1) return void madePics.add(path);
+  if (now - (askedPics.get(path) || 0) < ASK_AGAIN_MS) return;
+  askedPics.set(path, now);
+  waitUntil(
+    (async () => {
+      try {
+        const res = await fetch(`${site}${path}`, { signal: AbortSignal.timeout(25000) });
+        await res.arrayBuffer();
+        // (the plain fire sent in its place, when it couldn't be drawn, isn't the picture)
+        if (!res.ok || !/immutable/.test(res.headers.get('cache-control') || '')) return;
+        madePics.add(path);
+        await store([['SADD', key, path]], { env });
+        await refreshPost(site, env);
+      } catch (err) {
+        console.warn('Lantern: the event picture was not made:', err.message);
+      }
+    })(),
+  );
+}
+
 function eventArt(ev) {
   if (!ev) return null;
   if (ev.kind === 'gale') return ev.on ? 'gale' : null;
@@ -476,6 +522,7 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
       readBeacon({ env }),
       readTheme({ env, now }),
     ]);
+    await artReady(beacon, now, site, theme.id, env);
     // (attachments: [] drops a spark round's picture, if one was the last thing shown)
     const res = await sendMessage(
       post.channel,
@@ -812,6 +859,7 @@ async function doRefresh(ctx, { site }) {
     return ctx.res.status(200).json({ type: InteractionResponseType.DEFERRED_UPDATE_MESSAGE });
   }
   await saveShown(shownAs(beacon, now, theme.id));
+  await artReady(beacon, now, site, theme.id);
   // (An event that has ended gets its recap now, if no redraw has posted it yet)
   if (post?.channel) await afterAnswer(() => postRecaps(post.channel, beacon, now));
   return ctx.res.status(200).json({
@@ -823,6 +871,13 @@ async function doRefresh(ctx, { site }) {
 async function doStoke(ctx, { uid, name, site }) {
   const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
   if (out.wait) {
+    // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
+    // stoked: it's out of date (an edit Discord didn't take, or one still on its way), so it's
+    // redrawn (owner, 2026-12-23). Not for a press during a cooldown the message shows.
+    const pressed = (ctx.interaction?.message?.components || [])
+      .flatMap((row) => row.components || [])
+      .find((c) => c.custom_id === 'lantern:stoke');
+    if (out.wait === 'cooldown' && pressed?.style === 1) await afterAnswer(() => refreshPost(site));
     return sendEphemeralMessage(ctx.res, waitNotice(out, { time: discordTime }).join('\n'));
   }
   await count(uid, 'stoke');
@@ -2801,6 +2856,7 @@ async function postAnew(channel, site, env = process.env) {
     readBeacon({ env }),
     readTheme({ env, now }),
   ]);
+  await artReady(beacon, now, site, theme.id, env);
   const sent = await sendMessage(channel, gameMessage(beacon, now, site, theme.id, hearth));
   if (!sent.ok) return { ok: false };
   const message = (await sent.json()).id;
