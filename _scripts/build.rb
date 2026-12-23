@@ -167,14 +167,6 @@ JS
 step 'Copying shared assets to the site root'
 %w[images js].each { |d| FileUtils.cp_r(d, SITE) }
 
-# Lantern picture parts (book pages, card bases, stickers, spark scenes) drawn once
-# here so the servers don't redraw them after every start. Optional: without
-# node_modules (npm ci) the servers simply draw them as before.
-step 'Preparing Lantern pictures (images/lantern/prep)'
-unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lantern/prep'))
-  warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
-end
-
 # Each folder in _css/ becomes one stylesheet: _css/style/*.css -> /css/style.css.
 # Pieces are joined in filename order (05-, 10-, 15- ...). Order matters in CSS:
 # when two rules conflict, the later one wins, so media queries stay last.
@@ -275,6 +267,19 @@ if font
 else
   File.write('api/_font_data.js', "export default \"\";\n")
   puts 'Warning: no system font found; map images will render without text (fine for local previews).'
+end
+
+# Lantern picture parts (book pages, card bases, stickers, spark scenes) drawn once
+# here so the servers don't redraw them after every start. After the data modules above:
+# the game's code imports api/_seasons_data.js, which a fresh checkout doesn't have until
+# then (2026-12-23: the step sat before them, so it failed on every GitHub build while
+# passing locally, where an older build's file was still there). Without node_modules
+# (no npm ci) the servers simply draw the parts as before; on GitHub, where sharp is
+# installed, a failure stops the build rather than passing unseen.
+step 'Preparing Lantern pictures (images/lantern/prep)'
+unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lantern/prep'))
+  abort 'Lantern picture prep failed.' if ENV['CI'] && Dir.exist?('node_modules/sharp')
+  warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
 end
 
 step 'Staging serverless functions and Vercel config'
