@@ -1116,11 +1116,23 @@
     toast.append(text, button);
     document.body.appendChild(toast);
 
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
+      if (toast.classList.contains('updating')) return;
       toast.classList.add('updating');
       text.textContent = t.updating;
+      // The version waiting NOW: after two releases in one visit, the one this toast was made
+      // for has been thrown away, and a message to it does nothing (owner, 2026-12-23: the
+      // toast sat on "Decrypting..." for good).
+      const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+      const worker = (reg && reg.waiting) || waitingWorker;
       // sw.js listens for this and activates the new version; 'controllerchange' then reloads.
-      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      try {
+        worker.postMessage({ type: 'SKIP_WAITING' });
+      } catch (e) {
+        /* gone: the fallback below */
+      }
+      // Never left waiting: if the new version hasn't taken over in 6 s, as Force Update
+      setTimeout(() => window.forceAppUpdate(), 6000);
     });
   }
 
