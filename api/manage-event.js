@@ -11,6 +11,7 @@ import EVENT_TYPES from './_event_types.js';
 
 const PRESET_TYPES = EVENT_TYPES.filter((t) => t.preset).map((t) => t.id);
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { inLanguage, say } from './_messages.js';
 import { findTag, sameScope } from './_alliances.js'; // RâvN's events aren't RÂVN's
 import { listGuildRoles, roleServerFor } from './_guild_roles.js';
@@ -47,7 +48,7 @@ async function respond(req, res) {
   } else {
     const pass = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
     // The member's alliance as it is now (its ID in the register; plan step 1)
-    const session = await currentSession(verifySessionToken(pass, botSecret));
+    const session = await currentSession(await freshSession(verifySessionToken(pass, botSecret)));
     if (!session) {
       return res.status(401).json({ error: say('api_events.session_invalid') });
     }

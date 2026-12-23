@@ -41,6 +41,7 @@ import { migrationForAlliance, migrationMap, migrationSteward } from './_migrati
 import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
 import { isMapSessionRequest, mapSession } from './_map_session.js';
+import { freshSession } from './_session_fresh.js';
 import { isLanternRequest, lanternPage } from './_lantern_page.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
@@ -112,6 +113,8 @@ async function respond(req, res) {
       code: 'login',
     });
   }
+  // Its rank and alliance as they are now, checked again once a day (api/_session_fresh.js)
+  session = await freshSession(session);
   const steward = isSteward(session.uid);
   const access = viewerAccess(session, steward);
   // Planning the map together in the Discord Activity (api/_map_session.js): before the Gist

@@ -8,6 +8,7 @@
 import { sendForm } from './_discord_send.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { inLanguage, say, utcTime } from './_messages.js';
 import {
   isGistConfigured,
@@ -117,7 +118,9 @@ async function respond(req, res) {
 
   // 1. Who is sending: the signed login pass from /api/verify (never the name the page sends).
   const authHeader = String(req.headers?.authorization || '');
-  const session = verifySessionToken(authHeader.replace(/^Bearer\s+/i, ''), botToken);
+  const session = await freshSession(
+    verifySessionToken(authHeader.replace(/^Bearer\s+/i, ''), botToken),
+  );
   if (!session) {
     return res.status(401).json({
       error: say('api_proposals.login_required'),

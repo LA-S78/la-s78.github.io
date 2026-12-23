@@ -8,6 +8,7 @@ import { withCurrentAlliance } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifySessionToken, verifyToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod, syncRewardPeriod } from './_reward_period.js';
 import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
@@ -286,7 +287,7 @@ async function respond(req, res) {
 async function handleHandout(req, res) {
   const botToken = process.env.DISCORD_BOT_TOKEN;
   const pass = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
-  const session = verifySessionToken(pass, botToken);
+  const session = await freshSession(verifySessionToken(pass, botToken));
   if (!session) {
     return res.status(401).json({ error: say('api_nominate.signed_out'), code: 'login' });
   }
