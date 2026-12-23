@@ -423,25 +423,51 @@ export function tabPattern(name) {
   return `${words[0].replace(/\d+/g, '#')}${words.length > 1 ? ' *' : ''}`;
 }
 
-/** The pattern as a test: # one or more digits, * anything, letter case ignored. */
+/**
+ * The pattern as a test: # one or more digits, * anything, a space any white space, letter
+ * case ignored. Matched by a table (pattern part × position), never by a regular expression
+ * made from the pattern: `*a*a*a*a*a*a!` against a long tab name took a regex 10 seconds and
+ * more with each star (review, 2026-12-23), and this text comes from the page. The time here
+ * is the pattern's length times the name's, both capped.
+ */
+const PATTERN_MAX = 80;
+const NAME_MAX = 200;
 export function patternTest(pattern) {
-  const p = String(pattern || '').trim();
+  const p = String(pattern || '')
+    .trim()
+    .slice(0, PATTERN_MAX);
   if (!p) return () => false;
-  const body = p
-    .split('')
-    .map((ch) =>
-      ch === '#'
-        ? '\\d+'
-        : ch === '*'
-          ? '.*'
-          : /\s/.test(ch)
-            ? '\\s+'
-            : ch.replace(/[.+?^${}()|[\]\\/-]/g, '\\$&'),
-    )
-    .join('')
-    .replace(/(\\d\+)+/g, '\\d+');
-  const re = new RegExp(`^${body}$`, 'i');
-  return (name) => re.test(String(name || '').trim());
+  // The parts: { any } (*), { digits } (#, a run of them is one), { space }, or a letter
+  const parts = [];
+  for (const ch of p) {
+    const last = parts[parts.length - 1];
+    if (ch === '#') {
+      if (!last?.digits) parts.push({ digits: true });
+    } else if (ch === '*') {
+      if (!last?.any) parts.push({ any: true });
+    } else if (/\s/.test(ch)) parts.push({ space: true });
+    else parts.push({ ch: ch.toLowerCase() });
+  }
+  return (name) => {
+    const text = [...String(name || '').trim()].slice(0, NAME_MAX);
+    const n = text.length;
+    // ok[j]: the parts from the one being worked on match the name from position j
+    let ok = new Array(n + 1).fill(false);
+    ok[n] = true;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const part = parts[i];
+      const next = new Array(n + 1).fill(false);
+      for (let j = n; j >= 0; j--) {
+        if (part.any) next[j] = ok[j] || (j < n && next[j + 1]);
+        else if (j === n) next[j] = false;
+        else if (part.digits) next[j] = /\d/.test(text[j]) && (ok[j + 1] || next[j + 1]);
+        else if (part.space) next[j] = /\s/.test(text[j]) && (ok[j + 1] || next[j + 1]);
+        else next[j] = text[j].toLowerCase() === part.ch && ok[j + 1];
+      }
+      ok = next;
+    }
+    return ok[0];
+  };
 }
 
 /** The two numbers a tab's name starts with ("06/14 Duel" → [6, 14]), or null. */

@@ -103,8 +103,21 @@ export function readDashboard(gistFileJson, tag) {
 /** The caravan sync key as the page sees it: no hash. */
 export const publicKeyRecord = (k) => ({ at: k.at, by: k.by, end: k.end });
 
+/**
+ * A chart as a member gets it: without where its numbers come from. The sheet's or Doc's
+ * link opens the whole file to anyone who has it (review, 2026-12-23: a members' chart of one
+ * range gave every member the officers' sheet), so members get only its kind (the page says
+ * "Google Sheet · synced …") and not who last edited the chart.
+ */
+const memberWidget = ({ source, updatedBy: _by, ...w }) => ({
+  ...w,
+  ...(source ? { source: { kind: source.kind } } : {}),
+});
+
 export function visibleDashboard(dashboard, leader) {
-  const widgets = dashboard.widgets.filter((w) => leader || w?.visibility === 'members');
+  const widgets = leader
+    ? dashboard.widgets
+    : dashboard.widgets.filter((w) => w?.visibility === 'members').map(memberWidget);
   const out = {
     alliance: dashboard.alliance,
     widgets,
