@@ -53,10 +53,12 @@ import {
   currentStickers,
   lanternPrefix,
   queueAchievements,
+  readBeacon,
   rollSticker,
   stickerXp,
 } from './_lantern.js';
 import { countCmds } from './_lantern_stats.js';
+import { flameOf } from './_lantern_flames.js';
 import { ROUND_STEPS, STEP_MS, sparkInReach, stepAt } from './_lantern_sparks.js';
 import { LANTERN_EMOJI, drawSparkFrame } from './_lantern_sparkpic.js';
 import { lanternChannel, publishBoard, pushConfig } from './_board_push.js';
@@ -325,6 +327,7 @@ async function showStep(round, step, state) {
   const webp = await drawSparkFrame({
     site: round.site,
     theme: round.theme,
+    flame: round.flame || '',
     seed: round.seed,
     step,
     steps: round.steps,
@@ -382,6 +385,12 @@ export async function startRound({
     });
     if (moved?.channel && moved?.message) post = moved;
   }
+  // The fire in the round's picture burns as the beacon does: the last stoker's flame
+  const flame = inMessage
+    ? await readBeacon({ env })
+        .then((x) => flameOf(x.beacon?.last?.flame) || '')
+        .catch(() => '')
+    : '';
   const round = {
     id: `${now.toString(36)}${Math.floor(rand() * 1296).toString(36)}`,
     seed: Math.floor(rand() * 2 ** 31),
@@ -390,6 +399,7 @@ export async function startRound({
     message: inMessage ? post.message : null,
     site,
     theme,
+    ...(flame ? { flame } : {}),
   };
   if (inMessage) {
     let shown = null;

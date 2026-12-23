@@ -92,9 +92,9 @@ export function overlaySvg(seed, step, { steps, gone } = {}) {
 
 // The scenes, fetched once per instance (they're the site's own pictures)
 const scenes = new Map();
-async function scene(site, theme) {
+async function scene(site, theme, flame = '') {
   await loadSharp();
-  const path = postPicture(theme, 'roaring');
+  const path = postPicture(theme, 'roaring', flame);
   const key = `${site}${path}`;
   if (!scenes.has(key)) {
     const res = await fetch(key, { signal: AbortSignal.timeout(4000) });
@@ -131,13 +131,18 @@ export async function makeScene(raw) {
  */
 const lit = new Map();
 export const prepSpark = (theme) => `/images/lantern/prep/spark/${theme}.png`;
-async function litScene(site, theme) {
+async function litScene(site, theme, flame = '') {
   await loadSharp();
-  const key = `${site}|${theme}`;
+  const key = `${site}|${theme}|${flame}`;
   if (!lit.has(key)) {
-    const ready = await fetch(`${site}${prepSpark(theme)}`, { signal: AbortSignal.timeout(4000) })
-      .then(async (res) => (res.ok ? Buffer.from(await res.arrayBuffer()) : null))
-      .catch(() => null);
+    // A coloured flame's scene (2026-12-23: the round always showed the plain fire, whatever
+    // colour the beacon burned) isn't prepared by the build (36 more pictures, ~20 MB): made
+    // here once per server and flame
+    const ready = flame
+      ? null
+      : await fetch(`${site}${prepSpark(theme)}`, { signal: AbortSignal.timeout(4000) })
+          .then(async (res) => (res.ok ? Buffer.from(await res.arrayBuffer()) : null))
+          .catch(() => null);
     if (ready) {
       lit.set(key, ready);
       return ready;
@@ -151,7 +156,7 @@ async function litScene(site, theme) {
         return Buffer.from(await res.arrayBuffer());
       }),
     );
-    lit.set(key, await makeLit(await scene(site, theme), lamps));
+    lit.set(key, await makeLit(await scene(site, theme, flame), lamps));
   }
   return lit.get(key);
 }
@@ -176,9 +181,15 @@ export async function makeLit(base, lamps) {
 }
 
 /** A frame as WebP: the scene with the lanterns and the sparks at a step. */
-export async function drawSparkFrame({ site, theme, seed, step, steps, gone }) {
+export async function drawSparkFrame({ site, theme, flame = '', seed, step, steps, gone }) {
   await loadSharp();
-  const base = await litScene(site, theme);
+  // (a flame's scene that can't be made: the plain fire's)
+  const base = flame
+    ? await litScene(site, theme, flame).catch((err) => {
+        console.warn("Spark round: the flame's scene not made:", err.message);
+        return litScene(site, theme);
+      })
+    : await litScene(site, theme);
   return sharp(base)
     .composite([{ input: Buffer.from(overlaySvg(seed, step, { steps, gone })) }])
     .webp({ quality: 80, effort: 0 }) // a fraction of the CPU (owner, 2026-12-18)

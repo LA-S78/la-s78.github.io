@@ -2341,6 +2341,11 @@ async function showAlbum(
   { uid, name, site },
   { spread = 0, turn = false, share = false, view = false, pub = false } = {},
 ) {
+  // A copy everyone sees is in English whoever shares or turns it (as the game's message)
+  if ((share || view || pub) && language() !== 'en')
+    return inLocale('en', () =>
+      showAlbum(ctx, { uid, name, site }, { spread, turn, share, view, pub }),
+    );
   const [p, stickers] = await Promise.all([readPlayer(uid), currentStickers()]);
   const have = Object.keys(p.stickers).length;
   const shiny = Object.values(p.stickers).filter((s) => s.shiny).length;
@@ -2442,6 +2447,11 @@ async function showProfile(
   { uid, name, site, avatar = null },
   { turn = false, share = false, view = false, pub = false } = {},
 ) {
+  // (in English when everyone sees it, as the album)
+  if ((share || view || pub) && language() !== 'en')
+    return inLocale('en', () =>
+      showProfile(ctx, { uid, name, site, avatar }, { turn, share, view, pub }),
+    );
   const [p, place] = await Promise.all([readPlayer(uid), xpPlace(uid)]);
   // Shared, or a look at someone's: Album turns their album (lantern:view:…), and no Share
   const open = share || view || pub;
@@ -2748,9 +2758,36 @@ async function doCatch(ctx, { uid, name, customId }) {
 
 /** Posts the game's message in this channel and removes the old one. */
 async function postHere(ctx, site) {
-  const out = await postAnew(ctx.interaction.channel_id, site);
-  if (!out.ok) return sendEphemeralMessage(ctx.res, say('bot_lantern.post_failed'));
-  return sendEphemeralMessage(ctx.res, say('bot_lantern.posted_here'));
+  const { application_id: app, token, channel_id: channel } = ctx.interaction;
+  const waitUntil = app && token ? getWaitUntil() : null;
+  if (!waitUntil) {
+    const out = await postAnew(channel, site);
+    return sendEphemeralMessage(
+      ctx.res,
+      say(out.ok ? 'bot_lantern.posted_here' : 'bot_lantern.post_failed'),
+    );
+  }
+  // Discord is answered first (2026-12-23: posting, saving and removing the old message all
+  // came before the answer, and Discord waits 3 seconds), then told how it went
+  const words = { ok: say('bot_lantern.posted_here'), failed: say('bot_lantern.post_failed') };
+  waitUntil(
+    (async () => {
+      const out = await postAnew(channel, site).catch((err) => {
+        console.error('Lantern: not posted:', err.message);
+        return { ok: false };
+      });
+      await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ content: out.ok ? words.ok : words.failed }),
+        signal: AbortSignal.timeout(5000),
+      }).catch((err) => console.error('Lantern: Discord could not be answered:', err.message));
+    })(),
+  );
+  return ctx.res.status(200).json({
+    type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE,
+    data: { flags: 64 },
+  });
 }
 
 /**
@@ -2958,8 +2995,10 @@ export async function handleFireStatsCommand(ctx) {
     const away = await channelRefusal(ctx, uid);
     if (away) return sendEphemeralMessage(res, away);
     await count(uid, 'stats');
-    const view = await statsView('stickers', 'week');
-    if (optionOf(options, 'hidden') === true) return privately(res, view);
+    // Private: in their language; in the channel: English, whoever asks or changes it
+    if (optionOf(options, 'hidden') === true)
+      return privately(res, await statsView('stickers', 'week'));
+    const view = await inLocale('en', () => statsView('stickers', 'week'));
     return res.status(200).json({
       type: InteractionResponseType.CHANNEL_MESSAGE_WITH_SOURCE,
       data: view,
@@ -2978,8 +3017,10 @@ async function doStats(ctx) {
   const range = which === 'range' ? value : other;
   if (!STATS.includes(stat) || !RANGES.includes(range))
     return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
+  // (a private one carries Discord's ephemeral flag, 64)
+  const hidden = Boolean((ctx.interaction.message?.flags || 0) & 64);
   return ctx.res.status(200).json({
     type: InteractionResponseType.UPDATE_MESSAGE,
-    data: await statsView(stat, range),
+    data: await (hidden ? statsView(stat, range) : inLocale('en', () => statsView(stat, range))),
   });
 }
