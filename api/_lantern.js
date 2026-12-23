@@ -1448,6 +1448,8 @@ export const DROP_REVEAL_MAX_MS = 2000;
  * told (owner, 2026-12-23: close the gap the 1 s hold left).
  */
 const DROP_HIDE_MS = DROP_REVEAL_MARGIN_MS + 300;
+/** After a page's claim that took nothing, how long before that player's next is looked at. */
+export const CLAIM_MISS_MS = 1000;
 const markHeld = (drop, now, uid = '') => ({ ...drop, hold: { uid, until: now + DROP_HIDE_MS } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function revealDrop({ env = process.env, edit = null } = {}) {
@@ -1765,21 +1767,36 @@ export async function claim({
   name,
   avatar = '',
   tab = '',
+  page = false,
   now = Date.now(),
   env = process.env,
 }) {
   const k = keys(env, uid);
+  // A page's claim (2026-12-23: the hold was only kept by what a page is shown, so a request
+  // sent by hand could take a sticker before any page or Discord showed it): not until the
+  // sticker's hold is over, and not within a second of a miss
+  const missed = `${lanternPrefix(env)}cm:${uid}`;
   for (const until = Date.now() + BUSY_MS; Date.now() < until; await pause()) {
     // (their chosen one of the townsfolk, for the scene's list)
-    const [raw, fig] = await store(
-      [
-        ['GET', k.beacon],
-        ['HGET', k.player, 'villager'],
-      ],
+    const [raw, fig, quick] = await store(
+      [['GET', k.beacon], ['HGET', k.player, 'villager'], ...(page ? [['GET', missed]] : [])],
       { env },
     );
+    if (page) {
+      if (quick) return { gone: true, lastClaim: null, early: true };
+      // Still held: the claim waits its turn rather than being refused, since the pages may
+      // be told a moment before the hold's end and a quick honest press mustn't lose by it
+      const hold = parse(raw)?.drop?.hold;
+      if (hold && now < hold.until && hold.uid !== uid) {
+        const ms = Math.min(hold.until - now, DROP_REVEAL_MAX_MS);
+        await wait(ms);
+        now += ms;
+        continue;
+      }
+    }
     const out = applyClaim(parse(raw), { now, name, uid, fig });
     if (!out) {
+      if (page) await store([['SET', missed, '1', 'PX', CLAIM_MISS_MS]], { env });
       const lastClaim = parse(raw)?.lastClaim || null;
       // Pressed just after someone else's claim: a snatch on the leaderboard
       await countSnatch(lanternPrefix(env), { uid, lastClaim, now, env }).catch((err) =>
@@ -1987,6 +2004,19 @@ export async function savePost(post, { env = process.env } = {}) {
  * XP stays). Returns how many players were touched.
  */
 export const WIPE_PARTS = ['all', 'beacon', 'xp', 'stickers'];
+/** What a wipe of everything leaves alone (and every `new:<key>`): settings, not the game. */
+export const WIPE_KEEPS = [
+  'post',
+  'shown',
+  'theme',
+  'access',
+  'uids',
+  'push:subs',
+  'eng-on',
+  'drop-hold',
+  'rarity',
+  'new',
+];
 export async function wipe({ env = process.env, part = 'all' } = {}) {
   if (!WIPE_PARTS.includes(part)) throw new Error(`Unknown wipe: ${part}`);
   const p = lanternPrefix(env);
@@ -2035,9 +2065,12 @@ export async function wipe({ env = process.env, part = 'all' } = {}) {
           { env },
         );
     } else {
-      // The message's place, what it shows and the theme are kept
-      const kept = [`${p}post`, `${p}shown`, `${p}theme`];
-      const doomed = keys.filter((key) => !kept.includes(key));
+      // Only the game goes. Kept: the message's place, what it shows and the theme; who may
+      // play on the website, the players' phone alerts, the stickers' learnt player IDs and
+      // today's rarities; the two switches; and the Sticker editor's queue (2026-12-23: all
+      // but the first three used to go too, though none is part of a game)
+      const kept = [...WIPE_KEEPS.map((k) => `${p}${k}`)];
+      const doomed = keys.filter((key) => !kept.includes(key) && !key.startsWith(`${p}new:`));
       if (doomed.length) await store([['DEL', ...doomed]], { env });
     }
   } while (cursor !== '0');
