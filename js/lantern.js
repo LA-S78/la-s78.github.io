@@ -2897,7 +2897,9 @@ function alertAway(key, text) {
     on = !on;
     document.title = on ? text : alerts.title;
   }, 1000);
-  if (alertsOn()) notify(text);
+  // (not when this device gets phone alerts: the same news comes that way, and a desktop
+  // with the tab in the background was told twice)
+  if (alertsOn() && !device.on) notify(text);
 }
 
 /** A notification; tapping it brings the page back. Phones need the site's worker for it. */
@@ -3008,6 +3010,13 @@ async function deviceSub(make) {
   const key = state.data.devicePush;
   const had = sub?.options?.applicationServerKey;
   if (sub && make && had && b64u(new Uint8Array(had)) !== key) {
+    // (the server's key changed: the old address is forgotten there too, or it's tried on
+    // every alert until it ages out)
+    await api('POST', {
+      action: 'lantern-device',
+      off: true,
+      sub: { endpoint: sub.endpoint },
+    }).catch(() => {});
     await sub.unsubscribe();
     sub = null;
   }

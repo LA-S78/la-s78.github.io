@@ -16,8 +16,10 @@ const hkdf = (salt, ikm, info, length) =>
   Buffer.from(crypto.hkdfSync('sha256', ikm, salt, info, length));
 
 /** Only real push services (the address comes from a browser, so from anyone). */
+// The push services' own hosts (2026-12-23: any *.googleapis.com or *.mozilla.com passed):
+// Chrome and Android (FCM), Safari and iOS, Firefox, Edge and Windows.
 const PUSH_HOSTS =
-  /(^|\.)(googleapis\.com|push\.apple\.com|mozilla\.com|notify\.windows\.com|mozaws\.net)$/;
+  /^(fcm\.googleapis\.com|([a-z0-9-]+\.)?push\.apple\.com|([a-z0-9-]+\.)?push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
 export function pushEndpointOk(endpoint) {
   try {
     const u = new URL(String(endpoint));
@@ -138,6 +140,8 @@ export async function sendPush(
           : {}),
       },
       body: encryptPush(sub, typeof payload === 'string' ? payload : JSON.stringify(payload)),
+      // (a push service never sends us elsewhere; an address that does isn't one)
+      redirect: 'error',
       signal: AbortSignal.timeout(4000),
     });
     return { ok: res.ok, status: res.status, gone: res.status === 404 || res.status === 410 };
