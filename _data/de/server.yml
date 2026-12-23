@@ -426,7 +426,6 @@ bot_lantern:
   caravan_on: "🐪 **Eine Versorgungskarawane!** Sie verkauft ein Fass Öl (+{oil}%) für 🪙 {need}, gemeinsam bezahlt ({have}/{need} bisher). Ein kaltes Leuchtfeuer wird damit auf dem aktuellen Level wieder angezündet. Sie geht {when}; falls es bis dahin nicht bezahlt ist, erhalten alle ihre Münzen zurück."
   caravan_btn: Beisteuern {n} ({have}/{need})
   caravan_bought: "🐪 Das Fass der Karawane wurde hinzugefügt (+{oil}%), bezahlt von {names}."
-  caravan_left: "🐪 Die Karawane ging unbezahlt: die Münzen wurden zurückgegeben."
   caravan_left_none: "🐪 Die Karawane ist weitergezogen: niemand hat ihr Fass gekauft."
   damp_on: "🌧️ **Feuchtes Holz!** Ein Nachlegen bringt nur die Hälfte Öl, bis {need} Spieler das Holz trocknen ({have}/{need}) oder jemand trockenes Anzündholz für 🪙 {cost} kauft. Es trocknet von selbst {when}."
   damp_btn: Holz trocknen ({have}/{need})

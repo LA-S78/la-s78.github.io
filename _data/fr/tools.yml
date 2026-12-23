@@ -2470,7 +2470,6 @@ lantern:
   feed_bought: "{name} a payé la caravane"
   caravan_btn: Cotiser {n}
   caravan_bought: Le tonneau de la caravane est entré (+{oil}%), payé par {names}.
-  caravan_left: 'La caravane est partie impayée : les pièces sont revenues.'
   caravan_left_none: 'La caravane a continué son chemin : personne n''a acheté son tonneau.'
   damp_title: Bois humide !
   damp_text: Une alimentation ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need} jusqu'à présent), ou que quelqu'un achète du petit bois sec pour {cost} pièces. Il sèche tout seul {when}.

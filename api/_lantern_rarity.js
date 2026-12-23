@@ -24,6 +24,7 @@ import { lanternPrefix, withRarities } from './_lantern.js';
 import { LANTERN_SET, STICKERS, isExtra, memberList } from './_lantern_stickers.js';
 
 const DAY_MS = 24 * 3600 * 1000;
+const utcDay = (ms) => Math.floor(ms / DAY_MS);
 // Where each rarity ends, as a share of the set ranked by might (highest first)
 const BANDS = [
   ['relic', 0.1],
@@ -99,12 +100,6 @@ export async function refreshRarities({
   fetchMembers,
 } = {}) {
   const p = lanternPrefix(env);
-  // One look an hour at most, by one request: the lock is kept for its hour (a failed try is
-  // tried again then)
-  if (!force) {
-    const [took] = await store([['SET', `${p}rarity-job`, '1', 'NX', 'EX', 3600]], { env });
-    if (took !== 'OK') return null;
-  }
   const [raw] = await store([['GET', `${p}rarity`]], { env });
   let before = null;
   try {
@@ -112,7 +107,15 @@ export async function refreshRarities({
   } catch {
     before = null;
   }
-  if (!force && before?.at && now - before.at < DAY_MS) return null;
+  // Due once a UTC day, at the day's first look (2026-12-23: it was "24 hours since the last",
+  // looked at once an hour at most, so each day's came an hour or two later than the last)
+  if (!force && before?.at && utcDay(before.at) === utcDay(now)) return null;
+  // One try an hour at most, by one request: the lock is kept for its hour (a failed try is
+  // tried again then). Taken only when due, so an earlier look can't hold up the new day's.
+  if (!force) {
+    const [took] = await store([['SET', `${p}rarity-job`, '1', 'NX', 'EX', 3600]], { env });
+    if (took !== 'OK') return null;
+  }
   const { fetchAlliance, fetchAllianceOn, findMember } = await import('./_tracker.js');
   // Each list once: 'WLO', a guest alliance's tag, or '80:7TH' for a guest on another server
   const tags = [

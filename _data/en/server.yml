@@ -451,7 +451,7 @@ bot_lantern:
   caravan_on: "🐪 **A supply caravan!** It sells a barrel of oil (+{oil}%) for 🪙 {need}, paid together ({have}/{need} so far). A cold beacon is relit with it where it left off, its level kept. It leaves {when}; if it's not paid by then, everyone's coins come back."
   caravan_btn: "Chip in {n} ({have}/{need})"
   caravan_bought: "🐪 The caravan's barrel went in (+{oil}%), paid by {names}."
-  caravan_left: "🐪 The caravan left unpaid: the coins went back."
+  caravan_left_xp: "🐪 The caravan left unpaid: the coins went back, and the XP for chipping in."
   caravan_left_none: "🐪 The caravan moved on: nobody bought its barrel."
   damp_on: "🌧️ **Damp wood!** A stoke adds half its oil until {need} players dry the wood ({have}/{need}), or someone buys dry kindling for 🪙 {cost}. It dries by itself {when}."
   damp_btn: "Dry the wood ({have}/{need})"

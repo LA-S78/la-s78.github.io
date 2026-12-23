@@ -609,6 +609,13 @@ export async function chipIn({
   };
 }
 
+// Takes ARGV[1] XP back from a player (KEYS[1]), down to 0 at the lowest.
+const XP_BACK_SCRIPT = `
+local xp = tonumber(redis.call('HGET', KEYS[1], 'xp') or '0')
+local left = math.max(0, xp - tonumber(ARGV[1]))
+redis.call('HSET', KEYS[1], 'xp', left)
+return left`;
+
 /**
  * The 5-minute check, before the roll: a caravan that left unpaid gives everyone's coins back
  * (marked first, so only once). Returns how many coins went back (0: none to give).
@@ -620,9 +627,18 @@ export async function settleEvents({ now = Date.now(), env = process.env } = {})
   );
   if (!out?.beacon) return 0;
   const owed = new Map();
-  for (const x of out.beacon.event.paid) owed.set(x.uid, (owed.get(x.uid) || 0) + x.n);
+  const chips = new Map();
+  for (const x of out.beacon.event.paid) {
+    owed.set(x.uid, (owed.get(x.uid) || 0) + x.n);
+    chips.set(x.uid, (chips.get(x.uid) || 0) + 1);
+  }
+  // With the coins, the XP each chip earned goes back (2026-12-23: it was kept, so chipping
+  // in to a caravan nobody finished was XP for nothing, every time); never below nothing
   await store(
-    [...owed].map(([uid, n]) => ['HINCRBY', playerKey(uid, env), 'coins', n]),
+    [...owed].flatMap(([uid, n]) => [
+      ['HINCRBY', playerKey(uid, env), 'coins', n],
+      ['EVAL', XP_BACK_SCRIPT, 1, playerKey(uid, env), chips.get(uid) * REWARD.chip.xp],
+    ]),
     { env },
   );
   return [...owed.values()].reduce((t, n) => t + n, 0);

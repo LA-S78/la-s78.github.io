@@ -343,7 +343,7 @@ function eventText(ev) {
     }
     return ev.result === 'solved'
       ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.join(', ') })
-      : say(ev.names.length ? 'bot_lantern.caravan_left' : 'bot_lantern.caravan_left_none');
+      : say(ev.names.length ? 'bot_lantern.caravan_left_xp' : 'bot_lantern.caravan_left_none');
   }
   if (ev.kind === 'damp') {
     if (ev.on) {

@@ -819,7 +819,7 @@ function eventOutcome(ev) {
     ev.kind === 'caravan'
       ? solved
         ? t('caravan_bought', { oil: ev.oil, names })
-        : t(ev.names.length ? 'caravan_left' : 'caravan_left_none')
+        : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
       : ev.kind === 'damp'
         ? ev.kindling
           ? t('damp_kindled', { name: ev.kindling })
