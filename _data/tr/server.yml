@@ -531,7 +531,7 @@ bot_lantern:
   alt_desc_show: Albümün şu an orijinali gösteriyor
   alt_confirm: "🎨 **{name}** için alternatif sanatı **{copies} yedek kopya** ve **{coins} 🪙** karşılığında açmak ister misin? Albümünde hemen görünür ve istediğin zaman geri değiştirebilirsin."
   alt_need_copies: 'Bunun için {copies} yedek kopyaya ihtiyacın var (sahip olduğun {have}): son normal kopyan ve son Parlak kopyan her zaman saklanır.'
-  alt_need_coins: "Bu **{coins} 🪙** tutarında, senin {have} 🪙 var."
+  alt_need_coins: "Bu **{coins} 🪙** tutarında, senin **{have} 🪙** var."
   alt_not_yours: Önce bu çıkartmaya sahip olmalısın.
   btn_alt_unlock: Kilidi aç
   alt_unlocked: "🎨 **{name}** için alternatif sanat senin, albümünde artık o görünüyor. Kalan **{coins} 🪙**."
@@ -540,7 +540,7 @@ bot_lantern:
   alt_now_hidden: Albümün artık **{name}** için orijinal resmi gösteriyor.
   spares_none: "Yeniden çekmek veya yakmak için yedek kopyan yok. Aynı çıkartmadan aynı türde iki tane gerekir (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman saklanır."
   spares_none_burn: "Yakmak için yedek kopyan yok. Aynı çıkartmadan aynı türde iki tane gerekir (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman saklanır."
-  burn_pick: "🔥 Jeton için bir yedek kopyayı yak (🌟 Parlak kopya iki kat daha fazla verir): {values} 🪙."
+  burn_pick: "🔥 Jeton için **bir yedek kopyayı yak** (🌟 Parlak kopya iki kat daha fazla verir): {values} 🪙."
   burn_placeholder: Yakılacak yedek kopya seç
   burn_opt: "{rarity} · {coins} 🪙 karşılığında yakılır"
   burn_opt_shiny: "Parlak kopya · {rarity} · {coins} 🪙 karşılığında yakılır"
@@ -548,7 +548,7 @@ bot_lantern:
   btn_burn: Yak
   btn_back: Geri
   burn_done: "🔥 Bir **{name}** yaktın ve **{gained} 🪙** kazandın. Şimdi **{coins} 🪙** jetonun var."
-  merge_pick: "⚗️ Bir nadirlikteki yedek kopyaları bir üst nadirlikte rastgele bir çıkartmaya dönüştür: normal bir çıkartma için {need} normal kopya veya Parlak bir çıkartma için {shiny} 🌟 Parlak kopya gerekir. Her türden son kopyan saklanır; yadigârlar birleşmez."
+  merge_pick: "⚗️ Bir nadirlikteki **yedek kopyaları birleştir**: bir üst nadirlikte rastgele bir çıkartmaya dönüştür: normal bir çıkartma için {need} normal kopya veya Parlak bir çıkartma için {shiny} 🌟 Parlak kopya gerekir. Her türden son kopyan saklanır; yadigârlar birleşmez."
   merge_placeholder: Birleştirilecek yedek kopya seç
   merge_opt: "{need} tane {rarity} yedeği birleştir"
   merge_opt_shiny: "{need} tane Parlak {rarity} yedeği birleştir"
@@ -605,7 +605,7 @@ bot_lantern:
   shop_poor_give: Bağışlayacak jetonun yok. Feneri yak ve kıvılcımları toplayarak kazan.
   shop_bought: "{emoji} **{name}** yandı: {when} tarihine kadar XP ×{mult}. Kalan 🪙 {coins}."
   shop_active: Güçlendiricin hala yanıyor ({when} tarihine kadar XP ×{mult}). Bittiğinde tekrar al.
-  shop_poor_buy: "{name} {cost} 🪙 tutarında, senin {coins} 🪙 var."
+  shop_poor_buy: "{name} **{cost} 🪙** tutarında, senin **{coins} 🪙** var."
   title_ash_sifter: Kül Eleği
   title_incendiary: Kundakçı
   title_pyromaniac: Piroman
@@ -658,7 +658,7 @@ bot_lantern:
   shop_title_level_opt: Seviyenin unvanı ({name})
   shop_title_now: "🏷️ Artık **{name}** unvanını takıyorsun."
   shop_title_bought_now: "🏷️ **{name}** artık senin, takıyorsun. Kalan 🪙 {coins}."
-  shop_title_poor: "{name} {cost} 🪙 tutarında, senin {coins} 🪙 var."
+  shop_title_poor: "{name} **{cost} 🪙** tutarında, senin **{coins} 🪙** var."
   shop_title_locked: "**{name}** unvanını henüz kazanmadın."
   shop_title_trader_line: "✅ {name} · Gezgin Tüccar'dan"
   shop_title_trader: "🧳 Gezgin Tüccar"
@@ -788,7 +788,7 @@ bot_lantern:
   post_failed: Bot buraya gönderemedi. Kanalı Görüntüle, Mesaj Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyaç duyar.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
-  alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."
+  alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için /caravan komutunu ittifak belirtmeden çalıştırın."
   player_needed: Seçmek veya geri almak için **player** kısmına oyuncunun adını yazın.
   unknown_alliance: "⚠️ Haritada **{tag}** etiketli bir ittifak yok."
   no_alliance: "⚠️ İttifakınız tespit edilemedi: ittifak rolüne sahip olduğunuzdan emin olun."

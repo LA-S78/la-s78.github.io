@@ -503,12 +503,19 @@ strings: [kings_console]
     });
 
     // Ticks from other devices: refreshed when the page is shown again, and every 30 s.
-    document.addEventListener('visibilitychange', () => {
+    // Only while this page is the one shown (2026-12-23): after leaving it without a reload
+    // the checks went on for good, one more set each visit.
+    const here = document.getElementById('progress-indicator');
+    const refresh = () => {
+      if (!here.isConnected) {
+        document.removeEventListener('visibilitychange', refresh);
+        clearInterval(every);
+        return;
+      }
       if (document.visibilityState === 'visible') loadNominations();
-    });
-    setInterval(() => {
-      if (document.visibilityState === 'visible') loadNominations();
-    }, 30000);
+    };
+    document.addEventListener('visibilitychange', refresh);
+    const every = setInterval(refresh, 30000);
 
     loadNominations();
   })();

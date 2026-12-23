@@ -2,6 +2,8 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
+  move_up: Вгору
+  move_down: Вниз
   disclaimer: 'LA-S78 — це фанатський проєкт для гри Last Asylum: Plague. Він не є офіційним вебсайтом 37Games і не пов''язаний з Last Asylum: Plague. Назви ігор та художні роботи належать їхнім власникам. Дані гри в реальному часі надані {tracker}.'
   sign_in_discord: Увійти через Discord
   sign_in_again: Увійти знову

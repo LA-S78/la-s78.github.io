@@ -11,6 +11,10 @@
 #   (see _plugins/tool_strings.rb and js/i18n.js).
 
 common:
+  move_up: "Move up"
+  move_down: "Move down"
+  scroll_left: "Scroll left"
+  scroll_right: "Scroll right"
   disclaimer: "LA-S78 is a fan-made community project for the Last Asylum: Plague game. It is not an official 37Games website and is not affiliated with Last Asylum: Plague. Game names and artwork belong to their owners. Live game data from the {tracker}."
   sign_in_discord: "Sign in with Discord"
   sign_in_again: "Sign in again"
@@ -1641,6 +1645,10 @@ sheet_list:
   linked: "{tab}, cells {range}"
 
 user_dashboard:
+  prev_element: "Previous element"
+  next_element: "Next element"
+  prev_category: "Previous category"
+  next_category: "Next category"
   link_fills: "Same fill on all"
   appearance_about: "Two parts, both kept on this device. Site theme colours every page and changes straight away. Buttons & switches styles the controls themselves: their colour and the moving fill they show when on; press Save to keep it."
   appearance_about_account: "Two parts, both saved to your account, so they follow you to your other devices and into the Discord Activity. Site theme colours every page and changes straight away. Buttons & switches styles the controls themselves: their colour and the moving fill they show when on; press Save to keep it."

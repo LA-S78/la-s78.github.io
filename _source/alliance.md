@@ -62,8 +62,8 @@ nav_id: "nap-ranks"
     <!-- Planner Action: Add Contender Row -->
     <div id="planner-add-alliance-container" class="planner-actions hidden">
       <div class="add-alliance-inline">
-        <input type="text" id="input-new-tag" placeholder="{{ "alliance_planner.tag_placeholder" | t }}" maxlength="6" />
-        <input type="text" id="input-new-name" placeholder="{{ "alliance_planner.name_placeholder" | t }}" />
+        <input type="text" id="input-new-tag" aria-label="{{ "alliance_planner.tag_placeholder" | t }}" placeholder="{{ "alliance_planner.tag_placeholder" | t }}" maxlength="6" />
+        <input type="text" id="input-new-name" aria-label="{{ "alliance_planner.name_placeholder" | t }}" placeholder="{{ "alliance_planner.name_placeholder" | t }}" />
         <button id="btn-add-alliance" class="draft-btn" type="button">{{ "alliance_planner.add_contender" | t }}</button>
       </div>
     </div>
@@ -104,7 +104,7 @@ nav_id: "blacklist"
       <!-- Injected by js/alliance.js -->
     </div>
     <div id="planner-add-player-box" class="planner-blacklist-add hidden">
-      <input type="text" id="input-new-player" placeholder="{{ "blacklist_planner.player_placeholder" | t }}" />
+      <input type="text" id="input-new-player" aria-label="{{ "blacklist_planner.player_placeholder" | t }}" placeholder="{{ "blacklist_planner.player_placeholder" | t }}" />
       <input type="text" id="input-new-player-id" class="blacklist-id-input" inputmode="numeric" maxlength="15" autocomplete="off" placeholder="{{ "blacklist_planner.id_placeholder" | t }}" aria-label="{{ "blacklist_planner.id_placeholder" | t }}" title="{{ "blacklist_planner.id_hint" | t }}" />
       <button id="btn-add-blacklist-player" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>
@@ -121,7 +121,7 @@ nav_id: "blacklist"
       <!-- Injected by js/alliance.js -->
     </div>
     <div id="planner-add-blacklist-alliance-box" class="planner-blacklist-add hidden">
-      <input type="text" id="input-new-blacklist-alliance" placeholder="{{ "blacklist_planner.alliance_placeholder" | t }}" maxlength="6" />
+      <input type="text" id="input-new-blacklist-alliance" aria-label="{{ "blacklist_planner.alliance_placeholder" | t }}" placeholder="{{ "blacklist_planner.alliance_placeholder" | t }}" maxlength="6" />
       <input type="text" id="input-new-blacklist-alliance-id" class="blacklist-id-input" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="{{ "blacklist_planner.aid_placeholder" | t }}" aria-label="{{ "blacklist_planner.aid_placeholder" | t }}" title="{{ "blacklist_planner.aid_hint" | t }}" />
       <button id="btn-add-blacklist-alliance" class="draft-btn" type="button">{{ "blacklist_planner.add" | t }}</button>
     </div>

@@ -555,7 +555,7 @@ bot_lantern:
   merge_opt_desc: Zu einem zufälligen {up} · du hast {have} Duplikate
   merge_opt_desc_shiny: Zu einem zufälligen glänzenden {up} · du hast {have} Duplikate
   merge_confirm: |-
-    ⚗️ Führe diese {need} {rarity} Duplikate zu einem zufälligen **{up}** Sticker zusammen? Sie sind für immer weg.
+    ⚗️ Führe diese {need} **{rarity}** Duplikate zu einem zufälligen **{up}** Sticker zusammen? Sie sind für immer weg.
     {list}
   merge_confirm_shiny: "🌟 Führe diese {need} glänzenden **{rarity}** Duplikate zu einem zufälligen glänzenden **{up}** Sticker zusammen? Sie sind für immer weg.\n{list}"
   btn_merge: Zusammenführen

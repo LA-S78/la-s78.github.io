@@ -41,7 +41,7 @@ strings: [nominate, roster, sheet_list]
           <button type="button" class="nominate-tool" id="btn-sheet-link" aria-expanded="false" aria-controls="sheet-panel">{% include ui-icon.html name="link" %}<span id="sheet-link-label">{{ "nominate.sheet_link" | t }}</span></button>
         </div>
         <div class="nominate-panel" id="paste-panel" hidden>
-          <textarea id="paste-input" class="slot-input" rows="6" placeholder="{{ "nominate.players_placeholder" | t }}"></textarea>
+          <textarea id="paste-input" class="slot-input" rows="6" aria-label="{{ "nominate.players_placeholder" | t }}" placeholder="{{ "nominate.players_placeholder" | t }}"></textarea>
           <button type="button" class="btn btn-secondary" id="btn-paste-add">{{ "nominate.paste_add" | t }}</button>
         </div>
         <!-- Where the list is in the sheet (js/sheet-list.js): any tab and layout -->

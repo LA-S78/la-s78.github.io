@@ -2,6 +2,8 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
+  move_up: Yukarı taşı
+  move_down: Aşağı taşı
   disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantısı yoktur. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} aracılığıyla sağlanmaktadır.'
   sign_in_discord: Discord ile giriş yap
   sign_in_again: Tekrar giriş yap
@@ -2386,7 +2388,7 @@ lantern:
   achieve_new: "🏆 Yeni başarı: {name}!"
   achieve_shiny_buy: Parlak yap · {cost}
   achieve_shiny_sure: 'Tekrar bas: {cost} jeton'
-  achieve_shiny_done: "🌟 {name} artık Parlak! {coins} jeton kaldı."
+  achieve_shiny_done: "🌟 {name} artık Parlak! 🪙 {coins} kaldı."
   rarity_range: "{from} – {to}"
   stat_stokes: Körüklemeler
   stat_relights: Yeniden yakmalar
