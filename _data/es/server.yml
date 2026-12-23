@@ -252,26 +252,27 @@ api_proposals:
   week_name: Semana {n}
   off_week_name: la Semana de descanso
 api_events:
-  optin_global: 'La inscripción es para el propio canal de una alianza: cámbiate primero al canal de tu alianza.'
+  optin_global: 'La inscripción es para el propio canal de una alianza: cambia primero al evento de tu alianza.'
   optin_no_alliance: Tu alianza aún no está en el mapa, así que no tiene dónde recibir recordatorios.
-  optin_no_channel: "[{tag}] aún no tiene un canal de alertas: ejecuta primero /registerbot en tu Discord."
-  optin_closed: El recordatorio de este evento no está disponible para las alianzas.
+  optin_no_channel: "[{tag}] aún no tiene un canal de alertas: ejecuta /registerbot en tu Discord primero."
+  optin_closed: El recordatorio de este evento no está abierto a las alianzas.
   optin_on: "[{tag}] recibirá el recordatorio de este evento."
   optin_off: "[{tag}] no recibirá el recordatorio de este evento."
   kw_stewards_only: Solo los Stewards pueden editar la batalla de Guerra de Reinos.
   kw_no_delete: 'La batalla de Guerra de Reinos sigue la rotación: se puede editar, pero no eliminar.'
-  kw_saved: 'Batalla de Guerra de Reinos guardada: se utiliza en la batalla de cada semana de Guerra de Reinos.'
+  kw_saved: 'Batalla de Guerra de Reinos guardada: se utiliza para la batalla de cada semana de Guerra de Reinos.'
   session_invalid: Tu inicio de sesión o enlace de calendario ha caducado. Inicia sesión con Discord de nuevo o vuelve a ejecutar /calendar en Discord.
-  not_leader: Solo R4 y R5 pueden gestionar los eventos de su alianza (y los Stewards, los de todo el servidor).
-  required_fields: El Título, la Fecha y la Game Time son obligatorios.
+  not_leader: Solo R4 y R5 pueden gestionar los eventos de su alianza (y los Stewards, los del servidor).
+  required_fields: El título, la fecha y el Game Time son obligatorios.
   date_format: La fecha debe tener el formato AAAA-MM-DD.
-  time_format: La Game Time debe tener el formato HH:MM (00:00 a 23:59).
-  time_step: La Game Time debe estar en incrementos de 5 minutos (:00, :05, :10, :15, etc.).
+  time_format: El Game Time debe tener el formato HH:MM (00:00 a 23:59).
+  time_step: El Game Time debe estar en incrementos de 5 minutos (:00, :05, :10, :15, etc.).
   role_id_needed: Target Specific Role requiere un ID de rol de Discord válido de 17-20 dígitos.
-  role_not_in_server: Ese rol no está en el servidor de Discord al que va este recordatorio (o es el rol de un bot). Elige uno de la lista.
+  role_not_in_server: Ese rol no está en el servidor de Discord al que va dirigido este recordatorio (o es el rol de un bot). Elige uno de la lista.
+  too_many: Este calendario ya contiene {max} eventos. Elimina primero uno que ya no necesites.
   published: Operación "{title}" publicada con éxito.
   not_found: Evento no encontrado o ya eliminado.
-  out_of_scope: 'Acceso denegado: No puedes modificar ni eliminar eventos fuera de tu ámbito asignado.'
+  out_of_scope: 'Acceso denegado: No puedes modificar o eliminar eventos fuera de tu ámbito asignado.'
   deleted: 'Operación eliminada: {title}'
   updated: Operación "{title}" actualizada.
 reminders:

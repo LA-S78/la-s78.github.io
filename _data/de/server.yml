@@ -252,23 +252,24 @@ api_proposals:
   week_name: Woche {n}
   off_week_name: die Off-Week
 api_events:
-  optin_global: 'Die Teilnahme gilt für den eigenen Kanal der Allianz: Wechsle zuerst zu den Events deiner Allianz.'
+  optin_global: 'Die Anmeldung gilt für den Kanal der eigenen Allianz: Wechsle zuerst zu deinem Allianz-Kanal.'
   optin_no_alliance: Deine Allianz ist noch nicht auf der Karte, daher gibt es keinen Ort für Erinnerungen.
   optin_no_channel: "[{tag}] hat noch keinen Benachrichtigungskanal: Führe zuerst /registerbot in deinem Discord aus."
   optin_closed: Die Erinnerung für dieses Event ist für Allianzen nicht verfügbar.
   optin_on: "[{tag}] wird die Erinnerung für dieses Event erhalten."
   optin_off: "[{tag}] wird die Erinnerung für dieses Event nicht erhalten."
-  kw_stewards_only: Nur Stewards können die Schlacht zum Königreichskrieg bearbeiten.
-  kw_no_delete: 'Die Schlacht zum Königreichskrieg folgt der Rotation: Sie kann bearbeitet, aber nicht gelöscht werden.'
-  kw_saved: 'Schlacht zum Königreichskrieg gespeichert: Wird jede Woche für den Königreichskrieg verwendet.'
-  session_invalid: Dein Anmelde- oder Kalender-Link ist abgelaufen. Melde dich erneut mit Discord an oder führe /calendar in Discord erneut aus.
-  not_leader: Nur R4 und R5 können die Events ihrer Allianz verwalten (und Stewards serverweit).
+  kw_stewards_only: Nur Stewards können den Kampf im Königreichskrieg bearbeiten.
+  kw_no_delete: 'Der Kampf im Königreichskrieg folgt der Rotation: Er kann bearbeitet, aber nicht gelöscht werden.'
+  kw_saved: 'Kampf im Königreichskrieg gespeichert: Er wird für jede Woche im Königreichskrieg verwendet.'
+  session_invalid: Dein Anmelde- oder Kalenderlink ist abgelaufen. Melde dich erneut mit Discord an oder führe /calendar in Discord erneut aus.
+  not_leader: Nur R4 und R5 können die Events ihrer Allianz verwalten (und Stewards die serverweiten).
   required_fields: Titel, Datum und Game Time sind erforderlich.
-  date_format: Das Datum muss im Format YYYY-MM-DD angegeben werden.
-  time_format: Die Game Time muss im Format HH:MM (00:00 bis 23:59) angegeben werden.
-  time_step: Die Game Time muss in 5-Minuten-Schritten erfolgen (:00, :05, :10, :15, etc.).
-  role_id_needed: Für „Spezifische Rolle“ ist eine gültige 17-20-stellige Discord-Rollen-ID erforderlich.
-  role_not_in_server: Diese Rolle existiert auf dem Discord-Server, an den die Erinnerung gesendet wird, nicht (oder es ist eine Bot-Rolle). Wähle eine aus der Liste.
+  date_format: Das Datum muss im Format YYYY-MM-DD eingegeben werden.
+  time_format: Game Time muss im Format HH:MM (00:00 bis 23:59) eingegeben werden.
+  time_step: Game Time muss in 5-Minuten-Schritten angegeben werden (:00, :05, :10, :15, etc.).
+  role_id_needed: Zielspezifische Rolle erfordert eine gültige 17-20-stellige Discord-Rollen-ID.
+  role_not_in_server: Diese Rolle existiert nicht auf dem Discord-Server, an den diese Erinnerung geht (oder es ist eine Bot-Rolle). Wähle eine aus der Liste.
+  too_many: Dieser Kalender enthält bereits {max} Events. Lösche zuerst eines, das du nicht mehr benötigst.
   published: Operation "{title}" erfolgreich veröffentlicht.
   not_found: Event nicht gefunden oder bereits gelöscht.
   out_of_scope: 'Zugriff verweigert: Du kannst Events außerhalb deines zugewiesenen Bereichs nicht ändern oder löschen.'
