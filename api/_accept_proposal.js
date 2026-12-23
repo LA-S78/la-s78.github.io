@@ -319,6 +319,9 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
         if (!targetWeek || !threatName) {
           return jsonResult(400, { error: 'Missing targetWeek or threatName' });
         }
+        if (![1, 2].includes(Number(targetWeek))) {
+          return jsonResult(400, { error: 'A defense override is for Week 1 or Week 2.' });
+        }
 
         const { result } = await updateGist((gist) => {
           const rewardsState = gistJson(gist, 'rewards-data.json', {});
@@ -371,6 +374,15 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             threatName,
             defender,
           );
+
+          // What was proposed is what is approved (2026-12-23): a swap (no chests) proposed
+          // before another override was approved would now be a buyout (4 gold chests), with
+          // the message above the button still saying "Calendar Swap"
+          if (declaredAction === 'swap' && result.action !== 'swap') {
+            throw new Error(
+              'Another override was approved since this one was proposed: it would now be a buyout, not a swap. Reject it and propose it again.',
+            );
+          }
 
           // Apply state updates
           const changed = {
