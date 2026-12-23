@@ -362,6 +362,14 @@ async function refreshDiscord(
 }
 
 export async function lanternPage(req, res, { session, steward }) {
+  // Turning this device's alerts off is for anyone signed in, also one who may no longer
+  // play (2026-12-23: it sat behind the check below, so they couldn't stop them). Their own
+  // devices only (forgetDevice checks the owner).
+  if (req.method === 'POST' && req.body?.action === 'lantern-device' && req.body.off) {
+    if (lanternReady())
+      await forgetDevice(lanternPrefix(), session.uid, req.body.sub?.endpoint).catch(() => {});
+    return res.status(200).json({ device: null });
+  }
   if (!(await mayPlay(session, steward))) {
     return res.status(403).json({ error: say('api_lantern.wlo_only'), code: 'not_wlo' });
   }

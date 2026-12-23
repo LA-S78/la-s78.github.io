@@ -2355,7 +2355,12 @@ async function check() {
     // The place in WLO only on the first look (then after the player's own stokes and claims)
     const { ok, status, json } = await api('GET', null, { place: !state.place });
     if (status === 401) return gate('signed-out');
-    if (status === 403) return gate('not-wlo');
+    if (status === 403) {
+      // May no longer play: this device's alerts stop too (2026-12-23: they went on for up
+      // to 30 days, with no way left to turn them off but the browser's own settings)
+      dropDevice();
+      return gate('not-wlo');
+    }
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
     gate('');
     // (An answer older than what the page already shows, overtaken by a press's own answer
@@ -2978,6 +2983,22 @@ const fromB64u = (s) =>
   );
 
 /** This device's subscription (made, or made again for a new key, when `make`). */
+/** This device's alerts off, for someone who may no longer play. Quietly; once a visit. */
+let dropped = false;
+async function dropDevice() {
+  if (dropped || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  dropped = true;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = await reg?.pushManager?.getSubscription();
+    if (!sub) return;
+    await api('POST', { action: 'lantern-device', off: true, sub: { endpoint: sub.endpoint } });
+    await sub.unsubscribe();
+  } catch {
+    // (tried again on the next visit)
+  }
+}
+
 async function deviceSub(make) {
   const reg = await Promise.race([
     navigator.serviceWorker.ready,

@@ -67,6 +67,16 @@
 
     if (oauthCode) {
       window.history.replaceState({}, document.title, window.location.pathname);
+      // Only a sign-in this browser started (2026-12-23): the `state` it sent to Discord must
+      // come back. Without the check, a link carrying someone else's code signed the visitor
+      // in as that person, unnoticed.
+      const sent = localStorage.getItem('auth-state');
+      localStorage.removeItem('auth-state');
+      if (!sent || urlParams.get('state') !== sent) {
+        window.renderIdentityPill?.({ error: true });
+        returnAfterLogin();
+        return;
+      }
       await processOAuthCallback(oauthCode);
       return;
     }
@@ -248,11 +258,46 @@
       'auth-return-path',
       window.location.pathname + window.location.search + window.location.hash,
     );
-    const discordAuthUrl = `https://discord.com/oauth2/authorize?client_id=${AUTH_CONFIG.clientId}&response_type=code&redirect_uri=${encodeURIComponent(AUTH_CONFIG.redirectUri)}&scope=identify${quiet ? '&prompt=none' : ''}`;
+    // (`state`: a random value kept here and checked when Discord sends the visitor back)
+    const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+      b.toString(16).padStart(2, '0'),
+    ).join('');
+    localStorage.setItem('auth-state', state);
+    const discordAuthUrl = `https://discord.com/oauth2/authorize?client_id=${AUTH_CONFIG.clientId}&response_type=code&redirect_uri=${encodeURIComponent(AUTH_CONFIG.redirectUri)}&scope=identify&state=${state}${quiet ? '&prompt=none' : ''}`;
     window.location.href = discordAuthUrl;
   };
 
-  window.triggerLogout = function () {
+  window.triggerLogout = async function () {
+    // Signing out is also leaving this device (2026-12-23): its phone alerts for the game
+    // stop (they went on for up to 30 days), and the private things kept here go: the
+    // alliance's plan and draft, and the offline copies of live data. Each within 3 seconds
+    // at most, so a slow network never holds the sign-out.
+    const pass = localStorage.getItem('auth-session') || '';
+    const quick = (work) =>
+      Promise.race([work().catch(() => {}), new Promise((done) => setTimeout(done, 3000))]);
+    await quick(async () => {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+      const reg = await navigator.serviceWorker.getRegistration();
+      const push = await reg?.pushManager?.getSubscription();
+      if (!push) return;
+      if (pass)
+        await fetch('/api/dashboard', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${pass}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'lantern-device',
+            off: true,
+            sub: { endpoint: push.endpoint },
+          }),
+        }).catch(() => {});
+      await push.unsubscribe();
+    });
+    await quick(async () => {
+      if ('caches' in window) await caches.delete('asylum-live-data');
+    });
+    ['la_map_alliance_base_s2', 'la_map_planner_draft_s2_alliance'].forEach((k) =>
+      localStorage.removeItem(k),
+    );
     clearSignIn();
     window.location.reload();
   };

@@ -257,11 +257,30 @@ async function liveData(request) {
   const cache = await caches.open(LIVE_CACHE);
   try {
     const response = await fetch(request);
-    if (response.ok) {
+    // Only what anyone may see is kept (2026-12-23): not an answer to a signed-in request,
+    // nor one the server marked private (a Steward's player lookup stayed here after
+    // sign-out), nor a search (one copy per thing typed, never removed)
+    const open =
+      !request.headers.get('Authorization') &&
+      !/no-store|private/.test(response.headers.get('Cache-Control') || '') &&
+      !key.searchParams.has('q');
+    if (response.ok && open) {
       const headers = new Headers(response.headers);
       headers.set('X-Offline-Copy', new Date().toISOString());
       const saved = new Response(await response.clone().blob(), { status: response.status, headers });
       await cache.put(key.href, saved);
+      // (an answer asked for by version, the stats: the copies of earlier versions go)
+      if (key.searchParams.has('v')) {
+        const same = (u) => {
+          const other = new URL(u);
+          other.searchParams.delete('v');
+          const mine = new URL(key.href);
+          mine.searchParams.delete('v');
+          return other.href === mine.href;
+        };
+        for (const kept of await cache.keys())
+          if (kept.url !== key.href && same(kept.url)) await cache.delete(kept);
+      }
     }
     return response;
   } catch (err) {
