@@ -21,6 +21,33 @@
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import { gistJson, updateGist } from './_gist.js';
 import { say } from './_messages.js';
+import { keyPrefix, store } from './_map_session.js';
+
+// One save of a plan at a time, each from the Gist as it is then (2026-12-23). A save worked
+// out from the Gist read at the start of the request, landing after another officer's, went
+// through updateGist's repair, which puts the other save back and takes "ours" out again:
+// the plan's `at` came out as the one this page had seen, so nothing looked newer and the
+// other officer's plan was replaced without the question. With the store's lock the second
+// save reads the first one's plan and asks. Without a store: as before.
+const LOCK_MS = 12000;
+const UNLOCK = `if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end return 0`;
+async function planLock(name, env = process.env) {
+  const key = `${keyPrefix(env)}planlock:${name}`;
+  const mine = `${Date.now()}-${Math.random()}`;
+  try {
+    for (let i = 0; i < 12; i++) {
+      const [got] = await store([['SET', key, mine, 'NX', 'PX', String(LOCK_MS)]], { env });
+      if (got) break;
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  } catch {
+    return { fresh: false, release: async () => {} };
+  }
+  return {
+    fresh: true,
+    release: () => store([['EVAL', UNLOCK, 1, key, mine]], { env }).catch(() => {}),
+  };
+}
 
 export const PLANS_FILE = 'alliance-plans.json';
 const SEASONS = { 2: { key: 's2', square: SEASON2_SQUARE } };
@@ -78,25 +105,31 @@ export async function alliancePlan(req, res, { gist, session, deps = {} }) {
   const replace = req.body?.replace === true;
   const key = SEASONS[season].key;
   const by = String(session.name || '').slice(0, 64) || 'Someone';
-  const out = await save(
-    (g) => {
-      const current = readPlan(g, id, season);
-      // Someone saved since this page read the plan: ask before replacing their work
-      if (current && current.at !== seen && !replace) return { newer: current };
-      const file = gistJson(g, PLANS_FILE, {});
-      const plans = { ...(file.plans || {}) };
-      const mine = { ...(plans[id] || {}) };
-      if (Object.keys(changes).length) mine[key] = { changes, by, at: now };
-      else delete mine[key];
-      if (Object.keys(mine).length) plans[id] = mine;
-      else delete plans[id];
-      return {
-        files: { [PLANS_FILE]: { ...file, plans } },
-        description: `Alliance plan saved (${tag})`,
-      };
-    },
-    { gist },
-  );
+  const lock = await (deps.lock || planLock)(`${id}:${season}`);
+  let out;
+  try {
+    out = await save(
+      (g) => {
+        const current = readPlan(g, id, season);
+        // Someone saved since this page read the plan: ask before replacing their work
+        if (current && current.at !== seen && !replace) return { newer: current };
+        const file = gistJson(g, PLANS_FILE, {});
+        const plans = { ...(file.plans || {}) };
+        const mine = { ...(plans[id] || {}) };
+        if (Object.keys(changes).length) mine[key] = { changes, by, at: now };
+        else delete mine[key];
+        if (Object.keys(mine).length) plans[id] = mine;
+        else delete plans[id];
+        return {
+          files: { [PLANS_FILE]: { ...file, plans } },
+          description: `Alliance plan saved (${tag})`,
+        };
+      },
+      lock.fresh ? {} : { gist },
+    );
+  } finally {
+    await lock.release();
+  }
   if (out?.newer) {
     return res.status(409).json({
       error: say('alliance_plan.newer', { name: out.newer.by }),
