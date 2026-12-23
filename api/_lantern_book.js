@@ -121,7 +121,7 @@ export const spreadCount = (stickers) => albumSpreads(stickers).length;
 // The pictures, as PNG data URLs resvg can read, kept for this server copy (they rarely change)
 const pictures = new Map();
 const PICTURE =
-  /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+  /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
 // --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
 // The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
