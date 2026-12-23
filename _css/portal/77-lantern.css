@@ -2334,6 +2334,32 @@
   padding: 4px 10px;
   font-size: 0.8rem;
 }
+/* A price or an amount stays on one line, whatever the text size or the language */
+.ln-give,
+.ln-buy {
+  white-space: nowrap;
+}
+/* Large and Larger text on a phone (js/theme-init.js): the Give buttons get their own row
+   under the bar, and a long description sits above its Buy button, not squeezed beside it */
+@media (max-width: 767px) {
+  html[data-text-size] .ln-upgrade > .ln-upgrade-track,
+  html[data-text-size] .ln-upgrade > .ln-upgrade-foot > :first-child {
+    grid-column: 1 / -1;
+  }
+  html[data-text-size] .ln-upgrade > .ln-upgrade-foot > .ln-gifts {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    justify-self: end;
+    margin-top: 6px;
+  }
+  html[data-text-size] .ln-trader-title {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  html[data-text-size] .ln-trader-title > div {
+    flex: 1 1 100%;
+  }
+}
 .ln-give .ui-ic,
 .ln-buy .ui-ic,
 .ln-reroll-btn .ui-ic,
