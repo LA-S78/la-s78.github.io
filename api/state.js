@@ -226,6 +226,14 @@ async function handler(req, res) {
       }
 
       case 'tracker': {
+        // One address only (2026-12-23): Vercel keeps the answer under its whole address, so
+        // any made-up extra (?x=1, ?x=2 …) was a new answer, each costing up to 30 of the
+        // day's 1,000 tracker requests. Anything else is sent to the plain address.
+        if (Object.keys(req.query).some((k) => k !== 'scope') || req.query.scope !== 'tracker') {
+          res.setHeader('Cache-Control', 'public, s-maxage=3600');
+          res.setHeader('Location', '/api/state?scope=tracker');
+          return res.status(307).end();
+        }
         const tags = Object.entries(mapState.alliances || {})
           .filter(([, a]) => a && a.is_nap !== false)
           .map(([tag]) => tag)

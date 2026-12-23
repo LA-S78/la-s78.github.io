@@ -23,6 +23,11 @@ export const TRACKER_SERVER = SERVER_NUMBER;
 /** Member lists are reused for an hour in a warm server instance (the tracker's own age). */
 const CACHE_MS = 60 * 60 * 1000;
 const cache = new Map();
+// A look-up that failed (timeout, 5xx, out of requests) isn't asked again for a minute, and
+// one under way is shared (2026-12-23): a slow tracker was asked again by every request
+const FAILED_MS = 60 * 1000;
+const failed = new Map(); // tag → when
+const flying = new Map(); // tag → the request under way (not `fresh` ones)
 
 /**
  * The tracker key, or '' when this deployment mustn't use it. The test site never uses the
@@ -245,32 +250,46 @@ export async function fetchAlliance(
   if (!fresh && hit && Date.now() - hit.at < CACHE_MS && hit.at >= newerThan) {
     return hit.missing ? null : hit;
   }
-  try {
-    const path = `/alliances/${TRACKER_SERVER}/${encodeURIComponent(clean)}${fresh ? '?fresh=1' : ''}`;
-    const res = await trackerGet(path, { key, use, timeoutMs, fetchImpl });
-    if (!res.ok) {
-      // 409: the tag could mean more than one alliance; 404: not on the server; 429: out of
-      // today's requests. All mean "no list" here.
-      console.warn(`Tracker: [${clean}] answered HTTP ${res.status}`);
-      // An alliance the tracker doesn't have (or can't tell apart) is remembered for the hour
-      // too, so pages don't ask again and again (each ask counts against the day's 1,000)
-      if (res.status === 404 || res.status === 409)
-        cache.set(clean, { missing: true, at: Date.now() });
-      return null;
-    }
-    if (!res.data) return null;
-    const data = slim(res.data);
-    // Only the alliance asked for (the tracker matches tags by letter case too)
-    if (data.tag !== clean) {
-      cache.set(clean, { missing: true, at: Date.now() });
-      return null;
-    }
-    cache.set(clean, data);
-    return data;
-  } catch (err) {
-    console.warn(`Tracker: [${clean}] failed:`, err.message);
-    return null;
+  if (!fresh) {
+    if (Date.now() - (failed.get(clean) || 0) < FAILED_MS) return null;
+    const under = flying.get(clean);
+    if (under) return under;
   }
+  const ask = async () => {
+    try {
+      const path = `/alliances/${TRACKER_SERVER}/${encodeURIComponent(clean)}${fresh ? '?fresh=1' : ''}`;
+      const res = await trackerGet(path, { key, use, timeoutMs, fetchImpl });
+      if (!res.ok) {
+        // 409: the tag could mean more than one alliance; 404: not on the server; 429: out of
+        // today's requests. All mean "no list" here.
+        console.warn(`Tracker: [${clean}] answered HTTP ${res.status}`);
+        // An alliance the tracker doesn't have (or can't tell apart) is remembered for the hour
+        // too, so pages don't ask again and again (each ask counts against the day's 1,000)
+        if (res.status === 404 || res.status === 409)
+          cache.set(clean, { missing: true, at: Date.now() });
+        else failed.set(clean, Date.now());
+        return null;
+      }
+      if (!res.data) return null;
+      const data = slim(res.data);
+      // Only the alliance asked for (the tracker matches tags by letter case too)
+      if (data.tag !== clean) {
+        cache.set(clean, { missing: true, at: Date.now() });
+        return null;
+      }
+      cache.set(clean, data);
+      failed.delete(clean);
+      return data;
+    } catch (err) {
+      console.warn(`Tracker: [${clean}] failed:`, err.message);
+      failed.set(clean, Date.now());
+      return null;
+    }
+  };
+  if (fresh) return ask();
+  const asking = ask().finally(() => flying.delete(clean));
+  flying.set(clean, asking);
+  return asking;
 }
 
 /** An alliance this server already holds (as fetchAlliance would answer), without asking the
