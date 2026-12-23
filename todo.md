@@ -199,3 +199,13 @@ _From a measured audit of every page, all three themes, phone and desktop (Novem
 - [x] **Registration picks from the server** — channels and roles from lists with Refresh instead of pasted IDs; the unused ticket channel switched off (#356).
 
 </div>
+
+## Sign-in: re-check rank during a pass's 30 days (review, 2026-12-23)
+
+A login pass carries the rank it was given at sign-in and is trusted for 30 days, so a
+demoted or removed R4 keeps access to their old alliance's private plan, events and
+proposals until it runs out (and a removed WLO member keeps playing the game). Options:
+re-check with Discord when the pass is more than a day old and issue a new one (sign-in's
+"who is this" logic in `api/verify.js` would move into a helper that needs only the bot
+token); or a "sign everyone out" switch for Stewards (passes issued before a set time are
+refused). Needs the owner's choice of how long a rank may go unchecked.
