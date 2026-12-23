@@ -106,13 +106,16 @@
       <button type="button" class="btn btn-secondary sc-edit-btn" data-undo="${esc(s.id)}" title="${esc(L('undo_hint'))}">${ic('undo')}<span>${esc(L('undo'))}</span></button></span>`;
   }
 
-  function mount(el, { ask }) {
+  function mount(el, { ask, pass }) {
     let stickers = null;
     let achievements = [];
     let view = 'stickers';
     let error = '';
     let filter = 'all';
     let query = '';
+    // "Work out rarities now" (owner, 2026-12-23: here, not in the game's Test panel)
+    let rarityNote = { text: '', tone: 'ok' };
+    let rarityBusy = false;
 
     // A picture that opens the Sticker editor: the regular one (to remake it), the alt (to
     // remake or replace it), or the empty alt (to add one); a small badge says so
@@ -178,6 +181,14 @@
               `<button type="button" class="toggle-btn sc-view${v === view ? ' active' : ''}" data-view="${v}" aria-pressed="${v === view}">${esc(L(`view_${v}`))} <span class="sc-count">${sizes[v]}</span></button>`,
           ).join('')}
         </div>
+        ${
+          pass
+            ? `<div class="sc-rarity"${view === 'achievements' ? ' hidden' : ''}>
+          <button type="button" class="btn btn-secondary sc-rarity-btn"${rarityBusy ? ' disabled' : ''} title="${esc(L('rarity_hint'))}">${ic('refresh')}<span>${esc(L('rarity_now'))}</span></button>
+          <span class="sc-rarity-note is-${rarityNote.tone}" role="status">${esc(rarityNote.text)}</span>
+        </div>`
+            : ''
+        }
         <div class="sc-tools">
           <div class="sc-filters" role="group" aria-label="${esc(L('filter'))}"${view === 'achievements' ? ' hidden' : ''}>
             ${FILTERS.map(
@@ -275,9 +286,43 @@
       render();
     }
 
+    async function workOutRarities() {
+      if (rarityBusy) return;
+      rarityBusy = true;
+      rarityNote = { text: L('rarity_working'), tone: 'ok' };
+      render();
+      let note;
+      try {
+        const r = await fetch('/api/dashboard?lantern=1', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${pass()}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'lantern-rarity' }),
+        });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(out.error || r.statusText);
+        const done = out.rarity;
+        note = !done
+          ? { text: L('rarity_none'), tone: 'bad' }
+          : {
+              text:
+                L('rarity_done', { n: done.players }) +
+                (done.unlinked?.length
+                  ? ` ${L('rarity_unlinked', { names: done.unlinked.join(', ') })}`
+                  : ''),
+              tone: done.unlinked?.length ? 'warn' : 'ok',
+            };
+      } catch (err) {
+        note = { text: L('failed', { error: err.message }), tone: 'bad' };
+      }
+      rarityBusy = false;
+      rarityNote = note;
+      await load(); // (the list's rarities, as they are now)
+    }
+
     // Edit and Undo last edit: handed to New stickers (Undo pressed twice: it can't be taken back
     // here, only by rejecting it there)
     el.addEventListener('click', (e) => {
+      if (e.target.closest('.sc-rarity-btn')) return void workOutRarities();
       const btn = e.target.closest(
         'button[data-edit], button[data-undo], button[data-alt], button[data-altedit]',
       );

@@ -754,6 +754,32 @@
   margin: 0.5rem 0;
 }
 
+/* "Work out rarities now" and what it found */
+.sc-rarity {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.sc-rarity[hidden] {
+  display: none;
+}
+
+.sc-rarity-note {
+  flex: 1 1 14rem;
+  font-size: 0.85rem;
+}
+
+.sc-rarity-note.is-bad {
+  color: var(--danger-deep);
+}
+
+.sc-rarity-note.is-warn {
+  color: var(--warning, #d97706);
+}
+
 .sc-filters[hidden] {
   display: none;
 }
