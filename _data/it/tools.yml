@@ -2,21 +2,23 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  move_up: Sposta su
-  move_down: Sposta giù
-  disclaimer: 'LA-S78 è un progetto comunitario creato dai fan per il gioco Last Asylum: Plague. Non è un sito ufficiale 37Games e non è affiliato con Last Asylum: Plague. I nomi dei giochi e le immagini appartengono ai rispettivi proprietari. Dati di gioco in tempo reale da {tracker}.'
+  move_up: Sposta in alto
+  move_down: Sposta in basso
+  scroll_left: Scorri a sinistra
+  scroll_right: Scorri a destra
+  disclaimer: 'LA-S78 è un progetto di comunità creato dai fan per il gioco Last Asylum: Plague. Non è un sito web ufficiale di 37Games e non è affiliato con Last Asylum: Plague. I nomi dei giochi e le illustrazioni appartengono ai rispettivi proprietari. Dati di gioco in tempo reale dal {tracker}.'
   sign_in_discord: Accedi con Discord
   sign_in_again: Accedi di nuovo
   not_saved: 'Non salvato: {error}'
   cancel: Annulla
   save: Salva
-  saving: Salvataggio in corso...
+  saving: Salvataggio...
   edit: Modifica
   delete: Elimina
   remove: Rimuovi
-  undo: Annulla
+  undo: Annulla operazione
   copied: "✓ Copiato"
-  optional: "(opzionale)"
+  optional: "(facoltativo)"
   now: ora
   duration_days: "{d}g {h}h"
   duration_hours: "{h}h {m}m"
@@ -24,11 +26,11 @@ common:
   game_time: "{time} GT"
   your_time: "{time} ora locale"
   off_week: Settimana di pausa
-  kw_week: Settimana Guerra tra Regni {n}
+  kw_week: Settimana di Guerra tra Regni {n}
   copy: Copia
   ok: OK
   close: Chiudi
-  copy_title: Copia
+  copy_title: Copia questo
   copy_hint: 'Copia non consentita qui: seleziona il testo e copialo manualmente.'
   fill_in: Compila questo campo.
   pick_one: Scegline uno.
@@ -36,11 +38,11 @@ common:
   set_two: Ricompensa Re della Battaglia
   chests:
     commanders_will: Volontà del Comandante
-    loyal_servant: Leale Servitore
-    followers_heart: Cuore del Seguace
-    honor_vanguard: Avanguardia d'Onore
-    fearless_hero: Eroe Impavido
-    logistics_support: Supporto Logistico
+    loyal_servant: Servo leale
+    followers_heart: Cuore del seguace
+    honor_vanguard: Avanguardia d'onore
+    fearless_hero: Eroe senza paura
+    logistics_support: Supporto logistico
 dashboard:
   title: Dashboard Alleanza
   fold_show: Mostra
@@ -1567,17 +1569,21 @@ sheet_list:
   change: Dove si trova l'elenco nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  link_fills: Stessa riempimento su tutti
-  appearance_about: 'Due parti, entrambe salvate su questo dispositivo. Il tema del sito colora ogni pagina e cambia immediatamente. Stili di pulsanti e interruttori personalizza i controlli stessi: il loro colore e il riempimento animato che mostrano quando sono attivi; premi Salva per mantenerlo.'
-  appearance_about_account: 'Due parti, entrambe salvate sul tuo account, così ti seguono sugli altri dispositivi e nell''Attività Discord. Il tema del sito colora ogni pagina e cambia immediatamente. Stili di pulsanti e interruttori personalizza i controlli stessi: il loro colore e il riempimento animato che mostrano quando sono attivi; premi Salva per mantenerlo.'
+  prev_element: Elemento precedente
+  next_element: Elemento successivo
+  prev_category: Categoria precedente
+  next_category: Categoria successiva
+  link_fills: Stessa riempimento per tutti
+  appearance_about: 'Due parti, entrambe mantenute su questo dispositivo. Il tema del sito colora ogni pagina e cambia immediatamente. Gli stili di pulsanti e interruttori personalizzano i controlli stessi: il loro colore e il riempimento in movimento mostrato quando sono attivi; premi Salva per mantenerli.'
+  appearance_about_account: 'Due parti, entrambe salvate sul tuo account, in modo che ti seguano sugli altri dispositivi e nell''Attività Discord. Il tema del sito colora ogni pagina e cambia immediatamente. Gli stili di pulsanti e interruttori personalizzano i controlli stessi: il loro colore e il riempimento in movimento mostrato quando sono attivi; premi Salva per mantenerli.'
   group_theme: Tema del sito
   group_style: Pulsanti e interruttori
-  style_note: L'aspetto di interruttori, toggle, pulsanti e schede quando sono attivi. Il colore si applica a tutti; sblocca il riempimento per assegnarne uno specifico a ciascuno.
+  style_note: Aspetto di interruttori, toggle, pulsanti e schede quando sono attivi. Il colore si applica a tutti; sblocca il riempimento per assegnarne uno diverso a ciascuno.
   seasonal_short: Decorazioni e temi per Natale, Halloween e altre stagioni.
-  season_preview_short: Mostra una stagione solo in questa scheda. Premi Stop per terminarla.
+  season_preview_short: Mostra una stagione solo in questa scheda. Premi Stop per terminare.
   paint_match_theme: Abbina al tema
-  paint_match_note: Usa i colori del tuo tema. Disattiva per sceglierne un altro.
-  page_title: Dashboard Utente
+  paint_match_note: Usa i colori del tuo tema. Disattiva per sceglierne altri.
+  page_title: Dashboard utente
   intro: Le tue impostazioni personali per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
   sign_in: Accedi con Discord
@@ -1601,17 +1607,17 @@ user_dashboard:
   theme: Tema
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
   theme_seasonal: Stagionale
-  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, viene utilizzato il tuo tema quotidiano.'
+  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, verrà usato il tema quotidiano.'
   theme_custom: Personalizzato
-  theme_custom_none: 'Non hai ancora creato una palette: finché non lo farai, verrà utilizzato il tuo tema quotidiano.'
+  theme_custom_none: 'Non hai ancora creato una palette: finché non lo farai, verrà usato il tema quotidiano.'
   pal_new: Nuova palette
   pal_edit_named: Modifica {name}
   pal_editor_new: Nuova palette
   pal_editor_edit: Modifica palette
-  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi conservarne fino a 3.
-  pal_preview_note_paint: Gli interruttori, Prova e i riempimenti mostrano la tua palette mentre la modifichi. Puoi conservarne fino a 3.
-  pal_for_theme: Salva palette la rende il tuo tema.
-  pal_for_paint: Salva palette la rende il colore dei tuoi interruttori; poi premi Salva in basso per mantenerla.
+  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_preview_note_paint: Gli interruttori, Prova e i riempimenti mostrano la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_for_theme: Salva palette la imposta come tuo tema.
+  pal_for_paint: Salva palette la imposta come colore dei tuoi interruttori; poi premi Salva in basso per mantenerla.
   pal_for_edit: Salva palette la aggiorna ovunque la utilizzi.
   pal_name: Nome
   pal_name_default: La mia palette {n}
@@ -1620,18 +1626,18 @@ user_dashboard:
   pal_main: Principale
   pal_main_hint: Pulsanti, link e bagliori
   pal_bg: Sfondo
-  pal_bg_hint: La pagina dietro ogni cosa
+  pal_bg_hint: La pagina dietro tutto
   pal_card: Scheda
   pal_card_hint: Schede e pannelli; Auto segue lo sfondo
   pal_card_auto: Auto
   pal_card_auto_hint: Segui lo sfondo
   pal_hi: Evidenziazione
-  pal_hi_hint: Evidenziazioni degli interruttori e intestazioni quando hanno un colore forte
+  pal_hi_hint: Evidenziazione interruttori e intestazioni quando il colore è intenso
   pal_trim: Bordo
-  pal_trim_hint: Bordo degli interruttori e linee della pagina
-  pal_bg_dark: 'Gli sfondi sono mantenuti scuri affinché il testo rimanga facile da leggere: questo viene mostrato come {hex}.'
-  pal_card_dark: 'Anche le schede sono mantenute scure: questa viene mostrata come {hex}.'
-  pal_tones: Ordine dei toni
+  pal_trim_hint: Bordo interruttori, linee e confini della pagina
+  pal_bg_dark: 'Gli sfondi sono mantenuti scuri per facilitare la lettura del testo: questo appare come {hex}.'
+  pal_card_dark: 'Anche le schede sono mantenute scure: questa appare come {hex}.'
+  pal_tones: Ordine toni
   pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente va dal 2 in alto all''1 in basso.'
   pal_slot_1: Scatola
   pal_slot_2: Fiocco
@@ -1647,66 +1653,66 @@ user_dashboard:
   theme_miasma: Miasma
   theme_frost: Gelo
   theme_holly: Agrifoglio
-  theme_candy: Bastoncino di Zucchero
+  theme_candy: Bastoncino di zucchero
   theme_champagne: Champagne
   theme_midnight: Mezzanotte
   theme_silver: Argento
   theme_halloween: Zucca
   theme_toxic: Tossico
   theme_void: Vuoto
-  theme_lunar: Rosso & Oro
+  theme_lunar: Rosso e Oro
   theme_jade: Giada
   theme_lantern: Lanterna
-  theme_easter: Prato all'Alba
+  theme_easter: Prato all'alba
   theme_spring: Primavera
   theme_blossom: Fioritura
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
-  not_saved: Questo browser non ha permesso al sito di salvarlo.
-  fx_still: Fermo
+  not_saved: Il browser non ha permesso il salvataggio.
+  fx_still: Fisso
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
   fx_settle: Assestamento
-  fx_filament: Filamento di lanterna
+  fx_filament: Filamento lanterna
   fx_arc: Arco attivo
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
-  fx_caustic: Caustiche
+  fx_caustic: Caustica
   fx_sweep: Scia luminosa
   fx_seasonal: Stagionale
-  fx_flame_flow: Fuoco in pressione
-  fx_smoke_flow: Fumo in pressione
+  fx_flame_flow: Fuoco pressurizzato
+  fx_smoke_flow: Fumo pressurizzato
   fx_ember_swirl: Braci vorticanti
-  fx_flurry: Vortice leggero
-  fx_blizzard: Raffica di bufera
+  fx_flurry: Turbine leggero
+  fx_blizzard: Raffica di tormenta
   fx_crystal: Cristallo di gelo
   fx_drift: Cumulo di polvere
   fx_radar: Ping radar
-  fx_spores: Spore di Plague
-  fx_static: Interferenza radio
+  fx_spores: Spore della piaga
+  fx_static: Disturbo radio
   fx_molten: Fuso
-  fx_ashfall: Pioggia di cenere
+  fx_ashfall: Caduta di cenere
   group_fire: Fuoco e Fumo
-  group_tactical: Tattico e Plague
+  group_tactical: Tattico e Piaga
   group_energy: Energia e Impulso
   group_snow: Neve e Inverno
-  group_water: Base e Acqua
+  group_water: Elementi base e Acqua
   paint_seasonal: Stagionale
   paint_custom: Personalizzato
   paint_custom_none: 'Non hai ancora creato una palette: creane una per colorare gli interruttori.'
   paint_match: Abbina pagina
-  paint_plague: Plague
+  paint_plague: Piaga
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruttori
   seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto semplice.
   fx_presents: Regali
   fx_xmas_crystal: Cristallo di gelo
-  fx_xmas_flurry: Vortice leggero
+  fx_xmas_flurry: Turbine leggero
   fx_fairy_lights: Luci fatate
   fx_snowdrift: Cumulo di neve
   fx_baubles: Palline
@@ -1715,48 +1721,48 @@ user_dashboard:
   fx_glitter: Glitter
   fx_streamers: Strisce
   fx_stars: Stelle
-  fx_candy: Strisce di zucchero
+  fx_candy: Strisce di caramella
   fx_fireworks: Fuochi d'artificio
   fx_bats: Pipistrelli
-  fx_pumpkins: Zucche
+  fx_pumpkins: Zucca
   fx_webs: Ragnatele
   fx_lanterns: Lanterne
-  fx_hanging_lanterns: Lanterne sospese
+  fx_hanging_lanterns: Lanterne appese
   fx_firecrackers: Petardi
   fx_red_envelopes: Buste rosse
   fx_gold_coins: Monete d'oro
   fx_plum_blossom: Fiori di prugno
   fx_dragon_dance: Danza del drago
   fx_eggs: Uova
-  fx_petals: Fioritura
+  fx_petals: Fiori
   paint_season_holly: Agrifoglio
-  paint_season_candy: Bastoncino di Zucchero
+  paint_season_candy: Bastoncino di zucchero
   paint_season_newyear: Champagne
   paint_season_midnight: Mezzanotte
-  paint_season_halloween: Notte di Zucca
-  paint_season_lunar: Rosso & Oro
+  paint_season_halloween: Notte di zucca
+  paint_season_lunar: Rosso e Oro
   paint_season_jade: Giada
-  paint_season_easter: Prato all'Alba
+  paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
   paint_season_blossom: Fioritura
   paint_grad: Gradiente
   paint_light: Tema chiaro
   paint_dark: Tema scuro
   paint_white: Bianco
-  paint_blue: Blu Arca
+  paint_blue: Blu arco
   paint_blood: Rosso sangue
-  paint_ember: Arancione brace
+  paint_ember: Arancione braci
   paint_smoke: Cenere e Fumo
-  paint_frost_blue: Blu Gelo
-  paint_silver: Argento Ghiaccio
+  paint_frost_blue: Blu gelo
+  paint_silver: Argento ghiaccio
   paint_toxic: Tossico
-  paint_lantern: Oro Lanterna
+  paint_lantern: Oro lanterna
   paint_phosphor: Fosforo
-  paint_void: Viola Vuoto
+  paint_void: Viola vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Toggle della barra
-  el_primary: Pulsanti principali
+  el_toggle: Toggle barra strumenti
+  el_primary: Pulsanti primari
   el_nav: Navigazione inferiore
   el_pill: Pillola account
   save: Salva

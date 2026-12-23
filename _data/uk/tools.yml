@@ -2,9 +2,11 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
-  move_up: Вгору
-  move_down: Вниз
-  disclaimer: 'LA-S78 — це фанатський проєкт для гри Last Asylum: Plague. Він не є офіційним вебсайтом 37Games і не пов''язаний з Last Asylum: Plague. Назви ігор та художні роботи належать їхнім власникам. Дані гри в реальному часі надані {tracker}.'
+  move_up: Перемістити вгору
+  move_down: Перемістити вниз
+  scroll_left: Прокрутити вліво
+  scroll_right: Прокрутити вправо
+  disclaimer: 'LA-S78 — це фанатський проєкт спільноти для гри Last Asylum: Plague. Це не офіційний вебсайт 37Games, і він не пов''язаний з Last Asylum: Plague. Назви ігор та ілюстрації належать їхнім власникам. Актуальні ігрові дані від {tracker}.'
   sign_in_discord: Увійти через Discord
   sign_in_again: Увійти знову
   not_saved: 'Не збережено: {error}'
@@ -18,29 +20,29 @@ common:
   copied: "✓ Скопійовано"
   optional: "(необов'язково)"
   now: зараз
-  duration_days: "{d} д. {h} год."
-  duration_hours: "{h} год. {m} хв."
-  duration_minutes: "{m} хв."
+  duration_days: "{d}д {h}г"
+  duration_hours: "{h}г {m}хв"
+  duration_minutes: "{m}хв"
   game_time: "{time} GT"
-  your_time: "{time} ваш час"
-  off_week: Тиждень без подій
+  your_time: "{time} за вашим часом"
+  off_week: Тиждень відпочинку
   kw_week: Тиждень Війни Королівств {n}
   copy: Копіювати
-  ok: OK
+  ok: ОК
   close: Закрити
   copy_title: Копіювати
-  copy_hint: 'Копіювання тут заборонено: виділіть текст та скопіюйте його самостійно.'
+  copy_hint: 'Копіювання тут заборонено: виділіть текст і скопіюйте його самостійно.'
   fill_in: Заповніть це.
   pick_one: Оберіть один варіант.
   set_one: Комендація короля
-  set_two: Нагорода короля битви
+  set_two: Нагорода Короля Битви
   chests:
     commanders_will: Воля командира
     loyal_servant: Відданий слуга
     followers_heart: Серце послідовника
     honor_vanguard: Авангард честі
     fearless_hero: Безстрашний герой
-    logistics_support: Матеріально-технічне забезпечення
+    logistics_support: Логістична підтримка
 dashboard:
   title: Інформаційна панель Альянсу
   fold_show: Показати
@@ -1582,16 +1584,20 @@ sheet_list:
   change: Де список знаходиться у вашій таблиці
   linked: "{tab}, комірки {range}"
 user_dashboard:
+  prev_element: Попередній елемент
+  next_element: Наступний елемент
+  prev_category: Попередня категорія
+  next_category: Наступна категорія
   link_fills: Однакова заливка для всіх
-  appearance_about: 'Дві частини, обидві зберігаються на цьому пристрої. Тема сайту фарбує кожну сторінку і змінюється миттєво. Стиль кнопок і перемикачів змінює самі елементи керування: їхній колір і заливку, що з''являється при увімкненні; натисніть «Зберегти», щоб застосувати.'
-  appearance_about_account: 'Дві частини, обидві зберігаються у вашому акаунті, тому вони будуть з вами на інших пристроях та у Discord Activity. Тема сайту фарбує кожну сторінку і змінюється миттєво. Стиль кнопок і перемикачів змінює самі елементи керування: їхній колір і заливку, що з''являється при увімкненні; натисніть «Зберегти», щоб застосувати.'
+  appearance_about: 'Дві частини, обидві зберігаються на цьому пристрої. Тема сайту змінює кольори кожної сторінки миттєво. Кнопки та перемикачі налаштовують вигляд самих елементів керування: їхній колір та анімацію заливки при увімкненні; натисніть «Зберегти», щоб застосувати.'
+  appearance_about_account: 'Дві частини, обидві зберігаються у вашому акаунті, тому вони будуть з вами на інших пристроях та у Discord Activity. Тема сайту змінює кольори кожної сторінки миттєво. Кнопки та перемикачі налаштовують вигляд самих елементів керування: їхній колір та анімацію заливки при увімкненні; натисніть «Зберегти», щоб застосувати.'
   group_theme: Тема сайту
   group_style: Кнопки та перемикачі
-  style_note: Як виглядають перемикачі, тумблери, кнопки та вкладки, коли вони увімкнені. Колір застосовується до всіх; розблокуйте заливку, щоб надати кожному свій колір.
-  seasonal_short: Декорації та теми для Різдва, Хелловіну та інших свят.
+  style_note: Як виглядають перемикачі, кнопки та вкладки, коли вони активні. Колір застосовується до всіх; розблокуйте заливку, щоб налаштувати кожен окремо.
+  seasonal_short: Декорації та теми для Різдва, Геловіну та інших сезонів.
   season_preview_short: Показує сезон тільки на цій вкладці. Натисніть «Стоп», щоб вимкнути.
-  paint_match_theme: Відповідність темі
-  paint_match_note: Використовує кольори вашої теми. Вимкніть, щоб вибрати іншу.
+  paint_match_theme: Відповідно до теми
+  paint_match_note: Використовує кольори вашої теми. Вимкніть, щоб обрати інший.
   page_title: Панель користувача
   intro: Ваші налаштування сайту, що зберігаються на цьому пристрої.
   sign_in_needed: Увійдіть через Discord, щоб побачити свою панель.
@@ -1602,125 +1608,125 @@ user_dashboard:
   seasonal_themes: Сезонні теми
   season_preview: Попередній перегляд сезону
   season_preview_off: Немає
-  season_preview_badge: 'Попередній перегляд сезону: {season}'
+  season_preview_badge: 'Сезонний вигляд: {season}'
   season_preview_stop: Стоп
   season_christmas: Різдво
   season_newyear: Новий рік
-  season_halloween: Хелловін
+  season_halloween: Геловін
   season_anniversary: Річниця сервера
   season_lunar: Китайський Новий рік
   season_easter: Великдень
-  try_it: Спробувати
+  try_it: Випробувати
   fill: Заливка
   colour: Колір
   theme: Тема
   theme_note: Кольори сайту. Змінюються миттєво на цьому пристрої.
   theme_seasonal: Сезонна
-  theme_seasonal_none: 'Зараз немає активного сезону: до наступного буде використовуватися ваша звичайна тема.'
-  theme_custom: Власна
-  theme_custom_none: 'Ви ще не створили палітру: доки не створите, буде використовуватися ваша звичайна тема.'
+  theme_seasonal_none: 'Зараз немає активного сезону: до наступного буде використовуватися ваша повсякденна тема.'
+  theme_custom: Користувацька
+  theme_custom_none: 'Ви ще не створили палітру: до того часу буде використовуватися ваша повсякденна тема.'
   pal_new: Нова палітра
   pal_edit_named: Редагувати {name}
   pal_editor_new: Нова палітра
   pal_editor_edit: Редагувати палітру
-  pal_preview_note: Вся сторінка відображає вашу палітру під час редагування. Зберігайте до 3 штук.
-  pal_preview_note_paint: Перемикачі, «Спробувати» та заливки відображають вашу палітру під час редагування. Зберігайте до 3 штук.
+  pal_preview_note: Уся сторінка відображає вашу палітру під час редагування. Можна зберегти до 3 штук.
+  pal_preview_note_paint: Перемикачі, «Випробувати» та заливки відображають вашу палітру під час редагування. Можна зберегти до 3 штук.
   pal_for_theme: Збереження палітри робить її вашою темою.
-  pal_for_paint: Збереження палітри фарбує ваші перемикачі; після цього натисніть «Зберегти» внизу, щоб застосувати.
-  pal_for_edit: Збереження палітри оновлює її скрізь, де ви її використовуєте.
+  pal_for_paint: Збереження палітри робить її кольором перемикачів; потім натисніть «Зберегти» внизу, щоб застосувати.
+  pal_for_edit: Збереження палітри оновлює її всюди, де ви її використовуєте.
   pal_name: Назва
   pal_name_default: Моя палітра {n}
   pal_start: Почати з
-  pal_start_pick: Вибрати тему…
+  pal_start_pick: Оберіть тему...
   pal_main: Основний
-  pal_main_hint: Кнопки, посилання та світіння
+  pal_main_hint: Кнопки, посилання та сяйво
   pal_bg: Фон
-  pal_bg_hint: Сторінка за всіма елементами
+  pal_bg_hint: Сторінка поза всім іншим
   pal_card: Картка
-  pal_card_hint: Картки та панелі; «Авто» слідує за фоном
+  pal_card_hint: Картки та панелі; Автоматично слідує за фоном
   pal_card_auto: Авто
   pal_card_auto_hint: Слідувати за фоном
   pal_hi: Акцент
-  pal_hi_hint: Акценти перемикачів і заголовків, коли це насичений колір
-  pal_trim: Оздоблення
-  pal_trim_hint: Оздоблення перемикачів, лінії та межі сторінки
-  pal_bg_dark: 'Фони залишаються темними, щоб текст легко читався: цей відображається як {hex}.'
+  pal_hi_hint: Підсвічування перемикачів та заголовки при сильному кольорі
+  pal_trim: Контур
+  pal_trim_hint: Оздоблення перемикачів та лінії й межі сторінки
+  pal_bg_dark: 'Фони залишаються темними для кращого читання тексту: цей відображається як {hex}.'
   pal_card_dark: 'Картки також залишаються темними: ця відображається як {hex}.'
   pal_tones: Порядок тонів
-  pal_tones_note: 'Який колір де розміщується у заливці перемикачів. У подарунках: 1 — це коробка, 2 — бант, 3 — стрічка. Градієнт іде від 2 зверху до 1 знизу.'
+  pal_tones_note: 'Який колір де використовується у заливці перемикачів. Для «Подарунків»: 1 — коробка, 2 — бант, 3 — стрічка. Градієнт йде від 2 зверху до 1 знизу.'
   pal_slot_1: Коробка
   pal_slot_2: Бант
   pal_slot_3: Стрічка
-  pal_swap: Поміняти {a} і {b}
+  pal_swap: Поміняти {a} та {b}
   pal_gradient: Градієнт
   pal_save: Зберегти палітру
   pal_cancel: Скасувати
   pal_delete: Видалити
   pal_delete_confirm: Видалити назавжди?
-  theme_default: Plague
-  theme_sanctuary: Sanctuary
-  theme_miasma: Miasma
-  theme_frost: Frost
-  theme_holly: Holly
-  theme_candy: Candy Cane
-  theme_champagne: Champagne
-  theme_midnight: Midnight
-  theme_silver: Silver
-  theme_halloween: Pumpkin
-  theme_toxic: Toxic
-  theme_void: Void
-  theme_lunar: Red & Gold
-  theme_jade: Jade
-  theme_lantern: Lantern
-  theme_easter: Dawn Meadow
-  theme_spring: Spring
-  theme_blossom: Blossom
+  theme_default: Чума
+  theme_sanctuary: Сховище
+  theme_miasma: Міазма
+  theme_frost: Мороз
+  theme_holly: Падуб
+  theme_candy: Льодяник
+  theme_champagne: Шампанське
+  theme_midnight: Опівніч
+  theme_silver: Срібло
+  theme_halloween: Гарбуз
+  theme_toxic: Токсичність
+  theme_void: Порожнеча
+  theme_lunar: Червоний та Золотий
+  theme_jade: Нефрит
+  theme_lantern: Ліхтар
+  theme_easter: Світанок на лузі
+  theme_spring: Весна
+  theme_blossom: Цвітіння
   default: Стандартно
   reset: Стандартно
   saved: Збережено на цьому пристрої.
-  not_saved: Браузер не дозволив сайту зберегти налаштування.
+  not_saved: Браузер не дозволив сайту це зберегти.
   fx_still: Статично
   fx_bubbles: Бульбашки
-  fx_heartbeat: Пульс
+  fx_heartbeat: Серцебиття
   fx_settle: Осідання
-  fx_filament: Нитка розжарювання ліхтаря
-  fx_arc: Електрична дуга
+  fx_filament: Нитка розжарювання
+  fx_arc: Жива дуга
   fx_waves: Хвилі
   fx_tide: Приплив
   fx_calm: Спокійна поверхня
-  fx_ripple: Брижі
+  fx_ripple: Брижі на воді
   fx_deep: Глибока вода
   fx_caustic: Каустика
   fx_sweep: Світловий промінь
-  fx_seasonal: Сезонний
-  fx_flame_flow: Вогонь під тиском
-  fx_smoke_flow: Дим під тиском
+  fx_seasonal: Сезонно
+  fx_flame_flow: Стиснений вогонь
+  fx_smoke_flow: Стиснений дим
   fx_ember_swirl: Вихор іскор
   fx_flurry: Легкий снігопад
-  fx_blizzard: Хуртовина
-  fx_crystal: Кристал льоду
+  fx_blizzard: Завірюха
+  fx_crystal: Морозний кристал
   fx_drift: Сніговий замет
-  fx_radar: Радар
+  fx_radar: Сигнал радара
   fx_spores: Спори чуми
-  fx_static: Радіопоміхи
-  fx_molten: Розплавлений метал
+  fx_static: Радіоперешкоди
+  fx_molten: Розплав
   fx_ashfall: Попіл
-  group_fire: Вогонь і дим
-  group_tactical: Тактика та Чума
-  group_energy: Енергія та Пульс
+  group_fire: Вогонь та дим
+  group_tactical: Тактика та чума
+  group_energy: Енергія та імпульс
   group_snow: Сніг та зима
-  group_water: Основи та Вода
-  paint_seasonal: Сезонний
-  paint_custom: Власний
+  group_water: Основи та вода
+  paint_seasonal: Сезонно
+  paint_custom: Користувацька
   paint_custom_none: 'Ви ще не створили палітру: створіть її, щоб розфарбувати перемикачі.'
-  paint_match: Відповідність сторінці
+  paint_match: Відповідно до сторінки
   paint_plague: Чума
   paint_sanctuary: Сховище
-  paint_miasma: Міазми
+  paint_miasma: Міазма
   paint_switch_only: Тільки перемикачі
-  seasonal_none: Зараз немає активного сезону. До наступного, «Сезонний» відображає стандартний вигляд.
+  seasonal_none: Зараз немає активного сезону. До наступного сезону відображається звичайний вигляд.
   fx_presents: Подарунки
-  fx_xmas_crystal: Кристал льоду
+  fx_xmas_crystal: Морозний кристал
   fx_xmas_flurry: Легкий снігопад
   fx_fairy_lights: Гірлянди
   fx_snowdrift: Сніговий замет
@@ -1730,12 +1736,12 @@ user_dashboard:
   fx_glitter: Блискітки
   fx_streamers: Серпантин
   fx_stars: Зірки
-  fx_candy: Льодяники
-  fx_fireworks: Феєрверк
+  fx_candy: Смугастий льодяник
+  fx_fireworks: Феєрверки
   fx_bats: Кажани
   fx_pumpkins: Гарбузи
-  fx_webs: Павутиння
-  fx_lanterns: Ліхтарики
+  fx_webs: Павутина
+  fx_lanterns: Ліхтарі
   fx_hanging_lanterns: Підвісні ліхтарі
   fx_firecrackers: Петарди
   fx_red_envelopes: Червоні конверти
@@ -1751,33 +1757,33 @@ user_dashboard:
   paint_season_halloween: Гарбузова ніч
   paint_season_lunar: Червоний та Золотий
   paint_season_jade: Нефрит
-  paint_season_easter: Світанковий луг
+  paint_season_easter: Світанок на лузі
   paint_season_spring: Весна
   paint_season_blossom: Цвітіння
   paint_grad: Градієнт
-  paint_light: Світло теми
-  paint_dark: Темрява теми
+  paint_light: Світла тема
+  paint_dark: Темна тема
   paint_white: Білий
-  paint_blue: Дугово-синій
+  paint_blue: Синя дуга
   paint_blood: Криваво-червоний
-  paint_ember: Помаранчевий іскристий
+  paint_ember: Вугільно-помаранчевий
   paint_smoke: Попіл та дим
-  paint_frost_blue: Крижано-синій
+  paint_frost_blue: Морозно-синій
   paint_silver: Крижане срібло
   paint_toxic: Токсичний
-  paint_lantern: Золотий ліхтар
+  paint_lantern: Ліхтарне золото
   paint_phosphor: Фосфор
-  paint_void: Космічний фіолетовий
+  paint_void: Фіолетова порожнеча
   element_label: Елемент
   el_switch: Перемикачі
-  el_toggle: Тумблери панелі інструментів
+  el_toggle: Тумблери панелі
   el_primary: Основні кнопки
   el_nav: Нижня навігація
-  el_pill: Елемент акаунта
+  el_pill: Елемент профілю
   save: Зберегти
-  unsaved: Незбережені зміни
+  unsaved: Не збережені зміни
   update_default: Оновити стандарт
-  updating_default: Оновлення стандарту…
+  updating_default: Оновлення стандарту...
   default_updated: Стандарт сайту оновлено.
   default_update_failed: Не вдалося оновити стандарт сайту.
 migration:
