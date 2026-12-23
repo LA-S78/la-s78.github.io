@@ -133,6 +133,45 @@ async function resave(raw, sticker) {
 }
 
 const keyOf = (p, key) => `${p}new:${key}`;
+
+// A request's place on the list and its details, in one step (2026-12-23). They were two
+// requests: when the second failed, the key stayed on the list with nothing behind it, shown
+// nowhere and "taken" for good. A key left like that from before is taken over here.
+// KEYS: the list, the request. ARGV: key, meta, pid. 1: taken now; 0: someone else's.
+const TAKE_SCRIPT = `
+if redis.call('SADD', KEYS[1], ARGV[1]) == 0 and redis.call('HEXISTS', KEYS[2], 'meta') == 1 then
+  return 0
+end
+redis.call('DEL', KEYS[2])
+redis.call('HSET', KEYS[2], 'meta', ARGV[2], 'pid', ARGV[3])
+return 1`;
+async function take(p, meta, pid, env) {
+  const [took] = await store(
+    [['EVAL', TAKE_SCRIPT, 2, `${p}new`, keyOf(p, meta.key), meta.key, JSON.stringify(meta), pid]],
+    { env },
+  );
+  return Number(took) === 1;
+}
+
+// A request's details changed only if they're still what was read (two Stewards acting at
+// once: the second wrote over the first's change, or wrote a rejected request back).
+// KEYS: the request, uids. ARGV: meta as read, new meta, the sticker's id,
+// pid ('' = as kept; '-' = none), 'approve' | 'update', whether uids follows ('1').
+// 1: saved; 0: changed meanwhile (read again); -1: it has no picture.
+const SAVE_SCRIPT = `
+if redis.call('HGET', KEYS[1], 'meta') ~= ARGV[1] then return 0 end
+if ARGV[5] == 'approve' and redis.call('HEXISTS', KEYS[1], 'sticker') == 0 then return -1 end
+redis.call('HSET', KEYS[1], 'meta', ARGV[2])
+if ARGV[5] == 'update' then
+  redis.call('HSET', KEYS[1], 'pid', ARGV[4] == '-' and '' or ARGV[4])
+end
+if ARGV[6] == '1' then
+  local pid = redis.call('HGET', KEYS[1], 'pid')
+  if pid and pid ~= '' then redis.call('HSET', KEYS[2], ARGV[3], pid)
+  elseif ARGV[5] == 'update' then redis.call('HDEL', KEYS[2], ARGV[3]) end
+end
+return 1`;
+const TRIES = 4;
 /** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id> / altedit-<id>. */
 export const KEY_RE = /^(?:(?:edit|undo|alt|altedit)-)?[a-z0-9]{2,24}$/;
 const inGame = (id) => STICKERS.find((s) => s.id === id) || null;
@@ -153,9 +192,7 @@ async function queue(meta, fields, env) {
       /* unreadable: ignored */
     }
   }
-  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
-  if (Number(added) !== 1) return { error: 'taken' };
-  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
+  if (!(await take(p, meta, '', env))) return { error: 'taken' };
   // One picture a request: the store takes about 1 MB a request
   for (const [field, value] of fields)
     await store([['HSET', keyOf(p, meta.key), field, value]], { env });
@@ -217,10 +254,8 @@ async function submitAlt(body, { by, now, env }) {
     size: [pics.width, pics.height],
   };
   const p = lanternPrefix(env);
-  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
-  if (Number(added) !== 1) return { error: 'taken' };
+  if (!(await take(p, meta, '', env))) return { error: 'taken' };
   // One picture a request: the store takes about 1 MB a request
-  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
   await store([['HSET', keyOf(p, meta.key), 'raw', pics.rawOut.toString('base64')]], { env });
   await store([['HSET', keyOf(p, meta.key), 'sticker', pics.stickerOut.toString('base64')]], {
     env,
@@ -260,10 +295,8 @@ async function submitAltEdit(body, { by, now, env }) {
     ...(pics.rawOut ? { newRaw: true } : {}),
   };
   const p = lanternPrefix(env);
-  const [added] = await store([['SADD', `${p}new`, meta.key]], { env });
-  if (Number(added) !== 1) return { error: 'taken' };
+  if (!(await take(p, meta, '', env))) return { error: 'taken' };
   // One picture a request: the store takes about 1 MB a request
-  await store([['HSET', keyOf(p, meta.key), 'meta', JSON.stringify(meta), 'pid', '']], { env });
   if (pics.rawOut)
     await store([['HSET', keyOf(p, meta.key), 'raw', pics.rawOut.toString('base64')]], { env });
   await store([['HSET', keyOf(p, meta.key), 'sticker', pics.stickerOut.toString('base64')]], {
@@ -309,8 +342,6 @@ export async function submitSticker(body, { by, now = Date.now(), env = process.
   }
   if (!pics.alpha) return { error: 'opaque' };
   const p = lanternPrefix(env);
-  const [added] = await store([['SADD', `${p}new`, meta.id]], { env });
-  if (Number(added) !== 1) return { error: 'taken' };
   const full = {
     ...meta,
     key: meta.id,
@@ -319,8 +350,8 @@ export async function submitSticker(body, { by, now = Date.now(), env = process.
     status: 'waiting',
     size: [pics.width, pics.height],
   };
+  if (!(await take(p, full, pid, env))) return { error: 'taken' };
   // One picture a request: the store takes about 1 MB a request
-  await store([['HSET', keyOf(p, meta.id), 'meta', JSON.stringify(full), 'pid', pid]], { env });
   await store([['HSET', keyOf(p, meta.id), 'raw', pics.rawOut.toString('base64')]], { env });
   await store([['HSET', keyOf(p, meta.id), 'sticker', pics.stickerOut.toString('base64')]], {
     env,
@@ -380,24 +411,42 @@ export async function newPicture(id, which, { env = process.env } = {}) {
  * into `uids` so the rarity job follows them from the start) or rejects it (gone).
  */
 export async function reviewSticker(id, approve, { by, now = Date.now(), env = process.env } = {}) {
+  if (!KEY_RE.test(String(id))) return { error: 'gone' };
   const p = lanternPrefix(env);
-  const [metaJson, pid] = (await store([['HMGET', keyOf(p, id), 'meta', 'pid']], { env }))[0] || [];
-  if (!metaJson) return { error: 'gone' };
-  if (!approve) return removeSticker(id, { env });
-  const meta = {
-    ...JSON.parse(metaJson),
-    status: 'approved',
-    approvedBy: clean(by, 40),
-    approvedAt: now,
-  };
-  await store(
-    [
-      ['HSET', keyOf(p, id), 'meta', JSON.stringify(meta)],
-      ...(pid ? [['HSET', `${p}uids`, id, pid]] : []),
-    ],
-    { env },
-  );
-  return { id, status: 'approved' };
+  for (let i = 0; i < TRIES; i++) {
+    const [metaJson] = (await store([['HMGET', keyOf(p, id), 'meta']], { env }))[0] || [];
+    if (!metaJson) return { error: 'gone' };
+    if (!approve) return removeSticker(id, { env });
+    const meta = {
+      ...JSON.parse(metaJson),
+      status: 'approved',
+      approvedBy: clean(by, 40),
+      approvedAt: now,
+    };
+    const [saved] = await store(
+      [
+        [
+          'EVAL',
+          SAVE_SCRIPT,
+          2,
+          keyOf(p, id),
+          `${p}uids`,
+          metaJson,
+          JSON.stringify(meta),
+          id,
+          '',
+          // (an undo has no picture of its own: the sticker's kept original comes back)
+          meta.mode === 'undo' ? 'approve-undo' : 'approve',
+          '1',
+        ],
+      ],
+      { env },
+    );
+    // (its pictures never arrived: not something the update could add)
+    if (Number(saved) === -1) return { error: 'picture' };
+    if (Number(saved) === 1) return { id, status: 'approved' };
+  }
+  return { error: 'gone' };
 }
 
 /**
@@ -409,37 +458,50 @@ export async function reviewSticker(id, approve, { by, now = Date.now(), env = p
 export async function updateMeta(key, body, { by, now = Date.now(), env = process.env } = {}) {
   if (!/^[a-z0-9]{2,24}$/.test(String(key))) return { error: 'gone' };
   const p = lanternPrefix(env);
-  const [metaJson, kept] =
-    (await store([['HMGET', keyOf(p, key), 'meta', 'pid']], { env }))[0] || [];
-  if (!metaJson) return { error: 'gone' };
-  const old = JSON.parse(metaJson);
-  if (old.mode || inGame(key)) return { error: 'gone' };
-  const { meta, pid, error } = checkMeta({ ...body, id: key }, { hasPid: Boolean(kept) });
-  if (error) return { error };
-  const keep = ['key', 'by', 'at', 'status', 'size', 'approvedBy', 'approvedAt'];
-  const full = {
-    ...meta,
-    ...Object.fromEntries(keep.filter((k) => k in old).map((k) => [k, old[k]])),
-  };
-  full.changedBy = clean(by, 40);
-  full.changedAt = now;
-  const newPid = pid || kept || '';
-  // A player's details without an ID kept don't keep one; odds & ends never do
-  const savePid = meta.kind === 'extra' ? '' : newPid;
-  await store(
-    [
-      ['HSET', keyOf(p, key), 'meta', JSON.stringify(full), 'pid', savePid],
-      ...(full.status === 'approved'
-        ? [savePid ? ['HSET', `${p}uids`, key, savePid] : ['HDEL', `${p}uids`, key]]
-        : []),
-    ],
-    { env },
-  );
-  return { id: key };
+  for (let i = 0; i < TRIES; i++) {
+    const [metaJson, kept] =
+      (await store([['HMGET', keyOf(p, key), 'meta', 'pid']], { env }))[0] || [];
+    if (!metaJson) return { error: 'gone' };
+    const old = JSON.parse(metaJson);
+    if (old.mode || inGame(key)) return { error: 'gone' };
+    const { meta, pid, error } = checkMeta({ ...body, id: key }, { hasPid: Boolean(kept) });
+    if (error) return { error };
+    const keep = ['key', 'by', 'at', 'status', 'size', 'approvedBy', 'approvedAt'];
+    const full = {
+      ...meta,
+      ...Object.fromEntries(keep.filter((k) => k in old).map((k) => [k, old[k]])),
+    };
+    full.changedBy = clean(by, 40);
+    full.changedAt = now;
+    const newPid = pid || kept || '';
+    // A player's details without an ID kept don't keep one; odds & ends never do
+    const savePid = meta.kind === 'extra' ? '' : newPid;
+    const [saved] = await store(
+      [
+        [
+          'EVAL',
+          SAVE_SCRIPT,
+          2,
+          keyOf(p, key),
+          `${p}uids`,
+          metaJson,
+          JSON.stringify(full),
+          key,
+          savePid || '-',
+          'update',
+          full.status === 'approved' ? '1' : '0',
+        ],
+      ],
+      { env },
+    );
+    if (Number(saved) === 1) return { id: key };
+  }
+  return { error: 'gone' };
 }
 
 /** Takes one off the list; a player's ID written for a sticker never added is taken back. */
 export async function removeSticker(id, { env = process.env } = {}) {
+  if (!KEY_RE.test(String(id))) return { error: 'gone' };
   const p = lanternPrefix(env);
   // (An edit's or undo's key isn't a sticker's: no player ID to take back)
   const keep = inGame(id) || id.includes('-');
