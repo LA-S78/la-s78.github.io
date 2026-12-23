@@ -208,4 +208,6 @@ export const STICKERS = [
   // Added 2026-12-23 from Steward Tools' New stickers
   { id: 'eilara', name: 'Eilara', player: 'Eilara', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
   { id: 'penguin', name: 'Penguin', player: 'NotAPenguin', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Sent by the owner, 2026-12-23
+  { id: 'nicole', name: 'Nicole', extra: true, rarity: 'rare', image: true },
 ];
