@@ -22,7 +22,6 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
  * file doesn't exist yet. Every save goes through updateGist, so an approval and another
  * save at the same moment (a nomination, another approval) don't wipe each other out.
  */
-import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
 import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
 import { SEASON2_SQUARE, plainTag } from './_map_seasons.js';
@@ -30,6 +29,7 @@ import s1Cities from './_cities_data.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
 import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
 import { DONE_FILE, withoutDone } from './_daily_done.js';
+import { applyStandings, legacyChanges } from './_standings_proposal.js';
 
 const jsonResult = (status, json) => ({ status, json });
 
@@ -48,6 +48,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
     changes,
     alliances: newAlliances,
     blacklist: newBlacklist,
+    standings,
     diff,
     submittedBy,
     snapshotUrl,
@@ -151,11 +152,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
       // 3. ALLIANCE & NAP STANDINGS PROPOSAL ACCEPTANCE
       // ======================================================================
       case 'alliance': {
-        if (!newAlliances || typeof newAlliances !== 'object') {
+        const hasList = newAlliances && typeof newAlliances === 'object';
+        if (!Array.isArray(standings) && !hasList) {
           return jsonResult(400, { error: 'Invalid alliance data provided' });
         }
 
         const revision = Date.now().toString(36);
+        let conflict = null;
         await updateGist((gist) => {
           const currentState = gistJson(gist, 'map-state.json', {
             alliances: {},
@@ -164,49 +167,26 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           });
 
           const previousAlliances = currentState.alliances || {};
-          const mergedAlliances = {};
-          // A planner draft made before a rename (step 7): each alliance it knew carries its
-          // ID, so it is saved under the alliance's tag now, with its links followed too
+          // A proposal drafted before a rename (step 7): an alliance it names by its old tag
+          // (or carries the ID of) is the one with that ID now
           const register = readRegister(gist);
-          const nowTag = (tag, data) =>
-            (data?.id && currentTagOfId(register, data.id)) || currentTagFor(register, tag.trim());
+          const nowTag = (tag, id) =>
+            (id && currentTagOfId(register, id)) || currentTagFor(register, String(tag).trim());
 
-          // Preserve exact tag casing (RÂVN, RâvN, râvn remain distinct keys)
-          Object.entries(newAlliances).forEach(([tag, rawData]) => {
-            const updatedData = {
-              ...rawData,
-              ...(rawData?.parent_tag
-                ? { parent_tag: currentTagFor(register, rawData.parent_tag) }
-                : {}),
-              ...(Array.isArray(rawData?.academies)
-                ? { academies: rawData.academies.map((t) => currentTagFor(register, t)) }
-                : {}),
-            };
-            const cleanTag = nowTag(tag, rawData);
-            if (!cleanTag) return;
-
-            const existing = previousAlliances[cleanTag] || {};
-            const incomingColor = updatedData.color;
-            const resolvedColor =
-              incomingColor && incomingColor !== '#b8975a'
-                ? incomingColor
-                : existing.color && existing.color !== '#b8975a'
-                  ? existing.color
-                  : DEFAULT_FALLBACK_COLORS[cleanTag] || incomingColor || existing.color;
-
-            mergedAlliances[cleanTag] = {
-              ...existing,
-              ...updatedData,
-              tag: cleanTag,
-              color: resolvedColor,
-              // Strictly preserve private Discord server bindings
-              guild_id: existing.guild_id || updatedData.guild_id,
-              alert_channel_id: existing.alert_channel_id || updatedData.alert_channel_id,
-              alert_role_id: existing.alert_role_id || updatedData.alert_role_id,
-              officer_channel_id: existing.officer_channel_id || updatedData.officer_channel_id,
-              delegated_roles: existing.delegated_roles || updatedData.delegated_roles,
-            };
-          });
+          // Its changes, applied to the list as it is now (api/_standings_proposal.js): only a
+          // rank, a parent, NAP protection, a colour, a new alliance or a removal. Every other
+          // part of an alliance's record (its Discord server, roles, channels) stays as it is,
+          // and an alliance the proposal never knew of is kept. A proposal sent before
+          // 2026-12-23 carries the whole list: read as the same kinds of change, no removals.
+          const changes = Array.isArray(standings)
+            ? standings
+            : legacyChanges(previousAlliances, newAlliances);
+          const applied = applyStandings(previousAlliances, changes, nowTag);
+          if (applied.conflict) {
+            conflict = applied.conflict;
+            return {}; // nothing is saved
+          }
+          const mergedAlliances = applied.alliances;
 
           currentState.alliances = mergedAlliances;
 
@@ -224,6 +204,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             description: `Alliances & NAP updated by ${submittedBy || 'Admin'} at ${new Date().toISOString()}`,
           };
         });
+
+        if (conflict) {
+          const [a, b, rank] = conflict;
+          return jsonResult(409, {
+            error: `The standings changed after this proposal was drafted: [${a}] and [${b}] would both hold rank #${rank}. Reject it and ask for a new one.`,
+          });
+        }
 
         return jsonResult(200, {
           success: true,

@@ -128,6 +128,8 @@ export async function handleProposalButton(ctx) {
     if (proposalType === 'rewards') {
       acceptPayload.distribution = parsedData;
     } else if (proposalType === 'alliance') {
+      // (`changes`: since 2026-12-23; a proposal sent before then has the whole list)
+      acceptPayload.standings = Array.isArray(parsedData.changes) ? parsedData.changes : null;
       acceptPayload.alliances = parsedData.alliances;
       acceptPayload.blacklist = parsedData.blacklist; // only in proposals sent before the split
     } else if (proposalType === 'blacklist') {

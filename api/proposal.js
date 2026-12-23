@@ -27,6 +27,7 @@ import s2Squares from './_cities_s2_data.js';
 import { SEASON2_SQUARE, proposalSeason } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { withUsage } from './_usage.js';
+import { BLUEPRINT_VERSION, changeLines, proposalChanges } from './_standings_proposal.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -569,36 +570,37 @@ export async function dispatchProposal(payload, botToken, submitter) {
       // 3. ALLIANCE & NAP STANDINGS PROPOSAL
       // ======================================================================
       case 'alliance': {
-        const { notes, alliances, blacklist, diff } = payload;
+        const { notes, alliances } = payload;
 
         if (!alliances || typeof alliances !== 'object') {
           return result(400, { error: 'Invalid alliance payload.' });
         }
 
-        let shiftSummary = '*No explicit shifts reported.*';
-        if (Array.isArray(diff) && diff.length > 0) {
-          shiftSummary = diff
-            .slice(0, 15)
-            .map((d) => {
-              if (d.type === 'rank') return `• **[${d.tag}]**: Rank \`#${d.from}\` ➔ \`#${d.to}\``;
-              if (d.type === 'academy') return `• **[${d.tag}]**: Academy of **[${d.parent}]**`;
-              if (d.type === 'blacklist')
-                return `• ⚠️ **Blacklist**: \`${d.action.toUpperCase()}\` [${d.target}] (${d.category})`;
-              return `• **[${d.tag || 'Unknown'}]**: Modified`;
-            })
-            .join('\n');
-
-          if (diff.length > 15) {
-            shiftSummary += `\n*...and ${diff.length - 15} more changes*`;
-          }
+        // The proposal is its changes, each checked, and nothing else from the list sent
+        // (api/_standings_proposal.js): the lines below are exactly what approval saves.
+        // (Blacklist changes have their own proposal type, 'blacklist'.)
+        const checked = proposalChanges(payload);
+        if (checked.error) {
+          return result(400, {
+            error:
+              checked.error === 'none'
+                ? 'No standings changes to propose.'
+                : 'Invalid standings changes. Reload the page and try again.',
+          });
+        }
+        const lines = changeLines(checked.changes);
+        let shiftSummary = '';
+        let shown = 0;
+        for (const line of lines) {
+          if (shown >= 15 || shiftSummary.length + line.length > 940) break;
+          shiftSummary += `${shown ? '\n' : ''}${line}`;
+          shown++;
+        }
+        if (lines.length > shown) {
+          shiftSummary += `\n*...and ${lines.length - shown} more changes (all in the attached file)*`;
         }
 
         const totalAlliances = Object.keys(alliances).length;
-        // Blacklist changes have their own proposal type now ('blacklist'); older pages may
-        // still send the whole blacklist with the standings.
-        const totalBlacklist = blacklist
-          ? ` | ${(blacklist.players?.length || 0) + (blacklist.alliances?.length || 0)} Blacklisted`
-          : '';
 
         const embed = {
           title: '👑 NAP Roster & Alliance Standings Proposal',
@@ -609,7 +611,7 @@ export async function dispatchProposal(payload, botToken, submitter) {
             { name: '⏱️ Submitted', value: `<t:${nowUnix}:R>`, inline: true },
             {
               name: '📊 Total Registered',
-              value: `\`${totalAlliances} Alliances${totalBlacklist}\``,
+              value: `\`${totalAlliances} Alliances\``,
               inline: false,
             },
             {
@@ -648,9 +650,8 @@ export async function dispatchProposal(payload, botToken, submitter) {
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify({ embeds: [markTest(embed)], components }));
 
-        // Only include a blacklist if one was sent: an empty one would wipe the live blacklist
-        // when the standings are approved.
-        const blueprintData = { alliances, ...(blacklist ? { blacklist } : {}) };
+        // The file holds the checked changes only, never the list as sent
+        const blueprintData = { v: BLUEPRINT_VERSION, changes: checked.changes };
         const jsonBlob = new Blob([JSON.stringify(blueprintData)], {
           type: 'application/octet-stream',
         });
