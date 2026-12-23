@@ -73,7 +73,15 @@
       const sent = localStorage.getItem('auth-state');
       localStorage.removeItem('auth-state');
       if (!sent || urlParams.get('state') !== sent) {
-        window.renderIdentityPill?.({ error: true });
+        // (e.g. started in an app's own browser and finished in this one: starting it again
+        // here works. Whoever was signed in here stays so.)
+        applyAuthUIState(
+          localStorage.getItem('auth-role') || 'public',
+          localStorage.getItem('auth-username'),
+          localStorage.getItem('auth-avatar'),
+          localStorage.getItem('auth-alliance'),
+        );
+        if (!localStorage.getItem('auth-session')) window.renderIdentityPill?.({ error: true });
         returnAfterLogin();
         return;
       }

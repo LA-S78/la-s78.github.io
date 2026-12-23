@@ -54,7 +54,15 @@ export function memberSettings(env = process.env) {
  */
 export async function resolveMember(
   discordUserId,
-  { username = '', avatar = null, settings = memberSettings(), fetchImpl = fetch } = {},
+  {
+    username = '',
+    avatar = null,
+    settings = memberSettings(),
+    fetchImpl = fetch,
+    // The daily re-check (api/_session_fresh.js): an unread Gist is a failed check, not an
+    // answer without the alliance's ID. Sign-in carries on with what it has, as before.
+    needGist = false,
+  } = {},
 ) {
   const DISCORD_BOT_TOKEN = settings.botToken;
   const GUILD_ID = settings.guildId;
@@ -113,6 +121,7 @@ export async function resolveMember(
         gist = await readGist({ timeoutMs: 2500 });
       } catch (err) {
         console.warn('Alliance list unavailable:', err.message);
+        if (needGist) throw err;
       }
     }
     return gist;

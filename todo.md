@@ -134,6 +134,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
 
 _From a measured audit of every page, all three themes, phone and desktop (November 2026)._
 
+- [ ] **Text size setting (for low vision).** Normal / Large / Larger beside the theme options, scaling the site's own text. Pinch-zoom stays off (a zoomed-in map or control can leave no way back out). Preview first.
 - [x] **Lighter pages** — a first visit downloaded ~5 MB, mostly a background picture fetched twice (WebP and a 4.4 MB PNG fallback). WebP only now, a 48px tab icon instead of the 452 KB app icon, and right-sized lantern, link-preview banner and 404 picture: ~0.7 MB.
 - [x] **Keyboard focus & readability** — a clear ring in the theme's colour shows where the keyboard is (Tab); small accent-coloured text (links, table headings, labels, badges) uses a slightly paler accent that reads clearly in every theme; red text uses the lighter red; footer labels 11 → 12px.
 - [x] **Section tabs follow the page** — the tabs under the header (Server Rules / Rotation / Rewards, guide sections) now always light the section being read: scrolling back up, a short last section, and a tapped tab no longer flicker through the sections in between.

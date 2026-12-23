@@ -14,11 +14,13 @@
 // changes for the person, nobody signs in again, and what the page shows of their rank is
 // as it was (Refresh Access, or signing in again, updates that).
 //
-// A check that takes something away (a lower rank, another or no alliance, a game role gone)
-// is kept for 10 minutes only, then asked again: Discord not answering one of its requests
-// reads as "not an officer" or "no roles", and that mustn't stick for a day. When Discord
-// can't be asked at all, the pass stands as it is (tried again in 5 minutes): an outage
-// doesn't lock everyone out.
+// A check that takes something away from the pass in hand (a lower rank, another or no
+// alliance, a game role gone) counts for 10 minutes only, then is asked again: Discord not
+// answering one of its requests reads as "not an officer" or "no roles", and that mustn't
+// stick for a day. Judged per pass, each time (someone's phone and laptop can hold different
+// passes: what takes nothing from one may take a rank from the other). When Discord or the
+// Gist can't be asked at all, the pass stands as it is (tried again in 5 minutes): an outage
+// doesn't lock everyone out, nor sign anyone out.
 import { resolveMember } from './_member.js';
 import { store } from './_map_session.js';
 
@@ -27,9 +29,13 @@ const DOWN_MS = 10 * 60 * 1000;
 const FAILED_MS = 5 * 60 * 1000;
 const MEMO_MAX = 2000;
 
-const memo = new Map(); // key → { until, who } (who: null = couldn't be checked)
+const memo = new Map(); // key → { until, at, who } (who: null = couldn't be checked)
+const flying = new Map(); // key → a look-up under way (one at a time per person)
 /** Forgets what this server remembers (tests). */
-export const forgetFresh = () => memo.clear();
+export const forgetFresh = () => {
+  memo.clear();
+  flying.clear();
+};
 
 function keyFor(uid, env) {
   const where =
@@ -49,6 +55,10 @@ function takesAway(session, who) {
   const now = new Set((who.wr || []).map(String));
   return (session.wr || []).some((r) => !now.has(String(r)));
 }
+
+/** Is this kept answer still good for this pass? */
+const good = (rec, session, now) =>
+  rec.until > now && (!rec.who || !takesAway(session, rec.who) || now - (rec.at || 0) < DOWN_MS);
 
 function apply(session, who) {
   if (!who) return session;
@@ -75,7 +85,7 @@ export async function freshSession(
   if (!session?.uid || !session.iat || now - session.iat < CHECK_MS) return session;
   const key = keyFor(session.uid, env);
   const held = memo.get(key);
-  if (held && held.until > now) return apply(session, held.who);
+  if (held && good(held, session, now)) return apply(session, held.who);
 
   const keep = (rec) => {
     if (memo.size >= MEMO_MAX) memo.clear();
@@ -86,7 +96,7 @@ export async function freshSession(
   try {
     const [raw] = await store([['GET', key]], { env });
     const rec = raw ? JSON.parse(raw) : null;
-    if (rec?.who && rec.until > now) {
+    if (rec?.who && good(rec, session, now)) {
       keep(rec);
       return apply(session, rec.who);
     }
@@ -94,35 +104,49 @@ export async function freshSession(
     canStore = false; // no store: this server's memory alone
   }
 
+  // One look-up at a time per person: a page's first requests arrive together (and one may
+  // have finished while this one read the store)
+  const since = memo.get(key);
+  if (since?.who && good(since, session, now)) return apply(session, since.who);
+  let look = flying.get(key);
+  if (!look) {
+    look = resolve(String(session.uid), { username: session.name || '', needGist: true }).then(
+      (found) => {
+        const pass = found?.pass;
+        return pass
+          ? {
+              role: pass.role,
+              alliance: pass.alliance,
+              ...(pass.allianceId ? { allianceId: pass.allianceId } : {}),
+              ...(pass.wr?.length ? { wr: pass.wr } : {}),
+            }
+          : { role: 'public', alliance: '' };
+      },
+    );
+    flying.set(key, look);
+    look.then(
+      () => flying.delete(key),
+      () => flying.delete(key),
+    );
+  }
   let who;
   try {
-    const found = await resolve(String(session.uid), { username: session.name || '' });
-    const pass = found?.pass;
-    who = pass
-      ? {
-          role: pass.role,
-          alliance: pass.alliance,
-          ...(pass.allianceId ? { allianceId: pass.allianceId } : {}),
-          ...(pass.wr?.length ? { wr: pass.wr } : {}),
-        }
-      : { role: 'public', alliance: '' };
+    who = await look;
   } catch (err) {
     console.warn('Login pass not checked again:', err.message);
     keep({ until: now + FAILED_MS, who: null });
     return session;
   }
-  const down = takesAway(session, who);
-  if (down)
+  if (takesAway(session, who))
     console.warn(
       `Login pass: less than it says for ${session.uid} (${session.role} → ${who.role})`,
     );
-  const rec = { until: now + (down ? DOWN_MS : CHECK_MS), who };
+  const rec = { until: now + CHECK_MS, at: now, who };
   keep(rec);
   if (canStore) {
-    const seconds = Math.ceil((rec.until - now) / 1000);
-    await store([['SET', key, JSON.stringify(rec), 'EX', String(seconds)]], { env }).catch(
-      () => {},
-    );
+    await store([['SET', key, JSON.stringify(rec), 'EX', String(CHECK_MS / 1000)]], {
+      env,
+    }).catch(() => {});
   }
   return apply(session, who);
 }

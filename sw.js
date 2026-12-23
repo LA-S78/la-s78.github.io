@@ -400,7 +400,7 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 // 5c. Phone alerts (api/_lantern_alerts.js): a message from the push service, shown as a
-//     notification (tag ln-alert: it replaces the page's own, js/lantern.js). Not while the
+//     notification (tag ln-<kind>, one a kind; the page closes them when opened, js/lantern.js). Not while the
 //     game's page is open and in front, where the news shows anyway; except on iPhone and iPad,
 //     where every message must show one.
 self.addEventListener('push', (event) => {
