@@ -26,7 +26,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, '_site/images/lanter
 const api = (f) => import(path.join(ROOT, 'api', f));
 
 const { STICKERS } = await api('_lantern_stickers.js');
-const { ACHIEVEMENTS, THEMES, postPicture } = await api('_lantern.js');
+const { ACHIEVEMENTS, THEMES, brazierPicture, postPicture } = await api('_lantern.js');
 const { LOOKS, lookPicture } = await api('_lantern_looks.js');
 const { FLAME_IDS } = await api('_lantern_flames.js');
 const B = await api('_lantern_book.js');
@@ -42,6 +42,8 @@ let made = 0;
 let bytes = 0;
 /** Saves a prepared part at its served path (/images/lantern/prep/…). */
 const save = (served, data) => {
+  // (a part the servers would refuse to fetch is no use to them)
+  if (!B.isPicture(served)) throw new Error(`a server would not fetch ${served}`);
   const file = path.join(OUT, served.replace(`${B.PREP}/`, ''));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, data);
@@ -73,10 +75,23 @@ for (const pic of pictures) {
 
 // The book and every cover in every flame; the card without and with every frame
 const flames = ['', ...FLAME_IDS];
+// The fire itself: every flame's brazier and message picture, in every theme and state
+for (const flame of flames)
+  for (const theme of THEMES)
+    for (const state of ['roaring', 'steady', 'smoldering', 'cold'])
+      for (const p of [brazierPicture(theme, state, flame), postPicture(theme, state, flame)])
+        if (!local(p)) throw new Error(`missing picture: ${p}`);
 const looks = (kind) =>
   [...new Set(LOOKS[kind].flatMap((x) => flames.map((f) => lookPicture(kind, x.id, f))))].filter(
-    (p) => p && local(p),
+    Boolean,
   );
+// Every frame and cover a player can wear, in every flame: there, and a path the servers
+// accept (2026-12-23: the black mixes' covers were refused for their hyphen and the album was
+// drawn with no book; this stops the build instead)
+for (const p of [...looks('cover'), ...looks('frame')]) {
+  if (!local(p)) throw new Error(`missing picture: ${p}`);
+  if (!B.isPicture(p)) throw new Error(`a server would not fetch ${p}`);
+}
 save(B.prepBook(''), await png(await B.makeBook(local('/images/lantern/book.webp'))));
 for (const cover of looks('cover'))
   save(B.prepBook(cover), await png(await B.makeBook(local(cover))));
