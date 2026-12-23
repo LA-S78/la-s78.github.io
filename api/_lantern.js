@@ -597,6 +597,7 @@ export const ACHIEVEMENTS = [
     'fire_breather',
     'arsonist',
     'ember_collector',
+    'apex_inferno',
     'curator_cinders',
     'paragon_flames',
     'kindle_kin',
