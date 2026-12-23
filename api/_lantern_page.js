@@ -537,15 +537,18 @@ export async function lanternPage(req, res, { session, steward }) {
       return answer({ result: out || { result: 'none' }, notice }, helped);
     }
     if (action === 'lantern-claim') {
-      const out = await claim({ uid, name, avatar, tab });
-      await (out.gone
-        ? count('late', { dropAt: out.lastClaim?.dropAt })
-        : count('claim', { ms: out.after, dropAt: out.dropAt }));
+      const out = await claim({ uid, name, avatar, tab, page: true });
+      // (`early`: before the sticker was shown, or straight after a miss; not a late press)
+      if (!out.early)
+        await (out.gone
+          ? count('late', { dropAt: out.lastClaim?.dropAt })
+          : count('claim', { ms: out.after, dropAt: out.dropAt }));
       if (!out.gone) await refreshDiscord(req);
       const notice = claimNotice(out, { time: pageTime });
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };
+      if (out.early) return answer({ result });
       return answer({ result, notice }, !out.gone);
     }
     if (action === 'lantern-give') {

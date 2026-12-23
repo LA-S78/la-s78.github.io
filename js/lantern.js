@@ -2195,11 +2195,36 @@ function takeBeacon(d) {
   const last = d.beacon.last
     ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
     : null;
-  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last } };
+  const { event, ask } = ownEvent(was, ev);
+  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event } };
   state.got = Date.now();
   state.skew = d.now - state.got;
   draw();
   if (d.act && typeof d.act === 'object') feed(d.act);
+  if (ask) check();
+}
+
+/**
+ * The live news' event with this player's own part put back. The news is the same for
+ * everyone, so it can't say who helped or whose a gift is (2026-12-23: another player's press
+ * gave a helper their button back, and an ending by someone else lost them their gift's
+ * picture). The same event: what this page knew is kept; and where the news can't tell (it
+ * ended, or a new gift was found, and this player took part) the page keeps what it had and
+ * asks for its own answer (`ask`).
+ */
+function ownEvent(was, ev) {
+  if (!ev || !was || was.at !== ev.at) return { event: ev, ask: false };
+  const part = Boolean(was.mine || was.mySearch);
+  const gifts = (ev.gifts || []).map((g) => ({
+    ...g,
+    mine: (was.gifts || []).some((x) => x.mine && x.sticker === g.sticker && x.name === g.name),
+  }));
+  const unsure = part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length);
+  if (unsure) return { event: was, ask: true };
+  const own = {};
+  if ('mine' in was) own.mine = was.mine;
+  if ('mySearch' in was) own.mySearch = was.mySearch;
+  return { event: { ...ev, ...own, gifts }, ask: false };
 }
 
 // --- The live feed (owner, 2026-12-20: '"X stoked" with a profile picture shown as a
@@ -2304,7 +2329,9 @@ async function check() {
     if (status === 403) return gate('not-wlo');
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
     gate('');
-    take(json);
+    // (An answer older than what the page already shows, overtaken by a press's own answer
+    // or the live news while it was on its way, isn't put back)
+    if (!state.data || !(json.now < state.data.now)) take(json);
     // A sticker fell a moment ago and isn't shown yet (the server holds it until Discord has
     // it): look again when it is, in case this page missed the news
     if (json.beacon.recheck > 0) {

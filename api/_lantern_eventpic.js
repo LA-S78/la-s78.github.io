@@ -23,7 +23,9 @@ import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
 
-export const VERSION = 'v4';
+// v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
+// so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
+export const VERSION = 'v5';
 export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp'];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
 const FIGURES = {

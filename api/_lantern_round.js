@@ -74,6 +74,8 @@ export const SHINY_CHANCE = 0.04;
 /** A player's catches in a round that may find a Shiny (SHINY_CHANCE each, one at most). */
 export const SHINY_CATCHES = 5;
 const MISS_MS = 1500;
+/** The least time between one player's presses (two fingers at once are one press). */
+export const PRESS_MS = 200;
 const DAY_S = 24 * 3600;
 
 const API = 'https://discord.com/api/v10';
@@ -566,8 +568,14 @@ export async function catchSpark({
     ['EXPIRE', k.state, DAY_S],
   ];
   const missKey = k.miss(uid);
-  const [blocked] = await store([['GET', missKey], ...remember], { env });
-  if (blocked) return { result: 'quick' };
+  // One press at a time for each player (2026-12-23: the miss was read here and only set
+  // after, so five presses sent at once, a lantern each, all got through and one always
+  // caught): the first of a burst takes this, the rest are too quick
+  const [first, blocked] = await store(
+    [['SET', `${missKey}:p`, '1', 'NX', 'PX', PRESS_MS], ['GET', missKey], ...remember],
+    { env },
+  );
+  if (first !== 'OK' || blocked) return { result: 'quick' };
   const index = sparkInReach(round.seed, step, col, { steps: round.steps });
   if (index < 0) {
     await store([['SET', missKey, '1', 'PX', MISS_MS]], { env });
