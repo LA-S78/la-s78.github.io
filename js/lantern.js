@@ -264,6 +264,30 @@ function tick() {
 /** Everything else, after each answer from the server. */
 function draw() {
   const d = state.data;
+  // The player's level
+  const me = d.me;
+  $('ln-me-level').textContent = String(me.level);
+  $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
+  $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawProfile();
+  drawShop();
+  drawAlbum();
+  $('ln-test').hidden = !d.test;
+  // On the live site (Steward tools turned on) only rounds, events and wipes
+  for (const b of $('ln-test').querySelectorAll('[data-test]'))
+    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
+  drawTabs();
+  drawFire();
+}
+
+/**
+ * What the beacon's news changes: the fire's facts, the figures around it, a waiting sticker,
+ * the event and the flame's colour. The live news draws only this (2026-12-23: every stoke
+ * anywhere rebuilt the album and the shop too, on every open page, taking the keyboard's
+ * place with them); the page's own answers draw everything (draw).
+ */
+function drawFire() {
+  const d = state.data;
   const b = d.beacon;
   $('ln-ribbon').textContent = t('ribbon', {
     tag: d.set.alliance,
@@ -299,21 +323,16 @@ function draw() {
     });
     if (!had) announce(t('drop_announce'));
   }
-  // The player's level
-  const me = d.me;
-  $('ln-me-level').textContent = String(me.level);
-  $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
-  $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  // The event's buttons are made again: the keyboard's place among them is kept
+  const at = document.activeElement?.closest?.('#ln-event-acts [data-ev]');
   drawEvent();
+  if (at && !at.isConnected) {
+    const again = [...document.querySelectorAll('#ln-event-acts [data-ev]')].find(
+      (x) => x.dataset.ev === at.dataset.ev && x.dataset.spot === at.dataset.spot,
+    );
+    if (again && !again.disabled) again.focus({ preventScroll: true });
+  }
   drawTheme();
-  drawProfile();
-  drawShop();
-  drawAlbum();
-  $('ln-test').hidden = !d.test;
-  // On the live site (Steward tools turned on) only rounds, events and wipes
-  for (const b of $('ln-test').querySelectorAll('[data-test]'))
-    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
-  drawTabs();
   tick();
 }
 
@@ -2207,7 +2226,7 @@ function takeBeacon(d) {
   state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event } };
   state.got = Date.now();
   state.skew = d.now - state.got;
-  draw();
+  drawFire();
   if (d.act && typeof d.act === 'object') feed(d.act);
   if (ask) check();
 }
