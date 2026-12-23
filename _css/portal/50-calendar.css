@@ -257,6 +257,13 @@
   font-weight: 700;
   border-bottom: none !important;
 }
+/* An h2 since 2026-12-23 (the page's one h1 is the site's name): it keeps the look it had
+   as an h1, not the content headings' rule and spacing */
+#hero-phase-title {
+  padding-bottom: 5px !important;
+  letter-spacing: 2px !important;
+  border-bottom: 0 !important;
+}
 
 .cal-hero-subtitle {
   margin: 0 !important;

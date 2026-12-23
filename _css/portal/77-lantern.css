@@ -92,6 +92,10 @@
   color: var(--accent-color);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
 }
+/* An h2 since 2026-12-23 (the page's one h1 is the site's name): the size it had as an h1 */
+#ln-app #ln-title {
+  font-size: clamp(1.25rem, 4.6vw, 1.7rem) !important;
+}
 .ln-ribbon {
   display: inline-block;
   margin-top: 6px;
