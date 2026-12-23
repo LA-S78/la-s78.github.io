@@ -302,7 +302,8 @@
         const r = a.getBoundingClientRect();
         top = Math.max(top, r.top);
         bottom = Math.min(bottom, r.bottom);
-        if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll') fixedBottom = Math.min(fixedBottom, r.bottom);
+        if (cs.overflowY !== 'auto' && cs.overflowY !== 'scroll')
+          fixedBottom = Math.min(fixedBottom, r.bottom);
       }
       return { top, bottom, fixedBottom };
     }

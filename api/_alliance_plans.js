@@ -98,13 +98,11 @@ export async function alliancePlan(req, res, { gist, session, deps = {} }) {
     { gist },
   );
   if (out?.newer) {
-    return res
-      .status(409)
-      .json({
-        error: say('alliance_plan.newer', { name: out.newer.by }),
-        code: 'newer',
-        plan: out.newer,
-      });
+    return res.status(409).json({
+      error: say('alliance_plan.newer', { name: out.newer.by }),
+      code: 'newer',
+      plan: out.newer,
+    });
   }
   const plan = Object.keys(changes).length ? { changes, by, at: now } : null;
   return res.status(200).json({ ok: true, plan, tag });

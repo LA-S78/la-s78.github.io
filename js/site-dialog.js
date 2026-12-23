@@ -46,7 +46,12 @@
     return text && text !== `common.${key}` ? text : ENGLISH[key];
   };
   const icon = (name, tone) => (window.uiIcon ? window.uiIcon(name, tone) : '');
-  const TONES = { info: ['sparkles', ''], warn: ['warning', 'warn'], bad: ['cross', 'bad'], good: ['check', 'ok'] };
+  const TONES = {
+    info: ['sparkles', ''],
+    warn: ['warning', 'warn'],
+    bad: ['cross', 'bad'],
+    good: ['check', 'ok'],
+  };
 
   let queue = Promise.resolve();
 
@@ -71,8 +76,12 @@
             : `<button type="button" class="btn-modal-action" data-sd="ok">${esc(o.ok || L('ok'))}</button>`,
         ].join('');
         d.innerHTML = `
-          ${o.title ? `<div class="auth-modal-header"><div class="auth-modal-title-wrap"><h3 class="auth-modal-title">${esc(o.title)}</h3></div>
-            <button type="button" class="auth-modal-close" data-sd="cancel" aria-label="${esc(L('close'))}">&times;</button></div>` : ''}
+          ${
+            o.title
+              ? `<div class="auth-modal-header"><div class="auth-modal-title-wrap"><h3 class="auth-modal-title">${esc(o.title)}</h3></div>
+            <button type="button" class="auth-modal-close" data-sd="cancel" aria-label="${esc(L('close'))}">&times;</button></div>`
+              : ''
+          }
           <div class="auth-modal-body site-dialog-body">
             ${message ? `<p class="site-dialog-text">${ic}<span>${esc(message).replace(/\n/g, '<br>')}</span></p>` : ''}
             ${extra.body || ''}
@@ -101,7 +110,11 @@
           if (e.target === d) {
             // A tap on the shaded area around the box (the dialog itself, outside its frame)
             const r = d.getBoundingClientRect();
-            const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+            const inside =
+              e.clientX >= r.left &&
+              e.clientX <= r.right &&
+              e.clientY >= r.top &&
+              e.clientY <= r.bottom;
             if (!inside) finish(extra.cancelValue ?? false);
           }
         });
@@ -119,7 +132,9 @@
         // The safe button has the focus for a danger question, so Enter doesn't delete
         const first =
           extra.focus?.(d) ||
-          d.querySelector(o.danger || extra.okOnly ? '[data-sd="cancel"].btn-modal-cancel' : '[data-sd="ok"]');
+          d.querySelector(
+            o.danger || extra.okOnly ? '[data-sd="cancel"].btn-modal-cancel' : '[data-sd="ok"]',
+          );
         first?.focus();
         extra.ready?.(d, ok);
       });
@@ -132,17 +147,21 @@
     confirm: (message, o = {}) => open(message, o),
     notice: (message, o = {}) => open(message, o, { okOnly: true, cancelValue: undefined }),
     copy(text, o = {}) {
-      return open(o.message || L('copy_hint'), { title: o.title || L('copy_title'), ...o, cancel: o.cancel || L('close') }, {
-        okOnly: true,
-        cancelValue: undefined,
-        body: `<textarea class="site-dialog-copy" readonly rows="${Math.min(8, String(text).split('\n').length + 1)}">${esc(text)}</textarea>`,
-        focus: (d) => d.querySelector('textarea'),
-        ready: (d) => {
-          const box = d.querySelector('textarea');
-          box.select();
-          box.addEventListener('focus', () => box.select());
+      return open(
+        o.message || L('copy_hint'),
+        { title: o.title || L('copy_title'), ...o, cancel: o.cancel || L('close') },
+        {
+          okOnly: true,
+          cancelValue: undefined,
+          body: `<textarea class="site-dialog-copy" readonly rows="${Math.min(8, String(text).split('\n').length + 1)}">${esc(text)}</textarea>`,
+          focus: (d) => d.querySelector('textarea'),
+          ready: (d) => {
+            const box = d.querySelector('textarea');
+            box.select();
+            box.addEventListener('focus', () => box.select());
+          },
         },
-      });
+      );
     },
     /** A pick from `choices` (the site's dropdown, with search for long lists), or a typed
      * answer: with choices, the last option is "Type another" when `placeholder` is given. */
@@ -311,7 +330,8 @@
     notes.set(anchor, note);
     if (o.scroll !== false) {
       const r = note.getBoundingClientRect();
-      if (r.top < 60 || r.bottom > window.innerHeight) note.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      if (r.top < 60 || r.bottom > window.innerHeight)
+        note.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     return note;
   }
