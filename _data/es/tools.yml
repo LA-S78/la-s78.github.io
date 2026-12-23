@@ -2470,7 +2470,6 @@ lantern:
   feed_bought: "{name} pagó a la caravana"
   caravan_btn: Contribuir con {n}
   caravan_bought: El barril de la caravana entró (+{oil}%), pagado por {names}.
-  caravan_left: 'La caravana se fue sin pagar: las monedas regresaron.'
   caravan_left_none: 'La caravana siguió su camino: nadie compró su barril.'
   damp_title: "¡Leña húmeda!"
   damp_text: Un atizado añade la mitad de su aceite hasta que {need} jugadores sequen la leña ({have}/{need} hasta ahora), o alguien compre yesca seca por {cost} monedas. Se seca sola {when}.

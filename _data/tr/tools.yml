@@ -2470,7 +2470,6 @@ lantern:
   feed_bought: "{name} kervana ödeme yaptı"
   caravan_btn: "{n} katkıda bulun"
   caravan_bought: 'Kervanın varili eklendi (+%{oil}), ödeyenler: {names}.'
-  caravan_left: 'Kervan ödenmeden gitti: jetonlar geri döndü.'
   caravan_left_none: 'Kervan yoluna devam etti: kimse varilini almadı.'
   damp_title: Nemli odun!
   damp_text: "{need} oyuncu odunu kurutana kadar bir körükleme yağın yarısını ekler (şimdiye kadar {have}/{need}) veya biri {cost} jeton karşılığında kuru çalı çırpı alır. {when} kendiliğinden kurur."

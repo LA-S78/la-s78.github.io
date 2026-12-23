@@ -426,7 +426,6 @@ bot_lantern:
   caravan_on: "🐪 **¡Una caravana de suministros!** Vende un barril de aceite (+{oil}%) por 🪙 {need}, pagado en conjunto ({have}/{need} hasta ahora). Una baliza fría se reenciende con esto donde se quedó, manteniendo su nivel. Se marcha {when}; si no se paga para entonces, las monedas de todos se devuelven."
   caravan_btn: Contribuir con {n} ({have}/{need})
   caravan_bought: "🐪 El barril de la caravana entró (+{oil}%), pagado por {names}."
-  caravan_left: "🐪 La caravana se fue sin pago: las monedas fueron devueltas."
   caravan_left_none: "🐪 La caravana siguió su camino: nadie compró su barril."
   damp_on: "🌧️ **¡Madera húmeda!** Un avivado añade la mitad de su aceite hasta que {need} jugadores sequen la madera ({have}/{need}), o alguien compre yesca seca por 🪙 {cost}. Se seca sola {when}."
   damp_btn: Secar la madera ({have}/{need})

@@ -426,7 +426,6 @@ bot_lantern:
   caravan_on: "🐪 **Une caravane de ravitaillement !** Elle vend un baril d'huile (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Une balise froide est rallumée avec cela là où elle s'était arrêtée, son niveau conservé. Elle part {when} ; si elle n'est pas payée d'ici là, les pièces sont rendues."
   caravan_btn: Contribuer {n} ({have}/{need})
   caravan_bought: "🐪 Le baril de la caravane a été ajouté (+{oil}%), payé par {names}."
-  caravan_left: "🐪 La caravane est partie sans être payée : les pièces ont été rendues."
   caravan_left_none: "🐪 La caravane est passée : personne n'a acheté son baril."
   damp_on: "🌧️ **Bois humide !** Chaque ajout n'ajoute que la moitié de l'huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need}), ou que quelqu'un achète du petit bois pour 🪙 {cost}. Il sèche tout seul {when}."
   damp_btn: Sécher le bois ({have}/{need})

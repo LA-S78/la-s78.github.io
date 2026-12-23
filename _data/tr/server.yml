@@ -426,7 +426,6 @@ bot_lantern:
   caravan_on: "🐪 **İkmal kervanı!** Bir varil yağ (+{oil}%) satıyor, ücreti 🪙 {need}, birlikte ödeniyor ({have}/{need}). Soğuk bir fener, kaldığı seviyeden yeniden yakılır. {when} ayrılır; eğer o zamana kadar ödenmezse, herkesin parası iade edilir."
   caravan_btn: Katkıda bulun {n} ({have}/{need})
   caravan_bought: "🐪 Kervanın varili eklendi (+{oil}%), {names} tarafından ödendi."
-  caravan_left: "🐪 Kervan ödeme alamadan ayrıldı: paralar iade edildi."
   caravan_left_none: "🐪 Kervan yoluna devam etti: kimse varilini almadı."
   damp_on: "🌧️ **Nemli odun!** {need} oyuncu odunu kurutana kadar besleme yarı yağ verir ({have}/{need}), ya da biri 🪙 {cost} karşılığında kuru çıra alır. {when} kendi kendine kurur."
   damp_btn: Odunu kurut ({have}/{need})

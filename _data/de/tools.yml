@@ -2470,7 +2470,6 @@ lantern:
   feed_bought: "{name} hat die Karawane bezahlt"
   caravan_btn: Beisteuern {n}
   caravan_bought: Das Fass der Karawane wurde hinzugefügt (+{oil}%), bezahlt von {names}.
-  caravan_left: 'Die Karawane ist unbezahlt weitergezogen: Die Münzen wurden zurückgegeben.'
   caravan_left_none: 'Die Karawane ist weitergezogen: Niemand hat ihr Fass gekauft.'
   damp_title: Feuchtes Holz!
   damp_text: Ein Anfeuern bringt nur die Hälfte Öl, bis {need} Spieler das Holz getrocknet haben ({have}/{need} bisher), oder jemand trockenes Anzündholz für {cost} Münzen kauft. Es trocknet von selbst {when}.
