@@ -25,6 +25,9 @@ import { LANTERN_SET, STICKERS, isExtra, memberList } from './_lantern_stickers.
 
 const DAY_MS = 24 * 3600 * 1000;
 const utcDay = (ms) => Math.floor(ms / DAY_MS);
+// The store and day this server last saw the rarities up to date for ('ln:live:20445'). A new
+// deploy starts servers afresh, so a changed set is always looked at
+let settled = '';
 // Where each rarity ends, as a share of the set ranked by might (highest first)
 const BANDS = [
   ['relic', 0.1],
@@ -100,6 +103,9 @@ export async function refreshRarities({
   fetchMembers,
 } = {}) {
   const p = lanternPrefix(env);
+  // Already seen to be up to date today, by this server: nothing is asked of the store
+  const today = `${p}${utcDay(now)}`;
+  if (!force && settled === today) return null;
   const [raw] = await store([['GET', `${p}rarity`]], { env });
   let before = null;
   try {
@@ -109,7 +115,14 @@ export async function refreshRarities({
   }
   // Due once a UTC day, at the day's first look (2026-12-23: it was "24 hours since the last",
   // looked at once an hour at most, so each day's came an hour or two later than the last)
-  if (!force && before?.at && utcDay(before.at) === utcDay(now)) return null;
+  // And at once when the set has a sticker the last look didn't know (owner, 2026-12-23: new
+  // stickers kept the rarity picked in the editor until the next day; every look saves a
+  // rarity for every sticker of the set, so one without is new since)
+  const isNew = before?.rarity && STICKERS.some((s) => !(s.id in before.rarity));
+  if (!force && before?.at && utcDay(before.at) === utcDay(now) && !isNew) {
+    settled = today;
+    return null;
+  }
   // One try an hour at most, by one request: the lock is kept for its hour (a failed try is
   // tried again then). Taken only when due, so an earlier look can't hold up the new day's.
   if (!force) {
@@ -155,6 +168,7 @@ export async function refreshRarities({
   }
   const saved = { at: now, rarity, might, rank };
   await store([['SET', `${p}rarity`, JSON.stringify(saved)]], { env });
+  settled = today;
   // For the Stewards' test panel: the stickers whose player wasn't found (names, never IDs)
   const unlinked = STICKERS.filter((s) => !isExtra(s) && !found.uid[s.id]).map((s) => s.name);
   return { ...saved, unlinked };
