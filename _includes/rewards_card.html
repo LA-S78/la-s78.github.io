@@ -3,8 +3,7 @@
 {% assign t = site.data[lang].rewards | default: site.data.en.rewards %}
 {% assign rdata = site.data.rewards_data %}
 
-{% comment %} The planner's own text (rewards_planner.* in _data/<lang>/tools.yml) for js/rewards.js; the card sits inside other pages, so it brings its strings itself. {% endcomment %}
-{% unless page.strings %}<script type="application/json" id="tool-strings">{{ "rewards_planner,proposals,live_data" | split: "," | tool_strings_json }}</script>{% endunless %}
+{% comment %} The planner's text (rewards_planner.* in _data/<lang>/tools.yml) comes from the page's `strings:` (the Rules page, the only one with this card). {% endcomment %}
 <div id="rewards-container" class="rewards-wrapper">
   <!-- Controls Bar -->
   <div class="map-controls">
