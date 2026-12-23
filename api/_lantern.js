@@ -2158,15 +2158,18 @@ export async function copyAlbums({ env = process.env, save } = {}) {
  */
 export async function dailyCopy({ env = process.env } = {}) {
   try {
-    if (!(await dailyCopyDue({ env }))) return;
-    const job = copyAlbums({ env });
-    const waitUntil = getWaitUntil();
-    if (waitUntil) waitUntil(job);
-    else await job;
+    if (await dailyCopyDue({ env })) {
+      const job = copyAlbums({ env });
+      const waitUntil = getWaitUntil();
+      if (waitUntil) waitUntil(job);
+      else await job;
+    }
   } catch (err) {
     console.error('Lantern copy:', err.message);
   }
-  // And today's rarities, from the players' might (api/_lantern_rarity.js)
+  // And today's rarities, from the players' might (api/_lantern_rarity.js). Looked at whether
+  // or not the copy was due (2026-12-23: a `return` above meant they were looked at only when
+  // it was, so they followed the copy's time of day, and a failed try waited a day)
   const { dailyRarities } = await import('./_lantern_rarity.js');
   await dailyRarities({ env });
 }
