@@ -174,20 +174,21 @@ api_migration:
   map_not_allowed: Bu tablonun konumları sizinle paylaşılmamış.
   map_no_position: 'Bu oyuncunun konumu henüz bilinmiyor: tablo oyuncuları günde bir kez arar.'
 api_nominate:
+  list_changed: Siz bu sayfayı açtıktan sonra başka biri bu listeyi kaydetti. Onunkini görmek için sayfayı yenileyin veya sizinkisiyle değiştirmek için tekrar Kaydet'e basın.
   test_no_save: 'Bu bir Kahya test bağlantısıdır: listeler buradan kaydedilmez.'
   sheet_link_needed: Önce ittifakınızın Google E-Tablo bağlantısını yapıştırın.
-  sheet_no_names: E-tablonun "{tab}" sekmesinde hiç isim yok. Önce tablodaki bir haftayı (Düellocu Araçları) çalıştırın.
+  sheet_no_names: Sayfanın "{tab}" sekmesinde isim yok. Önce sayfada bir hafta (Düello Araçları) ilerletin.
   link_invalid: Bu bağlantı geçersiz veya süresi dolmuş.
   token_invalid: Belirteç geçersiz veya süresi dolmuş. /nominate komutunu tekrar çalıştırın.
   signed_out: Sandıkları işaretlemek için Discord ile giriş yapın (sağ üst).
   invalid_chest: Geçersiz sandık.
   no_period: Şu anda açık bir ödül dönemi yok.
-  king_only: Yalnızca Kralın ittifakı (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
-  king_only_tag: Yalnızca Kralın ittifakı [{king}] (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
-  not_listed: "{name} artık [{alliance}] listesinde değil. Sayfayı yenileyin."
-  id_not_found: "[{alliance}] üyesinde {id} oyuncu kimliği yok. Numarayı kontrol edin veya ismi yazın."
-  ids_unavailable: Oyuncu kimlikleri şu anda sorgulanamıyor ({id}). Bunun yerine ismi yazın.
-  listed_twice: "{name} listede iki kez var."
+  king_only: Sadece Kral'ın ittifakı (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
+  king_only_tag: Sadece Kral'ın ittifakı [{king}] (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
+  not_listed: "{name}, [{alliance}] listesinde artık bulunmuyor. Sayfayı yenileyin."
+  id_not_found: "[{alliance}] ittifakının hiçbir üyesinin oyuncu kimliği {id} değil. Numarayı kontrol edin veya ismi yazın."
+  ids_unavailable: Oyuncu kimlikleri şu anda aranamıyor ({id}). Bunun yerine ismi yazın.
+  listed_twice: "{name} listede iki kez geçiyor."
   save_failed: 'Kaydedilemedi: {reason}'
 api_register:
   guild_id_format: Geçersiz Discord Sunucu Kimliği formatı.

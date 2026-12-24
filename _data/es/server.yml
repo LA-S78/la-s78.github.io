@@ -174,19 +174,20 @@ api_migration:
   map_not_allowed: Las posiciones de esta tabla no están compartidas contigo.
   map_no_position: 'La posición de este jugador aún no se conoce: la tabla busca jugadores una vez al día.'
 api_nominate:
-  test_no_save: 'Este es un enlace de prueba de Administrador: las listas no se guardan desde él.'
+  list_changed: Alguien más guardó esta lista después de que la abrieras. Recarga la página para ver la suya, o pulsa Guardar de nuevo para reemplazarla con la tuya.
+  test_no_save: 'Este es un enlace de prueba de Administrador: las listas no se guardan desde aquí.'
   sheet_link_needed: Pega primero el enlace de la Hoja de Google de tu alianza.
-  sheet_no_names: La pestaña "{tab}" de la hoja no tiene nombres. Empuja una semana en la hoja (Duelo de Alianzas) primero.
-  link_invalid: Este enlace no es válido o ha caducado.
-  token_invalid: El token no es válido o ha caducado. Ejecuta /nominate de nuevo.
+  sheet_no_names: La pestaña "{tab}" de la hoja no tiene nombres. Primero envía una semana en la hoja (Herramientas de Duelo).
+  link_invalid: Este enlace es inválido o ha caducado.
+  token_invalid: El token es inválido o ha caducado. Ejecuta /nominate de nuevo.
   signed_out: Inicia sesión con Discord (arriba a la derecha) para marcar cofres.
-  invalid_chest: Cofre no válido.
-  no_period: No hay ningún periodo de recompensas abierto en este momento.
+  invalid_chest: Cofre inválido.
+  no_period: No hay ningún periodo de recompensa abierto en este momento.
   king_only: Solo la alianza del Rey (R4/R5) y los Administradores pueden marcar cofres.
   king_only_tag: Solo la alianza del Rey [{king}] (R4/R5) y los Administradores pueden marcar cofres.
   not_listed: "{name} ya no está en la lista de [{alliance}]. Actualiza la página."
-  id_not_found: Ningún miembro de [{alliance}] tiene el ID de jugador {id}. Comprueba el número o escribe el nombre.
-  ids_unavailable: Los IDs de jugador no se pueden consultar ahora mismo ({id}). Escribe el nombre en su lugar.
+  id_not_found: Ningún miembro de [{alliance}] tiene el ID de jugador {id}. Revisa el número o escribe el nombre.
+  ids_unavailable: Los IDs de jugador no se pueden buscar ahora mismo ({id}). Escribe el nombre en su lugar.
   listed_twice: "{name} está en la lista dos veces."
   save_failed: 'No se pudo guardar: {reason}'
 api_register:

@@ -174,21 +174,22 @@ api_migration:
   map_not_allowed: Les positions de ce tableau ne vous sont pas partagées.
   map_no_position: 'La position de ce joueur n''est pas encore connue : le tableau recherche les joueurs une fois par jour.'
 api_nominate:
-  test_no_save: 'Ceci est un lien de test de l''Intendant : les listes ne sont pas enregistrées à partir de celui-ci.'
-  sheet_link_needed: Collez d'abord le lien Google Sheet de votre alliance.
-  sheet_no_names: L'onglet "{tab}" de la feuille ne contient aucun nom. Poussez d'abord une semaine dans la feuille (Outils de Duel).
+  list_changed: Quelqu'un d'autre a enregistré cette liste après que vous l'avez ouverte. Rechargez la page pour voir la sienne, ou appuyez à nouveau sur Enregistrer pour la remplacer par la vôtre.
+  test_no_save: 'Ceci est un lien de test pour intendant : les listes ne sont pas enregistrées à partir de celui-ci.'
+  sheet_link_needed: Collez d'abord le lien Google Sheets de votre alliance.
+  sheet_no_names: L'onglet "{tab}" de la feuille ne contient aucun nom. Exécutez d'abord une semaine dans la feuille (Outils de Duel).
   link_invalid: Ce lien est invalide ou a expiré.
-  token_invalid: Le jeton est invalide ou a expiré. Exécutez /nominate à nouveau.
+  token_invalid: Le jeton est invalide ou a expiré. Exécutez à nouveau /nominate.
   signed_out: Connectez-vous avec Discord (en haut à droite) pour cocher les coffres.
   invalid_chest: Coffre invalide.
-  no_period: Aucune période de récompense n'est ouverte pour le moment.
+  no_period: Aucune période de récompense n'est ouverte actuellement.
   king_only: Seule l'alliance du Roi (R4/R5) et les Intendants peuvent cocher les coffres.
   king_only_tag: Seule l'alliance du Roi [{king}] (R4/R5) et les Intendants peuvent cocher les coffres.
   not_listed: "{name} ne figure plus sur la liste de [{alliance}]. Actualisez la page."
-  id_not_found: Aucun membre de [{alliance}] n'a l'identifiant de joueur {id}. Vérifiez le numéro ou saisissez le nom.
-  ids_unavailable: Les identifiants de joueurs ne peuvent pas être recherchés pour le moment ({id}). Saisissez le nom à la place.
-  listed_twice: "{name} est dans la liste deux fois."
-  save_failed: 'Impossible d''enregistrer : {reason}'
+  id_not_found: Aucun membre de [{alliance}] ne possède l'ID joueur {id}. Vérifiez le numéro ou saisissez le nom.
+  ids_unavailable: Les ID joueurs ne peuvent pas être recherchés pour le moment ({id}). Saisissez le nom à la place.
+  listed_twice: "{name} est présent deux fois dans la liste."
+  save_failed: 'Échec de l''enregistrement : {reason}'
 api_register:
   guild_id_format: Format d'ID de serveur Discord invalide.
   token_invalid: Le jeton est invalide ou a expiré. Exécutez /registerbot à nouveau dans Discord.

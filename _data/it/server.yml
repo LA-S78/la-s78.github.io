@@ -174,20 +174,21 @@ api_migration:
   map_not_allowed: Le posizioni di questa tabella non sono condivise con te.
   map_no_position: 'La posizione di questo giocatore non è ancora nota: la tabella cerca i giocatori una volta al giorno.'
 api_nominate:
-  test_no_save: 'Questo è un link di test dello Steward: gli elenchi non vengono salvati da qui.'
+  list_changed: Qualcun altro ha salvato questa lista dopo che l'hai aperta. Ricarica la pagina per vedere la sua, o premi Salva di nuovo per sostituirla con la tua.
+  test_no_save: 'Questo è un link di prova dello Steward: le liste non vengono salvate da qui.'
   sheet_link_needed: Incolla prima il link del foglio Google della tua alleanza.
-  sheet_no_names: La scheda "{tab}" del foglio non ha nomi. Inserisci una settimana nel foglio (Strumenti Duello) per prima.
+  sheet_no_names: La scheda "{tab}" del foglio non contiene nomi. Inserisci prima una settimana nel foglio (Strumenti Duello).
   link_invalid: Questo link non è valido o è scaduto.
-  token_invalid: Il token non è valido o è scaduto. Esegui di nuovo /nominate.
+  token_invalid: Il token non è valido o è scaduto. Esegui /nominate di nuovo.
   signed_out: Accedi con Discord (in alto a destra) per spuntare i forzieri.
   invalid_chest: Forziere non valido.
-  no_period: Nessun periodo di ricompensa è aperto al momento.
+  no_period: Nessun periodo di ricompensa è attivo al momento.
   king_only: Solo l'alleanza del Re (R4/R5) e gli Steward possono spuntare i forzieri.
   king_only_tag: Solo l'alleanza del Re [{king}] (R4/R5) e gli Steward possono spuntare i forzieri.
-  not_listed: "{name} non è più nell'elenco di [{alliance}]. Ricarica la pagina."
+  not_listed: "{name} non è più nella lista di [{alliance}]. Aggiorna la pagina."
   id_not_found: Nessun membro di [{alliance}] ha l'ID giocatore {id}. Controlla il numero o digita il nome.
-  ids_unavailable: Gli ID giocatore non possono essere cercati al momento ({id}). Digita il nome invece.
-  listed_twice: "{name} è nell'elenco due volte."
+  ids_unavailable: Gli ID giocatore non possono essere cercati al momento ({id}). Digita invece il nome.
+  listed_twice: "{name} è presente due volte nella lista."
   save_failed: 'Impossibile salvare: {reason}'
 api_register:
   guild_id_format: Formato ID Discord Guild non valido.
