@@ -208,7 +208,7 @@
       ok: L('map_ok'),
     });
     if (!ok) return;
-    if (full) leaveFull(true);
+    if (shown.d) leaveFull(true);
     const home = document.documentElement.lang || 'en';
     window.location.href = `/${home}/map/?mig=${encodeURIComponent(tb)}&${d.ref}${d.server ? `&server=${encodeURIComponent(d.server)}` : ''}`;
   }
@@ -317,14 +317,18 @@
 
   // ---- Fullscreen (owner, 2026-12-04): one table fills the screen, on either page ----
 
-  let full = null; // the <details class="mg-table"> shown fullscreen
+  // The <details class="mg-table"> shown fullscreen. Kept on the window: the listeners below
+  // are wired once, by the first load of this script, and each later load (a page change
+  // without a reload) had its own copy (2026-12-24: a table drawn again after a second visit
+  // lost its fullscreen, with the page still locked behind it)
+  const shown = (window.__mgFullShown ||= { d: null });
   const fullButton = (on) => {
     const label = esc(L(on ? 'fullscreen_exit' : 'fullscreen'));
     return `<button type="button" class="dash-icon-btn mg-full-btn" aria-pressed="${on}" title="${label}" aria-label="${label}">${ic(on ? 'minimize' : 'maximize')}</button>`;
   };
   /** Shows `d` fullscreen (the classes only: also used when the table is drawn again). */
   function markFull(d) {
-    full = d;
+    shown.d = d;
     d.open = true;
     d.classList.add('is-full');
     document.body.classList.add('mg-full-open');
@@ -332,7 +336,7 @@
     if (b) b.outerHTML = fullButton(true);
   }
   function showFull(d) {
-    if (full) leaveFull();
+    if (shown.d) leaveFull();
     markFull(d);
     history.pushState({ ...(history.state || {}), mgFull: true }, '');
     if (d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen().catch(() => {});
@@ -340,9 +344,9 @@
   }
   /** `fromBack`: Back closed it (its history step is already gone). */
   function leaveFull(fromBack = false) {
-    const d = full;
+    const d = shown.d;
     if (!d) return;
-    full = null;
+    shown.d = null;
     d.classList.remove('is-full');
     document.body.classList.remove('mg-full-open');
     const b = d.querySelector('.mg-full-btn');
@@ -364,18 +368,18 @@
       const b = e.target.closest('.mg-full-btn');
       if (b) {
         const d = b.closest('details.mg-table');
-        if (d) return full === d ? leaveFull() : showFull(d);
+        if (d) return shown.d === d ? leaveFull() : showFull(d);
       }
       // No folding a table away while it fills the screen
-      if (full && e.target.closest('summary') && e.target.closest('details') === full)
+      if (shown.d && e.target.closest('summary') && e.target.closest('details') === shown.d)
         e.preventDefault();
     });
     window.addEventListener('popstate', () => leaveFull(true));
     document.addEventListener('fullscreenchange', () => {
-      if (!document.fullscreenElement && full) leaveFull();
+      if (!document.fullscreenElement && shown.d) leaveFull();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && full) leaveFull();
+      if (e.key === 'Escape' && shown.d) leaveFull();
     });
   }
 
@@ -436,7 +440,7 @@
     }
     st.tables = tables;
     // Drawn again while one is fullscreen (new data): the new one stays fullscreen
-    const wasFull = full && el.contains(full) ? full.dataset.table : null;
+    const wasFull = shown.d && el.contains(shown.d) ? shown.d.dataset.table : null;
     tables.forEach((d) => (st.view[d.table] = st.view[d.table] || { sort: null, filter: '' }));
     const open = cardOpen();
     el.innerHTML = tables
@@ -559,7 +563,7 @@
           <input type="search" class="mg-search" placeholder="${esc(L('search'))}" aria-label="${esc(L('search'))}" value="${esc(v.filter)}">
           <button type="button" class="btn btn-secondary mg-refresh"${!data.tracker || !r.left || r.nextAt || v.busy ? ' disabled' : ''}>${ic('refresh')}${esc(L('refresh'))}</button>
           <button type="button" class="btn btn-secondary mg-settings-btn" aria-expanded="${v.settings}">${ic('pencil')}${esc(L('settings'))}</button>
-          ${fullButton(full === body.closest('details'))}
+          ${fullButton(shown.d === body.closest('details'))}
         </div>
         <p class="st-small mg-status">${esc(
           L('status', {

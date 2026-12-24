@@ -222,12 +222,19 @@ async function imageFromCacheOrNetwork(request, event) {
   const fromNetwork = async () => {
     const response = await fetch(request);
     if (response.ok) {
-      const headers = new Headers(response.headers);
-      headers.set('X-Saved-At', String(Date.now()));
-      await cache.put(request, new Response(await response.clone().blob(), { status: 200, headers }));
-      // Keep the newest IMAGE_MAX_ENTRIES (the store lists entries oldest first)
-      const keys = await cache.keys();
-      for (const key of keys.slice(0, Math.max(0, keys.length - IMAGE_MAX_ENTRIES))) await cache.delete(key);
+      // A copy that can't be kept (the device's storage is full) is no reason to lose the
+      // picture just fetched (2026-12-24: the failed save counted as being offline, so an
+      // old copy was shown, or none)
+      try {
+        const headers = new Headers(response.headers);
+        headers.set('X-Saved-At', String(Date.now()));
+        await cache.put(request, new Response(await response.clone().blob(), { status: 200, headers }));
+        // Keep the newest IMAGE_MAX_ENTRIES (the store lists entries oldest first)
+        const keys = await cache.keys();
+        for (const key of keys.slice(0, Math.max(0, keys.length - IMAGE_MAX_ENTRIES))) await cache.delete(key);
+      } catch (err) {
+        console.warn('Picture not kept for offline:', err);
+      }
     }
     return response;
   };
@@ -255,8 +262,21 @@ async function liveData(request) {
   const key = new URL(request.url);
   key.searchParams.delete('t');
   const cache = await caches.open(LIVE_CACHE);
+  let response;
   try {
-    const response = await fetch(request);
+    response = await fetch(request);
+  } catch (err) {
+    const saved = await cache.match(key.href);
+    // Not a copy more than 7 days old (js/live-data-notice.js has the same limit)
+    const savedAt = Date.parse(saved?.headers.get('X-Offline-Copy') || '');
+    if (saved && Date.now() - savedAt < LIVE_MAX_AGE_MS) return saved;
+    if (saved) await cache.delete(key.href);
+    throw err;
+  }
+  // Kept for offline; a copy that can't be kept (storage full) doesn't cost the fresh answer
+  // (2026-12-24: the failed save counted as being offline, so the page got an old answer
+  // marked as an offline copy, or an error)
+  try {
     // Only what anyone may see is kept (2026-12-23): not an answer to a signed-in request,
     // nor one the server marked private (a Steward's player lookup stayed here after
     // sign-out), nor a search (one copy per thing typed, never removed)
@@ -282,15 +302,10 @@ async function liveData(request) {
           if (kept.url !== key.href && same(kept.url)) await cache.delete(kept);
       }
     }
-    return response;
   } catch (err) {
-    const saved = await cache.match(key.href);
-    // Not a copy more than 7 days old (js/live-data-notice.js has the same limit)
-    const savedAt = Date.parse(saved?.headers.get('X-Offline-Copy') || '');
-    if (saved && Date.now() - savedAt < LIVE_MAX_AGE_MS) return saved;
-    if (saved) await cache.delete(key.href);
-    throw err;
+    console.warn('Live data not kept for offline:', err);
   }
+  return response;
 }
 
 // ---------- 4. Pages that weren't saved ----------
