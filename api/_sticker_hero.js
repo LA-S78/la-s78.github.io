@@ -2,16 +2,19 @@
 // Which hero a picture shows (owner, 2026-12-24: hero stickers "scanned and matched to their
 // rarity … trying the name and falling back to the visuals"). The Sticker editor
 // (js/sticker-new.js) sets a hero sticker's rarity from its name (js/lantern-heroes.js); when
-// the name matches no hero, it asks here once for that picture. Claude gets the raw picture and
-// the list of heroes, and answers with the hero it can tell (a name written on the picture, or
-// a character it is sure of) and any tier label the picture shows (SR / SSR / UR). The editor
-// shows the answer as a suggestion; the Steward still chooses.
+// the name matches no hero, it asks here once for that picture. Claude gets a sheet of every
+// hero's portrait with its name (api/_hero_sheet.js), then the raw picture, and answers with
+// the hero it shows (by a name written on the picture, or by matching a portrait on the sheet)
+// and any tier label the picture shows (SR / SSR / UR). The editor shows the answer as a
+// suggestion; the Steward still chooses.
 //
-// It reads what is on the picture: art with no name or tier on it is usually "none" (Claude
-// doesn't know the game's heroes by sight, and is told not to guess).
+// The sheet is what makes the look work: sticker art is usually a redrawn, cartoon version of
+// the hero with no name on it, and without the portraits Claude could only guess ("Belle" in
+// the first batch was Bell, not Bella: told apart at a glance beside the two portraits). A
+// picture that fits no portrait is "none", not a guess.
 //
 // - Model, key and monthly budget: the sticker check's (api/_sticker_review.js): one budget for
-//   all Claude use. Well under half a cent a picture (one small image, a short answer).
+//   all Claude use. Under a cent a picture (the sheet, one small image, a short answer).
 // - Stewards only (api/_lantern_new.js checks before this is loaded). Nothing is kept.
 //
 // Reached through api/proposal.js: POST type 'lantern_sticker_hero' { raw }.
@@ -20,6 +23,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { store } from './_map_session.js';
 import { MODEL, costOf, translatePrefix } from './_bot_translate.js';
 import { HEROES, TIER_RARITY } from '../js/lantern-heroes.js';
+import { HERO_SHEET } from './_hero_sheet.js';
 
 const MAX_PICTURE = 3_000_000;
 const SIDE = 768;
@@ -49,12 +53,12 @@ const SCHEMA = {
   additionalProperties: false,
 };
 
-const SYSTEM = `You help file sticker art for the mobile game Last Asylum: Plague. You get one picture, meant to show one of the game's heroes, and the list of the game's heroes with their tier.
+const SYSTEM = `You help file sticker art for the mobile game Last Asylum: Plague. You get two images: first a reference sheet with the official portrait of every hero in the game, each with its name underneath; then one picture, usually fan-made sticker art of one of those heroes (often redrawn in a cartoon or chibi style, in a different pose or outfit detail).
 
-Answer which hero it is, only when the picture settles it:
-- a hero's name written on the picture (a card title, a caption, a banner) settles it: answer that hero, from "name_on_picture";
-- otherwise answer a hero from "appearance" only if you actually recognise this character as that hero and are confident. A name that merely suits the look is a guess, and a guess is worse than no answer: the picture is then filed by hand.
-- if neither, answer "none".
+Answer which hero the picture shows:
+- a hero's name written on the picture itself (a card title, a caption, a banner) settles it: answer that hero, from "name_on_picture";
+- otherwise compare the character with the portraits on the sheet: hair colour and style, headwear, ears, face markings, facial hair, clothing and its colours, signature props. Answer the hero from "appearance" when one portrait clearly fits better than every other. Art style differs between the sheet and the sticker, so match the character's design, not the drawing style;
+- if no portrait clearly fits, or two fit about equally, answer "none". A wrong hero is worse than no answer: the picture is then filed by hand.
 
 Separately, if a tier label is written on the picture itself (the letters SR, SSR or UR, as on a hero card), give it as "tier"; otherwise "none". Do not work the tier out from colours, frames or the list.
 
@@ -74,7 +78,7 @@ export async function askHero(picture, { client, env = process.env } = {}) {
     client || new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, timeout: 20_000, maxRetries: 1 });
   const response = await anthropic.messages.create({
     model: MODEL,
-    max_tokens: 1500,
+    max_tokens: 2000,
     thinking: { type: 'between_tools' },
     output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
     system: SYSTEM,
@@ -82,6 +86,12 @@ export async function askHero(picture, { client, env = process.env } = {}) {
       {
         role: 'user',
         content: [
+          { type: 'text', text: 'The reference sheet (every hero, named):' },
+          {
+            type: 'image',
+            source: { type: 'base64', media_type: 'image/jpeg', data: HERO_SHEET },
+          },
+          { type: 'text', text: 'The picture to file:' },
           {
             type: 'image',
             source: { type: 'base64', media_type: 'image/jpeg', data: picture.toString('base64') },

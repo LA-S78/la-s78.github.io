@@ -5,12 +5,13 @@
  * api/_sticker_hero.js), so it lives here once, as a module both can load.
  *
  * The game has two tiers fewer than the album: SR → Uncommon, SSR → Rare, UR → Epic (owner).
- * List: the heroes page of wiki-last-asylum.com (32 heroes, read 2026-12-24). A new hero is
+ * List: the heroes page of wiki-last-asylum.com (read 2026-12-24). A new hero is
  * one more line here; until then its sticker starts Epic, as any unmatched name does.
  */
 export const TIER_RARITY = { SR: 'uncommon', SSR: 'rare', UR: 'epic' };
 
-// [name, tier]. "Claire (Advanced)" is the UR form of Claire (SSR): matched by both words.
+// [name, tier]. A hero's Advanced form counts as the hero's own tier (owner, 2026-12-24: "assume
+// advanced heroes use their lower form"), so the wiki's "Claire (Advanced)" (UR) is not listed.
 export const HEROES = [
   ['Shadow', 'UR'],
   ['Daskal', 'UR'],
@@ -35,7 +36,6 @@ export const HEROES = [
   ['Bestar', 'SSR'],
   ['Sivir', 'SSR'],
   ['Claire', 'SSR'],
-  ['Claire (Advanced)', 'UR'],
   ['William', 'SR'],
   ['Robin', 'SR'],
   ['Kafa', 'SR'],
@@ -76,9 +76,10 @@ const hero = ([name, tier]) => ({ name, tier, rarity: TIER_RARITY[tier] });
 /**
  * The hero a sticker's name means, or null: { name, tier, rarity }. The hero's name anywhere
  * in it as whole words ("Fiery Marlena" → Marlena; "Bella" is not Bell; "Ashes" is not Ash),
- * the longest such name winning ("Claire Advanced" → Claire (Advanced)). Failing that, one
- * with a single letter wrong, for names of five letters or more ("Marlenna", "Grifith"), and
- * only when exactly one hero fits.
+ * the longest such name winning. Failing that, a name with a single letter wrong ("Marlenna",
+ * "Grifith"), for heroes' names of four letters or more and only when exactly one hero fits:
+ * "Belle" is one letter from both Bell and Bella, so it matches neither (it was Bell's
+ * sticker, and the first version of this took it for Bella).
  */
 export function matchHero(text) {
   const given = words(text);
@@ -89,17 +90,10 @@ export function matchHero(text) {
     );
   const all = HEROES.map((h) => ({ h, want: words(h[0]) }));
   const size = (x) => x.want.join(' ').length;
-  // "Claire (Advanced)": its two words anywhere ("Advanced Claire" too)
   const exact = all
-    .filter(
-      (x) =>
-        inOrder(x.want, (a, b) => a === b) ||
-        (x.want.length > 1 && x.want.every((w) => given.includes(w))),
-    )
+    .filter((x) => inOrder(x.want, (a, b) => a === b))
     .sort((a, b) => size(b) - size(a));
   if (exact.length) return hero(exact[0].h);
-  const close = all.filter(
-    (x) => size(x) >= 5 && inOrder(x.want, (a, b) => b.length >= 4 && nearly(a, b)),
-  );
+  const close = all.filter((x) => size(x) >= 4 && inOrder(x.want, nearly));
   return close.length === 1 ? hero(close[0].h) : null;
 }

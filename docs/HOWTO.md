@@ -611,7 +611,8 @@ and a rarity (players start Common, odds and ends Rare; a hero starts at its tie
 Uncommon, SSR Rare, UR Epic, told from the sticker's name ("Fiery Marlena" is Marlena) or, when the
 name matches no hero, from what Claude can read on the picture, and Epic when neither settles it:
 the line under the form says which, and the rarity can still be changed; a new hero in the game is
-one more line in `js/lantern-heroes.js`; players' rarity and rank
+one more line in `js/lantern-heroes.js`, and the portrait sheet made again with its portrait
+(`node _scripts/make_hero_sheet.mjs <folder of portraits>`); players' rarity and rank
 follow the game from the next day, while a hero or an odds-and-ends sticker keeps its rarity). **Send for approval**: it waits in
 the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
 stickers join the game with the next site update. Until then, **Edit details** on a sent
