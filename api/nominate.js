@@ -71,6 +71,14 @@ async function respond(req, res) {
       // its list so a slow tracker never holds it up (owner request, 2026-11-18). The same
       // for everyone and public on the tracker, so Vercel may keep it a few minutes.
       if (req.query?.pictures) {
+        // One address only (2026-12-24, as /api/state?scope=tracker the day before): a
+        // made-up extra (?x=1, ?x=2 …) was a new answer each time, each costing up to 30 of
+        // the day's 1,000 tracker requests
+        if (Object.keys(req.query).some((k) => k !== 'pictures') || req.query.pictures !== '1') {
+          res.setHeader('Cache-Control', 'public, s-maxage=3600');
+          res.setHeader('Location', '/api/nominate?pictures=1');
+          return res.status(307).end();
+        }
         const tags = Object.keys(nominations || {}).slice(0, 30);
         const found = await Promise.all(
           tags.map((tag) => fetchAlliance(tag, { timeoutMs: 3000, use: 'alliance' })),

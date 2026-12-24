@@ -301,16 +301,18 @@ function applyFillToTerritory(svg, cityId, fillColor) {
 
 /** The map's owners and which map our server is on (both empty when the Gist can't be read). */
 async function getLiveMapState() {
-  if (!process.env.GIST_ID) return { mapState: null, seasons: {} };
+  if (!process.env.GIST_ID) return { mapState: null, seasons: {}, read: true };
 
   try {
     const gist = await readGist({ timeoutMs: 2000 });
     return {
       mapState: gistJson(gist, 'map-state.json'),
       seasons: gistJson(gist, SEASONS_FILE, {}),
+      read: true,
     };
   } catch (err) {
-    return { mapState: null, seasons: {} }; // render with defaults rather than fail the image
+    // render with defaults rather than fail the image (`read`: not one to keep, below)
+    return { mapState: null, seasons: {}, read: false };
   }
 }
 
@@ -341,7 +343,7 @@ async function handler(req, res) {
     if (rawView.startsWith('alliance')) view = 'alliance';
     if (rawView.startsWith('resource')) view = 'resource';
 
-    const { mapState, seasons } = await getLiveMapState();
+    const { mapState, seasons, read } = await getLiveMapState();
     const asked = String(req.query.season || '');
     const season = asked === '2' ? 2 : asked === '1' ? 1 : seasonOf(SERVER, seasons);
     const svg = season === 2 ? rawS2Svg : rawSvg;
@@ -460,7 +462,11 @@ async function handler(req, res) {
     const revision = req.query.v;
     res.setHeader('Content-Type', 'image/png');
 
-    if (revision) {
+    if (!read) {
+      // Drawn without the owners (the data couldn't be read in time): never kept. 2026-12-24:
+      // it was kept for a year under the very address /map uses, until the next approval.
+      res.setHeader('Cache-Control', 'no-store');
+    } else if (revision) {
       // Edge caches for 7 days; any new map change gets a new ?v= hash and bypasses this
       res.setHeader(
         'Cache-Control',

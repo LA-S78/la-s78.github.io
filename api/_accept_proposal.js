@@ -24,6 +24,7 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
  */
 import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
+import { sameTag } from './_alliances.js';
 import { SEASON2_SQUARE, plainTag } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
@@ -302,7 +303,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
       // 4. CAPITOL DEFENSE OVERRIDE (MODEL 1: SWAP OR INSTALLMENT BUYOUT)
       // ======================================================================
       case 'override': {
-        const { targetWeek, threatName, action: declaredAction } = payload || {};
+        const { targetWeek, threatName, action: declaredAction, displacedAlly } = payload || {};
         if (!targetWeek || !threatName) {
           return jsonResult(400, { error: 'Missing targetWeek or threatName' });
         }
@@ -368,6 +369,15 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           if (declaredAction === 'swap' && result.action !== 'swap') {
             throw new Error(
               'Another override was approved since this one was proposed: it would now be a buyout, not a swap. Reject it and propose it again.',
+            );
+          }
+
+          // Nor a different alliance moved than the one the message names (2026-12-24: the
+          // name shown to the Stewards came from the proposer's page, so a schedule changed
+          // since, a new round or another override, moved or bought out someone else)
+          if (displacedAlly && !sameTag(displacedAlly, result.displacedAlliance)) {
+            throw new Error(
+              `Week ${Number(targetWeek)} is now [${result.displacedAlliance}]'s, not [${displacedAlly}]'s as this proposal says. Reject it and propose it again.`,
             );
           }
 

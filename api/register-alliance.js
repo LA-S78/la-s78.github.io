@@ -225,6 +225,8 @@ async function respond(req, res) {
       allianceRecord.color = cleanColor;
 
       state.lastUpdated = new Date().toISOString();
+      // (a new colour is a new picture: /map's pictures are kept by this, api/_bot_map.js)
+      state.revision = Date.now().toString(36);
 
       return {
         files: { 'map-state.json': state },
