@@ -1946,121 +1946,128 @@ sticker_check:
   ach_earned: Titolo ottenuto
   no_shiny_ach: Nessuno Shiny per questo obiettivo
 sticker_new:
-  title_editor: Editor adesivi
-  help_editor_pic: Crea un nuovo adesivo a partire dall'immagine grezza di un giocatore, o tocca l'immagine di un adesivo nell'album per rifarne uno già presente nel gioco. Scegli l'immagine, controlla l'anteprima, indica di chi si tratta e invialo. Uno Steward lo approverà e gli adesivi approvati entreranno nel gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questa pagina.
+  title_editor: Editor sticker
+  help_editor_pic: Crea un nuovo sticker dall'immagine grezza di un giocatore, oppure tocca l'immagine di uno sticker in Arte sticker per rifarne uno già presente nel gioco. Scegli l'immagine, controlla l'anteprima, indica di chi si tratta e invialo. Uno Steward lo approverà e gli sticker approvati verranno aggiunti al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questa sezione.
   raw: Immagine grezza (PNG, WebP o JPEG)
   preview_light: Sull'album
   preview_dark: Su sfondo scuro
   remove_bg: Rimuovi lo sfondo
-  tolerance: Quantità di colore dello sfondo da rimuovere
-  outline: Aggiungi un bordo bianco
-  made_size: 'L''adesivo: {w} × {h} px prima dell''adattamento a 480.'
-  solid_warning: 'L''immagine ha uno sfondo pieno: rimuovilo, altrimenti l''adesivo sarà un quadrato.'
-  empty: 'Non è rimasto nulla dell''immagine: rimuovi meno sfondo.'
-  bad_type: Questo formato immagine non è leggibile dallo strumento (PNG, WebP o JPEG).
-  name: Nome sull'adesivo
-  id: ID adesivo (lettere e cifre; non cambia mai)
-  kind: Di chi si tratta
+  tolerance: Quanta parte del colore di sfondo rimuovere
+  outline: Aggiungi un contorno bianco
+  made_size: 'Lo sticker: {w} × {h} px prima dell''adattamento a 480.'
+  solid_warning: 'L''immagine ha uno sfondo solido: rimuovilo, altrimenti lo sticker risulterà quadrato.'
+  empty: 'Non rimane nulla dell''immagine: rimuovi una parte minore dello sfondo.'
+  bad_type: Questo formato immagine non è leggibile dallo strumento (usa PNG, WebP o JPEG).
+  name: Nome sullo sticker
+  id: ID dello sticker (lettere e cifre; non cambia mai)
+  kind: Chi è
   kind_member: Un giocatore WLO
   kind_guest: Un ospite da un'altra alleanza
-  kind_extra: Varie (non un giocatore)
+  kind_extra: Varie ed eventuali (non un giocatore)
   kind_hero: Un eroe (un personaggio di Last Asylum)
-  kind_member_note: Rango e rarità seguiranno il giocatore nel gioco dal giorno successivo; questi sono solo un inizio.
-  kind_guest_note: Un ospite ottiene le sue pagine nell'album. Aggiungi il suo server solo se proviene da un altro server.
-  kind_extra_note: 'Non un giocatore: la sua rarità rimane quella scelta qui.'
+  kind_hero_about: 'Uno degli eroi del gioco, non un giocatore: si trova nella pagina Eroi dell''album. La sua rarità segue il grado dell''eroe nel gioco (SR Non comune, SSR Raro, UR Epico) e rimane quella scelta qui.'
+  hero_by_name: "{hero} è {tier} nel gioco: {rarity}."
+  hero_by_picture: 'L''immagine mostra {hero} ({tier} nel gioco): {rarity}. Modificalo se è errato.'
+  hero_by_tier: 'L''immagine è contrassegnata come {tier}: {rarity}.'
+  hero_no_match: 'Nessun eroe corrisponde a questo nome: sarà impostato come Epico a meno che tu non ne scelga un altro.'
+  hero_looking: Nessun eroe corrisponde a questo nome. Analizzo l'immagine...
+  hero_not_seen: 'Nessun eroe corrisponde a questo nome e l''immagine non chiarisce: sarà impostato come Epico a meno che tu non ne scelga un altro.'
+  kind_member_note: Il rango e la rarità seguiranno il giocatore nel gioco a partire dal giorno successivo; queste sono solo impostazioni iniziali.
+  kind_guest_note: Un ospite riceve le proprie pagine dell'album. Aggiungi il suo server solo se proviene da un altro server.
+  kind_extra_note: 'Non un giocatore: la rarità rimane quella scelta qui.'
   rank: Rango
   alliance: Tag della sua alleanza
   server: Il suo server (solo se diverso)
   rarity: Rarità
-  player_either: Nome nel gioco (esatto), o l'ID
-  pid_either: ID giocatore (privato), o il nome
-  pid_kept: 'Salvato: scrivi per cambiare'
+  player_either: Nome nel gioco (esatto) o ID giocatore
+  pid_either: ID giocatore (privato) o il nome
+  pid_kept: 'Salvato: digita per cambiare'
   by_id: Giocatore trovato tramite ID
   send: Invia per approvazione
-  sending: Invio in corso…
-  sent: "{name} è stato inviato. Attende l'approvazione di uno Steward qui sotto."
-  too_big: L'immagine è troppo grande per essere inviata. Salvala con dimensioni minori e riprova.
-  list_title: Adesivi inviati
+  sending: Invio in corso...
+  sent: "{name} è stato inviato. In attesa dell'approvazione di uno Steward qui sotto."
+  too_big: L'immagine è troppo grande per essere inviata. Salvala in formato ridotto e riprova.
+  list_title: Sticker inviati
   download_approved: Scarica approvati ({n})
   downloaded: Salvato come {file}. Invia il file a Claude con il prossimo aggiornamento.
-  loading: Caricamento…
-  failed: 'Impossibile caricare l''elenco: {error}'
-  none: Nessun adesivo in attesa.
+  loading: Caricamento in corso...
+  failed: 'Impossibile caricare la lista: {error}'
+  none: Nessuno sticker in attesa.
   has_id: ID giocatore salvato
   sent_by: Inviato da {name}, {date}
   approved_by: approvato da {name}
   status_waiting: In attesa di approvazione
-  status_approved: 'Approvato: sarà aggiunto col prossimo aggiornamento'
+  status_approved: 'Approvato: sarà aggiunto al prossimo aggiornamento'
   status_added: Nel gioco
   approve: Approva
   reject: Rifiuta
-  withdraw: Ritira
-  clear: Rimuovi dall'elenco
+  withdraw: Rimuovi
+  clear: Elimina dalla lista
   press_again: Premi di nuovo
   details: Modifica dettagli
-  details_title: Dettagli di {name}. L'ID e le immagini restano invariati.
+  details_title: Dettagli di {name}. L'ID e le immagini rimangono invariati.
   details_save: Salva i dettagli
   details_cancel: Annulla
-  details_saved: Dettagli di {name} salvati.
+  details_saved: I dettagli di {name} sono stati salvati.
   changed_by: dettagli modificati da {name}
-  error_name: Dai un nome all'adesivo.
+  error_name: Dai un nome allo sticker.
   error_id: L'ID deve contenere da 2 a 24 lettere o cifre.
-  error_taken: Esiste già un adesivo con questo ID. Cambialo.
+  error_taken: Uno sticker con questo ID esiste già. Cambia l'ID.
   error_player_or_id: Inserisci il nome nel gioco del giocatore o il suo ID giocatore.
   error_alliance: Inserisci il tag dell'alleanza dell'ospite.
   error_server: Il server deve essere un numero.
-  error_pid: Un ID giocatore contiene solo cifre.
+  error_pid: L'ID giocatore contiene solo cifre.
   error_picture: Impossibile leggere le immagini. Prova un altro file.
-  error_opaque: L'adesivo non ha uno sfondo trasparente. Rimuovi prima lo sfondo.
-  error_gone: Quell'adesivo non è più nell'elenco.
-  error_stewards_only: Solo gli Steward possono fare questo.
-  error_login: Accedi di nuovo, poi riprova.
+  error_opaque: Lo sticker non ha uno sfondo trasparente. Rimuovi prima lo sfondo.
+  error_gone: Quello sticker non è più in lista.
+  error_stewards_only: Solo gli Steward possono compiere questa azione.
+  error_login: Accedi nuovamente e riprova.
   error_failed: Qualcosa è andato storto. Riprova.
-  editing: 'Modifica di {name}: ricrealo dall''immagine grezza, poi invia la nuova immagine per l''approvazione. Il nome e i dettagli rimangono invariati.'
+  editing: 'Modifica di {name}: ricrealo dalla sua immagine grezza, poi invia la nuova immagine per l''approvazione. Il nome e i dettagli rimangono invariati.'
   edit_cancel: Annulla la modifica
   send_edit: Invia la nuova immagine per l'approvazione
   check_ai: Controlla prima con Claude
-  checking: Claude sta controllando l'adesivo…
+  checking: Claude sta controllando lo sticker...
   check_ok: 'Controllo di Claude: nulla da correggere.'
-  check_found: 'Il controllo di Claude ha trovato qualcosa da verificare:'
-  check_note: Correggilo e invia di nuovo (verrà ricontrollato), oppure premi Invia comunque.
+  check_found: 'Il controllo di Claude ha rilevato qualcosa:'
+  check_note: Correggi e invia di nuovo (verrà ricontrollato), oppure premi Invia comunque.
   send_anyway: Invia comunque
-  check_error_not_set_up: Il controllo non è configurato (manca la chiave di Claude). Premi Invia comunque o disattiva il controllo.
-  check_error_resting: Il budget di Claude di questo mese è esaurito. Premi Invia comunque o disattiva il controllo.
+  check_error_not_set_up: Il controllo non è configurato (nessuna chiave Claude). Premi Invia comunque o disattiva il controllo.
+  check_error_resting: Il budget di Claude per questo mese è esaurito. Premi Invia comunque o disattiva il controllo.
   check_error_picture: Impossibile leggere le immagini per il controllo. Premi Invia comunque o disattiva il controllo.
-  check_error_failed: Il controllo non ha funzionato questa volta. Premi Invia per riprovare o disattiva il controllo.
+  check_error_failed: Il controllo non ha funzionato stavolta. Premi Invia per riprovare o disattiva il controllo.
   check_kind_leftover_background: Sfondo residuo
   check_kind_missing_part: Parte mancante
   check_kind_cut_off: Tagliato
-  check_kind_outline: Bordo
+  check_kind_outline: Contorno
   check_kind_specks: Macchie
   check_kind_text: Testo residuo
   check_kind_other: Altro
-  edit_loading: Caricamento dell'immagine grezza di {name}…
-  edit_no_raw: "{name} non ha un'immagine grezza salvata, quindi viene caricata l'immagine dell'adesivo."
+  edit_loading: Caricamento immagine grezza di {name}...
+  edit_no_raw: "{name} non ha un'immagine grezza salvata, verrà caricata l'immagine dello sticker."
   edit_failed: Impossibile caricare l'immagine di {name}.
-  sent_edit: La nuova immagine di {name} è stata inviata. Attende l'approvazione di uno Steward qui sotto.
-  undo_sent: L'annullamento dell'ultima modifica di {name} attende l'approvazione di uno Steward qui sotto.
-  mode_edit: Nuova immagine per un adesivo nel gioco
-  mode_undo: 'Annulla l''ultima modifica: ritorna l''immagine precedente'
-  mode_alt: Arte alternativa per un adesivo nel gioco
-  mode_altedit: Nuova immagine per l'arte alternativa di un adesivo
-  editing_alt: 'Modifica dell''arte alternativa di {name}: ricreala dall''immagine grezza, o scegli una nuova immagine grezza per sostituirla, poi invia la nuova immagine per l''approvazione.'
-  sent_altedit: La nuova arte alternativa per {name} è stata inviata. Attende l'approvazione di uno Steward qui sotto.
-  error_no_alt: Quell'adesivo non ha un'arte alternativa da modificare.
-  error_altedit_waiting: Una nuova immagine per l'arte alternativa di quell'adesivo è già in attesa. Approvala, rifiutala o rimuovila prima.
-  alt_adding: 'Aggiunta arte alternativa per {name}: scegli l''immagine grezza e controlla l''anteprima, poi inviala per l''approvazione. Il nome e i dettagli sono quelli dell''adesivo originale, quindi sono bloccati.'
+  sent_edit: La nuova immagine di {name} è stata inviata. In attesa dell'approvazione di uno Steward qui sotto.
+  undo_sent: L'annullamento dell'ultima modifica di {name} è in attesa dell'approvazione di uno Steward.
+  mode_edit: Nuova immagine per uno sticker nel gioco
+  mode_undo: 'Annulla l''ultima modifica: ripristina l''immagine precedente'
+  mode_alt: Arte alternativa per uno sticker nel gioco
+  mode_altedit: Nuova immagine per l'arte alternativa di uno sticker
+  editing_alt: 'Modifica dell''arte alternativa di {name}: ricreala dall''immagine grezza o scegli una nuova immagine grezza per sostituirla, poi invia per l''approvazione.'
+  sent_altedit: La nuova arte alternativa per {name} è stata inviata. In attesa dell'approvazione di uno Steward.
+  error_no_alt: Quello sticker non ha arte alternativa da modificare.
+  error_altedit_waiting: Una nuova immagine per l'arte alternativa di questo sticker è già in attesa. Approvala, rifiutala o eliminala prima.
+  alt_adding: 'Aggiunta arte alternativa per {name}: scegli l''immagine grezza, controlla l''anteprima e invia per l''approvazione. Nome e dettagli sono bloccati poiché ereditati dallo sticker.'
   alt_cancel: Annulla arte alternativa
   send_alt: Invia arte alternativa per l'approvazione
-  sent_alt: L'arte alternativa per {name} è stata inviata. Attende l'approvazione di uno Steward qui sotto.
-  error_has_alt: Quell'adesivo ha già un'arte alternativa.
-  error_alt_waiting: L'arte alternativa per quell'adesivo è già in attesa. Approvala, rifiutala o rimuovila prima.
+  sent_alt: L'arte alternativa per {name} è stata inviata. In attesa dell'approvazione di uno Steward.
+  error_has_alt: Quello sticker ha già un'arte alternativa.
+  error_alt_waiting: Un'arte alternativa per quello sticker è già in attesa. Approvala, rifiutala o eliminala prima.
   pic_new: Nuova immagine
   pic_now: Immagine attuale
-  pic_back: Immagine precedente
-  error_edit_waiting: Una modifica o un annullamento per quell'adesivo è già in attesa. Approvalo, rifiutalo o rimuovilo prima.
-  error_pending: Una modifica e un annullamento dello stesso adesivo non possono essere in attesa contemporaneamente. Gestisci prima quella esistente.
-  error_not_edited: Quell'adesivo non è stato modificato, quindi non c'è nulla da annullare.
+  pic_back: Immagine ripristinata
+  error_edit_waiting: Una modifica o un annullamento per quello sticker è già in attesa. Approvalo, rifiutalo o eliminalo prima.
+  error_pending: Non possono esserci una modifica e un annullamento in attesa contemporaneamente. Gestisci prima quella esistente.
+  error_not_edited: Quello sticker non è stato modificato, non c'è nulla da annullare.
 key_maker:
   title: Generatore di chiavi
   help: 'Crea chiavi e segreti per le impostazioni del sito in Vercel. Vengono generati qui nel tuo browser e non vengono mai inviati da nessuna parte: copiali in Vercel, poi lascia la pagina e verranno eliminati.'
