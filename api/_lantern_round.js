@@ -224,15 +224,39 @@ export function rollPrizes(score, { rand = Math.random, stickers = STICKERS } = 
  * The end's stickers into the albums, once (the first to get here: `prized`). Returns the
  * round's state with them.
  */
+// KEYS[1] the round's state, KEYS[2..] the winners; ARGV their stickers, in the same order.
+// Their copies now, or nothing if the prizes were given already.
+const PRIZE_SCRIPT = `
+if redis.call('HSETNX', KEYS[1], 'prized', '1') == 0 then return false end
+local out = {}
+for i = 2, #KEYS do out[i - 1] = redis.call('HINCRBY', KEYS[i], 'c:' .. ARGV[i - 1], 1) end
+return out`;
+
 export async function givePrizes(round, state, { rand = Math.random, env = process.env } = {}) {
   const k = keys(env, round.id);
-  const [first] = await store([['HSETNX', k.state, 'prized', '1']], { env });
-  if (Number(first) !== 1) return roundState(round.id, { env });
+  // Marked and given in one script (2026-12-24: the mark was saved first and each sticker by
+  // its own request, so a failure part-way left the later winners with nothing, for good)
+  const [[already]] = await store([['HMGET', k.state, 'prized']], { env });
+  if (already) return roundState(round.id, { env });
   const prizes = rollPrizes(state.score, { rand, stickers: await currentStickers({ env }) });
-  for (const { uid, sticker } of prizes) {
-    const player = `${lanternPrefix(env)}p:${uid}`;
-    const [count] = await store([['HINCRBY', player, `c:${sticker.id}`, 1]], { env });
-    const dupe = Number(count) > 1;
+  const players = prizes.map(({ uid }) => `${lanternPrefix(env)}p:${uid}`);
+  const [counts] = await store(
+    [
+      [
+        'EVAL',
+        PRIZE_SCRIPT,
+        1 + players.length,
+        k.state,
+        ...players,
+        ...prizes.map((p) => p.sticker.id),
+      ],
+    ],
+    { env },
+  );
+  if (!Array.isArray(counts)) return roundState(round.id, { env });
+  for (const [i, { uid, sticker }] of prizes.entries()) {
+    const player = players[i];
+    const dupe = Number(counts[i]) > 1;
     const xp = stickerXp(sticker.rarity, { duplicate: dupe });
     await store(
       [
@@ -376,7 +400,16 @@ export async function startRound({
   }
   const runMs = ROUND_STEPS * STEP_MS + 15000;
   const [lock] = await store([['SET', k.lock, String(now), 'NX', 'PX', runMs]], { env });
-  if (lock !== 'OK') return null; // one is running
+  // (the gap is given back when no round starts after all: it used to be kept, so a stoke's
+  // round that met a running one, or that Discord refused, stopped every other for 30 minutes)
+  const noRound = async () => {
+    await store([['DEL', k.lock], ...(force ? [] : [['DEL', k.gap]])], { env }).catch(() => {});
+    return null;
+  };
+  if (lock !== 'OK') {
+    if (!force) await store([['DEL', k.gap]], { env }).catch(() => {});
+    return null; // one is running
+  }
   if (inMessage && move) {
     // (the lock is held, so nothing else redraws the message meanwhile)
     const moved = await move().catch((err) => {
@@ -409,9 +442,8 @@ export async function startRound({
       console.error('Spark round: not shown:', err.message);
     }
     if (!shown?.ok) {
-      await store([['DEL', k.lock]], { env });
       if (shown) console.error('Spark round: not shown:', shown.status);
-      return null;
+      return noRound();
     }
   }
   round.start = inMessage ? Date.now() : now;

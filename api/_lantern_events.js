@@ -149,6 +149,20 @@ const giftsIn = (ev) => ev?.gifts || (ev?.gift ? [ev.gift] : []);
 /** When the last event ended (solved, run out, or 0 if none). */
 const endedAt = (ev) => (ev ? Math.min(ev.end ?? ev.until, ev.until) : 0);
 
+/**
+ * A running event after the fire went cold and was relit (pure; 2026-12-24). A gale's drain was
+ * set from the level it began at and kept after a relight, so a level-30 fire relit at level 1
+ * went cold again in two minutes: one player could relight six times in a gale, each rewarded.
+ * It now follows the relit fire's own burn. A thief's haul counts from the relight: what it
+ * took before went out with the fire.
+ */
+export function relitEvent(ev, b, now) {
+  if (!ev || ev.end || !ev.drain) return ev;
+  if (ev.kind === 'gale') return { ...ev, drain: GALE_EXTRA * burnOf(b) };
+  if (ev.kind === 'thief') return { ...ev, from: now };
+  return ev;
+}
+
 /** A new event of this kind on the beacon (pure). `rand`: the thief's barrel. */
 export function startEvent(b, kind, { now, rand = Math.random }) {
   const base = { kind, at: now };
@@ -222,14 +236,18 @@ export function applyShield(
 export function applySearch(b, { uid, name, spot, now, rand = Math.random, stickers = STICKERS }) {
   if (!eventOn(b, now) || b.event.kind !== 'thief') return { result: 'none' };
   const ev = b.event;
-  const n = Number(spot);
+  // (a number or its digits: `null`, '' and `true` used to count as barrel 0 or 1)
+  const n = /^\d+$/.test(String(spot)) && typeof spot !== 'boolean' ? Number(spot) : NaN;
   if (!Number.isInteger(n) || n < 0 || n >= THIEF_SPOTS) return { result: 'none' };
   if (ev.searched.some((x) => x.uid === uid)) return { result: 'already' };
   if (ev.searched.some((x) => x.spot === n)) return { result: 'searched' };
   const searched = [...ev.searched, { uid, name: String(name).slice(0, 60), spot: n }];
   if (n !== ev.spot) return { beacon: { ...b, event: { ...ev, searched } }, result: 'miss' };
   // Caught: the oil it stole goes back in (the beacon measured now, the drain over)
-  const stolen = drained(ev, ev.at, now);
+  // (only what it took from a burning fire: not the time it lay cold, nor before a relight)
+  const from = ev.from ?? ev.at;
+  const until = fuelAt(b, now) > 0 ? now : Math.max(from, whenCold(b) ?? from);
+  const stolen = drained(ev, from, until);
   const fuel = Math.min(100, fuelAt(b, now) + stolen);
   return {
     beacon: {
@@ -277,7 +295,9 @@ export function applyKindling(b, { uid, name, now, rand = Math.random, stickers 
  * give back; bought: this paid it off, the oil is in), or { result: 'none', back: n }.
  */
 export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers = STICKERS }) {
-  if (!eventOn(b, now) || b.event.kind !== 'caravan') return { result: 'none', back: n };
+  // (refunded: the 5-minute check gave everyone's coins back a moment before this chip landed)
+  if (!eventOn(b, now) || b.event.kind !== 'caravan' || b.event.refunded)
+    return { result: 'none', back: n };
   const ev = b.event;
   const had = ev.paid.reduce((t, x) => t + x.n, 0);
   const used = Math.max(0, Math.min(n, ev.need - had));

@@ -971,6 +971,7 @@ async function helpEvent(btn) {
     // Nothing came of it: the button is given back (it stayed greyed until the next redraw)
     if (!done && state.data) drawEvent();
     tick();
+    freeButtons();
   }
 }
 
@@ -1280,7 +1281,8 @@ async function giveGoal(btn) {
   if (!out) return;
   if (out.result === 'done') return say([t('trader_goal_done')], '', 'ln-shop-toast');
   if (out.result === 'poor') return say([t('no_coins')], 'bad', 'ln-shop-toast');
-  const g = state.data.shop.trader.goal;
+  const g = state.data.shop?.trader?.goal;
+  if (!g) return;
   say(
     [
       t('trader_gave', { n: out.given }),
@@ -1406,6 +1408,18 @@ async function buy(btn) {
   );
 }
 
+/**
+ * The buttons drawn greyed while a request was on its way, given back (2026-12-24: an answer's
+ * full redraw came while the page was still busy, so after an event press the Shop and Style
+ * buttons, and after any press the achievements' Shiny button, stayed greyed until the next
+ * check, up to five minutes).
+ */
+function freeButtons() {
+  if (!state.data) return;
+  drawShop();
+  drawAchievements();
+}
+
 /** A shop request: the answer's result, the page brought up to date (null on failure). */
 async function shopAction(body, where = 'ln-shop-toast') {
   if (state.busy) return null;
@@ -1424,7 +1438,7 @@ async function shopAction(body, where = 'ln-shop-toast') {
     return null;
   } finally {
     state.busy = false;
-    if (state.data) drawShop();
+    freeButtons();
   }
 }
 
@@ -1609,6 +1623,9 @@ let armedTimer = null;
 function pressedTwice(btn, asking) {
   if (btn.classList.contains('is-sure')) {
     clearTimeout(armedTimer);
+    // (no longer armed: a second press that failed left it on "Press again…" with no time
+    // limit, and one tap minutes later then burned or bought at once)
+    disarm(btn);
     return true;
   }
   document.querySelectorAll('.is-sure').forEach((b) => disarm(b));
@@ -1894,7 +1911,9 @@ function drawTabs() {
     style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
   };
   for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
-  if (empty[state.tab]) state.tab = 'album';
+  // (not before the game has loaded: the Trader's part starts hidden, so the tab a player
+  // left on Trader was never come back to)
+  if (empty[state.tab] && state.data) state.tab = 'album';
   for (const id of TABS) {
     const on = id === state.tab;
     const tab = $(`ln-tab-${id}`);
@@ -2149,7 +2168,7 @@ async function act(action) {
   } finally {
     state.busy = false;
     tick();
-    if (state.data) drawShop(); // its buttons wait while a stoke or claim is on its way
+    freeButtons(); // they wait while a stoke or claim is on its way
   }
 }
 

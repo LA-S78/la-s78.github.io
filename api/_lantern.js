@@ -87,7 +87,7 @@ import {
 } from './_lantern_shop.js';
 import { flameOf, wornFlame } from './_lantern_flames.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
-import { dampOn, eventView } from './_lantern_events.js';
+import { dampOn, eventView, relitEvent } from './_lantern_events.js';
 
 const MIN = 60 * 1000;
 const HOUR = 60 * MIN;
@@ -353,6 +353,10 @@ export function applyStoke(
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
+      // A relight under an event: its drain follows the new fire (api/_lantern_events.js)
+      ...(relit && b.event
+        ? { event: relitEvent(b.event, { level, reserve: hearth.reserve || 0 }, now) }
+        : {}),
     },
     relit,
     flared,
@@ -483,6 +487,19 @@ local cur = redis.call('GET', KEYS[1])
 if (cur or '') ~= ARGV[1] then return 0 end
 redis.call('SET', KEYS[1], ARGV[2])
 return 1`;
+
+// A claim: the beacon saved as SAVE_SCRIPT does and, in the same script, the sticker put in the
+// claimer's album (KEYS[2]; ARGV[3] its id, ARGV[4] '1' if Shiny). 2026-12-24: the sticker went
+// in by a second request, so a failure between the two took the drop from everyone and gave it
+// to nobody. { 1, copies now, Shiny copies before } or { 0 }.
+const CLAIM_SCRIPT = `
+local cur = redis.call('GET', KEYS[1])
+if (cur or '') ~= ARGV[1] then return { 0 } end
+redis.call('SET', KEYS[1], ARGV[2])
+local before = tonumber(redis.call('HGET', KEYS[2], 's:' .. ARGV[3]) or '0') or 0
+local count = redis.call('HINCRBY', KEYS[2], 'c:' .. ARGV[3], 1)
+if ARGV[4] == '1' then redis.call('HINCRBY', KEYS[2], 's:' .. ARGV[3], 1) end
+return { 1, count, before }`;
 
 // Saves that meet another one try again after a short random pause, for up to this long (well
 // within the 3 seconds Discord gives a button's answer)
@@ -1556,27 +1573,30 @@ export function ownAvatar(url, uid) {
  * find a day for everyone, which matters most to those who play least. `daily` on the player
  * holds the day it was last given; DAILY_SCRIPT sets it once (1), or 0 if it's already today's.
  */
+// (2026-12-24: the sticker is given in the same script that marks the day; it was a second
+// request, and a failure between the two lost that day's bonus. ARGV[2] the sticker, ARGV[3]
+// '1' if Shiny; answers its copies now.)
 const DAILY_SCRIPT = `
 if redis.call('HGET', KEYS[1], 'daily') == ARGV[1] then return 0 end
 redis.call('HSET', KEYS[1], 'daily', ARGV[1])
-return 1`;
+local count = redis.call('HINCRBY', KEYS[1], 'c:' .. ARGV[2], 1)
+if ARGV[3] == '1' then redis.call('HINCRBY', KEYS[1], 's:' .. ARGV[2], 1) end
+return count`;
 export const utcDay = (now) => new Date(now).toISOString().slice(0, 10);
 
 /** The daily bonus, if today's is still owed: { sticker, rarity, shiny, duplicate, xp } or null. */
-async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, env }) {
+async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, env }) {
   // Off only for older tests that count every sticker a stoke gives (as LANTERN_REROLL_ON)
   if (env.LANTERN_DAILY_OFF === '1') return null;
-  const [owed] = await store([['EVAL', DAILY_SCRIPT, 1, k.player, utcDay(now)]], { env });
-  if (Number(owed) !== 1) return null;
+  // (`last`: the day read with the stoke, so most stokes ask the store nothing here)
+  if (last === utcDay(now)) return null;
   const sticker = rollSticker(rand, stickers);
   const shiny = rand() < shinyChance(level) + LUCKY_STEP * (hearth.lucky || 0);
   const [count] = await store(
-    [
-      ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-      ...(shiny ? [['HINCRBY', k.player, `s:${sticker.id}`, 1]] : []),
-    ],
+    [['EVAL', DAILY_SCRIPT, 1, k.player, utcDay(now), sticker.id, shiny ? '1' : '0']],
     { env },
   );
+  if (!(Number(count) > 0)) return null; // another stoke of theirs had it meanwhile
   const duplicate = Number(count) > 1;
   const xp = boosted(stickerXp(sticker.rarity, { shiny, duplicate }), boost);
   await store(
@@ -1624,6 +1644,7 @@ export async function stoke({
           'flames',
           'dark',
           'villager',
+          'daily',
         ],
         ['GET', k.dropHold],
       ],
@@ -1678,6 +1699,7 @@ export async function stoke({
           now,
           rand,
           boost,
+          last: mine?.[9],
           env,
         })
       : null;
@@ -1837,11 +1859,25 @@ export async function claim({
       if (lastClaim) delete lastClaim.uid;
       return { gone: true, lastClaim };
     }
+    const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
     const [saved] = await store(
-      [['EVAL', SAVE_SCRIPT, 1, k.beacon, raw || '', JSON.stringify(out.beacon)]],
+      [
+        [
+          'EVAL',
+          CLAIM_SCRIPT,
+          2,
+          k.beacon,
+          k.player,
+          raw || '',
+          JSON.stringify(out.beacon),
+          sticker.id,
+          out.drop.shiny ? '1' : '0',
+        ],
+      ],
       { env },
     );
-    if (Number(saved) !== 1) continue;
+    if (Number(saved?.[0]) !== 1) continue;
+    const [, count, shinyBefore] = saved;
     await announceBeacon(out.beacon, {
       env,
       now,
@@ -1851,15 +1887,7 @@ export async function claim({
         { sticker: out.drop.sticker, rarity: out.drop.rarity, shiny: Boolean(out.drop.shiny) },
       ),
     });
-    const sticker = STICKERS.find((s) => s.id === out.drop.sticker) || STICKERS[0];
-    const [count, mine, shinyBefore] = await store(
-      [
-        ['HINCRBY', k.player, `c:${sticker.id}`, 1],
-        ['HMGET', k.player, 'boost', 'boostUntil', 'achNew'],
-        ['HGET', k.player, `s:${sticker.id}`],
-      ],
-      { env },
-    );
+    const [mine] = await store([['HMGET', k.player, 'boost', 'boostUntil', 'achNew']], { env });
     const duplicate = Number(count) > 1;
     const shinies = (Number(shinyBefore) || 0) + (out.drop.shiny ? 1 : 0);
     // A spare copy of this sticker now (two plain or two Shiny), so it could be rerolled at once
@@ -1872,7 +1900,6 @@ export async function claim({
       ['HINCRBY', k.player, 'xp', xp],
       ['HSET', k.player, 'name', String(name).slice(0, 60)],
     ];
-    if (out.drop.shiny) cmds.push(['HINCRBY', k.player, `s:${sticker.id}`, 1]);
     cmds.push(...countCmds(lanternPrefix(env), uid, 'stickers', 1, now));
     if (out.drop.shiny) cmds.push(...countCmds(lanternPrefix(env), uid, 'shiny', 1, now));
     const [xpTotal] = await store(cmds, { env });
