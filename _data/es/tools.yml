@@ -2248,69 +2248,70 @@ board_pings:
   saved_none: Guardado. Los turnos no se notificarán.
 season_pauses:
   title: Pausas de temporada
-  help: Entre temporadas, la Guerra de Reinos puede estar en pausa y el Rey congelado. Prográmalo aquí y el calendario, los recordatorios y Discord lo seguirán.
+  part_ended: Esta parte ha terminado, por lo que ya no se puede cambiar.
+  help: Entre temporadas, la Guerra de Reinos puede estar en pausa y el Rey congelado en su lugar. Prográmalo aquí y el calendario, los recordatorios y Discord lo seguirán.
   none: No hay pausas programadas.
-  new: Programar una pausa
+  new: Programar pausa
   starts: Comienza
   name: Nombre
-  name_placeholder: p. ej. Descanso Temporada 3
+  name_placeholder: ej. Descanso de temporada 3
   kvk: Guerra de Reinos en pausa
-  kvk_help: Sin batallas, recordatorios, botones de resultado o recompensa de Batalla Real. Sin anulaciones de defensa ni nuevas recompras; las recompras ya acordadas siguen pagándose.
+  kvk_help: Sin batallas, recordatorios, botones de resultado o recompensa de Rey de la Batalla. Sin cambios de defensa ni nuevas compras; las compras ya acordadas siguen pagándose.
   capitol: Capitolio congelado
-  capitol_help: 'El Rey mantiene el Capitolio: sin captura y sin guarnición. Los cofres de recompensa solo se entregan si hay un Rey.'
+  capitol_help: 'El Rey mantiene el Capitolio: no hay captura ni guarnición. Los cofres de recompensa solo se reparten si hay un Rey.'
   ends: Termina
   ends_monday: Termina (un lunes)
   open: Hasta nuevo aviso
   resumes: Regresa como
-  resume_off: Semana desactivada
+  resume_off: Semana de descanso
   resume_w1: Semana 1
   king: Rey
-  king_current: "[{tag}] (lo mantiene ahora)"
+  king_current: "[{tag}] (lo ostenta actualmente)"
   no_king: Aún no hay Rey
   save: Guardar
   cancel: Cancelar
   edit: Editar
   end_now: Terminar ahora
   remove: Eliminar
-  end_confirm: ¿Terminar "{name}" ahora? El bloqueo del Capitolio termina hoy y la Guerra de Reinos regresa el {monday}.
+  end_confirm: ¿Terminar "{name}" ahora? El congelamiento del Capitolio termina hoy y la Guerra de Reinos regresa el {monday}.
   remove_confirm: ¿Eliminar "{name}"? Aún no ha comenzado.
   saved: Pausa guardada.
-  ended: Pausa finalizada.
+  ended: Pausa terminada.
   removed: Pausa eliminada.
   row_under_way: en curso
   row_starts: comienza el {date}
-  row_kvk: KvK en pausa hasta {date}
+  row_kvk: KvK en pausa hasta el {date}
   row_kvk_open: KvK en pausa hasta nuevo aviso
-  back_as_off: regresa como semana desactivada
-  back_as_w1: regresa como Semana 1
-  row_capitol: Capitolio congelado hasta {date}
+  back_as_off: regresa como semana de descanso
+  back_as_w1: regresa como semana 1
+  row_capitol: Capitolio congelado hasta el {date}
   row_capitol_open: Capitolio congelado hasta nuevo aviso
   preview_title: Vista previa de rotación
   preview_loading: Calculando las semanas…
   preview_open: 'Sin fecha de finalización: las semanas posteriores se mostrarán una vez que se establezca una.'
   preview_fix_after: Una vez guardada la pausa, corrige la rotación en la tarjeta de rotación del Capitolio.
-  week_off: Semana desactivada
+  week_off: Semana de descanso
   week_n: Semana {n}
   date_range: "{from} – {to}"
   frozen_king: "{tag} se mantiene como Rey"
   frozen_no_king: Sin Rey · sin cofres
   row_fixed: corregido
-  w_after_freeze: "{tag} captura directamente después de mantener durante el bloqueo ({date})."
+  w_after_freeze: "{tag} captura justo después de mantenerse durante la congelación ({date})."
   w_in_a_row: "{tag} captura dos semanas seguidas ({date})."
   w_twice: "{tag} obtiene un segundo turno en esta ronda ({date})."
   w_skip: "{tag} no obtiene turno en esta ronda: su {week} se pierde."
-  no_warnings: Sin duplicados ni turnos omitidos.
+  no_warnings: Sin duplicados ni turnos perdidos.
   rotation_title: Rotación del Capitolio
-  rotation_help: 'Las próximas semanas tal como se mostrarán en el sitio. Si una pausa le da a una alianza dos turnos seguidos o ninguno en una ronda, corrígelo aquí. Una corrección solo cambia quién mantiene el Capitolio esa semana: no cambian los cofres.'
+  rotation_help: 'Las próximas semanas tal como las mostrará el sitio. Si una pausa otorga a una alianza dos turnos seguidos o ninguno en una ronda, corrígelo aquí. Una corrección solo cambia quién ostenta el Capitolio esa semana: no cambian los cofres.'
   fixes_title: Correcciones
-  fix_new: Corregir la rotación
+  fix_new: Corregir rotación
   fix_swap: Intercambiar dos semanas
-  fix_set: Establecer dueño
+  fix_set: Establecer poseedor
   fix_week: Semana
   fix_with: Intercambiar con
-  fix_holder: Nuevo dueño
-  fix_reason: Motivo
-  fix_reason_placeholder: p. ej. BOTS mantuvo durante el bloqueo
+  fix_holder: Nuevo poseedor
+  fix_reason: Razón
+  fix_reason_placeholder: ej. BOTS se mantuvo durante la congelación
   fix_before_after: Antes → después
   fix_save: Guardar corrección
   fix_saved: Corrección guardada.
@@ -2318,7 +2319,7 @@ season_pauses:
   fix_undone: Corrección deshecha.
   fix_undo_confirm: "¿Deshacer esta corrección? Esas semanas volverán a las alianzas de la rotación."
   fix_by: por {name}
-  fix_no_weeks: No se puede corregir ninguna semana próxima en este momento.
+  fix_no_weeks: Ninguna próxima semana se puede corregir en este momento.
 lantern:
   page_title: Mantén la Linterna Encendida
   support_line: 'Este juego es gratuito. Si deseas ayudar con los costes de mantenimiento:'

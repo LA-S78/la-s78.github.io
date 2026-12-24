@@ -2247,22 +2247,23 @@ board_pings:
   saved: Salvato. Il bot ha inviato un saluto nel canale.
   saved_none: Salvato. I turni non verranno notificati.
 season_pauses:
-  title: Pause di stagione
-  help: Tra le stagioni, la Guerra tra Regni può essere in pausa e il Re congelato. Pianificalo qui e il calendario, i promemoria e Discord lo seguiranno.
+  title: Pause stagionali
+  part_ended: Questa parte è terminata, quindi non può più essere modificata.
+  help: Tra le stagioni, la Guerra tra Regni può essere in pausa e il Re bloccato in posizione. Pianificala qui e il calendario, i promemoria e Discord seguiranno le impostazioni.
   none: Nessuna pausa pianificata.
   new: Pianifica una pausa
   starts: Inizia
   name: Nome
-  name_placeholder: es. Pausa stagione 3
+  name_placeholder: es. Pausa Stagione 3
   kvk: Guerra tra Regni in pausa
-  kvk_help: Nessuna battaglia, promemoria, pulsante di risultato o ricompensa Re del Combattimento. Nessun override di difesa o nuovi rimborsi; i rimborsi già concordati continuano a pagare.
-  capitol: Campidoglio congelato
-  capitol_help: 'Il Re mantiene il Campidoglio: nessuna cattura e nessuna guarnigione. I bauli ricompensa vengono distribuiti solo se c''è un Re.'
+  kvk_help: Nessuna battaglia, promemoria, pulsanti risultato o ricompensa Re della Battaglia. Nessun override della difesa o nuovi buyout; i buyout già concordati continuano a essere pagati.
+  capitol: Campidoglio bloccato
+  capitol_help: 'Il Re mantiene il Campidoglio: nessuna conquista e nessuna guarnigione. I forzieri delle ricompense vengono distribuiti solo se c''è un Re.'
   ends: Termina
   ends_monday: Termina (un lunedì)
   open: Fino a nuovo avviso
-  resumes: Torna come
-  resume_off: Off-Week
+  resumes: Riprende come
+  resume_off: Settimana di pausa
   resume_w1: Settimana 1
   king: Re
   king_current: "[{tag}] (lo detiene ora)"
@@ -2272,7 +2273,7 @@ season_pauses:
   edit: Modifica
   end_now: Termina ora
   remove: Rimuovi
-  end_confirm: Terminare "{name}" ora? Il congelamento del Campidoglio termina oggi e la Guerra tra Regni torna il {monday}.
+  end_confirm: Terminare "{name}" ora? Il blocco del Campidoglio termina oggi e la Guerra tra Regni riprende il {monday}.
   remove_confirm: Rimuovere "{name}"? Non è ancora iniziata.
   saved: Pausa salvata.
   ended: Pausa terminata.
@@ -2281,27 +2282,27 @@ season_pauses:
   row_starts: inizia il {date}
   row_kvk: KvK in pausa fino al {date}
   row_kvk_open: KvK in pausa fino a nuovo avviso
-  back_as_off: torna come Off-Week
+  back_as_off: torna come Settimana di pausa
   back_as_w1: torna come Settimana 1
-  row_capitol: Campidoglio congelato fino al {date}
-  row_capitol_open: Campidoglio congelato fino a nuovo avviso
+  row_capitol: Campidoglio bloccato fino al {date}
+  row_capitol_open: Campidoglio bloccato fino a nuovo avviso
   preview_title: Anteprima rotazione
-  preview_loading: Calcolo settimane...
-  preview_open: 'Nessuna data di fine: le settimane successive appariranno una volta impostata.'
+  preview_loading: Calcolo delle settimane…
+  preview_open: 'Nessuna data di fine: le settimane successive verranno mostrate non appena ne sarà impostata una.'
   preview_fix_after: Una volta salvata la pausa, correggi la rotazione nella scheda di rotazione del Campidoglio.
-  week_off: Off-Week
+  week_off: Settimana di pausa
   week_n: Settimana {n}
   date_range: "{from} – {to}"
-  frozen_king: "{tag} detiene come Re"
-  frozen_no_king: Nessun Re · nessun baule
+  frozen_king: "{tag} rimane Re"
+  frozen_no_king: Nessun Re · niente forzieri
   row_fixed: corretto
-  w_after_freeze: "{tag} cattura subito dopo aver mantenuto durante il congelamento ({date})."
-  w_in_a_row: "{tag} cattura due settimane di fila ({date})."
+  w_after_freeze: "{tag} conquista subito dopo aver mantenuto il titolo durante il blocco ({date})."
+  w_in_a_row: "{tag} conquista per due settimane di fila ({date})."
   w_twice: "{tag} ottiene un secondo turno in questo round ({date})."
   w_skip: "{tag} non ottiene alcun turno in questo round: la sua {week} è persa."
   no_warnings: Nessun doppio o salto.
   rotation_title: Rotazione Campidoglio
-  rotation_help: 'Le prossime settimane come le mostrerà il sito. Se una pausa dà a un''alleanza due turni di fila o nessuno in un round, correggilo qui. Una correzione cambia solo chi detiene il Campidoglio quella settimana: nessun baule cambia mano.'
+  rotation_help: 'Le prossime settimane come verranno mostrate sul sito. Se una pausa assegna a un''alleanza due turni di fila o nessuno in un round, correggilo qui. Una correzione cambia solo chi detiene il Campidoglio in quella settimana: nessun forziere cambierà proprietario.'
   fixes_title: Correzioni
   fix_new: Correggi la rotazione
   fix_swap: Scambia due settimane
@@ -2310,13 +2311,13 @@ season_pauses:
   fix_with: Scambia con
   fix_holder: Nuovo detentore
   fix_reason: Motivo
-  fix_reason_placeholder: es. BOTS ha detenuto durante il congelamento
+  fix_reason_placeholder: es. BOTS ha mantenuto il titolo durante il blocco
   fix_before_after: Prima → dopo
   fix_save: Salva correzione
   fix_saved: Correzione salvata.
   fix_undo: Annulla
   fix_undone: Correzione annullata.
-  fix_undo_confirm: Annullare questa correzione? Quelle settimane tornano alle alleanze della rotazione.
+  fix_undo_confirm: Annullare questa correzione? Quelle settimane torneranno alle alleanze della rotazione.
   fix_by: da {name}
   fix_no_weeks: Nessuna settimana futura può essere corretta al momento.
 lantern:
