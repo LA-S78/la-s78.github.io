@@ -9,7 +9,9 @@
 // Might comes from the Last Asylum Tracker (api/_tracker.js) as a live game lookup: the
 // tracker's own copy can be days old. Stored in the Gist as ascension.json:
 //   { runs: { '<week 1 Monday, GT date>': { days: { 3: { at, power: { TAG: n|null } }, 4, 5 },
-//     posted } } }
+//     posted, posting } } }
+// (posted: when the results reached Discord; posting: a check's claim on sending them, so two
+// checks never both post. A failed send drops the claim and the next check tries again.)
 
 import { sendMessage } from './_discord_send.js';
 import { gistJson, updateGist, isTestDeployment } from './_gist.js';
@@ -153,6 +155,88 @@ function resultsMessage(runId, rows, testNote) {
   };
 }
 
+// A check's claim on sending the results holds for a few minutes (a send takes seconds)
+const CLAIM_MS = 3 * 60000;
+const claimed = (run, now) => Boolean(run.posting) && now - Date.parse(run.posting) < CLAIM_MS;
+// Results that never reached Discord are tried again for this long after Day 5's snapshot
+const RETRY_MS = 6 * 3600000;
+
+/**
+ * Sends the results to NAP leadership and records how it went: `posted` once Discord has
+ * them (or where nothing is sent: reminders not live), the claim dropped if the send failed,
+ * so the next check tries again. (They were marked posted before the send, so one Discord
+ * error or timeout lost the results and their Apply button for good; review, 2026-12-23.)
+ */
+async function sendResults(runId, post, now) {
+  const test = isTestDeployment();
+  const live = !test && process.env.REMINDERS_LIVE === 'true';
+  const channelId = test
+    ? process.env.TEST_CHANNEL_ID
+    : process.env.DISCORD_CHANNEL_ID_NAP_LEADERSHIP || process.env.DISCORD_WEBHOOK_CHANNEL_ID;
+  const token = process.env.DISCORD_BOT_TOKEN;
+  let outcome = 'not posted (reminders not live, or no channel)';
+  let failed = false;
+  if ((test || live) && channelId && token) {
+    try {
+      // (The test site's messages go to the test channel, pinging nobody: _discord_send.js)
+      const res = await sendMessage(
+        channelId,
+        resultsMessage(runId, post, test ? '🧪 Test: would go to NAP leadership' : null),
+        { token },
+      );
+      failed = !res.ok;
+      outcome = res.ok ? 'sent' : `Discord error ${res.status}`;
+    } catch (err) {
+      failed = true;
+      outcome = `failed: ${err.message}`;
+    }
+  }
+  const marked = await updateGist((fresh) => {
+    const data = gistJson(fresh, ASCENSION_FILE, { runs: {} });
+    const run = data.runs?.[runId];
+    if (!run) return {};
+    delete run.posting;
+    if (!failed) run.posted = new Date(now).toISOString();
+    return {
+      files: { [ASCENSION_FILE]: data },
+      description: failed
+        ? 'Top 4 race: results not sent, to try again'
+        : 'Top 4 race: results posted',
+    };
+  }).catch(() => null);
+  // (Sent but not recorded: the claim runs out and they would go again; said in the report)
+  return failed || marked ? outcome : `${outcome}, but not recorded`;
+}
+
+/** Outside the snapshot window: results of a finished race that never reached Discord. */
+async function retryResults(gist, now) {
+  const runs = gistJson(gist, ASCENSION_FILE, { runs: {} }).runs || {};
+  const runId = Object.keys(runs).sort().pop();
+  const waiting = (run) =>
+    Boolean(run?.days?.[5]?.at) &&
+    !run.posted &&
+    !run.decision &&
+    !claimed(run, now) &&
+    now - Date.parse(run.days[5].at) < RETRY_MS;
+  if (!runId || !waiting(runs[runId])) return { due: false };
+  let post = null;
+  const saved = await updateGist((fresh) => {
+    const data = gistJson(fresh, ASCENSION_FILE, { runs: {} });
+    const run = data.runs?.[runId];
+    post = null;
+    if (!waiting(run)) return {};
+    run.posting = new Date(now).toISOString();
+    const tags = napTags(gistJson(fresh, 'map-state.json', { alliances: {} }).alliances || {});
+    post = standings(run, tags);
+    return {
+      files: { [ASCENSION_FILE]: data },
+      description: 'Top 4 race: sending the results again',
+    };
+  });
+  if (!post || !saved) return { due: false };
+  return { due: false, run: runId, retried: true, posted: await sendResults(runId, post, now) };
+}
+
 /**
  * Takes the snapshot when one is due (called by the reminder check). Measures every NAP
  * alliance not measured yet for that day (a failed lookup is tried again on the next check
@@ -162,7 +246,7 @@ function resultsMessage(runId, rows, testNote) {
 export async function checkAscension({ gist, now = Date.now(), dryRun = false } = {}) {
   const calendarConfig = gistJson(gist, 'calendar-state.json', {});
   const due = snapshotDue(now, calendarConfig);
-  if (!due) return { due: false };
+  if (!due) return dryRun ? { due: false } : retryResults(gist, now);
   if (!trackerConfigured()) return { due: true, error: 'LAT_API_KEY is not set' };
 
   const tags = napTags(gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {});
@@ -198,8 +282,9 @@ export async function checkAscension({ gist, now = Date.now(), dryRun = false } 
     for (const [tag, power] of Object.entries(report.measured)) day.power[tag] = power;
     day.at = day.at || new Date(now).toISOString();
     const missing = tags.filter((t) => !Number.isFinite(day.power[t]));
-    if (due.day === 5 && !run.posted && (!missing.length || lastChance)) {
-      run.posted = new Date(now).toISOString();
+    post = null; // (this function can run again on a save conflict)
+    if (due.day === 5 && !run.posted && !claimed(run, now) && (!missing.length || lastChance)) {
+      run.posting = new Date(now).toISOString();
       post = standings(run, tags);
     }
     // Only the latest runs are kept
@@ -211,28 +296,6 @@ export async function checkAscension({ gist, now = Date.now(), dryRun = false } 
   });
   report.saved = Boolean(saved);
 
-  if (post) {
-    const test = isTestDeployment();
-    const live = !test && process.env.REMINDERS_LIVE === 'true';
-    const channelId = test
-      ? process.env.TEST_CHANNEL_ID
-      : process.env.DISCORD_CHANNEL_ID_NAP_LEADERSHIP || process.env.DISCORD_WEBHOOK_CHANNEL_ID;
-    const token = process.env.DISCORD_BOT_TOKEN;
-    if ((test || live) && channelId && token) {
-      try {
-        // (The test site's messages go to the test channel, pinging nobody: _discord_send.js)
-        const res = await sendMessage(
-          channelId,
-          resultsMessage(due.runId, post, test ? '🧪 Test: would go to NAP leadership' : null),
-          { token },
-        );
-        report.posted = res.ok ? 'sent' : `Discord error ${res.status}`;
-      } catch (err) {
-        report.posted = `failed: ${err.message}`;
-      }
-    } else {
-      report.posted = 'not posted (reminders not live, or no channel)';
-    }
-  }
+  if (post && saved) report.posted = await sendResults(due.runId, post, now);
   return report;
 }

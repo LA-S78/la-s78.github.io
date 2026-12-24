@@ -398,8 +398,15 @@
       const now = Date.now();
       const today0 = dayStart(now);
       const status = state.status;
-      const cycle0 = today0 - (Number(status.cycleDay) - 1) * DAY;
-      const thisWeek0 = today0 - (Number(status.dayOfWeekNumber) - 1) * DAY;
+      // The day the status counts from is the one it was worked out on (the day before its
+      // next reset), not the clock's: the page may have been open since yesterday, or be
+      // showing the device's saved copy, and counting from today then put every week and
+      // cycle day one day late for each day gone by (review, 2026-12-23).
+      const resetMs = Number(status.nextResetTimestamp) * 1000;
+      const status0 = resetMs > 0 ? dayStart(resetMs - 1) : today0;
+      const cycle0 = status0 - (Number(status.cycleDay) - 1) * DAY;
+      let thisWeek0 = status0 - (Number(status.dayOfWeekNumber) - 1) * DAY;
+      while (today0 >= thisWeek0 + 7 * DAY) thisWeek0 += 7 * DAY; // "this week" is today's
       const rotation = status.rotation || [];
       // Season pauses (api/_season_pause.js): Kingdom War on hold, the King frozen. A part
       // covers its days from the pause's start to its end (null: until further notice).
