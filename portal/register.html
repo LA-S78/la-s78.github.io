@@ -273,7 +273,10 @@ strings: [register]
     previewBadge.textContent = tagDisplay;
 
     // 395137371136 = Base (379904) + Private/Public Threads & Manage Threads (Zero Manage Channels risk)
-    const clientId = payload.client_id || "YOUR_CLIENT_ID";
+    // The site's own Discord app, always (as in js/main.js): the link's token is only checked
+    // by the server when the form is sent, so its client_id can't be trusted for this button
+    // (review, 2026-12-23: a crafted link showed this page with another bot's invite).
+    const clientId = "1524254079235391558";
     btnOAuth.href = `https://discord.com/oauth2/authorize?client_id=${clientId}&scope=bot%20applications.commands&permissions=395137371136`;
 
     // Two-Way Live Color Synchronization
