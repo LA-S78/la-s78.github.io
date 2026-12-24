@@ -1965,7 +1965,6 @@ sticker_new:
   kind_guest: Başka bir ittifaktan misafir
   kind_extra: Çeşitli şeyler (oyuncu değil)
   kind_hero: Bir kahraman (bir Last Asylum karakteri)
-  kind_hero_note: 'Oyuncu değil, oyunun kahramanlarından biri: albümün Kahramanlar sayfasında bulunur. Nadirliği burada seçilen (başlangıçta Epik) gibi kalır.'
   kind_member_note: Rütbe ve nadirlik ertesi günden itibaren oyundaki oyuncuyu takip eder; bunlar sadece bir başlangıçtır.
   kind_guest_note: Bir misafir kendi albüm sayfalarına sahiptir. Sadece başka bir sunucudaysa sunucusunu ekleyin.
   kind_extra_note: 'Oyuncu değil: nadirliği burada seçilen gibi kalır.'

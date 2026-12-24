@@ -1965,7 +1965,6 @@ sticker_new:
   kind_guest: Ein Gast von einer anderen Allianz
   kind_extra: Verschiedenes (kein Spieler)
   kind_hero: Ein Held (ein Last Asylum-Charakter)
-  kind_hero_note: 'Einer der Helden aus dem Spiel, kein Spieler: auf der Helden-Seite des Albums. Seine Seltenheit bleibt die hier gewählte (Standard: Episch).'
   kind_member_note: Rang und Seltenheit folgen dem Spieler ab dem nächsten Tag im Spiel; dies ist nur ein Startwert.
   kind_guest_note: Ein Gast erhält eigene Albumseiten. Füge seinen Server nur hinzu, wenn er auf einem anderen Server ist.
   kind_extra_note: 'Kein Spieler: Seine Seltenheit bleibt die hier gewählte.'

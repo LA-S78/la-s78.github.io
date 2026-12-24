@@ -226,6 +226,8 @@
       alt: null,
       details: null, // the request whose details are being changed (its key)
       reviewed: null, // the picture Claude found faults in (or couldn't check): sent anyway next
+      heroFor: null, // the picture Claude was asked about for its hero
+      heroSeen: null, // 'looking', or its answer ({ hero, tier, rarity }; {} for none)
     };
     const urls = new Map(); // picture urls fetched (object URLs), by "id:file"
     const opt = (v, label, on) =>
@@ -265,6 +267,7 @@
         <label class="sn-field"><span>${esc(L('rarity'))}</span><select id="sn-rarity" data-site-select>${RARITIES.map((r) => opt(r, t(`sticker_check.rarity_${r}`))).join('')}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('pid_either'))}</span><input type="text" id="sn-pid" maxlength="20" inputmode="numeric" autocomplete="off"></label>
         <p class="sn-note sn-wide" id="sn-kind-note"></p>
+        <p class="sn-note sn-wide sn-hero-note" id="sn-hero-note" role="status" aria-live="polite" hidden></p>
         <div class="sn-review sn-wide" id="sn-review" role="status" aria-live="polite" hidden></div>
         <div class="sn-actions sn-wide">
           <label class="site-switch sn-check"><input type="checkbox" role="switch" id="sn-ai"> ${esc(L('check_ai'))}</label>
@@ -303,8 +306,81 @@
       const k = kind();
       el.querySelectorAll('.sn-player').forEach((x) => (x.hidden = noPlayer(k)));
       el.querySelectorAll('.sn-guest').forEach((x) => (x.hidden = k !== 'guest'));
-      $('sn-kind-note').textContent = L(`kind_${k}_note`);
+      $('sn-kind-note').textContent = L(k === 'hero' ? 'kind_hero_about' : `kind_${k}_note`);
+      suggestHero();
       ready();
+    }
+
+    // A hero's rarity (owner, 2026-12-24): its tier in the game (js/lantern-heroes.js: SR
+    // Uncommon, SSR Rare, UR Epic), told from the sticker's name ("Fiery Marlena" is Marlena);
+    // when the name matches no hero, Claude is asked once what that picture shows
+    // (api/_sticker_hero.js). Only a suggestion, said under the form: a rarity picked by hand
+    // is left alone, and so are edits, alt art and changed details (the sticker's own rarity).
+    let heroes = null;
+    import('/js/lantern-heroes.js')
+      .then((m) => {
+        heroes = m;
+        suggestHero();
+      })
+      .catch(() => {});
+    const rarityName = (r) => t(`sticker_check.rarity_${r}`);
+    function suggestHero({ ask = false } = {}) {
+      const note = $('sn-hero-note');
+      const rarity = $('sn-rarity');
+      const on =
+        kind() === 'hero' && !state.alt && !state.edit && !state.details && !rarity.dataset.touched;
+      note.hidden = !on;
+      if (!on) return;
+      const set = (value, text) => {
+        rarity.value = value;
+        window.SiteSelect?.sync(rarity);
+        note.textContent = text;
+      };
+      const byName = heroes?.matchHero($('sn-name').value);
+      if (byName) {
+        return set(
+          byName.rarity,
+          L('hero_by_name', {
+            hero: byName.name,
+            tier: byName.tier,
+            rarity: rarityName(byName.rarity),
+          }),
+        );
+      }
+      const seen = state.heroFor === state.img ? state.heroSeen : null;
+      if (seen === 'looking') return set('epic', L('hero_looking'));
+      if (seen?.rarity) {
+        return set(
+          seen.rarity,
+          L(seen.hero ? 'hero_by_picture' : 'hero_by_tier', {
+            hero: seen.hero,
+            tier: seen.tier,
+            rarity: rarityName(seen.rarity),
+          }),
+        );
+      }
+      set('epic', L(seen ? 'hero_not_seen' : 'hero_no_match'));
+      if (ask && heroes && state.img && state.heroFor !== state.img) lookForHero();
+    }
+    /** Asks what the picture shows, once for each picture. */
+    async function lookForHero() {
+      const img = state.img;
+      state.heroFor = img;
+      state.heroSeen = 'looking';
+      suggestHero();
+      const { ok, json } = await post({ type: 'lantern_sticker_hero', raw: smallRaw(img) }).catch(
+        () => ({ ok: false, json: {} }),
+      );
+      if (state.heroFor !== img) return; // another picture since
+      state.heroSeen = ok ? json : {};
+      suggestHero();
+    }
+    /** The raw picture as Claude gets it: at most 768 px, a JPEG. */
+    function smallRaw(img) {
+      const s = Math.min(1, 768 / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = canvasOf(Math.round(img.naturalWidth * s), Math.round(img.naturalHeight * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL('image/jpeg', 0.85);
     }
 
     function ready() {
@@ -343,13 +419,9 @@
     /** Asks Claude about the sticker: true when it may be sent now. */
     async function review(sticker) {
       say(L('checking'));
-      const img = state.img;
-      const s = Math.min(1, 768 / Math.max(img.naturalWidth, img.naturalHeight));
-      const c = canvasOf(Math.round(img.naturalWidth * s), Math.round(img.naturalHeight * s));
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       const { ok, json } = await post({
         type: 'lantern_sticker_check',
-        raw: c.toDataURL('image/jpeg', 0.85),
+        raw: smallRaw(state.img),
         sticker,
         lang: document.documentElement.lang || 'en',
       }).catch(() => ({ ok: false, json: {} }));
@@ -440,6 +512,7 @@
           .slice(0, 40);
         if (!state.idTouched) $('sn-id').value = idOf($('sn-name').value);
       }
+      suggestHero({ ask: true });
       remake();
     });
 
@@ -575,8 +648,11 @@
     $('sn-tol').addEventListener('change', remake);
     $('sn-name').addEventListener('input', () => {
       if (!state.idTouched) $('sn-id').value = idOf($('sn-name').value);
+      suggestHero();
       ready();
     });
+    // (the picture is asked about once the name is finished, not at each letter)
+    $('sn-name').addEventListener('change', () => suggestHero({ ask: true }));
     $('sn-id').addEventListener('input', () => {
       state.idTouched = true;
       ready();
@@ -585,8 +661,12 @@
     $('sn-kind').addEventListener('change', () => {
       defaultRarity($('sn-kind'), $('sn-rarity'));
       showKind();
+      suggestHero({ ask: true });
     });
-    $('sn-rarity').addEventListener('change', () => ($('sn-rarity').dataset.touched = '1'));
+    $('sn-rarity').addEventListener('change', () => {
+      $('sn-rarity').dataset.touched = '1';
+      suggestHero(); // chosen by hand: the suggestion goes
+    });
 
     async function post(body) {
       const res = await fetch('/api/proposal', {

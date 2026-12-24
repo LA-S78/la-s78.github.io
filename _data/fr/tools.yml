@@ -1965,7 +1965,6 @@ sticker_new:
   kind_guest: Un invité d'une autre alliance
   kind_extra: Divers (pas un joueur)
   kind_hero: Un héros (personnage de Last Asylum)
-  kind_hero_note: 'L''un des héros du jeu, pas un joueur : dans la page Héros de l''album. Sa rareté reste celle choisie ici (Épique au départ).'
   kind_member_note: Le rang et la rareté suivront le joueur dans le jeu dès le lendemain ; ce ne sont que des valeurs de départ.
   kind_guest_note: Un invité obtient ses propres pages d'album. N'ajoutez leur serveur que s'ils sont sur un autre serveur.
   kind_extra_note: 'Pas un joueur : sa rareté reste celle choisie ici.'
