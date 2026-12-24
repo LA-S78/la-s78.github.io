@@ -1369,8 +1369,15 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
 
   draftState.territory_ownership[cityId] = { owner: newOwnerTag || 'Unclaimed' };
 
+  // Only the plan's own changes are kept, as Share and the alliance plan keep them
+  // (2026-12-24: the whole map as it stood was kept, so a territory that changed hands on
+  // the live map afterwards was shown as it had been, counted as a change of the plan, and
+  // sent back the old way with Submit Plan)
   try {
-    localStorage.setItem(draftKey(), JSON.stringify(draftState.territory_ownership));
+    localStorage.setItem(
+      draftKey(),
+      JSON.stringify(Object.fromEntries(planChanges().map(([id, owner]) => [id, { owner }]))),
+    );
   } catch (e) {}
 
   if (root) {
