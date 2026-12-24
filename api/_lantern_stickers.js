@@ -218,4 +218,23 @@ export const STICKERS = [
   // Added 2026-12-23 from Steward Tools' New stickers
   { id: 'eilara', name: 'Eilara', player: 'Eilara', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
   { id: 'penguin', name: 'Penguin', player: 'NotAPenguin', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-24 from Steward Tools' New stickers
+  { id: 'spartanhug', name: 'Spartan Hug', extra: true, rarity: 'rare', image: true, tool: true },
+  { id: 'warlockmommynicole', name: 'Warlock Mommy Nicole', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'altbaddiezoya', name: 'Alt Baddie Zoya', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'musclemommymarlena', name: 'Muscle Mommy Marlena', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'moonmommycynthia', name: 'Moon Mommy Cynthia', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'claire', name: 'Claire', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'bell', name: 'Bell', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'redlady', name: 'Red Lady', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'annie', name: 'Annie', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'baddiebella', name: 'Baddie Bella', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'celia', name: 'Celia', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'stellar', name: 'Stellar', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'ash', name: 'Ash', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'sivir', name: 'Sivir', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'bestar', name: 'Bestar', hero: true, rarity: 'rare', image: true, tool: true },
+  { id: 'coffeekafa', name: 'Coffee Kafa', hero: true, rarity: 'uncommon', image: true, tool: true },
+  { id: 'daskal', name: 'Daskal', hero: true, rarity: 'epic', image: true, tool: true },
+  { id: 'arthur', name: 'Arthur', hero: true, rarity: 'epic', image: true, tool: true },
 ];
