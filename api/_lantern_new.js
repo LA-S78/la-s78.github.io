@@ -17,6 +17,7 @@
 //   POST type 'lantern_sticker' + altEdit a new picture for a sticker's alt art    { altEdit, sticker, raw? }
 //   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
 //   POST type 'lantern_sticker_check'    Claude's look before sending (api/_sticker_review.js)
+//   POST type 'lantern_sticker_hero'     which hero a picture shows (api/_sticker_hero.js)
 //   GET  ?new_sticker=list               the list (Stewards)
 //   GET  ?new_sticker=<id>&file=raw|sticker   a picture (Stewards)
 //   GET  ?new_sticker=approved           the approved queue, for the update (Stewards: the
@@ -47,6 +48,7 @@
 
 import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
+import { matchHero } from '../js/lantern-heroes.js';
 import { STICKERS } from './_lantern_stickers.js';
 
 // 'hero': one of the game's heroes (owner, 2026-12-23); like 'extra', not a player
@@ -84,8 +86,9 @@ export function checkMeta(body, { hasPid = false } = {}) {
   if (!name) return { error: 'name' };
   if (!/^[a-z0-9]{2,24}$/.test(id)) return { error: 'id' };
   if (STICKERS.some((s) => s.id === id)) return { error: 'taken' };
-  // (a hero is Epic unless chosen otherwise: owner, 2026-12-23)
-  const startRarity = kind === 'hero' ? 'epic' : 'common';
+  // (a hero is its in-game tier's rarity by name, js/lantern-heroes.js, else Epic, unless
+  // chosen otherwise: owner, 2026-12-23 and 2026-12-24)
+  const startRarity = kind === 'hero' ? matchHero(name)?.rarity || 'epic' : 'common';
   const meta = {
     id,
     name,
@@ -568,6 +571,12 @@ export async function handleNewSticker(req, res, { verify, isSteward, env = proc
       // Claude's look at a sticker before it's sent (api/_sticker_review.js); nothing kept
       const { checkSticker } = await import('./_sticker_review.js');
       const out = await checkSticker(body, { env });
+      return res.status(out.error ? 400 : 200).json(out);
+    }
+    if (body.type === 'lantern_sticker_hero') {
+      // Which hero a picture shows, when its name matched none (api/_sticker_hero.js)
+      const { findHero } = await import('./_sticker_hero.js');
+      const out = await findHero(body, { env });
       return res.status(out.error ? 400 : 200).json(out);
     }
     const out =

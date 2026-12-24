@@ -607,7 +607,11 @@ them. Then give the sticker's name (the id follows it and never changes), who it
 player with their exact in-game name or their player ID (either will do; the ID is kept
 private, never on the site) and rank, a guest with their alliance's tag and, only if they're on
 another server, its number, "A hero" or "Odds & ends": neither of those two asks for a player),
-and a rarity (players start Common, odds and ends Rare, heroes Epic; players' rarity and rank
+and a rarity (players start Common, odds and ends Rare; a hero starts at its tier in the game, SR
+Uncommon, SSR Rare, UR Epic, told from the sticker's name ("Fiery Marlena" is Marlena) or, when the
+name matches no hero, from what Claude can read on the picture, and Epic when neither settles it:
+the line under the form says which, and the rarity can still be changed; a new hero in the game is
+one more line in `js/lantern-heroes.js`; players' rarity and rank
 follow the game from the next day, while a hero or an odds-and-ends sticker keeps its rarity). **Send for approval**: it waits in
 the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
 stickers join the game with the next site update. Until then, **Edit details** on a sent
