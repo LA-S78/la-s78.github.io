@@ -28,7 +28,7 @@ import { sameTag } from './_alliances.js';
 import { SEASON2_SQUARE, plainTag } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
-import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
+import { LIVE_FILE, listedTarget, liveAfter, saveApprovedIds } from './_blacklist.js';
 import { DONE_FILE, withoutDone } from './_daily_done.js';
 import { applyStandings, legacyChanges } from './_standings_proposal.js';
 
@@ -249,9 +249,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             const category = ['players', 'alliances'].includes(change?.category)
               ? change.category
               : null;
-            const target = String(change?.target ?? '')
-              .trim()
-              .replace(/[@[\]]/g, '');
+            const target = listedTarget(change?.target);
             if (!category || !target) continue;
             const same = (entry) => entry.toLowerCase() === target.toLowerCase();
             if (change.action === 'add') {

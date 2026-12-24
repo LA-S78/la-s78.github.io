@@ -272,6 +272,17 @@ const listedSets = (listed) => {
 };
 
 /**
+ * A proposal's target as it is listed: without @ and square brackets (an alliance typed as
+ * "[WLO]" is listed as "WLO"). The ID rows and the public file use the same form (2026-12-24:
+ * they looked the typed form up among the listed ones, so an ID given with a bracketed
+ * target was dropped on approval).
+ */
+export const listedTarget = (target) =>
+  String(target ?? '')
+    .trim()
+    .replace(/[@[\]]/g, '');
+
+/**
  * The public file after an approved proposal (pure: it runs inside the Gist save, which may
  * run it again). `listed` is the blacklist after the approval ({ players, alliances }).
  */
@@ -281,7 +292,7 @@ export function liveAfter(diff, listed, live, now = new Date().toISOString()) {
   for (const d of diff) {
     if (!CATEGORIES.includes(d?.category)) continue;
     const list = out[d.category];
-    const key = lower(d.target);
+    const key = lower(listedTarget(d.target));
     if (d.action === 'remove') delete list[key];
     else if (d.sid && keep[d.category].has(key)) {
       if (d.seen && (d.seen.name || d.seen.tag)) {
@@ -309,7 +320,7 @@ export async function saveApprovedIds(diff, listed, { store = blacklistStore } =
     const file = (await store.read(ROWS_PATH(category))) || { rows: [] };
     const rows = new Map((file.rows || []).map((r) => [lower(r.name), r]));
     for (const d of mine) {
-      const key = lower(d.target);
+      const key = lower(listedTarget(d.target));
       if (d.action === 'remove') {
         rows.delete(key);
         continue;
@@ -317,7 +328,7 @@ export async function saveApprovedIds(diff, listed, { store = blacklistStore } =
       const id = d.sid ? openId(d.sid, idPatternFor(category)) : null;
       if (!id || !keep[category].has(key)) continue;
       rows.set(key, {
-        name: String(d.target).trim(),
+        name: listedTarget(d.target),
         id,
         p: null,
         err: null,

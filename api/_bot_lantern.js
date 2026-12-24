@@ -2732,12 +2732,37 @@ export async function handleLanternCommand(ctx) {
       const post = await readPost();
       if (!post?.message) return sendEphemeralMessage(res, say('bot_lantern.round_no_post'));
       const theme = (await readTheme()).id;
-      const round = waitUntil
-        ? await startRound({ post, site, theme, force: true, move: () => moveForRound(site) })
-        : null;
-      if (!round) return sendEphemeralMessage(res, say('bot_lantern.round_busy'));
-      waitUntil(runRound(round, { restore: () => roundOver(site) }));
-      return sendEphemeralMessage(res, say('bot_lantern.round_started'));
+      if (!waitUntil) return sendEphemeralMessage(res, say('bot_lantern.round_busy'));
+      // Discord is answered first (2026-12-24: the round was started before the answer, its
+      // message moved and its first picture drawn, so a slow start showed "did not respond"
+      // though the round began), then told how it went
+      const { application_id: app, token } = interaction;
+      const words = { ok: say('bot_lantern.round_started'), busy: say('bot_lantern.round_busy') };
+      waitUntil(
+        (async () => {
+          const round = await startRound({
+            post,
+            site,
+            theme,
+            force: true,
+            move: () => moveForRound(site),
+          }).catch((err) => {
+            console.error('Lantern: the round was not started:', err.message);
+            return null;
+          });
+          await fetch(`${API}/webhooks/${app}/${token}/messages/@original`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ content: round ? words.ok : words.busy }),
+            signal: AbortSignal.timeout(5000),
+          }).catch((err) => console.error('Lantern: Discord could not be answered:', err.message));
+          if (round) await runRound(round, { restore: () => roundOver(site) });
+        })(),
+      );
+      return res.status(200).json({
+        type: InteractionResponseType.DEFERRED_CHANNEL_MESSAGE_WITH_SOURCE,
+        data: { flags: 64 },
+      });
     }
     if (action.startsWith('event-')) {
       // An event now (owner, 2026-12-18), as the spark round: Stewards only, on any site
