@@ -86,16 +86,42 @@ html[data-text-size="larger"] {
     --text-unscale: 0.8;
     --text-rescale: 1.25;
   }
-  html[data-text-size] .map-controls .segmented-control {
-    zoom: var(--text-unscale);
-  }
-  /* The header's bar keeps its 90px, and the lantern its size */
-  html[data-text-size] .header-stack {
-    zoom: var(--text-unscale);
-    height: calc(90px * var(--text-rescale));
-    min-height: calc(90px * var(--text-rescale));
-  }
-  html[data-text-size] .header-stack .lantern-container {
-    zoom: var(--text-rescale);
+  /* (Only where zoom exists: without it, nothing is zoomed back, so nothing is resized to
+     make up for it either; the header's text is simply a little larger there.) */
+  @supports (zoom: 1) {
+    html[data-text-size] .map-controls .segmented-control {
+      zoom: var(--text-unscale);
+    }
+    /* The header's bar keeps its 90px, and the lantern its size */
+    html[data-text-size] .header-stack {
+      zoom: var(--text-unscale);
+      height: calc(90px * var(--text-rescale));
+      min-height: calc(90px * var(--text-rescale));
+    }
+    html[data-text-size] .header-stack .lantern-container {
+      zoom: var(--text-rescale);
+    }
+    /* The header's tools (language, account pill) too: zooming them with the bar shrank
+       everything of theirs sized in pixels (the pill, its picture, the gaps), so at a larger
+       text size they got smaller, and the account card, which hangs from the pill, slid up
+       over the header with its text back at Normal (review, 2026-12-23). They are zoomed back
+       to the page's scale, and the bar's own few rem sizes pinned to what they are at Normal;
+       the card and the language list then follow the text size like the rest of the page. */
+    html[data-text-size] .header-stack .header-tools {
+      zoom: var(--text-rescale);
+    }
+    html[data-text-size] .header-tools .lang-trigger {
+      font-size: 14.4px; /* 0.9rem */
+    }
+    html[data-text-size] .header-tools .id-pill {
+      font-size: 12px; /* 0.75rem */
+      max-width: 240px; /* 15rem */
+    }
+    html[data-text-size] .header-tools .id-pill .id-badge {
+      font-size: 11.2px; /* 0.7rem */
+    }
+    html[data-text-size] .header-tools .id-pill .id-badge-icon {
+      font-size: 12px; /* 0.75rem */
+    }
   }
 }
