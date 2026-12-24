@@ -551,7 +551,7 @@
      * Edit (Sticker art, owner 2026-12-19): a sticker in the game remade from its raw picture
      * (its sticker picture if no raw is kept); only the new picture is sent.
      */
-    async function startEdit({ id, name, raw, alt = false }) {
+    async function startEdit({ id, name, raw, alt = false, shinyFx = false }) {
       leaveEdit();
       $('sn-form').reset();
       // (the form is back to its first rarity, so "chosen by hand" no longer holds)
@@ -564,7 +564,11 @@
       state.img = state.made = state.file = null;
       $('sn-form').classList.add('is-edit');
       $('sn-editing').hidden = false;
-      $('sn-editing-text').textContent = L(alt ? 'editing_alt' : 'editing', { name });
+      // (its animated Shiny is three more pictures made by hand: they keep the old art, owner
+      // 2026-12-24)
+      $('sn-editing-text').textContent =
+        L(alt ? 'editing_alt' : 'editing', { name }) +
+        (shinyFx && !alt ? ` ${L('editing_shiny')}` : '');
       $('sn-edit-cancel').querySelector('span').textContent = L('edit_cancel');
       clearReview();
       $('sn-make').hidden = true;

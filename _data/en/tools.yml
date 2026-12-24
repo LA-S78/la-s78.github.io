@@ -2108,6 +2108,7 @@ sticker_new:
   error_login: "Sign in again, then try once more."
   error_failed: "Something went wrong. Try again."
   editing: "Editing {name}: remake it from its raw picture, then send the new picture for approval. Its name and details stay as they are."
+  editing_shiny: "This sticker has an animated Shiny, which will keep the old picture until it is remade."
   edit_cancel: "Cancel the edit"
   send_edit: "Send the new picture for approval"
   check_ai: "Check with Claude first"
