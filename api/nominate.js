@@ -220,6 +220,15 @@ async function respond(req, res) {
         return refuse(409, 'This link is for an earlier week. Run /nominate again for a new one.');
       }
       if (syncRewardPeriod(rewardsData, mapState, period).clearNominations) nominationsStore = {};
+      // The page says which saved list it was opened on (`seen`: its time, null for none).
+      // Another officer's save since then is not silently replaced: the page shows theirs
+      // and asks before saving over it (`replace`). An older page, sending neither, saves.
+      const stored = nominationsStore[tag]?.submittedAt || null;
+      if ('seen' in req.body && !req.body.replace && (req.body.seen || null) !== stored) {
+        return {
+          refused: { status: 409, error: say('api_nominate.list_changed'), code: 'changed' },
+        };
+      }
 
       const players = resolvePlayers(
         typed,
@@ -260,13 +269,17 @@ async function respond(req, res) {
         description: `Nominations updated: [${tag}] at ${new Date().toISOString()}`,
       };
     });
-    if (saved.refused) return res.status(saved.refused.status).json({ error: saved.refused.error });
+    if (saved.refused)
+      return res
+        .status(saved.refused.status)
+        .json({ error: saved.refused.error, code: saved.refused.code });
     const { entry } = saved;
 
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     return res.status(200).json({
       success: true,
       alliance: tag,
+      submittedAt: entry.submittedAt,
       recipients: entry.recipients,
       reserves: entry.reserves,
       unfilled: entry.unfilled,

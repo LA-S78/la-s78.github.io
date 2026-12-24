@@ -7,6 +7,16 @@
   // Escape data before putting it into HTML (see js/escape-html.js).
   const esc = (value) => window.escapeHtml(value);
 
+  // The name after a link's #. A stray % (…/rules.html#%) can't be decoded: it names
+  // nothing, and the error it threw stopped the rest of the page's start-up.
+  const hashName = (hash) => {
+    try {
+      return decodeURIComponent(String(hash || '').replace(/^#/, ''));
+    } catch {
+      return '';
+    }
+  };
+
   // initApp runs on both 'turbo:load' and 'turbo:frame-render', often twice for the same
   // page. firstTime(el, key) returns true only the first time it's asked about this
   // element and purpose, so each listener is attached exactly once (see DECISIONS.md).
@@ -635,9 +645,7 @@
     return true;
   }
   if (ACT_HOST.test(location.hostname)) {
-    window.addEventListener('hashchange', () =>
-      showActivityPane(decodeURIComponent(location.hash.slice(1))),
-    );
+    window.addEventListener('hashchange', () => showActivityPane(hashName(location.hash)));
     document.addEventListener('anchor-nav:go', (e) => showActivityPane(e.detail));
     window.addEventListener('map:show-player', () => {
       if (document.documentElement.classList.contains('act-one-pane'))
@@ -958,7 +966,7 @@
       // (/en/guides/thief.html#coins, e.g. from a search result)
       isNewNavigation = false;
       isRestoreVisit = false;
-      const id = decodeURIComponent(window.location.hash.slice(1)) || pendingSection;
+      const id = hashName(window.location.hash) || pendingSection;
       pendingSection = '';
       const section = id && document.getElementById(id);
       // The address names the section again, as the link did
@@ -982,7 +990,7 @@
       // Opened in full at a section (a link from another site, or the Discord Activity's menu,
       // whose links load pages in full): the page scrolls inside <main>, so the browser's own
       // jump to the section doesn't happen
-      const hashed = decodeURIComponent(window.location.hash.slice(1));
+      const hashed = hashName(window.location.hash);
       const section = navType === 'navigate' && hashed && document.getElementById(hashed);
       if (section) requestAnimationFrame(() => scrollWhenShown(section));
       else if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
@@ -1054,7 +1062,7 @@
     highlightActiveFooterNav();
     initThemeToggle();
     syncHeaderSubtitle();
-    showActivityPane(decodeURIComponent(window.location.hash.slice(1)));
+    showActivityPane(hashName(window.location.hash));
     initScrollMemory();
     setTimeout(() => scrollActiveNavIntoView(), 100);
     initMapInteraction();
@@ -1073,7 +1081,7 @@
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname)
         return;
-      pendingSection = decodeURIComponent(url.hash.slice(1));
+      pendingSection = hashName(url.hash);
     },
     true,
   );
