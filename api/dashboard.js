@@ -280,6 +280,14 @@ async function respond(req, res) {
     return res.status(404).json({ error: say('api_dashboard.no_alliance'), code: 'no_alliance' });
   }
   const asked = byId?.tag || (req.method === 'GET' ? req.query?.alliance : req.body?.alliance);
+  // A Steward's change for an alliance that isn't there any more (renamed or removed since
+  // their page loaded) is refused (review, 2026-12-24: it went to the Steward's own alliance,
+  // or the top-ranked one, instead)
+  if (steward && asked && req.method === 'POST' && !findAllianceKey(alliances, asked)) {
+    return res
+      .status(404)
+      .json({ error: say('api_dashboard.alliance_unknown'), code: 'no_alliance' });
+  }
   const tag =
     (steward && asked && findAllianceKey(alliances, asked)) ||
     findAllianceKey(alliances, session.alliance) ||

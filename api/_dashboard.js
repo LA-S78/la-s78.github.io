@@ -11,8 +11,8 @@ import { chestCounts } from './_nomination_assign.js';
 import { describeRewardPeriod } from './_reward_period.js';
 import { sourceRequest, MAX_TABS } from './_google_source.js';
 import { say } from './_messages.js';
-import { findTag, tagSlug } from './_alliances.js';
-import { dashboardsById } from './_dashboard_ids.js';
+import { findTag } from './_alliances.js';
+import { dashboardsById, tagFile } from './_dashboard_ids.js';
 import { LABEL_KINDS } from './_chart_labels.js';
 
 /** Most bytes one alliance's dashboard file may hold (thousands of table rows). */
@@ -32,12 +32,13 @@ export function findAllianceKey(alliances = {}, tag) {
  * after the alliance's ID instead (`gist` tells which).
  */
 export function dashboardFile(tag, alliances = {}, gist = null) {
+  const key = alliances?.[tag] ? tag : findAllianceKey(alliances, tag);
   if (gist && dashboardsById(gist)) {
-    const key = alliances?.[tag] ? tag : findAllianceKey(alliances, tag);
     const id = key ? alliances[key]?.id : null;
     if (id) return `dashboard-${id}.json`;
   }
-  return `dashboard-${tagSlug(tag, Object.keys(alliances || {}))}.json`;
+  // (two alliances whose tags come to one name don't share the file: tagFile)
+  return tagFile(key || tag, alliances, gist);
 }
 
 /**
@@ -111,8 +112,31 @@ export const publicKeyRecord = (k) => ({ at: k.at, by: k.by, end: k.end });
  */
 const memberWidget = ({ source, updatedBy: _by, ...w }) => ({
   ...w,
+  ...(w.type !== 'table' && w.data ? { data: drawnData(w) } : {}),
   ...(source ? { source: { kind: source.kind } } : {}),
 });
+
+/**
+ * A chart's table as a member gets it: only the columns the chart draws (its names column,
+ * its number columns, a progress chart's target column), the others emptied in place so the
+ * options' column numbers still hold (review, 2026-12-24: a chart of one column of a wide
+ * range gave every member the whole range, the officers' notes and Duel Tools' Player ID
+ * column with it). A table shows every column, so a table shared with members is sent whole.
+ */
+function drawnData(w) {
+  const o = w.options || {};
+  const drawn = new Set(
+    [o.labelCol ?? 0, ...(Array.isArray(o.valueCols) ? o.valueCols : []), o.targetCol].filter(
+      Number.isInteger,
+    ),
+  );
+  const only = (row) => (Array.isArray(row) ? row.map((v, i) => (drawn.has(i) ? v : '')) : row);
+  return {
+    ...w.data,
+    columns: only(w.data.columns),
+    rows: Array.isArray(w.data.rows) ? w.data.rows.map(only) : w.data.rows,
+  };
+}
 
 export function visibleDashboard(dashboard, leader) {
   const widgets = leader
