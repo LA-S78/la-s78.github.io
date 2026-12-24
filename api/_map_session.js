@@ -252,16 +252,19 @@ export function isMapSessionRequest(req) {
 function boardOf(meta, changes, turn, log, undo = 0) {
   if (!meta) return null;
   const { live: _live, ...rest } = meta; // the page has the live map itself
+  // Who opened it, by name only (2026-12-24: the Discord ID went to every officer's page,
+  // through Ably and into the Gist copy, and nothing read it)
+  const by = rest.by ? { name: rest.by.name } : rest.by;
   // undo: how many changes Undo can take back (a Steward's button)
-  return { ...rest, changes, turn: turn || null, log: log || [], undo };
+  return { ...rest, by, changes, turn: turn || null, log: log || [], undo };
 }
 
 /** Who's here now (heard from in the last 150 seconds), Stewards first, then by name. */
 function hereList(here, now = Date.now()) {
   return Object.entries(here)
     .filter(([, p]) => now - (p.seen || 0) < HERE_FRESH_MS)
-    .map(([uid, p]) => ({
-      uid,
+    .map(([, p]) => ({
+      // (no Discord ID: the page shows the name and the picture)
       name: p.name,
       avatar: p.avatar || '',
       tag: p.tag || '',
