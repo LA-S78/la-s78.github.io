@@ -1151,11 +1151,7 @@ function drawLooks() {
   // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
   // (black over any colour but white: a black ring and book edged in it; over white the black ones)
   const lookFlame = (look) =>
-    !isDark(look)
-      ? look
-      : look !== 'white-black' && FLAME_IDS.includes(look)
-        ? look
-        : 'black';
+    !isDark(look) ? look : look !== 'white-black' && FLAME_IDS.includes(look) ? look : 'black';
   app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
   // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
   // can be seen together before either is bought (owner, 2026-12-23)
