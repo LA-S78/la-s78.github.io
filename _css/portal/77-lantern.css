@@ -2866,6 +2866,22 @@
   --ln-glow: 192, 132, 252;
   --ln-glow-deep: 126, 34, 206;
 }
+.ln-app[data-ln-flame='pink'] {
+  --ln-glow: 244, 114, 182;
+  --ln-glow-deep: 190, 24, 93;
+}
+.ln-app[data-ln-flame='teal'] {
+  --ln-glow: 45, 212, 191;
+  --ln-glow-deep: 15, 118, 110;
+}
+.ln-app[data-ln-flame='copper'] {
+  --ln-glow: 244, 98, 42;
+  --ln-glow-deep: 154, 52, 18;
+}
+.ln-app[data-ln-flame='ice'] {
+  --ln-glow: 165, 243, 252;
+  --ln-glow-deep: 34, 163, 184;
+}
 .ln-app[data-ln-flame='white'] {
   --ln-glow: 241, 245, 249;
   --ln-glow-deep: 148, 163, 184;
@@ -2894,6 +2910,22 @@
 }
 .ln-app[data-ln-flame='violet-black'] {
   --ln-glow: 146, 96, 196;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='pink-black'] {
+  --ln-glow: 188, 88, 140;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='teal-black'] {
+  --ln-glow: 35, 163, 147;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='copper-black'] {
+  --ln-glow: 188, 75, 32;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='ice-black'] {
+  --ln-glow: 127, 187, 194;
   --ln-glow-deep: 11, 11, 15;
 }
 /* The shop's flame colours: a swatch each */
@@ -3207,7 +3239,111 @@
     url('/images/lantern/looks/violet-black/cover-fire-top.webp'), url('/images/lantern/looks/violet-black/cover-fire-bot.webp'),
     url('/images/lantern/looks/violet-black/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='pink'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink/cover-fire-top.webp'), url('/images/lantern/looks/pink/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='pink-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink-black/cover-fire-top.webp'), url('/images/lantern/looks/pink-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal/cover-fire-top.webp'), url('/images/lantern/looks/teal/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal-black/cover-fire-top.webp'), url('/images/lantern/looks/teal-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper/cover-fire-top.webp'), url('/images/lantern/looks/copper/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper-black/cover-fire-top.webp'), url('/images/lantern/looks/copper-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice/cover-fire-top.webp'), url('/images/lantern/looks/ice/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice-black/cover-fire-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice-black/cover-fire-mid.webp');
+}
 @media (max-width: 640px) {
+  .ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink/cover-fire-page-top.webp'), url('/images/lantern/looks/pink/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='pink-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink-black/cover-fire-page-top.webp'), url('/images/lantern/looks/pink-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal/cover-fire-page-top.webp'), url('/images/lantern/looks/teal/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal-black/cover-fire-page-top.webp'), url('/images/lantern/looks/teal-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper/cover-fire-page-top.webp'), url('/images/lantern/looks/copper/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper-black/cover-fire-page-top.webp'), url('/images/lantern/looks/copper-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice/cover-fire-page-top.webp'), url('/images/lantern/looks/ice/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice-black/cover-fire-page-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice-black/cover-fire-page-mid.webp');
+  }
   .ln-app[data-ln-look-flame='blue-black'][data-ln-cover='fire'] .ln-cover {
     background-image:
       url('/images/lantern/looks/blue-black/cover-fire-page-top.webp'), url('/images/lantern/looks/blue-black/cover-fire-page-bot.webp'),

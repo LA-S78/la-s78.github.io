@@ -28,9 +28,19 @@ export const lookOf = (kind, id) =>
   (LOOKS[kind] || []).some((x) => x.id === String(id || '')) ? String(id) : '';
 
 /** The looks (black over a colour) with frames and covers of their own, edged in the colour. */
-export const DARK_LOOKS = ['gold-black', 'red-black', 'blue-black', 'green-black', 'violet-black'];
+export const DARK_LOOKS = [
+  'gold-black',
+  'red-black',
+  'blue-black',
+  'green-black',
+  'violet-black',
+  'pink-black',
+  'teal-black',
+  'copper-black',
+  'ice-black',
+];
 // The frames and covers come in each colour, in black (over white: a silver edge) and in
-// black over gold, red, blue, green and violet (owner, 2026-12-22; gold's 2026-12-23)
+// black over every colour but white (owner, 2026-12-22; gold's 2026-12-23)
 const lookFlame = (flame) =>
   flameOf(flame).endsWith('black') && !DARK_LOOKS.includes(flameOf(flame))
     ? 'black'
