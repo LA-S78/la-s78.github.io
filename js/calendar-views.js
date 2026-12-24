@@ -419,7 +419,11 @@
       const allyTag = (tag, color) =>
         `<span class="ally-text"${color ? ` style="--ally: ${esc(color)}"` : ''}>[${esc(tag)}]</span>`;
       const events = state.events.filter(visible);
+      // (An event that began the day before and runs past midnight is on this day's list
+      // too, first, with its own start time: at 00:30 today's list had nothing running.)
       const onDay = (d0) => events.filter((e) => dayStart(e.s) === d0);
+      const runsInto = (d0) =>
+        events.filter((e) => !e.allDay && e.s < d0 && e.e > d0 && dayStart(e.s) === d0 - DAY);
       const live = events.filter((e) => !e.allDay && e.s <= now && e.e > now);
       const next = events.find((e) => !e.allDay && e.s > now);
 
@@ -627,7 +631,7 @@
         return out;
       };
       const dayBlock = (d0) => {
-        const list = onDay(d0);
+        const list = [...runsInto(d0), ...onDay(d0)];
         const isToday = d0 === today0;
         const items = list.map(row);
         const paused = pauseItems(d0);

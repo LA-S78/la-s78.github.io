@@ -100,6 +100,7 @@ strings: [kings_console]
     }
 
     let loading = null;
+    let loaded = false; // the list has been shown at least once
     async function loadNominations() {
       if (loading) return loading;
       loading = (async () => {
@@ -112,10 +113,14 @@ strings: [kings_console]
           period = data.period || null;
           handedOut = data.handed_out || {};
           king = data.king || null;
+          loaded = true;
           render();
           if (Object.keys(nominationsData).length) loadPictures();
         } catch (err) {
-          elRoster.innerHTML = `<div class="status-banner warning">
+          // A refresh that fails leaves the list as it is (it is tried again in 30 s): one
+          // dropped request used to replace the whole console with this message
+          if (!loaded)
+            elRoster.innerHTML = `<div class="status-banner warning">
             ${escapeHtml(t('kings_console.load_failed', { error: err.message }))}
           </div>`;
         } finally {

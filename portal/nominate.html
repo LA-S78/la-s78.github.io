@@ -678,6 +678,7 @@ strings: [nominate, roster, sheet_list]
       render();
     });
 
+    let replaceNext = false;
     document.getElementById('nomination-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-submit');
@@ -688,10 +689,19 @@ strings: [nominate, roster, sheet_list]
         const res = await fetch('/api/nominate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token, ranked: entries.map((e) => e.name) }),
+          // `seen`: the saved list this page was opened on, so another officer's save since
+          // then isn't replaced unasked; after the server's warning, the next Save replaces it
+          body: JSON.stringify({
+            token,
+            ranked: entries.map((e) => e.name),
+            seen: data.alliance.submittedAt || null,
+            ...(replaceNext ? { replace: true } : {}),
+          }),
         });
         const result = await res.json().catch(() => ({}));
+        replaceNext = !res.ok && result.code === 'changed';
         if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
+        data.alliance.submittedAt = result.submittedAt || data.alliance.submittedAt;
         status.className = 'status-banner status-success';
         status.innerHTML = ic('check', 'ok') + escapeHtml(t('nominate.saved', { when: formatTime(data.period.closesAt) }));
       } catch (err) {

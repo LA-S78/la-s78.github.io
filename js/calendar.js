@@ -893,6 +893,9 @@ async function initCalendar() {
     // Back to "create": heading, button and reminder default as for a new event
     function leaveEditMode() {
       lockForKwBattle(false);
+      // The edited event's colour goes with it (a cancelled edit left it on the panel, and
+      // the next new event was saved in it)
+      resetPanelTheme();
       const allowOptin = document.getElementById('evt-input-allow-optin');
       if (allowOptin) allowOptin.checked = true;
       editingEventId = null;
