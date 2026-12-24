@@ -27,6 +27,7 @@ import s2Squares from './_cities_s2_data.js';
 import { SEASON2_SQUARE, proposalSeason } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { withUsage } from './_usage.js';
+import { store } from './_map_session.js';
 import { BLUEPRINT_VERSION, changeLines, proposalChanges } from './_standings_proposal.js';
 
 const POOL_LIMITS = {
@@ -143,11 +144,29 @@ async function respond(req, res) {
 
   // 3. Daily limit (Stewards have none). Fails closed: if the log can't be read, nothing is sent.
   let log = null;
+  // One of a person's proposals at a time (2026-12-24: several sent together each read the
+  // log before any was counted, so all went out however many the limit allowed). Without the
+  // store, as before.
+  const sending = `proposal:sending:${session.uid}`;
+  let held = false;
+  if (!steward) {
+    try {
+      const [got] = await store([['SET', sending, '1', 'NX', 'PX', '20000']]);
+      if (got !== 'OK') {
+        return res.status(429).json({ error: say('api_proposals.limit_check_failed') });
+      }
+      held = true;
+    } catch (err) {
+      if (err.code !== 'no_store') console.warn('Proposal turn not kept:', err.message);
+    }
+  }
+  const release = () => (held ? store([['DEL', sending]]).catch(() => {}) : null);
   if (!steward) {
     try {
       log = await readProposalLog();
     } catch (err) {
       console.error('Proposal log could not be read:', err.message);
+      await release();
       return res.status(503).json({
         error: say('api_proposals.limit_check_failed'),
       });
@@ -155,6 +174,7 @@ async function respond(req, res) {
     const mine = log.entries.filter((e) => e.uid === session.uid);
     if (mine.length >= DAILY_LIMIT) {
       const nextAt = Math.floor((Math.min(...mine.map((e) => e.at)) + DAY_MS) / 1000);
+      await release();
       return res.status(429).json({
         error: say('api_proposals.daily_limit', { max: DAILY_LIMIT, when: utcTime(nextAt * 1000) }),
         code: 'daily_limit',
@@ -166,7 +186,13 @@ async function respond(req, res) {
   // 4. Send it to Discord, with the verified name (and a Discord mention, which doesn't ping
   // inside an embed) as the submitter.
   const submitter = { name: session.name, uid: session.uid };
-  const result = await dispatchProposal(payload, botToken, submitter);
+  let result;
+  try {
+    result = await dispatchProposal(payload, botToken, submitter);
+  } catch (err) {
+    await release();
+    throw err;
+  }
 
   // 5. Count it only once it has actually been sent. If the log can't be saved, the proposal
   // has still gone out; it just isn't counted.
@@ -183,6 +209,7 @@ async function respond(req, res) {
       console.error('Proposal sent, but the proposal log could not be saved:', err.message);
     }
   }
+  await release();
   return res.status(result.status).json(result.json);
 }
 

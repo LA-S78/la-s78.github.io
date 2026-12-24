@@ -32,6 +32,7 @@
 
 import { sendForm, sendMessage } from './_discord_send.js';
 import { readGist, gistJson, updateGist, isTestDeployment } from './_gist.js';
+import { store } from './_map_session.js';
 import { inLocale, say } from './_messages.js';
 import { findTag } from './_alliances.js';
 import { shownTitle } from './_calendar_events.js';
@@ -327,6 +328,22 @@ export async function checkReminders({ dryRun = false, now = Date.now() } = {}) 
     // a failed mark posts nothing (the next check tries again), and a reminder whose every
     // post failed is unmarked so the next check retries it: at worst one check late, never
     // twice.
+    // And by one check at a time (2026-12-24: two checks running together, a late one and
+    // the next, both read the events before either had marked them, and both posted). The
+    // other one posts them; without the store, as before.
+    if (mode !== 'dry-run' && due.length) {
+      try {
+        const [got] = await store([
+          ['SET', `reminders:posting:${test ? 'test' : 'live'}`, '1', 'NX', 'PX', '120000'],
+        ]);
+        if (got !== 'OK') {
+          report.note = 'another check is posting these reminders';
+          due.length = 0;
+        }
+      } catch (err) {
+        if (err.code !== 'no_store') console.warn('Reminders: turn not kept:', err.message);
+      }
+    }
     if (mode !== 'dry-run' && due.length) {
       try {
         await markReminded(due.map(({ evt, occurrence }) => ({ id: evt.id, occurrence })));
