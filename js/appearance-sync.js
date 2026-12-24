@@ -263,8 +263,13 @@ export async function pull() {
     remember(me.uid, local.d, saved.at);
     return false;
   }
-  // Changed here since the last sync (and not saved yet): this device's wins
-  if (rec && rec.d !== local.d) {
+  // Changed here since the last sync (and not saved yet): this device's wins. Not when the
+  // only change here is the one a season makes by itself (js/theme-init.js: its theme
+  // switched on or put back) and the account was saved elsewhere since: then the account's
+  // look comes, below (2026-12-24: a device not opened for a while sent its old look over
+  // the account's as soon as a season began, and the palettes made since went with it)
+  const newer = rec && saved.at > (rec.at || 0);
+  if (rec && rec.d !== local.d && !(newer && onlySeason(rec.d, local.s))) {
     await push();
     return false;
   }
@@ -295,6 +300,20 @@ export async function pull() {
     return true;
   }
   return false;
+}
+
+// What a season changes by itself (js/theme-init.js)
+const SEASON_KEYS = ['theme-mode', 'theme-seasonal', 'season-switched', 'site-theme'];
+
+/** Does the device's look differ from the one last synced only in what a season changes? */
+function onlySeason(syncedText, now) {
+  let was;
+  try {
+    was = JSON.parse(syncedText) || {};
+  } catch {
+    return false;
+  }
+  return KEYS.every((k) => SEASON_KEYS.includes(k) || (was[k] ?? null) === (now[k] ?? null));
 }
 
 let started = false;

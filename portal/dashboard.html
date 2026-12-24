@@ -1594,6 +1594,7 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           body: JSON.stringify({ ...change, alliance: data.alliance.tag }),
         });
         const body = await res.json().catch(() => ({}));
+        save.code = res.ok ? '' : body.code || '';
         if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
         data.dashboard = body.dashboard;
         renderCaravan();
@@ -2389,6 +2390,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         const error = await save({ action: 'save-widget', widget: w });
         btn.disabled = false;
         btn.innerHTML = ic('save') + escapeHtml(t('common.save'));
+        // Changed by someone else meanwhile: said, and Save pressed again replaces theirs
+        if (error && save.code === 'chart_changed') delete w.updatedAt;
         if (error) $('ed-error').textContent = error;
         else closeEditor();
       });
