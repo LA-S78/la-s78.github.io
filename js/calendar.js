@@ -642,7 +642,7 @@ async function initCalendar() {
           // and their management controls and event form just under it (shown while editing)
           canManage: () => isManagementSession,
           managePanel: document.getElementById('management-panel'),
-          onEdit: (id) => openEditForm?.(id),
+          onEdit: (id, start) => openEditForm?.(id, start),
           onAdd: (date) => openAddForm?.(date),
           onStopEditing: () => closeEventForm?.(),
           onDelete: (id, info) => handleDeleteEvent(id, info),
@@ -893,8 +893,13 @@ async function initCalendar() {
       updateReminderHint();
     }
 
-    openEditForm = (eventId) => {
-      const evt = allEvents.find((e) => e.id === eventId);
+    // `start` (ms): the repeat that was tapped. Every repeat has the event's id, so without it
+    // the first one loaded was opened, usually last week's (review, 2026-12-23: its date
+    // filled the form, and saving it as a one-off put the event in the past).
+    openEditForm = (eventId, start) => {
+      const evt =
+        allEvents.find((e) => e.id === eventId && new Date(e.start).getTime() === start) ||
+        allEvents.find((e) => e.id === eventId);
       if (!evt || !formEl) return;
       editingEventId = eventId;
       resetPanelTheme();

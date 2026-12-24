@@ -332,7 +332,8 @@
         return;
       }
       const edit = e.target.closest('.btn-edit-event');
-      if (edit) opts.onEdit?.(edit.dataset.eventId);
+      // (with the start of the repeat tapped: every repeat of an event has the same id)
+      if (edit) opts.onEdit?.(edit.dataset.eventId, Number(edit.dataset.start));
       // An alliance's opt-in to a server-wide event's reminder (js/calendar.js)
       const optin = e.target.closest('.ag-optin');
       if (optin) opts.onOptIn?.(optin.dataset.eventId);
@@ -543,7 +544,7 @@
         // tap while browsing deleted events too easily)
         const actions =
           state.editing && opts.canEdit?.(e)
-            ? `<div class="ag-actions"><button type="button" class="btn-edit-event" data-event-id="${esc(e.id)}">${ic('pencil')}${esc(t('calendar.edit'))}</button>${
+            ? `<div class="ag-actions"><button type="button" class="btn-edit-event" data-event-id="${esc(e.id)}" data-start="${e.s}">${ic('pencil')}${esc(t('calendar.edit'))}</button>${
                 // The Kingdom War battle follows the rotation: edited, never deleted
                 e.editable
                   ? ''
