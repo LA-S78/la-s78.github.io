@@ -909,9 +909,14 @@ strings: [user_dashboard]
       if (preview) preview.hidden = !(signedIn && hasStewardAccess());
     };
     document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
-    window.addEventListener('storage', (e) => {
+    // Only while this page is the one shown (2026-12-24: after leaving it without a reload
+    // the listener stayed, one more each visit, and failed on a page without these parts)
+    const body = document.getElementById('ud-body');
+    const onStorage = (e) => {
+      if (!body.isConnected) return window.removeEventListener('storage', onStorage);
       if (e.key && e.key.startsWith('auth-')) show();
-    });
+    };
+    window.addEventListener('storage', onStorage);
     show();
 
     const DEFAULT = { fx: 'still', paint: 'match' };

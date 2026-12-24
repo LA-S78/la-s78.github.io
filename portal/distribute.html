@@ -101,17 +101,24 @@ strings: [kings_console]
 
     let loading = null;
     let loaded = false; // the list has been shown at least once
+    // Ticks being saved, and how many have been: a refresh asked for before a tick was saved
+    // doesn't bring the ticks back as they were (2026-12-24: it could land after the save and
+    // un-tick the chest on screen until the next refresh, 30 s later)
+    let ticking = 0;
+    let ticked = 0;
     async function loadNominations() {
       if (loading) return loading;
       loading = (async () => {
         try {
+          const before = ticked;
           const res = await fetch(`/api/nominate?t=${Date.now()}`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          const stale = ticking > 0 || ticked !== before;
           nominationsData = data.nominations || {};
           wartimeBuyouts = data.wartime_buyouts || [];
           period = data.period || null;
-          handedOut = data.handed_out || {};
+          if (!stale) handedOut = data.handed_out || {};
           king = data.king || null;
           loaded = true;
           render();
@@ -448,6 +455,12 @@ strings: [kings_console]
           const done = !handedOut[key];
           el.classList.toggle('sent', done); // shown at once, undone if the save fails
           el.classList.add('saving');
+          ticking++;
+          const saved = () => {
+            if (el.dataset.counted) return;
+            el.dataset.counted = '1';
+            ticking--;
+          };
           try {
             const res = await fetch('/api/nominate', {
               method: 'POST',
@@ -462,11 +475,15 @@ strings: [kings_console]
               }),
             });
             const body = await res.json().catch(() => ({}));
+            saved();
             if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
             handedOut = body.handed_out || {};
+            ticked++;
             siteNote.clear(elRoster); // an earlier "Not saved" no longer applies
             render();
           } catch (err) {
+            saved();
+            delete el.dataset.counted;
             el.classList.toggle('sent', !done);
             el.classList.remove('saving');
             // Above the list (it's drawn again as the lists reload), closable

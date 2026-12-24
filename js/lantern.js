@@ -902,6 +902,7 @@ function tellEnded(ev) {
     ev.result === 'solved' ? 'ok' : '',
     'ln-toast',
     g ? [{ id: g.sticker }] : [],
+    true,
   );
 }
 
@@ -959,9 +960,15 @@ async function helpEvent(btn) {
     const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
-    tell(json.notice, r.result === 'poor' ? 'bad' : good ? 'ok' : '', 'ln-toast', [
-      r.gift?.mine && { id: r.gift.sticker },
-    ]);
+    // (as the outcome itself when this press ended it: it takes the outcome's place, not a
+    // place beside it)
+    tell(
+      json.notice,
+      r.result === 'poor' ? 'bad' : good ? 'ok' : '',
+      'ln-toast',
+      [r.gift?.mine && { id: r.gift.sticker }],
+      !state.data.beacon.event?.on,
+    );
     if (r.gift?.mine) markNew(r.gift.sticker);
   } catch {
     // (the connection dropped: said, not left silent)
@@ -2043,7 +2050,20 @@ function say(lines, tone = '', where = 'ln-toast') {
  * The server's notice (api/_lantern_notice.js: what Discord's private answer says), a line
  * each, with Discord's **bold** shown bold.
  */
-function tell(lines, tone = '', where = 'ln-toast', pics = []) {
+function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
+  // An ended event's outcome and the answer to the press that came with it are shown
+  // together (2026-12-24: whichever came second replaced the other, and the outcome, told
+  // only once, was never seen)
+  if (where === 'ln-toast' && lines) {
+    const prev = state.toast;
+    if (prev && Date.now() - prev.at < 3000 && prev.ended !== ended && prev.ended !== 'both') {
+      lines = [...prev.lines, ...lines];
+      pics = [...prev.pics, ...pics];
+      tone = tone || prev.tone;
+      ended = 'both';
+    }
+    state.toast = { lines, pics, tone, ended, at: Date.now() };
+  }
   notice($(where), lines || [t('failed')], tone, pics);
 }
 
@@ -3379,6 +3399,9 @@ function start() {
     calmAlerts();
     state.input = Date.now();
     check();
+    // A round under way is asked for again (without Ably: its 2-second asking stopped while
+    // the tab was hidden, and the check above doesn't start it for a round already shown)
+    if (state.round && !state.round.over) pollRound();
     embers.start?.();
   });
   for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'])

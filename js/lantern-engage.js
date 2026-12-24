@@ -231,7 +231,10 @@
 
     /** The figures (set: 'on' or 'off' resumes or pauses the tracker first;
      *  hold: the same for the sticker timing, api/_lantern.js revealDrop). */
+    let asked = 0; // only the latest answer is shown (two ranges pressed quickly: the first
+    // one's answer could come last and show under the other's button, 2026-12-24)
     async function load(set = '', hold = '') {
+      const mine = ++asked;
       loading = true;
       if (data) render();
       try {
@@ -241,9 +244,11 @@
         const out = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(out.error || r.statusText);
         if (!Array.isArray(out.days)) throw new Error(r.statusText || 'no data');
+        if (mine !== asked) return;
         data = out;
         error = '';
       } catch (err) {
+        if (mine !== asked) return;
         data = null;
         error = L('failed', { error: err.message });
       }

@@ -22,6 +22,9 @@
     let error = '';
     let busy = false;
     let note = ''; // after a save
+    // What was ticked when Save was pressed: shown until it's saved or the list is loaded again
+    // (2026-12-24: a save that failed drew the saved choice again, and the ticks were lost)
+    let draft = null;
 
     /** What the form holds now (only roles the server listed, plus ones saved before). */
     function chosen() {
@@ -33,7 +36,7 @@
 
     function roleRows() {
       const listed = Array.isArray(data.roles) ? data.roles : [];
-      const saved = new Set(data.access.roles);
+      const saved = new Set((draft || data.access).roles);
       // Roles chosen before that Discord no longer lists (deleted, or Discord didn't answer)
       const missing = data.access.roles
         .filter((id) => !listed.some((r) => r.id === id))
@@ -55,7 +58,7 @@
         el.innerHTML = `${head}<p class="st-small">${esc(error || L('loading'))}</p>`;
         return;
       }
-      const a = data.access;
+      const a = { ...data.access, ...(draft || {}) };
       const listError = Array.isArray(data.roles) ? '' : data.roles?.error || '';
       el.innerHTML = `
         ${head}
@@ -86,6 +89,7 @@
       if (!body.everyoneWlo && !body.roles.length && !window.confirm(L('confirm_none'))) return;
       busy = true;
       note = '';
+      draft = body;
       render();
       try {
         const r = await fetch('/api/dashboard', {
@@ -96,6 +100,7 @@
         const out = await r.json().catch(() => ({}));
         if (!r.ok || !out.access) throw new Error(out.error || r.statusText);
         data = out;
+        draft = null;
         note = L('saved');
       } catch (err) {
         note = L('save_failed', { error: err.message });
@@ -105,6 +110,7 @@
     }
 
     async function load() {
+      draft = null;
       busy = true;
       note = '';
       if (data) render();
