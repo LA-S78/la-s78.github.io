@@ -577,9 +577,25 @@ async function initCalendar() {
       }
     }
 
+    // After the reset the day's numbers are yesterday's: fetched again, once, a few seconds
+    // later (not on the dot, when every open calendar would ask at the same moment)
+    // (Once for each reset: an answer that is still yesterday's, such as the offline copy,
+    // is not asked for again and again; kept on window as the clock is.)
+    let reloadAfterReset = window.__calendarReloadedFor === status.nextResetTimestamp;
     function updateResetClock() {
       const now = Date.now();
       const diff = Math.max(0, status.nextResetTimestamp * 1000 - now);
+      if (diff === 0 && !reloadAfterReset && document.getElementById('metric-reset-countdown')) {
+        reloadAfterReset = true;
+        window.__calendarReloadedFor = status.nextResetTimestamp;
+        setTimeout(
+          () => {
+            if (document.getElementById('metric-reset-countdown') && navigator.onLine !== false)
+              loadCalendar({ useSaved: false });
+          },
+          5000 + Math.random() * 25000,
+        );
+      }
       const hours = Math.floor(diff / 3600000);
       const mins = Math.floor((diff % 3600000) / 60000);
       const secs = Math.floor((diff % 60000) / 1000);
