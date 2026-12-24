@@ -121,8 +121,15 @@ export function checkPause(
   const start = String(input?.start || '');
   const wantKvk = Boolean(input?.kvk);
   const wantCapitol = Boolean(input?.capitol);
+  // A part that has ended is kept as it is, whatever is sent (2026-12-24: a pause of two parts
+  // couldn't be edited once one had ended, its end being "in the past"; and leaving the part
+  // out to get round that took the KvK hold away, which moved the week count for good)
+  const ended = (part) =>
+    part?.end && gtDayMs(part.end, config) <= now && Number.isFinite(gtDayMs(part.end, config));
+  const keptKvk = editing && ended(editing.kvk) ? editing.kvk : null;
+  const keptCapitol = editing && ended(editing.capitol) ? editing.capitol : null;
   if (!name) return { error: 'pause_name' };
-  if (!wantKvk && !wantCapitol) return { error: 'pause_parts' };
+  if (!wantKvk && !wantCapitol && !keptKvk && !keptCapitol) return { error: 'pause_parts' };
   const startMs = gtDayMs(start, config);
   if (!Number.isFinite(startMs)) return { error: 'pause_dates' };
   const today = gtDayMs(gtDate(now, config), config);
@@ -131,7 +138,8 @@ export function checkPause(
   if (started ? start !== editing.start : startMs < today) return { error: 'pause_start' };
 
   const pause = { id: editing?.id || `pause_${now.toString(36)}`, name, start };
-  if (wantKvk) {
+  if (keptKvk) pause.kvk = keptKvk;
+  else if (wantKvk) {
     const end = input.kvk.end ? String(input.kvk.end) : null;
     const resumeAs = input.kvk.resume_as === 'week_1' ? 'week_1' : 'off';
     if (end) {
@@ -143,7 +151,8 @@ export function checkPause(
     }
     pause.kvk = { end, resume_as: resumeAs };
   }
-  if (wantCapitol) {
+  if (keptCapitol) pause.capitol = keptCapitol;
+  else if (wantCapitol) {
     const end = input.capitol.end ? String(input.capitol.end) : null;
     if (end) {
       const endMs = gtDayMs(end, config);
