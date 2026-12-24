@@ -354,7 +354,7 @@
       if (btn.dataset.edit) {
         document.dispatchEvent(
           new CustomEvent('sticker-edit', {
-            detail: { id: s.id, name: s.name, raw: s.raw !== false },
+            detail: { id: s.id, name: s.name, raw: s.raw !== false, shinyFx: Boolean(s.shinyFx) },
           }),
         );
         return;
