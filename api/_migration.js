@@ -645,15 +645,22 @@ export async function migrationMap(
 
   const file = (await store.read(rowsPath(table))) || emptyRows();
   const rows = file.rows || [];
-  const row = id ? rows.find((r) => r.id === id) : Number.isInteger(place) ? rows[place] : null;
+  // Officers not shown the IDs can't ask by one either (it would say whether a guessed ID is
+  // in the table, and whose): only by the row's place
+  const showId = steward || s.columns.some((c) => c.key === 'g:id' && c.officers);
+  const row =
+    id && showId
+      ? rows.find((r) => r.id === id)
+      : !id && Number.isInteger(place)
+        ? rows[place]
+        : null;
   // Officers: only what the Steward shows them (officerRow), as on their dashboard
   const p = row?.p ? (steward ? row.p : officerRow(row, s.columns).p) : null;
   if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y))
     return res.status(404).json({ error: say('api_migration.map_no_position') });
   const server = Number(row.p.server) || null;
-  // Officers not shown the IDs get none: not the player's, and the player isn't among their
-  // alliance's members below (the map tells them apart by this stand-in)
-  const showId = steward || s.columns.some((c) => c.key === 'g:id' && c.officers);
+  // Officers not shown the IDs get none: not the player's, and not their alliance's members'
+  // below (each has a stand-in, which the map only uses to tell them apart)
   const player = {
     uid: showId ? row.id : 'player',
     name: p.name || row.name,
@@ -743,7 +750,13 @@ export async function migrationMap(
           tag: alliance.tag,
           name: alliance.name,
           at: alliance.at,
-          members: showId ? members : members.filter((m) => String(m.uid) !== String(row.id)),
+          // (other applicants are often in the same alliance: their IDs were sent here until
+          // 2026-12-23, when only the player's own was left out)
+          members: showId
+            ? members
+            : members
+                .filter((m) => String(m.uid) !== String(row.id))
+                .map((m, i) => ({ ...m, uid: `m${i + 1}` })),
         }
       : null,
     note,
