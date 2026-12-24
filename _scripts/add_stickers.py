@@ -168,7 +168,13 @@ def apply_change(source, s, dry):
             os.replace(pic, os.path.join(OLD, f'{sid}-{at}.webp'))
             with open(pic, 'wb') as f:
                 f.write(data)
-        return source[:span[0]] + new + source[span[1]:], f"{'would edit' if dry else 'edited'} {sid}"
+        # (its animated Shiny is three more pictures, made by hand from the old one)
+        shiny = (
+            ' -- WARNING: its animated Shiny still shows the old picture (rebuild '
+            f'shiny/{sid}-base, -fx and -shiny, or drop shinyFx)'
+            if prop(line, 'shinyFx') == 'true' else ''
+        )
+        return source[:span[0]] + new + source[span[1]:], f"{'would edit' if dry else 'edited'} {sid}{shiny}"
     # An undo: only of the edit it was asked for
     if not edited or int(edited) != int(s.get('of') or 0):
         return source, f'skipped {s.get("key")}: {sid} was edited again since (or not at all)'
@@ -184,7 +190,11 @@ def apply_change(source, s, dry):
         new = set_props(line, drop=('edited', 'tool', 'wasTool'), add=[('tool', 'true')] if was_tool else [])
     if not dry:
         os.replace(kept, pic)
-    return source[:span[0]] + new + source[span[1]:], f"{'would undo' if dry else 'undid'} the last edit of {sid}"
+    shiny = (
+        ' -- WARNING: check its animated Shiny matches the picture that came back'
+        if prop(line, 'shinyFx') == 'true' else ''
+    )
+    return source[:span[0]] + new + source[span[1]:], f"{'would undo' if dry else 'undid'} the last edit of {sid}{shiny}"
 
 
 def is_webp(data):

@@ -332,9 +332,11 @@
       note.hidden = !on;
       if (!on) return;
       const set = (value, text) => {
+        note.textContent = text;
+        // (not while it's being sent: an answer landing then changed what was sent)
+        if (state.busy) return;
         rarity.value = value;
         window.SiteSelect?.sync(rarity);
-        note.textContent = text;
       };
       const byName = heroes?.matchHero($('sn-name').value);
       if (byName) {
@@ -552,6 +554,8 @@
     async function startEdit({ id, name, raw, alt = false }) {
       leaveEdit();
       $('sn-form').reset();
+      // (the form is back to its first rarity, so "chosen by hand" no longer holds)
+      delete $('sn-rarity').dataset.touched;
       state.idTouched = false;
       showKind();
       // (`alt`: its alt art's picture, owner 2026-12-23; a new raw may be picked to replace it)
@@ -663,10 +667,14 @@
       showKind();
       suggestHero({ ask: true });
     });
-    $('sn-rarity').addEventListener('change', () => {
+    const rarityPicked = () => {
       $('sn-rarity').dataset.touched = '1';
       suggestHero(); // chosen by hand: the suggestion goes
-    });
+    };
+    $('sn-rarity').addEventListener('change', rarityPicked);
+    // (the rarity already shown, picked again: no `change`, yet chosen by hand all the same;
+    // a hero's answer arriving after used to change it)
+    $('sn-rarity').addEventListener('site-select:pick', rarityPicked);
 
     async function post(body) {
       const res = await fetch('/api/proposal', {
@@ -883,13 +891,20 @@
       btn.disabled = true;
       note.textContent = '';
       try {
-        const res = await fetch('/api/proposal?new_sticker=approved', {
-          headers: { Authorization: `Bearer ${pass()}` },
-          cache: 'no-store',
-        });
-        const json = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(errorText(json.error));
-        const n = (json.stickers || []).length;
+        // In parts (2026-12-24): the whole queue in one answer passed the host's 4.5 MB limit
+        // at about 14 stickers, and the download then failed with nothing to say why
+        const json = { stickers: [] };
+        for (let from = 0, parts = 0; from !== null && parts < 200; parts++) {
+          const res = await fetch(`/api/proposal?new_sticker=approved&from=${from}`, {
+            headers: { Authorization: `Bearer ${pass()}` },
+            cache: 'no-store',
+          });
+          const part = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(errorText(part.error));
+          json.stickers.push(...(part.stickers || []));
+          from = Number.isInteger(part.next) && part.next > from ? part.next : null;
+        }
+        const n = json.stickers.length;
         const name = `approved-stickers-${new Date().toISOString().slice(0, 10)}.json`;
         const url = URL.createObjectURL(
           new Blob([JSON.stringify(json)], { type: 'application/json' }),

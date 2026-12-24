@@ -429,6 +429,8 @@
         select.dispatchEvent(new Event('input', { bubbles: true }));
         select.dispatchEvent(new Event('change', { bubbles: true }));
       }
+      // An option picked, the one already shown included (which is no `change`)
+      select.dispatchEvent(new Event('site-select:pick', { bubbles: true }));
     }
 
     button.addEventListener('click', () => (list.hidden ? open() : close()));

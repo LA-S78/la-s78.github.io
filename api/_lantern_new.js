@@ -85,7 +85,10 @@ export function checkMeta(body, { hasPid = false } = {}) {
   const id = String(body?.id || stickerIdOf(name));
   if (!name) return { error: 'name' };
   if (!/^[a-z0-9]{2,24}$/.test(id)) return { error: 'id' };
-  if (STICKERS.some((s) => s.id === id)) return { error: 'taken' };
+  // ('list' and 'approved' are this address's own words: such a sticker's pictures were never
+  // served, the list was)
+  if (STICKERS.some((s) => s.id === id) || ['list', 'approved'].includes(id))
+    return { error: 'taken' };
   // (a hero is its in-game tier's rarity by name, js/lantern-heroes.js, else Epic, unless
   // chosen otherwise: owner, 2026-12-23 and 2026-12-24)
   const startRarity = kind === 'hero' ? matchHero(name)?.rarity || 'epic' : 'common';
@@ -456,7 +459,20 @@ export async function reviewSticker(id, approve, { by, now = Date.now(), env = p
     );
     // (its pictures never arrived: not something the update could add)
     if (Number(saved) === -1) return { error: 'picture' };
-    if (Number(saved) === 1) return { id, status: 'approved' };
+    if (Number(saved) === 1) {
+      // An undo approved: the edit it takes back leaves the list, or it would count as
+      // "approved, not in the game" once the undo is in, and be applied again
+      if (meta.mode === 'undo') {
+        const edit = `edit-${meta.id}`;
+        const [[was]] = await store([['HMGET', keyOf(p, edit), 'meta']], { env });
+        try {
+          if (was && JSON.parse(was).at === meta.of) await removeSticker(edit, { env });
+        } catch {
+          // (an unreadable row: left as it is)
+        }
+      }
+      return { id, status: 'approved' };
+    }
   }
   return { error: 'gone' };
 }
@@ -529,17 +545,45 @@ export async function removeSticker(id, { env = process.env } = {}) {
  * player ID) and its two pictures (base64 webp). Ones already in the game are left out.
  */
 export async function approvedQueue({ env = process.env } = {}) {
+  const out = [];
+  for (let from = 0; from !== null; ) {
+    const part = await approvedPart(from, { env });
+    out.push(...part.stickers);
+    from = part.next;
+  }
+  return out;
+}
+
+/** The most one answer's pictures may weigh, as text (the host's answers stop at 4.5 MB). */
+export const PART_CHARS = 3_000_000;
+
+/**
+ * A part of the approved queue, from its `from`th sticker: as many as fit in one answer (one at
+ * least), and where the next part starts (`next`, null at the end). 2026-12-24: the whole queue
+ * went in one answer, which passed the host's limit at about 14 stickers.
+ */
+export async function approvedPart(from = 0, { env = process.env, max = PART_CHARS } = {}) {
   const p = lanternPrefix(env);
-  const ready = (await listNew({ env })).filter((m) => m.status === 'approved' && !m.added);
-  if (!ready.length) return [];
-  const pics = await store(
-    ready.map((m) => ['HMGET', keyOf(p, m.key), 'raw', 'sticker']),
-    { env },
-  );
-  return ready.map((m, i) => {
+  const all = await listNew({ env });
+  // (not an edit that an undo in the list took back: once that undo is in the game the edit
+  // no longer counts as added, and it used to be queued, and applied, again)
+  const undone = (m) =>
+    m.mode === 'edit' && all.some((u) => u.mode === 'undo' && u.id === m.id && u.of === m.at);
+  const ready = all.filter((m) => m.status === 'approved' && !m.added && !undone(m));
+  const start = Math.max(0, Math.floor(Number(from)) || 0);
+  const stickers = [];
+  let size = 0;
+  let i = start;
+  for (; i < ready.length; i++) {
+    const m = ready[i];
+    const [[raw, sticker]] = await store([['HMGET', keyOf(p, m.key), 'raw', 'sticker']], { env });
+    const weight = (raw || '').length + (sticker || '').length;
+    if (stickers.length && size + weight > max) break;
+    size += weight;
     const { hasId, by, approvedBy, ...details } = m;
-    return { ...details, raw: pics[i]?.[0] || '', sticker: pics[i]?.[1] || '' };
-  });
+    stickers.push({ ...details, raw: raw || '', sticker: sticker || '' });
+  }
+  return { stickers, next: i < ready.length ? i : null };
 }
 
 /**
@@ -554,10 +598,15 @@ export async function handleNewSticker(req, res, { verify, isSteward, env = proc
     const session = auth ? verify(auth) : null;
     if (!session) return res.status(401).json({ error: 'login', code: 'login_required' });
     if (!isSteward(session.uid)) return res.status(403).json({ error: 'stewards_only' });
-    const by = session.name || session.uid;
+    // (never the Discord ID in the name's place: it's kept on the sticker and shown)
+    const by = session.name || 'Steward';
     if (req.method === 'GET') {
-      if (what === 'approved')
+      if (what === 'approved') {
+        // (`from`: in parts, as the card asks; without it the whole queue, as before)
+        if (req.query.from !== undefined)
+          return res.status(200).json(await approvedPart(req.query.from, { env }));
         return res.status(200).json({ stickers: await approvedQueue({ env }) });
+      }
       if (what === 'list') return res.status(200).json({ stickers: await listNew({ env }) });
       const pic = await newPicture(what, String(req.query.file || 'sticker'), { env });
       if (!pic) return res.status(404).json({ error: 'gone' });
