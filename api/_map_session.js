@@ -778,6 +778,17 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           code: problem,
         });
       }
+      // Free pick: one pick at a time for an alliance (2026-12-24: two of its officers picking
+      // different squares at the same moment were each within the cap as read, and both
+      // landed, one over it). The second is told the board changed and reads it again.
+      if (state.mode === 'free' && state.max) {
+        const [got] = await run([
+          ['SET', `${k.turn}:picking:${me.tag}`, '1', 'NX', 'PX', '1500'],
+        ]).catch(() => ['OK']);
+        if (got !== 'OK') {
+          return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+        }
+      }
       const change = { to: me.tag, by: session.name, at: now };
       const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
       const next = afterPick(state, me.tag, order, after, now);
