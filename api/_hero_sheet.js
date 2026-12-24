@@ -4,7 +4,39 @@
 // the game's own hero icons, as shown on wiki-last-asylum.com's heroes page; the sheet is only
 // ever sent to Claude, never shown on the site. Made by _scripts/make_hero_sheet.mjs: a new
 // hero is a line in js/lantern-heroes.js and this sheet made again.
-export const HERO_SHEET_NAMES = ["Shadow","Daskal","Arthur","Louis","Ulfrid","Billy","Lucius","Bella","Griffith","Hastar","Durant","Zoya","Annie","Cynthia","Marlena","Red Lady","Joker","Grenwald","Kesso","Ash","Bestar","Sivir","Claire","William","Robin","Kafa","Harper","Bell","Nicole","Stellar","Celia"];
+export const HERO_SHEET_NAMES = [
+  'Shadow',
+  'Daskal',
+  'Arthur',
+  'Louis',
+  'Ulfrid',
+  'Billy',
+  'Lucius',
+  'Bella',
+  'Griffith',
+  'Hastar',
+  'Durant',
+  'Zoya',
+  'Annie',
+  'Cynthia',
+  'Marlena',
+  'Red Lady',
+  'Joker',
+  'Grenwald',
+  'Kesso',
+  'Ash',
+  'Bestar',
+  'Sivir',
+  'Claire',
+  'William',
+  'Robin',
+  'Kafa',
+  'Harper',
+  'Bell',
+  'Nicole',
+  'Stellar',
+  'Celia',
+];
 export const HERO_SHEET = [
   '/9j/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/',
   '2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAAR',

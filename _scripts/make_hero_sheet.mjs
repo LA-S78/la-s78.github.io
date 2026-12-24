@@ -57,7 +57,9 @@ fs.writeFileSync(
 // the game's own hero icons, as shown on wiki-last-asylum.com's heroes page; the sheet is only
 // ever sent to Claude, never shown on the site. Made by _scripts/make_hero_sheet.mjs: a new
 // hero is a line in js/lantern-heroes.js and this sheet made again.
-export const HERO_SHEET_NAMES = ${JSON.stringify(HEROES.map(([name]) => name))};
+export const HERO_SHEET_NAMES = [
+${HEROES.map(([name]) => `  '${name}',`).join('\n')}
+];
 export const HERO_SHEET = [
 ${lines}
 ].join('');
