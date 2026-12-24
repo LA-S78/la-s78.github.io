@@ -55,7 +55,14 @@ async function respond(req, res) {
     const steward = isSteward(session.uid);
     const leader = ['R4', 'R5'].includes(session.role);
     if (askedScope === 'global') callerScope = steward ? 'global' : null;
-    else if (session.alliance && (leader || steward)) callerScope = String(session.alliance);
+    // (an alliance tagged "global", any letter case, is not the server-wide scope: its leaders
+    // would have had a Steward's say over every server-wide event, 2026-12-24)
+    else if (
+      session.alliance &&
+      (leader || steward) &&
+      !/^global$/i.test(String(session.alliance).trim())
+    )
+      callerScope = String(session.alliance);
     if (!callerScope) {
       return res.status(403).json({ error: say('api_events.not_leader') });
     }

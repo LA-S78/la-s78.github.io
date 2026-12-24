@@ -336,6 +336,10 @@ export function checkAndResumePendingProposal(handlers = {}) {
     } else {
       // Default: Pop modal immediately for final confirmation
       setTimeout(() => {
+        // Offered once (2026-12-24): the draft stayed stashed until it was sent, so closing
+        // this brought it back on every page for a day, one tap from sending an old proposal.
+        // (Pressing "Log in" inside it stashes it again.)
+        clearStashedProposal();
         submitProposalWithAuth({
           type: stashed.type,
           title: t('resume', { type: stashed.type.toUpperCase() }),
