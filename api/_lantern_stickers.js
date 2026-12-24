@@ -25,7 +25,8 @@
 //           Pizza's still keeps its drawn white steam, its Shiny has rising grey steam;
 //           Seventy's keeps its drawn phoenix, his Shiny's phoenix flies, behind him;
 //           Puppet's keeps its outlined bar and still strings, her Shiny's bar tilts and
-//           its strings sway)
+//           its strings sway; Bocephus's keeps its drawn lightning, his Shiny's crackles
+//           over a figure with the lightning taken off)
 //   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
 //           (`altEdited: <at>`: its picture was replaced from Steward Tools, the one before
 //           kept as old/<id>-alt-<at>.webp)
@@ -206,7 +207,7 @@ export const STICKERS = [
   { id: 'rallyseventy', name: 'Rally Seventy', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'kingsmail', name: 'King’s Mail', extra: true, rarity: 'rare', image: true, tool: true },
   { id: 'whysleepwhensticker', name: 'Why Sleep When Sticker', extra: true, rarity: 'rare', image: true, tool: true },
-  { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'bocephus', name: 'Bocephus', rank: 'R3', rarity: 'common', image: true, tool: true, shinyFx: true },
   // Added 2026-12-22 from Steward Tools' New stickers
   { id: 'goldeneggie', name: 'Golden Eggie', extra: true, rarity: 'rare', image: true, tool: true },
   // Added 2026-12-23 from Steward Tools' New stickers
