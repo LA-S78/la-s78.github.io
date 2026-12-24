@@ -209,7 +209,18 @@ async function tellBurn({ uid, name, id, shiny, gained, site, animated, env = pr
   // Only the latest burn ends the message (a later one is still playing in it)
   const [now] = await store([['HGETALL', key]], { env });
   const latest = flat(now);
-  if (latest.seq !== mine || latest.start !== h.start) return;
+  // These burns' time is over and a new run has begun in a message of its own (2026-12-24:
+  // this one's then stayed on "is burning…" for good): ended with what it had
+  if (latest.start !== h.start) {
+    if (h.message)
+      await send(h.channel || post.channel, burnedBody({ name, h }), {
+        messageId: h.message,
+        retry: true,
+        what: 'a burn',
+      });
+    return;
+  }
+  if (latest.seq !== mine) return;
   h = { ...latest, message: latest.message || h.message, channel: latest.channel || h.channel };
   if (h.message) await show(burnedBody({ name, h }), true);
 }

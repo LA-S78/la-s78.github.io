@@ -64,7 +64,7 @@ import {
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture } from './_lantern_eventpic.js';
-import { announceBurn, announceMerge } from './_lantern_announce.js';
+import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
   discordTime,
@@ -232,7 +232,11 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
   ];
   if (cold && b.last)
     lines.push(
-      say('bot_lantern.last_cold', { name: b.last.name, when: ts(b.last.at), cold: ts(cold) }),
+      say('bot_lantern.last_cold', {
+        name: plain(b.last.name),
+        when: ts(b.last.at),
+        cold: ts(cold),
+      }),
     );
   else if (cold) lines.push(say('bot_lantern.cold_at', { when: ts(cold) }));
   else if (b.at) lines.push(say('bot_lantern.cold_since', { when: ts(whenCold(b)) }));
@@ -372,7 +376,7 @@ function eventArt(ev) {
 
 /** An event's line on the message, with the stickers helpers found once it's solved. */
 function eventLine(ev) {
-  const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, mine: false }));
+  const gifts = (ev.gifts || []).map((g) => giftLine({ ...g, name: plain(g.name), mine: false }));
   return [eventText(ev), ...gifts].filter(Boolean).join(' ');
 }
 
@@ -388,7 +392,7 @@ function eventText(ev) {
       });
     }
     return ev.result === 'solved'
-      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.join(', ') })
+      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.map(plain).join(', ') })
       : say(ev.names.length ? 'bot_lantern.caravan_left_xp' : 'bot_lantern.caravan_left_none');
   }
   if (ev.kind === 'damp') {
@@ -400,9 +404,9 @@ function eventText(ev) {
         when: ts(ev.until),
       });
     }
-    if (ev.kindling) return say('bot_lantern.damp_kindled', { name: ev.kindling });
+    if (ev.kindling) return say('bot_lantern.damp_kindled', { name: plain(ev.kindling) });
     return ev.result === 'solved'
-      ? say('bot_lantern.damp_dried', { names: ev.names.join(', ') })
+      ? say('bot_lantern.damp_dried', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.damp_passed');
   }
   if (ev.on && ev.kind === 'gale') {
@@ -411,11 +415,11 @@ function eventText(ev) {
   if (ev.on) return say('bot_lantern.thief_on', { n: THIEF_DRAIN, when: ts(ev.until) });
   if (ev.kind === 'gale') {
     return ev.result === 'solved'
-      ? say('bot_lantern.gale_calmed', { names: ev.names.join(', ') })
+      ? say('bot_lantern.gale_calmed', { names: ev.names.map(plain).join(', ') })
       : say('bot_lantern.gale_passed');
   }
   return ev.result === 'solved'
-    ? say('bot_lantern.thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+    ? say('bot_lantern.thief_caught', { name: plain(ev.caught.name), n: ev.caught.stolen })
     : say('bot_lantern.thief_escaped');
 }
 
@@ -512,8 +516,55 @@ const gameMessage = (b, now, site, theme, hearth) =>
     return { embeds: beaconEmbeds(b, now, site, theme, hearth), components: rows };
   });
 
-/** The shared message brought up to date (after a stoke or a claim). Errors are logged. */
+/**
+ * The shared message brought up to date (after a stoke, a claim or an event press). One at a
+ * time, with one more after it for any asked for meanwhile (2026-12-24: three shields pressed
+ * together each read the beacon and edited the message on their own, so an older reading
+ * could land last and the count stay wrong until the 5-minute check; and Discord, asked for
+ * a burst of edits, refused some). Errors are logged.
+ */
 export async function refreshPost(site, env = process.env, now = Date.now()) {
+  const p = lanternPrefix(env);
+  const lock = `${p}redraw:lock`;
+  const again = `${p}redraw:again`;
+  let mine = false;
+  try {
+    const [got] = await store([['SET', lock, '1', 'NX', 'PX', '8000']], { env });
+    if (got !== 'OK') {
+      // Someone is drawing it: they draw once more when done
+      await store([['SET', again, '1', 'PX', '8000']], { env });
+      return;
+    }
+    mine = true;
+  } catch (err) {
+    // (the store can't say: drawn all the same, as before)
+    console.warn('Lantern: redraw not queued:', err.message);
+  }
+  try {
+    for (let i = 0; i < 4; i++) {
+      await drawPost(site, env, i ? Date.now() : now);
+      if (!mine) return;
+      const [more] = await store([['GETDEL', again]], { env });
+      if (!more) break;
+    }
+  } catch (err) {
+    console.error('Lantern: the message could not be edited:', err.message);
+  } finally {
+    if (mine) {
+      // (one asked for between the last look and the lock's end is drawn too)
+      const [, late] = await store(
+        [
+          ['DEL', lock],
+          ['GETDEL', again],
+        ],
+        { env },
+      ).catch(() => []);
+      if (late) await refreshPost(site, env);
+    }
+  }
+}
+
+async function drawPost(site, env, now) {
   try {
     const post = await readPost({ env });
     if (!post?.channel || !post?.message) return;
@@ -529,7 +580,18 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
       { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
       { messageId: post.message },
     );
-    if (!res.ok) console.error('Lantern: the message could not be edited:', res.status);
+    let res2 = res;
+    if (res.status === 429) {
+      // Discord says to wait: once, for as long as it asks (2 seconds at most)
+      const wait = Number((await res.json().catch(() => ({})))?.retry_after) || 1;
+      await new Promise((r) => setTimeout(r, Math.min(2000, wait * 1000) + 50));
+      res2 = await sendMessage(
+        post.channel,
+        { ...gameMessage(beacon, now, site, theme.id, hearth), attachments: [] },
+        { messageId: post.message },
+      );
+    }
+    if (!res2.ok) console.error('Lantern: the message could not be edited:', res2.status);
     else await saveShown(shownAs(beacon, now, theme.id), { env });
     await postRecaps(post.channel, beacon, now, env);
   } catch (err) {
@@ -580,19 +642,19 @@ export async function roundOver(site, env = process.env) {
         `📜 ${
           last.scores?.length
             ? say('bot_lantern.round_last', {
-                list: last.scores.map((c) => `${c.name} ${c.n}`).join(' · '),
+                list: last.scores.map((c) => `${plain(c.name)} ${c.n}`).join(' · '),
               })
             : say('bot_lantern.round_last_none')
         }`,
         // The Shiny stickers caught during it, then the end's
         ...(last.shiny || []).map((f) =>
           say('bot_lantern.round_shiny_found', {
-            name: f.name,
+            name: plain(f.name),
             sticker: STICKERS.find((s) => s.id === f.sticker)?.name || f.sticker,
             rarity: say(`bot_lantern.rarity_${f.rarity}`),
           }),
         ),
-        ...(last.prizes || []).map((p) => giftLine({ ...p, mine: false })),
+        ...(last.prizes || []).map((p) => giftLine({ ...p, name: plain(p.name), mine: false })),
       ]),
     );
   } catch (err) {
@@ -2309,13 +2371,23 @@ async function pictureAnswer(ctx, { turn, share, pub = false, text, draw, what }
         console.error(`Lantern ${what} not drawn:`, err);
       }
       try {
-        const r = message
-          ? await fetch(webhook, { method: 'PATCH', body: message })
-          : await fetch(webhook, {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(open(text())),
-            });
+        const words = () =>
+          fetch(webhook, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(open(text())),
+            signal: AbortSignal.timeout(8000),
+          });
+        let r = await (
+          message
+            ? fetch(webhook, { method: 'PATCH', body: message, signal: AbortSignal.timeout(15000) })
+            : words()
+        ).catch((err) => ({ ok: false, status: err.message }));
+        // The picture refused: the words instead, so "thinking…" never stays (2026-12-24)
+        if (!r.ok && message) {
+          console.error(`Lantern ${what}: the picture was not taken:`, r.status);
+          r = await words();
+        }
         if (!r.ok) throw new Error(`Discord responded with ${r.status}`);
       } catch (err) {
         console.error(`Lantern ${what}: Discord could not be answered:`, err.message);
@@ -2737,7 +2809,9 @@ export async function handleLanternCommand(ctx) {
           ? pointThere()
           : sendEphemeralMessage(res, say('bot_lantern.post_first_denied_fire'));
       }
-    } else if (post.at && Date.now() - post.at < REPOST_MS) {
+    } else if ((post.at && Date.now() - post.at < REPOST_MS) || (await roundRunning())) {
+      // (or a spark round is being drawn into it: moving it then took the round's buttons
+      // away for the rest of the round)
       // Just posted: point to it rather than move it again
       return sendEphemeralMessage(
         res,
@@ -2881,6 +2955,19 @@ async function postHere(ctx, site) {
  * { ok, message }.
  */
 async function postAnew(channel, site, env = process.env) {
+  // One at a time (2026-12-24: two together both read the same old message, and the loser's
+  // new one was never recorded or removed: a second game message, never redrawn)
+  const moving = `${lanternPrefix(env)}post:moving`;
+  const [free] = await store([['SET', moving, '1', 'NX', 'PX', '8000']], { env });
+  if (free !== 'OK') return { ok: false, busy: true };
+  try {
+    return await postAnewNow(channel, site, env);
+  } finally {
+    await store([['DEL', moving]], { env }).catch(() => {});
+  }
+}
+
+async function postAnewNow(channel, site, env) {
   const auth = { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}` };
   const now = Date.now();
   const [{ beacon, hearth }, theme] = await Promise.all([
@@ -3031,7 +3118,7 @@ async function statsView(stat, range) {
   const { rows } = await leaderboard(lanternPrefix(), { stat, range });
   const lines = rows.map(
     (r) =>
-      `${MEDALS[r.place - 1] || `**${r.place}.**`} ${r.name.replace(/[*_~`|>\\]/g, '')} · *${boardTitle(r)}* · **${r.n}**`,
+      `${MEDALS[r.place - 1] || `**${r.place}.**`} ${r.name.replace(/[*_~`|>\\[\]()]/g, '')} · *${boardTitle(r)}* · **${r.n}**`,
   );
   const menu = (id, list, current, label) => ({
     type: 1,
