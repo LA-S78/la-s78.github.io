@@ -319,13 +319,13 @@ export async function fetchAllianceById(
       fetchImpl,
     });
     if (!res.ok || !res.data) {
-      console.warn(`Tracker: alliance #${id} answered HTTP ${res.status}`);
+      console.warn(`Tracker: an alliance answered HTTP ${res.status}`);
       return null;
     }
     const data = slim(res.data);
     return data.tag ? data : null;
   } catch (err) {
-    console.warn(`Tracker: alliance #${id} failed:`, err.message);
+    console.warn('Tracker: an alliance failed:', err.message);
     return null;
   }
 }
@@ -356,7 +356,7 @@ export async function lookUpAllianceById(
     if (!alliance.tag) return { error: 'not_found', quota: res.data.quota || null };
     return { alliance, quota: res.data.quota || null };
   } catch (err) {
-    console.warn(`Tracker: alliance #${id} failed:`, err.message);
+    console.warn('Tracker: an alliance failed:', err.message);
     return { error: 'unavailable' };
   }
 }
@@ -483,7 +483,8 @@ export async function fetchPlayer(
       quota: d.quota || null,
     };
   } catch (err) {
-    console.warn(`Tracker: player ${id} failed:`, err.message);
+    // (no ID in the log: player IDs are private, 2026-12-24)
+    console.warn('Tracker: a player failed:', err.message);
     return { error: 'unavailable' };
   }
 }
