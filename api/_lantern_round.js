@@ -232,6 +232,13 @@ local out = {}
 for i = 2, #KEYS do out[i - 1] = redis.call('HINCRBY', KEYS[i], 'c:' .. ARGV[i - 1], 1) end
 return out`;
 
+// A round's one Shiny for a player: taken (KEYS[1] the round's state, ARGV[1] their field) and
+// the sticker put in their album (KEYS[2], ARGV[2]) together. Their copies now, or 0 if they
+// had this round's already.
+const SHINY_SCRIPT = `
+if redis.call('HSETNX', KEYS[1], ARGV[1], '1') == 0 then return 0 end
+return redis.call('HINCRBY', KEYS[2], ARGV[2], 1)`;
+
 export async function givePrizes(round, state, { rand = Math.random, env = process.env } = {}) {
   const k = keys(env, round.id);
   // Marked and given in one script (2026-12-24: the mark was saved first and each sticker by
@@ -643,17 +650,24 @@ export async function catchSpark({
   if (Number(n) <= SHINY_CATCHES && !hadShiny && rand() < SHINY_CHANCE) {
     // Found among the embers: a sticker rolled as a drop, Shiny, straight into the album
     const sticker = rollSticker(rand, await currentStickers({ env }));
-    const [count] = await store([['HINCRBY', player, `c:${sticker.id}`, 1]], { env });
-    const shinyXp = stickerXp(sticker.rarity, { shiny: true, duplicate: Number(count) > 1 });
-    shiny = { sticker, rarity: sticker.rarity, xp: shinyXp };
-    xp += shinyXp;
-    const entry = `${sticker.id}|${sticker.rarity}|${shinyXp}`;
-    cmds.push(
-      ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
-      ...countCmds(lanternPrefix(env), uid, 'shiny', 1),
-      ['HINCRBY', player, `s:${sticker.id}`, 1],
-      ['HSET', k.state, `h:${uid}`, entry],
+    // The round's one Shiny is taken and given in one script (2026-12-24: "had one?" was read
+    // above and written below, so two catches a fifth of a second apart could both give one)
+    const [count] = await store(
+      [['EVAL', SHINY_SCRIPT, 2, k.state, player, `hs:${uid}`, `c:${sticker.id}`]],
+      { env },
     );
+    if (Number(count) > 0) {
+      const shinyXp = stickerXp(sticker.rarity, { shiny: true, duplicate: Number(count) > 1 });
+      shiny = { sticker, rarity: sticker.rarity, xp: shinyXp };
+      xp += shinyXp;
+      const entry = `${sticker.id}|${sticker.rarity}|${shinyXp}`;
+      cmds.push(
+        ...countCmds(lanternPrefix(env), uid, 'stickers', 1),
+        ...countCmds(lanternPrefix(env), uid, 'shiny', 1),
+        ['HINCRBY', player, `s:${sticker.id}`, 1],
+        ['HSET', k.state, `h:${uid}`, entry],
+      );
+    }
   }
   cmds.push(['HINCRBY', player, 'xp', xp]);
   await store(cmds, { env });
