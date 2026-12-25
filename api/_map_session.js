@@ -734,12 +734,14 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     // next pick reads this one (2026-12-25: it was taken after the read and kept 1.5 s, which
     // refused the same officer's next pick).
     const picking = action === 'map-session-pick' ? `${k.turn}:picking:${me.tag}` : '';
-    const [gotPick, metaRaw, changesRaw, turnNow] = await run([
-      ...(picking ? [['SET', picking, '1', 'NX', 'PX', '5000']] : [['PING']]),
+    const read = await run([
+      ...(picking ? [['SET', picking, '1', 'NX', 'PX', '5000']] : []),
       ['GET', k.board],
       ['HGETALL', k.changes],
       ['GET', k.turn],
     ]);
+    const gotPick = picking ? read.shift() : null;
+    const [metaRaw, changesRaw, turnNow] = read;
     const letGo = () => (gotPick === 'OK' ? run([['DEL', picking]]).catch(() => {}) : null);
     turnRaw = turnNow;
     const meta = parse(metaRaw);
@@ -766,9 +768,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     };
 
     if (action === 'map-session-pick') {
-      const out = await pickNow();
-      await letGo();
-      return out;
+      try {
+        return await pickNow();
+      } finally {
+        await letGo(); // (a pick that failed lets go too)
+      }
     }
     async function pickNow() {
       const square = String(input.square || '');

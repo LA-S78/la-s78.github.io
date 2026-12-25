@@ -59,6 +59,8 @@ import {
 } from './_google_source.js';
 import {
   applyDashboardEdit,
+  chartMet,
+  chartText,
   countRefresh,
   dashboardFile,
   findAllianceKey,
@@ -621,31 +623,33 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
   let chartWas;
   try {
     const out = await updateGist(
-      (fresh) => {
+      (fresh, { others } = {}) => {
         const stored = readDashboard(gistJson(fresh, file, {}), tag);
         // Two leaders saving one chart in the same moment (2026-12-25): the one whose save
-        // meets the other's is run again on the two merged, where the chart is the other's
-        // with its old `updatedAt`, so the check on that alone let it through. The chart as
-        // first read is kept, and a different one at the second run is refused the same way.
+        // meets the other's is run again on the two merged, where `updatedAt` is the old one
+        // (and where both changed one value, ours), so the check on that let it through.
+        // The chart as first read is kept; at a second run the other saves are looked at
+        // themselves, and a chart of theirs that isn't the one read is put back and said.
         if (edit.action === 'save-widget' && edit.widget?.updatedAt) {
-          const {
-            updatedAt: _at,
-            updatedBy: by,
-            ...rest
-          } = stored.widgets.find((w) => w.id === edit.widget.id) || {};
-          const now = JSON.stringify(rest);
-          if (chartWas !== undefined && chartWas !== now) {
+          const at = stored.widgets.findIndex((w) => w.id === edit.widget.id);
+          const met =
+            chartWas === undefined ? null : chartMet(edit.widget.id, chartWas, others?.[file]);
+          if (met && at >= 0) {
+            const widgets = [...stored.widgets];
+            widgets[at] = met;
             return {
               refused: {
                 error: say('api_dashboard.chart_changed', {
-                  name: by || say('api_dashboard.chart_changed_someone'),
+                  name: met.updatedBy || say('api_dashboard.chart_changed_someone'),
                 }),
                 status: 409,
                 code: 'chart_changed',
               },
+              files: { [file]: { ...stored, widgets } },
+              description: `Dashboard [${tag}]: a chart saved by two at once, the first kept`,
             };
           }
-          chartWas = now;
+          if (chartWas === undefined) chartWas = chartText(stored.widgets[at]);
         }
         const result = applyDashboardEdit(stored, edit, { actor: session.name || '' });
         if (result.error) return { refused: result };
