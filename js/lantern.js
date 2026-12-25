@@ -1061,14 +1061,16 @@ function drawTrader() {
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
 const picked = { flame: null, dark: null, look: null, flameLook: '' };
-const swatch = (row, key, { worn, pick, owned, cost, cls = '' }, inner) =>
+const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
   `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
     <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
       worn
         ? `<span class="ln-swatch-mark">${ic('check')}</span>`
         : owned
           ? ''
-          : `<span class="ln-swatch-cost">${num(cost)}</span>`
+          : lock
+            ? `<span class="ln-swatch-cost ln-swatch-lock">${esc(lock)}</span>`
+            : `<span class="ln-swatch-cost">${num(cost)}</span>`
     }</button>
   </li>`;
 const pickLine = (art, name, note, action) =>
@@ -1097,7 +1099,14 @@ function drawFlames() {
         swatch(
           'flame',
           f.id,
-          { worn: f.id === fl.worn, pick: f.id === picked.flame, owned: f.owned, cost: f.cost },
+          {
+            worn: f.id === fl.worn,
+            pick: f.id === picked.flame,
+            owned: f.owned,
+            cost: f.cost,
+            // (unlocked, not bought: how many colours are bought of those it takes)
+            lock: f.unlock ? `${Math.min(f.have, f.unlock)}/${f.unlock}` : '',
+          },
           `${dot(f.id)}<span>${esc(t(`flame_${f.id || 'gold'}`))}</span>`,
         ),
       )
@@ -1124,7 +1133,8 @@ function drawFlames() {
   const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
   const f = fl.list.find((x) => x.id === id);
   const acts = [];
-  if (id !== fl.worn)
+  const locked = f.unlock && !f.owned; // (not for coins: no button until it is theirs)
+  if (id !== fl.worn && !locked)
     acts.push(
       f.owned
         ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
@@ -1142,12 +1152,23 @@ function drawFlames() {
       `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
     );
   }
-  if (!acts.length) acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
+  // (one still locked isn't "your flame": its line says what unlocks it, and has no button)
+  if (!acts.length && !locked)
+    acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
   const name = t(`flame_${id || 'gold'}`);
   $('ln-flame-pick').innerHTML = pickLine(
     art,
     picked.dark ? `${name} + ${t('flame_black')}` : name,
-    picked.dark ? t('flame_dark_note') : id ? '' : t('flame_gold_note'),
+    picked.dark
+      ? t('flame_dark_note')
+      : f.unlock
+        ? t(f.owned ? 'flame_unlocked_note' : 'flame_unlock_note', {
+            need: f.unlock,
+            have: Math.min(f.have, f.unlock),
+          })
+        : id
+          ? ''
+          : t('flame_gold_note'),
     `<span class="ln-pick-acts">${acts.join('')}</span>`,
   );
 }
