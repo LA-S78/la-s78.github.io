@@ -97,7 +97,8 @@ function remember(uid, d, at) {
   try {
     // (the device and the account agree: a theme picked by hand is no longer unsaved.
     // 2026-12-25: the mark was taken off only after a save, and stayed for good otherwise)
-    localStorage.removeItem('theme-picked');
+    // (not one picked since `d` was read: that one is unsaved still)
+    if (snapshot().d === d) localStorage.removeItem('theme-picked');
     localStorage.setItem(SYNCED, JSON.stringify({ u: uid, d, at }));
   } catch {
     // not kept: the next visit compares again
