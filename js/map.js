@@ -1292,7 +1292,11 @@ export function syncPlannerControls() {
     allianceLook = false;
     // The sign-in lapsed with the alliance's plan shown: back to this device's own plan,
     // so the next change isn't the alliance's plan saved as one's own (2026-12-24)
-    if (isPlannerActive && !board) planFromSaved();
+    if (isPlannerActive && !board) {
+      planFromSaved();
+      const root = getSvgRoot();
+      if (root) setMapColorMode(currentColorMode, root);
+    }
   }
   const inAlliance = isPlannerActive && allianceLook && !board;
   for (const [btn, on] of board
@@ -1369,6 +1373,9 @@ export function setDraftTerritoryOwner(cityId, newOwnerTag, svgRoot = null) {
     return;
   }
 
+  // (a sign-in that lapsed with the alliance's plan shown: the device's own plan first, so
+  // this change goes into it)
+  syncPlannerControls();
   if (!draftState) draftState = JSON.parse(JSON.stringify(mapState));
   if (!draftState.territory_ownership) draftState.territory_ownership = {};
 

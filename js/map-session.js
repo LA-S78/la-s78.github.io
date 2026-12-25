@@ -218,6 +218,7 @@ function applyBoard() {
 /** A Steward's change (the Change to box, or tapping through the alliances). */
 async function assign(square, tag) {
   state.pending[square] = tag;
+  delete state.sent[square]; // (an earlier save's mark isn't this one's)
   const r = await api('POST', { action: 'map-session-set', square, to: tag }).catch(() => null);
   if (!r?.ok) failed(square, r);
   else saved(square, r);
@@ -305,6 +306,7 @@ function cardAction() {
 async function pick(square) {
   state.picking = true;
   state.pending[square] = state.me.tag;
+  delete state.sent[square];
   applyBoard();
   cardAction();
   const r = await api('POST', { action: 'map-session-pick', square }).catch(() => null);
@@ -690,6 +692,7 @@ async function end() {
   } else {
     state.board = null;
     state.pending = {};
+    state.sent = {};
     state.rev = r.json.rev;
     applyBoard();
   }
@@ -989,6 +992,7 @@ function followSeason() {
   state.season = season;
   state.board = null;
   state.pending = {};
+  state.sent = {};
   state.rev = -1;
   state.setup = false;
   state.lastHere = 0;

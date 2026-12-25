@@ -727,11 +727,20 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     }
 
     // Everything else works on the open board: its opening, changes and turn, read together
-    const [metaRaw, changesRaw, turnNow] = await run([
+    // A pick first takes its alliance's mark, in the same command as the read: with a cap in
+    // Free pick, one pick at a time for an alliance (2026-12-24: two of its officers picking
+    // different squares at the same moment were each within the cap as read, and both
+    // landed, one over it). Taken before the read and let go once the pick is saved, so the
+    // next pick reads this one (2026-12-25: it was taken after the read and kept 1.5 s, which
+    // refused the same officer's next pick).
+    const picking = action === 'map-session-pick' ? `${k.turn}:picking:${me.tag}` : '';
+    const [gotPick, metaRaw, changesRaw, turnNow] = await run([
+      ...(picking ? [['SET', picking, '1', 'NX', 'PX', '5000']] : [['PING']]),
       ['GET', k.board],
       ['HGETALL', k.changes],
       ['GET', k.turn],
     ]);
+    const letGo = () => (gotPick === 'OK' ? run([['DEL', picking]]).catch(() => {}) : null);
     turnRaw = turnNow;
     const meta = parse(metaRaw);
     if (!meta) return res.status(404).json({ error: say('map_session.board_none'), code: 'none' });
@@ -757,6 +766,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     };
 
     if (action === 'map-session-pick') {
+      const out = await pickNow();
+      await letGo();
+      return out;
+    }
+    async function pickNow() {
       const square = String(input.square || '');
       if (!validSquare(meta.season, square)) {
         return res.status(400).json({ error: say('map_session.bad') });
@@ -778,16 +792,10 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           code: problem,
         });
       }
-      // Free pick: one pick at a time for an alliance (2026-12-24: two of its officers picking
-      // different squares at the same moment were each within the cap as read, and both
-      // landed, one over it). The second is told the board changed and reads it again.
-      if (state.mode === 'free' && state.max) {
-        const [got] = await run([
-          ['SET', `${k.turn}:picking:${me.tag}`, '1', 'NX', 'PX', '1500'],
-        ]).catch(() => ['OK']);
-        if (got !== 'OK') {
-          return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
-        }
+      // Free pick with a cap: another pick of this alliance is under way (see `picking`).
+      // It is told the board changed, and reads it again.
+      if (state.mode === 'free' && state.max && gotPick !== 'OK') {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
       }
       const change = { to: me.tag, by: session.name, at: now };
       const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
