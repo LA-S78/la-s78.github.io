@@ -1911,20 +1911,29 @@ function flamesPart(player, coins) {
     }),
     '',
     ...list.map((f) =>
-      f.id
-        ? say('bot_lantern.shop_flame_line', {
+      f.unlock
+        ? say('bot_lantern.shop_flame_unlock_line', {
             mark: f.owned ? '✅' : '▫️',
             emoji: flameEmoji(f.id),
             name: flameName(f.id),
-            cost: f.cost,
+            need: f.unlock,
+            have: Math.min(f.have, f.unlock),
           })
-        : say('bot_lantern.shop_flame_gold_line'),
+        : f.id
+          ? say('bot_lantern.shop_flame_line', {
+              mark: f.owned ? '✅' : '▫️',
+              emoji: flameEmoji(f.id),
+              name: flameName(f.id),
+              cost: f.cost,
+            })
+          : say('bot_lantern.shop_flame_gold_line'),
     ),
     // Black isn't a colour: it burns over the one worn, switched on and off
     say('bot_lantern.shop_flame_dark_line', { mark: dark.owned ? '✅' : '▫️', cost: dark.cost }),
   ];
   const options = list
-    .filter((f) => f.id !== worn && (f.owned || f.cost <= coins))
+    // (one that is unlocked, not bought: offered once it is theirs)
+    .filter((f) => f.id !== worn && (f.owned || (!f.unlock && f.cost <= coins)))
     .map((f) => ({
       label: say(f.owned ? 'bot_lantern.shop_flame_wear_opt' : 'bot_lantern.shop_flame_buy_opt', {
         name: flameName(f.id),
@@ -2080,6 +2089,13 @@ async function doFlame(ctx, { uid }) {
       ctx,
       uid,
       say('bot_lantern.shop_title_poor', { name: flameName(id), cost: out.cost, coins: out.coins }),
+    );
+  }
+  if (out.result === 'locked') {
+    return updateShop(
+      ctx,
+      uid,
+      say('bot_lantern.shop_flame_locked', { name: flameName(id), need: out.need, have: out.have }),
     );
   }
   if (out.result !== 'ok') return sendEphemeralMessage(ctx.res, say('bot_lantern.failed'));
