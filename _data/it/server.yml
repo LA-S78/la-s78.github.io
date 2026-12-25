@@ -3,68 +3,70 @@
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
   appearance_save_failed: Il tuo aspetto non può essere salvato sul tuo account in questo momento. Riprova tra un minuto.
-  caravan_key_r5: Solo l'R5 dell'alleanza (o un Delegato) può creare o revocare la chiave di sincronizzazione del foglio.
+  caravan_key_r5: Solo l'R5 dell'alleanza (o uno Steward) può creare o revocare la chiave di sincronizzazione del foglio.
   sheet_link_needed: Incolla prima il link del Google Sheet della tua alleanza.
   alliance_changed: La tua alleanza sul sito è cambiata da quando hai effettuato l'accesso. Accedi di nuovo con Discord per continuare.
-  rename_unknown: Quell'alleanza non è più sulla mappa. Ricarica la pagina.
+  rename_unknown: Quella alleanza non è più sulla mappa. Ricarica la pagina.
   rename_bad_tag: 'Digita il nuovo tag esattamente come nel gioco: massimo 12 caratteri, senza spazi, due punti, parentesi o barre.'
   rename_same: È il tag che ha già.
-  rename_taken: "[{tag}] ha già quel tag. Per scambiare i tag tra due alleanze, usa lo swap."
+  rename_taken: "[{tag}] ha già quel tag. Per scambiare i tag tra due alleanze, usa lo scambio."
   rename_fixed: "[{tag}] non può ancora essere rinominata qui: il suo tag è parte del codice del sito. Chiedi prima una modifica del codice."
-  rename_not_moved: 'La ridenominazione richiede che ogni negozio sia prima spostato agli ID alleanza (ancora per tag: {stores}).'
+  rename_not_moved: 'La rinomina richiede che ogni magazzino sia prima spostato agli ID alleanza (ancora tramite tag: {stores}).'
   retire_on_map: Solo un'alleanza rimossa dalla mappa (nel pianificatore Alleanza) può essere ritirata.
-  tidy_not_moved: 'Il riordino richiede che ogni negozio sia prima spostato agli ID alleanza (ancora per tag: {stores}).'
-  pending_gone: Quell'alleanza ha già ricevuto una risposta.
-  stewards_only: Solo i Delegati possono utilizzare gli strumenti per Delegati.
-  usage_bad_number: 'Quel numero non sembra corretto: digitalo come appare su Upstash o Vercel (numeri interi; CPU in minuti; giorni del ciclo 1–28).'
+  tidy_not_moved: 'Il riordino richiede che ogni magazzino sia prima spostato agli ID alleanza (ancora tramite tag: {stores}).'
+  pending_gone: Quella alleanza ha già ricevuto una risposta.
+  stewards_only: Solo gli Steward possono utilizzare gli strumenti Steward.
+  usage_bad_number: 'Quel numero non sembra corretto: digitalo come indicato da Upstash o Vercel (numeri interi; CPU in minuti; giorni del ciclo 1–28).'
   pause_name: Dai un nome alla pausa.
-  pause_parts: Scegli KvK in sospeso, Campidoglio congelato o entrambi.
-  season2_server: Inserisci un numero di server (solo cifre) o lascialo vuoto se nessun server è ancora nella Stagione 2.
+  pause_parts: Scegli KvK in sospeso, Campidoglio congelato, o entrambi.
+  season2_server: Inserisci un numero di server (solo cifre), o lascialo vuoto se nessun server è ancora nella Stagione 2.
   pause_dates: 'Controlla le date: ogni fine deve venire dopo l''inizio e non deve essere nel passato.'
-  pause_start: Una pausa non può iniziare nel passato e una in corso mantiene la sua data di inizio.
+  pause_start: Una pausa non può iniziare nel passato, e una già in corso mantiene la sua data di inizio.
   pause_monday: 'La Guerra tra Regni torna di lunedì: scegli un lunedì come fine.'
   pause_king: Quel Re non è un'alleanza sulla mappa.
-  pause_overlap: Un'altra pausa copre alcune di quelle date. Solo una pausa alla volta.
-  pause_gone: Quella pausa non è più presente. Ricarica la pagina.
-  pause_over: Quella pausa è terminata, quindi non può essere modificata.
-  fix_reason: 'Specifica il motivo: il motivo viene mostrato con la correzione.'
+  pause_overlap: Un'altra pausa copre alcune di quelle date. Una pausa alla volta.
+  pause_gone: Quella pausa non c'è più. Ricarica la pagina.
+  pause_over: Quella pausa è finita, quindi non può essere modificata.
+  fix_reason: 'Dì il perché: il motivo verrà mostrato con la correzione.'
   fix_date: Scegli uno dei prossimi venerdì nell'elenco.
   fix_past: La cattura di quel venerdì è iniziata, quindi non può essere modificata.
   fix_frozen: 'Il Campidoglio è congelato quel venerdì: il Re lo detiene.'
   fix_taken: Quel venerdì ha già una correzione. Annullala prima.
-  fix_same: 'Questo non cambia nulla: scegli un''alleanza o una settimana diversa.'
-  fix_tag: Quell'alleanza non è sulla mappa.
-  fix_gone: Quella correzione non è più presente. Ricarica la pagina.
-  lookups_used: Le ricerche dei giocatori odierne sono esaurite. Ricominceranno al ripristino giornaliero (00:00 GT).
+  fix_same: 'Non cambia nulla: scegli un''alleanza o una settimana diversa.'
+  fix_tag: Quella alleanza non è sulla mappa.
+  fix_gone: Quella correzione non c'è più. Ricarica la pagina.
+  lookups_used: Le ricerche giocatore di oggi sono esaurite. Ricominceranno al ripristino giornaliero (00:00 GT).
   player_not_found: Nessun giocatore ha quell'ID.
-  player_unavailable: Il gioco non è raggiungibile. Riprova tra qualche minuto.
-  positions_leaders_only: Solo gli R4 e R5 della tua alleanza (e i Delegati) possono vedere i membri sulla mappa.
+  player_unavailable: Impossibile raggiungere il gioco. Riprova tra qualche minuto.
+  positions_leaders_only: Solo gli R4 e gli R5 della tua alleanza (e gli Steward) possono vedere i membri sulla mappa.
   positions_unavailable: Le posizioni dei membri non possono essere caricate in questo momento. Riprova tra qualche minuto.
-  links_used: I link alleanza odierni sono esauriti. Ricominceranno al ripristino giornaliero (00:00 GT).
+  links_used: I link alleanza di oggi sono esauriti. Ricominceranno al ripristino giornaliero (00:00 GT).
   relink_none: Non c'è più nulla da ricollegare per quell'alleanza.
-  link_bad: Scegli un'alleanza e digita il tag che usa attualmente nel gioco.
+  link_bad: Scegli un'alleanza e digita il tag che usa nel gioco ora.
   link_same: È il tag che il sito usa già.
   link_taken: "{tag} è già un'altra alleanza sul sito."
-  link_not_found: Il gioco non ha alcuna alleanza con tag {tag} (le maiuscole contano).
-  positions_used: Gli aggiornamenti della mappa odierni sono esauriti. Ricominceranno al ripristino giornaliero (00:00 GT).
-  positions_wait: La mappa è stata aggiornata poco fa. Riprova tra {minutes} min.
-  refresh_limit: Nessun aggiornamento del roster rimasto per oggi. Ricominceranno al ripristino giornaliero (00:00 GT).
-  refresh_wait: Il roster è stato aggiornato poco fa. Riprova tra {n} min.
-  refresh_failed: Il gioco non è raggiungibile. Riprova tra qualche minuto.
+  link_not_found: Il gioco non ha alcuna alleanza con il tag {tag} (le maiuscole contano).
+  positions_used: Gli aggiornamenti mappa di oggi sono esauriti. Ricominceranno al ripristino giornaliero (00:00 GT).
+  positions_wait: La mappa è stata aggiornata un momento fa. Riprova tra {minutes} min.
+  refresh_limit: Nessun aggiornamento roster rimasto oggi. Ricominceranno al ripristino giornaliero (00:00 GT).
+  refresh_wait: Il roster è stato aggiornato un momento fa. Riprova tra {n} min.
+  refresh_failed: Impossibile raggiungere il gioco. Riprova tra qualche minuto.
   signed_out: Accedi con Discord (in alto a destra) per vedere la dashboard della tua alleanza.
   load_failed: 'Impossibile caricare la dashboard: {reason}'
-  no_alliance: Non siamo riusciti a determinare in quale alleanza ti trovi. Il sito la trova dal tuo ruolo alleanza nel server Discord NAP. Chiedi il ruolo ai leader della tua alleanza o a un Delegato, quindi usa Aggiorna Accesso nella scheda del tuo account (in alto a destra).
-  alliance_unknown: Quell'alleanza non è più sulla mappa. Ricarica la pagina e sceglila di nuovo.
+  no_alliance: Non siamo riusciti a capire in quale alleanza ti trovi. Il sito la trova dal tuo ruolo alleanza nel server Discord NAP. Chiedi ai leader della tua alleanza o a uno Steward il ruolo, quindi usa Aggiorna Accesso nella tua scheda account (in alto a destra).
+  alliance_unknown: Quella alleanza non è più sulla mappa. Ricarica la pagina e sceglila di nuovo.
   name_bad: Digita prima il nome dell'alleanza.
-  leaders_only: Solo gli R4 e R5 della tua alleanza possono modificare la dashboard.
+  leaders_only: Solo gli R4 e gli R5 della tua alleanza possono modificare la dashboard.
   chart_removed: Quel grafico è stato rimosso.
+  chart_changed: "{name} ha cambiato questo grafico mentre lo stavi modificando. Premi Salva di nuovo per sostituire la loro versione con la tua, o Annulla per tenere la loro."
+  chart_changed_someone: Qualcuno
   chart_already_removed: Quel grafico era già stato rimosso.
-  not_linked: Questo grafico non è collegato a un foglio o documento Google.
+  not_linked: Questo grafico non è collegato a un foglio o doc Google.
   unknown_change: Modifica sconosciuta.
   save_failed: 'Impossibile salvare: {reason}'
   r5_only_nominate: Solo il tuo R5 può aprire la pagina di nomina qui. Esegui /nominate su Discord.
   rewards_closed: Le ricompense sono chiuse fino a {when}.
-  no_rank: "[{tag}] non ha un grado nella classifica."
+  no_rank: "[{tag}] non ha un grado in classifica."
   choose_type: Scegli un tipo di grafico o tabella.
   title_needed: Dai un titolo al grafico o alla tabella.
   too_many_columns: Al massimo {max} colonne (questa tabella ne ha {count}).
@@ -73,13 +75,13 @@ api_dashboard:
   paste_first: Incolla prima una tabella (una riga di intestazione, poi i dati).
   no_data_rows: La tabella non ha righe di dati sotto l'intestazione.
   needs_numbers: Un grafico ha bisogno di una colonna di numeri per essere mostrato.
-  needs_target: 'Un grafico di avanzamento ha bisogno di un obiettivo: un numero o una colonna di obiettivi.'
+  needs_target: 'Un grafico di avanzamento ha bisogno di un obiettivo: un numero, o una colonna di obiettivi.'
   too_many_widgets: Al massimo {max} grafici e tabelle per alleanza.
-  sheet_unusable: 'I dati del foglio non possono essere usati: {reason}'
-  too_big: Ciò renderebbe questa dashboard troppo grande ({size} KB di {max} KB). Usa meno righe o rimuovi una tabella.
-  player_name_needed: Inserisci il nome di un giocatore.
-  time_format: Gli orari sono in Game Time come 18:00 (o lasciali vuoti).
-  start_time_needed: Indica anche l'orario di inizio (o lasciali entrambi vuoti).
+  sheet_unusable: 'I dati del foglio non possono essere utilizzati: {reason}'
+  too_big: Ciò renderebbe questa dashboard troppo grande ({size} KB su {max} KB). Usa meno righe o rimuovi una tabella.
+  player_name_needed: Inserisci un nome giocatore.
+  time_format: Gli orari sono Orario di Gioco come 18:00 (o lasciali vuoti).
+  start_time_needed: Dai anche l'orario di inizio (o lasciali entrambi vuoti).
   rotor_full: Al massimo {max} giocatori nel rotore.
   already_in_rotor: "{name} è già nel rotore."
   player_removed: Quel giocatore è stato rimosso.
