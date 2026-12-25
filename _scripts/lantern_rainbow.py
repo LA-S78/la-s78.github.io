@@ -263,7 +263,26 @@ def jewel_coals(theme=''):
     marks, count = ndimage.label(peaks)
     pieces = ndimage.watershed_ift((255 - np.clip(v * 255, 0, 255)).astype(np.uint8), marks.astype(np.int32))
     pieces[~lit] = 0
+    if theme:
+        paint = spread(paint, lit)
     return paint, gaps, pieces, count
+
+
+def spread(paint, lit):
+    """A theme's decorations hide most of the bowl's sides, and what is left showed little but the
+    painting's violet end (owner, 2026-12-25: "more of the jewelled coals in view, instead of
+    just purple"). The whole rainbow is shared out across the openings still seen: the coals'
+    colour is turned, column by column, so that it runs from violet to red by how much of the
+    openings lies to the left (as painted, across Classic's whole bowl). Each coal keeps its own
+    shade beside its neighbours', its painted shape and its shine."""
+    h, s, v = hsv(paint); w = s * v * lit + 1e-6
+    # the painting's colour over each column (a mean of hues, as angles), run together sideways
+    sx = ndimage.gaussian_filter1d((np.sin(h * 2 * np.pi) * w).sum(0), 6 * K)
+    cx = ndimage.gaussian_filter1d((np.cos(h * 2 * np.pi) * w).sum(0), 6 * K)
+    own = (np.arctan2(sx, cx) / (2 * np.pi)) % 1
+    area = np.cumsum(lit.sum(0)) / max(1, lit.sum())
+    goal = (285 - 300 * area) / 360
+    return rgb(h + (goal - own)[None, :], np.clip(s * 1.1, 0, 1), v)
 
 
 def lit_by_gold(g, cold):
