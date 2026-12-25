@@ -2919,7 +2919,7 @@ function themeChoice(theme, done = false) {
         ? say('bot_lantern.theme_set', { theme: named })
         : say('bot_lantern.theme_now', { theme: named }),
       theme.mode === 'auto'
-        ? say('bot_lantern.theme_auto_note')
+        ? say('bot_lantern.theme_auto_note2')
         : say('bot_lantern.theme_fixed_note'),
     ].join('\n'),
     components: [
@@ -2930,7 +2930,11 @@ function themeChoice(theme, done = false) {
           style: mode === theme.mode ? 3 : 2,
           custom_id: `lantern:theme:${mode}`,
           label: say(`bot_lantern.theme_${mode}`),
-          emoji: { name: { auto: '📅', classic: '🔥', christmas: '🎄', newyear: '🎆' }[mode] },
+          emoji: {
+            name: { auto: '📅', classic: '🔥', courtyard: '🏰', christmas: '🎄', newyear: '🎆' }[
+              mode
+            ],
+          },
         })),
       },
     ],

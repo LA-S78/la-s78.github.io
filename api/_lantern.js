@@ -1943,8 +1943,26 @@ export function readiness(b, now) {
  * the everyday one; Christmas and New Year follow the site's own season dates
  * (js/theme-init.js, read by the build into api/_seasons_data.js), unless a Steward chose one.
  */
-export const THEMES = ['classic', 'christmas', 'newyear'];
+export const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
 export const THEME_MODES = ['auto', ...THEMES];
+
+/**
+ * The themes with a scene: how wide the brazier stands in it (of the scene's width) and how far
+ * its picture's bottom is above the scene's (of the scene's height), so the plinth's widest
+ * point (row 337 of 391 in every brazier picture) is on the middle of the scene's round floor;
+ * and whose brazier pictures it uses ('' for Classic's plain ones). One place for the Discord
+ * pictures (_scripts/lantern_flames.mjs); the page has the same two numbers as --ln-brazier-w
+ * and --ln-floor (_css/portal/77-lantern.css), and a check in the build keeps them alike.
+ * Courtyard (owner, 2026-12-25): the everyday scene, a Last Asylum style Sanctuary courtyard;
+ * its brazier a little smaller (40%: at 46% it "feels too close"), and the plain brazier.
+ */
+export const SCENES = {
+  courtyard: { width: 0.4, floor: 0.113, braziers: '' },
+  christmas: { width: 0.46, floor: 0.098, braziers: 'christmas/' },
+  newyear: { width: 0.46, floor: 0.095, braziers: 'newyear/' },
+};
+/** The everyday theme, when no season is on (it was Classic until Courtyard, 2026-12-25). */
+export const EVERYDAY_THEME = 'courtyard';
 
 /** The theme the date gives (UTC): New Year over Christmas, as the site layers them. */
 export function seasonTheme(now = Date.now()) {
@@ -1956,7 +1974,7 @@ export function seasonTheme(now = Date.now()) {
     const season = SEASONS.find((s) => s.id === id);
     if (season && on(season)) return id;
   }
-  return 'classic';
+  return EVERYDAY_THEME;
 }
 
 /** The theme now: { id, mode } (mode 'auto' follows the dates, else a Steward's choice). */
@@ -2009,7 +2027,7 @@ export async function saveTheme(mode, { env = process.env } = {}) {
  * flame colour (images/lantern/flames/<colour>/; gold: the painted ones).
  */
 export const brazierPicture = (theme, state, flame = '') =>
-  `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${THEMES.includes(theme) && theme !== 'classic' ? `${theme}/` : ''}brazier-${state}.webp`;
+  `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${SCENES[theme]?.braziers || ''}brazier-${state}.webp`;
 
 /**
  * Added to the fire's pictures' addresses in Discord (?v=): Discord keeps a picture by its
@@ -2025,7 +2043,7 @@ export const PICTURE_V = 3;
  * (one picture, the sides cropped; made by `_scripts/lantern_flames.mjs`), Classic's alone.
  */
 export const postPicture = (theme, state, flame = '') =>
-  THEMES.includes(theme) && theme !== 'classic'
+  SCENES[theme]
     ? `/images/lantern/${flameOf(flame) ? `flames/${flameOf(flame)}/` : ''}${theme}/post-${state}.webp`
     : brazierPicture('classic', state, flame);
 

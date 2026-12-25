@@ -26,7 +26,7 @@ const OUT = path.resolve(process.argv[2] || path.join(ROOT, '_site/images/lanter
 const api = (f) => import(path.join(ROOT, 'api', f));
 
 const { STICKERS } = await api('_lantern_stickers.js');
-const { ACHIEVEMENTS, THEMES, brazierPicture, postPicture } = await api('_lantern.js');
+const { ACHIEVEMENTS, THEMES, SCENES, brazierPicture, postPicture } = await api('_lantern.js');
 const { LOOKS, lookPicture } = await api('_lantern_looks.js');
 const { FLAME_IDS } = await api('_lantern_flames.js');
 const B = await api('_lantern_book.js');
@@ -78,6 +78,25 @@ for (const pic of pictures) {
   }
 }
 
+// Each scene's brazier stands in the same place on the page as in Discord's picture: the page's
+// --ln-floor and --ln-brazier-w (46% when not given) are SCENES' floor and width
+{
+  const css = fs.readFileSync(path.join(ROOT, '_css/portal/77-lantern.css'), 'utf8');
+  for (const [theme, want] of Object.entries(SCENES)) {
+    const block = css.match(new RegExp(`\\[data-ln-theme='${theme}'\\] \\{([^}]*)\\}`))?.[1];
+    if (!block) throw new Error(`no page styling for the ${theme} scene`);
+    const pct = (name, or) => Number(block.match(new RegExp(`${name}: ([\\d.]+)%`))?.[1] ?? or);
+    const floor = pct('--ln-floor', NaN);
+    const width = pct('--ln-brazier-w', 46);
+    if (Math.abs(floor - want.floor * 100) > 0.01 || Math.abs(width - want.width * 100) > 0.01)
+      throw new Error(
+        `${theme}: the page has the brazier ${width}% wide, ${floor}% up; SCENES has ${want.width * 100}% and ${want.floor * 100}%`,
+      );
+    for (const f of ['scene-base.webp', 'scene-light.webp', 'scene-front.webp'])
+      if (!fs.existsSync(path.join(ROOT, 'images/lantern', theme, f)))
+        throw new Error(`missing picture: images/lantern/${theme}/${f}`);
+  }
+}
 // The book and every cover in every flame; the card without and with every frame
 const flames = ['', ...FLAME_IDS];
 // The fire itself: every flame's brazier and message picture, in every theme and state

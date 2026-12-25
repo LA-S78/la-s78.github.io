@@ -779,7 +779,6 @@ bot_lantern:
   event_none: Hiçbir etkinlik devam etmiyor.
   theme_now: Fenerin teması şu an **{theme}**.
   theme_set: 'Tema ayarlandı: **{theme}**. Oyunun mesajı kısa süre içinde değişecek.'
-  theme_auto_note: 'Otomatik: Noel ve Yeni Yıl sezon tarihlerini takip eder, yılın geri kalanında Klasik temadır.'
   theme_fixed_note: 'Bir Görevli tarafından seçildi: başka bir tema veya Otomatik seçilene kadar kalır.'
   theme_auto: Otomatik
   theme_classic: Klasik

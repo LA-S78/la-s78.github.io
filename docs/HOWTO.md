@@ -552,7 +552,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
    December to 5 January, New Year on 31 December and 1 January (the same dates as the
    site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
-   Classic the rest of the year. A Steward can pick one instead with the Theme menu in the Fire tab
+   Courtyard the rest of the year (Classic, the brazier alone, is still in the menu). A Steward can pick one instead with the Theme menu in the Fire tab
    of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
    Wiping doesn't change it.
 
@@ -571,7 +571,7 @@ braziers (both its looks) are made by `python3 -I _scripts/lantern_rainbow.py` f
 and masks in `_art/lantern-rainbow-flame/`, then `node _scripts/lantern_flames.mjs rainbow
 rainbow-black` (its script's top says how a new video or mask is fitted). In a scene, an event's figure stands behind the crates and gifts
 at the front; for a new or changed scene, have Gemini mark its objects and floor
-(`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`.
+(`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`. Courtyard's two paintings come from `python3 _scripts/lantern_courtyard.py`; after it, or after changing a scene's `SCENES` numbers in `api/_lantern.js` (and the same two in `_css/portal/77-lantern.css`), `node _scripts/lantern_flames.mjs scene=courtyard` remakes that scene's light and Discord pictures in every flame.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
 Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
