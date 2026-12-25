@@ -259,4 +259,7 @@ export const STICKERS = [
   { id: 'durant', name: 'Durant', hero: true, rarity: 'uncommon', image: true, tool: true },
   { id: 'william', name: 'William', hero: true, rarity: 'uncommon', image: true, tool: true },
   { id: 'robin', name: 'Robin', hero: true, rarity: 'uncommon', image: true, tool: true },
+  // Added 2026-12-25 from Steward Tools' New stickers
+  { id: 'noonabloom', name: 'NoonaBloom', player: 'NoonaBloomツ', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'sakkurity', name: 'Sakkurity', player: 'Sakkurity', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
 ];
