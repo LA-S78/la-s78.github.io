@@ -617,10 +617,36 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
     return res.status(400).json({ error: say('api_dashboard.unknown_change') }); // only after a fetch, above
   }
 
+  // A chart being saved, as it stood when this save first read it (see below)
+  let chartWas;
   try {
     const out = await updateGist(
       (fresh) => {
         const stored = readDashboard(gistJson(fresh, file, {}), tag);
+        // Two leaders saving one chart in the same moment (2026-12-25): the one whose save
+        // meets the other's is run again on the two merged, where the chart is the other's
+        // with its old `updatedAt`, so the check on that alone let it through. The chart as
+        // first read is kept, and a different one at the second run is refused the same way.
+        if (edit.action === 'save-widget' && edit.widget?.updatedAt) {
+          const {
+            updatedAt: _at,
+            updatedBy: by,
+            ...rest
+          } = stored.widgets.find((w) => w.id === edit.widget.id) || {};
+          const now = JSON.stringify(rest);
+          if (chartWas !== undefined && chartWas !== now) {
+            return {
+              refused: {
+                error: say('api_dashboard.chart_changed', {
+                  name: by || say('api_dashboard.chart_changed_someone'),
+                }),
+                status: 409,
+                code: 'chart_changed',
+              },
+            };
+          }
+          chartWas = now;
+        }
         const result = applyDashboardEdit(stored, edit, { actor: session.name || '' });
         if (result.error) return { refused: result };
         return {
@@ -632,12 +658,10 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
       { gist },
     );
     if (out.refused) {
-      return res
-        .status(out.refused.status)
-        .json({
-          error: out.refused.error,
-          ...(out.refused.code ? { code: out.refused.code } : {}),
-        });
+      return res.status(out.refused.status).json({
+        error: out.refused.error,
+        ...(out.refused.code ? { code: out.refused.code } : {}),
+      });
     }
     return res.status(200).json({ dashboard: visibleDashboard(out.dashboard, true) });
   } catch (err) {

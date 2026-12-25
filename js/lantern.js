@@ -2043,6 +2043,7 @@ function inspect(id, { fresh = false } = {}) {
 
 /** A short message of the page's own: one card, its sentences together. */
 function say(lines, tone = '', where = 'ln-toast') {
+  if (where === 'ln-toast') state.toast = null; // (replaced: nothing joins what's gone)
   notice($(where), [lines.filter(Boolean).join(' ')], tone);
 }
 
@@ -2065,6 +2066,7 @@ function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
     }
     state.toast = { lines, pics, tone, ended, at: Date.now() };
   }
+  if (where === 'ln-toast' && !lines) state.toast = null;
   notice($(where), lines || [t('failed')], tone, pics);
 }
 
@@ -3260,8 +3262,12 @@ function start() {
     if (!x) return;
     const toast = x.closest('[role="status"]');
     x.closest('.ln-card').remove();
-    // (a card closed isn't brought back by the next notice joining this one)
-    if (toast.id === 'ln-toast') state.toast = null;
+    // (a card closed isn't brought back by the next notice joining this one; those still
+    // open stay)
+    if (toast.id === 'ln-toast' && state.toast) {
+      const left = noticeLines(toast);
+      state.toast = left.length ? { ...state.toast, lines: left } : null;
+    }
     if (!toast.querySelector('.ln-card')) notice(toast, []);
   });
   // The game's rules and odds behind "Info ›" (remembered on this device)

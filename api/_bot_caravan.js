@@ -87,7 +87,16 @@ export async function handleCaravanCommand(ctx) {
         return {
           caravan: out.caravan,
           name: p.name,
-          files: { [file]: { ...raw, caravan: out.caravan, updatedAt: now, updatedBy: actor } },
+          // (named for its alliance, as the page's saves name it: api/_dashboard_ids.js tagFile)
+          files: {
+            [file]: {
+              alliance: tag,
+              ...raw,
+              caravan: out.caravan,
+              updatedAt: now,
+              updatedBy: actor,
+            },
+          },
           description: `Caravan ${action} ${p.name} for [${tag}] by ${actor} (Discord)`,
         };
       },

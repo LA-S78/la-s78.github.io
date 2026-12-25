@@ -39,6 +39,12 @@ export function tagFile(tag, alliances = {}, gist = null) {
   const slug = tagSlug(tag, tags);
   const plain = `dashboard-${slug}.json`;
   const sharing = tags.filter((t) => t !== tag && tagSlug(t, tags) === slug);
+  const ownOf = (t) =>
+    `dashboard-${slug}-${alliances[t]?.id || [...String(t)].map((c) => c.codePointAt(0).toString(16)).join('-')}.json`;
+  const has = (name) => Boolean(gist?.files?.[name]?.content);
+  // An alliance that has had its own file keeps it, the other gone or renamed too
+  // (2026-12-25: alone on the name again, it was given the other's file)
+  if (gist && has(ownOf(tag))) return ownOf(tag);
   if (!sharing.length || !gist) return plain;
   let named = null;
   try {
@@ -47,11 +53,10 @@ export function tagFile(tag, alliances = {}, gist = null) {
     named = null;
   }
   const all = [tag, ...sharing];
-  const keeper = all.includes(named) ? named : [...all].sort()[0];
-  if (keeper === tag) return plain;
-  const own =
-    alliances[tag]?.id || [...String(tag)].map((c) => c.codePointAt(0).toString(16)).join('-');
-  return `dashboard-${slug}-${own}.json`;
+  // (a file naming none of them, after a rename, or naming nobody: with the first of those
+  // that have no file of their own)
+  const keeper = all.includes(named) ? named : all.filter((t) => !has(ownOf(t))).sort()[0];
+  return keeper === tag ? plain : ownOf(tag);
 }
 
 /** [{ tag, from: tag file, to: ID file }] for every alliance with an ID. */
