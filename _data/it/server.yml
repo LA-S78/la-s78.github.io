@@ -779,7 +779,6 @@ bot_lantern:
   event_none: Nessun evento in corso.
   theme_now: Il tema della Lanterna è **{theme}**.
   theme_set: 'Tema impostato: **{theme}**. Il messaggio del gioco cambierà tra un momento.'
-  theme_auto_note: 'Automatico: Natale e Capodanno seguono le date stagionali del sito, Classico il resto dell''anno.'
   theme_fixed_note: 'Scelto da uno Steward: rimane finché qualcuno non sceglie un altro tema, o Automatico.'
   theme_auto: Automatico
   theme_classic: Classico

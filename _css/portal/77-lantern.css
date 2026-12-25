@@ -1697,15 +1697,25 @@
   }
 }
 
-/* Themes (owner, 2026-12-15): Christmas and New Year put the brazier in a courtyard scene,
-   on the middle of its round floor; Classic keeps the plain frame. Every brazier picture is
+/* Themes (owner, 2026-12-15): Courtyard (the everyday one, 2026-12-25), Christmas and New Year
+   put the brazier in a courtyard scene, on the middle of its round floor; Classic keeps the
+   plain frame. js/lantern.js gives the app `has-scene` for them. Every brazier picture is
    330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
    46% of the stage's width that point is 10% of the stage's height above the picture's
    bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
-   New Year 19.5% from the bottom) less 10%.
+   New Year 19.5% from the bottom) less 10%. Courtyard's brazier is a little smaller
+   (`--ln-brazier-w` 40%, owner: at 46% it "feels too close"), so the point is 8.7% up and its
+   floor (20%) gives 11.3%. The same numbers are SCENES in api/_lantern.js, for Discord's
+   pictures; the build checks they agree (_scripts/build.rb).
    Each scene is two paintings (owner, 2026-12-18): the courtyard unlit (`--ln-scene`) and the
    fire's light alone (`--ln-light`, tinted to the flame's colour: js/lantern.js sets it),
    screened over it as strongly as the fire burns, with a glow round the brazier's foot. */
+.ln-app[data-ln-theme='courtyard'] {
+  --ln-scene: url('/images/lantern/courtyard/scene-base.webp');
+  --ln-front: url('/images/lantern/courtyard/scene-front.webp');
+  --ln-floor: 11.3%;
+  --ln-brazier-w: 40%;
+}
 .ln-app[data-ln-theme='christmas'] {
   --ln-scene: url('/images/lantern/christmas/scene-base.webp');
   --ln-front: url('/images/lantern/christmas/scene-front.webp');
@@ -1716,10 +1726,8 @@
   --ln-front: url('/images/lantern/newyear/scene-front.webp');
   --ln-floor: 9.5%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-stage::before,
-.ln-app[data-ln-theme='newyear'] .ln-stage::before,
-.ln-app[data-ln-theme='christmas'] .ln-front::before,
-.ln-app[data-ln-theme='newyear'] .ln-front::before {
+.ln-app.has-scene .ln-stage::before,
+.ln-app.has-scene .ln-front::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1748,8 +1756,7 @@
 .ln-app[data-ln-theme][data-state='roaring'] .ln-front::before {
   opacity: 1;
 }
-.ln-app[data-ln-theme='christmas'] .ln-stage,
-.ln-app[data-ln-theme='newyear'] .ln-stage {
+.ln-app.has-scene .ln-stage {
   width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 12px;
@@ -1757,16 +1764,14 @@
   background: #141a2a var(--ln-scene) center / cover no-repeat;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 35%, transparent);
 }
-.ln-app[data-ln-theme='christmas'] .ln-brazier,
-.ln-app[data-ln-theme='newyear'] .ln-brazier {
+.ln-app.has-scene .ln-brazier {
   position: absolute;
-  left: 27%;
+  left: calc(50% - var(--ln-brazier-w, 46%) / 2);
   bottom: var(--ln-floor);
-  width: 46%;
+  width: var(--ln-brazier-w, 46%);
 }
 /* A soft shadow under the brazier, on the scene's floor */
-.ln-app[data-ln-theme='christmas'] .ln-brazier::before,
-.ln-app[data-ln-theme='newyear'] .ln-brazier::before {
+.ln-app.has-scene .ln-brazier::before {
   content: '';
   position: absolute;
   left: 8%;
@@ -1777,23 +1782,20 @@
   background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
 }
 /* In a scene, the gale fills it and the thief stands on its floor, left of the brazier */
-.ln-app[data-ln-theme='christmas'] .ln-gale,
-.ln-app[data-ln-theme='newyear'] .ln-gale {
+.ln-app.has-scene .ln-gale {
   inset: 0;
   border-radius: 0;
 }
 /* Their feet on the open floor, behind the crates and gifts at the front (owner, 2026-12-23:
    they "often appear in odd places in the image, such as on top of boxes"). As the Discord
    picture's (FIGURES, SCENE_FEET in api/_lantern_eventpic.js) */
-.ln-app[data-ln-theme='christmas'] .ln-thief,
-.ln-app[data-ln-theme='newyear'] .ln-thief {
+.ln-app.has-scene .ln-thief {
   left: 12%;
   bottom: 13%;
   /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
   width: 24%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-caravan,
-.ln-app[data-ln-theme='newyear'] .ln-caravan {
+.ln-app.has-scene .ln-caravan {
   left: 4.5%;
   bottom: 13%;
   width: 32%;
@@ -1881,8 +1883,7 @@
 .ln-crowd {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-crowd,
-.ln-app[data-ln-theme='newyear'] .ln-crowd {
+.ln-app.has-scene .ln-crowd {
   display: block;
   position: absolute;
   inset: 0;
@@ -1908,8 +1909,7 @@
 .ln-names {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-names,
-.ln-app[data-ln-theme='newyear'] .ln-names {
+.ln-app.has-scene .ln-names {
   display: block;
   position: absolute;
   inset: 0;
@@ -1976,8 +1976,7 @@
 .ln-front {
   display: none;
 }
-.ln-app[data-ln-theme='christmas'] .ln-front,
-.ln-app[data-ln-theme='newyear'] .ln-front {
+.ln-app.has-scene .ln-front {
   display: block;
   position: absolute;
   inset: 0;
@@ -1987,32 +1986,26 @@
   -webkit-mask: var(--ln-front) center / cover no-repeat;
   mask: var(--ln-front) center / cover no-repeat;
 }
-.ln-app[data-ln-theme='christmas'] .ln-damp,
-.ln-app[data-ln-theme='newyear'] .ln-damp {
+.ln-app.has-scene .ln-damp {
   inset: 0;
 }
-.ln-app[data-ln-theme='christmas'] .ln-rain,
-.ln-app[data-ln-theme='newyear'] .ln-rain {
+.ln-app.has-scene .ln-rain {
   border-radius: 0;
 }
-.ln-app[data-ln-theme='christmas'] .ln-steam,
-.ln-app[data-ln-theme='newyear'] .ln-steam {
+.ln-app.has-scene .ln-steam {
   left: 38%;
   bottom: 50%;
   width: 22%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-steam + .ln-steam,
-.ln-app[data-ln-theme='newyear'] .ln-steam + .ln-steam {
+.ln-app.has-scene .ln-steam + .ln-steam {
   left: 42%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-logs,
-.ln-app[data-ln-theme='newyear'] .ln-logs {
+.ln-app.has-scene .ln-logs {
   right: 6%;
   bottom: 5%;
   width: 24%;
 }
-.ln-app[data-ln-theme='christmas'] .ln-drop,
-.ln-app[data-ln-theme='newyear'] .ln-drop {
+.ln-app.has-scene .ln-drop {
   right: 3%;
 }
 
@@ -2508,11 +2501,11 @@
 /* A spark round (step S4b): five lanterns across the top of the stage, sparks drawn on a
    canvas from the flames up to them (js/lantern.js); the stage grows a band for the lanterns
    in the Classic look (the scenes have room above the brazier) */
-.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-stage {
+.ln-app.is-round:not(.has-scene) .ln-stage {
   width: min(100%, 360px);
   padding-top: 72px;
 }
-.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-brazier {
+.ln-app.is-round:not(.has-scene) .ln-brazier {
   width: 78%;
   margin: 0 auto;
 }

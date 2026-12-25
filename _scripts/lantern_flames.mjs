@@ -17,15 +17,17 @@
 //    scene-light.webp. The page lays them in CSS (_css/portal/77-lantern.css).
 // 3. Posts. Discord shows one picture: the unlit scene, the light as strong as the fire
 //    (none when cold), a soft glow round the brazier in the flame's colour, and the brazier's
-//    frames, where the page puts it (46% of the scene's width, its bottom `--ln-floor` up),
+//    frames, where the page puts it (SCENES: 46% of the scene's width, Courtyard 40%; its
+//    bottom `--ln-floor` up),
 //    the sides cropped to a square. images/lantern/[flames/<colour>/]<theme>/post-<state>.webp
 //    (gold too).
 //
 // Run by hand after changing a brazier, a scene, a colour or `--ln-floor` (from the root):
-//     node _scripts/lantern_flames.mjs [gold|look …]   (run a few side by side)
+//     node _scripts/lantern_flames.mjs [gold|look …] [scene=courtyard]   (run a few side by side)
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { LOOKS } from '../api/_lantern_flames.js';
+import { SCENES } from '../api/_lantern.js';
 import { changed, mux } from '../api/_lantern_eventpic.js';
 import {
   hsv,
@@ -41,8 +43,8 @@ import {
 const ROOT = new URL('../images/lantern/', import.meta.url).pathname;
 const STATES = ['cold', 'smoldering', 'steady', 'roaring'];
 const THEMES = ['', 'christmas/', 'newyear/'];
-// The themes with a scene, and where the brazier's bottom stands (as --ln-floor)
-const FLOOR = { christmas: 0.098, newyear: 0.095 };
+// The themes with a scene: SCENES in api/_lantern.js (the brazier's width and where its bottom
+// stands, as --ln-brazier-w and --ln-floor on the page; whose brazier pictures it uses)
 const SIZE = 540; // the post's side
 // How strong the fire's light and glow are in each state
 const LIT = { cold: 0, smoldering: 0.4, steady: 0.75, roaring: 1 };
@@ -104,7 +106,10 @@ function tint(data, f, width = 0) {
   return out;
 }
 
-const only = process.argv.slice(2);
+// `scene=<theme>` makes only that scene's light and posts (the braziers are left as they are)
+const args = process.argv.slice(2);
+const sceneOnly = args.filter((a) => a.startsWith('scene=')).map((a) => a.slice(6));
+const only = args.filter((a) => !a.startsWith('scene='));
 const looks = [
   GOLD,
   ...LOOKS.map((f) => ({
@@ -122,7 +127,7 @@ const save = (file, buf) => {
 for (const f of looks) {
   // 1. Braziers (gold's are the painted ones; black's over a colour, lantern_black.py's)
   // (and the rainbow's, lantern_rainbow.py's: `painted`)
-  if (f.id && !f.dark && !f.painted) {
+  if (f.id && !f.dark && !f.painted && !sceneOnly.length) {
     for (const theme of THEMES) {
       const cold = (await frames(`${ROOT}${theme}brazier-cold.webp`)).list[0];
       for (const st of STATES) {
@@ -148,7 +153,8 @@ for (const f of looks) {
     }
   }
   // 2 and 3. Scenes and posts
-  for (const [theme, floor] of Object.entries(FLOOR)) {
+  for (const [theme, { floor, width: wide, braziers }] of Object.entries(SCENES)) {
+    if (sceneOnly.length && !sceneOnly.includes(theme)) continue;
     const dir = dirOf(f, `${theme}/`);
     mkdirSync(dir, { recursive: true });
     const light = await sharp(`${ROOT}${theme}/scene-light.webp`)
@@ -184,8 +190,8 @@ for (const f of looks) {
       sw,
     );
     for (const st of STATES) {
-      const { list, w, h, delay } = await frames(`${dirOf(f, `${theme}/`)}brazier-${st}.webp`);
-      const bw = Math.round(0.46 * sw);
+      const { list, w, h, delay } = await frames(`${dirOf(f, braziers)}brazier-${st}.webp`);
+      const bw = Math.round(wide * sw);
       const bh = Math.round((bw * h) / w);
       const x = Math.round((sw - bw) / 2);
       const y = Math.round(sh - floor * sh - bh);

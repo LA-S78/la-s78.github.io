@@ -61,7 +61,9 @@ const TAB_KEY = 'lantern-tab';
 const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
 // scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
-const THEMES = ['classic', 'christmas', 'newyear'];
+const THEMES = ['classic', 'courtyard', 'christmas', 'newyear'];
+// The scenes that stand Classic's plain brazier in them (SCENES in api/_lantern.js)
+const PLAIN_BRAZIER = ['classic', 'courtyard'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
 // colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
 // Black burns over a colour (2026-12-22): the looks named <colour>-black
@@ -82,7 +84,7 @@ const isRainbow = (look) => String(look || '').startsWith('rainbow');
 const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
 const isDark = (look) => String(look || '').endsWith('-black');
 const brazierSrc = (theme, st, flame = '') =>
-  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
+  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
 // The embers' colours (bright, middle, dying) for each flame
 const EMBERS = {
   '': ['#fde68a', '#fb923c', '#b45309'],
@@ -1907,6 +1909,7 @@ function drawTheme() {
   if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
     const shown = app.dataset.lnTheme === id;
     app.dataset.lnTheme = id;
+    app.classList.toggle('has-scene', id !== 'classic');
     app.dataset.lnFlame = flame;
     // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
     if (id === 'classic') app.style.removeProperty('--ln-light');

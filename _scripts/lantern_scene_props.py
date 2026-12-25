@@ -23,7 +23,7 @@ from scipy import ndimage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ART = os.path.join(ROOT, '_art', 'lantern-scene-masks')
-THEMES = ['christmas', 'newyear']
+THEMES = ['christmas', 'newyear', 'courtyard']
 SIZE = (1400, 1050)
 FRONT = 0.85  # an object whose foot is below this stands in front of a figure
 SPECK = 600  # painted patches smaller than this (pixels) are stray paint
