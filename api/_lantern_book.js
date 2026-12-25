@@ -123,7 +123,7 @@ const pictures = new Map();
 /** Whether a path is one of the game's pictures a server may fetch (and so can draw). */
 export const isPicture = (path) => PICTURE.test(String(path));
 const PICTURE =
-  /^\/images\/lantern\/((stickers\/(alt\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
+  /^\/images\/lantern\/((stickers\/(alt\/|shiny\/)?[a-z0-9-]+|achievements\/[a-z0-9_]+|book|banner|looks\/([a-z]+(-[a-z]+)?\/)?(frame|cover)-[a-z0-9-]+)\.webp|prep\/[a-z]+\/[a-z0-9_-]+\.png)$/;
 
 // --- Parts the build prepares (owner, 2026-12-19: CPU cuts, "offload" the work) ---
 // The build (_scripts/lantern_prep.mjs, in GitHub Actions, whose CPU is free) makes the parts
@@ -139,9 +139,15 @@ export const prepName = (path) =>
     .replace(/^\/images\/lantern\//, '')
     .replace(/\.webp$/, '')
     .replace(/\//g, '-');
-/** A sticker's prepared layer (`owned`: in colour with its shadow; else its silhouette). */
+/**
+ * A sticker's prepared layer (`owned`: in colour with its shadow; else its silhouette). `alt`:
+ * true for its alt art, 'shiny' for its Shiny base.
+ */
 export const prepSticker = (id, owned, alt = false, achieve = false) =>
-  `${PREP}/${achieve ? 'a' : 's'}/${id}${alt ? '-alt' : ''}-${owned ? 'lift' : 'ink'}.png`;
+  `${PREP}/${achieve ? 'a' : 's'}/${id}${alt === 'shiny' ? '-shiny' : alt ? '-alt' : ''}-${owned ? 'lift' : 'ink'}.png`;
+/** Which of a sticker's pictures an album shows: true its alt art, 'shiny' its Shiny base, false its own. */
+export const shownArt = (s, got) =>
+  s.alt && got?.alt === 'shown' ? true : s.shinyBase && !s.shinyFx && got?.shiny ? 'shiny' : false;
 /** The book in a cover ('' the plain one), at the spread's size. */
 export const prepBook = (cover = '') => `${PREP}/book/${cover ? prepName(cover) : 'plain'}.png`;
 
@@ -259,11 +265,11 @@ export const makeBook = (bytes) =>
 /**
  * A sticker's picture ready to lay on: `owned` in colour over its soft shadow (as the old
  * "lift" filter), else its ink silhouette (42% #5a3d1f), as on the page. `alt`: its alt art
- * (unlocked and shown by the album's owner).
+ * (unlocked and shown by the album's owner), or 'shiny': its Shiny base (they have a Shiny).
  */
 const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
   once(
-    `${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? '|alt' : ''}${achieve ? '|ach' : ''}`,
+    `${site}|${id}|${owned ? 'lift' : 'ink'}${alt ? `|${alt === 'shiny' ? 'shiny' : 'alt'}` : ''}${achieve ? '|ach' : ''}`,
     async () => {
       const ready = await pictureBytes(site, prepSticker(id, owned, alt, achieve));
       if (ready) return { input: ready, pad: owned ? PAD : 0 };
@@ -271,7 +277,9 @@ const stickerLayer = (site, id, owned, alt = false, achieve = false) =>
         site,
         achieve
           ? `/images/lantern/achievements/${id}.webp`
-          : `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
+          : alt === 'shiny'
+            ? `/images/lantern/stickers/shiny/${id}-base.webp`
+            : `/images/lantern/stickers/${alt ? 'alt/' : ''}${id}.webp`,
       );
       if (!bytes) throw new Error('no picture');
       return makeSticker(bytes, owned);
@@ -429,7 +437,7 @@ export async function bookImage({
             site,
             s.id,
             Boolean(owned[s.id]),
-            s.alt && owned[s.id]?.alt === 'shown',
+            s.achieve ? false : shownArt(s, owned[s.id]),
             s.achieve,
           ),
     ),
@@ -479,7 +487,7 @@ export async function bookImage({
         input: shrunk[i].input,
         left: Math.round((one.art.x * f.s + f.tx) * SCALE) - shrunk[i].pad,
         top: Math.round((one.art.y * f.s + f.ty) * SCALE) - shrunk[i].pad,
-        id: `${s.achieve ? 'ach:' : ''}${s.id}:${owned[s.id] ? 1 : 0}${s.alt && owned[s.id]?.alt === 'shown' ? ':alt' : ''}`,
+        id: `${s.achieve ? 'ach:' : ''}${s.id}:${owned[s.id] ? 1 : 0}${s.achieve ? '' : `:${shownArt(s, owned[s.id]) || ''}`}`,
       });
   });
   // A guest alliance's spread: its own heading and ember rules, and a faint ember wash (night

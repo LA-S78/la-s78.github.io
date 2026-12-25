@@ -410,7 +410,15 @@
     function sendLabel() {
       $('sn-send').querySelector('span').textContent = state.reviewed
         ? L('send_anyway')
-        : L(state.edit ? 'send_edit' : state.alt ? 'send_alt' : 'send');
+        : L(
+            state.edit
+              ? 'send_edit'
+              : state.alt
+                ? state.alt.shiny
+                  ? 'send_shiny'
+                  : 'send_alt'
+                : 'send',
+          );
     }
     function clearReview() {
       state.reviewed = null;
@@ -604,12 +612,13 @@
      * game, made from a raw picture like a new one. Its name, who it is, rank and rarity are
      * the sticker's own, so they show locked; only the pictures are sent.
      */
-    function startAlt({ id, name, rank, rarity, guest }) {
+    function startAlt({ id, name, rank, rarity, guest, shiny = false }) {
       leaveEdit();
       $('sn-form').reset();
       delete $('sn-rarity').dataset.touched;
       state.idTouched = true;
-      state.alt = { id, name };
+      // (`shiny`: a Shiny base, owner 2026-12-25: the same steps, kept as the Shiny's picture)
+      state.alt = { id, name, shiny };
       $('sn-name').value = name;
       $('sn-id').value = id;
       $('sn-kind').value =
@@ -620,8 +629,10 @@
       for (const x of ALT_LOCKED) $(x).disabled = true;
       $('sn-form').classList.add('is-alt');
       $('sn-editing').hidden = false;
-      $('sn-editing-text').textContent = L('alt_adding', { name });
-      $('sn-edit-cancel').querySelector('span').textContent = L('alt_cancel');
+      $('sn-editing-text').textContent = L(shiny ? 'shiny_adding' : 'alt_adding', { name });
+      $('sn-edit-cancel').querySelector('span').textContent = L(
+        shiny ? 'shiny_cancel' : 'alt_cancel',
+      );
       clearReview();
       $('sn-make').hidden = true;
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -698,9 +709,11 @@
         ? L(
             change === 'alt'
               ? 'error_alt_waiting'
-              : change === 'altedit'
-                ? 'error_altedit_waiting'
-                : 'error_edit_waiting',
+              : change === 'shiny'
+                ? 'error_shiny_waiting'
+                : change === 'altedit'
+                  ? 'error_altedit_waiting'
+                  : 'error_edit_waiting',
           )
         : code === 'too_big'
           ? L('too_big')
@@ -708,6 +721,7 @@
                 'pending',
                 'has_alt',
                 'no_alt',
+                'animated',
                 'not_edited',
                 'name',
                 'id',
@@ -799,17 +813,22 @@
           return;
         }
         if (state.alt) {
-          const { id, name } = state.alt;
-          const { ok, json } = await post({ type: 'lantern_sticker', alt: id, raw, sticker });
+          const { id, name, shiny } = state.alt;
+          const { ok, json } = await post({
+            type: 'lantern_sticker',
+            [shiny ? 'shinyBase' : 'alt']: id,
+            raw,
+            sticker,
+          });
           if (!ok) {
-            say(errorText(json.error, 'alt'), 'bad');
+            say(errorText(json.error, shiny ? 'shiny' : 'alt'), 'bad');
             return;
           }
           leaveEdit();
           $('sn-form').reset();
           state.idTouched = false;
           showKind();
-          say(L('sent_alt', { name }), 'ok');
+          say(L(shiny ? 'sent_shiny' : 'sent_alt', { name }), 'ok');
           await load();
           return;
         }

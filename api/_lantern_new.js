@@ -15,6 +15,7 @@
 //   POST type 'lantern_sticker_undo'     its last edit taken back                 { id }
 //   POST type 'lantern_sticker' + alt     alt art for a sticker in the game        { alt, raw, sticker }
 //   POST type 'lantern_sticker' + altEdit a new picture for a sticker's alt art    { altEdit, sticker, raw? }
+//   POST type 'lantern_sticker' + shinyBase a Shiny's own picture for a sticker   { shinyBase, raw, sticker }
 //   POST type 'lantern_sticker_meta'     a sent one's details changed (not its id)  { id, meta… }
 //   POST type 'lantern_sticker_check'    Claude's look before sending (api/_sticker_review.js)
 //   POST type 'lantern_sticker_hero'     which hero a picture shows (api/_sticker_hero.js)
@@ -45,6 +46,15 @@
 // `altedit-<id>` (`meta.mode` 'altedit'); the update keeps the old alt
 // (old/<id>-alt-<at>.webp) and marks the sticker `altEdited: <at>`. No undo: ask for the kept
 // picture back.
+//
+// A Shiny base (owner, 2026-12-25: "a way for my artist to upload shiny bases for sticker
+// variants that have a unique scene, such as Kek's shiny base having flames"): a picture of its
+// own for a sticker's Shiny copies, made from a raw like a new sticker. It waits under
+// `shiny-<id>` (`meta.mode` 'shiny', both pictures kept); the update writes it to
+// images/lantern/stickers/shiny/<id>-base.webp (its raw to raw/shiny/) and marks the sticker
+// `shinyBase: <at>`. Sent again, it replaces the one before (kept as old/<id>-shiny-<at>.webp).
+// Not for a sticker whose Shiny is animated already ('animated'): its effects were drawn to
+// fit the base it has.
 
 import { store } from './_map_session.js';
 import { lanternPrefix, RARITIES } from './_lantern.js';
@@ -187,8 +197,8 @@ if ARGV[6] == '1' then
 end
 return 1`;
 const TRIES = 4;
-/** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id> / altedit-<id>. */
-export const KEY_RE = /^(?:(?:edit|undo|alt|altedit)-)?[a-z0-9]{2,24}$/;
+/** A request's key: a new sticker's id, or edit-<id> / undo-<id> / alt-<id> / altedit-<id> / shiny-<id>. */
+export const KEY_RE = /^(?:(?:edit|undo|alt|altedit|shiny)-)?[a-z0-9]{2,24}$/;
 const inGame = (id) => STICKERS.find((s) => s.id === id) || null;
 
 /**
@@ -320,6 +330,43 @@ async function submitAltEdit(body, { by, now, env }) {
   return { id: s.id, key: meta.key };
 }
 
+/** A Shiny's own picture for a sticker in the game (a first one, or a new one): { id, key } or { error }. */
+async function submitShiny(body, { by, now, env }) {
+  const s = inGame(String(body.shinyBase));
+  if (!s || s.image === false) return { error: 'gone' };
+  if (s.shinyFx) return { error: 'animated' };
+  const raw = readPicture(body.raw);
+  const sticker = readPicture(body.sticker);
+  if (!raw || !sticker) return { error: 'picture' };
+  let pics;
+  try {
+    pics = await resave(raw, sticker);
+  } catch {
+    return { error: 'picture' };
+  }
+  if (!pics.alpha) return { error: 'opaque' };
+  const meta = {
+    mode: 'shiny',
+    key: `shiny-${s.id}`,
+    id: s.id,
+    name: s.name,
+    rarity: s.rarity,
+    by: clean(by, 40),
+    at: now,
+    status: 'waiting',
+    size: [pics.width, pics.height],
+    of: s.shinyBase || 0,
+  };
+  const p = lanternPrefix(env);
+  if (!(await take(p, meta, '', env))) return { error: 'taken' };
+  // One picture a request: the store takes about 1 MB a request
+  await store([['HSET', keyOf(p, meta.key), 'raw', pics.rawOut.toString('base64')]], { env });
+  await store([['HSET', keyOf(p, meta.key), 'sticker', pics.stickerOut.toString('base64')]], {
+    env,
+  });
+  return { id: s.id, key: meta.key };
+}
+
 /** The last edit of a sticker taken back with the next update: { id, key } or { error }. */
 export async function submitUndo(id, { by, now = Date.now(), env = process.env } = {}) {
   const s = inGame(String(id));
@@ -344,6 +391,7 @@ export async function submitSticker(body, { by, now = Date.now(), env = process.
   if (body?.edit) return submitEdit(body, { by, now, env });
   if (body?.altEdit) return submitAltEdit(body, { by, now, env });
   if (body?.alt) return submitAlt(body, { by, now, env });
+  if (body?.shinyBase) return submitShiny(body, { by, now, env });
   const { meta, pid, error } = checkMeta(body);
   if (error) return { error };
   const raw = readPicture(body.raw);
@@ -406,6 +454,7 @@ const isAdded = (m) => {
   if (m.mode === 'undo') return Boolean(s) && s.edited !== m.of;
   if (m.mode === 'alt') return Boolean(s?.alt);
   if (m.mode === 'altedit') return Boolean(s) && s.altEdited === m.at;
+  if (m.mode === 'shiny') return Boolean(s) && s.shinyBase === m.at;
   return Boolean(s);
 };
 

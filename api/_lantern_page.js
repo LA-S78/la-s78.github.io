@@ -266,6 +266,7 @@ async function view(
         alliance,
         server,
         shinyFx,
+        shinyBase,
         extra,
         hero,
         raw,
@@ -279,6 +280,8 @@ async function view(
         rarity,
         image: image !== false,
         ...(shinyFx ? { shinyFx: true } : {}),
+        // A Shiny copy's own still picture (when it was sent: its address carries it)
+        ...(shinyBase ? { shinyBase } : {}),
         ...(alt ? { alt: true } : {}),
         ...(raw === false ? { raw: false } : {}),
         // Made by the New stickers card: Stewards only (Sticker art's badge and filter)

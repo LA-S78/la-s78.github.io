@@ -27,6 +27,12 @@
 //           Puppet's keeps its outlined bar and still strings, her Shiny's bar tilts and
 //           its strings sway; Bocephus's keeps its drawn lightning, his Shiny's crackles
 //           over a figure with the lightning taken off)
+//   shinyBase a Shiny copy has a picture of its own (owner, 2026-12-25: "shiny bases for
+//           sticker variants that have a unique scene"; sent from the Sticker editor):
+//           images/lantern/stickers/shiny/<id>-base.webp (its raw in raw/shiny/), any size up
+//           to 480 px. The value is when it was sent (the picture's address carries it). Until
+//           the Shiny is animated (`shinyFx`), a Shiny copy shows this still picture on the
+//           page and in Discord; regular copies keep the sticker's own picture
 //   alt     the sticker has alt art (owner, 2026-12-18): images/lantern/stickers/alt/<id>.webp
 //           (`altEdited: <at>`: its picture was replaced from Steward Tools, the one before
 //           kept as old/<id>-alt-<at>.webp)
@@ -89,7 +95,7 @@ export const STICKERS = [
   { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
   { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, shinyFx: true },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
-  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true },
+  { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true, shinyBase: 1798156800000 },
   { id: 'aedan', name: 'Aedan', player: 'Call17ModAedan', rank: 'R4', rarity: 'epic', image: true },
   { id: 'raph', name: 'Raph', player: '라파Raphalami', rank: 'R4', rarity: 'uncommon', image: true },
   { id: 'spartan', name: 'Spartan', player: 'SpartanDoctor', rank: 'R4', rarity: 'epic', image: true, shinyFx: true, alt: true },
