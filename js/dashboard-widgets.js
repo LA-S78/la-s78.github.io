@@ -21,6 +21,9 @@
 
   // Numbers in a readout keep one more decimal than the chart (1.26B, not 1.3B).
   const exact = (n) => short(n, 2);
+  // A total or average worked out here: whole from 100 up, two decimals below (2026-12-24:
+  // all were rounded whole, so 0.4 showed as 0 and the average of 2 and 3 as 3)
+  const round2 = (n) => (Math.abs(n) >= 100 ? Math.round(n) : Math.round(n * 100) / 100);
 
   /**
    * Makes a chart part selectable, like a territory on the map: hovering, tapping or Enter
@@ -45,11 +48,14 @@
       .filter((l) => l.trim() !== '');
     if (!lines.length) return { columns: [], rows: [] };
     const first = lines[0];
-    const sep = first.includes('\t')
-      ? '\t'
-      : first.split(';').length > first.split(',').length
-        ? ';'
-        : ',';
+    // One column (no tab, and no separator in the heading): a cell a line, so "1,234"
+    // stays one number (2026-12-24: it was cut at its commas into columns)
+    const sep =
+      first.includes('\t') || !/[;,]/.test(first)
+        ? '\t'
+        : first.split(';').length > first.split(',').length
+          ? ';'
+          : ',';
     const split = (line) => {
       if (sep === '\t') return line.split('\t');
       const out = [];
@@ -1038,7 +1044,7 @@
         ...vals.map((c) => {
           const nums = found.map((r) => number(r[c])).filter(Number.isFinite);
           if (!nums.length) return '';
-          return String(Math.round(view === 'total' ? sum(nums) : sum(nums) / nums.length));
+          return String(round2(view === 'total' ? sum(nums) : sum(nums) / nums.length));
         }),
       ];
     });
@@ -1097,9 +1103,7 @@
           .sort((x, y) => number(y[c]) - number(x[c]));
         if (who === '@bottom') list = list.reverse();
         if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
-        return list.length
-          ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length))
-          : '';
+        return list.length ? String(round2(sum(list.map((r) => number(r[c]))) / list.length)) : '';
       });
     const tot = (r) => sum(vals.filter((_, k) => !off.has(k)).map((c) => number(r[c])));
     let list = rows.filter((r) => key(r[label]) && tot(r) > 0).sort((x, y) => tot(y) - tot(x));
@@ -1107,7 +1111,7 @@
     if (who !== '@avg') list = list.slice(0, GROUP_SIZE);
     // The group's average: a blank cell counts as 0 (no points that day)
     return vals.map((c) =>
-      list.length ? String(Math.round(sum(list.map((r) => number(r[c]))) / list.length)) : '',
+      list.length ? String(round2(sum(list.map((r) => number(r[c]))) / list.length)) : '',
     );
   }
 
