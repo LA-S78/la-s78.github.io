@@ -1890,49 +1890,53 @@ map_seasons:
   confirm_s2: 'Questo sposterà il nostro server ({server}) sulla mappa della Stagione 2: la pagina della mappa si aprirà sulla Stagione 2 per tutti. Salvare?'
   confirm_s1: Questo riporterà il nostro server ({server}) sulla mappa della Stagione 1 per tutti. Salvare?
 sticker_check:
-  title: Arte degli adesivi
-  loading: Caricamento adesivi…
-  failed: 'Impossibile caricare gli adesivi: {error}'
-  help_pictures: 'Ogni adesivo di Keep the Lantern Lit con le relative immagini: grezza (l''immagine originale da cui è stato creato l''adesivo, così come è stata inviata), regolare (l''immagine che vedono i giocatori), Shiny (quella animata) e alt art, se presente. Gli adesivi completi hanno le prime tre. Tocca l''immagine grezza o Shiny per aprirla. Tocca l''immagine regolare o l''alt art per rifarla nell''Editor adesivi, o il riquadro alt vuoto per aggiungere un''alt art.'
+  title: Arte sticker
+  loading: Caricamento degli sticker in corso…
+  failed: 'Impossibile caricare gli sticker: {error}'
+  help_pictures: 'Ogni sticker di Keep the Lantern Lit con le sue immagini: grezza (l''immagine originale da cui è stato creato lo sticker, così come è stata inviata), regolare (l''immagine che i giocatori vedono), Shiny (quella animata) e l''arte alternativa, se ne ha una. Gli sticker completi hanno le prime tre. Tocca l''immagine grezza o Shiny per aprirla. Tocca l''immagine regolare o l''arte alternativa per rifarla nell''editor di Sticker, o il riquadro alternativo vuoto per aggiungere un''arte alternativa.'
   filter: Mostra
   filter_all: Tutti
   filter_complete: Completi
-  filter_needs_raw: Necessita di grezza
-  filter_needs_shiny: Necessita di Shiny
+  filter_needs_raw: Richiede la grezza
+  filter_needs_shiny: Richiede uno Shiny
   filter_missing: Nessuna immagine ancora
   filter_tool: Creato con strumento
   tool_badge: Creato con strumento
-  tool_hint_editor: 'Realizzato con l''Editor adesivi, non a mano: vale la pena controllare'
+  tool_hint_editor: 'Realizzato con l''editor di Sticker, non a mano: vale la pena controllare'
   edit: Modifica
-  edit_hint: Rifai questo adesivo dalla sua immagine grezza nell'Editor adesivi
+  edit_hint: Rifai questo sticker dalla sua immagine grezza nell'editor di Sticker
   undo: Annulla ultima modifica
-  undo_hint: Ripristina l'immagine precedente all'ultima modifica (dopo l'approvazione di uno Steward, con il prossimo aggiornamento)
-  alt_add: Alt art
+  undo_hint: Ripristina l'immagine prima dell'ultima modifica (dopo l'approvazione di uno Steward, con il prossimo aggiornamento)
+  alt_add: Arte alt
   rarity_now: Calcola rarità ora
-  rarity_hint: Legge la potenza dei giocatori dal tracker e imposta la rarità di ogni adesivo, come fa il controllo giornaliero
-  rarity_working: Lettura dal tracker…
+  rarity_hint: Legge la potenza dei giocatori dal tracker e imposta la rarità di ogni sticker ora, come fa il controllo giornaliero
+  rarity_working: Lettura del tracker…
   rarity_done: Rarità calcolate dalla potenza di {n} giocatori.
   rarity_none: 'Il tracker non ha risposto: rarità invariate.'
   rarity_unlinked: 'Non ancora trovato nel gioco (rinominato o non in queste alleanze?): {names}'
-  alt_add_hint: Aggiungi alt art per questo adesivo nell'Editor adesivi
+  alt_add_hint: Aggiungi arte alternativa per questo sticker nell'editor di Sticker
+  shiny_add: Base Shiny
+  shiny_add_hint: Aggiungi un'immagine specifica per le copie Shiny di questo sticker nell'editor di Sticker
+  shiny_edit: Sostituisci base Shiny
+  shiny_edit_hint: Sostituisci la base Shiny di questo sticker con una nuova immagine nell'editor di Sticker
   alt_edit: Modifica alt
-  alt_edit_hint: Rifai l'alt art di questo adesivo dalla sua immagine grezza, o sostituiscila con una nuova, nell'Editor adesivi
-  undo_sure: Premi ancora per annullare
-  search: Trova un adesivo
-  none: Nessun adesivo trovato.
-  col_sticker: Adesivo
-  col_raw: Grezza
+  alt_edit_hint: Rifai l'arte alternativa di questo sticker dalla sua immagine grezza, o sostituiscila con una nuova, nell'editor di Sticker
+  undo_sure: Premi di nuovo per annullare
+  search: Trova uno sticker
+  none: Nessuno sticker corrisponde.
+  col_sticker: Sticker
+  col_raw: Grezzo
   col_regular: Regolare
   col_shiny: Shiny
   col_alt: Alt
-  no_alt: Nessuna alt art
+  no_alt: Nessuna arte alternativa
   col_state: Stato
-  missing_pic: Non ancora fatta
-  broken_pic: Presente in elenco, ma il file non è sul sito
+  missing_pic: Non ancora realizzato
+  broken_pic: Elencato, ma il file non è sul sito
   state_complete: Completo
-  state_needs_raw: Necessita di grezza
-  state_needs_shiny: Necessita di Shiny
-  state_needs_both: Necessita di grezza e Shiny
+  state_needs_raw: Richiede la grezza
+  state_needs_shiny: Richiede uno Shiny
+  state_needs_both: Richiede la grezza e uno Shiny
   state_missing: Nessuna immagine ancora
   rarity_common: Comune
   rarity_uncommon: Non comune
@@ -1940,135 +1944,142 @@ sticker_check:
   rarity_epic: Epico
   rarity_relic: Reliquia
   view_label: Mostra le immagini di
-  view_stickers: Adesivi
+  view_stickers: Sticker
   view_achievements: Obiettivi
   ach_level: Livello {level}
   ach_earned: Titolo ottenuto
   no_shiny_ach: Nessuno Shiny per questo obiettivo
 sticker_new:
-  title_editor: Editor sticker
-  help_editor_pic: Crea un nuovo sticker a partire dall'immagine grezza di un giocatore, oppure tocca l'immagine di uno sticker in Sticker art per rifarne uno già presente nel gioco. Scegli l'immagine, controlla l'anteprima, indica di chi si tratta e invialo. Uno Steward lo approverà e gli sticker approvati verranno aggiunti al gioco con il prossimo aggiornamento del sito. Solo gli Steward possono vedere questa sezione.
+  title_editor: Editor di Sticker
+  help_editor_pic: Crea un nuovo sticker da un'immagine grezza di un giocatore, o tocca l'immagine di uno sticker su Arte sticker per rifarne uno già presente nel gioco. Scegli l'immagine, controlla l'anteprima, specifica chi è e inviala. Uno Steward la approva e gli sticker approvati entrano nel gioco con il prossimo aggiornamento del sito. Solo gli Steward vedono questo.
   raw: Immagine grezza (PNG, WebP o JPEG)
   preview_light: Sull'album
   preview_dark: Su sfondo scuro
   remove_bg: Rimuovi lo sfondo
-  tolerance: Quanta parte del colore di sfondo rimuovere
-  outline: Aggiungi un bordo bianco
+  tolerance: Quanto colore dello sfondo rimuovere
+  outline: Aggiungi bordo bianco
   made_size: 'Lo sticker: {w} × {h} px prima dell''adattamento a 480.'
   solid_warning: 'L''immagine ha uno sfondo solido: rimuovilo, altrimenti lo sticker sarà quadrato.'
-  empty: 'Non è rimasto nulla dell''immagine: rimuovi una porzione minore dello sfondo.'
-  bad_type: Questo formato immagine non è leggibile dallo strumento (usa PNG, WebP o JPEG).
+  empty: 'Non è rimasto nulla dell''immagine: rimuovi meno sfondo.'
+  bad_type: Questa non è un'immagine che lo strumento può leggere (PNG, WebP o JPEG).
   name: Nome sullo sticker
-  id: ID sticker (lettere e cifre; non cambia mai)
+  id: ID Sticker (lettere e cifre; non cambia mai)
   kind: Chi è
   kind_member: Un giocatore WLO
   kind_guest: Un ospite da un'altra alleanza
-  kind_extra: Varie ed eventuali (non un giocatore)
-  kind_hero: Un eroe (un personaggio di Last Asylum)
-  kind_hero_about: 'Uno degli eroi del gioco, non un giocatore: si trova nella pagina Eroi dell''album. La rarità segue il tier dell''eroe nel gioco (SR Non comune, SSR Raro, UR Epico) e rimane quella scelta qui.'
+  kind_extra: Varie (non un giocatore)
+  kind_hero: Un eroe (un personaggio Last Asylum)
+  kind_hero_about: 'Uno degli eroi del gioco, non un giocatore: nella pagina Eroi dell''album. La sua rarità segue il tier dell''eroe nel gioco (SR Non comune, SSR Raro, UR Epico) e rimane quella scelta qui.'
   hero_by_name: "{hero} è {tier} nel gioco: {rarity}."
-  hero_by_picture: 'L''immagine mostra {hero} ({tier} nel gioco): {rarity}. Cambialo se non è corretto.'
+  hero_by_picture: 'L''immagine mostra {hero} ({tier} nel gioco): {rarity}. Cambialo se è sbagliato.'
   hero_by_tier: 'L''immagine è contrassegnata come {tier}: {rarity}.'
   hero_no_match: 'Nessun eroe corrisponde a questo nome: Epico a meno che tu non ne scelga un altro.'
-  hero_looking: Nessun eroe corrisponde a questo nome. Analisi dell'immagine in corso…
-  hero_not_seen: 'Nessun eroe corrisponde a questo nome e l''immagine non è chiara: Epico a meno che tu non ne scelga un altro.'
-  kind_member_note: Il grado e la rarità seguiranno il giocatore nel gioco a partire dal giorno successivo; queste sono solo impostazioni iniziali.
-  kind_guest_note: Un ospite ottiene le proprie pagine dell'album. Aggiungi il suo server solo se proviene da un server diverso.
+  hero_looking: Nessun eroe corrisponde a questo nome. Analisi dell'immagine…
+  hero_not_seen: 'Nessun eroe corrisponde a questo nome e l''immagine non chiarisce: Epico a meno che tu non ne scelga un altro.'
+  kind_member_note: Rango e rarità seguono il giocatore nel gioco dal giorno successivo; questi sono solo un inizio.
+  kind_guest_note: Un ospite ottiene le proprie pagine dell'album. Aggiungi il suo server solo se si trova su un altro server.
   kind_extra_note: 'Non un giocatore: la sua rarità rimane quella scelta qui.'
-  rank: Grado
+  rank: Rango
   alliance: Tag dell'alleanza
-  server: Server (solo se diverso)
+  server: Il suo server (solo se diverso)
   rarity: Rarità
-  player_either: Nome nel gioco (esatto) o ID
-  pid_either: ID giocatore (privato) o nome
-  pid_kept: 'Salvato: scrivi per modificare'
+  player_either: Nome nel gioco (esatto) o l'ID
+  pid_either: ID giocatore (privato) o il nome
+  pid_kept: 'Mantenuto: digita per cambiare'
   by_id: Giocatore trovato tramite ID
-  send: Invia per l'approvazione
+  send: Invia per approvazione
   sending: Invio in corso…
-  sent: "{name} è stato inviato. È in attesa dell'approvazione di uno Steward."
-  too_big: L'immagine è troppo grande da inviare. Salvala con dimensioni minori e riprova.
+  sent: "{name} è stato inviato. Attende l'approvazione di uno Steward qui sotto."
+  too_big: L'immagine è troppo grande per essere inviata. Salvala con dimensioni minori e riprova.
   list_title: Sticker inviati
   download_approved: Scarica approvati ({n})
   downloaded: Salvato come {file}. Invia il file a Claude con il prossimo aggiornamento.
   loading: Caricamento…
-  failed: 'Impossibile caricare l''elenco: {error}'
+  failed: 'La lista non poteva essere caricata: {error}'
   none: Nessuno sticker in attesa.
-  has_id: ID giocatore salvato
+  has_id: ID giocatore mantenuto
   sent_by: Inviato da {name}, {date}
   approved_by: approvato da {name}
   status_waiting: In attesa di approvazione
-  status_approved: 'Approvato: sarà aggiunto col prossimo aggiornamento'
+  status_approved: 'Approvato: entra con il prossimo aggiornamento'
   status_added: Nel gioco
   approve: Approva
   reject: Rifiuta
   withdraw: Ritira
-  clear: Rimuovi dall'elenco
+  clear: Elimina dalla lista
   press_again: Premi di nuovo
   details: Modifica dettagli
-  details_title: Dettagli di {name}. L'id e le immagini rimangono invariati.
-  details_save: Salva i dettagli
+  details_title: Dettagli di {name}. L'ID e le immagini rimangono come sono.
+  details_save: Salva dettagli
   details_cancel: Annulla
-  details_saved: I dettagli di {name} sono stati salvati.
-  changed_by: dettagli modificati da {name}
+  details_saved: Dettagli di {name} salvati.
+  changed_by: dettagli cambiati da {name}
   error_name: Dai un nome allo sticker.
-  error_id: L'id deve contenere da 2 a 24 lettere o cifre.
-  error_taken: Uno sticker con questo id esiste già. Cambia l'id.
-  error_player_or_id: Inserisci il nome del giocatore nel gioco o il suo ID.
+  error_id: L'ID deve contenere da 2 a 24 lettere o cifre.
+  error_taken: Uno sticker con quell'ID esiste già. Cambia l'ID.
+  error_player_or_id: Inserisci il nome nel gioco del giocatore o il suo ID giocatore.
   error_alliance: Inserisci il tag dell'alleanza dell'ospite.
   error_server: Il server deve essere un numero.
-  error_pid: Un ID giocatore contiene solo cifre.
+  error_pid: L'ID giocatore è composto solo da cifre.
   error_picture: Impossibile leggere le immagini. Prova un altro file.
   error_opaque: Lo sticker non ha uno sfondo trasparente. Rimuovi prima lo sfondo.
-  error_gone: Lo sticker non è più presente nell'elenco.
-  error_stewards_only: Solo gli Steward possono eseguire questa operazione.
-  error_login: Accedi di nuovo e riprova.
+  error_gone: Quello sticker non è più in lista.
+  error_stewards_only: Solo gli Steward possono farlo.
+  error_login: Accedi di nuovo, poi riprova.
   error_failed: Qualcosa è andato storto. Riprova.
-  editing: 'Modifica di {name}: rifallo dalla sua immagine grezza, quindi invia la nuova immagine per l''approvazione. Nome e dettagli rimarranno invariati.'
-  editing_shiny: Questo sticker ha una versione Shiny animata, che manterrà la vecchia immagine finché non verrà rifatta.
-  edit_cancel: Annulla la modifica
+  editing: 'Modifica {name}: rifallo dalla sua immagine grezza, poi invia la nuova immagine per l''approvazione. Il nome e i dettagli restano come sono.'
+  editing_shiny: Questo sticker ha uno Shiny animato, che manterrà la vecchia immagine finché non verrà rifatta.
+  edit_cancel: Annulla modifica
   send_edit: Invia la nuova immagine per l'approvazione
   check_ai: Controlla prima con Claude
   checking: Claude sta controllando lo sticker…
   check_ok: 'Controllo di Claude: nulla da correggere.'
-  check_found: 'Il controllo di Claude ha trovato alcuni elementi:'
-  check_note: Correggi e invia di nuovo (verrà ricontrollato), oppure premi Invia comunque.
+  check_found: 'Il controllo di Claude ha trovato qualcosa da esaminare:'
+  check_note: Correggilo e invia di nuovo (sarà ricontrollato), o premi Invia comunque.
   send_anyway: Invia comunque
   check_error_not_set_up: Il controllo non è configurato (nessuna chiave Claude). Premi Invia comunque o disattiva il controllo.
-  check_error_resting: Il budget mensile di Claude è terminato. Premi Invia comunque o disattiva il controllo.
+  check_error_resting: Il budget mensile di Claude è esaurito. Premi Invia comunque o disattiva il controllo.
   check_error_picture: Impossibile leggere le immagini per il controllo. Premi Invia comunque o disattiva il controllo.
-  check_error_failed: Il controllo non ha funzionato questa volta. Premi Invia per riprovare o disattiva il controllo.
-  check_kind_leftover_background: Sfondo residuo
+  check_error_failed: Il controllo non ha funzionato stavolta. Premi Invia per riprovare o disattiva il controllo.
+  check_kind_leftover_background: Sfondo rimanente
   check_kind_missing_part: Parte mancante
   check_kind_cut_off: Tagliato
   check_kind_outline: Bordo
-  check_kind_specks: Macchie
-  check_kind_text: Testo residuo
+  check_kind_specks: Punti
+  check_kind_text: Testo rimanente
   check_kind_other: Altro
   edit_loading: Caricamento immagine grezza di {name}…
-  edit_no_raw: "{name} non ha un'immagine grezza salvata, verrà caricata quella dello sticker."
+  edit_no_raw: "{name} non ha un'immagine grezza, viene caricata quella dello sticker."
   edit_failed: Impossibile caricare l'immagine di {name}.
-  sent_edit: La nuova immagine di {name} è stata inviata. È in attesa dell'approvazione di uno Steward.
-  undo_sent: L'annullamento dell'ultima modifica di {name} è in attesa dell'approvazione di uno Steward.
+  sent_edit: La nuova immagine di {name} è stata inviata. Attende l'approvazione di uno Steward.
+  undo_sent: L'annullamento dell'ultima modifica di {name} attende l'approvazione di uno Steward.
   mode_edit: Nuova immagine per uno sticker nel gioco
-  mode_undo: 'Annulla l''ultima modifica: ripristina l''immagine precedente'
-  mode_alt: Versione alternativa per uno sticker nel gioco
-  mode_altedit: Nuova immagine per la versione alternativa di uno sticker
-  editing_alt: 'Modifica versione alternativa di {name}: rifalla dall''immagine grezza o scegli una nuova immagine grezza per sostituirla, quindi invia per l''approvazione.'
-  sent_altedit: La nuova versione alternativa di {name} è stata inviata. È in attesa dell'approvazione di uno Steward.
-  error_no_alt: Questo sticker non ha versioni alternative da modificare.
-  error_altedit_waiting: È già in attesa una nuova immagine per la versione alternativa di questo sticker. Approvala, rifiutala o rimuovila prima.
-  alt_adding: 'Aggiunta versione alternativa per {name}: scegli l''immagine grezza e controlla l''anteprima, quindi inviala per l''approvazione. Nome e dettagli sono quelli dello sticker originale, quindi bloccati.'
-  alt_cancel: Annulla la versione alternativa
-  send_alt: Invia versione alternativa per l'approvazione
-  sent_alt: La versione alternativa di {name} è stata inviata. È in attesa dell'approvazione di uno Steward.
-  error_has_alt: Questo sticker ha già una versione alternativa.
-  error_alt_waiting: È già in attesa una versione alternativa per questo sticker. Approvala, rifiutala o rimuovila prima.
+  mode_undo: 'Annulla l''ultima modifica: torna l''immagine precedente'
+  mode_alt: Arte alternativa per uno sticker nel gioco
+  mode_altedit: Nuova immagine per l'arte alternativa di uno sticker
+  editing_alt: 'Modifica arte alternativa di {name}: rifalla dalla grezza, o scegli una nuova immagine, poi invia per approvazione.'
+  sent_altedit: La nuova arte alternativa di {name} è stata inviata. Attende l'approvazione di uno Steward.
+  error_no_alt: Quello sticker non ha arte alternativa da modificare.
+  error_altedit_waiting: Una nuova immagine per l'arte alternativa è già in attesa. Approva, rifiuta o elimina prima quella.
+  alt_adding: 'Aggiunta arte alternativa per {name}: scegli l''immagine grezza, controlla l''anteprima e invia per l''approvazione. Nome e dettagli sono bloccati.'
+  alt_cancel: Annulla arte alternativa
+  send_alt: Invia arte alternativa per approvazione
+  sent_alt: L'arte alternativa per {name} è stata inviata. Attende l'approvazione di uno Steward.
+  error_has_alt: Quello sticker ha già un'arte alternativa.
+  error_alt_waiting: L'arte alternativa per quello sticker è già in attesa. Approva, rifiuta o elimina prima quella.
+  mode_shiny: Base Shiny per uno sticker nel gioco
+  shiny_adding: 'Aggiunta base Shiny per {name}: l''immagine mostrata dalle copie Shiny. Scegli la grezza, controlla l''anteprima e invia. Nome e dettagli bloccati.'
+  shiny_cancel: Annulla base Shiny
+  send_shiny: Invia base Shiny per approvazione
+  sent_shiny: La base Shiny per {name} è stata inviata. Attende l'approvazione di uno Steward.
+  error_shiny_waiting: Una base Shiny è già in attesa. Approva, rifiuta o elimina prima quella.
+  error_animated: Lo Shiny di quello sticker è già animato. Chiedi a Claude di cambiare la sua base.
   pic_new: Nuova immagine
   pic_now: Immagine attuale
-  pic_back: Immagine ripristinata
-  error_edit_waiting: Una modifica o un annullamento per questo sticker sono già in attesa. Approvali, rifiutali o rimuovili prima.
-  error_pending: Una modifica e un annullamento dello stesso sticker non possono essere in attesa contemporaneamente. Gestisci prima quella in sospeso.
-  error_not_edited: Questo sticker non è stato modificato, quindi non c'è nulla da annullare.
+  pic_back: Immagine che ritorna
+  error_edit_waiting: Una modifica o annullamento è già in attesa per quello sticker. Approva, rifiuta o elimina prima quella.
+  error_pending: Una modifica e un annullamento non possono essere in attesa insieme. Gestisci prima quello esistente.
+  error_not_edited: Quello sticker non è stato modificato, quindi non c'è nulla da annullare.
 key_maker:
   title: Generatore di chiavi
   help: 'Crea chiavi e segreti per le impostazioni del sito in Vercel. Vengono generati qui nel tuo browser e non vengono mai inviati da nessuna parte: copiali in Vercel, poi lascia la pagina e verranno eliminati.'
