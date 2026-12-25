@@ -519,6 +519,24 @@ export function layoutOrder(layout, widgetIds) {
 }
 
 /**
+ * A chart as another save, landing in the same moment as ours, left it: the chart, if it is
+ * not the one we read (`was`: its text from `chartText`), else null. `others`: the dashboard
+ * file as each of those saves left it, oldest first (api/_gist.js).
+ */
+export const chartText = (w) => {
+  const { updatedAt: _at, updatedBy: _by, ...rest } = w || {};
+  return JSON.stringify(rest);
+};
+export function chartMet(id, was, others = []) {
+  let met = null;
+  for (const file of others) {
+    const w = (Array.isArray(file?.widgets) ? file.widgets : []).find((x) => x?.id === id);
+    if (w && chartText(w) !== was) met = w;
+  }
+  return met;
+}
+
+/**
  * Applies an edit to an alliance's stored dashboard (a copy is changed and returned):
  *   { action: 'save-widget', widget } adds it, or replaces the one with the same id;
  *   { action: 'delete-widget', id };  { action: 'move-widget', id, by: -1 | 1 };

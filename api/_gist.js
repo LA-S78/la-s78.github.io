@@ -383,6 +383,10 @@ export async function updateGist(
     const latest = await readGist({ timeoutMs });
 
     const files = { ...latest.files };
+    // Each of our files as the other saves left it, oldest first (for a `change` that must
+    // know what it met: where both changed one value ours stands below, and theirs is not
+    // seen in the merged data)
+    const others = {};
     for (const [name, ours] of Object.entries(out.files)) {
       let data = parse(latest, name);
       for (const version of overwritten) {
@@ -394,6 +398,7 @@ export async function updateGist(
         if (info?.based_on && !(info.files || []).includes(name)) continue;
         const base = info?.based_on || history[history.indexOf(version) + 1];
         if (!base) continue;
+        (others[name] ||= []).push(parse(theirs, name));
         data = mergeJson(parse(await revision(base), name), parse(theirs, name), data);
       }
       // Our own change taken out, so `change` adds it exactly once.
@@ -402,7 +407,7 @@ export async function updateGist(
     from = { ...latest, files };
     fromVersion = latest.history?.[0]?.version;
     const previous = out;
-    out = storeMapForm(await change(from), from);
+    out = storeMapForm(await change(from, { others }), from);
     // Nothing of ours left to change (e.g. it is now refused): the rebuilt data, with what
     // we overwrote put back and our change taken out, must still be saved.
     if (!out?.files) {

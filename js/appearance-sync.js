@@ -95,6 +95,9 @@ function synced(uid) {
 
 function remember(uid, d, at) {
   try {
+    // (the device and the account agree: a theme picked by hand is no longer unsaved.
+    // 2026-12-25: the mark was taken off only after a save, and stayed for good otherwise)
+    localStorage.removeItem('theme-picked');
     localStorage.setItem(SYNCED, JSON.stringify({ u: uid, d, at }));
   } catch {
     // not kept: the next visit compares again
@@ -188,7 +191,7 @@ export async function push({ leaving = false, force = false } = {}) {
   const me = myPass();
   if (!me) return;
   const { s, d } = snapshot();
-  if (!force && synced(me.uid)?.d === d) return;
+  if (!force && synced(me.uid)?.d === d) return void localStorage.removeItem('theme-picked');
   // Failed before with this same look: wait as long as the last failure said
   const retry = session(RETRY);
   if (retry && retry.d === d && Date.now() < retry.next) return;
@@ -213,7 +216,6 @@ export async function push({ leaving = false, force = false } = {}) {
   if (!res.ok) return failed(d, 'failed');
   const data = await res.json().catch(() => ({}));
   remember(me.uid, d, data.at || Date.now());
-  if (snapshot().d === d) localStorage.removeItem(PICKED);
   session(RETRY, null);
   explain(null);
 }

@@ -3102,8 +3102,12 @@ async function moveDown(site, env = process.env) {
   if (out.busy) {
     for (let i = 0; i < 13; i++) {
       await new Promise((r) => setTimeout(r, 300));
-      const now = await readPost({ env }).catch(() => null);
-      if (now && now.message !== post.message) return { moved: false, post: now };
+      // (asked of the store itself: `readPost` is answered from this server's memory for a
+      // minute, api/_map_session.js MEMO, and never showed another server's move)
+      const now = await store([['MGET', `${lanternPrefix(env)}post`]], { env })
+        .then((r) => JSON.parse(r[0]?.[0] || 'null'))
+        .catch(() => null);
+      if (now?.message && now.message !== post.message) return { moved: false, post: now };
     }
     return { moved: false, post };
   }
