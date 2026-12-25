@@ -95,6 +95,10 @@ function synced(uid) {
 
 function remember(uid, d, at) {
   try {
+    // (the device and the account agree: a theme picked by hand is no longer unsaved.
+    // 2026-12-25: the mark was taken off only after a save, and stayed for good otherwise)
+    // (not one picked since `d` was read: that one is unsaved still)
+    if (snapshot().d === d) localStorage.removeItem('theme-picked');
     localStorage.setItem(SYNCED, JSON.stringify({ u: uid, d, at }));
   } catch {
     // not kept: the next visit compares again
@@ -188,7 +192,7 @@ export async function push({ leaving = false, force = false } = {}) {
   const me = myPass();
   if (!me) return;
   const { s, d } = snapshot();
-  if (!force && synced(me.uid)?.d === d) return;
+  if (!force && synced(me.uid)?.d === d) return void localStorage.removeItem('theme-picked');
   // Failed before with this same look: wait as long as the last failure said
   const retry = session(RETRY);
   if (retry && retry.d === d && Date.now() < retry.next) return;
@@ -263,8 +267,13 @@ export async function pull() {
     remember(me.uid, local.d, saved.at);
     return false;
   }
-  // Changed here since the last sync (and not saved yet): this device's wins
-  if (rec && rec.d !== local.d) {
+  // Changed here since the last sync (and not saved yet): this device's wins. Not when the
+  // only change here is the one a season makes by itself (js/theme-init.js: its theme
+  // switched on or put back) and the account was saved elsewhere since: then the account's
+  // look comes, below (2026-12-24: a device not opened for a while sent its old look over
+  // the account's as soon as a season began, and the palettes made since went with it)
+  const newer = rec && saved.at > (rec.at || 0);
+  if (rec && rec.d !== local.d && !(newer && onlySeason(rec.d, local.s))) {
     await push();
     return false;
   }
@@ -295,6 +304,26 @@ export async function pull() {
     return true;
   }
   return false;
+}
+
+// What a season changes by itself (js/theme-init.js)
+// A theme picked by hand on this device (js/main.js chooseTheme) and not yet saved to the
+// account (2026-12-25: picked while signed out or offline, it read as a season's change
+// and the account's look replaced it)
+const PICKED = 'theme-picked';
+const SEASON_KEYS = ['theme-mode', 'theme-seasonal', 'season-switched', 'site-theme'];
+
+/** Does the device's look differ from the one last synced only in what a season changes? */
+function onlySeason(syncedText, now) {
+  // (not when the theme was picked by hand here and not saved yet: that is this device's)
+  if (localStorage.getItem(PICKED)) return false;
+  let was;
+  try {
+    was = JSON.parse(syncedText) || {};
+  } catch {
+    return false;
+  }
+  return KEYS.every((k) => SEASON_KEYS.includes(k) || (was[k] ?? null) === (now[k] ?? null));
 }
 
 let started = false;

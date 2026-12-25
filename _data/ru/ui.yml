@@ -51,7 +51,7 @@ guides:
 pages:
   home:
     title: Главная
-    subtitle: Сборник выжившего
+    subtitle: Сборник по выживанию
   rules:
     title: Правила
     subtitle: Правила сервера и ротация
@@ -76,10 +76,19 @@ pages:
   rewards:
     title: Награды Капитолия
     subtitle: Награды Капитолия
+  support:
+    title: Поддержать проект
+    subtitle: Поддержать сайт
   '404':
     title: Страница не найдена
-    subtitle: Зона захвачена
+    subtitle: Территория захвачена
   guide_panes:
+    kill_event:
+      title: Kill Event
+      subtitle: Набег на противника в Дуэль Альянсов
+    frozen_era:
+      title: Замороженная эра
+      subtitle: Гайд по выживанию во 2-м сезоне
     heroes:
       title: Герои и Билды
       subtitle: Герои и Билды
@@ -141,6 +150,38 @@ pages:
       title: Королевская схватка
       subtitle: Королевская схватка
 nav_anchors:
+  thief_shop: Магазин Охоты на Вора
+  thief_coins: Львиные Монеты
+  thief_explanation: Охота на Вора
+  t10_calc: Калькулятор T10
+  sanctuary_shop_extra: Дополнительные Бонусы
+  sanctuary_shop_priority: Приоритеты Покупок
+  sanctuary_shop_explanation: Описание
+  sanctuary_tips: Эффективность и ресурсы
+  sanctuary_prereqs: Таблица требований уровня
+  kingdom_objectives: Стратегический Фокус
+  kill_event_targets: Кого атаковать
+  kill_event_home: Как вернуться домой
+  kill_event_travel: Как попасть на сервер врага
+  frozen_era_heroes: Усиления героев
+  frozen_era_war: Война Огненных кристаллов
+  frozen_era_factions: Фракции
+  frozen_era_realm: Снежное царство
+  frozen_era_buildings: Печи и здания
+  frozen_era_resources: Ресурсы эры
+  frozen_era_temperature: Температура
+  duel_day6: 'День 6: Вторжение'
+  duel_day5: 'День 5: Подготовка к войне'
+  duel_day4: 'День 4: Герои'
+  duel_day3: 'День 3: Исследования'
+  duel_day2: 'День 2: Территория'
+  duel_day1: 'День 1: Вороны'
+  duel_overview: Обзор
+  crystal_controls: Управление
+  crystal_late: Метод позднего входа
+  crystal_clusters: Скопления
+  crystal_skills: Навыки
+  crystal_valley: Долина
   server_rules: Правила сервера
   rotation: Ротация
   rewards: Награды
@@ -189,7 +230,7 @@ pwa:
   updating: Расшифровка...
   updated_msg: Приложение обновлено до последней версии.
 identity:
-  account: Ваша учетная запись
+  account: Ваш аккаунт
   sign_in: Войти
   signing_in: Вход…
   sign_in_failed: Ошибка входа, попробуйте еще раз
@@ -199,11 +240,11 @@ identity:
   force_update: Обновить приложение
   force_updating: Обновление…
   dashboard: Панель Альянса
-  steward_tools: Инструменты стюарда
-  user_dashboard: Панель пользователя
-  lantern: Поддерживать огонь Фонаря
+  steward_tools: Инструменты управляющего
+  user_dashboard: Личная панель
+  lantern: Поддерживать огонь в фонаре
   close: Закрыть
-  role_steward: Стюард
+  role_steward: Управляющий
   role_r5: R5
   role_r4: R4
   role_officer: Офицер
@@ -215,15 +256,16 @@ identity:
   access_title: Ваш доступ
   access_view: Просмотр живой карты, расписаний и рейтингов
   access_draft: Создание планов в режиме планировщика
-  access_join: Присоединитесь к Discord-серверу NAP для получения доступа
-  access_ask_leader: Попросите своего R4 или R5 отправить планы в качестве предложений
+  access_join: Присоединиться к Discord-серверу NAP для расширенного доступа
+  access_ask_leader: Попросить R4 или R5 отправить ваши планы в качестве предложений
   access_send: Отправка предложений по карте, рейтингам, черному списку и наградам (5 в день)
-  access_send_unlimited: Отправка предложений без дневного лимита
-  access_approve: Одобрение или отклонение предложений в Discord
-  access_expired: Ваш сеанс истек. Войдите снова, чтобы отправлять предложения.
-  expires_days: 'До истечения сеанса: {n} дней'
-  expires_one: 'До истечения сеанса: 1 день'
-  expires_today: Сеанс истекает сегодня
+  access_send_unlimited: Отправка предложений без ограничений в день
+  access_approve: Утверждение или отклонение предложений в Discord
+  access_expired: Срок действия вашего входа истек. Войдите снова, чтобы отправлять предложения.
+  expires_days: До истечения входа осталось {n} дней
+  expires_one: До истечения входа остался 1 день
+  expires_today: Срок действия входа истекает сегодня
   found_role_id: найдено по ID роли
   found_role_name: найдено по имени роли
   found_nickname: найдено по никнейму
+  found_member_role: найдено по роли участника сервера альянса

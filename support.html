@@ -1,0 +1,27 @@
+---
+layout: default
+page_key: "support"
+permalink: /support.html
+lang: "en"
+strings: [support]
+---
+
+{% comment %}
+  The tip jar (owner, 2026-12-21): a lantern that fills with this month's tips on Ko-fi, up to
+  the tiers' total; a surplus carries into next month. Drawn by js/support.js from
+  /api/proposal?tip_jar=1 (api/_tip_jar.js). Ko-fi is only a link (a new tab): no Ko-fi code
+  runs on this site. The Ko-fi page: kofi_page in _config.yml.
+{% endcomment %}
+<section class="content-pane jar-page">
+  <h2>{{ "support.title" | t }}</h2>
+  <p>{{ "support.intro_costs" | t }}</p>
+  <p class="jar-gift">{{ "support.gift" | t }}</p>
+  <div class="jar-hero" id="tip-jar" data-kofi="{{ site.kofi_page | escape }}">
+    <div class="jar-art" aria-hidden="true"></div>
+    <div class="jar-info">
+      <p class="jar-status" role="status">{{ "support.loading" | t }}</p>
+    </div>
+  </div>
+</section>
+
+<script src="/js/support.js"></script>

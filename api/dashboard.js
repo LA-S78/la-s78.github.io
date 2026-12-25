@@ -41,6 +41,7 @@ import { migrationForAlliance, migrationMap, migrationSteward } from './_migrati
 import { blacklistSteward } from './_blacklist.js';
 import { myAppearance } from './_appearance.js';
 import { isMapSessionRequest, mapSession } from './_map_session.js';
+import { freshSession } from './_session_fresh.js';
 import { isLanternRequest, lanternPage } from './_lantern_page.js';
 import { readPlayerIndex, readSkinMap } from './_stats.js';
 import { readAllianceIds } from './_alliance_ids.js';
@@ -58,6 +59,8 @@ import {
 } from './_google_source.js';
 import {
   applyDashboardEdit,
+  chartMet,
+  chartText,
   countRefresh,
   dashboardFile,
   findAllianceKey,
@@ -69,13 +72,15 @@ import {
   publicKeyRecord,
 } from './_dashboard.js';
 import { inLanguage, say, utcTime } from './_messages.js';
+import { setPart, withUsage } from './_usage.js';
+import { isUsageRequest, usageSteward } from './_usage_steward.js';
 
 const calendarConfig = (gist) => ({
   ...DEFAULT_CALENDAR_CONFIG,
   ...gistJson(gist, 'calendar-state.json', {}),
 });
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -110,13 +115,23 @@ async function respond(req, res) {
       code: 'login',
     });
   }
+  // Its rank and alliance as they are now, checked again once a day (api/_session_fresh.js)
+  session = await freshSession(session);
   const steward = isSteward(session.uid);
   const access = viewerAccess(session, steward);
   // Planning the map together in the Discord Activity (api/_map_session.js): before the Gist
   // is read, as the map checks the session every few seconds
-  if (isMapSessionRequest(req)) return mapSession(req, res, { session, steward });
+  if (isMapSessionRequest(req)) {
+    setPart('board');
+    return mapSession(req, res, { session, steward });
+  }
   // Keep the Lantern Lit (api/_lantern_page.js): WLO's game, also before the Gist is read
-  if (isLanternRequest(req)) return lanternPage(req, res, { session, steward });
+  if (isLanternRequest(req)) {
+    setPart('lantern-page');
+    return lanternPage(req, res, { session, steward });
+  }
+  // The Steward usage card (api/_usage.js): Stewards only, before the Gist is read
+  if (isUsageRequest(req)) return usageSteward(req, res, { steward });
 
   let gist;
   try {
@@ -142,7 +157,10 @@ async function respond(req, res) {
     return res.status(401).json({ error: say('api_dashboard.alliance_changed'), code: 'login' });
   }
   // The alliance's own Season 2 plan (api/_alliance_plans.js): its R4s and R5s only
-  if (isAlliancePlanRequest(req)) return alliancePlan(req, res, { gist, session });
+  if (isAlliancePlanRequest(req)) {
+    setPart('board');
+    return alliancePlan(req, res, { gist, session });
+  }
   const mapState = gistJson(gist, 'map-state.json');
   const alliances = mapState.alliances || {};
 
@@ -264,6 +282,14 @@ async function respond(req, res) {
     return res.status(404).json({ error: say('api_dashboard.no_alliance'), code: 'no_alliance' });
   }
   const asked = byId?.tag || (req.method === 'GET' ? req.query?.alliance : req.body?.alliance);
+  // A Steward's change for an alliance that isn't there any more (renamed or removed since
+  // their page loaded) is refused (review, 2026-12-24: it went to the Steward's own alliance,
+  // or the top-ranked one, instead)
+  if (steward && asked && req.method === 'POST' && !findAllianceKey(alliances, asked)) {
+    return res
+      .status(404)
+      .json({ error: say('api_dashboard.alliance_unknown'), code: 'no_alliance' });
+  }
   const tag =
     (steward && asked && findAllianceKey(alliances, asked)) ||
     findAllianceKey(alliances, session.alliance) ||
@@ -593,10 +619,44 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
     return res.status(400).json({ error: say('api_dashboard.unknown_change') }); // only after a fetch, above
   }
 
+  // A chart being saved, as it stood when this save first read it (see below)
+  let chartWas;
+  // (and the other's chart, once met: kept for every later run of this save. 2026-12-25: a
+  // third save landing as the refusal was written ran it again, the other's save was no
+  // longer among those met, and ours went in over it)
+  let chartOf;
   try {
     const out = await updateGist(
-      (fresh) => {
+      (fresh, { others } = {}) => {
         const stored = readDashboard(gistJson(fresh, file, {}), tag);
+        // Two leaders saving one chart in the same moment (2026-12-25): the one whose save
+        // meets the other's is run again on the two merged, where `updatedAt` is the old one
+        // (and where both changed one value, ours), so the check on that let it through.
+        // The chart as first read is kept; at a second run the other saves are looked at
+        // themselves, and a chart of theirs that isn't the one read is put back and said.
+        if (edit.action === 'save-widget' && edit.widget?.updatedAt) {
+          const at = stored.widgets.findIndex((w) => w.id === edit.widget.id);
+          const met =
+            (chartWas === undefined ? null : chartMet(edit.widget.id, chartWas, others?.[file])) ||
+            chartOf;
+          chartOf = met || undefined;
+          if (met && at >= 0) {
+            const widgets = [...stored.widgets];
+            widgets[at] = met;
+            return {
+              refused: {
+                error: say('api_dashboard.chart_changed', {
+                  name: met.updatedBy || say('api_dashboard.chart_changed_someone'),
+                }),
+                status: 409,
+                code: 'chart_changed',
+              },
+              files: { [file]: { ...stored, widgets } },
+              description: `Dashboard [${tag}]: a chart saved by two at once, the first kept`,
+            };
+          }
+          if (chartWas === undefined) chartWas = chartText(stored.widgets[at]);
+        }
         const result = applyDashboardEdit(stored, edit, { actor: session.name || '' });
         if (result.error) return { refused: result };
         return {
@@ -607,7 +667,12 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
       },
       { gist },
     );
-    if (out.refused) return res.status(out.refused.status).json({ error: out.refused.error });
+    if (out.refused) {
+      return res.status(out.refused.status).json({
+        error: out.refused.error,
+        ...(out.refused.code ? { code: out.refused.code } : {}),
+      });
+    }
     return res.status(200).json({ dashboard: visibleDashboard(out.dashboard, true) });
   } catch (err) {
     console.error('Dashboard not saved:', err);
@@ -733,3 +798,6 @@ async function caravanSuggest(res, { gist, tag, file, session, link }) {
     url: saved?.url || settings.sheetUrl || '',
   });
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

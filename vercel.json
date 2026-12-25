@@ -15,17 +15,15 @@
     {
       "source": "/game-art/:dir/:file",
       "destination": "/api/proposal?game_art=:dir/:file"
+    },
+    {
+      "source": "/lantern-pic/:file",
+      "destination": "/api/proposal?lantern_pic=:file"
     }
   ],
   "headers": [
     {
       "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "dev.la-s78.app"
-        }
-      ],
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -88,6 +86,12 @@
   ],
   "functions": {
     "api/dashboard.js": {
+      "maxDuration": 60
+    },
+    "api/interactions.js": {
+      "maxDuration": 60
+    },
+    "api/proposal.js": {
       "maxDuration": 30
     }
   }

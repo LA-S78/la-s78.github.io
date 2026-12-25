@@ -8,8 +8,9 @@ import { ALLIANCE_COMMANDS_SCHEMA } from './_bot_schema.js'; // one list, shared
 import { checkServerAccess, checkTargetServer, serverChoices } from './_registerbot_checks.js';
 import { isSteward } from './_stewards.js';
 import { inLanguage, say } from './_messages.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -24,6 +25,7 @@ async function respond(req, res) {
     delegatedRoles,
     alert_channel_id,
     alert_role_id,
+    member_role_id,
     officer_channel_id,
     alliance_color,
     server_event_alerts,
@@ -79,9 +81,11 @@ async function respond(req, res) {
           String(r)
             .replace(/[@\[\]]/g, '')
             .trim()
-            .toLowerCase(),
+            .toLowerCase()
+            .slice(0, 40),
         )
         .filter(Boolean)
+        .slice(0, 20)
     : [];
 
   // Validate Operations Alert Channel ID
@@ -103,6 +107,17 @@ async function respond(req, res) {
       });
     }
     cleanRoleId = rawRoleId;
+  }
+
+  // Optional Member Role: its holders in this server sign in as the alliance's members,
+  // when they aren't in the NAP Discord (verify.js). Never @everyone (the server's own ID).
+  let cleanMemberRoleId = null;
+  if (member_role_id) {
+    const raw = String(member_role_id).trim();
+    if (!/^\d{17,20}$/.test(raw) || raw === cleanGuildId) {
+      return res.status(400).json({ error: say('api_register.member_role_format') });
+    }
+    cleanMemberRoleId = raw;
   }
 
   // Officer Ticket Intake Channel: switched off on the form (owner, 2026-11-28; nothing posts
@@ -136,6 +151,7 @@ async function respond(req, res) {
     alertChannelId: cleanChannelId,
     officerChannelId: cleanOfficerChannelId,
     alertRoleId: cleanRoleId,
+    memberRoleId: cleanMemberRoleId,
     delegatedRoles: cleanRoles,
     botToken,
   }).catch((err) => ({
@@ -202,12 +218,15 @@ async function respond(req, res) {
       allianceRecord.delegated_roles = cleanRoles;
       allianceRecord.alert_channel_id = cleanChannelId;
       allianceRecord.alert_role_id = cleanRoleId;
+      allianceRecord.member_role_id = cleanMemberRoleId;
       // Opt-in: reminders of server-wide (Steward) events also go to this alert channel
       allianceRecord.server_event_alerts = server_event_alerts === true;
       if (cleanOfficerChannelId) allianceRecord.officer_channel_id = cleanOfficerChannelId;
       allianceRecord.color = cleanColor;
 
       state.lastUpdated = new Date().toISOString();
+      // (a new colour is a new picture: /map's pictures are kept by this, api/_bot_map.js)
+      state.revision = Date.now().toString(36);
 
       return {
         files: { 'map-state.json': state },
@@ -222,6 +241,7 @@ async function respond(req, res) {
       delegatedRoles: cleanRoles,
       alertChannelId: cleanChannelId,
       alertRoleId: cleanRoleId,
+      memberRoleId: cleanMemberRoleId,
       officerChannelId: cleanOfficerChannelId,
       allianceColor: cleanColor,
       serverName: check.serverName,
@@ -234,3 +254,6 @@ async function respond(req, res) {
     });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

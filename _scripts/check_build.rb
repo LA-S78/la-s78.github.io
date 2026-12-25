@@ -54,13 +54,23 @@ bad_links = Dir.glob("#{SITE}/**/*.html").reject { |p| p.start_with?("#{SITE}/ap
                 .select { |p| File.read(p, invalid: :replace) =~ %r{href="//[a-z_]+\.html} }
 fail!('Pages contain protocol-relative links (empty site.active_lang?)', bad_links) unless bad_links.empty?
 
-# 5. Keep the service-worker precache small (a first visit downloads all of it).
+# 5. Keep what one phone saves small (a first visit downloads it): the shared files and one
+#    language's pages (sw.js installList; the largest language is counted). The list holds all
+#    eight languages, but a phone saves another only when its reader switches to it (owner,
+#    2026-12-20: the offline copy in the reader's language only).
 sw = File.read(File.join(SITE, 'sw.js')) rescue ''
 list_json = sw[/precacheList = (\[.*?\]);/m, 1]
 if list_json
-  kb = JSON.parse(list_json).sum { |e| File.size?(File.join(SITE, e['url'])).to_i } / 1024
-  puts "Service-worker precache: #{kb} KB"
-  fail!("Precache is #{kb} KB (limit #{MAX_PRECACHE_KB} KB). Check _scripts/precache_list.rb.") if kb > MAX_PRECACHE_KB
+  sizes = Hash.new(0)
+  JSON.parse(list_json).each do |e|
+    lang = e['url'][%r{\A/(en|de|es|fr|it|ru|tr|uk)/}, 1] || 'shared'
+    sizes[lang] += File.size?(File.join(SITE, e['url'])).to_i
+  end
+  largest = sizes.reject { |k, _| k == 'shared' }.max_by { |_, v| v } || ['none', 0]
+  kb = (sizes['shared'] + largest[1]) / 1024
+  all_kb = sizes.values.sum / 1024
+  puts "Service-worker precache: #{kb} KB on a phone (shared #{sizes['shared'] / 1024} KB + #{largest[0]} #{largest[1] / 1024} KB); #{all_kb} KB in all languages"
+  fail!("A phone's precache is #{kb} KB (limit #{MAX_PRECACHE_KB} KB). Check _scripts/precache_list.rb.") if kb > MAX_PRECACHE_KB
 else
   fail!('No precache list found in _site/sw.js')
 end
@@ -78,6 +88,29 @@ unless s2_squares == s2_shapes
   fail!('_includes/map-s2.svg is out of date: run node tools/season2-map/draw.mjs',
         (s2_squares - s2_shapes).map { |id| "not drawn: #{id}" } +
         (s2_shapes - s2_squares).map { |id| "not on the list: #{id}" })
+end
+
+# The seasonal fills' stylesheet is only loaded when the visitor's style names one of its
+# fills, from a list in js/theme-init.js: a fill missing from the list would show as nothing.
+fills_in_css = File.read('_css/seasonal-fills/10-fills.css').scan(/\[data-switch-fx="([a-z0-9-]+)"\]/).flatten.uniq.sort
+fills_listed = (File.read('js/theme-init.js')[/const SEASONAL_FILLS = \[(.*?)\];/m, 1] || '').scan(/'([a-z0-9-]+)'/).flatten.sort
+unless fills_in_css == fills_listed
+  fail!('js/theme-init.js SEASONAL_FILLS does not match _css/seasonal-fills/10-fills.css',
+        (fills_in_css - fills_listed).map { |f| "not listed: #{f}" } +
+        (fills_listed - fills_in_css).map { |f| "listed, not in the stylesheet: #{f}" })
+end
+heavy_in_css = File.read('_css/switch-fx-heavy/10-heavy.css').scan(/\[data-switch-fx="([a-z0-9-]+)"\]/).flatten.uniq.sort
+heavy_listed = (File.read('js/theme-init.js')[/const HEAVY_FX = \[(.*?)\];/m, 1] || '').scan(/'([a-z0-9-]+)'/).flatten.sort
+unless heavy_in_css == heavy_listed
+  fail!('js/theme-init.js HEAVY_FX does not match _css/switch-fx-heavy/10-heavy.css',
+        (heavy_in_css - heavy_listed).map { |f| "not listed: #{f}" } +
+        (heavy_listed - heavy_in_css).map { |f| "listed, not in the stylesheet: #{f}" })
+end
+if File.read(File.join(SITE, 'css', 'style.css')).include?('--fill-radar-')
+  fail!('The heavy fills are back in /css/style.css (they belong in _css/switch-fx-heavy/)')
+end
+if File.read(File.join(SITE, 'css', 'style.css')).include?('--fill-presents-img')
+  fail!('The seasonal fills are back in /css/style.css (they belong in _css/seasonal-fills/)')
 end
 
 if @failures.zero?

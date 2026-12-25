@@ -8,6 +8,7 @@ import { withCurrentAlliance } from './_alliance_register.js';
 import { isGistConfigured, readGist, gistJson, updateGist } from './_gist.js';
 import { verifySessionToken, verifyToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { DEFAULT_CALENDAR_CONFIG } from './_cycle_clock.js';
 import { describeRewardPeriod, getRewardPeriod, syncRewardPeriod } from './_reward_period.js';
 import { getAllianceNominationQuota, quotaIfWon } from './_reward_quota.js';
@@ -38,8 +39,9 @@ import {
   sheetCallAllowed,
 } from './_sheet_list.js';
 import { dashboardFile, findAllianceKey, readDashboard } from './_dashboard.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -69,20 +71,36 @@ async function respond(req, res) {
       // its list so a slow tracker never holds it up (owner request, 2026-11-18). The same
       // for everyone and public on the tracker, so Vercel may keep it a few minutes.
       if (req.query?.pictures) {
+        // One address only (2026-12-24, as /api/state?scope=tracker the day before): a
+        // made-up extra (?x=1, ?x=2 …) was a new answer each time, each costing up to 30 of
+        // the day's 1,000 tracker requests
+        if (Object.keys(req.query).some((k) => k !== 'pictures') || req.query.pictures !== '1') {
+          res.setHeader('Cache-Control', 'public, s-maxage=3600');
+          res.setHeader('Location', '/api/nominate?pictures=1');
+          return res.status(307).end();
+        }
         const tags = Object.keys(nominations || {}).slice(0, 30);
         const found = await Promise.all(
           tags.map((tag) => fetchAlliance(tag, { timeoutMs: 3000, use: 'alliance' })),
         );
         const pictures = {};
-        // Current names by player ID, so a renamed player shows their new name
-        const players = {};
+        // Who a listed player is now, worked out here so no player ID leaves the server
+        // (2026-12-23: this answer is public and used to carry every member's ID):
+        // { TAG: { listed name: current name, or null for one who left } }, changes only
+        const now = {};
         tags.forEach((tag, i) => {
           if (!found[i]) return;
           pictures[tag] = memberPictures(found[i], allianceFrame(gist, tag));
-          players[tag] = Object.fromEntries(found[i].members.map((m) => [m.uid, m.name]));
+          const byId = new Map(found[i].members.map((m) => [String(m.uid), m.name]));
+          const changed = {};
+          for (const [name, uid] of Object.entries(nominations[tag]?.ids || {})) {
+            const current = byId.get(String(uid));
+            if (current !== name) changed[name] = current ?? null;
+          }
+          now[tag] = changed;
         });
         res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=600');
-        return res.status(200).json({ pictures, players });
+        return res.status(200).json({ pictures, now });
       }
 
       const lastReset = current ? rewardsData.lastReset || null : period.id;
@@ -91,7 +109,15 @@ async function respond(req, res) {
       }
 
       const body = {
-        nominations,
+        // Without the saved player IDs: this answer is public (2026-12-23). An alliance's
+        // own officers get theirs below, with their signed link
+        nominations: Object.fromEntries(
+          Object.entries(nominations || {}).map(([tag, entry]) => {
+            if (!entry || typeof entry !== 'object') return [tag, entry];
+            const { ids: _ids, ...rest } = entry;
+            return [tag, rest];
+          }),
+        ),
         lastReset,
         mode: view.mode || 'standard',
         period: describeRewardPeriod(period, rewardsData),
@@ -202,6 +228,15 @@ async function respond(req, res) {
         return refuse(409, 'This link is for an earlier week. Run /nominate again for a new one.');
       }
       if (syncRewardPeriod(rewardsData, mapState, period).clearNominations) nominationsStore = {};
+      // The page says which saved list it was opened on (`seen`: its time, null for none).
+      // Another officer's save since then is not silently replaced: the page shows theirs
+      // and asks before saving over it (`replace`). An older page, sending neither, saves.
+      const stored = nominationsStore[tag]?.submittedAt || null;
+      if ('seen' in req.body && !req.body.replace && (req.body.seen || null) !== stored) {
+        return {
+          refused: { status: 409, error: say('api_nominate.list_changed'), code: 'changed' },
+        };
+      }
 
       const players = resolvePlayers(
         typed,
@@ -242,13 +277,17 @@ async function respond(req, res) {
         description: `Nominations updated: [${tag}] at ${new Date().toISOString()}`,
       };
     });
-    if (saved.refused) return res.status(saved.refused.status).json({ error: saved.refused.error });
+    if (saved.refused)
+      return res
+        .status(saved.refused.status)
+        .json({ error: saved.refused.error, code: saved.refused.code });
     const { entry } = saved;
 
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     return res.status(200).json({
       success: true,
       alliance: tag,
+      submittedAt: entry.submittedAt,
       recipients: entry.recipients,
       reserves: entry.reserves,
       unfilled: entry.unfilled,
@@ -269,7 +308,7 @@ async function respond(req, res) {
 async function handleHandout(req, res) {
   const botToken = process.env.DISCORD_BOT_TOKEN;
   const pass = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
-  const session = verifySessionToken(pass, botToken);
+  const session = await freshSession(verifySessionToken(pass, botToken));
   if (!session) {
     return res.status(401).json({ error: say('api_nominate.signed_out'), code: 'login' });
   }
@@ -471,3 +510,6 @@ async function sheetAction(req, res) {
     return res.status(400).json({ error: err.message, code: err.code || undefined });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

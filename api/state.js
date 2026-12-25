@@ -27,6 +27,7 @@ import {
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
 import { SEASONS_FILE, seasonsView } from './_map_seasons.js';
+import { withUsage } from './_usage.js';
 
 /** Is this request from a signed-in Steward? (their pass in the Authorization header) */
 function stewardSession(req) {
@@ -78,7 +79,7 @@ function publicAppearance(saved) {
   };
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -145,7 +146,15 @@ export default async function handler(req, res) {
     };
     // Approved card pictures (api/_alliance_images.js): { TAG: { card, wide } }
     const allianceImages = liveImages(gist, mapState.alliances || {});
-    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...gistJson(gist, 'calendar-state.json', {}) };
+    // (a calendar file that can't be read must not take the map, alliances and stats down
+    // with it: the defaults then, as /api/calendar does)
+    let savedCalendar = {};
+    try {
+      savedCalendar = gistJson(gist, 'calendar-state.json', {});
+    } catch (err) {
+      console.error('State: the calendar file could not be read:', err.message);
+    }
+    const calConfig = { ...DEFAULT_CALENDAR_CONFIG, ...savedCalendar };
     // The round this week belongs to: a new one starts with its Off-Week, on Monday, though
     // it's saved only at Friday's reward period (api/_rotation_schedule.js roundFor)
     const resolvedCycleState = resolveCycleState(
@@ -217,6 +226,14 @@ export default async function handler(req, res) {
       }
 
       case 'tracker': {
+        // One address only (2026-12-23): Vercel keeps the answer under its whole address, so
+        // any made-up extra (?x=1, ?x=2 …) was a new answer, each costing up to 30 of the
+        // day's 1,000 tracker requests. Anything else is sent to the plain address.
+        if (Object.keys(req.query).some((k) => k !== 'scope') || req.query.scope !== 'tracker') {
+          res.setHeader('Cache-Control', 'public, s-maxage=3600');
+          res.setHeader('Location', '/api/state?scope=tracker');
+          return res.status(307).end();
+        }
         const tags = Object.entries(mapState.alliances || {})
           .filter(([, a]) => a && a.is_nap !== false)
           .map(([tag]) => tag)
@@ -354,3 +371,6 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: 'Failed to load state from Gist' });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

@@ -52,6 +52,7 @@
 // board from the last copy. No other endpoint sends that file, and the test site's copy of the
 // live data leaves it out (api/_gist.js NOT_COPIED).
 
+import { countCommands } from './_usage.js';
 import { SEASON2_SQUARE } from './_map_seasons.js';
 import s1Cities from './_cities_data.js';
 import { say } from './_messages.js';
@@ -66,6 +67,7 @@ import {
   changeSettings,
   cleanSettings,
   firstTurn,
+  reopen,
   giveTurn,
   keepPause,
   pauseTurn,
@@ -105,22 +107,98 @@ export function keyPrefix(env = process.env) {
   return 'ms:local:';
 }
 
+// A short memory for a few keys that hardly ever change (owner, 2026-12-17: the free store's
+// 500,000 commands a month were running out in days). Keep the Lantern Lit read them on every
+// stoke, claim and page check: today's rarities, the theme, the Hearth and the game's message. A read of one is answered from this server's memory for up to MEMO_MS;
+// any write to it through store() here forgets it at once, so this server never reads back
+// stale data after its own change. Other servers may for up to MEMO_MS (a theme change or a
+// Hearth level showing a minute late). On Vercel only (or STORE_MEMO=1), so tests that write
+// the store directly read it back as before.
+const MEMO = /^ln:[a-z]+:(rarity|theme|hearth|post|eng-on|access)$/;
+const MEMO_MS = 60 * 1000;
+const MEMO_READS = new Set(['GET', 'HGETALL']);
+const memo = new Map(); // `${command} ${key}` -> { at, value }
+export const memoOn = (env) =>
+  env.STORE_MEMO === '1' || (env.STORE_MEMO !== '0' && Boolean(env.VERCEL));
+/** The keys a command writes (any command but a read; EVAL's are named in its arguments). */
+function writtenKeys([name, ...args]) {
+  const cmd = String(name).toUpperCase();
+  if (
+    MEMO_READS.has(cmd) ||
+    [
+      'HGET',
+      'HMGET',
+      'MGET',
+      'TTL',
+      'PTTL',
+      'EXISTS',
+      'SCAN',
+      'PFCOUNT',
+      'ZSCORE',
+      'ZRANGE',
+      'ZREVRANGE',
+    ].includes(cmd)
+  )
+    return [];
+  if (cmd === 'EVAL' || cmd === 'EVALSHA')
+    return args.slice(2, 2 + (Number(args[1]) || 0)).map(String);
+  if (cmd === 'DEL' || cmd === 'UNLINK') return args.map(String);
+  return [String(args[0])];
+}
+/** Forgets everything remembered (tests). */
+export const forgetMemo = () => memo.clear();
+
 /** Runs store commands in one request; returns their results in order (throws on any error). */
-export async function store(commands, { env = process.env } = {}) {
+export async function store(commands, { env = process.env, now = Date.now() } = {}) {
   const cfg = storeConfig(env);
   if (!cfg) throw Object.assign(new Error('no store'), { code: 'no_store' });
+  const on = memoOn(env);
+  const results = new Array(commands.length);
+  let send = commands.map((c, i) => i);
+  if (on) {
+    // Written here: forgotten, and not answered from memory in this same request
+    const written = new Set(commands.flatMap(writtenKeys).filter((k) => MEMO.test(k)));
+    for (const k of written) for (const r of MEMO_READS) memo.delete(`${r} ${k}`);
+    send = [];
+    commands.forEach((c, i) => {
+      const key = String(c[1]);
+      const hit =
+        MEMO_READS.has(String(c[0]).toUpperCase()) && MEMO.test(key) && !written.has(key)
+          ? memo.get(`${String(c[0]).toUpperCase()} ${key}`)
+          : null;
+      if (hit && now - hit.at < MEMO_MS)
+        results[i] = Array.isArray(hit.value) ? [...hit.value] : hit.value;
+      else send.push(i);
+    });
+    if (!send.length) return results;
+  }
   const res = await fetch(`${cfg.url}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${cfg.token}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commands),
+    body: JSON.stringify(send.map((i) => commands[i])),
     signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`store ${res.status}`);
+  countCommands(send.length); // the Steward usage card (api/_usage.js)
   const out = await res.json();
-  return out.map((r) => {
+  out.forEach((r, j) => {
     if (r && r.error) throw new Error(`store: ${r.error}`);
-    return r ? r.result : null;
+    const i = send[j];
+    results[i] = r ? r.result : null;
+    if (!on) return;
+    const [name, key] = commands[i];
+    const cmd = String(name).toUpperCase();
+    if (
+      MEMO_READS.has(cmd) &&
+      MEMO.test(String(key)) &&
+      !commands.some((c) => writtenKeys(c).includes(String(key)))
+    )
+      memo.set(`${cmd} ${key}`, {
+        at: now,
+        value: Array.isArray(results[i]) ? [...results[i]] : results[i],
+      });
   });
+  return results;
 }
 
 const month = (now = new Date()) => now.toISOString().slice(0, 7);
@@ -174,16 +252,19 @@ export function isMapSessionRequest(req) {
 function boardOf(meta, changes, turn, log, undo = 0) {
   if (!meta) return null;
   const { live: _live, ...rest } = meta; // the page has the live map itself
+  // Who opened it, by name only (2026-12-24: the Discord ID went to every officer's page,
+  // through Ably and into the Gist copy, and nothing read it)
+  const by = rest.by ? { name: rest.by.name } : rest.by;
   // undo: how many changes Undo can take back (a Steward's button)
-  return { ...rest, changes, turn: turn || null, log: log || [], undo };
+  return { ...rest, by, changes, turn: turn || null, log: log || [], undo };
 }
 
 /** Who's here now (heard from in the last 150 seconds), Stewards first, then by name. */
 function hereList(here, now = Date.now()) {
   return Object.entries(here)
     .filter(([, p]) => now - (p.seen || 0) < HERE_FRESH_MS)
-    .map(([uid, p]) => ({
-      uid,
+    .map(([, p]) => ({
+      // (no Discord ID: the page shows the name and the picture)
       name: p.name,
       avatar: p.avatar || '',
       tag: p.tag || '',
@@ -196,10 +277,15 @@ function hereList(here, now = Date.now()) {
  * Saves the turn only if it is still as read (`expect`), with the change and the log entries,
  * in one step: returns the new revision, or -1 when someone else changed the turn meanwhile.
  * KEYS: turn, changes, rev, log, undo list. ARGV: expect, turn, square ('' none), change, log
- * entries (one per line, '' none), ttl, undo entry ('' none).
+ * entries (one per line, '' none), ttl, undo entry ('' none), the square's change as read
+ * ('' none yet; '*' any: 2026-12-23, a pick only lands on the square as it was read, since in
+ * Free pick the turn never changes and two picks of one square both went through).
  */
 const TURN_SCRIPT = `
 if (redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+if ARGV[3] ~= '' and ARGV[8] ~= '*' and (redis.call('HGET', KEYS[2], ARGV[3]) or '') ~= ARGV[8] then
+  return -1
+end
 redis.call('SET', KEYS[1], ARGV[2], 'EX', ARGV[6])
 if ARGV[3] ~= '' then
   redis.call('HSET', KEYS[2], ARGV[3], ARGV[4])
@@ -217,6 +303,15 @@ if ARGV[5] ~= '' then
 end
 local rev = redis.call('INCR', KEYS[3])
 redis.call('EXPIRE', KEYS[3], ARGV[6])
+return rev`;
+
+// Closing: the board's keys go only if its revision is still the one read before its last copy
+// was made. KEYS: rev, board, changes, turn, log, undo, copied. ARGV: rev as read, ttl.
+const END_SCRIPT = `
+if tostring(redis.call('GET', KEYS[1]) or '') ~= ARGV[1] then return -1 end
+redis.call('DEL', KEYS[2], KEYS[3], KEYS[4], KEYS[5], KEYS[6], KEYS[7])
+local rev = redis.call('INCR', KEYS[1])
+redis.call('EXPIRE', KEYS[1], ARGV[2])
 return rev`;
 
 // Undo (Stewards): takes back the newest entry of x: if it's still the one read (UNDO_SCRIPT
@@ -398,7 +493,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
   let changesNow = {};
   const undoEntry = (kind, square, tag, extra = {}) =>
     JSON.stringify({ kind, square, tag, prev: changesNow[square] || null, ...extra });
-  const evalTurn = (expect, next, { square = '', change = '', log = '', undo = '' } = {}) =>
+  const evalTurn = (
+    expect,
+    next,
+    { square = '', change = '', log = '', undo = '', was = '*' } = {},
+  ) =>
     run([
       [
         'EVAL',
@@ -416,6 +515,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         log,
         KEEP,
         undo,
+        was,
       ],
     ]).then((r) => Number(r[0]));
 
@@ -603,6 +703,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
       const turn = firstTurn(cleanSettings(input.settings), order, facts, now);
       const log = fromCopy ? [entry('copy', { n: Object.keys(changes).length })] : [];
       const fields = Object.entries(changes).flatMap(([sq, c]) => [sq, JSON.stringify(c)]);
+      // Two Stewards opening at once: one board (the second wiped the first's early picks)
+      const [opened] = await run([['SET', k.board, JSON.stringify(meta), 'NX', 'EX', KEEP]]);
+      if (!opened) {
+        return res.status(409).json({ error: say('map_session.board_already'), code: 'already' });
+      }
       const r = await run([
         ['DEL', k.changes, k.log, k.undo],
         ['SET', k.board, JSON.stringify(meta)],
@@ -622,16 +727,32 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     }
 
     // Everything else works on the open board: its opening, changes and turn, read together
-    const [metaRaw, changesRaw, turnNow] = await run([
+    // A pick first takes its alliance's mark, in the same command as the read: with a cap in
+    // Free pick, one pick at a time for an alliance (2026-12-24: two of its officers picking
+    // different squares at the same moment were each within the cap as read, and both
+    // landed, one over it). Taken before the read and let go once the pick is saved, so the
+    // next pick reads this one (2026-12-25: it was taken after the read and kept 1.5 s, which
+    // refused the same officer's next pick).
+    const picking = action === 'map-session-pick' ? `${k.turn}:picking:${me.tag}` : '';
+    const read = await run([
+      ...(picking ? [['SET', picking, '1', 'NX', 'PX', '5000']] : []),
       ['GET', k.board],
       ['HGETALL', k.changes],
       ['GET', k.turn],
     ]);
+    const gotPick = picking ? read.shift() : null;
+    const [metaRaw, changesRaw, turnNow] = read;
+    const letGo = () => (gotPick === 'OK' ? run([['DEL', picking]]).catch(() => {}) : null);
     turnRaw = turnNow;
     const meta = parse(metaRaw);
     if (!meta) return res.status(404).json({ error: say('map_session.board_none'), code: 'none' });
     const changes = hashOf(changesRaw);
     changesNow = changes;
+    /** A square's change exactly as stored ('' none): what a pick must still find there. */
+    const rawChange = (square) => {
+      const at = Array.isArray(changesRaw) ? changesRaw.indexOf(square) : -1;
+      return at >= 0 && at % 2 === 0 ? String(changesRaw[at + 1] ?? '') : '';
+    };
     const state =
       parse(turnRaw) || firstTurn({}, meta.order, boardFacts(meta.season, meta.live, changes), now);
     const order = meta.order || [];
@@ -647,6 +768,13 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     };
 
     if (action === 'map-session-pick') {
+      try {
+        return await pickNow();
+      } finally {
+        await letGo(); // (a pick that failed lets go too)
+      }
+    }
+    async function pickNow() {
       const square = String(input.square || '');
       if (!validSquare(meta.season, square)) {
         return res.status(400).json({ error: say('map_session.bad') });
@@ -668,6 +796,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
           code: problem,
         });
       }
+      // Free pick with a cap: another pick of this alliance is under way (see `picking`).
+      // It is told the board changed, and reads it again.
+      if (state.mode === 'free' && state.max && gotPick !== 'OK') {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
       const change = { to: me.tag, by: session.name, at: now };
       const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
       const next = afterPick(state, me.tag, order, after, now);
@@ -676,6 +809,7 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         change: JSON.stringify(change),
         log: entry('pick', { tag: me.tag, square }),
         undo: undoEntry('pick', square, me.tag, { before: state, after: turnKey(next) }),
+        was: rawChange(square),
       });
     }
 
@@ -688,6 +822,19 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
         return res.status(400).json({ error: say('map_session.bad') });
       }
       const change = { to, by: session.name, at: now };
+      // A finished board with room again: picking goes on (the turn changes with the square)
+      if (state.done) {
+        const after = boardFacts(meta.season, meta.live, { ...changes, [square]: change });
+        const next = reopen(state, order, after, now);
+        if (next !== state && !next.done) {
+          return saveTurn(next, {
+            square,
+            change: JSON.stringify(change),
+            log: entry('set', { tag: to, square }),
+            undo: undoEntry('set', square, to),
+          });
+        }
+      }
       const r = await run([
         ['HSET', k.changes, square, JSON.stringify(change)],
         ['LPUSH', k.log, entry('set', { tag: to, square })],
@@ -702,7 +849,11 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     }
 
     if (action === 'map-session-settings') {
-      const next = keepPause(state, changeSettings(state, input.settings, order, facts, now), now);
+      const next = keepPause(
+        state,
+        reopen(changeSettings(state, input.settings, order, facts, now), order, facts, now),
+        now,
+      );
       return saveTurn(next, { log: entry('settings', { mode: next.mode }) });
     }
 
@@ -780,23 +931,46 @@ async function boardRequest(req, res, { session, steward, deps, track }) {
     if (action === 'map-session-end') {
       // Closed: its last copy goes to the Gist first (a Steward can open a new board from it);
       // if that fails the board stays open, so nothing is lost
-      const copy = await readAll();
-      if (copy) {
-        copy.closed = { by: session.name, at: now };
-        try {
-          await saveCopy(id, copy);
-        } catch (err) {
-          console.error('Planning board copy:', err.message);
-          return res
-            .status(503)
-            .json({ error: say('map_session.board_copy_failed'), code: 'copy_failed' });
+      // …and closed only if nothing changed while the copy was being saved (2026-12-23: a
+      // pick made in those seconds was answered "done" and was in neither the copy nor the
+      // store). Otherwise the copy is made again, three times at most.
+      let closedRev = null;
+      for (let round = 0; round < 3 && closedRev === null; round++) {
+        const [revNow] = await run([['GET', k.rev]]);
+        const copy = await readAll();
+        if (copy) {
+          copy.closed = { by: session.name, at: now };
+          try {
+            await saveCopy(id, copy);
+          } catch (err) {
+            console.error('Planning board copy:', err.message);
+            return res
+              .status(503)
+              .json({ error: say('map_session.board_copy_failed'), code: 'copy_failed' });
+          }
         }
+        const [done] = await run([
+          [
+            'EVAL',
+            END_SCRIPT,
+            7,
+            k.rev,
+            k.board,
+            k.changes,
+            k.turn,
+            k.log,
+            k.undo,
+            k.copied,
+            String(revNow ?? ''),
+            KEEP,
+          ],
+        ]);
+        if (Number(done) >= 0) closedRev = Number(done);
       }
-      const r = await run([
-        ['DEL', k.board, k.changes, k.turn, k.log, k.undo, k.copied],
-        ['INCR', k.rev],
-        ['EXPIRE', k.rev, KEEP],
-      ]);
+      if (closedRev === null) {
+        return res.status(409).json({ error: say('map_session.changed'), code: 'changed' });
+      }
+      const r = [null, closedRev];
       return res.status(200).json({ rev: Number(r[1]), board: null });
     }
 

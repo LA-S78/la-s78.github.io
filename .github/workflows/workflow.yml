@@ -98,6 +98,10 @@ jobs:
 
       # --- BUILD ---
       # Same script you run locally: bundle exec ruby _scripts/build.rb --serve
+      # sharp (for the Lantern picture prep inside the build) lives in node_modules.
+      - name: Installing Node packages
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Building site
         env:
           JEKYLL_ENV: ${{ github.ref == 'refs/heads/main' && 'production' || 'development' }}
@@ -113,9 +117,7 @@ jobs:
       # but never blocks a build or deploy.
       - name: Checking code formatting
         continue-on-error: true
-        run: |
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm run format:check
+        run: npm run format:check
 
       # Hidden files (names starting with a dot) are left out of the bundle below (GitHub's
       # default, which keeps things like .env or .vercel secrets out of it). Jekyll doesn't

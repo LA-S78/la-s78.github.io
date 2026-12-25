@@ -11,6 +11,7 @@
 // Pictures are kept in a private Vercel Blob store and only ever served through here; the
 // list of what is pending and live is in the Gist (alliance-images.json).
 import { currentSession } from './_alliance_register.js';
+import { freshSession } from './_session_fresh.js';
 import { sendMessage } from './_discord_send.js';
 import crypto from 'crypto';
 import { put, get, copy, del } from './_blob.js';
@@ -448,6 +449,7 @@ export function sweep(images, alliances, now = Date.now()) {
 // ---------------------------------------------------------------------------------------
 
 function sessionOf(req) {
+  // (callers that act on its rank or alliance pass it through freshSession)
   const auth = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
   return verifySessionToken(auth, process.env.DISCORD_BOT_TOKEN);
 }
@@ -475,7 +477,7 @@ export async function handleImageRequest(req) {
     return reply(503, { error: say('api_alliance_images.not_set_up') });
   }
   // The member's alliance as it is now (its ID in the register; plan step 1)
-  const session = await currentSession(sessionOf(req));
+  const session = await currentSession(await freshSession(sessionOf(req)));
   if (!session) return loginNeeded();
   const body = req.body || {};
   if (body.type === 'alliance_image') return submit(session, body);

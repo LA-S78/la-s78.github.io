@@ -5,23 +5,94 @@
 // XP and album (the cooldown is shared by everyone).
 //
 // - The beacon is checked every 30 seconds while the page is in view (not while it's hidden),
-//   and after every stoke or claim. Between checks the oil burns down here, from the server's
-//   numbers, so the bar moves without asking.
+//   and after every stoke or claim; with Ably, every stoke, sticker falling and claim (here or
+//   in Discord) is told at once too, so a waiting sticker shows as soon as Discord's. Between
+//   checks the oil burns down here, from the server's numbers, so the bar moves without asking.
 // - Tap the brazier or Stoke to stoke; a waiting sticker shows over the brazier, tap it to
 //   claim. What happened shows under the button (and is read out by screen readers).
-// - The album: the open field journal, officers on the first page, members on the second,
+// - The album: the open field journal, sorted by rank (officers on the first page, members on
+//   the second) or by rarity (rarest first, step R3; the choice is remembered on this device),
 //   with silhouettes for the stickers not found yet; tap a sticker to see it larger.
+// - The profile card (step R3): the banner, the player's Discord picture (kept by the sign-in),
+//   name, title, level and XP, stokes, relights, stickers, Shiny and place in WLO by XP (the
+//   place is asked for on the first look and after the player's own stokes and claims only).
 // - Embers rise over the brazier, more as it burns brighter; none for people who ask their
 //   device for less motion.
+// - Coins (steps S3, S4a): the player's coins and booster on the profile card; the shop (the
+//   Hearth's shared upgrades and the Ember Market's boosters, as Discord's 🛒) under it; a
+//   spare copy of its kind (never the last plain copy or the last Shiny) can be rerolled from
+//   the sticker's own view, or burned there for coins (press twice); a sticker with alt art
+//   can have it unlocked there (spares and coins, press twice) and shown in the album.
+// - Spark rounds (step S4b): when one runs (started by a stoke here or in Discord), five
+//   lanterns appear over the brazier and sparks rise towards them, drawn here from the round's
+//   seed (js/lantern-sparks.js), smoothly; press a lantern (or 1–5) as a spark reaches it.
+//   Catches show at once through Ably (the server sends each one; js/ably.js is only loaded
+//   then); without it the page asks every 2 s while a round runs. At the end the player is
+//   told what they caught.
+// - In the background: for 10 minutes after the tab is hidden, an event or a round starting
+//   flashes the tab's title (and shows a notification, for players who turned "Alert me" on).
+
+import { COLS, ROWS, STEP_MS, sparks as roundSparks } from './lantern-sparks.js';
 
 const API = '/api/dashboard';
+// How often the page asks the server: every 30 seconds without the live news, every 5 minutes
+// with it (the news brings stokes, drops and rounds as they happen: the check only catches
+// anything missed). After 30 minutes with no touch, key or mouse it stops asking until the
+// player is back (owner, 2026-12-17: the free store's monthly commands)
+// The Test panel's buttons on the live site (api/_lantern.js LIVE_TESTS)
+const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
 const CHECK_MS = 30 * 1000;
+const CHECK_LIVE_MS = 5 * 60 * 1000;
+const IDLE_MS = 30 * 60 * 1000;
 const t = (key, vars) => window.t(`lantern.${key}`, vars);
 const tn = (key, n, vars) => window.tn(`lantern.${key}`, n, vars);
 const $ = (id) => document.getElementById(id);
+// The line to the Support page: in the Discord Activity (its pages come through
+// *.discordsays.com) to the site itself, so it opens in the browser (js/activity-frame.js)
+if (/\.discordsays\.com$/.test(location.hostname) && $('ln-support-link'))
+  $('ln-support-link').href = $('ln-support-link').dataset.siteHref;
 const esc = (s) => window.escapeHtml?.(s) ?? String(s ?? '');
 const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
+const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
+const SORT_KEY = 'lantern-sort';
+const TAB_KEY = 'lantern-tab';
+// The tabs under the game (owner, 2026-12-18), in order; the album first
+const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
+// Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
+// scene behind the brazier (_css/portal/77-lantern.css). The server says which is on.
+const THEMES = ['classic', 'christmas', 'newyear'];
+// Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
+// colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
+// Black burns over a colour (2026-12-22): the looks named <colour>-black
+const COLOUR_IDS = ['red', 'blue', 'green', 'violet', 'pink', 'teal', 'copper', 'ice', 'white'];
+const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
+const isDark = (look) => String(look || '').endsWith('-black');
+const brazierSrc = (theme, st, flame = '') =>
+  `/images/lantern/${FLAME_IDS.includes(flame) ? `flames/${flame}/` : ''}${theme !== 'classic' ? `${theme}/` : ''}brazier-${st}.webp`;
+// The embers' colours (bright, middle, dying) for each flame
+const EMBERS = {
+  '': ['#fde68a', '#fb923c', '#b45309'],
+  red: ['#fee2e2', '#f87171', '#b91c1c'],
+  blue: ['#e0f2fe', '#38bdf8', '#0369a1'],
+  green: ['#dcfce7', '#4ade80', '#15803d'],
+  violet: ['#f3e8ff', '#c084fc', '#7e22ce'],
+  pink: ['#fce7f3', '#f472b6', '#be185d'],
+  teal: ['#ccfbf1', '#2dd4bf', '#0f766e'],
+  copper: ['#ffe4d6', '#f4622a', '#9a3412'],
+  ice: ['#ecfeff', '#a5f3fc', '#22a3b8'],
+  white: ['#ffffff', '#e5e7eb', '#9ca3af'],
+  // Black: white sparks over dark smoke (smoke() below)
+  black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
+};
+// A look's embers: its colour's, or under black the colour's sparks dying to smoke's black
+const embersOf = (look) => {
+  if (!isDark(look)) return EMBERS[look || ''] || EMBERS[''];
+  const c = EMBERS[look === 'gold-black' ? '' : look.slice(0, -6)];
+  // (the colour's middle and deep shades: its palest is nearly white, and read as white
+  // sparks against the black flame)
+  return c && look !== 'white-black' ? [c[1], c[2], EMBERS.black[2]] : EMBERS.black;
+};
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const state = {
@@ -31,6 +102,16 @@ const state = {
   busy: false,
   timer: 0,
   failed: 0,
+  input: Date.now(), // the player's last touch, key or mouse move
+  paused: false, // checks stopped while nobody's there
+  place: null, // the player's place in WLO ({ place, of }), from the last answer that had it
+  sort: 'type',
+  dupes: false, // the album shows only stickers with a spare copy (not kept: a filter left on
+  // would hide most of the album next time)
+  tab: 'album',
+  // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
+  // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
+  round: null,
 };
 
 function stored(key) {
@@ -42,17 +123,28 @@ function stored(key) {
   }
 }
 
-async function api(method, body) {
+async function api(method, body, { place = false, what = '1' } = {}) {
   const init = {
     method,
     headers: { Authorization: `Bearer ${stored('auth-session')}` },
     cache: 'no-store',
   };
-  let url = `${API}?lantern=1`;
+  // `via`: the Activity or the website, for the engagement tracker (api/_lantern_engage.js)
+  const via = document.documentElement.classList.contains('in-discord') ? 'activity' : 'web';
+  let url = `${API}?lantern=${what}${place ? '&place=1' : ''}&via=${via}`;
   if (method === 'POST') {
     url = API;
     init.headers['Content-Type'] = 'application/json';
-    init.body = JSON.stringify(body);
+    // Their Discord picture with what others see in the live feed (stokes, claims, help with an
+    // event; the server passes on only their own)
+    const shown = /^lantern-(stoke|claim|shield|search|chip|dry|kindling)$/.test(
+      body?.action || '',
+    );
+    init.body = JSON.stringify({
+      ...body,
+      via,
+      ...(shown ? { avatar: avatar(), tab: FEED_TAB } : {}),
+    });
   }
   const res = await fetch(url, init);
   const json = await res.json().catch(() => ({}));
@@ -91,7 +183,11 @@ function length(ms) {
 const fuelNow = () => {
   const b = state.data?.beacon;
   if (!b) return 0;
-  return Math.max(0, b.fuel - (Date.now() - state.got) * b.burn);
+  const at = Date.now();
+  // A gale's or a thief's extra drain, until it stops (its server time, on this clock)
+  const drainTo = Math.min(at, (b.drainUntil || 0) - (state.skew || 0));
+  const extra = b.drain ? Math.max(0, drainTo - state.got) * b.drain : 0;
+  return Math.max(0, b.fuel - (at - state.got) * b.burn - extra);
 };
 const stateOf = (fuel) =>
   fuel <= 0
@@ -119,7 +215,15 @@ function tick() {
     img.classList.toggle('is-on', on);
   });
   $('ln-state').textContent = t(`state_${now}`);
-  $('ln-bonus').hidden = now !== 'roaring';
+  // The drop chance now (owner, 2026-12-19: the percentage, as in Discord), while it burns
+  const chance = b.dropChances?.[now];
+  $('ln-bonus').hidden = !chance;
+  if (chance) {
+    $('ln-bonus-text').textContent = t('drop_pct', {
+      n: Math.round((chance + favourNow()) * 1000) / 10,
+    });
+  }
+  drawNext(b, fuel);
   $('ln-oil').textContent = t('oil', { n });
   const fill = $('ln-fill');
   fill.style.width = `${Math.min(100, fuel)}%`;
@@ -147,7 +251,10 @@ function tick() {
     : twice
       ? t('stoke_others')
       : lit
-        ? t('stoke_now', { n: b.stokeFuel })
+        ? // Damp wood: half the oil
+          t('stoke_now', {
+            n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
+          })
         : t('relight_now', { n: b.relightFuel });
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
@@ -161,22 +268,53 @@ function tick() {
 /** Everything else, after each answer from the server. */
 function draw() {
   const d = state.data;
+  // The player's level
+  const me = d.me;
+  $('ln-me-level').textContent = String(me.level);
+  $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
+  $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
+  drawProfile();
+  drawShop();
+  drawAlbum();
+  $('ln-test').hidden = !d.test;
+  // On the live site (Steward tools turned on) only rounds, events and wipes
+  for (const b of $('ln-test').querySelectorAll('[data-test]'))
+    b.hidden = d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test);
+  drawTabs();
+  drawFire();
+}
+
+/**
+ * What the beacon's news changes: the fire's facts, the figures around it, a waiting sticker,
+ * the event and the flame's colour. The live news draws only this (2026-12-23: every stoke
+ * anywhere rebuilt the album and the shop too, on every open page, taking the keyboard's
+ * place with them); the page's own answers draw everything (draw).
+ */
+function drawFire() {
+  const d = state.data;
   const b = d.beacon;
   $('ln-ribbon').textContent = t('ribbon', {
     tag: d.set.alliance,
     set: d.set.name,
     level: b.level,
   });
-  // At the top level (30) there's no next one
-  $('ln-next').textContent =
-    b.nextAt == null ? t('fact_next_top') : tn('fact_next_value', b.nextAt - b.stokes);
+  $('ln-best').textContent = t('fact_best_value', { level: b.best || 1 });
   $('ln-last').textContent = b.last
     ? t('fact_last_value', { name: b.last.name, when: relative(b.last.at) })
     : '—';
-  $('ln-hint').textContent = t('hint_shared', {
-    every: length(b.cooldown),
-    chance: Math.round(b.dropChance * 1000) / 10,
-  });
+  const pct = (x) => Math.round(x * 1000) / 10;
+  const rewardAt = d.me?.rewardAt > serverNow() ? d.me.rewardAt : 0;
+  $('ln-hint').textContent = [
+    t('hint_oil', {
+      every: length(b.rewardEvery),
+      chance: pct(b.dropChance ? b.dropChance + favourNow() : 0),
+      shiny: pct(b.shinyChance + luckyNow()),
+    }),
+    rewardAt ? t('hint_reward_wait', { when: relative(rewardAt) }) : '',
+  ]
+    .filter(Boolean)
+    .join(' · ');
+  drawCrowd();
   // A waiting sticker
   const drop = $('ln-drop');
   const had = !drop.hidden;
@@ -189,13 +327,16 @@ function draw() {
     });
     if (!had) announce(t('drop_announce'));
   }
-  // The player's level
-  const me = d.me;
-  $('ln-me-level').textContent = String(me.level);
-  $('ln-me-xp').textContent = t('my_xp', { into: me.into, need: me.need, next: me.level + 1 });
-  $('ln-xp-fill').style.width = `${Math.round((me.into / me.need) * 100)}%`;
-  drawAlbum();
-  $('ln-test').hidden = !d.test;
+  // The event's buttons are made again: the keyboard's place among them is kept
+  const at = document.activeElement?.closest?.('#ln-event-acts [data-ev]');
+  drawEvent();
+  if (at && !at.isConnected) {
+    const again = [...document.querySelectorAll('#ln-event-acts [data-ev]')].find(
+      (x) => x.dataset.ev === at.dataset.ev && x.dataset.spot === at.dataset.spot,
+    );
+    if (again && !again.disabled) again.focus({ preventScroll: true });
+  }
+  drawTheme();
   tick();
 }
 
@@ -206,12 +347,60 @@ const crown =
 const shield =
   '<svg class="ln-shape" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6 88 20v28c0 24-17 38-38 46C29 86 12 72 12 48V20z" fill="currentColor"/></svg>';
 
+/** The rarities on a page, as "Relic – Rare" (rarest first), or one name. */
+function rarityRange(list) {
+  if (!list.length) return '';
+  const first = rarityName(list[0].rarity);
+  const last = rarityName(list[list.length - 1].rarity);
+  return first === last ? first : t('rarity_range', { from: first, to: last });
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
-  const list = [...d.stickers].sort((a, b) => RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity]);
-  const officers = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
-  const members = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
+  const byRarity = (a, b) =>
+    RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
+    (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
+    a.name.localeCompare(b.name);
+  const byType = (a, b) =>
+    (TYPE_ORDER[a.rank] ?? 9) - (TYPE_ORDER[b.rank] ?? 9) ||
+    RANK_ORDER[a.rarity] - RANK_ORDER[b.rarity] ||
+    a.name.localeCompare(b.name);
+  // Only a spare of its kind counts (as reroll and burn): never the last plain or last Shiny copy
+  const spareOf = (s) => {
+    const got = mine[s.id];
+    const shinies = got?.shiny || 0;
+    return !!got && (got.n - shinies >= 2 || shinies >= 2);
+  };
+  const shown = (s) => !state.dupes || spareOf(s);
+  const spareCount = d.stickers.filter(spareOf).length;
+  $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
+  $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
+  $('ln-dupes-none').hidden = !state.dupes || spareCount > 0;
+  // Guests (players from other alliances) have their own book below, never on these pages
+  const own = d.stickers.filter((s) => !s.guest && shown(s));
+  let pageOne;
+  let pageTwo;
+  if (state.sort === 'rarity') {
+    // Rarest first, the book split in half
+    const list = [...own].sort(byRarity);
+    const half = Math.ceil(list.length / 2);
+    pageOne = list.slice(0, half);
+    pageTwo = list.slice(half);
+    $('ln-page-1').textContent = t('page_rarity', { n: 'I', rarities: rarityRange(pageOne) });
+    $('ln-page-2').textContent = t('page_rarity', { n: 'II', rarities: rarityRange(pageTwo) });
+  } else {
+    // Officers (R5, R4) on the first page, members on the second, by rank then rarity
+    const list = [...own].sort(byType);
+    pageOne = list.filter((s) => s.rank === 'R5' || s.rank === 'R4');
+    pageTwo = list.filter((s) => s.rank !== 'R5' && s.rank !== 'R4');
+    $('ln-page-1').textContent = t('page_one');
+    $('ln-page-2').textContent = t('page_two');
+  }
+  for (const btn of document.querySelectorAll('.ln-sort-btn')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.sort === state.sort));
+  }
+  const list = d.stickers;
   const have = list.filter((s) => mine[s.id]).length;
   const shiny = list.filter((s) => mine[s.id]?.shiny).length;
   $('ln-journal-title').textContent = t('journal_title', { tag: d.set.alliance, set: d.set.name });
@@ -219,9 +408,14 @@ function drawAlbum() {
   $('ln-tag-1').textContent = `[${d.set.alliance}]`;
   const slot = (s) => {
     const got = mine[s.id];
-    const pic = s.image
-      ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="" loading="lazy" decoding="async">`
-      : shield;
+    // Not found yet: the sticker's outline only, drawn as a mask (owner, 2026-12-16: on phones,
+    // a long press on a darkened picture offered the picture itself, and its name)
+    const src = `/images/lantern/stickers/${encodeURIComponent(s.id)}.webp`;
+    const pic = !s.image
+      ? shield
+      : got
+        ? `<img src="${altShown(s, got) ? altSrc(s) : src}" alt="" loading="lazy" decoding="async">`
+        : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
     const name = got ? esc(s.name) : t('missing');
     const label = got
       ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
@@ -235,51 +429,1738 @@ function drawAlbum() {
       </button>
     </li>`;
   };
-  $('ln-grid-1').innerHTML = officers.map(slot).join('');
-  $('ln-grid-2').innerHTML = members.map(slot).join('');
+  $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
+  $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
+  // Filtered: a page with nothing on it is left out (and the book, if both are empty)
+  $('ln-grid-1').closest('.ln-page').hidden = state.dupes && !pageOne.length;
+  $('ln-grid-2').closest('.ln-page').hidden = state.dupes && !pageTwo.length;
+  document.querySelector('.ln-cover').hidden = state.dupes && !pageOne.length && !pageTwo.length;
+  // Each guest alliance: a loose leaf of its own, in the chosen order
+  // (guest alliances in tag order, then the guests from other servers, Heroes, then Odds & ends)
+  const LAST = { afar: 1, heroes: 2, extras: 3 };
+  const tags = [...new Set(d.stickers.filter((s) => s.guest && shown(s)).map((s) => s.guest))].sort(
+    (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
+  );
+  const guests = $('ln-guests');
+  guests.hidden = !tags.length;
+  guests.innerHTML = tags
+    .map((tag) => {
+      const set = d.stickers
+        .filter((s) => s.guest === tag && shown(s))
+        .sort(state.sort === 'rarity' ? byRarity : byType);
+      const held = set.filter((s) => mine[s.id]).length;
+      const afar = tag === 'afar';
+      const extras = tag === 'extras';
+      const heroes = tag === 'heroes';
+      const title = heroes
+        ? t('heroes_title')
+        : extras
+          ? t('extras_title')
+          : afar
+            ? t('guests_afar_title')
+            : t('guests_title', { tag });
+      const note = heroes
+        ? t('heroes_note')
+        : extras
+          ? t('extras_note')
+          : afar
+            ? t('guests_afar_note')
+            : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}" aria-label="${esc(title)}">
+        <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
+        <p class="ln-guest-note">${esc(note)}</p>
+        <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
+      </section>`;
+    })
+    .join('');
+  drawAchievements();
 }
 
-function inspect(id) {
+/**
+ * The achievements' leaf (api/_lantern_titles.js achievementList): one for each level title,
+ * earned on reaching its level, and the earned titles' while held; never found; named even
+ * before (what to aim for), with its level or what it takes ("12/25 relights"). Not spares, so
+ * left out while only spares are shown.
+ */
+function drawAchievements() {
+  const list = state.data.achievements || [];
+  const box = $('ln-achieve');
+  box.hidden = state.dupes || !list.length;
+  if (box.hidden) {
+    box.innerHTML = '';
+    return;
+  }
+  const held = list.filter((a) => a.owned).length;
+  const title = t('achieve_title');
+  box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
+    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: list.length }))}</span></div>
+    <p class="ln-guest-note">${esc(t('achieve_note_titles'))}</p>
+    <ul class="ln-grid ln-guest-grid">${list
+      .map((a) => {
+        const src = `/images/lantern/achievements/${encodeURIComponent(a.id)}.webp`;
+        // A Shiny one bought: its animated picture, with the Shiny's glow and star
+        const shown =
+          a.shiny && !stillMotion()
+            ? `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`
+            : src;
+        const level = a.earned
+          ? t(`achieve_need_${a.stat}`, { n: a.owned ? a.need : `${a.have}/${a.need}` })
+          : t('achieve_level', { level: a.level });
+        const label = `${a.name}, ${level}${a.owned ? '' : `, ${t('achieve_locked')}`}${a.shiny ? `, ${t('shiny_word')}` : ''}`;
+        // Held, with a Shiny to buy: a button under it (press twice)
+        const buy =
+          a.owned && a.shinyFx && !a.shiny
+            ? `<button type="button" class="btn ln-ach-shiny" data-ach="${esc(a.id)}" data-cost="${esc(a.cost)}" data-label="${esc(t('achieve_shiny_buy', { cost: a.cost }))}"${state.busy ? ' disabled' : ''}>${coinsBtn(t('achieve_shiny_buy', { cost: a.cost }))}</button>`
+            : '';
+        return `<li class="ln-slot${a.owned ? ' is-owned' : ''}${a.shiny ? ' is-shiny' : ''}">
+          <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
+            <span class="ln-art">${
+              a.owned
+                ? `<img src="${shown}" alt="" loading="lazy" decoding="async">${a.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}`
+                : `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+            }</span>
+            <span class="ln-crown-row"></span>
+            <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
+            <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
+          </div>
+          ${buy}
+        </li>`;
+      })
+      .join('')}</ul>
+  </section>`;
+}
+
+/** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
+function avatar() {
+  const url = stored('auth-avatar');
+  return /^https:\/\/cdn\.discordapp\.com\//.test(url) ? url : '';
+}
+
+/** The profile card: who they are, their title, numbers and place in WLO. */
+function drawProfile() {
+  const d = state.data;
+  const me = d.me;
+  const name = me.name || stored('auth-username') || '?';
+  $('ln-me-name').textContent = name;
+  $('ln-me-rank').textContent = me.titleName || '';
+  const img = $('ln-avatar');
+  const url = avatar();
+  if (url && img.getAttribute('src') !== url) {
+    img.onerror = () => {
+      img.hidden = true;
+      $('ln-initial').hidden = false;
+    };
+    img.src = url;
+  }
+  img.hidden = !url;
+  $('ln-initial').hidden = Boolean(url);
+  $('ln-initial').textContent = [...name][0]?.toUpperCase() || '?';
+  const mine = me.stickers || {};
+  const have = d.stickers.filter((s) => mine[s.id]).length;
+  const shiny = d.stickers.filter((s) => mine[s.id]?.shiny).length;
+  $('ln-stat-stokes').textContent = String(me.stokes || 0);
+  $('ln-stat-relights').textContent = String(me.relights || 0);
+  $('ln-stat-stickers').textContent = t('stat_of', { n: have, all: d.stickers.length });
+  $('ln-stat-shiny').textContent = String(shiny);
+  $('ln-purse-text').textContent = tn('coins', me.coins || 0);
+  const boost = me.boost;
+  $('ln-purse-boost').hidden = !boost;
+  if (boost) {
+    $('ln-purse-boost').textContent = t('purse_boost', {
+      mult: num(boost.mult),
+      when: relative(boost.until),
+    });
+  }
+  if (me.place) state.place = me.place;
+  const p = state.place;
+  $('ln-place').hidden = !p;
+  if (p) {
+    $('ln-place-text').textContent = p.place
+      ? t('place', { place: p.place, of: p.of })
+      : t('place_none');
+  }
+}
+
+// --- The shop (steps S3b, S4a) ---
+
+const num = (n) => new Intl.NumberFormat(lang()).format(n);
+const boosterName = (id) => t(`booster_${id}`);
+const upgradeName = (id) => t(`hearth_${id}`);
+const coinsBtn = (text) => `${ic('coins')}<span>${esc(text)}</span>`;
+
+/**
+ * Who's been at the fire lately (owner, 2026-12-23): one of the townsfolk on a scene's floor
+ * for each player who stoked or claimed in the last quarter of an hour, their name over them.
+ * SPOTS: where they stand (across, down: fractions of the scene), the same in both scenes,
+ * taken from each scene's open floor (_art/lantern-scene-masks/); three each side of the
+ * brazier, so the left ones make way for an event's thief or trader (77-lantern.css). A player
+ * keeps their place while they stay; a newcomer takes a free one.
+ */
+const SPOTS = [
+  [0.8, 0.8],
+  [0.2, 0.8],
+  [0.91, 0.86],
+  [0.09, 0.86],
+  [0.71, 0.92],
+  [0.29, 0.92],
+];
+// Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
+const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
+const CROWD_MS = 15 * 60 * 1000;
+const crowdSpots = new Map(); // name → spot
+/**
+ * The townsfolk's names kept off one another: each starts over its own figure's head, and one
+ * that would lie on another's (neighbours stand close, and a child's name starts lower) is
+ * raised just clear of it, the lowest names placed first.
+ */
+function spreadNames() {
+  const layer = $('ln-names');
+  const H = layer?.clientHeight;
+  if (!H) return;
+  const labels = [...layer.children].filter((l) => l.offsetWidth);
+  const W = layer.clientWidth;
+  for (const l of labels) {
+    l.style.bottom = `${l.dataset.bottom}%`;
+    // (and kept inside the scene: a long name by its edge was cut off)
+    const half = l.offsetWidth / 2 + 2;
+    const x = (parseFloat(l.dataset.left) / 100) * W;
+    l.style.left = `${(Math.min(Math.max(x, half), Math.max(W - half, half)) / W) * 100}%`;
+  }
+  const box = (l) => ({ x: l.offsetLeft - l.offsetWidth / 2, w: l.offsetWidth, h: l.offsetHeight });
+  const placed = [];
+  for (const l of labels.sort((p, q) => Number(p.dataset.bottom) - Number(q.dataset.bottom))) {
+    const b = { ...box(l), y: (Number(l.dataset.bottom) / 100) * H };
+    // (y: its bottom edge, up from the stage's floor; raised past each one it would touch)
+    for (let moved = true, n = 0; moved && n < 8; n++) {
+      moved = false;
+      for (const o of placed) {
+        if (
+          b.x < o.x + o.w + 2 &&
+          o.x < b.x + b.w + 2 &&
+          b.y < o.y + o.h + 2 &&
+          o.y < b.y + b.h + 2
+        ) {
+          b.y = o.y + o.h + 2;
+          moved = true;
+        }
+      }
+    }
+    placed.push(b);
+    l.style.bottom = `${(b.y / H) * 100}%`;
+  }
+}
+// Again whenever the scene's size settles or changes: at the first draw the page may still be
+// hidden or its font not yet loaded, so the names' sizes were wrong until the next stoke
+// (owner, 2026-12-23), and on a resize or a turned phone
+if ('ResizeObserver' in window && $('ln-names'))
+  new ResizeObserver(spreadNames).observe($('ln-names'));
+else window.addEventListener('resize', spreadNames);
+document.fonts?.ready.then(spreadNames);
+function drawCrowd() {
+  const box = $('ln-crowd');
+  if (!box) return;
+  const b = state.data.beacon;
+  const now = serverNow();
+  const here = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
+  for (const name of [...crowdSpots.keys()])
+    if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  for (const c of here) {
+    if (crowdSpots.has(c.name)) continue;
+    const free = SPOTS.findIndex((_, i) => ![...crowdSpots.values()].includes(i));
+    if (free >= 0) crowdSpots.set(c.name, free);
+  }
+  const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
+  for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
+  for (const [name, c] of want) {
+    // (the live news doesn't say whose: by name then)
+    const mine = c.mine || name === state.data.me?.name;
+    // Their own: the one they chose shows at once (the others see it from their next stoke)
+    const fig = (mine && state.data.villager?.worn) || c.fig;
+    const was = [...box.children].find((el) => el.dataset.name === name);
+    if (was && Number(was.dataset.fig) === fig) continue;
+    was?.remove();
+    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const el = document.createElement('div');
+    el.className = `ln-villager${mine ? ' is-mine' : ''}`;
+    el.dataset.name = name;
+    el.dataset.fig = String(fig);
+    el.dataset.side = x < 0.5 ? 'l' : 'r';
+    el.style.left = `${x * 100}%`;
+    el.style.bottom = `${(1 - y) * 100}%`;
+    // Nearer ones a little bigger, and in front
+    // (the size of an event's thief or trader: owner, 2026-12-23; neighbours overlap a little)
+    el.style.height = `${33 * (0.82 + 0.9 * (y - 0.7)) * (VILLAGER_H[fig - 1] / 300)}%`;
+    el.style.zIndex = String(Math.round(y * 100));
+    const img = document.createElement('img');
+    img.src = `/images/lantern/villagers/${fig}.webp`;
+    img.alt = '';
+    img.decoding = 'async';
+    el.append(img);
+    box.append(el);
+  }
+  // Their names in a layer of their own, over the brazier (the townsfolk stand behind it,
+  // and it hid part of a name: owner, 2026-12-23)
+  $('ln-names')?.replaceChildren(
+    ...[...box.children].map((el) => {
+      const label = document.createElement('span');
+      label.className = `ln-villager-name${el.classList.contains('is-mine') ? ' is-mine' : ''}`;
+      label.textContent = el.dataset.name;
+      label.dataset.side = el.dataset.side;
+      label.dataset.left = String(parseFloat(el.style.left));
+      label.style.left = el.style.left;
+      label.dataset.bottom = String(parseFloat(el.style.bottom) + parseFloat(el.style.height));
+      label.style.bottom = `${label.dataset.bottom}%`;
+      return label;
+    }),
+  );
+  spreadNames();
+  box.dataset.more = b.crowdMore > 0 ? `+${b.crowdMore}` : '';
+}
+
+/** The Hearth's upgrades with their progress, and the boosters, with what the player can do. */
+function drawShop() {
+  const d = state.data;
+  const shop = d.shop;
+  if (!shop) return;
+  const coins = d.me.coins || 0;
+  for (const el of document.querySelectorAll('.ln-shop-coins')) el.textContent = tn('coins', coins);
+  $('ln-hearth').innerHTML = shop.hearth
+    .map((u) => {
+      const pct = Math.round(u.step * Math.max(1, u.level) * 100);
+      const top = !u.need;
+      const gifts = top
+        ? ''
+        : shop.gifts
+            .map(
+              (n) =>
+                `<button type="button" class="btn ln-give" data-upgrade="${esc(u.id)}" data-amount="${n}"${coins > 0 && !state.busy ? '' : ' disabled'}>${coinsBtn(t('give', { n }))}</button>`,
+            )
+            .join('');
+      return `<li class="ln-upgrade" data-upgrade="${esc(u.id)}">
+        <div class="ln-upgrade-head"><strong>${esc(upgradeName(u.id))}</strong><span class="ln-upgrade-level">${esc(t('hearth_level', { level: u.level, max: shop.max }))}</span></div>
+        <p class="ln-upgrade-effect">${esc(t(`hearth_effect_${u.id}`, { n: pct }))}${u.level ? '' : ` <span class="ln-muted">${esc(t('hearth_from_one'))}</span>`}</p>
+        <div class="ln-upgrade-track" role="progressbar" aria-label="${esc(upgradeName(u.id))}" aria-valuemin="0" aria-valuemax="${top ? 1 : u.need}" aria-valuenow="${top ? 1 : u.into}"><div class="ln-upgrade-fill" style="width:${top ? 100 : Math.round((u.into / u.need) * 100)}%"></div></div>
+        <div class="ln-upgrade-foot"><span>${esc(top ? t('hearth_top') : t('hearth_next', { into: u.into, need: u.need, next: u.level + 1 }))}</span><span class="ln-gifts">${gifts}</span></div>
+      </li>`;
+    })
+    .join('');
+  const boost = d.me.boost;
+  $('ln-boost-on').hidden = !boost;
+  if (boost) {
+    $('ln-boost-on').textContent = t('booster_on', {
+      mult: num(boost.mult),
+      when: relative(boost.until),
+    });
+  }
+  $('ln-market').innerHTML = shop.boosters
+    .map(
+      (b) => `<li class="ln-booster">
+        <div><strong>${esc(boosterName(b.id))}</strong><span class="ln-booster-line">${esc(t('booster_line', { mult: num(b.mult), time: length(b.hours * 3600 * 1000) }))}</span></div>
+        <button type="button" class="btn ln-buy" data-booster="${esc(b.id)}"${!boost && coins >= b.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: b.cost }))}</button>
+      </li>`,
+    )
+    .join('');
+  drawTitles();
+  drawTrader();
+  drawFlames();
+  drawLooks();
+  drawChars();
+}
+
+/** An event's heading: "A gale is blowing!" and so on. */
+const eventTitle = (ev) =>
+  t({ caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] || 'thief_title');
+
+/**
+ * The event (a gale, an oil thief, a caravan or damp wood) while it runs: what to do. Once it
+ * has ended, the box goes and its outcome is told once under the Stoke button (as Discord's
+ * 📜 message, owner 2026-12-20), so finished events don't pile up.
+ */
+function drawEvent() {
+  const box = $('ln-event');
+  const ev = state.data.beacon.event;
+  tellEnded(ev);
+  drawEventArt(ev);
+  box.hidden = !ev?.on;
+  if (!ev?.on) return void ($('ln-event-acts').innerHTML = '');
+  box.dataset.on = String(ev.on);
+  box.dataset.kind = ev.kind;
+  const acts = $('ln-event-acts');
+  const until = relative(ev.until);
+  const btn = (ev2, cls, label) =>
+    `<button type="button" class="btn ${cls} ln-ev-btn" data-ev="${ev2}">${label}</button>`;
+  if (ev.kind === 'caravan') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = [
+      t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
+      ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    acts.innerHTML = btn(
+      'chip',
+      'btn-primary',
+      `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+    );
+  } else if (ev.kind === 'damp') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = ev.mine
+      ? t('damp_mine', { have: ev.have, need: ev.need })
+      : t('damp_text', { have: ev.have, need: ev.need, cost: ev.cost, when: until });
+    acts.innerHTML =
+      (ev.mine
+        ? ''
+        : btn('dry', 'btn-primary', `🪵 ${esc(t('damp_btn'))} (${ev.have}/${ev.need})`)) +
+      btn(
+        'kindling',
+        'btn-secondary',
+        `${icon('kindling', 109, 72)} ${esc(t('kindling_btn', { cost: ev.cost }))}`,
+      );
+  } else if (ev.kind === 'gale') {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = ev.mine
+      ? t('gale_mine', { have: ev.have, need: ev.need })
+      : t('gale_text', { have: ev.have, need: ev.need, when: until });
+    acts.innerHTML = !ev.mine
+      ? `<button type="button" class="btn btn-primary ln-ev-btn" data-ev="shield">🛡️ ${esc(t('gale_btn'))} (${ev.have}/${ev.need})</button>`
+      : '';
+  } else {
+    $('ln-event-title').textContent = eventTitle(ev);
+    $('ln-event-text').textContent = ev.mySearch
+      ? t('thief_mine')
+      : t('thief_text', { n: ev.perMinute, when: until });
+    acts.innerHTML = !ev.mySearch
+      ? Array.from(
+          { length: ev.spots },
+          (_, i) =>
+            `<button type="button" class="btn btn-secondary ln-ev-btn" data-ev="search" data-spot="${i}"${ev.searched.includes(i) ? ' disabled' : ''}><img class="ln-barrel" src="${EVENT_ART}barrel.webp" alt="" width="17" height="24"> ${esc(t('thief_barrel', { n: i + 1 }))}</button>`,
+        ).join('')
+      : '';
+  }
+}
+
+/** How an ended event went, a line each: the outcome, then the stickers helpers found. */
+function eventOutcome(ev) {
+  const names = (ev.names || []).join(', ');
+  const solved = ev.result === 'solved';
+  const line =
+    ev.kind === 'caravan'
+      ? solved
+        ? t('caravan_bought', { oil: ev.oil, names })
+        : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
+      : ev.kind === 'damp'
+        ? ev.kindling
+          ? t('damp_kindled', { name: ev.kindling })
+          : solved
+            ? t('damp_dried', { names })
+            : t('damp_passed')
+        : ev.kind === 'gale'
+          ? solved
+            ? t('gale_calmed', { names })
+            : t('gale_passed')
+          : ev.caught
+            ? t('thief_caught', { name: ev.caught.name, n: ev.caught.stolen })
+            : t('thief_escaped');
+  const gifts = (ev.gifts || []).map((g) => {
+    const s = state.data.stickers.find((x) => x.id === g.sticker);
+    return t(g.mine ? 'event_gift_mine' : 'event_gift', {
+      name: g.name,
+      sticker: s?.name || g.sticker,
+      rarity: rarityName(g.rarity),
+    });
+  });
+  return [`📜 ${line}`, ...gifts];
+}
+
+/**
+ * An ended event's outcome is told once on this device (remembered, so a reload doesn't bring a
+ * notice back that was already shown or closed; owner, 2026-12-20).
+ */
+const TOLD_END_KEY = 'ln-told-end';
+function toldEnd(at) {
+  state.toldEnd = at;
+  try {
+    localStorage.setItem(TOLD_END_KEY, String(at));
+  } catch {
+    // (this page only)
+  }
+}
+
+/** An ended event is told this long after its end to a page that didn't see it run. */
+const ENDED_TELL_MS = 5 * 60 * 1000;
+
+/**
+ * An event has ended: its outcome told once under the Stoke button, with the player's own
+ * sticker's picture if a helper's gift was theirs. Told if this page saw it run or it ended
+ * a moment ago (not an old one on opening the page); a press that ended it tells it itself.
+ */
+function tellEnded(ev) {
+  if (ev?.on) state.evRunning = ev.at;
+  if (!ev || ev.on || state.toldEnd === ev.at || stored(TOLD_END_KEY) === String(ev.at)) return;
+  toldEnd(ev.at);
+  if (state.evRunning !== ev.at && serverNow() - (ev.ended || 0) > ENDED_TELL_MS) return;
+  const g = (ev.gifts || []).find((x) => x.mine);
+  if (g && state.toldGift !== ev.at) markNew(g.sticker);
+  tell(
+    eventOutcome(ev),
+    ev.result === 'solved' ? 'ok' : '',
+    'ln-toast',
+    g ? [{ id: g.sticker }] : [],
+    true,
+  );
+}
+
+const EVENT_ART = '/images/lantern/events/';
+/** A small event picture on a button (the barrel, the coin pouch, the kindling). */
+const icon = (name, w, h) =>
+  `<img class="ln-barrel" src="${EVENT_ART}${name}.webp" alt="" width="${Math.round((w * 24) / h)}" height="24">`;
+
+/**
+ * The event's pictures on the stage: the gale's wind sweeping over the brazier while it blows;
+ * the oil thief peeking out from behind a barrel while he drinks, caught with his paws up after.
+ */
+function drawEventArt(ev) {
+  $('ln-gale').hidden = !(ev?.on && ev.kind === 'gale');
+  $('ln-damp').hidden = !(ev?.on && ev.kind === 'damp');
+  // The caravan's merchant: waiting with the barrel, then rolling it over once it's paid
+  const caravan = $('ln-caravan');
+  const stop =
+    ev?.kind === 'caravan' ? (ev.on ? 'wait' : ev.result === 'solved' ? 'paid' : '') : '';
+  caravan.hidden = !stop;
+  if (stop && caravan.dataset.pose !== stop) {
+    caravan.dataset.pose = stop;
+    caravan.src = `${EVENT_ART}caravan-${stop}.webp`;
+    caravan.height = stop === 'wait' ? 447 : 431;
+  }
+  const thief = $('ln-thief');
+  const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
+  thief.hidden = !pose;
+  if (!pose || thief.dataset.pose === pose) return;
+  thief.dataset.pose = pose;
+  thief.src = `${EVENT_ART}thief-${pose}.webp`;
+  thief.height = pose === 'peek' ? 327 : 382;
+}
+
+/** A shield against the gale, a barrel searched, coins for the caravan, the damp wood dried. */
+async function helpEvent(btn) {
+  if (state.busy) return;
+  state.busy = true;
+  btn.disabled = true;
+  let done = false;
+  try {
+    const kind = btn.dataset.ev;
+    const { ok, json } = await api(
+      'POST',
+      kind === 'search'
+        ? { action: 'lantern-search', spot: Number(btn.dataset.spot) }
+        : { action: `lantern-${kind}` },
+    );
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    done = true;
+    const r = json.result || {};
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
+    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
+    if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
+    if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
+    // (as the outcome itself when this press ended it: it takes the outcome's place, not a
+    // place beside it)
+    tell(
+      json.notice,
+      r.result === 'poor' ? 'bad' : good ? 'ok' : '',
+      'ln-toast',
+      [r.gift?.mine && { id: r.gift.sticker }],
+      !state.data.beacon.event?.on,
+    );
+    if (r.gift?.mine) markNew(r.gift.sticker);
+  } catch {
+    // (the connection dropped: said, not left silent)
+    say([t('failed')], 'bad');
+  } finally {
+    state.busy = false;
+    // Nothing came of it: the button is given back (it stayed greyed until the next redraw)
+    if (!done && state.data) drawEvent();
+    tick();
+    freeButtons();
+  }
+}
+
+/** The Hearth's Lucky Embers: added to a drop's Shiny chance. */
+function luckyNow() {
+  const u = state.data?.shop?.hearth?.find((x) => x.id === 'lucky');
+  return u ? u.step * (u.level || 0) : 0;
+}
+
+/** When the beacon reaches its next level (an hour kept lit each), or the top, or cold. */
+function drawNext(b, fuel) {
+  $('ln-next').textContent =
+    fuel <= 0 ? '—' : b.levelUpAt ? relative(b.levelUpAt) : t('fact_next_top');
+}
+
+function favourNow() {
+  const g = state.data?.shop?.trader?.goal;
+  return g?.favourUntil > serverNow() ? g.favour : 0;
+}
+
+/** The Wandering Trader: the title of the week and the alliance's weekly goal. */
+function drawTrader() {
+  const d = state.data;
+  const tr = d.shop?.trader;
+  $('ln-trader').hidden = !tr;
+  if (!tr) return;
+  const coins = d.me.coins || 0;
+  const g = tr.goal;
+  const pct = Math.round(g.favour * 100);
+  $('ln-trader-ends').textContent = t('trader_ends', { when: relative(g.ends) });
+  const title = tr.title;
+  $('ln-trader-title').innerHTML =
+    `<div><strong>${esc(title.name)}</strong><span class="ln-booster-line">${esc(t('trader_title_note'))}</span></div>${
+      title.owned
+        ? `<span class="ln-title-worn">${esc(t('trader_owned'))}</span>`
+        : `<button type="button" class="btn ln-wear" data-title="${esc(title.id)}"${coins >= title.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: title.cost }))}</button>`
+    }`;
+  const gifts = g.done
+    ? ''
+    : d.shop.gifts
+        .map(
+          (n) =>
+            `<button type="button" class="btn ln-goal-give" data-amount="${n}"${coins > 0 && !state.busy ? '' : ' disabled'}>${coinsBtn(t('give', { n }))}</button>`,
+        )
+        .join('');
+  const status =
+    g.favourUntil > serverNow()
+      ? t('favour_on', { pct, when: relative(g.favourUntil) })
+      : g.done
+        ? t('trader_goal_done')
+        : t('trader_goal_next', { pct, hours: g.hours });
+  $('ln-trader-goal').innerHTML = `
+    <div class="ln-upgrade-head"><strong>${esc(t('trader_goal_title'))}</strong><span class="ln-upgrade-level">${esc(`${num(g.given)}/${num(g.need)}`)}</span></div>
+    <p class="ln-upgrade-effect">${esc(status)}</p>
+    <div class="ln-upgrade-track" role="progressbar" aria-label="${esc(t('trader_goal_title'))}" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.given}"><div class="ln-upgrade-fill" style="width:${Math.round((g.given / g.need) * 100)}%"></div></div>
+    <div class="ln-upgrade-foot"><span>${esc(t('trader_goal_note'))}</span><span class="ln-gifts">${gifts}</span></div>`;
+}
+
+/**
+ * The Style tab's rows (owner, 2026-12-23: less space on a phone): a row of small swatches,
+ * and under it one line for the swatch that's picked (its picture, name and its one button).
+ * Picking only looks: nothing is bought or worn until the line's button is pressed.
+ */
+const picked = { flame: null, dark: null, look: null, flameLook: '' };
+const swatch = (row, key, { worn, pick, owned, cost, cls = '' }, inner) =>
+  `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
+    <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
+      worn
+        ? `<span class="ln-swatch-mark">${ic('check')}</span>`
+        : owned
+          ? ''
+          : `<span class="ln-swatch-cost">${num(cost)}</span>`
+    }</button>
+  </li>`;
+const pickLine = (art, name, note, action) =>
+  `${art}<span class="ln-pick-text"><strong>${esc(name)}</strong>${note ? `<span class="ln-title-how">${esc(note)}</span>` : ''}</span>${action}`;
+
+/** The flame colours: a swatch each (Black too, which burns over the colour worn). */
+function drawFlames() {
+  const d = state.data;
+  const fl = d.flames;
+  $('ln-flames-part').hidden = !fl;
+  if (!fl) return;
+  const coins = d.me.coins || 0;
+  const dark = fl.dark;
+  // Black isn't a colour: its swatch is a switch beside the row's pick, so any colour can be
+  // seen with it or without before either is bought (owner, 2026-12-23)
+  if (!fl.list.some((f) => f.id === picked.flame)) picked.flame = fl.worn;
+  if (!dark) picked.dark = false;
+  else if (picked.dark === null) picked.dark = dark.on;
+  const dot = (id) => {
+    const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
+    return `<span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
+  };
+  $('ln-flames').innerHTML =
+    fl.list
+      .map((f) =>
+        swatch(
+          'flame',
+          f.id,
+          { worn: f.id === fl.worn, pick: f.id === picked.flame, owned: f.owned, cost: f.cost },
+          `${dot(f.id)}<span>${esc(t(`flame_${f.id || 'gold'}`))}</span>`,
+        ),
+      )
+      .join('') +
+    (dark
+      ? swatch(
+          'dark',
+          'black',
+          {
+            worn: dark.on,
+            pick: picked.dark,
+            owned: dark.owned,
+            cost: dark.cost,
+            cls: ' ln-flame-dark',
+          },
+          `${dot('black')}<span>${esc(t('flame_black'))}</span>`,
+        )
+      : '');
+  // The line: the brazier burning in the picked colour, under Black if that's switched in.
+  // Lazy: not fetched while the Style tab is closed
+  const id = picked.flame;
+  const look = picked.dark ? `${id || 'gold'}-black` : id;
+  picked.flameLook = look || '';
+  const art = `<img class="ln-pick-art" src="${brazierSrc('classic', 'steady', look)}" alt="" loading="lazy">`;
+  const f = fl.list.find((x) => x.id === id);
+  const acts = [];
+  if (id !== fl.worn)
+    acts.push(
+      f.owned
+        ? `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${state.busy ? ' disabled' : ''}>${esc(t('flame_use'))}</button>`
+        : `<button type="button" class="btn ln-flame-btn" data-flame="${esc(id)}"${coins >= f.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: f.cost }))}</button>`,
+    );
+  // Black's own button, when the line differs from what's worn: on (bought first), or off
+  if (dark && picked.dark !== dark.on) {
+    const label = dark.on
+      ? esc(t('flame_dark_off'))
+      : dark.owned
+        ? esc(t('flame_dark_on'))
+        : `${dot('black')}${coinsBtn(t('buy', { cost: dark.cost }))}`;
+    const ok = (dark.owned || coins >= dark.cost) && !state.busy;
+    acts.push(
+      `<button type="button" class="btn ln-flame-btn" data-flame="black" aria-pressed="${dark.on ? 'true' : 'false'}"${ok ? '' : ' disabled'}>${label}</button>`,
+    );
+  }
+  if (!acts.length) acts.push(`<span class="ln-title-worn">${esc(t('flame_in_use'))}</span>`);
+  const name = t(`flame_${id || 'gold'}`);
+  $('ln-flame-pick').innerHTML = pickLine(
+    art,
+    picked.dark ? `${name} + ${t('flame_black')}` : name,
+    picked.dark ? t('flame_dark_note') : id ? '' : t('flame_gold_note'),
+    `<span class="ln-pick-acts">${acts.join('')}</span>`,
+  );
+}
+
+/**
+ * The frames and album covers: a picture of each (the plain ones too, to go back), and the
+ * picked one's line. The page wears the player's own (data-ln-frame, data-ln-cover).
+ */
+function drawLooks() {
+  const d = state.data;
+  const looks = d.looks;
+  const app = $('ln-app');
+  app.dataset.lnFrame = looks?.frame?.worn || '';
+  app.dataset.lnCover = looks?.cover?.worn || '';
+  // In the player's own flame (not the brazier's, data-ln-flame: the last stoker's)
+  // (black over any colour but white: a black ring and book edged in it; over white the black ones)
+  const lookFlame = (look) =>
+    !isDark(look) ? look : look !== 'white-black' && FLAME_IDS.includes(look) ? look : 'black';
+  app.dataset.lnLookFlame = lookFlame(d.flames?.look || '');
+  // The shop's pictures follow the flame picked above (worn or not), so a colour and a book
+  // can be seen together before either is bought (owner, 2026-12-23)
+  const flame = lookFlame(d.flames ? picked.flameLook : '');
+  $('ln-looks-part').hidden = !looks;
+  if (!looks) return;
+  const coins = d.me.coins || 0;
+  const all = ['frame', 'cover'].flatMap((kind) =>
+    looks[kind].list.map((x) => ({
+      ...x,
+      kind,
+      key: `${kind}:${x.id}`,
+      worn: x.id === looks[kind].worn,
+    })),
+  );
+  if (!all.some((x) => x.key === picked.look)) picked.look = all.find((x) => x.worn)?.key;
+  const pic = (x, cls = 'ln-look-pic') =>
+    x.id
+      ? `<img class="${cls}" src="/images/lantern/looks/${flame ? `${esc(flame)}/` : ''}${x.kind}-${esc(x.id)}.webp" alt="" loading="lazy">`
+      : `<span class="${cls} ln-look-plain is-${x.kind}"></span>`;
+  const name = (x) => t(`look_${x.kind}_${x.id || 'none'}`);
+  $('ln-looks').innerHTML = all
+    .map((x) =>
+      swatch(
+        'look',
+        x.key,
+        {
+          worn: x.worn,
+          pick: x.key === picked.look,
+          owned: x.owned,
+          cost: x.cost,
+          cls: ' ln-look',
+        },
+        `${pic(x)}<span>${esc(name(x))}</span>`,
+      ),
+    )
+    .join('');
+  const x = all.find((y) => y.key === picked.look);
+  if (!x) return void ($('ln-look-pick').innerHTML = '');
+  const btn = (label, ok) =>
+    `<button type="button" class="btn ln-flame-btn ln-look-btn" data-kind="${x.kind}" data-look="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+  const action = x.worn
+    ? `<span class="ln-title-worn">${esc(t('look_in_use'))}</span>`
+    : x.owned
+      ? btn(esc(t('look_use')), true)
+      : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
+  $('ln-look-pick').innerHTML = pickLine(pic(x, 'ln-look-pic ln-pick-art'), name(x), '', action);
+}
+
+/** A frame or cover: shown from now on, bought first if it's new to the player. */
+async function useLook(btn) {
+  const { kind, look } = btn.dataset;
+  const name = t(`look_${kind}_${look || 'none'}`);
+  const out = await shopAction({ action: 'lantern-look', kind, look });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.bought ? 'look_bought' : 'look_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/**
+ * The player's character at the fire (owner, 2026-12-23): a line with the one that stands for
+ * them, opening a grid of the townsfolk's faces, four across (so sixteen stay four short rows
+ * on a phone). A press chooses at once: it's free. "Surprise me" leaves it to the game.
+ */
+function drawChars() {
+  const v = state.data.villager;
+  const line = $('ln-char-pick');
+  if (!v || !line) return;
+  const worn = v.worn || 0;
+  const mine = (state.data.beacon.crowd || []).find((c) => c.mine);
+  // Chosen for them: the one they're standing as now, if they're at the fire
+  const fig = worn || mine?.fig || 0;
+  line.innerHTML = `<span class="ln-pick-art ln-char-art">${
+    fig
+      ? `<img src="/images/lantern/villagers/${fig}.webp" alt="" loading="lazy" decoding="async" />`
+      : '<span class="ln-char-any" aria-hidden="true">?</span>'
+  }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
+  const tile = (n) =>
+    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(n ? t('char_n', { n }) : t('char_auto'))}">${
+      n
+        ? `<img src="/images/lantern/villagers/face-${n}.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />`
+        : `<span class="ln-char-any" aria-hidden="true">?</span><span class="ln-char-auto">${esc(t('char_auto'))}</span>`
+    }</button></li>`;
+  $('ln-char-grid').innerHTML = [0, ...Array.from({ length: v.count }, (_, i) => i + 1)]
+    .map(tile)
+    .join('');
+}
+async function useVillager(btn) {
+  const out = await shopAction({
+    action: 'lantern-villager',
+    villager: Number(btn.dataset.villager),
+  });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.villager ? 'char_now' : 'char_auto_now')], 'ok', 'ln-shop-toast');
+}
+
+/** A flame colour: stoked in from now on, bought first if it's new to the player. */
+async function useFlame(btn) {
+  const id = btn.dataset.flame;
+  const name = t(`flame_${id || 'gold'}`);
+  const out = await shopAction({ action: 'lantern-flame', flame: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  if (out.dark !== undefined)
+    return say(
+      [t(out.bought ? 'flame_dark_bought' : out.dark ? 'flame_dark_now' : 'flame_dark_gone')],
+      'ok',
+      'ln-shop-toast',
+    );
+  say([t(out.bought ? 'flame_bought' : 'flame_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/** 🌟 An achievement's Shiny bought: the first press asks, the second buys it. */
+async function buyAchShiny(btn) {
+  if (!pressedTwice(btn, t('achieve_shiny_sure', { cost: btn.dataset.cost }))) return;
+  const id = btn.dataset.ach;
+  const name = (state.data.achievements || []).find((a) => a.id === id)?.name || id;
+  const out = await shopAction({ action: 'lantern-achshiny', achievement: id }, 'ln-toast');
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-toast');
+  if (out.result !== 'ok' && out.result !== 'have') return say([t('failed')], 'bad', 'ln-toast');
+  say([t('achieve_shiny_done', { name, coins: out.coins ?? '' })], 'ok', 'ln-toast');
+}
+
+/** Coins to the trader's weekly goal. */
+async function giveGoal(btn) {
+  const out = await shopAction({ action: 'lantern-goal', amount: Number(btn.dataset.amount) });
+  if (!out) return;
+  if (out.result === 'done') return say([t('trader_goal_done')], '', 'ln-shop-toast');
+  if (out.result === 'poor') return say([t('no_coins')], 'bad', 'ln-shop-toast');
+  const g = state.data.shop?.trader?.goal;
+  if (!g) return;
+  say(
+    [
+      t('trader_gave', { n: out.given }),
+      out.reached ? t('trader_reached', { pct: Math.round(g.favour * 100) }) : '',
+    ],
+    'ok',
+    'ln-shop-toast',
+  );
+  if (out.reached) flare();
+}
+
+/** A title's name: the server's (in the player's language). */
+const titleName = (x) => x?.name || x?.id || '';
+
+/** The shop's Titles: level, earned and bought, with what each takes and a button to wear. */
+function drawTitles() {
+  const d = state.data;
+  const titles = d.titles;
+  $('ln-titles').closest('.ln-titles-part').hidden = !titles;
+  if (!titles) return;
+  const coins = d.me.coins || 0;
+  const worn = d.me.title;
+  const how = (x) => {
+    if (x.kind === 'level') return t('titles_from_level', { level: x.from });
+    if (x.kind === 'trader') return t('titles_from_trader');
+    if (x.kind === 'earned') {
+      return t('titles_progress', {
+        have: num(x.have),
+        need: num(x.need),
+        what: t(`titles_stat_${x.stat}`),
+      });
+    }
+    return '';
+  };
+  const button = (x) => {
+    if (x.id === worn) return `<span class="ln-title-worn">${esc(t('titles_worn'))}</span>`;
+    const off = state.busy ? ' disabled' : '';
+    if (x.owned) {
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${off}>${esc(t('titles_wear'))}</button>`;
+    }
+    if (x.kind === 'bought') {
+      return `<button type="button" class="btn ln-wear" data-title="${esc(x.id)}"${coins >= x.cost && !state.busy ? '' : ' disabled'}>${coinsBtn(t('buy', { cost: x.cost }))}</button>`;
+    }
+    return '';
+  };
+  const groups = ['level', 'earned', 'bought'].map((kind) => {
+    const rows = titles.list
+      .filter((x) => x.kind === kind || (kind === 'bought' && x.kind === 'trader' && x.owned))
+      .map(
+        (
+          x,
+        ) => `<li class="ln-tt-row${x.owned ? '' : ' is-locked'}${x.id === worn ? ' is-worn' : ''}">
+          <div><strong>${esc(titleName(x))}</strong>${how(x) ? `<span class="ln-title-how">${esc(how(x))}</span>` : ''}</div>
+          ${button(x)}
+        </li>`,
+      )
+      .join('');
+    const back =
+      kind === 'level' && titles.chosen
+        ? `<button type="button" class="btn ln-wear ln-title-back" data-title=""${state.busy ? ' disabled' : ''}>${esc(t('titles_level_back'))}</button>`
+        : '';
+    return `<li class="ln-title-group"><h4>${esc(t(`titles_${kind}_group`))}</h4><ul>${rows}</ul>${back}</li>`;
+  });
+  $('ln-titles').innerHTML = groups.join('');
+}
+
+/** Wearing a title, buying it first if it's for sale ('' = their level's). */
+async function wear(btn) {
+  const id = btn.dataset.title;
+  const x = state.data.titles?.list.find((y) => y.id === id);
+  const out = await shopAction({ action: 'lantern-title', title: id });
+  if (!out) return;
+  const name = titleName(x);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result === 'locked') return say([t('titles_locked', { name })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  const now = state.data.me.titleName || titleName({ id: state.data.me.title });
+  say(
+    [out.bought ? t('titles_bought', { name }) : t('titles_now', { name: now })],
+    'ok',
+    'ln-shop-toast',
+  );
+}
+
+/** Coins to a Hearth upgrade. */
+async function give(btn) {
+  const upgrade = btn.dataset.upgrade;
+  const out = await shopAction({
+    action: 'lantern-give',
+    upgrade,
+    amount: Number(btn.dataset.amount),
+  });
+  if (!out) return;
+  const name = upgradeName(upgrade);
+  if (out.result === 'maxed') return say([t('hearth_maxed', { name })], '', 'ln-shop-toast');
+  if (out.result === 'poor') return say([t('no_coins')], 'bad', 'ln-shop-toast');
+  say(
+    [
+      t('gave', { n: out.given, name }),
+      out.levelUp ? t('hearth_up', { name, level: out.levelUp }) : '',
+    ],
+    'ok',
+    'ln-shop-toast',
+  );
+  if (out.levelUp) flare();
+}
+
+/** An Ember Market booster. */
+async function buy(btn) {
+  const id = btn.dataset.booster;
+  const out = await shopAction({ action: 'lantern-buy', booster: id });
+  if (!out) return;
+  if (out.result === 'active') return say([t('boost_active')], '', 'ln-shop-toast');
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  const b = state.data.shop.boosters.find((x) => x.id === id);
+  say(
+    [t('bought', { name: boosterName(id), mult: num(b?.mult || 1), when: relative(out.until) })],
+    'ok',
+    'ln-shop-toast',
+  );
+}
+
+/**
+ * The buttons drawn greyed while a request was on its way, given back (2026-12-24: an answer's
+ * full redraw came while the page was still busy, so after an event press the Shop and Style
+ * buttons, and after any press the achievements' Shiny button, stayed greyed until the next
+ * check, up to five minutes).
+ */
+function freeButtons() {
+  if (!state.data) return;
+  drawShop();
+  drawAchievements();
+}
+
+/** A shop request: the answer's result, the page brought up to date (null on failure). */
+async function shopAction(body, where = 'ln-shop-toast') {
+  if (state.busy) return null;
+  state.busy = true;
+  drawShop();
+  try {
+    const { ok, json } = await api('POST', body);
+    if (!ok || !json.beacon) {
+      say([json.error || t('failed')], 'bad', where);
+      return null;
+    }
+    take(json);
+    return json.result || {};
+  } catch {
+    say([t('failed')], 'bad', where);
+    return null;
+  } finally {
+    state.busy = false;
+    freeButtons();
+  }
+}
+
+/**
+ * A spare copy, from the sticker's view: rerolled (a spare plain copy, or a spare Shiny one), or
+ * burned for coins (owner, 2026-12-18; press twice).
+ */
+function drawReroll(s, got) {
+  const box = $('ln-reroll');
+  const shop = state.data.shop;
+  const cost = shop?.rerollCost?.[s.rarity];
+  const value = shop?.burnValue?.[s.rarity] || 0;
+  const others = state.data.stickers.some((x) => x.id !== s.id && x.rarity === s.rarity);
+  box.hidden = !(got.n > 1 && (cost || value));
+  if (box.hidden) return;
+  const coins = state.data.me.coins || 0;
+  // Only a spare of its kind (owner, 2026-12-17): two plain copies to trade a plain one, two
+  // Shiny to trade a Shiny, so the last of each kind is kept
+  const shinies = got.shiny || 0;
+  const plain = got.n - shinies >= 2;
+  const shinySpare = shinies >= 2;
+  if (!plain && !shinySpare) {
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t(shop?.rerollCost ? 'spare_keep_last' : 'spare_keep_last_burn'))}</p>`;
+    return;
+  }
+  const btn = (shiny, label) =>
+    `<button type="button" class="btn ln-reroll-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}"${coins >= cost && others ? '' : ' disabled'}>${coinsBtn(label)}</button>`;
+  const burnBtn = (shiny) => {
+    const gain = value * (shiny ? 2 : 1);
+    const label = t(shiny ? 'burn_shiny_btn' : 'burn_btn', { coins: gain });
+    return `<button type="button" class="btn ln-burn-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-shiny="${shiny ? 1 : ''}" data-coins="${gain}" data-label="${esc(label)}">${ic('flame')}<span>${esc(label)}</span></button>`;
+  };
+  const reroll = cost
+    ? `<p class="ln-reroll-note">${esc(others ? t('reroll_note', { rarity: rarityName(s.rarity) }) : t('reroll_lone'))}</p>
+    <div class="ln-reroll-row">${plain ? btn(false, t('reroll_btn', { cost })) : ''}${shinySpare ? btn(true, t('reroll_shiny_btn', { cost })) : ''}</div>
+    ${coins < cost && others ? `<p class="ln-reroll-note">${esc(t('too_poor', { cost, coins }))}</p>` : ''}`
+    : '';
+  const burning = value
+    ? `<div class="ln-reroll-row">${plain ? burnBtn(false) : ''}${shinySpare ? burnBtn(true) : ''}</div>`
+    : '';
+  const merging = (plain ? mergeRow(s, false) : '') + (shinySpare ? mergeRow(s, true) : '');
+  box.innerHTML = reroll + burning + merging;
+}
+
+/**
+ * ⚗️ Merging (owner, 2026-12-19): the rarity's spare copies of a kind (this sticker's first)
+ * into a random sticker of the next rarity up, Shiny from Shiny ones, once there are enough;
+ * press twice.
+ */
+function mergeRow(s, shiny) {
+  const m = state.data.shop?.merge;
+  const up = m?.up?.[s.rarity];
+  if (!up) return '';
+  const need = m.need[shiny ? 'shiny' : 'plain'];
+  const mine = state.data.me.stickers || {};
+  const spareOf = (got) =>
+    Math.max(0, (shiny ? got?.shiny || 0 : (got?.n || 0) - (got?.shiny || 0)) - 1);
+  const have = state.data.stickers
+    .filter((x) => x.rarity === s.rarity)
+    .reduce((n, x) => n + spareOf(mine[x.id]), 0);
+  const v = { need, rarity: rarityName(s.rarity), up: rarityName(up), have };
+  const label = t(shiny ? 'merge_shiny_btn' : 'merge_btn', v);
+  const note = `merge_${shiny ? 'shiny_' : ''}${have >= need ? 'note' : 'short'}`;
+  return `<p class="ln-reroll-note">${esc(t(note, v))}</p>
+    <div class="ln-reroll-row"><button type="button" class="btn ln-merge-btn${shiny ? ' is-shiny' : ''}" data-id="${esc(s.id)}" data-rarity="${esc(s.rarity)}" data-shiny="${shiny ? 1 : ''}" data-need="${need}" data-label="${esc(label)}"${have >= need ? '' : ' disabled'}>${ic('sparkles')}<span>${esc(label)}</span></button></div>`;
+}
+
+/** ⚗️ A merge: the first press asks, the second merges; the new sticker shown with its picture. */
+async function doMerge(btn) {
+  if (!btn.classList.contains('is-sure')) preloadMerge(btn);
+  if (!pressedTwice(btn, t('merge_sure', { need: btn.dataset.need }))) return;
+  const id = btn.dataset.id;
+  const shiny = Boolean(btn.dataset.shiny);
+  const out = await shopAction(
+    { action: 'lantern-merge', rarity: btn.dataset.rarity, shiny, first: id },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  if (!$('ln-inspect').open) return;
+  if (out.result !== 'ok') inspect(id); // the copies as they are now
+  if (out.result !== 'ok') return say([t('merge_gone')], 'bad', 'ln-inspect-toast');
+  await mergeFx(out);
+  if (!$('ln-inspect').open) return;
+  inspect(id);
+  const s = state.data.stickers.find((x) => x.id === out.sticker);
+  const key = `merged${out.shiny ? '_shiny' : ''}${out.duplicate ? '_dupe' : ''}`;
+  tell(
+    [
+      t(key, { name: s?.name || out.sticker, rarity: rarityName(out.rarity), xp: out.xp }),
+      ...achievedLines(out),
+    ],
+    'ok',
+    'ln-inspect-toast',
+    [{ id: out.sticker, shiny: out.shiny }],
+  );
+  markNew(out.sticker);
+}
+
+/**
+ * The merge (owner, 2026-12-21: "they are stickers"; "rebuild it around the video, recoloured
+ * per rarity"): a vortex opens in the sticker's view (a Gemini video, cut by
+ * _scripts/merge_fx.py into a strip of frames, one for each rarity a merge makes and one for
+ * Shiny ones), the copies used (their own pictures, as many as went in) spiral into it, it
+ * collapses and bursts, and the new sticker comes out of the burst. Still motion: the new
+ * sticker fades in. Resolves when done; the view then shows the sticker it was opened on.
+ */
+const MERGE_MS = 3900;
+const MERGE_GLOW = {
+  uncommon: '#e8a35a',
+  rare: '#5aa0ff',
+  epic: '#ac64fa',
+  relic: '#f0483c',
+  shiny: '#fac828',
+};
+const mergeTone = (rarity, shiny) => (shiny ? 'shiny' : MERGE_GLOW[rarity] ? rarity : 'epic');
+const mergeSheet = (tone) => `/images/lantern/fx/merge-${tone}.webp`;
+/** The vortex's frames, fetched as the merge button is first pressed (so they're there in time). */
+function preloadMerge(btn) {
+  const up = state.data.shop?.merge?.up?.[btn.dataset.rarity];
+  if (up && !stillMotion()) new Image().src = mergeSheet(mergeTone(up, Boolean(btn.dataset.shiny)));
+}
+/** A sticker's picture for an animation (its Shiny layer for a Shiny copy, its alt art if shown). */
+function fxPic(id, shiny) {
+  const s = state.data.stickers.find((x) => x.id === id);
+  if (!s?.image) return '';
+  const got = state.data.me?.stickers?.[id];
+  const src = altShown(s, got)
+    ? altSrc(s)
+    : shiny && s.shinyFx && !stillMotion()
+      ? `/images/lantern/stickers/shiny/${encodeURIComponent(id)}-shiny.webp`
+      : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
+  return `<img src="${src}" alt="">`;
+}
+function mergeFx(out) {
+  const art = $('ln-inspect-art');
+  const still = stillMotion();
+  const tone = mergeTone(out.rarity, out.shiny);
+  const fx = document.createElement('div');
+  fx.className = `ln-merge-fx${still ? ' is-still' : ''}`;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--merge-glow', MERGE_GLOW[tone]);
+  if (!still) {
+    const vortex = document.createElement('div');
+    vortex.className = 'ln-merge-vortex';
+    vortex.style.backgroundImage = `url("${mergeSheet(tone)}")`;
+    fx.append(vortex);
+    const copies = (out.used || []).flatMap((u) => Array(u.n).fill(u.sticker));
+    copies.forEach((id, i) => {
+      const orbit = document.createElement('div');
+      orbit.className = 'ln-merge-orbit';
+      orbit.style.cssText = `--a:${Math.round((i / copies.length) * 360)}deg;--delay:${i * 60}ms`;
+      orbit.innerHTML = `<div class="ln-merge-copy">${fxPic(id, out.shiny) || '<span class="ln-merge-blank"></span>'}</div>`;
+      fx.append(orbit);
+    });
+  }
+  const made = document.createElement('div');
+  made.className = 'ln-merge-new';
+  made.innerHTML = fxPic(out.sticker, out.shiny);
+  fx.append(made);
+  $('ln-reroll')
+    .querySelectorAll('button')
+    .forEach((b) => (b.disabled = true));
+  art.classList.add('is-burning');
+  art.append(fx);
+  return new Promise((done) =>
+    setTimeout(
+      () => {
+        art.classList.remove('is-burning');
+        fx.remove();
+        done();
+      },
+      still ? 1200 : MERGE_MS,
+    ),
+  );
+}
+
+/**
+ * A button that costs something can't be undone: the first press asks ("Press again…", in
+ * orange, for 4 seconds), the second goes ahead. True when it's the second press.
+ */
+let armedTimer = null;
+function pressedTwice(btn, asking) {
+  if (btn.classList.contains('is-sure')) {
+    clearTimeout(armedTimer);
+    // (no longer armed: a second press that failed left it on "Press again…" with no time
+    // limit, and one tap minutes later then burned or bought at once)
+    disarm(btn);
+    return true;
+  }
+  document.querySelectorAll('.is-sure').forEach((b) => disarm(b));
+  btn.classList.add('is-sure');
+  btn.querySelector('span').textContent = asking;
+  clearTimeout(armedTimer);
+  armedTimer = setTimeout(() => disarm(btn), 4000);
+  return false;
+}
+
+/** 🔥 A spare copy burned: the first press asks, the second burns it. */
+async function doBurn(btn) {
+  if (!pressedTwice(btn, t('burn_sure', { coins: btn.dataset.coins }))) return;
+  const id = btn.dataset.id;
+  const old = state.data.stickers.find((x) => x.id === id);
+  const out = await shopAction(
+    { action: 'lantern-burn', sticker: id, shiny: Boolean(btn.dataset.shiny) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  if (out.result !== 'ok') {
+    inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+  }
+  await burnFx(out.gained);
+  if (!$('ln-inspect').open) return;
+  inspect(id);
+  const art = $('ln-inspect-art');
+  art.classList.add('is-back');
+  setTimeout(() => art.classList.remove('is-back'), 700);
+  const name = `${old?.name || id}${out.shiny ? ` (${t('shiny_word')})` : ''}`;
+  say([t('burned', { name, coins: out.gained })], 'ok', 'ln-inspect-toast');
+}
+
+/**
+ * The burn (owner, 2026-12-18: "the burn animation"): the sticker chars and burns away from the
+ * bottom up behind a ragged, glowing edge, embers rise and the coins pop up; then the sticker
+ * comes back (one copy fewer). Drawn from the sticker's own picture, so every sticker, Shiny
+ * and alt art burns without art of its own. Still motion: a short fade. Resolves when done.
+ */
+const BURN_MS = 2300;
+const burnMask = (stops) =>
+  `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>${stops
+      .map(([at, a]) => `<stop offset='${at}' stop-opacity='${a}'/>`)
+      .join(
+        '',
+      )}</linearGradient><filter id='f' filterUnits='userSpaceOnUse' x='-20' y='-20' width='140' height='340'><feTurbulence type='fractalNoise' baseFrequency='0.045' numOctaves='3' seed='7'/><feDisplacementMap in='SourceGraphic' scale='34' xChannelSelector='R' yChannelSelector='G'/></filter></defs><rect x='-20' y='-20' width='140' height='340' fill='url(#g)' filter='url(#f)'/></svg>`,
+  )}")`;
+// What's left above the edge, and the glowing edge itself (the same edge: the masks move together)
+const BURN_KEEP = burnMask([
+  [0.493, 1],
+  [0.503, 0],
+]);
+// Scorched just above the flames
+const BURN_CHAR = burnMask([
+  [0.44, 0],
+  [0.478, 0.85],
+  [0.492, 0.85],
+  [0.497, 0],
+]);
+const BURN_EDGE = burnMask([
+  [0.47, 0],
+  [0.488, 1],
+  [0.503, 1],
+  [0.512, 0],
+]);
+function burnFx(coins) {
+  const art = $('ln-inspect-art');
+  const still = stillMotion();
+  const fx = document.createElement('div');
+  fx.className = `ln-burn-fx${still ? ' is-still' : ''}`;
+  fx.setAttribute('aria-hidden', 'true');
+  fx.style.setProperty('--burn-keep', BURN_KEEP);
+  fx.style.setProperty('--burn-edge', BURN_EDGE);
+  fx.style.setProperty('--burn-char', BURN_CHAR);
+  const layer = (name) => {
+    const el = document.createElement('div');
+    el.className = name;
+    el.innerHTML = art.innerHTML;
+    return el;
+  };
+  fx.append(layer('ln-burn-copy'));
+  if (!still) {
+    // The edge: fire colours cut to the sticker's shape (its picture as a second mask)
+    const pic = art.querySelector('img')?.getAttribute('src');
+    const glow = document.createElement('div');
+    glow.className = 'ln-burn-glow';
+    const edge = document.createElement('div');
+    edge.className = 'ln-burn-edge';
+    const char = document.createElement('div');
+    char.className = 'ln-burn-edge is-char';
+    if (pic) fx.style.setProperty('--burn-pic', `url("${pic}")`);
+    glow.append(edge);
+    fx.append(char, glow);
+    // Embers leave the edge as it climbs: the later, the higher they start
+    for (let i = 0; i < 22; i++) {
+      const e = document.createElement('i');
+      e.className = 'ln-burn-ember';
+      const when = 0.1 + Math.random() * 0.8;
+      e.style.cssText = `--x:${8 + Math.random() * 84}%;--at:${Math.round(when * 90)}%;--delay:${Math.round(150 + when * 1600)}ms;--drift:${Math.round(Math.random() * 50 - 25)}px;--rise:${Math.round(50 + Math.random() * 70)}px;--size:${(2 + Math.random() * 3).toFixed(1)}px`;
+      fx.append(e);
+    }
+  }
+  const pop = document.createElement('span');
+  pop.className = 'ln-burn-coins';
+  pop.innerHTML = `${ic('coins')}<span>+${esc(String(coins))}</span>`;
+  fx.append(pop);
+  $('ln-reroll')
+    .querySelectorAll('button')
+    .forEach((b) => (b.disabled = true));
+  art.classList.add('is-burning');
+  art.append(fx);
+  return new Promise((done) =>
+    setTimeout(
+      () => {
+        art.classList.remove('is-burning');
+        fx.remove();
+        done();
+      },
+      still ? 700 : BURN_MS,
+    ),
+  );
+}
+
+/**
+ * Alt art in the sticker's view (owner, 2026-12-18): a look at it and the price while it's
+ * locked (spare copies and coins, press twice), or which picture the album shows once it's
+ * unlocked.
+ */
+function drawAlt(s, got) {
+  const box = $('ln-alt');
+  box.hidden = !(s.alt && got?.n > 0);
+  if (box.hidden) return (box.innerHTML = '');
+  if (got.alt) {
+    const shown = got.alt === 'shown';
+    box.innerHTML = `<p class="ln-reroll-note">${esc(t(shown ? 'alt_on_note' : 'alt_off_note'))}</p>
+      <div class="ln-reroll-row"><button type="button" class="btn ln-alt-show" data-id="${esc(s.id)}" data-shown="${shown ? '' : 1}">${ic('image')}<span>${esc(t(shown ? 'alt_show_original' : 'alt_show_alt'))}</span></button></div>`;
+    return;
+  }
+  const cost = state.data.shop?.altCost || { copies: 2, coins: 200 };
+  const coins = state.data.me.coins || 0;
+  const n = got.n || 0;
+  const shinies = got.shiny || 0;
+  const spare = Math.max(0, n - shinies - 1) + Math.max(0, shinies - 1);
+  const why =
+    spare < cost.copies
+      ? t('alt_need_copies', { copies: cost.copies, have: spare })
+      : coins < cost.coins
+        ? t('too_poor', { cost: cost.coins, coins })
+        : '';
+  const label = t('alt_unlock_btn', { copies: cost.copies, coins: cost.coins });
+  box.innerHTML = `<div class="ln-alt-look"><img src="${altSrc(s)}" alt="${esc(t('alt_preview', { name: s.name }))}" loading="lazy"><p class="ln-reroll-note">${esc(t('alt_note', { copies: cost.copies, coins: cost.coins }))}</p></div>
+    <div class="ln-reroll-row"><button type="button" class="btn ln-alt-btn" data-id="${esc(s.id)}" data-label="${esc(label)}"${why ? ' disabled' : ''}>${ic('coins')}<span>${esc(label)}</span></button></div>
+    ${why ? `<p class="ln-reroll-note">${esc(why)}</p>` : ''}`;
+}
+
+async function doUnlockAlt(btn) {
+  if (!pressedTwice(btn, t('alt_sure'))) return;
+  const id = btn.dataset.id;
+  const s = state.data.stickers.find((x) => x.id === id);
+  const out = await shopAction({ action: 'lantern-alt', sticker: id }, 'ln-inspect-toast');
+  if (!out) return;
+  inspect(id);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-inspect-toast');
+  say([t('alt_unlocked', { name: s?.name || id })], 'ok', 'ln-inspect-toast');
+}
+
+async function doShowAlt(btn) {
+  const id = btn.dataset.id;
+  const out = await shopAction(
+    { action: 'lantern-altshow', sticker: id, shown: Boolean(btn.dataset.shown) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  inspect(id);
+  if (out.result !== 'ok') say([t('failed')], 'bad', 'ln-inspect-toast');
+}
+
+function disarm(btn) {
+  btn.classList.remove('is-sure');
+  const span = btn.querySelector('span');
+  if (span) span.textContent = btn.dataset.label;
+}
+
+async function doReroll(btn) {
+  const id = btn.dataset.id;
+  const before = state.data.me;
+  const out = await shopAction(
+    { action: 'lantern-reroll', sticker: id, shiny: Boolean(btn.dataset.shiny) },
+    'ln-inspect-toast',
+  );
+  if (!out) return;
+  const old = state.data.stickers.find((x) => x.id === id);
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-inspect-toast');
+  if (out.result !== 'ok') {
+    inspect(id); // the copies as they are now
+    return say([t('reroll_gone', { name: old?.name || id })], 'bad', 'ln-inspect-toast');
+  }
+  const s = state.data.stickers.find((x) => x.id === out.sticker);
+  const rarity = `${rarityName(out.rarity)}${out.shiny ? `, ${t('shiny_word')}` : ''}`;
+  say(
+    [
+      t('rerolled', { old: old?.name || id, name: s?.name || out.sticker, rarity, xp: out.xp }),
+      out.duplicate ? t('reroll_was_dupe') : '',
+      out.boost ? t('boosted', { mult: num(out.boost.mult) }) : '',
+      levelUp(before, state.data.me),
+      ...achievedLines(out),
+    ],
+    'ok',
+    'ln-inspect-toast',
+  );
+  // The new sticker, in the same view
+  inspect(out.sticker, { fresh: true });
+  document
+    .querySelector(`.ln-slot-btn[data-id="${CSS.escape(out.sticker)}"]`)
+    ?.closest('.ln-slot')
+    ?.classList.add('is-new');
+}
+
+/**
+ * The theme: the brazier's pictures and the scene. A change of theme drops the pictures
+ * already loaded, so each is fetched again only when the beacon reaches that state.
+ */
+function drawTheme() {
+  const theme = state.data.theme || { id: 'classic', mode: 'auto' };
+  const id = THEMES.includes(theme.id) ? theme.id : 'classic';
+  const app = $('ln-app');
+  const flame = FLAME_IDS.includes(state.data.beacon?.last?.flame)
+    ? state.data.beacon.last.flame
+    : '';
+  if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
+    const shown = app.dataset.lnTheme === id;
+    app.dataset.lnTheme = id;
+    app.dataset.lnFlame = flame;
+    // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
+    if (id === 'classic') app.style.removeProperty('--ln-light');
+    else
+      app.style.setProperty(
+        '--ln-light',
+        `url('/images/lantern/${flame ? `flames/${flame}/` : ''}${id}/scene-light.webp')`,
+      );
+    document.querySelectorAll('.ln-layer').forEach((img) => {
+      img.dataset.src = brazierSrc(id, img.dataset.state, flame);
+      // The picture on show changes in place (the old one stays until the new one is ready);
+      // the others are fetched when the beacon first reaches them
+      if (shown && img.classList.contains('is-on')) img.src = img.dataset.src;
+      else img.removeAttribute('src');
+    });
+  }
+  $('ln-theme-row').hidden = !theme.canSet;
+  if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
+}
+
+/** A Steward picks the theme for everyone. */
+async function pickTheme(select) {
+  select.disabled = true;
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-theme', value: select.value });
+    if (!ok || !json.beacon) return say([json.error || t('failed')], 'bad');
+    take(json);
+    say([t('theme_saved', { theme: select.selectedOptions[0]?.textContent.trim() })], 'ok');
+  } catch {
+    say([t('failed')], 'bad');
+  } finally {
+    select.disabled = false;
+  }
+}
+
+/** Only the stickers with a spare copy, or all of them. */
+function setDupes(on) {
+  state.dupes = on;
+  if (state.data) drawAlbum();
+}
+
+/** The tabs: one shown at a time; a tab with nothing in it (no trader this week) is left out. */
+function drawTabs() {
+  const empty = {
+    trader: $('ln-trader').hidden,
+    style: $('ln-flames-part').hidden && document.querySelector('.ln-titles-part').hidden,
+  };
+  for (const id of TABS) $(`ln-tab-${id}`).hidden = !!empty[id];
+  // (not before the game has loaded: the Trader's part starts hidden, so the tab a player
+  // left on Trader was never come back to)
+  if (empty[state.tab] && state.data) state.tab = 'album';
+  for (const id of TABS) {
+    const on = id === state.tab;
+    const tab = $(`ln-tab-${id}`);
+    tab.setAttribute('aria-selected', String(on));
+    tab.tabIndex = on ? 0 : -1;
+    $(`ln-panel-${id}`).hidden = !on;
+  }
+}
+
+/** A tab chosen: kept on this device. */
+function setTab(id, { focus = false } = {}) {
+  if (!TABS.includes(id)) return;
+  state.tab = id;
+  try {
+    localStorage.setItem(TAB_KEY, id);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawTabs();
+  if (focus) $(`ln-tab-${state.tab}`).focus();
+}
+
+/** By rank or by rarity: the choice is kept on this device. */
+function setSort(sort) {
+  state.sort = sort === 'rarity' ? 'rarity' : 'type';
+  try {
+    localStorage.setItem(SORT_KEY, state.sort);
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  if (state.data) drawAlbum();
+}
+
+const stillMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * The sticker view's picture. A Shiny copy of a sticker with animated effects shows them
+ * moving (the sticker without its effects, the animated effects on top); the still picture
+ * otherwise, and always when the device asks for less motion.
+ */
+const altSrc = (s) => `/images/lantern/stickers/alt/${encodeURIComponent(s.id)}.webp`;
+/** Whether the player's album shows a sticker's alt art (unlocked, and chosen). */
+const altShown = (s, got) => Boolean(s.alt && got?.alt === 'shown');
+
+function stickerArt(s, got) {
+  const id = encodeURIComponent(s.id);
+  // Alt art: a still picture (no Shiny effects of its own)
+  if (altShown(s, got)) return `<img src="${altSrc(s)}" alt="">`;
+  if (s.shinyFx && got.shiny && !stillMotion()) {
+    return `<span class="ln-fx"><img src="/images/lantern/stickers/shiny/${id}-base.webp" alt=""><img class="ln-fx-top" src="/images/lantern/stickers/shiny/${id}-fx.webp" alt=""></span>`;
+  }
+  return `<img src="/images/lantern/stickers/${id}.webp" alt="">`;
+}
+
+/**
+ * Download links for a sticker the player owns (never drawn for one they don't): the picture,
+ * and the moving Shiny for a Shiny copy of a sticker with animated effects. In Discord's
+ * Activity the frame can't save files, so the links open the picture on the site in the
+ * player's browser (js/activity-frame.js sends links to other sites there).
+ */
+function drawDownload(s, got) {
+  const box = $('ln-dl');
+  box.hidden = !(s.image && got?.n > 0);
+  if (box.hidden) return (box.innerHTML = '');
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  const at = (path) => (inDiscord ? `https://la-s78.app${path}` : path);
+  const id = encodeURIComponent(s.id);
+  const file = s.name.replace(/[\\/:*?"<>|]+/g, '').trim() || s.id;
+  const link = (path, name, label) =>
+    `<a class="btn ln-dl-btn" href="${at(path)}" download="${esc(name)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
+  box.innerHTML =
+    link(`/images/lantern/stickers/${id}.webp`, `${file}.webp`, t('download')) +
+    (s.alt && got.alt
+      ? link(`/images/lantern/stickers/alt/${id}.webp`, `${file} alt.webp`, t('download_alt'))
+      : '') +
+    (s.shinyFx && got.shiny
+      ? link(
+          `/images/lantern/stickers/shiny/${id}-shiny.webp`,
+          `${file} Shiny.webp`,
+          t('download_shiny'),
+        )
+      : '');
+}
+
+function inspect(id, { fresh = false } = {}) {
   const d = state.data;
   const s = d.stickers.find((x) => x.id === id);
   const got = d.me.stickers?.[id];
   if (!s || !got) return;
   const dlg = $('ln-inspect');
   dlg.classList.toggle('is-shiny', Boolean(got.shiny));
-  $('ln-inspect-art').innerHTML = s.image
-    ? `<img src="/images/lantern/stickers/${encodeURIComponent(s.id)}.webp" alt="">`
-    : shield;
+  $('ln-inspect-art').innerHTML = s.image ? stickerArt(s, got) : shield;
   $('ln-inspect-name').textContent = s.name;
   const parts = [
-    s.rank === 'R5' ? t('rank_r5') : s.rank,
+    ...(s.guest
+      ? [
+          s.guest === 'heroes'
+            ? t('heroes_title')
+            : s.guest === 'extras'
+              ? t('extras_title')
+              : s.guest === 'afar'
+                ? t('guest_afar')
+                : t('guest_of', { tag: s.guest }),
+        ]
+      : []),
+    ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)
     rarityName(s.rarity),
     tn('inspect_have', got.n),
   ];
   if (got.shiny) parts.push(t('shiny_count', { n: got.shiny }));
-  $('ln-inspect-meta').textContent = parts.join(' · ');
-  if (typeof dlg.showModal === 'function') dlg.showModal();
+  $('ln-inspect-meta').textContent = (fresh ? `${t('reroll_new')} · ` : '') + parts.join(' · ');
+  drawReroll(s, got);
+  drawAlt(s, got);
+  drawDownload(s, got);
+  if (!fresh) say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
 }
 
 // --- Stoke and claim ---
 
-function say(lines, tone = '') {
-  const toast = $('ln-toast');
-  toast.textContent = lines.filter(Boolean).join(' ');
+/** A short message of the page's own: one card, its sentences together. */
+function say(lines, tone = '', where = 'ln-toast') {
+  if (where === 'ln-toast') state.toast = null; // (replaced: nothing joins what's gone)
+  notice($(where), [lines.filter(Boolean).join(' ')], tone);
+}
+
+/**
+ * The server's notice (api/_lantern_notice.js: what Discord's private answer says), a line
+ * each, with Discord's **bold** shown bold.
+ */
+function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
+  // An ended event's outcome and the answer to the press that came with it are shown
+  // together (2026-12-24: whichever came second replaced the other, and the outcome, told
+  // only once, was never seen)
+  if (where === 'ln-toast' && lines) {
+    const prev = state.toast;
+    if (prev && Date.now() - prev.at < 3000 && prev.ended !== ended && prev.ended !== 'both') {
+      lines = [...prev.lines, ...lines];
+      pics = [...prev.pics, ...pics];
+      // (one tone only when both have it: an 'ok' press and a lost event aren't 'ok')
+      tone = tone === prev.tone ? tone : '';
+      ended = 'both';
+    }
+    state.toast = { lines, pics, tone, ended, at: Date.now() };
+  }
+  if (where === 'ln-toast' && !lines) state.toast = null;
+  notice($(where), lines || [t('failed')], tone, pics);
+}
+
+const bold = (x) => esc(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+/**
+ * A notice as cards (owner, 2026-12-20: "clear separation between different insights"): a
+ * card a line, its first part the headline and the parts after " · " small chips (the dots
+ * kept in the text, hidden, so it still reads as one line). The stickers' pictures go in the
+ * cards that name a sticker (bold, not an achievement), in order; each card has its close button.
+ */
+function notice(toast, lines, tone = '', pics = []) {
+  const list = lines
+    .filter(Boolean)
+    .flatMap((l) => String(l).split('\n'))
+    .filter(Boolean);
   toast.dataset.tone = tone;
+  toast.classList.remove('has-pic');
+  if (!list.length) return void (toast.textContent = '');
+  const imgs = pics.map(toastPic).filter(Boolean);
+  const free = list.map((l) => /\*\*/.test(l) && !l.startsWith('🏆'));
+  const picFor = list.map(() => []);
+  for (const img of imgs) {
+    const at = free.indexOf(true);
+    if (at >= 0) free[at] = false;
+    picFor[Math.max(at, 0)].push(img);
+  }
+  const close = `<button type="button" class="ln-dismiss" aria-label="${esc(t('notice_close'))}" title="${esc(t('notice_close'))}"></button>`;
+  const cards = list.map((l, i) => {
+    const [head, ...rest] = l.split(' · ');
+    const chips = rest
+      .map((x) => `<span class="ln-sep"> · </span><span class="ln-chip">${bold(x)}</span>`)
+      .join('');
+    const pic = picFor[i].length ? `<span class="ln-card-pics">${picFor[i].join('')}</span>` : '';
+    return `<div class="ln-card${pic ? ' has-pic' : ''}" data-line="${esc(l)}">${pic}<div class="ln-card-body"><span class="ln-card-head">${bold(head)}</span>${chips ? `<span class="ln-chips">${chips}</span>` : ''}</div>${close}</div>`;
+  });
+  toast.innerHTML = `<div class="ln-cards">${cards.join('')}</div>`;
+}
+
+/** The lines a notice shows now (for adding to it). */
+const noticeLines = (toast) => [...toast.querySelectorAll('.ln-card')].map((x) => x.dataset.line);
+
+/**
+ * A sticker's picture in a notice ({ id, shiny }): the player's alt art if they show it, a Shiny
+ * with effects moving (its `-shiny.webp`, still when the device asks for less motion), else the
+ * still picture. Nothing for a sticker without a picture.
+ */
+function toastPic(p) {
+  const s = p && state.data?.stickers.find((x) => x.id === p.id);
+  if (!s?.image) return '';
+  const id = encodeURIComponent(s.id);
+  const got = state.data.me?.stickers?.[s.id];
+  const src = altShown(s, got)
+    ? altSrc(s)
+    : p.shiny && s.shinyFx && !stillMotion()
+      ? `/images/lantern/stickers/shiny/${id}-shiny.webp`
+      : `/images/lantern/stickers/${id}.webp`;
+  return `<img class="ln-toast-pic${p.shiny ? ' is-shiny' : ''}" src="${src}" alt="" width="64" height="78">`;
+}
+
+/** A sticker just added to the album: its slot marked new. */
+function markNew(id) {
+  const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
+  slot?.closest('.ln-slot')?.classList.add('is-new');
 }
 function announce(text) {
   $('ln-announce').textContent = '';
   setTimeout(() => ($('ln-announce').textContent = text), 50);
 }
 
-const levelUp = (before, after) =>
-  after && before && after.level > before.level ? t('level_up', { level: after.level }) : '';
+/** 🏆 the earned-title achievements an answer brought (`achieved`: ids), named. */
+const achievedLines = (out) =>
+  (out?.achieved || []).map((id) =>
+    t('achieve_new', {
+      name: (state.data.achievements || []).find((a) => a.id === id)?.name || id,
+    }),
+  );
+
+const levelUp = (before, after) => {
+  if (!(after && before && after.level > before.level)) return '';
+  // And an achievement reached on the way (the album's Achievements)
+  const got = (state.data.achievements || []).filter(
+    (a) => !a.earned && a.level > before.level && a.level <= after.level,
+  );
+  return [
+    t('level_up', { level: after.level }),
+    ...got.map((a) => t('achieve_new', { name: a.name })),
+  ].join(' ');
+};
 
 async function act(action) {
   if (state.busy) return;
   state.busy = true;
   tick();
-  const before = state.data?.me;
   try {
     const { ok, json } = await api('POST', { action: `lantern-${action}` });
     if (!ok || !json.beacon) {
@@ -288,45 +2169,29 @@ async function act(action) {
     }
     take(json);
     const r = json.result || {};
-    if (action === 'stoke') {
-      if (r.wait === 'twice') say([t('wait_twice')]);
-      else if (r.wait) say([t('wait_cooldown', { when: relative(r.until) })]);
-      else {
-        flare();
-        say(
-          [
-            r.relit ? t('you_relit', { xp: r.xp }) : t('you_stoked', { n: r.added, xp: r.xp }),
-            r.levelUp ? t('beacon_up', { level: r.levelUp }) : '',
-            r.dropped ? t('you_dropped') : '',
-            levelUp(before, json.me),
-          ],
-          'ok',
-        );
-      }
-    } else if (r.gone) {
-      say([r.lastClaim ? t('too_late', { name: r.lastClaim.name }) : t('too_late_nobody')]);
-    } else {
-      const s = json.stickers.find((x) => x.id === r.sticker);
-      const rarity = `${rarityName(r.rarity || s?.rarity || 'common')}${r.shiny ? `, ${t('shiny_word')}` : ''}`;
-      say(
-        [
-          t(r.duplicate ? 'claimed_dupe' : 'claimed_new', {
-            name: s?.name || r.sticker,
-            rarity,
-            xp: r.xp,
-          }),
-          levelUp(before, json.me),
-        ],
-        'ok',
-      );
-      const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(r.sticker)}"]`);
-      slot?.closest('.ln-slot')?.classList.add('is-new');
+    // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
+    if (action === 'stoke' && !r.wait) {
+      flare();
+      // A stoke can start a spark round (after the answer): Ably says so; else asked soon
+      if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
     }
+    // A claim's sticker, or the daily bonus's (the first rewarded stoke of the day)
+    const found =
+      action === 'claim' && !r.gone
+        ? { id: r.sticker, shiny: r.shiny }
+        : r.daily
+          ? { id: r.daily.sticker, shiny: r.daily.shiny }
+          : null;
+    // (a press before the sticker shows, or straight after a miss, says nothing: the server
+    // sends no words for it, and "Something went wrong" was shown in their place)
+    if (!r.early) tell(json.notice, r.wait || r.gone ? '' : 'ok', 'ln-toast', found ? [found] : []);
+    if (found) markNew(found.id);
   } catch {
     say([t('failed')], 'bad');
   } finally {
     state.busy = false;
     tick();
+    freeButtons(); // they wait while a stoke or claim is on its way
   }
 }
 
@@ -353,10 +2218,23 @@ async function test(btn) {
     const r = json.result || {};
     if (what === 'rarity') {
       const n = Object.keys(r.rarity?.might || {}).length;
+      const unlinked = r.rarity?.unlinked || [];
       say(
-        [r.rarity ? t('test_rarity_done', { n }) : t('test_rarity_none')],
+        r.rarity
+          ? [
+              t('test_rarity_done', { n }),
+              ...(unlinked.length
+                ? [t('test_rarity_unlinked', { names: unlinked.join(', ') })]
+                : []),
+            ]
+          : [t('test_rarity_none')],
         r.rarity ? 'ok' : 'bad',
       );
+    } else if (what === 'sparks') {
+      say([t(r.started ? 'test_sparks_started' : 'test_sparks_busy')], r.started ? 'ok' : 'bad');
+      if (r.started && !push.on) setTimeout(() => pollRound(true), 600);
+    } else if (what === 'end' && json.beacon.event && !json.beacon.event.on) {
+      // (the ending's own notice says how it went)
     } else say([t('test_done')], 'ok');
   } catch {
     say([t('failed')], 'bad');
@@ -374,18 +2252,179 @@ function take(json) {
   state.failed = 0;
   $('ln-status').hidden = true;
   draw();
+  if (json.round) showRound(json.round);
+  if (json.push) startPush();
+  if (!device.synced && 'devicePush' in json) syncDevice();
+}
+
+/**
+ * The beacon as Ably tells it (a stoke, a sticker falling or a claim, here or in Discord), so a
+ * waiting sticker shows at once, not at the next check (owner, 2026-12-17). Older news than
+ * the page's last answer is skipped. The news is everyone's, so whether the last stoke was
+ * this player's is kept from the page's own answer when it's the same stoke.
+ */
+function takeBeacon(d) {
+  if (!state.data || !d || typeof d !== 'object' || !d.beacon || typeof d.now !== 'number') return;
+  if (d.now < state.data.now) return;
+  const was = state.data.beacon?.event;
+  const ev = d.beacon.event;
+  if (ev?.on && (!was?.on || was.at !== ev.at)) alertAway(`ev:${ev.at}`, eventTitle(ev));
+  const old = state.data.beacon?.last;
+  const last = d.beacon.last
+    ? { ...d.beacon.last, mine: Boolean(old?.mine && old.at === d.beacon.last.at) }
+    : null;
+  const { event, ask } = ownEvent(was, ev);
+  state.data = { ...state.data, now: d.now, beacon: { ...d.beacon, last, event } };
+  state.got = Date.now();
+  state.skew = d.now - state.got;
+  drawFire();
+  if (d.act && typeof d.act === 'object') feed(d.act);
+  if (ask) check();
+}
+
+/**
+ * The live news' event with this player's own part put back. The news is the same for
+ * everyone, so it can't say who helped or whose a gift is (2026-12-23: another player's press
+ * gave a helper their button back, and an ending by someone else lost them their gift's
+ * picture). The same event: what this page knew is kept; and where the news can't tell (it
+ * ended, or a new gift was found, and this player took part) the page keeps what it had and
+ * asks for its own answer (`ask`).
+ */
+function ownEvent(was, ev) {
+  if (!ev || !was || was.at !== ev.at) return { event: ev, ask: false };
+  const part = Boolean(was.mine || was.mySearch);
+  const gifts = (ev.gifts || []).map((g) => ({
+    ...g,
+    mine: (was.gifts || []).some((x) => x.mine && x.sticker === g.sticker && x.name === g.name),
+  }));
+  const unsure = part && ((was.on && !ev.on) || (ev.gifts || []).length > (was.gifts || []).length);
+  if (unsure) return { event: was, ask: true };
+  const own = {};
+  if ('mine' in was) own.mine = was.mine;
+  if ('mySearch' in was) own.mySearch = was.mySearch;
+  return { event: { ...ev, ...own, gifts }, ask: false };
+}
+
+// --- The live feed (owner, 2026-12-20: '"X stoked" with a profile picture shown as a
+// notification on the left of the image, rising and fading') ---
+
+const FEED_KINDS = [
+  'stoke',
+  'relight',
+  'claim',
+  'shield',
+  'calmed',
+  'search',
+  'caught',
+  'dry',
+  'dried',
+  'kindling',
+  'chip',
+  'bought',
+];
+const FEED_MS = 4500; // how long a bubble rises and fades (the CSS animation's length)
+const FEED_GAP_MS = 700; // between bubbles arriving together
+const FEED_MAX = 4;
+// This tab, as the live feed knows it: a random word, new with each page load
+const FEED_TAB = Array.from(crypto.getRandomValues(new Uint8Array(6)), (x) =>
+  x.toString(16).padStart(2, '0'),
+).join('');
+const feedQueue = [];
+let feedAt = 0;
+
+/** Someone else's stoke, claim or help: a bubble over the image's left, queued if several. */
+function feed(act) {
+  if (!FEED_KINDS.includes(act.kind) || typeof act.name !== 'string' || !act.name) return;
+  // This tab's own (its notice says it); the player's own from Discord or another tab show
+  if (act.tab && act.tab === FEED_TAB) return;
+  if (document.hidden) return;
+  feedQueue.push(act);
+  if (feedQueue.length > FEED_MAX) feedQueue.shift();
+  if (feedQueue.length === 1) setTimeout(nextFeed, Math.max(0, feedAt + FEED_GAP_MS - Date.now()));
+}
+
+function nextFeed() {
+  const act = feedQueue[0];
+  if (!act) return;
+  feedAt = Date.now();
+  const box = $('ln-feed');
+  const s = act.sticker && state.data?.stickers.find((x) => x.id === act.sticker);
+  const key = act.kind === 'claim' && act.shiny ? 'feed_claim_shiny' : `feed_${act.kind}`;
+  // Who on the first line (only the name shortened if it's long), what they did on the second,
+  // never cut (owner, 2026-12-20: a long name hid what happened). The alliance tag is left out
+  // here: nearly everyone on the page is in it.
+  const who = act.name.replace(/^\[[^\]]{1,8}\]\s*/, '') || act.name;
+  const MARK = '\u0001';
+  const said = t(key, { name: MARK, sticker: s?.name || act.sticker || '' });
+  const item = document.createElement('div');
+  item.className = `ln-feed-item is-${act.kind}`;
+  const face = document.createElement('span');
+  face.className = 'ln-feed-face';
+  face.textContent = [...act.name][0]?.toUpperCase() || '?';
+  if (/^https:\/\/cdn\.discordapp\.com\//.test(act.avatar || '')) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.width = 28;
+    img.height = 28;
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove());
+    img.src = act.avatar;
+    face.append(img);
+  }
+  const words = document.createElement('span');
+  words.className = 'ln-feed-text';
+  const did = document.createElement('span');
+  did.className = 'ln-feed-did';
+  if (said.startsWith(MARK)) {
+    // "{name} stoked": the name above, the rest under it
+    const name = document.createElement('span');
+    name.className = 'ln-feed-who';
+    name.textContent = who;
+    did.textContent = said.slice(MARK.length).trim();
+    words.append(name, did);
+  } else {
+    // A language that puts the name later: one text, up to two lines
+    did.textContent = said.replace(MARK, who);
+    words.append(did);
+  }
+  words.title = said.replace(MARK, act.name);
+  item.append(face, words);
+  box.append(item);
+  while (box.children.length > FEED_MAX) box.firstElementChild.remove();
+  setTimeout(() => item.remove(), FEED_MS);
+  feedQueue.shift();
+  if (feedQueue.length) setTimeout(nextFeed, FEED_GAP_MS);
 }
 
 async function check() {
   clearTimeout(state.timer);
   if (document.hidden) return;
   try {
-    const { ok, status, json } = await api('GET');
+    // The place in WLO only on the first look (then after the player's own stokes and claims)
+    const { ok, status, json } = await api('GET', null, { place: !state.place });
     if (status === 401) return gate('signed-out');
-    if (status === 403) return gate('not-wlo');
+    if (status === 403) {
+      // May no longer play: this device's alerts stop too (2026-12-23: they went on for up
+      // to 30 days, with no way left to turn them off but the browser's own settings). Only
+      // once it has lasted: a "no" can be Discord not answering for a few minutes.
+      state.refusedAt ||= Date.now();
+      if (Date.now() - state.refusedAt >= REFUSED_MS) dropDevice();
+      state.timer = setTimeout(check, REFUSED_MS / 2);
+      return gate('not-wlo');
+    }
     if (!ok || !json.beacon) throw new Error(json.error || String(status));
+    state.refusedAt = 0;
     gate('');
-    take(json);
+    // (An answer older than what the page already shows, overtaken by a press's own answer
+    // or the live news while it was on its way, isn't put back)
+    if (!state.data || !(json.now < state.data.now)) take(json);
+    // A sticker fell a moment ago and isn't shown yet (the server holds it until Discord has
+    // it): look again when it is, in case this page missed the news
+    if (json.beacon.recheck > 0) {
+      state.timer = setTimeout(check, Math.min(5000, json.beacon.recheck) + 150);
+      return;
+    }
   } catch (err) {
     state.failed += 1;
     const msg = $('ln-status');
@@ -393,13 +2432,722 @@ async function check() {
     msg.hidden = false;
     console.warn('Lantern:', err.message || err);
   }
-  state.timer = setTimeout(check, CHECK_MS * Math.min(4, 1 + state.failed));
+  schedule();
+}
+
+/** The next check: sooner without the live news, none while the player is away. */
+function schedule() {
+  clearTimeout(state.timer);
+  state.paused = Date.now() - state.input > IDLE_MS;
+  if (state.paused) return;
+  const every = push.on ? CHECK_LIVE_MS : CHECK_MS;
+  state.timer = setTimeout(check, every * Math.min(4, 1 + state.failed));
+}
+
+/** The player is here: a paused page looks again at once. */
+function present() {
+  state.input = Date.now();
+  if (!state.paused || document.hidden) return;
+  state.paused = false;
+  check();
 }
 
 function gate(which) {
   $('ln-signed-out').hidden = which !== 'signed-out';
   $('ln-not-wlo').hidden = which !== 'not-wlo';
   $('ln-body').hidden = which !== '';
+  // ("Loading…" isn't left above "Sign in to play")
+  if (which) $('ln-status').hidden = true;
+}
+
+// --- The spark round (step S4b) ---
+
+// Stained glass, as Discord's picture (api/_lantern_sparkpic.js): 🔴 🟠 🟡 🟢 🔵
+const LANTERN_COLORS = ['#c62828', '#ef6c00', '#fbc02d', '#2e7d32', '#1565c0'];
+
+/**
+ * A hanging lantern: the painted one Discord's picture uses (images/lantern/lamps/, from
+ * Gemini's layers by _scripts/lantern_lamps.py, its glass in the lantern's colour).
+ */
+const lanternImg = (col) =>
+  `<img class="ln-lamp" src="/images/lantern/lamps/lamp-${col}.webp" width="240" height="493" alt="" draggable="false">`;
+const ROUND_POLL_MS = 2000;
+const roundEnd = (rd) => rd.start + rd.steps * STEP_MS;
+
+/** A round as the server tells it (from a check, a press or Ably): shown, or brought up to date. */
+function showRound(feed) {
+  if (!feed?.id) return;
+  let rd = state.round;
+  if (!rd || rd.id !== feed.id) {
+    if (rd && !rd.over) endRound();
+    if (feed.over || serverNow() >= roundEnd(feed)) return;
+    rd = state.round = {
+      id: feed.id,
+      seed: feed.seed,
+      start: feed.start,
+      steps: feed.steps,
+      list: roundSparks(feed.seed, feed.steps),
+      caught: new Set(),
+      scores: [],
+      mine: { n: 0, xp: 0, coins: 0, shiny: [] },
+      blockedUntil: 0,
+      bursts: [],
+      over: false,
+    };
+    $('ln-app').classList.add('is-round');
+    $('ln-round').hidden = false;
+    $('ln-round-info').hidden = false;
+    say([], '', 'ln-round-toast');
+    announce(t('round_started'));
+    alertAway(`rd:${feed.id}`, t('round_title'));
+    runRound();
+    pollRound();
+  }
+  for (const i of feed.caught || []) {
+    if (!rd.caught.has(i)) {
+      rd.caught.add(i);
+      rd.bursts.push({ col: rd.list[i]?.col ?? 0, at: performance.now() });
+    }
+  }
+  rd.scores = feed.scores || rd.scores;
+  $('ln-round-scores').textContent = rd.scores.length
+    ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
+    : '';
+  if (feed.over) endRound();
+  if (feed.prizes) showPrizes(rd, feed.prizes, feed.shiny || []);
+}
+
+/**
+ * The stickers found at the round's end, and others' Shiny ones caught during it (the player's
+ * own are in the summary already), under its summary (once).
+ */
+function showPrizes(rd, prizes, shiny = []) {
+  if (rd.prized || state.round !== rd) return;
+  rd.prized = true;
+  const me = state.data?.me?.name;
+  const others = shiny
+    .filter((f) => f.name !== me)
+    .map((f) => {
+      const s = state.data?.stickers.find((x) => x.id === f.sticker);
+      return t('round_shiny_other', {
+        name: f.name,
+        sticker: s?.name || f.sticker,
+        rarity: rarityName(f.rarity),
+      });
+    });
+  if (!prizes.length && !others.length) return;
+  const lines = others.concat(
+    prizes.map((p) => {
+      const s = state.data?.stickers.find((x) => x.id === p.sticker);
+      return t('event_gift', {
+        name: p.name,
+        sticker: s?.name || p.sticker,
+        rarity: rarityName(p.rarity),
+      });
+    }),
+  );
+  // Their own (by name: the round's news has no IDs) with its picture, as Discord's summary
+  const mine = prizes.find((p) => p.name === me);
+  const toast = $('ln-round-toast');
+  tell(
+    [...noticeLines(toast), ...lines],
+    toast.dataset.tone || '',
+    'ln-round-toast',
+    mine ? [{ id: mine.sticker }] : [],
+  );
+  $('ln-round-info').hidden = false;
+  announce(lines.join(' '));
+  check();
+}
+
+/** Without Ably: the round asked for every 2 s while one runs (`look`: once, to find one). */
+async function pollRound(look = false) {
+  clearTimeout(state.roundTimer);
+  const rd = state.round;
+  if (push.on || document.hidden || (!rd && !look) || rd?.over) return;
+  try {
+    const { ok, json } = await api('GET', null, { what: 'round' });
+    if (ok) {
+      state.skew = json.now - Date.now();
+      if (json.round) showRound(json.round);
+      else if (state.round && serverNow() >= roundEnd(state.round) - STEP_MS) endRound();
+    }
+  } catch {
+    // the next one tries again
+  }
+  if (state.round && !state.round.over) state.roundTimer = setTimeout(pollRound, ROUND_POLL_MS);
+}
+
+/** The round is over: the lanterns go, and the player is told what they caught. */
+function endRound() {
+  const rd = state.round;
+  if (!rd || rd.over) return;
+  rd.over = true;
+  clearTimeout(state.roundTimer);
+  $('ln-app').classList.remove('is-round');
+  $('ln-round').hidden = true;
+  const m = rd.mine;
+  const lines = [
+    m.n ? tn('round_over_some', m.n, { xp: m.xp, coins: m.coins }) : t('round_over_none'),
+  ];
+  for (const f of m.shiny) {
+    const s = state.data?.stickers.find((x) => x.id === f.sticker);
+    lines.push(
+      t('round_shiny', { name: s?.name || f.sticker, rarity: rarityName(f.rarity), xp: f.xp }),
+    );
+  }
+  say(lines, '', 'ln-round-toast');
+  $('ln-round-scores').textContent = rd.scores.length
+    ? `🏮 ${rd.scores.map((x) => `${x.name} ${x.n}`).join(' · ')}`
+    : '';
+  announce(lines.join(' '));
+  // The player's numbers (XP, coins, album) brought up to date; the summary stays a while
+  setTimeout(() => {
+    if (state.round === rd) $('ln-round-info').hidden = true;
+  }, 20000);
+  if (m.n) check();
+  // The stickers found at the end: with Ably in the round's last word, else asked for
+  setTimeout(async () => {
+    if (rd.prized || state.round !== rd) return;
+    try {
+      const { ok, json } = await api('GET', null, { what: 'round' });
+      if (ok && json.last?.id === rd.id) showPrizes(rd, json.last.prizes || []);
+    } catch {
+      // none shown
+    }
+  }, 6000);
+}
+
+/** A lantern pressed: the spark there now (or a moment ago), if nobody was quicker. */
+async function catchAt(col) {
+  const rd = state.round;
+  if (!rd || rd.over || Date.now() < rd.blockedUntil) return;
+  const btn = document.querySelector(`.ln-lantern[data-col="${col}"]`);
+  btn?.classList.remove('is-pressed');
+  void btn?.offsetWidth;
+  btn?.classList.add('is-pressed');
+  try {
+    const { ok, json } = await api('POST', { action: 'lantern-catch', round: rd.id, col });
+    if (!ok) return say([json.error || t('failed')], 'bad', 'ln-round-toast');
+    const r = json.result || {};
+    if (r.result === 'caught') {
+      rd.mine.n += 1;
+      rd.mine.xp += r.xp || 0;
+      rd.mine.coins += r.coins || 0;
+      if (r.shiny) rd.mine.shiny.push(r.shiny);
+      const lines = [t('round_caught', { xp: r.xp, coins: r.coins })];
+      if (r.shiny) {
+        const s = state.data?.stickers.find((x) => x.id === r.shiny.sticker);
+        lines.push(
+          t('round_shiny', {
+            name: s?.name || r.shiny.sticker,
+            rarity: rarityName(r.shiny.rarity),
+            xp: r.shiny.xp,
+          }),
+        );
+      }
+      tell(
+        lines,
+        'ok',
+        'ln-round-toast',
+        r.shiny ? [{ id: r.shiny.sticker.id || r.shiny.sticker, shiny: true }] : [],
+      );
+    } else if (r.result === 'taken') {
+      say([t('round_taken')], '', 'ln-round-toast');
+    } else if (r.result === 'none' || r.result === 'quick') {
+      // Pressing every lantern doesn't pay: a miss rests them all a moment (as the server)
+      rd.blockedUntil = Date.now() + 1500;
+      document.querySelector('.ln-lanterns').classList.add('is-resting');
+      setTimeout(() => document.querySelector('.ln-lanterns').classList.remove('is-resting'), 1500);
+      say([t('round_none')], 'bad', 'ln-round-toast');
+    }
+    if (json.round) showRound(json.round);
+    else if (r.result === 'over') endRound();
+  } catch {
+    say([t('failed')], 'bad', 'ln-round-toast');
+  }
+}
+
+/**
+ * Where a spark is drawn: p is how far through its flight it is, in steps since it was born
+ * (the server's rows: 3 just above the fire at 0, the lanterns' row 0 from 3 to 5, when it can
+ * be caught). Sparks fan out from the flames towards their lantern's column.
+ */
+function sparkPlace(col, p, box) {
+  const still = calm();
+  const q = still ? Math.floor(p) : p;
+  const row = q < 0 ? ROWS - 1 + Math.min(0.9, -q * 1.5) : Math.max(0, ROWS - 1 - q);
+  const spread = 1 - (row / (ROWS - 1)) * 0.76;
+  const colX = (box.w / COLS) * (col + 0.5);
+  const topY = box.lanternY + box.h * 0.12;
+  return {
+    x: box.fireX + (colX - box.fireX) * Math.max(0, Math.min(1, spread)),
+    y: topY + ((box.fireY - topY) * row) / (ROWS - 1 + 0.9),
+  };
+}
+
+/** The round's sparks, every frame (every step with less motion), until it ends. */
+function runRound() {
+  const canvas = $('ln-round-sparks');
+  const ctx = canvas.getContext('2d');
+  const frame = () => {
+    const rd = state.round;
+    if (!rd || rd.over) return;
+    if (serverNow() >= roundEnd(rd)) {
+      // The last sparks have flown; the server's word ends it (or the poll / a moment later)
+      setTimeout(() => state.round === rd && endRound(), push.on ? 4000 : 2500);
+      ctx?.clearRect(0, 0, canvas.width, canvas.height);
+      return;
+    }
+    requestAnimationFrame(frame);
+    const step = (serverNow() - rd.start) / STEP_MS;
+    $('ln-round-time-fill').style.width = `${Math.max(0, 100 - (step / rd.steps) * 100)}%`;
+    if (!ctx) return;
+    const dpr = window.devicePixelRatio || 1;
+    const cw = Math.round(canvas.clientWidth * dpr);
+    const ch = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+    ctx.clearRect(0, 0, cw, ch);
+    const stage = $('ln-round').getBoundingClientRect();
+    const fire = $('ln-brazier').getBoundingClientRect();
+    // The picture, not its button (the whole column)
+    const lantern = document.querySelector('.ln-lantern .ln-lamp').getBoundingClientRect();
+    const k = cw / Math.max(1, stage.width);
+    const box = {
+      w: cw,
+      h: ch,
+      fireX: (fire.left + fire.width / 2 - stage.left) * k,
+      fireY: (fire.top + fire.height * 0.36 - stage.top) * k,
+      // The glass's middle (66% down the picture)
+      lanternY: (lantern.top + lantern.height * 0.66 - stage.top) * k,
+    };
+    const ready = new Set();
+    const r = Math.max(5, cw / 34);
+    rd.list.forEach((sp, i) => {
+      if (rd.caught.has(i)) return;
+      const p = step - sp.born;
+      if (p < -0.6 || p >= 5) return;
+      if (p >= 3) ready.add(sp.col);
+      const { x, y } = sparkPlace(sp.col, p, box);
+      const fade = p >= 4 ? 1 - (p - 4) : p < 0 ? 1 + p / 0.6 : 1;
+      const pulse = p >= 3 && !calm() ? 1 + 0.18 * Math.sin(step * Math.PI * 4) : 1;
+      ctx.globalAlpha = Math.max(0, fade);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.2 * pulse);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.25, '#fff3b0');
+      g.addColorStop(0.6, 'rgba(255, 190, 70, 0.55)');
+      g.addColorStop(1, 'rgba(255, 140, 30, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.2 * pulse, 0, Math.PI * 2);
+      ctx.fill();
+      if (!calm() && p > 0 && p < 3) {
+        ctx.globalAlpha = Math.max(0, fade) * 0.45;
+        ctx.fillStyle = '#ffcf5a';
+        ctx.beginPath();
+        ctx.ellipse(x, y + r * 1.6, r * 0.35, r * 1.3, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    // Catches: a short burst of the lantern's colour
+    const nowMs = performance.now();
+    rd.bursts = rd.bursts.filter((b) => nowMs - b.at < 600);
+    for (const b of rd.bursts) {
+      const a = (nowMs - b.at) / 600;
+      const x = (cw / COLS) * (b.col + 0.5);
+      ctx.globalAlpha = 1 - a;
+      ctx.strokeStyle = LANTERN_COLORS[b.col];
+      ctx.lineWidth = r * 0.5;
+      ctx.beginPath();
+      ctx.arc(x, box.lanternY, r * (1.5 + a * 3), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    document.querySelectorAll('.ln-lantern').forEach((btn) => {
+      btn.classList.toggle('is-ready', ready.has(Number(btn.dataset.col)));
+    });
+  };
+  requestAnimationFrame(frame);
+}
+
+// Live news of rounds and of the beacon through Ably (as the planning board's,
+// js/map-session.js): connected while the page is in view; if it can't connect, the page asks
+// instead, and tries again later, waiting longer each time (5 s, 10 s, … up to 5 minutes).
+// It used to give up for good after three failures (2026-12-20: phones and the installed app
+// lose connections often, and were left on the 30-second checks). Only a site with no Ably
+// key (no_push) stops trying.
+const push = {
+  on: false,
+  realtime: null,
+  failed: 0,
+  starting: false,
+  retry: null,
+  away: 0,
+  why: '', // why the last try failed (Ably's code and words, or the step), shown under Info
+};
+
+/** Under Info: whether the live updates are on, and if not, why (owner, 2026-12-20). */
+function drawLive() {
+  const el = $('ln-live');
+  if (!el) return;
+  el.textContent = push.on
+    ? t('live_on')
+    : push.starting || (push.realtime && !push.why)
+      ? t('live_connecting')
+      : push.why
+        ? t('live_off', { why: push.why })
+        : t('live_off_plain');
+}
+const PUSH_RETRY_MAX_MS = 5 * 60 * 1000;
+function retryPush() {
+  clearTimeout(push.retry);
+  if (push.failed >= 99) return;
+  const wait = Math.min(PUSH_RETRY_MAX_MS, 5000 * 2 ** Math.max(0, push.failed - 1));
+  push.retry = setTimeout(startPush, wait);
+}
+async function startPush() {
+  if (push.realtime || push.starting || push.failed >= 99 || document.hidden) return;
+  clearTimeout(push.retry);
+  push.starting = true;
+  try {
+    const first = await api('GET', null, { what: 'push' });
+    if (!first.ok || !first.json.token) {
+      if (first.json?.code === 'no_push') push.failed = 99;
+      throw new Error(first.json?.code || `token ${first.status}`);
+    }
+    const inDiscord = document.documentElement.classList.contains('in-discord');
+    if (inDiscord) await (await import('/js/activity-frame.js')).connect();
+    const { createClient, WebSocketTransport, FetchRequest } = await import('/js/ably.js');
+    let token = first.json.token;
+    const realtime = createClient({
+      plugins: { WebSocketTransport, FetchRequest },
+      clientId: first.json.clientId,
+      authCallback: (_params, done) => {
+        if (token) {
+          done(null, token);
+          token = '';
+          return;
+        }
+        api('GET', null, { what: 'push' }).then(
+          (r) => done(null, r.json?.token || null),
+          (err) => done(err?.message || 'token', null),
+        );
+      },
+      echoMessages: false,
+      ...(inDiscord ? { fallbackHosts: [] } : {}),
+    });
+    push.realtime = realtime;
+    realtime.connection.on((change) => {
+      const r = change.reason;
+      // (80017: closed by this page, after the channel's refusal or while hidden: that reason
+      // stays)
+      if (r && (r.code || r.message) && r.code !== 80017)
+        push.why = [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ');
+      else if (change.current === 'connected') push.why = '';
+      drawLive();
+      // Ably gave up on this connection (it retries 'disconnected' and 'suspended' itself):
+      // a new one later
+      if (['failed', 'closed'].includes(change.current) && push.realtime === realtime) {
+        push.realtime = null;
+        push.failed += 1;
+        retryPush();
+      }
+      const on = change.current === 'connected';
+      if (on === push.on) return;
+      const again = on && push.was;
+      push.on = on;
+      drawLive();
+      if (on) {
+        push.was = true;
+        push.failed = 0;
+      }
+      if (!on && !state.paused) schedule(); // back to the 30-second checks
+      // Lost: back to asking (and a round under way is asked for at once)
+      if (!on && state.round && !state.round.over) pollRound();
+      // Connected again: one look at once for whatever was missed meanwhile (also on a page
+      // left untouched, whose checks have stopped: it would otherwise stay out of date)
+      if (again) check();
+      if (on && state.round && !state.round.over) pollRound(true);
+    });
+    const channel = realtime.channels.get(first.json.channel);
+    channel
+      .subscribe('round', (msg) => {
+        const d = msg.data;
+        if (!d || typeof d !== 'object') return;
+        if (typeof d.now === 'number') state.skew = d.now - Date.now();
+        showRound(d);
+      })
+      ?.catch?.(() => {});
+    channel.subscribe('beacon', (msg) => takeBeacon(msg.data))?.catch?.(() => {});
+    // Connected but the channel refused (a channel rule or the token's rights): no news would
+    // come while the page believed it was live, so it's closed and tried again later, the page
+    // asking every 30 seconds meanwhile, and the reason shown under Info
+    channel.on?.((c) => {
+      if (!['failed', 'suspended'].includes(c.current) || push.realtime !== realtime) return;
+      const r = c.reason;
+      push.why = `${t('live_channel')}: ${
+        r ? [r.code, String(r.message || '').slice(0, 80)].filter(Boolean).join(' ') : c.current
+      }`;
+      console.warn('Lantern live updates: channel', c.current, r);
+      try {
+        realtime.close();
+      } catch {
+        // already closed
+      }
+    });
+  } catch (err) {
+    push.why = String(err?.message || err || 'error').slice(0, 80);
+    push.failed += 1;
+    retryPush();
+  } finally {
+    push.starting = false;
+    drawLive();
+  }
+}
+function stopPush() {
+  try {
+    push.realtime?.close();
+  } catch {
+    // already closed
+  }
+  clearTimeout(push.retry);
+  push.realtime = null;
+  push.on = false;
+  push.was = false;
+  drawLive();
+}
+
+// --- Alerts while the page is in the background (owner, 2026-12-20: an event ended in
+// Discord before it showed on the website, whose live news stopped as soon as the tab was
+// hidden). For 10 minutes after the tab is hidden the live news stays on: an event or a spark
+// round starting flashes the tab's title, and, for players who turned "Alert me" on, the
+// browser shows a notification. After that, or once the page is closed, nothing is told.
+
+const AWAY_PUSH_MS = 10 * 60 * 1000;
+const ALERTS_KEY = 'ln-alerts';
+const alerts = { title: '', flash: 0, told: new Set(), notes: [] };
+
+/** Notifications can be asked for here (not inside Discord, and only on a secure page). */
+const canNotify = () =>
+  'Notification' in window &&
+  window.isSecureContext &&
+  !document.documentElement.classList.contains('in-discord');
+const alertsOn = () =>
+  canNotify() && Notification.permission === 'granted' && stored(ALERTS_KEY) === '1';
+
+/** Something to come back for, told once while the tab is hidden. */
+function alertAway(key, text) {
+  if (!document.hidden || alerts.told.has(key)) return;
+  alerts.told.add(key);
+  if (!alerts.title) alerts.title = document.title;
+  clearInterval(alerts.flash);
+  let on = true;
+  document.title = text;
+  alerts.flash = setInterval(() => {
+    on = !on;
+    document.title = on ? text : alerts.title;
+  }, 1000);
+  // (not when this device gets phone alerts: the same news comes that way, and a desktop
+  // with the tab in the background was told twice)
+  if (alertsOn() && !device.on) notify(text);
+}
+
+/** A notification; tapping it brings the page back. Phones need the site's worker for it. */
+async function notify(text) {
+  const opts = {
+    body: text,
+    tag: 'ln-alert',
+    icon: '/images/favicon.png',
+    data: { url: location.href },
+  };
+  try {
+    const n = new Notification(t('page_title'), opts);
+    n.onclick = () => {
+      window.focus();
+      n.close();
+    };
+    alerts.notes.push(n);
+  } catch {
+    try {
+      const reg = await navigator.serviceWorker?.getRegistration();
+      await reg?.showNotification(t('page_title'), opts);
+    } catch {
+      // (not on this browser: the title still flashes)
+    }
+  }
+}
+
+/** Back on the page: the title as it was, and its notifications gone. */
+function calmAlerts() {
+  clearInterval(alerts.flash);
+  if (alerts.title) document.title = alerts.title;
+  alerts.title = '';
+  for (const n of alerts.notes.splice(0)) n.close();
+  navigator.serviceWorker
+    ?.getRegistration()
+    .then((reg) => reg?.getNotifications())
+    // (the page's own "ln-alert", and a phone alert's "ln-<kind>": sw.js 5c)
+    .then((list) => list?.forEach((n) => /^ln-/.test(n.tag || '') && n.close()))
+    .catch(() => {});
+}
+
+/** The "Alert me" switch under the Stoke button: asks the browser the first time. */
+function drawAlertsBtn() {
+  const btn = $('ln-alerts');
+  btn.hidden = !canNotify();
+  const on = !btn.hidden && alertsOn();
+  $('ln-alert-drops').hidden = !(on && device.on);
+  $('ln-alert-drops-box').checked = stored(DROPS_KEY) === '1';
+  // iPhone and iPad: Web Push only from the Home Screen
+  const hint = $('ln-alerts-device');
+  hint.hidden = !(on && !device.on && isApple() && !standalone());
+  hint.textContent = hint.hidden ? '' : t('alerts_ios');
+  if (btn.hidden) return;
+  btn.setAttribute('aria-pressed', String(on));
+  $('ln-alerts-text').textContent = t(on ? 'alerts_on' : 'alerts_off');
+}
+
+// --- Phone alerts (owner, 2026-12-20): Web Push (api/_lantern_alerts.js), so this device is
+// told with the page closed: a spark round or an event starting, the fire nearly out, and
+// stickers if the player asks. On with "Alert me" where the browser can (not in Discord; on
+// iPhone and iPad only from the Home Screen); the device is saved again on every visit.
+
+const DROPS_KEY = 'ln-alert-drops';
+const device = { synced: false, on: false };
+const isApple = () =>
+  /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = () =>
+  window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true;
+const canPush = () =>
+  canNotify() &&
+  'PushManager' in window &&
+  'serviceWorker' in navigator &&
+  Boolean(state.data?.devicePush);
+const b64u = (bytes) =>
+  btoa(String.fromCharCode(...bytes))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+const fromB64u = (s) =>
+  Uint8Array.from(
+    atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)),
+    (c) => c.charCodeAt(0),
+  );
+
+/** This device's subscription (made, or made again for a new key, when `make`). */
+/** This device's alerts off, for someone who may no longer play. Quietly; once a visit. */
+const REFUSED_MS = 30 * 60 * 1000;
+let dropped = false;
+async function dropDevice() {
+  if (dropped || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  dropped = true;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    const sub = await reg?.pushManager?.getSubscription();
+    if (!sub) return;
+    await api('POST', { action: 'lantern-device', off: true, sub: { endpoint: sub.endpoint } });
+    await sub.unsubscribe();
+  } catch {
+    // (tried again on the next visit)
+  }
+}
+
+async function deviceSub(make) {
+  const reg = await Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, no) => setTimeout(() => no(new Error('no worker')), 5000)),
+  ]);
+  let sub = await reg.pushManager.getSubscription();
+  const key = state.data.devicePush;
+  const had = sub?.options?.applicationServerKey;
+  if (sub && make && had && b64u(new Uint8Array(had)) !== key) {
+    // (the server's key changed: the old address is forgotten there too, or it's tried on
+    // every alert until it ages out)
+    await api('POST', {
+      action: 'lantern-device',
+      off: true,
+      sub: { endpoint: sub.endpoint },
+    }).catch(() => {});
+    await sub.unsubscribe();
+    sub = null;
+  }
+  if (!sub && make) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: fromB64u(key),
+    });
+  }
+  return sub;
+}
+
+/** Saves this device for alerts (or forgets it, alerts off). `told`: say so once it works. */
+async function syncDevice(told = false) {
+  device.synced = true;
+  if (!canPush()) {
+    device.on = false;
+    drawAlertsBtn();
+    return;
+  }
+  try {
+    if (!alertsOn()) {
+      const sub = await deviceSub(false);
+      if (sub) {
+        await api('POST', { action: 'lantern-device', off: true, sub: { endpoint: sub.endpoint } });
+        await sub.unsubscribe();
+      }
+      device.on = false;
+    } else {
+      const sub = await deviceSub(true);
+      const { ok } = await api('POST', {
+        action: 'lantern-device',
+        sub: sub.toJSON(),
+        drops: stored(DROPS_KEY) === '1',
+        lang: (document.documentElement.lang || 'en').slice(0, 2),
+        path: location.pathname,
+      });
+      device.on = ok;
+      if (ok && told) say([t('alerts_device_said')], 'ok');
+    }
+  } catch {
+    device.on = false;
+  }
+  drawAlertsBtn();
+}
+
+function toggleDrops(e) {
+  try {
+    localStorage.setItem(DROPS_KEY, e.target.checked ? '1' : '0');
+  } catch {
+    // (not remembered)
+  }
+  syncDevice();
+}
+
+async function toggleAlerts() {
+  const keep = (v) => {
+    try {
+      localStorage.setItem(ALERTS_KEY, v);
+    } catch {
+      // (not remembered)
+    }
+  };
+  if (alertsOn()) keep('0');
+  else {
+    const got =
+      Notification.permission === 'default'
+        ? await Notification.requestPermission()
+        : Notification.permission;
+    if (got === 'granted') {
+      keep('1');
+      say([t('alerts_said')], 'ok');
+    } else say([t('alerts_blocked')], 'bad');
+  }
+  drawAlertsBtn();
+  await syncDevice(true);
 }
 
 // --- Embers over the brazier ---
@@ -425,14 +3173,19 @@ function runEmbers() {
     const w = cw;
     const h = ch;
     const scale = w / 300;
+    const black = isDark($('ln-app').dataset.lnFlame);
     if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
+      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
+      // its colour (white over gold and white)
+      const smoke = black && Math.random() < 0.6;
       embers.parts.push({
         x: w * (0.38 + Math.random() * 0.24),
         y: h * 0.5,
         vx: (Math.random() - 0.5) * 0.5 * scale,
-        vy: -(0.6 + Math.random() * 1.1) * scale,
+        vy: -(0.6 + Math.random() * 1.1) * scale * (smoke ? 0.55 : 1),
         life: 1,
-        r: (0.8 + Math.random() * 1.8) * scale,
+        r: (0.8 + Math.random() * 1.8) * scale * (smoke ? 3 : 1),
+        smoke,
       });
     }
     ctx.clearRect(0, 0, w, h);
@@ -441,10 +3194,12 @@ function runEmbers() {
       p.x += p.vx + Math.sin(p.life * 9) * 0.3 * scale;
       p.y += p.vy;
       p.life -= 0.012;
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.life > 0.6 ? '#fde68a' : p.life > 0.3 ? '#fb923c' : '#b45309';
+      ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
+      const [hot, warm, dim] = embersOf($('ln-app').dataset.lnFlame);
+      ctx.fillStyle = p.smoke ? dim : p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      // Smoke spreads as it rises
+      ctx.arc(p.x, p.y, p.smoke ? p.r * (1.8 - p.life) : p.r, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -489,6 +3244,9 @@ function flare() {
 // --- Start ---
 
 function start() {
+  document.querySelectorAll('.ln-lantern').forEach((btn) => {
+    btn.innerHTML = lanternImg(Number(btn.dataset.col));
+  });
   if (!stored('auth-session')) {
     gate('signed-out');
   } else {
@@ -497,9 +3255,53 @@ function start() {
     check();
   }
   $('ln-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
+  // A notice's close button (owner, 2026-12-20: notices dismissable)
+  $('ln-app').addEventListener('click', (e) => {
+    // Each card closes by itself; the last one clears the notice
+    const x = e.target.closest('.ln-dismiss');
+    if (!x) return;
+    const toast = x.closest('[role="status"]');
+    x.closest('.ln-card').remove();
+    // (a card closed isn't brought back by the next notice joining this one; those still
+    // open stay)
+    if (toast.id === 'ln-toast' && state.toast) {
+      const left = noticeLines(toast);
+      state.toast = left.length ? { ...state.toast, lines: left } : null;
+    }
+    if (!toast.querySelector('.ln-card')) notice(toast, []);
+  });
+  // The game's rules and odds behind "Info ›" (remembered on this device)
+  const info = $('ln-info');
+  const showInfo = (open) => {
+    info.setAttribute('aria-expanded', String(open));
+    $('ln-hint').hidden = !open;
+    $('ln-live').hidden = !open;
+  };
+  try {
+    showInfo(localStorage.getItem('ln-info') === '1');
+  } catch {
+    // (no storage: closed)
+  }
+  info.addEventListener('click', () => {
+    const open = info.getAttribute('aria-expanded') !== 'true';
+    showInfo(open);
+    try {
+      localStorage.setItem('ln-info', open ? '1' : '0');
+    } catch {
+      // (not remembered)
+    }
+  });
+  drawLive();
+  drawAlertsBtn();
+  $('ln-alerts').addEventListener('click', toggleAlerts);
+  $('ln-alert-drops-box').addEventListener('change', toggleDrops);
   $('ln-stoke').addEventListener('click', () => act('stoke'));
   $('ln-brazier').addEventListener('click', () => act('stoke'));
   $('ln-drop').addEventListener('click', () => act('claim'));
+  $('ln-event-acts').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ev-btn');
+    if (btn && !btn.disabled) helpEvent(btn);
+  });
   document.querySelectorAll('[data-test="oil"]').forEach((btn) => {
     btn.textContent = t('test_oil', { n: btn.dataset.value });
   });
@@ -507,18 +3309,112 @@ function start() {
     const btn = e.target.closest('[data-test]');
     if (btn) test(btn);
   });
+  state.sort = stored(SORT_KEY) === 'rarity' ? 'rarity' : 'type';
+  state.tab = TABS.includes(stored(TAB_KEY)) ? stored(TAB_KEY) : 'album';
+  drawTabs();
+  const tabs = document.querySelector('.ln-tabs');
+  tabs.addEventListener('click', (e) => {
+    const tab = e.target.closest('.ln-tab');
+    if (tab) setTab(tab.dataset.tab);
+  });
+  // The arrow keys, Home and End move between the tabs (the tabs pattern)
+  tabs.addEventListener('keydown', (e) => {
+    const shownTabs = TABS.filter((id) => !$(`ln-tab-${id}`).hidden);
+    const at = shownTabs.indexOf(state.tab);
+    const to = {
+      ArrowRight: shownTabs[(at + 1) % shownTabs.length],
+      ArrowLeft: shownTabs[(at - 1 + shownTabs.length) % shownTabs.length],
+      Home: shownTabs[0],
+      End: shownTabs[shownTabs.length - 1],
+    }[e.key];
+    if (!to) return;
+    e.preventDefault();
+    setTab(to, { focus: true });
+  });
+  $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
+  $('ln-achieve').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-ach-shiny');
+    if (btn && !btn.disabled) buyAchShiny(btn);
+  });
+  $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
+  document.querySelector('.ln-sort').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-sort-btn');
+    if (btn) setSort(btn.dataset.sort);
+  });
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-slot-btn');
-    if (btn && !btn.disabled) inspect(btn.dataset.id);
+    if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
   });
   $('ln-inspect').addEventListener('click', (e) => {
-    if (e.target === e.currentTarget) e.currentTarget.close();
+    if (e.target === e.currentTarget) return e.currentTarget.close();
+    const btn = e.target.closest('.ln-reroll-btn');
+    if (btn && !btn.disabled) doReroll(btn);
+    const burnBtn = e.target.closest('.ln-burn-btn');
+    if (burnBtn && !burnBtn.disabled) doBurn(burnBtn);
+    const mergeBtn = e.target.closest('.ln-merge-btn');
+    if (mergeBtn && !mergeBtn.disabled) doMerge(mergeBtn);
+    const altBtn = e.target.closest('.ln-alt-btn');
+    if (altBtn && !altBtn.disabled) doUnlockAlt(altBtn);
+    const showBtn = e.target.closest('.ln-alt-show');
+    if (showBtn && !showBtn.disabled) doShowAlt(showBtn);
+  });
+  $('ln-panels').addEventListener('click', (e) => {
+    const g = e.target.closest('.ln-give');
+    if (g && !g.disabled) return give(g);
+    const sw = e.target.closest('.ln-swatch');
+    if (sw) {
+      if (sw.dataset.pick === 'dark') picked.dark = !picked.dark;
+      else picked[sw.dataset.pick] = sw.dataset.key;
+      if (sw.dataset.pick !== 'look') drawFlames();
+      return drawLooks();
+    }
+    const ch = e.target.closest('.ln-char');
+    if (ch && !ch.disabled) return useVillager(ch);
+    const lb = e.target.closest('.ln-look-btn');
+    if (lb && !lb.disabled) return useLook(lb);
+    const fb = e.target.closest('.ln-flame-btn');
+    if (fb && !fb.disabled) return useFlame(fb);
+    const gg = e.target.closest('.ln-goal-give');
+    if (gg && !gg.disabled) return giveGoal(gg);
+    const w = e.target.closest('.ln-wear');
+    if (w && !w.disabled) return wear(w);
+    const b = e.target.closest('.ln-buy');
+    if (b && !b.disabled) buy(b);
+  });
+  $('ln-round').addEventListener('click', (e) => {
+    const btn = e.target.closest('.ln-lantern');
+    if (btn) catchAt(Number(btn.dataset.col));
+  });
+  // 1–5 press the lanterns while a round runs (not while typing or in a dialog)
+  document.addEventListener('keydown', (e) => {
+    const rd = state.round;
+    if (!rd || rd.over || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('input, select, textarea, dialog')) return;
+    const col = Number(e.key) - 1;
+    if (Number.isInteger(col) && col >= 0 && col < COLS) {
+      e.preventDefault();
+      catchAt(col);
+    }
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) return clearTimeout(state.timer);
+    if (document.hidden) {
+      clearTimeout(state.roundTimer);
+      // Still told of events and rounds for a while (the tab's title flashes), then let go
+      clearTimeout(push.away);
+      push.away = setTimeout(stopPush, AWAY_PUSH_MS);
+      return clearTimeout(state.timer);
+    }
+    clearTimeout(push.away);
+    calmAlerts();
+    state.input = Date.now();
     check();
+    // A round under way is asked for again (without Ably: its 2-second asking stopped while
+    // the tab was hidden, and the check above doesn't start it for a round already shown)
+    if (state.round && !state.round.over) pollRound();
     embers.start?.();
   });
+  for (const type of ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'])
+    document.addEventListener(type, present, { passive: true });
   setInterval(() => !document.hidden && tick(), 1000);
   runEmbers();
 }

@@ -7,6 +7,16 @@
   // Escape data before putting it into HTML (see js/escape-html.js).
   const esc = (value) => window.escapeHtml(value);
 
+  // The name after a link's #. A stray % (…/rules.html#%) can't be decoded: it names
+  // nothing, and the error it threw stopped the rest of the page's start-up.
+  const hashName = (hash) => {
+    try {
+      return decodeURIComponent(String(hash || '').replace(/^#/, ''));
+    } catch {
+      return '';
+    }
+  };
+
   // initApp runs on both 'turbo:load' and 'turbo:frame-render', often twice for the same
   // page. firstTime(el, key) returns true only the first time it's asked about this
   // element and purpose, so each listener is attached exactly once (see DECISIONS.md).
@@ -67,6 +77,24 @@
 
     if (oauthCode) {
       window.history.replaceState({}, document.title, window.location.pathname);
+      // Only a sign-in this browser started (2026-12-23): the `state` it sent to Discord must
+      // come back. Without the check, a link carrying someone else's code signed the visitor
+      // in as that person, unnoticed.
+      const sent = localStorage.getItem('auth-state');
+      localStorage.removeItem('auth-state');
+      if (!sent || urlParams.get('state') !== sent) {
+        // (e.g. started in an app's own browser and finished in this one: starting it again
+        // here works. Whoever was signed in here stays so.)
+        applyAuthUIState(
+          localStorage.getItem('auth-role') || 'public',
+          localStorage.getItem('auth-username'),
+          localStorage.getItem('auth-avatar'),
+          localStorage.getItem('auth-alliance'),
+        );
+        if (!localStorage.getItem('auth-session')) window.renderIdentityPill?.({ error: true });
+        returnAfterLogin();
+        return;
+      }
       await processOAuthCallback(oauthCode);
       return;
     }
@@ -145,6 +173,8 @@
     keep('auth-officer', data.officer);
     // How the alliance was found (shown to Stewards in the header pill)
     keep('auth-alliance-source', data.alliance_source);
+    // A Lantern tester (api/_lantern_access.js): the game's link, whatever their alliance
+    keep('auth-lantern-tester', data.lantern_tester ? 'true' : '');
     // Signed login pass for sending proposals (only given to members of the Discord server).
     if (data.session) localStorage.setItem('auth-session', data.session);
     else localStorage.removeItem('auth-session');
@@ -246,11 +276,46 @@
       'auth-return-path',
       window.location.pathname + window.location.search + window.location.hash,
     );
-    const discordAuthUrl = `https://discord.com/oauth2/authorize?client_id=${AUTH_CONFIG.clientId}&response_type=code&redirect_uri=${encodeURIComponent(AUTH_CONFIG.redirectUri)}&scope=identify${quiet ? '&prompt=none' : ''}`;
+    // (`state`: a random value kept here and checked when Discord sends the visitor back)
+    const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+      b.toString(16).padStart(2, '0'),
+    ).join('');
+    localStorage.setItem('auth-state', state);
+    const discordAuthUrl = `https://discord.com/oauth2/authorize?client_id=${AUTH_CONFIG.clientId}&response_type=code&redirect_uri=${encodeURIComponent(AUTH_CONFIG.redirectUri)}&scope=identify&state=${state}${quiet ? '&prompt=none' : ''}`;
     window.location.href = discordAuthUrl;
   };
 
-  window.triggerLogout = function () {
+  window.triggerLogout = async function () {
+    // Signing out is also leaving this device (2026-12-23): its phone alerts for the game
+    // stop (they went on for up to 30 days), and the private things kept here go: the
+    // alliance's plan and draft, and the offline copies of live data. Each within 3 seconds
+    // at most, so a slow network never holds the sign-out.
+    const pass = localStorage.getItem('auth-session') || '';
+    const quick = (work) =>
+      Promise.race([work().catch(() => {}), new Promise((done) => setTimeout(done, 3000))]);
+    await quick(async () => {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+      const reg = await navigator.serviceWorker.getRegistration();
+      const push = await reg?.pushManager?.getSubscription();
+      if (!push) return;
+      if (pass)
+        await fetch('/api/dashboard', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${pass}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'lantern-device',
+            off: true,
+            sub: { endpoint: push.endpoint },
+          }),
+        }).catch(() => {});
+      await push.unsubscribe();
+    });
+    await quick(async () => {
+      if ('caches' in window) await caches.delete('asylum-live-data');
+    });
+    ['la_map_alliance_base_s2', 'la_map_planner_draft_s2_alliance'].forEach((k) =>
+      localStorage.removeItem(k),
+    );
     clearSignIn();
     window.location.reload();
   };
@@ -266,6 +331,7 @@
     localStorage.removeItem('auth-officer');
     localStorage.removeItem('auth-alliance-source');
     localStorage.removeItem('auth-alliance-id');
+    localStorage.removeItem('auth-lantern-tester');
     // Saved copies of private alliance dashboards (portal/dashboard.html): not left behind
     Object.keys(localStorage)
       .filter((k) => k.startsWith('la_dash_'))
@@ -341,6 +407,8 @@
       } else {
         // The visitor chose a theme: a season that switched it no longer puts it back
         localStorage.removeItem('season-switched');
+        // (and it is theirs until saved to their account: js/appearance-sync.js)
+        localStorage.setItem('theme-picked', '1');
       }
       if (mode) localStorage.setItem('theme-mode', mode);
       else localStorage.removeItem('theme-mode');
@@ -579,9 +647,7 @@
     return true;
   }
   if (ACT_HOST.test(location.hostname)) {
-    window.addEventListener('hashchange', () =>
-      showActivityPane(decodeURIComponent(location.hash.slice(1))),
-    );
+    window.addEventListener('hashchange', () => showActivityPane(hashName(location.hash)));
     document.addEventListener('anchor-nav:go', (e) => showActivityPane(e.detail));
     window.addEventListener('map:show-player', () => {
       if (document.documentElement.classList.contains('act-one-pane'))
@@ -902,7 +968,7 @@
       // (/en/guides/thief.html#coins, e.g. from a search result)
       isNewNavigation = false;
       isRestoreVisit = false;
-      const id = decodeURIComponent(window.location.hash.slice(1)) || pendingSection;
+      const id = hashName(window.location.hash) || pendingSection;
       pendingSection = '';
       const section = id && document.getElementById(id);
       // The address names the section again, as the link did
@@ -926,7 +992,7 @@
       // Opened in full at a section (a link from another site, or the Discord Activity's menu,
       // whose links load pages in full): the page scrolls inside <main>, so the browser's own
       // jump to the section doesn't happen
-      const hashed = decodeURIComponent(window.location.hash.slice(1));
+      const hashed = hashName(window.location.hash);
       const section = navType === 'navigate' && hashed && document.getElementById(hashed);
       if (section) requestAnimationFrame(() => scrollWhenShown(section));
       else if (navType !== 'navigate' && saved() > 0) restoreScroll(scrollContainer, saved());
@@ -998,7 +1064,7 @@
     highlightActiveFooterNav();
     initThemeToggle();
     syncHeaderSubtitle();
-    showActivityPane(decodeURIComponent(window.location.hash.slice(1)));
+    showActivityPane(hashName(window.location.hash));
     initScrollMemory();
     setTimeout(() => scrollActiveNavIntoView(), 100);
     initMapInteraction();
@@ -1017,7 +1083,7 @@
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname === window.location.pathname)
         return;
-      pendingSection = decodeURIComponent(url.hash.slice(1));
+      pendingSection = hashName(url.hash);
     },
     true,
   );
@@ -1113,11 +1179,23 @@
     toast.append(text, button);
     document.body.appendChild(toast);
 
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
+      if (toast.classList.contains('updating')) return;
       toast.classList.add('updating');
       text.textContent = t.updating;
+      // The version waiting NOW: after two releases in one visit, the one this toast was made
+      // for has been thrown away, and a message to it does nothing (owner, 2026-12-23: the
+      // toast sat on "Decrypting..." for good).
+      const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+      const worker = (reg && reg.waiting) || waitingWorker;
       // sw.js listens for this and activates the new version; 'controllerchange' then reloads.
-      waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+      try {
+        worker.postMessage({ type: 'SKIP_WAITING' });
+      } catch (e) {
+        /* gone: the fallback below */
+      }
+      // Never left waiting: if the new version hasn't taken over in 6 s, as Force Update
+      setTimeout(() => window.forceAppUpdate(), 6000);
     });
   }
 

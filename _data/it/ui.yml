@@ -59,27 +59,36 @@ pages:
     title: Guide
     subtitle: Guide di Gioco
     writers:
-      title: Guida per gli Autori
-      subtitle: Guida per gli Autori
+      title: Guida per Scrittori
+      subtitle: Guida per Scrittori
   alliance:
     title: Alleanza
     subtitle: Alleanza e Diplomazia
   api-test:
-    title: Intelligence Segreta Alleanza
-    subtitle: Intelligence Segreta Alleanza
+    title: Informazioni Top-Secret Alleanza
+    subtitle: Informazioni Top-Secret Alleanza
   calendar:
     title: Calendario Eventi
-    subtitle: Eventi dell'Alleanza e del Server
+    subtitle: Eventi di Alleanza e Server
   map:
     title: Mappa del Regno
     subtitle: Mappa del Regno
   rewards:
-    title: Ricompense del Campidoglio
-    subtitle: Ricompense del Campidoglio
+    title: Ricompense Campidoglio
+    subtitle: Ricompense Campidoglio
+  support:
+    title: Mantieni il sito attivo
+    subtitle: Supporta il sito
   '404':
     title: Pagina non trovata
     subtitle: Area invasa
   guide_panes:
+    kill_event:
+      title: Kill Event
+      subtitle: Assaltare il tuo avversario nel Duello tra Alleanze
+    frozen_era:
+      title: Era Glaciale
+      subtitle: Guida alla sopravvivenza Stagione 2
     heroes:
       title: Eroi & Build
       subtitle: Eroi & Build
@@ -141,6 +150,38 @@ pages:
       title: Mischia Reale
       subtitle: Mischia Reale
 nav_anchors:
+  thief_shop: Negozio Caccia al Ladro
+  thief_coins: Monete Leone
+  thief_explanation: Caccia al Ladro
+  t10_calc: Calcolatore T10
+  sanctuary_shop_extra: Bonus Extra
+  sanctuary_shop_priority: Priorità di Acquisto
+  sanctuary_shop_explanation: Spiegazione
+  sanctuary_tips: Efficienza e Spesa
+  sanctuary_prereqs: Tabella dei Prerequisiti di Livello
+  kingdom_objectives: Focus Strategico
+  kill_event_targets: Chi attaccare
+  kill_event_home: Come tornare a casa
+  kill_event_travel: Come arrivare
+  frozen_era_heroes: Potenziamenti Eroi
+  frozen_era_war: Guerra dei Cristalli di Fuoco
+  frozen_era_factions: Fazioni
+  frozen_era_realm: Il Regno della Neve
+  frozen_era_buildings: Fornaci & Edifici
+  frozen_era_resources: Risorse dell'Era
+  frozen_era_temperature: Temperatura
+  duel_day6: 'Giorno 6: Invasione'
+  duel_day5: 'Giorno 5: Prep. Guerra'
+  duel_day4: 'Giorno 4: Eroi'
+  duel_day3: 'Giorno 3: Ricerca'
+  duel_day2: 'Giorno 2: Territorio'
+  duel_day1: 'Giorno 1: Corvo'
+  duel_overview: Panoramica
+  crystal_controls: Controlli
+  crystal_late: Metodo Late
+  crystal_clusters: Cluster
+  crystal_skills: Abilità
+  crystal_valley: La Valle
   server_rules: Regole Server
   rotation: Rotazione
   rewards: Ricompense
@@ -200,7 +241,7 @@ identity:
   force_updating: Aggiornamento in corso...
   dashboard: Dashboard Alleanza
   steward_tools: Strumenti Steward
-  user_dashboard: Dashboard Utente
+  user_dashboard: Dashboard utente
   lantern: Mantieni accesa la Lanterna
   close: Chiudi
   role_steward: Steward
@@ -214,7 +255,7 @@ identity:
   alliance_none: nessuna
   access_title: Il tuo accesso
   access_view: Visualizza la mappa in tempo reale, i programmi e le classifiche
-  access_draft: Bozza dei piani in Modalità Pianificatore
+  access_draft: Redigi piani in Modalità Pianificatore
   access_join: Unisciti al server Discord NAP per ulteriori accessi
   access_ask_leader: Chiedi al tuo R4 o R5 di inviare i tuoi piani come proposte
   access_send: Invia proposte per la mappa, classifiche, blacklist e ricompense (5 al giorno)
@@ -227,3 +268,4 @@ identity:
   found_role_id: trovato tramite ID ruolo
   found_role_name: trovato tramite nome ruolo
   found_nickname: trovato tramite nickname
+  found_member_role: trovato tramite il ruolo membro del server dell'alleanza

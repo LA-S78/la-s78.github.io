@@ -115,6 +115,18 @@ export function advance(state, order, facts, now) {
   return { ...state, turn: null, done: state.mode === 'free' ? facts.unclaimed === 0 : false };
 }
 
+/**
+ * A finished board that has room again (a Steward freed a square, or raised the most squares):
+ * picking goes on (2026-12-23: it stayed "done" until the mode was switched away and back).
+ * Rounds carry on from their place in the order. Any other state comes back as it is.
+ */
+export function reopen(state, order, facts, now) {
+  if (!state.done) return state;
+  if (state.mode === 'rounds') return nextInRounds(state, order, facts, now);
+  if (state.mode === 'free') return { ...state, done: facts.unclaimed === 0 };
+  return state;
+}
+
 /** The Steward gives the turn to an alliance (Steward's call, or a jump in Rounds). */
 export function giveTurn(state, tag, order, now) {
   const idx = order.indexOf(tag);

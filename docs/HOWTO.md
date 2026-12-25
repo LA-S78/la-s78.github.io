@@ -16,6 +16,7 @@ your edits would vanish. Git ignores them, so they never show up as changes.
 - [Change styles (CSS) safely](#change-styles-css-safely)
 - [Add or change an alliance](#add-or-change-an-alliance)
 - [Add a Discord command](#add-a-discord-command)
+- [Stay within the free limits](#stay-within-the-free-limits)
 - [The Last Asylum Tracker key](#the-last-asylum-tracker-key)
 - [Set up alliance images (once)](#set-up-alliance-images-once)
 - [Get a change onto the live site](#get-a-change-onto-the-live-site)
@@ -291,6 +292,7 @@ fail the check. Details and limits: [`tools/visual-diff/README.md`](../tools/vis
 |---------------------------------------|------------------------------------------------|
 | Rank, name, academies, blacklist, colour | The live data (`map-state.json` in the Gist). Change it on the Alliance page, which sends a proposal to Discord for Steward approval |
 | The alliance's own Discord server     | Its R5 runs `/registerbot` in Discord. The alliance's tag must already exist in the live data (`map-state.json`), so add the alliance first. Later command updates reach member servers with `/registerbot action:sync` |
+| Members who aren't in the NAP Discord | On the `/registerbot` portal, pick the alliance's **Member Role** (optional). Whoever holds it in the alliance's server can sign in to the website as its member (also NAP members with no alliance role; a NAP alliance role always wins); its officers get R4. Leave it empty to let only NAP Discord members sign in |
 | Fallback colour, Discord role setting, starting rotation | **`_data/alliances.yml`**, the one list in the code: `colors` (used when an alliance has no colour of its own), `role_settings` (the Vercel setting `DISCORD_<name>` holding the alliance's role ID in the NAP server, for sign-in and map colours) and `starting_rotation`. Add the Vercel setting too |
 
 Rewards and Capitol rotation logic also depend on alliances. Read the "Rewards" entry
@@ -316,6 +318,8 @@ or Claude) before merging. The pieces:
 3. **Alliance servers:** if registered alliance servers should get it too, add it to
    `ALLIANCE_COMMANDS_SCHEMA` in `api/_bot_schema.js` (one list, used by both
    `/registerbot` and the website's registration).
+   A command on a message (the **Apps** menu, like Translate) is `{ name: 'Translate', type: 3 }`:
+   no description or options; it gets the message in `interaction.data.resolved.messages`.
 4. **Translated replies:** put the message text in `_source/bot.md` (all 8 language
    blocks) and read it via `getBotStrings(lang)`.
 
@@ -404,8 +408,9 @@ updates are on.
 2. Create two **apps**: one for the live site (for example "LA-S78 live") and one for
    dev.la-s78.app ("LA-S78 dev"), so test boards never reach live pages.
 3. In each app → **API Keys** → **Create a new API key**, named "planning board", with the
-   capabilities **Publish**, **Subscribe** and **Presence**, limited to channels `board:*` if
-   offered. Copy the whole key (it looks like `xxxxxx.yyyyyy:zzzzzzzz`).
+   capabilities **Publish**, **Subscribe** and **Presence**, for all channels, or if you limit
+   them, for both `board:*` (the planning board) and `lantern:*` (Keep the Lantern Lit's live
+   updates). Copy the whole key (it looks like `xxxxxx.yyyyyy:zzzzzzzz`), with no quotes.
 4. Vercel → the project → **Settings** → **Environment Variables**: add `ABLY_API_KEY`,
    **Sensitive**, with the live app's key for **Production** and the dev app's key for
    **Preview**. The keys reach the sites on their next deployment.
@@ -414,7 +419,26 @@ updates are on.
    the Activity (the board keeps checking instead).
 6. Check: open the Territory map in the Activity as a Steward, open a board, and look for the
    green dot by the season's name. Ably's dashboard (the app → **Stats**) shows the messages and
-   connections.
+   connections. Steward Tools' Lantern engagement card also says "Live updates: on" or "off"
+   (off: no usable key, so the game's pages only check every 30 seconds and see stickers late),
+   with the name of the key in use, to compare with Ably's **API Keys**. If Ably refuses the
+   key, Vercel's logs (search `Push (`) give Ably's code: **40160** the key may not use that
+   channel (check its channels include `board:*` and `lantern:*`), **40101** or **40400** the
+   key itself is wrong or revoked (copy it again into Vercel, then redeploy), **40161** a
+   channel rule wants every sender named (the server names itself `la-s78-server` since
+   2026-12-20, so this should no longer appear; if it does, look under the Ably app's
+   **Settings → Rules** for an "Identified" rule on `board` or `lantern`).
+   The game page itself says whether *its* connection works: open **Info ›** under the Stoke
+   button for "Live updates: on", "connecting…" or "off (code and reason)". Off there with the
+   server's line on means the page can't listen: **channel: 40160** means the Ably key itself
+   may not *subscribe* on `lantern:*` (a page's token can't have more rights than the key: in
+   Ably → the app → **API Keys** → the key's settings, give `lantern:*` Subscribe as well as
+   Publish), **40161** points to the channel rules; **80017** alone is only the page closing its
+   own connection (the reason before it is kept); **40168** "not compatible with your account,
+   which uses MAU" means `js/ably.js` is an old Ably library: rebuild it from the newest
+   `@ably/pubsub-device` (its header says how); a network or browser block shows
+   as Ably's 80000s codes. While off, the page checks every 30 seconds and the live feed, instant
+   stickers and background alerts don't work.
 
 The free plan allows 6 million messages a month and 200 connections at once; a change sent to
 10 open pages is about 10 messages. Never put the key in GitHub or the code: Vercel only.
@@ -479,43 +503,355 @@ Note what looked wrong and on which device, with a screenshot if you can, for th
 The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
 
 1. In WLO's server, give the bot these permissions in "🗨️・general": View Channel, Send
-   Messages, Embed Links, Read Message History and Manage Messages (to pin the message).
-2. In that channel, an R5 or a Steward types `/lantern`. The bot posts the beacon with Stoke,
-   Claim and My album, and pins it. That channel is now the game's: anyone there can type
-   `/lantern` to bring the message back to the bottom when it's buried (the old one is
-   deleted). Elsewhere, `/lantern` tells players where the game is; an R5 or Steward typing it
+   Messages, Embed Links and Read Message History.
+2. In that channel, an R5 or a Steward types `/fire`. The bot posts the beacon with its buttons,
+   icons only: 🔥 stoke, ✨ claim (while a sticker waits), 📖 my album, 🌐 the journal (the
+   website) and 🔄 refresh. That channel is now the game's: anyone there can type
+   `/fire` to bring the message back to the bottom when it's buried (the old one is
+   deleted). Elsewhere, `/fire` tells players where the game is; an R5 or Steward typing it
    in another channel moves the game there. (Discord's own setting, Server Settings →
-   Integrations → the bot → `/lantern`, can also limit which channels show the command.)
+   Integrations → the bot → `/fire`, can also limit which channels show the command.)
    The message's colour says what to do: green, stoke it; orange, wait for the cooldown;
-   charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change).
-3. Anyone can type `/lantern action:📖 My album` (or press My album) to see their own
+   charcoal, the fire is out and anyone can relight it (it can take up to 5 minutes to change;
+   **🔄 Refresh** under the message brings it up to date at once).
+3. Anyone can type `/fire action:📖 My album` (or press 📖) to see their own
    stickers, privately, as a picture of the field journal; ◀ ▶ turn its pages. (If the
    picture can't be drawn, the album comes as a list instead.) **Profile** under the book (or
-   `/lantern action:👤 My profile`) shows their card: level, title, stokes, stickers and
-   their place in WLO.
-4. To start again (after live tests, or when the numbers change), a Steward types `/lantern`
-   with one of the 🧹 actions and presses the red button: **the beacon** (back to cold at
+   `/fire action:👤 My profile`) shows their card: level, title, stokes, stickers and
+   their place in WLO. Both stay private unless the player presses **📣 Share**: the page
+   or card they're looking at is then posted as a new message for everyone in that channel,
+   and their private copy disappears. A shared album keeps ◀ ▶ and **Profile**, a shared card
+   **Album** (no shop, coins or Share), and anyone can press them to turn that message.
+   **`/stickers`** opens the same album; its **user** option shows someone else's, and turning
+   **hidden** off posts it for everyone (it's private unless turned off). Someone else's
+   album, or a public one, has their ◀ ▶ and Profile only.
+   **`/fire-stats`** posts the leaderboards (turn **hidden** on to see them privately): two
+   menus under it pick the stat (stickers found, Shiny found, stokes, stickers snatched) and
+   the time (today, this week, this month, all time; days, weeks from Monday and months follow
+   UTC). A sticker counts as snatched when someone else pressed Claim within a minute of its
+   claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
+   game's channel (Stewards anywhere), like the album.
+   (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
+4. **The game's Steward tools are off** (since 21 December 2026, while the game is being
+   tested): spark rounds, events and wipes, from Discord or the page's Test panel, refuse with
+   "turned off" on every site. The **Theme menu** is not one of them and always works. To turn
+   them on: in Vercel → the project → **Settings → Environment Variables**, add
+   `LANTERN_STEWARD_TOOLS` = `on` (Production for the live site, Preview for the test site),
+   then redeploy. Delete it (and redeploy) to turn them off again. With them on, the live
+   site's Test panel shows only rounds, events and wipes; the test site's shows everything.
+   To start again (after live tests, or when the numbers change), a Steward uses the **Test
+   panel** in the Fire tab of `/lantern.html` (the four wipes there): **the beacon** (back to cold at
    level 1; players keep everything), **everyone's levels and XP** (stickers stay),
    **everyone's stickers** (levels stay), or **everything**. The message stays where it is.
    None of these can be undone.
+   **`/fire`'s Steward actions are also hidden from Discord's menu** (the theme, a spark
+   round, the events and the wipes; the page does the same). To show one again, delete its
+   `"disabled": true` line in `.github/discord.json` (under `wlo` → `fire` → `action`) and
+   merge: Discord's menu updates by itself. A shown action still needs `LANTERN_STEWARD_TOOLS`
+   (all but the theme).
+5. **Themes.** The Lantern dresses up for the site's seasons by itself: Christmas from 1
+   December to 5 January, New Year on 31 December and 1 January (the same dates as the
+   site's own seasons, in `js/theme-init.js`; change them there and the Lantern follows), and
+   Classic the rest of the year. A Steward can pick one instead with the Theme menu in the Fire tab
+   of `/lantern.html` (`/fire`'s theme action is turned off, see above); **Automatic** goes back to the dates.
+   Wiping doesn't change it.
 
 The same game is on the page `/lantern.html`: the Lantern tile in the Discord Activity, "Keep
 the Lantern Lit" in the account card on the website (WLO members and Stewards), or "Open the
-journal" under the game's message.
+journal" under the game's message. The game is at the top; under it, tabs show one part at a
+time: **Album**, **Profile**, **Shop** (the Hearth and the Ember Market), **Trader** (only while
+the Wandering Trader is there), **Style** (flame colours and titles) and **Fire** (the fire's
+numbers, the Theme menu and, on the test site, the Test panel). The tab chosen is remembered on
+that device. In the album, **Duplicates** shows only the stickers with a spare copy to reroll
+or burn. Black is not a flame colour but burns over the one worn: its card under the
+colours (and its option in Discord's Style menu) turns it on and off. To remake its pictures:
+`python3 -I _scripts/lantern_black.py`, then `node _scripts/lantern_flames.mjs` with each
+black look's name (`gold-black blue-black …`; one colour's braziers take about five minutes). In a scene, an event's figure stands behind the crates and gifts
+at the front; for a new or changed scene, have Gemini mark its objects and floor
+(`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`.
 
 To try it out before players do: dev.la-s78.app/lantern.html has its own game and, for
-Stewards, a **Test panel** (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes). The
+Stewards, a **Test panel** in the Fire tab (drop stickers, end the cooldown, set the oil and level, work out rarities, and the same four wipes), once `LANTERN_STEWARD_TOOLS` is `on` for Preview in Vercel (see above). The
 full checklist: `docs/LANTERN-TEST.md`. Albums are copied to the Gist once a day
 (`lantern-albums.json`); if the store ever loses them, ask Claude to put them back from there.
 
 The cooldown is shared: after a stoke, nobody stokes until it ends, and then it must be someone
 else (anyone can relight a cold beacon). Stickers' rarity follows each player's might, worked
 out once a day from the tracker, as is their type (in-game rank). Each sticker names its
-player's exact in-game name (`player` in `api/_lantern_stickers.js`); to add a sticker or
-fix a renamed player, ask Claude to compare against WLO's list on the tracker.
+player's in-game name (`player` in `api/_lantern_stickers.js`), used only to find them the
+first time: the daily job then remembers their player ID (privately, in the game's store,
+never in the repo or on a page) and follows that, so **a rename no longer needs a fix**, and
+neither does a move to another alliance the job reads. To add a sticker, ask Claude to compare
+against WLO's list on the tracker. **Work out rarities now**, on Steward Tools' Sticker art
+(Stickers tab), sets the rarities at once instead of waiting for the daily check, and lists any
+sticker whose player it can't find yet (a wrong name, or not in these alliances). It works on
+the live site too. (The game's Test panel has the same button, on the test site only.)
+A player from **another server** can have a sticker too: they go on a page of their own,
+"Guests from afar", which doesn't say where they're from. Give Claude their in-game name and
+server (and alliance, if you know it) so their rarity can follow their might.
+Stickers that **aren't players** (Brick, say) go on a last page, "Odds & ends": give Claude
+the picture, a name and a rarity, which stays as you set it (no rank, no daily change).
+**Heroes** (Last Asylum's own characters) work the same way and have their own page,
+"Heroes", just before Odds & ends; they start Epic.
+**Sticker art** on Steward Tools lists every sticker with its three pictures: **raw** (the
+original picture the sticker was made from, as it was sent), **regular** (what players see) and
+**Shiny** (the animated one). **Complete** stickers have all three; filter by Complete, Needs
+the raw, Needs a Shiny or No picture yet, or search by name. The raw pictures are kept in
+`images/lantern/stickers/raw/`; a sticker whose original isn't kept is marked `raw: false`. The list sits in a box of about ten rows that scrolls; tap a picture to open
+it. A picture listed but missing from the site shows a red warning.
+**Sticker editor** on Steward Tools (Stewards only; "New stickers" until 2026-12-19) makes a sticker from a player's raw picture.
+Pick the picture and check the two previews (on the album's colour and on dark). If the
+picture has a solid background, the card takes it away (the slider sets how much of the
+background colour goes) and adds a white outline; untick either if the picture already has
+them. Then give the sticker's name (the id follows it and never changes), who it is (a WLO
+player with their exact in-game name or their player ID (either will do; the ID is kept
+private, never on the site) and rank, a guest with their alliance's tag and, only if they're on
+another server, its number, "A hero" or "Odds & ends": neither of those two asks for a player),
+and a rarity (players start Common, odds and ends Rare; a hero starts at its tier in the game, SR
+Uncommon, SSR Rare, UR Epic, told from the sticker's name ("Fiery Marlena" is Marlena) or, when the
+name matches no hero, from what Claude can read on the picture, and Epic when neither settles it:
+the line under the form says which, and the rarity can still be changed; a new hero in the game is
+one more line in `js/lantern-heroes.js`, and the portrait sheet made again with its portrait
+(`node _scripts/make_hero_sheet.mjs <folder of portraits>`); players' rarity and rank
+follow the game from the next day, while a hero or an odds-and-ends sticker keeps its rarity). **Send for approval**: it waits in
+the list below until a Steward presses **Approve** or **Reject** (press twice). Approved
+stickers join the game with the next site update. Until then, **Edit details** on a sent
+sticker changes its name, who it is, rank, rarity or player ID (the id and pictures stay; a
+blank player ID keeps the one kept, which is never shown); the list says who changed it. Press **Download approved** above the list
+(it saves `approved-stickers-<date>.json`: names and pictures, never player IDs), send that
+file to Claude and ask to "add the approved stickers" (`python3 _scripts/add_stickers.py
+<file>` writes the pictures and adds the lines). Once that update is live, the list shows them
+as **In the game**; **Clear from the list** then frees the store. Nothing about a new sticker
+is public until the update. Stickers added this way are marked as tool-made: on **Sticker art** they carry a
+"Tool-made" badge, and the **Tool-made** filter lists them for a second look.
+**Alt art for a sticker already in the game:** on **Sticker art**, press the empty box with a plus in its **Alt**
+column (shown for stickers that have none). The Sticker editor opens with the sticker's name, id, who
+it is, rank and rarity filled in and locked, since alt art shares them. Pick the alt's raw
+picture, check the previews as for a new sticker, and press **Send the alt art for approval**
+(**Cancel the alt art** to stop). It waits in the list like the rest; once approved it goes in
+with the next update from the same **Download approved** file (`add_stickers.py` writes
+`images/lantern/stickers/alt/<id>.webp`, its raw to `raw/alt/`, and marks the sticker
+`alt: true`). Players then unlock it in the game as they do Spartan's.
+Once a sticker has alt art, the **Alt** column shows it, and pressing that picture (it has a
+small pencil) edits it: the editor loads the alt's raw picture to
+remake it (or pick a new raw picture there to replace it); it's approved and added the same
+way, the alt before kept as `images/lantern/stickers/old/<id>-alt-<stamp>.webp`. There is no
+undo button for an alt: ask Claude to put the kept picture back.
+**Editing a sticker already in the game:** on **Sticker art**, press its **Regular**
+picture (the one with a small pencil). The
+Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the
+background away and outline it as for a new one, check the previews and press **Send the new
+picture for approval** (**Cancel the edit** to stop). Its name and details don't change. It
+waits in the list with the picture now beside it; once approved, it goes in with the next update
+like new stickers (the same **Download approved** file), and the sticker is then marked
+tool-made. **Check with Claude first** (the switch beside the send button, off each time) has
+Claude look at the cut-out before it's sent, for a new sticker or a remade picture: background
+left behind, parts taken away, the subject cut off, outline gaps, specks or text. If it finds
+something, it lists it and the button becomes **Send anyway**; fix it and send again (it's
+checked again), or send it as it is. About half a cent a check, from the same monthly budget as
+Translate (see "Turn on Translate in Discord"). **Undo last edit** (on Sticker art, press twice, once a sticker has been edited) asks
+for the picture before to come back, shown in the list beside today's; it needs approval and an
+update too, and can be pressed again to go back further. The old pictures are kept in
+`images/lantern/stickers/old/`. One edit or undo of a sticker waits at a time.
+**Lantern engagement** on Steward Tools (a temporary tracker, from 2026-12-17) shows what
+players did over the last 7 or 30 days, split by the website, the Activity and Discord: how
+many different players, page opens, stokes, stickers claimed and claims pressed too late, the
+average time from a sticker falling to its claim, sparks caught, rerolls, the shop and so on,
+the busiest hours (UTC) and the players each day. Player counts are estimates and no IDs or
+names are kept; each day's figures are dropped after 31 days. To stop it, ask Claude to remove
+`api/_lantern_engage.js` and its card. Its **Sticker timing** switch (on unless turned off)
+holds a sticker that just fell back from the website until 0.2 seconds after Discord accepts the game
+message's edit (Discord takes a moment to show it to its players); turn it off to
+compare, and the website sees a sticker as soon as it falls, as before. Under the figures, the
+**Sticker timing log** lists the last 50 stickers that fell while counting was on: where, with
+the timing on or off, how long Discord took to update the game message, when the website was
+told, where it was claimed and which side pressed too late, with a line per setting adding up
+who won. To compare, leave counting on for a while with the timing on, then a while with it off.
+**Spark rounds** show on the page and in the Activity too: lanterns appear over the beacon and
+sparks rise to them; tap a lantern (or press 1–5) as a spark reaches it. Stokes from the page
+can start them, as stokes in Discord do. On the test site, the test panel's "Start a spark
+round" starts one at once (on the page alone if the game's message isn't posted there).
+A sticker can also have **animated effects for its Shiny copies** (Magtasil, Simba, ThunderKing, Spartan, JJosh, Smut, MattheS, Scotty, Kaspakopf, Brick, Trickee, Pineapple Pizza, Seventy, Puppet, Bocephus): send the
+sticker and its effects as separate pictures, plus a looping animation of the effects (a GIF
+from Gemini on a black background is fine; Claude has the prompt that works). Plain copies, the
+album and Discord show the still picture with the effects on top (or, if you'd rather,
+the plain picture stays as it is, as for Brick); a Shiny copy opened in the
+album plays the animation (still for anyone whose device asks for less motion).
+**Keeping stickers:** a sticker a player owns has a Download button in its view on the page;
+a Shiny of an animated sticker also has "Download Shiny (animated)". Stickers a player doesn't
+own can't be opened, so they have none. In the Discord Activity the buttons open the picture in
+the player's browser to save from there.
+
+**Spark rounds:** a stoke in Discord sometimes turns the game's message into a 30-second
+round: sparks rise towards five coloured lanterns and players press the matching button to
+catch them, for XP and a small chance of a Shiny; each gets a private summary at the end.
+Once the beacon is back, the round's catches ("📜 🏮 Last spark round: …", with any stickers
+found) are posted as a message of their own under it, which stays in the channel. An event's
+outcome is posted the same way when it ends; the game's message shows only running events. Stewards can start one from the page's Test panel.
+Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
+end the running one, from the page's Test panel.
+
+**The countdown** under the game's message gives the clock time of the next stoke as well as
+"in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
+always right; it has seconds, 14:32:05). "Updated" at the bottom says when the message was
+last redrawn: while the fire burns that's at least every 5 minutes, or at once with 🔄, so "stoked
+… ago" and "goes cold in …" are never more than 5 minutes old either.
+
+**The 1-minute check (once, in cron-job.org).** The message's colour (🟢 ready, 🟠 burning,
+⚫ out) changes only when the message is edited, and nothing presses a button when the shared
+cooldown ends. The 5-minute job catches it within 5 minutes; a second, light job catches it
+within one. In cron-job.org, copy the live site's existing job (the one posting
+`{"action":"check-reminders"}` to `https://la-s78.app/api/calendar`), then in the copy:
+1. Title: "Lantern 1-minute check".
+2. Schedule: every minute.
+3. Body: `{"action":"check-lantern"}` (the same URL, the same `Content-Type` and
+   `x-reminder-secret` headers).
+4. Save, and check its history shows **200** and a reply like `{"lantern":{"shown":"ready:christmas"}}`.
+
+It reads the store once and edits the message only when what it shows has changed; it never
+rolls for stickers or events (those stay on the 5-minute job, so the odds don't change), and
+reads no Gist. Its cost shows on Steward Tools' usage card as "1-minute Lantern check". The
+dev site needs none (the 5-minute check is enough for testing). To stop it, pause the job.
+
+**Coins:** players earn 🪙 from stokes (3), relights (4) and sparks caught (4), and can spend
+them with a duplicate on 🎲 **Reroll** (in their album) for another sticker of the same
+rarity (Common 15 … Relic 100; a Shiny copy rerolls into a Shiny). Only a spare of its kind
+can be traded: two regular to trade a regular, two Shiny to trade a Shiny, so nobody loses
+their last copy of either. The numbers are
+`COINS` and `REROLL_COST` in `api/_lantern.js`.
+
+**The shop** (🛒 in the album, `/fire action:🛒 The shop`, or the Shop tab on the page; rerolls on the page are in a sticker's own view): the **Hearth**, three shared
+upgrades everyone gives coins to (🪶 Bellows: stokes may flare for twice the oil; 🏺 Oil
+Reserve: a slower burn; 🍀 Lucky Embers: more Shiny drops; 5 levels each, 100 to 1,000 coins a
+level), and the **Ember Market**, timed XP boosters (one at a time). Levels, goals, effects,
+boosters and prices are at the top of `api/_lantern_shop.js`. The Hearth's levels are shown
+in the shop (not on the game's message, to keep it short). "Wipe the game" resets the Hearth; "Wipe everyone's levels
+and XP" ends boosters but keeps the Hearth.
+
+The numbers (chance, gap, XP, Shiny
+chance) are at the top of `api/_lantern_round.js`; `ROUNDS_FROM_STOKES` switches stoke rounds off.
+The numbers (chance, gap, length, XP, Shiny chance) are at the top of `api/_lantern_round.js`.
 
 Stickers are listed in `api/_lantern_stickers.js`, pictures in `images/lantern/stickers/`
 (WebP, transparent, up to 480 px).
+
+**Guest stickers** are players from another alliance (Seventy of PHNX, LastLxrd of ZRO). They
+drop and count like the rest, but have their own pages in the album (an ember-edged leaf under
+the journal on the page, their own spreads at the end of the Discord book). To add one, give
+Claude the picture, the name and their alliance's tag; their rarity and rank are read from that
+alliance's list on the tracker (one more tracker request a day for each guest alliance).
+
+## Choose who may play Keep the Lantern Lit on the website
+
+Steward Tools → **Stickers** → **Who may play Keep the Lantern Lit**. This sets who may play on
+the website and in the Discord Activity; Discord's own game message isn't affected, and Stewards
+always may.
+
+1. **Everyone in WLO may play** (on by default): every WLO member who signs in.
+2. Switch on any of WLO server's roles to let their holders play too, whatever their alliance
+   (the testers role is on by default). The list is read from Discord each time the card opens;
+   press **Refresh** after adding a role in Discord.
+3. Press **Save**. Everyone already signed in sees the change within a minute. Someone who is
+   *given* a role in Discord afterwards signs in again on the website once before they can play
+   (and losing a role takes effect at their next sign-in).
+
+With both the switch and every role off, only Stewards can play there (the card asks first).
+
+## Turn on phone alerts for Keep the Lantern Lit (once)
+
+Phone alerts need a key pair: a public key (not a secret) and a private key (a secret: only in
+Vercel, never in GitHub, Discord or a chat).
+
+1. Steward Tools → **Site** → **Key maker**: choose **Phone alerts key pair** and press
+   **Make**. The keys are made in your browser and never sent anywhere.
+2. In Vercel → the project → **Settings → Environment Variables**, add `VAPID_PUBLIC_KEY` and
+   `VAPID_PRIVATE_KEY` (copy each with its **Copy** button; mark the private one
+   **Sensitive**), for **Production and Preview** (one pair serves both sites).
+3. Redeploy (Deployments → the latest → Redeploy) for each site, so the functions see them.
+4. Check: Steward Tools → **Stickers** → Lantern engagement says "Phone alerts: on, with key
+   …" (the last characters of the public key you added).
+5. On a phone: open the game's page, press **🔔 Alert me** and allow notifications. On iPhone
+   or iPad, first add the site to the Home Screen (Share → Add to Home Screen) and open it from
+   there. Then close the page; on the test site, start a test event (Test panel) to see one.
+
+If the private key is ever shared by mistake, make a new pair the same way and replace both:
+every device then signs up again by itself the next time its player opens the page. The Key
+maker's **Random secret** makes a long random value for any other password-like setting (for
+example `REMINDER_SECRET`), in the same way.
+
+## Turn on Translate in Discord (once)
+
+**Apps → Translate** on any message gives a private translation into the reader's Discord
+language, by Claude. It needs an Anthropic API key (a secret: only in Vercel, never in GitHub,
+Discord or a chat).
+
+1. At console.anthropic.com: sign in, add a little credit under **Billing**, and set a
+   **spend limit** there (for example $10 a month): the hard stop if anything goes wrong.
+2. **API Keys → Create Key** (name it after the site), and copy it.
+3. In Vercel → the project → **Settings → Environment Variables**, add `ANTHROPIC_API_KEY`,
+   marked **Sensitive**, for **Production** (and Preview if you want it on the test site's bot,
+   which Discord doesn't call today). Optional: `TRANSLATE_MONTHLY_CENTS` (default 500 = $5 a
+   month, for all Claude use: Translate and the Sticker editor's check) and
+   `TRANSLATE_DAILY_PER_USER` (default 40).
+4. Redeploy the live site (Deployments → the latest → Redeploy).
+5. The main servers get the command by themselves when this change reaches `main`
+   (`.github/discord.json`). Alliance servers: a Steward runs `/registerbot` → **Sync All
+   Registered Servers**.
+6. Try it: in Discord, long-press (phone) or right-click (computer) a message → **Apps** →
+   **Translate**. Discord translates into the language set in Discord's own settings
+   (User Settings → Language).
+
+If the key is ever shared by mistake, delete it in the Console and make a new one.
+
+## Open the tip jar (once)
+
+The Support page (`/en/support.html`) has a lantern that fills with this month's tips on
+Ko-fi: £5 the Discord bot, £20 the website, £20 development (£45 in all; `TIERS` in
+`api/_tip_jar.js`). A surplus carries into the next month. Until step 1 is done the page says
+"Tips open soon" and the Home page shows no tip strip.
+
+1. In `_config.yml`, set `kofi_page` to the name in your Ko-fi address (`ko-fi.com/<name>`),
+   or ask Claude to. The page's button and the Home page's strip appear on the next build.
+2. On Ko-fi: **Settings → API** (More → API). Set the **Webhook URL** to
+   `https://la-s78.app/api/proposal?kofi=1` and copy the **Verification Token** (a secret: never
+   in GitHub, Discord or a chat).
+3. In Vercel → the project → **Settings → Environment Variables**, add
+   `KOFI_VERIFICATION_TOKEN` with that token, marked **Sensitive**, for **Production**.
+   Optional: `KOFI_CURRENCY` (default `GBP`; tips in any other currency aren't counted).
+   Redeploy the live site.
+4. Try it: Ko-fi's API page has **Send Single Donation Test**. The lantern shows it within a
+   minute. A test tip counts like a real one, so tell Claude afterwards to take it off.
+
+Only the amount is kept, never a tipper's name, email or message. Ko-fi's one-off tips and
+monthly memberships count; shop orders and commissions don't. If the token is ever shared,
+use Ko-fi's button to make a new one and change it in Vercel.
+
+## Stay within the free limits
+
+The site runs on free plans. Check these before adding anything that polls, counts or draws pictures (usage review, 2026-12-17):
+
+| Limit | Free | Where to look | What uses it most |
+|---|---|---|---|
+| Upstash commands | 500,000 a month | Upstash console, the database's Usage tab | Discord stokes and claims (~14–17 commands each), page checks, leaderboards, spark rounds (~17 each); the engagement tracker adds 3–4 to every press while it runs (paused by default, Steward Tools) |
+| Vercel Active CPU | 4 hours a month (~8 minutes a day) | Vercel, Usage, Fluid Active CPU | Drawing pictures: album spreads (~0.13–0.3 s each, 0 when already drawn), profile cards (~0.16 s), spark frames (~0.04 s) |
+| Vercel function storage | 10 GB | Vercel, Usage, Functions | Every deployment (~100–150 MB with the picture libraries); keep deployment retention on |
+| Vercel functions | 12 | the `api/` folder | 10 used: new code goes in `api/_*.js` helpers behind an existing function |
+| CDN requests | 1,000,000 a month | Vercel, Usage | Pages and pictures |
+
+The **Free-plan usage** card on Steward Tools shows the first three as the site counts them, where the month is heading and which part of the site uses most; type in the real figures from Upstash and Vercel now and then to keep it lined up.
+
+Rules:
+
+- **No new polling** faster than a minute. Use the live news (Ably, `api/_board_push.js`) and check rarely as a fallback; stop checking when nobody's there.
+- **New `api/` functions** must be wrapped in `withUsage` (`api/_usage.js`) like the others, or the card won't count them.
+- **Count commands, not requests.** Each command in a store pipeline counts, a Lua script counts as 1 plus each call inside it, and `EXPIRE` counts too: set expiries once an hour per server, not with every write.
+- **Work that's done once a day or once a check** belongs in the 5-minute check (`api/calendar.js`), not in players' buttons.
+- **Remember what rarely changes** (see `store()`'s memory in `api/_map_session.js`), and never remember locks or the beacon.
+- **Read related things as one key.** A hash read whole (`HGETALL`) is one command however many fields it holds, so keep what's always read together in one hash, not several (the spark round's catches: ~95 commands a round as five hashes, 17 as one).
+- **Start-up is CPU too.** Load heavy libraries (`@vercel/blob`, sharp, resvg) inside the function that needs them (`await import(...)`), not at the top of a file that every call loads.
+- **Prepare fixed picture parts in the build.** `_scripts/lantern_prep.mjs` writes `/images/lantern/prep/`; a new fixed part (a cover, frame, sticker) is prepared by the next deploy, and the server draws it itself until then.
+- **Pictures are the CPU cost.** Lay ready pictures on with sharp rather than embedding them in an SVG, encode WebP at `effort: 0`, keep drawn ones, and don't draw on a check.
+- If Upstash is close to its limit before the month ends, pay-as-you-go is $0.20 per 100,000 commands (about $5 a month at December 2026's pace).
 
 ## The Last Asylum Tracker key
 

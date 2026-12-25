@@ -23,7 +23,14 @@ import {
 import { handleAscensionButton } from './_bot_ascension.js';
 import { handleGarrisonButton } from './_bot_garrison.js';
 import { handleCaravanCommand } from './_bot_caravan.js';
-import { handleLanternButton, handleLanternCommand } from './_bot_lantern.js';
+import {
+  handleFireStatsCommand,
+  handleLanternButton,
+  handleLanternCommand,
+  handleStickersCommand,
+} from './_bot_lantern.js';
+import { handleTranslateCommand } from './_bot_translate.js';
+import { setPart, withUsage } from './_usage.js';
 
 export const config = { api: { bodyParser: false } };
 
@@ -40,7 +47,12 @@ const COMMANDS = {
   rewards: handleRewardsCommand,
   rank: handleRankCommand,
   devupdate: handleDevUpdateCommand,
-  lantern: handleLanternCommand,
+  // Keep the Lantern Lit (/lantern until 2026-12-16)
+  fire: handleLanternCommand,
+  stickers: handleStickersCommand,
+  'fire-stats': handleFireStatsCommand,
+  // A message command (Apps → Translate on a message), not a slash command
+  Translate: handleTranslateCommand,
 };
 
 /** Buttons by custom_id prefix, checked in this order; anything else is a proposal review. */
@@ -63,7 +75,7 @@ async function getRawBody(req) {
 
 // --- MAIN INTERACTION HANDLER ---
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const signature = req.headers['x-signature-ed25519'];
@@ -92,6 +104,10 @@ export default async function handler(req, res) {
 }
 
 async function answer(req, res, interaction) {
+  // The Steward usage card counts Keep the Lantern Lit apart from the rest of the bot
+  const { name: called, custom_id: pressed } = interaction.data || {};
+  if (['fire', 'stickers', 'fire-stats'].includes(called) || /^lantern:/.test(pressed || ''))
+    setPart('lantern-discord');
   // ==========================================================================
   // 1. SLASH COMMANDS (APPLICATION_COMMAND)
   // ==========================================================================
@@ -153,3 +169,6 @@ async function answer(req, res, interaction) {
 
   return res.status(400).end();
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('discord', handler);

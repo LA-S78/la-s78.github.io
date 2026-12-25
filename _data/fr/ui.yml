@@ -54,32 +54,41 @@ pages:
     subtitle: Compendium de Survie
   rules:
     title: Règles
-    subtitle: Règles du Serveur & Rotation
+    subtitle: Règles du serveur et rotation
   guides:
     title: Guides
-    subtitle: Guides de Jeu
+    subtitle: Guides de jeu
     writers:
-      title: Guide du Rédacteur
-      subtitle: Guide du Rédacteur
+      title: Guide du rédacteur
+      subtitle: Guide du rédacteur
   alliance:
     title: Alliance
-    subtitle: Alliance & Diplomatie
+    subtitle: Alliance et diplomatie
   api-test:
-    title: Renseignements Top-Secret de l'Alliance
-    subtitle: Renseignements Top-Secret de l'Alliance
+    title: Renseignements top-secrets de l'Alliance
+    subtitle: Renseignements top-secrets de l'Alliance
   calendar:
-    title: Calendrier des Événements
-    subtitle: Événements de l'Alliance & du Serveur
+    title: Calendrier des événements
+    subtitle: Événements de l'Alliance et du serveur
   map:
     title: Carte du Royaume
     subtitle: Carte du Royaume
   rewards:
     title: Récompenses du Capitole
     subtitle: Récompenses du Capitole
+  support:
+    title: Maintenir le site en ligne
+    subtitle: Soutenir le site
   '404':
-    title: Page Non Trouvée
-    subtitle: Zone Envahie
+    title: Page introuvable
+    subtitle: Zone envahie
   guide_panes:
+    kill_event:
+      title: Kill Event
+      subtitle: Attaquer votre adversaire lors du Duel d'Alliances
+    frozen_era:
+      title: Ère Glaciale
+      subtitle: Guide de survie de la saison 2
     heroes:
       title: Héros & Builds
       subtitle: Héros & Builds
@@ -132,8 +141,8 @@ pages:
       title: Boutique de Campagne
       subtitle: Boutique de Campagne
     premium_shop:
-      title: Packs Premium & Gemmes
-      subtitle: Packs Premium & Gemmes
+      title: Packs Premium et Gemmes
+      subtitle: Packs Premium et Gemmes
     t10:
       title: Guide T10
       subtitle: Prérequis T10
@@ -141,6 +150,38 @@ pages:
       title: Mêlée Royale
       subtitle: Mêlée Royale
 nav_anchors:
+  thief_shop: Boutique de la Chasse au Voleur
+  thief_coins: Pièces de Lion
+  thief_explanation: Chasse au Voleur
+  t10_calc: Calculateur T10
+  sanctuary_shop_extra: Bonus Extra
+  sanctuary_shop_priority: Priorités d'Achat
+  sanctuary_shop_explanation: Explication
+  sanctuary_tips: Efficacité et Dépenses
+  sanctuary_prereqs: Tableau des Prérequis de Niveau
+  kingdom_objectives: Focus Stratégique
+  kill_event_targets: Qui attaquer
+  kill_event_home: Rentrer à la maison
+  kill_event_travel: S'y rendre
+  frozen_era_heroes: Améliorations de héros
+  frozen_era_war: Guerre des Cristaux de feu
+  frozen_era_factions: Factions
+  frozen_era_realm: Le Royaume des Neiges
+  frozen_era_buildings: Fourneaux et Bâtiments
+  frozen_era_resources: Ressources de l'Ère
+  frozen_era_temperature: Température
+  duel_day6: 'Jour 6 : Invasion'
+  duel_day5: 'Jour 5 : Prépa Guerre'
+  duel_day4: 'Jour 4 : Héros'
+  duel_day3: 'Jour 3 : Recherche'
+  duel_day2: 'Jour 2 : Territoire'
+  duel_day1: 'Jour 1 : Corbeau'
+  duel_overview: Vue d'ensemble
+  crystal_controls: Commandes
+  crystal_late: Méthode tardive
+  crystal_clusters: Amas
+  crystal_skills: Compétences
+  crystal_valley: La Vallée
   server_rules: Règles du Serveur
   rotation: Rotation
   rewards: Récompenses
@@ -198,12 +239,12 @@ identity:
   sign_out: Se déconnecter
   force_update: Mettre à jour l'application
   force_updating: Mise à jour en cours…
-  dashboard: Tableau de bord d'alliance
-  steward_tools: Outils de gestion
+  dashboard: Tableau de bord d'Alliance
+  steward_tools: Outils de l'Intendant
   user_dashboard: Tableau de bord utilisateur
-  lantern: Maintenir la lanterne allumée
+  lantern: Maintenir la Lanterne allumée
   close: Fermer
-  role_steward: Gestionnaire
+  role_steward: Intendant
   role_r5: R5
   role_r4: R4
   role_officer: Officier
@@ -214,16 +255,17 @@ identity:
   alliance_none: aucune
   access_title: Votre accès
   access_view: Voir la carte en direct, les plannings et les classements
-  access_draft: Ébaucher des plans en mode Planificateur
+  access_draft: Rédiger des plans en Mode Planificateur
   access_join: Rejoindre le serveur Discord NAP pour plus d'accès
   access_ask_leader: Demander à votre R4 ou R5 d'envoyer vos plans en tant que propositions
   access_send: Envoyer des propositions pour la carte, les classements, la liste noire et les récompenses (5 par jour)
   access_send_unlimited: Envoyer des propositions sans limite quotidienne
   access_approve: Approuver ou rejeter les propositions sur Discord
   access_expired: Votre connexion a expiré. Connectez-vous à nouveau pour envoyer des propositions.
-  expires_days: Connexion expire dans {n} jours
-  expires_one: Connexion expire dans 1 jour
+  expires_days: La connexion expire dans {n} jours
+  expires_one: La connexion expire dans 1 jour
   expires_today: La connexion expire aujourd'hui
   found_role_id: trouvé par ID de rôle
   found_role_name: trouvé par nom de rôle
   found_nickname: trouvé par surnom
+  found_member_role: trouvé par le rôle de membre du serveur d'alliance

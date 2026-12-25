@@ -22,13 +22,15 @@ import { isGistConfigured, gistJson, updateGist } from './_gist.js';
  * file doesn't exist yet. Every save goes through updateGist, so an approval and another
  * save at the same moment (a nomination, another approval) don't wipe each other out.
  */
-import { DEFAULT_FALLBACK_COLORS } from './_alliances.js';
 import { BASELINE_SCHEDULES } from './_rotation_schedule.js';
 import { readRegister } from './_alliance_register.js';
-import { SEASON2_SQUARE } from './_map_seasons.js';
+import { sameTag } from './_alliances.js';
+import { SEASON2_SQUARE, plainTag } from './_map_seasons.js';
+import s1Cities from './_cities_data.js';
 import { currentTagFor, currentTagOfId } from './_rename.js';
-import { LIVE_FILE, liveAfter, saveApprovedIds } from './_blacklist.js';
+import { LIVE_FILE, listedTarget, liveAfter, saveApprovedIds } from './_blacklist.js';
 import { DONE_FILE, withoutDone } from './_daily_done.js';
+import { applyStandings, legacyChanges } from './_standings_proposal.js';
 
 const jsonResult = (status, json) => ({ status, json });
 
@@ -47,6 +49,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
     changes,
     alliances: newAlliances,
     blacklist: newBlacklist,
+    standings,
     diff,
     submittedBy,
     snapshotUrl,
@@ -106,6 +109,9 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           // Season 2's squares (S2_A1 … S2_M13) are the shared Season 2 plan's.
           const register = readRegister(gist);
           Object.entries(changes).forEach(([cityId, change]) => {
+            // (checked when sent; a file from before that check is held to the same rule)
+            const known = SEASON2_SQUARE.test(cityId) || Object.hasOwn(s1Cities, cityId);
+            if (!known || !plainTag(change?.to)) return;
             const key = SEASON2_SQUARE.test(cityId) ? 'season2_ownership' : 'territory_ownership';
             if (!currentState[key] || typeof currentState[key] !== 'object') currentState[key] = {};
             currentState[key][cityId] = {
@@ -147,11 +153,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
       // 3. ALLIANCE & NAP STANDINGS PROPOSAL ACCEPTANCE
       // ======================================================================
       case 'alliance': {
-        if (!newAlliances || typeof newAlliances !== 'object') {
+        const hasList = newAlliances && typeof newAlliances === 'object';
+        if (!Array.isArray(standings) && !hasList) {
           return jsonResult(400, { error: 'Invalid alliance data provided' });
         }
 
         const revision = Date.now().toString(36);
+        let conflict = null;
         await updateGist((gist) => {
           const currentState = gistJson(gist, 'map-state.json', {
             alliances: {},
@@ -160,49 +168,26 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
           });
 
           const previousAlliances = currentState.alliances || {};
-          const mergedAlliances = {};
-          // A planner draft made before a rename (step 7): each alliance it knew carries its
-          // ID, so it is saved under the alliance's tag now, with its links followed too
+          // A proposal drafted before a rename (step 7): an alliance it names by its old tag
+          // (or carries the ID of) is the one with that ID now
           const register = readRegister(gist);
-          const nowTag = (tag, data) =>
-            (data?.id && currentTagOfId(register, data.id)) || currentTagFor(register, tag.trim());
+          const nowTag = (tag, id) =>
+            (id && currentTagOfId(register, id)) || currentTagFor(register, String(tag).trim());
 
-          // Preserve exact tag casing (RÂVN, RâvN, râvn remain distinct keys)
-          Object.entries(newAlliances).forEach(([tag, rawData]) => {
-            const updatedData = {
-              ...rawData,
-              ...(rawData?.parent_tag
-                ? { parent_tag: currentTagFor(register, rawData.parent_tag) }
-                : {}),
-              ...(Array.isArray(rawData?.academies)
-                ? { academies: rawData.academies.map((t) => currentTagFor(register, t)) }
-                : {}),
-            };
-            const cleanTag = nowTag(tag, rawData);
-            if (!cleanTag) return;
-
-            const existing = previousAlliances[cleanTag] || {};
-            const incomingColor = updatedData.color;
-            const resolvedColor =
-              incomingColor && incomingColor !== '#b8975a'
-                ? incomingColor
-                : existing.color && existing.color !== '#b8975a'
-                  ? existing.color
-                  : DEFAULT_FALLBACK_COLORS[cleanTag] || incomingColor || existing.color;
-
-            mergedAlliances[cleanTag] = {
-              ...existing,
-              ...updatedData,
-              tag: cleanTag,
-              color: resolvedColor,
-              // Strictly preserve private Discord server bindings
-              guild_id: existing.guild_id || updatedData.guild_id,
-              alert_channel_id: existing.alert_channel_id || updatedData.alert_channel_id,
-              alert_role_id: existing.alert_role_id || updatedData.alert_role_id,
-              officer_channel_id: existing.officer_channel_id || updatedData.officer_channel_id,
-              delegated_roles: existing.delegated_roles || updatedData.delegated_roles,
-            };
-          });
+          // Its changes, applied to the list as it is now (api/_standings_proposal.js): only a
+          // rank, a parent, NAP protection, a colour, a new alliance or a removal. Every other
+          // part of an alliance's record (its Discord server, roles, channels) stays as it is,
+          // and an alliance the proposal never knew of is kept. A proposal sent before
+          // 2026-12-23 carries the whole list: read as the same kinds of change, no removals.
+          const changes = Array.isArray(standings)
+            ? standings
+            : legacyChanges(previousAlliances, newAlliances);
+          const applied = applyStandings(previousAlliances, changes, nowTag);
+          if (applied.conflict) {
+            conflict = applied.conflict;
+            return {}; // nothing is saved
+          }
+          const mergedAlliances = applied.alliances;
 
           currentState.alliances = mergedAlliances;
 
@@ -220,6 +205,13 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             description: `Alliances & NAP updated by ${submittedBy || 'Admin'} at ${new Date().toISOString()}`,
           };
         });
+
+        if (conflict) {
+          const [a, b, rank] = conflict;
+          return jsonResult(409, {
+            error: `The standings changed after this proposal was drafted: [${a}] and [${b}] would both hold rank #${rank}. Reject it and ask for a new one.`,
+          });
+        }
 
         return jsonResult(200, {
           success: true,
@@ -257,9 +249,7 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             const category = ['players', 'alliances'].includes(change?.category)
               ? change.category
               : null;
-            const target = String(change?.target ?? '')
-              .trim()
-              .replace(/[@[\]]/g, '');
+            const target = listedTarget(change?.target);
             if (!category || !target) continue;
             const same = (entry) => entry.toLowerCase() === target.toLowerCase();
             if (change.action === 'add') {
@@ -311,9 +301,12 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
       // 4. CAPITOL DEFENSE OVERRIDE (MODEL 1: SWAP OR INSTALLMENT BUYOUT)
       // ======================================================================
       case 'override': {
-        const { targetWeek, threatName, action: declaredAction } = payload || {};
+        const { targetWeek, threatName, action: declaredAction, displacedAlly } = payload || {};
         if (!targetWeek || !threatName) {
           return jsonResult(400, { error: 'Missing targetWeek or threatName' });
+        }
+        if (![1, 2].includes(Number(targetWeek))) {
+          return jsonResult(400, { error: 'A defense override is for Week 1 or Week 2.' });
         }
 
         const { result } = await updateGist((gist) => {
@@ -367,6 +360,24 @@ export async function acceptProposal(payload, { baseUrl = 'https://la-s78.app' }
             threatName,
             defender,
           );
+
+          // What was proposed is what is approved (2026-12-23): a swap (no chests) proposed
+          // before another override was approved would now be a buyout (4 gold chests), with
+          // the message above the button still saying "Calendar Swap"
+          if (declaredAction === 'swap' && result.action !== 'swap') {
+            throw new Error(
+              'Another override was approved since this one was proposed: it would now be a buyout, not a swap. Reject it and propose it again.',
+            );
+          }
+
+          // Nor a different alliance moved than the one the message names (2026-12-24: the
+          // name shown to the Stewards came from the proposer's page, so a schedule changed
+          // since, a new round or another override, moved or bought out someone else)
+          if (displacedAlly && !sameTag(displacedAlly, result.displacedAlliance)) {
+            throw new Error(
+              `Week ${Number(targetWeek)} is now [${result.displacedAlliance}]'s, not [${displacedAlly}]'s as this proposal says. Reject it and propose it again.`,
+            );
+          }
 
           // Apply state updates
           const changed = {

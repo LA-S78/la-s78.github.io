@@ -11,13 +11,15 @@ import EVENT_TYPES from './_event_types.js';
 
 const PRESET_TYPES = EVENT_TYPES.filter((t) => t.preset).map((t) => t.id);
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { inLanguage, say } from './_messages.js';
 import { findTag, sameScope } from './_alliances.js'; // RâvN's events aren't RÂVN's
 import { listGuildRoles, roleServerFor } from './_guild_roles.js';
 import { isKwBattleId } from './_kw_battle.js';
 import { OPTIN_PINGS } from './_event_optins.js';
+import { withUsage } from './_usage.js';
 
-export default function handler(req, res) {
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -46,14 +48,21 @@ async function respond(req, res) {
   } else {
     const pass = String(req.headers?.authorization || '').replace(/^Bearer\s+/i, '');
     // The member's alliance as it is now (its ID in the register; plan step 1)
-    const session = await currentSession(verifySessionToken(pass, botSecret));
+    const session = await currentSession(await freshSession(verifySessionToken(pass, botSecret)));
     if (!session) {
       return res.status(401).json({ error: say('api_events.session_invalid') });
     }
     const steward = isSteward(session.uid);
     const leader = ['R4', 'R5'].includes(session.role);
     if (askedScope === 'global') callerScope = steward ? 'global' : null;
-    else if (session.alliance && (leader || steward)) callerScope = String(session.alliance);
+    // (an alliance tagged "global", any letter case, is not the server-wide scope: its leaders
+    // would have had a Steward's say over every server-wide event, 2026-12-24)
+    else if (
+      session.alliance &&
+      (leader || steward) &&
+      !/^global$/i.test(String(session.alliance).trim())
+    )
+      callerScope = String(session.alliance);
     if (!callerScope) {
       return res.status(403).json({ error: say('api_events.not_leader') });
     }
@@ -126,9 +135,23 @@ async function respond(req, res) {
 
       // Added to the stored list as it is when saving (updateGist), so two events made at
       // the same moment are both kept.
+      let full = false;
       await updateGist(
         (fresh) => {
           const state = gistJson(fresh, 'calendar-state.json', { custom_events: [] });
+          // (counted against the list as it is when saving; only what's still to come:
+          // an ended one-off stays stored but is shown nowhere, so couldn't be deleted)
+          const nowMs = Date.now();
+          const own = (state.custom_events || []).filter(
+            (e) =>
+              sameScope(e.scope, callerScope) &&
+              ((e.recurrence && e.recurrence !== 'none') ||
+                !(new Date(e.end || e.start).getTime() < nowMs)),
+          );
+          if (own.length >= MAX_EVENTS) {
+            full = true;
+            return null;
+          }
           state.custom_events = [...(state.custom_events || []), newEvent];
           state.custom_events.sort((a, b) => new Date(a.start) - new Date(b.start));
           return { files: { 'calendar-state.json': state } };
@@ -136,6 +159,9 @@ async function respond(req, res) {
         { gist },
       );
 
+      if (full) {
+        return res.status(400).json({ error: say('api_events.too_many', { max: MAX_EVENTS }) });
+      }
       return res.status(200).json({
         success: true,
         message: say('api_events.published', { title: newEvent.title }),
@@ -280,13 +306,10 @@ async function respond(req, res) {
           if (index === -1) return null; // deleted meanwhile: nothing to save
           const before = events[index];
           updated = { ...before, ...changes };
-          // A new time means a new first occurrence: its reminder hasn't been posted yet
-          if (before.start !== changes.start) {
-            updated.notification_status = {
-              ...(before.notification_status || {}),
-              reminded_occurrence: null,
-            };
-          }
+          // The reminder's mark stays (2026-12-23): it names the occurrence it was posted for,
+          // so an event moved to a new time is due again by itself. Clearing it on any change
+          // of `start` re-posted the reminder after a text-only edit of a repeating event (the
+          // form fills in the next occurrence's date, not the first one's).
           events[index] = updated;
           events.sort((a, b) => new Date(a.start) - new Date(b.start));
           state.custom_events = events;
@@ -408,6 +431,12 @@ function cleanReminderFields({
   };
 }
 
+// An event's longest title and description, and the most events one alliance (or the
+// server-wide list) may hold at once
+const MAX_TITLE = 100;
+const MAX_DESCRIPTION = 1000;
+const MAX_EVENTS = 60;
+
 function cleanEventFields(eventData, isGlobalAdmin) {
   const {
     title,
@@ -469,10 +498,15 @@ function cleanEventFields(eventData, isGlobalAdmin) {
 
   return {
     fields: {
+      // Cut to a sane length (2026-12-23): neither had a limit, and the calendar's file is
+      // read whole by /api/state, which fails for everyone once GitHub truncates it at 1 MB
       title: String(title)
         .trim()
-        .replace(/^\[(GLOBAL|[A-Z0-9]+)\]\s*/i, ''),
-      description: String(description || '').trim(),
+        .replace(/^\[(GLOBAL|[A-Z0-9]+)\]\s*/i, '')
+        .slice(0, MAX_TITLE),
+      description: String(description || '')
+        .trim()
+        .slice(0, MAX_DESCRIPTION),
       start: startUtc.toISOString(),
       end: endUtc.toISOString(),
       time_gt,
@@ -487,3 +521,6 @@ function cleanEventFields(eventData, isGlobalAdmin) {
     },
   };
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

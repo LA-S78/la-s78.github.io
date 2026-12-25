@@ -322,6 +322,13 @@
       const defEnd = plus(nextMonday(start), 21);
       const kvk = p.id ? p.kvk : { end: defEnd, resume_as: 'off' };
       const cap = p.id ? p.capitol : { end: defEnd, king: data.holder || null };
+      // A part that has ended is shown and can't be changed (the server keeps it as it is)
+      const over = (part) =>
+        Boolean(p.id && part?.end && (part.end < today || part.end <= p.start));
+      const overNote = (part) =>
+        over(part) ? `<p class="st-small">${ic('check', 'ok')}${esc(L('part_ended'))}</p>` : '';
+      // The freeze's end follows KvK's until it's changed: one saved different is its own
+      const ownEnd = p.id && cap && (cap.end || null) !== (kvk?.end || null);
       const kingOpts = [
         ...(data.alliances || []).map(
           (a) =>
@@ -334,11 +341,11 @@
           <label>${esc(L('starts'))}<input type="date" name="start" value="${esc(start)}" min="${esc(today)}" ${started ? 'disabled' : ''} required></label>
           <label>${esc(L('name'))}<input type="text" name="name" maxlength="40" value="${esc(p.name || '')}" placeholder="${esc(L('name_placeholder'))}" required></label>
         </div>
-        <fieldset class="sp-part${kvk ? '' : ' is-off'}" data-part="kvk">
+        <fieldset class="sp-part${kvk ? '' : ' is-off'}" data-part="kvk"${over(kvk) ? ' data-ended' : ''}>
           <legend><label><input type="checkbox" name="kvk"${kvk ? ' checked' : ''}> ${ic('pause')}${esc(L('kvk'))}</label></legend>
-          <p class="st-small">${esc(L('kvk_help'))}</p>
+          <p class="st-small">${esc(L('kvk_help'))}</p>${overNote(kvk)}
           <div class="sp-grid">
-            <label>${esc(L('ends_monday'))}<input type="date" name="kvk_end" step="7" min="${esc(nextMonday(today))}" value="${esc(kvk?.end || defEnd)}"></label>
+            <label>${esc(L('ends_monday'))}<input type="date" name="kvk_end" step="7"${over(kvk) ? '' : ` min="${esc(nextMonday(today))}"`} value="${esc(kvk?.end || defEnd)}"></label>
             <label>${esc(L('resumes'))}<select name="resume_as" data-site-select>
               <option value="off"${kvk?.resume_as !== 'week_1' ? ' selected' : ''}>${esc(L('resume_off'))}</option>
               <option value="week_1"${kvk?.resume_as === 'week_1' ? ' selected' : ''}>${esc(L('resume_w1'))}</option>
@@ -346,11 +353,11 @@
           </div>
           <label class="sp-check"><input type="checkbox" name="kvk_open"${kvk && !kvk.end ? ' checked' : ''}> ${esc(L('open'))}</label>
         </fieldset>
-        <fieldset class="sp-part${cap ? '' : ' is-off'}" data-part="capitol">
+        <fieldset class="sp-part${cap ? '' : ' is-off'}" data-part="capitol"${over(cap) ? ' data-ended' : ''}>
           <legend><label><input type="checkbox" name="capitol"${cap ? ' checked' : ''}> ${ic('snowflake')}${esc(L('capitol'))}</label></legend>
-          <p class="st-small">${esc(L('capitol_help'))}</p>
+          <p class="st-small">${esc(L('capitol_help'))}</p>${overNote(cap)}
           <div class="sp-grid">
-            <label>${esc(L('ends'))}<input type="date" name="capitol_end" min="${esc(today)}" value="${esc(cap?.end || defEnd)}"></label>
+            <label>${esc(L('ends'))}<input type="date" name="capitol_end"${over(cap) ? '' : ` min="${esc(today)}"`}${ownEnd ? ' data-touched="1"' : ''} value="${esc(cap?.end || defEnd)}"></label>
             <label>${esc(L('king'))}<select name="king" data-site-select>${kingOpts}</select></label>
           </div>
           <label class="sp-check"><input type="checkbox" name="capitol_open"${cap && !cap.end ? ' checked' : ''}> ${esc(L('open'))}</label>
@@ -390,6 +397,10 @@
       }
       f.elements.resume_as.disabled = !f.elements.kvk.checked;
       f.elements.king.disabled = !f.elements.capitol.checked;
+      // (a part that has ended: nothing of it can be changed)
+      for (const box of f.querySelectorAll('[data-ended]')) {
+        for (const input of box.querySelectorAll('input, select')) input.disabled = true;
+      }
     }
 
     async function load() {
@@ -538,6 +549,9 @@
     load().catch((err) => {
       el.innerHTML = `<p class="status-banner error">${esc(err.message)}</p>`;
     });
+    // (the Steward page mounts the card once: without this it was mounted again at each
+    // reload of the overview, and every press then saved or asked twice, 2026-12-24)
+    return { reload: load };
   }
 
   window.SeasonPauses = { mount };

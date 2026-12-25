@@ -165,7 +165,13 @@ export async function saveRegisterChange(change, description) {
         const tag = out.register.alliances[id]?.tag;
         if (tag && rec?.tag !== tag) alliances[id] = { ...rec, tag };
       }
-      files['map-state.json'] = { ...map, alliances, lastUpdated: new Date().toISOString() };
+      // (`revision`: a new tag is a new picture, and /map's are kept by it, api/_bot_map.js)
+      files['map-state.json'] = {
+        ...map,
+        alliances,
+        lastUpdated: new Date().toISOString(),
+        revision: Date.now().toString(36),
+      };
     }
     const changed = Object.values(out.register.alliances).filter(
       (a) => before.alliances[a.id]?.tag !== a.tag,

@@ -24,6 +24,7 @@ import { checkBlacklist } from './_blacklist.js';
 import { updateRegister } from './_alliance_register.js';
 import { readAllianceIds } from './_alliance_ids.js';
 import { timingSafeEqual } from 'node:crypto';
+import { setPart, withUsage } from './_usage.js';
 
 /** True when the request carries the reminder schedule's secret (compared in constant time). */
 function fromReminderSchedule(req) {
@@ -40,10 +41,11 @@ function fromReminderSchedule(req) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   // The reminder check (api/_reminders.js), called by .github/workflows/reminders.yml. It
   // lives here rather than in a function of its own: the plan allows 12 and the site uses 11.
   if (req.method === 'POST' && req.body?.action === 'check-reminders') {
+    setPart('check'); // the 5-minute check, apart on the Steward usage card
     if (!process.env.REMINDER_SECRET) {
       return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
     }
@@ -137,6 +139,26 @@ export default async function handler(req, res) {
     } catch (err) {
       console.error('Reminder check failed:', err);
       return res.status(500).json({ error: err.message || 'Reminder check failed.' });
+    }
+  }
+
+  // The 1-minute Lantern check (api/_bot_lantern.js checkLanternShown): its own cron-job.org
+  // job, the same secret; only the game's message, nothing else of the 5-minute check's
+  if (req.method === 'POST' && req.body?.action === 'check-lantern') {
+    setPart('lantern-check');
+    if (!process.env.REMINDER_SECRET) {
+      return res.status(503).json({ error: 'REMINDER_SECRET is not set on this deployment.' });
+    }
+    if (!fromReminderSchedule(req)) return res.status(401).json({ error: 'Not allowed.' });
+    try {
+      const { checkLanternShown } = await import('./_bot_lantern.js');
+      const { siteOrigin } = await import('./_bot_calendar.js');
+      return res
+        .status(200)
+        .json({ lantern: await checkLanternShown({ site: siteOrigin(req.headers?.host) }) });
+    } catch (err) {
+      console.error('Lantern check failed:', err);
+      return res.status(500).json({ error: err.message || 'Lantern check failed.' });
     }
   }
 
@@ -460,3 +482,6 @@ export default async function handler(req, res) {
     reminderChannels,
   });
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

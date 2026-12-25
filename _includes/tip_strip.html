@@ -1,0 +1,10 @@
+{% comment %}
+  The Home page's line to the tip jar (support.html has the lantern). Shown only once the
+  Ko-fi page is set (kofi_page in _config.yml). A quiet line of text: no box, no bar, nothing
+  fetched (owner, 2026-12-23: "less striking, and remove the progress bar").
+{% endcomment %}
+{% if site.kofi_page != "" %}
+<a class="jar-strip" id="tip-strip" href="/{{ site.active_lang }}/support.html" data-turbo-frame="main-content">
+  {{ "support.strip_title" | t }} · <span class="jar-strip-link">{{ "support.strip_link" | t }}</span>
+</a>
+{% endif %}

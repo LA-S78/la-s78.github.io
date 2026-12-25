@@ -2,83 +2,86 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Görünüşünüz şu anda hesabınıza kaydedilemedi. Bir dakika sonra tekrar deneyin.
-  caravan_key_r5: Sadece ittifakın R5'i (veya bir Görevli) sayfa senkronizasyon anahtarını oluşturabilir veya iptal edebilir.
-  sheet_link_needed: Önce ittifakınızın Google E-tablo bağlantısını yapıştırın.
-  alliance_changed: Siteye giriş yaptığınızdan beri ittifakınız değişti. Devam etmek için Discord ile tekrar giriş yapın.
+  appearance_save_failed: Görünümünüz şu anda hesabınıza kaydedilemedi. Bir dakika sonra tekrar deneyin.
+  caravan_key_r5: Yalnızca ittifakın R5'i (veya bir Görevli) sayfa senkronizasyon anahtarı oluşturabilir veya iptal edebilir.
+  sheet_link_needed: Önce ittifakınızın Google E-Tablo bağlantısını yapıştırın.
+  alliance_changed: Giriş yaptığınızdan beri sitedeki ittifakınız değişti. Devam etmek için Discord ile tekrar giriş yapın.
   rename_unknown: O ittifak artık haritada değil. Sayfayı yenileyin.
-  rename_bad_tag: 'Yeni etiketi oyundaki gibi yazın: en fazla 12 karakter, boşluk, iki nokta, parantez veya eğik çizgi yok.'
+  rename_bad_tag: 'Yeni etiketi oyundaki haliyle yazın: en fazla 12 karakter, boşluksuz, iki nokta, parantez veya eğik çizgi yok.'
   rename_same: Bu etiket zaten mevcut.
-  rename_taken: "[{tag}] etiketi zaten kullanımda. İki ittifak arasında etiket takası yapmak için takas özelliğini kullanın."
-  rename_fixed: "[{tag}] henüz buradan yeniden adlandırılamaz: etiketi sitenin kodunun bir parçasıdır. Önce kod değişikliği talebinde bulunun."
-  rename_not_moved: 'Yeniden adlandırma işlemi için önce tüm mağazaların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
-  retire_on_map: Sadece haritadan kaldırılmış (İttifak planlayıcısında) bir ittifak emekli edilebilir.
-  tidy_not_moved: 'Düzenleme işlemi için önce tüm mağazaların ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
-  pending_gone: O ittifakın talebi zaten yanıtlanmış.
-  stewards_only: Sadece Görevliler, Görevli araçlarını kullanabilir.
-  pause_name: Duraklatmaya bir isim verin.
-  pause_parts: KvK'yı duraklatmayı, Başkenti dondurmayı veya her ikisini birden seçin.
-  season2_server: Bir sunucu numarası girin (sadece rakamlar) veya henüz 2. Sezonda olan bir sunucu yoksa boş bırakın.
-  pause_dates: 'Tarihleri kontrol edin: her bitiş tarihi başlangıçtan sonra olmalı ve geçmişte olmamalıdır.'
-  pause_start: Bir duraklatma geçmişte başlayamaz ve devam eden bir duraklatma kendi başlangıç tarihini korur.
-  pause_monday: 'Krallık Savaşı pazartesi günü geri döner: bitişi olarak bir pazartesi seçin.'
-  pause_king: O Kral haritada bir ittifak değil.
-  pause_overlap: Başka bir duraklatma bu tarihlerden bazılarını kapsıyor. Aynı anda sadece bir duraklatma olabilir.
+  rename_taken: "[{tag}] bu etikete zaten sahip. İki ittifak arasında etiket takas etmek için takas özelliğini kullanın."
+  rename_fixed: "[{tag}] burada henüz yeniden adlandırılamaz: etiketi sitenin kodunun bir parçasıdır. Önce bir kod değişikliği talep edin."
+  rename_not_moved: 'Yeniden adlandırma için önce her mağazanın ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
+  retire_on_map: Yalnızca haritadan kaldırılan bir ittifak (İttifak planlayıcısında) emekli edilebilir.
+  tidy_not_moved: 'Düzenleme için önce her mağazanın ittifak kimliklerine taşınması gerekir (hala etikete göre: {stores}).'
+  pending_gone: O ittifak için zaten cevap verilmiş.
+  stewards_only: Yalnızca Görevliler, Görevli araçlarını kullanabilir.
+  usage_bad_number: 'Bu sayı doğru görünmüyor: Upstash veya Vercel''de göründüğü şekilde yazın (tam sayılar; dakika cinsinden CPU; 1-28 günlük döngü).'
+  pause_name: Duraklatmaya bir ad verin.
+  pause_parts: KvK beklemede, Başkent donmuş veya her ikisini seçin.
+  season2_server: Bir sunucu numarası girin (sadece rakamlar) veya henüz 2. Sezonda olan sunucu yoksa boş bırakın.
+  pause_dates: 'Tarihleri kontrol edin: her bitiş başlangıçtan sonra olmalı ve geçmişte olmamalıdır.'
+  pause_start: Bir duraklatma geçmişte başlayamaz ve devam eden bir duraklatma başlangıç tarihini korur.
+  pause_monday: 'Krallık Savaşı Pazartesi günü geri döner: bitişi olarak bir Pazartesi seçin.'
+  pause_king: O Kral, haritadaki bir ittifak değil.
+  pause_overlap: Başka bir duraklatma bu tarihlerden bazılarını kapsıyor. Aynı anda tek bir duraklatma olabilir.
   pause_gone: O duraklatma artık orada değil. Sayfayı yenileyin.
-  pause_over: O duraklatma bittiği için değiştirilemez.
-  fix_reason: 'Nedenini belirtin: neden düzeltme ile birlikte görünür.'
+  pause_over: O duraklatma bitti, bu yüzden değiştirilemez.
+  fix_reason: 'Nedenini belirtin: düzeltme ile birlikte neden görünür.'
   fix_date: Listedeki gelecek Cuma günlerinden birini seçin.
-  fix_past: O Cuma gününün fethi başladı, bu yüzden değiştirilemez.
-  fix_frozen: 'O Cuma günü Başkent dondurulmuş durumda: Kral onu elinde tutuyor.'
-  fix_taken: O Cuma günü için zaten bir düzeltme var. Önce onu geri alın.
-  fix_same: 'Bu hiçbir şeyi değiştirmez: farklı bir ittifak veya hafta seçin.'
+  fix_past: O Cuma gününün ele geçirilme süreci başladı, bu yüzden değiştirilemez.
+  fix_frozen: 'O Cuma günü Başkent donmuş durumda: Kral elinde tutuyor.'
+  fix_taken: O Cuma günü zaten bir düzeltme var. Önce onu geri alın.
+  fix_same: 'Bu hiçbir şeyi değiştirmiyor: farklı bir ittifak veya hafta seçin.'
   fix_tag: O ittifak haritada değil.
   fix_gone: O düzeltme artık orada değil. Sayfayı yenileyin.
-  lookups_used: Bugünkü oyuncu aramalarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
-  player_not_found: O ID'ye sahip bir oyuncu yok.
-  player_unavailable: Oyuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
-  positions_leaders_only: Sadece ittifakınızın R4 ve R5'leri (ve Görevlileri) üyeleri haritada görebilir.
+  lookups_used: Bugünkü oyuncu sorgulama hakkınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  player_not_found: Bu ID'ye sahip oyuncu yok.
+  player_unavailable: Oyun sunucusuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
+  positions_leaders_only: Haritadaki üyeleri yalnızca ittifakınızın R4 ve R5'leri (ve Görevliler) görebilir.
   positions_unavailable: Üye konumları şu anda yüklenemiyor. Birkaç dakika sonra tekrar deneyin.
-  links_used: Bugünkü ittifak bağlantı haklarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  links_used: Bugünkü ittifak bağlantısı hakkınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
   relink_none: O ittifak için yeniden bağlanacak bir şey kalmadı.
   link_bad: Bir ittifak seçin ve şu anda oyunda kullandığı etiketi yazın.
-  link_same: Bu, sitenin zaten kullandığı etikettir.
-  link_taken: "{tag} sitede zaten başka bir ittifak tarafından kullanılıyor."
+  link_same: Bu, sitenin zaten kullandığı etiket.
+  link_taken: "{tag} sitede zaten başka bir ittifak."
   link_not_found: Oyunda {tag} etiketli bir ittifak yok (büyük/küçük harf duyarlıdır).
-  positions_used: Bugünkü harita yenileme haklarınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
-  positions_wait: Harita kısa süre önce yenilendi. {minutes} dakika sonra tekrar deneyin.
-  refresh_limit: Bugün kalan kadro yenileme hakkınız kalmadı. Günlük sıfırlamada (00:00 GT) tekrar başlar.
-  refresh_wait: Kadro kısa süre önce yenilendi. {n} dakika sonra tekrar deneyin.
-  refresh_failed: Oyuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
-  signed_out: İttifak panelinizi görmek için Discord ile (sağ üstte) giriş yapın.
+  positions_used: Bugünkü harita yenileme hakkınız tükendi. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  positions_wait: Harita az önce yenilendi. {minutes} dakika sonra tekrar deneyin.
+  refresh_limit: Bugünlük liste yenileme hakkınız kalmadı. Günlük sıfırlamada (00:00 GT) tekrar başlar.
+  refresh_wait: Liste az önce yenilendi. {n} dakika sonra tekrar deneyin.
+  refresh_failed: Oyun sunucusuna ulaşılamadı. Birkaç dakika sonra tekrar deneyin.
+  signed_out: İttifak panelinizi görmek için Discord ile giriş yapın (sağ üst).
   load_failed: 'Panel yüklenemedi: {reason}'
-  no_alliance: Hangi ittifakta olduğunuzu anlayamadık. Site bunu NAP Discord sunucusundaki ittifak rolünüzden bulur. İttifak liderlerinizden veya bir Görevliden rolü isteyin, ardından hesap kartınızdaki (sağ üstte) Erişim Yenileme'yi kullanın.
+  no_alliance: Hangi ittifakta olduğunuzu anlayamadık. Site, bunu NAP Discord sunucusundaki ittifak rolünüzden bulur. İttifak liderlerinizden veya bir Görevliden rolünüzü isteyin, ardından hesap kartınızda (sağ üst) Erişimi Yenile'yi kullanın.
   alliance_unknown: O ittifak artık haritada değil. Sayfayı yenileyin ve tekrar seçin.
   name_bad: Önce ittifakın adını yazın.
-  leaders_only: Sadece ittifakınızın R4 ve R5'leri paneli değiştirebilir.
-  chart_removed: O grafik kaldırıldı.
+  leaders_only: Paneli yalnızca ittifakınızın R4 ve R5'leri değiştirebilir.
+  chart_removed: Bu grafik kaldırıldı.
+  chart_changed: "{name} siz düzenlerken bu grafiği değiştirdi. Kendi versiyonunuzla değiştirmek için tekrar Kaydet'e basın veya onunkini korumak için İptal'e basın."
+  chart_changed_someone: Birisi
   chart_already_removed: O grafik zaten kaldırılmıştı.
-  not_linked: Bu grafik bir Google E-tablo veya Dokümanına bağlı değil.
+  not_linked: Bu grafik bir Google E-Tablo veya Dokümanına bağlı değil.
   unknown_change: Bilinmeyen değişiklik.
   save_failed: 'Kaydedilemedi: {reason}'
-  r5_only_nominate: Aday gösterme sayfasını burada sadece R5'iniz açabilir. Discord'da /nominate komutunu çalıştırın.
+  r5_only_nominate: Aday gösterme sayfasını burada yalnızca R5'iniz açabilir. Discord'da /nominate komutunu çalıştırın.
   rewards_closed: Ödüller {when} tarihine kadar kapalıdır.
   no_rank: "[{tag}] sıralamada yer almıyor."
   choose_type: Bir grafik veya tablo türü seçin.
-  title_needed: Grafik veya tabloya bir başlık verin.
+  title_needed: Grafiğe veya tabloya bir başlık verin.
   too_many_columns: En fazla {max} sütun (bu tabloda {count} adet var).
   too_many_rows: En fazla {max} satır (bu tabloda {count} adet var).
   column_name: Sütun {n}
-  paste_first: Önce bir tablo yapıştırın (bir başlık satırı, ardından veriler).
+  paste_first: Önce bir tablo yapıştırın (başlık satırı ve ardından veriler).
   no_data_rows: Tablonun başlığının altında veri satırı yok.
-  needs_numbers: Bir grafiğin gösterilmesi için sayı sütununa ihtiyacı vardır.
-  needs_target: 'Bir ilerleme grafiğinin bir hedefe ihtiyacı vardır: bir sayı veya bir hedef sütunu.'
+  needs_numbers: Bir grafiğin gösterilmesi için bir sayı sütununa ihtiyacı vardır.
+  needs_target: 'Bir ilerleme grafiğinin bir hedefe ihtiyacı vardır: bir sayı veya hedef sütunu.'
   too_many_widgets: İttifak başına en fazla {max} grafik ve tablo.
-  sheet_unusable: 'Sayfanın verileri kullanılamıyor: {reason}'
-  too_big: Bu işlem paneli çok büyük yapar ({size} KB / {max} KB). Daha az satır kullanın veya bir tabloyu kaldırın.
-  player_name_needed: Bir oyuncu adı girin.
-  time_format: Zamanlar 18:00 gibi Oyun Zamanıdır (veya boş bırakın).
-  start_time_needed: Başlangıç zamanını da verin (veya ikisini birden boş bırakın).
+  sheet_unusable: 'Sayfanın verileri kullanılamaz: {reason}'
+  too_big: Bu, paneli çok büyük yapar ({max} KB üzerinden {size} KB). Daha az satır kullanın veya bir tabloyu kaldırın.
+  player_name_needed: Bir oyuncu ismi girin.
+  time_format: Zamanlar 18:00 gibi Oyun Zamanı formatındadır (veya boş bırakın).
+  start_time_needed: Başlangıç zamanını da girin (veya ikisini de boş bırakın).
   rotor_full: Rotasyonda en fazla {max} oyuncu olabilir.
   already_in_rotor: "{name} zaten rotasyonda."
   player_removed: O oyuncu kaldırıldı.
@@ -117,11 +120,22 @@ map_session:
   waiting: Sorumlunun ittifakınıza sıra vermesini bekleyin.
   done: 'Seçim sona erdi: artık kimse kare seçemez.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit bir WLO oyunudur: oynamak için WLO üyesi olarak giriş yapın.'
+  wlo_only: 'Keep the Lantern Lit, WLO oyunudur: oynamak için bir WLO üyesi olarak giriş yapın.'
   not_ready: Oyun henüz bu sitede kurulmadı.
   unknown: Bilinmeyen eylem.
   failed: İşarete ulaşılamadı. Lütfen kısa bir süre sonra tekrar deneyin.
-  test_denied: Test paneli sadece test sitesindeki Sorumlular (Stewards) içindir.
+  test_denied: Test paneli yalnızca test sitesindeki Görevliler içindir.
+  steward_tools_off: Oyun test edilirken Görevli araçları kapalıdır (Vercel'de LANTERN_STEWARD_TOOLS).
+  theme_denied: Temayı yalnızca Görevliler değiştirebilir.
+  push_title: Keep the Lantern Lit
+  push_round: "✨ İşaretten kıvılcımlar yükseliyor! Şimdi onları yakalayın."
+  push_gale: Bir fırtına esiyor! Alevi korumaya yardım edin.
+  push_thief: Bir yağ hırsızı! Fıçıları aramaya yardım edin.
+  push_caravan: Bir ikmal kervanı! Yağ fıçısı için katkıda bulunun.
+  push_damp: Nemli odun! Kurumasına yardım edin.
+  push_low: "🔥 Ateş neredeyse sönmek üzere: yaklaşık {n} dakikalık yağ kaldı. Ateşi körükleyin!"
+  push_drop: Bir çıkartma düştü! Başkası kapmadan onu siz alın.
+  push_bad: Bu cihaz uyarılar için ayarlanamadı.
 api_sheets:
   no_tabs: Bu tabloda hiç sekme bulunamadı. Bağlantının doğrudan elektronik tabloyu açtığından emin olun.
   tabs_too_few: Bu desenle eşleşen 2'den az sekme var. Sekme adlarıyla karşılaştırın (# herhangi bir sayı, * herhangi bir şeydir).
@@ -162,43 +176,46 @@ api_migration:
   map_not_allowed: Bu tablonun konumları sizinle paylaşılmamış.
   map_no_position: 'Bu oyuncunun konumu henüz bilinmiyor: tablo oyuncuları günde bir kez arar.'
 api_nominate:
+  list_changed: Siz bu sayfayı açtıktan sonra başka biri bu listeyi kaydetti. Onunkini görmek için sayfayı yenileyin veya sizinkisiyle değiştirmek için tekrar Kaydet'e basın.
   test_no_save: 'Bu bir Kahya test bağlantısıdır: listeler buradan kaydedilmez.'
   sheet_link_needed: Önce ittifakınızın Google E-Tablo bağlantısını yapıştırın.
-  sheet_no_names: E-tablonun "{tab}" sekmesinde hiç isim yok. Önce tablodaki bir haftayı (Düellocu Araçları) çalıştırın.
+  sheet_no_names: Sayfanın "{tab}" sekmesinde isim yok. Önce sayfada bir hafta (Düello Araçları) ilerletin.
   link_invalid: Bu bağlantı geçersiz veya süresi dolmuş.
   token_invalid: Belirteç geçersiz veya süresi dolmuş. /nominate komutunu tekrar çalıştırın.
   signed_out: Sandıkları işaretlemek için Discord ile giriş yapın (sağ üst).
   invalid_chest: Geçersiz sandık.
   no_period: Şu anda açık bir ödül dönemi yok.
-  king_only: Yalnızca Kralın ittifakı (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
-  king_only_tag: Yalnızca Kralın ittifakı [{king}] (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
-  not_listed: "{name} artık [{alliance}] listesinde değil. Sayfayı yenileyin."
-  id_not_found: "[{alliance}] üyesinde {id} oyuncu kimliği yok. Numarayı kontrol edin veya ismi yazın."
-  ids_unavailable: Oyuncu kimlikleri şu anda sorgulanamıyor ({id}). Bunun yerine ismi yazın.
-  listed_twice: "{name} listede iki kez var."
+  king_only: Sadece Kral'ın ittifakı (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
+  king_only_tag: Sadece Kral'ın ittifakı [{king}] (R4/R5) ve Kahyalar sandıkları işaretleyebilir.
+  not_listed: "{name}, [{alliance}] listesinde artık bulunmuyor. Sayfayı yenileyin."
+  id_not_found: "[{alliance}] ittifakının hiçbir üyesinin oyuncu kimliği {id} değil. Numarayı kontrol edin veya ismi yazın."
+  ids_unavailable: Oyuncu kimlikleri şu anda aranamıyor ({id}). Bunun yerine ismi yazın.
+  listed_twice: "{name} listede iki kez geçiyor."
   save_failed: 'Kaydedilemedi: {reason}'
 api_register:
   guild_id_format: Geçersiz Discord Sunucu Kimliği formatı.
-  token_invalid: Jeton geçersiz veya süresi dolmuş. Discord'da /registerbot komutunu tekrar çalıştırın.
+  token_invalid: Belirteç geçersiz veya süresi dolmuş. Discord'da tekrar /registerbot komutunu çalıştırın.
   alert_channel_needed: Geçerli bir 17-20 haneli Operasyon Uyarı Kanalı Kimliği gereklidir.
   alert_role_format: Geçersiz Discord Uyarı Rolü Kimliği formatı (17-20 haneli olmalıdır).
   officer_channel_needed: Geçerli bir 17-20 haneli Yetkili Talep Kanalı Kimliği gereklidir.
-  color_format: 'Geçersiz İttifak Kimlik Rengi formatı (6 haneli #B8975A gibi bir onaltılık kod olmalıdır).'
+  color_format: 'Geçersiz İttifak Kimlik Rengi formatı (örneğin #B8975A gibi 6 haneli bir onaltılık kod olmalıdır).'
   discord_unreachable: 'Discord''a ulaşılamadı: {reason}'
   already_linked: "{guild} Sunucu Kimliği zaten [{tag}] ittifakına bağlı. Bir Discord sunucusu birden fazla ittifaka kaydedilemez."
-  deploy_failed: Eğik çizgi (slash) komutları sunucunuza dağıtılamadı.
+  deploy_failed: Eğik çizgi komutları sunucunuza dağıtılamadı.
   save_failed: 'Komutlar dağıtıldı ancak yapılandırma kaydedilemedi: {reason}'
-  bot_not_in_server: Bot bu sunucuda değil. "Botu Yetkilendir"e (1. adım) tıklayın, sunucunuza ekleyin ve ardından kaydolun.
+  bot_not_in_server: Bot bu sunucuda değil. "Botu Yetkilendir"e (adım 1) tıklayın, sunucunuza ekleyin ve ardından kaydedin.
   server_check_failed: Discord sunucuyu kontrol edemedi ({status}).
-  old_link: Bu bağlantı güvenlik güncellemesinden öncesine ait. /registerbot komutunu tekrar çalıştırın.
-  not_member: '"{server}" üyesi değilsiniz. Yönettiğiniz bir sunucuyu kaydedin.'
+  old_link: Bu bağlantı bir güvenlik güncellemesinden öncesine ait. Tekrar /registerbot komutunu çalıştırın.
+  not_member: '"{server}" sunucusunun üyesi değilsiniz. Yönettiğiniz bir sunucuyu kaydedin.'
   roles_check_failed: Discord rollerinizi kontrol edemedi ({status}).
-  needs_manage: Bağlamak için "{server}" üzerinde Yönetici veya Sunucuyu Yönet iznine sahip olmalısınız. Sahibine sorun veya /registerbot komutunu çalıştırmasını isteyin.
+  needs_manage: Bağlamak için "{server}" üzerinde Yönetici veya Sunucuyu Yönet yetkisine sahip olmalısınız. Sahibiyle görüşün veya ondan /registerbot komutunu çalıştırmasını isteyin.
   channels_check_failed: Discord sunucunun kanallarını listeleyemedi ({status}).
-  alert_channel_missing: Operasyon Uyarı Kanalı ({id}) "{server}" içinde yok (veya bot bunu göremiyor). Kimliği tekrar kopyalayın.
-  officer_channel_missing: Yetkili Talep Kanalı ({id}) "{server}" içinde yok (veya bot bunu göremiyor). Kimliği tekrar kopyalayın.
+  alert_channel_missing: Operasyon Uyarı Kanalı ({id}) "{server}" içinde değil (veya bot onu göremiyor). Kimliği tekrar kopyalayın.
+  officer_channel_missing: Yetkili Talep Kanalı ({id}) "{server}" içinde değil (veya bot onu göremiyor). Kimliği tekrar kopyalayın.
   alert_role_missing: Varsayılan Uyarı Rolü ({id}) "{server}" içinde bir rol değil. Kimliği tekrar kopyalayın veya @everyone için boş bırakın.
-  role_not_found: '"{server}" içinde "{role}" ile eşleşen bir rol henüz yok; biri oluşturulduğunda çalışacaktır.'
+  member_role_format: Geçersiz Üye Rolü Kimliği (17-20 haneli ve @everyone olmamalı).
+  member_role_missing: Üye Rolü ({id}) "{server}" içinde bir rol değil. Kimliği tekrar kopyalayın veya boş bırakın.
+  role_not_found: '"{server}" içinde henüz "{role}" ile eşleşen bir rol yok; eşleştiğinde çalışacaktır.'
 api_alliance_images:
   frame_png: Bir avatar çerçevesi, şeffaf arka plana sahip bir PNG olmalıdır (JPEG, üyelerinizin resimlerini kapatır).
   not_set_up: İttifak görselleri sunucuda henüz ayarlanmadı.
@@ -238,26 +255,27 @@ api_proposals:
   week_name: "{n}. Hafta"
   off_week_name: Hafta Dışı
 api_events:
-  optin_global: 'Katılım bir ittifakın kendi kanalı içindir: önce ittifakınızın etkinliklerine geçiş yapın.'
+  optin_global: 'Katılım bir ittifakın kendi kanalı içindir: Önce ittifakınızın etkinliklerine geçiş yapın.'
   optin_no_alliance: İttifakınız henüz haritada değil, bu yüzden hatırlatıcı alacak bir yeri yok.
-  optin_no_channel: "[{tag}] henüz bir uyarı kanalına sahip değil: önce Discord kanalınızda /registerbot komutunu çalıştırın."
+  optin_no_channel: "[{tag}] henüz bir uyarı kanalına sahip değil: Önce Discord'unuzda /registerbot komutunu çalıştırın."
   optin_closed: Bu etkinliğin hatırlatıcısı ittifaklara açık değil.
   optin_on: "[{tag}] bu etkinliğin hatırlatıcısını alacak."
   optin_off: "[{tag}] bu etkinliğin hatırlatıcısını almayacak."
-  kw_stewards_only: Krallık Savaşı savaşını yalnızca Sorumlular düzenleyebilir.
-  kw_no_delete: 'Krallık Savaşı savaşı rotasyonu takip eder: silinemez, ancak düzenlenebilir.'
-  kw_saved: 'Krallık Savaşı savaşı kaydedildi: her Krallık Savaşı haftasının savaşı bunu kullanır.'
-  session_invalid: Oturum açma veya takvim bağlantınızın süresi doldu. Discord ile tekrar oturum açın veya Discord'da /calendar komutunu yeniden çalıştırın.
-  not_leader: İttifak etkinliklerini yalnızca R4 ve R5 (sunucu genelinde ise Sorumlular) yönetebilir.
+  kw_stewards_only: Sadece Sorumlular (Stewards) Krallık Savaşı (Kingdom War) savaşını düzenleyebilir.
+  kw_no_delete: 'Krallık Savaşı (Kingdom War) savaşı rotasyonu takip eder: Düzenlenebilir, ancak silinemez.'
+  kw_saved: 'Krallık Savaşı (Kingdom War) savaşı kaydedildi: Her Krallık Savaşı haftasının savaşı bunu kullanır.'
+  session_invalid: Oturum açma veya takvim bağlantınızın süresi doldu. Discord ile tekrar giriş yapın veya Discord'da /calendar komutunu tekrar çalıştırın.
+  not_leader: Sadece R4 ve R5 ittifaklarının etkinliklerini (ve Sorumlular sunucu genelindeki etkinlikleri) yönetebilir.
   required_fields: Başlık, Tarih ve Game Time gereklidir.
-  date_format: Tarih, YYYY-MM-DD formatında olmalıdır.
-  time_format: Game Time, HH:MM (00:00 - 23:59 arası) formatında olmalıdır.
-  time_step: Game Time 5 dakikalık artışlarla olmalıdır (:00, :05, :10, :15 vb.).
-  role_id_needed: Belirli Rolü Hedefle için geçerli bir 17-20 haneli Discord Rol Kimliği gerekir.
-  role_not_in_server: Bu rol, hatırlatıcının gönderileceği Discord sunucusunda bulunmuyor (veya bir bot rolü). Listeden birini seçin.
+  date_format: Tarih YYYY-AA-GG formatında olmalıdır.
+  time_format: Game Time SS:DD (00:00 - 23:59) formatında olmalıdır.
+  time_step: Game Time 5 dakikalık artışlarla olmalıdır (:00, :05, :10, :15, vb.).
+  role_id_needed: Belirli Rolü Hedefle seçeneği, geçerli bir 17-20 haneli Discord Rol Kimliği gerektirir.
+  role_not_in_server: Bu rol, hatırlatıcının gönderileceği Discord sunucusunda yok (veya bir bot rolü). Listeden birini seçin.
+  too_many: Bu takvimde zaten {max} etkinlik var. Önce artık ihtiyacınız olmayan birini silin.
   published: '"{title}" operasyonu başarıyla yayınlandı.'
   not_found: Etkinlik bulunamadı veya zaten silinmiş.
-  out_of_scope: 'Erişim Reddedildi: Size atanan kapsam dışındaki etkinlikleri değiştiremez veya silemezsiniz.'
+  out_of_scope: 'Erişim Reddedildi: Atanan kapsamınızın dışındaki etkinlikleri değiştiremez veya silemezsiniz.'
   deleted: 'Silinen operasyon: {title}'
   updated: '"{title}" operasyonu güncellendi.'
 reminders:
@@ -269,6 +287,16 @@ reminders:
   card_soon: "{minutes} dk. içinde başlıyor"
   card_hour: 1 saat içinde başlıyor
   card_now: Şimdi başlıyor
+bot_translate:
+  footer: Claude tarafından {from} dilinden {to} diline çevrildi · bunu sadece siz görebilirsiniz
+  same: Bu mesaj zaten {language} dilinde.
+  empty: "(hiçbir yanıt gelmedi)"
+  nothing: Bu mesajda çevrilecek bir metin yok.
+  not_set_up: Çeviri henüz ayarlanmadı. Bir Yetkilinin (Steward) anahtarı eklemesi gerekiyor.
+  resting: 'Çeviri önümüzdeki aya kadar dinleniyor: bu ayın bütçesi tükendi.'
+  too_many: Bugün çok fazla çeviri yaptınız. Yarın tekrar deneyin.
+  too_long: Bu mesaj burada çevrilmek için çok uzun.
+  failed: Çeviri bu sefer çalışmadı. Bir süre sonra tekrar deneyin.
 bot_common:
   off_week: Mola Haftası
   kw_week: Krallık Savaşı Haftası {n}
@@ -357,106 +385,419 @@ bot_map:
   season_1: 1. Sezon
   season_2: 2. Sezon
 bot_lantern:
+  head: "**{state}** · {bar} {n}%"
+  level_lit: Seviye {level} · yandı {lit} · en iyi {best}
+  level_cold: Yeniden yandığında 1. seviye · en iyi {best}
+  last_cold: "**{name}** {when} tutuşturdu · soğudu {cold}"
+  drop_pct: "🎁 {n}% düşme şansı"
   title: Feneri Yanık Tut · [{tag}]
-  status_ready: Beslenmeye hazır!
-  status_busy: 'Yanıyor: bir sonraki besleme {when} açılıyor.'
-  status_out: Ateş söndü! İsteyen herkes yeniden yakabilir.
-  state_roaring: Gürül gürül yanan ateş
-  state_steady: Sabit ateş
-  state_smoldering: Köz halinde
+  status_ready_now: 'Hazır: hemen tutuştur!'
+  status_busy_wait: 'Yanıyor: {when} hazır olacak'
+  updated: Güncellendi
+  round_last: "🏮 Son kıvılcım turu: {list}"
+  round_last_none: "🏮 Son kıvılcım turu: kıvılcım yakalanamadı"
+  round_shiny_found: "🌟 {name} közler arasında Parlak bir çıkartma buldu: **{sticker}** ({rarity})."
+  status_out_now: 'Söndü: herkes yeniden tutuşturabilir'
+  state_roaring: Gürül gürül yanıyor
+  state_steady: Sabit yanıyor
+  state_smoldering: Közler tütüyor
   state_cold: Soğuk kül
-  oil: 'Yağ: {bar} {n}%'
-  level_line_shared: Fener seviyesi {level} · her {every} sürede bir besleme, herkesle paylaşılır
-  next_level: "{level} seviyesi için {n} besleme daha"
-  top_level: 'En üst seviye: artık her besleme WLO rekoruna işlenir'
-  cold_at: "{when} tarihinde soğuyacak"
-  cold_since: "{when} tarihinde soğudu. Bir sonraki besleme tekrar yakar."
-  burning_since: "{when} tarihinden beri yanıyor"
-  last: Son besleyen **{name}** {when}
-  roaring_bonus: 'Gürül gürül: Parlak (Shiny) düşme şansı iki katına çıktı!'
-  drop_fell: "✨ Közlerden bir çıkartma süzüldü: **{rarity}**! İlk alan onu kazanır."
-  drop_fell_shiny: "🌟 Közlerden **Parlak (Shiny)** bir çıkartma süzüldü: **{rarity}**! İlk alan onu kazanır."
-  footer: Yanık tutmak için ara sıra besleyin. Közlerden çıkartmalar düşer.
-  btn_stoke: Besle
-  btn_claim: Al
-  btn_album: Albümüm
-  btn_page: Günlüğü aç
-  rarity_common: Sıradan
-  rarity_uncommon: Sıra Dışı
+  cold_at: "{when} soğudu"
+  cold_since: "{when} soğudu. Bir sonraki tutuşturma onu yeniden yakar."
+  drop_fell: "✨ Közlerin arasından bir çıkartma süzüldü: **{rarity}**! İlk alanın olur."
+  drop_fell_shiny: "🌟 Közlerin arasından **Parlak** bir çıkartma süzüldü: **{rarity}**! İlk alanın olur."
+  rarity_common: Yaygın
+  rarity_uncommon: Sıradışı
   rarity_rare: Nadir
   rarity_epic: Destansı
-  rarity_relic: Kalıntı
+  rarity_relic: Yadigâr
   minutes_one: "{count} dakika"
   minutes_other: "{count} dakika"
   hours_one: "{count} saat"
   hours_other: "{count} saat"
-  stoked: "🔥 Feneri besledin: {fuel}% yağ (+{added}%). +{xp} XP."
-  relit: "🔥 Feneri yeniden yaktın: {fuel}% yağ. +{xp} XP."
-  beacon_up_shared: "🎉 Fener {level} seviyesine ulaştı: bir sonraki besleme {every} süreden sonra açılır ve daha uzun süre yanar."
-  you_dropped: "✨ Bir çıkartma düştü! Başkası kapmadan önce al."
-  next_stoke_shared: 'Bir sonraki besleme {when} tarihinde başkasına açılacak: meşaleyi devret!'
-  wait_cooldown: "⏳ Fener yakın zamanda beslendi. Bir sonraki besleme {when} açılıyor."
-  wait_twice: "⏳ En son sen besledin: bir sonraki beslemenin başkası tarafından yapılması gerekiyor. Onlardan sonra veya fener sönerse tekrar besleyebilirsin."
-  claimed_new: "{icon} **{name}** ({rarity}) çıkartmasını aldın! Albümünde yeni. +{xp} XP."
-  claimed_dupe: "{icon} **{name}** ({rarity}) çıkartmasını tekrar aldın: bir kopya. +{xp} XP."
-  shiny_word: ", Parlak (Shiny)"
-  too_late: 'Çok geç: **{name}** {when} tarihinde aldı.'
-  nothing_to_claim: Şu an bekleyen çıkartma yok. Feneri besle, belki bir tane düşer.
+  gale_on: "🌬️ **Fırtına kopuyor!** {need} oyuncu alevi koruyana kadar yağ 3 kat hızlı yanar ({have}/{need}). {when} geçer."
+  gale_btn: Alevi koru ({have}/{need})
+  gale_calmed: "🛡️ Fırtına {names} tarafından dindirildi."
+  gale_passed: "🌬️ Fırtına dindi: kimse alevi zamanında koruyamadı."
+  gale_already: "🛡️ Alevi zaten koruyorsun: diğerlerinin katılması lazım."
+  thief_on: "🦝 **Bir yağ hırsızı!** Dakikada yağın {n}%'sini çalıyor ve fıçılardan birinin arkasına saklanıyor. Her oyuncu bir fıçı arayabilir. {when} kaçar."
+  thief_caught: "🦝 **{name}** yağ hırsızını yakaladı: yağın {n}%'si geri geldi."
+  thief_escaped: "🦝 Yağ hırsızı yağı alıp kaçtı."
+  thief_miss: "🛢️ {n}. fıçının arkasında değil. Diğerleri kalanlara bakabilir."
+  thief_already: "🛢️ Zaten bir fıçı aradın: başkaları hırsızı bulmalı."
+  thief_searched: "🛢️ O fıçıyı zaten birisi aradı. Başkasını dene."
+  event_over: 'Bitti: artık yapılacak bir şey yok.'
+  caravan_on: "🐪 **Bir tedarik kervanı!** Bir fıçı yağ (+{oil}%) satıyor, karşılığında 🪙 {need} istiyor, hep birlikte ödenir ({have}/{need} toplandı). Soğuk bir fener, seviyesi korunarak kervan tarafından yeniden yakılır. {when} ayrılır; eğer ödenmezse, herkesin parası geri iade edilir."
+  caravan_btn: "{n} katkıda bulun ({have}/{need})"
+  caravan_bought: "🐪 Kervanın fıçısı eklendi (+{oil}%), {names} tarafından ödendi."
+  caravan_left_xp: "🐪 Kervan ödenmeden ayrıldı: paralar ve katkı XP'si geri döndü."
+  caravan_left_none: "🐪 Kervan yoluna devam etti: kimse fıçısını almadı."
+  damp_on: "🌧️ **Nemli odun!** {need} oyuncu odunu kurutana kadar tutuşturma yağın yarısını ekler ({have}/{need}), ya da biri 🪙 {cost} karşılığında kuru çıra alır. {when} kendiliğinden kurur."
+  damp_btn: Odunu kurut ({have}/{need})
+  kindling_btn: "Kuru çıra (🪙 {cost})"
+  damp_dried: "🪵 Odun {names} tarafından kurutuldu."
+  damp_kindled: "🔥 **{name}** kuru çıra aldı: odun kurudu."
+  damp_passed: "🌧️ Odun sonunda kendiliğinden kurudu."
+  damp_already: "🪵 Odunu zaten kurutuyorsun: başkaları katılsın."
+  event_poor: "🪙 Bu {cost} eder, sendeyse {coins} var."
+  shiny_word: ", Parlak"
+  too_late: 'Çok geç: **{name}** {when} aldı.'
+  nothing_to_claim: Şu an bekleyen çıkartma yok. Feneri tutuştur, belki bir tane düşer.
   your_level: 'Seviyen: **{level}** ({into}/{need} XP)'
-  level_up: "⭐ {level} seviyesine ulaştın!"
-  album_title: "{name} adlı kişinin saha günlüğü · [{tag}] {set}"
+  level_up: "⭐ {level}. seviyeye ulaştın!"
+  album_title: "{name} adlı oyuncunun saha günlüğü · [{tag}] {set}"
   album_summary: |-
     Seviye **{level}** · {into}/{need} XP
-    Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak (Shiny)
+    Toplanan **{have}/{total}** çıkartma · **{shiny}** Parlak
   album_missing: "???"
-  album_empty: 'Henüz çıkartma yok: feneri besle ve düşenleri al.'
+  album_empty: 'Henüz çıkartma yok: feneri tutuştur ve düşeni al.'
   book_heading: "[{tag}] Saha günlüğü · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Parlak (Shiny)"
+  book_subheading: "{name} · {have}/{total} · {shiny} Parlak"
+  book_guests: "[{tag}] Misafir çıkartmaları"
+  album_guests: "🤝 **[{tag}] grubundan misafirler**"
+  book_afar: Uzaklardan misafirler
+  album_afar: "🌍 **Uzaklardan misafirler**"
+  book_extras: Ekstralar
+  book_heroes: Kahramanlar
+  book_achievements: Başarılar
+  achieve_level: Seviye {level}
+  achieve_need_relights: "{n} yeniden tutuşturma"
+  achieve_need_stokes: "{n} tutuşturma"
+  achieve_need_kinds: "{n} çıkartma"
+  achieve_need_shinies: "{n} Parlak"
+  achieve_need_shinyKinds: "{n} Parlak türü"
+  achieve_need_given: "{n} bağışlanan"
+  album_extras: "🎲 **Ekstralar**"
+  album_heroes: "🦸 **Kahramanlar**"
+  album_achievements: "🏆 **Başarılar**"
+  album_achieve_locked: "🔒 Seviye {level}"
   book_spread: Sayfa {n} / {total}
   btn_book_prev: Geri
   btn_book_next: İleri
   btn_profile: Profil
   btn_album_short: Albüm
-  profile_heading: "{name} adlı kişinin fener profili · [{tag}]"
+  btn_share: Paylaş
+  profile_heading: "{name} adlı oyuncunun fener profili · [{tag}]"
   profile_level: Seviye {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Besleme
-  profile_relights: Yeniden yakma
+  profile_stokes: Tutuşturma
+  profile_relights: Yeniden tutuşturma
   profile_stickers: Çıkartmalar
-  profile_shiny: Parlak (Shiny)
-  profile_place: 'XP''ye göre WLO içinde #{place} / {of} sırada'
-  profile_unplaced: WLO sıralamasına girmek için feneri besle
-  profile_title_kindling: Çıra
-  profile_title_ember_tender: Köz Bakıcısı
-  profile_title_torchbearer: Meşale Taşıyıcı
-  profile_title_flamekeeper: Ateş Bekçisi
-  profile_title_beacon_warden: Fener Muhafızı
-  profile_title_lantern_keeper: Fener Sahibi
-  wlo_only: Feneri Yanık Tut, WLO'nun Discord sunucusunda oynanır.
-  not_ready: Fener bu sitede henüz kurulmadı.
+  profile_shiny: Parlak
+  profile_place: XP'ye göre WLO içinde {place}. sırada (toplam {of})
+  profile_unplaced: WLO sıralamasına girmek için feneri tutuştur
+  wlo_only: Feneri Yanık Tut oyunu, WLO'nun Discord sunucusunda oynanır.
+  not_ready: Fener henüz bu sitede kurulmamış.
   failed: Fener ile ilgili bir sorun oluştu. Birazdan tekrar dene.
-  post_first_denied: 'Oyun henüz başlatılmadı: bir R5 veya yetkili, kanalında /lantern ile başlatabilir.'
-  use_channel: 'Feneri Yanık Tut {channel} kanalında oynanır: orada /lantern kullan.'
+  post_first_denied_fire: 'Oyun henüz başlatılmadı: bir R5 veya Görevli, kanalında /fire komutuyla başlatabilir.'
+  use_channel_fire: 'Feneri Yanık Tut oyunu şu kanalda oynanıyor: {channel}'
+  stickers_bot: Botlar çıkartma toplamaz.
+  someone: Birisi
+  stats_title: "🏆 {stat} · {range}"
+  stat_stickers: En çok çıkartma bulan
+  stat_shiny: En çok Parlak bulan
+  stat_stokes: En çok tutuşturma yapan
+  stat_stolen: En çok çıkartma kapan
+  stat_stickers_about: Alınan çıkartmalar ve kıvılcım turlarında yakalanan Parlak olanlar.
+  stat_shiny_about: Alınan veya yakalanan Parlak çıkartmalar.
+  stat_stokes_about: Tutuşturma ve yeniden tutuşturmalar.
+  stat_stolen_about: Başka biri 'Al' tuşuna bastıktan sonraki bir dakika içinde alınan çıkartmalar.
+  range_day: Bugün
+  range_week: Bu hafta
+  range_month: Bu ay
+  range_all: Tüm zamanlar
+  stats_empty: Henüz kimse yok.
+  stats_footer: Günler, haftalar (Pazartesi'den başlar) ve aylar UTC zamanına göredir.
   post_recent: 'Oyun yeni gönderildi: {link}'
-  posted: Oyunun mesajı artık bu kanalda{pinned}. Daha eski olanlar kaldırıldı.
-  posted_pinned: ", sabitlendi"
-  wipe_denied: Sadece yetkililer oyunu sıfırlayabilir.
-  wipe_ask_all: Feneri Yanık Tut'u herkes için sıfırla? Fener 1. seviyeye ve soğuk duruma döner; tüm oyuncuların seviyeleri, XP'leri ve çıkartmaları silinir. Bu işlem geri alınamaz. Oyunun mesajı yerinde kalır.
-  wipe_ask_beacon: Feneri sıfırla? 1. seviyeye ve soğuk duruma döner. Oyuncular seviyelerini, XP'lerini ve çıkartmalarını korur. Bu işlem geri alınamaz.
-  wipe_ask_xp: Tüm oyuncuların seviyelerini ve XP'lerini sıfırla? Herkes 1. seviyeye döner. Çıkartmaları ve fener kalır. Bu işlem geri alınamaz.
-  wipe_ask_stickers: Tüm oyuncuların çıkartmalarını sıfırla? Her albüm boşaltılır. Seviyeler, XP ve fener kalır. Bu işlem geri alınamaz.
+  posted_here: Oyunun mesajı artık bu kanalda. Eski mesajlar kaldırıldı.
+  wipe_denied: Sadece Görevliler oyunu sıfırlayabilir.
+  steward_tools_off: Oyun test aşamasında olduğu için Görevli araçları kapalı. Site sahibi Vercel (LANTERN_STEWARD_TOOLS) üzerinden açabilir.
+  theme_denied: Sadece Görevliler temayı değiştirebilir.
+  round_title: "✨ Fenerden kıvılcımlar yükseliyor!"
+  round_help: Kıvılcım ulaştığında fenerin renk butonuna bas. İlk yakalayan çıkartmayı alır; kıvılcımlar söndüğünde ne kazandığını göreceksin.
+  round_you_caught_coins: "✨ Kıvılcımlar söndü. {n} tane yakaladın (+{xp} XP, +{coins} 🪙)."
+  album_coins: "🪙 **{coins}** para"
+  reroll_pick_spare: "🎲 **Yedek kopya ile tekrar dene**\nYedek kopyanı, rastgele seçilen **aynı nadirlikte** başka bir çıkartmayla takas et: henüz sahip olmadığın bir tane veya başka bir kopya olabilir. Bir takas için aynı türden iki tane gerekir (iki normal veya iki 🌟 Parlak), bu yüzden son normal kopyan ve son Parlak kopyan her zaman saklanır. 🌟 Parlak kopya her zaman Parlak bir çıkartmaya dönüşür.\nÜcret: {costs} 🪙. **{coins} 🪙** var."
+  reroll_opt: "{rarity} · {cost} 🪙"
+  reroll_opt_shiny: "Parlak kopya · {rarity} · {cost} 🪙 · Parlak bir çıkartma alacaksın"
+  reroll_placeholder: Takas için bir kopya seç
+  reroll_poor: "Yeniden deneme **{cost} 🪙**, sendeyse **{coins} 🪙** var. Feneri tutuşturup kıvılcım toplayarak daha fazlasını kazan."
+  reroll_done: "🎲 Bir **{old}** çıkartmasını **{name}** ({rarity}) ile takas ettin! +{xp} XP · 🪙 {coins} kaldı."
+  reroll_was_dupe: "(Buna zaten sahiptin: kopya olarak sayılır.)"
+  reroll_gone: Artık yedek **{name}** çıkartman yok.
+  btn_spares_alt: Yedekler & alternatif sanat
+  alt_pick: "🎨 **Alternatif sanat**: albümün için sahip olduğun bir çıkartmanın farklı bir resmi. {copies} yedek kopya ve {coins} 🪙 ile bir kez aç (son normal kopya ve son Parlak kopya saklanır), ardından istediğin resmi sergile."
+  alt_placeholder: Alternatif sanat
+  alt_opt_unlock: "{name} için alternatif sanatı aç"
+  alt_opt_hide: "{name}: orijinali göster"
+  alt_opt_show: "{name}: alternatif sanatı göster"
+  alt_desc_unlock: "{copies} yedek kopya + {coins} 🪙 · önce gör"
+  alt_desc_hide: Albümün şu an alternatif sanatı gösteriyor
+  alt_desc_show: Albümün şu an orijinali gösteriyor
+  alt_confirm: "🎨 **{name}** için alternatif sanatı **{copies} yedek kopya** ve **{coins} 🪙** karşılığında açmak ister misin? Albümünde hemen görünür, istediğin zaman orijinaline geçebilirsin."
+  alt_need_copies: 'Bunun için {copies} yedek kopya gerekiyor (sendeki: {have}): son normal kopya ve son Parlak kopya her zaman saklanır.'
+  alt_need_coins: "{coins} 🪙 gerekiyor, sendeyse {have} 🪙 var."
+  alt_not_yours: Önce bu çıkartmaya sahip olmalısın.
+  btn_alt_unlock: Aç
+  alt_unlocked: "🎨 **{name}** için alternatif sanat artık senin ve albümünde görünüyor. **{coins} 🪙** kaldı."
+  alt_already: "**{name}** için alternatif sanatı zaten açtın."
+  alt_now_shown: "🎨 Albümün artık **{name}** için alternatif sanatı gösteriyor."
+  alt_now_hidden: Albümün artık **{name}** için orijinal resmi gösteriyor.
+  spares_none: "Tekrar denemek veya yakmak için yedek kopyan yok. Aynı nadirlikte iki çıkartma gerekir (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman saklanır."
+  spares_none_burn: "Yakmak için yedek kopyan yok. Aynı nadirlikte iki çıkartma gerekir (iki normal veya iki 🌟 Parlak): son normal kopyan ve son Parlak kopyan her zaman saklanır."
+  burn_pick: "🔥 Para kazanmak için yedek kopya yak (🌟 Parlak kopya iki kat kazandırır): {values} 🪙."
+  burn_placeholder: Yakmak için bir kopya seç
+  burn_opt: "{rarity} · {coins} 🪙 karşılığında yak"
+  burn_opt_shiny: "Parlak kopya · {rarity} · {coins} 🪙 karşılığında yak"
+  burn_confirm: "🔥 Bir **{name}** ({rarity}) çıkartmasını **{coins} 🪙** karşılığında yakmak ister misin? Kalıcı olarak yok olur."
+  btn_burn: Yak
+  btn_back: Geri
+  burn_done: "🔥 Bir **{name}** çıkartmasını **{gained} 🪙** karşılığında yaktın. Artık **{coins} 🪙** var."
+  merge_pick: "⚗️ Bir nadirlikteki yedek kopyaları, bir üst nadirlikteki rastgele bir çıkartmayla birleştir: normal çıkartma için {need} normal kopya, Parlak çıkartma için {shiny} 🌟 Parlak kopya gerekir. Her türden son kopyan saklanır; yadigârlar birleşmez."
+  merge_placeholder: Birleştirmek için yedek kopya seç
+  merge_opt: "{need} {rarity} yedeği birleştir"
+  merge_opt_shiny: "{need} Parlak {rarity} yedeği birleştir"
+  merge_opt_desc: Rastgele bir {up} çıkartmasına · {have} yedeğin var
+  merge_opt_desc_shiny: Rastgele bir Parlak {up} çıkartmasına · {have} yedeğin var
+  merge_confirm: |-
+    ⚗️ Bu {need} yedek **{rarity}** kopyasını rastgele bir **{up}** çıkartmasıyla birleştirmek ister misin? Kalıcı olarak giderler.
+    {list}
+  merge_confirm_shiny: "🌟 Bu {need} yedek Parlak **{rarity}** kopyasını rastgele bir Parlak **{up}** çıkartmasıyla birleştirmek ister misin? Kalıcı olarak giderler.\n{list}"
+  btn_merge: Birleştir
+  merge_done: "⚗️ {need} yedek {rarity} kopyasını **{sticker}** ({up}) çıkartmasıyla birleştirdin, albümüne yeni eklendi! +{xp} XP"
+  merge_done_dupe: "⚗️ {need} yedek {rarity} kopyasını **{sticker}** ({up}) çıkartmasıyla birleştirdin, bu bir kopya. +{xp} XP"
+  merge_done_shiny: "🌟 {need} yedek Parlak {rarity} kopyasını Parlak **{sticker}** ({up}) çıkartmasıyla birleştirdin, albümüne yeni eklendi! +{xp} XP"
+  merge_done_shiny_dupe: "🌟 {need} yedek Parlak {rarity} kopyasını Parlak **{sticker}** ({up}) çıkartmasıyla birleştirdin, bu bir kopya. +{xp} XP"
+  merge_gone: 'O yedek kopyalar artık yok: hiçbir şey birleşmedi.'
+  announce_burning: "🔥 **{name}** bir yedek **{sticker}** yakıyor..."
+  announce_burning_more: "-# Şimdiye kadar {count} yedek çıkartma, {coins} 🪙"
+  announce_burned: "🔥 **{name}**, **{sticker}** çıkartmasını **{coins} 🪙** karşılığında yaktı."
+  announce_burned_many: "🔥 **{name}**, {count} yedek çıkartmayı **{coins} 🪙** karşılığında yaktı: {list}."
+  announce_more: ve {count} tane daha
+  announce_merging: "⚗️ **{name}**, {need} yedek {rarity} çıkartmasını birleştiriyor..."
+  announce_merging_shiny: "🌟 **{name}**, {need} yedek Parlak {rarity} çıkartmasını birleştiriyor..."
+  announce_merged: "⚗️ **{name}**, {need} yedek {rarity} çıkartmasını ({list}) birleştirerek **{sticker}** ({up}) elde etti."
+  announce_merged_shiny: "🌟 **{name}**, {need} yedek Parlak {rarity} çıkartmasını ({list}) birleştirerek Parlak **{sticker}** ({up}) elde etti."
+  hearth_bellows: Körük
+  hearth_reserve: Yağ Rezervi
+  hearth_lucky: Şanslı Közler
+  boost_applied: "⚡ {when} tarihine kadar yükselticinden XP ×{mult}"
+  btn_shop: Mağaza
+  shop_you: "Sendeki **{coins} 🪙** · Ocağa bağışlanan: {given} 🪙"
+  shop_title_hearth: "🔥 Ocak"
+  shop_hearth_help: 'Herkesin parası fenerin yükseltmelerini geliştirir: biraz bağışla, tüm ittifak kazansın.'
+  shop_upgrade_line: "{emoji} **{name}** · seviye {level}/{max}"
+  shop_effect_bellows: 'Her tutuşturmanın {n}% şansla parlama ihtimali var: iki kat yağ.'
+  shop_effect_reserve: Yağ {n}% daha yavaş yanar.
+  shop_effect_lucky: Düşen bir çıkartmanın Parlak olma şansı {n}% daha yüksek.
+  shop_not_built: " (1. seviyeden)"
+  shop_next: "Bir sonraki seviyeye {bar} {into}/{need} 🪙"
+  shop_maxed: En yüksek seviyede.
+  shop_title_market: "🏮 Köz Pazarı"
+  shop_market_help2: Yükseltici, tutuşturma, yeniden tutuşturma ve çıkartmalardan aldığın XP'yi katlar. Aynı anda bir tane aktif olur.
+  booster_kindle: Tutuşturucu
+  booster_blaze: Alev
+  booster_longburn: Uzun Yanış
+  shop_booster_line: "{emoji} **{name}** · {time} için XP ×{mult} · {cost} 🪙"
+  shop_boost_on: "**Yükselticiniz:** {when} tarihine kadar XP ×{mult}."
+  shop_give_placeholder: Ocağa para bağışla...
+  shop_give_opt: "{name} için {n} 🪙 bağışla"
+  shop_buy_placeholder: Yükseltici satın al...
+  shop_buy_opt: "{name}: {time} için XP ×{mult}"
+  shop_gave: "🔥 {emoji} **{name}** için **{n} 🪙** bağışladın. Teşekkürler!"
+  shop_level_up: "🎉 {emoji} **{name}** {level}. seviyeye ulaştı!"
+  shop_maxed_now: "{emoji} **{name}** zaten en yüksek seviyede."
+  shop_poor_give: Bağışlayacak paran yok. Feneri tutuşturup kıvılcım toplayarak kazan.
+  shop_bought: "{emoji} **{name}** aktif: {when} tarihine kadar XP ×{mult}. 🪙 {coins} kaldı."
+  shop_active: Yükselticiniz hala yanıyor ({when} tarihine kadar XP ×{mult}). Bittiğinde yenisini al.
+  shop_poor_buy: "{name} {cost} 🪙, sendeyse {coins} 🪙 var."
+  title_ash_sifter: Kül Eleği
+  title_incendiary: Kışkırtıcı
+  title_pyromaniac: Piromanyak
+  title_master_of_hearth: Ocak Efendisi
+  title_pyre_keeper: Ateş Bekçisi
+  title_sovereign_eternal_fire: Ebedi Ateşin Hükümdarı
+  title_fire_breather: Ateş Püskürten
+  title_arsonist: Kundakçı
+  title_ember_collector: Köz Toplayıcı
+  title_apex_inferno: Cehennem Zirvesi
+  title_curator_cinders: Küllerin Küratörü
+  title_paragon_flames: Bin Alevin Örneği
+  title_kindle_kin: Kıvılcım Soyu
+  title_stoker: Tutuşturucu
+  title_firebug: Ateşböceği
+  title_child_of_flame: Alevin Çocuğu
+  title_living_ember: Yaşayan Köz
+  title_spark_born: Kıvılcımdan Doğan
+  title_sun_blooded: Güneş Kanlı
+  title_warmth_spreader: Sıcaklık Yayan
+  title_coal_keeper: Kömür Bekçisi
+  title_scion_of_blaze: Alevin Varisi
+  title_keeper_of_flame: Alevin Bekçisi
+  title_blaze_brotherhood: Alev Kardeşliği
+  title_unburned: Yanmamış
+  title_flame_walker: Alev Yürüyen
+  title_cinder_coddler: Köz Okşayıcı
+  title_undying_blaze: Ölümsüz Alev
+  title_cozy_keeper: Samimi Bekçi
+  title_tinder_touch: Kıvılcım Dokunuşu
+  title_hearth_hearted: Ocak Kalpli
+  shop_title_titles: "🏷️ Ünvanlar"
+  shop_titles_help: Ünvanın, profil kartında adının altında ve liderlik tablolarında yanında görünür. Bazılarını seviye ve oyunla kazanırsın; diğerleri parayla alınır ve kalıcıdır.
+  shop_titles_worn: "**Taktığın:** {title}"
+  shop_titles_level: "**Seviyenden gelen**"
+  shop_titles_earned: "**Oynayarak kazanılan**"
+  shop_titles_bought: "**Para ile alınan**"
+  shop_title_level_line: "{mark} {name} · seviye {from}"
+  shop_title_earned_line: "{mark} {name} · {have}/{need} {what}"
+  shop_title_bought_line: "{mark} {name} · {cost} 🪙"
+  shop_title_stat_relights: yeniden tutuşturma
+  shop_title_stat_stokes: tutuşturma
+  shop_title_stat_kinds: farklı çıkartma
+  shop_title_stat_shinies: Parlak çıkartma
+  shop_title_stat_shinyKinds: Parlak olan çıkartma türü
+  shop_title_stat_given: "Ocağa bağışlanan 🪙"
+  shop_title_placeholder: Takacağın bir ünvan seç...
+  shop_title_wear_opt: "{name} ünvanını tak"
+  shop_title_buy_opt: "{name} satın al ve tak"
+  shop_title_level_opt: Seviyenin ünvanı ({name})
+  shop_title_now: "🏷️ Artık **{name}** ünvanını takıyorsun."
+  shop_title_bought_now: "🏷️ **{name}** artık senin ve hemen taktın. 🪙 {coins} kaldı."
+  shop_title_poor: "{name} {cost} 🪙, sendeyse {coins} 🪙 var."
+  shop_title_locked: Henüz **{name}** ünvanını kazanmadın.
+  shop_title_trader_line: "✅ {name} · Gezgin Tüccar'dan"
+  shop_title_trader: "🧳 Gezgin Tüccar"
+  trader_help: Her Pazartesi (UTC) yeni mallar; bu haftakiler {when} tarihine kadar kalacak.
+  trader_title: "**Haftanın ünvanı:** {name} · {cost} 🪙 (sadece bu hafta satılır; nadiren geri gelir)"
+  trader_title_owned: "**Haftanın ünvanı:** {name} · ✅ senin"
+  trader_goal: "**İttifakın hedefi:** birlikte para bağışlayın. {need} 🪙 ulaşıldığında, herkesin düşme şansı {hours} saatliğine {pct}% artar."
+  trader_goal_bar: "{bar} {given}/{need} 🪙"
+  trader_goal_done: "✅ Bu haftanın hedefine ulaşıldı. Pazartesi yeni bir tane başlar."
+  trader_give: "{n} bağışla"
+  trader_buy: "{name} · {cost}"
+  trader_owned_btn: "{name}: senin"
+  trader_gave: "🧳 İttifakın hedefine **{n} 🪙** bağışladın. Teşekkürler!"
+  trader_reached: "🎉 Hedefe ulaşıldı! Herkesin düşme şansı {when} tarihine kadar {pct}% daha yüksek."
+  favour_on: "🎁 Tüccarın lütfu: {when} tarihine kadar düşme şansı +{pct}%."
+  flame_gold: Altın
+  flame_red: Kırmızı
+  flame_blue: Mavi
+  flame_green: Yeşil
+  flame_violet: Menekşe
+  flame_pink: Pembe
+  flame_teal: Turkuaz
+  flame_copper: Bakır
+  flame_ice: Buz
+  flame_white: Beyaz
+  flame_black: Siyah
+  shop_title_flames: "🔥 Alev renkleri"
+  shop_flames_help: 'Kendi renginde tutuştur: fener, oyunun görselinde ve sitede bir başkası tutuşturana kadar senin renginde yanar. Satın alınan renkler kalıcıdır.'
+  shop_flames_worn: "**Tutuşturduğun renk:** {emoji} {name}"
+  shop_flame_gold_line: "✅ 🧡 Altın · fenerin orijinali"
+  shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
+  shop_flame_wear_opt: "{name} ile tutuştur"
+  shop_flame_buy_opt: "{name} satın al ve onunla tutuştur"
+  shop_flame_now: "{emoji} Artık tutuşturmaların **{name}** renginde yanıyor."
+  shop_flames_worn_dark: "**Tutuşturduğun renk:** {emoji} {name}, üzerinde 🖤 Siyah ile"
+  shop_flame_dark_line: "{mark} 🖤 Siyah · {cost} 🪙 · tutuşturduğun rengin üzerinde yanar"
+  shop_dark_on_opt: Renginin üzerinde Siyah yak
+  shop_dark_off_opt: Siyah yakmayı durdur
+  shop_dark_buy_opt: Siyah satın al ve renginin üzerinde yak
+  shop_dark_on: "🖤 Artık tutuşturmaların renginin üzerinde **Siyah** yanıyor."
+  shop_dark_off: "🖤 Tutuşturmaların artık Siyah yanmıyor."
+  shop_dark_bought: "🖤 **Siyah** artık senin: tutuşturmaların artık renginin üzerinde Siyah yanıyor. 🪙 {coins} kaldı."
+  shop_flame_bought_now: "{emoji} **{name}** artık senin: tutuşturmaların artık bu renkte. 🪙 {coins} kaldı."
+  look_frame_fire: Ateş Çemberi
+  look_cover_fire: Yanan Cilt
+  look_frame_none: Sade çerçeve
+  look_cover_none: Sade kitap
+  shop_title_looks: "🖼️ Çerçeveler ve kapaklar"
+  shop_looks_help: Profil kartındaki resminin etrafındaki çerçeve ve albümün için bir kapak. Başkaları da görür. Satın alınanlar kalıcıdır.
+  shop_looks_worn: "**Görünenler:** {frame} · {cover}"
+  shop_look_wear_opt: "{name} görüntüsünü kullan"
+  shop_look_buy_opt: "{name} satın al ve kullan"
+  shop_look_now: "{emoji} Artık **{name}** görüntüsünü kullanıyorsun."
+  shop_ach_shiny_head: "🏆 **Parlak başarılar**: bir başarı için animasyonlu bir görünüm, kalıcıdır."
+  shop_ach_shiny_line: "{mark} 🌟 {name} · {cost} 🪙"
+  shop_ach_shiny_locked: "🔒 🌟 {name} · {cost} 🪙 (önce başarıyı kazan)"
+  shop_ach_shiny_opt: "{name} için Parlak yap"
+  shop_ach_shiny_bought: "🌟 **{name}** artık albümündeki Başarılarda Parlak. 🪙 {coins} kaldı."
+  shop_look_bought_now: "{emoji} **{name}** artık senin ve şu an kullanılıyor. 🪙 {coins} kaldı."
+  shop_style_placeholder: Bir alev, çerçeve veya kapak seç...
+  round_you_none: "✨ Kıvılcımlar söndü. Bu sefer yakalayamadın."
+  round_you_shiny: "🌟 Közler arasında parlak bir çıkartma buldun: **{sticker}** ({rarity}, +{xp} XP)!"
+  round_you_sticker: "🎁 Kıvılcımlar sönerken bir çıkartma buldun: **{sticker}** ({rarity}), albümüne yeni eklendi! +{xp} XP"
+  round_you_sticker_dupe: "🎁 Kıvılcımlar sönerken bir çıkartma buldun: **{sticker}** ({rarity}), bu bir kopya. +{xp} XP"
+  round_started: Bir kıvılcım turu oyun mesajında başlıyor.
+  round_busy: Bir kıvılcım turu zaten devam ediyor.
+  round_no_post: 'Önce oyunu gönder: tur onun mesajında oynanır.'
+  round_denied: Sadece Görevliler kıvılcım turu başlatabilir.
+  n_in: "{d} içinde"
+  n_ago: "{d} önce"
+  n_soon: az sonra
+  n_just_now: az önce
+  n_stoked: "🔥 Tutuşturuldu: {fuel}% yağ (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
+  n_relit: "🔥 Yeniden tutuşturuldu: {fuel}% yağ · +{xp} XP · 🪙 +{coins} ({total})"
+  n_stoked_quiet: "🔥 Tutuşturuldu: {fuel}% yağ (+{added}%) · ödül yok: ödüllerin {when} gelecek"
+  n_relit_quiet: "🔥 Yeniden tutuşturuldu: {fuel}% yağ · ödül yok: ödüllerin {when} gelecek"
+  n_flared: "🪶 Körük yağı ikiye katladı."
+  n_damp: "🌧️ Nemli odun: yağın yarısı."
+  n_boost: "⚡ XP ×{mult} · {when} biter"
+  n_beacon_up: "🎉 Fener seviyesi {level}: Parlaklık şansı {pct}%"
+  n_dropped: "✨ Bir çıkartma düştü: başkası almadan sen al!"
+  n_daily_new: "🎁 Günlük bonus, bugünkü ilk tutuşturman: **{name}** ({rarity}), albümüne yeni eklendi! +{xp} XP"
+  n_daily_dupe: "🎁 Günlük bonus, bugünkü ilk tutuşturman: **{name}** ({rarity}), bu bir kopya. +{xp} XP"
+  n_level: "⭐ Seviye {level} · {into}/{need} XP"
+  n_level_up: "⭐ Seviye atladın! Seviye {level} · {into}/{need} XP"
+  n_achievement: "🏆 Yeni başarı: **{name}**, albümündeki Başarılarda"
+  n_next: "⏳ Bir sonraki tutuşturma {when} (başkasının)"
+  n_next_rewards: "⏳ Bir sonraki tutuşturma {when} (başkasının) · ödüllerin tekrar {again}"
+  n_wait_twice: "⏳ Son tutuşturmayı sen yaptın: bir sonraki başkasının."
+  n_wait: "⏳ Bir sonraki tutuşturma {when} açılır."
+  n_claimed_new: "{icon} **{name}** ({rarity}): albümüne yeni eklendi! +{xp} XP"
+  n_claimed_dupe: "{icon} **{name}** ({rarity}): bu bir kopya. +{xp} XP"
+  n_gale_shield: "🛡️ Alevi korudun ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
+  n_gale_calmed: "🛡️ Alevi korudun: fırtına dindi! · +{xp} XP · 🪙 +{coins}"
+  n_thief_caught: "🦝 Hırsızı buldun: {n}% yağ geri geldi! · +{xp} XP · 🪙 +{coins}"
+  n_dry: "🪵 Odunu kurutmaya yardım ettin ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
+  n_dried: "🪵 Odunu kurutmaya yardım ettin: kurudu! · +{xp} XP · 🪙 +{coins}"
+  n_kindling: "🔥 Kuru çıra alındı (🪙 {cost}): odun kurudu! · +{xp} XP · 🪙 {total} kaldı"
+  n_chip: "🪙 {n} katkıda bulundun ({have}/{need}) · +{xp} XP · 🪙 {total} kaldı"
+  n_caravan_bought: "🐪 {n} katkıda bulundun: fıçı ödendi, yağ {fuel}%! · +{xp} XP · 🪙 {total} kaldı"
+  n_caravan_relit: "🐪 {n} katkıda bulundun: fener {fuel}% yağ ile yeniden yandı, seviye {level}! · +{xp} XP · 🪙 {total} kaldı"
+  n_gift_new: "🎁 Bir çıkartma buldun: **{sticker}** ({rarity}), albümüne yeni eklendi! +{xp} XP"
+  n_gift_dupe: "🎁 Bir çıkartma buldun: **{sticker}** ({rarity}), bu bir kopya. +{xp} XP"
+  event_gift: "🎁 {name} bir çıkartma buldu: **{sticker}** ({rarity})."
+  event_denied: Sadece Görevliler etkinlik başlatabilir veya bitirebilir.
+  event_started: 'Etkinlik başladı: oyun mesajında ve sayfada.'
+  event_ended: Etkinlik bitti. Eğer kervan ise, paralar bir sonraki kontrolde (5 dakika içinde) iade edilir.
+  event_busy: 'Bir etkinlik zaten devam ediyor: önce onu bitir.'
+  event_cold: 'Fener soğuk: sadece soğuk fenere kervan gelir.'
+  event_none: Etkinlik devam etmiyor.
+  theme_now: Fenerin teması **{theme}**.
+  theme_set: 'Tema ayarlandı: **{theme}**. Oyun mesajı birazdan değişir.'
+  theme_auto_note: 'Otomatik: Noel ve Yeni Yıl sezon tarihlerini takip eder, yılın geri kalanında Klasik temadır.'
+  theme_fixed_note: 'Görevli tarafından seçildi: başka biri seçene veya Otomatik olana kadar kalır.'
+  theme_auto: Otomatik
+  theme_classic: Klasik
+  theme_christmas: Noel
+  theme_newyear: Yeni Yıl
+  wipe_ask_all: Feneri Yanık Tut oyununu herkes için sıfırlayacak mısın? Fener 1. seviyeye ve soğuğa döner, oyuncuların seviyeleri, XP'leri ve çıkartmaları silinir. Bu işlem geri alınamaz. Oyun mesajı olduğu yerde kalır.
+  wipe_ask_beacon: Feneri sıfırlayacak mısın? 1. seviyeye ve soğuğa döner. Oyuncuların seviyeleri, XP'leri ve çıkartmaları korunur. Geri alınamaz.
+  wipe_ask_xp: Tüm oyuncuların seviyelerini ve XP'lerini sıfırlayacak mısın? Herkes 1. seviyeye döner. Çıkartmalar ve fener korunur. Geri alınamaz.
+  wipe_ask_stickers: Tüm oyuncuların çıkartmalarını sıfırlayacak mısın? Her albüm boşaltılır. Seviyeler, XP'ler ve fener korunur. Geri alınamaz.
   btn_wipe: Her şeyi sıfırla
   btn_wipe_beacon: Feneri sıfırla
-  btn_wipe_xp: Seviyeleri ve XP'yi sıfırla
+  btn_wipe_xp: Seviye ve XP'leri sıfırla
   btn_wipe_stickers: Çıkartmaları sıfırla
-  wiped: Sıfırlandı. {players} oyuncunun albümleri temizlendi ve fener soğuk olarak yeniden başlıyor.
-  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye ve soğuk duruma döndü. Oyuncular seviyelerini, XP''lerini ve çıkartmalarını korur.'
-  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener kalır."
-  wiped_stickers: "{players} oyuncunun çıkartmaları sıfırlandı. Seviyeleri, XP ve fener kalır."
-  post_failed: Bot buraya gönderim yapamadı. Kanalı Görüntüle, Mesajları Gönder, Bağlantı Yerleştir ve Mesaj Geçmişini Oku izinlerine (sabitlemek içinse Mesajları Yönet iznine) ihtiyacı var.
+  wiped: Sıfırlandı. {players} oyuncunun albümü temizlendi ve fener tekrar soğuktan başlıyor.
+  wiped_beacon: 'Fener sıfırlandı: 1. seviyeye ve soğuğa döndü. Oyuncular seviyelerini, XP''lerini ve çıkartmalarını korudu.'
+  wiped_xp: "{players} oyuncunun seviyeleri ve XP'leri sıfırlandı. Çıkartmaları ve fener korundu."
+  wiped_stickers: "{players} oyuncunun çıkartmaları silindi. Seviyeleri, XP'leri ve fener korundu."
+  post_failed: Bot buraya gönderemedi. Kanalı Görüntüle, Mesajları Gönder, Bağlantıları Yerleştir ve Mesaj Geçmişini Oku (ve sabitlemek için Mesajları Yönet) izinlerine ihtiyaç duyar.
 bot_caravan:
   server_only: "⚠️ /caravan komutunu ittifakınızın Discord sunucusunda veya NAP sunucusunda kullanın."
-  alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için komutu ittifak belirtmeden çalıştırın."
+  alliance_stewards_only: "⛔ Sadece Görevliler bir ittifak seçebilir. Kendi ittifakınız için /caravan komutunu ittifak belirtmeden çalıştırın."
   player_needed: Seçmek veya geri almak için **player** kısmına oyuncunun adını yazın.
   unknown_alliance: "⚠️ Haritada **{tag}** etiketli bir ittifak yok."
   no_alliance: "⚠️ İttifakınız tespit edilemedi: ittifak rolüne sahip olduğunuzdan emin olun."
@@ -597,61 +938,75 @@ bot_register:
   open_portal: Kayıt Portalı'nı Aç
   busy: "⚠️ Hizmet meşgul: {reason}. Lütfen kısa süre içinde tekrar deneyin."
 bot_commands:
-  calendar: Capitol ve bugünkü etkinlikleri gör
-  calendar_view: 'Nelerin gösterileceği (boş bırakılırsa: Capitol kartı)'
-  calendar_view_capitol: "👑 Capitol: sahibi, günlük sıfırlama ve sırada ne var"
-  calendar_view_alliance: "🛡️ İttifak: bugün ittifakının etkinlikleri"
+  translate: Çevir
+  calendar: Capitol'ü ve bugünkü etkinlikleri gör
+  calendar_view: 'Ne gösterilecek (boş: Capitol kartı)'
+  calendar_view_capitol: "👑 Capitol: sahip, günlük sıfırlama ve sırada ne var"
+  calendar_view_alliance: "🛡️ İttifak: ittifakınızın bugünkü etkinlikleri"
   calendar_view_kingdom: "🏰 Krallık: sunucu genelindeki bugünkü etkinlikler"
-  calendar_view_garrison: "⚔️ Garnizon: Capitol etkinliği sırası ve saatleri"
-  calendar_share: 'Yanıtı kimin göreceği (boş bırakılırsa: sadece sen)'
+  calendar_view_garrison: "⚔️ Garnizon: Capitol etkinliğinin sırası ve zamanları"
+  calendar_share: 'Yanıtı kimler görecek (boş: sadece siz)'
   calendar_share_private: "🔒 Sadece ben"
   calendar_share_public: "📢 Bu kanaldaki herkes"
-  nominate: Haftalık sandık adaylıklarını göndermek için portal bağlantısı iste
-  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış portal bağlantısı iste
-  nominate_show: Adaylık bağlantısı için boş bırak
+  nominate: Haftalık sandık adaylıklarını göndermek için bir portal bağlantısı iste
+  nominate_authenticated: Haftalık sandık adaylıklarını göndermek için doğrulanmış bir portal bağlantısı iste
+  nominate_show: Adaylık bağlantısı için boş bırakın
   nominate_show_link: "🔗 Adaylık bağlantısını al"
   nominate_show_list: "📋 Mevcut listemizi göster"
-  nominate_alliance: 'Yetkililer: başka bir ittifak adına işlem yap (ödüller kapalıyken test bağlantısı)'
-  caravan: 'İttifakının Kervan Rotoru: gör veya (liderler için) oyuncu seç'
-  caravan_action: Rotoru görmek için boş bırak
+  nominate_alliance: 'Yetkililer: başka bir ittifak adına hareket et (ödüller kapalıyken test bağlantısı)'
+  caravan: 'İttifakınızın Kervan Rotoru: gör veya oyuncu seç (liderler)'
+  caravan_action: Rotoru görmek için boş bırakın
   caravan_show: "👀 Rotoru göster"
   caravan_pick: "✅ Oyuncu seç"
   caravan_unpick: "↩️ Seçimi geri al"
-  caravan_player: Oyuncunun oyun içi adı (seçim yapmak veya geri almak için)
+  caravan_player: Oyuncunun oyun içi adı (seçim veya geri alma için)
   caravan_alliance: 'Yetkililer: başka bir ittifakın etiketi'
-  rewards: 'Bu haftaki ödüller: durum ve Krallık Savaşı sonucu (Yetkililer)'
-  rewards_action: Bu haftanın ödül durumunu görmek için boş bırak
-  rewards_won: 'Krallık Savaşı Kaydı: Kazanıldı (Yetkili)'
-  rewards_lost: 'Krallık Savaşı Kaydı: Kaybedildi (Yetkili)'
-  rewards_reset: Bu haftaki adaylıkları temizle (Yetkili)
-  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın alımları sıfırla (Yetkili)
-  rank: İttifak NAP sıralamasını görüntüle veya yönet
-  rank_set: Bir ittifakın NAP sırasını güncelle (Sadece Yönetici)
+  rewards: 'Bu haftanın ödülleri: durum ve Krallık Savaşı sonucu (Yetkililer)'
+  rewards_action: Bu haftanın ödül durumunu görmek için boş bırakın
+  rewards_won: 'Krallık Savaşı''nı kaydet: Kazandı (Yetkili)'
+  rewards_lost: 'Krallık Savaşı''nı kaydet: Kaybetti (Yetkili)'
+  rewards_reset: Bu haftanın adaylıklarını temizle (Yetkili)
+  rewards_reset_overrides: Capitol geçersiz kılmalarını ve satın alımlarını sıfırla (Yetkili)
+  rank: İttifak NAP sıralamalarını görüntüle veya yönet
+  rank_set: Bir ittifakın NAP sıralamasını güncelle (Sadece Yönetici)
   rank_tag: İttifak etiketi (ör. ABC)
   rank_position: Yeni sıra konumu (ör. 1 ile 10 arası)
   rank_list: Mevcut NAP sıralamalarını ve durumlarını görüntüle
   sb: Hayatta Kalma Savaşı programını görüntüle
-  sb_long: Hayatta Kalma Savaşı silahlanma yarışı programını ve aktif etkinlikleri görüntüle
+  sb_long: Hayatta Kalma Savaşı silah yarışı programını ve aktif etkinlikleri görüntüle
   sb_day: Döngünün günü (1-7)
   rules: Sunucu ve Krallık NAP kurallarını görüntüle
-  rules_rule: Görüntülenecek özel kural numarası
+  rules_rule: Görüntülenecek belirli kural numarası
   map: Canlı bölge haritasını görüntüle
   map_long: Canlı Last Asylum bölge haritasını görüntüle
-  menu: LA-S78 portalını burada, Discord'da aç
-  lantern: 'Feneri Yanık Tut: WLO''nun fenerini besle ve çıkartmalar topla'
-  lantern_action_post: Oyunu bu kanalda göndermek için boş bırak
+  menu: LA-S78 portalını burada Discord'da aç
+  lantern: 'Feneri Yanık Tut: WLO''nun işaret fişeğini körükle ve çıkartmaları topla'
+  lantern_action_post: Oyunu bu kanalda paylaşmak için boş bırakın
   lantern_album: "📖 Albümüm"
   lantern_profile: "👤 Profilim"
-  lantern_wipe_beacon: "🧹 Feneri sıfırla: 1. seviyeye dön (Yetkililer)"
-  lantern_wipe_xp: "🧹 Herkesin seviyelerini ve XP'sini sıfırla (Yetkililer)"
-  lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sıfırla (Yetkililer)"
-  lantern_wipe: "🧹 Oyunu sıfırla ve yeniden başlat (Yetkililer)"
-  devupdate: Canlı veriyi test sitesinin verisine kopyala (Sadece Yetkililer; yanıtı sadece sen görürsün)
-  registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını eşitle
-  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısını almak için boş bırak)
-  registerbot_sync: Tüm Kayıtlı Sunucuları Eşitle (Sadece Yönetici)
-  suggest: Kural önerisi gönder, ittifak sorunu bildir veya bilet durumunu kontrol et
-  suggest_type: Bilet kategorisi seç veya aktif gönderilerini kontrol et
+  lantern_shop: "🛒 Mağaza"
+  lantern_theme: "🎨 Temayı değiştir (Yetkililer)"
+  lantern_wipe_beacon: "🧹 İşaret fişeğini sil: 1. seviyeye geri dön (Yetkililer)"
+  lantern_wipe_xp: "🧹 Herkesin seviyelerini ve tecrübe puanlarını (XP) sil (Yetkililer)"
+  lantern_wipe_stickers: "🧹 Herkesin çıkartmalarını sil (Yetkililer)"
+  lantern_wipe: "🧹 Oyunu sil ve yeniden başlat (Yetkililer)"
+  lantern_sparks: "✨ Şimdi bir kıvılcım turu başlat (Yetkililer)"
+  lantern_event_gale: "🌬️ Şimdi bir fırtına başlat (Yetkililer)"
+  lantern_event_thief: "🦝 Şimdi bir yağ hırsızı gönder (Yetkililer)"
+  lantern_event_caravan: "🐪 Şimdi bir ikmal kervanı getir (Yetkililer)"
+  lantern_event_damp: "🌧️ Şimdi odunu nemlendir (Yetkililer)"
+  lantern_event_end: "⏹️ Devam eden etkinliği şimdi bitir (Yetkililer)"
+  stickers: Feneri Yanık Tut etkinliğinden bir çıkartma albümüne bak
+  stickers_user: Kimin albümü (boş bırakılırsa sizinki)
+  stickers_hidden: Sadece siz görürsünüz (siz kapatmadığınız sürece açık)
+  fire_stats: Feneri Yanık Tut etkinliğinin liderlik tabloları
+  fire_stats_hidden: Sadece siz görürsünüz (siz açmadığınız sürece kapalı)
+  devupdate: Canlı veriyi test sitesinin verilerine kopyala (Sadece Yetkililer; yanıtı sadece siz görürsünüz)
+  registerbot: İttifak sunucusunu kaydet veya eğik çizgi komutlarını senkronize et
+  registerbot_action: Gerçekleştirilecek eylem (kayıt portalı bağlantısını almak için boş bırakın)
+  registerbot_sync: Tüm Kayıtlı Sunucuları Senkronize Et (Sadece Yönetici)
+  suggest: Kural önerisi gönder, ittifak sorunu bildir veya talep durumunu kontrol et
+  suggest_type: Talep kategorisi seç veya aktif gönderimlerinizi kontrol et
   suggest_nap: "👑 Krallık / NAP Önerisi (Sunucu Geneli Kural veya Etkinlik Fikri)"
-  suggest_alliance: "🛡️ Dahili İttifak Sorunu (R4/R5 yetkililerince gizlice ele alınır)"
-  suggest_status: "📋 Bilet Durumumu Görüntüle (Aktif ve Son Geçmiş)"
+  suggest_alliance: "🛡️ Dahili İttifak Sorunu (R4/R5'leriniz Tarafından Özel Olarak Ele Alınır)"
+  suggest_status: "📋 Talep Durumumu Görüntüle (Aktif ve Son Geçmiş)"

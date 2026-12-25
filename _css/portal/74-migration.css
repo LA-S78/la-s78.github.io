@@ -355,6 +355,10 @@ th[aria-sort] .mg-sort {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+.mg-add .site-select {
+  flex: 1 1 14em;
+  max-width: 22em;
+}
 .mg-add select {
   padding: 5px 8px;
   font: inherit;

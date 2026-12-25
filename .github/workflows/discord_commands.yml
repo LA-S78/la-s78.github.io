@@ -2,7 +2,9 @@ name: Sync Discord Commands
 
 on:
   push:
-    branches: [main, dev]
+    # main only (2026-12-23): the script sends to the live servers whatever the branch, so a
+    # command changed on dev appeared there before the code that answers it
+    branches: [main]
     paths:
       - '.github/discord.json'
       - '_scripts/deploy_commands.mjs'

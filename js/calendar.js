@@ -577,9 +577,25 @@ async function initCalendar() {
       }
     }
 
+    // After the reset the day's numbers are yesterday's: fetched again, once, a few seconds
+    // later (not on the dot, when every open calendar would ask at the same moment)
+    // (Once for each reset: an answer that is still yesterday's, such as the offline copy,
+    // is not asked for again and again; kept on window as the clock is.)
+    let reloadAfterReset = window.__calendarReloadedFor === status.nextResetTimestamp;
     function updateResetClock() {
       const now = Date.now();
       const diff = Math.max(0, status.nextResetTimestamp * 1000 - now);
+      if (diff === 0 && !reloadAfterReset && document.getElementById('metric-reset-countdown')) {
+        reloadAfterReset = true;
+        window.__calendarReloadedFor = status.nextResetTimestamp;
+        setTimeout(
+          () => {
+            if (document.getElementById('metric-reset-countdown') && navigator.onLine !== false)
+              loadCalendar({ useSaved: false });
+          },
+          5000 + Math.random() * 25000,
+        );
+      }
       const hours = Math.floor(diff / 3600000);
       const mins = Math.floor((diff % 3600000) / 60000);
       const secs = Math.floor((diff % 60000) / 1000);
@@ -642,7 +658,7 @@ async function initCalendar() {
           // and their management controls and event form just under it (shown while editing)
           canManage: () => isManagementSession,
           managePanel: document.getElementById('management-panel'),
-          onEdit: (id) => openEditForm?.(id),
+          onEdit: (id, start) => openEditForm?.(id, start),
           onAdd: (date) => openAddForm?.(date),
           onStopEditing: () => closeEventForm?.(),
           onDelete: (id, info) => handleDeleteEvent(id, info),
@@ -877,6 +893,9 @@ async function initCalendar() {
     // Back to "create": heading, button and reminder default as for a new event
     function leaveEditMode() {
       lockForKwBattle(false);
+      // The edited event's colour goes with it (a cancelled edit left it on the panel, and
+      // the next new event was saved in it)
+      resetPanelTheme();
       const allowOptin = document.getElementById('evt-input-allow-optin');
       if (allowOptin) allowOptin.checked = true;
       editingEventId = null;
@@ -893,8 +912,13 @@ async function initCalendar() {
       updateReminderHint();
     }
 
-    openEditForm = (eventId) => {
-      const evt = allEvents.find((e) => e.id === eventId);
+    // `start` (ms): the repeat that was tapped. Every repeat has the event's id, so without it
+    // the first one loaded was opened, usually last week's (review, 2026-12-23: its date
+    // filled the form, and saving it as a one-off put the event in the past).
+    openEditForm = (eventId, start) => {
+      const evt =
+        allEvents.find((e) => e.id === eventId && new Date(e.start).getTime() === start) ||
+        allEvents.find((e) => e.id === eventId);
       if (!evt || !formEl) return;
       editingEventId = eventId;
       resetPanelTheme();

@@ -1604,6 +1604,7 @@ button.map-session-chip {
 
 /* Our server's things don't belong on another server's map */
 #map-container.is-other-server #btn-mode-alliance,
+#map-container.is-other-server #btn-mode-kind,
 #map-container.is-other-server #btn-toggle-buffs,
 #map-container.is-other-server .control-group.right,
 #map-container.is-other-server #planner-override-container,

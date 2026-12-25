@@ -100,22 +100,34 @@ strings: [kings_console]
     }
 
     let loading = null;
+    let loaded = false; // the list has been shown at least once
+    // Ticks being saved, and how many have been: a refresh asked for before a tick was saved
+    // doesn't bring the ticks back as they were (2026-12-24: it could land after the save and
+    // un-tick the chest on screen until the next refresh, 30 s later)
+    let ticking = 0;
+    let ticked = 0;
     async function loadNominations() {
       if (loading) return loading;
       loading = (async () => {
         try {
+          const before = ticked;
           const res = await fetch(`/api/nominate?t=${Date.now()}`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
+          const stale = ticking > 0 || ticked !== before;
           nominationsData = data.nominations || {};
           wartimeBuyouts = data.wartime_buyouts || [];
           period = data.period || null;
-          handedOut = data.handed_out || {};
+          if (!stale) handedOut = data.handed_out || {};
           king = data.king || null;
+          loaded = true;
           render();
           if (Object.keys(nominationsData).length) loadPictures();
         } catch (err) {
-          elRoster.innerHTML = `<div class="status-banner warning">
+          // A refresh that fails leaves the list as it is (it is tried again in 30 s): one
+          // dropped request used to replace the whole console with this message
+          if (!loaded)
+            elRoster.innerHTML = `<div class="status-banner warning">
             ${escapeHtml(t('kings_console.load_failed', { error: err.message }))}
           </div>`;
         } finally {
@@ -358,7 +370,7 @@ strings: [kings_console]
     // Players' pictures from the Last Asylum Tracker (owner request, 2026-11-18):
     // { TAG: { name: { avatar, frame } } }, loaded after the list so it never waits for them
     let pictures = null;
-    let players = {}; // { TAG: { uid: current name } }
+    let nowNames = {}; // { TAG: { listed name: current name, or null for one who left } }
     let picturesAsked = false;
 
     /**
@@ -367,12 +379,11 @@ strings: [kings_console]
      * in the game), and one who left the alliance is marked. { name, renamed, left }.
      */
     function playerNow(item) {
-      const uid = nominationsData[item.alliance]?.ids?.[item.ign];
-      const members = players[item.alliance];
-      if (!uid || !members) return { name: item.ign, renamed: false, left: false };
-      const now = members[uid];
+      const changed = nowNames[item.alliance];
+      if (!changed || !(item.ign in changed)) return { name: item.ign, renamed: false, left: false };
+      const now = changed[item.ign];
       if (!now) return { name: item.ign, renamed: false, left: true };
-      return { name: now, renamed: now !== item.ign, left: false };
+      return { name: now, renamed: true, left: false };
     }
 
     // (an alliance the tracker didn't find shows initials, so the names stay lined up)
@@ -391,7 +402,7 @@ strings: [kings_console]
         const found = body.pictures || {};
         if (!Object.keys(found).length) return;
         pictures = found;
-        players = body.players || {};
+        nowNames = body.now || {};
         document.getElementById('tracker-credit').hidden = false;
         render();
       } catch {
@@ -444,6 +455,12 @@ strings: [kings_console]
           const done = !handedOut[key];
           el.classList.toggle('sent', done); // shown at once, undone if the save fails
           el.classList.add('saving');
+          ticking++;
+          const saved = () => {
+            if (el.dataset.counted) return;
+            el.dataset.counted = '1';
+            ticking--;
+          };
           try {
             const res = await fetch('/api/nominate', {
               method: 'POST',
@@ -458,11 +475,15 @@ strings: [kings_console]
               }),
             });
             const body = await res.json().catch(() => ({}));
+            saved();
             if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
             handedOut = body.handed_out || {};
+            ticked++;
             siteNote.clear(elRoster); // an earlier "Not saved" no longer applies
             render();
           } catch (err) {
+            saved();
+            delete el.dataset.counted;
             el.classList.toggle('sent', !done);
             el.classList.remove('saving');
             // Above the list (it's drawn again as the lists reload), closable
@@ -504,12 +525,19 @@ strings: [kings_console]
     });
 
     // Ticks from other devices: refreshed when the page is shown again, and every 30 s.
-    document.addEventListener('visibilitychange', () => {
+    // Only while this page is the one shown (2026-12-23): after leaving it without a reload
+    // the checks went on for good, one more set each visit.
+    const here = document.getElementById('progress-indicator');
+    const refresh = () => {
+      if (!here.isConnected) {
+        document.removeEventListener('visibilitychange', refresh);
+        clearInterval(every);
+        return;
+      }
       if (document.visibilityState === 'visible') loadNominations();
-    });
-    setInterval(() => {
-      if (document.visibilityState === 'visible') loadNominations();
-    }, 30000);
+    };
+    document.addEventListener('visibilitychange', refresh);
+    const every = setInterval(refresh, 30000);
 
     loadNominations();
   })();

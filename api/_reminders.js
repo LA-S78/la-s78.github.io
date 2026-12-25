@@ -32,6 +32,7 @@
 
 import { sendForm, sendMessage } from './_discord_send.js';
 import { readGist, gistJson, updateGist, isTestDeployment } from './_gist.js';
+import { store } from './_map_session.js';
 import { inLocale, say } from './_messages.js';
 import { findTag } from './_alliances.js';
 import { shownTitle } from './_calendar_events.js';
@@ -327,6 +328,22 @@ export async function checkReminders({ dryRun = false, now = Date.now() } = {}) 
     // a failed mark posts nothing (the next check tries again), and a reminder whose every
     // post failed is unmarked so the next check retries it: at worst one check late, never
     // twice.
+    // And by one check at a time (2026-12-24: two checks running together, a late one and
+    // the next, both read the events before either had marked them, and both posted). The
+    // other one posts them; without the store, as before.
+    if (mode !== 'dry-run' && due.length) {
+      try {
+        const [got] = await store([
+          ['SET', `reminders:posting:${test ? 'test' : 'live'}`, '1', 'NX', 'PX', '120000'],
+        ]);
+        if (got !== 'OK') {
+          report.note = 'another check is posting these reminders';
+          due.length = 0;
+        }
+      } catch (err) {
+        if (err.code !== 'no_store') console.warn('Reminders: turn not kept:', err.message);
+      }
+    }
     if (mode !== 'dry-run' && due.length) {
       try {
         await markReminded(due.map(({ evt, occurrence }) => ({ id: evt.id, occurrence })));
@@ -350,21 +367,9 @@ export async function checkReminders({ dryRun = false, now = Date.now() } = {}) 
       report.due.push(item);
       let anyPosted = false;
       let card; // drawn once for every channel (undefined: not tried yet; null: couldn't)
-      for (const target of targets) {
-        const result = {
-          to: target.label,
-          ping: target.ping ? (target.ping === 'everyone' ? '@everyone' : 'role') : 'nobody',
-        };
-        item.targets.push(result);
-        if (mode === 'dry-run') {
-          result.status = 'not sent (dry run)';
-          continue;
-        }
+      const again = []; // [target, result] of channels whose post failed: tried once more
+      const post = async (target, result) => {
         const channelId = mode === 'test' ? testChannel : target.channelId;
-        if (!channelId || !botToken) {
-          result.status = mode === 'test' ? 'no TEST_CHANNEL_ID' : 'no bot token';
-          continue;
-        }
         const testNote =
           mode === 'test'
             ? `🧪 Test reminder: would go to ${target.label}, pinging ${result.ping}`
@@ -382,6 +387,7 @@ export async function checkReminders({ dryRun = false, now = Date.now() } = {}) 
           if (card) {
             res = await sendForm(channelId, reminderForm(evt, start, target.ping, testNote, card), {
               token: botToken,
+              timeoutMs: 8000,
             });
             result.style = res.ok ? 'card' : `card refused (${res.status}), sent as text`;
           }
@@ -393,9 +399,36 @@ export async function checkReminders({ dryRun = false, now = Date.now() } = {}) 
           }
           result.status = res.ok ? 'sent' : `Discord error ${res.status}`;
           if (res.ok) anyPosted = true;
+          // (a refusal that won't change, such as a missing permission, isn't tried again)
+          return res.ok || (res.status < 500 && res.status !== 429);
         } catch (err) {
           result.status = `failed: ${err.message}`;
+          return false;
         }
+      };
+      for (const target of targets) {
+        const result = {
+          to: target.label,
+          ping: target.ping ? (target.ping === 'everyone' ? '@everyone' : 'role') : 'nobody',
+        };
+        item.targets.push(result);
+        if (mode === 'dry-run') {
+          result.status = 'not sent (dry run)';
+          continue;
+        }
+        if (!(mode === 'test' ? testChannel : target.channelId) || !botToken) {
+          result.status = mode === 'test' ? 'no TEST_CHANNEL_ID' : 'no bot token';
+          continue;
+        }
+        if (!(await post(target, result))) again.push([target, result]);
+      }
+      // One channel failing while another got its post left that channel without a reminder
+      // for good (the event counts as reminded once any post went out): each failed channel
+      // gets one more try (2026-12-23)
+      for (const [target, result] of again.slice(0, 5)) {
+        const first = result.status;
+        await post(target, result);
+        result.status += ` (2nd try; 1st: ${first})`;
       }
       if (!targets.length) item.note = 'nowhere to post (no alert channel)';
       // Nothing went out (Discord down, no channel): unmarked, so the next check retries it

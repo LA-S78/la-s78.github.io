@@ -2,83 +2,86 @@
 # Don't edit: change the English file (a section is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 api_dashboard:
-  appearance_save_failed: Dein Aussehen konnte gerade nicht in deinem Account gespeichert werden. Versuche es in einer Minute noch einmal.
-  caravan_key_r5: Nur R5 (oder ein Steward) der Allianz kann den Synchronisierungsschlüssel erstellen oder widerrufen.
+  appearance_save_failed: Dein Aussehen konnte gerade nicht in deinem Konto gespeichert werden. Versuche es in einer Minute noch einmal.
+  caravan_key_r5: Nur der R5 der Allianz (oder ein Steward) kann den Synchronisierungsschlüssel für die Tabelle erstellen oder widerrufen.
   sheet_link_needed: Füge zuerst den Google-Tabellen-Link deiner Allianz ein.
   alliance_changed: Deine Allianz auf der Seite hat sich geändert, seit du dich angemeldet hast. Melde dich erneut mit Discord an, um fortzufahren.
   rename_unknown: Diese Allianz ist nicht mehr auf der Karte. Lade die Seite neu.
-  rename_bad_tag: 'Gib das neue Tag so ein, wie es im Spiel erscheint: bis zu 12 Zeichen, keine Leerzeichen, Doppelpunkte, Klammern oder Schrägstriche.'
-  rename_same: Das ist bereits das aktuelle Tag.
-  rename_taken: "[{tag}] hat bereits dieses Tag. Um Tags zwischen zwei Allianzen zu tauschen, nutze den Tausch."
-  rename_fixed: "[{tag}] kann hier noch nicht umbenannt werden: Sein Tag ist Teil des Seitencodes. Frage zuerst eine Code-Änderung an."
-  rename_not_moved: 'Zum Umbenennen müssen erst alle Speicher auf Allianz-IDs verschoben werden (aktuell noch nach Tag: {stores}).'
-  retire_on_map: Nur eine von der Karte entfernte Allianz (im Allianz-Planer) kann in den Ruhestand versetzt werden.
-  tidy_not_moved: 'Zum Aufräumen müssen erst alle Speicher auf Allianz-IDs verschoben werden (aktuell noch nach Tag: {stores}).'
+  rename_bad_tag: 'Gib das neue Tag so ein, wie es im Spiel ist: bis zu 12 Zeichen, keine Leerzeichen, Doppelpunkte, Klammern oder Schrägstriche.'
+  rename_same: Das ist das Tag, das sie bereits hat.
+  rename_taken: "[{tag}] hat bereits dieses Tag. Um Tags zwischen zwei Allianzen zu tauschen, verwende den Tausch."
+  rename_fixed: "[{tag}] kann hier noch nicht umbenannt werden: das Tag ist Teil des Codes der Seite. Bitte zuerst um eine Code-Änderung."
+  rename_not_moved: 'Für die Umbenennung müssen zuerst alle Speicher auf Allianz-IDs verschoben werden (immer noch nach Tag: {stores}).'
+  retire_on_map: Nur eine Allianz, die von der Karte entfernt wurde (im Allianz-Planer), kann in den Ruhestand versetzt werden.
+  tidy_not_moved: 'Das Aufräumen erfordert, dass alle Speicher zuerst auf Allianz-IDs verschoben werden (immer noch nach Tag: {stores}).'
   pending_gone: Diese Allianz wurde bereits bearbeitet.
   stewards_only: Nur Stewards können die Steward-Tools verwenden.
+  usage_bad_number: 'Diese Zahl sieht nicht richtig aus: Gib sie so ein, wie sie in Upstash oder Vercel angezeigt wird (ganze Zahlen; CPU in Minuten; Zyklustage 1–28).'
   pause_name: Gib der Pause einen Namen.
   pause_parts: Wähle KvK pausiert, Kapitol eingefroren oder beides.
-  season2_server: Gib eine Servernummer ein (nur Ziffern) oder lass es leer, falls noch kein Server in Saison 2 ist.
+  season2_server: Gib eine Servernummer ein (nur Ziffern), oder lass es leer, wenn noch kein Server in Saison 2 ist.
   pause_dates: 'Überprüfe die Daten: Jedes Ende muss nach dem Start liegen und darf nicht in der Vergangenheit liegen.'
   pause_start: Eine Pause kann nicht in der Vergangenheit beginnen, und eine laufende behält ihr Startdatum.
-  pause_monday: 'Der Königreichskrieg kehrt montags zurück: Wähle einen Montag als Ende.'
+  pause_monday: 'Der Königreichskrieg kehrt an einem Montag zurück: Wähle einen Montag als Ende.'
   pause_king: Dieser König ist keine Allianz auf der Karte.
-  pause_overlap: Eine andere Pause deckt sich mit diesen Daten. Nur eine Pause gleichzeitig.
+  pause_overlap: Eine andere Pause deckt einen Teil dieser Daten ab. Nur eine Pause gleichzeitig.
   pause_gone: Diese Pause existiert nicht mehr. Lade die Seite neu.
-  pause_over: Diese Pause ist vorbei und kann daher nicht mehr geändert werden.
+  pause_over: Diese Pause ist vorbei, daher kann sie nicht mehr geändert werden.
   fix_reason: 'Gib einen Grund an: Der Grund wird bei der Korrektur angezeigt.'
   fix_date: Wähle einen der kommenden Freitage aus der Liste.
-  fix_past: Die Eroberung an diesem Freitag hat bereits begonnen und kann daher nicht mehr geändert werden.
+  fix_past: Die Eroberung an diesem Freitag hat bereits begonnen, daher kann sie nicht mehr geändert werden.
   fix_frozen: 'Das Kapitol ist an diesem Freitag eingefroren: Der König hält es.'
-  fix_taken: An diesem Freitag gibt es bereits eine Korrektur. Mache diese zuerst rückgängig.
+  fix_taken: Dieser Freitag hat bereits eine Korrektur. Mache sie zuerst rückgängig.
   fix_same: 'Das ändert nichts: Wähle eine andere Allianz oder Woche.'
   fix_tag: Diese Allianz ist nicht auf der Karte.
   fix_gone: Diese Korrektur existiert nicht mehr. Lade die Seite neu.
   lookups_used: Die heutigen Spielerabfragen sind aufgebraucht. Sie beginnen wieder mit dem täglichen Reset (00:00 GT).
   player_not_found: Kein Spieler hat diese ID.
-  player_unavailable: Das Spiel konnte nicht erreicht werden. Versuche es in wenigen Minuten erneut.
-  positions_leaders_only: Nur die R4s und R5s (und Stewards) deiner Allianz können Mitglieder auf der Karte sehen.
-  positions_unavailable: Mitgliederpositionen können momentan nicht geladen werden. Versuche es in wenigen Minuten erneut.
+  player_unavailable: Das Spiel konnte nicht erreicht werden. Versuche es in ein paar Minuten erneut.
+  positions_leaders_only: Nur die R4s und R5s deiner Allianz (und Stewards) können Mitglieder auf der Karte sehen.
+  positions_unavailable: Mitgliederpositionen können gerade nicht geladen werden. Versuche es in ein paar Minuten erneut.
   links_used: Die heutigen Allianz-Links sind aufgebraucht. Sie beginnen wieder mit dem täglichen Reset (00:00 GT).
-  relink_none: Für diese Allianz gibt es nichts mehr neu zu verknüpfen.
+  relink_none: Es gibt für diese Allianz nichts mehr neu zu verknüpfen.
   link_bad: Wähle eine Allianz und gib das Tag ein, das sie aktuell im Spiel verwendet.
-  link_same: Das ist bereits das Tag, das die Seite verwendet.
+  link_same: Das ist das Tag, das die Seite bereits verwendet.
   link_taken: "{tag} ist bereits eine andere Allianz auf der Seite."
   link_not_found: Das Spiel hat keine Allianz mit dem Tag {tag} (Groß-/Kleinschreibung beachten).
-  positions_used: Die heutigen Kartenaktualisierungen sind aufgebraucht. Sie beginnen wieder mit dem täglichen Reset (00:00 GT).
-  positions_wait: Die Karte wurde vor kurzem aktualisiert. Versuche es in {minutes} Min. erneut.
+  positions_used: Die heutigen Karten-Aktualisierungen sind aufgebraucht. Sie beginnen wieder mit dem täglichen Reset (00:00 GT).
+  positions_wait: Die Karte wurde vor einem Moment aktualisiert. Versuche es in {minutes} Min. erneut.
   refresh_limit: Keine Kader-Aktualisierungen für heute übrig. Sie beginnen wieder mit dem täglichen Reset (00:00 GT).
-  refresh_wait: Der Kader wurde vor kurzem aktualisiert. Versuche es in {n} Min. erneut.
-  refresh_failed: Das Spiel konnte nicht erreicht werden. Versuche es in wenigen Minuten erneut.
+  refresh_wait: Der Kader wurde vor einem Moment aktualisiert. Versuche es in {n} Min. erneut.
+  refresh_failed: Das Spiel konnte nicht erreicht werden. Versuche es in ein paar Minuten erneut.
   signed_out: Melde dich mit Discord an (oben rechts), um dein Allianz-Dashboard zu sehen.
-  load_failed: 'Dashboard konnte nicht geladen werden: {reason}'
-  no_alliance: Wir konnten nicht feststellen, in welcher Allianz du bist. Die Seite findet dies über deine Allianz-Rolle im NAP-Discord-Server. Bitte deine Allianzführung oder einen Steward um die Rolle und nutze dann "Zugriff aktualisieren" in deiner Account-Karte (oben rechts).
+  load_failed: 'Konnte das Dashboard nicht laden: {reason}'
+  no_alliance: Wir konnten nicht feststellen, in welcher Allianz du bist. Die Seite ermittelt dies anhand deiner Allianz-Rolle im NAP Discord-Server. Bitte die Anführer deiner Allianz oder einen Steward um die Rolle und verwende dann „Zugriff aktualisieren“ in deiner Kontokarte (oben rechts).
   alliance_unknown: Diese Allianz ist nicht mehr auf der Karte. Lade die Seite neu und wähle sie erneut aus.
   name_bad: Gib zuerst den Namen der Allianz ein.
   leaders_only: Nur die R4s und R5s deiner Allianz können das Dashboard ändern.
-  chart_removed: Das Diagramm wurde entfernt.
-  chart_already_removed: Das Diagramm wurde bereits entfernt.
+  chart_removed: Dieses Diagramm wurde entfernt.
+  chart_changed: "{name} hat dieses Diagramm geändert, während du es bearbeitet hast. Drücke erneut Speichern, um ihre Version mit deiner zu überschreiben, oder Abbrechen, um ihre beizubehalten."
+  chart_changed_someone: Jemand
+  chart_already_removed: Dieses Diagramm wurde bereits entfernt.
   not_linked: Dieses Diagramm ist nicht mit einer Google-Tabelle oder einem Dokument verknüpft.
   unknown_change: Unbekannte Änderung.
-  save_failed: 'Speichern fehlgeschlagen: {reason}'
-  r5_only_nominate: Nur dein R5 kann hier die Nominierungsseite öffnen. Nutze /nominate in Discord.
+  save_failed: 'Konnte nicht speichern: {reason}'
+  r5_only_nominate: Nur dein R5 kann hier die Nominierungsseite öffnen. Führe /nominate in Discord aus.
   rewards_closed: Belohnungen sind geschlossen bis {when}.
-  no_rank: "[{tag}] hat keinen Rang in der Gesamtwertung."
+  no_rank: "[{tag}] hat keinen Rang in der Bestenliste."
   choose_type: Wähle einen Diagramm- oder Tabellentyp.
   title_needed: Gib dem Diagramm oder der Tabelle einen Titel.
   too_many_columns: Maximal {max} Spalten (diese Tabelle hat {count}).
   too_many_rows: Maximal {max} Zeilen (diese Tabelle hat {count}).
   column_name: Spalte {n}
   paste_first: Füge zuerst eine Tabelle ein (eine Kopfzeile, dann die Daten).
-  no_data_rows: Die Tabelle hat keine Datenzeilen unter der Kopfzeile.
-  needs_numbers: Ein Diagramm benötigt eine Spalte mit Zahlen zur Anzeige.
+  no_data_rows: Die Tabelle hat keine Datenzeilen unter ihrer Kopfzeile.
+  needs_numbers: Ein Diagramm benötigt eine Spalte mit Zahlen zur Darstellung.
   needs_target: 'Ein Fortschrittsdiagramm benötigt ein Ziel: eine Zahl oder eine Spalte mit Zielen.'
   too_many_widgets: Maximal {max} Diagramme und Tabellen pro Allianz.
   sheet_unusable: 'Die Daten der Tabelle können nicht verwendet werden: {reason}'
   too_big: Das würde dieses Dashboard zu groß machen ({size} KB von {max} KB). Verwende weniger Zeilen oder entferne eine Tabelle.
   player_name_needed: Gib einen Spielernamen ein.
-  time_format: Zeiten sind Spielzeit wie 18:00 (oder lass sie leer).
-  start_time_needed: Gib auch die Startzeit an (oder lass beides leer).
+  time_format: Zeiten entsprechen der Spielzeit (Game Time), z. B. 18:00 (oder lass sie leer).
+  start_time_needed: Gib auch die Startzeit an (oder lass beide leer).
   rotor_full: Maximal {max} Spieler im Rotor.
   already_in_rotor: "{name} ist bereits im Rotor."
   player_removed: Dieser Spieler wurde entfernt.
@@ -117,11 +120,22 @@ map_session:
   waiting: Warte darauf, dass der Steward deiner Allianz den Zug gibt.
   done: 'Die Auswahl ist beendet: Niemand kann mehr Felder auswählen.'
 api_lantern:
-  wlo_only: 'Keep the Lantern Lit ist ein Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
+  wlo_only: 'Keep the Lantern Lit ist das Spiel von WLO: Melde dich als WLO-Mitglied an, um zu spielen.'
   not_ready: Das Spiel ist auf dieser Seite noch nicht eingerichtet.
   unknown: Unbekannte Aktion.
-  failed: Das Signalfeuer konnte nicht erreicht werden. Bitte versuche es in einem Moment erneut.
-  test_denied: Das Test-Panel ist nur für Stewards auf der Testseite verfügbar.
+  failed: Das Leuchtfeuer konnte nicht erreicht werden. Bitte versuche es gleich noch einmal.
+  test_denied: Das Test-Panel ist nur für Stewards auf der Testseite.
+  steward_tools_off: Die Steward-Werkzeuge des Spiels sind deaktiviert, während das Spiel getestet wird (LANTERN_STEWARD_TOOLS in Vercel).
+  theme_denied: Nur Stewards können das Design ändern.
+  push_title: Keep the Lantern Lit
+  push_round: "✨ Funken steigen vom Leuchtfeuer auf! Fange sie jetzt ein."
+  push_gale: Ein Sturm zieht auf! Hilf, die Flamme zu schützen.
+  push_thief: Ein Öldieb! Hilf, die Fässer zu durchsuchen.
+  push_caravan: Eine Versorgungskarawane! Leiste einen Beitrag zu ihrem Fass Öl.
+  push_damp: Feuchtes Holz! Hilf, es zu trocknen.
+  push_low: "🔥 Das Feuer erlischt bald: noch ca. {n} Min. Öl übrig. Leg nach!"
+  push_drop: Ein Sticker ist heruntergefallen! Sichere ihn dir, bevor es jemand anderes tut.
+  push_bad: Dieses Gerät konnte nicht für Benachrichtigungen eingerichtet werden.
 api_sheets:
   no_tabs: In diesem Tabellenblatt wurden keine Reiter gefunden. Überprüfe, ob der Link direkt zum Tabellenblatt führt.
   tabs_too_few: Weniger als 2 Reiter entsprechen diesem Muster. Überprüfe es anhand der Reiternamen (# ist eine beliebige Zahl, * ist beliebiges Zeichen).
@@ -162,43 +176,46 @@ api_migration:
   map_not_allowed: Die Positionen dieser Tabelle werden nicht für dich freigegeben.
   map_no_position: 'Die Position dieses Spielers ist noch nicht bekannt: Die Tabelle sucht Spieler einmal täglich.'
 api_nominate:
-  test_no_save: 'Dies ist ein Test-Link für Stewards: Listen werden hierüber nicht gespeichert.'
+  list_changed: Jemand anderes hat diese Liste gespeichert, nachdem du sie geöffnet hast. Lade die Seite neu, um die Liste der anderen Person zu sehen, oder drücke erneut auf Speichern, um sie mit deiner zu überschreiben.
+  test_no_save: 'Dies ist ein Testlink für Verwalter: Listen werden hierüber nicht gespeichert.'
   sheet_link_needed: Füge zuerst den Google-Tabellen-Link deiner Allianz ein.
-  sheet_no_names: Der Tab "{tab}" der Tabelle enthält keine Namen. Übertrage zuerst eine Woche in die Tabelle (Duell-Tools).
+  sheet_no_names: Der Tab "{tab}" der Tabelle enthält keine Namen. Führe zuerst eine Woche in der Tabelle aus (Duell-Tools).
   link_invalid: Dieser Link ist ungültig oder abgelaufen.
   token_invalid: Token ist ungültig oder abgelaufen. Führe /nominate erneut aus.
   signed_out: Melde dich mit Discord an (oben rechts), um Truhen zu markieren.
   invalid_chest: Ungültige Truhe.
-  no_period: Momentan ist kein Belohnungszeitraum offen.
-  king_only: Nur die Allianz des Königs (R4/R5) und Stewards können Truhen markieren.
-  king_only_tag: Nur die Allianz des Königs [{king}] (R4/R5) und Stewards können Truhen markieren.
-  not_listed: "{name} steht nicht mehr auf der Liste von [{alliance}]. Aktualisiere die Seite."
+  no_period: Zurzeit ist kein Belohnungszeitraum aktiv.
+  king_only: Nur die Allianz des Königs (R4/R5) und Verwalter können Truhen markieren.
+  king_only_tag: Nur die Allianz des Königs [{king}] (R4/R5) und Verwalter können Truhen markieren.
+  not_listed: "{name} ist nicht mehr auf der Liste von [{alliance}]. Aktualisiere die Seite."
   id_not_found: Kein Mitglied von [{alliance}] hat die Spieler-ID {id}. Überprüfe die Nummer oder gib den Namen ein.
   ids_unavailable: Spieler-IDs können derzeit nicht abgerufen werden ({id}). Gib stattdessen den Namen ein.
-  listed_twice: "{name} steht doppelt auf der Liste."
+  listed_twice: "{name} ist doppelt in der Liste enthalten."
   save_failed: 'Speichern fehlgeschlagen: {reason}'
 api_register:
   guild_id_format: Ungültiges Discord Guild ID-Format.
   token_invalid: Token ist ungültig oder abgelaufen. Führe /registerbot erneut in Discord aus.
-  alert_channel_needed: Eine gültige 17-20-stellige Operations-Alarmkanal-ID ist erforderlich.
-  alert_role_format: Ungültiges Discord-Alarmrollen-ID-Format (muss 17-20 Stellen haben).
-  officer_channel_needed: Eine gültige 17-20-stellige Offiziers-Ticket-Kanal-ID ist erforderlich.
-  color_format: 'Ungültiges Allianz-Identitätsfarben-Format (muss ein 6-stelliger Hex-Code wie #B8975A sein).'
+  alert_channel_needed: Eine gültige 17-20-stellige Operations Alert Channel ID ist erforderlich.
+  alert_role_format: Ungültiges Discord Alert Role ID-Format (muss 17-20 Ziffern lang sein).
+  officer_channel_needed: Eine gültige 17-20-stellige Officer Ticket Intake Channel ID ist erforderlich.
+  color_format: 'Ungültiges Format für die Allianz-Identitätsfarbe (muss ein 6-stelliger Hex-Code wie #B8975A sein).'
   discord_unreachable: 'Discord konnte nicht erreicht werden: {reason}'
-  already_linked: Server-ID {guild} ist bereits mit der Allianz [{tag}] verknüpft. Ein Discord-Server kann nicht mit mehreren Allianzen verknüpft sein.
-  deploy_failed: Bereitstellung der Slash-Befehle auf deinem Server fehlgeschlagen.
-  save_failed: 'Befehle bereitgestellt, aber Konfiguration konnte nicht gespeichert werden: {reason}'
-  bot_not_in_server: Der Bot ist nicht auf diesem Server. Klicke auf „Bot autorisieren“ (Schritt 1), füge ihn deinem Server hinzu und registriere ihn dann.
+  already_linked: Server-ID {guild} ist bereits mit der Allianz [{tag}] verknüpft. Ein Discord-Server kann nicht mit mehreren Allianzen verknüpft werden.
+  deploy_failed: Slash-Befehle konnten nicht auf deinem Server bereitgestellt werden.
+  save_failed: 'Befehle bereitgestellt, aber die Konfiguration konnte nicht gespeichert werden: {reason}'
+  bot_not_in_server: Der Bot ist nicht auf diesem Server. Klicke auf „Bot autorisieren“ (Schritt 1), füge ihn deinem Server hinzu und registriere dich dann.
   server_check_failed: Discord konnte den Server nicht überprüfen ({status}).
   old_link: Dieser Link stammt von vor einem Sicherheitsupdate. Führe /registerbot erneut aus.
   not_member: Du bist kein Mitglied von „{server}“. Registriere einen Server, den du verwaltest.
   roles_check_failed: Discord konnte deine Rollen nicht überprüfen ({status}).
-  needs_manage: Du benötigst Administrator- oder Server-Verwalten-Rechte in „{server}“, um ihn zu verknüpfen. Frage den Eigentümer oder lass ihn /registerbot ausführen.
+  needs_manage: Du benötigst Administrator- oder Server-verwalten-Rechte in „{server}“, um ihn zu verknüpfen. Frage den Besitzer oder lass ihn /registerbot ausführen.
   channels_check_failed: Discord konnte die Kanäle des Servers nicht auflisten ({status}).
-  alert_channel_missing: Der Operations-Alarmkanal ({id}) ist nicht in „{server}“ (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
-  officer_channel_missing: Der Offiziers-Ticket-Kanal ({id}) ist nicht in „{server}“ (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
-  alert_role_missing: Die Standard-Alarmrolle ({id}) ist keine Rolle in „{server}“. Kopiere die ID erneut oder lasse sie für @everyone leer.
-  role_not_found: Keine Rolle in „{server}“ entspricht bisher „{role}“; es wird funktionieren, sobald eine existiert.
+  alert_channel_missing: Der Operations Alert Channel ({id}) ist nicht auf „{server}“ vorhanden (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
+  officer_channel_missing: Der Officer Ticket Intake Channel ({id}) ist nicht auf „{server}“ vorhanden (oder der Bot kann ihn nicht sehen). Kopiere die ID erneut.
+  alert_role_missing: Die Standard-Alert-Rolle ({id}) ist keine Rolle auf „{server}“. Kopiere die ID erneut oder lass sie leer für @everyone.
+  member_role_format: Ungültige Member Role ID (17-20 Ziffern, und nicht @everyone).
+  member_role_missing: Die Member-Rolle ({id}) ist keine Rolle auf „{server}“. Kopiere die ID erneut oder lass sie leer.
+  role_not_found: Keine Rolle auf „{server}“ entspricht bisher „{role}“; sie wird funktionieren, sobald eine existiert.
 api_alliance_images:
   frame_png: Ein Avatar-Rahmen muss ein PNG mit transparentem Hintergrund sein (ein JPEG würde die Bilder deiner Mitglieder verdecken).
   not_set_up: Allianz-Bilder sind auf dem Server noch nicht eingerichtet.
@@ -238,23 +255,24 @@ api_proposals:
   week_name: Woche {n}
   off_week_name: die Off-Week
 api_events:
-  optin_global: 'Die Teilnahme gilt für den eigenen Kanal der Allianz: Wechsle zuerst zu den Events deiner Allianz.'
+  optin_global: 'Die Anmeldung gilt für den Kanal der eigenen Allianz: Wechsle zuerst zu deinem Allianz-Kanal.'
   optin_no_alliance: Deine Allianz ist noch nicht auf der Karte, daher gibt es keinen Ort für Erinnerungen.
   optin_no_channel: "[{tag}] hat noch keinen Benachrichtigungskanal: Führe zuerst /registerbot in deinem Discord aus."
   optin_closed: Die Erinnerung für dieses Event ist für Allianzen nicht verfügbar.
   optin_on: "[{tag}] wird die Erinnerung für dieses Event erhalten."
   optin_off: "[{tag}] wird die Erinnerung für dieses Event nicht erhalten."
-  kw_stewards_only: Nur Stewards können die Schlacht zum Königreichskrieg bearbeiten.
-  kw_no_delete: 'Die Schlacht zum Königreichskrieg folgt der Rotation: Sie kann bearbeitet, aber nicht gelöscht werden.'
-  kw_saved: 'Schlacht zum Königreichskrieg gespeichert: Wird jede Woche für den Königreichskrieg verwendet.'
-  session_invalid: Dein Anmelde- oder Kalender-Link ist abgelaufen. Melde dich erneut mit Discord an oder führe /calendar in Discord erneut aus.
-  not_leader: Nur R4 und R5 können die Events ihrer Allianz verwalten (und Stewards serverweit).
+  kw_stewards_only: Nur Stewards können den Kampf im Königreichskrieg bearbeiten.
+  kw_no_delete: 'Der Kampf im Königreichskrieg folgt der Rotation: Er kann bearbeitet, aber nicht gelöscht werden.'
+  kw_saved: 'Kampf im Königreichskrieg gespeichert: Er wird für jede Woche im Königreichskrieg verwendet.'
+  session_invalid: Dein Anmelde- oder Kalenderlink ist abgelaufen. Melde dich erneut mit Discord an oder führe /calendar in Discord erneut aus.
+  not_leader: Nur R4 und R5 können die Events ihrer Allianz verwalten (und Stewards die serverweiten).
   required_fields: Titel, Datum und Game Time sind erforderlich.
-  date_format: Das Datum muss im Format YYYY-MM-DD angegeben werden.
-  time_format: Die Game Time muss im Format HH:MM (00:00 bis 23:59) angegeben werden.
-  time_step: Die Game Time muss in 5-Minuten-Schritten erfolgen (:00, :05, :10, :15, etc.).
-  role_id_needed: Für „Spezifische Rolle“ ist eine gültige 17-20-stellige Discord-Rollen-ID erforderlich.
-  role_not_in_server: Diese Rolle existiert auf dem Discord-Server, an den die Erinnerung gesendet wird, nicht (oder es ist eine Bot-Rolle). Wähle eine aus der Liste.
+  date_format: Das Datum muss im Format YYYY-MM-DD eingegeben werden.
+  time_format: Game Time muss im Format HH:MM (00:00 bis 23:59) eingegeben werden.
+  time_step: Game Time muss in 5-Minuten-Schritten angegeben werden (:00, :05, :10, :15, etc.).
+  role_id_needed: Zielspezifische Rolle erfordert eine gültige 17-20-stellige Discord-Rollen-ID.
+  role_not_in_server: Diese Rolle existiert nicht auf dem Discord-Server, an den diese Erinnerung geht (oder es ist eine Bot-Rolle). Wähle eine aus der Liste.
+  too_many: Dieser Kalender enthält bereits {max} Events. Lösche zuerst eines, das du nicht mehr benötigst.
   published: Operation "{title}" erfolgreich veröffentlicht.
   not_found: Event nicht gefunden oder bereits gelöscht.
   out_of_scope: 'Zugriff verweigert: Du kannst Events außerhalb deines zugewiesenen Bereichs nicht ändern oder löschen.'
@@ -269,6 +287,16 @@ reminders:
   card_soon: Startet in {minutes} Min.
   card_hour: Startet in 1 Stunde
   card_now: Startet jetzt
+bot_translate:
+  footer: Von {from} zu {to} übersetzt durch Claude · nur du kannst das sehen
+  same: Diese Nachricht ist bereits in {language}.
+  empty: "(nichts zurückgegeben)"
+  nothing: Diese Nachricht enthält keinen Text zum Übersetzen.
+  not_set_up: Die Übersetzung ist noch nicht eingerichtet. Ein Steward muss den Schlüssel hinzufügen.
+  resting: 'Die Übersetzung ruht bis nächsten Monat: Das Budget für diesen Monat ist aufgebraucht.'
+  too_many: Du hast heute bereits viel übersetzt. Versuche es morgen erneut.
+  too_long: Diese Nachricht ist zu lang, um sie hier zu übersetzen.
+  failed: Die Übersetzung hat dieses Mal nicht funktioniert. Versuche es gleich nochmal.
 bot_common:
   off_week: Off-Woche
   kw_week: Königreichskrieg-Woche {n}
@@ -357,30 +385,27 @@ bot_map:
   season_1: Saison 1
   season_2: Saison 2
 bot_lantern:
-  title: Halte die Laterne an · [{tag}]
-  status_ready: Bereit zum Schüren!
-  status_busy: 'Brennt: das nächste Schüren ist ab {when} möglich.'
-  status_out: Das Feuer ist aus! Jeder kann es wieder anzünden.
-  state_roaring: Lodernde Flamme
+  head: "**{state}** · {bar} {n}%"
+  level_lit: Level {level} · brennt {lit} · best {best}
+  level_cold: Level 1 beim Wiederanzünden · best {best}
+  last_cold: "**{name}** hat nachgelegt {when} · wird kalt {cold}"
+  drop_pct: "🎁 {n}% Fundchance"
+  title: Halte die Laterne am Brennen · [{tag}]
+  status_ready_now: 'Bereit: jetzt nachlegen!'
+  status_busy_wait: 'Brennt: bereit {when}'
+  updated: Aktualisiert
+  round_last: "🏮 Letzte Funkenrunde: {list}"
+  round_last_none: "🏮 Letzte Funkenrunde: keine Funken gefangen"
+  round_shiny_found: "🌟 {name} hat einen glänzenden Sticker in der Glut gefunden: **{sticker}** ({rarity})."
+  status_out_now: 'Aus: jeder kann sie wieder anzünden'
+  state_roaring: Rauschende Flamme
   state_steady: Stetige Flamme
   state_smoldering: Glimmende Glut
   state_cold: Kalte Asche
-  oil: 'Öl: {bar} {n}%'
-  level_line_shared: Leuchtfeuer-Level {level} · ein Schüren alle {every}, gemeinsam für alle
-  next_level: "{n} weitere Schürvorgänge bis Level {level}"
-  top_level: 'Maximal-Level: Jeder Schürvorgang zählt jetzt für den WLO-Rekord'
-  cold_at: Erlischt um {when}
-  cold_since: Erloschen um {when}. Der nächste Schürvorgang entzündet es wieder.
-  burning_since: Brennt seit {when}
-  last: Zuletzt geschürt von **{name}** um {when}
-  roaring_bonus: 'Lodernd: doppelte Shiny-Chance!'
-  drop_fell: "✨ Ein Aufkleber ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  drop_fell_shiny: "🌟 Ein **Shiny**-Aufkleber ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, darf ihn behalten."
-  footer: Schüre es ab und zu, damit es brennt. Aufkleber fallen aus der Glut.
-  btn_stoke: Schüren
-  btn_claim: Beanspruchen
-  btn_album: Mein Album
-  btn_page: Journal öffnen
+  cold_at: Wird kalt {when}
+  cold_since: Ist kalt seit {when}. Das nächste Nachlegen zündet sie wieder an.
+  drop_fell: "✨ Ein Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
+  drop_fell_shiny: "🌟 Ein **glänzender** Sticker ist aus der Glut gefallen: **{rarity}**! Wer ihn zuerst beansprucht, behält ihn."
   rarity_common: Gewöhnlich
   rarity_uncommon: Ungewöhnlich
   rarity_rare: Selten
@@ -390,70 +415,386 @@ bot_lantern:
   minutes_other: "{count} Minuten"
   hours_one: "{count} Stunde"
   hours_other: "{count} Stunden"
-  stoked: "🔥 Du hast das Leuchtfeuer geschürt: {fuel}% Öl (+{added}%). +{xp} XP."
-  relit: "🔥 Du hast das Leuchtfeuer entzündet: {fuel}% Öl. +{xp} XP."
-  beacon_up_shared: "🎉 Das Leuchtfeuer hat Level {level} erreicht: das nächste Schüren ist nach {every} möglich und es brennt länger."
-  you_dropped: "✨ Ein Aufkleber ist herausgefallen! Beanspruche ihn, bevor es jemand anderes tut."
-  next_stoke_shared: 'Das nächste Schüren ist ab {when} für jemand anderen möglich: Gib die Fackel weiter!'
-  wait_cooldown: "⏳ Das Leuchtfeuer wurde kürzlich geschürt. Das nächste Schüren ist ab {when} möglich."
-  wait_twice: "⏳ Du hast es zuletzt geschürt: das nächste Schüren muss jemand anderes übernehmen. Du kannst nach ihnen oder wenn es erlischt wieder schüren."
-  claimed_new: "{icon} Du hast **{name}** ({rarity}) beansprucht! Neu in deinem Album. +{xp} XP."
-  claimed_dupe: "{icon} Du hast **{name}** ({rarity}) erneut beansprucht: ein Duplikat. +{xp} XP."
-  shiny_word: ", Shiny"
-  too_late: 'Zu spät: **{name}** hat ihn um {when} beansprucht.'
-  nothing_to_claim: Es wartet gerade kein Aufkleber. Schüre das Leuchtfeuer und vielleicht fällt einer heraus.
+  gale_on: "🌬️ **Ein Sturm kommt auf!** Das Öl verbrennt dreimal so schnell, bis {need} Spieler die Flamme schützen ({have}/{need}). Er zieht vorbei {when}."
+  gale_btn: Flamme schützen ({have}/{need})
+  gale_calmed: "🛡️ Der Sturm wurde von {names} abgehalten."
+  gale_passed: "🌬️ Der Sturm ist abgezogen: niemand hat die Flamme rechtzeitig geschützt."
+  gale_already: "🛡️ Du schützt die Flamme bereits: andere müssen sich dir anschließen."
+  thief_on: "🦝 **Ein Öldieb!** Er stiehlt {n}% des Öls pro Minute und versteckt sich hinter einem der Fässer. Jeder Spieler darf eines durchsuchen. Er flieht {when}."
+  thief_caught: "🦝 **{name}** hat den Öldieb gefasst: {n}% des Öls sind zurückgekehrt."
+  thief_escaped: "🦝 Der Öldieb ist mit seiner Beute entkommen."
+  thief_miss: "🛢️ Nicht hinter Fass {n}. Andere können den Rest versuchen."
+  thief_already: "🛢️ Du hast bereits ein Fass durchsucht: andere müssen den Dieb finden."
+  thief_searched: "🛢️ Jemand hat dieses Fass bereits durchsucht. Versuche ein anderes."
+  event_over: 'Das ist vorbei: es gibt jetzt nichts zu tun.'
+  caravan_on: "🐪 **Eine Versorgungskarawane!** Sie verkauft ein Fass Öl (+{oil}%) für 🪙 {need}, gemeinsam bezahlt ({have}/{need} bis jetzt). Ein kalter Leuchtfeuer wird damit an der Stelle wieder angezündet, an der es stehen geblieben ist, und behält sein Level. Sie geht {when}; falls sie bis dahin nicht bezahlt wurde, erhalten alle ihre Münzen zurück."
+  caravan_btn: Mit {n} beisteuern ({have}/{need})
+  caravan_bought: "🐪 Das Fass der Karawane wurde hinzugefügt (+{oil}%), bezahlt von {names}."
+  caravan_left_xp: "🐪 Die Karawane ist unbezahlt abgereist: die Münzen wurden zurückgegeben, ebenso die XP für den Beitrag."
+  caravan_left_none: "🐪 Die Karawane ist weitergezogen: niemand hat ihr Fass gekauft."
+  damp_on: "🌧️ **Feuchtes Holz!** Ein Nachlegen fügt die Hälfte des Öls hinzu, bis {need} Spieler das Holz trocknen ({have}/{need}), oder jemand trockenes Anzündholz für 🪙 {cost} kauft. Es trocknet von selbst {when}."
+  damp_btn: Holz trocknen ({have}/{need})
+  kindling_btn: "Trockenes Anzündholz (🪙 {cost})"
+  damp_dried: "🪵 Das Holz wurde von {names} getrocknet."
+  damp_kindled: "🔥 **{name}** hat trockenes Anzündholz gekauft: das Holz ist trocken."
+  damp_passed: "🌧️ Das Holz ist schließlich von selbst getrocknet."
+  damp_already: "🪵 Du trocknest das Holz bereits: andere müssen dir helfen."
+  event_poor: "🪙 Das kostet {cost} Münzen, und du hast {coins}."
+  shiny_word: ", glänzend"
+  too_late: 'Zu spät: **{name}** hat ihn {when} beansprucht.'
+  nothing_to_claim: Es wartet gerade kein Sticker. Lege am Leuchtfeuer nach und vielleicht fällt einer heraus.
   your_level: 'Dein Level: **{level}** ({into}/{need} XP)'
   level_up: "⭐ Du hast Level {level} erreicht!"
   album_title: "{name}s Feldbuch · [{tag}] {set}"
   album_summary: |-
     Level **{level}** · {into}/{need} XP
-    Gesammelt **{have}/{total}** Aufkleber · **{shiny}** Shiny
+    Gesammelt **{have}/{total}** Sticker · **{shiny}** glänzend
   album_missing: "???"
-  album_empty: 'Noch keine Aufkleber: Schüre das Leuchtfeuer und beanspruche, was herausfällt.'
+  album_empty: 'Noch keine Sticker: lege am Leuchtfeuer nach und beanspruche, was herausfällt.'
   book_heading: "[{tag}] Feldbuch · {set}"
-  book_subheading: "{name} · {have}/{total} · {shiny} Shiny"
+  book_subheading: "{name} · {have}/{total} · {shiny} glänzend"
+  book_guests: "[{tag}] Gast-Sticker"
+  album_guests: "🤝 **Gäste von [{tag}]**"
+  book_afar: Gäste von fern
+  album_afar: "🌍 **Gäste von fern**"
+  book_extras: Kleinkram
+  book_heroes: Helden
+  book_achievements: Erfolge
+  achieve_level: Level {level}
+  achieve_need_relights: "{n} Wiederanzündungen"
+  achieve_need_stokes: "{n} Nachlegevorgänge"
+  achieve_need_kinds: "{n} Sticker"
+  achieve_need_shinies: "{n} glänzende"
+  achieve_need_shinyKinds: "{n} Arten glänzend"
+  achieve_need_given: "{n} gegeben"
+  album_extras: "🎲 **Kleinkram**"
+  album_heroes: "🦸 **Helden**"
+  album_achievements: "🏆 **Erfolge**"
+  album_achieve_locked: "🔒 Level {level}"
   book_spread: Seite {n} von {total}
   btn_book_prev: Zurück
   btn_book_next: Weiter
   btn_profile: Profil
   btn_album_short: Album
+  btn_share: Teilen
   profile_heading: "{name}s Laternenprofil · [{tag}]"
   profile_level: Level {level}
   profile_xp: "{into} / {need} XP"
-  profile_stokes: Schürvorgänge
-  profile_relights: Entzündungen
-  profile_stickers: Aufkleber
-  profile_shiny: Shiny
+  profile_stokes: Nachlegen
+  profile_relights: Wiederanzünden
+  profile_stickers: Sticker
+  profile_shiny: Glänzend
   profile_place: 'Rang #{place} von {of} in WLO nach XP'
-  profile_unplaced: Schüre das Leuchtfeuer, um im WLO-Ranking aufzutauchen
-  profile_title_kindling: Anzündholz
-  profile_title_ember_tender: Glutwärter
-  profile_title_torchbearer: Fackelträger
-  profile_title_flamekeeper: Flammenhüter
-  profile_title_beacon_warden: Leuchtfeuerwärter
-  profile_title_lantern_keeper: Laternenwärter
-  wlo_only: Halte die Laterne an wird auf dem WLO Discord-Server gespielt.
+  profile_unplaced: Lege am Leuchtfeuer nach, um dich im WLO-Ranking zu platzieren
+  wlo_only: Halte die Laterne am Brennen wird auf dem Discord-Server von WLO gespielt.
   not_ready: Die Laterne ist auf dieser Seite noch nicht eingerichtet.
-  failed: Beim Leuchtfeuer ist etwas schiefgelaufen. Versuche es in einem Moment erneut.
-  post_first_denied: 'Das Spiel wurde noch nicht gestartet: Ein R5 oder ein Steward startet es mit /lantern im entsprechenden Kanal.'
-  use_channel: 'Halte die Laterne an wird in {channel} gespielt: Benutze dort /lantern.'
+  failed: Etwas ist mit dem Leuchtfeuer schiefgelaufen. Versuche es in einem Moment erneut.
+  post_first_denied_fire: 'Das Spiel wurde noch nicht gestartet: ein R5 oder ein Steward startet es mit /fire im entsprechenden Kanal.'
+  use_channel_fire: 'Halte die Laterne am Brennen wird in {channel} gespielt: benutze es dort.'
+  stickers_bot: Bots sammeln keine Sticker.
+  someone: Jemand
+  stats_title: "🏆 {stat} · {range}"
+  stat_stickers: Meiste gefundene Sticker
+  stat_shiny: Meiste glänzende gefunden
+  stat_stokes: Meiste Nachlegevorgänge
+  stat_stolen: Meiste Sticker stibitzt
+  stat_stickers_about: Beanspruchte Sticker und glänzende Sticker aus Funkenrunden.
+  stat_shiny_about: Beanspruchte oder in Funkenrunden gefangene glänzende Sticker.
+  stat_stokes_about: Nachlegen und Wiederanzünden.
+  stat_stolen_about: Sticker beansprucht, wenn jemand anderes innerhalb der nächsten Minute auf Beanspruchen gedrückt hat.
+  range_day: Heute
+  range_week: Diese Woche
+  range_month: Diesen Monat
+  range_all: Gesamtzeit
+  stats_empty: Noch niemand.
+  stats_footer: Tage, Wochen (ab Montag) und Monate richten sich nach UTC.
   post_recent: 'Das Spiel wurde gerade gepostet: {link}'
-  posted: Die Spielnachricht befindet sich jetzt in diesem Kanal{pinned}. Jede ältere wurde entfernt.
-  posted_pinned: ", angepinnt"
+  posted_here: Die Nachricht des Spiels befindet sich jetzt in diesem Kanal. Jede ältere wurde entfernt.
   wipe_denied: Nur Stewards können das Spiel zurücksetzen.
-  wipe_ask_all: Halte die Laterne an für alle zurücksetzen? Das Leuchtfeuer geht zurück auf Level 1 und kalt, und das Level, die XP sowie die Aufkleber aller Spieler werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Spielnachricht bleibt, wo sie ist.
-  wipe_ask_beacon: Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Aufkleber. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_xp: Level und XP aller Spieler zurücksetzen? Jeder geht zurück auf Level 1. Ihre Aufkleber und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
-  wipe_ask_stickers: Aufkleber aller Spieler löschen? Jedes Album wird geleert. Ihre Level, XP und das Leuchtfeuer bleiben erhalten. Dies kann nicht rückgängig gemacht werden.
+  steward_tools_off: Die Steward-Tools des Spiels sind deaktiviert, während das Spiel getestet wird. Der Eigentümer der Seite kann sie in Vercel einschalten (LANTERN_STEWARD_TOOLS).
+  theme_denied: Nur Stewards können das Thema ändern.
+  round_title: "✨ Funken steigen vom Leuchtfeuer auf!"
+  round_help: Drücke den Knopf der Laternenfarbe, wenn ein Funke sie erreicht. Wer einen Funken zuerst fängt, behält ihn; wenn die Funken verglühen, siehst du, was du gefangen hast.
+  round_you_caught_coins: "✨ Die Funken sind verglüht. Du hast {n} gefangen (+{xp} XP, +{coins} 🪙)."
+  album_coins: "🪙 **{coins}** Münzen"
+  reroll_pick_spare: "🎲 **Eine Kopie neu auswürfeln**\nErtausche eine Kopie gegen einen anderen Sticker der **gleichen Seltenheit**, zufällig ausgewählt: es könnte einer sein, den du noch nicht hast, oder ein weiterer Duplikat. Du brauchst zwei von der gleichen Art zum Tauschen (zwei gewöhnliche oder zwei 🌟 glänzende), daher werden deine letzte gewöhnliche Kopie und deine letzte glänzende immer behalten. Eine 🌟 glänzende Kopie wird immer wieder als glänzende ausgewürfelt.\nKosten: {costs} 🪙. Du hast **{coins} 🪙**."
+  reroll_opt: "{rarity} · {cost} 🪙"
+  reroll_opt_shiny: "Glänzende Kopie · {rarity} · {cost} 🪙 · du erhältst eine glänzende"
+  reroll_placeholder: Wähle ein Duplikat zum Tauschen
+  reroll_poor: "Ein Neu-Auswürfeln kostet **{cost} 🪙**, und du hast **{coins} 🪙**. Lege am Leuchtfeuer nach und fange Funken, um mehr zu verdienen."
+  reroll_done: "🎲 Du hast einen **{old}** gegen **{name}** ({rarity}) getauscht! +{xp} XP · 🪙 {coins} verbleiben."
+  reroll_was_dupe: "(Du hattest diesen bereits: er zählt als Duplikat.)"
+  reroll_gone: Du hast keine Kopie von **{name}** mehr übrig.
+  btn_spares_alt: Kopien & alternative Kunst
+  alt_pick: "🎨 **Alternative Kunst**: ein anderes Bild eines Stickers, den du besitzt, für dein Album. Schalte es einmal mit {copies} Kopien und {coins} 🪙 frei (deine letzte gewöhnliche Kopie und deine letzte glänzende werden behalten), dann zeige das Bild, das dir gefällt."
+  alt_placeholder: Alternative Kunst
+  alt_opt_unlock: Schalte die alternative Kunst von {name} frei
+  alt_opt_hide: "{name}: zeige das Original"
+  alt_opt_show: "{name}: zeige die alternative Kunst"
+  alt_desc_unlock: "{copies} Kopien + {coins} 🪙 · zuerst ansehen"
+  alt_desc_hide: Dein Album zeigt jetzt die alternative Kunst
+  alt_desc_show: Dein Album zeigt jetzt das Original
+  alt_confirm: "🎨 Schalte die alternative Kunst von **{name}** für **{copies} Kopien** und **{coins} 🪙** frei? Dein Album zeigt sie sofort, und du kannst jederzeit zurückwechseln."
+  alt_need_copies: 'Du benötigst {copies} Kopien davon (du hast {have}): deine letzte gewöhnliche Kopie und deine letzte glänzende werden immer behalten.'
+  alt_need_coins: "Es kostet **{coins} 🪙**, und du hast **{have} 🪙**."
+  alt_not_yours: Du musst diesen Sticker zuerst besitzen.
+  btn_alt_unlock: Freischalten
+  alt_unlocked: "🎨 Die alternative Kunst von **{name}** gehört dir, und dein Album zeigt sie jetzt. Du hast **{coins} 🪙** übrig."
+  alt_already: Du hast die alternative Kunst von **{name}** bereits freigeschaltet.
+  alt_now_shown: "🎨 Dein Album zeigt jetzt die alternative Kunst von **{name}**."
+  alt_now_hidden: Dein Album zeigt jetzt das Originalbild von **{name}**.
+  spares_none: "Du hast keine Kopien zum Neu-Auswürfeln oder Verbrennen. Du benötigst zwei von der gleichen Stickerart der gleichen Sorte (zwei gewöhnliche oder zwei 🌟 glänzende): deine letzte gewöhnliche Kopie und deine letzte glänzende werden immer behalten."
+  spares_none_burn: "Du hast keine Kopien zum Verbrennen. Du benötigst zwei von der gleichen Stickerart der gleichen Sorte (zwei gewöhnliche oder zwei 🌟 glänzende): deine letzte gewöhnliche Kopie und deine letzte glänzende werden immer behalten."
+  burn_pick: "🔥 **Verbrenne eine Kopie** für Münzen (eine 🌟 glänzende Kopie gibt doppelt so viel): {values} 🪙."
+  burn_placeholder: Wähle eine Kopie zum Verbrennen
+  burn_opt: "{rarity} · verbrennt für {coins} 🪙"
+  burn_opt_shiny: "Glänzende Kopie · {rarity} · verbrennt für {coins} 🪙"
+  burn_confirm: "🔥 Verbrenne einen **{name}** ({rarity}) für **{coins} 🪙**? Er ist für immer weg."
+  btn_burn: Verbrennen
+  btn_back: Zurück
+  burn_done: "🔥 Du hast einen **{name}** für **{gained} 🪙** verbrannt. Du hast jetzt **{coins} 🪙**."
+  merge_pick: "⚗️ **Kopien verschmelzen** einer Seltenheit zu einem zufälligen Sticker der nächsthöheren Seltenheit: {need} gewöhnliche Kopien für einen gewöhnlichen Sticker oder {shiny} 🌟 glänzende Kopien für einen glänzenden. Deine letzte Kopie jeder Art wird behalten; Relikte verschmelzen nicht."
+  merge_placeholder: Wähle Kopien zum Verschmelzen
+  merge_opt: Verschmelze {need} {rarity} Kopien
+  merge_opt_shiny: Verschmelze {need} glänzende {rarity} Kopien
+  merge_opt_desc: Zu einem zufälligen {up} · du hast {have} Kopien
+  merge_opt_desc_shiny: Zu einem zufälligen glänzenden {up} · du hast {have} Kopien
+  merge_confirm: |-
+    ⚗️ Diese {need} Kopien vom Typ **{rarity}** zu einem zufälligen **{up}**-Sticker verschmelzen? Sie sind für immer weg.
+    {list}
+  merge_confirm_shiny: "🌟 Diese {need} glänzenden Kopien vom Typ **{rarity}** zu einem zufälligen glänzenden **{up}**-Sticker verschmelzen? Sie sind für immer weg.\n{list}"
+  btn_merge: Verschmelzen
+  merge_done: "⚗️ Du hast {need} {rarity}-Kopien zu **{sticker}** ({up}) verschmolzen, neu in deinem Album! +{xp} XP"
+  merge_done_dupe: "⚗️ Du hast {need} {rarity}-Kopien zu **{sticker}** ({up}) verschmolzen, ein Duplikat. +{xp} XP"
+  merge_done_shiny: "🌟 Du hast {need} glänzende {rarity}-Kopien zu einem glänzenden **{sticker}** ({up}) verschmolzen, neu in deinem Album! +{xp} XP"
+  merge_done_shiny_dupe: "🌟 Du hast {need} glänzende {rarity}-Kopien zu einem glänzenden **{sticker}** ({up}) verschmolzen, eine Kopie, die du bereits hattest. +{xp} XP"
+  merge_gone: 'Diese Kopien sind nicht mehr vorhanden: nichts wurde verschmolzen.'
+  announce_burning: "🔥 **{name}** verbrennt eine Kopie von **{sticker}**..."
+  announce_burning_more: "-# {count} Sticker bisher, {coins} 🪙"
+  announce_burned: "🔥 **{name}** hat eine Kopie von **{sticker}** für **{coins} 🪙** verbrannt."
+  announce_burned_many: "🔥 **{name}** hat {count} Sticker für **{coins} 🪙** verbrannt: {list}."
+  announce_more: und {count} weitere
+  announce_merging: "⚗️ **{name}** verschmilzt {need} {rarity}-Sticker..."
+  announce_merging_shiny: "🌟 **{name}** verschmilzt {need} glänzende {rarity}-Sticker..."
+  announce_merged: "⚗️ **{name}** hat {need} {rarity}-Sticker ({list}) zu **{sticker}** ({up}) verschmolzen."
+  announce_merged_shiny: "🌟 **{name}** hat {need} glänzende {rarity}-Sticker ({list}) zu einem glänzenden **{sticker}** ({up}) verschmolzen."
+  hearth_bellows: Blasebalg
+  hearth_reserve: Ölreserve
+  hearth_lucky: Glückliche Glut
+  boost_applied: "⚡ XP ×{mult} durch deinen Booster, bis {when}"
+  btn_shop: Shop
+  shop_you: "Du hast **{coins} 🪙** · der Feuerstelle gegeben: {given} 🪙"
+  shop_title_hearth: "🔥 Die Feuerstelle"
+  shop_hearth_help: 'Die Münzen aller Spieler bauen die Upgrades des Leuchtfeuers: gib etwas, und die ganze Allianz profitiert.'
+  shop_upgrade_line: "{emoji} **{name}** · Level {level}/{max}"
+  shop_effect_bellows: 'Jedes Nachlegen hat eine {n}% Chance auf ein Aufflackern: doppeltes Öl.'
+  shop_effect_reserve: Das Öl verbrennt {n}% langsamer.
+  shop_effect_lucky: Ein fallender Sticker hat eine {n}% höhere Chance, glänzend zu sein.
+  shop_not_built: " (ab Level 1)"
+  shop_next: "{bar} {into}/{need} 🪙 bis zum nächsten Level"
+  shop_maxed: Auf dem höchsten Level.
+  shop_title_market: "🏮 Der Glutmarkt"
+  shop_market_help2: Ein Booster multipliziert die XP, die du durch Nachlegen, Wiederanzünden und Sticker erhältst. Einer zur gleichen Zeit.
+  booster_kindle: Anzünden
+  booster_blaze: Lohe
+  booster_longburn: Langbrennen
+  shop_booster_line: "{emoji} **{name}** · XP ×{mult} für {time} · {cost} 🪙"
+  shop_boost_on: "**Dein Booster:** XP ×{mult} bis {when}."
+  shop_give_placeholder: Münzen der Feuerstelle geben...
+  shop_give_opt: "Gib {n} 🪙 an {name}"
+  shop_buy_placeholder: Einen Booster kaufen...
+  shop_buy_opt: "{name}: XP ×{mult} für {time}"
+  shop_gave: "🔥 Du hast **{n} 🪙** an {emoji} **{name}** gegeben. Danke!"
+  shop_level_up: "🎉 {emoji} **{name}** hat Level {level} erreicht!"
+  shop_maxed_now: "{emoji} **{name}** ist bereits auf dem höchsten Level."
+  shop_poor_give: Du hast keine Münzen zum Geben. Lege am Leuchtfeuer nach und fange Funken, um welche zu verdienen.
+  shop_bought: "{emoji} **{name}** ist aktiv: XP ×{mult} bis {when}. 🪙 {coins} übrig."
+  shop_active: Dein Booster brennt noch (XP ×{mult} bis {when}). Kaufe einen neuen, wenn dieser endet.
+  shop_poor_buy: "{name} kostet **{cost} 🪙**, und du hast **{coins} 🪙**."
+  title_ash_sifter: Aschesieber
+  title_incendiary: Brandstifter
+  title_pyromaniac: Pyromane
+  title_master_of_hearth: Meister der Feuerstelle
+  title_pyre_keeper: Scheiterhaufenwächter
+  title_sovereign_eternal_fire: Souverän des ewigen Feuers
+  title_fire_breather: Feuerspucker
+  title_arsonist: Brandstifter
+  title_ember_collector: Glutsammler
+  title_apex_inferno: Apex des Infernos
+  title_curator_cinders: Kurator der Asche
+  title_paragon_flames: Paragon der tausend Flammen
+  title_kindle_kin: Anzünd-Verwandter
+  title_stoker: Heizer
+  title_firebug: Feuerteufel
+  title_child_of_flame: Kind der Flamme
+  title_living_ember: Lebendige Glut
+  title_spark_born: Funkengeboren
+  title_sun_blooded: Sonnenblütig
+  title_warmth_spreader: Wärmeverbreiter
+  title_coal_keeper: Kohlehüter
+  title_scion_of_blaze: Spross der Lohe
+  title_keeper_of_flame: Hüter der Flamme
+  title_blaze_brotherhood: Bruderschaft der Lohe
+  title_unburned: Unverbrannt
+  title_flame_walker: Flammenwandler
+  title_cinder_coddler: Glutpfleger
+  title_undying_blaze: Unvergängliche Lohe
+  title_cozy_keeper: Gemütlicher Hüter
+  title_tinder_touch: Zündler
+  title_hearth_hearted: Herzlich-Feurig
+  shop_title_titles: "🏷️ Titel"
+  shop_titles_help: Dein Titel erscheint unter deinem Namen auf deiner Profilkarte und daneben in den Bestenlisten. Level und Spielweise schalten welche frei; die restlichen sind für Münzen und gehören dir für immer.
+  shop_titles_worn: "**Du trägst:** {title}"
+  shop_titles_level: "**Von deinem Level**"
+  shop_titles_earned: "**Durch Spielen verdient**"
+  shop_titles_bought: "**Für Münzen**"
+  shop_title_level_line: "{mark} {name} · Level {from}"
+  shop_title_earned_line: "{mark} {name} · {have}/{need} {what}"
+  shop_title_bought_line: "{mark} {name} · {cost} 🪙"
+  shop_title_stat_relights: Wiederanzündungen
+  shop_title_stat_stokes: Nachlegen
+  shop_title_stat_kinds: verschiedene Sticker
+  shop_title_stat_shinies: glänzende Sticker
+  shop_title_stat_shinyKinds: Sticker mit Glanz
+  shop_title_stat_given: "🪙 der Feuerstelle gegeben"
+  shop_title_placeholder: Wähle einen Titel zum Tragen...
+  shop_title_wear_opt: Trage {name}
+  shop_title_buy_opt: Kaufe und trage {name}
+  shop_title_level_opt: Der Titel deines Levels ({name})
+  shop_title_now: "🏷️ Du trägst jetzt **{name}**."
+  shop_title_bought_now: "🏷️ **{name}** gehört dir, und du trägst ihn jetzt. 🪙 {coins} übrig."
+  shop_title_poor: "{name} kostet **{cost} 🪙**, und du hast **{coins} 🪙**."
+  shop_title_locked: Du hast **{name}** noch nicht verdient.
+  shop_title_trader_line: "✅ {name} · vom wandernden Händler"
+  shop_title_trader: "🧳 Der wandernde Händler"
+  trader_help: Jeden Montag neue Waren (UTC); dieser Aufenthalt gilt bis {when}.
+  trader_title: "**Titel der Woche:** {name} · {cost} 🪙 (wird nur diese Woche verkauft; kommt selten wieder)"
+  trader_title_owned: "**Titel der Woche:** {name} · ✅ gehört dir"
+  trader_goal: "**Ziel der Allianz:** Münzen zusammenlegen. Bei {need} 🪙 steigt die Fundchance für alle um {pct}% für {hours} Stunden."
+  trader_goal_bar: "{bar} {given}/{need} 🪙"
+  trader_goal_done: "✅ Das Ziel dieser Woche ist erreicht. Ein neues beginnt am Montag."
+  trader_give: Gib {n}
+  trader_buy: "{name} · {cost}"
+  trader_owned_btn: "{name}: gehört dir"
+  trader_gave: "🧳 Du hast **{n} 🪙** zum Ziel der Allianz gegeben. Danke!"
+  trader_reached: "🎉 Das Ziel ist erreicht! Die Fundchance für alle ist bis {when} um {pct}% höher."
+  favour_on: "🎁 Die Gunst des Händlers: Fundchance +{pct}% bis {when}."
+  flame_gold: Gold
+  flame_red: Rot
+  flame_blue: Blau
+  flame_green: Grün
+  flame_violet: Violett
+  flame_pink: Pink
+  flame_teal: Türkis
+  flame_copper: Kupfer
+  flame_ice: Eis
+  flame_white: Weiß
+  flame_black: Schwarz
+  shop_title_flames: "🔥 Flammenfarben"
+  shop_flames_help: 'Lege in deiner eigenen Farbe nach: das Leuchtfeuer brennt darin, im Bild des Spiels und auf der Webseite, bis jemand anderes nachlegt. Gekaufte Farben gehören dir für immer.'
+  shop_flames_worn: "**Du legst nach in:** {emoji} {name}"
+  shop_flame_gold_line: "✅ 🧡 Gold · das eigene des Leuchtfeuers"
+  shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
+  shop_flame_wear_opt: Lege nach in {name}
+  shop_flame_buy_opt: Kaufe {name} und lege darin nach
+  shop_flame_now: "{emoji} Dein Nachlegen brennt nun **{name}**."
+  shop_flames_worn_dark: "**Du legst nach in:** {emoji} {name}, mit 🖤 Schwarz darüber"
+  shop_flame_dark_line: "{mark} 🖤 Schwarz · {cost} 🪙 · brennt über der Farbe, in der du nachlegst"
+  shop_dark_on_opt: Brenne Schwarz über deiner Farbe
+  shop_dark_off_opt: Höre auf, Schwarz zu brennen
+  shop_dark_buy_opt: Kaufe Schwarz und brenne es über deiner Farbe
+  shop_dark_on: "🖤 Dein Nachlegen brennt nun **Schwarz** über deiner Farbe."
+  shop_dark_off: "🖤 Dein Nachlegen brennt nicht mehr Schwarz."
+  shop_dark_bought: "🖤 **Schwarz** gehört dir: dein Nachlegen brennt es nun über deiner Farbe. 🪙 {coins} übrig."
+  shop_flame_bought_now: "{emoji} **{name}** gehört dir: dein Nachlegen brennt nun darin. 🪙 {coins} übrig."
+  look_frame_fire: Ring des Feuers
+  look_cover_fire: Brennendes Buch
+  look_frame_none: Einfacher Rahmen
+  look_cover_none: Einfaches Buch
+  shop_title_looks: "🖼️ Rahmen und Umschläge"
+  shop_looks_help: Ein Rahmen um dein Bild auf deiner Profilkarte und ein Umschlag für dein Album. Andere sehen diese auch. Gekaufte Stücke gehören dir für immer.
+  shop_looks_worn: "**Du zeigst:** {frame} · {cover}"
+  shop_look_wear_opt: Zeige {name}
+  shop_look_buy_opt: Kaufe {name} und zeige es
+  shop_look_now: "{emoji} Du zeigst jetzt **{name}**."
+  shop_ach_shiny_head: "🏆 **Glänzende Erfolge**: ein animierter Look für einen Erfolg, den du hältst, gehört dir für immer."
+  shop_ach_shiny_line: "{mark} 🌟 {name} · {cost} 🪙"
+  shop_ach_shiny_locked: "🔒 🌟 {name} · {cost} 🪙 (erringe zuerst den Erfolg)"
+  shop_ach_shiny_opt: Mache {name} glänzend
+  shop_ach_shiny_bought: "🌟 **{name}** ist jetzt glänzend, in den Erfolgen deines Albums. 🪙 {coins} übrig."
+  shop_look_bought_now: "{emoji} **{name}** gehört dir und wird jetzt angezeigt. 🪙 {coins} übrig."
+  shop_style_placeholder: Wähle eine Flamme, einen Rahmen oder Umschlag...
+  round_you_none: "✨ Die Funken sind verglüht. Du hast diesmal keinen gefangen."
+  round_you_shiny: "🌟 Du hast einen glänzenden Sticker in der Glut gefunden: **{sticker}** ({rarity}, +{xp} XP)!"
+  round_you_sticker: "🎁 Du hast einen Sticker gefunden, während die Funken verglühten: **{sticker}** ({rarity}), neu in deinem Album! +{xp} XP"
+  round_you_sticker_dupe: "🎁 Du hast einen Sticker gefunden, während die Funken verglühten: **{sticker}** ({rarity}), ein Duplikat. +{xp} XP"
+  round_started: Eine Funkenrunde beginnt in der Nachricht des Spiels.
+  round_busy: Eine Funkenrunde läuft bereits.
+  round_no_post: 'Poste zuerst das Spiel: die Runde läuft in dessen Nachricht.'
+  round_denied: Nur Stewards können eine Funkenrunde starten.
+  n_in: in {d}
+  n_ago: vor {d}
+  n_soon: in einem Moment
+  n_just_now: gerade eben
+  n_stoked: "🔥 Nachgelegt: {fuel}% Öl (+{added}%) · +{xp} XP · 🪙 +{coins} ({total})"
+  n_relit: "🔥 Wieder angezündet: {fuel}% Öl · +{xp} XP · 🪙 +{coins} ({total})"
+  n_stoked_quiet: "🔥 Nachgelegt: {fuel}% Öl (+{added}%) · keine Belohnungen: deine kommen wieder {when}"
+  n_relit_quiet: "🔥 Wieder angezündet: {fuel}% Öl · keine Belohnungen: deine kommen wieder {when}"
+  n_flared: "🪶 Der Blasebalg hat das Öl verdoppelt."
+  n_damp: "🌧️ Feuchtes Holz: halbes Öl."
+  n_boost: "⚡ XP ×{mult} · endet {when}"
+  n_beacon_up: "🎉 Leuchtfeuer Level {level}: Glanz-Chance {pct}%"
+  n_dropped: "✨ Ein Sticker ist herausgefallen: beanspruche ihn, bevor es jemand anderes tut!"
+  n_daily_new: "🎁 Täglicher Bonus, dein erstes Nachlegen heute: **{name}** ({rarity}), neu in deinem Album! +{xp} XP"
+  n_daily_dupe: "🎁 Täglicher Bonus, dein erstes Nachlegen heute: **{name}** ({rarity}), ein Duplikat. +{xp} XP"
+  n_level: "⭐ Level {level} · {into}/{need} XP"
+  n_level_up: "⭐ Level aufgestiegen! Level {level} · {into}/{need} XP"
+  n_achievement: "🏆 Neuer Erfolg: **{name}**, in den Erfolgen deines Albums"
+  n_next: "⏳ Nächstes Nachlegen {when} (von jemand anderem)"
+  n_next_rewards: "⏳ Nächstes Nachlegen {when} (von jemand anderem) · deine Belohnungen wieder {again}"
+  n_wait_twice: "⏳ Du hast zuletzt nachgelegt: jemand anderes ist dran."
+  n_wait: "⏳ Das nächste Nachlegen öffnet {when}."
+  n_claimed_new: "{icon} **{name}** ({rarity}): neu in deinem Album! +{xp} XP"
+  n_claimed_dupe: "{icon} **{name}** ({rarity}): ein Duplikat. +{xp} XP"
+  n_gale_shield: "🛡️ Du schützt die Flamme ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
+  n_gale_calmed: "🛡️ Du schützt die Flamme: der Sturm wird abgehalten! · +{xp} XP · 🪙 +{coins}"
+  n_thief_caught: "🦝 Du hast den Dieb gefunden: {n}% Öl zurück! · +{xp} XP · 🪙 +{coins}"
+  n_dry: "🪵 Du hilfst beim Trocknen ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
+  n_dried: "🪵 Du hilfst beim Trocknen: es ist trocken! · +{xp} XP · 🪙 +{coins}"
+  n_kindling: "🔥 Trockenes Anzündholz gekauft (🪙 {cost}): das Holz ist trocken! · +{xp} XP · 🪙 {total} verbleiben"
+  n_chip: "🪙 Du steuerst {n} bei ({have}/{need}) · +{xp} XP · 🪙 {total} verbleiben"
+  n_caravan_bought: "🐪 Du steuerst {n} bei: das Fass ist bezahlt, Öl bei {fuel}%! · +{xp} XP · 🪙 {total} verbleiben"
+  n_caravan_relit: "🐪 Du steuerst {n} bei: das Leuchtfeuer wurde bei {fuel}% wieder angezündet, Level {level}! · +{xp} XP · 🪙 {total} verbleiben"
+  n_gift_new: "🎁 Du hast einen Sticker gefunden: **{sticker}** ({rarity}), neu in deinem Album! +{xp} XP"
+  n_gift_dupe: "🎁 Du hast einen Sticker gefunden: **{sticker}** ({rarity}), ein Duplikat. +{xp} XP"
+  event_gift: "🎁 {name} hat einen Sticker gefunden: **{sticker}** ({rarity})."
+  event_denied: Nur Stewards können ein Event starten oder beenden.
+  event_started: 'Das Event hat begonnen: es steht in der Nachricht des Spiels und auf der Seite.'
+  event_ended: Das Event ist vorbei. Wenn es eine Karawane war, gehen ihre Münzen bei der nächsten Prüfung zurück (innerhalb von 5 Minuten).
+  event_busy: 'Ein Event läuft bereits: beende es zuerst.'
+  event_cold: 'Das Leuchtfeuer ist kalt: nur eine Versorgungskarawane kommt zu einem kalten Leuchtfeuer.'
+  event_none: Kein Event läuft.
+  theme_now: Das Thema der Laterne ist **{theme}**.
+  theme_set: 'Thema gesetzt: **{theme}**. Die Nachricht des Spiels ändert sich in einem Moment.'
+  theme_auto_note: 'Automatisch: Weihnachten und Neujahr folgen den Datumsdaten der Seite, Klassisch den Rest des Jahres.'
+  theme_fixed_note: 'Vom Steward gewählt: es bleibt, bis jemand ein anderes Thema wählt oder Automatisch.'
+  theme_auto: Automatisch
+  theme_classic: Klassisch
+  theme_christmas: Weihnachten
+  theme_newyear: Neujahr
+  wipe_ask_all: Halte die Laterne am Brennen für jeden zurücksetzen? Das Leuchtfeuer geht zurück auf Level 1 und kalt, und das Level, die XP und die Sticker jedes Spielers werden gelöscht. Dies kann nicht rückgängig gemacht werden. Die Nachricht des Spiels bleibt, wo sie ist.
+  wipe_ask_beacon: Das Leuchtfeuer zurücksetzen? Es geht zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Sticker. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_xp: Das Level und die XP jedes Spielers zurücksetzen? Jeder geht zurück auf Level 1. Ihre Sticker und das Leuchtfeuer bleiben. Dies kann nicht rückgängig gemacht werden.
+  wipe_ask_stickers: Die Sticker jedes Spielers löschen? Jedes Album wird geleert. Ihre Level und XP sowie das Leuchtfeuer bleiben. Dies kann nicht rückgängig gemacht werden.
   btn_wipe: Alles zurücksetzen
   btn_wipe_beacon: Leuchtfeuer zurücksetzen
   btn_wipe_xp: Level und XP zurücksetzen
-  btn_wipe_stickers: Aufkleber löschen
-  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden gelöscht und das Leuchtfeuer beginnt wieder kalt.
-  wiped_beacon: 'Das Leuchtfeuer wurde zurückgesetzt: Zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Aufkleber.'
-  wiped_xp: Level und XP von {players} Spielern zurückgesetzt. Ihre Aufkleber und das Leuchtfeuer bleiben erhalten.
-  wiped_stickers: Aufkleber von {players} Spielern gelöscht. Ihre Level, XP und das Leuchtfeuer bleiben erhalten.
-  post_failed: Der Bot konnte hier nichts posten. Er benötigt Berechtigungen für Kanal ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (sowie Nachrichten verwalten zum Anpinnen).
+  btn_wipe_stickers: Sticker zurücksetzen
+  wiped: Zurückgesetzt. Die Alben von {players} Spielern wurden geleert, und das Leuchtfeuer startet erneut von kalt.
+  wiped_beacon: 'Das Leuchtfeuer wurde zurückgesetzt: zurück auf Level 1 und kalt. Spieler behalten ihre Level, XP und Sticker.'
+  wiped_xp: Level und XP von {players} Spielern zurückgesetzt. Ihre Sticker und das Leuchtfeuer bleiben.
+  wiped_stickers: Sticker von {players} Spielern gelöscht. Ihre Level und XP sowie das Leuchtfeuer bleiben.
+  post_failed: Der Bot konnte hier nicht posten. Er benötigt Kanal ansehen, Nachrichten senden, Links einbetten und Nachrichtenverlauf lesen (und Nachrichten verwalten, um sie anzupinnen).
 bot_caravan:
   server_only: "⚠️ Verwende /caravan innerhalb deines Allianz-Discord-Servers oder des NAP-Servers."
   alliance_stewards_only: "⛔ Nur Stewards können eine Allianz auswählen. Führe /caravan ohne Angabe für deine eigene aus."
@@ -597,61 +938,75 @@ bot_register:
   open_portal: Registrierungsportal öffnen
   busy: "⚠️ Dienst ausgelastet: {reason}. Bitte versuche es in wenigen Momenten erneut."
 bot_commands:
+  translate: Übersetzen
   calendar: Capitol und heutige Events anzeigen
   calendar_view: 'Was soll angezeigt werden (leer: Capitol-Karte)'
   calendar_view_capitol: "👑 Capitol: Inhaber, täglicher Reset und was als Nächstes kommt"
-  calendar_view_alliance: "🛡️ Allianz: Die Events deiner Allianz heute"
-  calendar_view_kingdom: "🏰 Königreich: Serverweite Events heute"
+  calendar_view_alliance: "🛡️ Allianz: Events deiner Allianz am heutigen Tag"
+  calendar_view_kingdom: "🏰 Königreich: Serverweite Events am heutigen Tag"
   calendar_view_garrison: "⚔️ Garnison: Reihenfolge und Zeiten des Capitol-Events"
   calendar_share: 'Wer sieht die Antwort (leer: nur du)'
   calendar_share_private: "🔒 Nur ich"
   calendar_share_public: "📢 Jeder in diesem Kanal"
-  nominate: Portal-Link für die Einreichung wöchentlicher Truhen-Nominierungen anfordern
-  nominate_authenticated: Authentifizierten Portal-Link für die Einreichung wöchentlicher Truhen-Nominierungen anfordern
-  nominate_show: Leer lassen für den Nominierungs-Link
-  nominate_show_link: "🔗 Nominierungs-Link abrufen"
+  nominate: Portallink für die Nominierungen der wöchentlichen Truhen anfordern
+  nominate_authenticated: Authentifizierten Portallink für die Nominierungen der wöchentlichen Truhen anfordern
+  nominate_show: Für den Nominierungslink leer lassen
+  nominate_show_link: "🔗 Nominierungslink abrufen"
   nominate_show_list: "📋 Aktuelle Liste anzeigen"
   nominate_alliance: 'Stewards: Für eine andere Allianz handeln (Testlink, wenn Belohnungen geschlossen sind)'
-  caravan: 'Der Karawanen-Rotor deiner Allianz: ansehen oder (als Führung) einen Spieler auswählen'
-  caravan_action: Leer lassen, um den Rotor zu sehen
+  caravan: 'Karawanen-Rotor deiner Allianz: ansehen oder Spieler auswählen (Anführer)'
+  caravan_action: Leer lassen, um den Rotor anzusehen
   caravan_show: "👀 Rotor anzeigen"
   caravan_pick: "✅ Spieler auswählen"
   caravan_unpick: "↩️ Auswahl rückgängig machen"
-  caravan_player: Der Spielname des Spielers (zum Auswählen oder Rückgängigmachen)
+  caravan_player: Der In-Game-Name des Spielers (zum Auswählen oder Rückgängigmachen)
   caravan_alliance: 'Stewards: Tag einer anderen Allianz'
-  rewards: 'Die Belohnungen dieser Woche: Status und Ergebnis des Königreichskrieges (Stewards)'
-  rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche zu sehen
-  rewards_won: 'Königreichskrieg-Ergebnis: Gewonnen (Steward)'
-  rewards_lost: 'Königreichskrieg-Ergebnis: Verloren (Steward)'
+  rewards: 'Die Belohnungen dieser Woche: Status und das Ergebnis vom Königreichskrieg (Stewards)'
+  rewards_action: Leer lassen, um den Belohnungsstatus dieser Woche anzusehen
+  rewards_won: 'Königreichskrieg erfassen: Gewonnen (Steward)'
+  rewards_lost: 'Königreichskrieg erfassen: Verloren (Steward)'
   rewards_reset: Nominierungen dieser Woche löschen (Steward)
-  rewards_reset_overrides: Capitol-Overrides und Käufe zurücksetzen (Steward)
-  rank: NAP-Rankings der Allianz ansehen oder verwalten
-  rank_set: NAP-Rang einer Allianz aktualisieren (nur Administratoren)
+  rewards_reset_overrides: Capitol-Overrides und Buyouts zurücksetzen (Steward)
+  rank: NAP-Ranglisten der Allianz ansehen oder verwalten
+  rank_set: NAP-Rang einer Allianz aktualisieren (nur für Admins)
   rank_tag: Allianz-Tag (z. B. ABC)
   rank_position: Neue Rangposition (z. B. 1 bis 10)
-  rank_list: Aktuelle NAP-Rankings und Platzierungen anzeigen
-  sb: Überlebenskampf-Zeitplan anzeigen
+  rank_list: Aktuelle NAP-Ranglisten und Platzierungen anzeigen
+  sb: Zeitplan für den Überlebenskampf anzeigen
   sb_long: Zeitplan für das Wettrüsten im Überlebenskampf und aktive Events anzeigen
   sb_day: Tag des Zyklus (1-7)
   rules: Server- und Königreichs-NAP-Regeln anzeigen
   rules_rule: Spezifische Regelnummer zum Ansehen
   map: Live-Gebietskarte ansehen
   map_long: Live-Gebietskarte von Last Asylum ansehen
-  menu: LA-S78-Portal hier im Discord öffnen
-  lantern: 'Halte die Laterne an: WLO-Leuchtfeuer schüren und Aufkleber sammeln'
+  menu: LA-S78-Portal hier in Discord öffnen
+  lantern: 'Das Feuer am Brennen halten: WLO-Feuer anzünden und Sticker sammeln'
   lantern_action_post: Leer lassen, um das Spiel in diesem Kanal zu posten
   lantern_album: "📖 Mein Album"
   lantern_profile: "👤 Mein Profil"
-  lantern_wipe_beacon: "🧹 Leuchtfeuer zurücksetzen: Zurück auf Level 1 (Stewards)"
-  lantern_wipe_xp: "🧹 Alle Level und XP zurücksetzen (Stewards)"
-  lantern_wipe_stickers: "🧹 Alle Aufkleber löschen (Stewards)"
-  lantern_wipe: "🧹 Spiel zurücksetzen und neu starten (Stewards)"
-  devupdate: Live-Daten in die Test-Site kopieren (nur Stewards; nur du siehst die Antwort)
-  registerbot: Allianz-Server registrieren oder Slash-Commands synchronisieren
-  registerbot_action: Aktion ausführen (leer lassen, um Registrierungs-Portal-Link zu erhalten)
-  registerbot_sync: Alle registrierten Server synchronisieren (nur Admin)
-  suggest: Regelvorschlag einreichen, Allianz-Problem melden oder Ticket-Status prüfen
-  suggest_type: Ticket-Kategorie auswählen oder aktive Einreichungen prüfen
-  suggest_nap: "👑 Vorschlag für Königreich / NAP (Serverweite Regel oder Event-Idee)"
-  suggest_alliance: "🛡️ Internes Allianz-Problem (wird vertraulich von deinem R4/R5 behandelt)"
-  suggest_status: "📋 Meinen Ticket-Status ansehen (Aktiv & kürzliche Historie)"
+  lantern_shop: "🛒 Der Shop"
+  lantern_theme: "🎨 Design ändern (Stewards)"
+  lantern_wipe_beacon: "🧹 Feuer löschen: Zurück auf Stufe 1 (Stewards)"
+  lantern_wipe_xp: "🧹 Alle Level und EP löschen (Stewards)"
+  lantern_wipe_stickers: "🧹 Alle Sticker löschen (Stewards)"
+  lantern_wipe: "🧹 Spiel löschen und neu starten (Stewards)"
+  lantern_sparks: "✨ Jetzt eine Funkenrunde starten (Stewards)"
+  lantern_event_gale: "🌬️ Jetzt einen Sturm starten (Stewards)"
+  lantern_event_thief: "🦝 Jetzt einen Öldieb schicken (Stewards)"
+  lantern_event_caravan: "🐪 Jetzt eine Versorgungskarawane bringen (Stewards)"
+  lantern_event_damp: "🌧️ Jetzt das Holz feucht machen (Stewards)"
+  lantern_event_end: "⏹️ Laufendes Event jetzt beenden (Stewards)"
+  stickers: Sticker-Album aus 'Das Feuer am Brennen halten' ansehen
+  stickers_user: Wessen Album (deines, wenn leer gelassen)
+  stickers_hidden: Nur du siehst es (an, es sei denn, du schaltest es aus)
+  fire_stats: Bestenlisten von 'Das Feuer am Brennen halten'
+  fire_stats_hidden: Nur du siehst es (aus, es sei denn, du schaltest es an)
+  devupdate: Live-Daten in die Daten der Testseite kopieren (nur für Stewards; nur du siehst die Antwort)
+  registerbot: Allianz-Server registrieren oder Slash-Befehle synchronisieren
+  registerbot_action: Auszuführende Aktion (leer lassen, um einen Registrierungs-Portallink zu erhalten)
+  registerbot_sync: Alle registrierten Server synchronisieren (nur für Admins)
+  suggest: Regelvorschlag einreichen, Allianzproblem melden oder Ticketstatus prüfen
+  suggest_type: Ticketkategorie auswählen oder aktive Einreichungen prüfen
+  suggest_nap: "👑 Königreich- / NAP-Vorschlag (serverweite Regel oder Event-Idee)"
+  suggest_alliance: "🛡️ Internes Allianzproblem (wird privat von deinen R4/R5s bearbeitet)"
+  suggest_status: "📋 Meinen Ticketstatus anzeigen (aktiv & kürzlicher Verlauf)"

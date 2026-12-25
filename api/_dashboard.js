@@ -11,8 +11,8 @@ import { chestCounts } from './_nomination_assign.js';
 import { describeRewardPeriod } from './_reward_period.js';
 import { sourceRequest, MAX_TABS } from './_google_source.js';
 import { say } from './_messages.js';
-import { findTag, tagSlug } from './_alliances.js';
-import { dashboardsById } from './_dashboard_ids.js';
+import { findTag } from './_alliances.js';
+import { dashboardsById, tagFile } from './_dashboard_ids.js';
 import { LABEL_KINDS } from './_chart_labels.js';
 
 /** Most bytes one alliance's dashboard file may hold (thousands of table rows). */
@@ -32,12 +32,13 @@ export function findAllianceKey(alliances = {}, tag) {
  * after the alliance's ID instead (`gist` tells which).
  */
 export function dashboardFile(tag, alliances = {}, gist = null) {
+  const key = alliances?.[tag] ? tag : findAllianceKey(alliances, tag);
   if (gist && dashboardsById(gist)) {
-    const key = alliances?.[tag] ? tag : findAllianceKey(alliances, tag);
     const id = key ? alliances[key]?.id : null;
     if (id) return `dashboard-${id}.json`;
   }
-  return `dashboard-${tagSlug(tag, Object.keys(alliances || {}))}.json`;
+  // (two alliances whose tags come to one name don't share the file: tagFile)
+  return tagFile(key || tag, alliances, gist);
 }
 
 /**
@@ -103,8 +104,44 @@ export function readDashboard(gistFileJson, tag) {
 /** The caravan sync key as the page sees it: no hash. */
 export const publicKeyRecord = (k) => ({ at: k.at, by: k.by, end: k.end });
 
+/**
+ * A chart as a member gets it: without where its numbers come from. The sheet's or Doc's
+ * link opens the whole file to anyone who has it (review, 2026-12-23: a members' chart of one
+ * range gave every member the officers' sheet), so members get only its kind (the page says
+ * "Google Sheet · synced …") and not who last edited the chart.
+ */
+const memberWidget = ({ source, updatedBy: _by, ...w }) => ({
+  ...w,
+  ...(w.type !== 'table' && w.data ? { data: drawnData(w) } : {}),
+  ...(source ? { source: { kind: source.kind } } : {}),
+});
+
+/**
+ * A chart's table as a member gets it: only the columns the chart draws (its names column,
+ * its number columns, a progress chart's target column), the others emptied in place so the
+ * options' column numbers still hold (review, 2026-12-24: a chart of one column of a wide
+ * range gave every member the whole range, the officers' notes and Duel Tools' Player ID
+ * column with it). A table shows every column, so a table shared with members is sent whole.
+ */
+function drawnData(w) {
+  const o = w.options || {};
+  const drawn = new Set(
+    [o.labelCol ?? 0, ...(Array.isArray(o.valueCols) ? o.valueCols : []), o.targetCol].filter(
+      Number.isInteger,
+    ),
+  );
+  const only = (row) => (Array.isArray(row) ? row.map((v, i) => (drawn.has(i) ? v : '')) : row);
+  return {
+    ...w.data,
+    columns: only(w.data.columns),
+    rows: Array.isArray(w.data.rows) ? w.data.rows.map(only) : w.data.rows,
+  };
+}
+
 export function visibleDashboard(dashboard, leader) {
-  const widgets = dashboard.widgets.filter((w) => leader || w?.visibility === 'members');
+  const widgets = leader
+    ? dashboard.widgets
+    : dashboard.widgets.filter((w) => w?.visibility === 'members').map(memberWidget);
   const out = {
     alliance: dashboard.alliance,
     widgets,
@@ -482,6 +519,24 @@ export function layoutOrder(layout, widgetIds) {
 }
 
 /**
+ * A chart as another save, landing in the same moment as ours, left it: the chart, if it is
+ * not the one we read (`was`: its text from `chartText`), else null. `others`: the dashboard
+ * file as each of those saves left it, oldest first (api/_gist.js).
+ */
+export const chartText = (w) => {
+  const { updatedAt: _at, updatedBy: _by, ...rest } = w || {};
+  return JSON.stringify(rest);
+};
+export function chartMet(id, was, others = []) {
+  let met = null;
+  for (const file of others) {
+    const w = (Array.isArray(file?.widgets) ? file.widgets : []).find((x) => x?.id === id);
+    if (w && chartText(w) !== was) met = w;
+  }
+  return met;
+}
+
+/**
  * Applies an edit to an alliance's stored dashboard (a copy is changed and returned):
  *   { action: 'save-widget', widget } adds it, or replaces the one with the same id;
  *   { action: 'delete-widget', id };  { action: 'move-widget', id, by: -1 | 1 };
@@ -497,6 +552,19 @@ export function applyDashboardEdit(stored, edit, { actor = '', now } = {}) {
     const { widget, error } = cleanWidget(edit.widget, { actor, now });
     if (error) return { error, status: 400 };
     const at = d.widgets.findIndex((w) => w.id === widget.id);
+    // Changed by someone else (or synced) since the editor opened it: said, not overwritten
+    // (2026-12-24: the last to save silently replaced the other's chart). The editor sends
+    // the `updatedAt` it opened; it leaves it out to replace the chart all the same.
+    const opened = edit.widget?.updatedAt;
+    if (at >= 0 && opened && d.widgets[at].updatedAt && d.widgets[at].updatedAt !== opened) {
+      return {
+        error: say('api_dashboard.chart_changed', {
+          name: d.widgets[at].updatedBy || say('api_dashboard.chart_changed_someone'),
+        }),
+        status: 409,
+        code: 'chart_changed',
+      };
+    }
     if (at >= 0) d.widgets[at] = widget;
     else if (d.widgets.length >= LIMITS.widgets) {
       return {

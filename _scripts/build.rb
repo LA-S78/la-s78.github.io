@@ -237,6 +237,15 @@ end
 File.write('api/_event_types.js', "export default #{JSON.generate(event_types)};\n")
 puts "Generated api/_event_types.js (#{event_types.size} event types)"
 
+# The site's seasons with fixed dates (js/theme-init.js SEASONS, the one place they're kept),
+# for the server: the Lantern's theme follows Christmas and New Year (api/_lantern.js).
+# { id, from, to } as month*100+day; `to` may be early in the next year (Christmas: 1201-105)
+seasons = File.read('js/theme-init.js').scan(/\{ id: '([a-z]+)'[^\n]*?from: md\((\d+), (\d+)\), to: md\((\d+), (\d+)\)/)
+                                         .map { |id, fm, fd, tm, td| { 'id' => id, 'from' => fm.to_i * 100 + fd.to_i, 'to' => tm.to_i * 100 + td.to_i } }
+abort 'build: no Christmas season found in js/theme-init.js (the Lantern needs it)' unless seasons.any? { |x| x['id'] == 'christmas' }
+File.write('api/_seasons_data.js', "export default #{JSON.generate(seasons)};\n")
+puts "Generated api/_seasons_data.js (#{seasons.map { |x| x['id'] }.join(', ')})"
+
 alliances = YAML.load_file('_data/alliances.yml')
 File.write('api/_alliances_data.js', "export default #{JSON.generate(alliances)};\n")
 puts "Generated api/_alliances_data.js (#{alliances['colors'].size} alliance colours)"
@@ -258,6 +267,19 @@ if font
 else
   File.write('api/_font_data.js', "export default \"\";\n")
   puts 'Warning: no system font found; map images will render without text (fine for local previews).'
+end
+
+# Lantern picture parts (book pages, card bases, stickers, spark scenes) drawn once
+# here so the servers don't redraw them after every start. After the data modules above:
+# the game's code imports api/_seasons_data.js, which a fresh checkout doesn't have until
+# then (2026-12-23: the step sat before them, so it failed on every GitHub build while
+# passing locally, where an older build's file was still there). Without node_modules
+# (no npm ci) the servers simply draw the parts as before; on GitHub, where sharp is
+# installed, a failure stops the build rather than passing unseen.
+step 'Preparing Lantern pictures (images/lantern/prep)'
+unless system('node', '_scripts/lantern_prep.mjs', File.join(SITE, 'images/lantern/prep'))
+  abort 'Lantern picture prep failed.' if ENV['CI'] && Dir.exist?('node_modules/sharp')
+  warn 'Warning: Lantern picture prep failed; the servers will draw these themselves.'
 end
 
 step 'Staging serverless functions and Vercel config'

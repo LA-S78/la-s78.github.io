@@ -74,12 +74,21 @@ pages:
     title: Krallık Haritası
     subtitle: Krallık Haritası
   rewards:
-    title: Başkent Ödülleri
-    subtitle: Başkent Ödülleri
+    title: Capitol Ödülleri
+    subtitle: Capitol Ödülleri
+  support:
+    title: Işıkları açık tutun
+    subtitle: Siteye destek olun
   '404':
     title: Sayfa Bulunamadı
-    subtitle: Bölge İstila Edildi
+    subtitle: Bölge İstila Altında
   guide_panes:
+    kill_event:
+      title: Öldürme Etkinliği
+      subtitle: İttifak Düellosu rakibinizi yağmalayın
+    frozen_era:
+      title: Donmuş Çağ
+      subtitle: 2. Sezon hayatta kalma rehberi
     heroes:
       title: Kahramanlar & Dizilimler
       subtitle: Kahramanlar & Dizilimler
@@ -141,6 +150,38 @@ pages:
       title: Kraliyet Mücadelesi
       subtitle: Kraliyet Mücadelesi
 nav_anchors:
+  thief_shop: Hırsız Avı Mağazası
+  thief_coins: Aslan Sikkeleri
+  thief_explanation: Hırsız Avı
+  t10_calc: T10 Hesap Makinesi
+  sanctuary_shop_extra: Ekstra Bonuslar
+  sanctuary_shop_priority: Satın Alma Önceliği
+  sanctuary_shop_explanation: Açıklama
+  sanctuary_tips: Verimlilik ve Harcama
+  sanctuary_prereqs: Seviye Önkoşulları Tablosu
+  kingdom_objectives: Stratejik Odak
+  kill_event_targets: Kimi Vurmalı
+  kill_event_home: Eve Dönüş
+  kill_event_travel: Oraya Gitme
+  frozen_era_heroes: Kahraman Güçlendirmeleri
+  frozen_era_war: Ateş Kristali Savaşı
+  frozen_era_factions: Fraksiyonlar
+  frozen_era_realm: Kar Diyarı
+  frozen_era_buildings: Ocaklar & Binalar
+  frozen_era_resources: Çağ Kaynakları
+  frozen_era_temperature: Sıcaklık
+  duel_day6: '6. Gün: İstilâ'
+  duel_day5: '5. Gün: Savaş Hazırlığı'
+  duel_day4: '4. Gün: Kahramanlar'
+  duel_day3: '3. Gün: Araştırma'
+  duel_day2: '2. Gün: Bölge'
+  duel_day1: '1. Gün: Kuzgun'
+  duel_overview: Genel Bakış
+  crystal_controls: Kontroller
+  crystal_late: Geç Yöntem
+  crystal_clusters: Kümeler
+  crystal_skills: Yetenekler
+  crystal_valley: Vadi
   server_rules: Sunucu Kuralları
   rotation: Rotasyon
   rewards: Ödüller
@@ -201,7 +242,7 @@ identity:
   dashboard: İttifak Paneli
   steward_tools: Kâhya Araçları
   user_dashboard: Kullanıcı Paneli
-  lantern: Feneri Yak Tut
+  lantern: Feneri Yanık Tut
   close: Kapat
   role_steward: Kâhya
   role_r5: R5
@@ -209,21 +250,22 @@ identity:
   role_officer: Subay
   role_member: Üye
   role_guest: Misafir
-  role_expired: Süresi Doldu
+  role_expired: Süresi Dolmuş
   alliance_label: İttifak
   alliance_none: yok
   access_title: Erişiminiz
   access_view: Canlı haritayı, programları ve sıralamaları görüntüleyin
-  access_draft: Planlayıcı Modunda taslak planlar hazırlayın
+  access_draft: Planlayıcı Modunda taslaklar oluşturun
   access_join: Daha fazla erişim için NAP Discord sunucusuna katılın
-  access_ask_leader: Planlarınızı teklif olarak göndermeleri için R4 veya R5 liderinizden isteyin
-  access_send: Harita, sıralamalar, kara liste ve ödüller için teklifler gönderin (günde 5 adet)
-  access_send_unlimited: Günlük limit olmadan teklifler gönderin
-  access_approve: Discord'daki teklifleri onaylayın veya reddedin
-  access_expired: Giriş süreniz doldu. Teklif göndermek için tekrar giriş yapın.
-  expires_days: Girişin sona ermesine {n} gün kaldı
-  expires_one: Girişin sona ermesine 1 gün kaldı
+  access_ask_leader: Planlarınızı öneri olarak göndermeleri için R4 veya R5'inize danışın
+  access_send: Harita, sıralamalar, kara liste ve ödüller için öneriler gönderin (günde 5 adet)
+  access_send_unlimited: Günlük sınır olmadan öneriler gönderin
+  access_approve: Discord'daki önerileri onaylayın veya reddedin
+  access_expired: Giriş süreniz doldu. Öneri göndermek için tekrar giriş yapın.
+  expires_days: Girişin süresi {n} gün içinde dolacak
+  expires_one: Girişin süresi 1 gün içinde dolacak
   expires_today: Girişin süresi bugün doluyor
   found_role_id: rol kimliği ile bulundu
-  found_role_name: rol adı ile bulundu
+  found_role_name: rol ismi ile bulundu
   found_nickname: takma ad ile bulundu
+  found_member_role: ittifak sunucusunun üye rolü ile bulundu

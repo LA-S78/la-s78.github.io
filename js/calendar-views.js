@@ -332,7 +332,8 @@
         return;
       }
       const edit = e.target.closest('.btn-edit-event');
-      if (edit) opts.onEdit?.(edit.dataset.eventId);
+      // (with the start of the repeat tapped: every repeat of an event has the same id)
+      if (edit) opts.onEdit?.(edit.dataset.eventId, Number(edit.dataset.start));
       // An alliance's opt-in to a server-wide event's reminder (js/calendar.js)
       const optin = e.target.closest('.ag-optin');
       if (optin) opts.onOptIn?.(optin.dataset.eventId);
@@ -397,8 +398,15 @@
       const now = Date.now();
       const today0 = dayStart(now);
       const status = state.status;
-      const cycle0 = today0 - (Number(status.cycleDay) - 1) * DAY;
-      const thisWeek0 = today0 - (Number(status.dayOfWeekNumber) - 1) * DAY;
+      // The day the status counts from is the one it was worked out on (the day before its
+      // next reset), not the clock's: the page may have been open since yesterday, or be
+      // showing the device's saved copy, and counting from today then put every week and
+      // cycle day one day late for each day gone by (review, 2026-12-23).
+      const resetMs = Number(status.nextResetTimestamp) * 1000;
+      const status0 = resetMs > 0 ? dayStart(resetMs - 1) : today0;
+      const cycle0 = status0 - (Number(status.cycleDay) - 1) * DAY;
+      let thisWeek0 = status0 - (Number(status.dayOfWeekNumber) - 1) * DAY;
+      while (today0 >= thisWeek0 + 7 * DAY) thisWeek0 += 7 * DAY; // "this week" is today's
       const rotation = status.rotation || [];
       // Season pauses (api/_season_pause.js): Kingdom War on hold, the King frozen. A part
       // covers its days from the pause's start to its end (null: until further notice).
@@ -411,7 +419,11 @@
       const allyTag = (tag, color) =>
         `<span class="ally-text"${color ? ` style="--ally: ${esc(color)}"` : ''}>[${esc(tag)}]</span>`;
       const events = state.events.filter(visible);
+      // (An event that began the day before and runs past midnight is on this day's list
+      // too, first, with its own start time: at 00:30 today's list had nothing running.)
       const onDay = (d0) => events.filter((e) => dayStart(e.s) === d0);
+      const runsInto = (d0) =>
+        events.filter((e) => !e.allDay && e.s < d0 && e.e > d0 && dayStart(e.s) === d0 - DAY);
       const live = events.filter((e) => !e.allDay && e.s <= now && e.e > now);
       const next = events.find((e) => !e.allDay && e.s > now);
 
@@ -543,7 +555,7 @@
         // tap while browsing deleted events too easily)
         const actions =
           state.editing && opts.canEdit?.(e)
-            ? `<div class="ag-actions"><button type="button" class="btn-edit-event" data-event-id="${esc(e.id)}">${ic('pencil')}${esc(t('calendar.edit'))}</button>${
+            ? `<div class="ag-actions"><button type="button" class="btn-edit-event" data-event-id="${esc(e.id)}" data-start="${e.s}">${ic('pencil')}${esc(t('calendar.edit'))}</button>${
                 // The Kingdom War battle follows the rotation: edited, never deleted
                 e.editable
                   ? ''
@@ -619,7 +631,7 @@
         return out;
       };
       const dayBlock = (d0) => {
-        const list = onDay(d0);
+        const list = [...runsInto(d0), ...onDay(d0)];
         const isToday = d0 === today0;
         const items = list.map(row);
         const paused = pauseItems(d0);

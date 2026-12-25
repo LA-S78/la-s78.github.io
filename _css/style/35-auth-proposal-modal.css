@@ -466,10 +466,11 @@ dialog.auth-modal[open] {
 .content-pane:last-child {
   margin-bottom: 1.2rem;
 }
-.content-pane > *:first-child {
+/* Not a pop-up (a dialog centres itself with margin: auto and keeps its padding) */
+.content-pane > :first-child:not(dialog) {
   margin-top: 0;
 }
-.content-pane > *:last-child {
+.content-pane > :last-child:not(dialog) {
   margin-bottom: 0;
   padding-bottom: 0;
 }

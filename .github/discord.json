@@ -221,6 +221,10 @@
       "name": "menu",
       "description": "Open the LA-S78 portal here in Discord",
       "type": 1
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ],
   "nap": [
@@ -459,6 +463,10 @@
       "name": "menu",
       "description": "Open the LA-S78 portal here in Discord",
       "type": 1
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ],
   "wlo": [
@@ -648,7 +656,7 @@
       "type": 1
     },
     {
-      "name": "lantern",
+      "name": "fire",
       "description": "Keep the Lantern Lit: stoke WLO's beacon and collect stickers",
       "type": 1,
       "options": [
@@ -667,24 +675,103 @@
               "value": "profile"
             },
             {
+              "name": "🛒 The shop",
+              "value": "shop"
+            },
+            {
+              "name": "🎨 Change the theme (Stewards)",
+              "value": "theme",
+              "disabled": true
+            },
+            {
+              "name": "✨ Start a spark round now (Stewards)",
+              "value": "sparks",
+              "disabled": true
+            },
+            {
+              "name": "🌬️ Start a gale now (Stewards)",
+              "value": "event-gale",
+              "disabled": true
+            },
+            {
+              "name": "🦝 Send an oil thief now (Stewards)",
+              "value": "event-thief",
+              "disabled": true
+            },
+            {
+              "name": "🐪 Bring a supply caravan now (Stewards)",
+              "value": "event-caravan",
+              "disabled": true
+            },
+            {
+              "name": "🌧️ Make the wood damp now (Stewards)",
+              "value": "event-damp",
+              "disabled": true
+            },
+            {
+              "name": "⏹️ End the running event now (Stewards)",
+              "value": "event-end",
+              "disabled": true
+            },
+            {
               "name": "🧹 Wipe the beacon: back to level 1 (Stewards)",
-              "value": "wipe-beacon"
+              "value": "wipe-beacon",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe everyone's levels and XP (Stewards)",
-              "value": "wipe-xp"
+              "value": "wipe-xp",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe everyone's stickers (Stewards)",
-              "value": "wipe-stickers"
+              "value": "wipe-stickers",
+              "disabled": true
             },
             {
               "name": "🧹 Wipe the game and start again (Stewards)",
-              "value": "wipe"
+              "value": "wipe",
+              "disabled": true
             }
           ]
         }
       ]
+    },
+    {
+      "name": "stickers",
+      "description": "Look at a sticker album from Keep the Lantern Lit",
+      "type": 1,
+      "options": [
+        {
+          "type": 6,
+          "name": "user",
+          "description": "Whose album (yours if left blank)",
+          "required": false
+        },
+        {
+          "type": 5,
+          "name": "hidden",
+          "description": "Only you see it (on unless you turn it off)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "fire-stats",
+      "description": "Keep the Lantern Lit's leaderboards",
+      "type": 1,
+      "options": [
+        {
+          "type": 5,
+          "name": "hidden",
+          "description": "Only you see it (off unless you turn it on)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "Translate",
+      "type": 3
     }
   ]
 }

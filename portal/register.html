@@ -26,6 +26,7 @@ strings: [register]
         id="btn-oauth-invite"
         href="#"
         target="_blank"
+        rel="noopener"
         class="draft-btn btn-fw btn-fw-link"
       >
         {% include ui-icon.html name="bot" %}{{ "register.authorize" | t }}
@@ -146,6 +147,25 @@ strings: [register]
           <div class="portal-hint" data-th="register.delegated_roles_help" data-th-code="r5:@R5"></div>
         </div>
 
+        <!-- Member role: sign-in for members who aren't in the NAP Discord (owner, 2026-12-15) -->
+        <div class="portal-section-divider">
+          <label for="reg-member-role" class="portal-label portal-label-accent">
+            {{ "register.member_role" | t }} <span class="portal-opt">{{ "register.optional" | t }}</span>
+          </label>
+          <select id="pick-reg-member-role" class="slot-input reg-pick" data-site-select data-search="{{ "register.search" | t }}" data-search-none="{{ "register.search_none" | t }}" data-for="reg-member-role" aria-label="{{ "register.member_role" | t }}" hidden></select>
+          <input
+            type="text"
+            id="reg-member-role"
+            name="member_role_id"
+            class="slot-input"
+            placeholder="{{ "register.member_role_placeholder" | t }}"
+            pattern="^\d{17,20}$"
+            title="{{ "register.role_id_title" | t }}"
+            data-error="{{ "register.bad_member_role" | t }}"
+          />
+          <div class="portal-hint">{{ "register.member_role_help" | t }}</div>
+        </div>
+
         <!-- Alliance Brand Color & Live Badge Preview -->
         <div class="portal-section-divider">
           <label for="reg-color" class="portal-label portal-label-accent">
@@ -164,6 +184,7 @@ strings: [register]
               <input
                 type="text"
                 id="reg-color-hex"
+                aria-label="{{ "register.color" | t }}"
                 value="#B8975A"
                 maxlength="7"
                 pattern="^#([0-9A-Fa-f]{6})$"
@@ -252,7 +273,10 @@ strings: [register]
     previewBadge.textContent = tagDisplay;
 
     // 395137371136 = Base (379904) + Private/Public Threads & Manage Threads (Zero Manage Channels risk)
-    const clientId = payload.client_id || "YOUR_CLIENT_ID";
+    // The site's own Discord app, always (as in js/main.js): the link's token is only checked
+    // by the server when the form is sent, so its client_id can't be trusted for this button
+    // (review, 2026-12-23: a crafted link showed this page with another bot's invite).
+    const clientId = "1524254079235391558";
     btnOAuth.href = `https://discord.com/oauth2/authorize?client_id=${clientId}&scope=bot%20applications.commands&permissions=395137371136`;
 
     // Two-Way Live Color Synchronization
@@ -344,6 +368,18 @@ strings: [register]
       }
     }
 
+    /** The member role list: no @everyone (everyone in the server isn't a member). */
+    function fillMemberRolePicker(select, current) {
+      select.replaceChildren(option("", t("register.member_role_none"), !current));
+      for (const r of choices.roles) select.append(option(r.id, `@${r.name}`, r.id === current));
+      if (current && !choices.roles.some((r) => r.id === current)) {
+        select.append(option(current, t("register.not_in_server", { id: current }), true));
+      }
+    }
+    /** Optional fields: a list or an ID box, never required. */
+    const OPTIONAL_PICKS = ["reg-alert-role", "reg-member-role"];
+    const pickerFill = { "reg-alert-role": fillRolePicker, "reg-member-role": fillMemberRolePicker };
+
     function fillRolePicks() {
       const picked = splitNames(rolesInput.value);
       rolePicks.replaceChildren();
@@ -380,13 +416,14 @@ strings: [register]
         siteFieldError.clear(input);
         siteFieldError.clear(select);
         // The ID box is what's sent; the list only writes into it
-        input.required = !on && input.id !== "reg-alert-role";
-        select.required = on && input.id !== "reg-alert-role";
+        input.required = !on && !OPTIONAL_PICKS.includes(input.id);
+        select.required = on && !OPTIONAL_PICKS.includes(input.id);
         const label = document.querySelector(`label[for="${input.id}"], label[for="${select.id}"]`);
         if (label) label.htmlFor = on ? select.id : input.id;
-        if (on) (input.id === "reg-alert-role" ? fillRolePicker : fillChannelPicker)(select, input.value.trim());
+        if (on) (pickerFill[input.id] || fillChannelPicker)(select, input.value.trim());
         const hint = input.parentElement.querySelector(".portal-hint");
-        if (hint) hint.hidden = on;
+        // (the member role's note says what it does, not how to copy an ID: kept)
+        if (hint) hint.hidden = on && input.id !== "reg-member-role";
       }
       rolePicks.hidden = !on;
       rolesInput.hidden = on;
@@ -479,6 +516,7 @@ strings: [register]
       const alertChannelId = document.getElementById("reg-alert-channel").value.trim();
       const rawAlertRole = document.getElementById("reg-alert-role").value.trim();
       const alertRoleId = rawAlertRole || null;
+      const memberRoleId = document.getElementById("reg-member-role").value.trim() || null;
       const allianceColor = colorPicker.value.toUpperCase();
 
       const delegatedRoles = splitNames(rolesInput.value);
@@ -505,6 +543,11 @@ strings: [register]
         return;
       }
 
+      if (memberRoleId && (!/^\d{17,20}$/.test(memberRoleId) || memberRoleId === guildId)) {
+        siteFieldError(shown("reg-member-role"), t("register.bad_member_role"));
+        return;
+      }
+
       btn.disabled = true;
       btn.textContent = t("register.submitting");
 
@@ -518,6 +561,7 @@ strings: [register]
             delegatedRoles: delegatedRoles,
             alert_channel_id: alertChannelId,
             alert_role_id: alertRoleId,
+            member_role_id: memberRoleId,
             server_event_alerts: document.getElementById("reg-server-alerts").checked,
             alliance_color: allianceColor,
           }),
@@ -542,6 +586,7 @@ strings: [register]
           ${th("register.linked", { server, tag })}<br><br>
           - ${label("register.r_alert_channel")} ${code(channelName(alertChannelId))}<br>
           - ${label("register.r_target")} ${alertRoleId ? (roleName(alertRoleId) !== alertRoleId ? code(roleName(alertRoleId)) : th("register.r_role", { id: code(alertRoleId) })) : `${code("@everyone")} ${escapeHtml(t("register.r_default"))}`}<br>
+          - ${label("register.r_member_role")} ${memberRoleId ? (roleName(memberRoleId) !== memberRoleId ? code(roleName(memberRoleId)) : th("register.r_role", { id: code(memberRoleId) })) : escapeHtml(t("register.r_member_none"))}<br>
           - ${label("register.r_color")} ${code(allianceColor)}<br>
           - ${label("register.r_commands")} ${["/calendar", "/suggest", "/nominate", "/rewards", "/map", "/sb", "/rules"].map(code).join(", ")}.<br>
           - ${label("register.r_leaders")} <strong>@R5</strong>${delegatedRoles.length ? `, ${delegatedRoles.map((r) => "@" + escapeHtml(r)).join(", ")}` : ""}.

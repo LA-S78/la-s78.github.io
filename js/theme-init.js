@@ -1,4 +1,25 @@
 (function () {
+  // Text size (owner, 2026-12-23; the User Dashboard's Appearance): Large and Larger scale the
+  // site's own text (its sizes are in rem), kept on this device. Pinch-zoom stays off (a
+  // zoomed-in map or control can leave no way back out), so this is the help for low vision.
+  // Set here, before the page draws. _css/style/10-app-shell.css has the sizes.
+  window.setTextSize = function (size) {
+    const v = size === 'large' || size === 'larger' ? size : '';
+    try {
+      if (v) localStorage.setItem('text-size', v);
+      else localStorage.removeItem('text-size');
+    } catch (e) {}
+    if (v) document.documentElement.setAttribute('data-text-size', v);
+    else document.documentElement.removeAttribute('data-text-size');
+    return v;
+  };
+  try {
+    const kept = localStorage.getItem('text-size');
+    if (kept === 'large' || kept === 'larger') document.documentElement.setAttribute('data-text-size', kept);
+  } catch (e) {
+    // no storage: the usual size
+  }
+
   // Inside the Discord Activity (js/activity.js; its pages come through *.discordsays.com):
   // html.in-discord hides what Discord does instead (the bottom bar, the language button), and
   // on phones html.in-discord-mobile keeps a band clear at the top for Discord's own buttons,
@@ -44,7 +65,7 @@
     // are put on "Seasonal", which starts at its first theme); themes: the site themes the
     // theme picker's "Seasonal" choice offers (_css/style/05-base-variables-themes.css); the
     // fills and colourings the switches' "Seasonal" choice offers (the first of each is its
-    // default; _css/style/86-switch-fx.css and 87-seasonal-fills.css), and its dates:
+    // default; _css/style/86-switch-fx.css and _css/seasonal-fills/), and its dates:
     // fixed [from, to] as month*100+day (may cross the new year), or range(year) → [start, end]
     { id: 'christmas', theme: 'frost', themes: ['frost', 'holly', 'candy'], fills: ['xmas-crystal', 'xmas-flurry', 'fairy-lights', 'snowdrift', 'baubles', 'presents', 'stars', 'candy'], colours: ['frost-blue', 'season-holly', 'season-candy', 'lantern'], from: md(12, 1), to: md(1, 5) },
     { id: 'newyear', themes: ['champagne', 'midnight', 'silver'], fills: ['fireworks', 'confetti', 'ny-bubbles', 'glitter', 'streamers'], colours: ['season-newyear', 'season-midnight', 'silver'], from: md(12, 31), to: md(1, 1) },
@@ -324,7 +345,47 @@
     }
   };
 
+  // Two parts of the fills' styles are their own files, half the styles' weight between
+  // them, and most visitors wear neither (2026-12-23): the seasonal fills
+  // (/css/seasonal-fills.css) and the heavy ones (/css/switch-fx-heavy.css). Each page has a
+  // <link> for each that isn't a stylesheet until one of its fills is shown: then it's made
+  // one, here, before the page draws (a parser-made link in the head holds the first paint).
+  // The lists name every fill in each file (_scripts/check_build.rb checks them).
+  // prettier-ignore
+  const SEASONAL_FILLS = ['presents', 'stars', 'candy', 'fairy-lights', 'snowdrift', 'baubles', 'confetti', 'glitter', 'streamers', 'bats', 'pumpkins', 'webs', 'eggs', 'petals', 'xmas-crystal', 'xmas-flurry', 'ny-bubbles', 'fireworks', 'lanterns', 'hanging-lanterns', 'firecrackers', 'dragon-dance', 'red-envelopes', 'gold-coins', 'plum-blossom'];
+  // prettier-ignore
+  const HEAVY_FX = ['static', 'radar', 'arc', 'ember-swirl', 'ashfall', 'blizzard', 'spores', 'filament', 'heartbeat'];
+  const wanted = {};
+  const loadExtraCss = function (name) {
+    wanted[name] = true;
+    if (document.querySelector(`link[rel~="stylesheet"][href*="/css/${name}.css"]`)) return;
+    const link = document.getElementById(`${name}-css`);
+    if (link) {
+      link.rel = 'stylesheet';
+      link.removeAttribute('id'); // a Turbo visit brings the next page's own placeholder
+      return;
+    }
+    const made = document.createElement('link');
+    made.rel = 'stylesheet';
+    made.href = `/css/${name}.css`;
+    document.head.appendChild(made);
+  };
+  window.loadSeasonalFills = () => loadExtraCss('seasonal-fills');
+  window.loadHeavyFills = () => loadExtraCss('switch-fx-heavy');
+  const wears = (rolls, list) =>
+    list.includes(rolls.fx) || Object.keys(rolls.slots).some((s) => list.includes(rolls.slots[s].fx));
+  // A visit to another page (Turbo) brings that page's head: keep the styles if they're in use
+  document.addEventListener('turbo:render', () => {
+    Object.keys(wanted).forEach(loadExtraCss);
+  });
+
   window.applySwitchPrefs = function () {
+    const rolls = readSwitchPrefs();
+    if (wears(rolls, HEAVY_FX)) window.loadHeavyFills();
+    if (wears(rolls, SEASONAL_FILLS)) window.loadSeasonalFills();
+    return rolls;
+  };
+  const readSwitchPrefs = function () {
     const root = document.documentElement;
     try {
       const siteDef = window.getSiteAppearanceDefault();

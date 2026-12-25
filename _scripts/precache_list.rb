@@ -20,7 +20,7 @@ module PrecacheList
     '/api/',                 # Vercel serverless sources, not static assets
     '/js/mermaid.min.js',    # 3.3 MB, only used by the internal test page
     '/js/discord-sdk.js',    # Discord's SDK: only the Discord Activity uses it, which keeps no offline copy
-    '/js/ably.js',           # Ably (the planning board's live updates): only loaded with a board open
+    '/js/ably.js',           # Ably (live updates): only loaded with a planning board or the Lantern open
     '/js/activity.js',       # the Discord Activity's menu (as above)
     '/js/activity-frame.js', # the Activity's link to Discord (as above)
     '/images/compendium-desk.webp', # only on /reset, which empties the saved copy anyway
@@ -29,6 +29,7 @@ module PrecacheList
     '/images/events/',       # the calendar's event pictures: downloaded when the calendar shows them
     '/images/seasonal/',     # season art (_css/style/99-seasonal.css): only downloaded while its season runs
     '/images/lantern/',      # Keep the Lantern Lit (WLO's game): the beacon and stickers, downloaded when shown
+    '/images/support/',      # the tip jar's painted lantern (support.html): downloaded when shown
     '/reset.html'            # must always come from the network (it clears the saved copy)
   ].freeze
 
@@ -38,7 +39,10 @@ module PrecacheList
     # The Steward image review page (every language's copy): it only works online anyway.
     %r{\A(?:/[a-z]{2})?/review-image\.html\z},
     # The Discord Activity's menu (every language's copy): only opened inside Discord
-    %r{\A(?:/[a-z]{2})?/activity\.html\z}
+    %r{\A(?:/[a-z]{2})?/activity\.html\z},
+    # Steward Tools (2026-12-20, 1.2 MB in 8 languages): Stewards only, and everything on it is
+    # live data behind a sign-in, so a saved copy can't be used offline
+    %r{\A(?:/[a-z]{2})?/steward\.html\z}
   ].freeze
 
   def self.run(dest_path)
@@ -64,7 +68,9 @@ module PrecacheList
       next if EXCLUDED_PREFIXES.any? { |prefix| url.start_with?(prefix) }
       next if EXCLUDED_PATTERNS.any? { |pattern| url.match?(pattern) }
 
-      if File.size(file) > MAX_FILE_BYTES
+      # Stylesheets are kept whatever their size (2026-12-23: /css/style.css was over the
+      # limit, so an offline page had no styles unless the browser's own cache had them)
+      if File.size(file) > MAX_FILE_BYTES && !url.end_with?('.css')
         skipped_large << url
         next
       end

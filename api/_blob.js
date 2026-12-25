@@ -8,8 +8,13 @@
 // or timeout / network), how long it took, and only the store's area (e.g. "alliance-images/…"),
 // never a full path (paths hold alliance tags and server numbers), a token or any contents.
 
-import * as blob from '@vercel/blob';
 import { reportGistFailure } from './_gist_log.js';
+
+// '@vercel/blob' is loaded on the first Blob request, not when a function starts (owner,
+// 2026-12-19, CPU cuts): loading it costs ~150 ms of CPU, and most calls never touch Blob, yet
+// almost every function imports this file, so every cold start paid for it
+let lib = null;
+const blobLib = () => (lib ||= import('@vercel/blob'));
 
 const REASONS = {
   BlobStoreSuspendedError: 'store suspended (plan limit?)',
@@ -66,8 +71,8 @@ function watched(kind, fn) {
   };
 }
 
-export const get = watched('blob-read', (...a) => blob.get(...a));
-export const put = watched('blob-write', (...a) => blob.put(...a));
-export const copy = watched('blob-write', (...a) => blob.copy(...a));
-export const del = watched('blob-delete', (...a) => blob.del(...a));
-export const list = watched('blob-list', (...a) => blob.list(...a));
+export const get = watched('blob-read', async (...a) => (await blobLib()).get(...a));
+export const put = watched('blob-write', async (...a) => (await blobLib()).put(...a));
+export const copy = watched('blob-write', async (...a) => (await blobLib()).copy(...a));
+export const del = watched('blob-delete', async (...a) => (await blobLib()).del(...a));
+export const list = watched('blob-list', async (...a) => (await blobLib()).list(...a));

@@ -92,6 +92,10 @@
   color: var(--accent-color);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
 }
+/* An h2 since 2026-12-23 (the page's one h1 is the site's name): the size it had as an h1 */
+#ln-app #ln-title {
+  font-size: clamp(1.25rem, 4.6vw, 1.7rem) !important;
+}
 .ln-ribbon {
   display: inline-block;
   margin-top: 6px;
@@ -113,6 +117,122 @@
   position: relative;
   width: min(100%, 280px);
   margin: 6px auto 4px;
+}
+/* The live feed (js/lantern.js feed): others' stokes, claims and help, each a bubble with their
+   picture over the image's lower left. A new one comes in at the bottom and pushes the earlier
+   ones up (so they never cover each other); each fades away after a few seconds. */
+.ln-feed {
+  position: absolute;
+  bottom: 14%;
+  left: 6px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: min(62%, 230px);
+  pointer-events: none;
+}
+.ln-feed-item {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 3px 12px 3px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: rgba(12, 16, 24, 0.72);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  color: #f3f4f6;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  opacity: 0;
+  animation: ln-feed-rise 4.5s ease-out forwards;
+  backdrop-filter: blur(3px);
+}
+.ln-feed-item.is-claim,
+.ln-feed-item.is-calmed,
+.ln-feed-item.is-caught,
+.ln-feed-item.is-dried,
+.ln-feed-item.is-bought,
+.ln-feed-item.is-kindling {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+.ln-feed-face {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #4b5563;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.ln-feed-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ln-feed-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* The name: one line, shortened with … if it's long */
+.ln-feed-who {
+  overflow: hidden;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* What they did: never cut; two lines at most (a long sticker name wraps) */
+.ln-feed-did {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+@keyframes ln-feed-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  8% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-feed-item {
+    animation-name: ln-feed-fade;
+  }
+}
+@keyframes ln-feed-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  75% {
+    opacity: 1;
+  }
 }
 .ln-brazier {
   position: relative;
@@ -140,8 +260,8 @@
   pointer-events: none;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(251, 146, 60, 0.42) 0%,
-    rgba(234, 88, 12, 0.15) 46%,
+    rgba(var(--ln-glow, 251, 146, 60), 0.42) 0%,
+    rgba(var(--ln-glow-deep, 234, 88, 12), 0.15) 46%,
     transparent 72%
   );
   filter: blur(12px);
@@ -182,7 +302,7 @@
   opacity: 1;
 }
 .ln-brazier.is-flare .ln-layer.is-on {
-  filter: brightness(1.22) saturate(1.15) drop-shadow(0 0 18px rgba(251, 146, 60, 0.55));
+  filter: brightness(1.22) saturate(1.15) drop-shadow(0 0 18px rgba(var(--ln-glow, 251, 146, 60), 0.55));
 }
 .ln-embers {
   position: absolute;
@@ -349,8 +469,320 @@
   width: 18px;
   height: 18px;
 }
+/* An event (a gale, an oil thief): above the Stoke button, with its own buttons */
+/* The gale over the brazier: the owner's wind picture held still, with snow blowing across it
+   one way (owner, 2026-12-18: the swaying wind "is very uncomfortable to look at"). The snow
+   is two tiled layers of dots moving left to right and a little down, each by whole tiles per
+   loop so it never jumps; the far layer finer and slower. */
+.ln-gale {
+  position: absolute;
+  inset: -4% -12% 6%;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 16px;
+  /* A cold, darker sky under the wind, so the pale gusts show on bright scenes too */
+  background: radial-gradient(closest-side, rgba(12, 24, 48, 0.15), rgba(12, 24, 48, 0.45));
+}
+.ln-gale[hidden] {
+  display: none;
+}
+.ln-gale span {
+  position: absolute;
+  inset: 0;
+  background: url('/images/lantern/events/gale.webp') center / cover no-repeat;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 2px rgba(20, 40, 80, 0.7));
+}
+.ln-gale span + span,
+.ln-gale::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  filter: none;
+  background:
+    radial-gradient(circle, #fff 0 1.2px, transparent 1.8px) 10px 20px / 160px 120px,
+    radial-gradient(circle, #f0f7ff 0 1px, transparent 1.6px) 70px 85px / 160px 120px,
+    radial-gradient(circle, #fff 0 1.4px, transparent 2px) 120px 50px / 160px 120px,
+    radial-gradient(circle, #e8f2ff 0 0.9px, transparent 1.5px) 40px 100px / 160px 120px;
+  animation: ln-snow 4s linear infinite;
+}
+.ln-gale::after {
+  background:
+    radial-gradient(circle, #fff 0 2px, transparent 3px) 30px 40px / 220px 165px,
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 1.6px, transparent 2.6px) 150px 110px / 220px 165px,
+    radial-gradient(circle, #f5faff 0 2.2px, transparent 3.2px) 90px 140px / 220px 165px;
+  animation: ln-snow-near 2.6s linear infinite;
+}
+@keyframes ln-snow {
+  to {
+    background-position:
+      330px 140px,
+      390px 205px,
+      440px 170px,
+      360px 220px;
+  }
+}
+@keyframes ln-snow-near {
+  to {
+    background-position:
+      470px 205px,
+      590px 275px,
+      530px 305px;
+  }
+}
+/* The oil thief beside the brazier, bottom left (a sticker that drops waits top right) */
+.ln-thief {
+  position: absolute;
+  left: -18%;
+  bottom: 2%;
+  z-index: 2;
+  width: 46%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  animation: ln-thief-peek 2.4s ease-in-out infinite;
+}
+.ln-thief[hidden] {
+  display: none;
+}
+.ln-thief[data-pose='caught'] {
+  animation: ln-thief-caught 0.5s ease-out;
+}
+@keyframes ln-thief-peek {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  50% {
+    transform: translateX(3%) rotate(2deg);
+  }
+}
+@keyframes ln-thief-caught {
+  from {
+    transform: translateY(8%) scale(0.92);
+  }
+}
+/* The supply caravan's merchant and camel, beside the brazier like the thief (wider) */
+.ln-caravan {
+  position: absolute;
+  left: -20%;
+  bottom: 1%;
+  z-index: 2;
+  width: 56%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  animation: ln-arrive 0.8s ease-out;
+}
+.ln-caravan[hidden] {
+  display: none;
+}
+@keyframes ln-arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-12%);
+  }
+}
+/* Damp wood: a light rain falling straight down (tiles moved by a whole tile, so no jump), wet
+   logs at the brazier's foot and two puffs of steam rising and fading over the flames */
+.ln-damp {
+  position: absolute;
+  inset: -4% -8% 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.ln-damp[hidden] {
+  display: none;
+}
+.ln-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='%23d6e4f5' stroke-linecap='round' stroke-width='1.2'%3E%3Cpath d='M12 8v14' opacity='.55'/%3E%3Cpath d='M47 52v12' opacity='.4'/%3E%3Cpath d='M75 20v16' opacity='.5'/%3E%3Cpath d='M30 88v13' opacity='.45'/%3E%3Cpath d='M64 95v10' opacity='.35'/%3E%3C/g%3E%3C/svg%3E")
+      0 0 / 90px 120px,
+    linear-gradient(rgba(30, 40, 56, 0.35), rgba(30, 40, 56, 0.1));
+  animation: ln-rain 0.9s linear infinite;
+}
+@keyframes ln-rain {
+  to {
+    background-position:
+      0 120px,
+      0 0;
+  }
+}
+.ln-steam {
+  position: absolute;
+  left: 34%;
+  bottom: 52%;
+  width: 32%;
+  aspect-ratio: 220 / 471;
+  background: url('/images/lantern/events/steam.webp') center bottom / contain no-repeat;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: ln-steam 4.4s ease-out infinite;
+}
+.ln-steam + .ln-steam {
+  left: 40%;
+  animation-delay: 2.2s;
+}
+@keyframes ln-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(18%) scale(0.55);
+  }
+  35% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14%) scale(1);
+  }
+}
+.ln-logs {
+  position: absolute;
+  right: -2%;
+  bottom: 1%;
+  width: 36%;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+}
+.ln-barrel {
+  width: auto;
+  height: 1.2em;
+  margin-inline-end: 2px;
+  vertical-align: -0.25em;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-gale span,
+  .ln-gale::after,
+  .ln-thief,
+  .ln-caravan,
+  .ln-rain {
+    animation: none;
+  }
+  .ln-steam {
+    animation: none;
+    opacity: 0.5;
+  }
+  .ln-steam + .ln-steam {
+    display: none;
+  }
+}
+.ln-event {
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 60%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ln-brass) 10%, transparent);
+  text-align: start;
+}
+.ln-event[hidden] {
+  display: none;
+}
+.ln-event[data-on='false'] {
+  border-color: var(--border-color);
+  background: none;
+}
+.ln-event-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.ln-event-text {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+/* The game's own button (owner, 2026-12-23: "some of the game's site page use generic theming
+   for elements like buttons and dropdowns"). A plain .btn has no colours of its own, so it was
+   the browser's white button; here it is the game's dark brass one, on every site theme.
+   Kept as weak as a single class, and early in the file, so each button's own rule below
+   (a Shiny copy's border, the red wipe) still wins.
+   .btn-primary (Stoke) and .btn-secondary (an event's choices) keep the site's colours. */
+:where(.ln-app) .btn:where(:not(.btn-primary):not(.btn-secondary)) {
+  background: color-mix(in srgb, var(--ln-brass) 16%, var(--surface-card));
+  border-color: color-mix(in srgb, var(--ln-brass) 55%, var(--border-color));
+  color: var(--text-main);
+}
+:where(.ln-app) .btn:where(:not(.btn-primary):not(.btn-secondary)):where(:hover:not(:disabled), :focus-visible) {
+  background: color-mix(in srgb, var(--ln-brass) 30%, var(--surface-card));
+  border-color: var(--ln-brass);
+  opacity: 1;
+}
+.ln-app .btn:disabled {
+  opacity: 0.45;
+}
+
+.ln-event-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.ln-event-acts:empty {
+  display: none;
+}
+.ln-event-acts .btn {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ln-info-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px auto 0;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.ln-info-btn:hover,
+.ln-info-btn:focus-visible {
+  color: var(--text-main);
+}
+.ln-info-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.ln-info-btn[aria-expanded='true'] .ln-info-arrow {
+  transform: rotate(90deg);
+}
+.ln-alerts-btn[hidden] {
+  display: none;
+}
+.ln-alerts-btn[aria-pressed='false'] > span:first-child {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.ln-alerts-btn[aria-pressed='true'] {
+  color: var(--text-main);
+}
+/* Phone alerts: "Also when a sticker falls" (js/lantern.js, syncDevice) */
+.ln-alert-drops {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary, inherit);
+}
+.ln-alert-drops[hidden] {
+  display: none;
+}
+.ln-hint[hidden] {
+  display: none;
+}
 .ln-hint {
-  margin: 8px 0 0;
+  margin: 4px 0 0;
   font-size: 0.8rem;
   color: var(--text-muted);
 }
@@ -366,9 +798,126 @@
 .ln-toast[data-tone='bad'] {
   color: #f87171;
 }
+/* A notice as cards (js/lantern.js notice): a card a line, the headline in the tone's colour,
+   the details after it as small chips; one close button beside them */
+.ln-toast:not(:empty),
+.ln-round-toast:not(:empty) {
+  text-align: left;
+}
+.ln-cards {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.ln-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  color: var(--text-main);
+  animation: ln-card-in 0.25s ease-out;
+}
+.ln-card:first-child {
+  border-color: color-mix(in srgb, var(--ln-tone, currentColor) 45%, transparent);
+}
+[data-tone='ok'] {
+  --ln-tone: var(--accent-color);
+}
+[data-tone='bad'] {
+  --ln-tone: #f87171;
+}
+.ln-card:first-child .ln-card-head {
+  color: var(--ln-tone, inherit);
+}
+.ln-card-body {
+  flex: 1;
+  min-width: 0;
+}
+.ln-card-head {
+  display: block;
+}
+.ln-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+.ln-chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 0.8rem;
+}
+/* The dots between the parts stay in the text (a screen reader hears one line), not shown */
+.ln-sep {
+  display: none;
+}
+.ln-dismiss {
+  flex: none;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  margin: -4px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+/* (drawn here, so the notice's text stays only its words) */
+.ln-dismiss::before {
+  content: '×';
+}
+.ln-dismiss:hover,
+.ln-dismiss:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--text-main);
+}
+@keyframes ln-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+/* A sticker found (claim, event, spark round): its picture in its card, as Discord's card */
+.ln-card-pics {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.ln-toast-pic {
+  width: auto;
+  height: 78px;
+  max-width: 72px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+  animation: ln-toast-pic 0.35s ease-out;
+}
+.ln-toast-pic.is-shiny {
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.75)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+@keyframes ln-toast-pic {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-toast-pic,
+  .ln-card {
+    animation: none;
+  }
+}
 .ln-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin: 14px 0 0;
   padding-top: 12px;
@@ -428,13 +977,307 @@
   border-color: color-mix(in srgb, #f87171 50%, var(--border-color));
 }
 
-/* The player's level */
+/* The profile card (step R3, as Discord's): the banner, who they are, level, numbers, place */
 .ln-me {
   margin-top: 14px;
-  padding: 12px 14px;
+  padding: 0 14px 12px;
   border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  overflow: hidden;
+}
+.ln-banner {
+  height: clamp(84px, 22vw, 150px);
+  margin: 0 -14px;
+  background: #1e2233 url('/images/lantern/banner.webp') center 35% / cover no-repeat;
+  box-shadow: inset 0 -40px 40px -20px rgba(11, 16, 32, 0.55);
+}
+.ln-who {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 10px;
+  position: relative;
+}
+.ln-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 3px solid var(--ln-brass);
+  background: #6b4e2e;
+  color: #f4e8cc;
+  font-family: var(--font-headers);
+  font-size: 2rem;
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  /* Only the picture rises into the banner; the name stays clear of it */
+  margin-top: -38px;
+}
+.ln-app .ln-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.ln-who-text {
+  min-width: 0;
+  padding-top: 8px;
+}
+#ln-app .ln-me-name {
+  margin: 0;
+  font-family: var(--font-headers);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.ln-me-rank {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ln-brass);
+}
+.ln-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.ln-stats > div {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+  border: 1px solid var(--border-color);
+  text-align: center;
+}
+.ln-stats .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-stats dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.ln-stats dd {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+.ln-place {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+}
+.ln-place .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-place[hidden] {
+  display: none;
+}
+@media (max-width: 420px) {
+  .ln-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The tabs under the game (owner, 2026-12-18): one part at a time, so the page is short on a
+   phone. A bar of equal buttons, the icon over the name on a narrow screen. */
+.ln-tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 14px;
+  padding: 3px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ln-tab[hidden] {
+  display: none;
+}
+.ln-tab span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ln-tab:hover {
+  color: var(--text-main);
+}
+.ln-tab[aria-selected='true'] {
+  background: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-tab:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+@media (max-width: 560px) {
+  .ln-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 2px;
+    font-size: 0.72rem;
+  }
+  .ln-tab .ui-ic {
+    width: 18px;
+    height: 18px;
+  }
+}
+.ln-tabs-toast:empty {
+  display: none;
+}
+.ln-panel[hidden] {
+  display: none;
+}
+.ln-panel > .ln-me,
+.ln-panel > .ln-shop,
+.ln-panel > .ln-journal {
+  margin-top: 12px;
+}
+.ln-tab-card > .ln-shop-part:first-of-type {
+  margin-top: 0;
+}
+/* Under a tab's title row, the first part sits as the shop's columns do */
+#ln-app .ln-tab-card > .ln-shop-head + .ln-shop-part {
+  margin-top: 10px;
+}
+.ln-fire-card .ln-facts {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+  text-align: center;
+}
+
+/* The journal's sort, and the duplicates switch beside it */
+.ln-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.ln-filters .ln-sort {
+  margin-bottom: 0;
+}
+.ln-dupes-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 4px 14px;
+  border-radius: 999px;
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ln-dupes-btn[aria-pressed='true'] {
+  background: var(--ln-brass);
+  border-color: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-dupes-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-dupes-n:not(:empty) {
+  min-width: 1.5em;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ln-brass) 30%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+.ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
+  background: rgba(28, 18, 8, 0.18);
+}
+.ln-dupes-none {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-dupes-none[hidden],
+.ln-cover[hidden],
+.ln-page[hidden] {
+  display: none;
+}
+.ln-spread:has(> .ln-page[hidden]) {
+  grid-template-columns: 1fr;
+}
+.ln-spread:has(> .ln-page[hidden])::after {
+  display: none;
+}
+.ln-spread:has(> .ln-page[hidden]) > .ln-page {
+  padding-inline: 16px;
+  border-top: 0;
+}
+
+/* Sort the journal: by rank or by rarity */
+.ln-sort {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.ln-sort-btn[aria-pressed='true'] {
+  background: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-sort-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 .ln-me-head {
   display: flex;
@@ -614,10 +1457,19 @@
   width: 70%;
   color: #8a6939;
 }
-/* Not found yet: the ink silhouette of the sticker */
-.ln-slot:not(.is-owned) .ln-art img {
-  filter: brightness(0) sepia(1) saturate(0.6);
+/* Not found yet: the ink silhouette of the sticker, a mask (no picture to long-press) */
+.ln-art .ln-sil {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: #000;
   opacity: 0.22;
+  -webkit-mask: var(--sil) center / contain no-repeat;
+  mask: var(--sil) center / contain no-repeat;
+}
+.ln-slot {
+  -webkit-touch-callout: none;
 }
 .ln-slot:not(.is-owned) .ln-art .ln-shape {
   opacity: 0.3;
@@ -760,6 +1612,12 @@
   color: #3a2614;
   text-align: center;
 }
+/* No message yet: the line takes no room (the pop-up's 15px gap cancelled too), but stays in
+   the page so screen readers still hear a message when one comes */
+.ln-inspect .ln-toast:empty {
+  min-height: 0;
+  margin: -15px 0 0;
+}
 .ln-inspect::backdrop {
   background: rgba(6, 5, 4, 0.7);
 }
@@ -779,6 +1637,18 @@
 }
 .ln-inspect.is-shiny .ln-inspect-art img {
   filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.8));
+}
+/* A Shiny with animated effects: the effects lie exactly on the sticker */
+.ln-fx {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.ln-inspect.is-shiny .ln-inspect-art .ln-fx .ln-fx-top {
+  position: absolute;
+  inset: 0;
+  filter: none;
 }
 .ln-inspect-name {
   margin: 10px 0 2px;
@@ -823,6 +1693,1984 @@
   .ln-drop,
   .ln-slot.is-shiny .ln-art::before,
   .ln-slot.is-new .ln-art {
+    animation: none;
+  }
+}
+
+/* Themes (owner, 2026-12-15): Christmas and New Year put the brazier in a courtyard scene,
+   on the middle of its round floor; Classic keeps the plain frame. Every brazier picture is
+   330×391 with its base's middle (the plinth's widest point) at row 337, so with the picture
+   46% of the stage's width that point is 10% of the stage's height above the picture's
+   bottom. `--ln-floor` is the picture's bottom: the floor circle's middle (Christmas 19.8%,
+   New Year 19.5% from the bottom) less 10%.
+   Each scene is two paintings (owner, 2026-12-18): the courtyard unlit (`--ln-scene`) and the
+   fire's light alone (`--ln-light`, tinted to the flame's colour: js/lantern.js sets it),
+   screened over it as strongly as the fire burns, with a glow round the brazier's foot. */
+.ln-app[data-ln-theme='christmas'] {
+  --ln-scene: url('/images/lantern/christmas/scene-base.webp');
+  --ln-front: url('/images/lantern/christmas/scene-front.webp');
+  --ln-floor: 9.8%;
+}
+.ln-app[data-ln-theme='newyear'] {
+  --ln-scene: url('/images/lantern/newyear/scene-base.webp');
+  --ln-front: url('/images/lantern/newyear/scene-front.webp');
+  --ln-floor: 9.5%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-stage::before,
+.ln-app[data-ln-theme='newyear'] .ln-stage::before,
+.ln-app[data-ln-theme='christmas'] .ln-front::before,
+.ln-app[data-ln-theme='newyear'] .ln-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      50% 28% at 50% 72%,
+      rgba(var(--ln-glow, 251, 146, 60), 0.45),
+      transparent
+    ),
+    var(--ln-light, none) center / cover no-repeat;
+  background-blend-mode: screen, normal;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.ln-app[data-ln-theme][data-state='smoldering'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='smoldering'] .ln-front::before {
+  opacity: 0.4;
+}
+.ln-app[data-ln-theme][data-state='steady'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='steady'] .ln-front::before {
+  opacity: 0.75;
+}
+.ln-app[data-ln-theme][data-state='roaring'] .ln-stage::before,
+.ln-app[data-ln-theme][data-state='roaring'] .ln-front::before {
+  opacity: 1;
+}
+.ln-app[data-ln-theme='christmas'] .ln-stage,
+.ln-app[data-ln-theme='newyear'] .ln-stage {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141a2a var(--ln-scene) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 35%, transparent);
+}
+.ln-app[data-ln-theme='christmas'] .ln-brazier,
+.ln-app[data-ln-theme='newyear'] .ln-brazier {
+  position: absolute;
+  left: 27%;
+  bottom: var(--ln-floor);
+  width: 46%;
+}
+/* A soft shadow under the brazier, on the scene's floor */
+.ln-app[data-ln-theme='christmas'] .ln-brazier::before,
+.ln-app[data-ln-theme='newyear'] .ln-brazier::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+}
+/* In a scene, the gale fills it and the thief stands on its floor, left of the brazier */
+.ln-app[data-ln-theme='christmas'] .ln-gale,
+.ln-app[data-ln-theme='newyear'] .ln-gale {
+  inset: 0;
+  border-radius: 0;
+}
+/* Their feet on the open floor, behind the crates and gifts at the front (owner, 2026-12-23:
+   they "often appear in odd places in the image, such as on top of boxes"). As the Discord
+   picture's (FIGURES, SCENE_FEET in api/_lantern_eventpic.js) */
+.ln-app[data-ln-theme='christmas'] .ln-thief,
+.ln-app[data-ln-theme='newyear'] .ln-thief {
+  left: 12%;
+  bottom: 13%;
+  /* (a little smaller than at first, to the townsfolk's size: owner, 2026-12-23) */
+  width: 24%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-caravan,
+.ln-app[data-ln-theme='newyear'] .ln-caravan {
+  left: 4.5%;
+  bottom: 13%;
+  width: 32%;
+}
+/* The Style tab's character: a line that opens a grid of faces, four across (drawChars) */
+.ln-chars > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.ln-chars > summary::-webkit-details-marker {
+  display: none;
+}
+.ln-char-art img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+.ln-char-any {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display, serif);
+  font-size: 1.6rem;
+  color: var(--ln-brass);
+}
+.ln-char-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 26rem;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-char {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ln-brass) 10%, var(--surface-card));
+  color: var(--text-main);
+  cursor: pointer;
+}
+.ln-char img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ln-char:where(:hover:not(:disabled), :focus-visible) {
+  border-color: var(--ln-brass);
+}
+.ln-char.is-worn {
+  border-color: var(--ln-brass);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ln-brass) 45%, transparent);
+}
+/* "Surprise me": a line of its own over the faces, so they stay whole rows of four */
+.ln-char-grid li:first-child {
+  grid-column: 1 / -1;
+}
+.ln-char[data-villager='0'] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: auto;
+  padding: 6px 10px;
+}
+.ln-char .ln-char-any {
+  width: auto;
+  height: auto;
+  font-size: 1.1rem;
+}
+.ln-char-auto {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+/* Who's been at the fire lately (owner, 2026-12-23; js/lantern.js drawCrowd): townsfolk on the
+   scene's floor, behind the brazier and the scene's front objects. Only in a scene. */
+.ln-crowd {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-crowd,
+.ln-app[data-ln-theme='newyear'] .ln-crowd {
+  display: block;
+  position: absolute;
+  inset: 0;
+  /* Its own layer, so the townsfolk sort among themselves and stay under the brazier */
+  z-index: 0;
+  pointer-events: none;
+}
+.ln-villager {
+  position: absolute;
+  transform: translateX(-50%);
+  animation: ln-villager-in 0.6s ease-out;
+}
+.ln-villager img {
+  display: block;
+  height: 100%;
+  width: auto;
+  filter: brightness(0.86) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.5));
+}
+/* Those right of the fire face it */
+.ln-villager[data-side='r'] img {
+  transform: scaleX(-1);
+}
+.ln-names {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-names,
+.ln-app[data-ln-theme='newyear'] .ln-names {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ln-villager-name {
+  position: absolute;
+  transform: translateX(-50%);
+  max-width: 5.5rem;
+  padding: 0 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Faded, so a figure behind a name shows through (owner, 2026-12-23); the text's own
+     shadow keeps it readable */
+  background: rgba(10, 14, 24, 0.45);
+  color: #f4e9cf;
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-shadow:
+    0 0 2px rgba(0, 0, 0, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.9);
+}
+.ln-villager-name.is-mine {
+  color: #1c1305;
+  background: color-mix(in srgb, color-mix(in srgb, var(--ln-brass) 88%, #fff) 68%, transparent);
+  text-shadow: 0 0 2px rgba(255, 244, 214, 0.9);
+}
+/* More than there are places: a small count in the corner */
+.ln-crowd[data-more]:not([data-more=''])::after {
+  content: attr(data-more);
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 100;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: rgba(10, 14, 24, 0.72);
+  color: #f4e9cf;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+/* An event's thief or trader stands on the left: the townsfolk there step away */
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'],
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager-name[data-side='l'] {
+  display: none;
+}
+@keyframes ln-villager-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-villager {
+    animation: none;
+  }
+}
+/* The scene's nearest objects, over the figures: the scene and its firelight drawn again,
+   cut to where those objects are (scene-front.webp, _scripts/lantern_scene_props.py) */
+.ln-front {
+  display: none;
+}
+.ln-app[data-ln-theme='christmas'] .ln-front,
+.ln-app[data-ln-theme='newyear'] .ln-front {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--ln-scene) center / cover no-repeat;
+  -webkit-mask: var(--ln-front) center / cover no-repeat;
+  mask: var(--ln-front) center / cover no-repeat;
+}
+.ln-app[data-ln-theme='christmas'] .ln-damp,
+.ln-app[data-ln-theme='newyear'] .ln-damp {
+  inset: 0;
+}
+.ln-app[data-ln-theme='christmas'] .ln-rain,
+.ln-app[data-ln-theme='newyear'] .ln-rain {
+  border-radius: 0;
+}
+.ln-app[data-ln-theme='christmas'] .ln-steam,
+.ln-app[data-ln-theme='newyear'] .ln-steam {
+  left: 38%;
+  bottom: 50%;
+  width: 22%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-steam + .ln-steam,
+.ln-app[data-ln-theme='newyear'] .ln-steam + .ln-steam {
+  left: 42%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-logs,
+.ln-app[data-ln-theme='newyear'] .ln-logs {
+  right: 6%;
+  bottom: 5%;
+  width: 24%;
+}
+.ln-app[data-ln-theme='christmas'] .ln-drop,
+.ln-app[data-ln-theme='newyear'] .ln-drop {
+  right: 3%;
+}
+
+/* The theme picker (Stewards) */
+.ln-theme-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+}
+.ln-theme-row[hidden] {
+  display: none;
+}
+.ln-theme-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.ln-theme-row select {
+  min-height: 34px;
+}
+/* The site's dropdown (js/site-select.js) takes the width its layout gives it */
+.ln-theme-row .site-select {
+  flex: 0 1 15rem;
+  min-width: 11rem;
+}
+.ln-theme-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Guests (owner, 2026-12-15): another alliance's players on a loose leaf of their own under
+   the journal, edged in ember so they read as apart from the set's pages */
+.ln-guests[hidden] {
+  display: none;
+}
+.ln-guest {
+  margin-top: 16px;
+  padding: 16px 16px 18px;
+  border-radius: 12px;
+  color: #3a2614;
+  background:
+    linear-gradient(rgba(249, 115, 22, 0.08), rgba(249, 115, 22, 0.08)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border: 2px solid #c2410c;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.4),
+    inset 0 0 30px rgba(68, 43, 18, 0.35);
+}
+.ln-guest .ln-page-meta {
+  color: #9a3412;
+  border-bottom: 2px solid rgba(194, 65, 12, 0.6);
+}
+.ln-guest-note {
+  margin: -4px 0 12px;
+  font-size: 0.82rem;
+  color: #5c3e1e;
+}
+.ln-guest-grid {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+/* Guests from afar (other servers): the same leaf, edged in night blue instead of ember */
+.ln-guest.is-afar {
+  background:
+    linear-gradient(rgba(37, 99, 235, 0.07), rgba(37, 99, 235, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+}
+.ln-guest.is-afar {
+  border-color: #1e3a8a;
+}
+.ln-guest.is-afar .ln-page-meta {
+  color: #1e3a8a;
+  border-bottom-color: rgba(30, 58, 138, 0.55);
+}
+
+/* Heroes (the game's own characters): the same leaf, edged in royal purple */
+.ln-guest.is-heroes {
+  background:
+    linear-gradient(rgba(147, 51, 234, 0.07), rgba(147, 51, 234, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #581c87;
+}
+.ln-guest.is-heroes .ln-page-meta {
+  color: #581c87;
+  border-bottom-color: rgba(88, 28, 135, 0.55);
+}
+
+/* Odds & ends (not players): the same leaf, edged in moss green */
+.ln-guest.is-extras {
+  background:
+    linear-gradient(rgba(101, 163, 13, 0.07), rgba(101, 163, 13, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #365314;
+}
+.ln-guest.is-extras .ln-page-meta {
+  color: #365314;
+  border-bottom-color: rgba(54, 83, 20, 0.55);
+}
+
+/* Achievements (earned, never found): the same leaf, edged in gold */
+.ln-guest.is-achieve {
+  background:
+    linear-gradient(rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.1)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #b45309;
+}
+.ln-guest.is-achieve .ln-page-meta {
+  color: #78350f;
+  border-bottom-color: rgba(180, 83, 9, 0.55);
+}
+.ln-guest.is-achieve .ln-slot-btn {
+  cursor: default;
+}
+.ln-achieve-level {
+  background: #d6cfc2;
+  color: #443b30;
+}
+.ln-ach-shiny {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+}
+.ln-ach-shiny.is-sure {
+  border-color: #ea580c;
+  color: #9a3412;
+}
+.ln-slot.is-owned .ln-achieve-level {
+  background: #fde68a;
+  color: #78350f;
+  border: 1px solid #d97706;
+}
+
+/* Coins on the profile card (step S3), and a booster burning */
+.ln-purse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.ln-purse .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-purse-boost {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+.ln-purse-boost[hidden] {
+  display: none;
+}
+
+/* The shop (steps S3b, S4a): the Hearth's shared upgrades and the Ember Market's boosters */
+.ln-shop {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ln-brass) 35%, var(--border-color));
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+}
+.ln-shop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#ln-app .ln-shop-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--font-headers);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ln-shop-head .ui-ic,
+.ln-shop-part h3 .ui-ic {
+  color: var(--ln-brass);
+}
+.ln-shop-coins {
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+/* Kept on the right, also when a long title pushes them onto the next line */
+.ln-shop-head .ln-shop-coins {
+  margin-left: auto;
+}
+.ln-shop-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+@media (max-width: 640px) {
+  .ln-shop-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+#ln-app .ln-shop-part h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 1rem;
+}
+.ln-shop-note {
+  margin: 4px 0 8px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-hearth,
+.ln-market {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-upgrade,
+.ln-booster,
+.ln-trader-title,
+.ln-trader-goal {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-upgrade-head,
+.ln-upgrade-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ln-upgrade-level {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+.ln-upgrade-effect {
+  margin: 4px 0 6px;
+  font-size: 0.82rem;
+}
+.ln-muted {
+  color: var(--text-muted);
+}
+/* The line to the tip jar under the game: small and quiet */
+.ln-support {
+  margin: 14px 0 4px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-support a {
+  color: inherit;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+.ln-upgrade-track {
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--border-color) 70%, transparent);
+}
+.ln-upgrade-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b45309, #f59e0b, #fde68a);
+}
+.ln-upgrade-foot {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-gifts {
+  display: inline-flex;
+  gap: 6px;
+}
+/* A Hearth upgrade, tighter: the bar and its count on the left, the Give buttons beside them */
+.ln-upgrade {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  align-items: center;
+}
+.ln-upgrade > .ln-upgrade-head,
+.ln-upgrade > .ln-upgrade-effect {
+  grid-column: 1 / -1;
+}
+.ln-upgrade > .ln-upgrade-foot {
+  display: contents;
+}
+.ln-upgrade > .ln-upgrade-track {
+  grid-column: 1;
+  grid-row: 3;
+}
+.ln-upgrade > .ln-upgrade-foot > :first-child {
+  grid-column: 1;
+  grid-row: 4;
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-upgrade > .ln-upgrade-foot > .ln-gifts {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+}
+.ln-give,
+.ln-buy,
+.ln-reroll-btn,
+.ln-burn-btn,
+.ln-merge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+/* A price or an amount stays on one line, whatever the text size or the language */
+.ln-give,
+.ln-buy {
+  white-space: nowrap;
+}
+/* Large and Larger text on a phone (js/theme-init.js): the Give buttons get their own row
+   under the bar, and a long description sits above its Buy button, not squeezed beside it */
+@media (max-width: 767px) {
+  html[data-text-size] .ln-upgrade > .ln-upgrade-track,
+  html[data-text-size] .ln-upgrade > .ln-upgrade-foot > :first-child {
+    grid-column: 1 / -1;
+  }
+  html[data-text-size] .ln-upgrade > .ln-upgrade-foot > .ln-gifts {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    justify-self: end;
+    margin-top: 6px;
+  }
+  html[data-text-size] .ln-trader-title {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  html[data-text-size] .ln-trader-title > div {
+    flex: 1 1 100%;
+  }
+}
+.ln-give .ui-ic,
+.ln-buy .ui-ic,
+.ln-reroll-btn .ui-ic,
+.ln-burn-btn .ui-ic,
+.ln-merge-btn .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+.ln-booster,
+.ln-trader-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ln-booster > div,
+.ln-trader-title > div {
+  display: grid;
+  min-width: 0;
+}
+.ln-booster-line {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-boost-on {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color) 45%, transparent);
+}
+.ln-boost-on[hidden] {
+  display: none;
+}
+
+/* Rerolling a spare copy, in the sticker's view (steps S3a, S4a) */
+.ln-reroll {
+  margin: 6px 0 4px;
+}
+.ln-reroll[hidden] {
+  display: none;
+}
+/* Alt art in the sticker's view (owner, 2026-12-18): a look at it while it's locked */
+.ln-alt {
+  margin: 6px 0 4px;
+}
+.ln-alt[hidden] {
+  display: none;
+}
+.ln-alt-look {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  text-align: start;
+}
+.ln-alt-look img {
+  flex: none;
+  width: 64px;
+  height: 80px;
+  object-fit: contain;
+}
+.ln-alt-btn,
+.ln-alt-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-alt-btn .ui-ic,
+.ln-alt-show .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+.ln-dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 4px;
+}
+.ln-dl[hidden] {
+  display: none;
+}
+.ln-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.ln-reroll-note {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.ln-reroll-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.ln-reroll-btn.is-shiny,
+.ln-burn-btn.is-shiny,
+.ln-merge-btn.is-shiny {
+  border-color: color-mix(in srgb, #fde68a 60%, var(--border-color));
+}
+/* Burning a spare copy for coins: pressed once, it asks to be pressed again */
+.ln-burn-btn .ui-ic {
+  color: #f97316;
+}
+.ln-inspect .btn.is-sure,
+.ln-inspect .btn.is-sure:hover,
+.ln-inspect .btn.is-sure:focus-visible {
+  color: #fff;
+  background: #c2410c;
+  border-color: #c2410c;
+}
+.ln-inspect .btn.is-sure .ui-ic {
+  color: #fff;
+}
+
+/* A spark round (step S4b): five lanterns across the top of the stage, sparks drawn on a
+   canvas from the flames up to them (js/lantern.js); the stage grows a band for the lanterns
+   in the Classic look (the scenes have room above the brazier) */
+.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-stage {
+  width: min(100%, 360px);
+  padding-top: 72px;
+}
+.ln-app.is-round:not([data-ln-theme='christmas']):not([data-ln-theme='newyear']) .ln-brazier {
+  width: 78%;
+  margin: 0 auto;
+}
+.ln-round {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.ln-round[hidden] {
+  display: none;
+}
+.ln-round-sparks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ln-lanterns {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  justify-items: center;
+  pointer-events: auto;
+}
+/* The rope they hang from (2026-12-18): tied to each lantern's ring, sagging between them */
+.ln-lanterns::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0 1 Q5 7 10 1 Q20 9 30 1 Q40 9 50 1 Q60 9 70 1 Q80 9 90 1 Q95 7 100 1' fill='none' stroke='%232b1d12' stroke-width='2.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* A hanging lantern (the painted one, as in Discord's picture): it sways a little, blazes when
+   a spark reaches it, and swings when pressed. Only the picture moves: the button stays
+   still, so a tap lands where the player aims */
+.ln-lantern {
+  --c: #c62828;
+  position: relative;
+  /* The whole column is the tap area; the picture is about a tenth of the scene's width, as
+     in Discord's (2026-12-18: at 11.5vw they were much too big) */
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.ln-lantern::after {
+  /* the lantern's own glow, behind it */
+  content: '';
+  position: absolute;
+  inset: 34% 16% 0%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent) 0%, transparent 70%);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  opacity: 0.7;
+}
+.ln-lantern .ln-lamp {
+  display: block;
+  width: 42%;
+  height: auto;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+  transform-origin: 50% 5.6%;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: ln-sway 3.2s ease-in-out infinite alternate;
+  transition: filter 0.2s ease;
+}
+.ln-lantern[data-col='1'] {
+  --c: #ef6c00;
+}
+.ln-lantern[data-col='1'] .ln-lamp {
+  animation-delay: -0.8s;
+}
+.ln-lantern[data-col='2'] {
+  --c: #fbc02d;
+}
+.ln-lantern[data-col='2'] .ln-lamp {
+  animation-delay: -1.9s;
+}
+.ln-lantern[data-col='3'] {
+  --c: #2e7d32;
+}
+.ln-lantern[data-col='3'] .ln-lamp {
+  animation-delay: -1.2s;
+}
+.ln-lantern[data-col='4'] {
+  --c: #1565c0;
+}
+.ln-lantern[data-col='4'] .ln-lamp {
+  animation-delay: -2.6s;
+}
+@keyframes ln-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+/* A spark has reached it: the flame flares and the glass blazes */
+.ln-lantern.is-ready::after {
+  opacity: 1;
+  transform: scale(1.35);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--c) 70%, #fff3b0) 0%,
+    color-mix(in srgb, var(--c) 45%, transparent) 40%,
+    transparent 72%
+  );
+}
+.ln-lantern.is-ready .ln-lamp {
+  filter: drop-shadow(0 0 6px #fff3b0) drop-shadow(0 0 12px var(--c)) brightness(1.35);
+}
+.ln-lantern.is-pressed .ln-lamp {
+  animation: ln-swing 0.45s ease-out;
+}
+@keyframes ln-swing {
+  20% {
+    transform: rotate(-12deg);
+  }
+  55% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+.ln-lantern:focus-visible {
+  outline: none;
+}
+.ln-lantern:focus-visible .ln-lamp {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.ln-lanterns.is-resting .ln-lantern {
+  filter: grayscale(0.7) brightness(0.7);
+  cursor: wait;
+}
+.ln-round-time {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.ln-round-time-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #fb923c, #fde68a);
+}
+.ln-round-info {
+  margin: 6px 0 2px;
+  text-align: center;
+}
+.ln-round-info[hidden] {
+  display: none;
+}
+.ln-round-title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+.ln-round-help {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-app:not(.is-round) .ln-round-title,
+.ln-app:not(.is-round) .ln-round-help {
+  display: none;
+}
+.ln-round-scores {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.ln-round-toast {
+  min-height: 1.3em;
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+}
+.ln-round-toast[data-tone='ok'] {
+  color: var(--accent-color);
+}
+.ln-round-toast[data-tone='bad'] {
+  color: #f87171;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-lantern .ln-lamp,
+  .ln-lantern.is-pressed .ln-lamp {
+    animation: none;
+  }
+  .ln-lantern::after,
+  .ln-lantern .ln-lamp {
+    transition: none;
+  }
+}
+
+/* The shop's Titles (2026-12-18): three groups of rows, each with what it takes */
+.ln-titles-part {
+  margin-top: 14px;
+}
+.ln-titles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 780px) {
+  .ln-titles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ln-title-group h4 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-title-group ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-tt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-tt-row > div {
+  display: grid;
+  min-width: 0;
+}
+.ln-title-how {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.ln-tt-row.is-locked strong {
+  color: var(--text-muted);
+}
+.ln-tt-row.is-worn {
+  border-color: color-mix(in srgb, var(--ln-brass) 70%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ln-brass) 40%, transparent);
+}
+.ln-title-worn {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ln-brass);
+}
+.ln-wear,
+.ln-flame-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-wear .ui-ic,
+.ln-flame-btn .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+.ln-title-back {
+  margin-top: 8px;
+}
+
+/* The Wandering Trader (2026-12-18): the title of the week beside the alliance's goal */
+.ln-trader {
+  margin-top: 14px;
+}
+.ln-trader-ends {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.ln-trader-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .ln-trader-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.ln-trader-title {
+  border-color: color-mix(in srgb, var(--ln-brass) 55%, var(--border-color));
+}
+.ln-goal-give {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.ln-goal-give .ui-ic {
+  width: 15px;
+  height: 15px;
+  color: var(--ln-brass);
+}
+
+/* Flame colours (2026-12-18): the brazier's glow in the last stoker's colour (its pictures and
+   embers are chosen in js/lantern.js) */
+.ln-app[data-ln-flame='red'] {
+  --ln-glow: 248, 113, 113;
+  --ln-glow-deep: 185, 28, 28;
+}
+.ln-app[data-ln-flame='blue'] {
+  --ln-glow: 56, 189, 248;
+  --ln-glow-deep: 3, 105, 161;
+}
+.ln-app[data-ln-flame='green'] {
+  --ln-glow: 74, 222, 128;
+  --ln-glow-deep: 21, 128, 61;
+}
+.ln-app[data-ln-flame='violet'] {
+  --ln-glow: 192, 132, 252;
+  --ln-glow-deep: 126, 34, 206;
+}
+.ln-app[data-ln-flame='pink'] {
+  --ln-glow: 244, 114, 182;
+  --ln-glow-deep: 190, 24, 93;
+}
+.ln-app[data-ln-flame='teal'] {
+  --ln-glow: 45, 212, 191;
+  --ln-glow-deep: 15, 118, 110;
+}
+.ln-app[data-ln-flame='copper'] {
+  --ln-glow: 244, 98, 42;
+  --ln-glow-deep: 154, 52, 18;
+}
+.ln-app[data-ln-flame='ice'] {
+  --ln-glow: 165, 243, 252;
+  --ln-glow-deep: 34, 163, 184;
+}
+.ln-app[data-ln-flame='white'] {
+  --ln-glow: 241, 245, 249;
+  --ln-glow-deep: 148, 163, 184;
+}
+/* Black burns over a colour (2026-12-22): that colour's light, dimmer, with a dark heart to
+   the aura; gold over gold, over white a white one */
+.ln-app[data-ln-flame='gold-black'] {
+  --ln-glow: 214, 150, 40;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='white-black'] {
+  --ln-glow: 200, 206, 216;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='red-black'] {
+  --ln-glow: 196, 84, 84;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='blue-black'] {
+  --ln-glow: 40, 140, 190;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='green-black'] {
+  --ln-glow: 52, 165, 92;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='violet-black'] {
+  --ln-glow: 146, 96, 196;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='pink-black'] {
+  --ln-glow: 188, 88, 140;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='teal-black'] {
+  --ln-glow: 35, 163, 147;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='copper-black'] {
+  --ln-glow: 188, 75, 32;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='ice-black'] {
+  --ln-glow: 127, 187, 194;
+  --ln-glow-deep: 11, 11, 15;
+}
+/* The shop's flame colours: a swatch each */
+.ln-flames-part {
+  margin-top: 14px;
+}
+/* A row of small swatches: side by side, scrolled sideways on a narrow screen (the next one
+   peeks in, so it's seen to scroll) and wrapped on a wide one. Under it, .ln-pick: the picked
+   swatch's line (owner, 2026-12-23: "a more refined UI that takes less space") */
+.ln-flames {
+  display: flex;
+  gap: 6px;
+  margin: 0 -10px;
+  padding: 4px 10px 8px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+@media (min-width: 700px) {
+  .ln-flames {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+.ln-flame {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+.ln-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ln-flame.is-worn .ln-swatch {
+  border-color: color-mix(in srgb, var(--ln-brass) 70%, transparent);
+}
+.ln-flame.is-picked .ln-swatch {
+  border-color: var(--ln-brass);
+  background: color-mix(in srgb, var(--ln-brass) 22%, var(--surface-card));
+  box-shadow: inset 0 0 0 1px var(--ln-brass);
+}
+.ln-swatch:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.ln-swatch-mark {
+  display: inline-flex;
+  color: var(--ln-brass);
+}
+.ln-swatch-mark .ui-ic {
+  width: 14px;
+  height: 14px;
+}
+.ln-swatch-cost {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ln-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 70%, #000 6%);
+}
+.ln-pick:empty {
+  display: none;
+}
+.ln-pick-art {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+/* Up to two buttons (the colour's, and Black's), one above the other */
+.ln-pick-acts {
+  display: grid;
+  gap: 4px;
+  justify-items: stretch;
+  flex-shrink: 0;
+  text-align: right;
+}
+.ln-pick-acts .ln-flame-dot {
+  width: 12px;
+  height: 12px;
+}
+/* Black's swatch is a switch, not one of the row's colours: set a little apart */
+.ln-flame-dark {
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-color);
+}
+.ln-pick-text {
+  display: grid;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ln-flame-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.ln-flame-dot {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 65%, var(--hot) 0%, var(--warm) 45%, var(--dim) 100%);
+  box-shadow: 0 0 8px var(--warm);
+}
+
+/* Frames and album covers (owner, 2026-12-18; api/_lantern_looks.js): the shop's pictures */
+.ln-look-pic {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #1a1410;
+}
+.ln-look-plain.is-frame {
+  border-radius: 50%;
+  border: 3px solid var(--ln-brass);
+  background: #6b4e2e;
+}
+.ln-look-plain.is-cover {
+  background: linear-gradient(135deg, #3c2616 0%, #24150b 55%, #342012 100%);
+  box-shadow: inset 0 0 0 4px #e9dab6;
+}
+/* The Ring of Fire round the profile picture: its hole (356 of 1024 across) meets the
+   picture's edge, so the picture is 69.5% of the frame */
+.ln-app[data-ln-frame] .ln-avatar {
+  position: relative;
+  overflow: visible;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -22%;
+  pointer-events: none;
+  background: url('/images/lantern/looks/frame-fire.webp') center / contain no-repeat;
+}
+.ln-app[data-ln-frame='fire'] .ln-avatar #ln-initial {
+  position: relative;
+}
+/* The Burning Tome: the album is as tall as its stickers, so the book is three pictures
+   (_scripts/lantern_tome.py, from Gemini's top, middle and bottom, 2576 px wide): the top and
+   the bottom, and the middle repeated a whole number of times between them (blended to join
+   without a line, whatever the count). Every size is a share of the book's width (as padding
+   and margins in % are): the top and bottom 805 px tall, their parchment from 206 down and to
+   524 down, so the pages start and end inside it; the pages from x 300 to 2207, the spine
+   between them 17% of that. On a phone, where the pages stack, a one-page book (1940 wide). */
+.ln-app[data-ln-cover='fire'] .ln-cover {
+  box-sizing: border-box;
+  /* At least the top and the bottom */
+  aspect-ratio: 2576 / 1610;
+  padding: 31.25% 0;
+  border: 0;
+  border-radius: 6px;
+  background:
+    url('/images/lantern/looks/cover-fire-top.webp') center top / 100% auto no-repeat border-box,
+    url('/images/lantern/looks/cover-fire-bot.webp') center bottom / 100% auto no-repeat
+      border-box,
+    url('/images/lantern/looks/cover-fire-mid.webp') center top / 100% auto no-repeat round
+      content-box content-box;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread {
+  margin: -23.25% 14.3% -20.35% 11.65%;
+  column-gap: 17%;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-spread::after {
+  display: none;
+}
+.ln-app[data-ln-cover='fire'] .ln-page:first-child {
+  padding-right: 6px;
+}
+.ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+  padding-left: 6px;
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-cover='fire'] .ln-cover {
+    aspect-ratio: 1940 / 1610;
+    padding: 41.5% 0;
+    background:
+      url('/images/lantern/looks/cover-fire-page-top.webp') center top / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-bot.webp') center bottom / 100% auto no-repeat
+        border-box,
+      url('/images/lantern/looks/cover-fire-page-mid.webp') center top / 100% auto no-repeat
+        round content-box content-box;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-spread {
+    margin: -30.9% 15.5% -27%;
+    column-gap: 0;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
+    padding-right: 8px;
+  }
+  .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
+    padding-left: 8px;
+  }
+}
+/* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and
+   the book should follow the flame"; data-ln-look-flame, js/lantern.js), made by
+   _scripts/lantern_looks_colours.mjs. Gold is the pictures above. */
+.ln-app[data-ln-look-flame='blue'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/blue/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='blue'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/blue/cover-fire-top.webp'), url('/images/lantern/looks/blue/cover-fire-bot.webp'),
+    url('/images/lantern/looks/blue/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='green'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/green/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='green'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/green/cover-fire-top.webp'), url('/images/lantern/looks/green/cover-fire-bot.webp'),
+    url('/images/lantern/looks/green/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='red'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='violet'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/violet/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red/cover-fire-top.webp'), url('/images/lantern/looks/red/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/violet/cover-fire-top.webp'), url('/images/lantern/looks/violet/cover-fire-bot.webp'),
+    url('/images/lantern/looks/violet/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='white'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/white/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='white'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/white/cover-fire-top.webp'), url('/images/lantern/looks/white/cover-fire-bot.webp'),
+    url('/images/lantern/looks/white/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/black/cover-fire-top.webp'), url('/images/lantern/looks/black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='blue-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/blue-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='blue-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/blue-black/cover-fire-top.webp'), url('/images/lantern/looks/blue-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/blue-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='green-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/green-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='green-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/green-black/cover-fire-top.webp'), url('/images/lantern/looks/green-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/green-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='gold-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/gold-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='red-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/red-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='violet-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/violet-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='gold-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/gold-black/cover-fire-top.webp'), url('/images/lantern/looks/gold-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/gold-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/red-black/cover-fire-top.webp'), url('/images/lantern/looks/red-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/red-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='violet-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/violet-black/cover-fire-top.webp'), url('/images/lantern/looks/violet-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/violet-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='pink'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink/cover-fire-top.webp'), url('/images/lantern/looks/pink/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='pink-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/pink-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='pink-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/pink-black/cover-fire-top.webp'), url('/images/lantern/looks/pink-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/pink-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal/cover-fire-top.webp'), url('/images/lantern/looks/teal/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='teal-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/teal-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='teal-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/teal-black/cover-fire-top.webp'), url('/images/lantern/looks/teal-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/teal-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper/cover-fire-top.webp'), url('/images/lantern/looks/copper/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='copper-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/copper-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='copper-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/copper-black/cover-fire-top.webp'), url('/images/lantern/looks/copper-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/copper-black/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice/cover-fire-top.webp'), url('/images/lantern/looks/ice/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='ice-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/ice-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='ice-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/ice-black/cover-fire-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/ice-black/cover-fire-mid.webp');
+}
+@media (max-width: 640px) {
+  .ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink/cover-fire-page-top.webp'), url('/images/lantern/looks/pink/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='pink-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/pink-black/cover-fire-page-top.webp'), url('/images/lantern/looks/pink-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/pink-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal/cover-fire-page-top.webp'), url('/images/lantern/looks/teal/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='teal-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/teal-black/cover-fire-page-top.webp'), url('/images/lantern/looks/teal-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/teal-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper/cover-fire-page-top.webp'), url('/images/lantern/looks/copper/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='copper-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/copper-black/cover-fire-page-top.webp'), url('/images/lantern/looks/copper-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/copper-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice/cover-fire-page-top.webp'), url('/images/lantern/looks/ice/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='ice-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/ice-black/cover-fire-page-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/ice-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='blue-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/blue-black/cover-fire-page-top.webp'), url('/images/lantern/looks/blue-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/blue-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='green-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/green-black/cover-fire-page-top.webp'), url('/images/lantern/looks/green-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/green-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='gold-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/gold-black/cover-fire-page-top.webp'), url('/images/lantern/looks/gold-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/gold-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='red-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red-black/cover-fire-page-top.webp'), url('/images/lantern/looks/red-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='violet-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/violet-black/cover-fire-page-top.webp'), url('/images/lantern/looks/violet-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/violet-black/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='blue'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/blue/cover-fire-page-top.webp'), url('/images/lantern/looks/blue/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/blue/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='green'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/green/cover-fire-page-top.webp'), url('/images/lantern/looks/green/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/green/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='red'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/red/cover-fire-page-top.webp'), url('/images/lantern/looks/red/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/red/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='violet'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/violet/cover-fire-page-top.webp'), url('/images/lantern/looks/violet/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/violet/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='white'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/white/cover-fire-page-top.webp'), url('/images/lantern/looks/white/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/white/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/black/cover-fire-page-top.webp'), url('/images/lantern/looks/black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/black/cover-fire-page-mid.webp');
+  }
+}
+
+/* Burning a spare copy (owner, 2026-12-18): the sticker chars and burns away from the bottom
+   up behind a ragged glowing edge (two copies of its picture under moving masks, made in
+   js/lantern.js), embers rise and the coins pop up; then it comes back, one copy fewer. */
+.ln-inspect-art.is-burning > :not(.ln-burn-fx):not(.ln-merge-fx) {
+  visibility: hidden;
+}
+.ln-burn-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ln-burn-copy {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--burn-keep) 0 22% / 100% 300% no-repeat;
+  mask: var(--burn-keep) 0 22% / 100% 300% no-repeat;
+  animation:
+    ln-burn-up 1.7s linear 0.1s forwards,
+    ln-char 1.7s ease-in 0.1s forwards;
+}
+/* The glowing edge: fire colours under the moving edge, cut to the sticker's shape */
+.ln-burn-glow {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 3px #ffb03a) drop-shadow(0 0 8px rgba(255, 90, 10, 0.8));
+}
+.ln-burn-edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #ff4d00, #ff9a1f 45%, #ffe08a);
+  -webkit-mask:
+    var(--burn-edge) 0 22% / 100% 300% no-repeat,
+    var(--burn-pic, linear-gradient(#000, #000)) center / contain no-repeat;
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--burn-edge) 0 22% / 100% 300% no-repeat,
+    var(--burn-pic, linear-gradient(#000, #000)) center / contain no-repeat;
+  mask-composite: intersect;
+  animation: ln-burn-up2 1.7s linear 0.1s forwards;
+}
+.ln-burn-edge.is-char {
+  background: #2b1607;
+  -webkit-mask-image: var(--burn-char), var(--burn-pic, linear-gradient(#000, #000));
+  mask-image: var(--burn-char), var(--burn-pic, linear-gradient(#000, #000));
+}
+@keyframes ln-burn-up2 {
+  from {
+    -webkit-mask-position:
+      0 22%,
+      center;
+    mask-position:
+      0 22%,
+      center;
+  }
+  to {
+    -webkit-mask-position:
+      0 78%,
+      center;
+    mask-position:
+      0 78%,
+      center;
+  }
+}
+@keyframes ln-burn-up {
+  from {
+    -webkit-mask-position: 0 22%;
+    mask-position: 0 22%;
+  }
+  to {
+    -webkit-mask-position: 0 78%;
+    mask-position: 0 78%;
+  }
+}
+@keyframes ln-char {
+  to {
+    filter: sepia(0.8) brightness(0.55) contrast(1.15);
+  }
+}
+.ln-burn-ember {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--at);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffd27a;
+  box-shadow:
+    0 0 6px 2px rgba(255, 140, 40, 0.85),
+    0 0 12px 4px rgba(255, 90, 20, 0.35);
+  opacity: 0;
+  animation: ln-ember-rise 0.9s ease-out var(--delay) forwards;
+}
+@keyframes ln-ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(var(--rise) * -1)) scale(0.4);
+  }
+}
+.ln-burn-coins {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(36, 21, 8, 0.78);
+  color: #ffe2a3;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: 0 0 14px rgba(255, 150, 50, 0.55);
+  opacity: 0;
+  transform: translate(-50%, 0);
+  animation: ln-coins-pop 0.9s ease-out 1.25s forwards;
+}
+.ln-burn-coins .ui-ic {
+  width: 18px;
+  height: 18px;
+  color: var(--ln-brass);
+}
+@keyframes ln-coins-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.8);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1);
+  }
+}
+/* Still motion: the copy fades and the coins show */
+.ln-burn-fx.is-still .ln-burn-copy {
+  -webkit-mask: none;
+  mask: none;
+  animation: ln-burn-fade 0.5s ease-out forwards;
+}
+.ln-burn-fx.is-still .ln-burn-coins {
+  animation: none;
+  opacity: 1;
+}
+@keyframes ln-burn-fade {
+  to {
+    opacity: 0;
+  }
+}
+/* Merging spare copies (owner, 2026-12-21): a vortex opens (a strip of 43 frames, played at
+   12 a second, in the new rarity's colour; _scripts/merge_fx.py), the copies used spiral into
+   it, it bursts at 1.58 s and the new sticker comes out of it (js/lantern.js mergeFx). */
+.ln-merge-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ln-merge-vortex {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: no-repeat 0 0 / 4300% 100%;
+  animation: ln-merge-frames 3.58s steps(43, jump-none) forwards;
+}
+@keyframes ln-merge-frames {
+  to {
+    background-position: 100% 0;
+  }
+}
+.ln-merge-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a));
+  animation: ln-merge-spin 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
+}
+@keyframes ln-merge-spin {
+  to {
+    transform: rotate(calc(var(--a) + 330deg));
+  }
+}
+.ln-merge-copy {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 70px;
+  height: 70px;
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(-78px) rotate(calc(var(--a) * -1));
+  animation:
+    ln-merge-in 0.3s ease-out var(--delay) forwards,
+    ln-merge-pull 1.15s cubic-bezier(0.5, 0, 0.85, 0.5) calc(0.45s + var(--delay)) forwards;
+}
+.ln-merge-copy img,
+.ln-merge-blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px var(--merge-glow));
+}
+.ln-merge-blank {
+  border-radius: 50%;
+  background: var(--merge-glow);
+}
+@keyframes ln-merge-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ln-merge-pull {
+  from {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(0) rotate(calc(var(--a) * -1 - 200deg)) scale(0.15);
+  }
+}
+.ln-merge-new {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.3);
+  animation: ln-merge-out 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 1.62s forwards;
+}
+.ln-merge-new img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 12px var(--merge-glow));
+}
+@keyframes ln-merge-out {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+/* Still motion: the new sticker fades in */
+.ln-merge-fx.is-still .ln-merge-new {
+  transform: none;
+  animation: ln-merge-in 0.5s ease-out forwards;
+}
+.ln-inspect-art.is-back > * {
+  animation: ln-burn-back 0.6s ease-out;
+}
+@keyframes ln-burn-back {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ln-inspect-art.is-back > * {
     animation: none;
   }
 }

@@ -228,26 +228,40 @@ function sync() {
   status.textContent = text;
 }
 
+// The three buttons are inside the map's box, which is drawn afresh when the season is
+// switched (js/map.js switchSeason) and replaced on a Turbo visit back to the page; this
+// module is loaded once. So they are bound again each time a map starts (review, 2026-12-23:
+// after a switch to Season 2, or leaving the page and coming back, Alliance plan, Save and
+// Undo did nothing until a reload), and the document's listener only once.
+let lastSeen = '';
+let watching = false;
 function init() {
   const button = document.getElementById('btn-plan-alliance');
-  if (!button || button.dataset.bound) return;
-  button.dataset.bound = 'true';
-  button.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (!button.disabled && !allianceLooking() && boardLooking() !== 'ours') show();
-  });
-  document.getElementById('btn-alliance-save')?.addEventListener('click', save);
-  document.getElementById('btn-alliance-undo')?.addEventListener('click', undo);
-  // A message ("Saved for MIA.") stays until the plan is edited or another view is chosen
-  let last = '';
-  document.addEventListener('map:planner-sync', () => {
-    const now = `${allianceLooking()}|${JSON.stringify(planChangesMap())}`;
-    if (now !== last && !busy) note = '';
-    last = now;
-    sync();
-  });
+  if (!button) return;
+  if (!button.dataset.bound) {
+    button.dataset.bound = 'true';
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!button.disabled && !allianceLooking() && boardLooking() !== 'ours') show();
+    });
+    document.getElementById('btn-alliance-save')?.addEventListener('click', save);
+    document.getElementById('btn-alliance-undo')?.addEventListener('click', undo);
+  }
+  if (!watching) {
+    watching = true;
+    // A message ("Saved for MIA.") stays until the plan is edited or another view is chosen
+    document.addEventListener('map:planner-sync', () => {
+      const now = `${allianceLooking()}|${JSON.stringify(planChangesMap())}`;
+      if (now !== lastSeen && !busy) note = '';
+      lastSeen = now;
+      sync();
+    });
+  }
   sync();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
+for (const event of ['turbo:load', 'turbo:frame-render', 'map:restart']) {
+  document.addEventListener(event, init);
+}

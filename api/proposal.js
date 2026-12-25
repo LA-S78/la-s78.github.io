@@ -3,10 +3,12 @@
 // to approve. Requires a login pass (api/_tokens.js), checks size and shape, and limits
 // R4/R5 to a few proposals per day.
 // Also hosts: alliance pictures (api/_alliance_images.js; /alliance-images/* via vercel.json)
+// and new stickers from Steward Tools (api/_lantern_new.js: ?new_sticker=, type lantern_sticker*)
 // and the game's frames and portraits (/game-art/*, api/_game_art.js). See docs/API-MAP.md.
 import { sendForm } from './_discord_send.js';
 import { verifySessionToken } from './_tokens.js';
 import { isSteward } from './_stewards.js';
+import { freshSession } from './_session_fresh.js';
 import { inLanguage, say, utcTime } from './_messages.js';
 import {
   isGistConfigured,
@@ -22,7 +24,11 @@ import { overrideCorrected, overridesOnHold } from './_cycle_clock.js';
 import { defendingAlliance } from './_rotation_schedule.js';
 import { MAX_IDS, canSeal, idPatternFor, knownAsText, resolveProposalIds } from './_blacklist.js';
 import s2Squares from './_cities_s2_data.js';
-import { SEASON2_SQUARE } from './_map_seasons.js';
+import { SEASON2_SQUARE, proposalSeason } from './_map_seasons.js';
+import s1Cities from './_cities_data.js';
+import { withUsage } from './_usage.js';
+import { store } from './_map_session.js';
+import { BLUEPRINT_VERSION, changeLines, proposalChanges } from './_standings_proposal.js';
 
 const POOL_LIMITS = {
   commanders_will: 5,
@@ -43,7 +49,13 @@ const DAILY_LIMIT = 5;
 const DAY_MS = 24 * 3600 * 1000;
 const LOG_FILE = 'proposal-log.json';
 
-export default function handler(req, res) {
+/** This site's address (the test site's own pictures on the test site), never another host. */
+const siteOf = (req) =>
+  String(req.headers?.host || '').toLowerCase() === 'dev.la-s78.app'
+    ? 'https://dev.la-s78.app'
+    : 'https://la-s78.app';
+
+function handler(req, res) {
   return inLanguage(req, () => respond(req, res));
 }
 
@@ -51,9 +63,20 @@ async function respond(req, res) {
   // Alliance images (api/_alliance_images.js) and our copies of the game's frames and
   // default portraits (api/_game_art.js) share this endpoint.
   const gameArt = req.method === 'GET' && req.query?.game_art;
-  if (gameArt || isImageRequest(req)) {
+  // The lantern's Discord picture during an event (api/_lantern_eventpic.js, /lantern-pic/*),
+  // loaded only when asked for: drawing pictures needs more code than the rest of this endpoint
+  const lanternPic = req.method === 'GET' && req.query?.lantern_pic;
+  if (gameArt || lanternPic || isImageRequest(req)) {
     try {
-      const out = gameArt ? await serveGameArt(String(gameArt)) : await handleImageRequest(req);
+      const out = lanternPic
+        ? await (
+            await import('./_lantern_eventpic.js')
+          ).serveLanternPic(String(lanternPic), {
+            site: siteOf(req),
+          })
+        : gameArt
+          ? await serveGameArt(String(gameArt))
+          : await handleImageRequest(req);
       if (out.image) {
         res.setHeader('Content-Type', out.contentType);
         res.setHeader('Cache-Control', out.cache);
@@ -69,6 +92,24 @@ async function respond(req, res) {
     }
   }
 
+  // The tip jar (api/_tip_jar.js): the lantern's total, and Ko-fi's webhook for each tip
+  if ((req.method === 'GET' && req.query?.tip_jar) || (req.method === 'POST' && req.query?.kofi)) {
+    const { handleTipJar } = await import('./_tip_jar.js');
+    return handleTipJar(req, res);
+  }
+
+  // New stickers from Steward Tools (api/_lantern_new.js), loaded only when asked for
+  if (
+    (req.method === 'GET' && req.query?.new_sticker) ||
+    (req.method === 'POST' && String(req.body?.type || '').startsWith('lantern_sticker'))
+  ) {
+    const { handleNewSticker } = await import('./_lantern_new.js');
+    return handleNewSticker(req, res, {
+      verify: (token) => verifySessionToken(token, process.env.DISCORD_BOT_TOKEN),
+      isSteward,
+    });
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -80,7 +121,9 @@ async function respond(req, res) {
 
   // 1. Who is sending: the signed login pass from /api/verify (never the name the page sends).
   const authHeader = String(req.headers?.authorization || '');
-  const session = verifySessionToken(authHeader.replace(/^Bearer\s+/i, ''), botToken);
+  const session = await freshSession(
+    verifySessionToken(authHeader.replace(/^Bearer\s+/i, ''), botToken),
+  );
   if (!session) {
     return res.status(401).json({
       error: say('api_proposals.login_required'),
@@ -101,11 +144,29 @@ async function respond(req, res) {
 
   // 3. Daily limit (Stewards have none). Fails closed: if the log can't be read, nothing is sent.
   let log = null;
+  // One of a person's proposals at a time (2026-12-24: several sent together each read the
+  // log before any was counted, so all went out however many the limit allowed). Without the
+  // store, as before.
+  const sending = `proposal:sending:${session.uid}`;
+  let held = false;
+  if (!steward) {
+    try {
+      const [got] = await store([['SET', sending, '1', 'NX', 'PX', '20000']]);
+      if (got !== 'OK') {
+        return res.status(429).json({ error: say('api_proposals.limit_check_failed') });
+      }
+      held = true;
+    } catch (err) {
+      if (err.code !== 'no_store') console.warn('Proposal turn not kept:', err.message);
+    }
+  }
+  const release = () => (held ? store([['DEL', sending]]).catch(() => {}) : null);
   if (!steward) {
     try {
       log = await readProposalLog();
     } catch (err) {
       console.error('Proposal log could not be read:', err.message);
+      await release();
       return res.status(503).json({
         error: say('api_proposals.limit_check_failed'),
       });
@@ -113,6 +174,7 @@ async function respond(req, res) {
     const mine = log.entries.filter((e) => e.uid === session.uid);
     if (mine.length >= DAILY_LIMIT) {
       const nextAt = Math.floor((Math.min(...mine.map((e) => e.at)) + DAY_MS) / 1000);
+      await release();
       return res.status(429).json({
         error: say('api_proposals.daily_limit', { max: DAILY_LIMIT, when: utcTime(nextAt * 1000) }),
         code: 'daily_limit',
@@ -124,7 +186,13 @@ async function respond(req, res) {
   // 4. Send it to Discord, with the verified name (and a Discord mention, which doesn't ping
   // inside an embed) as the submitter.
   const submitter = { name: session.name, uid: session.uid };
-  const result = await dispatchProposal(payload, botToken, submitter);
+  let result;
+  try {
+    result = await dispatchProposal(payload, botToken, submitter);
+  } catch (err) {
+    await release();
+    throw err;
+  }
 
   // 5. Count it only once it has actually been sent. If the log can't be saved, the proposal
   // has still gone out; it just isn't counted.
@@ -141,6 +209,7 @@ async function respond(req, res) {
       console.error('Proposal sent, but the proposal log could not be saved:', err.message);
     }
   }
+  await release();
   return res.status(result.status).json(result.json);
 }
 
@@ -192,16 +261,8 @@ export function validateProposal(payload) {
   } else if (type === 'map') {
     const c = payload.changes;
     if (!isObj(c) || Object.keys(c).length > 1000) return bad('map changes');
-    for (const [cityId, change] of Object.entries(c)) {
-      if (
-        cityId.length > 80 ||
-        !isObj(change) ||
-        !shortText(change.from, 40) ||
-        !shortText(change.to, 40)
-      ) {
-        return bad('map change');
-      }
-    }
+    // (squares of one season's map, and plain short tags: api/_map_seasons.js)
+    if (!proposalSeason(c, s1Cities)) return bad('map change');
     if (payload.image !== undefined && payload.image !== null) {
       if (typeof payload.image !== 'string' || !payload.image.startsWith('data:image/'))
         return bad('map image');
@@ -253,9 +314,13 @@ export function validateProposal(payload) {
     }
     if (d.filter((c) => c.id !== undefined).length > MAX_IDS) return bad('IDs');
   } else if (type === 'override') {
-    if (!smallInt(Number(payload.targetWeek), 1, 4) || !shortText(payload.threatName, 64)) {
+    // Weeks 1 and 2 only (2026-12-23): the swap moves the week's alliance to Week 3, so
+    // "Week 3" undid itself and "Week 4" wiped Week 3's holder
+    if (!smallInt(Number(payload.targetWeek), 1, 2) || !shortText(payload.threatName, 64)) {
       return bad('defense override');
     }
+    if (![undefined, null, 'swap', 'buyout'].includes(payload.action))
+      return bad('defense override');
     if (!shortText(payload.displacedAlly, 20) || !shortText(payload.action, 20))
       return bad('defense override');
   }
@@ -430,7 +495,9 @@ export async function dispatchProposal(payload, botToken, submitter) {
       // 2. MAP TERRITORY PROPOSAL
       // ======================================================================
       case 'map': {
-        const { notes, totalChanges, changes, image } = payload;
+        const { notes, changes, image } = payload;
+        // Counted here: the sender's own figure isn't shown (2026-12-23)
+        const totalChanges = Object.keys(changes || {}).length;
 
         if (!changes || totalChanges === 0) {
           return result(400, { error: say('api_proposals.no_changes') });
@@ -440,11 +507,23 @@ export async function dispatchProposal(payload, botToken, submitter) {
         const season2 = Object.keys(changes).some((id) => SEASON2_SQUARE.test(id));
         const placeName = (id) =>
           SEASON2_SQUARE.test(id) ? s2Squares[id]?.name || id : id.replace(/_/g, ' ');
-        const changeList = Object.entries(changes)
-          .map(
-            ([cityId, shift]) => `• **${placeName(cityId)}**: \`${shift.from}\` ➔ \`${shift.to}\``,
-          )
-          .join('\n');
+        // As many whole lines as the field holds, then how many more there are (a list cut
+        // mid-line read as complete)
+        const lines = Object.entries(changes).map(
+          ([cityId, shift]) =>
+            `• **${placeName(cityId)}**: \`${shift.from ?? 'Unclaimed'}\` ➔ \`${shift.to}\``,
+        );
+        let shown = 0;
+        let length = 0;
+        while (shown < lines.length && length + lines[shown].length + 1 <= 960) {
+          length += lines[shown].length + 1;
+          shown++;
+        }
+        const changeList =
+          lines.slice(0, shown).join('\n') +
+          (shown < lines.length
+            ? `\n*…and ${lines.length - shown} more (all in the attached file)*`
+            : '');
 
         const embed = {
           title: season2 ? '⚔️ New Season 2 Map Proposal' : '⚔️ New Map Strategy Proposal',
@@ -457,7 +536,7 @@ export async function dispatchProposal(payload, botToken, submitter) {
             { name: '⚖️ Status', value: '⏳ **Pending Leadership Review**', inline: false },
             {
               name: 'Proposed Shifts',
-              value: changeList.length > 1024 ? changeList.substring(0, 1020) + '...' : changeList,
+              value: changeList,
             },
           ],
           footer: { text: 'Last Asylum Map Proposal' },
@@ -518,36 +597,37 @@ export async function dispatchProposal(payload, botToken, submitter) {
       // 3. ALLIANCE & NAP STANDINGS PROPOSAL
       // ======================================================================
       case 'alliance': {
-        const { notes, alliances, blacklist, diff } = payload;
+        const { notes, alliances } = payload;
 
         if (!alliances || typeof alliances !== 'object') {
           return result(400, { error: 'Invalid alliance payload.' });
         }
 
-        let shiftSummary = '*No explicit shifts reported.*';
-        if (Array.isArray(diff) && diff.length > 0) {
-          shiftSummary = diff
-            .slice(0, 15)
-            .map((d) => {
-              if (d.type === 'rank') return `• **[${d.tag}]**: Rank \`#${d.from}\` ➔ \`#${d.to}\``;
-              if (d.type === 'academy') return `• **[${d.tag}]**: Academy of **[${d.parent}]**`;
-              if (d.type === 'blacklist')
-                return `• ⚠️ **Blacklist**: \`${d.action.toUpperCase()}\` [${d.target}] (${d.category})`;
-              return `• **[${d.tag || 'Unknown'}]**: Modified`;
-            })
-            .join('\n');
-
-          if (diff.length > 15) {
-            shiftSummary += `\n*...and ${diff.length - 15} more changes*`;
-          }
+        // The proposal is its changes, each checked, and nothing else from the list sent
+        // (api/_standings_proposal.js): the lines below are exactly what approval saves.
+        // (Blacklist changes have their own proposal type, 'blacklist'.)
+        const checked = proposalChanges(payload);
+        if (checked.error) {
+          return result(400, {
+            error:
+              checked.error === 'none'
+                ? 'No standings changes to propose.'
+                : 'Invalid standings changes. Reload the page and try again.',
+          });
+        }
+        const lines = changeLines(checked.changes);
+        let shiftSummary = '';
+        let shown = 0;
+        for (const line of lines) {
+          if (shown >= 15 || shiftSummary.length + line.length > 940) break;
+          shiftSummary += `${shown ? '\n' : ''}${line}`;
+          shown++;
+        }
+        if (lines.length > shown) {
+          shiftSummary += `\n*...and ${lines.length - shown} more changes (all in the attached file)*`;
         }
 
         const totalAlliances = Object.keys(alliances).length;
-        // Blacklist changes have their own proposal type now ('blacklist'); older pages may
-        // still send the whole blacklist with the standings.
-        const totalBlacklist = blacklist
-          ? ` | ${(blacklist.players?.length || 0) + (blacklist.alliances?.length || 0)} Blacklisted`
-          : '';
 
         const embed = {
           title: '👑 NAP Roster & Alliance Standings Proposal',
@@ -558,7 +638,7 @@ export async function dispatchProposal(payload, botToken, submitter) {
             { name: '⏱️ Submitted', value: `<t:${nowUnix}:R>`, inline: true },
             {
               name: '📊 Total Registered',
-              value: `\`${totalAlliances} Alliances${totalBlacklist}\``,
+              value: `\`${totalAlliances} Alliances\``,
               inline: false,
             },
             {
@@ -597,9 +677,8 @@ export async function dispatchProposal(payload, botToken, submitter) {
         const formData = new FormData();
         formData.append('payload_json', JSON.stringify({ embeds: [markTest(embed)], components }));
 
-        // Only include a blacklist if one was sent: an empty one would wipe the live blacklist
-        // when the standings are approved.
-        const blueprintData = { alliances, ...(blacklist ? { blacklist } : {}) };
+        // The file holds the checked changes only, never the list as sent
+        const blueprintData = { v: BLUEPRINT_VERSION, changes: checked.changes };
         const jsonBlob = new Blob([JSON.stringify(blueprintData)], {
           type: 'application/octet-stream',
         });
@@ -850,3 +929,6 @@ export async function dispatchProposal(payload, botToken, submitter) {
     return result(500, { error: error.message || 'Internal server error' });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('site', handler);

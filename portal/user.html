@@ -53,6 +53,17 @@ strings: [user_dashboard]
           </details>
         </div>
 
+        <!-- Text size (js/theme-init.js setTextSize): applies at once, kept on this device -->
+        <div class="ud-section-row">
+          <h4 class="ud-sub" id="ud-text-title">{{ "user_dashboard.text_size" | t }}</h4>
+          <div class="ud-mode-pills" role="radiogroup" aria-labelledby="ud-text-title" aria-describedby="ud-text-note" id="ud-text-size">
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="" aria-checked="true">{{ "user_dashboard.text_normal" | t }}</button>
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="large" aria-checked="false">{{ "user_dashboard.text_large" | t }}</button>
+            <button type="button" class="ud-random-pill" role="radio" data-text-size="larger" aria-checked="false">{{ "user_dashboard.text_larger" | t }}</button>
+          </div>
+        </div>
+        <p class="ud-note ud-season-note" id="ud-text-note">{{ "user_dashboard.text_size_note" | t }}</p>
+
         <!-- Theme (js/theme-init.js resolveTheme, js/main.js chooseTheme): applies at once, not part of Save -->
         <div class="ud-section-row">
           <h4 class="ud-sub" id="ud-theme-title">{{ "user_dashboard.theme" | t }}</h4>
@@ -70,11 +81,11 @@ strings: [user_dashboard]
         <!-- Element picker bar + Lock toggle -->
         <div class="ud-top-bar">
           <div class="ud-el-bar">
-            <button type="button" class="ud-cat-arrow" id="ud-el-prev" aria-label="Previous element">
+            <button type="button" class="ud-cat-arrow" id="ud-el-prev" aria-label="{{ "user_dashboard.prev_element" | t }}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <div class="ud-el-tabs" role="tablist" aria-label="{{ "user_dashboard.element_label" | t }}" id="ud-el-tabs"></div>
-            <button type="button" class="ud-cat-arrow" id="ud-el-next" aria-label="Next element">
+            <button type="button" class="ud-cat-arrow" id="ud-el-next" aria-label="{{ "user_dashboard.next_element" | t }}">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
@@ -109,11 +120,11 @@ strings: [user_dashboard]
         </div>
 
         <div class="ud-cat-bar">
-          <button type="button" class="ud-cat-arrow" id="ud-cat-prev" aria-label="Previous category">
+          <button type="button" class="ud-cat-arrow" id="ud-cat-prev" aria-label="{{ "user_dashboard.prev_category" | t }}">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
           <div class="ud-cat-tabs" role="tablist" aria-label="{{ "user_dashboard.fill" | t }}" id="ud-cat-tabs"></div>
-          <button type="button" class="ud-cat-arrow" id="ud-cat-next" aria-label="Next category">
+          <button type="button" class="ud-cat-arrow" id="ud-cat-next" aria-label="{{ "user_dashboard.next_category" | t }}">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
@@ -898,9 +909,14 @@ strings: [user_dashboard]
       if (preview) preview.hidden = !(signedIn && hasStewardAccess());
     };
     document.getElementById('ud-sign-in').addEventListener('click', () => window.triggerDiscordLogin?.());
-    window.addEventListener('storage', (e) => {
+    // Only while this page is the one shown (2026-12-24: after leaving it without a reload
+    // the listener stayed, one more each visit, and failed on a page without these parts)
+    const body = document.getElementById('ud-body');
+    const onStorage = (e) => {
+      if (!body.isConnected) return window.removeEventListener('storage', onStorage);
       if (e.key && e.key.startsWith('auth-')) show();
-    });
+    };
+    window.addEventListener('storage', onStorage);
     show();
 
     const DEFAULT = { fx: 'still', paint: 'match' };
@@ -1048,6 +1064,25 @@ strings: [user_dashboard]
 
     // Seasonal themes: on unless the visitor turned them off. Flipping it re-runs the season
     // check, which also puts back a theme a season had switched (js/theme-init.js).
+    window.loadHeavyFills?.(); // the pickers preview every fill
+    window.loadSeasonalFills?.();
+
+    // Text size: applies at once, on this device (js/theme-init.js)
+    const textSize = document.getElementById('ud-text-size');
+    if (textSize) {
+      const showSize = () => {
+        const now = document.documentElement.getAttribute('data-text-size') || '';
+        textSize.querySelectorAll('[data-text-size]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.textSize === now)));
+      };
+      textSize.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-text-size]');
+        if (!btn) return;
+        window.setTextSize?.(btn.dataset.textSize);
+        showSize();
+      });
+      showSize();
+    }
+
     const seasonalChk = document.getElementById('ud-seasonal');
     if (seasonalChk) {
       try { seasonalChk.checked = localStorage.getItem('seasonal-off') !== '1'; } catch (e) {}

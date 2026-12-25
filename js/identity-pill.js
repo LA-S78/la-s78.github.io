@@ -116,6 +116,7 @@
     'role-id': 'found_role_id',
     'role-name': 'found_role_name',
     nickname: 'found_nickname',
+    'member-role': 'found_member_role',
   };
 
   /** "Alliance: [TAG]", and for Stewards a quiet note of how sign-in found it. */
@@ -228,7 +229,9 @@
     // Keep the Lantern Lit (portal/lantern.html; docs/LANTERN-PLAN.md): WLO's game, for its
     // members and Stewards
     const wlo = String(id.alliance || '').toUpperCase() === 'WLO';
-    if ((wlo || id.steward) && id.tier !== 'guest' && id.tier !== 'expired') {
+    // and its testers, whatever their alliance (a login pass marked for it)
+    const tester = stored('auth-lantern-tester') === 'true' && Boolean(stored('auth-session'));
+    if ((((wlo || id.steward) && id.tier !== 'guest') || tester) && id.tier !== 'expired') {
       const game = el('a', 'id-pop-link');
       game.innerHTML = withIcon('flame', t.lantern || 'Keep the Lantern Lit');
       game.href = '/lantern.html';

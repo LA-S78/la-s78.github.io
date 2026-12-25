@@ -5,7 +5,7 @@
 {% assign current_lang = site.active_lang | default: "en" %}
 
 <div class="pinned-wrapper">
-    <button class="scroll-btn left" onclick="scrollPinned('left')" aria-label="Scroll left">&#10094;</button>
+    <button class="scroll-btn left" onclick="scrollPinned('left')" aria-label="{{ "common.scroll_left" | t }}">&#10094;</button>
 
     <div class="pinned-section" id="pinnedContainer">
         {%- for key in site.data.home_pinned %}
@@ -25,5 +25,5 @@
         {%- endfor %}
     </div>
 
-    <button class="scroll-btn right" onclick="scrollPinned('right')" aria-label="Scroll right">&#10095;</button>
+    <button class="scroll-btn right" onclick="scrollPinned('right')" aria-label="{{ "common.scroll_right" | t }}">&#10095;</button>
 </div>

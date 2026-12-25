@@ -9,12 +9,16 @@
 import { Resvg } from '@resvg/resvg-js';
 import sharp from 'sharp';
 import { FONT_FILES } from './_calendar_cards.js';
-import { picture } from './_lantern_book.js';
-import { titleFor } from './_lantern.js';
+import { PREP, picture, pictureBytes, prepName } from './_lantern_book.js';
+import { titleKey, titleList } from './_lantern_titles.js';
+import { wornPicture } from './_lantern_looks.js';
 
 const W = 1000;
 const H = 640;
 const INK = '#2b1a0c';
+// A frame picture's side, drawn so its hole (356 of 1024 across the middle) meets the
+// picture's rim (82)
+const FRAME = Math.round((82 * 1024) / 356);
 const BROWN = '#6b4e2e';
 
 const esc = (s) =>
@@ -91,17 +95,17 @@ const ICONS = {
  * (keys under bot_lantern.profile_*).
  */
 export async function profileImage({ player, name, avatarUrl, place, site, say }) {
-  const [banner, face] = await Promise.all([
-    picture(site, '/images/lantern/banner.webp', 1600),
-    avatar(avatarUrl),
-  ]);
+  // Their frame (api/_lantern_looks.js): around the picture, its hole the picture's rim
+  const framePath = wornPicture(player, 'frame');
+  const [base, face] = await Promise.all([cardBase(site, framePath), avatar(avatarUrl)]);
   const p = player;
   const share = p.need ? Math.min(1, Math.max(0, p.into / p.need)) : 0;
   const bar = { x: 24, y: 282, w: 952, h: 46 };
   const fill = share > 0 ? Math.max(bar.h, Math.round(bar.w * share)) : 0;
   const who = plain(name) || '?';
   const initial = [...who][0].toUpperCase();
-  const title = say(`bot_lantern.profile_title_${titleFor(p.level)}`);
+  // The title they wear (api/_lantern_titles.js): their level's unless they chose one
+  const title = say(titleKey(titleList(p).worn));
 
   const rows = [
     ['stokes', say('bot_lantern.profile_stokes'), String(p.stokes)],
@@ -124,20 +128,12 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
     ? say('bot_lantern.profile_place', { place: place.place, of: place.of })
     : say('bot_lantern.profile_unplaced');
 
+  // Over the card's fixed layer (cardBase: the card, banner, the bar's track and their frame)
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <defs>
-    <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
     <clipPath id="faceClip"><circle cx="242" cy="440" r="76"/></clipPath>
     <linearGradient id="ember" x1="0" x2="1"><stop offset="0" stop-color="#f6c453"/><stop offset="1" stop-color="#e2711d"/></linearGradient>
-    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
   </defs>
-  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="30" fill="#f4e8cc" stroke="#5c3e1e" stroke-width="6"/>
-  <g clip-path="url(#bannerClip)">
-    ${banner ? `<image href="${banner}" x="24" y="24" width="952" height="238" preserveAspectRatio="xMidYMid slice"/>` : '<rect x="24" y="24" width="952" height="238" fill="#1e2233"/>'}
-    <rect x="24" y="24" width="952" height="238" fill="url(#fade)"/>
-  </g>
-  <rect x="24" y="24" width="952" height="238" rx="18" fill="none" stroke="#5c3e1e" stroke-opacity="0.6" stroke-width="2"/>
-  <rect x="${bar.x}" y="${bar.y}" width="${bar.w}" height="${bar.h}" rx="${bar.h / 2}" fill="#dccaa1"/>
   <rect x="${bar.x}" y="${bar.y}" width="${fill}" height="${bar.h}" rx="${bar.h / 2}" fill="url(#ember)"/>
   <text x="${bar.x + 26}" y="${bar.y + 32}" font-size="26" font-weight="700" fill="${INK}">${esc(say('bot_lantern.profile_level', { level: p.level }))}</text>
   <text x="${bar.x + bar.w - 26}" y="${bar.y + 32}" font-size="24" font-weight="700" fill="${INK}" text-anchor="end">${esc(say('bot_lantern.profile_xp', { into: p.into, need: p.need }))}</text>
@@ -153,12 +149,77 @@ export async function profileImage({ player, name, avatarUrl, place, site, say }
   ${stats}
   ${lines(standing, rowsTop + rows.length * rowH)}
 </svg>`;
-  const drawn = new Resvg(svg, {
+  const drawn = render(svg);
+  // Its pixels as they are (no PNG in between), and WebP at effort 0: a fraction of the CPU
+  // for a slightly bigger file (owner, 2026-12-18: Vercel's CPU allowance)
+  const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
+  return {
+    webp: await sharp(base.data, { raw: base.info })
+      .composite([{ input: Buffer.from(drawn.pixels), raw }])
+      .webp({ quality: 88, effort: 0 })
+      .toBuffer(),
+  };
+}
+
+const render = (svg) =>
+  new Resvg(svg, {
     fitTo: { mode: 'width', value: 1100 },
     background: 'rgba(0,0,0,0)',
     font: { fontFiles: FONT_FILES, defaultFontFamily: 'Inter', loadSystemFonts: false },
-  })
-    .render()
-    .asPng();
-  return { webp: await sharp(drawn).webp({ quality: 88 }).toBuffer() };
+  }).render();
+
+// The card's fixed layer, once per server for each frame (owner, 2026-12-19, CPU cuts: resvg
+// decoded the 1600 px banner on every card): the card, the banner, the level bar's track and
+// the frame around the picture, as raw pixels. The build prepares it for every frame
+// (_scripts/lantern_prep.mjs, images/lantern/prep/card/…); made here only when that's missing.
+// A failure isn't kept
+const bases = new Map();
+/** The prepared layer's path for a frame ('' none). */
+export const prepCard = (framePath = '') =>
+  `${PREP}/card/${framePath ? prepName(framePath) : 'plain'}.png`;
+function cardBase(site, framePath) {
+  const key = `${site}|${framePath || ''}`;
+  if (!bases.has(key)) {
+    const job = (async () => {
+      const ready = await pictureBytes(site, prepCard(framePath));
+      if (ready) return sharp(ready).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const [banner, frame] = await Promise.all([
+        picture(site, '/images/lantern/banner.webp', 1600),
+        framePath ? picture(site, framePath, 512) : null,
+      ]);
+      const out = await makeCard(banner, frame);
+      // Without the banner, or the frame it should have (unreadable for now): drawn, but not
+      // kept (2026-12-23: one failed fetch of a frame left every later card on that server
+      // without it)
+      if (!banner || (framePath && !frame)) bases.delete(key);
+      return out;
+    })().catch((err) => {
+      bases.delete(key);
+      throw err;
+    });
+    bases.set(key, job);
+  }
+  return bases.get(key);
+}
+
+/** The fixed layer from the banner's and frame's data URLs, as raw pixels (unpremultiplied). */
+export async function makeCard(banner, frame) {
+  const drawn =
+    render(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>
+    <clipPath id="bannerClip"><rect x="24" y="24" width="952" height="238" rx="18"/></clipPath>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0.6" stop-color="#0b1020" stop-opacity="0"/><stop offset="1" stop-color="#0b1020" stop-opacity="0.45"/></linearGradient>
+  </defs>
+  <rect x="3" y="3" width="${W - 6}" height="${H - 6}" rx="30" fill="#f4e8cc" stroke="#5c3e1e" stroke-width="6"/>
+  <g clip-path="url(#bannerClip)">
+    ${banner ? `<image href="${banner}" x="24" y="24" width="952" height="238" preserveAspectRatio="xMidYMid slice"/>` : '<rect x="24" y="24" width="952" height="238" fill="#1e2233"/>'}
+    <rect x="24" y="24" width="952" height="238" fill="url(#fade)"/>
+  </g>
+  <rect x="24" y="24" width="952" height="238" rx="18" fill="none" stroke="#5c3e1e" stroke-opacity="0.6" stroke-width="2"/>
+  <rect x="24" y="282" width="952" height="46" rx="23" fill="#dccaa1"/>
+  ${frame ? `<image href="${frame}" x="${242 - FRAME / 2}" y="${440 - FRAME / 2}" width="${FRAME}" height="${FRAME}"/>` : ''}
+</svg>`);
+  const raw = { width: drawn.width, height: drawn.height, channels: 4, premultiplied: true };
+  // Unpremultiplied once, so each card only lays its words on top
+  return sharp(Buffer.from(drawn.pixels), { raw }).raw().toBuffer({ resolveWithObject: true });
 }

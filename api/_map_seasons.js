@@ -51,3 +51,29 @@ export function saveNewest(newest, { by = 'a Steward', now = new Date() } = {}) 
   }
   return { saved: { season2_newest: n, by, at: now.toISOString() } };
 }
+
+/**
+ * A map proposal's changes, checked (2026-12-23): every square is one of a single season's,
+ * and every owner is a short plain tag. The proposal's message in Discord shows only the
+ * first lines of a long list, and approving applies the whole file: nothing may be in it
+ * that the map couldn't hold. `s1` is Season 1's cities (api/_cities_data.js).
+ * Returns the season (1 or 2), or null.
+ */
+export const plainTag = (tag) =>
+  typeof tag === 'string' &&
+  tag.length >= 1 &&
+  tag.length <= 40 &&
+  !/[\u0000-\u001f<>@`]/.test(tag);
+export function proposalSeason(changes, s1) {
+  const ids = Object.keys(changes || {});
+  if (!ids.length) return null;
+  const season = SEASON2_SQUARE.test(ids[0]) ? 2 : 1;
+  for (const id of ids) {
+    const ok =
+      season === 2 ? SEASON2_SQUARE.test(id) : Object.prototype.hasOwnProperty.call(s1, id);
+    const c = changes[id];
+    if (!ok || !c || typeof c !== 'object' || !plainTag(c.to)) return null;
+    if (c.from !== undefined && c.from !== null && !plainTag(c.from)) return null;
+  }
+  return season;
+}

@@ -269,7 +269,10 @@ export async function readMigrationSheet(link, { fetchTable = fetchSourceTable }
       const v = String(r[i] ?? '')
         .trim()
         .slice(0, MAX_CELL);
-      if (v) sheet[extraHeads[n]] = v;
+      // Under the heading as it was at the link: the table's columns are named by it, and a
+      // heading that changed only in its digits ("Week 1" to "Week 2") is let through above
+      // (2026-12-24: the cells went under the new name, and the column showed empty)
+      if (v) sheet[link.extraHeads?.[n] || extraHeads[n]] = v;
     });
     rows.push({ name, id: ok ? id : '', sheet });
     if (rows.length >= MAX_ROWS) break;
@@ -286,7 +289,13 @@ export async function readMigrationSheet(link, { fetchTable = fetchSourceTable }
   };
 }
 
-/** The columns kept when a sheet is (re)linked: the ones still there, then new sheet ones. */
+/**
+ * The columns kept when a sheet is (re)linked: the ones still there, then new sheet ones.
+ * At a first link the sheet's columns start shown to officers, as before; a column that turns
+ * up at a later link starts hidden from them, for a Steward to tick (2026-12-24: a column
+ * added to the sheet since, a notes column say, was shown to a shared alliance's officers
+ * the moment the sheet was linked again).
+ */
 export function columnsAfterLink(columns, extraHeads) {
   const valid = (c) =>
     c.key.startsWith('g:') ? GAME_FIELDS[c.key.slice(2)] : extraHeads.includes(c.key.slice(2));
@@ -297,7 +306,7 @@ export function columnsAfterLink(columns, extraHeads) {
   const have = new Set(start.map((c) => c.key));
   const added = extraHeads
     .filter((h) => !have.has(`x:${h}`))
-    .map((h) => ({ key: `x:${h}`, officers: true }));
+    .map((h) => ({ key: `x:${h}`, officers: !(columns || []).length }));
   return [...start, ...added];
 }
 
@@ -645,15 +654,22 @@ export async function migrationMap(
 
   const file = (await store.read(rowsPath(table))) || emptyRows();
   const rows = file.rows || [];
-  const row = id ? rows.find((r) => r.id === id) : Number.isInteger(place) ? rows[place] : null;
+  // Officers not shown the IDs can't ask by one either (it would say whether a guessed ID is
+  // in the table, and whose): only by the row's place
+  const showId = steward || s.columns.some((c) => c.key === 'g:id' && c.officers);
+  const row =
+    id && showId
+      ? rows.find((r) => r.id === id)
+      : !id && Number.isInteger(place)
+        ? rows[place]
+        : null;
   // Officers: only what the Steward shows them (officerRow), as on their dashboard
   const p = row?.p ? (steward ? row.p : officerRow(row, s.columns).p) : null;
   if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y))
     return res.status(404).json({ error: say('api_migration.map_no_position') });
   const server = Number(row.p.server) || null;
-  // Officers not shown the IDs get none: not the player's, and the player isn't among their
-  // alliance's members below (the map tells them apart by this stand-in)
-  const showId = steward || s.columns.some((c) => c.key === 'g:id' && c.officers);
+  // Officers not shown the IDs get none: not the player's, and not their alliance's members'
+  // below (each has a stand-in, which the map only uses to tell them apart)
   const player = {
     uid: showId ? row.id : 'player',
     name: p.name || row.name,
@@ -743,7 +759,19 @@ export async function migrationMap(
           tag: alliance.tag,
           name: alliance.name,
           at: alliance.at,
-          members: showId ? members : members.filter((m) => String(m.uid) !== String(row.id)),
+          // (other applicants are often in the same alliance: their IDs were sent here until
+          // 2026-12-23, when only the player's own was left out)
+          // Officers shown the ID column get the player's own ID and no one else's
+          // (2026-12-24: they got every member's, people who are in no table)
+          members: steward
+            ? members
+            : showId
+              ? members.map((m, i) =>
+                  String(m.uid) === String(row.id) ? m : { ...m, uid: `m${i + 1}` },
+                )
+              : members
+                  .filter((m) => String(m.uid) !== String(row.id))
+                  .map((m, i) => ({ ...m, uid: `m${i + 1}` })),
         }
       : null,
     note,

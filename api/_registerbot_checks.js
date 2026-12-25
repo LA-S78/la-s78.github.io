@@ -124,6 +124,7 @@ export function serverChoices(guild, channels = []) {
  * @param {string} p.alertChannelId
  * @param {string} p.officerChannelId
  * @param {string|null} p.alertRoleId
+ * @param {string|null} p.memberRoleId the role whose holders sign in as members (verify.js)
  * @param {string[]} p.delegatedRoles role names (lower case)
  * @param {string} p.botToken
  * @returns {Promise<{ ok: true, warnings: string[], serverName: string }
@@ -136,6 +137,7 @@ export async function checkTargetServer({
   alertChannelId,
   officerChannelId,
   alertRoleId = null,
+  memberRoleId = null,
   delegatedRoles = [],
   botToken,
 }) {
@@ -168,6 +170,14 @@ export async function checkTargetServer({
     return fail(
       400,
       say('api_register.alert_role_missing', { id: alertRoleId, server: guild.name }),
+    );
+  }
+
+  // @everyone (the server's own ID) would let everyone in the server sign in
+  if (memberRoleId && (memberRoleId === guildId || !roles.some((r) => r.id === memberRoleId))) {
+    return fail(
+      400,
+      say('api_register.member_role_missing', { id: memberRoleId, server: guild.name }),
     );
   }
 

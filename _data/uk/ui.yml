@@ -54,10 +54,10 @@ pages:
     subtitle: Компендіум виживання
   rules:
     title: Правила
-    subtitle: Правила сервера та ротація
+    subtitle: Правила серверу та ротація
   guides:
     title: Гайди
-    subtitle: Гайди до гри
+    subtitle: Гайди по грі
     writers:
       title: Гайд для авторів
       subtitle: Гайд для авторів
@@ -65,21 +65,30 @@ pages:
     title: Альянс
     subtitle: Альянс та дипломатія
   api-test:
-    title: Цілком таємна розвідка Альянсу
-    subtitle: Цілком таємна розвідка Альянсу
+    title: Цілком таємна інформація про альянс
+    subtitle: Цілком таємна інформація про альянс
   calendar:
     title: Календар подій
-    subtitle: Події Альянсу та сервера
+    subtitle: Події альянсу та серверу
   map:
     title: Карта Королівства
     subtitle: Карта Королівства
   rewards:
-    title: Нагороди Капітолія
-    subtitle: Нагороди Капітолія
+    title: Нагороди Капітолію
+    subtitle: Нагороди Капітолію
+  support:
+    title: Підтримати проєкт
+    subtitle: Підтримати сайт
   '404':
     title: Сторінку не знайдено
     subtitle: Територію захоплено
   guide_panes:
+    kill_event:
+      title: Подія вбивств
+      subtitle: Рейди на супротивників у Дуель Альянсів
+    frozen_era:
+      title: Заморожена ера
+      subtitle: Гайд по виживанню у 2 сезоні
     heroes:
       title: Герої та Білди
       subtitle: Герої та Білди
@@ -136,11 +145,43 @@ pages:
       subtitle: Преміум та набори самоцвітів
     t10:
       title: Гайд по T10
-      subtitle: Вимоги до T10
+      subtitle: Вимоги для T10
     scramble:
       title: Королівська сутичка
       subtitle: Королівська сутичка
 nav_anchors:
+  thief_shop: Магазин Полювання на Злодія
+  thief_coins: Левові Монети
+  thief_explanation: Полювання на Злодія
+  t10_calc: Калькулятор T10
+  sanctuary_shop_extra: Додаткові Бонуси
+  sanctuary_shop_priority: Пріоритет Покупок
+  sanctuary_shop_explanation: Пояснення
+  sanctuary_tips: Ефективність та витрати
+  sanctuary_prereqs: Таблиця вимог рівня
+  kingdom_objectives: Стратегічний Фокус
+  kill_event_targets: Кого атакувати
+  kill_event_home: Повернення додому
+  kill_event_travel: Як дістатися
+  frozen_era_heroes: Посилення героїв
+  frozen_era_war: Війна за Кристали вогню
+  frozen_era_factions: Фракції
+  frozen_era_realm: Снігове царство
+  frozen_era_buildings: Печі та будівлі
+  frozen_era_resources: Ресурси ери
+  frozen_era_temperature: Температура
+  duel_day6: 'День 6: Вторгнення'
+  duel_day5: 'День 5: Підготовка до війни'
+  duel_day4: 'День 4: Герої'
+  duel_day3: 'День 3: Дослідження'
+  duel_day2: 'День 2: Територія'
+  duel_day1: 'День 1: Ворон'
+  duel_overview: Огляд
+  crystal_controls: Керування
+  crystal_late: Метод пізнього входу
+  crystal_clusters: Скупчення
+  crystal_skills: Навички
+  crystal_valley: Долина
   server_rules: Правила сервера
   rotation: Ротація
   rewards: Нагороди
@@ -198,10 +239,10 @@ identity:
   sign_out: Вийти
   force_update: Оновити додаток
   force_updating: Оновлення…
-  dashboard: Панель Альянсу
+  dashboard: Панель керування альянсу
   steward_tools: Інструменти Стюарда
-  user_dashboard: Панель користувача
-  lantern: Підтримуйте вогонь у ліхтарі
+  user_dashboard: Панель керування користувача
+  lantern: Підтримувати ліхтар увімкненим
   close: Закрити
   role_steward: Стюард
   role_r5: R5
@@ -211,19 +252,20 @@ identity:
   role_guest: Гість
   role_expired: Термін дії вичерпано
   alliance_label: Альянс
-  alliance_none: немає
+  alliance_none: відсутній
   access_title: Ваш доступ
-  access_view: Перегляд поточної карти, розкладу та турнірної таблиці
-  access_draft: Створення планів у режимі Планувальника
-  access_join: Приєднайтеся до Discord-сервера NAP для отримання додаткового доступу
+  access_view: Перегляд карти в реальному часі, розкладів та турнірних таблиць
+  access_draft: Створення планів у режимі планувальника
+  access_join: Приєднатися до сервера NAP у Discord для отримання додаткового доступу
   access_ask_leader: Попросіть свого R4 або R5 надіслати ваші плани як пропозиції
-  access_send: Надсилання пропозицій щодо карти, рейтингу, чорного списку та винагород (5 на день)
+  access_send: Надсилання пропозицій для карти, таблиць, чорного списку та нагород (5 на день)
   access_send_unlimited: Надсилання пропозицій без щоденного ліміту
-  access_approve: Затвердження або відхилення пропозицій у Discord
+  access_approve: Схвалення або відхилення пропозицій у Discord
   access_expired: Термін дії вашого входу вичерпано. Увійдіть знову, щоб надсилати пропозиції.
-  expires_days: Термін входу спливає через {n} днів
-  expires_one: Термін входу спливає через 1 день
-  expires_today: Термін входу спливає сьогодні
+  expires_days: Термін дії входу завершується через {n} днів
+  expires_one: Термін дії входу завершується через 1 день
+  expires_today: Термін дії входу завершується сьогодні
   found_role_id: знайдено за ID ролі
   found_role_name: знайдено за назвою ролі
   found_nickname: знайдено за нікнеймом
+  found_member_role: знайдено за роллю учасника на сервері альянсу

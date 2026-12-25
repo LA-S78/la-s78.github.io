@@ -59,7 +59,7 @@
 
     function render() {
       if (!data) {
-        el.innerHTML = `<h2>${ic('bell')}${esc(L('title'))}</h2><p class="sub-text">${esc(error || L('loading'))}</p>`;
+        el.innerHTML = `<h3>${ic('bell')}${esc(L('title'))}</h3><p class="sub-text">${esc(error || L('loading'))}</p>`;
         return;
       }
       const current = (data.channels || []).find((c) => c.id === data.channel);
@@ -67,14 +67,14 @@
         ? L('now_none')
         : L('now_channel', { channel: current ? `#${current.name}` : L('unknown_channel') });
       el.innerHTML = `
-        <h2>${ic('bell')}${esc(L('title'))}</h2>
+        <h3>${ic('bell')}${esc(L('title'))}</h3>
         <p class="sub-text">${esc(L('help'))}</p>
         <p class="ms-now"><strong>${esc(now)}</strong></p>
         ${data.by ? `<p class="sub-text"><small>${esc(L('set_by', { name: data.by, when: when(data.at) }))}</small></p>` : ''}
         <form class="ms-form bp-form">
           <label for="bp-channel">${esc(L('channel'))}</label>
           <div class="ms-row">
-            <select id="bp-channel"${data.error ? ' disabled' : ''}>${options()}</select>
+            <select id="bp-channel" data-site-select${data.error ? ' disabled' : ''}>${options()}</select>
             <button type="submit" class="btn btn-primary"${busy || data.error ? ' disabled' : ''}>${esc(L('save'))}</button>
           </div>
           <p class="sub-text"><small>${esc(L('channel_help'))}</small></p>

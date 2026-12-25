@@ -1,0 +1,194 @@
+// api/_lantern_stats.js
+// Keep the Lantern Lit's leaderboards (/fire-stats, owner 2026-12-16: "keep track of best
+// performances, like most stickers, most shinies, most stokes, and most stickers stolen", with
+// "the stat type, and the leaderboard time range (today, this week, this month, all time)").
+// Helpers, not an endpoint.
+//
+// Each stat is counted as it happens into one sorted set per day
+// (<prefix>top:<stat>:day:<day>, member: Discord user ID, score: the count), kept a little over
+// a month. A week's or month's board is added up from its days when someone looks (one ZUNION:
+// boards are read far less often than counts are made; owner, 2026-12-18: two store commands
+// fewer per count, for the free store's monthly limit). Weeks and months that began before
+// DAYS_FROM still have their own set, which each count went into as well. Days,
+// weeks (from Monday) and months follow UTC.
+// All time comes from the players' records (stickers and Shiny held, stokes and relights),
+// except stickers snatched, which have their own all-time set: they weren't counted before.
+//
+// - stickers: stickers found (a claimed drop, or a Shiny caught in a spark round)
+// - shiny: Shiny stickers found (the same, Shiny ones)
+// - stokes: stokes, relights included
+// - stolen: "stickers stolen": a sticker someone else pressed Claim for just after (within a
+//   minute of) its claim. Counted once per sticker, for whoever claimed it.
+
+import { store } from './_map_session.js';
+import { STICKERS } from './_lantern_stickers.js';
+
+export const STATS = ['stickers', 'shiny', 'stokes', 'stolen'];
+export const RANGES = ['day', 'week', 'month', 'all'];
+export const TOP = 10;
+/** A late Claim counts as a snatch this long after the claim. */
+export const SNATCH_MS = 60 * 1000;
+
+const DAY_MS = 24 * 3600 * 1000;
+// Kept a little longer than shown, then dropped by the store
+const KEEP_S = { day: 33 * 24 * 3600, week: 15 * 24 * 3600, month: 70 * 24 * 3600 };
+// The first week (its Monday) and month added up from days; earlier ones have their own sets.
+// Whole periods, so nothing is counted twice while the change goes live.
+export const DAYS_FROM = { week: '2026-12-21', month: '2027-01' };
+const fromDays = (range, period) => DAYS_FROM[range] != null && period >= DAYS_FROM[range];
+
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (d) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+
+/** The day, week (its Monday) and month a moment falls in, in UTC. */
+export function periods(now = Date.now()) {
+  const d = new Date(now);
+  const monday = new Date(now - ((d.getUTCDay() + 6) % 7) * DAY_MS);
+  return {
+    day: ymd(d),
+    week: ymd(monday),
+    month: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`,
+  };
+}
+
+/** The days of this week or month so far (UTC), oldest first. */
+export function daysOf(range, now = Date.now()) {
+  const today = new Date(now);
+  const first =
+    range === 'week'
+      ? new Date(now - ((today.getUTCDay() + 6) % 7) * DAY_MS)
+      : new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+  const out = [];
+  for (
+    let t = Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), first.getUTCDate());
+    t <= now;
+    t += DAY_MS
+  )
+    out.push(ymd(new Date(t)));
+  return out;
+}
+
+const key = (prefix, stat, range, period) =>
+  range === 'all' ? `${prefix}top:${stat}:all` : `${prefix}top:${stat}:${range}:${period}`;
+
+const EXPIRE_EVERY_MS = 60 * 60 * 1000;
+const expiresSet = new Map(); // board key -> when this server last set its expiry
+/** Forgets which expiries were set (tests). */
+export const forgetExpiries = () => expiresSet.clear();
+
+/**
+ * Store commands adding `n` to a player's `stat` for today, this week and this month (and, for
+ * snatches, all time). Sent with the action's own commands, so it costs no extra trip.
+ */
+export function countCmds(prefix, uid, stat, n = 1, now = Date.now()) {
+  if (!STATS.includes(stat) || !/^\d{1,25}$/.test(String(uid)) || !n) return [];
+  const at = periods(now);
+  const cmds = [];
+  for (const range of ['day', 'week', 'month']) {
+    if (fromDays(range, at[range])) continue;
+    const k = key(prefix, stat, range, at[range]);
+    cmds.push(['ZINCRBY', k, n, String(uid)]);
+    // Each board's expiry is set once an hour per server, not with every count (owner,
+    // 2026-12-17: the free store's monthly commands); a board wiped and begun again in that
+    // hour gets its expiry at the next one
+    if (!(now - (expiresSet.get(k) || -Infinity) < EXPIRE_EVERY_MS)) {
+      cmds.push(['EXPIRE', k, KEEP_S[range]]);
+      expiresSet.set(k, now);
+    }
+  }
+  if (stat === 'stolen') cmds.push(['ZINCRBY', key(prefix, stat, 'all'), n, String(uid)]);
+  return cmds;
+}
+
+/**
+ * Someone pressed Claim too late. If another player claimed that sticker under a minute ago,
+ * it counts as snatched, once per sticker (the first late press). Returns whether it counted.
+ */
+export async function countSnatch(prefix, { uid, lastClaim, now = Date.now(), env }) {
+  const by = lastClaim?.uid;
+  if (!by || String(by) === String(uid) || !lastClaim.at) return false;
+  if (now - lastClaim.at > SNATCH_MS || now < lastClaim.at) return false;
+  const [first] = await store(
+    [['SET', `${prefix}snatched:${lastClaim.at}`, '1', 'NX', 'PX', 2 * SNATCH_MS]],
+    { env },
+  );
+  if (first !== 'OK') return false;
+  await store(countCmds(prefix, by, 'stolen', 1, now), { env });
+  return true;
+}
+
+const scanPlayers = async (prefix, env) => {
+  const found = [];
+  let cursor = '0';
+  do {
+    const [[next, keys]] = await store([['SCAN', cursor, 'MATCH', `${prefix}p:*`, 'COUNT', 500]], {
+      env,
+    });
+    cursor = String(next);
+    found.push(...(keys || []));
+  } while (cursor !== '0');
+  return found;
+};
+
+/** All time from the players' records: [{ uid, n }] (stickers, shiny, stokes). */
+async function fromPlayers(prefix, stat, env) {
+  const found = await scanPlayers(prefix, env);
+  if (!found.length) return [];
+  const fields =
+    stat === 'stokes'
+      ? ['stokes', 'relights']
+      : STICKERS.map((s) => `${stat === 'shiny' ? 's' : 'c'}:${s.id}`);
+  const rows = await store(
+    found.map((k) => ['HMGET', k, ...fields]),
+    { env },
+  );
+  return found.map((k, i) => ({
+    uid: k.slice(`${prefix}p:`.length),
+    n: (rows[i] || []).reduce((sum, v) => sum + (Number(v) || 0), 0),
+  }));
+}
+
+/**
+ * A leaderboard: { rows: [{ uid, name, title, xp, n, place }] } with the top ten (ties share
+ * a place), names, chosen titles ('' = their level's) and XP from the players' records.
+ */
+export async function leaderboard(prefix, { stat, range, now = Date.now(), env } = {}) {
+  if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
+  let all;
+  if (range === 'all' && stat !== 'stolen') {
+    all = await fromPlayers(prefix, stat, env);
+  } else {
+    const period = periods(now)[range];
+    let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, TOP * 3, 'WITHSCORES'];
+    if (fromDays(range, period)) {
+      const days = daysOf(range, now).map((d) => key(prefix, stat, 'day', d));
+      cmd = ['ZUNION', days.length, ...days, 'WITHSCORES'];
+    }
+    const [flat] = await store([cmd], { env });
+    all = [];
+    for (let i = 0; i + 1 < (flat || []).length; i += 2)
+      all.push({ uid: flat[i], n: Number(flat[i + 1]) || 0 });
+  }
+  const top = all
+    .filter((r) => r.n > 0)
+    .sort((a, b) => b.n - a.n || a.uid.localeCompare(b.uid))
+    .slice(0, TOP);
+  const names = top.length
+    ? await store(
+        top.map((r) => ['HMGET', `${prefix}p:${r.uid}`, 'name', 'title', 'xp']),
+        { env },
+      )
+    : [];
+  let place = 0;
+  const rows = top.map((r, i) => {
+    if (i === 0 || r.n !== top[i - 1].n) place = i + 1;
+    const [name, title, xp] = names[i] || [];
+    return { ...r, name: name || '?', title: title || '', xp: Number(xp) || 0, place };
+  });
+  return { rows };
+}
+
+/** The leaderboards' keys (wipes clear them with what they count). */
+export const statKeyPattern = (prefix) => `${prefix}top:`;
+export const statOfKey = (prefix, k) =>
+  k.startsWith(`${prefix}top:`) ? k.slice(`${prefix}top:`.length).split(':')[0] : null;

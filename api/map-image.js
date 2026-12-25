@@ -12,6 +12,7 @@ import s2Squares from './_cities_s2_data.js';
 import { readGist, gistJson } from './_gist.js';
 import { SEASONS_FILE, seasonOf } from './_map_seasons.js';
 import { SERVER } from './_server.js';
+import { withUsage } from './_usage.js';
 
 // Season 2's map (owner, 2026-12-13): ?season=2, or our server's map when not asked. Its
 // squares' middles come from the picture itself (tools/season2-map/draw.mjs draws each as
@@ -300,16 +301,18 @@ function applyFillToTerritory(svg, cityId, fillColor) {
 
 /** The map's owners and which map our server is on (both empty when the Gist can't be read). */
 async function getLiveMapState() {
-  if (!process.env.GIST_ID) return { mapState: null, seasons: {} };
+  if (!process.env.GIST_ID) return { mapState: null, seasons: {}, read: true };
 
   try {
     const gist = await readGist({ timeoutMs: 2000 });
     return {
       mapState: gistJson(gist, 'map-state.json'),
       seasons: gistJson(gist, SEASONS_FILE, {}),
+      read: true,
     };
   } catch (err) {
-    return { mapState: null, seasons: {} }; // render with defaults rather than fail the image
+    // render with defaults rather than fail the image (`read`: not one to keep, below)
+    return { mapState: null, seasons: {}, read: false };
   }
 }
 
@@ -323,7 +326,7 @@ if (fontBase64 && fontBase64.length > 100 && !fs.existsSync(FONT_PATH)) {
   }
 }
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   // The cards /calendar shows in Discord (api/_calendar_cards.js) are drawn here too: the
   // site has one function left of its plan's 12, so pictures share this one. Loaded only
   // when asked for, so the map's own pictures don't load the card code (or sharp).
@@ -340,7 +343,7 @@ export default async function handler(req, res) {
     if (rawView.startsWith('alliance')) view = 'alliance';
     if (rawView.startsWith('resource')) view = 'resource';
 
-    const { mapState, seasons } = await getLiveMapState();
+    const { mapState, seasons, read } = await getLiveMapState();
     const asked = String(req.query.season || '');
     const season = asked === '2' ? 2 : asked === '1' ? 1 : seasonOf(SERVER, seasons);
     const svg = season === 2 ? rawS2Svg : rawSvg;
@@ -459,7 +462,11 @@ export default async function handler(req, res) {
     const revision = req.query.v;
     res.setHeader('Content-Type', 'image/png');
 
-    if (revision) {
+    if (!read) {
+      // Drawn without the owners (the data couldn't be read in time): never kept. 2026-12-24:
+      // it was kept for a year under the very address /map uses, until the next approval.
+      res.setHeader('Cache-Control', 'no-store');
+    } else if (revision) {
       // Edge caches for 7 days; any new map change gets a new ?v= hash and bypasses this
       res.setHeader(
         'Cache-Control',
@@ -479,3 +486,6 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: renderErr.message });
   }
 }
+
+// Counted for the Steward usage card (api/_usage.js)
+export default withUsage('board', handler);
