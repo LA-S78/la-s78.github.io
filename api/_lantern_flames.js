@@ -99,6 +99,21 @@ export const FLAMES = [
     ember: ['#ecfeff', '#a5f3fc', '#22a3b8'],
   },
   {
+    // Rainbow (owner, 2026-12-25): a vortex of rainbow fire from Gemini's videos, not a hue
+    // (`painted`: _scripts/lantern_rainbow.py makes its braziers, as lantern_black.py makes the
+    // black ones; hue and sat are only its glow). Not for coins: "a free unlock for owning 5
+    // paid colours (excluding modifiers like black)" (`unlock`). Until that rule is written
+    // (the code session's), it is in no one's list and can't be chosen: flameList, chooseFlame.
+    id: 'rainbow',
+    cost: 0,
+    unlock: 5,
+    painted: true,
+    hue: 290,
+    sat: 0.85,
+    emoji: '🌈',
+    ember: ['#fdf4ff', '#e879f9', '#7c3aed'],
+  },
+  {
     id: 'white',
     cost: 300,
     hue: 30,
@@ -130,11 +145,19 @@ export const darkLook = (colour) => `${colour || 'gold'}-${DARK}`;
  * after them (images/lantern/flames/<look>/).
  */
 export const LOOKS = [
-  ...COLOURS.map((f) => ({ id: f.id, hue: f.hue, sat: f.sat, rich: f.rich || 0, ember: f.ember })),
+  ...COLOURS.map((f) => ({
+    id: f.id,
+    hue: f.hue,
+    sat: f.sat,
+    rich: f.rich || 0,
+    ember: f.ember,
+    painted: !!f.painted,
+  })),
   ...[FLAMES.find((f) => f.id === DARK), ...COLOURS].map((f) => ({
     id: darkLook(f.id === DARK ? '' : f.id),
     dark: true,
     // (over gold the light is gold; over white a bright white)
+    painted: !!f.painted,
     ...((c) => ({ hue: c.hue, sat: c.sat, ember: [c.ember[0], c.ember[1], '#0b0b0f'] }))(
       f.id === DARK ? GOLD_LIGHT : f,
     ),
@@ -169,7 +192,12 @@ export function flameList(p) {
   const owned = new Set(p?.flames || []);
   const list = [
     { id: '', owned: true, cost: 0 },
-    ...COLOURS.map((f) => ({ id: f.id, owned: owned.has(f.id), cost: f.cost })),
+    // (a colour that is unlocked, not bought, isn't offered until its rule is written)
+    ...COLOURS.filter((f) => !f.unlock).map((f) => ({
+      id: f.id,
+      owned: owned.has(f.id),
+      cost: f.cost,
+    })),
   ];
   const { colour, dark, look } = wornFlame(p);
   return {
@@ -199,7 +227,7 @@ export async function chooseFlame({ uid, id, player, env = process.env }) {
     return { result: 'ok', id: '', bought: false };
   }
   const f = FLAMES.find((x) => x.id === want);
-  if (!f) return { result: 'none' };
+  if (!f || f.unlock) return { result: 'none' };
   if (want === DARK && now.dark) {
     await store([...old, ['HSET', key, 'dark', '']], { env });
     return { result: 'ok', id: DARK, bought: false, dark: false };

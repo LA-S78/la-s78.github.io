@@ -65,7 +65,20 @@ const THEMES = ['classic', 'christmas', 'newyear'];
 // Flame colours (2026-12-18, api/_lantern_flames.js): the brazier burns in the last stoker's
 // colour, from pictures made once (images/lantern/flames/<look>/); gold is the painted one.
 // Black burns over a colour (2026-12-22): the looks named <colour>-black
-const COLOUR_IDS = ['red', 'blue', 'green', 'violet', 'pink', 'teal', 'copper', 'ice', 'white'];
+const COLOUR_IDS = [
+  'red',
+  'blue',
+  'green',
+  'violet',
+  'pink',
+  'teal',
+  'copper',
+  'ice',
+  'rainbow',
+  'white',
+];
+// The rainbow (2026-12-25): its embers are every colour (hsl, in the embers' loop), its swatch a wheel
+const isRainbow = (look) => String(look || '').startsWith('rainbow');
 const FLAME_IDS = [...COLOUR_IDS, ...['gold', ...COLOUR_IDS].map((c) => `${c}-black`)];
 const isDark = (look) => String(look || '').endsWith('-black');
 const brazierSrc = (theme, st, flame = '') =>
@@ -81,6 +94,7 @@ const EMBERS = {
   teal: ['#ccfbf1', '#2dd4bf', '#0f766e'],
   copper: ['#ffe4d6', '#f4622a', '#9a3412'],
   ice: ['#ecfeff', '#a5f3fc', '#22a3b8'],
+  rainbow: ['#fdf4ff', '#e879f9', '#7c3aed'],
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
   // Black: white sparks over dark smoke (smoke() below)
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
@@ -1075,7 +1089,7 @@ function drawFlames() {
   else if (picked.dark === null) picked.dark = dark.on;
   const dot = (id) => {
     const [hot, warm, dim] = EMBERS[id] || EMBERS[''];
-    return `<span class="ln-flame-dot" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
+    return `<span class="ln-flame-dot${isRainbow(id) ? ' is-rainbow' : ''}" style="--hot:${hot};--warm:${warm};--dim:${dim}"></span>`;
   };
   $('ln-flames').innerHTML =
     fl.list
@@ -3186,6 +3200,7 @@ function runEmbers() {
         life: 1,
         r: (0.8 + Math.random() * 1.8) * scale * (smoke ? 3 : 1),
         smoke,
+        hue: Math.floor(Math.random() * 360),
       });
     }
     ctx.clearRect(0, 0, w, h);
@@ -3196,7 +3211,16 @@ function runEmbers() {
       p.life -= 0.012;
       ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
       const [hot, warm, dim] = embersOf($('ln-app').dataset.lnFlame);
-      ctx.fillStyle = p.smoke ? dim : p.life > 0.6 ? hot : p.life > 0.3 ? warm : dim;
+      ctx.fillStyle = p.smoke
+        ? dim
+        : isRainbow($('ln-app').dataset.lnFlame)
+          ? // Each ember its own colour, paler while it is hot (dimmer over black)
+            `hsl(${p.hue} 95% ${(p.life > 0.6 ? 80 : p.life > 0.3 ? 64 : 46) - (black ? 14 : 0)}%)`
+          : p.life > 0.6
+            ? hot
+            : p.life > 0.3
+              ? warm
+              : dim;
       ctx.beginPath();
       // Smoke spreads as it rises
       ctx.arc(p.x, p.y, p.smoke ? p.r * (1.8 - p.life) : p.r, 0, Math.PI * 2);

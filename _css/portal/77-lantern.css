@@ -2882,6 +2882,10 @@
   --ln-glow: 165, 243, 252;
   --ln-glow-deep: 34, 163, 184;
 }
+.ln-app[data-ln-flame='rainbow'] {
+  --ln-glow: 232, 121, 249;
+  --ln-glow-deep: 124, 58, 237;
+}
 .ln-app[data-ln-flame='white'] {
   --ln-glow: 241, 245, 249;
   --ln-glow-deep: 148, 163, 184;
@@ -2926,6 +2930,10 @@
 }
 .ln-app[data-ln-flame='ice-black'] {
   --ln-glow: 127, 187, 194;
+  --ln-glow-deep: 11, 11, 15;
+}
+.ln-app[data-ln-flame='rainbow-black'] {
+  --ln-glow: 179, 93, 192;
   --ln-glow-deep: 11, 11, 15;
 }
 /* The shop's flame colours: a swatch each */
@@ -3026,6 +3034,12 @@
 .ln-pick-acts .ln-flame-dot {
   width: 12px;
   height: 12px;
+}
+/* The rainbow's swatch: a wheel of its colours round a pale heart */
+.ln-flame-dot.is-rainbow {
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0%, rgba(255, 255, 255, 0) 45%),
+    conic-gradient(#f87171, #fbbf24, #4ade80, #2dd4bf, #38bdf8, #a78bfa, #f472b6, #f87171);
 }
 /* Black's swatch is a switch, not one of the row's colours: set a little apart */
 .ln-flame-dark {
@@ -3303,7 +3317,33 @@
     url('/images/lantern/looks/ice-black/cover-fire-top.webp'), url('/images/lantern/looks/ice-black/cover-fire-bot.webp'),
     url('/images/lantern/looks/ice-black/cover-fire-mid.webp');
 }
+.ln-app[data-ln-look-flame='rainbow'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow/cover-fire-top.webp'), url('/images/lantern/looks/rainbow/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow/cover-fire-mid.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-black'][data-ln-frame='fire'] .ln-avatar::after {
+  background-image: url('/images/lantern/looks/rainbow-black/frame-fire.webp');
+}
+.ln-app[data-ln-look-flame='rainbow-black'][data-ln-cover='fire'] .ln-cover {
+  background-image:
+    url('/images/lantern/looks/rainbow-black/cover-fire-top.webp'), url('/images/lantern/looks/rainbow-black/cover-fire-bot.webp'),
+    url('/images/lantern/looks/rainbow-black/cover-fire-mid.webp');
+}
 @media (max-width: 640px) {
+  .ln-app[data-ln-look-flame='rainbow'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow/cover-fire-page-mid.webp');
+  }
+  .ln-app[data-ln-look-flame='rainbow-black'][data-ln-cover='fire'] .ln-cover {
+    background-image:
+      url('/images/lantern/looks/rainbow-black/cover-fire-page-top.webp'), url('/images/lantern/looks/rainbow-black/cover-fire-page-bot.webp'),
+      url('/images/lantern/looks/rainbow-black/cover-fire-page-mid.webp');
+  }
   .ln-app[data-ln-look-flame='pink'][data-ln-cover='fire'] .ln-cover {
     background-image:
       url('/images/lantern/looks/pink/cover-fire-page-top.webp'), url('/images/lantern/looks/pink/cover-fire-page-bot.webp'),

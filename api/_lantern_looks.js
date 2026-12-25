@@ -38,6 +38,7 @@ export const DARK_LOOKS = [
   'teal-black',
   'copper-black',
   'ice-black',
+  'rainbow-black',
 ];
 // The frames and covers come in each colour, in black (over white: a silver edge) and in
 // black over every colour but white (owner, 2026-12-22; gold's 2026-12-23)
