@@ -34,7 +34,8 @@
 #     node _scripts/lantern_flames.mjs rainbow rainbow-black
 # for their scene lights and Discord pictures.
 #
-# Run by hand (from the root; Pillow, numpy and scipy):  python3 -I _scripts/lantern_rainbow.py [look …]
+# Run by hand (from the root; Pillow, numpy and scipy):
+#     python3 -I _scripts/lantern_rainbow.py [look …] [classic|christmas|newyear …]
 import colorsys, glob, os, shutil, sys
 import numpy as np
 from PIL import Image
@@ -321,11 +322,14 @@ def jewelled(g, cold, coals, t):
 
 
 def main():
-    want = sys.argv[1:] or LOOKS
+    want = [a for a in sys.argv[1:] if a in LOOKS] or LOOKS
+    only = [a for a in sys.argv[1:] if a in ('classic', 'christmas', 'newyear')]
     fires = {st: fire(st) for st in STATES}
     made = 0
     for theme in THEMES:
         name = theme.strip('/')
+        if only and (name or 'classic') not in only:
+            continue
         cold = load(f'{LN}{theme}brazier-cold.webp')
         coals = jewel_coals(theme)
         front = FRONT if not name else mask(f'{name}-front', 'front')
