@@ -718,6 +718,8 @@ bot_lantern:
   shop_flame_gold_line: "✅ 🧡 Gold · the beacon's own"
   shop_flame_line: "{mark} {emoji} {name} · {cost} 🪙"
   shop_flame_wear_opt: "Stoke in {name}"
+  shop_flame_unlock_line: "{mark} {emoji} {name} · free once you own {need} bought colours ({have}/{need})"
+  shop_flame_locked: "{name} is free once you own {need} bought colours. You have {have}."
   shop_flame_buy_opt: "Buy {name} and stoke in it"
   shop_flame_now: "{emoji} Your stokes now burn **{name}**."
   shop_flames_worn_dark: "**You stoke in:** {emoji} {name}, with 🖤 Black over it"

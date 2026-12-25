@@ -102,8 +102,8 @@ export const FLAMES = [
     // Rainbow (owner, 2026-12-25): a vortex of rainbow fire from Gemini's videos, not a hue
     // (`painted`: _scripts/lantern_rainbow.py makes its braziers, as lantern_black.py makes the
     // black ones; hue and sat are only its glow). Not for coins: "a free unlock for owning 5
-    // paid colours (excluding modifiers like black)" (`unlock`). Until that rule is written
-    // (the code session's), it is in no one's list and can't be chosen: flameList, chooseFlame.
+    // paid colours (excluding modifiers like black)" (`unlock`: how many; `holds` below).
+    // It is never bought or kept in `flames`: a player has it while they own that many.
     id: 'rainbow',
     cost: 0,
     unlock: 5,
@@ -171,6 +171,15 @@ export const flameOf = (id) => {
   return FLAME_IDS.includes(look) ? look : '';
 };
 
+/** How many colours a player has bought (black, a modifier, and the free ones don't count). */
+export const paidColours = (p) => {
+  const owned = new Set(p?.flames || []);
+  return COLOURS.filter((f) => f.cost > 0 && owned.has(f.id)).length;
+};
+/** Is a colour theirs: bought, or (one that is unlocked) enough others bought? */
+const holds = (f, p) =>
+  f.unlock ? paidColours(p) >= f.unlock : new Set(p?.flames || []).has(f.id);
+
 /**
  * What a player's hash says they wear: { colour ('' : gold), dark (black over it), look (as
  * the beacon shows it) }. Only what they own counts.
@@ -179,7 +188,7 @@ export function wornFlame(p) {
   const owned = new Set(p?.flames || []);
   const was = String(p?.flame || '') === DARK; // black worn as a colour, before it was a switch
   const id = was ? '' : String(p?.flame || '');
-  const colour = COLOURS.some((f) => f.id === id) && owned.has(id) ? id : '';
+  const colour = COLOURS.some((f) => f.id === id && holds(f, p)) ? id : '';
   const dark = owned.has(DARK) && (p?.dark === undefined || p?.dark === null ? was : !!p.dark);
   return { colour, dark, look: dark ? darkLook(colour) : colour };
 }
@@ -192,11 +201,12 @@ export function flameList(p) {
   const owned = new Set(p?.flames || []);
   const list = [
     { id: '', owned: true, cost: 0 },
-    // (a colour that is unlocked, not bought, isn't offered until its rule is written)
-    ...COLOURS.filter((f) => !f.unlock).map((f) => ({
+    // (a colour that is unlocked, not bought: `unlock` colours to buy, `have` bought so far)
+    ...COLOURS.map((f) => ({
       id: f.id,
-      owned: owned.has(f.id),
+      owned: holds(f, p),
       cost: f.cost,
+      ...(f.unlock ? { unlock: f.unlock, have: paidColours(p) } : {}),
     })),
   ];
   const { colour, dark, look } = wornFlame(p);
@@ -212,7 +222,7 @@ export function flameList(p) {
  * A player chooses a flame ('' = gold), buying it first if they haven't. 'black' switches
  * black on over their colour, or off if it is on (bought first, and then on). Returns {
  * result: 'ok', id, bought, coins?, dark? (black: on or off now) }, 'poor' ({ coins, cost }),
- * 'none' (no such colour) or 'new' (never played).
+ * 'none' (no such colour), 'locked' (not unlocked yet: { need, have }) or 'new' (never played).
  */
 export async function chooseFlame({ uid, id, player, env = process.env }) {
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
@@ -227,7 +237,14 @@ export async function chooseFlame({ uid, id, player, env = process.env }) {
     return { result: 'ok', id: '', bought: false };
   }
   const f = FLAMES.find((x) => x.id === want);
-  if (!f || f.unlock) return { result: 'none' };
+  if (!f) return { result: 'none' };
+  // One that is unlocked, not bought: worn once enough colours are bought, and never paid for
+  if (f.unlock) {
+    const have = paidColours(player);
+    if (have < f.unlock) return { result: 'locked', need: f.unlock, have };
+    await store([...old, ['HSET', key, 'flame', want]], { env });
+    return { result: 'ok', id: want, bought: false };
+  }
   if (want === DARK && now.dark) {
     await store([...old, ['HSET', key, 'dark', '']], { env });
     return { result: 'ok', id: DARK, bought: false, dark: false };

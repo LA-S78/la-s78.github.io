@@ -2726,6 +2726,8 @@ lantern:
   flame_dark_gone: "Black is off."
   flame_dark_bought: "Black is yours: it burns over your colour."
   flame_use: "Stoke in it"
+  flame_unlock_note: "Free once you own {need} bought colours · {have} of {need}"
+  flame_unlocked_note: "Yours for owning {need} bought colours"
   flame_in_use: "Your flame"
   flame_now: "Your stokes now burn {name}."
   flame_bought: "{name} is yours: your stokes burn in it now."
