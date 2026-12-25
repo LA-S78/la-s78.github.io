@@ -631,7 +631,14 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
       },
       { gist },
     );
-    if (out.refused) return res.status(out.refused.status).json({ error: out.refused.error });
+    if (out.refused) {
+      return res
+        .status(out.refused.status)
+        .json({
+          error: out.refused.error,
+          ...(out.refused.code ? { code: out.refused.code } : {}),
+        });
+    }
     return res.status(200).json({ dashboard: visibleDashboard(out.dashboard, true) });
   } catch (err) {
     console.error('Dashboard not saved:', err);

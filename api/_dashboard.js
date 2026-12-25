@@ -534,6 +534,19 @@ export function applyDashboardEdit(stored, edit, { actor = '', now } = {}) {
     const { widget, error } = cleanWidget(edit.widget, { actor, now });
     if (error) return { error, status: 400 };
     const at = d.widgets.findIndex((w) => w.id === widget.id);
+    // Changed by someone else (or synced) since the editor opened it: said, not overwritten
+    // (2026-12-24: the last to save silently replaced the other's chart). The editor sends
+    // the `updatedAt` it opened; it leaves it out to replace the chart all the same.
+    const opened = edit.widget?.updatedAt;
+    if (at >= 0 && opened && d.widgets[at].updatedAt && d.widgets[at].updatedAt !== opened) {
+      return {
+        error: say('api_dashboard.chart_changed', {
+          name: d.widgets[at].updatedBy || say('api_dashboard.chart_changed_someone'),
+        }),
+        status: 409,
+        code: 'chart_changed',
+      };
+    }
     if (at >= 0) d.widgets[at] = widget;
     else if (d.widgets.length >= LIMITS.widgets) {
       return {

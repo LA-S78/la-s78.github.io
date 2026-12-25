@@ -63,6 +63,8 @@ api_dashboard:
   name_bad: "Type the alliance's name first."
   leaders_only: "Only your alliance's R4s and R5s can change the dashboard."
   chart_removed: "That chart was removed."
+  chart_changed: "{name} changed this chart while you were editing it. Press Save again to replace their version with yours, or Cancel to keep theirs."
+  chart_changed_someone: "Someone"
   chart_already_removed: "That chart was already removed."
   not_linked: "This chart isn't linked to a Google Sheet or Doc."
   unknown_change: "Unknown change."
