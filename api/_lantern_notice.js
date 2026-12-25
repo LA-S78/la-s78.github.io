@@ -151,15 +151,18 @@ export const tagOf = (s) =>
 
 /**
  * A sticker's picture on the site: a Shiny of a sticker with animated effects moves (its
- * `-shiny.webp`, the effects over the sticker); anything else is the still picture.
+ * `-shiny.webp`, the effects over the sticker); a Shiny of one with a Shiny base and no
+ * animation yet is that base; anything else is the still picture.
  */
 export function stickerPicture(site, sticker, shiny = false) {
   const s = STICKERS.find((x) => x.id === (sticker?.id || sticker)) || sticker;
   const id = encodeURIComponent(s?.id || sticker);
   return shiny && s?.shinyFx
     ? `${site}/images/lantern/stickers/shiny/${id}-shiny.webp`
-    : // An edited sticker's new picture under a new address, so Discord doesn't show the old one
-      `${site}/images/lantern/stickers/${id}.webp${s?.edited ? `?v=${s.edited}` : ''}`;
+    : shiny && s?.shinyBase
+      ? `${site}/images/lantern/stickers/shiny/${id}-base.webp?v=${s.shinyBase}`
+      : // An edited sticker's new picture under a new address, so Discord doesn't show the old one
+        `${site}/images/lantern/stickers/${id}.webp${s?.edited ? `?v=${s.edited}` : ''}`;
 }
 
 /**

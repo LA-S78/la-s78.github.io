@@ -46,7 +46,11 @@
       : [
           { kind: 'raw', src: `${DIR}raw/${s.id}.webp`, there: s.raw !== false },
           { kind: 'regular', src: `${DIR}${s.id}.webp`, there: s.image !== false },
-          { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) },
+          // The animated Shiny; until there is one, its Shiny base if it has one (a still picture
+          // of its own for Shiny copies, sent from the Sticker editor)
+          s.shinyFx || !s.shinyBase
+            ? { kind: 'shiny', src: `${DIR}shiny/${s.id}-shiny.webp`, there: Boolean(s.shinyFx) }
+            : { kind: 'shiny', src: `${DIR}shiny/${s.id}-base.webp?v=${s.shinyBase}`, there: true },
           // Alt art (not counted in a sticker's state: most have none)
           { kind: 'alt', src: `${DIR}alt/${s.id}.webp`, there: Boolean(s.alt) },
         ];
@@ -122,7 +126,7 @@
     // A picture that opens the Sticker editor: the regular one (to remake it), the alt (to
     // remake or replace it), or the empty alt (to add one); a small badge says so
     const editCell = (attr, s, label, hint, inner, cls = '') =>
-      `<button type="button" class="sc-pic sc-pic-btn${cls}" ${attr}="${esc(s.id)}" title="${esc(hint)}" aria-label="${esc(label)}: ${esc(s.name)}">${inner}<span class="sc-pic-badge" aria-hidden="true">${ic(attr === 'data-alt' ? 'plus' : 'pencil')}</span></button>`;
+      `<button type="button" class="sc-pic sc-pic-btn${cls}" ${attr}="${esc(s.id)}" title="${esc(hint)}" aria-label="${esc(label)}: ${esc(s.name)}">${inner}<span class="sc-pic-badge" aria-hidden="true">${ic(cls ? 'plus' : 'pencil')}</span></button>`;
     const img = (src) => `<img src="${esc(src)}" alt="" loading="lazy" decoding="async">`;
     const cell = (p, s) =>
       p.none
@@ -135,9 +139,14 @@
               ? canEdit(s)
                 ? editCell('data-alt', s, L('alt_add'), L('alt_add_hint'), '', ' is-add')
                 : `<span class="sc-pic is-none" title="${esc(L('no_alt'))}">—</span>`
-              : p.there
-                ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(s.name)}">${img(p.src)}</a>`
-                : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
+              : p.kind === 'shiny' && !s.achieve && !s.shinyFx && canEdit(s)
+                ? // A Shiny base: added (the empty box) or replaced (its picture)
+                  p.there
+                  ? editCell('data-shiny', s, L('shiny_edit'), L('shiny_edit_hint'), img(p.src))
+                  : editCell('data-shiny', s, L('shiny_add'), L('shiny_add_hint'), '', ' is-add')
+                : p.there
+                  ? `<a class="sc-pic" href="${esc(p.src)}" target="_blank" rel="noopener" title="${esc(L(`col_${p.kind}`))}: ${esc(s.name)}">${img(p.src)}</a>`
+                  : `<span class="sc-pic is-missing" title="${esc(L('missing_pic'))}">${ic('minus')}</span>`;
 
     function rows() {
       const q = query.trim().toLowerCase();
@@ -326,12 +335,17 @@
     el.addEventListener('click', (e) => {
       if (e.target.closest('.sc-rarity-btn')) return void workOutRarities();
       const btn = e.target.closest(
-        'button[data-edit], button[data-undo], button[data-alt], button[data-altedit]',
+        'button[data-edit], button[data-undo], button[data-alt], button[data-altedit], button[data-shiny]',
       );
       if (!btn) return;
       const s = (stickers || []).find(
         (x) =>
-          x.id === (btn.dataset.edit || btn.dataset.undo || btn.dataset.alt || btn.dataset.altedit),
+          x.id ===
+          (btn.dataset.edit ||
+            btn.dataset.undo ||
+            btn.dataset.alt ||
+            btn.dataset.altedit ||
+            btn.dataset.shiny),
       );
       if (!s) return;
       if (btn.dataset.altedit) {
@@ -343,10 +357,18 @@
         );
         return;
       }
-      if (btn.dataset.alt) {
+      if (btn.dataset.alt || btn.dataset.shiny) {
         document.dispatchEvent(
           new CustomEvent('sticker-alt', {
-            detail: { id: s.id, name: s.name, rank: s.rank, rarity: s.rarity, guest: s.guest },
+            detail: {
+              id: s.id,
+              name: s.name,
+              rank: s.rank,
+              rarity: s.rarity,
+              guest: s.guest,
+              // (a Shiny base: made and sent like alt art, kept as the Shiny's picture)
+              shiny: Boolean(btn.dataset.shiny),
+            },
           }),
         );
         return;

@@ -428,7 +428,7 @@ function drawAlbum() {
     const pic = !s.image
       ? shield
       : got
-        ? `<img src="${altShown(s, got) ? altSrc(s) : src}" alt="" loading="lazy" decoding="async">`
+        ? `<img src="${altShown(s, got) ? altSrc(s) : shinyStill(s, got.shiny) ? shinySrc(s) : src}" alt="" loading="lazy" decoding="async">`
         : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
     const name = got ? esc(s.name) : t('missing');
     const label = got
@@ -1611,7 +1611,9 @@ function fxPic(id, shiny) {
     ? altSrc(s)
     : shiny && s.shinyFx && !stillMotion()
       ? `/images/lantern/stickers/shiny/${encodeURIComponent(id)}-shiny.webp`
-      : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
+      : shinyStill(s, shiny)
+        ? shinySrc(s)
+        : `/images/lantern/stickers/${encodeURIComponent(id)}.webp`;
   return `<img src="${src}" alt="">`;
 }
 function mergeFx(out) {
@@ -1999,6 +2001,11 @@ const stillMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)'
 const altSrc = (s) => `/images/lantern/stickers/alt/${encodeURIComponent(s.id)}.webp`;
 /** Whether the player's album shows a sticker's alt art (unlocked, and chosen). */
 const altShown = (s, got) => Boolean(s.alt && got?.alt === 'shown');
+// A Shiny's own still picture (owner, 2026-12-25: a "Shiny base" with a scene of its own, sent
+// from the Sticker editor): shown for a Shiny copy until that Shiny is animated (`shinyFx`)
+const shinyStill = (s, shiny) => Boolean(s.shinyBase && !s.shinyFx && shiny);
+const shinySrc = (s) =>
+  `/images/lantern/stickers/shiny/${encodeURIComponent(s.id)}-base.webp?v=${s.shinyBase}`;
 
 function stickerArt(s, got) {
   const id = encodeURIComponent(s.id);
@@ -2007,6 +2014,7 @@ function stickerArt(s, got) {
   if (s.shinyFx && got.shiny && !stillMotion()) {
     return `<span class="ln-fx"><img src="/images/lantern/stickers/shiny/${id}-base.webp" alt=""><img class="ln-fx-top" src="/images/lantern/stickers/shiny/${id}-fx.webp" alt=""></span>`;
   }
+  if (shinyStill(s, got.shiny)) return `<img src="${shinySrc(s)}" alt="">`;
   return `<img src="/images/lantern/stickers/${id}.webp" alt="">`;
 }
 
@@ -2037,7 +2045,9 @@ function drawDownload(s, got) {
           `${file} Shiny.webp`,
           t('download_shiny'),
         )
-      : '');
+      : shinyStill(s, got.shiny)
+        ? link(shinySrc(s), `${file} Shiny.webp`, t('download_shiny_still'))
+        : '');
 }
 
 function inspect(id, { fresh = false } = {}) {
@@ -2158,7 +2168,9 @@ function toastPic(p) {
     ? altSrc(s)
     : p.shiny && s.shinyFx && !stillMotion()
       ? `/images/lantern/stickers/shiny/${id}-shiny.webp`
-      : `/images/lantern/stickers/${id}.webp`;
+      : shinyStill(s, p.shiny)
+        ? shinySrc(s)
+        : `/images/lantern/stickers/${id}.webp`;
   return `<img class="ln-toast-pic${p.shiny ? ' is-shiny' : ''}" src="${src}" alt="" width="64" height="78">`;
 }
 

@@ -640,6 +640,21 @@ small pencil) edits it: the editor loads the alt's raw picture to
 remake it (or pick a new raw picture there to replace it); it's approved and added the same
 way, the alt before kept as `images/lantern/stickers/old/<id>-alt-<stamp>.webp`. There is no
 undo button for an alt: ask Claude to put the kept picture back.
+**A Shiny base (a picture of its own for a sticker's Shiny copies):** on **Sticker art**, press the
+empty box with a plus in the sticker's **Shiny** column (shown for stickers whose Shiny isn't
+animated). The Sticker editor opens with the sticker's details filled in and locked, as for alt
+art. Pick the artist's picture (a finished sticker with a see-through background goes in as it is:
+leave both switches off), check the previews and press **Send the Shiny base for approval**. Once
+approved it goes in with the next update from the same **Download approved** file
+(`add_stickers.py` writes `images/lantern/stickers/shiny/<id>-base.webp`, its raw to
+`raw/shiny/`, and marks the sticker `shinyBase: <when it was sent>`). From then on a player's
+**Shiny** copy of that sticker shows this picture (their album, the sticker's view and its
+download, notices, and Discord's album and found-a-sticker card); regular copies keep the
+sticker's own picture. The Shiny column then shows the base with a small pencil: press it to
+replace it with a new picture the same way (the one before is kept as
+`images/lantern/stickers/old/<id>-shiny-<stamp>.webp`). To animate it later, send Claude the
+effects as for any animated Shiny: the base stays underneath. A sticker whose Shiny is already
+animated can't take a new base here (its effects were drawn to fit): ask Claude.
 **Editing a sticker already in the game:** on **Sticker art**, press its **Regular**
 picture (the one with a small pencil). The
 Sticker editor loads its raw picture (its sticker picture if no raw is kept); take the

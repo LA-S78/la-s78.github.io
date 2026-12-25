@@ -52,11 +52,16 @@ const save = (served, data) => {
 };
 const png = ({ data, info }) => sharp(data, { raw: info }).png().toBuffer();
 
-// Stickers and achievements, in colour and as silhouettes (alt art: only ever in colour)
+// Stickers and achievements, in colour and as silhouettes (alt art and Shiny bases: only ever
+// in colour)
 const pictures = [
   ...STICKERS.filter((s) => s.image !== false).flatMap((s) => [
     { id: s.id, src: `/images/lantern/stickers/${s.id}.webp` },
     ...(s.alt ? [{ id: s.id, alt: true, src: `/images/lantern/stickers/alt/${s.id}.webp` }] : []),
+    // A Shiny's own still picture (until it is animated)
+    ...(s.shinyBase && !s.shinyFx
+      ? [{ id: s.id, alt: 'shiny', src: `/images/lantern/stickers/shiny/${s.id}-base.webp` }]
+      : []),
   ]),
   ...ACHIEVEMENTS.map((a) => ({
     id: a.id,
