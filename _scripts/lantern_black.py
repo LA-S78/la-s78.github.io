@@ -43,6 +43,10 @@ LOOKS = {
     'blue-black': (205, 1.0, 2.3),
     'green-black': (120, 0.9, 2.3),
     'violet-black': (280, 0.9, 2.3),
+    'pink-black': (325, 0.95, 2.3),
+    'teal-black': (168, 0.95, 2.3),
+    'copper-black': (14, 1, 2.3),
+    'ice-black': (188, 0.45, 2.2),
     # White's: as the colours', bright and all but colourless (owner, 2026-12-23: "remade to
     # match the other black flames"; it was the first black flame, lantern_flames.mjs's)
     'white-black': (30, 0.05, 2.0),
