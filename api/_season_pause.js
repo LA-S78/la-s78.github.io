@@ -124,8 +124,12 @@ export function checkPause(
   // A part that has ended is kept as it is, whatever is sent (2026-12-24: a pause of two parts
   // couldn't be edited once one had ended, its end being "in the past"; and leaving the part
   // out to get round that took the KvK hold away, which moved the week count for good)
+  // (ended: from the day after its end, so "End now" can be taken back the same day; or
+  // ended the day the pause began, having held nothing. 2026-12-25)
   const ended = (part) =>
-    part?.end && gtDayMs(part.end, config) <= now && Number.isFinite(gtDayMs(part.end, config));
+    part?.end &&
+    Number.isFinite(gtDayMs(part.end, config)) &&
+    (gtDayMs(part.end, config) + DAY <= now || part.end <= editing.start);
   const keptKvk = editing && ended(editing.kvk) ? editing.kvk : null;
   const keptCapitol = editing && ended(editing.capitol) ? editing.capitol : null;
   if (!name) return { error: 'pause_name' };

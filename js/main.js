@@ -407,6 +407,8 @@
       } else {
         // The visitor chose a theme: a season that switched it no longer puts it back
         localStorage.removeItem('season-switched');
+        // (and it is theirs until saved to their account: js/appearance-sync.js)
+        localStorage.setItem('theme-picked', '1');
       }
       if (mode) localStorage.setItem('theme-mode', mode);
       else localStorage.removeItem('theme-mode');

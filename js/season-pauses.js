@@ -323,7 +323,8 @@
       const kvk = p.id ? p.kvk : { end: defEnd, resume_as: 'off' };
       const cap = p.id ? p.capitol : { end: defEnd, king: data.holder || null };
       // A part that has ended is shown and can't be changed (the server keeps it as it is)
-      const over = (part) => Boolean(p.id && part?.end && part.end <= today);
+      const over = (part) =>
+        Boolean(p.id && part?.end && (part.end < today || part.end <= p.start));
       const overNote = (part) =>
         over(part) ? `<p class="st-small">${ic('check', 'ok')}${esc(L('part_ended'))}</p>` : '';
       // The freeze's end follows KvK's until it's changed: one saved different is its own

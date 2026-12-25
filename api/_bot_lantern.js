@@ -3097,9 +3097,15 @@ async function moveDown(site, env = process.env) {
   if (out.ok) return { moved: true, post: { channel: post.channel, message: out.message } };
   // Someone else is moving it this moment: where they put it (2026-12-24: the message read
   // above was given back, which they were about to remove, and a round was drawn into it)
+  // (looked for until it is there, 4 s at most. 2026-12-25: one look after 1.5 s missed a
+  // slow move, and gave back the old message all the same)
   if (out.busy) {
-    await new Promise((r) => setTimeout(r, 1500));
-    return { moved: false, post: (await readPost({ env }).catch(() => null)) || post };
+    for (let i = 0; i < 13; i++) {
+      await new Promise((r) => setTimeout(r, 300));
+      const now = await readPost({ env }).catch(() => null);
+      if (now && now.message !== post.message) return { moved: false, post: now };
+    }
+    return { moved: false, post };
   }
   return { moved: false, post };
 }

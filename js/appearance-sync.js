@@ -213,6 +213,7 @@ export async function push({ leaving = false, force = false } = {}) {
   if (!res.ok) return failed(d, 'failed');
   const data = await res.json().catch(() => ({}));
   remember(me.uid, d, data.at || Date.now());
+  if (snapshot().d === d) localStorage.removeItem(PICKED);
   session(RETRY, null);
   explain(null);
 }
@@ -303,10 +304,16 @@ export async function pull() {
 }
 
 // What a season changes by itself (js/theme-init.js)
+// A theme picked by hand on this device (js/main.js chooseTheme) and not yet saved to the
+// account (2026-12-25: picked while signed out or offline, it read as a season's change
+// and the account's look replaced it)
+const PICKED = 'theme-picked';
 const SEASON_KEYS = ['theme-mode', 'theme-seasonal', 'season-switched', 'site-theme'];
 
 /** Does the device's look differ from the one last synced only in what a season changes? */
 function onlySeason(syncedText, now) {
+  // (not when the theme was picked by hand here and not saved yet: that is this device's)
+  if (localStorage.getItem(PICKED)) return false;
   let was;
   try {
     was = JSON.parse(syncedText) || {};
