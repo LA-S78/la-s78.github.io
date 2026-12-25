@@ -621,6 +621,10 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
 
   // A chart being saved, as it stood when this save first read it (see below)
   let chartWas;
+  // (and the other's chart, once met: kept for every later run of this save. 2026-12-25: a
+  // third save landing as the refusal was written ran it again, the other's save was no
+  // longer among those met, and ours went in over it)
+  let chartOf;
   try {
     const out = await updateGist(
       (fresh, { others } = {}) => {
@@ -633,7 +637,9 @@ async function editDashboard(req, res, { gist, tag, access, session, alliances }
         if (edit.action === 'save-widget' && edit.widget?.updatedAt) {
           const at = stored.widgets.findIndex((w) => w.id === edit.widget.id);
           const met =
-            chartWas === undefined ? null : chartMet(edit.widget.id, chartWas, others?.[file]);
+            (chartWas === undefined ? null : chartMet(edit.widget.id, chartWas, others?.[file])) ||
+            chartOf;
+          chartOf = met || undefined;
           if (met && at >= 0) {
             const widgets = [...stored.widgets];
             widgets[at] = met;
