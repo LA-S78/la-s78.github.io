@@ -12,9 +12,10 @@
 #   4. our own brazier's front (its rim, front spike, horns and all below), from the gold fire's
 #      pictures, over the fire.
 # Front and back come from Gemini's masks of our braziers (mask-*.jpg: the front painted flat
-# magenta, the back flat green, over our own unlit pictures). In Classic the coals seen through
-# the bowl's sides are Gemini's painted ones (coals.jpg), each glowing to its own beat, and their
-# colours fall on the stone where the gold fire's light does.
+# magenta, the back flat green, over our own unlit pictures). The coals seen through the bowl's
+# sides are Gemini's painted ones (coals.jpg), each glowing to its own beat, and their colours
+# fall on the stone where the gold fire's light does (on a theme's brazier too, as far as its
+# decorations leave the bowl's sides and the stone to be seen: owner, 2026-12-25).
 #
 # The three strengths (owner: each from its own video, not the roaring one made smaller):
 #   roaring     roaring/: a 27-frame loop of the video's steady roar, its end melted into the
@@ -33,7 +34,8 @@
 #     node _scripts/lantern_flames.mjs rainbow rainbow-black
 # for their scene lights and Discord pictures.
 #
-# Run by hand (from the root; Pillow, numpy and scipy):  python3 -I _scripts/lantern_rainbow.py [look …]
+# Run by hand (from the root; Pillow, numpy and scipy):
+#     python3 -I _scripts/lantern_rainbow.py [look …] [classic|christmas|newyear …]
 import colorsys, glob, os, shutil, sys
 import numpy as np
 from PIL import Image
@@ -241,16 +243,18 @@ def blacken(f):
     return out
 
 
-def classic_coals():
-    """Gemini's coals for our bowl: its painting at our brazier's place, the openings in the
-    bowl's sides (where our gold fire shows through them), and the coals one by one."""
+def jewel_coals(theme=''):
+    """Gemini's coals for a brazier's bowl: its painting at our brazier's place, the openings in
+    the bowl's sides (where that brazier's gold fire shows through them: fewer on a theme's,
+    behind its decorations), and the coals one by one. The painting is of Classic's bowl; a
+    theme's bars are its own, and the coals are only seen between them."""
     n = round(2000 * PAINTING[0] * K)
     p = np.asarray(Image.open(ART + 'coals.jpg').convert('RGB').resize((n, n), Image.LANCZOS)).astype(np.float32) / 255
     paint = p[PAINTING[2] * K:PAINTING[2] * K + H, PAINTING[1] * K:PAINTING[1] * K + W]
-    cold = load(LN + 'brazier-cold.webp')
+    cold = load(f'{LN}{theme}brazier-cold.webp')
     ks = []
     for i in range(18):
-        g = load(LN + 'brazier-roaring.webp', i)
+        g = load(f'{LN}{theme}brazier-roaring.webp', i)
         ks.append(lit_by_gold(g, cold))
     lit = (np.mean(ks, 0) > 0.35) & (yy > CY + 16 * K) & (yy < CY + 62 * K)
     gaps = gf(lit.astype(np.float32), 0.8)
@@ -260,7 +264,26 @@ def classic_coals():
     marks, count = ndimage.label(peaks)
     pieces = ndimage.watershed_ift((255 - np.clip(v * 255, 0, 255)).astype(np.uint8), marks.astype(np.int32))
     pieces[~lit] = 0
+    if theme:
+        paint = spread(paint, lit)
     return paint, gaps, pieces, count
+
+
+def spread(paint, lit):
+    """A theme's decorations hide most of the bowl's sides, and what is left showed little but the
+    painting's violet end (owner, 2026-12-25: "more of the jewelled coals in view, instead of
+    just purple"). The whole rainbow is shared out across the openings still seen: the coals'
+    colour is turned, column by column, so that it runs from violet to red by how much of the
+    openings lies to the left (as painted, across Classic's whole bowl). Each coal keeps its own
+    shade beside its neighbours', its painted shape and its shine."""
+    h, s, v = hsv(paint); w = s * v * lit + 1e-6
+    # the painting's colour over each column (a mean of hues, as angles), run together sideways
+    sx = ndimage.gaussian_filter1d((np.sin(h * 2 * np.pi) * w).sum(0), 6 * K)
+    cx = ndimage.gaussian_filter1d((np.cos(h * 2 * np.pi) * w).sum(0), 6 * K)
+    own = (np.arctan2(sx, cx) / (2 * np.pi)) % 1
+    area = np.cumsum(lit.sum(0)) / max(1, lit.sum())
+    goal = (285 - 300 * area) / 360
+    return rgb(h + (goal - own)[None, :], np.clip(s * 1.1, 0, 1), v)
 
 
 def lit_by_gold(g, cold):
@@ -272,8 +295,8 @@ def lit_by_gold(g, cold):
     return np.clip(gf(fl, 1.2) * 1.3 * sm(.1, .3, d), 0, 1)
 
 
-def classic_front(g, cold, coals, t):
-    """Classic's brazier under the rainbow fire: Gemini's coals through the bowl's sides, each
+def jewelled(g, cold, coals, t):
+    """A brazier under the rainbow fire: Gemini's coals through the bowl's sides, each
     swelling and fading in its own time (its bright heart more than its dark edges), and their
     colours on the stone below them (where the gold fire's light falls), glowing with them."""
     paint, gaps, pieces, count = coals
@@ -299,13 +322,16 @@ def classic_front(g, cold, coals, t):
 
 
 def main():
-    want = sys.argv[1:] or LOOKS
+    want = [a for a in sys.argv[1:] if a in LOOKS] or LOOKS
+    only = [a for a in sys.argv[1:] if a in ('classic', 'christmas', 'newyear')]
     fires = {st: fire(st) for st in STATES}
-    coals = classic_coals()
     made = 0
     for theme in THEMES:
         name = theme.strip('/')
+        if only and (name or 'classic') not in only:
+            continue
         cold = load(f'{LN}{theme}brazier-cold.webp')
+        coals = jewel_coals(theme)
         front = FRONT if not name else mask(f'{name}-front', 'front')
         back = BACK if not name else mask(f'{name}-back', 'back')
         keep = np.clip(1 - REGION * (1 - gf(front, 0.4)), 0, 1)     # our brazier over the fire
@@ -323,7 +349,7 @@ def main():
                     f = warp(seq[n], t, c['sway'], top)
                     # (the gold fire's 18 frames, spread over this one's 27)
                     g = load(f'{LN}{theme}brazier-{st}.webp', round(n * 18 / L))
-                    fr = classic_front(g, cold, coals, t) if not name else g.copy()
+                    fr = jewelled(g, cold, coals, t)
                     fr[..., 3] *= keep
                     glow = np.dstack([gf(f[..., j] * f[..., 3], 9) for j in range(3)] + [gf(f[..., 3], 9) * 0.5])
                     glow[..., :3] = np.clip(glow[..., :3] / np.maximum(glow[..., 3:] / 0.5, 1e-3), 0, 1)
