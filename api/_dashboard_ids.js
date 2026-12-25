@@ -25,14 +25,42 @@ async function alliancesOf(gist) {
   return gistJson(gist, 'map-state.json', { alliances: {} }).alliances || {};
 }
 
+/**
+ * The dashboard file named after an alliance's tag. Two alliances whose tags come to the same
+ * file name (review, 2026-12-24: БИБА and any other tag with no Latin letters are both
+ * "UNKNOWN"; W.L.O and WLO are both "WLO") no longer share one file, each reading and
+ * overwriting the other's officers' charts: the file stays with the alliance it names (its
+ * `alliance`; unnamed or absent, the first of them by tag), and each of the others has its
+ * own, `dashboard-<slug>-<its ID>.json`. An alliance alone on its name is as before.
+ * `tag`: the alliance's key in `alliances` (map-state.json's list).
+ */
+export function tagFile(tag, alliances = {}, gist = null) {
+  const tags = Object.keys(alliances || {});
+  const slug = tagSlug(tag, tags);
+  const plain = `dashboard-${slug}.json`;
+  const sharing = tags.filter((t) => t !== tag && tagSlug(t, tags) === slug);
+  if (!sharing.length || !gist) return plain;
+  let named = null;
+  try {
+    named = parse(gist, plain)?.alliance;
+  } catch {
+    named = null;
+  }
+  const all = [tag, ...sharing];
+  const keeper = all.includes(named) ? named : [...all].sort()[0];
+  if (keeper === tag) return plain;
+  const own =
+    alliances[tag]?.id || [...String(tag)].map((c) => c.codePointAt(0).toString(16)).join('-');
+  return `dashboard-${slug}-${own}.json`;
+}
+
 /** [{ tag, from: tag file, to: ID file }] for every alliance with an ID. */
-function pairs(alliances) {
-  const tags = Object.keys(alliances);
+function pairs(alliances, gist) {
   return Object.entries(alliances)
     .filter(([, a]) => a?.id)
     .map(([tag, a]) => ({
       tag,
-      from: `dashboard-${tagSlug(tag, tags)}.json`,
+      from: tagFile(tag, alliances, gist),
       to: `dashboard-${a.id}.json`,
     }));
 }
@@ -46,7 +74,7 @@ export async function moveDashboardsToIds({ now = new Date(), update } = {}) {
       return {};
     }
     const alliances = await alliancesOf(gist);
-    const list = pairs(alliances);
+    const list = pairs(alliances, gist);
     if (!list.length || list.length !== Object.keys(alliances).length) {
       throw new Error('Move the alliance list to IDs first.');
     }
@@ -84,7 +112,7 @@ export async function moveDashboardsToTags({ update } = {}) {
       return {};
     }
     const files = {};
-    for (const p of pairs(await alliancesOf(gist))) {
+    for (const p of pairs(await alliancesOf(gist), gist)) {
       const data = parse(gist, p.to);
       if (data) files[p.from] = data;
     }

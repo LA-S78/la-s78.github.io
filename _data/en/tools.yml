@@ -2333,6 +2333,7 @@ board_pings:
 
 season_pauses:
   title: "Season pauses"
+  part_ended: "This part has ended, so it can no longer be changed."
   help: "Between seasons, Kingdom War can be on hold and the King frozen in place. Schedule it here and the calendar, reminders and Discord follow it."
   none: "No pauses scheduled."
   new: "Schedule a pause"

@@ -115,6 +115,7 @@ const state = {
   me: { tag: '', officer: false },
   clock: 0, // server time minus this device's, for the countdown
   pending: {}, // squares sent and not yet in a board from the server: { square: tag }
+  sent: {}, // the board's revision once each of them was saved: { square: rev }
   pollsSinceHere: 0,
   lastHere: 0,
   lastInput: Date.now(),
@@ -219,11 +220,21 @@ async function assign(square, tag) {
   state.pending[square] = tag;
   const r = await api('POST', { action: 'map-session-set', square, to: tag }).catch(() => null);
   if (!r?.ok) failed(square, r);
+  else saved(square, r);
   soon(300); // everyone's copy, ours included, comes from the next check (or live update)
 }
 
+/** Our square was saved: a board at that revision or later has it, or what came after it. */
+function saved(square, r) {
+  const rev = Number(r?.json?.rev);
+  if (Number.isFinite(rev) && state.pending[square] !== undefined) state.sent[square] = rev;
+}
+
 function failed(square, r) {
-  if (square) delete state.pending[square];
+  if (square) {
+    delete state.pending[square];
+    delete state.sent[square];
+  }
   state.rev = -1; // the board again on the next check
   window.siteDialog?.notice(r?.json?.error || tm('board_failed'), { tone: 'error' });
   applyBoard();
@@ -299,6 +310,7 @@ async function pick(square) {
   const r = await api('POST', { action: 'map-session-pick', square }).catch(() => null);
   state.picking = false;
   if (!r?.ok) failed(square, r);
+  else saved(square, r);
   cardAction();
   soon(200);
 }
@@ -396,10 +408,21 @@ function takeBoard(j) {
   const had = Boolean(state.board);
   state.board = j.board;
   // Our own squares are in the server's copy now
+  // …or were, and someone has changed or undone them since (2026-12-24: a square of ours
+  // changed by another before our next check stayed drawn as ours for good, over the
+  // board, and went into the proposal)
   for (const square of Object.keys(state.pending)) {
-    if (j.board?.changes?.[square]?.to === state.pending[square]) delete state.pending[square];
+    const there = j.board?.changes?.[square]?.to === state.pending[square];
+    const past = state.sent[square] !== undefined && Number(j.rev) >= state.sent[square];
+    if (there || past) {
+      delete state.pending[square];
+      delete state.sent[square];
+    }
   }
-  if (!j.board) state.pending = {};
+  if (!j.board) {
+    state.pending = {};
+    state.sent = {};
+  }
   state.rev = j.rev;
   if (had !== Boolean(j.board)) {
     announce(tm(j.board ? 'board_opened' : 'board_closed'));

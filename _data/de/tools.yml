@@ -2248,21 +2248,22 @@ board_pings:
   saved_none: Gespeichert. Züge werden nicht gepingt.
 season_pauses:
   title: Saisonpausen
-  help: Zwischen Saisons kann der Königreichskrieg pausiert und der König eingefroren werden. Plane dies hier, damit Kalender, Erinnerungen und Discord folgen.
+  part_ended: Dieser Teil ist beendet und kann nicht mehr geändert werden.
+  help: Zwischen den Saisons kann der Königreichskrieg pausiert und der König in seiner Position eingefroren werden. Plane dies hier, damit Kalender, Erinnerungen und Discord synchron bleiben.
   none: Keine Pausen geplant.
   new: Pause planen
   starts: Beginnt
   name: Name
-  name_placeholder: z.B. Pause Saison 3
+  name_placeholder: z. B. Pause Saison 3
   kvk: Königreichskrieg pausiert
-  kvk_help: Keine Kämpfe, Erinnerungen, Ergebnis-Buttons oder Belohnung „König des Kampfes“. Keine Verteidigungs-Überschreibungen oder neue Kriegskäufe; vereinbarte Kriegskäufe werden weiter ausgezahlt.
+  kvk_help: Keine Kämpfe, Erinnerungen, Ergebnis-Buttons oder Belohnungen für den König des Kampfes. Keine Verteidigungs-Überschreibungen oder neue Buyouts; bereits vereinbarte Buyouts werden weiter bezahlt.
   capitol: Kapitol eingefroren
-  capitol_help: 'Der König behält das Kapitol: keine Einnahme und keine Garnison. Belohnungstruhen werden nur verteilt, wenn es einen König gibt.'
+  capitol_help: 'Der König behält das Kapitol: keine Eroberung und keine Garnison. Belohnungstruhen werden nur ausgegeben, wenn es einen König gibt.'
   ends: Endet
   ends_monday: Endet (ein Montag)
   open: Bis auf Weiteres
-  resumes: Kehrt zurück als
-  resume_off: Off-Week
+  resumes: Kommt zurück als
+  resume_off: Off-Woche
   resume_w1: Woche 1
   king: König
   king_current: "[{tag}] (hält es aktuell)"
@@ -2272,36 +2273,36 @@ season_pauses:
   edit: Bearbeiten
   end_now: Jetzt beenden
   remove: Entfernen
-  end_confirm: "„{name}“ jetzt beenden? Die Kapitol-Einfrierung endet heute und der Königreichskrieg kehrt am {monday} zurück."
-  remove_confirm: "„{name}“ entfernen? Hat noch nicht begonnen."
+  end_confirm: "„{name}“ jetzt beenden? Das Einfrieren des Kapitols endet heute und der Königreichskrieg kehrt am {monday} zurück."
+  remove_confirm: "„{name}“ entfernen? Es hat noch nicht begonnen."
   saved: Pause gespeichert.
   ended: Pause beendet.
   removed: Pause entfernt.
   row_under_way: läuft
-  row_starts: beginnt am {date}
+  row_starts: beginnt {date}
   row_kvk: KvK pausiert bis {date}
   row_kvk_open: KvK pausiert bis auf Weiteres
-  back_as_off: zurück als Off-Week
+  back_as_off: zurück als Off-Woche
   back_as_w1: zurück als Woche 1
   row_capitol: Kapitol eingefroren bis {date}
   row_capitol_open: Kapitol eingefroren bis auf Weiteres
   preview_title: Rotationsvorschau
   preview_loading: Wochen werden berechnet…
-  preview_open: 'Kein Enddatum: die darauffolgenden Wochen werden angezeigt, sobald eines gesetzt ist.'
-  preview_fix_after: Sobald die Pause gespeichert ist, korrigiere die Rotation in der Kapitol-Rotationskarte.
-  week_off: Off-Week
+  preview_open: 'Kein Enddatum: Die folgenden Wochen werden angezeigt, sobald eines festgelegt wurde.'
+  preview_fix_after: Sobald die Pause gespeichert ist, korrigiere die Rotation in der Karte zur Kapitol-Rotation.
+  week_off: Off-Woche
   week_n: Woche {n}
   date_range: "{from} – {to}"
   frozen_king: "{tag} bleibt König"
   frozen_no_king: Kein König · keine Truhen
   row_fixed: korrigiert
-  w_after_freeze: "{tag} nimmt direkt nach dem Halten während der Einfrierung ein ({date})."
-  w_in_a_row: "{tag} nimmt zwei Wochen hintereinander ein ({date})."
+  w_after_freeze: "{tag} erobert direkt nach dem Halten während der Frostperiode ({date})."
+  w_in_a_row: "{tag} erobert zwei Wochen in Folge ({date})."
   w_twice: "{tag} erhält einen zweiten Turn in dieser Runde ({date})."
-  w_skip: "{tag} erhält keinen Turn in dieser Runde: Woche {week} geht verloren."
-  no_warnings: Keine Dopplungen oder Übersprünge.
+  w_skip: "{tag} erhält in dieser Runde keinen Turn: Die {week} geht verloren."
+  no_warnings: Keine Dopplungen oder Ausfälle.
   rotation_title: Kapitol-Rotation
-  rotation_help: 'Die kommenden Wochen, wie die Seite sie anzeigen wird. Wenn eine Pause einer Allianz zwei Turns hintereinander oder keinen in einer Runde gibt, korrigiere es hier. Eine Korrektur ändert nur, wer das Kapitol in der Woche hält: keine Truhen wechseln den Besitzer.'
+  rotation_help: 'Die kommenden Wochen, wie sie auf der Seite angezeigt werden. Wenn eine Pause einer Allianz zwei Turns in Folge oder gar keinen Turn in einer Runde gibt, korrigiere dies hier. Eine Korrektur ändert nur, wer in dieser Woche das Kapitol hält: Es werden keine Truhen übergeben.'
   fixes_title: Korrekturen
   fix_new: Rotation korrigieren
   fix_swap: Zwei Wochen tauschen
@@ -2310,13 +2311,13 @@ season_pauses:
   fix_with: Tauschen mit
   fix_holder: Neuer Halter
   fix_reason: Grund
-  fix_reason_placeholder: z.B. BOTS hielten während der Einfrierung
+  fix_reason_placeholder: z. B. BOTS hielten während der Frostperiode
   fix_before_after: Vorher → nachher
   fix_save: Korrektur speichern
   fix_saved: Korrektur gespeichert.
   fix_undo: Rückgängig
   fix_undone: Korrektur rückgängig gemacht.
-  fix_undo_confirm: Diese Korrektur rückgängig machen? Die Wochen gehen an die Allianzen der Rotation zurück.
+  fix_undo_confirm: Diese Korrektur rückgängig machen? Die Wochen fallen an die Allianzen der Rotation zurück.
   fix_by: von {name}
   fix_no_weeks: Aktuell kann keine kommende Woche korrigiert werden.
 lantern:

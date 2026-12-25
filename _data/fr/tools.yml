@@ -2248,18 +2248,19 @@ board_pings:
   saved_none: Enregistré. Les tours ne seront pas notifiés.
 season_pauses:
   title: Pauses de saison
-  help: Entre deux saisons, la Guerre des Royaumes peut être en attente et le Roi gelé. Programmez-le ici et le calendrier, les rappels et Discord suivront.
-  none: Aucune pause programmée.
-  new: Programmer une pause
-  starts: Débute
+  part_ended: Cette partie est terminée, elle ne peut donc plus être modifiée.
+  help: Entre deux saisons, la Guerre des Royaumes peut être mise en pause et le Roi figé à son poste. Planifiez cela ici pour que le calendrier, les rappels et Discord soient synchronisés.
+  none: Aucune pause planifiée.
+  new: Planifier une pause
+  starts: Début
   name: Nom
-  name_placeholder: ex. Pause saison 3
-  kvk: Guerre des Royaumes en attente
-  kvk_help: Pas de batailles, de rappels, de boutons de résultat ou de récompense de Mêlée Royale. Pas de priorités de défense ni de nouveaux rachats ; les rachats déjà convenus continuent d'être payés.
-  capitol: Capitole gelé
-  capitol_help: 'Le Roi conserve le Capitole : pas de capture et pas de garnison. Les coffres de récompense ne sont distribués que s''il y a un Roi.'
-  ends: Prend fin
-  ends_monday: Prend fin (un lundi)
+  name_placeholder: ex. Pause Saison 3
+  kvk: Guerre des Royaumes en pause
+  kvk_help: Pas de batailles, de rappels, de boutons de résultats ou de récompense Roi du Combat. Pas de remplacements de défense ni de nouveaux rachats ; les rachats déjà convenus continuent d'être payés.
+  capitol: Capitole figé
+  capitol_help: 'Le Roi conserve le Capitole : aucune capture ni garnison. Les coffres de récompense ne sont distribués que s''il y a un Roi.'
+  ends: Fin
+  ends_monday: Fin (un lundi)
   open: Jusqu'à nouvel ordre
   resumes: Reprend comme
   resume_off: Semaine Off
@@ -2272,22 +2273,22 @@ season_pauses:
   edit: Modifier
   end_now: Terminer maintenant
   remove: Supprimer
-  end_confirm: Terminer "{name}" maintenant ? Le gel du Capitole prend fin aujourd'hui et la Guerre des Royaumes revient le {monday}.
+  end_confirm: Terminer "{name}" maintenant ? Le gel du Capitole prend fin aujourd'hui et la Guerre des Royaumes reprend le {monday}.
   remove_confirm: Supprimer "{name}" ? Elle n'a pas encore commencé.
   saved: Pause enregistrée.
   ended: Pause terminée.
   removed: Pause supprimée.
   row_under_way: en cours
   row_starts: débute le {date}
-  row_kvk: KvK en attente jusqu'au {date}
-  row_kvk_open: KvK en attente jusqu'à nouvel ordre
-  back_as_off: revient en semaine Off
-  back_as_w1: revient en Semaine 1
-  row_capitol: Capitole gelé jusqu'au {date}
-  row_capitol_open: Capitole gelé jusqu'à nouvel ordre
+  row_kvk: KvK en pause jusqu'au {date}
+  row_kvk_open: KvK en pause jusqu'à nouvel ordre
+  back_as_off: reprend comme Semaine Off
+  back_as_w1: reprend comme Semaine 1
+  row_capitol: Capitole figé jusqu'au {date}
+  row_capitol_open: Capitole figé jusqu'à nouvel ordre
   preview_title: Aperçu de la rotation
   preview_loading: Calcul des semaines…
-  preview_open: 'Pas de date de fin : les semaines suivantes s''afficheront une fois qu''une date sera définie.'
+  preview_open: 'Aucune date de fin : les semaines suivantes s''afficheront dès qu''une date sera définie.'
   preview_fix_after: Une fois la pause enregistrée, corrigez la rotation dans la carte de rotation du Capitole.
   week_off: Semaine Off
   week_n: Semaine {n}
@@ -2295,13 +2296,13 @@ season_pauses:
   frozen_king: "{tag} reste Roi"
   frozen_no_king: Pas de Roi · pas de coffres
   row_fixed: corrigé
-  w_after_freeze: "{tag} capture juste après avoir tenu pendant le gel ({date})."
-  w_in_a_row: "{tag} capture deux semaines d'affilée ({date})."
-  w_twice: "{tag} obtient un deuxième tour dans ce cycle ({date})."
-  w_skip: "{tag} n'obtient aucun tour dans ce cycle : sa {week} est perdue."
-  no_warnings: Aucun doublon ni saut.
+  w_after_freeze: "{tag} capture juste après avoir maintenu le poste pendant le gel ({date})."
+  w_in_a_row: "{tag} capture deux semaines de suite ({date})."
+  w_twice: "{tag} obtient un second tour lors de cette manche ({date})."
+  w_skip: "{tag} n'obtient aucun tour lors de cette manche : sa {week} est perdue."
+  no_warnings: Pas de doublons ou de semaines sautées.
   rotation_title: Rotation du Capitole
-  rotation_help: 'Les semaines à venir telles que le site les affichera. Si une pause donne à une alliance deux tours d''affilée ou aucun dans un cycle, corrigez-le ici. Une correction ne change que qui détient le Capitole cette semaine : aucun coffre ne change de main.'
+  rotation_help: 'Les semaines à venir telles qu''elles seront affichées sur le site. Si une pause donne à une alliance deux tours de suite ou aucun tour sur une manche, corrigez cela ici. Une correction modifie uniquement qui détient le Capitole cette semaine-là : aucun coffre ne change de propriétaire.'
   fixes_title: Corrections
   fix_new: Corriger la rotation
   fix_swap: Échanger deux semaines
@@ -2310,13 +2311,13 @@ season_pauses:
   fix_with: Échanger avec
   fix_holder: Nouveau détenteur
   fix_reason: Raison
-  fix_reason_placeholder: ex. BOTS a tenu pendant le gel
+  fix_reason_placeholder: ex. BOTS a conservé le poste pendant le gel
   fix_before_after: Avant → après
   fix_save: Enregistrer la correction
   fix_saved: Correction enregistrée.
   fix_undo: Annuler
   fix_undone: Correction annulée.
-  fix_undo_confirm: Annuler cette correction ? Ces semaines reviendront aux alliances de la rotation.
+  fix_undo_confirm: Annuler cette correction ? Ces semaines retourneront aux alliances prévues par la rotation.
   fix_by: par {name}
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 lantern:

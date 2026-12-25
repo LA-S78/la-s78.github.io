@@ -2247,78 +2247,79 @@ board_pings:
   saved: Kaydedildi. Bot kanalda bir merhaba mesajı gönderdi.
   saved_none: Kaydedildi. Turlar bildirilmeyecek.
 season_pauses:
-  title: Sezon duraklamaları
-  help: Sezonlar arasında Krallık Savaşı beklemede olabilir ve Kral yerinde dondurulabilir. Buradan programladığınızda takvim, hatırlatıcılar ve Discord bunu takip eder.
-  none: Programlanmış duraklama yok.
-  new: Duraklama programla
+  title: Sezon araları
+  part_ended: Bu bölüm sona erdi, bu yüzden artık değiştirilemez.
+  help: Sezonlar arasında Krallık Savaşı askıya alınabilir ve Kral sabit kalabilir. Buradan planladığınızda takvim, hatırlatıcılar ve Discord buna göre güncellenir.
+  none: Planlanmış ara yok.
+  new: Ara planla
   starts: Başlangıç
   name: İsim
   name_placeholder: örn. 3. Sezon arası
-  kvk: Krallık Savaşı beklemede
-  kvk_help: Muharebe, hatırlatıcı, sonuç butonu veya Savaşların Kralı ödülü yok. Savunma geçersiz kılma veya yeni ödeme yok; daha önce kabul edilen ödemeler devam eder.
+  kvk: Krallık Savaşı askıda
+  kvk_help: Savaş, hatırlatıcı, sonuç butonları veya Savaş Kralı ödülü yok. Savunma geçersiz kılma veya yeni satın alım yok; üzerinde anlaşılmış satın alımlar ödenmeye devam eder.
   capitol: Başkent donduruldu
-  capitol_help: 'Kral Başkenti tutar: ele geçirme ve garnizon yok. Ödül sandıkları sadece bir Kral varsa dağıtılır.'
+  capitol_help: 'Kral Başkent''i elinde tutar: ele geçirme ve garnizon yok. Ödül sandıkları sadece bir Kral varsa gönderilir.'
   ends: Bitiş
-  ends_monday: Bitiş (Pazartesi)
-  open: Bir sonraki duyuruya kadar
-  resumes: Geri dönüş
-  resume_off: Kapalı Hafta
+  ends_monday: Bitiş (bir Pazartesi)
+  open: İkinci bir duyuruya kadar
+  resumes: Dönüş şekli
+  resume_off: Ara Haftası
   resume_w1: 1. Hafta
   king: Kral
-  king_current: "[{tag}] (şu an tutuyor)"
+  king_current: "[{tag}] (şu an elinde tutuyor)"
   no_king: Henüz Kral yok
   save: Kaydet
   cancel: İptal
   edit: Düzenle
   end_now: Şimdi bitir
   remove: Kaldır
-  end_confirm: '"{name}" şimdi bitirilsin mi? Başkent dondurma bugün sona erer ve Krallık Savaşı {monday} günü geri döner.'
+  end_confirm: '"{name}" şimdi bitirilsin mi? Başkent dondurma işlemi bugün sona eriyor ve Krallık Savaşı {monday} tarihinde geri dönüyor.'
   remove_confirm: '"{name}" kaldırılsın mı? Henüz başlamadı.'
-  saved: Duraklama kaydedildi.
-  ended: Duraklama sona erdi.
-  removed: Duraklama kaldırıldı.
+  saved: Ara kaydedildi.
+  ended: Ara sona erdi.
+  removed: Ara kaldırıldı.
   row_under_way: devam ediyor
-  row_starts: "{date} tarihinde başlar"
-  row_kvk: "{date} tarihine kadar KvK beklemede"
-  row_kvk_open: Bir sonraki duyuruya kadar KvK beklemede
-  back_as_off: Kapalı Hafta olarak geri döner
-  back_as_w1: 1. Hafta olarak geri döner
+  row_starts: "{date} tarihinde başlıyor"
+  row_kvk: "{date} tarihine kadar KvK askıda"
+  row_kvk_open: İkinci bir duyuruya kadar KvK askıda
+  back_as_off: Ara Haftası olarak geri dönüyor
+  back_as_w1: 1. Hafta olarak geri dönüyor
   row_capitol: "{date} tarihine kadar Başkent donduruldu"
-  row_capitol_open: Bir sonraki duyuruya kadar Başkent donduruldu
+  row_capitol_open: İkinci bir duyuruya kadar Başkent donduruldu
   preview_title: Rotasyon önizlemesi
   preview_loading: Haftalar hesaplanıyor…
-  preview_open: 'Bitiş tarihi yok: sonrası haftalar bir tarih belirlendiğinde görünür.'
-  preview_fix_after: Duraklama kaydedildiğinde, Başkent rotasyonu kartından rotasyonu düzeltin.
-  week_off: Kapalı Hafta
+  preview_open: 'Bitiş tarihi yok: bir tarih belirlendiğinde sonraki haftalar görünecektir.'
+  preview_fix_after: Ara kaydedildikten sonra, Başkent rotasyon kartındaki rotasyonu düzeltin.
+  week_off: Ara Haftası
   week_n: "{n}. Hafta"
   date_range: "{from} – {to}"
-  frozen_king: "{tag} Kral olarak tutuyor"
+  frozen_king: "{tag} Kral olarak kalıyor"
   frozen_no_king: Kral yok · sandık yok
   row_fixed: düzeltildi
-  w_after_freeze: "{tag}, dondurma süresi boyunca tuttuktan hemen sonra ele geçiriyor ({date})."
+  w_after_freeze: "{tag}, dondurma süresi boyunca elinde tuttuktan hemen sonra ele geçiriyor ({date})."
   w_in_a_row: "{tag}, art arda iki hafta ele geçiriyor ({date})."
-  w_twice: "{tag}, bu turda ikinci bir dönüş alıyor ({date})."
-  w_skip: "{tag}, bu turda dönüş alamıyor: {week} haftası kaybedildi."
-  no_warnings: Çiftleşme veya atlama yok.
+  w_twice: "{tag}, bu turda ikinci kez sıra alıyor ({date})."
+  w_skip: "{tag}, bu turda sıra alamıyor: {week} kaybedildi."
+  no_warnings: Çift veya atlama yok.
   rotation_title: Başkent rotasyonu
-  rotation_help: 'Sitenin göstereceği gelecek haftalar. Bir duraklama bir ittifaka art arda iki tur veriyorsa veya hiçbir tur vermiyorsa, buradan düzeltin. Düzeltme sadece o hafta Başkenti kimin tutacağını değiştirir: sandık transferi olmaz.'
+  rotation_help: 'Sitenin göstereceği gelecek haftalar. Eğer bir ara bir ittifaka art arda iki tur verirse veya bir turda hiç sıra vermezse, buradan düzeltin. Düzeltme sadece o hafta Başkent''i kimin tuttuğunu değiştirir: sandık dağılımı değişmez.'
   fixes_title: Düzeltmeler
   fix_new: Rotasyonu düzelt
-  fix_swap: İki haftayı takas et
-  fix_set: Sahibi belirle
+  fix_swap: İki haftayı değiştir
+  fix_set: Tutucuyu ayarla
   fix_week: Hafta
-  fix_with: Takas et
-  fix_holder: Yeni sahip
+  fix_with: Değiştir
+  fix_holder: Yeni tutucu
   fix_reason: Sebep
-  fix_reason_placeholder: örn. BOTS dondurma süresince tuttu
+  fix_reason_placeholder: örn. BOTS dondurma boyunca elinde tuttu
   fix_before_after: Öncesi → sonrası
   fix_save: Düzeltmeyi kaydet
   fix_saved: Düzeltme kaydedildi.
   fix_undo: Geri al
   fix_undone: Düzeltme geri alındı.
-  fix_undo_confirm: Bu düzeltme geri alınsın mı? O haftalar rotasyonun asıl ittifaklarına dönecek.
+  fix_undo_confirm: Bu düzeltme geri alınsın mı? O haftalar rotasyondaki ittifaklara geri döner.
   fix_by: "{name} tarafından"
-  fix_no_weeks: Şu anda düzeltilebilecek gelecek hafta yok.
+  fix_no_weeks: Şu an için düzeltilebilecek bir gelecek hafta bulunmuyor.
 lantern:
   page_title: Feneri Yanık Tut
   support_line: 'Bu oyun ücretsizdir. Çalışma masraflarına yardımcı olmak isterseniz:'

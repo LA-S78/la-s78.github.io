@@ -286,7 +286,13 @@ export async function readMigrationSheet(link, { fetchTable = fetchSourceTable }
   };
 }
 
-/** The columns kept when a sheet is (re)linked: the ones still there, then new sheet ones. */
+/**
+ * The columns kept when a sheet is (re)linked: the ones still there, then new sheet ones.
+ * At a first link the sheet's columns start shown to officers, as before; a column that turns
+ * up at a later link starts hidden from them, for a Steward to tick (2026-12-24: a column
+ * added to the sheet since, a notes column say, was shown to a shared alliance's officers
+ * the moment the sheet was linked again).
+ */
 export function columnsAfterLink(columns, extraHeads) {
   const valid = (c) =>
     c.key.startsWith('g:') ? GAME_FIELDS[c.key.slice(2)] : extraHeads.includes(c.key.slice(2));
@@ -297,7 +303,7 @@ export function columnsAfterLink(columns, extraHeads) {
   const have = new Set(start.map((c) => c.key));
   const added = extraHeads
     .filter((h) => !have.has(`x:${h}`))
-    .map((h) => ({ key: `x:${h}`, officers: true }));
+    .map((h) => ({ key: `x:${h}`, officers: !(columns || []).length }));
   return [...start, ...added];
 }
 
@@ -752,11 +758,17 @@ export async function migrationMap(
           at: alliance.at,
           // (other applicants are often in the same alliance: their IDs were sent here until
           // 2026-12-23, when only the player's own was left out)
-          members: showId
+          // Officers shown the ID column get the player's own ID and no one else's
+          // (2026-12-24: they got every member's, people who are in no table)
+          members: steward
             ? members
-            : members
-                .filter((m) => String(m.uid) !== String(row.id))
-                .map((m, i) => ({ ...m, uid: `m${i + 1}` })),
+            : showId
+              ? members.map((m, i) =>
+                  String(m.uid) === String(row.id) ? m : { ...m, uid: `m${i + 1}` },
+                )
+              : members
+                  .filter((m) => String(m.uid) !== String(row.id))
+                  .map((m, i) => ({ ...m, uid: `m${i + 1}` })),
         }
       : null,
     note,

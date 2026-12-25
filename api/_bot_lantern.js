@@ -527,12 +527,40 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
   const p = lanternPrefix(env);
   const lock = `${p}redraw:lock`;
   const again = `${p}redraw:again`;
+  // The draws begun and the draws done, counted, so one who waits knows when a draw begun
+  // after they asked has reached Discord
+  const begun = `${p}redraw:begun`;
+  const done = `${p}redraw:done`;
   let mine = false;
   try {
     const [got] = await store([['SET', lock, '1', 'NX', 'PX', '8000']], { env });
     if (got !== 'OK') {
-      // Someone is drawing it: they draw once more when done
-      await store([['SET', again, '1', 'PX', '8000']], { env });
+      // Someone is drawing it: they draw once more when done, and this one waits for that
+      // draw (2026-12-24: it answered at once, and a sticker's drop, told to the pages when
+      // this answers, reached them a second or two before Discord's message had it)
+      const [, n] = await store(
+        [
+          ['SET', again, '1', 'PX', '8000'],
+          ['GET', begun],
+        ],
+        { env },
+      );
+      const want = (Number(n) || 0) + 1;
+      let free = 0;
+      for (const until = Date.now() + 6000; Date.now() < until; ) {
+        await new Promise((r) => setTimeout(r, 200));
+        const [d, held] = await store(
+          [
+            ['GET', done],
+            ['EXISTS', lock],
+          ],
+          { env },
+        );
+        if ((Number(d) || 0) >= want) return;
+        // Nobody is drawing and it isn't drawn (asked just as they finished): drawn here
+        free = held ? 0 : free + 1;
+        if (free >= 2) return await refreshPost(site, env);
+      }
       return;
     }
     mine = true;
@@ -541,9 +569,24 @@ export async function refreshPost(site, env = process.env, now = Date.now()) {
     console.warn('Lantern: redraw not queued:', err.message);
   }
   try {
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; ; i++) {
+      let n = 0;
+      if (mine) {
+        [n] = await store(
+          [
+            ['INCR', begun],
+            ['PEXPIRE', lock, '8000'],
+          ],
+          { env },
+        );
+      }
       await drawPost(site, env, i ? Date.now() : now);
       if (!mine) return;
+      // (neither count is ever let go: an old `done` beside a new `begun` would answer at once)
+      await store([['SET', done, String(n)]], { env });
+      // (after a long burst the one still asked for is left for the look below, not taken
+      // and dropped: 2026-12-24)
+      if (i >= 5) break;
       const [more] = await store([['GETDEL', again]], { env });
       if (!more) break;
     }
@@ -3051,9 +3094,14 @@ async function moveDown(site, env = process.env) {
     console.error('Lantern: the message could not be moved:', err.message);
     return { ok: false };
   });
-  return out.ok
-    ? { moved: true, post: { channel: post.channel, message: out.message } }
-    : { moved: false, post };
+  if (out.ok) return { moved: true, post: { channel: post.channel, message: out.message } };
+  // Someone else is moving it this moment: where they put it (2026-12-24: the message read
+  // above was given back, which they were about to remove, and a round was drawn into it)
+  if (out.busy) {
+    await new Promise((r) => setTimeout(r, 1500));
+    return { moved: false, post: (await readPost({ env }).catch(() => null)) || post };
+  }
+  return { moved: false, post };
 }
 
 /**
