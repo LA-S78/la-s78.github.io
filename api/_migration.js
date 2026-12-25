@@ -269,7 +269,10 @@ export async function readMigrationSheet(link, { fetchTable = fetchSourceTable }
       const v = String(r[i] ?? '')
         .trim()
         .slice(0, MAX_CELL);
-      if (v) sheet[extraHeads[n]] = v;
+      // Under the heading as it was at the link: the table's columns are named by it, and a
+      // heading that changed only in its digits ("Week 1" to "Week 2") is let through above
+      // (2026-12-24: the cells went under the new name, and the column showed empty)
+      if (v) sheet[link.extraHeads?.[n] || extraHeads[n]] = v;
     });
     rows.push({ name, id: ok ? id : '', sheet });
     if (rows.length >= MAX_ROWS) break;

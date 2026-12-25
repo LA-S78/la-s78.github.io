@@ -1288,7 +1288,12 @@ export function syncPlannerControls() {
   // (in a session too: the alliance's saved plan, to compare before picking)
   const allianceShown = mapSeason() === 2 && isAllianceOfficer();
   if (allianceBtn) allianceBtn.hidden = !allianceShown;
-  if (!allianceShown) allianceLook = false;
+  if (!allianceShown && allianceLook) {
+    allianceLook = false;
+    // The sign-in lapsed with the alliance's plan shown: back to this device's own plan,
+    // so the next change isn't the alliance's plan saved as one's own (2026-12-24)
+    if (isPlannerActive && !board) planFromSaved();
+  }
   const inAlliance = isPlannerActive && allianceLook && !board;
   for (const [btn, on] of board
     ? [

@@ -2059,7 +2059,8 @@ function tell(lines, tone = '', where = 'ln-toast', pics = [], ended = false) {
     if (prev && Date.now() - prev.at < 3000 && prev.ended !== ended && prev.ended !== 'both') {
       lines = [...prev.lines, ...lines];
       pics = [...prev.pics, ...pics];
-      tone = tone || prev.tone;
+      // (one tone only when both have it: an 'ok' press and a lost event aren't 'ok')
+      tone = tone === prev.tone ? tone : '';
       ended = 'both';
     }
     state.toast = { lines, pics, tone, ended, at: Date.now() };
@@ -3259,6 +3260,8 @@ function start() {
     if (!x) return;
     const toast = x.closest('[role="status"]');
     x.closest('.ln-card').remove();
+    // (a card closed isn't brought back by the next notice joining this one)
+    if (toast.id === 'ln-toast') state.toast = null;
     if (!toast.querySelector('.ln-card')) notice(toast, []);
   });
   // The game's rules and odds behind "Info ›" (remembered on this device)

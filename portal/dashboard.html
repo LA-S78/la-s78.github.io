@@ -2318,15 +2318,19 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
           const n = pickTabs(sheetTabs.filter((x) => patternTest(pattern)(x.name)), Number($('ed-tabs-count').value) || 8).length;
           if (n > 1) $('ed-load-status').textContent = t('chart_editor.reading_tabs', { n });
         }
+        // The source as asked for: the chart keeps this one with the data it brought
+        // (2026-12-24: the boxes were read again when the answer came, so a range picked or
+        // typed meanwhile was saved with the old range's data)
+        const asked = linkSource();
         try {
           const res = await fetch('/api/dashboard', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${loginPass()}` },
-            body: JSON.stringify({ action: 'load-source', source: linkSource(), alliance: data.alliance.tag }),
+            body: JSON.stringify({ action: 'load-source', source: asked, alliance: data.alliance.tag }),
           });
           const body = await res.json().catch(() => ({}));
           if (!res.ok) throw new Error(body.error || `HTTP ${res.status}`);
-          w.source = linkSource();
+          w.source = asked;
           w.syncedAt = body.syncedAt;
           useData(body.data);
         } catch (err) {
@@ -2335,6 +2339,8 @@ strings: [dashboard, rewards_card, caravan, roster, chart_editor, charts, live_d
         btn.disabled = false;
         btn.textContent = t('chart_editor.load');
         $('ed-load-status').textContent = '';
+        // Changed meanwhile: loaded again, as now asked for
+        if (JSON.stringify(linkSource()) !== JSON.stringify(asked) && !$('ed-error').textContent) btn.click();
       });
 
       function readPaste() {
