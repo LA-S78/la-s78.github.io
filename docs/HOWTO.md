@@ -566,7 +566,10 @@ that device. In the album, **Duplicates** shows only the stickers with a spare c
 or burn. Black is not a flame colour but burns over the one worn: its card under the
 colours (and its option in Discord's Style menu) turns it on and off. To remake its pictures:
 `python3 -I _scripts/lantern_black.py`, then `node _scripts/lantern_flames.mjs` with each
-black look's name (`gold-black blue-black …`; one colour's braziers take about five minutes). In a scene, an event's figure stands behind the crates and gifts
+black look's name (`gold-black blue-black …`; one colour's braziers take about five minutes). The rainbow flame's
+braziers (both its looks) are made by `python3 -I _scripts/lantern_rainbow.py` from Gemini's frames
+and masks in `_art/lantern-rainbow-flame/`, then `node _scripts/lantern_flames.mjs rainbow
+rainbow-black` (its script's top says how a new video or mask is fitted). In a scene, an event's figure stands behind the crates and gifts
 at the front; for a new or changed scene, have Gemini mark its objects and floor
 (`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`.
 

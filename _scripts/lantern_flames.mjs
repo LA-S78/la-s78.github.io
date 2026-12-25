@@ -89,13 +89,16 @@ async function encode(list, w, h, delay, { quality = 82, alpha = true, tolerance
 }
 
 /** A theme's light layer tinted to a colour (brightness kept; black: a cold, dim silver). */
-function tint(data, f) {
+function tint(data, f, width = 0) {
   if (!f.id) return data;
   const out = Buffer.from(data);
   const gain = f.dark ? 0.85 : 1;
   for (let i = 0; i < data.length; i += 4) {
     const [h, s, v] = hsv(data[i], data[i + 1], data[i + 2]);
-    const c = rgb(turn(f.hue, h), Math.min(1, s * f.sat), Math.min(1, v * gain));
+    // The rainbow's light: its colours across the scene, violet on the left to red on the right
+    // (as its coals lie in the bowl)
+    const hue = f.painted && width ? 285 - (300 * ((i / 4) % width)) / width : f.hue;
+    const c = rgb(turn((hue + 360) % 360, h), Math.min(1, s * f.sat), Math.min(1, v * gain));
     for (let j = 0; j < 3; j++) out[i + j] = Math.round(c[j]);
   }
   return out;
@@ -118,7 +121,8 @@ const save = (file, buf) => {
 
 for (const f of looks) {
   // 1. Braziers (gold's are the painted ones; black's over a colour, lantern_black.py's)
-  if (f.id && !f.dark) {
+  // (and the rainbow's, lantern_rainbow.py's: `painted`)
+  if (f.id && !f.dark && !f.painted) {
     for (const theme of THEMES) {
       const cold = (await frames(`${ROOT}${theme}brazier-cold.webp`)).list[0];
       for (const st of STATES) {
@@ -155,7 +159,7 @@ for (const f of looks) {
       const { width, height } = light.info;
       save(
         `${dir}scene-light.webp`,
-        await sharp(tint(light.data, f), { raw: { width, height, channels: 4 } })
+        await sharp(tint(light.data, f, width), { raw: { width, height, channels: 4 } })
           .webp({ quality: 80, effort: 6 })
           .toBuffer(),
       );
@@ -177,6 +181,7 @@ for (const f of looks) {
     const lit = tint(
       await sharp(`${ROOT}${theme}/scene-light.webp`).resize(sw, sh).ensureAlpha().raw().toBuffer(),
       f,
+      sw,
     );
     for (const st of STATES) {
       const { list, w, h, delay } = await frames(`${dirOf(f, `${theme}/`)}brazier-${st}.webp`);

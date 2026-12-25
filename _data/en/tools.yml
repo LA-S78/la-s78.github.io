@@ -2715,6 +2715,7 @@ lantern:
   flame_teal: "Teal"
   flame_copper: "Copper"
   flame_ice: "Ice"
+  flame_rainbow: "Rainbow"
   flame_white: "White"
   flame_black: "Black"
   flame_gold_note: "The beacon's own"

@@ -21,6 +21,7 @@ import {
   blackFrame,
   hueFrame,
   inkyFrame,
+  rainbowAt,
   mix,
   rgb,
   smooth,
@@ -45,7 +46,7 @@ const raw = (file) =>
  * where the fire is thick (dim streaks where it was dimmer), a silver edge where it thins out
  * and a faint silver glow beyond, never round the hole (a cut, not the fire's edge).
  */
-function blackRing(data, w, h, hole, edge = RIM) {
+function blackRing(data, w, h, hole, edge = RIM, hueAt = null, sat = 1) {
   const out = Buffer.from(data);
   for (let i = 0; i < w * h; i++) {
     const a = data[i * 4 + 3] / 255;
@@ -57,7 +58,9 @@ function blackRing(data, w, h, hole, edge = RIM) {
     const glow = away * (1 - smooth(0.03, 0.2, a));
     const streak = 0.14 * (1 - smooth(0.55, 1, v)) * smooth(0.6, 0.9, a);
     const t = Math.min(1, Math.max(0.85 * rim, 0.9 * glow, streak));
-    for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(mix(INK[j], edge[j], t));
+    // (black over rainbow: the edge in the rainbow's colour there)
+    const e = hueAt ? rgb(hueAt(i), sat * 0.8, 1) : edge;
+    for (let j = 0; j < 3; j++) out[i * 4 + j] = Math.round(mix(INK[j], e[j], t));
     out[i * 4 + 3] = Math.round(255 * a * (glow > 0.5 ? 0.7 : 1));
   }
   return out;
@@ -67,11 +70,19 @@ const turn = (f, data, w, h, file = '') =>
     ? // (white's covers, and a book's pieces, are made their own way; its frame as a hue)
       f.id === 'white' && !file.startsWith('frame-')
       ? whiteCover(data, w, h)
-      : hueFrame(data, w, h, f, null)
+      : hueFrame(data, w, h, f.painted ? { ...f, hueAt: rainbowAt(w, h) } : f, null)
     : file.startsWith('frame-')
-      ? blackRing(data, w, h, HOLES[file] || 0, f.rim)
+      ? blackRing(
+          data,
+          w,
+          h,
+          HOLES[file] || 0,
+          f.rim,
+          f.painted ? rainbowAt(w, h) : null,
+          f.inky?.sat,
+        )
       : f.inky
-        ? inkyFrame(data, w, h, f.inky, null)
+        ? inkyFrame(data, w, h, f.painted ? { ...f.inky, hueAt: rainbowAt(w, h) } : f.inky, null)
         : blackFrame(data, w, h, null, f.rim);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
@@ -90,9 +101,9 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 const all = [
   ...FLAMES.map((f) => (f.id === 'black' ? { ...f, rim: RIM } : f)),
   ...DARK_LOOKS.map((id) => {
-    const { hue, sat } =
+    const { hue, sat, painted } =
       id === 'gold-black' ? GOLD_LIGHT : FLAMES.find((f) => `${f.id}-black` === id);
-    return { id, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
+    return { id, painted, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
   }),
 ];
 for (const f of all.filter((x) => !want.length || want.includes(x.id))) {
