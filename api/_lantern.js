@@ -2017,7 +2017,8 @@ export const brazierPicture = (theme, state, flame = '') =>
  * mixes' pool). Raise it whenever the pictures under images/lantern/flames, or the braziers and
  * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it).
  */
-export const PICTURE_V = 2;
+// (3, 2026-12-25: the rainbow's Christmas and New Year braziers repainted with jewel coals)
+export const PICTURE_V = 3;
 
 /**
  * The Discord message's picture: a seasonal theme's brazier already standing in its scene
