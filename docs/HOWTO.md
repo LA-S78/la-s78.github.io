@@ -569,7 +569,9 @@ colours (and its option in Discord's Style menu) turns it on and off. To remake 
 black look's name (`gold-black blue-black …`; one colour's braziers take about five minutes). The rainbow flame's
 braziers (both its looks) are made by `python3 -I _scripts/lantern_rainbow.py` from Gemini's frames
 and masks in `_art/lantern-rainbow-flame/`, then `node _scripts/lantern_flames.mjs rainbow
-rainbow-black` (its script's top says how a new video or mask is fitted). In a scene, an event's figure stands behind the crates and gifts
+rainbow-black` (its script's top says how a new video or mask is fitted). The ember styles' graphics
+(petals, stars, snow, fireflies, runes) are cut from Gemini's sheets by `python3 -I
+_scripts/lantern_embers.py`; read its note on runes before adding one. In a scene, an event's figure stands behind the crates and gifts
 at the front; for a new or changed scene, have Gemini mark its objects and floor
 (`_art/lantern-scene-masks/`, as DECISIONS says) and run `python3 _scripts/lantern_scene_props.py`. Courtyard's two paintings come from `python3 _scripts/lantern_courtyard.py`; after it, or after changing a scene's `SCENES` numbers in `api/_lantern.js` (and the same two in `_css/portal/77-lantern.css`), `node _scripts/lantern_flames.mjs scene=courtyard` remakes that scene's light and Discord pictures in every flame.
 
