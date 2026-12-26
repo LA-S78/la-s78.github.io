@@ -3363,16 +3363,248 @@ async function toggleAlerts() {
 // --- Embers over the brazier ---
 
 const embers = { level: 0, parts: [], raf: 0 };
+
+// Ember styles (owner, 2026-12-26): beside the plain sparks, what rises from the brazier can be
+// petals, stars, snow, fireflies or runes: small painted graphics (images/lantern/embers/, cut
+// from Gemini's sheets by _scripts/lantern_embers.py), each style moving its own way. Nothing
+// follows the fire's sway (owner: that "waving" made them look unnatural): each one has a path
+// of its own, and they travel wider than sparks do (a larger canvas: 77-lantern.css).
+// The style is the app's data-ln-embers ('' : sparks); with data-ln-embers-match="1" the
+// graphics take the flame's colours, else their own. Who owns and wears a style is not here.
+// A style: how many at once, how often one is born, how long it lives (frames), how large it is
+// drawn, how many graphics its sheet has; born(E) and move(p, E), E = { w, h, scale, t, top }
+// (`top`: how much taller than the sparks' canvas this one is, in pixels); alpha(p).
+const EMBER_SHEET = 96;
+// A soft breeze, the same for every ember, that changes slowly
+const breeze = (t, y) => 0.35 * Math.sin(t * 0.011 + y * 0.004) + 0.22 * Math.sin(t * 0.027 + 1.7);
+const rnd = Math.random;
+const EMBER_STYLES = {
+  // Thrown up by the heat, then they stall and float away sideways, rocking like a falling leaf
+  petals: {
+    max: 18,
+    rate: 0.14,
+    life: 230,
+    size: 3.6,
+    count: 8,
+    spin: 1,
+    flutter: true,
+    born: (E) => ({
+      x: E.w * (0.36 + rnd() * 0.28),
+      y: E.h * 0.5,
+      vx: (rnd() - 0.5) * 1.6 * E.scale,
+      vy: -(1.1 + rnd() * 0.9) * E.scale,
+      f: 0.035 + rnd() * 0.03,
+      ph: rnd() * 6.28,
+      amp: (0.5 + rnd() * 0.9) * E.scale,
+    }),
+    move: (p, E) => {
+      p.vy = p.vy * 0.988 + 0.006 * E.scale;
+      p.vx += breeze(E.t, p.y) * 0.012 * E.scale;
+      p.x += p.vx * 0.6 + Math.cos(p.age * p.f + p.ph) * p.amp;
+      p.y += p.vy + Math.abs(Math.sin(p.age * p.f + p.ph)) * 0.25 * E.scale;
+    },
+    alpha: (p) => Math.min(1, p.age / 12, p.life * 2.2),
+  },
+  // Burst out of the fire in a wide fan and coast to a stop, twinkling
+  stars: {
+    max: 26,
+    rate: 0.2,
+    life: 150,
+    size: 3.2,
+    count: 8,
+    spin: 0.3,
+    twinkle: true,
+    born: (E) => {
+      const a = (rnd() - 0.5) * 2;
+      const v = (1.6 + rnd() * 2.2) * E.scale;
+      return {
+        x: E.w * (0.42 + rnd() * 0.16),
+        y: E.h * 0.48,
+        vx: Math.sin(a) * v,
+        vy: -Math.cos(a) * v,
+      };
+    },
+    move: (p, E) => {
+      p.vx *= 0.975;
+      p.vy = p.vy * 0.975 - 0.004 * E.scale;
+      p.x += p.vx;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 6, p.life * 2),
+  },
+  // Lifted a little, then it drifts on the breeze and settles, each flake rocking at its own pace
+  snow: {
+    max: 26,
+    rate: 0.16,
+    life: 260,
+    size: 3.2,
+    count: 8,
+    spin: 0.5,
+    born: (E) => ({
+      x: E.w * (0.2 + rnd() * 0.6),
+      y: E.h * (0.18 + rnd() * 0.3),
+      vx: (rnd() - 0.5) * 0.9 * E.scale,
+      vy: -(0.15 + rnd() * 0.5) * E.scale,
+      f: 0.02 + rnd() * 0.035,
+      ph: rnd() * 6.28,
+      amp: (0.25 + rnd() * 0.5) * E.scale,
+    }),
+    move: (p, E) => {
+      p.vy = Math.min(0.45 * E.scale, p.vy + 0.004 * E.scale);
+      p.x += p.vx * 0.5 + breeze(E.t, p.y) * 0.5 * E.scale + Math.sin(p.age * p.f + p.ph) * p.amp;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 25, p.life * 3),
+  },
+  // They don't rise: each wanders round the brazier on a path of its own, blinking
+  fireflies: {
+    max: 12,
+    rate: 0.05,
+    life: 420,
+    size: 3,
+    count: 8,
+    spin: 0,
+    twinkle: true,
+    face: true,
+    born: (E) => ({
+      x: E.w * (0.08 + rnd() * 0.84),
+      y: E.h * (0.12 + rnd() * 0.5),
+      dir: rnd() * 6.28,
+      turn: 0,
+      sp: (0.35 + rnd() * 0.45) * E.scale,
+    }),
+    move: (p, E) => {
+      p.turn = p.turn * 0.94 + (rnd() - 0.5) * 0.06;
+      p.dir += p.turn;
+      // (turned back from the canvas's edges, and from the brazier's foot)
+      p.dir += (p.x < E.w * 0.1 ? 0.05 : p.x > E.w * 0.9 ? -0.05 : 0) * Math.cos(p.dir);
+      p.dir += (p.y > E.full * 0.62 ? -0.06 : p.y < E.full * 0.08 ? 0.06 : 0) * Math.cos(p.dir);
+      p.vx = Math.cos(p.dir) * p.sp;
+      p.vy = Math.sin(p.dir) * p.sp * 0.7;
+      p.x += p.vx;
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 40, p.life * 4),
+  },
+  // They rise straight and steady out of the fire, like something being cast, and fade.
+  // (Which runes are on the sheet matters: _scripts/lantern_embers.py.)
+  runes: {
+    max: 9,
+    rate: 0.045,
+    life: 210,
+    size: 3.8,
+    count: 13,
+    spin: 0,
+    born: (E) => ({
+      x: E.w * (0.3 + rnd() * 0.4),
+      y: E.h * (0.36 + rnd() * 0.16),
+      vx: 0,
+      vy: -(0.32 + rnd() * 0.22) * E.scale,
+    }),
+    move: (p) => {
+      p.y += p.vy;
+    },
+    alpha: (p) => Math.min(1, p.age / 22, p.life * 2.5),
+  },
+};
+/** The ember style worn ('' : sparks), once its pictures are in (till then, sparks). */
+const emberSheets = {};
+const emberTints = {};
+function emberStyle() {
+  const style = $('ln-app').dataset.lnEmbers || '';
+  if (!EMBER_STYLES[style]) return '';
+  if (!emberSheets[style]) {
+    const load = (k) => {
+      const im = new Image();
+      im.src = `/images/lantern/embers/${style}${k}.webp`;
+      return im;
+    };
+    emberSheets[style] = { own: load(''), tint: load('-tint') };
+  }
+  const { own, tint } = emberSheets[style];
+  return own.complete && own.naturalWidth && tint.complete && tint.naturalWidth ? style : '';
+}
+/** A style's white sheet in a colour (made once a colour and kept). */
+function emberTint(style, colour) {
+  const key = `${style} ${colour}`;
+  if (!emberTints[key]) {
+    const c = document.createElement('canvas');
+    const im = emberSheets[style].tint;
+    c.width = im.naturalWidth;
+    c.height = im.naturalHeight;
+    const x = c.getContext('2d');
+    x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = colour;
+    x.fillRect(0, 0, c.width, c.height);
+    emberTints[key] = c;
+  }
+  return emberTints[key];
+}
+/**
+ * Where things are on the ember canvas: with a style on it is larger than the sparks' (172% by
+ * 122% of the brazier, for 120% by 106%), so `scale` and the sparks' place are worked out as if
+ * it weren't: { w, h (the sparks' canvas's height), full, top, scale, left, wide }.
+ */
+function emberField(canvas, styled) {
+  const w = canvas.width;
+  const full = canvas.height;
+  if (!styled) return { w, h: full, full, top: 0, scale: w / 300, left: 0, wide: w };
+  const wide = (w / 1.72) * 1.2;
+  const top = (full * 16) / 122;
+  return { w, h: full - top, full, top, scale: wide / 300, left: (w - wide) / 2, wide };
+}
+/** One painted ember. */
+function drawEmber(ctx, style, p, look, match) {
+  const st = EMBER_STYLES[style];
+  const n = Math.floor(p.seed * 997) % st.count;
+  const turn = p.seed * 6.28 + (1 - p.life) * (3 + p.seed * 4);
+  let r = p.r * st.size;
+  if (st.twinkle) r *= 0.75 + 0.25 * Math.sin(turn * 4);
+  let src = emberSheets[style].own;
+  if (match) {
+    const [hot, warm] = embersOf(look);
+    // (the rainbow: twelve colours round the wheel, so only twelve tinted sheets are kept)
+    src = emberTint(
+      style,
+      isRainbow(look) ? `hsl(${Math.round(p.hue / 30) * 30} 95% 72%)` : p.life > 0.45 ? hot : warm,
+    );
+  }
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (st.face) ctx.rotate(Math.atan2(p.vy, p.vx || 0.001) + Math.PI / 2);
+  else ctx.rotate(turn * st.spin);
+  if (st.flutter) ctx.scale(1, 0.45 + 0.55 * Math.abs(Math.cos(turn * 1.6)));
+  ctx.drawImage(src, n * EMBER_SHEET, 0, EMBER_SHEET, EMBER_SHEET, -r, -r, r * 2, r * 2);
+  ctx.restore();
+}
+/** A new ember of a style. */
+function bornEmber(style, E) {
+  const p = EMBER_STYLES[style].born(E);
+  p.y += E.top;
+  return {
+    ...p,
+    style,
+    life: 1,
+    age: 0,
+    r: (0.8 + rnd() * 1.8) * E.scale,
+    hue: Math.floor(rnd() * 360),
+    seed: rnd(),
+  };
+}
+
 function runEmbers() {
   const canvas = $('ln-embers');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  let t = 0;
   const frame = () => {
     embers.raf = 0;
     if (document.hidden || calm() || (!embers.level && !embers.parts.length)) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       return;
     }
+    const style = emberStyle();
     const dpr = window.devicePixelRatio || 1;
     const cw = Math.round(canvas.clientWidth * dpr);
     const ch = Math.round(canvas.clientHeight * dpr);
@@ -3380,36 +3612,60 @@ function runEmbers() {
       canvas.width = cw;
       canvas.height = ch;
     }
-    const w = cw;
-    const h = ch;
-    const scale = w / 300;
-    const black = isDark($('ln-app').dataset.lnFlame);
-    if (Math.random() < embers.level * 0.45 && embers.parts.length < 60) {
-      // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
-      // its colour (white over gold and white)
-      const smoke = black && Math.random() < 0.6;
+    const app = $('ln-app');
+    // (the canvas is the larger one whenever data-ln-embers is set, as the stylesheet has it: a
+    // style whose pictures aren't in yet, or a name this script doesn't know, burns sparks on it)
+    const E = { ...emberField(canvas, Boolean(app.dataset.lnEmbers)), t: t++ };
+    const { w, scale } = E;
+    const black = isDark(app.dataset.lnFlame);
+    const match = app.dataset.lnEmbersMatch === '1';
+    // A black flame (owner, 2026-12-18): mostly dark smoke, slow and wide, with sparks in
+    // its colour (white over gold and white). Under a style: the smoke, and the style's embers
+    const smoke = black && rnd() < 0.6;
+    if ((smoke || !style) && rnd() < embers.level * 0.45 && embers.parts.length < 60) {
       embers.parts.push({
-        x: w * (0.38 + Math.random() * 0.24),
-        y: h * 0.5,
-        vx: (Math.random() - 0.5) * 0.5 * scale,
-        vy: -(0.6 + Math.random() * 1.1) * scale * (smoke ? 0.55 : 1),
+        x: E.left + E.wide * (0.38 + rnd() * 0.24),
+        y: E.top + E.h * 0.5,
+        vx: (rnd() - 0.5) * 0.5 * scale,
+        vy: -(0.6 + rnd() * 1.1) * scale * (smoke ? 0.55 : 1),
         life: 1,
-        r: (0.8 + Math.random() * 1.8) * scale * (smoke ? 3 : 1),
+        r: (0.8 + rnd() * 1.8) * scale * (smoke ? 3 : 1),
         smoke,
-        hue: Math.floor(Math.random() * 360),
+        hue: Math.floor(rnd() * 360),
       });
     }
-    ctx.clearRect(0, 0, w, h);
-    embers.parts = embers.parts.filter((p) => p.life > 0);
+    if (style) {
+      const st = EMBER_STYLES[style];
+      const mine = embers.parts.filter((p) => p.style === style).length;
+      // (fewer over a lower fire, as the sparks are)
+      if (rnd() < st.rate * (0.35 + 0.65 * embers.level) && mine < st.max)
+        embers.parts.push(bornEmber(style, E));
+    }
+    ctx.clearRect(0, 0, w, E.full);
+    embers.parts = embers.parts.filter((p) => p.life > 0 && p.y < E.full);
     for (const p of embers.parts) {
+      if (p.style) {
+        const st = EMBER_STYLES[p.style];
+        // (a style taken off, or its pictures not in: its embers go)
+        if (!emberSheets[p.style]?.own.naturalWidth) {
+          p.life = 0;
+          continue;
+        }
+        st.move(p, E);
+        p.age++;
+        p.life -= 1 / st.life;
+        ctx.globalAlpha = Math.max(0, st.alpha(p));
+        drawEmber(ctx, p.style, p, app.dataset.lnFlame, match);
+        continue;
+      }
       p.x += p.vx + Math.sin(p.life * 9) * 0.3 * scale;
       p.y += p.vy;
       p.life -= 0.012;
       ctx.globalAlpha = Math.max(0, p.life) * (p.smoke ? 0.4 : 1);
-      const [hot, warm, dim] = embersOf($('ln-app').dataset.lnFlame);
+      const [hot, warm, dim] = embersOf(app.dataset.lnFlame);
       ctx.fillStyle = p.smoke
         ? dim
-        : isRainbow($('ln-app').dataset.lnFlame)
+        : isRainbow(app.dataset.lnFlame)
           ? // Each ember its own colour, paler while it is hot (dimmer over black)
             `hsl(${p.hue} 95% ${(p.life > 0.6 ? 80 : p.life > 0.3 ? 64 : 46) - (black ? 14 : 0)}%)`
           : p.life > 0.6
@@ -3445,18 +3701,23 @@ function flare() {
     canvas.width = Math.round(canvas.clientWidth * (window.devicePixelRatio || 1));
     canvas.height = Math.round(canvas.clientHeight * (window.devicePixelRatio || 1));
   }
-  const w = canvas.width;
-  const h = canvas.height;
-  const scale = w / 300;
-  for (let i = 0; i < 24; i++) {
-    embers.parts.push({
-      x: w * (0.4 + Math.random() * 0.2),
-      y: h * 0.5,
-      vx: (Math.random() - 0.5) * 2.4 * scale,
-      vy: -(1.2 + Math.random() * 2.2) * scale,
-      life: 1,
-      r: (1 + Math.random() * 2) * scale,
-    });
+  const style = emberStyle();
+  const E = { ...emberField(canvas, Boolean($('ln-app').dataset.lnEmbers)), t: 0 };
+  if (style) {
+    // A burst of the style's own embers (a third of its most at once)
+    for (let i = 0; i < Math.ceil(EMBER_STYLES[style].max / 3); i++)
+      embers.parts.push(bornEmber(style, E));
+  } else {
+    for (let i = 0; i < 24; i++) {
+      embers.parts.push({
+        x: E.left + E.wide * (0.4 + rnd() * 0.2),
+        y: E.top + E.h * 0.5,
+        vx: (rnd() - 0.5) * 2.4 * E.scale,
+        vy: -(1.2 + rnd() * 2.2) * E.scale,
+        life: 1,
+        r: (1 + rnd() * 2) * E.scale,
+      });
+    }
   }
   embers.start?.();
 }

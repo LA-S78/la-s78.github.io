@@ -311,6 +311,13 @@
   height: 106%;
   pointer-events: none;
 }
+/* An ember style (petals, stars, snow, fireflies, runes: js/lantern.js) travels wider than sparks
+   do, so its canvas is larger: 172% by 122% of the brazier (the script counts on these numbers) */
+.ln-app[data-ln-embers]:not([data-ln-embers='']) .ln-embers {
+  inset: -22% -36% 0;
+  width: 172%;
+  height: 122%;
+}
 
 /* A waiting sticker, floating over the brazier's side */
 .ln-drop {
