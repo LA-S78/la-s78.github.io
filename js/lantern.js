@@ -872,8 +872,8 @@ function drawEvent() {
         'btn-primary',
         `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
       ) +
-      // The rescue caravan: sent away by enough players (each once)
-      (ev.rescue && !ev.mySkip
+      // Sent away by enough players (each once)
+      (!ev.mySkip
         ? btn(
             'skip',
             'btn-secondary',
@@ -925,11 +925,13 @@ function eventOutcome(ev) {
     ev.kind === 'caravan'
       ? ev.rescue
         ? solved
-          ? t('rescue_bought', { level: ev.level, names, next: ev.next })
+          ? t('rescue_bought', { level: ev.level, names })
           : t(ev.skipped ? 'rescue_sent' : 'rescue_left')
         : solved
           ? t('caravan_bought', { oil: ev.oil, names })
-          : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
+          : ev.skipped
+            ? t('caravan_sent')
+            : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
       : ev.kind === 'damp'
         ? ev.kindling
           ? t('damp_kindled', { name: ev.kindling })

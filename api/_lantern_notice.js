@@ -224,7 +224,6 @@ export function eventNotice(kind, out, { spot } = {}) {
     cost: out.cost,
     fuel: out.fuel,
     level: out.level,
-    next: out.next,
   };
   const key =
     {

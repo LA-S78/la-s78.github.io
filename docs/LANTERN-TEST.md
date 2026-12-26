@@ -70,15 +70,16 @@ There are two places to test:
       booster, beacon level, a sticker fell out), "⭐ Level n · x/y XP" and "⏳ Next stoke in 1
       minute (someone else's) · your rewards again in 10 minutes". The page's toast shows the
       same lines (the first coloured, sticker names bold); a claim and each event button too.
-- [ ] **Rescue caravan:** let a fire of level 2 or more go cold (or test panel **A caravan
-      now** at a cold beacon): "A rescue caravan!", the level it brings back, 🪙 Chip in 10
-      (n/120) and 👋 Send it away (0/4). A player with 4 coins chips in 4; with none, "You have
-      no coins to chip in". Paid: the fire is back at that level at 40%, and "The next rescue
-      costs 🪙 180". Four players sending it away: it leaves, coins back at once. Relight a
+- [ ] **Rescue caravan:** let a fire of level 5 or more go cold (or test panel **A caravan
+      now** at a cold beacon, any level): "A rescue caravan!", the level it brings back, its
+      price (50 + 5 a level), 🪙 Chip in and 👋 Send it away (0/4). A player with fewer coins
+      than a chip gives what they have; with none, "You have no coins to chip in". Paid: the
+      fire is back at that level at 40%. Out again within the hour: half as much again. Four
+      players sending it away: it leaves, coins back at once, nobody gets a sticker. Relight a
       cold fire before the check: the caravan still comes and still brings the level back.
 - [ ] **Caravan and damp wood:** test panel **A caravan now** at a lit beacon:
       🪙 Chip in 10 (n/60); with fewer coins a press gives what the player has. At 60 the barrel
-      goes in (+40%).
+      goes in (+40%). 👋 Send it away works here too (4 players).
       **End the event** before it's paid: at the next 5-minute check everyone's coins come back
       ("left unpaid: the coins went back"). **Damp wood now**: the Stoke button says +6%, a stoke
       says the wood is damp; 🪵 Dry the wood (3 players, each +10 XP, +4 coins) or 🔥 Dry kindling

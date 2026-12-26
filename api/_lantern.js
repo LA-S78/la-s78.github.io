@@ -258,7 +258,7 @@ export function bestLevel(b, now) {
 }
 
 /** The lowest level a lost fire's rescue caravan comes for (api/_lantern_events.js). */
-export const RESCUE_MIN_LEVEL = 2;
+export const RESCUE_MIN_LEVEL = 5;
 /**
  * A cold fire that a rescue caravan is still owed for (pure; api/_lantern_events.js): { fell:
  * { kept, went } } (how long it had been lit, when it went out), or {} when it never reached

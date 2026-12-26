@@ -397,7 +397,7 @@ function eventText(ev) {
         });
       }
       if (ev.result === 'solved') {
-        return say('bot_lantern.rescue_bought', { level: ev.level, names, next: ev.next });
+        return say('bot_lantern.rescue_bought', { level: ev.level, names });
       }
       return say(ev.skipped ? 'bot_lantern.rescue_sent' : 'bot_lantern.rescue_left');
     }
@@ -406,9 +406,12 @@ function eventText(ev) {
         oil: ev.oil,
         have: ev.have,
         need: ev.need,
+        skip: ev.skip,
+        skipNeed: ev.skipNeed,
         when: ts(ev.until),
       });
     }
+    if (ev.skipped) return say('bot_lantern.caravan_sent');
     return ev.result === 'solved'
       ? say('bot_lantern.caravan_bought', { oil: ev.oil, names })
       : say(ev.names.length ? 'bot_lantern.caravan_left_xp' : 'bot_lantern.caravan_left_none');
@@ -458,18 +461,14 @@ function eventRow(ev) {
           emoji: { name: '🪙' },
           label: say('bot_lantern.caravan_btn', { n: ev.chip, have: ev.have, need: ev.need }),
         },
-        // The rescue caravan: sent away by enough players (its price then starts again)
-        ...(ev.rescue
-          ? [
-              {
-                type: 2,
-                style: 2,
-                custom_id: 'lantern:skip',
-                emoji: { name: '👋' },
-                label: say('bot_lantern.rescue_skip_btn', { have: ev.skip, need: ev.skipNeed }),
-              },
-            ]
-          : []),
+        // Sent away by enough players: no reward, the next event needn't wait
+        {
+          type: 2,
+          style: 2,
+          custom_id: 'lantern:skip',
+          emoji: { name: '👋' },
+          label: say('bot_lantern.rescue_skip_btn', { have: ev.skip, need: ev.skipNeed }),
+        },
       ],
     };
   }
@@ -1073,23 +1072,16 @@ async function doStoke(ctx, { uid, name, site }) {
 
 /**
  * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in, 👋 send the
- * rescue caravan away): a private
+ * caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
 const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan };
-const HELPED = [
-  'shielded',
-  'calmed',
-  'caught',
-  'miss',
-  'chipped',
-  'bought',
-  'dried',
-  'skipped',
-  'sent',
-];
+const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
+// (sending a caravan away redraws the message, but is no help: not counted, nothing won)
+const SKIPPED = ['skipped', 'sent'];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
   const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
+  if (SKIPPED.includes(out?.result)) await afterAnswer(() => refreshPost(site));
   if (HELPED.includes(out?.result)) {
     await count(uid, 'event');
     // Where to tell them privately if the event gives them a sticker once someone else solves it

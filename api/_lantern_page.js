@@ -23,7 +23,7 @@
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
-//   POST { action: 'lantern-skip' }      👋 a press to send the rescue caravan away
+//   POST { action: 'lantern-skip' }      👋 a press to send the caravan away (no reward)
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
@@ -545,16 +545,14 @@ export async function lanternPage(req, res, { session, steward }) {
         'chipped',
         'bought',
         'dried',
-        'skipped',
-        'sent',
       ].includes(out?.result);
-      if (helped) {
-        await count('event');
-        await refreshDiscord(req, { winners: out, presser: uid });
-      }
+      // (sending a caravan away: Discord's message redrawn, but not counted as help)
+      const skipped = ['skipped', 'sent'].includes(out?.result);
+      if (helped) await count('event');
+      if (helped || skipped) await refreshDiscord(req, { winners: out, presser: uid });
       const kind = action.slice('lantern-'.length);
       const notice = eventNotice(kind, out, { spot: req.body?.spot });
-      return answer({ result: out || { result: 'none' }, notice }, helped);
+      return answer({ result: out || { result: 'none' }, notice }, helped || skipped);
     }
     if (action === 'lantern-claim') {
       const out = await claim({ uid, name, avatar, tab, page: true });

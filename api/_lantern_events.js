@@ -15,13 +15,13 @@
 //   - 🐪 The rescue caravan (owner, 2026-12-26): when a fire of RESCUE_MIN_LEVEL or more goes
 //     out, one comes at the next 5-minute check, once for that fire, for RESCUE_MS. Paid, its
 //     barrel brings the fire back at the level it had (its streak kept: a plain relight starts
-//     again at level 1), whether or not someone relit it meanwhile. Each rescue paid makes the
-//     next dearer (RESCUE_COSTS), a step back down for every RESCUE_EASE_MS since the last; one
-//     that leaves unpaid, or is sent away by RESCUE_SKIP players, loses the level and puts the
-//     price back to the first. The only event that comes to a cold beacon.
-//   - 🌧️ Damp wood (step 3): for DAMP_MS a stoke adds half its oil (api/_lantern.js applyStoke),
-//     until DAMP_NEED different players press 🪵 Dry the wood, or one buys dry kindling for
-//     KINDLING_COST coins.
+//     again at level 1), whether or not someone relit it meanwhile. Its price follows the
+//     level it saves (rescueCost), half as much again for each one paid before it; that count
+//     starts again once the fire has gained a level since, after RESCUE_EASE_MS a step at a
+//     time, and when one leaves unpaid or is sent away (the level is then lost). The only
+//     event that comes to a cold beacon.
+//   Either caravan is sent away by CARAVAN_SKIP players (no reward, no sticker): its coins go
+//   back at once, and the next event needn't wait EVENT_GAP.
 // Failing costs only the oil lost meanwhile. One event at a time, none for EVENT_GAP after the
 // last, and none on a cold beacon but the caravan.
 //
@@ -34,11 +34,12 @@
 //          spot (the thief's barrel, never shown), searched: [{ uid, name, spot }], caught:
 //          { name, at, stolen }, paid: [{ uid, name, n }] (the caravan's coins), refunded
 //          (its coins given back), kindling: { name } (who bought the damp wood dry);
-//          a rescue caravan's: rescue: true, chip, step (its place in RESCUE_COSTS), kept (ms
-//          the lost fire had been lit), skip: [{ uid, name }], skipped (sent away) }
+//          a caravan's skip: [{ uid, name }], skipped (sent away); a rescue caravan's: rescue: true,
+//          chip, step (how many were paid before it), kept (ms the lost fire had been lit) }
 // On the beacon for the rescue: fell { kept, went } (a fire lost to a plain relight, its
 // caravan still to come: api/_lantern.js lostFire), offered (when the fire the last rescue
-// caravan came for went out), rescues and rescueAt (the last one paid: its step + 1, and when).
+// caravan came for went out), rescues, rescueAt and rescueLevel (the last one paid: its step
+// + 1, when, and the level it brought back).
 
 import {
   bestLevel,
@@ -85,14 +86,21 @@ export const CARAVAN_COST = 60;
 export const CARAVAN_CHIP = 10;
 export const CARAVAN_OIL = 40;
 /**
- * The rescue caravan (owner, 2026-12-26; docs/DECISIONS.md). What it costs by how many were
- * paid before it (the last price stays), how long it waits (the lowest level worth one:
- * api/_lantern.js RESCUE_MIN_LEVEL), how many players send it away, and how long without one takes a step off the price.
+ * The rescue caravan (owner, 2026-12-26; docs/DECISIONS.md): how long it waits, how long
+ * without one takes a step off its price, and the most it ever costs. (The lowest level
+ * worth one: api/_lantern.js RESCUE_MIN_LEVEL.)
  */
-export const RESCUE_COSTS = [120, 180, 270, 400, 600, 900];
 export const RESCUE_MS = 30 * MIN;
-export const RESCUE_SKIP = 4;
 export const RESCUE_EASE_MS = 48 * 60 * MIN;
+export const RESCUE_MAX = 600;
+/** How many different players send a caravan away (either kind). */
+export const CARAVAN_SKIP = 4;
+/**
+ * A rescue's price: 50 coins and 5 a level saved, half as much again for each one paid before
+ * it (`step`), to the nearest 5, RESCUE_MAX at most.
+ */
+export const rescueCost = (level, step = 0) =>
+  Math.min(RESCUE_MAX, Math.round(((50 + 5 * level) * 1.5 ** Math.max(0, step)) / 5) * 5);
 /** A press's coins for a price: a twelfth, to the nearest 5 (so about 12 presses, whatever it costs). */
 export const chipFor = (need) => Math.max(5, Math.round(need / 12 / 5) * 5);
 export const DAMP_MS = 20 * MIN;
@@ -221,13 +229,18 @@ function coldAs(b) {
   return { ...b, fuel: 1, at: went - 1 / burnOf(b) };
 }
 
-/** The rescue caravan's place in RESCUE_COSTS now (pure): 0 after one that went unpaid. */
-export function rescueStep(b, now) {
+/**
+ * How many rescues count against the next one's price (pure), for a lost fire of this level: 0
+ * after one that went unpaid, or once the fire has gained a level since the last one paid
+ * (owner, 2026-12-26; never at the top level, so that one stays the hardest to keep); else
+ * those paid, less one for every RESCUE_EASE_MS since.
+ */
+export function rescueStep(b, now, level) {
   const paidAt = Number(b?.rescueAt) || 0;
   // (`offered` is when that fire went out: later than the last payment, nobody paid for it)
   if (!paidAt || (Number(b.offered) || 0) > paidAt) return 0;
-  const eased = (Number(b.rescues) || 0) - Math.floor((now - paidAt) / RESCUE_EASE_MS);
-  return Math.max(0, Math.min(RESCUE_COSTS.length - 1, eased));
+  if (level > (Number(b.rescueLevel) || 0)) return 0;
+  return Math.max(0, (Number(b.rescues) || 0) - Math.floor((now - paidAt) / RESCUE_EASE_MS));
 }
 
 /**
@@ -243,8 +256,8 @@ export function rescueDue(b, now) {
 
 /** The beacon with a rescue caravan for that fire (pure). */
 function withRescue(b, { kept, went }, now) {
-  const step = rescueStep(b, now);
-  const need = RESCUE_COSTS[step];
+  const step = rescueStep(b, now, levelFor(kept));
+  const need = rescueCost(levelFor(kept), step);
   const { fell: _fell, ...rest } = fuelAt(b, now) > 0 ? b : coldAs(b);
   return {
     ...rest,
@@ -275,7 +288,8 @@ export function rollEvent(b, { now, rand = Math.random }) {
   const due = rescueDue(b, now);
   if (due) return withRescue(b, due, now);
   if (!(fuelAt(b, now) > 0)) return null;
-  if (b.event && now - endedAt(b.event) < EVENT_GAP) return null;
+  // (a caravan sent away: no wait, that's what sending it away is for)
+  if (b.event && !b.event.skipped && now - endedAt(b.event) < EVENT_GAP) return null;
   if (!(rand() < EVENT_CHANCE)) return null;
   const kind =
     EVENT_KINDS[Math.min(EVENT_KINDS.length - 1, Math.floor(rand() * EVENT_KINDS.length))];
@@ -369,9 +383,9 @@ export function applyKindling(b, { uid, name, now, rand = Math.random, stickers 
 
 /**
  * Coins chipped in to the caravan (pure, `n` paid already): { beacon, result: 'chipped' |
- * 'bought', used, back, have, need, relit, fuel, level, rescue, next } (back: coins beyond what
- * it still needed, to give back; bought: this paid it off, the oil is in; rescue: the lost
- * fire's level is back, the next one costs `next`), or { result: 'none', back: n }.
+ * 'bought', used, back, have, need, relit, fuel, level, rescue } (back: coins beyond what it
+ * still needed, to give back; bought: this paid it off, the oil is in; rescue: the lost fire's
+ * level is back), or { result: 'none', back: n }.
  */
 export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers = STICKERS }) {
   // (refunded: the 5-minute check gave everyone's coins back a moment before this chip landed)
@@ -406,6 +420,7 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
       best: Math.max(bestLevel(b, now), levelFor(now - litSince)),
       rescues: (Number(ev.step) || 0) + 1,
       rescueAt: now,
+      rescueLevel: levelFor(kept),
       event,
     };
   } else {
@@ -426,33 +441,28 @@ export function applyChip(b, { uid, name, n, now, rand = Math.random, stickers =
     relit,
     fuel: Math.round(fuel),
     level: levelFor(now - beacon.litSince),
-    ...(ev.rescue
-      ? {
-          rescue: true,
-          next: RESCUE_COSTS[Math.min(RESCUE_COSTS.length - 1, beacon.rescues)],
-        }
-      : {}),
+    ...(ev.rescue ? { rescue: true } : {}),
   };
 }
 
 /**
- * A press to send the rescue caravan away (pure): { beacon, result: 'skipped' | 'sent', have,
- * need } (sent: this one was the last needed; it leaves now, as if its time ran out), or
- * { result: 'none' | 'already' } with no beacon.
+ * A press to send the caravan away (pure; either kind): { beacon, result: 'skipped' | 'sent',
+ * have, need } (sent: this one was the last needed; it leaves now, as if its time ran out), or
+ * { result: 'none' | 'already' } with no beacon. Never a reward nor a sticker (owner,
+ * 2026-12-26): nothing is rolled here, and a caravan that left has no gifts.
  */
 export function applySkip(b, { uid, name, now }) {
   const ev = b?.event;
-  if (!eventOn(b, now) || ev.kind !== 'caravan' || !ev.rescue || ev.refunded)
-    return { result: 'none' };
+  if (!eventOn(b, now) || ev.kind !== 'caravan' || ev.refunded) return { result: 'none' };
   const skip = ev.skip || [];
   if (skip.some((x) => x.uid === uid)) return { result: 'already' };
   const by = [...skip, { uid, name: String(name).slice(0, 60) }];
-  const sent = by.length >= RESCUE_SKIP;
+  const sent = by.length >= CARAVAN_SKIP;
   return {
     beacon: { ...b, event: { ...ev, skip: by, ...(sent ? { until: now, skipped: true } : {}) } },
     result: sent ? 'sent' : 'skipped',
     have: by.length,
-    need: RESCUE_SKIP,
+    need: CARAVAN_SKIP,
   };
 }
 
@@ -510,18 +520,13 @@ export function eventView(b, uid, now) {
       names,
       mine: uid ? ev.paid.filter((x) => x.uid === uid).reduce((t, x) => t + x.n, 0) : 0,
       refunded: Boolean(ev.refunded),
-      // The rescue caravan: the level it brings back, who would send it away, what the next costs
-      ...(ev.rescue
-        ? {
-            rescue: true,
-            level: levelFor(ev.kept),
-            skip: (ev.skip || []).length,
-            skipNeed: RESCUE_SKIP,
-            mySkip: Boolean(uid) && (ev.skip || []).some((x) => x.uid === uid),
-            skipped: Boolean(ev.skipped),
-            next: RESCUE_COSTS[Math.min(RESCUE_COSTS.length - 1, (Number(ev.step) || 0) + 1)],
-          }
-        : {}),
+      // Who would send it away (each once)
+      skip: (ev.skip || []).length,
+      skipNeed: CARAVAN_SKIP,
+      mySkip: Boolean(uid) && (ev.skip || []).some((x) => x.uid === uid),
+      skipped: Boolean(ev.skipped),
+      // The rescue caravan: the level it brings back
+      ...(ev.rescue ? { rescue: true, level: levelFor(ev.kept) } : {}),
     });
   } else {
     Object.assign(view, {
@@ -786,7 +791,7 @@ export async function chipIn({
 }
 
 /**
- * A player presses to send the rescue caravan away (applySkip). With the last press needed it
+ * A player presses to send the caravan away (applySkip): no reward, no sticker. With the last press needed it
  * leaves, and the coins chipped in go back at once (settleEvents).
  */
 export async function skipCaravan({ uid, name, now = Date.now(), env = process.env }) {
