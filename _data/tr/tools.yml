@@ -2620,7 +2620,6 @@ lantern:
   flames_title: Alev renkleri
   flames_note: 'Kendi renginizle körükleyin: fener, biri tekrar körükleyene kadar burada ve Discord''daki oyun resminde o renkte yanar. Satın alınan renkler kalıcı olarak sizindir.'
   char_title: Karakteriniz
-  char_note: Noel ve Yeni Yıl sahnelerinde, körükledikten veya bir çıkartma aldıktan sonra ateşin başında sizin yerinize duran kişi. Değiştirmek ücretsiz.
   char_yours: Karakteriniz
   char_auto_on: Sizin için seçildi
   char_change: Seçmek için dokun

@@ -382,8 +382,12 @@ export function applyStoke(
 export const CROWD_MS = 15 * MIN;
 export const CROWD_KEEP = 12; // kept on the beacon
 export const CROWD_SHOWN = 6; // the scene's standing places
-export const VILLAGERS = 16;
-/** A player's chosen one of the townsfolk (1 to VILLAGERS), or 0: chosen for them. */
+// The figures a player can choose: the townsfolk (1 to TOWNSFOLK), then the animals (owner,
+// 2026-12-26: a St Bernard, a sheepdog, a fox and a cat). The game itself only ever gives one
+// of the townsfolk to a player who hasn't chosen, so nobody's figure changed when the animals came.
+export const TOWNSFOLK = 16;
+export const VILLAGERS = 20;
+/** A player's chosen figure (1 to VILLAGERS), or 0: chosen for them. */
 export const villagerPick = (v) => {
   const n = Number(v);
   return Number.isInteger(n) && n >= 1 && n <= VILLAGERS ? n : 0;
@@ -418,7 +422,7 @@ export async function chooseVillager({ uid, id, env = process.env }) {
 export function villagerOf(uid) {
   let h = 0;
   for (const ch of String(uid)) h = (h * 31 + ch.charCodeAt(0)) % 9973;
-  return (h % VILLAGERS) + 1;
+  return (h % TOWNSFOLK) + 1;
 }
 
 /** A sticker falling: which one (by rarity odds), and Shiny (by the level, the Hearth's luck). */
@@ -1353,7 +1357,7 @@ function crowdView(b, uid, now) {
   const figOf = (c) => {
     if (villagerPick(c.fig)) return villagerPick(c.fig);
     let fig = villagerOf(c.uid);
-    for (let i = 0; i < VILLAGERS && taken.has(fig); i += 1) fig = (fig % VILLAGERS) + 1;
+    for (let i = 0; i < TOWNSFOLK && taken.has(fig); i += 1) fig = (fig % TOWNSFOLK) + 1;
     taken.add(fig);
     return fig;
   };
