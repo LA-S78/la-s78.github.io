@@ -123,18 +123,19 @@ api_lantern:
   wlo_only: 'Keep the Lantern Lit est un jeu de WLO : connectez-vous en tant que membre WLO pour jouer.'
   not_ready: Le jeu n'est pas encore configuré sur ce site.
   unknown: Action inconnue.
-  failed: La balise est injoignable. Veuillez réessayer dans un instant.
-  test_denied: Le panneau de test est réservé aux intendants sur le site de test.
-  steward_tools_off: Les outils d'intendant du jeu sont désactivés pendant les tests (LANTERN_STEWARD_TOOLS dans Vercel).
-  theme_denied: Seuls les intendants peuvent changer le thème.
+  failed: La balise n'a pas pu être atteinte. Veuillez réessayer dans un instant.
+  test_denied: Le panneau de test est réservé aux Stewards sur le site de test uniquement.
+  steward_tools_off: Les outils de Steward du jeu sont désactivés pendant que le jeu est en phase de test (LANTERN_STEWARD_TOOLS dans Vercel).
+  theme_denied: Seuls les Stewards peuvent changer le thème.
   push_title: Keep the Lantern Lit
   push_round: "✨ Des étincelles montent de la balise ! Attrapez-les maintenant."
   push_gale: Une tempête souffle ! Aidez à protéger la flamme.
-  push_thief: Un voleur d'huile ! Aidez à fouiller les tonneaux.
-  push_caravan: Une caravane de ravitaillement ! Participez à son tonneau d'huile.
-  push_damp: Du bois humide ! Aidez à le sécher.
-  push_low: "🔥 La flamme est presque éteinte : environ {n} min d'huile restante. Alimentez-la !"
-  push_drop: Un autocollant est tombé ! Récupérez-le avant quelqu'un d'autre.
+  push_thief: Un voleur d'huile ! Aidez à fouiller les barils.
+  push_caravan: Une caravane de ravitaillement ! Contribuez à son baril d'huile.
+  push_rescue: Le feu s'est éteint ! Une caravane de secours peut rétablir son niveau.
+  push_damp: Bois humide ! Aidez à le sécher.
+  push_low: "🔥 Le feu est presque éteint : environ {n} min d'huile restante. Alimentez-le !"
+  push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
 api_sheets:
   no_tabs: Aucun onglet trouvé dans cette feuille. Vérifiez que le lien ouvre bien la feuille de calcul elle-même.
