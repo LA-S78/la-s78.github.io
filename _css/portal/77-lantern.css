@@ -1232,6 +1232,18 @@
 .ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
   background: rgba(28, 18, 8, 0.18);
 }
+/* The album's parts: the site's dropdown, with its label */
+.ln-cat-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.ln-cat-pick .site-select,
+.ln-cat-pick select {
+  min-width: 190px;
+}
 .ln-dupes-none {
   margin: 0 0 10px;
   font-size: 0.85rem;
@@ -2116,6 +2128,30 @@
 .ln-guest.is-heroes .ln-page-meta {
   color: #581c87;
   border-bottom-color: rgba(88, 28, 135, 0.55);
+}
+
+/* The eras (things from the game): the same leaf, edged in teal */
+.ln-guest.is-era {
+  background:
+    linear-gradient(rgba(20, 184, 166, 0.07), rgba(20, 184, 166, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #134e4a;
+}
+.ln-guest.is-era .ln-page-meta {
+  color: #134e4a;
+  border-bottom-color: rgba(19, 78, 74, 0.55);
+}
+
+/* The fire game's own: the same leaf, edged in brick red */
+.ln-guest.is-fire {
+  background:
+    linear-gradient(rgba(239, 68, 68, 0.07), rgba(239, 68, 68, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #7f1d1d;
+}
+.ln-guest.is-fire .ln-page-meta {
+  color: #7f1d1d;
+  border-bottom-color: rgba(127, 29, 29, 0.55);
 }
 
 /* Odds & ends (not players): the same leaf, edged in moss green */
