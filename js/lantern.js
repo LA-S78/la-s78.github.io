@@ -627,6 +627,13 @@ const VILLAGER_H = [
   106,
 ];
 const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat'];
+// The two outer places are behind the scene's front objects (its crates, sacks and gifts): a
+// grown figure shows from the waist up there, but a short one (a child, an animal) was mostly
+// hidden, the cat all but its ears (found 2026-12-26). A short figure given an outer place
+// stands a little further in and back instead, on open floor in every scene.
+const SHORT_H = 200;
+const SHORT_SPOTS = { 2: [0.87, 0.78], 3: [0.13, 0.78] };
+const spotOf = (i, fig) => (VILLAGER_H[fig - 1] <= SHORT_H && SHORT_SPOTS[i]) || SPOTS[i];
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 /**
@@ -700,7 +707,7 @@ function drawCrowd() {
     const was = [...box.children].find((el) => el.dataset.name === name);
     if (was && Number(was.dataset.fig) === fig) continue;
     was?.remove();
-    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const [x, y] = spotOf(crowdSpots.get(name), fig);
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
