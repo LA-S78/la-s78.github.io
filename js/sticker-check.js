@@ -86,11 +86,13 @@
         : L('ach_level', { level: s.level })
       : s.guest === 'heroes'
         ? '🦸'
-        : s.guest === 'extras'
-          ? '🎲'
-          : s.guest === 'afar'
-            ? '🌍'
-            : `[${s.guest || 'WLO'}]`;
+        : /^era\d$/.test(s.guest || '')
+          ? `⏳${s.guest.slice(3)}`
+          : s.guest === 'extras'
+            ? '🎲'
+            : s.guest === 'afar'
+              ? '🌍'
+              : `[${s.guest || 'WLO'}]`;
 
   /** Whether the Sticker editor is on this tab to take an edit (not for the test Steward). */
   function canEdit(s) {

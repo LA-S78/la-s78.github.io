@@ -124,6 +124,9 @@ const state = {
   sort: 'type',
   dupes: false, // the album shows only stickers with a spare copy (not kept: a filter left on
   // would hide most of the album next time)
+  // The album narrowed (owner, 2026-12-26; not kept either): one part of it ('' all), owned only
+  cat: '',
+  owned: false,
   tab: 'album',
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
@@ -388,7 +391,16 @@ function drawAlbum() {
     const shinies = got?.shiny || 0;
     return !!got && (got.n - shinies >= 2 || shinies >= 2);
   };
-  const shown = (s) => !state.dupes || spareOf(s);
+  // One part of the album (state.cat: '' all, 'own' the set's pages, a guest group, 'eras' both
+  // eras, 'achieve'), only what's owned, only spares: each narrows the others
+  const inCat = (s) =>
+    !state.cat ||
+    state.cat === (s.guest || 'own') ||
+    (state.cat === 'eras' && /^era\d$/.test(s.guest || ''));
+  const shown = (s) => inCat(s) && (!state.dupes || spareOf(s)) && (!state.owned || !!mine[s.id]);
+  const narrowed = state.dupes || state.owned || !!state.cat;
+  drawCats();
+  $('ln-owned').setAttribute('aria-pressed', String(state.owned));
   const spareCount = d.stickers.filter(spareOf).length;
   $('ln-dupes').setAttribute('aria-pressed', String(state.dupes));
   $('ln-dupes-n').textContent = spareCount ? String(spareCount) : '';
@@ -448,12 +460,12 @@ function drawAlbum() {
   $('ln-grid-1').innerHTML = pageOne.map(slot).join('');
   $('ln-grid-2').innerHTML = pageTwo.map(slot).join('');
   // Filtered: a page with nothing on it is left out (and the book, if both are empty)
-  $('ln-grid-1').closest('.ln-page').hidden = state.dupes && !pageOne.length;
-  $('ln-grid-2').closest('.ln-page').hidden = state.dupes && !pageTwo.length;
-  document.querySelector('.ln-cover').hidden = state.dupes && !pageOne.length && !pageTwo.length;
+  $('ln-grid-1').closest('.ln-page').hidden = narrowed && !pageOne.length;
+  $('ln-grid-2').closest('.ln-page').hidden = narrowed && !pageTwo.length;
+  document.querySelector('.ln-cover').hidden = narrowed && !pageOne.length && !pageTwo.length;
   // Each guest alliance: a loose leaf of its own, in the chosen order
   // (guest alliances in tag order, then the guests from other servers, Heroes, then Odds & ends)
-  const LAST = { afar: 1, heroes: 2, extras: 3 };
+  const LAST = GROUP_LAST;
   const tags = [...new Set(d.stickers.filter((s) => s.guest && shown(s)).map((s) => s.guest))].sort(
     (a, b) => (LAST[a] || 0) - (LAST[b] || 0) || a.localeCompare(b),
   );
@@ -468,21 +480,26 @@ function drawAlbum() {
       const afar = tag === 'afar';
       const extras = tag === 'extras';
       const heroes = tag === 'heroes';
+      const era = /^era\d$/.test(tag) ? tag.slice(3) : '';
       const title = heroes
         ? t('heroes_title')
-        : extras
-          ? t('extras_title')
-          : afar
-            ? t('guests_afar_title')
-            : t('guests_title', { tag });
+        : era
+          ? t('era_title', { n: era })
+          : extras
+            ? t('extras_title')
+            : afar
+              ? t('guests_afar_title')
+              : t('guests_title', { tag });
       const note = heroes
         ? t('heroes_note')
-        : extras
-          ? t('extras_note')
-          : afar
-            ? t('guests_afar_note')
-            : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}" aria-label="${esc(title)}">
+        : era
+          ? t('era_note', { n: era })
+          : extras
+            ? t('extras_note')
+            : afar
+              ? t('guests_afar_note')
+              : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}" aria-label="${esc(title)}">
         <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
@@ -490,6 +507,57 @@ function drawAlbum() {
     })
     .join('');
   drawAchievements();
+  // Nothing at all to show (the spares' own note says so when it's only that)
+  const any = pageOne.length || pageTwo.length || tags.length || !$('ln-achieve').hidden;
+  $('ln-filter-none').hidden = !narrowed || !!any || !$('ln-dupes-none').hidden;
+}
+
+// The album's groups off the set's pages, in order after the guest alliances (as the server's)
+const GROUP_LAST = { afar: 1, heroes: 2, era1: 3, era2: 4, extras: 5 };
+
+/**
+ * The album's parts as a row of chips (owner, 2026-12-26: "a convenient way to show only one
+ * category"): All, the set's own pages, each guest group that has stickers, Eras (with Era 1
+ * and Era 2 under it once chosen) and the achievements. Only parts that exist are offered.
+ */
+function drawCats() {
+  const d = state.data;
+  const groups = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort(
+    (a, b) => (GROUP_LAST[a] || 0) - (GROUP_LAST[b] || 0) || a.localeCompare(b),
+  );
+  const eras = groups.filter((g) => /^era\d$/.test(g));
+  const name = (g) =>
+    g === 'heroes'
+      ? t('heroes_title')
+      : g === 'extras'
+        ? t('extras_title')
+        : g === 'afar'
+          ? t('guests_afar_title')
+          : `[${g}]`;
+  const cats = [
+    ['', t('cat_all')],
+    ['own', `[${d.set.alliance}]`],
+    ...groups.filter((g) => !/^era\d$/.test(g) && g !== 'extras').map((g) => [g, name(g)]),
+    ...(eras.length ? [['eras', t('cat_eras')]] : []),
+    ...(groups.includes('extras') ? [['extras', name('extras')]] : []),
+    ...((d.achievements || []).length ? [['achieve', t('achieve_title')]] : []),
+  ];
+  // A part that's gone (or was never there) falls back to the whole album
+  const known = [...cats.map((c) => c[0]), ...eras];
+  if (!known.includes(state.cat)) state.cat = '';
+  const inEras = state.cat === 'eras' || eras.includes(state.cat);
+  const chip = (id, label, on) =>
+    `<button type="button" class="ln-cat" data-cat="${esc(id)}" aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
+  $('ln-cats').innerHTML = cats
+    .map(([id, label]) => chip(id, label, id === 'eras' ? inEras : state.cat === id))
+    .join('');
+  const sub = $('ln-cats-sub');
+  sub.hidden = !inEras || eras.length < 2;
+  sub.innerHTML = sub.hidden
+    ? ''
+    : [['eras', t('cat_eras_all')], ...eras.map((g) => [g, t('era_title', { n: g.slice(3) })])]
+        .map(([id, label]) => chip(id, label, state.cat === id))
+        .join('');
 }
 
 /**
@@ -499,17 +567,19 @@ function drawAlbum() {
  * left out while only spares are shown.
  */
 function drawAchievements() {
-  const list = state.data.achievements || [];
   const box = $('ln-achieve');
-  box.hidden = state.dupes || !list.length;
+  // Never spares; shown with the whole album or as its own part; Owned keeps the held ones
+  const all = state.data.achievements || [];
+  const list = state.owned ? all.filter((a) => a.owned) : all;
+  box.hidden = state.dupes || (state.cat && state.cat !== 'achieve') || !list.length;
   if (box.hidden) {
     box.innerHTML = '';
     return;
   }
-  const held = list.filter((a) => a.owned).length;
+  const held = all.filter((a) => a.owned).length;
   const title = t('achieve_title');
   box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
-    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: list.length }))}</span></div>
+    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: all.length }))}</span></div>
     <p class="ln-guest-note">${esc(t('achieve_note_titles'))}</p>
     <ul class="ln-grid ln-guest-grid">${list
       .map((a) => {
@@ -2223,11 +2293,13 @@ function inspect(id, { fresh = false } = {}) {
       ? [
           s.guest === 'heroes'
             ? t('heroes_title')
-            : s.guest === 'extras'
-              ? t('extras_title')
-              : s.guest === 'afar'
-                ? t('guest_afar')
-                : t('guest_of', { tag: s.guest }),
+            : /^era\d$/.test(s.guest)
+              ? t('era_title', { n: s.guest.slice(3) })
+              : s.guest === 'extras'
+                ? t('extras_title')
+                : s.guest === 'afar'
+                  ? t('guest_afar')
+                  : t('guest_of', { tag: s.guest }),
         ]
       : []),
     ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)
@@ -3809,6 +3881,19 @@ function start() {
     setTab(to, { focus: true });
   });
   $('ln-dupes').addEventListener('click', () => setDupes(!state.dupes));
+  $('ln-owned').addEventListener('click', () => {
+    state.owned = !state.owned;
+    if (state.data) drawAlbum();
+  });
+  for (const id of ['ln-cats', 'ln-cats-sub'])
+    $(id).addEventListener('click', (e) => {
+      const b = e.target.closest('.ln-cat');
+      if (!b) return;
+      state.cat = b.dataset.cat;
+      if (state.data) drawAlbum();
+      // The row is redrawn: keep the keyboard's place on the chip pressed
+      document.querySelector(`.ln-cat[data-cat="${state.cat}"][aria-pressed="true"]`)?.focus();
+    });
   $('ln-achieve').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ach-shiny');
     if (btn && !btn.disabled) buyAchShiny(btn);

@@ -1232,6 +1232,51 @@
 .ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
   background: rgba(28, 18, 8, 0.18);
 }
+/* The album's parts: a row of chips that scrolls sideways on a phone (as the Style rows) */
+.ln-cats {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ln-cats[hidden] {
+  display: none;
+}
+.ln-cats-sub {
+  margin-top: -4px;
+  padding-left: 14px;
+}
+.ln-cat {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ln-cat[aria-pressed='true'] {
+  background: var(--ln-brass);
+  border-color: var(--ln-brass);
+  color: #1c1208;
+  font-weight: 700;
+}
+.ln-cat:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+@media (min-width: 720px) {
+  .ln-cats {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
 .ln-dupes-none {
   margin: 0 0 10px;
   font-size: 0.85rem;
@@ -2116,6 +2161,18 @@
 .ln-guest.is-heroes .ln-page-meta {
   color: #581c87;
   border-bottom-color: rgba(88, 28, 135, 0.55);
+}
+
+/* The eras (things from the game): the same leaf, edged in teal */
+.ln-guest.is-era {
+  background:
+    linear-gradient(rgba(20, 184, 166, 0.07), rgba(20, 184, 166, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #134e4a;
+}
+.ln-guest.is-era .ln-page-meta {
+  color: #134e4a;
+  border-bottom-color: rgba(19, 78, 74, 0.55);
 }
 
 /* Odds & ends (not players): the same leaf, edged in moss green */

@@ -145,8 +145,14 @@ strings: [lantern]
             </div>
             <!-- Only the stickers with a spare copy to burn (rerolls are on hold) (owner, 2026-12-18) -->
             <button type="button" class="ln-dupes-btn" id="ln-dupes" aria-pressed="false">{% include ui-icon.html name="swap" %}{{ "lantern.dupes_toggle" | t }}<span class="ln-dupes-n" id="ln-dupes-n"></span></button>
+            <button type="button" class="ln-dupes-btn" id="ln-owned" aria-pressed="false">{% include ui-icon.html name="check" %}{{ "lantern.owned_toggle" | t }}</button>
           </div>
+          <!-- One part of the album at a time, and only what's owned (owner, 2026-12-26): the two
+               work together, and with Duplicates -->
+          <div class="ln-cats" id="ln-cats" role="group" aria-label="{{ 'lantern.cats_label' | t }}"></div>
+          <div class="ln-cats ln-cats-sub" id="ln-cats-sub" role="group" aria-label="{{ 'lantern.cat_eras' | t }}" hidden></div>
           <p class="ln-dupes-none" id="ln-dupes-none" hidden>{{ "lantern.dupes_none" | t }}</p>
+          <p class="ln-dupes-none" id="ln-filter-none" hidden>{{ "lantern.filter_none" | t }}</p>
           <div class="ln-cover">
             <div class="ln-spread">
               <div class="ln-page">
