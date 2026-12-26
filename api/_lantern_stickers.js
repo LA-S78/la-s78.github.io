@@ -262,4 +262,8 @@ export const STICKERS = [
   // Added 2026-12-25 from Steward Tools' New stickers
   { id: 'noonabloom', name: 'NoonaBloom', player: 'NoonaBloomツ', alliance: 'RÂVN', rank: 'R4', rarity: 'common', image: true, tool: true },
   { id: 'sakkurity', name: 'Sakkurity', player: 'Sakkurity', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-26 from Steward Tools' New stickers
+  { id: 'poppy', name: 'Poppy', player: '☆POPPY☆', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'knuckles', name: 'Knuckles', player: 'Knuckles~50', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'thod', name: 'Thød', player: 'Thød', alliance: '7TH', server: 80, rank: 'R5', rarity: 'common', image: true, tool: true },
 ];
