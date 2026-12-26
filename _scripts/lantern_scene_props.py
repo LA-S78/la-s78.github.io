@@ -27,6 +27,7 @@ THEMES = ['christmas', 'newyear', 'courtyard']
 SIZE = (1400, 1050)
 FRONT = 0.85  # an object whose foot is below this stands in front of a figure
 SPECK = 600  # painted patches smaller than this (pixels) are stray paint
+JOIN = 6  # painted patches this near (pixels, about) are one object
 
 
 def painted(path, colour):
@@ -42,17 +43,25 @@ def main():
         objects = painted(os.path.join(ART, f'{theme}-objects.jpg'), 'magenta')
         objects = ndimage.binary_closing(objects, iterations=2)
         objects = ndimage.binary_fill_holes(objects)
-        labels, n = ndimage.label(objects)
+        # An object is its paint and whatever paint is a few pixels off: Gemini leaves the
+        # drawing's outlines unpainted, and a line right across (the cord round a sack's neck)
+        # cut the top off as a patch of its own, too small or too high to count (owner,
+        # 2026-12-26: a figure's cloak showed over the Courtyard's sacks). JOIN bridges them.
+        # (padded, so the closing doesn't nibble the picture's own edges)
+        pad = JOIN + 2
+        labels, n = ndimage.label(ndimage.binary_closing(np.pad(objects, pad, mode='edge'), iterations=JOIN)[pad:-pad, pad:-pad])
         front = np.zeros_like(objects)
         h = objects.shape[0]
         for i, box in enumerate(ndimage.find_objects(labels), start=1):
-            part = labels[box] == i
+            part = (labels[box] == i) & objects[box]
             if part.sum() < SPECK:
                 continue
             foot = box[0].stop / h
             if foot >= FRONT:
                 front[box] |= part
             print(f'{theme}: object {i}, {part.sum()} px, foot at {foot:.2f}', 'FRONT' if foot >= FRONT else '')
+        # (and the outlines between the joined patches are the object's too)
+        front = ndimage.binary_closing(np.pad(front, 8, mode='edge'), iterations=2)[8:-8, 8:-8] | front
         alpha = Image.fromarray((front * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.2))
         out = Image.new('RGBA', SIZE, (255, 255, 255, 0))
         out.putalpha(alpha)
