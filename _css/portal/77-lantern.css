@@ -3065,6 +3065,9 @@
   font-size: 1.05rem;
   line-height: 1;
 }
+.ln-ember-mark.is-sprite {
+  background: 0 0 / auto 100% no-repeat;
+}
 .ln-ember-mark.ln-pick-art {
   width: 52px;
   height: 52px;

@@ -1134,15 +1134,8 @@ function drawTrader() {
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
 const picked = { flame: null, dark: null, look: null, flameLook: '', ember: null };
-// The ember styles (api/_lantern_embers.js), with each one's mark on its swatch
-const EMBER_MARKS = {
-  '': '✨',
-  petals: '🌸',
-  stars: '⭐',
-  snow: '❄️',
-  fireflies: '🟡',
-  runes: 'ᚱ',
-};
+// The ember styles for coins (api/_lantern_embers.js; '' is the fire's own sparks)
+const EMBER_IDS = ['petals', 'stars', 'snow', 'fireflies', 'runes'];
 const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
   `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
     <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
@@ -1331,8 +1324,11 @@ function drawEmberStyles() {
   const coins = d.me.coins || 0;
   if (!em.list.some((x) => x.id === picked.ember)) picked.ember = em.worn;
   const name = (id) => t(`ember_${id || 'sparks'}`);
+  // A style's swatch: the first square of its painted strip (images/lantern/embers/<id>.webp)
   const mark = (id, cls = '') =>
-    `<span class="ln-ember-mark${cls}" aria-hidden="true">${EMBER_MARKS[id] || '✨'}</span>`;
+    EMBER_IDS.includes(id)
+      ? `<span class="ln-ember-mark is-sprite${cls}" style="background-image:url(/images/lantern/embers/${id}.webp)" aria-hidden="true"></span>`
+      : `<span class="ln-ember-mark${cls}" aria-hidden="true">✨</span>`;
   $('ln-ember-styles').innerHTML = em.list
     .map((x) =>
       swatch(
@@ -2064,7 +2060,7 @@ function drawTheme() {
   // The last stoker's ember style and whether it takes their flame's colours (the embers'
   // loop draws by these two; '' : the fire's own sparks)
   const last = state.data.beacon?.last;
-  app.dataset.lnEmbers = EMBER_MARKS[last?.ember] && last.ember ? last.ember : '';
+  app.dataset.lnEmbers = EMBER_IDS.includes(last?.ember) ? last.ember : '';
   app.dataset.lnEmbersMatch = app.dataset.lnEmbers && last?.emberMatch ? '1' : '';
   if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
     const shown = app.dataset.lnTheme === id;
