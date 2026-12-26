@@ -820,6 +820,7 @@ function drawShop() {
   drawTrader();
   drawFlames();
   drawLooks();
+  drawEmberStyles();
   drawChars();
 }
 
@@ -1132,7 +1133,9 @@ function drawTrader() {
  * and under it one line for the swatch that's picked (its picture, name and its one button).
  * Picking only looks: nothing is bought or worn until the line's button is pressed.
  */
-const picked = { flame: null, dark: null, look: null, flameLook: '' };
+const picked = { flame: null, dark: null, look: null, flameLook: '', ember: null };
+// The ember styles for coins (api/_lantern_embers.js; '' is the fire's own sparks)
+const EMBER_IDS = ['petals', 'stars', 'snow', 'fireflies', 'runes'];
 const swatch = (row, key, { worn, pick, owned, cost, lock = '', cls = '' }, inner) =>
   `<li class="ln-flame${cls}${worn ? ' is-worn' : ''}${pick ? ' is-picked' : ''}">
     <button type="button" class="ln-swatch" data-pick="${row}" data-key="${esc(key)}" aria-pressed="${pick ? 'true' : 'false'}">${inner}${
@@ -1306,6 +1309,76 @@ function drawLooks() {
       ? btn(esc(t('look_use')), true)
       : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost);
   $('ln-look-pick').innerHTML = pickLine(pic(x, 'ln-look-pic ln-pick-art'), name(x), '', action);
+}
+
+/**
+ * The ember styles (owner, 2026-12-26): a swatch each, the picked one's line with its button,
+ * and under them the "match my flame" switch, always in view. What's drawn above the fire is
+ * the last stoker's (drawTheme), so a style shows from the player's next stoke.
+ */
+function drawEmberStyles() {
+  const d = state.data;
+  const em = d.embers;
+  $('ln-embers-part').hidden = !em;
+  if (!em) return;
+  const coins = d.me.coins || 0;
+  if (!em.list.some((x) => x.id === picked.ember)) picked.ember = em.worn;
+  const name = (id) => t(`ember_${id || 'sparks'}`);
+  // A style's swatch: the first square of its painted strip (images/lantern/embers/<id>.webp)
+  const mark = (id, cls = '') =>
+    EMBER_IDS.includes(id)
+      ? `<span class="ln-ember-mark is-sprite${cls}" style="background-image:url(/images/lantern/embers/${id}.webp)" aria-hidden="true"></span>`
+      : `<span class="ln-ember-mark${cls}" aria-hidden="true">✨</span>`;
+  $('ln-ember-styles').innerHTML = em.list
+    .map((x) =>
+      swatch(
+        'ember',
+        x.id,
+        { worn: x.id === em.worn, pick: x.id === picked.ember, owned: x.owned, cost: x.cost },
+        `${mark(x.id)}<span>${esc(name(x.id))}</span>`,
+      ),
+    )
+    .join('');
+  const x = em.list.find((y) => y.id === picked.ember);
+  const btn = (label, ok) =>
+    `<button type="button" class="btn ln-flame-btn ln-ember-btn" data-ember="${esc(x.id)}"${ok && !state.busy ? '' : ' disabled'}>${label}</button>`;
+  $('ln-ember-pick').innerHTML = x
+    ? pickLine(
+        mark(x.id, ' ln-pick-art'),
+        name(x.id),
+        x.id ? '' : t('ember_sparks_note'),
+        x.id === em.worn
+          ? `<span class="ln-title-worn">${esc(t('ember_in_use'))}</span>`
+          : x.owned
+            ? btn(esc(t('ember_use')), true)
+            : btn(coinsBtn(t('buy', { cost: x.cost })), coins >= x.cost),
+      )
+    : '';
+  const sw = $('ln-ember-match');
+  sw.setAttribute('aria-checked', em.match ? 'true' : 'false');
+  sw.disabled = state.busy;
+  $('ln-ember-match-note').textContent = t(em.match ? 'ember_match_on' : 'ember_match_off');
+}
+
+/** An ember style: used from now on, bought first if it's new to the player. */
+async function useEmber(btn) {
+  const id = btn.dataset.ember || '';
+  const name = t(`ember_${id || 'sparks'}`);
+  const out = await shopAction({ action: 'lantern-ember', ember: id });
+  if (!out) return;
+  if (out.result === 'poor')
+    return say([t('too_poor', { cost: out.cost, coins: out.coins })], 'bad', 'ln-shop-toast');
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(out.bought ? 'ember_bought' : 'ember_now', { name })], 'ok', 'ln-shop-toast');
+}
+
+/** "Match my flame", on or off. */
+async function toggleEmberMatch() {
+  const on = !state.data.embers?.match;
+  const out = await shopAction({ action: 'lantern-embermatch', on });
+  if (!out) return;
+  if (out.result !== 'ok') return say([t('failed')], 'bad', 'ln-shop-toast');
+  say([t(on ? 'ember_match_now_on' : 'ember_match_now_off')], 'ok', 'ln-shop-toast');
 }
 
 /** A frame or cover: shown from now on, bought first if it's new to the player. */
@@ -1984,6 +2057,11 @@ function drawTheme() {
   const flame = FLAME_IDS.includes(state.data.beacon?.last?.flame)
     ? state.data.beacon.last.flame
     : '';
+  // The last stoker's ember style and whether it takes their flame's colours (the embers'
+  // loop draws by these two; '' : the fire's own sparks)
+  const last = state.data.beacon?.last;
+  app.dataset.lnEmbers = EMBER_IDS.includes(last?.ember) ? last.ember : '';
+  app.dataset.lnEmbersMatch = app.dataset.lnEmbers && last?.emberMatch ? '1' : '';
   if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
     const shown = app.dataset.lnTheme === id;
     app.dataset.lnTheme = id;
@@ -3762,6 +3840,10 @@ function start() {
     if (g && !g.disabled) return give(g);
     const sw = e.target.closest('.ln-swatch');
     if (sw) {
+      if (sw.dataset.pick === 'ember') {
+        picked.ember = sw.dataset.key;
+        return drawEmberStyles();
+      }
       if (sw.dataset.pick === 'dark') picked.dark = !picked.dark;
       else picked[sw.dataset.pick] = sw.dataset.key;
       if (sw.dataset.pick !== 'look') drawFlames();
@@ -3769,6 +3851,10 @@ function start() {
     }
     const ch = e.target.closest('.ln-char');
     if (ch && !ch.disabled) return useVillager(ch);
+    const eb = e.target.closest('.ln-ember-btn');
+    if (eb && !eb.disabled) return useEmber(eb);
+    const em = e.target.closest('.ln-ember-match');
+    if (em && !em.disabled) return toggleEmberMatch();
     const lb = e.target.closest('.ln-look-btn');
     if (lb && !lb.disabled) return useLook(lb);
     const fb = e.target.closest('.ln-flame-btn');

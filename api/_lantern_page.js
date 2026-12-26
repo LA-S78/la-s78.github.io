@@ -29,6 +29,8 @@
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
+//   POST { action: 'lantern-embermatch', on } "match my flame" for their ember style, on or off
 //   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
 //   POST { action: 'lantern-look', kind, look }   show a frame or album cover ('' = plain), bought first if new
 //   POST { action: 'lantern-goal', amount }   coins to the Wandering Trader's weekly goal
@@ -191,6 +193,7 @@ import {
   traderTitle,
 } from './_lantern_titles.js';
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
@@ -321,6 +324,8 @@ async function view(
     // from its level, and the earned titles' (with how far along), named in the player's language
     achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
     flames: flamesView(me),
+    // Ember styles (api/_lantern_embers.js): each with its price, the one worn, the switch
+    embers: emberList(me),
     // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
     villager: { worn: me.villager || 0, count: VILLAGERS, people: TOWNSFOLK },
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
@@ -589,6 +594,24 @@ export async function lanternPage(req, res, { session, steward }) {
         player: await readPlayer(uid),
       });
       if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-ember') {
+      // An ember style for the page, buying it first if it's new to them (api/_lantern_embers.js)
+      const out = await chooseEmber({
+        uid,
+        id: String(req.body?.ember || ''),
+        player: await readPlayer(uid),
+      });
+      if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-embermatch') {
+      const out = await setEmberMatch({
+        uid,
+        on: Boolean(req.body?.on),
+        player: await readPlayer(uid),
+      });
       return answer({ result: out });
     }
     if (action === 'lantern-villager') {

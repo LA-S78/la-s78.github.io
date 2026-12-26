@@ -711,6 +711,11 @@ outcome is posted the same way when it ends; the game's message shows only runni
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, from the page's Test panel.
 
+**Ember styles.** On the page's Style tab a player picks what rises from the fire: the fire's
+own sparks, or a style bought for 200 coins (petals, stars, snow, fireflies, runes). The fire
+shows the last stoker's style, as it does their flame colour. **Match my flame colour** (off
+unless they switch it on) tints their style to their flame. Not shown in Discord's picture.
+
 **The rescue caravan.** When a fire of level 5 or more goes out, a rescue caravan comes at the
 next 5-minute check and stays 30 minutes. Paid together, its barrel brings the fire back at the
 level it had, even if someone relit it meanwhile. It costs 50 coins and 5 a level saved (75 at

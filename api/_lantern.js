@@ -86,6 +86,7 @@ import {
   hearthNow,
 } from './_lantern_shop.js';
 import { flameOf, wornFlame } from './_lantern_flames.js';
+import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
 
@@ -325,6 +326,7 @@ export function applyStoke(
     stickers = STICKERS,
     hearth = {},
     flame = '',
+    ember = null,
     rewardAt = 0,
     fig = 0,
   },
@@ -364,7 +366,16 @@ export function applyStoke(
       // The best streak: a relight closes the last one
       best: bestLevel(b, now),
       // The stoker's flame colour (api/_lantern_flames.js), the beacon's until the next stoke
-      last: { uid, name, at: now, ...(flameOf(flame) ? { flame: flameOf(flame) } : {}) },
+      // and their ember style on the page (api/_lantern_embers.js: sparks aren't written)
+      last: {
+        uid,
+        name,
+        at: now,
+        ...(flameOf(flame) ? { flame: flameOf(flame) } : {}),
+        ...(emberOf(ember?.style)
+          ? { ember: emberOf(ember.style), ...(ember.match ? { match: 1 } : {}) }
+          : {}),
+      },
       crowd: crowdWith(b.crowd, { uid, name, fig }, now),
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
@@ -781,6 +792,12 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     flames: String(h.flames || '')
       .split(',')
       .filter(Boolean),
+    // Ember styles (api/_lantern_embers.js): the one worn ('' = sparks), those bought, the switch
+    ember: h.ember || '',
+    embers: String(h.embers || '')
+      .split(',')
+      .filter(Boolean),
+    emberMatch: h.emberMatch || '',
     // Black over the colour (non-empty: on; never set: as `flame` says, see _lantern_flames.js)
     ...(h.dark === undefined ? {} : { dark: h.dark }),
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
@@ -1435,6 +1452,10 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
+          // and their ember style, with whether it takes their flame's colours
+          ...(emberOf(b.last.ember)
+            ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
+            : {}),
         }
       : null,
     stokeFuel: STOKE_FUEL,
@@ -1667,6 +1688,9 @@ export async function stoke({
           'dark',
           'villager',
           'daily',
+          'ember',
+          'embers',
+          'emberMatch',
         ],
         ['GET', k.dropHold],
       ],
@@ -1689,6 +1713,7 @@ export async function stoke({
         flames: String(mine?.[6] || '').split(','),
         dark: mine?.[7],
       }).look,
+      ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],
       fig: mine?.[8],
     });
