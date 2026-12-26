@@ -25,15 +25,24 @@
 # stars in it, and the sky's brightest colours in a band where it meets the open air, in an even
 # band along the front of the rim, and round each opening in the bowl's sides.
 #
+# Christmas and New Year (owner, 2026-12-26: built first from each theme's own gold fire, "the
+# flames look different, with the middle flame level looking like the highest, and the bowl
+# window effects seem to be missing entirely"): the same flame as Classic's, not the theme's
+# own. The themes' braziers are Classic's with decorations, so Classic's window is set into
+# them as it is (behind the theme's front: Gemini's mask of it), over the theme's unlit brazier;
+# what the fire lights below the rim is still the theme's own gold picture. Classic's windows are
+# kept in a file between the runs (CACHE), so Classic is made first.
+#
 # Drawn at twice the size and written at the other colours' (330 x 391, 18 frames).
 # Writes images/lantern/flames/<look>/[<theme>/]brazier-<state>.webp. Then run
 #     node _scripts/lantern_flames.mjs starfire starfire-black
 # for their scene lights and Discord pictures.
 #
 # Run by hand (from the root; Pillow, numpy and scipy). One theme takes about ten minutes; with
-# no theme named, the three are made side by side:
+# no theme named, Classic is made and then the other two side by side (a theme named alone needs
+# Classic to have been made since the machine started):
 #     python3 -I _scripts/lantern_starfire.py [classic|christmas|newyear]
-import os, shutil, subprocess, sys
+import os, shutil, subprocess, sys, tempfile
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -60,6 +69,7 @@ REACH = {'smoldering': 0.35, 'steady': 0.6, 'roaring': 1.0}   # each fire's shar
 VOID = np.array([0.012, 0.012, 0.03])  # the black fire's black
 EDGE = 17.0                            # how wide its coloured edge is (small-picture pixels)
 r = np.random.default_rng(12)
+CACHE = os.path.join(tempfile.gettempdir(), 'lantern-starfire-classic.npz')   # Classic's windows, for the themes
 
 
 def noise(cell, seed):
@@ -131,7 +141,15 @@ COLD = lr.load(f'{LN}{THEME}brazier-cold.webp')
 # The openings in the bowl's sides (where the gold fire's coals show; not the bars across them,
 # which it lights too), and their sparkles: as many for their size as the fire above has (about
 # 1.6 stars and 5 specks to every 1000 square pixels of the small picture), well inside them
-GAPS = lr.jewel_coals(THEME)[1] * (1 - FRONT_S)
+GAPS = lr.jewel_coals(THEME)[1] * (1 - gf(lr.FRONT, 0.6))
+if THEME:
+    # A theme's bars are Classic's (so Classic's mask of them, above: the theme's own paints its
+    # whole front, openings and all), and its decorations hide some of the openings: only where
+    # its own gold fire glows brightly through, and nothing outside Classic's openings (New
+    # Year's fairy lights)
+    _v = np.mean([gold('roaring', i)[..., :3].max(-1) for i in range(N)], 0)
+    _classic = ndimage.binary_dilation(lr.jewel_coals('')[1] * (1 - gf(lr.FRONT, 0.6)) > 0.5, iterations=3 * K)
+    GAPS = GAPS * sm(0.54, 0.7, gf(_v, 1.0)) * _classic
 DROP = 62 * K                          # how far down the sky's foot is set for them
 _gy, _gx = np.nonzero(ndimage.binary_erosion(GAPS > 0.6, iterations=2 * K))
 _area = (GAPS > 0.6).sum() / K / K
@@ -311,10 +329,32 @@ def small_steady(n):
     return once(('small', n % N), make)
 
 
+def classic(st):
+    """Classic's windows over a fire's loop, and what goes with them, for a theme's brazier."""
+    def make():
+        if not os.path.exists(CACHE):
+            sys.exit('Make Classic first: python3 -I _scripts/lantern_starfire.py classic')
+        z = np.load(CACHE)
+        return {key: z[f'{st}-{key}'].astype(np.float32) for key in ('up', 'far', 'heat', 'lift')}
+    return once(('classic', st), make)
+
+
+def ever(st):
+    """Everywhere a fire's window is at some point of its loop."""
+    return gf(classic(st)['up'].max(0), 1.5) if THEME else held(st)[2]
+
+
 def window(st, n):
     """The window as it is shown at frame n, and what goes with it (see `own`); `under`: how much
     of the picture below it is kept where the loose pieces' window replaces the frame's own."""
     def make():
+        if THEME:
+            # Classic's flame, behind this theme's front; above the bowl, over its unlit brazier
+            # (its smoke, fainter, under the low fire; nothing under the others)
+            c = classic(st)
+            up = c['up'][n % N] * TOP * (1 - FRONT_S)
+            return dict(up=up, k=np.maximum(raw(st, n)['k'], up), zone=ABOVE, far=c['far'][n % N], heat=c['heat'][n % N],
+                        lift=c['lift'][n % N], under=0.6 if st == 'smoldering' else 0.0)
         q, o = raw(st, n), dict(own(st, n))
         o['under'] = 1 - q['k']
         if st == 'steady':             # (the roaring fire is big enough not to need it)
@@ -413,7 +453,7 @@ def frame(st, n, black):
     out[..., :3] = out[..., :3] * (1 - fl) + tint * fl
     # Where the loose pieces' window replaces the frame's own: the sky, as much as that window
     # says, over what is left under it (a gold frame's smoke; the low fire: the unlit brazier)
-    zb = COLD if st == 'smoldering' else g
+    zb = COLD if (THEME or st == 'smoldering') else g
     za = zb[..., 3] * o['under']
     zo = up + za * (1 - up)
     zc = (body * up[..., None] + zb[..., :3] * (za * (1 - up))[..., None]) / np.maximum(zo, 1e-3)[..., None]
@@ -429,15 +469,24 @@ def brazier(st, black):
     blue. It keeps mostly its average over the loop, with a little of each frame's own flicker
     (and so do the back spikes, where no flame ever crosses them)."""
     fs = np.stack([frame(st, n, black) for n in range(N)])
-    m = np.maximum(FRONT_S, BACK_S * (1 - np.clip(held(st)[2] * 2, 0, 1)))[None, ..., None]
+    m = np.maximum(FRONT_S, BACK_S * (1 - np.clip(ever(st) * 2, 0, 1)))[None, ..., None]
     return fs * (1 - m) + (fs.mean(0)[None] * 0.7 + fs * 0.3) * m
 
 
 def main():
     if not any(a in THEMES for a in sys.argv[1:]):
-        # the three themes side by side, each in its own process
-        runs = [subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name]) for name in THEMES]
-        sys.exit(max(p.wait() for p in runs))
+        # Classic, then the other two side by side, each in its own process
+        run = lambda name: subprocess.Popen([sys.executable, '-I', os.path.abspath(__file__), name])
+        if run('classic').wait():
+            sys.exit(1)
+        sys.exit(max(p.wait() for p in [run(name) for name in THEMES if name != 'classic']))
+    if not THEME:
+        keep = {}
+        for st in STATES:
+            ws = [window(st, n) for n in range(N)]
+            for key in ('up', 'far', 'heat', 'lift'):
+                keep[f'{st}-{key}'] = np.stack([w[key] for w in ws]).astype(np.float16)
+        np.savez_compressed(CACHE, **keep)
     for st in STATES:
         for look in LOOKS:
             fs = brazier(st, look.endswith('-black'))
