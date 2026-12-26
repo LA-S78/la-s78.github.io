@@ -2338,50 +2338,50 @@ season_pauses:
   fix_by: par {name}
   fix_no_weeks: Aucune semaine à venir ne peut être corrigée pour le moment.
 lantern:
-  page_title: Keep the Lantern Lit
-  support_line: 'Ce jeu est gratuit. Si vous souhaitez contribuer aux frais de fonctionnement :'
+  page_title: Maintenir la lanterne allumée
+  support_line: 'Ce jeu est gratuit. Si vous souhaitez aider à couvrir les frais de fonctionnement :'
   support_link: Soutenir le site
-  ribbon: "[{tag}] {set} · Niveau du Fanal {level}"
+  ribbon: "[{tag}] {set} · Niveau du phare {level}"
   sign_in_needed: Connectez-vous avec Discord pour jouer.
   sign_in: Se connecter avec Discord
-  wlo_only: Keep the Lantern Lit est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer.
+  wlo_only: Maintenir la lanterne allumée est le jeu de WLO. Connectez-vous en tant que membre WLO pour jouer.
   loading: Allumage de la lanterne…
-  load_failed: Le fanal n'a pas pu être atteint. Nouvelle tentative sous peu.
+  load_failed: Le phare n'a pas pu être atteint. Nouvelle tentative sous peu.
   state_roaring: Flamme rugissante
   state_steady: Flamme stable
-  state_smoldering: Braises fumantes
-  state_cold: Cendres froides
-  drop_pct: "{n}% de chance de butin"
+  state_smoldering: Tisons fumants
+  state_cold: Cendre froide
+  drop_pct: "{n}% de chance de drop"
   oil: "{n}% d'huile"
   oil_label: Huile
   burning_for: Brûle depuis {time}
-  cold_for: Éteint depuis {time}
+  cold_for: Froid depuis {time}
   never_lit: Jamais allumé
-  stoke_now: Attiser (+{n}%)
+  stoke_now: Alimenter (+{n}%)
   relight_now: Rallumer (+{n}%)
   stoke_others: C'est au tour de quelqu'un d'autre
-  stoke_wait: Prochain attisage {when}
-  brazier_label: 'Le brasier : {state}, {n}% d''huile. Appuyez pour attiser.'
-  hint_oil: Un attisage par minute, partagé par tous · vos attisages rapportent des récompenses une fois toutes les {every} · {chance}% de chance de butin actuellement · {shiny}% Shiny
-  hint_reward_wait: 'Prochain attisage récompensé : {when}'
+  stoke_wait: Prochaine alimentation {when}
+  brazier_label: 'Le brasero : {state}, {n}% d''huile. Appuyez pour alimenter.'
+  hint_oil: Une alimentation par minute, partagée par tous · vos alimentations rapportent des récompenses toutes les {every} · {chance}% de chance de drop actuellement · {shiny}% Brillante
+  hint_reward_wait: 'Votre prochaine alimentation récompensée : {when}'
   fact_next: Niveau suivant
   fact_next_top: Niveau maximum
   fact_best: Meilleure série
   fact_best_value: Niveau {level}
   fact_cold: Devient froid
-  fact_last: Dernier attisage
+  fact_last: Dernière alimentation
   fact_last_value: "{name}, {when}"
   drop_heading: Sticker {rarity} !
-  drop_heading_shiny: Sticker {rarity} Shiny !
+  drop_heading_shiny: Sticker {rarity} Brillant !
   drop_claim: Appuyez pour réclamer
-  drop_announce: Un sticker est tombé du fanal. Le premier à le réclamer le garde.
-  shiny_word: Shiny
+  drop_announce: Un sticker est tombé du phare. Le premier à le réclamer le garde.
+  shiny_word: Brillant
   level_up: Vous avez atteint le niveau {level} !
   failed: Cela n'a pas fonctionné. Veuillez réessayer.
   my_level: Votre niveau
-  my_xp: "{into}/{need} XP jusqu'au niveau {next}"
+  my_xp: "{into}/{need} XP pour le niveau {next}"
   journal_title: "[{tag}] Journal de terrain · {set}"
-  collected: Collectionné {have}/{all} stickers · {shiny} Shiny
+  collected: Stickers collectés {have}/{all} · {shiny} Brillants
   page_one: Page I · Officiers
   page_two: Page II · Membres
   sort_label: Trier le journal
@@ -2391,12 +2391,12 @@ lantern:
   theme_courtyard: Cour
   theme_christmas: Noël
   theme_newyear: Nouvel An
-  theme_steward_note: 'Intendants : change la page et le message Discord pour tout le monde.'
+  theme_steward_note: 'Intendants : modifie la page et le message Discord pour tout le monde.'
   theme_saved: 'Thème défini : {theme}.'
   sort_type: Par rang
   sort_rarity: Par rareté
   dupes_toggle: Doublons
-  dupes_none: 'Pas encore de copies en double : un sticker apparaît ici une fois que vous en possédez deux d''une même sorte (deux normaux, ou deux Shiny).'
+  dupes_none: 'Pas encore de copies en double : un sticker s''affiche ici une fois que vous en possédez deux (deux normaux ou deux Brillants).'
   tabs_label: Les parties du jeu
   tab_album: Album
   tab_me: Profil
@@ -2410,46 +2410,46 @@ lantern:
   guests_note: 'Amis de {tag} : ils tombent du même feu et comptent pour votre album.'
   guest_of: Invité de [{tag}]
   guests_afar_title: Invités lointains
-  guests_afar_note: 'Amis venant d''endroits lointains : ils tombent du même feu et comptent pour votre album.'
+  guests_afar_note: 'Amis de lieux lointains : ils tombent du même feu et comptent pour votre album.'
   guest_afar: Invité lointain
   extras_title: Divers
   heroes_title: Héros
   era_title: Ère {n}
   era_note: 'De l''Ère {n} de Last Asylum : ils tombent du même feu et comptent pour votre album.'
-  fire_title: Jeu du Feu
-  fire_note: 'Provenant de ce jeu lui-même : ils tombent du même feu et comptent pour votre album.'
+  fire_title: Jeu du feu
+  fire_note: 'De ce jeu lui-même : ils tombent du même feu et comptent pour votre album.'
   cats_label: Afficher
   cat_all: Tous les stickers
-  cat_own: Membres de [{tag}]
-  cat_guests: Invités de [{tag}]
+  cat_own: Membres [{tag}]
+  cat_guests: Invités [{tag}]
   cat_eras: Les deux ères
   cat_count: "{have}/{all}"
-  owned_toggle: Possédés
-  filter_none: Aucun sticker à afficher ici. Choisissez une autre partie de l'album ou désactivez Possédés.
-  heroes_note: 'Héros de Last Asylum : ils tombent du même feu et comptent pour votre album.'
-  extras_note: 'Pas des joueurs, juste des choses qui valent la peine d''être conservées : ils tombent du même feu et comptent pour votre album.'
+  owned_toggle: Possédé
+  filter_none: Aucun sticker à afficher ici. Choisissez une autre partie de l'album ou désactivez Possédé.
+  heroes_note: 'Les héros de Last Asylum : ils tombent du même feu et comptent pour votre album.'
+  extras_note: 'Pas des joueurs, juste des choses à garder : ils tombent du même feu et comptent pour votre album.'
   achieve_title: Réalisations
   achieve_level: Niveau {level}
   achieve_need_relights: "{n} rallumages"
-  achieve_need_stokes: "{n} attisages"
+  achieve_need_stokes: "{n} alimentations"
   achieve_need_kinds: "{n} stickers"
-  achieve_need_shinies: "{n} Shinies"
-  achieve_need_shinyKinds: "{n} sortes de Shiny"
+  achieve_need_shinies: "{n} Brillants"
+  achieve_need_shinyKinds: "{n} types de Brillants"
   achieve_need_given: "{n} donnés"
   achieve_note_titles: 'Gagnés, jamais trouvés : un pour chaque titre que votre niveau apporte, et pour certains titres gagnés par le jeu. Ils ne comptent pas pour votre album.'
   achieve_locked: pas encore gagné
   achieve_new: "🏆 Nouvelle réalisation : {name} !"
-  achieve_shiny_buy: Le rendre Shiny · {cost}
+  achieve_shiny_buy: Le rendre Brillant · {cost}
   achieve_shiny_sure: 'Appuyez à nouveau : {cost} pièces'
-  achieve_shiny_done: "🌟 {name} est Shiny maintenant ! 🪙 {coins} restantes."
+  achieve_shiny_done: "🌟 {name} est maintenant Brillant ! 🪙 {coins} restants."
   rarity_range: "{from} – {to}"
-  stat_stokes: Attisages
+  stat_stokes: Alimentations
   stat_relights: Rallumages
   stat_stickers: Stickers
-  stat_shiny: Shiny
+  stat_shiny: Brillant
   stat_of: "{n}/{all}"
   place: 'Classé #{place} sur {of} dans WLO par XP'
-  place_none: Attisez le fanal pour rejoindre le classement WLO
+  place_none: Alimentez le phare pour rejoindre le classement de WLO
   missing: "???"
   rarity_common: Commun
   rarity_uncommon: Peu commun
@@ -2457,19 +2457,19 @@ lantern:
   rarity_epic: Épique
   rarity_relic: Relique
   owned_count: "×{n}"
-  shiny_count: "{n} Shiny"
+  shiny_count: "{n} Brillant"
   inspect_close: Fermer
   download: Télécharger
-  download_shiny: Télécharger Shiny (animé)
-  download_shiny_still: Télécharger Shiny
+  download_shiny: Télécharger Brillant (animé)
+  download_shiny_still: Télécharger Brillant
   download_alt: Télécharger art alternatif
-  inspect_have_one: Vous avez {n} copie
-  inspect_have_other: Vous avez {n} copies
+  inspect_have_one: Vous avez {n} exemplaire
+  inspect_have_other: Vous avez {n} exemplaires
   rank_r5: Chef d'alliance (R5)
   test_title: Panneau de test
-  test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde dessus. Jamais sur le site en direct.'
-  test_drop: Faire tomber un sticker
-  test_drop_shiny: Faire tomber un Shiny
+  test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde. Jamais sur le site live.'
+  test_drop: Lâcher un sticker
+  test_drop_shiny: Lâcher un Brillant
   test_end_cooldown: Terminer le temps de recharge
   test_rarity: Calculer les raretés maintenant
   test_rarity_done: Raretés calculées à partir de la puissance de {n} joueurs.
@@ -2488,41 +2488,41 @@ lantern:
   alerts_blocked: Les notifications sont bloquées pour ce site dans les paramètres du navigateur.
   alerts_device_said: Cet appareil sera informé lorsqu'une manche d'étincelles ou un événement commence, ou que le feu est presque éteint, même avec la page fermée.
   alerts_drops: Également lorsqu'un sticker tombe
-  alerts_drops_help: Les stickers sont souvent réclamés en quelques secondes, beaucoup de ces alertes arrivent donc trop tard.
-  alerts_ios: Sur iPhone ou iPad, ajoutez ce site à votre écran d'accueil (Partager → Sur l'écran d'accueil) et ouvrez-le depuis celui-ci pour être alerté même avec la page fermée.
+  alerts_drops_help: Les stickers sont souvent réclamés en quelques secondes, donc beaucoup d'entre eux arrivent trop tard.
+  alerts_ios: Sur iPhone ou iPad, ajoutez ce site à votre écran d'accueil (Partager → Ajouter à l'écran d'accueil) et ouvrez-le depuis celui-ci pour être alerté avec la page fermée.
   test_oil: Huile {n}%
-  test_level_down: Niveau du Fanal −1
-  test_level_up: Niveau du Fanal +1
+  test_level_down: Niveau du phare −1
+  test_level_up: Niveau du phare +1
   test_reward: Mes récompenses maintenant
   test_gale: Une tempête maintenant
   test_thief: Un voleur d'huile maintenant
   test_event_end: Terminer l'événement
   gale_title: Une tempête souffle !
-  gale_text: L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need} jusqu'à présent). Elle passera {when}.
+  gale_text: L'huile brûle trois fois plus vite jusqu'à ce que {need} joueurs protègent la flamme ({have}/{need} jusqu'à présent). Elle passe {when}.
   gale_btn: Protéger la flamme
   gale_mine: 'Vous protégez la flamme. {have}/{need} : plus de mains sont nécessaires !'
   gale_calmed: La tempête a été repoussée par {names}.
-  gale_passed: 'La tempête s''est calmée : personne n''a protégé la flamme à temps.'
+  gale_passed: 'La tempête s''est dissipée : personne n''a protégé la flamme à temps.'
   thief_title: Un voleur d'huile !
-  thief_text: Il vole {n}% de l'huile par minute, caché derrière l'un des tonneaux. Chaque joueur peut en fouiller un. Il s'enfuit {when}.
+  thief_text: Il vole {n}% de l'huile par minute, se cachant derrière l'un des tonneaux. Chaque joueur peut en fouiller un. Il s'enfuit {when}.
   thief_barrel: Tonneau {n}
-  thief_mine: Vous avez fouillé votre tonneau. D'autres peuvent essayer les autres.
+  thief_mine: Vous avez fouillé votre tonneau. Les autres peuvent essayer les autres.
   thief_caught: "{name} a attrapé le voleur d'huile : {n}% de l'huile est revenue."
   thief_escaped: Le voleur d'huile s'est échappé avec son huile.
   caravan_title: Une caravane de ravitaillement !
-  caravan_text2: Elle vend un tonneau d'huile (+{oil}%) pour {need} pièces, payé ensemble ({have}/{need} jusqu'à présent). Elle part {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde sont rendues.
-  rescue_title: Une caravane de sauvetage !
-  rescue_text: Le feu s'est éteint au niveau {level}. Son tonneau (+{oil}%) ramène le feu à ce niveau pour {need} pièces, payées ensemble ({have}/{need} jusqu'à présent). Elle part {when} ; non payé, le niveau est perdu et les pièces de tout le monde sont rendues.
+  caravan_text2: Elle vend un tonneau d'huile (+{oil}%) pour {need} pièces, payées ensemble ({have}/{need} jusqu'à présent). Elle part {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde reviennent.
+  rescue_title: Une caravane de secours !
+  rescue_text: Le feu s'est éteint au niveau {level}. Son tonneau (+{oil}%) ramène le feu à ce niveau pour {need} pièces, payées ensemble ({have}/{need} jusqu'à présent). Elle part {when} ; non payé, le niveau est perdu et les pièces de tout le monde reviennent.
   rescue_skip_btn: La renvoyer
-  rescue_bought: 'Le tonneau de la caravane de sauvetage est entré : le feu est de retour au niveau {level}, payé par {names}. S''il s''éteint à nouveau avant de gagner un niveau, le prochain sauvetage coûte plus cher.'
-  rescue_left: 'La caravane de sauvetage est partie sans être payée : le niveau du feu est perdu, et toutes les pièces ont été rendues.'
-  rescue_sent: 'La caravane de sauvetage a été renvoyée : le niveau du feu est perdu, et toutes les pièces ont été rendues.'
-  caravan_sent: 'La caravane a été renvoyée : toutes les pièces ont été rendues.'
+  rescue_bought: 'Le tonneau de la caravane de secours est entré : le feu est revenu au niveau {level}, payé par {names}. S''il s''éteint à nouveau avant d''atteindre un niveau, le prochain secours coûte plus cher.'
+  rescue_left: 'La caravane de secours est partie sans être payée : le niveau du feu est perdu et toutes les pièces sont revenues.'
+  rescue_sent: 'La caravane de secours a été renvoyée : le niveau du feu est perdu et toutes les pièces sont revenues.'
+  caravan_sent: 'La caravane a été renvoyée : toutes les pièces sont revenues.'
   caravan_mine: Vous avez contribué {n}.
-  feed_stoke: "{name} a attisé"
+  feed_stoke: "{name} a alimenté"
   feed_relight: "{name} a rallumé le feu"
   feed_claim: "{name} a réclamé {sticker}"
-  feed_claim_shiny: "{name} a réclamé un {sticker} Shiny"
+  feed_claim_shiny: "{name} a réclamé un sticker {sticker} Brillant"
   feed_shield: "{name} a protégé la flamme"
   feed_calmed: "{name} a repoussé la tempête"
   feed_search: "{name} a fouillé un tonneau"
@@ -2534,30 +2534,30 @@ lantern:
   feed_bought: "{name} a payé la caravane"
   caravan_btn: Contribuer {n}
   caravan_bought: Le tonneau de la caravane est entré (+{oil}%), payé par {names}.
-  caravan_left_xp: 'La caravane est partie sans être payée : les pièces ont été rendues, ainsi que l''XP pour la contribution.'
+  caravan_left_xp: 'La caravane est partie sans être payée : les pièces sont revenues, ainsi que l''XP pour avoir contribué.'
   caravan_left_none: 'La caravane est passée : personne n''a acheté son tonneau.'
   damp_title: Bois humide !
-  damp_text: Un attisage ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need} jusqu'à présent), ou que quelqu'un achète du petit bois sec pour {cost} pièces. Il sèche tout seul {when}.
+  damp_text: Une alimentation ajoute la moitié de son huile jusqu'à ce que {need} joueurs sèchent le bois ({have}/{need} jusqu'à présent), ou que quelqu'un achète du petit bois sec pour {cost} pièces. Il sèche tout seul {when}.
   damp_mine: 'Vous séchez le bois. {have}/{need} : plus de mains sont nécessaires !'
   damp_btn: Sécher le bois
   kindling_btn: Petit bois sec ({cost} pièces)
   damp_dried: Le bois a été séché par {names}.
   damp_kindled: "{name} a acheté du petit bois sec : le bois est sec."
-  damp_passed: Le bois a séché tout seul à la fin.
+  damp_passed: Le bois a fini par sécher tout seul.
   event_gift: "🎁 {name} a trouvé un sticker : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un sticker : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
   test_wipe: Effacer le jeu de test
-  test_wipe_beacon: Effacer le fanal
-  test_wipe_xp: Effacer niveaux et XP
+  test_wipe_beacon: Effacer le phare
+  test_wipe_xp: Effacer les niveaux et l'XP
   test_wipe_stickers: Effacer les stickers
-  test_wipe_all_confirm: Effacer le jeu de test pour tout le monde ? Chaque album, niveau et XP sur le site de test est effacé, et le fanal revient au niveau 1.
-  test_wipe_beacon_confirm: Effacer le fanal de test ? Il revient au niveau 1 et froid. Les joueurs gardent leurs niveaux, XP et stickers.
-  test_wipe_xp_confirm: Effacer le niveau et l'XP de chaque joueur de test ? Leurs stickers et le fanal restent.
-  test_wipe_stickers_confirm: Effacer les stickers de chaque joueur de test ? Leurs niveaux, XP et le fanal restent.
+  test_wipe_all_confirm: Effacer le jeu de test pour tout le monde ? Chaque album, niveau et XP sur le site de test est effacé, et le phare revient au niveau 1.
+  test_wipe_beacon_confirm: Effacer le phare de test ? Il revient au niveau 1 et froid. Les joueurs gardent leurs niveaux, XP et stickers.
+  test_wipe_xp_confirm: Effacer le niveau et l'XP de chaque joueur de test ? Leurs stickers et le phare restent.
+  test_wipe_stickers_confirm: Effacer les stickers de chaque joueur de test ? Leurs niveaux, XP et le phare restent.
   test_done: Changement de test effectué.
-  round_title: "✨ Des étincelles s'élèvent du fanal !"
+  round_title: "✨ Des étincelles s'élèvent du phare !"
   round_help: Appuyez sur une lanterne (ou appuyez sur 1–5) lorsqu'une étincelle l'atteint. Le premier à attraper une étincelle la garde.
   round_lanterns: 'Lanternes : attrapez une étincelle'
   round_lantern_0: Lanterne rouge
@@ -2567,15 +2567,15 @@ lantern:
   round_lantern_4: Lanterne bleue
   round_started: 'Une manche d''étincelles a commencé : attrapez les étincelles lorsqu''elles atteignent les lanternes !'
   round_caught: Attrapé ! +{xp} XP, +{coins} pièces.
-  round_shiny: "🌟 Vous avez trouvé un sticker Shiny parmi les braises : {name} ({rarity}, +{xp} XP) !"
-  round_shiny_other: "🌟 {name} a trouvé un sticker Shiny parmi les braises : {sticker} ({rarity})."
+  round_shiny: "🌟 Vous avez trouvé un sticker brillant parmi les tisons : {name} ({rarity}, +{xp} XP) !"
+  round_shiny_other: "🌟 {name} a trouvé un sticker Brillant parmi les tisons : {sticker} ({rarity})."
   round_taken: Quelqu'un a été plus rapide.
-  round_none: 'Aucune étincelle ici : attendez un instant.'
-  round_over_none: Les étincelles se sont éteintes. Vous n'en avez pas attrapé cette fois.
+  round_none: 'Pas d''étincelle ici : attendez un instant.'
+  round_over_none: Les étincelles se sont éteintes. Vous n'en avez pas attrapé cette fois-ci.
   round_over_some_one: Les étincelles se sont éteintes. Vous avez attrapé {n} étincelle (+{xp} XP, +{coins} pièces).
   round_over_some_other: Les étincelles se sont éteintes. Vous avez attrapé {n} étincelles (+{xp} XP, +{coins} pièces).
   test_sparks: Démarrer une manche d'étincelles
-  test_sparks_started: Une manche d'étincelles a commencé.
+  test_sparks_started: Une manche d'étincelles a démarré.
   test_sparks_busy: 'Aucune manche démarrée : une est déjà en cours.'
   coins_one: "{n} pièce"
   coins_other: "{n} pièces"
@@ -2583,67 +2583,67 @@ lantern:
   boosted: "(XP ×{mult} grâce à votre booster.)"
   shop_title: La boutique
   hearth_title: Le Foyer
-  hearth_note: 'Améliorations partagées pour le fanal : les pièces de tout le monde les construisent, et toute l''alliance en bénéficie.'
+  hearth_note: 'Améliorations partagées pour le phare : les pièces de tout le monde les construisent, et toute l''alliance en bénéficie.'
   hearth_bellows: Soufflets
   hearth_reserve: Réserve d'huile
-  hearth_lucky: Braises chanceuses
-  hearth_effect_bellows: 'Chaque attisage a {n}% de chance de s''embraser : deux fois plus d''huile.'
+  hearth_lucky: Tisons chanceux
+  hearth_effect_bellows: 'Chaque alimentation a {n}% de chance de s''enflammer : deux fois plus d''huile.'
   hearth_effect_reserve: L'huile brûle {n}% plus lentement.
-  hearth_effect_lucky: Un sticker qui tombe a {n}% de chances en plus d'être Shiny.
-  hearth_from_one: "(depuis le niveau 1)"
+  hearth_effect_lucky: Un sticker qui tombe a {n}% de chance en plus d'être Brillant.
+  hearth_from_one: "(à partir du niveau 1)"
   hearth_level: Niveau {level}/{max}
-  hearth_next: "{into}/{need} jusqu'au niveau {next}"
+  hearth_next: "{into}/{need} pour le niveau {next}"
   hearth_top: Au niveau maximum
   give: Donner {n}
   gave: Vous avez donné {n} pièces à {name}. Merci !
   hearth_up: "{name} a atteint le niveau {level} !"
   hearth_maxed: "{name} est déjà au niveau maximum."
-  no_coins: Vous n'avez pas de pièces à donner. Attisez le fanal et attrapez des étincelles pour en gagner.
-  market_title: Le Marché des Braises
-  market_note2: Un booster multiplie l'XP que vous obtenez des attisages, rallumages et stickers. Un à la fois.
+  no_coins: Vous n'avez pas de pièces à donner. Alimentez le phare et attrapez des étincelles pour en gagner.
+  market_title: Le Marché des Tisons
+  market_note2: Un booster multiplie l'XP que vous obtenez des alimentations, rallumages et stickers. Un à la fois.
   booster_kindle: Allumage
   booster_blaze: Brasier
-  booster_longburn: Longue combustion
-  booster_line: XP ×{mult} pendant {time}
+  booster_longburn: Longue Combustion
+  booster_line: XP ×{mult} pour {time}
   buy: Acheter · {cost}
   booster_on: 'Votre booster : XP ×{mult}, se termine {when}.'
   bought: "{name} est allumé : XP ×{mult}, se termine {when}."
-  boost_active: Votre booster brûle encore. Achetez-en un autre lorsqu'il se termine.
+  boost_active: Votre booster brûle toujours. Achetez-en un autre quand il se termine.
   too_poor: Cela coûte {cost} pièces, et vous en avez {coins}.
   titles_title: Titres
-  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté sur les classements. Les niveaux et le jeu en permettent d'en obtenir ; les autres sont pour les pièces et acquis pour toujours.
-  titles_level_group: Depuis votre niveau
+  titles_note: Votre titre s'affiche sous votre nom sur votre carte de profil et à côté dans les classements. Les niveaux et le jeu en permettent d'en gagner ; les autres sont pour des pièces et sont à vous pour toujours.
+  titles_level_group: De votre niveau
   titles_earned_group: Gagnés par le jeu
-  titles_bought_group: Pour les pièces
+  titles_bought_group: Pour des pièces
   titles_from_level: Niveau {level}
   titles_progress: "{have}/{need} {what}"
   titles_stat_relights: rallumages
-  titles_stat_stokes: attisages
-  titles_stat_kinds: différents stickers
-  titles_stat_shinies: stickers Shiny
-  titles_stat_shinyKinds: stickers avec un Shiny
+  titles_stat_stokes: alimentations
+  titles_stat_kinds: stickers différents
+  titles_stat_shinies: stickers Brillants
+  titles_stat_shinyKinds: stickers avec un Brillant
   titles_stat_given: pièces données au Foyer
   titles_wear: Porter
   titles_worn: Porté
-  titles_level_back: Porter celui de votre niveau
+  titles_level_back: Portez celui de votre niveau
   titles_now: Vous portez maintenant {name}.
   titles_bought: "{name} est à vous, et vous le portez maintenant."
   titles_locked: Vous n'avez pas encore gagné {name}.
   titles_from_trader: Du Marchand Itinérant
   trader_title: Le Marchand Itinérant
-  trader_note: 'Nouveaux articles chaque lundi (UTC) : un titre vendu uniquement cette semaine-là, et un objectif auquel toute l''alliance contribue.'
+  trader_note: 'De nouvelles marchandises chaque lundi (UTC) : un titre vendu uniquement cette semaine-là, et un objectif auquel toute l''alliance donne des pièces.'
   trader_ends: Part {when}
   trader_title_note: 'Titre de la semaine : vendu uniquement cette semaine, et il revient rarement.'
-  trader_owned: Le vôtre
+  trader_owned: À vous
   trader_goal_title: L'objectif de l'alliance
-  trader_goal_next: Atteignez-le ensemble et la chance de butin de tout le monde augmente de {pct}% pendant {hours} heures.
+  trader_goal_next: Atteignez-le ensemble et la chance de drop de tout le monde augmente de {pct}% pendant {hours} heures.
   trader_goal_note: Pièces de tout le monde cette semaine
   trader_goal_done: L'objectif de cette semaine est atteint. Un nouveau commence lundi.
-  favour_on: Atteint ! La chance de butin de tout le monde est {pct}% plus élevée, se termine {when}.
+  favour_on: Atteint ! La chance de drop de tout le monde est {pct}% plus élevée, se termine {when}.
   trader_gave: Vous avez donné {n} pièces à l'objectif de l'alliance. Merci !
-  trader_reached: L'objectif est atteint ! La chance de butin de tout le monde est {pct}% plus élevée pour un moment.
-  embers_title: Styles de braises
-  embers_note: Choisissez ce qui s'élève du feu sur cette page. Comme la couleur de votre flamme, cela s'affiche pour tout le monde à partir de votre prochain attisage jusqu'à ce que quelqu'un d'autre attise. Les styles achetés sont à vous pour toujours. Non montré dans l'image Discord.
+  trader_reached: L'objectif est atteint ! La chance de drop de tout le monde est {pct}% plus élevée pendant un moment.
+  embers_title: Styles de tisons
+  embers_note: Choisissez ce qui s'élève du feu sur cette page. Comme la couleur de votre flamme, cela s'affiche pour tout le monde à partir de votre prochaine alimentation jusqu'à ce que quelqu'un d'autre alimente. Les styles achetés sont à vous pour toujours. Non affiché dans l'image Discord.
   ember_sparks: Étincelles
   ember_sparks_note: Celles du feu lui-même. Elles prennent toujours la couleur de la flamme.
   ember_petals: Pétales
@@ -2652,18 +2652,19 @@ lantern:
   ember_fireflies: Lucioles
   ember_runes: Runes
   ember_use: Utiliser
-  ember_in_use: En utilisation
-  ember_now: Vos braises sont maintenant {name}, à partir de votre prochain attisage.
-  ember_bought: "{name} est à vous, et sera utilisé à partir de votre prochain attisage."
-  ember_match: Assortir à la couleur de ma flamme
-  ember_match_on: 'Activé : votre style de braise prend les couleurs de votre flamme.'
-  ember_match_off: 'Désactivé : votre style de braise garde ses propres couleurs.'
-  ember_match_now_on: Votre style de braise prendra les couleurs de votre flamme, à partir de votre prochain attisage.
-  ember_match_now_off: Votre style de braise gardera ses propres couleurs, à partir de votre prochain attisage.
+  ember_in_use: Utilisé
+  ember_now: Vos tisons sont maintenant {name}, à partir de votre prochaine alimentation.
+  ember_bought: "{name} est à vous, et utilisé à partir de votre prochaine alimentation."
+  ember_match: Accorder à la couleur de ma flamme
+  ember_match_on: 'Activé : votre style de tison prend les couleurs de votre flamme.'
+  ember_match_off: 'Désactivé : votre style de tison garde ses propres couleurs.'
+  ember_match_now_on: Votre style de tison prendra les couleurs de votre flamme, à partir de votre prochaine alimentation.
+  ember_match_now_off: Votre style de tison gardera ses propres couleurs, à partir de votre prochaine alimentation.
   flames_title: Couleurs de flamme
-  flames_note: 'Attisez dans votre propre couleur : le fanal brûle dans celle-ci, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un attise à nouveau. Les couleurs achetées sont à vous pour toujours.'
+  flame_steward_note: 'Intendants uniquement pour le moment : encore en cours de création.'
+  flames_note: 'Alimentez dans votre propre couleur : le phare brûle dedans, ici et dans l''image du jeu sur Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour toujours.'
   char_title: Votre personnage
-  char_note2: Qui se tient au feu pour vous après que vous ayez attisé ou réclamé un sticker. Libre de changer.
+  char_note2: Qui se tient au feu pour vous après que vous ayez alimenté ou réclamé un sticker. Libre de changer.
   char_animals: Animaux
   char_stbernard: Saint-Bernard
   char_sheepdog: Chien de berger
@@ -2674,7 +2675,7 @@ lantern:
   char_change: Appuyez pour choisir
   char_auto: Surprenez-moi
   char_n: Personnage {n}
-  char_now: C'est vous au feu maintenant. Les autres le voient à partir de votre prochain attisage.
+  char_now: C'est vous au feu maintenant. Les autres le voient à partir de votre prochaine alimentation.
   char_auto_now: Le jeu choisit pour vous à nouveau.
   flame_gold: Or
   flame_red: Rouge
@@ -2688,60 +2689,60 @@ lantern:
   flame_rainbow: Arc-en-ciel
   flame_white: Blanc
   flame_black: Noir
-  flame_gold_note: Celle du fanal
-  flame_dark_note: Brûle sur la couleur avec laquelle vous attisez
+  flame_gold_note: Celle du phare
+  flame_dark_note: Brûle au-dessus de la couleur dans laquelle vous alimentez
   flame_dark_on: Activer
   flame_dark_off: Désactiver
-  flame_dark_now: Le noir brûle maintenant sur votre couleur.
+  flame_dark_now: Le noir brûle maintenant au-dessus de votre couleur.
   flame_dark_gone: Le noir est désactivé.
-  flame_dark_bought: 'Le noir est à vous : il brûle sur votre couleur.'
-  flame_use: Attiser avec
+  flame_dark_bought: 'Le noir est à vous : il brûle au-dessus de votre couleur.'
+  flame_use: Alimenter dedans
   flame_unlock_note: Gratuit une fois que vous possédez {need} couleurs achetées · {have} sur {need}
-  flame_unlocked_note: À vous pour posséder {need} couleurs achetées
+  flame_unlocked_note: À vous pour avoir possédé {need} couleurs achetées
   flame_in_use: Votre flamme
-  flame_now: Vos attisages brûlent maintenant {name}.
-  flame_bought: "{name} est à vous : vos attisages brûlent dans cette couleur maintenant."
+  flame_now: Vos alimentations brûlent maintenant {name}.
+  flame_bought: "{name} est à vous : vos alimentations brûlent dedans maintenant."
   looks_title: Cadres et couvertures
-  looks_note: Un cadre autour de votre image sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour toujours.
+  looks_note: Un cadre autour de votre photo sur votre profil, et une couverture pour votre album. Les autres les voient aussi. Ceux achetés sont à vous pour toujours.
   look_frame_fire: Cercle de Feu
   look_cover_fire: Tome Brûlant
   look_frame_none: Cadre simple
   look_cover_none: Livre simple
-  look_use: Montrer
-  look_in_use: En exposition
-  look_now: Vous montrez maintenant {name}.
-  look_bought: "{name} est à vous, et exposé maintenant."
-  reroll_note: 'Échangez une copie en double contre un autre sticker {rarity}, choisi au hasard : peut-être un que vous n''avez pas encore, peut-être un autre doublon. Une copie Shiny est rééchangée en Shiny.'
-  reroll_lone: Aucun autre sticker n'a cette rareté aujourd'hui, il ne peut donc pas être rééchangé.
-  reroll_btn: Rééchanger une copie · {cost}
-  reroll_shiny_btn: Rééchanger le Shiny · {cost}
+  look_use: L'afficher
+  look_in_use: Affiché
+  look_now: Vous affichez maintenant {name}.
+  look_bought: "{name} est à vous, et affiché maintenant."
+  reroll_note: 'Échangez une copie en double contre un autre sticker {rarity}, choisi au hasard : peut-être un que vous n''avez pas, peut-être un autre doublon. Une copie Brillante est relancée en une Brillante.'
+  reroll_lone: Aucun autre sticker n'a cette rareté aujourd'hui, donc il ne peut pas être relancé.
+  reroll_btn: Relancer une copie · {cost}
+  reroll_shiny_btn: Relancer le Brillant · {cost}
   rerolled: Vous avez échangé un {old} contre {name} ({rarity}) ! +{xp} XP.
   reroll_was_dupe: 'Vous aviez déjà celui-ci : il compte comme un doublon.'
-  reroll_gone: Vous n'avez plus de {name} en double.
+  reroll_gone: Vous n'avez plus de copie de {name}.
   reroll_new: Nouveau
   burn_btn: Brûler une copie · +{coins}
-  burn_shiny_btn: Brûler le Shiny · +{coins}
+  burn_shiny_btn: Brûler le Brillant · +{coins}
   burn_sure: Appuyez à nouveau pour le brûler · +{coins}
-  spare_keep_last: 'Vous ne pouvez rééchanger ou brûler qu''un doublon : votre dernière copie normale et votre dernier Shiny sont toujours conservés. Avec deux de la même sorte, vous pouvez en échanger ou en brûler un.'
-  spare_keep_last_burn: 'Vous ne pouvez brûler qu''un doublon : votre dernière copie normale et votre dernier Shiny sont toujours conservés. Avec deux de la même sorte, vous pouvez en brûler un.'
+  spare_keep_last: 'Vous pouvez seulement relancer ou brûler une copie en double : votre dernière copie normale et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en échanger ou en brûler un.'
+  spare_keep_last_burn: 'Vous pouvez seulement brûler une copie en double : votre dernière copie normale et votre dernier Brillant sont toujours conservés. Avec deux du même genre, vous pouvez en brûler un.'
   burned: Vous avez brûlé un {name} pour {coins} pièces.
   merge_btn: Fusionner {need} → {up}
-  merge_shiny_btn: Fusionner {need} Shiny → {up}
+  merge_shiny_btn: Fusionner {need} Brillants → {up}
   merge_note: Fusionnez {need} copies {rarity} en double (celle-ci en premier) en un sticker {up} aléatoire. Vous avez {have} copies {rarity} en double.
   merge_short: Avec {need} copies {rarity} en double, vous pouvez les fusionner en un sticker {up} aléatoire. Vous en avez {have}.
-  merge_shiny_note: Fusionnez {need} copies {rarity} Shiny en double (celle-ci en premier) en un sticker {up} Shiny aléatoire. Vous avez {have} copies {rarity} Shiny en double.
-  merge_shiny_short: Avec {need} copies {rarity} Shiny en double, vous pouvez les fusionner en un sticker {up} Shiny aléatoire. Vous en avez {have}.
+  merge_shiny_note: Fusionnez {need} copies {rarity} Brillantes en double (celle-ci en premier) en un sticker {up} Brillant aléatoire. Vous avez {have} copies {rarity} Brillantes en double.
+  merge_shiny_short: Avec {need} copies {rarity} Brillantes en double, vous pouvez les fusionner en un sticker {up} Brillant aléatoire. Vous en avez {have}.
   merge_sure: Appuyez à nouveau pour fusionner {need} copies
   merge_gone: 'Ces copies en double ne sont plus là : rien n''a été fusionné.'
   merged: Fusionné en {name} ({rarity}), nouveau dans votre album ! +{xp} XP
   merged_dupe: Fusionné en {name} ({rarity}), un doublon. +{xp} XP
-  merged_shiny: Fusionné en un {name} ({rarity}) Shiny, nouveau dans votre album ! +{xp} XP
-  merged_shiny_dupe: Fusionné en un {name} ({rarity}) Shiny, une copie que vous aviez déjà. +{xp} XP
-  alt_note: 'Art alternatif : une image différente de ce sticker pour votre album. Déverrouillez-le une fois avec {copies} copies en double et {coins} pièces (votre dernière copie normale et votre dernier Shiny sont conservés), puis basculez quand vous le souhaitez.'
+  merged_shiny: Fusionné en un {name} Brillant ({rarity}), nouveau dans votre album ! +{xp} XP
+  merged_shiny_dupe: Fusionné en un {name} Brillant ({rarity}), une copie que vous aviez déjà. +{xp} XP
+  alt_note: 'Art alternatif : une image différente de ce sticker pour votre album. Débloquez-le une fois avec {copies} copies en double et {coins} pièces (votre dernière copie normale et votre dernier Brillant sont conservés), puis changez quand vous le souhaitez.'
   alt_preview: Art alternatif de {name}
-  alt_unlock_btn: Déverrouiller art alternatif · {copies} copies + {coins}
-  alt_sure: Appuyez à nouveau pour le déverrouiller
-  alt_need_copies: Vous avez besoin de {copies} copies en double de celui-ci (vous en avez {have}).
+  alt_unlock_btn: Débloquer art alternatif · {copies} copies + {coins}
+  alt_sure: Appuyez à nouveau pour le débloquer
+  alt_need_copies: Vous avez besoin de {copies} copies en double (vous en avez {have}).
   alt_unlocked: 'L''art alternatif de {name} est à vous : votre album l''affiche maintenant.'
   alt_on_note: Votre album affiche l'art alternatif.
   alt_off_note: Votre album affiche l'image originale.
