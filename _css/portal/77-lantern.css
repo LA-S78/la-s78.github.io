@@ -1232,50 +1232,17 @@
 .ln-dupes-btn[aria-pressed='true'] .ln-dupes-n {
   background: rgba(28, 18, 8, 0.18);
 }
-/* The album's parts: a row of chips that scrolls sideways on a phone (as the Style rows) */
-.ln-cats {
-  display: flex;
-  gap: 6px;
-  margin: 0 0 10px;
-  padding-bottom: 2px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.ln-cats[hidden] {
-  display: none;
-}
-.ln-cats-sub {
-  margin-top: -4px;
-  padding-left: 14px;
-}
-.ln-cat {
-  flex-shrink: 0;
-  min-height: 38px;
-  padding: 4px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
-  color: var(--text-muted);
-  font: inherit;
+/* The album's parts: the site's dropdown, with its label */
+.ln-cat-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.85rem;
-  white-space: nowrap;
-  cursor: pointer;
+  color: var(--text-muted);
 }
-.ln-cat[aria-pressed='true'] {
-  background: var(--ln-brass);
-  border-color: var(--ln-brass);
-  color: #1c1208;
-  font-weight: 700;
-}
-.ln-cat:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: -2px;
-}
-@media (min-width: 720px) {
-  .ln-cats {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
+.ln-cat-pick .site-select,
+.ln-cat-pick select {
+  min-width: 190px;
 }
 .ln-dupes-none {
   margin: 0 0 10px;
@@ -2173,6 +2140,18 @@
 .ln-guest.is-era .ln-page-meta {
   color: #134e4a;
   border-bottom-color: rgba(19, 78, 74, 0.55);
+}
+
+/* The fire game's own: the same leaf, edged in brick red */
+.ln-guest.is-fire {
+  background:
+    linear-gradient(rgba(239, 68, 68, 0.07), rgba(239, 68, 68, 0.07)),
+    radial-gradient(circle at 25% 30%, #f1e3c4 0%, #dfd0ab 68%, #ccb78b 100%);
+  border-color: #7f1d1d;
+}
+.ln-guest.is-fire .ln-page-meta {
+  color: #7f1d1d;
+  border-bottom-color: rgba(127, 29, 29, 0.55);
 }
 
 /* Odds & ends (not players): the same leaf, edged in moss green */

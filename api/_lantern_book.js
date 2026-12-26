@@ -497,6 +497,8 @@ export async function bookImage({
   const heroes = guest === 'heroes';
   // (and teal for the eras)
   const era = /^era\d$/.test(String(guest));
+  // (and brick red for the fire game's own)
+  const fire = guest === 'fire';
   const afar = guest === 'afar';
   const extras = guest === 'extras';
   const achieve = guest === 'achieve';
@@ -504,23 +506,25 @@ export async function bookImage({
     ? '#78350f'
     : heroes
       ? '#581c87'
-      : era
-        ? '#134e4a'
-        : extras
-          ? '#365314'
-          : afar
-            ? '#1e3a8a'
-            : guest
-              ? '#a8431a'
-              : '#6b4e2e';
+      : fire
+        ? '#7f1d1d'
+        : era
+          ? '#134e4a'
+          : extras
+            ? '#365314'
+            : afar
+              ? '#1e3a8a'
+              : guest
+                ? '#a8431a'
+                : '#6b4e2e';
   const heading = (page, text, anchor = 'start') =>
     `<text x="${anchor === 'start' ? page.x + 4 : page.x + page.w - 4}" y="${page.y + 16}" font-size="12" font-weight="700" fill="${ink}" text-anchor="${anchor}" letter-spacing="1">${esc(fit(String(text).toUpperCase(), 12, page.w - 8))}</text>
-     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : era ? '#0f766e' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
+     <line x1="${page.x}" x2="${page.x + page.w}" y1="${page.y + 25}" y2="${page.y + 25}" stroke="${achieve ? '#b45309' : heroes ? '#6b21a8' : era ? '#0f766e' : fire ? '#b91c1c' : extras ? '#4d7c0f' : afar ? '#1e3a8a' : guest ? '#c2410c' : '#5c3e1e'}" stroke-opacity="${guest ? 0.7 : 0.3}" stroke-width="${guest ? 2 : 1}"/>`;
   const wash = guest
     ? PAGES.map((p, n) =>
         onPage(
           n,
-          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : heroes ? '#9333ea' : era ? '#14b8a6' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
+          `<rect x="${p.x - 10}" y="${p.y - 8}" width="${p.w + 20}" height="${BOOK.h - p.y - 50}" rx="10" fill="${achieve ? '#eab308' : heroes ? '#9333ea' : era ? '#14b8a6' : fire ? '#ef4444' : extras ? '#65a30d' : afar ? '#2563eb' : '#f97316'}" fill-opacity="0.07"/>`,
         ),
       ).join('')
     : '';

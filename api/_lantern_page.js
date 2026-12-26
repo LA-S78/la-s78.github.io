@@ -276,6 +276,7 @@ async function view(
         extra,
         hero,
         era,
+        fire,
         raw,
         alt,
         tool,
@@ -300,13 +301,15 @@ async function view(
           ? { guest: 'heroes' }
           : [1, 2].includes(Number(era))
             ? { guest: `era${Number(era)}` }
-            : extra
-              ? { guest: 'extras' }
-              : server
-                ? { guest: 'afar' }
-                : alliance && alliance !== LANTERN_SET.alliance
-                  ? { guest: alliance }
-                  : {}),
+            : fire
+              ? { guest: 'fire' }
+              : extra
+                ? { guest: 'extras' }
+                : server
+                  ? { guest: 'afar' }
+                  : alliance && alliance !== LANTERN_SET.alliance
+                    ? { guest: alliance }
+                    : {}),
       }),
     ),
     beacon: beaconView(beacon, uid, now),

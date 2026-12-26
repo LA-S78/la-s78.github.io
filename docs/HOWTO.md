@@ -711,11 +711,11 @@ outcome is posted the same way when it ends; the game's message shows only runni
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, from the page's Test panel.
 
-**Era stickers and the album's filters.** In the Sticker editor, choose **Era 1** or **Era 2**
-under Kind for something from the game that is not a player or a hero; it goes on that era's
-own album page. On the game page, the chips over the album show one part of it at a time
-(Eras opens Era 1 / Era 2 under it), and **Owned** hides stickers not yet found; the two work
-together, and with Duplicates.
+**Era and Fire game stickers, and the album's filters.** In the Sticker editor, choose
+**Era 1**, **Era 2** or **Fire game** under Kind for something that is not a player or a hero
+(from that era of Last Asylum, or from this game itself); it goes on that album page. On the
+game page, the **Show** dropdown over the album shows one part of it at a time, and **Owned**
+hides stickers not yet found; the two work together, and with Duplicates.
 
 **Ember styles.** On the page's Style tab a player picks what rises from the fire: the fire's
 own sparks, or a style bought for 200 coins (petals, stars, snow, fireflies, runes). The fire

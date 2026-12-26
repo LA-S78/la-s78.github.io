@@ -62,9 +62,10 @@ import { matchHero } from '../js/lantern-heroes.js';
 import { STICKERS } from './_lantern_stickers.js';
 
 // 'hero': one of the game's heroes (owner, 2026-12-23); like 'extra', not a player
-// 'era1', 'era2': a thing from that era of the game (owner, 2026-12-26); not a player either
-const KINDS = ['member', 'guest', 'extra', 'hero', 'era1', 'era2'];
-export const noPlayer = (kind) => ['extra', 'hero', 'era1', 'era2'].includes(kind);
+// 'era1', 'era2': a thing from that era of the game; 'fire': from this game itself (owner,
+// 2026-12-26); not players either
+const KINDS = ['member', 'guest', 'extra', 'hero', 'era1', 'era2', 'fire'];
+export const noPlayer = (kind) => ['extra', 'hero', 'era1', 'era2', 'fire'].includes(kind);
 const RANKS = ['R1', 'R2', 'R3', 'R4', 'R5'];
 // The largest upload (a data: URL's picture) and what's kept after re-saving
 export const MAX_UPLOAD = 3_000_000;

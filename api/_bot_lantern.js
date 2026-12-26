@@ -2334,11 +2334,13 @@ function albumText(p, stickers, embed) {
         ? say('bot_lantern.album_heroes')
         : eraOfGroup(tag)
           ? say('bot_lantern.album_era', { n: eraOfGroup(tag) })
-          : tag === 'extras'
-            ? say('bot_lantern.album_extras')
-            : tag === 'afar'
-              ? say('bot_lantern.album_afar')
-              : say('bot_lantern.album_guests', { tag }),
+          : tag === 'fire'
+            ? say('bot_lantern.album_fire')
+            : tag === 'extras'
+              ? say('bot_lantern.album_extras')
+              : tag === 'afar'
+                ? say('bot_lantern.album_afar')
+                : say('bot_lantern.album_guests', { tag }),
     );
     rows.push(...byRarity(stickers.filter((s) => isGuest(s) && guestGroup(s) === tag)));
   }
@@ -2634,11 +2636,13 @@ async function showAlbum(
               ? say('bot_lantern.book_heroes')
               : eraOfGroup(tag)
                 ? say('bot_lantern.book_era', { n: eraOfGroup(tag) })
-                : tag === 'extras'
-                  ? say('bot_lantern.book_extras')
-                  : tag === 'afar'
-                    ? say('bot_lantern.book_afar')
-                    : say('bot_lantern.book_guests', { tag }),
+                : tag === 'fire'
+                  ? say('bot_lantern.book_fire')
+                  : tag === 'extras'
+                    ? say('bot_lantern.book_extras')
+                    : tag === 'afar'
+                      ? say('bot_lantern.book_afar')
+                      : say('bot_lantern.book_guests', { tag }),
         subtitle: say('bot_lantern.book_subheading', {
           name,
           have,

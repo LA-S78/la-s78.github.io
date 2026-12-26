@@ -27,14 +27,14 @@
    * Odds & ends start Rare, players Common (owner, 2026-12-20: "Rare is the usual rarity"),
    * heroes Epic (owner, 2026-12-23), until the rarity is picked by hand.
    */
-  const START_RARITY = { extra: 'rare', hero: 'epic', era1: 'rare', era2: 'rare' };
+  const START_RARITY = { extra: 'rare', hero: 'epic', era1: 'rare', era2: 'rare', fire: 'rare' };
   function defaultRarity(kindSelect, raritySelect) {
     if (raritySelect.dataset.touched) return;
     raritySelect.value = START_RARITY[kindSelect.value] || 'common';
   }
   /** Not a player (Odds & ends, a hero): no player's name, ID, alliance or rank to give. */
-  const noPlayer = (kind) => ['extra', 'hero', 'era1', 'era2'].includes(kind);
-  const KINDS = ['member', 'guest', 'hero', 'era1', 'era2', 'extra'];
+  const noPlayer = (kind) => ['extra', 'hero', 'era1', 'era2', 'fire'].includes(kind);
+  const KINDS = ['member', 'guest', 'hero', 'era1', 'era2', 'fire', 'extra'];
   const WORK_SIDE = 1200; // the sticker is made at most this size, then fitted to 480 by the server
   const MAX_SEND = 3_000_000; // each picture, as the server takes it
   // A whole request (both pictures, as text): Vercel refuses anything over 4.5 MB before the
@@ -259,7 +259,7 @@
         <label class="sn-field"><span>${esc(L('name'))}</span><input type="text" id="sn-name" maxlength="40" autocomplete="off"></label>
         <label class="sn-field"><span>${esc(L('id'))}</span><input type="text" id="sn-id" maxlength="24" autocomplete="off" pattern="[a-z0-9]{2,24}"></label>
         <label class="sn-field"><span>${esc(L('kind'))}</span><select id="sn-kind" data-site-select>
-          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('hero', L('kind_hero'))}${opt('era1', L('kind_era1'))}${opt('era2', L('kind_era2'))}${opt('extra', L('kind_extra'))}</select></label>
+          ${opt('member', L('kind_member'), true)}${opt('guest', L('kind_guest'))}${opt('hero', L('kind_hero'))}${opt('era1', L('kind_era1'))}${opt('era2', L('kind_era2'))}${opt('fire', L('kind_fire'))}${opt('extra', L('kind_extra'))}</select></label>
         <label class="sn-field sn-player"><span>${esc(L('player_either'))}</span><input type="text" id="sn-player" maxlength="40" autocomplete="off"></label>
         <label class="sn-field sn-player"><span>${esc(L('rank'))}</span><select id="sn-rank" data-site-select>${RANKS.map((r) => opt(r, r, r === 'R3')).join('')}</select></label>
         <label class="sn-field sn-guest"><span>${esc(L('alliance'))}</span><input type="text" id="sn-alliance" maxlength="8" autocomplete="off"></label>
@@ -624,7 +624,7 @@
       $('sn-kind').value =
         guest === 'heroes'
           ? 'hero'
-          : /^era[12]$/.test(guest || '')
+          : /^(era[12]|fire)$/.test(guest || '')
             ? guest
             : guest === 'extras'
               ? 'extra'

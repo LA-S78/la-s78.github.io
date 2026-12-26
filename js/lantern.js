@@ -481,25 +481,30 @@ function drawAlbum() {
       const extras = tag === 'extras';
       const heroes = tag === 'heroes';
       const era = /^era\d$/.test(tag) ? tag.slice(3) : '';
+      const fire = tag === 'fire';
       const title = heroes
         ? t('heroes_title')
         : era
           ? t('era_title', { n: era })
-          : extras
-            ? t('extras_title')
-            : afar
-              ? t('guests_afar_title')
-              : t('guests_title', { tag });
+          : fire
+            ? t('fire_title')
+            : extras
+              ? t('extras_title')
+              : afar
+                ? t('guests_afar_title')
+                : t('guests_title', { tag });
       const note = heroes
         ? t('heroes_note')
         : era
           ? t('era_note', { n: era })
-          : extras
-            ? t('extras_note')
-            : afar
-              ? t('guests_afar_note')
-              : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}" aria-label="${esc(title)}">
+          : fire
+            ? t('fire_note')
+            : extras
+              ? t('extras_note')
+              : afar
+                ? t('guests_afar_note')
+                : t('guests_note', { tag, own: d.set.alliance });
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}${fire ? ' is-fire' : ''}" aria-label="${esc(title)}">
         <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
@@ -513,51 +518,72 @@ function drawAlbum() {
 }
 
 // The album's groups off the set's pages, in order after the guest alliances (as the server's)
-const GROUP_LAST = { afar: 1, heroes: 2, era1: 3, era2: 4, extras: 5 };
+const GROUP_LAST = { afar: 1, heroes: 2, era1: 3, era2: 4, fire: 5, extras: 6 };
 
 /**
- * The album's parts as a row of chips (owner, 2026-12-26: "a convenient way to show only one
- * category"): All, the set's own pages, each guest group that has stickers, Eras (with Era 1
- * and Era 2 under it once chosen) and the achievements. Only parts that exist are offered.
+ * The album's parts in one dropdown, the site's own (owner, 2026-12-26: "a convenient way to
+ * show only one category", then "easier than several buttons"): all, the set's own pages,
+ * each guest group that has stickers, the eras (both, then each) and the achievements, each
+ * with how many are held of how many. Only parts that exist are offered.
  */
 function drawCats() {
   const d = state.data;
+  const mine = d.me.stickers || {};
   const groups = [...new Set(d.stickers.filter((s) => s.guest).map((s) => s.guest))].sort(
     (a, b) => (GROUP_LAST[a] || 0) - (GROUP_LAST[b] || 0) || a.localeCompare(b),
   );
-  const eras = groups.filter((g) => /^era\d$/.test(g));
+  const isEra = (g) => /^era\d$/.test(g || '');
+  const eras = groups.filter(isEra);
   const name = (g) =>
     g === 'heroes'
       ? t('heroes_title')
       : g === 'extras'
         ? t('extras_title')
-        : g === 'afar'
-          ? t('guests_afar_title')
-          : `[${g}]`;
+        : g === 'fire'
+          ? t('fire_title')
+          : g === 'afar'
+            ? t('guests_afar_title')
+            : isEra(g)
+              ? t('era_title', { n: g.slice(3) })
+              : t('cat_guests', { tag: g });
+  const of = (list) =>
+    t('cat_count', { have: list.filter((s) => mine[s.id]).length, all: list.length });
+  const ach = d.achievements || [];
   const cats = [
-    ['', t('cat_all')],
-    ['own', `[${d.set.alliance}]`],
-    ...groups.filter((g) => !/^era\d$/.test(g) && g !== 'extras').map((g) => [g, name(g)]),
-    ...(eras.length ? [['eras', t('cat_eras')]] : []),
-    ...(groups.includes('extras') ? [['extras', name('extras')]] : []),
-    ...((d.achievements || []).length ? [['achieve', t('achieve_title')]] : []),
+    ['', t('cat_all'), of(d.stickers)],
+    ['own', t('cat_own', { tag: d.set.alliance }), of(d.stickers.filter((s) => !s.guest))],
+    ...groups.flatMap((g) => [
+      // Both eras, just before the first of them (when there are two to tell apart)
+      ...(g === eras[0] && eras.length > 1
+        ? [['eras', t('cat_eras'), of(d.stickers.filter((s) => isEra(s.guest)))]]
+        : []),
+      [g, name(g), of(d.stickers.filter((s) => s.guest === g))],
+    ]),
+    ...(ach.length
+      ? [
+          [
+            'achieve',
+            t('achieve_title'),
+            t('cat_count', { have: ach.filter((a) => a.owned).length, all: ach.length }),
+          ],
+        ]
+      : []),
   ];
   // A part that's gone (or was never there) falls back to the whole album
-  const known = [...cats.map((c) => c[0]), ...eras];
-  if (!known.includes(state.cat)) state.cat = '';
-  const inEras = state.cat === 'eras' || eras.includes(state.cat);
-  const chip = (id, label, on) =>
-    `<button type="button" class="ln-cat" data-cat="${esc(id)}" aria-pressed="${on ? 'true' : 'false'}">${esc(label)}</button>`;
-  $('ln-cats').innerHTML = cats
-    .map(([id, label]) => chip(id, label, id === 'eras' ? inEras : state.cat === id))
+  if (!cats.some((c) => c[0] === state.cat)) state.cat = '';
+  const sel = $('ln-cat');
+  const html = cats
+    .map(
+      ([id, label, hint]) =>
+        `<option value="${esc(id)}" data-hint="${esc(hint)}">${esc(label)}</option>`,
+    )
     .join('');
-  const sub = $('ln-cats-sub');
-  sub.hidden = !inEras || eras.length < 2;
-  sub.innerHTML = sub.hidden
-    ? ''
-    : [['eras', t('cat_eras_all')], ...eras.map((g) => [g, t('era_title', { n: g.slice(3) })])]
-        .map(([id, label]) => chip(id, label, state.cat === id))
-        .join('');
+  // Redrawn only when something in it changed (it may be open)
+  if (sel.dataset.drawn !== html) {
+    sel.innerHTML = html;
+    sel.dataset.drawn = html;
+  }
+  if (sel.value !== state.cat) sel.value = state.cat;
 }
 
 /**
@@ -2295,11 +2321,13 @@ function inspect(id, { fresh = false } = {}) {
             ? t('heroes_title')
             : /^era\d$/.test(s.guest)
               ? t('era_title', { n: s.guest.slice(3) })
-              : s.guest === 'extras'
-                ? t('extras_title')
-                : s.guest === 'afar'
-                  ? t('guest_afar')
-                  : t('guest_of', { tag: s.guest }),
+              : s.guest === 'fire'
+                ? t('fire_title')
+                : s.guest === 'extras'
+                  ? t('extras_title')
+                  : s.guest === 'afar'
+                    ? t('guest_afar')
+                    : t('guest_of', { tag: s.guest }),
         ]
       : []),
     ...(s.rank ? [s.rank === 'R5' ? t('rank_r5') : s.rank] : []), // (Odds & ends have none)
@@ -3885,15 +3913,10 @@ function start() {
     state.owned = !state.owned;
     if (state.data) drawAlbum();
   });
-  for (const id of ['ln-cats', 'ln-cats-sub'])
-    $(id).addEventListener('click', (e) => {
-      const b = e.target.closest('.ln-cat');
-      if (!b) return;
-      state.cat = b.dataset.cat;
-      if (state.data) drawAlbum();
-      // The row is redrawn: keep the keyboard's place on the chip pressed
-      document.querySelector(`.ln-cat[data-cat="${state.cat}"][aria-pressed="true"]`)?.focus();
-    });
+  $('ln-cat').addEventListener('change', (e) => {
+    state.cat = e.target.value;
+    if (state.data) drawAlbum();
+  });
   $('ln-achieve').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-ach-shiny');
     if (btn && !btn.disabled) buyAchShiny(btn);
