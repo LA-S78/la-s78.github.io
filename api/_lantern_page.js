@@ -23,6 +23,7 @@
 //   POST { action: 'lantern-shield' }    🛡️ against a gale (api/_lantern_events.js)
 //   POST { action: 'lantern-search', spot }   a barrel searched for the oil thief (0–4)
 //   POST { action: 'lantern-chip' }      🪙 coins chipped in for the supply caravan
+//   POST { action: 'lantern-skip' }      👋 a press to send the rescue caravan away
 //   POST { action: 'lantern-dry' }       🪵 the damp wood dried by hand
 //   POST { action: 'lantern-kindling' }  🔥 dry kindling bought for the damp wood
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
@@ -62,6 +63,7 @@ import {
   kindling,
   search,
   shield,
+  skipCaravan,
   stewardEvent,
   testEvent,
 } from './_lantern_events.js';
@@ -529,6 +531,7 @@ export async function lanternPage(req, res, { session, steward }) {
       'lantern-shield': () => shield({ uid, name, avatar, tab }),
       'lantern-search': () => search({ uid, name, avatar, tab, spot: req.body?.spot }),
       'lantern-chip': () => chipIn({ uid, name, avatar, tab }),
+      'lantern-skip': () => skipCaravan({ uid, name }),
       'lantern-dry': () => dry({ uid, name, avatar, tab }),
       'lantern-kindling': () => kindling({ uid, name, avatar, tab }),
     };
@@ -542,6 +545,8 @@ export async function lanternPage(req, res, { session, steward }) {
         'chipped',
         'bought',
         'dried',
+        'skipped',
+        'sent',
       ].includes(out?.result);
       if (helped) {
         await count('event');

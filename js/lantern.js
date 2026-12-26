@@ -825,7 +825,12 @@ function drawShop() {
 
 /** An event's heading: "A gale is blowing!" and so on. */
 const eventTitle = (ev) =>
-  t({ caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] || 'thief_title');
+  t(
+    ev.rescue
+      ? 'rescue_title'
+      : { caravan: 'caravan_title', damp: 'damp_title', gale: 'gale_title' }[ev.kind] ||
+          'thief_title',
+  );
 
 /**
  * The event (a gale, an oil thief, a caravan or damp wood) while it runs: what to do. Once it
@@ -848,16 +853,33 @@ function drawEvent() {
   if (ev.kind === 'caravan') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = [
-      t('caravan_text', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
+      ev.rescue
+        ? t('rescue_text', {
+            oil: ev.oil,
+            level: ev.level,
+            have: ev.have,
+            need: ev.need,
+            when: until,
+          })
+        : t('caravan_text2', { oil: ev.oil, have: ev.have, need: ev.need, when: until }),
       ev.mine ? t('caravan_mine', { n: ev.mine }) : '',
     ]
       .filter(Boolean)
       .join(' ');
-    acts.innerHTML = btn(
-      'chip',
-      'btn-primary',
-      `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
-    );
+    acts.innerHTML =
+      btn(
+        'chip',
+        'btn-primary',
+        `${icon('pouch', 81, 96)} ${esc(t('caravan_btn', { n: ev.chip }))} (${ev.have}/${ev.need})`,
+      ) +
+      // The rescue caravan: sent away by enough players (each once)
+      (ev.rescue && !ev.mySkip
+        ? btn(
+            'skip',
+            'btn-secondary',
+            `👋 ${esc(t('rescue_skip_btn'))} (${ev.skip}/${ev.skipNeed})`,
+          )
+        : '');
   } else if (ev.kind === 'damp') {
     $('ln-event-title').textContent = eventTitle(ev);
     $('ln-event-text').textContent = ev.mine
@@ -901,9 +923,13 @@ function eventOutcome(ev) {
   const solved = ev.result === 'solved';
   const line =
     ev.kind === 'caravan'
-      ? solved
-        ? t('caravan_bought', { oil: ev.oil, names })
-        : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
+      ? ev.rescue
+        ? solved
+          ? t('rescue_bought', { level: ev.level, names, next: ev.next })
+          : t(ev.skipped ? 'rescue_sent' : 'rescue_left')
+        : solved
+          ? t('caravan_bought', { oil: ev.oil, names })
+          : t(ev.names.length ? 'caravan_left_xp' : 'caravan_left_none')
       : ev.kind === 'damp'
         ? ev.kindling
           ? t('damp_kindled', { name: ev.kindling })
@@ -1017,7 +1043,9 @@ async function helpEvent(btn) {
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (['calmed', 'caught', 'dried', 'bought'].includes(r.result)) flare();
-    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried'].includes(r.result);
+    const good = ['shielded', 'calmed', 'caught', 'chipped', 'bought', 'dried', 'skipped'].includes(
+      r.result,
+    );
     if (r.gift?.mine) state.toldGift = state.data.beacon.event?.at;
     if (!state.data.beacon.event?.on) toldEnd(state.data.beacon.event?.at);
     // (as the outcome itself when this press ended it: it takes the outcome's place, not a

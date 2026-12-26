@@ -206,9 +206,10 @@ export function giftLine(gift) {
 export function eventNotice(kind, out, { spot } = {}) {
   const r = out?.result || 'none';
   if (r === 'none') return [say('bot_lantern.event_over')];
+  if (r === 'poor' && kind === 'chip') return [say('bot_lantern.chip_poor')];
   if (r === 'poor') return [say('bot_lantern.event_poor', { cost: out.cost, coins: out.coins })];
   if (r === 'already') {
-    const who = { shield: 'gale', dry: 'damp', search: 'thief' }[kind] || 'gale';
+    const who = { shield: 'gale', dry: 'damp', search: 'thief', skip: 'rescue' }[kind] || 'gale';
     return [say(`bot_lantern.${who}_already`)];
   }
   if (r === 'searched') return [say('bot_lantern.thief_searched')];
@@ -223,6 +224,7 @@ export function eventNotice(kind, out, { spot } = {}) {
     cost: out.cost,
     fuel: out.fuel,
     level: out.level,
+    next: out.next,
   };
   const key =
     {
@@ -230,7 +232,15 @@ export function eventNotice(kind, out, { spot } = {}) {
       search: 'n_thief_caught',
       dry: r === 'dried' ? 'n_dried' : 'n_dry',
       kindling: 'n_kindling',
-      chip: r === 'bought' ? (out.relit ? 'n_caravan_relit' : 'n_caravan_bought') : 'n_chip',
+      chip:
+        r !== 'bought'
+          ? 'n_chip'
+          : out.rescue
+            ? 'n_rescue_bought'
+            : out.relit
+              ? 'n_caravan_relit2'
+              : 'n_caravan_bought',
+      skip: r === 'sent' ? 'n_rescue_sent' : 'n_rescue_skip',
     }[kind] || 'n_gale_shield';
   return [
     say(`bot_lantern.${key}`, v),

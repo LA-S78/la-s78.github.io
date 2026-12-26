@@ -427,7 +427,6 @@ bot_lantern:
   thief_already: "🛢️ Du hast bereits ein Fass durchsucht: andere müssen den Dieb finden."
   thief_searched: "🛢️ Jemand hat dieses Fass bereits durchsucht. Versuche ein anderes."
   event_over: 'Das ist vorbei: hier gibt es nichts mehr zu tun.'
-  caravan_on: "🐪 **Eine Versorgungskarawane!** Sie verkauft ein Fass Öl (+{oil}%) für 🪙 {need}, gemeinschaftlich bezahlt ({have}/{need} bisher). Ein kaltes Leuchtfeuer wird damit dort wieder entzündet, wo es stehen blieb, und behält sein Level. Sie geht {when}; falls bis dahin nicht bezahlt wurde, erhalten alle ihre Münzen zurück."
   caravan_btn: Zahle {n} ein ({have}/{need})
   caravan_bought: "🐪 Das Fass der Karawane wurde eingesetzt (+{oil}%), bezahlt von {names}."
   caravan_left_xp: "🐪 Die Karawane ist unbezahlt weitergezogen: die Münzen gingen zurück, ebenso die XP für das Einzahlen."
@@ -767,7 +766,6 @@ bot_lantern:
   n_kindling: "🔥 Trockenes Anzündholz gekauft (🪙 {cost}): das Holz ist trocken! · +{xp} XP · 🪙 {total} übrig"
   n_chip: "🪙 Du zahlst {n} ein ({have}/{need}) · +{xp} XP · 🪙 {total} übrig"
   n_caravan_bought: "🐪 Du zahlst {n} ein: das Fass ist bezahlt, Öl auf {fuel}%! · +{xp} XP · 🪙 {total} übrig"
-  n_caravan_relit: "🐪 Du zahlst {n} ein: das Leuchtfeuer ist wieder entzündet auf {fuel}%, Level {level}! · +{xp} XP · 🪙 {total} übrig"
   n_gift_new: "🎁 Du hast einen Sticker gefunden: **{sticker}** ({rarity}), neu in deinem Album! +{xp} XP"
   n_gift_dupe: "🎁 Du hast einen Sticker gefunden: **{sticker}** ({rarity}), ein Duplikat! +{xp} XP"
   event_gift: "🎁 {name} hat einen Sticker gefunden: **{sticker}** ({rarity})."

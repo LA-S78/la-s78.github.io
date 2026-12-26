@@ -47,7 +47,6 @@ import {
 import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
 import { LOOKS, LOOK_KINDS, chooseLook, lookList, wornPicture } from './_lantern_looks.js';
 import {
-  CARAVAN_CHIP,
   KINDLING_COST,
   THIEF_DRAIN,
   chipIn,
@@ -59,6 +58,7 @@ import {
   search,
   settleEvents,
   shield,
+  skipCaravan,
   WINNERS,
 } from './_lantern_events.js';
 import { store } from './_map_session.js';
@@ -383,8 +383,26 @@ function eventLine(ev) {
 /** An event's text: running (what to do, until when) or how it ended. */
 function eventText(ev) {
   if (ev.kind === 'caravan') {
+    const names = ev.names.map(plain).join(', ');
+    if (ev.rescue) {
+      if (ev.on) {
+        return say('bot_lantern.rescue_on', {
+          oil: ev.oil,
+          level: ev.level,
+          have: ev.have,
+          need: ev.need,
+          skip: ev.skip,
+          skipNeed: ev.skipNeed,
+          when: ts(ev.until),
+        });
+      }
+      if (ev.result === 'solved') {
+        return say('bot_lantern.rescue_bought', { level: ev.level, names, next: ev.next });
+      }
+      return say(ev.skipped ? 'bot_lantern.rescue_sent' : 'bot_lantern.rescue_left');
+    }
     if (ev.on) {
-      return say('bot_lantern.caravan_on', {
+      return say('bot_lantern.caravan_on2', {
         oil: ev.oil,
         have: ev.have,
         need: ev.need,
@@ -392,7 +410,7 @@ function eventText(ev) {
       });
     }
     return ev.result === 'solved'
-      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names: ev.names.map(plain).join(', ') })
+      ? say('bot_lantern.caravan_bought', { oil: ev.oil, names })
       : say(ev.names.length ? 'bot_lantern.caravan_left_xp' : 'bot_lantern.caravan_left_none');
   }
   if (ev.kind === 'damp') {
@@ -438,8 +456,20 @@ function eventRow(ev) {
           style: 1,
           custom_id: 'lantern:chip',
           emoji: { name: '🪙' },
-          label: say('bot_lantern.caravan_btn', { n: CARAVAN_CHIP, have: ev.have, need: ev.need }),
+          label: say('bot_lantern.caravan_btn', { n: ev.chip, have: ev.have, need: ev.need }),
         },
+        // The rescue caravan: sent away by enough players (its price then starts again)
+        ...(ev.rescue
+          ? [
+              {
+                type: 2,
+                style: 2,
+                custom_id: 'lantern:skip',
+                emoji: { name: '👋' },
+                label: say('bot_lantern.rescue_skip_btn', { have: ev.skip, need: ev.skipNeed }),
+              },
+            ]
+          : []),
       ],
     };
   }
@@ -1042,11 +1072,22 @@ async function doStoke(ctx, { uid, name, site }) {
 }
 
 /**
- * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in): a private
+ * Help with the running event (🛡️ shield, 🛢️ search, 🪵 dry, 🔥 kindling, 🪙 chip in, 👋 send the
+ * rescue caravan away): a private
  * answer (api/_lantern_notice.js), and the message redrawn when it counted.
  */
-const HELP = { shield, search, dry, kindling, chip: chipIn };
-const HELPED = ['shielded', 'calmed', 'caught', 'miss', 'chipped', 'bought', 'dried'];
+const HELP = { shield, search, dry, kindling, chip: chipIn, skip: skipCaravan };
+const HELPED = [
+  'shielded',
+  'calmed',
+  'caught',
+  'miss',
+  'chipped',
+  'bought',
+  'dried',
+  'skipped',
+  'sent',
+];
 async function doHelp(ctx, kind, { uid, name, site, spot }) {
   const out = await HELP[kind]({ uid, name, spot, avatar: avatarUrl(ctx.interaction) });
   if (HELPED.includes(out?.result)) {

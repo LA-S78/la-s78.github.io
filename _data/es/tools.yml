@@ -2492,7 +2492,6 @@ lantern:
   thief_caught: "{name} atrapó al ladrón de aceite: {n}% del aceite regresó."
   thief_escaped: El ladrón de aceite escapó con su botín.
   caravan_title: "¡Una caravana de suministros!"
-  caravan_text: Vende un barril de aceite (+{oil}%) por {need} monedas, pagado entre todos ({have}/{need} hasta ahora). Una baliza fría se reenciende con él donde se quedó, manteniendo su nivel. Se va {when}; si no se paga para entonces, las monedas de todos regresan.
   caravan_mine: Has contribuido con {n}.
   feed_stoke: "{name} avivó"
   feed_relight: "{name} reencendió el fuego"

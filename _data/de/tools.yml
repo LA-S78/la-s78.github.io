@@ -2492,7 +2492,6 @@ lantern:
   thief_caught: "{name} hat den Öldieb gefasst: {n}% des Öls kamen zurück."
   thief_escaped: Der Öldieb ist mit dem Öl entkommen.
   caravan_title: Eine Versorgungskarawane!
-  caravan_text: Sie verkauft ein Fass Öl (+{oil}%) für {need} Münzen, gemeinsam bezahlt ({have}/{need} bisher). Ein kaltes Leuchtfeuer wird damit neu entzündet, wo es stehen blieb, und das Level bleibt erhalten. Sie geht {when}; falls bis dahin nicht bezahlt wurde, erhalten alle ihre Münzen zurück.
   caravan_mine: Du hast {n} beigesteuert.
   feed_stoke: "{name} hat nachgelegt"
   feed_relight: "{name} hat das Feuer neu entzündet"

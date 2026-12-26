@@ -257,6 +257,22 @@ export function bestLevel(b, now) {
   return Math.max(Number(b.best) || 0, reached);
 }
 
+/** The lowest level a lost fire's rescue caravan comes for (api/_lantern_events.js). */
+export const RESCUE_MIN_LEVEL = 2;
+/**
+ * A cold fire that a rescue caravan is still owed for (pure; api/_lantern_events.js): { fell:
+ * { kept, went } } (how long it had been lit, when it went out), or {} when it never reached
+ * level RESCUE_MIN_LEVEL or its caravan came already (`offered`). Spread into the beacon by a plain
+ * relight, so the caravan still comes at the next 5-minute check.
+ */
+export function lostFire(b) {
+  const went = whenCold(b);
+  if (!went || !b.litSince) return {};
+  if (b.offered && Math.abs(b.offered - went) < 1000) return {};
+  const kept = Math.max(0, went - b.litSince);
+  return levelFor(kept) >= RESCUE_MIN_LEVEL ? { fell: { kept, went } } : {};
+}
+
 /** roaring (90%+), steady (40%+), smoldering, or cold. */
 export function beaconState(fuel) {
   if (fuel <= 0) return 'cold';
@@ -353,6 +369,8 @@ export function applyStoke(
       drop,
       // The Oil Reserve burns from now on at the Hearth's level
       reserve: hearth.reserve || 0,
+      // A relight of a fire worth a rescue caravan: it still comes (api/_lantern_events.js)
+      ...(relit ? lostFire(b) : {}),
       // A relight under an event: its drain follows the new fire (api/_lantern_events.js)
       ...(relit && b.event
         ? { event: relitEvent(b.event, { level, reserve: hearth.reserve || 0 }, now) }

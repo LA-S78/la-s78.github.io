@@ -2492,7 +2492,6 @@ lantern:
   thief_caught: "{name} yağ hırsızını yakaladı: yağın %{n} kadarı geri geldi."
   thief_escaped: Yağ hırsızı yağıyla birlikte kaçtı.
   caravan_title: Bir ikmal kervanı!
-  caravan_text: "{need} coin karşılığında bir fıçı yağ (+{oil}%) satıyor, birlikte ödeniyor ({have}/{need} şu ana kadar). Soğuk bir fener bununla seviyesi korunarak kaldığı yerden tekrar yakılır. {when} gidiyor; eğer o zamana kadar ödenmezse, herkesin coinleri geri gelir."
   caravan_mine: "{n} kadar katkıda bulundunuz."
   feed_stoke: "{name} körükledi"
   feed_relight: "{name} ateşi yeniden yaktı"

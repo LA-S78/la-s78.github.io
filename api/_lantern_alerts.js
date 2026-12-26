@@ -197,7 +197,7 @@ export async function alertEvent(prefix, ev, { env = process.env, now = Date.now
     env,
     now,
     ttl: Math.floor((ev.until - now) / 1000),
-    vars: { event: ev.kind },
+    vars: { event: ev.rescue ? 'rescue' : ev.kind },
   });
 }
 
