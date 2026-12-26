@@ -621,7 +621,12 @@ const SPOTS = [
   [0.29, 0.92],
 ];
 // Each picture's height, of the first eight's tallest at 300 (_scripts/lantern_villagers.py)
-const VILLAGER_H = [280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193];
+// (17 to 20 are the animals: St Bernard, sheepdog, fox, cat)
+const VILLAGER_H = [
+  280, 256, 257, 190, 302, 280, 270, 274, 293, 282, 269, 275, 276, 284, 266, 193, 190, 165, 141,
+  106,
+];
+const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat'];
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 /**
@@ -1268,15 +1273,23 @@ function drawChars() {
       ? `<img src="/images/lantern/villagers/${fig}.webp" alt="" loading="lazy" decoding="async" />`
       : '<span class="ln-char-any" aria-hidden="true">?</span>'
   }</span><span class="ln-pick-text"><strong>${esc(t(worn ? 'char_yours' : 'char_auto_on'))}</strong><span>${esc(t('char_change'))}</span></span>`;
+  const people = Math.min(v.people || v.count, v.count);
   const tile = (n) =>
-    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(n ? t('char_n', { n }) : t('char_auto'))}">${
+    `<li><button type="button" class="ln-char${n === worn ? ' is-worn' : ''}" data-villager="${n}" aria-pressed="${n === worn}"${state.busy ? ' disabled' : ''} aria-label="${esc(!n ? t('char_auto') : n > people ? t(`char_${ANIMALS[n - people - 1]}`) : t('char_n', { n }))}">${
       n
         ? `<img src="/images/lantern/villagers/face-${n}.webp" alt="" width="96" height="96" loading="lazy" decoding="async" />`
         : `<span class="ln-char-any" aria-hidden="true">?</span><span class="ln-char-auto">${esc(t('char_auto'))}</span>`
     }</button></li>`;
-  $('ln-char-grid').innerHTML = [0, ...Array.from({ length: v.count }, (_, i) => i + 1)]
-    .map(tile)
-    .join('');
+  // The townsfolk, then the animals under a heading of their own (owner, 2026-12-26)
+  const all = Array.from({ length: Math.min(v.count, VILLAGER_H.length) }, (_, i) => i + 1);
+  $('ln-char-grid').innerHTML =
+    [0, ...all.filter((n) => n <= people)].map(tile).join('') +
+    (all.length > people
+      ? `<li class="ln-char-head">${esc(t('char_animals'))}</li>${all
+          .filter((n) => n > people)
+          .map(tile)
+          .join('')}`
+      : '');
 }
 async function useVillager(btn) {
   const out = await shopAction({

@@ -2619,7 +2619,6 @@ lantern:
   flames_title: Couleurs de flammes
   flames_note: 'Alimentez dans votre propre couleur : le phare brûle dans celle-ci, ici et sur l''image du jeu dans Discord, jusqu''à ce que quelqu''un alimente à nouveau. Les couleurs achetées sont à vous pour de bon.'
   char_title: Votre personnage
-  char_note: Qui se tient au feu pour vous après que vous ayez alimenté ou réclamé un autocollant, dans les scènes de Noël et du Nouvel An. Libre de changer.
   char_yours: Votre personnage
   char_auto_on: Choisi pour vous
   char_change: Appuyez pour choisir

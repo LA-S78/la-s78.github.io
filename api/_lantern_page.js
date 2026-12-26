@@ -99,6 +99,7 @@ import {
   saveTheme,
   THEME_MODES,
   VILLAGERS,
+  TOWNSFOLK,
   chooseVillager,
 } from './_lantern.js';
 import { LANTERN_SET } from './_lantern_stickers.js';
@@ -319,7 +320,7 @@ async function view(
     achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
     flames: flamesView(me),
     // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
-    villager: { worn: me.villager || 0, count: VILLAGERS },
+    villager: { worn: me.villager || 0, count: VILLAGERS, people: TOWNSFOLK },
     // Frames and album covers (api/_lantern_looks.js): each kind's list and the one worn
     looks: Object.fromEntries(LOOK_KINDS.map((k) => [k, lookList(me, k)])),
     // Coins' uses (steps S3, S4a): the Hearth, the Ember Market and rerolls
