@@ -627,6 +627,13 @@ const VILLAGER_H = [
   106,
 ];
 const ANIMALS = ['stbernard', 'sheepdog', 'fox', 'cat'];
+// The two outer places (OUTER) are behind the scene's front objects (its crates, sacks and
+// gifts): a grown figure shows from the waist up there, but a short one (a child, an animal)
+// was mostly hidden, the cat all but its ears (found 2026-12-26). So a short figure takes one
+// of the four open places while there is one, changing places with a grown figure if it must.
+const SHORT_H = 200;
+const OUTER = [2, 3];
+const isShort = (fig) => VILLAGER_H[fig - 1] <= SHORT_H;
 const CROWD_MS = 15 * 60 * 1000;
 const crowdSpots = new Map(); // name → spot
 /**
@@ -685,10 +692,36 @@ function drawCrowd() {
   const here = (b.crowd || []).filter((c) => now - c.at < CROWD_MS && VILLAGER_H[c.fig - 1]);
   for (const name of [...crowdSpots.keys()])
     if (!here.some((c) => c.name === name)) crowdSpots.delete(name);
+  // (their own: the one they chose shows at once; the live news doesn't say whose: by name)
+  const figOf = (c) =>
+    ((c.mine || c.name === state.data.me?.name) && state.data.villager?.worn) || c.fig;
   for (const c of here) {
     if (crowdSpots.has(c.name)) continue;
     const free = SPOTS.findIndex((_, i) => ![...crowdSpots.values()].includes(i));
     if (free >= 0) crowdSpots.set(c.name, free);
+  }
+  // A short figure in an outer place: to a free open one, else places changed with a grown
+  // figure on open floor (the one on its own side first, so nobody crosses the fire)
+  for (const c of here) {
+    const at = crowdSpots.get(c.name);
+    if (!OUTER.includes(at) || !isShort(figOf(c))) continue;
+    const taken = new Map([...crowdSpots].map(([name, i]) => [i, name]));
+    const open = SPOTS.map((_, i) => i)
+      .filter((i) => !OUTER.includes(i))
+      .sort(
+        (p, q) =>
+          (SPOTS[q][0] < 0.5 === SPOTS[at][0] < 0.5) - (SPOTS[p][0] < 0.5 === SPOTS[at][0] < 0.5),
+      );
+    const empty = open.find((i) => !taken.has(i));
+    const grown = open.find((i) => {
+      const other = here.find((o) => o.name === taken.get(i));
+      return other && !isShort(figOf(other));
+    });
+    if (empty !== undefined) crowdSpots.set(c.name, empty);
+    else if (grown !== undefined) {
+      crowdSpots.set(taken.get(grown), at);
+      crowdSpots.set(c.name, grown);
+    }
   }
   const want = new Map(here.filter((c) => crowdSpots.has(c.name)).map((c) => [c.name, c]));
   for (const el of [...box.children]) if (!want.has(el.dataset.name)) el.remove();
@@ -696,15 +729,17 @@ function drawCrowd() {
     // (the live news doesn't say whose: by name then)
     const mine = c.mine || name === state.data.me?.name;
     // Their own: the one they chose shows at once (the others see it from their next stoke)
-    const fig = (mine && state.data.villager?.worn) || c.fig;
+    const fig = figOf(c);
+    const spot = crowdSpots.get(name);
     const was = [...box.children].find((el) => el.dataset.name === name);
-    if (was && Number(was.dataset.fig) === fig) continue;
+    if (was && Number(was.dataset.fig) === fig && Number(was.dataset.spot) === spot) continue;
     was?.remove();
-    const [x, y] = SPOTS[crowdSpots.get(name)];
+    const [x, y] = SPOTS[spot];
     const el = document.createElement('div');
     el.className = `ln-villager${mine ? ' is-mine' : ''}`;
     el.dataset.name = name;
     el.dataset.fig = String(fig);
+    el.dataset.spot = String(spot);
     el.dataset.side = x < 0.5 ? 'l' : 'r';
     el.style.left = `${x * 100}%`;
     el.style.bottom = `${(1 - y) * 100}%`;
