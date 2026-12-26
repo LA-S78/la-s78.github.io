@@ -27,7 +27,8 @@
    * Odds & ends start Rare, players Common (owner, 2026-12-20: "Rare is the usual rarity"),
    * heroes Epic (owner, 2026-12-23), until the rarity is picked by hand.
    */
-  const START_RARITY = { extra: 'rare', hero: 'epic', era1: 'rare', era2: 'rare', fire: 'rare' };
+  // (the eras Rare, the fire game's own Epic: owner, 2026-12-26)
+  const START_RARITY = { extra: 'rare', hero: 'epic', era1: 'rare', era2: 'rare', fire: 'epic' };
   function defaultRarity(kindSelect, raritySelect) {
     if (raritySelect.dataset.touched) return;
     raritySelect.value = START_RARITY[kindSelect.value] || 'common';

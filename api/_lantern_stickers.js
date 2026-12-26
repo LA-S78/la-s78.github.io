@@ -291,4 +291,14 @@ export const STICKERS = [
   { id: 'poppy', name: 'Poppy', player: '☆POPPY☆', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
   { id: 'knuckles', name: 'Knuckles', player: 'Knuckles~50', alliance: '7TH', server: 80, rank: 'R3', rarity: 'common', image: true, tool: true },
   { id: 'thod', name: 'Thød', player: 'Thød', alliance: '7TH', server: 80, rank: 'R5', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-26 from Steward Tools' New stickers
+  { id: 'blizzardpuppy', name: 'Blizzard Puppy', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardlizard', name: 'Blizzard Lizard', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardvulture', name: 'Blizzard Vulture', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardbear', name: 'Blizzard Bear', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardmammoth', name: 'Blizzard Mammoth', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'blizzardyeti', name: 'Blizzard Yeti', era: 2, rarity: 'rare', image: true, tool: true },
+  { id: 'rascalthebanditraccoon', name: 'Rascal the Bandit Raccoon', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'charlesandcadethecaravan', name: 'Charles and Cade the Caravan Camel', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'delula', name: 'Delula', player: 'Delula333', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
 ];

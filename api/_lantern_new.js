@@ -103,7 +103,15 @@ export function checkMeta(body, { hasPid = false } = {}) {
     return { error: 'taken' };
   // (a hero is its in-game tier's rarity by name, js/lantern-heroes.js, else Epic, unless
   // chosen otherwise: owner, 2026-12-23 and 2026-12-24)
-  const startRarity = kind === 'hero' ? matchHero(name)?.rarity || 'epic' : 'common';
+  // (the eras start Rare and the fire game's own Epic: owner, 2026-12-26)
+  const startRarity =
+    kind === 'hero'
+      ? matchHero(name)?.rarity || 'epic'
+      : kind === 'fire'
+        ? 'epic'
+        : kind === 'era1' || kind === 'era2'
+          ? 'rare'
+          : 'common';
   const meta = {
     id,
     name,
