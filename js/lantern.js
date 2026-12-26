@@ -1337,9 +1337,11 @@ function drawFlames() {
             need: f.unlock,
             have: Math.min(f.have, f.unlock),
           })
-        : id
-          ? ''
-          : t('flame_gold_note'),
+        : f.steward
+          ? t('flame_steward_note')
+          : id
+            ? ''
+            : t('flame_gold_note'),
     `<span class="ln-pick-acts">${acts.join('')}</span>`,
   );
 }

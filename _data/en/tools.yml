@@ -2752,6 +2752,7 @@ lantern:
   ember_match_now_on: "Your ember style will take your flame's colours, from your next stoke."
   ember_match_now_off: "Your ember style will keep its own colours, from your next stoke."
   flames_title: "Flame colours"
+  flame_steward_note: "Stewards only for now: still in the making."
   flames_note: "Stoke in your own colour: the beacon burns in it, here and in the game's picture in Discord, until someone stokes again. Bought colours are yours for good."
   char_title: "Your character"
   char_note2: "Who stands at the fire for you after you stoke or claim a sticker. Free to change."

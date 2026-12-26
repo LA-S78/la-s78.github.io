@@ -711,6 +711,10 @@ outcome is posted the same way when it ends; the game's message shows only runni
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, from the page's Test panel.
 
+**A flame colour for Stewards only.** In `api/_lantern_flames.js`, add `steward: true` to a
+colour's entry in `FLAMES` to offer it to Stewards alone (page and Discord); everyone still
+sees it on the fire when a Steward stokes in it. Take the mark off to release it to all.
+
 **Era and Fire game stickers, and the album's filters.** In the Sticker editor, choose
 **Era 1**, **Era 2** or **Fire game** under Kind for something that is not a player or a hero
 (from that era of Last Asylum, or from this game itself); it goes on that album page. On the

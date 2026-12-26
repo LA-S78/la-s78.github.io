@@ -197,8 +197,8 @@ import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
-function flamesView(me) {
-  const { list, worn, dark, look } = flameList(me);
+function flamesView(me, steward = false) {
+  const { list, worn, dark, look } = flameList(me, { steward });
   return {
     worn,
     // Black burns over the colour worn (a switch); `look` is what the two make
@@ -330,7 +330,7 @@ async function view(
     // The achievements (api/_lantern_titles.js achievementList): one for each level title, held
     // from its level, and the earned titles' (with how far along), named in the player's language
     achievements: achievementList(me).map((a) => ({ ...a, name: say(titleKey(a.id)) })),
-    flames: flamesView(me),
+    flames: flamesView(me, steward),
     // Ember styles (api/_lantern_embers.js): each with its price, the one worn, the switch
     embers: emberList(me),
     // The one of the townsfolk who stands for them at the fire (0: chosen for them), of how many
@@ -599,6 +599,7 @@ export async function lanternPage(req, res, { session, steward }) {
         uid,
         id: String(req.body?.flame || ''),
         player: await readPlayer(uid),
+        steward: Boolean(steward),
       });
       if (out.bought) await count('buy');
       return answer({ result: out });
