@@ -2492,7 +2492,6 @@ lantern:
   thief_caught: "{name} a attrapé le voleur de pétrole : {n}% de pétrole est revenu."
   thief_escaped: Le voleur de pétrole s'est enfui avec son pétrole.
   caravan_title: Une caravane de ravitaillement !
-  caravan_text: Elle vend un baril de pétrole (+{oil}%) pour {need} pièces, payé ensemble ({have}/{need} jusqu'à présent). Une balise froide est rallumée avec cela là où elle s'était arrêtée, son niveau conservé. Elle partira à {when} ; si ce n'est pas payé d'ici là, les pièces de tout le monde reviennent.
   caravan_mine: Vous avez contribué {n}.
   feed_stoke: "{name} a alimenté"
   feed_relight: "{name} a rallumé le feu"

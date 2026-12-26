@@ -427,7 +427,6 @@ bot_lantern:
   thief_already: "🛢️ Ya has registrado un barril: otros deben encontrar al ladrón."
   thief_searched: "🛢️ Alguien ya registró ese barril. Intenta con otro."
   event_over: 'Eso terminó: ya no hay nada que hacer.'
-  caravan_on: "🐪 **¡Una caravana de suministros!** Vende un barril de aceite (+{oil}%) por 🪙 {need}, pagado entre todos ({have}/{need} hasta ahora). Una baliza fría se reenciende con esto donde se quedó, manteniendo su nivel. Se marcha {when}; si no se paga para entonces, las monedas de todos serán devueltas."
   caravan_btn: Aportar {n} ({have}/{need})
   caravan_bought: "🐪 El barril de la caravana entró (+{oil}%), pagado por {names}."
   caravan_left_xp: "🐪 La caravana se fue sin pago: las monedas fueron devueltas, junto con la EXP por aportar."
@@ -767,7 +766,6 @@ bot_lantern:
   n_kindling: "🔥 Yesca seca comprada (🪙 {cost}): ¡la madera está seca! · +{xp} EXP · quedan 🪙 {total}"
   n_chip: "🪙 Aportas {n} ({have}/{need}) · +{xp} EXP · quedan 🪙 {total}"
   n_caravan_bought: "🐪 Aportas {n}: el barril está pagado, ¡aceite al {fuel}%! · +{xp} EXP · quedan 🪙 {total}"
-  n_caravan_relit: "🐪 Aportas {n}: la baliza se reenciende al {fuel}%, ¡nivel {level}! · +{xp} EXP · quedan 🪙 {total}"
   n_gift_new: "🎁 Encontraste una pegatina: **{sticker}** ({rarity}), ¡nueva en tu álbum! +{xp} EXP"
   n_gift_dupe: "🎁 Encontraste una pegatina: **{sticker}** ({rarity}), un duplicado. +{xp} EXP"
   event_gift: "🎁 {name} encontró una pegatina: **{sticker}** ({rarity})."

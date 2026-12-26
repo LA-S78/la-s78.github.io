@@ -427,7 +427,6 @@ bot_lantern:
   thief_already: "🛢️ Zaten bir fıçı aradın: başkalarının hırsızı bulması gerek."
   thief_searched: "🛢️ Birisi o fıçıyı zaten aradı. Başka bir tane dene."
   event_over: 'Bitti: artık yapılacak bir şey yok.'
-  caravan_on: "🐪 **Bir ikmal kervanı!** Bir fıçı yağ satıyor (+{oil}%) ve bedeli 🪙 {need}. Birlikte ödeniyor ({have}/{need}). Yanan sönük bir fener kaldığı yerden, seviyesi korunarak tekrar yakılır. {when} ayrılır; ödenmezse herkesin parası iade edilir."
   caravan_btn: Katkıda bulun {n} ({have}/{need})
   caravan_bought: "🐪 Kervanın fıçısı eklendi (+{oil}%), {names} tarafından ödendi."
   caravan_left_xp: "🐪 Kervan ödenmeden ayrıldı: paralar ve XP iade edildi."
@@ -767,7 +766,6 @@ bot_lantern:
   n_kindling: "🔥 Kuru çıra alındı (🪙 {cost}): odun artık kuru! · +{xp} XP · 🪙 {total} kaldı"
   n_chip: "🪙 Katkıda bulundun {n} ({have}/{need}) · +{xp} XP · 🪙 {total} kaldı"
   n_caravan_bought: "🐪 Katkıda bulundun {n}: fıçı ödendi, yağ %{fuel}! · +{xp} XP · 🪙 {total} kaldı"
-  n_caravan_relit: "🐪 Katkıda bulundun {n}: fener %{fuel} seviyesinde yakıldı, seviye {level}! · +{xp} XP · 🪙 {total} kaldı"
   n_gift_new: "🎁 Bir çıkartma buldun: **{sticker}** ({rarity}), albümünde yeni! +{xp} XP"
   n_gift_dupe: "🎁 Bir çıkartma buldun: **{sticker}** ({rarity}), kopya. +{xp} XP"
   event_gift: "🎁 {name} bir çıkartma buldu: **{sticker}** ({rarity})."

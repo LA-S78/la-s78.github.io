@@ -709,6 +709,15 @@ outcome is posted the same way when it ends; the game's message shows only runni
 Stewards can also start an event now (a gale, an oil thief, a supply caravan, damp wood) or
 end the running one, from the page's Test panel.
 
+**The rescue caravan.** When a fire of level 5 or more goes out, a rescue caravan comes at the
+next 5-minute check and stays 30 minutes. Paid together, its barrel brings the fire back at the
+level it had, even if someone relit it meanwhile. It costs 50 coins and 5 a level saved (75 at
+level 5, 200 at level 30), and half as much again each time if the fire goes out again before
+gaining a level (600 at most). If it leaves unpaid, or 4 players press **Send it away**, the
+level is lost and any coins go back. The everyday caravan can be sent away too; sending one
+away gives no reward, and the next event needn't wait. A Steward's "caravan now" at a cold
+beacon brings the rescue caravan.
+
 **The countdown** under the game's message gives the clock time of the next stoke as well as
 "in 12 minutes" (Discord doesn't always redraw the "in…" part on its own; the clock time is
 always right; it has seconds, 14:32:05). "Updated" at the bottom says when the message was

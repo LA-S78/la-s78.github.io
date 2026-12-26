@@ -427,7 +427,6 @@ bot_lantern:
   thief_already: "🛢️ Vous avez déjà fouillé un tonneau : d'autres doivent trouver le voleur."
   thief_searched: "🛢️ Quelqu'un a déjà fouillé ce tonneau. Essayez-en un autre."
   event_over: 'C''est terminé : rien à faire pour le moment.'
-  caravan_on: "🐪 **Une caravane de ravitaillement !** Elle vend un tonneau d'huile (+{oil}%) pour 🪙 {need}, payé ensemble ({have}/{need} jusqu'ici). Une balise froide est rallumée avec cela là où elle s'est arrêtée, son niveau est conservé. Elle part {when} ; si ce n'est pas payé d'ici là, les pièces sont rendues."
   caravan_btn: Contribuer {n} ({have}/{need})
   caravan_bought: "🐪 Le tonneau de la caravane a été ajouté (+{oil}%), payé par {names}."
   caravan_left_xp: "🐪 La caravane est repartie sans paiement : les pièces ont été rendues, et l'XP pour la contribution aussi."
@@ -767,7 +766,6 @@ bot_lantern:
   n_kindling: "🔥 Petit bois sec acheté (🪙 {cost}) : le bois est sec ! · +{xp} XP · 🪙 {total} restants"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
   n_caravan_bought: "🐪 Vous contribuez {n} : le tonneau est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
-  n_caravan_relit: "🐪 Vous contribuez {n} : la balise est rallumée à {fuel}%, niveau {level} ! · +{xp} XP · 🪙 {total} restants"
   n_gift_new: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), nouveau dans votre album ! +{xp} XP"
   n_gift_dupe: "🎁 Vous avez trouvé un autocollant : **{sticker}** ({rarity}), un doublon. +{xp} XP"
   event_gift: "🎁 {name} a trouvé un autocollant : **{sticker}** ({rarity})."
