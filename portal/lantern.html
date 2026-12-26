@@ -247,6 +247,17 @@ strings: [lantern]
             <ul class="ln-flames" id="ln-flames"></ul>
             <div class="ln-pick" id="ln-flame-pick"></div>
           </div>
+          <!-- Ember styles (2026-12-26): what rises from the fire on the page, and "match my flame" -->
+          <div class="ln-shop-part ln-embers-part" id="ln-embers-part" hidden>
+            <h3>{% include ui-icon.html name="sparkles" %}{{ "lantern.embers_title" | t }}</h3>
+            <p class="ln-shop-note">{{ "lantern.embers_note" | t }}</p>
+            <ul class="ln-flames" id="ln-ember-styles"></ul>
+            <div class="ln-pick" id="ln-ember-pick"></div>
+            <button type="button" class="ln-ember-match" id="ln-ember-match" role="switch" aria-checked="false">
+              <span class="ln-ember-match-knob" aria-hidden="true"></span>
+              <span class="ln-ember-match-text"><strong>{{ "lantern.ember_match" | t }}</strong><span id="ln-ember-match-note"></span></span>
+            </button>
+          </div>
           <!-- Frames and album covers (2026-12-18; as Discord's 🖼️): around the profile picture, the album's book -->
           <div class="ln-shop-part ln-looks-part" id="ln-looks-part" hidden>
             <h3>{% include ui-icon.html name="image" %}{{ "lantern.looks_title" | t }}</h3>
