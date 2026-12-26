@@ -1755,7 +1755,7 @@ async function shopView(uid, { note = '' } = {}) {
   if (titles.menu) components.push(titles.menu);
   const trader = traderPart(player, shop);
   components.push(trader.row);
-  const flames = flamesPart(player, shop.coins);
+  const flames = flamesPart(player, shop.coins, isSteward(uid));
   const looks = looksPart(player, shop.coins);
   const achShiny = achShinyPart(player, shop.coins);
   // One menu for the Shiny achievements, flames, frames and covers (a message holds five rows,
@@ -1934,8 +1934,8 @@ const flameName = (id) => say(`bot_lantern.flame_${id || 'gold'}`);
 const flameEmoji = (id) => FLAMES.find((f) => f.id === id)?.emoji || '🧡';
 
 /** The shop's flame colours: each with its price, and a menu to stoke in one or buy it. */
-function flamesPart(player, coins) {
-  const { list, worn, dark } = flameList(player);
+function flamesPart(player, coins, steward = false) {
+  const { list, worn, dark } = flameList(player, { steward });
   const lines = [
     say('bot_lantern.shop_flames_help'),
     '',
@@ -2117,7 +2117,12 @@ async function doFlame(ctx, { uid }) {
   if (kind === 'ach' && look) return doAchShiny(ctx, { uid, id: look });
   if (look !== undefined && LOOK_KINDS.includes(kind)) return doLook(ctx, { uid, kind, id: look });
   const id = value === 'gold' ? '' : value;
-  const out = await chooseFlame({ uid, id, player: await readPlayer(uid) });
+  const out = await chooseFlame({
+    uid,
+    id,
+    player: await readPlayer(uid),
+    steward: isSteward(uid),
+  });
   if (out.result === 'poor') {
     return updateShop(
       ctx,

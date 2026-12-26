@@ -194,18 +194,30 @@ export function wornFlame(p) {
 }
 
 /**
- * Every colour for a player (gold first, always theirs) and the one they wear; black apart
- * (`dark`: { owned, on, cost }), and the look the two make.
+ * A colour held back for Stewards (`steward: true` on its line in FLAMES; owner, 2026-12-26: a
+ * colour still in the making, "only … purchasable by stewards for the moment"): offered to,
+ * and bought by, Stewards only. One already bought stays its owner's whoever they are, and the
+ * fire shows it to everyone when they stoke. Releasing it to all is taking the mark off.
  */
-export function flameList(p) {
+export const mayBuyFlame = (f, p, steward) =>
+  !f?.steward || Boolean(steward) || new Set(p?.flames || []).has(f.id);
+
+/**
+ * Every colour for a player (gold first, always theirs) and the one they wear; black apart
+ * (`dark`: { owned, on, cost }), and the look the two make. `steward`: the player is one (a
+ * colour held back for Stewards is left out for anyone else who hasn't got it).
+ */
+export function flameList(p, { steward = false } = {}) {
   const owned = new Set(p?.flames || []);
   const list = [
     { id: '', owned: true, cost: 0 },
     // (a colour that is unlocked, not bought: `unlock` colours to buy, `have` bought so far)
-    ...COLOURS.map((f) => ({
+    ...COLOURS.filter((f) => mayBuyFlame(f, p, steward)).map((f) => ({
       id: f.id,
       owned: holds(f, p),
       cost: f.cost,
+      // (held back for Stewards: said on the page beside it)
+      ...(f.steward ? { steward: true } : {}),
       ...(f.unlock ? { unlock: f.unlock, have: paidColours(p) } : {}),
     })),
   ];
@@ -222,9 +234,9 @@ export function flameList(p) {
  * A player chooses a flame ('' = gold), buying it first if they haven't. 'black' switches
  * black on over their colour, or off if it is on (bought first, and then on). Returns {
  * result: 'ok', id, bought, coins?, dark? (black: on or off now) }, 'poor' ({ coins, cost }),
- * 'none' (no such colour), 'locked' (not unlocked yet: { need, have }) or 'new' (never played).
+ * 'none' (no such colour, or one held back for Stewards and they aren't one), 'locked' (not unlocked yet: { need, have }) or 'new' (never played).
  */
-export async function chooseFlame({ uid, id, player, env = process.env }) {
+export async function chooseFlame({ uid, id, player, steward = false, env = process.env }) {
   if (!player || !(player.xp > 0 || player.stokes > 0 || Object.keys(player.stickers || {}).length))
     return { result: 'new' };
   const key = `${lanternPrefix(env)}p:${uid}`;
@@ -237,7 +249,7 @@ export async function chooseFlame({ uid, id, player, env = process.env }) {
     return { result: 'ok', id: '', bought: false };
   }
   const f = FLAMES.find((x) => x.id === want);
-  if (!f) return { result: 'none' };
+  if (!f || !mayBuyFlame(f, player, steward)) return { result: 'none' };
   // One that is unlocked, not bought: worn once enough colours are bought, and never paid for
   if (f.unlock) {
     const have = paidColours(player);
