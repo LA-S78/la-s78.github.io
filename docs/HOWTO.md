@@ -569,7 +569,10 @@ colours (and its option in Discord's Style menu) turns it on and off. To remake 
 black look's name (`gold-black blue-black …`; one colour's braziers take about five minutes). The rainbow flame's
 braziers (both its looks) are made by `python3 -I _scripts/lantern_rainbow.py` from Gemini's frames
 and masks in `_art/lantern-rainbow-flame/`, then `node _scripts/lantern_flames.mjs rainbow
-rainbow-black` (its script's top says how a new video or mask is fitted). The ember styles' graphics
+rainbow-black` (its script's top says how a new video or mask is fitted). Starfire's braziers (both its looks, all three themes, about ten
+minutes) are made by `python3 -I _scripts/lantern_starfire.py` from the sky painting in
+`_art/lantern-starfire/`, then `node _scripts/lantern_flames.mjs starfire starfire-black` and
+`node _scripts/lantern_looks_colours.mjs starfire starfire-black`. The ember styles' graphics
 (petals, stars, snow, fireflies, runes) are cut from Gemini's sheets by `python3 -I
 _scripts/lantern_embers.py`; read its note on runes before adding one. In a scene, an event's figure stands behind the crates and gifts
 at the front; for a new or changed scene, have Gemini mark its objects and floor

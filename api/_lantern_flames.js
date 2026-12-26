@@ -114,6 +114,20 @@ export const FLAMES = [
     ember: ['#fdf4ff', '#e879f9', '#7c3aed'],
   },
   {
+    // Starfire (owner, 2026-12-26): the fire's own moving shape as a window onto a night sky
+    // (Gemini's painting), its stars fixed and twinkling. `painted`: _scripts/lantern_starfire.py
+    // makes its braziers, plain and under black (hue and sat are only its light on the scene,
+    // frames and covers). 400 coins; Stewards only for now (`steward`, see mayBuyFlame).
+    id: 'starfire',
+    cost: 400,
+    steward: true,
+    painted: true,
+    hue: 258,
+    sat: 0.8,
+    emoji: '🌌',
+    ember: ['#eef2ff', '#a78bfa', '#4338ca'],
+  },
+  {
     id: 'white',
     cost: 300,
     hue: 30,

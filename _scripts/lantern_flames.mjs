@@ -99,7 +99,8 @@ function tint(data, f, width = 0) {
     const [h, s, v] = hsv(data[i], data[i + 1], data[i + 2]);
     // The rainbow's light: its colours across the scene, violet on the left to red on the right
     // (as its coals lie in the bowl)
-    const hue = f.painted && width ? 285 - (300 * ((i / 4) % width)) / width : f.hue;
+    const hue =
+      String(f.id).startsWith('rainbow') && width ? 285 - (300 * ((i / 4) % width)) / width : f.hue;
     const c = rgb(turn((hue + 360) % 360, h), Math.min(1, s * f.sat), Math.min(1, v * gain));
     for (let j = 0; j < 3; j++) out[i + j] = Math.round(c[j]);
   }
@@ -126,7 +127,7 @@ const save = (file, buf) => {
 
 for (const f of looks) {
   // 1. Braziers (gold's are the painted ones; black's over a colour, lantern_black.py's)
-  // (and the rainbow's, lantern_rainbow.py's: `painted`)
+  // (and the rainbow's and Starfire's, lantern_rainbow.py's and lantern_starfire.py's: `painted`)
   if (f.id && !f.dark && !f.painted && !sceneOnly.length) {
     for (const theme of THEMES) {
       const cold = (await frames(`${ROOT}${theme}brazier-cold.webp`)).list[0];

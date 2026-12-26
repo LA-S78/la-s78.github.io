@@ -70,7 +70,7 @@ const turn = (f, data, w, h, file = '') =>
     ? // (white's covers, and a book's pieces, are made their own way; its frame as a hue)
       f.id === 'white' && !file.startsWith('frame-')
       ? whiteCover(data, w, h)
-      : hueFrame(data, w, h, f.painted ? { ...f, hueAt: rainbowAt(w, h) } : f, null)
+      : hueFrame(data, w, h, f.wheel ? { ...f, hueAt: rainbowAt(w, h) } : f, null)
     : file.startsWith('frame-')
       ? blackRing(
           data,
@@ -78,11 +78,11 @@ const turn = (f, data, w, h, file = '') =>
           h,
           HOLES[file] || 0,
           f.rim,
-          f.painted ? rainbowAt(w, h) : null,
+          f.wheel ? rainbowAt(w, h) : null,
           f.inky?.sat,
         )
       : f.inky
-        ? inkyFrame(data, w, h, f.painted ? { ...f.inky, hueAt: rainbowAt(w, h) } : f.inky, null)
+        ? inkyFrame(data, w, h, f.wheel ? { ...f.inky, hueAt: rainbowAt(w, h) } : f.inky, null)
         : blackFrame(data, w, h, null, f.rim);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
@@ -98,12 +98,19 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 
 // Every colour; black (a silver edge); and black over each colour with its own (the colour's
 // bright ember, a little paler)
+// (`wheel`: the rainbow, whose hue goes round the picture; Starfire is one hue here, as the rest)
+const wheel = (id) => String(id).startsWith('rainbow');
 const all = [
-  ...FLAMES.map((f) => (f.id === 'black' ? { ...f, rim: RIM } : f)),
+  ...FLAMES.map((f) => ({ ...f, wheel: wheel(f.id), ...(f.id === 'black' ? { rim: RIM } : {}) })),
   ...DARK_LOOKS.map((id) => {
-    const { hue, sat, painted } =
+    const { hue, sat } =
       id === 'gold-black' ? GOLD_LIGHT : FLAMES.find((f) => `${f.id}-black` === id);
-    return { id, painted, rim: rgb(hue, sat * 0.8, 1).map(Math.round), inky: { hue, sat } };
+    return {
+      id,
+      wheel: wheel(id),
+      rim: rgb(hue, sat * 0.8, 1).map(Math.round),
+      inky: { hue, sat },
+    };
   }),
 ];
 for (const f of all.filter((x) => !want.length || want.includes(x.id))) {

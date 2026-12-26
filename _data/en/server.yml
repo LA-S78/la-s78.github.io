@@ -723,6 +723,7 @@ bot_lantern:
   flame_copper: "Copper"
   flame_ice: "Ice"
   flame_rainbow: "Rainbow"
+  flame_starfire: "Starfire"
   flame_white: "White"
   flame_black: "Black"
   shop_title_flames: "🔥 Flame colours"
