@@ -1,7 +1,7 @@
 # The tools' text in English: the only copy people edit.
 #
-# Each top-level key is a section. When anything in a section changes, the whole section is
-# translated again into every language by Gemini when it reaches main
+# Each top-level key is a section. Lines that are new or changed are translated into every
+# language by Gemini when they reach main, with their whole section as context
 # (_scripts/translate_sections.rb, writing _data/<lang>/tools.yml). Until then, and for
 # anything not translated yet, pages show the English.
 #
