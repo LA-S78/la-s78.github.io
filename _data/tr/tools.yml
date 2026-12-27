@@ -6,13 +6,13 @@ common:
   move_down: Aşağı taşı
   scroll_left: Sola kaydır
   scroll_right: Sağa kaydır
-  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayran yapımı bir topluluk projesidir. Resmi bir 37Games web sitesi değildir ve Last Asylum: Plague ile bağlantısı yoktur. Oyun isimleri ve görseller sahiplerine aittir. Canlı oyun verileri {tracker} üzerinden alınmaktadır.'
+  disclaimer: 'LA-S78, Last Asylum: Plague oyunu için hayranların yaptığı bir topluluk projesidir. Resmi bir 37Games sitesi değildir ve Last Asylum: Plague ile bağlantısı yoktur. Oyun adları ve görseller sahiplerine aittir. Canlı oyun verilerinin kaynağı: {tracker}.'
   sign_in_discord: Discord ile giriş yap
   sign_in_again: Tekrar giriş yap
   not_saved: 'Kaydedilmedi: {error}'
   cancel: İptal
   save: Kaydet
-  saving: Kaydediliyor...
+  saving: Kaydediliyor…
   edit: Düzenle
   delete: Sil
   remove: Kaldır
@@ -20,21 +20,21 @@ common:
   copied: "✓ Kopyalandı"
   optional: "(isteğe bağlı)"
   now: şimdi
-  duration_days: "{d}g {h}s"
-  duration_hours: "{h}s {m}dk"
-  duration_minutes: "{m}dk"
+  duration_days: "{d} g {h} sa"
+  duration_hours: "{h} sa {m} dk"
+  duration_minutes: "{m} dk"
   game_time: "{time} GT"
-  your_time: "{time} sizin saatiniz"
-  off_week: Hafta dışı
-  kw_week: Krallık Savaşı Haftası {n}
+  your_time: sizin saatinizle {time}
+  off_week: Ara Haftası
+  kw_week: Krallık Savaşı {n}. Hafta
   copy: Kopyala
   ok: Tamam
   close: Kapat
-  copy_title: Bunu kopyala
-  copy_hint: 'Burada kopyalamaya izin verilmiyor: metni seçin ve kendiniz kopyalayın.'
-  fill_in: Bunu doldurun.
+  copy_title: Bunu kopyalayın
+  copy_hint: 'Burada kopyalamaya izin verilmiyor: metni seçip kendiniz kopyalayın.'
+  fill_in: Bu alanı doldurun.
   pick_one: Birini seçin.
-  set_one: Kralın Takdirnamesi
+  set_one: Kralın Takdiri
   set_two: Savaş Kralı Ödülü
   chests:
     commanders_will: Komutanın İradesi
@@ -97,32 +97,32 @@ rewards_card:
   open: Açık
   closed: Kapalı
   time_left: "{time} kaldı"
-  opens_in: "{time} içinde açılır"
-  closes_at: "{when} kapanıyor"
-  opens_at: "{when}, Cuma günkü capitol etkinliğinden sonra açılır"
-  off_week: Boş Hafta
+  opens_in: "{time} sonra açılır"
+  closes_at: 'Kapanış: {when}'
+  opens_at: 'Açılış: {when}, Cuma günkü Başkent etkinliğinden sonra'
+  off_week: Ara Haftası
   kw_won: KW kazanıldı
   kw_lost: KW kaybedildi
-  kw_pending: KW bekleniyor
+  kw_pending: KW sonucu bekleniyor
   set_one: Kralın Takdiri
   set_two: Savaş Kralı Ödülü
   set_two_if_won: Savaş kazanılırsa Savaş Kralı Ödülü
   if_won: kazanılırsa
-  no_rank: 'Sıralamada yer yok: sandık yok'
+  no_rank: 'Sıralamada yeri yok: sandık yok'
   list_sent: Liste gönderildi · {count}
-  sent_at: "{when} gönderildi"
-  empty_slots: "{n} boş"
+  sent_at: 'Gönderildi: {when}'
+  empty_slots: "{n} isimsiz"
   list_not_sent: Liste gönderilmedi
   no_list_closed: Kapalıyken liste yok
   edit_list: Düzenle
   send_list: Listeyi gönder
   ask_r5: R5 veya /nominate
-  ask_r5_help: R5'iniz aday gösterme sayfasını buradan açabilir veya Discord'da /nominate komutunu çalıştırabilir.
-  buyout_bonus: 'Satın Alma: Her kazanılan sette {amount} {chest}'
-  buyout_bonus_help_defender: Haftayı alan 1 numaralı ittifak tarafından finanse edilir
-  buyout_threat: 'tehdit: {threat}'
-  buyout_cost: 'Satın Alma: Her sette {amount} {chest}'
-  buyout_cost_help: Bu hafta yerinden edilen ittifakı finanse ediyor
+  ask_r5_help: R5'iniz aday sayfasını buradan açabilir veya Discord'da /nominate komutunu kullanabilir.
+  buyout_bonus: 'Satın alma: kazanılan her sette {amount} {chest}'
+  buyout_bonus_help_defender: Haftayı devralan 1 numaralı ittifak karşılıyor
+  buyout_threat: 'rakip: {threat}'
+  buyout_cost: 'Satın alma: her sette {amount} {chest}'
+  buyout_cost_help: Bu hafta yerini bırakan ittifaka gider
 roster:
   title: İttifak kadrosu
   summary: "{n} üye · {might} Güç"
@@ -380,234 +380,234 @@ charts:
   hint_pie: Bir dilimin üzerine dokunun veya gelin
   hint_progress: Bir satırın üzerine dokunun veya gelin
 nominate:
-  page_title: Ödül Adaylıkları
-  name_spelling: Oyunda yazılışı {name}
-  loading: Adaylık sayfası yükleniyor...
+  page_title: Ödül adayları
+  name_spelling: 'Oyunda şöyle yazılıyor: {name}'
+  loading: Aday sayfası yükleniyor…
   add_placeholder: 'Oyuncu ekle: isim veya ID'
   add_full: Her sandığın bir ismi var
   paste_list: Liste yapıştır
   paste_add: Bunları ekle
   already_listed: 'Zaten listede: {name}.'
-  not_added_one: '1 kişi dışarıda kaldı: yeterli sandık yok.'
-  not_added_other: "{n} kişi dışarıda kaldı: yeterli sandık yok."
-  needs_names_one: 1 sandık için daha isim gerekli
-  needs_names_other: "{n} sandık için daha isim gerekli"
-  handed_out: 'Kral tarafından dağıtıldı: öyle kalacak'
-  beyond_chests: 'Bu isim için boş sandık kalmadı: ismi veya üstteki birini kaldırın.'
+  not_added_one: '1 kişi eklenmedi: yeterli sandık yok.'
+  not_added_other: "{n} kişi eklenmedi: yeterli sandık yok."
+  needs_names_one: 1 sandık için daha isim gerekiyor
+  needs_names_other: "{n} sandık için daha isim gerekiyor"
+  handed_out: 'Kral zaten dağıttı: değişmez'
+  beyond_chests: 'Bu isim için sandık kalmadı: onu veya yukarıdan birini kaldırın.'
   use_name: "{name} kullan"
   name_unknown_saved: "[{tag}] üye listesinde yok (yine de kaydedildi)"
   to_check_one: 1 kontrol edilecek
   to_check_other: "{n} kontrol edilecek"
-  players_label: Oyuncularınız, en iyisi başta
-  players_placeholder: İsimler veya oyuncu ID'leri, en iyisi başta…
-  id_found: "{id} oyuncu ID'si olarak girildi"
+  players_label: Oyuncularınız, en iyiler başta
+  players_placeholder: İsimler veya oyuncu ID'leri, en iyiler başta…
+  id_found: 'Oyuncu ID''si olarak girildi: {id}'
   id_unknown: "[{tag}] içinde {id} ID'sine sahip üye yok"
   save: Listeyi Kaydet
-  sheet_fill: Çizelgeden doldur
-  sheet_link: Çizelge ekle
-  sheet_change: Çizelgeyi düzenle
-  sheet_fill_off: Önce bir çizelge ekleyin
+  sheet_fill: Tablodan al
+  sheet_link: Tablo ekle
+  sheet_change: Tablo düzenle
+  sheet_fill_off: Önce bir tablo ekleyin
   test_banner: 'Test bağlantısı: hiçbir şey kaydedilmiyor.'
   test_no_save: 'Test bağlantısı: kaydedilmedi'
-  sheet_loading: Çizelge okunuyor…
+  sheet_loading: Tablo okunuyor…
   sheet_undo: Geri al
-  list_undone: Listenin eski haline dönüldü.
+  list_undone: Liste eski haline döndü.
   pasted_one: Listenizden 1 isim eklendi.
   pasted_other: Listenizden {n} isim eklendi.
   skipped_listed_one: 1 isim zaten listedeydi.
   skipped_listed_other: "{n} isim zaten listedeydi."
   notice_close: Kapat
-  sheet_filled: Çizelgeden {n} isim dolduruldu.
-  sheet_filled_week: Çizelgeden {n} isim dolduruldu ({week}).
-  saving: Kaydediliyor...
-  link_incomplete: Bu bağlantı eksik. Yeni bir tane için Discord'da /nominate komutunu çalıştırın.
-  load_failed: "{error} Yeni bir bağlantı için Discord'da /nominate komutunu çalıştırın."
-  closed: Ödüller kapandı. Bir sonraki açılış {when}.
-  header: Sıra {rank} · {week} ödülleri · {when} tarihine kadar açık
-  banner_off_week: 'Bu hafta Krallık Savaşı yok: sadece Kralın Takdirnamesi.'
-  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı sandıkları da mevcut.'
-  banner_lost: 'Krallık Savaşı kaybedildi: sadece Kralın Takdirnamesi.'
-  banner_pending: Savaş sonucu yaklaşık {when} tarihinde belli olacak. Kazanılırsa, Savaş Kralı sandıkları eklenecek.
+  sheet_filled: Tablodan {n} isim eklendi.
+  sheet_filled_week: Tablodan {n} isim eklendi ({week}).
+  saving: Kaydediliyor…
+  link_incomplete: Bu bağlantı eksik. Yenisi için Discord'da /nominate komutunu kullanın.
+  load_failed: "{error} Yeni bir bağlantı için Discord'da /nominate komutunu kullanın."
+  closed: 'Ödüller kapalı. Sonraki açılış: {when}.'
+  header: 'Sıra {rank} · Ödüller: {week} · kapanış: {when}'
+  banner_off_week: 'Bu hafta Krallık Savaşı yok: sadece Kralın Takdiri.'
+  banner_won: 'Krallık Savaşı kazanıldı: Savaş Kralı sandıkları da var.'
+  banner_lost: 'Krallık Savaşı kaybedildi: sadece Kralın Takdiri.'
+  banner_pending: 'Savaş sonucu yaklaşık şu zamanda belli olur: {when}. Kazanılırsa Savaş Kralı sandıkları eklenir.'
   if_won: Kazanılırsa
   no_chest: Sandık yok
   col_now: Şimdi
-  chests_now: Şimdi {n} sandık
-  chests_if_won: Kazanılırsa {n}
-  named: "{n} isimlendirildi"
-  still_need_name: "{n} isim hala gerekli"
+  chests_now: şimdi {n} sandık
+  chests_if_won: kazanılırsa {n}
+  named: "{n} isim var"
+  still_need_name: "{n} isim eksik"
   too_many_one: 1 isim fazla
   too_many_other: "{n} isim fazla"
   remove_names_one: '1 isim kaldırın: yeterli sandık yok'
   remove_names_other: "{n} isim kaldırın: yeterli sandık yok"
   chest_view: Hangi sandıklar gösterilsin
-  view_if_won: Krallık Savaşı kazanılırsa
-  saved: Kaydedildi. {when} tarihine kadar değiştirebilirsiniz.
+  view_if_won: KW kazanılırsa
+  saved: 'Kaydedildi. Listeyi şu zamana kadar değiştirebilirsiniz: {when}.'
   save_failed: 'Kaydedilemedi: {error}'
 kings_console:
-  page_title: Kral Dağıtım Konsolu
-  title: Kral Dağıtım Konsolu
-  loading: Adaylıklar yükleniyor...
+  page_title: Kralın Dağıtım Konsolu
+  title: Kralın Dağıtım Konsolu
+  loading: Adaylıklar yükleniyor…
   by_chest: Sandığa Göre
   by_alliance: İttifaka Göre
-  can_tick: Sandığı oyunda dağıtıldıktan sonra bir oyuncuya dokunun. İşaretler herkes için kaydedilir ve listeler yeniden sıralanırsa işaretli sandık o oyuncuda kalır.
-  view_only_signed_out: 'Sadece görüntüleme. Kral kontrol listesi {king} R4/R5 ve Yetkililer tarafından işaretlenebilir: Discord ile giriş yapın (sağ üst).'
-  view_only: 'Sadece görüntüleme: kontrol listesi {king} R4/R5 ve Yetkililer tarafından işaretlenir.'
-  kings_alliance: Kralın ittifakı
+  can_tick: Bir oyuncunun sandığı oyunda dağıtıldığında ona dokunun. İşaretler herkes için kaydedilir ve listeler yeniden sıralansa bile işaretli sandık o oyuncuda kalır.
+  view_only_signed_out: 'Sadece görüntüleme. Kralın listesini {king} R4/R5''leri ve Görevliler işaretleyebilir: Discord ile giriş yapın (sağ üst).'
+  view_only: 'Sadece görüntüleme: listeyi {king} R4/R5''leri ve Görevliler işaretler.'
+  kings_alliance: Kralın ittifakının
   load_failed: 'Adaylıklar yüklenemedi: {error}'
-  closed: Ödüller kapalı. Aşağıdaki listeler geçen haftaya aittir; bir sonraki ödüller Cuma günü yaklaşık 20:00 GT'de açılır.
-  hold_title: 'Sandıkları tutun:'
-  hold: "{title} dağıtmadan önce Cumartesi günkü savaş sonucunu bekleyin. Savaş kazanılırsa, Savaş Kralı Ödülü sandıkları açılır ve her liste yeniden sıralanır. Ödüller {when} kapanır."
+  closed: Ödüller kapalı. Aşağıdaki listeler son haftaya ait; sonraki ödüller Cuma günü yaklaşık 20:00 GT'de açılır.
+  hold_title: 'Sandıkları henüz dağıtmayın:'
+  hold: "{title} Cumartesi günkü savaşın sonucunu bekleyin. Savaş kazanılırsa Savaş Kralı Ödülü sandıkları açılır ve tüm listeler yeniden sıralanır. Ödüllerin kapanışı: {when}."
   won_title: 'Krallık Savaşı kazanıldı:'
-  won: "{title} her iki seti de dağıtın. Ödüller {when} (Çarşamba 00:00 GT) kapanır."
-  week_title: "{week} ödülleri:"
-  week: "{title} Kralın Takdiri'ni dağıtın. Ödüller {when} (Çarşamba 00:00 GT) kapanır."
-  buyout_title: 'Savaş Zamanı Tazminatı Aktif:'
-  buyout_one_defender: "{title} {tags}, 1 numaralı ittifakın payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
-  buyout_other_defender: "{title} {tags}, 1 numaralı ittifakın payından finanse edilen bonus Komutanın İradesi yuvalarını içerir."
-  no_nominations: Henüz aday gösterilmedi.
-  no_entries: 0 Alıcı Girişi
-  progress: 'İlerleme: {sent} / {total} Dağıtıldı'
+  won: "{title} iki seti de dağıtın. Ödüllerin kapanışı: {when} (Çarşamba 00:00 GT)."
+  week_title: 'Ödüller ({week}):'
+  week: "{title} Kralın Takdiri sandıklarını dağıtın. Ödüllerin kapanışı: {when} (Çarşamba 00:00 GT)."
+  buyout_title: 'Savaş satın alması aktif:'
+  buyout_one_defender: "{title} {tags}, 1 numaralı ittifakın payından ek Komutanın İradesi sandığı alıyor."
+  buyout_other_defender: "{title} {tags}, 1 numaralı ittifakın payından ek Komutanın İradesi sandığı alıyor."
+  no_nominations: Henüz aday listesi gönderilmedi.
+  no_entries: 0 alıcı
+  progress: 'İlerleme: {sent} / {total} dağıtıldı'
   alliance_heading: "[{tag}] • Sıra {rank} ({n})"
-  was_named: "{name} olarak listelendi"
-  left_alliance: Artık [{tag}] içinde değil
+  was_named: listede {name} olarak
+  left_alliance: Artık [{tag}] ittifakında değil
   ticked_by: Dağıtıldı (kilitli) · {name} tarafından işaretlendi · {when}
   buyout_badge: SATIN ALMA
   pool_reg: REG
   pool_kw: KW
-  copy_prompt: Alıcının adını kopyala
-  not_on_list: "{name} artık [{tag}] listesinde değil (ittifak değiştirdi)."
-  now_reserve: "{name} artık [{tag}] listesinde bir sandığa sahip değil."
-  now_other_chest: "{name} artık gösterilen {shown} yerine {chest} alıyor."
-  stop_warning: 'Dur: o {chest} gönderme. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyala.'
-  stop_alert: Gönderme!
+  copy_prompt: Alıcının adını kopyalayın
+  not_on_list: "{name} artık [{tag}] listesinde değil (ittifak listeyi değiştirdi)."
+  now_reserve: "{name} için [{tag}] listesinde artık sandık yok."
+  now_other_chest: "{name} artık şunu alıyor: {chest} ({shown} değil)."
+  stop_warning: 'Durun: bu sandığı göndermeyin: {chest}. {why} Listeler yenilendi: ismi aşağıdaki listeden tekrar kopyalayın.'
+  stop_alert: Göndermeyin!
   lists_refreshed: Listeler yenilendi.
   stop_ok: Göndermeyeceğim
 register:
-  page_title: İttifak Sunucusu Kaydı
-  loading: Kayıt portalı yükleniyor...
-  subtitle: İttifak Sunucusu Entegrasyon Portalı
-  step_invite: 1. Botu Sunucunuza Davet Edin
-  invite_help: Kaydı tamamlamadan önce botu ittifakınızın Discord sunucusuna eklemelisiniz.
-  authorize: Botu Yetkilendirmek İçin Tıklayın
-  step_credentials: 2. Sunucu ve Rol Kimlik Bilgileri
-  guild_id: Discord Sunucu Kimliği (Sunucu ID)
-  example: örneğin {id}
-  guild_help: 'Discord''da: Geliştirici Modunu Etkinleştirin → Sunucu simgenize sağ tıklayın → {copy}. Sunucunun sahibi olmalı veya orada {admin} ya da {manage} yetkisine sahip olmalısınız. Aşağıdaki kanallar ve rol buna göre kontrol edilir.'
-  copy_server_id: Sunucu Kimliğini Kopyala
-  lookup_waiting: Kanallarını ve rollerini listeden seçmek için sunucu kimliğini girin.
-  lookup_loading: Sunucunun kanalları ve rolleri aranıyor...
-  lookup_found: "{server}: {channels} kanal, {roles} rol bulundu. Discord'da yeni bir tane mi oluşturdunuz? Yenile'ye basın."
-  lookup_failed: Sunucunun kanalları ve rolleri listelenemedi ({error}). Kimlikleri aşağıya kendiniz yazabilirsiniz.
+  page_title: İttifakın Discord sunucusunu kaydet
+  loading: Kayıt sayfası yükleniyor…
+  subtitle: Botu ittifakınızın Discord'una bağlayın
+  step_invite: 1. Botu sunucunuza davet edin
+  invite_help: Kaydı tamamlamadan önce botu ittifakınızın Discord'una eklemelisiniz.
+  authorize: Botu yetkilendir
+  step_credentials: 2. Sunucu ve roller
+  guild_id: Discord sunucu kimliği (Guild ID)
+  example: ör. {id}
+  guild_help: 'Discord''da: Geliştirici Modu''nu açın → sunucunuzun simgesine sağ tıklayın → {copy}. Sunucu size ait olmalı veya orada {admin} ya da {manage} yetkiniz olmalı. Aşağıdaki kanallar ve rol bu sunucuya göre kontrol edilir.'
+  copy_server_id: Sunucu ID'sini Kopyala
+  lookup_waiting: Kanalları ve rolleri listeden seçmek için sunucu kimliğini girin.
+  lookup_loading: Sunucunun kanalları ve rolleri aranıyor…
+  lookup_found: "{server}: {channels} kanal, {roles} rol. Discord'da yeni bir şey mi oluşturdunuz? Yenile'ye basın."
+  lookup_failed: Sunucunun kanalları ve rolleri listelenemedi ({error}). Kimlikleri aşağıya yine de yazabilirsiniz.
   refresh: Yenile
-  type_ids: Yerine kimlikleri yazın
-  search: Ara...
+  type_ids: Kimlikleri elle yaz
+  search: Ara…
   search_none: Eşleşme bulunamadı
-  pick_channel: Bir kanal seçin...
+  pick_channel: Bir kanal seçin…
   everyone_default: "@everyone (varsayılan)"
   not_in_server: "{id} (bu sunucuda değil)"
   role_missing: "@{role} (henüz böyle bir rol yok)"
   administrator: Yönetici
   manage_server: Sunucuyu Yönet
-  routing_heading: Operasyonlar ve Talep Yönlendirme
-  routing_help: Botun genel operasyon uyarılarını nerede paylaşacağını ve özel üye önerilerini/taleplerini nereye yönlendireceğini yapılandırın.
-  alert_channel: Operasyon Uyarı Kanalı Kimliği
-  channel_id_title: Geçerli bir 17-20 haneli Discord Kanal Kimliği olmalıdır
-  role_id_title: Geçerli bir 17-20 haneli Discord Rol Kimliği olmalıdır
+  routing_heading: Etkinlik uyarıları ve talepler
+  routing_help: Botun herkese açık etkinlik uyarılarını nerede yayınlayacağını ve üyelerin özel öneri ve taleplerini nereye göndereceğini seçin.
+  alert_channel: Etkinlik uyarıları kanalının kimliği
+  channel_id_title: 17-20 haneli geçerli bir Discord kanal kimliği olmalıdır
+  role_id_title: 17-20 haneli geçerli bir Discord rol kimliği olmalıdır
   alert_channel_help: Duyuru/uyarı kanalınıza sağ tıklayın → {copy}.
-  copy_channel_id: Kanal Kimliğini Kopyala
-  alert_role: Varsayılan Uyarı Rolü Kimliği
+  copy_channel_id: Kanal ID'sini Kopyala
+  alert_role: Varsayılan uyarı rolünün kimliği
   optional: "(İsteğe bağlı)"
-  alert_role_placeholder: Varsayılan olarak @everyone için boş bırakın
-  alert_role_help: Ping rolünüze (örneğin {example}) sağ tıklayın → {copy}. Boş bırakılırsa {everyone} varsayılan olarak alınır.
-  server_alerts: Sunucu çapındaki etkinlik hatırlatıcılarını da burada paylaş
-  server_alerts_help: Gözetmenler tarafından belirlenen NAP çapındaki etkinliklerin hatırlatıcıları NAP Discord'una gider; bunları bu uyarı kanalında da almak için bunu açın.
-  copy_role_id: Rol Kimliğini Kopyala
-  officer_channel: Yetkili Talep Kanalı Kimliği
-  officer_channel_help: "{channel} ögenize sağ tıklayın → {copy}. {suggest} üzerinden gelen üye teklifleri ve ittifak talepleri liderlik incelemesi için buraya yönlendirilecektir."
+  alert_role_placeholder: "@everyone kullanmak için boş bırakın"
+  alert_role_help: Etiketlenecek role (ör. {example}) sağ tıklayın → {copy}. Boş bırakırsanız {everyone} kullanılır.
+  server_alerts: Tüm sunucunun etkinlik hatırlatıcılarını da burada yayınla
+  server_alerts_help: Görevlilerin oluşturduğu, tüm NAP'ı ilgilendiren etkinliklerin hatırlatıcıları NAP Discord'una gider; onları bu uyarı kanalında da almak için bunu açın.
+  copy_role_id: Rol ID'sini Kopyala
+  officer_channel: Subaylar için talep kanalının kimliği
+  officer_channel_help: "{channel} üzerine sağ tıklayın → {copy}. Üyelerin önerileri ve {suggest} ile gönderilen ittifak talepleri, liderlerin incelemesi için buraya gelir."
   private_channel: özel R4/R5 talep kanalı
   not_in_use: Henüz kullanımda değil
   officer_channel_off: Şimdilik gerekli değil
   member_role: Üye Rolü
   member_role_placeholder: 'Boş bırakın: sadece NAP Discord üyeleri giriş yapar'
-  member_role_help: Sunucunuzda bu role sahip üyeler, NAP Discord'unda olmasalar bile web sitesine ittifakınızın üyeleri olarak giriş yapabilirler. Botta olduğu gibi, aralarındaki yetkililer R4 erişimi kazanır.
+  member_role_help: Sunucunuzda bu role sahip üyeler, NAP Discord'unda olmasalar bile web sitesine ittifakınızın üyesi olarak giriş yapabilir. Aralarındaki subaylar, botta olduğu gibi R4 erişimi alır.
   member_role_none: Yok (sadece NAP Discord üyeleri giriş yapar)
-  bad_member_role: Rol kimliği 17 ile 20 hane arasında bir sayıdır ve @everyone değildir. Yoksa boş bırakın.
+  bad_member_role: Rol kimliği 17 ile 20 hane arasında bir sayıdır ve @everyone olamaz. İstemiyorsanız boş bırakın.
   r_member_role: 'Web Sitesi Üye Rolü:'
   r_member_none: Yok
-  delegated_roles: Devredilen Liderlik Rolleri
-  delegated_roles_help: Talepleri triyajlayabilen, etkinlikleri yönetebilen ve sandık adaylıklarını gönderebilen roller ({r5} her zaman yetkilidir).
-  color: İttifak Kimlik Rengi
+  delegated_roles: Liderlik görevi olan roller
+  delegated_roles_help: Talepleri ele alabilen, etkinlikleri yönetebilen ve sandık adaylarını gönderebilen roller ({r5} her zaman yetkilidir).
+  color: İttifak rengi
   preview: 'Önizleme:'
-  color_help: Operasyon takviminize, dahili talep kartlarınıza ve onaylanmış NAP Konseyi tekliflerine uygulanır.
-  submit: Sunucuyu Kaydet ve Komutları Dağıt
-  submitting: Sunucu Doğrulanıyor ve Kaydediliyor...
-  bad_token: Geçersiz veya eksik kayıt belirteci. NAP sunucusunda /registerbot komutunu çalıştırın.
-  malformed_token: Hatalı biçimlendirilmiş belirteç. Lütfen Discord'dan yeni bir bağlantı isteyin.
-  expired: Bu kayıt bağlantısının süresi doldu (24 saat sınırı). /registerbot komutunu tekrar çalıştırın.
+  color_help: Etkinlik takviminizde, iç talep kartlarınızda ve desteklediğiniz NAP Konseyi tekliflerinde kullanılır.
+  submit: Sunucuyu kaydet ve komutları kur
+  submitting: Sunucu doğrulanıyor ve kaydediliyor…
+  bad_token: Kayıt anahtarı eksik veya geçersiz. NAP sunucusunda /registerbot komutunu kullanın.
+  malformed_token: Anahtar hatalı. Lütfen Discord'dan yeni bir bağlantı isteyin.
+  expired: Bu kayıt bağlantısının süresi doldu (24 saat geçerlidir). /registerbot komutunu tekrar kullanın.
   bad_guild: Sunucu kimliği 17 ile 20 hane arasında bir sayıdır.
   bad_alert_channel: Kanal kimliği 17 ile 20 hane arasında bir sayıdır.
   pick_alert_channel: Uyarılar için kanalı seçin.
   bad_alert_role: Rol kimliği 17 ile 20 hane arasında bir sayıdır. @everyone için boş bırakın.
-  bad_officer_channel: Geçersiz Yetkili Talep Kanalı Kimliği biçimi. 17-20 haneli bir sayı olmalıdır.
-  failed: Kayıt başarısız
+  bad_officer_channel: Subaylar için talep kanalının kimliği geçersiz. 17-20 haneli bir sayı olmalıdır.
+  failed: Kayıt yapılamadı
   error: 'Kaydedilmedi: {error}'
-  success: Kayıt Başarılı!
+  success: Kayıt tamamlandı!
   linked: "{server} artık {tag} ile bağlantılı."
   server_id: Sunucu Kimliği {id}
-  r_alert_channel: 'Operasyon Uyarı Kanalı:'
-  r_target: 'Bildirim Hedefi:'
+  r_alert_channel: 'Etkinlik uyarıları kanalı:'
+  r_target: 'Etiketlenecek:'
   r_role: Rol {id}
   r_default: "(Varsayılan)"
-  r_officer_channel: 'Yetkili Talep Kanalı:'
-  r_color: 'Kimlik Rengi:'
-  r_commands: 'Dağıtılan Eğik Çizgi Komutları:'
-  r_leaders: 'Yetkili Liderlik:'
+  r_officer_channel: 'Subaylar için talep kanalı:'
+  r_color: 'İttifak rengi:'
+  r_commands: 'Kurulan komutlar:'
+  r_leaders: 'Yetkili liderler:'
 calendar:
-  loading: Krallık takvimi yükleniyor...
+  loading: Krallık takvimi yükleniyor…
   load_failed: 'Takvim yüklenemedi: {error}'
   phase: Aşama
   schedule_title: Krallık Savaşı Programı
-  loading_cycle: Döngü detayları yükleniyor...
+  loading_cycle: Döngü ayrıntıları yükleniyor…
   badge_closed: Ödüller kapalı
-  badge_kob_open: Savaşların Kralı açık
-  badge_awaiting: KS sonucu bekleniyor
+  badge_kob_open: Savaş Kralı açık
+  badge_awaiting: KW sonucu bekleniyor
   badge_open: Ödüller açık
-  set2_off_week: Sadece Kralın Takdirnamesi (Krallık Savaşı yok).
-  set2_won: 'Krallık Savaşı kazanıldı: Savaşların Kralı Ödülü de açık.'
-  set2_lost: 'Krallık Savaşı kaybedildi: Sadece Kralın Takdirnamesi.'
-  set2_pending: Cumartesi günkü savaş kazanılırsa Savaşların Kralı Ödülü verilir; Kral, sonuçtan sonra dağıtır.
-  rewards_open_until: "{week} ödülleri Salı 23:59 GT'ye kadar açık. {set2}"
-  rewards_closed: Ödüller kapalı. Bir sonraki açılış, başkent etkinliğinden sonra Cuma günü yaklaşık 20:00 GT'de gerçekleşecek.
-  capitol_holder: BAŞKENT SAHİBİ
-  current_holder: MEVCUT BAŞKENT SAHİBİ
-  next_holder: SONRAKİ BAŞKENT SAHİBİ
+  set2_off_week: Sadece Kralın Takdiri (Krallık Savaşı yok).
+  set2_won: 'Krallık Savaşı kazanıldı: Savaş Kralı Ödülü de açık.'
+  set2_lost: 'Krallık Savaşı kaybedildi: sadece Kralın Takdiri.'
+  set2_pending: Cumartesi günkü savaş kazanılırsa Savaş Kralı Ödülü de var; Kral, sonuçtan sonra dağıtır.
+  rewards_open_until: Ödüller ({week}) Salı 23:59 GT'ye kadar açık. {set2}
+  rewards_closed: Ödüller kapalı. Sonraki ödüller, Başkent etkinliğinden sonra Cuma günü yaklaşık 20:00 GT'de açılır.
+  capitol_holder: BAŞKENT'İ ELİNDE TUTAN
+  current_holder: BAŞKENT'İ ŞU AN ELİNDE TUTAN
+  next_holder: BAŞKENT'İN SONRAKİ SAHİBİ
   rank: 'Sıra #{rank}'
-  rank_override: 'Sıra #{rank} (Geçersiz Kılındı)'
-  rank_override_schedule: 'Sıra #{rank} • Programı Geçersiz Kıl'
+  rank_override: 'Sıra #{rank} (değişiklik)'
+  rank_override_schedule: 'Sıra #{rank} • değiştirilmiş program'
   captured_friday: Cuma günü ele geçirildi
-  captures_today: Bugünkü ele geçirmeler
-  captures_friday: Cuma günü ele geçirmeler
+  captures_today: Bugün ele geçirecek
+  captures_friday: Cuma günü ele geçirecek
   garrison_title: Garnizon
   garrison_times_gt: "{from}–{to} GT"
-  garrison_live: Canlı
-  garrison_starts_in: "{time} içinde başlıyor"
+  garrison_live: Sürüyor
+  garrison_starts_in: "{time} sonra başlıyor"
   garrison_now_pct: Şimdi · ~%{pct} · {time} kaldı
-  garrison_done: Tamamlandı
+  garrison_done: Bitti
   garrison_you: Siz
-  garrison_captures: Ele geçirmeler
-  garrison_leave_at: "%{pct} seviyesinde bırak"
-  garrison_to_full: "%100'e kadar tut"
+  garrison_captures: Ele geçirir
+  garrison_leave_at: "%{pct} olunca ayrılın"
+  garrison_to_full: "%100'e kadar tutun"
   cycle_progress: DÖNGÜ İLERLEMESİ
   day_of_28: 28 günden {day}. gün ({week})
   week_n: "{n}. Hafta"
   next_reset: SONRAKİ SIFIRLANMA (00:00 GT)
-  next_kw: SONRAKİ KS SAVAŞI
+  next_kw: SONRAKİ KW SAVAŞI
   saturday: Cumartesi
   today: BUGÜN
   none_this_week: Bu hafta yok
   upcoming: Yaklaşan Etkinlikler
-  times_shown: Zamanlar {gt} ve Yerel Saatinizde görüntülenir
-  gt_label: Oyun Zamanı (UTC-2)
+  times_shown: 'Saatler: {gt} ve yerel saatiniz'
+  gt_label: Game Time (UTC-2)
   view_label: Takvim görünümü
   type_label: Etkinlik türü
   type_all: Tüm etkinlikler
@@ -626,40 +626,40 @@ calendar:
   next_week_aria: Sonraki hafta
   this_cycle: Bu döngü
   kvk_short: KvK {n}
-  off_short: Kapalı
-  king_unknown: Sıfırlanmada belirlenecek
+  off_short: Ara
+  king_unknown: Sıfırlanınca belli olacak
   badge_hold: KvK beklemede
   badge_frozen: Başkent donduruldu
   badge_no_king: Henüz Kral yok
-  pause_sub_kvk_off: "{name}. Krallık Savaşı {date} tarihinde Kapalı Hafta ile geri dönüyor."
+  pause_sub_kvk_off: "{name}. Krallık Savaşı {date} tarihinde Ara Haftası ile geri dönüyor."
   pause_sub_kvk_w1: "{name}. Krallık Savaşı {date} tarihinde 1. Hafta ile geri dönüyor."
-  pause_sub_kvk_open: "{name}. Krallık Savaşı bir sonraki duyuruya kadar beklemede."
+  pause_sub_kvk_open: "{name}. Krallık Savaşı yeni bir duyuruya kadar beklemede."
   pause_sub_frozen: "{name}. Başkent {date} tarihine kadar donduruldu."
-  pause_sub_frozen_open: "{name}. Başkent bir sonraki duyuruya kadar donduruldu."
-  pause_sub_no_king: İlk Başkent etkinliği {date} tarihinde açılıyor.
-  pause_sub_no_king_open: Bir sonraki duyuruya kadar Kral yok.
+  pause_sub_frozen_open: "{name}. Başkent yeni bir duyuruya kadar donduruldu."
+  pause_sub_no_king: İlk Başkent etkinliği {date} tarihinde başlıyor.
+  pause_sub_no_king_open: Yeni bir duyuruya kadar Kral yok.
   king_until: "{date} tarihine kadar Kral"
   king_label: Kral
   capitol_label: Başkent
   no_capture: Ele geçirme yok
-  first_capture: İlk ele geçirme {date}
+  first_capture: 'İlk ele geçirme: {date}'
   kw_on_hold_until: "{date} tarihine kadar beklemede"
   kw_on_hold: Beklemede
   pause_kvk_title: KvK beklemede · {name}
-  pause_kvk_desc: Krallık Savaşı muharebesi veya Savaşların Kralı ödülü yok. Başkent her zamanki gibi el değiştirebilir.
-  pause_kvk_desc_frozen: Krallık Savaşı muharebesi veya Savaşların Kralı ödülü yok.
+  pause_kvk_desc: Krallık Savaşı muharebesi ve Savaş Kralı Ödülü yok. Başkent her zamanki gibi el değiştirir.
+  pause_kvk_desc_frozen: Krallık Savaşı muharebesi ve Savaş Kralı Ödülü yok.
   pause_frozen_title: Başkent donduruldu · {who} Kral olarak kalıyor
-  pause_frozen_desc: Ele geçirme veya garnizon yok. Kral hala sandık dağıtabilir.
-  pause_no_king_desc: Kral olana kadar ele geçirme ve sandık yok.
+  pause_frozen_desc: Ele geçirme ve garnizon yok. Kral yine de sandık dağıtabilir.
+  pause_no_king_desc: Kral olana kadar ele geçirme de sandık da yok.
   pause_until: "{date} tarihine kadar"
   pause_ongoing: Devam ediyor
-  pause_holds: tutuyor, ele geçirme yok
-  king_corrected: 'Bir Vekil tarafından düzeltildi: {reason}'
-  pause_until_notice: Bir sonraki duyuruya kadar
+  pause_holds: elinde tutuyor, ele geçirme yok
+  king_corrected: 'Bir Görevli tarafından düzeltildi: {reason}'
+  pause_until_notice: Yeni bir duyuruya kadar
   pause_stays_king: "{who} Kral olarak kalıyor"
-  pause_keeps_rotating: Başkent dönmeye devam ediyor
+  pause_keeps_rotating: Başkent el değiştirmeye devam ediyor
   pause_cycle_until: "{name} · {date} tarihine kadar"
-  pause_cycle_open: "{name} · bir sonraki duyuruya kadar"
+  pause_cycle_open: "{name} · yeni bir duyuruya kadar"
   pause_next: Sırada
   on_hold_short: Beklemede
   day_today: Bugün
@@ -667,18 +667,18 @@ calendar:
   day_yesterday: Dün
   events_count_one: "{n} etkinlik"
   events_count_other: "{n} etkinlik"
-  nothing_planned: Planlanan bir şey yok
+  nothing_planned: Planlanmış bir şey yok
   now_line: Şimdi · {time} GT
   local_time: yerel {time}
-  until: "{when} GT tarihine kadar"
-  happening_now: Şimdi gerçekleşiyor · {time} içinde biter
-  next_up: Sırada · {time} içinde
+  until: "{when} GT'ye kadar"
+  happening_now: Şu anda sürüyor · {time} sonra bitiyor
+  next_up: Sırada · {time} sonra
   dur_m: "{m}dk"
   dur_h: "{h}sa"
   dur_hm: "{h}sa {m}dk"
   dur_dh: "{d}g {h}sa"
   ev_capture_title_open: Başkent Ele Geçirme
-  ev_capture_desc_open: Bu döngünün koltukları sıfırlanma anında belirlenir.
+  ev_capture_desc_open: Bu döngünün yerleri, döngü sıfırlanınca belli olur.
   all_day: Tüm Gün
   every_2_days: Her 2 Günde Bir
   weekly: Haftalık
@@ -686,209 +686,209 @@ calendar:
   edit: Düzenle
   delete: Sil
   edit_events: Etkinlikleri düzenle
-  edit_done: "✓ Düzenleme tamam"
+  edit_done: "✓ Düzenleme bitti"
   add_event: Etkinlik ekle
   ev_capture_title: Başkent Ele Geçirme — {who}
-  ev_capture_desc: "{who} ({rank}), Cuma günü Başkenti ele geçiriyor."
+  ev_capture_desc: "{who} ({rank}), Cuma günü Başkent'i ele geçirecek."
   ev_kw_title: Krallık Savaşı Muharebesi
-  ev_kw_desc: 12:00 GT'de başlar, genellikle 14:00 GT civarında biter. Kazanmak, Kralın Takdirnamesine ek olarak Savaşların Kralı Ödül sandıklarını açar.
-  ev_open_title: Ödüller Açık — {week}
-  ev_open_desc_kw: Kralın Takdirnamesi başkent etkinliğinden sonra açılır. Cumartesi günkü Krallık Savaşı kazanılırsa Savaşların Kralı Ödülü takip eder; Kral, sonuçtan sonra dağıtır.
-  ev_open_desc: Kralın Takdirnamesi başkent etkinliğinden sonra açılır (bu hafta Krallık Savaşı yok).
-  ev_close_title: Ödüller Kapanıyor — {week}
-  ev_close_desc: 'Sandıklar Çarşamba 00:00 GT''de sona erer: o zamana kadar her şeyi dağıtın.'
+  ev_kw_desc: 12:00 GT'de başlar ve genellikle 14:00 GT civarında biter. Zafer, Kralın Takdiri'ne ek olarak Savaş Kralı Ödülü sandıklarını açar.
+  ev_open_title: Ödüller açılıyor — {week}
+  ev_open_desc_kw: Kralın Takdiri, Başkent etkinliğinden sonra açılır. Cumartesi günkü Krallık Savaşı kazanılırsa Savaş Kralı Ödülü de gelir; Kral, sonuçtan sonra dağıtır.
+  ev_open_desc: Kralın Takdiri, Başkent etkinliğinden sonra açılır (bu hafta Krallık Savaşı yok).
+  ev_close_title: Ödüller kapanıyor — {week}
+  ev_close_desc: 'Sandıkların süresi Çarşamba 00:00 GT''de dolar: hepsini ondan önce dağıtın.'
 calendar_events:
-  public_note: 'Etkinlikler özel değildir: İttifak takviminizi açan herkes onları okuyabilir. İçlerine şifreler, kodlar veya özel bağlantılar koymayın.'
-  reminder_hint: İttifakınızın uyarı kanalında yayınlandı.
-  reminder_hint_server: NAP Discord'un uyarı kanalında ve katılım sağlayan ittifaklarda yayınlandı.
-  reminder_no_channel: 'İttifakınızın henüz bir uyarı kanalı yok: hatırlatıcıların yayınlanabilmesi için Discord''unuzda /registerbot komutunu çalıştırın.'
+  public_note: 'Etkinlikler gizli değildir: ittifakınızın takvimini açan herkes onları okuyabilir. İçlerine şifre, kod veya özel bağlantı koymayın.'
+  reminder_hint: İttifakınızın uyarı kanalında yayınlanır.
+  reminder_hint_server: NAP Discord'unun uyarı kanalında ve bunu seçen ittifaklarda yayınlanır.
+  reminder_no_channel: 'İttifakınızın henüz uyarı kanalı yok: hatırlatıcıların yayınlanabilmesi için Discord''unuzda /registerbot komutunu kullanın.'
   reminder_no_server_channel: NAP uyarı kanalı henüz ayarlanmadı (NAP_ALERT_CHANNEL_ID), bu yüzden sunucu hatırlatıcıları yayınlanamıyor.
   edit_heading: Etkinliği düzenle
-  scope_label: Hangi etkinliklerin yönetileceği
-  scope_server: Sunucu genelindeki etkinlikler
+  scope_label: Kimin etkinlikleri yönetilecek
+  scope_server: Tüm sunucunun etkinlikleri
   scope_alliance: "[{tag}] etkinlikleri"
   save_changes: Değişiklikleri kaydet
   manage_mode: YÖNETİM MODU
-  session_active: Kimliği Doğrulanmış Oturum Aktif
-  create_operation: Operasyon Oluştur
+  session_active: Oturum açık
+  create_operation: Etkinlik oluştur
   kingdom_admin: KRALLIK YÖNETİCİSİ
-  kingdom_desc: Sunucu etkinliklerini yönetme
-  kingdom_heading: Krallık Operasyonu Oluştur ([GLOBAL])
-  leadership: "[{tag}] LİDERLİK"
-  leadership_desc: "[{tag}] etkinliklerini yönetme"
-  alliance_heading: "[{tag}] Operasyonu Oluştur"
+  kingdom_desc: Sunucu etkinlikleri yönetiliyor
+  kingdom_heading: Krallık etkinliği oluştur ([GLOBAL])
+  leadership: "[{tag}] LİDERLERİ"
+  leadership_desc: "[{tag}] etkinlikleri yönetiliyor"
+  alliance_heading: "[{tag}] etkinliği oluştur"
   preset: Etkinlik türü
   type_custom: Özel
   type_custom_hint: Boş form
-  duration_h: "{n}s"
-  title: Etkinlik Başlığı
+  duration_h: "{n} sa"
+  title: Etkinlik başlığı
   title_example: ör. Kovan Savunma Tatbikatı veya Karakol Saldırısı
   date: Başlangıç Tarihi (YYYY-AA-GG)
-  time: Game Time (SS:DD UTC-2)
-  time_hint: Sunucu Game Time (5 dakikalık artışlara yuvarlanır)
+  time: Game Time (SS:DD, UTC-2)
+  time_hint: Sunucunun Game Time saati (5 dakikalık adımlarla)
   duration: Süre (Saat)
   frequency: Sıklık
-  once: Tek Seferlik Etkinlik (Tekrar etmez)
+  once: Tek seferlik etkinlik (tekrar etmez)
   every_2_days: Her 2 Günde Bir Tekrar Eder
-  weekly: Haftalık Tekrar Eder (Aynı gün ve saatte)
+  weekly: Her hafta tekrar eder (aynı gün ve saat)
   alert_level: Discord hatırlatıcısı
   remind_when: Ne zaman yayınlanacağı
   remind_at_start: Başladığında
   remind_minutes: "{n} dakika önce"
   remind_hour: 1 saat önce
-  remind_when_hint: Hatırlatıcılar her 5 dakikada bir kontrol edilir, bu yüzden birkaç dakika erken gelebilir.
+  remind_when_hint: Hatırlatıcılar 5 dakikada bir kontrol edilir, bu yüzden biri birkaç dakika erken gelebilir.
   notify_off: Hatırlatıcı yok
   notify_role: İttifakın uyarı rolünü etiketle
   notify_custom: Belirli bir rolü etiketle
   notify_everyone: "@everyone etiketle"
   notify_none: Etiketlemeden yayınla
-  role_id: Belirli Rol Kimliği
-  allow_optin: İttifakların bu hatırlatıcıyı kendi Discordlarında almalarına izin ver
-  allow_optin_hint: Her ittifakın R4/R5 yetkilisi, etkinliğin kendi uyarı kanalında yayınlanıp yayınlanmayacağını ve kimin etiketleneceğini seçer.
+  role_id: Rol kimliği
+  allow_optin: İttifakların bu hatırlatıcıyı kendi Discord'larında almasına izin ver
+  allow_optin_hint: Her ittifakın R4/R5'leri, hatırlatıcının kendi uyarı kanallarında yayınlanıp yayınlanmayacağını ve kimin etiketleneceğini etkinlik üzerinde seçer.
   optin_button_off: Katıl
   optin_button_on: Katılındı
   optin_heading: "[{tag}] Discord'unda hatırlatıcı"
-  optin_intro: 'Bu etkinliğin hatırlatıcısını [{tag}]''in uyarı kanalında yayınla, şu rolü etiketle:'
+  optin_intro: 'Bu etkinliğin hatırlatıcısını [{tag}] uyarı kanalında yayınla ve şunu etiketle:'
   optin_ping_role: Uyarı rolümüz
   optin_ping_custom: Belirli bir rol
   optin_ping_everyone: "@everyone"
   optin_ping_none: Kimse (sadece yayınla)
-  optin_from_register: "[{tag}], her sunucu etkinliğinin hatırlatıcısını alır (/registerbot ile kayıt olurken seçilmiştir). Bu etkinlik için buradan değiştirebilirsiniz."
-  optin_no_channel: "[{tag}]'in henüz uyarı kanalı yok: önce Discord'unuzda /registerbot komutunu çalıştırın."
+  optin_from_register: "[{tag}] tüm sunucu etkinliklerinin hatırlatıcılarını alıyor (/registerbot ile kayıt olurken seçildi). Bu etkinlik için buradan değiştirebilirsiniz."
+  optin_no_channel: "[{tag}] ittifakının henüz uyarı kanalı yok: önce Discord'unuzda /registerbot komutunu kullanın."
   optin_save_on: Bu hatırlatıcıyı al
   optin_save: Kaydet
   optin_stop: Bu hatırlatıcıyı durdur
   optin_failed: Kaydedilemedi. Birazdan tekrar deneyin.
   kw_every_week: Her Krallık Savaşı haftası
-  kw_locked_note: 'Krallık Savaşı muharebesi rotasyonu takip eder: günü, saati ve süresi belirlidir ve silinemez. Açıklamasını ve Discord hatırlatıcısını değiştirin; her Krallık Savaşı haftasının muharebesi bunları kullanır.'
+  kw_locked_note: 'Krallık Savaşı muharebesi rotasyonu izler: günü, saati ve süresi bellidir ve silinemez. Açıklamasını ve Discord hatırlatıcısını değiştirebilirsiniz; bunlar her Krallık Savaşı haftasının muharebesi için geçerlidir.'
   role_pick: Etiketlenecek rol
   role_pick_choose: Bir rol seçin…
   role_pick_loading: Sunucu rolleri yükleniyor…
-  role_pick_unavailable: Sunucunun rolleri okunamadı (bot sunucuda mı?). Bunun yerine rolün kimliğini (ID) yapıştırın.
+  role_pick_unavailable: Sunucunun rolleri okunamadı (bot sunucuda mı?). Bunun yerine rolün kimliğini yapıştırın.
   role_pick_unknown: Artık sunucuda olmayan bir rol ({id})
   role_pick_needed: Etiketlenecek rolü seçin.
   role_id_hint: "(yalnızca “Belirli bir rolü etiketle” için)"
-  role_id_title: Geçerli bir 17-20 haneli Discord Rol Kimliği olmalıdır
+  role_id_title: 17-20 haneli geçerli bir Discord rol kimliği olmalıdır
   details: Talimatlar / Toplanma Noktası
-  details_example: ör. Kovan Alfa'da toplanma. R4'ler rally'leri yönetir. Sesli iletişim açık.
-  publish: Takvimde Yayınla
-  publishing: Yayınlanıyor...
-  bad_time: Game Time 5 dakikalık artışlarla ayarlanmalıdır (:00, :05, :10, vb.)
-  bad_role: Özel uyarı hedefi için lütfen geçerli bir 17-20 haneli Discord Rol Kimliği girin.
+  details_example: ör. Kovan Alfa'da toplanma. Rallileri R4'ler yönetir. Sesli sohbet açık.
+  publish: Takvimde yayınla
+  publishing: Yayınlanıyor…
+  bad_time: Game Time 5 dakikalık adımlarla girilmelidir (:00, :05, :10 vb.)
+  bad_role: Etiketlenecek rol için lütfen 17-20 haneli geçerli bir Discord rol kimliği girin.
   save_failed: Etkinlik kaydedilemedi
-  published: Operasyon başarıyla yayınlandı!
-  delete_heading: Bu etkinliği sil?
-  delete_repeats: 'Bu etkinlik tekrar ediyor ({repeat}): sadece bu değil, tüm tekrarları silinecektir.'
+  published: Etkinlik yayınlandı!
+  delete_heading: Bu etkinlik silinsin mi?
+  delete_repeats: 'Tekrar ediyor ({repeat}): sadece bu değil, tüm tekrarları kaldırılacak.'
   delete_final: Bu işlem geri alınamaz.
   delete_confirm: Sil
   delete_failed: Etkinlik silinemedi
-  removed: Operasyon kaldırıldı.
+  removed: Etkinlik kaldırıldı.
 kings_scheduler:
-  title: Capitol Rotasyonu
-  subtitle: Otomatik Eşleşme Savunması ve İade Programı
-  overrides: 'Geçersiz Kılmalar: {n}/2'
-  loading: Canlı program yükleniyor...
-  off_week: Boş Hafta
-  week_fri: "{n}. Hafta Cum"
+  title: Başkent Rotasyonu
+  subtitle: Otomatik savunma ve satın alma programı
+  overrides: 'Değişiklikler: {n}/2'
+  loading: Güncel program yükleniyor…
+  off_week: Ara Haftası
+  week_fri: "{n}. Hafta Cuma"
   boss_window: Boss {n} Penceresi
   kvk_finale: KvK Finali
   loot_one: "{n} Kral Sandığı"
   loot_other: "{n} Kral Sandığı"
   loot_border: 2 Kral Sandığı + Çerçeve
   active: AKTİF
-  overrides_off: 'Geçersiz Kılmalar: kapalı'
-  loot_no_kob: Savaş Kralı ödülü yok
-  loot_frozen: Tutuluyor · ele geçirme yok
+  overrides_off: 'Değişiklikler: kapalı'
+  loot_no_kob: Savaş Kralı Ödülü yok
+  loot_frozen: Başkent onda kalıyor · ele geçirme yok
   no_king: Kral Yok
-  overrides_held: Krallık Savaşı beklemeye alındığında geçersiz kılmalar kapalıdır.
-  overrides_held_note: Hali hazırda çalışan savaş zamanı satın alımları ödeme yapmaya devam eder.
-  week_held: 'Krallık Savaşı o hafta beklemede: geçersiz kılma yok.'
-  week_corrected: Bir Yönetici {n}. Haftayı kimin tuttuğunu düzeltti ve bir geçersiz kılma o haftayı değiştirirdi. Önce Yönetici Araçları'nda düzeltmeyi geri alın.
-  corrected_title: 'Bir Yönetici tarafından düzeltildi: {reason}'
-  buyouts_title: Aktif Savaş Zamanı Satın Alım İadesi
-  buyouts_count: "{n} Aktif"
+  overrides_held: Krallık Savaşı beklemedeyken değişiklik yapılamaz.
+  overrides_held_note: Devam eden savaş satın almaları ödenmeye devam eder.
+  week_held: 'Krallık Savaşı o hafta beklemede: değişiklik yapılamaz.'
+  week_corrected: Bir Görevli {n}. Haftanın kime ait olduğunu düzeltti ve bir değişiklik o haftayı da değiştirirdi. Önce Görevli Araçları'nda düzeltmeyi geri alın.
+  corrected_title: 'Bir Görevli tarafından düzeltildi: {reason}'
+  buyouts_title: Süren savaş satın almaları
+  buyouts_count: "{n} aktif"
   installment: "{week}. Hafta Ödemesi:"
   payout: "{reg} & {kw}"
-  reg_gold: "+{n} Normal Altın"
-  kw_gold: "+{n} KW Altın"
+  reg_gold: "+{n} altın (normal)"
+  kw_gold: "+{n} altın (KW)"
   paid: ÖDENDİ
   pending: BEKLİYOR
   expired: SÜRESİ DOLDU
-  beneficiary: 'Lehtar:'
-  threat: "(Tehdit: {threat})"
-  red_list: Kırmızı Liste
-  wartime_buyout: Savaş Zamanı Satın Alımı
-  override_title: Program Geçersiz Kılma Bildir
-  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakibin sunucu kimliğini girin
-  target_week: Hedef KvK Haftası
-  week1_option: 1. Hafta Cuma (Boss 2 Eşleşmesi)
-  week2_option: 2. Hafta Cuma (Boss 3 Eşleşmesi)
-  opponent: Keşfedilen Rakip (Sunucu)
+  beneficiary: 'Alan ittifak:'
+  threat: "(Rakip: {threat})"
+  red_list: Kırmızı liste
+  wartime_buyout: Savaş satın alması
+  override_title: Program değişikliği iste
+  override_help: Tehlikeli bir sunucu mu keşfettiniz? Rakip sunucunun numarasını girin
+  target_week: KvK haftası
+  week1_option: 1. Hafta Cuma (Boss 2)
+  week2_option: 2. Hafta Cuma (Boss 3)
+  opponent: Keşfedilen rakip (sunucu)
   opponent_example: ör. S94, S77
-  disclaimer: "*Geçersiz kılmalar, doğrulama için Discord yönetimine bir senato teklifi gönderir."
-  dispatch: Geçersiz Kılmayı Gözden Geçir ve Gönder
-  already_scheduled: "{who} Savunma geçersiz kılmaya gerek yok."
-  defender_scheduled_who: "{ally} halihazırda {n}. Hafta için planlanmış durumda."
-  step1: 'Adım 1: Takvim Takası (0 Sandık Maliyeti)'
-  defender_step1_text: "{ally} (1 numaralı ittifak), {threat} tehdidine karşı krallık savunması için {week}. haftayı alacak."
+  disclaimer: "*Değişiklikler, doğrulanması için Discord'daki liderlere senato teklifi olarak gönderilir."
+  dispatch: Değişikliği gözden geçir ve gönder
+  already_scheduled: "{who} Değişikliğe gerek yok."
+  defender_scheduled_who: "{ally} zaten {n}. Hafta için programda."
+  step1: '1. Adım: Takvimde takas (0 sandığa mal olur)'
+  defender_step1_text: "{ally} (1 numaralı ittifak), krallığı {threat} karşısında savunmak için şu haftayı alacak: {week}."
   week_label: "{n}. Hafta"
   opponent_placeholder: "[Rakip]"
   week3_finale: '3. Hafta Finali:'
   lose_nothing: "{ally} 0 sandık kaybeder. {wlo} 0 sandık kaybeder."
-  step2: 'Adım 2: Savaş Zamanı Satın Alımı (2 Taksitli İade)'
-  step2_text: 'Bu, bu döngüdeki {second}. 3. Hafta zaten takas edildiğinden, {ally} kenara çekilir ve sandıklarla bir satın alma alır:'
-  second_override: ikinci savunma geçersiz kılma
-  distribution: "{n}. Hafta Dağıtımı:"
-  plus_gold: "+1 Normal Altın & +1 KW Altın [{tag}] için"
+  step2: '2. Adım: Savaş satın alması (2 taksitte)'
+  step2_text: 'Bu, bu döngüdeki {second}. 3. Hafta zaten takas edildiği için {ally} sırasını bırakır ve sandıkla satın alma alır:'
+  second_override: ikinci savunma değişikliği
+  distribution: "{n}. Hafta dağıtımı:"
+  plus_gold: "[{tag}] için +1 altın sandık (normal) ve +1 altın sandık (KW)"
   buyout_perks: "{ally} 2 Kral sandığı kaybeder, 4 altın sandık kazanır. {wlo} 2 Kral sandığı kazanır, 4 altın sandık kaybeder."
-  proposal_buyout: Savaş Zamanı Satın Alımını Bildir
-  proposal_swap: Savunma Takasını Bildir
-  defender_sum_second: "{ally} 2. Savunma Geçersiz Kılma"
-  defender_sum_first: "{ally} 1. Savunma Geçersiz Kılma"
-  sum_vs: "{n}. Hafta vs {threat}"
-  sum_buyout_issued: "[{tag}] Savaş Zamanı Satın Alımı Yayınlandı"
-  sum_four_gold: Toplam 4 Altın Sandık
-  sum_installment: 'Taksit {i} ({week}. Hafta):'
-  sum_installment_chests: 1 Normal Altın + 1 KW Altın
-  sum_swap: Takvim Takası
-  defender_sum_swap_text: "{ally} W{n}. Cuma'yı alır"
-  sum_promoted: "[{tag}] 3. Hafta Finaline Yükseltildi"
-  sum_promoted_text: "(2 Kral Sandığı + Güçlendirme Öğesi)"
-  defender_sum_cost: "{ally} İttifak Sandığı Maliyeti: 0"
+  proposal_buyout: Savaş satın alması iste
+  proposal_swap: Savunma takası iste
+  defender_sum_second: "{ally} 2. savunma değişikliği"
+  defender_sum_first: "{ally} 1. savunma değişikliği"
+  sum_vs: "{n}. Hafta, rakip {threat}"
+  sum_buyout_issued: "[{tag}] için savaş satın alması"
+  sum_four_gold: toplam 4 altın sandık
+  sum_installment: "{i}. taksit ({week}. Hafta):"
+  sum_installment_chests: 1 altın sandık (normal) + 1 altın sandık (KW)
+  sum_swap: Takvimde takas
+  defender_sum_swap_text: "{ally}, {n}. Haftanın Cuma gününü alır"
+  sum_promoted: "[{tag}] 3. Hafta finaline geçiyor"
+  sum_promoted_text: "(2 Kral Sandığı + güçlendirme eşyası)"
+  defender_sum_cost: "{ally} için sandık maliyeti: 0"
 rewards_planner:
-  host_week: Aktif Ev Sahipliği Haftası
-  planner_mode: Planlayıcı Modu
+  host_week: Aktif ev sahipliği haftası
+  planner_mode: Planlama modu
   submit_plan: Planı Gönder
   loading: Ödül kademeleri yükleniyor…
   load_failed: Ödül kademeleri yüklenemedi.
   add_tier: Ödül Kademesi Ekle
-  remove_bracket: Parantezi Kaldır
+  remove_bracket: Sıra grubunu kaldır
   over_capacity: 'Kapasite Aşıldı! Altın: {gold}/{gold_max}, Mor: {purple}/{purple_max}, Mavi: {blue}/{blue_max}'
-  proposal_title: Ödül Dağıtım Teklifi Sun
+  proposal_title: Ödül dağıtımı teklifi gönder
   rank_single: Sıra {n}
   rank_range: Sıra {from}–{to}
 event_presets:
-  crystal_cluster_title: Kristal Vadisi Kümesi
-  crystal_cluster_desc: Her Pazar düzenlenen Herkese Açık etkinlik
+  crystal_cluster_title: Kristal Vadisi
+  crystal_cluster_desc: Her Pazar, herkes herkese karşı
   elixir_scramble_title: İksir Mücadelesi
-  elixir_scramble_desc: Her Cuma düzenlenen Takım Savaşı etkinliği
+  elixir_scramble_desc: Her Cuma, takım savaşı
   survival_battle_title: Hayatta Kalma Savaşı
   survival_battle_desc: Ödül kazanmak için görevleri tamamlayın
   kill_event_title: Öldürme Etkinliği
   kill_event_desc: Diğer sunuculardan istilacılar geliyor! Kalkanınızı açın
-  kvk_battle_title: Krallık Savaşı (KvK)
+  kvk_battle_title: Krallığa Karşı Krallık
   kvk_battle_desc: Kraliyet Kalesi için savaş başlıyor!
   gear_upgrade_title: Ekipman Yükseltme
   gear_upgrade_desc: Ekipman yükselterek ödüller kazanın
   hunt_battle_title: Av Savaşı
-  hunt_battle_desc: Ödüller için dev yaratıkları avlayın
+  hunt_battle_desc: Ödüller için behemotları avlayın
   undead_siege_title: Ölümsüz Kuşatması
-  undead_siege_desc: 'Ölümsüzler kuşatıyor: hattı koruyun'
+  undead_siege_desc: 'Ölümsüzler kuşatıyor: hattı tutun'
   capitol_capture_title: Başkent Ele Geçirme
-  rewards_open_title: Ödüller Açıldı
-  rewards_close_title: Ödüller Kapandı
+  rewards_open_title: Ödüller açılıyor
+  rewards_close_title: Ödüller kapanıyor
   cheese_trap_title: Peynir Tuzağı
-  cheese_trap_desc: Peynir Hırsızını defetmeye yardımcı olun
+  cheese_trap_desc: Peynir Hırsızını püskürtmeye yardım edin
 alliance_planner:
   roster: 'NAP Kadrosu:'
   roster_loading: "-- İttifaklar"
@@ -1262,13 +1262,13 @@ capitol_rotation:
 ascension:
   title: İlk 4 yarışı
   week_of: Krallık Savaşı 1. Hafta, {date} haftası
-  in_progress: 'Devam ediyor: şu ana kadar {days} gün üzerinden ölçüldü.'
-  finished: 'Final: Bir Kahya onayladıktan sonra NAP sıralamaları bu toplamları takip eder; İlk 4, bir sonraki döngüden itibaren yerlerini alır.'
+  in_progress: 'Devam ediyor: şu ana kadar ölçülenler: {days}.'
+  finished: 'Sonuç: Bir Görevli onaylayınca NAP sıraları bu toplamlara göre belirlenir; ilk 4 yerlerini sonraki döngüden itibaren alır.'
   col_alliance: İttifak
   col_day: "{n}. Gün"
   col_total: Toplam
   missing_day: Bir gün eksik
-  source: Last Asylum Tracker'dan alınan güç, sıfırlamadan 10 dakika önce ölçülmüştür.
+  source: Güç değerleri Last Asylum Tracker'dan, sıfırlanmadan 10 dakika önce ölçüldü.
 image_review:
   page_title: İttifak Görselini İncele
   loading: Görsel yükleniyor...
@@ -1277,7 +1277,7 @@ image_review:
   stewards_only: İttifak görsellerini sadece Görevliler inceleyebilir.
   no_id: Bu bağlantıda görsel kimliği eksik. Discord gönderisinden tekrar açın.
   wide: Afiş (NAP Rütbeleri)
-  card: Kart (Capitol Rotasyonu)
+  card: Kart (Başkent Rotasyonu)
   frame: Avatar çerçevesi (üyelerin resimlerinin etrafında)
   sent_by: "{name} tarafından gönderildi, {when}"
   replaces: Onaylamak, ittifakın mevcut görselinin yerini alır.
@@ -1296,11 +1296,11 @@ alliance_images:
   title: İttifak görselleri
   edit: Görselleri düzenle
   done: "✓ Düzenleme bitti"
-  help: İttifakınızın Capitol Rotasyon kartının ve NAP Rütbeleri satırının arkasına bir resim ve üyelerinizin resimleri için bir çerçeve ekleyin. Bir Steward, başkaları görmeden önce her birini kontrol eder.
+  help: İttifakınızın Başkent Rotasyon kartının ve NAP Rütbeleri satırının arkasına bir resim ve üyelerinizin resimleri için bir çerçeve ekleyin. Bir Steward, başkaları görmeden önce her birini kontrol eder.
   rules: 'İttifakınızın kendi resimlerini veya oyun içi resimleri kullanın: başka ittifakların markalarını, saldırgan içerikleri veya kişisel bilgileri kullanmayın.'
   left_today: 'İttifakınız için bugün kalan hak: {left} / {max}.'
   not_ready: Görsel yüklemeleri henüz açık değil.
-  card: Capitol Rotasyon kartı
+  card: Başkent Rotasyon kartı
   wide: NAP Rütbeleri başlığı
   frame: İttifak avatar çerçevesi
   frame_spec: 'Sitedeki üyelerinizin resimlerinin etrafına çizilen bir kenarlık. Şeffaf arka planlı, 380×380 piksellik (en az 190×190) kare bir PNG dosyası oluşturun: orta kareyi (oyunun kendi çerçeveleri gibi 72 ila 308 piksel arası) şeffaf bırakın ve kenarlara doğru süsleyin. Ortanın üzerine küçük bir süsleme (örneğin bir çelenk) eklenebilir.'
@@ -2933,23 +2933,23 @@ activity:
       sub: WLO'nun feneri ve çıkartma albümü
 home_now:
   title: Şimdi
-  holder: Capitol'ü tutar
+  holder: Başkent'i elinde tutuyor
   next: Sıradaki
   left: "{time} kaldı"
-  in: "{time} içinde"
+  in: "{time} sonra"
   next_event: 'Sırada: {event}'
-  more: Bugün {n} daha
+  more: bugün {n} etkinlik daha
 home_tiles:
   yours: Araçlarınız
   quick: Hızlı erişim
   server: Sunucu
-  everyone: Herkes
+  everyone: Herkes için
   sign_in: İttifakınızın araçlarını burada görmek için giriş yapın
-  sign_in_again: Oturum süreniz doldu. Araçlarınızı görmek için tekrar giriş yapın
+  sign_in_again: Oturumunuzun süresi doldu. Araçlarınızı görmek için tekrar giriş yapın
   tools:
     standings:
       title: NAP sıralaması
-      sub: İttifak rütbeleri ve NAP içinde kimler var
+      sub: İttifak sıraları ve NAP'ta kimler var
     stats:
       title: Oyuncu istatistikleri
       sub: Liderlik tabloları, başarılar ve oyuncu arama
@@ -2957,34 +2957,34 @@ home_tiles:
       title: T10 hesaplayıcı
       sub: T10 birlikleri için hâlâ nelere ihtiyacınız var
 support:
-  title: Işıkları açık tut
-  intro_costs: LA-S78 ücretsizdir, ancak çalışması ayda biraz maliyetlidir. Yardım etmek isterseniz, bir bahşiş aşağıdaki feneri doldurur. Ay karşılandığında, kavanoz bir sonrakine kadar kapanır.
-  gift: Bahşişler gönüllü hediyelerdir. Hiçbir şey satılmaz ve vermek hiçbir şeyin kilidini açmaz.
+  title: Işıklar açık kalsın
+  intro_costs: LA-S78 ücretsizdir, ama çalışması her ay biraz masraflıdır. Yardım etmek isterseniz bahşişiniz aşağıdaki feneri doldurur. Ayın masrafı karşılanınca kumbara bir sonraki aya kadar kapanır.
+  gift: Bahşişler gönüllü hediyelerdir. Hiçbir şey satılmaz ve bahşiş vermek hiçbir şeyin kilidini açmaz.
   loading: Fener kontrol ediliyor…
-  failed: Fener şu an kontrol edilemedi. Bahşişler hala çalışıyor.
-  of_goal: bu ayki {goal} hedefin
-  month: "{month} · 1'inde tekrar başlar"
-  carried: Geçen aydan {amount} devredildi
-  surplus: "{amount} zaten gelecek aya devredildi. Teşekkürler!"
+  failed: Fener şu an kontrol edilemedi. Yine de bahşiş bırakabilirsiniz.
+  of_goal: "/ bu ayki hedef {goal}"
+  month: "{month} · ayın 1'inde yeniden başlar"
+  carried: "{amount} geçen aydan devretti"
+  surplus: "{amount} şimdiden gelecek aya devrediyor. Teşekkürler!"
   tier_bot: Discord botu
   tier_bot_for: Botun Discord'da yaptığı her şey, oyun dahil
   tier_site: Web sitesi
   tier_site_for: Barındırma, görsel depolama ve sunucu süresi
   tier_dev: Geliştirme
-  tier_dev_for: Siteyi ve oyunu oluşturmak için kullanılan AI, Claude
-  tier_progress: "{need} üzerinden {got}"
+  tier_dev_for: Claude, siteyi ve oyunu yapmak için kullanılan yapay zeka
+  tier_progress: "{got} / {need}"
   tier_done: Karşılandı
-  tip: Ko-fi üzerinden bahşiş bırak ↗
-  tip_soon: Bahşişler yakında açılıyor
-  note: Ko-fi'yi yeni bir sekmede açar. Ko-fi'den hiçbir şey bu sitede çalışmaz ve site sadece miktarı tutar, asla isminizi, e-postanızı veya mesajınızı tutmaz.
+  tip: Ko-fi'de bahşiş bırak ↗
+  tip_soon: Yakında bahşiş bırakılabilecek
+  note: Ko-fi'yi yeni sekmede açar. Bu sitede Ko-fi'ye ait hiçbir şey çalışmaz ve site yalnızca tutarı saklar; adınızı, e-postanızı veya mesajınızı asla saklamaz.
   full: "🏮 Fener dolu. Teşekkürler!"
-  full_note: Bu ay karşılandı, bu yüzden kavanoz kapalı. 1'inde tekrar açılır.
-  aria: 'Fenerin yağı: bu ayki hedefin %{pct}''si'
-  strip_title: "🏮 Işıkları açık tut"
-  steward_title: "🛠 Yönetici önizlemesi"
-  steward_note: 'Bunu sadece Yöneticiler görür. Sadece tarayıcınızdaki bu sayfayı değiştirir: hiçbir şey kaydedilmez ve diğer herkes gerçek toplamı görmeye devam eder.'
+  full_note: Bu ayın masrafı karşılandı, bu yüzden kumbara kapalı. Ayın 1'inde yeniden açılır.
+  aria: 'Fenerin yağı: bu ayki hedefin %{pct} kadarı'
+  strip_title: "🏮 Işıklar açık kalsın"
+  steward_title: "🛠 Görevli önizlemesi"
+  steward_note: 'Bunu yalnızca Görevliler görür. Bu sayfayı sadece sizin tarayıcınızda değiştirir: hiçbir şey kaydedilmez ve herkes gerçek toplamı görmeye devam eder.'
   steward_empty: Boş
-  steward_surplus: Hedefin üzerinde
+  steward_surplus: Hedefin üstünde
   steward_real: Bu ay
   steward_now: "{amount} (bu ay)"
-  strip_link: Destek →
+  strip_link: Destek ol →

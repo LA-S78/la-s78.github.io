@@ -170,6 +170,60 @@
       "ru": "Поддерживайте огонь в фонаре",
       "tr": "Feneri Yanık Tut",
       "uk": "Підтримуйте вогонь у ліхтарі"
+    },
+    "Capitol": {
+      "de": "Kapitol",
+      "es": "Capitolio",
+      "fr": "Capitole",
+      "it": "Campidoglio",
+      "ru": "Капитолий",
+      "tr": "Başkent",
+      "uk": "Капітолій"
+    },
+    "Off-Week": {
+      "de": "Off-Woche",
+      "es": "Semana de descanso",
+      "fr": "Semaine de repos",
+      "it": "Settimana di pausa",
+      "ru": "Неделя отдыха",
+      "tr": "Ara Haftası",
+      "uk": "Тиждень відпочинку"
+    },
+    "King's Commendation": {
+      "de": "Königliche Belobigung",
+      "es": "Mención del Rey",
+      "fr": "Commendation du Roi",
+      "it": "Encomio del Re",
+      "ru": "Похвала Короля",
+      "tr": "Kralın Takdiri",
+      "uk": "Подяка Короля"
+    },
+    "King of Battle Reward": {
+      "de": "Belohnung des Schlachtenkönigs",
+      "es": "Recompensa del Rey de la Batalla",
+      "fr": "Récompense du Roi de la Bataille",
+      "it": "Ricompensa del Re della Battaglia",
+      "ru": "Награда Короля Битвы",
+      "tr": "Savaş Kralı Ödülü",
+      "uk": "Нагорода Короля Битви"
+    },
+    "Wartime buyout": {
+      "de": "Kriegsabfindung",
+      "es": "Compensación de guerra",
+      "fr": "Rachat de guerre",
+      "it": "Riscatto di guerra",
+      "ru": "Военный выкуп",
+      "tr": "Savaş satın alması",
+      "uk": "Воєнний викуп"
+    },
+    "Schedule override": {
+      "de": "Umplanung",
+      "es": "Sustitución",
+      "fr": "Substitution",
+      "it": "Sostituzione",
+      "ru": "Замена",
+      "tr": "Değişiklik",
+      "uk": "Заміна"
     }
   },
   "lantern_terms": {
