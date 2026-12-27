@@ -65,24 +65,16 @@ function blackRing(data, w, h, hole, edge = RIM, hueAt = null, sat = 1) {
   }
   return out;
 }
-const turn = (f, data, w, h, file = '') =>
+const turn = (f, data, w, h, file = '', hueAt = rainbowAt(w, h)) =>
   !f.rim
     ? // (white's covers, and a book's pieces, are made their own way; its frame as a hue)
       f.id === 'white' && !file.startsWith('frame-')
       ? whiteCover(data, w, h)
-      : hueFrame(data, w, h, f.wheel ? { ...f, hueAt: rainbowAt(w, h) } : f, null)
+      : hueFrame(data, w, h, f.wheel ? { ...f, hueAt } : f, null)
     : file.startsWith('frame-')
-      ? blackRing(
-          data,
-          w,
-          h,
-          HOLES[file] || 0,
-          f.rim,
-          f.wheel ? rainbowAt(w, h) : null,
-          f.inky?.sat,
-        )
+      ? blackRing(data, w, h, HOLES[file] || 0, f.rim, f.wheel ? hueAt : null, f.inky?.sat)
       : f.inky
-        ? inkyFrame(data, w, h, f.wheel ? { ...f.inky, hueAt: rainbowAt(w, h) } : f.inky, null)
+        ? inkyFrame(data, w, h, f.wheel ? { ...f.inky, hueAt } : f.inky, null)
         : blackFrame(data, w, h, null, f.rim);
 async function save(px, w, h, path, opaque) {
   await sharp(px, { raw: { width: w, height: h, channels: 4 } })
@@ -94,6 +86,15 @@ async function save(px, w, h, path, opaque) {
 // stacked as the page shows it, so its joins stay seamless (the recolouring looks a few
 // pixels round each pixel), then cut apart again
 const pieces = files.filter((x) => x.endsWith('-top.webp')).map((x) => x.slice(0, -9));
+// The rainbow can't go round a book in pieces: its middle repeats, so the colours jumped at
+// every join (owner, 2026-12-27). It flows across and down instead, once for each repeat, so
+// the top, the middle and the bottom meet in the same colours, however tall the book (folded,
+// the top meets the bottom). Its middle is two of the painted ones, for a gentler flow.
+const RAINBOW_MIDS = 2;
+const flowAt = (w, top, repeat) => (i) => {
+  const turns = (i % w) / w + (Math.floor(i / w) - top) / repeat;
+  return (((330 - 360 * turns) % 360) + 360) % 360;
+};
 const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 
 // Every colour; black (a silver edge); and black over each colour with its own (the colour's
@@ -140,13 +141,14 @@ for (const f of all.filter((x) => !want.length || want.includes(x.id))) {
       ['top', 'mid', 'bot'].map((k) => raw(`${b}-${k}.webp`)),
     );
     const w = top.info.width;
-    const parts = [top, mid, mid, mid, bot];
+    const mids = Array(f.wheel ? RAINBOW_MIDS : 1).fill(mid);
+    const parts = [top, ...mids, ...mids, ...mids, bot];
     const h = parts.reduce((n, p) => n + p.info.height, 0);
     const stack = Buffer.concat(parts.map((p) => p.data));
-    const out = turn(f, stack, w, h);
     const row = w * 4;
     const th = top.info.height;
-    const mh = mid.info.height;
+    const mh = mid.info.height * mids.length;
+    const out = turn(f, stack, w, h, '', flowAt(w, th, mh));
     const cut = (y, n) => out.subarray(y * row, (y + n) * row);
     await save(cut(0, th), w, th, `${ROOT}${f.id}/${b}-top.webp`, true);
     await save(cut(th + mh, mh), w, mh, `${ROOT}${f.id}/${b}-mid.webp`, true);
