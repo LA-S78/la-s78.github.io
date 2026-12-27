@@ -2257,7 +2257,6 @@ usage_card:
   parts_cpu_note: Bir bölümün işlemci (CPU) kullanımı çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar bir kısmını iki kez sayabilir.
   col_vercel: Vercel kullanımı
   col_upstash: Upstash komutları
-  line_upstash_title: Upstash'i gerçek rakamıyla hizala
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
 board_pings:
   title: Planlama panosu bildirimleri

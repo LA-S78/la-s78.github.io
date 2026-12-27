@@ -2257,7 +2257,6 @@ usage_card:
   parts_cpu_note: La CPU di una parte è misurata per chiamata, quindi le chiamate simultanee possono contare parte di essa due volte.
   col_vercel: Utilizzo Vercel
   col_upstash: Comandi Upstash
-  line_upstash_title: Allinea Upstash con il valore reale
   line_upstash_help: Inserisci ciò che Upstash mostra ora. La scheda aggiungerà da lì il proprio conteggio e indicherà la differenza. Se il mese di Upstash non inizia il 1º, inserisci il giorno di inizio.
 board_pings:
   title: Notifiche bacheca pianificazione

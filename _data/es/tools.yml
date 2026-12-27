@@ -2257,7 +2257,6 @@ usage_card:
   parts_cpu_note: La CPU de una parte se mide por llamada, por lo que las llamadas que se ejecutan al mismo tiempo pueden contar parte dos veces.
   col_vercel: Uso de Vercel
   col_upstash: Comandos de Upstash
-  line_upstash_title: Alinear Upstash con su cifra real
   line_upstash_help: Escribe lo que muestra Upstash ahora. La tarjeta sumará su propio conteo a partir de ahí e indicará qué tan alejados estaban. Si el mes de Upstash no comienza el día 1, indica su día de inicio.
 board_pings:
   title: Notificaciones del tablero de planificación

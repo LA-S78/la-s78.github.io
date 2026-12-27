@@ -2257,7 +2257,6 @@ usage_card:
   parts_cpu_note: Die CPU eines Teils wird pro Aufruf gemessen, daher können gleichzeitig laufende Aufrufe Teile davon doppelt zählen.
   col_vercel: Vercel-Nutzung
   col_upstash: Upstash-Befehle
-  line_upstash_title: Upstash mit dem tatsächlichen Wert abgleichen
   line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
 board_pings:
   title: Planungsboard-Pings
