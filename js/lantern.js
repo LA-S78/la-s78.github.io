@@ -77,6 +77,7 @@ const COLOUR_IDS = [
   'copper',
   'ice',
   'rainbow',
+  'starfire',
   'white',
 ];
 // The rainbow (2026-12-25): its embers are every colour (hsl, in the embers' loop), its swatch a wheel
@@ -97,6 +98,7 @@ const EMBERS = {
   copper: ['#ffe4d6', '#f4622a', '#9a3412'],
   ice: ['#ecfeff', '#a5f3fc', '#22a3b8'],
   rainbow: ['#fdf4ff', '#e879f9', '#7c3aed'],
+  starfire: ['#eef2ff', '#a78bfa', '#4338ca'],
   white: ['#ffffff', '#e5e7eb', '#9ca3af'],
   // Black: white sparks over dark smoke (smoke() below)
   black: ['#ffffff', '#cbd5e1', '#0b0b0f'],
