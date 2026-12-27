@@ -51,6 +51,8 @@ strings: [lantern]
         </button>
         <!-- Events (api/_lantern_events.js): the gale's wind over the brazier, the oil thief beside it -->
         <div class="ln-gale" id="ln-gale" aria-hidden="true" hidden><span></span><span></span></div>
+        <!-- The shooting star crossing over the fire -->
+        <div class="ln-comet" id="ln-comet" aria-hidden="true" hidden><img alt="" width="900" height="248" decoding="async"></div>
         <img class="ln-thief" id="ln-thief" alt="" width="360" height="327" decoding="async" hidden>
         <!-- The supply caravan's merchant beside it; damp wood: rain, wet logs and steam over the flames -->
         <img class="ln-caravan" id="ln-caravan" alt="" width="480" height="447" decoding="async" hidden>
@@ -385,6 +387,7 @@ strings: [lantern]
                 <button type="button" class="btn" data-test="thief">{{ "lantern.test_thief" | t }}</button>
                 <button type="button" class="btn" data-test="caravan">{{ "lantern.test_caravan" | t }}</button>
                 <button type="button" class="btn" data-test="damp">{{ "lantern.test_damp" | t }}</button>
+                <button type="button" class="btn" data-test="star">{{ "lantern.test_star" | t }}</button>
                 {% comment %} On hold (owner, 2026-12-27; EVENT_HOLD, api/_lantern_events.js): not offered {% endcomment %}
                 <button type="button" class="btn" data-test="torches" hidden>{{ "lantern.test_torches" | t }}</button>
                 <button type="button" class="btn" data-test="chest" hidden>{{ "lantern.test_chest" | t }}</button>
