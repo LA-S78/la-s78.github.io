@@ -1281,7 +1281,12 @@ async function redrawStale(site, pressedId, env = process.env) {
 }
 
 async function doStoke(ctx, { uid, name, site }) {
-  const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const out = await stoke({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    steward: isSteward(uid),
+  });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
     // stoked: it's out of date (an edit Discord didn't take, or one still on its way), so it's

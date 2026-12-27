@@ -1018,9 +1018,9 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 **5. The site**
 
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
-the next deploy, Stewards see **Fire shape** on the Lantern page's **Fire** tab, under the
-theme: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
-screen only. Try it on the website and in the Activity, on a phone too. (It needs the storm's
+the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
+testing**: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only, unless you turn on **My real stokes**: then everyone sees it from your next stoke. Try it on the website and in the Activity, on a phone too. (It needs the storm's
 pictures in the store, under `lantern/storm/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
