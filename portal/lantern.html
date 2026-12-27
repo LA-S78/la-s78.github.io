@@ -163,12 +163,12 @@ strings: [lantern]
           <p class="ln-dupes-none" id="ln-filter-none" hidden>{{ "lantern.filter_none" | t }}</p>
           <div class="ln-cover">
             <div class="ln-spread">
-              <div class="ln-page">
-                <div class="ln-page-meta"><span id="ln-page-1">{{ "lantern.page_one" | t }}</span><span id="ln-tag-1"></span></div>
+              <div class="ln-page" data-part="one">
+                <button type="button" class="ln-page-meta ln-fold"><span id="ln-page-1">{{ "lantern.page_one" | t }}</span><span class="ln-fold-n" id="ln-page-n-1"></span>{% include ui-icon.html name="chevron" %}</button>
                 <ul class="ln-grid" id="ln-grid-1"></ul>
               </div>
-              <div class="ln-page">
-                <div class="ln-page-meta"><span id="ln-page-2">{{ "lantern.page_two" | t }}</span><span>S78</span></div>
+              <div class="ln-page" data-part="two">
+                <button type="button" class="ln-page-meta ln-fold"><span id="ln-page-2">{{ "lantern.page_two" | t }}</span><span class="ln-fold-n" id="ln-page-n-2"></span>{% include ui-icon.html name="chevron" %}</button>
                 <ul class="ln-grid" id="ln-grid-2"></ul>
               </div>
             </div>

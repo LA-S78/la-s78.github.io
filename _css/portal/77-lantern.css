@@ -1502,6 +1502,71 @@
   text-transform: uppercase;
   color: #6b4e2e;
 }
+/* The heading folds its section (a line under it shows how much is held) */
+.ln-fold {
+  position: relative;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: -10px;
+  padding: 0 0 2px;
+  border-width: 0 0 1px;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+.ln-fold:disabled {
+  cursor: default;
+}
+.ln-fold:focus-visible {
+  outline: 2px solid #8a6939;
+  outline-offset: 2px;
+}
+.ln-fold > span:first-child {
+  flex: 1;
+}
+.ln-fold::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(var(--have, 0));
+  transform-origin: left;
+}
+.ln-fold svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 0.16s ease;
+}
+.ln-fold:disabled svg {
+  display: none;
+}
+.ln-fold[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.is-folded > :not(.ln-fold) {
+  display: none;
+}
+.is-folded > .ln-fold {
+  margin-bottom: -4px;
+}
+.ln-guest.is-folded {
+  margin-top: 10px;
+  padding-bottom: 12px;
+}
+/* A sticker found in a folded section */
+.is-fresh > .ln-fold > span:first-child::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-inline-start: 8px;
+  border-radius: 50%;
+  background: #dc2626;
+}
 .ln-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1559,6 +1624,9 @@
 .ln-art .ln-shape {
   width: 70%;
   color: #8a6939;
+}
+.ln-art .ln-sil.is-waiting {
+  background: none;
 }
 /* Not found yet: the ink silhouette of the sticker, a mask (no picture to long-press) */
 .ln-art .ln-sil {
@@ -3439,11 +3507,9 @@
     margin: -30.9% 15.5% -27%;
     column-gap: 0;
   }
-  .ln-app[data-ln-cover='fire'] .ln-page:first-child {
-    padding-right: 8px;
-  }
+  .ln-app[data-ln-cover='fire'] .ln-page:first-child,
   .ln-app[data-ln-cover='fire'] .ln-page + .ln-page {
-    padding-left: 8px;
+    padding-inline: 10px;
   }
 }
 /* The ring and the book in the player's own flame colour (owner, 2026-12-18: "the ring and

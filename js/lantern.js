@@ -68,6 +68,7 @@ const ic = (name) => (window.uiIcon ? window.uiIcon(name) : '');
 const RANK_ORDER = { relic: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
 const TYPE_ORDER = { R5: 0, R4: 1, R3: 2, R2: 3, R1: 4 };
 const SORT_KEY = 'lantern-sort';
+const FOLD_KEY = 'lantern-open';
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
 const TABS = ['album', 'me', 'shop', 'trader', 'style', 'fire'];
@@ -156,6 +157,10 @@ const state = {
   // The album narrowed (owner, 2026-12-26; not kept either): one part of it ('' all), owned only
   cat: '',
   owned: false,
+  // The album's sections open on this device (the rest are folded to their heading), and those
+  // with a sticker found since they were last open
+  open: new Set(['one']),
+  fresh: new Set(),
   tab: 'album',
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
@@ -431,6 +436,68 @@ function rarityRange(list) {
   return first === last ? first : t('rarity_range', { from: first, to: last });
 }
 
+// The outlines of stickers not found yet are masks, and a browser fetches every mask on the page
+// at once (it has no lazy loading for them): each is given its picture only as it nears the
+// screen. One fetched before is drawn at once, so a redraw doesn't blink.
+const outlined = new Set();
+const outline = (src) =>
+  !outliner || outlined.has(src)
+    ? `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+    : `<span class="ln-sil is-waiting" data-sil="${src}"></span>`;
+const outliner =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (seen) => {
+          for (const { target, isIntersecting } of seen) {
+            if (!isIntersecting) continue;
+            outliner.unobserve(target);
+            outlined.add(target.dataset.sil);
+            target.style.setProperty('--sil', `url('${target.dataset.sil}')`);
+            target.classList.remove('is-waiting');
+          }
+        },
+        { rootMargin: '400px 0px' },
+      )
+    : null;
+
+/** A section's heading: its name, how many are held, and the arrow that folds it. */
+const foldHead = (title, have, all) =>
+  `<button type="button" class="ln-page-meta ln-fold" style="--have:${all ? have / all : 0}"><span>${esc(title)}</span><span class="ln-fold-n">${esc(t('guests_count', { have, all }))}</span>${ic('chevron')}</button>`;
+
+// The book's two pages lie side by side on a wide screen, so they fold only when stacked
+const stacked = window.matchMedia('(max-width: 640px)');
+
+/** Each section open or folded, as the player left it; all open while the album is narrowed. */
+function drawFolds() {
+  const narrowed = state.dupes || state.owned || !!state.cat;
+  for (const part of document.querySelectorAll('.ln-journal [data-part]')) {
+    const id = part.dataset.part;
+    const fixed = narrowed || (part.classList.contains('ln-page') && !stacked.matches);
+    const open = fixed || state.open.has(id);
+    const head = part.querySelector('.ln-fold');
+    head.disabled = fixed;
+    head.setAttribute('aria-expanded', String(open));
+    part.classList.toggle('is-folded', !open);
+    part.classList.toggle('is-fresh', !open && state.fresh.has(id));
+  }
+  if (outliner) {
+    outliner.disconnect();
+    document.querySelectorAll('.ln-journal .ln-sil.is-waiting').forEach((x) => outliner.observe(x));
+  }
+}
+
+function toggleFold(id) {
+  if (state.open.has(id)) state.open.delete(id);
+  else state.open.add(id);
+  state.fresh.delete(id);
+  try {
+    localStorage.setItem(FOLD_KEY, JSON.stringify([...state.open]));
+  } catch {
+    // (private windows: the choice lasts this visit)
+  }
+  drawFolds();
+}
+
 function drawAlbum() {
   const d = state.data;
   const mine = d.me.stickers || {};
@@ -490,7 +557,6 @@ function drawAlbum() {
   const shiny = list.filter((s) => mine[s.id]?.shiny).length;
   $('ln-journal-title').textContent = t('journal_title', { tag: d.set.alliance, set: d.set.name });
   $('ln-collected').textContent = t('collected', { have, all: list.length, shiny });
-  $('ln-tag-1').textContent = `[${d.set.alliance}]`;
   const slot = (s) => {
     const got = mine[s.id];
     // Not found yet: the sticker's outline only, drawn as a mask (owner, 2026-12-16: on phones,
@@ -500,7 +566,7 @@ function drawAlbum() {
       ? shield
       : got
         ? `<img src="${altShown(s, got) ? altSrc(s) : shinyStill(s, got.shiny) ? shinySrc(s) : src}" alt="" loading="lazy" decoding="async">`
-        : `<span class="ln-sil" style="--sil:url('${src}')"></span>`;
+        : `${outline(src)}`;
     const name = got ? esc(s.name) : t('missing');
     const label = got
       ? `${s.name}, ${rarityName(s.rarity)}${got.shiny ? `, ${t('shiny_word')}` : ''}`
@@ -561,14 +627,26 @@ function drawAlbum() {
               : afar
                 ? t('guests_afar_note')
                 : t('guests_note', { tag, own: d.set.alliance });
-      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}${fire ? ' is-fire' : ''}" aria-label="${esc(title)}">
-        <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: set.length }))}</span></div>
+      return `<section class="ln-guest${afar ? ' is-afar' : ''}${extras ? ' is-extras' : ''}${heroes ? ' is-heroes' : ''}${era ? ' is-era' : ''}${fire ? ' is-fire' : ''}" data-part="${esc(tag)}" aria-label="${esc(title)}">
+        ${foldHead(title, held, set.length)}
         <p class="ln-guest-note">${esc(note)}</p>
         <ul class="ln-grid ln-guest-grid">${set.map(slot).join('')}</ul>
       </section>`;
     })
     .join('');
   drawAchievements();
+  for (const [n, page] of [
+    [1, pageOne],
+    [2, pageTwo],
+  ]) {
+    const held = page.filter((s) => mine[s.id]).length;
+    $(`ln-page-n-${n}`).textContent = t('guests_count', { have: held, all: page.length });
+    $(`ln-page-n-${n}`).parentElement.style.setProperty(
+      '--have',
+      page.length ? held / page.length : 0,
+    );
+  }
+  drawFolds();
   // Nothing at all to show (the spares' own note says so when it's only that)
   const any = pageOne.length || pageTwo.length || tags.length || !$('ln-achieve').hidden;
   $('ln-filter-none').hidden = !narrowed || !!any || !$('ln-dupes-none').hidden;
@@ -661,8 +739,8 @@ function drawAchievements() {
   }
   const held = all.filter((a) => a.owned).length;
   const title = t('achieve_title');
-  box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
-    <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: all.length }))}</span></div>
+  box.innerHTML = `<section class="ln-guest is-achieve" data-part="achieve" aria-label="${esc(title)}">
+    ${foldHead(title, held, all.length)}
     <p class="ln-guest-note">${esc(t('achieve_note_titles'))}</p>
     <ul class="ln-grid ln-guest-grid">${list
       .map((a) => {
@@ -691,7 +769,7 @@ function drawAchievements() {
             <span class="ln-art">${
               a.owned
                 ? `<img src="${shown}" alt="" loading="lazy" decoding="async">${a.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}`
-                : `<span class="ln-sil" style="--sil:url('${src}')"></span>`
+                : `${outline(src)}`
             }</span>
             <span class="ln-crown-row"></span>
             <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
@@ -702,6 +780,7 @@ function drawAchievements() {
       })
       .join('')}</ul>
   </section>`;
+  drawFolds();
 }
 
 /** The player's Discord picture, as the sign-in kept it (Discord's own picture server only). */
@@ -2807,6 +2886,11 @@ function toastPic(p) {
 function markNew(id) {
   const slot = document.querySelector(`.ln-slot-btn[data-id="${CSS.escape(id)}"]`);
   slot?.closest('.ln-slot')?.classList.add('is-new');
+  const part = slot?.closest('[data-part].is-folded');
+  if (part) {
+    state.fresh.add(part.dataset.part);
+    drawFolds();
+  }
 }
 function announce(text) {
   $('ln-announce').textContent = '';
@@ -4318,7 +4402,16 @@ function start() {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);
   });
+  try {
+    const open = JSON.parse(stored(FOLD_KEY) || 'null');
+    if (Array.isArray(open)) state.open = new Set(open);
+  } catch {
+    // (not a list: as on a first visit)
+  }
+  stacked.addEventListener('change', () => state.data && drawFolds());
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
+    const fold = e.target.closest('.ln-fold');
+    if (fold) return toggleFold(fold.closest('[data-part]').dataset.part);
     const btn = e.target.closest('.ln-slot-btn');
     if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
     else if (btn?.dataset.ach) inspectAch(btn.dataset.ach);
