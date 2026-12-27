@@ -2194,23 +2194,23 @@ lantern_engage:
   note: 'Oyuncu sayıları, kaç farklı kişinin oynadığına dair tahminlerdir: Kimlik veya isim tutulmaz, sadece sayı tutulur. İki farklı yerden oynayan bir oyuncu "Oyuncular" kısmında bir kez, her bir yer için de birer kez sayılır. Sayfanın otomatik kontrolleri sayılmaz, sadece oyuncuların yaptıkları sayılır; albüm ve mağaza sayfada her zaman ekranda olduğu için sadece Discord''da sayılırlar.'
 usage_card:
   loading: Yükleniyor…
-  failed: 'Kullanım verileri yüklenemedi: {error}'
+  failed: 'Kullanım rakamları yüklenemedi: {error}'
   reload: Yenile
-  meter_commands: Upstash depolama komutları
+  meter_commands: Upstash mağaza komutları
   state_ok: Tamam
-  state_watch: İzleniyor
-  state_over: Ay sonunda aşıldı
-  bar_label: "%{used} kullanıldı, ay sonunda %{projected} olacak"
+  state_watch: İzle
+  state_over: Ay sonu itibarıyla aşıldı
+  bar_label: "%{used} kullanıldı, ay sonuna kadar %{projected} olması bekleniyor"
   sites: Canlı {live} · test sitesi {dev}
-  lined_from: "{when} tarihinde gerçek rakamlarla eşleştirildi"
+  lined_from: "{when} tarihinde gerçek rakamla hizalandı"
   flag_passes: "{what}: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında ücretsiz limit aşılacak."
   flag_over: "{what}: {n} kullanıldı, ücretsiz limit aşıldı."
   parts_title: Bugünkü kullanımın dağılımı
-  outside_cpu: 'Çağrıların dışında: {starts} başlangıç {n} sunucu ({each} civarında her biri) · {after} yanıtlamadan sonra (resimler, canlı güncellemeler, kaydetme) ve çağrılar arasında.'
-  nothing_yet: Bugün henüz bir şey sayılmadı.
-  col_part: Sitenin parçası
-  col_commands: Depolama komutları
-  col_cpu: CPU
+  outside_cpu: 'Çağrı dışı: {starts} başlangıç {n} sunucu (her biri yaklaşık {each}) · {after} cevap sonrası (görseller, canlı güncellemeler, kaydetme) ve çağrılar arası.'
+  nothing_yet: Bugün henüz hiçbir şey sayılmadı.
+  col_part: Site bölümü
+  col_commands: Mağaza komutları
+  col_cpu: İşlemci (CPU)
   col_calls: Çağrılar
   part_lantern-discord: Discord'da Lantern (butonlar, albümler, profiller, turlar)
   part_lantern-page: Lantern sayfası (web sitesi ve Aktivite)
@@ -2218,11 +2218,11 @@ usage_card:
   part_lantern-check: 1 dakikalık Lantern kontrolü (Discord mesajının rengi)
   part_board: Planlama panosu ve harita
   part_discord: Diğer Discord komutları ve butonları
-  part_site: Diğer her şey (sayfalar, Steward araçları, oturum açma)
+  part_site: Diğer her şey (sayfalar, Steward araçları, giriş)
   days_title: Son 7 gün
   col_day: Gün (UTC)
-  day_today: "{day} (şimdiye kadar)"
-  hours: "{h} s {m} dk"
+  day_today: "{day} (şu ana kadar)"
+  hours: "{h} sa {m} dk"
   minutes: "{m} dk {s} sn"
   seconds: "{s} sn"
   field_commands: Bu ayki Upstash komutları
@@ -2231,8 +2231,34 @@ usage_card:
   saved: Kaydedildi.
   fewer: daha az
   more: daha fazla
-  apart: "{what}, {when} tarihinde eşleştirildi: site gerçek rakamdan %{pct} {dir} saymıştı."
-  apart_late: "{what}, {when} tarihinde eşleştirildi: site gerçek rakamdan %{pct} {dir} saymıştı (saymaya sadece {since} tarihinde başladığı için, bu önceki dönemi de içerir)."
+  apart: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı."
+  apart_late: "{what}, {when} tarihinde hizalandı: site gerçek rakamdan %{pct} {dir} saydı (sayıma yalnızca {since} tarihinde başladığı için, bu önceki verileri de içerir)."
+  costs_title: Maliyetler
+  costs_updated: "{when} tarihinde güncellendi. Maliyetler günde bir kez toplanır, bu nedenle yaklaşık bir gün geriden gelir."
+  costs_never: Günlük rakamlar henüz ulaşmadı.
+  costs_failed: Toplanamadı. GitHub'daki "Maliyetleri topla" işi bunun nedenini belirtiyor.
+  costs_old: Son deneme başarısız oldu, bu nedenle rakamlar {when} tarihinden kalma.
+  costs_stale: '{when} tarihinden beri hiçbir veri ulaşmadı. GitHub''daki "Maliyetleri topla" işini kontrol edin.'
+  month_so_far: Bu ay şu ana kadar
+  month_expected: Ay sonuna kadar beklenen
+  costs_note: 'Vergiler hariç ABD doları cinsinden. Bu toplama dahil olmayanlar: {list}.'
+  not_connected: Henüz bağlanmadı
+  not_connected_help: Anahtarı GitHub'a eklenmedi.
+  free_plan: Ücretsiz plan
+  vercel_used: Dahil edilen {included} miktarın {used} kadarı kullanıldı · ay sonuna kadar {projected} bekleniyor
+  vercel_over: 'Vercel: bu hızla aylık kullanım yaklaşık {n} olacak. Dahil edilen {included} miktarı aşan kısım ek olarak ücretlendirilir.'
+  cloudflare_none: Bu ay ücret yansıtılmadı
+  cloudflare_charged: Ay sonuna kadar {projected} bekleniyor
+  upstash_used: "{limit} komutun {used} kadarı ({pct}%) · ay sonuna kadar {projected} bekleniyor · site tarafından sayılmıştır"
+  ably_used: 'Bu ay {messages} mesaj · aynı anda en yüksek bağlantı sayısı: {peak}'
+  open_cost: Maliyet sayfasını aç
+  open_usage: Kullanım sayfasını aç
+  not_collected: Otomatik olarak toplanmadı
+  parts_cpu_note: Bir bölümün işlemci (CPU) kullanımı çağrı başına ölçülür, bu nedenle aynı anda çalışan çağrılar bir kısmını iki kez sayabilir.
+  col_vercel: Vercel kullanımı
+  col_upstash: Upstash komutları
+  line_upstash_title: Upstash'i gerçek rakamıyla hizala
+  line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…

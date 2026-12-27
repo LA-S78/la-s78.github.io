@@ -2193,32 +2193,32 @@ lantern_engage:
   col_players: Spieler
   note: 'Die Spielerzahlen sind Schätzungen: Es werden keine IDs oder Namen gespeichert, nur Anzahlen. Ein Spieler, der zwei Orte nutzt, zählt einmal bei „Spieler“ und einmal an jedem Ort. Automatische Seitenprüfungen werden nicht gezählt, nur Spieleraktivitäten; da Album und Shop auf der Seite immer sichtbar sind, werden sie nur in Discord gezählt.'
 usage_card:
-  loading: Lädt…
-  failed: 'Die Nutzungszahlen konnten nicht geladen werden: {error}'
+  loading: Lädt...
+  failed: 'Die Nutzungsdaten konnten nicht geladen werden: {error}'
   reload: Aktualisieren
   meter_commands: Upstash-Store-Befehle
   state_ok: OK
   state_watch: Beobachten
-  state_over: Zum Monatsende überschritten
-  bar_label: "{used}% genutzt, {projected}% bis zum Monatsende"
-  sites: Live {live} · Test-Seite {dev}
-  lined_from: abgeglichen mit dem echten Wert am {when}
-  flag_passes: "{what}: bei diesem Tempo endet der Monat bei ca. {n}, Überschreitung des Gratis-Limits um den {when}."
-  flag_over: "{what}: {n} genutzt, Gratis-Limit überschritten."
-  parts_title: Wohin die heutige Nutzung floss
-  outside_cpu: 'Außerhalb der Aufrufe: {starts} starten {n} Server (ca. {each} jeweils) · {after} nach dem Antworten (Bilder, Live-Updates, Speichern) und zwischen Aufrufen.'
+  state_over: Überschritten bis Monatsende
+  bar_label: "{used}% verbraucht, {projected}% bis zum Monatsende"
+  sites: Live {live} · Testseite {dev}
+  lined_from: abgeglichen mit dem tatsächlichen Wert am {when}
+  flag_passes: "{what}: Bei diesem Tempo endet der Monat bei etwa {n}, das kostenlose Limit wird am {when} überschritten."
+  flag_over: "{what}: {n} verbraucht, über dem kostenlosen Limit."
+  parts_title: Verteilung der heutigen Nutzung
+  outside_cpu: 'Außerhalb der Aufrufe: {starts} beim Starten von {n} Servern (etwa {each} pro Server) · {after} nach der Antwort (Bilder, Live-Updates, Speichern) und zwischen den Aufrufen.'
   nothing_yet: Heute wurde noch nichts gezählt.
   col_part: Teil der Seite
   col_commands: Store-Befehle
   col_cpu: CPU
   col_calls: Aufrufe
-  part_lantern-discord: Laterne in Discord (Buttons, Alben, Profile, Runden)
-  part_lantern-page: Laternen-Seite (Webseite und Aktivität)
-  part_check: 5-Minuten-Check (Erinnerungen, Laternen-Nachricht, tägliche Aufgaben)
-  part_lantern-check: 1-Minuten-Laternen-Check (die Farbe der Discord-Nachricht)
+  part_lantern-discord: Lantern in Discord (Buttons, Alben, Profile, Runden)
+  part_lantern-page: Lantern-Seite (Website und Aktivität)
+  part_check: 5-Minuten-Prüfung (Erinnerungen, Lantern-Nachricht, tägliche Jobs)
+  part_lantern-check: 1-Minuten-Lantern-Prüfung (Farbe der Discord-Nachricht)
   part_board: Planungsboard und Karte
-  part_discord: Andere Discord-Befehle und Buttons
-  part_site: Alles andere (Seiten, Steward-Tools, Anmelden)
+  part_discord: Weitere Discord-Befehle und Buttons
+  part_site: Alles andere (Seiten, Steward-Tools, Anmeldung)
   days_title: Letzte 7 Tage
   col_day: Tag (UTC)
   day_today: "{day} (bisher)"
@@ -2226,13 +2226,39 @@ usage_card:
   minutes: "{m} Min. {s} Sek."
   seconds: "{s} Sek."
   field_commands: Upstash-Befehle diesen Monat
-  field_upstash_day: Upstash-Monat beginnt an Tag
+  field_upstash_day: Upstash-Monat beginnt am Tag
   save: Speichern
   saved: Gespeichert.
   fewer: weniger
   more: mehr
-  apart: "{what}, abgeglichen {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert."
-  apart_late: "{what}, abgeglichen {when}: die Seite hat {pct}% {dir} gezählt als der echte Wert (sie begann erst am {since} zu zählen, daher beinhaltet dies, was davor kam)."
+  apart: "{what}, abgeglichen am {when}: Die Seite hat {pct}% {dir} gezählt als der tatsächliche Wert."
+  apart_late: "{what}, abgeglichen am {when}: Die Seite hat {pct}% {dir} gezählt als der tatsächliche Wert (da erst am {since} mit der Zählung begonnen wurde, ist der Zeitraum davor enthalten)."
+  costs_title: Kosten
+  costs_updated: Aktualisiert am {when}. Die Kosten werden einmal täglich erhoben und hängen etwa einen Tag hinterher.
+  costs_never: Die Tageswerte sind noch nicht eingetroffen.
+  costs_failed: Die Erhebung ist fehlgeschlagen. Der "Collect costs"-Job auf GitHub gibt Aufschluss über den Grund.
+  costs_old: Der letzte Versuch ist fehlgeschlagen, daher stammen diese Werte vom {when}.
+  costs_stale: Seit {when} sind keine neuen Daten eingetroffen. Überprüfe den "Collect costs"-Job auf GitHub.
+  month_so_far: Diesen Monat bisher
+  month_expected: Erwartet bis Monatsende
+  costs_note: 'In US-Dollar, vor Steuern. Nicht in dieser Summe enthalten: {list}.'
+  not_connected: Noch nicht verbunden
+  not_connected_help: Der Schlüssel wurde auf GitHub noch nicht hinzugefügt.
+  free_plan: Kostenloser Plan
+  vercel_used: "{used} von {included} inklusive verbraucht · {projected} bis zum Monatsende erwartet"
+  vercel_over: 'Vercel: Bei diesem Tempo liegt die monatliche Nutzung bei etwa {n}. Alles über den inkludierten {included} wird zusätzlich berechnet.'
+  cloudflare_none: Diesen Monat keine Kosten
+  cloudflare_charged: "{projected} bis zum Monatsende erwartet"
+  upstash_used: "{used} von {limit} Befehlen ({pct}%) · {projected} bis zum Monatsende erwartet · von der Seite gezählt"
+  ably_used: "{messages} Nachrichten diesen Monat · Spitzenlast an Verbindungen: {peak}"
+  open_cost: Kosten-Seite öffnen
+  open_usage: Nutzungs-Seite öffnen
+  not_collected: Nicht automatisch erhoben
+  parts_cpu_note: Die CPU eines Teils wird pro Aufruf gemessen, daher können gleichzeitig laufende Aufrufe Teile davon doppelt zählen.
+  col_vercel: Vercel-Nutzung
+  col_upstash: Upstash-Befehle
+  line_upstash_title: Upstash mit dem tatsächlichen Wert abgleichen
+  line_upstash_help: Gib den aktuellen Wert von Upstash ein. Die Karte berechnet dann von dort an weiter und zeigt die Abweichung an. Falls der Upstash-Monat nicht am 1. beginnt, gib den Starttag an.
 board_pings:
   title: Planungsboard-Pings
   loading: Wird geladen…
