@@ -586,6 +586,27 @@
 .ln-caravan[hidden] {
   display: none;
 }
+/* The sealed chest, on the floor where the thief and the trader stand (smaller). Opened, its
+   picture is wider by the chain spilled at its sides: the chest itself stays the same size */
+.ln-strongbox {
+  position: absolute;
+  left: -8%;
+  bottom: 2%;
+  z-index: 2;
+  width: 36%;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+  animation: ln-arrive 0.8s ease-out;
+}
+.ln-strongbox[data-pose='open'] {
+  left: -10.2%;
+  width: 40.2%;
+  animation: ln-thief-caught 0.5s ease-out;
+}
+.ln-strongbox[hidden] {
+  display: none;
+}
 @keyframes ln-arrive {
   from {
     opacity: 0;
@@ -668,6 +689,7 @@
   .ln-gale::after,
   .ln-thief,
   .ln-caravan,
+  .ln-strongbox,
   .ln-rain {
     animation: none;
   }
@@ -1819,6 +1841,15 @@
   bottom: 13%;
   width: 32%;
 }
+.ln-app.has-scene .ln-strongbox {
+  left: 12%;
+  bottom: 13%;
+  width: 20%;
+}
+.ln-app.has-scene .ln-strongbox[data-pose='open'] {
+  left: 10.8%;
+  width: 22.3%;
+}
 /* The Style tab's character: a line that opens a grid of faces, four across (drawChars) */
 .ln-chars > summary {
   cursor: pointer;
@@ -1987,8 +2018,10 @@
   font-weight: 700;
 }
 /* An event's thief or trader stands on the left: the townsfolk there step away */
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager[data-side='l'],
-.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden])) .ln-villager-name[data-side='l'] {
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+  .ln-villager[data-side='l'],
+.ln-stage:has(.ln-thief:not([hidden]), .ln-caravan:not([hidden]), .ln-strongbox:not([hidden]))
+  .ln-villager-name[data-side='l'] {
   display: none;
 }
 @keyframes ln-villager-in {

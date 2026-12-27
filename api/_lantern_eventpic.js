@@ -44,13 +44,26 @@ const SIGNAL = {
   scene: { w: 0.11, side: 0.1, top: 0.012, sag: 0.035, band: 0 },
   classic: { w: 0.15, side: 0.03, top: 0.02, sag: 0.03, band: 0.42 },
 };
-export const ARTS = ['gale', 'peek', 'caught', 'caravan', 'paid', 'damp', ...SIGNALS];
+export const ARTS = [
+  'gale',
+  'peek',
+  'caught',
+  'caravan',
+  'paid',
+  'damp',
+  'chest',
+  'chestopen',
+  ...SIGNALS,
+];
 /** Who stands beside the brazier: their picture, and their width (in a scene; on Classic). */
 const FIGURES = {
   peek: { file: 'thief-peek.webp', scene: 0.26, left: 0.11, classic: 0.58, room: 0.45 },
   caught: { file: 'thief-caught.webp', scene: 0.26, left: 0.11, classic: 0.58, room: 0.45 },
   caravan: { file: 'caravan-wait.webp', scene: 0.35, left: 0.03, classic: 0.66, room: 0.5 },
   paid: { file: 'caravan-paid.webp', scene: 0.35, left: 0.03, classic: 0.66, room: 0.5 },
+  // The sealed chest, smaller than a person; opened, its chain spills wider (the same chest size)
+  chest: { file: 'chest-sealed.webp', scene: 0.2, left: 0.12, classic: 0.46, room: 0.4 },
+  chestopen: { file: 'chest-open.webp', scene: 0.223, left: 0.108, classic: 0.51, room: 0.4 },
 };
 /** In a scene a figure's feet are this far up the picture: on the open floor, behind the
  *  crates and gifts at the front (scene-front.webp, _scripts/lantern_scene_props.py). As the

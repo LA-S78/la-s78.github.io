@@ -379,6 +379,7 @@ function eventArt(ev) {
   if (ev.kind === 'caravan') return ev.on ? 'caravan' : ev.result === 'solved' ? 'paid' : null;
   // The signal lanterns hung over the fire, as they burn now (one picture a pattern)
   if (ev.kind === 'torches') return ev.on ? signalArt(ev.lit) : null;
+  if (ev.kind === 'chest') return ev.on ? 'chest' : ev.result === 'solved' ? 'chestopen' : null;
   if (ev.kind !== 'thief') return null;
   if (ev.on) return 'peek';
   return ev.caught ? 'caught' : null;

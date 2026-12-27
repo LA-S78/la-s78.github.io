@@ -1068,7 +1068,7 @@ function drawEvent() {
           )
           .join(
             '',
-          )}</div><button type="button" class="btn btn-primary ln-ev-btn" data-ev="chest"${picks.every((x) => x !== null) ? '' : ' disabled'}>🔐 ${esc(t('chest_btn'))}</button>`
+          )}</div><button type="button" class="btn btn-primary ln-ev-btn" data-ev="chest"${picks.every((x) => x !== null) ? '' : ' disabled'}>${icon('lock', 84, 96)} ${esc(t('chest_btn'))}</button>`
       : '';
     acts.innerHTML = `<div class="ln-chest">${tries}${dials}</div>`;
   } else if (ev.kind === 'torches') {
@@ -1257,6 +1257,16 @@ function drawEventArt(ev) {
     caravan.dataset.pose = stop;
     caravan.src = `${EVENT_ART}caravan-${stop}.webp`;
     caravan.height = stop === 'wait' ? 447 : 431;
+  }
+  // The sealed chest on the floor; thrown open once the code is found
+  const box = $('ln-strongbox');
+  const lid = ev?.kind === 'chest' ? (ev.on ? 'sealed' : ev.result === 'solved' ? 'open' : '') : '';
+  box.hidden = !lid;
+  if (lid && box.dataset.pose !== lid) {
+    box.dataset.pose = lid;
+    box.src = `${EVENT_ART}chest-${lid}.webp`;
+    box.width = lid === 'sealed' ? 420 : 469;
+    box.height = lid === 'sealed' ? 352 : 413;
   }
   const thief = $('ln-thief');
   const pose = ev?.kind === 'thief' ? (ev.on ? 'peek' : ev.caught ? 'caught' : '') : '';
