@@ -250,7 +250,10 @@ export const flameOf = (id) => {
  * `trial` in their hash, '<shape>/<colour>[-starfire][-black]' ('' : off); it counts only while
  * they are a Steward (stoke() in api/_lantern.js), and is told on the beacon as `last.shape`.
  */
-const SHAPES = { storm: { dir: 'storm/v1', colours: ['indigo', 'gold'] } };
+const SHAPES = {
+  storm: { dir: 'storm/v1', colours: ['indigo', 'gold'] },
+  phoenix: { dir: 'phoenix/v1', colours: ['gold'] },
+};
 /**
  * A trial choice read: { shape (the choice as kept), folder (its pictures', under lantern/ in the
  * picture store), flame (the game's own look nearest to it,
