@@ -40,7 +40,7 @@ There are two places to test:
       next rewarded stoke is (**My rewards now** in the panel clears it). The drop chance follows
       the oil (**Oil 95%**: 20% and "Best drop odds"; **Oil 30%**: 5%). Let it go cold: level 1,
       the best streak kept. In Discord the message reads "Level n · lit … · best n".
-- [ ] **Events:** test panel **A gale now**: a box above the Stoke button and a line and a
+- [ ] **Events:** test panel **A gale now**: a box under the Stoke button and a line and a
       🛡️ button on the Discord message; the oil falls three times as fast. Four players shield
       it (each +10 XP, +4 coins): "held off by …". **An oil thief now**: five barrels; each player
       searches one (the searched ones grey out); the finder gets +20 XP, +10 coins and the stolen
