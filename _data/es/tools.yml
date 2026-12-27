@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/tools.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
   move_up: Subir
@@ -2410,8 +2410,8 @@ lantern:
   sort_type: Por rango
   sort_rarity: Por rareza
   dupes_toggle: Duplicados
-  dupes_none: 'Aún no tienes copias sobrantes: un sticker aparece aquí una vez que tienes dos del mismo tipo (dos normales, o dos Brillantes).'
-  tabs_label: Las partes del juego
+  dupes_none: 'Aún no tienes copias sobrantes: un sticker aparece aquí una vez que tienes dos del mismo tipo (dos normales o dos Brillantes).'
+  tabs_label: Partes del juego
   tab_album: Álbum
   tab_me: Perfil
   tab_shop: Tienda
@@ -2480,8 +2480,12 @@ lantern:
   inspect_have_one: Tienes {n} copia
   inspect_have_other: Tienes {n} copias
   rank_r5: Líder de alianza (R5)
+  store_try: Probar la imagen de tormenta
+  store_note: Solo para administradores. Muestra una imagen de tormenta de la nueva tienda de imágenes, solo en tu pantalla.
+  store_ok: La imagen de tormenta se cargó en {n} segundos.
+  store_bad: La imagen de tormenta no se cargó, así que permanece el fuego normal.
   test_title: Panel de prueba
-  test_note: 'Solo administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio en vivo.'
+  test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio en vivo.'
   test_drop: Soltar un sticker
   test_drop_shiny: Soltar un Brillante
   test_end_cooldown: Finalizar el enfriamiento
@@ -2492,7 +2496,7 @@ lantern:
   notice_close: Cerrar
   info_toggle: Información
   live_on: 'Actualizaciones en vivo: encendido.'
-  live_connecting: 'Actualizaciones en vivo: conectando…'
+  live_connecting: 'Actualizaciones en vivo: conectando...'
   live_off: 'Actualizaciones en vivo: apagado ({why}). En su lugar, la página verifica cada 30 segundos.'
   live_channel: canal
   live_off_plain: 'Actualizaciones en vivo: apagado. En su lugar, la página verifica cada 30 segundos.'
@@ -2609,7 +2613,7 @@ lantern:
   test_wipe_stickers_confirm: "¿Limpiar los stickers de cada jugador de prueba? Sus niveles, XP y la baliza permanecen."
   test_done: Cambio de prueba realizado.
   round_title: "✨ ¡Chispas se elevan desde la baliza!"
-  round_help: Toca una linterna (o presiona 1-5) cuando una chispa la alcance. El primero en atrapar una chispa se la queda.
+  round_help: Toca una linterna (o presiona 1–5) cuando una chispa la alcance. El primero en atrapar una chispa se la queda.
   round_lanterns: 'Linternas: atrapa una chispa'
   round_lantern_0: Linterna roja
   round_lantern_1: Linterna naranja
@@ -2618,7 +2622,7 @@ lantern:
   round_lantern_4: Linterna azul
   round_started: 'Ha comenzado una ronda de chispas: ¡atrapa las chispas a medida que llegan a las linternas!'
   round_caught: "¡Atrapada! +{xp} XP, +{coins} monedas."
-  round_shiny: "🌟 ¡Encontraste un sticker brillante entre las brasas: {name} ({rarity}, +{xp} XP)!"
+  round_shiny: "🌟 ¡Encontraste un sticker Brillante entre las brasas: {name} ({rarity}, +{xp} XP)!"
   round_shiny_other: "🌟 {name} encontró un sticker Brillante entre las brasas: {sticker} ({rarity})."
   round_taken: Alguien fue más rápido.
   round_none: 'No hay chispa allí: espera un momento.'
@@ -2691,7 +2695,7 @@ lantern:
   trader_goal_note: Monedas de todos esta semana
   trader_goal_done: Se alcanzó el objetivo de esta semana. Uno nuevo comienza el lunes.
   favour_on: "¡Alcanzado! La probabilidad de caída de todos es un {pct}% mayor, termina {when}."
-  trader_gave: Disté {n} monedas al objetivo de la alianza. ¡Gracias!
+  trader_gave: Diste {n} monedas al objetivo de la alianza. ¡Gracias!
   trader_reached: "¡Se alcanzó el objetivo! La probabilidad de caída de todos es un {pct}% mayor por un tiempo."
   embers_title: Estilos de brasas
   embers_note: Elige lo que se eleva del fuego en esta página. Al igual que el color de tu llama, se muestra para todos desde tu próxima alimentación hasta que alguien más alimente. Los estilos comprados son tuyos para siempre. No se muestra en la imagen de Discord.
@@ -2705,7 +2709,7 @@ lantern:
   ember_use: Usarlo
   ember_in_use: En uso
   ember_now: Tus brasas ahora son {name}, a partir de tu próxima alimentación.
-  ember_bought: "{name} es tuyo, y en uso desde tu próxima alimentación."
+  ember_bought: "{name} es tuyo, y en uso a partir de tu próxima alimentación."
   ember_match: Coincidir con el color de mi llama
   ember_match_on: 'Encendido: tu estilo de brasa toma los colores de tu llama.'
   ember_match_off: 'Apagado: tu estilo de brasa mantiene sus propios colores.'
@@ -2768,7 +2772,7 @@ lantern:
   flame_now: Tus alimentaciones ahora arden en {name}.
   flame_bought: "{name} es tuyo: tus alimentaciones arden en él ahora."
   looks_title: Marcos y portadas
-  looks_note: Un marco alrededor de tu imagen en tu perfil, y una portada para tu álbum. Los demás también los ven. Los comprados son tuyos para siempre.
+  looks_note: Un marco alrededor de tu imagen en tu perfil y una portada para tu álbum. Los demás también los ven. Los comprados son tuyos para siempre.
   look_frame_fire: Anillo de fuego
   look_cover_fire: Tomo ardiente
   look_frame_none: Marco simple

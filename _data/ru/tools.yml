@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/tools.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
   move_up: Переместить вверх
@@ -280,11 +280,11 @@ chart_editor:
   preview_empty: Вставьте таблицу выше, чтобы увидеть график.
   size: "{rows} × {columns}"
   rows_one: "{n} строка"
-  rows_few: "{n} строки"
   rows_other: "{n} строк"
+  rows_few: "{n} строки"
   columns_one: "{n} столбец"
-  columns_few: "{n} столбца"
   columns_other: "{n} столбцов"
+  columns_few: "{n} столбца"
   at_most_500: "(максимум 500)"
   labels: Имена (метки)
   numbers_to_show: Числа для отображения
@@ -391,18 +391,18 @@ nominate:
   paste_add: Добавить эти
   already_listed: 'Уже в списке: {name}.'
   not_added_one: '1 пропущен: не хватает сундуков.'
-  not_added_few: "{n} пропущены: не хватает сундуков."
   not_added_other: "{n} пропущено: не хватает сундуков."
+  not_added_few: "{n} пропущены: не хватает сундуков."
   needs_names_one: Нужно имя для 1 сундука
-  needs_names_few: Нужны имена для {n} сундуков
   needs_names_other: Нужны имена для {n} сундуков
+  needs_names_few: Нужны имена для {n} сундуков
   handed_out: 'Раздает Король: остается'
   beyond_chests: 'Для этого имени не осталось сундуков: удалите его или кого-то выше.'
   use_name: Использовать {name}
   name_unknown_saved: Нет в списке участников [{tag}] (все равно сохранено)
   to_check_one: 1 на проверку
-  to_check_few: "{n} на проверку"
   to_check_other: "{n} на проверку"
+  to_check_few: "{n} на проверку"
   players_label: Ваши игроки, лучшие первыми
   players_placeholder: Имена или ID игроков, лучшие первыми…
   id_found: Введено как ID игрока {id}
@@ -418,11 +418,11 @@ nominate:
   sheet_undo: Отменить
   list_undone: Вернулись к списку, как был.
   pasted_one: Добавлено 1 имя из вашего списка.
-  pasted_few: Добавлено {n} имени из вашего списка.
   pasted_other: Добавлено {n} имен из вашего списка.
+  pasted_few: Добавлено {n} имени из вашего списка.
   skipped_listed_one: 1 уже был в списке.
-  skipped_listed_few: "{n} уже были в списке."
   skipped_listed_other: "{n} уже были в списке."
+  skipped_listed_few: "{n} уже были в списке."
   notice_close: Закрыть
   sheet_filled: Заполнено {n} имен из таблицы.
   sheet_filled_week: Заполнено {n} имен из таблицы ({week}).
@@ -443,11 +443,11 @@ nominate:
   named: "{n} названо"
   still_need_name: "{n} все еще нужно имя"
   too_many_one: Лишнее 1 имя
-  too_many_few: Лишние {n} имени
   too_many_other: Лишние {n} имен
+  too_many_few: Лишние {n} имени
   remove_names_one: 'Удалить 1 имя: сундуков не хватает'
-  remove_names_few: 'Удалить {n} имени: сундуков не хватает'
   remove_names_other: 'Удалить {n} имен: сундуков не хватает'
+  remove_names_few: 'Удалить {n} имени: сундуков не хватает'
   chest_view: Какие сундуки показать
   view_if_won: Если ВК выиграна
   saved: Сохранено. Вы можете изменить это до {when}.
@@ -675,8 +675,8 @@ calendar:
   day_tomorrow: Завтра
   day_yesterday: Вчера
   events_count_one: "{n} событие"
-  events_count_few: "{n} события"
   events_count_other: "{n} событий"
+  events_count_few: "{n} события"
   nothing_planned: Ничего не запланировано
   now_line: Сейчас · {time} GT
   local_time: "{time} местное"
@@ -803,8 +803,8 @@ kings_scheduler:
   boss_window: Окно Босса {n}
   kvk_finale: Финал KvK
   loot_one: "{n} Королевский сундук"
-  loot_few: "{n} Королевских сундука"
   loot_other: "{n} Королевских сундуков"
+  loot_few: "{n} Королевских сундука"
   loot_border: 2 Королевских сундука + Рамка
   active: АКТИВНО
   overrides_off: 'Замены: выкл'
@@ -1115,8 +1115,8 @@ map_planner:
   share_copied: 'Ссылка скопирована: вставьте её в Discord или сообщение.'
   share_copy_prompt: Скопировать ссылку на план
   share_loaded_one: Общий план открыт в режиме планировщика ({n} изменение).
-  share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
   share_loaded_other: Общий план открыт в режиме планировщика ({n} изменений).
+  share_loaded_few: Общий план открыт в режиме планировщика ({n} изменения).
   share_replace: Открыть этот план вместо вашего? Ваш план на этом устройстве будет заменен.
   share_replace_ok: Открыть общий план
   share_nothing: Эта ссылка не вносит изменений в текущую карту.
@@ -1144,8 +1144,8 @@ map_planner:
   no_claims: Нет территорий у альянсов.
   no_buffs: Нет назначенных баффов
   cities_one: "{n} город"
-  cities_few: "{n} города"
   cities_other: "{n} городов"
+  cities_few: "{n} города"
   col_alliance: Альянс
   col_holdings: Владения
   col_buffs: Активные баффы
@@ -1395,11 +1395,11 @@ stats:
   ach_none: Еще недостаточно накоплено данных за дни.
   value_kills: "{n} убийств"
   value_levels_one: "+1 уровень"
-  value_levels_few: "+{n} уровня"
   value_levels_other: "+{n} уровней"
+  value_levels_few: "+{n} уровня"
   value_days_one: 1 день
-  value_days_few: "{n} дня"
   value_days_other: "{n} дней"
+  value_days_few: "{n} дня"
   list_label: Какой список
   list_strongest: Сильнейшие
   list_week: Прирост за неделю
@@ -1800,8 +1800,8 @@ migration:
   table_applications: Заявки
   table_blacklist: Черный список
   players_one: "{count} игрок"
-  players_few: "{count} игрока"
   players_other: "{count} игроков"
+  players_few: "{count} игрока"
   not_linked: таблица еще не привязана
   link_intro: 'Привяжите таблицу: выберите вкладку и ячейки, столбец с именами и столбец с ID игроков (поиск по ID), затем отметьте другие столбцы для отображения, например, заметки или статус (принят/отклонен). До {max} игроков.'
   search: Поиск по именам, ID, заметкам...
@@ -1809,19 +1809,19 @@ migration:
   settings: Таблица и столбцы
   status: 'Таблица "{tab}" {range} · чтение {sheet} · проверено игроков: {players}'
   refresh_left_one: осталось {count} обновление на сегодня
-  refresh_left_few: осталось {count} обновления на сегодня
   refresh_left_other: осталось {count} обновлений на сегодня
+  refresh_left_few: осталось {count} обновления на сегодня
   refresh_none_left: обновления на сегодня закончились
   refresh_at: следующее обновление через {time}
   refresh_running: обновление...
   sheet_error: 'Не удалось прочитать таблицу, показана последняя копия: {error}'
   looking_up: Чтение таблицы и поиск игроков...
   looking_up_left_one: Поиск игроков... осталось {count}.
-  looking_up_left_few: Поиск игроков... осталось {count}.
   looking_up_left_other: Поиск игроков... осталось {count}.
+  looking_up_left_few: Поиск игроков... осталось {count}.
   looking_up_stopped_one: 'Остановлено: {count} игрок не найден (лимит трекера исчерпан или он занят). Дневное обновление их добавит.'
-  looking_up_stopped_few: 'Остановлено: {count} игрока не найдено (лимит трекера исчерпан или он занят). Дневное обновление их добавит.'
   looking_up_stopped_other: 'Остановлено: {count} игроков не найдено (лимит трекера исчерпан или он занят). Дневное обновление их добавит.'
+  looking_up_stopped_few: 'Остановлено: {count} игрока не найдено (лимит трекера исчерпан или он занят). Дневное обновление их добавит.'
   looked_up: Актуально.
   player: Игрок
   warn_no_id: Нет ID в таблице
@@ -2391,6 +2391,9 @@ lantern:
   relight_now: Зажечь снова (+{n}%)
   stoke_others: Очередь кого-то другого
   stoke_wait: Следующая подпитка {when}
+  daily_ready: 'Ежедневная наклейка готова: подпитайте, чтобы забрать'
+  daily_wait: 'Ежедневная наклейка: подпитайте {when}, чтобы забрать'
+  daily_done: Ежедневная наклейка получена · следующая {when}
   brazier_label: 'Жаровня: {state}, {n}% масла. Нажмите, чтобы подбросить.'
   hint_oil: Одна подпитка в минуту, общая для всех · ваши подпитки приносят награды раз в {every} · {chance}% шанс выпадения сейчас · {shiny}% Блестящих
   hint_reward_wait: 'Ваша следующая награда за подпитку: {when}'
@@ -2494,15 +2497,18 @@ lantern:
   download_shiny_still: Скачать Блестящую
   download_alt: Скачать альт. версию
   inspect_have_one: У вас {n} копия
-  inspect_have_few: У вас {n} копии
   inspect_have_other: У вас {n} копий
   rank_r5: Лидер альянса (R5)
+  store_try: Попробовать картинку шторма
+  store_note: Только для стюардов. Показывает одну картинку шторма из нового магазина картинок только на вашем экране.
+  store_ok: Картинка шторма загрузилась за {n} секунд.
+  store_bad: Картинка шторма не загрузилась, поэтому остается обычный огонь.
   test_title: Тестовая панель
-  test_note: 'Только для стюардов на тестовом сайте: меняет тестовую игру для всех. Никогда не на основном сайте.'
+  test_note: 'Только для стюардов на тестовом сайте: меняет тестовую игру для всех на нем. Никогда не на основном сайте.'
   test_drop: Выбросить наклейку
   test_drop_shiny: Выбросить Блестящую
   test_end_cooldown: Завершить перезарядку
-  test_rarity: Вычислить редкость
+  test_rarity: Вычислить редкость сейчас
   test_rarity_done: Редкость вычислена на основе могущества {n} игроков.
   test_rarity_none: 'Трекер не ответил: редкость не изменилась.'
   test_rarity_unlinked: 'Еще не найдены в игре (переименованы или не в этих альянсах?): {names}'
@@ -2535,15 +2541,15 @@ lantern:
   gale_calmed: Шторм был остановлен благодаря {names}.
   gale_passed: 'Шторм утих сам по себе: никто не успел защитить пламя.'
   thief_title: Вор масла!
-  thief_text: Крадет {n}% масла в минуту, прячась за одной из бочек. Каждый игрок может проверить одну. Убежит {when}.
+  thief_text: Он крадет {n}% масла в минуту, прячась за одной из бочек. Каждый игрок может проверить одну. Убежит {when}.
   thief_barrel: Бочка {n}
   thief_mine: Вы проверили свою бочку. Другие могут проверить остальные.
   thief_caught: "{name} поймал вора: {n}% масла вернулось."
   thief_escaped: Вор сбежал с маслом.
   caravan_title: Караван снабжения!
-  caravan_text2: Продает бочку масла (+{oil}%) за {need} монет, оплата общая ({have}/{need} сейчас). Уйдет {when}; если не оплачено к этому времени, монеты вернутся всем.
+  caravan_text2: Продает бочку масла (+{oil}%) за {need} монет, оплата общая ({have}/{need} сейчас). Уйдет {when}; если не оплачено, монеты вернутся всем.
   rescue_title: Спасательный караван!
-  rescue_text: Огонь погас на {level} уровне. Бочка (+{oil}%) вернет огонь на этот уровень за {need} монет, оплата общая ({have}/{need} сейчас). Уйдет {when}; если не оплачено, уровень потерян и монеты вернутся всем.
+  rescue_text: Огонь погас на {level} уровне. Бочка (+{oil}%) вернет огонь на этот уровень за {need} монет, оплата общая ({have}/{need} сейчас). Уйдет {when}; если не оплачено, уровень потерян и монеты вернулись.
   rescue_skip_btn: Прогнать
   rescue_bought: 'Бочка спасательного каравана добавлена: огонь вернулся на {level} уровень, оплачено {names}. Если он снова погаснет до повышения уровня, следующее спасение будет дороже.'
   rescue_left: 'Спасательный караван ушел неоплаченным: уровень огня потерян, монеты вернулись.'
@@ -2564,8 +2570,8 @@ lantern:
   feed_chestopen: "{name} открыл сундук"
   feed_dry: "{name} помог высушить дерево"
   torches_title: Сигнальные фонари погасли!
-  torches_text: 'Они висят кольцом: нажатие на один также переключает соседние (1 и 5 — соседи). Зажгите все пять для +{oil}% масла: можно сделать за {moves} нажатий. Время истекает {when}.'
-  torches_text_trial: 'Они висят кольцом: нажатие на один переключает соседей (1 и 5 — соседи). Зажгите все пять: за {moves} нажатий. Время истекает {when}. Испытание стюарда: без наград.'
+  torches_text: 'Они висят кольцом: нажатие на один переключает соседей (1 и 5 — соседи). Зажгите все пять для +{oil}% масла: можно сделать за {moves} нажатий. Время истекает {when}.'
+  torches_text_trial: 'Они висят кольцом: нажатие на один переключает соседей (1 и 5 — соседи). Зажгите все пять: можно сделать за {moves} нажатий. Время истекает {when}. Испытание стюарда: без наград.'
   torches_tap: Нажмите на фонарь над огнем.
   torches_left_one: У вас 1 нажатие.
   torches_left_two: У вас 2 нажатия.
@@ -2576,7 +2582,7 @@ lantern:
   torches_lit_trial: 'Все сигнальные фонари горят, зажжены {names} (испытание: без наград).'
   torches_dark: 'Сигнальные фонари остались темными: никто не успел зажечь их все.'
   chest_title: Запечатанный сундук!
-  chest_text: Замок имеет три циферблата. Попробуйте комбинацию, и он покажет, сколько цифр верны, но не каких именно. Откройте его за {coins} монет для каждого, кто участвовал. Время истекает {when}.
+  chest_text: Замок имеет три циферблата. Попробуйте комбинацию, и он покажет, сколько цифр верны, но не каких именно. Откройте его за {coins} монет для каждого участника. Время истекает {when}.
   chest_text_trial: 'Замок имеет три циферблата. Попробуйте комбинацию, и он покажет, сколько цифр верны, но не каких именно. Время истекает {when}. Испытание стюарда: без наград.'
   chest_left_one: У вас 1 попытка.
   chest_left_two: У вас 2 попытки.
@@ -2641,14 +2647,13 @@ lantern:
   round_none: 'Там нет искры: подождите секунду.'
   round_over_none: Искры погасли. В этот раз вы ничего не поймали.
   round_over_some_one: Искры погасли. Вы поймали {n} искру (+{xp} XP, +{coins} монет).
-  round_over_some_few: Искры погасли. Вы поймали {n} искры (+{xp} XP, +{coins} монет).
   round_over_some_other: Искры погасли. Вы поймали {n} искр (+{xp} XP, +{coins} монет).
   test_sparks: Запустить раунд искр
   test_sparks_started: Раунд искр запущен.
   test_sparks_busy: 'Раунд не начат: один уже идет.'
   coins_one: "{n} монета"
-  coins_few: "{n} монеты"
   coins_other: "{n} монет"
+  coins_few: "{n} монеты"
   purse_boost: 'Бустер: XP ×{mult}, истекает {when}'
   boosted: "(XP ×{mult} от вашего бустера.)"
   shop_title: Магазин
