@@ -77,6 +77,31 @@
   }
 }
 
+/* Signed out on a phone, "Sign In" under the language button covered the end of the subtitle
+   in the languages with longer words (owner, 2026-12-27). There the subtitle is a little
+   smaller and wraps before it reaches the button; signed in too, so it doesn't jump. Spanish
+   and French have the longest "Sign In": their button leaves out Discord's icon. */
+@media (max-width: 767px) {
+  .subtitle:is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(tr)) {
+    box-sizing: border-box;
+    padding-inline: 0.7rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.03rem;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .id-pill-wrap[data-tier="signed-out"]:is(:lang(es), :lang(fr)) .id-discord-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 389px) {
+  .subtitle:is(:lang(de), :lang(es), :lang(fr), :lang(it), :lang(tr)) {
+    padding-inline: 1.75rem;
+  }
+}
+
 /* ROOMIER PHONES (Look & Feel, step 1). On a phone, every tool sat two or three boxes deep,
    and each box kept its desktop padding: the map got 306 of 390 pixels, a note on the
    Rules page 287. Narrower page edges and slimmer padding on the inner boxes give the
