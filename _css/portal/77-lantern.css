@@ -853,24 +853,53 @@
 .ln-alerts-btn[hidden] {
   display: none;
 }
-.ln-alerts-btn[aria-pressed='false'] > span:first-child {
+.ln-alerts-btn:not(.is-on) > .ln-alerts-bell {
   filter: grayscale(1);
   opacity: 0.6;
 }
-.ln-alerts-btn[aria-pressed='true'] {
+.ln-alerts-btn.is-on {
   color: var(--text-main);
 }
-/* Phone alerts: "Also when a sticker falls" (js/lantern.js, syncDevice) */
-.ln-alert-drops {
+/* The Alerts menu (js/lantern.js, drawAlerts): this device's switches, one under another */
+.ln-alerts-menu {
+  display: grid;
+  gap: 2px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 6px auto 0;
+  text-align: start;
+}
+.ln-alert-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 4px 0 0;
+  gap: 10px;
+  min-height: 40px;
+  margin: 0;
   font-size: 0.85rem;
   color: var(--text-secondary, inherit);
 }
-.ln-alert-drops[hidden] {
+.ln-quiet-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.ln-quiet-times label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.ln-quiet-times .site-select,
+.ln-quiet-times select {
+  min-width: 96px;
+}
+.ln-quiet-times .ln-hint {
+  flex-basis: 100%;
+}
+.ln-alerts-menu[hidden],
+.ln-alert-row[hidden],
+.ln-quiet-times[hidden] {
   display: none;
 }
 .ln-hint[hidden] {
