@@ -1173,7 +1173,7 @@ map_planner:
   stripe_output: "Stripe: Output"
   level_unknown: "Level --"
   level: "Level {n}"
-  hover: "Hover over a territory"
+  tap_or_hover: "Tap or hover over a territory"
   owner: "Owner:"
   unclaimed: "Unclaimed"
   buff: "Buff:"

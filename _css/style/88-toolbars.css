@@ -10,6 +10,8 @@
    edit bar stays centred: _css/portal/70-alliance-dashboard.css.)
    The map's "Change to:" tag box always has a line of its own under the buttons (greyed
    out until Planner Mode is on), so it never squeezes the bar or appears and disappears.
+   On phones the map's planner buttons are left out until Planner Mode is on, so the map
+   and the card under it fit on the screen (owner, 2026-12-27; end of this file).
    On phones the two parts become two full-width rows, so the bar keeps the same shape in
    every language instead of wrapping wherever a long word breaks (the map's bar used to
    spread over three ragged rows in German). On a narrower desktop window, the map's Buff
@@ -118,8 +120,8 @@
   }
 
   /* Planner Mode and Submit share one line (a little less padding, so they fit side by
-     side in most languages). Submit is always there, greyed out until there's something
-     to send, so nothing appears or shifts when planning starts. */
+     side in most languages). On the alliance ladder and the rewards planner, Submit is
+     always there, greyed out until there's something to send. */
   .map-controls .control-group.right .draft-btn,
   .map-controls .submit-plan-btn,
   .blacklist-controls .draft-btn,
@@ -182,4 +184,15 @@
 
 #planner-override-container:has(#alliance-override:disabled) .override-label {
   opacity: 0.35;
+}
+
+/* The map on a phone, with Planner Mode off: Submit, "Change to:", Live / My plan, Discard
+   and Share did nothing but fill three greyed-out lines, and pushed the card with a
+   territory's details under the bottom menu. They come back with Planner Mode. (A planning
+   session shows its own set of these: _css/style/50-map.css.) */
+@media (max-width: 599px) {
+  #map-container:not(.in-session):has(#btn-toggle-draft[aria-pressed="false"])
+    :is(#planner-override-container, #btn-submit-proposal) {
+    display: none;
+  }
 }
