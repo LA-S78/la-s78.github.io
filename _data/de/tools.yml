@@ -2506,6 +2506,19 @@ lantern:
   inspect_have_one: Du hast {n} Kopie
   inspect_have_other: Du hast {n} Kopien
   rank_r5: Allianz-Anführer (R5)
+  shape_label: Feuerform
+  shape_none: Das echte Feuer
+  shape_storm: Sturm
+  shape_colour: Farbe
+  shape_indigo: Indigo
+  shape_state: Stärke
+  shape_roaring: Lodernd
+  shape_steady: Stetig
+  shape_low: Niedrig
+  shape_note: Nur für Stewards. Zeigt ein Feuer, das noch nicht im Spiel ist, nur auf deinem Bildschirm. Nichts wird gespeichert.
+  shape_loading: Bild wird geladen…
+  shape_ok: Nur auf deinem Bildschirm. Das Bild wurde in {n} Sekunden geladen.
+  shape_bad: Das Bild wurde nicht geladen, daher hat sich nichts geändert.
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Test-Seite: ändert das Test-Spiel für alle darauf. Nie auf der Live-Seite.'
   test_drop: Sticker fallen lassen
