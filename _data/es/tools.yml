@@ -187,7 +187,7 @@ caravan:
   copy_status: Copiar estado
   new_week: Nueva semana
   member_note: Tus R4 eligen cuando hay una caravana lista.
-  search: Buscar nombres…
+  search: Buscar…
   around_now: Disponibles ahora
   around_now_help: Solo jugadores disponibles más o menos a esta hora
   available: Disponibles esta semana ({n})
@@ -203,8 +203,8 @@ caravan:
   from: Desde (Game Time)
   to: Hasta (Game Time)
   player_name: Nombre del jugador
-  add_from: Desde las 18:00
-  add_to: Hasta las 22:00
+  add_from: De 18:00
+  add_to: A 22:00
   add_from_label: Disponible desde (Game Time, opcional)
   add_to_label: Disponible hasta (Game Time, opcional)
   add: Añadir

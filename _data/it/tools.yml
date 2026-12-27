@@ -203,8 +203,8 @@ caravan:
   from: Da (Game Time)
   to: A (Game Time)
   player_name: Nome giocatore
-  add_from: Dalle 18:00
-  add_to: Fino alle 22:00
+  add_from: Da 18:00
+  add_to: A 22:00
   add_from_label: Disponibile dalle (Game Time, facoltativo)
   add_to_label: Disponibile fino alle (Game Time, facoltativo)
   add: Aggiungi

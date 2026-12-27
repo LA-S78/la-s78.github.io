@@ -203,8 +203,8 @@ caravan:
   from: Başlangıç (Game Time)
   to: Bitiş (Game Time)
   player_name: Oyuncu ismi
-  add_from: 18:00'den itibaren
-  add_to: 22:00'ye kadar
+  add_from: 18:00'den
+  add_to: 22:00'ye
   add_from_label: Müsaitlik başlangıcı (Game Time, isteğe bağlı)
   add_to_label: Müsaitlik bitişi (Game Time, isteğe bağlı)
   add: Ekle

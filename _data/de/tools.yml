@@ -187,7 +187,7 @@ caravan:
   copy_status: Status kopieren
   new_week: Neue Woche
   member_note: Eure R4s wählen aus, sobald eine Karawane bereit ist.
-  search: Namen suchen…
+  search: Suchen…
   around_now: Jetzt verfügbar
   around_now_help: Nur Spieler, die ungefähr jetzt verfügbar sind
   available: Verfügbar diese Woche ({n})

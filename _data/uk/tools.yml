@@ -187,7 +187,7 @@ caravan:
   copy_status: Скопіювати статус
   new_week: Новий тиждень
   member_note: Ваші R4 обирають, коли караван готовий.
-  search: Пошук імен…
+  search: Пошук…
   around_now: Доступні зараз
   around_now_help: Лише гравці, доступні приблизно в цей час
   available: Доступні цього тижня ({n})
