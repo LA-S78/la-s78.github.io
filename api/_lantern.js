@@ -2179,6 +2179,11 @@ export async function firstRecap(tag, { env = process.env } = {}) {
   return ok === 'OK';
 }
 
+/** A recap Discord refused: `firstRecap` says yes to it again, so the next check retries. */
+export async function forgetRecap(tag, { env = process.env } = {}) {
+  await store([['DEL', `${lanternPrefix(env)}recap:${tag}`]], { env });
+}
+
 /** Where the game's message is in Discord ({ channel, message }), or null. */
 export async function readPost({ env = process.env } = {}) {
   const [raw] = await store([['GET', keys(env).post]], { env });

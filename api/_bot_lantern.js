@@ -31,7 +31,7 @@ import { sendForm, sendMessage } from './_discord_send.js';
 import { getWaitUntil } from './_after_response.js';
 import { inLocale, language, say, sayCount } from './_messages.js';
 import { isSteward } from './_stewards.js';
-import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
+import { RANGES, STATS, lastWeek, leaderboard, periods } from './_lantern_stats.js';
 import { track } from './_lantern_engage.js';
 import {
   TITLE_IDS,
@@ -137,6 +137,7 @@ import {
   saveAvatar,
   readPost,
   firstRecap,
+  forgetRecap,
   readShown,
   readForCheck,
   readTheme,
@@ -882,6 +883,85 @@ export async function roundOver(site, env = process.env) {
   }
 }
 
+/** Monday's recap is posted from this hour (UTC), by the first 5-minute check after it. */
+const WEEK_HOUR = 8;
+const WEEK_ICONS = { stickers: '🎴', shiny: '✨', stokes: '🔥', stolen: '🫳' };
+const commas = (n) => n.toLocaleString('en');
+let weekTold = ''; // the week this server last asked about, so the store isn't asked again
+
+/** "21–27 December", or "28 December – 3 January". */
+const weekDates = ({ from, to }) => {
+  const told = (day, options) =>
+    new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+  const full = { day: 'numeric', month: 'long' };
+  return from.slice(0, 7) === to.slice(0, 7)
+    ? `${told(from, { day: 'numeric' })}–${told(to, full)}`
+    : `${told(from, full)} – ${told(to, full)}`;
+};
+
+/** Monday's recap card, in English as every shared post: last week's top places. */
+const weekCard = (week) =>
+  inLocale('en', () => ({
+    title: say('bot_lantern.week_title'),
+    color: GOLD,
+    description: [
+      `-# ${weekDates(week)}`,
+      ...STATS.filter((stat) => week.boards[stat].rows.length).flatMap((stat) => [
+        '',
+        `${WEEK_ICONS[stat]} **${say(`bot_lantern.stat_${stat}`)}**`,
+        ...week.boards[stat].rows.map(
+          (r) => `${MEDALS[r.place - 1]} ${plain(r.name)} · **${commas(r.n)}**`,
+        ),
+        week.boards[stat].more
+          ? `-# ${say('bot_lantern.week_more', { n: week.boards[stat].more })}`
+          : null,
+      ]),
+      '',
+      say('bot_lantern.week_total', {
+        stokes: `**${commas(week.totals.stokes)}**`,
+        stickers: `**${commas(week.totals.stickers)}**`,
+      }),
+      `-# ${say('bot_lantern.week_new')}`,
+    ]
+      .filter((line) => line != null)
+      .join('\n'),
+  }));
+
+/**
+ * Monday's recap (owner, 2026-12-27): last week's best on the leaderboards, as a lasting card in
+ * the game's channel, pinging nobody. Once a week, from Monday 08:00 UTC; nothing after a week
+ * nobody played. Refused by Discord, it's tried again at the next check. Errors are logged.
+ */
+async function postWeek(channel, now, env = process.env) {
+  const at = new Date(now);
+  if (at.getUTCDay() !== 1 || at.getUTCHours() < WEEK_HOUR) return;
+  const tag = `week:${periods(now).week}`;
+  const mine = lanternPrefix(env) + tag;
+  if (weekTold === mine) return;
+  try {
+    if (await firstRecap(tag, { env })) {
+      const week = await lastWeek(lanternPrefix(env), { now, env }).catch(async (err) => {
+        await forgetRecap(tag, { env });
+        throw err;
+      });
+      if (week) {
+        const r = await sendMessage(channel, {
+          embeds: [weekCard(week)],
+          allowed_mentions: { parse: [] },
+        });
+        if (!r.ok) {
+          console.error('Lantern: the week’s recap was not posted:', r.status);
+          await forgetRecap(tag, { env });
+          return;
+        }
+      }
+    }
+    weekTold = mine;
+  } catch (err) {
+    console.error('Lantern: the week’s recap was not posted:', err.message);
+  }
+}
+
 /**
  * What the message shows, to compare: its readiness, theme, whether a sticker waits and the
  * event, running or over ("busy:christmas:drop:caravan-over").
@@ -936,7 +1016,10 @@ export async function checkLanternPost({
     readShown({ env }),
     readTheme({ env, now: at }),
   ]);
-  if (!dryRun) await lowAlert(beacon, env, at);
+  if (!dryRun) {
+    await lowAlert(beacon, env, at);
+    await postWeek(post.channel, at, env);
+  }
   const now = shownAs(beacon, at, theme.id);
   const dropped = {
     ...(fell?.drop ? { dropped: fell.drop.sticker } : {}),

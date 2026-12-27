@@ -532,6 +532,7 @@ The game lives in one message in WLO's server (plan: `docs/LANTERN-PLAN.md`).
    UTC). A sticker counts as snatched when someone else pressed Claim within a minute of its
    claim; it counts once, for whoever claimed it. `/stickers` and `/fire-stats` work in the
    game's channel (Stewards anywhere), like the album.
+   Every Monday, soon after 08:00 UTC, the bot posts last week's top three in the game's channel.
    (The game's command was `/lantern` until 16 December 2026; Discord replaced it with `/fire`.)
 4. **The game's Steward tools are off** (since 21 December 2026, while the game is being
    tested): spark rounds, events and wipes, from Discord or the page's Test panel, refuse with
