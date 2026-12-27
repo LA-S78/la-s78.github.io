@@ -548,6 +548,10 @@ bot_lantern:
   range_all: Gesamt
   stats_empty: Noch niemand.
   stats_footer: Tage, Wochen (ab Montag) und Monate folgen UTC.
+  week_title: "🏆 Letzte Woche am Feuer"
+  week_more: und {n} weitere gleichauf
+  week_total: Die Allianz hat das Feuer {stokes} Mal geschürt und {stickers} Sticker gefunden.
+  week_new: Eine neue Woche hat begonnen. Viel Glück!
   post_recent: 'Das Spiel wurde gerade gepostet: {link}'
   posted_here: Die Nachricht zum Spiel ist jetzt in diesem Kanal. Alle älteren wurden entfernt.
   wipe_denied: Nur Verwalter können das Spiel zurücksetzen.

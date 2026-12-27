@@ -548,6 +548,10 @@ bot_lantern:
   range_all: Tüm zamanlar
   stats_empty: Henüz kimse yok.
   stats_footer: Günler, haftalar (Pazartesi'den itibaren) ve aylar UTC'yi takip eder.
+  week_title: "🏆 Ateş başında geçen hafta"
+  week_more: ve {n} kişi daha berabere
+  week_total: İttifak, ateşi {stokes} kez körükledi ve {stickers} çıkartma buldu.
+  week_new: Yeni bir hafta başladı. İyi şanslar!
   post_recent: 'Oyun yeni gönderildi: {link}'
   posted_here: Oyunun mesajı artık bu kanalda. Eskisi kaldırıldı.
   wipe_denied: Sadece Kâhyalar oyunu sıfırlayabilir.

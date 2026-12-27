@@ -156,8 +156,8 @@ api_sheets:
   too_large: Эта таблица слишком большая для чтения (более 2 МБ).
   empty: Эта таблица (или диапазон) пуста.
   no_such_table_one: В этом Документе {count} таблица; таблицы {table} нет.
-  no_such_table_few: В этом Документе {count} таблицы; таблицы {table} нет.
   no_such_table_other: В этом Документе {count} таблиц; таблицы {table} нет.
+  no_such_table_few: В этом Документе {count} таблицы; таблицы {table} нет.
   no_table: В этом Документе нет таблиц.
   list_range: 'Выберите ячейки снова: не более 26 столбцов, начиная со строки заголовков.'
   list_name_needed: Выберите столбец с именами игроков.
@@ -416,11 +416,11 @@ bot_lantern:
   rarity_epic: Эпическая
   rarity_relic: Реликвия
   minutes_one: "{count} минута"
-  minutes_few: "{count} минуты"
   minutes_other: "{count} минут"
+  minutes_few: "{count} минуты"
   hours_one: "{count} час"
-  hours_few: "{count} часа"
   hours_other: "{count} часов"
+  hours_few: "{count} часа"
   gale_on: "🌬️ **Дует штормовой ветер!** Масло сгорает в три раза быстрее, пока {need} игроков не защитят пламя ({have}/{need}). Ветер стихнет {when}."
   gale_btn: Защитить пламя ({have}/{need})
   gale_calmed: "🛡️ Штормовой ветер был остановлен игроками {names}."
@@ -551,6 +551,10 @@ bot_lantern:
   range_all: За все время
   stats_empty: Пока никого.
   stats_footer: Дни, недели (с понедельника) и месяцы по UTC.
+  week_title: "🏆 Итоги прошлой недели у костра"
+  week_more: и еще {n}
+  week_total: Альянс подбросил дров {stokes} раз и нашел {stickers} наклеек.
+  week_new: Началась новая неделя. Удачи!
   post_recent: 'Игра была только что опубликована: {link}'
   posted_here: Сообщение с игрой теперь в этом канале. Старые были удалены.
   wipe_denied: Только Стюарды могут сбросить игру.

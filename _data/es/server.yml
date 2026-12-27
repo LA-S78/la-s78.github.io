@@ -548,6 +548,10 @@ bot_lantern:
   range_all: De todos los tiempos
   stats_empty: Nadie aún.
   stats_footer: Los días, semanas (desde el lunes) y meses siguen UTC.
+  week_title: "🏆 La semana pasada junto al fuego"
+  week_more: y {n} más empatados
+  week_total: La alianza avivó el fuego {stokes} veces y encontró {stickers} pegatinas.
+  week_new: Ha comenzado una nueva semana. ¡Buena suerte!
   post_recent: 'El juego acaba de ser publicado: {link}'
   posted_here: El mensaje del juego está en este canal ahora. Cualquier otro más antiguo fue eliminado.
   wipe_denied: Solo los Administradores pueden borrar el juego.
