@@ -575,7 +575,7 @@
     radial-gradient(circle, #f5faff 0 2.2px, transparent 3.2px) 90px 140px / 220px 165px;
   animation: ln-snow-near 2.6s linear infinite;
 }
-/* The shooting star (an event, 2026-12-27): its picture flies level, head first to the right,
+/* The shooting star (an event, 2026-12-27; the owner's art, by Gemini): its picture flies level, head first to the right,
    and the box's slant takes it down across the top of the scene; then a pause, unseen. */
 .ln-comet {
   position: absolute;
