@@ -2490,6 +2490,7 @@ lantern:
   drop_claim: "Tap to claim"
   drop_announce: "A sticker fell from the beacon. The first to claim it keeps it."
   shiny_word: "Shiny"
+  new_word: "New"
   level_up: "You reached level {level}!"
   failed: "That didn't work. Please try again."
   my_level: "Your level"
