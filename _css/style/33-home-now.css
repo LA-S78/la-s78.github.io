@@ -1,0 +1,101 @@
+/* The home page's "Now" card (_includes/home_now.html, js/home-now.js) */
+.home-now {
+  /* its usual height, kept while it loads */
+  min-height: 134px;
+}
+.home-now[hidden] {
+  display: none;
+}
+.home-now a {
+  border-bottom: none;
+  color: inherit;
+  text-decoration: none;
+}
+.now-capitol {
+  display: flex;
+  padding-bottom: 8px;
+}
+.now-seat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.now-seat + .now-seat {
+  padding-left: 12px;
+  border-left: 1px solid color-mix(in srgb, var(--border-color) 60%, transparent);
+}
+.now-label {
+  color: var(--accent-text, var(--accent-color));
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.now-who {
+  color: rgb(var(--active-theme-vivid, 254, 240, 138));
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.now-when,
+.now-event-when {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.now-event {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 2px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.now-event,
+.now-more {
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 45%, transparent);
+}
+.now-event .ui-ic {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  color: var(--accent-text, var(--accent-color));
+}
+.now-event-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.now-event-when {
+  flex: none;
+  white-space: nowrap;
+}
+.now-event-when.is-live {
+  color: var(--status-success);
+}
+.now-event-when.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.now-more {
+  display: block;
+  padding: 9px 2px 2px;
+  font-size: 0.82rem;
+  text-align: center;
+}
+.home-now a:hover .now-event-name,
+.home-now a:hover .now-label,
+.home-now .now-more:hover {
+  text-decoration: underline;
+}
+.home-now a:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

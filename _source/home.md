@@ -4,10 +4,12 @@ layout: default
 page_key: "home"
 subtitle: Survival Compendium
 active_nav: home
-strings: [support]
+strings: [support, calendar, live_data, home_now]
 ---
 
 {% include structure/search.html search_type="home" %}
+
+{% include home_now.html %}
 
 {% include home_tiles.html %}
 
