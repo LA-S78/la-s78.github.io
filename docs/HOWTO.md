@@ -975,7 +975,7 @@ Stewards review each image from the link in the war-room post (the test channel 
 
 ## Set up the picture store (once)
 
-The Lantern's biggest pictures (the storm flames, about 670 MB) are to be kept outside the site,
+The Lantern's biggest pictures (the storm flames, about 840 MB) are to be kept outside the site,
 in Cloudflare R2, at a web address of their own. Only pictures anyone may see go there: never
 alliance pictures waiting for review, player data or anything else private.
 
@@ -1012,8 +1012,10 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 **5. The site**
 
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
-the next deploy, Stewards see **Try the storm picture** on the Lantern page's **Fire** tab, under the theme. Try it
-on the website and in the Activity, on a phone too.
+the next deploy, Stewards see **Fire shape** on the Lantern page's **Fire** tab, under the
+theme: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only. Try it on the website and in the Activity, on a phone too. (It needs the storm's
+pictures in the store, under `lantern/storm/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
 

@@ -2507,10 +2507,6 @@ lantern:
   inspect_have_one: Hai {n} copia
   inspect_have_other: Hai {n} copie
   rank_r5: Capo alleanza (R5)
-  store_try: Prova l'immagine della tempesta
-  store_note: Solo Stewards. Mostra un'immagine della tempesta dal nuovo negozio di immagini, solo sul tuo schermo.
-  store_ok: L'immagine della tempesta è stata caricata in {n} secondi.
-  store_bad: L'immagine della tempesta non è stata caricata, rimane il fuoco normale.
   test_title: Pannello test
   test_note: 'Solo per Stewards sul sito di test: cambia il gioco di test per tutti. Mai sul sito live.'
   test_drop: Rilascia un adesivo

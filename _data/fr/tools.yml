@@ -2507,10 +2507,6 @@ lantern:
   inspect_have_one: Vous avez {n} exemplaire
   inspect_have_other: Vous avez {n} exemplaires
   rank_r5: Chef d'alliance (R5)
-  store_try: Essayer l'image de la tempête
-  store_note: Intendants seulement. Affiche une image de tempête provenant de la nouvelle boutique d'images, uniquement sur votre écran.
-  store_ok: L'image de la tempête s'est chargée en {n} secondes.
-  store_bad: L'image de la tempête n'a pas pu se charger, le feu ordinaire reste.
   test_title: Panneau de test
   test_note: 'Intendants sur le site de test uniquement : modifie le jeu de test pour tout le monde. Jamais sur le site en ligne.'
   test_drop: Lâcher un autocollant
