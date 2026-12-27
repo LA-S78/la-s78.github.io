@@ -630,7 +630,6 @@ function drawAchievements() {
     return;
   }
   const held = all.filter((a) => a.owned).length;
-  const inDiscord = document.documentElement.classList.contains('in-discord');
   const title = t('achieve_title');
   box.innerHTML = `<section class="ln-guest is-achieve" aria-label="${esc(title)}">
     <div class="ln-page-meta"><span>${esc(title)}</span><span>${esc(t('guests_count', { have: held, all: all.length }))}</span></div>
@@ -652,25 +651,13 @@ function drawAchievements() {
           a.owned && a.shinyFx && !a.shiny
             ? `<button type="button" class="btn ln-ach-shiny" data-ach="${esc(a.id)}" data-cost="${esc(a.cost)}" data-label="${esc(t('achieve_shiny_buy', { cost: a.cost }))}"${state.busy ? ' disabled' : ''}>${coinsBtn(t('achieve_shiny_buy', { cost: a.cost }))}</button>`
             : '';
-        // Held: its picture to keep, as a sticker's (owner, 2026-12-27: "some people seem unable
-        // to download achievement stickers"; the tile opens nothing, so only a browser's own
-        // "save image" could). In Discord's Activity the links open on the site (drawDownload)
-        const fileName = a.name.replace(/[\\/:*?"<>|]+/g, '').trim() || a.id;
-        const dl = (path, name, label, said) =>
-          `<a class="btn btn-secondary ln-dl-btn ln-ach-dl" href="${inDiscord ? `https://la-s78.app${path}` : path}" download="${esc(name)}" aria-label="${esc(`${said}: ${a.name}`)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
-        const save = a.owned
-          ? dl(src, `${fileName}.webp`, t('download'), t('download')) +
-            (a.shiny
-              ? dl(
-                  `/images/lantern/achievements/shiny/${encodeURIComponent(a.id)}-shiny.webp`,
-                  `${fileName} Shiny.webp`,
-                  t('shiny_word'),
-                  t('download_shiny'),
-                )
-              : '')
-          : '';
+        // Held: it opens in the viewer, as a sticker does (owner, 2026-12-27); not held, a
+        // picture only
+        const tag = a.owned
+          ? `button type="button" class="ln-slot-btn" data-ach="${esc(a.id)}"`
+          : 'div class="ln-slot-btn" role="img"';
         return `<li class="ln-slot${a.owned ? ' is-owned' : ''}${a.shiny ? ' is-shiny' : ''}">
-          <div class="ln-slot-btn" role="img" aria-label="${esc(label)}">
+          <${tag} aria-label="${esc(label)}">
             <span class="ln-art">${
               a.owned
                 ? `<img src="${shown}" alt="" loading="lazy" decoding="async">${a.shiny ? `<span class="ln-star">${ic('sparkles')}</span>` : ''}`
@@ -679,8 +666,8 @@ function drawAchievements() {
             <span class="ln-crown-row"></span>
             <span class="ln-name${a.name.length > 12 ? ' is-long' : ''}">${esc(a.name)}</span>
             <span class="ln-rarity ln-achieve-level">${esc(level)}</span>
-          </div>
-          ${buy}${save}
+          </${a.owned ? 'button' : 'div'}>
+          ${buy}
         </li>`;
       })
       .join('')}</ul>
@@ -2560,6 +2547,47 @@ function drawDownload(s, got) {
         : '');
 }
 
+/**
+ * A held achievement in the viewer, as a sticker (owner, 2026-12-27: "some people seem unable
+ * to download achievement stickers": its tile opened nothing, so only a browser's own "save
+ * image" could keep one). Its picture large, what earned it, and its pictures to keep; nothing
+ * to reroll or merge. In Discord's Activity the links open on the site (as drawDownload's).
+ */
+function inspectAch(id) {
+  const a = (state.data.achievements || []).find((x) => x.id === id);
+  if (!a?.owned) return;
+  const dlg = $('ln-inspect');
+  const aid = encodeURIComponent(a.id);
+  const src = `/images/lantern/achievements/${aid}.webp`;
+  const moving = `/images/lantern/achievements/shiny/${aid}-shiny.webp`;
+  dlg.classList.toggle('is-shiny', Boolean(a.shiny));
+  $('ln-inspect-art').innerHTML = `<img src="${a.shiny && !stillMotion() ? moving : src}" alt="">`;
+  $('ln-inspect-name').textContent = a.name;
+  const how = a.earned
+    ? t(`achieve_need_${a.stat}`, { n: a.need })
+    : t('achieve_level', { level: a.level });
+  $('ln-inspect-meta').textContent = [
+    t('achieve_title'),
+    how,
+    ...(a.shiny ? [t('shiny_word')] : []),
+  ].join(' · ');
+  for (const part of ['ln-reroll', 'ln-alt']) {
+    $(part).hidden = true;
+    $(part).innerHTML = '';
+  }
+  const inDiscord = document.documentElement.classList.contains('in-discord');
+  const file = a.name.replace(/[\\/:*?"<>|]+/g, '').trim() || a.id;
+  const link = (path, name, label) =>
+    `<a class="btn ln-dl-btn" href="${inDiscord ? `https://la-s78.app${path}` : path}" download="${esc(name)}"${inDiscord ? ' target="_blank" rel="noopener"' : ''}>${ic('download')}${esc(label)}</a>`;
+  const box = $('ln-dl');
+  box.hidden = false;
+  box.innerHTML =
+    link(src, `${file}.webp`, t('download')) +
+    (a.shiny ? link(moving, `${file} Shiny.webp`, t('download_shiny')) : '');
+  say([], '', 'ln-inspect-toast');
+  if (typeof dlg.showModal === 'function' && !dlg.open) dlg.showModal();
+}
+
 function inspect(id, { fresh = false } = {}) {
   const d = state.data;
   const s = d.stickers.find((x) => x.id === id);
@@ -4212,6 +4240,7 @@ function start() {
   document.querySelector('.ln-journal').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-slot-btn');
     if (btn && !btn.disabled && btn.dataset.id) inspect(btn.dataset.id);
+    else if (btn?.dataset.ach) inspectAch(btn.dataset.ach);
   });
   $('ln-inspect').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) return e.currentTarget.close();
