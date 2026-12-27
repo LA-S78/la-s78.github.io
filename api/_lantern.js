@@ -2329,7 +2329,7 @@ export const testAllowed = (env = process.env) => lanternPrefix(env) !== 'ln:liv
  */
 export const stewardToolsOn = (env = process.env) =>
   String(env.LANTERN_STEWARD_TOOLS || '').toLowerCase() === 'on';
-export const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'end', 'wipe'];
+export const LIVE_TESTS = ['sparks', 'gale', 'thief', 'caravan', 'damp', 'torches', 'end', 'wipe'];
 /** What the page's Test panel offers a Steward: 'full', 'live' (LIVE_TESTS only) or false. */
 export const testMode = (steward, env = process.env) =>
   !steward || !stewardToolsOn(env) ? false : testAllowed(env) ? 'full' : 'live';
