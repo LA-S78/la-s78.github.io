@@ -117,7 +117,7 @@ export const memberList = (s) =>
 // prettier-ignore
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
-  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
+  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true, alt: true },
   { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, shinyFx: true },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
   { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true, shinyBase: 1798156800000 },
@@ -308,7 +308,8 @@ export const STICKERS = [
   { id: 'goldenfreddy', name: 'Golden Freddy', player: 'GoldenFreddy', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
   { id: 'purrrcifer', name: 'Purrrcifer', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'flarethefirefox', name: 'Flare the Fire Fox', fire: true, rarity: 'epic', image: true, tool: true },
-  { id: 'bramblethesleepingpuppy', name: 'Bramble the sleeping pup', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bramblethesleepingpuppy', name: 'Bramble the Sleeping Pup', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'moose', name: 'Moose', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'dennytheimaginarydestroy', name: 'Denny the Imaginary Destroyer', fire: true, rarity: 'epic', image: true, tool: true },
 ];
