@@ -2258,6 +2258,17 @@ usage_card:
   col_vercel: Vercel kullanımı
   col_upstash: Upstash komutları
   line_upstash_help: Upstash'in şu an gösterdiği rakamı girin. Kart, kendi sayımını oradan ekleyerek aralarındaki farkı belirtecektir. Eğer Upstash'in ayı ayın 1'inde başlamıyorsa, başlangıç gününü belirtin.
+  upstash_form_title: 'Upstash: planı ve gerçek rakamı'
+  upstash_plan_help: Buradaki plan ve hedef yalnızca bu kartın neyi gösterdiğini değiştirir. Planın kendisi Vercel üzerinden değiştirilir.
+  field_upstash_plan: Upstash planı
+  payg_plan: Kullandıkça öde
+  about_cost: Yaklaşık {cost}
+  upstash_payg: "{target} hedefinin %{pct}'i · ay sonuna kadar {projected} bekleniyor"
+  upstash_estimate: 100.000 komut başına {price} üzerinden {used} komuttan tahmin edilmiştir. Depolama ekstradır (genellikle birkaç sent).
+  upstash_passes: 'Upstash: bu hızla ay sonu yaklaşık {n} olacak, {when} civarında {target} hedefi aşılacak.'
+  upstash_over: 'Upstash: bu ay yaklaşık {n}, {target} hedefi aşıldı.'
+  field_upstash_target: ABD doları cinsinden aylık hedef
+  costs_note_payg: 'Vergiler hariç ABD doları cinsinden. Upstash kısmı bir tahmindir. Bu toplama dahil olmayanlar: {list}.'
 board_pings:
   title: Planlama panosu bildirimleri
   loading: Yükleniyor…

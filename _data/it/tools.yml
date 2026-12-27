@@ -2258,6 +2258,17 @@ usage_card:
   col_vercel: Utilizzo Vercel
   col_upstash: Comandi Upstash
   line_upstash_help: Inserisci ciò che Upstash mostra ora. La scheda aggiungerà da lì il proprio conteggio e indicherà la differenza. Se il mese di Upstash non inizia il 1º, inserisci il giorno di inizio.
+  upstash_form_title: 'Upstash: piano e valore reale'
+  upstash_plan_help: Il piano e l'obiettivo qui modificano solo ciò che mostra questa scheda. Il piano stesso viene modificato in Vercel.
+  field_upstash_plan: Piano Upstash
+  payg_plan: Pay as you go
+  about_cost: Circa {cost}
+  upstash_payg: "{pct}% dell'obiettivo di {target} · previsti {projected} a fine mese"
+  upstash_estimate: Stimato su {used} comandi a {price} per 100.000. L'archiviazione è extra (solitamente pochi centesimi).
+  upstash_passes: 'Upstash: a questo ritmo il mese arriverà a circa {n}, superando l''obiettivo di {target} intorno al {when}.'
+  upstash_over: 'Upstash: circa {n} questo mese, oltre l''obiettivo di {target}.'
+  field_upstash_target: Obiettivo mensile in dollari USA
+  costs_note_payg: 'In dollari USA, tasse escluse. La parte di Upstash è una stima. Non inclusi nel totale: {list}.'
 board_pings:
   title: Notifiche bacheca pianificazione
   loading: Caricamento...
