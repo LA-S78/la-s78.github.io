@@ -45,7 +45,7 @@ strings: [lantern]
           <img class="ln-layer" data-state="steady" data-src="/images/lantern/brazier-steady.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <img class="ln-layer" data-state="smoldering" data-src="/images/lantern/brazier-smoldering.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <img class="ln-layer" data-state="cold" data-src="/images/lantern/brazier-cold.webp" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
-          <!-- The picture store's trial (js/lantern.js tryStore): over the fire, for one Steward -->
+          <!-- A Steward's preview of a fire shape (js/lantern.js drawShape): over the fire, on their screen -->
           <img class="ln-far" id="ln-far" alt="" width="330" height="391" decoding="async" referrerpolicy="no-referrer">
           <canvas class="ln-embers" id="ln-embers" aria-hidden="true"></canvas>
         </button>
@@ -349,10 +349,30 @@ strings: [lantern]
             <p class="ln-theme-note">{{ "lantern.theme_steward_note" | t }}</p>
           </div>
 
-          <!-- The picture store's trial (owner, 2026-12-27): Stewards, once _config.yml has its address -->
-          <div class="ln-theme-row" id="ln-far-row" data-host="{{ site.picture_host | escape }}" hidden>
-            <button type="button" class="btn" id="ln-far-btn" aria-pressed="false">{{ "lantern.store_try" | t }}</button>
-            <p class="ln-theme-note">{{ "lantern.store_note" | t }}</p>
+          <!-- A fire shape that isn't in the game yet, in any colour and mix, on one Steward's own
+               screen (owner, 2026-12-27; js/lantern.js, FIRE_SHAPES). Its pictures are in the
+               picture store, so the row is there once _config.yml has the store's address -->
+          <div class="ln-theme-row ln-shape-row" id="ln-far-row" data-host="{{ site.picture_host | escape }}" hidden>
+            <label for="ln-shape">{% include ui-icon.html name="flask" %}{{ "lantern.shape_label" | t }}</label>
+            <select id="ln-shape" data-site-select>
+              <option value="">{{ "lantern.shape_none" | t }}</option>
+              <option value="storm">{{ "lantern.shape_storm" | t }}</option>
+            </select>
+            <div class="ln-shape-mix" id="ln-shape-mix" hidden>
+              <label for="ln-shape-colour">{{ "lantern.shape_colour" | t }}</label>
+              <select id="ln-shape-colour" data-site-select></select>
+              <label for="ln-shape-state">{{ "lantern.shape_state" | t }}</label>
+              <select id="ln-shape-state" data-site-select>
+                <option value="roaring">{{ "lantern.shape_roaring" | t }}</option>
+                <option value="steady">{{ "lantern.shape_steady" | t }}</option>
+                <option value="smoldering">{{ "lantern.shape_low" | t }}</option>
+              </select>
+              <div class="ln-shape-over">
+                <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-dark"> {{ "lantern.flame_black" | t }}</label>
+                <label class="site-switch"><input type="checkbox" role="switch" id="ln-shape-star"> {{ "lantern.flame_starfire" | t }}</label>
+              </div>
+            </div>
+            <p class="ln-theme-note" id="ln-shape-note" role="status">{{ "lantern.shape_note" | t }}</p>
           </div>
 
           <!-- The test panel (step L3): Stewards on the test site only (the server says so) -->

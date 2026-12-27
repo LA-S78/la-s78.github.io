@@ -2507,10 +2507,6 @@ lantern:
   inspect_have_one: "{n} kopyanız var"
   inspect_have_other: "{n} kopyanız var"
   rank_r5: İttifak lideri (R5)
-  store_try: Fırtına resmini dene
-  store_note: Sadece Yöneticiler için. Yeni resim deposundan bir fırtına resmini sadece kendi ekranınızda gösterir.
-  store_ok: Fırtına resmi {n} saniyede yüklendi.
-  store_bad: Fırtına resmi yüklenemedi, bu yüzden normal ateş kalmaya devam ediyor.
   test_title: Test paneli
   test_note: 'Sadece test sitesindeki Yöneticiler için: test oyununu herkes için değiştirir. Canlı sitede asla geçerli değildir.'
   test_drop: Bir çıkartma düşür

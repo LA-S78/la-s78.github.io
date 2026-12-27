@@ -2600,26 +2600,32 @@ function drawTheme() {
   const last = state.data.beacon?.last;
   app.dataset.lnEmbers = EMBER_IDS.includes(last?.ember) ? last.ember : '';
   app.dataset.lnEmbersMatch = app.dataset.lnEmbers && last?.emberMatch ? '1' : '';
-  if (app.dataset.lnTheme !== id || (app.dataset.lnFlame || '') !== flame) {
-    const shown = app.dataset.lnTheme === id;
+  const shown = app.dataset.lnTheme === id;
+  // (a Steward's preview of a fire shape gives its own light: the scene's, the glow, the embers)
+  const light = shapeOn.light ?? flame;
+  if (!shown || (app.dataset.lnFlame || '') !== light) {
     app.dataset.lnTheme = id;
     app.classList.toggle('has-scene', id !== 'classic');
-    app.dataset.lnFlame = flame;
+    app.dataset.lnFlame = light;
     // The scene's light layer, tinted to the flame (_css/portal/77-lantern.css)
     if (id === 'classic') app.style.removeProperty('--ln-light');
     else
       app.style.setProperty(
         '--ln-light',
-        `url('/images/lantern/${flame ? `flames/${flame}/` : ''}${id}/scene-light.webp')`,
+        `url('/images/lantern/${light ? `flames/${light}/` : ''}${id}/scene-light.webp')`,
       );
-    document.querySelectorAll('.ln-layer').forEach((img) => {
-      img.dataset.src = brazierSrc(id, img.dataset.state, flame);
-      // The picture on show changes in place (the old one stays until the new one is ready);
-      // the others are fetched when the beacon first reaches them
-      if (shown && img.classList.contains('is-on')) loadLayer(img);
-      else img.removeAttribute('src');
-    });
   }
+  document.querySelectorAll('.ln-layer').forEach((img) => {
+    const src = brazierSrc(id, img.dataset.state, flame);
+    if (img.dataset.src === src) return;
+    img.dataset.src = src;
+    // The picture on show changes in place (the old one stays until the new one is ready);
+    // the others are fetched when the beacon first reaches them
+    if (shown && img.classList.contains('is-on')) loadLayer(img);
+    else img.removeAttribute('src');
+  });
+  // The preview stands in the theme's own brazier
+  if (!shown && shapeOn.light !== null) drawShape();
   $('ln-theme-row').hidden = !theme.canSet;
   $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
@@ -2636,35 +2642,98 @@ function storeBase() {
   return /\.discordsays\.com$/.test(location.hostname) ? '/pictures' : `https://${host}`;
 }
 
-const STORE_WAIT_MS = 30 * 1000;
+// Fire shapes that aren't in the game yet, for Stewards to try (owner, 2026-12-27: "picking any
+// unreleased fire shape with any colours + mixes"). Each one's pictures are in the picture
+// store, under lantern/<dir>/<look>/[<theme>/]brazier-<state>.webp, for every colour here,
+// plain, under black, under Starfire and under both. Browsers keep them for a year, so changed
+// pictures go in a new folder (storm/v2), before the page asks for them. A new shape: its
+// pictures there, a line here, an option in portal/lantern.html (#ln-shape).
+const FIRE_SHAPES = {
+  // (indigo is the storm's own colour, not one of the game's)
+  storm: { dir: 'storm/v1', colours: ['indigo', 'gold', ...COLOUR_IDS] },
+};
+const SHAPE_WAIT_MS = 30 * 1000;
+// What is on this screen: the light it gives (a look the page knows), or null for the real fire
+const shapeOn = { light: null, asked: 0 };
+
+/** The choices under the theme: { shape, look (as its folder is named), light }, or null. */
+function shapePicked() {
+  const shape = $('ln-shape').value;
+  if (!FIRE_SHAPES[shape]) return null;
+  const colour = $('ln-shape-colour').value;
+  const dark = $('ln-shape-dark').checked;
+  const star = $('ln-shape-star').checked;
+  return {
+    shape,
+    look: `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`,
+    // (indigo's light is Starfire's own, a blue-violet: the page has no plain indigo)
+    light:
+      colour === 'indigo'
+        ? lookOf('', { star: true, dark })
+        : lookOf(colour === 'gold' ? '' : colour, { star, dark, match: true }),
+  };
+}
 
 /**
- * The picture store's trial (owner, 2026-12-27): one storm picture over the fire, on this
- * screen only, and how long it took. The fire stays until the picture is here, so a store that
- * can't be reached changes nothing. Pressed again: the fire.
+ * The fire shape picked, over the fire on this screen only: nothing is saved and nobody else
+ * sees it. What's on show stays until the new picture is here, so one that can't be reached
+ * changes nothing.
  */
-async function tryStore(btn) {
+async function drawShape() {
+  const pick = shapePicked();
+  const asked = ++shapeOn.asked;
   const img = $('ln-far');
-  const stage = $('ln-brazier');
-  const show = (on) => {
-    stage.classList.toggle('is-far', on);
-    btn.setAttribute('aria-pressed', String(on));
-    if (!on) img.removeAttribute('src');
-  };
-  if (stage.classList.contains('is-far')) return show(false);
-  btn.disabled = true;
+  const note = $('ln-shape-note');
+  $('ln-shape-mix').hidden = !pick;
+  if (!pick) {
+    shapeOn.light = null;
+    $('ln-brazier').classList.remove('is-far');
+    img.removeAttribute('src');
+    note.textContent = t('shape_note');
+    if (state.data) drawTheme();
+    return;
+  }
+  const theme = $('ln-app').dataset.lnTheme;
+  const st = $('ln-shape-state').value;
+  const src = `${storeBase()}/lantern/${FIRE_SHAPES[pick.shape].dir}/${pick.look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+  note.textContent = t('shape_loading');
   const started = Date.now();
+  const next = new Image();
+  next.referrerPolicy = 'no-referrer';
   const loaded = await new Promise((done) => {
-    img.onload = () => done(true);
-    img.onerror = () => done(false);
-    setTimeout(() => done(false), STORE_WAIT_MS);
-    img.src = `${storeBase()}/lantern/trial/storm-indigo-roaring.webp`;
+    next.onload = () => done(true);
+    next.onerror = () => done(false);
+    setTimeout(() => done(false), SHAPE_WAIT_MS);
+    next.src = src;
   });
-  img.onload = img.onerror = null;
-  btn.disabled = false;
-  show(loaded);
-  if (loaded) say([t('store_ok', { n: Math.round((Date.now() - started) / 100) / 10 })], 'ok');
-  else say([t('store_bad')], 'bad');
+  // (another choice since, or the page left: that one is drawn)
+  if (asked !== shapeOn.asked || !img.isConnected) return;
+  if (!loaded) {
+    note.textContent = t('shape_bad');
+    return;
+  }
+  shapeOn.light = pick.light;
+  img.src = src;
+  $('ln-brazier').classList.add('is-far');
+  note.textContent = t('shape_ok', { n: Math.round((Date.now() - started) / 100) / 10 });
+  if (state.data) drawTheme();
+}
+
+/** The colours the shape picked comes in (the one chosen stays, if it has it). */
+function pickShape() {
+  const colours = FIRE_SHAPES[$('ln-shape').value]?.colours;
+  if (colours) {
+    const sel = $('ln-shape-colour');
+    const was = sel.value;
+    sel.innerHTML = colours
+      .map(
+        (c) =>
+          `<option value="${c}">${esc(t(c === 'indigo' ? 'shape_indigo' : `flame_${c}`))}</option>`,
+      )
+      .join('');
+    if (colours.includes(was)) sel.value = was;
+  }
+  drawShape();
 }
 
 /** A Steward picks the theme for everyone. */
@@ -4577,7 +4646,10 @@ function start() {
     if (btn && !btn.disabled) buyAchShiny(btn);
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
-  $('ln-far-btn').addEventListener('click', (e) => tryStore(e.currentTarget));
+  $('ln-shape').addEventListener('change', pickShape);
+  pickShape(); // (a page the browser brought back may have kept its choices)
+  for (const id of ['ln-shape-colour', 'ln-shape-state', 'ln-shape-dark', 'ln-shape-star'])
+    $(id).addEventListener('change', drawShape);
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);

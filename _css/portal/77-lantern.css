@@ -301,7 +301,8 @@
 .ln-layer.is-on {
   opacity: 1;
 }
-/* The picture store's trial: in the fire's place once it has loaded (js/lantern.js tryStore) */
+/* A Steward's preview of a fire shape: in the fire's place once it has loaded (js/lantern.js
+   drawShape) */
 .ln-far {
   position: absolute;
   inset: 0;
@@ -2452,6 +2453,32 @@
 .ln-theme-row .site-select {
   flex: 0 1 15rem;
   min-width: 11rem;
+}
+/* (its label is longer than Theme's: the menu gives way so both stay on one line on a phone) */
+.ln-shape-row > .site-select {
+  min-width: 9rem;
+  flex: 0 1 12rem;
+}
+.ln-shape-mix {
+  display: grid;
+  grid-template-columns: auto minmax(0, 12rem);
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  flex-basis: 100%;
+}
+.ln-shape-mix[hidden] {
+  display: none;
+}
+.ln-shape-mix .site-select {
+  min-width: 0;
+}
+.ln-shape-over {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  grid-column: 1 / -1;
 }
 .ln-theme-note {
   flex-basis: 100%;

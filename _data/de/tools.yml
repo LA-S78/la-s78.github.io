@@ -2507,10 +2507,6 @@ lantern:
   inspect_have_one: Du hast {n} Kopie
   inspect_have_other: Du hast {n} Kopien
   rank_r5: Allianz-Anführer (R5)
-  store_try: Das Sturmbild ausprobieren
-  store_note: Nur für Stewards. Zeigt ein Sturmbild aus dem neuen Bildspeicher, nur auf deinem Bildschirm.
-  store_ok: Das Sturmbild wurde in {n} Sekunden geladen.
-  store_bad: Das Sturmbild wurde nicht geladen, also bleibt das gewöhnliche Feuer.
   test_title: Test-Panel
   test_note: 'Nur für Stewards auf der Test-Seite: ändert das Test-Spiel für alle darauf. Nie auf der Live-Seite.'
   test_drop: Sticker fallen lassen
