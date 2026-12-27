@@ -11,7 +11,7 @@
 //
 // Run by hand after changing a frame or cover picture, or a colour (from the root):
 //     node _scripts/lantern_looks_colours.mjs [colour …]
-import { mkdirSync, readdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 import { FLAMES, GOLD_LIGHT, STAR_MATCHED } from '../api/_lantern_flames.js';
 import { DARK_LOOKS } from '../api/_lantern_looks.js';
@@ -102,12 +102,9 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 const wheel = (id) => String(id).startsWith('rainbow');
 const all = [
   ...FLAMES.map((f) => ({ ...f, wheel: wheel(f.id), ...(f.id === 'black' ? { rim: RIM } : {}) })),
-  // (Starfire in a colour: that colour's frame and cover, under its own look's name)
-  ...STAR_MATCHED.map((c) => ({
-    ...FLAMES.find((f) => f.id === c),
-    id: `${c}-starfire`,
-    wheel: wheel(c),
-  })),
+  // (Starfire in a colour: that colour's own frames and covers, copied under the look's name;
+  // gold's are the painted ones, and white's covers are made their own way, so none is remade)
+  ...STAR_MATCHED.map((c) => ({ id: `${c}-starfire`, copyOf: c })),
   ...DARK_LOOKS.map((id) => {
     const of = id.replace(/(-starfire)?-black$/, '');
     const { hue, sat } = of === 'gold' ? GOLD_LIGHT : FLAMES.find((f) => f.id === of);
@@ -121,6 +118,12 @@ const all = [
 ];
 for (const f of all.filter((x) => !want.length || want.includes(x.id))) {
   mkdirSync(ROOT + f.id, { recursive: true });
+  if (f.copyOf) {
+    const from = ROOT + (f.copyOf === 'gold' ? '' : `${f.copyOf}/`);
+    for (const file of files) copyFileSync(from + file, `${ROOT}${f.id}/${file}`);
+    console.log(f.id);
+    continue;
+  }
   for (const file of files.filter((x) => !inPieces(x))) {
     const { data, info } = await raw(file);
     const opaque = !file.startsWith('frame-');
