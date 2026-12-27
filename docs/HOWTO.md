@@ -1018,9 +1018,9 @@ Discord Developer Portal → the app → **Activities → URL Mappings** → add
 **5. The site**
 
 Tell Claude the address (it isn't a secret), or put it in `picture_host` in `_config.yml`. After
-the next deploy, Stewards see **Fire shape** on the Lantern page's **Fire** tab, under the
-theme: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
-screen only. Try it on the website and in the Activity, on a phone too. (It needs the storm's
+the next deploy, Stewards see a fire shape menu on the Lantern page's **Fire** tab, under **Only for
+testing**: pick the storm, a colour, its strength, and Black or Starfire over it. It shows on your
+screen only, unless you turn on **My real stokes**: then everyone sees it from your next stoke. Try it on the website and in the Activity, on a phone too. (It needs the storm's
 pictures in the store, under `lantern/storm/v1/`; the trial picture was for the first test.)
 
 **6. Uploading from Claude**
@@ -1037,8 +1037,10 @@ delete the token in Cloudflare (**R2 → API Tokens → Manage**).
 
 **7. The coloured flames**
 
-The Lantern page's coloured braziers come from the store (2026-12-27); `images/lantern/flames/` keeps
-the originals, and the page uses the site's copies when the store fails or is slow. After changing any
+The coloured fires on the Lantern page and in Discord's messages come from the store (2026-12-27);
+`images/lantern/flames/` keeps the originals. The page, and the pictures the server draws (events, spark
+rounds), use the site's copies when the store fails. Discord fetches the message's plain fire itself,
+so that one has no stand-in. After changing any
 picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the fingerprint it
 prints in `picture_flames` in `_config.yml`. The build stops until they agree. To go back to the
 site's copies, empty `picture_flames`.

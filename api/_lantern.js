@@ -85,7 +85,7 @@ import {
   boosted,
   hearthNow,
 } from './_lantern_shop.js';
-import { flameOf, wornFlame } from './_lantern_flames.js';
+import { flameOf, trialOf, wornFlame } from './_lantern_flames.js';
 import { emberOf, wornEmber } from './_lantern_embers.js';
 // (A cycle: the events use the oil's rules here; only functions cross it, called later)
 import { dampOn, eventView, relitEvent } from './_lantern_events.js';
@@ -326,6 +326,7 @@ export function applyStoke(
     stickers = STICKERS,
     hearth = {},
     flame = '',
+    shape = '',
     ember = null,
     rewardAt = 0,
     fig = 0,
@@ -372,6 +373,8 @@ export function applyStoke(
         name,
         at: now,
         ...(flameOf(flame) ? { flame: flameOf(flame) } : {}),
+        // (a Steward's trial of a fire shape: the page's picture; `flame` stands in elsewhere)
+        ...(trialOf(shape) ? { shape } : {}),
         ...(emberOf(ember?.style)
           ? { ember: emberOf(ember.style), ...(ember.match ? { match: 1 } : {}) }
           : {}),
@@ -803,6 +806,8 @@ export async function readPlayer(uid, { env = process.env } = {}) {
     // Starfire over the colour, likewise, and its "match my flame colour" switch
     ...(h.star === undefined ? {} : { star: h.star }),
     starMatch: h.starMatch || '',
+    // A Steward's trial of a fire shape (setTrial, api/_lantern_flames.js; '' : off)
+    ...(trialOf(h.trial) ? { trial: h.trial } : {}),
     // Frames and album covers (api/_lantern_looks.js): the ones worn ('' = plain) and bought
     frame: h.frame || '',
     frames: String(h.frames || '')
@@ -1501,6 +1506,7 @@ export function beaconView(b, uid, now, { reveal = false } = {}) {
           mine: Boolean(uid) && b.last.uid === uid,
           // The last stoker's flame colour: the brazier burns in it
           ...(flameOf(b.last.flame) ? { flame: flameOf(b.last.flame) } : {}),
+          ...(trialOf(b.last.shape) ? { shape: b.last.shape } : {}),
           // and their ember style, with whether it takes their flame's colours
           ...(emberOf(b.last.ember)
             ? { ember: emberOf(b.last.ember), ...(b.last.match ? { emberMatch: true } : {}) }
@@ -1717,13 +1723,15 @@ async function dailyBonus({ k, stickers, hearth, level, now, rand, boost, last, 
  * A player stokes. Returns { wait: 'cooldown' | 'twice', until } when they can't (the shared
  * cooldown runs, or they stoked last), else the stoke's outcome (applyStoke) with the
  * player's XP after it ({ xpTotal }) and the daily bonus's sticker if it was today's first
- * rewarded stoke ({ daily }).
+ * rewarded stoke ({ daily }). `steward`: they are one now, so a fire shape they are trying
+ * counts (`trial`, api/_lantern_flames.js).
  */
 export async function stoke({
   uid,
   name,
   avatar = '',
   tab = '',
+  steward = false,
   now = Date.now(),
   rand = Math.random,
   env = process.env,
@@ -1753,6 +1761,7 @@ export async function stoke({
           'emberMatch',
           'star',
           'starMatch',
+          'trial',
         ],
         ['GET', k.dropHold],
       ],
@@ -1762,6 +1771,14 @@ export async function stoke({
     if (blocked) return blocked;
     const stickers = withRarities(rarity);
     const hearthAt = hearthNow(flatHash(hearth), now);
+    const trial = steward ? trialOf(mine?.[15]) : null;
+    const worn = wornFlame({
+      flame: mine?.[2],
+      flames: String(mine?.[6] || '').split(','),
+      dark: mine?.[7],
+      star: mine?.[13],
+      starMatch: mine?.[14],
+    });
     const out = applyStoke(parse(raw), {
       now,
       uid,
@@ -1770,13 +1787,9 @@ export async function stoke({
       stickers,
       hearth: hearthAt,
       // The look they stoke in: their colour, with black or Starfire over it if those are on
-      flame: wornFlame({
-        flame: mine?.[2],
-        flames: String(mine?.[6] || '').split(','),
-        dark: mine?.[7],
-        star: mine?.[13],
-        starMatch: mine?.[14],
-      }).look,
+      // (a Steward trying a fire shape: that, and the look nearest to it)
+      flame: trial ? trial.flame : worn.look,
+      shape: trial?.shape,
       ember: wornEmber({ ember: mine?.[10], embers: mine?.[11], emberMatch: mine?.[12] }),
       rewardAt: mine?.[3],
       fig: mine?.[8],
@@ -2147,7 +2160,8 @@ export const brazierPicture = (theme, state, flame = '') =>
  * Added to the fire's pictures' addresses in Discord (?v=): Discord keeps a picture by its
  * address, so a repainted one under the same name stayed old there (2026-12-23: the black
  * mixes' pool). Raise it whenever the pictures under images/lantern/flames, or the braziers and
- * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it).
+ * post-*.webp, are repainted (and VERSION in api/_lantern_eventpic.js with it). A coloured flame
+ * from the picture store (api/_lantern_store.js) goes without: its folder's name changes instead.
  */
 // (3, 2026-12-25: the rainbow's Christmas and New Year braziers repainted with jewel coals)
 export const PICTURE_V = 3;

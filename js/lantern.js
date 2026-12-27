@@ -109,7 +109,8 @@ const lookOf = (id, { dark = false, star = false, match = false } = {}) =>
     : dark
       ? `${id || 'gold'}-black`
       : id || '';
-const brazierSrc = (theme, st, flame = '') =>
+const brazierSrc = (theme, st, flame = '', shape = '') =>
+  (st !== 'cold' && !storeFailed && shapeSrc(shape, theme, st)) ||
   `${isFlame(flame) ? `${flamesBase()}/${flame}/` : '/images/lantern/'}${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
 
 // The coloured braziers come from the picture store outside the site (owner, 2026-12-27), in a
@@ -124,8 +125,18 @@ function flamesBase() {
   const base = folder && !storeFailed ? storeBase() : '';
   return base ? `${base}/lantern/flames/${folder}` : SITE_FLAMES;
 }
-/** A stored flame picture's copy on the site, or '' for any other picture. */
+/**
+ * A stored flame picture's copy on the site, or '' for any other picture. A fire shape that
+ * isn't in the game yet has none: the look nearest to it stands in.
+ */
 const siteCopy = (src) => {
+  const [, dir, look, file] =
+    String(src || '').match(/\/lantern\/([a-z]+\/v\d+)\/([a-z-]+)\/(.+)$/) || [];
+  const shape = Object.keys(FIRE_SHAPES).find((s) => FIRE_SHAPES[s].dir === dir);
+  if (shape) {
+    const light = shapeLight(look);
+    return `${light ? `${SITE_FLAMES}/${light}` : '/images/lantern'}/${file}`;
+  }
   const [, rest] = String(src || '').match(/\/lantern\/flames\/[0-9a-f]{10}\/(.+)$/) || [];
   return rest ? `${SITE_FLAMES}/${rest}` : '';
 };
@@ -412,6 +423,7 @@ function draw() {
     b.hidden =
       ON_HOLD.includes(b.dataset.test) ||
       (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
+  readTrial();
   drawStewards();
   drawTabs();
   drawFire();
@@ -2630,7 +2642,7 @@ function drawTheme() {
       );
   }
   document.querySelectorAll('.ln-layer').forEach((img) => {
-    const src = brazierSrc(id, img.dataset.state, flame);
+    const src = brazierSrc(id, img.dataset.state, flame, state.data.beacon?.last?.shape);
     if (img.dataset.src === src) return;
     img.dataset.src = src;
     // The picture on show changes in place (the old one stays until the new one is ready);
@@ -2640,6 +2652,7 @@ function drawTheme() {
   });
   // The preview stands in the theme's own brazier
   if (!shown && shapeOn.light !== null) drawShape();
+  else if (!shown) drawLook();
   $('ln-theme-row').hidden = !theme.canSet;
   $('ln-far-row').hidden = !theme.canSet || !storeBase();
   if (theme.canSet && document.activeElement !== $('ln-theme')) $('ln-theme').value = theme.mode;
@@ -2667,32 +2680,105 @@ const FIRE_SHAPES = {
   // (indigo is the storm's own colour, not one of the game's)
   storm: { dir: 'storm/v1', colours: ['indigo', 'gold', ...COLOUR_IDS] },
 };
+/** '<shape>/<look>' ('storm/indigo-black') as its picture's address; '' if there's no such one. */
+function shapeSrc(picked, theme, st) {
+  const [shape, look = ''] = String(picked || '').split('/');
+  const known = Object.hasOwn(FIRE_SHAPES, shape) && FIRE_SHAPES[shape];
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (!known || !known.colours.includes(colour) || !storeBase()) return '';
+  return `${storeBase()}/lantern/${known.dir}/${look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+}
+/** The game's own look nearest to a shape's (its light, embers and stand-in; as trialOf,
+ * api/_lantern_flames.js): indigo isn't one of the game's, and Starfire's blue-violet is near. */
+function shapeLight(look) {
+  const dark = look.endsWith('-black');
+  const star = /-starfire(-black)?$/.test(look);
+  const colour = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  if (colour === 'indigo') return lookOf('', { star: true, dark });
+  return lookOf(colour === 'gold' ? '' : colour, { star, dark, match: true });
+}
 const SHAPE_WAIT_MS = 30 * 1000;
 // What is on this screen: the light it gives (a look the page knows), or null for the real fire
 const shapeOn = { light: null, asked: 0 };
 
-/** The choices under the theme: { shape, look (as its folder is named), light }, or null. */
+/** The choices in the testing box: { id ('storm/indigo-black'), light }, or null. */
 function shapePicked() {
   const shape = $('ln-shape').value;
   if (!FIRE_SHAPES[shape]) return null;
   const colour = $('ln-shape-colour').value;
   const dark = $('ln-shape-dark').checked;
   const star = $('ln-shape-star').checked;
-  return {
-    shape,
-    look: `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`,
-    // (indigo's light is Starfire's own, a blue-violet: the page has no plain indigo)
-    light:
-      colour === 'indigo'
-        ? lookOf('', { star: true, dark })
-        : lookOf(colour === 'gold' ? '' : colour, { star, dark, match: true }),
-  };
+  const look = `${colour}${star ? '-starfire' : ''}${dark ? '-black' : ''}`;
+  return { id: `${shape}/${look}`, light: shapeLight(look) };
+}
+
+/** The small copy of the fire picked, in the testing box (on a phone the fire is out of view). */
+function drawLook() {
+  const pick = shapePicked();
+  const src = pick && shapeSrc(pick.id, $('ln-app').dataset.lnTheme, $('ln-shape-state').value);
+  if (src) $('ln-shape-look').src = src;
+}
+
+/** The preview taken off this screen: the real fire again. */
+function shapeOff() {
+  shapeOn.asked++; // (one still loading isn't drawn)
+  shapeOn.light = null;
+  $('ln-brazier').classList.remove('is-far');
+  $('ln-far').removeAttribute('src');
+  shapeNote();
+  if (state.data) drawTheme();
+}
+
+/** Who sees the shape picked: this screen alone, or everyone from this Steward's next stoke. */
+const shapeNote = () =>
+  ($('ln-shape-note').textContent = t($('ln-shape-live').checked ? 'shape_live_on' : 'shape_here'));
+
+// The Steward's real stokes in the shape picked (the "My real stokes" switch): kept by the
+// server (`trial`, api/_lantern_flames.js), one save at a time, the last choice winning
+const trial = { saving: false, again: false, read: false };
+async function saveTrial() {
+  if (trial.saving) return void (trial.again = true);
+  trial.saving = true;
+  let failed = false;
+  do {
+    trial.again = false;
+    const value = ($('ln-shape-live').checked && shapePicked()?.id) || '';
+    try {
+      const { ok, json } = await api('POST', { action: 'lantern-trial', value });
+      failed = !ok || json.result?.result !== 'ok';
+      if (ok && json.beacon) take(json);
+    } catch {
+      failed = true;
+    }
+  } while (trial.again);
+  trial.saving = false;
+  if (!failed) return;
+  // Not saved: the switch as the server has it
+  $('ln-shape-live').checked = !!state.data?.me?.trial;
+  shapeNote();
+  say([t('failed')], 'bad');
+}
+
+/** The page's first answer: the shape this Steward's stokes already burn in, in the menus. The
+ * fire on show stays the real one until something is picked. */
+function readTrial() {
+  if (trial.read) return;
+  trial.read = true;
+  const [shape, look = ''] = String(state.data.me.trial || '').split('/');
+  if (!Object.hasOwn(FIRE_SHAPES, shape) || !state.data.theme?.canSet) return;
+  $('ln-shape').value = shape;
+  fillColours();
+  $('ln-shape-colour').value = look.replace(/-black$/, '').replace(/-starfire$/, '');
+  $('ln-shape-dark').checked = look.endsWith('-black');
+  $('ln-shape-star').checked = /-starfire(-black)?$/.test(look);
+  $('ln-shape-live').checked = true;
+  $('ln-shape-mix').hidden = false;
+  shapeOff();
 }
 
 /**
- * The fire shape picked, over the fire on this screen only: nothing is saved and nobody else
- * sees it. What's on show stays until the new picture is here, so one that can't be reached
- * changes nothing.
+ * The fire shape picked, over the fire on this screen only. What's on show stays until the new
+ * picture is here, so one that can't be reached changes nothing.
  */
 async function drawShape() {
   const pick = shapePicked();
@@ -2700,19 +2786,11 @@ async function drawShape() {
   const img = $('ln-far');
   const note = $('ln-shape-note');
   $('ln-shape-mix').hidden = !pick;
-  if (!pick) {
-    shapeOn.light = null;
-    $('ln-brazier').classList.remove('is-far');
-    img.removeAttribute('src');
-    note.textContent = t('shape_note');
-    if (state.data) drawTheme();
-    return;
-  }
+  if (!pick) return shapeOff();
   const theme = $('ln-app').dataset.lnTheme;
   const st = $('ln-shape-state').value;
-  const src = `${storeBase()}/lantern/${FIRE_SHAPES[pick.shape].dir}/${pick.look}/${PLAIN_BRAZIER.includes(theme) ? '' : `${theme}/`}brazier-${st}.webp`;
+  const src = shapeSrc(pick.id, theme, st);
   note.textContent = t('shape_loading');
-  const started = Date.now();
   const next = new Image();
   next.referrerPolicy = 'no-referrer';
   const loaded = await new Promise((done) => {
@@ -2729,13 +2807,14 @@ async function drawShape() {
   }
   shapeOn.light = pick.light;
   img.src = src;
+  $('ln-shape-look').src = src;
   $('ln-brazier').classList.add('is-far');
-  note.textContent = t('shape_ok', { n: Math.round((Date.now() - started) / 100) / 10 });
+  shapeNote();
   if (state.data) drawTheme();
 }
 
 /** The colours the shape picked comes in (the one chosen stays, if it has it). */
-function pickShape() {
+function fillColours() {
   const colours = FIRE_SHAPES[$('ln-shape').value]?.colours;
   if (colours) {
     const sel = $('ln-shape-colour');
@@ -2748,7 +2827,16 @@ function pickShape() {
       .join('');
     if (colours.includes(was)) sel.value = was;
   }
+}
+
+/** Something changed in the testing box: on this screen, and in the real stokes if those are on. */
+function pickShape() {
+  fillColours();
+  const live = $('ln-shape-live');
+  const was = live.checked;
+  if (!$('ln-shape').value) live.checked = false; // (back to the real fire: their stokes too)
   drawShape();
+  if (was) saveTrial();
 }
 
 /** A Steward picks the theme for everyone. */
@@ -3174,6 +3262,8 @@ async function act(action) {
     const r = json.result || {};
     // The words are the server's, the same as Discord's private answer (api/_lantern_notice.js)
     if (action === 'stoke' && !r.wait) {
+      // (stoked in the shape being tried: the real fire shows it now)
+      if ($('ln-shape-live').checked) shapeOff();
       flare();
       // A stoke can start a spark round (after the answer): Ably says so; else asked soon
       if (!push.on) [2500, 5000].forEach((ms) => setTimeout(() => pollRound(true), ms));
@@ -4666,9 +4756,17 @@ function start() {
   });
   $('ln-theme').addEventListener('change', (e) => pickTheme(e.target));
   $('ln-shape').addEventListener('change', pickShape);
-  pickShape(); // (a page the browser brought back may have kept its choices)
-  for (const id of ['ln-shape-colour', 'ln-shape-state', 'ln-shape-dark', 'ln-shape-star'])
-    $(id).addEventListener('change', drawShape);
+  for (const id of ['ln-shape-colour', 'ln-shape-dark', 'ln-shape-star'])
+    $(id).addEventListener('change', pickShape);
+  // (the strength is the preview's: a real stoke's follows the oil)
+  $('ln-shape-state').addEventListener('change', drawShape);
+  $('ln-shape-live').addEventListener('change', () => {
+    drawShape();
+    saveTrial();
+  });
+  // (a page the browser brought back may have kept its choices; the switch is the server's)
+  $('ln-shape-live').checked = false;
+  pickShape();
   document.querySelector('.ln-sort').addEventListener('click', (e) => {
     const btn = e.target.closest('.ln-sort-btn');
     if (btn) setSort(btn.dataset.sort);

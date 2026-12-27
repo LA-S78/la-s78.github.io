@@ -71,6 +71,7 @@ import {
 import { store } from './_map_session.js';
 import { alertIfLow } from './_lantern_alerts.js';
 import { eventPicture, signalArt } from './_lantern_eventpic.js';
+import { storedFlame } from './_lantern_store.js';
 import { announceBurn, announceMerge, plain } from './_lantern_announce.js';
 import {
   claimNotice,
@@ -283,11 +284,10 @@ function beaconEmbeds(b, now, site, theme = 'classic', hearth = {}) {
       // During an event, with it drawn in (api/_lantern_eventpic.js): the gale's wind, the thief
       // (an event's picture only once it's been made: artReady)
       image: {
-        url: `${site}${
+        url:
           eventArt(ev) && madePics.has(eventPicture(theme, state, b.last?.flame, eventArt(ev)))
-            ? eventPicture(theme, state, b.last?.flame, eventArt(ev))
-            : `${postPicture(theme, state, b.last?.flame)}?v=${PICTURE_V}`
-        }`,
+            ? `${site}${eventPicture(theme, state, b.last?.flame, eventArt(ev))}`
+            : fireUrl(site, postPicture(theme, state, b.last?.flame)),
       },
     },
     {
@@ -343,6 +343,11 @@ function buttons(b, now = Date.now()) {
 // until then the plain fire's, while the picture is asked for behind the answer and the
 // message redrawn with it.
 const madePics = new Set();
+/**
+ * The plain fire's address: a coloured one in the picture store, whose folder changes with the
+ * pictures; the site's with PICTURE_V, as Discord keeps a picture by its address.
+ */
+const fireUrl = (site, path) => storedFlame(path) || `${site}${path}?v=${PICTURE_V}`;
 const askedPics = new Map(); // path → when it was last asked for
 const ASK_AGAIN_MS = 60 * 1000;
 /** Before the game's message is built: its event picture known to be made, or asked for. */
@@ -1279,7 +1284,12 @@ async function redrawStale(site, pressedId, env = process.env) {
 }
 
 async function doStoke(ctx, { uid, name, site }) {
-  const out = await stoke({ uid, name, avatar: avatarUrl(ctx.interaction) });
+  const out = await stoke({
+    uid,
+    name,
+    avatar: avatarUrl(ctx.interaction),
+    steward: isSteward(uid),
+  });
   if (out.wait) {
     // The message they pressed still shows the fire ready (its 🔥 blue) though it's been
     // stoked: it's out of date (an edit Discord didn't take, or one still on its way), so it's

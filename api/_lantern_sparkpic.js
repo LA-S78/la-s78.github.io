@@ -12,6 +12,7 @@ let sharp = null;
 const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { COLS, gridAt } from './_lantern_sparks.js';
 import { postPicture } from './_lantern.js';
+import { fetchStored } from './_lantern_store.js';
 
 const SIZE = 540;
 // Stained-glass colours (2026-12-18: richer than the first flat ones; still 🔴 🟠 🟡 🟢 🔵)
@@ -90,16 +91,21 @@ export function overlaySvg(seed, step, { steps, gone } = {}) {
   ${sparks.join('')}`);
 }
 
-// The scenes, fetched once per instance (they're the site's own pictures)
+// The scenes, fetched once per instance (the site's own pictures; a coloured flame's from the
+// picture store, else the site's copy)
 const scenes = new Map();
 async function scene(site, theme, flame = '') {
   await loadSharp();
   const path = postPicture(theme, 'roaring', flame);
   const key = `${site}${path}`;
   if (!scenes.has(key)) {
-    const res = await fetch(key, { signal: AbortSignal.timeout(4000) });
-    if (!res.ok) throw new Error(`scene ${res.status}`);
-    scenes.set(key, await makeScene(Buffer.from(await res.arrayBuffer())));
+    let bytes = await fetchStored(path);
+    if (!bytes) {
+      const res = await fetch(key, { signal: AbortSignal.timeout(4000) });
+      if (!res.ok) throw new Error(`scene ${res.status}`);
+      bytes = Buffer.from(await res.arrayBuffer());
+    }
+    scenes.set(key, await makeScene(bytes));
   }
   return scenes.get(key);
 }

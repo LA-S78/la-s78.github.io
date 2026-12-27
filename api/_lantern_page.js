@@ -33,6 +33,7 @@
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
 //   POST { action: 'lantern-starmatch', on }  "match my flame colour" for Starfire, on or off
+//   POST { action: 'lantern-trial', value }   Stewards: stoke in a fire shape not in the game yet ('' = off)
 //   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
 //   POST { action: 'lantern-embermatch', on } "match my flame" for their ember style, on or off
 //   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
@@ -200,7 +201,7 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList, setStarMatch } from './_lantern_flames.js';
+import { FLAMES, chooseFlame, flameList, setStarMatch, setTrial } from './_lantern_flames.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
@@ -550,7 +551,7 @@ export async function lanternPage(req, res, { session, steward }) {
     const avatar = String(req.body?.avatar || '').slice(0, 300);
     const tab = String(req.body?.tab || '').slice(0, 16);
     if (action === 'lantern-stoke') {
-      const out = await stoke({ uid, name, avatar, tab });
+      const out = await stoke({ uid, name, avatar, tab, steward: Boolean(steward) });
       if (out.wait) {
         const notice = waitNotice(out, { time: pageTime });
         return answer({ result: { wait: out.wait, until: out.until }, notice });
@@ -643,6 +644,12 @@ export async function lanternPage(req, res, { session, steward }) {
         on: Boolean(req.body?.on),
         player: await readPlayer(uid),
       });
+      return answer({ result: out });
+    }
+    if (action === 'lantern-trial') {
+      // A Steward's own stokes in a fire shape that isn't in the game yet (owner, 2026-12-27)
+      if (!steward) return res.status(403).json({ error: say('api_lantern.test_denied') });
+      const out = await setTrial({ uid, value: req.body?.value, player: await readPlayer(uid) });
       return answer({ result: out });
     }
     if (action === 'lantern-ember') {

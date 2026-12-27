@@ -2509,7 +2509,6 @@ lantern:
   stew_all: Afecta a todos
   stew_all_note: 'Solo para administradores. Lo que cambies aquí es real: cambia el juego para cada jugador, en la página y en Discord.'
   stew_test: Solo para pruebas
-  stew_test_note: Solo para administradores. Nada aquí cambia el juego real.
   live_title: Iniciar eventos, o limpiar
   live_note: Esto afecta al juego real. Las rondas y eventos comienzan de inmediato para todos. Una limpieza no se puede deshacer.
   live_wipe: Limpiar todo
@@ -2527,9 +2526,10 @@ lantern:
   shape_roaring: Rugiente
   shape_steady: Constante
   shape_low: Baja
-  shape_note: Solo para administradores. Muestra un fuego que aún no está en el juego, solo en tu pantalla. No se guarda nada.
+  shape_live: Mis avivados reales
+  shape_here: Solo en tu pantalla.
+  shape_live_on: Todos lo verán a partir de tu próximo avivado.
   shape_loading: Cargando la imagen…
-  shape_ok: Solo en tu pantalla. La imagen se cargó en {n} segundos.
   shape_bad: Esa imagen no se cargó, por lo que no ha cambiado nada.
   test_title: Panel de prueba
   test_note: 'Solo para administradores en el sitio de prueba: cambia el juego de prueba para todos los que están en él. Nunca en el sitio en vivo.'

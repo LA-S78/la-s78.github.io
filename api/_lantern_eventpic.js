@@ -22,6 +22,7 @@ const loadSharp = async () => (sharp ||= (await import('sharp')).default);
 import { get, put } from './_blob.js';
 import { brazierPicture, postPicture, THEMES } from './_lantern.js';
 import { FLAME_IDS, flameOf } from './_lantern_flames.js';
+import { fetchStored } from './_lantern_store.js';
 
 // v5 (2026-12-23): the white and black-mix flames were remade on 2026-12-22 after v4 was set,
 // so pictures drawn that day kept the old art. Raise it whenever images/lantern/flames changes.
@@ -549,7 +550,8 @@ export async function serveLanternPic(file, { site = LIVE, fetchImpl = fetch } =
         ? ['lantern-lit.webp', 'lantern-dark.webp']
         : [want.art === 'gale' ? 'gale.webp' : FIGURES[want.art].file];
   const [base, front, ...arts] = await Promise.all([
-    fetchPicture(site, basePath, fetchImpl),
+    // (a coloured flame's from the picture store, else the site's copy)
+    fetchStored(basePath, { fetchImpl }).then((b) => b || fetchPicture(site, basePath, fetchImpl)),
     !classic && FIGURES[want.art] ? fetchPicture(site, frontPicture(want.theme), fetchImpl) : null,
     ...files.map((f) => fetchPicture(site, `${ART}${f}`, fetchImpl)),
   ]);
