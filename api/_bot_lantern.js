@@ -476,7 +476,8 @@ function eventText(ev) {
   if (ev.kind === 'torches') {
     if (ev.on) {
       return say(ev.trial ? 'bot_lantern.torches_on_trial' : 'bot_lantern.torches_on', {
-        row: torchRow(ev.lit),
+        // (on a line of its own: after the heading the five wrapped in two on a phone)
+        row: `\n${torchRow(ev.lit)}`,
         moves: ev.moves,
         oil: ev.oil,
         again: ev.again,
