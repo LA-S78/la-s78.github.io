@@ -2861,6 +2861,14 @@ activity:
     lantern:
       title: Halte die Laterne an
       sub: WLOs Leuchtfeuer und Sticker-Album
+home_now:
+  title: Jetzt
+  holder: Hält das Kapitol
+  next: Nächster
+  left: "{time} verbleibend"
+  in: in {time}
+  next_event: 'Nächster: {event}'
+  more: "{n} weitere heute"
 home_tiles:
   yours: Deine Tools
   quick: Schnellzugriff

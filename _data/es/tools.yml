@@ -2861,6 +2861,14 @@ activity:
     lantern:
       title: Mantener encendida la linterna
       sub: Baliza de WLO y álbum de pegatinas
+home_now:
+  title: Ahora
+  holder: Mantiene el Capitolio
+  next: Siguiente
+  left: Quedan {time}
+  in: en {time}
+  next_event: 'Siguiente: {event}'
+  more: "{n} más hoy"
 home_tiles:
   yours: Tus herramientas
   quick: Acceso rápido
