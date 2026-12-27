@@ -2861,6 +2861,23 @@ activity:
     lantern:
       title: Halte die Laterne an
       sub: WLOs Leuchtfeuer und Sticker-Album
+home_tiles:
+  yours: Deine Tools
+  quick: Schnellzugriff
+  server: Server
+  everyone: Für alle
+  sign_in: Melde dich an, um hier die Tools deiner Allianz zu sehen
+  sign_in_again: Deine Anmeldung ist abgelaufen. Melde dich erneut an, um deine Tools zu sehen
+  tools:
+    standings:
+      title: NAP-Ranglisten
+      sub: Allianz-Ränge und wer im NAP ist
+    stats:
+      title: Spielerstatistiken
+      sub: Bestenlisten, Erfolge und Spielersuche
+    t10:
+      title: T10-Rechner
+      sub: Was du noch für T10-Truppen benötigst
 support:
   title: Die Lichter brennen lassen
   intro_costs: LA-S78 ist kostenlos, kostet aber jeden Monat ein wenig im Betrieb. Wenn du helfen möchtest, füllt ein Trinkgeld die Laterne unten. Sobald der Monat gedeckt ist, schließt sich das Glas bis zum nächsten.

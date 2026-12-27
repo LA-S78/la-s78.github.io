@@ -2861,6 +2861,23 @@ activity:
     lantern:
       title: Mantener encendida la linterna
       sub: Baliza de WLO y álbum de pegatinas
+home_tiles:
+  yours: Tus herramientas
+  quick: Acceso rápido
+  server: Servidor
+  everyone: Todos
+  sign_in: Inicia sesión para ver las herramientas de tu alianza aquí
+  sign_in_again: Tu sesión ha expirado. Inicia sesión de nuevo para ver tus herramientas
+  tools:
+    standings:
+      title: Clasificación NAP
+      sub: Rangos de alianza y quién está en el NAP
+    stats:
+      title: Estadísticas de jugador
+      sub: Tablas de clasificación, logros y búsqueda de jugadores
+    t10:
+      title: Calculadora T10
+      sub: Lo que aún necesitas para tropas T10
 support:
   title: Mantén las luces encendidas
   intro_costs: LA-S78 es gratuito, pero cuesta un poco cada mes mantenerlo. Si deseas ayudar, una propina llena la linterna de abajo. Una vez cubierto el mes, el frasco se cierra hasta el siguiente.

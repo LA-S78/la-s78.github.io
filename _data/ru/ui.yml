@@ -218,7 +218,7 @@ search:
   guides: Поиск гайдов...
   placeholder: Поиск...
   results_label: Результаты поиска
-  no_results: Ничего не найдено по запросу “{query}”.
+  no_results: Ничего не найдено по запросу «{query}».
   unavailable: Поиск сейчас недоступен. Попробуйте снова, когда будете в сети.
 image_viewer:
   close: Закрыть
