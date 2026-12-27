@@ -2226,6 +2226,19 @@
   padding: 3px 8px;
   font-size: 0.78rem;
 }
+/* Spare copies kept for a sticker's alt art: said over its burn, trade and merge buttons */
+.ln-alt-kept {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.ln-alt-kept .ui-icon {
+  flex: none;
+  margin-top: 2px;
+}
+
 .ln-ach-shiny.is-sure {
   border-color: #ea580c;
   color: #9a3412;
