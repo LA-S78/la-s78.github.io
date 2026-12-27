@@ -2861,6 +2861,14 @@ activity:
     lantern:
       title: Feneri Yanık Tut
       sub: WLO'nun feneri ve çıkartma albümü
+home_now:
+  title: Şimdi
+  holder: Capitol'ü tutar
+  next: Sıradaki
+  left: "{time} kaldı"
+  in: "{time} içinde"
+  next_event: 'Sırada: {event}'
+  more: Bugün {n} daha
 home_tiles:
   yours: Araçlarınız
   quick: Hızlı erişim

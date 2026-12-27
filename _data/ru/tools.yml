@@ -2878,6 +2878,14 @@ activity:
     lantern:
       title: Поддерживайте огонь в фонаре
       sub: Маяк WLO и альбом с наклейками
+home_now:
+  title: Сейчас
+  holder: Удерживает Капитолий
+  next: Следующее
+  left: "{time} осталось"
+  in: через {time}
+  next_event: 'Следующее: {event}'
+  more: "{n} еще сегодня"
 home_tiles:
   yours: Ваши инструменты
   quick: Быстрый доступ

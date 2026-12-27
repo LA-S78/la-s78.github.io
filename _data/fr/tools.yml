@@ -2861,6 +2861,14 @@ activity:
     lantern:
       title: Garder la lanterne allumée
       sub: La balise WLO et l'album d'autocollants
+home_now:
+  title: Maintenant
+  holder: Détient le Capitole
+  next: Suivant
+  left: "{time} restant"
+  in: dans {time}
+  next_event: 'Suivant : {event}'
+  more: "{n} de plus aujourd'hui"
 home_tiles:
   yours: Vos outils
   quick: Accès rapide
