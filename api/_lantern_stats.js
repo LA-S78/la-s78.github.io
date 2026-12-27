@@ -20,7 +20,7 @@
 // - stolen: "stickers stolen": a sticker someone else pressed Claim for just after (within a
 //   minute of) its claim. Counted once per sticker, for whoever claimed it.
 
-import { store } from './_map_session.js';
+import { memoOn, store } from './_map_session.js';
 import { STICKERS } from './_lantern_stickers.js';
 
 export const STATS = ['stickers', 'shiny', 'stokes', 'stolen'];
@@ -148,18 +148,30 @@ async function fromPlayers(prefix, stat, env) {
   }));
 }
 
+// All time reads every player, so the page's looks share one reading for a minute (per server;
+// on Vercel only, as the store's own memory)
+const ALL_MS = 60 * 1000;
+const allSeen = new Map(); // `<prefix><stat>` -> { at, all }
+
 /**
  * A leaderboard: { rows: [{ uid, name, title, xp, n, place }] } with the top ten (ties share
- * a place), names, chosen titles ('' = their level's) and XP from the players' records.
+ * a place), names, chosen titles ('' = their level's) and XP from the players' records. With
+ * `uid` (the page): also `mine`, that player's own row when they're outside the ten, or null.
  */
-export async function leaderboard(prefix, { stat, range, now = Date.now(), env } = {}) {
+export async function leaderboard(
+  prefix,
+  { stat, range, uid = '', now = Date.now(), env = process.env } = {},
+) {
   if (!STATS.includes(stat) || !RANGES.includes(range)) throw new Error('Unknown leaderboard');
   let all;
   if (range === 'all' && stat !== 'stolen') {
-    all = await fromPlayers(prefix, stat, env);
+    const seen = uid && memoOn(env) ? allSeen.get(prefix + stat) : null;
+    all = seen && now - seen.at < ALL_MS ? seen.all : await fromPlayers(prefix, stat, env);
+    if (all !== seen?.all && memoOn(env)) allSeen.set(prefix + stat, { at: now, all });
   } else {
     const period = periods(now)[range];
-    let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, TOP * 3, 'WITHSCORES'];
+    const last = uid ? -1 : TOP * 3; // (their own place needs the whole board)
+    let cmd = ['ZREVRANGE', key(prefix, stat, range, period), 0, last, 'WITHSCORES'];
     if (fromDays(range, period)) {
       const days = daysOf(range, now).map((d) => key(prefix, stat, 'day', d));
       cmd = ['ZUNION', days.length, ...days, 'WITHSCORES'];
@@ -169,23 +181,23 @@ export async function leaderboard(prefix, { stat, range, now = Date.now(), env }
     for (let i = 0; i + 1 < (flat || []).length; i += 2)
       all.push({ uid: flat[i], n: Number(flat[i + 1]) || 0 });
   }
-  const top = all
-    .filter((r) => r.n > 0)
-    .sort((a, b) => b.n - a.n || a.uid.localeCompare(b.uid))
-    .slice(0, TOP);
-  const names = top.length
+  const ranked = all.filter((r) => r.n > 0).sort((a, b) => b.n - a.n || a.uid.localeCompare(b.uid));
+  const top = ranked.slice(0, TOP);
+  const own = uid ? ranked.slice(TOP).find((r) => r.uid === String(uid)) : null;
+  const listed = own ? [...top, own] : top;
+  const names = listed.length
     ? await store(
-        top.map((r) => ['HMGET', `${prefix}p:${r.uid}`, 'name', 'title', 'xp']),
+        listed.map((r) => ['HMGET', `${prefix}p:${r.uid}`, 'name', 'title', 'xp']),
         { env },
       )
     : [];
-  let place = 0;
-  const rows = top.map((r, i) => {
-    if (i === 0 || r.n !== top[i - 1].n) place = i + 1;
+  const rows = listed.map((r, i) => {
     const [name, title, xp] = names[i] || [];
+    // Ties share the place of the first of them
+    const place = ranked.findIndex((x) => x.n === r.n) + 1;
     return { ...r, name: name || '?', title: title || '', xp: Number(xp) || 0, place };
   });
-  return { rows };
+  return { rows: rows.slice(0, top.length), mine: own ? rows.at(-1) : null };
 }
 
 /** The leaderboards' keys (wipes clear them with what they count). */

@@ -71,7 +71,7 @@ const SORT_KEY = 'lantern-sort';
 const FOLD_KEY = 'lantern-open';
 const TAB_KEY = 'lantern-tab';
 // The tabs under the game (owner, 2026-12-18), in order; the album first
-const TABS = ['album', 'me', 'shop', 'style', 'fire'];
+const TABS = ['album', 'me', 'ranking', 'shop', 'style', 'fire'];
 // The Shop's tab holds the Shop and the Wandering Trader, one at a time (owner, 2026-12-27)
 const SHOP_KEY = 'lantern-shop';
 // Themes (owner, 2026-12-15): each has its own four brazier pictures and, but for Classic, a
@@ -164,6 +164,7 @@ const state = {
   open: new Set(['one']),
   fresh: new Set(),
   tab: 'album',
+  board: { stat: 'stickers', range: 'week' }, // the leaderboard on show
   shop: 'shop', // the Shop tab's side: 'shop' or 'trader'
   // The spark round on show: { id, seed, start, steps, caught: Set, scores, list (its sparks),
   // mine: { n, xp, coins, shiny: [] }, blockedUntil, over }; null when none
@@ -366,6 +367,8 @@ function draw() {
       (d.test === 'live' && !LIVE_TESTS.includes(b.dataset.test));
   drawTabs();
   drawFire();
+  // Opened on the Ranking tab: its board, once the game is in
+  if (state.tab === 'ranking' && !boards.size) loadBoard();
 }
 
 /**
@@ -2678,6 +2681,62 @@ function drawTabs() {
   $('ln-side-trader').hidden = side !== 'trader';
 }
 
+const BOARD_MS = 60 * 1000; // a leaderboard is asked for again after this long
+const boards = new Map(); // `<stat>:<range>` -> { at, rows, mine }
+
+/** The chosen leaderboard, fetched when it's opened (each kept a minute). */
+async function loadBoard() {
+  const { stat, range } = state.board;
+  const key = `${stat}:${range}`;
+  const kept = boards.get(key);
+  drawBoard(kept);
+  if (kept && Date.now() - kept.at < BOARD_MS) return;
+  let board = null;
+  try {
+    const { ok, json } = await api('GET', null, {
+      what: `board&stat=${stat}&range=${range}`,
+    });
+    if (ok && json.board) board = { ...json.board, at: Date.now() };
+  } catch {
+    // (offline: said below)
+  }
+  if (board) boards.set(key, board);
+  // (another one chosen meanwhile: that one is drawn)
+  if (key !== `${state.board.stat}:${state.board.range}`) return;
+  drawBoard(board || kept, !board && !kept);
+}
+
+/** A leaderboard: the ten rows, then the player's own place when it's further down. */
+function drawBoard(board, failed = false) {
+  const { stat, range } = state.board;
+  for (const b of document.querySelectorAll('#ln-board-stats [data-stat]'))
+    b.setAttribute('aria-pressed', String(b.dataset.stat === stat));
+  for (const b of document.querySelectorAll('#ln-board-ranges [data-range]'))
+    b.setAttribute('aria-pressed', String(b.dataset.range === range));
+  $('ln-board-note').textContent =
+    t(`board_about_${stat}`) + (range === 'all' ? '' : ` ${t('board_utc')}`);
+  const box = $('ln-board');
+  // Being fetched: the last one stays, dimmed, so the page doesn't jump
+  box.classList.toggle('is-loading', !board && !failed);
+  if (!board && !failed) return;
+  if (failed || !board.rows.length) {
+    box.innerHTML = `<p class="ln-board-none">${esc(t(failed ? 'board_failed' : 'board_empty'))}</p>`;
+    return;
+  }
+  const best = board.rows[0].n;
+  const row = (r) =>
+    `<li class="ln-board-row is-p${r.place}${r.me ? ' is-me' : ''}" value="${r.place}" style="--share:${Math.round((r.n / best) * 100)}%">
+      <span class="ln-board-place">${r.place}</span>
+      <span class="ln-board-who"><strong>${esc(r.name)}</strong>${r.me ? `<span class="ln-board-you">${esc(t('board_you'))}</span>` : ''}<span class="ln-board-rank">${esc(r.title)}</span></span>
+      <span class="ln-board-n">${esc(num(r.n))}</span>
+    </li>`;
+  box.innerHTML =
+    `<ol class="ln-board-list">${board.rows.map(row).join('')}</ol>` +
+    (board.mine
+      ? `<p class="ln-board-gap" aria-hidden="true">•••</p><ol class="ln-board-list">${row(board.mine)}</ol>`
+      : '');
+}
+
 /** The Shop or the Trader: the choice is kept on this device. */
 function setSide(side) {
   state.shop = side === 'trader' ? 'trader' : 'shop';
@@ -2699,6 +2758,7 @@ function setTab(id, { focus = false } = {}) {
     // (private windows: the choice lasts this visit)
   }
   drawTabs();
+  if (id === 'ranking') loadBoard();
   if (focus) $(`ln-tab-${state.tab}`).focus();
 }
 
@@ -4438,6 +4498,13 @@ function start() {
     const tab = e.target.closest('.ln-tab');
     if (tab) setTab(tab.dataset.tab);
   });
+  for (const id of ['ln-board-stats', 'ln-board-ranges'])
+    $(id).addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      Object.assign(state.board, btn.dataset);
+      loadBoard();
+    });
   $('ln-sides').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-side]');
     if (btn) setSide(btn.dataset.side);

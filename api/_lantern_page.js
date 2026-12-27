@@ -2,6 +2,7 @@
 // Keep the Lantern Lit on the site (docs/LANTERN-PLAN.md, step L2): the page /lantern.html, in
 // the Discord Activity and on the website, through /api/dashboard (no new Vercel function).
 //
+//   GET  ?lantern=board&stat=&range=     a leaderboard's top ten, and the player's own place
 //   GET  ?lantern=1[&place=1]            the beacon, the set and the player's own album and
 //                                        numbers (place=1: also their place in WLO by XP), and
 //                                        the spark round running now, if any (step S4b)
@@ -161,6 +162,7 @@ const shopView = (given, goal, me, now) => ({
 });
 import { getWaitUntil } from './_after_response.js';
 import {
+  boardTitle,
   bumpPost,
   moveForRound,
   refreshPost,
@@ -183,6 +185,7 @@ import {
   pushConfig,
   pushKeyInfo,
 } from './_board_push.js';
+import { RANGES, STATS, leaderboard } from './_lantern_stats.js';
 import { engagement, readDropLog, setTracking, track, viaOf } from './_lantern_engage.js';
 import { listWloRoles, mayPlayWith, readAccess, saveAccess, MAX_ROLES } from './_lantern_access.js';
 import { say } from './_messages.js';
@@ -418,6 +421,23 @@ export async function lanternPage(req, res, { session, steward }) {
       // With the last round's end (its stickers), for a page without Ably
       const [round, last] = await Promise.all([roundForPage(), lastRound()]);
       return res.status(200).json({ now: Date.now(), round, last });
+    }
+    if (req.method === 'GET' && req.query?.lantern === 'board') {
+      // The Ranking tab: /fire-stats' top tens (api/_lantern_stats.js), and the player's own
+      // place. Names and titles only: never IDs.
+      const { stat, range } = req.query;
+      if (!STATS.includes(stat) || !RANGES.includes(range))
+        return res.status(400).json({ error: say('api_lantern.unknown') });
+      const { rows, mine } = await leaderboard(lanternPrefix(), { stat, range, uid });
+      await count('stats');
+      const row = (r) => ({
+        name: r.name,
+        title: boardTitle(r),
+        n: r.n,
+        place: r.place,
+        ...(r.uid === String(uid) ? { me: true } : {}),
+      });
+      return res.status(200).json({ board: { rows: rows.map(row), mine: mine && row(mine) } });
     }
     if (req.method === 'POST' && req.body?.action === 'lantern-rarity') {
       // Stewards only, and not one of the game's switched-off tools: it changes nothing a
