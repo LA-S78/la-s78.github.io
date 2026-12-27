@@ -1173,7 +1173,7 @@ map_planner:
   stripe_output: "Stripe: Output"
   level_unknown: "Level --"
   level: "Level {n}"
-  hover: "Hover over a territory"
+  tap_or_hover: "Tap or hover over a territory"
   owner: "Owner:"
   unclaimed: "Unclaimed"
   buff: "Buff:"
@@ -2953,6 +2953,26 @@ activity:
     lantern:
       title: "Keep the Lantern Lit"
       sub: "WLO's beacon and sticker album"
+
+# The home page's tiles (_includes/home_tiles.html, js/home-tiles.js). The other tiles' names
+# are the Activity menu's (activity.tools, above).
+home_tiles:
+  yours: "Your tools"
+  quick: "Quick access"
+  server: "Server"
+  everyone: "Everyone"
+  sign_in: "Sign in to see your alliance's tools here"
+  sign_in_again: "Your login has expired. Sign in again to see your tools"
+  tools:
+    standings:
+      title: "NAP standings"
+      sub: "Alliance ranks and who is in the NAP"
+    stats:
+      title: "Player stats"
+      sub: "Leaderboards, achievements and player look-up"
+    t10:
+      title: "T10 calculator"
+      sub: "What you still need for T10 troops"
 
 # The tip jar (support.html, js/support.js; api/_tip_jar.js). {amount}, {goal}, {got} and
 # {need} are sums of money, already written in the reader's style (e.g. "£5").

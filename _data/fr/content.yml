@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Pages épinglées"
-  directories:
-    title: "Répertoires"
-    rules:
-      title: "Règles du Serveur"
-      sub: "Règles, routines et punitions"
-    guides:
-      title: "Guides de Jeu"
-      sub: "Mécaniques, stratégies & builds"
-    alliance:
-      title: "Alliance & Diplomatie"
-      sub: "Rangs, statut diplomatique & accords territoriaux"
-    calendar:
-      title: "Calendrier des événements"
-      sub: "Événements d'alliance et du serveur, et la rotation du Capitole"
 writers_page:
   usage:
     title: "Utilisation de Markdown"

@@ -1,0 +1,19 @@
+# The home page's tiles (_includes/home_tiles.html, js/home-tiles.js; owner, 2026-12-27).
+# `yours`: shown by sign-in, each with who sees it (`for`): signed-in (anyone signed in),
+# alliance (an alliance's members, and Stewards), officer (R4, R5, Stewards), steward, lantern
+# (who the account card shows the game to). `server`: everyone. A tile only hides a link: each
+# page checks access itself. text: its `title` and `sub` in _data/<lang>/tools.yml; icon:
+# _data/ui_icons.yml; lang: true: a page in the person's language (/<lang>/...).
+yours:
+  - { text: activity.tools.steward_tools, icon: crown, href: /steward.html, for: steward }
+  - { text: activity.tools.dashboard, icon: castle, href: /dashboard.html, for: alliance }
+  - { text: activity.tools.distribute, icon: gift, href: /distribute.html, for: officer }
+  - { text: activity.tools.lantern, icon: flame, href: /lantern.html, for: lantern }
+  - { text: activity.tools.user, icon: user, href: /user.html, for: signed-in }
+server:
+  - { text: activity.tools.territory, icon: map, href: alliance.html#nap-territory, lang: true }
+  - { text: home_tiles.tools.standings, icon: swords, href: alliance.html#nap-ranks, lang: true }
+  - { text: home_tiles.tools.stats, icon: bar_chart, href: alliance.html#nap-stats, lang: true }
+  - { text: activity.tools.blacklist, icon: ban, href: alliance.html#blacklist, lang: true }
+  - { text: home_tiles.tools.t10, icon: academy, href: guides/t10.html, lang: true }
+  - { text: activity.tools.calendar, icon: calendar, href: calendar.html, lang: true }

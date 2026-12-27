@@ -38,20 +38,6 @@ guides_page:
 home_page:
   pinned:
     title: "Pinned Pages"
-  directories:
-    title: "Directories"
-    rules:
-      title: "Server Rules"
-      sub: "Rules, routines, and punishments"
-    guides:
-      title: "Game Guides"
-      sub: "Mechanics, strategies, & builds"
-    alliance:
-      title: "Alliance & Diplomacy"
-      sub: "Ranks, diplomatic status, & territory agreements"
-    calendar:
-      title: "Event Calendar"
-      sub: "Alliance & server events, and the Capitol rotation"
 writers_page:
   usage:
     title: "Markdown Usage"

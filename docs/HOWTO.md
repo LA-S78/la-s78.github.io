@@ -57,6 +57,7 @@ settings alone.
 | Guide or page content                        | `_source/<name>.md`                    |
 | Menu labels, page titles, search placeholder | `_data/<lang>/ui.yml`                  |
 | Home page and alliance page wording          | `_data/<lang>/content.yml`             |
+| Home page tiles (which, order, who sees them) | `_data/home_tiles.yml`                |
 | Server rules                                 | `_data/<lang>/rules.yml`               |
 | Survival Battle schedule                     | `_data/<lang>/survival_battle.yml`     |
 | Discord bot messages                         | `_source/bot.md` (the `<data lang="…">` block) |

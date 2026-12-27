@@ -1,4 +1,5 @@
-/* The Discord Activity's menu (portal/activity.html, js/activity.js) */
+/* The Discord Activity's menu (portal/activity.html, js/activity.js). Its tiles, shared with
+   the home page: _css/style/32-tool-tiles.css */
 
 .act-menu {
   padding-top: 16px;
@@ -118,77 +119,6 @@
   background: var(--accent-color);
 }
 
-.act-sec .act-sec-head {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.act-sec-name {
-  flex: 1;
-  font-family: var(--font-headers);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-text, var(--accent-color));
-}
-.act-sec-note {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: normal;
-  color: var(--text-muted);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-/* The tools: square tiles, three to a row (four broke long names mid-word on a phone); what
-   each is for shows on hover and in search results */
-.act-tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.act-tool {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  aspect-ratio: 1.15;
-  padding: 6px 4px;
-  border: 1px solid color-mix(in srgb, var(--border-color) 70%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--surface-card) 85%, transparent);
-  color: var(--text-main);
-  text-align: center;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.2;
-  hyphens: auto;
-  overflow-wrap: anywhere;
-  transition:
-    border-color 0.15s,
-    background-color 0.15s;
-}
-.act-tool[hidden] {
-  display: none;
-}
-.act-tool:hover,
-.act-tool:focus-visible {
-  border-color: var(--accent-color);
-  background: color-mix(in srgb, var(--accent-color) 10%, var(--surface-card));
-  outline: none;
-}
-.act-tool .ui-ic {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  color: var(--accent-text, var(--accent-color));
-}
-.act-tool-sub {
-  display: none;
-}
-
 /* Searching: the matching tools as a list, with what each is for */
 .is-searching .act-tiles {
   grid-template-columns: 1fr;
@@ -262,43 +192,5 @@
   }
   .act-cap-who {
     font-size: 1.5rem;
-  }
-  .act-tiles {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 10px;
-  }
-  .act-tool {
-    flex-direction: row;
-    justify-content: flex-start;
-    aspect-ratio: auto;
-    gap: 14px;
-    min-height: 76px;
-    padding: 12px 16px;
-    text-align: left;
-    font-size: 0.95rem;
-    hyphens: manual;
-    overflow-wrap: normal;
-  }
-  .act-tool .ui-ic {
-    width: 28px;
-    height: 28px;
-  }
-  .act-tool-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-  .act-tool-sub {
-    display: block;
-    font-weight: normal;
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .act-tool {
-    transition: none;
   }
 }

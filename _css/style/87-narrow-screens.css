@@ -96,10 +96,6 @@
     padding: 14px;
   }
 
-  .dir-card {
-    padding: 12px;
-  }
-
   /* Tools come out of their inner frame: the section box is frame enough, so the map and
      the T10 tree use its full width */
   #map-container {

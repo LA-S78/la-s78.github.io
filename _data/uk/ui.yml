@@ -216,11 +216,10 @@ status:
   coming_soon: Незабаром
 search:
   guides: Пошук гайдів...
-  home: Пошук гайдів та правил...
   placeholder: Пошук...
   results_label: Результати пошуку
   no_results: Нічого не знайдено за запитом “{query}”.
-  unavailable: Пошук зараз недоступний. Спробуйте ще раз, коли будете онлайн.
+  unavailable: Пошук зараз недоступний. Спробуйте ще раз, коли будете в мережі.
 image_viewer:
   close: Закрити
   download: Завантажити

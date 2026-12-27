@@ -1,0 +1,40 @@
+{%- comment -%}
+  The home page's tiles (owner, 2026-12-27; list: _data/home_tiles.yml). "Your tools" starts
+  hidden: js/home-tiles.js shows it, and the tiles in it, by who is signed in. It is hidden by
+  the box around the pane, as the search (js/main.js initSearchEngine) shows and hides panes.
+{%- endcomment -%}
+<div class="home-tiles" id="home-tiles">
+  {%- for group in site.data.home_tiles %}
+  <div data-tiles="{{ group[0] }}"{% if group[0] == 'yours' %} hidden{% endif %}>
+    <section class="content-pane act-sec">
+      <h2 class="act-sec-head">
+        {%- if group[0] == 'yours' %}
+        <span class="act-sec-name">{{ "home_tiles.yours" | t }}</span>
+        <span class="act-sec-note" id="home-tiles-who"></span>
+        {%- else %}
+        <span class="act-sec-name" id="home-tiles-quick">{{ "home_tiles.quick" | t }}</span>
+        <span class="act-sec-name" id="home-tiles-server" hidden>{{ "home_tiles.server" | t }}</span>
+        <span class="act-sec-note">{{ "home_tiles.everyone" | t }}</span>
+        {%- endif %}
+      </h2>
+      <div class="act-tiles">
+        {%- for tile in group[1] %}
+        {%- assign tile_title = tile.text | append: ".title" %}
+        {%- assign tile_sub = tile.text | append: ".sub" %}
+        <a class="act-tool{% unless tile.for %} searchable-item{% endunless %}"{% if tile.for %} data-for="{{ tile.for }}" hidden{% endif %} title="{{ tile_sub | t }}"{% if tile.lang %} data-turbo-frame="_top" href="/{{ site.active_lang }}/{{ tile.href }}"{% else %} data-turbo="false" href="{{ tile.href }}"{% endif %}>
+          {% include ui-icon.html name=tile.icon %}
+          <span class="act-tool-text">
+            <span class="act-tool-name">{{ tile_title | t }}</span>
+            <span class="act-tool-sub">{{ tile_sub | t }}</span>
+          </span>
+        </a>
+        {%- endfor %}
+      </div>
+      {%- if group[0] == 'server' %}
+      <button type="button" class="home-tiles-sign-in" data-sign-in="signed-out" hidden>{{ "home_tiles.sign_in" | t }}</button>
+      <button type="button" class="home-tiles-sign-in" data-sign-in="expired" hidden>{{ "home_tiles.sign_in_again" | t }}</button>
+      {%- endif %}
+    </section>
+  </div>
+  {%- endfor %}
+</div>
