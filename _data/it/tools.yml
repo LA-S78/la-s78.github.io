@@ -48,35 +48,35 @@ dashboard:
   fold_show: Mostra
   fold_hide: Nascondi
   fullscreen: Schermo intero
-  fullscreen_exit: Esci da schermo intero
+  fullscreen_exit: Esci dallo schermo intero
   new_chart: Nuovo
-  arrange_mine: Organizza la mia visualizzazione
+  arrange_mine: Organizza la mia vista
   arrange_done: Fatto
-  arrange_reset: Ripristina al layout dell'alleanza
-  arrange_reset_confirm: Ripristinare l'ordine dell'alleanza? (Le schede chiuse rimarranno chiuse.)
+  arrange_reset: Torna alla disposizione dell'alleanza
+  arrange_reset_confirm: Rimettere le schede nell'ordine della tua alleanza? (Le schede chiuse restano chiuse.)
   arrange_reset_ok: Ripristina l'ordine
-  arrange_help: Sposta le schede con ▲▼. Solo per te, su questo dispositivo; gli strumenti restano sopra i grafici e un nuovo grafico apparirà in cima.
-  loading: Caricamento della dashboard dell'alleanza...
-  view_as: Visualizza come
+  arrange_help: Sposta le schede con ▲▼. Solo per te, su questo dispositivo. Gli strumenti restano sopra i grafici, e un nuovo grafico compare per primo tra i grafici.
+  loading: Caricamento della dashboard della tua alleanza…
+  view_as: Vedi come
   page_title: "[{tag}] Dashboard Alleanza"
   subtitle: Dashboard Alleanza · {view}
   subtitle_rank: 'Dashboard Alleanza · Rango #{rank} · {view}'
   not_in_nap: Non nel NAP
-  view_steward: Visualizzazione Steward
-  view_leader: Visualizzazione Leader
-  view_member: Visualizzazione Membro
+  view_steward: Vista Steward
+  view_leader: Vista leadership
+  view_member: Vista membro
   sign_in_title: Accedi per visualizzare la dashboard della tua alleanza.
-  sign_in_help: Usa {sign_in} in alto a destra (Discord). La tua alleanza viene trovata tramite il tuo ruolo NAP sul server.
+  sign_in_help: Usa {sign_in} in alto a destra (Discord). La tua alleanza viene trovata tramite il tuo ruolo sul server NAP.
   sign_in_button: Accedi
-  load_failed: Impossibile caricare la dashboard. Controlla la connessione e aggiorna. ({error})
+  load_failed: Impossibile caricare la dashboard. Controlla la connessione e ricarica la pagina. ({error})
   edit_dashboard: Modifica Dashboard
-  done_editing: "✓ Modifica completata"
+  done_editing: "✓ Fine modifica"
   add_chart: Aggiungi un grafico o una tabella
-  editor_label: Editor grafici o tabelle
+  editor_label: Editor di grafici o tabelle
   charts_label: Grafici e tabelle dell'alleanza
   empty_member: I leader della tua alleanza non hanno ancora condiviso grafici o tabelle qui.
-  empty_editing: 'Nessun grafico o tabella: usa “Aggiungi un grafico o una tabella”.'
-  empty_leader: Nessun grafico o tabella. Usa “Modifica Dashboard” per aggiungerne uno.
+  empty_editing: 'Ancora nessun grafico o tabella: usa “Aggiungi un grafico o una tabella”.'
+  empty_leader: Ancora nessun grafico o tabella. Usa “Modifica Dashboard” per aggiungerne uno.
   visible_members: Tutti i membri
   visible_officers: Solo ufficiali
   google_sheet: Foglio Google
@@ -84,11 +84,11 @@ dashboard:
   synced: sincronizzato {when}
   updated: Aggiornato {when}
   sync_now: Sincronizza ora
-  syncing: Sincronizzazione...
-  syncing_tabs: Sincronizzazione di {n} schede...
-  tabs_skipped: 'Durante l''ultima sincronizzazione, queste schede non sono state lette (Google lento o scheda non disponibile); Sincronizza ora riproverà: {names}'
-  sync_help: Recupera i dati aggiornati dal foglio
-  confirm_delete: Eliminare "{title}"? Questa operazione non può essere annullata.
+  syncing: Sincronizzazione…
+  syncing_tabs: Sincronizzazione di {n} schede…
+  tabs_skipped: 'All''ultima sincronizzazione non è stato possibile leggere queste schede (Google era lento o la scheda non era disponibile). “Sincronizza ora” riprova: {names}'
+  sync_help: Prendi gli ultimi numeri dal foglio
+  confirm_delete: Eliminare “{title}”? L'operazione non può essere annullata.
   confirm_delete_ok: Elimina grafico
   this_chart: questo grafico
 rewards_card:
@@ -124,101 +124,101 @@ rewards_card:
   buyout_cost: 'Riscatto: {amount} {chest} in ogni serie'
   buyout_cost_help: Va all'alleanza sostituita questa settimana
 roster:
-  title: Rosa Alleanza
+  title: Membri dell'alleanza
   summary: "{n} membri · {might} Potenza"
   show: Mostra membri
   hide: Nascondi membri
-  search: Cerca nomi o ID...
+  search: Cerca nomi o ID…
   sort_label: Ordina per
   sort_power: Potenza
   sort_name: Nome
-  sort_rank: Grado
+  sort_rank: Rango
   sanctuary_lv: Santuario {n}
   copy_id: Copia questo ID giocatore
   copied: Copiato
   unavailable: L'elenco dei membri non può essere caricato al momento. Riprova più tardi.
-  credit_before: Dati giocatore dal
+  credit_before: Dati dei giocatori dal
   sort_tech: Ricerca
   sort_help: Aiuto
-  tech_title: Ricerca Alleanza donata oggi
-  help_title: Aiuto fornito alle costruzioni e ricerche dei membri oggi
-  help_capped: Limite giornaliero di aiuti raggiunto (1.000)
+  tech_title: Ricerca dell'alleanza donata oggi
+  help_title: Aiuto dato oggi alle costruzioni e alle ricerche dei membri
+  help_capped: Limite giornaliero di aiuto raggiunto (1.000)
   refresh: Aggiorna
   refresh_left: "{n} rimanenti"
-  refreshing: Aggiornamento in corso...
-  refresh_help: 'Ottieni numeri in tempo reale dal gioco. Condiviso dai leader della tua alleanza: {n} su {max} rimasti oggi, uno ogni 10 minuti.'
+  refreshing: Aggiornamento…
+  refresh_help: 'Prende i numeri attuali dal gioco. I leader della tua alleanza condividono gli aggiornamenti: ne restano {n} su {max} oggi, uno ogni 10 minuti.'
   refresh_wait: 'Aggiornato poco fa: prossimo tra {n} min.'
-  refresh_none: Nessun aggiornamento rimasto oggi. Ricominciano al reset giornaliero (00:00 GT).
-  daily_as_of: Ricerca e aiuto dal reset di oggi (00:00 GT), al {time}
-  daily_old: 'Ricerca e aiuto prima del reset di oggi: ultima lettura {time}'
+  refresh_none: Nessun aggiornamento rimasto oggi. Ripartono dopo il reset giornaliero (00:00 GT).
+  daily_as_of: Ricerca e aiuto dal reset di oggi (00:00 GT), dati delle {time}
+  daily_old: 'Ricerca e aiuto di prima del reset di oggi: ultima lettura {time}'
   daily_unknown: 'Ricerca e aiuto: orario di lettura sconosciuto'
 caravan:
   show: Mostra rotazione
   hide: Nascondi rotazione
   sheet_title: Suggerito dal foglio dell'alleanza
-  sheet_help: Se il foglio Google della tua alleanza calcola chi deve ricevere una carovana, carica l'elenco qui e selezionalo. Mostra il sito dove si trova l'elenco una volta (sotto); un foglio Duello tra Alleanze viene trovato automaticamente.
+  sheet_help: Se il foglio Google della tua alleanza calcola a chi spetta una carovana, carica qui il suo elenco e scegli da lì. Mostra una volta al sito dove si trova l'elenco (sotto). Un foglio Duel Tools viene trovato da solo.
   sheet_load: Carica suggerimenti
   sheet_none: Il foglio non suggerisce nessuno questa settimana (nessuno ha abbastanza punti).
   sheet_points: "{n} punti"
   sheet_add: Aggiungi alla rotazione
-  sheet_picked: selezionato
-  key_title: Chiave di sincronizzazione foglio
-  key_help: Permette allo script del foglio dell'alleanza di leggere le scelte della rotazione (Strumenti Duello → Imposta chiave di sincronizzazione sito). Solo l'R5 o uno Steward può crearla o revocarla.
-  key_none: 'Nessuna chiave: il foglio non può leggere le scelte.'
+  sheet_picked: scelto
+  key_title: Chiave di sincronizzazione del foglio
+  key_help: Permette allo script del foglio dell'alleanza di leggere chi è stato scelto in questa rotazione (Duel Tools → Set website sync key). Solo l'R5 o uno Steward può crearla o revocarla.
+  key_none: 'Ancora nessuna chiave: il foglio non può leggere le scelte.'
   key_active: Una chiave che termina con …{end} è attiva (creata {when} da {by}).
   key_create: Crea chiave
   key_replace: Sostituisci chiave
   key_revoke: Revoca
   key_once: 'Copia subito questa chiave nel foglio: non verrà mostrata di nuovo.'
   key_create_confirm: Creare una chiave di sincronizzazione per il foglio dell'alleanza?
-  key_replace_confirm: Sostituire la chiave? Il foglio smetterà di sincronizzarsi finché non inserirai quella nuova.
+  key_replace_confirm: Sostituire la chiave? Il foglio smette di sincronizzarsi finché non gli dai quella nuova.
   key_revoke_confirm: Revocare la chiave? Il foglio non potrà più leggere le scelte.
   key_create_ok: Crea chiave
   key_replace_ok: Sostituisci chiave
   key_revoke_ok: Revoca chiave
-  title: Rotazione Carovane
-  name_ok: Nell'elenco membri di [{tag}]
-  name_spelling: 'Nel gioco è scritto:'
-  name_unknown: Non nell'elenco membri di [{tag}].
+  title: Rotazione delle carovane
+  name_ok: Nell'elenco dei membri di [{tag}]
+  name_spelling: 'Nel gioco si scrive:'
+  name_unknown: Non è nell'elenco dei membri di [{tag}].
   name_did_you_mean: 'Intendevi:'
-  name_flag_spelling: Nel gioco è scritto {name}
-  picked_count: "{picked}/{total} selezionati"
-  members_can_view: I membri possono visualizzare
+  name_flag_spelling: Nel gioco si scrive {name}
+  picked_count: "{picked}/{total} scelti"
+  members_can_view: Visibile ai membri
   copy_status: Copia stato
   new_week: Nuova settimana
-  member_note: Selezionato dai tuoi R4 quando una carovana è pronta.
-  search: Cerca nomi...
-  around_now: Disponibile ora
-  around_now_help: Solo i giocatori disponibili in questo momento
+  member_note: I tuoi R4 scelgono quando una carovana è pronta.
+  search: Cerca nomi…
+  around_now: Disponibili ora
+  around_now_help: Solo i giocatori disponibili più o meno adesso
   available: Disponibili questa settimana ({n})
-  picked: Selezionati questa settimana ({n})
-  nobody_matches: Nessuna corrispondenza.
-  everyone_picked: Tutti hanno avuto una carovana questa settimana.
-  add_players: Aggiungi giocatori sotto.
-  no_players: Nessun giocatore ancora.
+  picked: Scelti questa settimana ({n})
+  nobody_matches: Nessun risultato.
+  everyone_picked: Questa settimana tutti hanno già avuto una carovana.
+  add_players: Aggiungi giocatori qui sotto.
+  no_players: Ancora nessun giocatore.
   flexible: flessibile
-  pick: "✓ Selezionato"
-  back_to_available: Torna ai disponibili
+  pick: "✓ Scegli"
+  back_to_available: Rimetti tra i disponibili
   name: Nome
   from: Da (Game Time)
   to: A (Game Time)
   player_name: Nome giocatore
   add_from: Dalle 18:00
-  add_to: Alle 22:00
-  add_from_label: Disponibile da (Game Time, opzionale)
-  add_to_label: Disponibile fino a (Game Time, opzionale)
+  add_to: Fino alle 22:00
+  add_from_label: Disponibile dalle (Game Time, facoltativo)
+  add_to_label: Disponibile fino alle (Game Time, facoltativo)
   add: Aggiungi
-  times_help: Gli orari sono in Game Time (UTC-2) e sono opzionali; lasciali vuoti per i giocatori flessibili.
-  status_title: "🐪 [{tag}] Rotazione Carovane: {picked}/{total} selezionati"
+  times_help: Gli orari sono in Game Time (UTC-2) e facoltativi. Lasciali vuoti per i giocatori flessibili.
+  status_title: "🐪 [{tag}] Rotazione delle carovane: {picked}/{total} scelti"
   status_available: 'Disponibili: {names}'
-  status_picked: 'Selezionati: {names}'
+  status_picked: 'Scelti: {names}'
   nobody: nessuno
-  nobody_yet: nessuno ancora
+  nobody_yet: ancora nessuno
   copy_prompt: Copia lo stato della rotazione
   confirm_remove: Rimuovere {name} dalla rotazione?
   this_player: questo giocatore
-  confirm_new_week: Iniziare una nuova settimana? Tutti tornano disponibili (i nomi e gli orari rimangono).
-  new_week_ok: Inizia nuova settimana
+  confirm_new_week: Iniziare una nuova settimana? Tutti tornano disponibili (nomi e orari restano).
+  new_week_ok: Inizia una nuova settimana
 chart_editor:
   edit_title: Modifica grafico o tabella
   new_title: Nuovo grafico o tabella
@@ -325,45 +325,45 @@ chart_editor:
   at_least_example: es. 300M
 charts:
   column: Colonna {n}
-  no_numbers: Nessun numero da rappresentare graficamente nella colonna scelta.
+  no_numbers: La colonna scelta non contiene numeri per il grafico.
   no_numbers_shown: Ancora nessun numero per ciò che è selezionato sotto. Tocca un nome per mostrarlo di nuovo, o un altro per aggiungerlo.
   line_two_rows: Una linea richiede almeno due righe.
-  line_two_columns: Una linea richiede almeno due colonne in basso.
-  no_positive: Nessun numero positivo da rappresentare graficamente nella colonna scelta.
+  line_two_columns: Una linea richiede almeno due colonne sull'asse in basso.
+  no_positive: La colonna scelta non contiene numeri positivi per il grafico.
   no_targets: Nessun numero (o obiettivo) da confrontare.
   no_table: Ancora nessuna tabella.
   unknown_type: Tipo di grafico sconosciuto.
   draw_failed: Impossibile disegnare questo grafico ({error}).
   id_value: ID {id}
-  other: Altro
+  other: Altri
   value: Valore
   total: Totale
   total_value: 'Totale: {value}'
   share_of_all: "{value} · {share} del totale"
   value_of_target: "{value} di {target}"
-  to_go: 'Mancano: {value}'
+  to_go: 'Manca: {value}'
   target_reached: Obiettivo raggiunto ✓
   done: "✓ Fatto"
   reached_target: "{done} di {total} hanno raggiunto l'obiettivo"
   search: Cerca…
   search_label: Cerca in questa tabella
-  matching: "{n} corrispondenti"
+  matching: "{n} risultati"
   show_all: Mostra tutti i {n}
   show_all_rows: Mostra tutte le {n} righe
   show_fewer: Mostra meno
-  first_rows: Visualizzazione delle prime {shown} di {n} righe.
-  hint_bar: Tocca o passa sopra una barra
-  hint_bar_key: Tocca o passa sopra una barra. Tocca un nome nella legenda per vedere solo quello.
+  first_rows: Mostrate le prime {shown} righe su {n}.
+  hint_bar: Tocca una barra o passaci sopra
+  hint_bar_key: Tocca una barra o passaci sopra. Tocca un nome nella legenda per vedere solo quello.
   views: Viste
   view_latest: Scheda più recente
   view_weeks: Totali per scheda
-  view_player: Un nome per scheda
+  view_player: Un nome, per scheda
   view_pick: Nome da mostrare
   view_average: Media di {n} schede
   view_total: Totale di {n} schede
   view_chart: Grafico
   view_compare: Confronta
-  search_names: Digita un nome…
+  search_names: Scrivi un nome…
   no_match: Nessun nome corrisponde.
   view_tab: Scheda da mostrare
   compare_first: Primo nome
@@ -373,12 +373,12 @@ charts:
   compare_average: Media (tutti)
   pair_left: 'Sinistra: {name}'
   share_of_column: "{name}: {share} del totale"
-  pair_right: 'Destra (sfocato): {name}'
+  pair_right: 'Destra (sbiadito): {name}'
   flip_to_asc: "⇅ Prima il più basso"
   flip_to_desc: "⇅ Prima il più alto"
-  hint_line: Tocca o passa sopra una settimana
-  hint_pie: Tocca o passa sopra una fetta
-  hint_progress: Tocca o passa sopra una riga
+  hint_line: Tocca una settimana o passaci sopra
+  hint_pie: Tocca una fetta o passaci sopra
+  hint_progress: Tocca una riga o passaci sopra
 nominate:
   page_title: Nomine per le ricompense
   name_spelling: Nel gioco si scrive {name}
@@ -1351,35 +1351,35 @@ alliance_images:
   too_small: L'immagine è piccola ({width}×{height}); potrebbe apparire sgranata. Puoi comunque inviarla.
   load_failed: Impossibile aprire l'immagine.
 stats:
-  title: Statistiche NAP
+  title: Statistiche del NAP
   views_label: Cosa mostrare
-  view_growth: Crescita NAP
-  chart_hint: Tocca o passa sopra un giorno per leggerlo
+  view_growth: Crescita del NAP
+  chart_hint: Tocca un giorno o passaci sopra per leggere i valori
   view_players: Migliori giocatori
   view_achievements: Obiettivi
-  view_lookup: Cerca giocatore
-  growth_title: Crescita alleanza
+  view_lookup: Ricerca giocatori
+  growth_title: Crescita delle alleanze
   growth_members: "{n} membri"
-  growth_more: Altro sulla
-  growth_link: Scheda statistiche
-  lookup_search: Nome giocatore...
-  lookup_hint: Solo giocatori NAP, dall'istantanea giornaliera. Digita almeno 2 lettere del nome.
-  lookup_none: Nessun giocatore NAP corrispondente.
-  lookup_place: "#{place} di {of} giocatori NAP per Potenza"
+  growth_more: Altro nella
+  growth_link: scheda Statistiche
+  lookup_search: Nome del giocatore…
+  lookup_hint: Solo giocatori del NAP, dalla rilevazione giornaliera. Scrivi almeno 2 lettere del nome.
+  lookup_none: Nessun giocatore del NAP corrisponde.
+  lookup_place: N. {place} su {of} giocatori del NAP per Potenza
   lookup_kills: Uccisioni
   lookup_level: Santuario
   lookup_week: Questa settimana
   lookup_month: Ultimi 30 giorni
   lookup_kills_week: Uccisioni questa settimana
   lookup_history: Potenza nell'ultimo mese
-  ach_strongest: Il più potente
-  ach_gain_week: Miglior crescita questa settimana
+  ach_strongest: I più potenti
+  ach_gain_week: Maggiore crescita questa settimana
   ach_kills: Più uccisioni
   ach_kills_week: Più uccisioni questa settimana
-  ach_climb_month: Maggiore ascesa del Santuario questo mese
+  ach_climb_month: Maggiore salita del Santuario questo mese
   ach_away: Lontano dall'alveare
   ach_away_help: Più giorni questo mese a oltre 50 caselle dall'alveare della propria alleanza (dove si trova la maggior parte dei membri).
-  ach_none: Non ci sono ancora abbastanza giorni raccolti.
+  ach_none: Non ci sono ancora abbastanza giorni rilevati.
   value_kills: "{n} uccisioni"
   value_levels_one: "+1 livello"
   value_levels_other: "+{n} livelli"
@@ -1387,36 +1387,36 @@ stats:
   value_days_other: "{n} giorni"
   list_label: Quale elenco
   list_strongest: Più forti
-  list_week: Guadagnati questa settimana
-  list_month: Guadagnati questo mese
+  list_week: Crescita questa settimana
+  list_month: Crescita questo mese
   filter_label: Alleanza
-  filter_all: Tutte le alleanze NAP
+  filter_all: Tutte le alleanze del NAP
   filter_search: Trova un'alleanza
-  filter_none: Nessuna alleanza corrispondente
-  players_none: Nessun giocatore da mostrare ancora.
-  players_wait_week: I guadagni di questa settimana appariranno una volta raccolta un'istantanea precedente a questo lunedì.
-  players_wait_month: I guadagni nell'arco di un mese appariranno una volta raccolti i dati di un mese.
-  players_as_of: Aggiornato all'istantanea prima del reset del {date}.
-  week_note: Le settimane vanno da lunedì a domenica (Game Time); i record settimanali ricominciano ogni lunedì.
+  filter_none: Nessuna alleanza corrisponde
+  players_none: Ancora nessun giocatore da mostrare.
+  players_wait_week: La crescita di questa settimana compare quando c'è una rilevazione precedente a questo lunedì.
+  players_wait_month: La crescita su un mese compare quando ci sono rilevazioni per un mese intero.
+  players_as_of: Secondo la rilevazione precedente al reset del {date}.
+  week_note: Le settimane vanno da lunedì a domenica (Game Time). I record settimanali ripartono ogni lunedì.
   col_player: Giocatore
-  col_gain: Guadagnati
-  show_more: Mostra tutti {n}
-  range_label: Arco temporale
+  col_gain: Crescita
+  show_more: Mostra tutti e {n}
+  range_label: Periodo
   range_week: 1 settimana
   range_month: 1 mese
-  range_all: Tutti
-  loading: Caricamento statistiche...
+  range_all: Tutto
+  loading: Caricamento delle statistiche…
   failed: Impossibile caricare le statistiche al momento.
-  collecting: Le statistiche vengono raccolte una volta al giorno, poco prima del reset giornaliero (00:00 GT). I grafici si popolano giorno dopo giorno.
-  since: Raccolti giornalmente dal {date}.
-  one_day: 'Raccolto solo un giorno finora: il grafico inizia quando ce ne sono due.'
+  collecting: Le statistiche vengono rilevate una volta al giorno, poco prima del reset giornaliero (00:00 GT). I grafici si riempiono giorno dopo giorno.
+  since: Rilevate ogni giorno dal {date}.
+  one_day: 'Finora è stato rilevato un solo giorno: il grafico parte quando ce ne sono due.'
   col_alliance: Alleanza
   col_might: Potenza
   col_week: 7 giorni
   col_month: 30 giorni
   no_number: "—"
   show_hide: Tocca un'alleanza per mostrare o nascondere la sua linea.
-  credit_before: Numeri da
+  credit_before: Numeri dal
 steward:
   skins_title: Skin del Santuario
   skins_line: "{players} giocatori NAP · {with_skin} con una skin · {never} mai controllati · {last_day} controllati nell'ultimo giorno · controllo più vecchio {days} giorni fa"
@@ -1541,53 +1541,53 @@ steward:
   usage_unrecorded_help: Contato dal tracker, non ancora salvato qui (ogni server salva ogni pochi minuti)
   usage_none: Nessuna richiesta annotata ancora oggi.
 sheet_list:
-  intro: Mostra al sito dove si trova l'elenco nel foglio Google della tua alleanza (condiviso come "Chiunque abbia il link può visualizzare"). Verrà ricordato per la prossima volta.
-  link_label: Link foglio Google
+  intro: Mostra al sito dove si trova l'elenco nel foglio Google della tua alleanza (condiviso come “Chiunque abbia il link può visualizzare”). Viene ricordato per la prossima volta.
+  link_label: Link del foglio Google
   open: Apri foglio
   not_sheet: Incolla il link a un foglio Google (https://docs.google.com/spreadsheets/…).
-  finding_tabs: Ricerca schede del foglio…
+  finding_tabs: Ricerca delle schede del foglio…
   loading: Caricamento…
   tab: Scheda
-  grid_help: Trascina sopra l'elenco, inclusa la riga delle intestazioni. Su un telefono, tocca la prima cella, poi l'ultima.
+  grid_help: Trascina sull'elenco, compresa la riga delle intestazioni. Su un telefono, tocca la prima cella, poi l'ultima.
   tap_second: Ora tocca l'angolo opposto dell'elenco.
   grid_more: Qui vengono mostrate solo le prime 200 righe e 60 colonne.
-  duel_tools: 'Trovata la scheda Strumenti Duello "{tab}": selezionata per te. Premi "Usa questo elenco" se sembra corretta.'
+  duel_tools: 'Trovata la scheda Duel Tools “{tab}”: è già selezionata. Premi “Usa questo elenco” se sembra corretta.'
   range: 'Celle: {range}'
   to_bottom: Continua a leggere fino in fondo al foglio (per un elenco che cresce)
   role_name: Nomi
-  role_id: ID giocatore
+  role_id: ID dei giocatori
   role_score: Punteggi
   role_points: Punti
-  none: "— nessuno —"
-  preview: 'I primi giocatori al suo interno:'
-  no_rows: Nessun nome sotto le intestazioni ancora.
+  none: "— nessuna —"
+  preview: 'I primi giocatori dell''elenco:'
+  no_rows: Ancora nessun nome sotto le intestazioni.
   use: Usa questo elenco
-  saving: Controllo elenco con Google…
-  pick_first: Trascina prima sull'elenco nella griglia.
+  saving: Controllo dell'elenco con Google…
+  pick_first: Prima trascina sull'elenco nella griglia.
   extras: 'Altre colonne da mostrare (fino a {max}):'
   extras_full: Al massimo {max} altre colonne.
   change: Dove si trova l'elenco nel tuo foglio
   linked: "{tab}, celle {range}"
 user_dashboard:
-  text_size: Dimensione testo
+  text_size: Dimensione del testo
   text_normal: Normale
   text_large: Grande
   text_larger: Molto grande
-  text_size_note: Ingrandisce il testo e i pulsanti del sito su ogni pagina. Salvato su questo dispositivo.
+  text_size_note: Ingrandisce il testo e i pulsanti del sito su ogni pagina. Conservato su questo dispositivo.
   prev_element: Elemento precedente
   next_element: Elemento successivo
   prev_category: Categoria precedente
   next_category: Categoria successiva
   link_fills: Stesso riempimento per tutti
-  appearance_about: 'Due parti, entrambe salvate su questo dispositivo. Il tema del sito colora ogni pagina e cambia immediatamente. Pulsanti e interruttori personalizzano i controlli stessi: il loro colore e il riempimento animato che mostrano quando attivi; premi Salva per mantenerli.'
-  appearance_about_account: 'Due parti, entrambe salvate sul tuo account, così da seguirti su altri dispositivi e nell''Attività Discord. Il tema del sito colora ogni pagina e cambia immediatamente. Pulsanti e interruttori personalizzano i controlli stessi: il loro colore e il riempimento animato che mostrano quando attivi; premi Salva per mantenerli.'
+  appearance_about: 'Due parti, entrambe conservate su questo dispositivo. “Tema del sito” colora ogni pagina e cambia subito. “Pulsanti e interruttori” dà stile ai controlli stessi: il loro colore e il riempimento animato che mostrano quando sono attivi. Premi “Salva” per mantenerlo.'
+  appearance_about_account: 'Due parti, entrambe salvate nel tuo account, quindi ti seguono sugli altri dispositivi e nell''Attività Discord. “Tema del sito” colora ogni pagina e cambia subito. “Pulsanti e interruttori” dà stile ai controlli stessi: il loro colore e il riempimento animato che mostrano quando sono attivi. Premi “Salva” per mantenerlo.'
   group_theme: Tema del sito
   group_style: Pulsanti e interruttori
-  style_note: L'aspetto di interruttori, toggle, pulsanti e schede quando sono attivi. Il colore si applica a tutti; sblocca il riempimento per darne uno a ciascuno.
+  style_note: L'aspetto di interruttori, selettori, pulsanti e schede quando sono attivi. Il colore vale per tutti. Sblocca il riempimento per dare a ciascuno il suo.
   seasonal_short: Decorazioni e temi per Natale, Halloween e altre stagioni.
-  season_preview_short: Mostra una stagione solo in questa scheda. Premi Stop per terminare.
-  paint_match_theme: Abbina al tema
-  paint_match_note: Usa i colori del tuo tema. Disattiva per sceglierne altri.
+  season_preview_short: Mostra una stagione solo in questa scheda. Premi “Stop” per terminare.
+  paint_match_theme: Come il tema
+  paint_match_note: Usa i colori del tuo tema. Disattiva per sceglierne un altro.
   page_title: Dashboard utente
   intro: Le tue impostazioni per il sito, salvate su questo dispositivo.
   sign_in_needed: Accedi con Discord per vedere la tua dashboard.
@@ -1601,7 +1601,7 @@ user_dashboard:
   season_preview_badge: 'Anteprima stagione: {season}'
   season_preview_stop: Stop
   season_christmas: Natale
-  season_newyear: Capodanno
+  season_newyear: San Silvestro
   season_halloween: Halloween
   season_anniversary: Anniversario del server
   season_lunar: Capodanno lunare
@@ -1611,44 +1611,44 @@ user_dashboard:
   colour: Colore
   theme: Tema
   theme_note: I colori del sito. Cambiano immediatamente, su questo dispositivo.
-  theme_seasonal: Stagionale
-  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima, viene usato il tuo tema quotidiano.'
+  theme_seasonal: Di stagione
+  theme_seasonal_none: 'Nessuna stagione in corso: fino alla prossima si usa il tuo tema abituale.'
   theme_custom: Personalizzato
-  theme_custom_none: 'Non hai ancora creato una palette: finché non lo farai, viene usato il tuo tema quotidiano.'
+  theme_custom_none: 'Non hai ancora creato una palette: fino ad allora si usa il tuo tema abituale.'
   pal_new: Nuova palette
   pal_edit_named: Modifica {name}
   pal_editor_new: Nuova palette
   pal_editor_edit: Modifica palette
-  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi conservarne fino a 3.
-  pal_preview_note_paint: Gli interruttori, Provalo e i riempimenti mostrano la tua palette mentre la modifichi. Puoi conservarne fino a 3.
-  pal_for_theme: Salva palette la rende il tuo tema.
-  pal_for_paint: Salva palette la rende il colore dei tuoi interruttori; poi premi Salva in fondo per mantenerla.
-  pal_for_edit: Salva palette la aggiorna ovunque la usi.
+  pal_preview_note: L'intera pagina mostra la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_preview_note_paint: Gli interruttori, “Provalo” e i riempimenti mostrano la tua palette mentre la modifichi. Puoi tenerne fino a 3.
+  pal_for_theme: "“Salva palette” la rende il tuo tema."
+  pal_for_paint: "“Salva palette” la rende il colore dei tuoi interruttori. Poi premi “Salva” in fondo per mantenerla."
+  pal_for_edit: "“Salva palette” la aggiorna ovunque la usi."
   pal_name: Nome
   pal_name_default: La mia palette {n}
-  pal_start: Inizia da
-  pal_start_pick: Scegli un tema...
+  pal_start: Parti da
+  pal_start_pick: Scegli un tema…
   pal_main: Principale
   pal_main_hint: Pulsanti, link e bagliori
   pal_bg: Sfondo
-  pal_bg_hint: La pagina dietro tutto
+  pal_bg_hint: La pagina dietro a tutto
   pal_card: Scheda
-  pal_card_hint: Schede e pannelli; Auto segue lo sfondo
+  pal_card_hint: Schede e pannelli; “Auto” segue lo sfondo
   pal_card_auto: Auto
-  pal_card_auto_hint: Segui lo sfondo
-  pal_hi: Evidenziazione
-  pal_hi_hint: Evidenziazioni interruttore e intestazioni quando hanno un colore forte
+  pal_card_auto_hint: Segue lo sfondo
+  pal_hi: Riflesso
+  pal_hi_hint: Riflessi degli interruttori, e intestazioni se il colore è intenso
   pal_trim: Bordo
-  pal_trim_hint: Bordo interruttore e linee/bordi della pagina
-  pal_bg_dark: 'Gli sfondi sono tenuti scuri affinché il testo rimanga leggibile: questo appare come {hex}.'
-  pal_card_dark: 'Anche le schede sono tenute scure: questa appare come {hex}.'
-  pal_tones: Ordine toni
-  pal_tones_note: 'Quale colore va dove nei riempimenti degli interruttori. In Regali: 1 è la scatola, 2 il fiocco, 3 il nastro. Il gradiente corre dal 2 in alto all''1 in basso.'
+  pal_trim_hint: Bordo degli interruttori, e linee e bordi della pagina
+  pal_bg_dark: 'Gli sfondi restano scuri perché il testo sia facile da leggere: questo appare come {hex}.'
+  pal_card_dark: 'Anche le schede restano scure: questa appare come {hex}.'
+  pal_tones: Ordine dei toni
+  pal_tones_note: Quale colore va dove nei riempimenti degli interruttori. In “Regali”, 1 è la scatola, 2 il fiocco, 3 il nastro. La sfumatura va da 2 in alto a 1 in basso.
   pal_slot_1: Scatola
   pal_slot_2: Fiocco
   pal_slot_3: Nastro
   pal_swap: Scambia {a} e {b}
-  pal_gradient: Gradiente
+  pal_gradient: Sfumatura
   pal_save: Salva palette
   pal_cancel: Annulla
   pal_delete: Elimina
@@ -1670,7 +1670,7 @@ user_dashboard:
   theme_lantern: Lanterna
   theme_easter: Prato all'alba
   theme_spring: Primavera
-  theme_blossom: Fioritura
+  theme_blossom: Fiori
   default: Predefinito
   reset: Predefinito
   saved: Salvato su questo dispositivo.
@@ -1678,55 +1678,55 @@ user_dashboard:
   fx_still: Fermo
   fx_bubbles: Bolle
   fx_heartbeat: Battito cardiaco
-  fx_settle: Assestamento
-  fx_filament: Filamento lanterna
-  fx_arc: Arco attivo
+  fx_settle: Si deposita
+  fx_filament: Filamento della lanterna
+  fx_arc: Arco elettrico
   fx_waves: Onde
   fx_tide: Marea
   fx_calm: Superficie calma
   fx_ripple: Luce increspata
   fx_deep: Acqua profonda
-  fx_caustic: Caustica
-  fx_sweep: Scansione luce
-  fx_seasonal: Stagionale
-  fx_flame_flow: Fuoco pressurizzato
-  fx_smoke_flow: Fumo pressurizzato
+  fx_caustic: Riflessi nell'acqua
+  fx_sweep: Raggio di luce
+  fx_seasonal: Di stagione
+  fx_flame_flow: Fuoco in pressione
+  fx_smoke_flow: Fumo in pressione
   fx_ember_swirl: Braci vorticanti
   fx_flurry: Lieve nevicata
-  fx_blizzard: Raffica di tormenta
-  fx_crystal: Cristallo di ghiaccio
-  fx_drift: Cumulo di polvere
-  fx_radar: Ping radar
+  fx_blizzard: Bufera di neve
+  fx_crystal: Cristallo di brina
+  fx_drift: Neve farinosa
+  fx_radar: Segnale radar
   fx_spores: Spore della peste
-  fx_static: Statico radio
-  fx_molten: Fuso
-  fx_ashfall: Caduta di cenere
+  fx_static: Interferenze radio
+  fx_molten: Metallo fuso
+  fx_ashfall: Pioggia di cenere
   group_fire: Fuoco & Fumo
   group_tactical: Tattico & Peste
   group_energy: Energia & Impulso
   group_snow: Neve & Inverno
   group_water: Base & Acqua
-  paint_seasonal: Stagionale
+  paint_seasonal: Di stagione
   paint_custom: Personalizzato
   paint_custom_none: 'Non hai ancora creato una palette: creane una per colorare gli interruttori.'
-  paint_match: Abbina pagina
+  paint_match: Come la pagina
   paint_plague: Plague
   paint_sanctuary: Santuario
   paint_miasma: Miasma
   paint_switch_only: Solo interruttori
-  seasonal_none: Nessuna stagione in corso. Fino alla prossima, Stagionale mostra l'aspetto semplice.
+  seasonal_none: Nessuna stagione in corso. Fino alla prossima, “Di stagione” mostra l'aspetto semplice.
   fx_presents: Regali
-  fx_xmas_crystal: Cristallo di ghiaccio
+  fx_xmas_crystal: Cristallo di brina
   fx_xmas_flurry: Lieve nevicata
-  fx_fairy_lights: Luci fatate
+  fx_fairy_lights: Lucine di Natale
   fx_snowdrift: Cumulo di neve
   fx_baubles: Palline di Natale
   fx_ny_bubbles: Bolle
   fx_confetti: Coriandoli
   fx_glitter: Glitter
-  fx_streamers: Strisce colorate
+  fx_streamers: Stelle filanti
   fx_stars: Stelle
-  fx_candy: Strisce di caramella
+  fx_candy: Strisce di zucchero
   fx_fireworks: Fuochi d'artificio
   fx_bats: Pipistrelli
   fx_pumpkins: Zucche
@@ -1739,7 +1739,7 @@ user_dashboard:
   fx_plum_blossom: Fiori di prugno
   fx_dragon_dance: Danza del drago
   fx_eggs: Uova
-  fx_petals: Fioritura
+  fx_petals: Fiori
   paint_season_holly: Agrifoglio
   paint_season_candy: Bastoncino di zucchero
   paint_season_newyear: Champagne
@@ -1749,12 +1749,12 @@ user_dashboard:
   paint_season_jade: Giada
   paint_season_easter: Prato all'alba
   paint_season_spring: Primavera
-  paint_season_blossom: Fioritura
-  paint_grad: Gradiente
-  paint_light: Tema chiaro
-  paint_dark: Tema scuro
+  paint_season_blossom: Fiori
+  paint_grad: Sfumatura
+  paint_light: Colore del tema, chiaro
+  paint_dark: Colore del tema, scuro
   paint_white: Bianco
-  paint_blue: Blu Arco
+  paint_blue: Blu elettrico
   paint_blood: Rosso sangue
   paint_ember: Arancione brace
   paint_smoke: Cenere & Fumo
@@ -1763,19 +1763,19 @@ user_dashboard:
   paint_toxic: Tossico
   paint_lantern: Oro lanterna
   paint_phosphor: Fosforo
-  paint_void: Viola vuoto
+  paint_void: Viola del vuoto
   element_label: Elemento
   el_switch: Interruttori
-  el_toggle: Toggle barra strumenti
-  el_primary: Pulsanti primari
-  el_nav: Navigazione inferiore
-  el_pill: Pillola account
+  el_toggle: Selettori della barra
+  el_primary: Pulsanti principali
+  el_nav: Menu in basso
+  el_pill: Pulsante dell'account
   save: Salva
   unsaved: Modifiche non salvate
-  update_default: Aggiorna predefinito
-  updating_default: Aggiornamento predefinito...
-  default_updated: Predefinito del sito aggiornato.
-  default_update_failed: Impossibile aggiornare il predefinito del sito.
+  update_default: Cambia predefinito
+  updating_default: Modifica del predefinito…
+  default_updated: Predefinito del sito modificato.
+  default_update_failed: Impossibile modificare il predefinito del sito.
 migration:
   title: Migrazione server
   intro: Giocatori che richiedono di trasferirsi sul nostro server e giocatori non graditi. Ogni tabella legge un foglio Google che mantieni e aggiunge i dettagli di gioco di ogni giocatore dal Last Asylum Tracker. Si aggiorna automaticamente una volta al giorno.
@@ -2884,7 +2884,7 @@ activity:
   no_answer: Discord non ha risposto. Chiudi l'Attività e riaprila.
   signing_in: Accesso con Discord in corso…
   sign_in_failed: L'accesso a Discord non ha funzionato. Chiudi l'Attività e riaprila.
-  outside_discord: Questo è il menu per l'Attività LA-S78 in Discord. Aprilo da Discord; qui mostra ciò che vedrebbe il tuo attuale accesso.
+  outside_discord: Questo è il menu dell'Attività LA-S78 in Discord. Aprilo da Discord. Qui mostra ciò che vedresti con il tuo accesso attuale.
   sec_steward: Steward
   sec_steward_note: Leadership del server
   sec_officer: Ufficiale
@@ -2895,31 +2895,31 @@ activity:
   search: Cerca strumenti, guide e regole
   found_reading: Guide e regole
   cap_show_current: Tocca per mostrare chi detiene il Campidoglio ora
-  cap_show_next: Tocca per mostrare chi prenderà il Campidoglio dopo
+  cap_show_next: Tocca per mostrare chi prende il Campidoglio dopo
   open_site: Ti serve la pagina completa?
   open_site_link: Apri la-s78.app
   tools:
     steward_tools:
       title: Strumenti Steward
-      sub: Approvazioni, immagini, migrazioni e ricerche
+      sub: Approvazioni, immagini, migrazione e ricerche
     blacklist:
-      title: Blacklist
+      title: Lista nera
       sub: Posizioni, ultimo avvistamento e aggiornamento
     dashboard:
-      title: Dashboard Alleanza
-      sub: Membri, grafici e rotazione carovana
+      title: Dashboard dell'alleanza
+      sub: Membri, grafici e rotazione delle carovane
     nominate:
-      title: Nomine premi
-      sub: Nomina i giocatori per i premi di questa settimana
+      title: Candidature per le ricompense
+      sub: Candida i giocatori per le ricompense di questa settimana
     distribute:
       title: Console del Re
-      sub: Distribuisci i premi del Re
+      sub: Distribuisci le ricompense del Re
     calendar:
       title: Calendario
       sub: Eventi, Campidoglio e Guerra tra Regni
     territory:
       title: Mappa del territorio
-      sub: Alleanze, classifiche e confini NAP
+      sub: Alleanze, classifica e confini del NAP
     rules:
       title: Regole del server
       sub: NAP, Campidoglio, migrazione e altro
@@ -2930,8 +2930,8 @@ activity:
       title: Le mie impostazioni
       sub: Aspetto e il tuo account
     lantern:
-      title: Mantieni accesa la Lanterna
-      sub: Faro e album adesivi di WLO
+      title: Mantieni accesa la lanterna
+      sub: Il faro di WLO e l'album degli adesivi
 home_now:
   title: Ora
   holder: Detiene il Campidoglio
