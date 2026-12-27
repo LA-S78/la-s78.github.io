@@ -1028,6 +1028,14 @@ delete the token in Cloudflare (**R2 → API Tokens → Manage**).
   for a few minutes after the picture is there, and up to 4 hours in that person's browser.
 - A changed picture gets a new name. Browsers and Cloudflare keep the old one under the old name.
 
+**7. The coloured flames**
+
+The Lantern page's coloured braziers come from the store (2026-12-27); `images/lantern/flames/` keeps
+the originals, and the page uses the site's copies when the store fails or is slow. After changing any
+picture in that folder: run `node _scripts/store_flames.mjs --upload`, then put the fingerprint it
+prints in `picture_flames` in `_config.yml`. The build stops until they agree. To go back to the
+site's copies, empty `picture_flames`.
+
 ## Test on dev.la-s78.app (test data)
 
 Pushing to the `dev` branch publishes it to **dev.la-s78.app**. It uses its own copy of the
