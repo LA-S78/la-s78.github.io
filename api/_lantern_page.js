@@ -29,6 +29,7 @@
 //   POST { action: 'lantern-give', upgrade, amount }   coins to a Hearth upgrade (step S4a)
 //   POST { action: 'lantern-buy', booster }   an Ember Market booster
 //   POST { action: 'lantern-flame', flame }   stoke in a flame colour ('' = gold), bought first if new
+//   POST { action: 'lantern-starmatch', on }  "match my flame colour" for Starfire, on or off
 //   POST { action: 'lantern-ember', ember }   an ember style ('' = sparks), bought first if new
 //   POST { action: 'lantern-embermatch', on } "match my flame" for their ember style, on or off
 //   POST { action: 'lantern-achshiny', achievement }   an achievement's Shiny bought (held ones with one)
@@ -192,17 +193,18 @@ import {
   titleList,
   traderTitle,
 } from './_lantern_titles.js';
-import { FLAMES, chooseFlame, flameList } from './_lantern_flames.js';
+import { FLAMES, chooseFlame, flameList, setStarMatch } from './_lantern_flames.js';
 import { chooseEmber, emberList, setEmberMatch } from './_lantern_embers.js';
 import { LOOK_KINDS, chooseLook, lookList } from './_lantern_looks.js';
 
 /** The shop's flame colours for the page: each with its price and its embers' colours. */
 function flamesView(me, steward = false) {
-  const { list, worn, dark, look } = flameList(me, { steward });
+  const { list, worn, dark, star, look } = flameList(me, { steward });
   return {
     worn,
-    // Black burns over the colour worn (a switch); `look` is what the two make
+    // Black and Starfire burn over the colour worn (switches); `look` is what they make
     dark,
+    star,
     look,
     list: list.map((f) => ({ ...f, ember: FLAMES.find((x) => x.id === f.id)?.ember || null })),
   };
@@ -602,6 +604,15 @@ export async function lanternPage(req, res, { session, steward }) {
         steward: Boolean(steward),
       });
       if (out.bought) await count('buy');
+      return answer({ result: out });
+    }
+    if (action === 'lantern-starmatch') {
+      // Starfire's "match my flame colour" (api/_lantern_flames.js)
+      const out = await setStarMatch({
+        uid,
+        on: Boolean(req.body?.on),
+        player: await readPlayer(uid),
+      });
       return answer({ result: out });
     }
     if (action === 'lantern-ember') {

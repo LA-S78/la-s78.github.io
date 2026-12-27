@@ -3192,6 +3192,15 @@
   padding-left: 12px;
   border-left: 1px solid var(--border-color);
 }
+/* Starfire's sits beside Black's, behind the same divider */
+.ln-flame-dark + .ln-flame-star {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}
+.ln-star-match[hidden] {
+  display: none;
+}
 .ln-pick-text {
   display: grid;
   gap: 1px;
