@@ -35,7 +35,8 @@ FILES = %w[tools ui server].freeze # _data/en/<name>.yml files translated this w
 # Sections left alone: in ui.yml, guide titles and their tab anchors come from the guides'
 # own translations (_scripts/sync_ui_data.rb adds them at build time); Gemini mustn't replace them.
 SKIP_SECTIONS = { 'ui' => %w[guides nav_anchors] }.freeze
-LANTERN_SECTIONS = /lantern|\Asticker_|\Abot_commands\z/ # the game's page, Discord and sticker tools
+# The game's page, Discord and sticker tools, and the Steward pages that speak of them
+LANTERN_SECTIONS = /lantern|\Asticker_|\A(?:bot_commands|steward|image_review|key_maker|usage_card)\z/
 LANGS = %w[de es fr ru tr uk it].freeze
 LANG_NAMES = { 'de' => 'German', 'es' => 'Spanish', 'fr' => 'French', 'ru' => 'Russian',
                'tr' => 'Turkish', 'uk' => 'Ukrainian', 'it' => 'Italian' }.freeze

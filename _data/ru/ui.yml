@@ -239,11 +239,11 @@ identity:
   force_update: Обновить приложение
   force_updating: Обновление…
   dashboard: Панель Альянса
-  steward_tools: Инструменты управляющего
+  steward_tools: Инструменты Стюарда
   user_dashboard: Личная панель
   lantern: Поддерживайте огонь в фонаре
   close: Закрыть
-  role_steward: Управляющий
+  role_steward: Стюард
   role_r5: R5
   role_r4: R4
   role_officer: Офицер
