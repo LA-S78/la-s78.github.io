@@ -304,6 +304,7 @@ function tick() {
             n: b.event?.on && b.event.kind === 'damp' ? b.stokeFuel / 2 : b.stokeFuel,
           })
         : t('relight_now', { n: b.relightFuel });
+  drawDaily(lit);
   if (b.last)
     $('ln-last').textContent = t('fact_last_value', {
       name: b.last.name,
@@ -311,6 +312,31 @@ function tick() {
     });
   embers.level = now === 'roaring' ? 1 : now === 'steady' ? 0.55 : now === 'smoldering' ? 0.18 : 0;
   embers.start?.();
+}
+
+/**
+ * Today's sticker, under Stoke (owner, 2026-12-27): ready (the next stoke gives it), ready once
+ * the player's stokes earn rewards again, or collected and when the next day starts (UTC). As
+ * the server's dailyState (api/_lantern.js); a cold fire's relight always earns rewards.
+ */
+function drawDaily(lit) {
+  const me = state.data.me;
+  const line = $('ln-daily');
+  line.hidden = typeof me?.daily !== 'string';
+  if (line.hidden) return;
+  const now = serverNow();
+  const today = new Date(now).toISOString().slice(0, 10);
+  const done = me.daily === today;
+  const wait = !done && lit && me.rewardAt > now;
+  line.dataset.state = done ? 'done' : wait ? 'wait' : 'ready';
+  const words = done
+    ? t('daily_done', { when: relative(Date.parse(`${today}T00:00:00Z`) + 24 * 3600 * 1000) })
+    : wait
+      ? t('daily_wait', { when: relative(me.rewardAt) })
+      : t('daily_ready');
+  // (only when it changes: this runs every second)
+  const text = `${done ? '✅' : '🎁'} ${words}`;
+  if (line.textContent !== text) line.textContent = text;
 }
 
 /** Everything else, after each answer from the server. */

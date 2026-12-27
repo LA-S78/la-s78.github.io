@@ -498,6 +498,20 @@
   width: 18px;
   height: 18px;
 }
+/* Today's sticker, under Stoke: bright while there's one to get */
+.ln-daily {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.ln-daily[data-state='ready'] {
+  font-weight: 600;
+  color: var(--text-main);
+}
+.ln-daily[hidden] {
+  display: none;
+}
 /* An event (a gale, an oil thief): under the Stoke button and its notice, with its own buttons */
 /* The gale over the brazier: the owner's wind picture held still, with snow blowing across it
    one way (owner, 2026-12-18: the swaying wind "is very uncomfortable to look at"). The snow
