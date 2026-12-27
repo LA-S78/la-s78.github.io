@@ -2436,6 +2436,23 @@ lantern:
   tab_trader: Торговец
   tab_style: Стиль
   tab_fire: Огонь
+  tab_ranking: Рейтинг
+  board_title: Таблицы лидеров
+  board_stat_label: Что оценивать
+  board_range_label: Временной диапазон
+  board_stolen: Украдено
+  board_day: Сегодня
+  board_week: Неделя
+  board_month: Месяц
+  board_all: Все время
+  board_you: Вы
+  board_empty: Пока никого.
+  board_failed: Не удалось загрузить таблицу лидеров. Нажмите «Рейтинг», чтобы попробовать снова.
+  board_about_stickers: Наклейки получены, а Блестящие пойманы во время раундов искр.
+  board_about_shiny: Блестящие наклейки получены или пойманы во время раундов искр.
+  board_about_stokes: Подпитки и повторные зажигания.
+  board_about_stolen: Наклейки получены, когда кто-то другой нажал «Забрать» в течение следующей минуты.
+  board_utc: Дни, недели (с понедельника) и месяцы соответствуют UTC.
   page_rarity: Страница {n} · {rarities}
   guests_title: "[{tag}] Наклейки гостей"
   guests_count: "{have}/{all}"

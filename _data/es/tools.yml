@@ -2417,6 +2417,23 @@ lantern:
   tab_trader: Comerciante
   tab_style: Estilo
   tab_fire: Fuego
+  tab_ranking: Ranking
+  board_title: Tablas de clasificación
+  board_stat_label: Qué clasificar
+  board_range_label: Rango de tiempo
+  board_stolen: Arrebatados
+  board_day: Hoy
+  board_week: Semana
+  board_month: Mes
+  board_all: Todo el tiempo
+  board_you: Tú
+  board_empty: Todavía nadie.
+  board_failed: No se pudo cargar la tabla de clasificación. Toca Ranking para intentarlo de nuevo.
+  board_about_stickers: Stickers reclamados y Brillantes atrapados en rondas de chispas.
+  board_about_shiny: Stickers Brillantes reclamados o atrapados en rondas de chispas.
+  board_about_stokes: Alimentaciones y reencendidos.
+  board_about_stolen: Stickers reclamados cuando alguien más presionó Reclamar en el siguiente minuto.
+  board_utc: Los días, semanas (desde el lunes) y meses siguen UTC.
   page_rarity: Página {n} · {rarities}
   guests_title: "[{tag}] Stickers invitados"
   guests_count: "{have}/{all}"

@@ -1,5 +1,5 @@
 # Translated automatically from _data/en/tools.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 common:
   move_up: Sposta in alto
@@ -2417,6 +2417,23 @@ lantern:
   tab_trader: Mercante
   tab_style: Stile
   tab_fire: Fuoco
+  tab_ranking: Classifica
+  board_title: Classifiche
+  board_stat_label: Cosa classificare
+  board_range_label: Intervallo di tempo
+  board_stolen: Sottratti
+  board_day: Oggi
+  board_week: Settimana
+  board_month: Mese
+  board_all: Sempre
+  board_you: Tu
+  board_empty: Ancora nessuno.
+  board_failed: Impossibile caricare la classifica. Tocca Classifica per riprovare.
+  board_about_stickers: Adesivi reclamati e Lucenti catturati nei round di scintille.
+  board_about_shiny: Adesivi Lucenti reclamati o catturati nei round di scintille.
+  board_about_stokes: Alimentazioni e riaccensioni.
+  board_about_stolen: Adesivi reclamati quando qualcun altro ha premuto Reclama entro il minuto successivo.
+  board_utc: Giorni, settimane (da lunedì) e mesi seguono l'UTC.
   page_rarity: Pagina {n} · {rarities}
   guests_title: "[{tag}] Adesivi ospiti"
   guests_count: "{have}/{all}"
