@@ -1902,7 +1902,10 @@ export async function wildDrop({
   await announceBeacon(b, { env, now, hold: held });
   const event = b.event && b.event !== before.event ? b.event : null;
   if (event) await alertEvent(lanternPrefix(env), event, { env, now }); // phone alerts
-  return { held, drop: fell ? b.drop : null, event };
+  // An event that waited at a cold fire, now replaced (by the rescue caravan): over for good
+  const was = before.event;
+  const over = event && was && !was.end && now < was.until ? was : null;
+  return { held, drop: fell ? b.drop : null, event, over };
 }
 
 /**
