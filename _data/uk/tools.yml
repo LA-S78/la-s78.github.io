@@ -1133,7 +1133,6 @@ map_planner:
   stripe_output: 'Смуга: Вихід'
   level_unknown: Рівень --
   level: Рівень {n}
-  hover: Наведіть на територію
   owner: 'Власник:'
   unclaimed: Нічия
   buff: 'Баф:'

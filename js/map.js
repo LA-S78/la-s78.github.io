@@ -1133,7 +1133,7 @@ export function togglePlannerMode(active, svgRoot = null) {
   allianceLook = false;
 
   // The tag box stays in the bar (greyed out until Planner Mode is on), so turning the
-  // planner on or off doesn't shift the buttons around it
+  // planner on or off doesn't shift the buttons around it (hidden meanwhile on phones)
   const overrideInput = document.getElementById('alliance-override');
   if (overrideInput) {
     overrideInput.disabled = !active;
@@ -1533,7 +1533,8 @@ export function updateProposalUI(btnSubmit = null, badge = null) {
     document.querySelector('.draft-indicator');
 
   // Submit Plan and its count always stay in the bar, greyed out until there is something
-  // to send, so nothing appears or shifts while planning (owner decision, 2026-11-13)
+  // to send, so nothing appears or shifts while planning (owner decision, 2026-11-13).
+  // On phones they are hidden until Planner Mode is on (2026-12-27; 88-toolbars.css)
   let count = 0;
   if (isPlannerActive) {
     const payload = generateProposalPayload();
@@ -2156,7 +2157,7 @@ export function enableMapHighlighting(svgRoot = null) {
     if (!cityData) {
       card.classList.add('idle');
       card.classList.remove('is-held');
-      if (cityNameEl) cityNameEl.textContent = tm('hover');
+      if (cityNameEl) cityNameEl.textContent = tm('tap_or_hover');
       if (cityLevelEl) cityLevelEl.textContent = tm('level_unknown');
       if (cityOwnerEl) cityOwnerEl.textContent = tm('unclaimed');
       if (cityBuffEl) cityBuffEl.textContent = tm('none');

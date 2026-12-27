@@ -1121,7 +1121,6 @@ map_planner:
   stripe_output: 'Strisce: Produzione'
   level_unknown: Livello --
   level: Livello {n}
-  hover: Passa il mouse sopra un territorio
   owner: 'Proprietario:'
   unclaimed: Non reclamato
   buff: 'Buff:'
