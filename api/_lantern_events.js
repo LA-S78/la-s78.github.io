@@ -133,6 +133,7 @@ export const REWARD = {
   dry: { xp: 10, coins: 4 },
   kindling: { xp: 15, coins: 0 },
   torch: { xp: 10, coins: 4 },
+  chest: { xp: 10, coins: 4 },
 };
 /**
  * A solved event's stickers (owner, 2026-12-19): 100% shared among its helpers, each rolling
@@ -146,9 +147,9 @@ export const GIFT_MAX = 0.5;
 export const giftChance = (share) => Math.min(GIFT_MAX, Math.max(GIFT_MIN, share));
 /** How long after an event ended the message and page still say how it went. */
 const TOLD_MS = 30 * MIN;
-export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches'];
+export const EVENT_KINDS = ['gale', 'thief', 'caravan', 'damp', 'torches', 'chest'];
 /**
- * The kinds the dice may bring. The signal lanterns are not among them yet (owner,
+ * The kinds the dice may bring. The signal lanterns and the sealed chest are not among them yet (owner,
  * 2026-12-27: "start outside of the event pool, only able to be started by a steward command,
  * and giving no rewards when ran from the steward command"): a Steward's start is a trial
  * (event.trial), which gives no oil, XP, coins or stickers, and sends no phone alert.
@@ -186,6 +187,68 @@ export function torchMoves(lit) {
 export const TORCH_STARTS = Array.from({ length: 1 << TORCH_N }, (_, set) =>
   Array.from({ length: TORCH_N }, (_, i) => Boolean(set & (1 << i))),
 ).filter((lit) => torchMoves(lit) === TORCH_MOVES);
+/**
+ * The sealed chest (owner, 2026-12-27: "events with interesting mechanics, which the chest
+ * provides"): a lock of CHEST_DIALS dials, each set to one of CHEST_SYMBOLS symbols, the code
+ * hidden. A try sets all the dials and is told how many are right (not which); every try and
+ * its answer shows to everyone, so the code is worked out together. Each player has one try (a
+ * second once CHEST_AGAIN different players have tried). Opened within CHEST_MS: CHEST_COINS
+ * to everyone who tried, and stickers shared among them. It threatens nothing.
+ */
+export const CHEST_MS = 15 * MIN;
+export const CHEST_DIALS = 3;
+export const CHEST_SYMBOLS = 4;
+export const CHEST_AGAIN = 4;
+export const CHEST_COINS = 20;
+/** A try as the dials' numbers ('012' or [0, 1, 2]), or null if it isn't one. */
+export function chestGuess(guess) {
+  const list = Array.isArray(guess) ? guess : typeof guess === 'string' ? [...guess] : null;
+  if (!list || list.length !== CHEST_DIALS) return null;
+  const out = list.map((x) => (/^\d$/.test(String(x)) && typeof x !== 'boolean' ? Number(x) : NaN));
+  return out.every((n) => Number.isInteger(n) && n >= 0 && n < CHEST_SYMBOLS) ? out : null;
+}
+/** How many tries a player has left: one, and a second once enough different players tried. */
+export function chestLeft(ev, uid) {
+  const tries = ev?.tries || [];
+  const all = new Set(tries.map((x) => x.uid)).size >= CHEST_AGAIN ? 2 : 1;
+  return Math.max(0, all - tries.filter((x) => x.uid === uid).length);
+}
+/**
+ * A try at the chest's lock (pure): { beacon, result: 'wrong', right } or { beacon, result:
+ * 'opened' }, or with no beacon { result: 'none' | 'spent' | 'tried' } (no event or no such
+ * setting; this player has no try left; that setting was tried already, which costs nothing).
+ */
+export function applyChest(b, { uid, name, guess, now, rand = Math.random, stickers = STICKERS }) {
+  if (!eventOn(b, now) || b.event.kind !== 'chest') return { result: 'none' };
+  const ev = b.event;
+  const dials = chestGuess(guess);
+  if (!dials) return { result: 'none' };
+  if (chestLeft(ev, uid) < 1) return { result: 'spent' };
+  if (ev.tries.some((x) => x.guess.join('') === dials.join(''))) return { result: 'tried' };
+  const right = dials.filter((d, i) => d === ev.code[i]).length;
+  const tries = [...ev.tries, { uid, name: String(name).slice(0, 60), guess: dials, right }];
+  const trial = ev.trial ? { trial: true } : {};
+  if (right < ev.code.length) {
+    return {
+      beacon: { ...b, event: { ...ev, tries } },
+      result: 'wrong',
+      right,
+      need: ev.code.length,
+      ...trial,
+    };
+  }
+  return {
+    beacon: {
+      ...b,
+      // (a Steward's trial: it opens, and that's all)
+      event: { ...ev, tries, end: now, ...(ev.trial ? {} : giftsOf(tries, { rand, stickers })) },
+    },
+    result: 'opened',
+    each: ev.trial ? 0 : CHEST_COINS,
+    ...trial,
+  };
+}
+
 /** How many presses a player has left: one, and a second once enough different players pressed. */
 export function torchLeft(ev, uid) {
   const presses = ev?.presses || [];
@@ -258,6 +321,12 @@ export function relitEvent(ev, b, now) {
 /** A new event of this kind on the beacon (pure). `rand`: the thief's barrel, the torches' start. */
 export function startEvent(b, kind, { now, rand = Math.random }) {
   const base = { kind, at: now };
+  if (kind === 'chest') {
+    const code = Array.from({ length: CHEST_DIALS }, () =>
+      Math.min(CHEST_SYMBOLS - 1, Math.floor(rand() * CHEST_SYMBOLS)),
+    );
+    return { ...base, until: now + CHEST_MS, code, tries: [] };
+  }
   if (kind === 'torches') {
     const lit =
       TORCH_STARTS[Math.min(TORCH_STARTS.length - 1, Math.floor(rand() * TORCH_STARTS.length))];
@@ -619,6 +688,19 @@ export function eventView(b, uid, now) {
       cost: KINDLING_COST,
       kindling: ev.kindling?.name || null,
     });
+  } else if (ev.kind === 'chest') {
+    Object.assign(view, {
+      // Every try and its answer, for everyone; the code only once it's over
+      dials: CHEST_DIALS,
+      symbols: CHEST_SYMBOLS,
+      tries: ev.tries.map((x) => ({ name: x.name, guess: x.guess, right: x.right })),
+      names: [...new Set(ev.tries.map((x) => x.name))],
+      left: uid ? chestLeft(ev, uid) : 0,
+      again: CHEST_AGAIN,
+      coins: CHEST_COINS,
+      trial: Boolean(ev.trial),
+      code: on ? null : ev.code,
+    });
   } else if (ev.kind === 'torches') {
     Object.assign(view, {
       // Nothing is hidden: which burn, how few presses the start took, who has pressed
@@ -825,6 +907,49 @@ export async function torch({
     ...rest,
     ...(await reward(uid, name, REWARD.torch, env)),
     ...(rest.result === 'lit' ? await giveGifts(beacon.event, uid, env, now) : {}),
+  };
+}
+
+/**
+ * A player tries the chest's lock (applyChest): rewarded each try; opened, CHEST_COINS to
+ * everyone who tried and the stickers. Nothing in a Steward's trial.
+ */
+export async function chest({
+  uid,
+  name,
+  avatar = '',
+  tab = '',
+  guess,
+  spot,
+  now = Date.now(),
+  env = process.env,
+  rand,
+}) {
+  const stickers = await currentStickers({ env });
+  const out = await changeBeacon(
+    (b) => applyChest(b, { uid, name, guess: guess ?? spot, now, rand, stickers }),
+    {
+      env,
+      now,
+      act: (o) => actOf(o.result === 'opened' ? 'chestopen' : 'chest', { name, avatar, uid, tab }),
+    },
+  );
+  if (!out?.beacon) return out;
+  const { beacon, ...rest } = out;
+  if (rest.trial) return rest;
+  const earned = await reward(uid, name, REWARD.chest, env);
+  if (rest.result !== 'opened') return { ...rest, ...earned };
+  // The chest's coins, to each who tried (the opener too)
+  const who = [...new Set(beacon.event.tries.map((x) => x.uid))];
+  await store(
+    who.map((id) => ['HINCRBY', playerKey(id, env), 'coins', CHEST_COINS]),
+    { env },
+  );
+  return {
+    ...rest,
+    ...earned,
+    coinsTotal: earned.coinsTotal + CHEST_COINS,
+    ...(await giveGifts(beacon.event, uid, env, now)),
   };
 }
 
