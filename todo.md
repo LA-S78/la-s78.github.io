@@ -121,7 +121,7 @@ Ideas for more Last Asylum Tracker data (owner, 2026-11-19). The tracker allows 
   - [x] `/registerbot`, `/rank`, `/devupdate` and the proposal-review buttons' private replies (the shared war-room post stays English)
   - [x] Guides: section titles, subtitles and picture descriptions are checked after translation and filled if left in English; a guide whose sections don't match the English is rebuilt from it; **Actions → Fill missing translations** fixes older guides and opens a checked pull request (#190–#192, #198)
   - [ ] `/suggest` (later, once most other work is done): it's in the alliance servers' command list but the bot has no handler for it yet. The registration form's Officer Ticket Intake Channel is greyed out ("Not in use yet") until it exists (#356).
-  - [ ] **One word for each Lantern thing**: the page and Discord differ (Spanish "sticker" and "pegatina", German EP and XP, "Steward" in most languages). Choose the words, put them in `_data/terminology.json`, then change the lines.
+  - [x] **One word for each Lantern thing** (owner, 2026-12-27): the page, Discord and the command menu now use the same words, listed in `_data/terminology.json` (`lantern_terms`).
   - [ ] **Check the other translations** (the rest of the site and the guides), as the Lantern's were on 2026-12-27. Known: `steward.skins_line` says "last" for "oldest" in Russian and Ukrainian.
   - [x] **Faster re-translation** (considered 2026-11-23; owner, 2026-12-27): only new and changed lines are written by Gemini, with the whole section shown as context, and good lines are kept when others in the reply are bad.
 

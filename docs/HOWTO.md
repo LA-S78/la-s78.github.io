@@ -238,7 +238,10 @@ To fix one translation by hand, correct its line in `_data/<lang>/tools.yml` (or
 Gemini translates it again, with your wording in front of it. A fix that must outlast even
 that goes in `_data/translation_overrides.yml` (language → section → key): it's laid over the
 translation on every push, so check it whenever its English changes.
-A game term that should always read the same goes in `_data/terminology.json` instead.
+A game term that should always read the same goes in `_data/terminology.json` instead: under
+`enforced_terms` for the whole site, or `lantern_terms` for the Lantern's own words (sent only with
+the Lantern's page, Discord, sticker and command text). Adding one doesn't change lines already
+translated: correct those by hand.
 Keep sections to about 25–60 strings. To see what would be sent, run
 `ruby _scripts/translate_sections.rb --check`.
 
