@@ -3385,6 +3385,9 @@ function takeBeacon(d) {
  * asks for its own answer (`ask`).
  */
 function ownEvent(was, ev) {
+  // Back after a relight (none is told while the fire is out): this page saw it run, but no
+  // longer knows this player's part
+  if (ev?.on && !was && state.evRunning === ev.at) return { event: ev, ask: true };
   if (!ev || !was || was.at !== ev.at) return { event: ev, ask: false };
   const part = Boolean(was.mine || was.mySearch);
   const gifts = (ev.gifts || []).map((g) => ({

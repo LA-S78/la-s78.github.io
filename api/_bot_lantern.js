@@ -1043,6 +1043,9 @@ export async function checkLanternPost({
     await reveal();
     return { shown, ...dropped };
   }
+  // (The one it replaced at a cold fire never ran out: its ending told first)
+  if (!dryRun && fell?.over)
+    await postRecaps(post.channel, { ...beacon, event: { ...fell.over, until: at } }, at, env);
   // A new event: the message moves down to be the newest, so it's noticed
   const bump = !dryRun && fell?.event ? bumpPost(site, env) : null;
   const edit = !dryRun && !fell?.event ? refreshPost(site, env) : null;
