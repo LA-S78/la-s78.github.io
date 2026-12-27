@@ -16,15 +16,30 @@ const DAY_MS = 24 * 3600 * 1000;
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 const midnight = (ms) => Date.parse(day(ms));
 
-/** A request's body as text; throws with the status only. */
+/** A request's body as text; throws with the status, and Cloudflare's error number, only. */
 async function ask(url, { token, ...options }, fetcher) {
   const res = await fetcher(url, {
     ...options,
     headers: { Authorization: `Bearer ${token}`, ...options.headers },
     signal: AbortSignal.timeout(60_000),
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  if (!res.ok) {
+    const code = await res.json().then(
+      (answer) => answer?.errors?.[0]?.code,
+      () => null,
+    );
+    throw new Error(`HTTP ${res.status}${Number.isInteger(code) ? `, code ${code}` : ''}`);
+  }
   return res.text();
+}
+
+/** The same day a month later, or that month's last day if it is shorter (31 January). */
+function monthLater(ms) {
+  const d = new Date(ms);
+  const date = d.getUTCDate();
+  d.setUTCMonth(d.getUTCMonth() + 1);
+  if (d.getUTCDate() !== date) d.setUTCDate(0);
+  return d.getTime();
 }
 
 /** The calendar month around `now`: used when a company lists no charges to go by. */
@@ -53,11 +68,9 @@ export function monthOf(rows, field, now, through) {
     // A new month with nothing charged yet starts where the last one ended
     const ends = use.map((r) => Date.parse(r.BillingPeriodEnd)).filter(Number.isFinite);
     const last = Math.max(...ends);
-    if (ends.length && last <= now && now - last < 31 * DAY_MS) {
-      const next = new Date(last);
-      next.setUTCMonth(next.getUTCMonth() + 1);
-      period = { start: day(last), end: day(next.getTime()) };
-    } else period = calendarMonth(now);
+    if (ends.length && last <= now && now - last < 31 * DAY_MS)
+      period = { start: day(last), end: day(monthLater(last)) };
+    else period = calendarMonth(now);
   }
   const days = new Map();
   let cost = 0;
@@ -96,27 +109,21 @@ export async function cloudflare(env, now, fetcher = fetch) {
   const token = env.CLOUDFLARE_BILLING_TOKEN;
   if (!token || !env.CLOUDFLARE_ACCOUNT_ID) return { off: true };
   const account = encodeURIComponent(env.CLOUDFLARE_ACCOUNT_ID.trim());
-  const text = await ask(
-    `https://api.cloudflare.com/client/v4/accounts/${account}/billable/usage`,
-    {
-      token,
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      // 31 days is the most it answers for
-      body: JSON.stringify({
-        Metric: 'cost',
-        Granularity: 'DAILY',
-        TimePeriod: {
-          From: new Date(midnight(now) - 30 * DAY_MS).toISOString(),
-          To: new Date(midnight(now) + DAY_MS).toISOString(),
-        },
-      }),
-    },
-    fetcher,
-  );
+  // Not the newer /billable/usage: Cloudflare marks it "Restricted". These dates always take in
+  // the day the billing month starts; without it, Cloudflare answers with nothing.
+  const url = new URL(`https://api.cloudflare.com/client/v4/accounts/${account}/billable-usage`);
+  url.searchParams.set('from', day(now - 31 * DAY_MS));
+  url.searchParams.set('to', day(now));
+  const text = await ask(url, { token }, fetcher);
   const answer = JSON.parse(text);
   if (!answer.success || !Array.isArray(answer.result)) throw new Error('unexpected answer');
-  return monthOf(answer.result, 'BilledCost', now, day(now - DAY_MS));
+  // It gives the billing month's start but not its end
+  const rows = answer.result.map((r) => {
+    const start = Date.parse(r.BillingPeriodStart);
+    if (!Number.isFinite(start)) throw new Error('unexpected answer');
+    return { ...r, BillingPeriodEnd: new Date(monthLater(start)).toISOString() };
+  });
+  return monthOf(rows, 'BilledCost', now, day(now - DAY_MS));
 }
 
 /** Ably: this calendar month's messages and the most connections at once. */
@@ -148,7 +155,9 @@ export async function collect(env, now = Date.now(), fetcher = fetch, log = cons
     } catch (err) {
       out[name] = { failed: true };
       // Our own words only: a parsing error can quote the answer
-      const why = /^(HTTP \d+|unexpected answer)$/.test(err.message) ? err.message : err.name;
+      const why = /^(HTTP \d+(, code \d+)?|unexpected answer)$/.test(err.message)
+        ? err.message
+        : err.name;
       log(`::warning::${name}: not collected (${why})`);
     }
   }

@@ -932,10 +932,10 @@ a chat, Discord or a file.
    account (not the team) → **Settings** → **Tokens**, name it "Costs card", choose the team and
    **All Projects** as its scope, pick an expiry and create it. Save it as `VERCEL_BILLING_TOKEN`.
    Vercel has no read-only keys, so this one can change the site too: keep it on GitHub only.
-2. **Cloudflare.** In the dashboard, open your profile → **API Tokens** → **Create Token** → a
-   custom token with one permission: **Account**, **Billing**, **Read**. Save it as
-   `CLOUDFLARE_BILLING_TOKEN`. Then copy the **Account ID** (in the dashboard, the menu beside
-   the account's name) and save it as `CLOUDFLARE_ACCOUNT_ID`.
+2. **Cloudflare.** On the dashboard's API tokens page, **Create token** → **Start from scratch**,
+   with one permission for the account: **Billing Read**. Save it as `CLOUDFLARE_BILLING_TOKEN`.
+   Then search the dashboard for "Copy account ID" and save that as `CLOUDFLARE_ACCOUNT_ID`.
+   Both must come from the same account.
 3. **Ably.** Ably → your account menu → **Access tokens** → **Create new token**, with only
    **Read Stats** ticked. Choose no expiry, or it stops after 30 days. Save it as `ABLY_STATS_TOKEN`.
 4. **Try it.** GitHub → **Actions** → **Collect costs** → **Run workflow**. Its log says which
