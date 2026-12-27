@@ -117,7 +117,7 @@ export const memberList = (s) =>
 // prettier-ignore
 export const STICKERS = [
   // JJosh's picture in the mock-up was a placeholder (owner): none until the real one comes
-  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true },
+  { id: 'jjosh', name: 'JJosh', player: 'ArchaicJJ', rank: 'R5', rarity: 'relic', image: true, shinyFx: true, alt: true },
   { id: 'rin', name: 'Rin', player: '린Rin~Arch', rank: 'R4', rarity: 'common', image: true, shinyFx: true },
   { id: 'scotty', name: 'Scotty', player: 'BeamMeUpScotty', rank: 'R4', rarity: 'rare', image: true, shinyFx: true },
   { id: 'kek', name: 'Kek', player: 'KekkersaurusArch', rank: 'R4', rarity: 'relic', image: true, shinyBase: 1798156800000 },
@@ -134,7 +134,7 @@ export const STICKERS = [
   { id: 'rose', name: 'Rose Ritonya', player: 'ArchaicRose', rank: 'R3', rarity: 'common', image: true },
   { id: 'complacency', name: 'Complacency', player: 'CompIacency', rank: 'R3', rarity: 'rare', image: true },
   { id: 'ehlikeyif', name: 'EhLikeyif', player: 'EhLikeyif-Arch', rank: 'R1', rarity: 'uncommon', image: true },
-  { id: 'bunny', name: 'bunny-Попрыгайчик', player: 'Bunny-Попрыгайчик', rank: 'R2', rarity: 'common', image: true },
+  { id: 'bunny', name: 'Bunny-Попрыгайчик', player: 'Bunny-Попрыгайчик', rank: 'R2', rarity: 'common', image: true },
   { id: 'ramrod', name: 'RamRod', player: 'RamRod', rank: 'R3', rarity: 'rare', image: true },
   { id: 'barkiyo', name: 'Barkiyo', player: 'Barkiyo', rank: 'R3', rarity: 'uncommon', image: true },
   { id: 'setsumeii', name: 'Setsumeii', player: 'Setsumeii', rank: 'R3', rarity: 'uncommon', image: true },
@@ -168,7 +168,7 @@ export const STICKERS = [
   { id: 'archie', name: 'Archie', player: 'Archie11', rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   // A guest from another server (owner, 2026-12-15): on "Guests from afar"
   { id: 'puppet', name: 'Puppet', player: 'Mariønette', alliance: '7TH', server: 80, rank: 'R4', rarity: 'epic', image: true, shinyFx: true },
-  { id: 'kaspakopf', name: 'Kaspakopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
+  { id: 'kaspakopf', name: 'KaspaKopf', player: 'KaspaKopf', alliance: 'WPP', server: 75, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-16): not players; their rarity stays as set here
   { id: 'brick', name: 'Brick', extra: true, rarity: 'rare', image: true, shinyFx: true },
   { id: 'pineapplepizza', name: 'Pineapple Pizza', extra: true, rarity: 'rare', image: true, shinyFx: true },
@@ -224,7 +224,7 @@ export const STICKERS = [
   { id: 'kingofcanada', name: 'KingOfCanada', player: 'KingofCanada4Arch', alliance: 'Луфи', server: 79, rank: 'R4', rarity: 'relic', image: true, shinyFx: true },
   { id: 'leblanc', name: 'Leblanc', player: 'Lebłanc', alliance: 'WHO', server: 80, rank: 'R3', rarity: 'rare', image: true, shinyFx: true },
   // Odds & ends (owner, 2026-12-18): Rare, like Brick and Pineapple Pizza
-  { id: 'workinprogress', name: 'Work In Progress', extra: true, rarity: 'rare', image: true },
+  { id: 'workinprogress', name: 'Work in Progress', extra: true, rarity: 'rare', image: true },
   { id: 'wlo', name: 'WLO', extra: true, rarity: 'rare', image: true },
   { id: 'modsweeklydues', name: "Mod's Weekly Dues", extra: true, rarity: 'rare', image: true },
   // Odds & ends (owner, 2026-12-19): Rare, like the others there
@@ -301,4 +301,16 @@ export const STICKERS = [
   { id: 'rascalthebanditraccoon', name: 'Rascal the Bandit Raccoon', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'charlesandcadethecaravan', name: 'Charles and Cade the Caravan Camel', fire: true, rarity: 'epic', image: true, tool: true },
   { id: 'delula', name: 'Delula', player: 'Delula333', alliance: '7TH', server: 80, rank: 'R4', rarity: 'common', image: true, tool: true },
+  // Added 2026-12-27 from Steward Tools' New stickers
+  { id: 'voodooballs', name: 'Voodoo Balls', player: 'JollyBalls', alliance: 'CoRe', server: 67, rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'sassy', name: 'Sassy', player: '~Sassy~', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'qotd', name: 'QotD', player: 'QotD', alliance: 'PHNX', rank: 'R4', rarity: 'common', image: true, tool: true },
+  { id: 'goldenfreddy', name: 'Golden Freddy', player: 'GoldenFreddy', alliance: 'PHNX', rank: 'R3', rarity: 'common', image: true, tool: true },
+  { id: 'purrrcifer', name: 'Purrrcifer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'flarethefirefox', name: 'Flare the Fire Fox', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'bramblethesleepingpuppy', name: 'Bramble the Sleeping Pup', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'moose', name: 'Moose', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'samanthathesouplady', name: 'Samantha the Soup Lady', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'dennytheimaginarydestroy', name: 'Denny the Imaginary Destroyer', fire: true, rarity: 'epic', image: true, tool: true },
+  { id: 'farmerfrancis', name: 'Farmer Francis', fire: true, rarity: 'epic', image: true, tool: true },
 ];
