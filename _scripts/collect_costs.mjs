@@ -88,7 +88,7 @@ export function monthOf(rows, field, now, through) {
 }
 
 /** Vercel: the use its plan's $20 goes towards, before that credit (EffectiveCost). */
-export async function vercel(env, now, fetcher = fetch) {
+export async function vercel(env, now, fetcher = fetch, log = console.log) {
   const token = env.VERCEL_BILLING_TOKEN || env.VERCEL_TOKEN;
   if (!token) return { off: true };
   const url = new URL('https://api.vercel.com/v1/billing/charges');
@@ -96,10 +96,16 @@ export async function vercel(env, now, fetcher = fetch) {
   url.searchParams.set('to', new Date(now).toISOString());
   if (env.VERCEL_ORG_ID) url.searchParams.set('teamId', env.VERCEL_ORG_ID);
   const text = await ask(url, { token }, fetcher);
-  const rows = text
+  const all = text
     .split('\n')
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line));
+  // Upstash was added through Vercel, and Vercel doesn't say whether its charges appear here.
+  // The card adds its own estimate for Upstash, so it's left out of Vercel's figure.
+  const rows = all.filter(
+    (r) => !/upstash/i.test(`${r.ServiceName} ${r.ChargeDescription} ${r.ServiceProviderName}`),
+  );
+  if (rows.length < all.length) log('vercel: lists Upstash too (left out of its figure)');
   // Its days start at midnight in Los Angeles: 07:00 UTC in summer, 08:00 in winter
   return monthOf(rows, 'EffectiveCost', now, day(now - 8 * 3600 * 1000 - DAY_MS));
 }
@@ -150,7 +156,7 @@ export async function collect(env, now = Date.now(), fetcher = fetch, log = cons
   const out = {};
   for (const [name, get] of Object.entries({ vercel, cloudflare, ably })) {
     try {
-      out[name] = await get(env, now, fetcher);
+      out[name] = await get(env, now, fetcher, log);
       log(`${name}: ${out[name].off ? 'not connected (no key)' : 'collected'}`);
     } catch (err) {
       out[name] = { failed: true };
