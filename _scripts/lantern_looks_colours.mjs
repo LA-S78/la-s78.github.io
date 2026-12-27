@@ -13,7 +13,7 @@
 //     node _scripts/lantern_looks_colours.mjs [colour …]
 import { mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
-import { FLAMES, GOLD_LIGHT } from '../api/_lantern_flames.js';
+import { FLAMES, GOLD_LIGHT, STAR_MATCHED } from '../api/_lantern_flames.js';
 import { DARK_LOOKS } from '../api/_lantern_looks.js';
 import {
   INK,
@@ -102,9 +102,15 @@ const inPieces = (file) => pieces.some((b) => file.startsWith(b + '-'));
 const wheel = (id) => String(id).startsWith('rainbow');
 const all = [
   ...FLAMES.map((f) => ({ ...f, wheel: wheel(f.id), ...(f.id === 'black' ? { rim: RIM } : {}) })),
+  // (Starfire in a colour: that colour's frame and cover, under its own look's name)
+  ...STAR_MATCHED.map((c) => ({
+    ...FLAMES.find((f) => f.id === c),
+    id: `${c}-starfire`,
+    wheel: wheel(c),
+  })),
   ...DARK_LOOKS.map((id) => {
-    const { hue, sat } =
-      id === 'gold-black' ? GOLD_LIGHT : FLAMES.find((f) => `${f.id}-black` === id);
+    const of = id.replace(/(-starfire)?-black$/, '');
+    const { hue, sat } = of === 'gold' ? GOLD_LIGHT : FLAMES.find((f) => f.id === of);
     return {
       id,
       wheel: wheel(id),
