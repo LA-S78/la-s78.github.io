@@ -1,0 +1,329 @@
+package app.las78.widgets;
+
+import android.app.Activity;
+import android.appwidget.AppWidgetManager;
+import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.Log;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.Switch;
+import android.widget.TextView;
+
+/** The app's one screen: the widgets as they look now, the theme and the alliance. */
+public class SettingsActivity extends Activity {
+  private Settings settings;
+  private Theme theme;
+  private LinearLayout page;
+  private ScrollView scroll;
+  private String status = "";
+  private boolean loading, again;
+  private String code; // from a sign-in just made
+  private final Handler main = new Handler(Looper.getMainLooper());
+
+  @Override
+  protected void onCreate(Bundle saved) {
+    super.onCreate(saved);
+    settings = new Settings(this);
+    scroll = new ScrollView(this);
+    scroll.setFitsSystemWindows(true); // clear of the phone's own bars
+    page = new LinearLayout(this);
+    page.setOrientation(LinearLayout.VERTICAL);
+    page.setPadding(dp(18), dp(18), dp(18), dp(28));
+    page.setFocusableInTouchMode(true); // so the keyboard doesn't open by itself
+    scroll.addView(page);
+    setContentView(scroll);
+  }
+
+  @Override
+  protected void onResume() {
+    super.onResume();
+    code = takeCode();
+    if (code != null) status = "Signing in…";
+    build();
+    refresh();
+  }
+
+  private int dp(float n) {
+    return Math.round(n * getResources().getDisplayMetrics().density);
+  }
+
+  private void build() {
+    long now = System.currentTimeMillis();
+    theme = settings.theme(Widgets.day(now));
+    scroll.setBackgroundColor(theme.dark);
+    getWindow().setStatusBarColor(theme.dark);
+    getWindow().setNavigationBarColor(theme.dark);
+    page.removeAllViews();
+    CalendarData data = Store.load(this);
+
+    TextView title = words("LA-S78 Widgets", 24, theme.heading);
+    title.setTypeface(Typeface.create("serif", Typeface.BOLD));
+    page.addView(title);
+    page.addView(words("Tap Add to put a widget on your Home screen.", 14, theme.muted));
+
+    int full = Math.min(364, getResources().getConfiguration().screenWidthDp - 36);
+    widget(Widgets.TODAY, data, now, full, 168);
+    widget(Widgets.DUEL, data, now, full, 168);
+    widget(Widgets.KW, data, now, 168, 168);
+
+    heading("Theme");
+    choices(Settings.EVERYDAY, settings.everyday(), "theme");
+    Switch season = new Switch(this);
+    season.setText("Seasonal themes, as on the site");
+    season.setTextColor(theme.text);
+    season.setTextSize(15);
+    season.setMinHeight(dp(48));
+    season.setThumbTintList(ColorStateList.valueOf(theme.accent));
+    season.setChecked(settings.seasonal());
+    season.setOnCheckedChangeListener(
+        new CompoundButton.OnCheckedChangeListener() {
+          @Override
+          public void onCheckedChanged(CompoundButton b, boolean on) {
+            change(settings.prefs.edit().putBoolean("seasonal", on));
+          }
+        });
+    page.addView(season);
+    String[] running = Seasons.themes(Widgets.day(now));
+    if (settings.seasonal() && running.length > 0) {
+      page.addView(words("This season's (used until it ends):", 14, theme.muted));
+      choices(running, theme.id, "season_theme");
+    }
+
+    alliance();
+    page.addView(words(status, 13, theme.muted));
+    page.addView(
+        words(
+            "The app only reads the site's calendar and collects nothing. Fan-made: not an"
+                + " official 37Games app.",
+            13, theme.muted));
+  }
+
+  private void alliance() {
+    heading("Your alliance");
+    final SignIn me = new SignIn(this);
+    if (me.key().isEmpty()) {
+      page.addView(
+          words(
+              me.note().isEmpty()
+                  ? "Sign in with Discord to add your alliance's own events. It opens the site in"
+                      + " your browser, and this app can only read the calendar."
+                  : me.note(),
+              14, theme.muted));
+      page.addView(
+          button(
+              "Sign in with Discord",
+              false,
+              new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                  try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, me.begin()));
+                  } catch (ActivityNotFoundException e) {
+                    status = "No browser was found to sign in with.";
+                    redraw();
+                  }
+                }
+              }));
+      return;
+    }
+    page.addView(
+        words(
+            me.note().isEmpty()
+                ? "Signed in. Your widgets show [" + me.alliance() + "]'s events too."
+                : me.note(),
+            14, theme.muted));
+    page.addView(
+        button(
+            "Sign out",
+            false,
+            new View.OnClickListener() {
+              @Override
+              public void onClick(View v) {
+                final String key = me.forget();
+                Store.clear(SettingsActivity.this);
+                status = "";
+                redraw();
+                new Thread("sign-out") {
+                  @Override
+                  public void run() {
+                    try {
+                      SignIn.cancel(key);
+                    } catch (Exception e) {
+                      Log.w("LA-S78", "Key not cancelled: " + e.getMessage());
+                    }
+                  }
+                }.start();
+                refresh();
+              }
+            }));
+  }
+
+  @Override
+  protected void onNewIntent(Intent intent) {
+    super.onNewIntent(intent);
+    setIntent(intent); // onResume reads it
+  }
+
+  /** Back from the site's sign-in page: its code, once. */
+  private String takeCode() {
+    Uri at = getIntent() == null ? null : getIntent().getData();
+    if (at == null || !"las78widgets".equals(at.getScheme())) return null;
+    setIntent(new Intent());
+    return at.getQueryParameter("code");
+  }
+
+  private void heading(String s) {
+    TextView v = words(s, 18, theme.heading);
+    v.setPadding(0, dp(24), 0, dp(4));
+    page.addView(v);
+  }
+
+  private TextView words(String s, float size, int color) {
+    TextView v = new TextView(this);
+    v.setText(s);
+    v.setTextSize(size);
+    v.setTextColor(color);
+    v.setPadding(0, dp(3), 0, dp(3));
+    return v;
+  }
+
+  private Button button(String s, boolean chosen, View.OnClickListener press) {
+    Button b = new Button(this);
+    b.setText(s);
+    b.setAllCaps(false);
+    b.setTextColor(chosen ? theme.dark : theme.text);
+    GradientDrawable g = new GradientDrawable();
+    g.setCornerRadius(dp(10));
+    g.setColor(chosen ? theme.accent : theme.raised);
+    g.setStroke(dp(1), theme.border);
+    b.setBackground(g);
+    b.setStateListAnimator(null);
+    b.setSelected(chosen);
+    b.setOnClickListener(press);
+    LinearLayout.LayoutParams size =
+        new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+    size.topMargin = dp(8);
+    b.setLayoutParams(size);
+    return b;
+  }
+
+  /** Themes to choose from, two to a row. */
+  private void choices(String[] ids, String chosen, final String key) {
+    LinearLayout row = null;
+    for (int i = 0; i < ids.length; i++) {
+      if (i % 2 == 0) {
+        row = new LinearLayout(this);
+        page.addView(row);
+      }
+      final String id = ids[i];
+      Button b =
+          button(
+              Theme.byId(id).name,
+              id.equals(chosen),
+              new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                  change(settings.prefs.edit().putString(key, id));
+                }
+              });
+      LinearLayout.LayoutParams half = new LinearLayout.LayoutParams(0, dp(48), 1);
+      half.topMargin = dp(8);
+      if (i % 2 == 0) half.rightMargin = dp(8);
+      row.addView(b, half);
+    }
+    if (ids.length % 2 == 1) row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+  }
+
+  private void widget(final int kind, CalendarData data, long now, int w, int h) {
+    FrameLayout frame = new FrameLayout(this);
+    LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(w), dp(h));
+    size.topMargin = dp(16);
+    page.addView(frame, size);
+    frame.addView(Widgets.draw(this, kind, data, now, w, h).apply(this, frame));
+    final AppWidgetManager manager = getSystemService(AppWidgetManager.class);
+    if (manager == null || !manager.isRequestPinAppWidgetSupported()) return;
+    String[] names = {"Today", "Duel day", "Kingdom War"};
+    page.addView(
+        button(
+            "Add " + names[kind],
+            false,
+            new View.OnClickListener() {
+              @Override
+              public void onClick(View v) {
+                manager.requestPinAppWidget(
+                    new ComponentName(SettingsActivity.this, Widgets.CLASSES[kind]), null, null);
+              }
+            }));
+  }
+
+  private void change(SharedPreferences.Editor edit) {
+    edit.apply();
+    redraw();
+  }
+
+  private void redraw() {
+    final int at = scroll.getScrollY();
+    build();
+    scroll.post(
+        new Runnable() {
+          @Override
+          public void run() {
+            scroll.scrollTo(0, at);
+          }
+        });
+    Widgets.drawAll(this);
+  }
+
+  /** Asks the site now, and shows what came of it. */
+  private void refresh() {
+    again = loading;
+    if (loading) return;
+    loading = true;
+    final String finish = code;
+    code = null;
+    new Thread("calendar") {
+      @Override
+      public void run() {
+        String said;
+        try {
+          boolean ok = finish == null || new SignIn(SettingsActivity.this).finish(finish);
+          Store.fetch(SettingsActivity.this);
+          long now = System.currentTimeMillis();
+          said =
+              ok
+                  ? "Updated at " + Widgets.clock(SettingsActivity.this, now, now)
+                  : "That sign-in ran out. Tap Sign in to try again.";
+        } catch (Exception e) {
+          said = "The site couldn't be reached (" + e.getMessage() + ").";
+        }
+        final String result = said;
+        main.post(
+            new Runnable() {
+              @Override
+              public void run() {
+                loading = false;
+                if (isDestroyed()) return;
+                status = result;
+                redraw();
+                if (again) refresh(); // signed in or out meanwhile
+              }
+            });
+      }
+    }.start();
+  }
+}

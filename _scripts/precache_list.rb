@@ -38,6 +38,8 @@ module PrecacheList
     %r{\A/[a-z]{2}/sw\.js\z},
     # The Steward image review page (every language's copy): it only works online anyway.
     %r{\A(?:/[a-z]{2})?/review-image\.html\z},
+    # Connecting the Android widgets app (every language's copy): it only works online
+    %r{\A(?:/[a-z]{2})?/widgets\.html\z},
     # The Discord Activity's menu (every language's copy): only opened inside Discord
     %r{\A(?:/[a-z]{2})?/activity\.html\z},
     # Steward Tools (2026-12-20, 1.2 MB in 8 languages): Stewards only, and everything on it is
