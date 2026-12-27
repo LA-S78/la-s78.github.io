@@ -469,7 +469,7 @@ bot_lantern:
   chip_poor: "🪙 У вас немає монет для внеску."
   caravan_btn: Зробити внесок {n} ({have}/{need})
   caravan_bought: "🐪 Бочку каравану додано (+{oil}%), оплатили {names}."
-  caravan_left_xp: "🐪 Караван пішов без оплати: монети та XP за внесок повернуто."
+  caravan_left_xp: "🐪 Караван пішов без оплати: монети повернуто, а XP за внесок анульовано."
   caravan_left_none: "🐪 Караван рушив далі: ніхто не купив його бочку."
   damp_on: "🌧️ **Вологі дрова!** Розпалювання додає лише половину олії, поки {need} гравців не просушать дрова ({have}/{need}), або хтось купить сухий хмиз за 🪙 {cost}. Вони висохнуть самі {when}."
   damp_btn: Просушити дрова ({have}/{need})
@@ -583,7 +583,7 @@ bot_lantern:
   alt_opt_unlock: Розблокувати альтернативний арт для {name}
   alt_opt_hide: "{name}: показати оригінал"
   alt_opt_show: "{name}: показати альтернативний арт"
-  alt_desc_unlock: "{copies} дублікатів + {coins} 🪙 · побачити першим"
+  alt_desc_unlock: "{copies} дублікатів + {coins} 🪙 · спочатку можна переглянути"
   alt_desc_hide: Ваш альбом зараз показує альтернативний арт
   alt_desc_show: Ваш альбом зараз показує оригінал
   alt_confirm: "🎨 Розблокувати альтернативний арт для **{name}** за **{copies} дублікатів** та **{coins} 🪙**? Ваш альбом одразу покаже його, і ви зможете змінити назад у будь-який час."
@@ -663,13 +663,13 @@ bot_lantern:
   shop_bought: "{emoji} **{name}** активовано: XP ×{mult} до {when}. 🪙 {coins} залишилося."
   shop_active: Ваш бустер ще горить (XP ×{mult} до {when}). Купіть інший після закінчення дії.
   shop_poor_buy: "{name} коштує **{cost} 🪙**, а у вас **{coins} 🪙**."
-  title_ash_sifter: Попільничий
+  title_ash_sifter: Просіювач попелу
   title_incendiary: Запалювач
   title_pyromaniac: Піроман
   title_master_of_hearth: Майстер Вогнища
   title_pyre_keeper: Хранитель Багаття
   title_sovereign_eternal_fire: Володар Вічного Вогню
-  title_fire_breather: Дихаючий вогнем
+  title_fire_breather: Вогнедишний
   title_arsonist: Підпалювач
   title_ember_collector: Колекціонер вугілля
   title_apex_inferno: Вершина Інферно
@@ -677,7 +677,7 @@ bot_lantern:
   title_paragon_flames: Парагон тисячі вогнів
   title_kindle_kin: Споріднений вогню
   title_stoker: Підкидач
-  title_firebug: Вогняний жук
+  title_firebug: Любитель вогню
   title_child_of_flame: Дитя Полум'я
   title_living_ember: Живе вугілля
   title_spark_born: Народжений іскрою
@@ -757,7 +757,7 @@ bot_lantern:
   shop_flames_worn_dark: "**Ви підкидаєте у:** {emoji} {name}, з 🖤 Чорним зверху"
   shop_flame_dark_line: "{mark} 🖤 Чорне · {cost} 🪙 · горить поверх кольору підкидання"
   shop_dark_on_opt: Палити Чорним поверх свого кольору
-  shop_dark_off_opt: Зупинити паління Чорним
+  shop_dark_off_opt: Вимкнути чорний колір
   shop_dark_buy_opt: Купити Чорне та палити поверх свого кольору
   shop_dark_on: "🖤 Ваші підкидання тепер горять **Чорним** поверх вашого кольору."
   shop_dark_off: "🖤 Ваші підкидання більше не горять Чорним."
@@ -767,7 +767,7 @@ bot_lantern:
   shop_flame_star_line: "{mark} 🌌 Зоряне · {cost} 🪙 · нічне небо поверх кольору підкидання"
   shop_flame_star_line_steward: "{mark} 🌌 Зоряне · {cost} 🪙 · нічне небо поверх кольору підкидання · поки що тільки для Стюардів"
   shop_star_on_opt: Палити Зоряним поверх свого кольору
-  shop_star_off_opt: Зупинити паління Зоряним
+  shop_star_off_opt: Вимкнути зоряне полум'я
   shop_star_buy_opt: Купити Зоряне та палити поверх свого кольору
   shop_star_match_on_opt: 'Зоряне: підлаштувати під колір полум''я'
   shop_star_match_off_opt: 'Зоряне: лишити власне нічне небо'
@@ -827,7 +827,7 @@ bot_lantern:
   n_next_rewards: "⏳ Наступне підкидання {when} (чиєсь інше) · ваші винагороди знову {again}"
   n_wait_twice: "⏳ Ви підкинули останнім: хтось інший наступний."
   n_wait: "⏳ Наступне підкидання відкрито {when}."
-  n_claimed_new: "{icon} **{name}** ({rarity}): нову у вашому альбомі! +{xp} XP"
+  n_claimed_new: "{icon} **{name}** ({rarity}): нова у вашому альбомі! +{xp} XP"
   n_claimed_dupe: "{icon} **{name}** ({rarity}): дублікат. +{xp} XP"
   n_torch: "🏮 Ви натиснули на ліхтар: горять {have}/{need} · +{xp} XP · 🪙 +{coins}"
   n_torch_trial: "🏮 Ви натиснули на ліхтар: горять {have}/{need} (випробування: без винагород)"
@@ -838,7 +838,7 @@ bot_lantern:
   n_chest_opened: "🔐 Замок відкрито! 🪙 +{each} для кожного, хто спробував · +{xp} XP · 🪙 +{coins}"
   n_chest_opened_trial: "🔐 Замок відкрито! (випробування: без винагород)"
   n_gale_shield: "🛡️ Ви захищаєте вогонь ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
-  n_gale_calmed: "🛡️ Ви захищаєте вогонь: бурю вщухла! · +{xp} XP · 🪙 +{coins}"
+  n_gale_calmed: "🛡️ Ви захищаєте вогонь: буря вщухла! · +{xp} XP · 🪙 +{coins}"
   n_thief_caught: "🦝 Ви знайшли крадія: {n}% олії повернуто! · +{xp} XP · 🪙 +{coins}"
   n_dry: "🪵 Ви допомагаєте сушити дрова ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Ви допомагаєте сушити дрова: вони сухі! · +{xp} XP · 🪙 +{coins}"
@@ -878,8 +878,8 @@ bot_lantern:
   btn_wipe_stickers: Скинути наклейки
   wiped: Скинуто. {players} альбомів гравців очищено, маяк розпочинає знову з холодного стану.
   wiped_beacon: 'Маяк скинуто: повернуто до рівня 1 і холодного стану. Гравці зберегли рівні, XP та наклейки.'
-  wiped_xp: Скинуто {players} рівнів та XP гравців. Наклейки та маяк залишилися.
-  wiped_stickers: Скинуто {players} наклейок гравців. Рівні, XP та маяк залишилися.
+  wiped_xp: Скинуто рівні та XP {players} гравців. Наклейки та маяк залишилися.
+  wiped_stickers: Скинуто наклейки {players} гравців. Рівні, XP та маяк залишилися.
   post_failed: 'Бот не зміг опублікувати повідомлення. Потрібні права: Перегляд каналів, Відправка повідомлень, Вбудовані посилання, Історія повідомлень (та Керування повідомленнями для закріплення).'
 bot_caravan:
   server_only: "⚠️ Використовуйте /caravan на сервері Discord вашого альянсу або на сервері NAP."
