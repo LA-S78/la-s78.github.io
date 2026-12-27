@@ -92,8 +92,12 @@ export function dailyLine(daily) {
   });
 }
 
-/** A stoke or relight (api/_lantern.js stoke); `daily: false` leaves the daily bonus out. */
-export function stokeNotice(out, { time, daily = true }) {
+/**
+ * A stoke or relight (api/_lantern.js stoke); `daily: false` leaves the daily bonus out. `brief`
+ * (the page, owner, 2026-12-27): without what the page shows anyway, the player's level when it
+ * didn't go up (the Profile tab) and the waits (the Stoke button, Info).
+ */
+export function stokeNotice(out, { time, daily = true, brief = false }) {
   const v = {
     fuel: Math.round(out.fuel),
     added: out.added,
@@ -119,8 +123,10 @@ export function stokeNotice(out, { time, daily = true }) {
   }
   if (daily && out.daily) lines.push(dailyLine(out.daily));
   if (out.dropped) lines.push(say('bot_lantern.n_dropped'));
-  if (out.rewarded) lines.push(levelLine(out.xpTotal, out.xp + (out.daily?.xp || 0)));
+  if (out.rewarded)
+    lines.push((brief ? levelUpLine : levelLine)(out.xpTotal, out.xp + (out.daily?.xp || 0)));
   lines.push(...earnedLines(out.achieved));
+  if (brief) return lines.filter(Boolean);
   lines.push(
     out.rewarded
       ? say('bot_lantern.n_next_rewards', { when: time(out.next), again: time(out.rewardAt) })
@@ -129,8 +135,8 @@ export function stokeNotice(out, { time, daily = true }) {
   return lines;
 }
 
-/** A claim (api/_lantern.js claim), or too late for one. */
-export function claimNotice(out, { time, now = Date.now() }) {
+/** A claim (api/_lantern.js claim), or too late for one. `brief`: as stokeNotice's. */
+export function claimNotice(out, { time, now = Date.now(), brief = false }) {
   if (out.gone) {
     const last = out.lastClaim;
     return [
@@ -149,8 +155,8 @@ export function claimNotice(out, { time, now = Date.now() }) {
     }),
   ];
   if (boost) lines.push(say('bot_lantern.n_boost', { mult: boost.mult, when: time(boost.until) }));
-  lines.push(levelLine(xpTotal, xp), ...earnedLines(out.achieved));
-  return lines;
+  lines.push((brief ? levelUpLine : levelLine)(xpTotal, xp), ...earnedLines(out.achieved));
+  return lines.filter(Boolean);
 }
 
 /** A sticker's tag before its name: its alliance, 🦸 a hero, ⏳ from an era, 🔥 from this game, 🎲 an extra, 🌍 from afar. */

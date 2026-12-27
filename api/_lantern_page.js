@@ -543,7 +543,7 @@ export async function lanternPage(req, res, { session, steward }) {
       const { beacon: _b, daily, held: _h, ...rest } = out;
       // The daily bonus's sticker by id (the page has the set)
       const result = daily ? { ...rest, daily: { ...daily, sticker: daily.sticker.id } } : rest;
-      return answer({ result, notice: stokeNotice(out, { time: pageTime }) }, true);
+      return answer({ result, notice: stokeNotice(out, { time: pageTime, brief: true }) }, true);
     }
     const helpers = {
       'lantern-shield': () => shield({ uid, name, avatar, tab }),
@@ -586,7 +586,7 @@ export async function lanternPage(req, res, { session, steward }) {
           ? count('late', { dropAt: out.lastClaim?.dropAt })
           : count('claim', { ms: out.after, dropAt: out.dropAt }));
       if (!out.gone) await refreshDiscord(req);
-      const notice = claimNotice(out, { time: pageTime });
+      const notice = claimNotice(out, { time: pageTime, brief: true });
       const result = out.gone
         ? { gone: true, lastClaim: out.lastClaim }
         : { ...out, sticker: out.sticker.id };

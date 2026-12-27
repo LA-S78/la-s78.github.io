@@ -102,6 +102,11 @@ strings: [lantern]
         </div>
       </div>
 
+      <!-- Stoke and what came of it, before any event (owner, 2026-12-27): under the event's box they
+           were below a phone's screen -->
+      <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
+      <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
+
       <!-- An event (api/_lantern_events.js): a gale, an oil thief, a caravan or damp wood, with its buttons -->
       <div class="ln-event" id="ln-event" hidden>
         <p class="ln-event-title" id="ln-event-title"></p>
@@ -109,7 +114,6 @@ strings: [lantern]
         <div class="ln-event-acts" id="ln-event-acts"></div>
       </div>
 
-      <button type="button" class="btn btn-primary ln-stoke" id="ln-stoke">{% include ui-icon.html name="flame" %}<span id="ln-stoke-text"></span></button>
       <button type="button" class="ln-info-btn" id="ln-info" aria-expanded="false" aria-controls="ln-hint">{{ "lantern.info_toggle" | t }}<span class="ln-info-arrow" aria-hidden="true">›</span></button>
       <!-- In the background (js/lantern.js, alertAway): a notification when an event or a round starts -->
       <button type="button" class="ln-info-btn ln-alerts-btn" id="ln-alerts" aria-pressed="false" hidden><span aria-hidden="true">🔔</span><span id="ln-alerts-text"></span></button>
@@ -119,7 +123,6 @@ strings: [lantern]
       <p class="ln-hint" id="ln-hint" hidden></p>
       <!-- Whether the live updates (Ably) are connected, and why not (js/lantern.js, drawLive) -->
       <p class="ln-hint ln-live" id="ln-live" hidden></p>
-      <div class="ln-toast" id="ln-toast" role="status" aria-live="polite"></div>
       <p class="ln-sr" id="ln-announce" aria-live="assertive"></p>
     </section>
 
