@@ -15,6 +15,7 @@
 // Outside Discord the page shows what the site's own sign-in would see.
 
 import { connect, hasToken, launchQuery, useToken } from '/js/activity-frame.js';
+import { capitolViews, seatName } from '/js/capitol-now.js';
 
 const CLIENT_ID = '1524254079235391558'; // the site's Discord app (as in js/main.js)
 const LEVELS = { player: 1, officer: 2, steward: 3 };
@@ -97,11 +98,7 @@ function render() {
 search?.addEventListener('input', render);
 
 // ---------- The Capitol card ----------
-// Two views, from the cycle's four weeks (/api/calendar status.rotation, one Capitol seat a
-// week, captured on Friday): who holds the Capitol now (this week's alliance once Friday's
-// capture is done, else last week's) and who takes it next (this week's before Friday, else
-// next week's). A view whose alliance isn't known is left out: last cycle's last week (in
-// week 1, before Friday) isn't sent, and next cycle's first is decided at its reset.
+// Who holds the Capitol now and who takes it next (js/capitol-now.js).
 const cap = document.getElementById('act-cap');
 let capViews = [];
 let capShown = 0;
@@ -114,11 +111,7 @@ const capWide = matchMedia('(min-width: 700px)');
 function fillCap(v, suffix) {
   document.getElementById(`act-cap-label${suffix}`).textContent = t(v.label);
   const who = document.getElementById(`act-cap-who${suffix}`);
-  who.textContent = v.seat.tag
-    ? `[${v.seat.tag}]`
-    : v.noKing
-      ? t('calendar.badge_no_king')
-      : t('calendar.rank', { rank: v.seat.seat });
+  who.textContent = seatName(v, t);
   who.classList.toggle('ally-text', Boolean(v.seat.color));
   who.style.setProperty('--ally', v.seat.color || '');
   document.getElementById(`act-cap-when${suffix}`).textContent = t(v.when);
@@ -143,7 +136,11 @@ function drawCap() {
         ? capViews.map((_, i) => `<i${i === capShown ? ' class="on"' : ''}></i>`).join('')
         : '';
     cap.disabled = capViews.length < 2;
-    cap.setAttribute('aria-label', words + (other ? ` ${t(other.show)}` : ''));
+    cap.setAttribute(
+      'aria-label',
+      words +
+        (other ? ` ${t(other.next ? 'activity.cap_show_next' : 'activity.cap_show_current')}` : ''),
+    );
   }
   // The holder's banner, for this week's alliance (the one the calendar's card shows)
   import('/js/ally-pics.js')
@@ -156,54 +153,8 @@ async function loadCapitol() {
     const res = await fetch('/api/calendar');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const status = data.status || {};
-    const weeks = status.rotation || [];
-    const week = (n) => weeks.find((r) => r.week === n);
-    const now = Number(status.currentWeekNumber);
-    const captured = Boolean(status.capitolCaptured);
-    const holder = captured ? week(now) : week(now - 1);
-    const next = captured ? week(now + 1) : week(now);
-    capViews = [];
-    if (holder)
-      capViews.push({
-        seat: holder,
-        label: 'calendar.current_holder',
-        when: 'calendar.captured_friday',
-        show: 'activity.cap_show_current',
-      });
-    if (next)
-      capViews.push({
-        seat: next,
-        label: 'calendar.next_holder',
-        show: 'activity.cap_show_next',
-        when:
-          !captured && status.isCaptureDay ? 'calendar.captures_today' : 'calendar.captures_friday',
-      });
-    // The Capitol frozen (a season pause, api/_season_pause.js): one view, the King (or no
-    // King yet), and no capture
-    const frozen = status.pause?.capitol;
-    if (frozen) {
-      capViews = [
-        {
-          seat: {
-            // The King as the server spells it ([BOTS] from capitolHolder)
-            tag: frozen.king
-              ? String(data.capitolHolder || '').replace(/^\[|\]$/g, '') || frozen.king
-              : null,
-            color: data.capitolHolderColor || null,
-            week: now,
-          },
-          noKing: !frozen.king,
-          label: frozen.king ? 'calendar.king_label' : 'calendar.capitol_label',
-          when: 'calendar.no_capture',
-          show: 'activity.cap_show_current',
-        },
-      ];
-    }
-    capViews.forEach((v) => {
-      v.isThisWeek = v.seat.week === now;
-      v.image = data.capitolHolderImage || null;
-    });
+    capViews = capitolViews(data);
+    capViews.forEach((v) => (v.image = data.capitolHolderImage || null));
     capShown = 0;
     cap.hidden = capViews.length === 0;
     drawCap();
