@@ -1,14 +1,14 @@
 # Translated automatically from _data/en/ui.yml by _scripts/translate_sections.rb.
-# Don't edit: change the English file (a section is translated again when its English
+# Don't edit: change the English file (a line is translated again when its English
 # changes), or put a fix in _data/translation_overrides.yml (kept through re-translations).
 header:
   title: LAST ASYLUM
   subtitle: Compendio de Supervivencia
   activity_back: Portal
 appearance_sync:
-  failed: Tu aspecto no se ha podido guardar en tu cuenta ahora mismo. Se ha guardado en este dispositivo y se guardará más tarde.
-  too_big: Tu aspecto es demasiado grande para guardarse en tu cuenta. Se mantendrá en este dispositivo.
-  signed_out: Tu sesión ha caducado, por lo que tu aspecto no se está guardando en tu cuenta. Inicia sesión de nuevo para guardarlo.
+  failed: Tus ajustes de apariencia no se han podido guardar en tu cuenta ahora mismo. Se conservan en este dispositivo y se guardarán más tarde.
+  too_big: Tus ajustes de apariencia ocupan demasiado para guardarse en tu cuenta. Se conservan en este dispositivo.
+  signed_out: Tu sesión ha caducado, así que tus ajustes de apariencia no se guardan en tu cuenta. Vuelve a iniciar sesión para guardarlos.
   dismiss: OK
 footer:
   nav_home: Inicio
@@ -16,11 +16,11 @@ footer:
   nav_guides: Guías
   nav_alliance: Alianza
   nav_calendar: Calendario
-  aria_home: Ir a la página de Inicio
-  aria_rules: Ir a la página de Reglas del Servidor
-  aria_guides: Ir a la página de Guías
-  aria_alliance: Ir a la página de Alianza y Diplomacia
-  aria_calendar: Ir a la página del Calendario de Eventos
+  aria_home: Ir a la página de inicio
+  aria_rules: Ir a la página de reglas del servidor
+  aria_guides: Ir a la página de guías
+  aria_alliance: Ir a la página de alianza y diplomacia
+  aria_calendar: Ir a la página del calendario de eventos
 guides:
   heroes: Héroes y Builds
   combat: Combate
@@ -41,7 +41,7 @@ guides:
   campaign_shop: Tienda de Campaña
   premium_shop: Paquetes Premium y Gemas
   t10: Calculadora T10
-  frozen_era: Era Helada
+  frozen_era: Era Glacial
   scramble: Pelea Real
   elixir: Pelea de Elixir
   undead_siege: Asedio de los No Muertos
@@ -59,8 +59,8 @@ pages:
     title: Guías
     subtitle: Guías del Juego
     writers:
-      title: Guía del Escritor
-      subtitle: Guía del Escritor
+      title: Guía para autores
+      subtitle: Guía para autores
   alliance:
     title: Alianza
     subtitle: Alianza y Diplomacia
@@ -77,17 +77,17 @@ pages:
     title: Recompensas del Capitolio
     subtitle: Recompensas del Capitolio
   support:
-    title: Mantén las luces encendidas
-    subtitle: Apoya al sitio
+    title: Mantén la web en marcha
+    subtitle: Apoya la web
   '404':
     title: Página no encontrada
     subtitle: Zona invadida
   guide_panes:
     kill_event:
-      title: Evento de Caza
-      subtitle: Atacando a tu oponente de Duelo de Alianzas
+      title: Evento de Kills
+      subtitle: Ataques a tu rival del Duelo de Alianzas
     frozen_era:
-      title: Era Congelada
+      title: Era Glacial
       subtitle: Guía de supervivencia de la Temporada 2
     heroes:
       title: Héroes y Builds
@@ -150,12 +150,12 @@ pages:
       title: Pelea Real
       subtitle: Pelea Real
 nav_anchors:
-  thief_shop: Tienda de la Caza del Ladrón
+  thief_shop: Tienda de la Caza de Ladrones
   thief_coins: Monedas de León
-  thief_explanation: Caza del Ladrón
+  thief_explanation: Caza de Ladrones
   t10_calc: Calculadora T10
   sanctuary_shop_extra: Bonificaciones Extra
-  sanctuary_shop_priority: Prioridad de Compra
+  sanctuary_shop_priority: Prioridad
   sanctuary_shop_explanation: Explicación
   sanctuary_tips: Eficiencia y Gastos
   sanctuary_prereqs: Tabla de Requisitos de Nivel
@@ -164,9 +164,9 @@ nav_anchors:
   kill_event_home: Cómo volver a casa
   kill_event_travel: Cómo llegar
   frozen_era_heroes: Mejoras de Héroe
-  frozen_era_war: Guerra de Cristales de fuego
+  frozen_era_war: Guerra de Cristales de Fuego
   frozen_era_factions: Facciones
-  frozen_era_realm: El Reino de nieve
+  frozen_era_realm: El Reino de Nieve
   frozen_era_buildings: Hornos y Edificios
   frozen_era_resources: Recursos de la Era
   frozen_era_temperature: Temperatura
@@ -179,7 +179,7 @@ nav_anchors:
   duel_overview: Visión general
   crystal_controls: Controles
   crystal_late: Método Tardío
-  crystal_clusters: Racimos
+  crystal_clusters: Cúmulos
   crystal_skills: Habilidades
   crystal_valley: El Valle
   server_rules: Reglas del Servidor
@@ -215,24 +215,24 @@ nav_anchors:
 status:
   coming_soon: Próximamente
 search:
-  guides: Buscar guías...
-  placeholder: Buscar...
+  guides: Buscar guías…
+  placeholder: Buscar…
   results_label: Resultados de búsqueda
-  no_results: No se encontró nada para “{query}”.
-  unavailable: La búsqueda no está disponible en este momento. Inténtalo de nuevo cuando estés en línea.
+  no_results: No se encontró nada para «{query}».
+  unavailable: La búsqueda no está disponible ahora mismo. Inténtalo de nuevo cuando tengas conexión.
 image_viewer:
   close: Cerrar
   download: Descargar
 pwa:
   toast_msg: Nueva información obtenida.
   update_btn: Actualizar
-  updating: Desencriptando...
+  updating: Descifrando…
   updated_msg: App actualizada a la última versión.
 identity:
   account: Tu cuenta
   sign_in: Iniciar sesión
   signing_in: Iniciando sesión…
-  sign_in_failed: Error al iniciar sesión, inténtalo de nuevo
+  sign_in_failed: No se pudo iniciar sesión, inténtalo de nuevo
   sign_in_again: Iniciar sesión de nuevo
   refresh: Actualizar acceso
   sign_out: Cerrar sesión
@@ -249,22 +249,22 @@ identity:
   role_officer: Oficial
   role_member: Miembro
   role_guest: Invitado
-  role_expired: Expirado
+  role_expired: Caducado
   alliance_label: Alianza
   alliance_none: ninguna
   access_title: Tu acceso
-  access_view: Ver el mapa en vivo, horarios y clasificaciones
-  access_draft: Redactar planes en Modo Planificador
-  access_join: Únete al servidor NAP de Discord para obtener más acceso
+  access_view: Ver el mapa actual, los horarios y la clasificación
+  access_draft: Preparar planes en el Modo planificador
+  access_join: Únete al servidor de Discord del NAP para tener más acceso
   access_ask_leader: Pide a tu R4 o R5 que envíe tus planes como propuestas
-  access_send: Enviar propuestas para el mapa, clasificaciones, lista negra y recompensas (5 al día)
+  access_send: Enviar propuestas para el mapa, la clasificación, la lista negra y las recompensas (5 al día)
   access_send_unlimited: Enviar propuestas sin límite diario
   access_approve: Aprobar o rechazar propuestas en Discord
-  access_expired: Tu inicio de sesión ha expirado. Inicia sesión de nuevo para enviar propuestas.
-  expires_days: La sesión expira en {n} días
-  expires_one: La sesión expira en 1 día
-  expires_today: La sesión expira hoy
-  found_role_id: encontrado por ID de rol
-  found_role_name: encontrado por nombre de rol
-  found_nickname: encontrado por apodo
-  found_member_role: encontrado por el rol de miembro del servidor de la alianza
+  access_expired: Tu sesión ha caducado. Vuelve a iniciar sesión para enviar propuestas.
+  expires_days: La sesión caduca en {n} días
+  expires_one: La sesión caduca en 1 día
+  expires_today: La sesión caduca hoy
+  found_role_id: encontrada por el ID del rol
+  found_role_name: encontrada por el nombre del rol
+  found_nickname: encontrada por el apodo
+  found_member_role: encontrada por el rol de miembro del servidor de la alianza

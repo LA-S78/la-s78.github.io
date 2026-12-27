@@ -15,7 +15,7 @@ alliance_page:
     title: "Accademie NAP"
     text: "Accademia di "
   nap_ranks:
-    title: "Gradi NAP"
+    title: "Classifica NAP"
     text: "L'attuale gerarchia delle 4 migliori alleanze all'interno del NAP:"
   nap_territory:
     title: "Territorio NAP"
