@@ -2651,10 +2651,18 @@ lantern:
   damp_dried: Das Holz wurde von {names} getrocknet.
   damp_kindled: "{name} hat trockenes Anzündholz gekauft: das Holz ist trocken."
   damp_passed: Das Holz ist schließlich von selbst getrocknet.
+  star_title: Eine Sternschnuppe!
+  star_text: 'Jeder hat einen Wunsch frei, und jeder Wunsch bringt eine Kleinigkeit. Sie verblasst {when}. Wünsche geäußert: {have}.'
+  star_mine: 'Du hast dir etwas gewünscht. Sie verblasst {when}. Wünsche geäußert: {have}.'
+  star_btn: Sich etwas wünschen
+  star_faded: 'Die Sternschnuppe ist verblasst. Wünsche geäußert: {have}.'
+  star_missed: Die Sternschnuppe ist verblasst, bevor sich jemand etwas wünschen konnte.
+  feed_wish: "{name} hat sich etwas gewünscht"
   event_gift: "🎁 {name} hat einen Sticker gefunden: {sticker} ({rarity})."
   event_gift_mine: "🎁 Du hast einen Sticker gefunden: {sticker} ({rarity})."
   test_caravan: Eine Karawane jetzt
   test_damp: Feuchtes Holz jetzt
+  test_star: Sternschnuppe jetzt
   test_torches: Signallaternen jetzt
   test_chest: Versiegelte Truhe jetzt
   test_wipe: Test-Spiel löschen

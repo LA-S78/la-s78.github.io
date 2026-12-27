@@ -2651,10 +2651,18 @@ lantern:
   damp_dried: Le bois a été séché par {names}.
   damp_kindled: "{name} a acheté du petit bois sec : le bois est sec."
   damp_passed: Le bois a fini par sécher tout seul.
+  star_title: Une étoile filante !
+  star_text: 'Tout le monde peut faire un vœu, et chaque vœu apporte quelque chose de petit. Elle s''estompe {when}. Vœux faits : {have}.'
+  star_mine: 'Vous avez fait votre vœu. Elle s''estompe {when}. Vœux faits : {have}.'
+  star_btn: Faire un vœu
+  star_faded: 'L''étoile filante s''est estompée. Vœux faits : {have}.'
+  star_missed: L'étoile filante s'est estompée avant que quelqu'un ne puisse faire un vœu.
+  feed_wish: "{name} a fait un vœu"
   event_gift: "🎁 {name} a trouvé un autocollant : {sticker} ({rarity})."
   event_gift_mine: "🎁 Vous avez trouvé un autocollant : {sticker} ({rarity})."
   test_caravan: Une caravane maintenant
   test_damp: Bois humide maintenant
+  test_star: Étoile filante maintenant
   test_torches: Lanternes de signalisation maintenant
   test_chest: Coffre scellé maintenant
   test_wipe: Effacer le jeu de test

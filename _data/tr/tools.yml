@@ -2651,10 +2651,18 @@ lantern:
   damp_dried: Odun {names} tarafından kurutuldu.
   damp_kindled: "{name} kuru çıra satın aldı: odun kuru."
   damp_passed: Odun sonunda kendi kendine kurudu.
+  star_title: Kayan bir yıldız!
+  star_text: 'Herkesin bir dilek hakkı var ve her dilek küçük bir şey getirir. {when} kaybolacak. Yapılan dilekler: {have}.'
+  star_mine: 'Dileğinizi tuttunuz. {when} kaybolacak. Yapılan dilekler: {have}.'
+  star_btn: Dilek tut
+  star_faded: 'Kayan yıldız kayboldu. Yapılan dilekler: {have}.'
+  star_missed: Kayan yıldız kimse dilek tutmadan kayboldu.
+  feed_wish: "{name} bir dilek tuttu"
   event_gift: "🎁 {name} bir çıkartma buldu: {sticker} ({rarity})."
   event_gift_mine: "🎁 Bir çıkartma buldunuz: {sticker} ({rarity})."
   test_caravan: Şimdi bir kervan
   test_damp: Şimdi nemli odun
+  test_star: Şimdi kayan bir yıldız
   test_torches: Şimdi sinyal fenerleri
   test_chest: Şimdi mühürlü sandık
   test_wipe: Test oyununu sil

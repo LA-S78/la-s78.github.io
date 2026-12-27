@@ -136,6 +136,7 @@ api_lantern:
   push_damp: Du bois humide ! Aidez à le sécher.
   push_torches: Les lanternes de signalisation sont éteintes ! Aidez à toutes les allumer.
   push_chest: Un coffre scellé ! Aidez à trouver sa combinaison.
+  push_star: Une étoile filante ! Faites un vœu avant qu'elle ne disparaisse.
   push_low: "🔥 Le feu est presque éteint : il reste environ {n} min d'huile. Alimentez-le !"
   push_drop: Un autocollant est tombé ! Réclamez-le avant que quelqu'un d'autre ne le fasse.
   push_bad: Cet appareil n'a pas pu être configuré pour les alertes.
@@ -475,6 +476,11 @@ bot_lantern:
   damp_kindled: "🔥 **{name}** a acheté du petit bois sec : le bois est sec."
   damp_passed: "🌧️ Le bois a fini par sécher de lui-même."
   damp_already: "🪵 Vous séchez déjà le bois : d'autres doivent vous rejoindre."
+  star_on: "🌠 **Une étoile filante !** Tout le monde peut faire un vœu, et chaque vœu apporte une petite chose. Elle s'estompe {when}. Vœux formulés : {have}."
+  star_btn: Faire un vœu
+  star_faded: "🌠 L'étoile filante s'est estompée. Vœux formulés : {have}."
+  star_missed: "🌠 L'étoile filante s'est estompée avant que quiconque ne fasse un vœu."
+  star_already: "🌠 Vous avez déjà formulé votre vœu sur cette étoile."
   event_poor: "🪙 Cela coûte {cost} pièces, et vous en avez {coins}."
   shiny_word: ", Brillant"
   too_late: 'Trop tard : **{name}** l''a réclamé {when}.'
@@ -840,6 +846,9 @@ bot_lantern:
   n_dry: "🪵 Vous aidez à sécher le bois ({have}/{need}) · +{xp} XP · 🪙 +{coins}"
   n_dried: "🪵 Vous aidez à sécher le bois : il est sec ! · +{xp} XP · 🪙 +{coins}"
   n_kindling: "🔥 Petit bois sec acheté (🪙 {cost}) : le bois est sec ! · +{xp} XP · 🪙 {total} restants"
+  n_wish_coins: "🌠 Votre vœu a été exaucé : 🪙 +{coins} · +{xp} XP"
+  n_wish_xp: "🌠 Votre vœu a été exaucé : +{xp} XP"
+  n_wish_sticker: "🌠 Votre vœu a été exaucé : un autocollant ! · +{xp} XP"
   n_chip: "🪙 Vous contribuez {n} ({have}/{need}) · +{xp} XP · 🪙 {total} restants"
   n_caravan_bought: "🐪 Vous contribuez {n} : le baril est payé, huile à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
   n_caravan_relit2: "🐪 Vous contribuez {n} : le baril est payé, la balise est rallumée à {fuel}% ! · +{xp} XP · 🪙 {total} restants"
@@ -1078,6 +1087,7 @@ bot_commands:
   lantern_event_thief: "🦝 Envoyer un voleur d'huile maintenant (Intendants)"
   lantern_event_caravan: "🐪 Faire venir une caravane de ravitaillement maintenant (Intendants)"
   lantern_event_damp: "🌧️ Rendre le bois humide maintenant (Intendants)"
+  lantern_event_star: "🌠 Envoyer une étoile filante maintenant (Intendants)"
   lantern_event_torches: "🏮 Lanternes de signalisation maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_chest: "🔐 Coffre scellé maintenant : un essai, sans récompenses (Intendants)"
   lantern_event_end: "⏹️ Terminer maintenant l'événement en cours (Intendants)"
